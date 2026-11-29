@@ -179,9 +179,9 @@ def test_english_sprint_by_part(app, cleanup):
         eng = db.session.get(Subject, sids[0])
         orig = eng.name
         eng.name = 'English Language'
-        clash = [s for s in Subject.query.filter(Subject.name == 'English Language', Subject.id != eng.id).all()]
-        for s in clash:
-            s.name = s.name + ' (x)'
+        clash = [s.id for s in Subject.query.filter(Subject.name == 'English Language', Subject.id != eng.id).all()]
+        for sid_ in clash:
+            db.session.get(Subject, sid_).name = 'English Language (x)'
         qs = MockJAMBQuestion.query.filter_by(subject_id=sids[0], question_type='objective').order_by(MockJAMBQuestion.id).all()
         for k, q in enumerate(qs):
             q.section = 'synonyms' if k < 6 else 'antonyms'
@@ -197,6 +197,6 @@ def test_english_sprint_by_part(app, cleanup):
     finally:
         with app.app_context():
             db.session.get(Subject, sids[0]).name = orig
-            for s in clash:
-                s.name = s.name[:-4]
+            for sid_ in clash:
+                db.session.get(Subject, sid_).name = 'English Language'
             db.session.commit()
