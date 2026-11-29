@@ -51,8 +51,30 @@ def question_html(text):
         pos = m.end()
     out.append(str(escape(s[pos:])))
     html = _UNDERLINE.sub(r"<u>\1</u>", "".join(out))
+    html = _scripts(html)
     html = _IMG.sub(_img_tag, html)
     return Markup(_BOLD.sub(r"<b>\1</b>", html))
+
+
+# ``I_o`` / ``V_(max)`` / ``x^(n+1)``: a subscript or superscript the importer
+# couldn't write in Unicode (there is no subscript "o"), outside any \( … \)
+# maths (MathJax handles that) and picture links. Shown as real <sub>/<sup>.
+_PROTECT = re.compile(r"(\\\(.*?\\\)|\\\[.*?\\\]|\[img:[^\]]*\])", re.S)
+_SCRIPT_BRACKET = re.compile(r"(?<=[A-Za-z0-9\)\]])([_^])\(([^()\s]{1,12})\)")
+_SCRIPT_BARE = re.compile(r"(?<=[A-Za-z0-9\)])([_^])([A-Za-z0-9]{1,2})(?![A-Za-z0-9_])")
+
+
+def _scripts(html):
+    if "_" not in html and "^" not in html:
+        return html
+    tag = {"_": "sub", "^": "sup"}
+
+    def conv(piece):
+        piece = _SCRIPT_BRACKET.sub(lambda m: "<%s>%s</%s>" % (tag[m.group(1)], m.group(2), tag[m.group(1)]), piece)
+        return _SCRIPT_BARE.sub(lambda m: "<%s>%s</%s>" % (tag[m.group(1)], m.group(2), tag[m.group(1)]), piece)
+
+    parts = _PROTECT.split(html)
+    return "".join(p if i % 2 else conv(p) for i, p in enumerate(parts))
 
 
 # ``[img: url]``: a picture in a theory model answer (myschool often shows the

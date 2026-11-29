@@ -1274,7 +1274,7 @@ def _script_text(text, table, marker):
         return ""
     if all(ch in "0123456789+-−=()nixyk" for ch in t) and (marker == "^" or all(ch in "0123456789+-−=()" for ch in t)):
         return t.translate(table)
-    return f"{marker}({t})" if len(t) > 1 else marker + t
+    return f"{marker}({t})"          # bracketed, so "V_(o)sin" can't run on into the next word
 
 
 def _mathjax_to_tex(soup):

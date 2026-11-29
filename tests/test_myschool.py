@@ -857,3 +857,18 @@ def test_parse_detail_real_myschool_underline():
     assert '<b>opposite in meaning</b>' in str(question_html(p['stem']))
     assert '<u>severity</u>' in str(question_html(p['stem']))
     assert '[b]' not in strip_underline(p['stem']) and '[u]' not in strip_underline(p['stem'])
+
+
+def test_subscripts_with_no_unicode_form_show_as_real_subscripts():
+    """myschool's I<sub>o</sub> has no Unicode subscript: it is saved as I_(o)
+    and shown as a real subscript (older saves, I_o, too) — never inside maths
+    or a picture link."""
+    from bs4 import BeautifulSoup
+    from utils import myschool as ms
+    from utils.mathtext import question_html
+    soup = ms._flatten_scripts(BeautifulSoup('<p>V<sub>o</sub>sin wt, H<sub>2</sub>O, x<sup>2</sup></p>', 'html.parser'))
+    assert soup.get_text() == 'V_(o)sin wt, H₂O, x²'
+    assert str(question_html('V_(o)sin wt')) == 'V<sub>o</sub>sin wt'
+    assert str(question_html('P = I_o V_o')) == 'P = I<sub>o</sub> V<sub>o</sub>'
+    assert str(question_html('\\(x_1\\) and snake_case_name')) == '\\(x_1\\) and snake_case_name'
+    assert '_b.png' in str(question_html('[img: /static/uploads/a_b.png]'))
