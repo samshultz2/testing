@@ -17,7 +17,8 @@ import re
 from markupsafe import Markup, escape
 
 # ---- [table: …] marker -> <table> ----------------------------------------
-_TABLE_RE = re.compile(r"\[table:\s*(.*?)\]\n?", re.S)   # a table is a block: its line break goes with it
+_BROKEN_MARK = re.compile(r"\[(/?)([bu])\)")
+_TABLE_RE = re.compile(r"\[table:\s*((?:\[/?[bu]\]|[^\]])*)\]\n?", re.S)   # bold/underline marks may sit inside cells; a table is a block, its line break goes with it
 
 
 def _render_table(body):
@@ -40,7 +41,9 @@ def question_html(text):
     real HTML table and leaving ``\\( … \\)`` maths for MathJax. Returns Markup."""
     if not text:
         return Markup("")
-    s = str(text)
+    # "[b)x[/b)": bold marks inside table cells that an earlier download saved
+    # with their ']' turned into ')' — read them as the marks they are
+    s = _BROKEN_MARK.sub(r"[\1\2]", str(text))
     out, pos = [], 0
     for m in _TABLE_RE.finditer(s):
         out.append(str(escape(s[pos:m.start()])))

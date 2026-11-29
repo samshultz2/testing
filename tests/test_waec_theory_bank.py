@@ -480,3 +480,20 @@ def test_refresh_tables_fixes_slid_values(app):
         assert r['updated'] == 1
         assert db.session.get(MockJAMBQuestion, q.id).question_text.endswith('y | 1.0 | 0 |  |  |  |  | 1.0]')
         db.session.delete(db.session.get(MockJAMBQuestion, q.id)); db.session.delete(s); db.session.commit()
+
+
+def test_bold_inside_table_cells():
+    """Bold header cells ([b]x[/b]) stay bold and don't end the table early;
+    marks an earlier download saved as '[b)x[/b)' are read as bold too."""
+    from bs4 import BeautifulSoup
+    from utils import myschool as ms
+    from utils.mathtext import question_html
+    soup = BeautifulSoup('<h1>Copy and complete<table><tr><td><strong>x</strong></td><td><strong>0°</strong></td>'
+                         '<td><strong>60°</strong></td></tr><tr><td><strong>y</strong></td><td><strong>2.0</strong></td>'
+                         '<td></td></tr></table></h1>', 'html.parser')
+    p = ms.parse_theory(str(soup))
+    html = str(question_html(p['stem']))
+    assert '<th><b>x</b></th><th><b>0°</b></th><th><b>60°</b></th>' in html
+    assert '<td><b>y</b></td><td><b>2.0</b></td><td></td>' in html and '[b' not in html
+    old = str(question_html('[table: [b)x[/b) | [b)0°[/b) ; [b)y[/b) | [b)2.0[/b)]'))
+    assert '<th><b>x</b></th>' in old and '<td><b>2.0</b></td>' in old and '[b' not in old
