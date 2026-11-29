@@ -16,6 +16,7 @@
 .uc-filter{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
 .uc-search{flex:1 1 240px;display:flex;align-items:center;gap:.45rem;border:1px solid var(--border-color);border-radius:12px;padding:0 .75rem;background:var(--bg-card);color:var(--text-muted);height:42px}
 .uc-search input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:.88rem;color:var(--text-primary);outline:none}
+.uc-filter select.uc-was{flex:0 1 300px}
 .uc-filter select{flex:0 1 160px;min-width:0;height:42px;border:1px solid var(--border-color);border-radius:12px;padding:0 .7rem;background:var(--bg-card);color:var(--text-primary);font:inherit;font-size:.86rem}
 /* assign bar */
 .uc-bar{position:sticky;top:var(--header-height,60px);z-index:6;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--border-light,var(--border-color));background:color-mix(in srgb,var(--primary) 5%,var(--bg-card))}
@@ -87,6 +88,8 @@
     <input type="hidden" name="subject_id" value="{{ subject.id }}">
     <label class="uc-search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i>
       <input type="search" name="q" value="{{ search }}" placeholder="Search question text" aria-label="Search question text" enterkeyhint="search"></label>
+    {% if was_topics %}<select name="was" aria-label="Downloaded as" data-autosubmit class="uc-was"><option value="">Downloaded as: any topic</option>
+      {% for t, n in was_topics %}<option value="{{ t }}" {{ 'selected' if t == was }}>{{ t }} ({{ n }})</option>{% endfor %}</select>{% endif %}
     {% if years %}<select name="year" aria-label="Year" data-autosubmit><option value="">All years</option>
       {% for y in years %}<option value="{{ y }}" {{ 'selected' if y == year }}>{{ y }}</option>{% endfor %}</select>{% endif %}
   </form>
@@ -99,6 +102,7 @@
       <input type="hidden" name="subject_id" value="{{ subject.id }}">
       {% if year %}<input type="hidden" name="year" value="{{ year }}">{% endif %}
       {% if search %}<input type="hidden" name="q" value="{{ search }}">{% endif %}
+      {% if was %}<input type="hidden" name="was" value="{{ was }}">{% endif %}
       {% if pagination.page > 1 %}<input type="hidden" name="page" value="{{ pagination.page }}">{% endif %}
       {% if can_edit %}
       <div class="uc-bar">
@@ -130,7 +134,7 @@
       </div>
     </form>
     {% if pagination.pages > 1 %}
-    {% set args = {'subject_id': subject.id, 'year': year or none, 'q': search or none} %}
+    {% set args = {'subject_id': subject.id, 'year': year or none, 'q': search or none, 'was': was or none} %}
     <nav class="uc-pager" aria-label="Pages">
       {% if pagination.has_prev %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank_uncoded', page=pagination.prev_num, **args) }}"><i class="fas fa-chevron-left" aria-hidden="true"></i> Prev</a>{% endif %}
       <span>Page {{ pagination.page }} of {{ pagination.pages }} · {{ pagination.total }} question{{ '' if pagination.total == 1 else 's' }}</span>

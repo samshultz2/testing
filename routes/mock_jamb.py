@@ -1901,15 +1901,23 @@ def bank_uncoded():
         subject_id = max(counts, key=counts.get) if counts else (subjects[0].id if subjects else None)
     subject = db.session.get(Subject, subject_id) if subject_id else None
     year = (request.args.get('year') or '').strip() or None
+    was = (request.args.get('was') or '').strip() or None
     search = (request.args.get('q') or '').strip()
     page = max(1, request.args.get('page', 1, type=int))
-    pagination, years, tree = None, [], []
+    pagination, years, tree, was_topics = None, [], [], []
     if subject:
         q = _uncoded_q(subject.id)
         years = sorted({(y or '').strip() for (y,) in q.with_entities(MockJAMBQuestion.exam_year).distinct()
                         if (y or '').strip()}, reverse=True)
+        # the topic each question was downloaded with: questions sharing one usually
+        # belong to the same syllabus item, so they can be coded together
+        was_topics = sorted(((t, n) for t, n in q.with_entities(MockJAMBQuestion.topic, func.count(MockJAMBQuestion.id))
+                             .group_by(MockJAMBQuestion.topic).all() if (t or '').strip()),
+                            key=lambda x: (-x[1], x[0].lower()))
         if year:
             q = q.filter(MockJAMBQuestion.exam_year == year)
+        if was:
+            q = q.filter(MockJAMBQuestion.topic == was)
         if search:
             q = q.filter(MockJAMBQuestion.question_text.ilike(like_term(search), escape='\\'))
         pagination = q.order_by(MockJAMBQuestion.exam_year.desc(), MockJAMBQuestion.id).paginate(
@@ -1917,6 +1925,7 @@ def bank_uncoded():
         tree = coded_tree(subject.id)
     return render_template('mock_jamb/bank_uncoded.html', subjects=subjects, counts=counts,
                            subject=subject, subject_id=subject_id, year=year, years=years, search=search,
+                           was=was, was_topics=was_topics,
                            pagination=pagination, questions=(pagination.items if pagination else []),
                            tree=tree, total_uncoded=sum(counts.values()))
 
@@ -1934,6 +1943,7 @@ def bank_uncoded_assign():
     subject = db.session.get(Subject, subject_id) if subject_id else None
     back = url_for('mock_jamb.bank_uncoded', subject_id=subject_id or '',
                    year=request.form.get('year') or None, q=request.form.get('q') or None,
+                   was=request.form.get('was') or None,
                    page=request.form.get('page') or None)
     code = (request.form.get('code') or '').strip()
     ids = [int(x) for x in request.form.getlist('ids') if str(x).isdigit()]

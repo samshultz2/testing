@@ -62,3 +62,13 @@ def test_code_from_another_subject_refused(app, auth_client, econ):
     assert r.status_code == 302
     with app.app_context():
         assert all(not db.session.get(MockJAMBQuestion, i).syllabus_item_code for i in ids)
+
+
+def test_filter_by_downloaded_topic(app, auth_client, econ):
+    sid, ids = econ
+    with app.app_context():
+        q = db.session.get(MockJAMBQuestion, ids[0]); q.topic = 'Elasticity'; db.session.commit()
+    html = auth_client.get('/mock-jamb/bank/uncoded?subject_id=%d' % sid).get_data(as_text=True)
+    assert 'Demand and Supply (2)' in html and 'Elasticity (1)' in html
+    html = auth_client.get('/mock-jamb/bank/uncoded', query_string={'subject_id': sid, 'was': 'Elasticity'}).get_data(as_text=True)
+    assert html.count('class="uc-q"') == 1 and 'name="was" value="Elasticity"' in html
