@@ -1,0 +1,65 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Study past questions{% endblock %}
+{% block head_extra %}<style>
+.st-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:0 0 1rem}
+.st-kpi{background:#fff;border-radius:16px;padding:.8rem .9rem;box-shadow:0 6px 18px rgba(15,23,42,.07)}
+.st-kpi b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.35rem;line-height:1.15;color:#1e293b}
+.st-kpi span{font-size:.76rem;color:#64748b}
+.st-quick{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.1rem}
+.st-q{display:flex;align-items:center;gap:.7rem;background:#fff;border-radius:16px;padding:.85rem 1rem;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(15,23,42,.07)}
+.st-q i{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.st-q.mis i{background:#fee2e2;color:#b91c1c}.st-q.bm i{background:#fef3c7;color:#b45309}
+.st-q b{display:block;font-size:.95rem}.st-q small{color:#64748b;font-size:.78rem}
+.st-h{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin:.4rem 0 .6rem;color:#1e293b}
+.st-subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.st-sub{display:flex;flex-direction:column;gap:.45rem;background:#fff;border-radius:16px;padding:.9rem 1rem;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(15,23,42,.07);border:1.5px solid transparent}
+.st-sub:hover{border-color:#c7d2fe}
+.st-sub .t{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.st-sub strong{font-size:1rem;line-height:1.25}
+.st-sub .acc{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem}
+.st-sub .m{height:6px;border-radius:99px;background:#eef2f7;overflow:hidden}
+.st-sub .m i{display:block;height:100%;background:var(--px);border-radius:99px}
+.st-sub small{color:#64748b;font-size:.78rem}
+.good{color:#15803d}.mid{color:#b45309}.bad{color:#b91c1c}
+@media (max-width:600px){.st-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.st-subs{grid-template-columns:1fr}.st-quick{grid-template-columns:1fr}}
+</style>{% endblock %}
+{% block content %}
+<div class="p-hero">
+  <div class="p-hero-row">
+    <div>
+      <h1>Study past questions</h1>
+      <p>Practise with instant answers, or time yourself like the real exam. Your progress shows which topics need more work.</p>
+    </div>
+    <a href="{{ url_for('cbt_portal.home') }}" class="p-hero-btn" aria-label="Back to my tests"><i class="fas fa-arrow-left"></i> <span>My tests</span></a>
+  </div>
+</div>
+
+<div class="st-kpis">
+  <div class="st-kpi"><b>{{ ov.answered }}</b><span>questions answered</span></div>
+  <div class="st-kpi"><b class="{{ 'good' if (ov.accuracy or 0) >= 70 else ('mid' if (ov.accuracy or 0) >= 50 else 'bad') if ov.accuracy is not none }}">{{ ov.accuracy if ov.accuracy is not none else '—' }}{% if ov.accuracy is not none %}%{% endif %}</b><span>correct</span></div>
+  <div class="st-kpi"><b>{{ ov.this_week }}</b><span>this week</span></div>
+  <div class="st-kpi"><b>{{ ov.streak }} <i class="fas fa-fire" style="color:#f97316;font-size:.9rem" aria-hidden="true"></i></b><span>day streak</span></div>
+</div>
+
+{% if ov.mistakes or ov.bookmarks %}
+<div class="st-quick">
+  {% if ov.mistakes %}<a class="st-q mis" href="#subjects"><i class="fas fa-rotate-left" aria-hidden="true"></i><span><b>{{ ov.mistakes }} to retry</b><small>Questions you last got wrong — open a subject, then “My mistakes”.</small></span></a>{% endif %}
+  {% if ov.bookmarks %}<a class="st-q bm" href="#subjects"><i class="fas fa-bookmark" aria-hidden="true"></i><span><b>{{ ov.bookmarks }} saved</b><small>Your bookmarked questions — open a subject, then “Bookmarked”.</small></span></a>{% endif %}
+</div>
+{% endif %}
+
+<h2 class="st-h" id="subjects">Choose a subject</h2>
+{% if subjects %}
+<div class="st-subs">
+  {% for s in subjects %}
+  <a class="st-sub" href="{{ url_for('mock_jamb_portal.study_subject', subject_id=s.id) }}">
+    <div class="t"><strong>{{ s.name }}</strong>{% if s.accuracy is not none %}<span class="acc {{ 'good' if s.accuracy >= 70 else ('mid' if s.accuracy >= 50 else 'bad') }}">{{ s.accuracy }}%</span>{% endif %}</div>
+    <div class="m" aria-hidden="true"><i style="width:{{ [100 * s.tried / s.questions, 100]|min if s.questions else 0 }}%"></i></div>
+    <small>{{ s.tried }} of {{ '{:,}'.format(s.questions) }} questions tried{% if s.mine %} · your subject{% endif %}</small>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="portal-card"><p class="p-muted" style="margin:0">There are no past questions to study yet. Check back soon.</p></div>
+{% endif %}
+{% endblock %}

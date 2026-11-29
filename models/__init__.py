@@ -124,6 +124,7 @@ from models.analytics_models import (
 # Mock JAMB Models
 from models.mock_jamb import (MockJAMBExam, MockJAMBResult, MockJAMBAnalytics,
                               MockJAMBPassage, MockJAMBQuestion, MockJAMBAttempt,
-                              MockJAMBAnswer, MockJAMBSyllabus, MockJAMBSyllabusNode)
+                              MockJAMBAnswer, MockJAMBSyllabus, MockJAMBSyllabusNode,
+                              StudyAnswer, StudyBookmark)
 from models.mock_waec import MockWAECExam, MockWAECResult, MockWAECAnalytics
 from models.grade_distribution import BranchGradeDistribution

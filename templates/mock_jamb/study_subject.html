@@ -1,0 +1,116 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}{{ subject.name }} · Study{% endblock %}
+{% block head_extra %}<style>
+.ss-card{background:#fff;border-radius:18px;padding:1.1rem 1.15rem;box-shadow:0 6px 18px rgba(15,23,42,.07);margin-bottom:.9rem}
+.ss-card h2{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin:0 0 .75rem;color:#1e293b}
+.ss-modes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.ss-mode{position:relative;display:flex;gap:.65rem;align-items:flex-start;border:1.5px solid #e2e8f0;border-radius:14px;padding:.8rem .85rem;cursor:pointer;margin:0}
+.ss-mode input{position:absolute;opacity:0}
+.ss-mode i{width:34px;height:34px;border-radius:10px;background:#eef2ff;color:var(--px);display:flex;align-items:center;justify-content:center;flex:none}
+.ss-mode b{display:block;font-size:.95rem}.ss-mode small{color:#64748b;font-size:.78rem;line-height:1.35;display:block}
+.ss-mode:has(input:checked){border-color:var(--px);background:#f5f7ff;box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+.ss-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.ss-chip{position:relative;margin:0}
+.ss-chip input{position:absolute;opacity:0}
+.ss-chip span{display:inline-flex;align-items:center;gap:.35rem;height:38px;padding:0 .85rem;border-radius:999px;border:1.5px solid #e2e8f0;background:#fff;font-weight:700;font-size:.85rem;color:#334155;cursor:pointer}
+.ss-chip span em{font-style:normal;font-weight:600;color:#64748b;font-size:.78rem}
+.ss-chip input:checked+span{border-color:var(--px);background:#eef2ff;color:#3730a3}
+.ss-chip input:disabled+span{opacity:.45;cursor:not-allowed}
+.ss-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;gap:.6rem}
+.ss-grid label{min-width:0;display:flex;flex-direction:column;gap:.3rem;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#64748b;margin:0}
+.ss-grid select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis;height:44px;border:1.5px solid #e2e8f0;border-radius:12px;padding:0 .7rem;font:inherit;font-size:.92rem;background:#fff;color:#1e293b;text-transform:none;letter-spacing:0;font-weight:500}
+.ss-topics{display:flex;flex-direction:column}
+.ss-t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .7rem;align-items:center;padding:.6rem .1rem;border-top:1px solid #eef2f7;text-decoration:none;color:inherit}
+.ss-t:first-child{border-top:0}
+.ss-t b{font-size:.9rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ss-t small{grid-column:1;color:#64748b;font-size:.76rem}
+.ss-t .pc{grid-row:1 / span 2;grid-column:2;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;text-align:right;min-width:3.2rem}
+.ss-t .bar{grid-column:1;height:5px;border-radius:99px;background:#eef2f7;overflow:hidden}
+.ss-t .bar i{display:block;height:100%;border-radius:99px}
+.ss-t:hover b{color:var(--px)}
+.ss-weak{display:inline-block;margin-left:.35rem;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#fee2e2;color:#b91c1c;border-radius:6px;padding:.05rem .35rem;vertical-align:middle}
+.ss-go{position:sticky;bottom:0;padding:.7rem 0 .2rem;background:linear-gradient(transparent,#eef2f7 35%)}
+.good{color:#15803d}.mid{color:#b45309}.bad{color:#b91c1c}
+.ss-more{margin-top:.4rem}
+@media (max-width:600px){.ss-modes{grid-template-columns:1fr}.ss-grid{grid-template-columns:1fr 1fr}}
+</style>{% endblock %}
+{% block content %}
+<div class="p-hero">
+  <div class="p-hero-row">
+    <div>
+      <h1>{{ subject.name }}</h1>
+      <p>{{ '{:,}'.format(total) }} past questions to study{% if opts.years %} · {{ opts.years|last }}–{{ opts.years|first }}{% endif %}</p>
+    </div>
+    <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="p-hero-btn" aria-label="All subjects"><i class="fas fa-arrow-left"></i> <span>Subjects</span></a>
+  </div>
+</div>
+
+<form method="get" action="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id) }}" id="ssForm">
+  <section class="ss-card">
+    <h2>How do you want to study?</h2>
+    <div class="ss-modes">
+      <label class="ss-mode"><input type="radio" name="mode" value="practice" checked><i class="fas fa-lightbulb" aria-hidden="true"></i>
+        <span><b>Practice</b><small>See if you're right straight away, with the correct answer. Includes theory questions with model answers.</small></span></label>
+      <label class="ss-mode"><input type="radio" name="mode" value="quiz"><i class="fas fa-stopwatch" aria-hidden="true"></i>
+        <span><b>Timed quiz</b><small>Exam conditions: a countdown, answers marked at the end, then a full review.</small></span></label>
+    </div>
+  </section>
+
+  <section class="ss-card">
+    <h2>Which questions?</h2>
+    <div class="ss-chips" role="radiogroup" aria-label="Which questions">
+      <label class="ss-chip"><input type="radio" name="pick" value="all" checked><span>Any</span></label>
+      <label class="ss-chip"><input type="radio" name="pick" value="new"><span>New to me</span></label>
+      <label class="ss-chip"><input type="radio" name="pick" value="weak"><span><i class="fas fa-bullseye" aria-hidden="true"></i> Weak topics</span></label>
+      <label class="ss-chip"><input type="radio" name="pick" value="mistakes" {{ 'disabled' if not mistakes }}><span>My mistakes <em>{{ mistakes }}</em></span></label>
+      <label class="ss-chip"><input type="radio" name="pick" value="bookmarks" {{ 'disabled' if not bookmarks }}><span><i class="fas fa-bookmark" aria-hidden="true"></i> Bookmarked <em>{{ bookmarks }}</em></span></label>
+    </div>
+    <div class="ss-grid" style="margin-top:.9rem">
+      {% if opts.bodies|length > 1 %}<label>Exam<select name="exam_body"><option value="">Any exam</option>{% for b in opts.bodies %}<option>{{ b }}</option>{% endfor %}</select></label>{% endif %}
+      <label>Year<select name="year"><option value="">Any year</option>{% for y in opts.years %}<option>{{ y }}</option>{% endfor %}</select></label>
+      <label>Topic<select name="topic" id="ssTopic"><option value="">Any topic</option>{% for t in topics if not t.uncoded %}<option value="{{ t.topic }}">{{ t.topic }}</option>{% endfor %}</select></label>
+      {% if opts.has_theory %}<label id="ssTypeWrap">Type<select name="qtype"><option value="">Objective &amp; theory</option><option value="objective">Objective only</option><option value="theory">Theory only</option></select></label>{% endif %}
+      <label>Questions<select name="n">{% for n in sizes %}<option {{ 'selected' if n == 20 }}>{{ n }}</option>{% endfor %}</select></label>
+    </div>
+    <div class="ss-go"><button class="p-btn wide"><i class="fas fa-play" aria-hidden="true"></i> Start</button></div>
+  </section>
+</form>
+
+{% if topics %}
+<section class="ss-card">
+  <h2>Your topics <span class="p-muted" style="font-weight:500;font-size:.8rem">— weakest first · tap one to practise it</span></h2>
+  <div class="ss-topics">
+    {% for t in topics if not t.uncoded %}
+    <a class="ss-t{{ ' ss-hide' if loop.index > 8 }}" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', topic=t.topic, n=20) }}" {% if loop.index > 8 %}hidden{% endif %}>
+      <b>{{ t.topic }}{% if t.weak %}<span class="ss-weak">weak</span>{% endif %}</b>
+      <span class="pc {{ ('good' if t.accuracy >= 70 else ('mid' if t.accuracy >= 50 else 'bad')) if t.accuracy is not none else 'p-muted' }}">{{ (t.accuracy ~ '%') if t.accuracy is not none else 'new' }}</span>
+      <div class="bar" aria-hidden="true"><i style="width:{{ t.accuracy or 0 }}%;background:{{ '#16a34a' if (t.accuracy or 0) >= 70 else ('#f59e0b' if (t.accuracy or 0) >= 50 else '#ef4444') }}"></i></div>
+      <small>{{ t.tried }} tried · {{ t.questions }} question{{ '' if t.questions == 1 else 's' }}</small>
+    </a>
+    {% endfor %}
+  </div>
+  {% if (topics|rejectattr('uncoded')|list|length) > 8 %}<button type="button" class="p-btn sm ghost ss-more" id="ssMore">Show all topics</button>{% endif %}
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var more = document.getElementById('ssMore');
+  if (more) more.addEventListener('click', function(){
+    document.querySelectorAll('.ss-hide').forEach(function(a){ a.hidden = false; }); more.remove(); });
+  // A timed quiz is marked automatically, so it uses objective questions only.
+  var form = document.getElementById('ssForm'), typeWrap = document.getElementById('ssTypeWrap');
+  function sync(){
+    var quiz = form.querySelector('input[name=mode]:checked').value === 'quiz';
+    if (typeWrap) { typeWrap.hidden = quiz; if (quiz) typeWrap.querySelector('select').value = ''; }
+  }
+  form.addEventListener('change', sync); sync();
+  // send only the filters that are set (cleaner, shareable links)
+  form.addEventListener('submit', function(){
+    form.querySelectorAll('select').forEach(function(s){ if (!s.value) s.disabled = true; });
+  });
+  window.addEventListener('pageshow', function(){ form.querySelectorAll('select').forEach(function(s){ s.disabled = false; }); });
+})();
+</script>
+{% endblock %}

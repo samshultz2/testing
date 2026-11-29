@@ -3970,3 +3970,159 @@ def _mockjamb_grade_job(app, payload):
 
 from utils import jobqueue as _mj_jobqueue   # noqa: E402
 _mj_jobqueue.register('mockjamb_grade', _mockjamb_grade_job)
+
+
+# ---------------------------------------------------------------------------
+# Student portal: study past questions (practice with instant feedback, or a
+# timed quiz). Logic in utils/study.py.
+# ---------------------------------------------------------------------------
+def _study_student():
+    from routes.cbt import _current_student
+    return _current_student()
+
+
+@mock_jamb_portal_bp.route('/study')
+def study_home():
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        return render_template('mock_jamb/study_home.html', student=student,
+                               subjects=study.subjects_for(student), ov=study.overview(student))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/<int:subject_id>')
+def study_subject(subject_id):
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        subject = db.get_or_404(Subject, subject_id)
+        if not study.usable(subject_id).first():
+            flash('There are no past questions for this subject yet.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        return render_template('mock_jamb/study_subject.html', student=student, subject=subject,
+                               topics=study.topic_stats(student, subject_id),
+                               opts=study.filter_options(subject_id),
+                               total=study.usable(subject_id).count(),
+                               mistakes=len(study.mistake_ids(student, subject_id)),
+                               bookmarks=_study_bookmark_count(student, subject_id),
+                               sizes=study.SIZES)
+    return _inner()
+
+
+def _study_bookmark_count(student, subject_id):
+    from models import StudyBookmark
+    return (StudyBookmark.query.join(MockJAMBQuestion, MockJAMBQuestion.id == StudyBookmark.question_id)
+            .filter(StudyBookmark.student_id == student.id, MockJAMBQuestion.subject_id == subject_id).count())
+
+
+@mock_jamb_portal_bp.route('/study/<int:subject_id>/go')
+def study_session(subject_id):
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        subject = db.get_or_404(Subject, subject_id)
+        a = request.args
+        mode = 'quiz' if a.get('mode') == 'quiz' else 'practice'
+        pick = a.get('pick') if a.get('pick') in study.PICKS else 'all'
+        n = a.get('n', type=int) or 20
+        qtype = a.get('qtype') if a.get('qtype') in ('objective', 'theory') else None
+        qs = study.build_set(student, subject_id, mode=mode, n=n, year=(a.get('year') or None),
+                             body=(a.get('exam_body') or None), topic=(a.get('topic') or None),
+                             qtype=qtype, pick=pick)
+        if not qs:
+            flash('No questions match that choice — try fewer filters.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_subject', subject_id=subject_id))
+        minutes = max(5, round(len(qs) * 0.9)) if mode == 'quiz' else None   # JAMB pace: ~54s a question
+        items = study.serialize(qs, student)
+        from utils.mock_jamb_sitting import is_calculation_subject
+        return render_template('mock_jamb/study_session.html', student=student, subject=subject, mode=mode,
+                               items=items, minutes=minutes, pick=pick,
+                               show_math=any(('\\(' in i['html'] or '\\[' in i['html'] or '\\(' in i['answer'])
+                                             for i in items),
+                               show_calc=is_calculation_subject(subject.name),
+                               again_url=request.full_path)
+    return _inner()
+
+
+def _study_question(qid):
+    q = db.session.get(MockJAMBQuestion, qid) if qid else None
+    return q if (q is not None and q.mock_exam_id is None) else None
+
+
+@mock_jamb_portal_bp.route('/study/answer', methods=['POST'])
+def study_answer():
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        d = request.get_json(silent=True) or request.form
+        q = _study_question(int(d.get('qid') or 0))
+        if q is None:
+            return jsonify({'error': 'not found'}), 404
+        ok = study.record(student, q, selected=d.get('selected'),
+                          correct=str(d.get('correct', '')).lower() in ('1', 'true', 'yes'),
+                          mode='practice')
+        db.session.commit()
+        return jsonify({'ok': True, 'correct': ok, 'key': (q.correct_option or '').upper()})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/submit', methods=['POST'])
+def study_submit():
+    """A timed quiz handed in: mark every answer at once (blank = wrong)."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        d = request.get_json(silent=True) or {}
+        out = {}
+        for row in (d.get('answers') or [])[:100]:
+            try:
+                q = _study_question(int(row.get('qid') or 0))
+            except (TypeError, ValueError):
+                q = None
+            if q is None or q.question_type == 'theory':
+                continue
+            out[q.id] = {'correct': study.record(student, q, selected=row.get('selected'), mode='quiz'),
+                         'key': (q.correct_option or '').upper()}
+        db.session.commit()
+        return jsonify({'ok': True, 'results': out})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/bookmark', methods=['POST'])
+def study_bookmark():
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from models import StudyBookmark
+        student = _study_student()
+        d = request.get_json(silent=True) or request.form
+        q = _study_question(int(d.get('qid') or 0))
+        if q is None:
+            return jsonify({'error': 'not found'}), 404
+        b = StudyBookmark.query.filter_by(student_id=student.id, question_id=q.id).first()
+        if b:
+            db.session.delete(b)
+            on = False
+        else:
+            db.session.add(StudyBookmark(student_id=student.id, question_id=q.id))
+            on = True
+        db.session.commit()
+        return jsonify({'ok': True, 'bookmarked': on})
+    return _inner()

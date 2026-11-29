@@ -25,6 +25,7 @@
 .ph-note{font-size:.84rem;color:#b45309;display:inline-flex;align-items:center;gap:.4rem}
 .ph-mock{display:flex;align-items:center;gap:.8rem;background:#fff;border-radius:18px;padding:.9rem 1.1rem;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(15,23,42,.08);margin-top:.9rem}
 .ph-mock .ph-ic{background:#334155;color:#fff}
+.ph-study .ph-ic{background:#4f46e5}
 .ph-mock:hover{box-shadow:0 10px 26px rgba(15,23,42,.14)}
 .ph-empty{text-align:center;padding:2rem 1rem}
 .ph-empty i{font-size:2.2rem;color:#94a3b8}
@@ -94,6 +95,11 @@
 <div class="portal-card ph-empty"><i class="fas fa-mug-hot"></i><h3>No tests today</h3><p class="p-muted">There are no published tests for your class today. Check back on your exam day.</p></div>
 {% endif %}
 
+<a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ph-mock ph-study">
+    <span class="ph-ic"><i class="fas fa-book-open-reader"></i></span>
+    <span style="flex:1"><strong>Study past questions</strong><div class="p-muted" style="font-size:.85rem">Practise by subject, year and topic — instant answers, timed quizzes, your weak topics.</div></span>
+    <i class="fas fa-chevron-right p-muted"></i>
+</a>
 <a href="{{ url_for('mock_jamb_portal.portal_list') }}" class="ph-mock">
     <span class="ph-ic"><i class="fas fa-file-contract"></i></span>
     <span style="flex:1"><strong>Mock JAMB</strong><div class="p-muted" style="font-size:.85rem">A full JAMB-style mock — 4 subjects, one timed session.</div></span>

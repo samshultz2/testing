@@ -537,6 +537,36 @@ class MockJAMBAnswer(db.Model):
 
 
 
+class StudyAnswer(db.Model):
+    """A student's answer while studying past questions in the portal (practice
+    or a timed quiz). Every try is kept: the latest per question drives "my
+    mistakes", and all of them drive per-topic accuracy."""
+    __tablename__ = 'study_answers'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)
+    question_id = db.Column(db.Integer, db.ForeignKey('mock_jamb_questions.id', ondelete='CASCADE'),
+                            nullable=False, index=True)
+    subject_id = db.Column(db.Integer, index=True)
+    selected = db.Column(db.String(1))           # A–D; empty for a self-marked theory question
+    is_correct = db.Column(db.Boolean, default=False)
+    mode = db.Column(db.String(10))              # 'practice' | 'quiz' | 'theory'
+    created_at = db.Column(db.DateTime, default=datetime.now, index=True)
+
+
+class StudyBookmark(db.Model):
+    """A past question a student saved to come back to."""
+    __tablename__ = 'study_bookmarks'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)
+    question_id = db.Column(db.Integer, db.ForeignKey('mock_jamb_questions.id', ondelete='CASCADE'),
+                            nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+    __table_args__ = (db.UniqueConstraint('student_id', 'question_id', name='unique_study_bookmark'),)
+
+
 class MockJAMBSyllabus(db.Model):
     """A subject's imported JAMB syllabus (one canonical row per subject).
 
