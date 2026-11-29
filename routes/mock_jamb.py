@@ -1382,6 +1382,14 @@ def _bank_query_filter(subject_id, section=None, topic=None, subtopic=None, year
     return _apply
 
 
+def _jobs_on():
+    from utils import jobs
+    try:
+        return jobs.async_enabled()
+    except Exception:
+        return False
+
+
 def _has_theory(subject_id):
     """Does this subject's bank hold any theory questions (shows the Type filter)?"""
     if not subject_id:
@@ -1515,7 +1523,7 @@ def bank():
                            subject_id=subject_id, section=section, sections=sections,
                            passages=passages, standalone=standalone, coverage=coverage,
                            pagination=pagination, pager=pager, passage_total=passage_total,
-                           filtered_total=filtered_total,
+                           filtered_total=filtered_total, harvest_on_server=_jobs_on(),
                            q_search=q_search, jamb_ok_ids=jamb_ok_ids,
                            topic_tree=_mj_topic_tree(subject_id),
                            filter_options=filter_options,
@@ -2531,14 +2539,28 @@ def bank_scrape_start():
     kind = (request.form.get('kind') or 'objective').strip().lower()
     kinds = {'objective': ['objective'], 'theory': ['theory'],
              'both': ['objective', 'theory']}.get(kind, ['objective'])
-    return jsonify(start_harvest(subjects, exam=exam, year_min=y1, year_max=y2, kinds=kinds))
+    out = start_harvest(subjects, exam=exam, year_min=y1, year_max=y2, kinds=kinds)
+    return jsonify(_harvest_on_server(out))
+
+
+def _harvest_on_server(pub):
+    """With the background worker on, the download runs on the server (the page
+    can be closed); otherwise the page drives it in steps as before."""
+    from utils import jobs
+    from utils.myschool_harvest import queue_harvest_job
+    if pub.get('status') == 'running' and jobs.async_enabled():
+        return queue_harvest_job()
+    return pub
 
 
 @mock_jamb_bp.route('/bank/scrape/step', methods=['POST'])
 @login_required
 @csrf_protect
 def bank_scrape_step():
-    from utils.myschool_harvest import harvest_step
+    from utils.myschool_harvest import harvest_step, get_state, _public
+    st = get_state()
+    if st and st.get('runner') == 'server':
+        return jsonify(_public(st))      # the background worker is doing it
     return jsonify(harvest_step(max_questions=6))
 
 
@@ -2555,13 +2577,17 @@ def bank_scrape_stop():
 @csrf_protect
 def bank_scrape_resume():
     from utils.myschool_harvest import resume_harvest
-    return jsonify(resume_harvest())
+    return jsonify(_harvest_on_server(resume_harvest()))
 
 
 @mock_jamb_bp.route('/bank/scrape/status')
 @login_required
 def bank_scrape_status():
-    from utils.myschool_harvest import _public, get_state
+    from utils.myschool_harvest import _public, get_state, ensure_harvest_job
+    try:
+        ensure_harvest_job()          # restart a server download the worker lost
+    except Exception:
+        db.session.rollback()
     return jsonify(_public(get_state()))
 
 

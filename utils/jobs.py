@@ -111,7 +111,7 @@ _STUCK_MINUTES = 10
 # resume it (drain() only ever picks up 'queued' rows). Other handlers either
 # finish quickly or (like bank_local_tag) commit progress regularly, so a
 # crash there is caught by the next queued row rather than an orphaned one.
-_WATCHDOG_KINDS = ('bank_batch_retag',)
+_WATCHDOG_KINDS = ('bank_batch_retag', 'bank_harvest')
 
 
 def reap_stuck(stale_minutes=_STUCK_MINUTES, kinds=_WATCHDOG_KINDS):
@@ -293,3 +293,12 @@ def _handle_bank_batch_retag(job, subject_id=None, model='', year=None, exam_bod
         return {'phase': 'processing', 'batch_id': batch_id, 'attempt': attempt}
     job.message = 'Claude batch still processing after many checks — results can be applied later.'
     return {'phase': 'timeout', 'batch_id': batch_id}
+
+
+
+@register('bank_harvest')
+def _handle_bank_harvest(job, **_):
+    """Download questions from myschool.ng in the background (see
+    utils.myschool_harvest.run_harvest_job): a slice of work, then the next."""
+    from utils.myschool_harvest import run_harvest_job
+    return run_harvest_job(job)

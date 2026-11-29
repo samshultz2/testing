@@ -367,3 +367,55 @@ def test_theory_answer_as_downloaded_picture_in_box_text_in_nuxt_data():
     assert lines == ['[img: https://myschool.ng/storage/classroom_answers/lDp1.png]',
                      'a(i) Σfx = 167', 'Mean = \\(\\frac{167}{32}\\) = 5.22']
     assert p['image_url'] is None                     # the answer's picture is not the question's
+
+
+def test_download_runs_on_server_when_jobs_worker_is_on(app, auth_client, monkeypatch):
+    """With the background worker on, Start hands the download to a server job
+    (the page can close); each job works a slice then queues the next; Stop
+    ends it; a lost job is re-queued when the page checks status."""
+    from models import BackgroundJob
+    from utils import myschool as ms, myschool_harvest as mh, jobs
+    from tests.test_myschool import _fixture
+    monkeypatch.setenv('ASYNC_JOBS', '1')
+    app.config['ASYNC_JOBS'] = True
+    monkeypatch.setattr(ms, 'fetch', lambda url, session, retries=3: _fixture('Q%s?' % url.split('/')[-1].split('?')[0]))
+    monkeypatch.setattr(ms, 'list_question_ids', lambda *a, **k: [str(i) for i in range(500, 512)])
+    monkeypatch.setattr(ms, '_session', lambda: None)
+    with app.app_context():
+        s = Subject(name='Physics ' + uuid.uuid4().hex[:4], is_active=True); db.session.add(s); db.session.commit()
+        sid = s.id
+        BackgroundJob.query.filter_by(kind='bank_harvest').delete(); db.session.commit()
+    tok = auth_csrf(auth_client)
+    r = auth_client.post('/mock-jamb/bank/scrape/start', data={'_csrf_token': tok, 'subject_ids': str(sid),
+                                                               'exam': 'waec', 'year_from': '2019', 'year_to': '2020'})
+    pub = r.get_json()
+    assert pub['runner'] == 'server' and pub['status'] == 'running'
+    # the page's step call no longer drives it
+    assert auth_client.post('/mock-jamb/bank/scrape/step', data={'_csrf_token': tok}).get_json()['added'] == 0
+    with app.app_context():
+        job = BackgroundJob.query.filter_by(kind='bank_harvest', status='queued').one()
+        job.status = 'running'; db.session.commit()        # as the worker does before calling it
+        mh.run_harvest_job(job, budget_s=0.01)            # a tiny slice -> queues the next
+        job.status = 'done'; db.session.commit()
+        assert BackgroundJob.query.filter_by(kind='bank_harvest', status='queued').count() == 1
+        for _ in range(10):                                 # the worker keeps going until done
+            nxt = BackgroundJob.query.filter_by(kind='bank_harvest', status='queued').first()
+            if not nxt:
+                break
+            jobs.run_job(nxt.id)
+        st = mh.get_state()
+        assert st['status'] == 'done' and MockJAMBQuestion.query.filter_by(subject_id=sid).count() == 12
+        # a lost job (worker restart) is re-queued when the page checks status
+        st['status'] = 'running'; mh.save_state(st)
+        BackgroundJob.query.filter_by(kind='bank_harvest').delete(); db.session.commit()
+    auth_client.get('/mock-jamb/bank/scrape/status')
+    with app.app_context():
+        assert BackgroundJob.query.filter_by(kind='bank_harvest', status='queued').count() == 1
+    # Stop pauses it; the queued job then does nothing and queues no more
+    auth_client.post('/mock-jamb/bank/scrape/stop', data={'_csrf_token': tok})
+    with app.app_context():
+        jobs.run_job(BackgroundJob.query.filter_by(kind='bank_harvest', status='queued').one().id)
+        assert BackgroundJob.query.filter_by(kind='bank_harvest', status='queued').count() == 0
+        MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+        db.session.delete(db.session.get(Subject, sid)); db.session.commit()
+    app.config['ASYNC_JOBS'] = False

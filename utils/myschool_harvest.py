@@ -396,6 +396,7 @@ def _public(state):
         empty = [s for s in state.get('subjects', []) if found.get(s, 0) == 0]
     return {
         'status': state.get('status', 'none'),
+        'runner': state.get('runner') or 'browser',
         'exam': state.get('exam'),
         'cells_total': total, 'cells_done': done_cells,
         'percent': (round(100 * done_cells / total, 1) if total else 0),
@@ -457,3 +458,63 @@ def refresh_theory(limit=None, restart=False, delay=0.6, report=print, fetch=Non
         if delay and fetch is None:
             time.sleep(delay)
     return out
+
+
+
+# ---- running the download on the server (background jobs worker) ----------
+HARVEST_JOB = 'bank_harvest'
+_JOB_BUDGET_S = 50          # one job works this long, then queues the next
+
+
+def harvest_job_pending():
+    """Is a server download job queued or running right now?"""
+    from models import BackgroundJob
+    try:
+        return BackgroundJob.query.filter(BackgroundJob.kind == HARVEST_JOB,
+                                          BackgroundJob.status.in_(('queued', 'running'))).first() is not None
+    except Exception:
+        return False
+
+
+def queue_harvest_job():
+    """Hand the download to the background worker (one job at a time)."""
+    from utils import jobs
+    state = get_state()
+    if not state or state.get('status') != 'running':
+        return _public(state)
+    state['runner'] = 'server'
+    save_state(state)
+    if not harvest_job_pending():
+        jobs.enqueue(HARVEST_JOB, {})
+    return _public(get_state())
+
+
+def ensure_harvest_job():
+    """Self-heal: a server download marked running with no job behind it (the
+    worker restarted mid-run) gets a new job. Called when the page checks status."""
+    state = get_state()
+    if state and state.get('status') == 'running' and state.get('runner') == 'server' \
+            and not harvest_job_pending():
+        from utils import jobs
+        jobs.enqueue(HARVEST_JOB, {})
+        return True
+    return False
+
+
+def run_harvest_job(job, budget_s=_JOB_BUDGET_S):
+    """One background slice: download for ``budget_s`` seconds, then queue the
+    next slice while the download is still running (Stop pauses it)."""
+    import time
+    from models import db
+    from utils import jobs
+    start = time.monotonic()
+    pub = _public(get_state())
+    while pub.get('status') == 'running' and time.monotonic() - start < budget_s:
+        pub = harvest_step(max_questions=6)
+    job.progress, job.total = pub.get('cells_done', 0), pub.get('cells_total', 0)
+    job.message = '%s added · %s/%s subject-years' % (pub.get('added', 0), pub.get('cells_done', 0),
+                                                      pub.get('cells_total', 0))
+    db.session.commit()
+    if pub.get('status') == 'running':
+        jobs.enqueue(HARVEST_JOB, {}, branch_id=job.branch_id)
+    return {'status': pub.get('status'), 'added': pub.get('added', 0)}

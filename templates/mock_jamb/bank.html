@@ -505,7 +505,7 @@
   <details class="qb-tool" id="qbDownload">
     <summary><span class="ic"><i class="fas fa-cloud-arrow-down" aria-hidden="true"></i></span><span class="tt"><b>Download from myschool.ng</b><small>Pick subjects and years; it saves straight to the bank</small></span><i class="fas fa-chevron-right ch" aria-hidden="true"></i></summary>
     <div class="tb">
-      <p>Downloads past questions for the ticked subjects across the chosen years, skipping duplicates. Each question is tagged with its section, topic and year. It runs in steps in your browser, so you can stop and resume at any time. Keep this tab open while it runs. Questions that <em>rely</em> on a diagram we can't fetch are saved but <strong>held out of exams</strong> until you add the picture.</p>
+      <p>Downloads past questions for the ticked subjects across the chosen years, skipping duplicates. Each question is tagged with its section, topic and year. {% if harvest_on_server %}It runs <strong>on the server</strong>: once started you can leave this page or close your phone, and come back to see how far it got. Stop and resume at any time.{% else %}It runs in steps in your browser, so you can stop and resume at any time. Keep this tab open while it runs.{% endif %} Questions that <em>rely</em> on a diagram we can't fetch are saved but <strong>held out of exams</strong> until you add the picture.</p>
       <p id="scSchoolNote" hidden><i class="fas fa-shield-halved" aria-hidden="true"></i> WAEC and NECO questions are saved to the bank tagged with their exam, and are <strong>not used in JAMB mocks</strong> unless you tick that exam on a mock's Paper blueprint page. Theory questions (with their model answers) never go into a JAMB mock.</p>
       <p><i class="fas fa-circle-info" aria-hidden="true"></i> myschool draws most diagrams with JavaScript, so this download rarely captures them. For diagram-heavy subjects, run the local <code>waec_scraper.py --images</code> and paste its output.</p>
       <div class="form-row" style="align-items:flex-end;">
@@ -585,6 +585,8 @@
         elWrap.style.display = 'block';
         elBar.style.width = (s.percent || 0) + '%';
         elStatus.textContent = ({running:'Downloading…', paused:'Paused', done:'Done ✓'}[s.status] || s.status);
+        if (s.status === 'running' && s.runner === 'server')
+            elStatus.innerHTML = '<i class="fas fa-server" aria-hidden="true"></i> Downloading on the server — you can leave this page';
         elCounts.textContent = counts(s) + '  (' + (s.cells_done||0) + '/' + (s.cells_total||0) + ' subject-years)';
         elCurrent.textContent = s.current ? (' · now: ' + s.current.subject + ' ' + s.current.year) : '';
         var msg = s.last_error || '';
@@ -613,6 +615,20 @@
         }, 1000);
     }
     function stopTick(){ if(tick){ clearInterval(tick); tick = null; } }
+    // Server download (background worker): just watch progress; the page can close.
+    var watchTimer = null;
+    function watch(){
+        clearTimeout(watchTimer);
+        fetch(U.status, {credentials: 'same-origin'}).then(function(r){ return r.json(); }).then(function(s){
+            render(s);
+            if (s.status === 'running' && s.runner === 'server') watchTimer = setTimeout(watch, 4000);
+        }).catch(function(){ watchTimer = setTimeout(watch, 8000); });
+    }
+    function go(s){
+        render(s);
+        if (s.status !== 'running') return;
+        if (s.runner === 'server') { running = false; watch(); } else { running = true; loop(); }
+    }
     function loop(){
         if(!running){ stopTick(); return; }
         heartbeat();
@@ -679,15 +695,18 @@
         post(U.start, body).then(function(s){
             elStart.disabled = false; elStart.innerHTML = label;
             if(s.error){ elError.textContent = s.error; render(lastState); return; }
-            running = true; render(s); loop();
+            go(s);
         }).catch(function(){
             elStart.disabled = false; elStart.innerHTML = label; render(lastState);
             elError.textContent = 'Could not start the download — check your connection and try again.';
         });
     });
-    elResume.addEventListener('click', function(){ post(U.resume).then(function(s){ if(s.error){ elError.textContent = s.error; return; } running = true; render(s); loop(); }); });
-    elStop.addEventListener('click', function(){ running = false; post(U.stop).then(render); });
-    fetch(U.status).then(function(r){ return r.json(); }).then(render).catch(function(){});
+    elResume.addEventListener('click', function(){ post(U.resume).then(function(s){ if(s.error){ elError.textContent = s.error; return; } go(s); }); });
+    elStop.addEventListener('click', function(){ running = false; clearTimeout(watchTimer); post(U.stop).then(render); });
+    // on load: a server download already running is shown live (a browser one waits for Resume)
+    fetch(U.status).then(function(r){ return r.json(); }).then(function(s){
+        if (s.status === 'running' && s.runner === 'server') go(s); else render(s);
+    }).catch(function(){});
 })();
 </script>
 {% endif %}
