@@ -105,6 +105,8 @@
 .qb-subj{display:flex;flex-wrap:wrap;gap:.35rem}
 .qb-subj label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--border-color);border-radius:999px;padding:.3rem .7rem;font-size:.8rem;cursor:pointer}
 .qb-subj label:has(input:checked){border-color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,var(--bg-card))}
+.qb-prog-h{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.35rem;font-size:.86rem;font-variant-numeric:tabular-nums}
+.qb-prog-h b{font-size:1.05rem}
 .qb-prog{height:10px;border-radius:999px;background:var(--gray-100);overflow:hidden}
 .qb-prog i{display:block;height:100%;width:0;background:var(--primary);transition:width .3s}
 .qb-pager{display:flex;gap:.5rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:.9rem;border-top:1px solid var(--border-light,var(--border-color))}
@@ -532,7 +534,8 @@
         <button type="button" id="scStop" class="rs-btn ghost danger" style="display:none;"><i class="fas fa-pause" aria-hidden="true"></i> Stop</button>
       </div>
       <div id="scProgressWrap" style="display:none;">
-        <div class="qb-prog"><i id="scBar"></i></div>
+        <div class="qb-prog-h"><b id="scPct">0%</b><span id="scEta" class="rs-muted"></span></div>
+        <div class="qb-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scProg"><i id="scBar"></i></div>
         <div style="margin-top:.45rem;font-size:.84rem"><strong id="scStatus">—</strong> · <span id="scCounts">0 added</span> <span id="scCurrent" class="rs-muted"></span></div>
       </div>
       <div id="scError" role="alert" style="color:var(--warning);margin-top:.3rem;font-size:.84rem"></div>
@@ -583,12 +586,20 @@
         lastState = s;
         if(!s || s.status === 'none'){ elWrap.style.display='none'; buttons(s); return; }
         elWrap.style.display = 'block';
-        elBar.style.width = (s.percent || 0) + '%';
+        var pct = s.percent || 0;
+        elBar.style.width = pct + '%';
+        document.getElementById('scPct').textContent = (pct >= 10 ? Math.round(pct) : pct) + '%';
+        document.getElementById('scProg').setAttribute('aria-valuenow', Math.round(pct));
+        var eta = s.eta_s, etaTxt = '';
+        if (s.status === 'running' && eta != null) etaTxt = eta < 90 ? 'about a minute left' : eta < 3600 ? 'about ' + Math.round(eta / 60) + ' min left' : 'about ' + (eta / 3600).toFixed(1).replace('.0', '') + ' h left';
+        else if (s.status === 'running') etaTxt = 'working out time left…';
+        document.getElementById('scEta').textContent = etaTxt;
         elStatus.textContent = ({running:'Downloading…', paused:'Paused', done:'Done ✓'}[s.status] || s.status);
         if (s.status === 'running' && s.runner === 'server')
             elStatus.innerHTML = '<i class="fas fa-server" aria-hidden="true"></i> Downloading on the server — you can leave this page';
         elCounts.textContent = counts(s) + '  (' + (s.cells_done||0) + '/' + (s.cells_total||0) + ' subject-years)';
-        elCurrent.textContent = s.current ? (' · now: ' + s.current.subject + ' ' + s.current.year) : '';
+        elCurrent.textContent = s.current ? (' · now: ' + s.current.subject + ' ' + s.current.year
+            + (s.cell_total ? ' (question ' + Math.min(s.cell_done + 1, s.cell_total) + ' of ' + s.cell_total + ')' : '')) : '';
         var msg = s.last_error || '';
         if(!msg && s.status === 'done' && s.empty_subjects && s.empty_subjects.length){
             msg = 'No ' + (s.exam||'JAMB').toUpperCase() + ' questions on myschool for: '

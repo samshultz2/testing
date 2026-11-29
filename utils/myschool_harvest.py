@@ -79,6 +79,7 @@ def start_harvest(subjects, exam='jamb', year_min=None, year_max=None, max_pages
     state = {
         'status': 'running' if cells else 'done',
         'exam': exam, 'kinds': kinds, 'cells': cells, 'ci': 0, 'ids': None,
+        'run_since': timeutil.now().isoformat(timespec='seconds'), 'run_base_s': 0, 'seen': 0,
         'max_pages': int(max_pages), 'current': None,
         'per_subject': {}, 'found': {}, 'last_error': '',
         'subjects': sorted({c['subject'] for c in cells}),
@@ -322,6 +323,8 @@ def harvest_step(max_questions=6):
     state = get_state()
     if not state or state.get('status') != 'running':
         return _public(state)
+    if not state.get('run_since'):           # a download started before the clock existed
+        state['run_since'] = timeutil.now().isoformat(timespec='seconds')
     session = ms._session()
     processed = 0
     try:
@@ -347,13 +350,17 @@ def harvest_step(max_questions=6):
                         max_pages=state.get('max_pages', 60), delay=0.3, kind=kind)
                 found = state.setdefault('found', {})
                 found[cell['subject']] = found.get(cell['subject'], 0) + len(state['ids'])
+                state['cell_total'] = len(state['ids'])       # for a bar that moves per question
             if not state['ids']:
                 state['ci'] += 1
                 state['ids'] = None
+                state['cell_total'] = 0
+                state['seen'] = state.get('seen', 0)
                 continue
             qid = state['ids'].pop(0)
             _process_one(cell, qid, state, session)
             processed += 1
+            state['seen'] = state.get('seen', 0) + 1
         state['last_error'] = ''
     except Exception as exc:                     # network hiccup → pausable
         from models import db
@@ -369,6 +376,8 @@ def pause_harvest():
     state = get_state()
     if state and state.get('status') == 'running':
         state['status'] = 'paused'
+        state['run_base_s'] = _elapsed(state)
+        state['run_since'] = None
         save_state(state)
     return _public(state)
 
@@ -378,8 +387,22 @@ def resume_harvest():
     if state and state.get('status') == 'paused':
         state['status'] = 'running'
         state['last_error'] = ''
+        state['run_since'] = timeutil.now().isoformat(timespec='seconds')
         save_state(state)
     return _public(state)
+
+
+def _elapsed(state):
+    """Seconds spent downloading so far (pauses don't count)."""
+    import datetime as _dt
+    base = float(state.get('run_base_s') or 0)
+    since = state.get('run_since')
+    if since and state.get('status') == 'running':
+        try:
+            base += max(0.0, (timeutil.now() - _dt.datetime.fromisoformat(since)).total_seconds())
+        except Exception:
+            pass
+    return base
 
 
 def _public(state):
@@ -394,12 +417,30 @@ def _public(state):
     empty = []
     if state.get('status') == 'done':
         empty = [s for s in state.get('subjects', []) if found.get(s, 0) == 0]
+    # Progress moves per QUESTION: finished subject-years plus the share of the
+    # current one done (its question count is known once its list is read).
+    frac = 0.0
+    if state.get('status') == 'done':
+        frac_done = 1.0
+    else:
+        ct = int(state.get('cell_total') or 0)
+        left = len(state.get('ids') or [])
+        if ct and done_cells < total:
+            frac = (ct - left) / ct
+        frac_done = ((done_cells + frac) / total) if total else 0.0
+    cell_done = (int(state.get('cell_total') or 0) - len(state.get('ids') or [])) if state.get('ids') is not None else 0
+    eta = None
+    el = _elapsed(state)
+    if state.get('status') == 'running' and 0.02 <= frac_done < 1 and el > 20:
+        eta = int(el * (1 - frac_done) / frac_done)
     return {
         'status': state.get('status', 'none'),
         'runner': state.get('runner') or 'browser',
         'exam': state.get('exam'),
         'cells_total': total, 'cells_done': done_cells,
-        'percent': (round(100 * done_cells / total, 1) if total else 0),
+        'percent': round(100 * frac_done, 1),
+        'cell_done': cell_done, 'cell_total': int(state.get('cell_total') or 0),
+        'seen': state.get('seen', 0), 'elapsed_s': int(el), 'eta_s': eta,
         'added': state.get('added', 0), 'duplicates': state.get('duplicates', 0),
         'skipped': state.get('skipped', 0),
         'needs_image': state.get('needs_image', 0),

@@ -419,3 +419,25 @@ def test_download_runs_on_server_when_jobs_worker_is_on(app, auth_client, monkey
         MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
         db.session.delete(db.session.get(Subject, sid)); db.session.commit()
     app.config['ASYNC_JOBS'] = False
+
+
+def test_progress_moves_per_question_with_time_left(app, monkeypatch):
+    from utils import myschool as ms, myschool_harvest as mh
+    from tests.test_myschool import _fixture
+    monkeypatch.setattr(ms, 'fetch', lambda url, session, retries=3: _fixture('P%s?' % url.split('/')[-1].split('?')[0]))
+    monkeypatch.setattr(ms, 'list_question_ids', lambda *a, **k: [str(i) for i in range(900, 910)])
+    monkeypatch.setattr(ms, '_session', lambda: None)
+    with app.app_context():
+        s = Subject(name='Biology ' + uuid.uuid4().hex[:4], is_active=True); db.session.add(s); db.session.commit()
+        mh.start_harvest([{'id': s.id, 'name': s.name}], exam='waec', year_min=2019, year_max=2020)
+        pub = mh.harvest_step(max_questions=4)            # 4 of the first year's 10
+        assert pub['cells_total'] == 2 and pub['cells_done'] == 0
+        assert pub['percent'] == 20.0                      # (0 + 4/10) / 2
+        assert pub['cell_done'] == 4 and pub['cell_total'] == 10
+        st = mh.get_state(); st['run_base_s'] = 100; mh.save_state(st)
+        pub = mh._public(mh.get_state())
+        assert pub['eta_s'] is not None and 350 <= pub['eta_s'] <= 420   # 100s for 20% -> ~400s left
+        paused = mh.pause_harvest()
+        assert paused['eta_s'] is None and paused['elapsed_s'] >= 100
+        MockJAMBQuestion.query.filter_by(subject_id=s.id).delete()
+        db.session.delete(s); db.session.commit()
