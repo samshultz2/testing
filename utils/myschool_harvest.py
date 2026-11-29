@@ -181,7 +181,12 @@ def _process_one(cell, qid, state, session):
         return
     p = ms.parse_detail(html)
     if not p:
-        state['skipped'] += 1
+        # no A–D options: a theory question listed with the objectives — keep it
+        # when this download includes theory
+        if 'theory' in (state.get('kinds') or []):
+            _save_theory(cell, qid, state, html)
+        else:
+            state['skipped'] += 1
         return
 
     # English (and any passage subject): myschool's own instruction block is a more
@@ -261,6 +266,9 @@ def _save_theory(cell, qid, state, html):
     from models import db, MockJAMBQuestion
     from sqlalchemy import func
     from utils import myschool as ms
+    if ms.parse_detail(html):            # has A–D options: an objective page, not theory
+        state['skipped'] += 1
+        return
     p = ms.parse_theory(html)
     if not p or not p.get('stem'):
         state['skipped'] += 1

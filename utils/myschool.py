@@ -1265,6 +1265,27 @@ def _script_text(text, table, marker):
     return f"{marker}({t})" if len(t) > 1 else marker + t
 
 
+def _mathjax_to_tex(soup):
+    """myschool's maths is MathJax output: a deep tree of positioned <span>s
+    (read as text it gives "1x2" for 1/x²) next to the source in
+    ``<script type="math/tex">``. Keep the source as ``\\( … \\)`` (rendered by
+    MathJax here too) and drop the rendered copy."""
+    for sc in soup.find_all("script"):
+        typ = (sc.get("type") or "").lower()
+        if not typ.startswith("math/tex"):
+            continue
+        tex = (sc.string or sc.get_text() or "").strip()
+        if not tex:
+            sc.decompose()
+            continue
+        sc.replace_with("\\[" + tex + "\\]" if "mode=display" in typ else "\\(" + tex + "\\)")
+    for el in soup.select(".MathJax_Preview, .MathJax, .MathJax_Display, .MJX_Assistive_MathML, "
+                          ".MathJax_SVG, .MathJax_CHTML, mjx-container"):
+        if el.parent is not None:
+            el.decompose()
+    return soup
+
+
 def _flatten_scripts(soup):
     """myschool writes powers and chemical formulas with <sup>/<sub>; reading the
     text with spaces turned "x<sup>2</sup>" into "x 2". Swap them for Unicode
@@ -1314,12 +1335,12 @@ def _bolded(el):
     return "font-bold" in (el.get("class") or [])
 
 
-def _mark_bold(soup):
+def _mark_bold(soup, extra_roots=()):
     """Instructions put the key words in bold ("choose the option OPPOSITE IN
     MEANING to…"). Keep that as ``[b]…[/b]`` — only inside the question
     heading and the option rows: elsewhere bold carries meaning for the
     importer itself (the novel box names the book in <strong>)."""
-    roots = list(soup.find_all("h1"))
+    roots = list(soup.find_all("h1")) + [r for r in extra_roots if r is not None]
     for sp in soup.select("span.uppercase"):
         p = sp.find_next("p")
         if p is not None:
@@ -1449,6 +1470,7 @@ def parse_detail(html):
     """
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(html, "html.parser")
+    _mathjax_to_tex(soup)
     _flatten_scripts(soup)
     _mark_underlines(soup)
     _mark_bold(soup)
@@ -1630,47 +1652,64 @@ def _block_text(el):
     return re.sub(r"\n{3,}", "\n\n", t).strip()
 
 
+def _answer_block(head):
+    """The content that belongs to an "Explanation" heading. On myschool the
+    heading sits alone in a small title row and the answer is the next block
+    after that row, so climb until something follows."""
+    node = head
+    for _ in range(4):
+        sibs = [x for x in node.find_next_siblings() if _block_text(x)]
+        if sibs:
+            return sibs
+        if node.parent is None:
+            break
+        node = node.parent
+    return []
+
+
 def parse_theory(html):
     """Parse a theory question page into ``{stem, answer, image_url, image_svg,
     figure_dependent}`` or None when there's no question. ``answer`` may be ''
     (myschool hasn't one for every question)."""
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(html, "html.parser")
+    _mathjax_to_tex(soup)
     _flatten_scripts(soup)
     _mark_underlines(soup)
-    _mark_bold(soup)
-    soup = BeautifulSoup(str(soup), "html.parser")
-    h1 = soup.find("h1")
+    # the answer head: a short element whose text is just "Explanation" / "Answer"…
+    head = None
+    for el in soup.find_all(["h2", "h3", "h4", "h5", "h6", "strong", "b", "span", "div", "p"]):
+        own = el.get_text(" ", strip=True)
+        if own and len(own) <= 40 and not el.find(["div", "p"]) and _ANSWER_HEAD.match(own) \
+                and not _ANSWER_HEAD.sub("", own).strip():
+            head = el
+            break
+    blocks = _answer_block(head) if head is not None else []
+    _mark_bold(soup, extra_roots=blocks)
+    soup2 = BeautifulSoup(str(soup), "html.parser")
+    # re-find after re-parsing (the bold marks are now plain text)
+    h1 = soup2.find("h1")
     if h1 is None or not h1.get_text(strip=True):
         return None
-    stem_parts = [_block_text(h1)]
-    # (a)/(b) parts myschool sometimes puts right after the heading, up to the answer
-    answer, ans_el = "", None
-    for el in soup.find_all(True):
+    head = None
+    for el in soup2.find_all(["h2", "h3", "h4", "h5", "h6", "strong", "b", "span", "div", "p"]):
         own = el.get_text(" ", strip=True)
-        if not own or len(own) > 60 or el.find(["div", "p"]) or not _ANSWER_HEAD.match(own):
-            continue
-        ans_el = el
-        break
-    if ans_el is not None:
+        if own and len(own) <= 40 and not el.find(["div", "p"]) and _ANSWER_HEAD.match(own) \
+                and not _ANSWER_HEAD.sub("", own).strip():
+            head = el
+            break
+    answer = ""
+    if head is not None:
         parts = []
-        head_rest = _ANSWER_HEAD.sub("", ans_el.get_text(" ", strip=True)).strip()
-        if head_rest:
-            parts.append(head_rest)
-        for sib in ans_el.find_next_siblings():
-            if sib.find(["h1"]) or (sib.name and sib.name.startswith("h") and not _ANSWER_HEAD.match(sib.get_text(" ", strip=True))):
-                break
-            t = _block_text(sib)
+        for b in _answer_block(head):
+            t = _block_text(b)
             if re.match(r"^(contributions?|comments?|discussion|report)\b", t, re.I):
                 break
-            if t:
-                parts.append(t)
-        if not parts and ans_el.parent is not None:
-            t = _block_text(ans_el.parent)
-            parts.append(_ANSWER_HEAD.sub("", t, count=1).strip())
+            parts.append(t)
         answer = "\n".join(p for p in parts if p).strip()
-    for sib in h1.find_next_siblings():
-        if sib is ans_el or (ans_el is not None and ans_el in sib.descendants):
+    stem_parts = [_block_text(h1)]
+    for sib in h1.find_next_siblings():          # (a)/(b) parts right after the heading
+        if head is not None and (sib is head or head in sib.descendants):
             break
         if sib.select_one("span.uppercase"):
             break
@@ -1678,8 +1717,8 @@ def parse_theory(html):
         if t and len(t) < 3000 and not _ANSWER_HEAD.match(t):
             stem_parts.append(t)
     stem = "\n".join(p for p in stem_parts if p).strip()
-    stem = clean(stem.replace("\n", " \x00 ")).replace(" \x00 ", "\n").replace("\x00", "\n")
-    image_url, data_uri, svg, _debug = _find_figure(soup, h1, None)
+    stem = "\n".join(clean(line) for line in stem.split("\n") if line.strip())
+    image_url, data_uri, svg, _debug = _find_figure(soup2, h1, None)
     if image_url and image_url.startswith("//"):
         image_url = "https:" + image_url
     if image_url and image_url.startswith("/"):

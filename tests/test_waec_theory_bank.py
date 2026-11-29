@@ -135,3 +135,68 @@ def test_harvest_saves_theory_tagged(app, monkeypatch):
         assert st.get('kinds') == ['objective']
         MockJAMBQuestion.query.filter_by(subject_id=s.id).delete()
         db.session.delete(s); db.session.commit()
+
+
+_MJ = ('<span class="MathJax_Preview" style="display:none;"></span><span class="MathJax" id="MathJax-Element-120-Frame">'
+       '<nobr aria-hidden="true"><span class="math"><span class="mn">1</span><span class="mi">x</span>'
+       '<span class="mn">2</span></span></nobr><span class="MJX_Assistive_MathML" role="presentation"><math>'
+       '<mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></math></span></span>'
+       '<script type="math/tex" id="MathJax-Element-120">\\frac{1}{x^2}</script>')
+
+
+def _real_page(answer_html):
+    return ('<div><h1 class="mb-6 text-xl font-semibold">Write an article for your school magazine.</h1></div>'
+            '<div class="bg-surface px-4 py-3 rounded-xl flex-1 space-y-1"><div class="flex justify-between items-center">'
+            '<h4 class="font-semibold fancy-text text-sm"> Explanation </h4><!----></div><!---->'
+            '<p class="text-tx_secondary">' + answer_html + '</p></div>')
+
+
+def test_parse_theory_real_myschool_explanation():
+    """The answer box as myschool.ng renders it: the 'Explanation' heading in its
+    own title row, the answer in the next block, bold paragraphs kept."""
+    from utils import myschool as ms
+    p = ms.parse_theory(_real_page(
+        '<p><strong>REVIVING THE HEARTBEAT OF LEARNING: THE CASE FOR SCHOOL CLUBS AND SOCIETIES</strong></p>\n\n'
+        '<p><strong>By: Oluoma Chidi</strong></p>\n\n<p>In the modern educational landscape, there is a growing, '
+        'dangerous tendency&nbsp;to view schools solely as "grade factories."</p>\n\n<p>Firstly, clubs and societies...</p>'))
+    assert p['stem'] == 'Write an article for your school magazine.'
+    lines = [x for x in p['answer'].split('\n') if x]
+    assert lines[0] == '[b]REVIVING THE HEARTBEAT OF LEARNING: THE CASE FOR SCHOOL CLUBS AND SOCIETIES[/b]'
+    assert lines[1] == '[b]By: Oluoma Chidi[/b]'
+    assert 'dangerous tendency to view schools' in p['answer'] and 'Firstly, clubs' in p['answer']
+
+
+def test_parse_theory_keeps_mathjax_as_tex():
+    """myschool's maths is rendered MathJax; the source formula is kept."""
+    from utils import myschool as ms
+    p = ms.parse_theory(_real_page('<p>a.&nbsp;y = c + k(' + _MJ + ') where c and k are constant</p>\n\n'
+                                   '<p>b.&nbsp;when x = 1, y = 11</p>'))
+    a = [x for x in p['answer'].split('\n') if x]
+    assert a[0] == 'a. y = c + k(\\(\\frac{1}{x^2}\\)) where c and k are constant'
+    assert a[1] == 'b. when x = 1, y = 11'
+    # objective pages get the same treatment
+    from tests.test_myschool import _fixture
+    q = ms.parse_detail(_fixture('Simplify ' + _MJ))
+    assert q['stem'] == 'Simplify \\(\\frac{1}{x^2}\\)'
+
+
+def test_theory_pass_skips_objective_pages_and_objective_pass_keeps_theory(app, monkeypatch):
+    from utils import myschool as ms, myschool_harvest as mh
+    from tests.test_myschool import _fixture
+    pages = {'1': _fixture('An objective question?'), '2': _real_page('<p>The model answer.</p>')}
+    monkeypatch.setattr(ms, 'fetch', lambda url, session, retries=3: pages[url.split('/')[-1].split('?')[0]])
+    monkeypatch.setattr(ms, 'list_question_ids', lambda *a, **k: ['1', '2'])
+    monkeypatch.setattr(ms, '_session', lambda: None)
+    with app.app_context():
+        s = Subject(name='English ' + uuid.uuid4().hex[:4], is_active=True); db.session.add(s); db.session.commit()
+        mh.start_harvest([{'id': s.id, 'name': s.name}], exam='waec', year_min=2020, year_max=2020,
+                         kinds=['objective', 'theory'])
+        for _ in range(6):
+            if mh.harvest_step(10)['status'] == 'done':
+                break
+        rows = {q.source_ref: q for q in MockJAMBQuestion.query.filter_by(subject_id=s.id).all()}
+        assert set(rows) == {'1', '2'}                      # each saved once
+        assert rows['1'].question_type in (None, 'objective') and rows['1'].correct_option
+        assert rows['2'].question_type == 'theory' and rows['2'].answer_text == 'The model answer.'
+        MockJAMBQuestion.query.filter_by(subject_id=s.id).delete()
+        db.session.delete(s); db.session.commit()
