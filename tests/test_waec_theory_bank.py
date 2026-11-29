@@ -200,3 +200,39 @@ def test_theory_pass_skips_objective_pages_and_objective_pass_keeps_theory(app, 
         assert rows['2'].question_type == 'theory' and rows['2'].answer_text == 'The model answer.'
         MockJAMBQuestion.query.filter_by(subject_id=s.id).delete()
         db.session.delete(s); db.session.commit()
+
+
+def test_delete_everything_matching_filters_and_selected(app, auth_client, bank):
+    """'Delete all N matching these filters' (e.g. WAEC 2026) and Select mode."""
+    from models import MockJAMBPassage
+    sid, _eid, ids = bank
+    with app.app_context():
+        for i, q in enumerate(MockJAMBQuestion.query.filter_by(subject_id=sid).all()):
+            q.exam_year = '2026' if q.exam_body == 'WAEC' else '2020'
+        p = MockJAMBPassage(subject_id=sid, title='P', body='A passage body ' * 20)
+        db.session.add(p); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=sid, passage_id=p.id, question_text='PASSQ', option_a='a',
+                                        option_b='b', correct_option='A', marks=1, exam_body='WAEC', exam_year='2026'))
+        db.session.commit()
+        pid = p.id
+    html = auth_client.get('/mock-jamb/bank?subject_id=%d&exam_body=WAEC&year=2026' % sid).get_data(as_text=True)
+    assert 'Delete all 3' in html and 'data-qsel="qbSel"' in html and 'class="qsel-box"' in html
+    tok = auth_csrf(auth_client)
+    r = auth_client.post('/mock-jamb/bank/delete-bulk', data={
+        '_csrf_token': tok, 'subject_id': sid, 'scope': 'filtered', 'exam_body': 'WAEC', 'year': '2026',
+        'next': '/mock-jamb/bank?subject_id=%d&exam_body=WAEC&year=2026' % sid})
+    assert r.status_code == 302 and 'exam_body=WAEC' in r.headers['Location']
+    with app.app_context():
+        left = {q.question_text.split()[0] for q in MockJAMBQuestion.query.filter_by(subject_id=sid).all()}
+        assert left == {'JAMBQ', 'BOTHQ', 'NONEQ', 'NECOQ'}            # WAEC 2026 (incl. theory + passage) gone
+        assert db.session.get(MockJAMBPassage, pid) is None            # its emptied passage too
+    # no filters -> refused (that's what "Everything" is for)
+    auth_client.post('/mock-jamb/bank/delete-bulk', data={'_csrf_token': tok, 'subject_id': sid, 'scope': 'filtered'})
+    with app.app_context():
+        assert MockJAMBQuestion.query.filter_by(subject_id=sid).count() == 4
+    # Select mode: tick two
+    auth_client.post('/mock-jamb/bank/delete-selected', data={'_csrf_token': tok, 'ids': [ids['JAMBQ'], ids['NECOQ']],
+                                                              'next': '/mock-jamb/bank?subject_id=%d' % sid})
+    with app.app_context():
+        left = {q.question_text.split()[0] for q in MockJAMBQuestion.query.filter_by(subject_id=sid).all()}
+        assert left == {'BOTHQ', 'NONEQ'}

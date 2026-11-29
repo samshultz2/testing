@@ -3,10 +3,11 @@
    delete forms) and its toolbar; qsel_check() is a card's checkbox, bound to
    that form with the HTML `form` attribute. Checkboxes only show once
    "Select" is tapped; the list container needs data-qsel="<form id>". #}
-{% macro qsel_bar(form_id, action, verb='Delete', confirm_tail="This can't be undone.") -%}
+{% macro qsel_bar(form_id, action, verb='Delete', confirm_tail="This can't be undone.", hidden=None) -%}
 <form method="post" action="{{ action }}" id="{{ form_id }}" class="qsel" data-verb="{{ verb }}" data-tail="{{ confirm_tail }}"
       data-confirm="{{ verb }} the selected questions? {{ confirm_tail }}">
   <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  {% for k, v in (hidden or {}).items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
   <button type="button" class="qsel-start" data-qsel-start><i class="fas fa-check-double" aria-hidden="true"></i> Select</button>
   <div class="qsel-bar" hidden>
     <label class="qsel-all"><input type="checkbox" data-qsel-all> All on this page</label>

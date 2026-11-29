@@ -1094,7 +1094,7 @@ _SUBSECTION_ENDPOINTS = {
                                'mock_jamb.bank_import', 'mock_jamb.bank_assign_novel',
                                'mock_jamb.bank_uncoded_assign'},
         'mock_jamb_bank_delete': {'mock_jamb.bank_delete_passage', 'mock_jamb.bank_delete_question',
-                                 'mock_jamb.bank_delete_bulk'},
+                                 'mock_jamb.bank_delete_bulk', 'mock_jamb.bank_delete_selected'},
         'mock_jamb_bank_syllabus_view': {'mock_jamb.bank_syllabus'},
         'mock_jamb_bank_syllabus_edit': {'mock_jamb.bank_syllabus_import', 'mock_jamb.bank_syllabus_retag',
                                         'mock_jamb.bank_syllabus_batch_retag',

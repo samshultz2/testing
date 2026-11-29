@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "cbt/_select.html" import qsel_bar, qsel_check, qsel_assets with context %}
 {% from "mock_jamb/_figure.html" import qfig, qfig_js with context %}
 {% from "mock_jamb/_subject_picker.html" import subject_picker, subject_picker_assets with context %}
 {% from "results/_board_shell.html" import bx_head, bx_menu with context %}
@@ -66,6 +67,17 @@
 .qb-ans-b{padding:0 .75rem .7rem;font-size:.9rem;line-height:1.6;white-space:pre-line}
 .qb-ans-none{margin:.4rem 0 0;font-size:.82rem;color:var(--text-muted)}
 .qb-tag.theory{background:color-mix(in srgb,#7c3aed 12%,var(--bg-card));color:#7c3aed}
+.qb-selbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem .8rem}
+.qb-selbar .qsel{flex:1}
+.qb-delall{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0}
+.qb-delall-n{font-size:.88rem;color:var(--text-secondary)}
+.qb-selbar.on .qb-delall{display:none}
+.qb-selroot{display:contents}
+.qb-q .qsel-box{margin-top:.25rem}
+.qb-selroot.on .qb-q{cursor:pointer}
+.qb-selroot.on .qb-acts,.qb-selroot.on .qb-n{display:none}
+.qb-selroot.on .qb-q.picked{background:color-mix(in srgb,var(--primary) 7%,var(--bg-card))}
+@media (max-width:759px){.rs-card.qb-selbar.qsel-wrap.on{position:fixed;left:.6rem;right:.6rem;top:auto;bottom:calc(76px + env(safe-area-inset-bottom));z-index:40;box-shadow:0 8px 28px rgba(15,23,42,.18)}}
 .qb-phead{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin:.2rem .1rem -.2rem}.qb-phead h3{margin:0;font-size:1rem;display:flex;gap:.45rem;align-items:center}.qb-phead h3 i{color:var(--primary)}
 .qb-ph{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.75rem 1rem;background:var(--gray-50)}
 .qb-ph strong{flex:1;min-width:8rem}
@@ -262,7 +274,8 @@
 {%- endmacro %}
 
 {% macro show_q(q, n) -%}
-<article class="qb-q">
+<article class="qb-q qsel-item">
+  {% if can_del %}{{ qsel_check('qbSel', q.id, 'question ' ~ n) }}{% endif %}
   <span class="qb-n">{{ n }}</span>
   <div class="qb-body">
     <div class="qb-tx{{ ' pre' if q.question_type == 'theory' }}">{{ q.question_text | question_html }}</div>
@@ -297,6 +310,28 @@
   </div>{% endif %}
 </article>
 {%- endmacro %}
+
+  {# ---- Select & delete: ticked questions, or everything the filters match ---- #}
+  {% set list_args = {'subject_id': subject_id, 'section': section, 'q': q_search or none, 'topic': f_topic or none, 'subtopic': f_subtopic or none, 'year': f_year or none, 'exam_body': f_body or none, 'qtype': f_type or none} %}
+  {% if can_del and subject and (standalone or passages) %}
+  <div class="rs-card qb-selbar qsel-wrap">
+    {% if filtered_total %}
+    <form method="post" action="{{ url_for('mock_jamb.bank_delete_bulk') }}" class="qb-delall qsel-hide"
+          data-confirm="Delete all {{ filtered_total }} {{ subject.name }} question{{ '' if filtered_total == 1 else 's' }} matching these filters{% if f_body %} ({{ f_body }}{% if f_year %} {{ f_year }}{% endif %}){% elif f_year %} ({{ f_year }}){% endif %}? Passages left empty go too. This can't be undone.">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="subject_id" value="{{ subject_id }}">
+      <input type="hidden" name="scope" value="filtered">
+      <input type="hidden" name="next" value="{{ url_for('mock_jamb.bank', **list_args) }}">
+      {% for k, v in [('section', section), ('q', q_search), ('topic', f_topic), ('subtopic', f_subtopic), ('year', f_year), ('exam_body', f_body), ('qtype', f_type)] %}{% if v %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
+      <span class="qb-delall-n"><b>{{ filtered_total }}</b> question{{ '' if filtered_total == 1 else 's' }} match these filters</span>
+      <button class="rs-btn sm danger"><i class="fas fa-trash" aria-hidden="true"></i> Delete all {{ filtered_total }}</button>
+    </form>
+    {% endif %}
+    {{ qsel_bar('qbSel', url_for('mock_jamb.bank_delete_selected'), 'Delete', "This can't be undone.",
+                hidden={'next': url_for('mock_jamb.bank', page=(pager.page if pager else none), **list_args)}) }}
+  </div>
+  {% endif %}
+  <div class="qb-selroot" data-qsel="qbSel">
 
   {# ---- Passages with their questions (paged) ---- #}
   {% if passage_total %}<div class="qb-phead"><h3><i class="fas fa-book-open" aria-hidden="true"></i> Passages ({{ passage_total }}){% if section %} · {{ section|replace('_',' ')|title }}{% endif %}</h3>
@@ -356,6 +391,8 @@
       {{ qform(url_for('mock_jamb.bank_add_question'), none, false) }}
     </details>{% endif %}
   </section>
+
+  </div>{# /qb-selroot #}
 
   {# ---- Tools ---- #}
   <div class="qb-tools">
@@ -506,7 +543,7 @@
 </div>
 {% endblock %}
 
-{% block extra_js %}{% include "mock_jamb/_mathjax.html" %}{{ qfig_js() }}{{ subject_picker_assets() }}{{ novel_picker_assets() }}
+{% block extra_js %}{{ qsel_assets() }}{% include "mock_jamb/_mathjax.html" %}{{ qfig_js() }}{{ subject_picker_assets() }}{{ novel_picker_assets() }}
 {% if subject and can_write_sub("external_exams", "mock_jamb_bank_scrape") %}
 <script nonce="{{ csp_nonce }}">
 (function(){

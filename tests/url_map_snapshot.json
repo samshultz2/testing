@@ -4759,6 +4759,13 @@
 ]
 ],
 [
+"mock_jamb.bank_delete_selected",
+"/mock-jamb/bank/delete-selected",
+[
+"POST"
+]
+],
+[
 "mock_jamb.bank_edit_passage",
 "/mock-jamb/bank/passage/<int:passage_id>/edit",
 [

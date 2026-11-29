@@ -1334,6 +1334,54 @@ def _bank_filter_options(subject_id):
     }
 
 
+def _bank_filter_args(src):
+    """The bank list's filters from request args (or a form): section, topic,
+    sub-topic, year, exam body, question type and search text."""
+    g = lambda k: (src.get(k) or '').strip() or None
+    qtype = g('qtype')
+    return {'section': g('section'), 'topic': g('topic'), 'subtopic': g('subtopic'),
+            'year': g('year'), 'body': g('exam_body'),
+            'qtype': qtype if qtype in ('objective', 'theory') else None, 'q': g('q')}
+
+
+def _bank_query_filter(subject_id, section=None, topic=None, subtopic=None, year=None,
+                       body=None, qtype=None, q=None):
+    """A function applying the bank list's filters to a MockJAMBQuestion query —
+    shared by the page and by 'delete everything matching these filters', so
+    both always mean the same questions."""
+    from utils.coded_topics import label_maps, codes_matching, NOT_CODED
+    coded_filter = subject_id in label_maps({subject_id})[1]
+
+    def _apply(query):
+        if section:
+            query = query.filter(MockJAMBQuestion.section == section)
+        if coded_filter and (topic or subtopic):
+            if topic == NOT_CODED:
+                query = query.filter((MockJAMBQuestion.syllabus_item_code.is_(None))
+                                     | (MockJAMBQuestion.syllabus_item_code == ''))
+            else:
+                codes = codes_matching(subject_id, topic, subtopic) or ['__none__']
+                query = query.filter(MockJAMBQuestion.syllabus_item_code.in_(codes))
+        else:
+            if topic:
+                query = query.filter(MockJAMBQuestion.topic == topic)
+            if subtopic:
+                query = query.filter(MockJAMBQuestion.subtopic == subtopic)
+        if year:
+            query = query.filter(MockJAMBQuestion.exam_year == year)
+        if body:
+            query = query.filter(MockJAMBQuestion.exam_body == body)
+        if qtype == 'theory':
+            query = query.filter(MockJAMBQuestion.question_type == 'theory')
+        elif qtype == 'objective':
+            query = query.filter((MockJAMBQuestion.question_type.is_(None))
+                                 | (MockJAMBQuestion.question_type != 'theory'))
+        if q:
+            query = query.filter(MockJAMBQuestion.question_text.ilike(f'%{q}%'))
+        return query
+    return _apply
+
+
 def _has_theory(subject_id):
     """Does this subject's bank hold any theory questions (shows the Type filter)?"""
     if not subject_id:
@@ -1368,43 +1416,14 @@ def bank():
     passages, standalone, coverage, sections = [], [], None, []
     pagination = pager = None
     passage_total = 0
+    filtered_total = 0
     filter_options = None
     if subject:
         sections = sections_for(subject.name)
         coverage = _bank_coverage(subject)
         filter_options = _bank_filter_options(subject_id)
-        from utils.coded_topics import label_maps, codes_matching, NOT_CODED
-        coded_filter = subject_id in label_maps({subject_id})[1]
-
-        def _apply(query):
-            """Apply the shared bank filters (section/topic/subtopic/year/body/text)
-            to a MockJAMBQuestion query."""
-            if section:
-                query = query.filter(MockJAMBQuestion.section == section)
-            if coded_filter and (f_topic or f_subtopic):
-                if f_topic == NOT_CODED:
-                    query = query.filter((MockJAMBQuestion.syllabus_item_code.is_(None))
-                                         | (MockJAMBQuestion.syllabus_item_code == ''))
-                else:
-                    codes = codes_matching(subject_id, f_topic, f_subtopic) or ['__none__']
-                    query = query.filter(MockJAMBQuestion.syllabus_item_code.in_(codes))
-            else:
-                if f_topic:
-                    query = query.filter(MockJAMBQuestion.topic == f_topic)
-                if f_subtopic:
-                    query = query.filter(MockJAMBQuestion.subtopic == f_subtopic)
-            if f_year:
-                query = query.filter(MockJAMBQuestion.exam_year == f_year)
-            if f_body:
-                query = query.filter(MockJAMBQuestion.exam_body == f_body)
-            if f_type == 'theory':
-                query = query.filter(MockJAMBQuestion.question_type == 'theory')
-            elif f_type == 'objective':
-                query = query.filter((MockJAMBQuestion.question_type.is_(None))
-                                     | (MockJAMBQuestion.question_type != 'theory'))
-            if q_search:
-                query = query.filter(MockJAMBQuestion.question_text.ilike(f'%{q_search}%'))
-            return query
+        _apply = _bank_query_filter(subject_id, section=section, topic=f_topic, subtopic=f_subtopic,
+                                    year=f_year, body=f_body, qtype=f_type, q=q_search)
 
         # Paging keeps every page small (fast on slow networks): 20 questions
         # a page. Passage subjects (English) page their passages too: 4 a page
@@ -1450,6 +1469,12 @@ def bank():
                          MockJAMBQuestion.id)
         pagination = sq.paginate(page=page, per_page=s_per, error_out=False)
         standalone = pagination.items
+        if q_filtered or section:
+            # everything these filters match (stand-alone + passage questions), for
+            # "Delete all N matching these filters"
+            filtered_total = pagination.total + _apply(MockJAMBQuestion.query.filter(
+                MockJAMBQuestion.subject_id == subject_id, MockJAMBQuestion.mock_exam_id.is_(None),
+                MockJAMBQuestion.passage_id.isnot(None))).count()
         pages = max(pagination.pages or 0,
                     ((passage_total + p_per - 1) // p_per) if p_per else 0, 1)
         pager = {'page': min(page, pages), 'pages': pages,
@@ -1490,6 +1515,7 @@ def bank():
                            subject_id=subject_id, section=section, sections=sections,
                            passages=passages, standalone=standalone, coverage=coverage,
                            pagination=pagination, pager=pager, passage_total=passage_total,
+                           filtered_total=filtered_total,
                            q_search=q_search, jamb_ok_ids=jamb_ok_ids,
                            topic_tree=_mj_topic_tree(subject_id),
                            filter_options=filter_options,
@@ -2545,8 +2571,9 @@ def bank_scrape_status():
 def bank_delete_bulk():
     """Bulk-delete stand-alone bank questions for one subject, optionally scoped
     to a source (e.g. old 'aloc' imports), the untagged ones (no topic), or a
-    year — so you can clear a subject and re-download cleanly."""
-    from models import MockJAMBAnswer
+    year — so you can clear a subject and re-download cleanly. Scope 'filtered'
+    deletes whatever the bank list's current filters match (passage questions
+    included)."""
     subject_id = request.form.get('subject_id', type=int)
     subject = db.session.get(Subject, subject_id) if subject_id else None
     if not subject:
@@ -2570,24 +2597,75 @@ def bank_delete_bulk():
         base = base.filter(MockJAMBQuestion.exam_year == yr)
         label = f'year {yr}'
 
+    elif scope == 'filtered':
+        # everything the bank list's current filters show, passage questions included
+        f = _bank_filter_args(request.form)
+        if not any(f.values()):
+            flash('Set a filter first (e.g. exam and year) — this deletes what the filters match.', 'warning')
+            return redirect(_bank_url(subject_id))
+        base = _bank_query_filter(subject_id, **f)(MockJAMBQuestion.query.filter(
+            MockJAMBQuestion.mock_exam_id.is_(None), MockJAMBQuestion.subject_id == subject_id))
+        label = 'matching'
+
     ids = [qid for (qid,) in base.with_entities(MockJAMBQuestion.id).all()]
     if not ids:
         flash('No matching questions to delete.', 'warning')
         return redirect(_bank_url(subject_id))
-    # Delete in chunks (SQLite caps bound variables), clearing dependent answers
-    # first so a question served in a past attempt can still be removed.
-    deleted = 0
-    for i in range(0, len(ids), 400):
-        chunk = ids[i:i + 400]
-        MockJAMBAnswer.query.filter(MockJAMBAnswer.question_id.in_(chunk)).delete(synchronize_session=False)
-        deleted += MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(chunk)).delete(synchronize_session=False)
-    db.session.commit()
+    deleted = _delete_bank_questions(ids)
     from utils.audit import log_action
     log_action('mock_jamb.bank_delete_bulk',
                detail=f'subject={subject_id} scope={label} deleted={deleted}',
                target_type='subject', target_id=subject_id)
     flash(f'Deleted {deleted} {label} question(s) from {subject.name}.', 'success')
-    return redirect(_bank_url(subject_id))
+    nxt = request.form.get('next') or ''
+    return redirect(nxt if nxt.startswith('/mock-jamb/bank') else _bank_url(subject_id))
+
+
+def _delete_bank_questions(ids):
+    """Delete bank questions by id (chunked: SQLite caps bound variables),
+    clearing their saved answers first so a question served in a past attempt
+    can still go, then any bank passage left with no questions. Returns the
+    number deleted."""
+    from models import MockJAMBAnswer
+    pids = {p for (p,) in db.session.query(MockJAMBQuestion.passage_id).filter(
+        MockJAMBQuestion.id.in_(ids[:2000]), MockJAMBQuestion.passage_id.isnot(None)).distinct()}
+    for i in range(2000, len(ids), 2000):
+        pids |= {p for (p,) in db.session.query(MockJAMBQuestion.passage_id).filter(
+            MockJAMBQuestion.id.in_(ids[i:i + 2000]), MockJAMBQuestion.passage_id.isnot(None)).distinct()}
+    deleted = 0
+    for i in range(0, len(ids), 400):
+        chunk = ids[i:i + 400]
+        MockJAMBAnswer.query.filter(MockJAMBAnswer.question_id.in_(chunk)).delete(synchronize_session=False)
+        deleted += MockJAMBQuestion.query.filter(
+            MockJAMBQuestion.id.in_(chunk), MockJAMBQuestion.mock_exam_id.is_(None)).delete(synchronize_session=False)
+    for pid in pids:
+        p = db.session.get(MockJAMBPassage, pid)
+        if p is not None and p.mock_exam_id is None and \
+                not MockJAMBQuestion.query.filter_by(passage_id=pid).first():
+            db.session.delete(p)
+    db.session.commit()
+    return deleted
+
+
+@mock_jamb_bp.route('/bank/delete-selected', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_delete_selected():
+    """Delete the questions ticked in the bank list's Select mode."""
+    ids = sorted({int(x) for x in request.form.getlist('ids') if str(x).isdigit()})
+    rows = (db.session.query(MockJAMBQuestion.id, MockJAMBQuestion.subject_id)
+            .filter(MockJAMBQuestion.id.in_(ids or [-1]), MockJAMBQuestion.mock_exam_id.is_(None)).all())
+    nxt = request.form.get('next') or ''
+    back = nxt if nxt.startswith('/mock-jamb/bank') else _bank_url(rows[0][1] if rows else None)
+    if not rows:
+        flash('Tick the questions to delete first.', 'warning')
+        return redirect(back)
+    deleted = _delete_bank_questions([r[0] for r in rows])
+    from utils.audit import log_action
+    log_action('mock_jamb.bank_delete_selected', detail=f'deleted={deleted}',
+               target_type='subject', target_id=rows[0][1])
+    flash(f'Deleted {deleted} question(s) from the bank.', 'success')
+    return redirect(back)
 
 
 @mock_jamb_bp.route('/bank/needs-images')
