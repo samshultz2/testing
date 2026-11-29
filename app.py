@@ -465,9 +465,39 @@ def create_app(config_class=None):
         if request.endpoint == 'static' and resp.status_code == 200:
             if request.args.get('v'):
                 resp.headers['Cache-Control'] = 'public, max-age=31536000, immutable'
+            elif request.path.startswith('/static/vendor/'):
+                # Third-party libraries (and the fonts/sounds they fetch by a
+                # fixed path) change only on a dependency bump: a week's TTL
+                # saves the per-page revalidation round trip on slow networks.
+                resp.headers['Cache-Control'] = 'public, max-age=604800'
             else:
-                resp.headers.setdefault('Cache-Control', 'public, max-age=3600')
+                # Flask's send_file stamps 'no-cache' (revalidate every load);
+                # replace it with the intended short public TTL.
+                resp.headers['Cache-Control'] = 'public, max-age=3600'
         return resp
+
+    _static_mtimes = {}
+
+    @app.url_defaults
+    def _version_static_urls(endpoint, values):
+        """Every url_for('static', ...) gets ?v=<mtime>, so templates that
+        don't use bundle_url() still get year-long immutable caching (a changed
+        file gets a new URL). Cached per process: a deploy restarts it."""
+        if endpoint != 'static' or 'v' in values:
+            return
+        fn = values.get('filename')
+        if not fn:
+            return
+        v = _static_mtimes.get(fn)
+        if v is None:
+            try:
+                v = int(os.path.getmtime(os.path.join(app.static_folder, fn)))
+            except (OSError, TypeError, ValueError):
+                v = 0
+            if os.environ.get('POSYHUB_TESTING') != '1' and not app.debug:
+                _static_mtimes[fn] = v
+        if v:
+            values['v'] = v
 
     # Background jobs (scheduled-message dispatch + daily backup) run in-process
     # by default — correct for a single worker. When scaling to multiple gunicorn
@@ -545,12 +575,9 @@ def create_app(config_class=None):
             the next deploy instead of serving a stale copy."""
             import os
             from flask import url_for as _url_for
-            url = _url_for('static', filename=filename)
-            try:
-                path = os.path.join(app.static_folder, filename)
-                return f'{url}?v={int(os.path.getmtime(path))}'
-            except OSError:
-                return url
+            # url_for('static') is versioned by _version_static_urls; when
+            # testing, the mtime is re-read on every call (not cached).
+            return _url_for('static', filename=filename)
 
         def _password_rules():
             """The server's password policy, for the live checklist on the

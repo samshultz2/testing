@@ -28,10 +28,44 @@
   }
 
   // Re-typeset a node (or the whole page) after client-side DOM changes.
+  // The library (~260KB) is only fetched when the page actually has maths:
+  // a \( or \[ delimiter in the content, or a caller asking for it
+  // (window.loadMathJax(), e.g. the formula toolbar when it opens).
+  var MATH = /\\\(|\\\[/;
+  function hasMath(el) {
+    var root = el || document.querySelector('.page-content') || document.body;
+    if (!root) return false;
+    // Text nodes only, skipping <script>/<style> (inline code mentions "\(").
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode, t = p && p.nodeName;
+        // ...and the formula toolbar's symbol buttons (it asks for MathJax
+        // itself, once it is opened or scrolled into view).
+        if (t === 'SCRIPT' || t === 'STYLE' || (p.closest && p.closest('.mx'))) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    for (var n = w.nextNode(); n; n = w.nextNode()) if (MATH.test(n.nodeValue)) return true;
+    return false;
+  }
+  function loadLib() {
+    if ((window.MathJax && window.MathJax.startup) || window.__mjLoading) return;
+    // Into <head> so it survives .page-content swaps. It auto-typesets on startup.
+    window.__mjLoading = true;
+    var s = document.createElement('script');
+    s.id = 'MathJax-script';
+    s.async = true;
+    s.src = '/static/vendor/mathjax/tex-mml-chtml.js';
+    document.head.appendChild(s);
+  }
+  window.loadMathJax = loadLib;
+
   window.renderMath = function (el) {
     if (window.MathJax && window.MathJax.typesetPromise) {
       try { window.MathJax.typesetPromise(el ? [el] : undefined).catch(function () {}); }
       catch (e) { /* ignore */ }
+    } else if (hasMath(el)) {
+      loadLib();
     }
   };
 
@@ -48,14 +82,12 @@
     // Fully loaded already → just typeset the freshly-swapped content.
     window.renderMath();
   } else if (!window.__mjLoading) {
-    // First time (or the in-flight load hasn't finished): load it once. Into
-    // <head> so it survives .page-content swaps. It auto-typesets on startup.
-    window.__mjLoading = true;
-    var s = document.createElement('script');
-    s.id = 'MathJax-script';
-    s.async = true;
-    s.src = '/static/vendor/mathjax/tex-mml-chtml.js';
-    document.head.appendChild(s);
+    // First time: load it once, and only if this page has maths to show.
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { if (hasMath()) loadLib(); });
+    } else if (hasMath()) {
+      loadLib();
+    }
   }
   // else: a load kicked off by an earlier navigation is still in flight; it will
   // auto-typeset when it finishes — do nothing (adding it again would double-load).

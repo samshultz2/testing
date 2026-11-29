@@ -21,10 +21,10 @@ const OFFLINE_URL = '/static/offline.html';
 // under poor/no network instead of re-downloading them on every page load.
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com',
                    'fonts.googleapis.com', 'fonts.gstatic.com'];
+// Precache only files fetched by a FIXED path (icons, fonts a stylesheet
+// loads, the MathJax library, the offline page). Pages load their CSS/JS as
+// versioned ?v= URLs, which an unversioned precached copy would never match.
 const ASSETS = [
-  '/static/css/style.css',
-  '/static/js/app.js',
-  '/static/js/command-palette.js',
   '/static/img/logo-mark.svg',
   '/static/img/favicon.svg',
   '/static/icons/icon-192.png',
@@ -33,46 +33,11 @@ const ASSETS = [
   '/static/icons/icon-512-maskable.png',
   '/static/icons/apple-touch-icon.png',
   '/static/icons/favicon-32.png',
-  // Self-hosted icon font + chart libs (no CDN dependency for core UI).
-  '/static/vendor/fontawesome/css/all.min.css',
+  // Self-hosted icon font (no CDN dependency for core UI).
   '/static/vendor/fontawesome/webfonts/fa-solid-900.woff2',
   '/static/vendor/fontawesome/webfonts/fa-regular-400.woff2',
-  '/static/vendor/chart.umd.min.js',
-  '/static/vendor/react.production.min.js',
-  '/static/vendor/react-dom.production.min.js',
-  '/static/js/react/spike.js',
-  '/static/js/react/attendance.js',
-  '/static/js/react/attendance-app.js',
-  '/static/js/react/dashboard-app.js',
-  '/static/js/react/students-app.js',
-  '/static/js/react/student-view-app.js',
-  '/static/js/react/student-form-app.js',
-  '/static/js/react/student-trash-app.js',
-  '/static/js/react/sales-app.js',
-  '/static/js/react/library-app.js',
-  '/static/js/react/events-app.js',
-  '/static/js/react/admissions-app.js',
-  '/static/js/react/reports-app.js',
-  '/static/js/react/promotion-app.js',
-  '/static/js/react/mock-jamb-app.js',
-  '/static/js/react/comms-app.js',
-  '/static/js/react/hr-app.js',
-  '/static/js/react/finance-app.js',
-  '/static/js/react/subjects-app.js',
-  '/static/js/react/results-app.js',
-  '/static/js/react/cbt-app.js',
-  '/static/js/react/academics-app.js',
-  '/static/js/react/settings-app.js',
-  '/static/js/react/users-app.js',
-  '/static/js/react/contributions-app.js',
-  '/static/js/react/timetable-app.js',
-  '/static/js/react/scratchcards-app.js',
-  '/static/js/react/parent-app.js',
-  '/static/js/spa-nav.js',
   // Self-hosted MathJax so exam maths renders with no CDN (fonts load on demand
   // via stale-while-revalidate and are then available offline too).
-  '/static/js/mathjax-setup.js',
-  '/static/js/mathjax-setup-cbt.js',
   '/static/vendor/mathjax/tex-mml-chtml.js',
   '/static/manifest.webmanifest',
   OFFLINE_URL
@@ -163,6 +128,9 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       caches.open(STATIC_CACHE).then((cache) =>
         cache.match(req).then((hit) => {
+          // A versioned URL (?v=<mtime>) never changes: serve the cached copy
+          // with no background re-download (saves data on slow networks).
+          if (hit && url.searchParams.has('v')) return hit;
           const network = fetch(req).then((res) => {
             if (res && res.status === 200) cache.put(req, res.clone());
             return res;

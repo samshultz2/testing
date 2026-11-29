@@ -2,7 +2,7 @@
    gone, or a link to a site that blocks hotlinking) is swapped for a clear
    note — with a "fix" link for staff — instead of a broken-image icon. #}
 {% macro qfig(url, alt, cls='qb-img', fix=None, style=None) -%}
-<img src="{{ url }}" alt="{{ alt }}" class="{{ cls }}" loading="lazy" referrerpolicy="no-referrer" data-qfig{% if fix %} data-fix="{{ fix }}"{% endif %}{% if style %} style="{{ style }}"{% endif %}>
+<img src="{{ url }}" alt="{{ alt }}" class="{{ cls }}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-qfig{% if fix %} data-fix="{{ fix }}"{% endif %}{% if style %} style="{{ style }}"{% endif %}>
 {%- endmacro %}
 
 {% macro qfig_js(staff=True) -%}

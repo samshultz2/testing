@@ -178,7 +178,29 @@ function init() {
     if (remember) pref(on ? 'visual' : 'code');
     setTarget(target);
   }
-  if (window.MathRich) {
+  // The visual editor (MathLive: ~220KB + fonts) is fetched only once the
+  // toolbar can be seen: a toolbar inside a closed <details> (e.g. the bank's
+  // "Add a question" panel) waits until that panel is opened.
+  function whenShown(cb) {
+    var shut = box.closest('details:not([open])');
+    if (!shut) {
+      // Open but further down the page: wait until it is scrolled near.
+      if (!('IntersectionObserver' in window)) { cb(); return; }
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); cb(); }
+      }, { rootMargin: '300px 0px' });
+      io.observe(box);
+      return;
+    }
+    shut.addEventListener('toggle', function on() {
+      if (!shut.open) return;
+      shut.removeEventListener('toggle', on);
+      whenShown(cb);
+    });
+  }
+  // The symbol palette is typeset by MathJax: ask for it once the toolbar shows.
+  whenShown(function () { if (window.loadMathJax) window.loadMathJax(); });
+  if (window.MathRich) whenShown(function () {
     window.MathRich.ready.then(function () {
       fields().forEach(function (f) { window.MathRich.enhance(f); });
       modeBox.hidden = false;
@@ -188,7 +210,7 @@ function init() {
       var b = ev.target.closest('.mx-mode-btn'); if (!b) return;
       setMode(b.dataset.mode === 'visual', true);
     });
-  }
+  });
 
   // ---- Rendering the palette -------------------------------------------
   function typeset(el) {
