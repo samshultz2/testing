@@ -260,6 +260,22 @@ def _process_one(cell, qid, state, session):
         state['tables'] += 1
 
 
+def _rehost_answer_images(text):
+    """Copy each picture in a theory answer onto this server (myschool blocks
+    hot-linking); a picture that can't be copied is dropped."""
+    import re
+    if not text or '[img:' not in text:
+        return text
+
+    def one(m):
+        url = m.group(1)
+        if url.startswith('/static/'):
+            return m.group(0)
+        local = _rehost_image(url)
+        return '[img: %s]' % local if local and local.startswith('/static/') else ''
+    return re.sub(r'\[img:\s*([^\]\s]+)\s*\]', one, text)
+
+
 def _save_theory(cell, qid, state, html):
     """Store one WAEC / NECO theory question (no options; model answer kept).
     It is tagged with its exam and type, so a JAMB mock never draws it."""
@@ -288,7 +304,7 @@ def _save_theory(cell, qid, state, html):
     db.session.add(MockJAMBQuestion(
         mock_exam_id=None, subject_id=sid, section=None, question_type='theory',
         exam_body=_exam_body(state.get('exam')),
-        question_text=p['stem'], answer_text=p.get('answer') or None,
+        question_text=p['stem'], answer_text=_rehost_answer_images(p.get('answer')) or None,
         marks=1, topic=_cap(top, 100), subtopic=_cap(sub, 120),
         exam_year=_cap(str(cell['year']), 8),
         source='myschool', source_ref=_cap(str(qid), 40), image_url=_cap(image_url, 300),
@@ -425,7 +441,9 @@ def refresh_theory(limit=None, restart=False, delay=0.6, report=print, fetch=Non
         else:
             q.question_text = p['stem']
             if p.get('answer'):
-                q.answer_text = p['answer']
+                q.answer_text = _rehost_answer_images(p['answer'])
+            elif q.answer_text and ms._ANSWER_JUNK.search(q.answer_text):
+                q.answer_text = None        # an earlier download saved myschool's button text
             new_img = _rehost_image(p['image_url']) if p.get('image_url') else None
             if q.image_url and not new_img:
                 out['pictures_removed'] += 1

@@ -48,7 +48,22 @@ def question_html(text):
         pos = m.end()
     out.append(str(escape(s[pos:])))
     html = _UNDERLINE.sub(r"<u>\1</u>", "".join(out))
+    html = _IMG.sub(_img_tag, html)
     return Markup(_BOLD.sub(r"<b>\1</b>", html))
+
+
+# ``[img: url]``: a picture in a theory model answer (myschool often shows the
+# worked table or graph as an image). Only this server's /static/ files or https
+# URLs; the URL was already HTML-escaped with the rest of the text.
+_IMG = re.compile(r"\[img:\s*([^\]\s]+)\s*\]\n?")
+
+
+def _img_tag(m):
+    url = m.group(1)
+    if not (url.startswith("/static/") or url.startswith("https://")):
+        return ""
+    return ('<img src="%s" alt="Figure" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
+            'class="qb-ans-img">' % url)
 
 
 # ``[u]word[/u]``: an underlined word or letters (English vowel / consonant /
@@ -61,10 +76,10 @@ _BOLD = re.compile(r"\[b\](.+?)\[/b\]", re.S)
 
 
 def strip_underline(text):
-    """Plain text without the ``[u]…[/u]`` / ``[b]…[/b]`` markers."""
-    if not text or ("[u]" not in text and "[b]" not in text):
+    """Plain text without the ``[u]…[/u]`` / ``[b]…[/b]`` / ``[img: …]`` markers."""
+    if not text or ("[u]" not in text and "[b]" not in text and "[img:" not in text):
         return text
-    return _BOLD.sub(r"\1", _UNDERLINE.sub(r"\1", text))
+    return _IMG.sub("", _BOLD.sub(r"\1", _UNDERLINE.sub(r"\1", text)))
 
 
 # ---- LaTeX -> readable Unicode (no MathJax) -------------------------------

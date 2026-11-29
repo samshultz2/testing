@@ -1667,6 +1667,78 @@ def _answer_block(head):
     return []
 
 
+_ANSWER_JUNK = re.compile(r"detailed ai explanation|video explanation|no video available|"
+                          r"ask a question|report an error|download offline app|add to bookmark", re.I)
+
+
+def _nuxt_strings(html, keys=("explanation", "solution", "answer_text", "answer")):
+    """myschool.ng is a Nuxt site: the explanation can arrive in the page's
+    embedded data and only be drawn into the box by the browser. Find it there —
+    Nuxt 3's devalue array in ``<script id="__NUXT_DATA__">`` or a plain
+    ``"explanation":"…"`` JSON field. Returns candidate HTML strings."""
+    import json
+    out = []
+    m = re.search(r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', html or "", re.S)
+    if m:
+        try:
+            data = json.loads(m.group(1))
+        except Exception:
+            data = None
+        if isinstance(data, list):
+            for node in data:
+                if not isinstance(node, dict):
+                    continue
+                for k in keys:
+                    if k in node:
+                        v = node[k]
+                        if isinstance(v, int) and 0 <= v < len(data):
+                            v = data[v]
+                        if isinstance(v, str) and len(v.strip()) > 3:
+                            out.append(v)
+    for k in keys:
+        for raw in re.findall(r'"%s"\s*:\s*"((?:\\.|[^"\\])*)"' % k, html or ""):
+            try:
+                v = json.loads('"' + raw + '"')
+            except Exception:
+                continue
+            if len(v.strip()) > 3:
+                out.append(v)
+    return out
+
+
+def _answer_from_html(fragment):
+    """Readable answer text from an explanation's HTML (tables, pictures,
+    maths and bold kept as the app's markers)."""
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(fragment or "", "html.parser")
+    _mathjax_to_tex(soup)
+    _flatten_scripts(soup)
+    _mark_underlines(soup)
+    _mark_bold(soup, extra_roots=[soup])
+    _answer_media(soup)
+    soup = BeautifulSoup(str(soup), "html.parser")
+    return _block_text(soup).strip()
+
+
+def _answer_media(root):
+    """In an answer: tables become [table: …] lines and pictures [img: url]
+    lines (the worked solution is often a picture of a table or graph)."""
+    for t in list(root.find_all("table")):
+        if t.parent is None or t.find_parent("table") is not None:
+            continue
+        body = _serialize_table(t)
+        t.replace_with(("\n[table: " + body + "]\n") if body else "")
+    for im in list(root.find_all("img")):
+        if im.parent is None:
+            continue
+        src = next((c for c in _img_candidates(im) if _real_image_src(c)), "")
+        if src.startswith("//"):
+            src = "https:" + src
+        elif src.startswith("/"):
+            src = "https://myschool.ng" + src
+        im.replace_with(("\n[img: " + src + "]\n") if src else "")
+
+
 def parse_theory(html):
     """Parse a theory question page into ``{stem, answer, image_url, image_svg,
     figure_dependent}`` or None when there's no question. ``answer`` may be ''
@@ -1686,6 +1758,8 @@ def parse_theory(html):
             break
     blocks = _answer_block(head) if head is not None else []
     _mark_bold(soup, extra_roots=blocks)
+    for b in blocks:
+        _answer_media(b)
     # a data table (frequency tables…) → the [table: …] marker question_html draws
     # as a real table, on its own line — not one cell per line
     for t in soup.find_all("table"):
@@ -1712,8 +1786,20 @@ def parse_theory(html):
             t = _block_text(b)
             if re.match(r"^(contributions?|comments?|discussion|report)\b", t, re.I):
                 break
+            if _ANSWER_JUNK.search(t):        # the AI-explanation / video buttons after the box
+                keep = [ln for ln in t.split("\n") if ln.strip() and not _ANSWER_JUNK.search(ln)]
+                if keep and len(" ".join(keep)) > 40:
+                    parts.append("\n".join(keep))
+                break
             parts.append(t)
         answer = "\n".join(p for p in parts if p).strip()
+    if not answer:
+        # the box is empty in the downloaded page: the browser fills it from Nuxt data
+        for frag in _nuxt_strings(html):
+            a = _answer_from_html(frag)
+            if a and not _ANSWER_JUNK.search(a[:60]):
+                answer = a
+                break
     stem_parts, stem_els = [_block_text(h1)], [h1]
     for sib in h1.find_next_siblings():          # (a)/(b) parts right after the heading
         if head is not None and (sib is head or head in sib.descendants):

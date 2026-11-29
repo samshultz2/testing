@@ -295,3 +295,52 @@ def test_refresh_theory_fixes_existing(app):
         assert '[table: Marks scored | 1 | 2 | 3 ; Number of students | 2 | 3 | 4]' in q.question_text
         assert q.image_url is None and q.answer_text == 'Mean = 5.3'
         db.session.delete(q); db.session.delete(s); db.session.commit()
+
+
+_BOX = ('<div class="bg-surface"><div class="flex"><h4 class="fancy-text"> Explanation </h4><!----></div><!---->'
+        '<p class="text-tx_secondary">{}</p></div>'
+        '<div><button>Get Myschool\'s Detailed AI Explanation</button></div>'
+        '<div><h4>Video Explanation</h4><p>No video available</p></div>')
+
+
+def test_theory_answer_skips_ai_and_video_buttons_and_keeps_pictures():
+    from utils import myschool as ms
+    from utils.mathtext import question_html
+    page = '<h1>' + _Q55 + '</h1>' + _BOX.format(
+        '<p><img src="https://myschool.ng/storage/classroom/expl-table.png"></p>'
+        '<p>a(i) Σfx = 167</p><p>Mean = 5.22</p>')
+    p = ms.parse_theory(page)
+    assert 'Detailed AI' not in p['answer'] and 'video' not in p['answer'].lower()
+    lines = [x for x in p['answer'].split('\n') if x]
+    assert lines == ['[img: https://myschool.ng/storage/classroom/expl-table.png]', 'a(i) Σfx = 167', 'Mean = 5.22']
+    assert '<img src="https://myschool.ng/storage/classroom/expl-table.png"' in str(question_html(p['answer']))
+
+
+def test_theory_answer_from_nuxt_data_when_box_is_empty():
+    """The downloaded page's Explanation box can be empty — the browser fills it
+    from Nuxt's embedded data — so the answer is read from there."""
+    import json
+    from utils import myschool as ms
+    payload = json.dumps([{'question': 1, 'explanation': 2}, 'The frequency table...',
+                          '<p>a(i) Mean = <strong>5.22</strong></p><table><tr><td>x</td><td>1</td></tr></table>'])
+    page = ('<h1>The frequency table...</h1>' + _BOX.format('')
+            + '<script type="application/json" id="__NUXT_DATA__">' + payload + '</script>')
+    p = ms.parse_theory(page)
+    lines = [x for x in p['answer'].split('\n') if x]
+    assert lines == ['a(i) Mean = [b]5.22[/b]', '[table: x | 1]']
+    # a plain JSON field works too
+    page2 = '<h1>Q</h1>' + _BOX.format('') + '<script>window.x={"explanation":"<p>y = 3 + \\\\(\\\\frac{1}{2}\\\\)</p>"}</script>'
+    assert ms.parse_theory(page2)['answer'] == 'y = 3 + \\(\\frac{1}{2}\\)'
+
+
+def test_refresh_clears_saved_button_text(app):
+    from utils import myschool_harvest as mh
+    with app.app_context():
+        s = Subject(name='Maths ' + uuid.uuid4().hex[:4], is_active=True); db.session.add(s); db.session.flush()
+        q = MockJAMBQuestion(subject_id=s.id, question_type='theory', exam_body='WAEC', exam_year='2025',
+                             source='myschool', source_ref='7001', marks=1, question_text='Q',
+                             answer_text="Get Myschool's Detailed AI Explanation\nVideo Explanation\nNo video available")
+        db.session.add(q); db.session.commit()
+        mh.refresh_theory(fetch=lambda url: '<h1>Q</h1>' + _BOX.format(''), restart=True)
+        assert db.session.get(MockJAMBQuestion, q.id).answer_text is None
+        db.session.delete(db.session.get(MockJAMBQuestion, q.id)); db.session.delete(s); db.session.commit()
