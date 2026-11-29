@@ -1537,6 +1537,8 @@ def bank_syllabus():
     # Retag context: available years, whether an Anthropic key is set, and how
     # many stand-alone questions are already coded.
     years, tagged_count, total_q, key_set = [], 0, 0, False
+    year_cov = {}
+    from sqlalchemy import case
     if subject_id:
         yr = (db.session.query(MockJAMBQuestion.exam_year)
               .filter(MockJAMBQuestion.subject_id == subject_id,
@@ -1544,6 +1546,18 @@ def bank_syllabus():
                       MockJAMBQuestion.exam_year.isnot(None), MockJAMBQuestion.exam_year != '')
               .distinct().all())
         years = sorted({y[0] for y in yr}, reverse=True)
+        # per-year coding progress over the questions the AI retag works on
+        # (stand-alone, not Novel): {year: {'coded': n, 'total': n}}
+        coded_expr = func.sum(case(((MockJAMBQuestion.syllabus_item_code.isnot(None))
+                                    & (MockJAMBQuestion.syllabus_item_code != ''), 1), else_=0))
+        for y, n, c in (db.session.query(MockJAMBQuestion.exam_year, func.count(MockJAMBQuestion.id), coded_expr)
+                        .filter(MockJAMBQuestion.subject_id == subject_id,
+                                MockJAMBQuestion.mock_exam_id.is_(None),
+                                MockJAMBQuestion.passage_id.is_(None),
+                                (MockJAMBQuestion.section.is_(None)) | (MockJAMBQuestion.section != 'novel'),
+                                MockJAMBQuestion.exam_year.isnot(None), MockJAMBQuestion.exam_year != '')
+                        .group_by(MockJAMBQuestion.exam_year).all()):
+            year_cov[y] = {'coded': int(c or 0), 'total': int(n or 0)}
         base = MockJAMBQuestion.query.filter(
             MockJAMBQuestion.subject_id == subject_id,
             MockJAMBQuestion.mock_exam_id.is_(None),
@@ -1593,7 +1607,9 @@ def bank_syllabus():
                            subjects=subjects, subject=subject, subject_id=subject_id,
                            syllabus=syll, tree=tree, blueprint=blueprint, bundled=bundled, cover=cover,
                            subjects_limited=subjects_limited,
-                           years=years, tagged_count=tagged_count, total_questions_q=total_q,
+                           years=years, year_cov=year_cov, tagged_count=tagged_count, total_questions_q=total_q,
+                           years_with_q=sum(1 for v in year_cov.values() if v['total']),
+                           years_done=sum(1 for v in year_cov.values() if v['total'] and v['coded'] >= v['total']),
                            key_set=key_set, batch_async=batch_async, batch_job=batch_job,
                            batch_job_in_progress=_batch_job_in_progress(batch_job),
                            batch_view=(_batch_view(batch_job) if batch_job else None),

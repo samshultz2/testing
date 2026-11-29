@@ -132,3 +132,23 @@ def test_syllabus_page_shows_batch_progress(app, auth_client):
             BackgroundJob.query.filter(BackgroundJob.id.in_([done.id, waiting.id])).delete(synchronize_session=False)
             db.session.commit()
             _cleanup(s, y)
+
+
+def test_year_picker_shows_coded_progress(app, auth_client):
+    with app.app_context():
+        s, y, q = _setup('Economics', 'economics', 'micro')          # q: 2019, uncoded
+        code = _leaf(y, 'DEM')
+        extra = [MockJAMBQuestion(mock_exam_id=None, subject_id=s.id, exam_year=yr, syllabus_item_code=cd,
+                                  question_text='Y ' + uuid.uuid4().hex[:6], option_a='a', option_b='b',
+                                  correct_option='A', marks=1)
+                 for yr, cd in (('2019', code), ('2020', code), ('2020', code))]
+        db.session.add_all(extra); db.session.commit()
+        sid = s.id
+        try:
+            html = auth_client.get('/mock-jamb/bank/syllabus?subject_id=%d' % sid).get_data(as_text=True)
+            assert 'class="yp-y done"' in html and 'class="yp-y part"' in html
+            assert '<small>1/2</small>' in html and '<small>2/2</small>' in html
+            assert '<b>1</b> of 2 years fully coded' in html
+            assert 'value="2019" data-left="1"' in html and 'value="2020" data-left="0"' in html
+        finally:
+            _cleanup(s, y)

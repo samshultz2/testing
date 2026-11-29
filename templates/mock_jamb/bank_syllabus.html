@@ -45,12 +45,27 @@
 .yp-pop{margin-top:.4rem;border:1px solid var(--border-color);border-radius:14px;background:var(--bg-card);padding:.7rem;box-shadow:0 10px 30px rgba(15,23,42,.10)}
 .yp-quick{display:flex;gap:.35rem;flex-wrap:nowrap;align-items:center;margin-bottom:.6rem;min-width:0}
 .yp-quick .sy-chip{padding:.36rem .7rem}
+@media (max-width:759px){.yp-quick{flex-wrap:wrap}.yp-quick .yp-done{margin-left:auto}}
 .yp-done{margin-left:auto;flex:none;border:0;background:none;color:var(--primary);font:inherit;font-weight:700;font-size:.85rem;padding:.35rem .5rem;cursor:pointer}
 .yp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.6rem,1fr));gap:.4rem;max-height:15rem;overflow-y:auto;overscroll-behavior:contain}
 .yp-y{position:relative;margin:0;cursor:pointer}
 .yp-y input{position:absolute;opacity:0;pointer-events:none}
 .yp-y span{display:flex;align-items:center;justify-content:center;min-height:2.5rem;border:1px solid var(--border-color);border-radius:10px;font-size:.88rem;font-weight:650;color:var(--text-secondary);font-variant-numeric:tabular-nums;transition:background .1s,border-color .1s}
 .yp-y:hover span{border-color:var(--primary);color:var(--primary)}
+.yp-y span{flex-direction:column;gap:.05rem;padding:.3rem .2rem;line-height:1.15}
+.yp-y span b{font-weight:700}
+.yp-y span small{font-size:.68rem;font-weight:700;opacity:.8}
+.yp-y.done span{border-color:color-mix(in srgb,var(--success) 45%,var(--border-color));background:color-mix(in srgb,var(--success) 9%,var(--bg-card));color:#15803d}
+.yp-y.part span{border-color:color-mix(in srgb,var(--warning) 55%,var(--border-color))}
+.yp-y.part span small{color:#a16207}
+.yp-y.todo span small{color:var(--text-muted)}
+.yp-y.done input:checked+span,.yp-y.part input:checked+span{color:#fff}
+.yp-y input:checked+span small{color:#fff!important}
+.yp-key{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.6rem 0 0;font-size:.76rem;color:var(--text-muted)}
+.yp-key .k{display:inline-block;width:.8rem;height:.8rem;border-radius:4px;border:1px solid var(--border-color);margin-left:.4rem}
+.yp-key .k:first-child{margin-left:0}
+.yp-key .k.done{background:color-mix(in srgb,var(--success) 25%,var(--bg-card));border-color:var(--success)}
+.yp-key .k.part{border-color:var(--warning);border-width:2px}
 .yp-y input:checked+span{background:var(--primary);border-color:var(--primary);color:#fff}
 .yp-y input:focus-visible+span{outline:2px solid var(--primary);outline-offset:2px}
 .sy-chips{display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;max-width:100%;padding:.1rem 0}
@@ -278,12 +293,17 @@
               <button type="button" class="sy-chip" data-yp="all">All years</button>
               {% if years|length > 2 %}<button type="button" class="sy-chip" data-yp="2">Latest 2</button>{% endif %}
               {% if years|length > 5 %}<button type="button" class="sy-chip" data-yp="5">Latest 5</button>{% endif %}
+              <button type="button" class="sy-chip" data-yp="left">Years not finished</button>
               <button type="button" class="yp-done" data-yp="done">Done</button>
             </div>
             <div class="yp-grid">
-              {% for y in years %}<label class="yp-y"><input type="checkbox" name="year" value="{{ y }}"><span>{{ y }}</span></label>{% endfor %}
+              {% for y in years %}{% set cv = year_cov.get(y) %}{% set st = 'none' if not cv or not cv.total else ('done' if cv.coded >= cv.total else ('part' if cv.coded else 'todo')) %}
+              <label class="yp-y {{ st }}" title="{{ y }}: {{ cv.coded if cv else 0 }} of {{ cv.total if cv else 0 }} question(s) coded"><input type="checkbox" name="year" value="{{ y }}" data-left="{{ 1 if st in ('part', 'todo') else 0 }}"><span><b>{% if st == 'done' %}<i class="fas fa-check" aria-hidden="true"></i> {% endif %}{{ y }}</b>{% if cv and cv.total %}<small>{{ cv.coded }}/{{ cv.total }}</small>{% endif %}</span></label>{% endfor %}
             </div>
-            {% if not years %}<p class="sy-note" style="margin:.4rem 0 0">No dated questions for this subject yet.</p>{% endif %}
+            {% if not years %}<p class="sy-note" style="margin:.4rem 0 0">No dated questions for this subject yet.</p>
+            {% else %}
+            <p class="yp-key"><span class="k done"></span> all coded <span class="k part"></span> some coded <span class="k todo"></span> none yet
+              · <b>{{ years_done }}</b> of {{ years_with_q }} years fully coded</p>{% endif %}
           </div>
         </details>
         <span class="form-hint">Tick one or more years. None ticked tags every year.</span>
@@ -362,6 +382,10 @@
       var b = e.target.closest('[data-yp]'); if (!b) return;
       var v = b.getAttribute('data-yp');
       if (v === 'done') { box.open = false; return; }
+      if (v === 'left') {                    // only the years that still have uncoded questions
+        boxes.forEach(function (c) { c.checked = c.getAttribute('data-left') === '1'; });
+        label(); return;
+      }
       var n = v === 'all' ? 0 : parseInt(v, 10);
       boxes.forEach(function(c, i){ c.checked = i < n; });   // years are newest first
       label();
