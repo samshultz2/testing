@@ -4467,7 +4467,7 @@ def study_admin():
                            ai_installed=cfg['installed'],
                            parent_weekly=automations.is_enabled('study_parent_weekly'),
                            reports_open=study_work.open_report_count(),
-                           today=datetime.now().date(), index_url=url_for('mock_jamb.index'))
+                           today=_local_today(), index_url=url_for('mock_jamb.index'))
 
 
 @mock_jamb_bp.route('/study/work/new', methods=['POST'])
@@ -4508,7 +4508,7 @@ def study_work_view(work_id):
     cls = db.session.get(SchoolClass, a.class_id)
     arm = db.session.get(ClassArm, a.arm_id) if a.arm_id else None
     return render_template('mock_jamb/study_work_view.html', a=a, cls=cls, arm=arm,
-                           prog=study_work.work_progress(a), today=datetime.now().date(),
+                           prog=study_work.work_progress(a), today=_local_today(),
                            index_url=url_for('mock_jamb.index'))
 
 
@@ -4612,3 +4612,8 @@ def _mj_reports_count():
         return open_report_count()
     except Exception:
         return 0
+
+
+def _local_today():
+    from models import local_now
+    return local_now().date()
