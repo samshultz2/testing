@@ -62,6 +62,7 @@
       <label class="ss-chip"><input type="radio" name="pick" value="all" checked><span>Any</span></label>
       <label class="ss-chip"><input type="radio" name="pick" value="new"><span>New to me</span></label>
       <label class="ss-chip"><input type="radio" name="pick" value="weak"><span><i class="fas fa-bullseye" aria-hidden="true"></i> Weak topics</span></label>
+      <label class="ss-chip"><input type="radio" name="pick" value="due" {{ 'disabled' if not due }}><span><i class="fas fa-rotate" aria-hidden="true"></i> Due for review <em>{{ due }}</em></span></label>
       <label class="ss-chip"><input type="radio" name="pick" value="mistakes" {{ 'disabled' if not mistakes }}><span>My mistakes <em>{{ mistakes }}</em></span></label>
       <label class="ss-chip"><input type="radio" name="pick" value="bookmarks" {{ 'disabled' if not bookmarks }}><span><i class="fas fa-bookmark" aria-hidden="true"></i> Bookmarked <em>{{ bookmarks }}</em></span></label>
     </div>

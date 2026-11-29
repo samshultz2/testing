@@ -10,7 +10,7 @@ import random
 
 from sqlalchemy import func
 
-PICKS = ('all', 'new', 'mistakes', 'bookmarks', 'weak')
+PICKS = ('all', 'new', 'due', 'mistakes', 'bookmarks', 'weak')
 SIZES = (10, 20, 40)
 
 
@@ -79,7 +79,7 @@ def overview(student):
         streak += 1
         day -= timedelta(days=1)
     return {'answered': total, 'accuracy': round(100 * correct / total) if total else None,
-            'this_week': week, 'streak': streak,
+            'this_week': week, 'streak': streak, 'due': len(due_ids(student)),
             'bookmarks': StudyBookmark.query.filter_by(student_id=student.id).count(),
             'mistakes': len(mistake_ids(student))}
 
@@ -162,6 +162,8 @@ def build_set(student, subject_id, mode='practice', n=20, year=None, body=None, 
         base = base.filter(~Q.id.in_(done))
     elif pick == 'mistakes':
         base = base.filter(Q.id.in_(list(mistake_ids(student, subject_id)) or [-1]))
+    elif pick == 'due':
+        base = base.filter(Q.id.in_(due_ids(student, subject_id) or [-1]))
     elif pick == 'bookmarks':
         marked = StudyBookmark.query.with_entities(StudyBookmark.question_id).filter_by(student_id=student.id)
         base = base.filter(Q.id.in_(marked))
@@ -187,6 +189,8 @@ def serialize(qs, student):
     from utils.mathtext import question_html
     from utils.coded_topics import label_maps
     maps, coded = label_maps({q.subject_id for q in qs})
+    from models import Subject
+    names = {sb.id: sb.name for sb in Subject.query.filter(Subject.id.in_({q.subject_id for q in qs} or {-1})).all()}
     marked = {b for (b,) in StudyBookmark.query.with_entities(StudyBookmark.question_id).filter(
         StudyBookmark.student_id == student.id, StudyBookmark.question_id.in_([q.id for q in qs] or [-1])).all()}
     out = []
@@ -202,7 +206,7 @@ def serialize(qs, student):
             'passage': ({'title': p.title or p.kind_label, 'html': str(question_html(p.body))} if p is not None else None),
             'image': q.image_url or (p.image_url if p is not None else None),
             'topic': _topic_of(q, maps, coded) or '', 'year': q.exam_year or '',
-            'body': q.exam_body or '', 'bookmarked': q.id in marked,
+            'body': q.exam_body or '', 'bookmarked': q.id in marked, 'subject': names.get(q.subject_id, ''),
         })
     return out
 
@@ -220,3 +224,138 @@ def record(student, question, selected=None, correct=None, mode='practice'):
     db.session.add(StudyAnswer(student_id=student.id, question_id=question.id, subject_id=question.subject_id,
                                selected=sel, is_correct=ok, mode=mode))
     return ok
+
+
+# ---- spaced repetition + the Daily mix -------------------------------------
+# After a try, a question comes back for review: wrong -> the next day; right
+# -> after a gap that grows with each right answer in a row. Reviewing just as
+# you're about to forget is what makes it stick.
+INTERVALS = (1, 3, 7, 16, 35)        # days, by how many times in a row it was right (0 = last try wrong)
+DAILY_PER_SUBJECT = 3                # one review, one weak topic, one new
+DAILY_SUBJECTS = 4
+
+
+def review_schedule(student, subject_id=None):
+    """{question_id: (due_date, streak)} for every question the student has tried."""
+    from datetime import timedelta
+    from models import db, StudyAnswer
+    q = db.session.query(StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.created_at).filter(
+        StudyAnswer.student_id == student.id)
+    if subject_id:
+        q = q.filter(StudyAnswer.subject_id == subject_id)
+    hist = {}
+    for qid, ok, at in q.order_by(StudyAnswer.id).all():
+        hist.setdefault(qid, []).append((ok, at))
+    out = {}
+    for qid, tries in hist.items():
+        streak = 0
+        for ok, _at in reversed(tries):
+            if not ok:
+                break
+            streak += 1
+        last = tries[-1][1]
+        gap = INTERVALS[min(streak, len(INTERVALS) - 1)] if tries[-1][0] else INTERVALS[0]
+        out[qid] = ((last.date() if last else None) and last.date() + timedelta(days=gap), streak)
+    return out
+
+
+def due_ids(student, subject_id=None, today=None):
+    """Questions due for review today (or overdue), most overdue first."""
+    from models import local_now
+    today = today or local_now().date()
+    sched = review_schedule(student, subject_id)
+    due = [(d, qid) for qid, (d, _s) in sched.items() if d and d <= today]
+    return [qid for _d, qid in sorted(due)]
+
+
+def daily_subjects(student):
+    """The student's JAMB subjects that have questions (English first, up to 4);
+    with none set, their most-studied / listed subjects."""
+    rows = subjects_for(student)
+    reg = {_norm(n) for n in (getattr(student, 'jamb_subject_list', None) or [])}
+    mine = [r for r in rows if _norm(r['name']) in reg] if reg else []
+    if not mine:
+        mine = [r for r in rows if r['mine']] or rows
+    mine.sort(key=lambda r: ('english' not in r['name'].lower(), r['name'].lower()))
+    return mine[:DAILY_SUBJECTS]
+
+
+def _pick_daily(student, today):
+    """Choose today's questions: per subject one due review, one from a weak
+    topic, one new — topped up with new questions when there's nothing due or
+    weak. Objective only (marked instantly)."""
+    from models import MockJAMBQuestion as Q
+    rng = random.Random('%s-%s' % (student.id, today.isoformat()))
+    tried = {qid for qid in review_schedule(student)}
+    chosen = []
+    for sub in daily_subjects(student):
+        sid = sub['id']
+        pool = usable(sid).filter((Q.question_type.is_(None)) | (Q.question_type != 'theory'))
+        pool_ids = {i for (i,) in pool.with_entities(Q.id).all()}
+        if not pool_ids:
+            continue
+        picks = []
+        due = [q for q in due_ids(student, sid, today) if q in pool_ids]
+        if due:
+            picks.append(due[0])
+        weak = [r['topic'] for r in topic_stats(student, sid) if r['weak']]
+        if weak:
+            from routes.mock_jamb import _bank_query_filter
+            wids = [i for (i,) in _bank_query_filter(sid, topic=rng.choice(weak))(pool).with_entities(Q.id).all()
+                    if i not in picks]
+            if wids:
+                picks.append(rng.choice(sorted(wids)))
+        new = sorted(pool_ids - tried - set(picks))
+        rng.shuffle(new)
+        extra_due = [q for q in due[1:] if q not in picks]
+        while len(picks) < DAILY_PER_SUBJECT and (new or extra_due):
+            picks.append(new.pop() if new else extra_due.pop(0))
+        if len(picks) < DAILY_PER_SUBJECT:                     # everything tried, nothing due: any
+            rest = sorted(pool_ids - set(picks))
+            rng.shuffle(rest)
+            picks += rest[:DAILY_PER_SUBJECT - len(picks)]
+        chosen += picks[:DAILY_PER_SUBJECT]
+    return chosen
+
+
+def daily(student, today=None, create=True):
+    """Today's Daily mix row (created on first open, then fixed for the day)."""
+    import json
+    from models import db, StudyDaily, local_now
+    today = today or local_now().date()
+    row = StudyDaily.query.filter_by(student_id=student.id, day=today).first()
+    if row is None and create:
+        ids = _pick_daily(student, today)
+        if not ids:
+            return None
+        row = StudyDaily(student_id=student.id, day=today, question_ids=json.dumps(ids), total=len(ids))
+        db.session.add(row)
+        try:
+            db.session.commit()
+        except Exception:                                      # opened twice at once
+            db.session.rollback()
+            row = StudyDaily.query.filter_by(student_id=student.id, day=today).first()
+    return row
+
+
+def daily_questions(row):
+    import json
+    from models import MockJAMBQuestion as Q
+    ids = json.loads(row.question_ids or '[]')
+    got = {q.id: q for q in Q.query.filter(Q.id.in_(ids or [-1]), Q.mock_exam_id.is_(None)).all()}
+    return [got[i] for i in ids if i in got]
+
+
+def daily_streak(student, today=None):
+    """Days in a row the Daily mix was finished (today counts once done)."""
+    from datetime import timedelta
+    from models import StudyDaily, local_now
+    today = today or local_now().date()
+    days = {d for (d,) in StudyDaily.query.with_entities(StudyDaily.day).filter(
+        StudyDaily.student_id == student.id, StudyDaily.completed_at.isnot(None),
+        StudyDaily.day >= today - timedelta(days=400)).all()}
+    day, n = (today if today in days else today - timedelta(days=1)), 0
+    while day in days:
+        n += 1
+        day -= timedelta(days=1)
+    return n

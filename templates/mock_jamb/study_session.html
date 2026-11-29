@@ -1,5 +1,5 @@
 {% extends "cbt/portal_base.html" %}
-{% block title %}{{ subject.name }} · {{ 'Timed quiz' if mode == 'quiz' else 'Practice' }}{% endblock %}
+{% block title %}{{ title }} · {{ {'quiz': 'Timed quiz', 'daily': 'Today'}.get(mode, 'Practice') }}{% endblock %}
 {% block head_extra %}<style>
 .sx-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem}
 .sx-top .back{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid #e2e8f0;display:inline-flex;align-items:center;justify-content:center;color:#334155;text-decoration:none;flex:none}
@@ -14,6 +14,8 @@
 .sx-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-bottom:.7rem}
 .sx-meta span{font-size:.74rem;font-weight:700;border-radius:999px;padding:.2rem .6rem;background:#f1f5f9;color:#475569}
 .sx-meta .n{background:#eef2ff;color:#3730a3}
+.sx-meta .rv{background:#fef3c7;color:#92400e}
+.sx-streak{text-align:center;font-weight:800;color:#ea580c;margin:.2rem 0 .6rem;min-height:1.2em}
 .sx-bm{margin-left:auto;width:40px;height:40px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;color:#94a3b8;cursor:pointer;font-size:1rem}
 .sx-bm.on{color:#d97706;border-color:#fcd34d;background:#fffbeb}
 .sx-pass{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:.8rem;background:#f8fafc}
@@ -65,8 +67,8 @@
 </style>{% endblock %}
 {% block content %}
 <div class="sx-top">
-  <a class="back" href="{{ url_for('mock_jamb_portal.study_subject', subject_id=subject.id) }}" aria-label="Back to {{ subject.name }}"><i class="fas fa-xmark"></i></a>
-  <div class="ttl"><b>{{ subject.name }}</b><small>{{ 'Timed quiz' if mode == 'quiz' else 'Practice' }} · <span id="sxCount"></span></small></div>
+  <a class="back" href="{{ back_url }}" aria-label="Back"><i class="fas fa-xmark"></i></a>
+  <div class="ttl"><b>{{ title }}</b><small>{{ {'quiz': 'Timed quiz', 'daily': daily_row.day.strftime('%a %d %b') if daily_row else 'Today'}.get(mode, 'Practice') }} · <span id="sxCount"></span></small></div>
   {% if mode == 'quiz' %}<span class="sx-pill" id="sxTimer" aria-live="off"><i class="fas fa-clock" aria-hidden="true"></i> <span>--:--</span></span>
   {% else %}<span class="sx-pill" id="sxScore" title="Correct so far"><i class="fas fa-check" style="color:#16a34a" aria-hidden="true"></i> <span>0</span></span>{% endif %}
 </div>
@@ -83,11 +85,12 @@
   var MODE = {{ mode|tojson }}, MINUTES = {{ (minutes or 0)|tojson }};
   var U = {answer: {{ url_for('mock_jamb_portal.study_answer')|tojson }}, submit: {{ url_for('mock_jamb_portal.study_submit')|tojson }},
            bookmark: {{ url_for('mock_jamb_portal.study_bookmark')|tojson }},
-           again: {{ again_url|tojson }}, subject: {{ url_for('mock_jamb_portal.study_subject', subject_id=subject.id)|tojson }},
-           mistakes: {{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', pick='mistakes', n=20)|tojson }}};
+           again: {{ again_url|tojson }}, subject: {{ back_url|tojson }},
+           daily: {{ url_for('mock_jamb_portal.study_daily_done')|tojson }}, home: {{ url_for('mock_jamb_portal.study_home')|tojson }},
+           mistakes: {{ (url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', pick='mistakes', n=20) if subject else '')|tojson }}};
   var CSRF = document.querySelector('meta[name=csrf-token]').content;
   var app = document.getElementById('sxApp'), bar = document.getElementById('sxBar'), count = document.getElementById('sxCount');
-  var i = 0, state = ITEMS.map(function(){ return {sel: null, done: false, ok: null}; }), finished = false, busy = false;
+  var i = 0, state = ITEMS.map(function(){ return {sel: null, done: false, ok: null}; }), finished = false, busy = false, dailySent = false;
 
   function post(url, body){
     return fetch(url, {method: 'POST', credentials: 'same-origin',
@@ -107,6 +110,8 @@
   function card(q, n){
     var h = '<div class="sx-meta"><span class="n">' + (n + 1) + ' / ' + ITEMS.length + '</span>'
       + (q.body ? '<span>' + esc(q.body) + (q.year ? ' ' + esc(q.year) : '') + '</span>' : (q.year ? '<span>' + esc(q.year) + '</span>' : ''))
+      + (MODE === 'daily' && q.subject ? '<span class="n">' + esc(q.subject) + '</span>' : '')
+      + (MODE === 'daily' && q.why === 'review' ? '<span class="rv"><i class="fas fa-rotate"></i> Review</span>' : '')
       + (q.topic ? '<span>' + esc(q.topic) + '</span>' : '') + (q.theory ? '<span>Theory</span>' : '')
       + '<button type="button" class="sx-bm' + (q.bookmarked ? ' on' : '') + '" data-bm aria-pressed="' + (q.bookmarked ? 'true' : 'false') + '" title="Save this question" aria-label="Save this question"><i class="fas fa-bookmark"></i></button></div>';
     if (q.passage) h += '<details class="sx-pass"' + (n === 0 || !ITEMS[n - 1].passage || ITEMS[n - 1].passage.html !== q.passage.html ? ' open' : '') + '><summary><i class="fas fa-book-open"></i> ' + esc(q.passage.title || 'Passage') + '</summary><div>' + q.passage.html + '</div></details>';
@@ -141,12 +146,12 @@
   function answerPractice(letter){
     var q = ITEMS[i], s = state[i]; if (s.done || busy) return;
     s.sel = letter; s.done = true; s.ok = letter === q.correct; renderPractice();       // instant: the key is on the page
-    post(U.answer, {qid: q.id, selected: letter}).catch(function(){});                   // saved in the background
+    post(U.answer, {qid: q.id, selected: letter, mode: MODE}).catch(function(){});                   // saved in the background
   }
   function selfMark(ok){
     var q = ITEMS[i], s = state[i]; if (s.done) return;
     s.done = true; s.ok = ok; renderPractice();
-    post(U.answer, {qid: q.id, correct: ok ? 1 : 0}).catch(function(){});
+    post(U.answer, {qid: q.id, correct: ok ? 1 : 0, mode: MODE}).catch(function(){});
   }
 
   // ---- quiz --------------------------------------------------------------
@@ -204,7 +209,12 @@
       + (offline ? '<p class="bad" style="font-size:.85rem">You seem to be offline — these answers were marked here but not saved.</p>' : '') + '</div>';
     if (tk.length) h += '<div class="sx-tops">' + tk.map(function(t){ var a = tops[t], p = Math.round(100 * a[0] / a[1]);
       return '<div><span>' + esc(t) + '</span><b class="' + (p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad') + '">' + a[0] + '/' + a[1] + '</b></div>'; }).join('') + '</div>';
-    h += '<div class="sx-acts">' + (wrong ? '<a class="p-btn" href="' + esc(U.mistakes) + '"><i class="fas fa-rotate-left"></i> Practise my mistakes</a>' : '')
+    if (MODE === 'daily') {
+      h += '<p class="sx-streak" id="sxStreak"></p><div class="sx-acts"><a class="p-btn" href="' + esc(U.home) + '"><i class="fas fa-house"></i> Back to study</a></div>'
+        + '<p class="p-muted" style="font-size:.85rem;text-align:center;margin:.7rem 0 0">Questions you missed come back tomorrow; the ones you got right return later, to make them stick.</p>';
+      if (!offline && !dailySent) { dailySent = true; post(U.daily, {correct: ok}).then(function(r){ var el = document.getElementById('sxStreak'); if (el && r.streak) el.innerHTML = '<i class="fas fa-fire"></i> ' + r.streak + '-day streak'; }).catch(function(){}); }
+    } else
+    h += '<div class="sx-acts">' + (wrong && U.mistakes ? '<a class="p-btn" href="' + esc(U.mistakes) + '"><i class="fas fa-rotate-left"></i> Practise my mistakes</a>' : '')
       + '<a class="p-btn ghost" href="' + esc(U.again) + '"><i class="fas fa-shuffle"></i> Another set like this</a>'
       + '<a class="p-btn ghost" href="' + esc(U.subject) + '"><i class="fas fa-sliders"></i> Choose something else</a></div>';
     var rev = ITEMS.map(function(q, k){ var s = state[k]; if (!s.done || q.theory) return '';

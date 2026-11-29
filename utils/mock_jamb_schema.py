@@ -91,11 +91,11 @@ def ensure_mock_jamb_schema():
 
     # Create the imported-syllabus tables if this tenant DB predates them.
     try:
-        from models.mock_jamb import MockJAMBSyllabus, MockJAMBSyllabusNode, StudyAnswer, StudyBookmark
+        from models.mock_jamb import MockJAMBSyllabus, MockJAMBSyllabusNode, StudyAnswer, StudyBookmark, StudyDaily
         db.metadata.create_all(
             bind=engine,
             tables=[MockJAMBSyllabus.__table__, MockJAMBSyllabusNode.__table__,
-                    StudyAnswer.__table__, StudyBookmark.__table__],
+                    StudyAnswer.__table__, StudyBookmark.__table__, StudyDaily.__table__],
             checkfirst=True,
         )
     except Exception:

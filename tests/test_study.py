@@ -133,3 +133,90 @@ def test_needs_login(app):
     c = app.test_client()
     r = c.get('/exam/mock-jamb/study')
     assert r.status_code in (302, 303) and '/login' in r.headers['Location']
+
+
+@pytest.fixture
+def four(app):
+    """A student with four JAMB subjects, each with 8 questions on 2 topics."""
+    from models import StudyDaily
+    with app.app_context():
+        tag = uuid.uuid4().hex[:4]
+        names = ['English Language ' + tag, 'Mathematics ' + tag, 'Physics ' + tag, 'Biology ' + tag]
+        subs = [Subject(name=n, is_active=True) for n in names]
+        db.session.add_all(subs); db.session.flush()
+        st = Student(student_id='DM' + uuid.uuid4().hex[:6], first_name='Dee', surname='Mix', gender='Male',
+                     jamb_subjects=', '.join(names))
+        db.session.add(st); db.session.flush()
+        for s in subs:
+            for i in range(8):
+                db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='%s Q%d' % (s.name[:4], i),
+                                                option_a='a', option_b='b', correct_option='A', marks=1,
+                                                topic='T1' if i < 4 else 'T2', exam_year='2020'))
+        db.session.commit()
+        sids, stid = [s.id for s in subs], st.id
+    c = app.test_client()
+    with c.session_transaction() as sess:
+        sess['cbt_student_id'] = stid
+        sess['_csrf_token'] = 'tok'
+    yield c, sids, stid
+    with app.app_context():
+        StudyAnswer.query.filter_by(student_id=stid).delete()
+        StudyDaily.query.filter_by(student_id=stid).delete()
+        for sid in sids:
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+        db.session.delete(db.session.get(Student, stid)); db.session.commit()
+
+
+def test_daily_mix_three_from_each_subject_fixed_for_the_day(app, four):
+    c, sids, stid = four
+    home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    assert "Today's daily mix" in home and '12 questions' in home
+    a = _items(c.get('/exam/mock-jamb/study/daily').get_data(as_text=True))
+    assert len(a) == 12
+    with app.app_context():
+        per = {}
+        for it in a:
+            q = db.session.get(MockJAMBQuestion, it['id'])
+            per[q.subject_id] = per.get(q.subject_id, 0) + 1
+        assert sorted(per.values()) == [3, 3, 3, 3] and set(per) == set(sids)
+    assert a[0]['subject'].startswith('English')             # English leads
+    b = _items(c.get('/exam/mock-jamb/study/daily').get_data(as_text=True))
+    assert [x['id'] for x in a] == [x['id'] for x in b]      # a reload doesn't reshuffle
+    r = c.post('/exam/mock-jamb/study/daily/done', json={'correct': 9}, headers=H).get_json()
+    assert r['streak'] == 1
+    home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    assert 'Done — 9 of 12 correct' in home
+
+
+def test_spaced_review_brings_missed_questions_back(app, four):
+    from datetime import timedelta
+    from utils import study
+    from models import local_now, StudyDaily
+    c, sids, stid = four
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        qs = MockJAMBQuestion.query.filter_by(subject_id=sids[1]).order_by(MockJAMBQuestion.id).all()
+        old = local_now() - timedelta(days=2)
+        # missed 2 days ago -> due; right once 2 days ago -> due in 3 days (not yet); right 3x 20 days ago -> due
+        db.session.add(StudyAnswer(student_id=stid, question_id=qs[0].id, subject_id=sids[1], selected='B',
+                                   is_correct=False, created_at=old))
+        db.session.add(StudyAnswer(student_id=stid, question_id=qs[1].id, subject_id=sids[1], selected='A',
+                                   is_correct=True, created_at=old))
+        for k in range(3):
+            db.session.add(StudyAnswer(student_id=stid, question_id=qs[2].id, subject_id=sids[1], selected='A',
+                                       is_correct=True, created_at=local_now() - timedelta(days=20 - k)))
+        db.session.commit()
+        due = study.due_ids(st, sids[1])
+        assert qs[0].id in due and qs[1].id not in due and qs[2].id in due
+        assert due[0] == qs[2].id                             # most overdue first
+        StudyDaily.query.filter_by(student_id=stid).delete(); db.session.commit()
+        q0, q2 = qs[0].id, qs[2].id
+    mix = _items(c.get('/exam/mock-jamb/study/daily').get_data(as_text=True))
+    maths = [m for m in mix if m['subject'].startswith('Mathematics')]
+    assert any(m['why'] == 'review' for m in maths)           # a due review is in today's mix
+    assert any(m['why'] == 'new' for m in maths)
+    page = c.get('/exam/mock-jamb/study/%d' % sids[1]).get_data(as_text=True)
+    assert 'Due for review <em>2</em>' in page
+    due_set = _items(c.get('/exam/mock-jamb/study/%d/go?pick=due' % sids[1]).get_data(as_text=True))
+    assert {x['id'] for x in due_set} == {q0, q2}

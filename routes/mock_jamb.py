@@ -3989,8 +3989,12 @@ def study_home():
     def _inner():
         from utils import study
         student = _study_student()
+        row = study.daily(student, create=False)
         return render_template('mock_jamb/study_home.html', student=student,
-                               subjects=study.subjects_for(student), ov=study.overview(student))
+                               subjects=study.subjects_for(student), ov=study.overview(student),
+                               daily_row=row, daily_subjects=study.daily_subjects(student),
+                               daily_streak=study.daily_streak(student),
+                               daily_size=study.DAILY_PER_SUBJECT * len(study.daily_subjects(student)))
     return _inner()
 
 
@@ -4007,12 +4011,64 @@ def study_subject(subject_id):
             flash('There are no past questions for this subject yet.', 'info')
             return redirect(url_for('mock_jamb_portal.study_home'))
         return render_template('mock_jamb/study_subject.html', student=student, subject=subject,
+                               due=len(study.due_ids(student, subject_id)),
                                topics=study.topic_stats(student, subject_id),
                                opts=study.filter_options(subject_id),
                                total=study.usable(subject_id).count(),
                                mistakes=len(study.mistake_ids(student, subject_id)),
                                bookmarks=_study_bookmark_count(student, subject_id),
                                sizes=study.SIZES)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/daily')
+def study_daily():
+    """Today's Daily mix: 3 questions from each of the student's JAMB subjects —
+    one due for review, one from a weak topic, one new. Fixed for the day."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        row = study.daily(student)
+        qs = study.daily_questions(row) if row else []
+        if not qs:
+            flash('No questions for a Daily mix yet — ask your school to add past questions for your subjects.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        items = study.serialize(qs, student)
+        sched = study.review_schedule(student)
+        for it in items:                                   # say why each one is here
+            it['why'] = 'review' if it['id'] in sched else 'new'
+        return render_template('mock_jamb/study_session.html', student=student, subject=None, mode='daily',
+                               title='Daily mix', back_url=url_for('mock_jamb_portal.study_home'),
+                               items=items, minutes=None, pick='daily', daily_row=row,
+                               show_math=any(('\\(' in i['html'] or '\\[' in i['html']) for i in items),
+                               show_calc=False, again_url=url_for('mock_jamb_portal.study_home'))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/daily/done', methods=['POST'])
+def study_daily_done():
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        from models import local_now
+        student = _study_student()
+        row = study.daily(student, create=False)
+        if row is None:
+            return jsonify({'error': 'no daily mix today'}), 404
+        d = request.get_json(silent=True) or {}
+        try:
+            row.correct = max(0, min(int(d.get('correct') or 0), row.total or 0))
+        except (TypeError, ValueError):
+            row.correct = 0
+        if row.completed_at is None:
+            row.completed_at = local_now()
+        db.session.commit()
+        return jsonify({'ok': True, 'streak': study.daily_streak(student)})
     return _inner()
 
 
@@ -4046,6 +4102,8 @@ def study_session(subject_id):
         items = study.serialize(qs, student)
         from utils.mock_jamb_sitting import is_calculation_subject
         return render_template('mock_jamb/study_session.html', student=student, subject=subject, mode=mode,
+                               title=subject.name,
+                               back_url=url_for('mock_jamb_portal.study_subject', subject_id=subject_id),
                                items=items, minutes=minutes, pick=pick,
                                show_math=any(('\\(' in i['html'] or '\\[' in i['html'] or '\\(' in i['answer'])
                                              for i in items),
@@ -4073,7 +4131,7 @@ def study_answer():
             return jsonify({'error': 'not found'}), 404
         ok = study.record(student, q, selected=d.get('selected'),
                           correct=str(d.get('correct', '')).lower() in ('1', 'true', 'yes'),
-                          mode='practice')
+                          mode='daily' if d.get('mode') == 'daily' else 'practice')
         db.session.commit()
         return jsonify({'ok': True, 'correct': ok, 'key': (q.correct_option or '').upper()})
     return _inner()

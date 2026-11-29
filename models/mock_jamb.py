@@ -554,6 +554,23 @@ class StudyAnswer(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.now, index=True)
 
 
+class StudyDaily(db.Model):
+    """A student's Daily mix for one day: the questions chosen (fixed for the
+    day, so a reload doesn't reshuffle) and, once finished, the score."""
+    __tablename__ = 'study_daily'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)
+    day = db.Column(db.Date, nullable=False)
+    question_ids = db.Column(db.Text)            # JSON list, in order
+    total = db.Column(db.Integer, default=0)
+    correct = db.Column(db.Integer)
+    completed_at = db.Column(db.DateTime)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+    __table_args__ = (db.UniqueConstraint('student_id', 'day', name='unique_study_daily'),)
+
+
 class StudyBookmark(db.Model):
     """A past question a student saved to come back to."""
     __tablename__ = 'study_bookmarks'
