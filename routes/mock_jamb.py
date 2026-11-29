@@ -1352,9 +1352,9 @@ def bank():
     f_year = (request.args.get('year') or '').strip() or None
     f_body = (request.args.get('exam_body') or '').strip() or None
     page = max(1, request.args.get('page', 1, type=int))
-    per_page = 25
     passages, standalone, coverage, sections = [], [], None, []
-    pagination = None
+    pagination = pager = None
+    passage_total = 0
     filter_options = None
     if subject:
         sections = sections_for(subject.name)
@@ -1388,29 +1388,59 @@ def bank():
                 query = query.filter(MockJAMBQuestion.question_text.ilike(f'%{q_search}%'))
             return query
 
-        pq = MockJAMBPassage.query.filter_by(subject_id=subject_id).filter(
-            MockJAMBPassage.mock_exam_id.is_(None))
-        if section:
-            pq = pq.filter(MockJAMBPassage.section == section)
-        prows = pq.order_by(MockJAMBPassage.section, MockJAMBPassage.order, MockJAMBPassage.id).all()
-        for p in prows:
-            pqs = _apply(p.questions).order_by(
-                MockJAMBQuestion.order, MockJAMBQuestion.id).all()
-            # when a question-level filter is active, only show passages that still
-            # have matching questions (so a topic/year filter doesn't list empty passages)
-            if pqs or not (f_topic or f_subtopic or f_year or f_body or q_search):
-                passages.append({'p': p, 'questions': pqs})
+        # Paging keeps every page small (fast on slow networks): 20 questions
+        # a page. Passage subjects (English) page their passages too: 4 a page
+        # in a passage section, or 2 passages + 10 stand-alone questions when
+        # all sections show together (one page number drives both lists).
+        passage_secs = {s['section'] for s in sections if s.get('passage')}
+        if not passage_secs:
+            p_per, s_per = 0, 20
+        elif section in passage_secs:
+            p_per, s_per = 4, 20
+        elif section:
+            p_per, s_per = 0, 20
+        else:
+            p_per, s_per = 2, 10
+        q_filtered = bool(f_topic or f_subtopic or f_year or f_body or q_search)
+        if p_per:
+            pq = MockJAMBPassage.query.filter_by(subject_id=subject_id).filter(
+                MockJAMBPassage.mock_exam_id.is_(None))
+            if section:
+                pq = pq.filter(MockJAMBPassage.section == section)
+            if q_filtered:
+                # only passages that still have matching questions
+                hit = _apply(MockJAMBQuestion.query.filter(
+                    MockJAMBQuestion.subject_id == subject_id,
+                    MockJAMBQuestion.passage_id.isnot(None))).with_entities(MockJAMBQuestion.passage_id)
+                pq = pq.filter(MockJAMBPassage.id.in_(hit))
+            ppag = pq.order_by(MockJAMBPassage.section, MockJAMBPassage.order,
+                               MockJAMBPassage.id).paginate(page=page, per_page=p_per, error_out=False)
+            passage_total = ppag.total
+            prows = ppag.items
+            by_p = {p.id: [] for p in prows}
+            if prows:
+                # one query for every question of this page's passages (not one per passage)
+                for q in _apply(MockJAMBQuestion.query.filter(
+                        MockJAMBQuestion.passage_id.in_(list(by_p)))).order_by(
+                        MockJAMBQuestion.order, MockJAMBQuestion.id).all():
+                    by_p[q.passage_id].append(q)
+            passages = [{'p': p, 'questions': by_p[p.id]} for p in prows]
         sq = _apply(MockJAMBQuestion.query.filter_by(
             subject_id=subject_id, passage_id=None).filter(
             MockJAMBQuestion.mock_exam_id.is_(None)))
         sq = sq.order_by(MockJAMBQuestion.section, MockJAMBQuestion.order,
                          MockJAMBQuestion.id)
-        pagination = sq.paginate(page=page, per_page=per_page, error_out=False)
+        pagination = sq.paginate(page=page, per_page=s_per, error_out=False)
         standalone = pagination.items
+        pages = max(pagination.pages or 0,
+                    ((passage_total + p_per - 1) // p_per) if p_per else 0, 1)
+        pager = {'page': min(page, pages), 'pages': pages,
+                 'prev': page - 1 if page > 1 else None,
+                 'next': page + 1 if page < pages else None}
     from utils.myschool import on_jamb
     jamb_ok_ids = {s.id for s in subjects if on_jamb(s.name)}
     from utils import mock_figures
-    mock_figures.sync()
+    mock_figures.sync_soon()
     external_images = mock_figures.external_count()
     needs_image_count = MockJAMBQuestion.query.filter(
         MockJAMBQuestion.mock_exam_id.is_(None),
@@ -1441,7 +1471,8 @@ def bank():
                            external_images=external_images,
                            subject_id=subject_id, section=section, sections=sections,
                            passages=passages, standalone=standalone, coverage=coverage,
-                           pagination=pagination, q_search=q_search, jamb_ok_ids=jamb_ok_ids,
+                           pagination=pagination, pager=pager, passage_total=passage_total,
+                           q_search=q_search, jamb_ok_ids=jamb_ok_ids,
                            topic_tree=_mj_topic_tree(subject_id),
                            filter_options=filter_options,
                            f_topic=f_topic, f_subtopic=f_subtopic, f_year=f_year, f_body=f_body,

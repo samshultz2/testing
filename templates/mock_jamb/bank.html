@@ -56,6 +56,7 @@
 .qb-acts form{margin:0}
 .qb-ic{width:2.1rem;height:2.1rem;padding:0;justify-content:center}
 .qb-passage{border:1px solid var(--border-color);border-radius:var(--rs-r,16px);background:var(--bg-card);overflow:hidden}
+.qb-phead{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin:.2rem .1rem -.2rem}.qb-phead h3{margin:0;font-size:1rem;display:flex;gap:.45rem;align-items:center}.qb-phead h3 i{color:var(--primary)}
 .qb-ph{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.75rem 1rem;background:var(--gray-50)}
 .qb-ph strong{flex:1;min-width:8rem}
 .qb-kind{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:.15rem .55rem;border-radius:999px;background:color-mix(in srgb,var(--primary) 12%,var(--bg-card));color:var(--primary)}
@@ -236,6 +237,17 @@
 </form>
 {%- endmacro %}
 
+{% macro pager_nav() -%}
+{% if pager and pager.pages > 1 %}
+<nav class="qb-pager" aria-label="Pages">
+  {% set args = {'subject_id': subject_id, 'section': section, 'q': q_search or none, 'topic': f_topic or none, 'subtopic': f_subtopic or none, 'year': f_year or none, 'exam_body': f_body or none} %}
+  {% if pager.prev %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank', page=pager.prev, **args) }}"><i class="fas fa-chevron-left" aria-hidden="true"></i> Prev</a>{% endif %}
+  <span class="rs-muted" style="font-size:.84rem">Page {{ pager.page }} of {{ pager.pages }}</span>
+  {% if pager.next %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank', page=pager.next, **args) }}">Next <i class="fas fa-chevron-right" aria-hidden="true"></i></a>{% endif %}
+</nav>
+{% endif %}
+{%- endmacro %}
+
 {% macro show_q(q, n) -%}
 <article class="qb-q">
   <span class="qb-n">{{ n }}</span>
@@ -267,7 +279,10 @@
 </article>
 {%- endmacro %}
 
-  {# ---- Passages with their questions ---- #}
+  {# ---- Passages with their questions (paged) ---- #}
+  {% if passage_total %}<div class="qb-phead"><h3><i class="fas fa-book-open" aria-hidden="true"></i> Passages ({{ passage_total }}){% if section %} · {{ section|replace('_',' ')|title }}{% endif %}</h3>
+    {% if pager and pager.pages > 1 %}<small class="rs-muted">page {{ pager.page }} of {{ pager.pages }}</small>{% endif %}</div>{% endif %}
+  {% if can_edit and passages %}<template id="qbPassageForm">{{ qform(url_for('mock_jamb.bank_add_question'), '__PID__', true) }}</template>{% endif %}
   {% for grp in passages %}
   {% set p = grp.p %}
   <section class="qb-passage">
@@ -284,9 +299,7 @@
     {% if p.image_url %}{{ qfig(p.image_url, 'Passage figure', style='margin:.7rem 1rem 0') }}{% endif %}
     <div class="qb-pbody">{{ p.body | question_html }}</div>
     <div class="qb-list">{% for q in grp.questions %}{{ show_q(q, loop.index) }}{% endfor %}</div>
-    {% if can_edit %}<details class="qb-add"><summary><i class="fas fa-plus" aria-hidden="true"></i> Add a question to this passage</summary>
-      {{ qform(url_for('mock_jamb.bank_add_question'), p.id, true) }}
-    </details>{% endif %}
+    {% if can_edit %}<details class="qb-add" data-passage-form="{{ p.id }}"><summary><i class="fas fa-plus" aria-hidden="true"></i> Add a question to this passage</summary></details>{% endif %}
   </section>
   {% endfor %}
 
@@ -314,19 +327,12 @@
   {# ---- Stand-alone questions ---- #}
   <section class="rs-card flush">
     <div class="rs-card-h pad"><h3><i class="fas fa-list-ol" aria-hidden="true"></i> Stand-alone questions ({{ pagination.total if pagination else standalone|length }}){% if section %} · {{ section|replace('_',' ')|title }}{% endif %}</h3>
-      {% if pagination and pagination.pages > 1 %}<small>page {{ pagination.page }} of {{ pagination.pages }}</small>{% endif %}</div>
+      {% if pager and pager.pages > 1 %}<small>page {{ pager.page }} of {{ pager.pages }}</small>{% endif %}</div>
     {% set offset = ((pagination.page - 1) * pagination.per_page) if pagination else 0 %}
     <div class="qb-list">
       {% for q in standalone %}{{ show_q(q, offset + loop.index) }}{% else %}<div class="qb-empty">{{ 'No questions match your search.' if q_search else 'No stand-alone questions yet' ~ (' in this section' if section else '') ~ '.' }}</div>{% endfor %}
     </div>
-    {% if pagination and pagination.pages > 1 %}
-    <nav class="qb-pager" aria-label="Pages">
-      {% set args = {'subject_id': subject_id, 'section': section, 'q': q_search or none, 'topic': f_topic or none, 'subtopic': f_subtopic or none, 'year': f_year or none, 'exam_body': f_body or none} %}
-      {% if pagination.has_prev %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank', page=pagination.prev_num, **args) }}"><i class="fas fa-chevron-left" aria-hidden="true"></i> Prev</a>{% endif %}
-      <span class="rs-muted" style="font-size:.84rem">Page {{ pagination.page }} of {{ pagination.pages }}</span>
-      {% if pagination.has_next %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank', page=pagination.next_num, **args) }}">Next <i class="fas fa-chevron-right" aria-hidden="true"></i></a>{% endif %}
-    </nav>
-    {% endif %}
+    {{ pager_nav() }}
     {% if can_edit %}<details class="qb-add" id="qbAdd" {{ 'open' if not standalone else '' }}><summary><i class="fas fa-plus" aria-hidden="true"></i> Add a stand-alone question</summary>
       {{ qform(url_for('mock_jamb.bank_add_question'), none, false) }}
     </details>{% endif %}
@@ -715,9 +721,21 @@
         var u = new URL(a.href, location.href);
         if (u.origin !== location.origin || u.pathname !== BASE) return;
         e.preventDefault();
-        load(u.pathname + u.search, {push: true, scrollTo: a.closest('.qb-pager') ? '.qb-list' : null});
+        load(u.pathname + u.search, {push: true, scrollTo: a.closest('.qb-pager') ? '.qb-phead, .qb-list' : null});
     });
     window.addEventListener('popstate', function(){ load(location.pathname + location.search, {replace: false}); });
+
+    // "Add a question to this passage": one shared form (a <template>) is
+    // copied in when a passage's panel is first opened, instead of a full form
+    // being sent for every passage on the page.
+    document.addEventListener('toggle', function(e){
+        var d = e.target;
+        if (!d.open || !d.hasAttribute || !d.hasAttribute('data-passage-form') || d.querySelector('form')) return;
+        var tpl = document.getElementById('qbPassageForm'); if (!tpl) return;
+        var frag = tpl.content.cloneNode(true);
+        var pid = frag.querySelector('input[name="passage_id"]'); if (pid) pid.value = d.getAttribute('data-passage-form');
+        d.appendChild(frag);
+    }, true);
 
     // filters apply at once; search after a short pause
     document.addEventListener('change', function(e){

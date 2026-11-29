@@ -102,6 +102,46 @@ def sync(force=False, every=60):
     return len(on)
 
 
+def sync_soon(every=600):
+    """``sync`` off the request path: the full-bank scan takes seconds on a big
+    bank, so page views start it in a background thread (at most every
+    ``every`` seconds per database) instead of making a teacher wait for it.
+    Edits, imports and the needs-images page still call ``sync(force=True)``."""
+    import os
+    import threading
+    from flask import copy_current_request_context, has_request_context
+    from models import db
+    if os.environ.get('POSYHUB_TESTING') == '1' or not has_request_context():
+        return sync(every=every)
+    key = str(db.engine.url)
+    now = time.monotonic()
+    if now - _last.get(key, -1e9) < every or _running.get(key):
+        return None
+    _running[key] = True
+
+    @copy_current_request_context
+    def run():
+        try:
+            sync(force=True)
+        except Exception:
+            try:
+                db.session.rollback()
+            except Exception:
+                pass
+        finally:
+            _running.pop(key, None)
+            try:
+                db.session.remove()
+            except Exception:
+                pass
+
+    threading.Thread(target=run, name='mock-figures-sync', daemon=True).start()
+    return None
+
+
+_running = {}
+
+
 def reason(q):
     """A short phrase explaining why the question is in the queue."""
     if _has(q.image_url) and local_missing(q.image_url):
