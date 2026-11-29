@@ -250,7 +250,7 @@
       <span class="ni-dot" aria-hidden="true"></span>
       <span class="ni-num">#{{ n }}</span>
     </div>
-    <div class="ni-snip">{{ q.question_text|striptags|replace('[u]','')|replace('[/u]','')|truncate(180) }}</div>
+    <div class="ni-snip">{{ q.question_text|striptags|replace('[u]','')|replace('[/u]','')|replace('[b]','')|replace('[/b]','')|truncate(180) }}</div>
     <div class="ni-body" id="nib-{{ q.id }}">
       <div class="ni-bhead">
         <span class="ni-tag subj">{{ subj_name.get(q.subject_id, 'Subject') }}</span>
@@ -264,7 +264,7 @@
       {% endif %}
       <div class="ni-text">{{ q.question_text | question_html }}</div>
       <div class="ni-opts">
-        {% for opt, val in q.options %}{% if val %}<div class="ni-opt {{ 'key' if q.correct_option == opt }}"><b>{{ opt }}</b><span>{{ val }}</span></div>{% endif %}{% endfor %}
+        {% for opt, val in q.options %}{% if val %}<div class="ni-opt {{ 'key' if q.correct_option == opt }}"><b>{{ opt }}</b><span>{{ val | question_html }}</span></div>{% endif %}{% endfor %}
       </div>
       <div class="ni-fetch" hidden role="status" aria-live="polite"></div>
       <div class="ni-act">

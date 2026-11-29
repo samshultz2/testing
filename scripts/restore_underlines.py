@@ -33,7 +33,7 @@ def main():
             print('Dry run. Re-run with --apply to fetch them from myschool.ng and fix them.')
             return
         r = restore(limit=limit, restart=restart)
-        print('\nChecked %(checked)d: %(fixed)d fixed, %(no_underline)d had no underline on myschool.ng, '
+        print('\nChecked %(checked)d: %(fixed)d fixed, %(no_underline)d had nothing new to add, '
               '%(changed_text)d skipped (edited here), %(not_found)d could not be read. %(left)d left.' % r)
 
 

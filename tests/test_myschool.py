@@ -805,6 +805,7 @@ def test_parse_detail_keeps_underlines():
         p = ms.parse_detail(_fixture('Choose the option with the same vowel sound as b' + mark + 't'))
         assert p['stem'] == 'Choose the option with the same vowel sound as b[u]ea[/u]t', mark
     p = ms.parse_detail(_fixture('The man is <u>very</u> tall. <a class="underline" href="/x">More</a>'))
+    assert ms.parse_detail(_fixture('Pick the <strong>odd</strong> one'))['stem'] == 'Pick the [b]odd[/b] one'
     assert p['stem'] == 'The man is [u]very[/u] tall. More'
     html = str(question_html('b[u]ea[/u]t <b>x</b>'))
     assert html == 'b<u>ea</u>t &lt;b&gt;x&lt;/b&gt;'
@@ -830,7 +831,13 @@ def test_restore_underlines(app):
         assert r['fixed'] == 1 and r['changed_text'] == 1
         assert db.session.get(Q, a.id).question_text.endswith('b[u]ea[/u]t')
         assert '[u]' not in db.session.get(Q, b.id).question_text
-        assert mu.candidates(0).count() == 1        # only the edited one is still unmarked
+        assert '[u]' not in db.session.get(Q, b.id).question_text
+        from models import SchoolSettings
+        assert mu.candidates(int(SchoolSettings.get(mu._CURSOR, 0))).count() == 0   # a re-run carries on, no repeats
+        # bold kept since: a restart re-reads the fixed one and adds it
+        page2 = _fixture('Choose the option with the same <b>vowel sound</b> as the letters underlined. b<u>ea</u>t')
+        assert mu.restore(fetch=lambda url: page2, restart=True)['fixed'] == 1
+        assert '[b]vowel sound[/b]' in db.session.get(Q, a.id).question_text
 
 
 def test_parse_detail_real_myschool_underline():
@@ -841,5 +848,9 @@ def test_parse_detail_real_myschool_underline():
             'because i had no choice but to lock my self indoors')
     html = _fixture(stem).replace('<h1>', '<h1 class="mb-6 text-xl font-semibold leading-[140%] tracking-[-0.5%]">')
     p = ms.parse_detail(html)
-    assert p['stem'].startswith('In the question below choose the option opposite in meaning to the word '
+    assert p['stem'].startswith('In the question below choose the option [b]opposite in meaning[/b] to the word '
                                 'underlined: the [u]severity[/u] of the harmattan')
+    from utils.mathtext import question_html, strip_underline
+    assert '<b>opposite in meaning</b>' in str(question_html(p['stem']))
+    assert '<u>severity</u>' in str(question_html(p['stem']))
+    assert '[b]' not in strip_underline(p['stem']) and '[u]' not in strip_underline(p['stem'])

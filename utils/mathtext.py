@@ -47,7 +47,8 @@ def question_html(text):
         out.append(_render_table(m.group(1)))
         pos = m.end()
     out.append(str(escape(s[pos:])))
-    return Markup(_UNDERLINE.sub(r"<u>\1</u>", "".join(out)))
+    html = _UNDERLINE.sub(r"<u>\1</u>", "".join(out))
+    return Markup(_BOLD.sub(r"<b>\1</b>", html))
 
 
 # ``[u]word[/u]``: an underlined word or letters (English vowel / consonant /
@@ -55,9 +56,15 @@ def question_html(text):
 _UNDERLINE = re.compile(r"\[u\](.+?)\[/u\]", re.S)
 
 
+# ``[b]words[/b]``: words the instruction puts in bold ("OPPOSITE in meaning").
+_BOLD = re.compile(r"\[b\](.+?)\[/b\]", re.S)
+
+
 def strip_underline(text):
-    """Plain text without the ``[u]…[/u]`` markers."""
-    return _UNDERLINE.sub(r"\1", text) if text and "[u]" in text else text
+    """Plain text without the ``[u]…[/u]`` / ``[b]…[/b]`` markers."""
+    if not text or ("[u]" not in text and "[b]" not in text):
+        return text
+    return _BOLD.sub(r"\1", _UNDERLINE.sub(r"\1", text))
 
 
 # ---- LaTeX -> readable Unicode (no MathJax) -------------------------------

@@ -1,4 +1,4 @@
-"""Put back the underlines English questions lost on import.
+"""Put back the underlines (and bold words) English questions lost on import.
 
 Questions such as "Choose the option that has the same vowel sound as the one
 represented by the letters underlined: b[u]ea[/u]t" were imported before the
@@ -27,7 +27,8 @@ def _same(old, new):
 
 def candidates(after_id=0):
     """English myschool questions (with a known page) whose wording, or their
-    passage / instruction, mentions an underline and that have no marks yet."""
+    passage / instruction, mentions an underline and that haven't got both
+    their underline and bold marks yet."""
     from sqlalchemy import or_
     from models import MockJAMBQuestion as Q, MockJAMBPassage as P, Subject
     from utils.myschool import norm_subject
@@ -38,7 +39,8 @@ def candidates(after_id=0):
     return (Q.query.outerjoin(P, Q.passage_id == P.id)
             .filter(Q.subject_id.in_(eng), Q.mock_exam_id.is_(None), Q.source == 'myschool',
                     Q.source_ref.isnot(None), Q.id > after_id,
-                    ~Q.question_text.like('%[u]%'),
+                    # not yet re-read: no underline, or no bold (kept since)
+                    or_(~Q.question_text.like('%[u]%'), ~Q.question_text.like('%[b]%')),
                     or_(Q.question_text.ilike(under), P.body.ilike(under)))
             .order_by(Q.id))
 
@@ -71,7 +73,8 @@ def restore(limit=None, budget_s=None, delay=0.6, restart=False, report=print, f
             for k, col in enumerate(('option_a', 'option_b', 'option_c', 'option_d')):
                 if k < len(opts) and opts[k]:
                     new[col] = opts[k]
-            marked = [c for c, v in new.items() if '[u]' in (v or '')]
+            marked = [c for c, v in new.items()
+                      if ('[u]' in (v or '') or '[b]' in (v or '')) and v != getattr(q, c)]
             if not marked:
                 out['no_underline'] += 1
             elif not all(_same(getattr(q, c), new[c]) for c in marked):

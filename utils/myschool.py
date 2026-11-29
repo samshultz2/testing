@@ -1305,6 +1305,38 @@ def _mark_underlines(soup):
     return soup
 
 
+def _bolded(el):
+    if el.name in ("b", "strong"):
+        return True
+    style = (el.get("style") or "").replace(" ", "").lower()
+    if "font-weight:bold" in style or "font-weight:700" in style:
+        return True
+    return "font-bold" in (el.get("class") or [])
+
+
+def _mark_bold(soup):
+    """Instructions put the key words in bold ("choose the option OPPOSITE IN
+    MEANING to…"). Keep that as ``[b]…[/b]`` — only inside the question
+    heading and the option rows: elsewhere bold carries meaning for the
+    importer itself (the novel box names the book in <strong>)."""
+    roots = list(soup.find_all("h1"))
+    for sp in soup.select("span.uppercase"):
+        p = sp.find_next("p")
+        if p is not None:
+            roots.append(p)
+    for root in roots:
+        for el in list(root.find_all(True)):
+            if el.parent is None or not _bolded(el):
+                continue
+            txt = el.get_text("", strip=False)
+            if not txt.strip() or len(txt) > 160 or el.find(["p", "div", "h1", "li", "table"]):
+                continue
+            lead = txt[:len(txt) - len(txt.lstrip())]
+            tail = txt[len(txt.rstrip()):]
+            el.replace_with(lead + "[b]" + txt.strip() + "[/b]" + tail)
+    return soup
+
+
 def _in_option_row(el):
     """True when ``el`` sits inside an option row (A/B/C/D)."""
     node = el
@@ -1419,6 +1451,7 @@ def parse_detail(html):
     soup = BeautifulSoup(html, "html.parser")
     _flatten_scripts(soup)
     _mark_underlines(soup)
+    _mark_bold(soup)
     soup = BeautifulSoup(str(soup), "html.parser")   # merge the new text into its neighbours
 
     options = {}
