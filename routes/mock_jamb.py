@@ -3,11 +3,11 @@ Mock JAMB Examination Routes
 Full management of mock JAMB exams with analytics and insights
 """
 from flask import (Blueprint, request, redirect, url_for, flash, jsonify, Response,
-                   render_template, current_app)
+                   render_template, current_app, make_response)
 from sqlalchemy.exc import IntegrityError
 from utils.helpers import get_active_term, get_active_session
 from utils.exam_results_doc import SCORE_COLS
-from datetime import datetime
+from datetime import datetime, timedelta
 from io import BytesIO
 import os
 import secrets
@@ -2310,6 +2310,10 @@ def _read_bank_question(form, q, files, subject):
         err = _read_question(form, q, files)
         if err:
             return err
+        if 'explanation' in form:
+            ex = (form.get('explanation') or '').strip() or None
+            if ex != (q.explanation or None):
+                q.explanation, q.explanation_source = ex, ('staff' if ex else None)
     if not q.passage_id:   # a passage's questions inherit the passage section
         q.section = _valid_section(subject, (form.get('section') or '').strip())
     eb = (form.get('exam_body') or q.exam_body or 'JAMB').strip()
@@ -3989,12 +3993,17 @@ def study_home():
     def _inner():
         from utils import study
         student = _study_student()
+        from utils import study_work
         row = study.daily(student, create=False)
+        dsubs = study.daily_subjects(student)
+        board = study_work.leaderboard(student) if study_work.leaderboard_on() else None
         return render_template('mock_jamb/study_home.html', student=student,
                                subjects=study.subjects_for(student), ov=study.overview(student),
-                               daily_row=row, daily_subjects=study.daily_subjects(student),
+                               daily_row=row, daily_subjects=dsubs,
                                daily_streak=study.daily_streak(student),
-                               daily_size=study.DAILY_PER_SUBJECT * len(study.daily_subjects(student)))
+                               daily_size=(row.total if row else study.daily_per_subject() * len(dsubs)),
+                               proj=study.projection(student), countdown=study.countdown(student),
+                               work=study_work.work_for(student), board=board)
     return _inner()
 
 
@@ -4044,7 +4053,8 @@ def study_daily():
                                title='Daily mix', back_url=url_for('mock_jamb_portal.study_home'),
                                items=items, minutes=None, pick='daily', daily_row=row,
                                show_math=any(('\\(' in i['html'] or '\\[' in i['html']) for i in items),
-                               show_calc=False, again_url=url_for('mock_jamb_portal.study_home'))
+                               show_calc=False, again_url=url_for('mock_jamb_portal.study_home'),
+                               **_study_flags())
     return _inner()
 
 
@@ -4108,7 +4118,7 @@ def study_session(subject_id):
                                show_math=any(('\\(' in i['html'] or '\\[' in i['html'] or '\\(' in i['answer'])
                                              for i in items),
                                show_calc=is_calculation_subject(subject.name),
-                               again_url=request.full_path)
+                               again_url=request.full_path, **_study_flags())
     return _inner()
 
 
@@ -4129,9 +4139,10 @@ def study_answer():
         q = _study_question(int(d.get('qid') or 0))
         if q is None:
             return jsonify({'error': 'not found'}), 404
+        raw = str(d.get('correct', '')).lower()
         ok = study.record(student, q, selected=d.get('selected'),
-                          correct=str(d.get('correct', '')).lower() in ('1', 'true', 'yes'),
-                          mode='daily' if d.get('mode') == 'daily' else 'practice')
+                          correct='partly' if raw == 'partly' else raw in ('1', 'true', 'yes'),
+                          mode=d.get('mode') if d.get('mode') in ('daily', 'work', 'offline') else 'practice')
         db.session.commit()
         return jsonify({'ok': True, 'correct': ok, 'key': (q.correct_option or '').upper()})
     return _inner()
@@ -4184,3 +4195,420 @@ def study_bookmark():
         db.session.commit()
         return jsonify({'ok': True, 'bookmarked': on})
     return _inner()
+
+
+def _study_flags():
+    from utils import study_work
+    from models import QuestionReport
+    return {'ai_on': study_work.ai_on(), 'report_reasons': QuestionReport.REASONS}
+
+
+def _study_q_from(d):
+    try:
+        return _study_question(int(d.get('qid') or 0))
+    except (TypeError, ValueError):
+        return None
+
+
+@mock_jamb_portal_bp.route('/study/note', methods=['POST'])
+def study_note():
+    """Save the student's own note on a question (empty text removes it)."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        d = request.get_json(silent=True) or request.form
+        q = _study_q_from(d)
+        if q is None:
+            return jsonify({'error': 'not found'}), 404
+        text = study.save_note(student, q.id, d.get('text'))
+        db.session.commit()
+        return jsonify({'ok': True, 'note': text or ''})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/report', methods=['POST'])
+def study_report():
+    """'Something's wrong with this question' from a student."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_work
+        student = _study_student()
+        d = request.get_json(silent=True) or request.form
+        q = _study_q_from(d)
+        if q is None:
+            return jsonify({'error': 'not found'}), 404
+        study_work.report(student, q, (d.get('reason') or '').strip(), d.get('note') or '')
+        db.session.commit()
+        return jsonify({'ok': True})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/explain', methods=['POST'])
+def study_explain():
+    """Why is the key right? A saved explanation, or (when the school turned it
+    on) one written once by AI and then reused for every student."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_work
+        student = _study_student()
+        d = request.get_json(silent=True) or request.form
+        q = _study_q_from(d)
+        if q is None:
+            return jsonify({'error': 'not found'}), 404
+        return jsonify(study_work.explain(q, student))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/leaderboard')
+def study_leaderboard():
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_work
+        if not study_work.leaderboard_on():
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        student = _study_student()
+        return render_template('mock_jamb/study_leaderboard.html', student=student,
+                               board=study_work.leaderboard(student, top=30))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/work/<int:work_id>')
+def study_work_session(work_id):
+    """Study work a teacher set: the same fixed questions for the whole class."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study, study_work
+        from models import StudyAssignment
+        student = _study_student()
+        a = db.get_or_404(StudyAssignment, work_id)
+        if not study_work.student_can_do(student, a):
+            flash('That study work is for another class.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        qs = study_work.work_questions(a)
+        if not qs:
+            flash('That study work has no questions left in the bank — tell your teacher.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        items = study.serialize(qs, student)
+        return render_template('mock_jamb/study_session.html', student=student, subject=a.subject, mode='work',
+                               title=a.title, back_url=url_for('mock_jamb_portal.study_home'),
+                               items=items, minutes=None, pick='work', daily_row=None, work=a,
+                               show_math=any(('\\(' in i['html'] or '\\[' in i['html']) for i in items),
+                               show_calc=False, again_url=request.path, **_study_flags())
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/work/<int:work_id>/done', methods=['POST'])
+def study_work_done(work_id):
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_work
+        from models import StudyAssignment
+        student = _study_student()
+        a = db.get_or_404(StudyAssignment, work_id)
+        if not study_work.student_can_do(student, a):
+            return jsonify({'error': 'not yours'}), 403
+        d = request.get_json(silent=True) or {}
+        try:
+            correct = int(d.get('correct') or 0)
+        except (TypeError, ValueError):
+            correct = 0
+        r = study_work.finish_work(student, a, correct)
+        return jsonify({'ok': True, 'best': r.correct, 'total': r.total})
+    return _inner()
+
+
+# ---- offline study: download a set while online, answer with no data -------
+@mock_jamb_portal_bp.route('/study/offline')
+def study_offline():
+    """The offline study page. The service worker keeps a copy, so it opens
+    with no connection; the sets themselves live in the browser."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        resp = make_response(render_template('mock_jamb/study_offline.html', student=_study_student()))
+        resp.headers['Cache-Control'] = 'no-cache'
+        return resp
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/<int:subject_id>/pack')
+def study_pack(subject_id):
+    """A set of questions (JSON) to keep for offline study."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        subject = db.get_or_404(Subject, subject_id)
+        a = request.args
+        pick = a.get('pick') if a.get('pick') in study.PICKS else 'all'
+        n = max(5, min(a.get('n', type=int) or 40, 60))
+        qs = study.build_set(student, subject_id, mode='practice', n=n, topic=(a.get('topic') or None),
+                             year=(a.get('year') or None), pick=pick, qtype='objective')
+        items = study.serialize(qs, student)
+        from models import local_now
+        return jsonify({'subject': subject.name, 'subject_id': subject.id, 'items': items,
+                        'pick': pick, 'topic': a.get('topic') or '', 'saved_at': local_now().isoformat()})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/sync', methods=['POST'])
+def study_sync():
+    """Answers given offline, sent once the phone is back online."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        from models import StudyAnswer, local_now
+        student = _study_student()
+        d = request.get_json(silent=True) or {}
+        now = local_now()
+        saved = 0
+        for row in (d.get('answers') or [])[:500]:
+            q = _study_q_from(row)
+            if q is None or q.question_type == 'theory':
+                continue
+            at = None
+            try:
+                at = datetime.fromisoformat(str(row.get('at') or '')[:19])
+            except ValueError:
+                at = None
+            if at is None or at > now or at < now - timedelta(days=60):
+                at = now
+            study.record(student, q, selected=row.get('selected'), mode='offline')
+            db.session.flush()
+            last = StudyAnswer.query.filter_by(student_id=student.id, question_id=q.id).order_by(
+                StudyAnswer.id.desc()).first()
+            if last is not None:
+                last.created_at = at
+            saved += 1
+        db.session.commit()
+        return jsonify({'ok': True, 'saved': saved})
+    return _inner()
+
+
+# ---------------------------------------------------------------------------
+# Staff: the student study area — study work for a class, settings, and the
+# question reports students send while studying.
+# ---------------------------------------------------------------------------
+def _study_subject_topics():
+    """{subject_id: {'name', 'topics': [...], 'years': [...]}} for subjects with
+    objective questions students can study."""
+    from utils import study
+    from utils.coded_topics import label_maps, label
+    out = {}
+    Q = MockJAMBQuestion
+    base = study.usable().filter((Q.question_type.is_(None)) | (Q.question_type != 'theory'))
+    rows = base.with_entities(Q.subject_id, Q.syllabus_item_code, Q.topic, Q.subtopic, Q.exam_year).distinct().all()
+    sids = {r[0] for r in rows}
+    if not sids:
+        return out
+    maps, coded = label_maps(sids)
+    names = {s.id: s.name for s in Subject.query.filter(Subject.id.in_(sids)).all()}
+    for sid, code, topic, sub, year in rows:
+        d = out.setdefault(sid, {'name': names.get(sid, ''), 'topics': set(), 'years': set()})
+        t, _s = label(sid, code, topic, sub, maps, coded)
+        if t and t != 'Not yet coded':
+            d['topics'].add(t)
+        if year and str(year).strip():
+            d['years'].add(str(year))
+    for d in out.values():
+        d['topics'] = sorted(d['topics'], key=str.lower)
+        d['years'] = sorted(d['years'], reverse=True)
+    return dict(sorted(out.items(), key=lambda kv: kv[1]['name'].lower()))
+
+
+@mock_jamb_bp.route('/study')
+@login_required
+def study_admin():
+    """Study area for staff: set study work for a class and follow it; school
+    settings for the student study pages (exam date, leaderboard, AI)."""
+    from models import StudyAssignment, StudyAssignmentResult, SchoolClass, ClassArm
+    from utils import study, study_work
+    works = StudyAssignment.query.order_by(StudyAssignment.created_at.desc()).limit(200).all()
+    done = dict(db.session.query(StudyAssignmentResult.assignment_id, func.count(StudyAssignmentResult.id))
+                .filter(StudyAssignmentResult.completed_at.isnot(None),
+                        StudyAssignmentResult.assignment_id.in_([w.id for w in works] or [-1]))
+                .group_by(StudyAssignmentResult.assignment_id).all())
+    classes = SchoolClass.query.order_by(SchoolClass.level, SchoolClass.name).all()
+    arms = ClassArm.query.order_by(ClassArm.name).all()
+    cls_names = {c.id: c.name for c in classes}
+    arm_names = {a.id: a.name for a in arms}
+    sizes = {}
+    for w in works:
+        k = (w.class_id, w.arm_id)
+        if k not in sizes:
+            sizes[k] = len(study_work.class_students(*k))
+    cfg = study_work._ai_cfg()
+    from utils import automations
+    return render_template('mock_jamb/study_admin.html', works=works, done=done, sizes=sizes,
+                           classes=classes, arms=[a for a in arms if not getattr(a, 'is_default', False)],
+                           cls_names=cls_names, arm_names=arm_names,
+                           subjects=_study_subject_topics(), work_sizes=study_work.WORK_SIZES,
+                           exam_date=study.exam_date(), leaderboard=bool(study.setting(study.SETTING_LEADERBOARD, False)),
+                           ai_enabled=bool(study.setting(study.SETTING_AI, False)), ai_model=cfg['model'],
+                           ai_models=study.AI_MODELS, ai_ready=(cfg['installed'] and cfg['has_key']),
+                           ai_installed=cfg['installed'],
+                           parent_weekly=automations.is_enabled('study_parent_weekly'),
+                           reports_open=study_work.open_report_count(),
+                           today=datetime.now().date(), index_url=url_for('mock_jamb.index'))
+
+
+@mock_jamb_bp.route('/study/work/new', methods=['POST'])
+@login_required
+@csrf_protect
+def study_work_create():
+    from utils import study_work
+    f = request.form
+    sid = f.get('subject_id', type=int)
+    cid = f.get('class_id', type=int)
+    if not sid or not cid:
+        flash('Choose a subject and a class.', 'error')
+        return redirect(url_for('mock_jamb.study_admin'))
+    due = None
+    if f.get('due_date'):
+        try:
+            due = datetime.strptime(f.get('due_date'), '%Y-%m-%d').date()
+        except ValueError:
+            due = None
+    from flask import session as _sess
+    a = study_work.create_work(f.get('title') or '', sid, cid, arm_id=f.get('arm_id', type=int),
+                               topic=(f.get('topic') or None), year=(f.get('year') or None),
+                               n=f.get('n', type=int) or 20, due=due, note=f.get('note'),
+                               by=_sess.get('user_id'))
+    if a is None:
+        flash('No questions match that subject, topic and year — try a wider choice.', 'error')
+        return redirect(url_for('mock_jamb.study_admin'))
+    flash(f'Study work set: {a.total} questions. Students see it on their study page.', 'success')
+    return redirect(url_for('mock_jamb.study_work_view', work_id=a.id))
+
+
+@mock_jamb_bp.route('/study/work/<int:work_id>')
+@login_required
+def study_work_view(work_id):
+    from models import StudyAssignment, SchoolClass, ClassArm
+    from utils import study_work
+    a = db.get_or_404(StudyAssignment, work_id)
+    cls = db.session.get(SchoolClass, a.class_id)
+    arm = db.session.get(ClassArm, a.arm_id) if a.arm_id else None
+    return render_template('mock_jamb/study_work_view.html', a=a, cls=cls, arm=arm,
+                           prog=study_work.work_progress(a), today=datetime.now().date(),
+                           index_url=url_for('mock_jamb.index'))
+
+
+@mock_jamb_bp.route('/study/work/<int:work_id>/delete', methods=['POST'])
+@login_required
+@csrf_protect
+def study_work_delete(work_id):
+    from models import StudyAssignment, StudyAssignmentResult
+    a = db.get_or_404(StudyAssignment, work_id)
+    StudyAssignmentResult.query.filter_by(assignment_id=a.id).delete()
+    db.session.delete(a)
+    db.session.commit()
+    flash('Study work removed.', 'success')
+    return redirect(url_for('mock_jamb.study_admin'))
+
+
+@mock_jamb_bp.route('/study/settings', methods=['POST'])
+@login_required
+@csrf_protect
+def study_settings():
+    from models import SchoolSettings
+    from utils import study, automations
+    f = request.form
+    raw = (f.get('exam_date') or '').strip()
+    if raw:
+        try:
+            datetime.strptime(raw, '%Y-%m-%d')
+        except ValueError:
+            raw = ''
+    SchoolSettings.set(study.SETTING_EXAM_DATE, raw, 'string', 'JAMB exam date for the study countdown')
+    SchoolSettings.set(study.SETTING_LEADERBOARD, bool(f.get('leaderboard')), 'bool', 'Weekly study leaderboard')
+    SchoolSettings.set(study.SETTING_AI, bool(f.get('ai')), 'bool', 'AI explanations in the study area')
+    m = f.get('ai_model') or ''
+    if m in dict(study.AI_MODELS):
+        SchoolSettings.set(study.SETTING_AI_MODEL, m, 'string', 'Model for study explanations')
+    try:
+        automations.set_enabled('study_parent_weekly', bool(f.get('parent_weekly')))
+    except Exception:
+        pass
+    db.session.commit()
+    flash('Study area settings saved.', 'success')
+    return redirect(url_for('mock_jamb.study_admin') + '#settings')
+
+
+@mock_jamb_bp.route('/bank/reports')
+@login_required
+def bank_reports():
+    """Questions students reported while studying (and ones the AI explainer
+    thinks have the wrong key): fix, mark as needing a picture, or dismiss."""
+    from models import QuestionReport
+    from utils import study_work, mock_figures
+    status = request.args.get('status') if request.args.get('status') in ('open', 'fixed', 'dismissed') else 'open'
+    subject_id = request.args.get('subject_id', type=int)
+    groups = study_work.grouped_reports(status, subject_id)
+    counts = dict(db.session.query(QuestionReport.status, func.count(func.distinct(QuestionReport.question_id)))
+                  .group_by(QuestionReport.status).all())
+    subj = dict(db.session.query(MockJAMBQuestion.subject_id, func.count(func.distinct(QuestionReport.question_id)))
+                .join(QuestionReport, QuestionReport.question_id == MockJAMBQuestion.id)
+                .filter(QuestionReport.status == status).group_by(MockJAMBQuestion.subject_id).all())
+    names = {s.id: s.name for s in Subject.query.filter(Subject.id.in_(list(subj) or [-1])).all()}
+    students = {s.id: s for s in Student.query.filter(Student.id.in_(
+        {r.student_id for g in groups for r in g['reports'] if r.student_id} or {-1})).all()}
+    return render_template('mock_jamb/bank_reports.html', groups=groups, status=status, counts=counts,
+                           subject_id=subject_id, subject_counts=sorted(((k, names.get(k, ''), v) for k, v in subj.items()),
+                                                                       key=lambda x: x[1].lower()),
+                           subject_names=names, students=students, src_link=mock_figures.source_link,
+                           index_url=url_for('mock_jamb.index'), bank_url=url_for('mock_jamb.bank'))
+
+
+@mock_jamb_bp.route('/bank/reports/<int:question_id>/resolve', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_report_resolve(question_id):
+    from utils import study_work
+    from flask import session as _sess
+    q = db.get_or_404(MockJAMBQuestion, question_id)
+    action = request.form.get('action')
+    if action == 'needs_picture':
+        q.needs_image = True
+        q.image_not_needed = False
+        status = 'fixed'
+    elif action == 'dismissed':
+        status = 'dismissed'
+    else:
+        status = 'fixed'
+    if action == 'fixed' and request.form.get('clear_ai') and q.explanation_source == 'ai':
+        q.explanation, q.explanation_source = None, None
+    n = study_work.resolve_reports(q.id, status, by=_sess.get('user_id'))
+    db.session.commit()
+    if request.headers.get('X-Requested-With') == 'fetch':
+        return jsonify({'ok': True, 'resolved': n})
+    flash({'needs_picture': 'Sent to the Needs images list.', 'dismissed': 'Report dismissed.'}.get(action, 'Marked as fixed.'), 'success')
+    return redirect(request.form.get('next') or url_for('mock_jamb.bank_reports'))
+
+
+@mock_jamb_bp.app_template_global('mj_reports_count')
+def _mj_reports_count():
+    """Open question reports, for the bank's Reports tab badge."""
+    try:
+        from utils.study_work import open_report_count
+        return open_report_count()
+    except Exception:
+        return 0

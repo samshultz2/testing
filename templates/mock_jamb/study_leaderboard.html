@@ -1,0 +1,40 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}This week in your class · Study{% endblock %}
+{% block head_extra %}<style>
+.lb-card{background:#fff;border-radius:18px;padding:.6rem 1.05rem;box-shadow:0 6px 18px rgba(15,23,42,.07);margin-bottom:.9rem}
+.lb-row{display:flex;align-items:center;gap:.7rem;padding:.65rem 0;border-top:1px solid #eef2f7}
+.lb-row:first-child{border-top:0}
+.lb-row .rk{width:34px;height:34px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.88rem;flex:none}
+.lb-row.r1 .rk{background:#fef3c7;color:#92400e}.lb-row.r2 .rk{background:#e2e8f0;color:#334155}.lb-row.r3 .rk{background:#ffedd5;color:#9a3412}
+.lb-row.me{font-weight:800}.lb-row.me .rk{background:var(--px);color:#fff}
+.lb-row .nm{flex:1;min-width:0}.lb-row .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem}
+.lb-row .nm small{color:#64748b;font-weight:500;font-size:.78rem}
+.lb-row .pt{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem}
+.lb-note{color:#64748b;font-size:.84rem;line-height:1.5}
+</style>{% endblock %}
+{% block content %}
+<div class="p-hero">
+  <div class="p-hero-row">
+    <div>
+      <h1>This week in your class</h1>
+      <p>Week of {{ board.week_of.strftime('%d %b') if board else '' }} · points for effort, not marks.</p>
+    </div>
+    <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="p-hero-btn" aria-label="Back to study"><i class="fas fa-arrow-left"></i> <span>Study</span></a>
+  </div>
+</div>
+{% if board and board.rows %}
+<section class="lb-card">
+  {% for r in board.rows %}
+  <div class="lb-row r{{ r.rank }}{{ ' me' if r.me }}"><span class="rk">{{ r.rank }}</span>
+    <span class="nm"><b>{{ r.name }}{% if r.me %} (you){% endif %}</b><small>{{ r.answered }} question{{ '' if r.answered == 1 else 's' }} · {{ r.dailies }} Daily mix{{ '' if r.dailies == 1 else 'es' }}</small></span>
+    <span class="pt">{{ r.points }}</span></div>
+  {% endfor %}
+  {% if board.me and not board.me_shown %}
+  <div class="lb-row me"><span class="rk">{{ board.me.rank }}</span><span class="nm"><b>You</b><small>{{ board.me.answered }} questions · {{ board.me.dailies }} Daily mixes</small></span><span class="pt">{{ board.me.points }}</span></div>
+  {% endif %}
+</section>
+{% else %}
+<section class="lb-card"><p class="lb-note" style="margin:.5rem 0">No one in your class has studied yet this week — be the first.</p></section>
+{% endif %}
+<p class="lb-note">1 point for each question you answer and 5 for each Daily mix you finish. It starts again every Monday, so everyone has a fresh chance.</p>
+{% endblock %}

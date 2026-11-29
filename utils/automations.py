@@ -75,6 +75,10 @@ REGISTRY = [
      "Post an in-app notification when a timetable generation run succeeds or "
      "fails, so it's not lost if the flash message is missed.",
      'Generator', True),
+    ('study_parent_weekly', 'Weekly study summary to parents',
+     "Every Sunday, email parents (who have an email address saved) how their child "
+     "studied past questions that week: days studied, questions, accuracy and weakest subject.",
+     'CBT', False),
     ('cbt_exam_scheduled', 'CBT exam scheduled',
      "Alert the branch's admins when a new CBT exam is created or published "
      "(students don't see it until the exam's own day either way).",

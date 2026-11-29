@@ -32,6 +32,7 @@
 .ss-go{position:sticky;bottom:0;padding:.7rem 0 .2rem;background:linear-gradient(transparent,#eef2f7 35%)}
 .good{color:#15803d}.mid{color:#b45309}.bad{color:#b91c1c}
 .ss-more{margin-top:.4rem}
+.ss-go .p-btn.ghost{background:#fff}
 @media (max-width:600px){.ss-modes{grid-template-columns:1fr}.ss-grid{grid-template-columns:1fr 1fr}}
 </style>{% endblock %}
 {% block content %}
@@ -73,7 +74,9 @@
       {% if opts.has_theory %}<label id="ssTypeWrap">Type<select name="qtype"><option value="">Objective &amp; theory</option><option value="objective">Objective only</option><option value="theory">Theory only</option></select></label>{% endif %}
       <label>Questions<select name="n">{% for n in sizes %}<option {{ 'selected' if n == 20 }}>{{ n }}</option>{% endfor %}</select></label>
     </div>
-    <div class="ss-go"><button class="p-btn wide"><i class="fas fa-play" aria-hidden="true"></i> Start</button></div>
+    <div class="ss-go"><button class="p-btn wide"><i class="fas fa-play" aria-hidden="true"></i> Start</button>
+      <button type="button" class="p-btn ghost wide" id="ssSave" style="margin-top:.5rem"><i class="fas fa-download" aria-hidden="true"></i> Save 40 for offline</button>
+      <p class="p-muted" id="ssSaveMsg" style="font-size:.84rem;margin:.45rem 0 0;text-align:center" hidden></p></div>
   </section>
 </form>
 
@@ -95,6 +98,8 @@
 {% endif %}
 {% endblock %}
 {% block scripts %}
+{% include "mock_jamb/_study_sw.html" %}
+<script src="{{ url_for('static', filename='js/study_offline.js') }}"></script>
 <script nonce="{{ csp_nonce }}">
 (function(){
   var more = document.getElementById('ssMore');
@@ -112,6 +117,23 @@
     form.querySelectorAll('select').forEach(function(s){ if (!s.value) s.disabled = true; });
   });
   window.addEventListener('pageshow', function(){ form.querySelectorAll('select').forEach(function(s){ s.disabled = false; }); });
+  // Save a set of 40 (objective, with these filters) on the phone for offline study.
+  var save = document.getElementById('ssSave'), msg = document.getElementById('ssSaveMsg');
+  var PACK = {{ url_for('mock_jamb_portal.study_pack', subject_id=subject.id)|tojson }}, OFF = {{ url_for('mock_jamb_portal.study_offline')|tojson }};
+  save.addEventListener('click', function(){
+    var f = new FormData(form), q = new URLSearchParams({n: 40}), bits = [{{ subject.name|tojson }}];
+    ['pick', 'topic', 'year'].forEach(function(k){ var v = f.get(k); if (v && v !== 'all') q.set(k, v); });
+    if (f.get('topic')) bits.push(f.get('topic'));
+    if (f.get('year')) bits.push(f.get('year'));
+    var pk = form.querySelector('input[name=pick]:checked'); if (pk && pk.value !== 'all') bits.push(pk.parentNode.textContent.replace(/\d+/g, '').trim());
+    save.disabled = true; msg.hidden = false; msg.className = 'p-muted'; msg.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Saving questions and pictures…';
+    StudyOffline.save(PACK + '?' + q.toString(), OFF, bits.join(' · ')).then(function(p){
+      msg.innerHTML = '<i class="fas fa-circle-check" style="color:#16a34a"></i> Saved ' + p.items.length + ' questions. <a href="' + OFF + '">Open offline sets</a>';
+      save.disabled = false;
+    }).catch(function(){
+      msg.innerHTML = 'Couldn\'t save — check your connection, or try fewer filters.'; msg.className = 'bad'; save.disabled = false;
+    });
+  });
 })();
 </script>
 {% endblock %}

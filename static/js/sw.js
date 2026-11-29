@@ -9,13 +9,17 @@
 // hash of the built bundles + CSS (format 'b-<hash>'), so it changes on every
 // deploy that changes an asset — no manual bump needed. Static assets also use
 // stale-while-revalidate below, so they self-heal on the next load regardless.
-const CACHE_VERSION = 'b-fcac33e643b3';
+const CACHE_VERSION = 'b-356350506129';
 // Cap the runtime cache (visited pages + section JSON) so it can't grow without
 // bound on a long-lived install; oldest entries are evicted first.
 const RUNTIME_MAX_ENTRIES = 80;
 const STATIC_CACHE = `posyhub-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `posyhub-runtime-${CACHE_VERSION}`;
 const CDN_CACHE = `posyhub-cdn-${CACHE_VERSION}`;
+// Pages kept for offline use on purpose (never trimmed, kept across deploys):
+// the offline study page, so downloaded question sets open with no data.
+const KEEP_CACHE = 'posyhub-keep';
+const KEEP_PAGES = ['/exam/mock-jamb/study/offline'];
 const OFFLINE_URL = '/static/offline.html';
 // Third-party libraries loaded from CDNs — cached so the app stays fast and works
 // under poor/no network instead of re-downloading them on every page load.
@@ -58,7 +62,7 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  const keep = [STATIC_CACHE, RUNTIME_CACHE, CDN_CACHE];
+  const keep = [STATIC_CACHE, RUNTIME_CACHE, CDN_CACHE, KEEP_CACHE];
   e.waitUntil(
     (async () => {
       // Faster network-first navigations: let the browser start the request
@@ -99,6 +103,10 @@ self.addEventListener('fetch', (e) => {
   // Sign-in / recovery pages carry a one-time security (CSRF) token: never store
   // them or replay a saved copy, or a stale token makes the next sign-in fail.
   if (url.origin === self.location.origin && AUTH_PAGES.test(url.pathname)) return;
+  // Student exam pages (live CBT papers) are never stored on the device; only
+  // the study area is, so its pages and downloaded sets work offline.
+  if (url.origin === self.location.origin && url.pathname.startsWith('/exam/')
+      && !url.pathname.startsWith('/exam/mock-jamb/study')) return;
 
   // Remaining third-party CDN assets (Google Fonts, MathJax): cache-first with
   // background refresh. Only successful (or opaque cross-origin) responses are
@@ -164,7 +172,8 @@ self.addEventListener('fetch', (e) => {
         const disp = res.headers.get('Content-Disposition') || '';
         if (res.ok && ct.indexOf('text/html') !== -1 && disp.indexOf('attachment') === -1) {
           const copy = res.clone();
-          caches.open(RUNTIME_CACHE).then((c) =>
+          if (KEEP_PAGES.includes(url.pathname)) caches.open(KEEP_CACHE).then((c) => c.put(url.origin + url.pathname, copy));
+          else caches.open(RUNTIME_CACHE).then((c) =>
             c.put(req.url, copy).then(() => trimCache(RUNTIME_CACHE, RUNTIME_MAX_ENTRIES)));
         }
         return res;
@@ -173,6 +182,8 @@ self.addEventListener('fetch', (e) => {
         // different header set — e.g. Vary: Cookie — still matches), else the
         // generic offline page.
         caches.match(req.url, { ignoreVary: true })
+          .then((hit) => hit || (KEEP_PAGES.includes(url.pathname)
+            ? caches.match(url.origin + url.pathname, { ignoreVary: true }) : null))
           .then((hit) => hit || caches.match(OFFLINE_URL))
           .then((resp) => resp || new Response(
             '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'

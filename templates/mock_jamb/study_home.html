@@ -30,7 +30,44 @@
 .st-sub .m i{display:block;height:100%;background:var(--px);border-radius:99px}
 .st-sub small{color:#64748b;font-size:.78rem}
 .good{color:#15803d}.mid{color:#b45309}.bad{color:#b91c1c}
-@media (max-width:600px){.st-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.st-subs{grid-template-columns:1fr}.st-quick{grid-template-columns:1fr}}
+.st-cd{display:flex;align-items:center;gap:.8rem;background:#0f172a;color:#fff;border-radius:18px;padding:.85rem 1.05rem;margin-bottom:.9rem}
+.st-cd .d{font-family:'Space Grotesk',sans-serif;font-size:1.9rem;font-weight:700;line-height:1;flex:none;text-align:center;min-width:3.2rem}
+.st-cd .d small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-top:.2rem}
+.st-cd p{margin:0;font-size:.86rem;line-height:1.45;color:#cbd5e1}.st-cd p b{color:#fff}
+.st-card{background:#fff;border-radius:18px;padding:1rem 1.05rem;box-shadow:0 6px 18px rgba(15,23,42,.07);margin-bottom:.9rem}
+.st-card h2{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin:0 0 .6rem;color:#1e293b;display:flex;align-items:center;gap:.5rem}
+.st-card h2 .more{margin-left:auto;font-family:inherit;font-size:.8rem;font-weight:700;color:var(--px);text-decoration:none}
+.st-proj{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center}
+.st-proj .tot{text-align:center;padding-right:1rem;border-right:1px solid #eef2f7}
+.st-proj .tot b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2.4rem;line-height:1;color:#1e293b}
+.st-proj .tot small{color:#64748b;font-size:.78rem}
+.st-proj .tot em{display:inline-block;margin-top:.35rem;font-style:normal;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-radius:6px;padding:.1rem .4rem;background:#f1f5f9;color:#475569}
+.st-psubs{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.st-psub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .6rem;font-size:.86rem;align-items:center}
+.st-psub span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-psub b{font-family:'Space Grotesk',sans-serif}
+.st-psub .bar{grid-column:1 / -1;height:5px;border-radius:99px;background:#eef2f7;overflow:hidden}
+.st-psub .bar i{display:block;height:100%;border-radius:99px;background:var(--px)}
+.st-tip{display:flex;gap:.6rem;align-items:center;margin-top:.85rem;padding:.65rem .8rem;border-radius:12px;background:#f0fdf4;color:#166534;font-size:.86rem;line-height:1.4;text-decoration:none}
+.st-tip i{flex:none}.st-tip:hover{background:#dcfce7}
+.st-note{color:#64748b;font-size:.76rem;margin:.6rem 0 0;line-height:1.45}
+.st-work{display:flex;align-items:center;gap:.75rem;padding:.65rem 0;border-top:1px solid #eef2f7;text-decoration:none;color:inherit}
+.st-work:first-of-type{border-top:0}
+.st-work .ic{width:40px;height:40px;border-radius:12px;background:#ecfeff;color:#0e7490;display:flex;align-items:center;justify-content:center;flex:none}
+.st-work.done .ic{background:#f0fdf4;color:#15803d}.st-work.late .ic{background:#fef2f2;color:#b91c1c}
+.st-work .tx{flex:1;min-width:0}.st-work .tx b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-work .tx small{color:#64748b;font-size:.78rem}
+.st-work .st{font-size:.78rem;font-weight:800;flex:none;text-align:right}
+.st-lb{display:flex;flex-direction:column}
+.st-lb div{display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-top:1px solid #eef2f7;font-size:.9rem}
+.st-lb div:first-child{border-top:0}
+.st-lb .rk{width:28px;height:28px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex:none}
+.st-lb .me{font-weight:800}.st-lb .me .rk{background:var(--px);color:#fff}
+.st-lb .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-lb .pt{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.st-q.off i{background:#ecfeff;color:#0e7490}
+@media (max-width:600px){.st-proj{grid-template-columns:1fr}.st-proj .tot{border-right:0;border-bottom:1px solid #eef2f7;padding:0 0 .8rem}
+.st-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.st-subs{grid-template-columns:1fr}.st-quick{grid-template-columns:1fr}}
 </style>{% endblock %}
 {% block content %}
 <div class="p-hero">
@@ -42,6 +79,28 @@
     <a href="{{ url_for('cbt_portal.home') }}" class="p-hero-btn" aria-label="Back to my tests"><i class="fas fa-arrow-left"></i> <span>My tests</span></a>
   </div>
 </div>
+
+{% if countdown %}
+<div class="st-cd" role="note">
+  <span class="d">{{ countdown.days }}<small>day{{ '' if countdown.days == 1 else 's' }}</small></span>
+  <p><b>{{ 'JAMB is today — good luck!' if countdown.days == 0 else 'to JAMB' }}</b>{% if countdown.days %} ({{ countdown.date.strftime('%a %d %b %Y') }}){% endif %}.
+  {% if countdown.weak %}You have <b>{{ countdown.weak }} weak topic{{ '' if countdown.weak == 1 else 's' }}</b> left to fix.{% else %}No weak topics right now — keep it that way.{% endif %}
+  {% if countdown.per_subject > 3 %}Your Daily mix is bigger now ({{ countdown.per_subject }} per subject).{% endif %}</p>
+</div>
+{% endif %}
+
+{% if work %}
+<section class="st-card" aria-labelledby="stWorkH">
+  <h2 id="stWorkH"><i class="fas fa-chalkboard-user" style="color:#0e7490" aria-hidden="true"></i> From your teacher</h2>
+  {% for w in work %}
+  <a class="st-work{{ ' done' if w.done }}{{ ' late' if w.overdue }}" href="{{ url_for('mock_jamb_portal.study_work_session', work_id=w.a.id) }}">
+    <span class="ic"><i class="fas {{ 'fa-circle-check' if w.done else 'fa-list-check' }}" aria-hidden="true"></i></span>
+    <span class="tx"><b>{{ w.a.title }}</b><small>{{ w.a.subject.name if w.a.subject }} · {{ w.a.total }} questions{% if w.a.topic %} · {{ w.a.topic }}{% endif %}{% if w.a.note %} · {{ w.a.note }}{% endif %}</small></span>
+    <span class="st {{ 'good' if w.done else ('bad' if w.overdue else 'mid') }}">{% if w.done %}{{ w.result.correct }}/{{ w.result.total }}{% elif w.overdue %}Overdue{% elif w.days_left is not none %}{{ 'Due today' if w.days_left == 0 else ('Due tomorrow' if w.days_left == 1 else 'Due in ' ~ w.days_left ~ ' days') }}{% else %}To do{% endif %}</span>
+  </a>
+  {% endfor %}
+</section>
+{% endif %}
 
 {% if daily_subjects %}
 <a class="st-daily{{ ' done' if daily_row and daily_row.completed_at }}" href="{{ url_for('mock_jamb_portal.study_daily') }}">
@@ -58,6 +117,40 @@
 </a>
 {% endif %}
 
+{% if proj %}
+<section class="st-card" aria-labelledby="stProjH">
+  <h2 id="stProjH"><i class="fas fa-gauge-high" style="color:var(--px)" aria-hidden="true"></i> Projected JAMB score</h2>
+  {% if proj.ready %}
+  <div class="st-proj">
+    <div class="tot"><b>{{ proj.total }}</b><small>of {{ proj.out_of }}</small><br><em>{{ {'rough': 'Rough guess', 'fair': 'Fair guess', 'good': 'Good guess'}[proj.confidence] }}</em></div>
+    <div class="st-psubs">
+      {% for r in proj.subjects if r.score is not none %}
+      <div class="st-psub"><span>{{ r.name }}</span><b class="{{ 'good' if r.score >= 70 else ('mid' if r.score >= 50 else 'bad') }}">{{ r.score }}</b>
+        <div class="bar" aria-hidden="true"><i style="width:{{ r.score }}%"></i></div></div>
+      {% endfor %}
+    </div>
+  </div>
+  {% if proj.tip %}<a class="st-tip" href="{{ url_for('mock_jamb_portal.study_session', subject_id=proj.tip.id, mode='practice', topic=proj.tip.topic, n=20) }}"><i class="fas fa-arrow-trend-up" aria-hidden="true"></i><span>Biggest gain: <b>{{ proj.tip.subject }} — {{ proj.tip.topic }}</b> could add about {{ proj.tip.points }} point{{ '' if proj.tip.points == 1 else 's' }}. Practise it now.</span></a>{% endif %}
+  <p class="st-note">Based on {{ proj.answered }} answers in your JAMB subjects, weighting each topic by how often it comes up in JAMB. It's an estimate — it gets sharper the more you study.{% if proj.scaled %} Scaled to 400 from your subjects with questions.{% endif %}</p>
+  {% else %}
+  <p class="st-note" style="margin:0;font-size:.88rem">Answer {{ proj.need }} more question{{ '' if proj.need == 1 else 's' }} in your JAMB subjects (the Daily mix is the quickest way) and we'll estimate your JAMB score, subject by subject.</p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if board %}
+<section class="st-card" aria-labelledby="stLbH">
+  <h2 id="stLbH"><i class="fas fa-trophy" style="color:#d97706" aria-hidden="true"></i> This week in your class <a class="more" href="{{ url_for('mock_jamb_portal.study_leaderboard') }}">See all</a></h2>
+  {% if board.rows %}
+  <div class="st-lb">
+    {% for r in board.rows[:3] %}<div class="{{ 'me' if r.me }}"><span class="rk">{{ r.rank }}</span><span class="nm">{{ r.name }}{% if r.me %} (you){% endif %}</span><span class="pt">{{ r.points }}</span></div>{% endfor %}
+    {% if board.me and not (board.rows[:3]|selectattr('me')|list) %}<div class="me"><span class="rk">{{ board.me.rank }}</span><span class="nm">You</span><span class="pt">{{ board.me.points }}</span></div>{% endif %}
+  </div>
+  <p class="st-note">Points for effort: 1 for each question you answer, 5 for each Daily mix you finish. Resets every Monday.</p>
+  {% else %}<p class="st-note" style="margin:0">No one has studied yet this week — be the first.</p>{% endif %}
+</section>
+{% endif %}
+
 <div class="st-kpis">
   <div class="st-kpi"><b>{{ ov.answered }}</b><span>questions answered</span></div>
   <div class="st-kpi"><b class="{{ 'good' if (ov.accuracy or 0) >= 70 else ('mid' if (ov.accuracy or 0) >= 50 else 'bad') if ov.accuracy is not none }}">{{ ov.accuracy if ov.accuracy is not none else '—' }}{% if ov.accuracy is not none %}%{% endif %}</b><span>correct</span></div>
@@ -65,13 +158,12 @@
   <div class="st-kpi"><b>{{ ov.streak }} <i class="fas fa-fire" style="color:#f97316;font-size:.9rem" aria-hidden="true"></i></b><span>day streak</span></div>
 </div>
 
-{% if ov.mistakes or ov.bookmarks or ov.due %}
 <div class="st-quick">
+  <a class="st-q off" href="{{ url_for('mock_jamb_portal.study_offline') }}"><i class="fas fa-box-archive" aria-hidden="true"></i><span><b>Offline sets</b><small>Study with no data: save sets from a subject page, answer anywhere.</small></span></a>
   {% if ov.due %}<a class="st-q due" href="#subjects"><i class="fas fa-rotate" aria-hidden="true"></i><span><b>{{ ov.due }} due for review</b><small>Questions ready to revise today — your Daily mix includes some; open a subject, then “Due for review” for the rest.</small></span></a>{% endif %}
   {% if ov.mistakes %}<a class="st-q mis" href="#subjects"><i class="fas fa-rotate-left" aria-hidden="true"></i><span><b>{{ ov.mistakes }} to retry</b><small>Questions you last got wrong — open a subject, then “My mistakes”.</small></span></a>{% endif %}
   {% if ov.bookmarks %}<a class="st-q bm" href="#subjects"><i class="fas fa-bookmark" aria-hidden="true"></i><span><b>{{ ov.bookmarks }} saved</b><small>Your bookmarked questions — open a subject, then “Bookmarked”.</small></span></a>{% endif %}
 </div>
-{% endif %}
 
 <h2 class="st-h" id="subjects">Choose a subject</h2>
 {% if subjects %}
@@ -88,3 +180,4 @@
 <div class="portal-card"><p class="p-muted" style="margin:0">There are no past questions to study yet. Check back soon.</p></div>
 {% endif %}
 {% endblock %}
+{% block scripts %}{% include "mock_jamb/_study_sw.html" %}{% endblock %}

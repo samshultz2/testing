@@ -97,6 +97,15 @@ def _tick_one(app):
                                'Last date the daily fee-reminder job ran')
         # Daily library reminders (overdue + due-soon), opt-in via the automation
         # center; a DB-shared marker fires them once per day across all workers.
+        # Weekly study summary to parents (Sundays; opt-in automation).
+        if SchoolSettings.get('last_study_parent_date') != today:
+            try:
+                from utils.study_work import run_weekly_parent_summary
+                run_weekly_parent_summary(app)
+            except Exception:
+                app.logger.exception('weekly study summary failed')
+            SchoolSettings.set('last_study_parent_date', today, 'string',
+                               'Last date the weekly study-summary check ran')
         if SchoolSettings.get('last_library_reminder_date') != today:
             try:
                 from utils.library_notify import run_library_reminders

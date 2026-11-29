@@ -33,6 +33,9 @@
         <input type="text" name="option_d" class="form-control" placeholder="Option D" aria-label="Option D" data-math-target="Option D" data-letter="D" value="{{ q.option_d or '' }}">
     </div>
     <div class="form-group" style="margin-top:.7rem">{% with tid='qtext_bedit' %}{% include 'cbt/_math_preview.html' %}{% endwith %}</div>
+    <div class="form-group" style="margin-top:.7rem"><label class="form-label">Why the answer is right <span class="text-muted" style="font-weight:400">(optional — students see it after answering)</span></label>
+        <textarea name="explanation" class="form-control" rows="3" placeholder="e.g. Volume scales with the cube of the length, so doubling each side gives 2³ = 8 times the volume.">{{ q.explanation or '' }}</textarea>
+        {% if q.explanation_source == 'ai' %}<small class="text-muted"><i class="fas fa-robot"></i> Written by AI on a student's request. Edit it to make it yours, or clear it.</small>{% endif %}</div>
     <div class="form-row" style="margin-top:.5rem;">
         <div class="form-group"><label class="form-label">Correct <span class="required">*</span></label>
             <select name="correct_option" class="form-control" required>

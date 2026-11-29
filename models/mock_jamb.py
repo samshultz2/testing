@@ -462,6 +462,10 @@ class MockJAMBQuestion(db.Model):
     # Theory is never drawn into a JAMB CBT paper.
     question_type = db.Column(db.String(10), default='objective')
     answer_text = db.Column(db.Text)
+    # Why the key is right, shown to students after they answer. Written by
+    # staff, or generated once by AI on a student's request and then reused.
+    explanation = db.Column(db.Text)
+    explanation_source = db.Column(db.String(10))    # 'staff' | 'ai'
     marks = db.Column(db.Float, default=1)
     order = db.Column(db.Integer, default=0)
     created_at = db.Column(db.DateTime, default=datetime.now)
@@ -582,6 +586,88 @@ class StudyBookmark(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.now)
 
     __table_args__ = (db.UniqueConstraint('student_id', 'question_id', name='unique_study_bookmark'),)
+
+
+class StudyNote(db.Model):
+    """A student's own short note on a past question, shown when it comes back."""
+    __tablename__ = 'study_notes'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)
+    question_id = db.Column(db.Integer, db.ForeignKey('mock_jamb_questions.id', ondelete='CASCADE'),
+                            nullable=False)
+    text = db.Column(db.Text, nullable=False)
+    updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
+
+    __table_args__ = (db.UniqueConstraint('student_id', 'question_id', name='unique_study_note'),)
+
+
+class QuestionReport(db.Model):
+    """'Something's wrong with this question' — from a student while studying
+    (or from the AI explainer when the key looks wrong). Staff fix or dismiss."""
+    __tablename__ = 'question_reports'
+
+    REASONS = (('wrong_answer', 'The marked answer is wrong'),
+               ('missing_picture', 'A picture or diagram is missing'),
+               ('broken_text', 'The question or table looks broken'),
+               ('typo', 'Spelling or wording mistake'),
+               ('other', 'Something else'))
+
+    id = db.Column(db.Integer, primary_key=True)
+    question_id = db.Column(db.Integer, db.ForeignKey('mock_jamb_questions.id', ondelete='CASCADE'),
+                            nullable=False, index=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), index=True)   # NULL = AI check
+    reason = db.Column(db.String(20), nullable=False)
+    note = db.Column(db.String(500))
+    status = db.Column(db.String(10), default='open', index=True)    # open | fixed | dismissed
+    created_at = db.Column(db.DateTime, default=datetime.now)
+    resolved_at = db.Column(db.DateTime)
+    resolved_by = db.Column(db.Integer)
+
+    question = db.relationship('MockJAMBQuestion')
+
+    @property
+    def reason_label(self):
+        return dict(self.REASONS).get(self.reason, self.reason)
+
+
+class StudyAssignment(db.Model):
+    """Study work a teacher sets: a fixed set of past questions for a class
+    (optionally one arm), with a due date."""
+    __tablename__ = 'study_assignments'
+
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(120), nullable=False)
+    subject_id = db.Column(db.Integer, db.ForeignKey('subjects.id'), nullable=False)
+    class_id = db.Column(db.Integer, db.ForeignKey('school_classes.id'), nullable=False, index=True)
+    arm_id = db.Column(db.Integer, db.ForeignKey('class_arms.id'))        # NULL = every arm
+    topic = db.Column(db.String(120))
+    exam_year = db.Column(db.String(8))
+    exam_body = db.Column(db.String(10))
+    question_ids = db.Column(db.Text)            # JSON list, the same set for everyone
+    total = db.Column(db.Integer, default=0)
+    due_date = db.Column(db.Date)
+    note = db.Column(db.String(300))
+    created_by = db.Column(db.Integer)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+    subject = db.relationship('Subject')
+
+
+class StudyAssignmentResult(db.Model):
+    """One student's go at a piece of study work (their best finished score)."""
+    __tablename__ = 'study_assignment_results'
+
+    id = db.Column(db.Integer, primary_key=True)
+    assignment_id = db.Column(db.Integer, db.ForeignKey('study_assignments.id', ondelete='CASCADE'),
+                              nullable=False, index=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)
+    correct = db.Column(db.Integer, default=0)
+    total = db.Column(db.Integer, default=0)
+    attempts = db.Column(db.Integer, default=0)
+    completed_at = db.Column(db.DateTime)
+
+    __table_args__ = (db.UniqueConstraint('assignment_id', 'student_id', name='unique_study_assignment_result'),)
 
 
 class MockJAMBSyllabus(db.Model):

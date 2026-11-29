@@ -1,0 +1,318 @@
+/* Study session engine for the student portal: practice (instant feedback),
+   timed quiz, Daily mix, teacher-set study work and offline sets.
+   StudySession.start(cfg) — cfg: {items, mode, minutes, urls, csrf, ai, reasons}.
+   Answers that can't reach the server are queued on the phone and sent later. */
+(function () {
+  'use strict';
+  var QKEY = 'sx-queue';
+
+  function readQueue() { try { return JSON.parse(localStorage.getItem(QKEY) || '[]') || []; } catch (e) { return []; } }
+  function writeQueue(q) { try { localStorage.setItem(QKEY, JSON.stringify(q.slice(-500))); } catch (e) { /* full / blocked */ } }
+  function queue(row) { var q = readQueue(); q.push(row); writeQueue(q); }
+
+  function post(url, body, csrf) {
+    return fetch(url, {method: 'POST', credentials: 'same-origin',
+      headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf, 'X-Requested-With': 'fetch'},
+      body: JSON.stringify(body)}).then(function (r) { if (!r.ok) throw r; return r.json(); });
+  }
+
+  // Send queued offline answers. A cached page may hold an old security token,
+  // so on a refusal fetch the offline page again for a fresh one and retry once.
+  var flushing = false;
+  function flush(syncUrl, csrf, freshUrl) {
+    var q = readQueue();
+    if (flushing || !q.length || !syncUrl || navigator.onLine === false) return Promise.resolve(0);
+    flushing = true;
+    function send(tok) { return post(syncUrl, {answers: q}, tok); }
+    return send(csrf).catch(function (e) {
+      if (!freshUrl || !(e && (e.status === 400 || e.status === 403))) throw e;
+      return fetch(freshUrl, {credentials: 'same-origin', cache: 'no-store'}).then(function (r) { return r.text(); })
+        .then(function (html) { var m = /name="csrf-token" content="([^"]+)"/.exec(html); if (!m) throw e; return send(m[1]); });
+    }).then(function (r) {
+      var left = readQueue().slice(q.length); writeQueue(left); flushing = false; return (r && r.saved) || 0;
+    }).catch(function () { flushing = false; return 0; });
+  }
+
+  function start(cfg) {
+    var ITEMS = cfg.items || [], MODE = cfg.mode || 'practice', MINUTES = cfg.minutes || 0;
+    var U = cfg.urls || {}, CSRF = cfg.csrf || '', AI = !!cfg.ai, REASONS = cfg.reasons || [];
+    var LIKE_PRACTICE = MODE !== 'quiz';
+    var app = document.getElementById('sxApp'), bar = document.getElementById('sxBar'), count = document.getElementById('sxCount');
+    var offBar = document.getElementById('sxOff');
+    var i = 0, finished = false, busy = false, doneSent = false;
+    var state = ITEMS.map(function () { return {sel: null, done: false, ok: null}; });
+
+    function online() { return navigator.onLine !== false; }
+    function showOffline() { if (offBar) offBar.classList.toggle('on', !online()); }
+    window.addEventListener('online', function () { showOffline(); flush(U.sync, CSRF, U.fresh); });
+    window.addEventListener('offline', showOffline);
+    showOffline();
+    flush(U.sync, CSRF, U.fresh);
+
+    function send(url, body) { return post(url, body, CSRF); }
+    function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
+    function math(el) { if (window.renderMath) window.renderMath(el); }
+    function score() { return state.filter(function (s) { return s.ok === true; }).length; }
+    function answered() { return state.filter(function (s) { return MODE === 'quiz' ? s.sel : s.done; }).length; }
+    function header() {
+      count.textContent = finished ? 'Finished' : ('Question ' + (i + 1) + ' of ' + ITEMS.length);
+      bar.style.width = (100 * (finished ? ITEMS.length : answered()) / ITEMS.length) + '%';
+      var sc = document.querySelector('#sxScore span');
+      if (sc) sc.textContent = score() + ' / ' + state.filter(function (s) { return s.done; }).length;
+    }
+    // Save one answer; queue it on the phone when it can't be sent now.
+    function saveAnswer(q, body) {
+      var row = {qid: q.id, selected: body.selected || '', at: new Date().toISOString().slice(0, 19)};
+      if (MODE === 'offline' || !U.answer) { if (!q.theory) { queue(row); flush(U.sync, CSRF, U.fresh); } return; }
+      send(U.answer, body).catch(function () { if (!q.theory) queue(row); });
+    }
+
+    function card(q, n) {
+      var s = state[n];
+      var h = '<div class="sx-meta"><span class="n">' + (n + 1) + ' / ' + ITEMS.length + '</span>'
+        + (q.body ? '<span>' + esc(q.body) + (q.year ? ' ' + esc(q.year) : '') + '</span>' : (q.year ? '<span>' + esc(q.year) + '</span>' : ''))
+        + ((MODE === 'daily' || MODE === 'offline') && q.subject ? '<span class="n">' + esc(q.subject) + '</span>' : '')
+        + (q.why === 'review' ? '<span class="rv"><i class="fas fa-rotate"></i> Review</span>' : '')
+        + (q.topic ? '<span>' + esc(q.topic) + '</span>' : '') + (q.theory ? '<span>Theory</span>' : '')
+        + (U.report ? '<button type="button" class="sx-flag' + (s.reported ? ' on' : '') + '" data-flag title="Report a problem with this question" aria-label="Report a problem with this question"><i class="fas fa-flag"></i></button>' : '')
+        + (U.bookmark ? '<button type="button" class="sx-bm' + (q.bookmarked ? ' on' : '') + '" data-bm aria-pressed="' + (q.bookmarked ? 'true' : 'false') + '" title="Save this question" aria-label="Save this question"><i class="fas fa-bookmark"></i></button>' : '')
+        + '</div>';
+      if (q.passage) h += '<details class="sx-pass"' + (n === 0 || !ITEMS[n - 1].passage || ITEMS[n - 1].passage.html !== q.passage.html ? ' open' : '') + '><summary><i class="fas fa-book-open"></i> ' + esc(q.passage.title || 'Passage') + '</summary><div>' + q.passage.html + '</div></details>';
+      h += '<div class="sx-q' + (q.theory ? ' pre' : '') + '">' + q.html + '</div>';
+      if (q.image) h += '<img class="sx-img" src="' + esc(q.image) + '" alt="Figure for this question" loading="lazy" referrerpolicy="no-referrer">';
+      if (q.note && s.panel !== 'note') h += '<div class="sx-note"><b><i class="fas fa-note-sticky"></i> Your note</b>' + esc(q.note) + '</div>';
+      return h;
+    }
+
+    // The report form, the note editor and "why" under the question.
+    function panels(q, s) {
+      var h = '';
+      if (s.panel === 'report') {
+        h += '<div class="sx-panel"><h4>What\'s wrong with this question?</h4>' + REASONS.map(function (r, k) {
+          return '<label class="r"><input type="radio" name="sxReason" value="' + esc(r[0]) + '"' + (k === 0 ? ' checked' : '') + '> ' + esc(r[1]) + '</label>';
+        }).join('') + '<textarea id="sxRepNote" maxlength="500" placeholder="Tell us more (optional)"></textarea>'
+          + '<div class="row"><button class="p-btn ghost" data-cancel>Cancel</button><button class="p-btn" data-send-report><i class="fas fa-paper-plane"></i> Send</button></div></div>';
+      } else if (s.panel === 'note') {
+        h += '<div class="sx-panel"><h4>Your note on this question</h4><textarea id="sxNote" maxlength="500" placeholder="e.g. Remember: the angle at the centre is twice the angle at the circumference">' + esc(q.note || '') + '</textarea>'
+          + '<div class="row"><button class="p-btn ghost" data-cancel>Cancel</button><button class="p-btn" data-save-note><i class="fas fa-check"></i> Save note</button></div></div>';
+      }
+      if (s.msg) h += '<p class="sx-msg ' + (s.msgCls || '') + '">' + s.msg + '</p>';
+      return h;
+    }
+    function whyBlock(q, s) {
+      if (q.theory || !LIKE_PRACTICE || !s.done) return '';
+      if (q.explain) return '<div class="sx-why"><h4><i class="fas fa-lightbulb"></i> Why ' + esc(q.correct) + '?' + (q.explain_ai ? '<em>Written by AI · report it if it looks wrong</em>' : '') + '</h4>' + q.explain + '</div>';
+      if (s.whyLoading) return '<p class="sx-msg"><i class="fas fa-circle-notch fa-spin"></i> Getting an explanation…</p>';
+      if (s.whyMsg) return '<p class="sx-msg ' + (s.whyCls || '') + '">' + s.whyMsg + '</p>';
+      return '';
+    }
+    function tools(q, s) {
+      if (!s.done || MODE === 'quiz') return '';
+      var t = '';
+      if (!q.theory && !q.explain && AI && U.explain && !s.whyLoading && !s.whyMsg) t += '<button type="button" class="sx-tool why" data-why><i class="fas fa-lightbulb"></i> Why is it ' + esc(q.correct) + '?</button>';
+      if (U.note && s.panel !== 'note') t += '<button type="button" class="sx-tool" data-note><i class="fas fa-note-sticky"></i> ' + (q.note ? 'Edit note' : 'Add a note') + '</button>';
+      return t ? '<div class="sx-tools">' + t + '</div>' : '';
+    }
+
+    // ---- practice (also Daily mix, study work and offline sets) ----------
+    function renderPractice() {
+      var q = ITEMS[i], s = state[i], h = card(q, i);
+      if (q.theory) {
+        if (!s.shown) {
+          h += '<div class="sx-write"><small>Write your answer first (only you see it), then compare it with the model answer.</small><textarea id="sxMine" placeholder="Your answer…">' + esc(s.mine || '') + '</textarea></div>'
+            + '<div class="sx-nav"><button class="p-btn" data-show><i class="fas fa-eye"></i> Show model answer</button></div>';
+        } else {
+          if (s.mine) h += '<div class="sx-mine"><h4>Your answer</h4>' + esc(s.mine) + '</div>';
+          h += '<div class="sx-ans"><h4>Model answer</h4>' + (q.answer || '<span class="p-muted">No model answer saved for this question — check with your teacher.</span>') + '</div>';
+          if (!s.done) h += '<p class="p-muted" style="margin:.8rem 0 0;font-size:.88rem">How did you do? This decides when the question comes back.</p><div class="sx-self">'
+            + '<button class="p-btn ghost" data-self="1"><i class="fas fa-check" style="color:#16a34a"></i> Got it</button>'
+            + '<button class="p-btn ghost" data-self="partly"><i class="fas fa-circle-half-stroke" style="color:#d97706"></i> Partly</button>'
+            + '<button class="p-btn ghost" data-self="0"><i class="fas fa-xmark" style="color:#dc2626"></i> Missed it</button></div>';
+          else h += '<p class="sx-picked ' + (s.ok ? 'good' : (s.partly ? 'mid' : 'bad')) + '">' + (s.ok ? 'Got it — it comes back in a few days.' : (s.partly ? 'Partly — it comes back in two days.' : 'Missed — it comes back tomorrow.')) + '</p>';
+        }
+      } else {
+        h += '<div class="sx-opts">' + q.options.map(function (o) {
+          var cls = '';
+          if (s.done) cls = o[0] === q.correct ? ' right' : (o[0] === s.sel ? ' wrong' : '');
+          return '<button type="button" class="sx-opt' + cls + '" data-opt="' + o[0] + '"' + (s.done ? ' disabled' : '') + '><span class="l">' + o[0] + '</span><span>' + o[1] + '</span></button>';
+        }).join('') + '</div>';
+        if (s.done) h += '<div class="sx-fb ' + (s.ok ? 'ok' : 'no') + '">' + (s.ok ? '<i class="fas fa-circle-check"></i> Correct!' : '<i class="fas fa-circle-xmark"></i> Not quite — the answer is ' + esc(q.correct) + '.') + '</div>';
+      }
+      h += whyBlock(q, s) + tools(q, s) + panels(q, s);
+      if (s.done) h += '<div class="sx-nav">' + (i > 0 ? '<button class="p-btn ghost" data-prev aria-label="Previous"><i class="fas fa-arrow-left"></i></button>' : '')
+        + '<button class="p-btn" data-next>' + (i + 1 < ITEMS.length ? 'Next <i class="fas fa-arrow-right"></i>' : 'See my results <i class="fas fa-flag-checkered"></i>') + '</button></div>';
+      else if (i > 0 && !q.theory) h += '<div class="sx-nav"><button class="p-btn ghost" data-prev><i class="fas fa-arrow-left"></i> Back</button><button class="p-btn ghost" data-skip>Skip <i class="fas fa-forward"></i></button></div>';
+      else if (!q.theory) h += '<div class="sx-nav"><button class="p-btn ghost" data-skip>Skip <i class="fas fa-forward"></i></button></div>';
+      app.innerHTML = h; header(); math(app);
+    }
+    function answerPractice(letter) {
+      var q = ITEMS[i], s = state[i]; if (s.done || busy) return;
+      s.sel = letter; s.done = true; s.ok = letter === q.correct; renderPractice();     // instant: the key is on the page
+      saveAnswer(q, {qid: q.id, selected: letter, mode: MODE});
+    }
+    function selfMark(v) {
+      var q = ITEMS[i], s = state[i]; if (s.done) return;
+      s.done = true; s.ok = v === '1'; s.partly = v === 'partly'; renderPractice();
+      saveAnswer(q, {qid: q.id, correct: v === 'partly' ? 'partly' : (v === '1' ? 1 : 0), mode: MODE});
+    }
+
+    // ---- quiz -------------------------------------------------------------
+    function renderQuiz() {
+      var q = ITEMS[i], s = state[i], h = card(q, i);
+      h += '<div class="sx-opts">' + q.options.map(function (o) {
+        return '<button type="button" class="sx-opt' + (s.sel === o[0] ? ' sel' : '') + '" data-opt="' + o[0] + '"><span class="l">' + o[0] + '</span><span>' + o[1] + '</span></button>';
+      }).join('') + '</div>' + panels(q, s);
+      h += '<div class="sx-nav"><button class="p-btn ghost" data-prev' + (i === 0 ? ' disabled' : '') + ' aria-label="Previous"><i class="fas fa-arrow-left"></i></button>'
+        + (i + 1 < ITEMS.length ? '<button class="p-btn" data-next>Next <i class="fas fa-arrow-right"></i></button>' : '<button class="p-btn" data-submit><i class="fas fa-paper-plane"></i> Submit</button>') + '</div>';
+      h += '<div class="sx-map" aria-label="Questions">' + ITEMS.map(function (_q, k) {
+        return '<button type="button" data-go="' + k + '" class="' + (state[k].sel ? 'done' : '') + (k === i ? ' cur' : '') + '" aria-label="Question ' + (k + 1) + '">' + (k + 1) + '</button>';
+      }).join('') + '</div>'
+        + '<div class="sx-nav"><button class="p-btn ghost wide" data-submit><i class="fas fa-paper-plane"></i> Submit quiz (' + answered() + ' of ' + ITEMS.length + ' answered)</button></div>';
+      app.innerHTML = h; header(); math(app);
+    }
+    function submitQuiz(force) {
+      if (finished || busy) return;
+      var left = ITEMS.length - answered();
+      if (!force && left && !confirm(left + ' question' + (left === 1 ? ' is' : 's are') + ' unanswered. Submit anyway?')) return;
+      busy = true; clearInterval(timer);
+      app.innerHTML = '<p class="p-muted" style="text-align:center;margin:1rem 0"><i class="fas fa-circle-notch fa-spin"></i> Marking…</p>';
+      send(U.submit, {answers: ITEMS.map(function (q, k) { return {qid: q.id, selected: state[k].sel || ''}; })}).then(function (r) {
+        ITEMS.forEach(function (q, k) { var x = (r.results || {})[q.id]; state[k].done = true; state[k].ok = !!(x && x.correct); });
+        finished = true; busy = false; results();
+      }).catch(function () {
+        busy = false;
+        var at = new Date().toISOString().slice(0, 19);
+        ITEMS.forEach(function (q, k) {              // mark here and keep the answers to send later
+          state[k].done = true; state[k].ok = state[k].sel === q.correct;
+          queue({qid: q.id, selected: state[k].sel || '', at: at});
+        });
+        finished = true; results(true);
+      });
+    }
+    var timer = null;
+    function startTimer() {
+      var end = Date.now() + MINUTES * 60000, el = document.querySelector('#sxTimer span'), pill = document.getElementById('sxTimer');
+      function tick() {
+        var ms = Math.max(0, end - Date.now()), m = Math.floor(ms / 60000), sec = Math.floor(ms / 1000) % 60;
+        el.textContent = m + ':' + (sec < 10 ? '0' : '') + sec;
+        pill.classList.toggle('warn', ms < 60000);
+        if (ms <= 0) { clearInterval(timer); submitQuiz(true); }
+      }
+      tick(); timer = setInterval(tick, 1000);
+    }
+
+    // ---- results ----------------------------------------------------------
+    function results(offline) {
+      finished = true;
+      var done = state.filter(function (s) { return s.done; }).length, ok = score(), pct = done ? Math.round(100 * ok / done) : 0;
+      var tops = {};
+      ITEMS.forEach(function (q, k) { if (!state[k].done || !q.topic) return; var t = tops[q.topic] = tops[q.topic] || [0, 0]; t[1]++; if (state[k].ok) t[0]++; });
+      var tk = Object.keys(tops).sort(function (a, b) { return tops[a][0] / tops[a][1] - tops[b][0] / tops[b][1]; });
+      var cls = pct >= 70 ? 'good' : pct >= 50 ? 'mid' : 'bad', wrong = done - ok;
+      var h = '<div class="sx-res"><div class="big ' + cls + '">' + pct + '%</div><p>' + ok + ' of ' + done + ' correct'
+        + (done < ITEMS.length ? ' · ' + (ITEMS.length - done) + ' skipped' : '') + '</p>'
+        + '<p style="font-weight:700">' + (pct >= 70 ? 'Great work — keep it up!' : pct >= 50 ? 'Good effort — review the ones you missed.' : 'Keep going — practise the topics below.') + '</p>'
+        + (offline || MODE === 'offline' ? '<p class="mid" style="font-size:.85rem">' + (online() && MODE !== 'offline' ? 'Your answers couldn\'t be saved just now' : 'You\'re studying offline') + ' — they\'re kept on this phone and sent when you\'re back online.</p>' : '') + '</div>';
+      if (tk.length) h += '<div class="sx-tops">' + tk.map(function (t) { var a = tops[t], p = Math.round(100 * a[0] / a[1]);
+        return '<div><span>' + esc(t) + '</span><b class="' + (p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad') + '">' + a[0] + '/' + a[1] + '</b></div>'; }).join('') + '</div>';
+      if (MODE === 'daily' || MODE === 'work') {
+        h += '<p class="sx-streak" id="sxStreak"></p><div class="sx-acts"><a class="p-btn" href="' + esc(U.home) + '"><i class="fas fa-house"></i> Back to study</a>'
+          + (MODE === 'work' ? '<a class="p-btn ghost" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Try it again</a>' : '') + '</div>'
+          + '<p class="p-muted" style="font-size:.85rem;text-align:center;margin:.7rem 0 0">' + (MODE === 'work' ? 'Your teacher sees your best score.' : 'Questions you missed come back tomorrow; the ones you got right return later, to make them stick.') + '</p>';
+        if (!offline && !doneSent && U.done) {
+          doneSent = true;
+          send(U.done, {correct: ok}).then(function (r) {
+            var el = document.getElementById('sxStreak'); if (!el) return;
+            if (r.streak) el.innerHTML = '<i class="fas fa-fire"></i> ' + r.streak + '-day streak';
+            else if (r.total) el.textContent = 'Best score: ' + r.best + ' of ' + r.total;
+          }).catch(function () {});
+        }
+      } else if (MODE === 'offline') {
+        h += '<div class="sx-acts"><a class="p-btn" href="' + esc(U.home) + '"><i class="fas fa-box-archive"></i> Back to my offline sets</a></div>';
+      } else {
+        h += '<div class="sx-acts">' + (wrong && U.mistakes ? '<a class="p-btn" href="' + esc(U.mistakes) + '"><i class="fas fa-rotate-left"></i> Practise my mistakes</a>' : '')
+          + '<a class="p-btn ghost" href="' + esc(U.again) + '"><i class="fas fa-shuffle"></i> Another set like this</a>'
+          + '<a class="p-btn ghost" href="' + esc(U.subject) + '"><i class="fas fa-sliders"></i> Choose something else</a></div>';
+      }
+      var rev = ITEMS.map(function (q, k) { var s = state[k]; if (!s.done || q.theory) return '';
+        var mine = s.sel ? (q.options.filter(function (o) { return o[0] === s.sel; })[0] || [s.sel, ''])[1] : '';
+        var key = (q.options.filter(function (o) { return o[0] === q.correct; })[0] || [q.correct, ''])[1];
+        return '<article><div class="rq">' + (k + 1) + '. ' + q.html + '</div><div class="ro">'
+          + (s.ok ? '<b class="ok"><i class="fas fa-check"></i> ' + esc(q.correct) + '.</b> ' + key
+                  : (s.sel ? '<b class="no"><i class="fas fa-xmark"></i> You chose ' + esc(s.sel) + '.</b> ' + mine + '<br>' : '<b class="no">Not answered.</b><br>')
+                    + '<b class="ok">Answer ' + esc(q.correct) + '.</b> ' + key) + '</div>'
+          + (q.explain ? '<div class="sx-why"><h4><i class="fas fa-lightbulb"></i> Why</h4>' + q.explain + '</div>' : '') + '</article>'; }).join('');
+      if (rev) h += '<div class="sx-rev"><h3>Review</h3>' + rev + '</div>';
+      app.innerHTML = h; header(); math(app);
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function render() { if (finished) return results(); (MODE === 'quiz' ? renderQuiz : renderPractice)(); }
+    function go(k) { i = Math.max(0, Math.min(ITEMS.length - 1, k)); render(); app.scrollIntoView({block: 'nearest'}); }
+    function next() { if (i + 1 < ITEMS.length) go(i + 1); else results(); }
+    function needNet(s) { s.msg = 'This needs a connection — try again when you\'re online.'; s.msgCls = 'bad'; render(); }
+
+    app.addEventListener('input', function (e) { if (e.target.id === 'sxMine') state[i].mine = e.target.value; });
+    app.addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t || t.disabled) return;
+      var q = ITEMS[i], s = state[i];
+      if (t.hasAttribute('data-opt')) { if (MODE === 'quiz') { s.sel = t.getAttribute('data-opt'); renderQuiz(); } else answerPractice(t.getAttribute('data-opt')); }
+      else if (t.hasAttribute('data-next')) next();
+      else if (t.hasAttribute('data-prev')) go(i - 1);
+      else if (t.hasAttribute('data-skip')) { if (i + 1 < ITEMS.length) go(i + 1); else results(); }
+      else if (t.hasAttribute('data-go')) go(+t.getAttribute('data-go'));
+      else if (t.hasAttribute('data-submit')) submitQuiz(false);
+      else if (t.hasAttribute('data-show')) { var m = document.getElementById('sxMine'); s.mine = m ? m.value.trim() : ''; s.shown = true; renderPractice(); }
+      else if (t.hasAttribute('data-self')) selfMark(t.getAttribute('data-self'));
+      else if (t.hasAttribute('data-cancel')) { s.panel = null; render(); }
+      else if (t.hasAttribute('data-flag')) { s.msg = null; s.panel = s.panel === 'report' ? null : 'report'; render(); }
+      else if (t.hasAttribute('data-note')) { s.msg = null; s.panel = 'note'; render(); var ta = document.getElementById('sxNote'); if (ta) ta.focus(); }
+      else if (t.hasAttribute('data-send-report')) {
+        if (!online()) return needNet(s);
+        var r = app.querySelector('input[name=sxReason]:checked'), note = document.getElementById('sxRepNote');
+        t.disabled = true;
+        send(U.report, {qid: q.id, reason: r ? r.value : 'other', note: note ? note.value : ''}).then(function () {
+          s.panel = null; s.reported = true; s.msg = '<i class="fas fa-circle-check"></i> Thanks — your teachers will check this question.'; s.msgCls = 'ok'; render();
+        }).catch(function () { t.disabled = false; needNet(s); });
+      }
+      else if (t.hasAttribute('data-save-note')) {
+        if (!online()) return needNet(s);
+        var ta2 = document.getElementById('sxNote'); t.disabled = true;
+        send(U.note, {qid: q.id, text: ta2 ? ta2.value : ''}).then(function (r) {
+          q.note = r.note || ''; s.panel = null; s.msg = q.note ? '<i class="fas fa-circle-check"></i> Note saved — you\'ll see it when this question comes back.' : 'Note removed.'; s.msgCls = 'ok'; render();
+        }).catch(function () { t.disabled = false; needNet(s); });
+      }
+      else if (t.hasAttribute('data-why')) {
+        if (!online()) { s.whyMsg = 'Explanations need a connection.'; s.whyCls = 'bad'; return render(); }
+        s.whyLoading = true; render();
+        send(U.explain, {qid: q.id}).then(function (r) {
+          s.whyLoading = false;
+          if (r.html) { q.explain = r.html; q.explain_ai = !!r.ai; }
+          else if (r.error === 'disputed') { s.whyMsg = '<i class="fas fa-triangle-exclamation"></i> The marked answer to this question may be wrong — your teachers have been asked to check it.'; s.whyCls = 'bad'; }
+          else if (r.error === 'limit') { s.whyMsg = 'You\'ve asked for a lot of explanations today — try again tomorrow, or ask your teacher.'; }
+          else { s.whyMsg = 'Couldn\'t get an explanation just now — try again later.'; }
+          render();
+        }).catch(function () { s.whyLoading = false; s.whyMsg = 'Couldn\'t get an explanation just now — try again later.'; render(); });
+      }
+      else if (t.hasAttribute('data-bm')) {
+        if (!online()) return needNet(s);
+        q.bookmarked = !q.bookmarked; t.classList.toggle('on', q.bookmarked); t.setAttribute('aria-pressed', q.bookmarked);
+        send(U.bookmark, {qid: q.id}).then(function (r) { q.bookmarked = r.bookmarked; t.classList.toggle('on', r.bookmarked); }).catch(function () {});
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (finished || e.target.closest('input,textarea,select')) return;
+      var k = e.key.toUpperCase();
+      if ('ABCD'.indexOf(k) >= 0 && k.length === 1) { var b = app.querySelector('[data-opt="' + k + '"]:not(:disabled)'); if (b) { e.preventDefault(); b.click(); } }
+      else if (e.key === 'Enter' || e.key === 'ArrowRight') { var n = app.querySelector('[data-next]'); if (n) { e.preventDefault(); n.click(); } }
+      else if (e.key === 'ArrowLeft') { var p = app.querySelector('[data-prev]:not(:disabled)'); if (p) { e.preventDefault(); p.click(); } }
+    });
+    if (MODE === 'quiz') {
+      startTimer();
+      window.addEventListener('beforeunload', function (e) { if (!finished && answered()) { e.preventDefault(); e.returnValue = ''; } });
+    }
+    render();
+  }
+
+  window.StudySession = {start: start, flush: flush, queued: function () { return readQueue().length; }};
+})();

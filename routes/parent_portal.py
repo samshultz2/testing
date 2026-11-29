@@ -107,6 +107,19 @@ def _parent_aspiration(student):
         return None
 
 
+def _study_week(student):
+    """The child's last 7 days in the study area (None if they never used it)."""
+    try:
+        from utils.study_work import parent_summary
+        s = parent_summary(student)
+    except Exception:
+        db.session.rollback()
+        return None
+    if not s:
+        return None
+    return {k: s[k] for k in ('days', 'answered', 'accuracy', 'weakest', 'dailies', 'projection')}
+
+
 def _siblings(student):
     """Active students who share a parent phone number with this child."""
     phones = {c.phone_number for c in student.parent_contacts.all() if c.phone_number}
@@ -236,6 +249,7 @@ def home():
         'school': {'name': (school_profile() or {}).get('name') or '',
                    'logo_url': logo_url() or ''},
         'aspiration': _parent_aspiration(student),
+        'study': _study_week(student),
         'announcements': [{'title': a.title, 'body': a.body, 'is_pinned': bool(a.is_pinned)}
                           for a in announcements],
         'siblings': [{'id': s.id, 'full_name': s.full_name,

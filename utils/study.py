@@ -193,6 +193,7 @@ def serialize(qs, student):
     names = {sb.id: sb.name for sb in Subject.query.filter(Subject.id.in_({q.subject_id for q in qs} or {-1})).all()}
     marked = {b for (b,) in StudyBookmark.query.with_entities(StudyBookmark.question_id).filter(
         StudyBookmark.student_id == student.id, StudyBookmark.question_id.in_([q.id for q in qs] or [-1])).all()}
+    notes = notes_for(student, {q.id for q in qs})
     out = []
     for q in qs:
         theory = q.question_type == 'theory'
@@ -207,6 +208,9 @@ def serialize(qs, student):
             'image': q.image_url or (p.image_url if p is not None else None),
             'topic': _topic_of(q, maps, coded) or '', 'year': q.exam_year or '',
             'body': q.exam_body or '', 'bookmarked': q.id in marked, 'subject': names.get(q.subject_id, ''),
+            'note': notes.get(q.id, ''),
+            'explain': str(question_html(q.explanation)) if (not theory and q.explanation) else '',
+            'explain_ai': q.explanation_source == 'ai',
         })
     return out
 
@@ -216,7 +220,8 @@ def record(student, question, selected=None, correct=None, mode='practice'):
     own 'I got it' / 'I missed it'."""
     from models import db, StudyAnswer
     if question.question_type == 'theory':
-        ok, sel = bool(correct), None
+        partly = str(correct).lower() == 'partly'
+        ok, sel = (False if partly else bool(correct)), ('P' if partly else None)
         mode = 'theory'
     else:
         sel = (selected or '').strip().upper()[:1] or None
@@ -233,28 +238,32 @@ def record(student, question, selected=None, correct=None, mode='practice'):
 INTERVALS = (1, 3, 7, 16, 35)        # days, by how many times in a row it was right (0 = last try wrong)
 DAILY_PER_SUBJECT = 3                # one review, one weak topic, one new
 DAILY_SUBJECTS = 4
+PARTLY_GAP = 2                       # theory marked "partly": back in two days
 
 
 def review_schedule(student, subject_id=None):
     """{question_id: (due_date, streak)} for every question the student has tried."""
     from datetime import timedelta
     from models import db, StudyAnswer
-    q = db.session.query(StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.created_at).filter(
-        StudyAnswer.student_id == student.id)
+    q = db.session.query(StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.created_at,
+                         StudyAnswer.selected).filter(StudyAnswer.student_id == student.id)
     if subject_id:
         q = q.filter(StudyAnswer.subject_id == subject_id)
     hist = {}
-    for qid, ok, at in q.order_by(StudyAnswer.id).all():
-        hist.setdefault(qid, []).append((ok, at))
+    for qid, ok, at, sel in q.order_by(StudyAnswer.id).all():
+        hist.setdefault(qid, []).append((ok, at, sel))
     out = {}
     for qid, tries in hist.items():
         streak = 0
-        for ok, _at in reversed(tries):
+        for ok, _at, _sel in reversed(tries):
             if not ok:
                 break
             streak += 1
         last = tries[-1][1]
-        gap = INTERVALS[min(streak, len(INTERVALS) - 1)] if tries[-1][0] else INTERVALS[0]
+        if tries[-1][0]:
+            gap = INTERVALS[min(streak, len(INTERVALS) - 1)]
+        else:                                   # wrong: tomorrow; theory "partly": in two days
+            gap = PARTLY_GAP if tries[-1][2] == 'P' else INTERVALS[0]
         out[qid] = ((last.date() if last else None) and last.date() + timedelta(days=gap), streak)
     return out
 
@@ -280,13 +289,25 @@ def daily_subjects(student):
     return mine[:DAILY_SUBJECTS]
 
 
+def daily_per_subject(today=None):
+    """Questions per subject in the Daily mix: 3, rising to 4 in the last 60
+    days before JAMB and 5 in the last 30 (when the school set the date)."""
+    left = days_to_exam(today)
+    if left is None or left < 0:
+        return DAILY_PER_SUBJECT
+    return 5 if left <= 30 else (4 if left <= 60 else DAILY_PER_SUBJECT)
+
+
 def _pick_daily(student, today):
     """Choose today's questions: per subject one due review, one from a weak
-    topic, one new — topped up with new questions when there's nothing due or
-    weak. Objective only (marked instantly)."""
+    topic, one new (repeating that pattern when the mix is bigger near the
+    exam) — topped up with new questions when there's nothing due or weak.
+    Objective only (marked instantly)."""
     from models import MockJAMBQuestion as Q
+    from routes.mock_jamb import _bank_query_filter
     rng = random.Random('%s-%s' % (student.id, today.isoformat()))
     tried = {qid for qid in review_schedule(student)}
+    per = daily_per_subject(today)
     chosen = []
     for sub in daily_subjects(student):
         sid = sub['id']
@@ -294,27 +315,41 @@ def _pick_daily(student, today):
         pool_ids = {i for (i,) in pool.with_entities(Q.id).all()}
         if not pool_ids:
             continue
-        picks = []
         due = [q for q in due_ids(student, sid, today) if q in pool_ids]
-        if due:
-            picks.append(due[0])
-        weak = [r['topic'] for r in topic_stats(student, sid) if r['weak']]
-        if weak:
-            from routes.mock_jamb import _bank_query_filter
-            wids = [i for (i,) in _bank_query_filter(sid, topic=rng.choice(weak))(pool).with_entities(Q.id).all()
-                    if i not in picks]
-            if wids:
-                picks.append(rng.choice(sorted(wids)))
-        new = sorted(pool_ids - tried - set(picks))
+        weak_topics = [r['topic'] for r in topic_stats(student, sid) if r['weak']]
+        rng.shuffle(weak_topics)
+        weak = []
+        for t in weak_topics:
+            ids = sorted(i for (i,) in _bank_query_filter(sid, topic=t)(pool).with_entities(Q.id).all())
+            rng.shuffle(ids)
+            weak.append(ids)
+        new = sorted(pool_ids - tried)
         rng.shuffle(new)
-        extra_due = [q for q in due[1:] if q not in picks]
-        while len(picks) < DAILY_PER_SUBJECT and (new or extra_due):
-            picks.append(new.pop() if new else extra_due.pop(0))
-        if len(picks) < DAILY_PER_SUBJECT:                     # everything tried, nothing due: any
+        picks, k = [], 0
+
+        def take(lst):
+            while lst:
+                x = lst.pop(0)
+                if x not in picks:
+                    picks.append(x)
+                    return True
+            return False
+
+        while len(picks) < per and (due or new or any(weak)):
+            kind = k % 3
+            k += 1
+            if kind == 0 and take(due):
+                continue
+            if kind == 1 and weak:
+                lst = weak[(k // 3) % len(weak)]
+                if take(lst):
+                    continue
+            take(new) or take(due) or any(take(w) for w in weak)
+        if len(picks) < per:                                   # everything tried, nothing due: any
             rest = sorted(pool_ids - set(picks))
             rng.shuffle(rest)
-            picks += rest[:DAILY_PER_SUBJECT - len(picks)]
-        chosen += picks[:DAILY_PER_SUBJECT]
+            picks += rest[:per - len(picks)]
+        chosen += picks[:per]
     return chosen
 
 
@@ -359,3 +394,158 @@ def daily_streak(student, today=None):
         n += 1
         day -= timedelta(days=1)
     return n
+
+
+# ---- school settings for the study area -----------------------------------
+SETTING_EXAM_DATE = 'study_exam_date'          # ISO date of the JAMB exam (UTME)
+SETTING_LEADERBOARD = 'study_leaderboard'      # bool, off by default
+SETTING_AI = 'study_ai_explain'                # bool, off by default
+SETTING_AI_MODEL = 'study_ai_model'
+AI_MODELS = (('claude-opus-5-5', 'Claude Opus 5.5 — best explanations'),
+             ('claude-sonnet-5-5', 'Claude Sonnet 5.5 — good, cheaper'),
+             ('claude-haiku-5-5', 'Claude Haiku 5.5 — cheapest'))
+
+
+def setting(key, default=None):
+    try:
+        from models import SchoolSettings
+        return SchoolSettings.get(key, default)
+    except Exception:
+        return default
+
+
+def exam_date():
+    from datetime import date
+    raw = (setting(SETTING_EXAM_DATE, '') or '').strip()
+    try:
+        return date.fromisoformat(raw) if raw else None
+    except ValueError:
+        return None
+
+
+def days_to_exam(today=None):
+    from models import local_now
+    d = exam_date()
+    if not d:
+        return None
+    return (d - (today or local_now().date())).days
+
+
+def countdown(student, today=None):
+    """{'days', 'date', 'weak'} for the study home, or None when no date is set
+    (or it has passed)."""
+    left = days_to_exam(today)
+    if left is None or left < 0:
+        return None
+    weak = sum(1 for sub in daily_subjects(student) for r in topic_stats(student, sub['id']) if r['weak'])
+    return {'days': left, 'date': exam_date(), 'weak': weak, 'per_subject': daily_per_subject(today)}
+
+
+# ---- projected JAMB score ---------------------------------------------------
+# Each subject is scored out of 100 like JAMB. A topic counts by how often it
+# comes up in JAMB past questions; the student's accuracy on it is their own
+# tries, pulled towards their subject average when they've tried only a few
+# (and towards a cautious 40% when they've tried none in the subject).
+PROJ_MIN_ANSWERS = 15
+_PRIOR_K = 3
+_BASE = 0.4
+_TARGET = 0.8
+
+
+def _topic_weights(subject_id):
+    from models import MockJAMBQuestion as Q
+    from utils.coded_topics import label_maps, label
+    maps, coded = label_maps({subject_id})
+    base = usable(subject_id).filter((Q.question_type.is_(None)) | (Q.question_type != 'theory'))
+    jamb = base.filter(Q.exam_body.in_(('JAMB', 'Both')))
+    src = jamb if jamb.first() is not None else base
+    counts = {}
+    for code, topic, sub, n in (src.with_entities(Q.syllabus_item_code, Q.topic, Q.subtopic, func.count(Q.id))
+                                .group_by(Q.syllabus_item_code, Q.topic, Q.subtopic).all()):
+        t, _s = label(subject_id, code, topic, sub, maps, coded)
+        if t:
+            counts[t] = counts.get(t, 0) + n
+    total = sum(counts.values())
+    return {t: n / total for t, n in counts.items()} if total else {}
+
+
+def projection(student):
+    """Estimated JAMB score per subject (out of 100) and in total, with the topic
+    that would add the most points. None until the student has answered enough
+    questions in their JAMB subjects."""
+    from utils.coded_topics import NOT_CODED
+    from models import db, StudyAnswer
+    subs = daily_subjects(student)
+    if not subs:
+        return None
+    rows, answered = [], 0
+    for sub in subs:
+        stats = {r['topic']: r for r in topic_stats(student, sub['id'])}
+        weights = _topic_weights(sub['id'])
+        n, c = (db.session.query(func.count(StudyAnswer.id),
+                                 func.sum(func.cast(StudyAnswer.is_correct, db.Integer)))
+                .filter(StudyAnswer.student_id == student.id, StudyAnswer.subject_id == sub['id']).one())
+        n, c = n or 0, c or 0                                  # every answer, topic-tagged or not
+        answered += n
+        mean = (c + _PRIOR_K * _BASE) / (n + _PRIOR_K)
+        if not weights and n:                                  # no topic tags: the subject average
+            weights = {}
+            rows.append({'id': sub['id'], 'name': sub['name'], 'answered': n, 'score': round(100 * mean),
+                         'coverage': 0, 'gain': None})
+            continue
+        score, covered, best = 0.0, 0.0, None
+        for t, w in weights.items():
+            r = stats.get(t)
+            k = r['tried'] if r else 0
+            ct = round((r['accuracy'] or 0) * k / 100) if k else 0
+            acc = (ct + _PRIOR_K * mean) / (k + _PRIOR_K)
+            score += w * acc
+            covered += w if k else 0
+            gain = 100 * w * max(0.0, _TARGET - acc)
+            if t != NOT_CODED and (best is None or gain > best[1]):
+                best = (t, gain)
+        rows.append({'id': sub['id'], 'name': sub['name'], 'answered': n,
+                     'score': round(100 * score) if weights else None,
+                     'coverage': round(100 * covered),
+                     'gain': ({'topic': best[0], 'points': max(1, round(best[1]))} if best and best[1] >= 0.5 else None)})
+    if answered < PROJ_MIN_ANSWERS:
+        return {'ready': False, 'answered': answered, 'need': PROJ_MIN_ANSWERS - answered, 'subjects': rows}
+    scored = [r for r in rows if r['score'] is not None]
+    total = sum(r['score'] for r in scored)
+    out_of = 100 * len(scored)
+    if len(scored) < 4 and scored:                          # fewer than 4 subjects: scale to 400
+        total, out_of = round(total * 400 / out_of), 400
+    gains = sorted([r for r in scored if r['gain']], key=lambda r: -r['gain']['points'])
+    conf = 'rough' if answered < 60 else ('fair' if answered < 200 else 'good')
+    return {'ready': True, 'answered': answered, 'total': total, 'out_of': out_of, 'subjects': rows,
+            'confidence': conf, 'tip': ({'subject': gains[0]['name'], 'topic': gains[0]['gain']['topic'],
+                                         'points': gains[0]['gain']['points'], 'id': gains[0]['id']}
+                                        if gains else None),
+            'scaled': len(scored) < 4}
+
+
+# ---- personal notes ---------------------------------------------------------
+NOTE_MAX = 500
+
+
+def notes_for(student, qids):
+    from models import StudyNote
+    if not qids:
+        return {}
+    return {n.question_id: n.text for n in StudyNote.query.filter(
+        StudyNote.student_id == student.id, StudyNote.question_id.in_(list(qids))).all()}
+
+
+def save_note(student, question_id, text):
+    from models import db, StudyNote
+    text = (text or '').strip()[:NOTE_MAX]
+    row = StudyNote.query.filter_by(student_id=student.id, question_id=question_id).first()
+    if not text:
+        if row:
+            db.session.delete(row)
+        return None
+    if row:
+        row.text = text
+    else:
+        db.session.add(StudyNote(student_id=student.id, question_id=question_id, text=text))
+    return text

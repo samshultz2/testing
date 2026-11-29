@@ -1,0 +1,5 @@
+{# Study pages register the service worker so the offline study page and
+   downloaded sets keep working with no data (exam pages are never stored). #}
+<script nonce="{{ csp_nonce }}">
+if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+</script>

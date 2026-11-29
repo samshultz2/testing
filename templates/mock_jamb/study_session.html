@@ -1,265 +1,40 @@
 {% extends "cbt/portal_base.html" %}
 {% block title %}{{ title }} · {{ {'quiz': 'Timed quiz', 'daily': 'Today'}.get(mode, 'Practice') }}{% endblock %}
-{% block head_extra %}<style>
-.sx-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem}
-.sx-top .back{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid #e2e8f0;display:inline-flex;align-items:center;justify-content:center;color:#334155;text-decoration:none;flex:none}
-.sx-top .ttl{flex:1;min-width:0}
-.sx-top .ttl b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sx-top .ttl small{color:#64748b;font-size:.78rem}
-.sx-pill{display:inline-flex;align-items:center;gap:.35rem;height:36px;padding:0 .8rem;border-radius:999px;background:#fff;border:1px solid #e2e8f0;font-weight:800;font-size:.88rem;font-variant-numeric:tabular-nums;flex:none}
-.sx-pill.warn{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
-.sx-prog{height:6px;border-radius:99px;background:#dbe3ee;overflow:hidden;margin-bottom:.9rem}
-.sx-prog i{display:block;height:100%;background:var(--px);border-radius:99px;transition:width .25s}
-.sx-card{background:#fff;border-radius:20px;padding:1.15rem 1.15rem 1rem;box-shadow:0 10px 28px rgba(15,23,42,.09)}
-.sx-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-bottom:.7rem}
-.sx-meta span{font-size:.74rem;font-weight:700;border-radius:999px;padding:.2rem .6rem;background:#f1f5f9;color:#475569}
-.sx-meta .n{background:#eef2ff;color:#3730a3}
-.sx-meta .rv{background:#fef3c7;color:#92400e}
-.sx-streak{text-align:center;font-weight:800;color:#ea580c;margin:.2rem 0 .6rem;min-height:1.2em}
-.sx-bm{margin-left:auto;width:40px;height:40px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;color:#94a3b8;cursor:pointer;font-size:1rem}
-.sx-bm.on{color:#d97706;border-color:#fcd34d;background:#fffbeb}
-.sx-pass{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:.8rem;background:#f8fafc}
-.sx-pass summary{cursor:pointer;padding:.65rem .85rem;font-weight:700;font-size:.88rem;color:#3730a3;list-style:none}
-.sx-pass summary::-webkit-details-marker{display:none}
-.sx-pass div{padding:0 .85rem .8rem;font-size:.95rem;line-height:1.65;max-height:45vh;overflow:auto}
-.sx-q{font-size:1.06rem;line-height:1.6;font-weight:600;color:#0f172a;overflow-wrap:anywhere}
-.sx-q.pre{white-space:pre-line}
-.sx-q:has(b){font-weight:450}.sx-q b{font-weight:800}
-.sx-q u,.sx-opt u,.sx-pass u{text-decoration-thickness:2px;text-underline-offset:3px}
-.sx-img{display:block;max-width:100%;max-height:300px;margin:.7rem auto 0;border-radius:12px;border:1px solid #e2e8f0;background:#fff}
-.sx-opts{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
-.sx-opt{display:flex;align-items:flex-start;gap:.7rem;width:100%;text-align:left;border:1.5px solid #e2e8f0;background:#fff;border-radius:14px;padding:.75rem .85rem;font:inherit;font-size:.98rem;color:#1e293b;cursor:pointer;line-height:1.45}
-.sx-opt .l{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#475569}
-.sx-opt:hover:not(:disabled){border-color:#a5b4fc;background:#f8faff}
-.sx-opt.sel{border-color:var(--px);background:#eef2ff}.sx-opt.sel .l{background:var(--px);border-color:var(--px);color:#fff}
-.sx-opt.right{border-color:#16a34a;background:#f0fdf4}.sx-opt.right .l{background:#16a34a;border-color:#16a34a;color:#fff}
-.sx-opt.wrong{border-color:#dc2626;background:#fef2f2}.sx-opt.wrong .l{background:#dc2626;border-color:#dc2626;color:#fff}
-.sx-opt:disabled{cursor:default;opacity:1;color:#1e293b}
-.sx-fb{display:none;align-items:center;gap:.55rem;margin-top:.85rem;padding:.7rem .85rem;border-radius:12px;font-weight:700;font-size:.92rem}
-.sx-fb.ok{display:flex;background:#f0fdf4;color:#15803d}.sx-fb.no{display:flex;background:#fef2f2;color:#b91c1c}
-.sx-ans{margin-top:.9rem;border:1px solid #c7d2fe;background:#f5f7ff;border-radius:14px;padding:.8rem .9rem;font-size:.95rem;line-height:1.6;white-space:pre-line}
-.sx-ans h4{margin:0 0 .35rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:#3730a3}
-.sx-ans img{display:block;max-width:100%;height:auto;margin:.4rem 0;border-radius:8px;background:#fff}
-.sx-self{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.7rem}
-.sx-nav{display:flex;gap:.5rem;margin-top:1rem}
-.sx-nav .p-btn{flex:1}
-.sx-map{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.9rem}
-.sx-map button{width:36px;height:36px;border-radius:10px;border:1.5px solid #e2e8f0;background:#fff;font:inherit;font-weight:700;font-size:.82rem;color:#475569;cursor:pointer}
-.sx-map button.done{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
-.sx-map button.cur{border-color:var(--px);box-shadow:0 0 0 2px rgba(79,70,229,.2)}
-.sx-map button.right{background:#dcfce7;border-color:#86efac;color:#15803d}
-.sx-map button.wrong{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
-.sx-res{text-align:center;padding:.4rem 0 1rem}
-.sx-res .big{font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:700;line-height:1}
-.sx-res p{margin:.35rem 0 0;color:#475569}
-.sx-tops{display:flex;flex-direction:column;gap:.45rem;margin:.9rem 0}
-.sx-tops div{display:flex;justify-content:space-between;gap:.6rem;font-size:.9rem;padding:.45rem .1rem;border-top:1px solid #eef2f7}
-.sx-tops div b{font-family:'Space Grotesk',sans-serif}
-.sx-acts{display:grid;gap:.5rem;margin-top:.6rem}
-.sx-rev h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;margin:1.2rem 0 .5rem}
-.sx-rev article{border-top:1px solid #eef2f7;padding:.8rem 0}
-.sx-rev .rq{font-weight:600;font-size:.95rem;line-height:1.55}
-.sx-rev .ro{font-size:.88rem;margin-top:.35rem;line-height:1.5}
-.sx-rev .ro b.ok{color:#15803d}.sx-rev .ro b.no{color:#b91c1c}
-.good{color:#15803d}.mid{color:#b45309}.bad{color:#b91c1c}
-.sx-keys{margin-top:.7rem;text-align:center;font-size:.76rem;color:#94a3b8}
-@media (max-width:600px){.sx-card{padding:1rem .95rem .9rem;border-radius:18px}.sx-q{font-size:1rem}.sx-keys{display:none}}
-</style>{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ url_for('static', filename='css/study_session.css') }}">{% endblock %}
 {% block content %}
 <div class="sx-top">
   <a class="back" href="{{ back_url }}" aria-label="Back"><i class="fas fa-xmark"></i></a>
-  <div class="ttl"><b>{{ title }}</b><small>{{ {'quiz': 'Timed quiz', 'daily': daily_row.day.strftime('%a %d %b') if daily_row else 'Today'}.get(mode, 'Practice') }} · <span id="sxCount"></span></small></div>
+  <div class="ttl"><b>{{ title }}</b><small>{{ {'quiz': 'Timed quiz', 'daily': daily_row.day.strftime('%a %d %b') if daily_row else 'Today', 'work': 'Set by your teacher' ~ ((' · due ' ~ work.due_date.strftime('%a %d %b')) if work and work.due_date else '')}.get(mode, 'Practice') }} · <span id="sxCount"></span></small></div>
   {% if mode == 'quiz' %}<span class="sx-pill" id="sxTimer" aria-live="off"><i class="fas fa-clock" aria-hidden="true"></i> <span>--:--</span></span>
   {% else %}<span class="sx-pill" id="sxScore" title="Correct so far"><i class="fas fa-check" style="color:#16a34a" aria-hidden="true"></i> <span>0</span></span>{% endif %}
 </div>
+<div class="sx-off" id="sxOff" role="status"><i class="fas fa-wifi" aria-hidden="true"></i> You're offline — keep going; answers are saved on this phone and sent later.</div>
 <div class="sx-prog" aria-hidden="true"><i id="sxBar"></i></div>
 <div id="sxApp" class="sx-card" aria-live="polite"></div>
 <p class="sx-keys">Keyboard: A–D to answer · Enter for next</p>
 <script type="application/json" id="sxData">{{ items|tojson }}</script>
 {% endblock %}
 {% block scripts %}
-{% if show_math %}{% include "mock_jamb/_mathjax.html" %}{% endif %}
+{% include "mock_jamb/_mathjax.html" %}
+<script type="application/json" id="sxConfig">{{ {
+  'mode': mode, 'minutes': minutes or 0, 'ai': ai_on, 'reasons': report_reasons,
+  'urls': {
+    'answer': url_for('mock_jamb_portal.study_answer'), 'submit': url_for('mock_jamb_portal.study_submit'),
+    'bookmark': url_for('mock_jamb_portal.study_bookmark'), 'note': url_for('mock_jamb_portal.study_note'),
+    'report': url_for('mock_jamb_portal.study_report'), 'explain': url_for('mock_jamb_portal.study_explain'),
+    'sync': url_for('mock_jamb_portal.study_sync'), 'fresh': url_for('mock_jamb_portal.study_offline'),
+    'again': again_url, 'subject': back_url, 'home': url_for('mock_jamb_portal.study_home'),
+    'done': (url_for('mock_jamb_portal.study_daily_done') if mode == 'daily' else (url_for('mock_jamb_portal.study_work_done', work_id=work.id) if mode == 'work' and work else '')),
+    'mistakes': (url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', pick='mistakes', n=20) if subject and mode in ('practice', 'quiz') else '')}
+}|tojson }}</script>
+<script src="{{ url_for('static', filename='js/study_session.js') }}"></script>
 <script nonce="{{ csp_nonce }}">
 (function(){
-  var ITEMS = JSON.parse(document.getElementById('sxData').textContent);
-  var MODE = {{ mode|tojson }}, MINUTES = {{ (minutes or 0)|tojson }};
-  var U = {answer: {{ url_for('mock_jamb_portal.study_answer')|tojson }}, submit: {{ url_for('mock_jamb_portal.study_submit')|tojson }},
-           bookmark: {{ url_for('mock_jamb_portal.study_bookmark')|tojson }},
-           again: {{ again_url|tojson }}, subject: {{ back_url|tojson }},
-           daily: {{ url_for('mock_jamb_portal.study_daily_done')|tojson }}, home: {{ url_for('mock_jamb_portal.study_home')|tojson }},
-           mistakes: {{ (url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', pick='mistakes', n=20) if subject else '')|tojson }}};
-  var CSRF = document.querySelector('meta[name=csrf-token]').content;
-  var app = document.getElementById('sxApp'), bar = document.getElementById('sxBar'), count = document.getElementById('sxCount');
-  var i = 0, state = ITEMS.map(function(){ return {sel: null, done: false, ok: null}; }), finished = false, busy = false, dailySent = false;
-
-  function post(url, body){
-    return fetch(url, {method: 'POST', credentials: 'same-origin',
-      headers: {'Content-Type': 'application/json', 'X-CSRFToken': CSRF, 'X-Requested-With': 'fetch'},
-      body: JSON.stringify(body)}).then(function(r){ if (!r.ok) throw r; return r.json(); });
-  }
-  function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
-  function math(el){ if (window.renderMath) window.renderMath(el); }
-  function score(){ return state.filter(function(s){ return s.ok === true; }).length; }
-  function answered(){ return state.filter(function(s){ return MODE === 'quiz' ? s.sel : s.done; }).length; }
-  function header(){
-    count.textContent = finished ? 'Finished' : ('Question ' + (i + 1) + ' of ' + ITEMS.length);
-    bar.style.width = (100 * (finished ? ITEMS.length : answered()) / ITEMS.length) + '%';
-    var sc = document.querySelector('#sxScore span'); if (sc) sc.textContent = score() + ' / ' + state.filter(function(s){ return s.done; }).length;
-  }
-
-  function card(q, n){
-    var h = '<div class="sx-meta"><span class="n">' + (n + 1) + ' / ' + ITEMS.length + '</span>'
-      + (q.body ? '<span>' + esc(q.body) + (q.year ? ' ' + esc(q.year) : '') + '</span>' : (q.year ? '<span>' + esc(q.year) + '</span>' : ''))
-      + (MODE === 'daily' && q.subject ? '<span class="n">' + esc(q.subject) + '</span>' : '')
-      + (MODE === 'daily' && q.why === 'review' ? '<span class="rv"><i class="fas fa-rotate"></i> Review</span>' : '')
-      + (q.topic ? '<span>' + esc(q.topic) + '</span>' : '') + (q.theory ? '<span>Theory</span>' : '')
-      + '<button type="button" class="sx-bm' + (q.bookmarked ? ' on' : '') + '" data-bm aria-pressed="' + (q.bookmarked ? 'true' : 'false') + '" title="Save this question" aria-label="Save this question"><i class="fas fa-bookmark"></i></button></div>';
-    if (q.passage) h += '<details class="sx-pass"' + (n === 0 || !ITEMS[n - 1].passage || ITEMS[n - 1].passage.html !== q.passage.html ? ' open' : '') + '><summary><i class="fas fa-book-open"></i> ' + esc(q.passage.title || 'Passage') + '</summary><div>' + q.passage.html + '</div></details>';
-    h += '<div class="sx-q' + (q.theory ? ' pre' : '') + '">' + q.html + '</div>';
-    if (q.image) h += '<img class="sx-img" src="' + esc(q.image) + '" alt="Figure for this question" loading="lazy" referrerpolicy="no-referrer">';
-    return h;
-  }
-
-  // ---- practice ----------------------------------------------------------
-  function renderPractice(){
-    var q = ITEMS[i], s = state[i], h = card(q, i);
-    if (q.theory) {
-      if (!s.shown) h += '<div class="sx-nav"><button class="p-btn" data-show><i class="fas fa-eye"></i> Show model answer</button></div>';
-      else {
-        h += '<div class="sx-ans"><h4>Model answer</h4>' + (q.answer || '<span class="p-muted">No model answer saved for this question — check with your teacher.</span>') + '</div>';
-        if (!s.done) h += '<p class="p-muted" style="margin:.8rem 0 0;font-size:.88rem">How did you do?</p><div class="sx-self"><button class="p-btn ghost" data-self="1"><i class="fas fa-check" style="color:#16a34a"></i> I got it</button><button class="p-btn ghost" data-self="0"><i class="fas fa-xmark" style="color:#dc2626"></i> I missed it</button></div>';
-      }
-    } else {
-      h += '<div class="sx-opts">' + q.options.map(function(o){
-        var cls = '';
-        if (s.done) cls = o[0] === q.correct ? ' right' : (o[0] === s.sel ? ' wrong' : '');
-        return '<button type="button" class="sx-opt' + cls + '" data-opt="' + o[0] + '"' + (s.done ? ' disabled' : '') + '><span class="l">' + o[0] + '</span><span>' + o[1] + '</span></button>';
-      }).join('') + '</div>';
-      if (s.done) h += '<div class="sx-fb ' + (s.ok ? 'ok' : 'no') + '">' + (s.ok ? '<i class="fas fa-circle-check"></i> Correct!' : '<i class="fas fa-circle-xmark"></i> Not quite — the answer is ' + esc(q.correct) + '.') + '</div>';
-    }
-    if (s.done) h += '<div class="sx-nav">' + (i > 0 ? '<button class="p-btn ghost" data-prev><i class="fas fa-arrow-left"></i></button>' : '')
-      + '<button class="p-btn" data-next>' + (i + 1 < ITEMS.length ? 'Next <i class="fas fa-arrow-right"></i>' : 'See my results <i class="fas fa-flag-checkered"></i>') + '</button></div>';
-    else if (i > 0 && !q.theory) h += '<div class="sx-nav"><button class="p-btn ghost" data-prev><i class="fas fa-arrow-left"></i> Back</button><button class="p-btn ghost" data-skip>Skip <i class="fas fa-forward"></i></button></div>';
-    else if (!q.theory) h += '<div class="sx-nav"><button class="p-btn ghost" data-skip>Skip <i class="fas fa-forward"></i></button></div>';
-    app.innerHTML = h; header(); math(app);
-  }
-  function answerPractice(letter){
-    var q = ITEMS[i], s = state[i]; if (s.done || busy) return;
-    s.sel = letter; s.done = true; s.ok = letter === q.correct; renderPractice();       // instant: the key is on the page
-    post(U.answer, {qid: q.id, selected: letter, mode: MODE}).catch(function(){});                   // saved in the background
-  }
-  function selfMark(ok){
-    var q = ITEMS[i], s = state[i]; if (s.done) return;
-    s.done = true; s.ok = ok; renderPractice();
-    post(U.answer, {qid: q.id, correct: ok ? 1 : 0, mode: MODE}).catch(function(){});
-  }
-
-  // ---- quiz --------------------------------------------------------------
-  function renderQuiz(){
-    var q = ITEMS[i], s = state[i], h = card(q, i);
-    h += '<div class="sx-opts">' + q.options.map(function(o){
-      return '<button type="button" class="sx-opt' + (s.sel === o[0] ? ' sel' : '') + '" data-opt="' + o[0] + '"><span class="l">' + o[0] + '</span><span>' + o[1] + '</span></button>';
-    }).join('') + '</div>';
-    h += '<div class="sx-nav"><button class="p-btn ghost" data-prev' + (i === 0 ? ' disabled' : '') + '><i class="fas fa-arrow-left"></i></button>'
-      + (i + 1 < ITEMS.length ? '<button class="p-btn" data-next>Next <i class="fas fa-arrow-right"></i></button>' : '<button class="p-btn" data-submit><i class="fas fa-paper-plane"></i> Submit</button>') + '</div>';
-    h += '<div class="sx-map" aria-label="Questions">' + ITEMS.map(function(_q, k){
-      return '<button type="button" data-go="' + k + '" class="' + (state[k].sel ? 'done' : '') + (k === i ? ' cur' : '') + '" aria-label="Question ' + (k + 1) + '">' + (k + 1) + '</button>';
-    }).join('') + '</div>'
-      + '<div class="sx-nav"><button class="p-btn ghost wide" data-submit><i class="fas fa-paper-plane"></i> Submit quiz (' + answered() + ' of ' + ITEMS.length + ' answered)</button></div>';
-    app.innerHTML = h; header(); math(app);
-  }
-  function submitQuiz(force){
-    if (finished || busy) return;
-    var left = ITEMS.length - answered();
-    if (!force && left && !confirm(left + ' question' + (left === 1 ? ' is' : 's are') + ' unanswered. Submit anyway?')) return;
-    busy = true; clearInterval(timer);
-    app.innerHTML = '<p class="p-muted" style="text-align:center;margin:1rem 0"><i class="fas fa-circle-notch fa-spin"></i> Marking…</p>';
-    post(U.submit, {answers: ITEMS.map(function(q, k){ return {qid: q.id, selected: state[k].sel || ''}; })}).then(function(r){
-      ITEMS.forEach(function(q, k){ var x = (r.results || {})[q.id]; state[k].done = true; state[k].ok = !!(x && x.correct); });
-      finished = true; busy = false; results();
-    }).catch(function(){
-      busy = false;
-      ITEMS.forEach(function(q, k){ state[k].done = true; state[k].ok = state[k].sel === q.correct; });   // mark here; nothing lost on screen
-      finished = true; results(true);
-    });
-  }
-  var timer = null;
-  function startTimer(){
-    var end = Date.now() + MINUTES * 60000, el = document.querySelector('#sxTimer span'), pill = document.getElementById('sxTimer');
-    function tick(){
-      var ms = Math.max(0, end - Date.now()), m = Math.floor(ms / 60000), sec = Math.floor(ms / 1000) % 60;
-      el.textContent = m + ':' + (sec < 10 ? '0' : '') + sec;
-      pill.classList.toggle('warn', ms < 60000);
-      if (ms <= 0) { clearInterval(timer); submitQuiz(true); }
-    }
-    tick(); timer = setInterval(tick, 1000);
-  }
-
-  // ---- results -----------------------------------------------------------
-  function results(offline){
-    finished = true;
-    var done = state.filter(function(s){ return s.done; }).length, ok = score(), pct = done ? Math.round(100 * ok / done) : 0;
-    var tops = {};
-    ITEMS.forEach(function(q, k){ if (!state[k].done || !q.topic) return; var t = tops[q.topic] = tops[q.topic] || [0, 0]; t[1]++; if (state[k].ok) t[0]++; });
-    var tk = Object.keys(tops).sort(function(a, b){ return tops[a][0] / tops[a][1] - tops[b][0] / tops[b][1]; });
-    var cls = pct >= 70 ? 'good' : pct >= 50 ? 'mid' : 'bad', wrong = done - ok;
-    var h = '<div class="sx-res"><div class="big ' + cls + '">' + pct + '%</div><p>' + ok + ' of ' + done + ' correct'
-      + (done < ITEMS.length ? ' · ' + (ITEMS.length - done) + ' skipped' : '') + '</p>'
-      + '<p style="font-weight:700">' + (pct >= 70 ? 'Great work — keep it up!' : pct >= 50 ? 'Good effort — review the ones you missed.' : 'Keep going — practise the topics below.') + '</p>'
-      + (offline ? '<p class="bad" style="font-size:.85rem">You seem to be offline — these answers were marked here but not saved.</p>' : '') + '</div>';
-    if (tk.length) h += '<div class="sx-tops">' + tk.map(function(t){ var a = tops[t], p = Math.round(100 * a[0] / a[1]);
-      return '<div><span>' + esc(t) + '</span><b class="' + (p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad') + '">' + a[0] + '/' + a[1] + '</b></div>'; }).join('') + '</div>';
-    if (MODE === 'daily') {
-      h += '<p class="sx-streak" id="sxStreak"></p><div class="sx-acts"><a class="p-btn" href="' + esc(U.home) + '"><i class="fas fa-house"></i> Back to study</a></div>'
-        + '<p class="p-muted" style="font-size:.85rem;text-align:center;margin:.7rem 0 0">Questions you missed come back tomorrow; the ones you got right return later, to make them stick.</p>';
-      if (!offline && !dailySent) { dailySent = true; post(U.daily, {correct: ok}).then(function(r){ var el = document.getElementById('sxStreak'); if (el && r.streak) el.innerHTML = '<i class="fas fa-fire"></i> ' + r.streak + '-day streak'; }).catch(function(){}); }
-    } else
-    h += '<div class="sx-acts">' + (wrong && U.mistakes ? '<a class="p-btn" href="' + esc(U.mistakes) + '"><i class="fas fa-rotate-left"></i> Practise my mistakes</a>' : '')
-      + '<a class="p-btn ghost" href="' + esc(U.again) + '"><i class="fas fa-shuffle"></i> Another set like this</a>'
-      + '<a class="p-btn ghost" href="' + esc(U.subject) + '"><i class="fas fa-sliders"></i> Choose something else</a></div>';
-    var rev = ITEMS.map(function(q, k){ var s = state[k]; if (!s.done || q.theory) return '';
-      var mine = s.sel ? (q.options.filter(function(o){ return o[0] === s.sel; })[0] || [s.sel, ''])[1] : '';
-      var key = (q.options.filter(function(o){ return o[0] === q.correct; })[0] || [q.correct, ''])[1];
-      return '<article><div class="rq">' + (k + 1) + '. ' + q.html + '</div><div class="ro">'
-        + (s.ok ? '<b class="ok"><i class="fas fa-check"></i> ' + esc(q.correct) + '.</b> ' + key
-                : (s.sel ? '<b class="no"><i class="fas fa-xmark"></i> You chose ' + esc(s.sel) + '.</b> ' + mine + '<br>' : '<b class="no">Not answered.</b><br>')
-                  + '<b class="ok">Answer ' + esc(q.correct) + '.</b> ' + key) + '</div></article>'; }).join('');
-    if (rev) h += '<div class="sx-rev"><h3>Review</h3>' + rev + '</div>';
-    app.innerHTML = h; header(); math(app);
-    window.scrollTo({top: 0, behavior: 'smooth'});
-  }
-
-  function render(){ if (finished) return results(); (MODE === 'quiz' ? renderQuiz : renderPractice)(); }
-  function go(k){ i = Math.max(0, Math.min(ITEMS.length - 1, k)); render(); app.scrollIntoView({block: 'nearest'}); }
-  function next(){ if (i + 1 < ITEMS.length) go(i + 1); else results(); }
-
-  app.addEventListener('click', function(e){
-    var t = e.target.closest('button'); if (!t || t.disabled) return;
-    if (t.hasAttribute('data-opt')) { if (MODE === 'quiz') { state[i].sel = t.getAttribute('data-opt'); renderQuiz(); } else answerPractice(t.getAttribute('data-opt')); }
-    else if (t.hasAttribute('data-next')) next();
-    else if (t.hasAttribute('data-prev')) go(i - 1);
-    else if (t.hasAttribute('data-skip')) { if (i + 1 < ITEMS.length) go(i + 1); else results(); }
-    else if (t.hasAttribute('data-go')) go(+t.getAttribute('data-go'));
-    else if (t.hasAttribute('data-submit')) submitQuiz(false);
-    else if (t.hasAttribute('data-show')) { state[i].shown = true; renderPractice(); }
-    else if (t.hasAttribute('data-self')) selfMark(t.getAttribute('data-self') === '1');
-    else if (t.hasAttribute('data-bm')) {
-      var q = ITEMS[i]; q.bookmarked = !q.bookmarked; t.classList.toggle('on', q.bookmarked); t.setAttribute('aria-pressed', q.bookmarked);
-      post(U.bookmark, {qid: q.id}).then(function(r){ q.bookmarked = r.bookmarked; t.classList.toggle('on', r.bookmarked); }).catch(function(){});
-    }
-  });
-  document.addEventListener('keydown', function(e){
-    if (finished || e.target.closest('input,textarea,select')) return;
-    var k = e.key.toUpperCase();
-    if ('ABCD'.indexOf(k) >= 0 && k.length === 1) { var b = app.querySelector('[data-opt="' + k + '"]:not(:disabled)'); if (b) { e.preventDefault(); b.click(); } }
-    else if (e.key === 'Enter' || e.key === 'ArrowRight') { var n = app.querySelector('[data-next]') || (MODE === 'quiz' ? null : null); if (n) { e.preventDefault(); n.click(); } }
-    else if (e.key === 'ArrowLeft') { var p = app.querySelector('[data-prev]:not(:disabled)'); if (p) { e.preventDefault(); p.click(); } }
-  });
-  if (MODE === 'quiz') {
-    startTimer();
-    window.addEventListener('beforeunload', function(e){ if (!finished && answered()) { e.preventDefault(); e.returnValue = ''; } });
-  }
-  render();
+  var cfg = JSON.parse(document.getElementById('sxConfig').textContent);
+  cfg.items = JSON.parse(document.getElementById('sxData').textContent);
+  cfg.csrf = document.querySelector('meta[name=csrf-token]').content;
+  StudySession.start(cfg);
 })();
 </script>
+{% include "mock_jamb/_study_sw.html" %}
 {% endblock %}

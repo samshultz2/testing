@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_nav with context %}
+{% block title %}{{ a.title }} — Study work - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ url_for('mock_jamb.study_admin') }}">Study area</a> / <span>{{ a.title }}</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.sw-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem;align-items:start}
+.sw-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:1rem 1.1rem}
+.sw-card h2{font-size:1rem;margin:0 0 .7rem;display:flex;align-items:center;gap:.5rem}
+.sw-card h2 i{color:var(--primary)}
+.sw-st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .8rem;padding:.6rem 0;border-top:1px solid var(--border-color);align-items:center}
+.sw-st:first-child{border-top:0;padding-top:0}
+.sw-st b{font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sw-st small{color:var(--text-muted);font-size:.78rem}
+.sw-st .sc{grid-row:1 / span 2;grid-column:2;font-variant-numeric:tabular-nums;font-weight:800;text-align:right}
+.sw-st .sc span{display:block;font-weight:600;font-size:.74rem;color:var(--text-muted)}
+.sw-no{color:var(--text-muted);font-weight:600 !important}
+.sw-t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .7rem;padding:.55rem 0;border-top:1px solid var(--border-color);font-size:.9rem}
+.sw-t:first-child{border-top:0;padding-top:0}
+.sw-t .bar{grid-column:1 / -1;height:5px;border-radius:99px;background:color-mix(in srgb,var(--border-color) 70%,transparent);overflow:hidden}
+.sw-t .bar i{display:block;height:100%;border-radius:99px}
+.good{color:var(--success,#15803d)}.mid{color:var(--warning,#b45309)}.bad{color:var(--danger,#b91c1c)}
+.sw-empty{color:var(--text-muted);font-size:.9rem;margin:0;line-height:1.5}
+@media (max-width:900px){.sw-cols{grid-template-columns:1fr}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="rs bx">
+  {% call bx_head('fa-list-check', a.title, (a.subject.name if a.subject else '') ~ ' · ' ~ (cls.name if cls else '') ~ (' ' ~ arm.name if arm else '') ~ ' · ' ~ a.total ~ ' questions' ~ (' · due ' ~ a.due_date.strftime('%a %d %b') if a.due_date else '')) %}
+    <a href="{{ url_for('mock_jamb.study_admin') }}" class="rs-btn ghost"><i class="fas fa-arrow-left" aria-hidden="true"></i><span class="rs-hide-sm">All study work</span></a>
+    {% if can_write_sub('external_exams', 'mock_jamb_study_edit') %}
+    <form method="post" action="{{ url_for('mock_jamb.study_work_delete', work_id=a.id) }}" style="margin:0" data-confirm="Remove this study work? Students' scores on it are removed too.">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <button class="rs-btn ghost" title="Remove"><i class="fas fa-trash" aria-hidden="true"></i><span class="rs-hide-sm">Remove</span></button></form>
+    {% endif %}
+  {% endcall %}
+  <div class="no-print">{{ mj_nav('study') }}</div>
+
+  <div class="rs-tiles bx-tiles">
+    <div class="rs-tile {{ 'good' if prog.total and prog.done == prog.total else '' }}"><span class="l">Finished</span><span class="v">{{ prog.done }}/{{ prog.total }}</span><span class="s">students in the class</span></div>
+    <div class="rs-tile"><span class="l">Average score</span><span class="v">{{ (prog.average ~ '%') if prog.average is not none else '—' }}</span><span class="s">best try each</span></div>
+    <div class="rs-tile"><span class="l">Hardest topic</span><span class="v" style="font-size:1rem">{{ prog.topics[0].topic if prog.topics else '—' }}</span><span class="s">{{ (prog.topics[0].accuracy ~ '% correct') if prog.topics else 'no answers yet' }}</span></div>
+    <div class="rs-tile {{ 'mid' if a.due_date and a.due_date < today and prog.done < prog.total }}"><span class="l">Due</span><span class="v" style="font-size:1rem">{{ a.due_date.strftime('%a %d %b') if a.due_date else 'No date' }}</span><span class="s">{{ ((a.due_date - today).days ~ ' days left') if a.due_date and a.due_date >= today else ('past due' if a.due_date else '') }}</span></div>
+  </div>
+  {% if a.note %}<p class="rs-note" style="margin:0 0 1rem"><i class="fas fa-comment" aria-hidden="true"></i> {{ a.note }}</p>{% endif %}
+
+  <div class="sw-cols">
+    <section class="sw-card" aria-labelledby="swStH">
+      <h2 id="swStH"><i class="fas fa-users" aria-hidden="true"></i> Students</h2>
+      {% for r in prog.rows %}
+      <div class="sw-st"><b>{{ r.student.full_name }}</b>
+        <span class="sc {{ ('good' if r.pct >= 70 else ('mid' if r.pct >= 50 else 'bad')) if r.pct is not none else 'sw-no' }}">{% if r.pct is not none %}{{ r.result.correct }}/{{ r.result.total }}<span>{{ r.pct }}%{% if r.result.attempts > 1 %} · {{ r.result.attempts }} tries{% endif %}</span>{% else %}Not done{% endif %}</span>
+        <small>{{ r.class_name }}{% if r.result and r.result.completed_at %} · finished {{ r.result.completed_at.strftime('%a %d %b, %H:%M') }}{% endif %}</small></div>
+      {% else %}
+      <p class="sw-empty">No students are enrolled in this class for the active term.</p>
+      {% endfor %}
+    </section>
+    <section class="sw-card" aria-labelledby="swTpH">
+      <h2 id="swTpH"><i class="fas fa-bullseye" aria-hidden="true"></i> Topics — hardest first</h2>
+      {% for t in prog.topics %}
+      {% set c = 'good' if t.accuracy >= 70 else ('mid' if t.accuracy >= 50 else 'bad') %}
+      <div class="sw-t"><span>{{ t.topic }}</span><b class="{{ c }}">{{ t.accuracy }}%</b>
+        <div class="bar" aria-hidden="true"><i style="width:{{ t.accuracy }}%;background:{{ {'good': '#16a34a', 'mid': '#f59e0b', 'bad': '#ef4444'}[c] }}"></i></div></div>
+      {% else %}
+      <p class="sw-empty">Topics show here once students start answering.</p>
+      {% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}

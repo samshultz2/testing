@@ -93,6 +93,30 @@ function ResultState({ d }) {
   );
 }
 
+function StudyWeek({ s, name }) {
+  if (!s) return null;
+  const tone = s.accuracy == null ? '' : (s.accuracy >= 70 ? 'good' : (s.accuracy >= 50 ? 'mid' : 'bad'));
+  return (
+    <section className="pp-card">
+      <h2><i aria-hidden="true" className="fas fa-book-open-reader" /> {name}'s study this week</h2>
+      {s.answered ? (
+        <>
+          <div className="pp-study">
+            <div><b>{s.days}<small>/7</small></b><span>days studied</span></div>
+            <div><b>{s.answered}</b><span>past questions</span></div>
+            <div><b className={tone}>{s.accuracy}%</b><span>correct</span></div>
+            {s.projection && <div><b>{s.projection.total}</b><span>projected JAMB</span></div>}
+          </div>
+          {s.weakest && <p className="pp-muted">Needs most work: <b>{s.weakest.name}</b> ({s.weakest.accuracy}% correct).</p>}
+          {s.dailies > 0 && <p className="pp-muted">Finished the Daily mix {s.dailies} time{s.dailies === 1 ? '' : 's'}.</p>}
+        </>
+      ) : (
+        <p className="pp-muted">{name} didn't study past questions in the school portal this week. A few minutes a day on the Daily mix makes a big difference before JAMB.</p>
+      )}
+    </section>
+  );
+}
+
 function Home({ d, setTab }) {
   const r = d.report, b = d.bill;
   const owing = b && b.balance > 0.005;
@@ -123,6 +147,7 @@ function Home({ d, setTab }) {
           <i aria-hidden="true" className="fas fa-chevron-right" />
         </button>
       )}
+      <StudyWeek s={d.study} name={(d.student.full_name || '').split(' ').slice(-1)[0] || 'Your child'} />
       {d.announcements.length > 0 && (
         <section className="pp-card">
           <h2><i aria-hidden="true" className="fas fa-bullhorn" /> From the school</h2>

@@ -69,6 +69,8 @@ def ensure_mock_jamb_schema():
             'syllabus_secondary_codes': 'VARCHAR(200)',
             'question_type': "VARCHAR(10) DEFAULT 'objective'",
             'answer_text': 'TEXT',
+            'explanation': 'TEXT',
+            'explanation_source': 'VARCHAR(10)',
         }
         for col, ddl in add.items():
             if col not in mq:
@@ -92,10 +94,13 @@ def ensure_mock_jamb_schema():
     # Create the imported-syllabus tables if this tenant DB predates them.
     try:
         from models.mock_jamb import MockJAMBSyllabus, MockJAMBSyllabusNode, StudyAnswer, StudyBookmark, StudyDaily
+        from models.mock_jamb import StudyNote, QuestionReport, StudyAssignment, StudyAssignmentResult
         db.metadata.create_all(
             bind=engine,
             tables=[MockJAMBSyllabus.__table__, MockJAMBSyllabusNode.__table__,
-                    StudyAnswer.__table__, StudyBookmark.__table__, StudyDaily.__table__],
+                    StudyAnswer.__table__, StudyBookmark.__table__, StudyDaily.__table__,
+                    StudyNote.__table__, QuestionReport.__table__, StudyAssignment.__table__,
+                    StudyAssignmentResult.__table__],
             checkfirst=True,
         )
     except Exception:

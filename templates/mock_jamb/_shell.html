@@ -3,14 +3,16 @@
 {% from "results/_board_shell.html" import bx_menu_js with context %}
 {% macro mj_nav(active) %}
 {{ bx_menu_js() }}
+<style>.mj-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.3rem;height:1.3rem;padding:0 .35rem;border-radius:999px;background:var(--danger,#dc2626);color:#fff;font-size:.7rem;font-weight:800;margin-left:.2rem}</style>
 <nav class="sl-nav" aria-label="Mock JAMB sections">
   <a href="{{ url_for('mock_jamb.index') }}" class="{{ 'on' if active == 'index' }}"><i class="fas fa-clipboard-list" aria-hidden="true"></i><span>Mock exams</span></a>
   <a href="{{ url_for('mock_jamb.analytics') }}" class="{{ 'on' if active == 'analytics' }}"><i class="fas fa-chart-column" aria-hidden="true"></i><span>Analytics</span></a>
   <a href="{{ url_for('mock_jamb.trends') }}" class="{{ 'on' if active == 'trends' }}"><i class="fas fa-chart-line" aria-hidden="true"></i><span>Progress trends</span></a>
   <a href="{{ url_for('mock_jamb.validation') }}" class="{{ 'on' if active == 'validation' }}"><i class="fas fa-bullseye" aria-hidden="true"></i><span>Validation</span></a>
-  <a href="{{ url_for('mock_jamb.bank') }}" class="{{ 'on' if active in ('bank', 'syllabus', 'topics', 'images', 'mastery', 'uncoded') }}"><i class="fas fa-database" aria-hidden="true"></i><span>Question bank</span></a>
+  <a href="{{ url_for('mock_jamb.bank') }}" class="{{ 'on' if active in ('bank', 'syllabus', 'topics', 'images', 'mastery', 'uncoded', 'reports') }}"><i class="fas fa-database" aria-hidden="true"></i><span>Question bank</span></a>
+  <a href="{{ url_for('mock_jamb.study_admin') }}" class="{{ 'on' if active == 'study' }}"><i class="fas fa-book-open-reader" aria-hidden="true"></i><span>Study area</span></a>
 </nav>
-{% if active in ('bank', 'syllabus', 'topics', 'images', 'mastery', 'uncoded') %}
+{% if active in ('bank', 'syllabus', 'topics', 'images', 'mastery', 'uncoded', 'reports') %}
 <nav class="sl-sub" aria-label="Question bank">
   <a href="{{ url_for('mock_jamb.bank') }}" class="{{ 'on' if active == 'bank' }}"><i class="fas fa-database" aria-hidden="true"></i> Questions</a>
   <a href="{{ url_for('mock_jamb.bank_syllabus') }}" class="{{ 'on' if active == 'syllabus' }}"><i class="fas fa-list-ol" aria-hidden="true"></i> Syllabus</a>
@@ -18,6 +20,7 @@
   <a href="{{ url_for('mock_jamb.mastery') }}" class="{{ 'on' if active == 'mastery' }}"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Topic mastery</a>
   <a href="{{ url_for('mock_jamb.bank_uncoded') }}" class="{{ 'on' if active == 'uncoded' }}"><i class="fas fa-tags" aria-hidden="true"></i> Not yet coded</a>
   <a href="{{ url_for('mock_jamb.bank_needs_images') }}" class="{{ 'on' if active == 'images' }}"><i class="fas fa-image" aria-hidden="true"></i> Needs images</a>
+  {% set _nrep = mj_reports_count() %}<a href="{{ url_for('mock_jamb.bank_reports') }}" class="{{ 'on' if active == 'reports' }}"><i class="fas fa-flag" aria-hidden="true"></i> Reports{% if _nrep %} <span class="mj-badge">{{ _nrep }}</span>{% endif %}</a>
 </nav>
 {% endif %}
 {% endmacro %}

@@ -318,6 +318,10 @@ def _ensure_student_exam_columns():
             statements.append("ALTER TABLE mock_jamb_questions ADD COLUMN question_type VARCHAR(10) DEFAULT 'objective'")
         if 'answer_text' not in mq_cols:
             statements.append('ALTER TABLE mock_jamb_questions ADD COLUMN answer_text TEXT')
+        if 'explanation' not in mq_cols:
+            statements.append('ALTER TABLE mock_jamb_questions ADD COLUMN explanation TEXT')
+        if 'explanation_source' not in mq_cols:
+            statements.append('ALTER TABLE mock_jamb_questions ADD COLUMN explanation_source VARCHAR(10)')
     except Exception:
         pass
     try:

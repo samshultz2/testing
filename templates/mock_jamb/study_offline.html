@@ -1,0 +1,63 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Offline study{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ url_for('static', filename='css/study_session.css') }}">
+<style>
+.of-card{background:#fff;border-radius:18px;padding:1.05rem 1.1rem;box-shadow:0 6px 18px rgba(15,23,42,.07);margin-bottom:.9rem}
+.of-card h2{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin:0 0 .6rem;color:#1e293b}
+.of-list{display:flex;flex-direction:column}
+.of-set{display:flex;align-items:center;gap:.75rem;padding:.7rem 0;border-top:1px solid #eef2f7}
+.of-set:first-child{border-top:0}
+.of-set .ic{width:40px;height:40px;border-radius:12px;background:#eef2ff;color:var(--px);display:flex;align-items:center;justify-content:center;flex:none}
+.of-set .tx{flex:1;min-width:0}.of-set .tx b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.of-set .tx small{color:#64748b;font-size:.78rem}
+.of-set .del{width:38px;height:38px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;color:#94a3b8;cursor:pointer;flex:none}
+.of-empty{color:#64748b;font-size:.92rem;line-height:1.55;margin:0}
+.of-status{display:flex;align-items:center;gap:.55rem;font-size:.86rem;color:#475569;margin-top:.3rem}
+.of-status.warn{color:#92400e}
+</style>{% endblock %}
+{% block content %}
+<div id="ofHome">
+  <div class="p-hero">
+    <div class="p-hero-row">
+      <div>
+        <h1>Offline study</h1>
+        <p>Sets you've saved on this phone. They open with no data; answers are sent to your progress when you're back online.</p>
+      </div>
+      <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="p-hero-btn" aria-label="Back to study"><i class="fas fa-arrow-left"></i> <span>Study</span></a>
+    </div>
+  </div>
+  <div class="sx-off" id="sxOff" role="status"><i class="fas fa-wifi" aria-hidden="true"></i> You're offline — your saved sets still work.</div>
+  <section class="of-card">
+    <h2>Saved on this phone</h2>
+    <div class="of-list" id="ofList"></div>
+    <p class="of-status" id="ofQueue" hidden></p>
+  </section>
+  <section class="of-card">
+    <h2>Save more</h2>
+    <p class="of-empty">Open a subject while you have data or Wi-Fi and tap <b>Save for offline</b>. Each set keeps 40 questions with their pictures.</p>
+  </section>
+</div>
+<div id="ofRun" hidden>
+  <div class="sx-top">
+    <button type="button" class="back" id="ofBack" aria-label="Back to my offline sets" style="cursor:pointer"><i class="fas fa-xmark"></i></button>
+    <div class="ttl"><b id="ofTitle">Offline set</b><small>Offline · <span id="sxCount"></span></small></div>
+    <span class="sx-pill" id="sxScore" title="Correct so far"><i class="fas fa-check" style="color:#16a34a" aria-hidden="true"></i> <span>0</span></span>
+  </div>
+  <div class="sx-prog" aria-hidden="true"><i id="sxBar"></i></div>
+  <div id="sxApp" class="sx-card" aria-live="polite"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% include "mock_jamb/_mathjax.html" %}
+<script type="application/json" id="sxConfig">{{ {
+  'mode': 'offline', 'ai': false, 'reasons': [],
+  'urls': {'sync': url_for('mock_jamb_portal.study_sync'), 'fresh': url_for('mock_jamb_portal.study_offline'),
+           'home': url_for('mock_jamb_portal.study_offline')}
+}|tojson }}</script>
+<script src="{{ url_for('static', filename='js/study_session.js') }}"></script>
+<script src="{{ url_for('static', filename='js/study_offline.js') }}"></script>
+<script nonce="{{ csp_nonce }}">
+StudyOffline.home(JSON.parse(document.getElementById('sxConfig').textContent), document.querySelector('meta[name=csrf-token]').content);
+</script>
+{% include "mock_jamb/_study_sw.html" %}
+{% endblock %}

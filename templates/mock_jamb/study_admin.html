@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_nav with context %}
+{% block title %}Study area — Mock JAMB - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <span>Study area</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.sa-cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem;align-items:start}
+.sa-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:1rem 1.1rem}
+.sa-card h2{font-size:1rem;margin:0 0 .75rem;display:flex;align-items:center;gap:.5rem}
+.sa-card h2 i{color:var(--primary)}
+.sa-list{display:flex;flex-direction:column}
+.sa-w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .8rem;padding:.75rem 0;border-top:1px solid var(--border-color);color:inherit;text-decoration:none;align-items:center}
+.sa-w:first-child{border-top:0;padding-top:.1rem}
+.sa-w:hover b{color:var(--primary)}
+.sa-w b{font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sa-w small{grid-column:1;color:var(--text-muted);font-size:.8rem}
+.sa-w .n{grid-row:1 / span 3;grid-column:2;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:.9rem}
+.sa-w .n span{display:block;font-weight:600;font-size:.74rem;color:var(--text-muted)}
+.sa-w .bar{grid-column:1;height:5px;border-radius:99px;background:color-mix(in srgb,var(--border-color) 70%,transparent);overflow:hidden}
+.sa-w .bar i{display:block;height:100%;background:var(--primary);border-radius:99px}
+.sa-late{color:var(--danger,#dc2626)}
+.sa-form{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.sa-form label{display:flex;flex-direction:column;gap:.3rem;font-size:.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;min-width:0}
+.sa-form .full{grid-column:1 / -1}
+.sa-form input,.sa-form select{width:100%;min-width:0;border:1px solid var(--border-color);border-radius:12px;padding:.6rem .7rem;background:var(--bg-card);color:var(--text-primary);font:inherit;font-size:.9rem;text-transform:none;letter-spacing:0;font-weight:500;box-sizing:border-box}
+.sa-set{display:flex;flex-direction:column;gap:.15rem}
+.sa-row{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem 0;border-top:1px solid var(--border-color)}
+.sa-row:first-child{border-top:0;padding-top:0}
+.sa-row .t{flex:1;min-width:0}.sa-row .t b{display:block;font-size:.92rem}
+.sa-row .t small{display:block;color:var(--text-muted);font-size:.8rem;line-height:1.45;margin-top:.15rem}
+.sa-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--primary);flex:none;margin-top:.1rem}
+.sa-row input[type=date],.sa-row select{border:1px solid var(--border-color);border-radius:10px;padding:.45rem .6rem;background:var(--bg-card);color:var(--text-primary);font:inherit;font-size:.88rem;max-width:100%}
+.sa-pill{display:inline-block;font-size:.7rem;font-weight:800;border-radius:6px;padding:.05rem .4rem;margin-left:.3rem;vertical-align:middle}
+.sa-pill.ok{background:color-mix(in srgb,var(--success,#16a34a) 15%,transparent);color:var(--success,#15803d)}
+.sa-pill.no{background:color-mix(in srgb,var(--warning,#d97706) 18%,transparent);color:var(--warning,#b45309)}
+.sa-empty{color:var(--text-muted);font-size:.9rem;margin:0;line-height:1.55}
+@media (max-width:900px){.sa-cols{grid-template-columns:1fr}}
+@media (max-width:520px){.sa-form{grid-template-columns:1fr}}
+</style>
+{% endblock %}
+{% block content %}
+{% set can_edit = can_write_sub('external_exams', 'mock_jamb_study_edit') %}
+<div class="rs bx">
+  {% call bx_head('fa-book-open-reader', 'Study area', 'What students do on their study page — set work for a class and follow who finished') %}
+    <a href="{{ url_for('mock_jamb.bank_reports') }}" class="rs-btn ghost"><i class="fas fa-flag" aria-hidden="true"></i><span class="rs-hide-sm">Question reports{% if reports_open %} ({{ reports_open }}){% endif %}</span></a>
+  {% endcall %}
+  <div class="no-print">{{ mj_nav('study') }}</div>
+
+  <div class="rs-tiles bx-tiles">
+    <div class="rs-tile"><span class="l">Study work set</span><span class="v">{{ works|length }}</span><span class="s">{{ works|selectattr('due_date')|selectattr('due_date', 'ge', today)|list|length }} still open</span></div>
+    <a class="rs-tile {{ 'mid' if reports_open else 'good' }}" href="{{ url_for('mock_jamb.bank_reports') }}" style="text-decoration:none;color:inherit"><span class="l">Questions reported</span><span class="v">{{ reports_open }}</span><span class="s">{{ 'waiting for a check' if reports_open else 'nothing waiting' }}</span></a>
+    <div class="rs-tile"><span class="l">JAMB date</span><span class="v" style="font-size:1.1rem">{{ exam_date.strftime('%d %b %Y') if exam_date else 'Not set' }}</span><span class="s">{{ ((exam_date - today).days ~ ' days to go') if exam_date and exam_date >= today else 'students see a countdown' }}</span></div>
+    <div class="rs-tile"><span class="l">AI explanations</span><span class="v" style="font-size:1.1rem">{{ 'On' if ai_enabled and ai_ready else 'Off' }}</span><span class="s">{{ 'saved once, reused' if ai_enabled and ai_ready else ('needs an API key' if ai_enabled else 'turn on below') }}</span></div>
+  </div>
+
+  <div class="sa-cols">
+    <section class="sa-card" aria-labelledby="saWorkH">
+      <h2 id="saWorkH"><i class="fas fa-list-check" aria-hidden="true"></i> Study work</h2>
+      {% if works %}
+      <div class="sa-list">
+        {% for w in works %}
+        {% set n = sizes.get((w.class_id, w.arm_id), 0) %}{% set d = done.get(w.id, 0) %}
+        <a class="sa-w" href="{{ url_for('mock_jamb.study_work_view', work_id=w.id) }}">
+          <b>{{ w.title }}</b>
+          <span class="n">{{ d }}/{{ n }}<span>finished</span></span>
+          <small>{{ w.subject.name if w.subject }} · {{ cls_names.get(w.class_id, '') }}{% if w.arm_id %} {{ arm_names.get(w.arm_id, '') }}{% endif %} · {{ w.total }} questions{% if w.due_date %} · <span class="{{ 'sa-late' if w.due_date < today }}">due {{ w.due_date.strftime('%a %d %b') }}</span>{% endif %}</small>
+          <div class="bar" aria-hidden="true"><i style="width:{{ (100 * d / n) if n else 0 }}%"></i></div>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="sa-empty">No study work yet. Pick a subject, topic and class on the right: every student in the class gets the same questions on their study page, and you see who finished and which topics the class found hardest.</p>
+      {% endif %}
+    </section>
+
+    {% if can_edit %}
+    <section class="sa-card" aria-labelledby="saNewH">
+      <h2 id="saNewH"><i class="fas fa-plus" aria-hidden="true"></i> Set study work</h2>
+      {% if subjects %}
+      <form method="post" action="{{ url_for('mock_jamb.study_work_create') }}" class="sa-form" id="saForm">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label class="full">Title<input name="title" maxlength="120" placeholder="e.g. Quadratic equations — before Friday" required></label>
+        <label>Subject<select name="subject_id" id="saSubj" required>{% for sid, d in subjects.items() %}<option value="{{ sid }}">{{ d.name }}</option>{% endfor %}</select></label>
+        <label>Questions<select name="n">{% for n in work_sizes %}<option {{ 'selected' if n == 20 }}>{{ n }}</option>{% endfor %}</select></label>
+        <label>Topic<select name="topic" id="saTopic"><option value="">Any topic</option></select></label>
+        <label>Year<select name="year" id="saYear"><option value="">Any year</option></select></label>
+        <label>Class<select name="class_id" required>{% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if loop.last }}>{{ c.name }}</option>{% endfor %}</select></label>
+        <label>Arm<select name="arm_id"><option value="">Every arm</option>{% for a in arms %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select></label>
+        <label>Due date<input type="date" name="due_date" min="{{ today.isoformat() }}"></label>
+        <label>Note to students<input name="note" maxlength="300" placeholder="Optional"></label>
+        <div class="full"><button class="rs-btn primary" style="width:100%;justify-content:center"><i class="fas fa-paper-plane" aria-hidden="true"></i> Set work</button></div>
+      </form>
+      <script type="application/json" id="saData">{{ subjects|tojson }}</script>
+      {% else %}
+      <p class="sa-empty">There are no objective questions in the bank yet.</p>
+      {% endif %}
+    </section>
+    {% endif %}
+  </div>
+
+  <section class="sa-card" id="settings" style="margin-top:1rem" aria-labelledby="saSetH">
+    <h2 id="saSetH"><i class="fas fa-sliders" aria-hidden="true"></i> Study page settings</h2>
+    <form method="post" action="{{ url_for('mock_jamb.study_settings') }}">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <div class="sa-set">
+        <div class="sa-row"><span class="t"><b>JAMB exam date</b><small>Students see a countdown with how many weak topics they have left, and their Daily mix grows to 4 questions a subject in the last 60 days and 5 in the last 30.</small></span>
+          <input type="date" name="exam_date" value="{{ exam_date.isoformat() if exam_date else '' }}" aria-label="JAMB exam date" {{ 'disabled' if not can_edit }}></div>
+        <label class="sa-row"><span class="t"><b>Weekly class leaderboard</b><small>Ranks each class by effort this week (1 point a question, 5 a finished Daily mix), not by marks, so weaker students aren't put off. Names show as first name and initial. Off by default.</small></span>
+          <input type="checkbox" name="leaderboard" value="1" {{ 'checked' if leaderboard }} {{ 'disabled' if not can_edit }}></label>
+        <label class="sa-row"><span class="t"><b>AI "why?" explanations</b>{% if ai_enabled %}<span class="sa-pill {{ 'ok' if ai_ready else 'no' }}">{{ 'working' if ai_ready else ('no API key' if ai_installed else 'package missing') }}</span>{% endif %}
+          <small>After answering, a student can ask why the key is right. Each explanation is written once by Claude and saved for every student, so you pay once per question (a student can ask for at most 30 new ones a day). If the AI thinks the marked answer is wrong it doesn't explain: it reports the question to you instead. Uses the Anthropic API key from Settings (the one used for OCR and tagging).</small></span>
+          <input type="checkbox" name="ai" value="1" {{ 'checked' if ai_enabled }} {{ 'disabled' if not can_edit }}></label>
+        <div class="sa-row"><span class="t"><b>Model for explanations</b><small>Opus writes the clearest explanations; Haiku costs the least.</small></span>
+          <select name="ai_model" aria-label="Model for explanations" {{ 'disabled' if not can_edit }}>{% for k, label in ai_models %}<option value="{{ k }}" {{ 'selected' if k == ai_model }}>{{ label }}</option>{% endfor %}</select></div>
+        <label class="sa-row"><span class="t"><b>Weekly summary to parents</b><small>Every Sunday, parents with an email address get their child's week: days studied, questions answered, accuracy, weakest subject and projected JAMB score. Parents also see this in the parent portal. Needs email sending set up.</small></span>
+          <input type="checkbox" name="parent_weekly" value="1" {{ 'checked' if parent_weekly }} {{ 'disabled' if not can_edit }}></label>
+      </div>
+      {% if can_edit %}<button class="rs-btn primary" style="margin-top:.6rem"><i class="fas fa-check" aria-hidden="true"></i> Save settings</button>{% endif %}
+    </form>
+  </section>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var data = document.getElementById('saData'); if (!data) return;
+  var S = JSON.parse(data.textContent), subj = document.getElementById('saSubj'),
+      topic = document.getElementById('saTopic'), year = document.getElementById('saYear');
+  function fill(sel, list, any){ sel.innerHTML = '<option value="">' + any + '</option>' + list.map(function(v){ var o = document.createElement('option'); o.textContent = v; o.value = v; return o.outerHTML; }).join(''); }
+  function sync(){ var d = S[subj.value] || {topics: [], years: []}; fill(topic, d.topics, 'Any topic'); fill(year, d.years, 'Any year'); }
+  subj.addEventListener('change', sync); sync();
+})();
+</script>
+{% endblock %}
