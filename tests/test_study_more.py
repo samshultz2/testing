@@ -295,3 +295,33 @@ def test_session_page_wires_the_new_tools(app, four):
     assert 'study_session.js' in html and 'sxOff' in html
     sub = c.get('/exam/mock-jamb/study/%d' % sids[0]).get_data(as_text=True)
     assert 'Save 40 for offline' in sub
+
+
+def test_ai_never_explains_the_set_novel_or_guesses_a_text(app, four, monkeypatch):
+    from utils import study_work
+    c, sids, stid = four
+    with app.app_context():
+        qs = MockJAMBQuestion.query.filter_by(subject_id=sids[0]).order_by(MockJAMBQuestion.id).all()
+        qs[0].section = 'novel'
+        qs[0].explanation, qs[0].explanation_source = 'The passage was not included, so I guess A', 'ai'
+        db.session.commit()
+        nov, other = qs[0].id, qs[1].id
+    calls = []
+
+    def fake_create(client, model, max_tokens, **kw):
+        calls.append(1)
+        return types.SimpleNamespace(content=[types.SimpleNamespace(
+            text='{"needs_text": true, "key_ok": true, "answer": "A", "explanation": "guess"}')])
+    monkeypatch.setitem(sys.modules, 'anthropic', types.SimpleNamespace(Anthropic=lambda api_key=None: object()))
+    monkeypatch.setattr('utils.ai_tag_params.create', fake_create)
+    monkeypatch.setattr(study_work, 'ai_on', lambda: True)
+    monkeypatch.setattr(study_work, '_ai_cfg', lambda: {'installed': True, 'has_key': True, 'key': 'k',
+                                                        'model': 'claude-opus-5-5'})
+    items = {i['id']: i for i in _items(c.get('/exam/mock-jamb/study/%d/go?n=40' % sids[0]).get_data(as_text=True))}
+    assert items[nov]['novel'] and items[nov]['explain'] == ''          # the old guess is hidden
+    assert c.post('/exam/mock-jamb/study/explain', json={'qid': nov}, headers=H).get_json() == {'error': 'novel'}
+    assert calls == []                                                  # no API call for the novel
+    assert c.post('/exam/mock-jamb/study/explain', json={'qid': other}, headers=H).get_json() == {'error': 'needs_text'}
+    with app.app_context():
+        assert db.session.get(MockJAMBQuestion, nov).explanation is None
+        assert db.session.get(MockJAMBQuestion, other).explanation is None   # nothing saved

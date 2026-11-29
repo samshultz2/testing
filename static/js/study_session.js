@@ -109,7 +109,7 @@
     function tools(q, s) {
       if (!s.done || MODE === 'quiz') return '';
       var t = '';
-      if (!q.theory && !q.explain && AI && U.explain && !s.whyLoading && !s.whyMsg) t += '<button type="button" class="sx-tool why" data-why><i class="fas fa-lightbulb"></i> Why is it ' + esc(q.correct) + '?</button>';
+      if (!q.theory && !q.explain && !q.novel && AI && U.explain && !s.whyLoading && !s.whyMsg) t += '<button type="button" class="sx-tool why" data-why><i class="fas fa-lightbulb"></i> Why is it ' + esc(q.correct) + '?</button>';
       if (U.note && s.panel !== 'note') t += '<button type="button" class="sx-tool" data-note><i class="fas fa-note-sticky"></i> ' + (q.note ? 'Edit note' : 'Add a note') + '</button>';
       return t ? '<div class="sx-tools">' + t + '</div>' : '';
     }
@@ -289,6 +289,7 @@
           s.whyLoading = false;
           if (r.html) { q.explain = r.html; q.explain_ai = !!r.ai; }
           else if (r.error === 'disputed') { s.whyMsg = '<i class="fas fa-triangle-exclamation"></i> The marked answer to this question may be wrong — your teachers have been asked to check it.'; s.whyCls = 'bad'; }
+          else if (r.error === 'novel' || r.error === 'needs_text') { s.whyMsg = 'This one depends on the set text, so it can\'t be explained automatically — find the part of the book it asks about, or ask your teacher.'; }
           else if (r.error === 'limit') { s.whyMsg = 'You\'ve asked for a lot of explanations today — try again tomorrow, or ask your teacher.'; }
           else { s.whyMsg = 'Couldn\'t get an explanation just now — try again later.'; }
           render();

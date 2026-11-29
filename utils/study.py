@@ -197,6 +197,7 @@ def serialize(qs, student):
     out = []
     for q in qs:
         theory = q.question_type == 'theory'
+        novel = (q.section or '') == 'novel'         # the AI hasn't read the set novel
         p = q.passage
         out.append({
             'id': q.id, 'theory': theory,
@@ -209,8 +210,9 @@ def serialize(qs, student):
             'topic': _topic_of(q, maps, coded) or '', 'year': q.exam_year or '',
             'body': q.exam_body or '', 'bookmarked': q.id in marked, 'subject': names.get(q.subject_id, ''),
             'note': notes.get(q.id, ''),
-            'explain': str(question_html(q.explanation)) if (not theory and q.explanation) else '',
-            'explain_ai': q.explanation_source == 'ai',
+            'explain': (str(question_html(q.explanation))
+                        if (not theory and q.explanation and not (novel and q.explanation_source == 'ai')) else ''),
+            'explain_ai': q.explanation_source == 'ai', 'novel': novel,
         })
     return out
 

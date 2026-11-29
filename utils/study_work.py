@@ -442,9 +442,10 @@ def _prompt(q, subject_name):
         "Write a short explanation for a Nigerian secondary-school student preparing for JAMB: why the "
         "key is right, and the common mistake behind the most tempting wrong option. Keep it under 120 "
         "words, plain sentences, no headings; for maths use \\( ... \\) LaTeX. First check the key "
-        "yourself. Reply with ONLY a JSON object: "
-        '{"key_ok": true or false, "answer": "<the letter you think is right>", '
-        '"explanation": "<your explanation of the right answer>"}')
+        "yourself. If the answer depends on a novel, play, poem, passage or other text you were not given "
+        "and cannot recall with certainty, do not guess: set needs_text to true. Reply with ONLY a JSON "
+        'object: {"needs_text": true or false, "key_ok": true or false, '
+        '"answer": "<the letter you think is right>", "explanation": "<your explanation of the right answer>"}')
     return '\n\n'.join(lines)
 
 
@@ -460,6 +461,12 @@ def _parse(text):
     return obj if isinstance(obj, dict) else None
 
 
+def is_novel(question):
+    """A question on JAMB's recommended novel (or another set text): the AI has
+    not read it, so it must not explain one."""
+    return (question.section or '') == 'novel'
+
+
 def explain(question, student=None, today=None):
     """{'html', 'ai', 'flagged'} or {'error': code}. Uses a saved explanation
     when there is one; otherwise asks Claude once and saves it for everyone.
@@ -469,8 +476,13 @@ def explain(question, student=None, today=None):
     from utils.mathtext import question_html
     if question.question_type == 'theory':
         return {'error': 'theory'}
+    if is_novel(question) and question.explanation_source == 'ai':
+        question.explanation, question.explanation_source = None, None     # an old guess
+        db.session.commit()
     if question.explanation:
         return {'html': str(question_html(question.explanation)), 'ai': question.explanation_source == 'ai'}
+    if is_novel(question):
+        return {'error': 'novel'}
     if not ai_on():
         return {'error': 'off'}
     today = today or local_now().date()
@@ -492,6 +504,8 @@ def explain(question, student=None, today=None):
     except Exception:
         return {'error': 'failed'}
     obj = _parse(text)
+    if obj and obj.get('needs_text'):
+        return {'error': 'needs_text'}
     if not obj or not (obj.get('explanation') or '').strip():
         return {'error': 'failed'}
     key = (question.correct_option or '').upper()
