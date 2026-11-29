@@ -248,7 +248,7 @@ details[open]>summary .ia-chev{transform:rotate(90deg)}
          data-q="{{ ((it.text|striptags) ~ ' ' ~ it.subject ~ ' ' ~ (it.topic or '') ~ ' ' ~ (it.subtopic or ''))|lower }}"{% if open_first and n == 1 %} open{% endif %}>
   <summary>
     <span class="ia-n">{{ n }}</span>
-    <span class="ia-qt"><span class="tx">{{ it.text|striptags|truncate(140) }}</span>
+    <span class="ia-qt"><span class="tx">{{ it.text|striptags|replace('[u]','')|replace('[/u]','')|truncate(140) }}</span>
       <small>{{ it.subject }}{% if it.topic %} · {{ it.topic }}{% endif %}{% if it.subtopic %} · {{ it.subtopic }}{% endif %} · key {{ it.correct_option }}</small></span>
     <span class="ia-stats">
       <span class="ia-pill {{ tone(it.diff_band) }}" title="Share who got it right">{{ (it.p_value ~ '%') if it.p_value is not none else '—' }} right</span>
@@ -257,10 +257,10 @@ details[open]>summary .ia-chev{transform:rotate(90deg)}
     <i class="fas fa-chevron-right ia-chev" aria-hidden="true"></i>
   </summary>
   <div class="ia-det">
-    {% if (it.text|striptags|length) > 140 or '<' in it.text or '$' in it.text or '\\(' in it.text %}<div class="full">{{ it.text|question_html }}</div>{% endif %}
+    {% if (it.text|striptags|length) > 140 or '<' in it.text or '$' in it.text or '\\(' in it.text or '[u]' in it.text %}<div class="full">{{ it.text|question_html }}</div>{% endif %}
     {% for o in it.distractors %}
     <div class="ia-opt{{ ' key' if o.is_correct }}"><span class="lt">{{ o.letter }}</span>
-      <span class="tx">{{ o.text }}{% if o.is_correct %} <i class="fas fa-check t-good" aria-hidden="true"></i>{% endif %}</span>
+      <span class="tx">{{ o.text|question_html }}{% if o.is_correct %} <i class="fas fa-check t-good" aria-hidden="true"></i>{% endif %}</span>
       <span class="ia-track"><i class="{{ 'c-good' if o.is_correct else ('c-bad' if (o.pct or 0) >= 25 else 'c-mute') }}" style="width:{{ [o.pct or 0, 2]|max }}%"></i></span>
       <span class="pc">{{ o.pct if o.pct is not none else 0 }}%</span></div>
     {% endfor %}

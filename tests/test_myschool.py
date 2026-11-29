@@ -792,3 +792,42 @@ def test_listing_badge_as_a_link():
     from utils import myschool as ms
     html = '<a href="/classroom/novels/the-lekki-headmaster" class="bg-primary_accent rounded-2xl p-3"><strong>The Lekki Headmaster</strong></a>'
     assert ms._novel_from_listing_html(html) == 'The Lekki Headmaster'
+
+
+def test_parse_detail_keeps_underlines():
+    """English vowel / meaning questions underline the word or letters they ask
+    about; the import keeps that as [u]…[/u] (all the usual mark-ups), and
+    links with an 'underline' class are left alone."""
+    from utils import myschool as ms
+    from utils.mathtext import question_html, strip_underline
+    for mark in ('<u>ea</u>', '<span class="underline">ea</span>',
+                 '<span style="text-decoration: underline">ea</span>', '<ins>ea</ins>'):
+        p = ms.parse_detail(_fixture('Choose the option with the same vowel sound as b' + mark + 't'))
+        assert p['stem'] == 'Choose the option with the same vowel sound as b[u]ea[/u]t', mark
+    p = ms.parse_detail(_fixture('The man is <u>very</u> tall. <a class="underline" href="/x">More</a>'))
+    assert p['stem'] == 'The man is [u]very[/u] tall. More'
+    html = str(question_html('b[u]ea[/u]t <b>x</b>'))
+    assert html == 'b<u>ea</u>t &lt;b&gt;x&lt;/b&gt;'
+    assert strip_underline('b[u]ea[/u]t') == 'beat'
+
+
+def test_restore_underlines(app):
+    """Existing questions get their underline back from their myschool page;
+    an edited copy is left alone."""
+    from models import db, Subject, MockJAMBQuestion as Q
+    from utils import myschool_underline as mu
+    with app.app_context():
+        s = Subject.query.filter_by(name='English Language').first() or Subject(name='English Language', is_active=True)
+        db.session.add(s); db.session.flush()
+        stem = 'Choose the option with the same vowel sound as the letters underlined. beat'
+        a = Q(subject_id=s.id, question_text=stem, option_a='Lagos', option_b='Abuja', correct_option='B',
+              marks=1, source='myschool', source_ref='111', exam_year='2010', exam_body='JAMB')
+        b = Q(subject_id=s.id, question_text='Something rewritten by a teacher about the underlined word',
+              option_a='x', option_b='y', correct_option='A', marks=1, source='myschool', source_ref='222')
+        db.session.add_all([a, b]); db.session.commit()
+        page = _fixture('Choose the option with the same vowel sound as the letters underlined. b<u>ea</u>t')
+        r = mu.restore(fetch=lambda url: page, restart=True)
+        assert r['fixed'] == 1 and r['changed_text'] == 1
+        assert db.session.get(Q, a.id).question_text.endswith('b[u]ea[/u]t')
+        assert '[u]' not in db.session.get(Q, b.id).question_text
+        assert mu.candidates(0).count() == 1        # only the edited one is still unmarked

@@ -47,7 +47,17 @@ def question_html(text):
         out.append(_render_table(m.group(1)))
         pos = m.end()
     out.append(str(escape(s[pos:])))
-    return Markup("".join(out))
+    return Markup(_UNDERLINE.sub(r"<u>\1</u>", "".join(out)))
+
+
+# ``[u]word[/u]``: an underlined word or letters (English vowel / consonant /
+# meaning questions). Escaped text can't contain a real tag, so this is safe.
+_UNDERLINE = re.compile(r"\[u\](.+?)\[/u\]", re.S)
+
+
+def strip_underline(text):
+    """Plain text without the ``[u]…[/u]`` markers."""
+    return _UNDERLINE.sub(r"\1", text) if text and "[u]" in text else text
 
 
 # ---- LaTeX -> readable Unicode (no MathJax) -------------------------------
@@ -75,7 +85,7 @@ def latex_to_text(text):
     """Best-effort LaTeX → readable Unicode for non-MathJax surfaces."""
     if not text:
         return text
-    t = str(text)
+    t = strip_underline(str(text))
     for d in ("\\(", "\\)", "\\[", "\\]", "\\left", "\\right", "\\,", "\\!", "\\;"):
         t = t.replace(d, "")
     t = re.sub(r"\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}", r"(\1)/(\2)", t)

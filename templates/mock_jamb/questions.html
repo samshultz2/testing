@@ -227,7 +227,7 @@
       </form>{% endif %}
     </div>
     {% if p.image_url %}{{ qfig(p.image_url, 'Passage figure', style='margin:.7rem 1rem 0') }}{% endif %}
-    <div class="qb-pbody">{{ p.body }}</div>
+    <div class="qb-pbody">{{ p.body | question_html }}</div>
     <div class="qb-list">{% for q in grp.questions %}{{ show_q(q, loop.index) }}{% endfor %}</div>
     {% if can_edit %}<details class="qb-add"><summary><i class="fas fa-plus" aria-hidden="true"></i> Add a question to this passage</summary>
       {{ qform(url_for('mock_jamb.add_mock_question', exam_id=exam.id), p.id) }}

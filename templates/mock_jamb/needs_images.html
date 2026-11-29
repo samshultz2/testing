@@ -250,7 +250,7 @@
       <span class="ni-dot" aria-hidden="true"></span>
       <span class="ni-num">#{{ n }}</span>
     </div>
-    <div class="ni-snip">{{ q.question_text|striptags|truncate(180) }}</div>
+    <div class="ni-snip">{{ q.question_text|striptags|replace('[u]','')|replace('[/u]','')|truncate(180) }}</div>
     <div class="ni-body" id="nib-{{ q.id }}">
       <div class="ni-bhead">
         <span class="ni-tag subj">{{ subj_name.get(q.subject_id, 'Subject') }}</span>

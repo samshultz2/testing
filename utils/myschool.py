@@ -1275,6 +1275,36 @@ def _flatten_scripts(soup):
     return soup
 
 
+def _underlined(el):
+    """Is this element an underline mark-up? <u>/<ins>, an inline
+    ``text-decoration: underline`` or a CSS ``underline`` class (Tailwind) —
+    never a link, and never a big block."""
+    if el.name in ("u", "ins"):
+        return True
+    if el.name == "a":
+        return False
+    style = (el.get("style") or "").replace(" ", "").lower()
+    if "text-decoration:underline" in style or "text-decoration-line:underline" in style:
+        return True
+    return "underline" in (el.get("class") or [])
+
+
+def _mark_underlines(soup):
+    """English questions underline the word or letters they ask about ("the
+    vowel sound of the letters underlined"); reading the text dropped that.
+    Keep it as ``[u]…[/u]`` (drawn as a real underline by question_html)."""
+    for el in list(soup.find_all(True)):
+        if el.parent is None or not _underlined(el):
+            continue
+        txt = el.get_text("", strip=False)
+        if not txt.strip() or len(txt) > 80 or el.find(["p", "div", "h1", "li", "table"]):
+            continue
+        lead = txt[:len(txt) - len(txt.lstrip())]
+        tail = txt[len(txt.rstrip()):]
+        el.replace_with(lead + "[u]" + txt.strip() + "[/u]" + tail)
+    return soup
+
+
 def _in_option_row(el):
     """True when ``el`` sits inside an option row (A/B/C/D)."""
     node = el
@@ -1388,6 +1418,7 @@ def parse_detail(html):
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(html, "html.parser")
     _flatten_scripts(soup)
+    _mark_underlines(soup)
     soup = BeautifulSoup(str(soup), "html.parser")   # merge the new text into its neighbours
 
     options = {}
