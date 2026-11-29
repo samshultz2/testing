@@ -9,8 +9,11 @@ questions showed with nothing underlined). Needs internet access to myschool.ng.
 
 It saves its place, so you can stop it (Ctrl+C) and run it again to carry on.
 """
+import functools
 import os
 import sys
+
+print = functools.partial(print, flush=True)   # progress shows in a log file as it happens
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from app import create_app  # noqa: E402
@@ -32,7 +35,7 @@ def main():
         if '--apply' not in args:
             print('Dry run. Re-run with --apply to fetch them from myschool.ng and fix them.')
             return
-        r = restore(limit=limit, restart=restart)
+        r = restore(limit=limit, restart=restart, report=print)
         print('\nChecked %(checked)d: %(fixed)d fixed, %(no_underline)d had nothing new to add, '
               '%(changed_text)d skipped (edited here), %(not_found)d could not be read. %(left)d left.' % r)
 
