@@ -1,0 +1,79 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Practice paper result · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.pr-hero{text-align:center;padding:1.3rem 1rem 1.1rem}
+.pr-hero .big{font-family:'Space Grotesk',sans-serif;font-size:3.2rem;font-weight:700;line-height:1;color:#0f172a}
+.pr-hero .big small{font-size:1.1rem;color:#64748b;font-weight:600;margin-left:.3rem}
+.pr-hero p{margin:.5rem 0 0;color:#475569;font-size:.9rem}
+.pr-sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .8rem;padding:.75rem 0;border-top:1px solid #eef2f7;align-items:center}
+.pr-sub:first-child{border-top:0}
+.pr-sub b{font-size:.95rem}.pr-sub .sc{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem}
+.pr-sub small{grid-column:1;color:#64748b;font-size:.78rem}
+.pr-sub .bar{grid-column:1 / -1;height:7px;border-radius:99px;background:#eef2f7;overflow:hidden}
+.pr-sub .bar i{display:block;height:100%;border-radius:99px}
+.pr-rev summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;padding:.85rem 1rem;font-weight:700}
+.pr-rev summary::-webkit-details-marker{display:none}
+.pr-rev summary span{flex:1}
+.pr-rev[open] summary .fa-chevron-down{transform:rotate(180deg)}
+.pr-rev+.pr-rev{border-top:1px solid #eef2f7}
+.pr-q{padding:.8rem 1rem;border-top:1px solid #eef2f7}
+.pr-q .rq{font-weight:600;font-size:.94rem;line-height:1.55;overflow-wrap:anywhere}
+.pr-q .ro{font-size:.88rem;margin-top:.4rem;line-height:1.5}
+.pr-q .ok{color:#15803d}.pr-q .no{color:#b91c1c}
+.pr-q .why{margin-top:.45rem;font-size:.86rem;color:#475569;border-left:3px solid #c7d2fe;padding-left:.6rem}
+.pr-q img{max-width:100%;max-height:220px;border-radius:10px;margin-top:.5rem}
+.pr-filter{display:flex;gap:.4rem;padding:.2rem 1rem .6rem}
+</style>{% endblock %}
+{% block content %}
+{% set total = per|sum(attribute='score') %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>Practice paper</h1><p>{{ paper.submitted_at.strftime('%a %d %b %Y, %H:%M') if paper.submitted_at }} · just for you, not a school mock</p></div>
+</header>
+<div class="sa-cols">
+<main>
+  <section class="sa-card pr-hero">
+    <div class="big {{ 'good' if total >= 0.7 * out_of else ('mid' if total >= 0.5 * out_of else 'bad') }}">{{ total }}<small>/ {{ out_of }}</small></div>
+    <p>{% if total >= 0.7 * out_of %}Excellent — that's a strong JAMB score.{% elif total >= 0.5 * out_of %}Good — fix the questions you missed to push it higher.{% else %}Keep going — practise the questions you missed, then try another paper.{% endif %}</p>
+  </section>
+  <h2 class="sa-h">By subject</h2>
+  <section class="sa-card">
+    {% for p in per %}{% set c = 'good' if p.score >= 70 else ('mid' if p.score >= 50 else 'bad') %}
+    <div class="pr-sub"><b>{{ p.name }}</b><span class="sc {{ c }}">{{ p.score }}</span>
+      <small>{{ p.correct }} of {{ p.total }} correct · {{ p.total - p.answered }} not answered</small>
+      <div class="bar" aria-hidden="true"><i style="width:{{ p.score }}%;background:{{ {'good': '#16a34a', 'mid': '#f59e0b', 'bad': '#ef4444'}[c] }}"></i></div></div>
+    {% endfor %}
+  </section>
+  <h2 class="sa-h">Your answers</h2>
+  <div class="sa-list">
+    {% for sub in review %}
+    <details class="pr-rev">
+      <summary><span>{{ sub.name }}</span><span class="sa-muted" style="flex:none">{{ sub.rows|selectattr('ok')|list|length }}/{{ sub.rows|length }}</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+      {% for r in sub.rows %}
+      <div class="pr-q{{ ' is-ok' if r.ok }}">
+        <div class="rq">{{ loop.index }}. {% if r.passage %}<span class="sa-muted">({{ r.passage }})</span> {% endif %}{{ r.html|safe }}</div>
+        {% if r.image %}<img src="{{ r.image }}" alt="Figure for this question" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+        <div class="ro">
+          {% if r.ok %}<b class="ok"><i class="fas fa-check" aria-hidden="true"></i> {{ r.key }}.</b> {{ r.key_text|safe }}
+          {% else %}{% if r.mine %}<b class="no"><i class="fas fa-xmark" aria-hidden="true"></i> You chose {{ r.mine }}.</b> {{ r.mine_text|safe }}<br>{% else %}<b class="no">Not answered.</b><br>{% endif %}
+          <b class="ok">Answer {{ r.key }}.</b> {{ r.key_text|safe }}{% endif %}
+        </div>
+        {% if r.explain %}<div class="why"><b>Why:</b> {{ r.explain|safe }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </details>
+    {% endfor %}
+  </div>
+</main>
+<aside class="sa-side">
+  <h2 class="sa-h">Next</h2>
+  <div class="sa-list">
+    {% if wrong %}<a class="sa-row" href="{{ url_for('mock_jamb_portal.study_paper_mistakes', paper_id=paper.id) }}"><span class="ic rd"><i class="fas fa-rotate-left" aria-hidden="true"></i></span><span class="tx"><b>Practise what I missed</b><small>{{ wrong }} question{{ '' if wrong == 1 else 's' }}, with answers as you go</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>{% endif %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_paper_home') }}"><span class="ic"><i class="fas fa-file-lines" aria-hidden="true"></i></span><span class="tx"><b>Another practice paper</b><small>New questions each time</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_progress') }}"><span class="ic gr"><i class="fas fa-chart-line" aria-hidden="true"></i></span><span class="tx"><b>My progress</b><small>Your projected JAMB score over time</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
+  </div>
+  <p class="sa-muted" style="margin:.8rem .2rem 0">Practice papers are yours alone: they don't change your school mock results. Your answers do count towards your weak topics, reviews and projected score.</p>
+</aside>
+</div>
+{% endblock %}
+{% block scripts %}{% include "mock_jamb/_mathjax.html" %}{% include "mock_jamb/_study_sw.html" %}{% endblock %}

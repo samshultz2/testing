@@ -588,6 +588,70 @@ class StudyBookmark(db.Model):
     __table_args__ = (db.UniqueConstraint('student_id', 'question_id', name='unique_study_bookmark'),)
 
 
+class StudyPaper(db.Model):
+    """A full JAMB-style practice paper a student sat on their own, from the
+    study page. Kept apart from school mocks on purpose: nothing here is ever
+    read by mock broadsheets, analytics, item analysis or predictions (those use
+    MockJAMBExam / Attempt / Result / Answer only)."""
+    __tablename__ = 'study_papers'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)
+    subject_ids = db.Column(db.String(60))        # comma-separated, in order
+    paper = db.Column(db.Text)                    # drawn questions {subject_id: [entries]}
+    answers = db.Column(db.Text)                  # {question_id: letter}
+    duration_minutes = db.Column(db.Integer, default=120)
+    status = db.Column(db.String(15), default='In progress')   # In progress / Submitted
+    started_at = db.Column(db.DateTime, default=datetime.now)
+    submitted_at = db.Column(db.DateTime)
+    total_score = db.Column(db.Integer)           # out of 100 per subject (400 for four)
+    scores = db.Column(db.Text)                   # JSON [{subject_id, name, score, correct, total}]
+
+
+class StudyProgress(db.Model):
+    """One point a week on a student's progress chart (projected score and
+    accuracy that week)."""
+    __tablename__ = 'study_progress'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)
+    week = db.Column(db.Date, nullable=False)     # the Monday
+    projected = db.Column(db.Integer)
+    out_of = db.Column(db.Integer)
+    answered = db.Column(db.Integer)
+    accuracy = db.Column(db.Integer)
+    updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
+
+    __table_args__ = (db.UniqueConstraint('student_id', 'week', name='unique_study_progress'),)
+
+
+class StudyPrefs(db.Model):
+    """A student's study settings: daily reminder time and whether it's on."""
+    __tablename__ = 'study_prefs'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, unique=True)
+    remind = db.Column(db.Boolean, default=False)
+    remind_at = db.Column(db.String(5), default='18:00')    # HH:MM, school time
+    last_reminded_on = db.Column(db.Date)
+    updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
+
+
+class StudentPushSubscription(db.Model):
+    """A student's phone/browser subscription for study reminders (Web Push)."""
+    __tablename__ = 'student_push_subscriptions'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)
+    endpoint = db.Column(db.String(500), nullable=False, unique=True)
+    p256dh = db.Column(db.String(255), nullable=False)
+    auth = db.Column(db.String(255), nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+    def as_subscription_info(self):
+        return {'endpoint': self.endpoint, 'keys': {'p256dh': self.p256dh, 'auth': self.auth}}
+
+
 class StudyNote(db.Model):
     """A student's own short note on a past question, shown when it comes back."""
     __tablename__ = 'study_notes'

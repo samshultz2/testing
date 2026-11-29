@@ -1,0 +1,170 @@
+"""Study reminders on the student's phone (Web Push).
+
+A student turns reminders on from Study settings and picks a time; once a day
+at that time (school time) they get "Your Daily mix is ready" unless they have
+already studied today. They also get a note when a teacher sets them study
+work. Sending needs the server's Web Push keys (see utils/webpush.py); without
+them nothing is sent and the settings page says reminders aren't available.
+"""
+import json
+import threading
+
+
+def available(app=None):
+    from utils.webpush import is_configured
+    try:
+        import pywebpush  # noqa: F401
+    except Exception:
+        return False
+    return is_configured(app)
+
+
+def public_key(app=None):
+    from utils.webpush import public_key as pk
+    return pk(app)
+
+
+def prefs_for(student, create=False):
+    from models import db, StudyPrefs
+    row = StudyPrefs.query.filter_by(student_id=student.id).first()
+    if row is None and create:
+        row = StudyPrefs(student_id=student.id, remind=False, remind_at='18:00')
+        db.session.add(row)
+        db.session.flush()
+    return row
+
+
+def save_subscription(student, sub):
+    from models import db, StudentPushSubscription
+    if not isinstance(sub, dict):
+        return None
+    endpoint = sub.get('endpoint')
+    keys = sub.get('keys') or {}
+    if not (endpoint and keys.get('p256dh') and keys.get('auth')):
+        return None
+    row = StudentPushSubscription.query.filter_by(endpoint=endpoint).first()
+    if row is None:
+        row = StudentPushSubscription(student_id=student.id, endpoint=endpoint[:500],
+                                      p256dh=keys['p256dh'][:255], auth=keys['auth'][:255])
+        db.session.add(row)
+    row.student_id = student.id
+    row.p256dh, row.auth = keys['p256dh'][:255], keys['auth'][:255]
+    return row
+
+
+def has_device(student):
+    from models import StudentPushSubscription
+    return StudentPushSubscription.query.filter_by(student_id=student.id).first() is not None
+
+
+def _send(infos, payload, private, claims_sub):
+    try:
+        from pywebpush import webpush
+    except Exception:
+        return
+    for info in infos:
+        try:
+            webpush(subscription_info=info, data=payload, vapid_private_key=private,
+                    vapid_claims={'sub': claims_sub}, timeout=10)
+        except Exception:
+            pass
+
+
+def push_students(student_ids, title, body='', url=None, app=None, wait=False):
+    """Send a notification to every device of these students. Returns how many
+    devices it went to. Never raises."""
+    from utils.webpush import _cfg
+    if not student_ids or not available(app):
+        return 0
+    from models import db, StudentPushSubscription
+    try:
+        rows = StudentPushSubscription.query.filter(
+            StudentPushSubscription.student_id.in_(list(set(student_ids)))).all()
+        infos = [r.as_subscription_info() for r in rows]
+    except Exception:
+        db.session.rollback()
+        return 0
+    if not infos:
+        return 0
+    payload = json.dumps({'title': title, 'body': body or '', 'url': url or '/exam/mock-jamb/study'})
+    private = _cfg(app, 'WEBPUSH_VAPID_PRIVATE_KEY')
+    claims = 'mailto:%s' % _cfg(app, 'WEBPUSH_VAPID_CLAIMS_EMAIL')
+    if wait:
+        _send(infos, payload, private, claims)
+    else:
+        threading.Thread(target=_send, args=(infos, payload, private, claims), daemon=True,
+                         name='study-push').start()
+    return len(infos)
+
+
+def reminder_text(student, today):
+    """(title, body) for today's reminder, or None if they've studied today."""
+    from datetime import datetime
+    from models import StudyAnswer, StudyDaily
+    from utils import study
+    start = datetime.combine(today, datetime.min.time())
+    if StudyAnswer.query.filter(StudyAnswer.student_id == student.id, StudyAnswer.created_at >= start).first():
+        return None
+    row = StudyDaily.query.filter_by(student_id=student.id, day=today).first()
+    if row is not None and row.completed_at:
+        return None
+    n = study.daily_per_subject(today) * len(study.daily_subjects(student))
+    if not n:
+        return None
+    body = '%d questions, about %d minutes.' % (n, max(1, round(n * 0.75)))
+    left = study.days_to_exam(today)
+    if left is not None and 0 <= left <= 120:
+        body += ' %d day%s to JAMB.' % (left, '' if left == 1 else 's')
+    try:
+        from utils.study_work import work_for
+        due = [w for w in work_for(student, today) if not w['done'] and w['days_left'] is not None
+               and 0 <= w['days_left'] <= 1]
+        if due:
+            body += ' Also due %s: %s.' % ('today' if due[0]['days_left'] == 0 else 'tomorrow', due[0]['a'].title)
+    except Exception:
+        pass
+    return 'Your Daily mix is ready', body
+
+
+def run_reminders(app, now=None):
+    """Send today's reminders that are due (called every minute by the
+    scheduler). Returns how many students were reminded."""
+    from models import db, Student, StudyPrefs, StudentPushSubscription, local_now
+    if not available(app):
+        return 0
+    now = now or local_now()
+    today, hhmm = now.date(), now.strftime('%H:%M')
+    try:
+        rows = (StudyPrefs.query.join(StudentPushSubscription,
+                                      StudentPushSubscription.student_id == StudyPrefs.student_id)
+                .filter(StudyPrefs.remind.is_(True), StudyPrefs.remind_at <= hhmm,
+                        (StudyPrefs.last_reminded_on.is_(None)) | (StudyPrefs.last_reminded_on < today))
+                .distinct().limit(500).all())
+    except Exception:
+        db.session.rollback()
+        return 0
+    sent = 0
+    for p in rows:
+        p.last_reminded_on = today
+        st = db.session.get(Student, p.student_id)
+        if st is None or st.is_active is False:
+            continue
+        msg = reminder_text(st, today)
+        if msg:
+            sent += 1 if push_students([st.id], msg[0], msg[1], '/exam/mock-jamb/study/daily', app=app) else 0
+    db.session.commit()
+    return sent
+
+
+def notify_new_work(assignment, app=None):
+    """Tell the class about study work a teacher just set (students with
+    reminders on a device)."""
+    try:
+        from utils.study_work import class_students
+        ids = [s.id for s in class_students(assignment.class_id, assignment.arm_id)]
+        due = (' Due %s.' % assignment.due_date.strftime('%a %d %b')) if assignment.due_date else ''
+        return push_students(ids, 'New study work: %s' % assignment.title,
+                             '%d questions from your teacher.%s' % (assignment.total, due),
+                             '/exam/mock-jamb/study/work/%d' % assignment.id, app=app)
+    except Exception:
+        return 0

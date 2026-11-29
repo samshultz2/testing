@@ -1,0 +1,202 @@
+"""Study area, round 4: students' own practice papers (kept apart from school
+mocks), Fix your mock, target vs projection, progress, reminders, English
+sprint and the app manifest."""
+import json
+import re
+import uuid
+from datetime import timedelta
+
+import pytest
+
+from models import (db, Subject, Student, MockJAMBQuestion, MockJAMBExam, MockJAMBAttempt, MockJAMBAnswer,
+                    MockJAMBResult, StudyAnswer, StudyDaily, StudyPaper, StudyProgress, StudyPrefs,
+                    StudentPushSubscription, AcademicSession)
+from tests.test_study_more import four, H, _items  # noqa: F401  (fixture)
+
+
+def _data(html):
+    return json.loads(re.search(r'id="pqData">(.*?)</script>', html, re.S).group(1))
+
+
+@pytest.fixture
+def cleanup(app, four):
+    yield four
+    c, sids, stid = four
+    with app.app_context():
+        for M in (StudyPaper, StudyProgress, StudyPrefs, StudentPushSubscription):
+            M.query.filter_by(student_id=stid).delete()
+        for att in MockJAMBAttempt.query.filter_by(student_id=stid).all():
+            MockJAMBAnswer.query.filter_by(attempt_id=att.id).delete()
+            db.session.delete(att)
+        MockJAMBResult.query.filter_by(student_id=stid).delete()
+        db.session.commit()
+
+
+def test_practice_paper_is_the_students_own_and_never_a_school_mock(app, cleanup):
+    c, sids, stid = cleanup
+    with app.app_context():
+        before = (MockJAMBAttempt.query.count(), MockJAMBResult.query.count(), MockJAMBAnswer.query.count(),
+                  MockJAMBExam.query.count())
+    home = c.get('/exam/mock-jamb/study/paper').get_data(as_text=True)
+    assert 'Practice paper' in home and "doesn't count towards school mocks" in home
+    r = c.post('/exam/mock-jamb/study/paper/start', data={'_csrf_token': 'tok', 'subject_id': sids[:2]})
+    assert r.status_code in (302, 303)
+    page = c.get(r.headers['Location']).get_data(as_text=True)
+    d = _data(page)
+    assert [s['id'] for s in d['paper']] == sids[:2]
+    qs = [q for s in d['paper'] for g in s['groups'] for q in g['questions']]
+    assert len(qs) == 20 and 'correct' not in json.dumps(d['paper'])        # no answer keys sent
+    assert d['seconds_left'] > 59 * 60                                     # 30 min a subject
+    # answer half right (key is A), save, then submit with the rest
+    first = {str(q['id']): 'A' for q in qs[:10]}
+    assert c.post('/exam/mock-jamb/study/paper/%d/save' % d['id'], json={'answers': first}, headers=H).get_json()['saved'] == 10
+    rest = {str(q['id']): 'B' for q in qs[10:15]}
+    r = c.post('/exam/mock-jamb/study/paper/%d/submit' % d['id'], json={'answers': rest}, headers=H).get_json()
+    result = c.get(r['url']).get_data(as_text=True)
+    assert '10<small>/ 200' in result.replace('\n', '') or '/ 200' in result
+    with app.app_context():
+        p = db.session.get(StudyPaper, d['id'])
+        assert p.status == 'Submitted' and p.total_score == 100              # 10/20 → 50 + 50
+        assert StudyAnswer.query.filter_by(student_id=stid, mode='paper').count() == 15
+        after = (MockJAMBAttempt.query.count(), MockJAMBResult.query.count(), MockJAMBAnswer.query.count(),
+                 MockJAMBExam.query.count())
+        assert before == after                                              # school mock data untouched
+    mistakes = c.get('/exam/mock-jamb/study/paper/%d/mistakes' % d['id']).get_data(as_text=True)
+    assert len(_items(mistakes)) == 10
+    assert 'just for you' in c.get('/exam/mock-jamb/study').get_data(as_text=True)
+
+
+def test_one_paper_at_a_time_and_time_running_out_submits_it(app, cleanup):
+    from models import local_now
+    c, sids, stid = cleanup
+    r1 = c.post('/exam/mock-jamb/study/paper/start', data={'_csrf_token': 'tok', 'subject_id': [sids[0]]})
+    r2 = c.post('/exam/mock-jamb/study/paper/start', data={'_csrf_token': 'tok', 'subject_id': [sids[1]]})
+    assert r1.headers['Location'] == r2.headers['Location']               # carries on the open one
+    pid = int(r1.headers['Location'].rstrip('/').split('/')[-1])
+    with app.app_context():
+        p = db.session.get(StudyPaper, pid)
+        p.started_at = local_now() - timedelta(minutes=31)
+        db.session.commit()
+    page = c.get('/exam/mock-jamb/study/paper/%d' % pid).get_data(as_text=True)
+    assert 'Your answers' in page                                         # marked, not the sitting page
+    with app.app_context():
+        assert db.session.get(StudyPaper, pid).status == 'Submitted'
+
+
+def test_fix_your_mock_reads_school_mock_without_changing_it(app, cleanup):
+    from models import local_now
+    c, sids, stid = cleanup
+    with app.app_context():
+        ssn = AcademicSession.query.first() or AcademicSession(name='FX ' + uuid.uuid4().hex[:4])
+        db.session.add(ssn); db.session.flush()
+        ex = MockJAMBExam(name='Mock 2', exam_number=2, session_id=ssn.id, exam_date=local_now().date())
+        db.session.add(ex); db.session.flush()
+        att = MockJAMBAttempt(mock_exam_id=ex.id, student_id=stid, status='Submitted', total_score=150,
+                              submitted_at=local_now() - timedelta(days=1))
+        db.session.add(att); db.session.flush()
+        qs = MockJAMBQuestion.query.filter_by(subject_id=sids[1]).order_by(MockJAMBQuestion.id).all()
+        for q in qs[:3]:
+            db.session.add(MockJAMBAnswer(attempt_id=att.id, question_id=q.id, selected_option='B', is_correct=False))
+        db.session.add(MockJAMBAnswer(attempt_id=att.id, question_id=qs[3].id, selected_option='A', is_correct=True))
+        db.session.commit()
+        wrong = [q.id for q in qs[:3]]
+        snapshot = sorted((a.question_id, a.selected_option, a.is_correct)
+                          for a in MockJAMBAnswer.query.filter_by(attempt_id=att.id).all())
+        ex_id = ex.id
+    home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    assert 'Fix your mock' in home and '3 of 3 missed questions' in home and 'School mock' in home
+    items = _items(c.get('/exam/mock-jamb/study/fix').get_data(as_text=True))
+    assert sorted(i['id'] for i in items) == sorted(wrong)
+    c.post('/exam/mock-jamb/study/answer', json={'qid': wrong[0], 'selected': 'A'}, headers=H)   # put right
+    assert '2 of 3 missed questions' in c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    mix = _items(c.get('/exam/mock-jamb/study/daily').get_data(as_text=True))
+    assert any(m['id'] in wrong[1:] and m['why'] == 'review' for m in mix)   # still-wrong ones come back
+    with app.app_context():
+        assert snapshot == sorted((a.question_id, a.selected_option, a.is_correct)
+                                  for a in MockJAMBAnswer.query.filter_by(attempt_id=att.id).all())
+        assert MockJAMBResult.query.filter_by(mock_exam_id=ex_id).count() == 0
+        MockJAMBAnswer.query.filter_by(attempt_id=att.id).delete()
+        db.session.delete(db.session.get(MockJAMBAttempt, att.id)); db.session.delete(db.session.get(MockJAMBExam, ex_id))
+        db.session.commit()
+
+
+def test_target_progress_and_settings_pages(app, cleanup):
+    from tests.test_study_more import _answer
+    c, sids, stid = cleanup
+    with app.app_context():
+        db.session.get(Student, stid).jamb_target = 250
+        db.session.commit()
+    for sid in sids:
+        _answer(app, stid, sid, 5, 1)
+    home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    assert 'Target <b>250</b>' in home and 'manifest-study.webmanifest' in home
+    with app.app_context():
+        assert StudyProgress.query.filter_by(student_id=stid).count() == 1     # this week's point saved
+    prog = c.get('/exam/mock-jamb/study/progress').get_data(as_text=True)
+    assert 'Projected JAMB score' in prog and 'Target 250' in prog and '<circle' in prog
+    st = c.get('/exam/mock-jamb/study/settings').get_data(as_text=True)
+    assert 'Daily reminder' in st and 'Data saver' in st and 'Add to home screen' in st
+    r = c.post('/exam/mock-jamb/study/settings', json={'remind': True, 'remind_at': '07:30',
+                                                       'subscription': {'endpoint': 'https://push.example/x' + str(stid),
+                                                                        'keys': {'p256dh': 'k', 'auth': 'a'}}},
+               headers=H).get_json()
+    assert r == {'ok': True, 'remind': True, 'remind_at': '07:30'}
+    assert c.post('/exam/mock-jamb/study/settings', json={'remind_at': '25:00'}, headers=H).get_json()['remind_at'] == '07:30'
+
+
+def test_daily_reminder_goes_once_and_not_after_studying(app, cleanup, monkeypatch):
+    from datetime import datetime
+    from utils import study_remind
+    c, sids, stid = cleanup
+    sent = []
+    monkeypatch.setattr(study_remind, 'available', lambda app=None: True)
+    monkeypatch.setattr(study_remind, 'push_students', lambda ids, title, body='', url=None, app=None, wait=False:
+                        sent.append((tuple(ids), title, body)) or 1)
+    with app.app_context():
+        db.session.add(StudyPrefs(student_id=stid, remind=True, remind_at='18:00'))
+        db.session.add(StudentPushSubscription(student_id=stid, endpoint='https://push.example/r' + str(stid),
+                                               p256dh='k', auth='a'))
+        db.session.commit()
+        day = datetime(2031, 3, 3, 17, 59)
+        study_remind.run_reminders(app, now=day)
+        assert sent == []                                                     # not yet 18:00
+        study_remind.run_reminders(app, now=day.replace(hour=18, minute=5))
+        assert len(sent) == 1 and sent[0][0] == (stid,) and sent[0][1] == 'Your Daily mix is ready'
+        study_remind.run_reminders(app, now=day.replace(hour=19))
+        assert len(sent) == 1                                                 # once a day
+        db.session.add(StudyAnswer(student_id=stid, question_id=MockJAMBQuestion.query.filter_by(
+            subject_id=sids[0]).first().id, subject_id=sids[0], selected='A', is_correct=True,
+            created_at=datetime(2031, 3, 4, 9, 0)))
+        db.session.commit()
+        study_remind.run_reminders(app, now=datetime(2031, 3, 4, 18, 30))
+        assert len(sent) == 1                                                 # studied already that day
+        StudyAnswer.query.filter_by(student_id=stid).delete(); db.session.commit()
+
+
+def test_english_sprint_by_part(app, cleanup):
+    c, sids, stid = cleanup
+    with app.app_context():
+        eng = db.session.get(Subject, sids[0])
+        orig = eng.name
+        eng.name = 'English Language'
+        clash = [s for s in Subject.query.filter(Subject.name == 'English Language', Subject.id != eng.id).all()]
+        for s in clash:
+            s.name = s.name + ' (x)'
+        qs = MockJAMBQuestion.query.filter_by(subject_id=sids[0], question_type='objective').order_by(MockJAMBQuestion.id).all()
+        for k, q in enumerate(qs):
+            q.section = 'synonyms' if k < 6 else 'antonyms'
+        db.session.commit()
+        syn = {q.id for q in qs[:6]}
+    try:
+        page = c.get('/exam/mock-jamb/study/sprint').get_data(as_text=True)
+        assert 'Synonyms' in page and 'Antonyms' in page
+        items = _items(c.get('/exam/mock-jamb/study/sprint?section=synonyms').get_data(as_text=True))
+        assert {i['id'] for i in items} == syn
+        html = c.get('/exam/mock-jamb/study/sprint?section=').get_data(as_text=True)
+        assert len(_items(html)) == 10 and '"mode": "sprint"' in html
+    finally:
+        with app.app_context():
+            db.session.get(Subject, sids[0]).name = orig
+            for s in clash:
+                s.name = s.name[:-4]
+            db.session.commit()

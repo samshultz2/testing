@@ -65,6 +65,11 @@ def create_work(title, subject_id, class_id, arm_id=None, topic=None, year=None,
                         total=len(ids), due_date=due, note=(note or '').strip()[:300] or None, created_by=by)
     db.session.add(a)
     db.session.commit()
+    try:
+        from utils.study_remind import notify_new_work
+        notify_new_work(a)
+    except Exception:
+        pass
     return a
 
 

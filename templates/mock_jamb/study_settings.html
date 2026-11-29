@@ -1,0 +1,93 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Settings · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.st-time{border:1.5px solid #e2e8f0;border-radius:11px;padding:.4rem .55rem;font:inherit;font-size:.9rem;background:#fff;color:#0f172a}
+.st-msg{font-size:.82rem;margin:.5rem 1rem .8rem;color:#64748b;line-height:1.45}
+.st-msg.bad{color:#b91c1c}.st-msg.ok{color:#15803d}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>Settings</h1><p>Reminders, data and the Study app</p></div>
+</header>
+<div style="max-width:640px">
+  <h2 class="sa-h">Reminders</h2>
+  <div class="sa-list">
+    <label class="sa-row" for="stRemind"><span class="ic or"><i class="fas fa-bell" aria-hidden="true"></i></span>
+      <span class="tx"><b>Daily reminder</b><small>{{ 'A nudge on this phone when your Daily mix is ready — skipped on days you\'ve already studied.' if push_ok else 'Your school hasn\'t switched on phone reminders yet.' }}</small></span>
+      <span class="sa-switch"><input type="checkbox" id="stRemind" {{ 'checked' if remind and has_device }} {{ 'disabled' if not push_ok }} aria-label="Daily reminder"><span></span></span></label>
+    <label class="sa-row" for="stTime"><span class="ic sl"><i class="fas fa-clock" aria-hidden="true"></i></span>
+      <span class="tx"><b>Remind me at</b><small>Also tells you when a teacher sets you study work</small></span>
+      <input type="time" id="stTime" class="st-time" value="{{ remind_at }}" step="900" {{ 'disabled' if not push_ok }}></label>
+  </div>
+  <p class="st-msg" id="stRemindMsg" role="status"></p>
+
+  <h2 class="sa-h">Data</h2>
+  <div class="sa-list">
+    <label class="sa-row" for="stSaver"><span class="ic cy"><i class="fas fa-signal" aria-hidden="true"></i></span>
+      <span class="tx"><b>Data saver</b><small>Pictures load only when you tap "Show picture" — saves data on mobile.</small></span>
+      <span class="sa-switch"><input type="checkbox" id="stSaver" aria-label="Data saver"><span></span></span></label>
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_offline') }}"><span class="ic sl"><i class="fas fa-box-archive" aria-hidden="true"></i></span>
+      <span class="tx"><b>Offline sets</b><small>Questions saved on this phone</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
+  </div>
+
+  <h2 class="sa-h">App</h2>
+  <div class="sa-list">
+    <div class="sa-row"><span class="ic"><i class="fas fa-mobile-screen" aria-hidden="true"></i></span>
+      <span class="tx"><b>Add to home screen</b><small id="stInstallTx">Opens like an app, full screen, with your offline sets ready.</small></span>
+      <span class="end"><button type="button" class="p-btn sm" id="stInstall" hidden>Install</button></span></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% include "mock_jamb/_study_sw.html" %}
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var URL_ = {{ url_for('mock_jamb_portal.study_settings_page')|tojson }}, KEY = {{ vapid|tojson }};
+  var CSRF = document.querySelector('meta[name=csrf-token]').content;
+  var remind = document.getElementById('stRemind'), time = document.getElementById('stTime'), msg = document.getElementById('stRemindMsg');
+  function say(t, cls){ msg.textContent = t; msg.className = 'st-msg ' + (cls || ''); }
+  function post(body){
+    return fetch(URL_, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'X-CSRFToken': CSRF},
+      body: JSON.stringify(body)}).then(function(r){ if (!r.ok) throw r; return r.json(); });
+  }
+  function b64(s){ var p = '='.repeat((4 - s.length % 4) % 4), raw = atob((s + p).replace(/-/g, '+').replace(/_/g, '/'));
+    return Uint8Array.from(raw, function(c){ return c.charCodeAt(0); }); }
+  function subscribe(){
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window))
+      return Promise.reject(new Error('This browser can\'t show reminders. On iPhone, add Study to your home screen first.'));
+    return Notification.requestPermission().then(function(p){
+      if (p !== 'granted') throw new Error('Notifications are blocked for this site — allow them in your browser settings.');
+      return navigator.serviceWorker.register('/sw.js').then(function(){ return navigator.serviceWorker.ready; });
+    }).then(function(reg){
+      return reg.pushManager.getSubscription().then(function(s){ return s || reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(KEY)}); });
+    });
+  }
+  if (remind && !remind.disabled) remind.addEventListener('change', function(){
+    if (!remind.checked) { post({remind: false}).then(function(){ say('Reminders off.'); }); return; }
+    say('Turning on…');
+    subscribe().then(function(sub){ return post({remind: true, remind_at: time.value, subscription: sub.toJSON()}); })
+      .then(function(r){ say('Reminders on — every day at ' + r.remind_at + '.', 'ok'); })
+      .catch(function(e){ remind.checked = false; say((e && e.message) || 'Couldn\'t turn reminders on.', 'bad'); });
+  });
+  if (time && !time.disabled) time.addEventListener('change', function(){
+    post({remind_at: time.value}).then(function(r){ if (remind.checked) say('Reminder time set to ' + r.remind_at + '.', 'ok'); });
+  });
+
+  var saver = document.getElementById('stSaver');
+  try { saver.checked = localStorage.getItem('sx-saver') === '1'; } catch (e) {}
+  saver.addEventListener('change', function(){
+    try { localStorage.setItem('sx-saver', saver.checked ? '1' : '0'); } catch (e) {}
+    document.documentElement.classList.toggle('sx-saver', saver.checked);
+  });
+
+  var btn = document.getElementById('stInstall'), tx = document.getElementById('stInstallTx');
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone) tx.textContent = 'Installed — you\'re using the app.';
+  else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) tx.textContent = 'Tap the Share button, then "Add to Home Screen".';
+  function ready(){ if (!standalone && window.__installPrompt) btn.hidden = false; }
+  ready(); document.addEventListener('study:installable', ready);
+  btn.addEventListener('click', function(){ var p = window.__installPrompt; if (!p) return; p.prompt(); p.userChoice.finally(function(){ btn.hidden = true; }); });
+})();
+</script>
+{% endblock %}

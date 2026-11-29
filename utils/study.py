@@ -7,6 +7,7 @@ StudyBookmark rows. Only bank questions that are ready to use are offered
 (questions waiting for a picture are held back, as in a mock).
 """
 import random
+from datetime import timedelta
 
 from sqlalchemy import func
 
@@ -120,9 +121,11 @@ def topic_stats(student, subject_id):
         if t:
             avail[t] = avail.get(t, 0) + n
     tries = {}
-    for code, topic, sub, ok in (db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, StudyAnswer.is_correct)
-                                 .join(StudyAnswer, StudyAnswer.question_id == Q.id)
-                                 .filter(StudyAnswer.student_id == student.id, Q.subject_id == subject_id).all()):
+    rows = (db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, StudyAnswer.is_correct)
+            .join(StudyAnswer, StudyAnswer.question_id == Q.id)
+            .filter(StudyAnswer.student_id == student.id, Q.subject_id == subject_id).all())
+    rows += _school_mock_tries(student, subject_id)
+    for code, topic, sub, ok in rows:
         t, _s = label(subject_id, code, topic, sub, maps, coded)
         if t:
             a = tries.setdefault(t, [0, 0])
@@ -137,6 +140,21 @@ def topic_stats(student, subject_id):
     rows.sort(key=lambda r: (r['uncoded'], r['accuracy'] is None, r['accuracy'] if r['accuracy'] is not None else 0,
                              r['topic'].lower()))
     return rows
+
+
+def _school_mock_tries(student, subject_id):
+    """The student's answers in submitted school mocks (bank questions only), as
+    extra evidence for weak topics. Read only: school mock data is never changed."""
+    from models import db, MockJAMBQuestion as Q, MockJAMBAnswer, MockJAMBAttempt
+    try:
+        return (db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, MockJAMBAnswer.is_correct)
+                .join(MockJAMBAnswer, MockJAMBAnswer.question_id == Q.id)
+                .join(MockJAMBAttempt, MockJAMBAttempt.id == MockJAMBAnswer.attempt_id)
+                .filter(MockJAMBAttempt.student_id == student.id, MockJAMBAttempt.status == 'Submitted',
+                        Q.subject_id == subject_id, Q.mock_exam_id.is_(None)).all())
+    except Exception:
+        db.session.rollback()
+        return []
 
 
 def filter_options(subject_id):
@@ -318,6 +336,8 @@ def _pick_daily(student, today):
         if not pool_ids:
             continue
         due = [q for q in due_ids(student, sid, today) if q in pool_ids]
+        from utils.study_paper import mock_wrong_ids
+        due += [q for q in mock_wrong_ids(student, sid) if q in pool_ids and q not in due]
         weak_topics = [r['topic'] for r in topic_stats(student, sid) if r['weak']]
         rng.shuffle(weak_topics)
         weak = []
@@ -551,3 +571,123 @@ def save_note(student, question_id, text):
     else:
         db.session.add(StudyNote(student_id=student.id, question_id=question_id, text=text))
     return text
+
+
+# ---- target course vs projection -------------------------------------------
+def target_info(student):
+    """{'score', 'course', 'university'} — the JAMB score the student's chosen
+    course needs (their recorded target, else the course's cut-off), or None."""
+    score = getattr(student, 'jamb_target', None)
+    course = getattr(student, 'target_course_name', None)
+    uni = getattr(student, 'target_university_name', None)
+    if not score and getattr(student, 'target_course_id', None):
+        try:
+            from models.models_university import effective_cutoff
+            score = effective_cutoff(getattr(student, 'target_university', None),
+                                     getattr(student, 'target_course', None))
+        except Exception:
+            score = None
+    if not score:
+        return None
+    return {'score': int(score), 'course': course, 'university': uni}
+
+
+# ---- progress over time ----------------------------------------------------
+PROGRESS_WEEKS = 12
+
+
+def record_progress(student, proj, today=None):
+    """Save this week's point (projected score + accuracy) — called when the
+    study home is opened; one row per week, updated in place."""
+    from models import db, StudyProgress, local_now
+    if not proj or not proj.get('ready'):
+        return
+    today = today or local_now().date()
+    week = today - timedelta(days=today.weekday())
+    row = StudyProgress.query.filter_by(student_id=student.id, week=week).first()
+    if row is None:
+        row = StudyProgress(student_id=student.id, week=week)
+        db.session.add(row)
+    row.projected, row.out_of = proj['total'], proj['out_of']
+    try:
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+
+
+def progress_series(student, today=None):
+    """The last 12 weeks: projected score (where recorded) and questions answered
+    and accuracy that week."""
+    from datetime import datetime
+    from models import db, StudyProgress, StudyAnswer, local_now
+    today = today or local_now().date()
+    this_week = today - timedelta(days=today.weekday())
+    weeks = [this_week - timedelta(weeks=k) for k in range(PROGRESS_WEEKS - 1, -1, -1)]
+    snap = {r.week: r for r in StudyProgress.query.filter(StudyProgress.student_id == student.id,
+                                                          StudyProgress.week >= weeks[0]).all()}
+    since = datetime.combine(weeks[0], datetime.min.time())
+    per = {}
+    for ok, at in (db.session.query(StudyAnswer.is_correct, StudyAnswer.created_at)
+                   .filter(StudyAnswer.student_id == student.id, StudyAnswer.created_at >= since).all()):
+        if not at:
+            continue
+        d = at.date()
+        w = d - timedelta(days=d.weekday())
+        x = per.setdefault(w, [0, 0])
+        x[0] += 1 if ok else 0
+        x[1] += 1
+    out = []
+    for w in weeks:
+        c, n = per.get(w, (0, 0))
+        r = snap.get(w)
+        out.append({'week': w, 'answered': n, 'accuracy': round(100 * c / n) if n else None,
+                    'projected': r.projected if r else None, 'out_of': r.out_of if r else None})
+    return out
+
+
+# ---- English sprint (lexis & structure) -------------------------------------
+SPRINT_SECTIONS = (('synonyms', 'Synonyms'), ('antonyms', 'Antonyms'),
+                   ('lexis_structure', 'Sentence completion'),
+                   ('sentence_interpretation', 'Sentence meaning'), ('oral', 'Orals'))
+SPRINT_SIZE = 20
+
+
+def english_subject():
+    from models import Subject
+    from utils.jamb_blueprint import norm_subject
+    for s in Subject.query.filter(Subject.name.ilike('%english%')).all():
+        if norm_subject(s.name) == 'english language' and usable(s.id).first() is not None:
+            return s
+    return None
+
+
+def sprint_sections(subject_id):
+    """Sections that have questions, with how many."""
+    from models import MockJAMBQuestion as Q
+    keys = [k for k, _l in SPRINT_SECTIONS]
+    counts = dict(usable(subject_id).filter(Q.section.in_(keys), Q.passage_id.is_(None),
+                                            (Q.question_type.is_(None)) | (Q.question_type != 'theory'))
+                  .with_entities(Q.section, func.count(Q.id)).group_by(Q.section).all())
+    return [{'key': k, 'label': l, 'count': counts.get(k, 0)} for k, l in SPRINT_SECTIONS if counts.get(k)]
+
+
+def sprint_set(student, subject_id, section=None, n=SPRINT_SIZE, rng=None):
+    """Quick stand-alone English questions, new and missed ones first."""
+    from models import MockJAMBQuestion as Q
+    rng = rng or random.Random()
+    keys = [k for k, _l in SPRINT_SECTIONS]
+    base = usable(subject_id).filter(Q.passage_id.is_(None),
+                                     (Q.question_type.is_(None)) | (Q.question_type != 'theory'))
+    base = base.filter(Q.section == section) if section in keys else base.filter(Q.section.in_(keys))
+    ids = [i for (i,) in base.with_entities(Q.id).all()]
+    sched = review_schedule(student, subject_id)
+    new = [i for i in ids if i not in sched]
+    missed = [i for i in ids if i in sched and sched[i][1] == 0]
+    rest = [i for i in ids if i in sched and sched[i][1] > 0]
+    for lst in (new, missed, rest):
+        rng.shuffle(lst)
+    pick = (missed[:n // 3] + new)[:n]
+    pick += [i for i in rest + missed if i not in pick][:n - len(pick)]
+    rng.shuffle(pick)
+    rows = {q.id: q for q in Q.query.filter(Q.id.in_(pick or [-1])).all()}
+    return [rows[i] for i in pick if i in rows]

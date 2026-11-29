@@ -1,6 +1,6 @@
 {% extends "cbt/portal_base.html" %}
 {% block title %}This week in your class · Study{% endblock %}
-{% block head_extra %}<style>
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
 .lb-card{background:#fff;border-radius:18px;padding:.6rem 1.05rem;box-shadow:0 6px 18px rgba(15,23,42,.07);margin-bottom:.9rem}
 .lb-row{display:flex;align-items:center;gap:.7rem;padding:.65rem 0;border-top:1px solid #eef2f7}
 .lb-row:first-child{border-top:0}
@@ -38,3 +38,4 @@
 {% endif %}
 <p class="lb-note">1 point for each question you answer and 5 for each Daily mix you finish. It starts again every Monday, so everyone has a fresh chance.</p>
 {% endblock %}
+{% block scripts %}{% include "mock_jamb/_study_sw.html" %}{% endblock %}

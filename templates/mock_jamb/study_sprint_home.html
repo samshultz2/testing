@@ -1,0 +1,27 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}English sprint · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>English sprint</h1><p>{{ size }} quick questions · tap an answer and it moves on</p></div>
+</header>
+<div class="sa-cols">
+<main>
+  <h2 class="sa-h">Pick a part</h2>
+  <div class="sa-list">
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_sprint', section='') }}"><span class="ic am"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="tx"><b>Mixed</b><small>A bit of everything below</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
+    {% for s in sections %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_sprint', section=s.key) }}"><span class="ic sl"><i class="fas {{ {'synonyms': 'fa-equals', 'antonyms': 'fa-not-equal', 'lexis_structure': 'fa-spell-check', 'sentence_interpretation': 'fa-quote-left', 'oral': 'fa-volume-high'}[s.key] }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ s.label }}</b><small>{{ '{:,}'.format(s.count) }} questions</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
+    {% endfor %}
+  </div>
+</main>
+<aside class="sa-side">
+  <h2 class="sa-h">Why sprint?</h2>
+  <section class="sa-card"><p class="sa-muted" style="margin:0">Lexis and structure is 25 of English's 60 marks, and the questions are short — speed and accuracy both count. Sprints mix new questions with ones you've missed before, so the words you get wrong keep coming back until they stick.</p></section>
+</aside>
+</div>
+{% endblock %}
+{% block scripts %}{% include "mock_jamb/_study_sw.html" %}{% endblock %}

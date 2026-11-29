@@ -10,6 +10,7 @@ from utils.exam_results_doc import SCORE_COLS
 from datetime import datetime, timedelta
 from io import BytesIO
 import os
+import re
 import secrets
 from sqlalchemy import func
 from sqlalchemy.orm import contains_eager
@@ -3997,12 +3998,18 @@ def study_home():
         row = study.daily(student, create=False)
         dsubs = study.daily_subjects(student)
         board = study_work.leaderboard(student) if study_work.leaderboard_on() else None
+        from utils import study_paper as sp
+        proj = study.projection(student)
+        study.record_progress(student, proj)
         return render_template('mock_jamb/study_home.html', student=student,
+                               fix=sp.mock_fix(student), paper_open=sp.in_progress(student) is not None,
+                               past_papers=sp.history(student, 3), target=study.target_info(student),
+                               sprint_ok=study.english_subject() is not None,
                                subjects=study.subjects_for(student), ov=study.overview(student),
                                daily_row=row, daily_subjects=dsubs,
                                daily_streak=study.daily_streak(student),
                                daily_size=(row.total if row else study.daily_per_subject() * len(dsubs)),
-                               proj=study.projection(student), countdown=study.countdown(student),
+                               proj=proj, countdown=study.countdown(student),
                                work=study_work.work_for(student), board=board)
     return _inner()
 
@@ -4047,8 +4054,10 @@ def study_daily():
             return redirect(url_for('mock_jamb_portal.study_home'))
         items = study.serialize(qs, student)
         sched = study.review_schedule(student)
+        from utils.study_paper import mock_wrong_ids
+        missed = set(mock_wrong_ids(student))
         for it in items:                                   # say why each one is here
-            it['why'] = 'review' if it['id'] in sched else 'new'
+            it['why'] = 'review' if (it['id'] in sched or it['id'] in missed) else 'new'
         return render_template('mock_jamb/study_session.html', student=student, subject=None, mode='daily',
                                title='Daily mix', back_url=url_for('mock_jamb_portal.study_home'),
                                items=items, minutes=None, pick='daily', daily_row=row,
@@ -4617,3 +4626,230 @@ def _mj_reports_count():
 def _local_today():
     from models import local_now
     return local_now().date()
+
+
+# ---------------------------------------------------------------------------
+# Student study area, round 4: practice papers (students' own — never school
+# mocks), Fix your mock, English sprint, progress, settings and reminders.
+# ---------------------------------------------------------------------------
+def _study_session_page(student, items, mode, title, back_url, again_url, subject=None):
+    return render_template('mock_jamb/study_session.html', student=student, subject=subject, mode=mode,
+                           title=title, back_url=back_url, items=items, minutes=None, pick=mode,
+                           daily_row=None, show_calc=False, again_url=again_url,
+                           show_math=False, **_study_flags())
+
+
+@mock_jamb_portal_bp.route('/study/paper')
+def study_paper_home():
+    """Start a full practice paper (or carry on with one), and past papers."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_paper as sp
+        student = _study_student()
+        subs = sp.choosable_subjects(student)
+        return render_template('mock_jamb/study_paper_home.html', student=student, subjects=subs,
+                               chosen=sp.default_subject_ids(student), current=sp.in_progress(student),
+                               past=sp.history(student), per_subject=sp.MINUTES_PER_SUBJECT,
+                               max_subjects=sp.PAPER_SUBJECTS, scores_of=sp.scores_of)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/paper/start', methods=['POST'])
+def study_paper_start():
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_paper as sp
+        student = _study_student()
+        sids = [int(x) for x in request.form.getlist('subject_id') if str(x).isdigit()]
+        paper = sp.start(student, sids)
+        if paper is None:
+            flash('Choose up to four subjects that have questions.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_paper_home'))
+        return redirect(url_for('mock_jamb_portal.study_paper_sit', paper_id=paper.id))
+    return _inner()
+
+
+def _own_paper(paper_id, student):
+    from models import StudyPaper
+    p = db.get_or_404(StudyPaper, paper_id)
+    if p.student_id != student.id:
+        from flask import abort
+        abort(404)
+    return p
+
+
+@mock_jamb_portal_bp.route('/study/paper/<int:paper_id>')
+def study_paper_sit(paper_id):
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_paper as sp
+        student = _study_student()
+        paper = _own_paper(paper_id, student)
+        if paper.status == 'In progress' and sp.seconds_left(paper) <= 0:
+            sp.submit(paper)                       # time ran out while away
+        if paper.status == 'Submitted':
+            per = sp.scores_of(paper)
+            return render_template('mock_jamb/study_paper_result.html', student=student, paper=paper,
+                                   per=per, out_of=100 * len(per), review=sp.review(paper),
+                                   wrong=len(sp.wrong_ids(paper)))
+        data = sp.payload(paper)
+        db.session.commit()                        # a re-drawn subject is kept
+        return render_template('mock_jamb/study_paper_sit.html', student=student, paper=paper, data=data,
+                               answers={str(k): v for k, v in sp.answers_of(paper).items()},
+                               seconds_left=sp.seconds_left(paper))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/paper/<int:paper_id>/save', methods=['POST'])
+def study_paper_save(paper_id):
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_paper as sp
+        student = _study_student()
+        paper = _own_paper(paper_id, student)
+        if paper.status != 'In progress':
+            return jsonify({'ok': False, 'submitted': True})
+        d = request.get_json(silent=True) or {}
+        got = sp.save_answers(paper, d.get('answers') or {})
+        db.session.commit()
+        return jsonify({'ok': True, 'saved': len(got), 'seconds_left': sp.seconds_left(paper)})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/paper/<int:paper_id>/submit', methods=['POST'])
+def study_paper_submit(paper_id):
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_paper as sp
+        student = _study_student()
+        paper = _own_paper(paper_id, student)
+        d = request.get_json(silent=True) or {}
+        if paper.status == 'In progress':
+            sp.save_answers(paper, d.get('answers') or {})
+            sp.submit(paper)
+        return jsonify({'ok': True, 'url': url_for('mock_jamb_portal.study_paper_sit', paper_id=paper.id)})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/paper/<int:paper_id>/mistakes')
+def study_paper_mistakes(paper_id):
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study, study_paper as sp
+        student = _study_student()
+        paper = _own_paper(paper_id, student)
+        ids = sp.wrong_ids(paper)[:60]
+        qs = {q.id: q for q in MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(ids or [-1])).all()}
+        items = study.serialize([qs[i] for i in ids if i in qs], student)
+        if not items:
+            flash('Nothing to fix on that paper — well done.', 'success')
+            return redirect(url_for('mock_jamb_portal.study_paper_sit', paper_id=paper.id))
+        return _study_session_page(student, items, 'fix', 'Practice paper mistakes',
+                                   url_for('mock_jamb_portal.study_paper_sit', paper_id=paper.id), request.path)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/fix')
+def study_fix_mock():
+    """The questions missed in the latest school Mock JAMB, not yet put right."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study, study_paper as sp
+        student = _study_student()
+        f = sp.mock_fix(student)
+        ids = (f['left'] if f else [])[:40]
+        qs = {q.id: q for q in MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(ids or [-1])).all()}
+        items = study.serialize([qs[i] for i in ids if i in qs], student)
+        if not items:
+            flash('Nothing left to fix from your last mock.', 'success')
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        return _study_session_page(student, items, 'fix', 'Fix your mock: ' + f['name'],
+                                   url_for('mock_jamb_portal.study_home'), request.path)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/sprint')
+def study_sprint():
+    """English sprint: quick lexis & structure questions, one tap each."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        eng = study.english_subject()
+        if eng is None:
+            flash('No English questions to practise yet.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        secs = study.sprint_sections(eng.id)
+        section = request.args.get('section')
+        if section is None:
+            return render_template('mock_jamb/study_sprint_home.html', student=student, sections=secs,
+                                   size=study.SPRINT_SIZE)
+        qs = study.sprint_set(student, eng.id, section=section or None)
+        if not qs:
+            flash('No questions in that part yet — try another.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_sprint'))
+        label = dict(study.SPRINT_SECTIONS).get(section, 'Mixed')
+        return _study_session_page(student, study.serialize(qs, student), 'sprint', 'English sprint · ' + label,
+                                   url_for('mock_jamb_portal.study_sprint'), request.full_path, subject=eng)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/progress')
+def study_progress():
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        proj = study.projection(student)
+        study.record_progress(student, proj)
+        return render_template('mock_jamb/study_progress.html', student=student, proj=proj,
+                               series=study.progress_series(student), target=study.target_info(student),
+                               ov=study.overview(student))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/settings', methods=['GET', 'POST'])
+def study_settings_page():
+    """Reminders, data saver and installing the study app."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_remind as rm
+        student = _study_student()
+        if request.method == 'POST':
+            d = request.get_json(silent=True) or {}
+            prefs = rm.prefs_for(student, create=True)
+            if 'remind' in d:
+                prefs.remind = bool(d.get('remind'))
+            at = str(d.get('remind_at') or '')
+            if re.fullmatch(r'([01]\d|2[0-3]):[0-5]\d', at):
+                prefs.remind_at = at
+            if d.get('subscription'):
+                rm.save_subscription(student, d['subscription'])
+            db.session.commit()
+            return jsonify({'ok': True, 'remind': prefs.remind, 'remind_at': prefs.remind_at})
+        prefs = rm.prefs_for(student)
+        return render_template('mock_jamb/study_settings.html', student=student,
+                               remind=bool(prefs and prefs.remind), remind_at=(prefs.remind_at if prefs else '18:00'),
+                               push_ok=rm.available(), vapid=rm.public_key() or '',
+                               has_device=rm.has_device(student))
+    return _inner()

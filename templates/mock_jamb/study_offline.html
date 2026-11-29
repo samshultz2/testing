@@ -1,6 +1,6 @@
 {% extends "cbt/portal_base.html" %}
 {% block title %}Offline study{% endblock %}
-{% block head_extra %}<link rel="stylesheet" href="{{ url_for('static', filename='css/study_session.css') }}">
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<link rel="stylesheet" href="{{ url_for('static', filename='css/study_session.css') }}">
 <style>
 .of-card{background:#fff;border-radius:18px;padding:1.05rem 1.1rem;box-shadow:0 6px 18px rgba(15,23,42,.07);margin-bottom:.9rem}
 .of-card h2{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin:0 0 .6rem;color:#1e293b}

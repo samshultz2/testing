@@ -1,0 +1,83 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Practice paper · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/study_session.css') }}">
+<style>
+.portal-wrap{max-width:1120px}
+.portal-top{display:none}
+.pq-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.55rem;padding:.6rem 0;background:#eef2f7}
+.pq-top .ttl{flex:1;min-width:0}
+.pq-top .ttl b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1rem}
+.pq-top .ttl small{display:block;color:#64748b;font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pq-tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.1rem 0 .7rem;position:sticky;top:58px;z-index:19;background:#eef2f7}
+.pq-tabs::-webkit-scrollbar{display:none}
+.pq-tab{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:.05rem;border:1.5px solid #e2e8f0;background:#fff;border-radius:14px;padding:.45rem .8rem;font:inherit;cursor:pointer;color:#334155;text-align:left}
+.pq-tab b{font-size:.86rem}.pq-tab small{font-size:.72rem;color:#64748b}
+.pq-tab.on{border-color:var(--px);background:#eef2ff;color:#3730a3}
+.pq-layout{display:block}
+.pq-side{display:none}
+.pq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:.35rem}
+.pq-grid button{height:38px;border-radius:10px;border:1.5px solid #e2e8f0;background:#fff;font:inherit;font-weight:700;font-size:.8rem;color:#475569;cursor:pointer}
+.pq-grid button.done{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
+.pq-grid button.cur{border-color:var(--px);box-shadow:0 0 0 2px rgba(79,70,229,.22)}
+.pq-grid button.flag{border-style:dashed;border-color:#f59e0b}
+.pq-legend{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.7rem;font-size:.74rem;color:#64748b}
+.pq-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:.3rem;vertical-align:-1px;border:1.5px solid #e2e8f0}
+.pq-legend .d{background:#eef2ff;border-color:#c7d2fe}.pq-legend .f{border-style:dashed;border-color:#f59e0b}
+.pq-sheet-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.pq-sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:22px 22px 0 0;padding:.6rem 1rem calc(1rem + env(safe-area-inset-bottom));max-height:80vh;overflow:auto;transform:translateY(105%);transition:transform .25s ease}
+.pq-sheet .grab{width:40px;height:5px;border-radius:9px;background:#cbd5e1;margin:.1rem auto .8rem}
+.pq-sheet h3{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin:0 0 .3rem}
+.pq-open .pq-sheet-bg{opacity:1;pointer-events:auto}.pq-open .pq-sheet.on{transform:none}
+.pq-subhd{font-size:.78rem;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin:.1rem 0 .6rem}
+.pq-saved{font-size:.74rem;color:#64748b}
+.sx-opt .l{text-transform:none}
+@media (min-width:960px){
+  .pq-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.1rem;align-items:start}
+  .pq-side{display:block;position:sticky;top:120px}
+  .pq-only-phone{display:none !important}
+  .pq-tabs{top:62px}
+}
+@media (prefers-reduced-motion:reduce){.pq-sheet,.pq-sheet-bg{transition:none}}
+</style>{% endblock %}
+{% block content %}
+<div class="pq-top">
+  <a class="ic-btn" href="{{ url_for('mock_jamb_portal.study_paper_home') }}" aria-label="Leave — your answers are saved" style="width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid #e2e8f0;display:inline-flex;align-items:center;justify-content:center;color:#334155;text-decoration:none"><i class="fas fa-xmark"></i></a>
+  <div class="ttl"><b>Practice paper</b><small><span id="pqCount"></span> · <span class="pq-saved" id="pqSaved">Saved</span></small></div>
+  <span class="sx-pill" id="pqTimer" aria-live="off"><i class="fas fa-clock" aria-hidden="true"></i> <span>--:--</span></span>
+  <button type="button" class="p-btn sm" id="pqSubmitTop">Submit</button>
+</div>
+<div class="sx-off" id="sxOff" role="status"><i class="fas fa-wifi" aria-hidden="true"></i> You're offline — keep going; answers are kept on this phone and saved when you're back.</div>
+<nav class="pq-tabs" id="pqTabs" aria-label="Subjects"></nav>
+<div class="pq-layout">
+  <div>
+    <div class="sx-card" id="pqCard" aria-live="polite"></div>
+    <div class="sx-nav">
+      <button type="button" class="p-btn ghost" id="pqPrev" aria-label="Previous question"><i class="fas fa-arrow-left"></i></button>
+      <button type="button" class="p-btn ghost pq-only-phone" id="pqMap"><i class="fas fa-table-cells"></i> Questions</button>
+      <button type="button" class="p-btn" id="pqNext">Next <i class="fas fa-arrow-right"></i></button>
+    </div>
+    <p class="sx-keys">Keyboard: A–D to answer · ← → to move · F to flag</p>
+  </div>
+  <aside class="pq-side sa-card" aria-label="Question map">
+    <div id="pqSideGrid"></div>
+    <div class="pq-legend"><span><i class="d"></i>Answered</span><span><i class="f"></i>Flagged</span><span><i></i>Not yet</span></div>
+    <button type="button" class="p-btn wide" id="pqSubmitSide" style="margin-top:1rem"><i class="fas fa-paper-plane"></i> Submit paper</button>
+  </aside>
+</div>
+<div class="pq-sheet-bg" id="pqBg"></div>
+<div class="pq-sheet" id="pqSheetMap" role="dialog" aria-modal="true" aria-label="Question map"><div class="grab"></div><h3>Questions</h3><p class="sa-muted" style="margin:0 0 .6rem;font-size:.8rem">Switch subject with the tabs at the top.</p><div id="pqSheetGrid"></div>
+  <div class="pq-legend"><span><i class="d"></i>Answered</span><span><i class="f"></i>Flagged</span><span><i></i>Not yet</span></div></div>
+<div class="pq-sheet" id="pqSheetSubmit" role="dialog" aria-modal="true" aria-label="Submit paper"><div class="grab"></div><h3>Submit your paper?</h3>
+  <p class="sa-muted" id="pqSubmitTx"></p>
+  <div class="sx-nav"><button type="button" class="p-btn ghost" data-close>Keep going</button><button type="button" class="p-btn" id="pqConfirm"><i class="fas fa-paper-plane"></i> Submit</button></div></div>
+<script type="application/json" id="pqData">{{ {'paper': data, 'answers': answers, 'seconds_left': seconds_left, 'id': paper.id,
+  'save': url_for('mock_jamb_portal.study_paper_save', paper_id=paper.id),
+  'submit': url_for('mock_jamb_portal.study_paper_submit', paper_id=paper.id)}|tojson }}</script>
+{% endblock %}
+{% block scripts %}
+{% include "mock_jamb/_mathjax.html" %}
+<script src="{{ url_for('static', filename='js/study_paper.js') }}"></script>
+<script nonce="{{ csp_nonce }}">StudyPaper.start(JSON.parse(document.getElementById('pqData').textContent), document.querySelector('meta[name=csrf-token]').content);</script>
+{% include "mock_jamb/_study_sw.html" %}
+{% endblock %}

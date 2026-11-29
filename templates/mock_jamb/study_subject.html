@@ -1,6 +1,6 @@
 {% extends "cbt/portal_base.html" %}
 {% block title %}{{ subject.name }} · Study{% endblock %}
-{% block head_extra %}<style>
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
 .ss-card{background:#fff;border-radius:18px;padding:1.1rem 1.15rem;box-shadow:0 6px 18px rgba(15,23,42,.07);margin-bottom:.9rem}
 .ss-card h2{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin:0 0 .75rem;color:#1e293b}
 .ss-modes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}

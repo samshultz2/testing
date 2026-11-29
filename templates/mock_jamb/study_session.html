@@ -1,10 +1,10 @@
 {% extends "cbt/portal_base.html" %}
-{% block title %}{{ title }} · {{ {'quiz': 'Timed quiz', 'daily': 'Today'}.get(mode, 'Practice') }}{% endblock %}
-{% block head_extra %}<link rel="stylesheet" href="{{ url_for('static', filename='css/study_session.css') }}">{% endblock %}
+{% block title %}{{ title }} · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<link rel="stylesheet" href="{{ url_for('static', filename='css/study_session.css') }}">{% endblock %}
 {% block content %}
 <div class="sx-top">
   <a class="back" href="{{ back_url }}" aria-label="Back"><i class="fas fa-xmark"></i></a>
-  <div class="ttl"><b>{{ title }}</b><small>{{ {'quiz': 'Timed quiz', 'daily': daily_row.day.strftime('%a %d %b') if daily_row else 'Today', 'work': 'Set by your teacher' ~ ((' · due ' ~ work.due_date.strftime('%a %d %b')) if work and work.due_date else '')}.get(mode, 'Practice') }} · <span id="sxCount"></span></small></div>
+  <div class="ttl"><b>{{ title }}</b><small>{{ {'quiz': 'Timed quiz', 'daily': daily_row.day.strftime('%a %d %b') if daily_row else 'Today', 'fix': 'Put it right', 'sprint': 'Quick-fire', 'work': 'Set by your teacher' ~ ((' · due ' ~ work.due_date.strftime('%a %d %b')) if work and work.due_date else '')}.get(mode, 'Practice') }} · <span id="sxCount"></span></small></div>
   {% if mode == 'quiz' %}<span class="sx-pill" id="sxTimer" aria-live="off"><i class="fas fa-clock" aria-hidden="true"></i> <span>--:--</span></span>
   {% else %}<span class="sx-pill" id="sxScore" title="Correct so far"><i class="fas fa-check" style="color:#16a34a" aria-hidden="true"></i> <span>0</span></span>{% endif %}
 </div>

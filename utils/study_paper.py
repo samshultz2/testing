@@ -1,0 +1,272 @@
+"""Full JAMB-style practice papers students sit on their own from the study
+page ("Practice paper"), plus "Fix your mock" from a school mock.
+
+Kept apart from school mocks on purpose: a practice paper lives in
+``study_papers`` and its answers go to ``study_answers`` (mode 'paper'), which
+no school page reads. The paper is drawn with the same JAMB blueprint as a
+school mock (same sections, English 60, one recommended novel), using a
+stand-in exam that has no school settings. School mock results are only ever
+READ here (Fix your mock), never written.
+"""
+import json
+import random
+from types import SimpleNamespace
+
+MINUTES_PER_SUBJECT = 30          # the UTME: 4 subjects in 2 hours
+PAPER_SUBJECTS = 4
+
+
+def _stand_in_exam():
+    """What the shared paper draw needs from an exam: the bank (no own
+    questions), JAMB questions only, JAMB's default section counts."""
+    return SimpleNamespace(id=0, blueprint=None, novel_title=None, extra_bodies=None,
+                           questions_per_subject=None, _owns_questions_cache=False)
+
+
+def choosable_subjects(student):
+    """Subjects with JAMB-usable questions, the student's JAMB subjects first."""
+    from utils import study
+    return study.subjects_for(student)
+
+
+def default_subject_ids(student):
+    from utils import study
+    return [s['id'] for s in study.daily_subjects(student)][:PAPER_SUBJECTS]
+
+
+def in_progress(student):
+    from models import StudyPaper
+    return (StudyPaper.query.filter_by(student_id=student.id, status='In progress')
+            .order_by(StudyPaper.id.desc()).first())
+
+
+def history(student, limit=10):
+    from models import StudyPaper
+    return (StudyPaper.query.filter_by(student_id=student.id, status='Submitted')
+            .order_by(StudyPaper.submitted_at.desc()).limit(limit).all())
+
+
+def subject_id_list(paper):
+    return [int(x) for x in (paper.subject_ids or '').split(',') if x.strip().isdigit()]
+
+
+def start(student, subject_ids):
+    """Open a new practice paper (or return the one still in progress)."""
+    from models import db, StudyPaper, Subject, local_now
+    from utils.mock_jamb_sitting import subject_items
+    cur = in_progress(student)
+    if cur is not None:
+        return cur
+    ok = {s.id for s in Subject.query.filter(Subject.id.in_(subject_ids or [-1])).all()}
+    sids = []
+    for sid in subject_ids:
+        if sid in ok and sid not in sids:
+            sids.append(sid)
+    sids = sids[:PAPER_SUBJECTS]
+    if not sids:
+        return None
+    paper = StudyPaper(student_id=student.id, subject_ids=','.join(map(str, sids)),
+                       duration_minutes=MINUTES_PER_SUBJECT * len(sids), status='In progress', answers='{}',
+                       started_at=local_now())
+    db.session.add(paper)
+    db.session.flush()                       # an id to seed the draw
+    exam = _stand_in_exam()
+    served_any = False
+    for sid in sids:
+        _items, served = subject_items(exam, sid, paper)
+        served_any = served_any or bool(served)
+    if not served_any:
+        db.session.rollback()
+        return None
+    db.session.commit()
+    return paper
+
+
+def _items(paper, sid):
+    from utils.mock_jamb_sitting import subject_items
+    return subject_items(_stand_in_exam(), sid, paper)
+
+
+def answers_of(paper):
+    try:
+        d = json.loads(paper.answers or '{}')
+        return {int(k): v for k, v in d.items() if v} if isinstance(d, dict) else {}
+    except (ValueError, TypeError):
+        return {}
+
+
+def served_ids(paper):
+    out = set()
+    for sid in subject_id_list(paper):
+        out |= _items(paper, sid)[1]
+    return out
+
+
+def seconds_left(paper, now=None):
+    from models import local_now
+    now = now or local_now()
+    end = paper.started_at.timestamp() + (paper.duration_minutes or 120) * 60
+    return max(0, int(end - now.timestamp()))
+
+
+def payload(paper):
+    """The paper as the sitting page needs it, per subject (no answer keys)."""
+    from models import Subject
+    from utils.mathtext import question_html
+    names = {s.id: s.name for s in Subject.query.filter(Subject.id.in_(subject_id_list(paper) or [-1])).all()}
+    out = []
+    for sid in subject_id_list(paper):
+        items, _served = _items(paper, sid)
+        rng = random.Random('%s-%s' % (paper.id, sid))
+        groups = []
+        for it in items:
+            qs = it['questions'] if it['kind'] == 'passage' else [it['q']]
+            g = {'questions': []}
+            if it['kind'] == 'passage':
+                p = it['passage']
+                g['passage'] = {'title': p.title or p.kind_label, 'html': str(question_html(p.body)),
+                                'image': p.image_url or ''}
+            for q in qs:
+                opts = [[L, str(question_html(v))] for L, v in q.options if v]
+                rng.shuffle(opts)
+                g['questions'].append({'id': q.id, 'html': str(question_html(q.question_text)),
+                                       'image': q.image_url or '', 'options': opts})
+            groups.append(g)
+        out.append({'id': sid, 'name': names.get(sid, ''), 'groups': groups,
+                    'count': sum(len(g['questions']) for g in groups)})
+    return out
+
+
+def save_answers(paper, given):
+    """Merge answers from the sitting page (only for questions on this paper)."""
+    if paper.status != 'In progress' or not isinstance(given, dict):
+        return answers_of(paper)
+    served = served_ids(paper)
+    cur = answers_of(paper)
+    for k, v in given.items():
+        try:
+            qid = int(k)
+        except (TypeError, ValueError):
+            continue
+        if qid not in served:
+            continue
+        letter = (str(v or '').strip().upper()[:1]) or None
+        if letter and letter in 'ABCDE':
+            cur[qid] = letter
+        else:
+            cur.pop(qid, None)
+    paper.answers = json.dumps({str(k): v for k, v in cur.items()})
+    return cur
+
+
+def submit(paper):
+    """Mark the paper: each subject out of 100 (blanks are wrong), total out of
+    100 per subject taken. Answered questions also count as study answers
+    (they feed weak topics, reviews and the projected score)."""
+    from models import db, MockJAMBQuestion as Q, StudyAnswer, local_now
+    if paper.status == 'Submitted':
+        return json.loads(paper.scores or '[]')
+    ans = answers_of(paper)
+    from models import Subject
+    names = {s.id: s.name for s in Subject.query.filter(Subject.id.in_(subject_id_list(paper) or [-1])).all()}
+    per = []
+    now = local_now()
+    for sid in subject_id_list(paper):
+        _items_, served = _items(paper, sid)
+        qs = Q.query.filter(Q.id.in_(served or {-1})).all()
+        right = 0
+        for q in qs:
+            sel = ans.get(q.id)
+            ok = bool(sel) and sel == (q.correct_option or '').upper()
+            right += 1 if ok else 0
+            if sel:
+                db.session.add(StudyAnswer(student_id=paper.student_id, question_id=q.id, subject_id=sid,
+                                           selected=sel, is_correct=ok, mode='paper', created_at=now))
+        total = len(qs)
+        per.append({'subject_id': sid, 'name': names.get(sid, ''), 'correct': right, 'total': total,
+                    'answered': sum(1 for q in qs if ans.get(q.id)),
+                    'score': round(100 * right / total) if total else 0})
+    paper.scores = json.dumps(per)
+    paper.total_score = sum(p['score'] for p in per)
+    paper.status = 'Submitted'
+    paper.submitted_at = now
+    db.session.commit()
+    return per
+
+
+def scores_of(paper):
+    try:
+        return json.loads(paper.scores or '[]')
+    except ValueError:
+        return []
+
+
+def review(paper):
+    """Per subject: every question with the student's answer, the key and any
+    explanation (for the results page)."""
+    from models import Subject
+    from utils.mathtext import question_html
+    ans = answers_of(paper)
+    names = {s.id: s.name for s in Subject.query.filter(Subject.id.in_(subject_id_list(paper) or [-1])).all()}
+    out = []
+    for sid in subject_id_list(paper):
+        items, _served = _items(paper, sid)
+        rows = []
+        for it in items:
+            for q in (it['questions'] if it['kind'] == 'passage' else [it['q']]):
+                key = (q.correct_option or '').upper()
+                opts = {L: str(question_html(v)) for L, v in q.options if v}
+                rows.append({'id': q.id, 'html': str(question_html(q.question_text)), 'image': q.image_url or '',
+                             'mine': ans.get(q.id), 'key': key, 'ok': ans.get(q.id) == key,
+                             'mine_text': opts.get(ans.get(q.id) or '', ''), 'key_text': opts.get(key, ''),
+                             'passage': (it['passage'].title or it['passage'].kind_label) if it['kind'] == 'passage' else '',
+                             'explain': str(question_html(q.explanation)) if q.explanation else ''})
+        out.append({'id': sid, 'name': names.get(sid, ''), 'rows': rows})
+    return out
+
+
+def wrong_ids(paper):
+    ans = answers_of(paper)
+    from models import MockJAMBQuestion as Q
+    ids = served_ids(paper)
+    return [q.id for q in Q.query.filter(Q.id.in_(ids or {-1})).order_by(Q.subject_id, Q.id).all()
+            if ans.get(q.id) != (q.correct_option or '').upper()]
+
+
+# ---- Fix your mock (reads school mock answers; never writes them) ----------
+def mock_fix(student):
+    """The student's latest submitted school Mock JAMB: the bank questions they
+    got wrong there and haven't since got right while studying."""
+    from models import db, MockJAMBAttempt, MockJAMBAnswer, MockJAMBQuestion as Q, StudyAnswer
+    att = (MockJAMBAttempt.query.filter_by(student_id=student.id, status='Submitted')
+           .order_by(MockJAMBAttempt.submitted_at.desc()).first())
+    if att is None:
+        return None
+    wrong = [qid for (qid,) in db.session.query(MockJAMBAnswer.question_id)
+             .join(Q, Q.id == MockJAMBAnswer.question_id)
+             .filter(MockJAMBAnswer.attempt_id == att.id, MockJAMBAnswer.is_correct.isnot(True),
+                     Q.mock_exam_id.is_(None), Q.needs_image.isnot(True)).all()]
+    if not wrong:
+        return {'attempt': att, 'name': att.exam.name if att.exam else 'School mock', 'total': 0, 'left': []}
+    fixed = set()
+    since = att.submitted_at
+    latest = {}
+    for qid, ok, at in (db.session.query(StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.created_at)
+                        .filter(StudyAnswer.student_id == student.id, StudyAnswer.question_id.in_(wrong))
+                        .order_by(StudyAnswer.id).all()):
+        if since is None or (at and at >= since):
+            latest[qid] = ok
+    fixed = {q for q, ok in latest.items() if ok}
+    left = [q for q in wrong if q not in fixed]
+    return {'attempt': att, 'name': att.exam.name if att.exam else 'School mock', 'total': len(wrong), 'left': left}
+
+
+def mock_wrong_ids(student, subject_id=None):
+    """Bank questions still wrong from the latest school mock (for the Daily mix)."""
+    f = mock_fix(student)
+    if not f or not f['left']:
+        return []
+    if subject_id is None:
+        return list(f['left'])
+    from models import MockJAMBQuestion as Q
+    return [i for (i,) in Q.query.with_entities(Q.id).filter(Q.id.in_(f['left']), Q.subject_id == subject_id).all()]

@@ -1,0 +1,96 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}My progress · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.pg-chart{width:100%;height:auto;display:block;overflow:visible}
+.pg-chart text{font-family:'DM Sans',sans-serif;font-size:11px;fill:#64748b}
+.pg-chart .grid{stroke:#eef2f7;stroke-width:1}
+.pg-chart .line{fill:none;stroke:#4f46e5;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.pg-chart .area{fill:#4f46e5;opacity:.08}
+.pg-chart .dot{fill:#fff;stroke:#4f46e5;stroke-width:2.5}
+.pg-chart .tgt{stroke:#0f172a;stroke-width:1.5;stroke-dasharray:5 4}
+.pg-chart .bar{fill:#c7d2fe}.pg-chart .bar.good{fill:#86efac}.pg-chart .bar.mid{fill:#fcd34d}.pg-chart .bar.bad{fill:#fca5a5}
+.pg-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.pg-kpis div{background:#fff;border-radius:16px;padding:.8rem .9rem;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06)}
+.pg-kpis b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.35rem;color:#0f172a}
+.pg-kpis span{font-size:.76rem;color:#64748b}
+.pg-sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .7rem;padding:.6rem 0;border-top:1px solid #eef2f7;align-items:center}
+.pg-sub:first-child{border-top:0}
+.pg-sub .bar{grid-column:1 / -1;height:6px;border-radius:99px;background:#eef2f7;overflow:hidden}
+.pg-sub .bar i{display:block;height:100%;border-radius:99px;background:var(--px)}
+.pg-sub small{color:#64748b;font-size:.76rem}
+@media (max-width:600px){.pg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>My progress</h1><p>The last 12 weeks</p></div>
+</header>
+<div class="pg-kpis">
+  <div><b>{{ (proj.total ~ ' / ' ~ proj.out_of) if proj and proj.ready else '—' }}</b><span>projected JAMB</span></div>
+  <div><b>{{ target.score if target else '—' }}</b><span>{{ ('target · ' ~ target.course) if target and target.course else 'target' }}</span></div>
+  <div><b>{{ ov.answered }}</b><span>questions answered</span></div>
+  <div><b>{{ (ov.accuracy ~ '%') if ov.accuracy is not none else '—' }}</b><span>correct overall</span></div>
+</div>
+<div class="sa-cols" style="margin-top:.4rem">
+<main>
+  {% set pts = series|selectattr('projected')|list %}
+  {% set top = (proj.out_of if proj and proj.ready else (pts[0].out_of if pts else 400)) or 400 %}
+  {% set W, H, L, B = 640, 200, 34, 24 %}
+  {% set step = (W - L - 10) / (series|length - 1) %}
+  <h2 class="sa-h">Projected JAMB score</h2>
+  <section class="sa-card">
+    {% if pts %}
+    <svg class="pg-chart" viewBox="0 0 {{ W }} {{ H + B }}" role="img" aria-label="Projected JAMB score by week">
+      {% for g in [0, 0.25, 0.5, 0.75, 1] %}{% set y = H - g * (H - 10) %}
+      <line class="grid" x1="{{ L }}" x2="{{ W }}" y1="{{ y }}" y2="{{ y }}"/><text x="{{ L - 6 }}" y="{{ y + 4 }}" text-anchor="end">{{ (g * top)|round|int }}</text>{% endfor %}
+      {% if target %}{% set ty = H - (target.score / top) * (H - 10) %}<line class="tgt" x1="{{ L }}" x2="{{ W }}" y1="{{ ty }}" y2="{{ ty }}"/><text x="{{ W }}" y="{{ ty - 6 }}" text-anchor="end" style="fill:#0f172a;font-weight:700">Target {{ target.score }}</text>{% endif %}
+      {% set ns = namespace(d='', a='') %}
+      {% for w in series %}{% if w.projected %}{% set x = L + loop.index0 * step %}{% set y = H - (w.projected / top) * (H - 10) %}
+        {% set ns.d = ns.d ~ ('M' if not ns.d else 'L') ~ x|round(1) ~ ',' ~ y|round(1) ~ ' ' %}{% endif %}{% endfor %}
+      <path class="line" d="{{ ns.d }}"/>
+      {% for w in series %}{% set x = L + loop.index0 * step %}
+        {% if w.projected %}{% set y = H - (w.projected / top) * (H - 10) %}<circle class="dot" cx="{{ x }}" cy="{{ y }}" r="4"><title>{{ w.week.strftime('%d %b') }}: {{ w.projected }}</title></circle>{% if loop.last or (loop.index0 == (series|length) - 1) %}<text x="{{ x }}" y="{{ y - 10 }}" text-anchor="middle" style="fill:#0f172a;font-weight:700">{{ w.projected }}</text>{% endif %}{% endif %}
+        {% if loop.index0 % 2 == 1 or loop.last %}<text x="{{ x }}" y="{{ H + 18 }}" text-anchor="middle">{{ w.week.strftime('%d %b') }}</text>{% endif %}
+      {% endfor %}
+    </svg>
+    <p class="sa-muted" style="margin:.4rem 0 0">A point for each week you opened your study page. The dashed line is the score your chosen course needs.</p>
+    {% else %}
+    <p class="sa-muted" style="margin:0">Your projected score appears here week by week once you've answered {{ proj.need if proj and not proj.ready else 15 }} more questions in your JAMB subjects.</p>
+    {% endif %}
+  </section>
+
+  <h2 class="sa-h">Questions answered each week</h2>
+  <section class="sa-card">
+    {% set most = [series|map(attribute='answered')|max, 1]|max %}
+    {% set BH = 120 %}
+    <svg class="pg-chart" viewBox="0 0 {{ W }} {{ BH + B }}" role="img" aria-label="Questions answered by week">
+      {% for w in series %}{% set x = L + loop.index0 * step %}{% set h = (w.answered / most) * (BH - 16) %}
+        {% set c = '' if w.accuracy is none else ('good' if w.accuracy >= 70 else ('mid' if w.accuracy >= 50 else 'bad')) %}
+        <rect class="bar {{ c }}" x="{{ x - 13 }}" y="{{ BH - h }}" width="26" height="{{ h }}" rx="5"><title>{{ w.week.strftime('%d %b') }}: {{ w.answered }} answered{% if w.accuracy is not none %}, {{ w.accuracy }}% correct{% endif %}</title></rect>
+        {% if w.answered %}<text x="{{ x }}" y="{{ BH - h - 4 }}" text-anchor="middle">{{ w.answered }}</text>{% endif %}
+        {% if loop.index0 % 2 == 1 or loop.last %}<text x="{{ x }}" y="{{ BH + 18 }}" text-anchor="middle">{{ w.week.strftime('%d %b') }}</text>{% endif %}
+      {% endfor %}
+    </svg>
+    <p class="sa-muted" style="margin:.4rem 0 0">Bar colour shows that week's accuracy: green 70%+, amber 50–69%, red below 50%.</p>
+  </section>
+</main>
+<aside class="sa-side">
+  {% if proj and proj.ready %}
+  <h2 class="sa-h">By subject</h2>
+  <section class="sa-card">
+    {% for r in proj.subjects if r.score is not none %}
+    <div class="pg-sub"><b>{{ r.name }}</b><b class="{{ 'good' if r.score >= 70 else ('mid' if r.score >= 50 else 'bad') }}">{{ r.score }}</b>
+      <div class="bar" aria-hidden="true"><i style="width:{{ r.score }}%"></i></div>
+      <small>{{ r.answered }} answered{% if r.gain %} · biggest gain: {{ r.gain.topic }} (+{{ r.gain.points }}){% endif %}</small></div>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if target and proj and proj.ready %}
+  <section class="sa-card" style="margin-top:.7rem">
+    <p class="sa-muted" style="margin:0">{% if proj.total >= target.score %}You're projected at or above the {{ target.score }} your course needs. Keep it there with the Daily mix.{% else %}You're <b>{{ target.score - proj.total }}</b> points short of {{ target.score }}{% if target.course %} for {{ target.course }}{% endif %}. The biggest gains above are the quickest way to close it.{% endif %}</p>
+  </section>
+  {% endif %}
+</aside>
+</div>
+{% endblock %}
+{% block scripts %}{% include "mock_jamb/_study_sw.html" %}{% endblock %}

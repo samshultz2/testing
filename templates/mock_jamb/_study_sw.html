@@ -1,5 +1,11 @@
 {# Study pages register the service worker so the offline study page and
-   downloaded sets keep working with no data (exam pages are never stored). #}
+   downloaded sets keep working with no data (exam pages are never stored),
+   keep the browser's "install" offer for the settings page, and apply the
+   data-saver setting. #}
 <script nonce="{{ csp_nonce }}">
-if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+(function(){
+  if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__installPrompt = e; document.dispatchEvent(new Event('study:installable')); });
+  try { if (localStorage.getItem('sx-saver') === '1') document.documentElement.classList.add('sx-saver'); } catch (e) {}
+})();
 </script>

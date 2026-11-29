@@ -1,0 +1,17 @@
+{
+  "name": "Study — past questions",
+  "short_name": "Study",
+  "description": "Practise JAMB and WAEC past questions: Daily mix, practice papers and offline sets.",
+  "id": "/exam/mock-jamb/study",
+  "start_url": "/exam/mock-jamb/study",
+  "scope": "/exam/mock-jamb/study",
+  "display": "standalone",
+  "background_color": "#eef2f7",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/static/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

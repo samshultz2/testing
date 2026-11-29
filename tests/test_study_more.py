@@ -95,7 +95,7 @@ def test_projection_needs_answers_then_scores_each_subject(app, four):
     assert scores['Mathematics'] < scores['Physics']               # the weak topic pulls maths down
     assert p['tip']['subject'].startswith('Mathematics') and p['tip']['topic'] == 'T2'
     home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
-    assert 'Biggest gain' in home and 'of 400' in home
+    assert 'Biggest gain' in home and '/ 400' in home
 
 
 def test_countdown_and_bigger_daily_mix_near_the_exam(app, four):

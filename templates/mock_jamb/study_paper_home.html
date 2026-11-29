@@ -1,0 +1,83 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Practice paper · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.pp-pick{display:flex;flex-direction:column}
+.pp-pick label{display:flex;align-items:center;gap:.8rem;padding:.75rem 1rem;border-top:1px solid #eef2f7;cursor:pointer;min-height:56px;box-sizing:border-box}
+.pp-pick label:first-child{border-top:0}
+.pp-pick input{width:22px;height:22px;accent-color:var(--px);flex:none}
+.pp-pick .tx{flex:1;min-width:0}.pp-pick .tx b{display:block;font-size:.95rem}.pp-pick .tx small{color:#64748b;font-size:.8rem}
+.pp-pick label.off{opacity:.5}
+.pp-go{position:sticky;bottom:0;padding:.8rem 0 .3rem;background:linear-gradient(transparent,#eef2f7 30%)}
+.pp-facts{display:flex;flex-wrap:wrap;gap:.45rem;margin:.1rem 0 .2rem}
+.pp-facts span{font-size:.8rem;font-weight:700;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:.3rem .7rem}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>Practice paper</h1><p>A full JAMB paper, just for you — it doesn't count towards school mocks</p></div>
+</header>
+
+<div class="sa-cols">
+<main>
+  {% if current %}
+  <h2 class="sa-h">In progress</h2>
+  <div class="sa-list">
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_paper_sit', paper_id=current.id) }}">
+      <span class="ic or"><i class="fas fa-hourglass-half" aria-hidden="true"></i></span>
+      <span class="tx"><b>Carry on your paper</b><small>Started {{ current.started_at.strftime('%a %d %b, %H:%M') }} · the clock keeps running</small></span>
+      <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+  </div>
+  {% else %}
+  <form method="post" action="{{ url_for('mock_jamb_portal.study_paper_start') }}" id="ppForm">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <h2 class="sa-h">Choose up to {{ max_subjects }} subjects</h2>
+    <div class="sa-list pp-pick" role="group" aria-label="Subjects">
+      {% for s in subjects %}
+      <label><input type="checkbox" name="subject_id" value="{{ s.id }}" {{ 'checked' if s.id in chosen }}>
+        <span class="tx"><b>{{ s.name }}</b><small>{{ '{:,}'.format(s.questions) }} questions{% if s.mine %} · your subject{% endif %}</small></span></label>
+      {% endfor %}
+    </div>
+    <div class="pp-go">
+      <div class="pp-facts" id="ppFacts"></div>
+      <button class="p-btn wide" id="ppStart"><i class="fas fa-play" aria-hidden="true"></i> Start paper</button>
+    </div>
+  </form>
+  {% endif %}
+</main>
+<aside class="sa-side">
+  <h2 class="sa-h">How it works</h2>
+  <section class="sa-card"><p class="sa-muted" style="margin:0">Like the real UTME: Use of English has 60 questions, other subjects 40, drawn by JAMB's own sections. You get {{ per_subject }} minutes a subject, a timer, and you can move between subjects freely. Your answers save as you go, so you can close it and carry on later — but the clock keeps running. At the end you see your score out of 100 per subject and every answer.</p></section>
+  {% if past %}
+  <h2 class="sa-h">Past papers</h2>
+  <div class="sa-list">
+    {% for p in past %}{% set per = scores_of(p) %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_paper_sit', paper_id=p.id) }}">
+      <span class="ic"><i class="fas fa-file-circle-check" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ p.total_score }} / {{ 100 * per|length }}</b><small>{{ p.submitted_at.strftime('%a %d %b') if p.submitted_at }} · {{ per|map(attribute='name')|join(', ') }}</small></span>
+      <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</aside>
+</div>
+{% endblock %}
+{% block scripts %}
+{% include "mock_jamb/_study_sw.html" %}
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var form = document.getElementById('ppForm'); if (!form) return;
+  var MAX = {{ max_subjects }}, PER = {{ per_subject }}, facts = document.getElementById('ppFacts'), go = document.getElementById('ppStart');
+  function sync(){
+    var boxes = [].slice.call(form.querySelectorAll('input[name=subject_id]')), on = boxes.filter(function(b){ return b.checked; }).length;
+    boxes.forEach(function(b){ b.disabled = !b.checked && on >= MAX; b.closest('label').classList.toggle('off', b.disabled); });
+    var mins = on * PER;
+    facts.innerHTML = '<span>' + on + ' subject' + (on === 1 ? '' : 's') + '</span><span>' + (mins >= 60 ? Math.floor(mins / 60) + ' h ' + (mins % 60 ? mins % 60 + ' min' : '') : mins + ' min') + '</span><span>Out of ' + (100 * on) + '</span>';
+    go.disabled = !on;
+  }
+  form.addEventListener('change', sync); sync();
+  form.addEventListener('submit', function(){ go.disabled = true; go.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Preparing your paper…'; });
+})();
+</script>
+{% endblock %}

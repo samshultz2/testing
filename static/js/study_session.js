@@ -43,6 +43,7 @@
     var state = ITEMS.map(function () { return {sel: null, done: false, ok: null}; });
 
     function online() { return navigator.onLine !== false; }
+    function saver() { try { return localStorage.getItem('sx-saver') === '1'; } catch (e) { return false; } }
     function showOffline() { if (offBar) offBar.classList.toggle('on', !online()); }
     window.addEventListener('online', function () { showOffline(); flush(U.sync, CSRF, U.fresh); });
     window.addEventListener('offline', showOffline);
@@ -71,15 +72,18 @@
       var s = state[n];
       var h = '<div class="sx-meta"><span class="n">' + (n + 1) + ' / ' + ITEMS.length + '</span>'
         + (q.body ? '<span>' + esc(q.body) + (q.year ? ' ' + esc(q.year) : '') + '</span>' : (q.year ? '<span>' + esc(q.year) + '</span>' : ''))
-        + ((MODE === 'daily' || MODE === 'offline') && q.subject ? '<span class="n">' + esc(q.subject) + '</span>' : '')
+        + ((MODE === 'daily' || MODE === 'offline' || MODE === 'fix') && q.subject ? '<span class="n">' + esc(q.subject) + '</span>' : '')
         + (q.why === 'review' ? '<span class="rv"><i class="fas fa-rotate"></i> Review</span>' : '')
+        + (MODE === 'sprint' && streak >= 3 ? '<span class="rv"><i class="fas fa-fire"></i> ' + streak + ' in a row</span>' : '')
         + (q.topic ? '<span>' + esc(q.topic) + '</span>' : '') + (q.theory ? '<span>Theory</span>' : '')
         + (U.report ? '<button type="button" class="sx-flag' + (s.reported ? ' on' : '') + '" data-flag title="Report a problem with this question" aria-label="Report a problem with this question"><i class="fas fa-flag"></i></button>' : '')
         + (U.bookmark ? '<button type="button" class="sx-bm' + (q.bookmarked ? ' on' : '') + '" data-bm aria-pressed="' + (q.bookmarked ? 'true' : 'false') + '" title="Save this question" aria-label="Save this question"><i class="fas fa-bookmark"></i></button>' : '')
         + '</div>';
       if (q.passage) h += '<details class="sx-pass"' + (n === 0 || !ITEMS[n - 1].passage || ITEMS[n - 1].passage.html !== q.passage.html ? ' open' : '') + '><summary><i class="fas fa-book-open"></i> ' + esc(q.passage.title || 'Passage') + '</summary><div>' + q.passage.html + '</div></details>';
       h += '<div class="sx-q' + (q.theory ? ' pre' : '') + '">' + q.html + '</div>';
-      if (q.image) h += '<img class="sx-img" src="' + esc(q.image) + '" alt="Figure for this question" loading="lazy" referrerpolicy="no-referrer">';
+      if (q.image) h += saver() && !s.showImg
+        ? '<button type="button" class="sx-tool sx-imgbtn" data-img><i class="fas fa-image"></i> Show picture</button>'
+        : '<img class="sx-img" src="' + esc(q.image) + '" alt="Figure for this question" loading="lazy" referrerpolicy="no-referrer">';
       if (q.note && s.panel !== 'note') h += '<div class="sx-note"><b><i class="fas fa-note-sticky"></i> Your note</b>' + esc(q.note) + '</div>';
       return h;
     }
@@ -148,8 +152,14 @@
     function answerPractice(letter) {
       var q = ITEMS[i], s = state[i]; if (s.done || busy) return;
       s.sel = letter; s.done = true; s.ok = letter === q.correct; renderPractice();     // instant: the key is on the page
-      saveAnswer(q, {qid: q.id, selected: letter, mode: MODE});
+      saveAnswer(q, {qid: q.id, selected: letter, mode: MODE === 'sprint' ? 'practice' : MODE});
+      if (MODE === 'sprint') {                              // keep the pace: move on by itself
+        if (s.ok) streak++; else streak = 0;
+        var at = i; clearTimeout(autoNext);
+        autoNext = setTimeout(function () { if (i === at && !finished) next(); }, s.ok ? 650 : 1800);
+      }
     }
+    var streak = 0, autoNext = null, sprintStart = Date.now();
     function selfMark(v) {
       var q = ITEMS[i], s = state[i]; if (s.done) return;
       s.done = true; s.ok = v === '1'; s.partly = v === 'partly'; renderPractice();
@@ -227,6 +237,11 @@
             else if (r.total) el.textContent = 'Best score: ' + r.best + ' of ' + r.total;
           }).catch(function () {});
         }
+      } else if (MODE === 'sprint' || MODE === 'fix') {
+        var secs = Math.round((Date.now() - sprintStart) / 1000);
+        h += (MODE === 'sprint' ? '<p class="sx-streak">' + Math.floor(secs / 60) + ':' + ('0' + secs % 60).slice(-2) + ' for ' + done + ' questions</p>' : '')
+          + '<div class="sx-acts"><a class="p-btn" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> ' + (MODE === 'sprint' ? 'Another sprint' : 'Try them again') + '</a>'
+          + '<a class="p-btn ghost" href="' + esc(U.subject) + '"><i class="fas fa-arrow-left"></i> Back</a></div>';
       } else if (MODE === 'offline') {
         h += '<div class="sx-acts"><a class="p-btn" href="' + esc(U.home) + '"><i class="fas fa-box-archive"></i> Back to my offline sets</a></div>';
       } else {
@@ -265,6 +280,7 @@
       else if (t.hasAttribute('data-show')) { var m = document.getElementById('sxMine'); s.mine = m ? m.value.trim() : ''; s.shown = true; renderPractice(); }
       else if (t.hasAttribute('data-self')) selfMark(t.getAttribute('data-self'));
       else if (t.hasAttribute('data-cancel')) { s.panel = null; render(); }
+      else if (t.hasAttribute('data-img')) { s.showImg = true; render(); }
       else if (t.hasAttribute('data-flag')) { s.msg = null; s.panel = s.panel === 'report' ? null : 'report'; render(); }
       else if (t.hasAttribute('data-note')) { s.msg = null; s.panel = 'note'; render(); var ta = document.getElementById('sxNote'); if (ta) ta.focus(); }
       else if (t.hasAttribute('data-send-report')) {

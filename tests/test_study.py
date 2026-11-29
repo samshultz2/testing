@@ -54,7 +54,7 @@ def _items(html):
 def test_home_and_subject_pages(setup):
     c, sid, _st, _ids = setup
     home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
-    assert 'Study past questions' in home and '0 of 13 questions tried' in home and 'your subject' in home
+    assert '<h1>Study</h1>' in home and '0 of 13 tried' in home
     sub = c.get('/exam/mock-jamb/study/%d' % sid).get_data(as_text=True)
     assert 'Practice' in sub and 'Timed quiz' in sub and '<option>2020</option>' in sub
     assert 'value="Acids"' in sub and 'name="qtype"' in sub
@@ -98,7 +98,7 @@ def test_answers_mistakes_bookmarks_and_progress(app, setup):
     assert [i['id'] for i in bm] == [ids['CHQ5']] and bm[0]['bookmarked']
     assert c.post('/exam/mock-jamb/study/bookmark', json={'qid': ids['CHQ5']}, headers=H).get_json()['bookmarked'] is False
     home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
-    assert '3 of 13 questions tried' in home
+    assert '3 of 13 tried' in home
 
 
 def test_quiz_submit_marks_everything(app, setup):
@@ -171,7 +171,7 @@ def four(app):
 def test_daily_mix_three_from_each_subject_fixed_for_the_day(app, four):
     c, sids, stid = four
     home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
-    assert "Today's daily mix" in home and '12 questions' in home
+    assert 'Daily mix' in home and '12 questions' in home
     a = _items(c.get('/exam/mock-jamb/study/daily').get_data(as_text=True))
     assert len(a) == 12
     with app.app_context():
