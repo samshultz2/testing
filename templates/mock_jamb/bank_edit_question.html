@@ -20,6 +20,12 @@
         {% with tid='qtext_bedit', mx=math_editor %}{% include 'cbt/_math_toolbar.html' %}{% endwith %}
         <textarea name="question_text" id="qtext_bedit" class="form-control" rows="4" required>{{ q.question_text }}</textarea>
         <small class="mx-help">Type words normally; tap a button to build a formula where your cursor is (question or the option you clicked last). Inside a formula, <kbd>Tab</kbd> moves to the next blank. <kbd>Ctrl</kbd>+<kbd>M</kbd> starts a blank formula; type <code>/</code> for a fraction, <code>^</code> for a power, <code>_</code> for a subscript.</small></div>
+    {% if q.question_type == 'theory' %}
+    <div class="form-group" style="margin-top:.7rem"><label class="form-label">Model answer / marking guide</label>
+        <textarea name="answer_text" class="form-control" rows="8" placeholder="The answer or marking points (optional)">{{ q.answer_text or '' }}</textarea>
+        <small class="text-muted">Theory question ({{ q.exam_body or 'WAEC' }}): no options. Never used in a JAMB mock.</small></div>
+    <div class="form-row" style="margin-top:.5rem;">
+    {% else %}
     <div class="opt-grid">
         <input type="text" name="option_a" class="form-control" placeholder="Option A" aria-label="Option A" data-math-target="Option A" data-letter="A" value="{{ q.option_a or '' }}">
         <input type="text" name="option_b" class="form-control" placeholder="Option B" aria-label="Option B" data-math-target="Option B" data-letter="B" value="{{ q.option_b or '' }}">
@@ -32,14 +38,15 @@
             <select name="correct_option" class="form-control" required>
                 {% for o in ['A','B','C','D'] %}<option {{ 'selected' if q.correct_option == o else '' }}>{{ o }}</option>{% endfor %}
             </select></div>
+    {% endif %}
         {% if not q.passage_id %}
         <div class="form-group"><label class="form-label">Section <span class="required">*</span></label>
-            <select name="section" class="form-control" required><option value="">— Section —</option>
+            <select name="section" class="form-control" {{ '' if q.question_type == 'theory' else 'required' }}><option value="">— Section —</option>
                 {% for s in sections %}<option value="{{ s.section }}" {{ 'selected' if q.section == s.section else '' }}>{{ s.label }}</option>{% endfor %}
             </select></div>
         {% endif %}
         <div class="form-group"><label class="form-label">Exam</label>
-            <select name="exam_body" class="form-control">{% for e in ['JAMB','WAEC','Both'] %}<option {{ 'selected' if q.exam_body == e else '' }}>{{ e }}</option>{% endfor %}</select></div>
+            <select name="exam_body" class="form-control">{% set _bodies = ['JAMB','WAEC','NECO','Both'] + ([q.exam_body] if q.exam_body and q.exam_body not in ['JAMB','WAEC','NECO','Both'] else []) %}{% for e in _bodies %}<option {{ 'selected' if q.exam_body == e else '' }}>{{ e }}</option>{% endfor %}</select></div>
         <div class="form-group"><label class="form-label">Difficulty</label>
             <select name="difficulty" class="form-control"><option value="">—</option>
                 {% for d in ['easy','medium','hard'] %}<option value="{{ d }}" {{ 'selected' if q.difficulty == d else '' }}>{{ d|title }}</option>{% endfor %}</select></div>

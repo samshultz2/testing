@@ -99,6 +99,15 @@
     </section>
 
     <section class="rs-card">
+      <div class="rs-card-h"><h3><i class="fas fa-layer-group" aria-hidden="true"></i> Other exams' questions</h3></div>
+      <input type="hidden" name="extra_bodies_present" value="1">
+      <div class="bp-cls">
+        {% for b in school_bodies %}<label><input type="checkbox" name="extra_bodies" value="{{ b.body }}" {{ 'checked' if b.on }}> Also use {{ b.body }} objective questions <span class="rs-muted">({{ b.count }} in the bank)</span></label>{% endfor %}
+      </div>
+      <p class="bp-note">Off by default: this mock draws JAMB questions only. Tick an exam to let its objective questions fill this paper too. Theory questions are never used in a JAMB mock — there are no options to answer.</p>
+    </section>
+
+    <section class="rs-card">
       <div class="rs-card-h"><h3><i class="fas fa-book" aria-hidden="true"></i> Recommended novel (English)</h3></div>
       {{ novel_picker(novel_cards, novel_pick, novel_other, allow_none=True, uid='bp', untagged=novel_untagged) }}
       <p class="bp-note">The English paper's 10 Novel questions come <strong>only</strong> from bank questions tagged with the novel you pick, so students get the right text. “No specific novel” uses the most recent one in the bank. Tag questions in the bank (Novel section → Assign novel).</p>

@@ -27,6 +27,9 @@ class MockJAMBExam(db.Model):
     blueprint = db.Column(db.Text)   # optional JSON {subject_key: {section: count}} per-mock override
     novel_title = db.Column(db.String(150))  # JAMB-approved novel for this mock's English paper
     source_mode = db.Column(db.String(10), default='bank')  # 'bank' (draw from bank) | 'manual'
+    # Exams besides JAMB whose OBJECTIVE bank questions this mock may also draw,
+    # e.g. 'WAEC' or 'WAEC,NECO'. Empty (the default): JAMB-style questions only.
+    extra_bodies = db.Column(db.String(40))
     # Comma-separated SchoolClass names allowed to sit online. Empty/NULL = the
     # graduating SSS3 class only (the JAMB cohort) — the default.
     eligible_levels = db.Column(db.String(200))
@@ -454,6 +457,11 @@ class MockJAMBQuestion(db.Model):
     option_c = db.Column(db.String(400))
     option_d = db.Column(db.String(400))
     correct_option = db.Column(db.String(1))     # 'A'/'B'/'C'/'D'
+    # 'objective' (A–D, the default) or 'theory' (WAEC/NECO written question:
+    # no options; ``answer_text`` holds the model answer / marking guide).
+    # Theory is never drawn into a JAMB CBT paper.
+    question_type = db.Column(db.String(10), default='objective')
+    answer_text = db.Column(db.Text)
     marks = db.Column(db.Float, default=1)
     order = db.Column(db.Integer, default=0)
     created_at = db.Column(db.DateTime, default=datetime.now)

@@ -1237,9 +1237,11 @@ def _bank_coverage(subject):
     ``{section, label, have, need, passage, short}`` plus the totals."""
     from utils.jamb_blueprint import blueprint_for, sections_for
     from models import MockJAMBQuestion
+    from utils.mock_jamb_sitting import jamb_usable
     counts = dict(db.session.query(MockJAMBQuestion.section, func.count(MockJAMBQuestion.id))
                   .filter(MockJAMBQuestion.subject_id == subject.id,
-                          MockJAMBQuestion.mock_exam_id.is_(None))
+                          MockJAMBQuestion.mock_exam_id.is_(None),
+                          jamb_usable(MockJAMBQuestion))       # what a JAMB mock can draw
                   .group_by(MockJAMBQuestion.section).all())
     bp = {s['section']: s['count'] for s in blueprint_for(subject.name)['sections']}
     rows = []
@@ -1332,6 +1334,15 @@ def _bank_filter_options(subject_id):
     }
 
 
+def _has_theory(subject_id):
+    """Does this subject's bank hold any theory questions (shows the Type filter)?"""
+    if not subject_id:
+        return False
+    return db.session.query(MockJAMBQuestion.id).filter(
+        MockJAMBQuestion.subject_id == subject_id, MockJAMBQuestion.mock_exam_id.is_(None),
+        MockJAMBQuestion.question_type == 'theory').first() is not None
+
+
 @mock_jamb_bp.route('/bank')
 @login_required
 def bank():
@@ -1351,6 +1362,8 @@ def bank():
     f_subtopic = (request.args.get('subtopic') or '').strip() or None
     f_year = (request.args.get('year') or '').strip() or None
     f_body = (request.args.get('exam_body') or '').strip() or None
+    f_type = (request.args.get('qtype') or '').strip()
+    f_type = f_type if f_type in ('objective', 'theory') else None
     page = max(1, request.args.get('page', 1, type=int))
     passages, standalone, coverage, sections = [], [], None, []
     pagination = pager = None
@@ -1384,6 +1397,11 @@ def bank():
                 query = query.filter(MockJAMBQuestion.exam_year == f_year)
             if f_body:
                 query = query.filter(MockJAMBQuestion.exam_body == f_body)
+            if f_type == 'theory':
+                query = query.filter(MockJAMBQuestion.question_type == 'theory')
+            elif f_type == 'objective':
+                query = query.filter((MockJAMBQuestion.question_type.is_(None))
+                                     | (MockJAMBQuestion.question_type != 'theory'))
             if q_search:
                 query = query.filter(MockJAMBQuestion.question_text.ilike(f'%{q_search}%'))
             return query
@@ -1401,7 +1419,7 @@ def bank():
             p_per, s_per = 0, 20
         else:
             p_per, s_per = 2, 10
-        q_filtered = bool(f_topic or f_subtopic or f_year or f_body or q_search)
+        q_filtered = bool(f_topic or f_subtopic or f_year or f_body or f_type or q_search)
         if p_per:
             pq = MockJAMBPassage.query.filter_by(subject_id=subject_id).filter(
                 MockJAMBPassage.mock_exam_id.is_(None))
@@ -1476,6 +1494,7 @@ def bank():
                            topic_tree=_mj_topic_tree(subject_id),
                            filter_options=filter_options,
                            f_topic=f_topic, f_subtopic=f_subtopic, f_year=f_year, f_body=f_body,
+                           f_type=f_type, has_theory=_has_theory(subject_id),
                            has_passage_sections=any(s['passage'] for s in sections),
                            novel_section=any(s['section'] == 'novel' for s in sections),
                            novel_cards=(_novel_choices()[0] if section == 'novel' else []),
@@ -2239,14 +2258,28 @@ def bank_delete_passage(passage_id):
 
 def _read_bank_question(form, q, files, subject):
     """Populate a bank MockJAMBQuestion (section/exam_body/difficulty in addition
-    to the shared fields). Returns an error string or None."""
-    err = _read_question(form, q, files)
-    if err:
-        return err
+    to the shared fields). Returns an error string or None. A theory question
+    (WAEC/NECO written paper) has no options: question + model answer instead."""
+    if q.question_type == 'theory':
+        text = (form.get('question_text') or '').strip()
+        if not text:
+            return 'Question text is required.'
+        q.question_text = text
+        q.answer_text = (form.get('answer_text') or '').strip() or None
+        q.topic = (form.get('topic') or '').strip() or None
+        q.subtopic = (form.get('subtopic') or '').strip() or None
+        q.marks = form.get('marks', type=float) or q.marks or 1
+        img = _save_mock_image(files.get('image'))
+        if img:
+            q.image_url = img
+    else:
+        err = _read_question(form, q, files)
+        if err:
+            return err
     if not q.passage_id:   # a passage's questions inherit the passage section
         q.section = _valid_section(subject, (form.get('section') or '').strip())
-    eb = (form.get('exam_body') or 'JAMB').strip()
-    q.exam_body = eb if eb in ('JAMB', 'WAEC', 'Both') else 'JAMB'
+    eb = (form.get('exam_body') or q.exam_body or 'JAMB').strip()
+    q.exam_body = eb if eb in ('JAMB', 'WAEC', 'NECO', 'Both', 'Post-UTME') else (q.exam_body or 'JAMB')
     diff = (form.get('difficulty') or '').strip().lower()
     q.difficulty = diff if diff in ('easy', 'medium', 'hard') else None
     q.exam_year = (form.get('exam_year') or '').strip()[:8] or None
@@ -2469,7 +2502,10 @@ def bank_scrape_start():
         exam = 'jamb'
     y1 = request.form.get('year_from', type=int)
     y2 = request.form.get('year_to', type=int)
-    return jsonify(start_harvest(subjects, exam=exam, year_min=y1, year_max=y2))
+    kind = (request.form.get('kind') or 'objective').strip().lower()
+    kinds = {'objective': ['objective'], 'theory': ['theory'],
+             'both': ['objective', 'theory']}.get(kind, ['objective'])
+    return jsonify(start_harvest(subjects, exam=exam, year_min=y1, year_max=y2, kinds=kinds))
 
 
 @mock_jamb_bp.route('/bank/scrape/step', methods=['POST'])
@@ -3275,6 +3311,10 @@ def exam_blueprint(exam_id):
         exam.source_mode = sm if sm in ('bank', 'manual') else 'bank'
         levels = request.form.getlist('eligible_levels')
         exam.eligible_levels = ','.join(x.strip() for x in levels if x.strip()) or None
+        if 'extra_bodies_present' in request.form:
+            from utils.mock_jamb_sitting import SCHOOL_EXAM_BODIES as _SB
+            picked = [b for b in request.form.getlist('extra_bodies') if b in _SB]
+            exam.extra_bodies = ','.join(picked) or None
         db.session.commit()
         flash('Blueprint saved.' if override else 'Reset to the JAMB default.', 'success')
         return redirect(url_for('mock_jamb.exam_blueprint', exam_id=exam_id))
@@ -3298,13 +3338,15 @@ def exam_blueprint(exam_id):
                               'customised': any(x['count'] != x['default'] for x in secs)})
     # Bank stock per blueprint subject and section, so short sections stand out.
     from utils.jamb_blueprint import norm_subject
+    from utils.mock_jamb_sitting import jamb_usable, SCHOOL_EXAM_BODIES, extra_bodies
     stock = {}
     key_of = {sb.id: norm_subject(sb.name) for sb in Subject.query.all()}
     sec_col = func.coalesce(MockJAMBQuestion.section, MockJAMBPassage.section)
     for sid, sec, n in (db.session.query(MockJAMBQuestion.subject_id, sec_col, func.count(MockJAMBQuestion.id))
                         .outerjoin(MockJAMBPassage, MockJAMBQuestion.passage_id == MockJAMBPassage.id)
                         .filter(MockJAMBQuestion.mock_exam_id.is_(None),
-                                MockJAMBQuestion.needs_image.isnot(True))
+                                MockJAMBQuestion.needs_image.isnot(True),
+                                jamb_usable(MockJAMBQuestion, exam))
                         .group_by(MockJAMBQuestion.subject_id, sec_col).all()):
         k = key_of.get(sid)
         if k and sec:
@@ -3328,7 +3370,15 @@ def exam_blueprint(exam_id):
     all_classes = SchoolClass.query.order_by(SchoolClass.level, SchoolClass.name).all()
     selected_levels = [x.strip() for x in (exam.eligible_levels or '').split(',') if x.strip()]
     sss3 = get_sss3_class()
+    _on = extra_bodies(exam)
+    _bc = dict(db.session.query(func.upper(MockJAMBQuestion.exam_body), func.count(MockJAMBQuestion.id))
+               .filter(MockJAMBQuestion.mock_exam_id.is_(None),
+                       func.upper(MockJAMBQuestion.exam_body).in_(SCHOOL_EXAM_BODIES),
+                       (MockJAMBQuestion.question_type.is_(None)) | (MockJAMBQuestion.question_type != 'theory'))
+               .group_by(func.upper(MockJAMBQuestion.exam_body)).all())
+    school_bodies = [{'body': b, 'count': _bc.get(b, 0), 'on': b in _on} for b in SCHOOL_EXAM_BODIES]
     return render_template('mock_jamb/blueprint.html', exam=exam, subjects=subjects_view,
+                           school_bodies=school_bodies,
                            novel_title=exam.novel_title or '', novel_cards=novel_cards, novel_pick=novel_pick, novel_other=novel_other, novel_untagged=_novel_untagged(),
                            source_mode=exam.source_mode or 'bank',
                            all_classes=all_classes, selected_levels=selected_levels,

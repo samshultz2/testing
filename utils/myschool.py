@@ -1606,11 +1606,101 @@ def parse_detail(html):
     }
 
 
-def list_question_ids(slug, exam, year, session, max_pages=60, delay=0.6):
+# ---- Theory (WAEC / NECO written papers) ---------------------------------
+# A theory question has no A–D options: the question (often with (a)/(b) parts)
+# and, under an "Explanation" / "Answer" / "Solution" heading, the model answer.
+_ANSWER_HEAD = re.compile(r"^\s*(explanation|answer|answers|solution|solutions|correct answer|"
+                          r"suggested answer|marking (?:scheme|guide))\b\s*:?", re.I)
+
+
+def _block_text(el):
+    """Readable text of an element, keeping its paragraph / line breaks."""
+    from bs4 import NavigableString
+    out = []
+    for node in el.descendants:
+        if isinstance(node, NavigableString):
+            out.append(str(node))
+        elif node.name in ("br",):
+            out.append("\n")
+        elif node.name in ("p", "div", "li", "tr", "h2", "h3", "h4", "h5", "h6"):
+            out.append("\n")
+    t = _html.unescape("".join(out)).replace("\r", "")
+    t = re.sub(r"[ \t\u00a0]+", " ", t)
+    t = re.sub(r" *\n *", "\n", t)
+    return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+
+def parse_theory(html):
+    """Parse a theory question page into ``{stem, answer, image_url, image_svg,
+    figure_dependent}`` or None when there's no question. ``answer`` may be ''
+    (myschool hasn't one for every question)."""
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html, "html.parser")
+    _flatten_scripts(soup)
+    _mark_underlines(soup)
+    _mark_bold(soup)
+    soup = BeautifulSoup(str(soup), "html.parser")
+    h1 = soup.find("h1")
+    if h1 is None or not h1.get_text(strip=True):
+        return None
+    stem_parts = [_block_text(h1)]
+    # (a)/(b) parts myschool sometimes puts right after the heading, up to the answer
+    answer, ans_el = "", None
+    for el in soup.find_all(True):
+        own = el.get_text(" ", strip=True)
+        if not own or len(own) > 60 or el.find(["div", "p"]) or not _ANSWER_HEAD.match(own):
+            continue
+        ans_el = el
+        break
+    if ans_el is not None:
+        parts = []
+        head_rest = _ANSWER_HEAD.sub("", ans_el.get_text(" ", strip=True)).strip()
+        if head_rest:
+            parts.append(head_rest)
+        for sib in ans_el.find_next_siblings():
+            if sib.find(["h1"]) or (sib.name and sib.name.startswith("h") and not _ANSWER_HEAD.match(sib.get_text(" ", strip=True))):
+                break
+            t = _block_text(sib)
+            if re.match(r"^(contributions?|comments?|discussion|report)\b", t, re.I):
+                break
+            if t:
+                parts.append(t)
+        if not parts and ans_el.parent is not None:
+            t = _block_text(ans_el.parent)
+            parts.append(_ANSWER_HEAD.sub("", t, count=1).strip())
+        answer = "\n".join(p for p in parts if p).strip()
+    for sib in h1.find_next_siblings():
+        if sib is ans_el or (ans_el is not None and ans_el in sib.descendants):
+            break
+        if sib.select_one("span.uppercase"):
+            break
+        t = _block_text(sib)
+        if t and len(t) < 3000 and not _ANSWER_HEAD.match(t):
+            stem_parts.append(t)
+    stem = "\n".join(p for p in stem_parts if p).strip()
+    stem = clean(stem.replace("\n", " \x00 ")).replace(" \x00 ", "\n").replace("\x00", "\n")
+    image_url, data_uri, svg, _debug = _find_figure(soup, h1, None)
+    if image_url and image_url.startswith("//"):
+        image_url = "https:" + image_url
+    if image_url and image_url.startswith("/"):
+        image_url = "https://myschool.ng" + image_url
+    image_url = image_url or data_uri
+    return {"stem": stem, "answer": answer, "image_url": image_url,
+            "image_svg": svg if not image_url else None,
+            "figure_dependent": bool(_FIGURE_WORDS.search(stem)) and not image_url}
+
+
+def listing_url(slug, exam, year, page=1, kind="objective"):
+    """A myschool listing page; theory lists live under ``&type=theory``."""
+    u = f"{BASE}/{slug}?exam_type={exam}&exam_year={year}&page={page}"
+    return u + ("&type=theory" if kind == "theory" else "")
+
+
+def list_question_ids(slug, exam, year, session, max_pages=60, delay=0.6, kind="objective"):
     """Every question detail-page id for one subject/exam/year (paginated)."""
     ids, seen = [], set()
     for page in range(1, max_pages + 1):
-        html = fetch(f"{BASE}/{slug}?exam_type={exam}&exam_year={year}&page={page}", session)
+        html = fetch(listing_url(slug, exam, year, page, kind), session)
         if not html:
             break
         found = re.findall(rf"/classroom/{re.escape(slug)}/(\d+)\?exam_type={exam}", html)
@@ -1624,14 +1714,14 @@ def list_question_ids(slug, exam, year, session, max_pages=60, delay=0.6):
     return ids
 
 
-def list_ids_and_texts(slug, exam, year, session, max_pages=60, delay=0.6):
+def list_ids_and_texts(slug, exam, year, session, max_pages=60, delay=0.6, kind="objective"):
     """Like ``list_question_ids`` but also returns ``{qid: recommended-text}`` — the
     set-text name shown in the listing badge on each page. English has one novel a
     year (the same badge on every page); Literature's badge is the specific
     prose/drama/poetry text for that page, so the map is per-question."""
     ids, seen, texts = [], set(), {}
     for page in range(1, max_pages + 1):
-        html = fetch(f"{BASE}/{slug}?exam_type={exam}&exam_year={year}&page={page}", session)
+        html = fetch(listing_url(slug, exam, year, page, kind), session)
         if not html:
             break
         badge = _novel_from_listing_html(html)
@@ -1648,8 +1738,8 @@ def list_ids_and_texts(slug, exam, year, session, max_pages=60, delay=0.6):
     return ids, texts
 
 
-def question_url(slug, exam, year, qid):
-    return f"{BASE}/{slug}/{qid}?exam_type={exam}&exam_year={year}"
+def question_url(slug, exam, year, qid, kind="objective"):
+    return f"{BASE}/{slug}/{qid}?exam_type={exam}&exam_year={year}" + ("&type=theory" if kind == "theory" else "")
 
 
 def scrape_year(subject, exam, year, session=None, max_pages=60, delay=0.6,

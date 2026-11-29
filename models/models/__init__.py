@@ -292,6 +292,8 @@ def _ensure_student_exam_columns():
             statements.append("ALTER TABLE mock_jamb_exams ADD COLUMN source_mode VARCHAR(10) DEFAULT 'bank'")
         if 'eligible_levels' not in mj_cols:
             statements.append('ALTER TABLE mock_jamb_exams ADD COLUMN eligible_levels VARCHAR(200)')
+        if 'extra_bodies' not in mj_cols:
+            statements.append('ALTER TABLE mock_jamb_exams ADD COLUMN extra_bodies VARCHAR(40)')
     except Exception:
         pass
 
@@ -312,6 +314,10 @@ def _ensure_student_exam_columns():
             statements.append('ALTER TABLE mock_jamb_questions ADD COLUMN exam_year VARCHAR(8)')
         if 'needs_image' not in mq_cols:
             statements.append('ALTER TABLE mock_jamb_questions ADD COLUMN needs_image BOOLEAN DEFAULT 0')
+        if 'question_type' not in mq_cols:
+            statements.append("ALTER TABLE mock_jamb_questions ADD COLUMN question_type VARCHAR(10) DEFAULT 'objective'")
+        if 'answer_text' not in mq_cols:
+            statements.append('ALTER TABLE mock_jamb_questions ADD COLUMN answer_text TEXT')
     except Exception:
         pass
     try:

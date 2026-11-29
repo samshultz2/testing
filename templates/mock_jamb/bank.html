@@ -56,6 +56,13 @@
 .qb-acts form{margin:0}
 .qb-ic{width:2.1rem;height:2.1rem;padding:0;justify-content:center}
 .qb-passage{border:1px solid var(--border-color);border-radius:var(--rs-r,16px);background:var(--bg-card);overflow:hidden}
+.qb-tx.pre{white-space:pre-line}
+.qb-ans{margin:.55rem 0 0;border:1px solid var(--border-color);border-radius:10px;background:var(--gray-50,#f8fafc)}
+.qb-ans summary{cursor:pointer;padding:.5rem .75rem;font-weight:700;font-size:.85rem;color:var(--primary);list-style:none}
+.qb-ans summary::-webkit-details-marker{display:none}
+.qb-ans-b{padding:0 .75rem .7rem;font-size:.9rem;line-height:1.6;white-space:pre-line}
+.qb-ans-none{margin:.4rem 0 0;font-size:.82rem;color:var(--text-muted)}
+.qb-tag.theory{background:color-mix(in srgb,#7c3aed 12%,var(--bg-card));color:#7c3aed}
 .qb-phead{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin:.2rem .1rem -.2rem}.qb-phead h3{margin:0;font-size:1rem;display:flex;gap:.45rem;align-items:center}.qb-phead h3 i{color:var(--primary)}
 .qb-ph{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.75rem 1rem;background:var(--gray-50)}
 .qb-ph strong{flex:1;min-width:8rem}
@@ -182,6 +189,9 @@
     {% if filter_options %}
     <select name="exam_body" aria-label="Exam type"><option value="">Any exam</option>
       {% for b in filter_options.exam_bodies %}<option value="{{ b }}" {{ 'selected' if f_body == b }}>{{ b }}</option>{% endfor %}</select>
+    {% if has_theory or f_type %}<select name="qtype" aria-label="Question type"><option value="">Objective &amp; theory</option>
+      <option value="objective" {{ 'selected' if f_type == 'objective' }}>Objective only</option>
+      <option value="theory" {{ 'selected' if f_type == 'theory' }}>Theory only</option></select>{% endif %}
     <select name="year" aria-label="Year"><option value="">Any year</option>
       {% for y in filter_options.years %}<option value="{{ y }}" {{ 'selected' if f_year == y }}>{{ y }}</option>{% endfor %}</select>
     <select name="topic" id="fTopic" aria-label="Topic"><option value="">All topics</option>
@@ -190,7 +200,7 @@
       {% for st in ((filter_options.subtopics_by_topic or {}).get(f_topic) or filter_options.all_subtopics if f_topic else filter_options.all_subtopics) %}<option value="{{ st }}" {{ 'selected' if f_subtopic == st }}>{{ st }}</option>{% endfor %}</select>
     {% endif %}
     <label class="qb-search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><input type="search" name="q" value="{{ q_search or '' }}" placeholder="Search question text" aria-label="Search question text"></label>
-    {% if f_topic or f_subtopic or f_year or f_body or q_search %}
+    {% if f_topic or f_subtopic or f_year or f_body or f_type or q_search %}
     <a href="{{ url_for('mock_jamb.bank', subject_id=subject_id, section=section or none) }}" class="rs-btn ghost"><i class="fas fa-xmark" aria-hidden="true"></i> Clear</a>
     {% endif %}
   </form>
@@ -240,7 +250,7 @@
 {% macro pager_nav() -%}
 {% if pager and pager.pages > 1 %}
 <nav class="qb-pager" aria-label="Pages">
-  {% set args = {'subject_id': subject_id, 'section': section, 'q': q_search or none, 'topic': f_topic or none, 'subtopic': f_subtopic or none, 'year': f_year or none, 'exam_body': f_body or none} %}
+  {% set args = {'subject_id': subject_id, 'section': section, 'q': q_search or none, 'topic': f_topic or none, 'subtopic': f_subtopic or none, 'year': f_year or none, 'exam_body': f_body or none, 'qtype': f_type or none} %}
   {% if pager.prev %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank', page=pager.prev, **args) }}"><i class="fas fa-chevron-left" aria-hidden="true"></i> Prev</a>{% endif %}
   <span class="rs-muted" style="font-size:.84rem">Page {{ pager.page }} of {{ pager.pages }}</span>
   {% if pager.next %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank', page=pager.next, **args) }}">Next <i class="fas fa-chevron-right" aria-hidden="true"></i></a>{% endif %}
@@ -252,12 +262,18 @@
 <article class="qb-q">
   <span class="qb-n">{{ n }}</span>
   <div class="qb-body">
-    <div class="qb-tx">{{ q.question_text | question_html }}</div>
+    <div class="qb-tx{{ ' pre' if q.question_type == 'theory' }}">{{ q.question_text | question_html }}</div>
     {% if q.image_url %}{{ qfig(q.image_url, 'Figure for question ' ~ n, fix=url_for('mock_jamb.bank_edit_question', question_id=q.id)) }}{% endif %}
+    {% if q.question_type == 'theory' %}
+    {% if q.answer_text %}<details class="qb-ans"><summary><i class="fas fa-key" aria-hidden="true"></i> Model answer</summary><div class="qb-ans-b">{{ q.answer_text | question_html }}</div></details>
+    {% else %}<p class="qb-ans-none">No model answer saved.</p>{% endif %}
+    {% else %}
     <div class="qb-opts">
       {% for opt, val in q.options %}{% if val %}<div class="qb-opt {{ 'key' if q.correct_option == opt }}"><b>{{ opt }}</b><span>{{ val | question_html }}</span></div>{% endif %}{% endfor %}
     </div>
+    {% endif %}
     <div class="qb-meta">
+      {% if q.question_type == 'theory' %}<span class="qb-tag theory"><i class="fas fa-pen-nib" aria-hidden="true"></i> Theory</span>{% endif %}
       {% if q.section %}<span class="qb-tag sec">{{ q.section|replace('_',' ')|title }}</span>{% endif %}
       {% set _tl = qlabel(q) %}{% if _tl[0] %}<span class="qb-tag{{ ' warn' if _tl[0] == 'Not yet coded' }}">{{ _tl[0] }}{% if _tl[1] %} › {{ _tl[1] }}{% endif %}</span>{% endif %}
       {% if q.exam_body %}<span class="qb-tag">{{ q.exam_body }}</span>{% endif %}
@@ -449,10 +465,13 @@
     <summary><span class="ic"><i class="fas fa-cloud-arrow-down" aria-hidden="true"></i></span><span class="tt"><b>Download from myschool.ng</b><small>Pick subjects and years; it saves straight to the bank</small></span><i class="fas fa-chevron-right ch" aria-hidden="true"></i></summary>
     <div class="tb">
       <p>Downloads past questions for the ticked subjects across the chosen years, skipping duplicates. Each question is tagged with its section, topic and year. It runs in steps in your browser, so you can stop and resume at any time. Keep this tab open while it runs. Questions that <em>rely</em> on a diagram we can't fetch are saved but <strong>held out of exams</strong> until you add the picture.</p>
+      <p id="scSchoolNote" hidden><i class="fas fa-shield-halved" aria-hidden="true"></i> WAEC and NECO questions are saved to the bank tagged with their exam, and are <strong>not used in JAMB mocks</strong> unless you tick that exam on a mock's Paper blueprint page. Theory questions (with their model answers) never go into a JAMB mock.</p>
       <p><i class="fas fa-circle-info" aria-hidden="true"></i> myschool draws most diagrams with JavaScript, so this download rarely captures them. For diagram-heavy subjects, run the local <code>waec_scraper.py --images</code> and paste its output.</p>
       <div class="form-row" style="align-items:flex-end;">
         <div class="form-group"><label class="form-label" for="scExam">Exam</label>
           <select id="scExam" class="form-control"><option value="jamb">JAMB</option><option value="waec">WAEC</option><option value="neco">NECO</option><option value="post-utme">Post-UTME</option></select></div>
+        <div class="form-group" id="scKindWrap" hidden><label class="form-label" for="scKind">Questions</label>
+          <select id="scKind" class="form-control"><option value="objective">Objective</option><option value="theory">Theory</option><option value="both">Objective &amp; theory</option></select></div>
         <div class="form-group"><label class="form-label" for="scYearFrom">Start year</label>
           <input type="number" id="scYearFrom" class="form-control" value="2010" min="1990" max="2035"></div>
         <div class="form-group"><label class="form-label" for="scYearTo">End year</label>
@@ -511,7 +530,7 @@
             body: body || ('_csrf_token=' + encodeURIComponent(CSRF))}).then(function(r){ return r.json(); });
     }
     function counts(s){
-        var parts = [(s.added||0) + ' added'];
+        var parts = [(s.added||0) + ' added' + (s.theory ? ' (' + s.theory + ' theory)' : '')];
         if(s.duplicates) parts.push(s.duplicates + ' already banked');
         if(s.needs_image) parts.push(s.needs_image + ' need a figure (held for review)');
         if(s.skipped) parts.push(s.skipped + ' skipped');
@@ -582,8 +601,15 @@
             if(na && cb.checked) cb.checked = false;   // don't submit a subject that yields nothing
         });
     }
-    elExam.addEventListener('change', applyAvail);
-    applyAvail();
+    // Theory papers exist only for WAEC / NECO.
+    function applyKind(){
+        var school = elExam.value === 'waec' || elExam.value === 'neco';
+        document.getElementById('scKindWrap').hidden = !school;
+        document.getElementById('scSchoolNote').hidden = !school;
+        if (!school) document.getElementById('scKind').value = 'objective';
+    }
+    elExam.addEventListener('change', function(){ applyAvail(); applyKind(); });
+    applyAvail(); applyKind();
     document.getElementById('scAll').addEventListener('click', function(e){ e.preventDefault();
         box.querySelectorAll('.sc-lbl').forEach(function(lbl){
             var cb = lbl.querySelector('.sc-subj');
@@ -601,6 +627,7 @@
         var body = '_csrf_token=' + encodeURIComponent(CSRF)
             + '&subject_ids=' + encodeURIComponent(subs)
             + '&exam=' + encodeURIComponent(document.getElementById('scExam').value)
+            + '&kind=' + encodeURIComponent(document.getElementById('scKind').value)
             + '&year_from=' + encodeURIComponent(document.getElementById('scYearFrom').value || '')
             + '&year_to=' + encodeURIComponent(document.getElementById('scYearTo').value || '');
         elError.textContent = '';

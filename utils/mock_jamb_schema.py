@@ -51,6 +51,7 @@ def ensure_mock_jamb_schema():
             'novel_title': 'VARCHAR(150)',
             'source_mode': "VARCHAR(10) DEFAULT 'bank'",
             'eligible_levels': 'VARCHAR(200)',
+            'extra_bodies': 'VARCHAR(40)',
         }
         for col, ddl in add.items():
             if col not in ex:
@@ -66,6 +67,8 @@ def ensure_mock_jamb_schema():
             'image_not_needed': 'BOOLEAN DEFAULT 0',
             'syllabus_item_code': 'VARCHAR(60)',
             'syllabus_secondary_codes': 'VARCHAR(200)',
+            'question_type': "VARCHAR(10) DEFAULT 'objective'",
+            'answer_text': 'TEXT',
         }
         for col, ddl in add.items():
             if col not in mq:

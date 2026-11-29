@@ -53,12 +53,17 @@ def _blank_counters():
                 tables=0, images=0)
 
 
-def start_harvest(subjects, exam='jamb', year_min=None, year_max=None, max_pages=60):
+def start_harvest(subjects, exam='jamb', year_min=None, year_max=None, max_pages=60,
+                  kinds=('objective',)):
     """Begin (or restart) a harvest. ``subjects`` is a list of
     ``{'id': subject_id, 'name': subject_name}``. Years default to a sensible
-    JAMB span when unset. Returns the public state."""
+    JAMB span when unset. ``kinds``: 'objective' and/or 'theory' (theory only
+    exists for WAEC / NECO). Returns the public state."""
     from utils import myschool as ms
     exam = (exam or 'jamb').strip().lower()
+    kinds = [k for k in (kinds or ()) if k in ('objective', 'theory')] or ['objective']
+    if exam not in ('waec', 'neco'):
+        kinds = ['objective']
     y1 = int(year_min) if year_min else 2001
     y2 = int(year_max) if year_max else timeutil.now().year - 1
     if y1 > y2:
@@ -68,11 +73,12 @@ def start_harvest(subjects, exam='jamb', year_min=None, year_max=None, max_pages
     for s in subjects:
         slug = ms.subject_slug(s['name'])
         for y in years:
-            cells.append({'subject_id': s['id'], 'subject': s['name'],
-                          'slug': slug, 'year': y})
+            for k in kinds:
+                cells.append({'subject_id': s['id'], 'subject': s['name'],
+                              'slug': slug, 'year': y, 'kind': k})
     state = {
         'status': 'running' if cells else 'done',
-        'exam': exam, 'cells': cells, 'ci': 0, 'ids': None,
+        'exam': exam, 'kinds': kinds, 'cells': cells, 'ci': 0, 'ids': None,
         'max_pages': int(max_pages), 'current': None,
         'per_subject': {}, 'found': {}, 'last_error': '',
         'subjects': sorted({c['subject'] for c in cells}),
@@ -165,9 +171,13 @@ def _process_one(cell, qid, state, session):
             subject_id=sid, source='myschool', source_ref=str(qid)).first():
         state['duplicates'] += 1
         return
-    html = ms.fetch(ms.question_url(cell['slug'], state['exam'], cell['year'], qid), session)
+    kind = cell.get('kind') or 'objective'
+    html = ms.fetch(ms.question_url(cell['slug'], state['exam'], cell['year'], qid, kind), session)
     if not html:
         state['skipped'] += 1
+        return
+    if kind == 'theory':
+        _save_theory(cell, qid, state, html)
         return
     p = ms.parse_detail(html)
     if not p:
@@ -245,6 +255,42 @@ def _process_one(cell, qid, state, session):
         state['tables'] += 1
 
 
+def _save_theory(cell, qid, state, html):
+    """Store one WAEC / NECO theory question (no options; model answer kept).
+    It is tagged with its exam and type, so a JAMB mock never draws it."""
+    from models import db, MockJAMBQuestion
+    from sqlalchemy import func
+    from utils import myschool as ms
+    p = ms.parse_theory(html)
+    if not p or not p.get('stem'):
+        state['skipped'] += 1
+        return
+    sid = cell['subject_id']
+    try:
+        _sec, top, sub = ms.classify(cell['subject'], p['stem'], year=cell['year'])
+    except Exception:
+        top, sub = None, None
+    image_url = _rehost_image(p['image_url']) if p.get('image_url') else None
+    if image_url:
+        state['images'] += 1
+    needs_image = bool(p.get('figure_dependent')) and not image_url
+    base = (db.session.query(func.coalesce(func.max(MockJAMBQuestion.order), 0))
+            .filter(MockJAMBQuestion.mock_exam_id.is_(None),
+                    MockJAMBQuestion.subject_id == sid).scalar())
+    db.session.add(MockJAMBQuestion(
+        mock_exam_id=None, subject_id=sid, section=None, question_type='theory',
+        exam_body=_exam_body(state.get('exam')),
+        question_text=p['stem'], answer_text=p.get('answer') or None,
+        marks=1, topic=_cap(top, 100), subtopic=_cap(sub, 120),
+        exam_year=_cap(str(cell['year']), 8),
+        source='myschool', source_ref=_cap(str(qid), 40), image_url=_cap(image_url, 300),
+        needs_image=needs_image, order=base + 1))
+    db.session.commit()
+    state['added'] += 1
+    state['theory'] = state.get('theory', 0) + 1
+    state['per_subject'][cell['subject']] = state['per_subject'].get(cell['subject'], 0) + 1
+
+
 def harvest_step(max_questions=6):
     """Advance the harvest by up to ``max_questions`` questions. Returns the
     public state. Safe to call repeatedly from the browser chunker."""
@@ -266,14 +312,15 @@ def harvest_step(max_questions=6):
                 # (English: the novel; Literature: the prose/drama/poetry text, which
                 # varies by page) — capture it per question so the right title tags
                 # each question.
-                if ms.norm_subject(cell['subject']) in ('english language', 'literature in english'):
+                kind = cell.get('kind') or 'objective'
+                if kind == 'objective' and ms.norm_subject(cell['subject']) in ('english language', 'literature in english'):
                     state['ids'], cell['texts'] = ms.list_ids_and_texts(
                         cell['slug'], state['exam'], cell['year'], session,
                         max_pages=state.get('max_pages', 60), delay=0.3)
                 else:
                     state['ids'] = ms.list_question_ids(
                         cell['slug'], state['exam'], cell['year'], session,
-                        max_pages=state.get('max_pages', 60), delay=0.3)
+                        max_pages=state.get('max_pages', 60), delay=0.3, kind=kind)
                 found = state.setdefault('found', {})
                 found[cell['subject']] = found.get(cell['subject'], 0) + len(state['ids'])
             if not state['ids']:
@@ -332,6 +379,7 @@ def _public(state):
         'skipped': state.get('skipped', 0),
         'needs_image': state.get('needs_image', 0),
         'tables': state.get('tables', 0), 'images': state.get('images', 0),
+        'theory': state.get('theory', 0), 'kinds': state.get('kinds') or ['objective'],
         'current': state.get('current'), 'per_subject': state.get('per_subject', {}),
         'empty_subjects': empty,
         'last_error': state.get('last_error', ''), 'updated_at': state.get('updated_at'),

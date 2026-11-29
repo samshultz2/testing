@@ -62,12 +62,40 @@ def _exam_owns_questions(exam):
     return result
 
 
+# School-exam question banks (WAEC, NECO) live in the same bank but are kept
+# out of a JAMB mock unless the mock names them in ``extra_bodies``.
+SCHOOL_EXAM_BODIES = ('WAEC', 'NECO')
+
+
+def extra_bodies(exam):
+    """The other exams (upper-case) whose objective questions this mock may use."""
+    raw = (getattr(exam, 'extra_bodies', None) or '') if exam is not None else ''
+    return {b.strip().upper() for b in raw.split(',') if b.strip()}
+
+
+def jamb_usable(model, exam=None):
+    """Bank questions a JAMB paper may draw: never theory (it has no options to
+    answer on a CBT), and never WAEC / NECO questions unless ``exam`` opts in."""
+    from sqlalchemy import and_, func, or_
+    allowed_extra = extra_bodies(exam)
+    blocked = [b for b in SCHOOL_EXAM_BODIES if b not in allowed_extra]
+    conds = [or_(model.question_type.is_(None), model.question_type != 'theory')]
+    if blocked:
+        conds.append(or_(model.exam_body.is_(None),
+                         func.upper(model.exam_body).notin_(blocked)))
+    return and_(*conds)
+
+
 def _pool_condition(model, exam):
     """Rows visible to this mock: its own authored rows if it is a legacy mock,
     otherwise the shared bank (mock_exam_id NULL). The two are never mixed, so a
-    legacy mock is unaffected by the bank and vice-versa."""
+    legacy mock is unaffected by the bank and vice-versa. From the bank, a mock
+    only sees JAMB-usable questions (see ``jamb_usable``)."""
     if _exam_owns_questions(exam):
         return model.mock_exam_id == exam.id
+    if hasattr(model, 'question_type'):
+        from sqlalchemy import and_
+        return and_(model.mock_exam_id.is_(None), jamb_usable(model, exam))
     return model.mock_exam_id.is_(None)
 
 
