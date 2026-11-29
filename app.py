@@ -478,16 +478,7 @@ def create_app(config_class=None):
 
     _static_mtimes = {}
 
-    @app.url_defaults
-    def _version_static_urls(endpoint, values):
-        """Every url_for('static', ...) gets ?v=<mtime>, so templates that
-        don't use bundle_url() still get year-long immutable caching (a changed
-        file gets a new URL). Cached per process: a deploy restarts it."""
-        if endpoint != 'static' or 'v' in values:
-            return
-        fn = values.get('filename')
-        if not fn:
-            return
+    def _static_v(fn):
         v = _static_mtimes.get(fn)
         if v is None:
             try:
@@ -496,8 +487,25 @@ def create_app(config_class=None):
                 v = 0
             if os.environ.get('POSYHUB_TESTING') != '1' and not app.debug:
                 _static_mtimes[fn] = v
-        if v:
-            values['v'] = v
+        return v
+
+    from flask import url_for as _flask_url_for
+
+    def _template_url_for(endpoint, **values):
+        """Templates' url_for: every static file gets ?v=<mtime>, so pages that
+        don't use bundle_url() still get year-long immutable caching (a changed
+        file gets a new URL). Only templates: URLs built in Python (uploaded
+        pictures saved to the database, logo links that add their own ?v=)
+        stay plain. Uploads are never versioned."""
+        if endpoint == 'static' and 'v' not in values:
+            fn = values.get('filename') or ''
+            if fn and not fn.startswith('uploads/'):
+                v = _static_v(fn)
+                if v:
+                    values['v'] = v
+        return _flask_url_for(endpoint, **values)
+
+    app.jinja_env.globals['url_for'] = _template_url_for
 
     # Background jobs (scheduled-message dispatch + daily backup) run in-process
     # by default — correct for a single worker. When scaling to multiple gunicorn
@@ -574,10 +582,7 @@ def create_app(config_class=None):
             rebuilt JS/CSS bundle busts browser, service-worker and CDN caches on
             the next deploy instead of serving a stale copy."""
             import os
-            from flask import url_for as _url_for
-            # url_for('static') is versioned by _version_static_urls; when
-            # testing, the mtime is re-read on every call (not cached).
-            return _url_for('static', filename=filename)
+            return _template_url_for('static', filename=filename)
 
         def _password_rules():
             """The server's password policy, for the live checklist on the
