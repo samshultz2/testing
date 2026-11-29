@@ -48,7 +48,7 @@ a.cb-tag:hover{text-decoration:none;filter:brightness(.95)}
 .cb-list .qsel-item.picked{background:color-mix(in srgb,var(--primary) 7%,var(--bg-card))}
 .cb-ic{width:2.2rem;height:2.2rem;padding:0;justify-content:center}
 .cb-pager{display:flex;gap:.5rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:.9rem;border-top:1px solid var(--border-light,var(--border-color));font-size:.85rem;color:var(--text-muted)}
-.cb-add{border:1px solid var(--border-color);border-radius:var(--rs-r,16px);background:var(--bg-card);overflow:hidden;scroll-margin-top:5rem}
+.cb-add{border:1px solid var(--border-color);border-radius:var(--rs-r,16px);background:var(--bg-card);overflow:clip;scroll-margin-top:5rem}
 .cb-add>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem}
 .cb-add>summary::-webkit-details-marker{display:none}
 .cb-add>summary .ic{width:2.3rem;height:2.3rem;border-radius:11px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--primary) 11%,var(--bg-card));color:var(--primary);flex:none}
@@ -74,7 +74,7 @@ a.cb-tag:hover{text-decoration:none;filter:brightness(.95)}
   .cb-search{flex-basis:100%}
   .cb-seg{width:100%}
   .cb-seg a{flex:1;justify-content:center;padding:0 .4rem}
-  .cb-foot{position:sticky;bottom:0;background:var(--bg-card);margin:0 -1rem -1rem;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom))}
+  .cb-foot{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));background:var(--bg-card);margin:0 -1rem -1rem;padding:.75rem 1rem}   /* above the bottom nav */
   .cb-foot .rs-btn{flex:1}
 }
 </style>

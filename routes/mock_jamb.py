@@ -1865,6 +1865,103 @@ def _batch_view(job):
             'in_progress': running, 'stage': stage, 'checked_ago': ago}
 
 
+def _uncoded_q(subject_id):
+    """Stand-alone, non-Novel bank questions of a subject with no syllabus code
+    (the ones the AI retag works on and the analytics show as 'Not yet coded')."""
+    return MockJAMBQuestion.query.filter(
+        MockJAMBQuestion.subject_id == subject_id,
+        MockJAMBQuestion.mock_exam_id.is_(None),
+        MockJAMBQuestion.passage_id.is_(None),
+        (MockJAMBQuestion.section.is_(None)) | (MockJAMBQuestion.section != 'novel'),
+        (MockJAMBQuestion.syllabus_item_code.is_(None)) | (MockJAMBQuestion.syllabus_item_code == ''))
+
+
+@mock_jamb_bp.route('/bank/uncoded')
+@login_required
+def bank_uncoded():
+    """Every subject's questions still without a syllabus code, in one place:
+    tick several and give them a syllabus item together."""
+    from models import MockJAMBSyllabus
+    from utils.coded_topics import coded_tree
+    coded_ids = [s for (s,) in db.session.query(MockJAMBSyllabus.subject_id).all()]
+    subjects = (Subject.query.filter(Subject.id.in_(coded_ids or [-1])).order_by(Subject.name).all())
+    counts = {}
+    if coded_ids:
+        for sid, n in (db.session.query(MockJAMBQuestion.subject_id, func.count(MockJAMBQuestion.id))
+                       .filter(MockJAMBQuestion.subject_id.in_(coded_ids),
+                               MockJAMBQuestion.mock_exam_id.is_(None),
+                               MockJAMBQuestion.passage_id.is_(None),
+                               (MockJAMBQuestion.section.is_(None)) | (MockJAMBQuestion.section != 'novel'),
+                               (MockJAMBQuestion.syllabus_item_code.is_(None))
+                               | (MockJAMBQuestion.syllabus_item_code == ''))
+                       .group_by(MockJAMBQuestion.subject_id).all()):
+            counts[sid] = n
+    subject_id = request.args.get('subject_id', type=int)
+    if not subject_id or subject_id not in coded_ids:
+        subject_id = max(counts, key=counts.get) if counts else (subjects[0].id if subjects else None)
+    subject = db.session.get(Subject, subject_id) if subject_id else None
+    year = (request.args.get('year') or '').strip() or None
+    search = (request.args.get('q') or '').strip()
+    page = max(1, request.args.get('page', 1, type=int))
+    pagination, years, tree = None, [], []
+    if subject:
+        q = _uncoded_q(subject.id)
+        years = sorted({(y or '').strip() for (y,) in q.with_entities(MockJAMBQuestion.exam_year).distinct()
+                        if (y or '').strip()}, reverse=True)
+        if year:
+            q = q.filter(MockJAMBQuestion.exam_year == year)
+        if search:
+            q = q.filter(MockJAMBQuestion.question_text.ilike(like_term(search), escape='\\'))
+        pagination = q.order_by(MockJAMBQuestion.exam_year.desc(), MockJAMBQuestion.id).paginate(
+            page=page, per_page=25, error_out=False)
+        tree = coded_tree(subject.id)
+    return render_template('mock_jamb/bank_uncoded.html', subjects=subjects, counts=counts,
+                           subject=subject, subject_id=subject_id, year=year, years=years, search=search,
+                           pagination=pagination, questions=(pagination.items if pagination else []),
+                           tree=tree, total_uncoded=sum(counts.values()))
+
+
+@mock_jamb_bp.route('/bank/uncoded/assign', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_uncoded_assign():
+    """Give the ticked questions one syllabus item: its code, its topic names
+    and (by the usual rules) its paper section."""
+    from utils.mock_bank_coded_retag import coded_nodes, place_section
+    from utils.coded_topics import label_maps
+    from utils.jamb_blueprint import sections_for
+    subject_id = request.form.get('subject_id', type=int)
+    subject = db.session.get(Subject, subject_id) if subject_id else None
+    back = url_for('mock_jamb.bank_uncoded', subject_id=subject_id or '',
+                   year=request.form.get('year') or None, q=request.form.get('q') or None,
+                   page=request.form.get('page') or None)
+    code = (request.form.get('code') or '').strip()
+    ids = [int(x) for x in request.form.getlist('ids') if str(x).isdigit()]
+    if not subject or not ids or not code:
+        flash('Tick at least one question and choose a syllabus item.', 'error')
+        return redirect(back)
+    by_code, _s = coded_nodes(subject.id)
+    node = by_code.get(code)
+    if node is None:
+        flash('That syllabus item is not in this subject\'s syllabus.', 'error')
+        return redirect(back)
+    by_id = {n.id: n for n in by_code.values()}
+    valid = {x['section'] for x in sections_for(subject.name)}
+    topic, item = label_maps({subject.id})[0].get(subject.id, {}).get(code, (node.name, None))
+    rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(ids),
+                                         MockJAMBQuestion.subject_id == subject.id,
+                                         MockJAMBQuestion.mock_exam_id.is_(None)).all()
+    for q in rows:
+        q.syllabus_item_code = code
+        q.topic = (topic or '')[:100] or None
+        q.subtopic = (item or '')[:120] or None
+        place_section(q, subject.name, node, by_id, valid)
+    db.session.commit()
+    flash(f'Coded {len(rows)} {subject.name} question{"" if len(rows) == 1 else "s"} as '
+          f'{topic}{" › " + item if item else ""}.', 'success')
+    return redirect(back)
+
+
 @mock_jamb_bp.route('/bank/analytics')
 @login_required
 def bank_analytics():

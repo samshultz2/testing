@@ -33,6 +33,7 @@
 .qsel-all{display:inline-flex;align-items:center;gap:.45rem;margin:0;font-size:.85rem;font-weight:600;cursor:pointer}
 .qsel-all input,.qsel-box{width:20px;height:20px;accent-color:var(--primary);cursor:pointer;margin:0;flex:none}
 .qsel-n{flex:1;font-size:.88rem;min-width:7rem}
+:has(> .qsel-wrap){overflow:clip!important}
 .qsel-wrap.on{position:sticky;top:var(--header-height,60px);z-index:6;background:color-mix(in srgb,var(--primary) 6%,var(--bg-card))}
 .qsel-box{display:none}
 [data-qsel].on .qsel-box{display:inline-block}

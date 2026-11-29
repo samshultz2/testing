@@ -24,7 +24,7 @@
 .ci-tips code{white-space:nowrap;font-size:.78rem;background:var(--gray-100);border-radius:5px;padding:.05rem .3rem}
 @media (max-width:900px){.ci-grid{grid-template-columns:1fr}}
 @media (max-width:759px){
-  .ci-foot{position:sticky;bottom:0;background:var(--bg-card);margin:1rem -1.1rem -1rem;padding:.75rem 1.1rem calc(.75rem + env(safe-area-inset-bottom));border-radius:0 0 var(--rs-r) var(--rs-r)}
+  .ci-foot{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));background:var(--bg-card);margin:1rem -1.1rem -1rem;padding:.75rem 1.1rem;border-radius:0 0 var(--rs-r) var(--rs-r)}   /* above the bottom nav */
   .ci-foot .rs-btn{flex:1}
 }
 </style>

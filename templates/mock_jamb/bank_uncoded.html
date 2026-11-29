@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_nav with context %}
+{% block title %}Not yet coded — Mock JAMB - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('mock_jamb.index') }}">Mock JAMB</a> / <a href="{{ url_for('mock_jamb.bank') }}">Question bank</a> / <span>Not yet coded</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.uc-chips{display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;max-width:100%;padding:.1rem 0}
+.uc-chips::-webkit-scrollbar{display:none}
+.uc-chip{flex:none;border:1px solid var(--border-color);background:var(--bg-card);border-radius:999px;padding:.4rem .85rem;font-size:.8rem;font-weight:650;color:var(--text-secondary);white-space:nowrap;text-decoration:none}
+.uc-chip:hover{border-color:var(--primary);color:var(--primary);text-decoration:none}
+.uc-chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.uc-chip em{font-style:normal;margin-left:.35rem;font-variant-numeric:tabular-nums;opacity:.75}
+.uc-chip.zero em{opacity:.45}
+.uc-filter{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.uc-search{flex:1 1 240px;display:flex;align-items:center;gap:.45rem;border:1px solid var(--border-color);border-radius:12px;padding:0 .75rem;background:var(--bg-card);color:var(--text-muted);height:42px}
+.uc-search input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:.88rem;color:var(--text-primary);outline:none}
+.uc-filter select{flex:0 1 160px;min-width:0;height:42px;border:1px solid var(--border-color);border-radius:12px;padding:0 .7rem;background:var(--bg-card);color:var(--text-primary);font:inherit;font-size:.86rem}
+/* assign bar */
+.uc-bar{position:sticky;top:var(--header-height,60px);z-index:6;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--border-light,var(--border-color));background:color-mix(in srgb,var(--primary) 5%,var(--bg-card))}
+.uc-all{display:inline-flex;align-items:center;gap:.45rem;margin:0;font-size:.85rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.uc-all input,.uc-box{width:20px;height:20px;accent-color:var(--primary);cursor:pointer;margin:0;flex:none}
+.uc-n{font-size:.88rem;font-weight:700;min-width:6.5rem}
+.uc-bar select{flex:1 1 200px;min-width:0;height:40px;border:1px solid var(--border-color);border-radius:10px;padding:0 .6rem;background:var(--bg-card);color:var(--text-primary);font:inherit;font-size:.85rem}
+.uc-bar select:disabled{opacity:.55}
+/* list */
+.rs-card.flush.uc-card{overflow:clip}   /* clip, but stay out of the sticky bar's way */
+.uc-list{display:flex;flex-direction:column}
+.uc-q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;padding:.85rem 1rem;border-top:1px solid var(--border-light,var(--border-color));cursor:pointer}
+.uc-q:first-child{border-top:0}
+.uc-q.picked{background:color-mix(in srgb,var(--primary) 7%,var(--bg-card))}
+.uc-q .uc-box{margin-top:.2rem}
+.uc-tx{font-weight:600;font-size:.92rem;line-height:1.55;overflow-wrap:anywhere}
+.uc-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .9rem;margin-top:.4rem;font-size:.82rem;color:var(--text-secondary)}
+.uc-opts .key{color:var(--success);font-weight:700}
+.uc-meta{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+.uc-tag{font-size:.7rem;font-weight:650;border-radius:999px;padding:.13rem .5rem;background:var(--gray-100);color:var(--text-secondary);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.uc-tag.hint{background:color-mix(in srgb,var(--warning) 12%,var(--bg-card));color:#a16207}
+.uc-pager{display:flex;gap:.5rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:.9rem;border-top:1px solid var(--border-light,var(--border-color));font-size:.85rem;color:var(--text-muted)}
+.uc-ai{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;border:1px solid var(--border-color);border-radius:16px;padding:.75rem 1rem;background:var(--bg-card);font-size:.86rem}
+.uc-ai i{color:var(--primary)}
+.uc-ai span{flex:1 1 240px;color:var(--text-secondary)}
+@media (max-width:759px){
+  .uc-filter select{flex:1 1 100%}
+  /* on a phone the assign bar is fixed just above the app's bottom nav */
+  .uc-bar{position:fixed;left:0;right:0;top:auto;bottom:calc(68px + env(safe-area-inset-bottom));z-index:950;
+          border-top:1px solid var(--border-color);border-bottom:0;box-shadow:0 -8px 24px rgba(15,23,42,.1);
+          background:var(--bg-card);padding:.6rem .75rem;gap:.45rem}
+  .uc-all{order:1}
+  .uc-n{order:2;flex:1 1 auto;min-width:0}
+  .uc-bar .rs-btn{order:3;height:38px;padding:0 .9rem}
+  .uc-bar select{order:4;flex:1 1 calc(50% - .25rem);height:38px;font-size:.82rem}
+  .rs-card.flush.uc-card{padding-bottom:120px}      /* room to scroll the last question above the bar */
+  .uc-opts{grid-template-columns:1fr}
+}
+</style>
+{% endblock %}
+{% block content %}
+{% set can_edit = can_write_sub('external_exams', 'mock_jamb_bank_edit') %}
+<div class="rs bx">
+  {% call bx_head('fa-tags', 'Not yet coded', (total_uncoded ~ ' question' ~ ('' if total_uncoded == 1 else 's') ~ ' across all subjects still need a syllabus item') if total_uncoded else 'Every question in a coded subject has its syllabus item') %}
+    <a href="{{ url_for('mock_jamb.bank_syllabus', subject_id=subject_id or '') }}" class="rs-btn ghost"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span class="rs-hide-sm">AI retag</span></a>
+  {% endcall %}
+  <div class="no-print">{{ mj_nav('uncoded') }}</div>
+
+  {% if not subjects %}
+  <div class="rs-blank"><span><i class="fas fa-list-ol" aria-hidden="true"></i></span>
+    <h3>No coded syllabus imported yet</h3><p>Import a subject's coded syllabus on the Syllabus page first.</p>
+    <a class="rs-btn primary" href="{{ url_for('mock_jamb.bank_syllabus') }}">Open Syllabus</a></div>
+  {% else %}
+  <nav class="uc-chips" aria-label="Subjects">
+    {% for s in subjects %}{% set n = counts.get(s.id, 0) %}
+    <a class="uc-chip {{ 'on' if s.id == subject_id }} {{ 'zero' if not n }}" href="{{ url_for('mock_jamb.bank_uncoded', subject_id=s.id) }}">{{ s.name }}<em>{{ n }}</em></a>
+    {% endfor %}
+  </nav>
+
+  {% if subject %}
+  {% set n_here = counts.get(subject.id, 0) %}
+  <div class="uc-ai"><i class="fas fa-circle-info" aria-hidden="true"></i>
+    <span>{% if n_here %}These {{ n_here }} {{ subject.name }} question{{ '' if n_here == 1 else 's' }} have no syllabus item. The AI marked some as outside the syllabus; others were never sent. Tick the ones that belong together and code them below, or send the rest through the AI again.{% else %}All {{ subject.name }} questions are coded.{% endif %}</span>
+    {% if n_here %}<a class="rs-btn sm" href="{{ url_for('mock_jamb.bank_syllabus', subject_id=subject.id) }}"><i class="fas fa-robot" aria-hidden="true"></i> Retag the rest with AI</a>{% endif %}
+  </div>
+
+  {% if n_here %}
+  <form method="GET" class="uc-filter" role="search">
+    <input type="hidden" name="subject_id" value="{{ subject.id }}">
+    <label class="uc-search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" name="q" value="{{ search }}" placeholder="Search question text" aria-label="Search question text" enterkeyhint="search"></label>
+    {% if years %}<select name="year" aria-label="Year" data-autosubmit><option value="">All years</option>
+      {% for y in years %}<option value="{{ y }}" {{ 'selected' if y == year }}>{{ y }}</option>{% endfor %}</select>{% endif %}
+  </form>
+  {% endif %}
+
+  {% if questions %}
+  <section class="rs-card flush uc-card" aria-label="Questions without a syllabus item">
+    <form method="post" action="{{ url_for('mock_jamb.bank_uncoded_assign') }}" id="ucForm">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="subject_id" value="{{ subject.id }}">
+      {% if year %}<input type="hidden" name="year" value="{{ year }}">{% endif %}
+      {% if search %}<input type="hidden" name="q" value="{{ search }}">{% endif %}
+      {% if pagination.page > 1 %}<input type="hidden" name="page" value="{{ pagination.page }}">{% endif %}
+      {% if can_edit %}
+      <div class="uc-bar">
+        <label class="uc-all"><input type="checkbox" id="ucAll"> All on page</label>
+        <b class="uc-n" id="ucN" aria-live="polite">None ticked</b>
+        <select id="ucTopic" aria-label="Syllabus topic"><option value="">Syllabus topic…</option>
+          {% for t in tree %}<option value="{{ loop.index0 }}">{{ t.title }}</option>{% endfor %}</select>
+        <select name="code" id="ucItem" aria-label="Syllabus item" disabled><option value="">Item…</option></select>
+        <button type="submit" class="rs-btn primary" id="ucGo" disabled><i class="fas fa-tag" aria-hidden="true"></i> <span>Code</span></button>
+      </div>
+      {% endif %}
+      <div class="uc-list">
+        {% for q in questions %}
+        <article class="uc-q">
+          {% if can_edit %}<input type="checkbox" class="uc-box" name="ids" value="{{ q.id }}" aria-label="Select question {{ q.id }}">{% endif %}
+          <div style="min-width:0">
+            <div class="uc-tx">{{ q.question_text | question_html }}</div>
+            <div class="uc-opts">{% for opt, val in q.options %}{% if val %}<span class="{{ 'key' if q.correct_option == opt }}">{{ opt }}. {{ val | question_html }}</span>{% endif %}{% endfor %}</div>
+            <div class="uc-meta">
+              {% if q.exam_year %}<span class="uc-tag">{{ q.exam_year }}</span>{% endif %}
+              {% if q.exam_body %}<span class="uc-tag">{{ q.exam_body }}</span>{% endif %}
+              {% if q.section %}<span class="uc-tag">{{ q.section|replace('_', ' ')|title }}</span>{% endif %}
+              {% if q.topic %}<span class="uc-tag hint" title="Topic it was downloaded with">was: {{ q.topic }}</span>{% endif %}
+              {% if can_edit %}<a class="uc-tag" href="{{ url_for('mock_jamb.bank_edit_question', question_id=q.id) }}">Edit</a>{% endif %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </form>
+    {% if pagination.pages > 1 %}
+    {% set args = {'subject_id': subject.id, 'year': year or none, 'q': search or none} %}
+    <nav class="uc-pager" aria-label="Pages">
+      {% if pagination.has_prev %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank_uncoded', page=pagination.prev_num, **args) }}"><i class="fas fa-chevron-left" aria-hidden="true"></i> Prev</a>{% endif %}
+      <span>Page {{ pagination.page }} of {{ pagination.pages }} · {{ pagination.total }} question{{ '' if pagination.total == 1 else 's' }}</span>
+      {% if pagination.has_next %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank_uncoded', page=pagination.next_num, **args) }}">Next <i class="fas fa-chevron-right" aria-hidden="true"></i></a>{% endif %}
+    </nav>
+    {% endif %}
+  </section>
+  {% elif n_here %}
+  <div class="rs-blank"><span><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span><h3>No questions match</h3>
+    <p>Try another search or year.</p><a class="rs-btn" href="{{ url_for('mock_jamb.bank_uncoded', subject_id=subject.id) }}">Clear filters</a></div>
+  {% endif %}
+  {% endif %}
+  {% endif %}
+</div>
+<script type="application/json" id="ucTree">{{ tree|tojson }}</script>
+<script nonce="{{ csp_nonce }}">
+(function () {
+  var form = document.getElementById('ucForm'); if (!form) return;
+  var tree = JSON.parse(document.getElementById('ucTree').textContent || '[]');
+  var all = document.getElementById('ucAll'), n = document.getElementById('ucN');
+  var topic = document.getElementById('ucTopic'), item = document.getElementById('ucItem'), go = document.getElementById('ucGo');
+  var boxes = [].slice.call(form.querySelectorAll('.uc-box'));
+  function sync() {
+    var k = boxes.filter(function (b) { return b.checked; }).length;
+    boxes.forEach(function (b) { b.closest('.uc-q').classList.toggle('picked', b.checked); });
+    if (n) n.textContent = k ? k + ' ticked' : 'None ticked';
+    if (all) { all.checked = k && k === boxes.length; all.indeterminate = k > 0 && k < boxes.length; }
+    if (go) {
+      go.disabled = !(k && item && item.value);
+      go.querySelector('span').textContent = k ? 'Code ' + k : 'Code';
+      var label = item && item.value ? item.options[item.selectedIndex].text : '';
+      form.setAttribute('data-confirm', 'Give ' + k + ' question' + (k === 1 ? '' : 's') + ' the syllabus item "' + label + '"?');
+    }
+  }
+  if (topic) topic.addEventListener('change', function () {
+    var t = tree[parseInt(topic.value, 10)];
+    item.innerHTML = '';
+    if (!t) { item.disabled = true; item.add(new Option('Item…', '')); sync(); return; }
+    var subs = t.subtopics || [];
+    if (!subs.length) item.add(new Option(t.title, t.id));            // a topic with no items is itself the item
+    else { item.add(new Option('Item…', '')); subs.forEach(function (s) { item.add(new Option(s.title, s.id)); }); }
+    item.disabled = false; sync();
+  });
+  if (item) item.addEventListener('change', sync);
+  if (all) all.addEventListener('change', function () { boxes.forEach(function (b) { b.checked = all.checked; }); sync(); });
+  form.addEventListener('change', function (e) { if (e.target.classList.contains('uc-box')) sync(); });
+  // tap anywhere on a question to tick it (not on links)
+  form.addEventListener('click', function (e) {
+    var row = e.target.closest('.uc-q'); if (!row || e.target.closest('a') || e.target.classList.contains('uc-box')) return;
+    var b = row.querySelector('.uc-box'); if (b) { b.checked = !b.checked; sync(); }
+  });
+  sync();
+})();
+</script>
+{% endblock %}

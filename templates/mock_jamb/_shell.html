@@ -8,14 +8,15 @@
   <a href="{{ url_for('mock_jamb.analytics') }}" class="{{ 'on' if active == 'analytics' }}"><i class="fas fa-chart-column" aria-hidden="true"></i><span>Analytics</span></a>
   <a href="{{ url_for('mock_jamb.trends') }}" class="{{ 'on' if active == 'trends' }}"><i class="fas fa-chart-line" aria-hidden="true"></i><span>Progress trends</span></a>
   <a href="{{ url_for('mock_jamb.validation') }}" class="{{ 'on' if active == 'validation' }}"><i class="fas fa-bullseye" aria-hidden="true"></i><span>Validation</span></a>
-  <a href="{{ url_for('mock_jamb.bank') }}" class="{{ 'on' if active in ('bank', 'syllabus', 'topics', 'images', 'mastery') }}"><i class="fas fa-database" aria-hidden="true"></i><span>Question bank</span></a>
+  <a href="{{ url_for('mock_jamb.bank') }}" class="{{ 'on' if active in ('bank', 'syllabus', 'topics', 'images', 'mastery', 'uncoded') }}"><i class="fas fa-database" aria-hidden="true"></i><span>Question bank</span></a>
 </nav>
-{% if active in ('bank', 'syllabus', 'topics', 'images', 'mastery') %}
+{% if active in ('bank', 'syllabus', 'topics', 'images', 'mastery', 'uncoded') %}
 <nav class="sl-sub" aria-label="Question bank">
   <a href="{{ url_for('mock_jamb.bank') }}" class="{{ 'on' if active == 'bank' }}"><i class="fas fa-database" aria-hidden="true"></i> Questions</a>
   <a href="{{ url_for('mock_jamb.bank_syllabus') }}" class="{{ 'on' if active == 'syllabus' }}"><i class="fas fa-list-ol" aria-hidden="true"></i> Syllabus</a>
   <a href="{{ url_for('mock_jamb.bank_analytics') }}" class="{{ 'on' if active == 'topics' }}"><i class="fas fa-chart-pie" aria-hidden="true"></i> Topic analytics</a>
   <a href="{{ url_for('mock_jamb.mastery') }}" class="{{ 'on' if active == 'mastery' }}"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Topic mastery</a>
+  <a href="{{ url_for('mock_jamb.bank_uncoded') }}" class="{{ 'on' if active == 'uncoded' }}"><i class="fas fa-tags" aria-hidden="true"></i> Not yet coded</a>
   <a href="{{ url_for('mock_jamb.bank_needs_images') }}" class="{{ 'on' if active == 'images' }}"><i class="fas fa-image" aria-hidden="true"></i> Needs images</a>
 </nav>
 {% endif %}
