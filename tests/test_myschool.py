@@ -831,3 +831,15 @@ def test_restore_underlines(app):
         assert db.session.get(Q, a.id).question_text.endswith('b[u]ea[/u]t')
         assert '[u]' not in db.session.get(Q, b.id).question_text
         assert mu.candidates(0).count() == 1        # only the edited one is still unmarked
+
+
+def test_parse_detail_real_myschool_underline():
+    """A real myschool.ng stem (their <h1> classes, <b> and <br> around a <u>)."""
+    from utils import myschool as ms
+    stem = ('In the question below choose the option <b>opposite in meaning</b> to the word underlined:<br>\n'
+            'the <u>severity</u> of the harmattan helped me to complete my writing assignment in record time '
+            'because i had no choice but to lock my self indoors')
+    html = _fixture(stem).replace('<h1>', '<h1 class="mb-6 text-xl font-semibold leading-[140%] tracking-[-0.5%]">')
+    p = ms.parse_detail(html)
+    assert p['stem'].startswith('In the question below choose the option opposite in meaning to the word '
+                                'underlined: the [u]severity[/u] of the harmattan')
