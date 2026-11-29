@@ -1007,6 +1007,46 @@ function StudentProgress({ d }) {
   );
 }
 
+// Mean score by mock. A few mocks: every bar shows its value and name, and a
+// tap opens that mock's deep analytics. Many mocks: short labels (M1, M2…),
+// only some of them shown, no stacked numbers; a tap picks a bar and the line
+// below gives its full name, value and a link to its deep analytics.
+function TrendCols({ t, h, prim, pmax }) {
+  const n = t.periods.length;
+  const dense = n > 6;
+  const step = n > 6 ? Math.ceil(n / 6) : 1;
+  const [sel, setSel] = useState(n - 1);
+  // Scores that sit close together (220–256) look identical on bars that start
+  // at 0, so when they cluster the bars start a little below the lowest one
+  // (said under the chart).
+  const vals = prim.filter((v) => v != null);
+  const vmin = vals.length ? Math.min(...vals) : 0;
+  const base = vals.length > 1 && vmin > pmax * 0.6 ? Math.max(0, Math.floor((vmin - (pmax - vmin) * 0.6 - 1) / 10) * 10) : 0;
+  const hgt = (v) => Math.max(3, (((v || 0) - base) / Math.max(1, pmax - base)) * 100);
+  const s = Math.min(sel, n - 1);
+  const p = t.periods[s] || {};
+  const sec = (t.cohort[s] || {}).secondary;
+  return (<>
+    <div className={'dp-cols' + (dense ? ' dense' : '')} role="img" aria-label={h.primary_label + ' by mock'}>
+      {t.periods.map((pp, i) => {
+        const v = prim[i] == null ? '—' : prim[i];
+        const lbl = (n - 1 - i) % step === 0;
+        const body = (<>{!dense && <b>{v}</b>}<i style={{ height: hgt(prim[i]) + '%' }} />
+          <span className={lbl ? '' : 'hid'}>{pp.label}</span></>);
+        return dense
+          ? <button key={i} type="button" className={'dp-col' + (i === s ? ' on' : '')} title={`${pp.mock || pp.label}: ${v}`}
+                    onMouseEnter={() => setSel(i)} onClick={() => setSel(i)}>{body}</button>
+          : <a key={i} className="dp-col" href={pp.deep_url} title={`${pp.label}: ${v}`}>{body}</a>;
+      })}
+    </div>
+    {dense
+      ? <p className="dp-read"><b>{p.mock || p.label}</b>{p.mock && p.label ? <small> ({p.label})</small> : null} · {prim[s] == null ? '—' : prim[s]}{sec != null && <> · {h.secondary_label} {sec}</>}
+          {p.deep_url && <> · <a href={p.deep_url}>Deep analytics <i className="fas fa-arrow-right" aria-hidden="true" /></a></>}
+          {base > 0 && <small className="dp-base"> Bars start at {base}.</small>}</p>
+      : <p className="dp-note" style={{ padding: 0, margin: '.6rem 0 0' }}>{h.secondary_label}: {t.cohort.map((c) => (c.secondary == null ? '—' : c.secondary)).join(' → ')} · tap a mock for its deep analytics.{base > 0 && ` Bars start at ${base}.`}</p>}
+  </>);
+}
+
 // ---- Analytics -------------------------------------------------------------
 function Analytics({ d }) {
   const nav = useNav();
@@ -1015,14 +1055,24 @@ function Analytics({ d }) {
 
   useEffect(() => {
     if (!comp.length || !chartRef.current || !window.Chart) return;
+    // Canvas can't read CSS variables: resolve the theme colours first.
+    const css = getComputedStyle(document.documentElement);
+    const col = (v, fb) => (css.getPropertyValue(v) || '').trim() || fb;
+    const primary = col('--primary', '#11998e'), accent = col('--text-primary', '#1f2937'), muted = col('--text-muted', '#6b7280');
+    const names = comp.map((c) => c.exam.display_name);
     const chart = new window.Chart(chartRef.current, {
       type: 'bar',
-      data: { labels: comp.map((c) => c.exam.display_name),
+      // Short labels (M1, M2…) on the axis — full mock names in the tooltip — so
+      // many mocks don't turn into a wall of slanted text on a phone.
+      data: { labels: comp.map((c, i) => (comp.length > 4 ? 'M' + (i + 1) : c.exam.display_name)),
         datasets: [
-          { label: 'Average Score', data: comp.map((c) => r1(c.average)), backgroundColor: 'rgba(17,153,142,0.8)', borderRadius: 4, order: 2 },
-          { label: 'Max Score', data: comp.map((c) => c.max), type: 'line', borderColor: 'var(--success)', backgroundColor: 'transparent', borderWidth: 2, pointRadius: 4, order: 1 }] },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } },
-        scales: { y: { beginAtZero: false, min: 100, max: 400, grid: { color: 'rgba(0,0,0,0.05)' } } } },
+          { label: 'Average Score', data: comp.map((c) => r1(c.average)), backgroundColor: primary + 'cc', borderRadius: 4, order: 2 },
+          { label: 'Max Score', data: comp.map((c) => c.max), type: 'line', borderColor: accent, backgroundColor: accent, borderWidth: 2, pointRadius: comp.length > 10 ? 2 : 4, order: 1 }] },
+      options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { position: 'top', labels: { boxWidth: 14, color: muted } },
+          tooltip: { callbacks: { title: (items) => names[items[0].dataIndex] } } },
+        scales: { x: { ticks: { maxRotation: 0, autoSkip: true, autoSkipPadding: 10, color: muted }, grid: { display: false } },
+          y: { beginAtZero: false, min: 100, max: 400, ticks: { color: muted }, grid: { color: 'rgba(0,0,0,0.05)' } } } },
     });
     return () => chart.destroy();
   }, [comp]);
@@ -1446,12 +1496,7 @@ function Trends({ d }) {
       <Tiles items={tiles} />
       <div className="dp-grid two">
         <section className="rs-card"><div className="rs-card-h"><h3><i className="fas fa-chart-line" aria-hidden="true" /> {h.primary_label} by mock</h3><small>{t.meta.span}</small></div>
-          <div className="dp-cols" role="img" aria-label={h.primary_label + ' by mock'}>
-            {t.periods.map((p, i) => (
-              <a key={i} className="dp-col" href={p.deep_url} title={`${p.label}: ${prim[i] == null ? '—' : prim[i]}`}>
-                <b>{prim[i] == null ? '—' : prim[i]}</b><i style={{ height: Math.max(3, ((prim[i] || 0) / pmax) * 100) + '%' }} /><span>{p.label}</span></a>))}
-          </div>
-          <p className="dp-note" style={{ padding: 0, margin: '.6rem 0 0' }}>{h.secondary_label}: {t.cohort.map((c) => (c.secondary == null ? '—' : c.secondary)).join(' → ')} · tap a mock for its deep analytics.</p>
+          <TrendCols t={t} h={h} prim={prim} pmax={pmax} />
         </section>
         <section className="rs-card"><div className="rs-card-h"><h3><i className="fas fa-arrows-up-down" aria-hidden="true" /> Biggest movers</h3><small>first → latest</small></div>
           {[['improving', 'good', 'fa-arrow-trend-up', 'No clear improvers yet.'], ['declining', 'bad', 'fa-arrow-trend-down', 'Nothing declining — good.']].map(([k, tone, icon, none]) => (
