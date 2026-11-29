@@ -17,7 +17,7 @@ import re
 from markupsafe import Markup, escape
 
 # ---- [table: …] marker -> <table> ----------------------------------------
-_TABLE_RE = re.compile(r"\[table:\s*(.*?)\]", re.S)
+_TABLE_RE = re.compile(r"\[table:\s*(.*?)\]\n?", re.S)   # a table is a block: its line break goes with it
 
 
 def _render_table(body):

@@ -236,3 +236,62 @@ def test_delete_everything_matching_filters_and_selected(app, auth_client, bank)
     with app.app_context():
         left = {q.question_text.split()[0] for q in MockJAMBQuestion.query.filter_by(subject_id=sid).all()}
         assert left == {'BOTHQ', 'NONEQ'}
+
+
+_Q55 = ('<p>The frequency table shows the marks scored by 32 students in a test.</p>\n\n'
+        '<table border="2" cellpadding="4" cellspacing="0" style="width:500px"><tbody>'
+        '<tr><td>Marks scored</td><td>1</td><td>2</td><td>3</td></tr>'
+        '<tr><td>Number of students</td><td>2</td><td>3</td><td>4</td></tr></tbody></table>\n\n'
+        '<p>a(i)&nbsp;Find the mean of the marks</p>\n\n<p>(ii) Find the median of the marks</p>')
+
+
+def test_theory_table_kept_as_table_and_adverts_ignored():
+    """A real myschool theory question: its table stays a table (not one cell per
+    line), and the promo banner beside it is never taken as the figure."""
+    from utils import myschool as ms
+    from utils.mathtext import question_html
+    html = ('<div class="q-area"><h1 class="mb-6">' + _Q55 + '</h1>'
+            '<div class="ad"><a href="/cbt-challenge"><img src="https://myschool.ng/storage/banners/cbt-challenge.png" width="600" height="160"></a></div>'
+            '</div><div class="bg-surface"><div class="flex"><h4> Explanation </h4></div>'
+            '<p class="text-tx_secondary"><p>Mean = 5.3</p></p></div>'
+            '<img src="https://myschool.ng/storage/classroom/promo-jamb-2027.jpg">')
+    p = ms.parse_theory(html)
+    lines = [x for x in p['stem'].split('\n') if x]
+    assert lines[0] == 'The frequency table shows the marks scored by 32 students in a test.'
+    assert lines[1] == '[table: Marks scored | 1 | 2 | 3 ; Number of students | 2 | 3 | 4]'
+    assert lines[2] == 'a(i) Find the mean of the marks'
+    assert p['image_url'] is None                      # neither banner
+    assert '<table class="mjq-table">' in str(question_html(p['stem']))
+    assert p['answer'] == 'Mean = 5.3'
+    # a real figure inside the question is still kept
+    fig = ms.parse_theory('<h1>Study the diagram <img src="https://myschool.ng/storage/classroom/abc123.png"></h1>')
+    assert fig['image_url'] == 'https://myschool.ng/storage/classroom/abc123.png'
+
+
+def test_theory_figure_on_its_own_line_kept_but_not_banners():
+    from utils import myschool as ms
+    html = ('<h1>Use the diagram to answer.</h1>'
+            '<div><img src="https://myschool.ng/storage/classroom/fig77.png"></div>'
+            '<div><img src="https://myschool.ng/storage/banners/promo.png"></div>')
+    assert ms.parse_theory(html)['image_url'] == 'https://myschool.ng/storage/classroom/fig77.png'
+    only_ad = '<h1>Explain demand.</h1><div><img src="https://myschool.ng/storage/banners/promo.png"></div>'
+    assert ms.parse_theory(only_ad)['image_url'] is None
+
+
+def test_refresh_theory_fixes_existing(app):
+    from utils import myschool_harvest as mh
+    with app.app_context():
+        s = Subject(name='Mathematics ' + uuid.uuid4().hex[:4], is_active=True); db.session.add(s); db.session.flush()
+        q = MockJAMBQuestion(subject_id=s.id, question_type='theory', exam_body='WAEC', exam_year='2025',
+                             source='myschool', source_ref='75923', marks=1,
+                             question_text='The frequency table...\nMarks scored\n1\n2',
+                             image_url='/static/uploads/mock_jamb/ad-banner.png')
+        db.session.add(q); db.session.commit()
+        page = ('<h1>' + _Q55 + '</h1><div><a href="/x"><img src="https://myschool.ng/storage/banners/a.png"></a></div>'
+                '<div class="bg-surface"><div><h4>Explanation</h4></div><p class="t"><p>Mean = 5.3</p></p></div>')
+        r = mh.refresh_theory(fetch=lambda url: page, restart=True)
+        assert r['updated'] == 1 and r['pictures_removed'] == 1
+        q = db.session.get(MockJAMBQuestion, q.id)
+        assert '[table: Marks scored | 1 | 2 | 3 ; Number of students | 2 | 3 | 4]' in q.question_text
+        assert q.image_url is None and q.answer_text == 'Mean = 5.3'
+        db.session.delete(q); db.session.delete(s); db.session.commit()

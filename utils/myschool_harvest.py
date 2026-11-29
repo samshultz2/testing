@@ -392,3 +392,50 @@ def _public(state):
         'empty_subjects': empty,
         'last_error': state.get('last_error', ''), 'updated_at': state.get('updated_at'),
     }
+
+
+_THEORY_CURSOR = 'mock_theory_refreshed_to_id'
+
+
+def refresh_theory(limit=None, restart=False, delay=0.6, report=print, fetch=None):
+    """Re-read downloaded theory questions from their myschool.ng page with the
+    current parser — tables as real tables, model answers, and no advert banner
+    taken as the figure — and save the result. Resumes where the last run
+    stopped unless ``restart``. Returns counts."""
+    import time
+    from models import db, SchoolSettings, MockJAMBQuestion as Q
+    from utils import myschool as ms
+    from utils.mock_figures import source_link
+    since = 0 if restart else int(SchoolSettings.get(_THEORY_CURSOR, 0) or 0)
+    rows = (Q.query.filter(Q.question_type == 'theory', Q.source == 'myschool',
+                           Q.source_ref.isnot(None), Q.mock_exam_id.is_(None), Q.id > since)
+            .order_by(Q.id).all())
+    out = {'checked': 0, 'updated': 0, 'not_read': 0, 'pictures_removed': 0, 'total': len(rows)}
+    session = ms._session()
+    get = fetch or (lambda url: ms.fetch(url, session))
+    for i, q in enumerate(rows, 1):
+        if limit and out['checked'] >= limit:
+            break
+        url, exact = source_link(q)
+        html = get(url) if (url and exact) else None
+        p = ms.parse_theory(html) if html else None
+        out['checked'] += 1
+        if not p or not p.get('stem'):
+            out['not_read'] += 1
+        else:
+            q.question_text = p['stem']
+            if p.get('answer'):
+                q.answer_text = p['answer']
+            new_img = _rehost_image(p['image_url']) if p.get('image_url') else None
+            if q.image_url and not new_img:
+                out['pictures_removed'] += 1
+            q.image_url = _cap(new_img, 300)
+            q.needs_image = bool(p.get('figure_dependent')) and not new_img
+            out['updated'] += 1
+        SchoolSettings.set(_THEORY_CURSOR, q.id, 'int')
+        db.session.commit()
+        if i % 25 == 0:
+            report('  %d of %d checked, %d updated' % (i, len(rows), out['updated']))
+        if delay and fetch is None:
+            time.sleep(delay)
+    return out

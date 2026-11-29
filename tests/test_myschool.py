@@ -838,6 +838,9 @@ def test_restore_underlines(app):
         page2 = _fixture('Choose the option with the same <b>vowel sound</b> as the letters underlined. b<u>ea</u>t')
         assert mu.restore(fetch=lambda url: page2, restart=True)['fixed'] == 1
         assert '[b]vowel sound[/b]' in db.session.get(Q, a.id).question_text
+        # leave no questions behind for later tests (mock draws read the bank)
+        Q.query.filter(Q.id.in_([a.id, b.id])).delete(synchronize_session=False)
+        db.session.commit()
 
 
 def test_parse_detail_real_myschool_underline():

@@ -1686,6 +1686,13 @@ def parse_theory(html):
             break
     blocks = _answer_block(head) if head is not None else []
     _mark_bold(soup, extra_roots=blocks)
+    # a data table (frequency tables…) → the [table: …] marker question_html draws
+    # as a real table, on its own line — not one cell per line
+    for t in soup.find_all("table"):
+        if t.find_parent("table") is not None:
+            continue
+        body = _serialize_table(t)
+        t.replace_with(("\n[table: " + body + "]\n") if body else "")
     soup2 = BeautifulSoup(str(soup), "html.parser")
     # re-find after re-parsing (the bold marks are now plain text)
     h1 = soup2.find("h1")
@@ -1707,23 +1714,45 @@ def parse_theory(html):
                 break
             parts.append(t)
         answer = "\n".join(p for p in parts if p).strip()
-    stem_parts = [_block_text(h1)]
+    stem_parts, stem_els = [_block_text(h1)], [h1]
     for sib in h1.find_next_siblings():          # (a)/(b) parts right after the heading
         if head is not None and (sib is head or head in sib.descendants):
             break
         if sib.select_one("span.uppercase"):
             break
+        if sib.find("a", href=True) and not sib.find(["p", "table"]) and sib.find("img"):
+            continue                              # a linked banner (myschool promo), not the question
         t = _block_text(sib)
         if t and len(t) < 3000 and not _ANSWER_HEAD.match(t):
             stem_parts.append(t)
+            stem_els.append(sib)
+        elif not t and any("/storage/classroom/" in c.lower()
+                           for im in sib.find_all("img") for c in _img_candidates(im)):
+            stem_els.append(sib)                  # a question diagram on its own line
     stem = "\n".join(p for p in stem_parts if p).strip()
     stem = "\n".join(clean(line) for line in stem.split("\n") if line.strip())
-    image_url, data_uri, svg, _debug = _find_figure(soup2, h1, None)
+    # A figure only counts when it sits INSIDE the question (heading / its parts):
+    # searching outward picked up myschool's promo banners ("CBT Challenge").
+    image_url, svg = None, None
+    for el in stem_els:
+        for im in el.find_all("img"):
+            if im.find_parent("a", href=True) is not None:
+                continue                          # images that are links are adverts
+            for src in _img_candidates(im):
+                if _real_image_src(src) or _real_data_uri(src):
+                    image_url = src
+                    break
+            if image_url:
+                break
+        if image_url:
+            break
+        sv = el.find("svg")
+        if sv is not None and _svg_is_figure(sv):
+            svg = str(sv)
     if image_url and image_url.startswith("//"):
         image_url = "https:" + image_url
     if image_url and image_url.startswith("/"):
         image_url = "https://myschool.ng" + image_url
-    image_url = image_url or data_uri
     return {"stem": stem, "answer": answer, "image_url": image_url,
             "image_svg": svg if not image_url else None,
             "figure_dependent": bool(_FIGURE_WORDS.search(stem)) and not image_url}
