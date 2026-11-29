@@ -193,3 +193,32 @@ def test_extensionless_and_picture_source_figures():
     from utils.myschool import _rejected
     assert not _rejected('https://myschool.ng/uploads/flagellum.png') and not _rejected('/img/catalogue.jpg')
     assert _rejected('/img/site-logo.png') and _rejected('https://x.net/icons/a.png')
+
+
+def test_figure_sync_incremental_reads_new_and_flagged_only(app):
+    """The background check reads only questions added since the last scan plus
+    those flagged now; the daily whole-bank pass picks up older edits."""
+    import uuid
+    from models import db, Subject, MockJAMBQuestion as Q
+    from utils import mock_figures
+    with app.app_context():
+        s = Subject(name='Fig ' + uuid.uuid4().hex[:4], is_active=True); db.session.add(s); db.session.flush()
+        old = Q(subject_id=s.id, question_text='Plain question', option_a='a', correct_option='A', marks=1)
+        flagged = Q(subject_id=s.id, question_text='In the diagram above', option_a='a', correct_option='A', marks=1)
+        db.session.add_all([old, flagged]); db.session.commit()
+        mock_figures.sync(force=True, full=True)
+        assert db.session.get(Q, flagged.id).needs_image is True
+        # an older question edited to mention a figure: not read until the full pass
+        old.question_text = 'Study the graph shown below'
+        flagged.image_url = '/static/img/logo-mark.svg'          # picture added: clear the flag
+        new = Q(subject_id=s.id, question_text='From the figure, find x', option_a='a', correct_option='A', marks=1)
+        db.session.add(new); db.session.commit()
+        mock_figures.sync(force=True, full=False)
+        db.session.expire_all()
+        assert db.session.get(Q, new.id).needs_image is True
+        assert db.session.get(Q, flagged.id).needs_image is False
+        assert not db.session.get(Q, old.id).needs_image
+        mock_figures.sync(force=True, full=True)
+        db.session.expire_all()
+        assert db.session.get(Q, old.id).needs_image is True
+        Q.query.filter_by(subject_id=s.id).delete(); db.session.delete(s); db.session.commit()

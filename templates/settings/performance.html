@@ -113,7 +113,7 @@
     {% endfor %}
     <details class="pf-raw"><summary><i class="fas fa-list" aria-hidden="true"></i> Every slow query ({{ slow_queries|length }})</summary>
       {% for q in slow_queries %}
-      <div class="pf-s q"><span class="m">{{ q.at }}</span><b>{{ q.ms }} ms</b><code>{{ q.sql }}</code></div>
+      <div class="pf-s q"><span class="m">{{ q.at }}</span><b>{{ q.ms }} ms</b>{% if q.where %}<span class="m">{{ q.where }}</span>{% endif %}<code>{{ q.sql }}</code></div>
       {% endfor %}
     </details>
   </section>

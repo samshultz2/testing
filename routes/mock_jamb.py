@@ -2867,7 +2867,7 @@ def bank_images_repair():
     needs-images queue. Also turns '185 o' options into '185°'."""
     from utils import mock_figures
     r = mock_figures.repair()
-    mock_figures.sync(force=True)
+    mock_figures.sync(force=True, full=True)
     parts = []
     if r['saved']:
         parts.append(f"saved {r['saved']} picture(s) on this server")

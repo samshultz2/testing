@@ -54,6 +54,19 @@ def clear_perf_buffers():
     _SLOW_QUERIES.clear()
 
 
+def _where():
+    """Where a slow query ran: the page being served, or the background task
+    (thread name) when it ran outside a request."""
+    try:
+        from flask import has_request_context
+        if has_request_context():
+            return '%s %s' % (request.method, request.path)
+    except Exception:
+        pass
+    import threading
+    return 'background: ' + threading.current_thread().name
+
+
 def init_perf_logging(app):
     slow_req_ms = _threshold(app, 'SLOW_REQUEST_MS', 'SLOW_REQUEST_MS', 1500)
     slow_q_ms = _threshold(app, 'SLOW_QUERY_MS', 'SLOW_QUERY_MS', 500)
@@ -115,5 +128,5 @@ def init_perf_logging(app):
                 pass
             _SLOW_QUERIES.append({
                 'at': datetime.now().strftime('%d %b %H:%M:%S'),
-                'ms': round(dur), 'sql': sql,
+                'ms': round(dur), 'sql': sql, 'where': _where(),
             })

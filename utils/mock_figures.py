@@ -69,20 +69,51 @@ def _candidates():
 
 
 _last = {}
+_SCAN_KEY = 'mock_figures_scanned_to_id'      # highest question id the scan has looked at
+_FULL_KEY = 'mock_figures_full_scan_on'       # date of the last whole-bank scan
 
 
-def sync(force=False, every=60):
+def _scan_rows(since=None):
+    """The candidates, loading only what ``needs_image`` reads (one query, passage
+    joined in), optionally limited to new questions plus those flagged now."""
+    from sqlalchemy.orm import load_only, contains_eager
+    from models import MockJAMBQuestion as Q, MockJAMBPassage as P
+    q = _candidates()
+    if since is not None:
+        q = q.filter(or_(Q.id > since, Q.needs_image.is_(True)))
+    return (q.options(load_only(Q.id, Q.image_url, Q.image_not_needed, Q.needs_image, Q.passage_id,
+                                Q.question_text, Q.option_a, Q.option_b, Q.option_c, Q.option_d),
+                      contains_eager(Q.passage).load_only(P.id, P.image_url, P.body))
+             .all())
+
+
+def sync(force=False, every=60, full=None):
     """Set ``needs_image`` on every bank question that needs a picture and clear it
-    on those that no longer do. Returns the number of questions now flagged.
-    Throttled to once a minute per database unless ``force``."""
-    from models import db, MockJAMBQuestion as Q
+    on those that no longer do. Returns the number of questions newly flagged.
+    Throttled to once a minute per database unless ``force``.
+
+    Reading the whole bank takes seconds once it is large, so by default only
+    questions added since the last scan (and those flagged now, to clear them)
+    are read; the whole bank is re-read once a day, or when ``full`` is True."""
+    import os
+    from models import db, MockJAMBQuestion as Q, SchoolSettings, local_now
     key = str(db.engine.url)
     now = time.monotonic()
     if not force and now - _last.get(key, -1e9) < every:
         return None
     _last[key] = now
+    today = local_now().date().isoformat()
+    since = None
+    if full is None:
+        full = os.environ.get('POSYHUB_TESTING') == '1' or SchoolSettings.get(_FULL_KEY) != today
+    if not full:
+        try:
+            since = int(SchoolSettings.get(_SCAN_KEY, 0) or 0)
+        except (TypeError, ValueError):
+            since = None
+    top = db.session.query(func.max(Q.id)).scalar() or 0
     on, off = [], []
-    for q in _candidates().all():
+    for q in _scan_rows(since):
         want = needs_image(q)
         if want and not q.needs_image:
             on.append(q.id)
@@ -92,18 +123,21 @@ def sync(force=False, every=60):
         for i in range(0, len(ids), 400):
             Q.query.filter(Q.id.in_(ids[i:i + 400])).update(
                 {Q.needs_image: val}, synchronize_session=False)
-    if on or off:
+    try:
+        SchoolSettings.set(_SCAN_KEY, top, 'int')
+        if full:
+            SchoolSettings.set(_FULL_KEY, today, 'string')
         db.session.commit()
+    except Exception:
+        db.session.rollback()
     try:
         # The '185 o' / lost-exponent clean-ups only need to look at questions
         # added since the last run (re-reading the whole bank every time cost
         # seconds on a big bank). ``repair`` still sweeps everything.
-        from models import SchoolSettings
-        since = int(SchoolSettings.get(_FIX_KEY, 0) or 0)
-        top = db.session.query(func.max(Q.id)).scalar() or 0
-        if top > since:
-            fix_all_degrees(after_id=since)
-            fix_all_powers(after_id=since)
+        since_fix = int(SchoolSettings.get(_FIX_KEY, 0) or 0)
+        if top > since_fix:
+            fix_all_degrees(after_id=since_fix)
+            fix_all_powers(after_id=since_fix)
             SchoolSettings.set(_FIX_KEY, top, 'int')
             db.session.commit()
     except Exception:
