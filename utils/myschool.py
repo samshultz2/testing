@@ -1658,7 +1658,9 @@ def _answer_block(head):
     after that row, so climb until something follows."""
     node = head
     for _ in range(4):
-        sibs = [x for x in node.find_next_siblings() if _block_text(x)]
+        # a block counts if it has text OR a picture (the worked table is often an image)
+        sibs = [x for x in node.find_next_siblings()
+                if getattr(x, "name", None) and (_block_text(x) or x.find("img") is not None)]
         if sibs:
             return sibs
         if node.parent is None:
@@ -1793,12 +1795,14 @@ def parse_theory(html):
                 break
             parts.append(t)
         answer = "\n".join(p for p in parts if p).strip()
-    if not answer:
-        # the box is empty in the downloaded page: the browser fills it from Nuxt data
+    words = re.sub(r"\[(?:img|table):[^\]]*\]", "", answer).strip()
+    if len(words) < 20:
+        # the box holds no written solution in the downloaded page (only a picture,
+        # or nothing): the browser fills the text in from Nuxt's embedded data
         for frag in _nuxt_strings(html):
             a = _answer_from_html(frag)
             if a and not _ANSWER_JUNK.search(a[:60]):
-                answer = a
+                answer = (answer + "\n" + a).strip() if answer else a
                 break
     stem_parts, stem_els = [_block_text(h1)], [h1]
     for sib in h1.find_next_siblings():          # (a)/(b) parts right after the heading

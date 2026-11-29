@@ -344,3 +344,26 @@ def test_refresh_clears_saved_button_text(app):
         mh.refresh_theory(fetch=lambda url: '<h1>Q</h1>' + _BOX.format(''), restart=True)
         assert db.session.get(MockJAMBQuestion, q.id).answer_text is None
         db.session.delete(db.session.get(MockJAMBQuestion, q.id)); db.session.delete(s); db.session.commit()
+
+
+def test_theory_answer_as_downloaded_picture_in_box_text_in_nuxt_data():
+    """What myschool.ng actually sends (from the check script on a live page):
+    the Explanation box holds only the worked-table picture; the written
+    solution is in __NUXT_DATA__. Both are kept, picture first."""
+    import json
+    from utils import myschool as ms
+    payload = json.dumps([{'explanation': 1},
+                          '<p>a(i)&nbsp; &Sigma;fx = 167</p> <p>Mean = \\(\\frac{167}{32}\\) = 5.22</p>'])
+    page = ('<h1>' + _Q55 + '</h1>'
+            '<div class="bg-surface"><div class="flex"><h4 class="fancy-text"> Explanation </h4><!----></div>'
+            '<div class="mb-4"><div class="relative overflow-hidden"><script src="/cdn-cgi/rocket-loader.min.js"></script>'
+            '<img data-nuxt-img srcset="https://myschool.ng/storage/classroom_answers/lDp1.png 1x" alt loading="lazy" '
+            'src="https://myschool.ng/storage/classroom_answers/lDp1.png"><!----></div></div>'
+            '<p class="text-tx_secondary"></p></div>'
+            '<div><button>Get Myschool\'s Detailed AI Explanation</button></div>'
+            '<script type="application/json" id="__NUXT_DATA__">' + payload + '</script>')
+    p = ms.parse_theory(page)
+    lines = [x for x in p['answer'].split('\n') if x]
+    assert lines == ['[img: https://myschool.ng/storage/classroom_answers/lDp1.png]',
+                     'a(i) Σfx = 167', 'Mean = \\(\\frac{167}{32}\\) = 5.22']
+    assert p['image_url'] is None                     # the answer's picture is not the question's
