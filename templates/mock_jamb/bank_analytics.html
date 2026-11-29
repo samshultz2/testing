@@ -49,6 +49,16 @@
 .ba-col i{display:block;width:100%;max-width:26px;border-radius:5px 5px 2px 2px;background:var(--primary);min-height:3px}
 .ba-col b{font-size:.62rem;color:var(--text-muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ba-col span{font-size:.62rem;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ba-col{cursor:pointer;position:relative}
+.ba-col.on i{background:color-mix(in srgb,var(--primary) 70%,#000)}
+.ba-col span{height:.85rem;line-height:.85rem}
+.ba-cols.dense .ba-col span{visibility:hidden;overflow:visible}
+.ba-cols.dense .ba-col.lbl-sm span{visibility:visible}
+.ba-cols.dense{gap:2px}
+.ba-read{margin:.65rem 0 0;font-size:.86rem;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.ba-read b{color:var(--text-primary)}
+.ba-read small{color:var(--text-muted)}
+@media (min-width:760px){.ba-cols.dense .ba-col.lbl-sm span{visibility:hidden}.ba-cols.dense .ba-col.lbl-lg span{visibility:visible}}
 .ba-stack{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--gray-100);gap:2px}
 .ba-legend{list-style:none;margin:.7rem 0 0;padding:0;display:flex;flex-direction:column;gap:.2rem}
 .ba-legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto 3rem;gap:.6rem;align-items:center;font-size:.84rem;padding:.2rem 0}
@@ -182,9 +192,17 @@
       {% set ymax = (data.by_year|map(attribute='count')|max) or 1 %}
       <section class="rs-card">
         <div class="rs-card-h"><h3><i class="fas fa-calendar" aria-hidden="true"></i> By year</h3><small>{{ data.by_year|length }} year{{ '' if data.by_year|length == 1 else 's' }}</small></div>
-        <div class="ba-cols" role="img" aria-label="Questions per year">
-          {% for r in yrs %}<div class="ba-col" title="{{ r.year or 'Unspecified' }}: {{ r.count }}">{% if yrs|length <= 14 %}<b>{{ r.count }}</b>{% endif %}<i style="height:{{ [(100 * r.count / ymax)|round|int, 3]|max }}%"></i><span>{{ ("'" ~ (r.year|string)[-2:]) if r.year and yrs|length > 8 else (r.year or '—') }}</span></div>{% endfor %}
+        {# Labels thin out as years grow (49 two-digit labels used to pile on top of
+           each other): a phone labels about 6 bars, a wide screen about 14, always
+           counting back from the latest year. Tap or hover any bar for its count. #}
+        {% set n = yrs|length %}
+        {% set step_sm = ((n + 5) // 6) if n > 8 else 1 %}
+        {% set step_lg = ((n + 13) // 14) if n > 14 else 1 %}
+        {% set peak = (yrs|sort(attribute='count')|last) %}
+        <div class="ba-cols{{ ' dense' if n > 8 else '' }}" role="img" aria-label="Questions per year">
+          {% for r in yrs %}{% set back = n - loop.index %}<div class="ba-col{{ ' lbl-sm' if back % step_sm == 0 }}{{ ' lbl-lg' if back % step_lg == 0 }}{{ ' on' if r is sameas peak }}" title="{{ r.year or 'No year' }}: {{ r.count }}" data-y="{{ r.year or 'No year' }}" data-n="{{ r.count }}">{% if n <= 14 %}<b>{{ r.count }}</b>{% endif %}<i style="height:{{ [(100 * r.count / ymax)|round|int, 3]|max }}%"></i><span>{{ r.year or '—' }}</span></div>{% endfor %}
         </div>
+        <p class="ba-read" aria-live="polite"><b data-ba-y>{{ peak.year or 'No year' }}</b> · <span data-ba-n>{{ peak.count }}</span> question{{ '' if peak.count == 1 else 's' }}<small> · tap a bar</small></p>
       </section>
       {% endif %}
 
@@ -325,6 +343,16 @@
     if (none) none.hidden = !!match;
     if (more) more.hidden = expanded || !!term || match <= LIMIT;
   }
+  // By year: tap / hover a bar to read its year and count.
+  function pick(col){
+    var box = col.closest('section'); if (!box) return;
+    box.querySelectorAll('.ba-col.on').forEach(function(x){ x.classList.remove('on'); });
+    col.classList.add('on');
+    var n = +col.dataset.n;
+    box.querySelector('[data-ba-n]').parentNode.innerHTML = '<b data-ba-y>' + col.dataset.y + '</b> · <span data-ba-n>' + n + '</span> question' + (n === 1 ? '' : 's') + '<small> · tap a bar</small>';
+  }
+  document.addEventListener('click', function(e){ var c = e.target.closest && e.target.closest('.ba-col[data-n]'); if (c) pick(c); });
+  document.addEventListener('mouseover', function(e){ var c = e.target.closest && e.target.closest('.ba-col[data-n]'); if (c) pick(c); });
   document.addEventListener('input', function(e){ if (e.target.id === 'baSearch') apply(); });
   document.addEventListener('click', function(e){
     if (e.target.closest && e.target.closest('#baMore button')) { expanded = true; apply(); return; }
