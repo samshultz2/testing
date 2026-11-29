@@ -441,3 +441,42 @@ def test_progress_moves_per_question_with_time_left(app, monkeypatch):
         assert paused['eta_s'] is None and paused['elapsed_s'] >= 100
         MockJAMBQuestion.query.filter_by(subject_id=s.id).delete()
         db.session.delete(s); db.session.commit()
+
+
+_COMPLETE = ('<table><tr><td>x</td><td>0°</td><td>30°</td><td>60°</td><td>90°</td><td>120°</td><td>150°</td><td>180°</td></tr>'
+             '<tr><td>y</td><td>1.0</td><td>0</td><td></td><td>&nbsp;</td><td></td><td></td><td>1.0</td></tr></table>')
+
+
+def test_complete_the_table_keeps_blank_cells_in_place():
+    """'Copy and complete the table': blanks keep their columns, so 1.0 stays
+    under 180°, not under 60°."""
+    from utils import myschool as ms
+    from utils.mathtext import question_html
+    from tests.test_myschool import _fixture
+    want = '[table: x | 0° | 30° | 60° | 90° | 120° | 150° | 180° ; y | 1.0 | 0 |  |  |  |  | 1.0]'
+    th = ms.parse_theory('<h1><p>(a) Copy and complete the table.</p>' + _COMPLETE + '</h1>')
+    assert str(question_html(th['stem'])).count('<td></td>') == 4 and '<td>0</td><td></td>' in str(question_html(th['stem']))
+    ob = ms.parse_detail(_fixture('Complete the table. ' + _COMPLETE))
+    assert ob['stem'].endswith(want)
+    html = str(question_html(want))
+    assert html.count('<td></td>') == 4 and html.endswith('<td>1.0</td></tr></table></div>')
+    # merged cells keep the columns too
+    from bs4 import BeautifulSoup
+    t = BeautifulSoup('<table><tr><td colspan="2">A</td><td>B</td></tr><tr><td>1</td><td>2</td><td>3</td></tr></table>',
+                      'html.parser').table
+    assert ms._serialize_table(t) == 'A |  | B ; 1 | 2 | 3'
+
+
+def test_refresh_tables_fixes_slid_values(app):
+    from utils import myschool_harvest as mh
+    from tests.test_myschool import _fixture
+    with app.app_context():
+        s = Subject(name='Maths ' + uuid.uuid4().hex[:4], is_active=True); db.session.add(s); db.session.flush()
+        old = 'Complete the table. [table: x | 0° | 30° | 60° | 90° | 120° | 150° | 180° ; y | 1.0 | 0 | 1.0]'
+        q = MockJAMBQuestion(subject_id=s.id, source='myschool', source_ref='4242', exam_body='WAEC', exam_year='1995',
+                             question_text=old, option_a='a', option_b='b', correct_option='A', marks=1)
+        db.session.add(q); db.session.commit()
+        r = mh.refresh_tables(fetch=lambda url: _fixture('Complete the table. ' + _COMPLETE), restart=True)
+        assert r['updated'] == 1
+        assert db.session.get(MockJAMBQuestion, q.id).question_text.endswith('y | 1.0 | 0 |  |  |  |  | 1.0]')
+        db.session.delete(db.session.get(MockJAMBQuestion, q.id)); db.session.delete(s); db.session.commit()

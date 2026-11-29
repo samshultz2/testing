@@ -1243,9 +1243,18 @@ def _serialize_table(table):
     rows separated by ' ; ' — keeps the data legible in a plain-text stem."""
     rows = []
     for tr in table.select("tr"):
-        cells = [clean(td.get_text(" ", strip=True)) for td in tr.select("th,td")]
-        cells = [c for c in cells if c]
-        if cells:
+        cells = []
+        for td in tr.find_all(["th", "td"], recursive=False) or tr.select("th,td"):
+            # keep EMPTY cells: "copy and complete the table" leaves blanks, and
+            # dropping them slid the given values into the wrong columns
+            txt = clean(td.get_text(" ", strip=True)).replace("|", "/").replace(";", ",").replace("]", ")")
+            cells.append(txt)
+            try:
+                span = max(1, min(int(td.get("colspan") or 1), 20))
+            except (TypeError, ValueError):
+                span = 1
+            cells.extend([""] * (span - 1))
+        if any(cells):
             rows.append(" | ".join(cells))
     return " ; ".join(rows)
 

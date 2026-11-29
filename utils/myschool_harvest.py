@@ -559,3 +559,60 @@ def run_harvest_job(job, budget_s=_JOB_BUDGET_S):
     if pub.get('status') == 'running':
         jobs.enqueue(HARVEST_JOB, {}, branch_id=job.branch_id)
     return {'status': pub.get('status'), 'added': pub.get('added', 0)}
+
+
+_TABLE_CURSOR = 'mock_tables_refreshed_to_id'
+
+
+def refresh_tables(limit=None, restart=False, delay=0.6, report=print, fetch=None):
+    """Re-read myschool questions that contain a table (question or answer) so
+    blank cells keep their columns ("copy and complete the table": the given
+    values had slid left into the wrong columns). Objective questions get their
+    question text replaced; theory questions their text and model answer.
+    Resumable; returns counts."""
+    import time
+    from sqlalchemy import or_
+    from models import db, SchoolSettings, MockJAMBQuestion as Q
+    from utils import myschool as ms
+    from utils.mock_figures import source_link
+    since = 0 if restart else int(SchoolSettings.get(_TABLE_CURSOR, 0) or 0)
+    rows = (Q.query.filter(Q.source == 'myschool', Q.source_ref.isnot(None), Q.mock_exam_id.is_(None),
+                           Q.id > since,
+                           or_(Q.question_text.like('%[table:%'), Q.answer_text.like('%[table:%')))
+            .order_by(Q.id).all())
+    out = {'checked': 0, 'updated': 0, 'unchanged': 0, 'not_read': 0, 'total': len(rows)}
+    session = ms._session()
+    get = fetch or (lambda url: ms.fetch(url, session))
+    for i, q in enumerate(rows, 1):
+        if limit and out['checked'] >= limit:
+            break
+        url, exact = source_link(q)
+        html = get(url) if (url and exact) else None
+        out['checked'] += 1
+        new_text, new_ans = None, None
+        if html:
+            if q.question_type == 'theory':
+                p = ms.parse_theory(html)
+                if p and p.get('stem'):
+                    new_text = p['stem']
+                    new_ans = _rehost_answer_images(p.get('answer')) or None
+            else:
+                p = ms.parse_detail(html)
+                if p and p.get('stem'):
+                    new_text = p['stem']
+        if not new_text:
+            out['not_read'] += 1
+        elif new_text == q.question_text and (new_ans is None or new_ans == q.answer_text):
+            out['unchanged'] += 1
+        else:
+            q.question_text = new_text
+            if new_ans:
+                q.answer_text = new_ans
+            out['updated'] += 1
+        SchoolSettings.set(_TABLE_CURSOR, q.id, 'int')
+        db.session.commit()
+        if i % 25 == 0:
+            report('  %d of %d checked, %d updated' % (i, len(rows), out['updated']))
+        if delay and fetch is None:
+            time.sleep(delay)
+    return out
