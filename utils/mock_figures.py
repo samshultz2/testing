@@ -95,11 +95,23 @@ def sync(force=False, every=60):
     if on or off:
         db.session.commit()
     try:
-        fix_all_degrees()
-        fix_all_powers()
+        # The '185 o' / lost-exponent clean-ups only need to look at questions
+        # added since the last run (re-reading the whole bank every time cost
+        # seconds on a big bank). ``repair`` still sweeps everything.
+        from models import SchoolSettings
+        since = int(SchoolSettings.get(_FIX_KEY, 0) or 0)
+        top = db.session.query(func.max(Q.id)).scalar() or 0
+        if top > since:
+            fix_all_degrees(after_id=since)
+            fix_all_powers(after_id=since)
+            SchoolSettings.set(_FIX_KEY, top, 'int')
+            db.session.commit()
     except Exception:
         db.session.rollback()
     return len(on)
+
+
+_FIX_KEY = 'mock_bank_fixed_to_id'
 
 
 def sync_soon(every=600):
@@ -253,13 +265,14 @@ def repair(limit=40, budget_s=40):
     return {'saved': saved, 'failed': failed, 'left': external_count(), 'degrees': degrees}
 
 
-def fix_all_degrees():
-    """Turn '185 o' options into '185°' across all Mock JAMB questions."""
+def fix_all_degrees(after_id=0):
+    """Turn '185 o' options into '185°' across all Mock JAMB questions (or only
+    those with an id above ``after_id``)."""
     from models import db, MockJAMBQuestion as Q
     degrees = 0
     pats = [f'%{d}{sp}{o}' for d in '0123456789' for sp in ('', ' ') for o in ('o', 'º', '˚')]
     ends = [c.like(pat) for c in (Q.option_a, Q.option_b, Q.option_c, Q.option_d) for pat in pats]
-    for q in Q.query.filter(or_(*ends)).limit(5000).all():
+    for q in Q.query.filter(Q.id > after_id, or_(*ends)).limit(5000).all():
         changed = False
         for col in ('option_a', 'option_b', 'option_c', 'option_d'):
             v = getattr(q, col)
@@ -355,16 +368,16 @@ def fix_powers(text):
     return _POW_RE.sub(sub, text)
 
 
-def fix_all_powers(limit=20000):
-    """Raise lost exponents in Mock JAMB questions and options. Returns the
-    number of questions changed."""
+def fix_all_powers(limit=20000, after_id=0):
+    """Raise lost exponents in Mock JAMB questions and options (only those with
+    an id above ``after_id``). Returns the number of questions changed."""
     from models import db, MockJAMBQuestion as Q
     cols = ('question_text', 'option_a', 'option_b', 'option_c', 'option_d')
     pats = ([f'% {d}' for d in '234'] + [f'% {d} %' for d in '234']
             + [f'%{c}{d}%' for c in 'abcdefghijklmnopqrstuvwxyz)' for d in '234'])
     cond = or_(*[getattr(Q, c).like(p) for c in cols for p in pats])
     n = 0
-    for q in Q.query.filter(cond).limit(limit).all():
+    for q in Q.query.filter(Q.id > after_id, cond).limit(limit).all():
         changed = False
         for c in cols:
             v = getattr(q, c)

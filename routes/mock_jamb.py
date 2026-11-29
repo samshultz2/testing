@@ -1952,7 +1952,7 @@ def bank_uncoded():
         if search:
             q = q.filter(MockJAMBQuestion.question_text.ilike(like_term(search), escape='\\'))
         pagination = q.order_by(MockJAMBQuestion.exam_year.desc(), MockJAMBQuestion.id).paginate(
-            page=page, per_page=25, error_out=False)
+            page=page, per_page=20, error_out=False)
         tree = coded_tree(subject.id)
     return render_template('mock_jamb/bank_uncoded.html', subjects=subjects, counts=counts,
                            subject=subject, subject_id=subject_id, year=year, years=years, search=search,
@@ -2564,7 +2564,9 @@ def bank_needs_images():
     alarm) inline. Queued questions are held out of exams until resolved."""
     from sqlalchemy import func
     from utils import mock_figures
-    mock_figures.sync(force=True)
+    # Re-scan at most every 30s (uploads and "not needed" clear their own
+    # question's flag at once); tests always re-scan.
+    mock_figures.sync(force=current_app.testing, every=30)
     subjects = _mock_subjects()
     subject_id = request.args.get('subject_id', type=int)
     year = (request.args.get('year') or '').strip()
@@ -2884,7 +2886,7 @@ def questions(exam_id):
         pagination = (MockJAMBQuestion.query.filter_by(
             mock_exam_id=exam_id, subject_id=subject_id, passage_id=None)
             .order_by(MockJAMBQuestion.order, MockJAMBQuestion.id)
-            .paginate(page=page, per_page=25, error_out=False))
+            .paginate(page=page, per_page=20, error_out=False))
         standalone = pagination.items
         qcount = MockJAMBQuestion.query.filter_by(
             mock_exam_id=exam_id, subject_id=subject_id).count()

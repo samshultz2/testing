@@ -177,7 +177,8 @@
       </section>
 
       {% if data.by_year %}
-      {% set yrs = data.by_year|sort(attribute='year') %}
+      {# oldest year first; questions with no year go last (sorting None with numbers would crash) #}
+      {% set yrs = (data.by_year|selectattr('year')|list|reverse|list) + (data.by_year|rejectattr('year')|list) %}
       {% set ymax = (data.by_year|map(attribute='count')|max) or 1 %}
       <section class="rs-card">
         <div class="rs-card-h"><h3><i class="fas fa-calendar" aria-hidden="true"></i> By year</h3><small>{{ data.by_year|length }} year{{ '' if data.by_year|length == 1 else 's' }}</small></div>
