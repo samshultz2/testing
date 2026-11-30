@@ -225,6 +225,8 @@ def test_novel_practice_current_text_and_staff_choice(app, cleanup, auth_client)
         assert '>Novel<' in home and 'The Lekki Headmaster' in home
         page = c.get('/exam/mock-jamb/study/novel').get_data(as_text=True)
         assert 'The Lekki Headmaster' in page and 'by Kabir Alabi Garba' in page and '>7<' in page
+        assert 'value="5"' in page and 'All 7' in page and 'value="10"' not in page   # sizes up to what it has
+        assert len(_items(c.get('/exam/mock-jamb/study/novel?n=5').get_data(as_text=True))) == 5
         items = _items(c.get('/exam/mock-jamb/study/novel?n=20').get_data(as_text=True))
         assert {i['id'] for i in items} == lekki                       # only the current novel
         tok = auth_csrf(auth_client)

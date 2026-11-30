@@ -4885,8 +4885,11 @@ def study_novel():
             return redirect(url_for('mock_jamb_portal.study_home'))
         n = request.args.get('n', type=int)
         if n is None:
-            return render_template('mock_jamb/study_novel_home.html', student=student, title=title,
-                                   prog=study.novel_progress(student, eng.id, title), size=study.NOVEL_SIZE)
+            prog = study.novel_progress(student, eng.id, title)
+            sizes = study.novel_sizes(prog['questions'])
+            return render_template('mock_jamb/study_novel_home.html', student=student, title=title, prog=prog,
+                                   sizes=sizes, default=(study.NOVEL_SIZE if study.NOVEL_SIZE in sizes
+                                                         else (sizes[-1] if sizes else 0)))
         qs = study.novel_set(student, eng.id, title, n=max(5, min(n, 60)))
         if not qs:
             flash('No questions on %s in the bank yet.' % title.split(' — ')[0], 'info')

@@ -732,6 +732,19 @@ def novel_titles(subject_id):
     return sorted(((names[k], n) for k, n in agg.items()), key=lambda x: -x[1])
 
 
+NOVEL_SIZES = (5, 10, 20, 40, 60)
+
+
+def novel_sizes(total):
+    """Set sizes a student can pick: 5, 10, 20, 40, 60 — those below what the
+    novel has, then "all" (up to 60)."""
+    if not total:
+        return []
+    out = [n for n in NOVEL_SIZES if n < total]
+    out.append(min(total, NOVEL_SIZES[-1]))
+    return sorted(set(out))
+
+
 def novel_ids(subject_id, title):
     from models import MockJAMBQuestion as Q
     from utils import myschool as ms

@@ -9,6 +9,12 @@
 .nv-stats div{flex:1;background:#f8fafc;border-radius:12px;padding:.55rem .6rem;text-align:center}
 .nv-stats b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;color:#0f172a}
 .nv-stats span{font-size:.72rem;color:#64748b}
+.nv-sizes{display:flex;flex-wrap:wrap;gap:.5rem}
+.nv-sizes label{position:relative;margin:0}
+.nv-sizes input{position:absolute;opacity:0}
+.nv-sizes span{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:44px;padding:0 .9rem;border-radius:14px;border:1.5px solid #e2e8f0;background:#fff;font-weight:800;font-size:.95rem;color:#334155;cursor:pointer}
+.nv-sizes input:checked+span{border-color:var(--px);background:#eef2ff;color:#3730a3}
+.nv-sizes input:focus-visible+span{outline:2px solid var(--px);outline-offset:2px}
 </style>{% endblock %}
 {% block content %}
 {% set parts = title.split(' — ') %}
@@ -28,15 +34,16 @@
     </div>
   </section>
   {% if prog.questions %}
-  <h2 class="sa-h">Practise</h2>
-  <div class="sa-list">
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_novel', n=size) }}"><span class="ic"><i class="fas fa-bolt" aria-hidden="true"></i></span>
-      <span class="tx"><b>Quick {{ [size, prog.questions]|min }}</b><small>New questions and ones you missed before</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
-    {% if prog.questions > size %}
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_novel', n=60) }}"><span class="ic sl"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
-      <span class="tx"><b>Long set — {{ [60, prog.questions]|min }} questions</b><small>For a proper revision session</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
-    {% endif %}
-  </div>
+  <h2 class="sa-h">How many questions?</h2>
+  <form method="get" action="{{ url_for('mock_jamb_portal.study_novel') }}" class="sa-card nv-pick">
+    <div class="nv-sizes" role="radiogroup" aria-label="How many questions">
+      {% for n in sizes %}
+      <label><input type="radio" name="n" value="{{ n }}" {{ 'checked' if n == default }}><span>{{ ('All ' ~ n) if n == prog.questions else n }}</span></label>
+      {% endfor %}
+    </div>
+    <p class="sa-muted" style="margin:.6rem 0 0;font-size:.8rem">New questions and ones you missed before come first.</p>
+    <button class="p-btn wide" style="margin-top:.8rem"><i class="fas fa-play" aria-hidden="true"></i> Start</button>
+  </form>
   {% else %}
   <section class="sa-card" style="margin-top:.7rem"><p class="sa-muted" style="margin:0">There are no questions on this novel in the bank yet — ask your teacher.</p></section>
   {% endif %}
