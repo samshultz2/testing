@@ -1,22 +1,35 @@
 {% extends "cbt/portal_base.html" %}
 {% block title %}English sprint · Study{% endblock %}
-{% block head_extra %}{% include "mock_jamb/_study_head.html" %}{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.nv-sizes{display:flex;flex-wrap:wrap;gap:.5rem}
+.nv-sizes label{position:relative;margin:0}
+.nv-sizes input{position:absolute;opacity:0}
+.nv-sizes span{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:44px;padding:0 .9rem;border-radius:14px;border:1.5px solid #e2e8f0;background:#fff;font-weight:800;font-size:.95rem;color:#334155;cursor:pointer}
+.nv-sizes input:checked+span{border-color:var(--px);background:#eef2ff;color:#3730a3}
+.nv-sizes input:focus-visible+span{outline:2px solid var(--px);outline-offset:2px}
+</style>{% endblock %}
 {% block content %}
 <header class="sa-bar">
   <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
-  <div class="t"><h1>English sprint</h1><p>{{ size }} quick questions · tap an answer and it moves on</p></div>
+  <div class="t"><h1>English sprint</h1><p>Quick questions · tap an answer and it moves on</p></div>
 </header>
 <div class="sa-cols">
 <main>
-  <h2 class="sa-h">Pick a part</h2>
+  <form method="get" action="{{ url_for('mock_jamb_portal.study_sprint') }}">
+  <h2 class="sa-h">How many questions?</h2>
+  <div class="sa-card"><div class="nv-sizes" role="radiogroup" aria-label="How many questions">
+    {% for n in sizes %}<label><input type="radio" name="n" value="{{ n }}" {{ 'checked' if n == size }}><span>{{ n }}</span></label>{% endfor %}
+  </div></div>
+  <h2 class="sa-h">Pick a part to start</h2>
   <div class="sa-list">
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_sprint', section='') }}"><span class="ic am"><i class="fas fa-bolt" aria-hidden="true"></i></span>
-      <span class="tx"><b>Mixed</b><small>A bit of everything below</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
+    <button class="sa-row" name="section" value=""><span class="ic am"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="tx"><b>Mixed</b><small>A bit of everything below</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></button>
     {% for s in sections %}
-    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_sprint', section=s.key) }}"><span class="ic sl"><i class="fas {{ {'synonyms': 'fa-equals', 'antonyms': 'fa-not-equal', 'lexis_structure': 'fa-spell-check', 'sentence_interpretation': 'fa-quote-left', 'oral': 'fa-volume-high'}[s.key] }}" aria-hidden="true"></i></span>
-      <span class="tx"><b>{{ s.label }}</b><small>{{ '{:,}'.format(s.count) }} questions</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
+    <button class="sa-row" name="section" value="{{ s.key }}"><span class="ic sl"><i class="fas {{ {'synonyms': 'fa-equals', 'antonyms': 'fa-not-equal', 'lexis_structure': 'fa-spell-check', 'sentence_interpretation': 'fa-quote-left', 'oral': 'fa-volume-high'}[s.key] }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ s.label }}</b><small>{{ '{:,}'.format(s.count) }} questions</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></button>
     {% endfor %}
   </div>
+  </form>
 </main>
 <aside class="sa-side">
   <h2 class="sa-h">Why sprint?</h2>

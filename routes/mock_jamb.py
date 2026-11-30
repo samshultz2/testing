@@ -4812,8 +4812,10 @@ def study_sprint():
         section = request.args.get('section')
         if section is None:
             return render_template('mock_jamb/study_sprint_home.html', student=student, sections=secs,
+                                   sizes=study.NOVEL_SIZES,
                                    size=study.SPRINT_SIZE)
-        qs = study.sprint_set(student, eng.id, section=section or None)
+        n = request.args.get('n', type=int) or study.SPRINT_SIZE
+        qs = study.sprint_set(student, eng.id, section=section or None, n=max(5, min(n, 60)))
         if not qs:
             flash('No questions in that part yet — try another.', 'info')
             return redirect(url_for('mock_jamb_portal.study_sprint'))

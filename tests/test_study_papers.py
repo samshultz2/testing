@@ -194,6 +194,8 @@ def test_english_sprint_by_part(app, cleanup):
         assert {i['id'] for i in items} == syn
         html = c.get('/exam/mock-jamb/study/sprint?section=').get_data(as_text=True)
         assert len(_items(html)) == 10 and '"mode": "sprint"' in html
+        assert 'name="n" value="5"' in page and 'value="60"' in page
+        assert len(_items(c.get('/exam/mock-jamb/study/sprint?section=&n=5').get_data(as_text=True))) == 5
     finally:
         with app.app_context():
             db.session.get(Subject, sids[0]).name = orig
