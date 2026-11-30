@@ -1095,7 +1095,7 @@ _SUBSECTION_ENDPOINTS = {
                                  'mock_jamb.study_notes_admin'},
         'mock_jamb_study_edit': {'mock_jamb.study_work_create', 'mock_jamb.study_work_delete',
                                  'mock_jamb.study_settings', 'mock_jamb.study_notes_write',
-                                 'mock_jamb.study_note_edit'},
+                                 'mock_jamb.study_note_edit', 'mock_jamb.study_novels'},
         'mock_jamb_bank_edit': {'mock_jamb.bank_add_passage', 'mock_jamb.bank_edit_passage',
                                'mock_jamb.bank_add_question', 'mock_jamb.bank_edit_question',
                                'mock_jamb.bank_import', 'mock_jamb.bank_assign_novel',

@@ -118,18 +118,67 @@ OTHER_JAMB_NOVELS = [
 ]
 
 
+CUSTOM_NOVELS_KEY = 'jamb_novels_custom'
+
+
+def custom_novels():
+    """Novels the school added itself (Study area → JAMB novels): a list of
+    ``{title, author, first, last, characters}``. [] outside the app."""
+    try:
+        from flask import g, has_app_context
+        if not has_app_context():
+            return []
+        cached = getattr(g, '_custom_novels', None)
+        if cached is not None:
+            return cached
+        from models import SchoolSettings
+        rows = SchoolSettings.get(CUSTOM_NOVELS_KEY, []) or []
+        rows = [r for r in rows if isinstance(r, dict) and (r.get('title') or '').strip()]
+        g._custom_novels = rows
+        return rows
+    except Exception:
+        return []
+
+
+def _full(r):
+    t, a = (r.get('title') or '').strip(), (r.get('author') or '').strip()
+    return f"{t} — {a}" if a else t
+
+
+def _year_table():
+    """[((first, last), "Title — Author")] — the school's own entries first (they
+    win where years overlap), then the built-in list."""
+    own = []
+    for r in custom_novels():
+        try:
+            lo = int(r.get('first') or 0)
+        except (TypeError, ValueError):
+            lo = 0
+        if not lo:
+            continue
+        try:
+            hi = int(r.get('last') or 0) or 9999
+        except (TypeError, ValueError):
+            hi = 9999
+        own.append(((lo, hi), _full(r)))
+    return own + list(JAMB_ENGLISH_NOVELS)
+
+
 def novel_catalogue():
-    """[{value, title, author, years}] newest first."""
+    """[{value, title, author, years, custom}] newest first."""
     out, seen = [], set()
-    for (lo, hi), full in sorted(JAMB_ENGLISH_NOVELS, key=lambda x: -x[0][0]):
+    for (lo, hi), full in sorted(_year_table(), key=lambda x: -x[0][0]):
         title, _, author = full.partition(" — ")
+        if title.lower() in seen:
+            continue
         out.append({"value": full, "title": title, "author": author,
-                    "years": str(lo) if lo == hi else f"{lo}–{hi}"})
+                    "years": str(lo) if lo == hi else (f"{lo} onwards" if hi == 9999 else f"{lo}–{hi}")})
         seen.add(title.lower())
-    for full in OTHER_JAMB_NOVELS:
+    for full in [_full(r) for r in custom_novels() if not r.get('first')] + list(OTHER_JAMB_NOVELS):
         title, _, author = full.partition(" — ")
         if title.lower() not in seen:
             out.append({"value": full, "title": title, "author": author, "years": ""})
+            seen.add(title.lower())
     return out
 
 
@@ -165,7 +214,12 @@ _TITLE_WORD = r"(?:Mr|Mrs|Miss|Ms|Dr|Prof|Chief|Alhaji|Mallam|Malam|Aunty|Uncle|
 def book_from_characters(text):
     """The recommended text whose characters a question names, or None."""
     t = text or ''
-    for book, ns in NOVEL_CHARACTERS.items():
+    books = dict(NOVEL_CHARACTERS)
+    for r in custom_novels():
+        names = [n.strip() for n in (r.get('characters') or '').split(',') if len(n.strip()) >= 3]
+        if names:
+            books[(r.get('title') or '').strip()] = {'strong': names, 'weak': []}
+    for book, ns in books.items():
         strong = [n for n in ns['strong'] if re.search(r"\b%s\b" % re.escape(n), t)]
         weak = [n for n in ns['weak'] if re.search(r"\b%s\b" % re.escape(n), t)]
         titled = [n for n in ns['weak'] if re.search(_TITLE_WORD + re.escape(n) + r"\b", t)]
@@ -233,7 +287,8 @@ def current_novel(utme_year):
         y = int(str(utme_year)[:4])
     except (TypeError, ValueError):
         return None
-    latest = max(JAMB_ENGLISH_NOVELS, key=lambda x: x[0][1])
+    table = _year_table()
+    latest = max(table, key=lambda x: (x[0][0], x[0][1]))
     return latest[1] if y > latest[0][1] else None
 
 
@@ -243,7 +298,7 @@ def novel_for_year(year):
         y = int(str(year)[:4])
     except (TypeError, ValueError):
         return None
-    for (lo, hi), title in JAMB_ENGLISH_NOVELS:
+    for (lo, hi), title in _year_table():
         if lo <= y <= hi:
             return title
     return None

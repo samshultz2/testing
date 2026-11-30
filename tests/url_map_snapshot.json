@@ -5124,6 +5124,13 @@
 ]
 ],
 [
+"mock_jamb.study_novels",
+"/mock-jamb/study/novels",
+[
+"POST"
+]
+],
+[
 "mock_jamb.study_settings",
 "/mock-jamb/study/settings",
 [

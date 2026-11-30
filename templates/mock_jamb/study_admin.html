@@ -101,6 +101,35 @@
     {% endif %}
   </div>
 
+  <section class="sa-card" id="novels" style="margin-top:1rem" aria-labelledby="saNovH">
+    <h2 id="saNovH"><i class="fas fa-book" aria-hidden="true"></i> JAMB novels</h2>
+    <p class="sa-empty" style="margin:0 0 .8rem;font-size:.85rem">When JAMB names a new recommended text, add it here. It becomes the novel for those UTME years everywhere: students' Novel practice, new mock papers, and tagging of downloaded questions. The main characters' names help recognise questions about the book.</p>
+    <div class="sa-list" style="margin-bottom:1rem">
+      {% for n in novel_list %}
+      <div class="sa-w" style="grid-template-columns:minmax(0,1fr) auto">
+        <b>{{ n.title }}</b>
+        <span class="n">{% if n.title.lower() in novel_custom and can_edit %}
+          <form method="post" action="{{ url_for('mock_jamb.study_novels') }}" style="margin:0" data-confirm="Remove {{ n.title }}?">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="remove"><input type="hidden" name="title" value="{{ n.title }}">
+            <button class="rs-btn ghost" title="Remove"><i class="fas fa-trash" aria-hidden="true"></i><span class="rs-hide-sm"> Remove</span></button></form>
+          {% endif %}</span>
+        <small>{{ n.author or 'Author not given' }}{% if n.years %} · UTME {{ n.years }}{% endif %}{% if n.title.lower() in novel_custom %} · added by your school{% endif %}</small>
+      </div>
+      {% endfor %}
+    </div>
+    {% if can_edit %}
+    <form method="post" action="{{ url_for('mock_jamb.study_novels') }}" class="sa-form">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <label class="full">Title<input name="title" maxlength="120" placeholder="e.g. Wounds to Wings" required></label>
+      <label>Author<input name="author" maxlength="80" placeholder="e.g. Samuel Adekoya"></label>
+      <label>First UTME year<input type="number" name="first" min="1978" max="2100" placeholder="e.g. {{ today.year + 1 }}"></label>
+      <label>Last UTME year<input type="number" name="last" min="1978" max="2100" placeholder="Leave empty if not known"></label>
+      <label>Main characters<input name="characters" maxlength="600" placeholder="Optional, e.g. Bepo, Ibidun, Stardom"></label>
+      <div class="full"><button class="rs-btn primary"><i class="fas fa-plus" aria-hidden="true"></i> Add novel</button></div>
+    </form>
+    {% endif %}
+  </section>
+
   <section class="sa-card" id="settings" style="margin-top:1rem" aria-labelledby="saSetH">
     <h2 id="saSetH"><i class="fas fa-sliders" aria-hidden="true"></i> Study page settings</h2>
     <form method="post" action="{{ url_for('mock_jamb.study_settings') }}">

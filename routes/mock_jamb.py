@@ -4483,6 +4483,9 @@ def study_admin():
                            parent_weekly=automations.is_enabled('study_parent_weekly'),
                            reports_open=study_work.open_report_count(),
                            novel_chosen=(study.setting(study.SETTING_NOVEL, '') or ''),
+                           novel_list=__import__('utils.myschool', fromlist=['x']).novel_catalogue(),
+                           novel_custom={(r.get('title') or '').strip().lower() for r in
+                                         __import__('utils.myschool', fromlist=['x']).custom_novels()},
                            novel_auto=__import__('utils.myschool', fromlist=['x']).current_novel(study.utme_year()),
                            novel_titles=(study.novel_titles(study.english_subject().id) if study.english_subject() else []),
                            today=_local_today(), index_url=url_for('mock_jamb.index'))
@@ -5036,3 +5039,38 @@ def _published_note_topics(subject_id):
     except Exception:
         db.session.rollback()
         return set()
+
+
+@mock_jamb_bp.route('/study/novels', methods=['POST'])
+@login_required
+@csrf_protect
+def study_novels():
+    """Add (or remove) a JAMB recommended novel the school types in itself — so
+    a new set text never needs a code change."""
+    from models import SchoolSettings
+    from utils import myschool as ms
+    rows = list(SchoolSettings.get(ms.CUSTOM_NOVELS_KEY, []) or [])
+    f = request.form
+    if f.get('action') == 'remove':
+        title = (f.get('title') or '').strip()
+        rows = [r for r in rows if (r.get('title') or '').strip() != title]
+        msg = 'Removed %s.' % title
+    else:
+        title = re.sub(r'\s+', ' ', (f.get('title') or '')).strip()[:120]
+        author = re.sub(r'\s+', ' ', (f.get('author') or '')).strip()[:80]
+        first, last = f.get('first', type=int), f.get('last', type=int)
+        if not title:
+            flash('Type the novel\'s title.', 'error')
+            return redirect(url_for('mock_jamb.study_admin') + '#novels')
+        if first and not (1978 <= first <= 2100) or last and first and last < first:
+            flash('Check the years: the last UTME year can\'t be before the first.', 'error')
+            return redirect(url_for('mock_jamb.study_admin') + '#novels')
+        chars = ', '.join(n.strip() for n in (f.get('characters') or '').split(',') if n.strip())[:600]
+        rows = [r for r in rows if not ms.same_novel(r.get('title') or '', title)]
+        rows.append({'title': title, 'author': author, 'first': first or None, 'last': last or None,
+                     'characters': chars})
+        msg = 'Added %s.' % title + (' It is the set text from the %d UTME.' % first if first else '')
+    SchoolSettings.set(ms.CUSTOM_NOVELS_KEY, rows, 'json', 'JAMB novels added by the school')
+    db.session.commit()
+    flash(msg, 'success')
+    return redirect(url_for('mock_jamb.study_admin') + '#novels')

@@ -133,3 +133,28 @@ def test_write_all_missing_topics_and_outdated(app, bio, auth_client, monkeypatc
     with app.app_context():
         n = tn.write_note(sid, 'Ecology')
         assert n.error and 'incomplete' in n.error
+
+
+def test_school_adds_and_removes_a_jamb_novel(app, auth_client):
+    from models import SchoolSettings
+    from utils import myschool as ms
+    tok = auth_csrf(auth_client)
+    try:
+        r = auth_client.post('/mock-jamb/study/novels', data={
+            '_csrf_token': tok, 'title': 'Morning   Rain', 'author': 'Ada Obi', 'first': 2031,
+            'characters': 'Ezinne, Kachi'})
+        assert r.status_code in (302, 303)
+        with app.test_request_context():
+            assert ms.novel_for_year(2031) == 'Morning Rain — Ada Obi'
+            assert ms.current_novel(2040) == 'Morning Rain — Ada Obi'          # no last year: still current
+            assert 'Wounds to Wings' in ms.novel_for_year(2028)                # built-in years untouched
+            assert any(c['title'] == 'Morning Rain' and c['years'] == '2031 onwards' for c in ms.novel_catalogue())
+            assert ms.book_from_characters('Why did Ezinne leave the village?') == 'Morning Rain — Ada Obi'
+        page = auth_client.get('/mock-jamb/study').get_data(as_text=True)
+        assert 'JAMB novels' in page and 'Morning Rain' in page and 'added by your school' in page
+        auth_client.post('/mock-jamb/study/novels', data={'_csrf_token': tok, 'action': 'remove', 'title': 'Morning Rain'})
+        with app.test_request_context():
+            assert not any(c['title'] == 'Morning Rain' for c in ms.novel_catalogue())
+    finally:
+        with app.app_context():
+            SchoolSettings.query.filter_by(key=ms.CUSTOM_NOVELS_KEY).delete(); db.session.commit()
