@@ -218,15 +218,17 @@ def test_novel_practice_current_text_and_staff_choice(app, cleanup, auth_client)
         qs = MockJAMBQuestion.query.filter_by(subject_id=sids[0], question_type='objective').order_by(MockJAMBQuestion.id).all()
         for k, q in enumerate(qs):
             q.section = 'novel'
-            q.topic = 'The Lekki Headmaster — Kabir Alabi Garba' if k < 7 else 'The Life Changer'
+            q.topic = 'Wounds to Wings — Samuel Adekoya' if k < 7 else 'The Life Changer'
         db.session.commit()
-        lekki = {q.id for q in qs[:7]}
+        lekki = {q.id for q in qs[:7]}                               # (the 2027 novel's questions)
+        SchoolSettings.set('study_exam_date', '2027-05-01', 'string')        # UTME 2027
+        db.session.commit()
         life = {q.id for q in qs[7:]}
     try:
         home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
-        assert '>Novel<' in home and 'The Lekki Headmaster' in home
+        assert '>Novel<' in home and 'Wounds to Wings' in home         # JAMB's text for the coming UTME
         page = c.get('/exam/mock-jamb/study/novel').get_data(as_text=True)
-        assert 'The Lekki Headmaster' in page and 'by Kabir Alabi Garba' in page and '>7<' in page
+        assert 'Wounds to Wings' in page and 'by Samuel Adekoya' in page and '>7<' in page
         assert 'value="5"' in page and 'All 7' in page and 'value="10"' not in page   # sizes up to what it has
         assert len(_items(c.get('/exam/mock-jamb/study/novel?n=5').get_data(as_text=True))) == 5
         items = _items(c.get('/exam/mock-jamb/study/novel?n=20').get_data(as_text=True))
@@ -239,7 +241,8 @@ def test_novel_practice_current_text_and_staff_choice(app, cleanup, auth_client)
         assert 'Novel to study' in auth_client.get('/mock-jamb/study').get_data(as_text=True)
     finally:
         with app.app_context():
-            SchoolSettings.query.filter_by(key='study_novel').delete()
+            SchoolSettings.query.filter(SchoolSettings.key.in_(('study_novel', 'study_exam_date'))).delete(
+                synchronize_session=False)
             db.session.get(Subject, sids[0]).name = orig
             for sid_ in clash:
                 db.session.get(Subject, sid_).name = 'English Language'

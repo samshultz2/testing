@@ -729,7 +729,8 @@ def test_current_novel_for_new_mocks():
     from utils import myschool as ms
     assert 'Lekki Headmaster' in ms.novel_for_year(2026)
     assert 'Lekki Headmaster' in ms.current_novel(2026)
-    assert 'Lekki Headmaster' in ms.current_novel(2030)          # past the table -> latest known
+    assert 'Wounds to Wings' in ms.current_novel(2027) and 'Samuel Adekoya' in ms.novel_for_year(2027)
+    assert 'Wounds to Wings' in ms.current_novel(2035)          # past the table -> latest known
     assert 'Life Changer' in ms.current_novel(2023)
     assert ms.current_novel(2005) is None
 

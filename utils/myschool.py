@@ -102,6 +102,8 @@ JAMB_ENGLISH_NOVELS = [
     ((2016, 2020), "The Last Days at Forcados High School — A.H. Mohammed"),
     ((2021, 2024), "The Life Changer — Khadija Abubakar Jalli"),
     ((2025, 2026), "The Lekki Headmaster — Kabir Alabi Garba"),
+    # JAMB's text for the 2027 UTME; assumed to run on until JAMB names the next one
+    ((2027, 2030), "Wounds to Wings — Samuel Adekoya"),
 ]
 
 # Every recommended text offered as a one-tap choice when a novel is picked
