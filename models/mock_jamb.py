@@ -452,6 +452,9 @@ class MockJAMBQuestion(db.Model):
     needs_image = db.Column(db.Boolean, default=False)
     # An admin ruled a figure-word match a false alarm: keep it out of the queue.
     image_not_needed = db.Column(db.Boolean, default=False)
+    # Staff (or a failed picture download) said this question really needs a
+    # picture: it stays in the needs-images queue whatever its wording says.
+    image_required = db.Column(db.Boolean, default=False)
     option_a = db.Column(db.String(400))
     option_b = db.Column(db.String(400))
     option_c = db.Column(db.String(400))

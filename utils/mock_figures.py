@@ -14,29 +14,51 @@ import time
 
 from sqlalchemy import func, or_
 
-# Words that point at a picture. Kept tight to avoid the common false alarms:
-# "figure of speech", "significant figures", "a figure of 20", "paragraph".
-FIGURE_RE = re.compile(
-    r"\b(?:diagrams?|fig\.|fig\s*\d|figures?\s*\d|(?:the|this|above|below|following|given)\s+figures?|"
-    r"figures?\s+(?:above|below|shown)|graphs?|sketch(?:ed)?|drawing|circuits?\s+(?:shown|above|below|diagram)|"
-    r"shown\s+(?:above|below|in\s+the)|illustrated|labell?ed\s+[A-Z0-9IVX]{1,4}\b|"
-    r"(?:map|chart|picture|image|photograph|apparatus|set-?up|structure)\s+(?:above|below|shown))(?!\w)", re.I)
-NOT_FIGURE_RE = re.compile(r"\bfigures?\s+of\s+speech\b|\bsignificant\s+figures?\b", re.I)
+# A question needs a picture when its wording POINTS AT one shown with it —
+# "the diagram above", "from the graph", "Fig. 2", "the circuit shown", "as
+# shown", "the parts labelled P and Q". Mentioning a kind of picture is not
+# enough: "a displacement-time graph", "drawing current", "draw a labelled
+# diagram", "with the aid of a diagram", "sketch the graph of y = x²" and
+# "significant figures" ask about or for a picture; none is shown.
+_PIC = (r"(?:diagrams?|figures?|graphs?|charts?|maps?|pictures?|images?|photo(?:graph)?s?|sketch(?:es)?|"
+        r"drawings?|curves?|illustrations?)")
+_FIG_POINT = re.compile(
+    r"\bfig(?:ure)?s?\.?\s*\(?\d+|\bfig\.(?=\s|$)"                                      # Fig. 2, figure 3, fig.
+    r"|\b(?:in|from|on|using|use|see|study|consider|examine|observe|refer\s+to|according\s+to|inspect)\s+"
+    r"the\s+(?:labell?ed\s+|accompanying\s+|following\s+|given\s+)?" + _PIC + r"\b"     # from the graph
+    r"|\b(?:the|this|these)\s+(?:following|given|accompanying|adjacent|above|below)\s+" + _PIC + r"\b"
+    r"|\b(?:the\s+)?(?:diagrams?|figures?|graphs?|charts?|maps?|pictures?|images?|photo(?:graph)?s?|"
+    r"sketch(?:es)?|drawings?|curves?|circuits?|apparatus|set-?ups?|structures?|arrangements?)"
+    r"\s+(?:above|below|shown|provided|beside|that\s+follows|on\s+the\s+right|on\s+the\s+left)\b"   # circuit shown
+    r"|\b(?:shown|illustrated|represented|drawn|indicated|given)\s+(?:above|below|in\s+(?:the\s+)?"
+    + _PIC + r"|in\s+fig)\b"                                                           # shown in the diagram
+    r"|\bas\s+shown\b"
+    r"|^\s*(?:the|this)\s+" + _PIC + r"\s+(?:shows?|represents?|illustrates?|above|below)\b",   # "The diagram shows…"
+    re.I | re.M)
+_FIG_LABEL = re.compile(r"\blabell?ed\s+(?:[A-Z]|[IVX]{1,4}|\d)(?:\s*(?:,|and|to)\s*(?:[A-Z]|[IVX]{1,4}|\d))*\b")
+NOT_FIGURE_RE = re.compile(r"\bfigures?\s+of\s+speech\b|\bsignificant\s+figures?\b|\bfigures?\s+of\s+\d", re.I)
 
-# Cheap SQL pre-filter (substring match) — the regex above then decides.
-_LIKE = ('diagram', 'fig', 'graph', 'sketch', 'drawing', 'circuit', 'shown', 'illustrated',
-         'labelled', 'labeled', 'above', 'below')
+# Kept for callers that import it: the pointer test as one regex-like object.
+FIGURE_RE = _FIG_POINT
+
+# Cheap SQL pre-filter (substring match) — find_figure then decides.
+_LIKE = ('diagram', 'fig', 'graph', 'chart', 'map', 'picture', 'image', 'photo', 'sketch', 'drawing',
+         'curve', 'circuit', 'shown', 'illustrated', 'labelled', 'labeled', 'above', 'below')
+
+
+def find_figure(text):
+    """The phrase in ``text`` that points at a picture shown with the question,
+    or None."""
+    if not text:
+        return None
+    t = NOT_FIGURE_RE.sub(' ', str(text))
+    m = _FIG_POINT.search(t) or _FIG_LABEL.search(t)
+    return m.group(0).strip() if m else None
 
 
 def mentions_figure(*texts):
-    """True when any of the texts refers to a picture."""
-    for t in texts:
-        if not t:
-            continue
-        t = NOT_FIGURE_RE.sub(' ', t)
-        if FIGURE_RE.search(t):
-            return True
-    return False
+    """True when any of the texts points at a picture shown with the question."""
+    return any(find_figure(t) for t in texts if t)
 
 
 def _has(v):
@@ -44,7 +66,11 @@ def _has(v):
 
 
 def needs_image(q):
-    """Does this bank question (with its passage) still need a picture?"""
+    """Does this bank question (with its passage) still need a picture?
+
+    Judged from the wording (see ``find_figure``) — including questions an
+    earlier, looser check flagged on download — unless staff marked it as
+    needing a picture (or its picture failed to download): that holds."""
     if _has(q.image_url):
         return local_missing(q.image_url)          # a picture whose file is gone
     if getattr(q, 'image_not_needed', False):
@@ -52,8 +78,10 @@ def needs_image(q):
     p = q.passage
     if p is not None and _has(p.image_url):
         return local_missing(p.image_url)
-    if q.needs_image:
+    if getattr(q, 'image_required', False):
         return True
+    if q.needs_image and (getattr(q, 'source', None) or '') not in ('myschool', 'paste', 'import', ''):
+        return True                                # flagged by hand somewhere else: keep it
     return mentions_figure(q.question_text, q.option_a, q.option_b, q.option_c, q.option_d,
                            p.body if p is not None else None)
 
@@ -194,17 +222,13 @@ def reason(q):
         return 'Picture file is missing'
     if q.passage is not None and _has(q.passage.image_url) and local_missing(q.passage.image_url):
         return 'Passage picture file is missing'
-    if q.needs_image and (q.source or '') not in ('', 'manual', 'paste') and not mentions_figure(
-            q.question_text, q.option_a, q.option_b, q.option_c, q.option_d):
-        return 'Flagged on import'
+    if getattr(q, 'image_required', False):
+        return 'Marked as needing a picture'
     texts = [q.question_text, q.option_a, q.option_b, q.option_c, q.option_d,
              q.passage.body if q.passage is not None else None]
     for t in texts:
-        if not t:
-            continue
-        m = FIGURE_RE.search(NOT_FIGURE_RE.sub(' ', t))
-        if m:
-            w = m.group(0).strip()
+        w = find_figure(t)
+        if w:
             return 'Mentions “%s”%s' % (w if len(w) < 30 else w[:28] + '…',
                                          ' in its passage' if t is texts[-1] and t else '')
     return 'Flagged on import'

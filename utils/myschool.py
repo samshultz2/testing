@@ -1151,6 +1151,13 @@ _FIGURE_WORDS = re.compile(
     r"the (?:map|chart) (?:above|below))\b", re.I)
 
 
+def _points_at_figure(text):
+    """Does the wording point at a picture shown with the question? (The same
+    rule as the needs-images queue — see utils.mock_figures.find_figure.)"""
+    from utils.mock_figures import find_figure
+    return bool(find_figure(text))
+
+
 _IMG_REJECT = ("placeholder", "emojione", "emoji", "/members/", "/comments/",
                "avatar", "logo", "/icons/", "sprite", "gravatar", "flag")
 
@@ -1619,7 +1626,7 @@ def parse_detail(html):
     if has_table:
         flags.append("table")
     # figure-dependent but we captured no image → needs a human to add the figure.
-    figure_dependent = bool(_FIGURE_WORDS.search(stem)) and not image_url
+    figure_dependent = _points_at_figure(stem) and not image_url
     if figure_dependent:
         flags.append("figure")
     if image_url:
@@ -1857,7 +1864,7 @@ def parse_theory(html):
         image_url = "https://myschool.ng" + image_url
     return {"stem": stem, "answer": answer, "image_url": image_url,
             "image_svg": svg if not image_url else None,
-            "figure_dependent": bool(_FIGURE_WORDS.search(stem)) and not image_url}
+            "figure_dependent": _points_at_figure(stem) and not image_url}
 
 
 def listing_url(slug, exam, year, page=1, kind="objective"):

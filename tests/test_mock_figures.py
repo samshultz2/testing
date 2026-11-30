@@ -33,7 +33,13 @@ def test_mentions_figure_words_and_false_alarms():
               'Name the part labelled X'):
         assert m(t), t
     for t in ('Identify the figure of speech', 'Correct to 3 significant figures', 'Graphite is',
-              'Read paragraph 2', 'What is 2 + 2?', None, ''):
+              'Read paragraph 2', 'What is 2 + 2?', None, '',
+              # ask about or for a picture, but none is shown with the question
+              'The slope of a straight line displacement time graph indicates the',
+              'not drawing current continuously for long periods',
+              '(a) Explain with the aid of a diagram what is meant by the moment of a force',
+              '(a) Draw a labelled diagram of a vacuum flask.', 'Sketch the graph of y = x^2',
+              'What is the gradient of the graph of y = 2x + 3?', 'Plot a graph of V against I'):
         assert not m(t), t
     assert m('Choose one', 'see the diagram')                 # options count too
 
@@ -51,21 +57,23 @@ def test_queue_lists_unflagged_figure_questions_and_sync_round_trip(app):
         p = MockJAMBPassage(subject_id=s.id, body='Study the figure below.', image_url='/static/favicon.ico')
         db.session.add(p); db.session.flush()
         via_passage = _q(s.id, 'What does the passage show?', passage_id=p.id)
-        flagged = _q(s.id, 'Name this organ.', needs_image=True, source='myschool')
-        db.session.add_all([worded, plain, has_img, gone, via_passage, flagged]); db.session.commit()
+        flagged = _q(s.id, 'Name this organ.', needs_image=True, image_required=True, source='myschool')
+        loose = _q(s.id, 'A velocity-time graph is a straight line when', needs_image=True, source='myschool')
+        db.session.add_all([worded, plain, has_img, gone, via_passage, flagged, loose]); db.session.commit()
         ids = dict(worded=worded.id, plain=plain.id, has_img=has_img.id, passage=via_passage.id,
-                   flagged=flagged.id, gone=gone.id, subject=s.id)
+                   flagged=flagged.id, gone=gone.id, subject=s.id, loose=loose.id)
         mock_figures.sync(force=True)
         get = lambda k: db.session.get(MockJAMBQuestion, ids[k])
         db.session.expire_all()
         assert get('worded').needs_image is True
         assert not get('plain').needs_image and not get('has_img').needs_image
         assert not get('passage').needs_image                       # passage carries the picture
-        assert get('flagged').needs_image is True
+        assert get('flagged').needs_image is True                   # staff said it needs one
+        assert get('loose').needs_image is False                    # an old word-only flag clears
         assert get('gone').needs_image is True                      # its file is missing
         assert mock_figures.reason(get('gone')) == 'Picture file is missing'
         assert mock_figures.reason(get('worded')).startswith('Mentions')
-        assert mock_figures.reason(get('flagged')) == 'Flagged on import'
+        assert mock_figures.reason(get('flagged')) == 'Marked as needing a picture'
 
     c = _admin(app)
     html = c.get('/mock-jamb/bank/needs-images?subject_id=%d' % ids['subject']).get_data(as_text=True)
@@ -90,7 +98,7 @@ def test_bulk_dismiss_marks_not_needed(app):
     with app.app_context():
         s = Subject(name='FigB ' + uuid.uuid4().hex[:6], is_active=True)
         db.session.add(s); db.session.flush()
-        a, b = _q(s.id, 'Sketch the graph of y = x.'), _q(s.id, 'Fig. 3 shows a lever.')
+        a, b = _q(s.id, 'From the graph, find y.'), _q(s.id, 'Fig. 3 shows a lever.')
         db.session.add_all([a, b]); db.session.commit()
         ids = [a.id, b.id]
     c = _admin(app)

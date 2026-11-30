@@ -2503,7 +2503,7 @@ def bank_import():
             mock_exam_id=None, subject_id=subject_id, section=section, exam_body=exam_body,
             question_text=text, option_a=a, option_b=b, option_c=c, option_d=d,
             correct_option=correct, marks=1, topic=topic, subtopic=subtopic,
-            exam_year=year, image_url=image, order=base, needs_image=img_failed,
+            exam_year=year, image_url=image, order=base, needs_image=img_failed, image_required=img_failed,
             source='myschool' if src_qid else 'paste', source_ref=src_qid)
         db.session.add(_nq)
         _set_code_from_topic(_nq, subject, section_given=bool(len(parts) > 6 and parts[6]))
@@ -2793,6 +2793,7 @@ def bank_set_question_image(question_id):
     if request.form.get('dismiss'):
         q.needs_image = False
         q.image_not_needed = True
+        q.image_required = False
         db.session.commit()
         return _done('Marked as not needing an image — it can now be used in exams.', back=back, removed=[q.id])
     url = _save_mock_image(request.files.get('image'))
@@ -4597,6 +4598,7 @@ def bank_report_resolve(question_id):
     action = request.form.get('action')
     if action == 'needs_picture':
         q.needs_image = True
+        q.image_required = True
         q.image_not_needed = False
         status = 'fixed'
     elif action == 'dismissed':

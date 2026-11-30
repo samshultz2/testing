@@ -70,6 +70,7 @@ def ensure_mock_jamb_schema():
             'question_type': "VARCHAR(10) DEFAULT 'objective'",
             'answer_text': 'TEXT',
             'explanation': 'TEXT',
+            'image_required': 'BOOLEAN DEFAULT 0',
             'explanation_source': 'VARCHAR(10)',
         }
         for col, ddl in add.items():
