@@ -168,3 +168,49 @@ def test_text_mode_latex_and_marks(app, auth_client):
     finally:
         with app.app_context():
             db.session.delete(db.session.get(CBTExam, eid)); db.session.commit()
+
+
+PASTED = r"""\textbf{Question:} \\
+Express $0.004726$ in standard form, correct to $2$ significant figures.
+
+\textbf{Options:} \\
+A. $4.7 \times 10^{-4}$ \\
+B. $4.7 \times 10^{-3}$ \\
+C. $4.7 \times 10^3$ \\
+D. $4.73 \times 10^{-3}$
+
+Answer: B"""
+
+
+def test_split_pasted_question_formats():
+    from utils.cbt_paste import split_pasted
+    sp = split_pasted(PASTED)
+    assert sp['question'] == 'Express $0.004726$ in standard form, correct to $2$ significant figures.'
+    assert sp['options'] == {'A': r'$4.7 \times 10^{-4}$', 'B': r'$4.7 \times 10^{-3}$',
+                             'C': r'$4.7 \times 10^3$', 'D': r'$4.73 \times 10^{-3}$'}
+    assert sp['answer'] == 'B'
+    inline = split_pasted('Which is prime? A. 4 B. 6 C. 7 D. 9\nCorrect answer: (C)')
+    assert inline['question'] == 'Which is prime?' and inline['options']['C'] == '7' and inline['answer'] == 'C'
+    md = split_pasted('**Question 3:** What is 2+2?\n(A) 3\n(B) 4\n(C) 5\n(D) 6\n**Answer:** B')
+    assert md['question'] == 'What is 2+2?' and md['options']['B'] == '4' and md['answer'] == 'B'
+    assert split_pasted("A question about A. Smith's farm") is None
+    assert split_pasted('Express 0.004726 in standard form') is None
+
+
+def test_pasted_block_is_split_on_save(app, auth_client):
+    """A whole block that reaches the server in the question box (e.g. pasted in
+    LaTeX view) is still placed into the question, the options and the answer."""
+    with app.app_context():
+        e = CBTExam(title='Paste ' + uuid.uuid4().hex[:6]); db.session.add(e); db.session.commit(); eid = e.id
+    try:
+        r = auth_client.post('/cbt/exams/%d/questions/add' % eid, data={
+            '_csrf_token': auth_csrf(auth_client), 'question_text': PASTED, 'marks': '1'})
+        assert r.status_code == 302
+        with app.app_context():
+            q = CBTQuestion.query.filter_by(exam_id=eid).one()
+            assert q.question_text.startswith('Express $0.004726$') and 'Options' not in q.question_text
+            assert q.option_b == r'$4.7 \times 10^{-3}$' and q.option_d == r'$4.73 \times 10^{-3}$'
+            assert q.correct_option == 'B'
+    finally:
+        with app.app_context():
+            db.session.delete(db.session.get(CBTExam, eid)); db.session.commit()

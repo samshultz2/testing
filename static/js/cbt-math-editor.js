@@ -130,6 +130,95 @@
     return s;
   }
 
+  // ---- a whole pasted question ---------------------------------------------
+  // "Question: … A. … B. … C. … D. … Answer: B" pasted into the question box
+  // goes into the question and the four option boxes (and ticks the answer).
+  // Same rules as utils/cbt_paste.py, which repeats this on save.
+  var P_LETTERS = 'ABCD';
+  var P_LABEL = /^\s*(?:\\textbf\s*\{\s*)?(?:\*\*)?\s*(question|questions|options?|choices?|answer options)\s*(?:\d+)?\s*[:.]?\s*(?:\*\*)?\s*\}?\s*[:.]?\s*/i;
+  var P_ANSWER = /^\s*(?:\\textbf\s*\{\s*)?(?:\*\*)?\s*(?:correct\s+)?(?:answer|ans|key|correct\s+option)\s*[:.\-]?\s*(?:\*\*)?\s*\}?\s*[:.\-]?\s*\(?\s*([A-Da-d])\b/i;
+  var P_OPTION = /^\s*(?:\\textbf\s*\{\s*)?(?:\*\*)?\(?([A-Da-d])\s*[.):]\s*(?:\*\*)?\}?(?:\s+|$)(.*)$/;
+  function pLines(t) {
+    t = String(t || '').replace(/\r\n?/g, '\n')
+      .replace(/\\\\(?=\s*(?:\n|$))/g, '\n').replace(/\\\\\s+/g, '\n')
+      .replace(/\\newline/g, '\n');
+    return t.split('\n').map(function (l) { return l.replace(/\s+$/, ''); });
+  }
+  function pClean(s) { return (s || '').replace(/\s*\\\\\s*$/, '').trim().replace(/\n{3,}/g, '\n\n'); }
+  function splitPasted(text) {
+    var lines = pLines(text), answer = '', q = [], opts = {}, order = [], started = false;
+    lines.forEach(function (ln) {
+      var am = ln.match(P_ANSWER);
+      if (am) { answer = am[1].toUpperCase(); return; }
+      var om = ln.match(P_OPTION);
+      if (om) {
+        var L = om[1].toUpperCase(), expect = P_LETTERS.charAt(order.length);
+        if (L === expect && (started || L === 'A')) { started = true; order.push(L); opts[L] = om[2].trim(); return; }
+      }
+      if (started) {
+        if (ln.trim() && !P_LABEL.test(ln) && order.length) opts[order[order.length - 1]] = (opts[order[order.length - 1]] + ' ' + ln.trim()).trim();
+        return;
+      }
+      q.push(P_LABEL.test(ln) ? ln.replace(P_LABEL, '') : ln);
+    });
+    if (order.length < 2) return splitInline(lines, answer);
+    var question = pClean(q.join('\n'));
+    if (!question) return null;
+    Object.keys(opts).forEach(function (k) { opts[k] = pClean(opts[k]); });
+    return { question: question, options: opts, answer: answer };
+  }
+  function splitInline(lines, answer) {
+    var flat = lines.filter(function (l) { return l.trim() && !P_ANSWER.test(l); }).map(function (l) { return l.trim(); }).join(' ').replace(P_LABEL, '');
+    var re = /(?:^|\s)\(?([A-D])[.)]\s+/g, m, seq = [];
+    while ((m = re.exec(flat))) {
+      if (seq.length < 4 && m[1] === P_LETTERS.charAt(seq.length)) seq.push({ L: m[1], start: m.index, end: re.lastIndex });
+    }
+    if (seq.length < 2) return null;
+    var question = pClean(flat.slice(0, seq[0].start));
+    if (!question) return null;
+    var opts = {};
+    seq.forEach(function (s, i) { opts[s.L] = pClean(flat.slice(s.end, i + 1 < seq.length ? seq[i + 1].start : flat.length)); });
+    return { question: question, options: opts, answer: answer };
+  }
+  function setField(f, value) {
+    f.value = value;
+    if (f.mrEditor) fill(f.mrEditor, value);
+    f.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  // Fill question + options from a pasted block; true when it was one.
+  function placeWhole(field, text) {
+    var form = field.form;
+    if (!form || field.tagName !== 'TEXTAREA') return false;
+    var boxes = {};
+    form.querySelectorAll('[data-math-target][data-letter]').forEach(function (f) { boxes[f.getAttribute('data-letter')] = f; });
+    if (!boxes.A || !boxes.B) return false;
+    var sp = splitPasted(text);
+    if (!sp) return false;
+    var filled = Object.keys(boxes).some(function (L) { return boxes[L].value.trim(); });
+    if (filled && !window.confirm('Replace the options already typed with the ones you pasted?')) return false;
+    setField(field, sp.question);
+    'ABCD'.split('').forEach(function (L) { if (boxes[L]) setField(boxes[L], sp.options[L] || ''); });
+    if (sp.answer) {
+      var r = form.querySelector('[name="correct_option"][value="' + sp.answer + '"]');
+      if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+      var sel = form.querySelector('select[name="correct_option"]');
+      if (sel) { sel.value = sp.answer; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+    }
+    var n = Object.keys(sp.options).length;
+    pasteNote(field, 'Question and ' + n + ' option' + (n === 1 ? '' : 's') + ' filled in' +
+      (sp.answer ? ' — answer ' + sp.answer + ' ticked.' : '. Tick the correct answer.'));
+    return true;
+  }
+  function pasteNote(field, msg) {
+    var host = (field.mrEditor || field).parentNode;
+    var note = host.querySelector('.mr-paste-note');
+    if (!note) { note = document.createElement('div'); note.className = 'mr-paste-note'; note.setAttribute('role', 'status'); host.appendChild(note); }
+    note.textContent = msg;
+    note.hidden = false;
+    clearTimeout(note._t);
+    note._t = setTimeout(function () { note.hidden = true; }, 6000);
+  }
+
   // ---- chips --------------------------------------------------------------
   // Phones/tablets: a formula has no native keyboard, so MathLive's own maths
   // keyboard (digits, letters, operators) opens when a formula is tapped.
@@ -603,6 +692,15 @@
     if (field.hasAttribute('data-math-target')) ed.setAttribute('data-mr-target', field.getAttribute('data-math-target'));
     if (field.required) { field.required = false; field.dataset.mrRequired = '1'; }
     field.insertAdjacentElement('afterend', ed);
+    if (multi) {
+      // LaTeX view: the plain box takes a whole pasted question too
+      field.addEventListener('paste', function (ev) {
+        var cd = ev.clipboardData;
+        if (!cd || field.value.trim()) return;
+        var t = cd.getData('text/plain') || '';
+        if (splitPasted(t)) { ev.preventDefault(); placeWhole(field, t); }
+      });
+    }
     field.classList.add('mr-hidden');
     var lbl = field.id && document.querySelector('label[for="' + field.id + '"]');
     if (lbl) lbl.addEventListener('click', function (e) { if (isVisual(field)) { e.preventDefault(); ed.focus(); } });
@@ -707,6 +805,7 @@
       if (cd.files && cd.files.length) return;   // images go to the figure upload
       ev.preventDefault();
       var t = cd.getData('text/plain') || '';
+      if (multi && !ed.textContent.replace(/\u200b/g, '').trim() && placeWhole(field, t)) return;
       if (!multi) t = t.replace(/\s*\n\s*/g, ' ');
       saveRange(ed); insertParts(ed, t);
     });

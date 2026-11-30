@@ -214,11 +214,25 @@ def _d(value, default=None):
 _IMG_EXTS = {'.png', '.jpg', '.jpeg', '.gif', '.webp'}
 
 
-def _mtext(name):
-    """A question / option form field, trimmed, with LaTeX typed without
-    \\( … \\) wrapped so it shows as maths (utils.latex_wrap)."""
+def _qform():
+    """The question form's text, options and answer — normalised (see
+    :func:`_mtext`). When the options are empty and the question box holds a
+    pasted "question + A. … B. … C. … D. …" block, it is split into its parts."""
     from utils.latex_wrap import normalize
-    return normalize((request.form.get(name) or '').strip())
+    from utils.cbt_paste import split_pasted
+    raw = (request.form.get('question_text') or '').strip()
+    opts = {L: (request.form.get('option_' + L.lower()) or '').strip() for L in 'ABCD'}
+    correct = (request.form.get('correct_option') or '').strip().upper()
+    if not any(opts.values()):
+        sp = split_pasted(raw)
+        if sp:
+            raw = sp['question']
+            opts.update({L: sp['options'].get(L, '') for L in 'ABCD'})
+            correct = correct if correct in ('A', 'B', 'C', 'D') else sp['answer']
+    out = {'question_text': normalize(raw), 'correct_option': correct}
+    for L in 'ABCD':
+        out['option_' + L.lower()] = normalize(opts[L])
+    return out
 
 
 def _save_question_image(file):
@@ -590,8 +604,8 @@ def delete_questions_bulk(exam_id):
 @login_required
 def add_question(exam_id):
     e = _exam_403(exam_id)
-    text = _mtext('question_text')
-    correct = (request.form.get('correct_option') or '').strip().upper()
+    qf = _qform()
+    text, correct = qf['question_text'], qf['correct_option']
     if not text or correct not in ('A', 'B', 'C', 'D'):
         flash('Question text and a correct option (A–D) are required.', 'error')
         return redirect(url_for('cbt.exam_detail', exam_id=exam_id))
@@ -602,10 +616,10 @@ def add_question(exam_id):
         exam_id=exam_id, question_text=text, image_url=image_url,
         topic=(request.form.get('topic') or '').strip() or None,
         subtopic=(request.form.get('subtopic') or '').strip() or None,
-        option_a=_mtext('option_a'),
-        option_b=_mtext('option_b'),
-        option_c=_mtext('option_c'),
-        option_d=_mtext('option_d'),
+        option_a=qf['option_a'],
+        option_b=qf['option_b'],
+        option_c=qf['option_c'],
+        option_d=qf['option_d'],
         correct_option=correct, marks=request.form.get('marks', type=float) or 1,
         order=nextord))
     db.session.commit()
@@ -774,15 +788,15 @@ def edit_question(question_id):
     back = url_for('cbt.exam_detail', exam_id=e.id) + f'#q{q.id}'
     sat = e.attempts.filter(CBTAttempt.status != 'In progress').count()
     if request.method == 'POST':
-        text = _mtext('question_text')
-        correct = (request.form.get('correct_option') or '').strip().upper()
+        qf = _qform()
+        text, correct = qf['question_text'], qf['correct_option']
         if not text or correct not in ('A', 'B', 'C', 'D'):
             flash('Question text and a correct option (A–D) are required.', 'error')
             return redirect(url_for('cbt.edit_question', question_id=q.id))
         old = (q.correct_option, float(q.marks or 0))
         q.question_text = text
         for L in 'abcd':
-            setattr(q, 'option_' + L, _mtext('option_' + L))
+            setattr(q, 'option_' + L, qf['option_' + L])
         q.correct_option = correct
         q.marks = request.form.get('marks', type=float) or 1
         q.topic = (request.form.get('topic') or '').strip() or None
@@ -879,8 +893,8 @@ def bank():
 @cbt_bp.route('/bank/add', methods=['POST'])
 @login_required
 def bank_add():
-    text = _mtext('question_text')
-    correct = (request.form.get('correct_option') or '').strip().upper()
+    qf = _qform()
+    text, correct = qf['question_text'], qf['correct_option']
     if not text or correct not in ('A', 'B', 'C', 'D'):
         flash('Question text and a correct option (A–D) are required.', 'error')
         return redirect(url_for('cbt.bank'))
@@ -891,10 +905,10 @@ def bank_add():
         subject_id=request.form.get('subject_id', type=int) or None,
         topic=(request.form.get('topic') or '').strip() or None,
         difficulty=request.form.get('difficulty') or 'Medium',
-        option_a=_mtext('option_a'),
-        option_b=_mtext('option_b'),
-        option_c=_mtext('option_c'),
-        option_d=_mtext('option_d'),
+        option_a=qf['option_a'],
+        option_b=qf['option_b'],
+        option_c=qf['option_c'],
+        option_d=qf['option_d'],
         marks=request.form.get('marks', type=float) or 1,
         created_by=_s.get('username') or 'Admin'))
     db.session.commit()
