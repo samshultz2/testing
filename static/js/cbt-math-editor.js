@@ -59,7 +59,39 @@
       last = DELIM.lastIndex;
     }
     if (last < text.length) parts.push({ t: 'text', v: text.slice(last) });
+    parts.forEach(function (p) { if (p.t === 'text') p.v = textMarks(p.v); });
     return parts;
+  }
+
+  // Text-mode LaTeX pasted from elsewhere (\textbf{Express }, \underline{…},
+  // \emph{…}) is ordinary text, not maths: keep it as the app's [b] / [u] marks.
+  function textMarks(v) {
+    if (v.indexOf('\\') === -1) return v;
+    var prev;
+    do {
+      prev = v;
+      v = v.replace(/\\(textbf|bf|underline|uline|textit|emph|textrm|text|textnormal|mbox)\s*\{([^{}]*)\}/g, function (m, cmd, inner) {
+        var lead = inner.match(/^\s*/)[0], trail = inner.match(/\s*$/)[0], core = inner.trim();
+        if (!core) return lead + trail;
+        var tag = /^(textbf|bf)$/.test(cmd) ? 'b' : /^(underline|uline)$/.test(cmd) ? 'u' : '';
+        return lead + (tag ? '[' + tag + ']' + core + '[/' + tag + ']' : core) + trail;
+      });
+    } while (v !== prev);
+    return v.replace(/\\([%&#_])/g, '$1').replace(/(\S) {2,}(?=\S)/g, '$1 ');
+  }
+
+  // Text with [b]…[/b] / [u]…[/u] marks → text nodes and <b>/<u> elements.
+  var MARK = /\[(b|u)\]([\s\S]*?)\[\/\1\]/g;
+  function markedNodes(text) {
+    var out = [], pos = 0, m;
+    MARK.lastIndex = 0;
+    while ((m = MARK.exec(text))) {
+      if (m.index > pos) out.push(document.createTextNode(text.slice(pos, m.index)));
+      var el = document.createElement(m[1]); el.textContent = m[2]; out.push(el);
+      pos = MARK.lastIndex;
+    }
+    if (pos < text.length) out.push(document.createTextNode(text.slice(pos)));
+    return out;
   }
 
   function chipLatex(chip) {
@@ -83,6 +115,11 @@
         if (v) s += n.dataset.display ? '\\[' + v + '\\]' : '\\(' + v + '\\)';
       } else if (n.nodeName === 'BR') {
         s += '\n';
+      } else if (n.nodeName === 'B' || n.nodeName === 'STRONG' || n.nodeName === 'U') {
+        var inner = serialize(n, multiline);
+        var tag = n.nodeName === 'U' ? 'u' : 'b';
+        if (inner.trim()) s += '[' + tag + ']' + inner + '[/' + tag + ']';
+        else s += inner;
       } else if (n.nodeName === 'DIV' || n.nodeName === 'P') {
         if (s && s.slice(-1) !== '\n') s += '\n';
         s += serialize(n, multiline);
@@ -422,7 +459,7 @@
       if (p.t === 'text') {
         p.v.split('\n').forEach(function (line, i) {
           if (i) ed.appendChild(document.createElement('br'));
-          if (line) ed.appendChild(document.createTextNode(line));
+          if (line) markedNodes(line).forEach(function (n) { ed.appendChild(n); });
         });
       } else {
         ed.appendChild(makeChip(p.v, p.display));
@@ -498,9 +535,27 @@
     return { chip: chip, mf: mf, selected: selected };
   }
 
+  function insertMarked(ed, text) {
+    MARK.lastIndex = 0;
+    if (!MARK.test(text)) { insertText(ed, text); return; }
+    var r = rangeIn(ed);
+    ed.focus();
+    r.deleteContents();
+    var nodes = markedNodes(text), frag = document.createDocumentFragment();
+    nodes.forEach(function (n) { frag.appendChild(n); });
+    var lastNode = nodes[nodes.length - 1];
+    r.insertNode(frag);
+    var after = document.createTextNode('');               // typing continues un-bolded
+    lastNode.parentNode.insertBefore(after, lastNode.nextSibling);
+    var sel = window.getSelection();
+    r = document.createRange(); r.setStart(after, 0); r.collapse(true);
+    sel.removeAllRanges(); sel.addRange(r);
+    saveRange(ed); sync(ed);
+  }
+
   function insertParts(ed, text) {
     parse(text).forEach(function (p) {
-      if (p.t === 'text') { insertText(ed, p.v); return; }
+      if (p.t === 'text') { insertMarked(ed, p.v); return; }
       var res = insertChipAt(ed, p.v);
       res.chip.dataset.latex = p.v;
       try { res.mf.value = p.v; } catch (e) { /* ignore */ }

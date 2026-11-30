@@ -26,8 +26,8 @@
                 <label class="qb">
                     <input type="checkbox" class="qbox" name="bank_id" value="{{ q.id }}" style="margin-top:.3rem;">
                     <div>
-                        <strong>{{ q.question_text|mathwrap }}</strong>
-                        <div>{% for letter, text in q.options %}{% if text %}<span class="o {% if q.correct_option==letter %}c{% endif %}">{{ letter }}. {{ text|mathwrap }} </span>{% endif %}{% endfor %}</div>
+                        <strong>{{ q.question_text|cbt_html }}</strong>
+                        <div>{% for letter, text in q.options %}{% if text %}<span class="o {% if q.correct_option==letter %}c{% endif %}">{{ letter }}. {{ text|cbt_html }} </span>{% endif %}{% endfor %}</div>
                         <div class="text-muted text-sm">{{ q.topic or 'General' }} · {{ q.difficulty }} · {{ q.marks }} mark(s)</div>
                     </div>
                 </label>

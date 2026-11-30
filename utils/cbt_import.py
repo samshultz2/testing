@@ -105,7 +105,7 @@ def _parse_file(data, filename):
 def parse_file(data, filename):
     """Questions from an uploaded sheet; LaTeX typed without \\( … \\) is
     wrapped so it shows as maths (see utils.latex_wrap)."""
-    from utils.latex_wrap import wrap_bare
+    from utils.latex_wrap import normalize as wrap_bare
     rows = _parse_file(data, filename)
     for r in rows or []:
         for k in ('question_text', 'option_a', 'option_b', 'option_c', 'option_d'):

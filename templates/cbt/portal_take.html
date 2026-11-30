@@ -140,13 +140,13 @@ body.one .ex-keys{display:block}
                 <span class="q-num">Question {{ loop.index }} <small>of {{ qview|length }}</small></span>
                 <button type="button" class="q-flag" data-flag="{{ loop.index }}" aria-pressed="false" title="Mark this question to come back to"><i class="fas fa-flag"></i> <span>Mark for review</span></button>
             </div>
-            <p class="q-text">{{ q.question_text|mathwrap }}</p>
+            <div class="q-text">{{ q.question_text|cbt_html }}</div>
             {% if q.image_url %}<div class="q-figure"><img src="{{ q.image_url }}" alt="Figure for question {{ loop.index }}" loading="lazy"></div>{% endif %}
             {% for opt in item.options %}
             <label class="opt" data-q="{{ loop.index }}">
                 <input type="radio" name="q_{{ q.id }}" data-qid="{{ q.id }}" value="{{ opt.value }}" {% if saved is defined and saved.get(q.id) == opt.value %}checked{% endif %}>
                 <span class="mark"><i class="fas fa-check"></i></span>
-                <span class="letter">{{ opt.label }}</span> <span>{{ opt.text }}</span>
+                <span class="letter">{{ opt.label }}</span> <span>{{ opt.text|cbt_html }}</span>
             </label>
             {% endfor %}
         </div>

@@ -39,6 +39,20 @@
   var empty = box.querySelector('.mxp-empty'), img = box.querySelector('.mxp-img');
   var imgUrl = null, timer = null;
 
+  // Text with the app's [b]…[/b] / [u]…[/u] marks and \textbf{…}, shown bold /
+  // underlined (everything else stays text; maths is left for MathJax).
+  function setMarked(el, text) {
+    el.textContent = '';
+    var s = text.replace(/\\textbf\s*\{([^{}]*)\}/g, '[b]$1[/b]').replace(/\\underline\s*\{([^{}]*)\}/g, '[u]$1[/u]')
+                .replace(/\\(?:textit|emph|textrm|text)\s*\{([^{}]*)\}/g, '$1');
+    var re = /\[(b|u)\]([\s\S]*?)\[\/\1\]/g, pos = 0, m;
+    while ((m = re.exec(s))) {
+      if (m.index > pos) el.appendChild(document.createTextNode(s.slice(pos, m.index)));
+      var w = document.createElement(m[1]); w.textContent = m[2]; el.appendChild(w);
+      pos = re.lastIndex;
+    }
+    if (pos < s.length) el.appendChild(document.createTextNode(s.slice(pos)));
+  }
   function correct() {
     var r = form.querySelector('[name="correct_option"]:checked');
     if (r) return r.value;
@@ -50,7 +64,7 @@
     var fields = Array.prototype.slice.call(form.querySelectorAll('[data-math-target]'));
     var any = text || fields.some(function (f) { return f.value.trim(); });
     empty.hidden = !!(any || !img.hidden); q.hidden = !text; opts.hidden = !any;
-    q.textContent = text;
+    setMarked(q, text);
     var ok = correct();
     opts.innerHTML = '';
     fields.forEach(function (f) {
@@ -58,7 +72,7 @@
       var li = document.createElement('li');
       if (letter && letter === ok) li.className = 'ok';
       var l = document.createElement('span'); l.className = 'l'; l.textContent = letter;
-      var t = document.createElement('span'); t.textContent = f.value.trim() || '—';
+      var t = document.createElement('span'); setMarked(t, f.value.trim() || '—');
       li.appendChild(l); li.appendChild(t);
       if (letter && letter === ok) { var tag = document.createElement('span'); tag.className = 'ok-tag'; tag.textContent = 'Correct'; li.appendChild(tag); }
       opts.appendChild(li);

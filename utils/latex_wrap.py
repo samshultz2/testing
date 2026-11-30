@@ -192,3 +192,66 @@ def wrap_bare(text):
         pos = m.end()
     out.append(_wrap_chunk(s[pos:]))
     return ''.join(out)
+
+
+# --------------------------------------------------------------------------- #
+# Text-mode LaTeX (\textbf{…}, \emph{…}, \underline{…}) outside maths
+# --------------------------------------------------------------------------- #
+_TEXT_CMDS = {'textbf': ('[b]', '[/b]'), 'bf': ('[b]', '[/b]'), 'textit': ('', ''), 'emph': ('', ''),
+              'textrm': ('', ''), 'text': ('', ''), 'textnormal': ('', ''), 'textsf': ('', ''),
+              'texttt': ('', ''), 'mbox': ('', ''), 'underline': ('[u]', '[/u]'), 'uline': ('[u]', '[/u]')}
+_TEXT_CMD = re.compile(r"\\(%s)\s*(?=\{)" % '|'.join(sorted(_TEXT_CMDS, key=len, reverse=True)))
+_ESC = re.compile(r"\\([%&#_$])")
+
+
+def _text_chunk(s):
+    """``\\textbf{Express }`` → ``[b]Express [/b]`` etc. in a non-maths chunk."""
+    if '\\' not in s:
+        return s
+    out, pos = [], 0
+    for m in _TEXT_CMD.finditer(s):
+        if m.start() < pos:
+            continue
+        end = _group_end(s, m.end())
+        inner = _text_chunk(s[m.end() + 1:end - 1])
+        a, b = _TEXT_CMDS[m.group(1)]
+        # keep the spaces outside the marks so "[b]Express[/b] 0.0047" reads cleanly
+        lead = inner[:len(inner) - len(inner.lstrip())]
+        trail = inner[len(inner.rstrip()):]
+        core = inner.strip()
+        out.append(s[pos:m.start()])
+        out.append(lead + (a + core + b if core else '') + trail)
+        pos = end
+    out.append(s[pos:])
+    s = ''.join(out)
+    s = _ESC.sub(r'\1', s).replace('\\\\', '\n')
+    return re.sub(r'(?<=\S) {2,}(?=\S)', ' ', s)
+
+
+def normalize(text):
+    """CBT question / option text made displayable everywhere: text-mode LaTeX
+    commands become the app's ``[b]`` / ``[u]`` marks, then bare maths is
+    wrapped in ``\\( … \\)``. Idempotent."""
+    if not text or '\\' not in str(text):
+        return text
+    s = str(text)
+    out, pos = [], 0
+    for m in _DELIM.finditer(s):
+        out.append(_text_chunk(s[pos:m.start()]))
+        out.append(m.group(0))
+        pos = m.end()
+    out.append(_text_chunk(s[pos:]))
+    return wrap_bare(''.join(out))
+
+
+_DOLLAR = re.compile(r"\$\$(.+?)\$\$|(?<![\\$])\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)", re.S)
+
+
+def cbt_html(text):
+    """Safe HTML for showing a CBT question or option: bold / underline /
+    tables / pictures as on the Mock JAMB pages, maths left for MathJax."""
+    from utils.mathtext import question_html
+    s = normalize(text) or ''
+    # $…$ → \( … \) so the script/sub-superscript pass never touches maths
+    s = _DOLLAR.sub(lambda m: '\\[' + m.group(1) + '\\]' if m.group(1) is not None else '\\(' + m.group(2) + '\\)', s)
+    return question_html(s)

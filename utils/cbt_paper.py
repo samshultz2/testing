@@ -22,7 +22,7 @@ import os
 import re
 
 from utils.texbox import Fonts, typeset, Box
-from utils.latex_wrap import wrap_bare
+from utils.latex_wrap import normalize as wrap_bare
 
 PT_SIZES = {'s': 10.0, 'm': 11.0, 'l': 12.5}
 VERSIONS = ('paper', 'marked', 'key_end', 'key')

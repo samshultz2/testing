@@ -217,8 +217,8 @@ _IMG_EXTS = {'.png', '.jpg', '.jpeg', '.gif', '.webp'}
 def _mtext(name):
     """A question / option form field, trimmed, with LaTeX typed without
     \\( … \\) wrapped so it shows as maths (utils.latex_wrap)."""
-    from utils.latex_wrap import wrap_bare
-    return wrap_bare((request.form.get(name) or '').strip())
+    from utils.latex_wrap import normalize
+    return normalize((request.form.get(name) or '').strip())
 
 
 def _save_question_image(file):
@@ -2126,7 +2126,7 @@ def take(exam_id):
     # value — so the backend always knows the real option chosen, and grading
     # (selected_option vs correct_option) stays correct.
     from utils.mathjax_content import has_math_markup
-    from utils.latex_wrap import wrap_bare
+    from utils.latex_wrap import normalize as wrap_bare
     qview = []
     show_math = False
     for q in questions:

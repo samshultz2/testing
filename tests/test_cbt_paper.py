@@ -141,3 +141,30 @@ def test_bare_latex_is_treated_as_maths(app, auth_client):
     finally:
         with app.app_context():
             db.session.delete(db.session.get(CBTExam, eid)); db.session.commit()
+
+
+def test_text_mode_latex_and_marks(app, auth_client):
+    r"""\textbf{…} pasted into a question becomes bold, not code, everywhere."""
+    from utils.latex_wrap import normalize, cbt_html
+    raw = r'\textbf{Express } 0.004726 \textbf{ in standard form, correct to 2 significant figures.}'
+    assert normalize(raw) == '[b]Express[/b] 0.004726 [b]in standard form, correct to 2 significant figures.[/b]'
+    assert str(cbt_html(raw)) == '<b>Express</b> 0.004726 <b>in standard form, correct to 2 significant figures.</b>'
+    assert str(cbt_html(r'Find $x_2$ if \frac{1}{2}')) == r'Find \(x_2\) if \(\frac{1}{2}\)'   # maths untouched
+    assert '<script>' not in str(cbt_html('<script>x</script>'))
+    with app.app_context():
+        e = CBTExam(title='Txt ' + uuid.uuid4().hex[:6]); db.session.add(e); db.session.commit(); eid = e.id
+    try:
+        auth_client.post('/cbt/exams/%d/questions/add' % eid, data={
+            '_csrf_token': auth_csrf(auth_client), 'question_text': raw, 'option_a': r'\(4.7 \times 10^{-3}\)',
+            'option_b': r'4.7 \times 10^{3}', 'option_c': '0.0047', 'option_d': '47', 'correct_option': 'A', 'marks': '1'})
+        with app.app_context():
+            q = CBTQuestion.query.filter_by(exam_id=eid).one()
+            assert q.question_text.startswith('[b]Express[/b] 0.004726') and q.option_b == r'\(4.7 \times 10^{3}\)'
+        page = auth_client.get('/cbt/exams/%d' % eid).get_data(as_text=True)
+        assert '<b>Express</b> 0.004726' in page and r'\textbf{Express' not in page
+        import fitz
+        text = ''.join(p.get_text() for p in fitz.open(stream=auth_client.get('/cbt/exams/%d/paper' % eid).data, filetype='pdf'))
+        assert 'Express 0.004726' in text.replace('\n', ' ') and 'textbf' not in text and '[b]' not in text
+    finally:
+        with app.app_context():
+            db.session.delete(db.session.get(CBTExam, eid)); db.session.commit()

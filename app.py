@@ -910,8 +910,15 @@ def create_app(config_class=None):
     def mathwrap_filter(value):
         """CBT text with bare LaTeX (``\\frac{3}{4}`` typed without ``\\( … \\)``)
         wrapped so MathJax and the visual editor show it as maths."""
-        from utils.latex_wrap import wrap_bare
-        return wrap_bare(value)
+        from utils.latex_wrap import normalize
+        return normalize(value)
+
+    @app.template_filter('cbt_html')
+    def cbt_html_filter(value):
+        """A CBT question / option as safe HTML: bold, underline, tables and
+        pictures rendered, \\textbf{…} understood, maths left for MathJax."""
+        from utils.latex_wrap import cbt_html
+        return cbt_html(value)
 
     @app.template_filter('num')
     def num_filter(value, dp=2):
