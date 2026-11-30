@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Edit question {{ number }} · {{ e.title }} - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('cbt.dashboard') }}">CBT</a> / <a href="{{ back }}">{{ e.title|truncate(30) }}</a> / <span>Question {{ number }}</span>{% endblock %}
+{% block extra_css %}
+<style>
+.qe-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.qe-head h1{margin:0}
+.qe-step{display:flex;gap:.35rem;align-items:center}
+.qe-step .btn{margin:0}
+.qe-step .qe-pos{font-size:.85rem;color:var(--text-muted);padding:0 .35rem;white-space:nowrap}
+.qe-warn{display:flex;gap:.6rem;align-items:flex-start;border:1px solid color-mix(in srgb,var(--warning,#d97706) 40%,var(--border-color));background:color-mix(in srgb,var(--warning,#d97706) 8%,var(--bg-card));border-radius:12px;padding:.7rem .9rem;font-size:.88rem;line-height:1.5;margin-bottom:1rem}
+.qe-warn i{color:var(--warning,#d97706);margin-top:.2rem}
+.aq-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:1.5rem;align-items:start}
+.aq-side{position:sticky;top:1rem}
+.aq-qtext{font-size:1rem;line-height:1.6;resize:vertical;min-height:7.5rem}
+.aq-options{border:none;padding:0;margin:0 0 1rem;min-width:0}
+.aq-options legend{padding:0;margin-bottom:.45rem}
+.aq-legend-note{font-weight:400;color:var(--text-muted);font-size:.8rem}
+.aq-opt{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.aq-opt .form-control{flex:1;margin:0}
+.aq-correct{position:relative;flex:none;margin:0;cursor:pointer}
+.aq-correct input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.aq-letter{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--border-color);background:var(--bg-card);font-weight:700;color:var(--text-secondary);transition:all .15s}
+.aq-correct:hover .aq-letter{border-color:var(--success)}
+.aq-correct input:checked + .aq-letter{background:var(--success);border-color:var(--success);color:#fff;box-shadow:0 0 0 4px var(--success-light)}
+.aq-correct input:focus-visible + .aq-letter{outline:2px solid var(--primary);outline-offset:2px}
+.aq-meta{display:grid;grid-template-columns:110px repeat(2,minmax(0,1fr));gap:.75rem}
+.qe-fig{display:flex;gap:.8rem;align-items:center;border:1px solid var(--border-color);border-radius:12px;padding:.6rem;margin-bottom:.6rem}
+.qe-fig img{width:120px;max-height:90px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--border-color)}
+.qe-fig label{display:flex;gap:.45rem;align-items:center;margin:0;font-size:.88rem;cursor:pointer}
+.aq-footer{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:flex-end;gap:.5rem;margin-top:1rem;padding:.8rem 0;border-top:1px solid var(--border-color);background:var(--bg-card)}
+.aq-footer .btn{margin:0}
+.aq-kbd{margin-right:auto;font-size:.76rem;color:var(--text-muted)}
+.aq-kbd kbd{font-family:inherit;font-size:.72rem;padding:.05rem .35rem;border:1px solid var(--border-color);border-bottom-width:2px;border-radius:4px;background:var(--bg-card)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+@media(max-width:960px){.aq-layout{grid-template-columns:minmax(0,1fr)}.aq-side{position:static}}
+@media(max-width:560px){
+  .page-header{text-align:left}
+  .qe-step{width:100%;justify-content:space-between}
+  .aq-meta{grid-template-columns:1fr 1fr}.aq-meta .form-group:first-child{grid-column:1/-1}
+  .aq-kbd{display:none}.aq-footer .btn{flex:1;justify-content:center}
+  .qe-fig img{width:84px}
+}
+</style>
+{% endblock %}
+{% block content %}
+{% from "components/file_drop.html" import file_drop, file_drop_assets with context %}
+<div class="page-header qe-head">
+  <h1>Edit question {{ number }}</h1>
+  <div class="qe-step">
+    <a href="{{ back }}" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left" aria-hidden="true"></i> All questions</a>
+    {% if prev_id %}<a href="{{ url_for('cbt.edit_question', question_id=prev_id) }}" class="btn btn-secondary btn-sm" aria-label="Previous question"><i class="fas fa-chevron-left" aria-hidden="true"></i></a>{% endif %}
+    <span class="qe-pos">{{ number }} of {{ total }}</span>
+    {% if next_id %}<a href="{{ url_for('cbt.edit_question', question_id=next_id) }}" class="btn btn-secondary btn-sm" aria-label="Next question"><i class="fas fa-chevron-right" aria-hidden="true"></i></a>{% endif %}
+  </div>
+</div>
+
+{% if sat %}
+<div class="qe-warn"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+  <span>{{ sat }} student{{ '' if sat == 1 else 's' }} already submitted this exam. If you change the <b>correct answer</b> or the <b>marks</b>, their scripts are re-marked straight away and their scores update.</span></div>
+{% endif %}
+
+<div class="card"><div class="card-body">
+  <form method="POST" enctype="multipart/form-data" id="editQuestionForm">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="aq-layout">
+      <div class="aq-main">
+        <div class="form-group">
+          <label class="form-label" for="qtext_edit">Question <span class="required">*</span></label>
+          {% with tid='qtext_edit', mx=math_editor %}{% include 'cbt/_math_toolbar.html' %}{% endwith %}
+          <textarea name="question_text" id="qtext_edit" class="form-control aq-qtext" rows="5" required>{{ q.question_text }}</textarea>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Figure or diagram <span class="text-muted" style="font-weight:400">(optional)</span></span>
+          {% if q.image_url %}
+          <div class="qe-fig">
+            <img src="{{ q.image_url }}" alt="Current figure">
+            <label><input type="checkbox" name="remove_image" value="1"> Remove this figure</label>
+          </div>
+          {% endif %}
+          {{ file_drop('image', 'qimage', accept='image/png,image/jpeg,image/gif,image/webp', kind='image',
+                       title=('Replace the figure' if q.image_url else 'Add a figure or diagram'),
+                       hint='PNG, JPG, GIF or WebP · up to 10 MB', max_mb=10, paste=True) }}
+        </div>
+
+        <fieldset class="aq-options">
+          <legend class="form-label">Options <span class="aq-legend-note">— select the circle beside the correct answer <span class="required">*</span></span></legend>
+          {% for L, text in q.options %}
+          <div class="aq-opt">
+            <label class="aq-correct" title="Mark {{ L }} as the correct answer">
+              <input type="radio" name="correct_option" value="{{ L }}" required {{ 'checked' if q.correct_option == L }}>
+              <span class="aq-letter" aria-hidden="true">{{ L }}</span>
+              <span class="sr-only">Option {{ L }} is correct</span>
+            </label>
+            <input type="text" name="option_{{ L|lower }}" class="form-control" value="{{ text or '' }}" placeholder="Option {{ L }}" aria-label="Option {{ L }}" data-math-target="Option {{ L }}" data-letter="{{ L }}">
+          </div>
+          {% endfor %}
+        </fieldset>
+
+        <div class="aq-meta">
+          <div class="form-group"><label class="form-label" for="qmarks">Marks</label><input type="number" name="marks" id="qmarks" class="form-control" step="0.5" min="0.5" value="{{ q.marks|round(1) if q.marks is not none else 1 }}"></div>
+          <div class="form-group"><label class="form-label" for="qtopic">Topic</label>
+            <select name="topic" id="qtopic" class="form-control">
+              <option value="">— Select topic —</option>
+              {% set titles = topic_tree|map(attribute='title')|list %}
+              {% if q.topic and q.topic not in titles %}<option value="{{ q.topic }}" selected>{{ q.topic }}</option>{% endif %}
+              {% for t in topic_tree %}<option value="{{ t.title }}" {{ 'selected' if t.title == q.topic }}>{{ t.title }}{% if t.exam_body != 'Both' %} ({{ t.exam_body }}){% endif %}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label" for="qsubtopic">Sub-topic</label>
+            <select name="subtopic" id="qsubtopic" class="form-control" data-current="{{ q.subtopic or '' }}">
+              <option value="">— None —</option>
+              {% if q.subtopic %}<option value="{{ q.subtopic }}" selected>{{ q.subtopic }}</option>{% endif %}
+            </select>
+          </div>
+        </div>
+        {% if topic_tree %}<script type="application/json" id="topic-tree-data">{{ topic_tree|tojson }}</script>{% endif %}
+      </div>
+      <aside class="aq-side">
+        {% with tid='qtext_edit' %}{% include 'cbt/_math_preview.html' %}{% endwith %}
+      </aside>
+    </div>
+    <div class="aq-footer">
+      <span class="aq-kbd"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to save</span>
+      <a href="{{ back }}" class="btn btn-secondary">Cancel</a>
+      <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk" aria-hidden="true"></i> Save changes</button>
+    </div>
+  </form>
+</div></div>
+{{ file_drop_assets() }}
+<script nonce="{{ csp_nonce }}">
+(function () {
+  var f = document.getElementById('editQuestionForm');
+  if (!f || f.dataset.ready) return;
+  f.dataset.ready = '1';
+  f.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); f.requestSubmit ? f.requestSubmit() : f.submit(); }
+  });
+  f.addEventListener('submit', function () {
+    var b = f.querySelector('button[type=submit]');
+    setTimeout(function () { b.disabled = true; b.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving…'; }, 0);
+  });
+  var treeEl = document.getElementById('topic-tree-data');
+  var topic = document.getElementById('qtopic'), sub = document.getElementById('qsubtopic');
+  if (!treeEl || !topic || !sub) return;
+  var byTitle = {};
+  JSON.parse(treeEl.textContent).forEach(function (t) { byTitle[t.title] = t.subtopics || []; });
+  function fill(keep) {
+    var subs = byTitle[topic.value] || [];
+    var cur = keep ? sub.getAttribute('data-current') : '';
+    sub.innerHTML = '';
+    var none = document.createElement('option'); none.value = ''; none.textContent = '— None —'; sub.appendChild(none);
+    var found = false;
+    subs.forEach(function (s) {
+      var o = document.createElement('option'); o.value = s.title; o.textContent = s.title;
+      if (s.title === cur) { o.selected = true; found = true; }
+      sub.appendChild(o);
+    });
+    if (cur && !found) { var o = document.createElement('option'); o.value = cur; o.textContent = cur; o.selected = true; sub.appendChild(o); }
+    sub.disabled = subs.length === 0 && !cur;
+  }
+  fill(true);
+  topic.addEventListener('change', function () { fill(false); });
+})();
+</script>
+{% include 'cbt/_mathjax.html' %}
+{% endblock %}

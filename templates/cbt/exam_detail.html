@@ -59,6 +59,11 @@
 .qtext .qn{color:var(--text-muted);margin-right:.25rem}
 .qdel{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;padding:0;border:1px solid var(--border-color);border-radius:8px;background:var(--bg-card);color:var(--danger);cursor:pointer}
 .qdel:hover{background:var(--danger-light,#fde8e8);border-color:var(--danger)}
+.qacts{flex:none;display:inline-flex;gap:.35rem}.qacts form{margin:0}
+.qedit{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:1px solid var(--border-color);border-radius:8px;background:var(--bg-card);color:var(--primary);text-decoration:none}
+.qedit:hover{background:var(--primary-light);border-color:var(--primary)}
+.qcard:target{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.qcard{scroll-margin-top:5rem}
 .qopt{overflow-wrap:anywhere}
 .qcard img{max-width:100%!important;height:auto}
 .qcard mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
@@ -83,6 +88,7 @@
     <div class="page-header-actions ex-head-actions">
         <a href="{{ url_for('cbt.monitor', exam_id=e.id) }}" class="btn btn-secondary"><i class="fas fa-tower-broadcast"></i> Live Monitor</a>
         <a href="{{ url_for('cbt.results', exam_id=e.id) }}" class="btn btn-secondary"><i class="fas fa-chart-bar"></i> Results</a>
+        {% if questions %}<button type="button" class="btn btn-secondary" data-call="cpOpen"><i class="fas fa-file-arrow-down"></i> Download paper</button>{% endif %}
         {% if can_write_sub('cbt', 'exams_edit') %}<a href="{{ url_for('cbt.edit_exam', exam_id=e.id) }}" class="btn btn-secondary"><i class="fas fa-edit"></i> Edit</a>{% endif %}
         {% if can_write_sub('cbt', 'exams_publish') %}
         <form method="POST" action="{{ url_for('cbt.toggle_publish', exam_id=e.id) }}">
@@ -282,11 +288,11 @@
     <div class="card-body" data-qsel="exQsel">
         {% if questions %}
             {% for q in questions %}
-            <div class="qcard qsel-item">
+            <div class="qcard qsel-item" id="q{{ q.id }}">
                 <div class="qhead">
                     {% if can_qdel %}{{ qsel_check('exQsel', q.id, 'question ' ~ loop.index) }}{% endif %}
                     <div class="qtext"><span class="qn">{{ loop.index }}.</span>{{ q.question_text }}</div>
-                    {% if can_write_sub('cbt', 'exams_questions_edit') %}<form method="POST" action="{{ url_for('cbt.delete_question', question_id=q.id) }}" data-confirm="Delete this question?" class="qsel-hide"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="qdel" title="Delete question {{ loop.index }}" aria-label="Delete question {{ loop.index }}"><i class="fas fa-trash"></i></button></form>{% endif %}
+                    {% if can_write_sub('cbt', 'exams_questions_edit') %}<span class="qacts qsel-hide"><a href="{{ url_for('cbt.edit_question', question_id=q.id) }}" class="qedit" title="Edit question {{ loop.index }}" aria-label="Edit question {{ loop.index }}"><i class="fas fa-pen"></i></a><form method="POST" action="{{ url_for('cbt.delete_question', question_id=q.id) }}" data-confirm="Delete this question?"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="qdel" title="Delete question {{ loop.index }}" aria-label="Delete question {{ loop.index }}"><i class="fas fa-trash"></i></button></form></span>{% endif %}
                 </div>
                 {% if q.image_url %}<div style="margin:.4rem 0"><img src="{{ q.image_url }}" alt="Question figure" style="max-width:260px;max-height:180px;border:1px solid var(--border-color);border-radius:6px"></div>{% endif %}
                 {% for letter, text in q.options %}{% if text %}<div class="qopt {% if q.correct_option==letter %}correct{% endif %}">{{ letter }}. {{ text }}{% if q.correct_option==letter %} <i class="fas fa-check"></i>{% endif %}</div>{% endif %}{% endfor %}
@@ -297,5 +303,6 @@
     </div>
 </div>
 {% if can_qdel %}{{ qsel_assets() }}{% endif %}
+{% if questions %}{% include 'cbt/_paper_export.html' %}{% endif %}
 {% include 'cbt/_mathjax.html' %}
 {% endblock %}

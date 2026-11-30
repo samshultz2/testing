@@ -449,6 +449,42 @@ def exam_detail(exam_id):
                            syllabus_url=url_for('cbt.syllabus', subject_id=e.subject_id or ''))
 
 
+@cbt_bp.route('/exams/<int:exam_id>/paper')
+@login_required
+def exam_paper(exam_id):
+    """The exam as a typeset A4 question paper — PDF, or one PNG per page
+    (``page``). ``version``: paper | marked | key_end | key; ``cols`` 1|2;
+    ``size`` s|m|l; ``name_box`` / ``instructions`` 1|0. ``preview=1`` returns
+    a smaller inline page image for the download dialog."""
+    from io import BytesIO
+    from utils import cbt_paper
+    from utils.school import school_profile, document_branding
+    from utils.web_exports import pdf_response
+    e = _exam_403(exam_id)
+    questions = e.questions.order_by(CBTQuestion.order, CBTQuestion.id).all()
+    a = request.args
+    opts = {'version': a.get('version', 'paper'), 'cols': a.get('cols', '1'), 'size': a.get('size', 'm'),
+            'name_box': a.get('name_box', '1') != '0', 'instructions': a.get('instructions', '1') != '0',
+            'root': current_app.root_path}
+    spec = cbt_paper.build_spec(e, questions, opts, school=school_profile(), branding=document_branding())
+    stem = secure_filename('%s %s' % (e.title or 'exam', {
+        'marked': 'teacher copy', 'key': 'answer key', 'key_end': 'with key'}.get(spec['version'], ''))).strip('_') or 'exam'
+    from utils.audit import log_action
+    if a.get('preview') != '1':
+        log_action('cbt.paper_download', detail=f'exam={e.id} version={spec["version"]} format={a.get("format", "pdf")}',
+                   target=e)
+    if a.get('format') == 'image':
+        preview = a.get('preview') == '1'
+        page = max(1, a.get('page', type=int) or 1)
+        pages, total = cbt_paper.render_images(spec, zoom=1.25 if preview else 2.5, only_page=page)
+        suffix = '' if total == 1 else '_p%d' % min(page, total)
+        return Response(pages[0], mimetype='image/png', headers={
+            'Content-Disposition': '%s; filename="%s%s.png"' % ('inline' if preview else 'attachment', stem, suffix),
+            'X-Total-Pages': str(total), 'Access-Control-Expose-Headers': 'X-Total-Pages',
+            'Cache-Control': 'no-store'})
+    return pdf_response(BytesIO(cbt_paper.render_pdf(spec)), stem + '.pdf', inline=False)
+
+
 @cbt_bp.route('/exams/<int:exam_id>/edit', methods=['GET', 'POST'])
 @login_required
 def edit_exam(exam_id):
@@ -695,6 +731,81 @@ def fill_from_jamb_bank(exam_id):
                      for t, n in rows), key=lambda x: (-x['count'], x['topic']))
     total = sum(t['count'] for t in topics)
     return render_template('cbt/fill_from_jamb.html', e=e, topics=topics, total=total)
+
+
+def _regrade_exam(exam):
+    """Re-mark every finished attempt of ``exam`` from its saved answers, after
+    a question's answer or marks changed. Status and submission time stay as
+    they were; only correctness and the scores move. Returns how many scripts
+    were re-marked."""
+    qs = exam.questions.all()
+    key = {q.id: q.correct_option for q in qs}
+    marks = {q.id: (q.marks or 0) for q in qs}
+    n = 0
+    for att in exam.attempts.filter(CBTAttempt.status != 'In progress').all():
+        raw = 0.0
+        for a in att.answers:
+            ok = a.question_id in key and a.selected_option == key[a.question_id]
+            a.is_correct = ok
+            if ok:
+                raw += marks[a.question_id]
+        att.raw_score = raw
+        att.raw_total = exam.raw_total
+        att.total = exam.total_marks
+        att.score = exam.scale(raw)
+        n += 1
+    return n
+
+
+@cbt_bp.route('/questions/<int:question_id>/edit', methods=['GET', 'POST'])
+@login_required
+def edit_question(question_id):
+    """Change a question's wording, options, correct answer, marks, topic or
+    figure. Changing the answer or marks re-marks scripts already submitted."""
+    q = db.get_or_404(CBTQuestion, question_id)
+    e = _exam_403(q.exam_id)
+    back = url_for('cbt.exam_detail', exam_id=e.id) + f'#q{q.id}'
+    sat = e.attempts.filter(CBTAttempt.status != 'In progress').count()
+    if request.method == 'POST':
+        text = (request.form.get('question_text') or '').strip()
+        correct = (request.form.get('correct_option') or '').strip().upper()
+        if not text or correct not in ('A', 'B', 'C', 'D'):
+            flash('Question text and a correct option (A–D) are required.', 'error')
+            return redirect(url_for('cbt.edit_question', question_id=q.id))
+        old = (q.correct_option, float(q.marks or 0))
+        q.question_text = text
+        for L in 'abcd':
+            setattr(q, 'option_' + L, (request.form.get('option_' + L) or '').strip())
+        q.correct_option = correct
+        q.marks = request.form.get('marks', type=float) or 1
+        q.topic = (request.form.get('topic') or '').strip() or None
+        q.subtopic = (request.form.get('subtopic') or '').strip() or None
+        new_img = _save_question_image(request.files.get('image'))
+        if new_img:
+            q.image_url = new_img
+        elif request.form.get('remove_image'):
+            q.image_url = None
+        db.session.flush()
+        remarked = _regrade_exam(e) if old != (q.correct_option, float(q.marks or 0)) else 0
+        db.session.commit()
+        from utils.audit import log_action
+        log_action('cbt.question_edit', detail=f'exam={e.id} question={q.id} remarked={remarked}',
+                   target_type='cbtquestion', target_id=q.id)
+        msg = 'Question saved.'
+        if remarked:
+            msg += f' {remarked} submitted script{"" if remarked == 1 else "s"} re-marked.'
+        flash(msg, 'success')
+        return redirect(back)
+    qs = e.questions.order_by(CBTQuestion.order, CBTQuestion.id).with_entities(CBTQuestion.id).all()
+    ids = [r[0] for r in qs]
+    pos = ids.index(q.id) if q.id in ids else 0
+    from utils.cbt_symbols import editor_config
+    return render_template('cbt/question_edit.html', e=e, q=q, number=pos + 1, total=len(ids),
+                           prev_id=ids[pos - 1] if pos > 0 else None,
+                           next_id=ids[pos + 1] if pos + 1 < len(ids) else None,
+                           sat=sat, back=back,
+                           math_editor=editor_config(e.subject.name if e.subject else ''),
+                           topic_tree=_subject_topic_tree(e.subject_id))
 
 
 @cbt_bp.route('/questions/<int:question_id>/delete', methods=['POST'])

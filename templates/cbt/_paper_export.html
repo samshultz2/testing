@@ -1,0 +1,247 @@
+{# "Download paper" dialog for a CBT exam: PDF or page images of a typeset A4
+   question paper (candidate copy, teacher's copy with answers marked, paper +
+   answer key, or the key alone), with a live preview of the real page.
+   Context: e (CBTExam). Same look as components/results_export.html. #}
+<div id="cpModal" class="rxe-backdrop cp-backdrop" style="display:none" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+  <div class="rxe-dialog">
+    <div class="rxe-head">
+      <h3 id="cpTitle"><i class="fas fa-file-arrow-down"></i> Download question paper</h3>
+      <button type="button" class="rxe-x" data-call="cpClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="rxe-cols">
+      <div class="rxe-body">
+        <div class="rxe-label">Format</div>
+        <div class="rxe-grid2">
+          <label class="rxe-opt"><input type="radio" name="cpFormat" value="pdf" checked><span><i class="fas fa-file-pdf"></i> PDF</span></label>
+          <label class="rxe-opt"><input type="radio" name="cpFormat" value="image"><span><i class="fas fa-image"></i> Image (PNG)</span></label>
+        </div>
+        <div class="rxe-label">What to include</div>
+        <div class="cp-list" role="radiogroup" aria-label="What to include">
+          <label class="cp-row"><input type="radio" name="cpVersion" value="paper" checked><span><b>Question paper</b><small>For students — questions and options only</small></span></label>
+          <label class="cp-row"><input type="radio" name="cpVersion" value="marked"><span><b>Teacher's copy</b><small>The correct option circled on every question</small></span></label>
+          <label class="cp-row"><input type="radio" name="cpVersion" value="key_end"><span><b>Paper + answer key</b><small>The question paper, then a page of answers</small></span></label>
+          <label class="cp-row"><input type="radio" name="cpVersion" value="key"><span><b>Answer key only</b><small>One page: question numbers and answers</small></span></label>
+        </div>
+        <div class="cp-layout">
+          <div>
+            <div class="rxe-label">Layout</div>
+            <div class="rxe-size" role="radiogroup" aria-label="Columns">
+              <label><input type="radio" name="cpCols" value="1" checked><span>1 column</span></label>
+              <label><input type="radio" name="cpCols" value="2"><span>2 columns</span></label>
+            </div>
+          </div>
+          <div>
+            <div class="rxe-label">Text size</div>
+            <div class="rxe-size" role="radiogroup" aria-label="Text size">
+              <label><input type="radio" name="cpSize" value="s"><span>S</span></label>
+              <label><input type="radio" name="cpSize" value="m" checked><span>M</span></label>
+              <label><input type="radio" name="cpSize" value="l"><span>L</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="rxe-checks cp-checks">
+          <label class="exp-check"><input type="checkbox" id="cpNameBox" checked><span>Name / class lines</span></label>
+          <label class="exp-check"><input type="checkbox" id="cpIns" checked><span>Instructions</span></label>
+        </div>
+        <button type="button" class="rxe-pvbar" id="cpPvBar" aria-controls="cpPv">
+          <span class="t"><b>Preview</b><small id="cpPvBarSub">Page 1</small></span>
+          <span class="go">Open <i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+        </button>
+        <p class="rxe-note"><i class="fas fa-circle-info"></i> A4, formulas typeset as students see them. Answers never appear on the question paper.</p>
+        <div class="rxe-actions">
+          <button type="button" data-call="cpClose" class="btn btn-secondary">Cancel</button>
+          <button type="button" data-call="cpDownload" class="btn btn-primary" id="cpGo"><i class="fas fa-download"></i> Download</button>
+        </div>
+      </div>
+      <section class="rxe-pv" id="cpPv" aria-label="Live preview">
+        <div class="rxe-pv-h">
+          <button type="button" class="rxe-pv-back" id="cpPvBack" aria-label="Back to options"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+          <b>Live preview</b>
+          <span class="rxe-pv-nav">
+            <button type="button" id="cpPvPrev" aria-label="Previous page"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <span id="cpPvPage" aria-live="polite">Page 1</span>
+            <button type="button" id="cpPvNext" aria-label="Next page"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+          </span>
+        </div>
+        <div class="rxe-pv-stage">
+          <img id="cpPvImg" alt="Preview of the question paper" hidden>
+          <div class="rxe-pv-msg" id="cpPvMsg"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Rendering preview…</div>
+        </div>
+        <p class="rxe-pv-foot" id="cpPvFoot">The same A4 page as the PDF.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<style>
+.rxe-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100000;padding:.5rem;overflow-y:auto}
+.rxe-dialog{background:var(--bg-card,#fff);color:var(--text-primary,#0f172a);border-radius:14px;max-width:1080px;margin:1rem auto;height:calc(100vh - 2rem);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.3)}
+.rxe-cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr)}
+.rxe-cols>.rxe-body{overflow-y:auto;border-right:1px solid var(--border-color,#eee)}
+.rxe-pv{display:flex;flex-direction:column;min-height:0;background:var(--gray-100,#eef1f5)}
+.rxe-pv-h{display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;border-bottom:1px solid var(--border-color,#e5e7eb);background:var(--bg-card,#fff);font-size:.9rem}
+.rxe-pv-h b{flex:1}
+.rxe-pv-back{display:none;border:0;background:var(--gray-100,#f1f5f9);width:34px;height:34px;border-radius:50%;cursor:pointer;color:var(--text-secondary)}
+.rxe-pv-nav{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.rxe-pv-nav button{border:1px solid var(--border-color,#ddd);background:var(--bg-card,#fff);width:30px;height:30px;border-radius:8px;cursor:pointer;color:var(--text-secondary)}
+.rxe-pv-nav button:disabled{opacity:.4;cursor:default}
+.rxe-pv-stage{flex:1;min-height:0;overflow:auto;padding:1rem;display:flex;justify-content:center;align-items:flex-start;position:relative}
+.rxe-pv-stage img{max-width:100%;height:auto;background:#fff;box-shadow:0 4px 18px rgba(15,23,42,.18);border-radius:4px;transition:opacity .15s}
+.rxe-pv-stage img.dim{opacity:.45}
+.rxe-pv-msg{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);background:var(--bg-card,#fff);padding:.55rem .9rem;border-radius:10px;font-size:.85rem;color:var(--text-muted);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.rxe-pv-foot{margin:0;padding:.45rem .9rem;font-size:.72rem;color:var(--text-muted);background:var(--bg-card,#fff);border-top:1px solid var(--border-color,#e5e7eb)}
+.rxe-pvbar{display:none;width:100%;align-items:center;justify-content:space-between;gap:.6rem;border:1px solid var(--border-color,#ddd);background:var(--gray-50,#f8f9fa);border-radius:12px;padding:.65rem .8rem;margin:0 0 1rem;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.rxe-pvbar .t{display:flex;flex-direction:column}.rxe-pvbar small{color:var(--text-muted);font-size:.75rem}
+.rxe-pvbar .go{color:var(--primary);font-weight:600;font-size:.85rem}
+.rxe-head{padding:1rem;border-bottom:1px solid var(--border-color,#eee);display:flex;justify-content:space-between;align-items:center;background:var(--bg-card,#fff)}
+.rxe-head h3{margin:0;font-size:1rem}.rxe-head h3 i{color:var(--primary)}
+.rxe-x{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-muted,#666);line-height:1}
+.rxe-body{padding:1rem}
+.rxe-label{font-size:.85rem;font-weight:600;margin:0 0 .5rem}
+.rxe-grid2{display:grid;gap:.5rem;margin-bottom:1rem;grid-template-columns:1fr 1fr}
+.rxe-opt{display:flex;align-items:center;gap:.45rem;padding:.65rem;background:var(--gray-50,#f8f9fa);border:2px solid var(--border-color,#ddd);border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:500}
+.rxe-opt:has(input:checked){border-color:var(--primary);background:var(--primary-alpha,rgba(13,110,253,.08))}
+.rxe-checks{display:grid;grid-template-columns:1fr 1fr;gap:.25rem;margin-bottom:1rem}
+.rxe-dialog .exp-check{display:flex;align-items:center;gap:.5rem;padding:.5rem;background:var(--gray-50);border-radius:6px;cursor:pointer;font-size:.8rem}
+.rxe-dialog .exp-check input{margin:0}
+.rxe-size{display:inline-flex;background:var(--gray-50,#f8f9fa);border:1px solid var(--border-color,#ddd);border-radius:10px;padding:3px;gap:2px;margin-bottom:1rem}
+.rxe-size label{cursor:pointer;margin:0}
+.rxe-size input{position:absolute;opacity:0;pointer-events:none}
+.rxe-size span{display:block;padding:.4rem .8rem;border-radius:7px;font-size:.8rem;font-weight:600;color:var(--text-muted);white-space:nowrap}
+.rxe-size input:checked+span{background:var(--bg-card,#fff);color:var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rxe-size input:focus-visible+span{outline:2px solid var(--primary);outline-offset:1px}
+.rxe-note{font-size:.75rem;color:var(--text-muted);margin:0 0 1rem}
+.rxe-actions{display:flex;gap:.5rem}.rxe-actions .btn{flex:1;margin:0}
+.cp-list{display:grid;gap:.4rem;margin-bottom:1rem}
+.cp-row{display:flex;gap:.65rem;align-items:flex-start;padding:.6rem .7rem;border:2px solid var(--border-color,#ddd);border-radius:10px;background:var(--gray-50,#f8f9fa);cursor:pointer;margin:0}
+.cp-row:has(input:checked){border-color:var(--primary);background:var(--primary-alpha,rgba(13,110,253,.08))}
+.cp-row input{margin:.2rem 0 0;accent-color:var(--primary)}
+.cp-row span{display:flex;flex-direction:column;gap:.1rem;font-size:.85rem;line-height:1.3}
+.cp-row small{color:var(--text-muted);font-size:.74rem}
+.cp-layout{display:flex;gap:1rem;flex-wrap:wrap}
+.cp-checks.is-off{opacity:.45;pointer-events:none}
+@media (max-width:820px){
+  .rxe-dialog{height:auto;max-height:calc(100vh - 2rem);max-width:560px}
+  .rxe-cols{display:block;overflow-y:auto}
+  .rxe-cols>.rxe-body{border-right:0;overflow:visible}
+  .rxe-pvbar{display:flex}
+  .rxe-pv{display:none}
+  .rxe-backdrop.pv-open .rxe-pv{display:flex;position:fixed;inset:0;z-index:2}
+  .rxe-backdrop.pv-open .rxe-pv-back{display:inline-flex;align-items:center;justify-content:center}
+}
+@media (max-width:600px){
+  .rxe-backdrop{padding:0}
+  .rxe-dialog{position:absolute;left:0;right:0;bottom:0;margin:0;max-width:none;border-radius:18px 18px 0 0;max-height:92vh}
+  .rxe-actions{position:sticky;bottom:0;background:var(--bg-card,#fff);padding:.6rem 0 calc(.25rem + env(safe-area-inset-bottom))}
+}
+</style>
+
+<script nonce="{{ csp_nonce }}">
+(function () {
+  var URL_BASE = {{ url_for('cbt.exam_paper', exam_id=e.id)|tojson }};
+  var STEM = {{ ((e.title or 'exam')|replace(' ', '_'))|tojson }};
+  function $(id) { return document.getElementById(id); }
+  function modal() { return $('cpModal'); }
+  if (!modal() || modal().dataset.ready) return;
+  modal().dataset.ready = '1';
+  var pv = { page: 1, total: 1, timer: null, seq: 0, url: null };
+  function val(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+  function params(format) {
+    var p = new URLSearchParams();
+    p.set('format', format); p.set('version', val('cpVersion')); p.set('cols', val('cpCols'));
+    p.set('size', val('cpSize')); p.set('name_box', $('cpNameBox').checked ? '1' : '0');
+    p.set('instructions', $('cpIns').checked ? '1' : '0');
+    return p;
+  }
+  function syncChecks() {
+    var key = val('cpVersion') === 'key';
+    document.querySelector('.cp-checks').classList.toggle('is-off', key);
+    document.querySelector('.cp-layout').style.opacity = key ? '.45' : '';
+  }
+  function showPage() {
+    var t = 'Page ' + pv.page + ' of ' + pv.total;
+    $('cpPvPage').textContent = t; $('cpPvBarSub').textContent = t;
+    $('cpPvPrev').disabled = pv.page <= 1; $('cpPvNext').disabled = pv.page >= pv.total;
+  }
+  function refresh(delay) { clearTimeout(pv.timer); pv.timer = setTimeout(load, delay == null ? 300 : delay); }
+  function load() {
+    if (modal().style.display === 'none') return;
+    var seq = ++pv.seq, img = $('cpPvImg'), msg = $('cpPvMsg');
+    var p = params('image'); p.set('preview', '1'); p.set('page', String(pv.page));
+    img.classList.add('dim');
+    msg.hidden = false; msg.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Rendering preview…';
+    fetch(URL_BASE + '?' + p.toString(), { credentials: 'same-origin' }).then(function (res) {
+      if (seq !== pv.seq) return;
+      if (!res.ok) throw new Error(String(res.status));
+      pv.total = parseInt(res.headers.get('X-Total-Pages') || '1', 10) || 1;
+      if (pv.page > pv.total) { pv.page = pv.total; return load(); }
+      return res.blob().then(function (b) {
+        if (seq !== pv.seq) return;
+        if (pv.url) URL.revokeObjectURL(pv.url);
+        pv.url = URL.createObjectURL(b);
+        img.src = pv.url; img.hidden = false; img.classList.remove('dim'); msg.hidden = true;
+        img.alt = 'Preview of page ' + pv.page + ' of ' + pv.total;
+        showPage();
+      });
+    }).catch(function () {
+      if (seq !== pv.seq) return;
+      img.classList.remove('dim');
+      msg.hidden = false; msg.textContent = 'Preview unavailable — the download will still work.';
+    });
+  }
+  window.cpOpen = function () {
+    var m = modal();
+    if (m.parentNode !== document.body) document.body.appendChild(m);
+    m.style.display = 'block';
+    syncChecks();
+    pv.page = 1; refresh(0);
+  };
+  window.cpClose = function () { var m = modal(); m.style.display = 'none'; m.classList.remove('pv-open'); };
+  function saveBlob(blob, name) {
+    var u = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = u; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+  }
+  window.cpDownload = function () {
+    var fmt = val('cpFormat'), url = URL_BASE + '?' + params(fmt).toString();
+    var go = $('cpGo');
+    if (fmt !== 'image') { window.cpClose(); window.location.href = url; return; }
+    go.disabled = true; go.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparing…';
+    var page = 1, total = 1, stem = STEM + ({ marked: '_teacher_copy', key: '_answer_key', key_end: '_with_key' }[val('cpVersion')] || '');
+    function next() {
+      return fetch(url + '&page=' + page, { credentials: 'same-origin' }).then(function (res) {
+        if (!res.ok) throw new Error(String(res.status));
+        total = parseInt(res.headers.get('X-Total-Pages') || '1', 10) || 1;
+        go.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Page ' + page + ' of ' + total + '…';
+        return res.blob().then(function (b) {
+          saveBlob(b, stem + (total > 1 ? '_p' + page : '') + '.png');
+          page += 1;
+          if (page <= total) return next();
+        });
+      });
+    }
+    next().catch(function () { alert('Could not prepare the images. Please try again.'); })
+      .then(function () { go.disabled = false; go.innerHTML = '<i class="fas fa-download"></i> Download'; window.cpClose(); });
+  };
+  $('cpPvPrev').addEventListener('click', function () { if (pv.page > 1) { pv.page -= 1; refresh(0); } });
+  $('cpPvNext').addEventListener('click', function () { if (pv.page < pv.total) { pv.page += 1; refresh(0); } });
+  $('cpPvBar').addEventListener('click', function () { modal().classList.add('pv-open'); });
+  $('cpPvBack').addEventListener('click', function () { modal().classList.remove('pv-open'); });
+  modal().addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest || !t.closest('.rxe-body')) return;
+    if (t.name === 'cpFormat') {
+      $('cpPvFoot').textContent = t.value === 'image' ? 'Each A4 page downloads as a PNG image.' : 'The same A4 page as the PDF.';
+      return;
+    }
+    syncChecks();
+    pv.page = 1; refresh();
+  });
+  modal().addEventListener('click', function (ev) { if (ev.target === this) window.cpClose(); });
+  document.addEventListener('keydown', function (ev) {
+    var m = modal(); if (ev.key !== 'Escape' || !m || m.style.display === 'none') return;
+    if (m.classList.contains('pv-open')) m.classList.remove('pv-open'); else window.cpClose();
+  });
+})();
+</script>
