@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_nav with context %}
+{% block title %}{{ note.topic }} notes — Mock JAMB - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ url_for('mock_jamb.study_notes_admin', subject_id=note.subject_id) }}">Topic notes</a> / <span>{{ note.topic }}</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.ne-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+.ne-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:1rem 1.1rem}
+.ne-card h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin:0 0 .6rem}
+.ne-card textarea{width:100%;min-height:60vh;border:1px solid var(--border-color);border-radius:12px;padding:.8rem;font:inherit;font-size:.9rem;line-height:1.55;background:var(--bg-card);color:var(--text-primary);box-sizing:border-box;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.ne-help{font-size:.78rem;color:var(--text-muted);margin:.45rem 0 0;line-height:1.5}
+.ne-help code{font-size:.75rem}
+.ne-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.ne-prev{font-size:.95rem;line-height:1.65;max-height:70vh;overflow:auto}
+.ne-prev h3{font-size:1.05rem;margin:1rem 0 .4rem}.ne-prev h3:first-child{margin-top:0}
+.ne-prev h4{font-size:.95rem;margin:.8rem 0 .3rem;color:var(--text-secondary)}
+.ne-prev ul,.ne-prev ol{padding-left:1.2rem;margin:.3rem 0}.ne-prev li{margin:.2rem 0}
+.ne-status{display:inline-block;font-size:.72rem;font-weight:800;border-radius:999px;padding:.15rem .6rem}
+.ne-status.pub{background:color-mix(in srgb,var(--success,#16a34a) 15%,transparent);color:var(--success,#15803d)}
+.ne-status.draft{background:color-mix(in srgb,var(--warning,#d97706) 18%,transparent);color:var(--warning,#b45309)}
+@media (max-width:900px){.ne-cols{grid-template-columns:1fr}.ne-card textarea{min-height:45vh}}
+</style>
+{% endblock %}
+{% block content %}
+{% set can_edit = can_write_sub('external_exams', 'mock_jamb_study_edit') %}
+<div class="rs bx">
+  {% call bx_head('fa-book-open', note.topic, (subject.name if subject else '') ~ ' · ' ~ count ~ ' past questions') %}
+    <a href="{{ url_for('mock_jamb.study_notes_admin', subject_id=note.subject_id) }}" class="rs-btn ghost"><i class="fas fa-arrow-left" aria-hidden="true"></i><span class="rs-hide-sm">All topics</span></a>
+  {% endcall %}
+  <div class="no-print">{{ mj_nav('study') }}</div>
+  <p style="margin:0 0 1rem"><span class="ne-status {{ 'pub' if note.status == 'published' else 'draft' }}">{{ 'Published — students can read these' if note.status == 'published' else 'Draft — students can\'t see these yet' }}</span>
+    {% if outdated %}<span class="rs-warn" style="margin-left:.5rem">Many questions have been added since these were written — consider rewriting.</span>{% endif %}</p>
+  <form method="post" class="ne-cols">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <section class="ne-card">
+      <h2>Notes</h2>
+      <textarea name="body" aria-label="Notes" {{ 'readonly' if not can_edit }}>{{ note.body or '' }}</textarea>
+      <p class="ne-help"><code>## Heading</code>, <code>### Sub-heading</code>, <code>- bullet</code>, <code>1. step</code>, <code>**bold**</code>; maths as <code>\( x^2 \)</code>. Check each fact against the answer key — the AI can slip.</p>
+      {% if can_edit %}
+      <div class="ne-acts">
+        <button class="rs-btn" name="action" value="save"><i class="fas fa-floppy-disk" aria-hidden="true"></i> Save</button>
+        {% if note.status == 'published' %}<button class="rs-btn ghost" name="action" value="unpublish"><i class="fas fa-eye-slash" aria-hidden="true"></i> Unpublish</button>
+        {% else %}<button class="rs-btn primary" name="action" value="publish"><i class="fas fa-check" aria-hidden="true"></i> Save &amp; publish</button>{% endif %}
+      </div>
+      {% endif %}
+    </section>
+    <section class="ne-card">
+      <h2>What students see</h2>
+      <div class="ne-prev">{{ html }}</div>
+    </section>
+  </form>
+  {% if can_edit %}
+  <form method="post" data-confirm="Delete these notes? Students will see the past questions only." style="margin-top:.8rem">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <button class="rs-btn ghost" name="action" value="delete"><i class="fas fa-trash" aria-hidden="true"></i> Delete these notes</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}{% include "mock_jamb/_mathjax.html" %}{% endblock %}

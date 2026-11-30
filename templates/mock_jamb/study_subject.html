@@ -21,7 +21,13 @@
 .ss-grid select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis;height:44px;border:1.5px solid #e2e8f0;border-radius:12px;padding:0 .7rem;font:inherit;font-size:.92rem;background:#fff;color:#1e293b;text-transform:none;letter-spacing:0;font-weight:500}
 .ss-topics{display:flex;flex-direction:column}
 .ss-t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .7rem;align-items:center;padding:.6rem .1rem;border-top:1px solid #eef2f7;text-decoration:none;color:inherit}
-.ss-t:first-child{border-top:0}
+.ss-tw{display:flex;align-items:center;gap:.6rem;border-top:1px solid #eef2f7}
+.ss-tw:first-child{border-top:0}
+.ss-tw .ss-t{flex:1;min-width:0;border-top:0}
+.ss-notes{flex:none;display:flex;flex-direction:column;align-items:center;gap:.1rem;width:52px;padding:.4rem 0;border-radius:12px;background:#f5f7ff;color:var(--px);text-decoration:none;font-size:.68rem;font-weight:800}
+.ss-notes i{font-size:.95rem}
+.ss-notes:hover{background:#eef2ff}
+.ss-nb{display:inline-block;margin-left:.35rem;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#dcfce7;color:#166534;border-radius:6px;padding:.05rem .35rem;vertical-align:middle}
 .ss-t b{font-size:.9rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ss-t small{grid-column:1;color:#64748b;font-size:.76rem}
 .ss-t .pc{grid-row:1 / span 2;grid-column:2;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;text-align:right;min-width:3.2rem}
@@ -85,12 +91,15 @@
   <h2>Your topics <span class="p-muted" style="font-weight:500;font-size:.8rem">— weakest first · tap one to practise it</span></h2>
   <div class="ss-topics">
     {% for t in topics if not t.uncoded %}
-    <a class="ss-t{{ ' ss-hide' if loop.index > 8 }}" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', topic=t.topic, n=20) }}" {% if loop.index > 8 %}hidden{% endif %}>
-      <b>{{ t.topic }}{% if t.weak %}<span class="ss-weak">weak</span>{% endif %}</b>
+    <div class="ss-tw{{ ' ss-hide' if loop.index > 8 }}" {% if loop.index > 8 %}hidden{% endif %}>
+    <a class="ss-t" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', topic=t.topic, n=20) }}">
+      <b>{{ t.topic }}{% if t.weak %}<span class="ss-weak">weak</span>{% endif %}{% if t.topic in noted %}<span class="ss-nb" title="Lesson notes">notes</span>{% endif %}</b>
       <span class="pc {{ ('good' if t.accuracy >= 70 else ('mid' if t.accuracy >= 50 else 'bad')) if t.accuracy is not none else 'p-muted' }}">{{ (t.accuracy ~ '%') if t.accuracy is not none else 'new' }}</span>
       <div class="bar" aria-hidden="true"><i style="width:{{ t.accuracy or 0 }}%;background:{{ '#16a34a' if (t.accuracy or 0) >= 70 else ('#f59e0b' if (t.accuracy or 0) >= 50 else '#ef4444') }}"></i></div>
       <small>{{ t.tried }} tried · {{ t.questions }} question{{ '' if t.questions == 1 else 's' }}</small>
     </a>
+    <a class="ss-notes" href="{{ url_for('mock_jamb_portal.study_topic_notes', subject_id=subject.id, topic=t.topic) }}" aria-label="Notes on {{ t.topic }}"><i class="fas fa-book-open" aria-hidden="true"></i><span>Notes</span></a>
+    </div>
     {% endfor %}
   </div>
   {% if (topics|rejectattr('uncoded')|list|length) > 8 %}<button type="button" class="p-btn sm ghost ss-more" id="ssMore">Show all topics</button>{% endif %}

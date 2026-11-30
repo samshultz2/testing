@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_nav with context %}
+{% block title %}Topic notes — Mock JAMB - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ url_for('mock_jamb.study_admin') }}">Study area</a> / <span>Topic notes</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.tn-bar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+.tn-bar select{flex:1 1 220px;max-width:320px;border:1px solid var(--border-color);border-radius:12px;padding:.6rem .7rem;background:var(--bg-card);color:var(--text-primary);font:inherit}
+.tn-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;overflow:hidden}
+.tn-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .9rem;align-items:center;padding:.8rem 1rem;border-top:1px solid var(--border-color)}
+.tn-row:first-child{border-top:0}
+.tn-row b{font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tn-row small{grid-column:1;color:var(--text-muted);font-size:.8rem}
+.tn-row .acts{grid-row:1 / span 2;grid-column:2;display:flex;gap:.4rem;align-items:center}
+.tn-row .acts form{margin:0}
+.tn-pill{display:inline-block;font-size:.7rem;font-weight:800;border-radius:999px;padding:.1rem .5rem;margin-left:.35rem;vertical-align:middle}
+.tn-pill.pub{background:color-mix(in srgb,var(--success,#16a34a) 15%,transparent);color:var(--success,#15803d)}
+.tn-pill.draft{background:color-mix(in srgb,var(--warning,#d97706) 18%,transparent);color:var(--warning,#b45309)}
+.tn-pill.old{background:color-mix(in srgb,var(--danger,#dc2626) 12%,transparent);color:var(--danger,#b91c1c)}
+.tn-pill.err{background:color-mix(in srgb,var(--danger,#dc2626) 12%,transparent);color:var(--danger,#b91c1c)}
+.tn-note{font-size:.86rem;color:var(--text-secondary);line-height:1.55;margin:0 0 1rem}
+@media (max-width:640px){.tn-row{grid-template-columns:1fr}.tn-row .acts{grid-row:auto;grid-column:1;margin-top:.35rem}}
+</style>
+{% endblock %}
+{% block content %}
+{% set can_edit = can_write_sub('external_exams', 'mock_jamb_study_edit') %}
+<div class="rs bx">
+  {% call bx_head('fa-book-open', 'Topic notes', 'Lesson notes students read before practising — written from each topic\'s past questions') %}
+    <a href="{{ url_for('mock_jamb.study_admin') }}" class="rs-btn ghost"><i class="fas fa-arrow-left" aria-hidden="true"></i><span class="rs-hide-sm">Study area</span></a>
+  {% endcall %}
+  <div class="no-print">{{ mj_nav('study') }}</div>
+
+  <form method="get" class="tn-bar">
+    <select name="subject_id" aria-label="Subject" id="tnSubject">
+      {% for s in subjects %}<option value="{{ s.id }}" {{ 'selected' if subject and s.id == subject.id }}>{{ s.name }}</option>{% endfor %}
+    </select>
+    <noscript><button class="rs-btn">Show</button></noscript>
+  </form>
+  {% if subject %}
+  <div class="rs-tiles bx-tiles">
+    <div class="rs-tile"><span class="l">Topics</span><span class="v">{{ rows|length }}</span><span class="s">with past questions</span></div>
+    <div class="rs-tile {{ 'good' if published }}"><span class="l">Published</span><span class="v">{{ published }}</span><span class="s">students can read</span></div>
+    <div class="rs-tile {{ 'mid' if drafts }}"><span class="l">Waiting for a check</span><span class="v">{{ drafts }}</span><span class="s">drafts</span></div>
+    <div class="rs-tile"><span class="l">No notes yet</span><span class="v">{{ rows|rejectattr('note')|list|length }}</span><span class="s">students see past questions only</span></div>
+  </div>
+
+  {% if job and job.status in ('queued', 'running') %}
+  <p class="rs-note" style="margin:0 0 1rem"><i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> Writing notes: {{ job.message or 'starting…' }} — refresh to see progress.</p>
+  {% elif job and job.status == 'failed' %}
+  <p class="rs-warn" style="margin:0 0 1rem">The last run stopped: {{ job.message }}</p>
+  {% endif %}
+
+  <p class="tn-note">Claude writes each topic's notes from its past questions and answer keys: the key ideas, a few worked examples and the common traps. Notes start as <b>drafts</b> — read them, fix anything, then <b>publish</b>. Students only see published notes; for every other topic they see the past questions with their answers. Each topic costs one AI call (the same Anthropic key as the "Why?" explanations).{% if not ai_ready %} <b>Add the Anthropic API key in Settings to write notes.</b>{% endif %}</p>
+
+  {% if can_edit and ai_ready and rows %}
+  <form method="post" action="{{ url_for('mock_jamb.study_notes_write') }}" style="margin:0 0 1rem">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject_id" value="{{ subject.id }}">
+    <button class="rs-btn primary" {{ 'disabled' if job and job.status in ('queued', 'running') }}><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Write notes for every topic without them</button>
+  </form>
+  {% endif %}
+
+  <div class="tn-card">
+    {% for r in rows %}{% set n = r.note %}
+    <div class="tn-row">
+      <b>{{ r.topic }}
+        {% if n and n.body %}<span class="tn-pill {{ 'pub' if n.status == 'published' else 'draft' }}">{{ 'Published' if n.status == 'published' else 'Draft' }}</span>{% endif %}
+        {% if r.outdated %}<span class="tn-pill old" title="Many questions added since these notes were written">Out of date</span>{% endif %}
+        {% if n and n.error and not n.body %}<span class="tn-pill err" title="{{ n.error }}">Not written</span>{% endif %}</b>
+      <small>{{ r.count }} past question{{ '' if r.count == 1 else 's' }}{% if n and n.body %} · {{ 'edited by a teacher' if n.source == 'staff' else 'written by AI' }} · {{ n.updated_at.strftime('%d %b') if n.updated_at }}{% endif %}</small>
+      <span class="acts">
+        {% if n and n.body %}<a class="rs-btn {{ 'primary' if n.status != 'published' else 'ghost' }}" href="{{ url_for('mock_jamb.study_note_edit', note_id=n.id) }}"><i class="fas {{ 'fa-eye' if n.status != 'published' else 'fa-pen' }}" aria-hidden="true"></i> {{ 'Check' if n.status != 'published' else 'Edit' }}</a>{% endif %}
+        {% if can_edit and ai_ready %}
+        <form method="post" action="{{ url_for('mock_jamb.study_notes_write') }}">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject_id" value="{{ subject.id }}"><input type="hidden" name="topic" value="{{ r.topic }}">
+          <button class="rs-btn ghost" title="{{ 'Write again with AI' if n and n.body else 'Write with AI' }}"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span class="rs-hide-sm"> {{ 'Rewrite' if n and n.body else 'Write' }}</span></button></form>
+        {% endif %}
+      </span>
+    </div>
+    {% else %}
+    <div class="tn-row"><small>No topics with past questions in this subject yet.</small></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}<script nonce="{{ csp_nonce }}">
+(function(){ var s = document.getElementById('tnSubject'); if (s) s.addEventListener('change', function(){ s.form.submit(); }); })();
+</script>{% endblock %}

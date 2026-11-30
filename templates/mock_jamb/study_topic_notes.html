@@ -1,0 +1,85 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}{{ topic }} · {{ subject.name }} · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.portal-wrap{max-width:860px}
+.tn-tabs{display:flex;gap:.3rem;background:#e2e8f0;border-radius:14px;padding:.25rem;margin-bottom:.9rem}
+.tn-tabs label{flex:1;margin:0}
+.tn-tabs input{position:absolute;opacity:0;pointer-events:none}
+.tn-tabs span{display:flex;align-items:center;justify-content:center;gap:.4rem;height:40px;border-radius:11px;font-weight:800;font-size:.88rem;color:#475569;cursor:pointer}
+.tn-tabs input:checked+span{background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.tn-tabs input:focus-visible+span{outline:2px solid var(--px);outline-offset:2px}
+.tn-pane[hidden]{display:none}
+.tn-lesson{font-size:1rem;line-height:1.7;color:#1e293b}
+.tn-lesson h3{font-family:'Space Grotesk',sans-serif;font-size:1.12rem;margin:1.3rem 0 .45rem;color:#0f172a;padding-bottom:.3rem;border-bottom:2px solid #eef2ff}
+.tn-lesson h3:first-child{margin-top:0}
+.tn-lesson h4{font-size:.98rem;margin:.9rem 0 .25rem;color:#3730a3}
+.tn-lesson ul,.tn-lesson ol{padding-left:1.25rem;margin:.3rem 0 .6rem}
+.tn-lesson li{margin:.3rem 0}
+.tn-lesson p{margin:.4rem 0}
+.tn-by{font-size:.76rem;color:#64748b;margin:.9rem 0 0;display:flex;gap:.4rem;align-items:center}
+.tn-q{padding:.85rem 0;border-top:1px solid #eef2f7}
+.tn-q:first-child{border-top:0;padding-top:.2rem}
+.tn-q .meta{font-size:.72rem;font-weight:700;color:#64748b;margin-bottom:.25rem}
+.tn-q .qq{font-size:.95rem;line-height:1.55;color:#0f172a;overflow-wrap:anywhere}
+.tn-q .qq u{text-decoration-thickness:2px;text-underline-offset:3px}
+.tn-q .ans{display:flex;gap:.5rem;align-items:flex-start;margin-top:.45rem;background:#f0fdf4;border-radius:10px;padding:.45rem .6rem;font-size:.92rem;color:#14532d}
+.tn-q .ans b{flex:none;width:24px;height:24px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem}
+.tn-q .why{font-size:.86rem;color:#475569;margin-top:.35rem;padding-left:.6rem;border-left:3px solid #c7d2fe;line-height:1.5}
+.tn-q img{display:block;max-width:100%;max-height:220px;border-radius:10px;margin-top:.4rem;border:1px solid #e2e8f0;background:#fff}
+.tn-go{position:sticky;bottom:0;padding:.7rem 0 .3rem;background:linear-gradient(transparent,#eef2f7 30%)}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_subject', subject_id=subject.id) }}" class="ic-btn" aria-label="Back to {{ subject.name }}"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>{{ topic }}</h1><p>{{ subject.name }} · {{ total }} past question{{ '' if total == 1 else 's' }}</p></div>
+</header>
+
+{% if lesson %}
+<div class="tn-tabs" role="tablist" aria-label="Notes">
+  <label><input type="radio" name="tnTab" value="lesson" checked><span><i class="fas fa-book-open" aria-hidden="true"></i> Lesson</span></label>
+  <label><input type="radio" name="tnTab" value="past" {{ 'checked' if not lesson }}><span><i class="fas fa-list-check" aria-hidden="true"></i> Past questions</span></label>
+</div>
+{% endif %}
+
+<section class="sa-card tn-pane" data-pane="lesson" {{ 'hidden' if not lesson }}>
+  {% if lesson %}
+  <div class="tn-lesson">{{ lesson }}</div>
+  <p class="tn-by"><i class="fas fa-circle-check" style="color:#16a34a" aria-hidden="true"></i> {{ 'Written with AI from past questions and checked by your teachers' if note.source == 'ai' else 'From your teachers' }}</p>
+  {% endif %}
+</section>
+
+<section class="sa-card tn-pane" data-pane="past" {{ 'hidden' if lesson }}>
+  {% if not lesson %}<p class="sa-muted" style="margin:0 0 .7rem;font-size:.85rem"><i class="fas fa-circle-info" aria-hidden="true"></i> Lesson notes for this topic are coming. Meanwhile, here is what past papers asked — and the right answers.</p>{% endif %}
+  {% for f in items %}
+  <article class="tn-q">
+    <div class="meta">{{ f.body }} {{ f.year }}</div>
+    <div class="qq">{{ f.html|safe }}</div>
+    {% if f.image %}<img src="{{ f.image }}" alt="Figure for this question" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+    <div class="ans"><b>{{ f.letter }}</b><span>{{ f.answer|safe }}</span></div>
+    {% if f.why %}<div class="why">{{ f.why|safe }}</div>{% endif %}
+  </article>
+  {% else %}
+  <p class="sa-muted" style="margin:0">No past questions on this topic yet.</p>
+  {% endfor %}
+  {% if total > items|length %}<p class="sa-muted" style="margin:.6rem 0 0;font-size:.8rem">Showing {{ items|length }} of {{ total }} — practise the topic to see the rest.</p>{% endif %}
+</section>
+
+{% if total %}
+<div class="tn-go"><a class="p-btn wide" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', topic=topic, n=20) }}"><i class="fas fa-play" aria-hidden="true"></i> Practise {{ topic }}</a></div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% include "mock_jamb/_mathjax.html" %}
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var panes = document.querySelectorAll('.tn-pane');
+  document.querySelectorAll('input[name=tnTab]').forEach(function(r){
+    r.addEventListener('change', function(){
+      panes.forEach(function(p){ p.hidden = p.getAttribute('data-pane') !== r.value; });
+      if (window.renderMath) window.renderMath(document.querySelector('.tn-pane:not([hidden])'));
+    });
+  });
+})();
+</script>
+{% include "mock_jamb/_study_sw.html" %}
+{% endblock %}

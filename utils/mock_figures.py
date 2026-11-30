@@ -80,8 +80,8 @@ def needs_image(q):
         return local_missing(p.image_url)
     if getattr(q, 'image_required', False):
         return True
-    if q.needs_image and (getattr(q, 'source', None) or '') not in ('myschool', 'paste', 'import', ''):
-        return True                                # flagged by hand somewhere else: keep it
+    if q.needs_image and (getattr(q, 'source', None) or '') != 'myschool':
+        return True                                # flagged by hand or by a failed picture: keep it
     return mentions_figure(q.question_text, q.option_a, q.option_b, q.option_c, q.option_d,
                            getattr(q, 'option_e', None), p.body if p is not None else None)
 

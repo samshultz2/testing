@@ -44,6 +44,7 @@
 {% set can_edit = can_write_sub('external_exams', 'mock_jamb_study_edit') %}
 <div class="rs bx">
   {% call bx_head('fa-book-open-reader', 'Study area', 'What students do on their study page — set work for a class and follow who finished') %}
+    <a href="{{ url_for('mock_jamb.study_notes_admin') }}" class="rs-btn ghost"><i class="fas fa-book-open" aria-hidden="true"></i><span class="rs-hide-sm">Topic notes</span></a>
     <a href="{{ url_for('mock_jamb.bank_reports') }}" class="rs-btn ghost"><i class="fas fa-flag" aria-hidden="true"></i><span class="rs-hide-sm">Question reports{% if reports_open %} ({{ reports_open }}){% endif %}</span></a>
   {% endcall %}
   <div class="no-print">{{ mj_nav('study') }}</div>

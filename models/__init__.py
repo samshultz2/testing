@@ -127,6 +127,7 @@ from models.mock_jamb import (MockJAMBExam, MockJAMBResult, MockJAMBAnalytics,
                               MockJAMBAnswer, MockJAMBSyllabus, MockJAMBSyllabusNode,
                               StudyAnswer, StudyBookmark, StudyDaily, StudyNote,
                               QuestionReport, StudyAssignment, StudyAssignmentResult,
-                              StudyPaper, StudyProgress, StudyPrefs, StudentPushSubscription)
+                              StudyPaper, StudyProgress, StudyPrefs, StudentPushSubscription,
+                              TopicNote)
 from models.mock_waec import MockWAECExam, MockWAECResult, MockWAECAnalytics
 from models.grade_distribution import BranchGradeDistribution

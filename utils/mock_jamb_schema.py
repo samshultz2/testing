@@ -97,14 +97,14 @@ def ensure_mock_jamb_schema():
     try:
         from models.mock_jamb import MockJAMBSyllabus, MockJAMBSyllabusNode, StudyAnswer, StudyBookmark, StudyDaily
         from models.mock_jamb import StudyNote, QuestionReport, StudyAssignment, StudyAssignmentResult
-        from models.mock_jamb import StudyPaper, StudyProgress, StudyPrefs, StudentPushSubscription
+        from models.mock_jamb import StudyPaper, StudyProgress, StudyPrefs, StudentPushSubscription, TopicNote
         db.metadata.create_all(
             bind=engine,
             tables=[MockJAMBSyllabus.__table__, MockJAMBSyllabusNode.__table__,
                     StudyAnswer.__table__, StudyBookmark.__table__, StudyDaily.__table__,
                     StudyNote.__table__, QuestionReport.__table__, StudyAssignment.__table__,
                     StudyAssignmentResult.__table__, StudyPaper.__table__, StudyProgress.__table__,
-                    StudyPrefs.__table__, StudentPushSubscription.__table__],
+                    StudyPrefs.__table__, StudentPushSubscription.__table__, TopicNote.__table__],
             checkfirst=True,
         )
     except Exception:

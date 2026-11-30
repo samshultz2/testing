@@ -659,6 +659,27 @@ class StudentPushSubscription(db.Model):
         return {'endpoint': self.endpoint, 'keys': {'p256dh': self.p256dh, 'auth': self.auth}}
 
 
+class TopicNote(db.Model):
+    """Lesson notes for one topic of a subject, written from that topic's past
+    questions and answer keys (by Claude, or by a teacher). Students see them
+    only once a teacher has published them."""
+    __tablename__ = 'topic_notes'
+
+    id = db.Column(db.Integer, primary_key=True)
+    subject_id = db.Column(db.Integer, db.ForeignKey('subjects.id'), nullable=False, index=True)
+    topic = db.Column(db.String(150), nullable=False)
+    body = db.Column(db.Text)                     # simple Markdown (## headings, - bullets, **bold**, \( maths \))
+    status = db.Column(db.String(10), default='draft')     # draft | published
+    source = db.Column(db.String(10), default='ai')        # ai | staff (edited by a teacher)
+    question_count = db.Column(db.Integer, default=0)      # questions on the topic when written
+    error = db.Column(db.String(300))
+    created_at = db.Column(db.DateTime, default=datetime.now)
+    updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
+    updated_by = db.Column(db.Integer)
+
+    __table_args__ = (db.UniqueConstraint('subject_id', 'topic', name='unique_topic_note'),)
+
+
 class StudyNote(db.Model):
     """A student's own short note on a past question, shown when it comes back."""
     __tablename__ = 'study_notes'

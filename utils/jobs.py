@@ -165,6 +165,14 @@ def drain(app=None, limit=3):
 
 
 # --- built-in handlers ------------------------------------------------------
+@register('topic_notes')
+def _handle_topic_notes(job, subject_id=None, topics=None, only_missing=True, by=None, **_):
+    """Write lesson notes for a subject's topics with Claude (drafts for a
+    teacher to check and publish)."""
+    from utils.topic_notes import run_notes_job
+    return run_notes_job(job, subject_id=subject_id, topics=topics, only_missing=only_missing, by=by)
+
+
 @register('analytics_recompute')
 def _handle_analytics_recompute(job, branch_id=None, **_):
     """Bulk exam-analytics recompute (the async form of the Recompute button)."""

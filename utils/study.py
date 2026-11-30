@@ -789,3 +789,10 @@ def novel_progress(student, subject_id, title):
     c = sum(1 for _q, ok in rows if ok)
     return {'questions': len(ids), 'tried': len({q for q, _ok in rows}),
             'accuracy': round(100 * c / n) if n else None}
+
+
+def subjects_for_staff():
+    """Subjects that have past questions students can study."""
+    from models import Subject, MockJAMBQuestion as Q
+    ids = [i for (i,) in usable().with_entities(Q.subject_id).distinct().all()]
+    return Subject.query.filter(Subject.id.in_(ids or [-1])).all()

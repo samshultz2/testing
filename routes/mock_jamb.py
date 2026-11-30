@@ -4039,7 +4039,7 @@ def study_subject(subject_id):
                                total=study.usable(subject_id).count(),
                                mistakes=len(study.mistake_ids(student, subject_id)),
                                bookmarks=_study_bookmark_count(student, subject_id),
-                               sizes=study.SIZES)
+                               sizes=study.SIZES, noted=_published_note_topics(subject_id))
     return _inner()
 
 
@@ -4900,3 +4900,139 @@ def study_novel():
                                    'Novel · ' + title.split(' — ')[0],
                                    url_for('mock_jamb_portal.study_novel'), request.full_path, subject=eng)
     return _inner()
+
+
+# ---------------------------------------------------------------------------
+# Topic notes: lesson notes per topic written from past questions (Claude
+# drafts, a teacher checks and publishes) + the free past-question list.
+# ---------------------------------------------------------------------------
+def _notes_job(subject_id):
+    from models import BackgroundJob
+    import json as _json
+    for j in (BackgroundJob.query.filter(BackgroundJob.kind == 'topic_notes')
+              .order_by(BackgroundJob.id.desc()).limit(20).all()):
+        try:
+            if _json.loads(j.params or '{}').get('subject_id') == subject_id:
+                return j
+        except ValueError:
+            continue
+    return None
+
+
+@mock_jamb_bp.route('/study/notes')
+@login_required
+def study_notes_admin():
+    from utils import topic_notes as tn, study
+    subs = sorted(study.subjects_for_staff(), key=lambda s: s.name.lower())
+    sid = request.args.get('subject_id', type=int) or (subs[0].id if subs else None)
+    subject = db.session.get(Subject, sid) if sid else None
+    rows = []
+    if subject:
+        notes = tn.notes_by_topic(sid)
+        for t, n in tn.topic_counts(sid):
+            note = notes.get(t)
+            rows.append({'topic': t, 'count': n, 'note': note, 'outdated': tn.is_outdated(note, n)})
+    job = _notes_job(sid) if sid else None
+    return render_template('mock_jamb/study_notes_admin.html', subjects=subs, subject=subject, rows=rows,
+                           job=job, ai_ready=tn.ai_ready(), index_url=url_for('mock_jamb.index'),
+                           published=sum(1 for r in rows if r['note'] and r['note'].status == 'published'),
+                           drafts=sum(1 for r in rows if r['note'] and r['note'].status == 'draft' and r['note'].body))
+
+
+@mock_jamb_bp.route('/study/notes/write', methods=['POST'])
+@login_required
+@csrf_protect
+def study_notes_write():
+    from utils import topic_notes as tn
+    from utils.jobs import async_enabled, enqueue
+    from flask import session as _sess
+    sid = request.form.get('subject_id', type=int)
+    topic = (request.form.get('topic') or '').strip()
+    back = url_for('mock_jamb.study_notes_admin', subject_id=sid)
+    if not sid:
+        return redirect(url_for('mock_jamb.study_notes_admin'))
+    if not tn.ai_ready():
+        flash('Add the Anthropic API key in Settings first — the notes are written by Claude.', 'error')
+        return redirect(back)
+    if topic:
+        n = tn.write_note(sid, topic, by=_sess.get('user_id'))
+        flash(n.error or 'Notes written for %s — read them, then publish.' % topic, 'error' if n.error else 'success')
+        return redirect(url_for('mock_jamb.study_note_edit', note_id=n.id) if not n.error else back)
+    job = _notes_job(sid)
+    if job and job.status in ('queued', 'running'):
+        flash('Notes are already being written for this subject.', 'info')
+        return redirect(back)
+    params = {'subject_id': sid, 'only_missing': True, 'by': _sess.get('user_id')}
+    job = enqueue('topic_notes', params)
+    if not async_enabled():
+        from utils.jobs import run_job
+        run_job(job.id)                                   # no background worker: do it now
+    flash('Writing notes for every topic without them. This runs in the background — come back in a few '
+          'minutes; each topic appears as a draft for you to check.', 'success')
+    return redirect(back)
+
+
+@mock_jamb_bp.route('/study/notes/<int:note_id>', methods=['GET', 'POST'])
+@login_required
+@csrf_protect
+def study_note_edit(note_id):
+    from models import TopicNote
+    from utils import topic_notes as tn
+    from flask import session as _sess
+    note = db.get_or_404(TopicNote, note_id)
+    if request.method == 'POST':
+        action = request.form.get('action', 'save')
+        if action == 'delete':
+            sid = note.subject_id
+            db.session.delete(note)
+            db.session.commit()
+            flash('Notes deleted.', 'success')
+            return redirect(url_for('mock_jamb.study_notes_admin', subject_id=sid))
+        body = (request.form.get('body') or '').strip()
+        if body != (note.body or '').strip():
+            note.body, note.source = body, 'staff'
+        if action == 'publish':
+            note.status = 'published' if note.body else 'draft'
+        elif action == 'unpublish':
+            note.status = 'draft'
+        note.updated_by = _sess.get('user_id')
+        db.session.commit()
+        flash({'publish': 'Published — students can read these notes now.',
+               'unpublish': 'Unpublished — students no longer see these notes.'}.get(action, 'Saved.'), 'success')
+        return redirect(url_for('mock_jamb.study_note_edit', note_id=note.id))
+    count = len(tn.topic_questions(note.subject_id, note.topic))
+    return render_template('mock_jamb/study_note_edit.html', note=note, subject=db.session.get(Subject, note.subject_id),
+                           html=tn.render(note.body), count=count, outdated=tn.is_outdated(note, count),
+                           index_url=url_for('mock_jamb.index'))
+
+
+@mock_jamb_portal_bp.route('/study/<int:subject_id>/notes')
+def study_topic_notes(subject_id):
+    """A topic's lesson notes (when published) and its past questions with
+    their answers."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import topic_notes as tn
+        student = _study_student()
+        subject = db.get_or_404(Subject, subject_id)
+        topic = (request.args.get('topic') or '').strip()
+        if not topic:
+            return redirect(url_for('mock_jamb_portal.study_subject', subject_id=subject_id))
+        note = tn.note_for(subject_id, topic, published_only=True)
+        items = tn.facts(subject_id, topic)
+        return render_template('mock_jamb/study_topic_notes.html', student=student, subject=subject, topic=topic,
+                               note=note, lesson=tn.render(note.body) if note else None, items=items,
+                               total=len(tn.topic_questions(subject_id, topic)))
+    return _inner()
+
+
+def _published_note_topics(subject_id):
+    from models import TopicNote
+    try:
+        return {t for (t,) in TopicNote.query.with_entities(TopicNote.topic).filter_by(
+            subject_id=subject_id, status='published').all()}
+    except Exception:
+        db.session.rollback()
+        return set()
