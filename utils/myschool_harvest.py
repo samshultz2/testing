@@ -576,7 +576,10 @@ def add_option_e(year_from=None, year_to=None, limit=None, restart=False, delay=
     from models import db, SchoolSettings, MockJAMBQuestion as Q
     from utils import myschool as ms
     from utils.mock_figures import source_link
-    since = 0 if restart else int(SchoolSettings.get(_OPTION_E_CURSOR, 0) or 0)
+    cursor = _OPTION_E_CURSOR if not (year_from or year_to) else '%s:%s-%s' % (
+        _OPTION_E_CURSOR, year_from or '', year_to or '')            # each year range keeps its own place
+    cursor = cursor[:50]
+    since = 0 if restart else int(SchoolSettings.get(cursor, 0) or 0)
     q = Q.query.filter((Q.question_type.is_(None)) | (Q.question_type != 'theory'), Q.source == 'myschool',
                        Q.source_ref.isnot(None), Q.mock_exam_id.is_(None), Q.option_e.is_(None),
                        Q.exam_body.in_(('WAEC', 'NECO')), Q.id > since)
@@ -600,7 +603,7 @@ def add_option_e(year_from=None, year_to=None, limit=None, restart=False, delay=
             r.option_e = _cap(_deg(p['options'][4]), 400)
             r.correct_option = _cap(p['correct'], 1)
             out['added_e'] += 1
-        SchoolSettings.set(_OPTION_E_CURSOR, r.id, 'int')
+        SchoolSettings.set(cursor[:50], r.id, 'int')
         db.session.commit()
         if i % 25 == 0:
             report('  %d of %d checked, option E added to %d' % (i, len(rows), out['added_e']))
