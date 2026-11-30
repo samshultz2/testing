@@ -83,6 +83,7 @@
   <div class="sa-tiles four">
     <a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_paper_home') }}"><span class="ic"><i class="fas fa-file-lines" aria-hidden="true"></i></span><b>{{ 'Carry on paper' if paper_open else 'Practice paper' }}</b><small>{{ 'Your paper is waiting' if paper_open else 'Full JAMB · 4 subjects · 2 hours' }}</small></a>
     {% if sprint_ok %}<a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_sprint') }}"><span class="ic am"><i class="fas fa-bolt" aria-hidden="true"></i></span><b>English sprint</b><small>Synonyms, antonyms, lexis — quick-fire</small></a>{% endif %}
+    {% if novel %}<a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_novel') }}"><span class="ic gr"><i class="fas fa-book" aria-hidden="true"></i></span><b>Novel</b><small>{{ novel.split(' — ')[0] }}</small></a>{% endif %}
     <a class="sa-tile" href="#subjects"><span class="ic cy"><i class="fas fa-rotate" aria-hidden="true"></i></span><b>Review</b><small>{{ ov.due }} due · {{ ov.mistakes }} to retry · {{ ov.bookmarks }} saved</small></a>
     <a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_offline') }}"><span class="ic sl"><i class="fas fa-box-archive" aria-hidden="true"></i></span><b>Offline sets</b><small>Study with no data</small></a>
   </div>

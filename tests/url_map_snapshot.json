@@ -5291,6 +5291,13 @@
 ]
 ],
 [
+"mock_jamb_portal.study_novel",
+"/exam/mock-jamb/study/novel",
+[
+"GET"
+]
+],
+[
 "mock_jamb_portal.study_offline",
 "/exam/mock-jamb/study/offline",
 [

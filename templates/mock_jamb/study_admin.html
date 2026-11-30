@@ -107,6 +107,9 @@
       <div class="sa-set">
         <div class="sa-row"><span class="t"><b>JAMB exam date</b><small>Students see a countdown with how many weak topics they have left, and their Daily mix grows to 4 questions a subject in the last 60 days and 5 in the last 30.</small></span>
           <input type="date" name="exam_date" value="{{ exam_date.isoformat() if exam_date else '' }}" aria-label="JAMB exam date" {{ 'disabled' if not can_edit }}></div>
+        <div class="sa-row"><span class="t"><b>Novel to study</b><small>The JAMB recommended novel students practise from their study page. Automatic picks the text JAMB set for the coming UTME{% if novel_auto %} (now: {{ novel_auto.split(' — ')[0] }}){% endif %}.</small></span>
+          <select name="novel" aria-label="Novel to study" {{ 'disabled' if not can_edit }}><option value="">Automatic</option>
+            {% for t, n in novel_titles %}<option value="{{ t }}" {{ 'selected' if t == novel_chosen }}>{{ t.split(' — ')[0] }} ({{ n }})</option>{% endfor %}</select></div>
         <label class="sa-row"><span class="t"><b>Weekly class leaderboard</b><small>Ranks each class by effort this week (1 point a question, 5 a finished Daily mix), not by marks, so weaker students aren't put off. Names show as first name and initial. Off by default.</small></span>
           <input type="checkbox" name="leaderboard" value="1" {{ 'checked' if leaderboard }} {{ 'disabled' if not can_edit }}></label>
         <label class="sa-row"><span class="t"><b>AI "why?" explanations</b>{% if ai_enabled %}<span class="sa-pill {{ 'ok' if ai_ready else 'no' }}">{{ 'working' if ai_ready else ('no API key' if ai_installed else 'package missing') }}</span>{% endif %}

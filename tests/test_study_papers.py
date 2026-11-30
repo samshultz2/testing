@@ -200,3 +200,43 @@ def test_english_sprint_by_part(app, cleanup):
             for sid_ in clash:
                 db.session.get(Subject, sid_).name = 'English Language'
             db.session.commit()
+
+
+def test_novel_practice_current_text_and_staff_choice(app, cleanup, auth_client):
+    from models import SchoolSettings
+    from tests.conftest import auth_csrf
+    c, sids, stid = cleanup
+    with app.app_context():
+        eng = db.session.get(Subject, sids[0])
+        orig = eng.name
+        eng.name = 'English Language'
+        clash = [s.id for s in Subject.query.filter(Subject.name == 'English Language', Subject.id != eng.id).all()]
+        for sid_ in clash:
+            db.session.get(Subject, sid_).name = 'English Language (x)'
+        qs = MockJAMBQuestion.query.filter_by(subject_id=sids[0], question_type='objective').order_by(MockJAMBQuestion.id).all()
+        for k, q in enumerate(qs):
+            q.section = 'novel'
+            q.topic = 'The Lekki Headmaster — Kabir Alabi Garba' if k < 7 else 'The Life Changer'
+        db.session.commit()
+        lekki = {q.id for q in qs[:7]}
+        life = {q.id for q in qs[7:]}
+    try:
+        home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+        assert '>Novel<' in home and 'The Lekki Headmaster' in home
+        page = c.get('/exam/mock-jamb/study/novel').get_data(as_text=True)
+        assert 'The Lekki Headmaster' in page and 'by Kabir Alabi Garba' in page and '>7<' in page
+        items = _items(c.get('/exam/mock-jamb/study/novel?n=20').get_data(as_text=True))
+        assert {i['id'] for i in items} == lekki                       # only the current novel
+        tok = auth_csrf(auth_client)
+        auth_client.post('/mock-jamb/study/settings', data={'_csrf_token': tok, 'novel': 'The Life Changer',
+                                                           'exam_date': ''})
+        items = _items(c.get('/exam/mock-jamb/study/novel?n=20').get_data(as_text=True))
+        assert {i['id'] for i in items} == life                        # staff picked another text
+        assert 'Novel to study' in auth_client.get('/mock-jamb/study').get_data(as_text=True)
+    finally:
+        with app.app_context():
+            SchoolSettings.query.filter_by(key='study_novel').delete()
+            db.session.get(Subject, sids[0]).name = orig
+            for sid_ in clash:
+                db.session.get(Subject, sid_).name = 'English Language'
+            db.session.commit()

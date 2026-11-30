@@ -51,8 +51,9 @@ a.sa-row:hover,button.sa-row:hover{background:#f8faff}
 @media (min-width:960px){
   .sa-cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1.2rem;align-items:start}
   .sa-side{position:sticky;top:1rem}
-  .sa-tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sa-tiles.four{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .sa-bar .t h1{font-size:1.6rem}
 }
 @media (prefers-reduced-motion:reduce){.sa-switch span,.sa-switch span:after{transition:none}}
 [hidden]{display:none !important}
+@media (max-width:959px){.sa-tiles>.sa-tile:last-child:nth-child(odd){grid-column:1 / -1;min-height:0}}

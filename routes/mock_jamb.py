@@ -4009,6 +4009,8 @@ def study_home():
                                fix=sp.mock_fix(student), paper_open=sp.in_progress(student) is not None,
                                past_papers=sp.history(student, 3), target=study.target_info(student),
                                sprint_ok=study.english_subject() is not None,
+                               novel=(study.current_novel() if study.english_subject() is not None
+                                      and study.novel_ids(study.english_subject().id, study.current_novel()) else None),
                                subjects=study.subjects_for(student), ov=study.overview(student),
                                daily_row=row, daily_subjects=dsubs,
                                daily_streak=study.daily_streak(student),
@@ -4480,6 +4482,9 @@ def study_admin():
                            ai_installed=cfg['installed'],
                            parent_weekly=automations.is_enabled('study_parent_weekly'),
                            reports_open=study_work.open_report_count(),
+                           novel_chosen=(study.setting(study.SETTING_NOVEL, '') or ''),
+                           novel_auto=__import__('utils.myschool', fromlist=['x']).current_novel(study.utme_year()),
+                           novel_titles=(study.novel_titles(study.english_subject().id) if study.english_subject() else []),
                            today=_local_today(), index_url=url_for('mock_jamb.index'))
 
 
@@ -4553,6 +4558,9 @@ def study_settings():
             raw = ''
     SchoolSettings.set(study.SETTING_EXAM_DATE, raw, 'string', 'JAMB exam date for the study countdown')
     SchoolSettings.set(study.SETTING_LEADERBOARD, bool(f.get('leaderboard')), 'bool', 'Weekly study leaderboard')
+    if 'novel' in f:
+        SchoolSettings.set(study.SETTING_NOVEL, (f.get('novel') or '').strip()[:150], 'string',
+                           'Novel students study (empty = automatic)')
     SchoolSettings.set(study.SETTING_AI, bool(f.get('ai')), 'bool', 'AI explanations in the study area')
     m = f.get('ai_model') or ''
     if m in dict(study.AI_MODELS):
@@ -4857,4 +4865,33 @@ def study_settings_page():
                                remind=bool(prefs and prefs.remind), remind_at=(prefs.remind_at if prefs else '18:00'),
                                push_ok=rm.available(), vapid=rm.public_key() or '',
                                has_device=rm.has_device(student))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/novel')
+def study_novel():
+    """The current JAMB novel: quick-fire questions on the set text, new and
+    previously missed ones first (like the English sprint)."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        eng = study.english_subject()
+        title = study.current_novel()
+        if eng is None or not title:
+            flash('No novel questions to practise yet.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        n = request.args.get('n', type=int)
+        if n is None:
+            return render_template('mock_jamb/study_novel_home.html', student=student, title=title,
+                                   prog=study.novel_progress(student, eng.id, title), size=study.NOVEL_SIZE)
+        qs = study.novel_set(student, eng.id, title, n=max(5, min(n, 60)))
+        if not qs:
+            flash('No questions on %s in the bank yet.' % title.split(' — ')[0], 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        return _study_session_page(student, study.serialize(qs, student), 'sprint',
+                                   'Novel · ' + title.split(' — ')[0],
+                                   url_for('mock_jamb_portal.study_novel'), request.full_path, subject=eng)
     return _inner()

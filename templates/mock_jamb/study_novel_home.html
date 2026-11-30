@@ -1,0 +1,50 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Novel · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.nv-book{display:flex;gap:1rem;align-items:center}
+.nv-cover{width:64px;height:88px;border-radius:8px 12px 12px 8px;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex:none;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 6px 14px rgba(79,70,229,.25)}
+.nv-book b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;color:#0f172a;line-height:1.25}
+.nv-book small{display:block;color:#64748b;font-size:.85rem;margin-top:.15rem}
+.nv-stats{display:flex;gap:.5rem;margin-top:.9rem}
+.nv-stats div{flex:1;background:#f8fafc;border-radius:12px;padding:.55rem .6rem;text-align:center}
+.nv-stats b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.15rem;color:#0f172a}
+.nv-stats span{font-size:.72rem;color:#64748b}
+</style>{% endblock %}
+{% block content %}
+{% set parts = title.split(' — ') %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>Novel</h1><p>The JAMB recommended text · tap an answer and it moves on</p></div>
+</header>
+<div class="sa-cols">
+<main>
+  <section class="sa-card">
+    <div class="nv-book"><span class="nv-cover"><i class="fas fa-book" aria-hidden="true"></i></span>
+      <span><b>{{ parts[0] }}</b>{% if parts|length > 1 %}<small>by {{ parts[1] }}</small>{% endif %}</span></div>
+    <div class="nv-stats">
+      <div><b>{{ prog.questions }}</b><span>questions</span></div>
+      <div><b>{{ prog.tried }}</b><span>tried</span></div>
+      <div><b class="{{ ('good' if prog.accuracy >= 70 else ('mid' if prog.accuracy >= 50 else 'bad')) if prog.accuracy is not none }}">{{ (prog.accuracy ~ '%') if prog.accuracy is not none else '—' }}</b><span>correct</span></div>
+    </div>
+  </section>
+  {% if prog.questions %}
+  <h2 class="sa-h">Practise</h2>
+  <div class="sa-list">
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_novel', n=size) }}"><span class="ic"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+      <span class="tx"><b>Quick {{ [size, prog.questions]|min }}</b><small>New questions and ones you missed before</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
+    {% if prog.questions > size %}
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_novel', n=60) }}"><span class="ic sl"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
+      <span class="tx"><b>Long set — {{ [60, prog.questions]|min }} questions</b><small>For a proper revision session</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></a>
+    {% endif %}
+  </div>
+  {% else %}
+  <section class="sa-card" style="margin-top:.7rem"><p class="sa-muted" style="margin:0">There are no questions on this novel in the bank yet — ask your teacher.</p></section>
+  {% endif %}
+</main>
+<aside class="sa-side">
+  <h2 class="sa-h">Tip</h2>
+  <section class="sa-card"><p class="sa-muted" style="margin:0">JAMB asks about 10 questions on the novel — easy marks if you know the story. Read a chapter, then do a quick set: the questions you miss come back until you get them right.</p></section>
+</aside>
+</div>
+{% endblock %}
+{% block scripts %}{% include "mock_jamb/_study_sw.html" %}{% endblock %}

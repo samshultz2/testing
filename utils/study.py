@@ -691,3 +691,88 @@ def sprint_set(student, subject_id, section=None, n=SPRINT_SIZE, rng=None):
     rng.shuffle(pick)
     rows = {q.id: q for q in Q.query.filter(Q.id.in_(pick or [-1])).all()}
     return [rows[i] for i in pick if i in rows]
+
+
+# ---- the recommended novel ----------------------------------------------------
+SETTING_NOVEL = 'study_novel'           # staff override; empty = the UTME's current text
+NOVEL_SIZE = 20
+
+
+def utme_year(today=None):
+    """The UTME students are preparing for: the JAMB date when set, else this
+    year's (Jan–Jun) or next year's (Jul–Dec)."""
+    from models import local_now
+    d = exam_date()
+    if d:
+        return d.year
+    today = today or local_now().date()
+    return today.year + (1 if today.month >= 7 else 0)
+
+
+def current_novel(today=None):
+    """The JAMB novel students should study now (staff choice, else the one
+    JAMB set for the coming UTME), or None."""
+    from utils import myschool as ms
+    chosen = (setting(SETTING_NOVEL, '') or '').strip()
+    return chosen or ms.current_novel(utme_year(today))
+
+
+def novel_titles(subject_id):
+    """Novels with questions in the bank: [(title, count)], most questions first."""
+    from models import MockJAMBQuestion as Q
+    from utils import myschool as ms
+    agg, names = {}, {}
+    for topic, n in (usable(subject_id).filter(Q.section == 'novel')
+                     .with_entities(Q.topic, func.count(Q.id)).group_by(Q.topic).all()):
+        if not topic or ms.is_generic_novel_tag(topic):
+            continue
+        k = ms.novel_key(topic)
+        names.setdefault(k, topic)
+        agg[k] = agg.get(k, 0) + n
+    return sorted(((names[k], n) for k, n in agg.items()), key=lambda x: -x[1])
+
+
+def novel_ids(subject_id, title):
+    from models import MockJAMBQuestion as Q
+    from utils import myschool as ms
+    if not title:
+        return []
+    return [i for i, topic in usable(subject_id).filter(
+        Q.section == 'novel', (Q.question_type.is_(None)) | (Q.question_type != 'theory'))
+        .with_entities(Q.id, Q.topic).all() if ms.same_novel(title, topic or '')]
+
+
+def _fresh_first(student, subject_id, ids, n, rng):
+    """Up to ``n`` of ``ids``: some recently missed, then new, then the rest."""
+    sched = review_schedule(student, subject_id)
+    new = [i for i in ids if i not in sched]
+    missed = [i for i in ids if i in sched and sched[i][1] == 0]
+    rest = [i for i in ids if i in sched and sched[i][1] > 0]
+    for lst in (new, missed, rest):
+        rng.shuffle(lst)
+    pick = (missed[:n // 3] + new)[:n]
+    pick += [i for i in rest + missed if i not in pick][:n - len(pick)]
+    rng.shuffle(pick)
+    return pick
+
+
+def novel_set(student, subject_id, title, n=NOVEL_SIZE, rng=None):
+    from models import MockJAMBQuestion as Q
+    rng = rng or random.Random()
+    pick = _fresh_first(student, subject_id, novel_ids(subject_id, title), n, rng)
+    rows = {q.id: q for q in Q.query.filter(Q.id.in_(pick or [-1])).all()}
+    return [rows[i] for i in pick if i in rows]
+
+
+def novel_progress(student, subject_id, title):
+    """{'questions', 'tried', 'accuracy'} for one novel."""
+    from models import db, StudyAnswer
+    ids = novel_ids(subject_id, title)
+    if not ids:
+        return {'questions': 0, 'tried': 0, 'accuracy': None}
+    rows = db.session.query(StudyAnswer.question_id, StudyAnswer.is_correct).filter(
+        StudyAnswer.student_id == student.id, StudyAnswer.question_id.in_(ids)).all()
+    n = len(rows)
+    c = sum(1 for _q, ok in rows if ok)
+    return {'questions': len(ids), 'tried': len({q for q, _ok in rows}),
+            'accuracy': round(100 * c / n) if n else None}
