@@ -568,7 +568,8 @@ def fix_mislabelled_theory(limit=None, every=False, delay=0.6, report=print, fet
 _OPTION_E_CURSOR = 'mock_option_e_checked_to_id'
 
 
-def add_option_e(year_from=None, year_to=None, limit=None, restart=False, delay=0.6, report=print, fetch=None):
+def add_option_e(year_from=None, year_to=None, limit=None, restart=False, delay=0.6, report=print, fetch=None,
+                 bodies=('WAEC', 'NECO')):
     """Older WAEC / NECO objective questions downloaded before five options
     (A–E) were read: re-read each page and add option E where it has one.
     Resumes where it stopped unless ``restart``. Returns counts."""
@@ -576,13 +577,14 @@ def add_option_e(year_from=None, year_to=None, limit=None, restart=False, delay=
     from models import db, SchoolSettings, MockJAMBQuestion as Q
     from utils import myschool as ms
     from utils.mock_figures import source_link
-    cursor = _OPTION_E_CURSOR if not (year_from or year_to) else '%s:%s-%s' % (
-        _OPTION_E_CURSOR, year_from or '', year_to or '')            # each year range keeps its own place
+    tag = '' if tuple(bodies) == ('WAEC', 'NECO') else ':' + ''.join(b[0] for b in bodies)
+    cursor = (_OPTION_E_CURSOR + tag) if not (year_from or year_to) else '%s%s:%s-%s' % (
+        _OPTION_E_CURSOR, tag, year_from or '', year_to or '')      # each exam + year range keeps its own place
     cursor = cursor[:50]
     since = 0 if restart else int(SchoolSettings.get(cursor, 0) or 0)
     q = Q.query.filter((Q.question_type.is_(None)) | (Q.question_type != 'theory'), Q.source == 'myschool',
                        Q.source_ref.isnot(None), Q.mock_exam_id.is_(None), Q.option_e.is_(None),
-                       Q.exam_body.in_(('WAEC', 'NECO')), Q.id > since)
+                       Q.exam_body.in_(tuple(bodies)), Q.id > since)
     rows = [r for r in q.order_by(Q.id).all()
             if not (year_from or year_to) or ((r.exam_year or '').isdigit()
                                               and (not year_from or int(r.exam_year) >= year_from)
