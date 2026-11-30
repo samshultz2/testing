@@ -24,11 +24,13 @@ from __future__ import annotations
 import re
 
 LETTERS = 'ABCD'
-_LABEL = re.compile(r"^\s*(?:\\textbf\s*\{\s*)?(?:\*\*)?\s*(question|questions|options?|choices?|answer options)"
-                    r"\s*(?:\d+)?\s*[:.]?\s*(?:\*\*)?\s*\}?\s*[:.]?\s*", re.I)
-_ANSWER = re.compile(r"^\s*(?:\\textbf\s*\{\s*)?(?:\*\*)?\s*(?:correct\s+)?(?:answer|ans|key|correct\s+option)\s*[:.\-]?"
-                     r"\s*(?:\*\*)?\s*\}?\s*[:.\-]?\s*\(?\s*([A-Da-d])\b", re.I)
-_OPTION = re.compile(r"^\s*(?:\\textbf\s*\{\s*)?(?:\*\*)?\(?([A-Da-d])\s*[.):]\s*(?:\*\*)?\}?(?:\s+|$)(.*)$")
+_PRE = r"(?:\\textbf\s*\{\s*|\*\*|\[b\])?"            # \textbf{ / ** / [b]
+_POST = r"(?:\s*(?:\}|\*\*|\[/b\]))?"                   # }  / ** / [/b]
+_LABEL = re.compile(r"^\s*" + _PRE + r"\s*(question|questions|options?|choices?|answer options)\s*(?:\d+)?\s*[:.]?"
+                    + _POST + r"\s*[:.]?\s*", re.I)
+_ANSWER = re.compile(r"^\s*" + _PRE + r"\s*(?:correct\s+)?(?:answer|ans|key|correct\s+option)\s*[:.\-]?" + _POST
+                     + r"\s*[:.\-]?\s*\(?\s*([A-Da-d])\b", re.I)
+_OPTION = re.compile(r"^\s*" + _PRE + r"\(?([A-Da-d])\s*[.):]" + _POST + r"(?:\s+|$)(.*)$")
 _INLINE = re.compile(r"(?:^|\s)\(?([A-D])[.)]\s+")
 
 

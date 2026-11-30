@@ -214,3 +214,15 @@ def test_pasted_block_is_split_on_save(app, auth_client):
     finally:
         with app.app_context():
             db.session.delete(db.session.get(CBTExam, eid)); db.session.commit()
+
+
+def test_split_after_editor_converted_labels():
+    """The editor turns \\textbf{Question:} into [b]Question:[/b] and $…$ into \\( … \\);
+    a block in that form still splits (Split button / on save)."""
+    from utils.cbt_paste import split_pasted
+    t = ("[b]Question:[/b] \\\\\nExpress \\(0.004726\\) in standard form, correct to \\(2\\) significant figures.\n\n"
+         "[b]Options:[/b] \\\\\nA. \\(4.7\\times10^{-4}\\) \\\\\nB. \\(4.7\\times10^{-3}\\) \\\\\n"
+         "C. \\(4.7\\times10^3\\) \\\\\nD. \\(4.73\\times10^{-3}\\)\n[b]Answer:[/b] B")
+    sp = split_pasted(t)
+    assert sp['question'] == r'Express \(0.004726\) in standard form, correct to \(2\) significant figures.'
+    assert sp['options']['D'] == r'\(4.73\times10^{-3}\)' and sp['answer'] == 'B'

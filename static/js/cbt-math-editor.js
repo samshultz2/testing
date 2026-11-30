@@ -135,9 +135,10 @@
   // goes into the question and the four option boxes (and ticks the answer).
   // Same rules as utils/cbt_paste.py, which repeats this on save.
   var P_LETTERS = 'ABCD';
-  var P_LABEL = /^\s*(?:\\textbf\s*\{\s*)?(?:\*\*)?\s*(question|questions|options?|choices?|answer options)\s*(?:\d+)?\s*[:.]?\s*(?:\*\*)?\s*\}?\s*[:.]?\s*/i;
-  var P_ANSWER = /^\s*(?:\\textbf\s*\{\s*)?(?:\*\*)?\s*(?:correct\s+)?(?:answer|ans|key|correct\s+option)\s*[:.\-]?\s*(?:\*\*)?\s*\}?\s*[:.\-]?\s*\(?\s*([A-Da-d])\b/i;
-  var P_OPTION = /^\s*(?:\\textbf\s*\{\s*)?(?:\*\*)?\(?([A-Da-d])\s*[.):]\s*(?:\*\*)?\}?(?:\s+|$)(.*)$/;
+  var P_PRE = '(?:\\\\textbf\\s*\\{\\s*|\\*\\*|\\[b\\])?', P_POST = '(?:\\s*(?:\\}|\\*\\*|\\[\\/b\\]))?';
+  var P_LABEL = new RegExp('^\\s*' + P_PRE + '\\s*(question|questions|options?|choices?|answer options)\\s*(?:\\d+)?\\s*[:.]?' + P_POST + '\\s*[:.]?\\s*', 'i');
+  var P_ANSWER = new RegExp('^\\s*' + P_PRE + '\\s*(?:correct\\s+)?(?:answer|ans|key|correct\\s+option)\\s*[:.\\-]?' + P_POST + '\\s*[:.\\-]?\\s*\\(?\\s*([A-Da-d])\\b', 'i');
+  var P_OPTION = new RegExp('^\\s*' + P_PRE + '\\(?([A-Da-d])\\s*[.):]' + P_POST + '(?:\\s+|$)(.*)$');
   function pLines(t) {
     t = String(t || '').replace(/\r\n?/g, '\n')
       .replace(/\\\\(?=\s*(?:\n|$))/g, '\n').replace(/\\\\\s+/g, '\n')
@@ -186,7 +187,7 @@
     f.dispatchEvent(new Event('input', { bubbles: true }));
   }
   // Fill question + options from a pasted block; true when it was one.
-  function placeWhole(field, text) {
+  function placeWhole(field, text, askQuestion) {
     var form = field.form;
     if (!form || field.tagName !== 'TEXTAREA') return false;
     var boxes = {};
@@ -196,6 +197,7 @@
     if (!sp) return false;
     var filled = Object.keys(boxes).some(function (L) { return boxes[L].value.trim(); });
     if (filled && !window.confirm('Replace the options already typed with the ones you pasted?')) return false;
+    if (askQuestion && !window.confirm('Replace the question with the one you pasted (and fill the options)?')) return false;
     setField(field, sp.question);
     'ABCD'.split('').forEach(function (L) { if (boxes[L]) setField(boxes[L], sp.options[L] || ''); });
     if (sp.answer) {
@@ -204,10 +206,46 @@
       var sel = form.querySelector('select[name="correct_option"]');
       if (sel) { sel.value = sp.answer; sel.dispatchEvent(new Event('change', { bubbles: true })); }
     }
+    hideSplitOffer(field);
     var n = Object.keys(sp.options).length;
     pasteNote(field, 'Question and ' + n + ' option' + (n === 1 ? '' : 's') + ' filled in' +
       (sp.answer ? ' — answer ' + sp.answer + ' ticked.' : '. Tick the correct answer.'));
     return true;
+  }
+  // A whole question block sitting in the question box with empty options
+  // (typed, inserted by a phone keyboard's clipboard, or pasted before this
+  // existed): offer to split it.
+  function optionBoxes(field) {
+    var boxes = {};
+    if (field.form) field.form.querySelectorAll('[data-math-target][data-letter]').forEach(function (f) { boxes[f.getAttribute('data-letter')] = f; });
+    return boxes;
+  }
+  function checkSplitOffer(field) {
+    if (!field || field.tagName !== 'TEXTAREA') return;
+    clearTimeout(field._mrSplitT);
+    field._mrSplitT = setTimeout(function () {
+      var boxes = optionBoxes(field);
+      var empty = boxes.A && boxes.B && !Object.keys(boxes).some(function (L) { return boxes[L].value.trim(); });
+      var sp = empty && splitPasted(field.value);
+      var host = (field.mrEditor || field).parentNode;
+      var bar = host.querySelector('.mr-split-offer');
+      if (!sp) { if (bar) bar.hidden = true; return; }
+      if (!bar) {
+        bar = document.createElement('div'); bar.className = 'mr-split-offer';
+        bar.innerHTML = '<span><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> This looks like a question with its options.</span>' +
+          '<button type="button" class="btn btn-primary btn-sm">Split into question &amp; options</button>';
+        bar.querySelector('button').addEventListener('click', function () { placeWhole(field, field.value); });
+        var after = host.querySelector('.mr-paste-note');
+        host.insertBefore(bar, after || (field.mrEditor ? field.mrEditor.nextSibling : field.nextSibling));
+      }
+      bar.querySelector('span').lastChild.textContent = ' This looks like a question with ' + Object.keys(sp.options).length + ' options' + (sp.answer ? ' (answer ' + sp.answer + ')' : '') + '.';
+      bar.hidden = false;
+    }, 250);
+  }
+  function hideSplitOffer(field) {
+    var host = (field.mrEditor || field).parentNode;
+    var bar = host && host.querySelector('.mr-split-offer');
+    if (bar) bar.hidden = true;
   }
   function pasteNote(field, msg) {
     var host = (field.mrEditor || field).parentNode;
@@ -572,6 +610,7 @@
       f.value = v;
       f.dispatchEvent(new Event('input', { bubbles: true }));
     }
+    if (ed._mrMulti) checkSplitOffer(f);
     markEmpty(ed);
     ed.classList.remove('is-invalid');
   }
@@ -693,12 +732,17 @@
     if (field.required) { field.required = false; field.dataset.mrRequired = '1'; }
     field.insertAdjacentElement('afterend', ed);
     if (multi) {
+      field.addEventListener('input', function () { checkSplitOffer(field); });
+      setTimeout(function () { checkSplitOffer(field); }, 0);
       // LaTeX view: the plain box takes a whole pasted question too
       field.addEventListener('paste', function (ev) {
         var cd = ev.clipboardData;
-        if (!cd || field.value.trim()) return;
+        if (!cd) return;
         var t = cd.getData('text/plain') || '';
-        if (splitPasted(t)) { ev.preventDefault(); placeWhole(field, t); }
+        if (!splitPasted(t)) return;
+        var whole = field.selectionStart === 0 && field.selectionEnd === field.value.length;
+        ev.preventDefault();
+        placeWhole(field, t, field.value.trim() && !whole);
       });
     }
     field.classList.add('mr-hidden');
@@ -805,7 +849,12 @@
       if (cd.files && cd.files.length) return;   // images go to the figure upload
       ev.preventDefault();
       var t = cd.getData('text/plain') || '';
-      if (multi && !ed.textContent.replace(/\u200b/g, '').trim() && placeWhole(field, t)) return;
+      if (multi && splitPasted(t)) {
+        var had = ed.textContent.replace(/\u200b/g, '').trim();
+        var selAll = false;
+        try { var sel0 = window.getSelection(); selAll = had && sel0 && sel0.toString().replace(/\u200b/g, '').trim() === had; } catch (e2) { /* ignore */ }
+        if (placeWhole(field, t, had && !selAll)) return;
+      }
       if (!multi) t = t.replace(/\s*\n\s*/g, ' ');
       saveRange(ed); insertParts(ed, t);
     });
