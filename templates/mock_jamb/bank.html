@@ -207,9 +207,9 @@
     {% if filter_options %}
     <select name="exam_body" aria-label="Exam type"><option value="">Any exam</option>
       {% for b in filter_options.exam_bodies %}<option value="{{ b }}" {{ 'selected' if f_body == b }}>{{ b }}</option>{% endfor %}</select>
-    {% if has_theory or f_type %}<select name="qtype" aria-label="Question type"><option value="">Objective &amp; theory</option>
+    <select name="qtype" aria-label="Question type" title="{{ '' if has_theory else 'No theory questions in this subject yet' }}"><option value="">Objective &amp; theory</option>
       <option value="objective" {{ 'selected' if f_type == 'objective' }}>Objective only</option>
-      <option value="theory" {{ 'selected' if f_type == 'theory' }}>Theory only</option></select>{% endif %}
+      <option value="theory" {{ 'selected' if f_type == 'theory' }}>Theory only{{ '' if has_theory else ' (none yet)' }}</option></select>
     <select name="year" aria-label="Year"><option value="">Any year</option>
       {% for y in filter_options.years %}<option value="{{ y }}" {{ 'selected' if f_year == y }}>{{ y }}</option>{% endfor %}</select>
     <select name="topic" id="fTopic" aria-label="Topic"><option value="">All topics</option>
@@ -513,8 +513,9 @@
       <div class="form-row" style="align-items:flex-end;">
         <div class="form-group"><label class="form-label" for="scExam">Exam</label>
           <select id="scExam" class="form-control"><option value="jamb">JAMB</option><option value="waec">WAEC</option><option value="neco">NECO</option><option value="post-utme">Post-UTME</option></select></div>
-        <div class="form-group" id="scKindWrap" hidden><label class="form-label" for="scKind">Questions</label>
-          <select id="scKind" class="form-control"><option value="objective">Objective</option><option value="theory">Theory</option><option value="both">Objective &amp; theory</option></select></div>
+        <div class="form-group" id="scKindWrap"><label class="form-label" for="scKind">Questions</label>
+          <select id="scKind" class="form-control"><option value="objective">Objective</option><option value="theory">Theory</option><option value="both">Objective &amp; theory</option></select>
+          <small class="text-muted" id="scKindNote" hidden>Theory papers are WAEC and NECO only</small></div>
         <div class="form-group"><label class="form-label" for="scYearFrom">Start year</label>
           <input type="number" id="scYearFrom" class="form-control" value="2010" min="1990" max="2035"></div>
         <div class="form-group"><label class="form-label" for="scYearTo">End year</label>
@@ -672,9 +673,11 @@
     // Theory papers exist only for WAEC / NECO.
     function applyKind(){
         var school = elExam.value === 'waec' || elExam.value === 'neco';
-        document.getElementById('scKindWrap').hidden = !school;
+        var kind = document.getElementById('scKind');
+        [].forEach.call(kind.options, function(o){ if (o.value !== 'objective') o.disabled = !school; });
+        document.getElementById('scKindNote').hidden = school;
         document.getElementById('scSchoolNote').hidden = !school;
-        if (!school) document.getElementById('scKind').value = 'objective';
+        if (!school) kind.value = 'objective';
     }
     elExam.addEventListener('change', function(){ applyAvail(); applyKind(); });
     applyAvail(); applyKind();
