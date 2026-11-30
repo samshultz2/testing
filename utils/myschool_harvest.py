@@ -161,7 +161,7 @@ def _get_or_create_passage(subject_id, kind, body):
     return p
 
 
-def _process_one(cell, qid, state, session):
+def _process_one(cell, qid, state, session, html=None):
     from models import db, MockJAMBQuestion
     from sqlalchemy import func
     from utils import myschool as ms
@@ -173,7 +173,8 @@ def _process_one(cell, qid, state, session):
         state['duplicates'] += 1
         return
     kind = cell.get('kind') or 'objective'
-    html = ms.fetch(ms.question_url(cell['slug'], state['exam'], cell['year'], qid, kind), session)
+    if html is None:
+        html = ms.fetch(ms.question_url(cell['slug'], state['exam'], cell['year'], qid, kind), session)
     if not html:
         state['skipped'] += 1
         return
@@ -182,9 +183,10 @@ def _process_one(cell, qid, state, session):
         return
     p = ms.parse_detail(html)
     if not p:
-        # no A–D options: a theory question listed with the objectives — keep it
-        # when this download includes theory
-        if 'theory' in (state.get('kinds') or []):
+        # no options at all: a theory question listed with the objectives — keep it
+        # when this download includes theory. A page that shows option letters is
+        # an objective question we couldn't read: never file it as theory.
+        if 'theory' in (state.get('kinds') or []) and not ms.has_option_letters(html):
             _save_theory(cell, qid, state, html)
         else:
             state['skipped'] += 1
@@ -247,6 +249,7 @@ def _process_one(cell, qid, state, session):
         question_text=p['stem'],
         option_a=_cap(_deg(p['options'][0]), 400), option_b=_cap(_deg(p['options'][1]), 400),
         option_c=_cap(_deg(p['options'][2]), 400), option_d=_cap(_deg(p['options'][3]), 400),
+        option_e=(_cap(_deg(p['options'][4]), 400) if len(p['options']) > 4 else None),
         correct_option=_cap(p['correct'], 1),
         marks=1, topic=_cap(top, 100), subtopic=_cap(sub, 120),
         exam_year=_cap(str(cell['year']), 8),
@@ -283,7 +286,7 @@ def _save_theory(cell, qid, state, html):
     from models import db, MockJAMBQuestion
     from sqlalchemy import func
     from utils import myschool as ms
-    if ms.parse_detail(html):            # has A–D options: an objective page, not theory
+    if ms.parse_detail(html) or ms.has_option_letters(html):   # an objective page, not theory
         state['skipped'] += 1
         return
     p = ms.parse_theory(html)
@@ -500,6 +503,110 @@ def refresh_theory(limit=None, restart=False, delay=0.6, report=print, fetch=Non
             time.sleep(delay)
     return out
 
+
+
+# ---- repairs for older WAEC papers (five options, A–E) ----------------------
+_LOOKS_OBJECTIVE = __import__('re').compile(
+    r"\boptions?\b|\bletters?\s+A\s*[-–]\s*[DE]\b|\bchoose\b|\bgap\b|\bblank\b|\bunderlined\b|"
+    r"nearest in meaning|opposite in meaning|\bfills?\b|\bcompletes?\b", __import__('re').I)
+
+
+def _repair_state(exam_key):
+    return {'exam': exam_key, 'kinds': ['objective'], 'added': 0, 'duplicates': 0, 'skipped': 0,
+            'needs_image': 0, 'images': 0, 'tables': 0, 'theory': 0, 'per_subject': {}, 'found': {},
+            'seen': 0, 'last_error': ''}
+
+
+def fix_mislabelled_theory(limit=None, every=False, delay=0.6, report=print, fetch=None):
+    """Downloaded "theory" questions that are really objective (old WAEC papers
+    had options A–E, which an earlier reader couldn't handle — cloze questions
+    such as "choose the best option from letters A – E" ended up as theory).
+    Each is re-read from its myschool page and, when the page has options, saved
+    again as an objective question (with its passage) in place of the theory
+    copy. Only questions whose wording looks objective are checked unless
+    ``every``. Returns counts."""
+    import time
+    from models import db, MockJAMBQuestion as Q
+    from utils import myschool as ms
+    from utils.mock_figures import source_link
+    rows = (Q.query.filter(Q.question_type == 'theory', Q.source == 'myschool', Q.source_ref.isnot(None),
+                           Q.mock_exam_id.is_(None)).order_by(Q.id).all())
+    if not every:
+        rows = [q for q in rows if _LOOKS_OBJECTIVE.search(q.question_text or '')]
+    out = {'checked': 0, 'converted': 0, 'still_theory': 0, 'not_read': 0, 'total': len(rows)}
+    session = ms._session()
+    get = fetch or (lambda url: ms.fetch(url, session))
+    for i, q in enumerate(rows, 1):
+        if limit and out['checked'] >= limit:
+            break
+        out['checked'] += 1
+        url, exact = source_link(q)
+        html = get(url) if (url and exact) else None
+        if not html:
+            out['not_read'] += 1
+        elif not ms.parse_detail(html):
+            out['still_theory'] += 1
+        else:
+            subject = q.subject
+            cell = {'subject_id': q.subject_id, 'subject': subject.name if subject else '',
+                    'slug': ms.subject_slug(subject.name if subject else ''),
+                    'year': int(q.exam_year) if (q.exam_year or '').isdigit() else q.exam_year,
+                    'kind': 'objective'}
+            qid, exam_key = q.source_ref, (q.exam_body or 'waec').lower()
+            db.session.delete(q)
+            db.session.commit()
+            st = _repair_state(exam_key)
+            _process_one(cell, qid, st, session, html=html)
+            out['converted'] += 1 if st['added'] else 0
+        if i % 25 == 0:
+            report('  %d of %d checked, %d made objective' % (i, len(rows), out['converted']))
+        if delay and fetch is None:
+            time.sleep(delay)
+    return out
+
+
+_OPTION_E_CURSOR = 'mock_option_e_checked_to_id'
+
+
+def add_option_e(year_from=None, year_to=None, limit=None, restart=False, delay=0.6, report=print, fetch=None):
+    """Older WAEC / NECO objective questions downloaded before five options
+    (A–E) were read: re-read each page and add option E where it has one.
+    Resumes where it stopped unless ``restart``. Returns counts."""
+    import time
+    from models import db, SchoolSettings, MockJAMBQuestion as Q
+    from utils import myschool as ms
+    from utils.mock_figures import source_link
+    since = 0 if restart else int(SchoolSettings.get(_OPTION_E_CURSOR, 0) or 0)
+    q = Q.query.filter((Q.question_type.is_(None)) | (Q.question_type != 'theory'), Q.source == 'myschool',
+                       Q.source_ref.isnot(None), Q.mock_exam_id.is_(None), Q.option_e.is_(None),
+                       Q.exam_body.in_(('WAEC', 'NECO')), Q.id > since)
+    rows = [r for r in q.order_by(Q.id).all()
+            if not (year_from or year_to) or ((r.exam_year or '').isdigit()
+                                              and (not year_from or int(r.exam_year) >= year_from)
+                                              and (not year_to or int(r.exam_year) <= year_to))]
+    out = {'checked': 0, 'added_e': 0, 'not_read': 0, 'total': len(rows)}
+    session = ms._session()
+    get = fetch or (lambda url: ms.fetch(url, session))
+    for i, r in enumerate(rows, 1):
+        if limit and out['checked'] >= limit:
+            break
+        out['checked'] += 1
+        url, exact = source_link(r)
+        html = get(url) if (url and exact) else None
+        p = ms.parse_detail(html) if html else None
+        if not p:
+            out['not_read'] += 1
+        elif len(p['options']) > 4:
+            r.option_e = _cap(_deg(p['options'][4]), 400)
+            r.correct_option = _cap(p['correct'], 1)
+            out['added_e'] += 1
+        SchoolSettings.set(_OPTION_E_CURSOR, r.id, 'int')
+        db.session.commit()
+        if i % 25 == 0:
+            report('  %d of %d checked, option E added to %d' % (i, len(rows), out['added_e']))
+        if delay and fetch is None:
+            time.sleep(delay)
+    return out
 
 
 # ---- running the download on the server (background jobs worker) ----------

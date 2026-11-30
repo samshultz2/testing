@@ -4,7 +4,7 @@
     {% for letter, text in qd.options %}
     <label class="mjs-opt">
         <input type="radio" name="q{{ qd.q.id }}" value="{{ letter }}" {{ 'checked' if saved.get(qd.q.id) == letter else '' }}>
-        <span><strong>{{ 'ABCD'[loop.index0] }}.</strong> {{ text | question_html }}</span>
+        <span><strong>{{ 'ABCDE'[loop.index0] }}.</strong> {{ text | question_html }}</span>
     </label>
     {% endfor %}
 </div>

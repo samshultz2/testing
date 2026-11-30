@@ -238,11 +238,12 @@
         <input type="text" name="option_b" class="form-control" placeholder="Option B" aria-label="Option B" data-math-target="Option B" data-letter="B">
         <input type="text" name="option_c" class="form-control" placeholder="Option C" aria-label="Option C" data-math-target="Option C" data-letter="C">
         <input type="text" name="option_d" class="form-control" placeholder="Option D" aria-label="Option D" data-math-target="Option D" data-letter="D">
+        <input type="text" name="option_e" class="form-control" placeholder="Option E (older WAEC papers only — leave empty)" aria-label="Option E" data-math-target="Option E" data-letter="E">
     </div>
     {% if not in_passage %}<div class="form-group mx-wrap" style="margin-top:.7rem">{% with tid='qtext_bank_new' %}{% include 'cbt/_math_preview.html' %}{% endwith %}</div>{% endif %}
     <div class="form-row" style="margin-top:.5rem;">
         <div class="form-group"><label class="form-label">Correct <span class="required">*</span></label>
-            <select name="correct_option" class="form-control" required><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+            <select name="correct_option" class="form-control" required><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
         {% if not in_passage %}
         <div class="form-group"><label class="form-label">Section <span class="required">*</span></label>
             <select name="section" class="form-control" required><option value="">— Section —</option>

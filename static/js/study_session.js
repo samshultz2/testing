@@ -320,7 +320,7 @@
     document.addEventListener('keydown', function (e) {
       if (finished || e.target.closest('input,textarea,select')) return;
       var k = e.key.toUpperCase();
-      if ('ABCD'.indexOf(k) >= 0 && k.length === 1) { var b = app.querySelector('[data-opt="' + k + '"]:not(:disabled)'); if (b) { e.preventDefault(); b.click(); } }
+      if ('ABCDE'.indexOf(k) >= 0 && k.length === 1) { var b = app.querySelector('[data-opt="' + k + '"]:not(:disabled)'); if (b) { e.preventDefault(); b.click(); } }
       else if (e.key === 'Enter' || e.key === 'ArrowRight') { var n = app.querySelector('[data-next]'); if (n) { e.preventDefault(); n.click(); } }
       else if (e.key === 'ArrowLeft') { var p = app.querySelector('[data-prev]:not(:disabled)'); if (p) { e.preventDefault(); p.click(); } }
     });

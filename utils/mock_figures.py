@@ -83,7 +83,7 @@ def needs_image(q):
     if q.needs_image and (getattr(q, 'source', None) or '') not in ('myschool', 'paste', 'import', ''):
         return True                                # flagged by hand somewhere else: keep it
     return mentions_figure(q.question_text, q.option_a, q.option_b, q.option_c, q.option_d,
-                           p.body if p is not None else None)
+                           getattr(q, 'option_e', None), p.body if p is not None else None)
 
 
 def _candidates():

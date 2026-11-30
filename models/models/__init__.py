@@ -318,6 +318,8 @@ def _ensure_student_exam_columns():
             statements.append("ALTER TABLE mock_jamb_questions ADD COLUMN question_type VARCHAR(10) DEFAULT 'objective'")
         if 'answer_text' not in mq_cols:
             statements.append('ALTER TABLE mock_jamb_questions ADD COLUMN answer_text TEXT')
+        if 'option_e' not in mq_cols:
+            statements.append('ALTER TABLE mock_jamb_questions ADD COLUMN option_e VARCHAR(400)')
         if 'image_required' not in mq_cols:
             statements.append('ALTER TABLE mock_jamb_questions ADD COLUMN image_required BOOLEAN DEFAULT 0')
         if 'explanation' not in mq_cols:

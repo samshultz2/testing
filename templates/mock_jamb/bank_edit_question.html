@@ -31,6 +31,7 @@
         <input type="text" name="option_b" class="form-control" placeholder="Option B" aria-label="Option B" data-math-target="Option B" data-letter="B" value="{{ q.option_b or '' }}">
         <input type="text" name="option_c" class="form-control" placeholder="Option C" aria-label="Option C" data-math-target="Option C" data-letter="C" value="{{ q.option_c or '' }}">
         <input type="text" name="option_d" class="form-control" placeholder="Option D" aria-label="Option D" data-math-target="Option D" data-letter="D" value="{{ q.option_d or '' }}">
+        <input type="text" name="option_e" class="form-control" placeholder="Option E (older WAEC papers only — leave empty)" aria-label="Option E" data-math-target="Option E" data-letter="E" value="{{ q.option_e or '' }}">
     </div>
     <div class="form-group" style="margin-top:.7rem">{% with tid='qtext_bedit' %}{% include 'cbt/_math_preview.html' %}{% endwith %}</div>
     <div class="form-group" style="margin-top:.7rem"><label class="form-label">Why the answer is right <span class="text-muted" style="font-weight:400">(optional — students see it after answering)</span></label>
@@ -39,7 +40,7 @@
     <div class="form-row" style="margin-top:.5rem;">
         <div class="form-group"><label class="form-label">Correct <span class="required">*</span></label>
             <select name="correct_option" class="form-control" required>
-                {% for o in ['A','B','C','D'] %}<option {{ 'selected' if q.correct_option == o else '' }}>{{ o }}</option>{% endfor %}
+                {% for o in ['A','B','C','D','E'] %}<option {{ 'selected' if q.correct_option == o else '' }}>{{ o }}</option>{% endfor %}
             </select></div>
     {% endif %}
         {% if not q.passage_id %}

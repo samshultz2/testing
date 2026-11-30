@@ -3122,8 +3122,9 @@ def _read_question(form, q, files):
     exam+subject, so a comprehension item can never be orphaned from its passage."""
     text = (form.get('question_text') or '').strip()
     correct = (form.get('correct_option') or '').strip().upper()
-    if not text or correct not in ('A', 'B', 'C', 'D'):
-        return 'Question text and a correct option (A–D) are required.'
+    opt_e = (form.get('option_e') or '').strip()
+    if not text or correct not in ('A', 'B', 'C', 'D', 'E') or (correct == 'E' and not opt_e):
+        return 'Question text and a correct option (A–D, or E when there is an option E) are required.'
     q.question_text = text
     q.correct_option = correct
     q.topic = (form.get('topic') or '').strip() or None
@@ -3132,6 +3133,8 @@ def _read_question(form, q, files):
     q.option_b = (form.get('option_b') or '').strip()
     q.option_c = (form.get('option_c') or '').strip()
     q.option_d = (form.get('option_d') or '').strip()
+    if 'option_e' in form or getattr(q, 'option_e', None):
+        q.option_e = opt_e or None
     q.marks = form.get('marks', type=float) or 1
     img = _save_mock_image(files.get('image'))
     if img:
@@ -3783,7 +3786,7 @@ def portal_save(exam_id):
         qid = request.form.get('question_id', type=int)
         opt = (request.form.get('option') or '').strip().upper()
         q = db.session.get(MockJAMBQuestion, qid)
-        if not q or opt not in ('A', 'B', 'C', 'D'):
+        if not q or opt not in ('A', 'B', 'C', 'D', 'E'):
             return jsonify({'error': 'bad'}), 400
         # The question must belong to THIS mock's pool — its own rows for a legacy
         # mock, or the shared bank (mock_exam_id NULL) for a bank-drawn mock. (The
@@ -3840,7 +3843,7 @@ def portal_save_batch(exam_id):
             except (TypeError, ValueError):
                 continue
             opt = (str(v) or '').strip().upper()
-            if opt in ('A', 'B', 'C', 'D'):
+            if opt in ('A', 'B', 'C', 'D', 'E'):
                 norm[qid] = opt
         if not norm:
             return jsonify({'ok': True, 'saved': 0})

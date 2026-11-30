@@ -1481,6 +1481,15 @@ def _find_figure(soup, h1, first_opt):
     return None, None, None, "no picture on the page"
 
 
+def has_option_letters(html):
+    """Does the page show lettered answer options (A, B, C…)? Then it is an
+    objective question, even when its options couldn't be read in full."""
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html or "", "html.parser")
+    letters = {sp.get_text(strip=True).lower() for sp in soup.select("span.uppercase")}
+    return len(letters & {"a", "b", "c", "d", "e"}) >= 2
+
+
 def parse_detail(html):
     """Parse a question detail page into a dict:
 
@@ -1498,7 +1507,7 @@ def parse_detail(html):
     options = {}
     for sp in soup.select("span.uppercase"):
         letter = sp.get_text(strip=True).lower()
-        if letter in ("a", "b", "c", "d") and letter not in options:
+        if letter in ("a", "b", "c", "d", "e") and letter not in options:
             p = sp.find_next("p")
             if p:
                 options[letter] = clean(p.get_text(" ", strip=True))
@@ -1567,15 +1576,20 @@ def parse_detail(html):
             if el is None:
                 break
             sp = el.select_one("span.uppercase") if hasattr(el, "select_one") else None
-            if sp and sp.get_text(strip=True).lower() in ("a", "b", "c", "d"):
+            if sp and sp.get_text(strip=True).lower() in ("a", "b", "c", "d", "e"):
                 correct = sp.get_text(strip=True).upper()
                 break
             el = el.parent
-    if correct not in ("A", "B", "C", "D"):
+    if correct not in ("A", "B", "C", "D", "E"):
         return None
 
+    # four options (JAMB, newer WAEC) or five (older WAEC papers: A–E)
     ordered = [options.get(k, "") for k in ("a", "b", "c", "d")]
     if any(not o for o in ordered):
+        return None
+    if options.get("e"):
+        ordered.append(options["e"])
+    elif correct == "E":
         return None
 
     # instruction / reading passage / recommended-novel note — the shared stimulus

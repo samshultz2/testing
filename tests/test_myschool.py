@@ -872,3 +872,50 @@ def test_subscripts_with_no_unicode_form_show_as_real_subscripts():
     assert str(question_html('P = I_o V_o')) == 'P = I<sub>o</sub> V<sub>o</sub>'
     assert str(question_html('\\(x_1\\) and snake_case_name')) == '\\(x_1\\) and snake_case_name'
     assert '_b.png' in str(question_html('[img: /static/uploads/a_b.png]'))
+
+
+def _five(stem, correct='e'):
+    return f"""
+    <div class="card">
+      <div class="qwrap"><h1>{stem}</h1></div>
+      <div class="opts">
+        <div class="prevent-copy"><span class="uppercase">a</span><p>since</p></div>
+        <div class="prevent-copy"><span class="uppercase">b</span><p>while</p></div>
+        <div class="prevent-copy"><span class="uppercase">c</span><p>though</p></div>
+        <div class="prevent-copy"><span class="uppercase">d</span><p>unless</p></div>
+        <div class="prevent-copy"><span class="uppercase">e</span><p>because</p></div>
+      </div>
+      <div class="ans">Correct Option <span class="uppercase">{correct}</span></div>
+    </div>"""
+
+
+def test_five_option_waec_questions_are_objective_not_theory(app, monkeypatch):
+    """Older WAEC papers had options A–E: read all five (the key may be E), save
+    option E, never file such a page as theory — and repair ones that were."""
+    import uuid
+    from models import db, Subject, MockJAMBQuestion as Q
+    from utils import myschool as ms, myschool_harvest as mh
+    stem = 'In question numbered 2 above, choose the best option from letters A - E that best completes the gap'
+    p = ms.parse_detail(_five(stem))
+    assert p['correct'] == 'E' and p['options'] == ['since', 'while', 'though', 'unless', 'because']
+    assert ms.has_option_letters(_five(stem)) and not ms.has_option_letters('<h1>Explain osmosis.</h1>')
+    with app.app_context():
+        s = Subject(name='English Language ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.commit()
+        # an earlier download filed it as theory
+        bad = Q(subject_id=s.id, question_text=stem, question_type='theory', source='myschool',
+                source_ref='88001', exam_body='WAEC', exam_year='1988', marks=1)
+        db.session.add(bad); db.session.commit()
+        r = mh.fix_mislabelled_theory(fetch=lambda url: _five(stem), report=lambda *a: None)
+        assert r['converted'] == 1
+        q = Q.query.filter_by(subject_id=s.id, source_ref='88001').one()
+        assert q.question_type in (None, 'objective') and q.correct_option == 'E' and q.option_e == 'because'
+        assert [L for L, v in q.options] == ['A', 'B', 'C', 'D', 'E']
+        # a four-option question saved before option E was read gets it added
+        q.option_e, q.correct_option = None, 'B'
+        db.session.commit()
+        r = mh.add_option_e(restart=True, fetch=lambda url: _five(stem, correct='b'), report=lambda *a: None)
+        assert r['added_e'] >= 1
+        db.session.refresh(q)
+        assert q.option_e == 'because' and q.correct_option == 'B'
+        Q.query.filter_by(subject_id=s.id).delete(); db.session.delete(s); db.session.commit()

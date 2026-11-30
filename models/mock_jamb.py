@@ -459,7 +459,8 @@ class MockJAMBQuestion(db.Model):
     option_b = db.Column(db.String(400))
     option_c = db.Column(db.String(400))
     option_d = db.Column(db.String(400))
-    correct_option = db.Column(db.String(1))     # 'A'/'B'/'C'/'D'
+    option_e = db.Column(db.String(400))         # older WAEC papers had five options (A–E)
+    correct_option = db.Column(db.String(1))     # 'A'/'B'/'C'/'D' (or 'E')
     # 'objective' (A–D, the default) or 'theory' (WAEC/NECO written question:
     # no options; ``answer_text`` holds the model answer / marking guide).
     # Theory is never drawn into a JAMB CBT paper.
@@ -488,8 +489,11 @@ class MockJAMBQuestion(db.Model):
 
     @property
     def options(self):
-        return [('A', self.option_a), ('B', self.option_b),
-                ('C', self.option_c), ('D', self.option_d)]
+        out = [('A', self.option_a), ('B', self.option_b),
+               ('C', self.option_c), ('D', self.option_d)]
+        if getattr(self, 'option_e', None):           # five-option (older WAEC) question
+            out.append(('E', self.option_e))
+        return out
 
 
 class MockJAMBAttempt(db.Model):
