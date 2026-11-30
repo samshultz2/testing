@@ -906,6 +906,13 @@ def create_app(config_class=None):
         from utils.mathtext import question_html
         return question_html(value)
 
+    @app.template_filter('mathwrap')
+    def mathwrap_filter(value):
+        """CBT text with bare LaTeX (``\\frac{3}{4}`` typed without ``\\( … \\)``)
+        wrapped so MathJax and the visual editor show it as maths."""
+        from utils.latex_wrap import wrap_bare
+        return wrap_bare(value)
+
     @app.template_filter('num')
     def num_filter(value, dp=2):
         """Whole numbers without a trailing .0 (34 not 34.0); genuine decimals to

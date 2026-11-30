@@ -68,7 +68,7 @@
         <div class="form-group">
           <label class="form-label" for="qtext_edit">Question <span class="required">*</span></label>
           {% with tid='qtext_edit', mx=math_editor %}{% include 'cbt/_math_toolbar.html' %}{% endwith %}
-          <textarea name="question_text" id="qtext_edit" class="form-control aq-qtext" rows="5" required>{{ q.question_text }}</textarea>
+          <textarea name="question_text" id="qtext_edit" class="form-control aq-qtext" rows="5" required>{{ q.question_text|mathwrap }}</textarea>
         </div>
 
         <div class="form-group">
@@ -93,7 +93,7 @@
               <span class="aq-letter" aria-hidden="true">{{ L }}</span>
               <span class="sr-only">Option {{ L }} is correct</span>
             </label>
-            <input type="text" name="option_{{ L|lower }}" class="form-control" value="{{ text or '' }}" placeholder="Option {{ L }}" aria-label="Option {{ L }}" data-math-target="Option {{ L }}" data-letter="{{ L }}">
+            <input type="text" name="option_{{ L|lower }}" class="form-control" value="{{ (text or '')|mathwrap }}" placeholder="Option {{ L }}" aria-label="Option {{ L }}" data-math-target="Option {{ L }}" data-letter="{{ L }}">
           </div>
           {% endfor %}
         </fieldset>

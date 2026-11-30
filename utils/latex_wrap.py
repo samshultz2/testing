@@ -1,0 +1,194 @@
+"""Treat LaTeX typed without delimiters as maths.
+
+MathJax (on screen), the visual editor and the printed paper only read maths
+between ``\\( … \\)`` / ``\\[ … \\]`` / ``$ … $``. Teachers often type or import
+``\\frac{3}{4}`` or ``x^2 + \\sqrt{5}`` bare, which then shows as code. This
+finds those bare runs and wraps them in ``\\( … \\)``, leaving text that is
+already delimited (and ordinary words) alone.
+
+    >>> wrap_bare(r"Simplify \\frac{3}{4} + \\frac{2}{3}.")
+    'Simplify \\\\(\\\\frac{3}{4} + \\\\frac{2}{3}\\\\).'
+"""
+from __future__ import annotations
+
+import re
+
+from utils.texbox import GREEK, SYMBOLS, FUNCS
+
+_DELIM = re.compile(r"\\\(.*?\\\)|\\\[.*?\\\]|\$\$.*?\$\$|(?<![\\$])\$[^$\n]+?\$", re.S)
+STRUCT = {
+    'frac', 'dfrac', 'tfrac', 'cfrac', 'sqrt', 'left', 'right', 'begin', 'end', 'text', 'mathrm',
+    'mathbf', 'mathbb', 'operatorname', 'vec', 'bar', 'hat', 'overline', 'underline', 'dot', 'ddot',
+    'tilde', 'overrightarrow', 'xrightarrow', 'binom', 'dbinom', 'overset', 'underset', 'displaystyle',
+    'big', 'Big', 'bigg', 'Bigg', 'quad', 'qquad', 'ce', 'pmatrix', 'boxed', 'degree', 'cdot',
+}
+COMMANDS = STRUCT | set(GREEK) | {k for k in SYMBOLS if k.isalpha()} | FUNCS
+_CMD = re.compile(r"\\([A-Za-z]+)")
+_OP = set('+-=<>*/^_|×÷±≤≥≠≈→')
+_GLUE = set('0123456789.^_+-=*/()[]<>|!,\'×÷±≤≥≠≈→')
+
+
+def has_bare(text):
+    """True when ``text`` has a known LaTeX command outside any delimiters."""
+    if not text or '\\' not in text:
+        return False
+    for i, part in enumerate(_DELIM.split(str(text))):
+        for m in _CMD.finditer(part):
+            if m.group(1) in COMMANDS:
+                return True
+    return False
+
+
+def _group_end(s, i):
+    """Index just past the balanced {…} or […] starting at ``s[i]``."""
+    open_ch = s[i]
+    close_ch = '}' if open_ch == '{' else ']'
+    depth = 0
+    j = i
+    while j < len(s):
+        ch = s[j]
+        if ch == '\\':
+            j += 2
+            continue
+        if ch == open_ch:
+            depth += 1
+        elif ch == close_ch:
+            depth -= 1
+            if depth == 0:
+                return j + 1
+        j += 1
+    return len(s)
+
+
+_OP_CMDS = {k for k, (_c, cls) in SYMBOLS.items() if cls in ('bin', 'rel') and k.isalpha()} | {'cdot'}
+
+
+def _ends_with_op(s, j):
+    """True when the maths before ``j`` ends in an operator (``+``, ``\\times`` …)."""
+    if j and s[j - 1] in _OP:
+        return True
+    m = re.search(r'\\([A-Za-z]+)$', s[:j])
+    return bool(m and m.group(1) in _OP_CMDS)
+
+
+def _token_end(s, i):
+    """End of one maths token at ``s[i]`` (command + its groups, a group,
+    or a glue character), or ``i`` when ``s[i]`` isn't maths."""
+    ch = s[i]
+    if ch == '\\':
+        m = _CMD.match(s, i)
+        if m and m.group(1) == 'begin':
+            g = _group_end(s, m.end()) if m.end() < len(s) and s[m.end()] == '{' else m.end()
+            env = s[m.end() + 1:g - 1]
+            close = s.find('\\end{' + env + '}', g)
+            return close + len('\\end{' + env + '}') if close >= 0 else len(s)
+        if m:
+            j = m.end()
+            # arguments: [opt] and {…} groups, then scripts
+            while j < len(s) and s[j] in '{[':
+                if s[j] == '[' and m.group(1) not in ('sqrt',):
+                    break
+                j = _group_end(s, j)
+            return j
+        if i + 1 < len(s) and s[i + 1] in ',;:! {}|%$':
+            return i + 2
+        return i
+    if ch == '{':
+        return _group_end(s, i)
+    if ch in _GLUE:
+        return i + 1
+    if ch.isalpha() and ch.isascii():
+        return i + 1
+    return i
+
+
+def _back(s, i, last, name):
+    """Start of the maths that ends in the command at ``i``: glue directly
+    before it ("2\\frac", "x^\\circ"), and across spaces when an operator sits
+    between ("2x^2 + \\sqrt{5}", "2 \\times 3") — never into ordinary words."""
+    start = i
+    while True:
+        while start > last:
+            c = s[start - 1]
+            opens_ours = c == '(' and s[start:i].count(')') > s[start:i].count('(')
+            if (c in _GLUE and c not in '(,') or opens_ours:
+                start -= 1
+            elif c.isascii() and c.isalpha() and not (start - 2 >= last and s[start - 2].isalpha()):
+                start -= 1                          # one glued letter ("2x"), never a word
+            else:
+                break
+        t = start
+        while t > last and s[t - 1] == ' ':
+            t -= 1
+        if t == start or t == last:
+            return start
+        before, head = s[t - 1], s[start]
+        if before in _OP or head in _OP or (start == i and name in _OP_CMDS and (before.isdigit() or before in ')}')):
+            start = t
+            continue
+        return start
+
+
+def _wrap_chunk(s):
+    out, i, n = [], 0, len(s)
+    last = 0
+    while i < n:
+        m = _CMD.match(s, i) if s[i] == '\\' else None
+        if not (m and m.group(1) in COMMANDS):
+            i += 1
+            continue
+        start = _back(s, i, last, _CMD.match(s, i).group(1))
+        j = i
+        while j < n:
+            k = _token_end(s, j)
+            if k > j:
+                # a run of 2+ letters after a space is a word, not maths
+                j = k
+                continue
+            if s[j] == ' ':
+                # carry on across spaces only into more maths: an operator or a command
+                t = j
+                while t < n and s[t] == ' ':
+                    t += 1
+                if t < n and (s[t] == '\\' and _CMD.match(s, t) and _CMD.match(s, t).group(1) in COMMANDS):
+                    j = t
+                    continue
+                if t < n and s[t] in _OP:
+                    j = t
+                    continue
+                # an integral / sum body: "\int_0^1 x^2 dx"
+                if t + 1 < n and s[t].isalnum() and s[t + 1] in '^_' and re.search(r'\\(int|sum|prod|lim)[^ ]*$', s[:j]):
+                    j = t
+                    continue
+                if _ends_with_op(s, j) and t < n and (s[t].isalnum() or s[t] in '\\({'):
+                    j = t
+                    continue
+            break
+        end = j
+        # words glued after the maths ("\frac{1}{2}x" is fine; "\pi is" stops at the space)
+        while end > i and s[end - 1] in '.,;:' and (end == n or s[end:end + 1] in (' ', '\n', '')):
+            end -= 1
+        while end > i and s[end - 1] == ' ':
+            end -= 1
+        while end > start and s[end - 1] in ')]' and \
+                s[start:end].count(s[end - 1]) > s[start:end].count('(' if s[end - 1] == ')' else '['):
+            end -= 1                                   # "(\frac{1}{2})": the bracket is the text's
+        out.append(s[last:start])
+        out.append('\\(' + s[start:end] + '\\)')
+        last = i = end
+    out.append(s[last:])
+    return ''.join(out)
+
+
+def wrap_bare(text):
+    """``text`` with every bare LaTeX run wrapped in ``\\( … \\)``."""
+    if not text or not has_bare(text):
+        return text
+    s = str(text)
+    out, pos = [], 0
+    for m in _DELIM.finditer(s):
+        out.append(_wrap_chunk(s[pos:m.start()]))
+        out.append(m.group(0))
+        pos = m.end()
+    out.append(_wrap_chunk(s[pos:]))
+    return ''.join(out)

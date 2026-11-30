@@ -22,6 +22,7 @@ import os
 import re
 
 from utils.texbox import Fonts, typeset, Box
+from utils.latex_wrap import wrap_bare
 
 PT_SIZES = {'s': 10.0, 'm': 11.0, 'l': 12.5}
 VERSIONS = ('paper', 'marked', 'key_end', 'key')
@@ -575,8 +576,8 @@ def build_spec(exam, questions, opts=None, school=None, branding=None):
     version = o.get('version') if o.get('version') in VERSIONS else 'paper'
     qs = []
     for q in questions:
-        qs.append({'text': q.question_text or '', 'image': q.image_url or None,
-                   'options': [(L, t) for L, t in q.options], 'answer': (q.correct_option or '').upper(),
+        qs.append({'text': wrap_bare(q.question_text or ''), 'image': q.image_url or None,
+                   'options': [(L, wrap_bare(t)) for L, t in q.options], 'answer': (q.correct_option or '').upper(),
                    'marks': float(q.marks or 0)})
     marks = {round(q['marks'], 2) for q in qs}
     return {

@@ -70,13 +70,13 @@
     {% for r in rows %}
     {% set kind = 'ok' if r.is_correct else ('skip' if not r.selected else 'bad') %}
     <div class="pr-q {{ kind }}" data-k="{{ kind }}">
-        <div class="pr-q-h"><span class="n">{{ loop.index }}.</span><strong>{{ r.q.question_text }}</strong>
+        <div class="pr-q-h"><span class="n">{{ loop.index }}.</span><strong>{{ r.q.question_text|mathwrap }}</strong>
             <span class="pr-tag">{{ {'ok':'Correct','bad':'Wrong','skip':'Skipped'}[kind] }}</span></div>
         {% if r.q.image_url %}<div style="padding-left:2.2rem"><img src="{{ r.q.image_url }}" alt="Question figure" style="max-width:240px;max-height:160px;border:1px solid #e2e8f0;border-radius:8px;margin:.4rem 0"></div>{% endif %}
         <div class="pr-opts">
             {% for letter, text in r.q.options %}{% if text %}
             {% set is_ans = (r.q.correct_option == letter) %}{% set is_pick = (r.selected == letter) %}
-            <div class="pr-opt{{ ' ans' if is_ans }}{{ ' pick' if is_pick and not is_ans }}"><b>{{ letter }}.</b> <span>{{ text }}</span>
+            <div class="pr-opt{{ ' ans' if is_ans }}{{ ' pick' if is_pick and not is_ans }}"><b>{{ letter }}.</b> <span>{{ text|mathwrap }}</span>
                 {% if is_ans and is_pick %}<em><i class="fas fa-check-double"></i> your answer</em>
                 {% elif is_ans %}<em><i class="fas fa-check"></i> correct answer</em>
                 {% elif is_pick %}<em><i class="fas fa-xmark"></i> your answer</em>{% endif %}</div>

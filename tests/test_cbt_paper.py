@@ -109,3 +109,35 @@ def test_edit_question_and_remark_submitted_scripts(app, auth_client):
             db.session.delete(db.session.get(CBTExam, eid))
             db.session.delete(db.session.get(Student, stid))
             db.session.commit()
+
+
+def test_bare_latex_is_treated_as_maths(app, auth_client):
+    """\\frac{3}{4} typed without \\( … \\) shows (and prints, and saves) as maths."""
+    from utils.latex_wrap import wrap_bare
+    assert wrap_bare(r'Simplify \frac{3}{4} + \frac{2}{3}.') == r'Simplify \(\frac{3}{4} + \frac{2}{3}\).'
+    assert wrap_bare(r'Find x if 2x^2 + \sqrt{5} = 0 now') == r'Find x if \(2x^2 + \sqrt{5} = 0\) now'
+    assert wrap_bare(r'Already \(\frac{1}{2}\) and $x^2$') == r'Already \(\frac{1}{2}\) and $x^2$'
+    assert wrap_bare('Plain words, $5 and $10') == 'Plain words, $5 and $10'
+    assert wrap_bare(r'\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} is A') == \
+        r'\(\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}\) is A'
+    with app.app_context():
+        e = CBTExam(title='Bare ' + uuid.uuid4().hex[:6]); db.session.add(e); db.session.flush()
+        q = CBTQuestion(exam_id=e.id, question_text=r'Simplify \frac{3}{4}', option_a=r'\frac{1}{2}', option_b='2',
+                        option_c='3', option_d='4', correct_option='A', marks=1, order=1)
+        db.session.add(q); db.session.commit(); eid, qid = e.id, q.id
+    try:
+        page = auth_client.get('/cbt/questions/%d/edit' % qid).get_data(as_text=True)
+        assert r'Simplify \(\frac{3}{4}\)</textarea>' in page and r'value="\(\frac{1}{2}\)"' in page
+        assert r'\(\frac{3}{4}\)' in auth_client.get('/cbt/exams/%d' % eid).get_data(as_text=True)
+        import fitz
+        pdf = auth_client.get('/cbt/exams/%d/paper' % eid).data
+        assert 'frac' not in ''.join(p.get_text() for p in fitz.open(stream=pdf, filetype='pdf'))
+        auth_client.post('/cbt/questions/%d/edit' % qid, data={
+            '_csrf_token': auth_csrf(auth_client), 'question_text': r'Find \sqrt{16}', 'option_a': r'\frac{8}{2}',
+            'option_b': '2', 'option_c': '3', 'option_d': '5', 'correct_option': 'A', 'marks': '1'})
+        with app.app_context():
+            q = db.session.get(CBTQuestion, qid)
+            assert q.question_text == r'Find \(\sqrt{16}\)' and q.option_a == r'\(\frac{8}{2}\)'
+    finally:
+        with app.app_context():
+            db.session.delete(db.session.get(CBTExam, eid)); db.session.commit()

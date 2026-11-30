@@ -177,11 +177,11 @@ a.cb-tag:hover{text-decoration:none;filter:brightness(.95)}
         <span class="cb-n" aria-hidden="true">{{ (pagination.page - 1) * pagination.per_page + loop.index }}</span>
         {% if can_del %}{{ qsel_check('cbQsel', q.id, 'question ' ~ ((pagination.page - 1) * pagination.per_page + loop.index)) }}{% endif %}
         <div style="min-width:0">
-          <div class="cb-tx">{{ q.question_text }}</div>
+          <div class="cb-tx">{{ q.question_text|mathwrap }}</div>
           {% if q.image_url %}<img class="cb-img" src="{{ q.image_url }}" alt="Question figure" loading="lazy">{% endif %}
           <div class="cb-opts">
             {% for letter, text in q.options %}{% if text %}
-            <div class="cb-opt {{ 'key' if q.correct_option == letter }}"><b>{{ letter }}</b><span>{{ text }}</span>{% if q.correct_option == letter %}<span class="sr-only"> (correct answer)</span>{% endif %}</div>
+            <div class="cb-opt {{ 'key' if q.correct_option == letter }}"><b>{{ letter }}</b><span>{{ text|mathwrap }}</span>{% if q.correct_option == letter %}<span class="sr-only"> (correct answer)</span>{% endif %}</div>
             {% endif %}{% endfor %}
           </div>
           <div class="cb-meta">

@@ -214,6 +214,13 @@ def _d(value, default=None):
 _IMG_EXTS = {'.png', '.jpg', '.jpeg', '.gif', '.webp'}
 
 
+def _mtext(name):
+    """A question / option form field, trimmed, with LaTeX typed without
+    \\( … \\) wrapped so it shows as maths (utils.latex_wrap)."""
+    from utils.latex_wrap import wrap_bare
+    return wrap_bare((request.form.get(name) or '').strip())
+
+
 def _save_question_image(file):
     """Save an uploaded question figure under static/uploads/cbt; return its URL.
 
@@ -583,7 +590,7 @@ def delete_questions_bulk(exam_id):
 @login_required
 def add_question(exam_id):
     e = _exam_403(exam_id)
-    text = (request.form.get('question_text') or '').strip()
+    text = _mtext('question_text')
     correct = (request.form.get('correct_option') or '').strip().upper()
     if not text or correct not in ('A', 'B', 'C', 'D'):
         flash('Question text and a correct option (A–D) are required.', 'error')
@@ -595,10 +602,10 @@ def add_question(exam_id):
         exam_id=exam_id, question_text=text, image_url=image_url,
         topic=(request.form.get('topic') or '').strip() or None,
         subtopic=(request.form.get('subtopic') or '').strip() or None,
-        option_a=(request.form.get('option_a') or '').strip(),
-        option_b=(request.form.get('option_b') or '').strip(),
-        option_c=(request.form.get('option_c') or '').strip(),
-        option_d=(request.form.get('option_d') or '').strip(),
+        option_a=_mtext('option_a'),
+        option_b=_mtext('option_b'),
+        option_c=_mtext('option_c'),
+        option_d=_mtext('option_d'),
         correct_option=correct, marks=request.form.get('marks', type=float) or 1,
         order=nextord))
     db.session.commit()
@@ -767,7 +774,7 @@ def edit_question(question_id):
     back = url_for('cbt.exam_detail', exam_id=e.id) + f'#q{q.id}'
     sat = e.attempts.filter(CBTAttempt.status != 'In progress').count()
     if request.method == 'POST':
-        text = (request.form.get('question_text') or '').strip()
+        text = _mtext('question_text')
         correct = (request.form.get('correct_option') or '').strip().upper()
         if not text or correct not in ('A', 'B', 'C', 'D'):
             flash('Question text and a correct option (A–D) are required.', 'error')
@@ -775,7 +782,7 @@ def edit_question(question_id):
         old = (q.correct_option, float(q.marks or 0))
         q.question_text = text
         for L in 'abcd':
-            setattr(q, 'option_' + L, (request.form.get('option_' + L) or '').strip())
+            setattr(q, 'option_' + L, _mtext('option_' + L))
         q.correct_option = correct
         q.marks = request.form.get('marks', type=float) or 1
         q.topic = (request.form.get('topic') or '').strip() or None
@@ -872,7 +879,7 @@ def bank():
 @cbt_bp.route('/bank/add', methods=['POST'])
 @login_required
 def bank_add():
-    text = (request.form.get('question_text') or '').strip()
+    text = _mtext('question_text')
     correct = (request.form.get('correct_option') or '').strip().upper()
     if not text or correct not in ('A', 'B', 'C', 'D'):
         flash('Question text and a correct option (A–D) are required.', 'error')
@@ -884,10 +891,10 @@ def bank_add():
         subject_id=request.form.get('subject_id', type=int) or None,
         topic=(request.form.get('topic') or '').strip() or None,
         difficulty=request.form.get('difficulty') or 'Medium',
-        option_a=(request.form.get('option_a') or '').strip(),
-        option_b=(request.form.get('option_b') or '').strip(),
-        option_c=(request.form.get('option_c') or '').strip(),
-        option_d=(request.form.get('option_d') or '').strip(),
+        option_a=_mtext('option_a'),
+        option_b=_mtext('option_b'),
+        option_c=_mtext('option_c'),
+        option_d=_mtext('option_d'),
         marks=request.form.get('marks', type=float) or 1,
         created_by=_s.get('username') or 'Admin'))
     db.session.commit()
@@ -2119,16 +2126,17 @@ def take(exam_id):
     # value — so the backend always knows the real option chosen, and grading
     # (selected_option vs correct_option) stays correct.
     from utils.mathjax_content import has_math_markup
+    from utils.latex_wrap import wrap_bare
     qview = []
     show_math = False
     for q in questions:
         opts = [(letter, text) for letter, text in q.options if text]
         if exam.shuffle:
             random.Random(attempt.id * 1009 + q.id).shuffle(opts)
-        options = [{'label': 'ABCD'[i], 'value': orig, 'text': text}
+        options = [{'label': 'ABCD'[i], 'value': orig, 'text': wrap_bare(text)}
                    for i, (orig, text) in enumerate(opts)]
         qview.append({'q': q, 'options': options})
-        if not show_math and has_math_markup(q.question_text, *[o['text'] for o in options]):
+        if not show_math and has_math_markup(wrap_bare(q.question_text), *[o['text'] for o in options]):
             show_math = True   # skip MathJax's 1.17MB load for the typical exam without it
     saved = {a.question_id: a.selected_option for a in attempt.answers}
     has_pin = bool((SchoolSettings.get('cbt_supervisor_pin', '') or '').strip())
