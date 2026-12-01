@@ -251,3 +251,18 @@ def test_watermark_uses_school_logo_and_toc_paging(app, demo):
         finally:
             if made:
                 os.remove(lp)
+
+
+def test_score_bar_and_band_label_are_optional(app, demo, auth_client):
+    eid, sids = demo
+    page = auth_client.get('/mock-jamb/exam/%d/results/print' % eid).get_data(as_text=True)
+    assert 'Score bar in the breakdown' in page and 'Band label under the total' in page
+    url = '/mock-jamb/exam/%d/student/%d/result.pdf' % (eid, sids[0])
+    _d, on = _text(auth_client.get(url).data)
+    _d, off = _text(auth_client.get(url + '?score_bar=0').data)
+    assert 'bar = score out of 100' in on and 'bar = score out of 100' not in off
+    assert 'SCORE BREAKDOWN' in off and 'CLASS AVG' in off
+    doc, _t = _text(auth_client.get('/mock-jamb/exam/%d/results.pdf' % eid).data)
+    assert 'BAND' in doc[0].get_text()
+    doc, _t = _text(auth_client.get('/mock-jamb/exam/%d/results.pdf?band_pill=0' % eid).data)
+    assert 'BAND' not in doc[0].get_text()

@@ -38,6 +38,8 @@ SLIP_OPTIONS = [
     ('photo', 'Passport photo (initials when there is none)'),
     ('position', 'Position in the exam'), ('class_avg', 'Class average comparisons'),
     ('change', 'Change since the previous mock'), ('target', 'Target course & cut-off'),
+    ('band_pill', 'Band label under the total (e.g. “Very Good”)'),
+    ('score_bar', 'Score bar in the breakdown'),
     ('correct', 'Correct answers per subject'), ('subject_rank', 'Position in each subject'),
     ('topics', 'Topics to work on (5 per subject)'), ('strengths', 'Strong topics'),
     ('progress', 'Progress across mocks'), ('note', 'Teacher’s note & next steps'),
@@ -763,13 +765,14 @@ def _candidate(c, F, P, s, opts, L, R, y):
     c.setFont(F['m'], 7)
     c.setFillColor(MUTED)
     c.drawCentredString(rcx, rcy - 12, 'out of 400')
-    lab = s['band']
-    w = stringWidth(lab, F['b'], 7) + 14
-    c.setFillColor(soft)
-    c.roundRect(rcx - w / 2, y - h + 4, w, 13, 6.5, stroke=0, fill=1)
-    c.setFillColor(strong)
-    c.setFont(F['b'], 7)
-    c.drawCentredString(rcx, y - h + 8.2, lab)
+    if _on(opts, 'band_pill'):
+        lab = s['band']
+        w = stringWidth(lab, F['b'], 7) + 14
+        c.setFillColor(soft)
+        c.roundRect(rcx - w / 2, y - h + 4, w, 13, 6.5, stroke=0, fill=1)
+        c.setFillColor(strong)
+        c.setFont(F['b'], 7)
+        c.drawCentredString(rcx, y - h + 8.2, lab)
     return y - h - 8
 
 
@@ -834,12 +837,14 @@ def _section(c, F, P, title, L, y, right=None, R=None):
 
 def _breakdown(c, F, P, s, opts, L, R, y):
     show_c, show_r, show_a = _on(opts, 'correct'), _on(opts, 'subject_rank'), _on(opts, 'class_avg')
-    note = 'bar = score out of 100' + ('  ·  tick = class average' if show_a else '')
+    show_bar = _on(opts, 'score_bar')
+    note = ('bar = score out of 100' + ('  ·  tick = class average' if show_a else '')) if show_bar else None
     y = _section(c, F, P, 'SCORE BREAKDOWN', L, y, note, R)
     cols = [('SUBJECT', 132, 'l')]
     if show_c:
         cols.append(('CORRECT', 52, 'c'))
-    cols.append(('SCORE', 0, 'bar'))
+    if show_bar:
+        cols.append(('SCORE', 0, 'bar'))
     cols.append(('/100', 34, 'c'))
     if show_a:
         cols.append(('CLASS AVG', 46, 'c'))
@@ -848,8 +853,12 @@ def _breakdown(c, F, P, s, opts, L, R, y):
     if show_r:
         cols.append(('POSITION', 52, 'c'))
     fixed = sum(w for _, w, _ in cols)
-    bar_w = (R - L) - fixed
-    cols = [(t, (bar_w if k == 'bar' else w), k) for t, w, k in cols]
+    if show_bar:
+        bar_w = (R - L) - fixed
+        cols = [(t, (bar_w if k == 'bar' else w), k) for t, w, k in cols]
+    else:                          # no bar: spread the other columns across the width
+        f = (R - L) / fixed
+        cols = [(t, w * f, k) for t, w, k in cols]
     hh, rh = 17, 22
     c.setFillColor(P.primary_soft)
     c.roundRect(L, y - hh, R - L, hh, 5, stroke=0, fill=1)
@@ -1316,6 +1325,8 @@ def _draw_toc(c, slips, exam, school, opts, bw, issued, total_pages, first_page)
     npages = toc_pages(n)
     cols = [('#', 22, 'c'), ('STUDENT', 0, 'l'), ('STUDENT ID', 78, 'l'), ('CLASS', 64, 'l'),
             ('SCORE', 50, 'c'), ('BAND', 84, 'c'), ('POSITION', 52, 'c'), ('PAGE', 38, 'c')]
+    if not _on(opts, 'band_pill'):
+        cols = [c_ for c_ in cols if c_[0] != 'BAND']
     fixed = sum(w for _, w, _ in cols)
     cols = [(t, w or (R - L - fixed), k) for t, w, k in cols]
     idx = 0
