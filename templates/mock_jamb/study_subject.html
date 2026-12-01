@@ -3,7 +3,7 @@
 {% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
 .ss-card{background:#fff;border-radius:18px;padding:1.1rem 1.15rem;box-shadow:0 6px 18px rgba(15,23,42,.07);margin-bottom:.9rem}
 .ss-card h2{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin:0 0 .75rem;color:#1e293b}
-.ss-modes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.ss-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem}
 .ss-mode{position:relative;display:flex;gap:.65rem;align-items:flex-start;border:1.5px solid #e2e8f0;border-radius:14px;padding:.8rem .85rem;cursor:pointer;margin:0}
 .ss-mode input{position:absolute;opacity:0}
 .ss-mode i{width:34px;height:34px;border-radius:10px;background:#eef2ff;color:var(--px);display:flex;align-items:center;justify-content:center;flex:none}
@@ -60,6 +60,8 @@
         <span><b>Practice</b><small>See if you're right straight away, with the correct answer. Includes theory questions with model answers.</small></span></label>
       <label class="ss-mode"><input type="radio" name="mode" value="quiz"><i class="fas fa-stopwatch" aria-hidden="true"></i>
         <span><b>Timed quiz</b><small>Exam conditions: a countdown, answers marked at the end, then a full review.</small></span></label>
+      <label class="ss-mode"><input type="radio" name="mode" value="drill"><i class="fas fa-gauge-high" aria-hidden="true"></i>
+        <span><b>Speed drill</b><small>Beat JAMB's pace of about 40 seconds a question — a clock on each one, answers straight away.</small></span></label>
     </div>
   </section>
 
@@ -117,7 +119,7 @@
   // A timed quiz is marked automatically, so it uses objective questions only.
   var form = document.getElementById('ssForm'), typeWrap = document.getElementById('ssTypeWrap');
   function sync(){
-    var quiz = form.querySelector('input[name=mode]:checked').value === 'quiz';
+    var quiz = ['quiz', 'drill'].indexOf(form.querySelector('input[name=mode]:checked').value) >= 0;
     if (typeWrap) { typeWrap.hidden = quiz; if (quiz) typeWrap.querySelector('select').value = ''; }
   }
   form.addEventListener('change', sync); sync();

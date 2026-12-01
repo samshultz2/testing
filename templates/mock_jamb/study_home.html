@@ -51,8 +51,16 @@
       <span class="end"><button type="button" class="p-btn sm" id="shInstallBtn">Install</button><button type="button" class="ic-btn" id="shInstallX" aria-label="Not now" style="border:0;background:none;color:#94a3b8;cursor:pointer;width:34px;height:34px"><i class="fas fa-xmark"></i></button></span></div>
   </div>
 
-  <h2 class="sa-h">Today</h2>
+  <h2 class="sa-h">Today <a href="{{ url_for('mock_jamb_portal.study_plan') }}">My week</a></h2>
   <div class="sa-list">
+    {% for it in plan_today %}
+    {% set href = url_for('mock_jamb_portal.study_paper_home') if it.kind == 'paper' else (url_for('mock_jamb_portal.study_cards') if it.kind == 'review' else url_for('mock_jamb_portal.study_session', subject_id=it.subject_id, mode='practice', topic=it.topic or '', n=it.n)) %}
+    <a class="sa-row" href="{{ href }}">
+      <span class="ic {{ 'gr' if it.complete else 'in' }}"><i class="fas {{ 'fa-circle-check' if it.complete else ('fa-file-lines' if it.kind == 'paper' else ('fa-layer-group' if it.kind == 'review' else 'fa-route')) }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ it.subject }}{% if it.topic and it.kind == 'topic' %} · {{ it.topic }}{% endif %}</b><small>Your plan for today · {% if it.kind == 'paper' %}a full practice paper{% elif it.kind == 'review' %}flashcards and mistakes{% else %}{{ it.n }} questions{% endif %}</small></span>
+      <span class="end"><span class="tag {{ 'good' if it.complete else '' }}">{% if it.complete %}Done{% elif it.kind == 'paper' %}To do{% else %}{{ it.done }}/{{ it.need }}{% endif %}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+    {% endfor %}
     {% if daily_subjects %}
     <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_daily') }}">
       <span class="ic {{ 'gr' if done_today else 'or' }}"><i class="fas {{ 'fa-circle-check' if done_today else 'fa-calendar-day' }}" aria-hidden="true"></i></span>
@@ -74,7 +82,7 @@
       <span class="end"><span class="tag">School mock</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
     </a>
     {% endif %}
-    {% if not daily_subjects and not work and not (fix and fix.left) %}
+    {% if not daily_subjects and not work and not (fix and fix.left) and not plan_today %}
     <div class="sa-row"><span class="ic sl"><i class="fas fa-mug-hot" aria-hidden="true"></i></span><span class="tx"><b>Nothing set for today</b><small>Pick a subject below to practise.</small></span></div>
     {% endif %}
   </div>
@@ -84,6 +92,7 @@
     <a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_paper_home') }}"><span class="ic"><i class="fas fa-file-lines" aria-hidden="true"></i></span><b>{{ 'Carry on paper' if paper_open else 'Practice paper' }}</b><small>{{ 'Your paper is waiting' if paper_open else 'Full JAMB · 4 subjects · 2 hours' }}</small></a>
     {% if sprint_ok %}<a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_sprint') }}"><span class="ic am"><i class="fas fa-bolt" aria-hidden="true"></i></span><b>English sprint</b><small>Synonyms, antonyms, lexis — quick-fire</small></a>{% endif %}
     {% if novel %}<a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_novel') }}"><span class="ic gr"><i class="fas fa-book" aria-hidden="true"></i></span><b>Novel</b><small>{{ novel.split(' — ')[0] }}</small></a>{% endif %}
+    <a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_cards') }}"><span class="ic in"><i class="fas fa-layer-group" aria-hidden="true"></i></span><b>Flashcards</b><small>{% if cards.due %}{{ cards.due }} due today{% elif cards.total %}All done today · {{ cards.mastered }} mastered{% else %}A few minutes a day{% endif %}</small></a>
     <a class="sa-tile" href="#subjects"><span class="ic cy"><i class="fas fa-rotate" aria-hidden="true"></i></span><b>Review</b><small>{{ ov.due }} due · {{ ov.mistakes }} to retry · {{ ov.bookmarks }} saved</small></a>
     <a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_offline') }}"><span class="ic sl"><i class="fas fa-box-archive" aria-hidden="true"></i></span><b>Offline sets</b><small>Study with no data</small></a>
   </div>

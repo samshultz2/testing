@@ -1,0 +1,125 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Flashcards · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.portal-wrap{max-width:720px}
+.fc-top{display:flex;align-items:center;gap:.6rem;margin:0 0 .7rem}
+.fc-top .bar{flex:1;height:8px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+.fc-top .bar i{display:block;height:100%;width:0;background:var(--px);border-radius:99px;transition:width .25s}
+.fc-top b{font-size:.85rem;color:#475569;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc-card{position:relative;background:#fff;border-radius:22px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.08);padding:1.3rem 1.2rem 1.1rem;min-height:260px;display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.fc-card:focus-visible{box-shadow:0 0 0 3px #c7d2fe,0 10px 30px rgba(15,23,42,.08)}
+.fc-meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
+.fc-meta span{font-size:.7rem;font-weight:800;border-radius:999px;padding:.15rem .55rem;background:#f1f5f9;color:#475569}
+.fc-meta .src-mistake{background:#fee2e2;color:#b91c1c}.fc-meta .src-note{background:#eef2ff;color:#3730a3}.fc-meta .src-vocab{background:#fef3c7;color:#92400e}
+.fc-front{font-size:1.08rem;line-height:1.6;color:#0f172a;overflow-wrap:anywhere}
+.fc-front u{text-decoration-thickness:2px;text-underline-offset:3px}
+.fc-front img{max-width:100%}
+.fc-back{margin-top:1rem;padding-top:1rem;border-top:2px dashed #e2e8f0;font-size:1rem;line-height:1.6;color:#14532d;overflow-wrap:anywhere}
+.fc-back[hidden]{display:none}
+.fc-hint{margin-top:auto;padding-top:1rem;text-align:center;font-size:.8rem;color:#94a3b8;font-weight:700}
+.fc-acts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}
+.fc-acts .p-btn{min-height:52px;font-size:1rem}
+.fc-acts .no{background:#fff;color:#b91c1c;border:1.5px solid #fecaca}
+.fc-acts .yes{background:#16a34a}
+.fc-done{text-align:center;padding:1.6rem 1rem}
+.fc-done .big{font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:700;color:#0f172a}
+.fc-boxes{display:flex;justify-content:center;gap:.35rem;margin:.6rem 0 0;flex-wrap:wrap}
+.fc-boxes span{font-size:.72rem;font-weight:700;color:#64748b;background:#f1f5f9;border-radius:999px;padding:.15rem .5rem}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>Flashcards</h1><p>{{ counts.total }} card{{ '' if counts.total == 1 else 's' }} · {{ counts.mastered }} mastered</p></div>
+</header>
+
+{% if cards %}
+<div class="fc-top"><span class="bar" aria-hidden="true"><i id="fcBar"></i></span><b id="fcCount">1 of {{ cards|length }}</b></div>
+<div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="Flashcard — tap to show the answer">
+  <div class="fc-meta" id="fcMeta"></div>
+  <div class="fc-front" id="fcFront"></div>
+  <div class="fc-back" id="fcBack" hidden></div>
+  <div class="fc-hint" id="fcHint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Tap to show the answer</div>
+</div>
+<div class="fc-acts" id="fcActs" hidden>
+  <button type="button" class="p-btn no" data-knew="0"><i class="fas fa-rotate-left" aria-hidden="true"></i> Didn't know</button>
+  <button type="button" class="p-btn yes" data-knew="1"><i class="fas fa-check" aria-hidden="true"></i> Knew it</button>
+</div>
+<div class="sa-card fc-done" id="fcDone" hidden>
+  <div class="big" id="fcScore"></div>
+  <p class="sa-muted" style="margin:.3rem 0 1rem">Done for today. Cards you knew come back later; the ones you didn't, tomorrow.</p>
+  <a class="p-btn" href="{{ url_for('mock_jamb_portal.study_home') }}"><i class="fas fa-house" aria-hidden="true"></i> Back to study</a>
+</div>
+<p class="sa-muted" style="text-align:center;font-size:.78rem;margin:.9rem 0 0">Space to flip · ← didn't know · → knew it</p>
+<script type="application/json" id="fcData">{{ cards|tojson }}</script>
+{% else %}
+<div class="sa-card fc-done">
+  <div class="big"><i class="fas fa-circle-check" style="color:#16a34a" aria-hidden="true"></i></div>
+  <p style="font-weight:800;margin:.4rem 0 .2rem">{{ 'All caught up' if counts.total else 'No cards yet' }}</p>
+  <p class="sa-muted" style="margin:0 0 1rem">{% if counts.total %}Nothing is due today. Come back tomorrow — new cards are added each day.{% else %}Cards are made from questions you miss, your subjects' topic notes and English vocabulary. Practise a little and come back.{% endif %}</p>
+  <a class="p-btn" href="{{ url_for('mock_jamb_portal.study_home') }}">Back to study</a>
+</div>
+{% endif %}
+
+<h2 class="sa-h">How it works</h2>
+<section class="sa-card">
+  <p class="sa-muted" style="margin:0">Each card comes back just before you'd forget it: after you know it, in {{ boxes|join(', ') }} days, then it's mastered. Miss it and it starts again tomorrow. A few minutes a day is enough.</p>
+  <div class="fc-boxes" aria-hidden="true">{% for d in boxes %}<span>{{ d }} day{{ '' if d == 1 else 's' }}</span>{% endfor %}<span>Mastered</span></div>
+</section>
+{% endblock %}
+{% block scripts %}
+{% include "mock_jamb/_mathjax.html" %}
+{% if cards %}
+<script nonce="{{ csp_nonce }}">
+(function () {
+  var cards = JSON.parse(document.getElementById('fcData').textContent);
+  var GRADE = {{ url_for('mock_jamb_portal.study_card_grade', card_id=0)|tojson }}.replace(/0$/, '');
+  var csrf = document.querySelector('meta[name=csrf-token]').content;
+  var i = 0, flipped = false, knew = 0, busy = false;
+  var el = function (id) { return document.getElementById(id); };
+  var LABEL = {mistake: 'You missed this', note: 'Key fact', vocab: 'Vocabulary'};
+  function esc(t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
+  function show() {
+    var c = cards[i];
+    el('fcMeta').innerHTML = '<span class="src-' + c.source + '">' + (LABEL[c.source] || 'Card') + '</span>' + (c.topic ? '<span>' + esc(c.topic) + '</span>' : '');
+    el('fcFront').innerHTML = c.front; el('fcBack').innerHTML = c.back;
+    el('fcBack').hidden = true; el('fcActs').hidden = true; el('fcHint').hidden = false; flipped = false;
+    el('fcCount').textContent = (i + 1) + ' of ' + cards.length;
+    el('fcBar').style.width = (100 * i / cards.length) + '%';
+    if (window.renderMath) window.renderMath(el('fcCard'));
+  }
+  function flip() {
+    if (flipped) return;
+    flipped = true; el('fcBack').hidden = false; el('fcActs').hidden = false; el('fcHint').hidden = true;
+    if (window.renderMath) window.renderMath(el('fcBack'));
+    el('fcActs').querySelector('.yes').focus({preventScroll: true});
+  }
+  function grade(k) {
+    if (!flipped || busy) return;
+    busy = true;
+    var c = cards[i];
+    if (k) knew++;
+    fetch(GRADE + c.id, {method: 'POST', credentials: 'same-origin',
+      headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf, 'X-Requested-With': 'fetch'},
+      body: JSON.stringify({knew: k ? 1 : 0})}).catch(function () {}).then(function () {
+      busy = false; i++;
+      if (i < cards.length) show();
+      else {
+        el('fcCard').hidden = true; el('fcActs').hidden = true; el('fcDone').hidden = false;
+        el('fcBar').style.width = '100%'; el('fcCount').textContent = 'Done';
+        el('fcScore').textContent = knew + ' / ' + cards.length;
+      }
+    });
+  }
+  el('fcCard').addEventListener('click', flip);
+  el('fcActs').addEventListener('click', function (e) { var b = e.target.closest('[data-knew]'); if (b) grade(b.getAttribute('data-knew') === '1'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'Enter') { if (!flipped) { e.preventDefault(); flip(); } }
+    else if (e.key === 'ArrowRight') grade(true);
+    else if (e.key === 'ArrowLeft') grade(false);
+  });
+  show();
+})();
+</script>
+{% endif %}
+{% include "mock_jamb/_study_sw.html" %}
+{% endblock %}

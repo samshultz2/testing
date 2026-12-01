@@ -12,6 +12,7 @@ from datetime import timedelta
 from sqlalchemy import func
 
 PICKS = ('all', 'new', 'due', 'mistakes', 'bookmarks', 'weak')
+MODES = ('practice', 'quiz', 'drill')
 SIZES = (10, 20, 40)
 
 
@@ -235,9 +236,26 @@ def serialize(qs, student):
     return out
 
 
-def record(student, question, selected=None, correct=None, mode='practice'):
+def _confident(v):
+    """'sure' / True → True, 'guess' / False → False, anything else → None."""
+    if v in (True, False):
+        return v
+    v = str(v or '').strip().lower()
+    return True if v in ('1', 'true', 'sure', 'yes') else False if v in ('0', 'false', 'guess', 'no') else None
+
+
+def _seconds(v):
+    try:
+        n = int(round(float(v)))
+    except (TypeError, ValueError):
+        return None
+    return n if 0 < n <= 3600 else None
+
+
+def record(student, question, selected=None, correct=None, mode='practice', confident=None, seconds=None):
     """Save one try. Objective: marked against the key. Theory: the student's
-    own 'I got it' / 'I missed it'."""
+    own 'I got it' / 'I missed it'. ``confident`` is the student's "sure" /
+    "guessing"; ``seconds`` the time they spent on it."""
     from models import db, StudyAnswer
     if question.question_type == 'theory':
         partly = str(correct).lower() == 'partly'
@@ -247,7 +265,9 @@ def record(student, question, selected=None, correct=None, mode='practice'):
         sel = (selected or '').strip().upper()[:1] or None
         ok = bool(sel) and sel == (question.correct_option or '').upper()
     db.session.add(StudyAnswer(student_id=student.id, question_id=question.id, subject_id=question.subject_id,
-                               selected=sel, is_correct=ok, mode=mode))
+                               selected=sel, is_correct=ok, mode=mode,
+                               confident=None if mode == 'theory' else _confident(confident),
+                               seconds=None if mode == 'theory' else _seconds(seconds)))
     return ok
 
 
@@ -266,22 +286,24 @@ def review_schedule(student, subject_id=None):
     from datetime import timedelta
     from models import db, StudyAnswer
     q = db.session.query(StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.created_at,
-                         StudyAnswer.selected).filter(StudyAnswer.student_id == student.id)
+                         StudyAnswer.selected, StudyAnswer.confident).filter(StudyAnswer.student_id == student.id)
     if subject_id:
         q = q.filter(StudyAnswer.subject_id == subject_id)
     hist = {}
-    for qid, ok, at, sel in q.order_by(StudyAnswer.id).all():
-        hist.setdefault(qid, []).append((ok, at, sel))
+    for qid, ok, at, sel, sure in q.order_by(StudyAnswer.id).all():
+        hist.setdefault(qid, []).append((ok and sure is not False, at, sel, ok))
     out = {}
     for qid, tries in hist.items():
         streak = 0
-        for ok, _at, _sel in reversed(tries):
+        for ok, _at, _sel, _raw in reversed(tries):
             if not ok:
                 break
             streak += 1
         last = tries[-1][1]
         if tries[-1][0]:
             gap = INTERVALS[min(streak, len(INTERVALS) - 1)]
+        elif tries[-1][3]:                      # right, but a guess: not learnt yet — back in 3 days
+            gap = INTERVALS[1]
         else:                                   # wrong: tomorrow; theory "partly": in two days
             gap = PARTLY_GAP if tries[-1][2] == 'P' else INTERVALS[0]
         out[qid] = ((last.date() if last else None) and last.date() + timedelta(days=gap), streak)

@@ -1,0 +1,65 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}My week · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.pl-sum{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.pl-ring{--p:0;width:64px;height:64px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(var(--px) calc(var(--p) * 1%), #e2e8f0 0)}
+.pl-ring b{width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:1rem;color:#0f172a}
+.pl-sum .tx{flex:1;min-width:180px}
+.pl-sum .tx b{display:block;font-size:1rem}
+.pl-sum .tx small{color:#64748b;font-size:.82rem;line-height:1.4}
+.pl-day{margin-top:.9rem}
+.pl-day h3{display:flex;align-items:center;gap:.5rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin:0 0 .4rem}
+.pl-day h3 .now{font-size:.68rem;letter-spacing:0;text-transform:none;background:var(--px);color:#fff;border-radius:999px;padding:.1rem .5rem}
+.pl-day.past h3{opacity:.7}
+.sa-row .prog{display:block;height:5px;border-radius:99px;background:#eef2f7;margin-top:.35rem;overflow:hidden;max-width:180px}
+.sa-row .prog i{display:block;height:100%;background:var(--px);border-radius:99px}
+.sa-row.missed .tx b{color:#64748b}
+.pl-rebuild{display:flex;justify-content:center;margin-top:1rem}
+.pl-rebuild .p-btn{background:#fff;color:#334155;border:1.5px solid #e2e8f0}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>My week</h1><p>{{ pv.week.strftime('%d %b') }} – {{ (pv.days[-1].date).strftime('%d %b') }}{% if countdown %} · {{ countdown.days }} day{{ '' if countdown.days == 1 else 's' }} to JAMB{% endif %}</p></div>
+</header>
+<div class="sa-cols">
+<main>
+  <section class="sa-card pl-sum">
+    {% set pct = (100 * pv.done / pv.total)|round|int if pv.total else 0 %}
+    <span class="pl-ring" style="--p:{{ pct }}" aria-hidden="true"><b>{{ pv.done }}/{{ pv.total }}</b></span>
+    <span class="tx"><b>{% if pv.total and pv.done == pv.total %}Week complete — well done!{% elif pv.today and pv.today|selectattr('complete')|list|length == pv.today|length %}Today's done. See you tomorrow.{% else %}{{ pv.total - pv.done }} block{{ '' if (pv.total - pv.done) == 1 else 's' }} left this week{% endif %}</b>
+      <small>Each block ticks itself off when you answer its questions — any way you practise them counts.</small></span>
+  </section>
+
+  {% for d in pv.days if d.blocks %}
+  {% set past = d.blocks|selectattr('state', 'equalto', 'missed')|list %}
+  <div class="pl-day{{ ' past' if past }}">
+    <h3>{{ d.date.strftime('%A %d %b') }}{% if d.is_today %} <span class="now">Today</span>{% endif %}</h3>
+    <div class="sa-list">
+      {% for it in d.blocks %}
+      {% set href = url_for('mock_jamb_portal.study_paper_home') if it.kind == 'paper' else (url_for('mock_jamb_portal.study_cards') if it.kind == 'review' else url_for('mock_jamb_portal.study_session', subject_id=it.subject_id, mode='practice', topic=it.topic or '', n=it.n)) %}
+      <a class="sa-row {{ it.state }}" href="{{ href }}">
+        <span class="ic {{ 'gr' if it.complete else ('sl' if it.state == 'missed' else ('in' if it.state == 'today' else 'sl')) }}"><i class="fas {{ 'fa-circle-check' if it.complete else ('fa-file-lines' if it.kind == 'paper' else ('fa-layer-group' if it.kind == 'review' else 'fa-route')) }}" aria-hidden="true"></i></span>
+        <span class="tx"><b>{{ it.subject }}{% if it.topic and it.kind == 'topic' %} · {{ it.topic }}{% endif %}</b>
+          <small>{% if it.kind == 'paper' %}A full practice paper — exam conditions{% elif it.kind == 'review' %}Flashcards and the questions you missed this week{% else %}{{ it.n }} questions{% endif %}{% if it.state == 'missed' %} · missed — you can still do it{% endif %}</small>
+          {% if it.kind != 'paper' and not it.complete and it.done %}<span class="prog" aria-hidden="true"><i style="width:{{ (100 * it.done / it.need)|round|int }}%"></i></span>{% endif %}</span>
+        <span class="end"><span class="tag {{ 'good' if it.complete else ('warn' if it.state == 'today' else '') }}">{% if it.complete %}Done{% elif it.kind == 'paper' %}{{ 'Today' if it.state == 'today' else 'To do' }}{% else %}{{ it.done }}/{{ it.need }}{% endif %}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+
+  <form method="post" class="pl-rebuild">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <button class="p-btn"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Rebuild my plan</button>
+  </form>
+</main>
+<aside class="sa-side">
+  <h2 class="sa-h">How your plan is made</h2>
+  <section class="sa-card"><p class="sa-muted" style="margin:0">Your subjects take turns, one block a day{% if countdown and countdown.days <= 30 %} — two a day now that JAMB is close{% endif %}. Topics come in order of need: weak topics first, then the ones you get wrong most, then ones you haven't tried. Sunday is for {{ 'a practice paper' if countdown and countdown.days <= 60 else 'flashcards and your mistakes' }}. A new plan is made every Monday from your latest results.</p></section>
+</aside>
+</div>
+{% endblock %}
+{% block scripts %}{% include "mock_jamb/_study_sw.html" %}{% endblock %}

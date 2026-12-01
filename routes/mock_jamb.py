@@ -4005,7 +4005,14 @@ def study_home():
         from utils import study_paper as sp
         proj = study.projection(student)
         study.record_progress(student, proj)
+        from utils import study_coach as sc
+        try:
+            plan_today = sc.plan_view(student)['today'] if sc.my_subjects(student) else []
+        except Exception:
+            db.session.rollback()
+            plan_today = []
         return render_template('mock_jamb/study_home.html', student=student,
+                               plan_today=plan_today, cards=sc.deck_counts(student),
                                fix=sp.mock_fix(student), paper_open=sp.in_progress(student) is not None,
                                past_papers=sp.history(student, 3), target=study.target_info(student),
                                sprint_ok=study.english_subject() is not None,
@@ -4113,11 +4120,12 @@ def study_session(subject_id):
         student = _study_student()
         subject = db.get_or_404(Subject, subject_id)
         a = request.args
-        mode = 'quiz' if a.get('mode') == 'quiz' else 'practice'
+        mode = a.get('mode') if a.get('mode') in study.MODES else 'practice'
         pick = a.get('pick') if a.get('pick') in study.PICKS else 'all'
-        n = a.get('n', type=int) or 20
+        n = a.get('n', type=int) or (10 if mode == 'drill' else 20)
         qtype = a.get('qtype') if a.get('qtype') in ('objective', 'theory') else None
-        qs = study.build_set(student, subject_id, mode=mode, n=n, year=(a.get('year') or None),
+        qs = study.build_set(student, subject_id, mode='quiz' if mode == 'drill' else mode, n=n,
+                             year=(a.get('year') or None),
                              body=(a.get('exam_body') or None), topic=(a.get('topic') or None),
                              qtype=qtype, pick=pick)
         if not qs:
@@ -4157,7 +4165,8 @@ def study_answer():
         raw = str(d.get('correct', '')).lower()
         ok = study.record(student, q, selected=d.get('selected'),
                           correct='partly' if raw == 'partly' else raw in ('1', 'true', 'yes'),
-                          mode=d.get('mode') if d.get('mode') in ('daily', 'work', 'offline') else 'practice')
+                          mode=d.get('mode') if d.get('mode') in ('daily', 'work', 'offline', 'drill') else 'practice',
+                          confident=d.get('sure'), seconds=d.get('seconds'))
         db.session.commit()
         return jsonify({'ok': True, 'correct': ok, 'key': (q.correct_option or '').upper()})
     return _inner()
@@ -4181,7 +4190,8 @@ def study_submit():
                 q = None
             if q is None or q.question_type == 'theory':
                 continue
-            out[q.id] = {'correct': study.record(student, q, selected=row.get('selected'), mode='quiz'),
+            out[q.id] = {'correct': study.record(student, q, selected=row.get('selected'), mode='quiz',
+                                                 confident=row.get('sure'), seconds=row.get('seconds')),
                          'key': (q.correct_option or '').upper()}
         db.session.commit()
         return jsonify({'ok': True, 'results': out})
@@ -4828,6 +4838,81 @@ def study_sprint():
     return _inner()
 
 
+@mock_jamb_portal_bp.route('/study/surewrong')
+def study_sure_wrong():
+    """Questions the student was sure of but got wrong (and hasn't put right):
+    the misconceptions worth fixing first. All subjects."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study, study_coach
+        student = _study_student()
+        ids = study_coach.confidence(student)['misconception_ids'][-40:]
+        qs = {q.id: q for q in MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(ids or [-1])).all()}
+        items = study.serialize([qs[i] for i in ids if i in qs], student)
+        if not items:
+            flash('Nothing to fix — no "sure but wrong" answers right now.', 'success')
+            return redirect(url_for('mock_jamb_portal.study_progress'))
+        return _study_session_page(student, items, 'fix', 'Sure, but wrong',
+                                   url_for('mock_jamb_portal.study_progress'), request.path)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/cards')
+def study_cards():
+    """Today's flashcards (new ones are added each day, up to a limit)."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_coach as sc
+        student = _study_student()
+        cards = sc.deck(student, subject_id=request.args.get('subject_id', type=int))
+        return render_template('mock_jamb/study_cards.html', student=student,
+                               cards=[sc.card_view(c) for c in cards], counts=sc.deck_counts(student),
+                               boxes=sc.LEITNER)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/cards/<int:card_id>', methods=['POST'])
+def study_card_grade(card_id):
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from models import StudyCard
+        from utils import study_coach as sc
+        student = _study_student()
+        card = db.session.get(StudyCard, card_id)
+        if student is None or card is None or card.student_id != student.id:
+            return jsonify({'error': 'not found'}), 404
+        d = request.get_json(silent=True) or request.form
+        sc.grade(card, str(d.get('knew', '')).lower() in ('1', 'true', 'yes'))
+        db.session.commit()
+        return jsonify({'ok': True, 'box': card.box, 'due': card.due.isoformat() if card.due else None,
+                        'mastered': card.box >= sc.MASTERED_BOX})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/plan', methods=['GET', 'POST'])
+def study_plan():
+    """This week's study plan, ticked off from what the student practises."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study, study_coach as sc
+        student = _study_student()
+        if request.method == 'POST':
+            sc.plan(student, rebuild=True)
+            flash('Your plan for this week has been rebuilt from your latest results.', 'success')
+            return redirect(url_for('mock_jamb_portal.study_plan'))
+        return render_template('mock_jamb/study_plan.html', student=student, pv=sc.plan_view(student),
+                               countdown=study.countdown(student))
+    return _inner()
+
+
 @mock_jamb_portal_bp.route('/study/progress')
 def study_progress():
     from routes.cbt import cbt_login_required
@@ -4838,9 +4923,11 @@ def study_progress():
         student = _study_student()
         proj = study.projection(student)
         study.record_progress(student, proj)
+        from utils import study_coach
         return render_template('mock_jamb/study_progress.html', student=student, proj=proj,
                                series=study.progress_series(student), target=study.target_info(student),
-                               ov=study.overview(student))
+                               ov=study.overview(student), conf=study_coach.confidence(student),
+                               speed=study_coach.speed(student))
     return _inner()
 
 

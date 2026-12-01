@@ -37,10 +37,29 @@
     var ITEMS = cfg.items || [], MODE = cfg.mode || 'practice', MINUTES = cfg.minutes || 0;
     var U = cfg.urls || {}, CSRF = cfg.csrf || '', AI = !!cfg.ai, REASONS = cfg.reasons || [];
     var LIKE_PRACTICE = MODE !== 'quiz';
+    var ASK_SURE = MODE !== 'sprint' && MODE !== 'offline';
     var app = document.getElementById('sxApp'), bar = document.getElementById('sxBar'), count = document.getElementById('sxCount');
     var offBar = document.getElementById('sxOff');
     var i = 0, finished = false, busy = false, doneSent = false;
-    var state = ITEMS.map(function () { return {sel: null, done: false, ok: null}; });
+    var state = ITEMS.map(function () { return {sel: null, done: false, ok: null, sure: null, spent: 0}; });
+    var PACE = 40, viewAt = Date.now(), viewIdx = -1;
+    // Time on a question: counted while it is on screen (and the page visible).
+    function leaveView() {
+      if (viewIdx >= 0 && state[viewIdx] && !document.hidden) state[viewIdx].spent += (Date.now() - viewAt) / 1000;
+      viewAt = Date.now();
+    }
+    function enterView(k) { if (k !== viewIdx) { leaveView(); viewIdx = k; } viewAt = Date.now(); }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { if (viewIdx >= 0 && state[viewIdx]) state[viewIdx].spent += (Date.now() - viewAt) / 1000; }
+      viewAt = Date.now();
+    });
+    function secondsOn(k) { var s = state[k]; var t = s.spent + (k === viewIdx && !document.hidden ? (Date.now() - viewAt) / 1000 : 0); return Math.max(1, Math.round(t)); }
+    // "How sure are you?" — optional; drives the confidence insights.
+    function sureRow(s) {
+      return '<div class="sx-sure" role="group" aria-label="How sure are you?"><span>How sure?</span>'
+        + '<button type="button" data-sure="1" class="' + (s.sure === true ? 'on' : '') + '" aria-pressed="' + (s.sure === true) + '"><i class="fas fa-circle-check"></i> Sure</button>'
+        + '<button type="button" data-sure="0" class="g' + (s.sure === false ? ' on' : '') + '" aria-pressed="' + (s.sure === false) + '"><i class="fas fa-circle-question"></i> Guessing</button></div>';
+    }
 
     function online() { return navigator.onLine !== false; }
     function saver() { try { return localStorage.getItem('sx-saver') === '1'; } catch (e) { return false; } }
@@ -135,12 +154,16 @@
           else h += '<p class="sx-picked ' + (s.ok ? 'good' : (s.partly ? 'mid' : 'bad')) + '">' + (s.ok ? 'Got it — it comes back in a few days.' : (s.partly ? 'Partly — it comes back in two days.' : 'Missed — it comes back tomorrow.')) + '</p>';
         }
       } else {
+        if (!s.done && ASK_SURE) h += sureRow(s);
         h += '<div class="sx-opts">' + q.options.map(function (o) {
           var cls = '';
           if (s.done) cls = o[0] === q.correct ? ' right' : (o[0] === s.sel ? ' wrong' : '');
           return '<button type="button" class="sx-opt' + cls + '" data-opt="' + o[0] + '"' + (s.done ? ' disabled' : '') + '><span class="l">' + o[0] + '</span><span>' + o[1] + '</span></button>';
         }).join('') + '</div>';
-        if (s.done) h += '<div class="sx-fb ' + (s.ok ? 'ok' : 'no') + '">' + (s.ok ? '<i class="fas fa-circle-check"></i> Correct!' : '<i class="fas fa-circle-xmark"></i> Not quite — the answer is ' + esc(q.correct) + '.') + '</div>';
+        if (s.done) h += '<div class="sx-fb ' + (s.ok ? 'ok' : 'no') + '">' + (s.ok ? '<i class="fas fa-circle-check"></i> Correct!' : '<i class="fas fa-circle-xmark"></i> Not quite — the answer is ' + esc(q.correct) + '.')
+          + (s.ok && s.sure === false ? '<small>A lucky guess? It comes back in a few days to make sure it sticks.</small>' : '')
+          + (!s.ok && s.sure === true ? '<small>You were sure — read why below; this is worth fixing.</small>' : '')
+          + (MODE === 'drill' && s.secs ? '<small>' + s.secs + 's · ' + (s.secs <= PACE ? 'within JAMB pace' : (s.secs - PACE) + 's over pace') + '</small>' : '') + '</div>';
       }
       h += whyBlock(q, s) + tools(q, s) + panels(q, s);
       if (s.done) h += '<div class="sx-nav">' + (i > 0 ? '<button class="p-btn ghost" data-prev aria-label="Previous"><i class="fas fa-arrow-left"></i></button>' : '')
@@ -148,11 +171,14 @@
       else if (i > 0 && !q.theory) h += '<div class="sx-nav"><button class="p-btn ghost" data-prev><i class="fas fa-arrow-left"></i> Back</button><button class="p-btn ghost" data-skip>Skip <i class="fas fa-forward"></i></button></div>';
       else if (!q.theory) h += '<div class="sx-nav"><button class="p-btn ghost" data-skip>Skip <i class="fas fa-forward"></i></button></div>';
       app.innerHTML = h; header(); math(app);
+      if (!s.done) enterView(i); else leaveView();
     }
     function answerPractice(letter) {
       var q = ITEMS[i], s = state[i]; if (s.done || busy) return;
+      s.secs = secondsOn(i); leaveView(); viewIdx = -1;
       s.sel = letter; s.done = true; s.ok = letter === q.correct; renderPractice();     // instant: the key is on the page
-      saveAnswer(q, {qid: q.id, selected: letter, mode: MODE === 'sprint' ? 'practice' : MODE});
+      saveAnswer(q, {qid: q.id, selected: letter, mode: MODE === 'sprint' ? 'practice' : MODE,
+                     sure: s.sure === null ? '' : (s.sure ? 'sure' : 'guess'), seconds: s.secs});
       if (MODE === 'sprint') {                              // keep the pace: move on by itself
         if (s.ok) streak++; else streak = 0;
         var at = i; clearTimeout(autoNext);
@@ -169,6 +195,7 @@
     // ---- quiz -------------------------------------------------------------
     function renderQuiz() {
       var q = ITEMS[i], s = state[i], h = card(q, i);
+      h += sureRow(s);
       h += '<div class="sx-opts">' + q.options.map(function (o) {
         return '<button type="button" class="sx-opt' + (s.sel === o[0] ? ' sel' : '') + '" data-opt="' + o[0] + '"><span class="l">' + o[0] + '</span><span>' + o[1] + '</span></button>';
       }).join('') + '</div>' + panels(q, s);
@@ -178,15 +205,17 @@
         return '<button type="button" data-go="' + k + '" class="' + (state[k].sel ? 'done' : '') + (k === i ? ' cur' : '') + '" aria-label="Question ' + (k + 1) + '">' + (k + 1) + '</button>';
       }).join('') + '</div>'
         + '<div class="sx-nav"><button class="p-btn ghost wide" data-submit><i class="fas fa-paper-plane"></i> Submit quiz (' + answered() + ' of ' + ITEMS.length + ' answered)</button></div>';
-      app.innerHTML = h; header(); math(app);
+      app.innerHTML = h; header(); math(app); enterView(i);
     }
     function submitQuiz(force) {
       if (finished || busy) return;
       var left = ITEMS.length - answered();
       if (!force && left && !confirm(left + ' question' + (left === 1 ? ' is' : 's are') + ' unanswered. Submit anyway?')) return;
-      busy = true; clearInterval(timer);
+      busy = true; clearInterval(timer); leaveView(); viewIdx = -1;
       app.innerHTML = '<p class="p-muted" style="text-align:center;margin:1rem 0"><i class="fas fa-circle-notch fa-spin"></i> Marking…</p>';
-      send(U.submit, {answers: ITEMS.map(function (q, k) { return {qid: q.id, selected: state[k].sel || ''}; })}).then(function (r) {
+      send(U.submit, {answers: ITEMS.map(function (q, k) { var st = state[k];
+        return {qid: q.id, selected: st.sel || '', sure: st.sure === null ? '' : (st.sure ? 'sure' : 'guess'),
+                seconds: st.sel ? Math.max(1, Math.round(st.spent)) : ''}; })}).then(function (r) {
         ITEMS.forEach(function (q, k) { var x = (r.results || {})[q.id]; state[k].done = true; state[k].ok = !!(x && x.correct); });
         finished = true; busy = false; results();
       }).catch(function () {
@@ -237,6 +266,14 @@
             else if (r.total) el.textContent = 'Best score: ' + r.best + ' of ' + r.total;
           }).catch(function () {});
         }
+      } else if (MODE === 'drill') {
+        var timed = state.filter(function (s) { return s.done && s.secs; });
+        var avg = timed.length ? Math.round(timed.reduce(function (a, s) { return a + s.secs; }, 0) / timed.length) : 0;
+        var inPace = timed.filter(function (s) { return s.secs <= PACE; }).length;
+        h += '<p class="sx-streak"><i class="fas fa-stopwatch"></i> ' + avg + 's a question · ' + inPace + ' of ' + timed.length + ' within ' + PACE + 's</p>'
+          + '<p class="p-muted" style="text-align:center;font-size:.85rem;margin:.2rem 0 .8rem">' + (avg && avg <= PACE ? 'On JAMB pace — now keep the accuracy up.' : 'JAMB gives about ' + PACE + ' seconds a question. Spot the method, don\'t work everything out in full.') + '</p>'
+          + '<div class="sx-acts"><a class="p-btn" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Another drill</a>'
+          + '<a class="p-btn ghost" href="' + esc(U.progress || U.subject) + '"><i class="fas fa-gauge-high"></i> My speed</a></div>';
       } else if (MODE === 'sprint' || MODE === 'fix') {
         var secs = Math.round((Date.now() - sprintStart) / 1000);
         h += (MODE === 'sprint' ? '<p class="sx-streak">' + Math.floor(secs / 60) + ':' + ('0' + secs % 60).slice(-2) + ' for ' + done + ' questions</p>' : '')
@@ -271,6 +308,7 @@
     app.addEventListener('click', function (e) {
       var t = e.target.closest('button'); if (!t || t.disabled) return;
       var q = ITEMS[i], s = state[i];
+      if (t.hasAttribute('data-sure')) { var v = t.getAttribute('data-sure') === '1'; s.sure = s.sure === v ? null : v; render(); return; }
       if (t.hasAttribute('data-opt')) { if (MODE === 'quiz') { s.sel = t.getAttribute('data-opt'); renderQuiz(); } else answerPractice(t.getAttribute('data-opt')); }
       else if (t.hasAttribute('data-next')) next();
       else if (t.hasAttribute('data-prev')) go(i - 1);
@@ -320,10 +358,19 @@
     document.addEventListener('keydown', function (e) {
       if (finished || e.target.closest('input,textarea,select')) return;
       var k = e.key.toUpperCase();
+      if ((k === 'S' || k === 'G') && ASK_SURE) { var c = app.querySelector('[data-sure="' + (k === 'S' ? '1' : '0') + '"]'); if (c) { e.preventDefault(); c.click(); } return; }
       if ('ABCDE'.indexOf(k) >= 0 && k.length === 1) { var b = app.querySelector('[data-opt="' + k + '"]:not(:disabled)'); if (b) { e.preventDefault(); b.click(); } }
       else if (e.key === 'Enter' || e.key === 'ArrowRight') { var n = app.querySelector('[data-next]'); if (n) { e.preventDefault(); n.click(); } }
       else if (e.key === 'ArrowLeft') { var p = app.querySelector('[data-prev]:not(:disabled)'); if (p) { e.preventDefault(); p.click(); } }
     });
+    if (MODE === 'drill') {
+      var pill = document.getElementById('sxPace');
+      if (pill) setInterval(function () {
+        if (finished || state[i].done || viewIdx !== i) { pill.classList.remove('warn'); return; }
+        var t = secondsOn(i); pill.querySelector('span').textContent = t + 's / ' + PACE + 's';
+        pill.classList.toggle('warn', t > PACE);
+      }, 500);
+    }
     if (MODE === 'quiz') {
       startTimer();
       window.addEventListener('beforeunload', function (e) { if (!finished && answered()) { e.preventDefault(); e.returnValue = ''; } });

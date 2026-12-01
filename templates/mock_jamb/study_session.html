@@ -4,14 +4,15 @@
 {% block content %}
 <div class="sx-top">
   <a class="back" href="{{ back_url }}" aria-label="Back"><i class="fas fa-xmark"></i></a>
-  <div class="ttl"><b>{{ title }}</b><small>{{ {'quiz': 'Timed quiz', 'daily': daily_row.day.strftime('%a %d %b') if daily_row else 'Today', 'fix': 'Put it right', 'sprint': 'Quick-fire', 'work': 'Set by your teacher' ~ ((' · due ' ~ work.due_date.strftime('%a %d %b')) if work and work.due_date else '')}.get(mode, 'Practice') }} · <span id="sxCount"></span></small></div>
+  <div class="ttl"><b>{{ title }}</b><small>{{ {'quiz': 'Timed quiz', 'daily': daily_row.day.strftime('%a %d %b') if daily_row else 'Today', 'fix': 'Put it right', 'sprint': 'Quick-fire', 'drill': 'Timed drill · JAMB pace', 'work': 'Set by your teacher' ~ ((' · due ' ~ work.due_date.strftime('%a %d %b')) if work and work.due_date else '')}.get(mode, 'Practice') }} · <span id="sxCount"></span></small></div>
   {% if mode == 'quiz' %}<span class="sx-pill" id="sxTimer" aria-live="off"><i class="fas fa-clock" aria-hidden="true"></i> <span>--:--</span></span>
+  {% elif mode == 'drill' %}<span class="sx-pill" id="sxPace" aria-live="off" title="Time on this question"><i class="fas fa-stopwatch" aria-hidden="true"></i> <span>0s / 40s</span></span>
   {% else %}<span class="sx-pill" id="sxScore" title="Correct so far"><i class="fas fa-check" style="color:#16a34a" aria-hidden="true"></i> <span>0</span></span>{% endif %}
 </div>
 <div class="sx-off" id="sxOff" role="status"><i class="fas fa-wifi" aria-hidden="true"></i> You're offline — keep going; answers are saved on this phone and sent later.</div>
 <div class="sx-prog" aria-hidden="true"><i id="sxBar"></i></div>
 <div id="sxApp" class="sx-card" aria-live="polite"></div>
-<p class="sx-keys">Keyboard: A–D to answer · Enter for next</p>
+<p class="sx-keys">Keyboard: A–D to answer{% if mode not in ('sprint', 'offline') %} · S sure, G guessing{% endif %} · Enter for next</p>
 <script type="application/json" id="sxData">{{ items|tojson }}</script>
 {% endblock %}
 {% block scripts %}
@@ -24,6 +25,7 @@
     'report': url_for('mock_jamb_portal.study_report'), 'explain': url_for('mock_jamb_portal.study_explain'),
     'sync': url_for('mock_jamb_portal.study_sync'), 'fresh': url_for('mock_jamb_portal.study_offline'),
     'again': again_url, 'subject': back_url, 'home': url_for('mock_jamb_portal.study_home'),
+    'progress': url_for('mock_jamb_portal.study_progress') ~ '#speed',
     'done': (url_for('mock_jamb_portal.study_daily_done') if mode == 'daily' else (url_for('mock_jamb_portal.study_work_done', work_id=work.id) if mode == 'work' and work else '')),
     'mistakes': (url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', pick='mistakes', n=20) if subject and mode in ('practice', 'quiz') else '')}
 }|tojson }}</script>

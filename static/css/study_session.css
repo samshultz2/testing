@@ -91,3 +91,14 @@
 .sx-off.on{display:flex}
 @media (max-width:600px){.sx-self{grid-template-columns:1fr}}
 
+
+/* "How sure?" chips (confidence check) */
+.sx-sure{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.2rem 0 .7rem}
+.sx-sure span{font-size:.78rem;font-weight:700;color:#64748b;margin-right:.15rem}
+.sx-sure button{display:inline-flex;align-items:center;gap:.35rem;border:1.5px solid #e2e8f0;background:#fff;color:#475569;border-radius:999px;padding:.32rem .75rem;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;min-height:34px}
+.sx-sure button i{font-size:.85rem;color:#94a3b8}
+.sx-sure button.on{border-color:#16a34a;background:#f0fdf4;color:#166534}.sx-sure button.on i{color:#16a34a}
+.sx-sure button.g.on{border-color:#d97706;background:#fffbeb;color:#92400e}.sx-sure button.g.on i{color:#d97706}
+.sx-sure button:focus-visible{outline:2px solid var(--px);outline-offset:2px}
+.sx-fb small{display:block;font-weight:600;font-size:.82rem;margin-top:.3rem;opacity:.9}
+.sx-pill.warn{background:#fee2e2;color:#b91c1c}

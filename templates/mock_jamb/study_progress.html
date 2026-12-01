@@ -18,7 +18,29 @@
 .pg-sub .bar{grid-column:1 / -1;height:6px;border-radius:99px;background:#eef2f7;overflow:hidden}
 .pg-sub .bar i{display:block;height:100%;border-radius:99px;background:var(--px)}
 .pg-sub small{color:#64748b;font-size:.76rem}
-@media (max-width:600px){.pg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pg-conf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.pg-conf div{border-radius:14px;padding:.7rem .8rem;background:#f8fafc}
+.pg-conf b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.4rem;line-height:1.1}
+.pg-conf span{display:block;font-size:.8rem;font-weight:700;color:#0f172a;margin-top:.15rem}
+.pg-conf small{display:block;font-size:.74rem;color:#64748b;line-height:1.35;margin-top:.15rem}
+.pg-conf .g{background:#f0fdf4}.pg-conf .g b{color:#15803d}
+.pg-conf .a{background:#fffbeb}.pg-conf .a b{color:#b45309}
+.pg-conf .r{background:#fef2f2}.pg-conf .r b{color:#b91c1c}
+.pg-conf .s b{color:#475569}
+.pg-act{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.pg-spd{display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) auto;gap:.3rem .7rem;align-items:center;padding:.5rem 0;border-top:1px solid #eef2f7;font-size:.88rem}
+.pg-spd:first-of-type{border-top:0}
+.pg-spd .tr{position:relative;height:10px;border-radius:99px;background:#eef2f7}
+.pg-spd .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#86efac}
+.pg-spd .tr i.slow{background:#fca5a5}
+.pg-spd .tr em{position:absolute;top:-4px;bottom:-4px;width:2px;background:#0f172a;left:50%}
+.pg-spd b{white-space:nowrap}
+.pg-spd small{grid-column:2 / -1;color:#64748b;font-size:.74rem;margin-top:-.15rem}
+.pg-slow{display:flex;align-items:center;gap:.6rem;padding:.55rem 0;border-top:1px solid #eef2f7}
+.pg-slow:first-child{border-top:0}
+.pg-slow .tx{flex:1;min-width:0}.pg-slow .tx b{display:block;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-slow .tx small{color:#64748b;font-size:.76rem}
+@media (max-width:600px){.pg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-spd{grid-template-columns:minmax(0,1fr) auto}.pg-spd .tr{grid-column:1 / -1;grid-row:2}.pg-spd small{grid-column:1 / -1}}
 </style>{% endblock %}
 {% block content %}
 <header class="sa-bar">
@@ -72,6 +94,46 @@
       {% endfor %}
     </svg>
     <p class="sa-muted" style="margin:.4rem 0 0">Bar colour shows that week's accuracy: green 70%+, amber 50–69%, red below 50%.</p>
+  </section>
+
+  <h2 class="sa-h" id="sure">How sure were you?</h2>
+  <section class="sa-card">
+    {% if conf.said %}
+    <div class="pg-conf">
+      <div class="g"><b>{{ conf.sure_right }}</b><span>Sure and right</span><small>You know these.</small></div>
+      <div class="r"><b>{{ conf.sure_wrong }}</b><span>Sure, but wrong</span><small>Fix these first — something you believe is off.</small></div>
+      <div class="a"><b>{{ conf.lucky }}</b><span>Lucky guesses</span><small>Right, but you weren't sure. They come back sooner.</small></div>
+      <div class="s"><b>{{ conf.guess_wrong }}</b><span>Guessed and wrong</span><small>New to you — the Daily mix brings them back.</small></div>
+    </div>
+    <div class="pg-act">
+      {% if conf.misconception_ids %}<a class="p-btn" href="{{ url_for('mock_jamb_portal.study_sure_wrong') }}"><i class="fas fa-crosshairs" aria-hidden="true"></i> Fix my "sure but wrong" ({{ conf.misconception_ids|length }})</a>{% endif %}
+    </div>
+    <p class="sa-muted" style="margin:.7rem 0 0;font-size:.8rem">From the last 60 days{% if conf.sure_accuracy is not none %} · when you're sure you're right {{ conf.sure_accuracy }}% of the time{% endif %}.</p>
+    {% else %}
+    <p class="sa-muted" style="margin:0">Before you pick an answer, tap <b>Sure</b> or <b>Guessing</b>. We'll show you your lucky guesses and — more useful — the things you're sure of but get wrong.</p>
+    {% endif %}
+  </section>
+
+  <h2 class="sa-h" id="speed">Speed</h2>
+  <section class="sa-card">
+    {% if speed.subjects %}
+    {% for r in speed.subjects %}
+    <div class="pg-spd"><b>{{ r.name }}</b>
+      <span class="tr" aria-hidden="true"><i class="{{ 'slow' if r.median > speed.pace }}" style="width:{{ [100 * r.median / (2 * speed.pace), 100]|min }}%"></i><em></em></span>
+      <b class="{{ 'good' if r.median <= speed.pace else 'bad' }}">{{ r.median }}s</b>
+      <small>{% if r.median > speed.pace %}{{ r.over }}s over JAMB pace{% else %}Within JAMB pace{% endif %} · {{ r.within }}% of questions in {{ speed.pace }}s or less</small></div>
+    {% endfor %}
+    <p class="sa-muted" style="margin:.6rem 0 0;font-size:.8rem">Typical time per question over the last 60 days. JAMB gives about {{ speed.pace }} seconds a question (the line in the middle).</p>
+    {% if speed.slow_topics %}
+    <h3 style="font-size:.9rem;margin:1rem 0 .3rem">Slowest topics — try a timed drill</h3>
+    {% for t in speed.slow_topics %}
+    <div class="pg-slow"><span class="tx"><b>{{ t.subject }} · {{ t.topic }}</b><small>{{ t.median }}s a question · {{ t.timed }} timed</small></span>
+      <a class="p-btn sm" href="{{ url_for('mock_jamb_portal.study_session', subject_id=t.subject_id, mode='drill', topic=t.topic, n=10) }}"><i class="fas fa-stopwatch" aria-hidden="true"></i> Drill</a></div>
+    {% endfor %}
+    {% endif %}
+    {% else %}
+    <p class="sa-muted" style="margin:0">Practise a few sets and we'll show how long you take per question against JAMB's pace of about {{ speed.pace }} seconds, and which topics slow you down.</p>
+    {% endif %}
   </section>
 </main>
 <aside class="sa-side">

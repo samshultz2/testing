@@ -563,6 +563,8 @@ class StudyAnswer(db.Model):
     is_correct = db.Column(db.Boolean, default=False)
     mode = db.Column(db.String(10))              # 'practice' | 'quiz' | 'theory'
     created_at = db.Column(db.DateTime, default=datetime.now, index=True)
+    confident = db.Column(db.Boolean)            # True "sure", False "guessing", None not said
+    seconds = db.Column(db.SmallInteger)         # time spent on the question (practice / quiz)
 
 
 class StudyDaily(db.Model):
@@ -657,6 +659,54 @@ class StudentPushSubscription(db.Model):
 
     def as_subscription_info(self):
         return {'endpoint': self.endpoint, 'keys': {'p256dh': self.p256dh, 'auth': self.auth}}
+
+
+class StudyCard(db.Model):
+    """One flashcard in a student's deck, reviewed on a Leitner schedule
+    (box 1 → back in 1 day, then 3, 7, 14; past box 4 it is mastered).
+
+    kind 'q': a past question to recall without options (a missed question, or
+    an English vocabulary item); kind 'fact': a cloze card from a published
+    topic note ("A **monohybrid** cross gives 3 : 1" → "A _____ cross …").
+    Front / back are kept as written when the card was made."""
+    __tablename__ = 'study_cards'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)
+    subject_id = db.Column(db.Integer, index=True)
+    kind = db.Column(db.String(6), nullable=False)            # 'q' | 'fact'
+    source = db.Column(db.String(10))                         # 'mistake' | 'vocab' | 'note'
+    question_id = db.Column(db.Integer, db.ForeignKey('mock_jamb_questions.id', ondelete='CASCADE'))
+    fact_key = db.Column(db.String(40))                       # sha1 of the fact (kind 'fact')
+    topic = db.Column(db.String(150))
+    front = db.Column(db.Text)
+    back = db.Column(db.Text)
+    box = db.Column(db.Integer, default=0)                    # 0 new / just missed … 5 mastered
+    due = db.Column(db.Date, index=True)
+    reps = db.Column(db.Integer, default=0)
+    lapses = db.Column(db.Integer, default=0)
+    last_at = db.Column(db.DateTime)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+    __table_args__ = (
+        db.UniqueConstraint('student_id', 'question_id', name='unique_study_card_q'),
+        db.UniqueConstraint('student_id', 'fact_key', name='unique_study_card_fact'),
+    )
+
+
+class StudyPlan(db.Model):
+    """A student's study plan for one week (Monday–Sunday): which subject and
+    topic to practise each day. Fixed for the week so it doesn't shift under
+    them; they can rebuild it."""
+    __tablename__ = 'study_plans'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)
+    week = db.Column(db.Date, nullable=False)                 # the Monday
+    items = db.Column(db.Text)                                # JSON list
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+    __table_args__ = (db.UniqueConstraint('student_id', 'week', name='unique_study_plan'),)
 
 
 class TopicNote(db.Model):
