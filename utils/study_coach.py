@@ -284,10 +284,24 @@ def grade(card, knew, today=None):
 
 
 def card_view(c):
+    """A card for the page. Question cards (missed questions, vocabulary) carry
+    their options so the student can answer before flipping; fact cards are a
+    cloze sentence on the front and the full fact on the back."""
+    from models import db, MockJAMBQuestion
     from utils.mathtext import question_html as render
-    return {'id': c.id, 'kind': c.kind, 'source': c.source, 'topic': c.topic or '',
-            'front': str(render(c.front or '')), 'back': str(render(c.back or '')).replace('\n', '<br>'),
-            'box': c.box or 0}
+    from utils.latex_wrap import normalize
+    out = {'id': c.id, 'kind': c.kind, 'source': c.source, 'topic': c.topic or '', 'box': c.box or 0,
+           'front': str(render(normalize(c.front or ''))), 'back': str(render(normalize(c.back or ''))).replace('\n', '<br>'),
+           'options': [], 'correct': '', 'why': ''}
+    q = db.session.get(MockJAMBQuestion, c.question_id) if c.question_id else None
+    if q is not None and q.question_type != 'theory':
+        out['front'] = str(render(normalize(q.question_text or '')))
+        out['options'] = [[L, str(render(normalize(v)))] for L, v in q.options if v and str(v).strip()]
+        out['correct'] = (q.correct_option or '').upper()
+        if q.explanation and q.explanation_source != 'ai':
+            out['why'] = str(render(normalize(q.explanation))).replace('\n', '<br>')
+        out['image'] = q.image_url or ''
+    return out
 
 
 # --------------------------------------------------------------------------- #
@@ -382,12 +396,15 @@ def _done_count(student, item):
     return q.scalar() or 0
 
 
-def plan_view(student, week=None, today=None):
-    """The week with each block's progress and state (done / today / missed / later)."""
+def plan_view(student, week=None, today=None, only_today=False):
+    """The week with each block's progress and state (done / today / missed / later).
+    ``only_today`` counts progress for today's blocks only (the study home)."""
     today = today or _today()
     row, items = plan(student, week)
     out = []
     for it in items:
+        if only_today and it['day'] != today.isoformat():
+            continue
         done = _done_count(student, it)
         need = it['n'] or 1
         if it['kind'] == 'review':

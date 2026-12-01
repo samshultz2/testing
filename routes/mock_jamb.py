@@ -4010,7 +4010,7 @@ def study_home():
         study.record_progress(student, proj)
         from utils import study_coach as sc
         try:
-            plan_today = sc.plan_view(student)['today'] if sc.my_subjects(student) else []
+            plan_today = sc.plan_view(student, only_today=True)['today'] if sc.my_subjects(student) else []
         except Exception:
             db.session.rollback()
             plan_today = []

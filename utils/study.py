@@ -21,6 +21,19 @@ def _norm(name):
     return re.sub(r'[^a-z0-9]', '', (name or '').lower())
 
 
+def _req_memo(name, key, fn):
+    """Compute once per request (the study home asks for the same subject /
+    topic statistics several times). Outside a request: no caching."""
+    from flask import g, has_request_context
+    if not has_request_context():
+        return fn()
+    store = g.__dict__.setdefault('_study_memo', {})
+    k = (name, key)
+    if k not in store:
+        store[k] = fn()
+    return store[k]
+
+
 def usable(subject_id=None):
     """Bank questions a student may study: not tied to one mock, not waiting
     for a missing picture."""
@@ -42,6 +55,10 @@ def subjects_for(student):
     """Subjects with questions to study: the student's own first (English
     leading), then the rest — each with question count, how many they've
     tried and their accuracy."""
+    return [dict(r) for r in _req_memo('subjects_for', student.id, lambda: _subjects_for(student))]
+
+
+def _subjects_for(student):
     from models import db, Subject, StudyAnswer, MockJAMBQuestion as Q
     counts = dict(usable().with_entities(Q.subject_id, func.count(Q.id)).group_by(Q.subject_id).all())
     if not counts:
@@ -112,6 +129,11 @@ def _topic_of(q, maps, coded):
 def topic_stats(student, subject_id):
     """Per topic: questions available, tried, accuracy, weak flag — weakest first
     among those tried."""
+    return [dict(r) for r in _req_memo('topic_stats', (student.id, subject_id),
+                                       lambda: _topic_stats(student, subject_id))]
+
+
+def _topic_stats(student, subject_id):
     from models import db, StudyAnswer, MockJAMBQuestion as Q
     from utils.coded_topics import label_maps, label, NOT_CODED
     maps, coded = label_maps({subject_id})
@@ -354,31 +376,39 @@ def _pick_daily(student, today):
     """Choose today's questions: per subject one due review, one from a weak
     topic, one new (repeating that pattern when the mix is bigger near the
     exam) — topped up with new questions when there's nothing due or weak.
-    Objective only (marked instantly)."""
-    from models import MockJAMBQuestion as Q
+    Objective only (marked instantly).
+
+    Asks the database for a handful of random candidates instead of loading
+    every question id of a subject (a big bank made this take a second)."""
+    from models import MockJAMBQuestion as Q, StudyAnswer
+    from sqlalchemy import func
     from routes.mock_jamb import _bank_query_filter
+    from utils.study_paper import mock_wrong_ids
     rng = random.Random('%s-%s' % (student.id, today.isoformat()))
-    tried = {qid for qid in review_schedule(student)}
+    sched = review_schedule(student)
+    due_all = [qid for _d, qid in sorted((d, q) for q, (d, _s) in sched.items() if d and d <= today)]
+    tried_q = StudyAnswer.query.with_entities(StudyAnswer.question_id).filter_by(student_id=student.id)
     per = daily_per_subject(today)
     chosen = []
     for sub in daily_subjects(student):
         sid = sub['id']
         pool = usable(sid).filter((Q.question_type.is_(None)) | (Q.question_type != 'theory'))
-        pool_ids = {i for (i,) in pool.with_entities(Q.id).all()}
-        if not pool_ids:
-            continue
-        due = [q for q in due_ids(student, sid, today) if q in pool_ids]
-        from utils.study_paper import mock_wrong_ids
-        due += [q for q in mock_wrong_ids(student, sid) if q in pool_ids and q not in due]
+
+        def in_pool(ids):
+            if not ids:
+                return []
+            ok = {i for (i,) in pool.filter(Q.id.in_(ids)).with_entities(Q.id).all()}
+            return [i for i in ids if i in ok]
+
+        def sample(q, n):
+            return [i for (i,) in q.with_entities(Q.id).order_by(func.random()).limit(n).all()]
+
+        due = in_pool(due_all[:200])
+        due += [q for q in in_pool(list(mock_wrong_ids(student, sid))[:200]) if q not in due]
         weak_topics = [r['topic'] for r in topic_stats(student, sid) if r['weak']]
         rng.shuffle(weak_topics)
-        weak = []
-        for t in weak_topics:
-            ids = sorted(i for (i,) in _bank_query_filter(sid, topic=t)(pool).with_entities(Q.id).all())
-            rng.shuffle(ids)
-            weak.append(ids)
-        new = sorted(pool_ids - tried)
-        rng.shuffle(new)
+        weak = [sample(_bank_query_filter(sid, topic=t)(pool), per) for t in weak_topics[:3]]
+        new = sample(pool.filter(~Q.id.in_(tried_q)), per * 2)
         picks, k = [], 0
 
         def take(lst):
@@ -400,8 +430,7 @@ def _pick_daily(student, today):
                     continue
             take(new) or take(due) or any(take(w) for w in weak)
         if len(picks) < per:                                   # everything tried, nothing due: any
-            rest = sorted(pool_ids - set(picks))
-            rng.shuffle(rest)
+            rest = [i for i in sample(pool, per * 3) if i not in picks]
             picks += rest[:per - len(picks)]
         chosen += picks[:per]
     return chosen
@@ -506,7 +535,31 @@ _BASE = 0.4
 _TARGET = 0.8
 
 
+_WEIGHTS = {}
+WEIGHTS_SECONDS = 600
+
+
 def _topic_weights(subject_id):
+    """Share of the bank in each topic (cached 10 min: it only changes when
+    questions are added)."""
+    import time
+    from flask import has_app_context
+    try:
+        from utils.tenant_runtime import current_tenant
+        t = current_tenant() if has_app_context() else None
+        tkey = t.subdomain if t is not None else ''
+    except Exception:
+        tkey = ''
+    k = (tkey, subject_id)
+    hit = _WEIGHTS.get(k)
+    if hit and time.monotonic() - hit[0] < WEIGHTS_SECONDS:
+        return dict(hit[1])
+    w = _topic_weights_now(subject_id)
+    _WEIGHTS[k] = (time.monotonic(), w)
+    return dict(w)
+
+
+def _topic_weights_now(subject_id):
     from models import MockJAMBQuestion as Q
     from utils.coded_topics import label_maps, label
     maps, coded = label_maps({subject_id})

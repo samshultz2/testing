@@ -223,6 +223,8 @@ def _engine_and_session():
         # expire_on_commit=False so returned rows stay readable after the session
         # closes (callers get a detached snapshot).
         _Session = sessionmaker(bind=_engine, expire_on_commit=False, future=True)
+        from sqlalchemy import event as _ev
+        _ev.listen(_Session, 'after_commit', lambda _s: forget_tenants())
     return _engine, _Session
 
 
@@ -346,6 +348,33 @@ def register_tenant(name, subdomain, admin_email=None):
         s.commit()
         s.expunge(t)
         return t
+
+
+# Per-process cache of tenant lookups for request routing: every request used
+# to query the control database just to find its school. Cleared whenever this
+# process commits to the control database; other processes see a change within
+# TENANT_CACHE_SECONDS.
+TENANT_CACHE_SECONDS = 60
+_tenant_cache = {}
+
+
+def forget_tenants():
+    _tenant_cache.clear()
+
+
+def get_tenant_cached(subdomain):
+    """get_tenant() with a short in-process cache (request routing only)."""
+    import time
+    key = (subdomain or '').strip().lower()
+    hit = _tenant_cache.get(key)
+    now = time.monotonic()
+    if hit is not None and now - hit[0] < TENANT_CACHE_SECONDS:
+        return hit[1]
+    t = get_tenant(key)
+    if len(_tenant_cache) > 2000:          # many junk hosts: don't grow without bound
+        _tenant_cache.clear()
+    _tenant_cache[key] = (now, t)
+    return t
 
 
 def get_tenant(subdomain):

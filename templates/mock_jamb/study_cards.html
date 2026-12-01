@@ -4,27 +4,58 @@
 .portal-wrap{max-width:720px}
 .fc-top{display:flex;align-items:center;gap:.6rem;margin:0 0 .7rem}
 .fc-top .bar{flex:1;height:8px;border-radius:99px;background:#e2e8f0;overflow:hidden}
-.fc-top .bar i{display:block;height:100%;width:0;background:var(--px);border-radius:99px;transition:width .25s}
+.fc-top .bar i{display:block;height:100%;width:0;background:var(--px);border-radius:99px;transition:width .3s}
 .fc-top b{font-size:.85rem;color:#475569;font-variant-numeric:tabular-nums;white-space:nowrap}
-.fc-card{position:relative;background:#fff;border-radius:22px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.08);padding:1.3rem 1.2rem 1.1rem;min-height:260px;display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
-.fc-card:focus-visible{box-shadow:0 0 0 3px #c7d2fe,0 10px 30px rgba(15,23,42,.08)}
+
+/* the 3D card: both faces share one grid cell, the back starts turned over */
+.fc-scene{perspective:1400px}
+.fc-card{display:grid;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1);cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;border-radius:22px}
+.fc-card.flipped{transform:rotateY(180deg);cursor:default}
+.fc-card:focus-visible{box-shadow:0 0 0 3px #c7d2fe}
+.fc-face{grid-area:1 / 1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:22px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 12px 32px rgba(15,23,42,.09);padding:1.2rem 1.15rem 1.05rem;min-height:300px;display:flex;flex-direction:column;box-sizing:border-box}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(180deg,#f8fffb,#fff 40%)}
+.fc-scene.in .fc-card{animation:fcIn .38s cubic-bezier(.2,.8,.2,1)}
+.fc-scene.out .fc-card{animation:fcOut .26s ease-in forwards}
+@keyframes fcIn{from{opacity:0;transform:translateX(40px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fcOut{to{opacity:0;transform:translateX(-50px) scale(.96)}}
+.fc-scene.out .fc-card.flipped{animation-name:fcOutFlipped}
+@keyframes fcOutFlipped{from{transform:rotateY(180deg)}to{opacity:0;transform:rotateY(180deg) translateX(50px) scale(.96)}}
+
 .fc-meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
 .fc-meta span{font-size:.7rem;font-weight:800;border-radius:999px;padding:.15rem .55rem;background:#f1f5f9;color:#475569}
 .fc-meta .src-mistake{background:#fee2e2;color:#b91c1c}.fc-meta .src-note{background:#eef2ff;color:#3730a3}.fc-meta .src-vocab{background:#fef3c7;color:#92400e}
-.fc-front{font-size:1.08rem;line-height:1.6;color:#0f172a;overflow-wrap:anywhere}
-.fc-front u{text-decoration-thickness:2px;text-underline-offset:3px}
-.fc-front img{max-width:100%}
-.fc-back{margin-top:1rem;padding-top:1rem;border-top:2px dashed #e2e8f0;font-size:1rem;line-height:1.6;color:#14532d;overflow-wrap:anywhere}
-.fc-back[hidden]{display:none}
+.fc-q{font-size:1.06rem;line-height:1.6;color:#0f172a;overflow-wrap:anywhere}
+.fc-q u{text-decoration-thickness:2px;text-underline-offset:3px}
+.fc-q img,.fc-img{display:block;max-width:100%;max-height:200px;border-radius:10px;margin-top:.5rem}
+.fc-opts{display:grid;gap:.45rem;margin-top:.9rem}
+.fc-opt{display:flex;gap:.6rem;align-items:center;width:100%;text-align:left;border:1.5px solid #e2e8f0;background:#fff;border-radius:14px;padding:.55rem .7rem;font:inherit;font-size:.95rem;color:#0f172a;cursor:pointer;min-height:48px}
+.fc-opt:hover{border-color:#c7d2fe;background:#f8faff}
+.fc-opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;color:#475569}
+.fc-opt.ok{border-color:#16a34a;background:#f0fdf4}.fc-opt.ok .l{background:#16a34a;color:#fff}
+.fc-opt.no{border-color:#dc2626;background:#fef2f2}.fc-opt.no .l{background:#dc2626;color:#fff}
+.fc-back .fc-opt{cursor:default;min-height:42px;font-size:.9rem;padding:.4rem .6rem}
+.fc-back .fc-opt:not(.ok):not(.no){opacity:.55}
+.fc-verdict{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:.95rem;margin:0 0 .6rem}
+.fc-verdict.ok{color:#15803d}.fc-verdict.no{color:#b91c1c}.fc-verdict.nt{color:#475569}
+.fc-why{margin-top:.8rem;padding:.55rem .7rem;border-left:3px solid #c7d2fe;background:#f8fafc;border-radius:0 10px 10px 0;font-size:.88rem;color:#334155;line-height:1.5}
+.fc-ans{font-size:1.04rem;line-height:1.6;color:#14532d;overflow-wrap:anywhere}
 .fc-hint{margin-top:auto;padding-top:1rem;text-align:center;font-size:.8rem;color:#94a3b8;font-weight:700}
-.fc-acts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}
-.fc-acts .p-btn{min-height:52px;font-size:1rem}
+.fc-acts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem;transition:opacity .25s,transform .25s}
+.fc-acts.wait{opacity:0;transform:translateY(8px);pointer-events:none}
+.fc-acts .p-btn{min-height:54px;font-size:1rem}
 .fc-acts .no{background:#fff;color:#b91c1c;border:1.5px solid #fecaca}
 .fc-acts .yes{background:#16a34a}
+.fc-acts .pref{box-shadow:0 0 0 3px rgba(22,163,74,.25)}
+.fc-acts .no.pref{box-shadow:0 0 0 3px rgba(220,38,38,.2)}
 .fc-done{text-align:center;padding:1.6rem 1rem}
 .fc-done .big{font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:700;color:#0f172a}
 .fc-boxes{display:flex;justify-content:center;gap:.35rem;margin:.6rem 0 0;flex-wrap:wrap}
 .fc-boxes span{font-size:.72rem;font-weight:700;color:#64748b;background:#f1f5f9;border-radius:999px;padding:.15rem .5rem}
+@media (prefers-reduced-motion:reduce){
+  .fc-card{transition:none}
+  .fc-scene.in .fc-card,.fc-scene.out .fc-card{animation:fcFade .2s ease}
+  @keyframes fcFade{from{opacity:.2}to{opacity:1}}
+}
 </style>{% endblock %}
 {% block content %}
 <header class="sa-bar">
@@ -34,13 +65,13 @@
 
 {% if cards %}
 <div class="fc-top"><span class="bar" aria-hidden="true"><i id="fcBar"></i></span><b id="fcCount">1 of {{ cards|length }}</b></div>
-<div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="Flashcard — tap to show the answer">
-  <div class="fc-meta" id="fcMeta"></div>
-  <div class="fc-front" id="fcFront"></div>
-  <div class="fc-back" id="fcBack" hidden></div>
-  <div class="fc-hint" id="fcHint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Tap to show the answer</div>
+<div class="fc-scene" id="fcScene">
+  <div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="Flashcard — tap to turn it over">
+    <section class="fc-face fc-front" id="fcFront" aria-hidden="false"></section>
+    <section class="fc-face fc-back" id="fcBack" aria-hidden="true"></section>
+  </div>
 </div>
-<div class="fc-acts" id="fcActs" hidden>
+<div class="fc-acts wait" id="fcActs">
   <button type="button" class="p-btn no" data-knew="0"><i class="fas fa-rotate-left" aria-hidden="true"></i> Didn't know</button>
   <button type="button" class="p-btn yes" data-knew="1"><i class="fas fa-check" aria-hidden="true"></i> Knew it</button>
 </div>
@@ -49,7 +80,7 @@
   <p class="sa-muted" style="margin:.3rem 0 1rem">Done for today. Cards you knew come back later; the ones you didn't, tomorrow.</p>
   <a class="p-btn" href="{{ url_for('mock_jamb_portal.study_home') }}"><i class="fas fa-house" aria-hidden="true"></i> Back to study</a>
 </div>
-<p class="sa-muted" style="text-align:center;font-size:.78rem;margin:.9rem 0 0">Space to flip · ← didn't know · → knew it</p>
+<p class="sa-muted" style="text-align:center;font-size:.78rem;margin:.9rem 0 0">Tap an answer or the card to turn it · A–D to answer · ← didn't know · → knew it</p>
 <script type="application/json" id="fcData">{{ cards|tojson }}</script>
 {% else %}
 <div class="sa-card fc-done">
@@ -74,46 +105,88 @@
   var cards = JSON.parse(document.getElementById('fcData').textContent);
   var GRADE = {{ url_for('mock_jamb_portal.study_card_grade', card_id=0)|tojson }}.replace(/0$/, '');
   var csrf = document.querySelector('meta[name=csrf-token]').content;
-  var i = 0, flipped = false, knew = 0, busy = false;
+  var i = 0, flipped = false, knew = 0, busy = false, picked = null;
   var el = function (id) { return document.getElementById(id); };
+  var card = el('fcCard'), scene = el('fcScene'), front = el('fcFront'), back = el('fcBack'), acts = el('fcActs');
   var LABEL = {mistake: 'You missed this', note: 'Key fact', vocab: 'Vocabulary'};
   function esc(t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
+  function meta(c) {
+    return '<div class="fc-meta"><span class="src-' + c.source + '">' + (LABEL[c.source] || 'Card') + '</span>' + (c.topic ? '<span>' + esc(c.topic) + '</span>' : '') + '</div>';
+  }
+  function opts(c, onBack) {
+    if (!c.options.length) return '';
+    return '<div class="fc-opts">' + c.options.map(function (o) {
+      var cls = '';
+      if (onBack) cls = o[0] === c.correct ? ' ok' : (o[0] === picked ? ' no' : '');
+      return '<' + (onBack ? 'div' : 'button type="button" data-opt="' + o[0] + '"') + ' class="fc-opt' + cls + '"><span class="l">' + o[0] + '</span><span>' + o[1] + '</span></' + (onBack ? 'div' : 'button') + '>';
+    }).join('') + '</div>';
+  }
   function show() {
-    var c = cards[i];
-    el('fcMeta').innerHTML = '<span class="src-' + c.source + '">' + (LABEL[c.source] || 'Card') + '</span>' + (c.topic ? '<span>' + esc(c.topic) + '</span>' : '');
-    el('fcFront').innerHTML = c.front; el('fcBack').innerHTML = c.back;
-    el('fcBack').hidden = true; el('fcActs').hidden = true; el('fcHint').hidden = false; flipped = false;
+    var c = cards[i]; picked = null; flipped = false;
+    card.classList.remove('flipped');
+    front.innerHTML = meta(c) + '<div class="fc-q">' + c.front + '</div>' + (c.image ? '<img class="fc-img" src="' + esc(c.image) + '" alt="Figure" loading="lazy" referrerpolicy="no-referrer">' : '') + opts(c, false)
+      + '<div class="fc-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> ' + (c.options.length ? 'Pick an answer, or tap the card to see it' : 'Tap to turn the card over') + '</div>';
+    back.innerHTML = '';
+    front.setAttribute('aria-hidden', 'false'); back.setAttribute('aria-hidden', 'true');
+    acts.classList.add('wait');
+    acts.querySelectorAll('.pref').forEach(function (b) { b.classList.remove('pref'); });
     el('fcCount').textContent = (i + 1) + ' of ' + cards.length;
     el('fcBar').style.width = (100 * i / cards.length) + '%';
-    if (window.renderMath) window.renderMath(el('fcCard'));
+    scene.classList.remove('out'); void scene.offsetWidth; scene.classList.add('in');
+    if (window.renderMath) window.renderMath(front);
   }
   function flip() {
     if (flipped) return;
-    flipped = true; el('fcBack').hidden = false; el('fcActs').hidden = false; el('fcHint').hidden = true;
-    if (window.renderMath) window.renderMath(el('fcBack'));
-    el('fcActs').querySelector('.yes').focus({preventScroll: true});
+    var c = cards[i];
+    flipped = true;
+    var verdict = '';
+    if (c.options.length) {
+      verdict = picked == null ? '<p class="fc-verdict nt"><i class="fas fa-eye"></i> The answer is ' + esc(c.correct) + '</p>'
+        : picked === c.correct ? '<p class="fc-verdict ok"><i class="fas fa-circle-check"></i> Right — ' + esc(c.correct) + '</p>'
+        : '<p class="fc-verdict no"><i class="fas fa-circle-xmark"></i> You chose ' + esc(picked) + ' — the answer is ' + esc(c.correct) + '</p>';
+    }
+    back.innerHTML = meta(c) + (c.options.length
+        ? verdict + '<div class="fc-q" style="font-size:.95rem;color:#475569">' + c.front + '</div>' + opts(c, true) + (c.why ? '<div class="fc-why"><b>Why:</b> ' + c.why + '</div>' : '')
+        : '<div class="fc-ans">' + c.back + '</div>');
+    front.setAttribute('aria-hidden', 'true'); back.setAttribute('aria-hidden', 'false');
+    card.classList.add('flipped');
+    if (window.renderMath) window.renderMath(back);
+    acts.classList.remove('wait');
+    if (picked != null) acts.querySelector(picked === c.correct ? '.yes' : '.no').classList.add('pref');
+    setTimeout(function () { acts.querySelector(picked != null && picked !== c.correct ? '.no' : '.yes').focus({preventScroll: true}); }, 300);
   }
   function grade(k) {
     if (!flipped || busy) return;
     busy = true;
     var c = cards[i];
     if (k) knew++;
-    fetch(GRADE + c.id, {method: 'POST', credentials: 'same-origin',
+    var sent = fetch(GRADE + c.id, {method: 'POST', credentials: 'same-origin',
       headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf, 'X-Requested-With': 'fetch'},
-      body: JSON.stringify({knew: k ? 1 : 0})}).catch(function () {}).then(function () {
-      busy = false; i++;
-      if (i < cards.length) show();
-      else {
-        el('fcCard').hidden = true; el('fcActs').hidden = true; el('fcDone').hidden = false;
-        el('fcBar').style.width = '100%'; el('fcCount').textContent = 'Done';
-        el('fcScore').textContent = knew + ' / ' + cards.length;
-      }
-    });
+      body: JSON.stringify({knew: k ? 1 : 0})}).catch(function () {});
+    scene.classList.remove('in'); void scene.offsetWidth; scene.classList.add('out');
+    acts.classList.add('wait');
+    setTimeout(function () {
+      sent.then(function () {
+        busy = false; i++;
+        if (i < cards.length) show();
+        else {
+          scene.hidden = true; acts.hidden = true; el('fcDone').hidden = false;
+          el('fcBar').style.width = '100%'; el('fcCount').textContent = 'Done';
+          el('fcScore').textContent = knew + ' / ' + cards.length;
+        }
+      });
+    }, 240);
   }
-  el('fcCard').addEventListener('click', flip);
-  el('fcActs').addEventListener('click', function (e) { var b = e.target.closest('[data-knew]'); if (b) grade(b.getAttribute('data-knew') === '1'); });
+  card.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-opt]');
+    if (o && !flipped) { picked = o.getAttribute('data-opt'); flip(); return; }
+    if (!flipped) flip();
+  });
+  acts.addEventListener('click', function (e) { var b = e.target.closest('[data-knew]'); if (b) grade(b.getAttribute('data-knew') === '1'); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === ' ' || e.key === 'Enter') { if (!flipped) { e.preventDefault(); flip(); } }
+    var k = (e.key || '').toUpperCase();
+    if (!flipped && 'ABCDE'.indexOf(k) >= 0 && k.length === 1 && cards[i].options.some(function (o) { return o[0] === k; })) { picked = k; flip(); return; }
+    if (e.key === ' ' || e.key === 'Enter') { if (!flipped && e.target.closest && !e.target.closest('button')) { e.preventDefault(); flip(); } }
     else if (e.key === 'ArrowRight') grade(true);
     else if (e.key === 'ArrowLeft') grade(false);
   });

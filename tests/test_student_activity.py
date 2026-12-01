@@ -152,3 +152,11 @@ def test_purging_a_student_clears_study_and_portal_records(app, auth_client):
         db.session.delete(rep)
         MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
         db.session.delete(db.session.get(Subject, sid)); db.session.commit()
+
+
+def test_scanner_paths_get_a_plain_404(app):
+    c = app.test_client()
+    for p in ('/.git/HEAD', '/.git/index', '/.env', '/wp-login.php', '/vendor/phpunit/x', '/admin/config.php'):
+        r = c.get(p)
+        assert r.status_code == 404 and r.data == b'Not found', p
+    assert c.get('/login').status_code == 200          # real pages unaffected

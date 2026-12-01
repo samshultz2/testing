@@ -395,9 +395,12 @@ def create_app(config_class=None):
     # Multi-tenancy: resolve host -> school -> database engine BEFORE anything
     # else, so every downstream gate and query sees the right tenant. No-op when
     # MULTI_TENANT is off (single-school mode — current behaviour unchanged).
-    from utils.tenant_runtime import route_tenant, enforce_billing
+    from utils.tenant_runtime import route_tenant, enforce_billing, block_probes
     from routes.marketing import serve_marketing_home
     app.before_request(route_tenant)
+    # Scanner paths (/.git/HEAD, /wp-login.php …) get a bare 404 before anything
+    # else runs — no rate-limit bookkeeping, school lookup or session work.
+    app.before_request_funcs.setdefault(None, []).insert(0, block_probes)
 
     # Backfill any class-arm assignment left without a branch to the default
     # branch (once per tenant engine), so unbranched arms don't disappear when a

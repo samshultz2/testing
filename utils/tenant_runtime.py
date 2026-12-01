@@ -82,6 +82,26 @@ def subdomain_from_host(host, base_domain=''):
     return None
 
 
+# Paths that only vulnerability scanners ask for (no page here ever lives under
+# them). Answered with a bare 404 before any database work — they used to cost
+# a full school lookup each (``GET /.git/HEAD`` showing as a slow query).
+_PROBE_PREFIXES = ('/.git', '/.env', '/.svn', '/.hg', '/.aws', '/.ssh', '/.docker', '/.vscode', '/.idea',
+                   '/.ds_store', '/wp-', '/wordpress', '/xmlrpc', '/cgi-bin', '/phpmyadmin', '/pma',
+                   '/vendor/phpunit', '/actuator', '/boaform', '/owa/', '/autodiscover', '/server-status')
+_PROBE_SUFFIXES = ('.php', '.asp', '.aspx', '.jsp', '.cgi', '.bak', '.sql', '.env', '.ini', '.yml', '.yaml')
+
+
+def block_probes():
+    """before_request (first): 404 scanner paths without touching a database."""
+    p = (request.path or '').lower()
+    if p.startswith('/.well-known'):
+        return None
+    if p.startswith(_PROBE_PREFIXES) or p.endswith(_PROBE_SUFFIXES):
+        from flask import Response
+        return Response('Not found', status=404, mimetype='text/plain')
+    return None
+
+
 def route_tenant():
     """before_request: resolve host -> tenant -> engine and bind it for this
     request. No-op when MULTI_TENANT is off."""
@@ -98,7 +118,7 @@ def route_tenant():
             return None
     elif sub in cfg.get('RESERVED_SUBDOMAINS', set()):
         return None            # platform host (marketing / registration) — no school
-    t = tenancy.get_tenant(sub)
+    t = tenancy.get_tenant_cached(sub)
     if t is None or t.status != 'active' or not t.database_url:
         abort(404)             # unknown or not-yet-active school
     g.tenant = t
