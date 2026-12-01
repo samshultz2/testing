@@ -43,8 +43,10 @@ SLIP_OPTIONS = [
     ('progress', 'Progress across mocks'), ('note', 'Teacher’s note & next steps'),
     ('bands', 'Score bands key'), ('signatures', 'Signatures'),
     ('disclaimer', '“Not an official JAMB result” line'), ('printed_on', 'Printed-on date'),
+    ('watermark', 'Watermark — faint school logo (colour only)'),
 ]
-SLIP_FLAGS = tuple(p for p, _ in SLIP_OPTIONS)
+TOC_OPTION = ('toc', 'Contents page (names link to their page)')
+SLIP_FLAGS = tuple(p for p, _ in SLIP_OPTIONS) + ('toc',)
 
 TOPICS_PER_SUBJECT = 5
 
@@ -641,7 +643,7 @@ def _header(c, F, P, school, exam, opts, L, R, top):
     return top - h - 8
 
 
-def _title_band(c, F, P, exam, L, R, y):
+def _title_band(c, F, P, exam, L, R, y, label='MOCK UTME  ·  STATEMENT OF RESULT'):
     h = 27
     c.setFillColor(P.primary)
     c.roundRect(L, y - h, R - L, h, 7, stroke=0, fill=1)
@@ -649,7 +651,7 @@ def _title_band(c, F, P, exam, L, R, y):
         c.setFillColor(P.primary_dk)
         c.roundRect(R - 200, y - h, 200, h, 7, stroke=0, fill=1)
         c.rect(R - 200, y - h, 10, h, stroke=0, fill=1)
-    _spaced(c, L + 13, y - 17.5, 'MOCK UTME  ·  STATEMENT OF RESULT', F['b'], 9.6, colors.white, 1.3)
+    _spaced(c, L + 13, y - 17.5, label, F['b'], 9.6, colors.white, 1.3)
     parts = [exam.display_name]
     if exam.session:
         parts.append(exam.session.name)
@@ -1171,7 +1173,8 @@ def _signatures(c, F, P, signers, L, R, y):
         c.drawRightString(lx + w, y - 9, 'Signature & date')
 
 
-def draw_page(c, s, exam, school, opts=None, signers='both', bw=False, issued=None, page=None, pages=None):
+def draw_page(c, s, exam, school, opts=None, signers='both', bw=False, issued=None, page=None, pages=None,
+              toc_link=False):
     F = _fonts()
     P = _Pal(bw)
     PW, PH = A4
@@ -1204,7 +1207,11 @@ def draw_page(c, s, exam, school, opts=None, signers='both', bw=False, issued=No
         y -= 16
     if sig:
         _signatures(c, F, P, signers, L, R, 24 + 30)
-    # footer
+    _footer(c, F, school, opts, issued, page, pages, L, R, toc_link=toc_link)
+    _watermark(c, school, opts, bw)
+
+
+def _footer(c, F, school, opts, issued, page, pages, L, R, toc_link=False):
     c.setStrokeColor(LINE)
     c.setLineWidth(0.5)
     c.line(L, 30, R, 30)
@@ -1215,9 +1222,190 @@ def draw_page(c, s, exam, school, opts=None, signers='both', bw=False, issued=No
         bits.append('Mock examination result prepared by %s — not an official JAMB result.' % (school.get('name') or 'the school'))
     if _on(opts, 'printed_on') and issued:
         bits.append('Printed %s' % issued.strftime('%d %b %Y').lstrip('0'))
-    c.drawString(L, 20, _clip('  ·  '.join(bits), F['r'], 6.2, R - L - 60))
+    right_w = 60 + (78 if toc_link else 0)
+    c.drawString(L, 20, _clip('  ·  '.join(bits), F['r'], 6.2, R - L - right_w))
+    x = R
     if page and pages:
-        c.drawRightString(R, 20, 'Page %d of %d' % (page, pages))
+        txt = 'Page %d of %d' % (page, pages)
+        c.drawRightString(R, 20, txt)
+        x = R - stringWidth(txt, F['r'], 6.2) - 10
+    if toc_link:
+        txt = 'Back to contents'
+        w = stringWidth(txt, F['sb'], 6.2)
+        c.setFillColor(PRIMARY)
+        c.setFont(F['sb'], 6.2)
+        c.drawRightString(x, 20, txt)
+        c.linkRect('', 'contents', (x - w - 2, 16, x + 2, 28), relative=0, thickness=0)
+
+
+_WM_CACHE = {}
+
+
+def _watermark(c, school, opts, bw):
+    """A faint, grey school logo across the middle of the page, drawn on top so
+    the white cards don't hide it. Off in black & white (photocopies badly)."""
+    if bw or not (opts or {}).get('watermark', True):
+        return
+    path = (school or {}).get('logo_path')
+    if not path or not os.path.exists(path):
+        return
+    try:
+        key = (path, os.path.getmtime(path))
+        ir = _WM_CACHE.get(key)
+        if ir is None:
+            from reportlab.lib.utils import ImageReader
+            from utils.mock_waec_pdf import _faint_logo_image
+            ir = ImageReader(_faint_logo_image(path, strength=0.075))
+            _WM_CACHE.clear()
+            _WM_CACHE[key] = ir
+        iw, ih = ir.getSize()
+        PW, PH = A4
+        size = 330
+        sc = min(size / iw, size / ih)
+        w, h = iw * sc, ih * sc
+        c.drawImage(ir, (PW - w) / 2, (PH - h) / 2 - 20, w, h, mask='auto')
+    except Exception:
+        pass
+
+
+# ---------------------------------------------------------------------------
+# contents page (whole-exam PDF)
+# ---------------------------------------------------------------------------
+
+TOC_FIRST, TOC_NEXT, TOC_ROW = 27, 37, 19
+
+
+def toc_pages(n):
+    if n <= TOC_FIRST:
+        return 1
+    return 1 + -(-(n - TOC_FIRST) // TOC_NEXT)
+
+
+def _toc_tiles(c, F, P, slips, L, R, y):
+    tot = [s['total'] for s in slips]
+    n = len(tot)
+    tiles = [('STUDENTS', str(n), 'in this PDF'),
+             ('CLASS AVERAGE', '%d' % round(slips[0]['avg']) if slips else '—', 'out of 400'),
+             ('HIGHEST SCORE', str(max(tot)) if tot else '—', 'out of 400'),
+             ('SCORED 200+', str(sum(1 for t in tot if t >= 200)), '%d%% of these students' % round(100 * sum(1 for t in tot if t >= 200) / max(1, n)))]
+    gap, h = 7, 42
+    w = (R - L - gap * 3) / 4
+    for i, (lab, val, sub) in enumerate(tiles):
+        x = L + i * (w + gap)
+        c.setFillColor(colors.white)
+        c.setStrokeColor(LINE)
+        c.setLineWidth(0.6)
+        c.roundRect(x, y - h, w, h, 8, stroke=1, fill=1)
+        _spaced(c, x + 9, y - 12, lab, F['sb'], 5.8, MUTED, 0.9)
+        c.setFillColor(INK)
+        c.setFont(F['xb'], 14)
+        c.drawString(x + 9, y - 27.5, val)
+        c.setFont(F['r'], 6.4)
+        c.setFillColor(MUTED)
+        c.drawString(x + 9, y - 36.5, sub)
+    return y - h - 12
+
+
+def _draw_toc(c, slips, exam, school, opts, bw, issued, total_pages, first_page):
+    F = _fonts()
+    P = _Pal(bw)
+    PW, PH = A4
+    L, R = 30, PW - 30
+    school = school or {}
+    n = len(slips)
+    npages = toc_pages(n)
+    cols = [('#', 22, 'c'), ('STUDENT', 0, 'l'), ('STUDENT ID', 78, 'l'), ('CLASS', 64, 'l'),
+            ('SCORE', 50, 'c'), ('BAND', 84, 'c'), ('POSITION', 52, 'c'), ('PAGE', 38, 'c')]
+    fixed = sum(w for _, w, _ in cols)
+    cols = [(t, w or (R - L - fixed), k) for t, w, k in cols]
+    idx = 0
+    for pg in range(npages):
+        if pg == 0:
+            c.bookmarkPage('contents')
+            c.addOutlineEntry('Contents', 'contents', level=0)
+            y = _header(c, F, P, school, exam, opts, L, R, PH - 24)
+            y = _title_band(c, F, P, exam, L, R, y, 'MOCK UTME  ·  CONTENTS')
+            y = _toc_tiles(c, F, P, slips, L, R, y)
+            c.setFont(F['r'], 7)
+            c.setFillColor(MUTED)
+            c.drawString(L, y - 4, 'Tap or click a name to go to that student’s result. Each result page links back here.')
+            y -= 14
+            rows = TOC_FIRST
+        else:
+            y = _title_band(c, F, P, exam, L, R, PH - 30, 'MOCK UTME  ·  CONTENTS (CONTINUED)')
+            rows = TOC_NEXT
+        # header row
+        hh = 17
+        c.setFillColor(P.primary_soft)
+        c.roundRect(L, y - hh, R - L, hh, 5, stroke=0, fill=1)
+        x = L
+        for t, w, k in cols:
+            if k == 'l':
+                _spaced(c, x + 8, y - 11.3, t, F['sb'], 6, P.primary_dk, 0.8)
+            else:
+                _spaced(c, x + w / 2, y - 11.3, t, F['sb'], 6, P.primary_dk, 0.8, 'center')
+            x += w
+        y -= hh
+        for _r in range(rows):
+            if idx >= n:
+                break
+            s = slips[idx]
+            st = s['student']
+            top = y
+            if idx % 2 == 1:
+                c.setFillColor(colors.HexColor('#FAFBFC') if not bw else colors.white)
+                c.rect(L, y - TOC_ROW, R - L, TOC_ROW, stroke=0, fill=1)
+            c.setStrokeColor(colors.HexColor('#EEF0F3'))
+            c.setLineWidth(0.5)
+            c.line(L, y - TOC_ROW, R, y - TOC_ROW)
+            mid = y - TOC_ROW / 2 - 2.6
+            page_no = first_page + idx
+            x = L
+            for t, w, k in cols:
+                if t == '#':
+                    c.setFont(F['r'], 7)
+                    c.setFillColor(FAINT)
+                    c.drawCentredString(x + w / 2, mid, str(idx + 1))
+                elif t == 'STUDENT':
+                    name = ' '.join(p for p in ((st.surname or '').upper(), st.first_name or '', st.middle_name or '') if p)
+                    c.setFont(F['sb'], 8)
+                    c.setFillColor(P.primary if not bw else INK)
+                    c.drawString(x + 8, mid, _clip(name, F['sb'], 8, w - 14))
+                elif t == 'STUDENT ID':
+                    c.setFont(F['r'], 7.4)
+                    c.setFillColor(BODY)
+                    c.drawString(x + 8, mid, _clip(st.student_id or '', F['r'], 7.4, w - 12))
+                elif t == 'CLASS':
+                    c.setFont(F['r'], 7.4)
+                    c.setFillColor(BODY)
+                    c.drawString(x + 8, mid, _clip(s.get('klass') or '—', F['r'], 7.4, w - 12))
+                elif t == 'SCORE':
+                    c.setFont(F['xb'], 8.6)
+                    c.setFillColor(INK)
+                    c.drawCentredString(x + w / 2, mid - 0.3, str(s['total']))
+                elif t == 'BAND':
+                    soft, strong = P.level(s['band'])
+                    bw_ = stringWidth(s['band'], F['sb'], 6.2) + 12
+                    c.setFillColor(soft)
+                    c.roundRect(x + (w - bw_) / 2, mid - 3, bw_, 11, 5.5, stroke=0, fill=1)
+                    c.setFillColor(strong)
+                    c.setFont(F['sb'], 6.2)
+                    c.drawCentredString(x + w / 2, mid - 0.2, s['band'])
+                elif t == 'POSITION':
+                    c.setFont(F['m'], 7.6)
+                    c.setFillColor(BODY)
+                    c.drawCentredString(x + w / 2, mid, _ordinal(s['rank']) if s['rank'] else '—')
+                elif t == 'PAGE':
+                    c.setFont(F['b'], 8)
+                    c.setFillColor(P.primary if not bw else INK)
+                    c.drawCentredString(x + w / 2, mid, str(page_no))
+                x += w
+            c.linkRect('', 's%d' % st.id, (L, top - TOC_ROW, R, top), relative=0, thickness=0)
+            y -= TOC_ROW
+            idx += 1
+        _footer(c, F, school, opts, issued, pg + 1, total_pages, L, R)
+        _watermark(c, school, opts, bw)
+        c.showPage()
 
 
 def render(slips, exam, school, opts=None, signers='both', bw=False):
@@ -1236,10 +1424,15 @@ def render(slips, exam, school, opts=None, signers='both', bw=False):
         c.setFont(F['sb'], 12)
         c.drawCentredString(A4[0] / 2, A4[1] / 2, 'No results yet for this exam.')
         c.showPage()
+    toc = len(slips) > 1 and (opts or {}).get('toc', True)
+    front = toc_pages(len(slips)) if toc else 0
+    total = front + len(slips)
+    if toc:
+        _draw_toc(c, slips, exam, school, opts, bw, issued, total, front + 1)
     for i, s in enumerate(slips, 1):
         c.bookmarkPage('s%d' % s['student'].id)
         c.addOutlineEntry(s['student'].full_name, 's%d' % s['student'].id, level=0)
-        draw_page(c, s, exam, school, opts, signers, bw, issued, i, len(slips))
+        draw_page(c, s, exam, school, opts, signers, bw, issued, front + i, total, toc_link=toc)
         c.showPage()
     c.save()
     buf.seek(0)

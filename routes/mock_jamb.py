@@ -412,14 +412,15 @@ def _slip_signers():
 
 
 def _slip_preview(exam, title, pdf_url, show_order):
-    from utils.mock_jamb_slip import SLIP_OPTIONS, jamb_logo_url
+    from utils.mock_jamb_slip import SLIP_OPTIONS, TOC_OPTION, jamb_logo_url
     from utils.access_control import is_read_only, exam_student_scope
     try:
         can_logo = not is_read_only() and exam_student_scope() is None
     except Exception:
         can_logo = True
     return render_template('mock_jamb/result_preview.html', exam=exam, title=title, show_cols=False,
-                           show_signers=True, show_order=show_order, options=SLIP_OPTIONS,
+                           show_signers=True, show_order=show_order,
+                           options=([TOC_OPTION] if show_order else []) + list(SLIP_OPTIONS),
                            jamb_logo_url=jamb_logo_url(), can_logo=can_logo, pdf_url=pdf_url,
                            back_url=url_for('mock_jamb.view_exam', exam_id=exam.id))
 

@@ -166,10 +166,22 @@ def test_single_and_all_results_pdf(app, demo, auth_client):
               'English Language', 'Mathematics', 'not an official JAMB result', 'PROGRESS ACROSS MOCKS'):
         assert s in text, s
     r = auth_client.get('/mock-jamb/exam/%d/results/print' % eid)
-    assert r.status_code == 200 and 'Order of pages' in r.get_data(as_text=True)
-    r = auth_client.get('/mock-jamb/exam/%d/results.pdf?order=rank&topics=0&bw=1&signers=none' % eid)
+    page = r.get_data(as_text=True)
+    assert r.status_code == 200 and 'Order of pages' in page
+    assert 'Contents page (names link to their page)' in page
+    # contents page first (on by default), each name links to that student's page
+    r = auth_client.get('/mock-jamb/exam/%d/results.pdf?order=rank' % eid)
     doc, text = _text(r.data)
-    assert len(doc) == len(sids) and 'TOPICS TO WORK ON' not in text
+    assert len(doc) == len(sids) + 1 and 'CONTENTS' in doc[0].get_text()
+    links = doc[0].get_links()
+    assert len(links) == len(sids) and [l['page'] for l in links] == list(range(1, len(sids) + 1))
+    top = doc[1].get_text()
+    assert 'OKAFOR' in top and 'Back to contents' in top and 'Page 2 of %d' % (len(sids) + 1) in top
+    assert [l['page'] for l in doc[1].get_links()] == [0]
+    # options: no contents page, no topics, black & white, no signatures
+    r = auth_client.get('/mock-jamb/exam/%d/results.pdf?order=rank&toc=0&topics=0&bw=1&signers=none' % eid)
+    doc, text = _text(r.data)
+    assert len(doc) == len(sids) and 'TOPICS TO WORK ON' not in text and 'Back to contents' not in text
     assert 'Page 1 of %d' % len(sids) in text
     # a student with no result in this exam
     other = auth_client.get('/mock-jamb/exam/%d/student/999999/result.pdf' % eid)
@@ -206,3 +218,36 @@ def test_jamb_logo_upload_and_remove(app, demo, auth_client):
     auth_client.post('/mock-jamb/jamb-logo/remove', data={'_csrf_token': auth_csrf(auth_client)})
     with app.test_request_context():
         assert jamb_logo_path() is None
+
+
+def test_watermark_uses_school_logo_and_toc_paging(app, demo):
+    """A faint school-logo watermark on every page (not in black & white), and
+    the contents runs onto more pages for a big class."""
+    import os
+    from PIL import Image
+    from utils.mock_jamb_slip import build_slips, render, toc_pages, TOC_FIRST, TOC_NEXT
+    assert toc_pages(1) == 1 and toc_pages(TOC_FIRST) == 1 and toc_pages(TOC_FIRST + 1) == 2
+    assert toc_pages(TOC_FIRST + TOC_NEXT + 1) == 3
+    eid, sids = demo
+    with app.test_request_context():
+        from utils.school import logo_rel, school_profile
+        lp = os.path.join(app.root_path, 'static', logo_rel())
+        made = not os.path.exists(lp)
+        if made:
+            os.makedirs(os.path.dirname(lp), exist_ok=True)
+            Image.new('RGBA', (80, 80), (12, 74, 140, 255)).save(lp)
+        try:
+            import fitz
+            ex = db.session.get(MockJAMBExam, eid)
+            slips = build_slips(ex)
+            def images(**kw):
+                doc = fitz.open(stream=render(slips, ex, school_profile(), **kw).getvalue(), filetype='pdf')
+                return [len(p.get_images()) for p in doc]
+            with_wm = images(opts={})
+            no_wm = images(opts={'watermark': False})
+            bw = images(opts={}, bw=True)
+            assert all(a == b + 1 for a, b in zip(with_wm, no_wm))     # one extra image per page
+            assert bw == no_wm
+        finally:
+            if made:
+                os.remove(lp)
