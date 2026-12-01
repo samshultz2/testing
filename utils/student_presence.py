@@ -83,6 +83,10 @@ def touch(student_id):
     from models import db, StudentPresence, local_now
     if not student_id:
         return
+    # A page fetched early because the student touched a link (speculation
+    # rules) isn't a visit yet; the real navigation that follows stamps it.
+    if (request.headers.get('Sec-Purpose') or request.headers.get('Purpose') or '').startswith('prefetch'):
+        return
     try:
         now = local_now()
         row = StudentPresence.query.filter_by(student_id=student_id).first()

@@ -154,6 +154,11 @@
             if(!devTok){ devTok=(self.crypto&&crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(16).slice(2)));
                 localStorage.setItem('cbt_dev_tok',devTok); } }catch(e){ devTok=''; }
         window.__cbtDevTok=devTok;
+        // Once per sign-in, not on every page: it only enriches this login's
+        // record (the exam page's own check-in keeps the device marked live), and
+        // a request + location lookup per page costs time on a slow network.
+        var FP_KEY='cbt_fp_sent', FP_ID='{{ session.get("cbt_login_event") or "" }}' || 'x';
+        try{ if(sessionStorage.getItem(FP_KEY)===FP_ID) return; sessionStorage.setItem(FP_KEY, FP_ID); }catch(e){}
         function send(extra){
             var b=new URLSearchParams(Object.assign({
                 _csrf_token:token, client_token:devTok,
@@ -180,6 +185,24 @@
                 function(){ withModel(); }, {timeout:6000, maximumAge:600000});
         } else { withModel(); }
     })();
+    </script>
+    {% endif %}
+    {% if session.get('cbt_student_id') %}
+    {# Slow networks: start loading a page as soon as the student touches its link
+       (Chrome on Android; ignored elsewhere). Only read-only pages are listed —
+       never sign-out, starting a test or opening a mock (that starts its timer). #}
+    <script type="speculationrules" nonce="{{ csp_nonce }}">
+    {"prefetch": [{"where": {"or": [
+        {"href_matches": "/exam/"},
+        {"href_matches": "/exam/mock-jamb/"},
+        {"href_matches": "/exam/:id(\\d+)/result"},
+        {"href_matches": "/exam/mock-jamb/:id(\\d+)/done"},
+        {"href_matches": "/exam/mock-jamb/study"},
+        {"href_matches": "/exam/mock-jamb/study/:sid(\\d+)"},
+        {"href_matches": "/exam/mock-jamb/study/:sid(\\d+)/notes"},
+        {"href_matches": "/exam/mock-jamb/study/:sid(\\d+)/repeats"},
+        {"href_matches": "/exam/mock-jamb/study/:page(cards|progress|plan|daily|leaderboard|paper|settings|novel|fix|sprint|surewrong|offline)"}
+    ]}, "eagerness": "moderate"}]}
     </script>
     {% endif %}
 </body>

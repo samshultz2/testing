@@ -167,3 +167,58 @@ def test_time_limit_uses_the_same_clock_as_the_start_time(app, monkeypatch):
         att.started_at = datetime.datetime.now() - datetime.timedelta(minutes=123)
         db.session.commit()
         assert attempt_expired(att) is True
+
+
+def test_link_prefetch_only_covers_read_only_pages(app):
+    """Pages start loading when a student touches a link — but never sign-out,
+    starting a test or opening a mock (opening a mock starts its timer)."""
+    import json
+    _q, exid, student_id = _setup(app, 'Prefetch ' + uuid.uuid4().hex[:5])
+    c = app.test_client()
+    _portal_login(c, student_id)
+    html = c.get('/exam/').get_data(as_text=True)
+    m = re.search(r'<script type="speculationrules" nonce="[^"]+">(.*?)</script>', html, re.S)
+    assert m, 'rules present, with the page nonce (CSP)'
+    pats = [w['href_matches'] for w in json.loads(m.group(1))['prefetch'][0]['where']['or']]
+
+    def matches(path):
+        for p in pats:
+            rx = '^' + re.sub(r':\w+\(([^)]*)\)', r'(\1)', p) + '$'
+            if re.match(rx, path):
+                return True
+        return False
+
+    for ok in ('/exam/', '/exam/mock-jamb/study', '/exam/mock-jamb/study/12', '/exam/mock-jamb/study/cards',
+               '/exam/mock-jamb/7/done', '/exam/3/result'):
+        assert matches(ok), ok
+    for never in ('/exam/logout', '/exam/mock-jamb/7', '/exam/3/start', '/exam/3/take',
+                  '/exam/mock-jamb/study/12/go', '/exam/mock-jamb/study/paper/start'):
+        assert not matches(never), never
+    assert 'speculationrules' not in app.test_client().get('/exam/login').get_data(as_text=True)
+
+
+def test_prefetched_page_is_not_logged_as_a_visit(app):
+    from models import StudentPresence, Student
+    _q, exid, student_id = _setup(app, 'Presence ' + uuid.uuid4().hex[:5])
+    c = app.test_client()
+    _portal_login(c, student_id)
+    c.get('/exam/mock-jamb/study')
+    with app.app_context():
+        sid = Student.query.filter_by(student_id=student_id).one().id
+        before = StudentPresence.query.filter_by(student_id=sid).one().activity
+    r = c.get('/exam/mock-jamb/study/progress', headers={'Sec-Purpose': 'prefetch'})
+    assert r.status_code == 200
+    with app.app_context():
+        assert StudentPresence.query.filter_by(student_id=sid).one().activity == before
+
+
+def test_class_test_page_and_fingerprint_are_light(app):
+    base = open(os.path.join(ROOT, 'templates/cbt/portal_base.html'), encoding='utf-8').read()
+    assert "sessionStorage.getItem(FP_KEY)===FP_ID" in base           # once per sign-in
+    take = open(os.path.join(ROOT, 'templates/cbt/portal_take.html'), encoding='utf-8').read()
+    assert 'fontawesome/portal/fa-portal.css' in take and 'fontawesome/css/all.min.css' not in take
+    # the paper is captured before inputs are locked (locked inputs aren't posted)
+    i = take.index('function doSubmit(){')
+    body = take[i:take.index('}', take.index('sendPaper(body);', i))]
+    assert body.index('paperBody()') < body.index('lockInputs()')
+    assert 'form.submit()' not in take                                 # never a bare navigation

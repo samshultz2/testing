@@ -7,7 +7,9 @@
 <title>{{ exam.title }} — Exam</title>
 <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
 <link rel="stylesheet" href="{{ bundle_url('css/fonts.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='vendor/fontawesome/css/all.min.css') }}">
+{# Only the icons the student pages use (~13 KB instead of ~170 KB) — scripts/build_portal_icons.py #}
+<link rel="preload" href="{{ portal_icon_font() }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/fontawesome/portal/fa-portal.css') }}">
 <style>
 :root{--ex:#4f46e5;--ex-dark:#3730a3;--ok:#16a34a;--bg:#0f172a;--panel:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--flag:#f59e0b}
 *{box-sizing:border-box}
@@ -209,49 +211,72 @@ body.one .ex-keys{display:block}
     var remaining={{ remaining }}, el=document.getElementById('timer'), box=document.getElementById('timerBox');
     var form=document.getElementById('examForm'), submitted=false;
     function lockInputs(){ document.querySelectorAll('.opt input').forEach(function(i){ i.disabled=true; }); }
-    // Offline-safe submit: a plain form.submit() with no network would land on a
-    // browser error page and strand the attempt. Instead we keep the exam page
-    // alive, show a banner, and auto-submit the moment the connection returns
-    // (syncing any device-only answers first). The server holds a grace window
-    // before force-grading, so nothing is lost.
-    function showWaitBanner(){
-        if(document.getElementById('netWait'))return;
-        var b=document.createElement('div');
-        b.id='netWait';
-        b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:10000;background:#b45309;color:#fff;'
-            +'padding:.7rem 1rem;text-align:center;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.3);';
-        b.textContent='No connection — your answers are saved on this device. '
-            +'The exam will submit automatically as soon as the network returns. Do not close this page.';
-        document.body.appendChild(b);
+    // Submit that survives a weak or dropped connection. Every answer is taken
+    // from the page (and from the copy kept on this device) BEFORE the inputs are
+    // locked — locked inputs are not sent with a form. The paper is posted in the
+    // background with a time limit and retried until the server has it; the
+    // student sees a banner instead of a browser error page. The server keeps an
+    // offline grace window, and refuses late picks after it.
+    var RESULT_URL="{{ url_for('cbt_portal.result', exam_id=exam.id) }}";
+    function banner(text, colour){
+        var b=document.getElementById('netWait');
+        if(!b){
+            b=document.createElement('div'); b.id='netWait'; b.setAttribute('role','alert');
+            b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:10000;color:#fff;'
+                +'padding:.7rem 1rem;text-align:center;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.3);';
+            document.body.appendChild(b);
+        }
+        b.style.background=colour||'#b45309'; b.textContent=text;
     }
-    function flushThenSubmit(){
-        try{ flushAnswers(); }catch(e){}
-        // small head start for the batch sync; the form itself carries every
-        // ticked answer anyway, so this is belt-and-braces, not load-bearing.
-        setTimeout(function(){ form.submit(); }, 800);
+    function paperBody(){
+        var body=new URLSearchParams(new FormData(form));
+        try{ Object.keys(localAns||{}).forEach(function(qid){ body.set('q_'+qid, localAns[qid]); }); }catch(e){}
+        return body;
     }
-    function queueSubmit(){
-        lockInputs(); showWaitBanner();
-        var t=setInterval(function(){
-            if(navigator.onLine!==false){ clearInterval(t); flushThenSubmit(); }
-        }, 5000);
-        window.addEventListener('online', function once(){
-            window.removeEventListener('online', once); clearInterval(t); flushThenSubmit();
-        });
+    var tries=0, retryT=null;
+    function sendPaper(body){
+        if(retryT){ clearTimeout(retryT); retryT=null; }
+        tries++;
+        banner('Submitting your test… please keep this page open.', '#334155');
+        var ctl=window.AbortController?new AbortController():null;
+        var t=ctl?setTimeout(function(){ ctl.abort(); }, 30000):null;
+        fetch(form.action,{method:'POST',body:body,credentials:'same-origin',signal:ctl?ctl.signal:undefined})
+            .then(function(r){
+                if(t)clearTimeout(t);
+                if(r.redirected && /\/exam\/login/.test(r.url||'')){
+                    banner('You were signed out. Your answers are kept on this device — sign in again in a new tab, then come back here.');
+                    return retry(body);
+                }
+                if(!r.ok) return retry(body);
+                try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+                window.location.href=(r.url && r.url.indexOf('/result')!==-1)?r.url:RESULT_URL;
+            })
+            .catch(function(){ if(t)clearTimeout(t); retry(body); });
+    }
+    function retry(body){
+        if(!document.getElementById('netWait') || tries>0)
+            banner('No connection — your answers are saved on this device. The test will submit automatically as soon as the network returns. Do not close this page.');
+        retryT=setTimeout(function(){ sendPaper(body); }, Math.min(3000*tries, 15000));
     }
     function doSubmit(){
-        if(submitted)return; submitted=true; lockInputs();
-        if(navigator.onLine===false){ queueSubmit(); return; }
-        form.submit();
+        if(submitted)return; submitted=true;
+        var body=paperBody();
+        lockInputs();
+        sendPaper(body);
+        window.addEventListener('online', function(){ if(retryT){ tries=0; sendPaper(body); } });
     }
+    // The timer follows the real clock: phones slow down timers on a hidden tab,
+    // so counting ticks would drift.
+    var deadline=Date.now()+remaining*1000;
     function tick(){
+        remaining=Math.round((deadline-Date.now())/1000);
         if(remaining<=0){el.textContent='00:00';doSubmit();return;}
         var m=Math.floor(remaining/60),s=remaining%60;
         el.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
         if(remaining<=300)box.classList.add('low');
         if(remaining<=60)box.classList.add('warn');
-        remaining--;
     }
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden && !submitted) tick(); });
 
     // option selection styling + answered tracking
     function refresh(){
@@ -442,11 +467,12 @@ body.one .ex-keys{display:block}
         if(!submitted && !window.__cbtConfirmed){
             e.preventDefault();
             if(window.__cbtOpenReview) window.__cbtOpenReview();
-            else if(confirm('Submit your test now?')){ window.__cbtConfirmed=true; form.submit(); }
+            else if(confirm('Submit your test now?')){ window.__cbtConfirmed=true; doSubmit(); }
             return;
         }
-        if(navigator.onLine===false){ e.preventDefault(); submitted=true; queueSubmit(); return; }
-        submitted=true;
+        // confirmed: post in the background with retries (never a browser error page)
+        e.preventDefault();
+        doSubmit();
     });
     if(window.innerWidth<=860){document.querySelector('.mini-submit').style.display='block';}
 })();
@@ -539,7 +565,7 @@ body.one .ex-keys{display:block}
     document.getElementById('revGo').addEventListener('click', function(){
         window.__cbtConfirmed=true; closeReview();
         try{ localStorage.removeItem(FLAG_KEY); }catch(e){}
-        if(form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit',{cancelable:true})) && form.submit();
+        if(form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit',{cancelable:true}));
     });
     ['submitBtn','submitBtn2'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click', openReview); });
 

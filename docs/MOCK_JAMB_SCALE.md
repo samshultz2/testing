@@ -124,3 +124,19 @@ p95: login 0.56s, exam page 0.7s, answer save 0.27s, submit 0.58s.
 | `attempt_expired` uses the server clock that wrote `started_at` | It used the school-timezone clock, which runs an hour ahead of a UTC server in Lagos — papers were auto-submitted an hour early on reload. |
 | Every autosave/submit request has a time limit; failed saves back off (2s → 30s); submit retries until it lands, with a "Waiting for a connection" screen; a lost session is detected | One hung request no longer blocks later saves, and a student submitting on a dropped connection never sees an error page or loses queued answers. |
 | Student and sign-in pages use a Font Awesome subset (`scripts/build_portal_icons.py`, ~13 KB vs ~172 KB) | Slow 3G first visit to the login page: 5.3s → 2.3s. `tests/test_portal_speed.py` fails if a page uses an icon missing from the subset — rerun the script. |
+
+### Rest of the student portal (Dec 2026)
+
+* Pages start loading when a student touches a link (speculation rules,
+  Chrome on Android) — read-only portal/study pages only, never sign-out,
+  starting a test or opening a mock (that starts its timer). Such early
+  fetches (`Sec-Purpose: prefetch`) aren't logged as activity.
+* Device fingerprint (security log) is sent once per sign-in, not on every
+  page (it also asked for location each time).
+* Class test page (CBT `portal_take`): small icon set; submit posts in the
+  background with a time limit and retries with a banner (never a browser
+  error page); answers are captured before the inputs lock (locked inputs
+  aren't sent with a form, which could drop the last few seconds' picks);
+  the timer follows the real clock instead of counting ticks.
+* Measured server time for every student page: 10–130 ms; pages are
+  7–10 KB compressed. On slow 3G the remaining cost is round trips.

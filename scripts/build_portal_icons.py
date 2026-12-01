@@ -28,6 +28,8 @@ FA = os.path.join(STATIC, 'vendor', 'fontawesome')
 OUT = os.path.join(FA, 'portal')
 
 LAYOUTS = ('cbt/portal_base.html', 'auth/_layout.html')
+# Student pages that are complete documents of their own (no layout).
+STANDALONE = ('cbt/portal_take.html',)
 # Names that are font-awesome utility classes, not icons.
 UTILITY = {'fa-spin', 'fa-pulse', 'fa-fw', 'fa-lg', 'fa-xs', 'fa-sm', 'fa-xl', 'fa-2x', 'fa-3x', 'fa-1x',
            'fa-solid', 'fa-regular', 'fa-brands', 'fa-classic', 'fa-beat', 'fa-fade', 'fa-shake', 'fa-bounce',
@@ -70,7 +72,7 @@ def portal_templates():
             return []
         return [m.group(1)] + chain(m.group(1), seen + (m.group(1),))
 
-    roots = {rel for rel in all_t if rel in LAYOUTS or any(x in LAYOUTS for x in chain(rel))}
+    roots = {rel for rel in all_t if rel in LAYOUTS or rel in STANDALONE or any(x in LAYOUTS for x in chain(rel))}
     todo, done = list(roots), set()
     while todo:
         t = todo.pop()
