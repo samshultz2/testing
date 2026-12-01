@@ -117,3 +117,38 @@ def test_repeated_questions_grouped_for_students(app, kid, auth_client):
     assert 'Asked 3×' in page and 'JAMB 2019' in page and 'How it was asked in 2 other papers' in page
     s = c.get('/exam/mock-jamb/study/%d/go?pick=repeats&n=10' % sid).get_data(as_text=True)
     assert s.count('"repeat": 3') == 1        # one wording per repeated question
+
+
+def test_purging_a_student_clears_study_and_portal_records(app, auth_client):
+    """Students → Trash → delete forever works for a student who studied and
+    was online (Postgres enforces these foreign keys)."""
+    from models import StudyCard, StudyPlan, QuestionReport
+    with app.app_context():
+        s = Subject(name='Purge ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        st = Student(student_id='PG' + uuid.uuid4().hex[:6], first_name='Old', surname='Leaver', gender='Male',
+                     is_active=False)
+        db.session.add(st); db.session.flush()
+        q = MockJAMBQuestion(subject_id=s.id, question_text='Q?', option_a='a', option_b='b', correct_option='A', marks=1)
+        db.session.add(q); db.session.flush()
+        db.session.add_all([
+            StudyAnswer(student_id=st.id, question_id=q.id, subject_id=s.id, selected='A', is_correct=True),
+            StudentPresence(student_id=st.id, last_seen=local_now(), activity='Flashcards', area='study'),
+            CBTLoginEvent(student_id=st.id, event='login'),
+            StudyCard(student_id=st.id, kind='fact', fact_key=uuid.uuid4().hex, front='x', back='y', box=0),
+            StudyPlan(student_id=st.id, week=local_now().date(), items='[]'),
+            QuestionReport(question_id=q.id, student_id=st.id, reason='other'),
+        ])
+        db.session.commit()
+        stid, sid, qid = st.id, s.id, q.id
+    r = auth_client.post('/students/%d/purge' % stid, data={'_csrf_token': auth_csrf(auth_client)})
+    assert r.status_code in (200, 302, 303)
+    with app.app_context():
+        assert db.session.get(Student, stid) is None
+        for m in (StudyAnswer, StudentPresence, CBTLoginEvent, StudyCard, StudyPlan):
+            assert m.query.filter_by(student_id=stid).count() == 0
+        rep = QuestionReport.query.filter_by(question_id=qid).one()
+        assert rep.student_id is None                      # kept for teachers, without the name
+        db.session.delete(rep)
+        MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+        db.session.delete(db.session.get(Subject, sid)); db.session.commit()

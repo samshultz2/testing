@@ -172,9 +172,10 @@ def _add_new_cards(student, subjects, today):
     then facts from published notes (weak topics first), then English vocab."""
     from models import db, StudyCard, StudyAnswer, TopicNote, MockJAMBQuestion as Q
     from utils import study
-    start = today.isoformat()
-    made_today = StudyCard.query.filter(StudyCard.student_id == student.id,
-                                        db.func.date(StudyCard.created_at) == start).count()
+    from datetime import datetime, time
+    lo = datetime.combine(today, time.min)            # a time range works the same on SQLite and Postgres
+    made_today = StudyCard.query.filter(StudyCard.student_id == student.id, StudyCard.created_at >= lo,
+                                        StudyCard.created_at < lo + timedelta(days=1)).count()
     room = NEW_PER_DAY - made_today
     if room <= 0:
         return 0

@@ -22,7 +22,10 @@ def app():
 
     class TestConfig(Config):
         TESTING = True
-        SQLALCHEMY_DATABASE_URI = 'sqlite:///' + os.path.join(tmpdir, 'test.db')
+        # TEST_DATABASE_URL (e.g. a throwaway Postgres) runs the suite against the
+        # production database engine; SQLite by default.
+        SQLALCHEMY_DATABASE_URI = (os.environ.get('TEST_DATABASE_URL')
+                                   or 'sqlite:///' + os.path.join(tmpdir, 'test.db'))
         BACKUP_RETENTION = 0
 
     return create_app(TestConfig)

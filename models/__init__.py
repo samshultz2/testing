@@ -132,3 +132,12 @@ from models.mock_jamb import (MockJAMBExam, MockJAMBResult, MockJAMBAnalytics,
                               TopicNote, StudyCard, StudyPlan)
 from models.mock_waec import MockWAECExam, MockWAECResult, MockWAECAnalytics
 from models.grade_distribution import BranchGradeDistribution
+
+
+# Permanently deleting a student also clears their study / portal records
+# (Postgres enforces the foreign keys). See utils/student_cleanup.py.
+try:
+    from utils.student_cleanup import install as _install_student_cleanup
+    _install_student_cleanup()
+except Exception:   # pragma: no cover - never block model import
+    pass
