@@ -470,6 +470,11 @@ class MockJAMBQuestion(db.Model):
     # staff, or generated once by AI on a student's request and then reused.
     explanation = db.Column(db.Text)
     explanation_source = db.Column(db.String(10))    # 'staff' | 'ai'
+    # Repeated past questions (same question in different years, maybe reworded):
+    # questions with the same repeat_group were judged the same; repeat_count is
+    # how many papers asked it. Set by utils.question_repeats.
+    repeat_group = db.Column(db.Integer, index=True)
+    repeat_count = db.Column(db.SmallInteger)
     marks = db.Column(db.Float, default=1)
     order = db.Column(db.Integer, default=0)
     created_at = db.Column(db.DateTime, default=datetime.now)

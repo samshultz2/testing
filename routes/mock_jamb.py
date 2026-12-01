@@ -34,6 +34,9 @@ mock_jamb_bp = Blueprint('mock_jamb', __name__, url_prefix='/mock-jamb')
 # portal password) but delivers the JAMB 4-subjects-in-one sitting.
 mock_jamb_portal_bp = Blueprint('mock_jamb_portal', __name__, url_prefix='/exam/mock-jamb')
 
+from utils import student_presence as _presence   # noqa: E402
+_presence.install(mock_jamb_portal_bp)            # who's online + what they're doing
+
 
 @mock_jamb_bp.before_request
 @mock_jamb_portal_bp.before_request
@@ -4046,7 +4049,8 @@ def study_subject(subject_id):
                                total=study.usable(subject_id).count(),
                                mistakes=len(study.mistake_ids(student, subject_id)),
                                bookmarks=_study_bookmark_count(student, subject_id),
-                               sizes=study.SIZES, noted=_published_note_topics(subject_id))
+                               sizes=study.SIZES, noted=_published_note_topics(subject_id),
+                               repeats=__import__('utils.question_repeats', fromlist=['x']).counts_by_subject([subject_id]).get(subject_id, 0))
     return _inner()
 
 
@@ -4482,7 +4486,16 @@ def study_admin():
             sizes[k] = len(study_work.class_students(*k))
     cfg = study_work._ai_cfg()
     from utils import automations
-    return render_template('mock_jamb/study_admin.html', works=works, done=done, sizes=sizes,
+    from utils import question_repeats as qr
+    from models import Subject as _Sub, BackgroundJob
+    rep_counts = qr.counts_by_subject(None)
+    rep_subjects = sorted(((db.session.get(_Sub, sid).name, n) for sid, n in rep_counts.items() if n), key=lambda x: -x[1])
+    try:
+        rep_job = (BackgroundJob.query.filter_by(kind='question_repeats').order_by(BackgroundJob.id.desc()).first())
+    except Exception:
+        db.session.rollback()
+        rep_job = None
+    return render_template('mock_jamb/study_admin.html', works=works, rep_subjects=rep_subjects, rep_job=rep_job, done=done, sizes=sizes,
                            classes=classes, arms=[a for a in arms if not getattr(a, 'is_default', False)],
                            cls_names=cls_names, arm_names=arm_names,
                            subjects=_study_subject_topics(), work_sizes=study_work.WORK_SIZES,
@@ -4838,6 +4851,41 @@ def study_sprint():
     return _inner()
 
 
+@mock_jamb_portal_bp.route('/study/<int:subject_id>/repeats')
+def study_repeats(subject_id):
+    """Past questions this subject's examiners asked more than once — the
+    latest wording with its answer, and the other wordings it appeared in."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import question_repeats as qr
+        from utils.mathtext import question_html
+        from utils.latex_wrap import normalize
+        student = _study_student()
+        subject = db.get_or_404(Subject, subject_id)
+        groups = qr.subject_groups(subject_id)
+        page = max(1, request.args.get('page', type=int) or 1)
+        per = 25
+        view = []
+        for g in groups[(page - 1) * per: page * per]:
+            qs = []
+            for q in g['questions']:
+                key = (q.correct_option or '').upper()
+                qs.append({'id': q.id, 'paper': ' '.join(x for x in ((q.exam_body or '').upper(), str(q.exam_year or '')) if x),
+                           'html': str(question_html(normalize(q.question_text))),
+                           'theory': q.question_type == 'theory',
+                           'answer': (key, str(question_html(normalize(dict(q.options).get(key, ''))))) if key else None,
+                           'model': str(question_html(q.answer_text)) if q.question_type == 'theory' and q.answer_text else '',
+                           'image': q.image_url})
+            view.append({'count': g['count'], 'papers': [x['paper'] for x in qs], 'main': qs[0], 'others': qs[1:],
+                         'same': len({x['html'] for x in qs}) == 1, 'topic': g['questions'][0].topic or ''})
+        return render_template('mock_jamb/study_repeats.html', student=student, subject=subject, groups=view,
+                               total=len(groups), page=page, per=per,
+                               show_math=any('\\(' in g['main']['html'] or '\\[' in g['main']['html'] for g in view))
+    return _inner()
+
+
 @mock_jamb_portal_bp.route('/study/surewrong')
 def study_sure_wrong():
     """Questions the student was sure of but got wrong (and hasn't put right):
@@ -5126,6 +5174,22 @@ def _published_note_topics(subject_id):
     except Exception:
         db.session.rollback()
         return set()
+
+
+@mock_jamb_bp.route('/study/repeats', methods=['POST'])
+@login_required
+@csrf_protect
+def study_repeats_find():
+    """Find repeated past questions (all subjects) — a background job."""
+    from utils.jobs import async_enabled, enqueue, run_job
+    job = enqueue('question_repeats', {})
+    if not async_enabled():
+        run_job(job.id)
+        db.session.refresh(job)
+        flash(job.message or 'Repeated questions updated.', 'success' if job.status == 'done' else 'error')
+    else:
+        flash('Looking for repeated questions — this takes a minute. Refresh to see the result.', 'info')
+    return redirect(url_for('mock_jamb.study_admin') + '#repeats')
 
 
 @mock_jamb_bp.route('/study/novels', methods=['POST'])

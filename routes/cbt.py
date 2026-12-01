@@ -36,6 +36,9 @@ from utils.search import like_term
 cbt_bp = Blueprint('cbt', __name__, url_prefix='/cbt')
 cbt_portal_bp = Blueprint('cbt_portal', __name__, url_prefix='/exam')
 
+from utils import student_presence as _presence   # noqa: E402
+_presence.install(cbt_portal_bp)                  # who's online + what they're doing
+
 # Auto-generated portal PINs are printed on credential sheets and typed by
 # students/parents, so we use an unambiguous alphabet (no 0/O/1/I/L) and 8
 # characters (~40 bits) — far stronger than the old 24-bit 6-hex token while
@@ -1640,6 +1643,97 @@ def results_export_all():
 # ADMIN — STUDENT PORTAL PASSWORDS
 # ============================================================================
 
+@cbt_bp.route('/activity')
+@login_required
+def student_activity():
+    """Who's on the student portal now, what they're doing, and when each
+    student last logged in. ``show``: online | all | inactive."""
+    from utils import student_activity as sa
+    a = request.args
+    show = a.get('show') if a.get('show') in ('online', 'all', 'inactive') else 'online'
+    class_id, arm_id, q = a.get('class_id', type=int), a.get('arm_id', type=int), (a.get('q') or '').strip()
+    rows, _c = sa.roster(class_id, arm_id, q, 'all')
+    stats = sa.summary(rows)
+    if show == 'online':
+        rows = [r for r in rows if r['online']]
+    elif show == 'inactive':
+        rows = [r for r in rows if r['idle_days'] is None or r['idle_days'] >= 7]
+    if a.get('format') == 'xlsx':
+        return _activity_xlsx(rows, show)
+    page = max(1, a.get('page', type=int) or 1)
+    per = 60
+    total = len(rows)
+    rows_page = rows[(page - 1) * per: page * per]
+    classes = SchoolClass.query.filter_by(is_active=True).order_by(SchoolClass.level).all()
+    arms = ClassArm.query.filter_by(is_active=True, is_default=False).order_by(ClassArm.name).all()
+    tpl = 'cbt/_activity_rows.html' if a.get('partial') == '1' else 'cbt/activity.html'
+    return render_template(tpl, rows=rows_page, total=total, page=page, per=per, stats=stats, show=show,
+                           class_id=class_id, arm_id=arm_id, q=q, classes=classes, arms=arms,
+                           online_minutes=__import__('utils.student_presence', fromlist=['x']).ONLINE_MINUTES)
+
+
+def _activity_xlsx(rows, show):
+    from openpyxl import Workbook
+    from openpyxl.styles import Font
+    from utils.web_exports import xlsx_response, formula_guard
+    wb = Workbook()
+    ws = wb.active
+    ws.title = 'Student activity'
+    head = ['Name', 'Student ID', 'Class', 'Online now', 'Doing now / last', 'Last seen', 'Last login',
+            'Login device', 'Questions this week']
+    ws.append(head)
+    for c in ws[1]:
+        c.font = Font(bold=True)
+    for r in rows:
+        ws.append([formula_guard(r['name']), formula_guard(r['student_id']), formula_guard(r['where']),
+                   'Yes' if r['online'] else '', formula_guard(r['activity']),
+                   r['last_seen'].strftime('%Y-%m-%d %H:%M') if r['last_seen'] else 'Never',
+                   r['last_login'].strftime('%Y-%m-%d %H:%M') if r['last_login'] else 'Never',
+                   formula_guard(r['login_device']), r['week']])
+    for col, w in zip('ABCDEFGHI', (30, 14, 14, 11, 40, 18, 18, 26, 12)):
+        ws.column_dimensions[col].width = w
+    return xlsx_response(wb, 'student_activity_%s.xlsx' % show)
+
+
+@cbt_bp.route('/activity/<int:student_id>')
+@login_required
+def student_activity_detail(student_id):
+    """One student: where they are now and everything they did lately."""
+    from utils import student_activity as sa
+    from utils.branch_scope import require_branch_access
+    from models import StudentPresence, CBTLoginEvent, StudyAnswer, local_now
+    from utils.student_presence import online_cut
+    st = db.get_or_404(Student, student_id)
+    require_branch_access(st.branch_id)
+    days = request.args.get('days', type=int) or 30
+    days = 7 if days <= 7 else (90 if days >= 90 else 30)
+    events = sa.timeline(st, days=days)
+    pres = StudentPresence.query.filter_by(student_id=st.id).first()
+    online = bool(pres and pres.last_seen and pres.last_seen >= online_cut() and pres.area != 'out')
+    logins = sa._last_logins([st.id]).get(st.id, (None, ''))
+    now = local_now()
+    since = now - timedelta(days=days)
+    n_logins = CBTLoginEvent.query.filter(CBTLoginEvent.student_id == st.id, CBTLoginEvent.event == 'login',
+                                          CBTLoginEvent.created_at >= since).count()
+    n_answers = StudyAnswer.query.filter(StudyAnswer.student_id == st.id, StudyAnswer.created_at >= since).count()
+    days_active = len({e['at'].date() for e in events})
+    term = _active_term()
+    cls_id, arm_id = _student_placement(st.id, term)
+    where = ' '.join(x for x in [
+        (db.session.get(SchoolClass, cls_id).name if cls_id and db.session.get(SchoolClass, cls_id) else ''),
+        (db.session.get(ClassArm, arm_id).name if arm_id and db.session.get(ClassArm, arm_id)
+         and not db.session.get(ClassArm, arm_id).is_default else '')] if x)
+    groups = []
+    for e in events:
+        d = e['at'].date()
+        if not groups or groups[-1][0] != d:
+            groups.append((d, []))
+        groups[-1][1].append(e)
+    return render_template('cbt/activity_student.html', st=st, where=where, pres=pres, online=online,
+                           last_login=logins, groups=groups, days=days, n_logins=n_logins, n_answers=n_answers,
+                           days_active=days_active, ago=sa.ago, today=now.date())
+
+
 @cbt_bp.route('/passwords', methods=['GET', 'POST'])
 @login_required
 def passwords():
@@ -1981,7 +2075,10 @@ def login():
 
 @cbt_portal_bp.route('/logout')
 def logout():
-    session.pop(PORTAL_KEY, None)
+    sid = session.pop(PORTAL_KEY, None)
+    if sid:
+        from utils import student_presence
+        student_presence.clear(sid)
     return redirect(url_for('cbt_portal.login'))
 
 

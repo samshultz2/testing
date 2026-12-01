@@ -371,3 +371,20 @@ class CBTViolation(db.Model):
 
     def __repr__(self):
         return f'<CBTViolation attempt{self.attempt_id} {self.vtype}>'
+
+
+class StudentPresence(db.Model):
+    """Where a student is on the student portal right now: last seen time and
+    a plain-English activity ("Taking CBT: SS2 Maths test"). One row per
+    student, kept fresh by utils.student_presence (throttled writes)."""
+    __tablename__ = 'student_presence'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, unique=True)
+    last_seen = db.Column(db.DateTime, index=True)
+    since = db.Column(db.DateTime)                 # when the current activity started
+    area = db.Column(db.String(10))                # cbt / mock / study / out
+    activity = db.Column(db.String(160))
+    path = db.Column(db.String(250))
+    device = db.Column(db.String(80))
+    ip = db.Column(db.String(60))

@@ -1,0 +1,143 @@
+"""Who is on the student portal right now, and what they are doing.
+
+A light ``before_request`` hook on the student portal blueprints (CBT tests,
+Mock JAMB, study area) stamps the student's ``last_seen`` and a plain-English
+``activity`` ("Taking CBT: SS2 Maths test", "Studying: Physics practice") on a
+single ``student_presence`` row per student. Writes are throttled — at most one
+every ``WRITE_EVERY`` seconds unless the activity changes — and background
+calls (saving an answer, pings) only refresh the time, so the label stays on
+the page the student is actually looking at.
+
+The staff "Student activity" page (routes/cbt.py) reads it together with the
+login log (CBTLoginEvent) and the students' work to build "online now", "last
+login" and a per-student timeline.
+"""
+from __future__ import annotations
+
+from datetime import timedelta
+
+ONLINE_MINUTES = 5
+WRITE_EVERY = 45            # seconds
+
+# endpoint → (area, label). {exam} / {subject} / {paper} are filled in.
+_LABELS = {
+    'cbt_portal.home': ('cbt', 'On the tests page'),
+    'cbt_portal.start': ('cbt', 'Starting CBT: {exam}'),
+    'cbt_portal.take': ('cbt', 'Taking CBT: {exam}'),
+    'cbt_portal.result': ('cbt', 'Viewing CBT result: {exam}'),
+    'mock_jamb_portal.portal_list': ('mock', 'On the Mock JAMB page'),
+    'mock_jamb_portal.portal_sit': ('mock', 'Mock JAMB: {mock}'),
+    'mock_jamb_portal.portal_done': ('mock', 'Finished Mock JAMB: {mock}'),
+    'mock_jamb_portal.study_home': ('study', 'Study home'),
+    'mock_jamb_portal.study_subject': ('study', 'Studying: {subject}'),
+    'mock_jamb_portal.study_session': ('study', '{subject} {mode}'),
+    'mock_jamb_portal.study_daily': ('study', 'Daily mix'),
+    'mock_jamb_portal.study_work_session': ('study', 'Study work from a teacher'),
+    'mock_jamb_portal.study_paper_home': ('study', 'Practice papers'),
+    'mock_jamb_portal.study_paper_sit': ('study', 'Sitting a practice paper'),
+    'mock_jamb_portal.study_paper_mistakes': ('study', 'Reviewing a practice paper'),
+    'mock_jamb_portal.study_fix_mock': ('study', 'Fixing mock mistakes'),
+    'mock_jamb_portal.study_sprint': ('study', 'English sprint'),
+    'mock_jamb_portal.study_sure_wrong': ('study', 'Fixing "sure but wrong"'),
+    'mock_jamb_portal.study_cards': ('study', 'Flashcards'),
+    'mock_jamb_portal.study_plan': ('study', 'Looking at the week plan'),
+    'mock_jamb_portal.study_progress': ('study', 'Looking at progress'),
+    'mock_jamb_portal.study_novel': ('study', 'Novel practice'),
+    'mock_jamb_portal.study_topic_notes': ('study', 'Reading notes: {subject}'),
+    'mock_jamb_portal.study_repeats': ('study', 'Repeated questions: {subject}'),
+    'mock_jamb_portal.study_leaderboard': ('study', 'Leaderboard'),
+    'mock_jamb_portal.study_offline': ('study', 'Offline sets'),
+    'mock_jamb_portal.study_settings_page': ('study', 'Study settings'),
+}
+_MODES = {'quiz': 'timed quiz', 'drill': 'speed drill'}
+
+
+def _label(endpoint, args, view_args):
+    from models import db, Subject, CBTExam, MockJAMBExam
+    area, tpl = _LABELS[endpoint]
+    va = view_args or {}
+    vals = {'exam': '', 'mock': '', 'subject': '', 'mode': 'practice'}
+    try:
+        if '{exam}' in tpl and va.get('exam_id'):
+            e = db.session.get(CBTExam, va['exam_id'])
+            vals['exam'] = (e.title if e else '') or 'a test'
+        if '{mock}' in tpl and va.get('exam_id'):
+            e = db.session.get(MockJAMBExam, va['exam_id'])
+            vals['mock'] = (e.display_name if e else '') or 'a mock'
+        if '{subject}' in tpl and va.get('subject_id'):
+            s = db.session.get(Subject, va['subject_id'])
+            vals['subject'] = s.name if s else 'a subject'
+            topic = (args.get('topic') or '').strip()
+            if topic and endpoint.endswith('study_session'):
+                vals['subject'] += ' · ' + topic
+        vals['mode'] = _MODES.get(args.get('mode') or '', 'practice')
+    except Exception:
+        db.session.rollback()
+    text = tpl.format(**vals).strip()
+    return area, text[:160]
+
+
+def touch(student_id):
+    """Stamp presence for the current request (called from before_request)."""
+    from flask import request
+    from models import db, StudentPresence, local_now
+    if not student_id:
+        return
+    try:
+        now = local_now()
+        row = StudentPresence.query.filter_by(student_id=student_id).first()
+        page = request.method == 'GET' and request.endpoint in _LABELS
+        label = _label(request.endpoint, request.args, request.view_args) if page else None
+        if row is not None and not page and row.last_seen and (now - row.last_seen).total_seconds() < WRITE_EVERY:
+            return
+        if row is not None and page and label == (row.area, row.activity) and row.last_seen \
+                and (now - row.last_seen).total_seconds() < WRITE_EVERY:
+            return
+        if row is None:
+            row = StudentPresence(student_id=student_id)
+            db.session.add(row)
+        row.last_seen = now
+        if page:
+            row.area, row.activity = label
+            row.since = now
+            row.path = (request.full_path or '')[:250].rstrip('?')
+        if not row.device or page:
+            from utils.useragent import parse_user_agent
+            info = parse_user_agent(request.headers.get('User-Agent') or '')
+            row.device = ' · '.join(x for x in (info.get('model') or info.get('device_type'), info.get('browser')) if x)[:80]
+            row.ip = (request.headers.get('X-Forwarded-For', request.remote_addr) or '')[:60]
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+
+
+def clear(student_id):
+    """Logged out: no longer online."""
+    from models import db, StudentPresence
+    try:
+        row = StudentPresence.query.filter_by(student_id=student_id).first()
+        if row is not None:
+            row.activity = 'Logged out'
+            row.area = 'out'
+            row.last_seen = row.last_seen and row.last_seen - timedelta(minutes=ONLINE_MINUTES + 1)
+            db.session.commit()
+    except Exception:
+        db.session.rollback()
+
+
+def install(*blueprints):
+    """Hook presence tracking onto the student portal blueprints."""
+    from flask import session
+
+    def _hook():
+        sid = session.get('cbt_student_id')
+        if sid:
+            touch(sid)
+
+    for bp in blueprints:
+        bp.before_request(_hook)
+
+
+def online_cut():
+    from models import local_now
+    return local_now() - timedelta(minutes=ONLINE_MINUTES)

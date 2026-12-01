@@ -11,7 +11,7 @@ from datetime import timedelta
 
 from sqlalchemy import func
 
-PICKS = ('all', 'new', 'due', 'mistakes', 'bookmarks', 'weak')
+PICKS = ('all', 'new', 'due', 'mistakes', 'bookmarks', 'weak', 'repeats')
 MODES = ('practice', 'quiz', 'drill')
 SIZES = (10, 20, 40)
 
@@ -195,7 +195,16 @@ def build_set(student, subject_id, mode='practice', n=20, year=None, body=None, 
         for t in weak:
             ids |= {i for (i,) in _bank_query_filter(subject_id, topic=t)(base).with_entities(Q.id).all()}
         base = base.filter(Q.id.in_(list(ids) or [-1]))
-    ids = [i for (i,) in base.with_entities(Q.id).all()]
+    if pick == 'repeats':                       # one wording from each repeated question
+        rows = base.filter(Q.repeat_group.isnot(None)).with_entities(Q.id, Q.repeat_group).all()
+        rng.shuffle(rows)
+        seen, ids = set(), []
+        for qid, gid in rows:
+            if gid not in seen:
+                seen.add(gid)
+                ids.append(qid)
+    else:
+        ids = [i for (i,) in base.with_entities(Q.id).all()]
     rng.shuffle(ids)
     ids = ids[:max(1, min(int(n or 20), 60))]
     rows = {q.id: q for q in Q.query.filter(Q.id.in_(ids or [-1])).all()}
@@ -232,6 +241,7 @@ def serialize(qs, student):
             'explain': (str(question_html(q.explanation))
                         if (not theory and q.explanation and not (novel and q.explanation_source == 'ai')) else ''),
             'explain_ai': q.explanation_source == 'ai', 'novel': novel,
+            'repeat': q.repeat_count or 0,
         })
     return out
 

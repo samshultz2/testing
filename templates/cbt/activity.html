@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% block title %}Student activity - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('cbt.dashboard') }}">CBT</a> / <span>Student activity</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.ac .rs-tiles{margin-bottom:1rem}
+.sact-tile-on .v{color:var(--success,#15803d)}
+.sact-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem}
+.sact-bar form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;flex:1;min-width:0}
+.sact-bar select{height:42px;border:1.5px solid var(--border-color);border-radius:12px;padding:0 .6rem;font:inherit;font-size:.86rem;background:var(--bg-card);color:var(--text-primary)}
+.sact-seg a{display:inline-flex;align-items:center;gap:.4rem;height:36px;padding:0 .85rem;border-radius:10px;font-weight:600;font-size:.84rem;color:var(--text-muted);text-decoration:none;white-space:nowrap}
+.sact-seg a.on{background:var(--bg-card);color:var(--primary);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.sact-seg em{font-style:normal;font-size:.72rem;font-weight:800;background:var(--bg-card);border-radius:999px;padding:.05rem .45rem}
+.sact-list{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;overflow:hidden}
+.sact-row{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr) 70px 20px;gap:.8rem;align-items:center;padding:.7rem 1rem;border-top:1px solid var(--border-color);color:inherit;text-decoration:none}
+.sact-row:first-child{border-top:0}
+.sact-row:hover{background:var(--gray-50)}
+.sact-av{position:relative;width:40px;height:40px;border-radius:50%;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:var(--text-secondary)}
+.sact-av i{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;border:2.5px solid var(--bg-card);background:#cbd5e1}
+.sact-av i.on{background:#22c55e}
+.sact-nm b{display:block;font-size:.95rem;color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sact-nm small,.sact-do small,.sact-li small{display:block;color:var(--text-muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sact-do span{display:block;font-size:.88rem;color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sact-do span.live{color:var(--success,#15803d);font-weight:700}
+.sact-do span.idle{color:var(--text-muted)}
+.sact-li span{display:block;font-size:.86rem;white-space:nowrap}
+.sact-wk{text-align:right}.sact-wk b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.05rem}.sact-wk small{font-size:.7rem;color:var(--text-muted)}
+.sact-row>.fa-chevron-right{color:var(--text-muted);font-size:.8rem}
+.sact-head{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr) 70px 20px;gap:.8rem;padding:.55rem 1rem;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);border-bottom:1px solid var(--border-color);background:var(--gray-50)}
+.sact-empty{padding:2rem 1rem;text-align:center;color:var(--text-muted)}
+.sact-pager{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.8rem;font-size:.85rem;color:var(--text-muted)}
+.sact-live{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--text-muted)}
+.sact-live i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:acp 2s infinite}
+@keyframes acp{50%{opacity:.35}}
+@media (max-width:860px){
+  .sact-head{display:none}
+  .sact-row{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"av nm wk" "av do do" "av li li";row-gap:.15rem}
+  .sact-av{grid-area:av;align-self:start}.sact-nm{grid-area:nm}.sact-do{grid-area:do}.sact-li{grid-area:li}.sact-wk{grid-area:wk}
+  .sact-row>.fa-chevron-right{display:none}
+  .sact-li span{display:inline;font-size:.8rem;color:var(--text-muted)}.sact-li small{display:inline}
+  .sact-li span::after{content:' · '}
+}
+@media (prefers-reduced-motion:reduce){.sact-live i{animation:none}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="rs bx ac">
+  {% call bx_head('fa-users-viewfinder', 'Student activity', 'Who is on the student portal now, what they are doing, and when each student last logged in') %}
+    <a class="rs-btn ghost" href="{{ url_for('cbt.student_activity', show=show, class_id=class_id or '', arm_id=arm_id or '', q=q, format='xlsx') }}" data-native><i class="fas fa-file-excel" aria-hidden="true"></i><span class="rs-hide-sm">Export</span></a>
+  {% endcall %}
+  <div class="no-print">{% include 'cbt/_tabs.html' %}</div>
+
+  <div class="rs-tiles">
+    <div class="rs-tile sact-tile-on"><span class="l">Online now</span><span class="v">{{ stats.online }}</span><span class="s">active in the last {{ online_minutes }} min</span></div>
+    <div class="rs-tile"><span class="l">Active today</span><span class="v">{{ stats.today }}</span><span class="s">of {{ stats.total }} students</span></div>
+    <div class="rs-tile"><span class="l">Not seen 7+ days</span><span class="v">{{ stats.idle }}</span><span class="s">may need a nudge</span></div>
+    <div class="rs-tile"><span class="l">Never logged in</span><span class="v">{{ stats.never }}</span><span class="s">since tracking began</span></div>
+  </div>
+
+  <div class="sact-bar">
+    <div class="rs-seg sact-seg" role="tablist" aria-label="Show">
+      <a href="{{ url_for('cbt.student_activity', show='online', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'online' }}">Online now <em>{{ stats.online }}</em></a>
+      <a href="{{ url_for('cbt.student_activity', show='all', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'all' }}">All students</a>
+      <a href="{{ url_for('cbt.student_activity', show='inactive', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'inactive' }}">Inactive <em>{{ stats.idle + stats.never }}</em></a>
+    </div>
+    <form method="get" id="acForm">
+      <input type="hidden" name="show" value="{{ show }}">
+      <select name="class_id" aria-label="Class" data-auto>
+        <option value="">All classes</option>
+        {% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if c.id == class_id }}>{{ c.name }}</option>{% endfor %}
+      </select>
+      {% if arms %}<select name="arm_id" aria-label="Arm" data-auto>
+        <option value="">All arms</option>
+        {% for a in arms %}<option value="{{ a.id }}" {{ 'selected' if a.id == arm_id }}>{{ a.name }}</option>{% endfor %}
+      </select>{% endif %}
+      <label class="rs-search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><input type="search" name="q" value="{{ q }}" placeholder="Search name or student ID" aria-label="Search"></label>
+    </form>
+  </div>
+
+  {% if show == 'online' %}<p class="sact-live" id="acLive"><i aria-hidden="true"></i> Updates every 20 seconds</p>{% endif %}
+  <div id="acRows">{% include 'cbt/_activity_rows.html' %}</div>
+</div>
+{% endblock %}
+{% block extra_js %}<script nonce="{{ csp_nonce }}">
+(function () {
+  var f = document.getElementById('acForm');
+  if (!f || f.dataset.ready) return;
+  f.dataset.ready = '1';
+  f.querySelectorAll('[data-auto]').forEach(function (s) { s.addEventListener('change', function () { f.submit(); }); });
+  var live = document.getElementById('acLive'), box = document.getElementById('acRows');
+  if (!live || !box) return;
+  var t = setInterval(function () {
+    if (!document.body.contains(box)) { clearInterval(t); return; }
+    if (document.hidden) return;
+    var u = new URL(window.location.href); u.searchParams.set('partial', '1');
+    fetch(u.toString(), {credentials: 'same-origin', headers: {'X-Requested-With': 'fetch'}})
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (h) { if (h != null) box.innerHTML = h; }).catch(function () {});
+  }, 20000);
+})();
+</script>{% endblock %}

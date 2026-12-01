@@ -1,0 +1,31 @@
+{# Student activity rows (also returned alone for the live refresh). #}
+<div class="sact-list">
+  {% if rows %}
+  <div class="sact-head" aria-hidden="true"><span></span><span>Student</span><span>{{ 'Doing now' if show == 'online' else 'Doing now / last seen' }}</span><span>Last login</span><span style="text-align:right">This week</span><span></span></div>
+  {% for r in rows %}
+  <a class="sact-row" href="{{ url_for('cbt.student_activity_detail', student_id=r.id) }}">
+    <span class="sact-av" aria-hidden="true">{{ (r.name.split()[0][:1] ~ (r.name.split()[1][:1] if r.name.split()|length > 1 else ''))|upper }}<i class="{{ 'on' if r.online }}"></i></span>
+    <span class="sact-nm"><b>{{ r.name }}</b><small>{{ r.student_id }} · {{ r.where }}</small></span>
+    <span class="sact-do">
+      {% if r.online %}<span class="live"><span class="sr-only">Online: </span>{{ r.activity or 'Online' }}</span><small>{% if r.since %}since {{ r.since.strftime('%H:%M') }} · {% endif %}{{ r.device }}</small>
+      {% elif r.last_seen %}<span class="idle">Last seen: {{ r.last_seen_ago }}</span><small>{{ r.activity or '—' }}</small>
+      {% else %}<span class="idle">Not seen yet</span><small>No portal visits recorded</small>{% endif %}
+    </span>
+    <span class="sact-li"><span>{{ r.last_login_ago }}</span><small>{{ r.login_device or ('—' if not r.last_login else '') }}</small></span>
+    <span class="sact-wk"><b>{{ r.week }}</b><small>questions</small></span>
+    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+  </a>
+  {% endfor %}
+  {% else %}
+  <div class="sact-empty">{% if show == 'online' %}<i class="fas fa-moon" aria-hidden="true"></i> No students are on the portal right now.{% elif show == 'inactive' %}Everyone has been active in the last 7 days.{% else %}No students match.{% endif %}</div>
+  {% endif %}
+</div>
+{% if total > per %}
+<div class="sact-pager">
+  <span>{{ (page - 1) * per + 1 }}–{{ [page * per, total]|min }} of {{ total }}</span>
+  <span>
+    {% if page > 1 %}<a class="rs-btn ghost sm" href="{{ url_for('cbt.student_activity', show=show, class_id=class_id or '', arm_id=arm_id or '', q=q, page=page - 1) }}"><i class="fas fa-chevron-left" aria-hidden="true"></i> Previous</a>{% endif %}
+    {% if page * per < total %}<a class="rs-btn ghost sm" href="{{ url_for('cbt.student_activity', show=show, class_id=class_id or '', arm_id=arm_id or '', q=q, page=page + 1) }}">Next <i class="fas fa-chevron-right" aria-hidden="true"></i></a>{% endif %}
+  </span>
+</div>
+{% endif %}

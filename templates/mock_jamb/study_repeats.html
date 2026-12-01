@@ -1,0 +1,81 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Repeated questions · {{ subject.name }} · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.portal-wrap{max-width:860px}
+.rq-intro{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.rq-intro p{flex:1;min-width:220px;margin:0}
+.rq{background:#fff;border-radius:18px;padding:1rem 1.05rem;margin-top:.8rem;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06)}
+.rq-meta{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.55rem}
+.rq-meta .n{font-size:.74rem;font-weight:800;border-radius:999px;padding:.18rem .6rem;background:#fef3c7;color:#92400e}
+.rq-meta .p{font-size:.72rem;font-weight:700;border-radius:999px;padding:.15rem .5rem;background:#f1f5f9;color:#475569}
+.rq-meta .t{font-size:.72rem;font-weight:700;color:#64748b;margin-left:auto}
+.rq-q{font-size:.98rem;line-height:1.6;color:#0f172a;overflow-wrap:anywhere}
+.rq-q u{text-decoration-thickness:2px;text-underline-offset:3px}
+.rq-q img,.rq img{display:block;max-width:100%;max-height:220px;border-radius:10px;margin-top:.4rem}
+.rq-ans{display:flex;gap:.5rem;align-items:flex-start;margin-top:.55rem;background:#f0fdf4;border-radius:10px;padding:.45rem .6rem;font-size:.92rem;color:#14532d}
+.rq-ans b{flex:none;width:24px;height:24px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem}
+.rq details{margin-top:.6rem}
+.rq summary{cursor:pointer;list-style:none;font-size:.84rem;font-weight:700;color:var(--px);display:inline-flex;align-items:center;gap:.35rem;min-height:36px}
+.rq summary::-webkit-details-marker{display:none}
+.rq details[open] summary .fa-chevron-down{transform:rotate(180deg)}
+.rq-alt{border-left:3px solid #e2e8f0;padding:.45rem 0 .45rem .75rem;margin-top:.5rem}
+.rq-alt .p{display:inline-block;font-size:.72rem;font-weight:800;color:#64748b;margin-bottom:.15rem}
+.rq-alt .rq-q{font-size:.92rem}
+.rq-alt .rq-ans{font-size:.86rem;padding:.35rem .55rem}
+.rq-pager{display:flex;justify-content:space-between;align-items:center;margin:1rem 0 0;font-size:.85rem;color:#64748b}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_subject', subject_id=subject.id) }}" class="ic-btn" aria-label="Back to {{ subject.name }}"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>Repeated questions</h1><p>{{ subject.name }} · {{ total }} question{{ '' if total == 1 else 's' }} asked more than once</p></div>
+</header>
+
+{% if groups %}
+<section class="sa-card rq-intro">
+  <p class="sa-muted">Examiners come back to these. The same question, sometimes in different words, appeared in each paper listed — most-repeated first. Know these cold.</p>
+  <a class="p-btn" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', pick='repeats', n=20) }}"><i class="fas fa-play" aria-hidden="true"></i> Practise them</a>
+</section>
+
+{% for g in groups %}
+<article class="rq">
+  <div class="rq-meta">
+    <span class="n"><i class="fas fa-repeat" aria-hidden="true"></i> Asked {{ g.count }}×</span>
+    {% for p in g.papers %}<span class="p">{{ p }}</span>{% endfor %}
+    {% if g.topic %}<span class="t">{{ g.topic }}</span>{% endif %}
+  </div>
+  <div class="rq-q">{{ g.main.html|safe }}</div>
+  {% if g.main.image %}<img src="{{ g.main.image }}" alt="Figure for this question" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+  {% if g.main.answer %}<div class="rq-ans"><b>{{ g.main.answer[0] }}</b><span>{{ g.main.answer[1]|safe }}</span></div>
+  {% elif g.main.model %}<div class="rq-ans" style="display:block">{{ g.main.model|safe }}</div>{% endif %}
+  {% if g.others %}
+  <details>
+    <summary>{{ 'Same wording in' if g.same else 'How it was asked in' }} {{ g.others|length }} other paper{{ '' if g.others|length == 1 else 's' }} <i class="fas fa-chevron-down" aria-hidden="true" style="font-size:.7rem"></i></summary>
+    {% for o in g.others %}
+    <div class="rq-alt">
+      <span class="p">{{ o.paper }}</span>
+      {% if not g.same %}<div class="rq-q">{{ o.html|safe }}</div>{% endif %}
+      {% if o.answer %}<div class="rq-ans"><b>{{ o.answer[0] }}</b><span>{{ o.answer[1]|safe }}</span></div>{% endif %}
+    </div>
+    {% endfor %}
+  </details>
+  {% endif %}
+</article>
+{% endfor %}
+
+{% if total > per %}
+<div class="rq-pager">
+  <span>{{ (page - 1) * per + 1 }}–{{ [page * per, total]|min }} of {{ total }}</span>
+  <span>
+    {% if page > 1 %}<a class="p-btn ghost sm" href="{{ url_for('mock_jamb_portal.study_repeats', subject_id=subject.id, page=page - 1) }}"><i class="fas fa-chevron-left" aria-hidden="true"></i> Previous</a>{% endif %}
+    {% if page * per < total %}<a class="p-btn sm" href="{{ url_for('mock_jamb_portal.study_repeats', subject_id=subject.id, page=page + 1) }}">More <i class="fas fa-chevron-right" aria-hidden="true"></i></a>{% endif %}
+  </span>
+</div>
+{% endif %}
+{% else %}
+<section class="sa-card"><p class="sa-muted" style="margin:0">No repeated questions found for {{ subject.name }} yet. Your school can look for them from the Study area settings.</p></section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if show_math %}{% include "mock_jamb/_mathjax.html" %}{% endif %}
+{% include "mock_jamb/_study_sw.html" %}
+{% endblock %}

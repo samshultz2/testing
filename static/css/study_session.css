@@ -102,3 +102,4 @@
 .sx-sure button:focus-visible{outline:2px solid var(--px);outline-offset:2px}
 .sx-fb small{display:block;font-weight:600;font-size:.82rem;margin-top:.3rem;opacity:.9}
 .sx-pill.warn{background:#fee2e2;color:#b91c1c}
+.sx-meta .rp{background:#fef3c7;color:#92400e}

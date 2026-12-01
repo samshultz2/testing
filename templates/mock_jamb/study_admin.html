@@ -101,6 +101,24 @@
     {% endif %}
   </div>
 
+  <section class="sa-card" id="repeats" style="margin-top:1rem" aria-labelledby="saRepH">
+    <h2 id="saRepH"><i class="fas fa-repeat" aria-hidden="true"></i> Repeated questions</h2>
+    <p class="sa-empty" style="margin:0 0 .8rem;font-size:.85rem">Finds past questions asked in more than one paper — word for word or reworded — and groups them, so students can see what examiners keep coming back to (Study → a subject → Repeated questions). Run it again after downloading new questions.</p>
+    {% if rep_subjects %}
+    <div class="sa-list" style="margin-bottom:.8rem">
+      {% for name, n in rep_subjects %}<div class="sa-w" style="grid-template-columns:minmax(0,1fr) auto"><b>{{ name }}</b><span class="n">{{ n }} repeated question{{ '' if n == 1 else 's' }}</span></div>{% endfor %}
+    </div>
+    {% endif %}
+    {% if rep_job and rep_job.status in ('queued', 'running') %}<p class="sa-empty" style="margin:0 0 .6rem"><i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> {{ rep_job.message or 'Working…' }}</p>
+    {% elif rep_job and rep_job.finished_at %}<p class="sa-empty" style="margin:0 0 .6rem;font-size:.8rem">Last run {{ rep_job.finished_at.strftime('%d %b %Y, %H:%M') }}{% if rep_job.status == 'failed' %} — failed: {{ rep_job.message }}{% endif %}</p>{% endif %}
+    {% if can_edit %}
+    <form method="post" action="{{ url_for('mock_jamb.study_repeats_find') }}" style="margin:0">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <button class="rs-btn primary" {{ 'disabled' if rep_job and rep_job.status in ('queued', 'running') }}><i class="fas fa-magnifying-glass" aria-hidden="true"></i> {{ 'Find repeated questions again' if rep_subjects else 'Find repeated questions' }}</button>
+    </form>
+    {% endif %}
+  </section>
+
   <section class="sa-card" id="novels" style="margin-top:1rem" aria-labelledby="saNovH">
     <h2 id="saNovH"><i class="fas fa-book" aria-hidden="true"></i> JAMB novels</h2>
     <p class="sa-empty" style="margin:0 0 .8rem;font-size:.85rem">When JAMB names a new recommended text, add it here. It becomes the novel for those UTME years everywhere: students' Novel practice, new mock papers, and tagging of downloaded questions. The main characters' names help recognise questions about the book.</p>

@@ -260,7 +260,7 @@
                     {% if can_access_module('cbt') %}
                     <li class="nav-section">CBT / Tests</li>
                     <li class="nav-item">
-                        <a href="{{ url_for('cbt.dashboard') }}" class="nav-link {% if request.endpoint and request.endpoint.startswith('cbt.') %}active{% endif %}">
+                        <a href="{{ url_for('cbt.dashboard') }}" class="nav-link {% if request.endpoint and request.endpoint.startswith('cbt.') and request.endpoint not in ('cbt.student_activity', 'cbt.student_activity_detail', 'cbt.passwords') %}active{% endif %}">
                             <i class="fas fa-laptop-code"></i><span>Online Tests</span>
                         </a>
                     </li>
@@ -271,6 +271,12 @@
                         </a>
                     </li>
                     {% endif %}
+                    <li class="nav-item">
+                        <a href="{{ url_for('cbt.student_activity') }}" class="nav-link {% if request.endpoint in ('cbt.student_activity', 'cbt.student_activity_detail') %}active{% endif %}">
+                            <i class="fas fa-users-viewfinder"></i><span>Student Activity</span>
+                        </a>
+                    </li>
+                    
 
                     {% endif %}
                     {% if can_access_module('results') %}

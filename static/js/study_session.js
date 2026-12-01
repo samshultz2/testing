@@ -93,6 +93,7 @@
         + (q.body ? '<span>' + esc(q.body) + (q.year ? ' ' + esc(q.year) : '') + '</span>' : (q.year ? '<span>' + esc(q.year) + '</span>' : ''))
         + ((MODE === 'daily' || MODE === 'offline' || MODE === 'fix') && q.subject ? '<span class="n">' + esc(q.subject) + '</span>' : '')
         + (q.why === 'review' ? '<span class="rv"><i class="fas fa-rotate"></i> Review</span>' : '')
+        + (q.repeat >= 2 ? '<span class="rp" title="This question has been set in ' + q.repeat + ' different papers"><i class="fas fa-repeat"></i> Asked ' + q.repeat + '×</span>' : '')
         + (MODE === 'sprint' && streak >= 3 ? '<span class="rv"><i class="fas fa-fire"></i> ' + streak + ' in a row</span>' : '')
         + (q.topic ? '<span>' + esc(q.topic) + '</span>' : '') + (q.theory ? '<span>Theory</span>' : '')
         + (U.report ? '<button type="button" class="sx-flag' + (s.reported ? ' on' : '') + '" data-flag title="Report a problem with this question" aria-label="Report a problem with this question"><i class="fas fa-flag"></i></button>' : '')

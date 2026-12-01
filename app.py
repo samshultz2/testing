@@ -112,6 +112,17 @@ def _tick_one(app):
                 app.logger.exception('weekly study summary failed')
             SchoolSettings.set('last_study_parent_date', today, 'string',
                                'Last date the weekly study-summary check ran')
+        # Repeated past questions: refresh weekly (new downloads add new repeats).
+        try:
+            from datetime import date as _d, timedelta as _td
+            last = SchoolSettings.get('last_question_repeats_date') or ''
+            if not last or last <= (_d.fromisoformat(today) - _td(days=7)).isoformat():
+                from utils.jobs import enqueue as _enq
+                _enq('question_repeats', {}, created_by='scheduler')
+                SchoolSettings.set('last_question_repeats_date', today, 'string',
+                                   'Last date repeated past questions were looked for')
+        except Exception:
+            app.logger.exception('question repeats scheduling failed')
         if SchoolSettings.get('last_library_reminder_date') != today:
             try:
                 from utils.library_notify import run_library_reminders

@@ -173,6 +173,15 @@ def _handle_topic_notes(job, subject_id=None, topics=None, only_missing=True, by
     return run_notes_job(job, subject_id=subject_id, topics=topics, only_missing=only_missing, by=by)
 
 
+@register('question_repeats')
+def _handle_question_repeats(job, subject_ids=None, **_):
+    """Find past questions asked more than once (reworded or not) and group them."""
+    from utils.question_repeats import rebuild
+    out = rebuild(subject_ids or None, job=job)
+    job.message = '%d repeated question groups found in %d subject(s).' % (sum(out.values()), len(out))
+    return {str(k): v for k, v in out.items()}
+
+
 @register('analytics_recompute')
 def _handle_analytics_recompute(job, branch_id=None, **_):
     """Bulk exam-analytics recompute (the async form of the Recompute button)."""

@@ -43,7 +43,8 @@ from .models_website import (SiteSettings, SitePage, SiteMedia,
                              SiteViewDaily, SiteReferrerDaily, SiteVisitorDaily,
                              HolidayAssignment, NewsPost)
 from .models_cbt import (CBTExam, CBTQuestion, CBTAttempt, CBTAnswer, CBTViolation,
-                         QuestionBank, CBTLoginEvent, CBTDeviceSession, SyllabusTopic)
+                         QuestionBank, CBTLoginEvent, CBTDeviceSession, SyllabusTopic,
+                         StudentPresence)
 from .models_scratchcard import ScratchCard, ResultCheckLog
 from .models_branch import Branch
 from .staff_onboarding import StaffInvite, StaffSignup

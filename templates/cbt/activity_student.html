@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% block title %}{{ st.full_name }} · Activity - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('cbt.dashboard') }}">CBT</a> / <a href="{{ url_for('cbt.student_activity', show='all') }}">Student activity</a> / <span>{{ st.full_name }}</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.as-now{display:flex;gap:.9rem;align-items:center;background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:1rem 1.1rem;margin-bottom:1rem;flex-wrap:wrap}
+.as-dot{width:14px;height:14px;border-radius:50%;background:#cbd5e1;flex:none;box-shadow:0 0 0 5px #f1f5f9}
+.as-dot.on{background:#22c55e;box-shadow:0 0 0 5px #dcfce7}
+.as-now .tx{flex:1;min-width:200px}
+.as-now .tx b{display:block;font-size:1.02rem}
+.as-now .tx small{color:var(--text-muted);font-size:.82rem;line-height:1.45}
+.as-tl{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:.4rem 1.1rem 1rem}
+.as-day{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin:1rem 0 .3rem}
+.as-ev{display:grid;grid-template-columns:52px 34px minmax(0,1fr);gap:.6rem;align-items:start;padding:.45rem 0;border-top:1px solid var(--border-color)}
+.as-day+.as-ev{border-top:0}
+.as-ev time{font-size:.8rem;color:var(--text-muted);font-variant-numeric:tabular-nums;padding-top:.45rem}
+.as-ev .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--gray-100);color:var(--text-secondary);font-size:.85rem}
+.as-ev.login .ic{background:#eef2ff;color:#4338ca}.as-ev.cbt .ic{background:#ecfeff;color:#0e7490}
+.as-ev.mock .ic{background:#fff7ed;color:#c2410c}.as-ev.study .ic{background:#f0fdf4;color:#15803d}
+.as-ev b{display:block;font-size:.9rem;padding-top:.15rem}
+.as-ev small{display:block;color:var(--text-muted);font-size:.8rem;line-height:1.4}
+.as-range{display:inline-flex;gap:.25rem;padding:.25rem;background:var(--gray-100);border-radius:12px}
+.as-range a{padding:.35rem .75rem;border-radius:9px;font-size:.82rem;font-weight:700;color:var(--text-muted);text-decoration:none}
+.as-range a.on{background:var(--bg-card);color:var(--primary);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.as-filter{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 .6rem}
+@media (max-width:560px){.as-ev{grid-template-columns:44px 30px minmax(0,1fr);gap:.45rem}.as-ev .ic{width:30px;height:30px}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="rs bx">
+  {% call bx_head('fa-user-clock', st.full_name, st.student_id ~ (' · ' ~ where if where else '')) %}
+    <a class="rs-btn ghost" href="{{ url_for('cbt.student_activity', show='all') }}"><i class="fas fa-arrow-left" aria-hidden="true"></i><span class="rs-hide-sm">All students</span></a>
+  {% endcall %}
+
+  <section class="as-now" aria-label="Right now">
+    <span class="as-dot {{ 'on' if online }}" aria-hidden="true"></span>
+    <span class="tx">
+      {% if online %}<b>Online now — {{ pres.activity or 'on the portal' }}</b>
+        <small>{% if pres.since %}Since {{ pres.since.strftime('%H:%M') }} · {% endif %}{{ pres.device }}{% if pres.ip %} · IP {{ pres.ip }}{% endif %}</small>
+      {% elif pres and pres.last_seen %}<b>Offline · last seen {{ ago(pres.last_seen)|lower }}</b>
+        <small>Last doing: {{ pres.activity or '—' }}{% if pres.device %} · {{ pres.device }}{% endif %}</small>
+      {% else %}<b>Not seen on the portal yet</b><small>Visits are tracked from this update onwards.</small>{% endif %}
+    </span>
+  </section>
+
+  <div class="rs-tiles" style="margin-bottom:1rem">
+    <div class="rs-tile"><span class="l">Last login</span><span class="v" style="font-size:1.05rem">{{ ago(last_login[0]) }}</span><span class="s">{{ last_login[1] or '—' }}</span></div>
+    <div class="rs-tile"><span class="l">Logins</span><span class="v">{{ n_logins }}</span><span class="s">last {{ days }} days</span></div>
+    <div class="rs-tile"><span class="l">Days active</span><span class="v">{{ days_active }}</span><span class="s">last {{ days }} days</span></div>
+    <div class="rs-tile"><span class="l">Questions practised</span><span class="v">{{ n_answers }}</span><span class="s">last {{ days }} days</span></div>
+  </div>
+
+  <div class="as-filter">
+    <h2 class="rs-h" style="margin:0;font-size:1rem">What {{ st.first_name or 'they' }} did</h2>
+    <span class="as-range" role="tablist" aria-label="Period">
+      {% for d in (7, 30, 90) %}<a href="{{ url_for('cbt.student_activity_detail', student_id=st.id, days=d) }}" class="{{ 'on' if d == days }}">{{ d }} days</a>{% endfor %}
+    </span>
+  </div>
+  <section class="as-tl">
+    {% for day, evs in groups %}
+    <div class="as-day">{{ 'Today' if day == today else ('Yesterday' if (today - day).days == 1 else day.strftime('%A %d %b')) }}</div>
+    {% for e in evs %}
+    <div class="as-ev {{ e.kind }}">
+      <time datetime="{{ e.at.isoformat() }}">{{ e.at.strftime('%H:%M') }}</time>
+      <span class="ic" aria-hidden="true"><i class="fas {{ e.icon }}"></i></span>
+      <span><b>{{ e.title }}</b>{% if e.detail or e.ip %}<small>{{ e.detail }}{% if e.ip %}{{ ' · ' if e.detail }}IP {{ e.ip }}{% endif %}</small>{% endif %}</span>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="rs-muted" style="margin:1rem 0 .4rem;color:var(--text-muted)">Nothing in the last {{ days }} days.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

@@ -39,6 +39,11 @@
 .good{color:#15803d}.mid{color:#b45309}.bad{color:#b91c1c}
 .ss-more{margin-top:.4rem}
 .ss-go .p-btn.ghost{background:#fff}
+.ss-rep{display:flex;align-items:center;gap:.8rem;background:#fff;border-radius:18px;padding:.85rem 1rem;margin:0 0 .9rem;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06);border:1.5px solid transparent}
+.ss-rep:hover{border-color:#c7d2fe}
+.ss-rep .ic{width:42px;height:42px;border-radius:12px;background:#fef3c7;color:#b45309;display:flex;align-items:center;justify-content:center;flex:none}
+.ss-rep .tx{flex:1;min-width:0}.ss-rep .tx b{display:block;font-size:.98rem;color:#0f172a}.ss-rep .tx small{display:block;color:#64748b;font-size:.82rem;line-height:1.35}
+.ss-rep>.fa-chevron-right{color:#94a3b8}
 @media (max-width:600px){.ss-modes{grid-template-columns:1fr}.ss-grid{grid-template-columns:1fr 1fr}}
 </style>{% endblock %}
 {% block content %}
@@ -52,6 +57,13 @@
   </div>
 </div>
 
+{% if repeats %}
+<a class="ss-rep" href="{{ url_for('mock_jamb_portal.study_repeats', subject_id=subject.id) }}">
+  <span class="ic" aria-hidden="true"><i class="fas fa-repeat"></i></span>
+  <span class="tx"><b>Repeated questions</b><small>{{ repeats }} question{{ '' if repeats == 1 else 's' }} examiners keep asking — sometimes in different words</small></span>
+  <i class="fas fa-chevron-right" aria-hidden="true"></i>
+</a>
+{% endif %}
 <form method="get" action="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id) }}" id="ssForm">
   <section class="ss-card">
     <h2>How do you want to study?</h2>
@@ -74,6 +86,7 @@
       <label class="ss-chip"><input type="radio" name="pick" value="due" {{ 'disabled' if not due }}><span><i class="fas fa-rotate" aria-hidden="true"></i> Due for review <em>{{ due }}</em></span></label>
       <label class="ss-chip"><input type="radio" name="pick" value="mistakes" {{ 'disabled' if not mistakes }}><span>My mistakes <em>{{ mistakes }}</em></span></label>
       <label class="ss-chip"><input type="radio" name="pick" value="bookmarks" {{ 'disabled' if not bookmarks }}><span><i class="fas fa-bookmark" aria-hidden="true"></i> Bookmarked <em>{{ bookmarks }}</em></span></label>
+      {% if repeats %}<label class="ss-chip"><input type="radio" name="pick" value="repeats"><span><i class="fas fa-repeat" aria-hidden="true"></i> Repeated <em>{{ repeats }}</em></span></label>{% endif %}
     </div>
     <div class="ss-grid" style="margin-top:.9rem">
       {% if opts.bodies|length > 1 %}<label>Exam<select name="exam_body"><option value="">Any exam</option>{% for b in opts.bodies %}<option>{{ b }}</option>{% endfor %}</select></label>{% endif %}

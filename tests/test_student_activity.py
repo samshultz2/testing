@@ -1,0 +1,119 @@
+"""Student activity (who's online, doing what, last login, timeline) and
+repeated past questions (reworded repeats grouped for students)."""
+import uuid
+from datetime import timedelta
+
+import pytest
+
+from models import (db, Subject, Student, MockJAMBQuestion, StudyAnswer, StudentPresence, CBTLoginEvent,
+                    local_now)
+from tests.conftest import auth_csrf
+
+
+@pytest.fixture
+def kid(app):
+    with app.app_context():
+        s = Subject(name='Chemistry ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        st = Student(student_id='AC' + uuid.uuid4().hex[:6], first_name='Ngozi', surname='Okafor', gender='Female',
+                     jamb_subjects=s.name)
+        db.session.add(st); db.session.flush()
+        qs = [
+            ('Which gas is produced when zinc reacts with dilute hydrochloric acid?', ['hydrogen', 'oxygen', 'chlorine', 'nitrogen'], 'A', '2010'),
+            ('When dilute HCl is added to zinc granules, the gas given off is', ['chlorine', 'hydrogen', 'oxygen', 'carbon dioxide'], 'B', '2014'),
+            ('The gas evolved when zinc is treated with dilute hydrochloric acid is', ['hydrogen', 'oxygen', 'chlorine', 'nitrogen'], 'A', '2019'),
+            ('Which of these is a noble gas?', ['neon', 'sodium', 'chlorine', 'iron'], 'A', '2011'),
+            ('Which element has atomic number 10?', ['neon', 'sodium', 'chlorine', 'iron'], 'A', '2016'),
+            ('Calculate the number of moles in 4 g of NaOH (Na = 23, O = 16, H = 1)', ['0.1', '0.2', '1.0', '0.4'], 'A', '2012'),
+        ]
+        for text, (a, b, c, d), key, year in qs:
+            db.session.add(MockJAMBQuestion(subject_id=s.id, question_text=text, option_a=a, option_b=b, option_c=c,
+                                            option_d=d, correct_option=key, marks=1, topic='Gases', exam_body='JAMB',
+                                            exam_year=year))
+        db.session.commit()
+        sid, stid = s.id, st.id
+    c = app.test_client()
+    with c.session_transaction() as sess:
+        sess['cbt_student_id'] = stid
+        sess['_csrf_token'] = 'tok'
+    yield c, sid, stid
+    with app.app_context():
+        StudentPresence.query.filter_by(student_id=stid).delete()
+        CBTLoginEvent.query.filter_by(student_id=stid).delete()
+        StudyAnswer.query.filter_by(student_id=stid).delete()
+        MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+        db.session.delete(db.session.get(Student, stid)); db.session.delete(db.session.get(Subject, sid))
+        db.session.commit()
+
+
+def test_presence_tracks_what_a_student_is_doing(app, kid):
+    from utils import student_presence
+    c, sid, stid = kid
+    assert c.get('/exam/mock-jamb/study/%d' % sid).status_code == 200
+    with app.app_context():
+        p = StudentPresence.query.filter_by(student_id=stid).one()
+        assert p.activity.startswith('Studying: Chemistry') and p.area == 'study' and p.last_seen
+    c.get('/exam/mock-jamb/study/%d/go?mode=drill&topic=Gases' % sid)
+    with app.app_context():
+        assert 'speed drill' in StudentPresence.query.filter_by(student_id=stid).one().activity
+    # a background save only refreshes the time, not the label
+    with app.app_context():
+        qid = MockJAMBQuestion.query.filter_by(subject_id=sid).first().id
+        p = StudentPresence.query.filter_by(student_id=stid).one()
+        p.last_seen = local_now() - timedelta(minutes=2); db.session.commit()
+    c.post('/exam/mock-jamb/study/answer', json={'qid': qid, 'selected': 'A'},
+           headers={'X-CSRFToken': 'tok'})
+    with app.app_context():
+        p = StudentPresence.query.filter_by(student_id=stid).one()
+        assert 'speed drill' in p.activity and (local_now() - p.last_seen).total_seconds() < 30
+    c.get('/exam/logout')
+    with app.app_context():
+        p = StudentPresence.query.filter_by(student_id=stid).one()
+        assert p.area == 'out' and p.last_seen < student_presence.online_cut()
+
+
+def test_staff_activity_page_with_names_and_timeline(app, kid, auth_client):
+    c, sid, stid = kid
+    with app.app_context():
+        db.session.add(CBTLoginEvent(student_id=stid, event='login', device_type='Mobile', device_model='Redmi 13C',
+                                     browser='Chrome', created_at=local_now() - timedelta(minutes=3)))
+        db.session.commit()
+    c.get('/exam/mock-jamb/study/%d' % sid)
+    with app.app_context():
+        qid = MockJAMBQuestion.query.filter_by(subject_id=sid).first().id
+    for _ in range(3):
+        c.post('/exam/mock-jamb/study/answer', json={'qid': qid, 'selected': 'A', 'seconds': 20},
+               headers={'X-CSRFToken': 'tok'})
+    page = auth_client.get('/cbt/activity').get_data(as_text=True)
+    assert 'Student activity' in page and 'Okafor Ngozi' in page and 'Studying: Chemistry' in page
+    assert 'Redmi 13C' in page
+    allp = auth_client.get('/cbt/activity?show=all&q=okafor').get_data(as_text=True)
+    assert 'Okafor Ngozi' in allp
+    part = auth_client.get('/cbt/activity?partial=1').get_data(as_text=True)
+    assert '<html' not in part and 'Okafor Ngozi' in part
+    x = auth_client.get('/cbt/activity?show=all&format=xlsx')
+    assert x.status_code == 200 and x.data[:2] == b'PK'
+    d = auth_client.get('/cbt/activity/%d' % stid).get_data(as_text=True)
+    assert 'Online now' in d and 'Logged in' in d and 'Studied Chemistry' in d and '3 questions' in d
+
+
+def test_repeated_questions_grouped_for_students(app, kid, auth_client):
+    from utils import question_repeats as qr
+    c, sid, stid = kid
+    r = auth_client.post('/mock-jamb/study/repeats', data={'_csrf_token': auth_csrf(auth_client)})
+    assert r.status_code in (302, 303)
+    with app.app_context():
+        rows = {q.question_text[:24]: (q.repeat_group, q.repeat_count)
+                for q in MockJAMBQuestion.query.filter_by(subject_id=sid)}
+        zinc = [(q.repeat_group, q.repeat_count) for q in MockJAMBQuestion.query.filter_by(subject_id=sid)
+                if 'zinc' in q.question_text]
+        assert len(zinc) == 3 and len({g for g, _n in zinc}) == 1 and zinc[0][0] is not None and zinc[0][1] == 3
+        assert rows['Which of these is a nobl'][0] is None      # same options & answer, different question
+        assert rows['Calculate the number of '][0] is None
+        assert qr.counts_by_subject([sid]) == {sid: 1}
+    sub = c.get('/exam/mock-jamb/study/%d' % sid).get_data(as_text=True)
+    assert 'Repeated questions' in sub and 'value="repeats"' in sub
+    page = c.get('/exam/mock-jamb/study/%d/repeats' % sid).get_data(as_text=True)
+    assert 'Asked 3×' in page and 'JAMB 2019' in page and 'How it was asked in 2 other papers' in page
+    s = c.get('/exam/mock-jamb/study/%d/go?pick=repeats&n=10' % sid).get_data(as_text=True)
+    assert s.count('"repeat": 3') == 1        # one wording per repeated question

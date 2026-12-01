@@ -83,6 +83,10 @@ def ensure_mock_jamb_schema():
         for col, ddl in {'confident': 'BOOLEAN', 'seconds': 'SMALLINT'}.items():
             if col not in sa_cols:
                 stmts.append(f'ALTER TABLE study_answers ADD COLUMN {col} {ddl}')
+    if mq is not None:
+        for col, ddl in {'repeat_group': 'INTEGER', 'repeat_count': 'SMALLINT'}.items():
+            if col not in mq:
+                stmts.append(f'ALTER TABLE mock_jamb_questions ADD COLUMN {col} {ddl}')
 
     mp = _cols(insp, 'mock_jamb_passages')
     if mp is not None and 'section' not in mp:
@@ -105,6 +109,7 @@ def ensure_mock_jamb_schema():
         from models.mock_jamb import StudyNote, QuestionReport, StudyAssignment, StudyAssignmentResult
         from models.mock_jamb import StudyPaper, StudyProgress, StudyPrefs, StudentPushSubscription, TopicNote
         from models.mock_jamb import StudyCard, StudyPlan
+        from models.models_cbt import StudentPresence
         db.metadata.create_all(
             bind=engine,
             tables=[MockJAMBSyllabus.__table__, MockJAMBSyllabusNode.__table__,
@@ -112,7 +117,7 @@ def ensure_mock_jamb_schema():
                     StudyNote.__table__, QuestionReport.__table__, StudyAssignment.__table__,
                     StudyAssignmentResult.__table__, StudyPaper.__table__, StudyProgress.__table__,
                     StudyPrefs.__table__, StudentPushSubscription.__table__, TopicNote.__table__,
-                    StudyCard.__table__, StudyPlan.__table__],
+                    StudyCard.__table__, StudyPlan.__table__, StudentPresence.__table__],
             checkfirst=True,
         )
     except Exception:
