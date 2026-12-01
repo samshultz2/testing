@@ -345,7 +345,7 @@ def pdf_viewer():
     from urllib.parse import urlsplit
     src = request.args.get('src', '')
     parts = urlsplit(src)
-    allowed = ((parts.path.startswith('/mock-waec/') and parts.path.endswith('.pdf'))
+    allowed = ((parts.path.startswith(('/mock-waec/', '/mock-jamb/')) and parts.path.endswith('.pdf'))
                or parts.path == '/admissions/applicants/blank-form.pdf'
                or re.fullmatch(r'/admissions/applicants/\d+/export', parts.path))
     if parts.scheme or parts.netloc or not allowed or '..' in parts.path:

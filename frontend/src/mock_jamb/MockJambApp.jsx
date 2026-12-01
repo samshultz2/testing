@@ -715,7 +715,8 @@ function ViewExam({ d, notify }) {
   const subj = st ? [...st.subject_analysis].sort((a, b) => a.average - b.average) : [];
   const n = st ? st.student_count || 1 : 1;
   const menu = [
-    canWrite(d, 'mock_jamb_results_export') && d.results.length > 0 && { icon: 'fa-file-pdf', label: 'PDF, image or Word…', onClick: () => setExporting(true) },
+    canWrite(d, 'mock_jamb_results_export') && d.results.length > 0 && d.urls.slips && { icon: 'fa-print', label: 'Print all results (PDF)', href: d.urls.slips },
+    canWrite(d, 'mock_jamb_results_export') && d.results.length > 0 && { icon: 'fa-file-pdf', label: 'Results list — PDF, image or Word…', onClick: () => setExporting(true) },
     canWrite(d, 'mock_jamb_results_export') && { icon: 'fa-file-excel', label: 'Excel spreadsheet', href: d.urls.export, native: true, download: true },
     canWrite(d, 'mock_jamb_exam_edit') && { icon: 'fa-pen', label: 'Edit exam', href: d.urls.edit },
     { icon: 'fa-list', label: 'All mock exams', href: d.urls.index },
@@ -726,6 +727,7 @@ function ViewExam({ d, notify }) {
     <>
       <Head icon="fa-clipboard-list" title={d.exam.display_name} sub={[d.exam.exam_date, d.exam.session_name].filter(Boolean).join(' · ')}>
         <Menu items={menu} label="Export & more" />
+        {canWrite(d, 'mock_jamb_results_export') && d.results.length > 0 && d.urls.slips && <a href={d.urls.slips} className="rs-btn"><i className="fas fa-print" aria-hidden="true" /><span className="rs-hide-sm">Print results</span></a>}
         {canWrite(d, 'mock_jamb_results_create') && <a href={d.urls.bulk} className="rs-btn primary"><i className="fas fa-plus" aria-hidden="true" /><span className="rs-hide-sm">Enter results</span></a>}
       </Head>
       <ExamNav d={d} active="view" />
@@ -795,6 +797,7 @@ function ViewExam({ d, notify }) {
                 <span className="bx-grades">{it.subjects.filter(Boolean).map((x, i) => (
                   <span key={i} className={'bx-g ' + js(x.score)} title={x.name}>{abbr(x.name)} <b>{x.score}</b></span>))}</span>
                 <span className="a">
+                  {it.slip_url && canWrite(d, 'mock_jamb_results_export') && <a href={it.slip_url} className="rs-icon-btn" title="Print result" aria-label={'Print result for ' + it.student.full_name}><i className="fas fa-print" aria-hidden="true" /></a>}
                   <a href={it.student.progress_url} className="rs-icon-btn" title="Progress" aria-label={'Progress for ' + it.student.full_name}><i className="fas fa-chart-line" aria-hidden="true" /></a>
                   {canWrite(d, 'mock_jamb_results_edit') && <a href={it.edit_url} className="rs-icon-btn" aria-label={'Edit ' + it.student.full_name} title="Edit"><i className="fas fa-pen" aria-hidden="true" /></a>}
                   {canWrite(d, 'mock_jamb_results_delete') && <button type="button" className="rs-icon-btn danger" aria-label={'Delete ' + it.student.full_name} title="Delete" onClick={() => delResult(it.delete_url)}><i className="fas fa-trash" aria-hidden="true" /></button>}

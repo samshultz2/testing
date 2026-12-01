@@ -1076,7 +1076,10 @@ _SUBSECTION_ENDPOINTS = {
         'mock_jamb_results_create': {'mock_jamb.add_result', 'mock_jamb.bulk_entry'},
         'mock_jamb_results_edit': {'mock_jamb.edit_result'},
         'mock_jamb_results_delete': {'mock_jamb.delete_result'},
-        'mock_jamb_results_export': {'mock_jamb.export_results'},
+        'mock_jamb_results_export': {'mock_jamb.export_results', 'mock_jamb.result_slip',
+                                     'mock_jamb.result_slips_all', 'mock_jamb.result_slip_pdf',
+                                     'mock_jamb.result_slips_pdf', 'mock_jamb.jamb_logo_upload',
+                                     'mock_jamb.jamb_logo_remove'},
         'mock_jamb_build_view': {'mock_jamb.questions'},
         'mock_jamb_build_edit': {'mock_jamb.add_passage', 'mock_jamb.edit_passage',
                                  'mock_jamb.add_mock_question', 'mock_jamb.edit_mock_question',
@@ -2054,6 +2057,7 @@ _SSS3_EXAM_ENDPOINTS = {
     # Mock JAMB — dashboard, single-student entry, per-student views.
     'mock_jamb.index', 'mock_jamb.add_result', 'mock_jamb.edit_result',
     'mock_jamb.student_progress', 'mock_jamb.student_mastery_view',
+    'mock_jamb.result_slip', 'mock_jamb.result_slip_pdf',
     # Mock WAEC — dashboard, single-student entry, per-student views/slips.
     'mock_waec.index', 'mock_waec.add_result', 'mock_waec.edit_student_results',
     'mock_waec.student_progress', 'mock_waec.result_slip', 'mock_waec.result_slip_pdf',

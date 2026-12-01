@@ -1,0 +1,51 @@
+{% extends "mock_waec/pdf_preview.html" %}
+{% block breadcrumb %}<a href="{{ url_for('mock_jamb.index') }}">Mock JAMB</a> / <a href="{{ url_for('mock_jamb.view_exam', exam_id=exam.id) }}">{{ exam.display_name }}</a> / <span>{{ title }}</span>{% endblock %}
+{% block side_extra %}
+<style>
+.mjl{display:flex;align-items:center;gap:.75rem}
+.mjl-box{flex:none;width:56px;height:56px;border-radius:12px;border:1.5px dashed var(--border-color);display:grid;place-items:center;background:var(--bg-card);overflow:hidden}
+.mjl-box img{max-width:100%;max-height:100%;object-fit:contain}
+.mjl-box i{color:var(--text-muted)}
+.mjl-t{flex:1;min-width:0;font-size:.8rem;color:var(--text-secondary);line-height:1.35}
+.mjl-a{display:flex;gap:.4rem;margin-top:.55rem;flex-wrap:wrap}
+.mjl-a form{margin:0}
+.mjl-a label.rs-btn{cursor:pointer}
+.mjl-a input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+{% if show_order %}
+<section class="pv-sec">
+  <h4><i class="fas fa-arrow-down-wide-short" aria-hidden="true"></i> Order of pages</h4>
+  <label class="pv-f"><select name="order" class="pdf-param" aria-label="Order of pages">
+    <option value="name">Surname A–Z</option>
+    <option value="rank">Position (highest score first)</option>
+  </select></label>
+</section>
+{% endif %}
+<section class="pv-sec">
+  <h4><i class="fas fa-image" aria-hidden="true"></i> JAMB logo</h4>
+  <div class="mjl">
+    <span class="mjl-box">{% if jamb_logo_url %}<img src="{{ jamb_logo_url }}" alt="JAMB logo">{% else %}<i class="fas fa-image" aria-hidden="true"></i>{% endif %}</span>
+    <span class="mjl-t">{% if jamb_logo_url %}Shown at the top left of every Mock JAMB result.{% else %}Upload the JAMB logo once (PNG or JPG). Until then a plain “Mock UTME” seal is printed.{% endif %}</span>
+  </div>
+  {% if can_logo %}
+  <div class="mjl-a">
+    <form method="post" action="{{ url_for('mock_jamb.jamb_logo_upload') }}" enctype="multipart/form-data" id="mjlForm">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="{{ request.full_path }}">
+      <label class="rs-btn sm"><i class="fas fa-upload" aria-hidden="true"></i> {{ 'Replace' if jamb_logo_url else 'Upload' }}
+        <input type="file" name="logo" accept="image/png,image/jpeg,image/webp" id="mjlFile"></label>
+    </form>
+    {% if jamb_logo_url %}
+    <form method="post" action="{{ url_for('mock_jamb.jamb_logo_remove') }}">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="{{ request.full_path }}">
+      <button type="submit" class="rs-btn ghost sm">Remove</button>
+    </form>
+    {% endif %}
+  </div>
+  <script nonce="{{ csp_nonce }}">
+  (function () { var f = document.getElementById('mjlFile'); if (f) f.addEventListener('change', function () { if (f.files.length) document.getElementById('mjlForm').submit(); }); })();
+  </script>
+  {% endif %}
+</section>
+{% endblock %}

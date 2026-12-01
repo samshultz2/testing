@@ -182,6 +182,7 @@
         </section>
         {% endif %}
 
+        {% block side_extra %}{% endblock %}
         <section class="pv-sec">
           <h4><i class="fas fa-list-check" aria-hidden="true"></i> Include in the PDF <span class="n" id="optN"></span></h4>
           {% for o in (options or [('title', '“COMPETENCE RESULT” heading')]) %}{% set on = o[2] if o|length > 2 else true %}{% set th = o[3] if o|length > 3 else '' %}
@@ -247,6 +248,7 @@
     if (signersSel) p.push('signers=' + signersSel.value);
     if (colsSel && colsSel.value !== '') p.push('cols=' + colsSel.value);
     if (bwOpt && bwOpt.checked) p.push('bw=1');
+    document.querySelectorAll('.pdf-param').forEach(function (el) { if (el.value) p.push(el.name + '=' + encodeURIComponent(el.value)); });
     var nameBoxes = Array.prototype.slice.call(document.querySelectorAll('.pdf-name'));
     if (nameBoxes.length) {
       var parts = nameBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
@@ -316,7 +318,7 @@
     }
     applyTheme(false);
   })();
-  document.querySelectorAll('.pdf-opt, .pdf-subj, .pdf-name, #pdfMidInit, #bwOpt').forEach(function (b) { b.addEventListener('change', soon); });
+  document.querySelectorAll('.pdf-opt, .pdf-subj, .pdf-name, .pdf-param, #pdfMidInit, #bwOpt').forEach(function (b) { b.addEventListener('change', soon); });
   [sizeSel, layoutModeSel, signersSel].forEach(function (s) { if (s) s.addEventListener('change', soon); });
   var subjAll = $('subjAll'), subjNone = $('subjNone');
   if (subjAll) subjAll.addEventListener('click', function () { subjBoxes.forEach(function (b) { b.checked = true; }); soon(); });

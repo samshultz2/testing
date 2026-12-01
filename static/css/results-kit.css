@@ -1371,8 +1371,8 @@
 .bx-dist7{grid-template-columns:repeat(7,minmax(0,1fr))}
 .bx-dist7 .bx-dist-c small{font-size:.66rem;white-space:nowrap}
 .jx-list{display:flex;flex-direction:column}
-.jx-row{display:grid;grid-template-columns:30px minmax(170px,1.3fr) minmax(130px,.8fr) minmax(0,1.6fr) 80px;gap:.7rem;align-items:center;padding:.55rem 1rem;border-bottom:1px solid var(--border-light,var(--border-color))}
-.jx-row.del{grid-template-columns:22px 30px minmax(170px,1.3fr) minmax(130px,.8fr) minmax(0,1.6fr) 80px}
+.jx-row{display:grid;grid-template-columns:30px minmax(170px,1.3fr) minmax(130px,.8fr) minmax(0,1.6fr) auto;gap:.7rem;align-items:center;padding:.55rem 1rem;border-bottom:1px solid var(--border-light,var(--border-color))}
+.jx-row.del{grid-template-columns:22px 30px minmax(170px,1.3fr) minmax(130px,.8fr) minmax(0,1.6fr) auto}
 .jx-row:last-child{border-bottom:0}
 .jx-row:hover{background:var(--gray-50,var(--gray-100))}
 .jx-row .n{display:flex;flex-direction:column;min-width:0;color:inherit;text-decoration:none}

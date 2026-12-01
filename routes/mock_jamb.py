@@ -2,7 +2,7 @@
 Mock JAMB Examination Routes
 Full management of mock JAMB exams with analytics and insights
 """
-from flask import (Blueprint, request, redirect, url_for, flash, jsonify, Response,
+from flask import (Blueprint, request, redirect, url_for, flash, jsonify, Response, abort,
                    render_template, current_app, make_response)
 from sqlalchemy.exc import IntegrityError
 from utils.helpers import get_active_term, get_active_session
@@ -351,6 +351,7 @@ def view_exam(exam_id):
             'subjects': subj_arr(r),
             'edit_url': url_for('mock_jamb.edit_result', result_id=r.id),
             'delete_url': url_for('mock_jamb.delete_result', result_id=r.id),
+            'slip_url': url_for('mock_jamb.result_slip', exam_id=exam.id, student_id=st.id),
         })
 
     stats_payload = None
@@ -385,6 +386,7 @@ def view_exam(exam_id):
         'urls': {'add': url_for('mock_jamb.add_result', exam_id=exam.id),
                  'bulk': url_for('mock_jamb.bulk_entry', exam_id=exam.id),
                  'export': url_for('mock_jamb.export_results', exam_id=exam.id),
+                 'slips': url_for('mock_jamb.result_slips_all', exam_id=exam.id),
                  'edit': url_for('mock_jamb.edit_exam', exam_id=exam.id),
                  'deep': url_for('mock_jamb.deep', exam_id=exam.id),
                  'questions': url_for('mock_jamb.questions', exam_id=exam.id),
@@ -393,6 +395,124 @@ def view_exam(exam_id):
                  'self': url_for('mock_jamb.view_exam', exam_id=exam.id),
                  'delete_exam': url_for('mock_jamb.delete_exam', exam_id=exam.id)},
     })
+
+
+# =============================================================================
+# PRINTABLE RESULTS — one student, or every student (one A4 page each)
+# =============================================================================
+
+def _slip_opts():
+    from utils.mock_jamb_slip import SLIP_FLAGS
+    return {f: request.args.get(f, '1') not in ('0', '') for f in SLIP_FLAGS}
+
+
+def _slip_signers():
+    v = request.args.get('signers', 'both')
+    return v if v in ('both', 'principal', 'teacher', 'none') else 'both'
+
+
+def _slip_preview(exam, title, pdf_url, show_order):
+    from utils.mock_jamb_slip import SLIP_OPTIONS, jamb_logo_url
+    from utils.access_control import is_read_only, exam_student_scope
+    try:
+        can_logo = not is_read_only() and exam_student_scope() is None
+    except Exception:
+        can_logo = True
+    return render_template('mock_jamb/result_preview.html', exam=exam, title=title, show_cols=False,
+                           show_signers=True, show_order=show_order, options=SLIP_OPTIONS,
+                           jamb_logo_url=jamb_logo_url(), can_logo=can_logo, pdf_url=pdf_url,
+                           back_url=url_for('mock_jamb.view_exam', exam_id=exam.id))
+
+
+def _slip_pdf(exam, student_ids, name):
+    from flask import send_file
+    from utils.mock_jamb_slip import build_slips, render
+    from utils.school import school_profile
+    order = 'rank' if request.args.get('order') == 'rank' else 'name'
+    slips = build_slips(exam, student_ids=student_ids, order=order)
+    buf = render(slips, exam, school_profile(), opts=_slip_opts(), signers=_slip_signers(),
+                 bw=request.args.get('bw') in ('1', 'true', 'yes'))
+    return send_file(buf, mimetype='application/pdf', as_attachment=request.args.get('download') == '1',
+                     download_name=name)
+
+
+@mock_jamb_bp.route('/exam/<int:exam_id>/student/<int:student_id>/result')
+@login_required
+def result_slip(exam_id, student_id):
+    exam = db.get_or_404(MockJAMBExam, exam_id)
+    require_branch_access(exam.branch_id)
+    from utils.access_control import assert_exam_student
+    assert_exam_student(student_id)
+    student = db.get_or_404(Student, student_id)
+    return _slip_preview(exam, 'Result — %s' % student.full_name,
+                         url_for('mock_jamb.result_slip_pdf', exam_id=exam_id, student_id=student_id), False)
+
+
+@mock_jamb_bp.route('/exam/<int:exam_id>/results/print')
+@login_required
+def result_slips_all(exam_id):
+    exam = db.get_or_404(MockJAMBExam, exam_id)
+    require_branch_access(exam.branch_id)
+    return _slip_preview(exam, 'All results (PDF)', url_for('mock_jamb.result_slips_pdf', exam_id=exam_id), True)
+
+
+@mock_jamb_bp.route('/exam/<int:exam_id>/student/<int:student_id>/result.pdf')
+@login_required
+def result_slip_pdf(exam_id, student_id):
+    exam = db.get_or_404(MockJAMBExam, exam_id)
+    require_branch_access(exam.branch_id)
+    from utils.access_control import assert_exam_student
+    assert_exam_student(student_id)
+    student = db.get_or_404(Student, student_id)
+    if not MockJAMBResult.query.filter_by(mock_exam_id=exam_id, student_id=student_id).first():
+        abort(404)
+    return _slip_pdf(exam, [student_id], ('mock_jamb_result_%s.pdf' % student.full_name).replace(' ', '_'))
+
+
+@mock_jamb_bp.route('/exam/<int:exam_id>/results.pdf')
+@login_required
+def result_slips_pdf(exam_id):
+    exam = db.get_or_404(MockJAMBExam, exam_id)
+    require_branch_access(exam.branch_id)
+    ids = None
+    from utils.access_control import exam_student_scope
+    allowed = exam_student_scope()
+    if allowed is not None:
+        ids = list(allowed)
+    sess = exam.session.name.replace('/', '-') if exam.session else ''
+    return _slip_pdf(exam, ids, ('mock_jamb_%s_results_%s.pdf' % (exam.exam_number, sess)).replace(' ', '_'))
+
+
+def _safe_next(default):
+    nxt = request.form.get('next') or ''
+    return nxt if nxt.startswith('/mock-jamb/') and '//' not in nxt else default
+
+
+@mock_jamb_bp.route('/jamb-logo', methods=['POST'])
+@login_required
+@csrf_protect
+def jamb_logo_upload():
+    from utils.mock_jamb_slip import save_jamb_logo
+    f = request.files.get('logo')
+    if not f or not f.filename:
+        flash('Choose an image to upload.', 'warning')
+    else:
+        try:
+            save_jamb_logo(f)
+            flash('JAMB logo saved — it now appears on every Mock JAMB result.', 'success')
+        except ValueError as e:
+            flash(str(e), 'danger')
+    return redirect(_safe_next(url_for('mock_jamb.index')))
+
+
+@mock_jamb_bp.route('/jamb-logo/remove', methods=['POST'])
+@login_required
+@csrf_protect
+def jamb_logo_remove():
+    from utils.mock_jamb_slip import remove_jamb_logo
+    remove_jamb_logo()
+    flash('JAMB logo removed.', 'info')
+    return redirect(_safe_next(url_for('mock_jamb.index')))
 
 
 @mock_jamb_bp.route('/exam/<int:exam_id>/edit', methods=['GET', 'POST'])
