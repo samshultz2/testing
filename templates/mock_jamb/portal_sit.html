@@ -113,6 +113,15 @@ body{background:#eef2f7}
 .mj-submit:hover{background:var(--ex-dark)}
 .mj-close{display:none}
 /* review modal */
+.mj-sending{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:1rem}
+.mj-sending[hidden]{display:none}
+.mj-sending-card{background:#fff;border-radius:18px;max-width:380px;width:100%;padding:1.5rem 1.3rem;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mj-sending-card>i{font-size:1.6rem;color:#4f46e5;margin-bottom:.4rem}
+.mj-sending-card h3{margin:.2rem 0 .35rem;font-size:1.15rem;color:#0f172a}
+.mj-sending-card p{margin:0;color:#475569;font-size:.92rem;line-height:1.45}
+.mj-sending-retry,.mj-sending-login{display:inline-flex;align-items:center;justify-content:center;margin-top:1rem;height:44px;padding:0 1.1rem;border-radius:12px;border:0;background:#4f46e5;color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.mj-sending-login{background:#fff;color:#4f46e5;border:1.5px solid #c7d2fe;margin-left:.4rem}
+.mj-sending-retry[hidden],.mj-sending-login[hidden]{display:none}
 .mj-modal{position:fixed;inset:0;z-index:120;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:1rem}
 .mj-modal.open{display:flex}
 .mj-modal-card{background:#fff;border-radius:20px;max-width:500px;width:100%;padding:1.3rem 1.3rem 1.1rem;box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:88vh;overflow-y:auto}
@@ -283,6 +292,18 @@ body{background:#eef2f7}
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
 </form>
 
+{# Shown while the paper is being handed in — on a slow or dropped connection it
+   keeps retrying (answers stay on this device) instead of showing an error page. #}
+<div class="mj-sending" id="sending" role="alertdialog" aria-live="assertive" aria-labelledby="sendT" hidden>
+    <div class="mj-sending-card">
+        <i class="fas fa-paper-plane" id="sendIc" aria-hidden="true"></i>
+        <h3 id="sendT">Submitting your paper…</h3>
+        <p id="sendP">Saving your last answers. Please keep this page open.</p>
+        <button type="button" class="mj-sending-retry" id="sendRetry" hidden>Try again now</button>
+        <a class="mj-sending-login" id="sendLogin" href="{{ url_for('cbt_portal.login') }}" target="_blank" rel="noopener" hidden>Sign in again (opens a new tab)</a>
+    </div>
+</div>
+
 {% if show_calc %}
 <div class="mjcalc" id="mjCalc" aria-label="Calculator">
     <div class="mjcalc-head" id="mjCalcHead"><span><i class="fas fa-calculator"></i> Calculator</span>
@@ -320,6 +341,7 @@ body{background:#eef2f7}
     var SAVE_URL = '{{ url_for("mock_jamb_portal.portal_save", exam_id=exam.id) }}';
     var BATCH_URL = '{{ url_for("mock_jamb_portal.portal_save_batch", exam_id=exam.id) }}';
     var CSRF = document.querySelector('meta[name=csrf-token]').content;
+    var DONE_URL = '{{ url_for("mock_jamb_portal.portal_done", exam_id=exam.id) }}';
     var ATTEMPT = '{{ attempt.id }}';
     var LSKEY = 'mjmock:' + ATTEMPT;
     var FLAGKEY = 'mjflag:' + ATTEMPT;
@@ -463,8 +485,9 @@ body{background:#eef2f7}
         pill.innerHTML = '<i class="fas ' + v[0] + '"></i> <span>' + v[1] + '</span>';
         pill.title = v[1];
     }
-    var flushTimer = null;
+    var flushTimer = null, retryTimer = null, timeUp = false, signedOut = false;
     function enqueue(qid, opt){
+        if(timeUp) return;
         queue[qid] = opt;
         var m = lsGet(); m[qid] = opt; lsSet(m);
         status('saving');
@@ -472,27 +495,59 @@ body{background:#eef2f7}
         if(flushTimer) clearTimeout(flushTimer);
         flushTimer = setTimeout(flush, 800);
     }
+    // POST with a time limit, so one request hanging on a weak signal can't
+    // block every later save. Resolves {ok, data, status, login}.
+    function post(url, params, ms){
+        var ctl = window.AbortController ? new AbortController() : null;
+        var t = ctl ? setTimeout(function(){ ctl.abort(); }, ms || 20000) : null;
+        return fetch(url, {method:'POST', body: params, credentials:'same-origin',
+                           headers:{'X-Requested-With':'fetch', 'Accept':'application/json'},
+                           signal: ctl ? ctl.signal : undefined})
+            .then(function(r){
+                if(t) clearTimeout(t);
+                // a lost session redirects to the sign-in page
+                var login = r.redirected && /\/exam\/login/.test(r.url || '');
+                var ct = r.headers.get('Content-Type') || '';
+                if(login || ct.indexOf('json') === -1) return {ok: r.ok && !login, status: r.status, login: login, url: r.url};
+                return r.json().then(function(j){ return {ok: r.ok, status: r.status, data: j, url: r.url}; });
+            })
+            .catch(function(){ if(t) clearTimeout(t); return {ok: false, status: 0}; });
+    }
+    function pendingParams(ids){
+        return new URLSearchParams({_csrf_token: CSRF, answers: ids.map(function(qid){ return qid + ':' + queue[qid]; }).join(',')});
+    }
+    var backoff = 2000;
     function flush(){
         if(flushTimer){ clearTimeout(flushTimer); flushTimer = null; }
         var ids = Object.keys(queue);
-        if(!ids.length){ status('saved'); return; }
-        if(saving) return;
+        if(!ids.length){ if(!signedOut) status('saved'); return Promise.resolve(true); }
+        if(saving || timeUp) return Promise.resolve(false);
         saving = true; status(navigator.onLine === false ? 'offline' : 'saving');
-        var batch = {};
-        var answers = ids.map(function(qid){ batch[qid] = queue[qid]; return qid + ':' + queue[qid]; }).join(',');
-        fetch(BATCH_URL, {method:'POST', body: new URLSearchParams({_csrf_token: CSRF, answers: answers})})
-            .then(function(r){ return r.ok ? r.json() : null; })
-            .then(function(j){
-                saving = false;
-                if(j && j.ok){
-                    ids.forEach(function(qid){ if(queue[qid] === batch[qid]) delete queue[qid]; });
-                    flush();
-                } else { status('offline'); setTimeout(flush, 3000); }
-            })
-            .catch(function(){ saving = false; status('offline'); setTimeout(flush, 3000); });
+        var batch = {}; ids.forEach(function(qid){ batch[qid] = queue[qid]; });
+        return post(BATCH_URL, pendingParams(ids)).then(function(res){
+            saving = false;
+            if(res.ok && res.data && res.data.ok){
+                backoff = 2000; signedOut = false;
+                ids.forEach(function(qid){ if(queue[qid] === batch[qid]) delete queue[qid]; });
+                return flush();
+            }
+            if(res.status === 409 || (res.data && res.data.error === 'time-up')){ timeUp = true; doSubmit(); return false; }
+            if(res.data && res.data.error === 'not-active'){ timeUp = true; window.location.href = DONE_URL; return false; }
+            if(res.login){ signedOut = true; showSignedOut(); }
+            status('offline');
+            // back off on a bad connection (2s, 4s … 30s) instead of hammering it
+            if(retryTimer) clearTimeout(retryTimer);
+            retryTimer = setTimeout(flush, backoff); backoff = Math.min(backoff * 2, 30000);
+            return false;
+        });
     }
-    window.addEventListener('online', flush);
-    setInterval(flush, 5000);       // safety-net retry
+    function showSignedOut(){
+        pill.className = 'mj-save offline';
+        pill.innerHTML = '<i class="fas fa-lock"></i> <span>Signed out — answers kept here</span>';
+        pill.title = 'Your answers are kept on this device. Sign in again in a new tab and they will be saved.';
+    }
+    window.addEventListener('online', function(){ backoff = 2000; flush(); });
+    setInterval(function(){ if(!saving) flush(); }, 10000);   // safety-net retry
 
     document.addEventListener('change', function(e){
         var r = e.target; if(r.type !== 'radio' || !r.name.startsWith('q')) return;
@@ -577,23 +632,66 @@ body{background:#eef2f7}
     document.addEventListener('visibilitychange', function(){ if(!document.hidden) tick(); });
 
     var submitted = false;
+    var SUBMIT_URL = $('submitForm').action;
+    function sending(title, text, retry, login){
+        $('sending').hidden = false;
+        $('sendT').textContent = title; $('sendP').textContent = text;
+        $('sendRetry').hidden = !retry; $('sendLogin').hidden = !login;
+        $('sendIc').className = 'fas ' + (retry ? 'fa-wifi' : 'fa-paper-plane');
+    }
+    // Hand the paper in: first make sure every answer still queued on this device
+    // reaches the server, then submit. On a weak or dropped connection keep
+    // retrying with a visible status rather than navigating to an error page —
+    // answers stay in this browser until the server has them.
     function doSubmit(){
         if(submitted) return;
         submitted = true;
         try { clearInterval(timerInt); } catch(_){}
         $('revGo').disabled = true;
-        // Best-effort final flush of anything still queued, as ONE batch via
-        // sendBeacon so it survives the navigation that submitting triggers.
-        try {
-            var ids = Object.keys(queue);
-            if(ids.length && navigator.sendBeacon){
-                var answers = ids.map(function(qid){ return qid + ':' + queue[qid]; }).join(',');
-                navigator.sendBeacon(BATCH_URL, new URLSearchParams({_csrf_token: CSRF, answers: answers}));
-            }
-        } catch(_){}
-        try { localStorage.removeItem(LSKEY); localStorage.removeItem(FLAGKEY); } catch(_){}
-        $('submitForm').submit();
+        closeReview();
+        sending('Submitting your paper…', 'Saving your last answers. Please keep this page open.', false, false);
+        attempt();
     }
+    var tries = 0, nextTry = null;
+    function attempt(){
+        if(nextTry){ clearTimeout(nextTry); nextTry = null; }
+        tries++;
+        var pending = Object.keys(queue);
+        var saveFirst = (pending.length && !timeUp) ? post(BATCH_URL, pendingParams(pending), 25000) : Promise.resolve({ok: true, data: {ok: true}});
+        saveFirst.then(function(res){
+            if(res.ok && res.data && res.data.ok){ pending.forEach(function(q){ delete queue[q]; }); }
+            else if(res.status === 409){ timeUp = true; }
+            else if(res.login){ return retryLater(true); }
+            else if(pending.length && !timeUp){ return retryLater(false); }
+            return post(SUBMIT_URL, new URLSearchParams({_csrf_token: CSRF}), 30000).then(function(r){
+                if(r.login) return retryLater(true);
+                if(r.ok || r.status === 302){
+                    try { localStorage.removeItem(LSKEY); localStorage.removeItem(FLAGKEY); } catch(_){}
+                    sending('Submitted', 'Opening your result…', false, false);
+                    window.location.href = (r.url && r.url.indexOf('/done') !== -1) ? r.url : DONE_URL;
+                    return;
+                }
+                retryLater(false);
+            });
+        });
+    }
+    function retryLater(login){
+        var wait = Math.min(3000 * tries, 15000);
+        if(login){
+            sending('You were signed out', 'Your answers are safe on this device. Sign in again in the new tab, then come back here — we will finish submitting.', true, true);
+        } else {
+            sending('Waiting for a connection…', 'Your answers are safe on this device. We will keep trying every few seconds — please keep this page open.', true, false);
+        }
+        nextTry = setTimeout(attempt, wait);
+    }
+    $('sendRetry').addEventListener('click', function(){ tries = 0; attempt(); });
+    window.addEventListener('online', function(){ if(submitted){ tries = 0; attempt(); } });
+    // Leaving with answers not yet on the server: let the browser warn the student.
+    window.addEventListener('beforeunload', function(e){
+        if(Object.keys(queue).length && !(submitted && $('sendT').textContent === 'Submitted')){
+            e.preventDefault(); e.returnValue = ''; return '';
+        }
+    });
 
     // ---- keyboard, like the real CBT: A–D answer, N/P next/previous, S submit ----
     document.addEventListener('keydown', function(e){

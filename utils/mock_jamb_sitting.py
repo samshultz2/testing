@@ -610,7 +610,11 @@ def attempt_expired(attempt, grace_seconds=AUTO_SUBMIT_GRACE_SECONDS):
         return False
     dur = attempt.duration_minutes or 120
     deadline = attempt.started_at + timedelta(minutes=dur, seconds=grace_seconds)
-    return timeutil.now() >= deadline
+    # Same clock that wrote started_at (the model default is the server's
+    # datetime.now) and that the sitting page's timer is computed from. The
+    # school-timezone clock (timeutil.now) runs an hour ahead of a UTC server
+    # in Lagos, which ended papers an hour early.
+    return datetime.now() >= deadline
 
 
 def async_grading_enabled():

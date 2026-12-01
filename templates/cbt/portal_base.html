@@ -10,7 +10,9 @@
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
     <link rel="stylesheet" href="{{ bundle_url('css/fonts.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fontawesome/css/all.min.css') }}">
+    {# Only the icons these pages use (~13 KB instead of ~170 KB) — scripts/build_portal_icons.py #}
+    <link rel="preload" href="{{ portal_icon_font() }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fontawesome/portal/fa-portal.css') }}">
     <style>
         /* Neutral, school-agnostic portal palette (slate) — looks native to any
            school and never carries the EduSyncra brand colour. */

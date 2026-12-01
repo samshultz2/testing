@@ -2050,14 +2050,18 @@ def login():
         # Throttle by client IP AND by target account (enumerable Student IDs).
         rkey = f"cbt_login:{request.remote_addr or 'unknown'}"
         akey = f"cbt_login_acct:{student_id.lower()}" if student_id else rkey
-        if (login_limiter.is_rate_limited(rkey, max_attempts=15, window_minutes=15)
+        # Per account: 10 wrong passwords in 15 minutes (the brute-force guard for
+        # one Student ID). Per IP: 50, because a whole class signs in from one
+        # school router and a few typos each must not lock everyone out.
+        if (login_limiter.is_rate_limited(rkey, max_attempts=50, window_minutes=15)
                 or login_limiter.is_rate_limited(akey, max_attempts=10, window_minutes=15)):
             wait = login_limiter.get_remaining_time(rkey, 15) // 60 + 1
             flash(f'Too many attempts. Try again in about {wait} minute(s).', 'error')
             return render_template('cbt/portal_login.html')
         student = Student.query.filter_by(student_id=student_id, is_active=True).first()
         if student and student.check_portal_password(password):
-            login_limiter.clear_attempts(rkey)
+            # Clear only this account's failures. Clearing the IP's too would let
+            # anyone with one valid login reset the counter between guesses.
             login_limiter.clear_attempts(akey)
             session.clear()           # prevent session fixation
             session[PORTAL_KEY] = student.id

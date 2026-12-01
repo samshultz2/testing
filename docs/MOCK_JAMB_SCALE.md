@@ -108,3 +108,19 @@ The harness can bypass nginx's per-IP rate limiting (`TENANT_HOST` +
 per-request `X-Forwarded-For`) to isolate app/DB capacity from edge-throttling
 effects; test the edge zones (`examtraffic`/`general`) separately if you want
 to validate the shared-IP-cohort scenario specifically.
+
+## A class on one school router, on slow phones (Dec 2026)
+
+Measured with `loadtest/quick_mock_jamb.py`: 100 students from ONE IP, all
+signing in within 10 seconds, then saving and submitting (gunicorn 2 workers
+× 8 threads, Postgres, 4 vCPU shared with the load generator). Zero errors;
+p95: login 0.56s, exam page 0.7s, answer save 0.27s, submit 0.58s.
+
+| Change | Why |
+|---|---|
+| Global request cap keyed by the signed-in student / staff / parent (from the signed session), anonymous traffic still per IP | Keyed by IP, a whole class behind one router shared ONE 300/min budget and got 429s on login, autosave and submit. |
+| Portal login: 10 wrong passwords per Student ID (unchanged), 50 per IP (was 15); a correct login no longer clears the IP's failures | A class's typos no longer lock out the school IP; a valid account can't be used to reset the IP counter between guesses. |
+| Saves refused after time limit + 2-minute grace (`409 time-up`) | The server, not the browser timer, decides when answering stops. |
+| `attempt_expired` uses the server clock that wrote `started_at` | It used the school-timezone clock, which runs an hour ahead of a UTC server in Lagos — papers were auto-submitted an hour early on reload. |
+| Every autosave/submit request has a time limit; failed saves back off (2s → 30s); submit retries until it lands, with a "Waiting for a connection" screen; a lost session is detected | One hung request no longer blocks later saves, and a student submitting on a dropped connection never sees an error page or loses queued answers. |
+| Student and sign-in pages use a Font Awesome subset (`scripts/build_portal_icons.py`, ~13 KB vs ~172 KB) | Slow 3G first visit to the login page: 5.3s → 2.3s. `tests/test_portal_speed.py` fails if a page uses an icon missing from the subset — rerun the script. |

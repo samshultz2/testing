@@ -22,8 +22,10 @@
     {% include 'components/_ios_splash.html' %}
     <link rel="stylesheet" href="{{ bundle_url('css/fonts.css') }}">
     <link rel="stylesheet" href="{{ bundle_url('css/auth.css') }}">
-    <link id="faPreload" rel="preload" as="style" href="{{ url_for('static', filename='vendor/fontawesome/css/all.min.css') }}">
-    <noscript><link rel="stylesheet" href="{{ url_for('static', filename='vendor/fontawesome/css/all.min.css') }}"></noscript>
+    {# Only the icons these pages use (~13 KB instead of ~170 KB) — scripts/build_portal_icons.py #}
+    <link rel="preload" href="{{ portal_icon_font() }}" as="font" type="font/woff2" crossorigin>
+    <link id="faPreload" rel="preload" as="style" href="{{ url_for('static', filename='vendor/fontawesome/portal/fa-portal.css') }}">
+    <noscript><link rel="stylesheet" href="{{ url_for('static', filename='vendor/fontawesome/portal/fa-portal.css') }}"></noscript>
 </head>
 <body class="au">
 <div class="au-shell">

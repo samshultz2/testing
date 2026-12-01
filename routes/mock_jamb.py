@@ -3905,8 +3905,11 @@ def portal_save(exam_id):
         if not ok:
             return jsonify({'error': 'closed'}), 403
         att = MockJAMBAttempt.query.filter_by(mock_exam_id=exam.id, student_id=student.id).first()
-        if not att or att.status == 'Submitted':
+        if not att or att.status == 'Submitted' or att.submitted_at:
             return jsonify({'error': 'not-active'}), 400
+        from utils.mock_jamb_sitting import attempt_expired
+        if attempt_expired(att):          # server time is the authority, not the browser's timer
+            return jsonify({'error': 'time-up'}), 409
         qid = request.form.get('question_id', type=int)
         opt = (request.form.get('option') or '').strip().upper()
         q = db.session.get(MockJAMBQuestion, qid)
@@ -3947,8 +3950,11 @@ def portal_save_batch(exam_id):
         if not ok:
             return jsonify({'error': 'closed'}), 403
         att = MockJAMBAttempt.query.filter_by(mock_exam_id=exam.id, student_id=student.id).first()
-        if not att or att.status == 'Submitted':
+        if not att or att.status == 'Submitted' or att.submitted_at:
             return jsonify({'error': 'not-active'}), 400
+        from utils.mock_jamb_sitting import attempt_expired
+        if attempt_expired(att):          # time limit + the 2-minute grace for slow networks
+            return jsonify({'error': 'time-up'}), 409
 
         raw = {}
         payload = request.get_json(silent=True) if request.is_json else None

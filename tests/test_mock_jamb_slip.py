@@ -23,7 +23,7 @@ SUBJECTS = {
 }
 
 
-def build_demo(seed=7, n=6, manual=1, numbers=(1, 2)):
+def build_demo(seed=7, n=6, manual=1, numbers=(1, 2), unique_names=False):
     """A mock with four subjects, 8 topics × 3 questions each, ``n`` students who
     sat it online (varied ability) and ``manual`` students whose scores were
     typed in (with some study-area practice), plus an earlier mock for the trend."""
@@ -57,7 +57,8 @@ def build_demo(seed=7, n=6, manual=1, numbers=(1, 2)):
     last = ['Okafor', 'Adeyemi', 'Eze', 'Bello', 'Nwosu', 'Ogunleye', 'Obi', 'Yusuf']
     students = []
     for i in range(n + manual):
-        st = Student(student_id='MJS%s%02d' % (tag, i), first_name=first[i % 8], surname=last[i % 8],
+        st = Student(student_id='MJS%s%02d' % (tag, i), first_name=first[i % 8],
+                     surname=last[i % 8] + (tag if unique_names else ''),
                      gender='Female' if i % 2 == 0 else 'Male', is_active=True, branch_id=bid,
                      jamb_subjects=', '.join(SUBJECTS), jamb_target=[260, 220, 240, 200, 280, 230, 210][i % 7])
         db.session.add(st); db.session.flush()
@@ -110,7 +111,9 @@ def build_demo(seed=7, n=6, manual=1, numbers=(1, 2)):
 @pytest.fixture
 def demo(app):
     with app.app_context():
-        out = build_demo(numbers=(31, 32))    # numbers other tests don't use
+        # exam numbers and surnames other tests don't use (the student-import
+        # tests look for duplicates by name)
+        out = build_demo(numbers=(31, 32), unique_names=True)
     yield out
     with app.app_context():      # keep the shared question bank clean for other tests
         ids = [i for (i,) in db.session.query(MockJAMBQuestion.id)
@@ -162,7 +165,7 @@ def test_single_and_all_results_pdf(app, demo, auth_client):
     assert r.status_code == 200 and r.mimetype == 'application/pdf'
     doc, text = _text(r.data)
     assert len(doc) == 1
-    for s in ('STATEMENT OF RESULT', 'SCORE BREAKDOWN', 'TOPICS TO WORK ON', 'Okafor'.upper(),
+    for s in ('STATEMENT OF RESULT', 'SCORE BREAKDOWN', 'TOPICS TO WORK ON', 'OKAFOR',
               'English Language', 'Mathematics', 'not an official JAMB result', 'PROGRESS ACROSS MOCKS'):
         assert s in text, s
     r = auth_client.get('/mock-jamb/exam/%d/results/print' % eid)

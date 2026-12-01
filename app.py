@@ -388,8 +388,24 @@ def create_app(config_class=None):
             return
         if _request.endpoint == 'static':
             return
-        ip = _request.remote_addr or 'anon'
-        if global_rate_exceeded(f'req:{ip}', cap, 60):
+        # Signed-in users get a budget of their own, keyed by the identity in the
+        # signed session cookie (it can't be forged). Keying everyone by IP made a
+        # whole class behind one school router share ONE budget, so a cohort
+        # sitting a mock together got "Too many requests" on autosave and
+        # submit. Anonymous traffic (sign-in pages, probes) stays per IP.
+        from flask import session as _session
+        who = None
+        try:
+            if _session.get('cbt_student_id'):
+                who = 'stu:%s' % _session.get('cbt_student_id')
+            elif _session.get('logged_in') and _session.get('user_id'):
+                who = 'usr:%s' % _session.get('user_id')
+            elif _session.get('parent_auth_id'):
+                who = 'par:%s' % _session.get('parent_auth_id')
+        except Exception:
+            who = None
+        key = f'req:{who}' if who else f'req:{_request.remote_addr or "anon"}'
+        if global_rate_exceeded(key, cap, 60):
             _abort(429, description='Too many requests. Please slow down and try again shortly.')
 
     # Multi-tenancy: resolve host -> school -> database engine BEFORE anything
@@ -535,6 +551,25 @@ def create_app(config_class=None):
         return _flask_url_for(endpoint, **values)
 
     app.jinja_env.globals['url_for'] = _template_url_for
+
+    _portal_fa = {}
+
+    def portal_icon_font():
+        """URL of the student pages' icon font, with the same ?v= the subset CSS
+        uses, so a <link rel=preload> and the CSS fetch hit one cached file."""
+        if 'url' not in _portal_fa:
+            v = ''
+            try:
+                import json as _json
+                with open(os.path.join(app.static_folder, 'vendor', 'fontawesome', 'portal', 'versions.json')) as f:
+                    v = _json.load(f).get('fa-solid.woff2', '')
+            except (OSError, ValueError):
+                pass
+            _portal_fa['url'] = _flask_url_for('static', filename='vendor/fontawesome/portal/fa-solid.woff2',
+                                               **({'v': v} if v else {}))
+        return _portal_fa['url']
+
+    app.jinja_env.globals['portal_icon_font'] = portal_icon_font
 
     # Background jobs (scheduled-message dispatch + daily backup) run in-process
     # by default — correct for a single worker. When scaling to multiple gunicorn
