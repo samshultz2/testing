@@ -174,13 +174,17 @@ Maths/LaTeX works the same as in the question bank.</pre></details>
       <section class="nm-card" aria-labelledby="nmPH">
         <h3 id="nmPH"><i class="fas fa-layer-group" aria-hidden="true"></i> Your practice questions ({{ practice|length }})</h3>
         {% if practice %}
-        <form method="post" action="{{ url_for('mock_jamb.novel_questions_delete', key=e.key) }}">
+        <form method="post" action="{{ url_for('mock_jamb.novel_questions_chapter', key=e.key) }}">
           <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-          {% if can_del %}<div class="nm-bar"><button class="rs-btn ghost" data-confirm-all="Delete the ticked practice questions?"><i class="fas fa-trash" aria-hidden="true"></i> Delete ticked</button>
-            <button class="rs-btn ghost" name="all" value="1" data-confirm-all="Delete ALL {{ practice|length }} practice questions on this novel?"><i class="fas fa-trash-can" aria-hidden="true"></i> Delete all</button><small>Tick questions to delete them</small></div>{% endif %}
+          {% if can_del %}<div class="nm-bar"><button class="rs-btn ghost" formaction="{{ url_for('mock_jamb.novel_questions_delete', key=e.key) }}" data-confirm-all="Delete the ticked practice questions?"><i class="fas fa-trash" aria-hidden="true"></i> Delete ticked</button>
+            <button class="rs-btn ghost" formaction="{{ url_for('mock_jamb.novel_questions_delete', key=e.key) }}" name="all" value="1" data-confirm-all="Delete ALL {{ practice|length }} practice questions on this novel?"><i class="fas fa-trash-can" aria-hidden="true"></i> Delete all</button></div>{% endif %}
+          {% if can_bank %}<div class="nm-bar">
+            <label style="display:flex;gap:.45rem;align-items:center;font-size:.84rem;margin:0">Chapter <input type="number" name="chapter" min="1" max="999" class="nm-in" style="width:5rem" aria-label="Chapter for the ticked questions"></label>
+            <button class="rs-btn ghost" formaction="{{ url_for('mock_jamb.novel_questions_chapter', key=e.key) }}"><i class="fas fa-tag" aria-hidden="true"></i> Set chapter for ticked</button>
+            <small>Leave empty to remove the chapter. Students can answer a chapter's questions on their own.</small></div>{% endif %}
           <div class="nm-list">
           {% for q in practice %}
-          <div class="nm-q">{% if can_del %}<input type="checkbox" name="ids" value="{{ q.id }}" aria-label="Select question {{ loop.index }}">{% endif %}
+          <div class="nm-q">{% if can_del or can_bank %}<input type="checkbox" name="ids" value="{{ q.id }}" aria-label="Select question {{ loop.index }}">{% endif %}
             <div class="body"><div class="mj-math">{{ q.question_text|question_html }}</div>
               <ol>{% for L in 'ABCDE' %}{% set o = q['option_' ~ L|lower] %}{% if o %}<li class="{{ 'ok' if L == q.correct_option }}"><span class="mj-math">{{ o|question_html }}</span></li>{% endif %}{% endfor %}</ol>
               {% if q.subtopic %}<span class="tag">{{ q.subtopic }}</span>{% endif %}
@@ -243,7 +247,7 @@ Maths/LaTeX works the same as in the question bank.</pre></details>
         {% if chapters %}
         <div class="nm-list" style="max-height:420px">
           {% for c in chapters %}
-          <div class="nm-ch"><span class="num">{{ c.number }}</span><span class="t"><b>{{ c.title or ('Chapter ' ~ c.number) }}</b><small>{{ '{:,}'.format(c.words or 0) }} words{% if not c.published %} · <span style="color:var(--warning,#b45309)">hidden from students</span>{% endif %}</small></span>
+          <div class="nm-ch"><span class="num">{{ c.number }}</span><span class="t"><b>{{ c.title or ('Chapter ' ~ c.number) }}</b><small>{{ '{:,}'.format(c.words or 0) }} words{% if c.summary %} · summary{% endif %} · {{ ch_counts.get(c.number, 0) }} question{{ '' if ch_counts.get(c.number, 0) == 1 else 's' }}{% if not c.published %} · <span style="color:var(--warning,#b45309)">hidden from students</span>{% endif %}</small></span>
             {% if can_study %}<a class="rs-btn ghost" href="{{ url_for('mock_jamb.novel_chapter_edit', key=e.key, chapter_id=c.id) }}" aria-label="Edit chapter {{ c.number }}"><i class="fas fa-pen" aria-hidden="true"></i></a>{% endif %}</div>
           {% endfor %}
         </div>

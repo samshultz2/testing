@@ -89,6 +89,10 @@ def ensure_mock_jamb_schema():
             if col not in mq:
                 stmts.append(f'ALTER TABLE mock_jamb_questions ADD COLUMN {col} {ddl}')
 
+    nc = _cols(insp, 'jamb_novel_chapters')
+    if nc and 'summary' not in nc:
+        stmts.append('ALTER TABLE jamb_novel_chapters ADD COLUMN summary TEXT')
+
     mp = _cols(insp, 'mock_jamb_passages')
     if mp is not None and 'section' not in mp:
         stmts.append('ALTER TABLE mock_jamb_passages ADD COLUMN section VARCHAR(40)')

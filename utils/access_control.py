@@ -1106,7 +1106,7 @@ _SUBSECTION_ENDPOINTS = {
         'mock_jamb_bank_edit': {'mock_jamb.bank_add_passage', 'mock_jamb.bank_edit_passage',
                                'mock_jamb.bank_add_question', 'mock_jamb.bank_edit_question',
                                'mock_jamb.bank_import', 'mock_jamb.bank_assign_novel',
-                               'mock_jamb.novel_questions_add',
+                               'mock_jamb.novel_questions_add', 'mock_jamb.novel_questions_chapter',
                                'mock_jamb.bank_uncoded_assign', 'mock_jamb.bank_report_resolve'},
         'mock_jamb_bank_delete': {'mock_jamb.bank_delete_passage', 'mock_jamb.bank_delete_question',
                                  'mock_jamb.bank_delete_bulk', 'mock_jamb.bank_delete_selected',

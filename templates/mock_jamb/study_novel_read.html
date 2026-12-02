@@ -31,6 +31,14 @@
 .nr-nav a b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nr-nav a.next{text-align:right;grid-column:2}
 .nr-nav a:hover{border-color:var(--px)}
+.nr-seg{display:flex;gap:.3rem;max-width:42rem;margin:0 auto .8rem;background:#e2e8f0;border-radius:14px;padding:.25rem}
+.nr-seg a{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:42px;border-radius:11px;text-decoration:none;color:#475569;font-weight:700;font-size:.9rem}
+.nr-seg a small{font-weight:600;color:#94a3b8;font-size:.75rem}
+.nr-seg a[aria-current]{background:#fff;color:#0f172a;box-shadow:0 2px 6px rgba(15,23,42,.08)}
+.nr-seg a:focus-visible{outline:2px solid var(--px);outline-offset:2px}
+.nr-page .meta a{color:var(--accent)}
+.nr-text.sum p{text-indent:0}
+.nr-text.sum p:first-child::first-letter{float:none;font-size:inherit;padding:0;color:inherit;font-weight:inherit}
 .nr-done{display:flex;align-items:center;gap:.7rem;background:#f5f3ff;border-radius:14px;padding:.8rem .9rem;color:#4c1d95;font-size:.88rem}
 .nr-done i{font-size:1.2rem}
 .nr-done .p-btn{margin-left:auto;flex:none}
@@ -49,16 +57,27 @@
   </div>
 </header>
 
+{% if ch.summary %}
+<nav class="nr-seg" aria-label="What to read">
+  <a href="{{ url_for('mock_jamb_portal.study_novel_read', number=ch.number) }}" {% if view == 'full' %}aria-current="page"{% endif %}><i class="fas fa-book-open" aria-hidden="true"></i> Full chapter <small>{{ minutes }} min</small></a>
+  <a href="{{ url_for('mock_jamb_portal.study_novel_read', number=ch.number, view='summary') }}" {% if view == 'summary' %}aria-current="page"{% endif %}><i class="fas fa-list-ul" aria-hidden="true"></i> Summary <small>{{ summary_minutes }} min</small></a>
+</nav>
+{% endif %}
 <article class="nr-page" aria-labelledby="nrH">
-  <span class="kick">Chapter {{ ch.number }}</span>
+  <span class="kick">Chapter {{ ch.number }}{% if view == 'summary' %} · Summary{% endif %}</span>
   <h1 id="nrH">{{ ch.title or parts[0] }}</h1>
-  <p class="meta">{{ '{:,}'.format(ch.words or 0) }} words</p>
-  <div class="nr-text" id="nrText">{{ body }}</div>
+  <p class="meta">{% if view == 'summary' %}The short version · <a href="{{ url_for('mock_jamb_portal.study_novel_read', number=ch.number) }}">read the full chapter</a>{% else %}{{ '{:,}'.format(ch.words or 0) }} words{% endif %}</p>
+  <div class="nr-text{{ ' sum' if view == 'summary' }}" id="nrText">{{ summary if view == 'summary' else body }}</div>
 </article>
 
 <div class="nr-end">
-  <div class="nr-done" id="nrDone"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Finished the chapter? Test yourself while it's fresh.</span>
+  {% if nq %}
+  <div class="nr-done" id="nrDone"><i class="fas fa-circle-question" aria-hidden="true"></i><span><b>{{ nq }} question{{ '' if nq == 1 else 's' }} on chapter {{ ch.number }}.</b> Answer {{ 'it' if nq == 1 else 'them' }} while it's fresh.</span>
+    <a class="p-btn sm" href="{{ url_for('mock_jamb_portal.study_novel', ch=ch.number, n=[nq, 60]|min) }}"><i class="fas fa-bolt" aria-hidden="true"></i> Answer chapter {{ ch.number }} questions</a></div>
+  {% else %}
+  <div class="nr-done" id="nrDone"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Finished the chapter? Test yourself on the novel while it's fresh.</span>
     <a class="p-btn sm" href="{{ url_for('mock_jamb_portal.study_novel', n=10) }}"><i class="fas fa-bolt" aria-hidden="true"></i> 10 quick questions</a></div>
+  {% endif %}
   <nav class="nr-nav" aria-label="Chapters">
     {% if prev %}<a href="{{ url_for('mock_jamb_portal.study_novel_read', number=prev.number) }}" rel="prev"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Chapter {{ prev.number }}</small><b>{{ prev.title or 'Previous chapter' }}</b></a>{% endif %}
     {% if nxt %}<a class="next" href="{{ url_for('mock_jamb_portal.study_novel_read', number=nxt.number) }}" rel="next"><small>Chapter {{ nxt.number }} <i class="fas fa-arrow-right" aria-hidden="true"></i></small><b>{{ nxt.title or 'Next chapter' }}</b></a>

@@ -328,3 +328,48 @@ def test_delete_practice_questions(app, auth_client, novel):
 
 def test_unknown_novel_404(auth_client):
     assert auth_client.get('/mock-jamb/novels/nosuchbookatall').status_code == 404
+
+
+def test_chapter_summary_and_chapter_questions(app, auth_client, novel):
+    """A chapter can have a summary students switch to, and students can
+    answer only the questions on one chapter."""
+    from models import MockJAMBQuestion
+    from utils import study
+    tok = auth_csrf(auth_client)
+    url = '/mock-jamb/novels/%s' % novel['key']
+    for n in (1, 2):
+        auth_client.post(url + '/chapter/new', data={'_csrf_token': tok, 'number': n, 'title': 'Part %d' % n,
+                                                      'body': 'Full text of chapter %d.' % n, 'published': '1',
+                                                      'summary': ('In short: Tola arrives.' if n == 1 else '')})
+    # BLOCKS: q1 has no chapter, q2 says "Chapter: 3"; the form's chapter (2) fills in q1
+    auth_client.post(url + '/questions', data={'_csrf_token': tok, 'raw': BLOCKS, 'action': 'save', 'chapter': 2})
+    with app.app_context():
+        qs = {q.subtopic: q.id for q in MockJAMBQuestion.query.filter_by(topic=novel['full'], source='practice')}
+    assert set(qs) == {'Chapter 2', 'Chapter 3'}
+    # staff move a question to chapter 1
+    auth_client.post(url + '/questions/chapter', data={'_csrf_token': tok, 'ids': [qs['Chapter 3']], 'chapter': 1})
+    with app.app_context():
+        assert __import__('models').db.session.get(MockJAMBQuestion, qs['Chapter 3']).subtopic == 'Chapter 1'
+        assert study.novel_ids(novel['eng'], novel['full'], 1) == [qs['Chapter 3']]
+        assert study.novel_ids(novel['eng'], novel['full'], 2) == [qs['Chapter 2']]
+        assert study.novel_chapter_counts(novel['eng'], novel['full']) == {1: 1, 2: 1}
+    page = auth_client.get(url).get_data(as_text=True)
+    assert 'summary · 1 question' in page
+
+    c = app.test_client()
+    _portal_login(c, novel['student'])
+    home = c.get('/exam/mock-jamb/study/novel').get_data(as_text=True)
+    assert 'ch=1' in home and 'Quiz' in home
+    full = c.get('/exam/mock-jamb/study/novel/read/1').get_data(as_text=True)
+    assert 'Full text of chapter 1.' in full and 'view=summary' in full and 'Answer chapter 1 questions' in full
+    summ = c.get('/exam/mock-jamb/study/novel/read/1?view=summary').get_data(as_text=True)
+    assert 'In short: Tola arrives.' in summ and 'Full text of chapter 1.' not in summ
+    # chapter 2 has no summary: no switch, and ?view=summary falls back to the full text
+    two = c.get('/exam/mock-jamb/study/novel/read/2?view=summary').get_data(as_text=True)
+    assert 'Full text of chapter 2.' in two and 'view=summary' not in two
+    s1 = c.get('/exam/mock-jamb/study/novel?ch=1&n=1').get_data(as_text=True)
+    assert 'Who owns the bakery' in s1 and 'Why did Tola leave' not in s1 and 'Chapter 1' in s1
+    s2 = c.get('/exam/mock-jamb/study/novel?ch=2&n=5').get_data(as_text=True)
+    assert 'Why did Tola leave' in s2 and 'Who owns the bakery' not in s2
+    r = c.get('/exam/mock-jamb/study/novel?ch=9&n=5')
+    assert r.status_code == 302                                    # no questions on that chapter

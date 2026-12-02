@@ -18,10 +18,13 @@
 .nv-acts{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
 .nv-acts .p-btn{flex:1;min-width:130px;justify-content:center;white-space:nowrap;padding:0 .8rem;font-size:.9rem}
 .nv-ch{display:flex;flex-direction:column}
-.nv-ch a{display:flex;align-items:center;gap:.75rem;padding:.7rem .1rem;border-top:1px solid #f1f5f9;color:inherit;text-decoration:none;min-height:48px}
-.nv-ch a:first-child{border-top:0}
+.nv-ch .row{display:flex;align-items:center;gap:.5rem;border-top:1px solid #f1f5f9}
+.nv-ch .row:first-child{border-top:0}
+.nv-ch a.go{flex:1;min-width:0;display:flex;align-items:center;gap:.75rem;padding:.7rem .1rem;color:inherit;text-decoration:none;min-height:48px}
+.nv-ch a.quiz{flex:none;display:inline-flex;align-items:center;gap:.35rem;height:36px;padding:0 .75rem;border-radius:11px;background:#eef2ff;color:#3730a3;font-weight:800;font-size:.8rem;text-decoration:none}
+.nv-ch a.quiz:focus-visible,.nv-ch a.go:focus-visible{outline:2px solid var(--px);outline-offset:2px}
 .nv-ch .n{flex:none;width:34px;height:34px;border-radius:10px;background:#f5f3ff;color:#6d28d9;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
-.nv-ch a.done .n{background:#dcfce7;color:#15803d}
+.nv-ch .row.done .n{background:#dcfce7;color:#15803d}
 .nv-ch .t{flex:1;min-width:0}
 .nv-ch b{display:block;font-size:.93rem;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nv-ch small{color:#64748b;font-size:.76rem}
@@ -70,10 +73,25 @@
   {% if chapters %}
   <h2 class="sa-h">Read the novel</h2>
   <section class="sa-card nv-ch" aria-label="Chapters">
-    {% for c in chapters %}
-    <a href="{{ url_for('mock_jamb_portal.study_novel_read', number=c.number) }}" data-ch="{{ c.number }}"><span class="n">{{ c.number }}</span>
-      <span class="t"><b>{{ c.title or ('Chapter ' ~ c.number) }}</b><small>{{ read_minutes(c.words) }} min read</small></span>
-      <i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+    {% for c in chapters %}{% set q = ch_counts.get(c.number, 0) %}
+    <div class="row" data-ch="{{ c.number }}">
+      <a class="go" href="{{ url_for('mock_jamb_portal.study_novel_read', number=c.number) }}"><span class="n">{{ c.number }}</span>
+        <span class="t"><b>{{ c.title or ('Chapter ' ~ c.number) }}</b><small>{{ read_minutes(c.words) }} min read{% if c.summary %} · summary{% endif %}{% if q %} · {{ q }} question{{ '' if q == 1 else 's' }}{% endif %}</small></span></a>
+      {% if q %}<a class="quiz" href="{{ url_for('mock_jamb_portal.study_novel', ch=c.number, n=[q, 60]|min) }}" aria-label="Answer the {{ q }} questions on chapter {{ c.number }}"><i class="fas fa-bolt" aria-hidden="true"></i> Quiz</a>
+      {% else %}<i class="fas fa-chevron-right" aria-hidden="true"></i>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% set read_nums = chapters|map(attribute='number')|list %}
+  {% set quiz_only = ch_counts|dictsort|rejectattr('0', 'in', read_nums)|list %}
+  {% if quiz_only %}
+  <h2 class="sa-h">Questions by chapter</h2>
+  <section class="sa-card nv-ch" aria-label="Questions by chapter">
+    {% for num, q in quiz_only %}
+    <div class="row"><a class="go" href="{{ url_for('mock_jamb_portal.study_novel', ch=num, n=[q, 60]|min) }}"><span class="n">{{ num }}</span>
+      <span class="t"><b>Chapter {{ num }}</b><small>{{ q }} question{{ '' if q == 1 else 's' }}</small></span></a>
+      <i class="fas fa-chevron-right" aria-hidden="true"></i></div>
     {% endfor %}
   </section>
   {% endif %}

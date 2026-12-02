@@ -5176,6 +5176,13 @@
 ]
 ],
 [
+"mock_jamb.novel_questions_chapter",
+"/mock-jamb/novels/<key>/questions/chapter",
+[
+"POST"
+]
+],
+[
 "mock_jamb.novel_questions_delete",
 "/mock-jamb/novels/<key>/questions/delete",
 [

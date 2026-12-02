@@ -5245,6 +5245,7 @@ def study_novel():
             flash('No novel to study yet.', 'info')
             return redirect(url_for('mock_jamb_portal.study_home'))
         n = request.args.get('n', type=int)
+        ch = request.args.get('ch', type=int)
         if n is None or eng is None:
             prog = (study.novel_progress(student, eng.id, title) if eng is not None
                     else {'questions': 0, 'tried': 0, 'accuracy': None})
@@ -5256,16 +5257,23 @@ def study_novel():
                                    sizes=sizes, default=(study.NOVEL_SIZE if study.NOVEL_SIZE in sizes
                                                          else (sizes[-1] if sizes else 0)),
                                    chapters=chapters, read_minutes=novels.read_minutes, nkey=novels.key_for(title),
+                                   ch_counts=(study.novel_chapter_counts(eng.id, title) if eng is not None else {}),
                                    pdf=(row if row is not None and row.pdf_downloadable is not False
                                         and novels.pdf_path(row) else None),
                                    nice_size=novels.nice_size)
-        qs = study.novel_set(student, eng.id, title, n=max(5, min(n, 60)))
+        qs = study.novel_set(student, eng.id, title, n=max(1 if ch else 5, min(n, 60)), chapter=ch)
         if not qs:
-            flash('No questions on %s in the bank yet.' % title.split(' — ')[0], 'info')
-            return redirect(url_for('mock_jamb_portal.study_home'))
+            flash(('No questions on chapter %d yet.' % ch) if ch else
+                  ('No questions on %s in the bank yet.' % title.split(' — ')[0]), 'info')
+            return redirect(url_for('mock_jamb_portal.study_novel'))
+        back = url_for('mock_jamb_portal.study_novel')
+        if ch:
+            row = novels.get(title)
+            if row is not None and row.chapters.filter_by(number=ch, published=True).first() is not None:
+                back = url_for('mock_jamb_portal.study_novel_read', number=ch)
         return _study_session_page(student, study.serialize(qs, student), 'sprint',
-                                   'Novel · ' + title.split(' — ')[0],
-                                   url_for('mock_jamb_portal.study_novel'), request.full_path, subject=eng)
+                                   'Novel · ' + (('Chapter %d' % ch) if ch else title.split(' — ')[0]),
+                                   back, request.full_path, subject=eng)
     return _inner()
 
 
@@ -5472,6 +5480,23 @@ def _novel_url(key, tab=None):
     return url_for('mock_jamb.novel_manage', key=key) + ('#' + tab if tab else '')
 
 
+def _novel_ch_counts(eng, title):
+    """{chapter: questions tagged with it} for staff — every novel question,
+    whatever the novel's student setting."""
+    from models import MockJAMBQuestion as Q
+    from utils.myschool import same_novel
+    from utils.novels import chapter_of
+    out = {}
+    if eng is None:
+        return out
+    for topic, sub in (Q.query.filter(Q.subject_id == eng.id, Q.mock_exam_id.is_(None), Q.section == 'novel')
+                       .with_entities(Q.topic, Q.subtopic).all()):
+        n = chapter_of(sub)
+        if n and same_novel(title, topic or ''):
+            out[n] = out.get(n, 0) + 1
+    return out
+
+
 @mock_jamb_bp.route('/novels')
 @login_required
 def novels_library():
@@ -5494,8 +5519,10 @@ def novel_manage(key):
     eng = novels.english_subject()
     row = e['row']
     chapters = row.chapters.all() if row else []
+    practice = novels.practice_questions(eng.id, e['value']) if eng else []
     return render_template('mock_jamb/novel_manage.html', e=e, row=row, chapters=chapters,
-                           practice=(novels.practice_questions(eng.id, e['value']) if eng else []),
+                           ch_counts=_novel_ch_counts(eng, e['value']),
+                           practice=practice,
                            eng=eng, sources=novels.SOURCES, nice_size=novels.nice_size,
                            is_current=bool(study.current_novel()) and
                            __import__('utils.myschool', fromlist=['x']).same_novel(study.current_novel(), e['value']),
@@ -5588,6 +5615,7 @@ def novel_questions_add(key):
         row = e['row']
         return render_template('mock_jamb/novel_manage.html', e=e, row=row,
                                chapters=(row.chapters.all() if row else []),
+                               ch_counts=_novel_ch_counts(eng, e['value']),
                                practice=novels.practice_questions(eng.id, e['value']), eng=eng,
                                sources=novels.SOURCES, nice_size=novels.nice_size,
                                is_current=__import__('utils.myschool', fromlist=['x']).same_novel(
@@ -5637,6 +5665,29 @@ def novel_questions_delete(key):
     return redirect(_novel_url(key, 'questions'))
 
 
+@mock_jamb_bp.route('/novels/<key>/questions/chapter', methods=['POST'])
+@login_required
+@csrf_protect
+def novel_questions_chapter(key):
+    """Tag the ticked practice questions with a chapter (empty = no chapter),
+    so students can answer questions on that chapter alone."""
+    from utils import novels
+    e = _novel_or_404(key)
+    eng = novels.english_subject()
+    mine = {q.id: q for q in (novels.practice_questions(eng.id, e['value']) if eng else [])}
+    ids = [i for i in request.form.getlist('ids', type=int) if i in mine]
+    ch = request.form.get('chapter', type=int)
+    if not ids:
+        flash('Tick the questions first.', 'warning')
+        return redirect(_novel_url(key, 'questions'))
+    for i in ids:
+        mine[i].subtopic = novels.chapter_tag(ch if ch and 0 < ch < 1000 else None)
+    db.session.commit()
+    flash(('Moved %d question%s to chapter %d.' % (len(ids), '' if len(ids) == 1 else 's', ch)) if ch
+          else 'Removed the chapter from %d question%s.' % (len(ids), '' if len(ids) == 1 else 's'), 'success')
+    return redirect(_novel_url(key, 'questions'))
+
+
 @mock_jamb_bp.route('/novels/<key>/chapter/new', methods=['GET', 'POST'], endpoint='novel_chapter_new')
 @mock_jamb_bp.route('/novels/<key>/chapter/<int:chapter_id>', methods=['GET', 'POST'])
 @login_required
@@ -5663,6 +5714,7 @@ def novel_chapter_edit(key, chapter_id=None):
                 ch = JambNovelChapter(novel_id=row.id)
                 db.session.add(ch)
             ch.number, ch.title, ch.body = number, title or None, body
+            ch.summary = novels.clean_body(request.form.get('summary')) or None
             ch.words = novels.word_count(body)
             ch.published = request.form.get('published') == '1'
             db.session.commit()
@@ -5747,7 +5799,13 @@ def study_novel_read(number):
         if ch is None:
             abort(404)
         i = chs.index(ch)
+        from utils import study
+        eng = study.english_subject()
+        nq = len(study.novel_ids(eng.id, title, ch.number)) if eng is not None else 0
+        view = 'summary' if (request.args.get('view') == 'summary' and (ch.summary or '').strip()) else 'full'
         return render_template('mock_jamb/study_novel_read.html', student=_study_student(), title=title,
+                               nq=nq, view=view, summary=novels.chapter_html(ch.summary or ''),
+                               summary_minutes=novels.read_minutes(novels.word_count(ch.summary or '')),
                                ch=ch, body=novels.chapter_html(ch.body), chapters=chs,
                                prev=(chs[i - 1] if i else None), nxt=(chs[i + 1] if i + 1 < len(chs) else None),
                                minutes=novels.read_minutes(ch.words), nkey=novels.key_for(title),

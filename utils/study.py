@@ -262,7 +262,7 @@ def serialize(qs, student):
             'passage': ({'title': p.title or p.kind_label, 'html': str(question_html(p.body))} if p is not None else None),
             'image': q.image_url or (p.image_url if p is not None else None),
             'topic': _topic_of(q, maps, coded) or '', 'year': q.exam_year or '',
-            'body': q.exam_body or '', 'bookmarked': q.id in marked, 'subject': names.get(q.subject_id, ''),
+            'body': ('Practice' if (q.source or '') == 'practice' else (q.exam_body or '')), 'bookmarked': q.id in marked, 'subject': names.get(q.subject_id, ''),
             'note': notes.get(q.id, ''),
             'explain': (str(question_html(q.explanation))
                         if (not theory and q.explanation and not (novel and q.explanation_source == 'ai')) else ''),
@@ -944,14 +944,35 @@ def novel_sizes(total):
     return sorted(set(out))
 
 
-def novel_ids(subject_id, title):
+def novel_ids(subject_id, title, chapter=None):
+    """Question ids on a novel students may get — only one chapter's when
+    ``chapter`` is given (questions tagged "Chapter N")."""
     from models import MockJAMBQuestion as Q
     from utils import myschool as ms
+    from utils.novels import chapter_of
     if not title:
         return []
-    return [i for i, topic in usable(subject_id).filter(
+    return [i for i, topic, sub in usable(subject_id).filter(
         Q.section == 'novel', (Q.question_type.is_(None)) | (Q.question_type != 'theory'))
-        .with_entities(Q.id, Q.topic).all() if ms.same_novel(title, topic or '')]
+        .with_entities(Q.id, Q.topic, Q.subtopic).all()
+        if ms.same_novel(title, topic or '') and (chapter is None or chapter_of(sub) == chapter)]
+
+
+def novel_chapter_counts(subject_id, title):
+    """{chapter number: questions students may get on that chapter}."""
+    from models import MockJAMBQuestion as Q
+    from utils import myschool as ms
+    from utils.novels import chapter_of
+    out = {}
+    if not title or not subject_id:
+        return out
+    for topic, sub in usable(subject_id).filter(
+            Q.section == 'novel', (Q.question_type.is_(None)) | (Q.question_type != 'theory')) \
+            .with_entities(Q.topic, Q.subtopic).all():
+        n = chapter_of(sub)
+        if n and ms.same_novel(title, topic or ''):
+            out[n] = out.get(n, 0) + 1
+    return out
 
 
 def _fresh_first(student, subject_id, ids, n, rng):
@@ -968,18 +989,18 @@ def _fresh_first(student, subject_id, ids, n, rng):
     return pick
 
 
-def novel_set(student, subject_id, title, n=NOVEL_SIZE, rng=None):
+def novel_set(student, subject_id, title, n=NOVEL_SIZE, rng=None, chapter=None):
     from models import MockJAMBQuestion as Q
     rng = rng or random.Random()
-    pick = _fresh_first(student, subject_id, novel_ids(subject_id, title), n, rng)
+    pick = _fresh_first(student, subject_id, novel_ids(subject_id, title, chapter), n, rng)
     rows = {q.id: q for q in Q.query.filter(Q.id.in_(pick or [-1])).all()}
     return [rows[i] for i in pick if i in rows]
 
 
-def novel_progress(student, subject_id, title):
-    """{'questions', 'tried', 'accuracy'} for one novel."""
+def novel_progress(student, subject_id, title, chapter=None):
+    """{'questions', 'tried', 'accuracy'} for one novel (or one chapter of it)."""
     from models import db, StudyAnswer
-    ids = novel_ids(subject_id, title)
+    ids = novel_ids(subject_id, title, chapter)
     if not ids:
         return {'questions': 0, 'tried': 0, 'accuracy': None}
     rows = db.session.query(StudyAnswer.question_id, StudyAnswer.is_correct).filter(

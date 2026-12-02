@@ -937,6 +937,7 @@ class JambNovelChapter(db.Model):
     number = db.Column(db.Integer, nullable=False)
     title = db.Column(db.String(200))
     body = db.Column(db.Text, nullable=False, default='')
+    summary = db.Column(db.Text)                               # optional short version students can read instead
     words = db.Column(db.Integer, default=0)
     published = db.Column(db.Boolean, default=True)
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)

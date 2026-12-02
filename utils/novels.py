@@ -103,6 +103,19 @@ def mode_for(title):
     return 'both'
 
 
+_CH_TAG = re.compile(r'^\s*(?:chapter|chap\.?|ch\.?)\s*(\d{1,3})\s*$', re.I)
+
+
+def chapter_of(subtopic):
+    """The chapter number a question is tagged with ("Chapter 3"), or None."""
+    m = _CH_TAG.match(subtopic or '')
+    return int(m.group(1)) if m else None
+
+
+def chapter_tag(n):
+    return ('Chapter %d' % n) if n else None
+
+
 def is_practice(q):
     return (getattr(q, 'source', None) or '') == PRACTICE
 

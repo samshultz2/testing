@@ -54,6 +54,11 @@
           <li>A line with just <b>***</b> marks a scene break. <b>**bold**</b> and <b>_italic_</b> work.</li>
         </ul>
       </div>
+      <div class="ce-body">
+        <label for="ceSum">Summary (optional)</label>
+        <textarea id="ceSum" name="summary" class="ce-in ce-ta" style="min-height:9rem" placeholder="A short version of the chapter. Students can switch between the full chapter and this summary.">{{ v.get('summary') or (ch.summary if ch and ch.summary else '') }}</textarea>
+        <div class="ce-meta"><span id="ceSumWords">0 words</span><span>Shown as its own tab when students read the chapter</span></div>
+      </div>
       <label class="ce-chk"><input type="checkbox" name="published" value="1" {{ 'checked' if (v.get('published') if form else (ch.published if ch else True)) }}> Students can read this chapter</label>
       <div class="ce-acts">
         <button class="rs-btn primary"><i class="fas fa-check" aria-hidden="true"></i> Save chapter</button>
@@ -111,6 +116,9 @@
     if(!ps.length) h+='<p style="text-indent:0;color:#a8a29e">The chapter shows here as you paste it.</p>';
     page.innerHTML=h;
   }
+  var sum=document.getElementById('ceSum'), sw=document.getElementById('ceSumWords');
+  function sumCount(){var w=(sum.value.match(/[A-Za-z0-9’']+/g)||[]).length;sw.textContent=w.toLocaleString()+' words';}
+  sum.addEventListener('input',sumCount); sumCount();
   function soon(){clearTimeout(tm);tm=setTimeout(draw,200);}
   [ta,num,ttl].forEach(function(x){x.addEventListener('input',soon);});
   draw();
