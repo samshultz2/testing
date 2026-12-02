@@ -15,6 +15,20 @@
 .nv-sizes span{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:44px;padding:0 .9rem;border-radius:14px;border:1.5px solid #e2e8f0;background:#fff;font-weight:800;font-size:.95rem;color:#334155;cursor:pointer}
 .nv-sizes input:checked+span{border-color:var(--px);background:#eef2ff;color:#3730a3}
 .nv-sizes input:focus-visible+span{outline:2px solid var(--px);outline-offset:2px}
+.nv-acts{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
+.nv-acts .p-btn{flex:1;min-width:130px;justify-content:center;white-space:nowrap;padding:0 .8rem;font-size:.9rem}
+.nv-ch{display:flex;flex-direction:column}
+.nv-ch a{display:flex;align-items:center;gap:.75rem;padding:.7rem .1rem;border-top:1px solid #f1f5f9;color:inherit;text-decoration:none;min-height:48px}
+.nv-ch a:first-child{border-top:0}
+.nv-ch .n{flex:none;width:34px;height:34px;border-radius:10px;background:#f5f3ff;color:#6d28d9;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.nv-ch a.done .n{background:#dcfce7;color:#15803d}
+.nv-ch .t{flex:1;min-width:0}
+.nv-ch b{display:block;font-size:.93rem;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv-ch small{color:#64748b;font-size:.76rem}
+.nv-ch .fa-chevron-right{color:#cbd5e1;font-size:.8rem}
+.nv-pdf{display:flex;align-items:center;gap:.8rem}
+.nv-pdf .ic{width:44px;height:52px;border-radius:8px;background:#fef2f2;color:#dc2626;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex:none}
+.nv-pdf .t{flex:1;min-width:0}.nv-pdf b{display:block;font-size:.92rem;color:#0f172a}.nv-pdf small{color:#64748b;font-size:.78rem}
 </style>{% endblock %}
 {% block content %}
 {% set parts = title.split(' — ') %}
@@ -32,6 +46,12 @@
       <div><b>{{ prog.tried }}</b><span>tried</span></div>
       <div><b class="{{ ('good' if prog.accuracy >= 70 else ('mid' if prog.accuracy >= 50 else 'bad')) if prog.accuracy is not none }}">{{ (prog.accuracy ~ '%') if prog.accuracy is not none else '—' }}</b><span>correct</span></div>
     </div>
+    {% if chapters or pdf %}
+    <div class="nv-acts">
+      {% if chapters %}<a class="p-btn" id="nvRead" href="{{ url_for('mock_jamb_portal.study_novel_read', number=chapters[0].number) }}" data-first="{{ chapters[0].number }}"><i class="fas fa-book-open" aria-hidden="true"></i> <span>Start reading</span></a>{% endif %}
+      {% if pdf %}<a class="p-btn ghost" href="{{ url_for('mock_jamb_portal.study_novel_pdf') }}" download><i class="fas fa-download" aria-hidden="true"></i> Download PDF</a>{% endif %}
+    </div>
+    {% endif %}
   </section>
   {% if prog.questions %}
   <h2 class="sa-h">How many questions?</h2>
@@ -44,14 +64,42 @@
     <p class="sa-muted" style="margin:.6rem 0 0;font-size:.8rem">New questions and ones you missed before come first.</p>
     <button class="p-btn wide" style="margin-top:.8rem"><i class="fas fa-play" aria-hidden="true"></i> Start</button>
   </form>
-  {% else %}
-  <section class="sa-card" style="margin-top:.7rem"><p class="sa-muted" style="margin:0">There are no questions on this novel in the bank yet — ask your teacher.</p></section>
+  {% elif not chapters %}
+  <section class="sa-card" style="margin-top:.7rem"><p class="sa-muted" style="margin:0">There are no questions on this novel yet — ask your teacher.</p></section>
+  {% endif %}
+  {% if chapters %}
+  <h2 class="sa-h">Read the novel</h2>
+  <section class="sa-card nv-ch" aria-label="Chapters">
+    {% for c in chapters %}
+    <a href="{{ url_for('mock_jamb_portal.study_novel_read', number=c.number) }}" data-ch="{{ c.number }}"><span class="n">{{ c.number }}</span>
+      <span class="t"><b>{{ c.title or ('Chapter ' ~ c.number) }}</b><small>{{ read_minutes(c.words) }} min read</small></span>
+      <i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+    {% endfor %}
+  </section>
   {% endif %}
 </main>
 <aside class="sa-side">
+  {% if pdf %}
+  <h2 class="sa-h">The book</h2>
+  <section class="sa-card nv-pdf"><span class="ic"><i class="fas fa-file-pdf" aria-hidden="true"></i></span>
+    <span class="t"><b>{{ parts[0] }} (PDF)</b><small>{{ nice_size(pdf.pdf_size) }} · read it offline</small></span>
+    <a class="p-btn ghost" href="{{ url_for('mock_jamb_portal.study_novel_pdf') }}" download aria-label="Download the PDF"><i class="fas fa-download" aria-hidden="true"></i></a></section>
+  {% endif %}
   <h2 class="sa-h">Tip</h2>
   <section class="sa-card"><p class="sa-muted" style="margin:0">JAMB asks about 10 questions on the novel — easy marks if you know the story. Read a chapter, then do a quick set: the questions you miss come back until you get them right.</p></section>
 </aside>
 </div>
 {% endblock %}
-{% block scripts %}{% include "mock_jamb/_study_sw.html" %}{% endblock %}
+{% block scripts %}{% include "mock_jamb/_study_sw.html" %}
+{% if chapters %}<script nonce="{{ csp_nonce }}">
+(function(){
+  // where the student got to (this phone only): mark chapters read, "Continue reading"
+  var k={{ ('nv_read_' ~ nkey)|tojson }}, st={};
+  try{st=JSON.parse(localStorage.getItem(k)||'{}')||{};}catch(e){}
+  var done=st.done||[], last=st.last;
+  document.querySelectorAll('[data-ch]').forEach(function(a){if(done.indexOf(+a.getAttribute('data-ch'))>=0)a.classList.add('done');});
+  var b=document.getElementById('nvRead');
+  if(b&&last){b.href=b.href.replace(/\/read\/\d+/,'/read/'+last);b.querySelector('span').textContent='Continue: chapter '+last;}
+})();
+</script>{% endif %}
+{% endblock %}

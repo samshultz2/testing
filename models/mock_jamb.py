@@ -899,3 +899,44 @@ class MockJAMBSyllabusNode(db.Model):
         db.UniqueConstraint('syllabus_id', 'code', name='uq_mock_jamb_syllabus_node_code'),
         db.Index('ix_mock_jamb_syllabus_node_kind', 'syllabus_id', 'kind'),
     )
+
+
+class JambNovel(db.Model):
+    """A JAMB recommended novel's library entry: the school's PDF copy, which
+    questions students get on it, and its chapters (``JambNovelChapter``).
+    Keyed by ``utils.myschool.novel_key`` of the title, so any spelling of the
+    title (with or without the author) finds the same row. The novel itself
+    (title, author, UTME years) still comes from the catalogue."""
+    __tablename__ = 'jamb_novels'
+
+    id = db.Column(db.Integer, primary_key=True)
+    key = db.Column(db.String(120), nullable=False, unique=True)
+    title = db.Column(db.String(150), nullable=False)          # "Title — Author" as picked
+    # which questions on this novel students get, in study and in Mock JAMB:
+    # 'both' (default), 'jamb' (real past questions only), 'school' (the
+    # school's practice questions only)
+    question_source = db.Column(db.String(10), default='both')
+    pdf_name = db.Column(db.String(200))                       # on disk (private uploads folder)
+    pdf_original = db.Column(db.String(200))                   # the uploaded file's name
+    pdf_size = db.Column(db.Integer)
+    pdf_downloadable = db.Column(db.Boolean, default=True)
+    updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
+    updated_by = db.Column(db.Integer)
+
+    chapters = db.relationship('JambNovelChapter', backref='novel', cascade='all, delete-orphan',
+                               order_by='JambNovelChapter.number', lazy='dynamic')
+
+
+class JambNovelChapter(db.Model):
+    """One chapter of a novel, pasted by staff, read online by students."""
+    __tablename__ = 'jamb_novel_chapters'
+
+    id = db.Column(db.Integer, primary_key=True)
+    novel_id = db.Column(db.Integer, db.ForeignKey('jamb_novels.id', ondelete='CASCADE'),
+                         nullable=False, index=True)
+    number = db.Column(db.Integer, nullable=False)
+    title = db.Column(db.String(200))
+    body = db.Column(db.Text, nullable=False, default='')
+    words = db.Column(db.Integer, default=0)
+    published = db.Column(db.Boolean, default=True)
+    updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)

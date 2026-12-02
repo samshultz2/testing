@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_nav with context %}
+{% block title %}{{ e.title }} — Novels - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ url_for('mock_jamb.novels_library') }}">Novels</a> / <span>{{ e.title }}</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+{% include "mock_jamb/_novel_css.html" %}
+<style>
+.nm-hero{background:var(--bg-card);border:1px solid var(--border-color);border-radius:20px;padding:1.1rem 1.2rem;display:flex;gap:1.1rem;align-items:center;margin-bottom:1rem}
+.nm-hero .t{flex:1;min-width:0}
+.nm-hero h2{margin:0;font-size:1.3rem;line-height:1.25}
+.nm-hero p{margin:.25rem 0 0;color:var(--text-muted);font-size:.88rem}
+.nm-hero .nl-badges{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+.nm-stats{display:grid;grid-template-columns:repeat(4,minmax(72px,1fr));gap:.5rem}
+.nm-stats a{background:color-mix(in srgb,var(--border-color) 35%,transparent);border-radius:12px;padding:.55rem .5rem;text-align:center;color:inherit;text-decoration:none}
+.nm-stats a:hover{background:color-mix(in srgb,var(--primary) 10%,transparent)}
+.nm-stats b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.nm-stats span{font-size:.7rem;color:var(--text-muted)}
+.nm-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem;align-items:start}
+.nm-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:1rem 1.1rem;margin-bottom:1rem;scroll-margin-top:80px}
+.nm-card h3{font-size:1rem;margin:0 0 .3rem;display:flex;align-items:center;gap:.5rem}
+.nm-card h3 i{color:var(--primary)}
+.nm-card .sub{margin:0 0 .9rem;color:var(--text-muted);font-size:.85rem;line-height:1.5}
+.nm-src{display:flex;flex-direction:column;gap:.5rem}
+.nm-src label{display:flex;gap:.7rem;align-items:flex-start;border:1.5px solid var(--border-color);border-radius:14px;padding:.7rem .8rem;cursor:pointer;margin:0}
+.nm-src label:has(input:checked){border-color:var(--primary);background:color-mix(in srgb,var(--primary) 7%,transparent)}
+.nm-src input{width:18px;height:18px;accent-color:var(--primary);margin-top:.15rem;flex:none}
+.nm-src b{display:block;font-size:.92rem}
+.nm-src small{display:block;color:var(--text-muted);font-size:.8rem;line-height:1.45}
+.nm-src .n{margin-left:auto;font-size:.75rem;font-weight:800;color:var(--text-muted);white-space:nowrap;align-self:center}
+.nm-tabs{display:flex;gap:.3rem;border-bottom:1px solid var(--border-color);margin:-.2rem 0 .9rem}
+.nm-tabs button{border:0;background:none;font:inherit;font-weight:700;font-size:.86rem;color:var(--text-muted);padding:.55rem .75rem;border-bottom:2px solid transparent;cursor:pointer;display:inline-flex;gap:.4rem;align-items:center}
+.nm-tabs button[aria-selected="true"]{color:var(--primary);border-bottom-color:var(--primary)}
+.nm-ta{width:100%;min-height:220px;border:1px solid var(--border-color);border-radius:12px;padding:.75rem .85rem;background:var(--bg-card);color:var(--text-primary);font:inherit;font-size:.88rem;line-height:1.55;box-sizing:border-box;resize:vertical}
+.nm-ta.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem}
+.nm-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.75rem}
+.nm-row .grow{flex:1}
+.nm-in{border:1px solid var(--border-color);border-radius:10px;padding:.5rem .65rem;background:var(--bg-card);color:var(--text-primary);font:inherit;font-size:.88rem;max-width:100%}
+.nm-drop{border:1.5px dashed var(--border-color);border-radius:14px;padding:1.1rem;text-align:center;color:var(--text-muted);font-size:.86rem;display:flex;flex-direction:column;align-items:center;gap:.45rem;cursor:pointer;position:relative}
+.nm-drop:hover,.nm-drop.over{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 5%,transparent)}
+.nm-drop i{font-size:1.5rem;color:var(--primary)}
+.nm-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.nm-drop b{color:var(--text-primary)}
+.nm-fmt{font-size:.8rem;color:var(--text-muted);margin-top:.7rem}
+.nm-fmt summary{cursor:pointer;font-weight:700;color:var(--primary)}
+.nm-fmt pre{background:color-mix(in srgb,var(--border-color) 30%,transparent);border-radius:10px;padding:.7rem .8rem;font-size:.78rem;white-space:pre-wrap;margin:.5rem 0 0;color:var(--text-primary)}
+.nm-err{border-radius:12px;background:color-mix(in srgb,var(--danger,#dc2626) 8%,transparent);padding:.65rem .85rem;font-size:.83rem;margin:0 0 .9rem}
+.nm-err b{color:var(--danger,#dc2626)}
+.nm-err ul{margin:.35rem 0 0;padding-left:1.1rem}
+.nm-q{border-top:1px solid var(--border-color);padding:.75rem 0;display:flex;gap:.7rem;align-items:flex-start}
+.nm-q:first-child{border-top:0}
+.nm-q .no{flex:none;width:1.8rem;height:1.8rem;border-radius:8px;background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary);font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center}
+.nm-q .body{flex:1;min-width:0;font-size:.88rem;line-height:1.5}
+.nm-q ol{list-style:upper-alpha;margin:.35rem 0 0;padding-left:1.3rem;color:var(--text-muted);font-size:.84rem}
+.nm-q ol li.ok{color:var(--success,#15803d);font-weight:700}
+.nm-q .why{font-size:.8rem;color:var(--text-muted);margin-top:.35rem;white-space:pre-line}
+.nm-q .tag{font-size:.7rem;font-weight:800;color:var(--text-muted);margin-left:.3rem}
+.nm-q input[type=checkbox]{width:18px;height:18px;accent-color:var(--primary);margin-top:.3rem;flex:none}
+.nm-list{max-height:640px;overflow:auto;margin:0 -.2rem;padding:0 .2rem}
+.nm-ch{display:flex;gap:.75rem;align-items:center;border-top:1px solid var(--border-color);padding:.6rem 0}
+.nm-ch:first-child{border-top:0}
+.nm-ch .num{flex:none;width:2.1rem;height:2.1rem;border-radius:10px;background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.nm-ch .t{flex:1;min-width:0}
+.nm-ch .t b{display:block;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm-ch .t small{color:var(--text-muted);font-size:.78rem}
+.nm-pdf{display:flex;gap:.8rem;align-items:center;border:1px solid var(--border-color);border-radius:14px;padding:.75rem .85rem;margin-bottom:.8rem}
+.nm-pdf i.fa-file-pdf{font-size:1.8rem;color:#dc2626}
+.nm-pdf .t{flex:1;min-width:0}.nm-pdf .t b{display:block;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm-pdf .t small{color:var(--text-muted);font-size:.78rem}
+.nm-empty{color:var(--text-muted);font-size:.88rem;margin:0;line-height:1.55}
+.nm-bar{border-bottom:1px solid var(--border-color);padding:0 0 .7rem;margin-bottom:.2rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.nm-bar small{color:var(--text-muted);font-size:.8rem;margin-left:auto}
+@media (max-width:980px){.nm-cols{grid-template-columns:1fr}}
+@media (max-width:640px){.nm-hero{flex-wrap:wrap}.nm-stats{grid-template-columns:repeat(4,1fr);width:100%}.nm-hero .nv-cover{display:none}}
+@media (max-width:420px){.nm-stats{grid-template-columns:repeat(2,1fr)}.nm-src .n{display:none}}
+</style>
+{% endblock %}
+{% block content %}
+{% set can_study = can_write_sub('external_exams', 'mock_jamb_study_edit') %}
+{% set can_bank = can_write_sub('external_exams', 'mock_jamb_bank_edit') %}
+{% set can_del = can_write_sub('external_exams', 'mock_jamb_bank_delete') %}
+{% set mode = e.mode %}
+<div class="rs bx">
+  {% call bx_head('fa-book', e.title, 'Novel library') %}
+    <a href="{{ url_for('mock_jamb.novels_library') }}" class="rs-btn ghost"><i class="fas fa-arrow-left" aria-hidden="true"></i><span class="rs-hide-sm">All novels</span></a>
+  {% endcall %}
+  <div class="no-print">{{ mj_nav('novels') }}</div>
+
+  <section class="nm-hero" aria-label="{{ e.title }}">
+    <span class="nv-cover lg"><i class="fas fa-book" aria-hidden="true"></i></span>
+    <div class="t">
+      <h2>{{ e.title }}</h2>
+      <p>{{ e.author or 'Author not given' }}{% if e.years %} · JAMB recommended text for UTME {{ e.years }}{% endif %}</p>
+      <div class="nl-badges">
+        {% if is_current %}<span class="nv-pill on"><i class="fas fa-circle-check" aria-hidden="true"></i> Students study this now</span>{% endif %}
+        <span class="nv-pill {{ mode }}">{{ {'both': 'Students get both kinds of questions', 'jamb': 'Students get real JAMB questions only', 'school': 'Students get practice questions only'}[mode] }}</span>
+      </div>
+    </div>
+    <div class="nm-stats">
+      <a href="#source"><b>{{ e.jamb }}</b><span>JAMB qs</span></a>
+      <a href="#questions"><b>{{ practice|length }}</b><span>practice qs</span></a>
+      <a href="#chapters"><b>{{ chapters|length }}</b><span>chapters</span></a>
+      <a href="#pdf"><b>{% if row and row.pdf_name %}<i class="fas fa-check" style="color:var(--success,#16a34a)" aria-label="uploaded"></i>{% else %}—{% endif %}</b><span>PDF</span></a>
+    </div>
+  </section>
+
+  {% if not eng %}<p class="nv-note warn"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> There is no "Use of English" subject yet. Add it (Subjects) before uploading practice questions.</p>{% endif %}
+  {% if not is_current %}<p class="nv-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Students see the novel set for the coming UTME (or the one picked under Study area → Novel to study). Everything here is kept and shows up when this novel is the one they study.</p>{% endif %}
+
+  <div class="nm-cols">
+    <div>
+      <section class="nm-card" id="questions" aria-labelledby="nmQH">
+        <h3 id="nmQH"><i class="fas fa-list-check" aria-hidden="true"></i> Practice questions</h3>
+        <p class="sub">Add your own questions on the novel at any time — as many as you like at once. Students practise them in the study area, and Mock JAMB papers use them too (see "Which questions students get").</p>
+        {% if can_bank and eng %}
+        {% if errors %}<div class="nm-err" role="alert"><b><i class="fas fa-circle-exclamation" aria-hidden="true"></i> {{ errors|length }} question{{ '' if errors|length == 1 else 's' }} could not be read</b><ul>{% for m in errors[:15] %}<li>{{ m }}</li>{% endfor %}{% if errors|length > 15 %}<li>… and {{ errors|length - 15 }} more</li>{% endif %}</ul></div>{% endif %}
+        {% if preview %}
+        <div class="nv-note" role="status"><i class="fas fa-eye" aria-hidden="true"></i><span><b>{{ preview|length }} question{{ '' if preview|length == 1 else 's' }} read.</b> Check them below, then add them{% if errors %} (the ones that couldn't be read are left out){% endif %}.</span></div>
+        {% endif %}
+        <form method="post" action="{{ url_for('mock_jamb.novel_questions_add', key=e.key) }}" enctype="multipart/form-data" id="nmAdd">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <div class="nm-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="true" data-tab="paste"><i class="fas fa-paste" aria-hidden="true"></i> Paste or type</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="file"><i class="fas fa-file-excel" aria-hidden="true"></i> Excel / CSV file</button>
+          </div>
+          <div data-pane="paste">
+            <textarea name="raw" class="nm-ta mono" aria-label="Questions" placeholder="1. Why did the narrator leave home?
+A. To find work
+B. To attend school
+C. To visit his uncle
+D. To escape a flood
+Answer: B
+Explanation: In chapter 2 he says …
+
+2. …">{{ raw }}</textarea>
+          </div>
+          <div data-pane="file" hidden>
+            <label class="nm-drop" id="nmDrop"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i><span><b>Choose a file</b> or drop it here</span><span id="nmFileName">Excel (.xlsx) or CSV — columns Question, A, B, C, D, Answer, and optionally Explanation and Chapter</span>
+              <input type="file" name="file" accept=".xlsx,.xlsm,.csv" aria-label="Question file"></label>
+          </div>
+          <details class="nm-fmt"><summary>Formats it understands</summary>
+<pre>Blocks (one question after another):
+1. Question text
+A. option   B. option      ← one per line, or several on a line
+C. option   D. option
+Answer: B
+Explanation: why B is right   (optional)
+Chapter: 3                    (optional)
+
+Or one question per line:
+Question | A | B | C | D | B | explanation (optional)
+
+Maths/LaTeX works the same as in the question bank.</pre></details>
+          <div class="nm-row">
+            <label style="display:flex;gap:.45rem;align-items:center;font-size:.84rem;margin:0">Chapter (optional) <input type="number" name="chapter" min="1" max="999" class="nm-in" style="width:5.5rem" value="{{ chapter or '' }}" aria-label="Chapter for all of these questions"></label>
+            <span class="grow"></span>
+            <button class="rs-btn ghost" name="action" value="check"><i class="fas fa-eye" aria-hidden="true"></i> Check first</button>
+            <button class="rs-btn primary" name="action" value="save"><i class="fas fa-plus" aria-hidden="true"></i> Add questions</button>
+          </div>
+        </form>
+        {% if preview %}
+        <div class="nm-list" style="margin-top:1rem;border-top:1px solid var(--border-color);padding-top:.4rem" aria-label="Questions read">
+          {% for q in preview %}
+          <div class="nm-q"><span class="no">{{ loop.index }}</span><div class="body"><div class="mj-math">{{ q.question_text|question_html }}</div>
+            <ol>{% for L in 'ABCDE' %}{% set o = q['option_' ~ L|lower] %}{% if o %}<li class="{{ 'ok' if L == q.correct_option }}"><span class="mj-math">{{ o|question_html }}</span></li>{% endif %}{% endfor %}</ol>
+            {% if q.explanation %}<div class="why"><b>Why:</b> {{ q.explanation }}</div>{% endif %}
+            {% if q.chapter or chapter %}<span class="tag">Chapter {{ q.chapter or chapter }}</span>{% endif %}</div></div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% endif %}
+      </section>
+
+      <section class="nm-card" aria-labelledby="nmPH">
+        <h3 id="nmPH"><i class="fas fa-layer-group" aria-hidden="true"></i> Your practice questions ({{ practice|length }})</h3>
+        {% if practice %}
+        <form method="post" action="{{ url_for('mock_jamb.novel_questions_delete', key=e.key) }}">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          {% if can_del %}<div class="nm-bar"><button class="rs-btn ghost" data-confirm-all="Delete the ticked practice questions?"><i class="fas fa-trash" aria-hidden="true"></i> Delete ticked</button>
+            <button class="rs-btn ghost" name="all" value="1" data-confirm-all="Delete ALL {{ practice|length }} practice questions on this novel?"><i class="fas fa-trash-can" aria-hidden="true"></i> Delete all</button><small>Tick questions to delete them</small></div>{% endif %}
+          <div class="nm-list">
+          {% for q in practice %}
+          <div class="nm-q">{% if can_del %}<input type="checkbox" name="ids" value="{{ q.id }}" aria-label="Select question {{ loop.index }}">{% endif %}
+            <div class="body"><div class="mj-math">{{ q.question_text|question_html }}</div>
+              <ol>{% for L in 'ABCDE' %}{% set o = q['option_' ~ L|lower] %}{% if o %}<li class="{{ 'ok' if L == q.correct_option }}"><span class="mj-math">{{ o|question_html }}</span></li>{% endif %}{% endfor %}</ol>
+              {% if q.subtopic %}<span class="tag">{{ q.subtopic }}</span>{% endif %}
+              {% if can_bank %}<a class="tag" href="{{ url_for('mock_jamb.bank_edit_question', question_id=q.id) }}" style="color:var(--primary)"><i class="fas fa-pen" aria-hidden="true"></i> Edit</a>{% endif %}
+            </div></div>
+          {% endfor %}
+          </div>
+
+        </form>
+        {% else %}
+        <p class="nm-empty">No practice questions yet. Add some above — they show up for students straight away.</p>
+        {% endif %}
+      </section>
+    </div>
+
+    <div>
+      <section class="nm-card" id="source" aria-labelledby="nmSH">
+        <h3 id="nmSH"><i class="fas fa-sliders" aria-hidden="true"></i> Which questions students get</h3>
+        <p class="sub">For this novel, in the study area and in Mock JAMB papers. When JAMB's own questions on a new text come out, switch to "Real JAMB only" or "Both".</p>
+        <form method="post" action="{{ url_for('mock_jamb.novel_source', key=e.key) }}">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <div class="nm-src" role="radiogroup" aria-label="Which questions students get">
+            {% for k, label, desc in sources %}
+            <label><input type="radio" name="question_source" value="{{ k }}" {{ 'checked' if k == mode }} {{ 'disabled' if not can_study }}>
+              <span><b>{{ label }}</b><small>{{ desc }}</small></span>
+              <span class="n">{{ {'both': e.jamb + practice|length, 'jamb': e.jamb, 'school': practice|length}[k] }} qs</span></label>
+            {% endfor %}
+          </div>
+          {% if mode == 'jamb' and not e.jamb %}<p class="nv-note warn" style="margin:.7rem 0 0"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> There are no real JAMB questions on this novel in the bank yet, so students get no novel questions.</p>{% endif %}
+          {% if mode == 'school' and not practice %}<p class="nv-note warn" style="margin:.7rem 0 0"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> There are no practice questions yet, so students get no novel questions.</p>{% endif %}
+          {% if can_study %}<button class="rs-btn primary" style="margin-top:.75rem;width:100%"><i class="fas fa-check" aria-hidden="true"></i> Save</button>{% endif %}
+        </form>
+      </section>
+
+      <section class="nm-card" id="pdf" aria-labelledby="nmFH">
+        <h3 id="nmFH"><i class="fas fa-file-pdf" aria-hidden="true"></i> The book (PDF)</h3>
+        <p class="sub">Signed-in students can download it from their Novel page. It is not public: the link only works for your students. Up to 16 MB.</p>
+        {% if row and row.pdf_name %}
+        <div class="nm-pdf"><i class="fas fa-file-pdf" aria-hidden="true"></i><span class="t"><b>{{ row.pdf_original or 'novel.pdf' }}</b><small>{{ nice_size(row.pdf_size) }}{% if row.updated_at %} · {{ row.updated_at.strftime('%d %b %Y') }}{% endif %}</small></span>
+          <a class="rs-btn ghost" href="{{ url_for('mock_jamb.novel_pdf', key=e.key) }}" target="_blank" rel="noopener"><i class="fas fa-eye" aria-hidden="true"></i><span class="rs-hide-sm"> Open</span></a></div>
+        {% endif %}
+        {% if can_study %}
+        <form method="post" action="{{ url_for('mock_jamb.novel_pdf', key=e.key) }}" enctype="multipart/form-data">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <label class="nm-drop"><i class="fas fa-file-arrow-up" aria-hidden="true"></i><span><b>{{ 'Replace the PDF' if row and row.pdf_name else 'Choose the PDF' }}</b> or drop it here</span><span class="fn">PDF only</span>
+            <input type="file" name="pdf" accept="application/pdf,.pdf" required aria-label="Novel PDF" data-autosubmit></label>
+          <noscript><button class="rs-btn primary" style="margin-top:.6rem">Upload</button></noscript>
+        </form>
+        {% if row and row.pdf_name %}
+        <form method="post" action="{{ url_for('mock_jamb.novel_pdf_remove', key=e.key) }}" data-confirm="Remove the PDF? Students will no longer be able to download it." style="margin-top:.6rem">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <button class="rs-btn ghost" style="width:100%"><i class="fas fa-trash" aria-hidden="true"></i> Remove PDF</button></form>
+        {% endif %}
+        {% endif %}
+      </section>
+
+      <section class="nm-card" id="chapters" aria-labelledby="nmCH">
+        <h3 id="nmCH"><i class="fas fa-book-open" aria-hidden="true"></i> Chapters to read online</h3>
+        <p class="sub">Paste each chapter's text; students read it on their phone with large, easy-to-read type, then practise.</p>
+        {% if chapters %}
+        <div class="nm-list" style="max-height:420px">
+          {% for c in chapters %}
+          <div class="nm-ch"><span class="num">{{ c.number }}</span><span class="t"><b>{{ c.title or ('Chapter ' ~ c.number) }}</b><small>{{ '{:,}'.format(c.words or 0) }} words{% if not c.published %} · <span style="color:var(--warning,#b45309)">hidden from students</span>{% endif %}</small></span>
+            {% if can_study %}<a class="rs-btn ghost" href="{{ url_for('mock_jamb.novel_chapter_edit', key=e.key, chapter_id=c.id) }}" aria-label="Edit chapter {{ c.number }}"><i class="fas fa-pen" aria-hidden="true"></i></a>{% endif %}</div>
+          {% endfor %}
+        </div>
+        {% else %}<p class="nm-empty">No chapters yet.</p>{% endif %}
+        {% if can_study %}
+        <a class="rs-btn primary" style="margin-top:.8rem;width:100%" href="{{ url_for('mock_jamb.novel_chapter_new', key=e.key) }}"><i class="fas fa-plus" aria-hidden="true"></i> Add a chapter</a>
+        <details class="nm-fmt" style="margin-top:.8rem"><summary>Paste the whole book at once</summary>
+          <form method="post" action="{{ url_for('mock_jamb.novel_chapters_split', key=e.key) }}" style="margin-top:.6rem" data-confirm="Save these chapters? A chapter number that already exists is replaced.">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <p style="margin:0 0 .5rem">It is split wherever a line starts with "Chapter 1", "CHAPTER ONE" or "Chapter I".</p>
+            <textarea name="book" class="nm-ta" style="min-height:160px" aria-label="Whole book text" required></textarea>
+            <button class="rs-btn ghost" style="margin-top:.5rem;width:100%"><i class="fas fa-scissors" aria-hidden="true"></i> Split into chapters</button>
+          </form>
+        </details>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+{% include "mock_jamb/_mathjax.html" %}
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var f=document.getElementById('nmAdd');
+  if(f){
+    var tabs=f.querySelectorAll('[data-tab]');
+    tabs.forEach(function(b){b.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
+      f.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.getAttribute('data-pane')!==b.getAttribute('data-tab');});
+      if(b.getAttribute('data-tab')==='paste'){var i=f.querySelector('input[type=file]');if(i)i.value='';}
+    });});
+    var fi=f.querySelector('input[type=file]'),fn=document.getElementById('nmFileName');
+    if(fi)fi.addEventListener('change',function(){if(fi.files[0])fn.textContent=fi.files[0].name;});
+  }
+  document.querySelectorAll('.nm-drop').forEach(function(d){
+    ['dragenter','dragover'].forEach(function(ev){d.addEventListener(ev,function(){d.classList.add('over');});});
+    ['dragleave','drop'].forEach(function(ev){d.addEventListener(ev,function(){d.classList.remove('over');});});
+  });
+  document.querySelectorAll('input[data-autosubmit]').forEach(function(i){
+    i.addEventListener('change',function(){if(i.files[0]){var s=i.closest('.nm-drop').querySelector('.fn');if(s)s.textContent='Uploading '+i.files[0].name+'…';i.form.submit();}});
+  });
+  document.querySelectorAll('[data-confirm-all]').forEach(function(b){
+    b.addEventListener('click',function(ev){if(!confirm(b.getAttribute('data-confirm-all'))){ev.preventDefault();ev.stopImmediatePropagation();}});
+  });
+})();
+</script>
+{% endblock %}

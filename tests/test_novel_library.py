@@ -1,0 +1,330 @@
+"""The novel library: practice questions uploaded in bulk for a novel, the
+novel's PDF and chapters for students, and the per-novel choice of which
+questions students get (real JAMB / the school's practice / both) — in the
+study area and in Mock JAMB papers."""
+import io
+import os
+import re
+import uuid
+
+import pytest
+
+from tests.conftest import auth_csrf
+from tests.test_mock_jamb_sitting_save import _portal_login
+
+BLOCKS = """1. Why did Tola leave Ibadan?
+A. To find work
+B. To attend school
+C. To visit her uncle
+D. To escape a flood
+Answer: B
+Explanation: In chapter 2 she says
+she got a scholarship.
+
+2) Who owns the bakery?
+(a) Mr Ade  (b) Mrs Ade
+(c) Chief Bayo  (d) Tola
+Ans: c
+Chapter: 3
+
+3. A question with no answer line
+A. one
+B. two
+C. three
+D. four
+"""
+
+
+def test_parse_blocks_and_lines():
+    from utils import novels
+    rows, errors = novels.parse_text(BLOCKS)
+    assert [r['correct_option'] for r in rows] == ['B', 'C']
+    assert rows[0]['explanation'] == 'In chapter 2 she says\nshe got a scholarship.'
+    assert rows[1]['option_b'] == 'Mrs Ade' and rows[1]['option_d'] == 'Tola' and rows[1]['chapter'] == 3
+    assert len(errors) == 1 and 'answer' in errors[0]
+    rows, errors = novels.parse_text('Who is Tola? | a girl | a boy | a dog | a cat | A | She is the narrator\n'
+                                     'bad line | x | y\n')
+    assert rows[0]['option_a'] == 'a girl' and rows[0]['explanation'] == 'She is the narrator'
+    assert len(errors) == 1
+
+
+def test_parse_sheet_csv():
+    from utils import novels
+    data = ('Question,A,B,C,D,Answer,Explanation,Chapter\n'
+            'Who is Tola?,a girl,a boy,a dog,a cat,a girl,the narrator,two\n'
+            'Broken,x,,z,w,B,,\n').encode()
+    rows, errors = novels.parse_sheet(data, 'qs.csv')
+    assert rows[0]['correct_option'] == 'A' and rows[0]['chapter'] == 2
+    assert len(errors) == 1
+    assert novels.parse_sheet(b'foo,bar\n1,2\n', 'x.csv')[0] == []
+
+
+def test_chapter_text_is_safe_and_reflowed():
+    from utils import novels
+    body = ('It was a cold\nmorning in Ibadan. Tola woke ear-\nly.\n\n***\n\n'
+            'She said **no** to <script>alert(1)</script> _again_.')
+    html = str(novels.chapter_html(body))
+    assert '<p>It was a cold morning in Ibadan. Tola woke early.</p>' in html
+    assert '<hr class="nr-break">' in html
+    assert '<strong>no</strong>' in html and '<em>again</em>' in html
+    assert '<script>' not in html and '&lt;script&gt;' in html
+    assert novels.paragraphs('Line one.\nLine two.') == ['Line one.', 'Line two.']
+    parts = novels.split_chapters('Title page\n\nCHAPTER ONE\nThe Arrival\nShe came.\n\nChapter 2: Rain\nIt rained.\n'
+                                  'Chapter III\nThe end.')
+    assert [(n, t) for n, t, _b in parts] == [(1, 'The Arrival'), (2, 'Rain'), (3, '')]
+    assert parts[0][2] == 'She came.'
+
+
+@pytest.fixture
+def novel(app):
+    """A school-added novel set as the one students study, with the English
+    subject, one real JAMB question on it and a student."""
+    from models import db, SchoolSettings, Subject, Student, MockJAMBQuestion, JambNovel
+    from utils import myschool as ms, study, novels
+    tag = uuid.uuid4().hex[:5]
+    title = 'Rivers of Glass %s' % tag
+    full = '%s — Ada Obi' % title
+    with app.app_context():
+        eng = novels.english_subject()
+        made_eng = eng is None
+        if made_eng:
+            eng = Subject(name='English Language', is_active=True)
+            db.session.add(eng); db.session.flush()
+        old_custom = list(SchoolSettings.get(ms.CUSTOM_NOVELS_KEY, []) or [])
+        old_pick = SchoolSettings.get(study.SETTING_NOVEL, '')
+        SchoolSettings.set(ms.CUSTOM_NOVELS_KEY, old_custom + [{'title': title, 'author': 'Ada Obi', 'first': None,
+                                                                'last': None, 'characters': ''}], 'json')
+        SchoolSettings.set(study.SETTING_NOVEL, full, 'string')
+        real = MockJAMBQuestion(subject_id=eng.id, section='novel', topic=full, question_text='Real JAMB q %s?' % tag,
+                                option_a='a', option_b='b', option_c='c', option_d='d', correct_option='A',
+                                marks=1, exam_body='JAMB', exam_year='2027', source='myschool')
+        db.session.add(real)
+        st = Student(first_name='Nov', surname='Reader', student_id='NV' + tag, gender='Female', is_active=True,
+                     jamb_subjects='English Language')
+        st.set_portal_password('pass123'); db.session.add(st)
+        db.session.commit()
+        info = dict(title=title, full=full, key=novels.key_for(full), eng=eng.id, real=real.id,
+                    student=st.student_id)
+    yield info
+    with app.app_context():
+        from models import StudyAnswer
+        row = JambNovel.query.filter_by(key=info['key']).first()
+        if row is not None:
+            novels.remove_pdf(row)
+            db.session.delete(row)
+        qids = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=info['eng'], section='novel').all()
+                if q.topic == full]
+        StudyAnswer.query.filter(StudyAnswer.question_id.in_(qids or [-1])).delete(synchronize_session=False)
+        MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(qids or [-1])).delete(synchronize_session=False)
+        Student.query.filter_by(student_id=info['student']).delete()
+        SchoolSettings.set(ms.CUSTOM_NOVELS_KEY, old_custom, 'json')
+        SchoolSettings.set(study.SETTING_NOVEL, old_pick or '', 'string')
+        if made_eng:
+            db.session.delete(db.session.get(Subject, info['eng']))
+        db.session.commit()
+
+
+def _ids(app, novel):
+    from utils import study
+    with app.app_context():
+        return set(study.novel_ids(novel['eng'], novel['full']))
+
+
+def test_bulk_upload_check_then_add(app, auth_client, novel):
+    from models import MockJAMBQuestion
+    tok = auth_csrf(auth_client)
+    url = '/mock-jamb/novels/%s' % novel['key']
+    page = auth_client.get(url).get_data(as_text=True)
+    assert novel['title'] in page and 'Practice questions' in page
+    assert novel['title'] in auth_client.get('/mock-jamb/novels').get_data(as_text=True)
+    # "Check first" reads them but saves nothing
+    r = auth_client.post(url + '/questions', data={'_csrf_token': tok, 'raw': BLOCKS, 'action': 'check'})
+    html = r.get_data(as_text=True)
+    assert '2 questions read' in html and 'could not be read' in html and 'Why did Tola leave Ibadan' in html
+    with app.app_context():
+        assert MockJAMBQuestion.query.filter_by(topic=novel['full'], source='practice').count() == 0
+    r = auth_client.post(url + '/questions', data={'_csrf_token': tok, 'raw': BLOCKS, 'action': 'save', 'chapter': 1})
+    assert r.status_code == 302
+    with app.app_context():
+        qs = MockJAMBQuestion.query.filter_by(topic=novel['full'], source='practice').order_by(MockJAMBQuestion.id).all()
+        assert len(qs) == 2 and qs[0].section == 'novel' and qs[0].mock_exam_id is None
+        assert qs[0].subtopic == 'Chapter 1' and qs[1].subtopic == 'Chapter 3'      # a question's own chapter wins
+        assert qs[0].explanation.startswith('In chapter 2') and qs[0].explanation_source == 'staff'
+    # again: duplicates skipped; a spreadsheet works too
+    auth_client.post(url + '/questions', data={'_csrf_token': tok, 'raw': BLOCKS, 'action': 'save'})
+    sheet = b'Question,A,B,C,D,Answer\nWhere is the bakery?,Lagos,Ibadan,Jos,Kano,B\n'
+    auth_client.post(url + '/questions', data={'_csrf_token': tok, 'action': 'save',
+                                               'file': (io.BytesIO(sheet), 'q.csv')},
+                     content_type='multipart/form-data')
+    with app.app_context():
+        assert MockJAMBQuestion.query.filter_by(topic=novel['full'], source='practice').count() == 3
+    assert len(_ids(app, novel)) == 4                     # 1 real + 3 practice
+
+
+def test_question_source_decides_what_students_get(app, auth_client, novel):
+    from models import db, MockJAMBQuestion
+    from utils import novels, study
+    tok = auth_csrf(auth_client)
+    url = '/mock-jamb/novels/%s' % novel['key']
+    auth_client.post(url + '/questions', data={'_csrf_token': tok, 'raw': BLOCKS, 'action': 'save'})
+    with app.app_context():
+        practice = {q.id for q in MockJAMBQuestion.query.filter_by(topic=novel['full'], source='practice')}
+    real = {novel['real']}
+    assert _ids(app, novel) == practice | real
+    for mode, want in (('jamb', real), ('school', practice), ('both', practice | real)):
+        r = auth_client.post(url + '/source', data={'_csrf_token': tok, 'question_source': mode})
+        assert r.status_code == 302
+        assert _ids(app, novel) == want, mode
+        with app.app_context():
+            # the same rule in the study area's general bank and in Mock JAMB draws
+            usable = {q.id for q in study.usable(novel['eng']).filter(MockJAMBQuestion.section == 'novel')
+                      if q.topic == novel['full']}
+            assert usable == want, mode
+            for q in MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(practice | real)):
+                assert novels.allowed(q, novel['full']) == (q.id in want), mode
+            # questions on other novels and other sections are never affected
+            other = MockJAMBQuestion(subject_id=novel['eng'], section='lexis', question_text='Synonym?',
+                                     option_a='a', option_b='b', option_c='c', option_d='d', correct_option='A',
+                                     source='practice')
+            assert novels.allowed(other, novel['full'])
+    assert auth_client.post(url + '/source', data={'_csrf_token': tok, 'question_source': 'nope'}).status_code == 400
+
+
+def test_mock_draw_follows_the_setting(app, novel):
+    """A Mock JAMB English paper naming the novel serves real / practice /
+    both kinds of novel questions as the novel's setting says."""
+    from datetime import date
+    from models import db, MockJAMBQuestion, MockJAMBExam, MockJAMBAttempt, AcademicSession, Branch
+    from utils import novels
+    from utils.mock_jamb_sitting import subject_items
+    with app.app_context():
+        real = {novel['real']}
+        for i in range(3):
+            db.session.add(MockJAMBQuestion(subject_id=novel['eng'], section='novel', topic=novel['full'],
+                                            question_text='Real %d %s?' % (i, novel['key']), option_a='a',
+                                            option_b='b', option_c='c', option_d='d', correct_option='A', marks=1,
+                                            exam_body='JAMB', source='myschool'))
+        for i in range(4):
+            db.session.add(MockJAMBQuestion(subject_id=novel['eng'], section='novel', topic=novel['full'],
+                                            question_text='Practice %d %s?' % (i, novel['key']), option_a='a',
+                                            option_b='b', option_c='c', option_d='d', correct_option='A', marks=1,
+                                            exam_body='JAMB', source='practice'))
+        db.session.flush()
+        mine = MockJAMBQuestion.query.filter_by(topic=novel['full']).all()
+        practice = {q.id for q in mine if q.source == 'practice'}
+        real = {q.id for q in mine} - practice
+        s = AcademicSession(name='NVL-' + novel['key'][-5:]); db.session.add(s); db.session.flush()
+        ex = MockJAMBExam(name='Novel src mock', exam_number=1, session_id=s.id, exam_date=date(2027, 3, 1),
+                          branch_id=Branch.get_default().id, is_published=True, novel_title=novel['full'])
+        db.session.add(ex); db.session.flush()
+        row = novels.get(novel['full'], create=True)
+        try:
+            for k, (mode, want) in enumerate((('jamb', real), ('school', practice), ('both', real | practice))):
+                row.question_source = mode
+                db.session.flush()
+                novels.forget_cache()
+                att = MockJAMBAttempt(mock_exam_id=ex.id, student_id=900001 + k)
+                db.session.add(att); db.session.flush()
+                _items, served = subject_items(ex, novel['eng'], att)
+                got = {q.id for q in MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(served))
+                       if q.section == 'novel'}
+                assert got and got <= want, mode
+                if mode != 'both':
+                    assert got == want, mode
+                else:
+                    assert got & practice and got & real
+        finally:
+            db.session.rollback()
+            novels.forget_cache()
+
+
+def test_pdf_is_private_and_students_download_it(app, auth_client, novel):
+    from models import JambNovel
+    from utils import novels
+    tok = auth_csrf(auth_client)
+    url = '/mock-jamb/novels/%s' % novel['key']
+    r = auth_client.post(url + '/pdf', data={'_csrf_token': tok, 'pdf': (io.BytesIO(b'hello'), 'book.pdf')},
+                         content_type='multipart/form-data', follow_redirects=True)
+    assert 'not a PDF' in r.get_data(as_text=True)
+    pdf = b'%PDF-1.4\n%fake book\n' + b'x' * 2000
+    r = auth_client.post(url + '/pdf', data={'_csrf_token': tok, 'pdf': (io.BytesIO(pdf), 'Rivers.pdf')},
+                         content_type='multipart/form-data')
+    assert r.status_code == 302
+    with app.app_context():
+        row = JambNovel.query.filter_by(key=novel['key']).one()
+        path = novels.pdf_path(row)
+        assert path and os.path.exists(path) and '/static/' not in path.replace(os.sep, '/')
+    assert auth_client.get(url + '/pdf').data == pdf                     # staff preview
+    anon = app.test_client()
+    r = anon.get('/exam/mock-jamb/study/novel/pdf')
+    assert r.status_code in (301, 302) and '/exam/login' in r.headers['Location']
+    c = app.test_client()
+    _portal_login(c, novel['student'])
+    home = c.get('/exam/mock-jamb/study/novel').get_data(as_text=True)
+    assert 'Download PDF' in home
+    r = c.get('/exam/mock-jamb/study/novel/pdf')
+    assert r.status_code == 200 and r.data == pdf and 'attachment' in r.headers['Content-Disposition']
+    assert 'no-store' in r.headers['Cache-Control']
+    auth_client.post(url + '/pdf/remove', data={'_csrf_token': tok})
+    assert c.get('/exam/mock-jamb/study/novel/pdf').status_code == 404
+    with app.app_context():
+        assert not os.path.exists(path)
+
+
+def test_chapters_added_and_read_online(app, auth_client, novel):
+    tok = auth_csrf(auth_client)
+    url = '/mock-jamb/novels/%s' % novel['key']
+    assert 'Chapter text' in auth_client.get(url + '/chapter/new').get_data(as_text=True)
+    r = auth_client.post(url + '/chapter/new', data={'_csrf_token': tok, 'number': 1, 'title': 'The Arrival',
+                                                      'body': 'Tola came\nhome late.\n\nShe slept.', 'published': '1'})
+    assert r.status_code == 302
+    auth_client.post(url + '/chapters/split', data={'_csrf_token': tok,
+                                                    'book': 'CHAPTER TWO\nRain\nIt rained.\nChapter 3\nThe end.'})
+    auth_client.post(url + '/chapter/new', data={'_csrf_token': tok, 'number': 4, 'body': 'Secret draft.'})
+    page = auth_client.get(url).get_data(as_text=True)
+    assert 'The Arrival' in page and 'Rain' in page and 'hidden from students' in page
+    c = app.test_client()
+    _portal_login(c, novel['student'])
+    home = c.get('/exam/mock-jamb/study/novel').get_data(as_text=True)
+    assert 'Read the novel' in home and 'The Arrival' in home and 'Secret' not in home
+    one = c.get('/exam/mock-jamb/study/novel/read/1').get_data(as_text=True)
+    assert '<p>Tola came home late.</p>' in one and '/study/novel/read/2' in one
+    assert 'Chapter 1 of 3' in one
+    assert c.get('/exam/mock-jamb/study/novel/read/4').status_code == 404       # unpublished
+    assert c.get('/exam/mock-jamb/study/novel/read/9').status_code == 404
+    # the study home links to the novel even with no questions practised yet
+    assert '/exam/mock-jamb/study/novel' in c.get('/exam/mock-jamb/study').get_data(as_text=True)
+
+
+def test_practice_questions_in_student_novel_set(app, auth_client, novel):
+    tok = auth_csrf(auth_client)
+    url = '/mock-jamb/novels/%s' % novel['key']
+    auth_client.post(url + '/questions', data={'_csrf_token': tok, 'raw': BLOCKS, 'action': 'save'})
+    auth_client.post(url + '/source', data={'_csrf_token': tok, 'question_source': 'school'})
+    c = app.test_client()
+    _portal_login(c, novel['student'])
+    home = c.get('/exam/mock-jamb/study/novel').get_data(as_text=True)
+    assert re.search(r'<b>2</b><span>questions</span>', home)
+    s = c.get('/exam/mock-jamb/study/novel?n=5').get_data(as_text=True)
+    assert 'Why did Tola leave Ibadan' in s or 'Who owns the bakery' in s
+    assert 'Real JAMB q' not in s
+
+
+def test_delete_practice_questions(app, auth_client, novel):
+    from models import db, MockJAMBQuestion
+    tok = auth_csrf(auth_client)
+    url = '/mock-jamb/novels/%s' % novel['key']
+    auth_client.post(url + '/questions', data={'_csrf_token': tok, 'raw': BLOCKS, 'action': 'save'})
+    with app.app_context():
+        ids = [q.id for q in MockJAMBQuestion.query.filter_by(topic=novel['full'], source='practice')]
+    auth_client.post(url + '/questions/delete', data={'_csrf_token': tok, 'ids': [ids[0], novel['real']]})
+    with app.app_context():
+        assert MockJAMBQuestion.query.filter_by(topic=novel['full'], source='practice').count() == 1
+        assert db.session.get(MockJAMBQuestion, novel['real']) is not None          # real JAMB questions untouched
+    auth_client.post(url + '/questions/delete', data={'_csrf_token': tok, 'all': '1'})
+    with app.app_context():
+        assert MockJAMBQuestion.query.filter_by(topic=novel['full'], source='practice').count() == 0
+
+
+def test_unknown_novel_404(auth_client):
+    assert auth_client.get('/mock-jamb/novels/nosuchbookatall').status_code == 404

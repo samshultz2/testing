@@ -3,7 +3,7 @@ Mock JAMB Examination Routes
 Full management of mock JAMB exams with analytics and insights
 """
 from flask import (Blueprint, request, redirect, url_for, flash, jsonify, Response, abort,
-                   render_template, current_app, make_response)
+                   render_template, current_app, make_response, session)
 from sqlalchemy.exc import IntegrityError
 from utils.helpers import get_active_term, get_active_session
 from utils.exam_results_doc import SCORE_COLS
@@ -4239,8 +4239,7 @@ def study_home():
                                fix=sp.mock_fix(student), paper_open=sp.in_progress(student) is not None,
                                past_papers=sp.history(student, 3), target=study.target_info(student),
                                sprint_ok=study.english_subject() is not None,
-                               novel=(study.current_novel() if study.english_subject() is not None
-                                      and study.novel_ids(study.english_subject().id, study.current_novel()) else None),
+                               novel=study.novel_for_students(),
                                subjects=study.subjects_for(student), ov=study.overview(student),
                                daily_row=row, daily_subjects=dsubs,
                                daily_streak=study.daily_streak(student),
@@ -5237,19 +5236,29 @@ def study_novel():
     @cbt_login_required
     def _inner():
         from utils import study
+        from models import JambNovelChapter
+        from utils import novels
         student = _study_student()
         eng = study.english_subject()
-        title = study.current_novel()
-        if eng is None or not title:
-            flash('No novel questions to practise yet.', 'info')
+        title = study.novel_for_students()
+        if not title:
+            flash('No novel to study yet.', 'info')
             return redirect(url_for('mock_jamb_portal.study_home'))
         n = request.args.get('n', type=int)
-        if n is None:
-            prog = study.novel_progress(student, eng.id, title)
+        if n is None or eng is None:
+            prog = (study.novel_progress(student, eng.id, title) if eng is not None
+                    else {'questions': 0, 'tried': 0, 'accuracy': None})
             sizes = study.novel_sizes(prog['questions'])
+            row = novels.get(title)
+            chapters = (row.chapters.filter_by(published=True).order_by(JambNovelChapter.number).all()
+                        if row is not None else [])
             return render_template('mock_jamb/study_novel_home.html', student=student, title=title, prog=prog,
                                    sizes=sizes, default=(study.NOVEL_SIZE if study.NOVEL_SIZE in sizes
-                                                         else (sizes[-1] if sizes else 0)))
+                                                         else (sizes[-1] if sizes else 0)),
+                                   chapters=chapters, read_minutes=novels.read_minutes, nkey=novels.key_for(title),
+                                   pdf=(row if row is not None and row.pdf_downloadable is not False
+                                        and novels.pdf_path(row) else None),
+                                   nice_size=novels.nice_size)
         qs = study.novel_set(student, eng.id, title, n=max(5, min(n, 60)))
         if not qs:
             flash('No questions on %s in the bank yet.' % title.split(' — ')[0], 'info')
@@ -5445,3 +5454,322 @@ def study_novels():
     db.session.commit()
     flash(msg, 'success')
     return redirect(url_for('mock_jamb.study_admin') + '#novels')
+
+
+# ---------------------------------------------------------------------------
+# Novel library: a JAMB novel's PDF, chapters to read online, the school's own
+# practice questions, and which questions students get (utils/novels.py).
+# ---------------------------------------------------------------------------
+def _novel_or_404(key):
+    from utils import novels
+    e = novels.entry(key)
+    if e is None:
+        abort(404)
+    return e
+
+
+def _novel_url(key, tab=None):
+    return url_for('mock_jamb.novel_manage', key=key) + ('#' + tab if tab else '')
+
+
+@mock_jamb_bp.route('/novels')
+@login_required
+def novels_library():
+    from utils import novels, study
+    eng = novels.english_subject()
+    items = novels.library(eng.id if eng else None)
+    from utils.myschool import same_novel
+    cur = study.current_novel() or ''
+    for it in items:
+        it['current'] = bool(cur) and same_novel(cur, it['value'])
+    return render_template('mock_jamb/novels.html', items=items,
+                           eng=eng, index_url=url_for('mock_jamb.index'))
+
+
+@mock_jamb_bp.route('/novels/<key>')
+@login_required
+def novel_manage(key):
+    from utils import novels, study
+    e = _novel_or_404(key)
+    eng = novels.english_subject()
+    row = e['row']
+    chapters = row.chapters.all() if row else []
+    return render_template('mock_jamb/novel_manage.html', e=e, row=row, chapters=chapters,
+                           practice=(novels.practice_questions(eng.id, e['value']) if eng else []),
+                           eng=eng, sources=novels.SOURCES, nice_size=novels.nice_size,
+                           is_current=bool(study.current_novel()) and
+                           __import__('utils.myschool', fromlist=['x']).same_novel(study.current_novel(), e['value']),
+                           preview=None, raw='', errors=[], index_url=url_for('mock_jamb.index'))
+
+
+@mock_jamb_bp.route('/novels/<key>/source', methods=['POST'])
+@login_required
+@csrf_protect
+def novel_source(key):
+    from utils import novels
+    e = _novel_or_404(key)
+    mode = request.form.get('question_source')
+    if mode not in novels.SOURCE_KEYS:
+        abort(400)
+    row = novels.get(e['value'], create=True)
+    row.question_source = mode
+    row.updated_by = session.get('user_id')
+    db.session.commit()
+    novels.forget_cache()
+    label = dict((k, l) for k, l, _d in novels.SOURCES)[mode]
+    flash('%s: students now get %s.' % (e['title'], {'both': 'real JAMB past questions and your practice questions',
+                                                      'jamb': 'only real JAMB past questions',
+                                                      'school': 'only your practice questions'}[mode])
+          + ' This applies to the study area and to Mock JAMB papers.', 'success')
+    return redirect(_novel_url(key, 'source'))
+
+
+@mock_jamb_bp.route('/novels/<key>/pdf', methods=['GET', 'POST'])
+@login_required
+@csrf_protect
+def novel_pdf(key):
+    from flask import send_file
+    from utils import novels
+    e = _novel_or_404(key)
+    if request.method == 'GET':
+        p = novels.pdf_path(e['row'])
+        if not p:
+            abort(404)
+        return send_file(p, mimetype='application/pdf', download_name=e['row'].pdf_original or 'novel.pdf')
+    row = novels.get(e['value'], create=True)
+    try:
+        novels.save_pdf(row, request.files.get('pdf'))
+    except ValueError as err:
+        db.session.rollback()
+        flash(str(err), 'error')
+        return redirect(_novel_url(key, 'pdf'))
+    row.pdf_downloadable = True
+    row.updated_by = session.get('user_id')
+    db.session.commit()
+    flash('PDF saved (%s). Students can download it from their Novel page.' % novels.nice_size(row.pdf_size), 'success')
+    return redirect(_novel_url(key, 'pdf'))
+
+
+@mock_jamb_bp.route('/novels/<key>/pdf/remove', methods=['POST'])
+@login_required
+@csrf_protect
+def novel_pdf_remove(key):
+    from utils import novels
+    e = _novel_or_404(key)
+    if e['row'] is not None:
+        novels.remove_pdf(e['row'])
+        db.session.commit()
+    flash('PDF removed.', 'info')
+    return redirect(_novel_url(key, 'pdf'))
+
+
+@mock_jamb_bp.route('/novels/<key>/questions', methods=['POST'])
+@login_required
+@csrf_protect
+def novel_questions_add(key):
+    """Bulk-add practice questions: pasted blocks / lines, or an Excel / CSV
+    file. "Check" shows what was read without saving."""
+    from utils import novels, study
+    e = _novel_or_404(key)
+    eng = novels.english_subject()
+    if eng is None:
+        flash('Add the subject "Use of English" (or "English Language") first.', 'error')
+        return redirect(_novel_url(key, 'questions'))
+    raw = request.form.get('raw') or ''
+    f = request.files.get('file')
+    if f and f.filename:
+        rows, errors = novels.parse_sheet(f.read(), f.filename)
+    else:
+        rows, errors = novels.parse_text(raw)
+    chapter = request.form.get('chapter', type=int)
+    if request.form.get('action') != 'save' or not rows:
+        if not rows and not errors:
+            errors = ['No questions found. Paste them in the format shown, or choose a file.']
+        row = e['row']
+        return render_template('mock_jamb/novel_manage.html', e=e, row=row,
+                               chapters=(row.chapters.all() if row else []),
+                               practice=novels.practice_questions(eng.id, e['value']), eng=eng,
+                               sources=novels.SOURCES, nice_size=novels.nice_size,
+                               is_current=__import__('utils.myschool', fromlist=['x']).same_novel(
+                                   study.current_novel() or '', e['value']),
+                               preview=rows, raw=raw, errors=errors, chapter=chapter,
+                               index_url=url_for('mock_jamb.index'))
+    novels.get(e['value'], create=True)
+    added, dupes = novels.add_practice(eng, e['value'], rows, chapter=chapter,
+                                       user_id=session.get('user_id'))
+    db.session.commit()
+    msg = 'Added %d practice question%s on %s.' % (added, '' if added == 1 else 's', e['title'])
+    if dupes:
+        msg += ' %d already in the bank were skipped.' % dupes
+    if errors:
+        msg += ' %d could not be read.' % len(errors)
+    flash(msg, 'success' if added else 'warning')
+    return redirect(_novel_url(key, 'questions'))
+
+
+@mock_jamb_bp.route('/novels/<key>/questions/delete', methods=['POST'])
+@login_required
+@csrf_protect
+def novel_questions_delete(key):
+    from models import MockJAMBQuestion as Q, MockJAMBAnswer
+    from utils import novels
+    e = _novel_or_404(key)
+    eng = novels.english_subject()
+    mine = {q.id: q for q in (novels.practice_questions(eng.id, e['value']) if eng else [])}
+    ids = mine.keys() if request.form.get('all') == '1' else \
+        [i for i in (request.form.getlist('ids', type=int)) if i in mine]
+    ids = list(ids)
+    # a practice question a student already met in a mock stays (its answers
+    # are part of a result) — it is only hidden from new papers by the setting
+    used = {i for (i,) in db.session.query(MockJAMBAnswer.question_id).filter(
+        MockJAMBAnswer.question_id.in_(ids or [-1])).distinct().all()}
+    n = 0
+    for i in ids:
+        if i in used:
+            continue
+        db.session.delete(mine[i])
+        n += 1
+    db.session.commit()
+    msg = 'Deleted %d practice question%s.' % (n, '' if n == 1 else 's')
+    if used:
+        msg += ' %d were kept because students answered them in a mock.' % len(used)
+    flash(msg, 'success' if n else 'warning')
+    return redirect(_novel_url(key, 'questions'))
+
+
+@mock_jamb_bp.route('/novels/<key>/chapter/new', methods=['GET', 'POST'], endpoint='novel_chapter_new')
+@mock_jamb_bp.route('/novels/<key>/chapter/<int:chapter_id>', methods=['GET', 'POST'])
+@login_required
+@csrf_protect
+def novel_chapter_edit(key, chapter_id=None):
+    from models import JambNovelChapter
+    from utils import novels
+    e = _novel_or_404(key)
+    row = e['row']
+    ch = None
+    if chapter_id:
+        ch = db.session.get(JambNovelChapter, chapter_id)
+        if ch is None or row is None or ch.novel_id != row.id:
+            abort(404)
+    if request.method == 'POST':
+        body = novels.clean_body(request.form.get('body'))
+        number = request.form.get('number', type=int)
+        title = re.sub(r'\s+', ' ', request.form.get('title') or '').strip()[:200]
+        if not body or not number or number < 0 or number > 999:
+            flash('Give the chapter a number and paste its text.', 'error')
+        else:
+            row = novels.get(e['value'], create=True)
+            if ch is None:
+                ch = JambNovelChapter(novel_id=row.id)
+                db.session.add(ch)
+            ch.number, ch.title, ch.body = number, title or None, body
+            ch.words = novels.word_count(body)
+            ch.published = request.form.get('published') == '1'
+            db.session.commit()
+            flash('Saved chapter %d%s (%d words).' % (number, (' — ' + title) if title else '', ch.words), 'success')
+            if request.form.get('next') == 'new':
+                return redirect(url_for('mock_jamb.novel_chapter_new', key=key))
+            return redirect(_novel_url(key, 'chapters'))
+    nxt = 1
+    if row is not None and ch is None:
+        last = row.chapters.order_by(None).order_by(JambNovelChapter.number.desc()).first()
+        nxt = (last.number + 1) if last else 1
+    return render_template('mock_jamb/novel_chapter_edit.html', e=e, ch=ch, next_number=nxt,
+                           form=request.form if request.method == 'POST' else None,
+                           index_url=url_for('mock_jamb.index'))
+
+
+@mock_jamb_bp.route('/novels/<key>/chapter/<int:chapter_id>/delete', methods=['POST'])
+@login_required
+@csrf_protect
+def novel_chapter_delete(key, chapter_id):
+    from models import JambNovelChapter
+    e = _novel_or_404(key)
+    ch = db.session.get(JambNovelChapter, chapter_id)
+    if ch is None or e['row'] is None or ch.novel_id != e['row'].id:
+        abort(404)
+    db.session.delete(ch)
+    db.session.commit()
+    flash('Chapter deleted.', 'info')
+    return redirect(_novel_url(key, 'chapters'))
+
+
+@mock_jamb_bp.route('/novels/<key>/chapters/split', methods=['POST'])
+@login_required
+@csrf_protect
+def novel_chapters_split(key):
+    """Paste the whole book at once: it is split on its "Chapter …" headings.
+    A chapter number that already exists is replaced."""
+    from models import JambNovelChapter
+    from utils import novels
+    e = _novel_or_404(key)
+    parts = novels.split_chapters(request.form.get('book') or '')
+    if not parts:
+        flash('No "Chapter 1", "CHAPTER ONE" or "Chapter I" headings found — add the chapters one at a time instead.', 'error')
+        return redirect(_novel_url(key, 'chapters'))
+    row = novels.get(e['value'], create=True)
+    have = {c.number: c for c in row.chapters.all()}
+    for number, title, body in parts:
+        ch = have.get(number) or JambNovelChapter(novel_id=row.id, number=number)
+        if ch.id is None:
+            db.session.add(ch)
+            have[number] = ch
+        ch.title, ch.body = title or None, body
+        ch.words = novels.word_count(body)
+        ch.published = True
+    db.session.commit()
+    flash('Saved %d chapters (%d words). Check a chapter or two to see the paragraphs came out right.'
+          % (len(parts), sum(novels.word_count(b) for _n, _t, b in parts)), 'success')
+    return redirect(_novel_url(key, 'chapters'))
+
+
+# ---- students: read the novel online / download the PDF ----------------------
+def _student_novel():
+    """(title, library row) of the novel students study now, or (None, None)."""
+    from utils import novels, study
+    title = study.current_novel()
+    return (title, novels.get(title)) if title else (None, None)
+
+
+@mock_jamb_portal_bp.route('/study/novel/read/<int:number>')
+def study_novel_read(number):
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from models import JambNovelChapter
+        from utils import novels
+        title, row = _student_novel()
+        if row is None:
+            abort(404)
+        chs = row.chapters.filter_by(published=True).order_by(JambNovelChapter.number).all()
+        ch = next((c for c in chs if c.number == number), None)
+        if ch is None:
+            abort(404)
+        i = chs.index(ch)
+        return render_template('mock_jamb/study_novel_read.html', student=_study_student(), title=title,
+                               ch=ch, body=novels.chapter_html(ch.body), chapters=chs,
+                               prev=(chs[i - 1] if i else None), nxt=(chs[i + 1] if i + 1 < len(chs) else None),
+                               minutes=novels.read_minutes(ch.words), nkey=novels.key_for(title),
+                               has_pdf=bool(row.pdf_downloadable is not False and novels.pdf_path(row)))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/novel/pdf')
+def study_novel_pdf():
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from flask import send_file
+        from utils import novels
+        title, row = _student_novel()
+        p = novels.pdf_path(row) if row is not None and row.pdf_downloadable is not False else None
+        if not p:
+            abort(404)
+        name = re.sub(r'[^A-Za-z0-9 _-]+', '', title.split(' — ')[0]).strip() or 'novel'
+        resp = send_file(p, mimetype='application/pdf', as_attachment=request.args.get('view') != '1',
+                         download_name=name + '.pdf', max_age=0)
+        resp.headers['Cache-Control'] = 'private, no-store'
+        return resp
+    return _inner()

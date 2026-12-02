@@ -120,7 +120,8 @@
   </section>
 
   <section class="sa-card" id="novels" style="margin-top:1rem" aria-labelledby="saNovH">
-    <h2 id="saNovH"><i class="fas fa-book" aria-hidden="true"></i> JAMB novels</h2>
+    <h2 id="saNovH" style="justify-content:space-between"><span style="display:flex;gap:.5rem;align-items:center"><i class="fas fa-book" aria-hidden="true"></i> JAMB novels</span>
+      <a href="{{ url_for('mock_jamb.novels_library') }}" class="rs-btn ghost" style="height:36px;font-size:.82rem"><i class="fas fa-book-open" aria-hidden="true"></i> PDF, chapters &amp; practice questions</a></h2>
     <p class="sa-empty" style="margin:0 0 .8rem;font-size:.85rem">When JAMB names a new recommended text, add it here. It becomes the novel for those UTME years everywhere: students' Novel practice, new mock papers, and tagging of downloaded questions. The main characters' names help recognise questions about the book.</p>
     <div class="sa-list" style="margin-bottom:1rem">
       {% for n in novel_list %}

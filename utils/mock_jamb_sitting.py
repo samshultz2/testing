@@ -418,7 +418,8 @@ def _fit_english(exam, subject_id, attempt, items, served, subject=None):
         if (q.section or '') != 'novel':
             return True
         from utils.myschool import same_novel
-        return bool(novel) and same_novel(novel, q.topic or '')
+        from utils.novels import allowed
+        return bool(novel) and same_novel(novel, q.topic or '') and allowed(q, novel)
 
     loose = [q for q in qrows if not q.passage_id and q.id not in served and ok_novel(q)]
     tagged = [q for q in loose if (q.section or '').strip()]
@@ -524,7 +525,8 @@ def _draw_subject_items(exam, subject_id, attempt, subject=None):
                 # line up if either contains the other (so "The Life Changer"
                 # matches "The Life Changer — Khadija Abubakar Jalli").
                 from utils.myschool import same_novel
-                return same_novel(novel, q.topic or '')
+                from utils.novels import allowed
+                return same_novel(novel, q.topic or '') and allowed(q, novel)
             questions_by_section['novel'] = [
                 q for q in questions_by_section['novel'] if _novel_match(q)]
         items, served = draw_paper(bp, passages_by_section, questions_by_section, rng,

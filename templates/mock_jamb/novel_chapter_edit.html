@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_nav with context %}
+{% set heading = ('Chapter ' ~ ch.number) if ch else 'New chapter' %}
+{% block title %}{{ heading }} — {{ e.title }} - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ url_for('mock_jamb.novels_library') }}">Novels</a> / <a href="{{ url_for('mock_jamb.novel_manage', key=e.key) }}">{{ e.title }}</a> / <span>{{ heading }}</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.ce-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+.ce-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:1rem 1.1rem}
+.ce-top{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.7rem}
+.ce-top label,.ce-body label{display:flex;flex-direction:column;gap:.3rem;font-size:.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.ce-in{width:100%;border:1px solid var(--border-color);border-radius:12px;padding:.6rem .7rem;background:var(--bg-card);color:var(--text-primary);font:inherit;font-size:.95rem;box-sizing:border-box;text-transform:none;letter-spacing:0;font-weight:500}
+.ce-body{margin-top:.8rem}
+.ce-ta{min-height:58vh;line-height:1.6;resize:vertical;font-size:.92rem}
+.ce-meta{display:flex;justify-content:space-between;gap:.5rem;font-size:.78rem;color:var(--text-muted);margin-top:.4rem}
+.ce-tips{font-size:.8rem;color:var(--text-muted);line-height:1.55;margin:.6rem 0 0;padding-left:1.1rem}
+.ce-chk{display:flex;gap:.55rem;align-items:center;font-size:.88rem;margin-top:.8rem}
+.ce-chk input{width:18px;height:18px;accent-color:var(--primary)}
+.ce-acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.ce-prev h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin:0 0 .6rem}
+.ce-page{background:#fffdf8;color:#1f2937;border-radius:14px;padding:1.3rem 1.4rem;max-height:70vh;overflow:auto;font-family:Georgia,'Times New Roman',serif;font-size:1.02rem;line-height:1.75;border:1px solid #efe7d6}
+.ce-page h4{font-family:inherit;text-align:center;margin:0 0 .2rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#92400e}
+.ce-page h2{font-family:inherit;text-align:center;margin:0 0 1.2rem;font-size:1.35rem}
+.ce-page p{margin:0 0 .9rem;text-indent:1.4em}
+.ce-page hr{border:0;text-align:center;margin:1.2rem 0}
+.ce-page hr::after{content:'* * *';color:#a8a29e;letter-spacing:.4em}
+[data-theme="dark"] .ce-page{background:#1c1917;color:#e7e5e4;border-color:#292524}
+@media (max-width:980px){.ce-wrap{grid-template-columns:1fr}.ce-ta{min-height:45vh}}
+</style>
+{% endblock %}
+{% block content %}
+{% set v = form or {} %}
+<div class="rs bx">
+  {% call bx_head('fa-book-open', heading, e.title) %}
+    <a href="{{ url_for('mock_jamb.novel_manage', key=e.key) }}#chapters" class="rs-btn ghost"><i class="fas fa-arrow-left" aria-hidden="true"></i><span class="rs-hide-sm">Back</span></a>
+  {% endcall %}
+  <div class="no-print">{{ mj_nav('novels') }}</div>
+
+  <div class="ce-wrap">
+    <form method="post" class="ce-card" id="ceForm">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <div class="ce-top">
+        <label>Number<input class="ce-in" type="number" name="number" min="0" max="999" required value="{{ v.get('number') or (ch.number if ch else next_number) }}"></label>
+        <label>Title (optional)<input class="ce-in" name="title" maxlength="200" placeholder="e.g. The New Headmaster" value="{{ v.get('title') or (ch.title if ch and ch.title else '') }}"></label>
+      </div>
+      <div class="ce-body">
+        <label for="ceBody">Chapter text</label>
+        <textarea id="ceBody" name="body" class="ce-in ce-ta" required placeholder="Paste the chapter here.">{{ v.get('body') or (ch.body if ch else '') }}</textarea>
+        <div class="ce-meta"><span id="ceWords">0 words</span><span id="ceMins"></span></div>
+        <ul class="ce-tips">
+          <li>Leave a blank line between paragraphs. Text copied from a PDF breaks every line — that's fine, lines in one paragraph are joined up.</li>
+          <li>A line with just <b>***</b> marks a scene break. <b>**bold**</b> and <b>_italic_</b> work.</li>
+        </ul>
+      </div>
+      <label class="ce-chk"><input type="checkbox" name="published" value="1" {{ 'checked' if (v.get('published') if form else (ch.published if ch else True)) }}> Students can read this chapter</label>
+      <div class="ce-acts">
+        <button class="rs-btn primary"><i class="fas fa-check" aria-hidden="true"></i> Save chapter</button>
+        <button class="rs-btn ghost" name="next" value="new"><i class="fas fa-forward" aria-hidden="true"></i> Save and add the next</button>
+      </div>
+    </form>
+    <aside class="ce-card ce-prev" aria-label="How students see it">
+      <h3>How students see it</h3>
+      <div class="ce-page" id="cePage" aria-live="polite"></div>
+    </aside>
+  </div>
+  {% if ch %}
+  <form method="post" action="{{ url_for('mock_jamb.novel_chapter_delete', key=e.key, chapter_id=ch.id) }}" data-confirm="Delete chapter {{ ch.number }}?" style="margin-top:1rem">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <button class="rs-btn ghost"><i class="fas fa-trash" aria-hidden="true"></i> Delete this chapter</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var f=document.getElementById('ceForm'); if(!f) return;
+  var ta=f.elements['body'], num=f.elements['number'], ttl=f.elements['title'], page=document.getElementById('cePage'),
+      wc=document.getElementById('ceWords'), mn=document.getElementById('ceMins');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^\w*])_(.+?)_(?!\w)/g,'$1<em>$2</em>');}
+  var BRK=/^\s*(?:\*\s*){3,}$|^\s*(?:-\s*){3,}$|^\s*#\s*$/;
+  // mirrors utils/novels.paragraphs
+  function paras(t){
+    t=t.replace(/\r\n?/g,'\n').replace(/ /g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+    if(!t) return [];
+    var out=[];
+    if(t.indexOf('\n\n')>=0){
+      t.split('\n\n').forEach(function(b){
+        var ls=b.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+        if(ls.length===1&&BRK.test(ls[0])){out.push(null);return;}
+        var j='';
+        ls.forEach(function(l){ if(/-$/.test(j)&&!/ -$/.test(j)&&/^[a-z]/.test(l)) j=j.slice(0,-1)+l; else j=(j+' '+l).trim(); });
+        if(j) out.push(j);
+      });
+    } else {
+      t.split('\n').forEach(function(l){l=l.trim(); if(l) out.push(BRK.test(l)?null:l);});
+    }
+    return out;
+  }
+  var tm;
+  function draw(){
+    var t=ta.value, w=(t.match(/[A-Za-z0-9’']+/g)||[]).length;
+    wc.textContent=w.toLocaleString()+' words';
+    mn.textContent=w?('about '+Math.max(1,Math.round(w/200))+' min read'):'';
+    var h='<h4>Chapter '+esc(num.value||'')+'</h4>'+(ttl.value?'<h2>'+esc(ttl.value)+'</h2>':'<h2></h2>');
+    var ps=paras(t).slice(0,60);
+    h+=ps.map(function(p){return p===null?'<hr>':'<p>'+inl(p)+'</p>';}).join('');
+    if(!ps.length) h+='<p style="text-indent:0;color:#a8a29e">The chapter shows here as you paste it.</p>';
+    page.innerHTML=h;
+  }
+  function soon(){clearTimeout(tm);tm=setTimeout(draw,200);}
+  [ta,num,ttl].forEach(function(x){x.addEventListener('input',soon);});
+  draw();
+})();
+</script>
+{% endblock %}

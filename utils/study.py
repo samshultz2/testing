@@ -41,7 +41,10 @@ def usable(subject_id=None):
     q = Q.query.filter(Q.mock_exam_id.is_(None), Q.needs_image.isnot(True))
     if subject_id:
         q = q.filter(Q.subject_id == subject_id)
-    return q
+    # a novel set to "real JAMB only" / "practice only" hides the other kind
+    from utils.novels import hidden_clause
+    hide = hidden_clause(Q)
+    return q.filter(hide) if hide is not None else q
 
 
 def student_subject_names(student):
@@ -910,6 +913,22 @@ def novel_titles(subject_id):
         names.setdefault(k, topic)
         agg[k] = agg.get(k, 0) + n
     return sorted(((names[k], n) for k, n in agg.items()), key=lambda x: -x[1])
+
+
+def novel_for_students():
+    """The novel students see on their study page — when it has questions,
+    chapters to read or a PDF — else None."""
+    title = current_novel()
+    if not title:
+        return None
+    eng = english_subject()
+    if eng is not None and novel_ids(eng.id, title):
+        return title
+    from utils import novels
+    row = novels.get(title)
+    if row is not None and (row.pdf_name or row.chapters.filter_by(published=True).first() is not None):
+        return title
+    return None
 
 
 NOVEL_SIZES = (5, 10, 20, 40, 60)

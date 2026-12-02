@@ -11,6 +11,7 @@
   <a href="{{ url_for('mock_jamb.validation') }}" class="{{ 'on' if active == 'validation' }}"><i class="fas fa-bullseye" aria-hidden="true"></i><span>Validation</span></a>
   <a href="{{ url_for('mock_jamb.bank') }}" class="{{ 'on' if active in ('bank', 'syllabus', 'topics', 'images', 'mastery', 'uncoded', 'reports') }}"><i class="fas fa-database" aria-hidden="true"></i><span>Question bank</span></a>
   <a href="{{ url_for('mock_jamb.study_admin') }}" class="{{ 'on' if active == 'study' }}"><i class="fas fa-book-open-reader" aria-hidden="true"></i><span>Study area</span></a>
+  <a href="{{ url_for('mock_jamb.novels_library') }}" class="{{ 'on' if active == 'novels' }}"><i class="fas fa-book" aria-hidden="true"></i><span>Novels</span></a>
 </nav>
 {% if active in ('bank', 'syllabus', 'topics', 'images', 'mastery', 'uncoded', 'reports') %}
 <nav class="sl-sub" aria-label="Question bank">
