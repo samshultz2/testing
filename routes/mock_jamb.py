@@ -2437,6 +2437,9 @@ def _read_bank_question(form, q, files, subject):
             return err
         if 'explanation' in form:
             ex = (form.get('explanation') or '').strip() or None
+            if ex:
+                from utils.latex_wrap import normalize
+                ex = normalize(ex)        # pasted bare LaTeX -> \( … \); \textbf -> bold
             if ex != (q.explanation or None):
                 q.explanation, q.explanation_source = ex, ('staff' if ex else None)
     if not q.passage_id:   # a passage's questions inherit the passage section
@@ -4139,7 +4142,9 @@ def portal_review(exam_id):
         from models import Subject
         tabs = [(x.id, x.name) for x in Subject.query.filter(Subject.id.in_(subject_ids)).all()]
         tabs.sort(key=lambda t: subject_ids.index(t[0]))
-        show_math = _payload_has_math([payload])
+        from utils.mathjax_content import has_math_markup
+        show_math = _payload_has_math([payload]) or any(
+            r['q'].explanation and has_math_markup(r['q'].explanation, dollar_delims=False) for r in rows)
         return render_template('mock_jamb/portal_review.html', exam=exam, student=student, rows=rows,
                                counts=counts, tabs=tabs, sid=sid, subject=payload['subject'], show=show,
                                stats=stats, show_math=show_math)

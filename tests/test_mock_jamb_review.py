@@ -110,3 +110,34 @@ def test_review_setting_straight_away_after_close_or_never(app, sat, auth_client
         assert db.session.get(MockJAMBExam, eid).review_mode == 'off'
     page = auth_client.get('/mock-jamb/exam/%d/questions' % eid).get_data(as_text=True)
     assert 'Students see the answers' in page and 'Only after I close the sitting' in page
+
+
+def test_explanation_accepts_latex(app, sat, auth_client):
+    """The explanation box takes formulas like the question: bare LaTeX is
+    wrapped on save, and the student review loads the maths renderer even
+    when only the explanation has maths."""
+    c, (eid, *_rest) = sat
+    with app.app_context():
+        q = MockJAMBQuestion(subject_id=Subject.query.filter_by(name='Mathematics').first().id,
+                             question_text='Halve 1/4', option_a='1/8', option_b='1/2', option_c='2', option_d='4',
+                             correct_option='A', marks=1, section='Number', exam_body='JAMB')
+        db.session.add(q); db.session.commit(); qid = q.id
+    page = auth_client.get('/mock-jamb/bank/question/%d/edit' % qid).get_data(as_text=True)
+    assert 'id="qexpl_bedit"' in page and 'data-math-target="Explanation"' in page and 'data-math-explain' in page
+    form = {'_csrf_token': auth_csrf(auth_client), 'question_text': 'Halve 1/4', 'option_a': '1/8', 'option_b': '1/2',
+            'option_c': '2', 'option_d': '4', 'correct_option': 'A', 'section': '', 'exam_body': 'JAMB',
+            'explanation': 'Half of a quarter is \\frac{1}{8}, and \\(2^3 = 8\\). \\textbf{Remember} this.'}
+    auth_client.post('/mock-jamb/bank/question/%d/edit' % qid, data=form)
+    with app.app_context():
+        ex = db.session.get(MockJAMBQuestion, qid).explanation
+        assert '\\(\\frac{1}{8}\\)' in ex and '\\(2^3 = 8\\)' in ex and '[b]Remember[/b]' in ex
+        assert db.session.get(MockJAMBQuestion, qid).explanation_source == 'staff'
+        db.session.delete(db.session.get(MockJAMBQuestion, qid)); db.session.commit()
+    # review: a plain question whose explanation alone has maths still loads MathJax
+    with app.app_context():
+        q = MockJAMBQuestion.query.filter_by(mock_exam_id=eid).filter(MockJAMBQuestion.explanation.isnot(None)).one()
+        q.explanation = 'The slope is \\(\\frac{1}{2}\\).'
+        sub = q.subject_id
+        db.session.commit()
+    html = c.get('/exam/mock-jamb/%d/review?s=%d&show=all' % (eid, sub)).get_data(as_text=True)
+    assert 'The slope is \\(\\frac{1}{2}\\).' in html and 'mathjax' in html.lower()

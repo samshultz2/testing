@@ -10,6 +10,7 @@
     <div class="mxp-q" hidden></div>
     <img class="mxp-img" alt="Figure preview" hidden>
     <ol class="mxp-opts" hidden></ol>
+    <div class="mxp-why" hidden><b>Why</b><div></div></div>
   </div>
 </div>
 <style>
@@ -26,6 +27,9 @@
 .mxp-opts li .l{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gray-100,#eef1f5);font-weight:700;font-size:.8rem}
 .mxp-opts li.ok{border-color:var(--success,#16a34a);background:rgba(22,163,74,.06)}
 .mxp-opts li.ok .l{background:var(--success,#16a34a);color:#fff}
+.mxp-why{margin-top:.7rem;background:rgba(79,70,229,.07);border-radius:8px;padding:.55rem .7rem;font-size:.92rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.mxp-why[hidden]{display:none}
+.mxp-why b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:#4338ca;margin-bottom:.15rem}
 .mxp-opts li .ok-tag{margin-left:auto;font-size:.72rem;font-weight:600;color:var(--success,#16a34a)}
 </style>
 <script nonce="{{ csp_nonce }}">
@@ -53,6 +57,19 @@
     }
     if (pos < s.length) el.appendChild(document.createTextNode(s.slice(pos)));
   }
+  // The explanation is tidied on save (utils.latex_wrap.normalize): a LaTeX
+  // command typed without \( … \) — e.g. \frac{1}{8} — becomes maths. Show
+  // it the same way here, so the preview matches what students will see.
+  function wrapBare(text) {
+    var keep = /^\\(?:textbf|underline|textit|emph|textrm|text)$/;
+    return text.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/).map(function (part, i) {
+      if (i % 2) return part;                                  // already maths
+      return part.replace(/\\[a-zA-Z]+(?:\s*\{[^{}]*\})*(?:\s*[\^_]\s*(?:\{[^{}]*\}|\w))*/g, function (m) {
+        var cmd = m.match(/^\\[a-zA-Z]+/)[0];
+        return keep.test(cmd) ? m : '\\(' + m + '\\)';
+      });
+    }).join('');
+  }
   function correct() {
     var r = form.querySelector('[name="correct_option"]:checked');
     if (r) return r.value;
@@ -61,7 +78,9 @@
   }
   function render() {
     var text = ta.value.trim();
-    var fields = Array.prototype.slice.call(form.querySelectorAll('[data-math-target]'));
+    var fields = Array.prototype.slice.call(form.querySelectorAll('[data-math-target]:not([data-math-explain])'));
+    var why = box.querySelector('.mxp-why'), whyF = form.querySelector('[data-math-explain]');
+    if (why) { var wt = whyF ? whyF.value.trim() : ''; why.hidden = !wt; setMarked(why.lastElementChild, wrapBare(wt)); }
     var any = text || fields.some(function (f) { return f.value.trim(); });
     empty.hidden = !!(any || !img.hidden); q.hidden = !text; opts.hidden = !any;
     setMarked(q, text);
