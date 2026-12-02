@@ -166,15 +166,16 @@ def _topic_stats(student, subject_id):
 
 
 def _school_mock_tries(student, subject_id):
-    """The student's answers in submitted school mocks (bank questions only), as
-    extra evidence for weak topics. Read only: school mock data is never changed."""
+    """The student's answers in submitted school mocks (bank questions and a
+    mock's own questions), as evidence for topic accuracy. Read only: school
+    mock data is never changed."""
     from models import db, MockJAMBQuestion as Q, MockJAMBAnswer, MockJAMBAttempt
     try:
         return (db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, MockJAMBAnswer.is_correct)
                 .join(MockJAMBAnswer, MockJAMBAnswer.question_id == Q.id)
                 .join(MockJAMBAttempt, MockJAMBAttempt.id == MockJAMBAnswer.attempt_id)
                 .filter(MockJAMBAttempt.student_id == student.id, MockJAMBAttempt.status == 'Submitted',
-                        Q.subject_id == subject_id, Q.mock_exam_id.is_(None)).all())
+                        Q.subject_id == subject_id).all())
     except Exception:
         db.session.rollback()
         return []
@@ -576,6 +577,60 @@ def _topic_weights_now(subject_id):
     return {t: n / total for t, n in counts.items()} if total else {}
 
 
+# The latest Mock JAMB counts too: its answers like practice answers, and its
+# score per subject blended in at MOCK_WEIGHT, fading as the student practises
+# that subject afterwards (half weight after MOCK_FADE more answers).
+MOCK_WEIGHT = 0.4
+MOCK_FADE = 60
+_SUBJECT_ALIASES = {'useofenglish': 'englishlanguage', 'english': 'englishlanguage'}
+
+
+def _subject_key(name):
+    k = _norm(name)
+    return _SUBJECT_ALIASES.get(k, k)
+
+
+def _mock_answer_counts(student, subject_ids):
+    """{subject_id: (answered, correct)} over the student's submitted online mocks."""
+    from models import db, MockJAMBQuestion as Q, MockJAMBAnswer, MockJAMBAttempt
+    if not subject_ids:
+        return {}
+    try:
+        rows = (db.session.query(Q.subject_id, func.count(MockJAMBAnswer.id),
+                                 func.sum(func.cast(MockJAMBAnswer.is_correct, db.Integer)))
+                .join(MockJAMBAnswer, MockJAMBAnswer.question_id == Q.id)
+                .join(MockJAMBAttempt, MockJAMBAttempt.id == MockJAMBAnswer.attempt_id)
+                .filter(MockJAMBAttempt.student_id == student.id, MockJAMBAttempt.status == 'Submitted',
+                        MockJAMBAnswer.selected_option.isnot(None), Q.subject_id.in_(list(subject_ids)))
+                .group_by(Q.subject_id).all())
+    except Exception:
+        db.session.rollback()
+        return {}
+    return {sid: (n or 0, c or 0) for sid, n, c in rows}
+
+
+def latest_mock(student):
+    """The student's most recent Mock JAMB result (sat online or typed in):
+    {'name', 'total', 'date', 'subjects': {subject key: score /100}}, or None."""
+    from models import db
+    from models.mock_jamb import MockJAMBResult, MockJAMBExam
+    try:
+        row = (db.session.query(MockJAMBResult, MockJAMBExam)
+               .join(MockJAMBExam, MockJAMBExam.id == MockJAMBResult.mock_exam_id)
+               .filter(MockJAMBResult.student_id == student.id)
+               .order_by(MockJAMBExam.exam_date.desc(), MockJAMBExam.id.desc()).first())
+    except Exception:
+        db.session.rollback()
+        return None
+    if not row:
+        return None
+    r, ex = row
+    subs = {_subject_key(x['name']): x['score'] for x in r.subjects_list if x.get('name') and x.get('score') is not None}
+    if not subs:
+        return None
+    return {'name': ex.display_name, 'total': r.total_score, 'date': ex.exam_date, 'subjects': subs}
+
+
 def projection(student):
     """Estimated JAMB score per subject (out of 100) and in total, with the topic
     that would add the most points. None until the student has answered enough
@@ -586,6 +641,8 @@ def projection(student):
     if not subs:
         return None
     rows, answered = [], 0
+    mock = latest_mock(student)
+    mock_counts = _mock_answer_counts(student, [x['id'] for x in subs])
     for sub in subs:
         stats = {r['topic']: r for r in topic_stats(student, sub['id'])}
         weights = _topic_weights(sub['id'])
@@ -593,6 +650,8 @@ def projection(student):
                                  func.sum(func.cast(StudyAnswer.is_correct, db.Integer)))
                 .filter(StudyAnswer.student_id == student.id, StudyAnswer.subject_id == sub['id']).one())
         n, c = n or 0, c or 0                                  # every answer, topic-tagged or not
+        mn, mc = mock_counts.get(sub['id'], (0, 0))            # + answers in submitted online mocks
+        n, c = n + mn, c + mc
         answered += n
         mean = (c + _PRIOR_K * _BASE) / (n + _PRIOR_K)
         if not weights and n:                                  # no topic tags: the subject average
@@ -615,7 +674,8 @@ def projection(student):
                      'score': round(100 * score) if weights else None,
                      'coverage': round(100 * covered),
                      'gain': ({'topic': best[0], 'points': max(1, round(best[1]))} if best and best[1] >= 0.5 else None)})
-    if answered < PROJ_MIN_ANSWERS:
+    mock_used = _blend_mock(student, rows, mock)
+    if answered < PROJ_MIN_ANSWERS and not mock_used:
         return {'ready': False, 'answered': answered, 'need': PROJ_MIN_ANSWERS - answered, 'subjects': rows}
     scored = [r for r in rows if r['score'] is not None]
     total = sum(r['score'] for r in scored)
@@ -624,11 +684,46 @@ def projection(student):
         total, out_of = round(total * 400 / out_of), 400
     gains = sorted([r for r in scored if r['gain']], key=lambda r: -r['gain']['points'])
     conf = 'rough' if answered < 60 else ('fair' if answered < 200 else 'good')
+    if mock_used and conf == 'rough':
+        conf = 'fair'                                        # a full timed paper is real evidence
     return {'ready': True, 'answered': answered, 'total': total, 'out_of': out_of, 'subjects': rows,
             'confidence': conf, 'tip': ({'subject': gains[0]['name'], 'topic': gains[0]['gain']['topic'],
                                          'points': gains[0]['gain']['points'], 'id': gains[0]['id']}
                                         if gains else None),
-            'scaled': len(scored) < 4}
+            'scaled': len(scored) < 4,
+            'mock': ({'name': mock['name'], 'total': mock['total'],
+                      'weight': round(100 * sum(r.get('mock_weight', 0) for r in scored) / len(scored))}
+                     if mock_used and scored else None)}
+
+
+def _blend_mock(student, rows, mock):
+    """Blend the latest mock's subject scores into the practice estimate. A
+    subject's mock weight starts at MOCK_WEIGHT and halves after MOCK_FADE
+    practice answers in that subject since the mock. Returns True if used."""
+    from datetime import datetime, time as dtime
+    from models import db, StudyAnswer
+    if not mock:
+        return False
+    since = datetime.combine(mock['date'], dtime.min) if mock.get('date') else None
+    used = False
+    for r in rows:
+        ms = mock['subjects'].get(_subject_key(r['name']))
+        if ms is None:
+            continue
+        after = 0
+        if since is not None:
+            after = (db.session.query(func.count(StudyAnswer.id))
+                     .filter(StudyAnswer.student_id == student.id, StudyAnswer.subject_id == r['id'],
+                             StudyAnswer.created_at >= since).scalar()) or 0
+        w = MOCK_WEIGHT * MOCK_FADE / (MOCK_FADE + after)
+        if r['score'] is None or not r.get('answered'):      # nothing answered yet: the mock is all we have
+            r['score'], w = int(round(ms)), 1.0
+        else:
+            r['practice'] = r['score']
+            r['score'] = int(round((1 - w) * r['score'] + w * ms))
+        r['mock'], r['mock_weight'] = ms, w
+        used = True
+    return used
 
 
 # ---- personal notes ---------------------------------------------------------

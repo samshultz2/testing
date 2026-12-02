@@ -5,6 +5,8 @@
 .sh-proj{display:flex;align-items:flex-end;gap:.9rem;flex-wrap:wrap}
 .sh-proj .big{font-family:'Space Grotesk',sans-serif;font-size:2.6rem;font-weight:700;line-height:1;color:#0f172a}
 .sh-proj .big small{font-size:.95rem;color:#64748b;font-weight:600;margin-left:.25rem}
+.sh-mock{display:flex;gap:.5rem;align-items:flex-start;margin:.55rem 0 0;font-size:.82rem;color:#475569;line-height:1.45}
+.sh-mock i{color:#4f46e5;margin-top:.15rem}
 .sh-proj .conf{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-radius:6px;padding:.15rem .45rem;background:#f1f5f9;color:#475569;margin-bottom:.35rem}
 .sh-track{position:relative;height:10px;border-radius:99px;background:#eef2f7;margin:1rem 0 .4rem}
 .sh-track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#6366f1,#4f46e5)}
@@ -141,6 +143,7 @@
       <span>{% if proj.total >= target.score %}<b class="good">On target</b>{% else %}<b>{{ target.score - proj.total }}</b> to go{% endif %}</span></div>
     {% endif %}
     <div class="sh-subs">{% for r in proj.subjects if r.score is not none %}<div><span>{{ r.name }}</span><b class="{{ 'good' if r.score >= 70 else ('mid' if r.score >= 50 else 'bad') }}">{{ r.score }}</b></div>{% endfor %}</div>
+    {% if proj.mock %}<p class="sh-mock"><i class="fas fa-clipboard-check" aria-hidden="true"></i><span>Includes your <b>{{ proj.mock.name }}</b> ({{ proj.mock.total }}) — it counts for {{ proj.mock.weight }}% now and less as you practise more.</span></p>{% endif %}
     {% if proj.tip %}<a class="sh-tip" href="{{ url_for('mock_jamb_portal.study_session', subject_id=proj.tip.id, mode='practice', topic=proj.tip.topic, n=20) }}"><i class="fas fa-arrow-trend-up" aria-hidden="true"></i><span>Biggest gain: <b>{{ proj.tip.subject }} — {{ proj.tip.topic }}</b>, about +{{ proj.tip.points }}. Practise it.</span></a>{% endif %}
     {% else %}
     <p class="sa-muted" style="margin:0">Answer {{ proj.need if proj else 15 }} more question{{ '' if proj and proj.need == 1 else 's' }} in your JAMB subjects and we'll estimate your JAMB score{% if target %} against your target of {{ target.score }}{% endif %}. The Daily mix is the quickest way.</p>
