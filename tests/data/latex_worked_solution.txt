@@ -1,0 +1,31 @@
+\textbf{Given:}
+\begin{itemize}
+    \item Radius of the circle ($r = OB$) = $5\text{ cm}$
+    \item Length of the chord ($AB$) = $6\text{ cm}$
+    \item Centre of the circle = $O$
+    \item Mid-point of the chord = $M$
+\end{itemize}
+
+\textbf{Step 1: Apply the circle theorem}
+A line drawn from the centre of a circle to the mid-point of a chord is perpendicular to the chord ($\angle OMB = 90^\circ$).
+
+\textbf{Step 2: Find the half-length of the chord ($MB$)}
+Since $M$ is the mid-point of chord $AB$, it divides the total length of the chord into two equal halves:
+\[
+MB = \frac{AB}{2} = \frac{6}{2} = 3\text{ cm}
+\]
+\textit{(Reason for division: The mid-point of a line segment splits its total length into two equal parts.)}
+
+\textbf{Step 3: Calculate the distance $OM$ using Pythagoras' theorem}
+In right-angled triangle $\triangle OMB$, with hypotenuse $OB = 5\text{ cm}$ and side $MB = 3\text{ cm}$:
+\begin{align*}
+OM^2 + MB^2 &= OB^2 \\
+OM^2 + 3^2 &= 5^2 \\
+OM^2 + 9 &= 25 \\
+OM^2 &= 25 - 9 \\
+OM^2 &= 16 \\
+OM &= \sqrt{16} = 4\text{ cm}
+\end{align*}
+
+\textbf{Conclusion:}
+Since the mid-point $M$ is always at a fixed distance of $4\text{ cm}$ from the fixed centre $O$, the locus of $M$ is a \textbf{circle of radius 4 cm and with centre O} (\textbf{Option A}).

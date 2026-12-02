@@ -56,3 +56,44 @@ def test_paper_export_text():
     assert wrap_bare(ITEMS) == 'Metals?\n• Iron\n• [b]Copper[/b]\n• [b]Zinc[/b] \\(\\frac{1}{2}\\)\nPick one.'
     assert lists_text(normalize(LABELS)).startswith('(i) ')
     assert '\\[\\begin{aligned}' in wrap_bare(ALIGN)
+
+
+def test_a_pasted_worked_solution(app):
+    """A typical ChatGPT / Overleaf worked solution: $…$ maths, \\textbf headings
+    with maths inside, itemize, \\[ … \\], align*, \\textit."""
+    import os
+    from utils.latex_wrap import dollars
+    src = open(os.path.join(os.path.dirname(__file__), 'data', 'latex_worked_solution.txt'), encoding='utf-8').read()
+    n = normalize(src)
+    assert normalize(n) == n
+    assert '$' not in n and '\\textbf' not in n and '\\textit' not in n and '\\begin{itemize}' not in n
+    assert '[b]Step 2: Find the half-length of the chord (\\(MB\\))[/b]' in n          # braces matched across maths
+    assert '[b]Step 3: Calculate the distance \\(OM\\) using Pythagoras\' theorem[/b]' in n
+    assert '[*]Radius of the circle (\\(r = OB\\)) = \\(5\\text{ cm}\\)' in n            # \text inside maths kept
+    assert '\\[\\begin{aligned}' in n and 'OM &= \\sqrt{16} = 4\\text{ cm}' in n
+    html = str(question_html(n))
+    assert html.count('<li>') == 4 and '<b>Conclusion:</b>' in html
+    assert '[b]' not in html and '\\textbf' not in html
+    # prices are not maths
+    assert dollars('It costs $5 and $10.') == 'It costs $5 and $10.'
+
+
+def test_mock_question_tidied_on_save(app, auth_client):
+    from models import db, Subject, MockJAMBQuestion
+    from tests.conftest import auth_csrf
+    with app.app_context():
+        sub = Subject.query.first() or Subject(name='Maths LX', is_active=True)
+        db.session.add(sub); db.session.flush()
+        q = MockJAMBQuestion(subject_id=sub.id, question_text='x', option_a='a', option_b='b', option_c='c',
+                             option_d='d', correct_option='A', marks=1, exam_body='JAMB')
+        db.session.add(q); db.session.commit(); qid = q.id
+    r = auth_client.post('/mock-jamb/bank/question/%d/edit' % qid, data={
+        '_csrf_token': auth_csrf(auth_client), 'question_text': '\\textbf{Find} $x$ if:\n\\begin{itemize}\\item $2x = 4$\\end{itemize}',
+        'option_a': '$2$', 'option_b': '\\frac{1}{2}', 'option_c': '4', 'option_d': '8', 'correct_option': 'A',
+        'section': '', 'exam_body': 'JAMB'})
+    assert r.status_code in (302, 303)
+    with app.app_context():
+        q = db.session.get(MockJAMBQuestion, qid)
+        assert q.question_text == '[b]Find[/b] \\(x\\) if:\n[ul][*]\\(2x = 4\\)[/ul]'
+        assert q.option_a == '\\(2\\)' and q.option_b == '\\(\\frac{1}{2}\\)' and q.option_c == '4'
+        db.session.delete(q); db.session.commit()

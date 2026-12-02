@@ -208,8 +208,9 @@ def test_pasted_block_is_split_on_save(app, auth_client):
         assert r.status_code == 302
         with app.app_context():
             q = CBTQuestion.query.filter_by(exam_id=eid).one()
-            assert q.question_text.startswith('Express $0.004726$') and 'Options' not in q.question_text
-            assert q.option_b == r'$4.7 \times 10^{-3}$' and q.option_d == r'$4.73 \times 10^{-3}$'
+            # $…$ is stored as \( … \) (same maths; Mock pages only read \( … \))
+            assert q.question_text.startswith('Express \\(0.004726\\)') and 'Options' not in q.question_text
+            assert q.option_b == r'\(4.7 \times 10^{-3}\)' and q.option_d == r'\(4.73 \times 10^{-3}\)'
             assert q.correct_option == 'B'
     finally:
         with app.app_context():

@@ -46,8 +46,8 @@
 .rv-opt.pick.bad .tag{background:#fee2e2;color:#b91c1c}
 .rv-sum{margin:.65rem 0 0;font-size:.88rem;color:#334155}
 .rv-sum b{color:#0f172a}
-.rv-why{margin-top:.65rem;background:#eef2ff;border-radius:12px;padding:.65rem .8rem;font-size:.9rem;line-height:1.55;color:#1e1b4b}
-.rv-why b{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:#4338ca;margin-bottom:.2rem}
+.rv-why{white-space:pre-line;margin-top:.65rem;background:#eef2ff;border-radius:12px;padding:.65rem .8rem;font-size:.9rem;line-height:1.55;color:#1e1b4b}
+.rv-why .rv-why-h{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:#4338ca;margin-bottom:.2rem}
 .rv-empty{text-align:center;padding:2rem 1rem;color:#475569}
 .rv-empty i{font-size:1.8rem;color:#16a34a;margin-bottom:.5rem}
 .rv-foot{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
@@ -100,7 +100,7 @@
       </div>
       {% if r.state == 'wrong' %}<p class="rv-sum">You picked <b>{{ r.pick }}</b> — the correct answer is <b>{{ r.right }}</b>.</p>
       {% elif r.state == 'skipped' %}<p class="rv-sum">You didn’t answer this one — the correct answer is <b>{{ r.right }}</b>.</p>{% endif %}
-      {% if r.q.explanation %}<div class="rv-why"><b>Why</b>{{ r.q.explanation | question_html }}</div>{% endif %}
+      {% if r.q.explanation %}<div class="rv-why"><b class="rv-why-h">Why</b>{{ r.q.explanation | question_html }}</div>{% endif %}
     </article>
   {% endfor %}
   </div>

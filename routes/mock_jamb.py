@@ -3252,16 +3252,18 @@ def _read_question(form, q, files):
     opt_e = (form.get('option_e') or '').strip()
     if not text or correct not in ('A', 'B', 'C', 'D', 'E') or (correct == 'E' and not opt_e):
         return 'Question text and a correct option (A–D, or E when there is an option E) are required.'
-    q.question_text = text
+    from utils.latex_wrap import normalize as _tidy
+    # pasted LaTeX made displayable: $…$, \textbf{…}, align*, itemize …
+    q.question_text = _tidy(text)
     q.correct_option = correct
     q.topic = (form.get('topic') or '').strip() or None
     q.subtopic = (form.get('subtopic') or '').strip() or None
-    q.option_a = (form.get('option_a') or '').strip()
-    q.option_b = (form.get('option_b') or '').strip()
-    q.option_c = (form.get('option_c') or '').strip()
-    q.option_d = (form.get('option_d') or '').strip()
+    q.option_a = _tidy((form.get('option_a') or '').strip())
+    q.option_b = _tidy((form.get('option_b') or '').strip())
+    q.option_c = _tidy((form.get('option_c') or '').strip())
+    q.option_d = _tidy((form.get('option_d') or '').strip())
     if 'option_e' in form or getattr(q, 'option_e', None):
-        q.option_e = opt_e or None
+        q.option_e = _tidy(opt_e) or None
     q.marks = form.get('marks', type=float) or 1
     img = _save_mock_image(files.get('image'))
     if img:

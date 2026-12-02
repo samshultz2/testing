@@ -76,7 +76,7 @@
 .sx-panel label.r input{width:18px;height:18px;accent-color:var(--px)}
 .sx-panel textarea,.sx-write textarea{width:100%;min-height:76px;border:1.5px solid #e2e8f0;border-radius:12px;padding:.6rem .7rem;font:inherit;font-size:.92rem;resize:vertical;background:#fff;color:#0f172a;box-sizing:border-box}
 .sx-panel .row{display:flex;gap:.5rem;margin-top:.6rem}.sx-panel .row .p-btn{flex:1}
-.sx-why{margin-top:.8rem;border:1px solid #c7d2fe;background:#f5f7ff;border-radius:14px;padding:.75rem .85rem;font-size:.94rem;line-height:1.6}
+.sx-why{white-space:pre-line;margin-top:.8rem;border:1px solid #c7d2fe;background:#f5f7ff;border-radius:14px;padding:.75rem .85rem;font-size:.94rem;line-height:1.6}
 .sx-why h4{margin:0 0 .3rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:#3730a3;display:flex;gap:.4rem;align-items:center}
 .sx-why h4 em{font-style:normal;font-weight:700;text-transform:none;letter-spacing:0;color:#64748b;margin-left:auto;font-size:.72rem}
 .sx-msg{margin-top:.6rem;font-size:.86rem;color:#475569;line-height:1.45}

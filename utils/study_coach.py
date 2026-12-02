@@ -299,7 +299,7 @@ def card_view(c):
         out['options'] = [[L, str(render(normalize(v)))] for L, v in q.options if v and str(v).strip()]
         out['correct'] = (q.correct_option or '').upper()
         if q.explanation and q.explanation_source != 'ai':
-            out['why'] = str(render(normalize(q.explanation))).replace('\n', '<br>')
+            out['why'] = str(render(normalize(q.explanation)))      # line breaks kept by CSS (pre-line), so \[ … \] stays intact
         out['image'] = q.image_url or ''
     return out
 

@@ -48,13 +48,19 @@ def question_html(text):
     if not text:
         return Markup("")
     s = str(text)
+    # display maths is its own block: a line break right next to \[ … \] would
+    # add an empty line where line breaks are kept (white-space: pre-line)
+    if '\\[' in s:
+        s = re.sub(r'\n[ \t]*(\\\[)', r'\1', s)
+        s = re.sub(r'(\\\])[ \t]*\n', r'\1', s)
     if '\\begin' in s:
         from utils.latex_wrap import latex_blocks
         s = latex_blocks(s)
     if '[*]' in s and _LISTS.search(s):
         out, pos = [], 0
         for m in _LISTS.finditer(s):
-            out.append(str(_inline_html(s[pos:m.start()])))
+            before = s[pos:m.start()]
+            out.append(str(_inline_html(before[:-1] if before.endswith('\n') else before)))
             tag, plain = m.group(1), m.group(2)
             style = _LIST_STYLE + (';list-style:none;margin-left:.2rem' if plain
                                    else ';list-style:%s outside' % ('decimal' if tag == 'ol' else 'disc'))

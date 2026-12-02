@@ -319,13 +319,55 @@ def lists_text(text):
     return _LIST_MARK.sub(one, str(text)).strip('\n')
 
 
+_DOLLAR = re.compile(r"\$\$(.+?)\$\$|(?<![\\$])\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)", re.S)
+
+
+def dollars(text):
+    """``$…$`` → ``\\( … \\)`` and ``$$…$$`` → ``\\[ … \\]`` (same rules as the CBT
+    pages: no space just inside, no digit right after the closing $, so "$5
+    and $10" prices stay text)."""
+    if not text or '$' not in str(text):
+        return text
+    return _DOLLAR.sub(lambda m: '\\[' + m.group(1) + '\\]' if m.group(1) is not None
+                       else '\\(' + m.group(2) + '\\)', str(text))
+
+
+def _text_cmds(s):
+    """``\\textbf{Step 2 (\\(MB\\))}`` → ``[b]Step 2 (\\(MB\\))[/b]``: text commands
+    outside maths, with the braces matched over the whole text (maths inside
+    included). ``\\text{ cm}`` inside maths is MathJax's, so it is left alone."""
+    if '\\' not in s:
+        return s
+    spans = [(m.start(), m.end()) for m in _DELIM.finditer(s)]
+    out, pos = [], 0
+    for m in _TEXT_CMD.finditer(s):
+        if m.start() < pos or any(a <= m.start() < b for a, b in spans):
+            continue
+        end = _group_end(s, m.end())
+        inner = _text_cmds(s[m.end() + 1:end - 1])
+        a, b = _TEXT_CMDS[m.group(1)]
+        lead = inner[:len(inner) - len(inner.lstrip())]
+        trail = inner[len(inner.rstrip()):]
+        core = inner.strip()
+        out.append(s[pos:m.start()])
+        out.append(lead + (a + core + b if core else '') + trail)
+        pos = end
+    if not out:
+        return s
+    out.append(s[pos:])
+    # "\textbf{Express } 0.0047": the kept spaces must not double up
+    return re.sub(r'(?<=\S) {2,}(?=\S)', ' ', ''.join(out))
+
+
 def normalize(text):
     """CBT question / option text made displayable everywhere: text-mode LaTeX
     commands become the app's ``[b]`` / ``[u]`` marks, then bare maths is
     wrapped in ``\\( … \\)``. Idempotent."""
-    if not text or '\\' not in str(text):
+    if not text or ('\\' not in str(text) and '$' not in str(text)):
         return text
     s = latex_blocks(str(text))           # \begin{align*} / itemize … first
+    s = dollars(s)                         # $…$ / $$…$$ → \( … \) / \[ … \]
+    s = _text_cmds(s)                      # \textbf{… $x$ …}: braces matched across the maths
     # list marks are hard boundaries: maths never runs from one item into the next
     return ''.join(part if _LIST_TOKEN.fullmatch(part) else _normalize_chunk(part)
                    for part in _LIST_TOKEN.split(s) if part)

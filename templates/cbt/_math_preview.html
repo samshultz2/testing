@@ -29,7 +29,7 @@
 .mxp-opts li.ok .l{background:var(--success,#16a34a);color:#fff}
 .mxp-why{margin-top:.7rem;background:rgba(79,70,229,.07);border-radius:8px;padding:.55rem .7rem;font-size:.92rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
 .mxp-why[hidden]{display:none}
-.mxp-why b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:#4338ca;margin-bottom:.15rem}
+.mxp-why > b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:#4338ca;margin-bottom:.15rem}
 .mxp-opts li .ok-tag{margin-left:auto;font-size:.72rem;font-weight:600;color:var(--success,#16a34a)}
 </style>
 <script nonce="{{ csp_nonce }}">
@@ -65,6 +65,11 @@
   var MATH_ENV = /\\begin\{(align\*?|aligned|gather\*?|gathered|equation\*?|eqnarray\*?|multline\*?|split|cases|array|matrix|pmatrix|bmatrix|Bmatrix|vmatrix|Vmatrix|smallmatrix)\}([\s\S]*?)\\end\{\1\}/g;
   var LIST_ENV = /\\begin\{(itemize|enumerate)\}((?:(?!\\begin\{(?:itemize|enumerate)\})[\s\S])*?)\\end\{\1\}[ \t]*\n?/g;
   function envBlocks(t) {
+    // $…$ / $$…$$ are saved as \( … \) / \[ … \] (utils.latex_wrap.dollars); a price like "$5" is left alone
+    if (t.indexOf('$') >= 0) {
+      t = t.replace(/\$\$([\s\S]+?)\$\$/g, '\\[$1\\]')
+           .replace(/(^|[^\\$])\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)/g, '$1\\($2\\)');
+    }
     if (t.indexOf('\\begin') < 0) return t;
     t = t.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/).map(function (part, i) {
       if (i % 2) return part;
