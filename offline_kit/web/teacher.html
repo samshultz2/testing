@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Exam Kit — teacher</title>
+<link rel="stylesheet" href="/app/kit.css">
+</head>
+<body>
+<div class="screen tc">
+
+<section id="tImport" hidden>
+  <div class="hero"><h1>Exam Kit</h1><p>Load the exam you downloaded from the website.</p></div>
+  <div class="card">
+    <h2>1. Download the exam package</h2>
+    <p>On the website: <b>Mock JAMB → your mock → Offline sitting → Download package</b>. Do this while you have data, before the exam day.</p>
+    <h2 style="margin-top:1rem">2. Load it here</h2>
+    <label for="tFile">Exam package (.zip)</label>
+    <input type="file" id="tFile" accept=".zip,application/zip">
+    <button class="btn" id="tLoad">Load exam</button>
+    <div class="bar" hidden id="tBarW"><i id="tBar"></i></div>
+    <p class="msg" id="tMsg" role="alert"></p>
+  </div>
+</section>
+
+<section id="tDash" hidden>
+  <div class="top">
+    <h1 id="dExam">Mock JAMB</h1>
+    <div class="code"><small>Start code</small><b id="dCode">------</b></div>
+  </div>
+  <div class="card" style="margin-top:1rem">
+    <b>Students open:</b> <span id="dAddr" style="font-size:1.15rem;font-weight:800;color:var(--px2)"></span>
+    <p class="fine" style="margin:.3rem 0 0">They join this phone's hotspot, open that address and log in with their portal Student ID and password. When everyone has their paper, write the start code on the board.</p>
+  </div>
+  <div class="tiles">
+    <div><b id="nAll">0</b><span>students</span></div>
+    <div><b id="nPaper">0</b><span>have their paper</span></div>
+    <div><b id="nWriting">0</b><span>writing</span></div>
+    <div><b id="nDone">0</b><span>submitted</span></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="dScan">Scan QR codes</button>
+    <a class="btn ghost" id="dExport" href="/t/api/export" download>Save results file</a>
+  </div>
+  <p class="fine">After the exam, save the results file and upload it on the website (Mock JAMB → your mock → Offline sitting → Upload results). Results already sent over Wi-Fi and QR codes you scanned are both in it.</p>
+  <label for="dFind">Find a student</label>
+  <input id="dFind" placeholder="Name or Student ID">
+  <table class="sts" style="margin-top:.7rem">
+    <thead><tr><th>Student</th><th class="hide-sm">ID</th><th>Status</th><th class="hide-sm">Answered</th></tr></thead>
+    <tbody id="dRows"></tbody>
+  </table>
+  <button class="btn ghost" id="dNew" style="margin-top:1.2rem">Load a different exam</button>
+</section>
+
+<section id="tScan" hidden>
+  <div class="top"><h1>Scan results</h1><button class="btn ghost" id="sBack" style="width:auto;margin:0">Done</button></div>
+  <p class="fine">Point the camera at a student's QR code. Each one is checked and saved straight away.</p>
+  <video class="scan" id="sVideo" playsinline muted></video>
+  <p class="pill" id="sLast" style="margin-top:.8rem">Waiting for a code…</p>
+  <ul id="sList" class="fine"></ul>
+</section>
+
+</div>
+<script src="/app/vendor/jsQR.js"></script>
+<script src="/app/teacher.js"></script>
+</body>
+</html>

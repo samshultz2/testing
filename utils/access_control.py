@@ -1069,11 +1069,12 @@ _SUBSECTION_ENDPOINTS = {
         # mock_jamb is likewise a separate blueprint from 'results' -- every
         # entry below must be fully-qualified, or bare names like 'index' and
         # 'bulk_entry' would collide with existing 'results.*' entries above.
-        'mock_jamb_exam_view': {'mock_jamb.index', 'mock_jamb.view_exam'},
+        'mock_jamb_exam_view': {'mock_jamb.index', 'mock_jamb.view_exam', 'mock_jamb.offline_sitting',
+                                'mock_jamb.offline_kit_apk'},
         'mock_jamb_exam_create': {'mock_jamb.create_exam'},
         'mock_jamb_exam_edit': {'mock_jamb.edit_exam', 'mock_jamb.toggle_publish', 'mock_jamb.set_review_mode'},
         'mock_jamb_exam_delete': {'mock_jamb.delete_exam'},
-        'mock_jamb_results_create': {'mock_jamb.add_result', 'mock_jamb.bulk_entry'},
+        'mock_jamb_results_create': {'mock_jamb.add_result', 'mock_jamb.bulk_entry', 'mock_jamb.offline_upload'},
         'mock_jamb_results_edit': {'mock_jamb.edit_result'},
         'mock_jamb_results_delete': {'mock_jamb.delete_result'},
         'mock_jamb_results_export': {'mock_jamb.export_results', 'mock_jamb.result_slip',
@@ -1081,7 +1082,7 @@ _SUBSECTION_ENDPOINTS = {
                                      'mock_jamb.result_slips_pdf', 'mock_jamb.jamb_logo_upload',
                                      'mock_jamb.jamb_logo_remove'},
         'mock_jamb_build_view': {'mock_jamb.questions'},
-        'mock_jamb_build_edit': {'mock_jamb.add_passage', 'mock_jamb.edit_passage',
+        'mock_jamb_build_edit': {'mock_jamb.add_passage', 'mock_jamb.edit_passage', 'mock_jamb.offline_package',
                                  'mock_jamb.add_mock_question', 'mock_jamb.edit_mock_question',
                                  'mock_jamb.exam_blueprint'},
         'mock_jamb_build_delete': {'mock_jamb.delete_passage', 'mock_jamb.delete_mock_question'},

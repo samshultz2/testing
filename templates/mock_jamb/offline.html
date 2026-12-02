@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_exam_nav with context %}
+{% block title %}Offline sitting — {{ exam.display_name }} - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ url_for('mock_jamb.questions', exam_id=exam.id) }}">{{ exam.display_name }}</a> / <span>Offline sitting</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.of-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.of-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:1.1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem}
+.of-card h2{margin:0;font-size:1.02rem;display:flex;align-items:center;gap:.6rem}
+.of-n{width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary);font-weight:800;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.of-card p{margin:0;color:var(--text-muted);font-size:.88rem;line-height:1.55}
+.of-card ol{margin:0;padding-left:1.15rem;font-size:.88rem;line-height:1.6;color:var(--text-primary)}
+.of-card .rs-btn{align-self:flex-start}
+.of-wide{grid-column:1 / -1}
+.of-stat{display:flex;gap:.5rem;flex-wrap:wrap}
+.of-stat span{background:color-mix(in srgb,var(--border-color) 40%,transparent);border-radius:10px;padding:.3rem .65rem;font-size:.8rem;font-weight:700}
+.of-in{width:100%;border:1px solid var(--border-color);border-radius:12px;padding:.6rem .7rem;background:var(--bg-card);color:var(--text-primary);font:inherit;font-size:.88rem;box-sizing:border-box}
+textarea.of-in{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:.78rem}
+.of-sum{border-radius:14px;padding:.8rem .95rem;font-size:.88rem;line-height:1.55}
+.of-sum.ok{background:color-mix(in srgb,var(--success,#16a34a) 10%,transparent)}
+.of-sum.warn{background:color-mix(in srgb,var(--warning,#d97706) 12%,transparent)}
+.of-sum.bad{background:color-mix(in srgb,var(--danger,#dc2626) 9%,transparent)}
+.of-sum ul{margin:.3rem 0 0;padding-left:1.1rem}
+.of-pk{display:flex;justify-content:space-between;gap:.6rem;border-top:1px solid var(--border-color);padding:.55rem 0;font-size:.85rem}
+.of-pk:first-child{border-top:0}
+.of-pk small{color:var(--text-muted)}
+.of-note{display:flex;gap:.55rem;align-items:flex-start;font-size:.83rem;color:var(--text-muted);line-height:1.5}
+.of-note i{color:var(--primary);margin-top:.2rem}
+@media (max-width:860px){.of-steps{grid-template-columns:1fr}}
+</style>
+{% endblock %}
+{% block content %}
+{% set can_pkg = can_write_sub('external_exams', 'mock_jamb_build_edit') %}
+{% set can_up = can_write_sub('external_exams', 'mock_jamb_results_create') %}
+<div class="rs bx">
+  {% call bx_head('fa-wifi', 'Offline sitting', exam.display_name ~ ' — with no internet, from a teacher\'s phone') %}{% endcall %}
+  <div class="no-print">{{ mj_exam_nav(exam, 'questions') }}</div>
+
+  {% if summary %}
+  <div class="of-sum {{ 'ok' if summary.added and not summary.skipped and not summary.errors else ('bad' if not summary.added else 'warn') }}" role="status" style="margin-bottom:1rem">
+    {% if summary.added %}<b>Added {{ summary.added|length }} result{{ '' if summary.added|length == 1 else 's' }}:</b> {{ summary.added|join(', ') }}.{% endif %}
+    {% if summary.skipped %}<div><b>Not added:</b><ul>{% for name, why in summary.skipped %}<li>{{ name }} — {{ why }}</li>{% endfor %}</ul></div>{% endif %}
+    {% if summary.errors %}<div><b>Problems:</b><ul>{% for e in summary.errors[:20] %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+  </div>
+  {% endif %}
+
+  <div class="of-steps">
+    <section class="of-card" aria-labelledby="of1">
+      <h2 id="of1"><span class="of-n">1</span> Put the Exam Kit app on your phone</h2>
+      <p>An Android app. Your phone's hotspot becomes the exam room's Wi-Fi: students' phones need no data at all.</p>
+      {% if kit_ready %}<a class="rs-btn primary" href="{{ url_for('mock_jamb.offline_kit_apk') }}"><i class="fas fa-download" aria-hidden="true"></i> Download the app</a>{% endif %}
+      <p class="of-note"><i class="fas fa-circle-info" aria-hidden="true"></i><span>Open the downloaded file to install it and allow "Install unknown apps" when asked. On Xiaomi/Redmi phones also set Battery saver → No restrictions for the app.</span></p>
+    </section>
+
+    <section class="of-card" aria-labelledby="of2">
+      <h2 id="of2"><span class="of-n">2</span> Download this mock for the phone</h2>
+      <p>Every student's own paper, drawn as it would be online, in one file. It has no answers in it. Download it on the phone that runs the kit, while you have data.</p>
+      <div class="of-stat">
+        <span>{{ n_eligible if n_eligible is not none else '?' }} student{{ '' if n_eligible == 1 else 's' }} can sit it</span>
+        <span>{{ exam.duration_minutes or 120 }} minutes</span>
+      </div>
+      {% if can_pkg %}
+      <form method="post" action="{{ url_for('mock_jamb.offline_package', exam_id=exam.id) }}" style="margin:0">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <button class="rs-btn primary"><i class="fas fa-box-archive" aria-hidden="true"></i> Download package</button>
+      </form>
+      {% endif %}
+      <p class="of-note"><i class="fas fa-circle-info" aria-hidden="true"></i><span>Students need a portal password to log in. Each download draws fresh papers, so load the newest one into the kit. Only students who are in a class allowed to sit this mock are included.</span></p>
+    </section>
+
+    <section class="of-card of-wide" aria-labelledby="of3">
+      <h2 id="of3"><span class="of-n">3</span> On the exam day</h2>
+      <ol>
+        <li>Turn mobile data off and the hotspot on. In the Exam Kit app press <b>Start</b>, then <b>Open teacher dashboard</b> and load the package.</li>
+        <li>Let students in about 10 at a time (a phone hotspot takes about 10 devices): they join your hotspot, open the address the app shows, and log in with their portal Student ID and password. Their paper downloads in a few seconds, then they can leave the Wi-Fi.</li>
+        <li>When everyone has their paper, write the 6-digit <b>start code</b> from the dashboard on the board. Each phone's timer starts when the student enters it.</li>
+        <li>At the end, phones send their answers whenever they can reach your phone. Anyone whose answers did not arrive shows a QR code: scan it in the dashboard.</li>
+        <li>Press <b>Save results file</b> in the dashboard, then upload that file below when you have data.</li>
+      </ol>
+    </section>
+
+    <section class="of-card of-wide" aria-labelledby="of4">
+      <h2 id="of4"><span class="of-n">4</span> Upload the results</h2>
+      <p>The file from the kit (or QR codes you scanned with any QR reader app, one per line). Every result is checked, marked against the paper that student got, and appears with the online results — answer review and result slips work the same.</p>
+      {% if can_up %}
+      <form method="post" action="{{ url_for('mock_jamb.offline_upload', exam_id=exam.id) }}" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:.6rem;margin:0">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <label style="font-size:.78rem;font-weight:700;color:var(--text-muted)">Results file (.json)<input class="of-in" type="file" name="results" accept=".json,application/json" style="margin-top:.3rem"></label>
+        <label style="font-size:.78rem;font-weight:700;color:var(--text-muted)">Or QR codes, one per line<textarea class="of-in" name="qr" placeholder="EK1.…" style="margin-top:.3rem">{{ qr_text }}</textarea></label>
+        <button class="rs-btn primary"><i class="fas fa-upload" aria-hidden="true"></i> Upload and mark</button>
+      </form>
+      {% endif %}
+    </section>
+
+    {% if packages %}
+    <section class="of-card of-wide" aria-labelledby="of5">
+      <h2 id="of5"><i class="fas fa-clock-rotate-left" aria-hidden="true" style="color:var(--primary)"></i> Packages downloaded</h2>
+      <div>
+        {% for p in packages %}
+        <div class="of-pk"><span>{{ p.created_at.strftime('%d %b %Y, %H:%M') if p.created_at }} <small>· {{ p.students }} student{{ '' if p.students == 1 else 's' }}</small></span>
+          <small>{{ p.uploaded or 0 }} result{{ '' if (p.uploaded or 0) == 1 else 's' }} uploaded{% if p.last_upload_at %} · last {{ p.last_upload_at.strftime('%d %b, %H:%M') }}{% endif %}</small></div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

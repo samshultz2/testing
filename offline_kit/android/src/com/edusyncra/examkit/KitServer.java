@@ -1,15 +1,24 @@
 package com.edusyncra.examkit;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileOutputStream;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.Inet4Address;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.NetworkInterface;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -21,33 +30,30 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * A tiny HTTP/1.1 server for the hotspot test: students' phones open a test
- * page, download a test "paper" and send a test result back. No libraries.
+ * The kit's web server (plain Java, no libraries beyond org.json, which
+ * Android ships). Students reach it over the hotspot; the teacher's pages
+ * under /t answer only to the phone itself.
  *
- * Routes:
- *   GET  /          the student test page
- *   GET  /paper?kb= a test download (default 1024 KB) to time the hotspot
- *   POST /result    a test result (stored in memory and in a file)
- *   GET  /status    JSON counts
+ * Students:  GET /  · GET /api/info · POST /api/login · GET /api/paper · POST /api/sync
+ *            GET /app/... (web app, MathJax) · GET /a/... (figures)
+ * Teacher:   GET /t · GET /t/api/state · POST /t/api/import · POST /t/api/qr · GET /t/api/export
  */
 public final class KitServer {
     public static final int PORT = 8080;
-    private static final int MAX_BODY = 64 * 1024;
+    private static final int MAX_JSON = 256 * 1024;
+    private static final long MAX_IMPORT = 400L * 1024 * 1024;
 
     private static KitServer instance;
 
-    private final File dataDir;
+    final Kit kit;
     private ServerSocket socket;
     private ExecutorService pool;
     private volatile boolean running;
-
     private final Set<String> clients = Collections.synchronizedSet(new HashSet<String>());
-    private final List<String> results = Collections.synchronizedList(new ArrayList<String>());
-    private volatile long requests;
     private volatile long bytesOut;
 
     private KitServer(File dataDir) {
-        this.dataDir = dataDir;
+        this.kit = new Kit(dataDir);
     }
 
     public static synchronized KitServer get(File dataDir) {
@@ -55,38 +61,24 @@ public final class KitServer {
         return instance;
     }
 
-    public static synchronized KitServer peek() {
-        return instance;
-    }
+    public static synchronized KitServer peek() { return instance; }
 
     public boolean isRunning() { return running; }
     public int clientCount() { return clients.size(); }
-    public long requestCount() { return requests; }
     public long bytesServed() { return bytesOut; }
-
-    public List<String> lastResults(int n) {
-        synchronized (results) {
-            int from = Math.max(0, results.size() - n);
-            List<String> out = new ArrayList<>(results.subList(from, results.size()));
-            Collections.reverse(out);
-            return out;
-        }
-    }
-
-    public int resultCount() { return results.size(); }
 
     public synchronized void start() throws IOException {
         if (running) return;
         socket = new ServerSocket();
         socket.setReuseAddress(true);
-        socket.bind(new java.net.InetSocketAddress((InetAddress) null, PORT), 128);
-        pool = Executors.newFixedThreadPool(24);
+        socket.bind(new InetSocketAddress((InetAddress) null, PORT), 256);
+        pool = Executors.newFixedThreadPool(32);
         running = true;
         Thread acceptor = new Thread(() -> {
             while (running) {
                 try {
                     final Socket s = socket.accept();
-                    s.setSoTimeout(30000);
+                    s.setSoTimeout(60000);
                     pool.execute(() -> handle(s));
                 } catch (IOException e) {
                     if (!running) break;
@@ -102,121 +94,314 @@ public final class KitServer {
         if (pool != null) pool.shutdownNow();
     }
 
-    // ------------------------------------------------------------------
+    // ---- request handling ---------------------------------------------------------
+    private static final class Req {
+        String method, path, query = "";
+        long length;
+        InputStream body;
+        boolean local;
+        String ip;
+
+        String param(String name) {
+            for (String kv : query.split("&")) {
+                int i = kv.indexOf('=');
+                if (i > 0 && kv.substring(0, i).equals(name)) {
+                    try { return URLDecoder.decode(kv.substring(i + 1), "UTF-8"); } catch (Exception e) { return ""; }
+                }
+            }
+            return null;
+        }
+    }
+
     private void handle(Socket s) {
         try (Socket sock = s) {
-            InputStream in = sock.getInputStream();
-            OutputStream out = new BufferedOutputStream(sock.getOutputStream(), 32 * 1024);
-            String ip = sock.getInetAddress().getHostAddress();
-            // one request per connection keeps this simple and robust
+            InputStream in = new BufferedInputStream(sock.getInputStream(), 16 * 1024);
+            OutputStream out = new BufferedOutputStream(sock.getOutputStream(), 64 * 1024);
             String head = readHead(in);
             if (head == null) return;
-            requests++;
-            clients.add(ip);
             String[] lines = head.split("\r\n");
             String[] first = lines[0].split(" ");
-            if (first.length < 2) { send(out, 400, "text/plain", bytes("Bad request")); return; }
-            String method = first[0];
+            if (first.length < 2) { text(out, 400, "Bad request"); out.flush(); return; }
+            Req r = new Req();
+            r.method = first[0];
             String target = first[1];
-            String path = target.contains("?") ? target.substring(0, target.indexOf('?')) : target;
-            String query = target.contains("?") ? target.substring(target.indexOf('?') + 1) : "";
-            int length = 0;
+            int q = target.indexOf('?');
+            r.path = q >= 0 ? target.substring(0, q) : target;
+            if (q >= 0) r.query = target.substring(q + 1);
             for (String l : lines) {
                 int c = l.indexOf(':');
                 if (c > 0 && l.substring(0, c).trim().equalsIgnoreCase("content-length")) {
-                    try { length = Integer.parseInt(l.substring(c + 1).trim()); } catch (NumberFormatException ignored) { }
+                    try { r.length = Long.parseLong(l.substring(c + 1).trim()); } catch (NumberFormatException ignored) { }
                 }
             }
-            if ("GET".equals(method) && "/".equals(path)) {
-                send(out, 200, "text/html; charset=utf-8", bytes(Page.student()));
-            } else if ("GET".equals(method) && "/paper".equals(path)) {
-                int kb = 1024;
-                for (String kv : query.split("&")) {
-                    if (kv.startsWith("kb=")) {
-                        try { kb = Math.max(1, Math.min(20480, Integer.parseInt(kv.substring(3)))); } catch (NumberFormatException ignored) { }
-                    }
-                }
-                sendBlob(out, kb * 1024);
-            } else if ("POST".equals(method) && "/result".equals(path)) {
-                if (length <= 0 || length > MAX_BODY) { send(out, 413, "application/json", bytes("{\"ok\":false}")); return; }
-                byte[] body = readBody(in, length);
-                String text = new String(body, StandardCharsets.UTF_8);
-                String stamp = new java.text.SimpleDateFormat("HH:mm:ss", Locale.US).format(new java.util.Date());
-                String line = stamp + "  " + ip + "  " + (text.length() > 200 ? text.substring(0, 200) + "…" : text);
-                results.add(line);
-                appendToFile(stamp + "\t" + ip + "\t" + text.replace('\n', ' ') + "\n");
-                send(out, 200, "application/json", bytes("{\"ok\":true,\"n\":" + results.size() + "}"));
-            } else if ("GET".equals(method) && "/status".equals(path)) {
-                String json = "{\"clients\":" + clients.size() + ",\"results\":" + results.size()
-                        + ",\"requests\":" + requests + "}";
-                send(out, 200, "application/json", bytes(json));
-            } else {
-                send(out, 404, "text/plain", bytes("Not found"));
+            r.body = in;
+            r.local = sock.getInetAddress().isLoopbackAddress();
+            r.ip = sock.getInetAddress().getHostAddress();
+            if (!r.local) clients.add(r.ip);
+            try {
+                route(r, out);
+            } catch (JSONException e) {
+                json(out, 400, new JSONObject().put("ok", false).put("error", "Bad request"));
             }
             out.flush();
-        } catch (IOException ignored) {
+        } catch (IOException | JSONException ignored) {
+        }
+    }
+
+    private void route(Req r, OutputStream out) throws IOException, JSONException {
+        String p = r.path;
+        if (p.equals("/t") || p.startsWith("/t/")) {
+            if (!r.local) { text(out, 403, "This page only opens on the teacher's phone."); return; }
+            teacher(r, out);
+            return;
+        }
+        if ("GET".equals(r.method)) {
+            if (p.equals("/") || p.equals("/index.html")) {
+                if (!staticFile(out, "app/student.html", false)) text(out, 503, "The teacher has not loaded the exam yet.");
+                return;
+            }
+            if (p.equals("/api/info")) { info(out); return; }
+            if (p.equals("/api/paper")) { paper(r, out); return; }
+            if (p.startsWith("/app/") || p.startsWith("/a/")) {
+                if (!staticFile(out, p.substring(1), true)) text(out, 404, "Not found");
+                return;
+            }
+        } else if ("POST".equals(r.method)) {
+            if (p.equals("/api/login")) { login(r, out); return; }
+            if (p.equals("/api/sync")) { sync(r, out); return; }
+        }
+        text(out, 404, "Not found");
+    }
+
+    // ---- students -------------------------------------------------------------
+    private void info(OutputStream out) throws IOException, JSONException {
+        JSONObject o = new JSONObject().put("ready", kit.loaded());
+        if (kit.loaded()) o.put("exam", kit.manifest().getJSONObject("exam"));
+        json(out, 200, o);
+    }
+
+    private void login(Req r, OutputStream out) throws IOException, JSONException {
+        JSONObject b = body(r);
+        if (b == null) { json(out, 400, err("Bad request")); return; }
+        if (!kit.loaded()) { json(out, 200, err("The teacher has not loaded the exam yet.")); return; }
+        String sid = b.optString("sid").trim().toUpperCase(Locale.ROOT);
+        if (kit.locked(sid)) { json(out, 200, err("Too many wrong passwords. Wait 10 minutes or see your teacher.")); return; }
+        int idx = kit.indexOfSid(sid);
+        JSONObject st = idx < 0 ? null : kit.student(idx);
+        if (st == null || !Scrypt.check(st.optString("pw"), b.optString("pw"))) {
+            kit.failed(sid);
+            json(out, 200, err(idx < 0 ? "That Student ID is not in this exam." : "Wrong Student ID or password."));
+            return;
+        }
+        JSONObject m = kit.manifest();
+        JSONObject o = new JSONObject().put("ok", true).put("t", kit.newToken(idx)).put("i", idx)
+                .put("id", st.getLong("id")).put("name", st.optString("name")).put("key", st.optString("key"))
+                .put("nonce", m.getString("nonce")).put("lock", kit.lockNonce())
+                .put("minutes", m.getJSONObject("exam").optInt("minutes", 120))
+                .put("exam", m.getJSONObject("exam").optString("name")).put("n", st.optInt("n"))
+                .put("assets", st.optJSONArray("assets") == null ? new JSONArray() : st.getJSONArray("assets"))
+                .put("prefetch", prefetch());
+        json(out, 200, o);
+    }
+
+    /** MathJax and its fonts, so a phone has them before it leaves the Wi-Fi. */
+    private JSONArray prefetch() {
+        JSONArray a = new JSONArray();
+        a.put("/app/mathjax/tex-mml-chtml.js");
+        File fonts = new File(kit.pkgDir(), "app/mathjax/output/chtml/fonts/woff-v2");
+        String[] names = fonts.list();
+        if (names != null) {
+            java.util.Arrays.sort(names);
+            for (String n : names) a.put("/app/mathjax/output/chtml/fonts/woff-v2/" + n);
+        }
+        return a;
+    }
+
+    private void paper(Req r, OutputStream out) throws IOException {
+        int idx = kit.tokenIndex(r.param("t"));
+        if (idx < 0) { text(out, 401, "Log in again."); return; }
+        byte[] b = kit.lockedPaper(idx);
+        kit.markPaper(idx);
+        send(out, 200, "application/octet-stream", b, "no-store");
+    }
+
+    private void sync(Req r, OutputStream out) throws IOException, JSONException {
+        JSONObject b = body(r);
+        if (b == null) { json(out, 400, err("Bad request")); return; }
+        int idx = kit.tokenIndex(b.optString("t"));
+        if (idx < 0) { json(out, 200, err("Log in again.")); return; }
+        String e = kit.result(idx, b.optLong("started"), b.optLong("submitted"), b.optString("answers"),
+                b.optString("mac"), b.optBoolean("final"), "wifi");
+        json(out, 200, e == null ? new JSONObject().put("ok", true) : err(e));
+    }
+
+    // ---- teacher (only on this phone) --------------------------------------------------
+    private void teacher(Req r, OutputStream out) throws IOException, JSONException {
+        String p = r.path;
+        if ("GET".equals(r.method) && (p.equals("/t") || p.equals("/t/"))) {
+            if (!staticFile(out, "app/teacher.html", false)) text(out, 500, "The kit's teacher page is missing.");
+            return;
+        }
+        if ("GET".equals(r.method) && p.equals("/t/api/state")) {
+            JSONObject s = kit.teacherState();
+            JSONArray ips = new JSONArray();
+            for (String ip : addresses()) ips.put(ip);
+            s.put("addresses", ips).put("port", PORT).put("phones", clients.size());
+            json(out, 200, s);
+            return;
+        }
+        if ("POST".equals(r.method) && p.equals("/t/api/import")) {
+            if (r.length <= 0 || r.length > MAX_IMPORT) { json(out, 413, err("The package is too large.")); return; }
+            String e = kit.importZip(r.body, r.length);
+            json(out, 200, e == null ? new JSONObject().put("ok", true) : err(e));
+            return;
+        }
+        if ("POST".equals(r.method) && p.equals("/t/api/qr")) {
+            JSONObject b = body(r);
+            json(out, 200, qr(b == null ? "" : b.optString("text")));
+            return;
+        }
+        if ("GET".equals(r.method) && p.equals("/t/api/export")) {
+            if (!kit.loaded()) { text(out, 404, "No exam loaded."); return; }
+            JSONObject ex = kit.export();
+            String name = "mock-results-" + ex.optLong("exam_id") + "-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmm", Locale.ROOT)
+                    .format(new java.util.Date()) + ".json";
+            byte[] body = ex.toString().getBytes(StandardCharsets.UTF_8);
+            String headers = "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: " + body.length
+                    + "\r\nContent-Disposition: attachment; filename=\"" + name + "\"\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n";
+            out.write(headers.getBytes(StandardCharsets.ISO_8859_1));
+            out.write(body);
+            return;
+        }
+        if ("GET".equals(r.method) && p.startsWith("/t/app/")) {
+            if (!staticFile(out, p.substring(3), true)) text(out, 404, "Not found");
+            return;
+        }
+        text(out, 404, "Not found");
+    }
+
+    /** "EK1.nonce.studentid.started36.submitted36.answers.mac" from a student's screen. */
+    private JSONObject qr(String text) throws JSONException {
+        if (!kit.loaded()) return err("Load the exam first.");
+        String[] p = text.trim().split("\\.");
+        if (p.length != 7 || !"EK1".equals(p[0])) return err("That is not a result code from this exam.");
+        if (!p[1].equals(kit.manifest().optString("nonce"))) return err("That code is for a different exam.");
+        try {
+            long id = Long.parseLong(p[2]);
+            int idx = kit.indexOfId(id);
+            if (idx < 0) return err("That student is not in this exam.");
+            String e = kit.result(idx, Long.parseLong(p[3], 36), Long.parseLong(p[4], 36), p[5], p[6], true, "qr");
+            if (e != null) return err(e);
+            return new JSONObject().put("ok", true).put("name", kit.student(idx).optString("name"));
+        } catch (NumberFormatException e) {
+            return err("That code could not be read. Scan it again.");
+        }
+    }
+
+    // ---- files --------------------------------------------------------------------
+    /** A file from the loaded package, else from the kit's own copy (builtin). */
+    private boolean staticFile(OutputStream out, String rel, boolean cache) throws IOException {
+        if (rel.contains("..") || rel.contains("\\")) return false;
+        File f = new File(kit.pkgDir(), rel);
+        if (!f.isFile()) f = new File(kit.builtinDir(), rel.startsWith("app/") ? rel.substring(4) : rel);
+        if (!f.isFile()) return false;
+        long len = f.length();
+        String head = "HTTP/1.1 200 OK\r\nContent-Type: " + type(f.getName()) + "\r\nContent-Length: " + len
+                + "\r\nCache-Control: " + (cache ? "public, max-age=86400" : "no-cache") + "\r\nConnection: close\r\n\r\n";
+        out.write(head.getBytes(StandardCharsets.ISO_8859_1));
+        byte[] buf = new byte[32 * 1024];
+        try (InputStream in = new FileInputStream(f)) {
+            int r;
+            while ((r = in.read(buf)) > 0) out.write(buf, 0, r);
+        }
+        bytesOut += len;
+        return true;
+    }
+
+    private static String type(String name) {
+        String n = name.toLowerCase(Locale.ROOT);
+        if (n.endsWith(".html")) return "text/html; charset=utf-8";
+        if (n.endsWith(".js")) return "text/javascript; charset=utf-8";
+        if (n.endsWith(".css")) return "text/css; charset=utf-8";
+        if (n.endsWith(".json")) return "application/json";
+        if (n.endsWith(".png")) return "image/png";
+        if (n.endsWith(".jpg") || n.endsWith(".jpeg")) return "image/jpeg";
+        if (n.endsWith(".gif")) return "image/gif";
+        if (n.endsWith(".svg")) return "image/svg+xml";
+        if (n.endsWith(".webp")) return "image/webp";
+        if (n.endsWith(".woff")) return "font/woff";
+        if (n.endsWith(".woff2")) return "font/woff2";
+        return "application/octet-stream";
+    }
+
+    /** IPv4 addresses students can use, the hotspot's first. */
+    public static List<String> addresses() {
+        List<String> first = new ArrayList<>(), rest = new ArrayList<>();
+        try {
+            for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                if (!ni.isUp() || ni.isLoopback()) continue;
+                String name = ni.getName().toLowerCase(Locale.ROOT);
+                if (name.startsWith("rmnet") || name.startsWith("ccmni") || name.startsWith("dummy") || name.startsWith("tun")) continue;
+                for (InetAddress a : Collections.list(ni.getInetAddresses())) {
+                    if (!(a instanceof Inet4Address) || a.isLoopbackAddress()) continue;
+                    boolean ap = name.startsWith("ap") || name.startsWith("swlan") || name.startsWith("wlan1") || name.contains("softap");
+                    (ap ? first : rest).add(a.getHostAddress());
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        first.addAll(rest);
+        return first;
+    }
+
+    // ---- HTTP helpers -------------------------------------------------------------------
+    private static JSONObject err(String m) throws JSONException {
+        return new JSONObject().put("ok", false).put("error", m);
+    }
+
+    private static JSONObject body(Req r) throws IOException {
+        if (r.length <= 0 || r.length > MAX_JSON) return null;
+        byte[] b = new byte[(int) r.length];
+        int off = 0;
+        while (off < b.length) {
+            int n = r.body.read(b, off, b.length - off);
+            if (n < 0) break;
+            off += n;
+        }
+        try {
+            return new JSONObject(new String(b, 0, off, StandardCharsets.UTF_8));
+        } catch (JSONException e) {
+            return null;
         }
     }
 
     private static String readHead(InputStream in) throws IOException {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
-        int prev3 = -1, prev2 = -1, prev1 = -1, b;
-        while ((b = in.read()) != -1) {
-            buf.write(b);
-            if (prev3 == '\r' && prev2 == '\n' && prev1 == '\r' && b == '\n') break;
-            prev3 = prev2; prev2 = prev1; prev1 = b;
+        int a = -1, b = -1, c = -1, d;
+        while ((d = in.read()) != -1) {
+            buf.write(d);
+            if (a == '\r' && b == '\n' && c == '\r' && d == '\n') break;
+            a = b; b = c; c = d;
             if (buf.size() > 16 * 1024) return null;
         }
-        if (buf.size() == 0) return null;
-        return buf.toString("ISO-8859-1");
+        return buf.size() == 0 ? null : buf.toString("ISO-8859-1");
     }
 
-    private static byte[] readBody(InputStream in, int length) throws IOException {
-        byte[] body = new byte[length];
-        int off = 0;
-        while (off < length) {
-            int r = in.read(body, off, length - off);
-            if (r < 0) break;
-            off += r;
-        }
-        return body;
+    private void json(OutputStream out, int code, JSONObject o) throws IOException {
+        send(out, code, "application/json; charset=utf-8", o.toString().getBytes(StandardCharsets.UTF_8), "no-store");
     }
 
-    private void send(OutputStream out, int code, String type, byte[] body) throws IOException {
-        String reason = code == 200 ? "OK" : code == 404 ? "Not Found" : code == 413 ? "Too Large" : "Bad Request";
-        String head = "HTTP/1.1 " + code + " " + reason + "\r\n"
-                + "Content-Type: " + type + "\r\n"
-                + "Content-Length: " + body.length + "\r\n"
-                + "Cache-Control: no-store\r\n"
-                + "Connection: close\r\n\r\n";
+    private void text(OutputStream out, int code, String s) throws IOException {
+        send(out, code, "text/plain; charset=utf-8", s.getBytes(StandardCharsets.UTF_8), "no-store");
+    }
+
+    private void send(OutputStream out, int code, String type, byte[] body, String cache) throws IOException {
+        String reason = code == 200 ? "OK" : code == 401 ? "Unauthorized" : code == 403 ? "Forbidden"
+                : code == 404 ? "Not Found" : code == 413 ? "Too Large" : code == 503 ? "Unavailable" : "Error";
+        String head = "HTTP/1.1 " + code + " " + reason + "\r\nContent-Type: " + type + "\r\nContent-Length: " + body.length
+                + "\r\nCache-Control: " + cache + "\r\nConnection: close\r\n\r\n";
         out.write(head.getBytes(StandardCharsets.ISO_8859_1));
         out.write(body);
         bytesOut += body.length;
-    }
-
-    private void sendBlob(OutputStream out, int size) throws IOException {
-        String head = "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: " + size
-                + "\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n";
-        out.write(head.getBytes(StandardCharsets.ISO_8859_1));
-        byte[] chunk = new byte[16 * 1024];
-        for (int i = 0; i < chunk.length; i++) chunk[i] = (byte) ('a' + (i % 26));
-        int left = size;
-        while (left > 0) {
-            int n = Math.min(left, chunk.length);
-            out.write(chunk, 0, n);
-            left -= n;
-        }
-        bytesOut += size;
-    }
-
-    private synchronized void appendToFile(String line) {
-        try (FileOutputStream f = new FileOutputStream(new File(dataDir, "test-results.txt"), true)) {
-            f.write(line.getBytes(StandardCharsets.UTF_8));
-        } catch (IOException ignored) {
-        }
-    }
-
-    private static byte[] bytes(String s) {
-        return s.getBytes(StandardCharsets.UTF_8);
     }
 }

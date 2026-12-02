@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Mock JAMB</title>
+<link rel="stylesheet" href="/app/kit.css">
+</head>
+<body class="st">
+<div id="app">
+
+<section class="screen" id="scLogin" hidden>
+  <div class="hero">
+    <div class="badge"><span class="dot"></span> Connected to your teacher's phone</div>
+    <h1 id="lgExam">Mock JAMB</h1>
+    <p id="lgSchool"></p>
+  </div>
+  <form class="card" id="lgForm" autocomplete="off">
+    <label for="lgSid">Student ID</label>
+    <input id="lgSid" inputmode="text" autocapitalize="characters" required>
+    <label for="lgPw">Password</label>
+    <input id="lgPw" type="password" required>
+    <button class="btn" id="lgBtn">Log in and get my paper</button>
+    <p class="msg" id="lgMsg" role="alert"></p>
+  </form>
+  <p class="fine">Use the same Student ID and password as the student portal.</p>
+</section>
+
+<section class="screen" id="scLoad" hidden>
+  <div class="card center">
+    <div class="spin" aria-hidden="true"></div>
+    <h2>Getting your paper…</h2>
+    <p id="ldStep">Downloading questions</p>
+    <div class="bar"><i id="ldBar"></i></div>
+    <p class="msg" id="ldMsg" role="alert"></p>
+    <button class="btn ghost" id="ldRetry" hidden>Try again</button>
+  </div>
+</section>
+
+<section class="screen" id="scReady" hidden>
+  <div class="card center">
+    <div class="tick" aria-hidden="true">&#10003;</div>
+    <h2>Your paper is saved on this phone</h2>
+    <p><b id="rdName"></b>, you can leave the teacher's Wi-Fi now. It is locked until the exam starts.</p>
+    <ul class="facts">
+      <li><b id="rdCount">0</b> questions</li>
+      <li><b id="rdTime">0</b> minutes</li>
+    </ul>
+    <label for="rdCode">Start code from your teacher</label>
+    <input id="rdCode" inputmode="numeric" maxlength="6" placeholder="6 digits" autocomplete="one-time-code">
+    <button class="btn" id="rdGo">Start the exam</button>
+    <p class="msg" id="rdMsg" role="alert"></p>
+    <p class="fine">Keep this page open. If it closes, join the teacher's Wi-Fi again and open the same address — your answers are kept.</p>
+  </div>
+</section>
+
+<section class="screen exam" id="scExam" hidden>
+  <header class="xbar">
+    <div class="t"><b id="xTitle">Mock JAMB</b><small><span id="xDone">0</span> of <span id="xTotal">0</span> answered</small></div>
+    <div class="timer" id="xTimer" role="timer">--:--</div>
+    <div class="prog" aria-hidden="true"><i id="xProg"></i></div>
+  </header>
+  <nav class="tabs" id="xTabs" role="tablist" aria-label="Subjects"></nav>
+  <main id="xMain"></main>
+  <footer class="xfoot">
+    <button class="btn ghost" id="xPrev">&larr; Previous</button>
+    <button class="btn ghost" id="xGrid" aria-haspopup="dialog">Questions</button>
+    <button class="btn" id="xNext">Next &rarr;</button>
+  </footer>
+  <div class="sheet" id="xSheet" role="dialog" aria-modal="true" aria-labelledby="xSheetH" hidden>
+    <div class="sheet-in">
+      <h3 id="xSheetH">Questions</h3>
+      <p class="fine"><span class="k a"></span> answered <span class="k f"></span> flagged <span class="k"></span> not answered</p>
+      <div id="xGridBody"></div>
+      <button class="btn danger" id="xSubmit">Submit my paper</button>
+      <button class="btn ghost" id="xClose">Back to the questions</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="scDone" hidden>
+  <div class="card center">
+    <div class="tick" aria-hidden="true">&#10003;</div>
+    <h2>Paper submitted</h2>
+    <p id="dnSent" class="pill"></p>
+    <p id="dnHelp">Show this code to your teacher so they can scan it.</p>
+    <div id="dnQr" class="qr" role="img" aria-label="Your result as a QR code"></div>
+    <p class="fine" id="dnSummary"></p>
+    <button class="btn ghost" id="dnRetry">Send again to the teacher's phone</button>
+  </div>
+</section>
+
+</div>
+<script src="/app/vendor/qrcode.js"></script>
+<script src="/app/kitcrypto.js"></script>
+<script src="/app/student.js"></script>
+</body>
+</html>

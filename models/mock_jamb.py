@@ -941,3 +941,21 @@ class JambNovelChapter(db.Model):
     words = db.Column(db.Integer, default=0)
     published = db.Column(db.Boolean, default=True)
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
+
+
+class MockJAMBOfflinePackage(db.Model):
+    """A Mock JAMB paper set exported for an offline sitting (Exam Kit on a
+    teacher's phone). Keeps every student's drawn paper, so results uploaded
+    later are checked and marked against exactly what the student was given."""
+    __tablename__ = 'mock_jamb_offline_packages'
+
+    id = db.Column(db.Integer, primary_key=True)
+    mock_exam_id = db.Column(db.Integer, db.ForeignKey('mock_jamb_exams.id', ondelete='CASCADE'),
+                             nullable=False, index=True)
+    nonce = db.Column(db.String(32), nullable=False, unique=True)
+    papers = db.Column(db.Text)                     # JSON {student db id: {subject id: [paper entries]}}
+    students = db.Column(db.Integer, default=0)
+    created_by = db.Column(db.Integer)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+    uploaded = db.Column(db.Integer, default=0)     # results taken in so far
+    last_upload_at = db.Column(db.DateTime)

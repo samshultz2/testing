@@ -149,6 +149,7 @@
         <select id="mqRev" name="review_mode">{% for v, l in exam.REVIEW_MODES %}<option value="{{ v }}" {{ 'selected' if (exam.review_mode or 'submit') == v }}>{{ l }}</option>{% endfor %}</select></div>
       <button class="rs-btn ghost"><i class="fas fa-check" aria-hidden="true"></i> Save</button>
     </form>
+    <a href="{{ url_for('mock_jamb.offline_sitting', exam_id=exam.id) }}" class="rs-btn ghost" title="Sit this mock with no internet, from a teacher's phone"><i class="fas fa-wifi" aria-hidden="true"></i> Offline sitting</a>
     {% endif %}
   </section>
 

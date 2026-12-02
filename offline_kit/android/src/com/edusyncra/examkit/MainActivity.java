@@ -58,34 +58,38 @@ public class MainActivity extends Activity {
         scroll.addView(col);
 
         col.addView(text("Exam Kit", 26, INK, true));
-        col.addView(text("Hotspot test — no exam yet. This checks that students' phones can reach this phone without internet.", 14, MUTED, false));
-
-        LinearLayout steps = card(col);
-        steps.addView(text("How to test", 16, INK, true));
-        steps.addView(text("1. Turn mobile data OFF.\n2. Turn the Wi-Fi hotspot ON (button below).\n3. Press Start.\n"
-                + "4. On another phone: join this hotspot, open the browser and type the address shown below.\n"
-                + "5. On that phone: download the test paper, then send a test result.", 14, INK, false));
-        Button hotspot = button("Open hotspot settings", false);
-        hotspot.setOnClickListener(v -> openHotspotSettings());
-        steps.addView(hotspot);
+        col.addView(text("Run a Mock JAMB with no internet: students' phones join this phone's hotspot.", 14, MUTED, false));
 
         LinearLayout server = card(col);
         status = text("", 16, INK, true);
         server.addView(status);
-        addresses = text("", 22, INDIGO, true);
-        addresses.setTextIsSelectable(true);
-        server.addView(addresses);
         toggle = button("Start", true);
         toggle.setOnClickListener(v -> toggleServer());
         server.addView(toggle);
+        Button dash = button("Open teacher dashboard", false);
+        dash.setOnClickListener(v -> openDashboard());
+        server.addView(dash);
+        server.addView(text("The dashboard is where you load the exam, see the start code, scan QR codes and save the results file.", 13, MUTED, false));
 
         LinearLayout live = card(col);
-        live.addView(text("Students", 16, INK, true));
+        live.addView(text("Students open", 16, INK, true));
+        addresses = text("", 22, INDIGO, true);
+        addresses.setTextIsSelectable(true);
+        live.addView(addresses);
         stats = text("", 15, INK, false);
         live.addView(stats);
         recent = text("", 13, MUTED, false);
-        recent.setTypeface(Typeface.MONOSPACE);
         live.addView(recent);
+
+        LinearLayout steps = card(col);
+        steps.addView(text("On the day", 16, INK, true));
+        steps.addView(text("1. Turn mobile data OFF and the hotspot ON.\n2. Press Start, then open the teacher dashboard.\n"
+                + "3. Let students in about 10 at a time: they join the hotspot, open the address above and log in. "
+                + "Once a student has their paper they can leave the Wi-Fi.\n"
+                + "4. Write the start code on the board.\n5. Scan QR codes from anyone whose result did not arrive, then save the results file.", 14, INK, false));
+        Button hotspot = button("Open hotspot settings", false);
+        hotspot.setOnClickListener(v -> openHotspotSettings());
+        steps.addView(hotspot);
 
         LinearLayout xiaomi = card(col);
         xiaomi.addView(text("Xiaomi / Redmi phones", 16, INK, true));
@@ -133,16 +137,37 @@ public class MainActivity extends Activity {
         addresses.setText(a);
         addresses.setAlpha(on ? 1f : 0.45f);
         if (s == null) {
-            stats.setText("No phones yet.");
+            stats.setText("Press Start.");
             recent.setText("");
             return;
         }
-        stats.setText("Phones connected so far: " + s.clientCount()
-                + "\nTest results received: " + s.resultCount()
-                + "\nData sent over the hotspot: " + String.format(java.util.Locale.US, "%.1f MB", s.bytesServed() / 1048576.0));
-        StringBuilder r = new StringBuilder();
-        for (String line : s.lastResults(8)) r.append(line).append("\n\n");
-        recent.setText(r.toString().trim());
+        String exam = "No exam loaded yet — open the teacher dashboard to load one.";
+        try {
+            if (s.kit.loaded()) {
+                org.json.JSONObject t = s.kit.teacherState();
+                int paper = 0, done = 0;
+                org.json.JSONArray rows = t.getJSONArray("students");
+                for (int i = 0; i < rows.length(); i++) {
+                    String st = rows.getJSONObject(i).optString("state");
+                    if (!"none".equals(st)) paper++;
+                    if ("done".equals(st)) done++;
+                }
+                exam = t.getJSONObject("exam").optString("name") + "\nStart code: " + t.optString("code")
+                        + "\n" + paper + " of " + rows.length() + " have their paper · " + done + " submitted";
+            }
+        } catch (Exception ignored) { }
+        stats.setText(exam);
+        recent.setText("Phones that have connected: " + s.clientCount()
+                + " · sent " + String.format(java.util.Locale.US, "%.1f MB", s.bytesServed() / 1048576.0));
+    }
+
+    private void openDashboard() {
+        KitServer s = KitServer.peek();
+        if (s == null || !s.isRunning()) toggleServer();
+        ui.postDelayed(() -> {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("http://127.0.0.1:" + KitServer.PORT + "/t"));
+            try { startActivity(i); } catch (Exception ignored) { }
+        }, 600);
     }
 
     /** IPv4 addresses of this phone, hotspot-looking interfaces first. */

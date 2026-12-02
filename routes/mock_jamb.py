@@ -5831,3 +5831,92 @@ def study_novel_pdf():
         resp.headers['Cache-Control'] = 'private, no-store'
         return resp
     return _inner()
+
+
+# ---------------------------------------------------------------------------
+# Offline sitting with the Exam Kit app (utils/mock_jamb_offline.py,
+# offline_kit/): download the papers for a teacher's phone, upload results.
+# ---------------------------------------------------------------------------
+KIT_APK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       'offline_kit', 'releases', 'exam-kit.apk')
+
+
+def _offline_page(exam, summary=None, qr_text=''):
+    from models import MockJAMBOfflinePackage
+    from utils.mock_jamb_offline import eligible_students
+    pkgs = (MockJAMBOfflinePackage.query.filter_by(mock_exam_id=exam.id)
+            .order_by(MockJAMBOfflinePackage.id.desc()).limit(10).all())
+    try:
+        n_eligible = len(eligible_students(exam))
+    except Exception:
+        n_eligible = None
+    return render_template('mock_jamb/offline.html', exam=exam, packages=pkgs, n_eligible=n_eligible,
+                           summary=summary, qr_text=qr_text, kit_ready=os.path.isfile(KIT_APK),
+                           index_url=url_for('mock_jamb.index'))
+
+
+@mock_jamb_bp.route('/exam/<int:exam_id>/offline')
+@login_required
+def offline_sitting(exam_id):
+    exam = db.get_or_404(MockJAMBExam, exam_id)
+    require_branch_access(exam.branch_id)
+    return _offline_page(exam)
+
+
+@mock_jamb_bp.route('/exam/<int:exam_id>/offline/package', methods=['POST'])
+@login_required
+@csrf_protect
+def offline_package(exam_id):
+    from utils.mock_jamb_offline import build_package
+    exam = db.get_or_404(MockJAMBExam, exam_id)
+    require_branch_access(exam.branch_id)
+    try:
+        data, row, info = build_package(exam, session.get('user_id'))
+    except ValueError as e:
+        flash(str(e), 'error')
+        return redirect(url_for('mock_jamb.offline_sitting', exam_id=exam_id))
+    name = re.sub(r'[^A-Za-z0-9]+', '-', exam.display_name or 'mock').strip('-')[:50] or 'mock'
+    resp = make_response(data)
+    resp.headers['Content-Type'] = 'application/zip'
+    resp.headers['Content-Disposition'] = 'attachment; filename="%s-offline-%d.zip"' % (name, row.id)
+    resp.headers['Cache-Control'] = 'private, no-store'
+    return resp
+
+
+@mock_jamb_bp.route('/exam/<int:exam_id>/offline/upload', methods=['POST'])
+@login_required
+@csrf_protect
+def offline_upload(exam_id):
+    from utils.mock_jamb_offline import import_results
+    exam = db.get_or_404(MockJAMBExam, exam_id)
+    require_branch_access(exam.branch_id)
+    f = request.files.get('results')
+    text = ''
+    if f and f.filename:
+        text = f.read(20 * 1024 * 1024).decode('utf-8', 'replace')
+    qr = (request.form.get('qr') or '').strip()
+    if not text and not qr:
+        flash('Choose the results file from the Exam Kit, or paste QR codes.', 'error')
+        return redirect(url_for('mock_jamb.offline_sitting', exam_id=exam_id))
+    summary = {'added': [], 'skipped': [], 'errors': []}
+    for part in (text, qr):
+        if part.strip():
+            s = import_results(exam, part)
+            for k in summary:
+                summary[k].extend(s[k])
+    if summary['added']:
+        flash('Added %d result%s. They are marked and show on the results page.'
+              % (len(summary['added']), '' if len(summary['added']) == 1 else 's'), 'success')
+    elif not summary['errors']:
+        flash('Nothing new to add.', 'info')
+    return _offline_page(exam, summary=summary, qr_text='' if summary['added'] else qr)
+
+
+@mock_jamb_bp.route('/offline/exam-kit.apk')
+@login_required
+def offline_kit_apk():
+    from flask import send_file
+    if not os.path.isfile(KIT_APK):
+        abort(404)
+    return send_file(KIT_APK, mimetype='application/vnd.android.package-archive', as_attachment=True,
+                     download_name='exam-kit.apk', max_age=0)

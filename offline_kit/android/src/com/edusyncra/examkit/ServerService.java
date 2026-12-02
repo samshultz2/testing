@@ -39,6 +39,7 @@ public class ServerService extends Service {
         }
         startAsForeground();
         try {
+            Builtin.copy(this);
             KitServer.get(getFilesDir()).start();
             lastError = "";
         } catch (Exception e) {
