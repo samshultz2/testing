@@ -36,7 +36,7 @@ textarea.of-in{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-siz
 {% set can_up = can_write_sub('external_exams', 'mock_jamb_results_create') %}
 <div class="rs bx">
   {% call bx_head('fa-wifi', 'Offline sitting', exam.display_name ~ ' — with no internet, from a teacher\'s phone') %}{% endcall %}
-  <div class="no-print">{{ mj_exam_nav(exam, 'questions') }}</div>
+  <div class="no-print">{{ mj_exam_nav(exam, 'offline') }}</div>
 
   {% if summary %}
   <div class="of-sum {{ 'ok' if summary.added and not summary.skipped and not summary.errors else ('bad' if not summary.added else 'warn') }}" role="status" style="margin-bottom:1rem">

@@ -102,7 +102,8 @@ def _mj_enrich(payload):
                        'add': url_for('mock_jamb.add_result', exam_id=eid),
                        'bulk': url_for('mock_jamb.bulk_entry', exam_id=eid),
                        'questions': url_for('mock_jamb.questions', exam_id=eid),
-                       'items': url_for('mock_jamb.items', exam_id=eid)}
+                       'items': url_for('mock_jamb.items', exam_id=eid),
+                       'offline': url_for('mock_jamb.offline_sitting', exam_id=eid)}
     payload.setdefault('mjnav', nav)
 
 

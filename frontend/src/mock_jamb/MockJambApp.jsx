@@ -38,6 +38,7 @@ function ExamNav({ d, active }) {
         <a href={x.deep} className={active === 'deep' ? 'on' : ''}><i className="fas fa-brain" aria-hidden="true" /><span>Deep analytics</span></a>
         <a href={x.questions} data-native=""><i className="fas fa-pen-to-square" aria-hidden="true" /><span>Questions</span></a>
         <a href={x.items} data-native=""><i className="fas fa-microscope" aria-hidden="true" /><span>Item analysis</span></a>
+        {x.offline && <a href={x.offline} data-native=""><i className="fas fa-wifi" aria-hidden="true" /><span>Offline sitting</span></a>}
         {enter && <a href={x.bulk} className={active === 'add' || active === 'bulk' ? 'on' : ''}><i className="fas fa-plus" aria-hidden="true" /><span>Enter results</span></a>}
       </nav>
       {enter && (active === 'add' || active === 'bulk') && (
