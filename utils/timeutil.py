@@ -112,3 +112,12 @@ def today():
 def all_timezones():
     extra = sorted(t for t in available_timezones() if t not in COMMON_TIMEZONES)
     return COMMON_TIMEZONES + extra
+
+
+def server_now():
+    """The server's own clock — the one model column defaults
+    (``default=datetime.now``) write with. Use it only to compare against such
+    stored times (e.g. a Mock JAMB attempt's ``started_at``); show and decide
+    dates with ``now()`` / ``today()``."""
+    import datetime as _dt
+    return _dt.datetime.now()
