@@ -5152,6 +5152,13 @@
 ]
 ],
 [
+"mock_jamb.set_review_mode",
+"/mock-jamb/exam/<int:exam_id>/review-mode",
+[
+"POST"
+]
+],
+[
 "mock_jamb.student_mastery_view",
 "/mock-jamb/student/<int:student_id>/mastery",
 [
@@ -5302,6 +5309,13 @@
 [
 "mock_jamb_portal.portal_list",
 "/exam/mock-jamb/",
+[
+"GET"
+]
+],
+[
+"mock_jamb_portal.portal_review",
+"/exam/mock-jamb/<int:exam_id>/review",
 [
 "GET"
 ]

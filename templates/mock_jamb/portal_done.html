@@ -41,6 +41,8 @@
 .mr-dl{font-size:.74rem;font-weight:800;border-radius:7px;padding:.05rem .35rem;margin-left:.35rem;vertical-align:2px}
 .mr-dl.up{background:#dcfce7;color:#15803d}.mr-dl.down{background:#fee2e2;color:#b91c1c}.mr-dl.flat{background:#f1f5f9;color:#64748b}
 .mr-act .p-btn{flex:1;min-width:150px}
+.mr-review{height:52px;font-size:1rem;box-shadow:0 10px 24px rgba(79,70,229,.25)}
+.mr-hold{display:flex;gap:.55rem;align-items:flex-start;background:#fffbeb;color:#92400e;border-radius:14px;padding:.75rem .9rem;font-size:.88rem;margin:0}
 @media (min-width:820px){
   .mr-wrap{grid-template-columns:320px minmax(0,1fr);align-items:start}
   .mr-side{position:sticky;top:1rem;display:grid;gap:.9rem}
@@ -77,6 +79,11 @@
             </div>
             <p class="mr-next">{% if nxt %}<b>{{ nxt - total }} more</b> mark{{ 's' if nxt - total != 1 }} to reach <b>{{ nxt }}</b>{{ ' — the usual minimum for most universities' if nxt == 200 else ' — competitive for most courses' if nxt == 250 else ' — top-tier courses' }}.{% else %}<b>300+</b> — you’re in the top band. Keep it up.{% endif %}</p>
         </div>
+        {% endif %}
+        {% if can_review %}
+        <a href="{{ url_for('mock_jamb_portal.portal_review', exam_id=exam.id) }}" class="p-btn wide mr-review"><i class="fas fa-list-check"></i> See my answers &amp; corrections</a>
+        {% elif exam.review_mode == 'closed' %}
+        <p class="mr-hold"><i class="fas fa-clock"></i> The correct answers will be shown here after your teacher closes this mock.</p>
         {% endif %}
         <div class="mr-act">
             <a href="{{ url_for('mock_jamb_portal.portal_list') }}" class="p-btn ghost"><i class="fas fa-list"></i> More mocks</a>

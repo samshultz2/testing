@@ -1,0 +1,141 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Answers — {{ exam.display_name }}{% endblock %}
+{% block head_extra %}<style>
+.rv{max-width:820px;margin:0 auto}
+.rv-top{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.rv-back{flex:none;width:42px;height:42px;border-radius:12px;background:#fff;border:1px solid #e2e8f0;display:grid;place-items:center;color:#334155;text-decoration:none}
+.rv-top h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:1.3rem;line-height:1.2}
+.rv-top p{margin:.1rem 0 0;color:#64748b;font-size:.85rem}
+.rv-tabs{display:flex;gap:.45rem;overflow-x:auto;padding:.1rem .1rem .55rem;margin:0 -.1rem;scrollbar-width:none}
+.rv-tabs::-webkit-scrollbar{display:none}
+.rv-tabs a{flex:none;display:flex;flex-direction:column;gap:.1rem;padding:.55rem .9rem;border-radius:14px;background:#fff;border:1px solid #e2e8f0;text-decoration:none;color:#334155;min-width:120px}
+.rv-tabs a b{font-size:.9rem;white-space:nowrap}
+.rv-tabs a small{font-size:.74rem;color:#64748b}
+.rv-tabs a.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.rv-tabs a.on small{color:#e0e7ff}
+.rv-filter{display:flex;gap:.35rem;flex-wrap:wrap;margin:.2rem 0 .9rem}
+.rv-filter a{display:inline-flex;align-items:center;gap:.35rem;height:36px;padding:0 .8rem;border-radius:999px;border:1.5px solid #e2e8f0;background:#fff;color:#475569;font-weight:700;font-size:.82rem;text-decoration:none}
+.rv-filter a em{font-style:normal;font-size:.72rem;background:#f1f5f9;border-radius:999px;padding:.05rem .45rem;color:#334155}
+.rv-filter a.on{border-color:#4f46e5;color:#4f46e5;background:#eef2ff}
+.rv-filter a.on em{background:#4f46e5;color:#fff}
+.rv-q{background:#fff;border-radius:18px;border:1px solid #e9edf3;padding:1rem 1.1rem 1.05rem;margin-bottom:.8rem;border-left:5px solid #cbd5e1}
+.rv-q.wrong{border-left-color:#dc2626}.rv-q.correct{border-left-color:#16a34a}.rv-q.skipped{border-left-color:#f59e0b}
+.rv-q[hidden]{display:none}
+.rv-qh{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem;flex-wrap:wrap}
+.rv-qh b{font-size:.8rem;color:#475569;background:#f1f5f9;border-radius:8px;padding:.15rem .5rem}
+.rv-pill{font-size:.74rem;font-weight:800;border-radius:999px;padding:.15rem .55rem}
+.rv-pill.wrong{background:#fee2e2;color:#b91c1c}.rv-pill.correct{background:#dcfce7;color:#15803d}.rv-pill.skipped{background:#fef3c7;color:#92400e}
+.rv-topic{margin-left:auto;font-size:.74rem;color:#64748b;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-text{font-size:.98rem;line-height:1.55;color:#0f172a;margin-bottom:.6rem}
+.rv-q img{max-width:100%;max-height:260px;border-radius:10px;display:block;margin:.2rem 0 .6rem}
+.rv-psg{margin:0 0 .65rem;border:1px solid #ede9fe;border-radius:12px;background:#faf8ff}
+.rv-psg summary{cursor:pointer;padding:.55rem .8rem;font-weight:700;font-size:.85rem;color:#6d28d9;list-style:none;display:flex;align-items:center;gap:.45rem}
+.rv-psg summary::-webkit-details-marker{display:none}
+.rv-psg[open] summary{border-bottom:1px solid #ede9fe}
+.rv-psg .pb{padding:.6rem .8rem .8rem;font-size:.92rem;line-height:1.6;white-space:pre-wrap;max-height:50vh;overflow:auto}
+.rv-opts{display:grid;gap:.4rem}
+.rv-opt{display:flex;align-items:flex-start;gap:.6rem;padding:.55rem .7rem;border-radius:12px;border:1.5px solid #eef2f7;background:#fbfcfe;font-size:.93rem;line-height:1.45}
+.rv-opt .l{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;background:#fff;border:1.5px solid #cbd5e1;color:#475569}
+.rv-opt .t{flex:1;min-width:0;padding-top:.1rem}
+.rv-opt .tag{flex:none;font-size:.72rem;font-weight:800;border-radius:999px;padding:.15rem .5rem;margin-top:.15rem;white-space:nowrap}
+.rv-opt.right{border-color:#86efac;background:#f0fdf4}
+.rv-opt.right .l{background:#16a34a;border-color:#16a34a;color:#fff}
+.rv-opt.right .tag{background:#dcfce7;color:#15803d}
+.rv-opt.pick.bad{border-color:#fca5a5;background:#fef2f2}
+.rv-opt.pick.bad .l{background:#dc2626;border-color:#dc2626;color:#fff}
+.rv-opt.pick.bad .tag{background:#fee2e2;color:#b91c1c}
+.rv-sum{margin:.65rem 0 0;font-size:.88rem;color:#334155}
+.rv-sum b{color:#0f172a}
+.rv-why{margin-top:.65rem;background:#eef2ff;border-radius:12px;padding:.65rem .8rem;font-size:.9rem;line-height:1.55;color:#1e1b4b}
+.rv-why b{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:#4338ca;margin-bottom:.2rem}
+.rv-empty{text-align:center;padding:2rem 1rem;color:#475569}
+.rv-empty i{font-size:1.8rem;color:#16a34a;margin-bottom:.5rem}
+.rv-foot{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.rv-foot .p-btn{flex:1;min-width:160px}
+@media (max-width:600px){.rv-q{padding:.9rem .85rem;border-radius:16px}.rv-topic{max-width:100%;margin-left:0;flex-basis:100%}}
+</style>{% endblock %}
+{% block content %}
+<div class="rv">
+  <div class="rv-top">
+    <a class="rv-back" href="{{ url_for('mock_jamb_portal.portal_done', exam_id=exam.id) }}" aria-label="Back to your result"><i class="fas fa-arrow-left"></i></a>
+    <div><h1>Your answers</h1><p>{{ exam.display_name }} · see what you got wrong and the correct answer</p></div>
+  </div>
+
+  <nav class="rv-tabs" aria-label="Subject">
+    {% for tid, tname in tabs %}{% set st = stats.get(tname) %}
+    <a href="{{ url_for('mock_jamb_portal.portal_review', exam_id=exam.id, s=tid, show=show) }}" class="{{ 'on' if tid == sid }}"{% if tid == sid %} aria-current="page"{% endif %}>
+      <b>{{ tname }}</b>{% if st %}<small>{{ st.correct }} of {{ st.total }} correct</small>{% endif %}</a>
+    {% endfor %}
+  </nav>
+
+  {% set todo = counts.wrong + counts.skipped %}
+  <div class="rv-filter" role="group" aria-label="Show">
+    {% for key, label, n in [('todo', 'To look at again', todo), ('wrong', 'Wrong', counts.wrong), ('skipped', 'Not answered', counts.skipped), ('correct', 'Correct', counts.correct), ('all', 'All', rows|length)] %}
+    <a href="{{ url_for('mock_jamb_portal.portal_review', exam_id=exam.id, s=sid, show=key) }}" data-show="{{ key }}" class="{{ 'on' if show == key }}">{{ label }} <em>{{ n }}</em></a>
+    {% endfor %}
+  </div>
+
+  <div id="rvList">
+  {% for r in rows %}
+    {% set vis = show == 'all' or show == r.state or (show == 'todo' and r.state != 'correct') %}
+    <article class="rv-q {{ r.state }}" data-state="{{ r.state }}"{% if not vis %} hidden{% endif %}>
+      <div class="rv-qh"><b>Question {{ r.n }}</b>
+        <span class="rv-pill {{ r.state }}">{{ {'wrong': 'Wrong', 'correct': 'Correct', 'skipped': 'Not answered'}[r.state] }}</span>
+        {% if r.q.topic %}<span class="rv-topic">{{ r.q.topic }}</span>{% endif %}</div>
+      {% if r.passage %}
+      <details class="rv-psg"><summary><i class="fas fa-book-open"></i> {{ r.passage.title or 'Read the passage' }}</summary>
+        <div class="pb">{% if r.passage.image_url %}<img src="{{ r.passage.image_url }}" alt="passage figure" loading="lazy" referrerpolicy="no-referrer">{% endif %}{{ r.passage.body | question_html }}</div></details>
+      {% endif %}
+      <div class="rv-text">{{ r.q.question_text | question_html }}</div>
+      {% if r.q.image_url %}<img src="{{ r.q.image_url }}" alt="figure" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+      <div class="rv-opts">
+        {% for o in r.options %}
+        <div class="rv-opt{{ ' right' if o.right }}{{ ' pick' if o.pick }}{{ ' bad' if o.pick and not o.right }}">
+          <span class="l">{{ o.label }}</span><span class="t">{{ o.text | question_html }}</span>
+          {% if o.right and o.pick %}<span class="tag"><i class="fas fa-check"></i> Your answer</span>
+          {% elif o.right %}<span class="tag"><i class="fas fa-check"></i> Correct answer</span>
+          {% elif o.pick %}<span class="tag"><i class="fas fa-xmark"></i> Your answer</span>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% if r.state == 'wrong' %}<p class="rv-sum">You picked <b>{{ r.pick }}</b> — the correct answer is <b>{{ r.right }}</b>.</p>
+      {% elif r.state == 'skipped' %}<p class="rv-sum">You didn’t answer this one — the correct answer is <b>{{ r.right }}</b>.</p>{% endif %}
+      {% if r.q.explanation %}<div class="rv-why"><b>Why</b>{{ r.q.explanation | question_html }}</div>{% endif %}
+    </article>
+  {% endfor %}
+  </div>
+  <div class="portal-card rv-empty" id="rvEmpty"{% if rows|selectattr('state', 'in', ['wrong', 'skipped'] if show == 'todo' else ([show] if show != 'all' else ['wrong', 'skipped', 'correct']))|list %} hidden{% endif %}>
+    <div><i class="fas fa-circle-check"></i></div>
+    <b>Nothing here for {{ subject.name }}.</b>
+    <p class="p-muted" style="margin:.3rem 0 0">Pick another filter or subject above.</p>
+  </div>
+
+  <div class="rv-foot">
+    <a href="{{ url_for('mock_jamb_portal.portal_done', exam_id=exam.id) }}" class="p-btn ghost"><i class="fas fa-arrow-left"></i> Back to my result</a>
+    <a href="{{ url_for('mock_jamb_portal.study_subject', subject_id=sid) }}" class="p-btn"><i class="fas fa-book-open-reader"></i> Practise {{ subject.name }}</a>
+  </div>
+</div>
+<script nonce="{{ csp_nonce }}">
+// Switch filters on the spot (no page load); the links still work without script.
+(function(){
+  var bar = document.querySelector('.rv-filter'), list = document.getElementById('rvList'), empty = document.getElementById('rvEmpty');
+  if(!bar || !list) return;
+  function apply(show){
+    var shown = 0;
+    list.querySelectorAll('.rv-q').forEach(function(q){
+      var s = q.dataset.state, on = show === 'all' || show === s || (show === 'todo' && s !== 'correct');
+      q.hidden = !on; if(on) shown++;
+    });
+    empty.hidden = shown > 0;
+    bar.querySelectorAll('a').forEach(function(a){ a.classList.toggle('on', a.dataset.show === show); });
+    document.querySelectorAll('.rv-tabs a').forEach(function(a){ try { var u = new URL(a.href); u.searchParams.set('show', show); a.href = u.toString(); } catch(e){} });
+  }
+  bar.addEventListener('click', function(e){
+    var a = e.target.closest('a[data-show]'); if(!a) return;
+    e.preventDefault(); apply(a.dataset.show);
+    try { history.replaceState(null, '', a.href); } catch(err){}
+  });
+})();
+</script>
+{% if show_math %}{% include 'mock_jamb/_mathjax.html' %}{% endif %}
+{% endblock %}

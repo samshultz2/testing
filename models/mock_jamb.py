@@ -33,6 +33,9 @@ class MockJAMBExam(db.Model):
     # Comma-separated SchoolClass names allowed to sit online. Empty/NULL = the
     # graduating SSS3 class only (the JAMB cohort) — the default.
     eligible_levels = db.Column(db.String(200))
+    # When students may see the correct answers after submitting:
+    # 'submit' straight away (default), 'closed' once the sitting is closed, 'off' never.
+    review_mode = db.Column(db.String(10), default='submit', server_default='submit')
     description = db.Column(db.Text)
     created_at = db.Column(db.DateTime, default=datetime.now)
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
@@ -53,6 +56,19 @@ class MockJAMBExam(db.Model):
         ordinal = ordinals.get(self.exam_number, f'{self.exam_number}th')
         return f"{ordinal} Mock JAMB"
     
+    REVIEW_MODES = (('submit', 'Straight after they submit'),
+                    ('closed', 'Only after I close the sitting'),
+                    ('off', 'Never'))
+
+    def answers_visible(self):
+        """May a student who has submitted see the correct answers now?"""
+        mode = (self.review_mode or 'submit')
+        if mode == 'off':
+            return False
+        if mode == 'closed':
+            return not self.is_published
+        return True
+
     @property
     def student_count(self):
         return self.results.count()

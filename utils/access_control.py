@@ -1071,7 +1071,7 @@ _SUBSECTION_ENDPOINTS = {
         # 'bulk_entry' would collide with existing 'results.*' entries above.
         'mock_jamb_exam_view': {'mock_jamb.index', 'mock_jamb.view_exam'},
         'mock_jamb_exam_create': {'mock_jamb.create_exam'},
-        'mock_jamb_exam_edit': {'mock_jamb.edit_exam', 'mock_jamb.toggle_publish'},
+        'mock_jamb_exam_edit': {'mock_jamb.edit_exam', 'mock_jamb.toggle_publish', 'mock_jamb.set_review_mode'},
         'mock_jamb_exam_delete': {'mock_jamb.delete_exam'},
         'mock_jamb_results_create': {'mock_jamb.add_result', 'mock_jamb.bulk_entry'},
         'mock_jamb_results_edit': {'mock_jamb.edit_result'},

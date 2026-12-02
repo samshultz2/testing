@@ -103,6 +103,8 @@
 .mq-sit .st small{display:block;font-size:.8rem;color:var(--text-secondary);line-height:1.5;margin-top:.15rem}
 .mq-sit form{display:flex;gap:.5rem;align-items:flex-end;flex-wrap:wrap;margin:0}
 .mq-sit .fld{display:flex;flex-direction:column;gap:.2rem}
+.mq-sit .fld select{height:40px;border:1.5px solid var(--border-color);border-radius:10px;padding:0 .55rem;font:inherit;font-size:.86rem;background:var(--bg-card);color:var(--text-primary);max-width:100%}
+.mq-sit form.mq-review{flex-basis:100%;padding-top:.7rem;border-top:1px dashed var(--border-color)}
 .mq-sit .fld label{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted)}
 .mq-sit .fld input{width:6.5rem;border:1px solid var(--border-color);border-radius:11px;padding:.5rem .6rem;background:var(--bg-card);color:var(--text-primary);font:inherit;font-size:.88rem}
 .mq-info{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;border:1px solid color-mix(in srgb,var(--primary) 30%,var(--border-color));background:color-mix(in srgb,var(--primary) 6%,var(--bg-card));border-radius:16px;padding:.75rem 1rem;font-size:.85rem;color:var(--text-secondary)}
@@ -140,6 +142,12 @@
       <div class="fld"><label for="mqDur">Minutes</label><input id="mqDur" type="number" name="duration_minutes" value="{{ exam.duration_minutes or 120 }}" min="5" max="300"></div>
       <div class="fld"><label for="mqQps" title="Draw this many random questions per subject for each student (blank = all). Use of English is always 60.">Q / subject</label><input id="mqQps" type="number" name="questions_per_subject" value="{{ exam.questions_per_subject or '' }}" min="1" placeholder="all"></div>
       <button class="rs-btn {{ 'ghost danger' if exam.is_published else 'primary' }}"><i class="fas fa-{{ 'lock' if exam.is_published else 'play' }}" aria-hidden="true"></i> {{ 'Close sitting' if exam.is_published else 'Publish & open' }}</button>
+    </form>
+    <form method="post" action="{{ url_for('mock_jamb.set_review_mode', exam_id=exam.id) }}" class="mq-review">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <div class="fld"><label for="mqRev" title="After submitting, students see each question, their answer and the correct answer">Students see the answers</label>
+        <select id="mqRev" name="review_mode">{% for v, l in exam.REVIEW_MODES %}<option value="{{ v }}" {{ 'selected' if (exam.review_mode or 'submit') == v }}>{{ l }}</option>{% endfor %}</select></div>
+      <button class="rs-btn ghost"><i class="fas fa-check" aria-hidden="true"></i> Save</button>
     </form>
     {% endif %}
   </section>

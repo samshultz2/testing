@@ -3626,6 +3626,21 @@ def exam_blueprint(exam_id):
                                  'self': url_for('mock_jamb.exam_blueprint', exam_id=exam.id)})
 
 
+@mock_jamb_bp.route('/exam/<int:exam_id>/review-mode', methods=['POST'])
+@login_required
+@csrf_protect
+def set_review_mode(exam_id):
+    """When students may see the correct answers after submitting this mock."""
+    exam = db.get_or_404(MockJAMBExam, exam_id)
+    require_branch_access(exam.branch_id)
+    mode = request.form.get('review_mode')
+    if mode in dict(MockJAMBExam.REVIEW_MODES):
+        exam.review_mode = mode
+        db.session.commit()
+        flash('Answer review: ' + dict(MockJAMBExam.REVIEW_MODES)[mode].lower() + '.', 'success')
+    return redirect(url_for('mock_jamb.questions', exam_id=exam_id))
+
+
 @mock_jamb_bp.route('/exam/<int:exam_id>/publish', methods=['POST'])
 @login_required
 @csrf_protect
@@ -4056,7 +4071,78 @@ def portal_done(exam_id):
         result = MockJAMBResult.query.filter_by(student_id=student.id, mock_exam_id=exam_id).first()
         stats, prev = _portal_done_stats(exam, student, att)
         return render_template('mock_jamb/portal_done.html', exam=exam, student=student,
-                               attempt=att, result=result, stats=stats, prev=prev)
+                               attempt=att, result=result, stats=stats, prev=prev,
+                               can_review=exam.answers_visible())
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/<int:exam_id>/review')
+def portal_review(exam_id):
+    """After submitting: every question the student was served, in the order
+    and option order they saw, with their pick and the correct answer (plus the
+    explanation where there is one). One subject per page and, by default, only
+    the questions to look at again (wrong or not answered) — light on a slow
+    connection. Only the candidate's own submitted paper, and only when the mock
+    allows it (straight away / after the sitting closes / never)."""
+    from routes.cbt import cbt_login_required, _current_student
+    @cbt_login_required
+    def _inner():
+        from models import MockJAMBAttempt
+        from utils.mock_jamb_sitting import sitting_payload, subject_ids_for_attempt
+        student = _current_student()
+        exam = db.session.get(MockJAMBExam, exam_id)
+        att = (MockJAMBAttempt.query.filter_by(mock_exam_id=exam_id, student_id=student.id).first()
+               if (exam and student) else None)
+        if not att or att.status != 'Submitted':
+            return redirect(url_for('mock_jamb_portal.portal_done', exam_id=exam_id) if att
+                            else url_for('mock_jamb_portal.portal_list'))
+        if not exam.answers_visible():
+            flash('Your teacher will open the answers for this mock later.' if exam.review_mode == 'closed'
+                  else 'Answers for this mock are not shown.', 'info')
+            return redirect(url_for('mock_jamb_portal.portal_done', exam_id=exam_id))
+        subject_ids = subject_ids_for_attempt(exam, student, att)
+        if not subject_ids:
+            return redirect(url_for('mock_jamb_portal.portal_done', exam_id=exam_id))
+        sid = request.args.get('s', type=int)
+        if sid not in subject_ids:
+            sid = subject_ids[0]
+        show = request.args.get('show') if request.args.get('show') in ('todo', 'wrong', 'skipped', 'correct', 'all') else 'todo'
+        # Every subject's counts first: they read the whole paper, so building one
+        # subject below can never leave a one-subject paper behind on an old
+        # attempt saved before papers were cached.
+        stats, _prev = _portal_done_stats(exam, student, att)
+        payload = sitting_payload(exam, [sid], att)[0]
+        picks = {a.question_id: (a.selected_option or None) for a in att.answers}
+        rows, n = [], 0
+
+        def row(qd, passage=None):
+            nonlocal n
+            n += 1
+            q = qd['q']
+            pick = picks.get(q.id)
+            right = (q.correct_option or '').upper()
+            state = 'skipped' if not pick else ('correct' if pick == right else 'wrong')
+            opts = [{'label': 'ABCDE'[i], 'text': text, 'pick': letter == pick, 'right': letter == right}
+                    for i, (letter, text) in enumerate(qd['options'])]
+            shown_right = next((o['label'] for o in opts if o['right']), None)
+            shown_pick = next((o['label'] for o in opts if o['pick']), None)
+            rows.append({'n': n, 'q': q, 'state': state, 'options': opts, 'passage': passage,
+                         'right': shown_right, 'pick': shown_pick})
+
+        for g in payload['groups']:
+            for qd in g['questions']:
+                row(qd, g['passage'])
+        for qd in payload['standalone']:
+            row(qd)
+        counts = {k: sum(1 for r in rows if r['state'] == k) for k in ('correct', 'wrong', 'skipped')}
+        db.session.expire(att, ['paper'])     # read-only page: never save a rebuilt paper here
+        from models import Subject
+        tabs = [(x.id, x.name) for x in Subject.query.filter(Subject.id.in_(subject_ids)).all()]
+        tabs.sort(key=lambda t: subject_ids.index(t[0]))
+        show_math = _payload_has_math([payload])
+        return render_template('mock_jamb/portal_review.html', exam=exam, student=student, rows=rows,
+                               counts=counts, tabs=tabs, sid=sid, subject=payload['subject'], show=show,
+                               stats=stats, show_math=show_math)
     return _inner()
 
 

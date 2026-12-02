@@ -52,6 +52,7 @@ def ensure_mock_jamb_schema():
             'source_mode': "VARCHAR(10) DEFAULT 'bank'",
             'eligible_levels': 'VARCHAR(200)',
             'extra_bodies': 'VARCHAR(40)',
+            'review_mode': "VARCHAR(10) DEFAULT 'submit'",
         }
         for col, ddl in add.items():
             if col not in ex:
