@@ -5844,15 +5844,18 @@ KIT_APK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 def _offline_page(exam, summary=None, qr_text=''):
     from models import MockJAMBOfflinePackage
-    from utils.mock_jamb_offline import eligible_students
+    from utils.mock_jamb_offline import eligible_students, eligibility_summary
     pkgs = (MockJAMBOfflinePackage.query.filter_by(mock_exam_id=exam.id)
             .order_by(MockJAMBOfflinePackage.id.desc()).limit(10).all())
     try:
         n_eligible = len(eligible_students(exam))
+        for_classes, for_session = eligibility_summary(exam)
     except Exception:
-        n_eligible = None
+        db.session.rollback()
+        n_eligible, for_classes, for_session = None, [], ''
     return render_template('mock_jamb/offline.html', exam=exam, packages=pkgs, n_eligible=n_eligible,
                            summary=summary, qr_text=qr_text, kit_ready=os.path.isfile(KIT_APK),
+                           for_classes=for_classes, for_session=for_session,
                            index_url=url_for('mock_jamb.index'))
 
 

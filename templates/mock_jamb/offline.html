@@ -59,6 +59,7 @@ textarea.of-in{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-siz
       <p>Every student's own paper, drawn as it would be online, in one file. It has no answers in it. Download it on the phone that runs the kit, while you have data.</p>
       <div class="of-stat">
         <span>{{ n_eligible if n_eligible is not none else '?' }} student{{ '' if n_eligible == 1 else 's' }} can sit it</span>
+        <a href="{{ url_for('mock_jamb.exam_blueprint', exam_id=exam.id) }}" style="text-decoration:none;color:inherit"><span>{{ for_classes|join(', ') if for_classes else 'No class set' }}{% if for_session %} · {{ for_session }}{% endif %}</span></a>
         <span>{{ exam.duration_minutes or 120 }} minutes</span>
       </div>
       {% if can_pkg %}
@@ -67,7 +68,7 @@ textarea.of-in{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-siz
         <button class="rs-btn primary"><i class="fas fa-box-archive" aria-hidden="true"></i> Download package</button>
       </form>
       {% endif %}
-      <p class="of-note"><i class="fas fa-circle-info" aria-hidden="true"></i><span>Students need a portal password to log in. Each download draws fresh papers, so load the newest one into the kit. Only students who are in a class allowed to sit this mock are included.</span></p>
+      <p class="of-note"><i class="fas fa-circle-info" aria-hidden="true"></i><span>Only students enrolled in {{ for_classes|join(' or ') if for_classes else 'the mock\'s classes' }} in {{ for_session or 'this mock\'s session' }} who have a portal password are included. To change the classes, use the mock's Paper blueprint page (Who can sit it). Each download draws fresh papers, so load the newest one into the kit.</span></p>
     </section>
 
     <section class="of-card of-wide" aria-labelledby="of3">

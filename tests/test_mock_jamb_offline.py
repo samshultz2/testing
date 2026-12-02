@@ -9,7 +9,7 @@ import zipfile
 
 import pytest
 
-from tests.conftest import auth_csrf
+from tests.conftest import auth_csrf, enroll_sss3
 from tests.test_mock_jamb_sitting_save import _setup
 
 
@@ -27,7 +27,14 @@ def mock(app):
                                             correct_option='ABCDA'[i], marks=1))
         db.session.commit()
         st = Student.query.filter_by(student_id=sid).one()
-        return {'exam': exid, 'student': st.id, 'sid': sid, 'subject': q0.subject_id}
+        stid, subj = st.id, q0.subject_id
+    enroll_sss3(app, stid)
+    with app.app_context():
+        from models import MockJAMBExam
+        from utils.helpers import get_active_term
+        db.session.get(MockJAMBExam, exid).session_id = get_active_term().session_id
+        db.session.commit()
+        return {'exam': exid, 'student': stid, 'sid': sid, 'subject': subj}
 
 
 def _package(auth_client, exid):
@@ -165,3 +172,49 @@ def test_js_and_python_signatures_agree(app):
           "process.stdout.write(c.KitCrypto.hmac16('%s','n1|42|100|200|AB-C'))" % key)
     out = subprocess.run(['node', '-e', js], capture_output=True, text=True, cwd=app.root_path).stdout
     assert out == sign(key, 'n1', 42, 100, 200, 'AB-C')
+
+
+def test_only_the_mocks_classes_in_its_session(app, mock):
+    """The package holds only students enrolled, in the mock's session, in a
+    class allowed to sit it — not everyone the lenient online check lets in."""
+    from models import (db, Student, SchoolClass, ClassArm, ClassArmAssignment, StudentEnrollment, Term,
+                        AcademicSession, MockJAMBExam)
+    from utils.helpers import get_active_term
+    from utils.mock_jamb_offline import eligible_students
+    tag = uuid.uuid4().hex[:5]
+    with app.app_context():
+        term = get_active_term()
+        exam = db.session.get(MockJAMBExam, mock['exam'])
+
+        def stu(n):
+            st = Student(first_name=n, surname='T' + tag, student_id=n + tag, gender='Male', is_active=True)
+            st.set_portal_password('pw'); db.session.add(st); db.session.flush()
+            return st
+
+        def enrol(st, cls, t):
+            arm = ClassArm.query.first()
+            caa = (ClassArmAssignment.query.filter_by(class_id=cls.id, term_id=t.id).first()
+                   or ClassArmAssignment(class_id=cls.id, arm_id=arm.id, term_id=t.id))
+            db.session.add(caa); db.session.flush()
+            db.session.add(StudentEnrollment(student_id=st.id, class_arm_assignment_id=caa.id, is_active=True))
+
+        sss2 = SchoolClass.query.filter_by(name='SSS2').first() or SchoolClass(name='SSS2', level=5)
+        db.session.add(sss2); db.session.flush()
+        sss3 = SchoolClass.query.filter_by(name='SSS3').one()
+        old_s = AcademicSession(name='OLD-' + tag); db.session.add(old_s); db.session.flush()
+        old_t = Term(session_id=old_s.id, term_number=1, name='First Term'); db.session.add(old_t); db.session.flush()
+        a, b, c, d = stu('Unplaced'), stu('Junior'), stu('Graduated'), stu('Current')
+        enrol(b, sss2, term)                    # wrong class
+        enrol(c, sss3, old_t)                   # SSS3, but another session
+        enrol(d, sss3, term)                    # the right one
+        db.session.commit()
+        ids = {s.id for s in eligible_students(exam)}
+        assert d.id in ids and mock['student'] in ids
+        assert not ids & {a.id, b.id, c.id}
+        # choosing SSS2 on the mock switches the package to SSS2
+        exam.eligible_levels = 'SSS2'
+        db.session.commit()
+        ids = {s.id for s in eligible_students(exam)}
+        assert b.id in ids and d.id not in ids
+        exam.eligible_levels = None
+        db.session.commit()

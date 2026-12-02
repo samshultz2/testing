@@ -68,20 +68,44 @@ def sign(key_hex, nonce, student_db_id, started, submitted, answers):
 # ---------------------------------------------------------------------------
 
 def eligible_students(exam):
-    """Active students who may sit this mock and can log in to the portal."""
-    from models import Student
-    from utils.mock_jamb_sitting import student_eligible
-    rows = (Student.query.filter(Student.is_active.is_(True), Student.portal_password_hash.isnot(None))
-            .order_by(Student.surname, Student.first_name).all())
+    """Students who may sit this mock offline: active, with a portal password,
+    and enrolled — in a term of the mock's academic session — in one of the
+    classes the mock allows (SSS3 unless the mock names others).
+
+    Stricter than the online sitting, which lets a student with no placement
+    in the current term through so a misconfigured term never locks a class
+    out: a package must hold exactly the class(es) sitting it."""
+    from models import Student, StudentEnrollment, ClassArmAssignment, Term
+    from utils.mock_jamb_sitting import eligible_class_ids
+    class_ids = eligible_class_ids(exam)
+    if not class_ids:
+        return []
+    q = (Student.query
+         .join(StudentEnrollment, StudentEnrollment.student_id == Student.id)
+         .join(ClassArmAssignment, StudentEnrollment.class_arm_assignment_id == ClassArmAssignment.id)
+         .join(Term, ClassArmAssignment.term_id == Term.id)
+         .filter(Student.is_active.is_(True), Student.portal_password_hash.isnot(None),
+                 StudentEnrollment.is_active.is_(True),
+                 ClassArmAssignment.class_id.in_(class_ids),
+                 Term.session_id == exam.session_id))
+    if hasattr(Student, 'deleted_at'):
+        q = q.filter(Student.deleted_at.is_(None))
     out = []
-    for st in rows:
-        if getattr(st, 'deleted_at', None):
-            continue
+    for st in q.distinct().order_by(Student.surname, Student.first_name).all():
         if exam.branch_id and getattr(st, 'branch_id', None) and st.branch_id != exam.branch_id:
             continue
-        if student_eligible(exam, st):
-            out.append(st)
+        out.append(st)
     return out
+
+
+def eligibility_summary(exam):
+    """(class names the mock is for, session name) for the page."""
+    from models import SchoolClass
+    from utils.mock_jamb_sitting import eligible_class_ids
+    ids = eligible_class_ids(exam)
+    names = [c.name for c in SchoolClass.query.filter(SchoolClass.id.in_(ids or [-1])).order_by(SchoolClass.name)]
+    sess = getattr(exam, 'session', None)
+    return names, (sess.name if sess else '')
 
 
 def _draw(exam, student, pool):
@@ -184,8 +208,9 @@ def build_package(exam, user_id=None):
     from utils.mock_jamb_sitting import exam_subject_pool
     students = eligible_students(exam)
     if not students:
-        raise ValueError('No students can sit this mock offline: they need a portal password '
-                         'and to be in a class allowed to sit it.')
+        raise ValueError('No students can sit this mock offline. They need a portal password and to be '
+                         'enrolled, in this mock\'s session, in a class allowed to sit it (SSS3 unless '
+                         'you chose other classes on the mock).')
     pool = exam_subject_pool(exam)
     nonce = secrets.token_hex(12)
     papers, skipped = {}, []
