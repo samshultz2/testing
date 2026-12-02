@@ -64,12 +64,23 @@
                  'equation': '', 'equation*': ''};
   var MATH_ENV = /\\begin\{(align\*?|aligned|gather\*?|gathered|equation\*?|eqnarray\*?|multline\*?|split|cases|array|matrix|pmatrix|bmatrix|Bmatrix|vmatrix|Vmatrix|smallmatrix)\}([\s\S]*?)\\end\{\1\}/g;
   var LIST_ENV = /\\begin\{(itemize|enumerate)\}((?:(?!\\begin\{(?:itemize|enumerate)\})[\s\S])*?)\\end\{\1\}[ \t]*\n?/g;
+  // \\ / \newline outside maths and the saved [br] mark: a line break (utils.latex_wrap.line_breaks)
+  function lineBreaks(t) {
+    if (t.indexOf('\\') < 0 && t.indexOf('[br]') < 0) return t;
+    return t.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\\begin\{([a-zA-Z*]+)\}[\s\S]*?\\end\{\2\})/).map(function (part, i, arr) {
+      if (part === undefined) return '';
+      if (/^\\[\(\[]/.test(part) || /^\\begin\{/.test(part)) return part;          // maths: \\ is a row break
+      if (i > 0 && arr[i - 1] !== undefined && /^\\begin\{/.test(arr[i - 1]) && /^[a-zA-Z*]+$/.test(part)) return '';
+      return part.replace(/[ \t]*(?:\\\\|\\newline\b|\\linebreak\b)[ \t]*\n?/g, '\n').replace(/\[br\]/g, '\n');
+    }).join('');
+  }
   function envBlocks(t) {
     // $…$ / $$…$$ are saved as \( … \) / \[ … \] (utils.latex_wrap.dollars); a price like "$5" is left alone
     if (t.indexOf('$') >= 0) {
       t = t.replace(/\$\$([\s\S]+?)\$\$/g, '\\[$1\\]')
            .replace(/(^|[^\\$])\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)/g, '$1\\($2\\)');
     }
+    t = lineBreaks(t);
     if (t.indexOf('\\begin') < 0) return t;
     t = t.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/).map(function (part, i) {
       if (i % 2) return part;

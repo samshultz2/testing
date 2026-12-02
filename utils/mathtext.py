@@ -56,6 +56,9 @@ def question_html(text):
     if '\\begin' in s:
         from utils.latex_wrap import latex_blocks
         s = latex_blocks(s)
+    if '\\' in s:
+        from utils.latex_wrap import line_breaks
+        s = line_breaks(s)            # \\ / \newline outside maths: a line break
     if '[*]' in s and _LISTS.search(s):
         out, pos = [], 0
         for m in _LISTS.finditer(s):
@@ -87,6 +90,7 @@ def _inline_html(text):
     html = _UNDERLINE.sub(r"<u>\1</u>", "".join(out))
     html = _scripts(html)
     html = _IMG.sub(_img_tag, html)
+    html = html.replace('[br]', '<br>')
     return Markup(_BOLD.sub(r"<b>\1</b>", html))
 
 

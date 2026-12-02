@@ -174,7 +174,7 @@
     <div class="form-group"><label class="form-label">Question <span class="required">*</span></label>
         {% if not passage_id %}<div class="mx-wrap">{% with tid='qtext_exam_new', mx=math_editor %}{% include 'cbt/_math_toolbar.html' %}{% endwith %}</div>
         <textarea name="question_text" id="qtext_exam_new" class="form-control" rows="3" required></textarea>
-        <small class="mx-help">Type words normally; tap a button to build a formula where your cursor is (question or the option you clicked last). <kbd>Ctrl</kbd>+<kbd>M</kbd> starts a blank formula; type <code>/</code> for a fraction, <code>^</code> for a power, <code>_</code> for a subscript.</small>
+        <small class="mx-help">Type words normally; tap a button to build a formula where your cursor is (question or the option you clicked last). <kbd>Ctrl</kbd>+<kbd>M</kbd> starts a blank formula; type <code>/</code> for a fraction, <code>^</code> for a power, <code>_</code> for a subscript. For a new line press <kbd>Enter</kbd>, or type <code>\\</code> or <code>\newline</code>.</small>
         {% else %}<textarea name="question_text" class="form-control" rows="2" required></textarea>{% endif %}</div>
     <div class="opt-grid">
         <input type="text" name="option_a" class="form-control" placeholder="Option A" aria-label="Option A" data-math-target="Option A" data-letter="A">

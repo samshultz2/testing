@@ -31,7 +31,7 @@ those which who whom whose what when where why how as than then there their they
 not no do does did can could will would shall should may might must if into onto about over under between among
 following correct statement statements true false best option options above below each any all most least one two
 given find calculate determine value values what's whats following:""".split())
-_MARK = re.compile(r"\[(/?)(b|u)\]|\[img:[^\]]*\]|\\\(|\\\)|\\\[|\\\]|\$")
+_MARK = re.compile(r"\[br\]|\[(/?)(b|u)\]|\[img:[^\]]*\]|\\\(|\\\)|\\\[|\\\]|\$")
 _TOKEN = re.compile(r"[a-z]+|\d+(?:\.\d+)?")
 _TRIVIAL_ANSWERS = {'all of the above', 'none of the above', 'a and b', 'b and c', 'a and c', 'i and ii',
                     'i ii and iii', 'ii and iii', 'i and iii', 'true', 'false', 'yes', 'no'}

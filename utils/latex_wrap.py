@@ -224,8 +224,28 @@ def _text_chunk(s):
         pos = end
     out.append(s[pos:])
     s = ''.join(out)
-    s = _ESC.sub(r'\1', s).replace('\\\\', '\n')
+    s = _ESC.sub(r'\1', s)
+    s = _BREAK.sub('[br]', s)          # \\ or \newline: a line break the teacher asked for
     return re.sub(r'(?<=\S) {2,}(?=\S)', ' ', s)
+
+
+_BREAK = re.compile(r"[ \t]*(?:\\\\|\\newline\b|\\linebreak\b)[ \t]*\n?")
+
+
+def line_breaks(text):
+    """``\\\\`` / ``\\newline`` outside maths → ``[br]`` (inside maths ``\\\\`` is a row
+    break and is left alone). For text shown without being saved through
+    :func:`normalize` first (Mock JAMB pages)."""
+    if not text or '\\' not in str(text):
+        return text
+    s = str(text)
+    out, pos = [], 0
+    for m in _DELIM.finditer(s):
+        out.append(_BREAK.sub('[br]', s[pos:m.start()]))
+        out.append(m.group(0))
+        pos = m.end()
+    out.append(_BREAK.sub('[br]', s[pos:]))
+    return ''.join(out)
 
 
 # ---------------------------------------------------------------------------
@@ -304,6 +324,8 @@ _LIST_MARK = re.compile(r"\n?\[(ul|ol)(-plain)?\](.*?)\[/\1\]\n?", re.S)
 def lists_text(text):
     """``[ul]…[/ul]`` / ``[ol]…[/ol]`` list marks as plain lines ("• item",
     "1. item") — for the PDF / image paper and other plain-text output."""
+    if text and '[br]' in str(text):
+        text = str(text).replace('[br]', '\n')
     if not text or '[*]' not in str(text):
         return text
 

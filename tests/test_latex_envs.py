@@ -97,3 +97,24 @@ def test_mock_question_tidied_on_save(app, auth_client):
         assert q.question_text == '[b]Find[/b] \\(x\\) if:\n[ul][*]\\(2x = 4\\)[/ul]'
         assert q.option_a == '\\(2\\)' and q.option_b == '\\(\\frac{1}{2}\\)' and q.option_c == '4'
         db.session.delete(q); db.session.commit()
+
+
+def test_newline_commands_are_line_breaks():
+    """\\\\ and \\newline (and Enter in the editor, saved as [br]) start a new line
+    on every page; inside maths \\\\ stays a row break; plain new lines in
+    imported text are not forced."""
+    from utils.latex_wrap import line_breaks
+    assert normalize('Line one \\\\ Line two') == 'Line one[br]Line two'
+    assert normalize('First\\newline Second') == 'First[br]Second'
+    assert normalize('Given \\(x\\) \\\\ find \\(y\\)') == 'Given \\(x\\)[br]find \\(y\\)'
+    assert normalize('\\[a \\\\ b\\]') == '\\[a \\\\ b\\]'                         # a matrix row, not a line break
+    n = normalize('\\begin{align*} a&=b \\\\ c&=d \\end{align*} then \\\\ done')
+    assert '\\\\ c&=d' in n and n.endswith('then[br]done') and normalize(n) == n
+    for page in (str(question_html('Line one \\\\ Line two')), str(cbt_html('Line one \\\\ Line two')),
+                 str(question_html('saved[br]text'))):
+        assert '<br>' in page and '\\\\' not in page and '[br]' not in page
+    assert '<br>' not in str(question_html('scanned\ntext'))                     # stray line breaks: unchanged
+    assert line_breaks('\\(a \\\\ b\\) x \\\\ y') == '\\(a \\\\ b\\) x[br]y'
+    assert lists_text('one[br]two') == 'one\ntwo'                                  # PDF paper
+    from utils.cbt_paper import wrap_bare
+    assert wrap_bare('Line one \\\\ Line two') == 'Line one\nLine two'

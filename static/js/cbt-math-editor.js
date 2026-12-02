@@ -83,6 +83,15 @@
   // Text with [b]…[/b] / [u]…[/u] marks → text nodes and <b>/<u> elements.
   var MARK = /\[(b|u)\]([\s\S]*?)\[\/\1\]/g;
   function markedNodes(text) {
+    // [br] (saved from \\, \newline or Enter) is a line break the teacher asked for
+    if (text.indexOf('[br]') !== -1) {
+      var all = [];
+      text.split('[br]').forEach(function (piece, i) {
+        if (i) all.push(document.createElement('br'));
+        all = all.concat(markedNodes(piece));
+      });
+      return all;
+    }
     var out = [], pos = 0, m;
     MARK.lastIndex = 0;
     while ((m = MARK.exec(text))) {
@@ -114,7 +123,9 @@
         var v = chipLatex(n);
         if (v) s += n.dataset.display ? '\\[' + v + '\\]' : '\\(' + v + '\\)';
       } else if (n.nodeName === 'BR') {
-        s += '\n';
+        // Enter: a real line break on every page (plain new lines in imported
+        // text are not shown, so they don't break questions up)
+        s += !multiline ? ' ' : (n.hasAttribute('data-soft') ? '\n' : '[br]');
       } else if (n.nodeName === 'B' || n.nodeName === 'STRONG' || n.nodeName === 'U') {
         var inner = serialize(n, multiline);
         var tag = n.nodeName === 'U' ? 'u' : 'b';
@@ -580,12 +591,29 @@
     ed._mrRange = r.cloneRange();
   }
 
+  // Enter: a real <br> (execCommand('insertLineBreak') can insert a plain new-line
+  // character instead, which pages don't show), caret placed after it.
+  function insertBreak(ed) {
+    var sel = window.getSelection();
+    if (!sel.rangeCount) return;
+    var r = sel.getRangeAt(0);
+    if (!ed.contains(r.startContainer)) return;
+    r.deleteContents();
+    var br = document.createElement('br');
+    var after = document.createTextNode('\u200b');   // somewhere for the caret (stripped when saved)
+    r.insertNode(after); r.insertNode(br);
+    var nr = document.createRange(); nr.setStart(after, 1); nr.collapse(true);
+    sel.removeAllRanges(); sel.addRange(nr);
+  }
+
   function fill(ed, text) {
     ed.innerHTML = '';
     parse(text).forEach(function (p) {
       if (p.t === 'text') {
         p.v.split('\n').forEach(function (line, i) {
-          if (i) ed.appendChild(document.createElement('br'));
+          // a plain new line already in the text (often from an import) stays a plain
+          // new line when saved; only Enter / \\ / [br] become a forced line break
+          if (i) { var soft = document.createElement('br'); soft.setAttribute('data-soft', ''); ed.appendChild(soft); }
           if (line) markedNodes(line).forEach(function (n) { ed.appendChild(n); });
         });
       } else {
@@ -813,7 +841,7 @@
       if (ev.key === 'Enter') {
         if ((ev.ctrlKey || ev.metaKey)) return;  // form shortcut (Ctrl+Enter = add)
         ev.preventDefault();
-        if (multi) { document.execCommand('insertLineBreak'); saveRange(ed); sync(ed); }
+        if (multi) { insertBreak(ed); saveRange(ed); sync(ed); }
         return;
       }
       if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'm' || ev.key === 'M')) {
