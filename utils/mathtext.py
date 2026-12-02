@@ -36,9 +36,37 @@ def _render_table(body):
     return "".join(out)
 
 
+_LISTS = re.compile(r"\[(ul|ol)(-plain)?\](.*?)\[/\1\]\n?", re.S)
+_LIST_STYLE = 'margin:.35rem 0 .35rem 1.3rem;padding:0;line-height:1.55'
+
+
 def question_html(text):
     """Escape ``text`` for safe display, rendering any ``[table: …]`` marker as a
-    real HTML table and leaving ``\\( … \\)`` maths for MathJax. Returns Markup."""
+    real HTML table and leaving ``\\( … \\)`` maths for MathJax. LaTeX maths
+    environments (align*, cases, matrices …) become display maths and
+    itemize / enumerate become real lists. Returns Markup."""
+    if not text:
+        return Markup("")
+    s = str(text)
+    if '\\begin' in s:
+        from utils.latex_wrap import latex_blocks
+        s = latex_blocks(s)
+    if '[*]' in s and _LISTS.search(s):
+        out, pos = [], 0
+        for m in _LISTS.finditer(s):
+            out.append(str(_inline_html(s[pos:m.start()])))
+            tag, plain = m.group(1), m.group(2)
+            style = _LIST_STYLE + (';list-style:none;margin-left:.2rem' if plain
+                                   else ';list-style:%s outside' % ('decimal' if tag == 'ol' else 'disc'))
+            items = ''.join('<li>%s</li>' % question_html(it.strip()) for it in m.group(3).split('[*]')[1:])
+            out.append('<%s class="q-list" style="%s">%s</%s>' % (tag, style, items, tag))
+            pos = m.end()
+        out.append(str(_inline_html(s[pos:])))
+        return Markup(''.join(out))
+    return _inline_html(s)
+
+
+def _inline_html(text):
     if not text:
         return Markup("")
     # "[b)x[/b)": bold marks inside table cells that an earlier download saved

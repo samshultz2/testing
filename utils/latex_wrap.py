@@ -228,13 +228,113 @@ def _text_chunk(s):
     return re.sub(r'(?<=\S) {2,}(?=\S)', ' ', s)
 
 
+# ---------------------------------------------------------------------------
+# LaTeX environments: maths blocks (align*, cases, matrices …) and lists
+# (itemize / enumerate). Teachers paste these from Overleaf / ChatGPT.
+# ---------------------------------------------------------------------------
+
+_MATH_ENVS = ('align*', 'align', 'aligned', 'gather*', 'gather', 'gathered', 'equation*', 'equation',
+              'eqnarray*', 'eqnarray', 'multline*', 'multline', 'split', 'cases', 'array', 'matrix',
+              'pmatrix', 'bmatrix', 'Bmatrix', 'vmatrix', 'Vmatrix', 'smallmatrix')
+_MATH_ENV_RE = re.compile(r"\\begin\{(%s)\}(.*?)\\end\{\1\}" % '|'.join(re.escape(e) for e in _MATH_ENVS), re.S)
+HAS_ENV = re.compile(r"\\begin\{(?:%s|itemize|enumerate)\}" % '|'.join(re.escape(e) for e in _MATH_ENVS))
+_LIST_RE = re.compile(r"\\begin\{(itemize|enumerate)\}((?:(?!\\begin\{(?:itemize|enumerate)\}).)*?)\\end\{\1\}\s*", re.S)
+_NUMBERING = re.compile(r"\\(?:label\{[^{}]*\}|nonumber|notag)")
+# what each top-level environment becomes inside \[ … \] (MathJax draws these anywhere)
+_AS_DISPLAY = {'align': 'aligned', 'align*': 'aligned', 'gather': 'gathered', 'gather*': 'gathered',
+               'multline': 'gathered', 'multline*': 'gathered', 'equation': None, 'equation*': None,
+               'eqnarray': 'array}{rcl', 'eqnarray*': 'array}{rcl'}
+
+
+def _math_env(m):
+    env, body = m.group(1), _NUMBERING.sub('', m.group(2))
+    if env in _AS_DISPLAY:
+        inner = _AS_DISPLAY[env]
+        if inner is None:
+            return '\\[' + body.strip() + '\\]'
+        name = inner.split('}', 1)[0]
+        return '\\[\\begin{%s}%s\\end{%s}\\]' % (inner, body, name)
+    return '\\[\\begin{%s}%s\\end{%s}\\]' % (env, body, env)
+
+
+def _list_env(m):
+    kind = 'ol' if m.group(1) == 'enumerate' else 'ul'
+    items = []
+    for raw in re.split(r"\\item\b", m.group(2))[1:]:
+        # \item[(a)] — written straight after \item; never the app's [b] / [u] marks
+        lab = re.match(r"\[(?!/?[bu]\])([^\]]*)\]\s*", raw)
+        raw = raw.strip()
+        if lab:                               # \item[(a)] …: keep the teacher's own label
+            raw = lab.group(1) + ' ' + raw[lab.end():].strip()   # the label starts the item, so offsets match
+            kind = kind.split('-')[0] + '-plain'
+        items.append(raw.strip())
+    if not items:
+        return ''
+    tag = kind.split('-')[0]
+    plain = '-plain' if kind.endswith('plain') else ''
+    return '[%s%s]%s[/%s]' % (tag, plain, ''.join('[*]' + it for it in items), tag)
+
+
+def latex_blocks(text):
+    """LaTeX environments made displayable: maths blocks (align*, cases,
+    matrices …) outside \\( \\) / \\[ \\] become display maths MathJax always
+    draws, and itemize / enumerate become the app's ``[ul]…[/ul]`` /
+    ``[ol]…[/ol]`` list marks (items split by ``[*]``). Idempotent."""
+    if not text or '\\begin' not in str(text):
+        return text
+    s = str(text)
+    out, pos = [], 0
+    for m in _DELIM.finditer(s):                       # leave delimited maths alone
+        out.append(_MATH_ENV_RE.sub(_math_env, s[pos:m.start()]))
+        out.append(m.group(0))
+        pos = m.end()
+    out.append(_MATH_ENV_RE.sub(_math_env, s[pos:]))
+    s = ''.join(out)
+    for _ in range(4):                                  # innermost lists first (nesting)
+        s2 = _LIST_RE.sub(_list_env, s)
+        if s2 == s:
+            break
+        s = s2
+    return s
+
+
+_LIST_MARK = re.compile(r"\n?\[(ul|ol)(-plain)?\](.*?)\[/\1\]\n?", re.S)
+
+
+def lists_text(text):
+    """``[ul]…[/ul]`` / ``[ol]…[/ol]`` list marks as plain lines ("• item",
+    "1. item") — for the PDF / image paper and other plain-text output."""
+    if not text or '[*]' not in str(text):
+        return text
+
+    def one(m):
+        items = m.group(3).split('[*]')[1:]
+        if m.group(2):                                  # the teacher's own labels
+            lines = [it.strip() for it in items]
+        elif m.group(1) == 'ol':
+            lines = ['%d. %s' % (i, it.strip()) for i, it in enumerate(items, 1)]
+        else:
+            lines = ['• ' + it.strip() for it in items]
+        return '\n' + '\n'.join(lines) + '\n'
+    return _LIST_MARK.sub(one, str(text)).strip('\n')
+
+
 def normalize(text):
     """CBT question / option text made displayable everywhere: text-mode LaTeX
     commands become the app's ``[b]`` / ``[u]`` marks, then bare maths is
     wrapped in ``\\( … \\)``. Idempotent."""
     if not text or '\\' not in str(text):
         return text
-    s = str(text)
+    s = latex_blocks(str(text))           # \begin{align*} / itemize … first
+    # list marks are hard boundaries: maths never runs from one item into the next
+    return ''.join(part if _LIST_TOKEN.fullmatch(part) else _normalize_chunk(part)
+                   for part in _LIST_TOKEN.split(s) if part)
+
+
+_LIST_TOKEN = re.compile(r"(\[/?(?:ul|ol)(?:-plain)?\]|\[\*\])")
+
+
+def _normalize_chunk(s):
     out, pos = [], 0
     for m in _DELIM.finditer(s):
         out.append(_text_chunk(s[pos:m.start()]))

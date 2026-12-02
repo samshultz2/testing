@@ -57,6 +57,42 @@
     }
     if (pos < s.length) el.appendChild(document.createTextNode(s.slice(pos)));
   }
+  // LaTeX environments, as the server shows them (utils.latex_wrap.latex_blocks):
+  // align* / cases / matrices … become display maths, itemize / enumerate lines.
+  var ENV_MAP = {'align': 'aligned', 'align*': 'aligned', 'gather': 'gathered', 'gather*': 'gathered',
+                 'multline': 'gathered', 'multline*': 'gathered', 'eqnarray': 'array}{rcl', 'eqnarray*': 'array}{rcl',
+                 'equation': '', 'equation*': ''};
+  var MATH_ENV = /\\begin\{(align\*?|aligned|gather\*?|gathered|equation\*?|eqnarray\*?|multline\*?|split|cases|array|matrix|pmatrix|bmatrix|Bmatrix|vmatrix|Vmatrix|smallmatrix)\}([\s\S]*?)\\end\{\1\}/g;
+  var LIST_ENV = /\\begin\{(itemize|enumerate)\}((?:(?!\\begin\{(?:itemize|enumerate)\})[\s\S])*?)\\end\{\1\}[ \t]*\n?/g;
+  function envBlocks(t) {
+    if (t.indexOf('\\begin') < 0) return t;
+    t = t.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/).map(function (part, i) {
+      if (i % 2) return part;
+      return part.replace(MATH_ENV, function (m, env, body) {
+        body = body.replace(/\\(?:label\{[^{}]*\}|nonumber|notag)/g, '');
+        if (Object.prototype.hasOwnProperty.call(ENV_MAP, env)) {
+          var inner = ENV_MAP[env];
+          if (!inner) return '\\[' + body.trim() + '\\]';
+          return '\\[\\begin{' + inner + '}' + body + '\\end{' + inner.split('}')[0] + '}\\]';
+        }
+        return '\\[\\begin{' + env + '}' + body + '\\end{' + env + '}\\]';
+      });
+    }).join('');
+    for (var k = 0; k < 4 && LIST_ENV.test(t); k++) {
+      LIST_ENV.lastIndex = 0;
+      t = t.replace(LIST_ENV, function (m, kind, body) {
+        var n = 0;
+        return '\n' + body.split(/\\item\b/).slice(1).map(function (it) {
+          var lab = it.match(/^\[(?!\/?[bu]\])([^\]]*)\]\s*/);   // \item[(a)], never [b] / [u]
+          it = it.trim();
+          if (lab) { it = it.slice(it.indexOf(']') + 1).trim(); return lab[1] + ' ' + it; }
+          n++; return (kind === 'enumerate' ? n + '. ' : '• ') + it;
+        }).join('\n') + '\n';
+      });
+      LIST_ENV.lastIndex = 0;
+    }
+    return t.replace(/\n{3,}/g, '\n\n');
+  }
   // The explanation is tidied on save (utils.latex_wrap.normalize): a LaTeX
   // command typed without \( … \) — e.g. \frac{1}{8} — becomes maths. Show
   // it the same way here, so the preview matches what students will see.
@@ -80,10 +116,10 @@
     var text = ta.value.trim();
     var fields = Array.prototype.slice.call(form.querySelectorAll('[data-math-target]:not([data-math-explain])'));
     var why = box.querySelector('.mxp-why'), whyF = form.querySelector('[data-math-explain]');
-    if (why) { var wt = whyF ? whyF.value.trim() : ''; why.hidden = !wt; setMarked(why.lastElementChild, wrapBare(wt)); }
+    if (why) { var wt = whyF ? whyF.value.trim() : ''; why.hidden = !wt; setMarked(why.lastElementChild, wrapBare(envBlocks(wt))); }
     var any = text || fields.some(function (f) { return f.value.trim(); });
     empty.hidden = !!(any || !img.hidden); q.hidden = !text; opts.hidden = !any;
-    setMarked(q, text);
+    setMarked(q, envBlocks(text));
     var ok = correct();
     opts.innerHTML = '';
     fields.forEach(function (f) {
@@ -91,7 +127,7 @@
       var li = document.createElement('li');
       if (letter && letter === ok) li.className = 'ok';
       var l = document.createElement('span'); l.className = 'l'; l.textContent = letter;
-      var t = document.createElement('span'); setMarked(t, f.value.trim() || '—');
+      var t = document.createElement('span'); setMarked(t, envBlocks(f.value.trim()) || '—');
       li.appendChild(l); li.appendChild(t);
       if (letter && letter === ok) { var tag = document.createElement('span'); tag.className = 'ok-tag'; tag.textContent = 'Correct'; li.appendChild(tag); }
       opts.appendChild(li);

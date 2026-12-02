@@ -22,7 +22,12 @@ import os
 import re
 
 from utils.texbox import Fonts, typeset, Box
-from utils.latex_wrap import normalize as wrap_bare
+from utils.latex_wrap import normalize as _normalize, lists_text
+
+
+def wrap_bare(text):
+    """Question text ready for the paper: LaTeX made displayable, lists as lines."""
+    return lists_text(_normalize(text))
 
 PT_SIZES = {'s': 10.0, 'm': 11.0, 'l': 12.5}
 VERSIONS = ('paper', 'marked', 'key_end', 'key')

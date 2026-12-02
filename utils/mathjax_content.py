@@ -27,6 +27,10 @@ def has_math_markup(*texts, dollar_delims=True):
             continue
         if _LATEX_ESCAPES.search(t):
             return True
+        if '\\begin' in t:
+            from utils.latex_wrap import HAS_ENV
+            if HAS_ENV.search(t):              # align*, cases, matrices … (drawn as display maths)
+                return True
         if dollar_delims and _DOLLAR_DELIMS.search(t):
             return True
     return False
