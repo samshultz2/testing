@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <title>Mock JAMB</title>
-<link rel="stylesheet" href="/app/kit.css?v=8">
+<link rel="stylesheet" href="/app/kit.css?v=9">
 </head>
 <body class="st">
 <div id="app">
@@ -16,15 +16,29 @@
     <h1 id="lgExam">Mock JAMB</h1>
     <p id="lgSchool"></p>
   </div>
-  <form class="card" id="lgForm" autocomplete="off">
-    <label for="lgSid">Student ID</label>
-    <input id="lgSid" inputmode="text" autocapitalize="characters" required>
-    <label for="lgPw">Password</label>
-    <input id="lgPw" type="password" required>
-    <button class="btn" id="lgBtn">Log in and get my paper</button>
+  <form class="card" id="lgForm" autocomplete="off" novalidate>
+    <div id="lgPick" hidden>
+      <label for="lgFind">Find your name</label>
+      <input id="lgFind" placeholder="Type your name or Student ID" autocomplete="off" autocapitalize="words">
+      <ul class="names" id="lgNames" aria-label="Students"></ul>
+      <button type="button" class="link" id="lgManual">Type my Student ID instead</button>
+    </div>
+    <div class="who" id="lgWho" hidden>
+      <div><b id="lgWhoName"></b><small id="lgWhoSub"></small></div>
+      <button type="button" class="link" id="lgChange">Not you?</button>
+    </div>
+    <div id="lgSidWrap" hidden>
+      <label for="lgSid">Student ID</label>
+      <input id="lgSid" inputmode="text" autocapitalize="characters">
+    </div>
+    <div id="lgPwWrap" hidden>
+      <label for="lgPw">Password or exam PIN</label>
+      <input id="lgPw" type="password" autocomplete="off">
+      <button class="btn" id="lgBtn">Log in and get my paper</button>
+    </div>
     <p class="msg" id="lgMsg" role="alert"></p>
   </form>
-  <p class="fine">Use the same Student ID and password as the student portal.</p>
+  <p class="fine">Type your student portal password, or the 4-digit exam PIN on the slip from your teacher.</p>
 </section>
 
 <section class="screen" id="scLoad" hidden>
@@ -117,6 +131,6 @@
 <script src="/app/vendor/qrcode.js"></script>
 <script src="/app/kitcrypto.js?v=6"></script>
 <script src="/app/calc.js?v=6"></script>
-<script src="/app/student.js?v=8"></script>
+<script src="/app/student.js?v=9"></script>
 </body>
 </html>

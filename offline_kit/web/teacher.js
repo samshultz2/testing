@@ -57,6 +57,16 @@
       var s = tr.querySelector('.st-s'); s.className = 'st-s ' + st.state;
       s.textContent = LABEL[st.state] + (st.state === 'done' ? (st.via === 'qr' ? ' (QR)' : ' (Wi-Fi)') : '');
       tr.children[3].textContent = st.state === 'none' || st.state === 'paper' ? '' : st.answered + ' / ' + st.n;
+      if (st.locked) {      // too many wrong passwords/PINs: let them try again
+        var u = document.createElement('button');
+        u.className = 'unl'; u.type = 'button'; u.textContent = 'Locked · Unlock';
+        u.onclick = function () {
+          u.disabled = true;
+          fetch('/t/api/unlock', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({sid: st.sid})})
+            .then(function () { refresh(); });
+        };
+        s.parentNode.appendChild(u);
+      }
       body.appendChild(tr);
     });
   }

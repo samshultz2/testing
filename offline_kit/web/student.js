@@ -61,16 +61,31 @@
   }
 
   // ---- 1. log in ------------------------------------------------------------
+  var roster = null, picked = null;
+
   function startLogin() {
     show('scLogin');
     api('/api/info', undefined, 8000).then(function (r) { return r.json(); }).then(function (j) {
       if (j.exam) { $('lgExam').textContent = j.exam.name; $('lgSchool').textContent = j.exam.school || ''; }
       if (!j.ready) { $('lgMsg').textContent = 'The teacher has not loaded the exam yet. Wait a moment and try again.'; }
     }).catch(function () { });
+    // The name list (an older Exam Kit app has none: then students type their ID).
+    api('/api/students', undefined, 8000).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (j) {
+      roster = (j.students || []).slice().sort(function (a, b) {
+        return (a.cls || '').localeCompare(b.cls || '') || a.name.localeCompare(b.name);
+      });
+      if (roster.length) pickMode(); else manualMode();
+    }).catch(function () { manualMode(); });
+    $('lgFind').oninput = names;
+    $('lgManual').onclick = manualMode;
+    $('lgChange').onclick = function () { picked = null; $('lgPw').value = ''; $('lgMsg').textContent = ''; pickMode(); };
     $('lgForm').onsubmit = function (ev) {
       ev.preventDefault();
       var btn = $('lgBtn'); btn.disabled = true; $('lgMsg').textContent = '';
-      api('/api/login', {sid: $('lgSid').value.trim(), pw: $('lgPw').value}, 20000)
+      var sid = picked ? picked.sid : $('lgSid').value.trim(), pw = $('lgPw').value;
+      if (!sid) { btn.disabled = false; $('lgMsg').textContent = 'Type your Student ID.'; return; }
+      if (!pw) { btn.disabled = false; $('lgMsg').textContent = 'Type your password or exam PIN.'; return; }
+      api('/api/login', {sid: sid, pw: pw}, 20000)
         .then(function (r) { return r.json(); })
         .then(function (j) {
           btn.disabled = false;
@@ -88,6 +103,45 @@
         })
         .catch(function () { btn.disabled = false; $('lgMsg').textContent = 'Could not reach the teacher’s phone. Check you are on its Wi-Fi.'; });
     };
+  }
+
+  function pickMode() {
+    $('lgPick').hidden = false; $('lgWho').hidden = true; $('lgSidWrap').hidden = true; $('lgPwWrap').hidden = true;
+    $('lgFind').value = ''; names();
+  }
+  function manualMode() {
+    picked = null;
+    $('lgPick').hidden = true; $('lgWho').hidden = true; $('lgSidWrap').hidden = false; $('lgPwWrap').hidden = false;
+  }
+  function names() {
+    var words = $('lgFind').value.toLowerCase().split(/\s+/).filter(Boolean), ul = $('lgNames');
+    var list = (roster || []).filter(function (st) {
+      var hay = (st.name + ' ' + st.sid).toLowerCase();
+      return words.every(function (w) { return hay.indexOf(w) >= 0; });
+    });
+    ul.innerHTML = '';
+    list.slice(0, 60).forEach(function (st) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.innerHTML = '<b></b><small></small>';
+      b.children[0].textContent = st.name;
+      b.children[1].textContent = st.sid + (st.cls ? ' · ' + st.cls : '');
+      b.onclick = function () { choose(st); };
+      li.appendChild(b); ul.appendChild(li);
+    });
+    if (!list.length) {
+      var li = document.createElement('li'); li.className = 'none';
+      li.textContent = 'No name matches. Check the spelling, or type your Student ID instead.'; ul.appendChild(li);
+    } else if (list.length > 60) {
+      var more = document.createElement('li'); more.className = 'none';
+      more.textContent = (list.length - 60) + ' more: type more of your name.'; ul.appendChild(more);
+    }
+  }
+  function choose(st) {
+    picked = st; $('lgMsg').textContent = '';
+    $('lgWhoName').textContent = st.name;
+    $('lgWhoSub').textContent = st.sid + (st.cls ? ' · ' + st.cls : '');
+    $('lgPick').hidden = true; $('lgWho').hidden = false; $('lgPwWrap').hidden = false;
+    $('lgPw').value = ''; $('lgPw').focus();
   }
 
   // ---- 2. download ------------------------------------------------------------

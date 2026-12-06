@@ -1069,7 +1069,7 @@ _SUBSECTION_ENDPOINTS = {
         # mock_jamb is likewise a separate blueprint from 'results' -- every
         # entry below must be fully-qualified, or bare names like 'index' and
         # 'bulk_entry' would collide with existing 'results.*' entries above.
-        'mock_jamb_exam_view': {'mock_jamb.index', 'mock_jamb.view_exam', 'mock_jamb.offline_sitting',
+        'mock_jamb_exam_view': {'mock_jamb.index', 'mock_jamb.view_exam', 'mock_jamb.offline_sitting', 'mock_jamb.offline_slips',
                                 'mock_jamb.offline_kit_apk'},
         'mock_jamb_exam_create': {'mock_jamb.create_exam'},
         'mock_jamb_exam_edit': {'mock_jamb.edit_exam', 'mock_jamb.toggle_publish', 'mock_jamb.set_review_mode'},

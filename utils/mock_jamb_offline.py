@@ -2,7 +2,8 @@
 
 1. ``build_package(exam)`` draws every eligible student's paper — exactly as the
    online sitting would — and zips it for the kit: the students (with their
-   portal password hashes, so they log in as usual), one paper file per student
+   portal password hashes, so they log in as usual, and a hash of each one's
+   4-digit exam PIN, which the kit accepts instead), one paper file per student
    (questions and options as display HTML, NO answer key), the figures, and the
    offline web app students and the teacher use. The drawn papers are kept in
    ``MockJAMBOfflinePackage`` so uploads are marked against them.
@@ -61,6 +62,53 @@ def student_key(nonce, student_db_id):
 def sign(key_hex, nonce, student_db_id, started, submitted, answers):
     msg = '%s|%d|%d|%d|%s' % (nonce, int(student_db_id), int(started), int(submitted), answers)
     return hmac.new(bytes.fromhex(key_hex), msg.encode(), hashlib.sha256).hexdigest()[:16]
+
+
+def exam_pin(exam_id, student_db_id):
+    """The student's 4-digit PIN for this mock's offline sitting (printed on a
+    slip; the kit accepts it instead of the portal password). Worked out from
+    the secret key, so it stays the same however often the package is
+    downloaded, and differs from mock to mock."""
+    d = hmac.new(_secret(), ('examkit-pin|%d|%d' % (int(exam_id), int(student_db_id))).encode(),
+                 hashlib.sha256).digest()
+    return '%04d' % (int.from_bytes(d[:8], 'big') % 10000)
+
+
+def pin_hash(nonce, student_db_id, pin):
+    """What the package holds instead of the PIN itself (checked by the kit)."""
+    return hashlib.sha256(('examkit-pin|%s|%d|%s' % (nonce, int(student_db_id), pin)).encode()).hexdigest()
+
+
+def student_class_names(exam, students):
+    """{student id: 'SSS3 Rose'} — the class each student is in for the mock's
+    session (latest term), for the slips and the kit's name list."""
+    from models import StudentEnrollment, ClassArmAssignment, Term
+    ids = [s.id for s in students]
+    if not ids:
+        return {}
+    rows = (StudentEnrollment.query
+            .join(ClassArmAssignment, StudentEnrollment.class_arm_assignment_id == ClassArmAssignment.id)
+            .join(Term, ClassArmAssignment.term_id == Term.id)
+            .filter(StudentEnrollment.student_id.in_(ids), StudentEnrollment.is_active.is_(True),
+                    Term.session_id == exam.session_id)
+            .order_by(Term.id).all())
+    out = {}
+    for e in rows:                       # later terms overwrite earlier ones
+        try:
+            out[e.student_id] = e.class_arm_assignment.display_name
+        except Exception:
+            pass
+    return out
+
+
+def pin_slips(exam):
+    """[(student, class name, PIN)] for every student the package would hold,
+    in class then name order."""
+    students = eligible_students(exam)
+    classes = student_class_names(exam, students)
+    rows = [(st, classes.get(st.id, ''), exam_pin(exam.id, st.id)) for st in students]
+    rows.sort(key=lambda r: (r[1], (r[0].surname or '').lower(), (r[0].first_name or '').lower()))
+    return rows
 
 
 # ---------------------------------------------------------------------------
@@ -260,6 +308,7 @@ def build_package(exam, user_id=None):
         return phtml[pid]
 
     manifest_students = []
+    class_names = student_class_names(exam, students)
     for idx, st in enumerate(s for s in students if s.id in papers):
         paper = papers[st.id]
         subjects = []
@@ -279,7 +328,9 @@ def build_package(exam, user_id=None):
         manifest_students.append({
             'i': idx, 'id': st.id, 'sid': st.student_id, 'name': ' '.join(
                 x for x in (st.first_name, st.surname) if x),
-            'pw': st.portal_password_hash, 'key': student_key(nonce, st.id),
+            'cls': class_names.get(st.id, ''),
+            'pw': st.portal_password_hash, 'pin': pin_hash(nonce, st.id, exam_pin(exam.id, st.id)),
+            'key': student_key(nonce, st.id),
             'n': len(paper and _order(paper)),
             'assets': sorted(set(_ASSET_REF.findall(text))),
         })

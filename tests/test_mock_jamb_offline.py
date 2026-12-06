@@ -235,3 +235,32 @@ def test_package_names_its_site_and_signals_the_download(app, auth_client, mock)
     assert 'Get results from the Exam Kit' in page and 'http://127.0.0.1:8080/t/api/export' in page
     csp = auth_client.get('/mock-jamb/exam/%d/offline' % mock['exam']).headers.get('Content-Security-Policy', '')
     assert "connect-src 'self' http://127.0.0.1:8080" in csp
+
+
+def test_pin_slips_and_package_pins(app, auth_client, mock):
+    """Each student's 4-digit exam PIN: on the printable slips, the same in every
+    package of the mock (only its hash is in the package), different per mock."""
+    import hashlib
+    from utils.mock_jamb_offline import exam_pin, pin_hash
+    with app.app_context():
+        pin = exam_pin(mock['exam'], mock['student'])
+        assert re.fullmatch(r'\d{4}', pin)
+        assert exam_pin(mock['exam'], mock['student']) == pin
+        others = {exam_pin(mock['exam'] + k, mock['student']) for k in range(1, 30)}
+        assert len(others) > 20                       # not one PIN for every mock
+    page = auth_client.get('/mock-jamb/exam/%d/offline' % mock['exam']).get_data(as_text=True)
+    assert 'Print PIN slips' in page
+    r = auth_client.get('/mock-jamb/exam/%d/offline/slips' % mock['exam'])
+    html = r.get_data(as_text=True)
+    assert r.status_code == 200 and mock['sid'] in html and pin in html and 'SSS3' in html
+    assert r.headers['Cache-Control'].startswith('private')
+    for _ in range(2):                                 # two downloads, same PIN
+        z = _package(auth_client, mock['exam'])
+        m = json.loads(z.read('manifest.json'))
+        st = next(s for s in m['students'] if s['id'] == mock['student'])
+        assert pin not in json.dumps(st)
+        with app.app_context():
+            assert st['pin'] == pin_hash(m['nonce'], mock['student'], pin)
+        # the formula the Exam Kit app checks (KitServer.checkPin)
+        assert st['pin'] == hashlib.sha256(('examkit-pin|%s|%d|%s' % (m['nonce'], st['id'], pin)).encode()).hexdigest()
+        assert st['cls'].startswith('SSS3')

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam PIN slips — {{ exam.display_name }}</title>
+<style nonce="{{ csp_nonce }}">
+:root{--ink:#0f172a;--mut:#64748b;--line:#cbd5e1;--px:#4f46e5}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f1f5f9}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:.8rem 1rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;z-index:2}
+.bar h1{font-size:1rem;margin:0;flex:1 1 14rem}
+.bar small{display:block;color:var(--mut);font-weight:500;font-size:.8rem;margin-top:.15rem}
+.bar select,.bar button,.bar a{font:inherit;font-size:.88rem;border-radius:10px;padding:.5rem .8rem;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.bar button{background:var(--px);border-color:var(--px);color:#fff;font-weight:700;cursor:pointer}
+.note{max-width:210mm;margin:1rem auto 0;padding:0 1rem;color:var(--mut);font-size:.85rem;line-height:1.5}
+.sheet{max-width:210mm;margin:1rem auto 2rem;background:#fff;padding:8mm;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.sheet>.slip:nth-child(-n+3){border-top:1px dashed var(--line)}
+.sheet>.slip:nth-child(3n+1){border-left:1px dashed var(--line)}
+.slip{border-right:1px dashed var(--line);border-bottom:1px dashed var(--line);min-width:0;padding:3.2mm 3.5mm;min-height:34mm;break-inside:avoid;display:flex;flex-direction:column;gap:1mm}
+.slip .ex{font-size:7.5pt;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slip .nm{font-weight:800;font-size:10.5pt;line-height:1.2}
+.slip .id{font-size:8.5pt;color:#334155}
+.slip .pin{margin-top:auto;display:flex;align-items:baseline;gap:2mm}
+.slip .pin span{font-size:7.5pt;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.slip .pin b{font-size:17pt;letter-spacing:.18em;font-family:ui-monospace,Menlo,Consolas,monospace}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:2rem}
+@media screen and (max-width:640px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr));padding:4mm}
+  .sheet>.slip:nth-child(3){border-top:0}.sheet>.slip:nth-child(3n+1){border-left:0}.sheet>.slip:nth-child(2n+1){border-left:1px dashed var(--line)}}
+@media print{
+  body{background:#fff}.bar,.note{display:none}
+  .sheet{margin:0;padding:0;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+  @page{size:A4;margin:8mm}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Exam PIN slips — {{ exam.display_name }}<small>{{ rows|length }} student{{ '' if rows|length == 1 else 's' }}{% if want %} in {{ want }}{% endif %} · cut along the dashed lines</small></h1>
+  {% if classes|length > 1 %}
+  <form method="get" style="margin:0"><select name="cls" id="slCls" aria-label="Class">
+    <option value="">All classes</option>
+    {% for c in classes %}<option value="{{ c }}" {{ 'selected' if c == want }}>{{ c }}</option>{% endfor %}
+  </select></form>
+  {% endif %}
+  <a href="{{ url_for('mock_jamb.offline_sitting', exam_id=exam.id) }}">Back</a>
+  <button type="button" id="slPrint">Print</button>
+</div>
+<p class="note">Give each student their slip on the exam day. In the Exam Kit they pick their name and type either this PIN or their usual portal password. A PIN works only for this mock and only for that student, and stays the same however many times you download the package. Keep the slips safe until the exam.</p>
+<div class="sheet">
+  {% for st, cls, pin in rows %}
+  <div class="slip">
+    <div class="ex">{{ school ~ ' · ' if school }}{{ exam.display_name }}</div>
+    <div class="nm">{{ st.first_name }} {{ st.surname }}</div>
+    <div class="id">{{ st.student_id }}{% if cls %} · {{ cls }}{% endif %}</div>
+    <div class="pin"><span>Exam PIN</span><b>{{ pin }}</b></div>
+  </div>
+  {% else %}
+  <p class="empty">No students can sit this mock offline yet.</p>
+  {% endfor %}
+</div>
+<script nonce="{{ csp_nonce }}">
+document.getElementById('slPrint').onclick = function () { window.print(); };
+var c = document.getElementById('slCls'); if (c) c.onchange = function () { c.form.submit(); };
+</script>
+</body>
+</html>

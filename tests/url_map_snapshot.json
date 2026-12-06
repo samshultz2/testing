@@ -5225,6 +5225,13 @@
 ]
 ],
 [
+"mock_jamb.offline_slips",
+"/mock-jamb/exam/<int:exam_id>/offline/slips",
+[
+"GET"
+]
+],
+[
 "mock_jamb.offline_upload",
 "/mock-jamb/exam/<int:exam_id>/offline/upload",
 [

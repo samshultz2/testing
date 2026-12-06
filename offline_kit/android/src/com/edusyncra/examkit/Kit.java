@@ -173,9 +173,30 @@ final class Kit {
     }
 
     /** At most 8 wrong passwords per Student ID in 10 minutes. */
+    /** Wrong tries allowed per Student ID in 10 minutes (passwords and 4-digit PINs alike). */
+    static final int MAX_TRIES = 6;
+
     synchronized boolean locked(String sid) {
         long[] f = fails.get(sid);
-        return f != null && f[0] >= 8 && System.currentTimeMillis() - f[1] < 10 * 60 * 1000;
+        return f != null && f[0] >= MAX_TRIES && System.currentTimeMillis() - f[1] < 10 * 60 * 1000;
+    }
+
+    /** The teacher lets a locked-out student try again. */
+    synchronized void unlock(String sid) {
+        fails.remove(sid);
+    }
+
+    /** The students' name list for the login page: Student ID, name, class. */
+    synchronized JSONArray studentList() throws JSONException {
+        JSONArray out = new JSONArray();
+        if (manifest == null) return out;
+        JSONArray st = manifest.getJSONArray("students");
+        for (int i = 0; i < st.length(); i++) {
+            JSONObject s = st.getJSONObject(i);
+            out.put(new JSONObject().put("sid", s.optString("sid")).put("name", s.optString("name"))
+                    .put("cls", s.optString("cls")));
+        }
+        return out;
     }
 
     synchronized void failed(String sid) {
@@ -272,7 +293,8 @@ final class Kit {
             if (r.has("answers")) results++;
             rows.put(new JSONObject().put("name", s.optString("name")).put("sid", s.optString("sid"))
                     .put("n", s.optInt("n")).put("state", r.optString("state", "none"))
-                    .put("answered", r.optInt("answered")).put("via", r.optString("via", "")));
+                    .put("answered", r.optInt("answered")).put("via", r.optString("via", ""))
+                    .put("locked", locked(s.optString("sid").trim().toUpperCase(Locale.ROOT))));
         }
         out.put("students", rows);
         out.put("results", results);

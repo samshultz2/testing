@@ -23,7 +23,7 @@ input:focus{outline:none;border-color:var(--px);box-shadow:0 0 0 3px rgba(79,70,
 .btn:disabled{opacity:.6}
 .btn.ghost{background:#fff;color:#334155;border:1.5px solid var(--line)}
 .btn.danger{background:var(--bad)}
-.msg{color:var(--bad);font-weight:600;min-height:1.2em;font-size:.9rem}
+.msg,.card p.msg{color:var(--bad);font-weight:600;min-height:1.2em;font-size:.9rem}
 .fine{color:var(--mut);font-size:.82rem;margin-top:.9rem}
 .spin{width:42px;height:42px;border-radius:50%;border:4px solid #c7d2fe;border-top-color:var(--px);margin:.4rem auto;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -131,3 +131,16 @@ video.scan{width:100%;max-height:55vh;border-radius:16px;background:#000;object-
 .sw input{width:22px;height:22px;flex:none;accent-color:var(--px);margin-top:.1rem}
 .sw b{display:block;font-size:.95rem}
 .sw small{display:block;color:var(--mut);font-size:.8rem;line-height:1.45;margin-top:.15rem}
+
+/* login: pick your name */
+.names{list-style:none;margin:.5rem 0 0;padding:0;max-height:48vh;overflow:auto;border:1.5px solid var(--line);border-radius:14px}
+.names li+li{border-top:1px solid #e2e8f0}
+.names button{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;width:100%;background:none;border:0;padding:.7rem .85rem;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.names button:active{background:#eef2ff}
+.names button b{font-size:1rem}
+.names button small,.who small{color:var(--mut);font-size:.8rem}
+.names .none{padding:.8rem .85rem;color:var(--mut);font-size:.88rem}
+.who{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:#eef2ff;border-radius:14px;padding:.75rem .85rem}
+.who b{display:block;font-size:1.05rem}
+.link{background:none;border:0;color:var(--px);font:inherit;font-weight:700;font-size:.9rem;padding:.5rem 0;cursor:pointer}
+.unl{display:block;margin-top:.3rem;border:0;border-radius:9px;background:#fee2e2;color:#b91c1c;font:inherit;font-size:.75rem;font-weight:800;padding:.3rem .55rem;cursor:pointer}

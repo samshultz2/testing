@@ -34,7 +34,7 @@ import java.util.concurrent.Executors;
  * Android ships). Students reach it over the hotspot; the teacher's pages
  * under /t answer only to the phone itself.
  *
- * Students:  GET /  · GET /api/info · POST /api/login · GET /api/paper · POST /api/sync
+ * Students:  GET /  · GET /api/info · GET /api/students · POST /api/login · GET /api/paper · POST /api/sync
  *            GET /app/... (web app, MathJax) · GET /a/... (figures)
  * Teacher:   GET /t · GET /t/api/state · POST /t/api/import · POST /t/api/qr · GET /t/api/export
  */
@@ -221,6 +221,10 @@ public final class KitServer {
                 return;
             }
             if (p.equals("/api/info")) { info(out); return; }
+            if (p.equals("/api/students")) {
+                json(out, 200, new JSONObject().put("ok", kit.loaded()).put("students", kit.studentList()));
+                return;
+            }
             if (p.equals("/api/paper")) { paper(r, out); return; }
             if (p.startsWith("/app/") || p.startsWith("/a/")) {
                 if (!staticFile(out, p.substring(1), true)) text(out, 404, "Not found");
@@ -245,15 +249,19 @@ public final class KitServer {
         if (b == null) { json(out, 400, err("Bad request")); return; }
         if (!kit.loaded()) { json(out, 200, err("The teacher has not loaded the exam yet.")); return; }
         String sid = b.optString("sid").trim().toUpperCase(Locale.ROOT);
-        if (kit.locked(sid)) { json(out, 200, err("Too many wrong passwords. Wait 10 minutes or see your teacher.")); return; }
+        if (kit.locked(sid)) { json(out, 200, err("Too many wrong tries. Wait 10 minutes or ask your teacher to unlock you.")); return; }
         int idx = kit.indexOfSid(sid);
         JSONObject st = idx < 0 ? null : kit.student(idx);
         // The same answer, after the same amount of work, whether the Student ID
         // is in the exam or not — so guessing IDs tells nobody which exist.
-        boolean ok = checkPassword(st != null ? st.optString("pw") : DUMMY_HASH, b.optString("pw")) && st != null;
+        String pw = b.optString("pw");
+        // The 4-digit exam PIN from the student's slip, or the portal password.
+        boolean ok = (st != null && checkPin(st, pw))
+                || (checkPassword(st != null ? st.optString("pw") : DUMMY_HASH, pw) && st != null);
         if (!ok) {
             kit.failed(sid);
-            json(out, 200, err("Wrong Student ID or password."));
+            json(out, 200, err(kit.locked(sid) ? "Too many wrong tries. Wait 10 minutes or ask your teacher to unlock you."
+                    : "Wrong Student ID, password or PIN."));
             return;
         }
         JSONObject m = kit.manifest();
@@ -265,6 +273,23 @@ public final class KitServer {
                 .put("assets", st.optJSONArray("assets") == null ? new JSONArray() : st.getJSONArray("assets"))
                 .put("prefetch", prefetch());
         json(out, 200, o);
+    }
+
+    /** The PIN printed on the student's slip: the package holds
+     *  sha256("examkit-pin|nonce|id|PIN") (utils/mock_jamb_offline.pin_hash). */
+    private boolean checkPin(JSONObject st, String pin) {
+        String want = st.optString("pin");
+        if (want.isEmpty() || pin == null || !pin.matches("\\d{4}")) return false;
+        try {
+            String msg = "examkit-pin|" + kit.manifest().getString("nonce") + "|" + st.getLong("id") + "|" + pin;
+            byte[] d = java.security.MessageDigest.getInstance("SHA-256").digest(msg.getBytes(StandardCharsets.UTF_8));
+            StringBuilder h = new StringBuilder();
+            for (byte x : d) h.append(String.format("%02x", x & 0xff));
+            return java.security.MessageDigest.isEqual(h.toString().getBytes(StandardCharsets.US_ASCII),
+                    want.toLowerCase(Locale.ROOT).getBytes(StandardCharsets.US_ASCII));
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     // A real scrypt hash (of a random password) checked when the Student ID is unknown.
@@ -346,6 +371,13 @@ public final class KitServer {
             s.put("addresses", ips).put("port", PORT).put("phones", clients.size());
             if (kit.loaded()) s.put("origin", kit.manifest().optString("origin"));
             json(out, 200, s);
+            return;
+        }
+        if ("POST".equals(r.method) && p.equals("/t/api/unlock")) {
+            JSONObject b = body(r);
+            String sid = b == null ? "" : b.optString("sid").trim().toUpperCase(Locale.ROOT);
+            kit.unlock(sid);
+            json(out, 200, new JSONObject().put("ok", true));
             return;
         }
         if ("POST".equals(r.method) && p.equals("/t/api/import")) {

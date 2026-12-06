@@ -5930,6 +5930,30 @@ def offline_upload(exam_id):
     return _offline_page(exam, summary=summary, qr_text='' if summary['added'] else qr)
 
 
+@mock_jamb_bp.route('/exam/<int:exam_id>/offline/slips')
+@login_required
+def offline_slips(exam_id):
+    """Printable login slips: each student's name, Student ID and 4-digit
+    exam PIN for the Exam Kit (they can use their portal password instead)."""
+    from utils.mock_jamb_offline import pin_slips
+    from utils.school import school_profile
+    exam = db.get_or_404(MockJAMBExam, exam_id)
+    require_branch_access(exam.branch_id)
+    rows = pin_slips(exam)
+    classes = sorted({c for _, c, _ in rows if c})
+    want = request.args.get('cls') or ''
+    if want:
+        rows = [r for r in rows if r[1] == want]
+    try:
+        school = (school_profile() or {}).get('name') or ''
+    except Exception:
+        school = ''
+    resp = make_response(render_template('mock_jamb/offline_slips.html', exam=exam, rows=rows,
+                                          classes=classes, want=want, school=school))
+    resp.headers['Cache-Control'] = 'private, no-store'
+    return resp
+
+
 @mock_jamb_bp.route('/offline/exam-kit.apk')
 @login_required
 def offline_kit_apk():

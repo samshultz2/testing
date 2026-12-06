@@ -73,6 +73,8 @@ textarea.of-in{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-siz
         <p class="of-note" id="ofPkgWait" hidden style="margin-top:.5rem"><i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i><span>Drawing every student's paper — this can take up to a minute for a big class. The download starts by itself.</span></p>
       </form>
       {% endif %}
+      <a class="rs-btn" href="{{ url_for('mock_jamb.offline_slips', exam_id=exam.id) }}" target="_blank" rel="noopener"><i class="fas fa-ticket" aria-hidden="true"></i> Print PIN slips</a>
+      <p class="of-note"><i class="fas fa-key" aria-hidden="true"></i><span>Students who forget their portal password can log in with the 4-digit exam PIN on their slip. PINs stay the same however many times you download the package.</span></p>
       <p class="of-note"><i class="fas fa-circle-info" aria-hidden="true"></i><span>Only students enrolled in {{ for_classes|join(' or ') if for_classes else 'the mock\'s classes' }} in {{ for_session or 'this mock\'s session' }} who have a portal password are included. To change the classes, use the mock's Paper blueprint page (Who can sit it). Each download draws fresh papers, so load the newest one into the kit.</span></p>
     </section>
 
@@ -80,7 +82,7 @@ textarea.of-in{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-siz
       <h2 id="of3"><span class="of-n">3</span> On the exam day</h2>
       <ol>
         <li>Turn mobile data off and the hotspot on. In the Exam Kit app press <b>Start</b>, then <b>Open teacher dashboard</b> and load the package.</li>
-        <li>Let students in about 10 at a time (a phone hotspot takes about 10 devices): they join your hotspot, open the address the app shows, and log in with their portal Student ID and password. Their paper downloads in a few seconds, then they can leave the Wi-Fi.</li>
+        <li>Let students in about 10 at a time (a phone hotspot takes about 10 devices): they join your hotspot, open the address the app shows, pick their name and type their portal password or the exam PIN from their slip. Their paper downloads in a few seconds, then they can leave the Wi-Fi.</li>
         <li>When everyone has their paper, write the 6-digit <b>start code</b> from the dashboard on the board. Each phone's timer starts when the student enters it.</li>
         <li>At the end, phones send their answers whenever they can reach your phone. Anyone whose answers did not arrive shows a QR code: scan it in the dashboard.</li>
         <li>Press <b>Save results file</b> in the dashboard, then upload that file below when you have data.</li>
