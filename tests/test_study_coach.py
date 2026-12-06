@@ -158,8 +158,11 @@ def test_week_plan_ticks_off(app, stu):
         assert len(pv['days']) == 7 and pv['total'] == 7
         assert [it['kind'] for it in pv['items']][:6] == ['topic'] * 6 and pv['items'][6]['kind'] in ('review', 'paper')
         today_item = pv['today'][0]
-        topic = today_item['topic']
-        assert topic in ('Genetics', 'Ecology', 'Cells') and today_item['done'] == 0
+        # Monday–Saturday are topic days, Sunday is the review day (by design):
+        # take today's topic, or Monday's when the test runs on a Sunday.
+        topic_item = today_item if today_item['kind'] == 'topic' else pv['items'][0]
+        topic = topic_item['topic']
+        assert topic in ('Genetics', 'Ecology', 'Cells') and topic_item['done'] == 0
     for q in _qids(app, sid, topic)[:5]:
         _answer(c, q, 'A')
     with app.app_context():
