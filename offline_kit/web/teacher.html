@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <title>Exam Kit — teacher</title>
-<link rel="stylesheet" href="/app/kit.css?v=6">
+<link rel="stylesheet" href="/app/builtin/kit.css?v=7">
 </head>
 <body>
 <div class="screen tc">
@@ -46,6 +46,7 @@
   <a class="btn ghost" id="dUpload" href="#" target="_blank" rel="noopener" hidden>Upload to the website (needs data)</a>
   <p class="fine" id="dUploadOld" hidden>To upload from here in one tap, download this exam's package again on the website (packages made before the update don't carry the website's address). Until then, save the results file and upload it there.</p>
   <p class="fine">After the exam, when this phone has data: tap <b>Upload to the website</b>, sign in if asked, then tap <b>Get results from the Exam Kit</b>. Or save the results file and upload it there yourself. Results sent over Wi-Fi and QR codes you scanned are both included.</p>
+  <label class="sw" for="dHot"><input type="checkbox" id="dHot"><span class="t"><b>Only my hotspot</b><small id="dHotInfo">Devices on any Wi-Fi router this phone is connected to can't open the exam — only phones on your own hotspot.</small></span></label>
   <label for="dFind">Find a student</label>
   <input id="dFind" placeholder="Name or Student ID">
   <table class="sts" style="margin-top:.7rem">
@@ -64,7 +65,7 @@
 </section>
 
 </div>
-<script src="/app/vendor/jsQR.js"></script>
-<script src="/app/teacher.js?v=6"></script>
+<script src="/app/builtin/vendor/jsQR.js"></script>
+<script src="/app/teacher.js?v=7"></script>
 </body>
 </html>

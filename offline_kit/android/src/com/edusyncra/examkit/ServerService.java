@@ -8,6 +8,9 @@ import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
+import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
+import android.net.NetworkRequest;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.IBinder;
@@ -23,6 +26,7 @@ public class ServerService extends Service {
     static final String ACTION_STOP = "com.edusyncra.examkit.STOP";
     private static volatile String lastError = "";
 
+    private RouterWatch netCb;
     private PowerManager.WakeLock wake;
     private WifiManager.WifiLock wifi;
 
@@ -45,6 +49,7 @@ public class ServerService extends Service {
         } catch (Exception e) {
             lastError = String.valueOf(e.getMessage());
         }
+        watchRouterWifi();
         if (wake == null) {
             PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
             wake = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "examkit:server");
@@ -83,8 +88,28 @@ public class ServerService extends Service {
         }
     }
 
+    /** Watch the router Wi-Fi this phone is a client of (see RouterWatch). */
+    private void watchRouterWifi() {
+        if (netCb != null) { netCb.publish(); return; }
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (cm == null) return;
+        netCb = new RouterWatch();
+        try {
+            cm.registerNetworkCallback(new NetworkRequest.Builder()
+                    .addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(), netCb);
+        } catch (Exception e) {
+            netCb = null;
+        }
+    }
+
     @Override
     public void onDestroy() {
+        if (netCb != null) {
+            try {
+                ((ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE)).unregisterNetworkCallback(netCb);
+            } catch (Exception ignored) { }
+            netCb = null;
+        }
         if (wake != null && wake.isHeld()) wake.release();
         if (wifi != null && wifi.isHeld()) wifi.release();
         wake = null;

@@ -41,6 +41,28 @@ final class Kit {
     }
 
     File pkgDir() { return new File(base, "pkg"); }
+
+    // ---- kit settings (kept across exams) ----------------------------------------
+    private volatile Boolean hotspotOnly;
+
+    boolean hotspotOnly() {
+        if (hotspotOnly == null) {
+            try {
+                hotspotOnly = new JSONObject(read(new File(base, "settings.json"))).optBoolean("hotspot_only");
+            } catch (IOException | JSONException e) {
+                hotspotOnly = false;
+            }
+        }
+        return hotspotOnly;
+    }
+
+    synchronized void setHotspotOnly(boolean on) {
+        hotspotOnly = on;
+        try (OutputStream o = new FileOutputStream(new File(base, "settings.json"))) {
+            o.write(new JSONObject().put("hotspot_only", on).toString().getBytes(StandardCharsets.UTF_8));
+        } catch (IOException | JSONException ignored) {
+        }
+    }
     File builtinDir() { return new File(base, "builtin"); }
 
     synchronized boolean loaded() { return manifest != null; }

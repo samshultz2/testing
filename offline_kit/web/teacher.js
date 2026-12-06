@@ -15,6 +15,12 @@
       if ($('tScan').hidden && $('tDash').hidden && !importing) show('tDash');
       $('dExam').textContent = s.exam.name;
       $('dCode').textContent = s.code;
+      $('dHot').checked = !!s.hotspot_only;
+      var nets = (s.router_nets || []).join(', ');
+      $('dHotInfo').textContent = s.hotspot_only
+        ? (nets ? 'On: devices on the Wi-Fi router this phone is connected to (' + nets + ') are refused. Phones on your hotspot can still come in.'
+                : 'On: this phone is not connected to any Wi-Fi router now, so only your hotspot can be used anyway.')
+        : 'Off: any device on a network this phone is on can reach the login page' + (nets ? ' (including the Wi-Fi router ' + nets + ')' : '') + '. Turn on to allow only your hotspot.';
       var canUp = !!(s.origin && s.exam && s.exam.id);
       if (canUp) $('dUpload').href = s.origin + '/mock-jamb/exam/' + s.exam.id + '/offline#from-kit';
       $('dUpload').hidden = !canUp;
@@ -72,6 +78,11 @@
   var importing = false;
   $('dNew').onclick = function () { importing = true; show('tImport'); };
   $('dFind').oninput = rows;
+  $('dHot').onchange = function () {
+    var on = $('dHot').checked;
+    fetch('/t/api/settings', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({hotspot_only: on})})
+      .then(function () { refresh(); });
+  };
 
   // ---- QR scanning ------------------------------------------------------------
   var stream = null, scanning = false, seen = {}, detector = null;

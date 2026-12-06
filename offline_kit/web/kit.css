@@ -127,3 +127,7 @@ video.scan{width:100%;max-height:55vh;border-radius:16px;background:#000;object-
 .jcalc-keys .eq{background:var(--px);color:#fff;border-color:var(--px)}
 .jcalc-keys .zero{grid-column:span 2}
 .xnote{padding:0 1rem;margin:.4rem 0 0;text-align:center}
+.sw{display:flex;gap:.75rem;align-items:flex-start;background:#fff;border-radius:16px;padding:.85rem .95rem;margin:1rem 0 .2rem;cursor:pointer;text-align:left;color:var(--ink);font-size:.9rem;font-weight:500}
+.sw input{width:22px;height:22px;flex:none;accent-color:var(--px);margin-top:.1rem}
+.sw b{display:block;font-size:.95rem}
+.sw small{display:block;color:var(--mut);font-size:.8rem;line-height:1.45;margin-top:.15rem}

@@ -64,6 +64,60 @@ public final class KitServer {
     public static synchronized KitServer peek() { return instance; }
 
     public boolean isRunning() { return running; }
+
+    // ---- "Only my hotspot" ---------------------------------------------------------
+    // The IPv4 networks of the Wi-Fi the phone itself is connected to (a router),
+    // as {network, mask}, reported by the Android service from ConnectivityManager.
+    // With the switch on, devices on those networks are refused; the phone's own
+    // hotspot is never one of them.
+    private volatile List<int[]> routerNets = new ArrayList<>();
+
+    public void setRouterNets(List<int[]> nets) { routerNets = nets == null ? new ArrayList<int[]>() : nets; }
+
+    public List<String> routerNetNames() {
+        List<String> out = new ArrayList<>();
+        for (int[] n : routerNets) out.add(ipString(n[0]) + "/" + Integer.bitCount(n[1]));
+        return out;
+    }
+
+    /** "a.b.c.d/len" → {network, mask}, or null. */
+    public static int[] parseNet(String cidr) {
+        try {
+            String[] p = cidr.trim().split("/");
+            int len = Integer.parseInt(p[1]);
+            int mask = len == 0 ? 0 : -1 << (32 - len);
+            return new int[]{ipInt(InetAddress.getByName(p[0])) & mask, mask};
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    static int ipInt(InetAddress a) {
+        byte[] b = a.getAddress();
+        if (b.length != 4) return 0;
+        return (b[0] & 0xff) << 24 | (b[1] & 0xff) << 16 | (b[2] & 0xff) << 8 | (b[3] & 0xff);
+    }
+
+    static String ipString(int v) {
+        return ((v >>> 24) & 0xff) + "." + ((v >>> 16) & 0xff) + "." + ((v >>> 8) & 0xff) + "." + (v & 0xff);
+    }
+
+    private boolean onRouter(InetAddress a) {
+        if (!(a instanceof Inet4Address)) return false;
+        int ip = ipInt(a);
+        for (int[] n : routerNets) if ((ip & n[1]) == n[0]) return true;
+        return false;
+    }
+
+    private void notOnHotspot(OutputStream out) throws IOException {
+        String html = "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+                + "<title>Exam Kit</title><body style='font-family:system-ui,sans-serif;background:#eef2ff;margin:0'>"
+                + "<div style='max-width:28rem;margin:3rem auto;background:#fff;border-radius:18px;padding:1.4rem;text-align:center'>"
+                + "<h2 style='margin:.2rem 0 .5rem'>Join the teacher's hotspot</h2>"
+                + "<p style='color:#475569;line-height:1.5'>This exam only opens on the teacher's own Wi-Fi hotspot, not on this network. "
+                + "Connect to the teacher's hotspot and open the address again.</p></div></body>";
+        send(out, 403, "text/html; charset=utf-8", html.getBytes(StandardCharsets.UTF_8), "no-store");
+    }
     public int clientCount() { return clients.size(); }
     public long bytesServed() { return bytesOut; }
 
@@ -138,6 +192,11 @@ public final class KitServer {
             r.body = in;
             r.local = sock.getInetAddress().isLoopbackAddress();
             r.ip = sock.getInetAddress().getHostAddress();
+            if (!r.local && kit.hotspotOnly() && onRouter(sock.getInetAddress())) {
+                notOnHotspot(out);
+                out.flush();
+                return;
+            }
             if (!r.local) clients.add(r.ip);
             try {
                 route(r, out);
@@ -189,9 +248,12 @@ public final class KitServer {
         if (kit.locked(sid)) { json(out, 200, err("Too many wrong passwords. Wait 10 minutes or see your teacher.")); return; }
         int idx = kit.indexOfSid(sid);
         JSONObject st = idx < 0 ? null : kit.student(idx);
-        if (st == null || !checkPassword(st.optString("pw"), b.optString("pw"))) {
+        // The same answer, after the same amount of work, whether the Student ID
+        // is in the exam or not — so guessing IDs tells nobody which exist.
+        boolean ok = checkPassword(st != null ? st.optString("pw") : DUMMY_HASH, b.optString("pw")) && st != null;
+        if (!ok) {
             kit.failed(sid);
-            json(out, 200, err(idx < 0 ? "That Student ID is not in this exam." : "Wrong Student ID or password."));
+            json(out, 200, err("Wrong Student ID or password."));
             return;
         }
         JSONObject m = kit.manifest();
@@ -204,6 +266,10 @@ public final class KitServer {
                 .put("prefetch", prefetch());
         json(out, 200, o);
     }
+
+    // A real scrypt hash (of a random password) checked when the Student ID is unknown.
+    private static final String DUMMY_HASH =
+            "scrypt:8192:8:1$57h5ASPY2Z9GOHyc$86d637229d25814e41ad96ebb047f281293d28bead666ed686227009111e286139686e23587e6df37e74a65ee12ace55c100dd246a3dceac825921c427685746";
 
     // Each scrypt check briefly needs ~8 MB; a class logging in together on a
     // phone must not run dozens at once (Android gives an app a few hundred MB).
@@ -264,7 +330,13 @@ public final class KitServer {
         if ("GET".equals(r.method) && p.equals("/t/api/state")) {
             JSONObject s = kit.teacherState();
             JSONArray ips = new JSONArray();
-            for (String ip : addresses()) ips.put(ip);
+            for (String ip : addresses()) {
+                if (kit.hotspotOnly() && onRouter(InetAddress.getByName(ip))) continue;   // not reachable then
+                ips.put(ip);
+            }
+            JSONArray nets = new JSONArray();
+            for (String n : routerNetNames()) nets.put(n);
+            s.put("hotspot_only", kit.hotspotOnly()).put("router_nets", nets);
             s.put("addresses", ips).put("port", PORT).put("phones", clients.size());
             if (kit.loaded()) s.put("origin", kit.manifest().optString("origin"));
             json(out, 200, s);
@@ -274,6 +346,13 @@ public final class KitServer {
             if (r.length <= 0 || r.length > MAX_IMPORT) { json(out, 413, err("The package is too large.")); return; }
             String e = kit.importZip(r.body, r.length);
             json(out, 200, e == null ? new JSONObject().put("ok", true) : err(e));
+            return;
+        }
+        if ("POST".equals(r.method) && p.equals("/t/api/settings")) {
+            JSONObject b = body(r);
+            if (b == null) { json(out, 400, err("Bad request")); return; }
+            if (b.has("hotspot_only")) kit.setHotspotOnly(b.optBoolean("hotspot_only"));
+            json(out, 200, new JSONObject().put("ok", true).put("hotspot_only", kit.hotspotOnly()));
             return;
         }
         if ("POST".equals(r.method) && p.equals("/t/api/qr")) {
@@ -349,6 +428,9 @@ public final class KitServer {
         // from the package, so they update with the website.
         String inApp = rel.startsWith("app/") ? rel.substring(4) : rel;
         boolean teacherFile = inApp.equals("teacher.html") || inApp.equals("teacher.js");
+        // /app/builtin/... : the app's own copy of a shared file (the teacher page
+        // uses it for kit.css, whatever an older package carries).
+        if (inApp.startsWith("builtin/")) { inApp = inApp.substring(8); rel = "app/" + inApp; teacherFile = true; }
         File f = teacherFile ? new File(kit.builtinDir(), inApp) : new File(kit.pkgDir(), rel);
         if (!f.isFile()) f = teacherFile ? new File(kit.pkgDir(), rel) : new File(kit.builtinDir(), inApp);
         if (!f.isFile()) return false;
