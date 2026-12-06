@@ -567,11 +567,24 @@ def session_exam_year(session=None):
     s = session if session is not None else get_active_session()
     if s is None:
         return None
-    nums = re.findall(r'\d{4}', (s.name or ''))
+    name = s.name or ''
+    # "2025/2026", "2025-26", "2025/26" (a short second year takes the first
+    # year's century) and "25/26" all sit their exams in 2026.
+    m = re.search(r'(\d{4})\s*[/\-\u2013\u2014]\s*(\d{4}|\d{2})(?!\d)', name)
+    if m:
+        first, second = m.group(1), m.group(2)
+        if len(second) == 4:
+            return int(second)
+        y = int(first[:2] + second)
+        return y + 100 if y < int(first) else y          # 1999/00 -> 2000
+    nums = re.findall(r'\d{4}', name)
     if len(nums) >= 2:
         return int(nums[1])
     if len(nums) == 1:
         return int(nums[0])
+    m = re.search(r'(?<!\d)(\d{2})\s*[/\-\u2013\u2014]\s*(\d{2})(?!\d)', name)
+    if m:
+        return 2000 + int(m.group(2))
     if getattr(s, 'end_date', None):
         return s.end_date.year
     if getattr(s, 'start_date', None):

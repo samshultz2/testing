@@ -168,9 +168,12 @@ def session_for_exam_year(year):
     """The academic session that sits an exam in calendar ``year`` (the
     2026/2027 session writes BECE / Common Entrance in 2027), or None."""
     from models import AcademicSession
-    from utils.helpers import session_exam_year
+    from utils.helpers import session_exam_year, get_active_session
     if not year:
         return None
+    cur = get_active_session()            # the active session wins a tie
+    if cur is not None and session_exam_year(cur) == year:
+        return cur
     for s in AcademicSession.query.order_by(AcademicSession.id.desc()).all():
         if session_exam_year(s) == year:
             return s
