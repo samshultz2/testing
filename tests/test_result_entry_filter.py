@@ -75,6 +75,14 @@ def _admin(app):
     return c
 
 
+
+def _page_year(app):
+    """The sitting year the WAEC/JAMB add pages use: the active session's
+    exam year (2025/2026 -> 2026), else this calendar year."""
+    from utils.helpers import session_exam_year, get_active_session
+    with app.test_request_context():
+        return session_exam_year(get_active_session()) or date.today().year
+
 def _pin_cohort(monkeypatch, ids):
     """Pin get_sss3_students() to an exact id list, independent of the active
     session/enrolment — patched on every routes.results submodule since each
@@ -92,7 +100,7 @@ def test_waec_add_preselects_student_from_profile_link(app, monkeypatch):
     that student must come pre-selected, and must still appear in the list even
     if they already have this year's result (so the link never 404s into an
     empty picker)."""
-    year = date.today().year
+    year = _page_year(app)
     with app.app_context():
         already = Student(student_id='PS' + uuid.uuid4().hex[:6].upper(), first_name='Pre',
                           surname='Selected', gender='Female', is_active=True)
@@ -109,7 +117,7 @@ def test_waec_add_preselects_student_from_profile_link(app, monkeypatch):
 
 
 def test_jamb_add_preselects_student_from_profile_link(app, monkeypatch):
-    year = date.today().year
+    year = _page_year(app)
     with app.app_context():
         already = Student(student_id='PJ' + uuid.uuid4().hex[:6].upper(), first_name='Pre',
                           surname='Jay', gender='Male', is_active=True)
