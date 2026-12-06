@@ -200,9 +200,13 @@
     $('xClose').onclick = function () { $('xSheet').hidden = true; };
     $('xSubmit').onclick = confirmSubmit;
     loadMath();
+    if (paper.subjects.some(function (s) { return KitCalc.isCalcSubject(s.name); })) calc = KitCalc.attach($('calcToggle'));
     go(current.s, current.q);
     tick(); tickTimer = setInterval(tick, 1000);
     syncSoon(5000);
+    // Closing or reloading the tab mid-exam asks first: the page can only be
+    // opened again from the teacher's phone (answers and time are kept).
+    window.addEventListener('beforeunload', guard);
   }
 
   function shortName(n) {
@@ -219,8 +223,13 @@
     go(s, q);
   }
 
+  var calc = null;
   function go(s, q) {
     current = {s: s, q: q};
+    // the calculator is there for calculation subjects only (as in the UTME)
+    var needCalc = !!calc && KitCalc.isCalcSubject(paper.subjects[s].name);
+    $('calcToggle').hidden = !needCalc;
+    if (!needCalc && calc) calc.hide();
     var item = flat[s][q], main = $('xMain');
     main.innerHTML = '';
     var tabs = $('xTabs').children;
@@ -319,8 +328,15 @@
     if (confirm(left ? 'You have ' + left + ' questions not answered. Submit anyway?' : 'Submit your paper now? You cannot change it after.')) finish();
   }
 
+  function guard(e) {
+    if (state.submitted) return;
+    e.preventDefault(); e.returnValue = '';
+    return '';
+  }
+
   function finish() {
     if (state.submitted) return;
+    window.removeEventListener('beforeunload', guard);
     clearInterval(tickTimer);
     state.submitted = Math.floor(Date.now() / 1000);
     save();

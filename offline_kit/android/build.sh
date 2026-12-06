@@ -13,9 +13,11 @@ rm -rf build && mkdir -p build/classes build/dex
 
 # the teacher's pages ship inside the app (students' pages come with each exam package)
 mkdir -p build/assets/web/vendor
-cp ../web/teacher.html ../web/teacher.js ../web/kit.css build/assets/web/
+cp ../web/teacher.html ../web/teacher.js ../web/kit.css ../web/calc.js build/assets/web/
 cp ../web/vendor/jsQR.js build/assets/web/vendor/
-"$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml -A build/assets -o build/base.apk
+# launcher icon (res/ — regenerate with: python make_icon.py)
+"$BT/aapt2" compile --dir res -o build/res.zip
+"$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml -A build/assets -o build/base.apk build/res.zip
 javac --release 8 -g -nowarn -Xlint:-options -encoding UTF-8 -cp "$JAR" -d build/classes $(find src -name '*.java')
 (cd build/classes && jar cf ../classes.jar .)
 "$BT/d8" --min-api 26 --lib "$JAR" --output build/dex build/classes.jar

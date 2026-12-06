@@ -344,8 +344,13 @@ public final class KitServer {
     /** A file from the loaded package, else from the kit's own copy (builtin). */
     private boolean staticFile(OutputStream out, String rel, boolean cache) throws IOException {
         if (rel.contains("..") || rel.contains("\\")) return false;
-        File f = new File(kit.pkgDir(), rel);
-        if (!f.isFile()) f = new File(kit.builtinDir(), rel.startsWith("app/") ? rel.substring(4) : rel);
+        // The teacher's pages always come from the app itself (they must match
+        // this kit's API, whatever package is loaded); students' pages come
+        // from the package, so they update with the website.
+        String inApp = rel.startsWith("app/") ? rel.substring(4) : rel;
+        boolean teacherFile = inApp.equals("teacher.html") || inApp.equals("teacher.js");
+        File f = teacherFile ? new File(kit.builtinDir(), inApp) : new File(kit.pkgDir(), rel);
+        if (!f.isFile()) f = teacherFile ? new File(kit.pkgDir(), rel) : new File(kit.builtinDir(), inApp);
         if (!f.isFile()) return false;
         long len = f.length();
         String head = "HTTP/1.1 200 OK\r\nContent-Type: " + type(f.getName()) + "\r\nContent-Length: " + len

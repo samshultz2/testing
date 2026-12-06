@@ -15,10 +15,10 @@
       if ($('tScan').hidden && $('tDash').hidden && !importing) show('tDash');
       $('dExam').textContent = s.exam.name;
       $('dCode').textContent = s.code;
-      if (s.origin && s.exam && s.exam.id) {
-        $('dUpload').href = s.origin + '/mock-jamb/exam/' + s.exam.id + '/offline#from-kit';
-        $('dUpload').hidden = false;
-      }
+      var canUp = !!(s.origin && s.exam && s.exam.id);
+      if (canUp) $('dUpload').href = s.origin + '/mock-jamb/exam/' + s.exam.id + '/offline#from-kit';
+      $('dUpload').hidden = !canUp;
+      $('dUploadOld').hidden = canUp;
       $('dAddr').textContent = (s.addresses && s.addresses[0]) ? 'http://' + s.addresses[0] + ':' + s.port : 'turn the hotspot on';
       var c = {paper: 0, writing: 0, done: 0};
       s.students.forEach(function (st) { if (c[st.state] !== undefined) c[st.state]++; });

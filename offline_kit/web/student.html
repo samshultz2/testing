@@ -58,16 +58,37 @@
 <section class="screen exam" id="scExam" hidden>
   <header class="xbar">
     <div class="t"><b id="xTitle">Mock JAMB</b><small><span id="xDone">0</span> of <span id="xTotal">0</span> answered</small></div>
+    <button type="button" class="jc-tg" id="calcToggle" aria-label="Calculator" aria-controls="jcCalc" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><rect x="7.5" y="5" width="9" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></button>
     <div class="timer" id="xTimer" role="timer">--:--</div>
     <div class="prog" aria-hidden="true"><i id="xProg"></i></div>
   </header>
   <nav class="tabs" id="xTabs" role="tablist" aria-label="Subjects"></nav>
   <main id="xMain"></main>
+  <p class="fine xnote">Answers are saved on this phone as you go. If this page closes, join the teacher's Wi-Fi again and open the same address: you carry on where you stopped (the timer keeps running).</p>
   <footer class="xfoot">
     <button class="btn ghost" id="xPrev">&larr; Previous</button>
     <button class="btn ghost" id="xGrid" aria-haspopup="dialog">Questions</button>
     <button class="btn" id="xNext">Next &rarr;</button>
   </footer>
+  <div class="jcalc" id="jcCalc" role="dialog" aria-label="Calculator">
+    <div class="jcalc-head" id="jcHead"><span>Calculator</span><button type="button" id="jcClose" aria-label="Hide calculator">&times;</button></div>
+    <div class="jcalc-scr" id="jcScr" aria-live="polite">0</div>
+    <div class="jcalc-keys">
+      <button type="button" class="fn" data-k="ac" aria-label="Clear">AC</button>
+      <button type="button" class="fn" data-k="back" aria-label="Delete last digit">&#9003;</button>
+      <button type="button" class="op" data-k="pm" aria-label="Change sign">&plusmn;</button>
+      <button type="button" class="op" data-k="/" aria-label="Divide">&divide;</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+      <button type="button" class="op" data-k="*" aria-label="Multiply">&times;</button>
+      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+      <button type="button" class="op" data-k="-" aria-label="Minus">&minus;</button>
+      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" class="op" data-k="+" aria-label="Plus">+</button>
+      <button type="button" class="zero" data-k="0">0</button>
+      <button type="button" data-k="." aria-label="Point">.</button>
+      <button type="button" class="eq" data-k="=" aria-label="Equals">=</button>
+    </div>
+  </div>
   <div class="sheet" id="xSheet" role="dialog" aria-modal="true" aria-labelledby="xSheetH" hidden>
     <div class="sheet-in">
       <h3 id="xSheetH">Questions</h3>
@@ -95,6 +116,7 @@
 </div>
 <script src="/app/vendor/qrcode.js"></script>
 <script src="/app/kitcrypto.js"></script>
+<script src="/app/calc.js"></script>
 <script src="/app/student.js"></script>
 </body>
 </html>
