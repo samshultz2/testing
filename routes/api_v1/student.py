@@ -1,0 +1,282 @@
+"""Student home, results (scratch-card gated), timetable and notices."""
+from flask import g, jsonify, request, send_file
+
+from routes.api_v1 import api_v1_bp, api_error, body, student_required
+
+DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
+
+
+# ---------------------------------------------------------------- helpers ---
+
+def _enrollment(student_id, term):
+    from models import StudentEnrollment, ClassArmAssignment
+    if term is None:
+        return None
+    return (StudentEnrollment.query
+            .join(ClassArmAssignment,
+                  StudentEnrollment.class_arm_assignment_id == ClassArmAssignment.id)
+            .filter(StudentEnrollment.student_id == student_id,
+                    StudentEnrollment.is_active.is_(True),
+                    ClassArmAssignment.term_id == term.id).first())
+
+
+def _term_dict(t):
+    return {'id': t.id, 'name': t.name, 'session': t.session.name if t.session else '',
+            'full_name': t.full_name if t.session else t.name, 'active': bool(t.is_active),
+            'published': bool(t.results_published)}
+
+
+def _unlocked(student_id, term_id):
+    """Same rule as the parent portal: a term stays open for a student once a
+    scratch card has unlocked it (on the website, the parent portal or here)."""
+    from models import ResultCheckLog
+    return ResultCheckLog.query.filter_by(student_id=student_id, term_id=term_id,
+                                          success=True).first() is not None
+
+
+def _num(v):
+    if v is None:
+        return None
+    try:
+        f = float(v)
+        return int(f) if f == int(f) else round(f, 2)
+    except (TypeError, ValueError):
+        return None
+
+
+def _report_json(report):
+    ts = report.get('term_summary')
+    subjects = []
+    for row in report.get('subjects') or []:
+        subj = row.get('subject')
+        subjects.append({
+            'subject': getattr(subj, 'name', '') or '',
+            'short': getattr(subj, 'short_name', '') or '',
+            'teacher': row.get('teacher') or '',
+            'cells': [_num(c) for c in row.get('cells') or []],
+            'total': _num(row.get('total')),
+            'grade': row.get('grade') or '-',
+            'remark': row.get('remark') or '-',
+        })
+    pos = None
+    if ts is not None:
+        pos = ts.position_in_arm or ts.position_in_class
+    return {
+        'columns': [c.get('label') for c in report.get('columns') or []],
+        'subjects': subjects,
+        'total_score': _num(report.get('total_score')),
+        'scores_obtainable': _num(report.get('scores_obtainable')),
+        'average': _num(report.get('average')),
+        'average_pct': _num(report.get('average_pct')),
+        'overall_grade': report.get('overall_grade') or '-',
+        'result_status': report.get('result_status') or '',
+        'subjects_passed': report.get('subjects_passed'),
+        'subjects_failed': report.get('subjects_failed'),
+        'total_subjects': report.get('total_subjects'),
+        'position': pos,
+        'no_in_class': report.get('no_in_class'),
+        'attendance': {
+            'days_present': report.get('attendance_days_present'),
+            'days_opened': report.get('attendance_days_opened'),
+            'pct': _num(report.get('attendance_pct')),
+        },
+        'teacher_comment': (ts.teacher_comment if ts is not None else '') or '',
+        'principal_comment': (ts.principal_comment if ts is not None else '') or '',
+        'next_term_begins': report.get('next_term_begins') or '',
+        'next_term_fees': report.get('next_term_fees') or '',
+        'grade_scale': [{'grade': getattr(b, 'grade', ''), 'min': _num(getattr(b, 'min_score', None)),
+                         'max': _num(getattr(b, 'max_score', None)), 'remark': getattr(b, 'remark', '') or ''}
+                        for b in (report.get('grade_scale') or [])],
+    }
+
+
+def _notices(limit=20):
+    from models import Announcement
+    rows = (Announcement.query.filter(Announcement.audience.in_(['All', 'Students']))
+            .order_by(Announcement.is_pinned.desc(), Announcement.created_at.desc())
+            .limit(limit * 2).all())
+    out = []
+    for a in rows:
+        if not a.is_active:
+            continue
+        out.append({'id': a.id, 'title': a.title, 'body': a.body or '', 'category': a.category or 'Info',
+                    'pinned': bool(a.is_pinned),
+                    'date': a.created_at.strftime('%Y-%m-%d') if a.created_at else ''})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _timetable(student, term):
+    from models import ClassTimetable, TimetableSlot
+    from routes.timetable import _slot_dict
+    enr = _enrollment(student.id, term)
+    if enr is None:
+        return None
+    caa = enr.class_arm_assignment
+    slots = TimetableSlot.query.filter_by(is_active=True).order_by(TimetableSlot.order).all()
+    entries = ClassTimetable.query.filter_by(class_arm_assignment_id=caa.id, is_active=True).all()
+    grid = {}
+    for e in entries:
+        subj = e.subject
+        grid.setdefault(e.day_of_week, {})[e.slot_id] = {
+            'subject': subj.name if subj else '', 'short': (subj.short_name or subj.name) if subj else '',
+            'teacher': e.teacher_name or '', 'room': e.room or ''}
+    days = []
+    for d, name in enumerate(DAYS):
+        periods = []
+        for s in slots:
+            sd = _slot_dict(s)
+            cell = grid.get(d, {}).get(s.id)
+            periods.append({'slot': sd['name'] or '', 'start': sd['start'], 'end': sd['end'],
+                            'm0': sd['m0'], 'm1': sd['m1'], 'is_break': bool(s.is_break),
+                            **(cell or {'subject': '', 'short': '', 'teacher': '', 'room': ''})})
+        days.append({'day': d, 'name': name, 'periods': periods})
+    return {'class': caa.display_name, 'term': _term_dict(term), 'days': days,
+            'has_entries': bool(entries)}
+
+
+# --------------------------------------------------------------- endpoints ---
+
+@api_v1_bp.route('/home')
+@student_required
+def home():
+    from routes.api_v1.auth import student_payload, school_payload
+    from utils.helpers import get_active_term
+    st = g.api_student
+    term = get_active_term()
+    tt = _timetable(st, term) if term else None
+    from utils import timeutil
+    wd = timeutil.now().weekday()
+    today = None
+    if tt and tt['has_entries'] and wd < 5:
+        today = tt['days'][wd]
+    return jsonify(student=student_payload(st), school=school_payload(),
+                   term=_term_dict(term) if term else None,
+                   notices=_notices(5), today=today)
+
+
+@api_v1_bp.route('/notices')
+@student_required
+def notices():
+    return jsonify(notices=_notices(50))
+
+
+@api_v1_bp.route('/timetable')
+@student_required
+def timetable():
+    from utils.helpers import get_active_term
+    term = get_active_term()
+    tt = _timetable(g.api_student, term) if term else None
+    if tt is None:
+        return jsonify(timetable=None, message='You are not in a class for this term yet.')
+    return jsonify(timetable=tt)
+
+
+@api_v1_bp.route('/results/terms')
+@student_required
+def result_terms():
+    """Released terms the student was in a class for, and whether each is
+    already unlocked (no new card needed to view it again)."""
+    from models import Term
+    st = g.api_student
+    out = []
+    for t in Term.query.filter_by(results_published=True).order_by(Term.id.desc()).all():
+        if _enrollment(st.id, t) is None:
+            continue
+        d = _term_dict(t)
+        d['unlocked'] = _unlocked(st.id, t.id)
+        out.append(d)
+    return jsonify(terms=out)
+
+
+def _load_report(st, term_id):
+    """(term, report) when the term is released, unlocked and has a result;
+    otherwise an error response."""
+    from models import db, Term
+    from utils.report_card import build_report_card
+    term = db.session.get(Term, term_id)
+    if term is None or not term.results_published:
+        return None, None, api_error('Results for that term have not been released.', 404, 'not_released')
+    if not _unlocked(st.id, term.id):
+        return None, None, api_error('Use a result-checker card to open this term.', 403, 'needs_card')
+    _, report = build_report_card(st.id, term.id)
+    if not report:
+        return None, None, api_error('No result found for that term.', 404, 'no_result')
+    return term, report, None
+
+
+@api_v1_bp.route('/results/<int:term_id>')
+@student_required
+def result_view(term_id):
+    term, report, err = _load_report(g.api_student, term_id)
+    if err is not None:
+        return err
+    return jsonify(term=_term_dict(term), report=_report_json(report))
+
+
+@api_v1_bp.route('/results/check', methods=['POST'])
+@student_required
+def result_check():
+    """Unlock a term with a scratch card — exactly the website checker's rules
+    (generic errors, card bound to the first student, one use per check)."""
+    from models import db, ScratchCard, Term
+    from routes.result_portal import _log_check
+    from utils.report_card import build_report_card
+    from utils.security import login_limiter
+    st = g.api_student
+    rkey = f"result_check:{request.remote_addr or 'unknown'}"
+    akey = f"result_check_acct:{st.id}"
+    if (login_limiter.is_rate_limited(rkey, max_attempts=20, window_minutes=15)
+            or login_limiter.is_rate_limited(akey, max_attempts=10, window_minutes=15)):
+        wait = login_limiter.get_remaining_time(akey, 15) // 60 + 1
+        return api_error(f'Too many attempts. Try again in about {wait} minute(s).', 429, 'locked')
+    login_limiter.record_attempt(rkey)
+    login_limiter.record_attempt(akey)
+    data = body()
+    pin = str(data.get('pin') or '').strip().replace(' ', '').replace('-', '').upper()
+    try:
+        term_id = int(data.get('term_id') or 0)
+    except (TypeError, ValueError):
+        term_id = 0
+    bad = 'The card PIN is incorrect.'
+    card = ScratchCard.query.filter_by(pin=pin).first() if pin else None
+    if card is None:
+        _log_check(None, st, None, False, 'invalid pin (app)')
+        return api_error(bad, 400, 'bad_pin')
+    if not card.can_use():
+        _log_check(card, st, None, False, 'card exhausted/disabled (app)')
+        return api_error('This card has no checks left or has been disabled.', 400, 'card_used')
+    if card.student_id and card.student_id != st.id:
+        _log_check(card, st, None, False, 'card bound to another student (app)')
+        return api_error(bad, 400, 'bad_pin')
+    term = db.session.get(Term, card.term_id) if card.term_id else (
+        db.session.get(Term, term_id) if term_id else None)
+    if term is None or not term.results_published:
+        _log_check(card, st, term, False, 'term not published (app)')
+        return api_error('Please choose a term whose results have been released.', 400, 'not_released')
+    _, report = build_report_card(st.id, term.id)
+    if not report:
+        _log_check(card, st, term, False, 'no result for term (app)')
+        return api_error('No result found for you in that term.', 404, 'no_result')
+    card.used_count = (card.used_count or 0) + 1
+    if card.student_id is None:
+        card.student_id = st.id
+    _log_check(card, st, term, True, f'viewed in app; {card.uses_left} left')
+    return jsonify(term=_term_dict(term), report=_report_json(report), uses_left=card.uses_left)
+
+
+@api_v1_bp.route('/results/<int:term_id>/pdf')
+@student_required
+def result_pdf(term_id):
+    from models import SchoolSettings
+    from utils.report_pdf import report_card_pdf
+    from utils.report_card import active_traits, RATING_LABELS
+    st = g.api_student
+    term, report, err = _load_report(st, term_id)
+    if err is not None:
+        return err
+    buf = report_card_pdf(st, report, term, SchoolSettings.get('school_name', 'School'),
+                          active_traits(), RATING_LABELS)
+    return send_file(buf, mimetype='application/pdf', as_attachment=True,
+                     download_name=f'{st.student_id}_{term.name.replace(" ", "_")}_report.pdf')

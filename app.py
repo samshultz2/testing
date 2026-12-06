@@ -305,6 +305,8 @@ def create_app(config_class=None):
     app.register_blueprint(cbt_portal_bp)
     app.register_blueprint(scratchcards_bp)
     app.register_blueprint(result_portal_bp)
+    from routes.api_v1 import api_v1_bp
+    app.register_blueprint(api_v1_bp)
     app.register_blueprint(parent_bp)
     app.register_blueprint(sales_bp)
     app.register_blueprint(welfare_bp)

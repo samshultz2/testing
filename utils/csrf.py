@@ -87,6 +87,11 @@ def init_csrf(app):
             return
         if request.endpoint in _EXEMPT_ENDPOINTS or getattr(g, '_csrf_exempt', False):
             return
+        # The mobile app's JSON API authenticates with a Bearer token only and
+        # never reads the session cookie, so a forged cross-site request has
+        # nothing to ride on.
+        if (request.path or '').startswith('/api/v1/'):
+            return
         if not validate_csrf():
             if request.endpoint in _AUTH_ENDPOINTS and not _is_fetch():
                 rotate_csrf_token()

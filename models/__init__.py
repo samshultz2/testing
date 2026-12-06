@@ -64,6 +64,7 @@ from .models_study_groups import GroupSet, StudentGroup, GroupMember
 from .models_exam_halls import ExamHallPlan
 from .models_exam_timetable import ExamTimetable, ExamTimetablePaper
 from .models_jobs import BackgroundJob
+from .models_api import ApiToken
 
 __all__ = [
     'db', 'local_now', 'init_db', 'BackgroundJob', 'NotificationPreference', 'PushSubscription',
