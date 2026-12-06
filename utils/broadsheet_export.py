@@ -400,6 +400,20 @@ def sheet_col_key(c):
     return (c['label'] or '').upper()
 
 
+def sibling_class_subjects(class_subject, assignment):
+    """Every active row of ``class_subject``'s subject that applies to
+    ``assignment``'s class arm in the same term (the arm's own row and a
+    whole-class row), the given one first."""
+    from models import ClassSubject
+    rows = (ClassSubject.query.filter(ClassSubject.term_id == class_subject.term_id,
+                                      ClassSubject.class_id == class_subject.class_id,
+                                      ClassSubject.subject_id == class_subject.subject_id,
+                                      ClassSubject.is_active.is_(True))
+            .filter((ClassSubject.arm_id.is_(None)) | (ClassSubject.arm_id == assignment.arm_id)).all())
+    out = [class_subject] + [cs for cs in rows if cs.id != class_subject.id]
+    return out
+
+
 EXAM_TOTAL_KEY, GENERAL_TOTAL_KEY = 'EXAM_TOTAL', 'GENERAL_TOTAL'
 # Columns that make up the Exam Total: P.E/M.E (practical / mid-term exam),
 # CBT and PBT/Theory.
@@ -436,11 +450,23 @@ def blank_sheet_pdf(term_id, assignment_id, subject_name='', subject=None, class
     marks = {}
     if filled:
         from models import StudentScore
+        # The same subject can exist twice for this class in the term (one row for
+        # the whole class, one for this arm) — e.g. CAs typed against one and the
+        # exam (CBT / Theory, or a Mock WAEC "to term") saved against the other.
+        # Print a student's score from whichever row holds it; the row picked on
+        # the score page wins where both do.
+        ids = [cs.id for cs in sibling_class_subjects(class_subject, asg)]
+        rank = {cid: (0 if cid == class_subject.id else 1) for cid in ids}
+        best = {}
         for sc in StudentScore.query.filter(
-                StudentScore.class_subject_id == class_subject.id,
+                StudentScore.class_subject_id.in_(ids),
                 StudentScore.student_id.in_([st.id for st in students] or [0])).all():
-            if sc.score is not None:
-                marks[(sc.student_id, sc.assessment_type_id)] = sc.score
+            if sc.score is None:
+                continue
+            k = (sc.student_id, sc.assessment_type_id)
+            if k not in best or rank[sc.class_subject_id] < best[k]:
+                best[k] = rank[sc.class_subject_id]
+                marks[k] = sc.score
 
     def fmt(v):
         if v is None:

@@ -150,3 +150,84 @@ def test_signature_line_can_be_removed(app):
     without = _text(c.get(url + '&sign=0').data)
     assert 'Subject teacher' not in without and 'Signature' not in without
     assert 'students have scores' in without                 # the rest of the footer stays
+
+
+def test_exam_scores_on_the_class_wide_row_still_print(app):
+    """SSS3-style: the subject exists twice for the class in the term (a row for
+    the arm and one for the whole class). CAs were typed on the arm's row, CBT
+    and Theory landed on the class-wide one (e.g. a Mock WAEC "to term"). The
+    printed sheet shows all of them; where both rows hold a score, the row
+    picked on the score page wins."""
+    from utils.broadsheet_export import score_columns
+    with app.app_context():
+        _SEQ[0] += 1
+        tag = f'FSW{_SEQ[0]}'
+        bid = Branch.get_default().id
+        sess = AcademicSession(name=f'{tag}-Sess'); db.session.add(sess); db.session.flush()
+        term = Term(session_id=sess.id, term_number=1, name='First Term'); db.session.add(term); db.session.flush()
+        sc = SchoolClass(name=f'{tag}C', level=6); arm = ClassArm(name=f'{tag}Rose', is_active=True)
+        db.session.add_all([sc, arm]); db.session.flush()
+        caa = ClassArmAssignment(class_id=sc.id, arm_id=arm.id, term_id=term.id, branch_id=bid)
+        db.session.add(caa); db.session.flush()
+        subj = Subject(name=f'{tag} Biology', is_active=True); db.session.add(subj); db.session.flush()
+        own = ClassSubject(subject_id=subj.id, class_id=sc.id, arm_id=arm.id, term_id=term.id, is_active=True)
+        whole = ClassSubject(subject_id=subj.id, class_id=sc.id, arm_id=None, term_id=term.id, is_active=True)
+        db.session.add_all([own, whole]); db.session.flush()
+        st = Student(student_id=f'{tag}-1', first_name='Rosa', surname='Twinrows', gender='Female', is_active=True, branch_id=bid)
+        db.session.add(st); db.session.flush()
+        db.session.add(StudentEnrollment(student_id=st.id, class_arm_assignment_id=caa.id, is_active=True))
+        cols = score_columns(subject=subj, term_id=term.id)
+        cbt = next(c for c in cols if c['kind'] == 'cbt')
+        theory = next(c for c in cols if c['kind'] == 'theory')
+        ca = next(c for c in cols if c['kind'] == 'ca')
+        db.session.add(StudentScore(student_id=st.id, class_subject_id=own.id, assessment_type_id=ca['ids'][0], score=7))
+        db.session.add(StudentScore(student_id=st.id, class_subject_id=whole.id, assessment_type_id=cbt['ids'][0], score=23))
+        db.session.add(StudentScore(student_id=st.id, class_subject_id=whole.id, assessment_type_id=theory['ids'][0], score=31))
+        # both rows hold the first CA: the picked (arm) row's 7 wins over 9
+        db.session.add(StudentScore(student_id=st.id, class_subject_id=whole.id, assessment_type_id=ca['ids'][0], score=9))
+        db.session.commit()
+        ids = dict(term=term.id, asg=caa.id, cs=own.id)
+    c = _admin(app)
+    r = c.get(f"/subjects/broadsheet/blank-sheet?term_id={ids['term']}&assignment_id={ids['asg']}"
+              f"&class_subject_id={ids['cs']}&filled=1")
+    text = _text(r.data)
+    words = text.split()
+    assert '23' in words and '31' in words and '7' in words
+    assert '9' not in words
+    assert str(23 + 31) in words and str(7 + 23 + 31) in words          # Exam Total and General Total
+
+
+def test_to_term_writes_where_the_class_scores_are(app):
+    """When a subject is listed twice for an arm, Mock WAEC "to term" writes the
+    CBT / Theory into the row that already holds the class's other scores."""
+    from utils import mock_to_term as m2t
+    from models import MockWAECExam, MockWAECResult
+    from utils.broadsheet_export import score_columns
+    with app.app_context():
+        _SEQ[0] += 1
+        tag = f'FST{_SEQ[0]}'
+        bid = Branch.get_default().id
+        sess = AcademicSession(name=f'{tag}-Sess'); db.session.add(sess); db.session.flush()
+        term = Term(session_id=sess.id, term_number=1, name='First Term'); db.session.add(term); db.session.flush()
+        sc = SchoolClass(name=f'{tag}C', level=6); arm = ClassArm(name=f'{tag}Rose', is_active=True)
+        db.session.add_all([sc, arm]); db.session.flush()
+        caa = ClassArmAssignment(class_id=sc.id, arm_id=arm.id, term_id=term.id, branch_id=bid)
+        db.session.add(caa); db.session.flush()
+        subj = Subject(name=f'{tag} Chemistry', is_active=True); db.session.add(subj); db.session.flush()
+        whole = ClassSubject(subject_id=subj.id, class_id=sc.id, arm_id=None, term_id=term.id, is_active=True)
+        db.session.add(whole); db.session.flush()
+        own = ClassSubject(subject_id=subj.id, class_id=sc.id, arm_id=arm.id, term_id=term.id, is_active=True)
+        db.session.add(own); db.session.flush()
+        st = Student(student_id=f'{tag}-1', first_name='Rex', surname='Toterm', gender='Male', is_active=True, branch_id=bid)
+        db.session.add(st); db.session.flush()
+        db.session.add(StudentEnrollment(student_id=st.id, class_arm_assignment_id=caa.id, is_active=True))
+        ca = next(c for c in score_columns(subject=subj, term_id=term.id) if c['kind'] == 'ca')
+        db.session.add(StudentScore(student_id=st.id, class_subject_id=own.id, assessment_type_id=ca['ids'][0], score=8))
+        import datetime as _dt
+        ex = MockWAECExam(name=f'{tag} mock', exam_number=1, session_id=sess.id, branch_id=bid, exam_date=_dt.date(2026, 11, 1))
+        db.session.add(ex); db.session.flush()
+        db.session.add(MockWAECResult(mock_exam_id=ex.id, student_id=st.id, subject=subj.name, score=64))
+        db.session.commit()
+        p = m2t.plan(ex, term.id)
+        row = next(r for r in p['rows'] if r['student'].id == st.id)
+        assert row['class_subject'].id == own.id

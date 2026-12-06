@@ -549,13 +549,9 @@ const PRINT_KEY = 'scores:printFill';
 function PrintScores({ d, onClose }) {
   const cols = d.sheet_cols || [];
   const all = cols.map((c) => c.key);
-  const [pick, setPick] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(PRINT_KEY) || 'null');
-      if (Array.isArray(saved)) { const k = saved.filter((x) => all.includes(x)); if (k.length) return k; }
-    } catch (e) { /* storage unavailable */ }
-    return all;
-  });
+  // Every column is ticked each time: a choice remembered from another subject
+  // (or a "CA only" print) silently left CBT / Theory empty on the next print.
+  const [pick, setPick] = useState(all);
   const [sign, setSign] = useState(() => {
     try { return localStorage.getItem(PRINT_KEY + ':sign') !== '0'; } catch (e) { return true; }
   });
@@ -573,7 +569,7 @@ function PrintScores({ d, onClose }) {
   ].filter((p) => p.label === 'Nothing' || p.keys.length);
   const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
   const print = () => {
-    try { localStorage.setItem(PRINT_KEY, JSON.stringify(pick)); localStorage.setItem(PRINT_KEY + ':sign', sign ? '1' : '0'); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(PRINT_KEY + ':sign', sign ? '1' : '0'); } catch (e) { /* ignore */ }
     const url = d.urls.filled_sheet + (same(pick, all) ? '' : '&fill=' + encodeURIComponent(pick.join(',')))
       + (sign ? '' : '&sign=0');
     window.open(url, '_blank', 'noopener');

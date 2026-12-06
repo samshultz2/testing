@@ -13,7 +13,16 @@ from utils.mock_to_term import split
 
 def test_split_rules():
     assert split(64, [30, 40]) == (45, [19, 26])      # 64% of 70
-    assert split(64, [30, 50]) == (51, [19, 32])      # 64% of 80
+    assert split(64, [30, 50]) == (52, [20, 32])      # 64% of 80 = 51.2 → rounded up
+    assert split(63, [30, 40]) == (45, [19, 26])      # 44.1 → 45: a part mark is always rounded up
+    assert split(57.5, [30, 40]) == (41, [18, 23])    # 40.25 → 41
+    assert split(50, [30, 40]) == (35, [15, 20])      # exactly 35 stays 35 (no float noise)
+    assert split(25, [30, 50]) == (20, [8, 12])       # exactly 20
+    import math
+    for s in range(101):
+        for maxes in ([30, 40], [30, 50]):
+            total, _parts = split(s, maxes)
+            assert total == min(sum(maxes), math.ceil(round(s * sum(maxes) / 100, 9)))
     assert split(100, [30, 40]) == (70, [30, 40])
     assert split(0, [30, 50]) == (0, [0, 0])
     for maxes in ([30, 40], [30, 50], [20, 40], [25, 45], [30, 0]):

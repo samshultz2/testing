@@ -8,12 +8,14 @@ without (CBT 30 + Theory 50). Which one applies comes from the subject's own
 the score sheet. If the score sheet's Theory column is smaller than the rule
 needs, that subject is flagged instead of written (the sheet would reject it).
 
-    mock 64/100 in a subject worth CBT 30 + Theory 40 → 45/70 → CBT 19 + Theory 26
+    mock 64/100 in a subject worth CBT 30 + Theory 40 → 44.8 → 45/70 → CBT 19 + Theory 26
+    mock 63/100 → 44.1 → 45/70 (a part mark is always rounded up) → CBT 19 + Theory 26
 
 Whole numbers only, never above either column's maximum. Nothing is written
 until ``apply`` is called, which goes through the same ``persist_scores`` path as
 the score sheet (published-term lock, edit permission, audit log).
 """
+import math
 from collections import OrderedDict, defaultdict
 
 
@@ -33,7 +35,9 @@ def split(score, maxes):
     if total <= 0 or score is None:
         return 0, [0] * len(maxes)
     score = max(0.0, min(100.0, float(score)))
-    scaled = min(total, _round(score * total / 100.0))
+    # The scaled total is always rounded UP (44.1 → 45) before it is shared out;
+    # the 9-decimal round first stops float noise (35.000000001) adding a mark.
+    scaled = min(total, int(math.ceil(round(score * total / 100.0, 9))))
     parts, used = [], 0
     for i, mx in enumerate(maxes):
         if i == len(maxes) - 1:
@@ -134,6 +138,14 @@ def plan(exam, term_id):
         if key not in cs_cache:
             rows = ClassSubject.query.filter_by(term_id=term_id, class_id=asg.class_id, is_active=True).filter(
                 (ClassSubject.arm_id == None) | (ClassSubject.arm_id == asg.arm_id)).all()  # noqa: E711
+            # The same subject can be listed twice for this arm (a whole-class
+            # row and the arm's own). Write into the one the class's other
+            # scores are already in, so the exam sits with the CAs; else the
+            # arm's own row.
+            used = dict(db.session.query(StudentScore.class_subject_id, db.func.count(StudentScore.id))
+                        .filter(StudentScore.class_subject_id.in_([cs.id for cs in rows] or [-1]))
+                        .group_by(StudentScore.class_subject_id).all())
+            rows.sort(key=lambda cs: (-(used.get(cs.id) or 0), cs.arm_id is None, cs.id))
             exact, canon = {}, {}
             for cs in rows:
                 exact.setdefault((cs.subject.name or '').strip().lower(), cs)
