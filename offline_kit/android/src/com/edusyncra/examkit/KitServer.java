@@ -188,7 +188,7 @@ public final class KitServer {
         if (kit.locked(sid)) { json(out, 200, err("Too many wrong passwords. Wait 10 minutes or see your teacher.")); return; }
         int idx = kit.indexOfSid(sid);
         JSONObject st = idx < 0 ? null : kit.student(idx);
-        if (st == null || !Scrypt.check(st.optString("pw"), b.optString("pw"))) {
+        if (st == null || !checkPassword(st.optString("pw"), b.optString("pw"))) {
             kit.failed(sid);
             json(out, 200, err(idx < 0 ? "That Student ID is not in this exam." : "Wrong Student ID or password."));
             return;
@@ -202,6 +202,24 @@ public final class KitServer {
                 .put("assets", st.optJSONArray("assets") == null ? new JSONArray() : st.getJSONArray("assets"))
                 .put("prefetch", prefetch());
         json(out, 200, o);
+    }
+
+    // Each scrypt check briefly needs ~8 MB; a class logging in together on a
+    // phone must not run dozens at once (Android gives an app a few hundred MB).
+    private final java.util.concurrent.Semaphore pwSlots = new java.util.concurrent.Semaphore(3, true);
+
+    private boolean checkPassword(String hash, String password) {
+        try {
+            pwSlots.acquire();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
+        try {
+            return Scrypt.check(hash, password);
+        } finally {
+            pwSlots.release();
+        }
     }
 
     /** MathJax and its fonts, so a phone has them before it leaves the Wi-Fi. */
