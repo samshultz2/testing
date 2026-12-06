@@ -376,14 +376,27 @@
       drawQr();
       sentLabel();
       if (!state.synced) sync(true).then(sentLabel);
+      // keep trying quietly, so walking back into the teacher's Wi-Fi is enough
+      var retry = setInterval(function () {
+        if (state.synced) { clearInterval(retry); return; }
+        sync(true).then(sentLabel);
+      }, 20000);
+      $('dnShowQr').onclick = function () { qrAsked = true; sentLabel(); };
       $('dnRetry').onclick = function () { $('dnRetry').disabled = true; sync(true).then(function () { $('dnRetry').disabled = false; sentLabel(); }); };
     });
   }
+  var qrAsked = false;
   function sentLabel() {
-    var p = $('dnSent');
-    p.textContent = state.synced ? 'Received by the teacher’s phone' : 'Not sent yet — show the QR code to your teacher';
-    p.className = 'pill ' + (state.synced ? 'good' : 'warn');
-    $('dnRetry').hidden = !!state.synced;
+    var p = $('dnSent'), ok = !!state.synced;
+    p.textContent = ok ? 'Received by the teacher’s phone' : 'Not sent yet';
+    p.className = 'pill ' + (ok ? 'good' : 'warn');
+    // Received: nothing more to do, so the QR code stays out of the way (a
+    // teacher can still ask for it). Not received: the QR code is the way in.
+    $('dnHelp').textContent = ok ? 'Your answers reached your teacher. You are done — you can close this page.'
+                                 : 'Show this QR code to your teacher so they can scan it.';
+    $('dnQr').hidden = ok && !qrAsked;
+    $('dnShowQr').hidden = !ok || qrAsked;
+    $('dnRetry').hidden = ok;
   }
   function drawQr() {
     var qr = qrcode(0, 'L');

@@ -38,6 +38,7 @@ input:focus{outline:none;border-color:var(--px);box-shadow:0 0 0 3px rgba(79,70,
 .pill.warn{background:#fef3c7;color:var(--warn)}
 .qr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.6rem;margin:.7rem auto;max-width:330px}
 .qr svg{display:block;width:100%;height:auto}
+.linkish{background:none;border:0;color:var(--px2);font:inherit;font-weight:700;font-size:.88rem;text-decoration:underline;margin-top:1rem;cursor:pointer;padding:.4rem}
 
 /* exam */
 .exam{max-width:46rem;padding:0 0 calc(5.5rem + env(safe-area-inset-bottom))}
