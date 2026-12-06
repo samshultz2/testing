@@ -41,7 +41,7 @@ input:focus{outline:none;border-color:var(--px);box-shadow:0 0 0 3px rgba(79,70,
 .linkish{background:none;border:0;color:var(--px2);font:inherit;font-weight:700;font-size:.88rem;text-decoration:underline;margin-top:1rem;cursor:pointer;padding:.4rem}
 
 /* exam */
-.exam{max-width:46rem;padding:0 0 calc(5.5rem + env(safe-area-inset-bottom))}
+.exam{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;max-width:46rem;padding:0 0 calc(5.5rem + env(safe-area-inset-bottom))}
 .xbar{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem .7rem;box-shadow:0 2px 10px -6px rgba(15,23,42,.3)}
 .xbar .t{flex:1;min-width:0}
 .xbar .t b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

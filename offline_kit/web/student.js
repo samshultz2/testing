@@ -442,6 +442,19 @@
     if (mathReady) MathJax.typesetPromise([el]).catch(function () { }); else pending.push(el);
   }
 
+  // ---- no copying during the exam ------------------------------------------------
+  // Best effort, as on the website: blocks copy, cut, paste, right-click, text
+  // selection and dragging on the exam screen (a screenshot can't be stopped).
+  // The login and start-code boxes are on other screens, so they still paste.
+  function inExam(e) { var t = e.target; return !$('scExam').hidden && t && t.closest && t.closest('#scExam'); }
+  ['copy', 'cut', 'paste', 'contextmenu', 'selectstart', 'dragstart'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (inExam(e)) e.preventDefault(); });
+  });
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'v', 'a', 's', 'p', 'u'].indexOf(k) !== -1 && !$('scExam').hidden) e.preventDefault();
+  });
+
   // ---- start ----------------------------------------------------------------------
   state = load();
   if (state && state.saved) ready(); else startLogin();
