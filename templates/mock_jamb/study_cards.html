@@ -1,3 +1,4 @@
+{% from "mock_jamb/_jamb_calc.html" import calc_toggle, calc_panel with context %}
 {% extends "cbt/portal_base.html" %}
 {% block title %}Flashcards · Study{% endblock %}
 {% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
@@ -61,6 +62,7 @@
 <header class="sa-bar">
   <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
   <div class="t"><h1>Flashcards</h1><p>{{ counts.total }} card{{ '' if counts.total == 1 else 's' }} · {{ counts.mastered }} mastered</p></div>
+  {% if calc_on %}{{ calc_toggle() }}{% endif %}
 </header>
 
 {% if cards %}
@@ -96,6 +98,7 @@
   <p class="sa-muted" style="margin:0">Each card comes back just before you'd forget it: after you know it, in {{ boxes|join(', ') }} days, then it's mastered. Miss it and it starts again tomorrow. A few minutes a day is enough.</p>
   <div class="fc-boxes" aria-hidden="true">{% for d in boxes %}<span>{{ d }} day{{ '' if d == 1 else 's' }}</span>{% endfor %}<span>Mastered</span></div>
 </section>
+{% if calc_on %}{{ calc_panel() }}{% endif %}
 {% endblock %}
 {% block scripts %}
 {% include "mock_jamb/_mathjax.html" %}

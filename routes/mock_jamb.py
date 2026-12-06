@@ -4891,6 +4891,13 @@ def _local_today():
 # Student study area, round 4: practice papers (students' own — never school
 # mocks), Fix your mock, English sprint, progress, settings and reminders.
 # ---------------------------------------------------------------------------
+@mock_jamb_portal_bp.app_template_global('is_calc_subject')
+def _is_calc_subject(name):
+    """Templates: does this subject get the JAMB calculator (Maths, Physics, …)?"""
+    from utils.mock_jamb_sitting import is_calculation_subject
+    return bool(name) and is_calculation_subject(name)
+
+
 def _study_session_page(student, items, mode, title, back_url, again_url, subject=None):
     return render_template('mock_jamb/study_session.html', student=student, subject=subject, mode=mode,
                            title=title, back_url=back_url, items=items, minutes=None, pick=mode,
@@ -5137,9 +5144,13 @@ def study_cards():
         from utils import study_coach as sc
         student = _study_student()
         cards = sc.deck(student, subject_id=request.args.get('subject_id', type=int))
+        from models import Subject
+        from utils.mock_jamb_sitting import is_calculation_subject
+        sids = {c.subject_id for c in cards if c.subject_id}
+        calc_on = any(is_calculation_subject(s.name) for s in Subject.query.filter(Subject.id.in_(sids or [-1])))
         return render_template('mock_jamb/study_cards.html', student=student,
                                cards=[sc.card_view(c) for c in cards], counts=sc.deck_counts(student),
-                               boxes=sc.LEITNER)
+                               boxes=sc.LEITNER, calc_on=calc_on)
     return _inner()
 
 

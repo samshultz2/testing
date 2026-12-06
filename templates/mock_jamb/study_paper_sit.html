@@ -1,3 +1,4 @@
+{% from "mock_jamb/_jamb_calc.html" import calc_toggle, calc_panel with context %}
 {% extends "cbt/portal_base.html" %}
 {% block title %}Practice paper · Study{% endblock %}
 {% block head_extra %}{% include "mock_jamb/_study_head.html" %}
@@ -41,9 +42,11 @@
 @media (prefers-reduced-motion:reduce){.pq-sheet,.pq-sheet-bg{transition:none}}
 </style>{% endblock %}
 {% block content %}
+{% set ns = namespace(calc=false) %}{% for sub in data %}{% if is_calc_subject(sub.name) %}{% set ns.calc = true %}{% endif %}{% endfor %}
 <div class="pq-top">
   <a class="ic-btn" href="{{ url_for('mock_jamb_portal.study_paper_home') }}" aria-label="Leave — your answers are saved" style="width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid #e2e8f0;display:inline-flex;align-items:center;justify-content:center;color:#334155;text-decoration:none"><i class="fas fa-xmark"></i></a>
   <div class="ttl"><b>Practice paper</b><small><span id="pqCount"></span> · <span class="pq-saved" id="pqSaved">Saved</span></small></div>
+  {% if ns.calc %}{{ calc_toggle() }}{% endif %}
   <span class="sx-pill" id="pqTimer" aria-live="off"><i class="fas fa-clock" aria-hidden="true"></i> <span>--:--</span></span>
   <button type="button" class="p-btn sm" id="pqSubmitTop">Submit</button>
 </div>
@@ -74,6 +77,7 @@
 <script type="application/json" id="pqData">{{ {'paper': data, 'answers': answers, 'seconds_left': seconds_left, 'id': paper.id,
   'save': url_for('mock_jamb_portal.study_paper_save', paper_id=paper.id),
   'submit': url_for('mock_jamb_portal.study_paper_submit', paper_id=paper.id)}|tojson }}</script>
+{% if ns.calc %}{{ calc_panel() }}{% endif %}
 {% endblock %}
 {% block scripts %}
 {% include "mock_jamb/_mathjax.html" %}
