@@ -28,6 +28,9 @@ textarea.of-in{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-siz
 .of-pk small{color:var(--text-muted)}
 .of-note{display:flex;gap:.55rem;align-items:flex-start;font-size:.83rem;color:var(--text-muted);line-height:1.5}
 .of-note i{color:var(--primary);margin-top:.2rem}
+.of-kit{border:1px dashed var(--border-color);border-radius:14px;padding:.8rem .9rem;margin-bottom:.4rem}
+.of-kit.hl{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 6%,transparent)}
+#ofKitMsg.bad{color:var(--danger,#dc2626)}
 @media (max-width:860px){.of-steps{grid-template-columns:1fr}}
 </style>
 {% endblock %}
@@ -65,6 +68,7 @@ textarea.of-in{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-siz
       {% if can_pkg %}
       <form method="post" action="{{ url_for('mock_jamb.offline_package', exam_id=exam.id) }}" style="margin:0" id="ofPkg">
         <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="dl_token" id="ofPkgTok">
         <button class="rs-btn primary" id="ofPkgBtn"><i class="fas fa-box-archive" aria-hidden="true"></i> <span>Download package</span></button>
         <p class="of-note" id="ofPkgWait" hidden style="margin-top:.5rem"><i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i><span>Drawing every student's paper — this can take up to a minute for a big class. The download starts by itself.</span></p>
       </form>
@@ -87,7 +91,12 @@ textarea.of-in{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-siz
       <h2 id="of4"><span class="of-n">4</span> Upload the results</h2>
       <p>The file from the kit (or QR codes you scanned with any QR reader app, one per line). Every result is checked, marked against the paper that student got, and appears with the online results — answer review and result slips work the same.</p>
       {% if can_up %}
-      <form method="post" action="{{ url_for('mock_jamb.offline_upload', exam_id=exam.id) }}" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:.6rem;margin:0">
+      <div class="of-kit" id="ofKit">
+        <button type="button" class="rs-btn primary" id="ofKitBtn"><i class="fas fa-mobile-screen" aria-hidden="true"></i> <span>Get results from the Exam Kit</span></button>
+        <p class="of-note" style="margin-top:.45rem"><i class="fas fa-circle-info" aria-hidden="true"></i><span>On the phone running the Exam Kit (app started): fetches the kit's results and uploads them in one go. If Chrome asks to let this site reach devices on your network, allow it.</span></p>
+        <p class="of-note" id="ofKitMsg" role="status" hidden></p>
+      </div>
+      <form method="post" action="{{ url_for('mock_jamb.offline_upload', exam_id=exam.id) }}" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:.6rem;margin:0" id="ofUp">
         <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
         <label style="font-size:.78rem;font-weight:700;color:var(--text-muted)">Results file (.json)<input class="of-in" type="file" name="results" accept=".json,application/json" style="margin-top:.3rem"></label>
         <label style="font-size:.78rem;font-weight:700;color:var(--text-muted)">Or QR codes, one per line<textarea class="of-in" name="qr" placeholder="EK1.…" style="margin-top:.3rem">{{ qr_text }}</textarea></label>
@@ -114,13 +123,55 @@ textarea.of-in{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-siz
 <script nonce="{{ csp_nonce }}">
 (function(){
   var f = document.getElementById('ofPkg'); if (!f) return;
+  // (Download package button)
   f.addEventListener('submit', function(){
-    var b = document.getElementById('ofPkgBtn');
-    b.disabled = true; b.querySelector('span').textContent = 'Preparing…';
-    document.getElementById('ofPkgWait').hidden = false;
-    // a file download leaves the page open: re-enable once it has had time to arrive
-    setTimeout(function(){ b.disabled = false; b.querySelector('span').textContent = 'Download package'; document.getElementById('ofPkgWait').hidden = true; }, 90000);
+    var b = document.getElementById('ofPkgBtn'), w = document.getElementById('ofPkgWait');
+    var tok = String(Date.now()) + Math.floor(Math.random() * 1e6);
+    document.getElementById('ofPkgTok').value = tok;
+    b.disabled = true; b.querySelector('span').textContent = 'Preparing…'; w.hidden = false;
+    function reset(){ clearInterval(poll); clearTimeout(cap); b.disabled = false; b.querySelector('span').textContent = 'Download package'; w.hidden = true; }
+    // the server sets a cookie with our token when the file starts downloading
+    var poll = setInterval(function(){ if (document.cookie.indexOf('ofpkg=' + tok) >= 0) reset(); }, 700);
+    var cap = setTimeout(reset, 150000);
   });
+})();
+(function(){
+  // Results straight from the Exam Kit on this phone: fetch its results file
+  // and send it through the normal upload form.
+  var btn = document.getElementById('ofKitBtn'); if (!btn) return;
+  var msg = document.getElementById('ofKitMsg'), form = document.getElementById('ofUp');
+  function say(t, bad){ msg.hidden = false; msg.className = 'of-note' + (bad ? ' bad' : ''); msg.textContent = t; }
+  btn.addEventListener('click', function(){
+    btn.disabled = true; say('Getting the results from the Exam Kit…');
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function(){ if (ctl) ctl.abort(); }, 15000);
+    fetch('http://127.0.0.1:8080/t/api/export', {cache: 'no-store', signal: ctl ? ctl.signal : undefined})
+      .then(function(r){ clearTimeout(to); if (!r.ok) throw new Error(r.status === 404 ? 'empty' : 'http'); return r.text(); })
+      .then(function(text){
+        var data = JSON.parse(text);
+        if (data.format !== 'examkit-results-1') throw new Error('format');
+        if (String(data.exam_id) !== '{{ exam.id }}') throw new Error('other');
+        if (!data.results || !data.results.length) throw new Error('none');
+        var dt = new DataTransfer();
+        dt.items.add(new File([text], 'exam-kit-results.json', {type: 'application/json'}));
+        form.querySelector('input[name=results]').files = dt.files;
+        say('Uploading ' + data.results.length + ' result' + (data.results.length === 1 ? '' : 's') + '…');
+        form.submit();
+      })
+      .catch(function(e){
+        clearTimeout(to); btn.disabled = false;
+        var m = {other: 'The Exam Kit has a different mock loaded. Open that mock\'s Offline sitting page instead.',
+                 none: 'The Exam Kit has no results yet.', empty: 'The Exam Kit has no exam loaded.',
+                 format: 'The Exam Kit sent something unexpected. Save the results file in the kit and upload it below.'}[e && e.message];
+        say(m || 'Could not reach the Exam Kit. Use this on the phone running it, with the app started — or save the results file in the kit and upload it below.', true);
+      });
+  });
+  function fromKit(){
+    if (location.hash !== '#from-kit') return;
+    var box = document.getElementById('ofKit'); box.classList.add('hl');
+    box.scrollIntoView({block: 'center'});
+  }
+  fromKit(); window.addEventListener('hashchange', fromKit);
 })();
 </script>
 {% endblock %}

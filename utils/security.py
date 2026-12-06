@@ -578,7 +578,10 @@ def add_security_headers(response):
         # remote images in rich content. Images can't execute code, so this is a
         # safe relaxation; scripts/styles/frames stay locked down above/below.
         "img-src 'self' data: blob: https:; "
-        "connect-src 'self'; "
+        # + the Exam Kit app on the teacher's own phone (offline Mock JAMB): the
+        # Offline sitting page fetches the kit's results file from it. Loopback
+        # only — it can't reach anything beyond the phone itself.
+        "connect-src 'self' http://127.0.0.1:8080; "
         # 'self' + blob: (not fully 'none'): Chrome's built-in PDF viewer renders a
         # framed PDF via an internal <embed>-like mechanism that's gated by
         # object-src, not frame-src — with 'none' here, frame-src 'self' blob:

@@ -96,7 +96,7 @@ public final class KitServer {
 
     // ---- request handling ---------------------------------------------------------
     private static final class Req {
-        String method, path, query = "";
+        String method, path, query = "", origin = "";
         long length;
         InputStream body;
         boolean local;
@@ -133,6 +133,7 @@ public final class KitServer {
                 if (c > 0 && l.substring(0, c).trim().equalsIgnoreCase("content-length")) {
                     try { r.length = Long.parseLong(l.substring(c + 1).trim()); } catch (NumberFormatException ignored) { }
                 }
+                if (c > 0 && l.substring(0, c).trim().equalsIgnoreCase("origin")) r.origin = l.substring(c + 1).trim();
             }
             r.body = in;
             r.local = sock.getInetAddress().isLoopbackAddress();
@@ -265,6 +266,7 @@ public final class KitServer {
             JSONArray ips = new JSONArray();
             for (String ip : addresses()) ips.put(ip);
             s.put("addresses", ips).put("port", PORT).put("phones", clients.size());
+            if (kit.loaded()) s.put("origin", kit.manifest().optString("origin"));
             json(out, 200, s);
             return;
         }
@@ -279,14 +281,36 @@ public final class KitServer {
             json(out, 200, qr(b == null ? "" : b.optString("text")));
             return;
         }
-        if ("GET".equals(r.method) && p.equals("/t/api/export")) {
+        if (p.equals("/t/api/export")) {
+            // The school's website, open in this phone's browser, may fetch the
+            // results file to upload it in one tap: CORS for that one origin only
+            // (named in the package), plus Chrome's private-network preflight.
+            String cors = "";
+            boolean self = r.origin.equals("http://127.0.0.1:" + PORT) || r.origin.equals("http://localhost:" + PORT);
+            if (!r.origin.isEmpty() && !self) {
+                String allowed = kit.loaded() ? kit.manifest().optString("origin") : "";
+                if (allowed.isEmpty() || !allowed.equalsIgnoreCase(r.origin)) {
+                    text(out, 403, "Not allowed from that site.");
+                    return;
+                }
+                cors = "Access-Control-Allow-Origin: " + allowed + "\r\nVary: Origin\r\n"
+                        + "Access-Control-Allow-Private-Network: true\r\n";
+            }
+            if ("OPTIONS".equals(r.method)) {
+                String h = "HTTP/1.1 204 No Content\r\n" + cors + "Access-Control-Allow-Methods: GET\r\n"
+                        + "Access-Control-Max-Age: 600\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+                out.write(h.getBytes(StandardCharsets.ISO_8859_1));
+                return;
+            }
+            if (!"GET".equals(r.method)) { text(out, 405, "GET only"); return; }
             if (!kit.loaded()) { text(out, 404, "No exam loaded."); return; }
             JSONObject ex = kit.export();
             String name = "mock-results-" + ex.optLong("exam_id") + "-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmm", Locale.ROOT)
                     .format(new java.util.Date()) + ".json";
             byte[] body = ex.toString().getBytes(StandardCharsets.UTF_8);
             String headers = "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: " + body.length
-                    + "\r\nContent-Disposition: attachment; filename=\"" + name + "\"\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n";
+                    + "\r\nContent-Disposition: attachment; filename=\"" + name + "\"\r\nCache-Control: no-store\r\n"
+                    + cors + "Connection: close\r\n\r\n";
             out.write(headers.getBytes(StandardCharsets.ISO_8859_1));
             out.write(body);
             return;

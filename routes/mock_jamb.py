@@ -5895,6 +5895,9 @@ def offline_package(exam_id):
     resp.headers['Content-Type'] = 'application/zip'
     resp.headers['Content-Disposition'] = 'attachment; filename="%s-offline-%d.zip"' % (name, row.id)
     resp.headers['Cache-Control'] = 'private, no-store'
+    tok = re.sub(r'[^0-9]', '', request.form.get('dl_token') or '')[:24]
+    if tok:      # lets the page know the download has started (it can't see the file itself)
+        resp.set_cookie('ofpkg', tok, max_age=120, samesite='Lax', secure=request.is_secure, httponly=False)
     return resp
 
 

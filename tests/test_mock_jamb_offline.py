@@ -218,3 +218,20 @@ def test_only_the_mocks_classes_in_its_session(app, mock):
         assert b.id in ids and d.id not in ids
         exam.eligible_levels = None
         db.session.commit()
+
+
+def test_package_names_its_site_and_signals_the_download(app, auth_client, mock):
+    """The kit hands its results file only to the site that made the package
+    (one-tap upload from the Offline sitting page), and the page learns the
+    download has started from a short-lived cookie."""
+    tok = auth_csrf(auth_client)
+    r = auth_client.post('/mock-jamb/exam/%d/offline/package' % mock['exam'],
+                         data={'_csrf_token': tok, 'dl_token': '12345'})
+    z = zipfile.ZipFile(io.BytesIO(r.data))
+    m = json.loads(z.read('manifest.json'))
+    assert m['origin'] == 'http://localhost'
+    assert any('ofpkg=12345' in h for h in r.headers.getlist('Set-Cookie'))
+    page = auth_client.get('/mock-jamb/exam/%d/offline' % mock['exam']).get_data(as_text=True)
+    assert 'Get results from the Exam Kit' in page and 'http://127.0.0.1:8080/t/api/export' in page
+    csp = auth_client.get('/mock-jamb/exam/%d/offline' % mock['exam']).headers.get('Content-Security-Policy', '')
+    assert "connect-src 'self' http://127.0.0.1:8080" in csp

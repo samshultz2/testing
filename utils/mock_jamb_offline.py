@@ -289,8 +289,13 @@ def build_package(exam, user_id=None):
         school = (school_profile() or {}).get('name') or ''
     except Exception:
         school = ''
+    try:
+        from flask import request
+        origin = request.host_url.rstrip('/')      # the kit hands its results file only to this site
+    except Exception:
+        origin = ''
     manifest = {
-        'format': FORMAT, 'nonce': nonce, 'created': server_now().strftime('%Y-%m-%d %H:%M'),
+        'format': FORMAT, 'nonce': nonce, 'origin': origin, 'created': server_now().strftime('%Y-%m-%d %H:%M'),
         'exam': {'id': exam.id, 'name': exam.display_name, 'minutes': exam.duration_minutes or 120,
                  'school': school},
         'students': manifest_students,
