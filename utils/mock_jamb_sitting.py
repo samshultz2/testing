@@ -18,6 +18,8 @@ that have questions; English is placed first and the set is capped at 4.
 from __future__ import annotations
 from utils import timeutil
 import random
+import threading
+from contextlib import contextmanager
 
 
 def _norm(name):
@@ -243,9 +245,39 @@ def _default_novel(novel_questions):
     return max(agg.items(), key=lambda kv: (kv[1]['max_year'], kv[1]['count']))[0]
 
 
+# Drawing many papers in one go (the offline package draws one per student)
+# would reload each subject's whole bank per student. Inside ``shared_pools()``
+# the pool and the coded-topic map are read once per subject for the thread.
+_memo = threading.local()
+
+
+@contextmanager
+def shared_pools():
+    _memo.d = {}
+    try:
+        yield
+    finally:
+        _memo.d = None
+
+
+def _memo_get(key, make):
+    d = getattr(_memo, 'd', None)
+    if d is None:
+        return make()
+    if key not in d:
+        d[key] = make()
+    return d[key]
+
+
 def _subject_pool(exam, subject_id):
     """(passages, questions) available to this mock for one subject — the shared
     bank plus any legacy in-exam rows — ordered deterministically."""
+    passages, qrows = _memo_get(('pool', getattr(exam, 'id', None), subject_id),
+                                lambda: _load_subject_pool(exam, subject_id))
+    return list(passages), list(qrows)
+
+
+def _load_subject_pool(exam, subject_id):
     from models import MockJAMBPassage, MockJAMBQuestion
     passages = (MockJAMBPassage.query
                 .filter(MockJAMBPassage.subject_id == subject_id,
@@ -447,6 +479,10 @@ def _fit_english(exam, subject_id, attempt, items, served, subject=None):
 
 
 def _coded_item_topic_map(subject_id):
+    return dict(_memo_get(('topics', subject_id), lambda: _load_coded_item_topic_map(subject_id)))
+
+
+def _load_coded_item_topic_map(subject_id):
     """``{syllabus_item_code: topic_code}`` from a subject's imported coded
     syllabus (see MockJAMBSyllabus/MockJAMBSyllabusNode), or ``{}`` if the
     subject has no coded syllabus imported yet. One query per subject per

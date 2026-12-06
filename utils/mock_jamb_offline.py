@@ -214,12 +214,14 @@ def build_package(exam, user_id=None):
     pool = exam_subject_pool(exam)
     nonce = secrets.token_hex(12)
     papers, skipped = {}, []
-    for st in students:
-        paper = _draw(exam, st, pool)
-        if paper:
-            papers[st.id] = paper
-        else:
-            skipped.append(st)
+    from utils.mock_jamb_sitting import shared_pools
+    with shared_pools():                       # each subject's bank read once, not once per student
+        for st in students:
+            paper = _draw(exam, st, pool)
+            if paper:
+                papers[st.id] = paper
+            else:
+                skipped.append(st)
     if not papers:
         raise ValueError('None of the students has a subject with questions in this mock.')
 
