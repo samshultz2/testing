@@ -353,8 +353,13 @@ public final class KitServer {
         if (!f.isFile()) f = teacherFile ? new File(kit.pkgDir(), rel) : new File(kit.builtinDir(), inApp);
         if (!f.isFile()) return false;
         long len = f.length();
+        // Only MathJax and the figures are kept by the browser (students need them
+        // offline, and they never change). The kit's own pages, scripts and styles
+        // are checked on every load, so a new app or package version is used at
+        // once instead of a stale copy from an earlier visit.
+        boolean keep = cache && (rel.startsWith("app/mathjax/") || rel.startsWith("a/"));
         String head = "HTTP/1.1 200 OK\r\nContent-Type: " + type(f.getName()) + "\r\nContent-Length: " + len
-                + "\r\nCache-Control: " + (cache ? "public, max-age=86400" : "no-cache") + "\r\nConnection: close\r\n\r\n";
+                + "\r\nCache-Control: " + (keep ? "public, max-age=86400" : "no-cache") + "\r\nConnection: close\r\n\r\n";
         out.write(head.getBytes(StandardCharsets.ISO_8859_1));
         byte[] buf = new byte[32 * 1024];
         try (InputStream in = new FileInputStream(f)) {
