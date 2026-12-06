@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <title>Exam Kit — teacher</title>
-<link rel="stylesheet" href="/app/builtin/kit.css?v=7">
+<link rel="stylesheet" href="/app/builtin/kit.css?v=8">
 </head>
 <body>
 <div class="screen tc">
@@ -30,7 +30,8 @@
     <div class="code"><small>Start code</small><b id="dCode">------</b></div>
   </div>
   <div class="card" style="margin-top:1rem">
-    <b>Students open:</b> <span id="dAddr" style="font-size:1.15rem;font-weight:800;color:var(--px2)"></span>
+    <b>Students open:</b> <span id="dAddr" style="font-size:1.15rem;font-weight:800;color:var(--px2)"></span> <small class="fine" id="dAddrWhere"></small>
+    <p class="fine" id="dAddrRouter" hidden style="margin:.3rem 0 0">Devices on the Wi-Fi router this phone is connected to can open <b id="dAddrRouterIp"></b> instead. Turn on <b>Only my hotspot</b> below to stop that.</p>
     <p class="fine" style="margin:.3rem 0 0">They join this phone's hotspot, open that address and log in with their portal Student ID and password. When everyone has their paper, write the start code on the board.</p>
   </div>
   <div class="tiles">
@@ -66,6 +67,6 @@
 
 </div>
 <script src="/app/builtin/vendor/jsQR.js"></script>
-<script src="/app/teacher.js?v=7"></script>
+<script src="/app/teacher.js?v=8"></script>
 </body>
 </html>

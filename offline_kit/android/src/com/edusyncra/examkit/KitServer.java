@@ -329,11 +329,17 @@ public final class KitServer {
         }
         if ("GET".equals(r.method) && p.equals("/t/api/state")) {
             JSONObject s = kit.teacherState();
-            JSONArray ips = new JSONArray();
+            // Hotspot addresses first; the router Wi-Fi's are listed apart (and
+            // left out while "Only my hotspot" is on, since they're refused then).
+            JSONArray ips = new JSONArray(), routerIps = new JSONArray();
             for (String ip : addresses()) {
-                if (kit.hotspotOnly() && onRouter(InetAddress.getByName(ip))) continue;   // not reachable then
-                ips.put(ip);
+                if (onRouter(InetAddress.getByName(ip))) {
+                    if (!kit.hotspotOnly()) routerIps.put(ip);
+                } else {
+                    ips.put(ip);
+                }
             }
+            s.put("router_addresses", routerIps);
             JSONArray nets = new JSONArray();
             for (String n : routerNetNames()) nets.put(n);
             s.put("hotspot_only", kit.hotspotOnly()).put("router_nets", nets);

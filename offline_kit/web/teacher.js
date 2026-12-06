@@ -25,7 +25,12 @@
       if (canUp) $('dUpload').href = s.origin + '/mock-jamb/exam/' + s.exam.id + '/offline#from-kit';
       $('dUpload').hidden = !canUp;
       $('dUploadOld').hidden = canUp;
-      $('dAddr').textContent = (s.addresses && s.addresses[0]) ? 'http://' + s.addresses[0] + ':' + s.port : 'turn the hotspot on';
+      var hot = s.addresses || [], rtr = s.router_addresses || [];
+      $('dAddr').textContent = hot[0] ? 'http://' + hot[0] + ':' + s.port
+        : (rtr[0] ? 'http://' + rtr[0] + ':' + s.port : 'turn the hotspot on');
+      $('dAddrWhere').textContent = hot[0] ? 'On your hotspot' : (rtr[0] ? 'On your Wi-Fi router' : '');
+      $('dAddrRouter').hidden = !(hot[0] && rtr[0]);
+      if (hot[0] && rtr[0]) $('dAddrRouterIp').textContent = 'http://' + rtr[0] + ':' + s.port;
       var c = {paper: 0, writing: 0, done: 0};
       s.students.forEach(function (st) { if (c[st.state] !== undefined) c[st.state]++; });
       $('nAll').textContent = s.students.length;
