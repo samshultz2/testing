@@ -1,0 +1,56 @@
+import React, { useState } from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { api } from '../api';
+import { useLoad } from '../useLoad';
+import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Screen } from '../ui';
+
+const MODE_LABEL: Record<string, string> = { practice: 'Practice (see answers as you go)', quiz: 'Timed quiz (JAMB pace)', drill: 'Quick drill' };
+const PICK_LABEL: Record<string, string> = { all: 'Any', new: 'New to me', due: 'Due for review', mistakes: 'My mistakes', bookmarks: 'Bookmarked', weak: 'Weak topics', repeats: 'Often repeated' };
+
+function Chips({ items, value, onChange, label }: { items: [string, string][]; value: string; onChange: (v: string) => void; label?: (v: string) => string }) {
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 6 }}>
+      {items.map(([v, t]) => (
+        <Pressable key={v} onPress={() => onChange(v)} style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: value === v ? C.brand : C.soft }}>
+          <Text style={{ color: value === v ? '#fff' : C.brandDark, fontWeight: '600' }}>{label ? label(v) : t}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+export default function StudySubjectScreen({ route, navigation }: any) {
+  const { subjectId, name } = route.params;
+  const { data, error, loading, reload } = useLoad(() => api.get(`/study/subjects/${subjectId}`), [subjectId]);
+  const [mode, setMode] = useState('practice');
+  const [pick, setPick] = useState('all');
+  const [n, setN] = useState(20);
+  const [topic, setTopic] = useState('');
+  if (loading && !data) return <Loading />;
+  if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
+  const topics: any[] = (data.topics || []).filter((t: any) => t.topic || t.name);
+  return (
+    <Screen>
+      <H1>{name}</H1>
+      <P muted>{data.total} past questions · {data.due} due for review · {data.mistakes} to fix</P>
+      <Card>
+        <H2>How</H2>
+        <Chips items={data.modes.map((m: string) => [m, MODE_LABEL[m] || m])} value={mode} onChange={setMode} />
+        <H2>Which questions</H2>
+        <Chips items={data.picks.map((p: string) => [p, PICK_LABEL[p] || p])} value={pick} onChange={setPick} />
+        <H2>How many</H2>
+        <Chips items={data.sizes.map((x: number) => [String(x), String(x)])} value={String(n)} onChange={(v) => setN(Number(v))} />
+        {topics.length ? (
+          <>
+            <H2>Topic</H2>
+            <Chips items={[['', 'All topics'], ...topics.slice(0, 30).map((t: any) => [t.topic || t.name, `${t.topic || t.name}${t.accuracy != null ? ` (${t.accuracy}%)` : ''}`] as [string, string])]}
+              value={topic} onChange={setTopic} />
+          </>
+        ) : null}
+        <Button title="Start" style={{ marginTop: 10 }} onPress={() => navigation.navigate('Practice', {
+          subjectId, title: name, mode, query: `mode=${mode}&pick=${pick}&n=${n}${topic ? '&topic=' + encodeURIComponent(topic) : ''}`,
+        })} />
+      </Card>
+    </Screen>
+  );
+}

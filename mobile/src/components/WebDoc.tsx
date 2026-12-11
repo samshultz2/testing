@@ -1,0 +1,24 @@
+import React, { forwardRef, useImperativeHandle, useMemo, useRef } from 'react';
+import { View } from 'react-native';
+import { WebView } from 'react-native-webview';
+import { shellHtml } from './shell';
+
+export type WebDocHandle = { run: (js: string) => void };
+type Props = { base: string; dollars?: boolean; body?: string; onMessage?: (m: any) => void };
+
+/** A sandboxed page for question/answer HTML and maths. */
+const WebDoc = forwardRef<WebDocHandle, Props>(({ base, dollars = false, body = '', onMessage }, ref) => {
+  const wv = useRef<WebView>(null);
+  const html = useMemo(() => shellHtml(base, dollars, body), [base, dollars, body]);
+  useImperativeHandle(ref, () => ({ run: (js: string) => wv.current?.injectJavaScript(js + ';true;') }), []);
+  return (
+    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+      <WebView ref={wv} originWhitelist={['*']} source={{ html, baseUrl: base + '/' }}
+        javaScriptEnabled domStorageEnabled={false} setSupportMultipleWindows={false}
+        allowsLinkPreview={false} textInteractionEnabled={false}
+        onShouldStartLoadWithRequest={(r) => r.url === 'about:blank' || r.url.startsWith(base) || r.url.startsWith('data:')}
+        onMessage={(e) => { try { onMessage && onMessage(JSON.parse(e.nativeEvent.data)); } catch { /* ignore */ } }} />
+    </View>
+  );
+});
+export default WebDoc;

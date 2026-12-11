@@ -1,0 +1,56 @@
+import React, { useState } from 'react';
+import { Text, View } from 'react-native';
+import { api } from '../api';
+import { useAuth } from '../auth';
+import QuestionView from '../components/QuestionView';
+import { useLoad } from '../useLoad';
+import { Button, C, Card, ErrorBox, H2, Loading, P, Screen } from '../ui';
+
+export default function CardsScreen() {
+  const { baseUrl } = useAuth();
+  const { data, error, loading, reload } = useLoad(() => api.get('/study/cards'));
+  const [i, setI] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [tally, setTally] = useState({ knew: 0, again: 0 });
+  if (loading && !data) return <Loading />;
+  if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
+  const cards = data.cards || [];
+  if (!cards.length || i >= cards.length) {
+    return (
+      <Screen>
+        <Card>
+          <H2>{cards.length ? 'All done for today' : 'No flashcards yet'}</H2>
+          <P muted>{cards.length ? `You knew ${tally.knew}, and ${tally.again} will come back sooner.` :
+            'Cards are made from questions you miss and key facts. Practise a little and come back.'}</P>
+        </Card>
+      </Screen>
+    );
+  }
+  const c = cards[i];
+  const grade = async (knew: boolean) => {
+    setTally((t) => ({ knew: t.knew + (knew ? 1 : 0), again: t.again + (knew ? 0 : 1) }));
+    try { await api.post(`/study/cards/${c.id}`, { knew }); } catch { /* try again next time */ }
+    setI(i + 1); setFlipped(false); setPicked(null);
+  };
+  const hasOptions = c.options && c.options.length;
+  const front = { num: `${i + 1} of ${cards.length}${c.topic ? ' · ' + c.topic : ''}`, html: c.front, image: c.image || null,
+    selected: picked, locked: flipped,
+    options: hasOptions ? c.options.map(([L, h]: [string, string]) => ({ key: L, label: L, html: h,
+      state: flipped ? (L === c.correct ? 'right' : L === picked ? 'wrong' : null) : null })) : [],
+    extra: flipped ? (hasOptions ? (c.why ? '<b>Why:</b> ' + c.why : '') : c.back) : '' };
+  return (
+    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+      <QuestionView base={baseUrl} q={front as any} onPick={(k) => { setPicked(k); setFlipped(true); }} />
+      <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
+        {!flipped ? <Button title={hasOptions ? 'Show answer' : 'Flip card'} onPress={() => setFlipped(true)} /> : (
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <Button title="Didn’t know" kind="ghost" style={{ flex: 1 }} onPress={() => grade(false)} />
+            <Button title="Knew it" style={{ flex: 1 }} onPress={() => grade(true)} />
+          </View>
+        )}
+        <Text style={{ textAlign: 'center', color: C.muted, marginTop: 6, fontSize: 12 }}>{c.box ? `Box ${c.box}` : 'New card'} · cards you know come back less often</Text>
+      </View>
+    </View>
+  );
+}
