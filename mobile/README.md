@@ -14,6 +14,7 @@ Outputs:
 * `../static/downloads/edusyncra.apk` — served by the website at `/app`
   (the "Get the app" page) and `/app/edusyncra.apk`.
 * `build/edusyncra.aab` — upload this to the Google Play Console.
+* Keep a copy for the record in `release/edusyncra-<version>.aab` (1.0.0 is there).
 
 Needs Node 20+, JDK 17+ and the Android SDK (`ANDROID_HOME`) with platform 35,
 build-tools 35.0.0, NDK 27.1.12297006 and CMake 3.22.1. `android/` is
@@ -36,9 +37,17 @@ from Play and the other way round.
 
 1. Bump `version` and `android.versionCode` in `app.json`.
 2. Set `MOBILE_APP_LATEST` on the server to the new version.
-3. Build, commit `static/downloads/edusyncra.apk`, deploy; upload the `.aab` to Play.
+3. Build, commit `static/downloads/edusyncra.apk` and `release/edusyncra-<version>.aab`, deploy; upload the `.aab` to Play.
 
 ## Testing in a browser
 
 `npx expo export --platform web` builds a web copy (questions use an iframe
 instead of the phone's WebView) for quick checks against a local server.
+
+## Build-machine notes
+
+* Needs JDK 17, Android SDK 35 (build-tools 35.0.0), NDK 27.1.12297006, CMake 3.22.1.
+* If Maven Central answers `429 Too Many Requests`, point Gradle at Google's
+  mirror (`https://maven-central.storage-download.googleapis.com/maven2/`) with
+  a Gradle init script in `~/.gradle/init.d/`.
+* Run only one Gradle build at a time; two at once corrupt each other's C++ and JS bundle steps.
