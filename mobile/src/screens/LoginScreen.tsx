@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Image, Platform, View } from 'react-native';
 import * as Device from 'expo-device';
 import { api } from '../api';
@@ -7,8 +7,9 @@ import { APP_VERSION } from '../config';
 import { Button, Card, ErrorBox, Field, H1, P, Screen } from '../ui';
 
 export default function LoginScreen() {
-  const { school, baseUrl, signIn, changeSchool } = useAuth();
-  const [sid, setSid] = useState('');
+  const { school, baseUrl, signIn, changeSchool, prefill } = useAuth();
+  const [sid, setSid] = useState(prefill.studentId);
+  useEffect(() => { if (prefill.studentId) setSid(prefill.studentId); }, [prefill]);
   const [pw, setPw] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -35,7 +36,7 @@ export default function LoginScreen() {
       <Card>
         <Field label="Student ID" value={sid} onChangeText={setSid} autoCapitalize="characters"
           autoCorrect={false} placeholder="Your Student ID" returnKeyType="next" />
-        <Field label="Password" value={pw} onChangeText={setPw} secureTextEntry placeholder="Your portal password"
+        <Field label="Password" value={pw} autoFocus={!!prefill.studentId} onChangeText={setPw} secureTextEntry placeholder="Your portal password"
           onSubmitEditing={submit} returnKeyType="go" />
         <Button title="Sign in" onPress={submit} busy={busy} disabled={!sid.trim() || !pw} />
       </Card>

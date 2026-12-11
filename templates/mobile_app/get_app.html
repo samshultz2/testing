@@ -66,10 +66,11 @@ ul.f{padding-left:20px;margin:6px 0}
       <li>Tap <b>Download for Android</b>. When it finishes, tap the file (or open <b>Downloads</b>).</li>
       <li>If your phone says the install is blocked, tap <b>Settings</b> and turn on <b>Allow from this source</b> for your browser, then go back and tap <b>Install</b>. This is only for this install.</li>
       <li>If Play Protect asks, tap <b>Install anyway</b> — the app is from your school’s EduSyncra service.</li>
-      <li>Open EduSyncra, enter {% if code %}your school code <b>{{ code }}</b>{% elif address %}your school address (above){% else %}your school’s code{% endif %} and sign in.</li>
+      <li>Come back to this page and tap <b>Open the app</b>{% if not android %} (on your phone){% endif %} — your school is set for you. Or open EduSyncra yourself and enter {% if code %}your school code <b>{{ code }}</b>{% elif address %}your school address (above){% else %}your school’s code{% endif %}.</li>
     </ol>
     {% if open_link and android %}
-      <a class="btn alt" href="{{ open_link }}">Already installed? Open the app</a>
+      <a class="btn" href="{{ open_link }}">Installed? Open the app</a>
+      <p class="muted" style="margin-top:0">Opens the app with {% if school.name %}{{ school.name }}{% else %}your school{% endif %} already set{% if '&id=' in open_link %} and your Student ID filled in{% endif %} — just type your password.</p>
     {% endif %}
     <p class="muted" style="margin-bottom:0">Updating? Download again and install over the old one — you stay signed in.</p>
   </div>

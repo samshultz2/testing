@@ -1,34 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import { Image, Linking, Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { api, School, schoolUrlFrom } from '../api';
 import { useAuth } from '../auth';
 import { PLATFORM_DOMAIN } from '../config';
 import { Button, C, Card, ErrorBox, Field, H1, P, Row, Screen } from '../ui';
 
 export default function SchoolScreen() {
-  const { setSchool } = useAuth();
+  const { setSchool, prefill } = useAuth();
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [found, setFound] = useState<{ name: string; code: string; base_url: string }[] | null>(null);
   const [fromLink, setFromLink] = useState(false);
 
-  // "Open the app" on the school's Get-the-app page: edusyncra://school?u=<web address>.
-  // Only fills the box in — the student sees the address and taps Continue.
+  // Filled in by an "Open the app" link (see auth.tsx) for a school on its own web address.
   useEffect(() => {
-    const take = (url: string | null) => {
-      const m = (url || '').match(/^edusyncra:\/\/school\/?\?(?:.*&)?u=([^&#]+)/i);
-      if (!m) return;
-      let u = '';
-      try { u = decodeURIComponent(m[1]); } catch { return; }
-      const own = new RegExp('^https://([a-z0-9-]+)\\.' + PLATFORM_DOMAIN.replace(/\./g, '\\.') + '/?$', 'i');
-      const code = (u.match(own) || [])[1];
-      if (schoolUrlFrom(u)) { setText(code || u); setFromLink(true); }
-    };
-    Linking.getInitialURL().then(take).catch(() => {});
-    const sub = Linking.addEventListener('url', (e) => take(e.url));
-    return () => sub.remove();
-  }, []);
+    if (prefill.schoolText) { setText(prefill.schoolText); setFromLink(true); }
+  }, [prefill]);
 
   const open = async (base: string) => {
     setBusy(true); setErr('');

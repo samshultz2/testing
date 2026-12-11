@@ -1,5 +1,28 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { api, clearToken, forgetSchool, loadSaved, saveSession, School, setSignedOutHandler, Student } from './api';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Linking } from 'react-native';
+import { api, clearToken, forgetSchool, loadSaved, saveSession, School, schoolUrlFrom, setSignedOutHandler, Student } from './api';
+import { PLATFORM_DOMAIN } from './config';
+
+/** What an "Open the app" link from the school's page filled in for the student. */
+export type Prefill = { schoolText: string; studentId: string };
+
+/** edusyncra://school?u=<school web address>&id=<Student ID>. Returns null for
+ *  anything else. The Student ID is only a convenience (never a password). */
+export function parseSchoolLink(url: string | null): { base: string; text: string; trusted: boolean; studentId: string } | null {
+  const m = (url || '').match(/^edusyncra:\/\/school\/?\?(.*)$/i);
+  if (!m) return null;
+  const q: Record<string, string> = {};
+  for (const part of m[1].split('#')[0].split('&')) {
+    const [k, v = ''] = part.split('=');
+    try { q[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, ' ')); } catch { /* skip */ }
+  }
+  const base = schoolUrlFrom(q.u || '');
+  if (!base) return null;
+  const own = new RegExp('^https://([a-z0-9-]+)\\.' + PLATFORM_DOMAIN.replace(/\./g, '\\.') + '$', 'i');
+  const code = (base.match(own) || [])[1];
+  const sid = (q.id || '').trim();
+  return { base, text: code || base, trusted: !!code, studentId: /^[A-Za-z0-9/_.-]{1,40}$/.test(sid) ? sid : '' };
+}
 
 type AuthState = {
   ready: boolean;
@@ -10,6 +33,7 @@ type AuthState = {
   signOut: () => Promise<void>;
   changeSchool: () => Promise<void>;
   setSchool: (s: School | null, base?: string) => void;
+  prefill: Prefill;
 };
 
 const Ctx = createContext<AuthState | null>(null);
@@ -19,6 +43,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [baseUrl, setBase] = useState('');
   const [school, setSchoolState] = useState<School | null>(null);
   const [student, setStudent] = useState<Student | null>(null);
+  const [prefill, setPrefill] = useState<Prefill>({ schoolText: '', studentId: '' });
+  const signedIn = useRef(false);
+  signedIn.current = !!student;
+
+  // A link from the school's Get-the-app page. Ignored while signed in. A
+  // school on the EduSyncra domain is opened straight away (the student just
+  // types their password); any other address is only filled in, so the
+  // student sees it and taps Continue themselves.
+  const handleLink = useCallback(async (url: string | null) => {
+    const link = parseSchoolLink(url);
+    if (!link || signedIn.current) return;
+    setPrefill({ schoolText: link.text, studentId: link.studentId });
+    if (!link.trusted) return;
+    try {
+      const r = await api.probe<{ school: School }>(link.base, '/school');
+      setBase(link.base); setSchoolState(r.school);
+    } catch { /* offline or not found: the school box stays filled in */ }
+  }, []);
 
   useEffect(() => {
     setSignedOutHandler(() => setStudent(null));
@@ -40,8 +82,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
       }
       setReady(true);
+      if (!saved.token) await handleLink(await Linking.getInitialURL().catch(() => null));
     })();
-  }, []);
+    const sub = Linking.addEventListener('url', (e) => { handleLink(e.url); });
+    return () => sub.remove();
+  }, [handleLink]);
 
   const signIn = useCallback(async (base: string, token: string, s: School, st: Student) => {
     await saveSession(base, token);
@@ -65,8 +110,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (base !== undefined) setBase(base);
   }, []);
 
-  const value = useMemo(() => ({ ready, baseUrl, school, student, signIn, signOut, changeSchool, setSchool }),
-    [ready, baseUrl, school, student, signIn, signOut, changeSchool, setSchool]);
+  const value = useMemo(() => ({ ready, baseUrl, school, student, signIn, signOut, changeSchool, setSchool, prefill }),
+    [ready, baseUrl, school, student, signIn, signOut, changeSchool, setSchool, prefill]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

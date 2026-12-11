@@ -57,10 +57,29 @@ def test_school_code_and_open_link(app, client, monkeypatch, tmp_path):
     android = {'User-Agent': 'Mozilla/5.0 (Linux; Android 13; SM-A145F) Chrome/120 Mobile'}
     page = client.get('/app', headers=android).get_data(as_text=True)
     assert 'edusyncra://school?u=http%3A%2F%2Flocalhost' in page and 'Open the app' in page
-    assert 'Open the app' not in client.get('/app').get_data(as_text=True)    # desktop: no app to open
+    assert 'href="edusyncra://' not in client.get('/app').get_data(as_text=True)    # desktop: no button
 
 
 def test_portal_home_links_to_app(four):
     c, _sids, _stid = four
     r = c.get('/exam/')
     assert r.status_code == 200 and b'Get the EduSyncra app' in r.data and b'href="/app"' in r.data
+
+
+def test_open_link_carries_signed_in_student_id_only(app, four, monkeypatch, tmp_path):
+    import routes.mobile_app as m
+    from models import db, Student
+    c, _sids, stid = four
+    apk = tmp_path / 'edusyncra.apk'
+    apk.write_bytes(b'PK\x03\x04' + b'1' * 1024)
+    monkeypatch.setattr(m, '_apk_path', lambda: str(apk))
+    with app.app_context():
+        code = db.session.get(Student, stid).student_id
+    android = {'User-Agent': 'Mozilla/5.0 (Linux; Android 13) Chrome/120 Mobile'}
+    page = c.get('/app', headers=android).get_data(as_text=True)
+    assert 'edusyncra://school?u=http%3A%2F%2Flocalhost&amp;id=' + code in page
+    assert 'Student ID filled in' in page
+    assert 'pass' not in page.split('edusyncra://')[1].split('"')[0]          # never a password or token
+    anon = app.test_client().get('/app', headers=android).get_data(as_text=True)
+    assert 'edusyncra://school?u=http%3A%2F%2Flocalhost"' in anon            # no ID when not signed in
+    assert m.open_link('') == ''

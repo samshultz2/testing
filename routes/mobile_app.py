@@ -6,7 +6,7 @@ A Google Play link shows once MOBILE_APP_PLAY_URL is configured.
 import os
 from urllib.parse import quote
 
-from flask import Blueprint, abort, current_app, render_template, request, send_file, url_for
+from flask import Blueprint, abort, current_app, render_template, request, send_file, session, url_for
 
 mobile_app_bp = Blueprint('mobile_app', __name__)
 
@@ -41,6 +41,29 @@ def school_address():
     return '', request.host_url.rstrip('/')
 
 
+def _portal_student_id():
+    """The Student ID of a student signed in to the school's portal in this
+    browser (so the app can fill it in), else ''."""
+    sid = session.get('cbt_student_id')
+    if not sid:
+        return ''
+    try:
+        from models import db, Student
+        st = db.session.get(Student, int(sid))
+        return (st.student_id or '') if st is not None and st.is_active is not False else ''
+    except Exception:
+        return ''
+
+
+def open_link(address, student_id=''):
+    """edusyncra://school?u=<address>[&id=<Student ID>] — opens the installed
+    app on this school's sign-in page. Never carries a password or token."""
+    if not address:
+        return ''
+    link = 'edusyncra://school?u=' + quote(address, safe='')
+    return link + ('&id=' + quote(student_id, safe='') if student_id else '')
+
+
 @mobile_app_bp.route('/app')
 def get_app():
     from utils.school import school_profile
@@ -57,7 +80,7 @@ def get_app():
         qr = ''
     return render_template('mobile_app/get_app.html', info=app_info(), school=school, code=code,
                            address=address, page_url=page_url, qr=qr,
-                           open_link=('edusyncra://school?u=' + quote(address, safe='')) if address else '',
+                           open_link=open_link(address, _portal_student_id()),
                            android=('android' in (request.headers.get('User-Agent') or '').lower()))
 
 
