@@ -20,7 +20,10 @@ CI=1 npx expo prebuild --platform android --clean --no-install
 echo "sdk.dir=$ANDROID_HOME" > android/local.properties
 
 cd android
-./gradlew --no-daemon -PreactNativeArchitectures=armeabi-v7a,arm64-v8a assembleRelease bundleRelease
+# One at a time: the APK and AAB share the JS bundle step, which breaks when run together.
+for t in assembleRelease bundleRelease; do
+  ./gradlew --no-daemon -PreactNativeArchitectures=armeabi-v7a,arm64-v8a "$t"
+done
 cd ..
 
 mkdir -p build ../static/downloads
