@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -94,8 +94,32 @@ function Root() {
   );
 }
 
+/** Shows what went wrong instead of letting the app close, so a student can
+ *  tell their school (or try again) rather than seeing it vanish. */
+class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) { return { error }; }
+  render() {
+    const e = this.state.error;
+    if (!e) return this.props.children;
+    return (
+      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, backgroundColor: '#fff' }}>
+        <Text style={{ fontSize: 20, fontWeight: '700', color: C.ink, marginBottom: 8 }}>Something went wrong</Text>
+        <Text style={{ color: C.muted, marginBottom: 12 }}>The app hit a problem. Tap Try again. If it keeps happening, show this message to your school.</Text>
+        <View style={{ backgroundColor: '#f4f4f4', borderRadius: 8, padding: 12, marginBottom: 16 }}>
+          <Text selectable style={{ fontSize: 12, color: '#444' }}>{String(e?.message || e).slice(0, 600)}</Text>
+        </View>
+        <Pressable onPress={() => this.setState({ error: null })} style={{ backgroundColor: C.brand, padding: 14, borderRadius: 10, alignItems: 'center' }}>
+          <Text style={{ color: '#fff', fontWeight: '700' }}>Try again</Text>
+        </Pressable>
+      </ScrollView>
+    );
+  }
+}
+
 export default function App() {
   return (
+    <ErrorBoundary>
     <SafeAreaProvider>
       <AuthProvider>
         <NavigationContainer theme={theme}>
@@ -104,5 +128,6 @@ export default function App() {
         </NavigationContainer>
       </AuthProvider>
     </SafeAreaProvider>
+    </ErrorBoundary>
   );
 }
