@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Row, Screen } from '../ui';
+import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Row, Screen, Text } from '../ui';
 
 const MODE_LABEL: Record<string, string> = { practice: 'Practice (see answers as you go)', quiz: 'Timed quiz (JAMB pace)', drill: 'Quick drill' };
 const PICK_LABEL: Record<string, string> = { all: 'Any', new: 'New to me', due: 'Due for review', mistakes: 'My mistakes', bookmarks: 'Bookmarked', weak: 'Weak topics', repeats: 'Often repeated' };

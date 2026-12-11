@@ -7,27 +7,29 @@ export function shellHtml(base: string, dollars: boolean, body = '') {
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <base href="${base}/">
 <style>
-:root{--ink:#16211d;--muted:#5d6b66;--line:#dde5e2;--brand:#0e8a64;--soft:#e7f4ef;--bad:#c0392b;--good:#1e8e5a}
+:root{--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--brand:#4f46e5;--soft:#eef2ff;--bad:#dc2626;--good:#059669}
+@font-face{font-family:'DM Sans';src:url('${base}/static/vendor/fonts/dm-sans-var.woff2') format('woff2');font-weight:100 1000;font-display:swap}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#fff;color:var(--ink);font:17px/1.55 -apple-system,Roboto,"Segoe UI",sans-serif;
+html,body{margin:0;padding:0;background:#fff;color:var(--ink);font:17px/1.6 'DM Sans',-apple-system,Roboto,"Segoe UI",sans-serif;
  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#root{padding:14px 14px 28px}
-img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
-.passage{background:#f7faf9;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px;font-size:16px}
-.passage h4{margin:0 0 6px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-.q{margin-bottom:14px}.qnum{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:4px}
-.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;cursor:pointer;min-height:48px}
-.opt .l{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+#root{padding:16px 16px 28px}
+img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.passage{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px;font-size:16px}
+.passage h4{margin:0 0 6px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.q{margin-bottom:16px;font-weight:500}.qnum{display:table;color:var(--brand);background:var(--soft);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;margin-bottom:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;cursor:pointer;min-height:52px;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.04);transition:all .12s}
+.opt .l{flex:0 0 30px;height:30px;border-radius:10px;background:#f1f5f9;color:#334155;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
 .opt .t{flex:1;padding-top:3px}
-.opt.sel{border-color:var(--brand);background:var(--soft)}.opt.sel .l{background:var(--brand);color:#fff;border-color:var(--brand)}
-.opt.right{border-color:var(--good);background:#eaf7f0}.opt.right .l{background:var(--good);color:#fff;border-color:var(--good)}
-.opt.wrong{border-color:var(--bad);background:#fdf0ee}.opt.wrong .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.sel{border-color:var(--brand);background:var(--soft)}.opt.sel .l{background:var(--brand);color:#fff}
+.opt.right{border-color:var(--good);background:#ecfdf5}.opt.right .l{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#fef2f2}.opt.wrong .l{background:var(--bad);color:#fff}
 .locked .opt{cursor:default}
-.extra{margin-top:12px;padding:12px;border-radius:12px;background:#f7faf9;border:1px dashed var(--line);font-size:15px}
+.extra{margin-top:14px;padding:14px;border-radius:14px;background:#f8fafc;border:1px solid var(--line);font-size:15px}
 .extra b{color:var(--brand)}
-.review-item{border-bottom:1px solid var(--line);padding:14px 0}
+.review-item{border-bottom:1px solid var(--line);padding:16px 0}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px}
-.tag.correct{background:#eaf7f0;color:var(--good)}.tag.wrong{background:#fdf0ee;color:var(--bad)}.tag.skipped{background:#f2f2f2;color:var(--muted)}
+.tag.correct{background:#ecfdf5;color:var(--good)}.tag.wrong{background:#fef2f2;color:var(--bad)}.tag.skipped{background:#f1f5f9;color:var(--muted)}
+h1,h2,h3{color:var(--ink);line-height:1.3}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 </style>
 <script>

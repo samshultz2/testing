@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { confirm } from '../confirm';
@@ -9,7 +9,7 @@ import QuestionTools from '../components/QuestionTools';
 import QuestionView from '../components/QuestionView';
 import { useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, Loading, P, Screen, fmtClock } from '../ui';
+import { Button, C, Card, ErrorBox, Loading, P, Screen, fmtClock, Text } from '../ui';
 
 type Item = {
   id: number; theory: boolean; html: string; options: [string, string][]; correct: string | null;
@@ -182,12 +182,12 @@ export default function PracticeScreen({ route, navigation }: any) {
         </View>
       ) : null}
       <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line }}>
-        <Button title="‹" kind="ghost" onPress={() => goto(Math.max(0, i - 1))} disabled={i === 0} style={{ width: 52 }} />
-        {!offline ? <Button title={isBookmarked ? '★' : '☆'} kind="ghost" onPress={bookmark} style={{ width: 52 }} /> : null}
-        {!offline ? <Button title="✎" kind="ghost" onPress={() => setTools(true)} style={{ width: 52 }} /> : null}
+        <Button title="" label="Back" icon="chevron-back" kind="ghost" onPress={() => goto(Math.max(0, i - 1))} disabled={i === 0} style={{ width: 52 }} />
+        {!offline ? <Button title="" label={isBookmarked ? 'Remove bookmark' : 'Bookmark'} icon={isBookmarked ? 'star' : 'star-outline'} kind="ghost" onPress={bookmark} style={{ width: 52 }} /> : null}
+        {!offline ? <Button title="" label="Note or report" icon="create-outline" kind="ghost" onPress={() => setTools(true)} style={{ width: 52 }} /> : null}
         {quiz && !handedIn ? <Button title="…" kind="ghost" onPress={() => setPal(true)} style={{ width: 52 }} /> : null}
         {i < items.length - 1
-          ? <Button title="Next ›" onPress={() => goto(i + 1)} style={{ flex: 1 }} />
+          ? <Button title="Next" iconRight="chevron-forward" onPress={() => goto(i + 1)} style={{ flex: 1 }} />
           : quiz && !handedIn
             ? <Button title="Hand in" busy={busy} style={{ flex: 1 }} onPress={async () => {
                 const missing = items.filter((x) => !x.theory && !picks[x.id]).length;

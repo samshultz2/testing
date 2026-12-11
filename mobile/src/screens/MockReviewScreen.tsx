@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import WebDoc from '../components/WebDoc';
 import { reviewHtml } from '../components/review';
 import { useLoad } from '../useLoad';
-import { C, ErrorBox, Loading, Screen } from '../ui';
+import { C, ErrorBox, Loading, Screen, Text } from '../ui';
 
 export default function MockReviewScreen({ route }: any) {
   const { baseUrl } = useAuth();

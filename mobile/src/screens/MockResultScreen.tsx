@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Screen } from '../ui';
+import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Screen, Text } from '../ui';
 
 export default function MockResultScreen({ route, navigation }: any) {
   const examId = route.params.examId;

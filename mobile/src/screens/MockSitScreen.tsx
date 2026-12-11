@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { useKeepAwake } from 'expo-keep-awake';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -7,7 +7,7 @@ import { confirm } from '../confirm';
 import Palette from '../components/Palette';
 import QuestionView from '../components/QuestionView';
 import { useAnswers, useCountdown } from '../useAnswers';
-import { Button, C, Card, ErrorBox, H1, Loading, P, Screen, fmtClock } from '../ui';
+import { Button, C, Card, ErrorBox, H1, Loading, P, Screen, fmtClock, Text } from '../ui';
 
 type Flat = { id: number; html: string; image: string | null; options: any[]; passage: any };
 
@@ -115,11 +115,11 @@ export default function MockSitScreen({ route, navigation }: any) {
              selected: sync.answers[String(q.id)] || null,
              options: q.options.map((o: any) => ({ key: o.value, label: o.label, html: o.html })) }} />
       <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line }}>
-        <Button title="‹ Back" kind="ghost" style={{ flex: 1 }} disabled={i === 0 && sub === 0}
+        <Button title="Back" icon="chevron-back" kind="ghost" style={{ flex: 1 }} disabled={i === 0 && sub === 0}
           onPress={() => (i > 0 ? go(i - 1) : setSub(sub - 1))} />
         <Button title={`${i + 1}/${S.qs.length}`} kind="ghost" style={{ flex: 1 }} onPress={() => setPal(true)} />
         {!lastOfAll
-          ? <Button title="Next ›" style={{ flex: 1 }} onPress={() => (i < S.qs.length - 1 ? go(i + 1) : setSub(sub + 1))} />
+          ? <Button title="Next" iconRight="chevron-forward" style={{ flex: 1 }} onPress={() => (i < S.qs.length - 1 ? go(i + 1) : setSub(sub + 1))} />
           : <Button title="Submit" busy={busy} style={{ flex: 1 }} onPress={async () => {
               const missing = total - answered;
               if (await confirm('Submit your mock?', missing ? `You have ${missing} unanswered question(s).` : 'You cannot change answers after submitting.', 'Submit')) finish();

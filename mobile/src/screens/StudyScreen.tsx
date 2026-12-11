@@ -1,9 +1,23 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, H2, Loading, P, Pill, Row, Screen } from '../ui';
+import {
+  Button, C, Card, Empty, ErrorBox, F, Grid, Group, Hero, HeroChips, HeroText, HeroTitle, IconButton, Loading, P, PageHead,
+  Pill, Row, Screen, Section, Stats, Text, Tile, TINT, Tint,
+} from '../ui';
+
+const abbr = (n: string) => n.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean)[0]?.slice(0, 2) || '?';
+const TINTS: Tint[] = ['indigo', 'orange', 'cyan', 'violet', 'green', 'rose', 'amber', 'sky'];
+function Abbr({ name, i }: { name: string; i: number }) {
+  const [bg, fg] = TINT[TINTS[i % TINTS.length]];
+  return (
+    <View style={{ width: 42, height: 42, borderRadius: 13, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ fontWeight: '700', color: fg, fontSize: 15 }}>{abbr(name)}</Text>
+    </View>
+  );
+}
 
 export default function StudyScreen({ navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => api.get('/study'));
@@ -11,7 +25,8 @@ export default function StudyScreen({ navigation }: any) {
   if (loading && !data) return <Loading />;
   if (error && !data) {
     return (
-      <Screen>
+      <Screen top>
+        <PageHead title="Study" sub="JAMB & WAEC past questions" />
         <ErrorBox message={error} onRetry={reload} />
         <Button title="Open offline sets" kind="ghost" onPress={() => navigation.navigate('Offline')} />
       </Screen>
@@ -21,100 +36,90 @@ export default function StudyScreen({ navigation }: any) {
   const reasons = d.report_reasons;
   const go = (screen: string, params: any = {}) => navigation.navigate(screen, { reasons, ...params });
   const work = (d.work || []).filter((w: any) => !w.done);
+  const dueText = (w: any) => w.overdue ? 'Late' : w.days_left === 0 ? 'Today' : w.days_left != null ? `${w.days_left} day${w.days_left === 1 ? '' : 's'}` : '';
+  const proj = d.projection;
   return (
-    <Screen refreshing={loading} onRefresh={reload}>
-      {d.countdown ? (
-        <Card style={{ backgroundColor: C.brand, borderColor: C.brand }}>
-          <Text style={{ color: '#fff', fontSize: 18, fontWeight: '700' }}>{d.countdown.days} days to JAMB</Text>
-          {d.target ? <Text style={{ color: '#d8f3ea' }}>Target {d.target.score}{d.target.course ? ' · ' + d.target.course : ''}</Text> : null}
-        </Card>
-      ) : null}
+    <Screen top refreshing={loading} onRefresh={reload}>
+      <PageHead title="Study" sub="JAMB & WAEC past questions"
+        right={<View style={{ flexDirection: 'row' }}>
+          <IconButton name="stats-chart" label="Progress" onPress={() => go('Progress')} />
+          <IconButton name="calendar-outline" label="Study plan" onPress={() => go('Plan')} />
+        </View>} />
 
-      {work.length ? (
-        <>
-          <H2>From your teacher</H2>
-          <Card style={{ paddingVertical: 4 }}>
-            {work.map((w: any) => (
-              <Row key={w.id} title={w.title}
-                sub={`${w.subject} · ${w.total} questions${w.due ? (w.overdue ? ' · overdue' : w.days_left === 0 ? ' · due today' : ` · due in ${w.days_left} day${w.days_left === 1 ? '' : 's'}`) : ''}${w.note ? '\n' + w.note : ''}`}
-                right={w.overdue ? <Pill text="Late" color={C.bad} /> : undefined}
-                onPress={() => go('Practice', { source: `/study/work/${w.id}`, workId: w.id, title: w.title })} />
-            ))}
-          </Card>
-        </>
-      ) : null}
+      <Hero compact>
+        <HeroTitle>{d.countdown ? `${d.countdown.days} days to JAMB` : d.daily.done ? 'Daily mix done ✓' : 'Ready for today?'}</HeroTitle>
+        <HeroText>
+          {d.daily.done ? `You got ${d.daily.correct ?? 0} of ${d.daily.size} right today.` : `${d.daily.size} questions picked for you — reviews, weak topics and new ones.`}
+          {d.target ? `  Target ${d.target.score}${d.target.course ? ' · ' + d.target.course : ''}.` : ''}
+        </HeroText>
+        <HeroChips items={[[ov.answered ?? 0, 'answered'], [ov.accuracy != null ? ov.accuracy + '%' : '—', 'correct'], [d.daily.streak || 0, 'day streak']]} />
+        <Button title={d.daily.done ? 'Do the Daily mix again' : 'Start Daily mix'} kind="light" icon="flash"
+          onPress={() => go('Practice', { daily: true, title: 'Daily mix' })} style={{ marginTop: 16 }} />
+      </Hero>
 
-      <Card>
-        <H2>Daily mix</H2>
-        <P muted style={{ marginBottom: 10 }}>
-          {d.daily.done ? `Done today — ${d.daily.correct ?? 0}/${d.daily.size} correct.` : `${d.daily.size} questions picked for you today.`}
-          {d.daily.streak ? `  🔥 ${d.daily.streak}-day streak` : ''}
-        </P>
-        <Button title={d.daily.done ? 'Do it again' : 'Start Daily mix'} onPress={() => go('Practice', { daily: true, title: 'Daily mix' })} />
-      </Card>
+      <Section title="Today" action="My week" onAction={() => go('Plan')} />
+      <Group>
+        {(d.plan_today || []).map((b: any, k: number) => (
+          <Row key={'p' + k} icon={b.complete ? 'checkmark-circle' : 'git-branch-outline'} tint={b.complete ? 'green' : 'indigo'}
+            title={b.topic || b.subject} sub={`Your plan for today · ${b.need} questions${b.topic ? ' · ' + b.subject : ''}`}
+            right={<Pill text={`${b.done}/${b.need}`} tint={b.complete ? 'green' : 'slate'} />}
+            onPress={() => go('Plan')} />
+        ))}
+        <Row icon="calendar" tint="orange" title="Daily mix"
+          sub={d.daily.done ? `Done today — ${d.daily.correct ?? 0}/${d.daily.size} correct` : `${d.daily.size} questions · reviews, weak topics and new`}
+          right={d.daily.streak ? <Pill text={`🔥 ${d.daily.streak}`} tint="amber" /> : undefined}
+          onPress={() => go('Practice', { daily: true, title: 'Daily mix' })} />
+        {work.map((w: any) => (
+          <Row key={w.id} icon="easel" tint="cyan" title={w.title}
+            sub={`From your teacher · ${w.subject} · ${w.total} questions${w.note ? '\n' + w.note : ''}`}
+            right={w.due ? <Pill text={dueText(w)} tint={w.overdue ? 'rose' : 'amber'} /> : undefined}
+            onPress={() => go('Practice', { source: `/study/work/${w.id}`, workId: w.id, title: w.title })} />
+        ))}
+        {d.fix && d.fix.left ? (
+          <Row icon="construct" tint="rose" title="Fix your mock"
+            sub={`${d.fix.left} of ${d.fix.total} missed in ${d.fix.name} still to put right`}
+            onPress={() => go('Practice', { source: '/study/fix', title: 'Fix your mock' })} />
+        ) : null}
+      </Group>
 
-      {(d.plan_today || []).length ? (
-        <Card>
-          <H2>Today’s plan</H2>
-          {d.plan_today.map((b: any, k: number) => (
-            <Text key={k} style={{ color: b.complete ? C.good : C.ink, paddingVertical: 3 }}>
-              {b.complete ? '✓ ' : '• '}{b.topic || b.subject}{b.kind === 'topic' ? ` (${b.subject})` : ''} — {b.done}/{b.need}
-            </Text>
-          ))}
-          <Text style={{ color: C.brand, fontWeight: '700', marginTop: 6 }} onPress={() => go('Plan')}>See the week ›</Text>
-        </Card>
-      ) : null}
-
-      {d.fix && d.fix.left ? (
-        <Card style={{ borderColor: C.warn }}>
-          <H2>Fix your mock</H2>
-          <P muted style={{ marginBottom: 10 }}>{d.fix.left} of {d.fix.total} questions you missed in {d.fix.name} still to put right.</P>
-          <Button title="Fix them" onPress={() => go('Practice', { source: '/study/fix', title: 'Fix your mock' })} />
-        </Card>
-      ) : null}
-
-      <View style={{ flexDirection: 'row', gap: 10 }}>
-        <Card style={{ flex: 1 }}>
-          <Text style={{ color: C.muted, fontSize: 12 }}>Answered</Text>
-          <Text style={{ fontSize: 22, fontWeight: '700' }}>{ov.answered ?? 0}</Text>
-          <Text style={{ color: C.muted, fontSize: 12 }}>{ov.accuracy != null ? ov.accuracy + '% right' : ''}</Text>
-        </Card>
-        <Card style={{ flex: 1 }}>
-          <Text style={{ color: C.muted, fontSize: 12 }}>Flashcards due</Text>
-          <Text style={{ fontSize: 22, fontWeight: '700' }}>{d.cards?.due ?? 0}</Text>
-          <Text style={{ color: C.brand, fontSize: 13, fontWeight: '700' }} onPress={() => go('Cards')}>Open cards ›</Text>
-        </Card>
-      </View>
-
-      {d.projection?.total != null ? (
-        <Card>
-          <H2>Projected JAMB score</H2>
-          <Text style={{ fontSize: 28, fontWeight: '800', color: C.brandDark }}>{d.projection.total}</Text>
-          <Text style={{ color: C.brand, fontWeight: '700', marginTop: 6 }} onPress={() => go('Progress')}>See progress ›</Text>
-        </Card>
-      ) : null}
-
-      <H2>More ways to study</H2>
-      <Card style={{ paddingVertical: 4 }}>
-        <Row title={d.paper_open ? 'Practice paper — carry on' : 'Practice paper'}
-          sub={d.past_papers?.length ? `Last: ${d.past_papers[0].total}/${d.past_papers[0].out_of}` : 'A full timed paper on your own'}
+      <Section title="Practise" />
+      <Grid>
+        <Tile icon="document-text" tint="indigo" title={d.paper_open ? 'Paper — carry on' : 'Practice paper'}
+          sub={d.past_papers?.length ? `Last: ${d.past_papers[0].total}/${d.past_papers[0].out_of}` : 'Full JAMB · 4 subjects · timed'}
           onPress={() => (d.paper_open ? go('PaperSit', { id: d.paper_open }) : go('PaperHome'))} />
-        {d.novel ? <Row title="The JAMB novel" sub={d.novel.split(' — ')[0]} onPress={() => go('Novel')} /> : null}
-        {d.sprint ? <Row title="English sprint" sub="Quick lexis and structure questions" onPress={() => go('Sprint')} /> : null}
-        <Row title="This week’s plan" onPress={() => go('Plan')} />
-        {d.leaderboard ? <Row title="Class leaderboard" sub={d.leaderboard.me ? `You: #${d.leaderboard.me.rank} of ${d.leaderboard.size}` : undefined} onPress={() => go('Leaderboard')} /> : null}
-        <Row title="Study with no data" sub="Save question sets to this phone" onPress={() => go('Offline')} />
-      </Card>
+        {d.sprint ? <Tile icon="flash" tint="violet" title="English sprint" sub="Synonyms, antonyms, lexis — quick-fire" onPress={() => go('Sprint')} /> : null}
+        {d.novel ? <Tile icon="book" tint="sky" title="Novel" sub={d.novel.split(' — ')[0]} onPress={() => go('Novel')} /> : null}
+        <Tile icon="layers" tint="green" title="Flashcards" sub={d.cards?.due ? `${d.cards.due} due today` : 'A few minutes a day'} onPress={() => go('Cards')} />
+        {d.leaderboard ? <Tile icon="trophy" tint="amber" title="Leaderboard" sub={d.leaderboard.me ? `You: #${d.leaderboard.me.rank} of ${d.leaderboard.size}` : 'This week in your class'} onPress={() => go('Leaderboard')} /> : null}
+        <Tile icon="cloud-download" tint="slate" title="Offline sets" sub="Study with no data" onPress={() => go('Offline')} />
+      </Grid>
 
-      <H2>Practise by subject</H2>
-      <Card style={{ paddingVertical: 4 }}>
-        {!d.subjects.length ? <P muted>No past questions yet. Ask your school to add them.</P> : null}
-        {d.subjects.map((s: any) => (
-          <Row key={s.id} title={s.name}
-            sub={`${s.questions} questions${s.tried ? ` · ${s.tried} tried` : ''}${s.accuracy != null ? ` · ${s.accuracy}% right` : ''}`}
-            right={s.mine ? <Pill text="Mine" /> : undefined}
+      <Section title="Subjects" />
+      <Group>
+        {!d.subjects.length ? <Empty icon="library-outline" text="No past questions yet. Ask your school to add them." /> : null}
+        {d.subjects.map((s: any, i: number) => (
+          <Row key={s.id} lead={<Abbr name={s.name} i={i} />} title={s.name}
+            sub={`${s.tried || 0} of ${s.questions} tried${s.accuracy != null ? ` · ${s.accuracy}% right` : ''}`}
+            right={s.mine ? <Pill text="Mine" tint="indigo" /> : undefined}
             onPress={() => go('StudySubject', { subjectId: s.id, name: s.name })} />
         ))}
+      </Group>
+
+      <Section title="Projected JAMB score" action="Progress" onAction={() => go('Progress')} />
+      <Card>
+        {proj?.ready ? (
+          <View style={{ flexDirection: 'row', alignItems: 'flex-end', marginBottom: 14 }}>
+            <Text style={{ fontFamily: F.head, fontSize: 40, color: C.brand, lineHeight: 44 }}>{proj.total}</Text>
+            <Text style={{ color: C.muted, fontSize: 15, marginLeft: 6, marginBottom: 5 }}>/ {proj.out_of} · {proj.confidence} estimate</Text>
+          </View>
+        ) : (
+          <P muted style={{ marginBottom: 14 }}>
+            Answer {proj?.need ?? 'a few'} more questions in your JAMB subjects and we’ll estimate your JAMB score. The Daily mix is the quickest way.
+          </P>
+        )}
+        <View style={{ borderTopWidth: 1, borderTopColor: C.line, paddingTop: 14 }}>
+          <Stats items={[[ov.answered ?? 0, 'answered'], [ov.accuracy != null ? ov.accuracy + '%' : '—', 'correct'], [ov.this_week ?? 0, 'this week'], [ov.streak ?? 0, 'day streak']]} />
+        </View>
       </Card>
     </Screen>
   );

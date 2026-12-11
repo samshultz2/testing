@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
-import { C, Card, ErrorBox, H2, Loading, P, Screen } from '../ui';
+import { C, Card, Empty, ErrorBox, Icon, Loading, P, Screen, Section, Text } from '../ui';
 
 export default function TimetableScreen() {
   const { data, error, loading, reload } = useLoad(() => api.get('/timetable'));
@@ -13,24 +13,27 @@ export default function TimetableScreen() {
   return (
     <Screen refreshing={loading} onRefresh={reload}>
       {error ? <ErrorBox message={error} onRetry={reload} /> : null}
-      {!tt ? <Card><P muted>{data?.message || 'No timetable yet.'}</P></Card> : (
+      {!tt ? <Card><Empty icon="calendar-outline" text={data?.message || 'No timetable yet.'} /></Card> : (
         <>
-          <H2>{tt.class}</H2>
-          <View style={{ flexDirection: 'row', marginBottom: 12 }}>
+          <Section title={tt.class} />
+          <View style={{ flexDirection: 'row', marginBottom: 14, backgroundColor: '#e2e8f0', borderRadius: 16, padding: 4 }}>
             {tt.days.map((d: any) => (
               <Pressable key={d.day} onPress={() => setDay(d.day)} style={{
-                flex: 1, paddingVertical: 10, marginHorizontal: 2, borderRadius: 10, alignItems: 'center',
-                backgroundColor: day === d.day ? C.brand : '#fff', borderWidth: 1, borderColor: day === d.day ? C.brand : C.line,
+                flex: 1, paddingVertical: 10, borderRadius: 12, alignItems: 'center',
+                backgroundColor: day === d.day ? '#fff' : 'transparent',
+                ...(day === d.day ? { shadowColor: '#0f172a', shadowOpacity: 0.08, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 1 } : {}),
               }}>
-                <Text style={{ color: day === d.day ? '#fff' : C.ink, fontWeight: '700' }}>{d.name.slice(0, 3)}</Text>
+                <Text style={{ color: day === d.day ? C.brand : C.muted, fontWeight: '700' }}>{d.name.slice(0, 3)}</Text>
               </Pressable>
             ))}
           </View>
-          <Card>
+          <Card style={{ paddingVertical: 8 }}>
             {!tt.has_entries ? <P muted>Your class timetable has not been set yet.</P> : null}
             {tt.days[day].periods.map((p: any, i: number) => (
-              <View key={i} style={{ flexDirection: 'row', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
-                <Text style={{ width: 112, color: C.muted }}>{p.start}–{p.end}</Text>
+              <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderBottomWidth: i < tt.days[day].periods.length - 1 ? 1 : 0, borderBottomColor: '#f1f5f9' }}>
+                <Text style={{ width: 100, color: C.muted, fontSize: 13, fontWeight: '600' }}>{p.start}–{p.end}</Text>
+                {p.is_break ? <Icon name="cafe-outline" size={16} color={C.faint} style={{ marginRight: 8 }} />
+                  : <View style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, backgroundColor: p.subject ? C.brand : C.line, marginRight: 10, opacity: 0.8 }} />}
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: p.is_break ? '400' : '700', color: p.is_break ? C.muted : C.ink }}>
                     {p.is_break ? (p.slot || 'Break') : (p.subject || 'Free')}

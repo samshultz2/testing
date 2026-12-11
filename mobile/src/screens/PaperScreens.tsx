@@ -1,7 +1,7 @@
 // Practice papers: a full JAMB-style paper the student sits on their own
 // (30 minutes a subject, up to four subjects). Never counts as a school mock.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useKeepAwake } from 'expo-keep-awake';
 import { api } from '../api';
@@ -13,7 +13,7 @@ import WebDoc from '../components/WebDoc';
 import { reviewHtml } from '../components/review';
 import { useAnswers, useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Row, Screen, fmtClock } from '../ui';
+import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Row, Screen, fmtClock, Text } from '../ui';
 
 export function PaperHomeScreen({ navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => api.get('/study/papers'));
@@ -159,11 +159,11 @@ export function PaperSitScreen({ route, navigation }: any) {
              // options arrive shuffled as [letter, html]; show them A–D in that order
              options: q.options.map(([L, h], k) => ({ key: L, label: 'ABCDE'[k], html: h })) }} />
       <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line }}>
-        <Button title="‹ Back" kind="ghost" style={{ flex: 1 }} disabled={i === 0 && sub === 0}
+        <Button title="Back" icon="chevron-back" kind="ghost" style={{ flex: 1 }} disabled={i === 0 && sub === 0}
           onPress={() => (i > 0 ? go(i - 1) : setSub(sub - 1))} />
         <Button title={`${i + 1}/${S.qs.length}`} kind="ghost" style={{ flex: 1 }} onPress={() => setPal(true)} />
         {!lastOfAll
-          ? <Button title="Next ›" style={{ flex: 1 }} onPress={() => (i < S.qs.length - 1 ? go(i + 1) : setSub(sub + 1))} />
+          ? <Button title="Next" iconRight="chevron-forward" style={{ flex: 1 }} onPress={() => (i < S.qs.length - 1 ? go(i + 1) : setSub(sub + 1))} />
           : <Button title="Submit" busy={busy} style={{ flex: 1 }} onPress={async () => {
               const missing = total - answered;
               if (await confirm('Submit your paper?', missing ? `You have ${missing} unanswered question(s) — they count as wrong.` : 'Mark your paper now?', 'Submit')) finish();

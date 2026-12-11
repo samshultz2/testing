@@ -1,8 +1,8 @@
 import React from 'react';
-import { Alert, Platform, Text } from 'react-native';
+import { Alert, Platform, View } from 'react-native';
 import { useAuth } from '../auth';
 import { APP_VERSION } from '../config';
-import { Button, C, Card, H2, P, Row, Screen } from '../ui';
+import { Avatar, C, Group, Hero, HeroChips, HeroText, HeroTitle, PageHead, Row, Screen, Section, Text } from '../ui';
 
 export default function MeScreen({ navigation }: any) {
   const { student, school, signOut, changeSchool } = useAuth();
@@ -10,23 +10,37 @@ export default function MeScreen({ navigation }: any) {
     if (Platform.OS === 'web') { fn(); return; }
     Alert.alert('Are you sure?', msg, [{ text: 'Cancel', style: 'cancel' }, { text: 'Yes', onPress: fn }]);
   };
+  const name = `${student?.first_name || ''} ${student?.surname || ''}`.trim();
   return (
-    <Screen>
-      <Card>
-        <H2>{student?.surname} {student?.first_name}</H2>
-        <P muted>{student?.student_id}{student?.class ? ' · ' + student.class : ''}</P>
-        <P muted>{school?.name}</P>
-      </Card>
-      <Card style={{ paddingVertical: 4 }}>
-        <Row title="Timetable" onPress={() => navigation.navigate('Timetable')} right={<Text style={{ color: C.muted }}>›</Text>} />
-        <Row title="Notices" onPress={() => navigation.navigate('Notices')} right={<Text style={{ color: C.muted }}>›</Text>} />
-        <Row title="Study progress" onPress={() => navigation.navigate('Progress')} right={<Text style={{ color: C.muted }}>›</Text>} />
-        <Row title="Calculator" onPress={() => navigation.navigate('Calculator')} right={<Text style={{ color: C.muted }}>›</Text>} />
-      </Card>
-      <Button title="Sign out" kind="ghost" onPress={() => confirm('Sign out of this phone?', signOut)} />
-      <Button title="Change school" kind="ghost" style={{ marginTop: 10 }}
-        onPress={() => confirm('Sign out and choose another school?', changeSchool)} />
-      <P muted style={{ textAlign: 'center', marginTop: 18, fontSize: 12 }}>EduSyncra app {APP_VERSION}</P>
+    <Screen top>
+      <PageHead title="Me" />
+      <Hero compact>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <Avatar name={name} size={58} light />
+          <View style={{ flex: 1, marginLeft: 14 }}>
+            <HeroTitle>{name || 'Student'}</HeroTitle>
+            <HeroText style={{ marginTop: 2 }}>{student?.student_id}{student?.class ? ' · ' + student.class : ''}</HeroText>
+          </View>
+        </View>
+        {school?.name ? <HeroChips items={[['', school.name]]} /> : null}
+      </Hero>
+      <Section title="My school day" />
+      <Group>
+        <Row icon="calendar" tint="cyan" title="Timetable" sub="Your class periods" onPress={() => navigation.navigate('Timetable')} />
+        <Row icon="megaphone" tint="amber" title="Notices" sub="News from your school" onPress={() => navigation.navigate('Notices')} />
+      </Group>
+      <Section title="Tools" />
+      <Group>
+        <Row icon="stats-chart" tint="indigo" title="Study progress" sub="Scores, streaks and weak topics" onPress={() => navigation.navigate('Progress')} />
+        <Row icon="calculator" tint="slate" title="Calculator" sub="The same one as in JAMB" onPress={() => navigation.navigate('Calculator')} />
+      </Group>
+      <Section title="Account" />
+      <Group>
+        <Row icon="log-out-outline" tint="rose" title="Sign out" sub="Sign out of this phone" onPress={() => confirm('Sign out of this phone?', signOut)} />
+        <Row icon="swap-horizontal" tint="slate" title="Change school" sub="Sign out and choose another school"
+          onPress={() => confirm('Sign out and choose another school?', changeSchool)} />
+      </Group>
+      <Text style={{ textAlign: 'center', marginTop: 8, fontSize: 12.5, color: C.faint }}>EduSyncra app {APP_VERSION}</Text>
     </Screen>
   );
 }

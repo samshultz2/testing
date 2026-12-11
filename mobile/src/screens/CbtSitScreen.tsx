@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Text, View } from 'react-native';
+import { AppState, View } from 'react-native';
 import { useKeepAwake } from 'expo-keep-awake';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -7,7 +7,7 @@ import { confirm } from '../confirm';
 import Palette from '../components/Palette';
 import QuestionView from '../components/QuestionView';
 import { useAnswers, useCountdown } from '../useAnswers';
-import { Button, C, Card, ErrorBox, Field, H1, Loading, P, Screen, fmtClock } from '../ui';
+import { Button, C, Card, ErrorBox, Field, H1, Loading, P, Screen, fmtClock, Text } from '../ui';
 
 export default function CbtSitScreen({ route, navigation }: any) {
   useKeepAwake();
@@ -125,10 +125,10 @@ export default function CbtSitScreen({ route, navigation }: any) {
         q={{ num: `Question ${i + 1}`, html: q.html, image: q.image, selected: sync.answers[String(q.id)] || null,
              options: q.options.map((o: any) => ({ key: o.value, label: o.label, html: o.html })) }} />
       <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line }}>
-        <Button title="‹ Back" kind="ghost" onPress={() => setI(Math.max(0, i - 1))} disabled={i === 0} style={{ flex: 1 }} />
+        <Button title="Back" icon="chevron-back" kind="ghost" onPress={() => setI(Math.max(0, i - 1))} disabled={i === 0} style={{ flex: 1 }} />
         <Button title={`${answered}/${qs.length}`} kind="ghost" onPress={() => setPal(true)} style={{ flex: 1 }} />
         {i < qs.length - 1
-          ? <Button title="Next ›" onPress={() => setI(i + 1)} style={{ flex: 1 }} />
+          ? <Button title="Next" iconRight="chevron-forward" onPress={() => setI(i + 1)} style={{ flex: 1 }} />
           : <Button title="Submit" busy={busy} style={{ flex: 1 }} onPress={async () => {
               const missing = qs.length - answered;
               if (await confirm('Submit your test?', missing ? `You have ${missing} unanswered question(s).` : 'You cannot change answers after submitting.', 'Submit')) finish();

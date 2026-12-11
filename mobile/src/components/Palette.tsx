@@ -1,6 +1,6 @@
 import React from 'react';
-import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
-import { Button, C } from '../ui';
+import { Modal, Pressable, ScrollView, View } from 'react-native';
+import { Button, C, Text } from '../ui';
 
 /** Grid of question numbers: answered ones filled, the current one outlined. */
 export default function Palette({ visible, count, current, answered, onPick, onClose, title }:

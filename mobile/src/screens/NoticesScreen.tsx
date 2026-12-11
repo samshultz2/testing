@@ -1,8 +1,8 @@
 import React from 'react';
-import { Text } from 'react-native';
+import { View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
-import { C, Card, ErrorBox, Loading, P, Pill, Screen } from '../ui';
+import { C, Card, Empty, ErrorBox, IconBox, Loading, P, Pill, Screen, Text } from '../ui';
 
 export default function NoticesScreen() {
   const { data, error, loading, reload } = useLoad(() => api.get('/notices'));
@@ -10,12 +10,20 @@ export default function NoticesScreen() {
   return (
     <Screen refreshing={loading} onRefresh={reload}>
       {error ? <ErrorBox message={error} onRetry={reload} /> : null}
-      {data && !data.notices.length ? <Card><P muted>No notices right now.</P></Card> : null}
+      {data && !data.notices.length ? <Card><Empty icon="megaphone-outline" text="No notices right now." /></Card> : null}
       {data?.notices.map((n: any) => (
         <Card key={n.id}>
-          <Text style={{ fontSize: 16, fontWeight: '700', color: C.ink, marginBottom: 4 }}>{n.pinned ? '📌 ' : ''}{n.title}</Text>
-          <Text style={{ color: C.muted, fontSize: 12, marginBottom: 6 }}>{n.date}  {n.category !== 'Info' ? <Pill text={n.category} color={n.category === 'Important' ? C.bad : C.brand} /> : null}</Text>
-          {n.body ? <P>{n.body}</P> : null}
+          <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginBottom: n.body ? 10 : 0 }}>
+            <IconBox name={n.pinned ? 'pin' : 'megaphone'} tint={n.pinned ? 'rose' : n.category === 'Important' ? 'rose' : 'amber'} size={42} />
+            <View style={{ flex: 1, marginLeft: 12 }}>
+              <Text style={{ fontSize: 16.5, fontWeight: '700', color: C.ink }}>{n.title}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4, gap: 8 }}>
+                <Text style={{ color: C.muted, fontSize: 13 }}>{n.date}</Text>
+                {n.category && n.category !== 'Info' ? <Pill text={n.category} tint={n.category === 'Important' ? 'rose' : 'indigo'} /> : null}
+              </View>
+            </View>
+          </View>
+          {n.body ? <P style={{ color: '#334155' }}>{n.body}</P> : null}
         </Card>
       ))}
     </Screen>

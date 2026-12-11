@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
-import { C } from '../ui';
+import { Pressable, View } from 'react-native';
+import { C, Text } from '../ui';
 
 // A basic calculator like the one JAMB's CBT provides (+ − × ÷, %, √).
 // Small recursive-descent parser (no eval): + - * / and brackets.
@@ -53,9 +53,9 @@ export default function CalculatorScreen() {
   };
   const keys = [['C', '⌫', '%', '÷'], ['7', '8', '9', '×'], ['4', '5', '6', '−'], ['1', '2', '3', '+'], ['√', '0', '.', '=']];
   return (
-    <View style={{ flex: 1, backgroundColor: '#101614', padding: 14 }}>
+    <View style={{ flex: 1, backgroundColor: '#0f172a', padding: 14 }}>
       <View style={{ flex: 1, justifyContent: 'flex-end', paddingBottom: 16 }}>
-        <Text style={{ color: '#9fb3ac', fontSize: 24, textAlign: 'right' }} numberOfLines={2}>{expr || '0'}</Text>
+        <Text style={{ color: '#94a3b8', fontSize: 24, textAlign: 'right' }} numberOfLines={2}>{expr || '0'}</Text>
         <Text style={{ color: '#fff', fontSize: 44, textAlign: 'right', fontWeight: '300' }} numberOfLines={1} adjustsFontSizeToFit>{out}</Text>
       </View>
       {keys.map((row, i) => (
@@ -63,7 +63,7 @@ export default function CalculatorScreen() {
           {row.map((k) => (
             <Pressable key={k} onPress={() => press(k)} style={({ pressed }) => ({
               flex: 1, height: 64, borderRadius: 16, alignItems: 'center', justifyContent: 'center',
-              backgroundColor: k === '=' ? C.brand : /[÷×−+%]/.test(k) ? '#24423a' : pressed ? '#3a4743' : '#26302d',
+              backgroundColor: k === '=' ? C.brand : /[÷×−+%]/.test(k) ? '#312e81' : pressed ? '#334155' : '#1e293b',
             })}>
               <Text style={{ color: '#fff', fontSize: 24, fontWeight: '600' }}>{k}</Text>
             </Pressable>

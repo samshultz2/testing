@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import QuestionView from '../components/QuestionView';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, H2, Loading, P, Screen } from '../ui';
+import { Button, C, Card, ErrorBox, H2, Loading, P, Screen, Text } from '../ui';
 
 export default function CardsScreen() {
   const { baseUrl } = useAuth();

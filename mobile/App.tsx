@@ -1,12 +1,20 @@
 import React from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useFonts } from 'expo-font';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { DMSans_400Regular } from '@expo-google-fonts/dm-sans/400Regular';
+import { DMSans_500Medium } from '@expo-google-fonts/dm-sans/500Medium';
+import { DMSans_600SemiBold } from '@expo-google-fonts/dm-sans/600SemiBold';
+import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
+import { SpaceGrotesk_600SemiBold } from '@expo-google-fonts/space-grotesk/600SemiBold';
+import { SpaceGrotesk_700Bold } from '@expo-google-fonts/space-grotesk/700Bold';
 import { AuthProvider, useAuth } from './src/auth';
-import { C, Loading } from './src/ui';
+import { C, F, Loading, Text } from './src/ui';
 import SchoolScreen from './src/screens/SchoolScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import HomeScreen from './src/screens/HomeScreen';
@@ -36,18 +44,29 @@ import {
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
 
-const theme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, primary: C.brand, background: C.bg } };
-const header = { headerStyle: { backgroundColor: C.brand }, headerTintColor: '#fff', headerTitleStyle: { fontWeight: '700' as const } };
-const icon = (glyph: string) => ({ color }: { color: string }) => <Text style={{ color, fontSize: 20 }}>{glyph}</Text>;
+const theme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, primary: C.brand, background: C.bg, card: C.bg, text: C.ink, border: C.line } };
+const header = {
+  headerStyle: { backgroundColor: C.bg }, headerShadowVisible: false, headerTintColor: C.ink,
+  headerTitleStyle: { fontFamily: F.head, fontSize: 19, color: C.ink }, headerBackButtonDisplayMode: 'minimal' as const,
+  contentStyle: { backgroundColor: C.bg },
+};
+type IconName = React.ComponentProps<typeof Ionicons>['name'];
+const icon = (name: string) => ({ color, focused }: { color: string; focused: boolean }) =>
+  <Ionicons name={(focused ? name : name + '-outline') as IconName} size={23} color={color} />;
 
 function MainTabs() {
   return (
-    <Tabs.Navigator screenOptions={{ ...header, tabBarActiveTintColor: C.brand, tabBarLabelStyle: { fontSize: 12, fontWeight: '600' } }}>
-      <Tabs.Screen name="Home" component={HomeScreen} options={{ tabBarIcon: icon('⌂'), title: 'Home' }} />
-      <Tabs.Screen name="Exams" component={ExamsScreen} options={{ tabBarIcon: icon('✎'), title: 'Tests' }} />
-      <Tabs.Screen name="Study" component={StudyScreen} options={{ tabBarIcon: icon('◆'), title: 'Study' }} />
-      <Tabs.Screen name="Results" component={ResultsScreen} options={{ tabBarIcon: icon('★'), title: 'Results' }} />
-      <Tabs.Screen name="Me" component={MeScreen} options={{ tabBarIcon: icon('☺'), title: 'Me' }} />
+    <Tabs.Navigator screenOptions={{
+      headerShown: false, tabBarActiveTintColor: C.brand, tabBarInactiveTintColor: C.faint,
+      tabBarLabelStyle: { fontSize: 11.5, fontFamily: F.semi },
+      tabBarStyle: { backgroundColor: '#fff', borderTopColor: C.line },
+      sceneStyle: { backgroundColor: C.bg },
+    }}>
+      <Tabs.Screen name="Home" component={HomeScreen} options={{ tabBarIcon: icon('home'), title: 'Home' }} />
+      <Tabs.Screen name="Exams" component={ExamsScreen} options={{ tabBarIcon: icon('create'), title: 'Tests' }} />
+      <Tabs.Screen name="Study" component={StudyScreen} options={{ tabBarIcon: icon('book'), title: 'Study' }} />
+      <Tabs.Screen name="Results" component={ResultsScreen} options={{ tabBarIcon: icon('ribbon'), title: 'Results' }} />
+      <Tabs.Screen name="Me" component={MeScreen} options={{ tabBarIcon: icon('person-circle'), title: 'Me' }} />
     </Tabs.Navigator>
   );
 }
@@ -118,12 +137,17 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { err
 }
 
 export default function App() {
+  const [fontsReady] = useFonts({
+    DMSans_400Regular, DMSans_500Medium, DMSans_600SemiBold, DMSans_700Bold,
+    SpaceGrotesk_600SemiBold, SpaceGrotesk_700Bold, ...Ionicons.font,
+  });
+  if (!fontsReady) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
   return (
     <ErrorBoundary>
     <SafeAreaProvider>
       <AuthProvider>
         <NavigationContainer theme={theme}>
-          <StatusBar style="light" />
+          <StatusBar style="dark" />
           <Root />
         </NavigationContainer>
       </AuthProvider>

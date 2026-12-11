@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { api } from '../api';
 import { openPdf } from '../pdf';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Screen } from '../ui';
+import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Screen, Text } from '../ui';
 
 function Stat({ label, value }: { label: string; value: any }) {
   return (

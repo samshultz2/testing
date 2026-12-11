@@ -1,7 +1,7 @@
 // The rest of the study area: the JAMB novel, topic notes, repeated questions,
 // the weekly plan, the class leaderboard, the English sprint and offline sets.
 import React, { useCallback, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -10,7 +10,7 @@ import { deletePack, listPacks, MAX_PACKS, Pack, pendingCount, savePack, syncAns
 import { openPdf } from '../pdf';
 import WebDoc from '../components/WebDoc';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Pill, Row, Screen } from '../ui';
+import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Pill, Row, Screen, Text } from '../ui';
 
 export function Chips({ items, value, onChange }: { items: [string, string][]; value: string; onChange: (v: string) => void }) {
   return (
@@ -78,7 +78,7 @@ export function NovelChapterScreen({ route, navigation }: any) {
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (loading || !data) return <Loading />;
   const body = `<h3 style="margin-top:0">${esc(data.chapter_title || 'Chapter ' + data.number)}</h3>`
-    + `<p style="color:#5d6b66;font-size:14px">${summary ? data.summary_minutes : data.minutes} min read${summary ? ' · summary' : ''}</p>`
+    + `<p style="color:#64748b;font-size:14px">${summary ? data.summary_minutes : data.minutes} min read${summary ? ' · summary' : ''}</p>`
     + `<div style="-webkit-user-select:text;user-select:text">${summary ? data.summary_html : data.html}</div>`;
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
@@ -89,12 +89,12 @@ export function NovelChapterScreen({ route, navigation }: any) {
       ) : null}
       <WebDoc base={baseUrl} body={body} />
       <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line }}>
-        <Button title="‹" kind="ghost" disabled={!data.prev} onPress={() => { setSummary(false); setNumber(data.prev); }} style={{ width: 56 }} />
+        <Button title="" label="Back" icon="chevron-back" kind="ghost" disabled={!data.prev} onPress={() => { setSummary(false); setNumber(data.prev); }} style={{ width: 56 }} />
         {data.questions
           ? <Button title={`${data.questions} question${data.questions === 1 ? '' : 's'} on this chapter`} style={{ flex: 1 }}
               onPress={() => navigation.navigate('Practice', { source: `/study/novel/questions?ch=${data.number}&n=${Math.min(data.questions, 60)}`, title: `Chapter ${data.number}` })} />
           : <View style={{ flex: 1 }} />}
-        <Button title="›" kind="ghost" disabled={!data.next} onPress={() => { setSummary(false); setNumber(data.next); }} style={{ width: 56 }} />
+        <Button title="" label="Next" icon="chevron-forward" kind="ghost" disabled={!data.next} onPress={() => { setSummary(false); setNumber(data.next); }} style={{ width: 56 }} />
       </View>
     </View>
   );
@@ -142,12 +142,12 @@ export function RepeatsScreen({ route }: any) {
   const pages = Math.ceil(data.total / data.per);
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
-      <WebDoc base={baseUrl} body={`<p style="color:#5d6b66">Questions JAMB asked more than once — learn these first.</p>${h}`} />
+      <WebDoc base={baseUrl} body={`<p style="color:#64748b">Questions JAMB asked more than once — learn these first.</p>${h}`} />
       {pages > 1 ? (
         <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line, alignItems: 'center' }}>
-          <Button title="‹" kind="ghost" disabled={page <= 1} onPress={() => setPage(page - 1)} style={{ width: 56 }} />
+          <Button title="" label="Back" icon="chevron-back" kind="ghost" disabled={page <= 1} onPress={() => setPage(page - 1)} style={{ width: 56 }} />
           <Text style={{ flex: 1, textAlign: 'center', color: C.muted }}>Page {page} of {pages}</Text>
-          <Button title="›" kind="ghost" disabled={page >= pages} onPress={() => setPage(page + 1)} style={{ width: 56 }} />
+          <Button title="" label="Next" icon="chevron-forward" kind="ghost" disabled={page >= pages} onPress={() => setPage(page + 1)} style={{ width: 56 }} />
         </View>
       ) : null}
     </View>

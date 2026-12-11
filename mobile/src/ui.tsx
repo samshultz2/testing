@@ -1,94 +1,310 @@
-import React from 'react';
+// The app's look, matched to the school web portal: slate background, white
+// rounded cards with soft shadows, an indigo accent, DM Sans for text and
+// Space Grotesk for headings, and icon tiles in soft tints.
+import React, { useState } from 'react';
 import {
-  ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput,
-  TextInputProps, View, ViewStyle,
+  ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, TextInput,
+  TextInputProps, TextProps, View, ViewStyle,
 } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BRAND } from './config';
 
 export const C = {
-  brand: BRAND, brandDark: '#0a6a4d', bg: '#f3f6f5', card: '#ffffff', ink: '#16211d',
-  muted: '#5d6b66', line: '#dde5e2', bad: '#c0392b', warn: '#b7791f', good: '#1e8e5a',
-  soft: '#e7f4ef',
+  brand: BRAND, brandDark: '#3730a3', violet: '#7c3aed', bg: '#eef2f7', card: '#ffffff', ink: '#1e293b',
+  muted: '#64748b', faint: '#94a3b8', line: '#e2e8f0', bad: '#dc2626', warn: '#b45309', good: '#059669',
+  soft: '#eef2ff', slate: '#334155',
 };
 
-export function Screen({ children, refreshing, onRefresh, pad = true }:
-  { children: React.ReactNode; refreshing?: boolean; onRefresh?: () => void; pad?: boolean }) {
+/** Font families (each weight is its own file; Android ignores fontWeight on custom fonts). */
+export const F = {
+  regular: 'DMSans_400Regular', medium: 'DMSans_500Medium', semi: 'DMSans_600SemiBold', bold: 'DMSans_700Bold',
+  head: 'SpaceGrotesk_700Bold', headSemi: 'SpaceGrotesk_600SemiBold',
+};
+
+function family(w: any) {
+  const n = w === 'bold' ? 700 : Number(w || 400);
+  return n >= 700 ? F.bold : n >= 600 ? F.semi : n >= 500 ? F.medium : F.regular;
+}
+
+/** Text in DM Sans: picks the font file that matches the style's fontWeight. */
+export function Text(props: TextProps) {
+  const st: any = StyleSheet.flatten(props.style) || {};
+  if (st.fontFamily) return <RNText {...props} />;
+  return <RNText {...props} style={[props.style, { fontFamily: family(st.fontWeight), fontWeight: 'normal' }]} />;
+}
+
+export type IconName = React.ComponentProps<typeof Ionicons>['name'];
+export function Icon({ name, size = 20, color = C.ink, style }: { name: IconName; size?: number; color?: string; style?: any }) {
+  return <Ionicons name={name} size={size} color={color} style={style} />;
+}
+
+export const TINT = {
+  indigo: ['#eef2ff', '#4f46e5'], violet: ['#f3e8ff', '#7c3aed'], orange: ['#ffedd5', '#ea580c'],
+  cyan: ['#cffafe', '#0e7490'], green: ['#dcfce7', '#15803d'], amber: ['#fef3c7', '#b45309'],
+  rose: ['#ffe4e6', '#e11d48'], slate: ['#f1f5f9', '#334155'], sky: ['#e0f2fe', '#0369a1'],
+} as const;
+export type Tint = keyof typeof TINT;
+
+const shadow = {
+  shadowColor: '#0f172a', shadowOpacity: 0.07, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2,
+};
+
+export function Screen({ children, refreshing, onRefresh, pad = true, top = false }:
+  { children: React.ReactNode; refreshing?: boolean; onRefresh?: () => void; pad?: boolean; top?: boolean }) {
+  const insets = useSafeAreaInsets();
   return (
     <ScrollView style={{ flex: 1, backgroundColor: C.bg }}
-      contentContainerStyle={pad ? { padding: 16, paddingBottom: 32 } : undefined}
+      contentContainerStyle={[pad ? { padding: 16, paddingBottom: 36 } : null, top ? { paddingTop: insets.top + 12 } : null]}
       keyboardShouldPersistTaps="handled"
-      refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} colors={[C.brand]} /> : undefined}>
+      refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} colors={[C.brand]} tintColor={C.brand} /> : undefined}>
       {children}
     </ScrollView>
   );
 }
 
-export function Card({ children, style }: { children: React.ReactNode; style?: ViewStyle }) {
-  return <View style={[s.card, style]}>{children}</View>;
+export function Card({ children, style }: { children: React.ReactNode; style?: ViewStyle | ViewStyle[] }) {
+  return <View style={[s.card, style as any]}>{children}</View>;
 }
 
-export function H1({ children }: { children: React.ReactNode }) { return <Text style={s.h1}>{children}</Text>; }
-export function H2({ children }: { children: React.ReactNode }) { return <Text style={s.h2}>{children}</Text>; }
+/** A white card holding a list of Rows separated by thin lines. */
+export function Group({ children, style }: { children: React.ReactNode; style?: ViewStyle }) {
+  return <View style={[s.card, { paddingVertical: 0, paddingHorizontal: 16, overflow: 'hidden' }, style]}>
+    <View style={{ marginBottom: -1 }}>{children}</View>
+  </View>;
+}
+
+export function H1({ children, style }: { children: React.ReactNode; style?: any }) { return <RNText style={[s.h1, style]}>{children}</RNText>; }
+export function H2({ children, style }: { children: React.ReactNode; style?: any }) { return <RNText style={[s.h2, style]}>{children}</RNText>; }
 export function P({ children, muted, style }: { children: React.ReactNode; muted?: boolean; style?: any }) {
   return <Text style={[s.p, muted && { color: C.muted }, style]}>{children}</Text>;
 }
 
-export function Button({ title, onPress, kind = 'primary', disabled, busy, style }:
-  { title: string; onPress: () => void; kind?: 'primary' | 'ghost' | 'danger'; disabled?: boolean; busy?: boolean; style?: ViewStyle }) {
-  const bg = kind === 'primary' ? C.brand : kind === 'danger' ? C.bad : 'transparent';
-  const fg = kind === 'ghost' ? C.brand : '#fff';
+/** Small upper-case heading above a group, with an optional link on the right. */
+export function Section({ title, action, onAction, style }: { title: string; action?: string; onAction?: () => void; style?: any }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} disabled={disabled || busy}
-      style={({ pressed }) => [s.btn, { backgroundColor: bg, opacity: disabled ? 0.5 : pressed ? 0.85 : 1 },
-        kind === 'ghost' && { borderWidth: 1, borderColor: C.brand }, style]}>
-      {busy ? <ActivityIndicator color={fg} /> : <Text style={[s.btnText, { color: fg }]}>{title}</Text>}
+    <View style={[{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, marginBottom: 10, paddingHorizontal: 2 }, style]}>
+      <Text style={s.section}>{title.toUpperCase()}</Text>
+      {action ? <Text onPress={onAction} style={{ color: C.brand, fontWeight: '700', fontSize: 14 }}>{action}</Text> : null}
+    </View>
+  );
+}
+
+/** Big page title for the tab screens (they have no header bar). */
+export function PageHead({ title, sub, right }: { title: string; sub?: string; right?: React.ReactNode }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
+      <View style={{ flex: 1 }}>
+        <RNText style={{ fontFamily: F.head, fontSize: 28, color: C.ink, letterSpacing: -0.3 }}>{title}</RNText>
+        {sub ? <Text style={{ color: C.muted, fontSize: 14, marginTop: 2 }}>{sub}</Text> : null}
+      </View>
+      {right}
+    </View>
+  );
+}
+
+/** Round white icon button, like the portal's top-bar buttons. */
+export function IconButton({ name, onPress, label }: { name: IconName; onPress: () => void; label: string }) {
+  return (
+    <Pressable accessibilityLabel={label} accessibilityRole="button" onPress={onPress}
+      style={({ pressed }) => [{ width: 44, height: 44, borderRadius: 14, backgroundColor: pressed ? C.soft : '#fff',
+        alignItems: 'center', justifyContent: 'center', marginLeft: 8, borderWidth: 1, borderColor: C.line }]}>
+      <Icon name={name} size={20} color={C.slate} />
     </Pressable>
   );
 }
 
-export function Field({ label, ...props }: TextInputProps & { label: string }) {
+export function IconBox({ name, tint = 'indigo', size = 44 }: { name: IconName; tint?: Tint; size?: number }) {
+  const [bg, fg] = TINT[tint];
   return (
-    <View style={{ marginBottom: 12 }}>
+    <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>
+      <Icon name={name} size={size * 0.48} color={fg} />
+    </View>
+  );
+}
+
+export function Avatar({ name, size = 40, light }: { name?: string; size?: number; light?: boolean }) {
+  const ini = (name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+  return (
+    <View style={{ width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center',
+      backgroundColor: light ? 'rgba(255,255,255,0.2)' : '#e2e8f0', borderWidth: light ? 1 : 0, borderColor: 'rgba(255,255,255,0.3)' }}>
+      <Text style={{ fontWeight: '700', fontSize: size * 0.36, color: light ? '#fff' : C.slate }}>{ini}</Text>
+    </View>
+  );
+}
+
+/** The indigo gradient card at the top of a page, with soft rings for decoration. */
+export function Hero({ children, style, compact }: { children: React.ReactNode; style?: ViewStyle; compact?: boolean }) {
+  return (
+    <View style={[{ borderRadius: 24, marginBottom: 18, shadowColor: '#4f46e5', shadowOpacity: 0.3, shadowRadius: 18,
+      shadowOffset: { width: 0, height: 10 }, elevation: 6 }, style]}>
+      <LinearGradient colors={['#5b50ea', '#4338ca', '#3730a3']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+        style={{ borderRadius: 24, padding: compact ? 18 : 22, overflow: 'hidden' }}>
+        <View pointerEvents="none" style={{ position: 'absolute', right: -60, top: -70, width: 220, height: 220, borderRadius: 110, backgroundColor: '#7c3aed', opacity: 0.55 }} />
+        <View pointerEvents="none" style={{ position: 'absolute', right: -30, top: 20, width: 150, height: 150, borderRadius: 75, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.16)' }} />
+        <View pointerEvents="none" style={{ position: 'absolute', right: 30, top: 70, width: 70, height: 70, borderRadius: 35, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.12)' }} />
+        {children}
+      </LinearGradient>
+    </View>
+  );
+}
+export function HeroTitle({ children }: { children: React.ReactNode }) {
+  return <RNText style={{ fontFamily: F.head, color: '#fff', fontSize: 25, lineHeight: 31 }}>{children}</RNText>;
+}
+export function HeroText({ children, style }: { children: React.ReactNode; style?: any }) {
+  return <Text style={[{ color: '#e0e7ff', fontSize: 14.5, lineHeight: 20, marginTop: 4 }, style]}>{children}</Text>;
+}
+/** Glassy number chips in the hero ("1 test today"). */
+export function HeroChips({ items }: { items: [string | number, string][] }) {
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
+      {items.map(([n, l], i) => (
+        <View key={i} style={{ flexDirection: 'row', alignItems: 'baseline', backgroundColor: 'rgba(255,255,255,0.14)',
+          borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)', borderRadius: 12, paddingHorizontal: 11, paddingVertical: 7 }}>
+          {n !== '' ? <RNText style={{ fontFamily: F.head, color: '#fff', fontSize: 17, marginRight: 5 }}>{n}</RNText> : null}
+          <Text style={{ color: '#e0e7ff', fontSize: 12.5 }}>{l}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+export function Button({ title, onPress, kind = 'primary', disabled, busy, style, icon, iconRight, label }:
+  { title: string; onPress: () => void; kind?: 'primary' | 'ghost' | 'soft' | 'danger' | 'light'; disabled?: boolean; busy?: boolean; style?: ViewStyle; icon?: IconName; iconRight?: IconName; label?: string }) {
+  const bg = { primary: C.brand, danger: C.bad, ghost: '#fff', soft: C.soft, light: '#fff' }[kind];
+  const fg = { primary: '#fff', danger: '#fff', ghost: C.slate, soft: C.brand, light: C.brandDark }[kind];
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label || title} onPress={onPress} disabled={disabled || busy}
+      style={({ pressed }) => [s.btn, { backgroundColor: bg, opacity: disabled ? 0.45 : 1, transform: [{ scale: pressed ? 0.985 : 1 }] },
+        kind === 'primary' && !disabled ? { shadowColor: C.brand, shadowOpacity: 0.28, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 3 } : null,
+        kind === 'ghost' && { borderWidth: 1.5, borderColor: C.line }, pressed && { opacity: 0.88 }, style]}>
+      {busy ? <ActivityIndicator color={fg} /> : (
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          {icon ? <Icon name={icon} size={title ? 18 : 21} color={fg} style={title ? { marginRight: 8 } : undefined} /> : null}
+          {title ? <Text style={[s.btnText, { color: fg }]}>{title}</Text> : null}
+          {iconRight ? <Icon name={iconRight} size={18} color={fg} style={{ marginLeft: 6 }} /> : null}
+        </View>
+      )}
+    </Pressable>
+  );
+}
+
+export function Field({ label, icon, secureTextEntry, ...props }: TextInputProps & { label: string; icon?: IconName }) {
+  const [focus, setFocus] = useState(false);
+  const [hide, setHide] = useState(true);
+  return (
+    <View style={{ marginBottom: 14 }}>
       <Text style={s.label}>{label}</Text>
-      <TextInput placeholderTextColor="#98a6a1" style={s.input} {...props} />
+      <View style={[s.inputWrap, focus && { borderColor: C.brand, backgroundColor: '#fff' }]}>
+        {icon ? <Icon name={icon} size={18} color={focus ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
+        <TextInput placeholderTextColor={C.faint} style={s.input} secureTextEntry={secureTextEntry && hide}
+          onFocus={(e) => { setFocus(true); props.onFocus?.(e); }} onBlur={(e) => { setFocus(false); props.onBlur?.(e); }} {...props} />
+        {secureTextEntry ? (
+          <Pressable accessibilityLabel={hide ? 'Show password' : 'Hide password'} onPress={() => setHide(!hide)} hitSlop={10}>
+            <Icon name={hide ? 'eye-outline' : 'eye-off-outline'} size={20} color={C.muted} />
+          </Pressable>
+        ) : null}
+      </View>
     </View>
   );
 }
 
 export function Loading({ text }: { text?: string }) {
   return (
-    <View style={{ padding: 32, alignItems: 'center' }}>
+    <View style={{ padding: 40, alignItems: 'center', flex: 1, justifyContent: 'center', backgroundColor: C.bg }}>
       <ActivityIndicator size="large" color={C.brand} />
-      {text ? <Text style={{ marginTop: 10, color: C.muted }}>{text}</Text> : null}
+      {text ? <Text style={{ marginTop: 12, color: C.muted }}>{text}</Text> : null}
     </View>
   );
 }
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <Card style={{ borderColor: '#f1c9c4', backgroundColor: '#fff6f5' }}>
-      <Text style={{ color: C.bad, fontSize: 15 }}>{message}</Text>
-      {onRetry ? <Button title="Try again" kind="ghost" onPress={onRetry} style={{ marginTop: 10 }} /> : null}
+    <Card style={{ backgroundColor: '#fff1f2', borderWidth: 1, borderColor: '#fecdd3', shadowOpacity: 0 }}>
+      <View style={{ flexDirection: 'row' }}>
+        <Icon name="alert-circle" size={20} color={C.bad} style={{ marginRight: 10, marginTop: 1 }} />
+        <Text style={{ color: '#9f1239', fontSize: 15, flex: 1, lineHeight: 21 }}>{message}</Text>
+      </View>
+      {onRetry ? <Button title="Try again" kind="ghost" icon="refresh" onPress={onRetry} style={{ marginTop: 12 }} /> : null}
     </Card>
   );
 }
 
-export function Row({ title, sub, right, onPress }:
-  { title: string; sub?: string; right?: React.ReactNode; onPress?: () => void }) {
+/** Empty-state message with an icon. */
+export function Empty({ icon = 'sparkles-outline', text }: { icon?: IconName; text: string }) {
+  return (
+    <View style={{ alignItems: 'center', paddingVertical: 22, paddingHorizontal: 12 }}>
+      <IconBox name={icon} tint="slate" size={48} />
+      <Text style={{ color: C.muted, textAlign: 'center', marginTop: 10, lineHeight: 20 }}>{text}</Text>
+    </View>
+  );
+}
+
+export function Row({ title, sub, right, onPress, icon, tint, lead }:
+  { title: string; sub?: string; right?: React.ReactNode; onPress?: () => void; icon?: IconName; tint?: Tint; lead?: React.ReactNode }) {
   return (
     <Pressable onPress={onPress} disabled={!onPress}
-      style={({ pressed }) => [s.row, pressed && onPress ? { backgroundColor: C.soft } : null]}>
+      style={({ pressed }) => [s.row, pressed && onPress ? { opacity: 0.6 } : null]}>
+      {lead ? <View style={{ marginRight: 14 }}>{lead}</View> : icon ? <View style={{ marginRight: 14 }}><IconBox name={icon} tint={tint} size={42} /></View> : null}
       <View style={{ flex: 1 }}>
         <Text style={s.rowTitle}>{title}</Text>
         {sub ? <Text style={s.rowSub}>{sub}</Text> : null}
       </View>
-      {right}
+      {right ? <View style={{ marginLeft: 8 }}>{right}</View> : null}
+      {onPress ? <Icon name="chevron-forward" size={18} color={C.faint} style={{ marginLeft: 6 }} /> : null}
     </Pressable>
   );
 }
 
-export function Pill({ text, color = C.brand }: { text: string; color?: string }) {
-  return <Text style={[s.pill, { color, borderColor: color }]}>{text}</Text>;
+/** Square card for the two-column grids ("Practice paper", "Flashcards"…). */
+export function Tile({ icon, tint = 'indigo', title, sub, onPress }:
+  { icon: IconName; tint?: Tint; title: string; sub?: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} style={({ pressed }) => [s.card, s.tile, pressed && { opacity: 0.7 }]}>
+      <IconBox name={icon} tint={tint} size={42} />
+      <Text style={{ fontSize: 16, fontWeight: '700', color: C.ink, marginTop: 14 }}>{title}</Text>
+      {sub ? <Text style={{ fontSize: 13, color: C.muted, marginTop: 3, lineHeight: 18 }}>{sub}</Text> : null}
+    </Pressable>
+  );
+}
+export function Grid({ children }: { children: React.ReactNode }) {
+  return <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>{children}</View>;
+}
+
+/** Soft filled label ("OPEN NOW", "2 days"). Pass a colour or a tint. */
+export function Pill({ text, color = C.brand, tint }: { text: string; color?: string; tint?: Tint }) {
+  const [bg, fg] = tint ? TINT[tint] : [color + '1a', color];
+  return (
+    <View style={{ backgroundColor: bg, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' }}>
+      <Text style={{ color: fg, fontSize: 12, fontWeight: '700' }}>{text}</Text>
+    </View>
+  );
+}
+
+/** Small grey chip with an icon ("15 min", "3 questions"). */
+export function Meta({ icon, text }: { icon: IconName; text: string }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#f8fafc', borderWidth: 1, borderColor: C.line,
+      borderRadius: 10, paddingHorizontal: 9, paddingVertical: 5, marginRight: 6, marginTop: 6 }}>
+      <Icon name={icon} size={13} color={C.faint} style={{ marginRight: 5 }} />
+      <Text style={{ color: C.slate, fontSize: 12.5 }}>{text}</Text>
+    </View>
+  );
+}
+
+/** A row of numbers with labels under them. */
+export function Stats({ items }: { items: [string | number, string][] }) {
+  return (
+    <View style={{ flexDirection: 'row' }}>
+      {items.map(([v, l], i) => (
+        <View key={i} style={{ flex: 1, alignItems: 'center' }}>
+          <RNText style={{ fontFamily: F.head, fontSize: 22, color: C.ink }}>{v}</RNText>
+          <Text style={{ fontSize: 12, color: C.muted, marginTop: 2 }}>{l}</Text>
+        </View>
+      ))}
+    </View>
+  );
 }
 
 export function fmtClock(sec: number) {
@@ -99,16 +315,19 @@ export function fmtClock(sec: number) {
 }
 
 export const s = StyleSheet.create({
-  card: { backgroundColor: C.card, borderRadius: 14, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: C.line },
-  h1: { fontSize: 22, fontWeight: '700', color: C.ink, marginBottom: 6 },
-  h2: { fontSize: 17, fontWeight: '700', color: C.ink, marginBottom: 8 },
-  p: { fontSize: 15, color: C.ink, lineHeight: 21 },
-  btn: { minHeight: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
+  card: { backgroundColor: C.card, borderRadius: 20, padding: 18, marginBottom: 14, ...shadow },
+  tile: { width: '48%', padding: 16, minHeight: 138 },
+  h1: { fontSize: 24, fontFamily: F.head, color: C.ink, marginBottom: 6, letterSpacing: -0.2 },
+  h2: { fontSize: 18, fontFamily: F.head, color: C.ink, marginBottom: 8 },
+  p: { fontSize: 15, color: C.ink, lineHeight: 22 },
+  section: { fontSize: 12.5, fontFamily: F.bold, color: C.muted, letterSpacing: 1 },
+  btn: { minHeight: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
   btnText: { fontSize: 16, fontWeight: '700' },
-  label: { fontSize: 13, fontWeight: '600', color: C.muted, marginBottom: 6 },
-  input: { borderWidth: 1, borderColor: C.line, borderRadius: 12, paddingHorizontal: 14, minHeight: 48, fontSize: 16, backgroundColor: '#fff', color: C.ink },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, paddingHorizontal: 4, borderBottomWidth: 1, borderBottomColor: C.line },
-  rowTitle: { fontSize: 16, fontWeight: '600', color: C.ink },
-  rowSub: { fontSize: 13, color: C.muted, marginTop: 2 },
-  pill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, fontSize: 12, fontWeight: '700', overflow: 'hidden' },
+  label: { fontSize: 14, fontWeight: '600', color: C.ink, marginBottom: 7 },
+  inputWrap: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: C.line, borderRadius: 14,
+    paddingHorizontal: 14, minHeight: 52, backgroundColor: '#f8fafc' },
+  input: { flex: 1, fontSize: 16, color: C.ink, fontFamily: F.regular, paddingVertical: 12, outlineStyle: 'none' } as any,
+  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 15, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
+  rowTitle: { fontSize: 16, fontWeight: '700', color: C.ink },
+  rowSub: { fontSize: 13.5, color: C.muted, marginTop: 3, lineHeight: 19 },
 });

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { api } from '../api';
-import { Button, C, s } from '../ui';
+import { Button, C, s, Text } from '../ui';
 
 type Props = {
   visible: boolean; onClose: () => void; qid: number; note: string;
@@ -42,7 +42,7 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
             <Text style={s.h2}>My note on this question</Text>
             <TextInput value={text} onChangeText={setText} multiline maxLength={500}
               placeholder="A tip for yourself — e.g. the formula you forgot"
-              placeholderTextColor="#98a6a1" style={[s.input, { minHeight: 80, paddingTop: 12, textAlignVertical: 'top' }]} />
+              placeholderTextColor={C.faint} style={[s.inputWrap, s.input, { flex: 0, minHeight: 90, paddingTop: 12, textAlignVertical: "top" }]} />
             <Button title="Save note" kind="ghost" busy={busy} onPress={saveNote} style={{ marginTop: 8 }} />
 
             <Text style={[s.h2, { marginTop: 18 }]}>Something wrong with it?</Text>
@@ -57,7 +57,7 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
             </View>
             {reason ? (
               <TextInput value={detail} onChangeText={setDetail} maxLength={500} placeholder="Anything to add (optional)"
-                placeholderTextColor="#98a6a1" style={[s.input, { marginTop: 8 }]} />
+                placeholderTextColor={C.faint} style={[s.inputWrap, s.input, { flex: 0, marginTop: 10 }]} />
             ) : null}
             <Button title="Send report" kind="ghost" busy={busy} onPress={report} style={{ marginTop: 8 }} />
             {msg ? <Text style={{ color: C.brandDark, marginTop: 10 }}>{msg}</Text> : null}
