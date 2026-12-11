@@ -108,4 +108,4 @@ def _api_headers(resp):
     return resp
 
 
-from routes.api_v1 import auth, student  # noqa: E402,F401  (registers routes)
+from routes.api_v1 import auth, student, exams, study  # noqa: E402,F401  (registers routes)
