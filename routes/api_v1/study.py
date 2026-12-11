@@ -45,7 +45,9 @@ def study_home():
     except Exception:
         db.session.rollback()
         plan_today = []
+    from routes.api_v1.study_more import home_extras
     return jsonify(plain({
+        **home_extras(st),
         'subjects': study.subjects_for(st), 'overview': study.overview(st),
         'daily': {'done': bool(row and row.completed_at), 'correct': row.correct if row else None,
                   'size': row.total if row else study.daily_per_subject() * len(dsubs),
@@ -102,7 +104,12 @@ def study_subject(subject_id):
     subject = db.session.get(Subject, subject_id)
     if subject is None or not study.usable(subject_id).first():
         return api_error('There are no past questions for this subject yet.', 404, 'empty')
+    from routes.mock_jamb import _published_note_topics, _study_bookmark_count
+    from utils.question_repeats import counts_by_subject
     return jsonify(plain({'subject': {'id': subject.id, 'name': subject.name},
+                          'bookmarks': _study_bookmark_count(st, subject_id),
+                          'noted': sorted(_published_note_topics(subject_id)),
+                          'repeats': counts_by_subject([subject_id]).get(subject_id, 0),
                           'total': study.usable(subject_id).count(),
                           'due': len(study.due_ids(st, subject_id)),
                           'mistakes': len(study.mistake_ids(st, subject_id)),
