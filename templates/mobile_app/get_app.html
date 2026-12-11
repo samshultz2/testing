@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get the EduSyncra app</title>
+<link rel="icon" href="{{ url_for('static', filename='icons/favicon-32.png') }}">
+<style>
+:root{--brand:#0e8a64;--ink:#16211d;--muted:#5d6b66;--line:#dde5e2;--bg:#f3f6f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,Roboto,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:32px 16px 48px}
+.hero{text-align:center;margin-bottom:22px}
+.hero img{width:84px;height:84px;border-radius:20px}
+h1{font-size:26px;margin:12px 0 4px}
+.sub{color:var(--muted);margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.btn{display:block;text-align:center;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;
+ border-radius:12px;padding:14px 16px;margin:10px 0}
+.btn.alt{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.muted{color:var(--muted);font-size:14px}
+ol{padding-left:20px;margin:8px 0}li{margin:6px 0}
+ul.f{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="{{ url_for('static', filename='icons/icon-192.png') }}" alt="">
+    <h1>The EduSyncra app</h1>
+    <p class="sub">For students{% if school.name %} of {{ school.name }}{% endif %}</p>
+  </div>
+  <div class="card">
+    <ul class="f">
+      <li>See your results and download your report card</li>
+      <li>Sit your school’s CBT tests and Mock JAMB on your phone</li>
+      <li>Practise past questions every day, with flashcards and progress</li>
+      <li>Your timetable and school notices</li>
+    </ul>
+    {% if info.play_url %}
+      <a class="btn" href="{{ info.play_url }}" rel="noopener">Get it on Google Play</a>
+    {% endif %}
+    {% if info.has_apk %}
+      <a class="btn {% if info.play_url %}alt{% endif %}" href="{{ url_for('mobile_app.download_apk') }}">Download for Android ({{ info.size_mb }} MB)</a>
+      <p class="muted">Version {{ info.version }} · Android 7 or newer.</p>
+    {% elif not info.play_url %}
+      <p class="muted">The app download is being prepared. Please check back soon.</p>
+    {% endif %}
+  </div>
+  {% if info.has_apk %}
+  <div class="card">
+    <strong>Installing the downloaded file</strong>
+    <ol class="muted">
+      <li>Tap <b>Download for Android</b>, then open the file when it finishes.</li>
+      <li>If your phone asks, allow your browser to <b>install unknown apps</b> (only for this install).</li>
+      <li>Open EduSyncra, type your school’s code{% if school.name %}{% endif %}, and sign in with your Student ID and portal password.</li>
+    </ol>
+  </div>
+  {% endif %}
+</main>
+</body>
+</html>

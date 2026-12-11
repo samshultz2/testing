@@ -253,6 +253,11 @@ class Config:
     # database by the host subdomain (see utils/tenant_runtime.py). Turning this
     # on requires TENANT_BASE_DOMAIN and a populated control plane.
     MULTI_TENANT = _as_bool(os.environ.get('MULTI_TENANT'), default=False)
+    # Mobile app: the Google Play link (shown on /app once set) and the app
+    # versions the API reports so old installs can be asked to update.
+    MOBILE_APP_PLAY_URL = os.environ.get('MOBILE_APP_PLAY_URL', '')
+    MOBILE_APP_LATEST = os.environ.get('MOBILE_APP_LATEST', '1.0.0')
+    MOBILE_APP_MIN = os.environ.get('MOBILE_APP_MIN', '')
     TENANT_BASE_DOMAIN = os.environ.get('TENANT_BASE_DOMAIN', '')   # e.g. 'edusyncra.site'
     # The school served on the BARE apex host (so the pre-existing school keeps
     # edusyncra.site with no URL change). Empty = apex is the marketing site.
