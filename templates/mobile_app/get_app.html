@@ -21,6 +21,10 @@ h1{font-size:26px;margin:12px 0 4px}
 .muted{color:var(--muted);font-size:14px}
 ol{padding-left:20px;margin:8px 0}li{margin:6px 0}
 ul.f{padding-left:20px;margin:6px 0}
+.code{display:flex;align-items:center;gap:10px;background:#e7f4ef;border-radius:12px;padding:12px 14px;margin:10px 0}
+.code b{font-size:20px;letter-spacing:.02em;color:#0a6a4d;word-break:break-all}
+.qr{display:flex;gap:16px;align-items:center}.qr img{width:132px;height:132px;flex:0 0 132px;background:#fff;border:1px solid var(--line);border-radius:10px}
+@media(max-width:480px){.qr.hide-sm{display:none}}
 </style>
 </head>
 <body>
@@ -34,27 +38,46 @@ ul.f{padding-left:20px;margin:6px 0}
     <ul class="f">
       <li>See your results and download your report card</li>
       <li>Sit your school’s CBT tests and Mock JAMB on your phone</li>
-      <li>Practise past questions every day, with flashcards and progress</li>
-      <li>Your timetable and school notices</li>
+      <li>Practise past questions: Daily mix, practice papers, the JAMB novel, topic notes and flashcards</li>
+      <li>Study with no data — answers are sent when you are back online</li>
+      <li>Your timetable, study plan and school notices</li>
     </ul>
     {% if info.play_url %}
       <a class="btn" href="{{ info.play_url }}" rel="noopener">Get it on Google Play</a>
     {% endif %}
     {% if info.has_apk %}
-      <a class="btn {% if info.play_url %}alt{% endif %}" href="{{ url_for('mobile_app.download_apk') }}">Download for Android ({{ info.size_mb }} MB)</a>
-      <p class="muted">Version {{ info.version }} · Android 7 or newer.</p>
+      <a class="btn {% if info.play_url %}alt{% endif %}" href="{{ url_for('mobile_app.download_apk', v=info.stamp) }}" download>Download for Android ({{ info.size_mb }} MB)</a>
+      <p class="muted">Version {{ info.version }} · Android 7 or newer · free.</p>
     {% elif not info.play_url %}
       <p class="muted">The app download is being prepared. Please check back soon.</p>
     {% endif %}
   </div>
+  {% if code or address %}
+  <div class="card">
+    <strong>Your school {{ 'code' if code else 'address' }}</strong>
+    <div class="code"><b>{{ code or address }}</b></div>
+    <p class="muted" style="margin:0">The app asks for this first. Then sign in with your Student ID and portal password.</p>
+  </div>
+  {% endif %}
   {% if info.has_apk %}
   <div class="card">
-    <strong>Installing the downloaded file</strong>
+    <strong>Installing on Android</strong>
     <ol class="muted">
-      <li>Tap <b>Download for Android</b>, then open the file when it finishes.</li>
-      <li>If your phone asks, allow your browser to <b>install unknown apps</b> (only for this install).</li>
-      <li>Open EduSyncra, type your school’s code{% if school.name %}{% endif %}, and sign in with your Student ID and portal password.</li>
+      <li>Tap <b>Download for Android</b>. When it finishes, tap the file (or open <b>Downloads</b>).</li>
+      <li>If your phone says the install is blocked, tap <b>Settings</b> and turn on <b>Allow from this source</b> for your browser, then go back and tap <b>Install</b>. This is only for this install.</li>
+      <li>If Play Protect asks, tap <b>Install anyway</b> — the app is from your school’s EduSyncra service.</li>
+      <li>Open EduSyncra, enter {% if code %}your school code <b>{{ code }}</b>{% elif address %}your school address (above){% else %}your school’s code{% endif %} and sign in.</li>
     </ol>
+    {% if open_link and android %}
+      <a class="btn alt" href="{{ open_link }}">Already installed? Open the app</a>
+    {% endif %}
+    <p class="muted" style="margin-bottom:0">Updating? Download again and install over the old one — you stay signed in.</p>
+  </div>
+  {% endif %}
+  {% if qr and (info.has_apk or info.play_url) %}
+  <div class="card qr{% if android %} hide-sm{% endif %}">
+    <img src="{{ qr }}" alt="QR code for this page">
+    <div><strong>On a computer?</strong><p class="muted" style="margin:4px 0 0">Scan this with your phone’s camera to open this page there, then download.<br>{{ page_url }}</p></div>
   </div>
   {% endif %}
 </main>

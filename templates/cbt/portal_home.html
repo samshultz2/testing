@@ -54,6 +54,7 @@
         <span><b>{{ ns.done }}</b> done</span>
     </div>
 </div>
+<p style="margin:.2rem 0 1rem"><a href="{{ url_for('mobile_app.get_app') }}" style="font-weight:600;text-decoration:none"><i class="fas fa-mobile-screen" aria-hidden="true"></i> Get the EduSyncra app — results, tests and study on your phone</a></p>
 
 {% if not has_class %}
 <div class="portal-card ph-empty"><i class="fas fa-circle-info"></i><h3>No class found</h3><p class="p-muted">You don’t have an active class, so no tests are listed. Please see your teacher.</p></div>

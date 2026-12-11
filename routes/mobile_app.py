@@ -4,8 +4,9 @@ The APK is built by mobile/scripts/build-android.sh into static/downloads/.
 A Google Play link shows once MOBILE_APP_PLAY_URL is configured.
 """
 import os
+from urllib.parse import quote
 
-from flask import Blueprint, abort, current_app, render_template, send_file
+from flask import Blueprint, abort, current_app, render_template, request, send_file, url_for
 
 mobile_app_bp = Blueprint('mobile_app', __name__)
 
@@ -21,7 +22,23 @@ def app_info():
     size = os.path.getsize(path) if os.path.isfile(path) else 0
     return {'has_apk': bool(size), 'size_mb': round(size / 1048576, 1) if size else 0,
             'play_url': current_app.config.get('MOBILE_APP_PLAY_URL', ''),
-            'version': current_app.config.get('MOBILE_APP_LATEST', '') or '1.0.0'}
+            'version': current_app.config.get('MOBILE_APP_LATEST', '') or '1.0.0',
+            # changes whenever a new APK is put in place, so no phone gets a stale copy
+            'stamp': int(os.path.getmtime(path)) if size else 0}
+
+
+def school_address():
+    """(code, web address) students type into the app: the short code on the
+    platform's own domain, else the school's full web address."""
+    host = (request.host or '').split(':')[0].lower()
+    base = (current_app.config.get('TENANT_BASE_DOMAIN') or '').lower().strip('.')
+    if base and host.endswith('.' + base):
+        sub = host[: -len(base) - 1]
+        if sub and '.' not in sub and sub not in ('www', 'app'):
+            return sub, request.host_url.rstrip('/')
+    if base and host in (base, 'www.' + base):
+        return '', ''                         # the platform's own site: no school here
+    return '', request.host_url.rstrip('/')
 
 
 @mobile_app_bp.route('/app')
@@ -31,7 +48,17 @@ def get_app():
         school = school_profile()
     except Exception:
         school = {}
-    return render_template('mobile_app/get_app.html', info=app_info(), school=school)
+    code, address = school_address()
+    page_url = url_for('mobile_app.get_app', _external=True)
+    try:
+        from utils.hr import qr_svg_data_uri
+        qr = qr_svg_data_uri(page_url)
+    except Exception:
+        qr = ''
+    return render_template('mobile_app/get_app.html', info=app_info(), school=school, code=code,
+                           address=address, page_url=page_url, qr=qr,
+                           open_link=('edusyncra://school?u=' + quote(address, safe='')) if address else '',
+                           android=('android' in (request.headers.get('User-Agent') or '').lower()))
 
 
 @mobile_app_bp.route('/app/edusyncra.apk')
@@ -39,5 +66,9 @@ def download_apk():
     path = _apk_path()
     if not os.path.isfile(path):
         abort(404)
-    return send_file(path, mimetype='application/vnd.android.package-archive',
-                     as_attachment=True, download_name=APK_NAME, max_age=3600)
+    info = app_info()
+    resp = send_file(path, mimetype='application/vnd.android.package-archive', as_attachment=True,
+                     download_name='EduSyncra-%s.apk' % info['version'], max_age=0, conditional=True)
+    resp.headers['Cache-Control'] = 'no-cache'          # always check for a newer app
+    resp.headers['X-Content-Type-Options'] = 'nosniff'
+    return resp

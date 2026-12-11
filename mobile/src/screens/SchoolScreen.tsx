@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Image, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Image, Linking, Text, View } from 'react-native';
 import { api, School, schoolUrlFrom } from '../api';
 import { useAuth } from '../auth';
 import { PLATFORM_DOMAIN } from '../config';
@@ -11,6 +11,24 @@ export default function SchoolScreen() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [found, setFound] = useState<{ name: string; code: string; base_url: string }[] | null>(null);
+  const [fromLink, setFromLink] = useState(false);
+
+  // "Open the app" on the school's Get-the-app page: edusyncra://school?u=<web address>.
+  // Only fills the box in — the student sees the address and taps Continue.
+  useEffect(() => {
+    const take = (url: string | null) => {
+      const m = (url || '').match(/^edusyncra:\/\/school\/?\?(?:.*&)?u=([^&#]+)/i);
+      if (!m) return;
+      let u = '';
+      try { u = decodeURIComponent(m[1]); } catch { return; }
+      const own = new RegExp('^https://([a-z0-9-]+)\\.' + PLATFORM_DOMAIN.replace(/\./g, '\\.') + '/?$', 'i');
+      const code = (u.match(own) || [])[1];
+      if (schoolUrlFrom(u)) { setText(code || u); setFromLink(true); }
+    };
+    Linking.getInitialURL().then(take).catch(() => {});
+    const sub = Linking.addEventListener('url', (e) => take(e.url));
+    return () => sub.remove();
+  }, []);
 
   const open = async (base: string) => {
     setBusy(true); setErr('');
@@ -47,6 +65,7 @@ export default function SchoolScreen() {
         <Field label="Your school's code or web address" value={text} onChangeText={setText}
           autoCapitalize="none" autoCorrect={false} placeholder="e.g. pioneer" onSubmitEditing={go}
           returnKeyType="go" />
+        {fromLink ? <P muted style={{ marginBottom: 8 }}>Filled in from your school’s page. Check it, then tap Continue.</P> : null}
         <Button title="Continue" onPress={go} busy={busy} disabled={!text.trim()} />
         <Button title="Search by school name" kind="ghost" onPress={search}
           disabled={text.trim().length < 3 || busy} style={{ marginTop: 10 }} />
