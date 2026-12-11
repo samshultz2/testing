@@ -2,9 +2,9 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
-import { C, Card, ErrorBox, H1, H2, Loading, P, Screen } from '../ui';
+import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Screen } from '../ui';
 
-export default function ProgressScreen() {
+export default function ProgressScreen({ navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => api.get('/study/progress'));
   if (loading && !data) return <Loading />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
@@ -38,6 +38,13 @@ export default function ProgressScreen() {
         <P>{ov.answered ?? 0} answered · {ov.accuracy != null ? ov.accuracy + '% right' : 'no score yet'}</P>
         <P muted>{ov.this_week ?? 0} this week · {ov.streak ?? 0}-day streak · {ov.due ?? 0} due for review · {ov.mistakes ?? 0} mistakes to fix</P>
       </Card>
+      {data.confidence?.misconception_ids?.length ? (
+        <Card style={{ borderColor: C.warn }}>
+          <H2>Sure, but wrong</H2>
+          <P muted style={{ marginBottom: 10 }}>{data.confidence.misconception_ids.length} question(s) you were sure of but got wrong. Fix these first.</P>
+          <Button title="Practise them" onPress={() => navigation.navigate('Practice', { source: '/study/surewrong', title: 'Sure, but wrong' })} />
+        </Card>
+      ) : null}
     </Screen>
   );
 }

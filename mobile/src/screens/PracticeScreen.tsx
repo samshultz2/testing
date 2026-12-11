@@ -1,29 +1,51 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { confirm } from '../confirm';
+import { getPack, queueAnswer } from '../offline';
 import Palette from '../components/Palette';
+import QuestionTools from '../components/QuestionTools';
 import QuestionView from '../components/QuestionView';
 import { useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, H1, Loading, P, Screen, fmtClock } from '../ui';
+import { Button, C, Card, ErrorBox, Loading, P, Screen, fmtClock } from '../ui';
 
 type Item = {
   id: number; theory: boolean; html: string; options: [string, string][]; correct: string | null;
   answer: string; passage: { title: string; html: string } | null; image: string | null;
   explain: string; topic: string; year: string; body: string; bookmarked: boolean; subject: string;
+  note?: string; novel?: boolean; why?: string;
 };
 type Mark = { picked: string | null; correct: boolean | null; key?: string; explain?: string };
 
+export const DEFAULT_REASONS: [string, string][] = [
+  ['wrong_answer', 'The marked answer is wrong'], ['missing_picture', 'A picture or diagram is missing'],
+  ['broken_text', 'The question or table looks broken'], ['typo', 'Spelling or wording mistake'], ['other', 'Something else'],
+];
+
+/** Any set of study questions. Where they come from (route params):
+ *  daily | subjectId+query | source (an API path) | packKey (kept on the phone).
+ *  mode: practice (answers as you go) | quiz (timed, marked at the end) | drill. */
 export default function PracticeScreen({ route, navigation }: any) {
   const { baseUrl } = useAuth();
-  const { daily, subjectId, query, mode: m0, title } = route.params;
-  const mode: 'practice' | 'quiz' | 'drill' | 'daily' = daily ? 'daily' : m0;
+  const { daily, subjectId, query, source, packKey, workId, mode: m0, title } = route.params;
+  const reasons: [string, string][] = route.params.reasons || DEFAULT_REASONS;
+  const offline = !!packKey;
+  const mode: 'practice' | 'quiz' | 'drill' | 'daily' = daily ? 'daily' : (m0 || 'practice');
   const quiz = mode === 'quiz';
-  const { data, error, loading, reload } = useLoad(
-    () => api.get(daily ? '/study/daily' : `/study/subjects/${subjectId}/questions?${query}`), []);
+  const { data, error, loading, reload } = useLoad(async () => {
+    if (packKey) {
+      const p = await getPack(packKey);
+      if (!p) throw new Error('That offline set is no longer on this phone.');
+      return { items: p.items };
+    }
+    if (daily) return api.get('/study/daily');
+    if (source) return api.get(source);
+    return api.get(`/study/subjects/${subjectId}/questions?${query}`);
+  }, []);
   const items: Item[] = data?.items || [];
+  useEffect(() => { if (data?.title) navigation.setOptions({ title: data.title }); }, [data, navigation]);
   const [i, setI] = useState(0);
   const [marks, setMarks] = useState<Record<number, Mark>>({});
   const [picks, setPicks] = useState<Record<number, string>>({});   // quiz: chosen, not yet marked
@@ -31,7 +53,11 @@ export default function PracticeScreen({ route, navigation }: any) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [pal, setPal] = useState(false);
+  const [tools, setTools] = useState(false);
   const [marked, setMarked] = useState<Record<number, boolean>>({});
+  const [notes, setNotes] = useState<Record<number, string>>({});
+  const [why, setWhy] = useState<Record<number, string>>({});
+  const [whyBusy, setWhyBusy] = useState(false);
   const shown = useRef(Date.now());
   const reported = useRef(false);
 
@@ -46,7 +72,8 @@ export default function PracticeScreen({ route, navigation }: any) {
     const right = key === q.correct;
     setMarks((mm) => ({ ...mm, [q.id]: { picked: key, correct: right, key: q.correct || '' } }));
     try {
-      await api.post('/study/answer', { qid: q.id, selected: key, correct: right, mode: mode === 'daily' ? 'daily' : mode === 'drill' ? 'drill' : 'practice', seconds: secs() });
+      if (offline) await queueAnswer(baseUrl, { qid: q.id, selected: key, at: localIso() });
+      else await api.post('/study/answer', { qid: q.id, selected: key, correct: right, mode: mode === 'daily' ? 'daily' : mode === 'drill' ? 'drill' : 'practice', seconds: secs() });
     } catch (e: any) { setErr(e.message); }
   };
 
@@ -76,9 +103,12 @@ export default function PracticeScreen({ route, navigation }: any) {
   const finishedAll = items.length > 0 && (quiz ? handedIn : items.every((x) => marks[x.id]));
 
   const done = async () => {
-    if (daily && !reported.current) {
+    if (!reported.current && finishedAll) {
       reported.current = true;
-      try { await api.post('/study/daily/done', { correct: score }); } catch { /* not critical */ }
+      try {
+        if (daily) await api.post('/study/daily/done', { correct: score });
+        else if (workId) await api.post(`/study/work/${workId}/done`, { correct: score });
+      } catch { /* not critical */ }
     }
     navigation.goBack();
   };
@@ -90,35 +120,51 @@ export default function PracticeScreen({ route, navigation }: any) {
     } catch (e: any) { setErr(e.message); }
   };
 
+  const askWhy = async () => {
+    setWhyBusy(true);
+    try {
+      const r = await api.post('/study/explain', { qid: q.id });
+      setWhy((w) => ({ ...w, [q.id]: r.html }));
+    } catch (e: any) { setWhy((w) => ({ ...w, [q.id]: '<i>' + esc(e.message) + '</i>' })); }
+    finally { setWhyBusy(false); }
+  };
+
   if (loading) return <Loading text="Picking questions…" />;
-  if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
+  if (error) return <Screen><ErrorBox message={error} onRetry={offline ? undefined : reload} /></Screen>;
   if (!q) return <Screen><Card><P muted>No questions.</P></Card></Screen>;
 
   const mk = marks[q.id];
   const reveal = !!mk;
   const sel = quiz && !handedIn ? (picks[q.id] || null) : (mk?.picked || null);
   const key = mk?.key || q.correct || '';
-  const explain = mk?.explain || q.explain;
-  const extra = reveal ? (q.theory
-    ? (q.answer ? `<b>Answer:</b> ${q.answer}` : '')
-    : `<b>${mk.correct ? 'Correct!' : `Answer: ${'ABCDE'['ABCDE'.indexOf(key)] || key}`}</b>${explain ? '<br>' + explain : ''}`) : '';
+  const explain = why[q.id] || mk?.explain || q.explain;
+  const note = notes[q.id] ?? q.note ?? '';
+  const parts: string[] = [];
+  if (reveal) {
+    if (q.theory) { if (q.answer) parts.push(`<b>Answer:</b> ${q.answer}`); }
+    else parts.push(`<b>${mk.correct ? 'Correct!' : `Answer: ${key}`}</b>${explain ? '<br>' + explain : ''}`);
+  }
+  if (note) parts.push(`<b>My note:</b> ${esc(note)}`);
+  const canWhy = reveal && !offline && !q.theory && !q.novel && !explain;
   const isBookmarked = marked[q.id] ?? q.bookmarked;
+  const tag = q.why === 'review' ? 'Review' : q.why === 'new' ? 'New' : '';
 
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
-        <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>{title} · {i + 1}/{items.length}</Text>
+        <Text style={{ flex: 1, fontWeight: '700', color: C.ink }} numberOfLines={1}>{data?.title || title} · {i + 1}/{items.length}</Text>
         {quiz && !handedIn ? <Text style={{ fontWeight: '700', fontSize: 17, color: left < 60 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
           : <Text style={{ color: C.brandDark, fontWeight: '700' }}>{score} right</Text>}
       </View>
+      {offline ? <Text style={{ backgroundColor: C.soft, color: C.brandDark, padding: 6, fontSize: 12, textAlign: 'center' }}>Offline set — answers are sent next time you sync</Text> : null}
       {err ? <Text style={{ backgroundColor: '#fff6f5', color: C.bad, padding: 8 }} onPress={() => setErr('')}>{err}</Text> : null}
       <QuestionView base={baseUrl} onPick={answer}
         q={{
-          num: [q.subject, q.body, q.year, q.topic].filter(Boolean).join(' · '), html: q.html, image: q.image,
+          num: [tag, q.subject, q.body, q.year, q.topic].filter(Boolean).join(' · '), html: q.html, image: q.image,
           passage: q.passage, selected: sel, locked: reveal,
           options: q.options.map(([L, h]) => ({ key: L, label: L, html: h,
             state: reveal && !q.theory ? (L === key ? 'right' : L === mk?.picked ? 'wrong' : null) : null })),
-          extra,
+          extra: parts.join('<br><br>'),
         }} />
       {q.theory && !reveal ? (
         <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
@@ -130,10 +176,16 @@ export default function PracticeScreen({ route, navigation }: any) {
           </View>
         </View>
       ) : null}
+      {canWhy ? (
+        <View style={{ paddingHorizontal: 10, paddingTop: 8 }}>
+          <Button title="Why is that the answer?" kind="ghost" busy={whyBusy} onPress={askWhy} />
+        </View>
+      ) : null}
       <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line }}>
-        <Button title="‹" kind="ghost" onPress={() => goto(Math.max(0, i - 1))} disabled={i === 0} style={{ width: 56 }} />
-        <Button title={isBookmarked ? '★ Saved' : '☆ Save'} kind="ghost" onPress={bookmark} style={{ flex: 1 }} />
-        {quiz && !handedIn ? <Button title="…" kind="ghost" onPress={() => setPal(true)} style={{ width: 56 }} /> : null}
+        <Button title="‹" kind="ghost" onPress={() => goto(Math.max(0, i - 1))} disabled={i === 0} style={{ width: 52 }} />
+        {!offline ? <Button title={isBookmarked ? '★' : '☆'} kind="ghost" onPress={bookmark} style={{ width: 52 }} /> : null}
+        {!offline ? <Button title="✎" kind="ghost" onPress={() => setTools(true)} style={{ width: 52 }} /> : null}
+        {quiz && !handedIn ? <Button title="…" kind="ghost" onPress={() => setPal(true)} style={{ width: 52 }} /> : null}
         {i < items.length - 1
           ? <Button title="Next ›" onPress={() => goto(i + 1)} style={{ flex: 1 }} />
           : quiz && !handedIn
@@ -150,6 +202,18 @@ export default function PracticeScreen({ route, navigation }: any) {
       ) : null}
       <Palette visible={pal} count={items.length} current={i} onClose={() => setPal(false)} onPick={goto}
         answered={(k) => !!picks[items[k].id]} />
+      <QuestionTools visible={tools} onClose={() => setTools(false)} qid={q.id} note={note} reasons={reasons}
+        onNote={(t) => setNotes((n) => ({ ...n, [q.id]: t }))} />
     </View>
   );
+}
+
+function esc(t: string) {
+  return String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[c]);
+}
+
+/** Local time as YYYY-MM-DDTHH:MM:SS — the school keeps local times too. */
+function localIso() {
+  const d = new Date(), p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
 }

@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Platform, ScrollView, Text, View } from 'react-native';
-import * as FileSystem from 'expo-file-system';
-import * as Sharing from 'expo-sharing';
-import { api, getBaseUrl, getToken } from '../api';
+import { ScrollView, Text, View } from 'react-native';
+import { api } from '../api';
+import { openPdf } from '../pdf';
 import { useLoad } from '../useLoad';
 import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Screen } from '../ui';
 
@@ -23,19 +22,8 @@ export default function ReportScreen({ route }: any) {
 
   const download = async () => {
     setBusy(true); setPdfErr('');
-    const url = `${getBaseUrl()}/api/v1/results/${termId}/pdf`;
-    const headers = { Authorization: 'Bearer ' + getToken() };
     try {
-      if (Platform.OS === 'web') {
-        const r = await fetch(url, { headers });
-        if (!r.ok) throw new Error('Could not download the report card.');
-        window.open(URL.createObjectURL(await r.blob()));
-        return;
-      }
-      const file = FileSystem.cacheDirectory + `report_${termId}.pdf`;
-      const r = await FileSystem.downloadAsync(url, file, { headers });
-      if (r.status !== 200) throw new Error('Could not download the report card.');
-      await Sharing.shareAsync(r.uri, { mimeType: 'application/pdf', dialogTitle: 'Report card', UTI: 'com.adobe.pdf' });
+      await openPdf(`/results/${termId}/pdf`, `report_${termId}.pdf`, 'Report card');
     } catch (e: any) { setPdfErr(e.message || 'Could not download the report card.'); } finally { setBusy(false); }
   };
 

@@ -27,6 +27,11 @@ import PracticeScreen from './src/screens/PracticeScreen';
 import CardsScreen from './src/screens/CardsScreen';
 import ProgressScreen from './src/screens/ProgressScreen';
 import CalculatorScreen from './src/screens/CalculatorScreen';
+import { PaperHomeScreen, PaperResultScreen, PaperSitScreen } from './src/screens/PaperScreens';
+import {
+  LeaderboardScreen, NovelChapterScreen, NovelScreen, OfflineScreen, PlanScreen, RepeatsScreen, SprintScreen,
+  TopicNotesScreen,
+} from './src/screens/StudyMoreScreens';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -72,6 +77,17 @@ function Root() {
           <Stack.Screen name="Cards" component={CardsScreen} options={{ title: 'Flashcards' }} />
           <Stack.Screen name="Progress" component={ProgressScreen} options={{ title: 'Progress' }} />
           <Stack.Screen name="Calculator" component={CalculatorScreen} options={{ title: 'Calculator', presentation: 'modal' }} />
+          <Stack.Screen name="PaperHome" component={PaperHomeScreen} options={{ title: 'Practice paper' }} />
+          <Stack.Screen name="PaperSit" component={PaperSitScreen} options={{ title: 'Practice paper', gestureEnabled: false }} />
+          <Stack.Screen name="PaperResult" component={PaperResultScreen} options={{ title: 'Paper result' }} />
+          <Stack.Screen name="Novel" component={NovelScreen} options={{ title: 'The JAMB novel' }} />
+          <Stack.Screen name="NovelChapter" component={NovelChapterScreen} options={{ title: 'Chapter' }} />
+          <Stack.Screen name="TopicNotes" component={TopicNotesScreen} options={({ route }: any) => ({ title: route.params?.topic || 'Notes' })} />
+          <Stack.Screen name="Repeats" component={RepeatsScreen} options={({ route }: any) => ({ title: 'Repeated · ' + (route.params?.name || '') })} />
+          <Stack.Screen name="Plan" component={PlanScreen} options={{ title: 'Study plan' }} />
+          <Stack.Screen name="Leaderboard" component={LeaderboardScreen} options={{ title: 'Class leaderboard' }} />
+          <Stack.Screen name="Sprint" component={SprintScreen} options={{ title: 'English sprint' }} />
+          <Stack.Screen name="Offline" component={OfflineScreen} options={{ title: 'Study with no data' }} />
         </>
       )}
     </Stack.Navigator>

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Screen } from '../ui';
+import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Row, Screen } from '../ui';
 
 const MODE_LABEL: Record<string, string> = { practice: 'Practice (see answers as you go)', quiz: 'Timed quiz (JAMB pace)', drill: 'Quick drill' };
 const PICK_LABEL: Record<string, string> = { all: 'Any', new: 'New to me', due: 'Due for review', mistakes: 'My mistakes', bookmarks: 'Bookmarked', weak: 'Weak topics', repeats: 'Often repeated' };
@@ -32,7 +32,7 @@ export default function StudySubjectScreen({ route, navigation }: any) {
   return (
     <Screen>
       <H1>{name}</H1>
-      <P muted>{data.total} past questions · {data.due} due for review · {data.mistakes} to fix</P>
+      <P muted>{data.total} past questions · {data.due} due for review · {data.mistakes} to fix{data.bookmarks ? ` · ${data.bookmarks} saved` : ''}</P>
       <Card>
         <H2>How</H2>
         <Chips items={data.modes.map((m: string) => [m, MODE_LABEL[m] || m])} value={mode} onChange={setMode} />
@@ -48,9 +48,27 @@ export default function StudySubjectScreen({ route, navigation }: any) {
           </>
         ) : null}
         <Button title="Start" style={{ marginTop: 10 }} onPress={() => navigation.navigate('Practice', {
-          subjectId, title: name, mode, query: `mode=${mode}&pick=${pick}&n=${n}${topic ? '&topic=' + encodeURIComponent(topic) : ''}`,
+          subjectId, title: name, mode, reasons: route.params.reasons,
+          query: `mode=${mode}&pick=${pick}&n=${n}${topic ? '&topic=' + encodeURIComponent(topic) : ''}`,
         })} />
       </Card>
+      {data.repeats ? (
+        <Card style={{ paddingVertical: 4 }}>
+          <Row title="Often repeated questions" sub={`${data.repeats} questions JAMB asked more than once`}
+            onPress={() => navigation.navigate('Repeats', { subjectId, name })} />
+        </Card>
+      ) : null}
+      {(data.noted || []).length ? (
+        <>
+          <H2>Topic notes</H2>
+          <Card style={{ paddingVertical: 4 }}>
+            {data.noted.map((t: string) => (
+              <Row key={t} title={t} sub="Lesson notes and what JAMB asked"
+                onPress={() => navigation.navigate('TopicNotes', { subjectId, topic: t })} />
+            ))}
+          </Card>
+        </>
+      ) : null}
     </Screen>
   );
 }
