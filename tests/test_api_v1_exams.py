@@ -113,6 +113,9 @@ def test_cbt_round_trip(app, client, cbt):
     exams = client.get('/api/v1/cbt/exams', headers=_h(tok)).get_json()['exams']
     row = next(e for e in exams if e['id'] == cbt['cbt'])
     assert row['needs_password'] and row['state'] == 'open'
+    from utils.mock_jamb_sitting import is_calculation_subject
+    assert row['calculator'] == bool(row['subject'] and is_calculation_subject(row['subject']))
+    assert is_calculation_subject('Mathematics') and not is_calculation_subject('English Language')
     assert client.get('/api/v1/cbt/%d/paper' % cbt['cbt'], headers=_h(tok)).status_code == 409
     r = client.post('/api/v1/cbt/%d/start' % cbt['cbt'], headers=_h(tok), json={'password': 'nope'})
     assert r.status_code == 403

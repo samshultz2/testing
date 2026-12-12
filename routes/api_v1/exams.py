@@ -38,8 +38,11 @@ def _answers_map(data, letters='ABCD'):
 # =================================================================== CBT ===
 
 def _cbt_row(e, att):
+    from utils.mock_jamb_sitting import is_calculation_subject
     state, msg = e.access_state()
-    return {'id': e.id, 'title': e.title, 'subject': e.subject.name if getattr(e, 'subject', None) else '',
+    subject = e.subject.name if getattr(e, 'subject', None) else ''
+    return {'id': e.id, 'title': e.title, 'subject': subject,
+            'calculator': bool(subject and is_calculation_subject(subject)),   # Maths, Physics … get the JAMB calculator
             'date': e.exam_date.isoformat() if e.exam_date else None, 'window': e.window_label,
             'duration_minutes': e.duration_minutes or 30, 'questions': e.question_count,
             'needs_password': bool(e.access_password), 'instructions': e.instructions or '',
