@@ -76,8 +76,18 @@ input:focus{outline:none;border-color:var(--px);box-shadow:0 0 0 3px rgba(79,70,
 .opt:focus-within{outline:2px solid var(--px);outline-offset:2px}
 .xfoot{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;gap:.5rem;padding:.55rem .8rem calc(.55rem + env(safe-area-inset-bottom));box-shadow:0 -4px 16px -10px rgba(15,23,42,.35)}
 .xfoot .btn{margin:0;min-height:48px;font-size:.92rem}
-.sheet{position:fixed;inset:0;z-index:20;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet-in{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:46rem;max-height:86vh;overflow:auto;padding:1.1rem 1rem calc(1rem + env(safe-area-inset-bottom))}
+/* top/right/bottom/left as well as inset: older browsers don't know inset. */
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:20;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center}
+/* The panel is a column: heading, the scrolling grid, then the Submit / Back
+   buttons pinned at the bottom so they are always on screen. */
+.sheet-in{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:46rem;max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
+.sheet-top{flex:none;padding:1.1rem 1rem .3rem}
+.sheet-top .fine{margin:.2rem 0 0}
+.sheet-body{flex:1 1 auto;min-height:0;max-height:calc(86vh - 12rem);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 1rem .8rem;border-bottom:1px solid var(--line)}
+.sheet-foot{flex:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:#fff}
+.sheet-foot .btn{margin:0;flex:1 1 14rem;min-height:50px}
+.xsub{flex:none;border:0;border-radius:12px;background:var(--bad);color:#fff;font:inherit;font-weight:800;font-size:.9rem;padding:.45rem .8rem;cursor:pointer}
+.xsub:active{background:#b91c1c}
 .sheet h3{margin:0 0 .3rem}
 .sheet h4{margin:.9rem 0 .4rem;font-size:.9rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:.4rem}

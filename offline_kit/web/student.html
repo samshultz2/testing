@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <title>Mock JAMB</title>
-<link rel="stylesheet" href="/app/kit.css?v=9">
+<link rel="stylesheet" href="/app/kit.css?v=10">
 </head>
 <body class="st">
 <div id="app">
@@ -74,6 +74,7 @@
     <div class="t"><b id="xTitle">Mock JAMB</b><small><span id="xDone">0</span> of <span id="xTotal">0</span> answered</small></div>
     <button type="button" class="jc-tg" id="calcToggle" aria-label="Calculator" aria-controls="jcCalc" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="3"/><rect x="7.5" y="5" width="9" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></button>
     <div class="timer" id="xTimer" role="timer">--:--</div>
+    <button type="button" class="xsub" id="xSubmitTop" aria-haspopup="dialog">Submit</button>
     <div class="prog" aria-hidden="true"><i id="xProg"></i></div>
   </header>
   <nav class="tabs" id="xTabs" role="tablist" aria-label="Subjects"></nav>
@@ -105,11 +106,16 @@
   </div>
   <div class="sheet" id="xSheet" role="dialog" aria-modal="true" aria-labelledby="xSheetH" hidden>
     <div class="sheet-in">
-      <h3 id="xSheetH">Questions</h3>
-      <p class="fine"><span class="k a"></span> answered <span class="k f"></span> flagged <span class="k"></span> not answered</p>
-      <div id="xGridBody"></div>
-      <button class="btn danger" id="xSubmit">Submit my paper</button>
-      <button class="btn ghost" id="xClose">Back to the questions</button>
+      <div class="sheet-top">
+        <h3 id="xSheetH">Questions</h3>
+        <p class="fine"><span class="k a"></span> answered <span class="k f"></span> flagged <span class="k"></span> not answered</p>
+      </div>
+      <!-- Only the numbers scroll: Submit stays in view on every screen size. -->
+      <div class="sheet-body" id="xGridBody"></div>
+      <div class="sheet-foot">
+        <button class="btn danger" id="xSubmit">Submit my paper</button>
+        <button class="btn ghost" id="xClose">Back to the questions</button>
+      </div>
     </div>
   </div>
 </section>
@@ -131,6 +137,6 @@
 <script src="/app/vendor/qrcode.js"></script>
 <script src="/app/kitcrypto.js?v=6"></script>
 <script src="/app/calc.js?v=6"></script>
-<script src="/app/student.js?v=9"></script>
+<script src="/app/student.js?v=10"></script>
 </body>
 </html>

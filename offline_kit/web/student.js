@@ -253,6 +253,9 @@
     $('xGrid').onclick = openGrid;
     $('xClose').onclick = function () { $('xSheet').hidden = true; };
     $('xSubmit').onclick = confirmSubmit;
+    // Always on screen next to the timer: opens the review panel, where the
+    // student sees what is left unanswered and confirms.
+    $('xSubmitTop').onclick = openGrid;
     loadMath();
     if (paper.subjects.some(function (s) { return KitCalc.isCalcSubject(s.name); })) calc = KitCalc.attach($('calcToggle'));
     go(current.s, current.q);
@@ -366,6 +369,7 @@
     var left = paper.order.filter(function (id) { return !state.answers[id]; }).length;
     $('xSubmit').textContent = left ? 'Submit my paper (' + left + ' not answered)' : 'Submit my paper';
     $('xSheet').hidden = false;
+    body.scrollTop = 0;
   }
 
   function remaining() { return state.minutes * 60 - (Math.floor(Date.now() / 1000) - state.started); }
