@@ -4,7 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { DMSans_400Regular } from '@expo-google-fonts/dm-sans/400Regular';
@@ -55,11 +55,16 @@ const icon = (name: string) => ({ color, focused }: { color: string; focused: bo
   <Ionicons name={(focused ? name : name + '-outline') as IconName} size={23} color={color} />;
 
 function MainTabs() {
+  // React Navigation's default bar is 49pt tall: too short for an icon plus a
+  // DM Sans label, which then gets cut off. Give it room (plus the phone's
+  // navigation-bar inset, which the bar pads for itself).
+  const insets = useSafeAreaInsets();
   return (
     <Tabs.Navigator screenOptions={{
       headerShown: false, tabBarActiveTintColor: C.brand, tabBarInactiveTintColor: C.faint,
-      tabBarLabelStyle: { fontSize: 11.5, fontFamily: F.semi },
-      tabBarStyle: { backgroundColor: '#fff', borderTopColor: C.line },
+      tabBarLabelStyle: { fontSize: 11.5, lineHeight: 15, fontFamily: F.semi, marginTop: 2 },
+      tabBarStyle: { backgroundColor: '#fff', borderTopColor: C.line, height: 64 + insets.bottom },
+      tabBarItemStyle: { paddingTop: 6 },
       sceneStyle: { backgroundColor: C.bg },
     }}>
       <Tabs.Screen name="Home" component={HomeScreen} options={{ tabBarIcon: icon('home'), title: 'Home' }} />

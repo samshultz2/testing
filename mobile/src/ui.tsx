@@ -282,6 +282,18 @@ export function Pill({ text, color = C.brand, tint }: { text: string; color?: st
   );
 }
 
+/** The "Calculator" chip shown above questions in Maths, Physics, Chemistry … */
+export function CalcButton({ onPress }: { onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel="Calculator" onPress={onPress} hitSlop={6}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', backgroundColor: pressed ? '#e0e7ff' : C.soft,
+        borderRadius: 999, paddingHorizontal: 11, paddingVertical: 6, marginRight: 10 })}>
+      <Icon name="calculator" size={15} color={C.brand} style={{ marginRight: 5 }} />
+      <Text style={{ color: C.brand, fontWeight: '700', fontSize: 13.5 }}>Calculator</Text>
+    </Pressable>
+  );
+}
+
 /** Small grey chip with an icon ("15 min", "3 questions"). */
 export function Meta({ icon, text }: { icon: IconName; text: string }) {
   return (

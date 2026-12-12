@@ -7,7 +7,7 @@ import { confirm } from '../confirm';
 import Palette from '../components/Palette';
 import QuestionView from '../components/QuestionView';
 import { useAnswers, useCountdown } from '../useAnswers';
-import { Button, C, Card, ErrorBox, H1, Loading, P, Screen, fmtClock, Text } from '../ui';
+import { Button, C, CalcButton, Card, ErrorBox, H1, Loading, P, Screen, fmtClock, Text } from '../ui';
 
 type Flat = { id: number; html: string; image: string | null; options: any[]; passage: any };
 
@@ -93,7 +93,7 @@ export default function MockSitScreen({ route, navigation }: any) {
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
         <Text style={{ flex: 1, color: C.muted }}>{answered}/{total} answered</Text>
-        {S.calculator ? <Text onPress={() => navigation.navigate('Calculator')} style={{ color: C.brand, fontWeight: '700', marginRight: 16 }}>Calculator</Text> : null}
+        {S.calculator ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
         <Text style={{ fontWeight: '700', fontSize: 17, color: left < 300 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
       </View>
       <View>

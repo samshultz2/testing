@@ -155,6 +155,10 @@ def test_study_home_practice_and_quiz(app, client, mock):
                       headers=_h(tok)).get_json()
     it = prac['items'][0]
     assert it['correct'] in 'ABCD' and it['html']
+    # Each question says whether it gets the JAMB calculator, by its subject.
+    from utils.mock_jamb_sitting import is_calculation_subject
+    assert all(x['calc'] == is_calculation_subject(x['subject']) for x in prac['items'])
+    assert prac['calculator'] == is_calculation_subject(it['subject'])
     r = client.post('/api/v1/study/answer', headers=_h(tok),
                     json={'qid': it['id'], 'selected': it['correct'], 'correct': True})
     assert r.get_json()['correct'] is True
@@ -169,6 +173,7 @@ def test_study_home_practice_and_quiz(app, client, mock):
     assert client.get('/api/v1/study/progress', headers=_h(tok)).status_code == 200
     cards = client.get('/api/v1/study/cards', headers=_h(tok))
     assert cards.status_code == 200 and 'counts' in cards.get_json()
+    assert isinstance(cards.get_json()['calculator'], bool)
     daily = client.get('/api/v1/study/daily', headers=_h(tok))
     assert daily.status_code in (200, 404)
     if daily.status_code == 200:

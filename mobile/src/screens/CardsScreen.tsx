@@ -1,15 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import QuestionView from '../components/QuestionView';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, H2, Loading, P, Screen, Text } from '../ui';
+import { Button, C, CalcButton, Card, ErrorBox, H2, Loading, P, Screen, Text } from '../ui';
 
-export default function CardsScreen() {
+export default function CardsScreen({ navigation }: any) {
   const { baseUrl } = useAuth();
   const { data, error, loading, reload } = useLoad(() => api.get('/study/cards'));
   const [i, setI] = useState(0);
+  useEffect(() => {
+    navigation.setOptions({ headerRight: data?.calculator ? () => <CalcButton onPress={() => navigation.navigate('Calculator')} /> : undefined });
+  }, [data, navigation]);
   const [flipped, setFlipped] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [tally, setTally] = useState({ knew: 0, again: 0 });

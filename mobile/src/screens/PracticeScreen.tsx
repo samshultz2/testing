@@ -9,13 +9,14 @@ import QuestionTools from '../components/QuestionTools';
 import QuestionView from '../components/QuestionView';
 import { useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, Loading, P, Screen, fmtClock, Text } from '../ui';
+import { Button, C, CalcButton, Card, ErrorBox, Loading, P, Screen, fmtClock, Text } from '../ui';
+import { isCalcSubject } from '../calc';
 
 type Item = {
   id: number; theory: boolean; html: string; options: [string, string][]; correct: string | null;
   answer: string; passage: { title: string; html: string } | null; image: string | null;
   explain: string; topic: string; year: string; body: string; bookmarked: boolean; subject: string;
-  note?: string; novel?: boolean; why?: string;
+  note?: string; novel?: boolean; why?: string; calc?: boolean;
 };
 type Mark = { picked: string | null; correct: boolean | null; key?: string; explain?: string };
 
@@ -153,6 +154,7 @@ export default function PracticeScreen({ route, navigation }: any) {
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
         <Text style={{ flex: 1, fontWeight: '700', color: C.ink }} numberOfLines={1}>{data?.title || title} · {i + 1}/{items.length}</Text>
+        {q.calc || data?.calculator || isCalcSubject(q.subject) ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
         {quiz && !handedIn ? <Text style={{ fontWeight: '700', fontSize: 17, color: left < 60 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
           : <Text style={{ color: C.brandDark, fontWeight: '700' }}>{score} right</Text>}
       </View>

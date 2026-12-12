@@ -13,7 +13,8 @@ import WebDoc from '../components/WebDoc';
 import { reviewHtml } from '../components/review';
 import { useAnswers, useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Row, Screen, fmtClock, Text } from '../ui';
+import { Button, C, CalcButton, Card, ErrorBox, H1, H2, Loading, P, Row, Screen, fmtClock, Text } from '../ui';
+import { isCalcSubject } from '../calc';
 
 export function PaperHomeScreen({ navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => api.get('/study/papers'));
@@ -139,7 +140,7 @@ export function PaperSitScreen({ route, navigation }: any) {
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
         <Text style={{ flex: 1, color: C.muted }}>{answered}/{total} answered</Text>
-        <Text onPress={() => navigation.navigate('Calculator')} style={{ color: C.brand, fontWeight: '700', marginRight: 16 }}>Calculator</Text>
+        {isCalcSubject(S.name) ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
         <Text style={{ fontWeight: '700', fontSize: 17, color: left < 300 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
       </View>
       <View>

@@ -23,10 +23,14 @@ def plain(v):
 
 
 def _abs_items(items):
+    """Make image links absolute, and mark questions from subjects that get the
+    JAMB calculator (Maths, Physics, Chemistry …) so the app can offer it."""
+    from utils.mock_jamb_sitting import is_calculation_subject
     host = request.host_url.rstrip('/')
     for it in items:
         if it.get('image') and str(it['image']).startswith('/'):
             it['image'] = host + it['image']
+        it['calc'] = bool(it.get('subject') and is_calculation_subject(it['subject']))
     return items
 
 
@@ -227,8 +231,14 @@ def study_cards():
     st = g.api_student
     cards = sc.deck(st, subject_id=request.args.get('subject_id', type=int))
     views = [sc.card_view(c) for c in cards]
+    # Same rule as the website's cards page: offer the calculator when any card
+    # comes from a calculation subject.
+    from models import Subject
+    from utils.mock_jamb_sitting import is_calculation_subject
+    sids = {c.subject_id for c in cards if c.subject_id}
+    calc = bool(sids) and any(is_calculation_subject(s.name) for s in Subject.query.filter(Subject.id.in_(sids)))
     return jsonify(plain({'cards': _abs_items(views), 'counts': sc.deck_counts(st),
-                          'mastered_box': sc.MASTERED_BOX}))
+                          'mastered_box': sc.MASTERED_BOX, 'calculator': calc}))
 
 
 @api_v1_bp.route('/study/cards/<int:card_id>', methods=['POST'])
