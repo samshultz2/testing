@@ -2255,10 +2255,16 @@ def take(exam_id):
             show_math = True   # skip MathJax's 1.17MB load for the typical exam without it
     saved = {a.question_id: a.selected_option for a in attempt.answers}
     has_pin = bool((SchoolSettings.get('cbt_supervisor_pin', '') or '').strip())
+    # Maths, Physics, Chemistry … get the JAMB-style on-screen calculator, as in
+    # Mock JAMB and the study area. It floats on the page, so using it is not
+    # "leaving" the test.
+    from utils.mock_jamb_sitting import is_calculation_subject
+    show_calc = bool(exam.subject and is_calculation_subject(exam.subject.name))
     return render_template('cbt/portal_take.html', exam=exam, student=student,
         qview=qview, attempt=attempt, remaining=remaining, saved=saved,
         max_violations=(exam.violation_limit if exam.violation_limit is not None else 3),
-        strict=bool(exam.strict_mode), has_supervisor_pin=has_pin, show_math=show_math)
+        strict=bool(exam.strict_mode), has_supervisor_pin=has_pin, show_math=show_math,
+        show_calc=show_calc)
 
 
 # Event types that count toward the auto-submit limit (leaving the exam).

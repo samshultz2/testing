@@ -1,3 +1,4 @@
+{% from "mock_jamb/_jamb_calc.html" import calc_toggle, calc_panel with context -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -126,6 +127,7 @@ body.one .ex-keys{display:block}
 <div class="ex-bar">
     <div class="t"><i class="fas fa-pen-to-square" style="color:#a5b4fc"></i> <span>{{ exam.title }}</span> <span class="sub">· {{ exam.subject.name if exam.subject else '' }}</span></div>
     <div class="ex-bar-r">
+        {% if show_calc %}{{ calc_toggle() }}{% endif %}
         <button type="button" class="ex-mode" id="modeBtn" title="Switch between one question at a time and all questions"><i class="fas fa-list"></i> <span>All questions</span></button>
         <div class="ex-timer" id="timerBox" role="timer" aria-live="off"><i class="fas fa-clock"></i> <span id="timer">--:--</span></div>
     </div>
@@ -591,6 +593,7 @@ body.one .ex-keys{display:block}
     show(1, true);
 })();
 </script>
+{% if show_calc %}{{ calc_panel() }}{% endif %}
 {% if show_math %}{% include 'cbt/_mathjax.html' %}{% endif %}
 </body>
 </html>
