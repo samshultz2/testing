@@ -88,6 +88,17 @@ input:focus{outline:none;border-color:var(--px);box-shadow:0 0 0 3px rgba(79,70,
 .sheet-foot .btn{margin:0;flex:1 1 14rem;min-height:50px}
 .xsub{flex:none;border:0;border-radius:12px;background:var(--bad);color:#fff;font:inherit;font-weight:800;font-size:.9rem;padding:.45rem .8rem;cursor:pointer}
 .xsub:active{background:#b91c1c}
+/* Left-edge Submit: always on screen, above the panels (20) and calculator (30). */
+.xside{position:fixed;left:0;top:50%;z-index:40;-webkit-transform:translateY(-50%);transform:translateY(-50%);
+  -webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;border:0;border-radius:0 12px 12px 0;background:var(--bad);color:#fff;
+  font:inherit;font-weight:800;font-size:.95rem;letter-spacing:.06em;padding:1rem .55rem;cursor:pointer;box-shadow:2px 0 12px rgba(15,23,42,.3)}
+.xside:active{background:#b91c1c}
+/* Keep the questions and the Questions panel clear of it where the page is narrow. */
+@media (max-width:52rem){.exam{padding-left:2.6rem}.sheet{padding-left:2.6rem}}
+.cfm{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:1rem}
+.cfm-in{background:#fff;border-radius:20px;max-width:26rem;width:100%;padding:1.2rem 1.1rem;box-shadow:0 18px 44px rgba(15,23,42,.35);max-height:100%;overflow-y:auto}
+.cfm-msg{font-weight:800;font-size:1.08rem;margin:0 0 .5rem}
+.cfm-in .btn{margin-top:.7rem}
 .sheet h3{margin:0 0 .3rem}
 .sheet h4{margin:.9rem 0 .4rem;font-size:.9rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:.4rem}

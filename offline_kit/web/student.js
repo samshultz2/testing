@@ -256,6 +256,9 @@
     // Always on screen next to the timer: opens the review panel, where the
     // student sees what is left unanswered and confirms.
     $('xSubmitTop').onclick = openGrid;
+    $('xSubmitSide').onclick = confirmSubmit;
+    $('xConfirmYes').onclick = function () { $('xConfirm').hidden = true; finish(); };
+    $('xConfirmNo').onclick = function () { $('xConfirm').hidden = true; };
     loadMath();
     if (paper.subjects.some(function (s) { return KitCalc.isCalcSubject(s.name); })) calc = KitCalc.attach($('calcToggle'));
     go(current.s, current.q);
@@ -383,7 +386,11 @@
 
   function confirmSubmit() {
     var left = paper.order.filter(function (id) { return !state.answers[id]; }).length;
-    if (confirm(left ? 'You have ' + left + ' questions not answered. Submit anyway?' : 'Submit your paper now? You cannot change it after.')) finish();
+    $('xConfirmMsg').textContent = left
+      ? 'You have ' + left + ' question' + (left === 1 ? '' : 's') + ' not answered. Submit anyway?'
+      : 'Submit your paper now? You cannot change it after.';
+    $('xConfirm').hidden = false;
+    $('xConfirmNo').focus();
   }
 
   function guard(e) {
@@ -399,6 +406,7 @@
     state.submitted = Math.floor(Date.now() / 1000);
     save();
     $('xSheet').hidden = true;
+    $('xConfirm').hidden = true;
     done();
   }
 

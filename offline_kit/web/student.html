@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <title>Mock JAMB</title>
-<link rel="stylesheet" href="/app/kit.css?v=10">
+<link rel="stylesheet" href="/app/kit.css?v=11">
 </head>
 <body class="st">
 <div id="app">
@@ -118,6 +118,19 @@
       </div>
     </div>
   </div>
+  <!-- A third Submit, fixed to the left edge above everything (panels and the
+       calculator included), so there is always one on screen. -->
+  <button type="button" class="xside" id="xSubmitSide" aria-label="Submit my paper">Submit</button>
+  <!-- Our own confirm box: some phone browsers block confirm() pop-ups, which
+       would make submitting impossible. -->
+  <div class="cfm" id="xConfirm" role="alertdialog" aria-modal="true" aria-labelledby="xConfirmMsg" hidden>
+    <div class="cfm-in">
+      <p class="cfm-msg" id="xConfirmMsg"></p>
+      <p class="fine">Your answers are saved on this phone. They go to your teacher's phone over the Wi-Fi; if it can't be reached, you get a QR code to show your teacher.</p>
+      <button class="btn danger" id="xConfirmYes">Yes, submit my paper</button>
+      <button class="btn ghost" id="xConfirmNo">No, go back to the questions</button>
+    </div>
+  </div>
 </section>
 
 <section class="screen" id="scDone" hidden>
@@ -137,6 +150,6 @@
 <script src="/app/vendor/qrcode.js"></script>
 <script src="/app/kitcrypto.js?v=6"></script>
 <script src="/app/calc.js?v=6"></script>
-<script src="/app/student.js?v=10"></script>
+<script src="/app/student.js?v=11"></script>
 </body>
 </html>
