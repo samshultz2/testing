@@ -293,9 +293,9 @@ def test_broadsheet_footer_sits_in_margins_not_overlapping_table(app):
         longest = max(v[2] - v[1] for v in verts)
         cols = sorted(set(v[0] for v in verts if v[2] - v[1] > longest - 5))
         col_widths = [cols[i + 1] - cols[i] for i in range(len(cols) - 1)]
-        # S/N, Name, Arm, Mathematics, Credits, Average, Position, Subjects Sat, Remark
+        # S/N, Name, Arm, Mathematics, Credits, Total, Average, Position, Subjects Sat, Remark
         full_width = col_widths[3]              # Mathematics -- a full-weight column
-        credits_w, average_w = col_widths[4], col_widths[5]
+        credits_w, total_w, average_w = col_widths[4], col_widths[5], col_widths[6]
     finally:
         doc.close()
 
@@ -304,9 +304,10 @@ def test_broadsheet_footer_sits_in_margins_not_overlapping_table(app):
     assert page_word[0] > pw - margin         # "Page" stays right of the table
 
     assert credits_w < full_width * 0.8
+    assert total_w < full_width * 0.8
     assert average_w < full_width * 0.8
-    assert col_widths[6] == pytest.approx(full_width, abs=1)   # Position stays full-weight
-    assert col_widths[8] == pytest.approx(full_width, abs=1)   # Remark stays full-weight
+    assert col_widths[7] == pytest.approx(full_width, abs=1)   # Position stays full-weight
+    assert col_widths[9] == pytest.approx(full_width, abs=1)   # Remark stays full-weight
 
 
 def test_broadsheet_and_blank_accept_a1_and_a0_paper_sizes(app):

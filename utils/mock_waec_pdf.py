@@ -33,14 +33,14 @@ _EXTRA_ROWS = 3        # blank rows before the summary, for hand-written additio
 
 # Headers + per-student values for the independently-toggleable last-sheet-only
 # summary columns (broadsheet_pdf's ``tail_cols``).
-_TAIL_LABELS = {'credits': 'Credits', 'average': 'Average %', 'position': 'Position',
+_TAIL_LABELS = {'credits': 'Credits', 'total': 'Total', 'average': 'Average %', 'position': 'Position',
                 'subjects_sat': 'Subjects Sat', 'remark': 'Remark',
                 'change': 'Change', 'readiness': 'Readiness'}
 # Relative width of each tail column, as a fraction of the standard 1-unit
 # width every other column gets. Credits/Average only ever hold a couple of
 # digits, so they read fine narrower; Position/Subjects Sat/Remark keep the
 # full unit (Remark in particular needs the room to wrap "Not Qualified").
-_TAIL_WEIGHT = {'credits': 0.6, 'average': 0.6, 'change': 0.75, 'readiness': 1.35}
+_TAIL_WEIGHT = {'credits': 0.6, 'total': 0.7, 'average': 0.6, 'change': 0.75, 'readiness': 1.35}
 # Light amber behind a 45-49 score (prints as a soft grey in black & white).
 _BORDER_FILL = colors.HexColor('#FCE3B8')
 
@@ -445,6 +445,7 @@ def _summary_rows(opts, bs):
         rows.append(('No. absent', lambda d: d.get('absent', 0)))
     rows += [('No. passed (C6+)', lambda d: d['passed']),
              ('No. failed', lambda d: d['failed']),
+             ('Total score', lambda d: d['total_score'] if d.get('sat') else '—'),
              ('Average score %', lambda d: d['avg_score'] if d['avg_score'] is not None else '—'),
              ('Average grade', lambda d: d['avg_grade'])]
     if _opt(opts, 'grade_counts'):
@@ -498,6 +499,8 @@ def broadsheet_pdf(bs, exam, school, opts=None, per=8, orient='landscape',
         if last:
             if _opt(opts, 'credits'):
                 tail_cols.append('credits')
+            if _opt(opts, 'total'):
+                tail_cols.append('total')
             if _opt(opts, 'average'):
                 tail_cols.append('average')
             if _opt(opts, 'position'):
@@ -576,6 +579,8 @@ def broadsheet_pdf(bs, exam, school, opts=None, per=8, orient='landscape',
             for tc in tail_cols:
                 if tc == 'credits':
                     line.append(str(row['credits']))
+                elif tc == 'total':
+                    line.append(str(row['total_score']) if row.get('subjects_sat') else '')
                 elif tc == 'average':
                     line.append(str(row['average_score']) if row['average_score'] is not None else '')
                 elif tc == 'position':

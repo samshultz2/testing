@@ -33,7 +33,7 @@ def test_summary_counts_only_those_who_sat(app):
     with app.app_context():
         d = MockWAECAnalytics.get_broadsheet(ex)['subject_summary']['Mathematics']
     assert d['offered'] == 4 and d['sat'] == 2 and d['absent'] == 2
-    assert d['avg_score'] == 70.0 and d['avg_grade'] == 'B2'
+    assert d['total_score'] == 140 and d['avg_score'] == 70.0 and d['avg_grade'] == 'B2'
     assert d['passed'] == 2 and d['failed'] == 0 and d['pass_rate'] == 100.0
     assert d['distribution']['F9'] == 0
 
@@ -44,6 +44,7 @@ def test_page_and_exports_use_those_who_sat(app):
     html = c.get(f'/mock-waec/exam/{ex}/broadsheet').get_data(as_text=True)
     assert 'No. who sat' in html and '2 sat, 2 absent' in html
     assert '<td>70.0</td>' in html and 'number who sat it' in html
+    assert '>Total score</td>' in html and '<td>140</td>' in html and '>Total</th>' in html
 
     r = c.get(f'/mock-waec/exam/{ex}/broadsheet/export')
     assert r.status_code == 200
@@ -52,6 +53,24 @@ def test_page_and_exports_use_those_who_sat(app):
     col = list(ws.iter_rows(values_only=True))[0].index('Mathematics')
     assert rows['No. sat'][col] == 2
     assert rows['Average score %'][col] == 70.0 and rows['Average grade'][col] == 'B2'
+    assert rows['Total score'][col] == 140
+    head = list(ws.iter_rows(values_only=True))[0]
+    totals = [row[head.index('Total')] for row in ws.iter_rows(min_row=2, values_only=True)
+              if row and isinstance(row[0], int)]
+    assert sorted(t for t in totals if t not in (None, '')) == [60, 80]   # absentees: blank
 
     r = c.get(f'/mock-waec/exam/{ex}/broadsheet.pdf')
     assert r.status_code == 200 and r.data[:4] == b'%PDF'
+
+
+def test_pdf_has_total_column_and_row(app):
+    ex = _setup(app)
+    with app.app_context():
+        from models.mock_waec import MockWAECExam
+        from utils.mock_broadsheet_extras import enrich
+        from utils.mock_waec_pdf import broadsheet_pdf
+        import fitz
+        bs = enrich(MockWAECAnalytics.get_broadsheet(ex))
+        buf = broadsheet_pdf(bs, db.session.get(MockWAECExam, ex), {'name': 'Test School'})
+        text = ''.join(p.get_text() for p in fitz.open(stream=buf.getvalue(), filetype='pdf'))
+    assert 'Total score' in text and '140' in text and 'Total' in text

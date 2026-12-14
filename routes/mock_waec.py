@@ -463,6 +463,8 @@ def broadsheet_export(exam_id):
     tail = []
     if o['credits']:
         tail.append(('Credits', lambda r: r['credits']))
+    if o['total']:
+        tail.append(('Total', lambda r: r['total_score'] if r.get('subjects_sat') else ''))
     if o['average']:
         tail.append(('Avg %', lambda r: r['average_score'] if r['average_score'] is not None else ''))
     if show_change:
@@ -518,6 +520,7 @@ def broadsheet_export(exam_id):
             _summary_row('No. absent', lambda d: d.get('absent', 0))
         _summary_row('No. passed', lambda d: d['passed'])
         _summary_row('No. failed', lambda d: d['failed'])
+        _summary_row('Total score', lambda d: d['total_score'] if d.get('sat') else '')
         _summary_row('Average score %', lambda d: d['avg_score'] if d['avg_score'] is not None else '')
         _summary_row('Average grade', lambda d: d['avg_grade'])
         if o['grade_counts']:
@@ -1271,7 +1274,7 @@ def _with_class(slips):
 
 # Optional blocks for the printed PDFs — each included unless ?<flag>=0.
 _PDF_FLAGS = ('title', 'address', 'contact', 'motto', 'summary', 'signatures', 'grades',
-             'sig_principal', 'sig_hod_sci', 'sig_hod_arts', 'credits', 'average',
+             'sig_principal', 'sig_hod_sci', 'sig_hod_arts', 'credits', 'total', 'average',
              'exam_date', 'arm_col', 'position', 'subjects_sat', 'remark',
              'watermark_name', 'watermark_logo', 'branch_name',
              'page_numbers', 'printed_on',
@@ -1340,7 +1343,7 @@ _OPTS_BROADSHEET = [('title', '“COMPETENCE RESULT” heading'), ('address', 'S
                     ('branch_name', 'Branch name (header + watermark)'),
                     ('summary', 'Subject summary rows'), ('grades', 'Grade key'),
                     ('arm_col', 'Class arm column'), ('credits', 'Credits column'),
-                    ('average', 'Average column'), ('position', 'Position column'),
+                    ('total', 'Total score column'), ('average', 'Average column'), ('position', 'Position column'),
                     ('subjects_sat', 'Subjects sat column'), ('remark', 'Remark column'),
                     ('change', 'Change since last mock column', False),
                     ('readiness', 'Readiness status column', False),

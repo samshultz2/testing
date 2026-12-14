@@ -99,7 +99,7 @@
           <tr>
             <th class="sn">S/N</th><th class="name">Name of Student</th>
             {% for subj in bs.subjects %}<th class="subj" title="{{ subj }}"><span>{{ subj }}</span></th>{% endfor %}
-            <th class="sum" title="Credits (C6 or better)">Cr</th><th class="sum" title="Average score">Avg%</th>{% if bs.prev_exam %}<th class="sum" title="Change since {{ bs.prev_exam.display_name }}: credits, and average score">± {{ bs.prev_exam.display_name.split(' ')[0] }}</th>{% endif %}<th class="sum" title="Position by average">Pos</th><th class="sum">Status</th>
+            <th class="sum" title="Credits (C6 or better)">Cr</th><th class="sum" title="Total score (papers sat)">Total</th><th class="sum" title="Average score">Avg%</th>{% if bs.prev_exam %}<th class="sum" title="Change since {{ bs.prev_exam.display_name }}: credits, and average score">± {{ bs.prev_exam.display_name.split(' ')[0] }}</th>{% endif %}<th class="sum" title="Position by average">Pos</th><th class="sum">Status</th>
           </tr>
         </thead>
         <tbody>
@@ -112,6 +112,7 @@
             {% else %}<td class="g {{ r.grade|lower if r and r.grade }}{{ ' bl' if subj in row.borderline }}"{% if subj in row.borderline %} title="{{ 50 - r.score }} mark{{ '' if 50 - r.score == 1 else 's' }} short of a credit"{% endif %}>{% if r and r.score is not none %}<span class="sc">{{ r.score }}</span>{{ r.grade }}{% endif %}</td>{% endif %}
             {% endfor %}
             <td class="sum"><b>{{ row.credits }}</b></td>
+            <td class="sum">{{ row.total_score if row.subjects_sat else '' }}</td>
             <td class="sum">{{ row.average_score if row.average_score is not none else '' }}</td>
             {% if bs.prev_exam %}<td class="sum chg">{% if row.prev %}{% set dc = row.prev.d_credits %}<b class="{{ 'up' if dc > 0 else ('dn' if dc < 0 else '') }}" title="Credits: {{ row.prev.credits }} → {{ row.credits }}">{{ change_text(dc) }}</b>{% if row.prev.d_average is not none %}<small>{{ change_text(row.prev.d_average) }}%</small>{% endif %}{% else %}<small class="na" title="Didn't sit {{ bs.prev_exam.display_name }}">new</small>{% endif %}</td>{% endif %}
             <td class="sum">{{ row.position or '' }}</td>
@@ -119,7 +120,7 @@
           </tr>
           {% endfor %}
         </tbody>
-        {% set tl = 5 if bs.prev_exam else 4 %}
+        {% set tl = 6 if bs.prev_exam else 5 %}
         <tfoot>
           <tr class="tch"><td class="lab" colspan="2">Subject teacher</td>{% for subj in bs.subjects %}<td title="{{ subj }}: {{ sums[subj].teacher or 'not set' }}"><span>{{ sums[subj].teacher or '—' }}</span></td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
           <tr><td class="lab" colspan="2">No. who offered</td>{% for subj in bs.subjects %}<td>{{ sums[subj].offered }}</td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
@@ -129,6 +130,7 @@
           <tr><td class="lab" colspan="2">No. failed</td>{% for subj in bs.subjects %}<td class="{{ 'bx-bad' if sums[subj].failed }}">{{ sums[subj].failed }}</td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
           <tr><td class="lab" colspan="2" title="Scored 45–49: a few marks short of a credit">Borderline (45–49)</td>{% for subj in bs.subjects %}<td class="{{ 'bx-mid' if sums[subj].borderline }}">{{ sums[subj].borderline }}</td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
           <tr><td class="lab" colspan="2">Credit rate</td>{% for subj in bs.subjects %}{% set pr = sums[subj].pass_rate %}<td class="{{ 'bx-good' if pr >= 70 else ('bx-mid' if pr >= 50 else 'bx-bad') }}">{{ pr|round|int }}%</td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
+          <tr><td class="lab" colspan="2" title="Sum of the scores of those who sat">Total score</td>{% for subj in bs.subjects %}<td>{{ sums[subj].total_score if sums[subj].sat else '—' }}</td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
           <tr><td class="lab" colspan="2">Average score %</td>{% for subj in bs.subjects %}<td>{{ sums[subj].avg_score if sums[subj].avg_score is not none else '—' }}</td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
           <tr><td class="lab" colspan="2">Average grade</td>{% for subj in bs.subjects %}{% set ag = sums[subj].avg_grade %}<td class="g {{ ag|lower }}">{{ ag }}</td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
           <tr class="gh"><td class="lab" colspan="{{ 2 + bs.subjects|length + tl }}">Number at each grade</td></tr>
@@ -165,7 +167,7 @@
         </a>
         {% endfor %}
       </div>
-      <p class="rs-muted bx-small">Average score and grade for a subject = sum of scores ÷ number who sat it (absent students are left out). Credit rate is out of those who sat too. Pass = grade C6 or better.</p>
+      <p class="rs-muted bx-small">Average score and grade for a subject = total score ÷ number who sat it (absent students are left out). Credit rate is out of those who sat too. Pass = grade C6 or better.</p>
     </section>
   </div>
   {% endif %}

@@ -419,7 +419,7 @@ class MockWAECAnalytics:
                 'has_5_incl_core': summary['has_5_incl_core'],
                 'subjects_sat': summary['subjects_sat'],
                 'remark': 'Qualifies' if summary['has_5_incl_core'] else 'Not Qualified',
-                'total_score': sum(r.score for r in srs if r.score is not None),
+                'total_score': sum(r.score for r in srs if sat_paper(r)),
             })
         rows.sort(key=lambda x: ((x['student'].surname or '').lower(),
                                  (x['student'].first_name or '').lower()))
@@ -462,6 +462,7 @@ class MockWAECAnalytics:
                 'passed': passed,
                 'absent': absent,
                 'failed': len(sat) - passed,              # an absence isn't a fail
+                'total_score': sum(scores),               # of those who sat; avg = total ÷ sat
                 'avg_score': avg,
                 'avg_grade': waec_grade_from_score(avg) if avg is not None else '—',
                 'pass_rate': round(passed / len(sat) * 100, 1) if sat else 0,
