@@ -316,6 +316,10 @@ class Config:
     # reports) the 16MB cap, when the real ceiling silently biting it is 500KB.
     # Match it to MAX_CONTENT_LENGTH so that cap is the only one that matters.
     MAX_FORM_MEMORY_SIZE = MAX_CONTENT_LENGTH
+    # A whole novel as a PDF (often scanned) is routinely bigger than 16 MB, so
+    # that one upload (/mock-jamb/novels/<key>/pdf) may be this large instead.
+    # nginx needs the same figure for that path (deploy/nginx-vps.conf).
+    NOVEL_PDF_MAX_MB = int(os.environ.get('NOVEL_PDF_MAX_MB', '80'))
     UPLOAD_FOLDER = os.path.join(BASE_DIR, 'uploads')
     ALLOWED_EXTENSIONS = {'xlsx', 'xls'}
 

@@ -41,6 +41,7 @@
 .nm-drop:hover,.nm-drop.over{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 5%,transparent)}
 .nm-drop i{font-size:1.5rem;color:var(--primary)}
 .nm-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.nm-drop .fn.bad{color:var(--danger,#dc2626);font-weight:600}
 .nm-drop b{color:var(--text-primary)}
 .nm-fmt{font-size:.8rem;color:var(--text-muted);margin-top:.7rem}
 .nm-fmt summary{cursor:pointer;font-weight:700;color:var(--primary)}
@@ -221,7 +222,7 @@ Maths/LaTeX works the same as in the question bank.</pre></details>
 
       <section class="nm-card" id="pdf" aria-labelledby="nmFH">
         <h3 id="nmFH"><i class="fas fa-file-pdf" aria-hidden="true"></i> The book (PDF)</h3>
-        <p class="sub">Signed-in students can download it from their Novel page. It is not public: the link only works for your students. Up to 16 MB.</p>
+        <p class="sub">Signed-in students can download it from their Novel page. It is not public: the link only works for your students. Up to {{ config.NOVEL_PDF_MAX_MB }} MB.</p>
         {% if row and row.pdf_name %}
         <div class="nm-pdf"><i class="fas fa-file-pdf" aria-hidden="true"></i><span class="t"><b>{{ row.pdf_original or 'novel.pdf' }}</b><small>{{ nice_size(row.pdf_size) }}{% if row.updated_at %} · {{ row.updated_at.strftime('%d %b %Y') }}{% endif %}</small></span>
           <a class="rs-btn ghost" href="{{ url_for('mock_jamb.novel_pdf', key=e.key) }}" target="_blank" rel="noopener"><i class="fas fa-eye" aria-hidden="true"></i><span class="rs-hide-sm"> Open</span></a></div>
@@ -229,8 +230,8 @@ Maths/LaTeX works the same as in the question bank.</pre></details>
         {% if can_study %}
         <form method="post" action="{{ url_for('mock_jamb.novel_pdf', key=e.key) }}" enctype="multipart/form-data">
           <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-          <label class="nm-drop"><i class="fas fa-file-arrow-up" aria-hidden="true"></i><span><b>{{ 'Replace the PDF' if row and row.pdf_name else 'Choose the PDF' }}</b> or drop it here</span><span class="fn">PDF only</span>
-            <input type="file" name="pdf" accept="application/pdf,.pdf" required aria-label="Novel PDF" data-autosubmit></label>
+          <label class="nm-drop"><i class="fas fa-file-arrow-up" aria-hidden="true"></i><span><b>{{ 'Replace the PDF' if row and row.pdf_name else 'Choose the PDF' }}</b> or drop it here</span><span class="fn">PDF only, up to {{ config.NOVEL_PDF_MAX_MB }} MB</span>
+            <input type="file" name="pdf" accept="application/pdf,.pdf" required aria-label="Novel PDF" data-pdf-upload data-max-mb="{{ config.NOVEL_PDF_MAX_MB }}"></label>
           <noscript><button class="rs-btn primary" style="margin-top:.6rem">Upload</button></noscript>
         </form>
         {% if row and row.pdf_name %}
@@ -286,6 +287,17 @@ Maths/LaTeX works the same as in the question bank.</pre></details>
   document.querySelectorAll('.nm-drop').forEach(function(d){
     ['dragenter','dragover'].forEach(function(ev){d.addEventListener(ev,function(){d.classList.add('over');});});
     ['dragleave','drop'].forEach(function(ev){d.addEventListener(ev,function(){d.classList.remove('over');});});
+  });
+  // The book PDF: check its size here first, so a too-big file isn't sent
+  // over the phone's data only to be refused.
+  document.querySelectorAll('input[data-pdf-upload]').forEach(function(i){
+    i.addEventListener('change',function(){
+      var f=i.files[0],s=i.closest('.nm-drop').querySelector('.fn'),max=+i.getAttribute('data-max-mb');
+      if(!f)return;
+      var mb=f.size/1048576;
+      if(max&&mb>max){s.textContent=f.name+' is '+mb.toFixed(1)+' MB, over the '+max+' MB limit. Compress the PDF and try again.';s.classList.add('bad');i.value='';return;}
+      s.classList.remove('bad');s.textContent='Uploading '+f.name+' ('+mb.toFixed(1)+' MB)…';i.form.submit();
+    });
   });
   document.querySelectorAll('input[data-autosubmit]').forEach(function(i){
     i.addEventListener('change',function(){if(i.files[0]){var s=i.closest('.nm-drop').querySelector('.fn');if(s)s.textContent='Uploading '+i.files[0].name+'…';i.form.submit();}});

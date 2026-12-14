@@ -63,8 +63,7 @@ def register_error_handlers(app):
 
     @app.errorhandler(413)
     def too_large(e):
-        from flask import current_app
-        cap = current_app.config.get('MAX_CONTENT_LENGTH')
+        cap = request.max_content_length          # this route's own cap, if it has one
         limit = f'{cap // (1024 * 1024)} MB' if cap else 'the allowed size'
         msg = f'That upload is too large. Please keep files under {limit}.'
         if _wants_json():

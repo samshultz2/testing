@@ -421,6 +421,10 @@ def create_app(config_class=None):
     # Scanner paths (/.git/HEAD, /wp-login.php …) get a bare 404 before anything
     # else runs — no rate-limit bookkeeping, school lookup or session work.
     app.before_request_funcs.setdefault(None, []).insert(0, block_probes)
+    # The novel PDF upload may be larger than MAX_CONTENT_LENGTH. Set its own
+    # cap first thing, before anything (the CSRF check) reads the form.
+    from utils.upload_limits import raise_upload_limit
+    app.before_request_funcs[None].insert(1, raise_upload_limit)
 
     # Backfill any class-arm assignment left without a branch to the default
     # branch (once per tenant engine), so unbranched arms don't disappear when a

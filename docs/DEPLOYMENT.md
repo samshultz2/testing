@@ -163,6 +163,18 @@ server {
 
     client_max_body_size 16m;   # matches MAX_CONTENT_LENGTH
 
+    # Mock JAMB novel PDFs (a whole book) may be up to NOVEL_PDF_MAX_MB (80 MB).
+    location ~ ^/mock-jamb/novels/[^/]+/pdf$ {
+        client_max_body_size 80m;
+        client_body_timeout 300s;
+        proxy_read_timeout 300s;
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
     location / {
         proxy_pass http://127.0.0.1:5000;
         proxy_set_header Host $host;

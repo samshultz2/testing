@@ -373,3 +373,35 @@ def test_chapter_summary_and_chapter_questions(app, auth_client, novel):
     assert 'Why did Tola leave' in s2 and 'Who owns the bakery' not in s2
     r = c.get('/exam/mock-jamb/study/novel?ch=9&n=5')
     assert r.status_code == 302                                    # no questions on that chapter
+
+
+def test_big_novel_pdf_upload_allowed_up_to_its_own_limit(app, auth_client, novel):
+    """A whole book is often over the app-wide 16 MB cap; the novel PDF upload
+    has its own (NOVEL_PDF_MAX_MB, 80 MB by default). Other uploads keep 16 MB."""
+    url = '/mock-jamb/novels/%s' % novel['key']
+    tok = auth_csrf(auth_client)
+    assert 'Up to 80 MB' in auth_client.get(url).get_data(as_text=True)
+    big = b'%PDF-1.4\n' + b'x' * (30 * 1024 * 1024)                    # 30 MB
+    r = auth_client.post(url + '/pdf', data={'_csrf_token': tok, 'pdf': (io.BytesIO(big), 'Book.pdf')},
+                         content_type='multipart/form-data')
+    assert r.status_code in (302, 303)
+    from models import JambNovel
+    with app.app_context():
+        row = JambNovel.query.filter_by(key=novel['key']).one()
+        assert row.pdf_size == len(big)
+
+    old = app.config['NOVEL_PDF_MAX_MB']
+    app.config['NOVEL_PDF_MAX_MB'] = 1                                   # over the limit: a clear message
+    try:
+        r = auth_client.post(url + '/pdf', data={'_csrf_token': tok,
+                             'pdf': (io.BytesIO(b'%PDF-1.4\n' + b'x' * (2 * 1024 * 1024)), 'Huge.pdf')},
+                             content_type='multipart/form-data')
+        assert r.status_code == 413 and 'under 1 MB' in r.get_data(as_text=True)
+    finally:
+        app.config['NOVEL_PDF_MAX_MB'] = old
+
+    # Anywhere else, 30 MB is still refused at the app-wide cap.
+    r = auth_client.post('/mock-jamb/novels/%s/source' % novel['key'],
+                         data={'_csrf_token': tok, 'f': (io.BytesIO(big), 'x.bin')},
+                         content_type='multipart/form-data')
+    assert r.status_code == 413 and 'under 16 MB' in r.get_data(as_text=True)
