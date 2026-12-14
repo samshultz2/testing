@@ -74,3 +74,15 @@ def test_pdf_has_total_column_and_row(app):
         buf = broadsheet_pdf(bs, db.session.get(MockWAECExam, ex), {'name': 'Test School'})
         text = ''.join(p.get_text() for p in fitz.open(stream=buf.getvalue(), filetype='pdf'))
     assert 'Total score' in text and '140' in text and 'Total' in text
+
+
+def test_filled_broadsheet_print_is_offered_from_exam_and_broadsheet_pages(app):
+    """The exam's results page and the broadsheet page both link to printing
+    the filled broadsheet (it went missing from the exam page in a redesign)."""
+    ex = _setup(app)
+    c = _admin(app)
+    for url in (f'/mock-waec/exam/{ex}', f'/mock-waec/exam/{ex}/broadsheet'):
+        html = c.get(url).get_data(as_text=True)
+        assert f'/mock-waec/exam/{ex}/broadsheet/print' in html, url
+    page = c.get(f'/mock-waec/exam/{ex}/broadsheet/print')
+    assert page.status_code == 200 and f'/mock-waec/exam/{ex}/broadsheet.pdf' in page.get_data(as_text=True)

@@ -18,12 +18,16 @@
       <summary class="rs-btn ghost" aria-label="Print and export"><i class="fas fa-print" aria-hidden="true"></i><span class="rs-hide-sm">Print &amp; export</span></summary>
       <div class="bx-menu-pop" role="menu">
         {% if can_view %}
+        {% if students %}
+        <a role="menuitem" href="{{ url_for('mock_waec.broadsheet_print', exam_id=exam.id) }}"><i class="fas fa-print" aria-hidden="true"></i><span>Print filled broadsheet</span></a>
+        <a role="menuitem" href="{{ url_for('mock_waec.broadsheet_export', exam_id=exam.id) }}" data-native download><i class="fas fa-file-excel" aria-hidden="true"></i><span>Filled broadsheet (Excel)</span></a>
+        {% endif %}
         <a role="menuitem" href="{{ url_for('mock_waec.result_slips_all', exam_id=exam.id) }}"><i class="fas fa-print" aria-hidden="true"></i><span>Print all result slips</span></a>
         <a role="menuitem" href="{{ url_for('mock_waec.broadsheet_blank', exam_id=exam.id) }}"><i class="fas fa-table-list" aria-hidden="true"></i><span>Blank recording sheet</span></a>
         {% endif %}
         {% if can_exp %}
         <button type="button" role="menuitem" data-call="rxOpenExport"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>PDF, image or Word…</span></button>
-        <a role="menuitem" href="{{ url_for('mock_waec.export_results', exam_id=exam.id) }}" data-native download><i class="fas fa-file-excel" aria-hidden="true"></i><span>Excel spreadsheet</span></a>
+        <a role="menuitem" href="{{ url_for('mock_waec.export_results', exam_id=exam.id) }}" data-native download><i class="fas fa-file-excel" aria-hidden="true"></i><span>Results list (Excel)</span></a>
         {% endif %}
       </div>
     </details>
