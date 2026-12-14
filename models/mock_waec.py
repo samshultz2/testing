@@ -165,19 +165,27 @@ class MockWAECResult(db.Model):
         return self.grade in DISTINCTION_GRADES
 
 
+def sat_paper(r):
+    """True when the student actually sat this paper: not marked absent and
+    scored. Averages, grade counts and credit rates are worked out over these
+    only, so an absent student (even an old row left holding a 0) doesn't drag
+    a subject's average down."""
+    return not getattr(r, 'is_absent', False) and r.score is not None
+
+
 class MockWAECAnalytics:
     """Analytics and insights for Mock WAEC examinations."""
 
     @staticmethod
     def _summarise(results):
         """Aggregate a list of MockWAECResult rows into credit/quality metrics."""
-        grades = [r.grade for r in results if r.grade]
-        scores = [r.score for r in results if r.score is not None]
+        grades = [r.grade for r in results if r.grade and not getattr(r, 'is_absent', False)]
+        scores = [r.score for r in results if sat_paper(r)]
         credits = sum(1 for g in grades if g in PASS_GRADES)
         distinctions = sum(1 for g in grades if g in DISTINCTION_GRADES)
         fails = sum(1 for g in grades if g in ('E8', 'F9'))
         # Which of English/Maths are credited — 5 credits without these don't admit.
-        credited = {r.subject for r in results if r.grade in PASS_GRADES}
+        credited = {r.subject for r in results if r.grade in PASS_GRADES and not getattr(r, 'is_absent', False)}
         missing_core = [s for s in CORE_SUBJECTS if s not in credited]
         absences = sum(1 for r in results if getattr(r, 'is_absent', False))
         return {
@@ -293,13 +301,15 @@ class MockWAECAnalytics:
             by_subject.setdefault(r.subject, []).append(r)
         subject_analysis = []
         for subject, rs in by_subject.items():
-            scores = [r.score for r in rs if r.score is not None]
-            passes = sum(1 for r in rs if r.grade in PASS_GRADES)
+            sat = [r for r in rs if sat_paper(r)]
+            scores = [r.score for r in sat]
+            passes = sum(1 for r in sat if r.grade in PASS_GRADES)
             subject_analysis.append({
                 'subject': subject,
                 'count': len(rs),
+                'sat': len(sat),
                 'average': round(sum(scores) / len(scores), 1) if scores else 0,
-                'pass_rate': round(passes / len(rs) * 100, 1) if rs else 0,
+                'pass_rate': round(passes / len(sat) * 100, 1) if sat else 0,
             })
 
         # Overall grade distribution.
@@ -434,34 +444,40 @@ class MockWAECAnalytics:
         subject_summary = {}
         for subj in subjects:
             srs = [cells[sid][subj] for sid in cells if subj in cells[sid]]
-            scores = [r.score for r in srs if r.score is not None]
+            # Averages, grades and the credit rate count only those who sat
+            # the paper: absent students are left out of the division.
+            sat = [r for r in srs if sat_paper(r)]
+            scores = [r.score for r in sat]
             offered = len(srs)
-            passed = sum(1 for r in srs if r.grade in PASS_GRADES)
+            passed = sum(1 for r in sat if r.grade in PASS_GRADES)
             avg = round(sum(scores) / len(scores), 1) if scores else None
             dist = {g: 0 for g in grade_order}
-            for r in srs:
+            for r in sat:
                 if r.grade in dist:
                     dist[r.grade] += 1
             absent = sum(1 for r in srs if getattr(r, 'is_absent', False))
             subject_summary[subj] = {
                 'offered': offered,
+                'sat': len(sat),
                 'passed': passed,
                 'absent': absent,
-                'failed': offered - passed - absent,      # an absence isn't a fail
+                'failed': len(sat) - passed,              # an absence isn't a fail
                 'avg_score': avg,
                 'avg_grade': waec_grade_from_score(avg) if avg is not None else '—',
-                'pass_rate': round(passed / offered * 100, 1) if offered else 0,
+                'pass_rate': round(passed / len(sat) * 100, 1) if sat else 0,
                 'distribution': dist,
             }
 
         # Whole-exam grade spread (counts + percentages), for the school summary.
         total_entries = len(results)
         overall_dist = {g: 0 for g in grade_order}
+        graded = 0
         for r in results:
-            if r.grade in overall_dist:
+            if sat_paper(r) and r.grade in overall_dist:
                 overall_dist[r.grade] += 1
-        overall_pct = {g: (round(overall_dist[g] / total_entries * 100, 1)
-                           if total_entries else 0) for g in grade_order}
+                graded += 1
+        overall_pct = {g: (round(overall_dist[g] / graded * 100, 1)
+                           if graded else 0) for g in grade_order}
 
         summaries = [MockWAECAnalytics._summarise(list(cells[sid].values())) for sid in cells]
         n = len(summaries)
@@ -516,9 +532,9 @@ class MockWAECAnalytics:
         # Core-subject credit rates (5 credits don't admit without English & Maths).
         def _credit_rate(subject):
             d = ss.get(subject)
-            if not d or not d['offered']:
+            if not d or not d['sat']:
                 return None
-            return round(d['passed'] / d['offered'] * 100, 1)
+            return round(d['passed'] / d['sat'] * 100, 1)
 
         # Statistical depth (mirrors the real-WAEC analytics): spread of scores
         # overall, per student, and per subject — mean, std-dev and quartiles.
@@ -528,7 +544,7 @@ class MockWAECAnalytics:
             sv = []
             for s in subjects:
                 r = row['cells'].get(s)
-                if r and r.score is not None:
+                if r and sat_paper(r):
                     all_scores.append(r.score)
                     subject_scores[s].append(r.score)
                     sv.append(r.score)
@@ -610,7 +626,7 @@ class MockWAECAnalytics:
 
         by_subject = {}
         for r in rows:
-            if r.score is not None:
+            if sat_paper(r):
                 by_subject.setdefault(r.subject, []).append(r.score)
 
         preds = []

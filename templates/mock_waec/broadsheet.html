@@ -123,6 +123,7 @@
         <tfoot>
           <tr class="tch"><td class="lab" colspan="2">Subject teacher</td>{% for subj in bs.subjects %}<td title="{{ subj }}: {{ sums[subj].teacher or 'not set' }}"><span>{{ sums[subj].teacher or '—' }}</span></td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
           <tr><td class="lab" colspan="2">No. who offered</td>{% for subj in bs.subjects %}<td>{{ sums[subj].offered }}</td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
+          <tr><td class="lab" colspan="2">No. who sat</td>{% for subj in bs.subjects %}<td>{{ sums[subj].sat }}</td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
           <tr><td class="lab" colspan="2">No. absent</td>{% for subj in bs.subjects %}<td class="{{ 'bx-mid' if sums[subj].absent }}">{{ sums[subj].absent }}</td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
           <tr><td class="lab" colspan="2">No. passed (C6+)</td>{% for subj in bs.subjects %}<td>{{ sums[subj].passed }}</td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
           <tr><td class="lab" colspan="2">No. failed</td>{% for subj in bs.subjects %}<td class="{{ 'bx-bad' if sums[subj].failed }}">{{ sums[subj].failed }}</td>{% endfor %}<td colspan="{{ tl }}"></td></tr>
@@ -158,13 +159,13 @@
         {% set order = [] %}{% for s in bs.subjects %}{% set _ = order.append((sums[s].pass_rate, s)) %}{% endfor %}
         {% for pr, s in order|sort %}
         <a class="an-hbar bx-hbar" href="{{ url_for('mock_waec.subject_analysis', exam_id=exam.id, subject=s) }}">
-          <span class="l">{{ s }}<small>{{ sums[s].offered }} sat · avg {{ sums[s].avg_score if sums[s].avg_score is not none else '—' }} ({{ sums[s].avg_grade }})</small></span>
+          <span class="l">{{ s }}<small>{{ sums[s].sat }} sat{% if sums[s].absent %}, {{ sums[s].absent }} absent{% endif %} · avg {{ sums[s].avg_score if sums[s].avg_score is not none else '—' }} ({{ sums[s].avg_grade }})</small></span>
           <span class="t"><i class="{{ 'good' if pr >= 70 else ('mid' if pr >= 50 else 'bad') }}" style="width:{{ pr }}%"></i></span>
           <b>{{ pr|round|int }}%</b>
         </a>
         {% endfor %}
       </div>
-      <p class="rs-muted bx-small">Average score for a subject = sum of scores ÷ number who offered it. Pass = grade C6 or better.</p>
+      <p class="rs-muted bx-small">Average score and grade for a subject = sum of scores ÷ number who sat it (absent students are left out). Credit rate is out of those who sat too. Pass = grade C6 or better.</p>
     </section>
   </div>
   {% endif %}

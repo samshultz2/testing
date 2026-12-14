@@ -440,6 +440,7 @@ def _summary_rows(opts, bs):
     if _opt(opts, 'teacher_row') and any(d.get('teacher') for d in bs['subject_summary'].values()):
         rows.append(('Subject teacher', lambda d: _VHead(d.get('teacher') or '—', size=6.5, pad=4)))
     rows.append(('No. offered', lambda d: d['offered']))
+    rows.append(('No. sat', lambda d: d.get('sat', d['offered'])))
     if _opt(opts, 'absent_row'):
         rows.append(('No. absent', lambda d: d.get('absent', 0)))
     rows += [('No. passed (C6+)', lambda d: d['passed']),
@@ -692,15 +693,16 @@ def broadsheet_pdf(bs, exam, school, opts=None, per=8, orient='landscape',
         style += _wrapped_name_padding(data, header_rows, nrows, name_w, _row_pad(size))
         t.setStyle(TableStyle(style))
         e.append(t)
-        if border_cells or (tail and 'change' in tail_cols):
-            notes = []
-            if border_cells:
-                notes.append('Shaded score: 45–49, a few marks short of a credit')
-            if 'change' in tail_cols:
-                notes.append(f'Change: credits, and average % below it, since {prev.display_name}')
-            notes.append('ABS: absent')
-            e.append(Spacer(1, 3))
-            e.append(Paragraph(' · '.join(notes), _S['note']))
+        notes = []
+        if border_cells:
+            notes.append('Shaded score: 45–49, a few marks short of a credit')
+        if 'change' in tail_cols:
+            notes.append(f'Change: credits, and average % below it, since {prev.display_name}')
+        notes.append('ABS: absent')
+        if _opt(opts, 'summary'):
+            notes.append('Averages and grades are out of those who sat (absent students left out)')
+        e.append(Spacer(1, 3))
+        e.append(Paragraph(' · '.join(notes), _S['note']))
         if _opt(opts, 'grades'):
             e.append(Spacer(1, 6))
             e.append(_grade_key_table(usable))

@@ -513,6 +513,7 @@ def broadsheet_export(exam_id):
         if o['teacher_row']:
             _summary_row('Subject teacher', lambda d: d.get('teacher') or '')
         _summary_row('No. offered', lambda d: d['offered'])
+        _summary_row('No. sat', lambda d: d.get('sat', d['offered']))
         if o['absent_row']:
             _summary_row('No. absent', lambda d: d.get('absent', 0))
         _summary_row('No. passed', lambda d: d['passed'])
@@ -524,6 +525,8 @@ def broadsheet_export(exam_id):
                 _summary_row(f'No. with {g}', (lambda gg: lambda d: d['distribution'].get(gg, 0))(g))
 
     notes = ['ABS = absent']
+    if o['summary']:
+        notes.append('averages and grades are out of those who sat (absent students left out)')
     if o['borderline'] and bs.get('borderline_total'):
         notes.insert(0, 'Shaded score = 45–49, a few marks short of a credit')
     if show_change:
