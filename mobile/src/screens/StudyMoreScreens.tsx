@@ -43,7 +43,7 @@ export function NovelScreen({ navigation }: any) {
           <H2>Quick-fire questions</H2>
           <P muted style={{ marginBottom: 10 }}>{p.questions} questions · {p.tried} tried{p.accuracy != null ? ` · ${p.accuracy}% right` : ''}</P>
           <Chips items={data.sizes.map((x: number) => [String(x), String(x)])} value={String(size)} onChange={(v) => setN(Number(v))} />
-          <Button title="Start" onPress={() => navigation.navigate('Practice', { source: `/study/novel/questions?n=${size}`, title: 'Novel' })} />
+          <Button title="Start" onPress={() => navigation.navigate('Practice', { source: `/study/novel/questions?n=${size}&shuffle=1`, title: 'Novel' })} />
         </Card>
       ) : null}
       {data.chapters.length ? (
@@ -92,7 +92,7 @@ export function NovelChapterScreen({ route, navigation }: any) {
         <Button title="" label="Back" icon="chevron-back" kind="ghost" disabled={!data.prev} onPress={() => { setSummary(false); setNumber(data.prev); }} style={{ width: 56 }} />
         {data.questions
           ? <Button title={`${data.questions} question${data.questions === 1 ? '' : 's'} on this chapter`} style={{ flex: 1 }}
-              onPress={() => navigation.navigate('Practice', { source: `/study/novel/questions?ch=${data.number}&n=${Math.min(data.questions, 60)}`, title: `Chapter ${data.number}` })} />
+              onPress={() => navigation.navigate('Practice', { source: `/study/novel/questions?ch=${data.number}&n=${Math.min(data.questions, 60)}&shuffle=1`, title: `Chapter ${data.number}` })} />
           : <View style={{ flex: 1 }} />}
         <Button title="" label="Next" icon="chevron-forward" kind="ghost" disabled={!data.next} onPress={() => { setSummary(false); setNumber(data.next); }} style={{ width: 56 }} />
       </View>

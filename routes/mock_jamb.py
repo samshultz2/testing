@@ -5283,7 +5283,7 @@ def study_novel():
             row = novels.get(title)
             if row is not None and row.chapters.filter_by(number=ch, published=True).first() is not None:
                 back = url_for('mock_jamb_portal.study_novel_read', number=ch)
-        return _study_session_page(student, study.serialize(qs, student), 'sprint',
+        return _study_session_page(student, study.serialize(qs, student, shuffle_options=True), 'sprint',
                                    'Novel · ' + (('Chapter %d' % ch) if ch else title.split(' — ')[0]),
                                    back, request.full_path, subject=eng)
     return _inner()

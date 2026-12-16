@@ -405,3 +405,42 @@ def test_big_novel_pdf_upload_allowed_up_to_its_own_limit(app, auth_client, nove
                          data={'_csrf_token': tok, 'f': (io.BytesIO(big), 'x.bin')},
                          content_type='multipart/form-data')
     assert r.status_code == 413 and 'under 16 MB' in r.get_data(as_text=True)
+
+
+def test_novel_options_are_shuffled_but_marked_on_their_real_letter(app, novel):
+    """Each novel set lists a question's options in a new order; every option
+    keeps its real letter, which is what is sent back and marked."""
+    import json
+    import random
+    from models import MockJAMBQuestion
+    from utils import study
+    with app.app_context():
+        q = MockJAMBQuestion.query.get(novel['real'])
+        from models import Student
+        st = Student.query.filter_by(student_id=novel['student']).one()
+        orders = {tuple(o[0] for o in study.serialize([q], st, shuffle_options=True, rng=random.Random(s))[0]['options'])
+                  for s in range(30)}
+        plain = study.serialize([q], st)[0]
+    assert len(orders) > 1                                       # the order changes from set to set
+    assert all(sorted(o) == ['A', 'B', 'C', 'D'] for o in orders)
+    assert [o[0] for o in plain['options']] == ['A', 'B', 'C', 'D']   # other pages: unchanged
+    assert plain['correct'] == 'A'
+
+    # The student's page: options shuffled, each still carrying its real letter and text.
+    c = app.test_client()
+    _portal_login(c, novel['student'])
+    seen = set()
+    for _ in range(12):
+        html = c.get('/exam/mock-jamb/study/novel?n=5').get_data(as_text=True)
+        items = json.loads(re.search(r'id="sxData">(.*?)</script>', html, re.S).group(1))
+        it = next(x for x in items if x['id'] == novel['real'])
+        assert it['correct'] == 'A' and sorted(o[0] for o in it['options']) == ['A', 'B', 'C', 'D']
+        assert {o[0]: o[1] for o in it['options']} == {'A': 'a', 'B': 'b', 'C': 'c', 'D': 'd'}
+        seen.add(tuple(o[0] for o in it['options']))
+    assert len(seen) > 1
+
+    # Choosing the right option (sent as its real letter) is marked right.
+    tok = re.search(r'csrf-token" content="([0-9a-f]+)"', html).group(1)
+    r = c.post('/exam/mock-jamb/study/answer', json={'qid': novel['real'], 'selected': 'A', 'correct': 1},
+               headers={'X-CSRFToken': tok, 'X-Requested-With': 'fetch'})
+    assert r.get_json()['correct'] is True and r.get_json()['key'] == 'A'

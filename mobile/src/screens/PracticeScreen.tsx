@@ -138,12 +138,15 @@ export default function PracticeScreen({ route, navigation }: any) {
   const reveal = !!mk;
   const sel = quiz && !handedIn ? (picks[q.id] || null) : (mk?.picked || null);
   const key = mk?.key || q.correct || '';
+  // Options are labelled A, B, C… by position: novel sets list them in a new
+  // order each time, and each option keeps its real letter (L) for marking.
+  const labelOf = (L: string) => { const n = q.options.findIndex(([k]) => k === L); return n < 0 ? L : 'ABCDEFGH'.charAt(n); };
   const explain = why[q.id] || mk?.explain || q.explain;
   const note = notes[q.id] ?? q.note ?? '';
   const parts: string[] = [];
   if (reveal) {
     if (q.theory) { if (q.answer) parts.push(`<b>Answer:</b> ${q.answer}`); }
-    else parts.push(`<b>${mk.correct ? 'Correct!' : `Answer: ${key}`}</b>${explain ? '<br>' + explain : ''}`);
+    else parts.push(`<b>${mk.correct ? 'Correct!' : `Answer: ${labelOf(key)}`}</b>${explain ? '<br>' + explain : ''}`);
   }
   if (note) parts.push(`<b>My note:</b> ${esc(note)}`);
   const canWhy = reveal && !offline && !q.theory && !q.novel && !explain;
@@ -164,7 +167,7 @@ export default function PracticeScreen({ route, navigation }: any) {
         q={{
           num: [tag, q.subject, q.body, q.year, q.topic].filter(Boolean).join(' · '), html: q.html, image: q.image,
           passage: q.passage, selected: sel, locked: reveal,
-          options: q.options.map(([L, h]) => ({ key: L, label: L, html: h,
+          options: q.options.map(([L, h], n) => ({ key: L, label: 'ABCDEFGH'.charAt(n), html: h,
             state: reveal && !q.theory ? (L === key ? 'right' : L === mk?.picked ? 'wrong' : null) : null })),
           extra: parts.join('<br><br>'),
         }} />

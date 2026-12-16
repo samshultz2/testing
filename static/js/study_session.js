@@ -81,6 +81,13 @@
       if (sc) sc.textContent = score() + ' / ' + state.filter(function (s) { return s.done; }).length;
     }
     // Save one answer; queue it on the phone when it can't be sent now.
+    // Options are labelled A, B, C... by position. Novel sets list them in a
+    // new order each time; each option still carries its real letter (o[0]),
+    // which is what is saved and marked.
+    function lab(q, L) {
+      for (var n = 0; n < q.options.length; n++) if (q.options[n][0] === L) return 'ABCDEFGH'.charAt(n);
+      return L;
+    }
     function saveAnswer(q, body) {
       var row = {qid: q.id, selected: body.selected || '', at: new Date().toISOString().slice(0, 19)};
       if (MODE === 'offline' || !U.answer) { if (!q.theory) { queue(row); flush(U.sync, CSRF, U.fresh); } return; }
@@ -125,7 +132,7 @@
     }
     function whyBlock(q, s) {
       if (q.theory || !LIKE_PRACTICE || !s.done) return '';
-      if (q.explain) return '<div class="sx-why"><h4><i class="fas fa-lightbulb"></i> Why ' + esc(q.correct) + '?' + (q.explain_ai ? '<em>Written by AI · report it if it looks wrong</em>' : '') + '</h4>' + q.explain + '</div>';
+      if (q.explain) return '<div class="sx-why"><h4><i class="fas fa-lightbulb"></i> Why ' + esc(lab(q, q.correct)) + '?' + (q.explain_ai ? '<em>Written by AI · report it if it looks wrong</em>' : '') + '</h4>' + q.explain + '</div>';
       if (s.whyLoading) return '<p class="sx-msg"><i class="fas fa-circle-notch fa-spin"></i> Getting an explanation…</p>';
       if (s.whyMsg) return '<p class="sx-msg ' + (s.whyCls || '') + '">' + s.whyMsg + '</p>';
       return '';
@@ -133,7 +140,7 @@
     function tools(q, s) {
       if (!s.done || MODE === 'quiz') return '';
       var t = '';
-      if (!q.theory && !q.explain && !q.novel && AI && U.explain && !s.whyLoading && !s.whyMsg) t += '<button type="button" class="sx-tool why" data-why><i class="fas fa-lightbulb"></i> Why is it ' + esc(q.correct) + '?</button>';
+      if (!q.theory && !q.explain && !q.novel && AI && U.explain && !s.whyLoading && !s.whyMsg) t += '<button type="button" class="sx-tool why" data-why><i class="fas fa-lightbulb"></i> Why is it ' + esc(lab(q, q.correct)) + '?</button>';
       if (U.note && s.panel !== 'note') t += '<button type="button" class="sx-tool" data-note><i class="fas fa-note-sticky"></i> ' + (q.note ? 'Edit note' : 'Add a note') + '</button>';
       return t ? '<div class="sx-tools">' + t + '</div>' : '';
     }
@@ -156,12 +163,12 @@
         }
       } else {
         if (!s.done && ASK_SURE) h += sureRow(s);
-        h += '<div class="sx-opts">' + q.options.map(function (o) {
+        h += '<div class="sx-opts">' + q.options.map(function (o, n) {
           var cls = '';
           if (s.done) cls = o[0] === q.correct ? ' right' : (o[0] === s.sel ? ' wrong' : '');
-          return '<button type="button" class="sx-opt' + cls + '" data-opt="' + o[0] + '"' + (s.done ? ' disabled' : '') + '><span class="l">' + o[0] + '</span><span>' + o[1] + '</span></button>';
+          return '<button type="button" class="sx-opt' + cls + '" data-opt="' + o[0] + '"' + (s.done ? ' disabled' : '') + '><span class="l">' + 'ABCDEFGH'.charAt(n) + '</span><span>' + o[1] + '</span></button>';
         }).join('') + '</div>';
-        if (s.done) h += '<div class="sx-fb ' + (s.ok ? 'ok' : 'no') + '">' + (s.ok ? '<i class="fas fa-circle-check"></i> Correct!' : '<i class="fas fa-circle-xmark"></i> Not quite — the answer is ' + esc(q.correct) + '.')
+        if (s.done) h += '<div class="sx-fb ' + (s.ok ? 'ok' : 'no') + '">' + (s.ok ? '<i class="fas fa-circle-check"></i> Correct!' : '<i class="fas fa-circle-xmark"></i> Not quite — the answer is ' + esc(lab(q, q.correct)) + '.')
           + (s.ok && s.sure === false ? '<small>A lucky guess? It comes back in a few days to make sure it sticks.</small>' : '')
           + (!s.ok && s.sure === true ? '<small>You were sure — read why below; this is worth fixing.</small>' : '')
           + (MODE === 'drill' && s.secs ? '<small>' + s.secs + 's · ' + (s.secs <= PACE ? 'within JAMB pace' : (s.secs - PACE) + 's over pace') + '</small>' : '') + '</div>';
@@ -197,8 +204,8 @@
     function renderQuiz() {
       var q = ITEMS[i], s = state[i], h = card(q, i);
       h += sureRow(s);
-      h += '<div class="sx-opts">' + q.options.map(function (o) {
-        return '<button type="button" class="sx-opt' + (s.sel === o[0] ? ' sel' : '') + '" data-opt="' + o[0] + '"><span class="l">' + o[0] + '</span><span>' + o[1] + '</span></button>';
+      h += '<div class="sx-opts">' + q.options.map(function (o, n) {
+        return '<button type="button" class="sx-opt' + (s.sel === o[0] ? ' sel' : '') + '" data-opt="' + o[0] + '"><span class="l">' + 'ABCDEFGH'.charAt(n) + '</span><span>' + o[1] + '</span></button>';
       }).join('') + '</div>' + panels(q, s);
       h += '<div class="sx-nav"><button class="p-btn ghost" data-prev' + (i === 0 ? ' disabled' : '') + ' aria-label="Previous"><i class="fas fa-arrow-left"></i></button>'
         + (i + 1 < ITEMS.length ? '<button class="p-btn" data-next>Next <i class="fas fa-arrow-right"></i></button>' : '<button class="p-btn" data-submit><i class="fas fa-paper-plane"></i> Submit</button>') + '</div>';
@@ -291,9 +298,9 @@
         var mine = s.sel ? (q.options.filter(function (o) { return o[0] === s.sel; })[0] || [s.sel, ''])[1] : '';
         var key = (q.options.filter(function (o) { return o[0] === q.correct; })[0] || [q.correct, ''])[1];
         return '<article><div class="rq">' + (k + 1) + '. ' + q.html + '</div><div class="ro">'
-          + (s.ok ? '<b class="ok"><i class="fas fa-check"></i> ' + esc(q.correct) + '.</b> ' + key
-                  : (s.sel ? '<b class="no"><i class="fas fa-xmark"></i> You chose ' + esc(s.sel) + '.</b> ' + mine + '<br>' : '<b class="no">Not answered.</b><br>')
-                    + '<b class="ok">Answer ' + esc(q.correct) + '.</b> ' + key) + '</div>'
+          + (s.ok ? '<b class="ok"><i class="fas fa-check"></i> ' + esc(lab(q, q.correct)) + '.</b> ' + key
+                  : (s.sel ? '<b class="no"><i class="fas fa-xmark"></i> You chose ' + esc(lab(q, s.sel)) + '.</b> ' + mine + '<br>' : '<b class="no">Not answered.</b><br>')
+                    + '<b class="ok">Answer ' + esc(lab(q, q.correct)) + '.</b> ' + key) + '</div>'
           + (q.explain ? '<div class="sx-why"><h4><i class="fas fa-lightbulb"></i> Why</h4>' + q.explain + '</div>' : '') + '</article>'; }).join('');
       if (rev) h += '<div class="sx-rev"><h3>Review</h3>' + rev + '</div>';
       app.innerHTML = h; header(); math(app);

@@ -22,9 +22,9 @@ def _abs(url):
     return url or ''
 
 
-def _items_for(qs, **extra):
+def _items_for(qs, shuffle_options=False, **extra):
     from utils import study
-    out = {'items': plain(_abs_items(study.serialize(qs, g.api_student)))}
+    out = {'items': plain(_abs_items(study.serialize(qs, g.api_student, shuffle_options=shuffle_options)))}
     out.update(extra)
     return jsonify(out)
 
@@ -279,7 +279,10 @@ def study_novel_questions():
     if not qs:
         return api_error(('No questions on chapter %d yet.' % ch) if ch else
                          ('No questions on %s yet.' % title.split(' — ')[0]), 404, 'empty')
-    return _items_for(qs, title='Novel · ' + (('Chapter %d' % ch) if ch else title.split(' — ')[0]))
+    # Options in a new order each time, for app versions that label them by
+    # position (they ask with shuffle=1); older ones show each option's letter.
+    return _items_for(qs, shuffle_options=request.args.get('shuffle') == '1',
+                      title='Novel · ' + (('Chapter %d' % ch) if ch else title.split(' — ')[0]))
 
 
 @api_v1_bp.route('/study/novel/chapters/<int:number>')

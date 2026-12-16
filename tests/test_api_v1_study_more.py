@@ -182,4 +182,12 @@ def test_novel_home_chapters_and_questions(app, client, novel):
     assert client.get('/api/v1/study/novel/chapters/2', headers=_h(tok)).status_code == 404
     qs = client.get('/api/v1/study/novel/questions?n=5', headers=_h(tok)).get_json()
     assert [x['id'] for x in qs['items']] == [novel['real']]
+    # Older apps (no shuffle=1) keep A-D; the new app gets options in a new order.
+    assert [o[0] for o in qs['items'][0]['options']] == ['A', 'B', 'C', 'D']
+    orders = set()
+    for _ in range(12):
+        it = client.get('/api/v1/study/novel/questions?n=5&shuffle=1', headers=_h(tok)).get_json()['items'][0]
+        assert it['correct'] == 'A' and {o[0]: o[1] for o in it['options']} == {'A': 'a', 'B': 'b', 'C': 'c', 'D': 'd'}
+        orders.add(tuple(o[0] for o in it['options']))
+    assert len(orders) > 1
     assert client.get('/api/v1/study/novel/pdf', headers=_h(tok)).status_code == 404

@@ -237,8 +237,14 @@ def build_set(student, subject_id, mode='practice', n=20, year=None, body=None, 
     return [rows[i] for i in ids if i in rows]
 
 
-def serialize(qs, student):
-    """Questions as the study page needs them (text already made safe HTML)."""
+def serialize(qs, student, shuffle_options=False, rng=None):
+    """Questions as the study page needs them (text already made safe HTML).
+
+    ``shuffle_options``: list each question's options in a new random order
+    (the novel sets, so students learn the answer, not its letter). Each
+    option keeps its real letter as its value, so answers are marked and
+    saved exactly as before; the page labels options A, B, C... by position."""
+    rng = rng or random.Random()
     from models import StudyBookmark
     from utils.mathtext import question_html
     from utils.coded_topics import label_maps
@@ -256,7 +262,8 @@ def serialize(qs, student):
         out.append({
             'id': q.id, 'theory': theory,
             'html': str(question_html(q.question_text)),
-            'options': [] if theory else [[L, str(question_html(v))] for L, v in q.options if v],
+            'options': [] if theory else _ordered([[L, str(question_html(v))] for L, v in q.options if v],
+                                                   shuffle_options, rng),
             'correct': None if theory else (q.correct_option or '').upper(),
             'answer': str(question_html(q.answer_text)) if (theory and q.answer_text) else '',
             'passage': ({'title': p.title or p.kind_label, 'html': str(question_html(p.body))} if p is not None else None),
@@ -270,6 +277,12 @@ def serialize(qs, student):
             'repeat': q.repeat_count or 0,
         })
     return out
+
+
+def _ordered(opts, shuffle, rng):
+    if shuffle and len(opts) > 1:
+        rng.shuffle(opts)
+    return opts
 
 
 def _confident(v):
