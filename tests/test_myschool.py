@@ -920,3 +920,13 @@ def test_five_option_waec_questions_are_objective_not_theory(app, monkeypatch):
         db.session.refresh(q)
         assert q.option_e == 'because' and q.correct_option == 'B'
         Q.query.filter_by(subject_id=s.id).delete(); db.session.delete(s); db.session.commit()
+
+
+def test_options_lettered_twice_are_read_by_position():
+    """A typo on myschool's page ("a, a, c, d") — the options are read in order
+    as A–D and the answer stays on its letter."""
+    from utils import myschool as ms
+    html = _fixture('What test did Dr Ade run?', correct='d').replace(
+        '<span class="uppercase">b</span>', '<span class="uppercase">a</span>')
+    p = ms.parse_detail(html)
+    assert p['options'] == ['Lagos', 'Abuja', 'Kano', 'Ibadan'] and p['correct'] == 'D'

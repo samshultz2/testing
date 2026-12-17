@@ -1568,6 +1568,15 @@ def parse_detail(html):
             p = sp.find_next("p")
             if p:
                 options[letter] = clean(p.get_text(" ", strip=True))
+    # a typo on myschool's page letters two options alike ("a, a, c, d"): when the
+    # option rows are otherwise complete, letter them by position instead.
+    rows = [sp for sp in soup.select("span.uppercase")
+            if sp.get_text(strip=True).lower() in ("a", "b", "c", "d", "e")
+            and "correct option" not in sp.parent.get_text(" ", strip=True).lower()
+            and sp.find_next("p") is not None]
+    seq = [sp.get_text(strip=True).lower() for sp in rows]
+    if len(seq) in (4, 5) and len(set(seq)) < len(seq) and set(seq) <= set("abcde"[:len(seq)]):
+        options = {L: clean(sp.find_next("p").get_text(" ", strip=True)) for L, sp in zip("abcde", rows)}
     if len(options) < 2:
         return None
 
@@ -2026,3 +2035,53 @@ def scrape_year(subject, exam, year, session=None, max_pages=60, delay=0.6,
         parsed.update(subject=subject, year=str(year), qid=qid,
                       section=section, topic=topic, subtopic=subtopic)
         yield parsed
+
+
+# ---- one novel's question list (myschool.ng/classroom/english-language?novel=…) ----
+_NOVEL_LINK = re.compile(r"myschool\.ng/classroom/([a-z0-9-]+)/?(?:\d+/?)?\?(?:[^#\s]*&)?novel=([a-z0-9-]+)", re.I)
+
+
+def novel_slug(title):
+    """myschool's slug for a novel: "Wounds to Wings" → "wounds-to-wings"."""
+    return re.sub(r"[^a-z0-9]+", "-", (title or "").lower().replace("'", "").replace("’", "")).strip("-")
+
+
+def parse_novel_link(url):
+    """(subject slug, novel slug) from a myschool novel link, e.g.
+    https://myschool.ng/classroom/english-language?novel=wounds-to-wings — or
+    None when the link isn't one."""
+    m = _NOVEL_LINK.search((url or "").strip())
+    return (m.group(1).lower(), m.group(2).lower()) if m else None
+
+
+def novel_listing_url(slug, novel, page=1):
+    return f"{BASE}/{slug}?novel={novel}" + (f"&page={page}" if page > 1 else "")
+
+
+def novel_question_url(slug, novel, qid):
+    return f"{BASE}/{slug}/{qid}?novel={novel}"
+
+
+def list_novel_ids(slug, novel, session, max_pages=120, delay=0.6):
+    """Every question id listed for one novel (paginated, five a page)."""
+    ids, seen = [], set()
+    for page in range(1, max_pages + 1):
+        html = fetch(novel_listing_url(slug, novel, page), session)
+        if not html:
+            break
+        found = re.findall(rf"/classroom/{re.escape(slug)}/(\d+)\?novel={re.escape(novel)}", html)
+        new = [i for i in found if i not in seen]
+        if not new:
+            break
+        for i in new:
+            seen.add(i)
+            ids.append(i)
+        time.sleep(delay)
+    return ids
+
+
+def question_exam_year(html, slug):
+    """(exam, year) a question page is filed under — its subject/year link,
+    e.g. ``?exam_type=jamb&exam_year=2027`` — or (None, None)."""
+    m = re.search(rf"/classroom/{re.escape(slug)}\?exam_type=([a-z-]+)&(?:amp;)?exam_year=(\d{{4}})", html or "")
+    return (m.group(1), m.group(2)) if m else (None, None)

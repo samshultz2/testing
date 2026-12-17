@@ -1121,7 +1121,7 @@ _SUBSECTION_ENDPOINTS = {
                                  'mock_jamb.bank_local_tag'},
         'mock_jamb_bank_scrape': {'mock_jamb.bank_scrape_start', 'mock_jamb.bank_scrape_step',
                                   'mock_jamb.bank_scrape_stop', 'mock_jamb.bank_scrape_resume',
-                                  'mock_jamb.bank_scrape_status'},
+                                  'mock_jamb.bank_scrape_status', 'mock_jamb.novel_myschool_start'},
         'mock_jamb_bank_images_view': {'mock_jamb.bank_needs_images'},
         'mock_jamb_bank_images_edit': {'mock_jamb.bank_set_question_image',
                                        'mock_jamb.bank_needs_images_bulk',

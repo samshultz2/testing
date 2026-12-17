@@ -90,6 +90,25 @@ def start_harvest(subjects, exam='jamb', year_min=None, year_max=None, max_pages
     return _public(state)
 
 
+def start_novel_harvest(subject_id, subject_name, slug, novel, title):
+    """Begin downloading every question myschool lists for one novel
+    (``…/classroom/<slug>?novel=<novel>``) into the bank, tagged as novel
+    questions on ``title``. Same engine, progress and Stop/Resume as a subject
+    download; returns the public state."""
+    cell = {'subject_id': subject_id, 'subject': subject_name, 'slug': slug,
+            'novel': novel, 'title': title, 'year': None, 'kind': 'objective'}
+    state = {
+        'status': 'running', 'exam': 'jamb', 'kinds': ['objective'], 'cells': [cell], 'ci': 0,
+        'ids': None, 'run_since': timeutil.now().isoformat(timespec='seconds'), 'run_base_s': 0,
+        'seen': 0, 'max_pages': 120, 'current': None, 'per_subject': {}, 'found': {},
+        'last_error': '', 'subjects': [subject_name], 'novel': title,
+        'updated_at': timeutil.now().isoformat(timespec='seconds'),
+    }
+    state.update(_blank_counters())
+    save_state(state)
+    return _public(state)
+
+
 def _deg(text):
     from utils.mock_figures import fix_degrees
     return fix_degrees(text)
@@ -174,7 +193,9 @@ def _process_one(cell, qid, state, session, html=None):
         return
     kind = cell.get('kind') or 'objective'
     if html is None:
-        html = ms.fetch(ms.question_url(cell['slug'], state['exam'], cell['year'], qid, kind), session)
+        url = (ms.novel_question_url(cell['slug'], cell['novel'], qid) if cell.get('novel')
+               else ms.question_url(cell['slug'], state['exam'], cell['year'], qid, kind))
+        html = ms.fetch(url, session)
     if not html:
         state['skipped'] += 1
         return
@@ -199,7 +220,13 @@ def _process_one(cell, qid, state, session, html=None):
     # question (English: the novel; Literature: the prose/drama/poetry text).
     set_text = (cell.get('texts') or {}).get(str(qid))
     passage = None
-    if p.get('is_novel'):
+    year = cell['year']
+    if cell.get('novel'):
+        # from one novel's own list: a novel question on that book, whatever the
+        # page's note says; its year is the one myschool files it under
+        sec, top, sub = 'novel', cell['title'], None
+        year = ms.question_exam_year(html, cell['slug'])[1]
+    elif p.get('is_novel'):
         sec = 'novel'
         top = (p.get('novel_title') or set_text
                or ms.novel_for_year(cell['year']) or 'Recommended Novel')
@@ -231,7 +258,8 @@ def _process_one(cell, qid, state, session, html=None):
         if sec == 'novel' and not top:
             top = set_text or p.get('novel_title')
         sec = 'prose' if sec == 'novel' else 'appreciation'
-    sec = _valid_section(cell['subject'], sec)
+    if not cell.get('novel'):
+        sec = _valid_section(cell['subject'], sec)
     image_url = _rehost_image(p['image_url']) if p.get('image_url') else None
     if image_url:
         state['images'] += 1
@@ -252,7 +280,7 @@ def _process_one(cell, qid, state, session, html=None):
         option_e=(_cap(_deg(p['options'][4]), 400) if len(p['options']) > 4 else None),
         correct_option=_cap(p['correct'], 1),
         marks=1, topic=_cap(top, 100), subtopic=_cap(sub, 120),
-        exam_year=_cap(str(cell['year']), 8),
+        exam_year=(_cap(str(year), 8) if year else None),
         source='myschool', source_ref=_cap(str(qid), 40), image_url=_cap(image_url, 300),
         needs_image=needs_image, order=base + 1))
     db.session.commit()
@@ -343,7 +371,11 @@ def harvest_step(max_questions=6):
                 # varies by page) — capture it per question so the right title tags
                 # each question.
                 kind = cell.get('kind') or 'objective'
-                if kind == 'objective' and ms.norm_subject(cell['subject']) in ('english language', 'literature in english'):
+                if cell.get('novel'):
+                    state['current'] = {'subject': cell['title'], 'year': ''}
+                    state['ids'] = ms.list_novel_ids(cell['slug'], cell['novel'], session,
+                                                     max_pages=state.get('max_pages', 120), delay=0.3)
+                elif kind == 'objective' and ms.norm_subject(cell['subject']) in ('english language', 'literature in english'):
                     state['ids'], cell['texts'] = ms.list_ids_and_texts(
                         cell['slug'], state['exam'], cell['year'], session,
                         max_pages=state.get('max_pages', 60), delay=0.3)
@@ -450,7 +482,7 @@ def _public(state):
         'tables': state.get('tables', 0), 'images': state.get('images', 0),
         'theory': state.get('theory', 0), 'kinds': state.get('kinds') or ['objective'],
         'current': state.get('current'), 'per_subject': state.get('per_subject', {}),
-        'empty_subjects': empty,
+        'empty_subjects': empty, 'novel': state.get('novel'),
         'last_error': state.get('last_error', ''), 'updated_at': state.get('updated_at'),
     }
 

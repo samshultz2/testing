@@ -72,6 +72,14 @@
 .nm-empty{color:var(--text-muted);font-size:.88rem;margin:0;line-height:1.55}
 .nm-bar{border-bottom:1px solid var(--border-color);padding:0 0 .7rem;margin-bottom:.2rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
 .nm-bar small{color:var(--text-muted);font-size:.8rem;margin-left:auto}
+.nm-ms .nm-lbl{display:block;font-size:.78rem;font-weight:700;color:var(--text-muted);margin-bottom:.3rem}
+.nm-ms input[type=url]{width:100%;box-sizing:border-box;font-size:.85rem}
+.nm-ms .nm-row{margin-top:.7rem}
+.nm-ms-prog{margin-top:.8rem}
+.nm-ms-prog .bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--primary) 12%,transparent);overflow:hidden}
+.nm-ms-prog .bar i{display:block;height:100%;width:0;background:var(--primary);transition:width .3s}
+.nm-ms-prog .st{font-size:.84rem;margin:.45rem 0 0;line-height:1.5}
+.nm-ms .fn.bad{color:var(--danger,#dc2626);font-size:.84rem;margin:.6rem 0 0}
 @media (max-width:980px){.nm-cols{grid-template-columns:1fr}}
 @media (max-width:640px){.nm-hero{flex-wrap:wrap}.nm-stats{grid-template-columns:repeat(4,1fr);width:100%}.nm-hero .nv-cover{display:none}}
 @media (max-width:420px){.nm-stats{grid-template-columns:repeat(2,1fr)}.nm-src .n{display:none}}
@@ -203,6 +211,30 @@ Maths/LaTeX works the same as in the question bank.</pre></details>
     </div>
 
     <div>
+      {% if eng and can_write_sub('external_exams', 'mock_jamb_bank_scrape') %}
+      <section class="nm-card" id="myschool" aria-labelledby="nmMH">
+        <h3 id="nmMH"><i class="fas fa-cloud-arrow-down" aria-hidden="true"></i> Download questions from myschool.ng</h3>
+        <p class="sub">Paste the novel's page on myschool.ng. Every question listed there is saved with its answer, tagged with this novel, and counted under "JAMB qs". Questions already in the bank are skipped, so you can run it again later to pick up new ones.</p>
+        <form id="nmMs" class="nm-ms" data-start="{{ url_for('mock_jamb.novel_myschool_start', key=e.key) }}"
+              data-step="{{ url_for('mock_jamb.bank_scrape_step') }}" data-stop="{{ url_for('mock_jamb.bank_scrape_stop') }}"
+              data-resume="{{ url_for('mock_jamb.bank_scrape_resume') }}" data-status="{{ url_for('mock_jamb.bank_scrape_status') }}"
+              data-novel="{{ e.value }}">
+          <label for="nmMsLink" class="nm-lbl">myschool.ng link</label>
+          <input type="url" id="nmMsLink" class="nm-in" value="{{ myschool_link }}" inputmode="url" autocomplete="off" spellcheck="false">
+          <div class="nm-row">
+            <button type="submit" class="rs-btn primary" id="nmMsGo"><i class="fas fa-play" aria-hidden="true"></i> Start download</button>
+            <button type="button" class="rs-btn primary" id="nmMsResume" hidden><i class="fas fa-play" aria-hidden="true"></i> Resume</button>
+            <button type="button" class="rs-btn ghost danger" id="nmMsStop" hidden><i class="fas fa-pause" aria-hidden="true"></i> Stop</button>
+          </div>
+          <div id="nmMsProg" class="nm-ms-prog" hidden>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+            <p class="st" role="status" aria-live="polite"></p>
+          </div>
+          <p class="fn bad" id="nmMsErr" role="alert" hidden></p>
+        </form>
+      </section>
+      {% endif %}
+
       <section class="nm-card" id="source" aria-labelledby="nmSH">
         <h3 id="nmSH"><i class="fas fa-sliders" aria-hidden="true"></i> Which questions students get</h3>
         <p class="sub">For this novel, in the study area and in Mock JAMB papers. When JAMB's own questions on a new text come out, switch to "Real JAMB only" or "Both".</p>
@@ -333,6 +365,48 @@ Maths/LaTeX works the same as in the question bank.</pre></details>
   document.querySelectorAll('input[data-autosubmit]').forEach(function(i){
     i.addEventListener('change',function(){if(i.files[0]){var s=i.closest('.nm-drop').querySelector('.fn');if(s)s.textContent='Uploading '+i.files[0].name+'…';i.form.submit();}});
   });
+  // myschool.ng download: the bank's resumable download, for this novel's list.
+  var ms=document.getElementById('nmMs');
+  if(ms){
+    var CSRF=(document.querySelector('meta[name=csrf-token]')||{}).content||'',D=ms.dataset;
+    var go=document.getElementById('nmMsGo'),res=document.getElementById('nmMsResume'),stp=document.getElementById('nmMsStop'),
+        prog=document.getElementById('nmMsProg'),bar=prog.querySelector('.bar'),st=prog.querySelector('.st'),err=document.getElementById('nmMsErr');
+    var looping=false,timer=null;
+    function post(u,body){return fetch(u,{method:'POST',credentials:'same-origin',headers:{'X-CSRFToken':CSRF,'Content-Type':'application/x-www-form-urlencoded'},
+      body:'_csrf_token='+encodeURIComponent(CSRF)+(body||'')}).then(function(r){return r.json();});}
+    function say(m){err.textContent=m||'';err.hidden=!m;}
+    function render(s){
+      var mine=s&&s.novel===D.novel&&s.status!=='none';
+      go.hidden=mine&&s.status==='running';res.hidden=!(mine&&s.status==='paused');stp.hidden=!(mine&&s.status==='running');
+      go.innerHTML=(mine&&s.status==='done')?'<i class="fas fa-rotate" aria-hidden="true"></i> Download again':'<i class="fas fa-play" aria-hidden="true"></i> Start download';
+      if(!mine){prog.hidden=true;return;}
+      prog.hidden=false;var pct=s.status==='done'?100:(s.percent||0);
+      bar.firstChild.style.width=pct+'%';bar.setAttribute('aria-valuenow',Math.round(pct));
+      var n=(s.added||0)+' added'+(s.duplicates?' · '+s.duplicates+' already in the bank':'')+(s.skipped?' · '+s.skipped+' could not be read':'');
+      if(s.status==='running')st.innerHTML='<i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> '+(s.cell_total?'Question '+Math.min(s.cell_done+1,s.cell_total)+' of '+s.cell_total:'Reading the list on myschool.ng…')+' · '+n
+        +(s.runner==='server'?'<br><small>Runs on the server: you can leave this page.</small>':'');
+      else if(s.status==='paused')st.textContent='Paused · '+n;
+      else{st.innerHTML='<b>Done.</b> '+n+'. <a href="'+location.pathname+'#source">Reload to see them</a>';
+        st.querySelector('a').addEventListener('click',function(ev){ev.preventDefault();location.hash='source';location.reload();});}
+      if(s.status==='done'&&!s.cell_total&&!s.added&&!s.duplicates)say('myschool.ng listed no questions at that link. Check it opens the novel\'s questions in your browser.');
+      else say(s.last_error?'Paused: '+s.last_error+'. Press Resume to carry on.':'');
+    }
+    function watch(){clearTimeout(timer);fetch(D.status,{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(s){
+      render(s);if(s.status==='running')timer=setTimeout(watch,4000);}).catch(function(){timer=setTimeout(watch,8000);});}
+    function loop(){if(!looping)return;post(D.step).then(function(s){render(s);if(looping&&s.status==='running')setTimeout(loop,200);else looping=false;})
+      .catch(function(){looping=false;say('Network hiccup. Progress is saved; press Resume to carry on.');render({novel:D.novel,status:'paused'});});}
+    function run(s){if(s.error){say(s.error);return;}render(s);if(s.status!=='running')return;
+      if(s.runner==='server')watch();else{looping=true;loop();}}
+    ms.addEventListener('submit',function(ev){ev.preventDefault();say('');
+      var link=document.getElementById('nmMsLink').value.trim();
+      if(!link){say('Paste the novel\'s myschool.ng link.');return;}
+      go.disabled=true;post(D.start,'&link='+encodeURIComponent(link)).then(function(s){go.disabled=false;run(s);})
+        .catch(function(){go.disabled=false;say('Could not start the download. Check your connection and try again.');});});
+    res.addEventListener('click',function(){post(D.resume).then(run);});
+    stp.addEventListener('click',function(){looping=false;clearTimeout(timer);post(D.stop).then(render);});
+    fetch(D.status,{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(s){
+      if(s.novel===D.novel&&s.status==='running'&&s.runner==='server')watch();else render(s);}).catch(function(){});
+  }
   document.querySelectorAll('[data-confirm-all]').forEach(function(b){
     b.addEventListener('click',function(ev){if(!confirm(b.getAttribute('data-confirm-all'))){ev.preventDefault();ev.stopImmediatePropagation();}});
   });

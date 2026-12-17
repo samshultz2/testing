@@ -517,3 +517,75 @@ def test_long_answer_key_stays_readable():
     assert sum(1 for w in heads if abs(w[1] - first_row_y) < 1) == cbt_paper.KEY_COLS
     nums = {w[4] for w in words}
     assert all(str(k) in nums for k in range(1, 551))       # every number is its own word, nothing run together
+
+
+def test_download_novel_questions_from_myschool_link(app, auth_client, novel, monkeypatch):
+    """Staff paste a novel's myschool.ng link; every question it lists is saved
+    to the bank as a JAMB novel question on this book (with its answer and the
+    year myschool files it under), and a second run adds nothing twice."""
+    from models import MockJAMBQuestion, SchoolSettings
+    from utils import myschool as ms
+    from utils import myschool_harvest as mh
+    from tests.test_myschool import _fixture
+
+    listing = {1: ['9001', '9002'], 2: ['9003'], 3: []}
+    asked = []
+
+    def fake_fetch(url, sess, **k):
+        asked.append(url)
+        m = re.search(r'english-language/(\d+)\?novel=wounds-to-wings$', url)
+        if m:
+            year_link = '<a href="/classroom/english-language?exam_type=jamb&amp;exam_year=2027">JAMB 2027</a>'
+            note = 'From the novel; Wounds to Wings' if m.group(1) != '9003' else None
+            return year_link + _fixture('Question %s about Ade?' % m.group(1), correct='c', instruction=note)
+        m = re.search(r'english-language\?novel=wounds-to-wings(?:&page=(\d+))?$', url)
+        assert m, url
+        ids = listing[int(m.group(1) or 1)]
+        return ''.join('<a href="/classroom/english-language/%s?novel=wounds-to-wings">q</a>' % i for i in ids)
+
+    monkeypatch.setattr(ms, 'fetch', fake_fetch)
+    monkeypatch.setattr(ms.time, 'sleep', lambda s: None)
+    with app.app_context():
+        saved = SchoolSettings.get(mh._KEY, None)
+    tok = auth_csrf(auth_client)
+    url = '/mock-jamb/novels/%s' % novel['key']
+    try:
+        page = auth_client.get(url).get_data(as_text=True)
+        assert 'Download questions from myschool.ng' in page and 'id="nmMs"' in page
+
+        r = auth_client.post(url + '/myschool', data={'_csrf_token': tok, 'link': 'https://example.com/x'})
+        assert r.status_code == 400 and 'myschool.ng link' in r.get_json()['error']
+
+        def run(link):
+            st = auth_client.post(url + '/myschool', data={'_csrf_token': tok, 'link': link}).get_json()
+            assert st['status'] == 'running' and st['novel'] == novel['full'], st
+            # a second start while this one runs is refused
+            again = auth_client.post(url + '/myschool', data={'_csrf_token': tok, 'link': link})
+            assert again.status_code == 409
+            for _ in range(10):
+                st = auth_client.post('/mock-jamb/bank/scrape/step', data={'_csrf_token': tok}).get_json()
+                if st['status'] != 'running':
+                    break
+            return st
+
+        st = run('https://myschool.ng/classroom/english-language?novel=wounds-to-wings')
+        assert st['status'] == 'done' and st['added'] == 3, st
+        with app.app_context():
+            rows = [q for q in MockJAMBQuestion.query.filter_by(subject_id=novel['eng'], source='myschool').all()
+                    if q.source_ref in ('9001', '9002', '9003')]
+            assert len(rows) == 3
+            for q in rows:
+                assert q.section == 'novel' and q.topic == novel['full']      # even 9003, whose note was missing
+                assert q.correct_option == 'C' and q.exam_year == '2027' and q.exam_body == 'JAMB'
+        assert any('/english-language/9001?novel=wounds-to-wings' in u for u in asked)
+
+        # run again (a question link works too): nothing added twice
+        st = run('https://myschool.ng/classroom/english-language/9001?novel=wounds-to-wings')
+        assert st['added'] == 0 and st['duplicates'] == 3
+        page = auth_client.get(url).get_data(as_text=True)
+        assert re.search(r'<b>\s*4\s*</b><span>JAMB qs', page)          # fixture's real q + 3 downloaded
+    finally:
+        with app.app_context():
+            from models import db
+            SchoolSettings.set(mh._KEY, saved, 'json')
+            db.session.commit()

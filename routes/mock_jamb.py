@@ -5536,6 +5536,9 @@ def novel_manage(key):
     return render_template('mock_jamb/novel_manage.html', e=e, row=row, chapters=chapters,
                            ch_counts=_novel_ch_counts(eng, e['value']),
                            practice=practice,
+                           myschool_link='%s/english-language?novel=%s' % (
+                               __import__('utils.myschool', fromlist=['x']).BASE,
+                               __import__('utils.myschool', fromlist=['x']).novel_slug(e['title'])),
                            eng=eng, sources=novels.SOURCES, nice_size=novels.nice_size,
                            is_current=bool(study.current_novel()) and
                            __import__('utils.myschool', fromlist=['x']).same_novel(study.current_novel(), e['value']),
@@ -5601,6 +5604,38 @@ def novel_pdf_remove(key):
         db.session.commit()
     flash('PDF removed.', 'info')
     return redirect(_novel_url(key, 'pdf'))
+
+
+@mock_jamb_bp.route('/novels/<key>/myschool', methods=['POST'])
+@login_required
+@csrf_protect
+def novel_myschool_start(key):
+    """Download every question myschool.ng lists for this novel (its link, e.g.
+    myschool.ng/classroom/english-language?novel=wounds-to-wings) into the bank,
+    tagged with the novel. Runs like the bank's myschool download: progress,
+    Stop and Resume use the same /bank/scrape/* endpoints."""
+    from utils import novels
+    from utils import myschool as ms
+    from utils.myschool_harvest import start_novel_harvest, get_state
+    e = _novel_or_404(key)
+    eng = novels.english_subject()
+    if eng is None:
+        return jsonify({'error': 'Add the "Use of English" subject first (Subjects).'}), 400
+    link = (request.form.get('link') or '').strip()
+    parsed = ms.parse_novel_link(link)
+    if not parsed:
+        return jsonify({'error': 'Paste the novel\'s myschool.ng link — it looks like '
+                                 'https://myschool.ng/classroom/english-language?novel=wounds-to-wings'}), 400
+    st = get_state() or {}
+    if st.get('status') == 'running':
+        what = ('the questions on %s' % st['novel']) if st.get('novel') else 'past questions for the question bank'
+        return jsonify({'error': 'A myschool download is already running (%s). Stop it first, or wait for '
+                                 'it to finish.' % what}), 409
+    slug, novel = parsed
+    out = start_novel_harvest(eng.id, eng.name, slug, novel, e['value'])
+    from utils.audit import log_action
+    log_action('mock_jamb.novel_myschool_start', detail='%s novel=%s' % (e['value'], novel))
+    return jsonify(_harvest_on_server(out))
 
 
 @mock_jamb_bp.route('/novels/<key>/questions.pdf')

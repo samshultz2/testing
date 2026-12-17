@@ -5616,6 +5616,13 @@
 ]
 ],
 [
+"mock_jamb.novel_myschool_start",
+"/mock-jamb/novels/<key>/myschool",
+[
+"POST"
+]
+],
+[
 "mock_jamb.novel_pdf",
 "/mock-jamb/novels/<key>/pdf",
 [
