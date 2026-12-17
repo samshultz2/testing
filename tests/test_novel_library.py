@@ -501,7 +501,7 @@ def test_novel_questions_pdf_shuffled_with_answer_key(app, auth_client, novel):
 
 
 def test_long_answer_key_stays_readable():
-    """A long paper's key is at most 6 column pairs across (it ran to 22 and
+    """A long paper's key is at most 10 column pairs across (it ran to 22 and
     the numbers ran into each other); more questions continue underneath."""
     import fitz
     from utils import cbt_paper

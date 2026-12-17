@@ -31,7 +31,7 @@ def wrap_bare(text):
 
 PT_SIZES = {'s': 10.0, 'm': 11.0, 'l': 12.5}
 VERSIONS = ('paper', 'marked', 'key_end', 'key')
-KEY_COLS = 6          # answer-key column pairs across the page (25 questions each)
+KEY_COLS = 10         # answer-key column pairs across the page (25 questions each)
 INK = (0.06, 0.07, 0.10)
 MUTED = (0.38, 0.42, 0.48)
 RULE = (0.80, 0.83, 0.87)
