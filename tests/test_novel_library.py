@@ -512,7 +512,7 @@ def test_long_answer_key_stays_readable():
             'uniform_marks': None, 'questions': qs, 'school': {}, 'primary': '#0d6a4e', 'root': None}
     doc = fitz.open(stream=cbt_paper.render_pdf(spec), filetype='pdf')
     words = [w for p in doc for w in p.get_text('words')]
-    heads = [w for w in words if w[4] == 'No.']
+    heads = [w for w in doc[0].get_text('words') if w[4] == 'No.']        # first page's top row
     first_row_y = min(w[1] for w in heads)
     assert sum(1 for w in heads if abs(w[1] - first_row_y) < 1) == cbt_paper.KEY_COLS
     nums = {w[4] for w in words}
