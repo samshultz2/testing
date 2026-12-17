@@ -138,3 +138,71 @@ def test_menu_students_section_follows_permissions(client, school):
     clerk = client.get('/api/v1/staff/menu', headers=_hdr(client, 'sapp_clerk')).get_json()
     ckeys = {i['key'] for s in clerk['sections'] for i in s['items']}
     assert 'stu_list' in ckeys and not ckeys & {'stu_add', 'stu_import'}
+
+
+def _class_subject(app, school):
+    from models import db, Subject, ClassSubject, ClassArmAssignment, AssessmentType
+    with app.app_context():
+        sub = Subject.query.filter_by(name='SAPP Maths').first()
+        if sub is None:
+            sub = Subject(name='SAPP Maths', short_name='SMT')
+            db.session.add(sub); db.session.flush()
+        a = db.session.get(ClassArmAssignment, school['mine'])
+        cs = ClassSubject.query.filter_by(term_id=school['term'], class_id=a.class_id, subject_id=sub.id).first()
+        if cs is None:
+            cs = ClassSubject(term_id=school['term'], class_id=a.class_id, subject_id=sub.id, is_active=True)
+            db.session.add(cs); db.session.flush()
+        db.session.commit()
+        ats = AssessmentType.query.filter_by(is_active=True).order_by(AssessmentType.order).all()
+        return cs.id, [(at.id, at.short_name or at.name) for at in ats]
+
+
+def test_site_score_imports_answer_json(client, school, app):
+    """The score import pages (server-rendered forms on the website) answer the
+    app in JSON: the picker, then the review grid, then the save."""
+    cs_id, ats = _class_subject(app, school)
+    assert ats, 'needs assessment types'
+    h = _hdr(client, 'sapp_admin')
+    q = 'term_id=%d&assignment_id=%d&class_subject_id=%d' % (school['term'], school['mine'], cs_id)
+    d = client.get('/api/v1/staff/site/subjects/scores/paste?' + q, headers=h).get_json()
+    assert d['stage'] == 'form' and any(c['id'] == cs_id for c in d['class_subjects'])
+    assert d['columns'] and {'id', 'name', 'max'} <= set(d['columns'][0])
+    first = d['columns'][0]
+    # paste → review grid with the pupil matched by admission number
+    r = client.post('/api/v1/staff/site/subjects/scores/paste?' + q, headers=h, data={'data': 'SAPP0, 1'})
+    rv = r.get_json()
+    assert r.status_code == 200 and rv['stage'] == 'review', rv
+    assert rv['rows'][0]['matched_id'] == school['kid']
+    assert any(s['id'] == school['kid'] for s in rv['students'])
+    # save the reviewed grid
+    r = client.post('/api/v1/staff/site/subjects/scores/scan/save', headers=h, data={
+        'term_id': school['term'], 'assignment_id': school['mine'], 'class_subject_id': cs_id, 'row_count': 1,
+        'student_0': school['kid'], 'rowname_0': 'SAPP0', 'cell_0_%d' % first['id']: '1'})
+    assert r.get_json()['ok'] is True and 'Saved 1' in r.get_json()['message']
+    # an empty paste comes back as an error, not a page
+    r = client.post('/api/v1/staff/site/subjects/scores/paste?' + q, headers=h, data={'data': ''})
+    assert r.status_code == 400 and r.get_json()['ok'] is False
+
+
+def test_excel_score_import_reads_its_own_template(client, school, app):
+    """The downloadable template has a Student Name column; the import must not
+    read the name as the first score."""
+    import io
+    from openpyxl import load_workbook
+    from models import StudentScore
+    cs_id, ats = _class_subject(app, school)
+    h = _hdr(client, 'sapp_admin')
+    r = client.get('/api/v1/staff/site/subjects/scores/import/template?assignment_id=%d&class_subject_id=%d'
+                   % (school['mine'], cs_id), headers=h)
+    wb = load_workbook(io.BytesIO(r.data)); ws = wb.active
+    head = [c.value for c in ws[1]]
+    assert head[:2] == ['Student ID', 'Student Name']
+    ws.cell(row=2, column=3, value=1)          # first assessment column
+    buf = io.BytesIO(); wb.save(buf); buf.seek(0)
+    r = client.post('/api/v1/staff/site/subjects/scores/import', headers=h, content_type='multipart/form-data', data={
+        'term_id': school['term'], 'assignment_id': school['mine'], 'class_subject_id': cs_id,
+        'file': (buf, 'scores.xlsx')})
+    assert r.get_json()['ok'] is True, r.get_json()
+    with app.app_context():
+        sc = StudentScore.query.filter_by(student_id=school['kid'], assessment_type_id=ats[0][0]).all()
+        assert any(float(x.score) == 1 for x in sc)

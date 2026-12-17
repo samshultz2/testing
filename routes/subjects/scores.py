@@ -605,12 +605,28 @@ def import_scores():
             assessment_types = AssessmentType.query.filter_by(is_active=True).order_by(AssessmentType.order).all()
             from utils.assessments import effective_max
 
-            # Expected columns: Student ID, then assessment type names
+            # Columns: Student ID first, then (optionally) Student Name, then one
+            # column per assessment. Assessment columns are found by their
+            # heading (short or full name), as the downloadable template writes
+            # them; a sheet without recognisable headings falls back to the
+            # template's order (skipping a name column when there is one).
+            import re as _re
+            norm = lambda x: _re.sub(r'[^a-z0-9]', '', str(x or '').lower())  # noqa: E731
+            header = next(ws.iter_rows(min_row=1, max_row=1, values_only=True), ()) or ()
+            by_name = {}
+            for at in assessment_types:
+                for key in (at.short_name, at.name):
+                    if key:
+                        by_name.setdefault(norm(key), at)
+            col_at = {i: by_name[norm(h)] for i, h in enumerate(header) if i > 0 and norm(h) in by_name}
+            if not col_at:
+                first = 2 if len(header) > 1 and 'name' in norm(header[1]) else 1
+                col_at = {first + i: at for i, at in enumerate(assessment_types)}
             errors = []
             items = []            # (student_id, at_id, raw, max_score)
 
             for row_num, row in enumerate(ws.iter_rows(min_row=2, values_only=True), 2):
-                if not row[0]:
+                if not row or not row[0]:
                     continue
 
                 student_id_str = str(row[0]).strip()
@@ -621,8 +637,8 @@ def import_scores():
                     continue
 
                 # Import each assessment score
-                for col_idx, at in enumerate(assessment_types, 1):
-                    if col_idx < len(row) and row[col_idx] is not None:
+                for col_idx, at in col_at.items():
+                    if col_idx < len(row) and row[col_idx] is not None and str(row[col_idx]).strip() != '':
                         mx = effective_max(cs.subject, at, term=term_id) if cs else at.max_score
                         items.append((student.id, at.id, row[col_idx], mx))
 

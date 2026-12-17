@@ -277,6 +277,69 @@ def _after_post(rv):
     return jsonify(ok=True, message=' '.join(good) or 'Saved.', notes=bad, redirect=nxt)
 
 
+# Website pages that are server-rendered forms with no JSON mode of their own
+# (score imports). Through the app their template data is sent as JSON instead:
+# the picker on the first visit, the review grid after an upload or paste, and
+# the flashed error when the form comes back with one.
+TEMPLATE_PAGES = {'subjects.import_scores', 'subjects.scoresheet_scan', 'subjects.scoresheet_paste',
+                  'subjects.broadsheet_import', 'subjects.subject_sheet_import'}
+_TEMPLATE_KEYS = ('terms', 'term_id', 'assignments', 'assignment_id', 'class_subjects', 'class_subject_id',
+                  'assignment', 'class_subject', 'columns', 'rows', 'students', 'headers', 'name_col', 'col_map',
+                  'matched_ids', 'subject_components', 'components', 'cell_flags', 'review_count',
+                  'ai_prompt', 'vision_on', 'pasted')
+
+
+def _tpl_json(v):
+    """Template values (models, tuples, dicts) as plain JSON."""
+    from models import Term, ClassArmAssignment, ClassSubject, Student, AssessmentType
+    if isinstance(v, Term):
+        return {'id': v.id, 'name': v.full_name}
+    if isinstance(v, ClassArmAssignment):
+        return {'id': v.id, 'name': v.display_name}
+    if isinstance(v, ClassSubject):
+        return {'id': v.id, 'name': v.subject.name if v.subject else '', 'subject_id': v.subject_id}
+    if isinstance(v, Student):
+        return {'id': v.id, 'name': v.full_name, 'student_id': v.student_id}
+    if isinstance(v, AssessmentType):
+        return {'id': v.id, 'name': v.short_name or v.name}
+    if isinstance(v, dict):
+        return {str(k): _tpl_json(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple, set)):
+        return [_tpl_json(x) for x in v]
+    if v is None or isinstance(v, (bool, int, float, str)):
+        return v
+    return str(v)
+
+
+def _template_page(endpoint, view_args):
+    """Run a template-only page and answer with its data as JSON."""
+    from flask import session, template_rendered
+    seen = []
+
+    def grab(sender, template, context, **extra):
+        seen.append((template.name, context))
+    template_rendered.connect(grab, current_app._get_current_object())
+    try:
+        rv = current_app.make_response(current_app.view_functions[endpoint](**view_args))
+    finally:
+        template_rendered.disconnect(grab, current_app._get_current_object())
+    if 300 <= rv.status_code < 400:
+        return _after_post(rv) if request.method == 'POST' else _denied()
+    if not seen:
+        return rv if rv.mimetype == 'application/json' else api_error('Not available.', 404, 'html')
+    name, ctx = seen[0]
+    flashes = session.pop('_flashes', None) or []
+    bad = [m for c, m in flashes if c in ('danger', 'error', 'warning')]
+    out = {k: _tpl_json(ctx[k]) for k in _TEMPLATE_KEYS if k in ctx}
+    if 'columns' in ctx:
+        out['columns'] = [{'id': at.id, 'name': at.short_name or at.name, 'max': mx} for at, mx in ctx['columns']]
+    out['stage'] = 'review' if name.endswith('_review.html') else 'form'
+    out['notes'] = bad
+    if request.method == 'POST' and out['stage'] == 'form':
+        return jsonify(ok=False, error=' '.join(bad) or 'That did not work. Check and try again.', **out), 400
+    return jsonify(ok=True, **out)
+
+
 @api_v1_bp.route('/staff/site/<path:path>', methods=['GET', 'POST'])
 @staff_required
 def staff_site(path):
@@ -302,6 +365,8 @@ def staff_site(path):
         return denied
     request.environ['HTTP_X_REQUESTED_WITH'] = 'fetch'
     try:
+        if endpoint in TEMPLATE_PAGES:
+            return _template_page(endpoint, view_args)
         rv = current_app.make_response(current_app.view_functions[endpoint](**view_args))
     except HTTPException as e:
         if e.code in (401, 403):
@@ -343,6 +408,7 @@ MENU = [
     ('Term results', [
         ('workflow', 'Results workflow', 'Scores to report cards, step by step', 'git-network', 'subjects.workflow', '/subjects/workflow'),
         ('scores', 'Enter scores', 'One subject at a time', 'create', 'subjects.scores_entry', '/subjects/scores'),
+        ('score_imports', 'Import scores', 'Excel, photo, pasted table or broadsheet', 'cloud-upload', 'subjects.scoresheet_scan', '/subjects/scores/scan?hub=1'),
         ('bulk_entry', 'Bulk score entry', 'Every subject for a class in one grid', 'apps', 'subjects.bulk_entry', '/subjects/bulk-entry'),
         ('broadsheet', 'Broadsheet', 'Class results, positions and exports', 'grid', 'subjects.broadsheet', '/subjects/broadsheet'),
         ('comments', 'Report comments', 'Form teacher and principal comments', 'chatbox-ellipses', 'subjects.comments', '/subjects/comments'),
@@ -383,7 +449,7 @@ def staff_menu():
     screen for, grouped as on the website."""
     from utils.access_control import is_admin, can_enter_results
     # Score entry also needs a subject to teach here (as on the website).
-    skip = set() if (is_admin() or can_enter_results()) else {'scores'}
+    skip = set() if (is_admin() or can_enter_results()) else {'scores', 'score_imports'}
     # Marking needs a class this person may mark (form teacher or attendance editor).
     if not _can_mark_any():
         skip |= {'att_mark', 'att_week'}

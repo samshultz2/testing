@@ -5,6 +5,8 @@ import { registerRoutes } from './site';
 registerRoutes([
   // term results
   [/^\/subjects\/workflow(\?|$)/, 'ResultsWorkflow'],
+  [/^\/subjects\/scores\/scan\?(.*&)?hub=1/, 'ScoreImports'],
+  [/^\/subjects\/scores\/(import|scan|paste|subject-sheet-import|broadsheet-import)(\?|$)/, 'ScoreImport'],
   [/^\/subjects\/scores(\?|$)/, 'Scores'],
   [/^\/subjects\/bulk-entry(\?|$)/, 'BulkEntry'],
   [/^\/subjects\/broadsheet(\?|$)/, 'Broadsheet'],

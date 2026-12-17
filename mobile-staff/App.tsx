@@ -35,6 +35,7 @@ import './src/routes';
 import WorkflowScreen from './src/screens/results/WorkflowScreen';
 import BroadsheetScreen from './src/screens/results/BroadsheetScreen';
 import BulkEntryScreen from './src/screens/results/BulkEntryScreen';
+import { ScoreImportScreen, ScoreImportsScreen } from './src/screens/results/ImportScreens';
 import CommentsScreen from './src/screens/results/CommentsScreen';
 import BehaviourScreen from './src/screens/results/BehaviourScreen';
 import PrintAllScreen from './src/screens/results/PrintAllScreen';
@@ -132,6 +133,8 @@ function Root() {
           <Stack.Screen name="ResultsWorkflow" component={WorkflowScreen} options={{ title: 'Results' }} />
           <Stack.Screen name="Broadsheet" component={BroadsheetScreen} options={{ title: 'Broadsheet' }} />
           <Stack.Screen name="BulkEntry" component={BulkEntryScreen} options={{ title: 'Bulk score entry' }} />
+          <Stack.Screen name="ScoreImports" component={ScoreImportsScreen} options={{ title: 'Import scores' }} />
+          <Stack.Screen name="ScoreImport" component={ScoreImportScreen} options={{ title: 'Import scores' }} />
           <Stack.Screen name="ReportComments" component={CommentsScreen} options={{ title: 'Comments' }} />
           <Stack.Screen name="Behaviour" component={BehaviourScreen} options={{ title: 'Behaviour' }} />
           <Stack.Screen name="PrintAll" component={PrintAllScreen} options={{ title: 'Print report cards' }} />

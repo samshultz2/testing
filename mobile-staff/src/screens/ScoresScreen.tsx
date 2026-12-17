@@ -6,7 +6,7 @@ import { Button, C, Card, Choices, Empty, ErrorBox, Loading, Screen, Section, Te
 
 /** Score entry: class → subject → column (CA1, Exam…) → one score per student.
  *  The website's own score page decides what this person may enter. */
-export default function ScoresScreen() {
+export default function ScoresScreen({ navigation }: any) {
   const [sel, setSel] = useState<{ assignment_id?: number; class_subject_id?: number; assessment_type_id?: number }>({});
   const page = useLoad(() => api.web('scores', sel), [sel.assignment_id, sel.class_subject_id, sel.assessment_type_id]);
   const [vals, setVals] = useState<Record<number, string>>({});
@@ -46,6 +46,10 @@ export default function ScoresScreen() {
   return (
     <Screen>
       <Section title={d.terms?.find((t: any) => t.id === d.term_id)?.full_name || 'This term'} />
+      {d.assignments?.length ? (
+        <Button title="Import from Excel, photo or paste" icon="cloud-upload-outline" kind="soft" style={{ marginBottom: 12 }}
+          onPress={() => navigation.navigate('ScoreImports', { term_id: d.term_id, assignment_id: sel.assignment_id, class_subject_id: sel.class_subject_id })} />
+      ) : null}
       {d.assignments?.length ? (
         <Choices items={d.assignments.map((a: any) => ({ value: a.id, label: a.display_name }))} value={sel.assignment_id}
           onChange={(v) => setSel({ assignment_id: v })} />
