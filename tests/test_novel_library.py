@@ -444,3 +444,57 @@ def test_novel_options_are_shuffled_but_marked_on_their_real_letter(app, novel):
     r = c.post('/exam/mock-jamb/study/answer', json={'qid': novel['real'], 'selected': 'A', 'correct': 1},
                headers={'X-CSRFToken': tok, 'X-Requested-With': 'fetch'})
     assert r.get_json()['correct'] is True and r.get_json()['key'] == 'A'
+
+
+def test_novel_questions_pdf_shuffled_with_answer_key(app, auth_client, novel):
+    """Staff download the novel's questions (all, or one chapter) as a PDF
+    with the answers on the last page; every download shuffles the questions
+    and their options, and the key follows that copy's lettering."""
+    import random
+    import fitz
+    from models import MockJAMBQuestion
+    from utils import novel_paper
+    tok = auth_csrf(auth_client)
+    url = '/mock-jamb/novels/%s' % novel['key']
+    # BLOCKS: q1 (answer B, "To attend school") gets chapter 2 from the form; q2 says Chapter 3
+    auth_client.post(url + '/questions', data={'_csrf_token': tok, 'raw': BLOCKS, 'action': 'save', 'chapter': 2})
+    with app.app_context():
+        mine = [q for q in MockJAMBQuestion.query.filter_by(subject_id=novel['eng'], section='novel').all()
+                if q.topic == novel['full']]
+        mine[0].question_text = '<p>Who <b>really</b> waited&nbsp;by the door?</p>'
+        from models import db
+        db.session.commit()
+        qs = novel_paper.questions(novel['eng'], novel['full'])
+        assert len(qs) == 3                                         # real JAMB q + 2 practice
+        right = {q.id: dict((L.upper(), t) for L, t in q.options)[q.correct_option.upper()] for q in qs}
+        orders, letters = set(), set()
+        for seed in range(25):
+            items = novel_paper.shuffled(qs, random.Random(seed))
+            orders.add(tuple(it['id'] for it in items))
+            for it in items:
+                opts = dict(it['options'])
+                assert [L for L, _t in it['options']] == list('ABCD')[:len(opts)]
+                assert opts[it['answer']] == novel_paper.plain(right[it['id']])     # key matches this copy
+                letters.add((it['id'], it['answer']))
+        assert len(orders) > 1 and len(letters) > len(qs)           # order and lettering both change
+        assert novel_paper.plain('<p>Who <b>really</b> waited&nbsp;by the door?</p>') == 'Who [b]really[/b] waited by the door?'
+        assert [q.id for q in novel_paper.questions(novel['eng'], novel['full'], which='jamb')] == [novel['real']]
+        assert len(novel_paper.questions(novel['eng'], novel['full'], which='school')) == 2
+        assert len(novel_paper.questions(novel['eng'], novel['full'], chapter=3)) == 1
+
+    page = auth_client.get(url).get_data(as_text=True)
+    assert 'Download the questions (PDF)' in page and 'Chapter 3 (1)' in page and 'All questions (3)' in page
+
+    r = auth_client.get(url + '/questions.pdf')
+    assert r.status_code == 200 and r.data[:4] == b'%PDF'
+    doc = fitz.open(stream=r.data, filetype='pdf')
+    text = ''.join(p.get_text() for p in doc)
+    last = doc[-1].get_text()
+    assert 'ANSWER KEY' in last and 'Who owns the bakery?' in text and 'really' in text and '<b>' not in text
+
+    r = auth_client.get(url + '/questions.pdf?ch=3')
+    t = ''.join(p.get_text() for p in fitz.open(stream=r.data, filetype='pdf'))
+    assert 'Chapter 3' in t and 'Who owns the bakery?' in t and 'Why did Tola leave Ibadan?' not in t
+
+    r = auth_client.get(url + '/questions.pdf?ch=9')                 # nothing there: back with a message
+    assert r.status_code in (302, 303)

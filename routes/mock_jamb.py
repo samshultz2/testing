@@ -22,6 +22,7 @@ from models.mock_jamb import MockJAMBExam, MockJAMBResult, MockJAMBAnalytics
 from utils.helpers import login_required, WAEC_SUBJECTS, get_sss3_students, student_subject_map
 from utils.branch_scope import require_branch_access, branch_for_new, scope_query
 from utils.csrf import csrf_protect
+from utils.security import rate_limited
 from utils.jamb_config import (
     convert_correct_to_100, question_count_map, COMPULSORY_SUBJECT,
     MAX_TOTAL_SCORE,
@@ -5600,6 +5601,36 @@ def novel_pdf_remove(key):
         db.session.commit()
     flash('PDF removed.', 'info')
     return redirect(_novel_url(key, 'pdf'))
+
+
+@mock_jamb_bp.route('/novels/<key>/questions.pdf')
+@login_required
+@rate_limited('export', max_requests=40, window_minutes=10)
+def novel_questions_pdf(key):
+    """The novel's questions as a printable paper, answer key on the last page.
+    ``ch``: one chapter (else all); ``which``: both | jamb | school. Each
+    download shuffles the questions and each question's options afresh."""
+    from io import BytesIO
+    from werkzeug.utils import secure_filename
+    from utils import cbt_paper, novel_paper, novels
+    from utils.school import school_profile, document_branding
+    from utils.web_exports import pdf_response
+    e = _novel_or_404(key)
+    eng = novels.english_subject()
+    ch = request.args.get('ch', type=int)
+    which = request.args.get('which') if request.args.get('which') in novel_paper.WHICH else 'both'
+    qs = novel_paper.questions(eng.id if eng else None, e['value'], chapter=ch, which=which)
+    if not qs:
+        flash(('No questions on chapter %d to download.' % ch) if ch else 'No questions on this novel to download yet.',
+              'info')
+        return redirect(_novel_url(key, 'download'))
+    spec = novel_paper.spec(e['value'], novel_paper.shuffled(qs), chapter=ch, school=school_profile(),
+                            branding=document_branding(), root=current_app.root_path,
+                            size=request.args.get('size', 'm'), cols=request.args.get('cols', '1'))
+    from utils.audit import log_action
+    log_action('mock_jamb.novel_questions_pdf', detail='%s ch=%s which=%s n=%d' % (e['value'], ch or 'all', which, len(qs)))
+    stem = secure_filename('%s %s questions' % (e['title'], ('chapter %d' % ch) if ch else 'all')) or 'novel_questions'
+    return pdf_response(BytesIO(cbt_paper.render_pdf(spec)), stem + '.pdf', inline=False)
 
 
 @mock_jamb_bp.route('/novels/<key>/questions', methods=['POST'])

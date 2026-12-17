@@ -41,6 +41,7 @@
 .nm-drop:hover,.nm-drop.over{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 5%,transparent)}
 .nm-drop i{font-size:1.5rem;color:var(--primary)}
 .nm-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.nm-dl{display:grid;gap:.6rem}.nm-dl label{display:grid;gap:.25rem;font-size:.8rem;font-weight:700;color:var(--text-muted);margin:0}.nm-dl .rs-btn{width:100%;justify-content:center}
 .nm-drop .fn.bad{color:var(--danger,#dc2626);font-weight:600}
 .nm-drop b{color:var(--text-primary)}
 .nm-fmt{font-size:.8rem;color:var(--text-muted);margin-top:.7rem}
@@ -218,6 +219,36 @@ Maths/LaTeX works the same as in the question bank.</pre></details>
           {% if mode == 'school' and not practice %}<p class="nv-note warn" style="margin:.7rem 0 0"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> There are no practice questions yet, so students get no novel questions.</p>{% endif %}
           {% if can_study %}<button class="rs-btn primary" style="margin-top:.75rem;width:100%"><i class="fas fa-check" aria-hidden="true"></i> Save</button>{% endif %}
         </form>
+      </section>
+
+      <section class="nm-card" id="download" aria-labelledby="nmDH">
+        <h3 id="nmDH"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download the questions (PDF)</h3>
+        <p class="sub">A printable paper with the answers on the last page. Every download mixes up the questions and the options (A–D) afresh, so each copy is a different version with its own answer key.</p>
+        {% set total = e.jamb + practice|length %}
+        {% if total %}
+        <form method="get" action="{{ url_for('mock_jamb.novel_questions_pdf', key=e.key) }}" class="nm-dl">
+          <label>Questions
+            <select name="ch" class="nm-in">
+              <option value="">All questions ({{ total }})</option>
+              {% for n in ch_counts|dictsort %}<option value="{{ n[0] }}">Chapter {{ n[0] }} ({{ n[1] }})</option>{% endfor %}
+            </select></label>
+          <label>Include
+            <select name="which" class="nm-in">
+              <option value="both" {{ 'selected' if mode == 'both' }}>Real JAMB and practice</option>
+              <option value="jamb" {{ 'selected' if mode == 'jamb' }}>Real JAMB only</option>
+              <option value="school" {{ 'selected' if mode == 'school' }}>Practice only</option>
+            </select></label>
+          <label>Layout
+            <select name="cols" class="nm-in">
+              <option value="1">One column</option>
+              <option value="2">Two columns (fewer pages)</option>
+            </select></label>
+          <button class="rs-btn primary"><i class="fas fa-download" aria-hidden="true"></i> Download PDF</button>
+        </form>
+        {% if not ch_counts %}<p class="nm-empty" style="margin-top:.6rem">To download one chapter at a time, tag questions with their chapter (under "Your practice questions").</p>{% endif %}
+        {% else %}
+        <p class="nm-empty">No questions on this novel yet.</p>
+        {% endif %}
       </section>
 
       <section class="nm-card" id="pdf" aria-labelledby="nmFH">

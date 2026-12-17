@@ -5652,6 +5652,13 @@
 ]
 ],
 [
+"mock_jamb.novel_questions_pdf",
+"/mock-jamb/novels/<key>/questions.pdf",
+[
+"GET"
+]
+],
+[
 "mock_jamb.novel_source",
 "/mock-jamb/novels/<key>/source",
 [
