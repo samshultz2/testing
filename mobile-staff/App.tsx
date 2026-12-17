@@ -36,6 +36,8 @@ import WorkflowScreen from './src/screens/results/WorkflowScreen';
 import BroadsheetScreen from './src/screens/results/BroadsheetScreen';
 import BulkEntryScreen from './src/screens/results/BulkEntryScreen';
 import { ScoreImportScreen, ScoreImportsScreen } from './src/screens/results/ImportScreens';
+import { ExamHallPlanScreen, ExamHallsScreen } from './src/screens/exams/HallScreens';
+import { ExamTimetablePasteScreen, ExamTimetableScreen, ExamTimetablesScreen } from './src/screens/exams/TimetableScreens';
 import { ExamEntryScreen, ExamResultsScreen, ExamStudentScreen, ExamSubjectScreen, JambResultsScreen, JambStudentScreen } from './src/screens/exams/ExternalScreens';
 import CommentsScreen from './src/screens/results/CommentsScreen';
 import BehaviourScreen from './src/screens/results/BehaviourScreen';
@@ -142,6 +144,11 @@ function Root() {
           <Stack.Screen name="JambResults" component={JambResultsScreen} options={{ title: 'JAMB results' }} />
           <Stack.Screen name="JambStudent" component={JambStudentScreen} options={{ title: 'JAMB results' }} />
           <Stack.Screen name="ExamEntry" component={ExamEntryScreen} options={{ title: 'Enter results' }} />
+          <Stack.Screen name="ExamTimetables" component={ExamTimetablesScreen} options={{ title: 'Exam timetables' }} />
+          <Stack.Screen name="ExamTimetable" component={ExamTimetableScreen} options={{ title: 'Exam timetable' }} />
+          <Stack.Screen name="ExamTimetablePaste" component={ExamTimetablePasteScreen} options={{ title: 'Paste papers' }} />
+          <Stack.Screen name="ExamHalls" component={ExamHallsScreen} options={{ title: 'Exam halls' }} />
+          <Stack.Screen name="ExamHallPlan" component={ExamHallPlanScreen} options={{ title: 'Hall plan' }} />
           <Stack.Screen name="ReportComments" component={CommentsScreen} options={{ title: 'Comments' }} />
           <Stack.Screen name="Behaviour" component={BehaviourScreen} options={{ title: 'Behaviour' }} />
           <Stack.Screen name="PrintAll" component={PrintAllScreen} options={{ title: 'Print report cards' }} />

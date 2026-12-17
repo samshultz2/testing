@@ -243,3 +243,23 @@ def test_template_rows_leave_out_secret_columns(app, school):
         out = _tpl_json({'u': u})['u']
     assert out['username'] == 'sapp_admin'
     assert not any('pass' in k or 'secret' in k or 'token' in k for k in out)
+
+
+def test_site_exam_tools_answer_json(client, school):
+    """Exam timetable and exam hall pages hand the app their data as JSON; a
+    preview post (paste) is a success, not an error."""
+    h = _hdr(client, 'sapp_admin')
+    r = client.post('/api/v1/staff/site/tools/exam-timetable/create', headers=h,
+                    data={'board': 'waec', 'year': '2027', 'start_date': '2027-05-03', 'end_date': '2027-06-20'})
+    assert r.get_json()['ok'], r.get_json()
+    tid = int(r.get_json()['redirect'].rstrip('/').split('/')[-1])
+    r = client.post('/api/v1/staff/site/tools/exam-timetable/%d/papers' % tid, headers=h, data={
+        'exam_date': '2027-05-04', 'start_time': '09:00', 'end_time': '11:00', 'subject': 'Physics', 'paper': 'Paper 2 (Essay)'})
+    assert r.get_json()['ok']
+    d = client.get('/api/v1/staff/site/tools/exam-timetable/%d' % tid, headers=h).get_json()
+    assert d['xt']['id'] == tid and d['d']['rows'][0]['p']['subject'] == 'Physics'
+    r = client.post('/api/v1/staff/site/tools/exam-timetable/%d/paste' % tid, headers=h,
+                    data={'data': '2027-05-05, 09:00, 11:00, Chemistry, Paper 2 (Essay)'})
+    assert r.status_code == 200 and r.get_json()['summary']['ok'] == 1
+    d = client.get('/api/v1/staff/site/tools/exam-halls/', headers=h).get_json()
+    assert d['ok'] and 'assignments' in d and 'plans' in d

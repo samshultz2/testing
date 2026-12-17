@@ -44,6 +44,13 @@ registerRoutes([
   [/^\/results\/jamb\/student\/\d+(\?|$)/, 'JambStudent'],
   [/^\/results\/(waec|neco)\/?(\?|$)/, 'ExamResults'],
   [/^\/results\/jamb\/?(\?|$)/, 'JambResults'],
+  // exam timetable designer
+  [/^\/tools\/exam-timetable\/\d+\/paste(\?|$)/, 'ExamTimetablePaste'],
+  [/^\/tools\/exam-timetable\/\d+\/?(\?|$)/, 'ExamTimetable'],
+  [/^\/tools\/exam-timetable\/?(\?|$)/, 'ExamTimetables'],
+  // exam hall allocator
+  [/^\/tools\/exam-halls\/plans\/\d+\/?(\?|$)/, 'ExamHallPlan'],
+  [/^\/tools\/exam-halls\/?(\?|$)/, 'ExamHalls'],
   // students
   [/^\/students\?(.*&)?tool=paste/, 'StudentsPaste'],
   [/^\/students\/add(\?|$)/, 'StudentForm'],

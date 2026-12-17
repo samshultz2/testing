@@ -257,7 +257,7 @@ SITE_BLOCKED = {'main.set_view_branch', 'main.set_theme', 'main.api_push_subscri
                 'main.api_push_unsubscribe', 'users.impersonate'}
 # Printable website pages (plain HTML meant for the printer): sent as they are,
 # for the app to print or save as PDF.
-PRINT_PAGES = {'scratchcards.print_cards'}
+PRINT_PAGES = {'scratchcards.print_cards', 'exam_timetable.print_view'}
 FILE_TYPES = ('application/pdf', 'text/csv', 'application/zip', 'image/',
               'application/vnd.openxmlformats', 'application/vnd.ms-excel')
 
@@ -371,6 +371,10 @@ TEMPLATE_DATA = {
     'results.view_waec_student', 'results.view_neco_student', 'results.add_waec', 'results.add_neco',
     'results.edit_waec', 'results.edit_neco', 'results.jamb_list', 'results.jamb_subject',
     'results.view_jamb_student', 'results.add_jamb', 'results.edit_jamb',
+    # exam timetable designer
+    'exam_timetable.index', 'exam_timetable.edit', 'exam_timetable.paste',
+    # exam hall allocator
+    'exam_halls.index', 'exam_halls.allocate', 'exam_halls.view_plan',
 }
 _SKIP_KEYS = {'request', 'session', 'g', 'config', 'url_for', 'get_flashed_messages', 'csp_nonce',
               'current_user', 'self', 'ch', 'burl', 'board'}
@@ -418,7 +422,9 @@ def _template_page(endpoint, view_args):
         out['columns'] = [{'id': at.id, 'name': at.short_name or at.name, 'max': mx} for at, mx in ctx['columns']]
     out['stage'] = 'review' if name.endswith('_review.html') else 'form'
     out['notes'] = bad
-    if request.method == 'POST' and out['stage'] == 'form':
+    # A form page that comes back after a post: for the score imports that
+    # means it failed; elsewhere (previews) only an error message says so.
+    if request.method == 'POST' and out['stage'] == 'form' and (endpoint in TEMPLATE_PAGES or bad):
         return jsonify(ok=False, error=' '.join(bad) or 'That did not work. Check and try again.', **out), 400
     return jsonify(ok=True, **out)
 
@@ -498,11 +504,13 @@ MENU = [
         ('affective', 'Behaviour ratings', 'Affective and psychomotor traits', 'happy', 'subjects.affective', '/subjects/affective'),
         ('print_all', 'Print report cards', 'Every report card in a class as one PDF', 'print', 'subjects.print_all_report_cards', '/subjects/report-cards/print-all'),
     ]),
-    ('External exams', [
+    ('Exams', [
         ('waec', 'WAEC results', 'Grades, credits, subjects and each candidate', 'ribbon', 'results.waec_list', '/results/waec'),
         ('neco', 'NECO results', 'Grades, credits, subjects and each candidate', 'ribbon-outline', 'results.neco_list', '/results/neco'),
         ('jamb', 'JAMB results', 'Scores, bands, subjects and rankings', 'school', 'results.jamb_list', '/results/jamb'),
         ('exam_entry', 'Enter exam results', 'WAEC, NECO or JAMB, one student at a time', 'add-circle', 'results.add_waec', '/results/waec/add'),
+        ('exam_halls', 'Exam halls', 'Seat candidates across halls, classes mixed', 'business', 'exam_halls.index', '/tools/exam-halls/'),
+        ('exam_tt', 'Exam timetable', 'WAEC / NECO papers, halls, invigilators and clashes', 'calendar', 'exam_timetable.index', '/tools/exam-timetable/'),
     ]),
     ('Results analysis', [
         ('analytics', 'Class analytics', 'Hardest subjects, students who need help', 'bar-chart', 'subjects.analytics_dashboard', '/subjects/analytics'),
