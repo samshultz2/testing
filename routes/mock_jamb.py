@@ -3887,8 +3887,8 @@ def portal_sit(exam_id):
                     mock_exam_id=exam.id, student_id=student.id).first()
         saved = {a.question_id: a.selected_option for a in att.answers}
         # seconds left = duration - elapsed
-        import datetime as _dt
-        elapsed = (_dt.datetime.now() - att.started_at).total_seconds() if att.started_at else 0
+        from utils.timeutil import server_now      # started_at is written with the server clock
+        elapsed = (server_now() - att.started_at).total_seconds() if att.started_at else 0
         remaining = max(0, int((att.duration_minutes or 120) * 60 - elapsed))
         from utils.mock_jamb_sitting import is_calculation_subject
         payload = sitting_payload(exam, subject_ids, att)

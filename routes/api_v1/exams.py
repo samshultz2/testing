@@ -8,7 +8,6 @@ text is sent as the same sanitised HTML the website shows; the app renders it
 figures under /static load as they do on the website.
 """
 import random
-from datetime import datetime
 
 from flask import g, jsonify, request
 from sqlalchemy.exc import IntegrityError
@@ -371,7 +370,8 @@ def mock_start(exam_id):
             db.session.rollback()
             att = MockJAMBAttempt.query.filter_by(mock_exam_id=exam.id, student_id=st.id).first()
     payload = sitting_payload(exam, subject_ids, att)
-    elapsed = (datetime.now() - att.started_at).total_seconds() if att.started_at else 0
+    from utils.timeutil import server_now      # started_at is written with the server clock
+    elapsed = (server_now() - att.started_at).total_seconds() if att.started_at else 0
     remaining = max(0, int((att.duration_minutes or 120) * 60 - elapsed))
 
     def qd(d):
