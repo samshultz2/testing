@@ -42,13 +42,14 @@ def test_contents_page_lists_and_links_every_student(app, theme):
         for sur in ('Bello', 'Okafor', 'Yusuf'):
             assert sur + tag in first
         # Rows are A–Z by surname; each links to the page that holds that slip.
-        targets = sorted(l['page'] for l in d[0].get_links() if l.get('kind') == fitz.LINK_GOTO)
-        assert targets == [1, 2, 3]
-        for link in d[0].get_links():
+        from tests.pdf_links import link_targets
+        targets = link_targets(d, d[0])
+        assert sorted(targets) == [1, 2, 3]
+        for link, page in zip(d[0].get_links(), targets):
             name_on_row = d[0].get_textbox(link['from'])
             surname = next(s for s in ('Bello', 'Okafor', 'Yusuf') if s in name_on_row)
-            assert surname + tag in d[link['page']].get_text().replace('\n', ' ') or \
-                surname.upper() + tag in d[link['page']].get_text().upper()
+            assert surname + tag in d[page].get_text().replace('\n', ' ') or \
+                surname.upper() + tag in d[page].get_text().upper()
         # The PDF outline lists the contents page and every student.
         outline = [t[1] for t in d.get_toc()]
         assert outline[0] == 'Contents' and len(outline) == 4
@@ -84,5 +85,6 @@ def test_contents_spills_onto_more_pages_for_big_classes(app, monkeypatch):
     with fitz.open(stream=buf.getvalue(), filetype='pdf') as d:
         assert len(d) == 2 + n
         assert len(d[0].get_links()) == _TOC_ROWS and len(d[1].get_links()) == 5
-        assert max(l['page'] for l in d[1].get_links()) == 2 + n - 1     # last student, last page
+        from tests.pdf_links import link_targets
+        assert max(link_targets(d, d[1])) == 2 + n - 1                  # last student, last page
         assert 'Page 2 of 2' in d[1].get_text()
