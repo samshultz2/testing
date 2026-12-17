@@ -498,3 +498,22 @@ def test_novel_questions_pdf_shuffled_with_answer_key(app, auth_client, novel):
 
     r = auth_client.get(url + '/questions.pdf?ch=9')                 # nothing there: back with a message
     assert r.status_code in (302, 303)
+
+
+def test_long_answer_key_stays_readable():
+    """A long paper's key is at most 6 column pairs across (it ran to 22 and
+    the numbers ran into each other); more questions continue underneath."""
+    import fitz
+    from utils import cbt_paper
+    qs = [{'text': 'Q%d?' % i, 'image': None, 'options': [(L, L.lower()) for L in 'ABCD'], 'answer': 'ABCD'[i % 4],
+           'marks': 1.0} for i in range(550)]
+    spec = {'version': 'key', 'cols': 1, 'size': 'm', 'name_box': False, 'show_instructions': False, 'title': 'T',
+            'subject': '', 'klass': '', 'duration': 0, 'date': '', 'total': 0, 'instructions': '',
+            'uniform_marks': None, 'questions': qs, 'school': {}, 'primary': '#0d6a4e', 'root': None}
+    doc = fitz.open(stream=cbt_paper.render_pdf(spec), filetype='pdf')
+    words = [w for p in doc for w in p.get_text('words')]
+    heads = [w for w in words if w[4] == 'No.']
+    first_row_y = min(w[1] for w in heads)
+    assert sum(1 for w in heads if abs(w[1] - first_row_y) < 1) == cbt_paper.KEY_COLS
+    nums = {w[4] for w in words}
+    assert all(str(k) in nums for k in range(1, 551))       # every number is its own word, nothing run together

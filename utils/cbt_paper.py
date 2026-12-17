@@ -31,6 +31,7 @@ def wrap_bare(text):
 
 PT_SIZES = {'s': 10.0, 'm': 11.0, 'l': 12.5}
 VERSIONS = ('paper', 'marked', 'key_end', 'key')
+KEY_COLS = 6          # answer-key column pairs across the page (25 questions each)
 INK = (0.06, 0.07, 0.10)
 MUTED = (0.38, 0.42, 0.48)
 RULE = (0.80, 0.83, 0.87)
@@ -854,45 +855,57 @@ def render_pdf(spec):
             c.line(w + 8, 9, self.aw, 9)
 
     def key_table():
+        """The answer key: columns of 25 (No. | Ans) side by side, at most
+        KEY_COLS pairs across the page so a long paper's key stays readable;
+        more questions continue in further blocks underneath (and onto the
+        next page)."""
         from reportlab.platypus import Table, TableStyle
         qs = spec['questions']
         per_col = 25 if len(qs) > 50 else max(10, -(-len(qs) // 4))
-        ncols = max(1, -(-len(qs) // per_col))
-        data = []
-        for r in range(per_col):
-            row = []
-            for cidx in range(ncols):
-                i = cidx * per_col + r
-                if i < len(qs):
-                    row += [str(i + 1), qs[i]['answer'] or '—']
-                else:
-                    row += ['', '']
-            data.append(row)
-        header = []
-        for _ in range(ncols):
-            header += ['No.', 'Ans']
-        data.insert(0, header)
+        per_block = per_col * KEY_COLS
         avail = PW - 2 * margin
-        unit = min(avail / ncols, 120)
-        widths = []
-        for _ in range(ncols):
-            widths += [unit * .45, unit * .45]
-        t = Table(data, colWidths=widths, hAlign='CENTER')
-        st = [('FONT', (0, 0), (-1, -1), Fonts.name['R'], 10.5),
-              ('FONT', (0, 0), (-1, 0), Fonts.name['B'], 9),
-              ('TEXTCOLOR', (0, 0), (-1, 0), MUTED),
-              ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
-              ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-              ('LINEBELOW', (0, 0), (-1, 0), .8, primary),
-              ('ROWBACKGROUNDS', (0, 1), (-1, -1), [None, (0.97, 0.975, 0.985)]),
-              ('TOPPADDING', (0, 0), (-1, -1), 3), ('BOTTOMPADDING', (0, 0), (-1, -1), 3)]
-        for cidx in range(ncols):
-            st.append(('FONT', (cidx * 2 + 1, 1), (cidx * 2 + 1, -1), Fonts.name['B'], 10.5))
-            st.append(('TEXTCOLOR', (cidx * 2 + 1, 1), (cidx * 2 + 1, -1), primary))
-            if cidx:
-                st.append(('LINEBEFORE', (cidx * 2, 0), (cidx * 2, -1), .6, RULE))
-        t.setStyle(TableStyle(st))
-        return t
+        out = []
+        for b0 in range(0, max(1, len(qs)), per_block):
+            block = qs[b0:b0 + per_block]
+            ncols = max(1, -(-len(block) // per_col))
+            rows_here = min(per_col, len(block))
+            data = []
+            for r in range(rows_here):
+                row = []
+                for cidx in range(ncols):
+                    i = cidx * per_col + r
+                    if i < len(block):
+                        row += [str(b0 + i + 1), block[i]['answer'] or '—']
+                    else:
+                        row += ['', '']
+                data.append(row)
+            header = []
+            for _ in range(ncols):
+                header += ['No.', 'Ans']
+            data.insert(0, header)
+            unit = min(avail / (KEY_COLS if len(qs) > per_block else ncols), 120)   # blocks line up
+            widths = []
+            for _ in range(ncols):
+                widths += [unit * .48, unit * .42]
+            t = Table(data, colWidths=widths, hAlign='CENTER', repeatRows=1)
+            st = [('FONT', (0, 0), (-1, -1), Fonts.name['R'], 10.5),
+                  ('FONT', (0, 0), (-1, 0), Fonts.name['B'], 9),
+                  ('TEXTCOLOR', (0, 0), (-1, 0), MUTED),
+                  ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+                  ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+                  ('LINEBELOW', (0, 0), (-1, 0), .8, primary),
+                  ('ROWBACKGROUNDS', (0, 1), (-1, -1), [None, (0.97, 0.975, 0.985)]),
+                  ('TOPPADDING', (0, 0), (-1, -1), 3), ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
+                  ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]
+            for cidx in range(ncols):
+                st.append(('FONT', (cidx * 2 + 1, 1), (cidx * 2 + 1, -1), Fonts.name['B'], 10.5))
+                st.append(('TEXTCOLOR', (cidx * 2 + 1, 1), (cidx * 2 + 1, -1), primary))
+                if cidx:
+                    st.append(('LINEBEFORE', (cidx * 2, 0), (cidx * 2, -1), .6, RULE))
+            t.setStyle(TableStyle(st))
+            out.append(t)
+            out.append(Spacer(1, 14))
+        return out[:-1] if out else out
 
     buf = io.BytesIO()
     doc = BaseDocTemplate(buf, pagesize=A4, leftMargin=margin, rightMargin=margin,
@@ -906,7 +919,7 @@ def render_pdf(spec):
     qs = spec['questions']
     uniform = spec['uniform_marks']
     if version == 'key':
-        story.append(key_table())
+        story.extend(key_table())
     else:
         items = []
         mark = version == 'marked'
@@ -927,7 +940,7 @@ def render_pdf(spec):
         else:
             story.extend(items)
         if version == 'key_end' and qs:
-            story += [PageBreak(), Divider('ANSWER KEY'), Spacer(1, 6), key_table()]
+            story += [PageBreak(), Divider('ANSWER KEY'), Spacer(1, 6)] + key_table()
     story.append(_end_mark(Flowable, version))
     doc.build(story, canvasmaker=Numbered)
     return buf.getvalue()
