@@ -1,0 +1,291 @@
+// Building blocks shared by the website-area screens: pickers, sheets, menus,
+// stat tiles, progress bars, search, banners and section headers.
+import React, { useState } from 'react';
+import { Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { C, ErrorBox, F, Icon, IconBox, IconName, Loading, s, Screen, Text, Tint, TINT } from './ui';
+
+export type Opt = { value: string | number; label: string; sub?: string };
+
+/** Bottom sheet that slides over the screen. */
+export function Sheet({ open, title, onClose, children }:
+  { open: boolean; title: string; onClose: () => void; children: React.ReactNode }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
+      <Pressable style={{ flex: 1, backgroundColor: 'rgba(15,23,42,0.45)' }} onPress={onClose} accessibilityLabel="Close" />
+      <View style={{ backgroundColor: '#fff', borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '82%',
+        paddingBottom: insets.bottom + 12 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', padding: 18, paddingBottom: 10 }}>
+          <Text style={{ flex: 1, fontFamily: F.head, fontSize: 18, color: C.ink }}>{title}</Text>
+          <Pressable onPress={onClose} hitSlop={10} accessibilityLabel="Close"><Icon name="close" size={24} color={C.muted} /></Pressable>
+        </View>
+        <ScrollView contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 12 }} keyboardShouldPersistTaps="handled">
+          {children}
+        </ScrollView>
+      </View>
+    </Modal>
+  );
+}
+
+/** A labelled drop-down: shows the choice, opens a searchable list. */
+export function Select({ label, value, options, onChange, placeholder = 'Choose…', blank, style }:
+  { label?: string; value: any; options: Opt[]; onChange: (v: any) => void; placeholder?: string; blank?: string; style?: any }) {
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState('');
+  const cur = options.find((o) => String(o.value) === String(value ?? ''));
+  const all = blank !== undefined ? [{ value: '', label: blank }, ...options] : options;
+  const shown = q.trim() ? all.filter((o) => o.label.toLowerCase().includes(q.trim().toLowerCase())) : all;
+  return (
+    <View style={[{ marginBottom: 12 }, style]}>
+      {label ? <Text style={s.label}>{label}</Text> : null}
+      <Pressable accessibilityRole="button" accessibilityLabel={(label ? label + ': ' : '') + (cur?.label || placeholder)}
+        onPress={() => { setQ(''); setOpen(true); }} style={[s.inputWrap, { justifyContent: 'space-between' }]}>
+        <Text style={{ flex: 1, fontSize: 15.5, color: cur ? C.ink : C.faint }} numberOfLines={1}>{cur?.label || (value === '' && blank) || placeholder}</Text>
+        <Icon name="chevron-down" size={18} color={C.muted} />
+      </Pressable>
+      <Sheet open={open} title={label || placeholder} onClose={() => setOpen(false)}>
+        {all.length > 8 ? <Search value={q} onChange={setQ} placeholder="Search" /> : null}
+        {shown.map((o) => {
+          const on = String(o.value) === String(value ?? '');
+          return (
+            <Pressable key={String(o.value)} onPress={() => { onChange(o.value); setOpen(false); }}
+              style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 14, borderBottomWidth: 1,
+                borderBottomColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 16, color: on ? C.brand : C.ink, fontWeight: on ? '700' : '500' }}>{o.label}</Text>
+                {o.sub ? <Text style={{ fontSize: 13, color: C.muted, marginTop: 2 }}>{o.sub}</Text> : null}
+              </View>
+              {on ? <Icon name="checkmark" size={20} color={C.brand} /> : null}
+            </Pressable>
+          );
+        })}
+        {!shown.length ? <Text style={{ color: C.muted, paddingVertical: 16 }}>Nothing matches.</Text> : null}
+      </Sheet>
+    </View>
+  );
+}
+
+/** Term + class pickers used across the results screens. */
+export function TermClass({ d, go, termBlank, children }:
+  { d: any; go: (p: Record<string, any>) => void; termBlank?: boolean; children?: React.ReactNode }) {
+  return (
+    <View style={[s.card, { paddingBottom: 6 }]}>
+      <Select label="Term" value={d.term_id ?? ''} blank={termBlank ? 'Select term' : undefined}
+        options={(d.terms || []).map((t: any) => ({ value: t.id, label: t.full_name || t.name }))}
+        onChange={(v) => go({ term_id: v, assignment_id: '' })} />
+      <Select label="Class" value={d.assignment_id ?? ''} placeholder="Choose a class…"
+        options={(d.assignments || []).map((a: any) => ({ value: a.id, label: a.display_name || a.name }))}
+        onChange={(v) => go({ assignment_id: v })} />
+      {children}
+    </View>
+  );
+}
+
+/** Search box. */
+export function Search({ value, onChange, placeholder = 'Search' }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
+  return (
+    <View style={[s.inputWrap, { marginBottom: 12, backgroundColor: '#fff' }]}>
+      <Icon name="search" size={18} color={C.faint} style={{ marginRight: 10 }} />
+      <TextInput value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor={C.faint}
+        style={s.input} autoCorrect={false} returnKeyType="search" accessibilityLabel={placeholder} />
+      {value ? <Pressable onPress={() => onChange('')} hitSlop={10} accessibilityLabel="Clear"><Icon name="close-circle" size={18} color={C.faint} /></Pressable> : null}
+    </View>
+  );
+}
+
+/** Segmented control (two to four options). */
+export function Seg({ options, value, onChange }: { options: { value: any; label: string; count?: number }[]; value: any; onChange: (v: any) => void }) {
+  return (
+    <View style={{ flexDirection: 'row', backgroundColor: '#e2e8f0', borderRadius: 14, padding: 4, marginBottom: 12 }}>
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <Pressable key={String(o.value)} onPress={() => onChange(o.value)} accessibilityRole="button" accessibilityState={{ selected: on }}
+            style={{ flex: 1, alignItems: 'center', paddingVertical: 9, borderRadius: 11, backgroundColor: on ? '#fff' : 'transparent' }}>
+            <Text style={{ fontWeight: '700', fontSize: 13.5, color: on ? C.brand : C.slate }} numberOfLines={1}>
+              {o.label}{o.count !== undefined ? ` ${o.count}` : ''}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+const TONE = { good: '#059669', mid: '#b45309', bad: '#dc2626', '': C.ink } as const;
+export const toneColor = (t: string) => (TONE as any)[t] || C.ink;
+
+/** Two-column stat tiles. */
+export function Tiles({ items }: { items: ({ label: string; value: any; unit?: string; sub?: string; tone?: string } | false | null | undefined)[] }) {
+  const list = items.filter(Boolean) as any[];
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      {list.map((t, i) => (
+        <View key={i} style={[s.card, { width: '48.5%', padding: 14, marginBottom: 10 }]}>
+          <Text style={{ fontSize: 12.5, color: C.muted }} numberOfLines={1}>{t.label}</Text>
+          <Text style={{ fontFamily: F.head, fontSize: 22, color: toneColor(t.tone || ''), marginTop: 4 }} numberOfLines={1}>
+            {t.value ?? '–'}{t.unit ? <Text style={{ fontSize: 14, color: C.muted }}>{t.unit}</Text> : null}</Text>
+          {t.sub ? <Text style={{ fontSize: 12, color: C.muted, marginTop: 2 }} numberOfLines={2}>{t.sub}</Text> : null}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Progress bar (green when full, amber from half, red below). */
+export function Meter({ value, max, color }: { value: number; max: number; color?: string }) {
+  const p = max ? Math.min(100, Math.round((value / max) * 100)) : 0;
+  const c = color || (p >= 100 ? C.good : p >= 50 ? '#d97706' : C.bad);
+  return (
+    <View style={{ height: 7, backgroundColor: '#e2e8f0', borderRadius: 99, overflow: 'hidden', marginTop: 6 }}>
+      <View style={{ width: `${p}%`, height: '100%', backgroundColor: c, borderRadius: 99 }} />
+    </View>
+  );
+}
+
+/** Big percentage in a ring-coloured circle. */
+export function Ring({ value, label, size = 92 }: { value: number; label?: string; size?: number }) {
+  const p = Math.max(0, Math.min(100, Math.round(value || 0)));
+  const c = p >= 100 ? C.good : p >= 50 ? C.brand : '#d97706';
+  return (
+    <View style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 8, borderColor: c + '33',
+      alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ position: 'absolute', top: -8, left: -8, right: -8, bottom: -8, borderRadius: size, borderWidth: 8,
+        borderColor: c, borderLeftColor: p > 75 ? c : 'transparent', borderBottomColor: p > 50 ? c : 'transparent',
+        borderRightColor: p > 25 ? c : 'transparent', transform: [{ rotate: '45deg' }] }} />
+      <Text style={{ fontFamily: F.head, fontSize: 20, color: C.ink }}>{p}%</Text>
+      {label ? <Text style={{ fontSize: 11, color: C.muted }}>{label}</Text> : null}
+    </View>
+  );
+}
+
+/** Centered empty / "choose first" state inside a card. */
+export function Blank({ icon, title, text, children }: { icon: IconName; title: string; text?: string; children?: React.ReactNode }) {
+  return (
+    <View style={[s.card, { alignItems: 'center', paddingVertical: 28 }]}>
+      <IconBox name={icon} tint="indigo" size={52} />
+      <Text style={{ fontFamily: F.head, fontSize: 17, color: C.ink, marginTop: 12 }}>{title}</Text>
+      {text ? <Text style={{ color: C.muted, textAlign: 'center', marginTop: 6, lineHeight: 20 }}>{text}</Text> : null}
+      {children ? <View style={{ marginTop: 14, alignSelf: 'stretch' }}>{children}</View> : null}
+    </View>
+  );
+}
+
+/** Success / error / warning line at the top of a screen. */
+export function Banner({ tone = 'success', text, onClose }: { tone?: 'success' | 'error' | 'warn' | 'info'; text: string; onClose?: () => void }) {
+  const t = { success: ['#ecfdf5', '#047857', 'checkmark-circle'], error: ['#fff1f2', '#be123c', 'alert-circle'],
+    warn: ['#fffbeb', '#b45309', 'warning'], info: ['#eef2ff', '#4338ca', 'information-circle'] }[tone] as [string, string, IconName];
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'flex-start', backgroundColor: t[0], borderRadius: 14, padding: 12, marginBottom: 12 }}>
+      <Icon name={t[2]} size={19} color={t[1]} style={{ marginRight: 8, marginTop: 1 }} />
+      <Text style={{ flex: 1, color: t[1], lineHeight: 20 }}>{text}</Text>
+      {onClose ? <Pressable onPress={onClose} hitSlop={10} accessibilityLabel="Dismiss"><Icon name="close" size={18} color={t[1]} /></Pressable> : null}
+    </View>
+  );
+}
+
+/** Notice state for a screen: [msg, notify(tone, text), banner element]. */
+export function useNotice() {
+  const [msg, setMsg] = useState<{ tone: any; text: string } | null>(null);
+  const notify = (tone: 'success' | 'error' | 'warn' | 'info', text: string) => setMsg({ tone, text });
+  const el = msg ? <Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /> : null;
+  return { notify, banner: el, clear: () => setMsg(null) };
+}
+
+export type MenuItem = { icon: IconName; label: string; onPress: () => void; danger?: boolean } | { heading: string } | false | null | undefined;
+
+/** "⋯" button that opens a sheet of actions (headings group them). */
+export function ActionMenu({ items, title = 'Actions' }: { items: MenuItem[]; title?: string }) {
+  const [open, setOpen] = useState(false);
+  const list = items.filter(Boolean) as any[];
+  if (!list.some((x) => !x.heading)) return null;
+  return (
+    <>
+      <Pressable onPress={() => setOpen(true)} hitSlop={8} accessibilityLabel={title}
+        style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: C.line }}>
+        <Icon name="ellipsis-horizontal" size={20} color={C.slate} />
+      </Pressable>
+      <Sheet open={open} title={title} onClose={() => setOpen(false)}>
+        {list.map((it, i) => it.heading ? (
+          <Text key={i} style={[s.section, { marginTop: i ? 16 : 0, marginBottom: 4 }]}>{it.heading.toUpperCase()}</Text>
+        ) : (
+          <Pressable key={i} onPress={() => { setOpen(false); setTimeout(it.onPress, 250); }}
+            style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 13 }, pressed && { opacity: 0.6 }]}>
+            <Icon name={it.icon} size={20} color={it.danger ? C.bad : C.brand} style={{ marginRight: 14 }} />
+            <Text style={{ fontSize: 16, color: it.danger ? C.bad : C.ink }}>{it.label}</Text>
+          </Pressable>
+        ))}
+      </Sheet>
+    </>
+  );
+}
+
+/** Screen title with a sub-line and optional actions on the right. */
+export function Head({ title, sub, right }: { title: string; sub?: string; right?: React.ReactNode }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 14 }}>
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontFamily: F.head, fontSize: 22, color: C.ink }}>{title}</Text>
+        {sub ? <Text style={{ color: C.muted, marginTop: 2 }}>{sub}</Text> : null}
+      </View>
+      {right ? <View style={{ flexDirection: 'row', gap: 8, marginLeft: 8 }}>{right}</View> : null}
+    </View>
+  );
+}
+
+/** Small round score/position badge in a tone. */
+export function Badge({ text, tint = 'slate' }: { text: string | number; tint?: Tint }) {
+  const [bg, fg] = TINT[tint];
+  return (
+    <View style={{ minWidth: 34, height: 34, borderRadius: 17, backgroundColor: bg, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 }}>
+      <Text style={{ color: fg, fontWeight: '700', fontSize: 14 }}>{text}</Text>
+    </View>
+  );
+}
+
+/** Sticky save bar at the bottom of a long form. */
+export function SaveBar({ text, sub, children }: { text: string; sub?: string; children: React.ReactNode }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: C.line,
+      paddingHorizontal: 16, paddingTop: 10, paddingBottom: insets.bottom + 10 }}>
+      <View style={{ flex: 1, marginRight: 10 }}>
+        <Text style={{ fontWeight: '700', color: C.ink }}>{text}</Text>
+        {sub ? <Text style={{ fontSize: 12, color: C.muted }}>{sub}</Text> : null}
+      </View>
+      {children}
+    </View>
+  );
+}
+
+/** Check box with a label. */
+export function Check({ label, value, onChange, sub }: { label: string; value: boolean; onChange: (v: boolean) => void; sub?: string }) {
+  return (
+    <Pressable onPress={() => onChange(!value)} accessibilityRole="checkbox" accessibilityState={{ checked: value }}
+      style={{ flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 8 }}>
+      <Icon name={value ? 'checkbox' : 'square-outline'} size={22} color={value ? C.brand : C.faint} />
+      <View style={{ marginLeft: 10, flex: 1 }}>
+        <Text style={{ color: C.ink, fontSize: 15 }}>{label}</Text>
+        {sub ? <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 1 }}>{sub}</Text> : null}
+      </View>
+    </Pressable>
+  );
+}
+
+/** A website page screen: loading, error with retry, pull to refresh, and an
+ *  optional bar pinned under the scrolling content. */
+export function PageView({ p, children, footer }: { p: { data: any; error: string; loading: boolean; refresh: () => any }; children: () => React.ReactNode; footer?: () => React.ReactNode }) {
+  if (!p.data) {
+    if (p.error) return <Screen><ErrorBox message={p.error} onRetry={p.refresh} /></Screen>;
+    return <Loading />;
+  }
+  return (
+    <View style={{ flex: 1, backgroundColor: C.bg }}>
+      <Screen refreshing={p.loading} onRefresh={p.refresh}>
+        {p.error ? <Banner tone="error" text={p.error} /> : null}
+        {children()}
+      </Screen>
+      {footer ? footer() : null}
+    </View>
+  );
+}

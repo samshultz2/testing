@@ -1,0 +1,192 @@
+// Website pages inside the app. Every native screen is built on the same page
+// data the website shows (fetched through /api/v1/staff/site/<website path>),
+// so filters, permissions and actions match the website exactly.
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Alert, Linking, Platform } from 'react-native';
+import * as FileSystem from 'expo-file-system';
+import * as Sharing from 'expo-sharing';
+import * as Print from 'expo-print';
+import { api, getBaseUrl, getToken, withParams } from './api';
+
+/** Add query parameters to a website URL (keeps any it already has). */
+export const withQuery = withParams;
+
+/** May this user make changes here? Mirrors the website's canWrite(d, sub):
+ *  the page's `perms` block (module level, view-only, sub-sections). */
+export function canWrite(d: any, sub?: string) {
+  const p = d && d.perms;
+  if (!p) return true;
+  if (sub && p.subs && p.subs[sub]) return !!p.subs[sub].write;
+  return p.write !== false;
+}
+
+export type SitePage<T = any> = {
+  data: T | null; error: string; loading: boolean; url: string;
+  /** Re-open this page with these filters (merged into its current query). */
+  go: (params: Record<string, any>) => void;
+  /** Open another website URL in place (e.g. a link from the page data). */
+  goUrl: (url: string) => void;
+  refresh: () => Promise<void>;
+  setData: (d: T) => void;
+};
+
+/** Load a website page and keep it in step with its filters. */
+export function useSite<T = any>(initialUrl: string): SitePage<T> {
+  const [url, setUrl] = useState(initialUrl);
+  const [data, setData] = useState<T | null>(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
+  const seq = useRef(0);
+  const load = useCallback(async (u: string) => {
+    const n = ++seq.current;
+    setLoading(true); setError('');
+    try {
+      const d = await api.site<T>(u);
+      if (n === seq.current) setData(d);
+    } catch (e: any) {
+      if (n === seq.current) setError(e?.message || 'Something went wrong.');
+    } finally {
+      if (n === seq.current) setLoading(false);
+    }
+  }, []);
+  useEffect(() => { load(url); }, [url, load]);
+  return {
+    data, error, loading, url, setData,
+    go: (params) => setUrl((u) => withParams((data as any)?.self_url || u, { ...queryOf(u), ...params })),
+    goUrl: (u) => setUrl(u),
+    refresh: () => load(url),
+  };
+}
+
+export function queryOf(url: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  (url.split('?')[1] || '').split('&').filter(Boolean).forEach((kv) => {
+    const [k, v = ''] = kv.split('=').map((x) => decodeURIComponent(x.replace(/\+/g, ' ')));
+    out[k] = v;
+  });
+  return out;
+}
+
+/** Website paths the app has a native screen for → that screen. */
+const ROUTES: [RegExp, string][] = [];
+export function registerRoutes(list: [RegExp, string][]) { ROUTES.push(...list); }
+
+/** Open a website link from page data on its native screen. Files download;
+ *  anything not in the app yet says so (and offers the website). */
+export async function openUrl(navigation: any, url: string, title?: string) {
+  if (!url || url === '#') return;
+  const path = url.split('?')[0].split('#')[0];
+  const full = url.split('#')[0];
+  // Screens first (a route's pattern sees the path and query), then files.
+  for (const [re, screen] of ROUTES) {
+    if (re.test(full)) return navigation.push(screen, { url, title });
+  }
+  if (/\.(pdf|csv|xlsx|docx|pptx|png|zip)$/i.test(path) || /\/(export|download|pdf)(\/|$)|\/export\.|\bformat=/.test(url)) {
+    return download(url, title);
+  }
+  Alert.alert('Not in the app yet', 'This part of the website comes to the app in a later update.', [
+    { text: 'OK', style: 'cancel' },
+    { text: 'Open the website', onPress: () => Linking.openURL(getBaseUrl() + url) },
+  ]);
+}
+
+const EXT: Record<string, string> = {
+  'application/pdf': '.pdf', 'text/csv': '.csv', 'application/zip': '.zip', 'image/png': '.png', 'image/jpeg': '.jpg',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '.xlsx',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': '.docx',
+  'application/vnd.ms-excel': '.xls', 'application/msword': '.doc',
+};
+
+/** Download a file the website makes (PDF, Excel, Word, image…) and open the
+ *  phone's share sheet to view or save it. */
+export async function download(url: string, title = 'File'): Promise<{ ok: boolean; pages?: number }> {
+  const full = `${getBaseUrl()}/api/v1/staff/site${url}`;
+  const headers = { Authorization: 'Bearer ' + getToken() };
+  try {
+    if (Platform.OS === 'web') {
+      const r = await fetch(full, { headers });
+      if (!r.ok) throw new Error();
+      window.open(URL.createObjectURL(await r.blob()));
+      return { ok: true, pages: Number(r.headers.get('X-Total-Pages')) || undefined };
+    }
+    const name = (url.split('?')[0].split('/').pop() || 'file').replace(/[^\w.-]/g, '_');
+    const r = await FileSystem.downloadAsync(full, (FileSystem.cacheDirectory || "") + Date.now() + '-' + name, { headers });
+    if (r.status !== 200) throw new Error();
+    const type = (r.headers['Content-Type'] || r.headers['content-type'] || '').split(';')[0].trim();
+    const disp = r.headers['Content-Disposition'] || r.headers['content-disposition'] || '';
+    const given = (/filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(disp) || [])[1];
+    const ext = EXT[type] || '';
+    let want = given ? decodeURIComponent(given).replace(/[^\w.-]/g, '_') : name;
+    if (ext && !/\.[a-z0-9]{2,5}$/i.test(want)) want += ext;
+    let uri = r.uri;
+    if (!uri.endsWith('-' + want)) {
+      uri = (FileSystem.cacheDirectory || "") + Date.now() + '-' + want;
+      await FileSystem.moveAsync({ from: r.uri, to: uri });
+    }
+    await Sharing.shareAsync(uri, { mimeType: type || undefined, dialogTitle: title });
+    return { ok: true, pages: Number(r.headers['X-Total-Pages'] || r.headers['x-total-pages']) || undefined };
+  } catch {
+    Alert.alert('Download failed', `Could not get the ${title.toLowerCase()}. Check your connection and try again.`);
+    return { ok: false };
+  }
+}
+
+/** A printable website page (e.g. scratch cards to cut out): opens the phone's
+ *  print screen, where it can also be saved as a PDF. */
+export async function printPage(url: string, title = 'Page') {
+  try {
+    const r = await fetch(`${getBaseUrl()}/api/v1/staff/site${url}`, { headers: { Authorization: 'Bearer ' + getToken(), 'X-Requested-With': 'fetch' } });
+    if (!r.ok) throw new Error();
+    const html = await r.text();
+    if (Platform.OS === 'web') { const w = window.open(''); w?.document.write(html); w?.document.close(); return true; }
+    await Print.printAsync({ html });
+    return true;
+  } catch {
+    Alert.alert('Could not print', `Could not get the ${title.toLowerCase()}. Check your connection and try again.`);
+    return false;
+  }
+}
+
+/** Upload a file to a website form (e.g. a spreadsheet of students). */
+export async function upload(url: string, file: { uri: string; name: string; mimeType?: string; file?: any }, fields: Record<string, any> = {}) {
+  const fd = new FormData();
+  if (Platform.OS === 'web' && file.file) fd.append('file', file.file);
+  else fd.append('file', { uri: file.uri, name: file.name, type: file.mimeType || 'application/octet-stream' } as any);
+  Object.entries(fields).forEach(([k, v]) => { if (v !== undefined && v !== null) fd.append(k, String(v)); });
+  try {
+    const r = await fetch(`${getBaseUrl()}/api/v1/staff/site${url}`, { method: 'POST', body: fd,
+      headers: { Authorization: 'Bearer ' + getToken(), 'X-Requested-With': 'fetch', Accept: 'application/json' } });
+    let data: any = null;
+    try { data = await r.json(); } catch { data = null; }
+    if (!r.ok || !data || data.ok === false) return { ok: false, error: (data && data.error) || `Upload failed (${r.status}).` } as any;
+    return { ...data, ok: true } as any;
+  } catch {
+    return { ok: false, error: 'No connection. Check your internet and try again.' } as any;
+  }
+}
+
+/** Post a website action; returns its reply ({ok, message, redirect…}).
+ *  Errors come back as { ok:false, error } instead of throwing. */
+export async function act(url: string, fields: Record<string, any> = {}) {
+  try {
+    const r: any = await api.sitePost(url, fields);
+    return { ...r, ok: true } as any;
+  } catch (e: any) {
+    return { ok: false, error: e?.message || 'Something went wrong.' };
+  }
+}
+
+/** Whole numbers without ".0"; decimals to two places (as the website). */
+export function fmtNum(v: any) {
+  if (v === null || v === undefined || v === '') return v;
+  const n = Number(v);
+  if (!Number.isFinite(n)) return v;
+  return Number.isInteger(n) ? String(n) : n.toFixed(2);
+}
+export const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
+/** good / mid / bad against the pass mark (70+ is good), as the website colours scores. */
+export function tone(v: any, pm = 50): 'good' | 'mid' | 'bad' | '' {
+  if (v === null || v === undefined || v === '') return '';
+  const n = Number(v);
+  return n >= 70 ? 'good' : n >= pm ? 'mid' : 'bad';
+}

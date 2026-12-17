@@ -1326,6 +1326,47 @@ def comments():
     })
 
 
+def _report_card_payload(student, terms, term_id, term, rd, traits, labels):
+    """The report card page's content as data (same figures the page prints)."""
+    from utils.spa import current_section_perms
+    out = {'page': 'report_card', 'perms': current_section_perms(),
+           'student': {'id': student.id, 'name': student.full_name, 'student_id': student.student_id,
+                       'gender': student.gender},
+           'terms': [{'id': t.id, 'full_name': t.full_name} for t in terms], 'term_id': term_id or '',
+           'term_label': term.full_name if term else '', 'report': None,
+           'self_url': url_for('subjects.student_report_card', student_id=student.id),
+           'pdf_url': url_for('subjects.report_card_pdf', student_id=student.id, term_id=term_id) if term_id else ''}
+    if not rd:
+        return out
+    ts = rd.get('term_summary')
+    asg = rd.get('assignment')
+    aff = (ts.affective_map if ts else None) or {}
+    out['report'] = {
+        'class': asg.display_name if asg is not None and hasattr(asg, 'display_name') else '',
+        'columns': [{'label': c['label']} for c in rd['columns']],
+        'subjects': [{'name': r['subject'].name if r['subject'] else '', 'teacher': r['teacher'] or '',
+                      'cells': r['cells'], 'total': r['total'], 'grade': r['grade'], 'remark': r['remark']}
+                     for r in rd['subjects']],
+        'total_score': rd['total_score'], 'average': rd['average'], 'average_pct': rd['average_pct'],
+        'overall_grade': rd['overall_grade'], 'result_status': rd['result_status'],
+        'scores_obtainable': rd['scores_obtainable'], 'subjects_passed': rd['subjects_passed'],
+        'subjects_failed': rd['subjects_failed'], 'total_subjects': rd['total_subjects'],
+        'no_in_class': rd['no_in_class'],
+        'position_in_class': ts.position_in_class if ts else None,
+        'position_in_arm': ts.position_in_arm if ts else None,
+        'teacher_comment': (ts.teacher_comment or '') if ts else '',
+        'principal_comment': (ts.principal_comment or '') if ts else '',
+        'attendance': {'present': rd['attendance_present'], 'days_present': rd['attendance_days_present'],
+                       'days_opened': rd['attendance_days_opened'], 'pct': rd['attendance_pct']},
+        'affective': [{'label': label, 'rating': aff.get(key), 'text': labels.get(aff.get(key), '')}
+                      for key, label in traits],
+        'grade_scale': [{'grade': b.grade, 'min': b.min_score, 'max': b.max_score, 'remark': b.remark or ''}
+                        for b in rd['grade_scale']],
+        'next_term_fees': rd['next_term_fees'], 'next_term_begins': rd['next_term_begins'],
+    }
+    return out
+
+
 @subjects_bp.route('/report-card/<int:student_id>')
 @login_required
 @result_card_required
@@ -1354,6 +1395,10 @@ def student_report_card(student_id):
         enrollment, report_data = build_report_card(student_id, term_id)
 
     from utils.school import school_profile
+    from utils.spa import wants_json
+    if wants_json():          # the staff app's report card screen
+        return jsonify(_report_card_payload(student, terms, term_id, selected_term, report_data,
+                                            active_traits(), RATING_LABELS))
     return render_template('subjects/report_card.html',
         student=student, terms=terms, term_id=term_id, selected_term=selected_term,
         report_data=report_data, enrollment=enrollment, school=school_profile(),

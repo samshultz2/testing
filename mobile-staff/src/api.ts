@@ -81,6 +81,33 @@ export function schoolUrlFrom(input: string): string | null {
 }
 
 /** A form post (the website's own forms take these, e.g. scores and payments). */
+/** url with params set (replacing ones already in its query); blank values dropped. */
+export function withParams(url: string, params: Record<string, any> = {}) {
+  const [path, query = ''] = url.split('#')[0].split('?');
+  const m = new Map<string, string[]>();
+  query.split('&').filter(Boolean).forEach((kv) => {
+    const [k, v = ''] = kv.split('=').map((x) => decodeURIComponent(x.replace(/\+/g, ' ')));
+    m.set(k, [...(m.get(k) || []), v]);
+  });
+  Object.entries(params).forEach(([k, v]) => {
+    if (v === undefined || v === null || v === '' || v === false) m.delete(k);
+    else m.set(k, Array.isArray(v) ? v.map(String) : [String(v)]);
+  });
+  const q = [...m.entries()].flatMap(([k, vs]) => vs.filter((v) => v !== '').map((v) => encodeURIComponent(k) + '=' + encodeURIComponent(v))).join('&');
+  return (path.startsWith('/') ? path : '/' + path) + (q ? '?' + q : '');
+}
+
+/** Form fields like the website sends them: arrays repeat the key; false/empty dropped. */
+export function toForm(fields: Record<string, any>) {
+  const f = new Form();
+  Object.entries(fields).forEach(([k, v]) => {
+    if (Array.isArray(v)) v.forEach((x) => f.add(k, x));
+    else if (v === true) f.add(k, 'on');
+    else if (v !== undefined && v !== null && v !== false) f.add(k, v);
+  });
+  return f;
+}
+
 export class Form {
   pairs: [string, string][] = [];
   constructor(fields: Record<string, string | number | null | undefined> = {}) {
@@ -140,6 +167,11 @@ export const api = {
   /** A website page the staff app reuses (see routes/api_v1/staff.py PROXY). */
   web: <T = any>(path: string, params: Record<string, any> = {}) => request<T>('GET', '/staff/w/' + path + qs(params)),
   webPost: <T = any>(path: string, body: unknown) => request<T>('POST', '/staff/w/' + path, body),
+  /** A website page by its own path ("/subjects/broadsheet?term_id=1"), as JSON. */
+  site: <T = any>(url: string, params: Record<string, any> = {}) => request<T>('GET', '/staff/site' + withParams(url, params)),
+  /** A website action (form post) by its own path. */
+  sitePost: <T = any>(url: string, fields: Record<string, any> | Form = {}) =>
+    request<T>('POST', '/staff/site' + url.split('#')[0], fields instanceof Form ? fields : toForm(fields)),
   /** Unauthenticated call against a school that isn't saved yet. */
   probe: <T = any>(base: string, path: string, body?: unknown) =>
     request<T>(body === undefined ? 'GET' : 'POST', path, body, base),
@@ -154,7 +186,7 @@ export type StaffUser = {
   id: number; username: string; name: string; email: string; phone: string; role: string; role_label: string;
   is_admin: boolean; is_teacher: boolean; must_change_password: boolean; modules: string[];
 };
-export type Features = Partial<Record<'attendance' | 'scores' | 'timetable' | 'students' | 'fees' | 'record_payment'
+export type Features = Partial<Record<'attendance' | 'scores' | 'results' | 'timetable' | 'students' | 'fees' | 'record_payment'
   | 'notices' | 'post_notice' | 'messages' | 'dashboard' | 'self_service', boolean>>;
 
 /** An image from the API (photos need the sign-in token). */

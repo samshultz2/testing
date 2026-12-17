@@ -2,7 +2,7 @@
   "expo": {
     "name": "EduSyncra Staff",
     "slug": "edusyncra-staff",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "runtimeVersion": "1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -22,7 +22,7 @@
     },
     "android": {
       "package": "com.edusyncra.staff",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1E1B4B"
@@ -48,6 +48,15 @@
       "./plugins/withReleaseSigning",
       "expo-asset",
       "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "EduSyncra Staff uses your photos to read score sheets you choose.",
+          "cameraPermission": "EduSyncra Staff uses the camera to photograph score sheets.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-document-picker",
       "expo-updates"
     ]
   }

@@ -247,6 +247,129 @@ def staff_proxy(name):
     return run_view(endpoint, **kwargs)
 
 
+# Website areas the app may open through /staff/site/<website path>. Each request
+# then goes through the same gates and view as on the website, so a person sees
+# exactly what their account allows there. Sign-in, account security, switching
+# into another user and platform pages are never reachable from the app.
+SITE_BLUEPRINTS = set(__import__('utils.access_control', fromlist=['BLUEPRINT_MODULE']).BLUEPRINT_MODULE) | {
+    'users', 'staff_onboarding', 'alumni', 'scratchcards'}
+SITE_BLOCKED = {'main.set_view_branch', 'main.set_theme', 'main.api_push_subscribe',
+                'main.api_push_unsubscribe', 'users.impersonate'}
+# Printable website pages (plain HTML meant for the printer): sent as they are,
+# for the app to print or save as PDF.
+PRINT_PAGES = {'scratchcards.print_cards'}
+FILE_TYPES = ('application/pdf', 'text/csv', 'application/zip', 'image/',
+              'application/vnd.openxmlformats', 'application/vnd.ms-excel')
+
+
+def _after_post(rv):
+    """A website form post that redirected: the flash messages it left say how
+    it went; the redirect says where the website would go next."""
+    from urllib.parse import urlsplit
+    from flask import session
+    flashes = session.pop('_flashes', None) or []
+    bad = [m for c, m in flashes if c in ('danger', 'error', 'warning')]
+    good = [m for c, m in flashes if c not in ('danger', 'error', 'warning')]
+    loc = urlsplit(rv.headers.get('Location') or '')
+    nxt = (loc.path + ('?' + loc.query if loc.query else '')) if loc.path else ''
+    if bad and not good:
+        return jsonify(ok=False, error=' '.join(bad), redirect=nxt), 400
+    return jsonify(ok=True, message=' '.join(good) or 'Saved.', notes=bad, redirect=nxt)
+
+
+@api_v1_bp.route('/staff/site/<path:path>', methods=['GET', 'POST'])
+@staff_required
+def staff_site(path):
+    """Any staff page of the website, in its JSON form (files pass through as
+    downloads), after the website's own permission checks for that page."""
+    from werkzeug.exceptions import MethodNotAllowed, NotFound
+    adapter = current_app.url_map.bind('localhost')
+    try:
+        endpoint, view_args = adapter.match('/' + path.strip('/'), method=request.method)
+    except MethodNotAllowed:
+        return api_error('That action is not available here.', 405, 'method')
+    except NotFound:
+        return api_error('Not found', 404, 'not_found')
+    except HTTPException:                       # e.g. a trailing-slash redirect
+        try:
+            endpoint, view_args = adapter.match('/' + path.strip('/') + '/', method=request.method)
+        except HTTPException:
+            return api_error('Not found', 404, 'not_found')
+    if endpoint.split('.')[0] not in SITE_BLUEPRINTS or endpoint in SITE_BLOCKED:
+        return api_error('Not found', 404, 'not_found')
+    denied = gate(endpoint)
+    if denied is not None:
+        return denied
+    request.environ['HTTP_X_REQUESTED_WITH'] = 'fetch'
+    try:
+        rv = current_app.make_response(current_app.view_functions[endpoint](**view_args))
+    except HTTPException as e:
+        if e.code in (401, 403):
+            return _denied()
+        return api_error(e.description or 'Not found', e.code or 400)
+    if 300 <= rv.status_code < 400:
+        if request.method != 'POST':
+            return _denied()
+        return _after_post(rv)
+    if rv.mimetype == 'application/json' or rv.mimetype.startswith(FILE_TYPES) \
+            or 'attachment' in (rv.headers.get('Content-Disposition') or ''):
+        return rv
+    if endpoint in PRINT_PAGES and rv.mimetype == 'text/html':
+        return rv
+    return api_error('This page is not available in the app yet.', 404, 'html')
+
+
+# The app's "All features" menu: website areas the app has screens for, each
+# shown only when the website would let this person open it. New areas are
+# added here as the app gains them.
+MENU = [
+    ('Term results', [
+        ('workflow', 'Results workflow', 'Scores to report cards, step by step', 'git-network', 'subjects.workflow', '/subjects/workflow'),
+        ('scores', 'Enter scores', 'One subject at a time', 'create', 'subjects.scores_entry', '/subjects/scores'),
+        ('bulk_entry', 'Bulk score entry', 'Every subject for a class in one grid', 'apps', 'subjects.bulk_entry', '/subjects/bulk-entry'),
+        ('broadsheet', 'Broadsheet', 'Class results, positions and exports', 'grid', 'subjects.broadsheet', '/subjects/broadsheet'),
+        ('comments', 'Report comments', 'Form teacher and principal comments', 'chatbox-ellipses', 'subjects.comments', '/subjects/comments'),
+        ('affective', 'Behaviour ratings', 'Affective and psychomotor traits', 'happy', 'subjects.affective', '/subjects/affective'),
+        ('print_all', 'Print report cards', 'Every report card in a class as one PDF', 'print', 'subjects.print_all_report_cards', '/subjects/report-cards/print-all'),
+    ]),
+    ('Results analysis', [
+        ('analytics', 'Class analytics', 'Hardest subjects, students who need help', 'bar-chart', 'subjects.analytics_dashboard', '/subjects/analytics'),
+        ('institution', 'Institution analytics', 'Whole school, sections, classes and teachers', 'business', 'subjects.institution_analytics', '/subjects/analytics/institution'),
+        ('explore', 'Results Explorer', 'Compare arms and classes with filters', 'funnel', 'subjects.broadsheet_explore', '/subjects/broadsheet/explore'),
+        ('combine', 'Subject Combination', 'Who qualifies across a set of subjects', 'layers', 'subjects.broadsheet_combine', '/subjects/broadsheet/combine'),
+    ]),
+    ('Subjects', [
+        ('subjects', 'Subjects', 'The subjects your school offers', 'book', 'subjects.subjects_list', '/subjects/'),
+        ('class_subjects', 'Class subjects', 'Who takes and teaches what', 'school', 'subjects.class_subjects_list', '/subjects/class-subjects'),
+    ]),
+    ('Result checker', [
+        ('scratchcards', 'Scratch cards', 'PINs parents use to check results', 'ticket', 'scratchcards.index', '/scratch-cards/'),
+        ('scratch_logs', 'Result check log', 'Every attempt on the result checker', 'list', 'scratchcards.logs', '/scratch-cards/logs'),
+    ]),
+    ('Reports', [
+        ('summary', 'School summary', 'Students, attendance, fees and staff at a glance', 'pie-chart', 'reports.summary_report', '/reports/summary'),
+        ('reports', 'Data & exports', 'Export students and classes, import students', 'download', 'reports.index', '/reports/'),
+    ]),
+]
+
+
+@api_v1_bp.route('/staff/menu')
+@staff_required
+def staff_menu():
+    """Every area of the website this person may open that the app has a
+    screen for, grouped as on the website."""
+    from utils.access_control import is_admin, can_enter_results
+    # Score entry also needs a subject to teach here (as on the website).
+    skip = set() if (is_admin() or can_enter_results()) else {'scores'}
+    sections = []
+    for title, items in MENU:
+        shown = [{'key': k, 'title': t, 'sub': sub, 'icon': ic, 'url': url}
+                 for k, t, sub, ic, ep, url in items if k not in skip and allowed(ep)]
+        if shown:
+            sections.append({'title': title, 'items': shown})
+    return jsonify(sections=sections)
+
+
 @api_v1_bp.route('/staff/students/<int:student_id>/photo')
 @staff_required
 def staff_student_photo(student_id):
@@ -446,6 +569,7 @@ FEATURES = {
     'notices': ('comms.announcements', False),
     'post_notice': ('comms.add_announcement', True),
     'messages': ('comms.compose', True),
+    'results': ('subjects.workflow', False),
 }
 
 

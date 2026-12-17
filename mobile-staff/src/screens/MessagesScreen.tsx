@@ -29,13 +29,15 @@ export default function MessagesScreen({ navigation }: any) {
 
 export function ComposeScreen({ navigation, route }: any) {
   const form = useLoad(() => api.web('messages/compose'));
-  const [to, setTo] = useState<'all' | 'class' | 'students'>('all');
+  // Other screens can open this with chosen students and a drafted message.
+  const pre = route.params?.prefill || {};
+  const [to, setTo] = useState<'all' | 'class' | 'students'>(pre.students?.length ? 'students' : 'all');
   const [classId, setClassId] = useState<number | null>(null);
   const [q, setQ] = useState('');
   const [found, setFound] = useState<any[]>([]);
-  const [picked, setPicked] = useState<any[]>([]);
+  const [picked, setPicked] = useState<any[]>(pre.students || []);
   const [channel, setChannel] = useState('');
-  const [body, setBody] = useState('');
+  const [body, setBody] = useState(pre.body || '');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const d = form.data;

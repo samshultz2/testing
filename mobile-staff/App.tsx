@@ -27,6 +27,20 @@ import FeesScreen, { FeeStudentScreen } from './src/screens/FeesScreen';
 import NoticesScreen, { NewNoticeScreen } from './src/screens/NoticesScreen';
 import MessagesScreen, { ComposeScreen, MessageScreen } from './src/screens/MessagesScreen';
 import MeScreen from './src/screens/MeScreen';
+import MenuScreen from './src/screens/MenuScreen';
+import './src/routes';
+import WorkflowScreen from './src/screens/results/WorkflowScreen';
+import BroadsheetScreen from './src/screens/results/BroadsheetScreen';
+import BulkEntryScreen from './src/screens/results/BulkEntryScreen';
+import CommentsScreen from './src/screens/results/CommentsScreen';
+import BehaviourScreen from './src/screens/results/BehaviourScreen';
+import PrintAllScreen from './src/screens/results/PrintAllScreen';
+import ReportCardScreen from './src/screens/results/ReportCardScreen';
+import { AnalyticsScreen, InstitutionScreen, SubjectScorecardScreen, TeacherScorecardScreen } from './src/screens/results/AnalyticsScreens';
+import { CombineScreen, ExploreScreen } from './src/screens/results/ExploreScreens';
+import { AssignSubjectsScreen, ClassSubjectsScreen, EditClassSubjectScreen, SubjectFormScreen, SubjectsBulkAddScreen, SubjectsScreen } from './src/screens/results/CatalogScreens';
+import { ScratchcardsScreen, ScratchLogsScreen } from './src/screens/results/ScratchcardsScreens';
+import { ExportClassScreen, ImportStudentsScreen, ReportsScreen, ReportsSummaryScreen } from './src/screens/results/ReportsScreens';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -56,6 +70,7 @@ function MainTabs() {
       <Tabs.Screen name="Home" component={HomeScreen} options={{ tabBarIcon: icon('home'), title: 'Home' }} />
       {features.students ? <Tabs.Screen name="Students" component={StudentsScreen} options={{ tabBarIcon: icon('people'), title: 'Students', headerShown: true, ...tabHeader }} /> : null}
       {features.notices ? <Tabs.Screen name="Notices" component={NoticesScreen} options={{ tabBarIcon: icon('megaphone'), title: 'Notices', headerShown: true, ...tabHeader }} /> : null}
+      <Tabs.Screen name="All" component={MenuScreen} options={{ tabBarIcon: icon('grid'), title: 'All features' }} />
       <Tabs.Screen name="Me" component={MeScreen} options={{ tabBarIcon: icon('person-circle'), title: 'Me' }} />
     </Tabs.Navigator>
   );
@@ -89,6 +104,32 @@ function Root() {
           <Stack.Screen name="Compose" component={ComposeScreen} options={{ title: 'New message' }} />
           <Stack.Screen name="Message" component={MessageScreen} options={{ title: 'Message' }} />
           <Stack.Screen name="Password" component={PasswordScreen} options={{ title: 'Change password' }} />
+          {/* Website areas (each loads the website page's own data and permissions) */}
+          <Stack.Screen name="ResultsWorkflow" component={WorkflowScreen} options={{ title: 'Results' }} />
+          <Stack.Screen name="Broadsheet" component={BroadsheetScreen} options={{ title: 'Broadsheet' }} />
+          <Stack.Screen name="BulkEntry" component={BulkEntryScreen} options={{ title: 'Bulk score entry' }} />
+          <Stack.Screen name="ReportComments" component={CommentsScreen} options={{ title: 'Comments' }} />
+          <Stack.Screen name="Behaviour" component={BehaviourScreen} options={{ title: 'Behaviour' }} />
+          <Stack.Screen name="PrintAll" component={PrintAllScreen} options={{ title: 'Print report cards' }} />
+          <Stack.Screen name="ReportCard" component={ReportCardScreen} options={{ title: 'Report card' }} />
+          <Stack.Screen name="Analytics" component={AnalyticsScreen} options={{ title: 'Class analytics' }} />
+          <Stack.Screen name="Institution" component={InstitutionScreen} options={{ title: 'Institution analytics' }} />
+          <Stack.Screen name="SubjectScorecard" component={SubjectScorecardScreen} options={{ title: 'Subject scorecard' }} />
+          <Stack.Screen name="TeacherScorecard" component={TeacherScorecardScreen} options={{ title: 'Teacher scorecard' }} />
+          <Stack.Screen name="Explore" component={ExploreScreen} options={{ title: 'Results Explorer' }} />
+          <Stack.Screen name="Combine" component={CombineScreen} options={{ title: 'Subject Combination' }} />
+          <Stack.Screen name="Subjects" component={SubjectsScreen} options={{ title: 'Subjects' }} />
+          <Stack.Screen name="SubjectForm" component={SubjectFormScreen} options={{ title: 'Subject' }} />
+          <Stack.Screen name="SubjectsBulkAdd" component={SubjectsBulkAddScreen} options={{ title: 'Add subjects' }} />
+          <Stack.Screen name="ClassSubjects" component={ClassSubjectsScreen} options={{ title: 'Class subjects' }} />
+          <Stack.Screen name="AssignSubjects" component={AssignSubjectsScreen} options={{ title: 'Assign subjects' }} />
+          <Stack.Screen name="EditClassSubject" component={EditClassSubjectScreen} options={{ title: 'Class subject' }} />
+          <Stack.Screen name="Scratchcards" component={ScratchcardsScreen} options={{ title: 'Scratch cards' }} />
+          <Stack.Screen name="ScratchLogs" component={ScratchLogsScreen} options={{ title: 'Check log' }} />
+          <Stack.Screen name="Reports" component={ReportsScreen} options={{ title: 'Reports' }} />
+          <Stack.Screen name="ReportsSummary" component={ReportsSummaryScreen} options={{ title: 'School summary' }} />
+          <Stack.Screen name="ExportClass" component={ExportClassScreen} options={{ title: 'Export a class' }} />
+          <Stack.Screen name="ImportStudents" component={ImportStudentsScreen} options={{ title: 'Import students' }} />
         </>
       )}
     </Stack.Navigator>

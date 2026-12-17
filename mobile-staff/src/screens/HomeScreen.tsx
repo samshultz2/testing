@@ -51,6 +51,7 @@ export default function HomeScreen({ navigation }: any) {
   const tiles: [boolean | undefined, string, any, any, string, string][] = [
     [f.attendance, 'Attendance', 'checkbox', 'green', 'Mark your class register', 'Attendance'],
     [f.scores, 'Scores', 'create', 'indigo', 'Enter CA and exam scores', 'Scores'],
+    [f.results, 'Results', 'ribbon', 'rose', 'Broadsheets, comments, report cards', 'ResultsWorkflow'],
     [f.timetable, 'Timetable', 'calendar', 'cyan', 'Your periods this week', 'Timetable'],
     [f.students, 'Students', 'people', 'violet', 'Look up a student', 'Students'],
     [f.fees, 'Fees', 'wallet', 'amber', f.record_payment ? 'Balances and payments' : 'Balances', 'Fees'],
@@ -128,6 +129,8 @@ export default function HomeScreen({ navigation }: any) {
           </Card>
         </>
       ) : null}
+
+      <Row title="All features" sub="Everything your account can use" icon="grid" tint="indigo" onPress={() => navigation.navigate('All')} />
 
       {!Object.entries(f).some(([k, v]) => v && !['self_service', 'dashboard'].includes(k)) ? (
         <Card>
