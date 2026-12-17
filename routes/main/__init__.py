@@ -1982,8 +1982,7 @@ def _students_payload():
         from models import StudentPhoto
         pids = [s.id for s in pg.items]
         if pids:
-            photo_ids = {pid for (pid,) in db.session.query(StudentPhoto.student_id)
-                         .filter(StudentPhoto.student_id.in_(pids)).all()}
+            photo_ids = __import__('utils.student_photo', fromlist=['x']).versions(pids)
     except Exception:
         # Roll back so a failed lookup can't leave the (Postgres) transaction
         # aborted for the rest of the request — the list just shows no avatars.
@@ -2020,7 +2019,7 @@ def _students_payload():
         'age': s.age,
         'is_graduated': bool(s.is_graduated),
         'current_class': class_map.get(s.id),
-        'photo_url': url_for('main.student_photo', student_id=s.id) if s.id in photo_ids else '',
+        'photo_url': __import__('utils.student_photo', fromlist=['x']).src(s.id, photo_ids[s.id]) if s.id in photo_ids else '',
         'url': url_for('main.view_student', student_id=s.id),
         'edit_url': url_for('main.edit_student', student_id=s.id),
         'delete_url': url_for('main.delete_student', student_id=s.id),
@@ -2425,8 +2424,7 @@ def _student_view_payload(student):
         'student': {
             'id': sid, 'student_id': student.student_id, 'full_name': student.full_name,
             'first_name': student.first_name, 'gender': student.gender,
-            'photo_url': (url_for('main.student_photo', student_id=sid)
-                          if _sp_has_photo(student) else ''),
+            'photo_url': __import__('utils.student_photo', fromlist=['x']).photo_src(student),
             'date_of_birth': _fmt_date(student.date_of_birth), 'age': student.age,
             'religion': student.religion, 'home_address': student.home_address,
             'hobbies': student.hobbies, 'stream': student.stream,
@@ -2748,8 +2746,7 @@ def _trash_payload():
     photo_ids = set()
     try:
         from models import StudentPhoto
-        photo_ids = {pid for (pid,) in db.session.query(StudentPhoto.student_id)
-                     .filter(StudentPhoto.student_id.in_(ids)).all()}
+        photo_ids = __import__('utils.student_photo', fromlist=['x']).versions(ids)
     except Exception:
         db.session.rollback()
 
@@ -2768,7 +2765,7 @@ def _trash_payload():
             'last_session': (last_class.get(s.id) or ('', ''))[1],
             'deleted_on': _when(s),
             'deleted_by': (deleted_by.get(s.id) or ('', None))[0],
-            'photo_url': url_for('main.student_photo', student_id=s.id) if s.id in photo_ids else '',
+            'photo_url': __import__('utils.student_photo', fromlist=['x']).src(s.id, photo_ids[s.id]) if s.id in photo_ids else '',
             'view_url': url_for('main.view_student', student_id=s.id),
             'restore_url': url_for('main.restore_student', student_id=s.id),
             'purge_url': url_for('main.purge_student', student_id=s.id),

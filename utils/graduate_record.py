@@ -170,7 +170,7 @@ def build_record(student):
     # /students/<id>/photo route; the student.photo_url column is unreliable
     # (often empty even when a photo exists), so build the served URL from a
     # real has_photo() check — matching how the students serializer does it.
-    _photo = _sp.served_url(student) if _sp.has_photo(student) else (student.photo_url or '')
+    _photo = _sp.photo_src(student) or (student.photo_url or '')
     bio = {
         'photo_url': _photo,
         'date_of_birth': student.date_of_birth.strftime('%d %b %Y') if student.date_of_birth else '',

@@ -89,8 +89,7 @@ def graduates_list():
         from models import StudentPhoto
         gids = [s.id for s in graduates]
         if gids:
-            photo_ids = {pid for (pid,) in db.session.query(StudentPhoto.student_id)
-                         .filter(StudentPhoto.student_id.in_(gids)).all()}
+            photo_ids = __import__('utils.student_photo', fromlist=['x']).versions(gids)
     except Exception:
         db.session.rollback()
         photo_ids = set()
@@ -126,7 +125,7 @@ def graduates_list():
             'graduation_date': s.graduation_date.strftime('%d %b %Y') if s.graduation_date else None,
             'graduation_session': s.graduation_session.name if s.graduation_session else None,
             'has_waec': s.id in has['waec'], 'has_neco': s.id in has['neco'], 'has_jamb': s.id in has['jamb'],
-            'photo_url': url_for('main.student_photo', student_id=s.id) if s.id in photo_ids else '',
+            'photo_url': __import__('utils.student_photo', fromlist=['x']).src(s.id, photo_ids[s.id]) if s.id in photo_ids else '',
             'profile_url': url_for('promotion.graduate_profile', student_id=s.id),
         } for s in graduates],
     })
@@ -721,8 +720,7 @@ def alumni_directory():
         from models import StudentPhoto
         gids = [g.id for g, _p in pairs]
         if gids:
-            photo_ids = {pid for (pid,) in db.session.query(StudentPhoto.student_id)
-                         .filter(StudentPhoto.student_id.in_(gids)).all()}
+            photo_ids = __import__('utils.student_photo', fromlist=['x']).versions(gids)
     except Exception:
         db.session.rollback()
     rows = [{
@@ -739,7 +737,7 @@ def alumni_directory():
         'linkedin': p.linkedin_url if p else None,
         'gender': g.gender or '',
         'graduation_session': g.graduation_session.name if g.graduation_session else None,
-        'photo_url': url_for('main.student_photo', student_id=g.id) if g.id in photo_ids else '',
+        'photo_url': __import__('utils.student_photo', fromlist=['x']).src(g.id, photo_ids[g.id]) if g.id in photo_ids else '',
     } for g, p in pairs]
     from utils.branch_scope import scope_by_student
     pend = (scope_by_student(DocumentRequest.query.filter_by(status='pending'), DocumentRequest)

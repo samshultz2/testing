@@ -121,10 +121,18 @@ def test_changing_an_existing_photo_shows_the_new_one(app):
 
     first = upload((200, 30, 30))
     assert first.status_code == 200
+    url1 = c.get(f'/api/students/{sid}').get_json()['student']['photo_url']
+    assert url1.startswith(f'/students/{sid}/photo?v=')
     cc = first.headers.get('Cache-Control', '')
     assert 'no-cache' in cc and 'max-age=3600' not in cc       # always checked with the server
     second = upload((30, 30, 200))
     assert second.status_code == 200 and second.data != first.data
+    # the profile, list and edit form point at a NEW address for the new photo
+    url2 = c.get(f'/api/students/{sid}').get_json()['student']['photo_url']
+    assert url2 != url1 and c.get(url2).data == second.data
+    lst = c.get('/api/students?search=PICCHG').get_json()
+    rows = lst.get('students') or lst.get('items') or []
+    assert any(r.get('photo_url') == url2 for r in rows), str(lst)[:300]
     assert second.headers['ETag'] != first.headers['ETag']
     # the browser's copy of the OLD photo is not accepted as still current
     again = c.get(f'/students/{sid}/photo', headers={'If-None-Match': first.headers['ETag']})

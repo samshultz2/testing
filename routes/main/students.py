@@ -882,8 +882,7 @@ def edit_student(student_id):
             'religion': student.religion or '', 'stream': student.stream or '',
             'jamb_target': student.jamb_target if student.jamb_target is not None else '',
             'home_address': student.home_address or '', 'hobbies': student.hobbies or '',
-            'photo_url': (url_for('main.student_photo', student_id=student.id)
-                          if _sp_has_photo(student) else ''),
+            'photo_url': __import__('utils.student_photo', fromlist=['x']).photo_src(student),
             'waec_subjects': student.waec_subject_list or [],
             'jamb_subjects': student.jamb_subject_list or [],
             'house': student.house or '', 'boarding_status': student.boarding_status or '',

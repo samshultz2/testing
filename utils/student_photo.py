@@ -56,6 +56,8 @@ def save_bytes(student, raw):
         row = StudentPhoto(student_id=student.id)
         db.session.add(row)
     row.data, row.mime, row.width, row.height, row.bytes = data, mime, w, h, len(data)
+    from utils.timeutil import now as _now
+    row.updated_at = _now()
     student.photo_url = served_url(student)
     return row
 
@@ -84,12 +86,48 @@ def delete(student):
         student.photo_url = None
 
 
-def served_url(student):
+def version_of(updated_at, nbytes):
+    """A short tag that changes whenever the photo is replaced."""
+    ts = int(updated_at.timestamp() * 1000) if updated_at is not None else 0
+    return '%x%x' % (ts, nbytes or 0)
+
+
+def src(student_id, version=None):
+    """The photo's address, with its version in it (``?v=``) so a replaced photo
+    is a new address: no browser, proxy or CDN can keep showing the old one."""
     try:
         from flask import url_for
-        return url_for('main.student_photo', student_id=student.id)
+        base = url_for('main.student_photo', student_id=student_id)
     except Exception:
-        return f'/students/{student.id}/photo'
+        base = f'/students/{student_id}/photo'
+    return base + ('?v=' + version if version else '')
+
+
+def versions(student_ids):
+    """{student id: photo version} for the students that have a photo — one
+    query for a whole page of students."""
+    from models import db, StudentPhoto
+    ids = [i for i in (student_ids or []) if i]
+    if not ids:
+        return {}
+    rows = (db.session.query(StudentPhoto.student_id, StudentPhoto.updated_at, StudentPhoto.bytes)
+            .filter(StudentPhoto.student_id.in_(ids)).all())
+    return {sid: version_of(u, n) for sid, u, n in rows}
+
+
+def photo_src(student):
+    """The versioned photo address for one student, or '' when there is none."""
+    try:
+        from models import StudentPhoto
+        row = (StudentPhoto.query.with_entities(StudentPhoto.updated_at, StudentPhoto.bytes)
+               .filter_by(student_id=student.id).first())
+    except Exception:
+        return ''
+    return src(student.id, version_of(row[0], row[1])) if row else ''
+
+
+def served_url(student):
+    return src(student.id)
 
 
 def apply_from_form(student, value):
