@@ -263,3 +263,31 @@ def test_site_exam_tools_answer_json(client, school):
     assert r.status_code == 200 and r.get_json()['summary']['ok'] == 1
     d = client.get('/api/v1/staff/site/tools/exam-halls/', headers=h).get_json()
     assert d['ok'] and 'assignments' in d and 'plans' in d
+
+
+def test_site_cbt_pages_answer_json(client, school, app):
+    """The CBT pages the app shows natively hand over their data as JSON, with
+    the exam's access password and students' password hashes left out."""
+    h = _hdr(client, 'sapp_admin')
+    form = client.get('/api/v1/staff/site/cbt/exams/add', headers=h).get_json()
+    assert form['mode'] == 'add' and 'subjects' in form
+    r = client.post('/api/v1/staff/site/cbt/exams/add', headers=h, data={
+        'title': 'App test', 'exam_date': '2027-01-10', 'duration_minutes': '20',
+        'access_password': 'letmein', 'shuffle': '1'})
+    assert r.get_json()['ok'], r.get_json()
+    eid = int(r.get_json()['redirect'].rstrip('/').split('/')[-1])
+    r = client.post('/api/v1/staff/site/cbt/exams/%d/questions/add' % eid, headers=h, data={
+        'question_text': '2 + 2 = ?', 'option_a': '3', 'option_b': '4', 'correct_option': 'B', 'marks': '1'})
+    assert r.get_json()['ok']
+    d = client.get('/api/v1/staff/site/cbt/exams/%d' % eid, headers=h).get_json()
+    assert d['e']['title'] == 'App test' and 'access_password' not in d['e']
+    assert d['questions'][0]['correct_option'] == 'B'
+    assert client.get('/api/v1/staff/site/cbt/exams/%d/monitor' % eid, headers=h).get_json()['e']['id'] == eid
+    assert client.get('/api/v1/staff/site/cbt/exams/%d/results' % eid, headers=h).get_json()['attempts'] == []
+    pw = client.get('/api/v1/staff/site/cbt/passwords', headers=h).get_json()
+    assert 'roster' in pw and 'classes' in pw
+    act = client.get('/api/v1/staff/site/cbt/activity', headers=h).get_json()
+    assert 'stats' in act and act['show'] == 'online'
+    menu = client.get('/api/v1/staff/menu', headers=h).get_json()
+    keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
+    assert {'cbt', 'cbt_passwords', 'cbt_activity'} <= keys

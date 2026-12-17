@@ -356,6 +356,27 @@ def _model_json(v, depth=0):
             out.setdefault('name', val)
             out.setdefault(attr, val)
             break
+    # The names of single related rows (subject, class, term…), e.g. subject_name.
+    if depth < 1:
+        try:
+            rels = [r for r in v.__mapper__.relationships if not r.uselist]
+        except Exception:
+            rels = []
+        for r in rels:
+            if r.key + '_name' in out or _SECRET_COL.search(r.key):
+                continue
+            try:
+                obj = getattr(v, r.key)
+            except Exception:
+                continue
+            label = None
+            for attr in ('full_name', 'display_name', 'name', 'title'):
+                val = getattr(obj, attr, None) if obj is not None else None
+                if isinstance(val, str):
+                    label = val
+                    break
+            if label is not None:
+                out[r.key + '_name'] = label
     return out
 
 
@@ -375,6 +396,9 @@ TEMPLATE_DATA = {
     'exam_timetable.index', 'exam_timetable.edit', 'exam_timetable.paste',
     # exam hall allocator
     'exam_halls.index', 'exam_halls.allocate', 'exam_halls.view_plan',
+    # CBT pages without a JSON mode of their own
+    'cbt.exam_detail', 'cbt.edit_question', 'cbt.monitor', 'cbt.attempt_review', 'cbt.student_activity',
+    'cbt.student_activity_detail', 'cbt.passwords', 'cbt.bank', 'cbt.import_from_bank',
 }
 _SKIP_KEYS = {'request', 'session', 'g', 'config', 'url_for', 'get_flashed_messages', 'csp_nonce',
               'current_user', 'self', 'ch', 'burl', 'board'}
@@ -511,6 +535,9 @@ MENU = [
         ('exam_entry', 'Enter exam results', 'WAEC, NECO or JAMB, one student at a time', 'add-circle', 'results.add_waec', '/results/waec/add'),
         ('exam_halls', 'Exam halls', 'Seat candidates across halls, classes mixed', 'business', 'exam_halls.index', '/tools/exam-halls/'),
         ('exam_tt', 'Exam timetable', 'WAEC / NECO papers, halls, invigilators and clashes', 'calendar', 'exam_timetable.index', '/tools/exam-timetable/'),
+        ('cbt', 'Online tests (CBT)', 'Set tests, add questions, watch live, mark', 'desktop', 'cbt.dashboard', '/cbt/'),
+        ('cbt_passwords', 'Student passwords', 'Exam portal and app sign-in passwords', 'key', 'cbt.passwords', '/cbt/passwords'),
+        ('cbt_activity', 'Student activity', 'Who is online on the portal and app', 'pulse', 'cbt.student_activity', '/cbt/activity'),
     ]),
     ('Results analysis', [
         ('analytics', 'Class analytics', 'Hardest subjects, students who need help', 'bar-chart', 'subjects.analytics_dashboard', '/subjects/analytics'),
@@ -547,6 +574,12 @@ def staff_menu():
     from utils.access_control import is_admin, can_enter_results
     # Score entry also needs a subject to teach here (as on the website).
     skip = set() if (is_admin() or can_enter_results()) else {'scores', 'score_imports'}
+    try:   # portal passwords: central or branch admins only (as on the website)
+        from utils.branch_scope import is_central
+        if not (is_admin() or is_central()):
+            skip.add('cbt_passwords')
+    except Exception:
+        skip.add('cbt_passwords')
     # Marking needs a class this person may mark (form teacher or attendance editor).
     if not _can_mark_any():
         skip |= {'att_mark', 'att_week'}

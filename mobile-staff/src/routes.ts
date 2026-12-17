@@ -49,6 +49,17 @@ registerRoutes([
   [/^\/tools\/exam-timetable\/\d+\/?(\?|$)/, 'ExamTimetable'],
   [/^\/tools\/exam-timetable\/?(\?|$)/, 'ExamTimetables'],
   // exam hall allocator
+  [/^\/cbt\/?(\?|$)/, 'CbtDashboard'],
+  [/^\/cbt\/exams\/add\/?(\?|$)/, 'CbtExamForm'],
+  [/^\/cbt\/exams\/\d+\/edit\/?(\?|$)/, 'CbtExamForm'],
+  [/^\/cbt\/exams\/\d+\/results\/?(\?|$)/, 'CbtResults'],
+  [/^\/cbt\/exams\/\d+\/item-analysis\/?(\?|$)/, 'CbtItems'],
+  [/^\/cbt\/exams\/\d+\/monitor\/?(\?|$)/, 'CbtMonitor'],
+  [/^\/cbt\/exams\/\d+\/import-bank\/?(\?|$)/, 'CbtBankPick'],
+  [/^\/cbt\/exams\/\d+\/?(\?|$)/, 'CbtExam'],
+  [/^\/cbt\/attempts\/\d+\/review\/?(\?|$)/, 'CbtReview'],
+  [/^\/cbt\/passwords\/?(\?|$)/, 'CbtPasswords'],
+  [/^\/cbt\/activity\/?(\?|$)/, 'CbtActivity'],
   [/^\/tools\/exam-halls\/plans\/\d+\/?(\?|$)/, 'ExamHallPlan'],
   [/^\/tools\/exam-halls\/?(\?|$)/, 'ExamHalls'],
   // students

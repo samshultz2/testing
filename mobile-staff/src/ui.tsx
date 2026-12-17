@@ -198,7 +198,7 @@ export function Field({ label, icon, secureTextEntry, ...props }: TextInputProps
       <Text style={s.label}>{label}</Text>
       <View style={[s.inputWrap, focus && { borderColor: C.brand, backgroundColor: '#fff' }]}>
         {icon ? <Icon name={icon} size={18} color={focus ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
-        <TextInput placeholderTextColor={C.faint} style={s.input} secureTextEntry={secureTextEntry && hide}
+        <TextInput accessibilityLabel={label} placeholderTextColor={C.faint} style={s.input} secureTextEntry={secureTextEntry && hide}
           onFocus={(e) => { setFocus(true); props.onFocus?.(e); }} onBlur={(e) => { setFocus(false); props.onBlur?.(e); }} {...props} />
         {secureTextEntry ? (
           <Pressable accessibilityLabel={hide ? 'Show password' : 'Hide password'} onPress={() => setHide(!hide)} hitSlop={10}>

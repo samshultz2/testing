@@ -37,6 +37,7 @@ import BroadsheetScreen from './src/screens/results/BroadsheetScreen';
 import BulkEntryScreen from './src/screens/results/BulkEntryScreen';
 import { ScoreImportScreen, ScoreImportsScreen } from './src/screens/results/ImportScreens';
 import { ExamHallPlanScreen, ExamHallsScreen } from './src/screens/exams/HallScreens';
+import { CbtActivityScreen, CbtBankPickScreen, CbtDashboardScreen, CbtExamFormScreen, CbtExamScreen, CbtItemsScreen, CbtMonitorScreen, CbtPasswordsScreen, CbtResultsScreen, CbtReviewScreen } from './src/screens/exams/CbtScreens';
 import { ExamTimetablePasteScreen, ExamTimetableScreen, ExamTimetablesScreen } from './src/screens/exams/TimetableScreens';
 import { ExamEntryScreen, ExamResultsScreen, ExamStudentScreen, ExamSubjectScreen, JambResultsScreen, JambStudentScreen } from './src/screens/exams/ExternalScreens';
 import CommentsScreen from './src/screens/results/CommentsScreen';
@@ -149,6 +150,16 @@ function Root() {
           <Stack.Screen name="ExamTimetablePaste" component={ExamTimetablePasteScreen} options={{ title: 'Paste papers' }} />
           <Stack.Screen name="ExamHalls" component={ExamHallsScreen} options={{ title: 'Exam halls' }} />
           <Stack.Screen name="ExamHallPlan" component={ExamHallPlanScreen} options={{ title: 'Hall plan' }} />
+          <Stack.Screen name="CbtDashboard" component={CbtDashboardScreen} options={{ title: 'Online tests' }} />
+          <Stack.Screen name="CbtExamForm" component={CbtExamFormScreen} options={{ title: 'Test details' }} />
+          <Stack.Screen name="CbtExam" component={CbtExamScreen} options={{ title: 'Test' }} />
+          <Stack.Screen name="CbtBankPick" component={CbtBankPickScreen} options={{ title: 'Question bank' }} />
+          <Stack.Screen name="CbtResults" component={CbtResultsScreen} options={{ title: 'Test results' }} />
+          <Stack.Screen name="CbtItems" component={CbtItemsScreen} options={{ title: 'Item analysis' }} />
+          <Stack.Screen name="CbtReview" component={CbtReviewScreen} options={{ title: 'Script' }} />
+          <Stack.Screen name="CbtMonitor" component={CbtMonitorScreen} options={{ title: 'Live monitor' }} />
+          <Stack.Screen name="CbtPasswords" component={CbtPasswordsScreen} options={{ title: 'Student passwords' }} />
+          <Stack.Screen name="CbtActivity" component={CbtActivityScreen} options={{ title: 'Student activity' }} />
           <Stack.Screen name="ReportComments" component={CommentsScreen} options={{ title: 'Comments' }} />
           <Stack.Screen name="Behaviour" component={BehaviourScreen} options={{ title: 'Behaviour' }} />
           <Stack.Screen name="PrintAll" component={PrintAllScreen} options={{ title: 'Print report cards' }} />
