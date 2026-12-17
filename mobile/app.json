@@ -2,12 +2,19 @@
   "expo": {
     "name": "EduSyncra",
     "slug": "edusyncra",
-    "version": "1.2.4",
+    "version": "1.2.5",
+    "runtimeVersion": "1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "scheme": "edusyncra",
+    "updates": {
+      "url": "https://edusyncra.site/app-updates/manifest",
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -15,7 +22,7 @@
     },
     "android": {
       "package": "com.edusyncra.app",
-      "versionCode": 9,
+      "versionCode": 10,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#11433C"
@@ -40,7 +47,8 @@
       "expo-secure-store",
       "./plugins/withReleaseSigning",
       "expo-asset",
-      "expo-font"
+      "expo-font",
+      "expo-updates"
     ]
   }
 }

@@ -108,6 +108,8 @@ def route_tenant():
     if not current_app.config.get('MULTI_TENANT') or request.endpoint == 'static':
         return None
     g.tenant = None
+    if (request.path or '').startswith('/app-updates/'):
+        return None            # app updates are the same for every school
     cfg = current_app.config
     sub = subdomain_from_host(request.host, cfg.get('TENANT_BASE_DOMAIN', ''))
     if not sub:

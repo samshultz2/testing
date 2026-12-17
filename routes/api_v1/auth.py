@@ -26,6 +26,8 @@ def school_payload():
         'app': {
             'latest': cfg.get('MOBILE_APP_LATEST', ''),
             'min_supported': cfg.get('MOBILE_APP_MIN', ''),
+            'runtime': cfg.get('MOBILE_APP_RUNTIME', ''),
+            'download_url': request.host_url.rstrip('/') + '/app',
         },
     }
 

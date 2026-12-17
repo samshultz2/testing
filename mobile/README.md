@@ -35,9 +35,28 @@ from Play and the other way round.
 
 ## Releasing an update
 
-1. Bump `version` and `android.versionCode` in `app.json`.
-2. Set `MOBILE_APP_LATEST` on the server to the new version.
-3. Build, commit `static/downloads/edusyncra.apk` and `release/edusyncra-<version>.aab`, deploy; upload the `.aab` to Play.
+Most changes are JavaScript only (screens, wording, styles, fixes) and go out
+**over the air** — no new APK:
+
+1. Bump `APP_VERSION` in `src/config.ts` (shown on the Me screen).
+2. `bash scripts/publish-update.sh` — writes `../app_updates/student/<runtime>/`.
+3. Commit `app_updates/student/` and deploy as usual. Phones download the update in
+   the background when the app opens and run it from the next launch (the
+   Home screen offers "Restart" to use it straight away).
+
+Updates are served by the server itself (`/app-updates/manifest` on
+`edusyncra.site`, see `routes/app_updates.py`); no Expo account is involved.
+
+A **new APK** is needed only when the native side changes: a new native
+package, a permission, an `app.json` plugin/setting, or a new Expo SDK. Then:
+
+1. Bump `version`, `android.versionCode` **and** `runtimeVersion` in `app.json`,
+   and `APP_VERSION` in `src/config.ts`.
+2. On the server set `MOBILE_APP_LATEST` to the new version and
+   `MOBILE_APP_RUNTIME` to the new runtime (phones on the old runtime then show
+   "New app version – Get it").
+3. Build, commit `static/downloads/edusyncra.apk` and `release/edusyncra-<version>.aab`,
+   run `scripts/publish-update.sh` for the new runtime, deploy; upload the `.aab` to Play.
 
 ## Testing in a browser
 

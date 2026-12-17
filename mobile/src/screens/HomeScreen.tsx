@@ -3,6 +3,7 @@ import { Image, View } from 'react-native';
 import { api, getBaseUrl, getToken } from '../api';
 import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
+import AppUpdateBar from '../components/AppUpdateBar';
 import {
   Avatar, C, Card, Empty, ErrorBox, F, Grid, Group, Hero, HeroChips, HeroText, HeroTitle, Icon, IconBox, Loading,
   Row, Screen, Section, Text, Tile,
@@ -38,6 +39,7 @@ export default function HomeScreen({ navigation }: any) {
         ]} />
       </Hero>
 
+      <AppUpdateBar school={sch} />
       {error ? <ErrorBox message={error} onRetry={reload} /> : null}
 
       <Grid>

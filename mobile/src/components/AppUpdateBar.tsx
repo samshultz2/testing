@@ -1,0 +1,33 @@
+import React, { useState } from 'react';
+import { Linking, View } from 'react-native';
+import * as Updates from 'expo-updates';
+import { School } from '../api';
+import { Button, C, Card, IconBox, Text } from '../ui';
+
+/** Over-the-air updates download quietly and start on the next launch. This
+ * bar lets the student start one now. When the app itself is too old for
+ * updates (a new APK is out with a newer runtime), it offers the download. */
+export default function AppUpdateBar({ school }: { school: School | null | undefined }) {
+  const { isUpdatePending } = Updates.useUpdates();
+  const [busy, setBusy] = useState(false);
+  const mine = Number(Updates.runtimeVersion || 0);
+  const latest = Number(school?.app?.runtime || 0);
+  const needsApk = !!mine && !!latest && latest > mine && !!school?.app?.download_url;
+  if (!isUpdatePending && !needsApk) return null;
+  return (
+    <Card style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12 }}>
+      <IconBox name={needsApk ? 'download' : 'sparkles'} tint="green" size={38} />
+      <View style={{ flex: 1, marginHorizontal: 10 }}>
+        <Text style={{ fontWeight: '700', color: C.ink }}>{needsApk ? 'New app version' : 'App updated'}</Text>
+        <Text style={{ color: C.muted, fontSize: 13 }}>
+          {needsApk ? 'Install the new version to keep getting updates.' : 'Restart to use the new version.'}
+        </Text>
+      </View>
+      <Button title={needsApk ? 'Get it' : 'Restart'} busy={busy} style={{ minWidth: 92 }} onPress={async () => {
+        if (needsApk) { Linking.openURL(school!.app!.download_url!); return; }
+        setBusy(true);
+        try { await Updates.reloadAsync(); } catch { setBusy(false); }
+      }} />
+    </Card>
+  );
+}

@@ -122,6 +122,7 @@ export const api = {
 export type School = {
   name: string; code: string; motto: string; logo_url: string; base_url: string;
   address?: string; phone?: string; email?: string;
+  app?: { latest?: string; runtime?: string; download_url?: string };
 };
 export type Student = {
   id: number; student_id: string; first_name: string; surname: string; name: string;

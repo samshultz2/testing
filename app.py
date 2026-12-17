@@ -309,6 +309,8 @@ def create_app(config_class=None):
     app.register_blueprint(api_v1_bp)
     from routes.mobile_app import mobile_app_bp
     app.register_blueprint(mobile_app_bp)
+    from routes.app_updates import app_updates_bp
+    app.register_blueprint(app_updates_bp)
     app.register_blueprint(parent_bp)
     app.register_blueprint(sales_bp)
     app.register_blueprint(welfare_bp)
