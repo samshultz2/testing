@@ -91,3 +91,44 @@ def test_oversize_photo_is_compressed_not_rejected(app):
         assert row is not None and row.data
         assert row.width == 480 and row.height == 600
         assert row.bytes < 8 * 1024 * 1024
+
+
+def _jpeg_like_data_url(colour):
+    from PIL import Image
+    im = Image.new('RGB', (300, 380), colour)
+    buf = io.BytesIO(); im.save(buf, 'PNG')
+    return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
+
+
+def test_changing_an_existing_photo_shows_the_new_one(app):
+    """Replacing a photo a student already has: the new picture is stored and
+    the browser is not left showing the old one from its cache (same photo
+    address, so the reply must be revalidated and its tag must change)."""
+    with app.app_context():
+        s = Student(student_id='PICCHG', first_name='Chi', surname='Eze', gender='Male', is_active=True)
+        db.session.add(s); db.session.commit()
+        sid = s.id
+    c = _admin(app)
+    tok = _csrf(c)
+
+    def upload(colour):
+        r = c.post(f'/students/{sid}/edit',
+                   data={'_csrf_token': tok, 'form_complete': '1', 'first_name': 'Chi', 'surname': 'Eze',
+                         'gender': 'Male', 'photo': _jpeg_like_data_url(colour)},
+                   headers={'X-Requested-With': 'fetch'})
+        assert r.status_code == 200 and r.get_json().get('ok'), r.get_data(as_text=True)[:300]
+        return c.get(f'/students/{sid}/photo')
+
+    first = upload((200, 30, 30))
+    assert first.status_code == 200
+    cc = first.headers.get('Cache-Control', '')
+    assert 'no-cache' in cc and 'max-age=3600' not in cc       # always checked with the server
+    second = upload((30, 30, 200))
+    assert second.status_code == 200 and second.data != first.data
+    assert second.headers['ETag'] != first.headers['ETag']
+    # the browser's copy of the OLD photo is not accepted as still current
+    again = c.get(f'/students/{sid}/photo', headers={'If-None-Match': first.headers['ETag']})
+    assert again.status_code == 200 and again.data == second.data
+    # …while an unchanged photo is answered cheaply
+    same = c.get(f'/students/{sid}/photo', headers={'If-None-Match': second.headers['ETag']})
+    assert same.status_code == 304

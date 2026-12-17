@@ -544,11 +544,16 @@ def student_photo(student_id):
     row = StudentPhoto.query.filter_by(student_id=student.id).first()
     if row is None or not row.data:
         abort(404)
-    etag = 'sp-%d-%d' % (row.id, row.bytes or 0)
+    import zlib
+    data = bytes(row.data)
+    # tagged by the picture itself, so a replaced photo is never taken as unchanged
+    etag = '"sp-%d-%08x"' % (row.id, zlib.crc32(data))
     if request.headers.get('If-None-Match') == etag:
         return Response(status=304)
-    resp = Response(bytes(row.data), mimetype=row.mime or 'image/jpeg')
-    resp.headers['Cache-Control'] = 'private, max-age=3600'
+    resp = Response(data, mimetype=row.mime or 'image/jpeg')
+    # same address after a change, so the browser must check back each time
+    # (an unchanged photo is a quick 304) rather than keep the old one an hour
+    resp.headers['Cache-Control'] = 'private, no-cache'
     resp.headers['ETag'] = etag
     return resp
 
