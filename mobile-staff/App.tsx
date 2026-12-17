@@ -41,6 +41,10 @@ import { CombineScreen, ExploreScreen } from './src/screens/results/ExploreScree
 import { AssignSubjectsScreen, ClassSubjectsScreen, EditClassSubjectScreen, SubjectFormScreen, SubjectsBulkAddScreen, SubjectsScreen } from './src/screens/results/CatalogScreens';
 import { ScratchcardsScreen, ScratchLogsScreen } from './src/screens/results/ScratchcardsScreens';
 import { ExportClassScreen, ImportStudentsScreen, ReportsScreen, ReportsSummaryScreen } from './src/screens/results/ReportsScreens';
+import { AttMarkScreen, AttWeekScreen } from './src/screens/attendance/MarkScreens';
+import { AttAlertsScreen, AttDailyScreen, AttTermlyScreen, AttWeeklyScreen } from './src/screens/attendance/ReportScreens';
+import { AttAnalyticsScreen, AttInterventionsScreen, AttStudentScreen } from './src/screens/attendance/InsightScreens';
+import CampaignScreen from './src/screens/comms/CampaignScreen';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -94,6 +98,16 @@ function Root() {
         <>
           <Stack.Screen name="Main" component={MainTabs} options={{ headerShown: false }} />
           <Stack.Screen name="Attendance" component={AttendanceScreen} />
+          <Stack.Screen name="AttMark" component={AttMarkScreen} options={{ title: 'Attendance' }} />
+          <Stack.Screen name="AttWeek" component={AttWeekScreen} options={{ title: 'Attendance' }} />
+          <Stack.Screen name="AttDaily" component={AttDailyScreen} options={{ title: 'Attendance' }} />
+          <Stack.Screen name="AttWeekly" component={AttWeeklyScreen} options={{ title: 'Attendance' }} />
+          <Stack.Screen name="AttTermly" component={AttTermlyScreen} options={{ title: 'Attendance' }} />
+          <Stack.Screen name="AttAlerts" component={AttAlertsScreen} options={{ title: 'Attendance' }} />
+          <Stack.Screen name="AttStudent" component={AttStudentScreen} options={{ title: 'Attendance' }} />
+          <Stack.Screen name="AttAnalytics" component={AttAnalyticsScreen} options={{ title: 'Attendance' }} />
+          <Stack.Screen name="AttInterventions" component={AttInterventionsScreen} options={{ title: 'Attendance' }} />
+          <Stack.Screen name="Campaign" component={CampaignScreen} options={{ title: 'Message to parents' }} />
           <Stack.Screen name="Scores" component={ScoresScreen} options={{ title: 'CA and exam scores' }} />
           <Stack.Screen name="Timetable" component={TimetableScreen} />
           <Stack.Screen name="Student" component={StudentScreen} options={({ route }: any) => ({ title: route.params?.name || 'Student' })} />

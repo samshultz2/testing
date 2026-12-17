@@ -323,6 +323,17 @@ def staff_site(path):
 # shown only when the website would let this person open it. New areas are
 # added here as the app gains them.
 MENU = [
+    ('Attendance', [
+        ('att_mark', 'Mark daily', "Take a day's register, morning and afternoon", 'checkmark-done-circle', 'attendance.api_mark', '/attendance/mark'),
+        ('att_week', 'Week grid', 'Mark or fix a whole week', 'grid', 'attendance.api_week_mark', '/attendance/week'),
+        ('att_daily', 'Daily summary', 'Who was present on a day', 'today', 'attendance.api_report_daily', '/attendance/daily'),
+        ('att_weekly', 'Weekly report', 'A week at a glance, printable register', 'calendar', 'attendance.api_report_weekly', '/attendance/weekly'),
+        ('att_termly', 'Termly report', 'Term totals per student', 'calendar-number', 'attendance.api_report_termly', '/attendance/termly'),
+        ('att_analytics', 'Attendance analytics', 'Trends, weekdays, classes and students', 'analytics', 'attendance.api_analytics', '/attendance/app?tab=analytics'),
+        ('att_interventions', 'Interventions', 'Follow up students who keep missing school', 'medkit', 'attendance.api_interventions', '/attendance/app?tab=interventions'),
+        ('att_student', 'Student attendance record', "One student's record across terms", 'person-circle', 'attendance.api_student_search', '/attendance/app?tab=student'),
+        ('att_alerts', 'Attendance alerts', 'Students below a threshold', 'notifications', 'attendance.api_report_alerts', '/attendance/alerts'),
+    ]),
     ('Term results', [
         ('workflow', 'Results workflow', 'Scores to report cards, step by step', 'git-network', 'subjects.workflow', '/subjects/workflow'),
         ('scores', 'Enter scores', 'One subject at a time', 'create', 'subjects.scores_entry', '/subjects/scores'),
@@ -353,6 +364,12 @@ MENU = [
 ]
 
 
+def _can_mark_any():
+    """Same rule the attendance page uses to show its marking tabs."""
+    from routes.attendance import can_mark_attendance
+    return can_mark_attendance()
+
+
 @api_v1_bp.route('/staff/menu')
 @staff_required
 def staff_menu():
@@ -361,6 +378,9 @@ def staff_menu():
     from utils.access_control import is_admin, can_enter_results
     # Score entry also needs a subject to teach here (as on the website).
     skip = set() if (is_admin() or can_enter_results()) else {'scores'}
+    # Marking needs a class this person may mark (form teacher or attendance editor).
+    if not _can_mark_any():
+        skip |= {'att_mark', 'att_week'}
     sections = []
     for title, items in MENU:
         shown = [{'key': k, 'title': t, 'sub': sub, 'icon': ic, 'url': url}

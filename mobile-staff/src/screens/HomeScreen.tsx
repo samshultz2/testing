@@ -49,7 +49,7 @@ export default function HomeScreen({ navigation }: any) {
     return navigation.addListener('focus', () => { if (first) { first = false; return; } ref.current(); });
   }, [navigation]);
   const tiles: [boolean | undefined, string, any, any, string, string][] = [
-    [f.attendance, 'Attendance', 'checkbox', 'green', 'Mark your class register', 'Attendance'],
+    [f.attendance, 'Attendance', 'checkbox', 'green', 'Registers, reports and follow-ups', 'Attendance'],
     [f.scores, 'Scores', 'create', 'indigo', 'Enter CA and exam scores', 'Scores'],
     [f.results, 'Results', 'ribbon', 'rose', 'Broadsheets, comments, report cards', 'ResultsWorkflow'],
     [f.timetable, 'Timetable', 'calendar', 'cyan', 'Your periods this week', 'Timetable'],

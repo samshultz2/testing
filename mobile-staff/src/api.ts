@@ -26,6 +26,12 @@ const store = {
   },
 };
 
+/** Small per-device preferences (e.g. the last class a teacher marked). */
+export const prefs = {
+  get: (k: string) => store.get('ess_pref_' + k).catch(() => null),
+  set: (k: string, v: string) => store.set('ess_pref_' + k, v).catch(() => undefined),
+};
+
 export class ApiError extends Error {
   status: number;
   code: string;
@@ -172,6 +178,8 @@ export const api = {
   /** A website action (form post) by its own path. */
   sitePost: <T = any>(url: string, fields: Record<string, any> | Form = {}) =>
     request<T>('POST', '/staff/site' + url.split('#')[0], fields instanceof Form ? fields : toForm(fields)),
+  /** A website JSON endpoint posted with a JSON body (e.g. /attendance/api/mark). */
+  siteJson: <T = any>(url: string, body: unknown = {}) => request<T>('POST', '/staff/site' + url, body),
   /** Unauthenticated call against a school that isn't saved yet. */
   probe: <T = any>(base: string, path: string, body?: unknown) =>
     request<T>(body === undefined ? 'GET' : 'POST', path, body, base),

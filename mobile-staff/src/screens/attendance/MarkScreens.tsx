@@ -1,0 +1,330 @@
+// Taking the register: one day (morning and afternoon) or a whole week.
+import React, { useEffect, useMemo, useState } from 'react';
+import { Pressable, ScrollView, View } from 'react-native';
+import { api } from '../../api';
+import { actJson } from '../../site';
+import { ActionMenu, Banner, Head, Meter, SaveBar, Seg } from '../../kit';
+import { Button, C, ErrorBox, Icon, Loading, s, Screen, Text } from '../../ui';
+import { Av, byGender, ClassChips, Ctx, DateStepper, fmtPct, GroupHead, niceDate, Pick, paramsOf, useAttCtx, useClassPick, WeekStepper } from './common';
+
+type Mark = { am: boolean; pm: boolean };
+
+function Toggle({ on, label, onPress, a11y }: { on: boolean; label: string; onPress: () => void; a11y: string }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="switch" accessibilityState={{ checked: on }} accessibilityLabel={a11y} hitSlop={4}
+      style={{ width: 58, height: 40, borderRadius: 12, marginLeft: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+        backgroundColor: on ? '#dcfce7' : '#fee2e2', borderWidth: 1.5, borderColor: on ? '#86efac' : '#fca5a5' }}>
+      <Icon name={on ? 'checkmark' : 'close'} size={15} color={on ? '#15803d' : '#b91c1c'} />
+      <Text style={{ color: on ? '#15803d' : '#b91c1c', fontWeight: '800', fontSize: 13, marginLeft: 2 }}>{label}</Text>
+    </Pressable>
+  );
+}
+
+function useLoader<T>(fn: () => Promise<T> | null, deps: any[]) {
+  const [st, setSt] = useState<{ data: T | null; error: string; loading: boolean }>({ data: null, error: '', loading: false });
+  const run = async () => {
+    const p = fn();
+    if (!p) { setSt({ data: null, error: '', loading: false }); return; }
+    setSt((x) => ({ ...x, loading: true, error: '' }));
+    try { setSt({ data: await p, error: '', loading: false }); }
+    catch (e: any) { setSt({ data: null, error: e?.message || 'Could not load.', loading: false }); }
+  };
+  useEffect(() => { run(); }, deps); // eslint-disable-line react-hooks/exhaustive-deps
+  return { ...st, reload: run };
+}
+
+/** Today's register: everyone starts present; tap AM / PM, or a name for the whole day. */
+export function AttMarkScreen({ route }: any) {
+  const p = paramsOf(route);
+  const ctx = useAttCtx(p.term_id);
+  const d = ctx.data;
+  const [cls, setCls] = useClassPick(d, p.assignment_id);
+  const [date, setDate] = useState<string>(p.date || '');
+  useEffect(() => { if (d && !date) setDate(d.today); }, [d]); // eslint-disable-line react-hooks/exhaustive-deps
+  const roster = useLoader<any>(() => (cls && date ? api.site('/attendance/api/roster', { assignment_id: cls, date }) : null), [cls, date]);
+  const [marks, setMarks] = useState<Record<number, Mark>>({});
+  const [saved, setSaved] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ tone: any; text: string } | null>(null);
+
+  useEffect(() => {
+    const m: Record<number, Mark> = {};
+    (roster.data?.students || []).forEach((x: any) => { m[x.enrollment_id] = { am: !!x.morning_present, pm: !!x.afternoon_present }; });
+    setMarks(m); setSaved(''); setMsg(null);
+  }, [roster.data]);
+
+  const list: any[] = roster.data?.students || [];
+  const get = (id: number) => marks[id] || { am: true, pm: true };
+  const am = list.filter((x) => get(x.enrollment_id).am).length;
+  const pm = list.filter((x) => get(x.enrollment_id).pm).length;
+  const out = list.filter((x) => !get(x.enrollment_id).am && !get(x.enrollment_id).pm);
+  const half = list.filter((x) => get(x.enrollment_id).am !== get(x.enrollment_id).pm);
+  const sig = date + JSON.stringify(marks);
+  const isSaved = saved === sig;
+  const r = roster.data;
+  const notSchool = r && r.school_day === false;
+  const editable = r && list.length && !notSchool && r.week_id;
+
+  const setAll = (sess: 'am' | 'pm' | 'all', v: boolean) => setMarks(() => {
+    const m: Record<number, Mark> = {};
+    list.forEach((x) => { const c = get(x.enrollment_id); m[x.enrollment_id] = { am: sess === 'pm' ? c.am : v, pm: sess === 'am' ? c.pm : v }; });
+    return m;
+  });
+  const flip = (id: number, sess: 'am' | 'pm') => setMarks((m) => ({ ...m, [id]: { ...get(id), [sess]: !get(id)[sess] } }));
+  const flipBoth = (id: number) => setMarks((m) => { const c = get(id); const v = !(c.am || c.pm); return { ...m, [id]: { am: v, pm: v } }; });
+
+  const save = async () => {
+    setBusy(true); setMsg(null);
+    const res = await actJson('/attendance/api/mark', { assignment_id: Number(cls), date, mode: 'dual',
+      am: list.filter((x) => get(x.enrollment_id).am).map((x) => x.enrollment_id),
+      pm: list.filter((x) => get(x.enrollment_id).pm).map((x) => x.enrollment_id) });
+    setBusy(false);
+    if (!res.ok) { setMsg({ tone: 'error', text: `Couldn't save: ${res.error}` }); return; }
+    setSaved(sig);
+    const full = list.filter((x) => get(x.enrollment_id).am && get(x.enrollment_id).pm).length;
+    setMsg({ tone: 'success', text: `Saved for ${niceDate(date, true)}: ${full} of ${list.length} present all day.` });
+  };
+  const copyPrev = async () => {
+    setBusy(true); setMsg(null);
+    const res = await actJson('/attendance/api/copy-previous', { assignment_id: Number(cls), date });
+    setBusy(false);
+    if (!res.ok) { setMsg({ tone: 'error', text: `Couldn't copy: ${res.error}` }); return; }
+    setMsg({ tone: res.copied ? 'success' : 'warn', text: res.copied ? `Copied ${res.copied} marks from ${niceDate(res.from)}.` : (res.note || 'Nothing to copy from the previous school day.') });
+    roster.reload();
+  };
+
+  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading />;
+  if (!d.can_mark) return <Screen><Pick icon="lock-closed-outline" title="View only" text="Your account can see attendance reports but not mark registers." /></Screen>;
+
+  return (
+    <View style={{ flex: 1, backgroundColor: C.bg }}>
+      <Screen refreshing={roster.loading} onRefresh={roster.reload}>
+        <Head title="Take the register" sub={d.term?.name}
+          right={editable ? <ActionMenu title="Register" items={[
+            { icon: 'checkmark-done', label: 'Everyone present', onPress: () => setAll('all', true) },
+            { icon: 'close-circle-outline', label: 'Everyone absent', onPress: () => setAll('all', false) },
+            { icon: 'sunny-outline', label: 'Clear morning (AM)', onPress: () => setAll('am', false) },
+            { icon: 'moon-outline', label: 'Clear afternoon (PM)', onPress: () => setAll('pm', false) },
+            { icon: 'copy-outline', label: 'Copy the previous school day', onPress: copyPrev },
+          ]} /> : null} />
+        <ClassChips classes={d.classes} value={cls} onChange={setCls} />
+        {date ? <DateStepper date={date} setDate={setDate} today={d.today} /> : null}
+        {msg ? <Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /> : null}
+        {!cls ? <Pick icon="hand-left-outline" title="Pick a class" text="Choose a class above to load its register." />
+          : roster.error ? <ErrorBox message={roster.error} onRetry={roster.reload} />
+          : !r ? <Loading />
+          : notSchool ? <Pick icon="calendar-clear-outline" title="Not a school day"
+              text={r.holiday ? `${niceDate(r.date, true)} is ${r.holiday.type ? r.holiday.type.toLowerCase() : 'a holiday'}: ${r.holiday.reason}.` : r.weekend ? 'This date is a weekend.' : 'This date is not a school day.'} />
+          : !list.length ? <Pick icon="people-outline" title="No students enrolled" text="This class has no active enrolments for the term." />
+          : (
+            <>
+              <View style={s.card}>
+                <Text style={{ fontWeight: '800', color: C.ink, fontSize: 16 }}>{r.class_name}</Text>
+                <Text style={{ color: C.muted, marginTop: 2 }}>{niceDate(r.date, true)} · {list.length} students</Text>
+                <View style={{ flexDirection: 'row', gap: 14, marginTop: 8 }}>
+                  <View style={{ flex: 1 }}><Text style={{ fontSize: 12.5, color: C.muted }}>Morning <Text style={{ fontWeight: '800', color: C.ink }}>{am}/{list.length}</Text></Text><Meter value={am} max={list.length} /></View>
+                  <View style={{ flex: 1 }}><Text style={{ fontSize: 12.5, color: C.muted }}>Afternoon <Text style={{ fontWeight: '800', color: C.ink }}>{pm}/{list.length}</Text></Text><Meter value={pm} max={list.length} /></View>
+                </View>
+                {!r.week_id ? <Text style={{ color: '#b45309', marginTop: 10 }}>This date is not in a school week, so it can't be saved.</Text> : null}
+              </View>
+              <View style={{ flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: 4, marginBottom: 6 }}>
+                <Icon name={out.length || half.length ? 'person-remove-outline' : 'information-circle-outline'} size={17} color={out.length ? '#b91c1c' : C.muted} style={{ marginRight: 6, marginTop: 1 }} />
+                <Text style={{ flex: 1, color: out.length ? '#b91c1c' : C.muted, lineHeight: 19 }}>
+                  {out.length ? `Absent all day: ${out.map((x) => x.name).join(', ')}${half.length ? ` · ${half.length} half day` : ''}`
+                    : half.length ? `${half.length} student${half.length === 1 ? '' : 's'} out for half the day.`
+                    : 'Everyone starts present. Tap AM or PM to mark a session absent, or tap a name for the whole day.'}</Text>
+              </View>
+              <View style={[s.card, { paddingVertical: 4 }]}>
+                {byGender(list).map((g) => (
+                  <View key={g.title}>
+                    <GroupHead title={g.title} count={g.rows.length} />
+                    {g.rows.map((x) => {
+                      const c = get(x.enrollment_id);
+                      const st = c.am && c.pm ? '' : c.am || c.pm ? 'half' : 'out';
+                      return (
+                        <View key={x.enrollment_id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                          <Pressable onPress={() => flipBoth(x.enrollment_id)} style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}
+                            accessibilityLabel={`${x.name}: ${st === 'out' ? 'absent' : st === 'half' ? 'half day' : 'present'}. Tap for the whole day.`}>
+                            <Av name={x.name} gender={x.gender} tone={st as any} />
+                            <View style={{ flex: 1 }}>
+                              <Text style={{ fontWeight: '700', color: st === 'out' ? '#b91c1c' : C.ink }} numberOfLines={1}>{x.name}
+                                {x.medical ? <Text style={{ color: '#e11d48' }}>  ♥</Text> : null}</Text>
+                              <Text style={{ fontSize: 12, color: C.muted }} numberOfLines={1}>{x.student_id}{st === 'out' ? ' · absent' : st === 'half' ? ' · half day' : ''}{x.medical ? ` · ${x.medical}` : ''}</Text>
+                            </View>
+                          </Pressable>
+                          <Toggle on={c.am} label="AM" onPress={() => flip(x.enrollment_id, 'am')} a11y={`${x.name} present in the morning`} />
+                          <Toggle on={c.pm} label="PM" onPress={() => flip(x.enrollment_id, 'pm')} a11y={`${x.name} present in the afternoon`} />
+                        </View>
+                      );
+                    })}
+                  </View>
+                ))}
+              </View>
+            </>
+          )}
+      </Screen>
+      {editable ? (
+        <SaveBar text={`${am}/${list.length} AM · ${pm}/${list.length} PM`} sub={isSaved ? 'Saved' : 'Not saved yet'}>
+          <Button title={isSaved ? 'Saved' : 'Save'} icon={isSaved ? 'checkmark-circle' : 'checkmark'} onPress={save} busy={busy} kind={isSaved ? 'soft' : 'primary'} style={{ minWidth: 120 }} />
+        </SaveBar>
+      ) : null}
+    </View>
+  );
+}
+
+/** A whole week at once: tap a box, a day (whole class) or a name (whole week). */
+export function AttWeekScreen({ route }: any) {
+  const p = paramsOf(route);
+  const ctx = useAttCtx(p.term_id);
+  const d: Ctx | null = ctx.data;
+  const [cls, setCls] = useClassPick(d, p.assignment_id);
+  const [week, setWeek] = useState('');
+  useEffect(() => { if (d && !week) setWeek(String(d.default_week || d.weeks[0]?.id || '')); }, [d]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [split, setSplit] = useState(false);
+  const data = useLoader<any>(() => (cls && week ? api.site('/attendance/api/week', { assignment_id: cls, week_id: week }) : null), [cls, week]);
+  const [marks, setMarks] = useState<Record<number, Record<string, Mark>>>({});
+  const [saved, setSaved] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ tone: any; text: string } | null>(null);
+  useEffect(() => {
+    const m: any = {};
+    (data.data?.students || []).forEach((x: any) => { m[x.enrollment_id] = { ...x.days }; });
+    setMarks(m); setSaved(''); setMsg(null);
+  }, [data.data]);
+
+  const w = data.data;
+  const days: any[] = w?.days || [];
+  const list: any[] = w?.students || [];
+  const cell = (e: number, dt: string): Mark => (marks[e] && marks[e][dt]) || { am: true, pm: true };
+  const setCell = (e: number, dt: string, patch: Partial<Mark>) => setMarks((m) => ({ ...m, [e]: { ...m[e], [dt]: { ...cell(e, dt), ...patch } } }));
+  const toggleCol = (dt: string) => {
+    const v = !list.some((x) => { const c = cell(x.enrollment_id, dt); return c.am || c.pm; });
+    setMarks((m) => { const n = { ...m }; list.forEach((x) => { n[x.enrollment_id] = { ...n[x.enrollment_id], [dt]: { am: v, pm: v } }; }); return n; });
+  };
+  const toggleRow = (e: number) => {
+    const v = !days.some((dy) => { const c = cell(e, dy.date); return c.am || c.pm; });
+    setMarks((m) => ({ ...m, [e]: Object.fromEntries(days.map((dy) => [dy.date, { am: v, pm: v }])) }));
+  };
+  const setAll = (v: boolean) => {
+    const n: any = {};
+    list.forEach((x) => { n[x.enrollment_id] = {}; days.forEach((dy) => { n[x.enrollment_id][dy.date] = { am: v, pm: v }; }); });
+    setMarks(n);
+  };
+  const total = list.length * days.length * 2;
+  const present = useMemo(() => list.reduce((t, x) => t + days.reduce((u, dy) => { const c = cell(x.enrollment_id, dy.date); return u + (c.am ? 1 : 0) + (c.pm ? 1 : 0); }, 0), 0),
+    [marks, w]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rate = total ? (present / total) * 100 : 0;
+  const sig = JSON.stringify(marks);
+  const isSaved = saved === sig;
+
+  const save = async () => {
+    setBusy(true); setMsg(null);
+    const out: any[] = [];
+    list.forEach((x) => days.forEach((dy) => { const c = cell(x.enrollment_id, dy.date); out.push({ enrollment_id: x.enrollment_id, date: dy.date, am: !!c.am, pm: !!c.pm }); }));
+    const res = await actJson('/attendance/api/week/mark', { assignment_id: Number(cls), week_id: Number(week), marks: out });
+    setBusy(false);
+    if (!res.ok) { setMsg({ tone: 'error', text: `Couldn't save: ${res.error}` }); return; }
+    setSaved(sig);
+    setMsg({ tone: 'success', text: `Week ${w.week_number} saved: ${days.length} days, ${list.length} students (${fmtPct(rate)} present).` });
+  };
+
+  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading />;
+  if (!d.can_mark) return <Screen><Pick icon="lock-closed-outline" title="View only" text="Your account can see attendance reports but not mark registers." /></Screen>;
+  const CW = split ? 52 : 40;
+  const NW = 124;
+
+  return (
+    <View style={{ flex: 1, backgroundColor: C.bg }}>
+      <Screen refreshing={data.loading} onRefresh={data.reload}>
+        <Head title="Week grid" sub="Mark or fix a whole week"
+          right={w && list.length && days.length ? <ActionMenu title="Week" items={[
+            { icon: 'checkmark-done', label: 'Everyone present all week', onPress: () => setAll(true) },
+            { icon: 'close-circle-outline', label: 'Everyone absent all week', onPress: () => setAll(false) },
+          ]} /> : null} />
+        <ClassChips classes={d.classes} value={cls} onChange={setCls} />
+        <WeekStepper weeks={d.weeks} value={week} onChange={setWeek} current={d.default_week} />
+        <Seg value={split ? 'split' : 'whole'} onChange={(v) => setSplit(v === 'split')} options={[{ value: 'whole', label: 'Whole day' }, { value: 'split', label: 'Morning / afternoon' }]} />
+        {msg ? <Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /> : null}
+        {!cls ? <Pick icon="grid-outline" title="Pick a class and week" text="Mark a whole week at once — handy for catching up." />
+          : data.error ? <ErrorBox message={data.error} onRetry={data.reload} />
+          : !w ? <Loading />
+          : !days.length ? <Pick icon="calendar-clear-outline" title="No school days" text="This week has only weekends or holidays." />
+          : !list.length ? <Pick icon="people-outline" title="No students enrolled" text="This class has no active enrolments for the term." />
+          : (
+            <>
+              <Text style={{ color: C.muted, marginBottom: 8, lineHeight: 19 }}>Tap a box to switch present / absent. Tap a day to flip the whole class, or a name for that student's whole week.</Text>
+              <View style={[s.card, { padding: 0, overflow: 'hidden' }]}>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                  <View>
+                    <View style={{ flexDirection: 'row', backgroundColor: '#f8fafc', borderBottomWidth: 1, borderBottomColor: C.line }}>
+                      <Text style={{ width: NW, padding: 10, fontWeight: '700', color: C.muted, fontSize: 12.5 }} numberOfLines={1}>Student</Text>
+                      {days.map((dy) => {
+                        const full = list.filter((x) => { const c = cell(x.enrollment_id, dy.date); return c.am && c.pm; }).length;
+                        return (
+                          <Pressable key={dy.date} onPress={() => toggleCol(dy.date)} accessibilityLabel={`Flip everyone on ${dy.label}`}
+                            style={{ width: CW, alignItems: 'center', paddingVertical: 6 }}>
+                            <Text style={{ fontWeight: '800', color: C.brand, fontSize: 12 }}>{String(dy.label).split(' ')[0]}</Text>
+                            <Text style={{ fontSize: 10.5, color: C.muted }}>{full}/{list.length}</Text>
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                    {byGender(list).map((g) => (
+                      <View key={g.title}>
+                        <Text style={[s.section, { paddingHorizontal: 10, paddingTop: 10, paddingBottom: 4 }]}>{g.title.toUpperCase()}</Text>
+                        {g.rows.map((x) => {
+                          const wk = days.filter((dy) => { const c = cell(x.enrollment_id, dy.date); return c.am && c.pm; }).length;
+                          return (
+                            <View key={x.enrollment_id} style={{ flexDirection: 'row', alignItems: 'center', borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                              <Pressable onPress={() => toggleRow(x.enrollment_id)} style={{ width: NW, paddingHorizontal: 10, paddingVertical: 8 }}
+                                accessibilityLabel={`Flip ${x.name}'s whole week`}>
+                                <Text style={{ fontWeight: '700', color: C.ink, fontSize: 13.5 }} numberOfLines={1}>{x.name}</Text>
+                                <Text style={{ fontSize: 11, color: C.muted }}>{wk}/{days.length} full days</Text>
+                              </Pressable>
+                              {days.map((dy) => {
+                                const c = cell(x.enrollment_id, dy.date);
+                                if (split) {
+                                  return (
+                                    <View key={dy.date} style={{ width: CW, alignItems: 'center', gap: 3, paddingVertical: 4 }}>
+                                      {(['am', 'pm'] as const).map((k) => (
+                                        <Pressable key={k} onPress={() => setCell(x.enrollment_id, dy.date, { [k]: !c[k] })} accessibilityLabel={`${x.name} ${dy.label} ${k === 'am' ? 'morning' : 'afternoon'}`}
+                                          style={{ width: 42, height: 20, borderRadius: 6, alignItems: 'center', justifyContent: 'center', backgroundColor: c[k] ? '#dcfce7' : '#fee2e2' }}>
+                                          <Text style={{ fontSize: 10, fontWeight: '800', color: c[k] ? '#15803d' : '#b91c1c' }}>{k.toUpperCase()}</Text>
+                                        </Pressable>
+                                      ))}
+                                    </View>
+                                  );
+                                }
+                                const st = c.am && c.pm ? 'on' : c.am || c.pm ? 'half' : 'off';
+                                return (
+                                  <View key={dy.date} style={{ width: CW, alignItems: 'center' }}>
+                                    <Pressable onPress={() => { const v = !(c.am && c.pm); setCell(x.enrollment_id, dy.date, { am: v, pm: v }); }}
+                                      accessibilityLabel={`${x.name} ${dy.label}`} accessibilityState={{ checked: st === 'on' }}
+                                      style={{ width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center',
+                                        backgroundColor: st === 'on' ? '#dcfce7' : st === 'half' ? '#fef3c7' : '#fee2e2' }}>
+                                      <Icon name={st === 'on' ? 'checkmark' : st === 'half' ? 'contrast' : 'close'} size={17} color={st === 'on' ? '#15803d' : st === 'half' ? '#b45309' : '#b91c1c'} />
+                                    </Pressable>
+                                  </View>
+                                );
+                              })}
+                            </View>
+                          );
+                        })}
+                      </View>
+                    ))}
+                  </View>
+                </ScrollView>
+              </View>
+            </>
+          )}
+      </Screen>
+      {w && list.length && days.length ? (
+        <SaveBar text={`${fmtPct(rate)} present this week`} sub={isSaved ? 'Saved' : 'Not saved yet'}>
+          <Button title={isSaved ? 'Saved' : 'Save week'} icon={isSaved ? 'checkmark-circle' : 'checkmark'} onPress={save} busy={busy} kind={isSaved ? 'soft' : 'primary'} style={{ minWidth: 130 }} />
+        </SaveBar>
+      ) : null}
+    </View>
+  );
+}
+
+export { useLoader };

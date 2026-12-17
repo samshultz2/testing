@@ -76,9 +76,37 @@ def test_menu_follows_permissions(client, school):
     clerk = client.get('/api/v1/staff/menu', headers=_hdr(client, 'sapp_clerk')).get_json()
     ckeys = {i['key'] for s in clerk['sections'] for i in s['items']}
     assert not ckeys & {'workflow', 'broadsheet', 'scratchcards', 'summary'}
-    # every listed page opens for that person
+    assert {'att_mark', 'att_daily', 'att_analytics'} <= keys
+    # every listed page opens for that person (attendance screens read the
+    # attendance JSON API rather than the classic pages)
     h = _hdr(client, 'sapp_admin')
     for s in admin['sections']:
         for i in s['items']:
-            r = client.get('/api/v1/staff/site' + i['url'], headers=h)
+            url = '/attendance/api/context' if i['key'].startswith('att_') else i['url']
+            r = client.get('/api/v1/staff/site' + url, headers=h)
             assert r.status_code in (200, 403), (i['url'], r.status_code)
+
+
+def test_site_attendance_json_actions(client, school):
+    """The app's attendance screens post JSON to the attendance API through the
+    bridge; the website's own marking rules still apply."""
+    from datetime import date, timedelta
+    monday = (date.today() - timedelta(days=date.today().weekday())).isoformat()
+    h = _hdr(client, 'sapp_teacher')
+    ctx = client.get('/api/v1/staff/site/attendance/api/context', headers=h).get_json()
+    assert ctx['can_mark'] is True and ctx['default_class'] == school['mine']
+    roster = client.get('/api/v1/staff/site/attendance/api/roster?assignment_id=%d&date=%s' % (school['mine'], monday), headers=h).get_json()
+    eids = [s['enrollment_id'] for s in roster['students']]
+    assert eids
+    r = client.post('/api/v1/staff/site/attendance/api/mark', headers=h,
+                    json={'assignment_id': school['mine'], 'date': monday, 'mode': 'dual', 'am': eids, 'pm': []})
+    assert r.status_code == 200 and r.get_json()['ok'] is True
+    day = client.get('/api/v1/staff/site/attendance/api/daily-summary?assignment_id=%d&date=%s' % (school['mine'], monday), headers=h).get_json()
+    assert day['morning_present'] == len(eids) and day['afternoon_present'] == 0
+    # a class this teacher doesn't have
+    r = client.post('/api/v1/staff/site/attendance/api/mark', headers=h,
+                    json={'assignment_id': school['other'], 'date': monday, 'mode': 'dual', 'am': [], 'pm': []})
+    assert r.status_code == 403
+    # no attendance module at all
+    r = client.get('/api/v1/staff/site/attendance/api/context', headers=_hdr(client, 'sapp_clerk'))
+    assert r.status_code == 403

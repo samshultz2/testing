@@ -176,6 +176,17 @@ export async function act(url: string, fields: Record<string, any> = {}) {
   }
 }
 
+/** Post JSON to a website endpoint; same reply shape as act(). */
+export async function actJson(url: string, body: Record<string, any> = {}) {
+  try {
+    const r: any = await api.siteJson(url, body);
+    if (r && r.ok === false) return { ok: false, error: r.error || 'Something went wrong.' };
+    return { ...(r || {}), ok: true } as any;
+  } catch (e: any) {
+    return { ok: false, error: e?.message || 'Something went wrong.' };
+  }
+}
+
 /** Whole numbers without ".0"; decimals to two places (as the website). */
 export function fmtNum(v: any) {
   if (v === null || v === undefined || v === '') return v;
