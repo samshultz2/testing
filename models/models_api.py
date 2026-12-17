@@ -13,8 +13,9 @@ class ApiToken(db.Model):
     __tablename__ = 'api_tokens'
 
     id = db.Column(db.Integer, primary_key=True)
-    kind = db.Column(db.String(20), nullable=False, default='student')   # student (staff/parent later)
+    kind = db.Column(db.String(20), nullable=False, default='student')   # student | staff
     student_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), index=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), index=True)   # staff app
     token_hash = db.Column(db.String(64), nullable=False, unique=True)
     # Short fingerprint of the password hash at sign-in: a password change
     # (by the student or a teacher's reset) signs every phone out.
@@ -27,6 +28,7 @@ class ApiToken(db.Model):
     revoked_at = db.Column(db.DateTime)
 
     student = db.relationship('Student')
+    user = db.relationship('User')
 
     def __repr__(self):
-        return f'<ApiToken {self.kind}:{self.student_id} {"revoked" if self.revoked_at else "live"}>'
+        return f'<ApiToken {self.kind}:{self.student_id or self.user_id} {"revoked" if self.revoked_at else "live"}>'

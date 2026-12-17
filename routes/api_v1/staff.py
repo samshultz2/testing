@@ -1,0 +1,486 @@
+"""Staff app: sign-in and the request identity — ``/api/v1/staff``.
+
+A staff token stands in for the website's signed-in session, nothing more:
+
+* Sign-in follows the website exactly — the same username/e-mail and password,
+  the same lockouts, the same two-step code when it is turned on, and the same
+  "deactivated" rule.
+* On every request the token is turned into the same session the website
+  builds at login (held in memory only, never sent back as a cookie), so every
+  permission helper — module grants, view-only, branch and section scope, form
+  teacher rules — answers exactly as it does on the website.
+* ``gate(endpoint)`` runs the website's own before-request gates (module,
+  sub-section, view-only, plan) as if the request were for that website page.
+  Each app endpoint names the website page it mirrors.
+* A password change anywhere, "sign out everywhere", or deactivation ends the
+  token (it is bound to the password and the account's token version).
+"""
+import hashlib
+import secrets
+from datetime import timedelta
+from functools import wraps
+
+from flask import current_app, g, jsonify, request
+from flask.sessions import SessionMixin
+from werkzeug.exceptions import HTTPException
+
+from routes.api_v1 import api_error, api_v1_bp, body, hash_token, IDLE_DAYS, _bearer, _TOUCH_EVERY
+
+STAFF_PREFIX = 'ess_'
+MFA_MAX_AGE = 600            # seconds to enter the two-step code
+
+
+class _ApiSession(dict, SessionMixin):
+    """The website session for one app request. Never saved as a cookie."""
+    accessed = False
+    new = False
+
+    @property
+    def modified(self):
+        return False
+
+    @modified.setter
+    def modified(self, value):
+        pass
+
+
+def staff_mark(user):
+    """Changes when the password changes or the account is signed out everywhere."""
+    raw = 'staff|%s|%s' % (user.password_hash or '', user.token_version or 0)
+    return hashlib.sha256(raw.encode('utf-8')).hexdigest()[:16]
+
+
+def issue_staff_token(user, device='', platform='', app_version=''):
+    from models import db, ApiToken
+    raw = STAFF_PREFIX + secrets.token_urlsafe(32)
+    db.session.add(ApiToken(kind='staff', user_id=user.id, token_hash=hash_token(raw),
+                            pw_mark=staff_mark(user), device=(device or '')[:120],
+                            platform=(platform or '')[:20], app_version=(app_version or '')[:20]))
+    db.session.commit()
+    return raw
+
+
+def resolve_staff_token(raw):
+    from models import db, ApiToken
+    from utils import timeutil
+    if not raw or not raw.startswith(STAFF_PREFIX) or len(raw) > 200:
+        return None
+    tok = ApiToken.query.filter_by(token_hash=hash_token(raw), kind='staff').first()
+    if tok is None or tok.revoked_at is not None or tok.user_id is None:
+        return None
+    now = timeutil.now()
+    if tok.last_used_at and now - tok.last_used_at > timedelta(days=IDLE_DAYS):
+        return None
+    user = tok.user
+    if user is None or not user.is_active or tok.pw_mark != staff_mark(user):
+        return None
+    if not tok.last_used_at or now - tok.last_used_at > _TOUCH_EVERY:
+        tok.last_used_at = now
+        try:
+            db.session.commit()
+        except Exception:
+            db.session.rollback()
+    return tok
+
+
+def _become(user):
+    """Give this request the session the website builds at login."""
+    from flask.globals import request_ctx
+    from utils.branch_scope import set_session_scope
+    from utils.org_scope import set_session_org
+    from utils.tenant_runtime import current_tenant
+    s = _ApiSession()
+    request_ctx._session = s     # Flask 3.1 keeps it here; replaced for this request only
+    s['logged_in'] = True
+    s['user_id'] = user.id
+    s['user'] = user.full_name or user.username
+    s['username'] = user.username
+    s['role'] = user.role
+    s['tv'] = user.token_version
+    t = current_tenant()
+    if t is not None:
+        s['t'] = t.subdomain
+    set_session_scope(user)
+    set_session_org(user)
+    s['must_change_password'] = bool(user.must_change_password)
+    g.pop('_effective_perms', None)
+
+
+def staff_required(f):
+    @wraps(f)
+    def wrapper(*args, **kwargs):
+        tok = resolve_staff_token(_bearer())
+        if tok is None:
+            return api_error('Please sign in again.', 401, 'auth')
+        g.api_token = tok
+        g.api_user = tok.user
+        _become(tok.user)
+        if tok.user.must_change_password and not getattr(f, '_pw_ok', False):
+            return api_error('Please set a new password to continue.', 403, 'change_password')
+        return f(*args, **kwargs)
+    return wrapper
+
+
+def password_change_ok(f):
+    f._pw_ok = True
+    return f
+
+
+class _Rule:
+    def __init__(self, endpoint):
+        self.endpoint = endpoint
+
+
+def _denied(view_only=False):
+    if view_only:
+        return api_error('You can only view this part of the school system.', 403, 'view_only')
+    return api_error("You don't have access to this part of the school system.", 403, 'forbidden')
+
+
+def gate(endpoint, write=None):
+    """Run the website's access gates as if this were a request for the
+    website page ``endpoint``. Returns None when allowed, else a JSON 403.
+    ``write`` forces the method the gates see (default: this request's)."""
+    from utils import access_control as ac
+    from utils.entitlements import enforce_entitlements
+    saved_rule, saved_method = request.url_rule, request.method
+    try:
+        request.url_rule = _Rule(endpoint)
+        if write is not None:
+            request.environ['REQUEST_METHOD'] = 'POST' if write else 'GET'
+        for hook in (ac.enforce_module_access, ac.enforce_read_only, ac.enforce_write_level,
+                     ac.enforce_subsection_access, enforce_entitlements):
+            try:
+                rv = hook()
+            except HTTPException:
+                return _denied()
+            if rv is not None:
+                return _denied(view_only=hook in (ac.enforce_read_only, ac.enforce_write_level))
+        return None
+    finally:
+        request.url_rule = saved_rule
+        request.environ['REQUEST_METHOD'] = saved_method
+
+
+def allowed(endpoint, write=False):
+    """True when the website would let this user open ``endpoint``."""
+    return gate(endpoint, write=write) is None
+
+
+def run_view(endpoint, write=None, **view_args):
+    """Answer with the website's own JSON view for ``endpoint`` after its gates.
+    The website pages answer in JSON for its own app shell; a page that would
+    send a browser elsewhere (no access, nothing selected) becomes a 403."""
+    denied = gate(endpoint, write=write)
+    if denied is not None:
+        return denied
+    request.environ['HTTP_X_REQUESTED_WITH'] = 'fetch'      # the website's JSON mode
+    try:
+        rv = current_app.make_response(current_app.view_functions[endpoint](**view_args))
+    except HTTPException as e:
+        if e.code in (401, 403):
+            return _denied()
+        return api_error(e.description or 'Not found', e.code or 400)
+    if 300 <= rv.status_code < 400:
+        return _denied()
+    if rv.mimetype != 'application/json':
+        return api_error('This page is not available in the app yet.', 404, 'html')
+    return rv
+
+
+# App path -> (website endpoint, write?, the endpoint's id argument). Only these
+# website pages are reachable from the app, each after its own website checks.
+# ``<id>`` stands for a number in the path. write None = GET reads, POST writes.
+PROXY = {
+    # attendance (form teachers and admins)
+    'attendance/context': ('attendance.api_context', False),
+    'attendance/roster': ('attendance.api_roster', False),
+    'attendance/mark': ('attendance.api_mark', True),
+    # scores
+    'scores': ('subjects.scores_entry', False),
+    'scores/save': ('subjects.save_scores', True),
+    # timetable
+    'timetable/mine': ('timetable.my_timetable', False),
+    'timetable': ('timetable.index', False),
+    # students
+    'students': ('main.api_students', False),
+    'students/<id>': ('main.api_student_view', False, 'student_id'),
+    # admin overview
+    'stats': ('main.api_dashboard_stats', False),
+    'finance': ('finance.dashboard', False),
+    # fees
+    'fees/search': ('finance.search_students', False),
+    'fees/payments': ('finance.payments_list', False),
+    'fees/record': ('finance.record_payment', None),       # GET: the bill; POST: record
+    'fees/statement/<id>': ('finance.statement', False, 'student_id'),
+    # notices and messages
+    'notices': ('comms.announcements', False),
+    'notices/add': ('comms.add_announcement', True),
+    'messages': ('comms.messages_list', False),
+    'messages/compose': ('comms.compose', None),
+    'messages/students': ('comms.students_search', False),
+    'messages/<id>': ('comms.message_detail', False, 'message_id'),
+    'messages/<id>/send': ('comms.send_gateway', True, 'message_id'),
+    # my account
+    'me/clock': ('hr.clock', True),
+}
+
+
+@api_v1_bp.route('/staff/w/<path:name>', methods=['GET', 'POST'])
+@staff_required
+def staff_proxy(name):
+    parts = name.strip('/').split('/')
+    ids = [int(p) for p in parts if p.isdigit()]
+    key = '/'.join('<id>' if p.isdigit() else p for p in parts)
+    entry = PROXY.get(key)
+    if entry is None or len(ids) > 1 or entry[0] not in current_app.view_functions:
+        return api_error('Not found', 404, 'not_found')
+    endpoint, write = entry[0], entry[1]
+    kwargs = {entry[2]: ids[0]} if ids else {}
+    if write and request.method != 'POST':
+        return api_error('Use POST.', 405, 'method')
+    if write is False and request.method != 'GET':
+        return api_error('Use GET.', 405, 'method')
+    return run_view(endpoint, **kwargs)
+
+
+@api_v1_bp.route('/staff/students/<int:student_id>/photo')
+@staff_required
+def staff_student_photo(student_id):
+    """A student's photo for someone allowed to open that student's page."""
+    denied = gate('main.view_student', write=False)
+    if denied is not None:
+        return denied
+    try:   # the website's own photo route: same branch / class scope, ETag, no-cache
+        resp = current_app.make_response(
+            current_app.view_functions['main.student_photo'](student_id=student_id))
+    except HTTPException as e:
+        return api_error('No photo', e.code or 404, 'no_photo')
+    if 300 <= resp.status_code < 400 and resp.status_code != 304:
+        return _denied()
+    return resp
+
+
+# --------------------------------------------------------------------------- sign-in
+
+def _mfa_serializer():
+    from itsdangerous import URLSafeTimedSerializer
+    return URLSafeTimedSerializer(current_app.config['SECRET_KEY'], salt='staff-app-mfa')
+
+
+def _tenant_code():
+    from utils.tenant_runtime import current_tenant
+    t = current_tenant()
+    return t.subdomain if t is not None else ''
+
+
+def user_payload(user):
+    from utils.access_control import effective_perms, is_admin, get_teacher_profile
+    perms = effective_perms()
+    t = get_teacher_profile()
+    return {
+        'id': user.id, 'username': user.username, 'name': user.full_name or user.username,
+        'email': user.email or '', 'phone': user.phone or '', 'role': user.role,
+        'role_label': {'super_admin': 'Super admin', 'admin': 'Admin', 'teacher': 'Teacher',
+                       'staff': 'Staff', 'readonly': 'Read only'}.get(user.role, (user.role or '').title()),
+        'is_admin': is_admin(), 'is_teacher': t is not None,
+        'must_change_password': bool(user.must_change_password),
+        'modules': sorted({k.split('.', 1)[0] for k in perms}),
+    }
+
+
+def _signed_in(user, device, platform, app_version):
+    from models import db
+    from utils import timeutil
+    from utils.audit import log_action
+    from routes.api_v1.auth import school_payload
+    raw = issue_staff_token(user, device, platform, app_version)
+    _become(user)
+    user.last_login = timeutil.now()
+    db.session.commit()
+    log_action('auth.login', detail='%s (staff app)' % user.username)
+    return jsonify(token=raw, user=user_payload(user), school=school_payload(), features=features())
+
+
+@api_v1_bp.route('/staff/login', methods=['POST'])
+def staff_login():
+    from models import User
+    from sqlalchemy import func
+    from config import Config
+    from routes.auth import _login_locked, _record_login_failure, _clear_login_failures, _alert_lockout
+    from utils.audit import log_action
+    from utils.security import MAX_PASSWORD_LEN
+    d = body()
+    username = str(d.get('username') or '').strip()
+    password = str(d.get('password') or '')
+    if not username or not password:
+        return api_error('Enter your username and password.', 400, 'missing')
+    if _login_locked(username):
+        log_action('auth.login_locked', detail=username)
+        _alert_lockout(username)
+        return api_error('Too many failed attempts. Try again in %d minutes.'
+                         % Config.LOGIN_LOCKOUT_MINUTES, 429, 'locked')
+    if len(password) > MAX_PASSWORD_LEN:
+        _record_login_failure(username)
+        return api_error('Wrong username or password.', 401, 'bad_login')
+    user = User.query.filter_by(username=username).first()
+    if not user and '@' in username:
+        user = User.query.filter(func.lower(User.email) == username.lower()).first()
+    if user is None or not user.check_password(password):
+        _record_login_failure(username)
+        return api_error('Wrong username or password.', 401, 'bad_login')
+    if not user.is_active:
+        return api_error('Your account has been deactivated. Contact the administrator.', 403, 'inactive')
+    _clear_login_failures(username)
+    device, platform, ver = d.get('device', ''), d.get('platform', ''), d.get('app_version', '')
+    if user.mfa_enabled and user.mfa_secret:
+        ticket = _mfa_serializer().dumps({'u': user.id, 't': _tenant_code(), 'v': user.token_version})
+        return jsonify(mfa_required=True, ticket=ticket,
+                       name=user.full_name or user.username)
+    return _signed_in(user, device, platform, ver)
+
+
+@api_v1_bp.route('/staff/login/verify', methods=['POST'])
+def staff_login_verify():
+    from itsdangerous import BadSignature, SignatureExpired
+    from models import db, User
+    from config import Config
+    from routes.auth import login_limiter
+    from utils import totp
+    from utils.security import MAX_PASSWORD_LEN
+    d = body()
+    try:
+        info = _mfa_serializer().loads(str(d.get('ticket') or ''), max_age=MFA_MAX_AGE)
+    except SignatureExpired:
+        return api_error('That took too long. Please sign in again.', 401, 'mfa_expired')
+    except BadSignature:
+        return api_error('Please sign in again.', 401, 'auth')
+    if info.get('t') != _tenant_code():
+        return api_error('Please sign in again.', 401, 'auth')
+    user = db.session.get(User, info.get('u'))
+    if (user is None or not user.is_active or not user.mfa_enabled or not user.mfa_secret
+            or user.token_version != info.get('v')):
+        return api_error('Please sign in again.', 401, 'auth')
+    rkey = f'mfa_verify:{user.id}'
+    if login_limiter.is_rate_limited(rkey, Config.LOGIN_ACCT_MAX_ATTEMPTS, Config.LOGIN_LOCKOUT_MINUTES):
+        return api_error('Too many attempts. Try again in %d minutes.' % Config.LOGIN_LOCKOUT_MINUTES,
+                         429, 'locked')
+    code = str(d.get('code') or '').strip().replace(' ', '')
+    if len(code) > MAX_PASSWORD_LEN:
+        code = ''
+    ok = totp.verify(user.mfa_secret, code)
+    if not ok and user.consume_backup_code(code):
+        db.session.commit()
+        ok = True
+    if not ok:
+        login_limiter.record_attempt(rkey)
+        return api_error("That code isn't right. Try again.", 401, 'bad_code')
+    login_limiter.clear_attempts(rkey)
+    return _signed_in(user, d.get('device', ''), d.get('platform', ''), d.get('app_version', ''))
+
+
+@api_v1_bp.route('/staff/me')
+@staff_required
+@password_change_ok
+def staff_me():
+    from routes.api_v1.auth import school_payload
+    return jsonify(user=user_payload(g.api_user), school=school_payload(), features=features())
+
+
+@api_v1_bp.route('/staff/logout', methods=['POST'])
+@staff_required
+@password_change_ok
+def staff_logout():
+    from models import db
+    from utils import timeutil
+    g.api_token.revoked_at = timeutil.now()
+    db.session.commit()
+    return jsonify(ok=True)
+
+
+@api_v1_bp.route('/staff/password', methods=['POST'])
+@staff_required
+@password_change_ok
+def staff_password():
+    """Change the password (also how a "must change password" account gets in).
+    Other phones and browsers are signed out; this phone stays signed in."""
+    from models import db
+    from routes.auth import login_limiter
+    from utils.audit import log_action
+    from utils.security import is_password_strong
+    d = body()
+    user = g.api_user
+    ckey = f'pwchange:{user.id}:' + (request.remote_addr or 'unknown')
+    if login_limiter.is_rate_limited(ckey, max_attempts=8, window_minutes=15):
+        return api_error('Too many attempts. Please wait a few minutes and try again.', 429, 'locked')
+    if not user.check_password(str(d.get('current_password') or '')):
+        login_limiter.record_attempt(ckey)
+        log_action('auth.change_password_failed', detail=f'user={user.id}')
+        return api_error('Your current password is wrong.', 400, 'bad_password')
+    new = str(d.get('new_password') or '')
+    ok, msg = is_password_strong(new)
+    if not ok:
+        return api_error(msg, 400, 'weak')
+    user.set_password(new)
+    user.must_change_password = False
+    login_limiter.clear_attempts(ckey)
+    g.api_token.pw_mark = staff_mark(user)
+    db.session.commit()
+    log_action('auth.change_password', detail='staff app')
+    return jsonify(ok=True, user=user_payload(user))
+
+
+# --------------------------------------------------------------------------- what to show
+
+# App area -> (website page whose access decides it, write?).
+FEATURES = {
+    'attendance': ('attendance.api_mark', True),
+    'scores': ('subjects.save_scores', True),
+    'timetable': ('timetable.my_timetable', False),
+    'students': ('main.api_students', False),
+    'fees': ('finance.payments_list', False),
+    'record_payment': ('finance.record_payment', True),
+    'notices': ('comms.announcements', False),
+    'post_notice': ('comms.add_announcement', True),
+    'messages': ('comms.compose', True),
+}
+
+
+def features():
+    """Which app areas this person may use (same answer as the website)."""
+    from utils.access_control import is_admin, can_mark_attendance, can_enter_results
+    out = {}
+    for key, (ep, write) in FEATURES.items():
+        out[key] = ep in current_app.view_functions and allowed(ep, write=write)
+    out['attendance'] = out['attendance'] and can_mark_attendance()
+    out['scores'] = out['scores'] and bool(can_enter_results() or is_admin())
+    out['dashboard'] = is_admin()
+    out['self_service'] = True
+    return out
+
+
+# --------------------------------------------------------------------------- my account
+
+def _plain(v):
+    import datetime as _dt
+    if isinstance(v, dict):
+        return {k: _plain(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [_plain(x) for x in v]
+    if isinstance(v, _dt.datetime):
+        return v.strftime('%Y-%m-%d %H:%M')
+    if isinstance(v, (_dt.date, _dt.time)):
+        return v.isoformat()[:5] if isinstance(v, _dt.time) else v.isoformat()
+    return v
+
+
+@api_v1_bp.route('/staff/me/hr')
+@staff_required
+def staff_my_hr():
+    """My own attendance, payslips and deductions — the same blocks as the
+    website's My account page, each shown only with its self-service grant."""
+    from utils.hr import hr_self_service
+    data = hr_self_service(g.api_user, request.args.get('year', type=int),
+                           request.args.get('month', type=int), request.args.get('page', 1, type=int))
+    return jsonify(hr=_plain(data) if data else None)
+
