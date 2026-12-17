@@ -222,6 +222,13 @@ def test_app_plan_reads_the_note_first(app, client):
         assert 'Frequency' in r['lesson']
         b = client.get('/api/v1/study', headers=_h(tok)).get_json()['plan_today'][0]
         assert b['note_read'] and not b['read_first']
+        # practising the topic: the lesson comes with the questions, to open again
+        qs = client.get('/api/v1/study/subjects/%d/questions?mode=practice&n=5&topic=Waves' % sid,
+                        headers=_h(tok)).get_json()
+        assert 'Frequency' in qs['lesson'] and qs['lesson_topic'] == 'Waves'
+        quiz = client.get('/api/v1/study/subjects/%d/questions?mode=quiz&n=5&topic=Waves' % sid,
+                          headers=_h(tok)).get_json()
+        assert quiz['lesson'] == ''
     finally:
         with app.app_context():
             StudyPlan.query.filter_by(student_id=stid).delete()

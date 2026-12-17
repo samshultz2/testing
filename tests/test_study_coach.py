@@ -267,3 +267,16 @@ def test_plan_and_daily_mix_use_only_jamb_subjects(app, stu):
             MockJAMBQuestion.query.filter_by(subject_id=cid).delete()
             db.session.delete(db.session.get(Subject, cid))
             db.session.commit()
+
+
+def test_notes_can_be_opened_again_while_answering(app, stu):
+    """Practising a topic that has a lesson: the question screen has a Notes
+    button opening the lesson over the questions (not in a timed quiz, and not
+    for a topic without a lesson)."""
+    c, sid, stid = stu
+    page = c.get('/exam/mock-jamb/study/%d/go?mode=practice&topic=Genetics&n=20' % sid).get_data(as_text=True)
+    assert 'id="sxNotesTg"' in page and 'id="sxNotes"' in page and 'monohybrid' in page
+    quiz = c.get('/exam/mock-jamb/study/%d/go?mode=quiz&topic=Genetics&n=5' % sid).get_data(as_text=True)
+    assert 'sxNotesTg' not in quiz and 'monohybrid' not in quiz
+    other = c.get('/exam/mock-jamb/study/%d/go?mode=practice&topic=Ecology&n=5' % sid).get_data(as_text=True)
+    assert 'sxNotesTg' not in other

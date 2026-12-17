@@ -4359,8 +4359,13 @@ def study_session(subject_id):
         minutes = max(5, round(len(qs) * 0.9)) if mode == 'quiz' else None   # JAMB pace: ~54s a question
         items = study.serialize(qs, student)
         from utils.mock_jamb_sitting import is_calculation_subject
+        lesson = None
+        if a.get('topic') and mode != 'quiz':        # the topic's lesson, to look back at mid-practice
+            from utils import topic_notes as tn
+            note = tn.note_for(subject_id, a.get('topic'), published_only=True)
+            lesson = tn.render(note.body) if note else None
         return render_template('mock_jamb/study_session.html', student=student, subject=subject, mode=mode,
-                               title=subject.name,
+                               title=subject.name, lesson=lesson, lesson_topic=a.get('topic'),
                                back_url=url_for('mock_jamb_portal.study_subject', subject_id=subject_id),
                                items=items, minutes=minutes, pick=pick,
                                show_math=any(('\\(' in i['html'] or '\\[' in i['html'] or '\\(' in i['answer'])

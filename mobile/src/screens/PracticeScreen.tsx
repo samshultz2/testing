@@ -5,6 +5,7 @@ import { useAuth } from '../auth';
 import { confirm } from '../confirm';
 import { getPack, queueAnswer } from '../offline';
 import Palette from '../components/Palette';
+import LessonSheet from '../components/LessonSheet';
 import QuestionTools from '../components/QuestionTools';
 import QuestionView from '../components/QuestionView';
 import { useCountdown } from '../useAnswers';
@@ -55,6 +56,7 @@ export default function PracticeScreen({ route, navigation }: any) {
   const [err, setErr] = useState('');
   const [pal, setPal] = useState(false);
   const [tools, setTools] = useState(false);
+  const [lessonOpen, setLessonOpen] = useState(false);
   const [marked, setMarked] = useState<Record<number, boolean>>({});
   const [notes, setNotes] = useState<Record<number, string>>({});
   const [why, setWhy] = useState<Record<number, string>>({});
@@ -190,6 +192,7 @@ export default function PracticeScreen({ route, navigation }: any) {
         <Button title="" label="Back" icon="chevron-back" kind="ghost" onPress={() => goto(Math.max(0, i - 1))} disabled={i === 0} style={{ width: 52 }} />
         {!offline ? <Button title="" label={isBookmarked ? 'Remove bookmark' : 'Bookmark'} icon={isBookmarked ? 'star' : 'star-outline'} kind="ghost" onPress={bookmark} style={{ width: 52 }} /> : null}
         {!offline ? <Button title="" label="Note or report" icon="create-outline" kind="ghost" onPress={() => setTools(true)} style={{ width: 52 }} /> : null}
+        {data?.lesson ? <Button title="" label={`Notes on ${data.lesson_topic}`} icon="book-outline" kind="ghost" onPress={() => setLessonOpen(true)} style={{ width: 52 }} /> : null}
         {quiz && !handedIn ? <Button title="…" kind="ghost" onPress={() => setPal(true)} style={{ width: 52 }} /> : null}
         {i < items.length - 1
           ? <Button title="Next" iconRight="chevron-forward" onPress={() => goto(i + 1)} style={{ flex: 1 }} />
@@ -207,6 +210,8 @@ export default function PracticeScreen({ route, navigation }: any) {
       ) : null}
       <Palette visible={pal} count={items.length} current={i} onClose={() => setPal(false)} onPick={goto}
         answered={(k) => !!picks[items[k].id]} />
+      {data?.lesson ? <LessonSheet visible={lessonOpen} onClose={() => setLessonOpen(false)} topic={data.lesson_topic}
+        html={data.lesson} base={baseUrl} /> : null}
       <QuestionTools visible={tools} onClose={() => setTools(false)} qid={q.id} note={note} reasons={reasons}
         onNote={(t) => setNotes((n) => ({ ...n, [q.id]: t }))} />
     </View>

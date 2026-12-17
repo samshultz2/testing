@@ -178,7 +178,7 @@ export function Button({ title, onPress, kind = 'primary', disabled, busy, style
     <Pressable accessibilityRole="button" accessibilityLabel={label || title} onPress={onPress} disabled={disabled || busy}
       style={({ pressed }) => [s.btn, { backgroundColor: bg, opacity: disabled ? 0.45 : 1, transform: [{ scale: pressed ? 0.985 : 1 }] },
         kind === 'primary' && !disabled ? { shadowColor: C.brand, shadowOpacity: 0.28, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 3 } : null,
-        kind === 'ghost' && { borderWidth: 1.5, borderColor: C.line }, pressed && { opacity: 0.88 }, style]}>
+        kind === 'ghost' && { borderWidth: 1.5, borderColor: C.line }, !title && { paddingHorizontal: 0 }, pressed && { opacity: 0.88 }, style]}>
       {busy ? <ActivityIndicator color={fg} /> : (
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           {icon ? <Icon name={icon} size={title ? 18 : 21} color={fg} style={title ? { marginRight: 8 } : undefined} /> : null}

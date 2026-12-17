@@ -151,8 +151,14 @@ def study_questions(subject_id):
             it['correct'] = None
             it['explain'] = ''
     minutes = max(5, round(len(qs) * 0.9)) if mode == 'quiz' else None
+    lesson = ''
+    if a.get('topic') and mode != 'quiz':        # the topic's lesson, to look back at mid-practice
+        from utils import topic_notes as tn
+        note = tn.note_for(subject_id, a.get('topic'), published_only=True)
+        lesson = str(tn.render(note.body)) if note else ''
     return jsonify(items=plain(_abs_items(items)), mode=mode, minutes=minutes,
-                   calculator=is_calculation_subject(subject.name))
+                   calculator=is_calculation_subject(subject.name), lesson=lesson,
+                   lesson_topic=a.get('topic') if lesson else '')
 
 
 def _bank_question(qid):

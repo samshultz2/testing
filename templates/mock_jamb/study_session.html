@@ -7,6 +7,7 @@
 <div class="sx-top">
   <a class="back" href="{{ back_url }}" aria-label="Back"><i class="fas fa-xmark"></i></a>
   <div class="ttl"><b>{{ title }}</b><small>{{ {'quiz': 'Timed quiz', 'daily': daily_row.day.strftime('%a %d %b') if daily_row else 'Today', 'fix': 'Put it right', 'sprint': 'Quick-fire', 'drill': 'Timed drill · JAMB pace', 'work': 'Set by your teacher' ~ ((' · due ' ~ work.due_date.strftime('%a %d %b')) if work and work.due_date else '')}.get(mode, 'Practice') }} · <span id="sxCount"></span></small></div>
+  {% if lesson %}<button type="button" class="jc-tg sx-notes-tg" id="sxNotesTg" aria-label="Notes on {{ lesson_topic }}" aria-controls="sxNotes" aria-expanded="false" title="Notes"><i class="fas fa-book-open" aria-hidden="true"></i></button>{% endif %}
   {% if ns.calc %}{{ calc_toggle() }}{% endif %}
   {% if mode == 'quiz' %}<span class="sx-pill" id="sxTimer" aria-live="off"><i class="fas fa-clock" aria-hidden="true"></i> <span>--:--</span></span>
   {% elif mode == 'drill' %}<span class="sx-pill" id="sxPace" aria-live="off" title="Time on this question"><i class="fas fa-stopwatch" aria-hidden="true"></i> <span>0s / 40s</span></span>
@@ -18,6 +19,46 @@
 <p class="sx-keys">Keyboard: A–D to answer{% if mode not in ('sprint', 'offline') %} · S sure, G guessing{% endif %} · Enter for next</p>
 <script type="application/json" id="sxData">{{ items|tojson }}</script>
 {% if ns.calc %}{{ calc_panel() }}{% endif %}
+{% if lesson %}
+<style>
+.sx-notes-tg{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;color:#334155;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;margin-right:.4rem}
+.sx-notes-tg[aria-expanded=true]{background:#eef2ff;border-color:#a5b4fc;color:#3730a3}
+.sx-notes{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center}
+.sx-notes[hidden]{display:none}
+.sx-notes .pn{background:#fff;width:100%;max-width:680px;max-height:85vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 30px rgba(15,23,42,.18)}
+.sx-notes .hd{display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem;border-bottom:1px solid #e2e8f0}
+.sx-notes .hd b{flex:1;font-size:1rem}
+.sx-notes .hd button{width:38px;height:38px;border-radius:11px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;font-size:1rem;color:#334155}
+.sx-notes .bd{overflow:auto;padding:.4rem 1.1rem 1.2rem;line-height:1.6}
+@media (min-width:700px){.sx-notes{align-items:center}.sx-notes .pn{border-radius:20px}}
+.tn-lesson{font-size:1rem;line-height:1.7;color:#1e293b}
+.tn-lesson h3{font-family:'Space Grotesk',sans-serif;font-size:1.12rem;margin:1.3rem 0 .45rem;color:#0f172a;padding-bottom:.3rem;border-bottom:2px solid #eef2ff}
+.tn-lesson h3:first-child{margin-top:0}
+.tn-lesson h4{font-size:.98rem;margin:.9rem 0 .25rem;color:#3730a3}
+.tn-lesson ul,.tn-lesson ol{padding-left:1.25rem;margin:.3rem 0 .6rem}
+.tn-lesson li{margin:.3rem 0}
+.tn-lesson p{margin:.4rem 0}
+</style>
+<div class="sx-notes" id="sxNotes" role="dialog" aria-modal="true" aria-labelledby="sxNotesH" hidden>
+  <div class="pn">
+    <div class="hd"><i class="fas fa-book-open" style="color:#4f46e5" aria-hidden="true"></i><b id="sxNotesH">{{ lesson_topic }}</b>
+      <button type="button" id="sxNotesX" aria-label="Close notes"><i class="fas fa-xmark" aria-hidden="true"></i></button></div>
+    <div class="bd tn-lesson">{{ lesson }}</div>
+  </div>
+</div>
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var tg=document.getElementById('sxNotesTg'),box=document.getElementById('sxNotes'),x=document.getElementById('sxNotesX');
+  function show(on){box.hidden=!on;tg.setAttribute('aria-expanded',on?'true':'false');
+    if(on){x.focus();if(window.MathJax&&MathJax.typesetPromise){try{MathJax.typesetPromise([box]);}catch(e){}}}else tg.focus();}
+  tg.addEventListener('click',function(){show(box.hidden);});
+  x.addEventListener('click',function(){show(false);});
+  box.addEventListener('click',function(e){if(e.target===box)show(false);});
+  // capture phase: Escape closes the notes and never reaches the question keys
+  document.addEventListener('keydown',function(e){if(!box.hidden){if(e.key==='Escape')show(false);e.stopPropagation();}},true);
+})();
+</script>
+{% endif %}
 {% endblock %}
 {% block scripts %}
 {% include "mock_jamb/_mathjax.html" %}
