@@ -22,7 +22,10 @@ import HomeScreen from './src/screens/HomeScreen';
 import AttendanceScreen from './src/screens/AttendanceScreen';
 import ScoresScreen from './src/screens/ScoresScreen';
 import TimetableScreen from './src/screens/TimetableScreen';
-import StudentsScreen, { StudentScreen } from './src/screens/StudentsScreen';
+import StudentsScreen from './src/screens/students/ListScreen';
+import StudentScreen from './src/screens/students/ProfileScreen';
+import StudentFormScreen from './src/screens/students/FormScreen';
+import { StudentsExportScreen, StudentsPasteScreen, StudentsPhotosScreen, StudentsTrashScreen, StudentsUpdatePasteScreen } from './src/screens/students/ToolScreens';
 import FeesScreen, { FeeStudentScreen } from './src/screens/FeesScreen';
 import NoticesScreen, { NewNoticeScreen } from './src/screens/NoticesScreen';
 import MessagesScreen, { ComposeScreen, MessageScreen } from './src/screens/MessagesScreen';
@@ -111,6 +114,13 @@ function Root() {
           <Stack.Screen name="Scores" component={ScoresScreen} options={{ title: 'CA and exam scores' }} />
           <Stack.Screen name="Timetable" component={TimetableScreen} />
           <Stack.Screen name="Student" component={StudentScreen} options={({ route }: any) => ({ title: route.params?.name || 'Student' })} />
+          <Stack.Screen name="StudentsList" component={StudentsScreen} options={{ title: 'Students' }} />
+          <Stack.Screen name="StudentForm" component={StudentFormScreen} options={{ title: 'Student' }} />
+          <Stack.Screen name="StudentsTrash" component={StudentsTrashScreen} options={{ title: 'Trash' }} />
+          <Stack.Screen name="StudentsPaste" component={StudentsPasteScreen} options={{ title: 'Add from a list' }} />
+          <Stack.Screen name="StudentsUpdatePaste" component={StudentsUpdatePasteScreen} options={{ title: 'Update from a list' }} />
+          <Stack.Screen name="StudentsPhotos" component={StudentsPhotosScreen} options={{ title: 'Passport photos' }} />
+          <Stack.Screen name="StudentsExport" component={StudentsExportScreen} options={{ title: 'Export' }} />
           <Stack.Screen name="Fees" component={FeesScreen} options={{ title: 'Fees and payments' }} />
           <Stack.Screen name="FeeStudent" component={FeeStudentScreen} options={({ route }: any) => ({ title: route.params?.name || 'Fees' })} />
           <Stack.Screen name="NewNotice" component={NewNoticeScreen} options={{ title: 'New notice' }} />

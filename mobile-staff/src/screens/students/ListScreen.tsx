@@ -1,0 +1,515 @@
+// Students list: search, every website filter and sort, saved filter sets,
+// select mode with bulk actions, row actions, and the add / import / export
+// tools — gated by the same permissions as the website.
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { api, prefs } from '../../api';
+import { confirm } from '../../confirm';
+import { act, canWrite, downloadPost, openUrl, queryOf } from '../../site';
+import { ActionMenu, Banner, Search, Seg, Select, Sheet } from '../../kit';
+import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Text } from '../../ui';
+import { bulkText, Chip, ChoiceChips, opts, StudentPhoto } from './common';
+
+export const SORTS = [
+  ['surname|asc', 'Name A–Z'], ['surname|desc', 'Name Z–A'], ['first_name|asc', 'First name'],
+  ['student_id|asc', 'Student ID'], ['created_at|desc', 'Recently added'],
+  ['age|desc', 'Oldest first'], ['age|asc', 'Youngest first'],
+];
+const BLANK = { search: '', class_id: '', arm_id: '', gender: '', religion: '', stream: '', house: '', boarding: '',
+  profile: '', subject: '', sort: 'surname', order: 'asc' };
+type Q = typeof BLANK;
+const FILTER_KEYS = ['class_id', 'arm_id', 'gender', 'religion', 'stream', 'house', 'boarding', 'profile', 'subject'] as const;
+const PER_PAGE = 30;
+
+function profileLabel(filters: any, key: string) {
+  for (const g of filters?.profile || []) {
+    const o = (g.options || []).find((x: any) => x.value === key);
+    if (o) return o.label;
+  }
+  return key === 'incomplete' ? 'Incomplete profile' : key;
+}
+
+export default function StudentsListScreen({ navigation, route }: any) {
+  const insets = useSafeAreaInsets();
+  const start = useMemo(() => {
+    const q = route?.params?.url ? queryOf(String(route.params.url)) : {};
+    const out: any = { ...BLANK };
+    Object.keys(BLANK).forEach((k) => { if (q[k]) out[k] = q[k]; });
+    return out as Q;
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const [query, setQuery] = useState<Q>(start);
+  const [text, setText] = useState(start.search);
+  const [d, setD] = useState<any>(null);
+  const [rows, setRows] = useState<any[]>([]);
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [more, setMore] = useState(false);
+  const [error, setError] = useState('');
+  const [msg, setMsg] = useState<{ tone: any; text: string } | null>(null);
+  const [selecting, setSelecting] = useState(false);
+  const [sel, setSel] = useState<Set<number>>(new Set());
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [bulkOpen, setBulkOpen] = useState(false);
+  const [rowFor, setRowFor] = useState<any>(null);
+  const [saved, setSaved] = useState<{ name: string; query: Q }[]>([]);
+  const seq = useRef(0);
+
+  useEffect(() => { prefs.get('stu_saved').then((v) => { try { setSaved(JSON.parse(v || '[]') || []); } catch { /* bad pref */ } }); }, []);
+  const storeSaved = (list: { name: string; query: Q }[]) => { setSaved(list); prefs.set('stu_saved', JSON.stringify(list)); };
+
+  const params = (q: Q, p: number) => {
+    const [sort, order] = [q.sort || 'surname', q.order || 'asc'];
+    const out: Record<string, any> = { page: p, per_page: PER_PAGE, sort, order };
+    Object.entries(q).forEach(([k, v]) => { if (v && k !== 'sort' && k !== 'order') out[k] = v; });
+    return out;
+  };
+  const load = useCallback(async (q: Q, p = 1) => {
+    const n = ++seq.current;
+    if (p === 1) setLoading(true); else setMore(true);
+    setError('');
+    try {
+      const r: any = await api.site('/api/students', params(q, p));
+      if (n !== seq.current) return;
+      setD(r);
+      setRows((old) => (p === 1 ? r.students || [] : [...old, ...(r.students || []).filter((x: any) => !old.some((o) => o.id === x.id))]));
+      setPage(p);
+    } catch (e: any) {
+      if (n === seq.current) setError(e?.message || 'Could not load students.');
+    } finally {
+      if (n === seq.current) { setLoading(false); setMore(false); }
+    }
+  }, []);
+  useEffect(() => { load(query, 1); }, [query, load]);
+  // Typing settles for half a second before the list reloads.
+  useEffect(() => {
+    const t = setTimeout(() => setQuery((q) => (q.search === text.trim() ? q : { ...q, search: text.trim() })), 450);
+    return () => clearTimeout(t);
+  }, [text]);
+  // Coming back from a profile or form: refresh quietly so edits show.
+  useEffect(() => navigation.addListener('focus', () => { if (d) load(query, 1); }), [navigation, d, query, load]);
+
+  const filters = d?.filters || {};
+  const canAdd = !!d && (d.can_add || canWrite(d, 'create'));
+  const canEdit = !!d && canWrite(d, 'edit');
+  const canDelete = !!d && canWrite(d, 'delete');
+  const canBulk = !!d?.can_bulk;
+  const canSss3 = !!d?.can_sss3;
+  const set = (patch: Partial<Q>) => setQuery((q) => ({ ...q, ...patch }));
+  const find = (list: any[], id: any) => (list || []).find((x) => String(x.id) === String(id));
+  const chips = [
+    query.class_id && { k: 'class_id', label: find(filters.classes, query.class_id)?.name || 'Class' },
+    query.arm_id && { k: 'arm_id', label: 'Arm ' + (find(filters.arms, query.arm_id)?.name || '') },
+    query.gender && { k: 'gender', label: query.gender },
+    query.religion && { k: 'religion', label: query.religion },
+    query.stream && { k: 'stream', label: query.stream },
+    query.house && { k: 'house', label: query.house },
+    query.boarding && { k: 'boarding', label: query.boarding },
+    query.profile && { k: 'profile', label: profileLabel(filters, query.profile) },
+    query.subject && { k: 'subject', label: 'WAEC: ' + query.subject },
+  ].filter(Boolean) as { k: keyof Q; label: string }[];
+  const sorted = query.sort !== 'surname' || query.order !== 'asc';
+  const sortLabel = (SORTS.find(([v]) => v === `${query.sort}|${query.order}`) || [, 'Sorted'])[1] as string;
+  const hasFilters = chips.length > 0 || !!query.search;
+  const ids = [...sel];
+  const summary = d?.summary || {};
+
+  const toggle = (id: number) => setSel((x) => { const n = new Set(x); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const endSelect = () => { setSelecting(false); setSel(new Set()); };
+  const run = async (url: string, fields: Record<string, any>, ok: string) => {
+    const r = await act(url, fields);
+    if (!r.ok || r.error) { setMsg({ tone: 'error', text: r.error || 'That did not work.' }); return false; }
+    setMsg({ tone: 'success', text: bulkText(r, ok) });
+    load(query, 1);
+    return true;
+  };
+  const saveSet = (name: string) => {
+    const n = name.trim(); if (!n) return;
+    storeSaved([{ name: n, query: { ...query } }, ...saved.filter((x) => x.name !== n)].slice(0, 12));
+    setMsg({ tone: 'success', text: `Saved “${n}”. It's under the search box.` });
+  };
+  const [naming, setNaming] = useState<string | null>(null);
+
+  const header = (
+    <View style={{ paddingHorizontal: 16, paddingTop: 14 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
+        <View style={{ flex: 1 }}>
+          <View style={[s.inputWrap, { backgroundColor: '#fff' }]}>
+            <Icon name="search" size={18} color={C.faint} style={{ marginRight: 10 }} />
+            <TextInput value={text} onChangeText={setText} placeholder="Name, ID, parent phone or NIN" placeholderTextColor={C.faint}
+              style={s.input} autoCorrect={false} returnKeyType="search" accessibilityLabel="Search students" />
+            {text ? <Pressable onPress={() => setText('')} hitSlop={10} accessibilityLabel="Clear search"><Icon name="close-circle" size={18} color={C.faint} /></Pressable> : null}
+          </View>
+        </View>
+        <Pressable onPress={() => setFiltersOpen(true)} accessibilityLabel="Filters and sort"
+          style={{ width: 50, height: 50, borderRadius: 14, marginLeft: 8, backgroundColor: chips.length || sorted ? C.brand : '#fff',
+            borderWidth: 1, borderColor: chips.length || sorted ? C.brand : C.line, alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name="options-outline" size={22} color={chips.length || sorted ? '#fff' : C.slate} />
+          {chips.length ? (
+            <View style={{ position: 'absolute', top: -5, right: -5, minWidth: 20, height: 20, borderRadius: 10, backgroundColor: '#f59e0b',
+              alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 }}>
+              <Text style={{ color: '#fff', fontSize: 11, fontWeight: '800' }}>{chips.length}</Text>
+            </View>
+          ) : null}
+        </Pressable>
+      </View>
+      {chips.length || sorted ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 10 }}>
+          {chips.map((c) => <Chip key={c.k} text={c.label} tint="indigo" onClose={() => set({ [c.k]: '' } as any)} />)}
+          {sorted ? <Chip text={sortLabel} icon="swap-vertical" tint="slate" onClose={() => set({ sort: 'surname', order: 'asc' })} /> : null}
+          {chips.length > 1 ? <Chip text="Clear all" tint="rose" onPress={() => { setText(''); setQuery({ ...BLANK }); }} /> : null}
+        </View>
+      ) : null}
+      {saved.length ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: chips.length ? 0 : 10 }}>
+          {saved.map((f) => <Chip key={f.name} text={f.name} icon="bookmark" tint="violet"
+            onPress={() => { setText(f.query.search || ''); setQuery({ ...BLANK, ...f.query }); }} />)}
+        </View>
+      ) : null}
+      {msg ? <View style={{ marginTop: 10 }}><Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /></View> : null}
+      {error && d ? <View style={{ marginTop: 10 }}><Banner tone="error" text={error} /></View> : null}
+      {d ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 12, marginBottom: 6 }}>
+          <Text style={{ flex: 1, color: C.muted }}>
+            <Text style={{ fontFamily: F.bold, color: C.ink }}>{d.total}</Text> student{d.total === 1 ? '' : 's'}
+            {summary.male || summary.female ? `  ·  ${summary.male || 0} male  ·  ${summary.female || 0} female` : ''}
+          </Text>
+          {selecting ? (
+            <Pressable onPress={() => setSel((x) => {
+              const n = new Set(x); const all = rows.every((r) => n.has(r.id));
+              rows.forEach((r) => (all ? n.delete(r.id) : n.add(r.id))); return n;
+            })} hitSlop={8}>
+              <Text style={{ color: C.brand, fontWeight: '700' }}>{rows.length && rows.every((r) => sel.has(r.id)) ? 'Unselect all' : `Select all ${rows.length}`}</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : null}
+    </View>
+  );
+
+  const renderRow = ({ item: st }: any) => {
+    const on = sel.has(st.id);
+    const sub = [st.student_id, st.current_class].filter(Boolean).join('  ·  ');
+    return (
+      <Pressable onPress={() => (selecting ? toggle(st.id) : navigation.push('Student', { id: st.id, name: st.name }))}
+        onLongPress={() => { setSelecting(true); toggle(st.id); }} delayLongPress={300}
+        style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', backgroundColor: on ? '#eef2ff' : '#fff', marginHorizontal: 16,
+          paddingHorizontal: 12, paddingVertical: 11, borderRadius: 16, marginBottom: 8, borderWidth: 1, borderColor: on ? '#c7d2fe' : 'transparent' },
+          pressed && { opacity: 0.75 }]}>
+        {selecting ? <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
+        <StudentPhoto id={st.id} photo={st.photo_url} name={st.name} gender={st.gender} size={46} />
+        <View style={{ flex: 1, marginLeft: 12 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15.5, flexShrink: 1 }} numberOfLines={1}>{st.name}</Text>
+            {st.medical ? <Icon name="medkit" size={14} color="#e11d48" style={{ marginLeft: 6 }} /> : null}
+          </View>
+          <Text style={{ color: C.muted, fontSize: 13, marginTop: 1 }} numberOfLines={1}>{sub || 'Not in a class'}</Text>
+          <View style={{ flexDirection: 'row', marginTop: 4, flexWrap: 'wrap' }}>
+            {st.gender ? <Mini text={st.gender} tone={st.gender === 'Female' ? 'f' : 'm'} /> : null}
+            {st.age != null ? <Mini text={`${st.age} yrs`} /> : null}
+            {st.stream ? <Mini text={st.stream} /> : null}
+            {st.religion ? <Mini text={st.religion} /> : null}
+          </View>
+        </View>
+        {!selecting && (canEdit || canDelete) ? (
+          <Pressable onPress={() => setRowFor(st)} hitSlop={10} accessibilityLabel={`More for ${st.name}`} style={{ padding: 6 }}>
+            <Icon name="ellipsis-vertical" size={18} color={C.faint} />
+          </Pressable>
+        ) : !selecting ? <Icon name="chevron-forward" size={16} color={C.faint} /> : null}
+      </Pressable>
+    );
+  };
+
+  useEffect(() => {
+    navigation.setOptions({
+      headerRight: () => d ? (
+        <View style={{ marginRight: 12 }}>
+          <ActionMenu title="Students" items={[
+            canAdd && { icon: 'person-add-outline', label: 'Add a student', onPress: () => navigation.push('StudentForm', { url: d.add_url }) },
+            { icon: 'checkbox-outline', label: 'Select students', onPress: () => setSelecting(true) },
+            { heading: 'Import' },
+            canAdd && d.import_url && { icon: 'clipboard-outline', label: 'Add students from a pasted list', onPress: () => navigation.push('StudentsPaste', { url: d.import_url, enrolment: d.enrolment }) },
+            d.update_import_url && { icon: 'create-outline', label: 'Update students from a pasted list', onPress: () => navigation.push('StudentsUpdatePaste', { url: d.update_import_url, filters: d.filters }) },
+            d.import_photos_url && { icon: 'images-outline', label: 'Import passport photos (.zip)', onPress: () => navigation.push('StudentsPhotos', { url: d.import_photos_url }) },
+            { heading: 'Export' },
+            d.export_url && { icon: 'download-outline', label: 'Export or print the list', onPress: () => navigation.push('StudentsExport', { url: d.export_url, applied: params(query, 1), total: d.total, ids: [], medical: d.can_medical }) },
+            { heading: 'More' },
+            canSss3 && d.waec_by_stream_url && { icon: 'flask-outline', label: 'Fill WAEC subjects from each stream', onPress: async () => {
+              if (await confirm('Fill WAEC subjects', 'Give every SSS3 student without WAEC subjects the subjects of their stream?', 'Fill')) run(d.waec_by_stream_url, {}, 'WAEC subjects filled from stream.');
+            } },
+            hasFilters && { icon: 'bookmark-outline', label: 'Save these filters', onPress: () => setNaming('') },
+            saved.length > 0 && { icon: 'trash-bin-outline', label: 'Forget saved filters', onPress: async () => { if (await confirm('Forget saved filters', 'Remove all your saved filter sets from this phone?', 'Remove')) storeSaved([]); } },
+            d.trash_url && { icon: 'archive-outline', label: 'Deleted students (trash)', onPress: () => navigation.push('StudentsTrash', { url: d.trash_url }) },
+          ]} />
+        </View>
+      ) : null,
+    });
+  }, [navigation, d, query, saved, hasFilters]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!d && loading) return <Loading text="Loading students…" />;
+  if (!d && error) return <View style={{ flex: 1, backgroundColor: C.bg, padding: 16 }}><ErrorBox message={error} onRetry={() => load(query, 1)} /></View>;
+
+  return (
+    <View style={{ flex: 1, backgroundColor: C.bg }}>
+      <FlatList data={rows} keyExtractor={(x) => String(x.id)} renderItem={renderRow} ListHeaderComponent={header}
+        keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: selecting ? 120 : 100 }}
+        refreshControl={<RefreshControl refreshing={loading && !!d} onRefresh={() => load(query, 1)} colors={[C.brand]} tintColor={C.brand} />}
+        onEndReachedThreshold={0.4} onEndReached={() => { if (d?.has_next && !more && !loading) load(query, page + 1); }}
+        ListEmptyComponent={!loading ? (
+          <View style={[s.card, { marginHorizontal: 16, alignItems: 'center', paddingVertical: 30 }]}>
+            <Icon name={hasFilters ? 'search-outline' : 'people-outline'} size={34} color={C.faint} />
+            <Text style={{ fontFamily: F.head, fontSize: 16, color: C.ink, marginTop: 10 }}>{hasFilters ? 'No student matches' : 'No students yet'}</Text>
+            <Text style={{ color: C.muted, textAlign: 'center', marginTop: 4 }}>
+              {hasFilters ? 'Try fewer filters or another spelling.' : canAdd ? 'Add your first student with the + button.' : 'Students you can see will show here.'}</Text>
+            {hasFilters ? <Button kind="soft" title="Clear filters" style={{ marginTop: 14 }} onPress={() => { setText(''); setQuery({ ...BLANK }); }} /> : null}
+          </View>
+        ) : null}
+        ListFooterComponent={more ? <ActivityIndicator color={C.brand} style={{ marginVertical: 16 }} />
+          : d?.has_next ? <Text style={{ textAlign: 'center', color: C.muted, marginVertical: 12 }}>Scroll for more</Text>
+          : rows.length > 8 ? <Text style={{ textAlign: 'center', color: C.faint, marginVertical: 12 }}>That's everyone · {d?.total}</Text> : null} />
+
+      {selecting ? (
+        <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: C.line,
+          paddingHorizontal: 16, paddingTop: 10, paddingBottom: insets.bottom + 10, flexDirection: 'row', alignItems: 'center' }}>
+          <Pressable onPress={endSelect} hitSlop={10} accessibilityLabel="Stop selecting" style={{ marginRight: 12 }}>
+            <Icon name="close" size={24} color={C.slate} />
+          </Pressable>
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontFamily: F.bold, color: C.ink }}>{ids.length} selected</Text>
+            <Text style={{ color: C.muted, fontSize: 12 }}>{ids.length ? 'Tap Actions to work on them' : 'Tap students to select them'}</Text>
+          </View>
+          <Button title="Actions" icon="flash-outline" disabled={!ids.length} onPress={() => setBulkOpen(true)} style={{ paddingHorizontal: 18 }} />
+        </View>
+      ) : canAdd ? (
+        <Pressable onPress={() => navigation.push('StudentForm', { url: d.add_url })} accessibilityLabel="Add a student"
+          style={{ position: 'absolute', right: 18, bottom: 18, width: 58, height: 58, borderRadius: 29, backgroundColor: C.brand,
+            alignItems: 'center', justifyContent: 'center', shadowColor: C.brand, shadowOpacity: 0.35, shadowRadius: 12,
+            shadowOffset: { width: 0, height: 6 }, elevation: 6 }}>
+          <Icon name="add" size={30} color="#fff" />
+        </Pressable>
+      ) : null}
+
+      <FilterSheet open={filtersOpen} onClose={() => setFiltersOpen(false)} filters={filters} query={query} canSss3={canSss3}
+        onApply={(q) => { setQuery((old) => ({ ...old, ...q })); setFiltersOpen(false); }} />
+      <BulkSheet open={bulkOpen} onClose={() => setBulkOpen(false)} d={d} ids={ids} canBulk={canBulk} canSss3={canSss3}
+        canDelete={canDelete && !!d.can_admin} navigation={navigation} query={params(query, 1)}
+        run={async (url, fields, ok) => { const done = await run(url, fields, ok); if (done) endSelect(); return done; }}
+        notify={(tone, t) => setMsg({ tone, text: t })} />
+      <Sheet open={!!rowFor} title={rowFor?.name || ''} onClose={() => setRowFor(null)}>
+        {rowFor ? (
+          <>
+            <MenuRow icon="person-outline" label="Open profile" onPress={() => { setRowFor(null); navigation.push('Student', { id: rowFor.id, name: rowFor.name }); }} />
+            {canEdit && rowFor.edit_url ? <MenuRow icon="create-outline" label="Edit details" onPress={() => { setRowFor(null); navigation.push('StudentForm', { url: rowFor.edit_url }); }} /> : null}
+            <MenuRow icon="checkbox-outline" label="Select" onPress={() => { setSelecting(true); toggle(rowFor.id); setRowFor(null); }} />
+            {canEdit && rowFor.graduate_url ? <MenuRow icon={rowFor.is_graduated ? 'arrow-undo-outline' : 'school-outline'}
+              label={rowFor.is_graduated ? 'Undo graduation' : 'Mark as graduate'} onPress={async () => {
+                const st = rowFor; setRowFor(null);
+                if (await confirm(st.is_graduated ? 'Undo graduation' : 'Mark as graduate', `${st.is_graduated ? 'Undo graduation for' : 'Graduate'} ${st.name}?`)) run(st.graduate_url, {}, 'Updated graduation status.');
+              }} /> : null}
+            {canDelete && rowFor.delete_url ? <MenuRow icon="trash-outline" label="Delete" danger onPress={async () => {
+              const st = rowFor; setRowFor(null);
+              if (await confirm('Delete student', `Move ${st.name} to the trash? You can restore them later.`, 'Delete')) run(st.delete_url, {}, `${st.name} moved to the trash.`);
+            }} /> : null}
+          </>
+        ) : null}
+      </Sheet>
+      <Sheet open={naming !== null} title="Save these filters" onClose={() => setNaming(null)}>
+        <Field label="Name" value={naming || ''} onChangeText={setNaming} placeholder="e.g. SSS3 Science boarders" autoFocus />
+        <Button title="Save" icon="bookmark" disabled={!(naming || '').trim()} onPress={() => { saveSet(naming || ''); setNaming(null); }} />
+      </Sheet>
+    </View>
+  );
+}
+
+function Mini({ text, tone }: { text: string; tone?: 'f' | 'm' }) {
+  const [bg, fg] = tone === 'f' ? ['#fce7f3', '#be185d'] : tone === 'm' ? ['#dbeafe', '#1d4ed8'] : ['#f1f5f9', '#475569'];
+  return (
+    <View style={{ backgroundColor: bg, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 1.5, marginRight: 5, marginTop: 2 }}>
+      <Text style={{ color: fg, fontSize: 11.5, fontWeight: '700' }}>{text}</Text>
+    </View>
+  );
+}
+
+export function MenuRow({ icon, label, sub, onPress, danger, right }:
+  { icon: IconName; label: string; sub?: string; onPress: () => void; danger?: boolean; right?: React.ReactNode }) {
+  return (
+    <Pressable onPress={onPress} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 13 }, pressed && { opacity: 0.6 }]}>
+      <Icon name={icon} size={20} color={danger ? C.bad : C.brand} style={{ marginRight: 14 }} />
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontSize: 16, color: danger ? C.bad : C.ink }}>{label}</Text>
+        {sub ? <Text style={{ fontSize: 12.5, color: C.muted, marginTop: 1 }}>{sub}</Text> : null}
+      </View>
+      {right}
+    </Pressable>
+  );
+}
+
+/** Every filter the website has, plus the sort order. Changes apply together. */
+function FilterSheet({ open, onClose, filters, query, canSss3, onApply }:
+  { open: boolean; onClose: () => void; filters: any; query: Q; canSss3: boolean; onApply: (q: Partial<Q>) => void }) {
+  const [f, setF] = useState<Partial<Q>>({});
+  useEffect(() => { if (open) { const o: any = {}; FILTER_KEYS.forEach((k) => { o[k] = query[k]; }); o.sort = query.sort; o.order = query.order; setF(o); } }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  const put = (k: keyof Q, v: any) => setF((x) => ({ ...x, [k]: v == null ? '' : String(v) }));
+  const profileOpts = (filters.profile || []).flatMap((g: any) => (g.options || []).map((o: any) => ({ value: o.value, label: o.label, sub: g.group })));
+  const count = FILTER_KEYS.filter((k) => f[k]).length;
+  return (
+    <Sheet open={open} title="Filter and sort" onClose={onClose}>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Select style={{ flex: 1 }} label="Class" value={f.class_id || ''} blank="All classes" options={opts(filters.classes)} onChange={(v) => put('class_id', v)} />
+        <Select style={{ flex: 1 }} label="Arm" value={f.arm_id || ''} blank="All arms" options={opts(filters.arms)} onChange={(v) => put('arm_id', v)} />
+      </View>
+      <Text style={s.label}>Gender</Text>
+      <Seg value={f.gender || ''} onChange={(v) => put('gender', v)}
+        options={[{ value: '', label: 'All' }, { value: 'Male', label: 'Male' }, { value: 'Female', label: 'Female' }]} />
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Select style={{ flex: 1 }} label="Religion" value={f.religion || ''} blank="Any" options={opts(filters.religions)} onChange={(v) => put('religion', v)} />
+        <Select style={{ flex: 1 }} label="Stream" value={f.stream || ''} blank="Any" options={opts(filters.streams)} onChange={(v) => put('stream', v)} />
+      </View>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Select style={{ flex: 1 }} label="House" value={f.house || ''} blank="Any" options={opts(filters.houses)} onChange={(v) => put('house', v)} />
+        <Select style={{ flex: 1 }} label="Day / boarding" value={f.boarding || ''} blank="Any"
+          options={[{ value: 'Day', label: 'Day' }, { value: 'Boarding', label: 'Boarding' }]} onChange={(v) => put('boarding', v)} />
+      </View>
+      <Select label="Profile" value={f.profile || ''} blank="Any profile" options={profileOpts} onChange={(v) => put('profile', v)} />
+      {canSss3 ? <Select label="Offers WAEC subject (SSS3)" value={f.subject || ''} blank="Any subject" options={opts(filters.subjects)} onChange={(v) => put('subject', v)} /> : null}
+      <Select label="Sort by" value={`${f.sort || 'surname'}|${f.order || 'asc'}`} options={SORTS.map(([v, l]) => ({ value: v, label: l }))}
+        onChange={(v) => { const [so, or] = String(v).split('|'); setF((x) => ({ ...x, sort: so, order: or })); }} />
+      <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
+        <Button kind="ghost" title="Reset" style={{ flex: 1 }} onPress={() => { const o: any = { sort: 'surname', order: 'asc' }; FILTER_KEYS.forEach((k) => { o[k] = ''; }); setF(o); }} />
+        <Button title={count ? `Show results (${count})` : 'Show results'} style={{ flex: 2 }} onPress={() => onApply(f)} />
+      </View>
+    </Sheet>
+  );
+}
+
+type BulkKind = '' | 'message' | 'gender' | 'religion' | 'stream' | 'house' | 'boarding' | 'aspiration' | 'subject';
+
+/** What to do with the selected students. */
+function BulkSheet({ open, onClose, d, ids, canBulk, canSss3, canDelete, navigation, query, run, notify }:
+  { open: boolean; onClose: () => void; d: any; ids: number[]; canBulk: boolean; canSss3: boolean; canDelete: boolean; navigation: any;
+    query: Record<string, any>; run: (url: string, f: Record<string, any>, ok: string) => Promise<boolean>; notify: (tone: any, t: string) => void }) {
+  const [kind, setKind] = useState<BulkKind>('');
+  const [v, setV] = useState<any>({});
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const [lists, setLists] = useState<any>(null);
+  useEffect(() => { if (!open) { setKind(''); setV({}); setErr(''); } }, [open]);
+  useEffect(() => {
+    if (kind === 'aspiration' && !lists && d?.aspiration_lists_url) api.site(d.aspiration_lists_url).then(setLists).catch(() => setLists({ universities: [], courses: [] }));
+  }, [kind]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!d) return null;
+  const n = ids.length;
+  const who = `${n} student${n === 1 ? '' : 's'}`;
+  const go = async (url: string, fields: Record<string, any>, ok: string) => {
+    setBusy(true); setErr('');
+    const done = await run(url, { ...fields, student_ids: ids }, ok);
+    setBusy(false);
+    if (done) onClose();
+  };
+  const filters = d.filters || {};
+  const title = { '': `${who} selected`, message: `Message parents of ${who}`, gender: 'Set gender', religion: 'Set religion', stream: 'Set stream',
+    house: 'Set house', boarding: 'Day or boarding', aspiration: 'Target university and course', subject: 'Add a WAEC subject' }[kind];
+  const back = <Button kind="ghost" title="Back" style={{ flex: 1 }} onPress={() => { setKind(''); setV({}); setErr(''); }} />;
+  return (
+    <Sheet open={open} title={title} onClose={onClose}>
+      {err ? <Banner tone="error" text={err} /> : null}
+      {kind === '' ? (
+        <>
+          <Text style={[s.section, { marginBottom: 2 }]}>SHARE AND PRINT</Text>
+          {d.bulk_message_url ? <MenuRow icon="chatbubbles-outline" label="Message their parents" sub="Drafts an SMS, WhatsApp or email to review" onPress={() => setKind('message')} /> : null}
+          {d.bulk_id_cards_url ? <MenuRow icon="card-outline" label="ID cards (PDF)" sub="Six cards to a page, fronts then backs" onPress={async () => {
+            setBusy(true); const r = await downloadPost(d.bulk_id_cards_url, { student_ids: ids }, 'ID cards'); setBusy(false);
+            if (!r.ok) setErr(r.error || 'Could not build the ID cards.'); else onClose();
+          }} right={busy ? <ActivityIndicator color={C.brand} /> : null} /> : null}
+          {d.export_url ? <MenuRow icon="download-outline" label="Export or print these" onPress={() => { onClose(); navigation.push('StudentsExport', { url: d.export_url, applied: query, total: d.total, ids, medical: d.can_medical }); }} /> : null}
+          {canBulk || canSss3 ? <Text style={[s.section, { marginTop: 14, marginBottom: 2 }]}>CHANGE FOR ALL SELECTED</Text> : null}
+          {canBulk ? (
+            <>
+              <MenuRow icon="male-female-outline" label="Gender" onPress={() => setKind('gender')} />
+              {d.bulk_religion_url ? <MenuRow icon="heart-outline" label="Religion" onPress={() => setKind('religion')} /> : null}
+              <MenuRow icon="git-branch-outline" label="Stream" sub="Also fills WAEC subjects where empty" onPress={() => setKind('stream')} />
+              <MenuRow icon="flag-outline" label="House" onPress={() => setKind('house')} />
+              <MenuRow icon="bed-outline" label="Day or boarding" onPress={() => setKind('boarding')} />
+              {d.bulk_aspiration_url ? <MenuRow icon="school-outline" label="Target university and course" onPress={() => setKind('aspiration')} /> : null}
+            </>
+          ) : null}
+          {canSss3 ? <MenuRow icon="book-outline" label="Add a WAEC subject (SSS3)" onPress={() => setKind('subject')} /> : null}
+          {canDelete ? (
+            <>
+              <Text style={[s.section, { marginTop: 14, marginBottom: 2 }]}>REMOVE</Text>
+              <MenuRow icon="trash-outline" danger label={`Delete ${who}`} sub="They go to the trash and can be restored" onPress={async () => {
+                if (await confirm('Delete students', `Move ${who} to the trash?`, 'Delete')) go(d.bulk_delete_url, {}, 'Deleted the selected students.');
+              }} />
+            </>
+          ) : null}
+        </>
+      ) : kind === 'message' ? (
+        <>
+          <Text style={{ color: C.muted, marginBottom: 12, lineHeight: 20 }}>
+            This drafts a message in Communication. You'll check who gets it, then send. Use {'{parent}'}, {'{student}'} and {'{school}'} to personalise it.</Text>
+          <Field label="Title (optional)" value={v.title || ''} onChangeText={(t) => setV({ ...v, title: t })} placeholder="e.g. PTA meeting" maxLength={120} />
+          <Text style={s.label}>Send by</Text>
+          <Seg value={v.channel || 'SMS'} onChange={(c) => setV({ ...v, channel: c })}
+            options={[{ value: 'SMS', label: 'SMS' }, { value: 'WhatsApp', label: 'WhatsApp' }, { value: 'Email', label: 'Email' }]} />
+          <Text style={s.label}>Message</Text>
+          <TextInput multiline value={v.body || ''} onChangeText={(t) => setV({ ...v, body: t })} placeholder="Dear {parent}, …" placeholderTextColor={C.faint}
+            style={[s.inputWrap, { minHeight: 120, textAlignVertical: 'top', paddingTop: 12, fontSize: 15.5, color: C.ink, marginBottom: 6 }]} />
+          <Text style={{ color: C.faint, fontSize: 12, marginBottom: 12 }}>{(v.body || '').length} characters{(v.channel || 'SMS') === 'SMS' ? ` · about ${Math.max(1, Math.ceil((v.body || '').length / 160))} SMS page(s)` : ''}</Text>
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            {back}
+            <Button title="Draft message" icon="paper-plane" busy={busy} disabled={!(v.body || '').trim()} style={{ flex: 2 }} onPress={async () => {
+              setBusy(true); setErr('');
+              const r = await act(d.bulk_message_url, { title: v.title || '', channel: v.channel || 'SMS', body: v.body, student_ids: ids });
+              setBusy(false);
+              if (!r.ok || r.error) { setErr(r.error || 'Could not draft the message.'); return; }
+              onClose(); notify('success', r.info || 'Message drafted.');
+              if (r.review_url) openUrl(navigation, r.review_url, 'Message to parents');
+            }} />
+          </View>
+        </>
+      ) : kind === 'aspiration' ? (
+        <>
+          {!lists ? <Loading text="Loading universities…" /> : (
+            <>
+              <Select label="Target university" value={v.uni || ''} blank="Leave as it is" options={opts(lists.universities)} onChange={(x) => setV({ ...v, uni: x })} />
+              <Select label="Target course" value={v.course || ''} blank="Leave as it is" options={opts(lists.courses)} onChange={(x) => setV({ ...v, course: x })} />
+              <Text style={{ color: C.muted, fontSize: 13, marginBottom: 12 }}>A course also fills their JAMB target and subject requirements.</Text>
+            </>
+          )}
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            {back}
+            <Button title={`Assign to ${n}`} busy={busy} disabled={!v.uni && !v.course} style={{ flex: 2 }}
+              onPress={() => go(d.bulk_aspiration_url, { target_university_id: v.uni || '', target_course_id: v.course || '' }, 'Aspiration assigned.')} />
+          </View>
+        </>
+      ) : (
+        <>
+          {kind === 'gender' ? <ChoiceChips items={[{ value: 'Male', label: 'Male' }, { value: 'Female', label: 'Female' }]} value={v.x || ''} onChange={(x) => setV({ x })} /> : null}
+          {kind === 'religion' ? <ChoiceChips items={[...opts(filters.religions), { value: '__clear__', label: 'Clear religion' }]} value={v.x || ''} onChange={(x) => setV({ x })} /> : null}
+          {kind === 'stream' ? <ChoiceChips items={opts(filters.streams)} value={v.x || ''} onChange={(x) => setV({ x })} /> : null}
+          {kind === 'boarding' ? <ChoiceChips items={[{ value: 'Day', label: 'Day' }, { value: 'Boarding', label: 'Boarding' }]} value={v.x || ''} onChange={(x) => setV({ x })} /> : null}
+          {kind === 'subject' ? <Select label="WAEC subject" value={v.x || ''} options={opts(filters.subjects)} onChange={(x) => setV({ x })} /> : null}
+          {kind === 'house' ? (
+            <>
+              {(filters.houses || []).length ? <ChoiceChips items={opts(filters.houses)} value={v.x || ''} onChange={(x) => setV({ x })} /> : null}
+              <Field label={(filters.houses || []).length ? 'Or type a house' : 'House'} value={v.x || ''} onChangeText={(x) => setV({ x })} maxLength={40} placeholder="e.g. Blue House" />
+            </>
+          ) : null}
+          {kind === 'subject' ? <Text style={{ color: C.muted, fontSize: 13, marginBottom: 12 }}>Only SSS3 students in the selection get it.</Text> : null}
+          <View style={{ flexDirection: 'row', gap: 10, marginTop: 4 }}>
+            {back}
+            <Button title={`Apply to ${n}`} busy={busy} disabled={!String(v.x || '').trim()} style={{ flex: 2 }} onPress={() => {
+              const x = String(v.x).trim();
+              if (kind === 'gender') go(d.bulk_gender_url, { gender: x }, 'Gender updated.');
+              if (kind === 'religion') go(d.bulk_religion_url, { religion: x }, x === '__clear__' ? 'Religion cleared.' : 'Religion updated.');
+              if (kind === 'stream') go(d.bulk_stream_url, { stream: x }, 'Stream updated.');
+              if (kind === 'house') go(d.bulk_house_url, { house: x }, 'House updated.');
+              if (kind === 'boarding') go(d.bulk_boarding_url, { boarding: x }, 'Boarding status updated.');
+              if (kind === 'subject') go(d.bulk_subject_url, { subject: x }, 'Subject added.');
+            }} />
+          </View>
+        </>
+      )}
+    </Sheet>
+  );
+}

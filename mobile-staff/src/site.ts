@@ -6,7 +6,7 @@ import { Alert, Linking, Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import * as Print from 'expo-print';
-import { api, getBaseUrl, getToken, withParams } from './api';
+import { api, getBaseUrl, getToken, toForm, withParams } from './api';
 
 /** Add query parameters to a website URL (keeps any it already has). */
 export const withQuery = withParams;
@@ -128,6 +128,39 @@ export async function download(url: string, title = 'File'): Promise<{ ok: boole
   } catch {
     Alert.alert('Download failed', `Could not get the ${title.toLowerCase()}. Check your connection and try again.`);
     return { ok: false };
+  }
+}
+
+/** Post a website form that answers with a file (e.g. ID cards for a
+ *  selection) and open the share sheet for it. */
+export async function downloadPost(url: string, fields: Record<string, any>, title = 'File'): Promise<{ ok: boolean; error?: string }> {
+  const full = `${getBaseUrl()}/api/v1/staff/site${url}`;
+  const headers = { Authorization: 'Bearer ' + getToken(), 'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'fetch' };
+  try {
+    const r = await fetch(full, { method: 'POST', headers, body: toForm(fields).encode() });
+    const type = (r.headers.get('Content-Type') || '').split(';')[0].trim();
+    if (!r.ok || type === 'application/json') {
+      let err = `Could not get the ${title.toLowerCase()}.`;
+      try { const j = await r.json(); if (j.error) err = j.error; } catch { /* not json */ }
+      return { ok: false, error: err };
+    }
+    const blob = await r.blob();
+    if (Platform.OS === 'web') { window.open(URL.createObjectURL(blob)); return { ok: true }; }
+    const disp = r.headers.get('Content-Disposition') || '';
+    const given = (/filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(disp) || [])[1];
+    const name = (given ? decodeURIComponent(given) : 'file' + (EXT[type] || '')).replace(/[^\w.-]/g, '_');
+    const b64: string = await new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onload = () => res(String(fr.result).split(',')[1] || '');
+      fr.onerror = rej;
+      fr.readAsDataURL(blob);
+    });
+    const uri = (FileSystem.cacheDirectory || '') + Date.now() + '-' + name;
+    await FileSystem.writeAsStringAsync(uri, b64, { encoding: FileSystem.EncodingType.Base64 });
+    await Sharing.shareAsync(uri, { mimeType: type || undefined, dialogTitle: title });
+    return { ok: true };
+  } catch {
+    return { ok: false, error: 'No connection. Check your internet and try again.' };
   }
 }
 

@@ -323,6 +323,12 @@ def staff_site(path):
 # shown only when the website would let this person open it. New areas are
 # added here as the app gains them.
 MENU = [
+    ('Students', [
+        ('stu_list', 'All students', 'Search, filter, message, ID cards and export', 'people', 'main.students_list', '/students'),
+        ('stu_add', 'Add a student', 'Details, class, parents and exam subjects', 'person-add', 'main.add_student', '/students/add'),
+        ('stu_import', 'Add students from a list', 'Paste rows from a spreadsheet or an AI reading of a register', 'clipboard', 'main.import_students', '/students?tool=paste'),
+        ('stu_trash', 'Deleted students', 'Restore or delete for good', 'archive', 'main.students_trash', '/students/trash'),
+    ]),
     ('Attendance', [
         ('att_mark', 'Mark daily', "Take a day's register, morning and afternoon", 'checkmark-done-circle', 'attendance.api_mark', '/attendance/mark'),
         ('att_week', 'Week grid', 'Mark or fix a whole week', 'grid', 'attendance.api_week_mark', '/attendance/week'),
@@ -381,6 +387,9 @@ def staff_menu():
     # Marking needs a class this person may mark (form teacher or attendance editor).
     if not _can_mark_any():
         skip |= {'att_mark', 'att_week'}
+    # Adding students needs the students 'create' grant (POST through the gates).
+    if not allowed('main.add_student', write=True):
+        skip |= {'stu_add', 'stu_import'}
     sections = []
     for title, items in MENU:
         shown = [{'key': k, 'title': t, 'sub': sub, 'icon': ic, 'url': url}

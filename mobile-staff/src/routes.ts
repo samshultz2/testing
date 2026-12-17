@@ -35,6 +35,13 @@ registerRoutes([
   [/^\/reports\/summary(\?|$)/, 'ReportsSummary'],
   [/^\/reports\/export\/class-students(\?(?!.*assignment_id=\d)|$)/, 'ExportClass'],
   [/^\/reports\/import\/students(\?|$)/, 'ImportStudents'],
+  // students
+  [/^\/students\?(.*&)?tool=paste/, 'StudentsPaste'],
+  [/^\/students\/add(\?|$)/, 'StudentForm'],
+  [/^\/students\/\d+\/edit(\?|$)/, 'StudentForm'],
+  [/^\/students\/trash(\?|$)/, 'StudentsTrash'],
+  [/^\/students\/\d+(\?|$)/, 'Student'],
+  [/^\/students\/?(\?|$)/, 'StudentsList'],
   // areas the app already had
   [/^\/attendance\/app\?(.*&)?(student_id=\d+|tab=student)/, 'AttStudent'],
   [/^\/attendance\/app\?(.*&)?tab=termly/, 'AttTermly'],

@@ -321,6 +321,8 @@ def add_student():
         'urls': {'submit': url_for('main.add_student'),
                  'cancel': url_for('main.students_list')},
     }
+    if _wants_json():
+        return jsonify(payload)
     return render_template('students/add.html', form_json=payload)
 
 
@@ -927,6 +929,8 @@ def edit_student(student_id):
     if not payload['can_medical']:
         for k in MEDICAL_FIELDS:
             payload['student'].pop(k, None)
+    if _wants_json():
+        return jsonify(payload)
     return render_template('students/edit.html', form_json=payload,
                            student_name=student.full_name, student_sid=student.student_id)
 
@@ -1380,6 +1384,8 @@ def bulk_delete_students():
 @login_required
 def students_trash():
     """List soft-deleted students with restore / permanent-delete options."""
+    if _wants_json():
+        return jsonify(_trash_payload())
     return render_template('students/trash.html', trash_json=_trash_payload())
 
 

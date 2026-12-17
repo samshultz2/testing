@@ -82,7 +82,8 @@ def test_menu_follows_permissions(client, school):
     h = _hdr(client, 'sapp_admin')
     for s in admin['sections']:
         for i in s['items']:
-            url = '/attendance/api/context' if i['key'].startswith('att_') else i['url']
+            url = ('/attendance/api/context' if i['key'].startswith('att_')
+                   else '/api/students' if i['key'] in ('stu_list', 'stu_import') else i['url'])
             r = client.get('/api/v1/staff/site' + url, headers=h)
             assert r.status_code in (200, 403), (i['url'], r.status_code)
 
@@ -110,3 +111,30 @@ def test_site_attendance_json_actions(client, school):
     # no attendance module at all
     r = client.get('/api/v1/staff/site/attendance/api/context', headers=_hdr(client, 'sapp_clerk'))
     assert r.status_code == 403
+
+
+def test_site_student_pages_answer_json(client, school):
+    """The app's student form and trash read the website's own page data."""
+    h = _hdr(client, 'sapp_admin')
+    d = client.get('/api/v1/staff/site/students/add', headers=h).get_json()
+    assert d['mode'] == 'add' and 'options' in d and d['urls']['submit'] == '/students/add'
+    d = client.get('/api/v1/staff/site/students/%d/edit' % school['kid'], headers=h).get_json()
+    assert d['mode'] == 'edit' and d['student']['id'] == school['kid']
+    d = client.get('/api/v1/staff/site/students/trash', headers=h).get_json()
+    assert 'students' in d and 'bulk_restore' in d['urls']
+    # an edit from the app saves through the website's own form
+    r = client.post('/api/v1/staff/site/students/%d/edit' % school['kid'], headers=h,
+                    data={'hobbies': 'Chess'})
+    assert r.status_code == 200 and r.get_json()['ok'] is True
+    prof = client.get('/api/v1/staff/site/api/students/%d' % school['kid'], headers=h).get_json()
+    assert prof['student']['hobbies'] == 'Chess'
+
+
+def test_menu_students_section_follows_permissions(client, school):
+    admin = client.get('/api/v1/staff/menu', headers=_hdr(client, 'sapp_admin')).get_json()
+    keys = {i['key'] for s in admin['sections'] for i in s['items']}
+    assert {'stu_list', 'stu_add', 'stu_import', 'stu_trash'} <= keys
+    # a clerk who may only view students gets the list but cannot add
+    clerk = client.get('/api/v1/staff/menu', headers=_hdr(client, 'sapp_clerk')).get_json()
+    ckeys = {i['key'] for s in clerk['sections'] for i in s['items']}
+    assert 'stu_list' in ckeys and not ckeys & {'stu_add', 'stu_import'}

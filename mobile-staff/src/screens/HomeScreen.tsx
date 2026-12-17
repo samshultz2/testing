@@ -53,7 +53,7 @@ export default function HomeScreen({ navigation }: any) {
     [f.scores, 'Scores', 'create', 'indigo', 'Enter CA and exam scores', 'Scores'],
     [f.results, 'Results', 'ribbon', 'rose', 'Broadsheets, comments, report cards', 'ResultsWorkflow'],
     [f.timetable, 'Timetable', 'calendar', 'cyan', 'Your periods this week', 'Timetable'],
-    [f.students, 'Students', 'people', 'violet', 'Look up a student', 'Students'],
+    [f.students, 'Students', 'people', 'violet', 'Profiles, filters, imports and ID cards', 'Students'],
     [f.fees, 'Fees', 'wallet', 'amber', f.record_payment ? 'Balances and payments' : 'Balances', 'Fees'],
     [f.notices, 'Notices', 'megaphone', 'orange', 'School announcements', 'Notices'],
     [f.messages, 'Messages', 'chatbubbles', 'sky', 'Message parents', 'Messages'],
