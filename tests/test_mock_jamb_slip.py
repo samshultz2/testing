@@ -176,11 +176,11 @@ def test_single_and_all_results_pdf(app, demo, auth_client):
     r = auth_client.get('/mock-jamb/exam/%d/results.pdf?order=rank' % eid)
     doc, text = _text(r.data)
     assert len(doc) == len(sids) + 1 and 'CONTENTS' in doc[0].get_text()
-    links = doc[0].get_links()
-    assert len(links) == len(sids) and [l['page'] for l in links] == list(range(1, len(sids) + 1))
+    from tests.pdf_links import link_targets
+    assert link_targets(doc, doc[0]) == list(range(1, len(sids) + 1))     # row n -> page n+1, in order
     top = doc[1].get_text()
     assert 'OKAFOR' in top and 'Back to contents' in top and 'Page 2 of %d' % (len(sids) + 1) in top
-    assert [l['page'] for l in doc[1].get_links()] == [0]
+    assert link_targets(doc, doc[1]) == [0]                                # "Back to contents"
     # options: no contents page, no topics, black & white, no signatures
     r = auth_client.get('/mock-jamb/exam/%d/results.pdf?order=rank&toc=0&topics=0&bw=1&signers=none' % eid)
     doc, text = _text(r.data)
