@@ -2,13 +2,14 @@
 // never stretch: horizontal bars, columns, takeaways, student lists, trends.
 import React, { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
-import { fmtNum } from '../../site';
 import { toneColor } from '../../kit';
 import { Avatar, C, F, Icon, IconName, s, Text } from '../../ui';
 
 export const r1 = (v: any) => (v == null ? null : Math.round(Number(v) * 10) / 10);
 export const toneOf = (v: any, pm: number) => (v == null ? '' : v >= 70 ? 'good' : v >= pm ? 'mid' : 'bad');
-export const n1 = (v: any) => (v == null ? '–' : fmtNum(r1(v)));
+/** One decimal place at most (89.6, 259.3, 12). */
+export const f1 = (v: any) => { const x = r1(v); return x == null || !Number.isFinite(x) ? String(v ?? '') : Number.isInteger(x) ? String(x) : x.toFixed(1); };
+export const n1 = (v: any) => (v == null ? '–' : f1(v));
 const BAR = { good: '#10b981', mid: '#f59e0b', bad: '#ef4444', '': '#94a3b8', n: '#6366f1' } as any;
 
 /** A titled block inside a screen. */
@@ -43,7 +44,7 @@ export function HBars<T>({ rows, max = 100, pctSign, pm = 50, label, value, sub,
             <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
               <Text style={{ flex: 1, fontWeight: '600', color: C.ink }} numberOfLines={1}>{label(r)}
                 {sub ? <Text style={{ fontWeight: '400', color: C.muted, fontSize: 12.5 }}>  {sub(r)}</Text> : null}</Text>
-              <Text style={{ fontWeight: '800', color: max === 'auto' ? C.ink : toneColor(t), marginLeft: 8 }}>{v == null ? '–' : fmtNum(r1(v))}{pctSign ? '%' : ''}</Text>
+              <Text style={{ fontWeight: '800', color: max === 'auto' ? C.ink : toneColor(t), marginLeft: 8 }}>{v == null ? '–' : f1((v))}{pctSign ? '%' : ''}</Text>
               {onRow ? <Icon name="chevron-forward" size={15} color={C.faint} style={{ marginLeft: 4 }} /> : null}
             </View>
             <View style={{ height: 8, backgroundColor: '#eef2f7', borderRadius: 99, marginTop: 5, overflow: 'hidden' }}>
@@ -218,5 +219,145 @@ export function Trend({ trends, pm, showPass }: { trends: any; pm: number; showP
         </Panel>
       ) : null}
     </>
+  );
+}
+
+const SERIES = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#0ea5e9', '#a855f7'];
+/** A line chart drawn with plain views: one or more series over the same
+ *  labels, with dots, values on the last point and a light grid. */
+export function LineChart({ labels, series, height = 160, suffix = '', min, max }:
+  { labels: string[]; series: { name?: string; values: (number | null)[]; color?: string }[]; height?: number; suffix?: string; min?: number; max?: number }) {
+  const [w, setW] = useState(0);
+  const all = series.flatMap((sr) => sr.values).filter((v): v is number => v != null && Number.isFinite(Number(v))).map(Number);
+  if (!all.length || !labels.length) return <Text style={{ color: C.muted, paddingVertical: 8 }}>Not enough data to draw a trend yet.</Text>;
+  let lo = min ?? Math.min(...all), hi = max ?? Math.max(...all);
+  if (hi === lo) { hi += 1; lo -= 1; }
+  const pad = (hi - lo) * 0.12; if (min == null) lo -= pad; if (max == null) hi += pad;
+  const n = labels.length, padX = 18, inner = Math.max(1, w - padX * 2);
+  const x = (i: number) => padX + (n === 1 ? inner / 2 : (inner * i) / (n - 1));
+  const y = (v: number) => height - ((v - lo) / (hi - lo)) * height;
+  return (
+    <View>
+      <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height: height + 8, marginTop: 6 }}>
+        {[0, 0.5, 1].map((g) => <View key={g} style={{ position: 'absolute', left: 0, right: 0, top: g * height, height: 1, backgroundColor: '#eef2f7' }} />)}
+        {w ? series.map((sr, si) => {
+          const col = sr.color || SERIES[si % SERIES.length];
+          const pts = sr.values.map((v, i) => (v == null ? null : { x: x(i), y: y(Number(v)), v: Number(v) }));
+          return (
+            <React.Fragment key={si}>
+              {pts.map((p, i) => {
+                const q = pts[i + 1];
+                if (!p || !q) return null;
+                const dx = q.x - p.x, dy = q.y - p.y, len = Math.sqrt(dx * dx + dy * dy);
+                return <View key={'l' + i} style={{ position: 'absolute', left: (p.x + q.x) / 2 - len / 2, top: (p.y + q.y) / 2 - 1.5, width: len, height: 3, borderRadius: 2,
+                  backgroundColor: col, transform: [{ rotate: `${Math.atan2(dy, dx)}rad` }] }} />;
+              })}
+              {pts.map((p, i) => p ? (
+                <View key={'d' + i} style={{ position: 'absolute', left: p.x - 5, top: p.y - 5, width: 10, height: 10, borderRadius: 5, backgroundColor: '#fff', borderWidth: 2.5, borderColor: col }} />
+              ) : null)}
+              {pts.map((p, i) => p && (series.length === 1 || i === pts.length - 1) ? (
+                <Text key={'v' + i} style={{ position: 'absolute', left: p.x - 30, width: 60, textAlign: 'center', top: p.y - 22, fontSize: 11, fontWeight: '800', color: col }}>{f1((p.v))}{suffix}</Text>
+              ) : null)}
+            </React.Fragment>
+          );
+        }) : null}
+      </View>
+      <View style={{ height: 18, marginTop: 4 }}>
+        {w ? labels.map((l, i) => (
+          <Text key={i} numberOfLines={1} style={{ position: 'absolute', left: x(i) - 40, width: 80, textAlign: 'center', fontSize: 11, color: C.muted }}>{l}</Text>
+        )) : null}
+      </View>
+      {series.length > 1 ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 6, gap: 12 }}>
+          {series.map((sr, si) => (
+            <View key={si} style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: sr.color || SERIES[si % SERIES.length], marginRight: 5 }} />
+              <Text style={{ fontSize: 12, color: C.slate }}>{sr.name}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+/** One bar split into coloured parts (e.g. a grade spread), with a legend. */
+export function StackBar({ parts, legend = true }: { parts: { label: string; value: number; color: string }[]; legend?: boolean }) {
+  const total = parts.reduce((n, p) => n + (p.value || 0), 0) || 1;
+  return (
+    <View>
+      <View style={{ flexDirection: 'row', height: 18, borderRadius: 99, overflow: 'hidden', backgroundColor: '#eef2f7' }}>
+        {parts.filter((p) => p.value).map((p, i) => <View key={i} style={{ width: `${(p.value / total) * 100}%`, backgroundColor: p.color }} />)}
+      </View>
+      {legend ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8, gap: 10 }}>
+          {parts.map((p, i) => (
+            <View key={i} style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ width: 9, height: 9, borderRadius: 3, backgroundColor: p.color, marginRight: 5 }} />
+              <Text style={{ fontSize: 12, color: C.slate }}>{p.label} <Text style={{ fontWeight: '700', color: C.ink }}>{p.value}</Text></Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+/** A change, coloured by whether up is good. */
+export function Delta({ v, suffix = '', goodUp = true, small }: { v: number | null | undefined; suffix?: string; goodUp?: boolean | null; small?: boolean }) {
+  if (v == null || !Number.isFinite(Number(v))) return <Text style={{ color: C.faint, fontSize: small ? 12 : 13 }}>–</Text>;
+  const n = Number(v);
+  const good = n === 0 || goodUp == null ? null : (n > 0) === goodUp;
+  const col = good == null ? C.muted : good ? '#059669' : '#dc2626';
+  return <Text style={{ color: col, fontWeight: '800', fontSize: small ? 12 : 13 }}>{n > 0 ? '▲' : n < 0 ? '▼' : '•'} {f1((Math.abs(n)))}{suffix}</Text>;
+}
+
+/** Two-column comparison rows (A vs B with the change). */
+export function CompareRows({ rows, a, b }: { rows: { label: string; a: any; b: any; delta?: number | null; suffix?: string; goodUp?: boolean | null; sub?: string }[]; a: string; b: string }) {
+  return (
+    <View>
+      <View style={{ flexDirection: 'row', paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: C.line }}>
+        <Text style={{ flex: 1, fontSize: 12, fontWeight: '700', color: C.muted }}>Measure</Text>
+        <Text style={{ width: 62, textAlign: 'right', fontSize: 12, fontWeight: '700', color: C.muted }}>{a}</Text>
+        <Text style={{ width: 62, textAlign: 'right', fontSize: 12, fontWeight: '700', color: C.muted }}>{b}</Text>
+        <Text style={{ width: 66, textAlign: 'right', fontSize: 12, fontWeight: '700', color: C.muted }}>Change</Text>
+      </View>
+      {rows.map((r, i) => (
+        <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+          <View style={{ flex: 1 }}>
+            <Text style={{ color: C.ink, fontWeight: '600' }} numberOfLines={2}>{r.label}</Text>
+            {r.sub ? <Text style={{ color: C.muted, fontSize: 11.5 }} numberOfLines={2}>{r.sub}</Text> : null}
+          </View>
+          <Text style={{ width: 62, textAlign: 'right', color: C.slate }}>{r.a == null ? '–' : `${f1((r.a))}${r.suffix || ''}`}</Text>
+          <Text style={{ width: 62, textAlign: 'right', fontWeight: '800', color: C.ink }}>{r.b == null ? '–' : `${f1((r.b))}${r.suffix || ''}`}</Text>
+          <View style={{ width: 66, alignItems: 'flex-end' }}><Delta v={r.delta ?? (r.a != null && r.b != null ? Number(r.b) - Number(r.a) : null)} suffix={r.suffix} goodUp={r.goodUp} small /></View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Colour for a WAEC/NECO grade. */
+export const GRADE_COL: Record<string, string> = { A1: '#059669', B2: '#10b981', B3: '#34d399', C4: '#0ea5e9', C5: '#38bdf8', C6: '#7dd3fc', D7: '#f59e0b', E8: '#f97316', F9: '#ef4444' };
+/** Horizontally scrolling table: first column fixed width, then columns. */
+export function Table({ head, rows, first = 140, col = 74, onRow }:
+  { head: string[]; rows: { cells: React.ReactNode[]; key?: any }[]; first?: number; col?: number; onRow?: (i: number) => void }) {
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+      <View>
+        <View style={{ flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: C.line, paddingBottom: 6 }}>
+          {head.map((h, i) => <Text key={i} numberOfLines={2} style={{ width: i ? col : first, textAlign: i ? 'center' : 'left', fontWeight: '700', color: C.muted, fontSize: 12 }}>{h}</Text>)}
+        </View>
+        {rows.map((r, ri) => (
+          <Pressable key={r.key ?? ri} disabled={!onRow} onPress={() => onRow?.(ri)} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+            {r.cells.map((c, i) => (
+              <View key={i} style={{ width: i ? col : first, alignItems: i ? 'center' : 'flex-start' }}>
+                {typeof c === 'string' || typeof c === 'number' ? <Text numberOfLines={1} style={{ color: i ? C.slate : C.ink, fontWeight: i ? '600' : '700' }}>{c}</Text> : c}
+              </View>
+            ))}
+          </Pressable>
+        ))}
+      </View>
+    </ScrollView>
   );
 }

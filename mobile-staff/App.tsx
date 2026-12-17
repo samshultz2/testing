@@ -37,6 +37,8 @@ import BroadsheetScreen from './src/screens/results/BroadsheetScreen';
 import BulkEntryScreen from './src/screens/results/BulkEntryScreen';
 import { ScoreImportScreen, ScoreImportsScreen } from './src/screens/results/ImportScreens';
 import { ExamHallPlanScreen, ExamHallsScreen } from './src/screens/exams/HallScreens';
+import { AnalyticsHubScreen, ExamAspirationsScreen, ExamByClassScreen, ExamCutoffsScreen, ExamFocusScreen, ExamInsightsScreen, ExamPredictionScreen, ExamPredictionsScreen, ExamReadinessScreen, ExamTrendsScreen, ExamWatchlistScreen, SubjectEnrolmentScreen, WaecBroadsheetScreen } from './src/screens/exams/AnalyticsScreens';
+import { MockDeepScreen, MockHubScreen, MockItemsScreen, MockJambAnalyticsScreen, MockJambExamScreen, MockJambStudentScreen, MockMasteryScreen, MockTrendsScreen, MockValidationScreen, MockWaecAnalyticsScreen, MockWaecBroadsheetScreen, MockWaecExamScreen, MockWaecStudentScreen, MockWaecSubjectScreen } from './src/screens/exams/MockScreens';
 import { CbtActivityScreen, CbtBankPickScreen, CbtDashboardScreen, CbtExamFormScreen, CbtExamScreen, CbtItemsScreen, CbtMonitorScreen, CbtPasswordsScreen, CbtResultsScreen, CbtReviewScreen } from './src/screens/exams/CbtScreens';
 import { ExamTimetablePasteScreen, ExamTimetableScreen, ExamTimetablesScreen } from './src/screens/exams/TimetableScreens';
 import { ExamEntryScreen, ExamResultsScreen, ExamStudentScreen, ExamSubjectScreen, JambResultsScreen, JambStudentScreen } from './src/screens/exams/ExternalScreens';
@@ -150,6 +152,33 @@ function Root() {
           <Stack.Screen name="ExamTimetablePaste" component={ExamTimetablePasteScreen} options={{ title: 'Paste papers' }} />
           <Stack.Screen name="ExamHalls" component={ExamHallsScreen} options={{ title: 'Exam halls' }} />
           <Stack.Screen name="ExamHallPlan" component={ExamHallPlanScreen} options={{ title: 'Hall plan' }} />
+          <Stack.Screen name="AnalyticsHub" component={AnalyticsHubScreen} options={{ title: 'Exam analytics' }} />
+          <Stack.Screen name="ExamTrends" component={ExamTrendsScreen} options={{ title: 'Exam trends' }} />
+          <Stack.Screen name="ExamByClass" component={ExamByClassScreen} options={{ title: 'By class' }} />
+          <Stack.Screen name="ExamWatchlist" component={ExamWatchlistScreen} options={{ title: 'Watchlist' }} />
+          <Stack.Screen name="ExamInsights" component={ExamInsightsScreen} options={{ title: 'Insights' }} />
+          <Stack.Screen name="ExamAspirations" component={ExamAspirationsScreen} options={{ title: 'Aspirations' }} />
+          <Stack.Screen name="ExamReadiness" component={ExamReadinessScreen} options={{ title: 'Readiness' }} />
+          <Stack.Screen name="ExamPredictions" component={ExamPredictionsScreen} options={{ title: 'Predictions' }} />
+          <Stack.Screen name="ExamFocus" component={ExamFocusScreen} options={{ title: 'Focus areas' }} />
+          <Stack.Screen name="ExamPrediction" component={ExamPredictionScreen} options={{ title: 'Student outlook' }} />
+          <Stack.Screen name="ExamCutoffs" component={ExamCutoffsScreen} options={{ title: 'Cut-off marks' }} />
+          <Stack.Screen name="SubjectEnrolment" component={SubjectEnrolmentScreen} options={{ title: 'Subject entries' }} />
+          <Stack.Screen name="WaecBroadsheet" component={WaecBroadsheetScreen} options={{ title: 'WAEC broadsheet' }} />
+          <Stack.Screen name="MockHub" component={MockHubScreen} options={{ title: 'Mock exams' }} />
+          <Stack.Screen name="MockTrends" component={MockTrendsScreen} options={{ title: 'Mock trends' }} />
+          <Stack.Screen name="MockDeep" component={MockDeepScreen} options={{ title: 'Deep analysis' }} />
+          <Stack.Screen name="MockItems" component={MockItemsScreen} options={{ title: 'Question analysis' }} />
+          <Stack.Screen name="MockJambExam" component={MockJambExamScreen} options={{ title: 'Mock JAMB' }} />
+          <Stack.Screen name="MockJambAnalytics" component={MockJambAnalyticsScreen} options={{ title: 'Compare mocks' }} />
+          <Stack.Screen name="MockValidation" component={MockValidationScreen} options={{ title: 'Mock vs real' }} />
+          <Stack.Screen name="MockMastery" component={MockMasteryScreen} options={{ title: 'Topic mastery' }} />
+          <Stack.Screen name="MockJambStudent" component={MockJambStudentScreen} options={{ title: 'Mock JAMB progress' }} />
+          <Stack.Screen name="MockWaecAnalytics" component={MockWaecAnalyticsScreen} options={{ title: 'Mock WAEC analysis' }} />
+          <Stack.Screen name="MockWaecSubject" component={MockWaecSubjectScreen} options={{ title: 'Subject' }} />
+          <Stack.Screen name="MockWaecBroadsheet" component={MockWaecBroadsheetScreen} options={{ title: 'Broadsheet' }} />
+          <Stack.Screen name="MockWaecExam" component={MockWaecExamScreen} options={{ title: 'Mock WAEC' }} />
+          <Stack.Screen name="MockWaecStudent" component={MockWaecStudentScreen} options={{ title: 'Mock WAEC progress' }} />
           <Stack.Screen name="CbtDashboard" component={CbtDashboardScreen} options={{ title: 'Online tests' }} />
           <Stack.Screen name="CbtExamForm" component={CbtExamFormScreen} options={{ title: 'Test details' }} />
           <Stack.Screen name="CbtExam" component={CbtExamScreen} options={{ title: 'Test' }} />

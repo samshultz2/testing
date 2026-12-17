@@ -3,7 +3,7 @@ import { Alert, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { act, download, queryOf, useSite, withQuery } from '../../site';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
-import { Cols, HBars, LeagueRow, Panel } from '../results/charts';
+import { Cols, HBars, LeagueRow, LineChart, Panel, StackBar, GRADE_COL } from '../results/charts';
 
 /* External exams: WAEC and NECO (grades A1–F9) and JAMB (scores out of 400).
  * Dashboards with filters, subject analysis, each student's record across
@@ -26,6 +26,21 @@ export function GradeChip({ g, label, big }: { g: string; label?: string; big?: 
       {label ? <Text style={{ color: fg, fontSize: big ? 13 : 12, marginRight: 5 }}>{label}</Text> : null}
       <Text style={{ color: fg, fontWeight: '800', fontSize: big ? 14 : 12.5 }}>{g || '–'}</Text>
     </View>
+  );
+}
+
+/** A card that opens the full analytics for this board and year. */
+function AnalyticsCard({ navigation, year, board }: { navigation: any; year?: any; board: string }) {
+  return (
+    <Pressable onPress={() => navigation.navigate('AnalyticsHub', { url: withQuery('/results/analytics', { year: year || '' }) })}
+      style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center', backgroundColor: C.soft }, pressed && { opacity: 0.7 }]}>
+      <Icon name="analytics" size={22} color={C.brand} style={{ marginRight: 12 }} />
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontWeight: '800', color: C.ink }}>Charts and analytics</Text>
+        <Text style={{ color: C.slate, fontSize: 12.5 }}>Trends, classes, gender, scorecard, predictions{board === 'jamb' ? ', eligibility' : ', WAEC vs NECO'}</Text>
+      </View>
+      <Icon name="chevron-forward" size={18} color={C.brand} />
+    </Pressable>
   );
 }
 
@@ -118,8 +133,10 @@ export function ExamResultsScreen({ navigation, route }: any) {
                     { label: '5 credits incl. Eng & Maths', value: d.bench?.meets ?? 0, sub: `of ${d.bench?.total || 0} · ${d.bench?.near || 0} one short`, tone: 'good' },
                     { label: 'Results entered', value: st.total_results ?? 0, sub: `${st.unique_students ?? 0} students` },
                   ]} />
+                  <AnalyticsCard navigation={navigation} year={d.selected_year} board={board} />
                   <Panel icon="bar-chart" title="Grade spread" sub="All subjects together">
                     <Cols bars={(d.grades || []).map((g: string) => ({ label: g, value: gd[g] || 0, tone: gradeTone(g) }))} />
+                    <View style={{ marginTop: 10 }}><StackBar parts={(d.grades || []).map((g: string) => ({ label: g, value: gd[g] || 0, color: GRADE_COL[g] || '#94a3b8' }))} /></View>
                   </Panel>
                   {d.weak_subjects?.length ? (
                     <Panel icon="alert-circle" title="Subjects that need help" sub="Lowest credit rate first" tone="warn">
@@ -141,7 +158,8 @@ export function ExamResultsScreen({ navigation, route }: any) {
                   ) : null}
                   {d.yoy_data?.waec_trends?.length > 1 && board === 'waec' ? (
                     <Panel icon="trending-up" title="Year on year" sub="Credit rate by sitting">
-                      <HBars rows={d.yoy_data.waec_trends} pctSign pm={60} label={(r: any) => String(r.year)} value={(r: any) => r.pass_rate} sub={(r: any) => `${r.unique_students} students`} />
+                      <LineChart labels={d.yoy_data.waec_trends.map((r: any) => String(r.year))} series={[{ name: 'Credit rate', values: d.yoy_data.waec_trends.map((r: any) => r.pass_rate) },
+                        { name: 'A1 rate', values: d.yoy_data.waec_trends.map((r: any) => r.a1_rate ?? null), color: '#10b981' }]} suffix="%" />
                     </Panel>
                   ) : null}
                 </>
@@ -378,6 +396,7 @@ export function JambResultsScreen({ navigation, route }: any) {
                     { label: 'Highest', value: st.max_score ?? '–', sub: `lowest ${st.min_score ?? '–'}` },
                     { label: 'Scored 200+', value: st.above_200 ?? 0, sub: `250+: ${st.above_250 ?? 0}`, tone: 'good' },
                     { label: 'Scored 300+', value: st.above_300 ?? 0 }]} />
+                  <AnalyticsCard navigation={navigation} year={d.selected_year} board="jamb" />
                   <Panel icon="bar-chart" title="Score bands" sub="Candidates per band">
                     <Cols bars={Object.keys(dist).map((k) => ({ label: k.replace('-', '–'), value: dist[k], tone: jambTone(parseInt(k, 10) + 25) }))} />
                   </Panel>
@@ -391,7 +410,9 @@ export function JambResultsScreen({ navigation, route }: any) {
                   ) : null}
                   {d.yoy_data?.jamb_trends?.length > 1 ? (
                     <Panel icon="trending-up" title="Year on year" sub="Average score by sitting">
-                      <HBars rows={d.yoy_data.jamb_trends} max={400} label={(r: any) => String(r.year)} value={(r: any) => r.mean_score} sub={(r: any) => `${r.above_200_rate}% 200+`} />
+                      <LineChart labels={d.yoy_data.jamb_trends.map((r: any) => String(r.year))} series={[{ values: d.yoy_data.jamb_trends.map((r: any) => r.mean_score) }]} />
+                      <Text style={{ fontWeight: '700', color: C.ink, marginTop: 10 }}>Share at 200+</Text>
+                      <LineChart labels={d.yoy_data.jamb_trends.map((r: any) => String(r.year))} series={[{ values: d.yoy_data.jamb_trends.map((r: any) => r.above_200_rate), color: '#10b981' }]} suffix="%" height={100} />
                     </Panel>
                   ) : null}
                 </>

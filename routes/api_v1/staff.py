@@ -399,6 +399,19 @@ TEMPLATE_DATA = {
     # CBT pages without a JSON mode of their own
     'cbt.exam_detail', 'cbt.edit_question', 'cbt.monitor', 'cbt.attempt_review', 'cbt.student_activity',
     'cbt.student_activity_detail', 'cbt.passwords', 'cbt.bank', 'cbt.import_from_bank',
+    # results analytics (WAEC / NECO / JAMB, mocks, predictions)
+    'results.analytics_hub', 'results.analytics_insights', 'results.analytics_by_class',
+    'results.analytics_trends', 'results.at_risk_watchlist', 'results.aspiration_hub',
+    'results.readiness_funnel', 'results.waec_broadsheet', 'results.waec_analytics',
+    'results.predictions_dashboard', 'results.focus_areas', 'results.student_predictions',
+    'results.student_action_plan', 'results.student_report',
+    # Mock JAMB / Mock WAEC (staff side)
+    'mock_jamb.index', 'mock_jamb.view_exam', 'mock_jamb.subject_analysis', 'mock_jamb.student_progress',
+    'mock_jamb.analytics', 'mock_jamb.deep', 'mock_jamb.trends', 'mock_jamb.items', 'mock_jamb.mastery',
+    'mock_jamb.student_mastery_view', 'mock_jamb.validation',
+    'mock_waec.index', 'mock_waec.view_exam', 'mock_waec.broadsheet', 'mock_waec.analytics',
+    'mock_waec.subject_analysis', 'mock_waec.deep', 'mock_waec.trends', 'mock_waec.validation',
+    'mock_waec.student_progress',
 }
 _SKIP_KEYS = {'request', 'session', 'g', 'config', 'url_for', 'get_flashed_messages', 'csp_nonce',
               'current_user', 'self', 'ch', 'burl', 'board'}
@@ -535,11 +548,17 @@ MENU = [
         ('exam_entry', 'Enter exam results', 'WAEC, NECO or JAMB, one student at a time', 'add-circle', 'results.add_waec', '/results/waec/add'),
         ('exam_halls', 'Exam halls', 'Seat candidates across halls, classes mixed', 'business', 'exam_halls.index', '/tools/exam-halls/'),
         ('exam_tt', 'Exam timetable', 'WAEC / NECO papers, halls, invigilators and clashes', 'calendar', 'exam_timetable.index', '/tools/exam-timetable/'),
+        ('mock_jamb', 'Mock JAMB', 'Mocks, rankings, subjects, trends and each student', 'flask', 'mock_jamb.index', '/mock-jamb/'),
+        ('mock_waec', 'Mock WAEC', 'Credits, broadsheet, subjects, trends and each student', 'clipboard', 'mock_waec.index', '/mock-waec/'),
         ('cbt', 'Online tests (CBT)', 'Set tests, add questions, watch live, mark', 'desktop', 'cbt.dashboard', '/cbt/'),
         ('cbt_passwords', 'Student passwords', 'Exam portal and app sign-in passwords', 'key', 'cbt.passwords', '/cbt/passwords'),
         ('cbt_activity', 'Student activity', 'Who is online on the portal and app', 'pulse', 'cbt.student_activity', '/cbt/activity'),
     ]),
     ('Results analysis', [
+        ('exam_analytics', 'Exam analytics', 'WAEC, NECO and JAMB: charts, trends, classes, scorecard', 'analytics', 'results.analytics_hub', '/results/analytics'),
+        ('exam_trends', 'Exam trends', 'Year on year, any two years compared', 'trending-up', 'results.analytics_trends', '/results/analytics/trends'),
+        ('exam_watchlist', 'Watchlist & readiness', 'SSS3 candidates off track for admission', 'eye', 'results.at_risk_watchlist', '/results/analytics/watchlist'),
+        ('exam_predictions', 'Predictions', 'Projected JAMB and WAEC for every candidate', 'sparkles', 'results.predictions_dashboard', '/results/predictions'),
         ('analytics', 'Class analytics', 'Hardest subjects, students who need help', 'bar-chart', 'subjects.analytics_dashboard', '/subjects/analytics'),
         ('institution', 'Institution analytics', 'Whole school, sections, classes and teachers', 'business', 'subjects.institution_analytics', '/subjects/analytics/institution'),
         ('explore', 'Results Explorer', 'Compare arms and classes with filters', 'funnel', 'subjects.broadsheet_explore', '/subjects/broadsheet/explore'),

@@ -291,3 +291,20 @@ def test_site_cbt_pages_answer_json(client, school, app):
     menu = client.get('/api/v1/staff/menu', headers=h).get_json()
     keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
     assert {'cbt', 'cbt_passwords', 'cbt_activity'} <= keys
+
+
+def test_site_exam_analytics_and_mocks_answer_json(client, school, app):
+    """The external-exam analytics and the Mock JAMB / Mock WAEC pages the app
+    draws natively hand over their data as JSON, and appear in the menu."""
+    h = _hdr(client, 'sapp_admin')
+    for path in ('/results/analytics', '/results/analytics/trends', '/results/analytics/by-class',
+                 '/results/predictions', '/results/waec/broadsheet',
+                 '/mock-jamb/', '/mock-jamb/analytics', '/mock-jamb/validation',
+                 '/mock-waec/'):
+        r = client.get('/api/v1/staff/site' + path, headers=h)
+        assert r.status_code == 200, (path, r.status_code)
+        assert isinstance(r.get_json(), dict), path
+    assert 'exams' in client.get('/api/v1/staff/site/mock-jamb/', headers=h).get_json()
+    menu = client.get('/api/v1/staff/menu', headers=h).get_json()
+    keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
+    assert {'mock_jamb', 'mock_waec', 'exam_analytics', 'exam_trends', 'exam_watchlist', 'exam_predictions'} <= keys
