@@ -39,6 +39,9 @@ import { ScoreImportScreen, ScoreImportsScreen } from './src/screens/results/Imp
 import { ExamHallPlanScreen, ExamHallsScreen } from './src/screens/exams/HallScreens';
 import { AnalyticsHubScreen, ExamAspirationsScreen, ExamByClassScreen, ExamCutoffsScreen, ExamFocusScreen, ExamInsightsScreen, ExamPredictionScreen, ExamPredictionsScreen, ExamReadinessScreen, ExamTrendsScreen, ExamWatchlistScreen, SubjectEnrolmentScreen, WaecBroadsheetScreen } from './src/screens/exams/AnalyticsScreens';
 import { MockDeepScreen, MockHubScreen, MockItemsScreen, MockJambAnalyticsScreen, MockJambExamScreen, MockJambStudentScreen, MockMasteryScreen, MockTrendsScreen, MockValidationScreen, MockWaecAnalyticsScreen, MockWaecBroadsheetScreen, MockWaecExamScreen, MockWaecStudentScreen, MockWaecSubjectScreen } from './src/screens/exams/MockScreens';
+import { AdmApplicantScreen, AdmApplicantsScreen, AdmDashboardScreen, AdmFormScreen } from './src/screens/admin/AdmissionsScreens';
+import { AlumniAnalyticsScreen, AlumniScreen, DocChecksScreen, GraduateCompareScreen, GraduateProfileScreen, GraduatesScreen, GraduateSss3Screen, PromoHistoryScreen, PromoHomeScreen, PromoProcessScreen, PromoRuleFormScreen, PromoRulesScreen } from './src/screens/admin/PromotionScreens';
+import { AcArmsScreen, AcAssignmentScreen, AcAssignmentsScreen, AcClassesScreen, AcCopyScreen, AcSessionFormScreen, AcSessionsScreen, AcSetupScreen, AcTermFormScreen, AcTermScreen, AcTermsScreen } from './src/screens/admin/AcademicsScreens';
 import { CbtActivityScreen, CbtBankPickScreen, CbtDashboardScreen, CbtExamFormScreen, CbtExamScreen, CbtItemsScreen, CbtMonitorScreen, CbtPasswordsScreen, CbtResultsScreen, CbtReviewScreen } from './src/screens/exams/CbtScreens';
 import { ExamTimetablePasteScreen, ExamTimetableScreen, ExamTimetablesScreen } from './src/screens/exams/TimetableScreens';
 import { ExamEntryScreen, ExamResultsScreen, ExamStudentScreen, ExamSubjectScreen, JambResultsScreen, JambStudentScreen } from './src/screens/exams/ExternalScreens';
@@ -165,6 +168,33 @@ function Root() {
           <Stack.Screen name="ExamCutoffs" component={ExamCutoffsScreen} options={{ title: 'Cut-off marks' }} />
           <Stack.Screen name="SubjectEnrolment" component={SubjectEnrolmentScreen} options={{ title: 'Subject entries' }} />
           <Stack.Screen name="WaecBroadsheet" component={WaecBroadsheetScreen} options={{ title: 'WAEC broadsheet' }} />
+          <Stack.Screen name="AdmDashboard" component={AdmDashboardScreen} options={{ title: 'Admissions' }} />
+          <Stack.Screen name="AdmApplicants" component={AdmApplicantsScreen} options={{ title: 'Applicants' }} />
+          <Stack.Screen name="AdmApplicant" component={AdmApplicantScreen} options={({ route }: any) => ({ title: route.params?.name || 'Applicant' })} />
+          <Stack.Screen name="AdmForm" component={AdmFormScreen} options={{ title: 'Application' }} />
+          <Stack.Screen name="PromoHome" component={PromoHomeScreen} options={{ title: 'Promotion' }} />
+          <Stack.Screen name="PromoRules" component={PromoRulesScreen} options={{ title: 'Promotion rules' }} />
+          <Stack.Screen name="PromoRuleForm" component={PromoRuleFormScreen} options={{ title: 'New rule' }} />
+          <Stack.Screen name="PromoProcess" component={PromoProcessScreen} options={{ title: 'Promote a class' }} />
+          <Stack.Screen name="PromoHistory" component={PromoHistoryScreen} options={{ title: 'Promotion history' }} />
+          <Stack.Screen name="GraduateSss3" component={GraduateSss3Screen} options={{ title: 'Graduate SSS3' }} />
+          <Stack.Screen name="Graduates" component={GraduatesScreen} options={{ title: 'Graduates' }} />
+          <Stack.Screen name="GraduateProfile" component={GraduateProfileScreen} options={({ route }: any) => ({ title: route.params?.name || 'Graduate' })} />
+          <Stack.Screen name="Alumni" component={AlumniScreen} options={{ title: 'Alumni' }} />
+          <Stack.Screen name="AlumniAnalytics" component={AlumniAnalyticsScreen} options={{ title: 'Alumni analytics' }} />
+          <Stack.Screen name="DocChecks" component={DocChecksScreen} options={{ title: 'Document checks' }} />
+          <Stack.Screen name="GraduateCompare" component={GraduateCompareScreen} options={{ title: 'Graduates vs SSS3' }} />
+          <Stack.Screen name="AcSetup" component={AcSetupScreen} options={{ title: 'Term setup' }} />
+          <Stack.Screen name="AcSessions" component={AcSessionsScreen} options={{ title: 'Sessions' }} />
+          <Stack.Screen name="AcSessionForm" component={AcSessionFormScreen} options={{ title: 'Session' }} />
+          <Stack.Screen name="AcTerms" component={AcTermsScreen} options={{ title: 'Terms' }} />
+          <Stack.Screen name="AcTermForm" component={AcTermFormScreen} options={{ title: 'Term' }} />
+          <Stack.Screen name="AcTerm" component={AcTermScreen} options={({ route }: any) => ({ title: route.params?.name || 'Term' })} />
+          <Stack.Screen name="AcClasses" component={AcClassesScreen} options={{ title: 'Classes' }} />
+          <Stack.Screen name="AcArms" component={AcArmsScreen} options={{ title: 'Arms' }} />
+          <Stack.Screen name="AcAssignments" component={AcAssignmentsScreen} options={{ title: 'Class setup' }} />
+          <Stack.Screen name="AcAssignment" component={AcAssignmentScreen} options={({ route }: any) => ({ title: route.params?.name || 'Class' })} />
+          <Stack.Screen name="AcCopy" component={AcCopyScreen} options={{ title: 'Copy a term' }} />
           <Stack.Screen name="MockHub" component={MockHubScreen} options={{ title: 'Mock exams' }} />
           <Stack.Screen name="MockTrends" component={MockTrendsScreen} options={{ title: 'Mock trends' }} />
           <Stack.Screen name="MockDeep" component={MockDeepScreen} options={{ title: 'Deep analysis' }} />

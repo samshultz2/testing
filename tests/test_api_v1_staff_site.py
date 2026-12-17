@@ -308,3 +308,28 @@ def test_site_exam_analytics_and_mocks_answer_json(client, school, app):
     menu = client.get('/api/v1/staff/menu', headers=h).get_json()
     keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
     assert {'mock_jamb', 'mock_waec', 'exam_analytics', 'exam_trends', 'exam_watchlist', 'exam_predictions'} <= keys
+
+
+def test_site_admissions_promotion_academics(client, school, app):
+    """Admissions, promotion/graduates and school-setup pages answer as JSON,
+    an applicant can be added and moved along, and the menu lists them."""
+    h = _hdr(client, 'sapp_admin')
+    r = client.post('/api/v1/staff/site/admissions/applicants/add', headers=h,
+                    data={'first_name': 'Kemi', 'surname': 'Ojo', 'gender': 'Female'})
+    assert r.get_json()['ok'], r.get_json()
+    aid = int(r.get_json()['redirect'].rstrip('/').split('/')[-1])
+    r = client.post('/api/v1/staff/site/admissions/applicants/%d/status' % aid, headers=h, data={'status': 'Screening'})
+    assert r.get_json()['ok']
+    d = client.get('/api/v1/staff/site/admissions/applicants/%d' % aid, headers=h).get_json()
+    assert d['applicant']['status'] == 'Screening' and 'urls' in d
+    assert client.get('/api/v1/staff/site/admissions/', headers=h).get_json()['stats']['total'] >= 1
+    for path in ('/promotion/', '/promotion/rules', '/promotion/process', '/promotion/history',
+                 '/promotion/graduates', '/promotion/alumni', '/promotion/alumni/analytics',
+                 '/academics/setup', '/academics/sessions', '/academics/terms', '/academics/classes',
+                 '/academics/arms', '/academics/assignments', '/academics/copy-term-setup'):
+        r = client.get('/api/v1/staff/site' + path, headers=h)
+        assert r.status_code == 200 and isinstance(r.get_json(), dict), (path, r.status_code)
+    menu = client.get('/api/v1/staff/menu', headers=h).get_json()
+    keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
+    assert {'adm', 'adm_list', 'adm_add', 'promo', 'promo_run', 'graduates', 'alumni',
+            'ac_setup', 'ac_sessions', 'ac_classes', 'ac_assign'} <= keys

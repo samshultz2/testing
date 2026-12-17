@@ -572,6 +572,23 @@ MENU = [
         ('scratchcards', 'Scratch cards', 'PINs parents use to check results', 'ticket', 'scratchcards.index', '/scratch-cards/'),
         ('scratch_logs', 'Result check log', 'Every attempt on the result checker', 'list', 'scratchcards.logs', '/scratch-cards/logs'),
     ]),
+    ('Admissions', [
+        ('adm', 'Admissions overview', 'Pipeline, what needs doing, sources', 'person-add', 'admissions.dashboard', '/admissions/'),
+        ('adm_list', 'Applicants', 'Every application, by stage, session and class', 'people-circle', 'admissions.applicants', '/admissions/applicants'),
+        ('adm_add', 'New applicant', 'Record a new application', 'add-circle', 'admissions.add_applicant', '/admissions/applicants/add'),
+    ]),
+    ('Promotion & graduates', [
+        ('promo', 'Promotion', 'Rules, history and the next class for each student', 'arrow-up-circle', 'promotion.index', '/promotion/'),
+        ('promo_run', 'Promote a class', 'Third-term averages, decisions and enrolment', 'git-branch', 'promotion.process_promotion', '/promotion/process'),
+        ('graduates', 'Graduates', 'Leavers, certificates and documents', 'medal', 'promotion.graduates_list', '/promotion/graduates'),
+        ('alumni', 'Alumni', 'Where former students are now', 'globe', 'promotion.alumni_directory', '/promotion/alumni'),
+    ]),
+    ('School setup', [
+        ('ac_setup', 'Term setup checklist', 'What each term needs before teaching starts', 'list-circle', 'academics.term_setup', '/academics/setup'),
+        ('ac_sessions', 'Sessions & terms', 'Dates, weeks, holidays and the active term', 'calendar', 'academics.sessions_list', '/academics/sessions'),
+        ('ac_classes', 'Classes & arms', 'Class levels, arms and sections', 'grid', 'academics.classes_list', '/academics/classes'),
+        ('ac_assign', 'Class setup', 'Open classes for a term, form teachers, students', 'people', 'academics.assignments_list', '/academics/assignments'),
+    ]),
     ('Reports', [
         ('summary', 'School summary', 'Students, attendance, fees and staff at a glance', 'pie-chart', 'reports.summary_report', '/reports/summary'),
         ('reports', 'Data & exports', 'Export students and classes, import students', 'download', 'reports.index', '/reports/'),
@@ -605,6 +622,8 @@ def staff_menu():
     # Adding students needs the students 'create' grant (POST through the gates).
     if not allowed('main.add_student', write=True):
         skip |= {'stu_add', 'stu_import'}
+    if not allowed('admissions.add_applicant', write=True):
+        skip.add('adm_add')
     sections = []
     for title, items in MENU:
         shown = [{'key': k, 'title': t, 'sub': sub, 'icon': ic, 'url': url}
