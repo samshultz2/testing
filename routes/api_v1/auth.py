@@ -29,6 +29,11 @@ def school_payload():
             'runtime': cfg.get('MOBILE_APP_RUNTIME', ''),
             'download_url': request.host_url.rstrip('/') + '/app',
         },
+        'staff_app': {
+            'latest': cfg.get('MOBILE_STAFF_APP_LATEST', ''),
+            'runtime': cfg.get('MOBILE_STAFF_APP_RUNTIME', ''),
+            'download_url': request.host_url.rstrip('/') + '/app/staff',
+        },
     }
 
 

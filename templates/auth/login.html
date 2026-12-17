@@ -39,6 +39,7 @@
     </button>
 </form>
 <p class="au-alt">Student sitting a test? <a href="{{ url_for('cbt_portal.login') }}">Go to the exam portal →</a></p>
+<p class="au-alt">On your phone? <a href="{{ url_for('mobile_app.get_staff_app') }}">Get the staff app →</a></p>
 {% endblock %}
 {% block scripts %}
 <script nonce="{{ csp_nonce }}">

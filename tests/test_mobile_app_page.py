@@ -6,7 +6,7 @@ from tests.test_study_more import four  # noqa: F401  (fixture)
 
 def test_get_app_page_without_apk(app, client, monkeypatch):
     import routes.mobile_app as m
-    monkeypatch.setattr(m, '_apk_path', lambda: '/nonexistent/edusyncra.apk')
+    monkeypatch.setattr(m, '_apk_path', lambda name=None: '/nonexistent/edusyncra.apk')
     r = client.get('/app')
     assert r.status_code == 200 and b'being prepared' in r.data
     assert client.get('/app/edusyncra.apk').status_code == 404
@@ -16,7 +16,7 @@ def test_get_app_page_with_apk(app, client, monkeypatch, tmp_path):
     import routes.mobile_app as m
     apk = tmp_path / 'edusyncra.apk'
     apk.write_bytes(b'PK\x03\x04' + b'0' * 2048)
-    monkeypatch.setattr(m, '_apk_path', lambda: str(apk))
+    monkeypatch.setattr(m, '_apk_path', lambda name=None: str(apk))
     page = client.get('/app').get_data(as_text=True)
     assert 'Download for Android' in page and '/app/edusyncra.apk' in page
     r = client.get('/app/edusyncra.apk')
@@ -32,7 +32,7 @@ def test_download_is_named_by_version_and_never_stale(app, client, monkeypatch, 
     import routes.mobile_app as m
     apk = tmp_path / 'edusyncra.apk'
     apk.write_bytes(b'PK\x03\x04' + b'1' * 1024)
-    monkeypatch.setattr(m, '_apk_path', lambda: str(apk))
+    monkeypatch.setattr(m, '_apk_path', lambda name=None: str(apk))
     monkeypatch.setitem(app.config, 'MOBILE_APP_LATEST', '1.1.0')
     page = client.get('/app').get_data(as_text=True)
     assert '/app/edusyncra.apk?v=%d' % int(os.path.getmtime(apk)) in page     # new APK → new link
@@ -46,7 +46,7 @@ def test_school_code_and_open_link(app, client, monkeypatch, tmp_path):
     import routes.mobile_app as m
     apk = tmp_path / 'edusyncra.apk'
     apk.write_bytes(b'PK\x03\x04' + b'1' * 1024)
-    monkeypatch.setattr(m, '_apk_path', lambda: str(apk))
+    monkeypatch.setattr(m, '_apk_path', lambda name=None: str(apk))
     monkeypatch.setitem(app.config, 'TENANT_BASE_DOMAIN', 'edusyncra.site')
     with app.test_request_context('/app', base_url='https://pioneer.edusyncra.site'):
         assert m.school_address() == ('pioneer', 'https://pioneer.edusyncra.site')
@@ -72,7 +72,7 @@ def test_open_link_carries_signed_in_student_id_only(app, four, monkeypatch, tmp
     c, _sids, stid = four
     apk = tmp_path / 'edusyncra.apk'
     apk.write_bytes(b'PK\x03\x04' + b'1' * 1024)
-    monkeypatch.setattr(m, '_apk_path', lambda: str(apk))
+    monkeypatch.setattr(m, '_apk_path', lambda name=None: str(apk))
     with app.app_context():
         code = db.session.get(Student, stid).student_id
     android = {'User-Agent': 'Mozilla/5.0 (Linux; Android 13) Chrome/120 Mobile'}
@@ -83,3 +83,20 @@ def test_open_link_carries_signed_in_student_id_only(app, four, monkeypatch, tmp
     anon = app.test_client().get('/app', headers=android).get_data(as_text=True)
     assert 'edusyncra://school?u=http%3A%2F%2Flocalhost"' in anon            # no ID when not signed in
     assert m.open_link('') == ''
+
+
+def test_staff_app_page_and_download(app, client, monkeypatch, tmp_path):
+    import routes.mobile_app as m
+    staff = tmp_path / 'edusyncra-staff.apk'
+    monkeypatch.setattr(m, '_apk_path', lambda name=m.APK_NAME: str(tmp_path / name))
+    r = client.get('/app/staff')
+    assert r.status_code == 200 and b'being prepared' in r.data
+    assert client.get('/app/edusyncra-staff.apk').status_code == 404
+    staff.write_bytes(b'PK\x03\x04' + b'2' * 1024)
+    monkeypatch.setitem(app.config, 'MOBILE_STAFF_APP_LATEST', '1.0.3')
+    page = client.get('/app/staff').get_data(as_text=True)
+    assert 'EduSyncra Staff' in page and '/app/edusyncra-staff.apk?v=' in page
+    assert 'Google Play' not in page
+    r = client.get('/app/edusyncra-staff.apk')
+    assert r.status_code == 200 and 'EduSyncra-Staff-1.0.3.apk' in r.headers['Content-Disposition']
+    assert client.get('/app/edusyncra.apk').status_code == 404          # the student app is separate

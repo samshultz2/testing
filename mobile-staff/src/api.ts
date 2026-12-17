@@ -1,0 +1,163 @@
+import { Platform } from 'react-native';
+import * as SecureStore from 'expo-secure-store';
+import { APP_VERSION, PLATFORM_DOMAIN } from './config';
+
+const K_BASE = 'ess_base_url';
+const K_TOKEN = 'ess_token';
+
+let baseUrl = '';
+let token = '';
+let onSignedOut: (() => void) | null = null;
+
+// SecureStore has no web build; the web preview (used only for testing) keeps
+// values in memory/localStorage instead.
+const store = {
+  async get(k: string) {
+    if (Platform.OS === 'web') { try { return globalThis.localStorage?.getItem(k) ?? null; } catch { return null; } }
+    return SecureStore.getItemAsync(k);
+  },
+  async set(k: string, v: string) {
+    if (Platform.OS === 'web') { try { globalThis.localStorage?.setItem(k, v); } catch { /* ignore */ } return; }
+    await SecureStore.setItemAsync(k, v);
+  },
+  async del(k: string) {
+    if (Platform.OS === 'web') { try { globalThis.localStorage?.removeItem(k); } catch { /* ignore */ } return; }
+    await SecureStore.deleteItemAsync(k);
+  },
+};
+
+export class ApiError extends Error {
+  status: number;
+  code: string;
+  constructor(message: string, status: number, code: string) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+export function setSignedOutHandler(fn: () => void) { onSignedOut = fn; }
+export function getBaseUrl() { return baseUrl; }
+export function getToken() { return token; }
+
+export async function loadSaved() {
+  baseUrl = (await store.get(K_BASE)) || '';
+  token = (await store.get(K_TOKEN)) || '';
+  return { baseUrl, token };
+}
+
+export async function saveSession(base: string, tok: string) {
+  baseUrl = base; token = tok;
+  await store.set(K_BASE, base);
+  await store.set(K_TOKEN, tok);
+}
+
+export async function clearToken() {
+  token = '';
+  await store.del(K_TOKEN);
+}
+
+export async function forgetSchool() {
+  baseUrl = ''; token = '';
+  await store.del(K_BASE);
+  await store.del(K_TOKEN);
+}
+
+function isLocalHost(host: string) {
+  return /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host) || host.endsWith('.local');
+}
+
+/** Turn what the user typed (a school code, web address or full URL) into a
+ *  base URL. Plain http is only allowed on a local network address. */
+export function schoolUrlFrom(input: string): string | null {
+  let s = (input || '').trim().toLowerCase().replace(/\/+$/, '');
+  if (!s) return null;
+  if (/^[a-z0-9][a-z0-9-]{0,62}$/.test(s)) return `https://${s}.${PLATFORM_DOMAIN}`;
+  if (!/^https?:\/\//.test(s)) s = (isLocalHost(s) ? 'http://' : 'https://') + s;
+  const m = s.match(/^(https?):\/\/([a-z0-9.-]+)(:\d+)?/);
+  if (!m) return null;
+  if (m[1] === 'http' && !isLocalHost(m[2])) return null;
+  return `${m[1]}://${m[2]}${m[3] || ''}`;
+}
+
+/** A form post (the website's own forms take these, e.g. scores and payments). */
+export class Form {
+  pairs: [string, string][] = [];
+  constructor(fields: Record<string, string | number | null | undefined> = {}) {
+    Object.entries(fields).forEach(([k, v]) => { if (v !== null && v !== undefined && v !== '') this.add(k, v); });
+  }
+  add(k: string, v: string | number) { this.pairs.push([k, String(v)]); return this; }
+  encode() { return this.pairs.map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v)).join('&'); }
+}
+
+async function request<T>(method: string, path: string, body?: unknown, base?: string): Promise<T> {
+  const root = base || baseUrl;
+  if (!root) throw new ApiError('Choose your school first.', 0, 'no_school');
+  // X-Requested-With: the website's pages answer in JSON for their own app shell.
+  const headers: Record<string, string> = { Accept: 'application/json', 'X-App-Version': APP_VERSION,
+    'X-Requested-With': 'fetch' };
+  if (token && !base) headers.Authorization = `Bearer ${token}`;
+  let payload: string | undefined;
+  if (body instanceof Form) {
+    headers['Content-Type'] = 'application/x-www-form-urlencoded';
+    payload = body.encode();
+  } else if (body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    payload = JSON.stringify(body);
+  }
+  let res: Response;
+  try {
+    res = await fetch(root + '/api/v1' + path, { method, headers, body: payload, credentials: 'omit' });
+  } catch {
+    throw new ApiError('No connection. Check your internet and try again.', 0, 'offline');
+  }
+  let data: any = null;
+  try { data = await res.json(); } catch { data = null; }
+  if (!res.ok || (data && data.ok === false)) {
+    const msg = (data && data.error) || (res.status === 402
+      ? 'Your school’s subscription needs attention. Please tell your school.'
+      : `Something went wrong (${res.status}).`);
+    const code = (data && data.code) || String(res.status);
+    if (res.status === 401 && code === 'auth' && token) {
+      await clearToken();
+      onSignedOut && onSignedOut();
+    }
+    throw new ApiError(msg, res.status, code);
+  }
+  return data as T;
+}
+
+/** Query string from an object (empty values left out). */
+export function qs(params: Record<string, string | number | null | undefined>) {
+  const p = Object.entries(params).filter(([, v]) => v !== null && v !== undefined && v !== '')
+    .map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(String(v)));
+  return p.length ? '?' + p.join('&') : '';
+}
+
+export const api = {
+  get: <T = any>(path: string) => request<T>('GET', path),
+  post: <T = any>(path: string, body: unknown = {}) => request<T>('POST', path, body),
+  /** A website page the staff app reuses (see routes/api_v1/staff.py PROXY). */
+  web: <T = any>(path: string, params: Record<string, any> = {}) => request<T>('GET', '/staff/w/' + path + qs(params)),
+  webPost: <T = any>(path: string, body: unknown) => request<T>('POST', '/staff/w/' + path, body),
+  /** Unauthenticated call against a school that isn't saved yet. */
+  probe: <T = any>(base: string, path: string, body?: unknown) =>
+    request<T>(body === undefined ? 'GET' : 'POST', path, body, base),
+};
+
+export type School = {
+  name: string; code: string; motto: string; logo_url: string; base_url: string;
+  address?: string; phone?: string; email?: string;
+  staff_app?: { latest?: string; runtime?: string; download_url?: string };
+};
+export type StaffUser = {
+  id: number; username: string; name: string; email: string; phone: string; role: string; role_label: string;
+  is_admin: boolean; is_teacher: boolean; must_change_password: boolean; modules: string[];
+};
+export type Features = Partial<Record<'attendance' | 'scores' | 'timetable' | 'students' | 'fees' | 'record_payment'
+  | 'notices' | 'post_notice' | 'messages' | 'dashboard' | 'self_service', boolean>>;
+
+/** An image from the API (photos need the sign-in token). */
+export function authImage(path: string) {
+  return { uri: baseUrl + '/api/v1' + path, headers: { Authorization: 'Bearer ' + token } };
+}

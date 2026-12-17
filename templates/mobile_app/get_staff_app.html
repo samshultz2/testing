@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get the EduSyncra Staff app</title>
+<link rel="icon" href="{{ url_for('static', filename='icons/favicon-32.png') }}">
+<style>
+:root{--brand:#4338ca;--ink:#16211d;--muted:#5d6b66;--line:#dde5e2;--bg:#f3f6f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,Roboto,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:32px 16px 48px}
+.hero{text-align:center;margin-bottom:22px}
+.hero img{width:84px;height:84px;border-radius:20px}
+h1{font-size:26px;margin:12px 0 4px}
+.sub{color:var(--muted);margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.btn{display:block;text-align:center;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;
+ border-radius:12px;padding:14px 16px;margin:10px 0}
+.btn.alt{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.muted{color:var(--muted);font-size:14px}
+ol{padding-left:20px;margin:8px 0}li{margin:6px 0}
+ul.f{padding-left:20px;margin:6px 0}
+.code{display:flex;align-items:center;gap:10px;background:#eef0fe;border-radius:12px;padding:12px 14px;margin:10px 0}
+.code b{font-size:20px;letter-spacing:.02em;color:#3730a3;word-break:break-all}
+.qr{display:flex;gap:16px;align-items:center}.qr img{width:132px;height:132px;flex:0 0 132px;background:#fff;border:1px solid var(--line);border-radius:10px}
+@media(max-width:480px){.qr.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="{{ url_for('static', filename='icons/icon-192.png') }}" alt="">
+    <h1>EduSyncra Staff</h1>
+    <p class="sub">For teachers and administrators{% if school.name %} of {{ school.name }}{% endif %}</p>
+  </div>
+  <div class="card">
+    <ul class="f">
+      <li>Mark attendance and enter CA and exam scores</li>
+      <li>Your timetable and today’s periods</li>
+      <li>Look up students and parents’ contacts</li>
+      <li>Fee balances, recent payments and recording a payment</li>
+      <li>Post notices and message parents</li>
+      <li>Clock in, and see your own attendance and payslips</li>
+    </ul>
+    <p class="muted">You see only what your school account allows — the same as on the website.</p>
+    {% if info.has_apk %}
+      <a class="btn" href="{{ url_for('mobile_app.download_staff_apk', v=info.stamp) }}" download>Download for Android ({{ info.size_mb }} MB)</a>
+      <p class="muted">Version {{ info.version }} · Android 7 or newer · free.</p>
+    {% else %}
+      <p class="muted">The staff app download is being prepared. Please check back soon.</p>
+    {% endif %}
+  </div>
+  {% if code or address %}
+  <div class="card">
+    <strong>Your school {{ 'code' if code else 'address' }}</strong>
+    <div class="code"><b>{{ code or address }}</b></div>
+    <p class="muted" style="margin:0">The app asks for this first. Then sign in with the username and password you use on the website.</p>
+  </div>
+  {% endif %}
+  {% if info.has_apk %}
+  <div class="card">
+    <strong>Installing on Android</strong>
+    <ol class="muted">
+      <li>Tap <b>Download for Android</b>. When it finishes, tap the file (or open <b>Downloads</b>).</li>
+      <li>If your phone says the install is blocked, tap <b>Settings</b> and turn on <b>Allow from this source</b> for your browser, then go back and tap <b>Install</b>.</li>
+      <li>If Play Protect asks, tap <b>Install anyway</b> — the app is from your school’s EduSyncra service.</li>
+      <li>Open <b>EduSyncra Staff</b> and enter {% if code %}your school code <b>{{ code }}</b>{% elif address %}your school address (above){% else %}your school’s code{% endif %}.</li>
+    </ol>
+    <p class="muted" style="margin-bottom:0">Small changes arrive by themselves when you open the app. Students use a different app: <a href="{{ url_for('mobile_app.get_app') }}">EduSyncra</a>.</p>
+  </div>
+  {% endif %}
+  {% if qr and info.has_apk %}
+  <div class="card qr hide-sm">
+    <img src="{{ qr }}" alt="QR code for this page">
+    <div><strong>On a computer?</strong><p class="muted" style="margin:4px 0 0">Scan this with your phone’s camera to open this page there, then download.<br>{{ page_url }}</p></div>
+  </div>
+  {% endif %}
+</main>
+</body>
+</html>

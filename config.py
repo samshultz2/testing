@@ -262,6 +262,9 @@ class Config:
     # the download page. Phones on an older runtime can't take over-the-air
     # updates any more and are asked to install the new APK.
     MOBILE_APP_RUNTIME = os.environ.get('MOBILE_APP_RUNTIME', '1')
+    # The staff app (mobile-staff/): same idea, its own version and runtime.
+    MOBILE_STAFF_APP_LATEST = os.environ.get('MOBILE_STAFF_APP_LATEST', '1.0.0')
+    MOBILE_STAFF_APP_RUNTIME = os.environ.get('MOBILE_STAFF_APP_RUNTIME', '1')
     TENANT_BASE_DOMAIN = os.environ.get('TENANT_BASE_DOMAIN', '')   # e.g. 'edusyncra.site'
     # The school served on the BARE apex host (so the pre-existing school keeps
     # edusyncra.site with no URL change). Empty = apex is the marketing site.

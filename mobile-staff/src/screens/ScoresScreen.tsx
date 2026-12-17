@@ -1,0 +1,93 @@
+import React, { useEffect, useState } from 'react';
+import { TextInput, View } from 'react-native';
+import { api, Form } from '../api';
+import { useLoad } from '../useLoad';
+import { Button, C, Card, Choices, Empty, ErrorBox, Loading, Screen, Section, Text } from '../ui';
+
+/** Score entry: class → subject → column (CA1, Exam…) → one score per student.
+ *  The website's own score page decides what this person may enter. */
+export default function ScoresScreen() {
+  const [sel, setSel] = useState<{ assignment_id?: number; class_subject_id?: number; assessment_type_id?: number }>({});
+  const page = useLoad(() => api.web('scores', sel), [sel.assignment_id, sel.class_subject_id, sel.assessment_type_id]);
+  const [vals, setVals] = useState<Record<number, string>>({});
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const [err, setErr] = useState('');
+  const d = page.data;
+
+  useEffect(() => {
+    if (!d) return;
+    const v: Record<number, string> = {};
+    (d.students_data || []).forEach((s: any) => { v[s.id] = s.score === '' || s.score === null ? '' : String(s.score); });
+    setVals(v); setMsg(''); setErr('');
+    // a single class or subject is picked for you
+    if (!sel.assignment_id && d.assignments?.length === 1) setSel({ assignment_id: d.assignments[0].id });
+    else if (sel.assignment_id && !sel.class_subject_id && d.class_subjects?.length === 1)
+      setSel({ ...sel, class_subject_id: d.class_subjects[0].id });
+  }, [d]);
+
+  const max = Number(d?.max_score || 0);
+  const bad = Object.values(vals).some((v) => v.trim() !== '' && (isNaN(Number(v)) || Number(v) < 0 || Number(v) > max));
+
+  const save = async () => {
+    setBusy(true); setErr(''); setMsg('');
+    try {
+      const f = new Form({ term_id: d.term_id, assignment_id: sel.assignment_id, class_subject_id: sel.class_subject_id,
+        assessment_type_id: sel.assessment_type_id });
+      (d.students_data || []).forEach((s: any) => { f.add('student_id[]', s.id); f.add('score[]', (vals[s.id] || '').trim()); });
+      const r = await api.webPost('scores/save', f);
+      setMsg(r.message || 'Saved.');
+    } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
+  };
+
+  if (page.loading && !d) return <Loading />;
+  if (page.error && !d) return <Screen><ErrorBox message={page.error} onRetry={page.reload} /></Screen>;
+  if (!d) return null;
+  return (
+    <Screen>
+      <Section title={d.terms?.find((t: any) => t.id === d.term_id)?.full_name || 'This term'} />
+      {d.assignments?.length ? (
+        <Choices items={d.assignments.map((a: any) => ({ value: a.id, label: a.display_name }))} value={sel.assignment_id}
+          onChange={(v) => setSel({ assignment_id: v })} />
+      ) : <Card><Empty icon="school-outline" text="You have no classes to enter scores for this term." /></Card>}
+      {sel.assignment_id ? (d.class_subjects?.length ? (
+        <Choices items={d.class_subjects.map((c: any) => ({ value: c.id, label: c.subject_name }))} value={sel.class_subject_id}
+          onChange={(v) => setSel({ assignment_id: sel.assignment_id, class_subject_id: v })} />
+      ) : <Card><Empty icon="book-outline" text="No subjects of yours in this class." /></Card>) : null}
+      {sel.class_subject_id ? (
+        <Choices items={(d.assessment_types || []).map((a: any) => ({ value: a.id, label: `${a.name} /${a.max_score}` }))}
+          value={sel.assessment_type_id} onChange={(v) => setSel({ ...sel, assessment_type_id: v })} />
+      ) : null}
+      {page.loading ? <Loading /> : null}
+      {d.has_selection && !page.loading ? (
+        <>
+          <Card style={{ paddingVertical: 6 }}>
+            <View style={{ flexDirection: 'row', paddingVertical: 8 }}>
+              <Text style={{ flex: 1, color: C.muted, fontSize: 13 }}>{d.selected_subject} · {d.selected_assessment}</Text>
+              <Text style={{ color: C.muted, fontSize: 13 }}>out of {max}</Text>
+            </View>
+            {(d.students_data || []).map((s: any, i: number) => {
+              const v = vals[s.id] ?? '';
+              const wrong = v.trim() !== '' && (isNaN(Number(v)) || Number(v) < 0 || Number(v) > max);
+              return (
+                <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                  <Text style={{ flex: 1, color: C.ink }} numberOfLines={1}>{i + 1}. {s.full_name}</Text>
+                  <TextInput value={v} onChangeText={(t) => setVals({ ...vals, [s.id]: t.replace(',', '.') })}
+                    keyboardType="decimal-pad" placeholder="—" placeholderTextColor={C.faint} accessibilityLabel={`${s.full_name} score`}
+                    style={{ width: 74, height: 40, borderRadius: 10, borderWidth: 1.5, textAlign: 'center', fontSize: 16, color: C.ink,
+                      borderColor: wrong ? C.bad : C.line, backgroundColor: wrong ? '#fff1f2' : '#f8fafc' }} />
+                </View>
+              );
+            })}
+            {!d.students_data?.length ? <Empty icon="people-outline" text="No students in this class." /> : null}
+          </Card>
+          {bad ? <Text style={{ color: C.bad, textAlign: 'center', marginBottom: 10 }}>Scores must be between 0 and {max}.</Text> : null}
+          {err ? <ErrorBox message={err} /> : null}
+          {msg ? <Text style={{ color: C.good, textAlign: 'center', marginBottom: 10, fontWeight: '600' }}>{msg}</Text> : null}
+          <Button title="Save scores" icon="save-outline" busy={busy} disabled={bad || !d.students_data?.length} onPress={save} />
+          <Text style={{ color: C.muted, fontSize: 12.5, textAlign: 'center', marginTop: 10 }}>Leave a box empty to skip that student.</Text>
+        </>
+      ) : null}
+    </Screen>
+  );
+}

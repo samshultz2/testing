@@ -1,0 +1,139 @@
+import React from 'react';
+import { Pressable, ScrollView, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useFonts } from 'expo-font';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { DMSans_400Regular } from '@expo-google-fonts/dm-sans/400Regular';
+import { DMSans_500Medium } from '@expo-google-fonts/dm-sans/500Medium';
+import { DMSans_600SemiBold } from '@expo-google-fonts/dm-sans/600SemiBold';
+import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
+import { SpaceGrotesk_600SemiBold } from '@expo-google-fonts/space-grotesk/600SemiBold';
+import { SpaceGrotesk_700Bold } from '@expo-google-fonts/space-grotesk/700Bold';
+import { AuthProvider, useAuth } from './src/auth';
+import { C, F, Loading, Text } from './src/ui';
+import SchoolScreen from './src/screens/SchoolScreen';
+import LoginScreen from './src/screens/LoginScreen';
+import PasswordScreen from './src/screens/PasswordScreen';
+import HomeScreen from './src/screens/HomeScreen';
+import AttendanceScreen from './src/screens/AttendanceScreen';
+import ScoresScreen from './src/screens/ScoresScreen';
+import TimetableScreen from './src/screens/TimetableScreen';
+import StudentsScreen, { StudentScreen } from './src/screens/StudentsScreen';
+import FeesScreen, { FeeStudentScreen } from './src/screens/FeesScreen';
+import NoticesScreen, { NewNoticeScreen } from './src/screens/NoticesScreen';
+import MessagesScreen, { ComposeScreen, MessageScreen } from './src/screens/MessagesScreen';
+import MeScreen from './src/screens/MeScreen';
+
+const Stack = createNativeStackNavigator();
+const Tabs = createBottomTabNavigator();
+
+const theme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, primary: C.brand, background: C.bg, card: C.bg, text: C.ink, border: C.line } };
+const header = {
+  headerStyle: { backgroundColor: C.bg }, headerShadowVisible: false, headerTintColor: C.ink,
+  headerTitleStyle: { fontFamily: F.head, fontSize: 19, color: C.ink }, headerBackButtonDisplayMode: 'minimal' as const,
+  contentStyle: { backgroundColor: C.bg },
+};
+type IconName = React.ComponentProps<typeof Ionicons>['name'];
+const icon = (name: string) => ({ color, focused }: { color: string; focused: boolean }) =>
+  <Ionicons name={(focused ? name : name + '-outline') as IconName} size={23} color={color} />;
+
+function MainTabs() {
+  // Room for an icon plus a DM Sans label, plus the phone's navigation-bar inset.
+  const insets = useSafeAreaInsets();
+  const { features } = useAuth();
+  return (
+    <Tabs.Navigator screenOptions={{
+      headerShown: false, tabBarActiveTintColor: C.brand, tabBarInactiveTintColor: C.faint,
+      tabBarLabelStyle: { fontSize: 11.5, lineHeight: 15, fontFamily: F.semi, marginTop: 2 },
+      tabBarStyle: { backgroundColor: '#fff', borderTopColor: C.line, height: 64 + insets.bottom },
+      tabBarItemStyle: { paddingTop: 6 },
+      sceneStyle: { backgroundColor: C.bg },
+    }}>
+      <Tabs.Screen name="Home" component={HomeScreen} options={{ tabBarIcon: icon('home'), title: 'Home' }} />
+      {features.students ? <Tabs.Screen name="Students" component={StudentsScreen} options={{ tabBarIcon: icon('people'), title: 'Students', headerShown: true, ...tabHeader }} /> : null}
+      {features.notices ? <Tabs.Screen name="Notices" component={NoticesScreen} options={{ tabBarIcon: icon('megaphone'), title: 'Notices', headerShown: true, ...tabHeader }} /> : null}
+      <Tabs.Screen name="Me" component={MeScreen} options={{ tabBarIcon: icon('person-circle'), title: 'Me' }} />
+    </Tabs.Navigator>
+  );
+}
+
+const tabHeader = { headerStyle: { backgroundColor: C.bg }, headerShadowVisible: false, headerTintColor: C.ink,
+  headerTitleStyle: { fontFamily: F.head, fontSize: 19, color: C.ink } };
+
+function Root() {
+  const { ready, baseUrl, school, user } = useAuth();
+  if (!ready) return <Loading text="Starting…" />;
+  return (
+    <Stack.Navigator screenOptions={header}>
+      {!baseUrl || !school ? (
+        <Stack.Screen name="School" component={SchoolScreen} options={{ headerShown: false }} />
+      ) : !user ? (
+        <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
+      ) : user.must_change_password ? (
+        <Stack.Screen name="ForcedPassword" component={PasswordScreen} options={{ headerShown: false }} />
+      ) : (
+        <>
+          <Stack.Screen name="Main" component={MainTabs} options={{ headerShown: false }} />
+          <Stack.Screen name="Attendance" component={AttendanceScreen} />
+          <Stack.Screen name="Scores" component={ScoresScreen} options={{ title: 'CA and exam scores' }} />
+          <Stack.Screen name="Timetable" component={TimetableScreen} />
+          <Stack.Screen name="Student" component={StudentScreen} options={({ route }: any) => ({ title: route.params?.name || 'Student' })} />
+          <Stack.Screen name="Fees" component={FeesScreen} options={{ title: 'Fees and payments' }} />
+          <Stack.Screen name="FeeStudent" component={FeeStudentScreen} options={({ route }: any) => ({ title: route.params?.name || 'Fees' })} />
+          <Stack.Screen name="NewNotice" component={NewNoticeScreen} options={{ title: 'New notice' }} />
+          <Stack.Screen name="Messages" component={MessagesScreen} options={{ title: 'Messages to parents' }} />
+          <Stack.Screen name="Compose" component={ComposeScreen} options={{ title: 'New message' }} />
+          <Stack.Screen name="Message" component={MessageScreen} options={{ title: 'Message' }} />
+          <Stack.Screen name="Password" component={PasswordScreen} options={{ title: 'Change password' }} />
+        </>
+      )}
+    </Stack.Navigator>
+  );
+}
+
+/** Shows what went wrong instead of letting the app close, so a staff member can
+ *  tell their school (or try again) rather than seeing it vanish. */
+class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) { return { error }; }
+  render() {
+    const e = this.state.error;
+    if (!e) return this.props.children;
+    return (
+      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, backgroundColor: '#fff' }}>
+        <Text style={{ fontSize: 20, fontWeight: '700', color: C.ink, marginBottom: 8 }}>Something went wrong</Text>
+        <Text style={{ color: C.muted, marginBottom: 12 }}>The app hit a problem. Tap Try again. If it keeps happening, show this message to your school.</Text>
+        <View style={{ backgroundColor: '#f4f4f4', borderRadius: 8, padding: 12, marginBottom: 16 }}>
+          <Text selectable style={{ fontSize: 12, color: '#444' }}>{String(e?.message || e).slice(0, 600)}</Text>
+        </View>
+        <Pressable onPress={() => this.setState({ error: null })} style={{ backgroundColor: C.brand, padding: 14, borderRadius: 10, alignItems: 'center' }}>
+          <Text style={{ color: '#fff', fontWeight: '700' }}>Try again</Text>
+        </Pressable>
+      </ScrollView>
+    );
+  }
+}
+
+export default function App() {
+  const [fontsReady] = useFonts({
+    DMSans_400Regular, DMSans_500Medium, DMSans_600SemiBold, DMSans_700Bold,
+    SpaceGrotesk_600SemiBold, SpaceGrotesk_700Bold, ...Ionicons.font,
+  });
+  if (!fontsReady) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
+  return (
+    <ErrorBoundary>
+    <SafeAreaProvider>
+      <AuthProvider>
+        <NavigationContainer theme={theme}>
+          <StatusBar style="dark" />
+          <Root />
+        </NavigationContainer>
+      </AuthProvider>
+    </SafeAreaProvider>
+    </ErrorBoundary>
+  );
+}

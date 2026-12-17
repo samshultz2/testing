@@ -221,6 +221,7 @@ PROXY = {
     'messages/students': ('comms.students_search', False),
     'messages/<id>': ('comms.message_detail', False, 'message_id'),
     'messages/<id>/send': ('comms.send_gateway', True, 'message_id'),
+    'messages/<id>/recipient/<id>/sent': ('comms.mark_sent', True, ('message_id', 'rid')),
     # my account
     'me/clock': ('hr.clock', True),
 }
@@ -233,10 +234,12 @@ def staff_proxy(name):
     ids = [int(p) for p in parts if p.isdigit()]
     key = '/'.join('<id>' if p.isdigit() else p for p in parts)
     entry = PROXY.get(key)
-    if entry is None or len(ids) > 1 or entry[0] not in current_app.view_functions:
+    names = entry[2] if entry is not None and len(entry) > 2 else ()
+    names = names if isinstance(names, tuple) else (names,)
+    if entry is None or len(ids) != len(names) or entry[0] not in current_app.view_functions:
         return api_error('Not found', 404, 'not_found')
     endpoint, write = entry[0], entry[1]
-    kwargs = {entry[2]: ids[0]} if ids else {}
+    kwargs = dict(zip(names, ids))
     if write and request.method != 'POST':
         return api_error('Use POST.', 405, 'method')
     if write is False and request.method != 'GET':

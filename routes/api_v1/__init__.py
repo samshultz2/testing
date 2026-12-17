@@ -108,7 +108,7 @@ def _api_headers(resp):
     # Any origin may call: the API takes no cookies (Bearer token only), so a
     # page can only act for a student whose token it already holds.
     resp.headers['Access-Control-Allow-Origin'] = '*'
-    resp.headers['Access-Control-Allow-Headers'] = 'Authorization, Content-Type, X-App-Version'
+    resp.headers['Access-Control-Allow-Headers'] = 'Authorization, Content-Type, X-App-Version, X-Requested-With'
     resp.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
     resp.headers['Access-Control-Max-Age'] = '600'
     return resp

@@ -11,18 +11,19 @@ from flask import Blueprint, abort, current_app, render_template, request, send_
 mobile_app_bp = Blueprint('mobile_app', __name__)
 
 APK_NAME = 'edusyncra.apk'
+STAFF_APK_NAME = 'edusyncra-staff.apk'      # the staff and admin app (mobile-staff/)
 
 
-def _apk_path():
-    return os.path.join(current_app.root_path, 'static', 'downloads', APK_NAME)
+def _apk_path(name=APK_NAME):
+    return os.path.join(current_app.root_path, 'static', 'downloads', name)
 
 
-def app_info():
-    path = _apk_path()
+def app_info(staff=False):
+    path = _apk_path(STAFF_APK_NAME if staff else APK_NAME)
     size = os.path.getsize(path) if os.path.isfile(path) else 0
     return {'has_apk': bool(size), 'size_mb': round(size / 1048576, 1) if size else 0,
-            'play_url': current_app.config.get('MOBILE_APP_PLAY_URL', ''),
-            'version': current_app.config.get('MOBILE_APP_LATEST', '') or '1.0.0',
+            'play_url': '' if staff else current_app.config.get('MOBILE_APP_PLAY_URL', ''),
+            'version': current_app.config.get('MOBILE_STAFF_APP_LATEST' if staff else 'MOBILE_APP_LATEST', '') or '1.0.0',
             # changes whenever a new APK is put in place, so no phone gets a stale copy
             'stamp': int(os.path.getmtime(path)) if size else 0}
 
@@ -84,14 +85,40 @@ def get_app():
                            android=('android' in (request.headers.get('User-Agent') or '').lower()))
 
 
+@mobile_app_bp.route('/app/staff')
+def get_staff_app():
+    from utils.school import school_profile
+    try:
+        school = school_profile()
+    except Exception:
+        school = {}
+    code, address = school_address()
+    page_url = url_for('mobile_app.get_staff_app', _external=True)
+    try:
+        from utils.hr import qr_svg_data_uri
+        qr = qr_svg_data_uri(page_url)
+    except Exception:
+        qr = ''
+    return render_template('mobile_app/get_staff_app.html', info=app_info(staff=True), school=school,
+                           code=code, address=address, page_url=page_url, qr=qr)
+
+
 @mobile_app_bp.route('/app/edusyncra.apk')
 def download_apk():
-    path = _apk_path()
+    return _send_apk(APK_NAME, 'EduSyncra-%s.apk', app_info())
+
+
+@mobile_app_bp.route('/app/edusyncra-staff.apk')
+def download_staff_apk():
+    return _send_apk(STAFF_APK_NAME, 'EduSyncra-Staff-%s.apk', app_info(staff=True))
+
+
+def _send_apk(name, download_name, info):
+    path = _apk_path(name)
     if not os.path.isfile(path):
         abort(404)
-    info = app_info()
     resp = send_file(path, mimetype='application/vnd.android.package-archive', as_attachment=True,
-                     download_name='EduSyncra-%s.apk' % info['version'], max_age=0, conditional=True)
+                     download_name=download_name % info['version'], max_age=0, conditional=True)
     resp.headers['Cache-Control'] = 'no-cache'          # always check for a newer app
     resp.headers['X-Content-Type-Options'] = 'nosniff'
     return resp

@@ -87,6 +87,14 @@ def test_app_json_runtime_matches_the_server(app):
     assert os.path.isfile(os.path.join(app.root_path, 'app_updates', 'student', cfg['runtimeVersion'], 'current.json'))
 
 
+def test_staff_app_json_matches_the_server(app):
+    cfg = json.load(open(os.path.join(app.root_path, 'mobile-staff', 'app.json')))['expo']
+    assert cfg['runtimeVersion'] == app.config['MOBILE_STAFF_APP_RUNTIME']
+    assert cfg['version'] == app.config['MOBILE_STAFF_APP_LATEST']
+    assert cfg['updates']['url'] == 'https://edusyncra.site/app-updates/manifest?app=staff'
+    assert cfg['android']['package'] == 'com.edusyncra.staff'      # installs beside the student app
+
+
 def test_staff_app_asks_for_its_own_updates(app, client):
     r = client.get('/app-updates/manifest?app=staff', headers=H)
     staff = os.path.join(app.root_path, 'app_updates', 'staff', '1', 'current.json')
