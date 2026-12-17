@@ -334,6 +334,12 @@ def study_topic_notes(subject_id):
         return api_error('Choose a topic.', 404, 'none')
     note = tn.note_for(subject_id, topic, published_only=True)
     items = tn.facts(subject_id, topic)
+    if note is not None:
+        try:
+            from utils import study_coach as sc
+            sc.mark_note_read(g.api_student, subject_id, topic)   # "read the note" ticked on the plan
+        except Exception:
+            db.session.rollback()
     for it in items:
         it['image'] = _abs(it.get('image'))
     return jsonify(subject=subject.name, topic=topic, lesson=str(tn.render(note.body)) if note else '',

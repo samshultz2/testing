@@ -191,3 +191,41 @@ def test_novel_home_chapters_and_questions(app, client, novel):
         orders.add(tuple(o[0] for o in it['options']))
     assert len(orders) > 1
     assert client.get('/api/v1/study/novel/pdf', headers=_h(tok)).status_code == 404
+
+
+def test_app_plan_reads_the_note_first(app, client):
+    """The app's plan block says to read the note first; opening the note in
+    the app ticks it, and the block then goes to the questions."""
+    import uuid
+    from tests.test_study_coach import _today_block
+    from models import Subject, StudyPlan
+    with app.app_context():
+        s = Subject(name='Physics ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        st = Student(student_id='AN' + uuid.uuid4().hex[:6], first_name='Obi', surname='Note', gender='Male',
+                     jamb_subjects=s.name)
+        db.session.add(st); db.session.flush()
+        for i in range(6):
+            db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='Wave Q%d?' % i, option_a='a',
+                                            option_b='b', option_c='c', option_d='d', correct_option='A',
+                                            marks=1, topic='Waves', exam_body='JAMB'))
+        db.session.add(TopicNote(subject_id=s.id, topic='Waves', status='published', source='staff',
+                                 body='## Waves\n- **Frequency** is cycles per second.'))
+        db.session.commit()
+        sid, stid = s.id, st.id
+    try:
+        tok = _tok(app, client, stid)
+        _today_block(app, stid, sid, 'Waves')
+        b = client.get('/api/v1/study', headers=_h(tok)).get_json()['plan_today'][0]
+        assert b['read_first'] and b['note'] and not b['note_read']
+        r = client.get('/api/v1/study/subjects/%d/notes?topic=Waves' % sid, headers=_h(tok)).get_json()
+        assert 'Frequency' in r['lesson']
+        b = client.get('/api/v1/study', headers=_h(tok)).get_json()['plan_today'][0]
+        assert b['note_read'] and not b['read_first']
+    finally:
+        with app.app_context():
+            StudyPlan.query.filter_by(student_id=stid).delete()
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Student, stid)); db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()

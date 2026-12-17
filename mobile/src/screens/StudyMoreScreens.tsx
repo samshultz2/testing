@@ -100,10 +100,19 @@ export function NovelChapterScreen({ route, navigation }: any) {
   );
 }
 
+// A plan block: its lesson note first when it has one not yet read, else the questions.
+export function openPlanBlock(navigation: any, b: any) {
+  if (b.kind === 'paper') navigation.navigate('PaperHome');
+  else if (b.kind === 'review') navigation.navigate('Cards');
+  else if (b.read_first) navigation.navigate('TopicNotes', { subjectId: b.subject_id, topic: b.topic, n: b.n || b.need });
+  else navigation.navigate('Practice', { subjectId: b.subject_id, title: b.topic || b.subject, mode: 'practice',
+    query: `mode=practice&pick=all&n=${b.n || 10}${b.topic ? '&topic=' + encodeURIComponent(b.topic) : ''}` });
+}
+
 // ---- topic notes and repeated questions --------------------------------------
 export function TopicNotesScreen({ route, navigation }: any) {
   const { baseUrl } = useAuth();
-  const { subjectId, topic } = route.params;
+  const { subjectId, topic, n } = route.params;
   const { data, error, loading, reload } = useLoad(
     () => api.get(`/study/subjects/${subjectId}/notes?topic=${encodeURIComponent(topic)}`), [subjectId, topic]);
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
@@ -117,8 +126,8 @@ export function TopicNotesScreen({ route, navigation }: any) {
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <WebDoc base={baseUrl} body={h} />
       <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
-        <Button title="Practise this topic" onPress={() => navigation.navigate('Practice', {
-          subjectId, title: topic, mode: 'practice', query: `mode=practice&pick=all&n=20&topic=${encodeURIComponent(topic)}`,
+        <Button title={n ? `Start the ${n} questions` : 'Practise this topic'} onPress={() => navigation.navigate('Practice', {
+          subjectId, title: topic, mode: 'practice', query: `mode=practice&pick=all&n=${n || 20}&topic=${encodeURIComponent(topic)}`,
         })} />
       </View>
     </View>
@@ -163,12 +172,7 @@ export function PlanScreen({ navigation }: any) {
   const [busy, setBusy] = useState(false);
   if (loading && !data) return <Loading />;
   if (error && !data) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  const open = (b: any) => {
-    if (b.kind === 'paper') navigation.navigate('PaperHome');
-    else if (b.kind === 'review') navigation.navigate('Cards');
-    else navigation.navigate('Practice', { subjectId: b.subject_id, title: b.topic || b.subject, mode: 'practice',
-      query: `mode=practice&pick=all&n=${b.n || 10}${b.topic ? '&topic=' + encodeURIComponent(b.topic) : ''}` });
-  };
+  const open = (b: any) => openPlanBlock(navigation, b);
   return (
     <Screen refreshing={loading} onRefresh={reload}>
       <Card>
@@ -177,13 +181,13 @@ export function PlanScreen({ navigation }: any) {
           <View style={{ height: 8, width: `${data.total ? Math.round(100 * data.done / data.total) : 0}%`, backgroundColor: C.brand, borderRadius: 4 }} />
         </View>
         {data.countdown ? <P muted style={{ marginTop: 8 }}>{data.countdown.days} days to JAMB</P> : null}
-        {!data.has_subjects ? <P muted style={{ marginTop: 8 }}>Ask your school to record your JAMB subjects to get a plan made for you.</P> : null}
+        {!data.has_subjects ? <P muted style={{ marginTop: 8 }}>Your JAMB subjects aren't recorded yet. Ask your school to add them, and your plan will be made from just those subjects.</P> : null}
       </Card>
       {data.days.map((d: any) => (
         <Card key={d.date} style={d.is_today ? { borderColor: C.brand, borderWidth: 2 } : undefined}>
           <H2>{DAY[new Date(d.date + 'T12:00:00').getDay()]} {d.date.slice(8)}{d.is_today ? ' · Today' : ''}</H2>
           {!d.blocks.length ? <P muted>Rest day</P> : d.blocks.map((b: any, k: number) => (
-            <Row key={k} title={b.topic || b.subject} sub={`${b.kind === 'topic' ? b.subject + ' · ' : ''}${b.done}/${b.need}`}
+            <Row key={k} title={b.topic || b.subject} sub={`${b.kind === 'topic' ? b.subject + ' · ' : ''}${b.read_first ? 'read the note, then ' + b.need + ' questions' : b.done + '/' + b.need}${!b.read_first && b.note && b.kind === 'topic' ? ' · note read ✓' : ''}`}
               right={<Pill text={b.state === 'done' ? 'Done' : b.state === 'missed' ? 'Missed' : b.state === 'today' ? 'Today' : 'Later'}
                 color={b.state === 'done' ? C.good : b.state === 'missed' ? C.bad : b.state === 'today' ? C.brand : C.muted} />}
               onPress={b.state === 'done' ? undefined : () => open(b)} />

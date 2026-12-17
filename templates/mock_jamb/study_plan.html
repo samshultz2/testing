@@ -38,11 +38,11 @@
     <h3>{{ d.date.strftime('%A %d %b') }}{% if d.is_today %} <span class="now">Today</span>{% endif %}</h3>
     <div class="sa-list">
       {% for it in d.blocks %}
-      {% set href = url_for('mock_jamb_portal.study_paper_home') if it.kind == 'paper' else (url_for('mock_jamb_portal.study_cards') if it.kind == 'review' else url_for('mock_jamb_portal.study_session', subject_id=it.subject_id, mode='practice', topic=it.topic or '', n=it.n)) %}
+      {% set href = url_for('mock_jamb_portal.study_paper_home') if it.kind == 'paper' else (url_for('mock_jamb_portal.study_cards') if it.kind == 'review' else (url_for('mock_jamb_portal.study_topic_notes', subject_id=it.subject_id, topic=it.topic, plan=it.n) if it.read_first else url_for('mock_jamb_portal.study_session', subject_id=it.subject_id, mode='practice', topic=it.topic or '', n=it.n))) %}
       <a class="sa-row {{ it.state }}" href="{{ href }}">
         <span class="ic {{ 'gr' if it.complete else ('sl' if it.state == 'missed' else ('in' if it.state == 'today' else 'sl')) }}"><i class="fas {{ 'fa-circle-check' if it.complete else ('fa-file-lines' if it.kind == 'paper' else ('fa-layer-group' if it.kind == 'review' else 'fa-route')) }}" aria-hidden="true"></i></span>
         <span class="tx"><b>{{ it.subject }}{% if it.topic and it.kind == 'topic' %} · {{ it.topic }}{% endif %}</b>
-          <small>{% if it.kind == 'paper' %}A full practice paper — exam conditions{% elif it.kind == 'review' %}Flashcards and the questions you missed this week{% else %}{{ it.n }} questions{% endif %}{% if it.state == 'missed' %} · missed — you can still do it{% endif %}</small>
+          <small>{% if it.kind == 'paper' %}A full practice paper — exam conditions{% elif it.kind == 'review' %}Flashcards and the questions you missed this week{% elif it.read_first %}Read the note, then {{ it.n }} questions{% elif it.note %}Note read ✓ · {{ it.n }} questions{% else %}{{ it.n }} questions{% endif %}{% if it.state == 'missed' %} · missed — you can still do it{% endif %}</small>
           {% if it.kind != 'paper' and not it.complete and it.done %}<span class="prog" aria-hidden="true"><i style="width:{{ (100 * it.done / it.need)|round|int }}%"></i></span>{% endif %}</span>
         <span class="end"><span class="tag {{ 'good' if it.complete else ('warn' if it.state == 'today' else '') }}">{% if it.complete %}Done{% elif it.kind == 'paper' %}{{ 'Today' if it.state == 'today' else 'To do' }}{% else %}{{ it.done }}/{{ it.need }}{% endif %}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
       </a>
@@ -58,7 +58,8 @@
 </main>
 <aside class="sa-side">
   <h2 class="sa-h">How your plan is made</h2>
-  <section class="sa-card"><p class="sa-muted" style="margin:0">Your subjects take turns, one block a day{% if countdown and countdown.days <= 30 %} — two a day now that JAMB is close{% endif %}. Topics come in order of need: weak topics first, then the ones you get wrong most, then ones you haven't tried. Sunday is for {{ 'a practice paper' if countdown and countdown.days <= 60 else 'flashcards and your mistakes' }}. A new plan is made every Monday from your latest results.</p></section>
+  {% if not has_subjects %}<section class="sa-card"><p style="margin:0"><b>Your JAMB subjects aren't recorded yet.</b> Ask your school to add them, and your plan will be made from just those subjects.</p></section>{% endif %}
+  <section class="sa-card"><p class="sa-muted" style="margin:0">Your JAMB subjects take turns, one block a day{% if countdown and countdown.days <= 30 %} — two a day now that JAMB is close{% endif %}. Topics come in order of need: weak topics first, then the ones you get wrong most, then ones you haven't tried. Sunday is for {{ 'a practice paper' if countdown and countdown.days <= 60 else 'flashcards and your mistakes' }}. A new plan is made every Monday from your latest results. When a topic has a lesson note, read it first, then answer its questions.</p></section>
 </aside>
 </div>
 {% endblock %}

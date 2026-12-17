@@ -5189,7 +5189,7 @@ def study_plan():
             flash('Your plan for this week has been rebuilt from your latest results.', 'success')
             return redirect(url_for('mock_jamb_portal.study_plan'))
         return render_template('mock_jamb/study_plan.html', student=student, pv=sc.plan_view(student),
-                               countdown=study.countdown(student))
+                               countdown=study.countdown(student), has_subjects=bool(sc.my_subjects(student)))
     return _inner()
 
 
@@ -5410,9 +5410,17 @@ def study_topic_notes(subject_id):
             return redirect(url_for('mock_jamb_portal.study_subject', subject_id=subject_id))
         note = tn.note_for(subject_id, topic, published_only=True)
         items = tn.facts(subject_id, topic)
+        if note is not None:
+            try:
+                from utils import study_coach as sc
+                sc.mark_note_read(student, subject_id, topic)      # "read the note" ticked on the plan
+            except Exception:
+                db.session.rollback()
+        plan_n = request.args.get('plan', type=int)
         return render_template('mock_jamb/study_topic_notes.html', student=student, subject=subject, topic=topic,
                                note=note, lesson=tn.render(note.body) if note else None, items=items,
-                               total=len(tn.topic_questions(subject_id, topic)))
+                               total=len(tn.topic_questions(subject_id, topic)),
+                               plan_n=plan_n if plan_n and 0 < plan_n <= 100 else None)
     return _inner()
 
 

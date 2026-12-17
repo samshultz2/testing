@@ -177,3 +177,93 @@ def test_week_plan_ticks_off(app, stu):
     assert r.status_code in (302, 303)
     with app.app_context():
         assert StudyPlan.query.filter_by(student_id=stid).count() == 1
+
+
+def _today_block(app, stid, sid, topic):
+    """Make today's plan block a given topic of the fixture subject."""
+    import json
+    from utils import study_coach as sc
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        row, items = sc.plan(st)
+        items = [it for it in items if it['day'] != local_now().date().isoformat()]
+        items.append({'day': local_now().date().isoformat(), 'kind': 'topic', 'subject_id': sid,
+                      'subject': db.session.get(Subject, sid).name, 'topic': topic, 'n': 20})
+        row.items = json.dumps(items)
+        db.session.commit()
+
+
+def test_plan_reads_the_note_first_then_the_questions(app, stu):
+    """A planned topic with a published lesson: the card opens the lesson first;
+    opening it ticks "note read" and the card then goes to the questions. A
+    topic with no lesson goes straight to the questions."""
+    from utils import study_coach as sc
+    c, sid, stid = stu
+    _today_block(app, stid, sid, 'Genetics')
+    with app.app_context():
+        it = sc.plan_view(db.session.get(Student, stid), only_today=True)['today'][0]
+        assert it['note'] and it['read_first'] and not it['note_read']
+    home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    assert 'read the note, then 20 questions' in home and 'Read first' in home
+    assert '/notes?topic=Genetics&amp;plan=20' in home
+    page = c.get('/exam/mock-jamb/study/%d/notes?topic=Genetics&plan=20' % sid).get_data(as_text=True)
+    assert 'monohybrid' in page and 'Start the 20 questions' in page and 'n=20' in page
+    with app.app_context():
+        it = sc.plan_view(db.session.get(Student, stid), only_today=True)['today'][0]
+        assert it['note_read'] and not it['read_first']
+    home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    assert 'note read ✓ · 20 questions' in home and 'mode=practice' in home and 'plan=20' not in home
+    week = c.get('/exam/mock-jamb/study/plan').get_data(as_text=True)
+    assert 'Note read ✓ · 20 questions' in week
+
+    _today_block(app, stid, sid, 'Ecology')            # no lesson for Ecology
+    with app.app_context():
+        it = sc.plan_view(db.session.get(Student, stid), only_today=True)['today'][0]
+        assert not it['note'] and not it['read_first']
+    home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    assert 'Read first' not in home and 'topic=Ecology' in home and 'mode=practice' in home
+
+
+def test_plan_and_daily_mix_use_only_jamb_subjects(app, stu):
+    """WAEC-only subjects never appear in the plan or the Daily mix; a plan
+    saved with one is remade; with no JAMB subjects recorded there's no plan
+    and the student is told to ask the school."""
+    from utils import study, study_coach as sc
+    c, sid, stid = stu
+    with app.app_context():
+        chem = Subject(name='Chemistry ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(chem); db.session.flush()
+        for i in range(6):
+            db.session.add(MockJAMBQuestion(subject_id=chem.id, question_text='Chem Q%d?' % i, option_a='a',
+                                            option_b='b', option_c='c', option_d='d', correct_option='A', marks=1,
+                                            topic='Separation and purification', exam_body='JAMB'))
+        st = db.session.get(Student, stid)
+        st.waec_subjects = chem.name                         # WAEC only, not JAMB
+        db.session.commit()
+        cid = chem.id
+    _today_block(app, stid, cid, 'Separation and purification')   # a plan saved under the old rule
+    try:
+        with app.app_context():
+            st = db.session.get(Student, stid)
+            assert cid not in {s.id for s in sc.my_subjects(st)} and sid in {s.id for s in sc.my_subjects(st)}
+            assert cid not in {r['id'] for r in study.daily_subjects(st)}
+            pv = sc.plan_view(st)
+            assert all(it.get('subject_id') != cid for it in pv['items'])        # remade without Chemistry
+        home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+        assert 'Separation and purification' not in home
+
+        with app.app_context():
+            st = db.session.get(Student, stid)
+            st.jamb_subjects = None
+            db.session.commit()
+            assert sc.my_subjects(st) == [] and study.daily_subjects(st) == []
+            assert all(it['kind'] != 'topic' for it in sc.plan_view(st)['items'])
+        home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+        assert "Your JAMB subjects aren't recorded yet" in home
+        assert "Your JAMB subjects aren't recorded yet" in c.get('/exam/mock-jamb/study/plan').get_data(as_text=True)
+    finally:
+        with app.app_context():
+            StudyPlan.query.filter_by(student_id=stid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=cid).delete()
+            db.session.delete(db.session.get(Subject, cid))
+            db.session.commit()

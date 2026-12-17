@@ -368,16 +368,26 @@ def due_ids(student, subject_id=None, today=None):
     return [qid for _d, qid in sorted(due)]
 
 
-def daily_subjects(student):
-    """The student's JAMB subjects that have questions (English first, up to 4);
-    with none set, their most-studied / listed subjects."""
-    rows = subjects_for(student)
-    reg = {_norm(n) for n in (getattr(student, 'jamb_subject_list', None) or [])}
-    mine = [r for r in rows if _norm(r['name']) in reg] if reg else []
-    if not mine:
-        mine = [r for r in rows if r['mine']] or rows
+def jamb_subject_rows(student):
+    """``subjects_for`` rows for the student's JAMB subjects only (Use of English
+    always among them), English first — [] when no JAMB subjects are recorded."""
+    from utils.jamb_blueprint import norm_subject
+
+    def key(name):                       # "Use of English" == "English Language", "Maths" == "Mathematics"
+        return _norm(norm_subject(name or ''))
+    reg = {key(n) for n in (getattr(student, 'jamb_subject_list', None) or []) if (n or '').strip()}
+    if not reg:
+        return []
+    reg.add(key('English Language'))
+    mine = [r for r in subjects_for(student) if key(r['name']) in reg]
     mine.sort(key=lambda r: ('english' not in r['name'].lower(), r['name'].lower()))
-    return mine[:DAILY_SUBJECTS]
+    return mine
+
+
+def daily_subjects(student):
+    """The student's JAMB subjects that have questions (English first, up to 4)
+    — none until their JAMB subjects are recorded."""
+    return jamb_subject_rows(student)[:DAILY_SUBJECTS]
 
 
 def daily_per_subject(today=None):

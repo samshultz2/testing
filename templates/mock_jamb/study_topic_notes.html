@@ -65,7 +65,7 @@
 </section>
 
 {% if total %}
-<div class="tn-go"><a class="p-btn wide" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', topic=topic, n=20) }}"><i class="fas fa-play" aria-hidden="true"></i> Practise {{ topic }}</a></div>
+<div class="tn-go"><a class="p-btn wide" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', topic=topic, n=plan_n or 20) }}"><i class="fas fa-play" aria-hidden="true"></i> {% if plan_n %}Start the {{ plan_n }} questions{% else %}Practise {{ topic }}{% endif %}</a></div>
 {% endif %}
 {% endblock %}
 {% block scripts %}

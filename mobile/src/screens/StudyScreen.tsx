@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
+import { openPlanBlock } from './StudyMoreScreens';
 import {
   Button, C, Card, Empty, ErrorBox, F, Grid, Group, Hero, HeroChips, HeroText, HeroTitle, IconButton, Loading, P, PageHead,
   Pill, Row, Screen, Section, Stats, Text, Tile, TINT, Tint,
@@ -38,6 +39,7 @@ export default function StudyScreen({ navigation }: any) {
   const work = (d.work || []).filter((w: any) => !w.done);
   const dueText = (w: any) => w.overdue ? 'Late' : w.days_left === 0 ? 'Today' : w.days_left != null ? `${w.days_left} day${w.days_left === 1 ? '' : 's'}` : '';
   const proj = d.projection;
+  const hasJamb = !!(d.daily && d.daily.subjects && d.daily.subjects.length);
   return (
     <Screen top refreshing={loading} onRefresh={reload}>
       <PageHead title="Study" sub="JAMB & WAEC past questions"
@@ -49,26 +51,34 @@ export default function StudyScreen({ navigation }: any) {
       <Hero compact>
         <HeroTitle>{d.countdown ? `${d.countdown.days} days to JAMB` : d.daily.done ? 'Daily mix done ✓' : 'Ready for today?'}</HeroTitle>
         <HeroText>
-          {d.daily.done ? `You got ${d.daily.correct ?? 0} of ${d.daily.size} right today.` : `${d.daily.size} questions picked for you — reviews, weak topics and new ones.`}
+          {!hasJamb ? 'Ask your school to record your JAMB subjects to get your plan and Daily mix.' : d.daily.done ? `You got ${d.daily.correct ?? 0} of ${d.daily.size} right today.` : `${d.daily.size} questions picked for you — reviews, weak topics and new ones.`}
           {d.target ? `  Target ${d.target.score}${d.target.course ? ' · ' + d.target.course : ''}.` : ''}
         </HeroText>
         <HeroChips items={[[ov.answered ?? 0, 'answered'], [ov.accuracy != null ? ov.accuracy + '%' : '—', 'correct'], [d.daily.streak || 0, 'day streak']]} />
-        <Button title={d.daily.done ? 'Do the Daily mix again' : 'Start Daily mix'} kind="light" icon="flash"
-          onPress={() => go('Practice', { daily: true, title: 'Daily mix' })} style={{ marginTop: 16 }} />
+        {hasJamb ? <Button title={d.daily.done ? 'Do the Daily mix again' : 'Start Daily mix'} kind="light" icon="flash"
+          onPress={() => go('Practice', { daily: true, title: 'Daily mix' })} style={{ marginTop: 16 }} /> : null}
       </Hero>
 
       <Section title="Today" action="My week" onAction={() => go('Plan')} />
       <Group>
         {(d.plan_today || []).map((b: any, k: number) => (
-          <Row key={'p' + k} icon={b.complete ? 'checkmark-circle' : 'git-branch-outline'} tint={b.complete ? 'green' : 'indigo'}
-            title={b.topic || b.subject} sub={`Your plan for today · ${b.need} questions${b.topic ? ' · ' + b.subject : ''}`}
-            right={<Pill text={`${b.done}/${b.need}`} tint={b.complete ? 'green' : 'slate'} />}
-            onPress={() => go('Plan')} />
+          <Row key={'p' + k} icon={b.complete ? 'checkmark-circle' : b.read_first ? 'book-outline' : 'git-branch-outline'}
+            tint={b.complete ? 'green' : 'indigo'} title={b.topic || b.subject}
+            sub={b.kind === 'topic'
+              ? `${b.read_first ? `Read the note, then ${b.need} questions` : b.note ? `Note read ✓ · ${b.need} questions` : `Your plan for today · ${b.need} questions`}${b.topic ? ' · ' + b.subject : ''}`
+              : `Your plan for today${b.kind === 'paper' ? ' · a practice paper' : ' · flashcards and mistakes'}`}
+            right={<Pill text={b.complete ? 'Done' : b.read_first ? 'Read first' : `${b.done}/${b.need}`} tint={b.complete ? 'green' : b.read_first ? 'indigo' : 'slate'} />}
+            onPress={() => openPlanBlock(navigation, b)} />
         ))}
-        <Row icon="calendar" tint="orange" title="Daily mix"
-          sub={d.daily.done ? `Done today — ${d.daily.correct ?? 0}/${d.daily.size} correct` : `${d.daily.size} questions · reviews, weak topics and new`}
-          right={d.daily.streak ? <Pill text={`🔥 ${d.daily.streak}`} tint="amber" /> : undefined}
-          onPress={() => go('Practice', { daily: true, title: 'Daily mix' })} />
+        {hasJamb ? (
+          <Row icon="calendar" tint="orange" title="Daily mix"
+            sub={d.daily.done ? `Done today — ${d.daily.correct ?? 0}/${d.daily.size} correct` : `${d.daily.size} questions · reviews, weak topics and new`}
+            right={d.daily.streak ? <Pill text={`🔥 ${d.daily.streak}`} tint="amber" /> : undefined}
+            onPress={() => go('Practice', { daily: true, title: 'Daily mix' })} />
+        ) : (
+          <Row icon="list" tint="slate" title="Your JAMB subjects aren't recorded yet"
+            sub="Ask your school to add them. Your plan and Daily mix then use just those subjects." />
+        )}
         {work.map((w: any) => (
           <Row key={w.id} icon="easel" tint="cyan" title={w.title}
             sub={`From your teacher · ${w.subject} · ${w.total} questions${w.note ? '\n' + w.note : ''}`}

@@ -36,12 +36,12 @@ class _Sub:
 
 
 def my_subjects(student):
-    """The student's own JAMB subjects that have questions (or, if none are
-    set, the first four with questions), as objects with .id / .name."""
+    """The student's JAMB subjects (Use of English always among them) that have
+    questions, as objects with .id / .name — never their WAEC-only subjects.
+    None when the school hasn't recorded their JAMB subjects: the plan then
+    asks for them rather than guessing."""
     from utils import study
-    rows = study.subjects_for(student)
-    mine = [r for r in rows if r['mine']] or rows[:4]
-    return [_Sub(r) for r in mine]
+    return [_Sub(r) for r in study.jamb_subject_rows(student)]
 
 
 def _today():
@@ -355,10 +355,22 @@ def build_plan(student, week=None):
     return items
 
 
+def _stale(items, student):
+    """A saved week that plans a subject the student no longer takes for JAMB
+    (or plans topics when they have no JAMB subjects recorded)."""
+    ids = {s.id for s in my_subjects(student)}
+    return any(it.get('kind') == 'topic' and it.get('subject_id') not in ids for it in items)
+
+
 def plan(student, week=None, rebuild=False):
     from models import db, StudyPlan
     week = week or week_start()
     row = StudyPlan.query.filter_by(student_id=student.id, week=week).first()
+    if row is not None and not rebuild:
+        try:
+            rebuild = _stale(json.loads(row.items or '[]'), student)
+        except ValueError:
+            rebuild = True
     if row is None or rebuild:
         items = build_plan(student, week)
         if row is None:
@@ -396,11 +408,47 @@ def _done_count(student, item):
     return q.scalar() or 0
 
 
+def _published_notes(items):
+    """{(subject id, topic)} of the plan's topics that have a published lesson."""
+    from models import TopicNote
+    keys = {(it['subject_id'], it['topic']) for it in items if it.get('kind') == 'topic' and it.get('topic')}
+    if not keys:
+        return set()
+    rows = (TopicNote.query.with_entities(TopicNote.subject_id, TopicNote.topic)
+            .filter(TopicNote.status == 'published', TopicNote.subject_id.in_({k[0] for k in keys}),
+                    TopicNote.topic.in_({k[1] for k in keys})).all())
+    return {(a, b) for a, b in rows} & keys
+
+
+def mark_note_read(student, subject_id, topic):
+    """The student opened this topic's notes: tick "read the note" on this
+    week's plan blocks for it. Returns True when a block was ticked."""
+    from models import db, StudyPlan
+    row = StudyPlan.query.filter_by(student_id=student.id, week=week_start()).first()
+    if row is None or not topic:
+        return False
+    try:
+        items = json.loads(row.items or '[]')
+    except ValueError:
+        return False
+    hit = False
+    for it in items:
+        if it.get('kind') == 'topic' and it.get('subject_id') == subject_id and it.get('topic') == topic \
+                and not it.get('note_read'):
+            it['note_read'] = True
+            hit = True
+    if hit:
+        row.items = json.dumps(items)
+        db.session.commit()
+    return hit
+
+
 def plan_view(student, week=None, today=None, only_today=False):
     """The week with each block's progress and state (done / today / missed / later).
     ``only_today`` counts progress for today's blocks only (the study home)."""
     today = today or _today()
     row, items = plan(student, week)
+    notes = _published_notes(items)
     out = []
     for it in items:
         if only_today and it['day'] != today.isoformat():
@@ -409,7 +457,10 @@ def plan_view(student, week=None, today=None, only_today=False):
         need = it['n'] or 1
         if it['kind'] == 'review':
             need = 10
-        it = dict(it, done=min(done, need), need=need, complete=done >= need)
+        it = dict(it, done=min(done, need), need=need, complete=done >= need,
+                  note=(it.get('subject_id'), it.get('topic')) in notes, note_read=bool(it.get('note_read')))
+        # read first: the lesson before the questions, until it's opened (or the block is started)
+        it['read_first'] = it['note'] and not it['note_read'] and not done
         day = it['day']
         it['state'] = ('done' if it['complete'] else 'today' if day == today.isoformat()
                        else 'missed' if day < today.isoformat() else 'later')
