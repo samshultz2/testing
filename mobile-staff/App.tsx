@@ -36,6 +36,7 @@ import WorkflowScreen from './src/screens/results/WorkflowScreen';
 import BroadsheetScreen from './src/screens/results/BroadsheetScreen';
 import BulkEntryScreen from './src/screens/results/BulkEntryScreen';
 import { ScoreImportScreen, ScoreImportsScreen } from './src/screens/results/ImportScreens';
+import { ExamEntryScreen, ExamResultsScreen, ExamStudentScreen, ExamSubjectScreen, JambResultsScreen, JambStudentScreen } from './src/screens/exams/ExternalScreens';
 import CommentsScreen from './src/screens/results/CommentsScreen';
 import BehaviourScreen from './src/screens/results/BehaviourScreen';
 import PrintAllScreen from './src/screens/results/PrintAllScreen';
@@ -135,6 +136,12 @@ function Root() {
           <Stack.Screen name="BulkEntry" component={BulkEntryScreen} options={{ title: 'Bulk score entry' }} />
           <Stack.Screen name="ScoreImports" component={ScoreImportsScreen} options={{ title: 'Import scores' }} />
           <Stack.Screen name="ScoreImport" component={ScoreImportScreen} options={{ title: 'Import scores' }} />
+          <Stack.Screen name="ExamResults" component={ExamResultsScreen} options={{ title: 'Exam results' }} />
+          <Stack.Screen name="ExamSubject" component={ExamSubjectScreen} options={{ title: 'Subject' }} />
+          <Stack.Screen name="ExamStudent" component={ExamStudentScreen} options={{ title: 'Student results' }} />
+          <Stack.Screen name="JambResults" component={JambResultsScreen} options={{ title: 'JAMB results' }} />
+          <Stack.Screen name="JambStudent" component={JambStudentScreen} options={{ title: 'JAMB results' }} />
+          <Stack.Screen name="ExamEntry" component={ExamEntryScreen} options={{ title: 'Enter results' }} />
           <Stack.Screen name="ReportComments" component={CommentsScreen} options={{ title: 'Comments' }} />
           <Stack.Screen name="Behaviour" component={BehaviourScreen} options={{ title: 'Behaviour' }} />
           <Stack.Screen name="PrintAll" component={PrintAllScreen} options={{ title: 'Print report cards' }} />

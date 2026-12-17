@@ -289,8 +289,8 @@ _TEMPLATE_KEYS = ('terms', 'term_id', 'assignments', 'assignment_id', 'class_sub
                   'ai_prompt', 'vision_on', 'pasted')
 
 
-def _tpl_json(v):
-    """Template values (models, tuples, dicts) as plain JSON."""
+def _tpl_json(v, depth=0):
+    """Template values (models, tuples, dicts, dates) as plain JSON."""
     from models import Term, ClassArmAssignment, ClassSubject, Student, AssessmentType
     if isinstance(v, Term):
         return {'id': v.id, 'name': v.full_name}
@@ -303,12 +303,91 @@ def _tpl_json(v):
     if isinstance(v, AssessmentType):
         return {'id': v.id, 'name': v.short_name or v.name}
     if isinstance(v, dict):
-        return {str(k): _tpl_json(x) for k, x in v.items()}
+        return {str(k): _tpl_json(x, depth) for k, x in v.items() if not callable(x)}
     if isinstance(v, (list, tuple, set)):
-        return [_tpl_json(x) for x in v]
-    if v is None or isinstance(v, (bool, int, float, str)):
+        return [_tpl_json(x, depth) for x in v]
+    if v is None or isinstance(v, (bool, int, str)):
         return v
+    if isinstance(v, float):
+        return v if v == v and v not in (float('inf'), float('-inf')) else None
+    import datetime as _dt
+    from decimal import Decimal
+    if isinstance(v, (_dt.date, _dt.datetime, _dt.time)):
+        return v.isoformat()
+    if isinstance(v, Decimal):
+        return float(v)
+    if hasattr(v, '__table__'):
+        return _model_json(v, depth)
+    if hasattr(v, 'items') and hasattr(v, 'keys'):             # Row mappings, LiveMeta…
+        try:
+            return {str(k): _tpl_json(v[k], depth) for k in v.keys()}
+        except Exception:
+            return None
+    if hasattr(v, '_asdict'):                                   # SQLAlchemy rows
+        return _tpl_json(v._asdict(), depth)
+    if hasattr(v, 'items') and hasattr(v, 'pages') and hasattr(v, 'total'):   # pagination
+        return {'items': _tpl_json(list(v.items), depth), 'page': v.page, 'pages': v.pages, 'total': v.total}
+    if callable(v):
+        return None
     return str(v)
+
+
+# Column names never sent to the app, whatever the page.
+_SECRET_COL = __import__('re').compile(r'pass|secret|token|hash|otp|api_?key|private|salt|credential', __import__('re').I)
+
+
+def _model_json(v, depth=0):
+    """A database row as {column: value} (secrets left out), plus a display
+    name. Related rows are not followed beyond one level."""
+    out = {}
+    for c in v.__table__.columns:
+        if _SECRET_COL.search(c.key):
+            continue
+        try:
+            out[c.key] = _tpl_json(getattr(v, c.key), depth + 1) if depth < 1 else _scalar(getattr(v, c.key))
+        except Exception:
+            continue
+    for attr in ('full_name', 'display_name', 'name', 'title'):
+        try:
+            val = getattr(v, attr, None)
+        except Exception:
+            val = None
+        if isinstance(val, str):
+            out.setdefault('name', val)
+            out.setdefault(attr, val)
+            break
+    return out
+
+
+def _scalar(x):
+    return _tpl_json(x, 9) if (x is None or isinstance(x, (bool, int, float, str))) or not hasattr(x, '__table__') else None
+
+
+# More website pages whose template data the app reads as JSON (every value
+# the view passed to its template; secrets in database rows are left out).
+TEMPLATE_DATA = {
+    # external exams (WAEC / NECO / JAMB)
+    'results.waec_list', 'results.neco_list', 'results.waec_subject', 'results.neco_subject',
+    'results.view_waec_student', 'results.view_neco_student', 'results.add_waec', 'results.add_neco',
+    'results.edit_waec', 'results.edit_neco', 'results.jamb_list', 'results.jamb_subject',
+    'results.view_jamb_student', 'results.add_jamb', 'results.edit_jamb',
+}
+_SKIP_KEYS = {'request', 'session', 'g', 'config', 'url_for', 'get_flashed_messages', 'csp_nonce',
+              'current_user', 'self', 'ch', 'burl', 'board'}
+
+
+def _page_keys(ctx):
+    """The values a view passed to its template (not those every page gets
+    from the context processors)."""
+    shared = set()
+    try:
+        probe = {}
+        current_app.update_template_context(probe)
+        shared = set(probe)
+    except Exception:
+        pass
+    return [k for k in ctx if k not in shared and k not in _SKIP_KEYS and not k.startswith('_')
+            and not callable(ctx[k]) and not type(ctx[k]).__name__ == 'module']
 
 
 def _template_page(endpoint, view_args):
@@ -330,8 +409,12 @@ def _template_page(endpoint, view_args):
     name, ctx = seen[0]
     flashes = session.pop('_flashes', None) or []
     bad = [m for c, m in flashes if c in ('danger', 'error', 'warning')]
-    out = {k: _tpl_json(ctx[k]) for k in _TEMPLATE_KEYS if k in ctx}
-    if 'columns' in ctx:
+    if endpoint in TEMPLATE_PAGES:
+        out = {k: _tpl_json(ctx[k]) for k in _TEMPLATE_KEYS if k in ctx}
+    else:
+        out = {k: _tpl_json(ctx[k]) for k in _page_keys(ctx)}
+        out['template'] = name
+    if endpoint in TEMPLATE_PAGES and 'columns' in ctx:
         out['columns'] = [{'id': at.id, 'name': at.short_name or at.name, 'max': mx} for at, mx in ctx['columns']]
     out['stage'] = 'review' if name.endswith('_review.html') else 'form'
     out['notes'] = bad
@@ -365,7 +448,7 @@ def staff_site(path):
         return denied
     request.environ['HTTP_X_REQUESTED_WITH'] = 'fetch'
     try:
-        if endpoint in TEMPLATE_PAGES:
+        if endpoint in TEMPLATE_PAGES or endpoint in TEMPLATE_DATA:
             return _template_page(endpoint, view_args)
         rv = current_app.make_response(current_app.view_functions[endpoint](**view_args))
     except HTTPException as e:
@@ -414,6 +497,12 @@ MENU = [
         ('comments', 'Report comments', 'Form teacher and principal comments', 'chatbox-ellipses', 'subjects.comments', '/subjects/comments'),
         ('affective', 'Behaviour ratings', 'Affective and psychomotor traits', 'happy', 'subjects.affective', '/subjects/affective'),
         ('print_all', 'Print report cards', 'Every report card in a class as one PDF', 'print', 'subjects.print_all_report_cards', '/subjects/report-cards/print-all'),
+    ]),
+    ('External exams', [
+        ('waec', 'WAEC results', 'Grades, credits, subjects and each candidate', 'ribbon', 'results.waec_list', '/results/waec'),
+        ('neco', 'NECO results', 'Grades, credits, subjects and each candidate', 'ribbon-outline', 'results.neco_list', '/results/neco'),
+        ('jamb', 'JAMB results', 'Scores, bands, subjects and rankings', 'school', 'results.jamb_list', '/results/jamb'),
+        ('exam_entry', 'Enter exam results', 'WAEC, NECO or JAMB, one student at a time', 'add-circle', 'results.add_waec', '/results/waec/add'),
     ]),
     ('Results analysis', [
         ('analytics', 'Class analytics', 'Hardest subjects, students who need help', 'bar-chart', 'subjects.analytics_dashboard', '/subjects/analytics'),

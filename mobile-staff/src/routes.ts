@@ -37,6 +37,13 @@ registerRoutes([
   [/^\/reports\/summary(\?|$)/, 'ReportsSummary'],
   [/^\/reports\/export\/class-students(\?(?!.*assignment_id=\d)|$)/, 'ExportClass'],
   [/^\/reports\/import\/students(\?|$)/, 'ImportStudents'],
+  // external exams (WAEC / NECO / JAMB)
+  [/^\/results\/(waec|neco|jamb)\/add(\?|$)/, 'ExamEntry'],
+  [/^\/results\/(waec|neco)\/subject\/[^?]+(\?|$)/, 'ExamSubject'],
+  [/^\/results\/(waec|neco)\/student\/\d+(\?|$)/, 'ExamStudent'],
+  [/^\/results\/jamb\/student\/\d+(\?|$)/, 'JambStudent'],
+  [/^\/results\/(waec|neco)\/?(\?|$)/, 'ExamResults'],
+  [/^\/results\/jamb\/?(\?|$)/, 'JambResults'],
   // students
   [/^\/students\?(.*&)?tool=paste/, 'StudentsPaste'],
   [/^\/students\/add(\?|$)/, 'StudentForm'],

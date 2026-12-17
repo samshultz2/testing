@@ -206,3 +206,40 @@ def test_excel_score_import_reads_its_own_template(client, school, app):
     with app.app_context():
         sc = StudentScore.query.filter_by(student_id=school['kid'], assessment_type_id=ats[0][0]).all()
         assert any(float(x.score) == 1 for x in sc)
+
+
+def test_site_external_exam_pages_answer_json(client, school, app):
+    """WAEC / JAMB pages (server-rendered on the website) give the app their
+    template data as JSON; database rows never carry secret columns."""
+    from models import db
+    from models.models.external_exams import WAECResult, JAMBResult
+    with app.app_context():
+        db.session.add(WAECResult(student_id=school['kid'], exam_year=2026, subject='Mathematics', grade='B2'))
+        db.session.add(JAMBResult(student_id=school['kid'], exam_year=2026, total_score=250, subject1='Use of English',
+                                  subject1_score=60, subject2='Mathematics', subject2_score=70, subject3='Physics',
+                                  subject3_score=60, subject4='Chemistry', subject4_score=60))
+        db.session.commit()
+    h = _hdr(client, 'sapp_admin')
+    d = client.get('/api/v1/staff/site/results/waec?year=2026', headers=h).get_json()
+    assert d['ok'] and d['template'].endswith('waec_dashboard.html') and d['selected_year'] == 2026
+    assert 'A1' in d['grades']
+    d = client.get('/api/v1/staff/site/results/waec/student/%d' % school['kid'], headers=h).get_json()
+    assert d['student']['id'] == school['kid'] and '2026' in d['waec_summary']
+    assert d['waec_summary']['2026']['results'][0]['grade'] == 'B2'
+    d = client.get('/api/v1/staff/site/results/waec/subject/Mathematics?year=2026', headers=h).get_json()
+    assert d['data']['total'] >= 1
+    d = client.get('/api/v1/staff/site/results/jamb?year=2026', headers=h).get_json()
+    assert d['ok'] and d['school_stats']
+    # entering results goes through the website's own JSON save
+    d = client.get('/api/v1/staff/site/results/waec/add?year=2026', headers=h).get_json()
+    assert d['exam'] == 'waec' and d['save_url'].endswith('/results/waec/add')
+
+
+def test_template_rows_leave_out_secret_columns(app, school):
+    from routes.api_v1.staff import _tpl_json
+    from models import User
+    with app.app_context():
+        u = User.query.filter_by(username='sapp_admin').first()
+        out = _tpl_json({'u': u})['u']
+    assert out['username'] == 'sapp_admin'
+    assert not any('pass' in k or 'secret' in k or 'token' in k for k in out)
