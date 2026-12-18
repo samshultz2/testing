@@ -3,6 +3,17 @@
 import { registerRoutes } from './site';
 
 registerRoutes([
+  // JSS3 (BECE) and Basic 6 (Common Entrance) exams
+  [/^\/exam-levels\/?(\?|$)/, 'ExamLevels'],
+  [/^\/(jss3|basic6)-exams\/(state|federal)\/(add|grid)\/?(\?|$)/, 'SchoolExamEntry'],
+  [/^\/(jss3|basic6)-exams\/(state|federal)\/(quick|import)\/?(\?|$)/, 'SchoolExamPaste'],
+  [/^\/(jss3|basic6)-exams\/(state|federal)\/student\/\d+\/?(\?|$)/, 'SchoolExamStudent'],
+  [/^\/(jss3|basic6)-exams\/(state|federal)\/broadsheet\/?(\?|$)/, 'SchoolExamBroadsheet'],
+  [/^\/(jss3|basic6)-exams\/subject\/(state|federal)\/[^?]+(\?|$)/, 'SchoolExamSubject'],
+  [/^\/(jss3|basic6)-exams\/analytics\/?(\?|$)/, 'SchoolExamAnalytics'],
+  [/^\/(jss3|basic6)-exams\/compare\/?(\?|$)/, 'SchoolExamCompare'],
+  [/^\/(jss3|basic6)-exams\/settings\/?(\?|$)/, 'SchoolExamSettings'],
+  [/^\/(jss3|basic6)-exams\/?(\?|$)/, 'SchoolExams'],
   // term results
   [/^\/subjects\/workflow(\?|$)/, 'ResultsWorkflow'],
   [/^\/subjects\/scores\/scan\?(.*&)?hub=1/, 'ScoreImports'],

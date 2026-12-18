@@ -41,6 +41,7 @@ import { AnalyticsHubScreen, ExamAspirationsScreen, ExamByClassScreen, ExamCutof
 import { ExamReportScreen } from './src/screens/exams/ExamReportScreen';
 import { MockDeepScreen, MockHubScreen, MockItemsScreen, MockJambAnalyticsScreen, MockJambExamScreen, MockJambStudentScreen, MockMasteryScreen, MockTrendsScreen, MockValidationScreen, MockWaecAnalyticsScreen, MockWaecBroadsheetScreen, MockWaecExamScreen, MockWaecStudentScreen, MockWaecSubjectScreen } from './src/screens/exams/MockScreens';
 import { PdfOptionsScreen } from './src/screens/PdfOptionsScreen';
+import { ExamLevelsScreen, SchoolExamAnalyticsScreen, SchoolExamBroadsheetScreen, SchoolExamCompareScreen, SchoolExamEntryScreen, SchoolExamPasteScreen, SchoolExamScreen, SchoolExamSettingsScreen, SchoolExamStudentScreen, SchoolExamSubjectScreen } from './src/screens/exams/SchoolExamScreens';
 import { BroadsheetPrintScreen } from './src/screens/exams/BroadsheetPrintScreen';
 import { GradeBreakdownExportScreen, GradeBreakdownScreen, GradeDistEditScreen, GradeDistImportScreen, GradeDistManageScreen } from './src/screens/exams/GradeBreakdownScreens';
 import { MockExamFormScreen, MockJambEntryScreen, MockToTermScreen, MockWaecEntryHubScreen, MockWaecGridScreen, MockWaecPasteScreen, MockWaecStudentEntryScreen } from './src/screens/exams/MockEntryScreens';
@@ -346,6 +347,16 @@ function Root() {
           <Stack.Screen name="BoardAnalytics" component={BoardAnalyticsScreen} options={{ title: 'Analysis' }} />
           <Stack.Screen name="MockExamForm" component={MockExamFormScreen} options={{ title: 'Mock exam' }} />
           <Stack.Screen name="MockJambEntry" component={MockJambEntryScreen} options={{ title: 'Enter Mock JAMB scores' }} />
+          <Stack.Screen name="ExamLevels" component={ExamLevelsScreen} options={{ title: 'Exam levels' }} />
+          <Stack.Screen name="SchoolExams" component={SchoolExamScreen} options={{ title: 'Exam results' }} />
+          <Stack.Screen name="SchoolExamEntry" component={SchoolExamEntryScreen} options={{ title: 'Enter results' }} />
+          <Stack.Screen name="SchoolExamPaste" component={SchoolExamPasteScreen} options={{ title: 'Quick entry' }} />
+          <Stack.Screen name="SchoolExamStudent" component={SchoolExamStudentScreen} options={{ title: 'Candidate' }} />
+          <Stack.Screen name="SchoolExamBroadsheet" component={SchoolExamBroadsheetScreen} options={{ title: 'Broadsheet' }} />
+          <Stack.Screen name="SchoolExamSubject" component={SchoolExamSubjectScreen} options={{ title: 'Subject' }} />
+          <Stack.Screen name="SchoolExamAnalytics" component={SchoolExamAnalyticsScreen} options={{ title: 'Analytics' }} />
+          <Stack.Screen name="SchoolExamCompare" component={SchoolExamCompareScreen} options={{ title: 'Compare' }} />
+          <Stack.Screen name="SchoolExamSettings" component={SchoolExamSettingsScreen} options={{ title: 'Exam settings' }} />
           <Stack.Screen name="BroadsheetPrint" component={BroadsheetPrintScreen} options={{ title: 'Print broadsheet' }} />
           <Stack.Screen name="GradeBreakdown" component={GradeBreakdownScreen} options={{ title: 'Grade breakdown' }} />
           <Stack.Screen name="GradeBreakdownExport" component={GradeBreakdownExportScreen} options={{ title: 'Export' }} />

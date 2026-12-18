@@ -322,6 +322,8 @@ def _tpl_json(v, depth=0):
         return float(v)
     if hasattr(v, '__table__'):
         return _model_json(v, depth)
+    if hasattr(v, 'as_dict') and hasattr(v, 'bands'):          # a school exam's grading scheme
+        return {**_tpl_json(v.as_dict(), depth), 'grades': list(v.grades)}
     if hasattr(v, 'items') and hasattr(v, 'keys'):             # Row mappings, LiveMeta…
         try:
             return {str(k): _tpl_json(v[k], depth) for k in v.keys()}
@@ -438,6 +440,10 @@ TEMPLATE_DATA = {
     # Grade breakdown by subject and branch, and the branch summary sheets imported into it
     'results.subject_branch_breakdown', 'results.grade_distribution_import', 'results.grade_distribution_manage',
     'results.grade_distribution_edit',
+    # JSS3 (BECE) and Basic 6 (Common Entrance) exams, and the exam-levels hub
+    'jss3_exams.dashboard', 'jss3_exams.analytics', 'jss3_exams.compare', 'jss3_exams.subject', 'jss3_exams.grid_entry', 'jss3_exams.import_results', 'jss3_exams.quick_entry', 'jss3_exams.student', 'jss3_exams.broadsheet', 'jss3_exams.settings',
+    'basic6_exams.dashboard', 'basic6_exams.analytics', 'basic6_exams.compare', 'basic6_exams.subject', 'basic6_exams.grid_entry', 'basic6_exams.import_results', 'basic6_exams.quick_entry', 'basic6_exams.student', 'basic6_exams.broadsheet', 'basic6_exams.settings',
+    'exam_levels.index',
     # WAEC / NECO / JAMB entry tools: quick entry, paste, photo scan, file import
     'results.waec_quick_entry', 'results.neco_quick_entry', 'results.paste_waec', 'results.paste_neco',
     'results.scan_waec', 'results.scan_neco', 'results.paste_jamb', 'results.scan_jamb',
@@ -682,6 +688,9 @@ MENU = [
         ('waec', 'WAEC results', 'Grades, credits, subjects and each candidate', 'ribbon', 'results.waec_list', '/results/waec'),
         ('neco', 'NECO results', 'Grades, credits, subjects and each candidate', 'ribbon-outline', 'results.neco_list', '/results/neco'),
         ('jamb', 'JAMB results', 'Scores, bands, subjects and rankings', 'school', 'results.jamb_list', '/results/jamb'),
+        ('jss3_exams', 'JSS3 exams (BECE)', 'State and NECO BECE: entry, analytics, broadsheet', 'school-outline', 'jss3_exams.dashboard', '/jss3-exams/'),
+        ('basic6_exams', 'Basic 6 exams', 'Common Entrance: entry, analytics, broadsheet', 'happy-outline', 'basic6_exams.dashboard', '/basic6-exams/'),
+        ('exam_levels', 'Exam levels', 'Every external exam from Basic 6 to SSS3 at a glance', 'layers', 'exam_levels.index', '/exam-levels/'),
         ('waec_cert', 'WAEC result slips', 'Branded result slip or certificate as PDF or image', 'id-card', 'results.waec_cert_generator', '/results/waec/certificate'),
         ('exam_entry', 'Enter exam results', 'WAEC, NECO or JAMB, one student at a time', 'add-circle', 'results.add_waec', '/results/waec/add'),
         ('exam_halls', 'Exam halls', 'Seat candidates across halls, classes mixed', 'business', 'exam_halls.index', '/tools/exam-halls/'),

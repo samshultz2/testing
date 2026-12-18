@@ -29,7 +29,11 @@ export function BroadsheetPrintScreen({ route }: any) {
   const p = useSite(route.params?.url || '/results/waec/broadsheet');
   const d = p.data;
   const bd = /\/results\/neco\//.test(p.url) ? 'neco' : 'waec';
-  const BN = bd === 'neco' ? 'NECO' : 'WAEC';
+  // JSS3 / Basic 6 broadsheets (/jss3-exams/<body>/broadsheet) print the same way, by arm.
+  const school = /-exams\/(state|federal)\/broadsheet/.test(p.url);
+  const base = school ? p.url.split('?')[0] : `/results/${bd}/broadsheet`;
+  const BN = school ? (d?.bs?.scheme?.exam_name || 'Exam') : bd === 'neco' ? 'NECO' : 'WAEC';
+  const [order, setOrder] = useState('name');
   const [kind, setKind] = useState<'standard' | 'custom'>('standard');
   const [orient, setOrient] = useState('landscape');
   const [size, setSize] = useState('A4');
@@ -42,28 +46,30 @@ export function BroadsheetPrintScreen({ route }: any) {
   const [busy, setBusy] = useState('');
   const all: string[] = d?.bs?.subjects || [];
   useEffect(() => { if (d) setSubjects(d.bs?.subjects || []); }, [d]);
-  const year = d?.selected_year;
+  const year = d?.selected_year ?? d?.year;
+  const groups: string[] = school ? (d?.bs?.arms || []).filter((a: string) => a && a !== 'Unassigned') : STREAMS;
 
   // Picking streams ticks exactly the subjects students in those streams offered.
   const pickStreams = (next: string[]) => {
     setStreams(next);
-    if (!next.length) return;
+    if (!next.length || school) return;
     const want = new Set<string>();
     next.forEach((st) => (d.stream_subjects?.[st] || []).forEach((x: string) => want.add(x)));
     if (want.size) setSubjects(all.filter((x) => want.has(x)));
   };
 
-  const standardUrl = (extra: Record<string, any> = {}) => withQuery(`/results/${bd}/broadsheet.pdf`, {
+  const standardUrl = (extra: Record<string, any> = {}) => withQuery(`${base}.pdf`, {
     year, orient, size: size === 'A4' ? undefined : size, cols: cols || undefined, ...extra });
-  const customUrl = (format: string, extra: Record<string, any> = {}) => withQuery(`/results/${bd}/broadsheet/download`, {
-    year, format, title: title.trim() || undefined, streams: streams.length ? streams.join(',') : undefined,
+  const customUrl = (format: string, extra: Record<string, any> = {}) => withQuery(`${base}/download`, {
+    year, format, title: title.trim() || undefined, [school ? 'arms' : 'streams']: streams.length ? streams.join(',') : undefined,
+    order: school && order === 'position' ? 'position' : undefined,
     subjects: subjects.length && subjects.length < all.length ? subjects.join(',') : undefined,
     names: names.length ? names.join(',') : undefined, mid_init: midInit ? '1' : undefined, ...extra });
   const previewUrl = kind === 'standard' ? standardUrl() : customUrl('pdf');
 
   const get = async (format: string) => {
     setBusy(format);
-    if (kind === 'standard') await download(format === 'excel' ? withQuery(`/results/${bd}/broadsheet/export`, { year }) : standardUrl(), `${BN} broadsheet`);
+    if (kind === 'standard') await download(format === 'excel' ? (school ? customUrl('excel') : withQuery(`/results/${bd}/broadsheet/export`, { year })) : standardUrl(), `${BN} broadsheet`);
     else {
       const r = await download(customUrl(format), `${BN} broadsheet`);
       // A long sheet comes as several pictures: fetch the rest one by one.
@@ -94,14 +100,19 @@ export function BroadsheetPrintScreen({ route }: any) {
             <Section title="HEADING">
               <Field label="Heading (optional)" value={title} onChangeText={setTitle} placeholder="e.g. SSS3 SCIENCE CLASS MERIT LIST" maxLength={120} />
             </Section>
-            <Section title="STREAMS" right={<Text style={hint}>none ticked = all students</Text>}>
+            {school ? (
+              <Section title="ORDER">
+                <Seg value={order} onChange={setOrder} options={[{ value: 'name', label: 'Surname A–Z' }, { value: 'position', label: 'Position' }]} />
+              </Section>
+            ) : null}
+            {groups.length ? <Section title={school ? 'ARMS' : 'STREAMS'} right={<Text style={hint}>none ticked = all students</Text>}>
               <View style={wrap}>
-                {STREAMS.map((st) => {
+                {groups.map((st) => {
                   const v = streams.includes(st);
                   return <Chip key={st} on={v} label={st} onPress={() => pickStreams(v ? streams.filter((x) => x !== st) : [...streams, st])} />;
                 })}
               </View>
-            </Section>
+            </Section> : null}
             <Section title="NAMES TO SHOW">
               <View style={wrap}>
                 {NAMES.map((n) => {

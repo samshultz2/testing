@@ -1199,3 +1199,61 @@ def test_site_grade_breakdown_through_the_app(client, school, app):
     assert client.post(B + '/import/delete', headers=h, data={'exam': 'waec', 'branch_id': bid, 'exam_year': yr}).get_json()['ok']
     with app.app_context():
         assert BranchGradeDistribution.query.filter_by(branch_id=bid, exam_year=yr).count() == 0
+
+
+def test_site_school_exams_through_the_app(client, school, app):
+    """JSS3 / Basic 6 exams from the app: the levels hub and dashboard as JSON
+    (the grading scheme as a dict), saving one candidate through the entry
+    payload, a pasted import read into its preview and confirmed, the
+    student page, settings saved, and the broadsheet previewed as a PDF."""
+    from models import db
+    from models.models_school_exams import SchoolExamResult, SchoolExamCandidate, get_scheme
+    from tests.test_school_exams import _student, _enroll
+    h = _hdr(client, 'sapp_admin')
+    S = '/api/v1/staff/site'
+    sid, code = _student(app, 'Appjss')
+    _enroll(app, 'JSS3', 3, sid)
+    hub = client.get(S + '/exam-levels/', headers=h).get_json()
+    assert hub['ok'] and hub['hub']['levels']
+    entry = client.get(S + '/jss3-exams/state/add?year=2093', headers=h).get_json()
+    assert entry['save_url'] == '/jss3-exams/state/add' and any(x['id'] == sid for x in entry['students'])
+    assert entry['bands'] and entry['max_subject'] == 100
+    rv = client.post(S + '/jss3-exams/state/add', headers=h, data={
+        'bulk': 1, 'exam_year': 2093, 'sids': [sid],
+        'subj_%d' % sid: ['Mathematics', 'English Studies'], 'score_%d' % sid: ['81', ''], 'grade_%d' % sid: ['A', 'B'],
+        'cand_%d' % sid: 1, 'exam_number_%d' % sid: 'APP/1', 'total_score_%d' % sid: '',
+        'placement_%d' % sid: 'SSS1 Science', 'admitted_%d' % sid: 'yes', 'remarks_%d' % sid: ''}).get_json()
+    assert rv['ok'] and rv['added'] == 1 and not rv['problems']
+    with app.app_context():
+        got = {r.subject: r.grade for r in SchoolExamResult.query.filter_by(student_id=sid, level='jss3', exam_year=2093)}
+        assert got == {'Mathematics': 'A', 'English Studies': 'B'}
+        assert SchoolExamCandidate.query.filter_by(student_id=sid, level='jss3', exam_year=2093).one().exam_number == 'APP/1'
+    dash = client.get(S + '/jss3-exams/?body=state&year=2093&sort=name', headers=h).get_json()
+    assert dash['template'].endswith('dashboard.html') and dash['year'] == 2093
+    assert isinstance(dash['scheme'], dict) and dash['scheme']['grades'] and dash['stats']['kpis']['candidates'] >= 1
+    assert any(c['id'] == sid for c in dash['candidates']) and dash['sorts'] and dash['export_cols']['students']
+    text = 'Student ID\tMathematics\tBasic Science\n%s\t66\tC\n' % code
+    pv = client.post(S + '/jss3-exams/state/import?year=2094', headers=h, data={'data': text, 'year': 2094}).get_json()
+    assert pv['ok'] and pv['preview']['n_ready'] == 1 and pv['preview']['rows'][0]['student']
+    done = client.post(S + '/jss3-exams/state/import?year=2094', headers=h, data={'data': text, 'year': 2094, 'action': 'confirm'}).get_json()
+    assert done['ok'] and 'year=2094' in done['redirect']
+    stu = client.get(S + '/jss3-exams/state/student/%d' % sid, headers=h).get_json()
+    assert len(stu['sittings']) >= 2 and stu['sittings'][0]['s']['results']
+    for page in ('analytics?body=state&year=2093', 'compare?year=2093', 'state/broadsheet?year=2093', 'subject/state/Mathematics?year=2093'):
+        assert client.get(S + '/jss3-exams/' + page, headers=h).get_json()['ok'], page
+    st = client.get(S + '/basic6-exams/settings?body=state', headers=h).get_json()
+    assert st['ce_choices'] and st['scheme']['bands']
+    sv = client.post(S + '/basic6-exams/settings?body=state', headers=h, data={
+        'body': 'state', 'exam_name': 'App Placement', 'subjects': 'Mathematics\nEnglish Studies', 'max_score': '100',
+        'benchmark_credits': '2', 'cutoff': '', 'band_grade': ['A', 'C', 'F'], 'band_label': ['Top', 'Ok', 'Fail'],
+        'band_min': ['70', '50', '0'], 'band_kind': ['distinction', 'credit', 'fail'], 'ce_classes': 'basic6'}).get_json()
+    assert sv['ok']
+    with app.app_context():
+        assert get_scheme('basic6', 'state').exam_name == 'App Placement'
+    client.post(S + '/basic6-exams/settings?body=state', headers=h, data={'body': 'state', 'action': 'reset'})
+    info = client.get('/api/v1/staff/site-preview/jss3-exams/state/broadsheet.pdf?year=2093&_pv_info=1', headers=h).get_json()
+    assert info['ok'] and info['pages'] >= 1
+    rm = client.post(S + '/jss3-exams/state/delete-bulk', headers=h, data={'year': 2094, 'ids': [sid]}).get_json()
+    assert rm['ok']
+    with app.app_context():
+        assert not SchoolExamResult.query.filter_by(student_id=sid, level='jss3', exam_year=2094).count()
