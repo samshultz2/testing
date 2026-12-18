@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { ActivityIndicator, Image, Modal, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { api } from '../api';
+import { useAuthSource } from '../authImage';
 import { download, useSite, withQuery } from '../site';
 import { Check, Head, PageView, SaveBar, Seg, Select } from '../kit';
-import { Button, C, s, Text } from '../ui';
+import { Button, C, Icon, s, Text } from '../ui';
 
 /* The website's PDF print page (paper, layout, subjects, names, theme,
    signature and every "include in the PDF" switch) for any page that uses it:
@@ -46,6 +48,85 @@ function Section({ title, right, children }: { title: string; right?: string; ch
   );
 }
 
+/** Live preview of the PDF with the current choices, drawn by the server one
+ *  page at a time. It waits a moment after the last change before redrawing,
+ *  and opens full screen (with zoom) on tap. */
+function PdfPreview({ url }: { url: string }) {
+  const [key, setKey] = useState(url);
+  const [info, setInfo] = useState<{ pages: number; ratio: number } | null>(null);
+  const [err, setErr] = useState('');
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [big, setBig] = useState(false);
+  const [zoom, setZoom] = useState(1);
+  const { width } = useWindowDimensions();
+  useEffect(() => { const t = setTimeout(() => setKey(url), 900); return () => clearTimeout(t); }, [url]);
+  useEffect(() => {
+    let off = false;
+    setErr(''); setLoading(true);
+    api.get<any>('/staff/site-preview' + withQuery(key, { _pv_info: '1' }))
+      .then((r) => { if (off) return; setInfo({ pages: r.pages || 1, ratio: r.width && r.height ? r.width / r.height : 1.414 }); setPage((n) => Math.min(n, r.pages || 1)); })
+      .catch((e) => { if (!off) { setErr(e?.message || 'Could not draw the preview.'); setLoading(false); } });
+    return () => { off = true; };
+  }, [key]);
+  const img = info && !err ? '/staff/site-preview' + withQuery(key, { _pv_page: String(page), _pv_w: '1000' }) : null;
+  const src = useAuthSource(img);
+  useEffect(() => { if (img) setLoading(true); }, [img]);
+  const stale = key !== url;
+  const ratio = info?.ratio || 1.414;
+  return (
+    <View style={[s.card, { padding: 8 }]}>
+      <Pressable onPress={() => { if (src) { setZoom(1); setBig(true); } }} accessibilityLabel="Open the preview full screen">
+        <View style={{ width: '100%', aspectRatio: ratio, backgroundColor: '#f8fafc', borderRadius: 8, overflow: 'hidden', borderWidth: 1, borderColor: C.line }}>
+          {src ? <Image source={src} resizeMode="contain" style={{ width: '100%', height: '100%', backgroundColor: '#fff' }}
+            onLoad={() => setLoading(false)} onError={() => { setLoading(false); setErr('Could not draw the preview.'); }} /> : null}
+          {loading || stale || err ? (
+            <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(248,250,252,0.75)', padding: 16 }}>
+              {err ? <Text style={{ color: C.bad, textAlign: 'center' }}>{err}</Text>
+                : <><ActivityIndicator color={C.brand} /><Text style={{ color: C.muted, marginTop: 6 }}>{stale ? 'Updating…' : 'Drawing…'}</Text></>}
+            </View>
+          ) : null}
+        </View>
+      </Pressable>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8 }}>
+        <Pressable disabled={page <= 1} onPress={() => setPage(page - 1)} accessibilityLabel="Previous page" hitSlop={8} style={{ padding: 6, opacity: page <= 1 ? 0.3 : 1 }}>
+          <Icon name="chevron-back" size={20} color={C.slate} />
+        </Pressable>
+        <Text style={{ flex: 1, textAlign: 'center', color: C.muted, fontSize: 12.5 }}>
+          {info ? `Page ${page} of ${info.pages} · tap to view full screen` : 'Preview'}
+        </Text>
+        <Pressable disabled={!info || page >= info.pages} onPress={() => setPage(page + 1)} accessibilityLabel="Next page" hitSlop={8}
+          style={{ padding: 6, opacity: !info || page >= info.pages ? 0.3 : 1 }}>
+          <Icon name="chevron-forward" size={20} color={C.slate} />
+        </Pressable>
+      </View>
+      <Modal visible={big} animationType="fade" onRequestClose={() => setBig(false)}>
+        <View style={{ flex: 1, backgroundColor: '#0f172a' }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', padding: 12, paddingTop: 40 }}>
+            <Pressable onPress={() => setBig(false)} accessibilityLabel="Close" style={{ padding: 8 }}><Icon name="close" size={24} color="#fff" /></Pressable>
+            <Text style={{ color: '#cbd5e1', marginLeft: 6 }}>{info ? `Page ${page} of ${info.pages}` : ''}</Text>
+            <View style={{ flex: 1 }} />
+            <Pressable onPress={() => setZoom((z) => Math.max(1, z - 0.5))} accessibilityLabel="Zoom out" style={{ padding: 8 }}><Icon name="remove-circle-outline" size={26} color="#fff" /></Pressable>
+            <Text style={{ color: '#fff', width: 52, textAlign: 'center' }}>{Math.round(zoom * 100)}%</Text>
+            <Pressable onPress={() => setZoom((z) => Math.min(4, z + 0.5))} accessibilityLabel="Zoom in" style={{ padding: 8 }}><Icon name="add-circle-outline" size={26} color="#fff" /></Pressable>
+          </View>
+          <ScrollView maximumZoomScale={4} minimumZoomScale={1} contentContainerStyle={{ padding: 12 }}>
+            <ScrollView horizontal contentContainerStyle={{ width: (width - 24) * zoom }}>
+              {src ? <Image source={src} resizeMode="contain" style={{ width: (width - 24) * zoom, aspectRatio: ratio, backgroundColor: '#fff' }} /> : null}
+            </ScrollView>
+          </ScrollView>
+          {info && info.pages > 1 ? (
+            <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 30, padding: 14 }}>
+              <Pressable disabled={page <= 1} onPress={() => setPage(page - 1)} accessibilityLabel="Previous page" style={{ opacity: page <= 1 ? 0.3 : 1 }}><Icon name="chevron-back-circle" size={36} color="#fff" /></Pressable>
+              <Pressable disabled={page >= info.pages} onPress={() => setPage(page + 1)} accessibilityLabel="Next page" style={{ opacity: page >= info.pages ? 0.3 : 1 }}><Icon name="chevron-forward-circle" size={36} color="#fff" /></Pressable>
+            </View>
+          ) : null}
+        </View>
+      </Modal>
+    </View>
+  );
+}
+
 export function PdfOptionsScreen({ route }: any) {
   const p = useSite(route.params?.url);
   const d = p.data;
@@ -61,6 +142,7 @@ export function PdfOptionsScreen({ route }: any) {
   const [subjects, setSubjects] = useState<string[]>([]);
   const [on, setOn] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState('');
+  const [ready, setReady] = useState(false);   // the defaults are in place
 
   // [param, label, on by default, theme]
   const options: [string, string, boolean, string][] = useMemo(() => (d?.options || [['title', '“COMPETENCE RESULT” heading']])
@@ -68,6 +150,7 @@ export function PdfOptionsScreen({ route }: any) {
   useEffect(() => {
     if (!d) return;
     setOn(Object.fromEntries(options.map(([k, , def]) => [k, def])));
+    setReady(true);
     setSubjects((d.subject_choices || []).filter((c: any) => c.checked).map((c: any) => c.name));
   }, [d]); // eslint-disable-line
   const active = options.filter(([, , , th]) => !th || !d?.show_theme || th === theme);
@@ -99,6 +182,7 @@ export function PdfOptionsScreen({ route }: any) {
     <PageView p={p}>{() => (
       <>
         <Head title={d.title || 'Print'} sub={d.exam?.display_name} />
+        {ready ? <PdfPreview url={withQuery(d.pdf_url, query())} /> : null}
         {d.show_orient || d.show_size || d.show_cols || d.show_layout_mode ? (
           <Section title="PAPER">
             {d.show_orient ? (<>

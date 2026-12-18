@@ -947,6 +947,14 @@ def test_site_mock_entry_through_the_app(client, school, app):
     assert slips['show_theme'] and slips['show_signers'] and any(len(o) > 3 and o[3] == 'modern' for o in slips['options'])
     one = client.get(S + '/mock-waec/exam/%d/student/%d/slip' % (eid, sid), headers=h).get_json()
     assert one['pdf_url'].endswith('/slip.pdf')
+    # Live preview: page count and size, then a page as a picture.
+    P = '/api/v1/staff/site-preview/mock-waec/exam/%d/broadsheet.pdf' % eid
+    info = client.get(P + '?orient=portrait&_pv_info=1', headers=h).get_json()
+    assert info['ok'] and info['pages'] >= 1 and info['height'] > info['width']
+    png = client.get(P + '?orient=portrait&_pv_page=1&_pv_w=400', headers=h)
+    assert png.status_code == 200 and png.mimetype == 'image/png' and png.data[:4] == b'\x89PNG'
+    assert client.get(P + '?_pv_info=1').status_code == 401
+    assert client.get('/api/v1/staff/site-preview/mock-waec/exam/%d/broadsheet/print?_pv_info=1' % eid, headers=h).status_code == 404
     assert client.post(S + '/mock-waec/exam/%d/delete' % eid, headers=h).get_json()['ok']
     with app.app_context():
         assert MockWAECResult.query.filter_by(mock_exam_id=eid).count() == 0

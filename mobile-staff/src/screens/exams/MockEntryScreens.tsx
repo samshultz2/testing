@@ -136,6 +136,7 @@ export function MockJambEntryScreen({ navigation, route }: any) {
   const [mode, setMode] = useState<'score' | 'correct'>('score');
   const [cur, setCur] = useState<any>(null);
   const [busy, setBusy] = useState(false);
+  const [view, setView] = useState<'list' | 'grid'>(route.params?.student ? 'list' : 'grid');
   const pre = route.params?.student;
   const open = (x: any) => {
     const subs = [0, 1, 2, 3].map((i) => {
@@ -199,7 +200,9 @@ export function MockJambEntryScreen({ navigation, route }: any) {
       <>
         <Head title="Enter Mock JAMB scores" sub={`${d.exam?.display_name} · ${done} of ${all.length} entered`} />
         {banner}
-        {!cur ? (
+        {!cur ? <Seg value={view} onChange={setView} options={[{ value: 'grid', label: 'Whole grid' }, { value: 'list', label: 'One student' }]} /> : null}
+        {!cur && view === 'grid' ? <JambGrid d={d} p={p} notify={notify} /> : null}
+        {!cur && view === 'list' ? (
           <>
             <Search value={q} onChange={setQ} placeholder="Find a student" />
             <Seg value={only} onChange={setOnly} options={[{ value: 'all', label: 'All', count: all.length }, { value: 'todo', label: 'Not entered', count: all.length - done }, { value: 'done', label: 'Entered', count: done }]} />
@@ -216,7 +219,8 @@ export function MockJambEntryScreen({ navigation, route }: any) {
             ))}
             {!shown.length ? <Blank icon="people-outline" title="No students here" text={only === 'todo' ? 'Everyone has a score for this mock.' : 'No SSS3 students match.'} /> : null}
           </>
-        ) : (
+        ) : null}
+        {cur ? (
           <>
             <StudentHead name={cur.full_name} sub={`${cur.student_id}${cur.entered ? ` · now ${cur.total_score}` : ' · not entered yet'}`} onChange={() => setCur(null)} />
             <Seg value={mode} onChange={setMode} options={[{ value: 'score', label: 'Score out of 100' }, { value: 'correct', label: 'Correct answers' }]} />
@@ -256,9 +260,194 @@ export function MockJambEntryScreen({ navigation, route }: any) {
               </View>
             </SaveBar>
           </>
-        )}
+        ) : null}
       </>
     )}</PageView>
+  );
+}
+
+const JAMB_NAME_W = 132;
+const JAMB_CELL_W = 104;
+const JAMB_ROW_H = 64;
+type JSub = { name: string; score: string; correct: string };
+
+/** Mock JAMB grid: every SSS3 student on one sheet with their four subjects
+ *  and a live total. Scores out of 100, or correct answers turned into
+ *  scores the same way the website does. Enter moves down a student. */
+function JambGrid({ d, p, notify }: { d: any; p: any; notify: (k: any, m: string) => void }) {
+  const [mode, setMode] = useState<'score' | 'correct'>('score');
+  const [rows, setRows] = useState<Record<string, JSub[]>>({});
+  const [active, setActive] = useState('');
+  const [pickFor, setPickFor] = useState<{ id: any; slot: number } | null>(null);
+  const [q, setQ] = useState('');
+  const [only, setOnly] = useState<'all' | 'todo' | 'done'>('all');
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { setRows({}); setActive(''); }, [d]);
+  const all: any[] = d?.students || [];
+  const savedSubs = (x: any): JSub[] => [0, 1, 2, 3].map((i) => {
+    const sb = (x.subjects || [])[i] || {};
+    const name = sb.name === 'Use of English' ? d.compulsory_subject : sb.name || (i === 0 ? d.compulsory_subject : '');
+    return { name: name || '', score: sb.score != null ? String(sb.score) : '', correct: '' };
+  });
+  const subsOf = (x: any) => rows[x.id] || savedSubs(x);
+  const qc = (name: string) => d?.question_counts?.[name] || (name === d?.compulsory_subject ? 60 : 40);
+  const scoreOf = (sb: JSub) => {
+    if (mode === 'correct' && sb.correct.trim() !== '') return Math.round((Number(sb.correct) / qc(sb.name)) * 100);
+    return sb.score.trim() === '' ? null : Number(sb.score);
+  };
+  const isDirty = (x: any) => {
+    const r = rows[x.id]; if (!r) return false;
+    const o = savedSubs(x);
+    return r.some((sb, i) => sb.name !== o[i].name || sb.score !== o[i].score || sb.correct.trim() !== '');
+  };
+  const dirty = all.filter(isDirty);
+  const setSub = (x: any, i: number, patch: Partial<JSub>) =>
+    setRows((o) => ({ ...o, [x.id]: (o[x.id] || savedSubs(x)).map((sb, j) => (j === i ? { ...sb, ...patch } : sb)) }));
+  const shown = all.filter((x) => (only === 'all' || (only === 'done' ? x.entered : !x.entered))
+    && (!q.trim() || `${x.full_name} ${x.student_id}`.toLowerCase().includes(q.trim().toLowerCase())));
+  const done = all.filter((x) => x.entered).length;
+  const next = (x: any, i: number) => {
+    const k = shown.findIndex((y) => y.id === x.id);
+    const nx = shown.slice(k + 1).find((y) => subsOf(y)[i].name);
+    setActive(nx ? `${nx.id}|${i}` : '');
+  };
+  const save = async () => {
+    if (!dirty.length) return notify('info', 'Nothing has changed.');
+    const f: Record<string, any> = {};
+    for (const x of dirty) {
+      const subs = subsOf(x);
+      const names = subs.map((sb) => sb.name).filter(Boolean);
+      if (new Set(names).size !== names.length) return notify('error', `${x.full_name}: a subject is listed twice.`);
+      for (const sb of subs) {
+        const v = scoreOf(sb);
+        if (v != null && !sb.name) return notify('error', `${x.full_name}: pick the subject for each score.`);
+        if (mode === 'correct' && sb.correct.trim() !== '' && Number(sb.correct) > qc(sb.name)) return notify('error', `${x.full_name}: ${sb.name} has only ${qc(sb.name)} questions.`);
+        if (v != null && v > 100) return notify('error', `${x.full_name}: scores are out of 100.`);
+      }
+      if (!subs.some((sb) => scoreOf(sb) != null)) return notify('error', `${x.full_name}: enter at least one score.`);
+      subs.forEach((sb, i) => {
+        f[`subject${i + 1}_${x.id}`] = sb.name || '';
+        if (mode === 'correct' && sb.correct.trim() !== '') f[`subject${i + 1}_correct_${x.id}`] = sb.name ? sb.correct : '';
+        else f[`subject${i + 1}_score_${x.id}`] = sb.name ? sb.score : '';
+      });
+    }
+    setBusy(true);
+    const r = await act(d.submit_url, f);
+    setBusy(false);
+    if (!r.ok || (r.problems || []).length) return notify('error', r.error || r.message || 'Not saved.');
+    notify('success', r.message || 'Saved.');
+    p.refresh();
+  };
+  const cell = (x: any, i: number) => {
+    const sb = subsOf(x)[i];
+    const k = `${x.id}|${i}`;
+    const v = scoreOf(sb);
+    const field = mode === 'correct' ? 'correct' : 'score';
+    const shownVal = mode === 'correct' ? sb.correct : sb.score;
+    const bad = (v != null && v > 100) || (mode === 'correct' && sb.correct.trim() !== '' && Number(sb.correct) > qc(sb.name));
+    return (
+      <View>
+        <Pressable onPress={() => setPickFor({ id: x.id, slot: i })} disabled={i === 0} hitSlop={4} accessibilityLabel={`${x.full_name} subject ${i + 1}: ${sb.name || 'none'}`}>
+          <Text numberOfLines={1} style={{ fontSize: 11, fontWeight: '700', color: sb.name ? C.slate : C.brand, marginBottom: 3 }}>
+            {sb.name ? shortSubj(sb.name) : '+ Subject'}{i > 0 ? ' ▾' : ''}
+          </Text>
+        </Pressable>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          {active === k && sb.name ? (
+            <TextInput autoFocus value={shownVal} onChangeText={(t) => setSub(x, i, { [field]: digits(t) } as any)} keyboardType="number-pad"
+              returnKeyType="next" blurOnSubmit={false} onSubmitEditing={() => next(x, i)} onBlur={() => setActive((a) => (a === k ? '' : a))}
+              accessibilityLabel={`${x.full_name} ${sb.name} ${mode === 'correct' ? 'correct answers' : 'score'}`} placeholder="–" placeholderTextColor={C.faint}
+              style={[s.inputWrap, { width: 50, minHeight: 38, fontSize: 16, textAlign: 'center', paddingHorizontal: 4, color: C.ink, borderColor: bad ? C.bad : C.brand }]} />
+          ) : (
+            <Pressable onPress={() => (sb.name ? setActive(k) : setPickFor({ id: x.id, slot: i }))}
+              accessibilityLabel={`${x.full_name} ${sb.name || 'subject ' + (i + 1)} ${mode === 'correct' ? 'correct answers' : 'score'} ${shownVal || 'blank'}`}
+              style={{ width: 50, height: 38, borderRadius: 10, borderWidth: 1, borderColor: bad ? C.bad : rows[x.id] ? C.brand : C.line,
+                backgroundColor: sb.name ? '#fff' : '#f8fafc', alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontSize: 16, fontWeight: '700', color: C.ink }}>{shownVal || (mode === 'correct' && sb.score ? '' : '–')}</Text>
+            </Pressable>
+          )}
+          <Text style={{ fontSize: 11, color: C.muted }}>
+            {mode === 'correct' ? (sb.correct.trim() !== '' ? `= ${v}` : sb.score ? `${sb.score}` : `/${qc(sb.name)}`) : ''}
+          </Text>
+        </View>
+      </View>
+    );
+  };
+  const pickRow = pickFor ? all.find((x) => x.id === pickFor.id) : null;
+  return (
+    <>
+      <Seg value={mode} onChange={(v) => { setActive(''); setMode(v); }} options={[{ value: 'score', label: 'Score out of 100' }, { value: 'correct', label: 'Correct answers' }]} />
+      <Search value={q} onChange={setQ} placeholder="Find a student" />
+      <Seg value={only} onChange={setOnly} options={[{ value: 'all', label: 'All', count: all.length }, { value: 'todo', label: 'Not entered', count: all.length - done }, { value: 'done', label: 'Entered', count: done }]} />
+      {shown.length ? (
+        <View style={[s.card, { padding: 0, flexDirection: 'row', overflow: 'hidden' }]}>
+          <View style={{ width: JAMB_NAME_W, borderRightWidth: 1, borderRightColor: C.line }}>
+            <View style={{ height: 40, justifyContent: 'flex-end', paddingHorizontal: 10, paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: C.line }}>
+              <Text style={{ fontSize: 11, fontWeight: '800', color: C.muted }}>STUDENT</Text>
+            </View>
+            {shown.map((x, n) => (
+              <View key={x.id} style={{ height: JAMB_ROW_H, justifyContent: 'center', paddingHorizontal: 10, borderBottomWidth: 1, borderBottomColor: '#eef2f7', backgroundColor: n % 2 ? '#fafbfd' : '#fff' }}>
+                <Text style={{ fontWeight: '700', color: C.ink, fontSize: 13 }} numberOfLines={2}>{x.full_name}</Text>
+                <Text style={{ color: C.muted, fontSize: 11 }} numberOfLines={1}>{x.student_id}{x.arm ? ` · ${x.arm}` : ''}</Text>
+              </View>
+            ))}
+          </View>
+          <ScrollView horizontal keyboardShouldPersistTaps="handled">
+            <View>
+              <View style={{ flexDirection: 'row', height: 40, borderBottomWidth: 1, borderBottomColor: C.line }}>
+                {['English', 'Subject 2', 'Subject 3', 'Subject 4'].map((h) => (
+                  <View key={h} style={{ width: JAMB_CELL_W, paddingHorizontal: 8, justifyContent: 'flex-end', paddingBottom: 6 }}>
+                    <Text style={{ fontSize: 12, fontWeight: '800', color: C.slate }}>{h}</Text>
+                  </View>
+                ))}
+                <View style={{ width: 70, paddingHorizontal: 8, justifyContent: 'flex-end', paddingBottom: 6 }}>
+                  <Text style={{ fontSize: 12, fontWeight: '800', color: C.slate }}>Total</Text>
+                </View>
+              </View>
+              {shown.map((x, n) => {
+                const subs = subsOf(x);
+                const typed = subs.some((sb) => scoreOf(sb) != null);
+                const tot = typed ? subs.reduce((a, sb) => a + (scoreOf(sb) || 0), 0) : x.total_score;
+                return (
+                  <View key={x.id} style={{ flexDirection: 'row', height: JAMB_ROW_H, borderBottomWidth: 1, borderBottomColor: '#eef2f7', backgroundColor: n % 2 ? '#fafbfd' : '#fff' }}>
+                    {[0, 1, 2, 3].map((i) => <View key={i} style={{ width: JAMB_CELL_W, paddingHorizontal: 8, justifyContent: 'center' }}>{cell(x, i)}</View>)}
+                    <View style={{ width: 70, paddingHorizontal: 8, justifyContent: 'center' }}>
+                      <Text style={{ fontFamily: F.head, fontSize: 19, color: tot == null ? C.faint : tot >= 200 ? C.good : C.bad }}>{tot ?? '–'}</Text>
+                    </View>
+                  </View>
+                );
+              })}
+            </View>
+          </ScrollView>
+        </View>
+      ) : <Blank icon="people-outline" title="No students here" text={only === 'todo' ? 'Everyone has a score for this mock.' : 'No SSS3 students match.'} />}
+      <SaveBar text={`${dirty.length} student${dirty.length === 1 ? '' : 's'} changed`}
+        sub={mode === 'correct' ? 'Correct answers are turned into scores out of 100 · Enter goes to the next student' : 'Tap a box to type · Enter goes to the next student · tap a subject name to change it'}>
+        <Button title="Save all" icon="save" busy={busy} onPress={save} style={{ minHeight: 46 }} />
+      </SaveBar>
+      <Sheet open={!!pickFor} title={pickRow ? `${pickRow.full_name} · subject ${(pickFor?.slot || 0) + 1}` : 'Subject'} onClose={() => setPickFor(null)}>
+        {pickRow && pickFor ? (
+          <>
+            {subsOf(pickRow)[pickFor.slot].name ? (
+              <Pressable onPress={() => { setSub(pickRow, pickFor.slot, { name: '', score: '', correct: '' }); setPickFor(null); }} style={{ paddingVertical: 12 }}>
+                <Text style={{ color: C.bad, fontWeight: '700' }}>Remove this subject</Text>
+              </Pressable>
+            ) : null}
+            {(d.subjects || []).filter((n: string) => n !== d.compulsory_subject).map((n: string) => {
+              const taken = subsOf(pickRow).some((sb, j) => j !== pickFor.slot && sb.name === n);
+              const on = subsOf(pickRow)[pickFor.slot].name === n;
+              return (
+                <Pressable key={n} disabled={taken} onPress={() => { setSub(pickRow, pickFor.slot, { name: n }); setPickFor(null); setActive(`${pickRow.id}|${pickFor.slot}`); }}
+                  style={{ paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#eef2f7', flexDirection: 'row', alignItems: 'center' }}>
+                  <Text style={{ flex: 1, color: taken ? C.faint : on ? C.brand : C.ink, fontWeight: on ? '800' : '500' }}>{n}</Text>
+                  {taken ? <Text style={{ color: C.faint, fontSize: 12 }}>Already listed</Text> : null}
+                </Pressable>
+              );
+            })}
+          </>
+        ) : null}
+      </Sheet>
+    </>
   );
 }
 

@@ -585,6 +585,64 @@ def staff_site(path):
     return api_error('This page is not available in the app yet.', 404, 'html')
 
 
+# Live preview for the app's print-options screen: the PDF the app would
+# download, built by the same page and checks as /staff/site/<path>, sent back
+# one page at a time as a picture (phones can't show a PDF inside a screen).
+# The last few PDFs are kept for a short while so paging through one doesn't
+# build it again. Options travel in the query string as they do for the file;
+# the preview's own settings are _pv_* so no page ever sees them.
+_PREVIEW_CACHE = {}
+_PREVIEW_KEEP, _PREVIEW_TTL = 6, 180
+
+
+def _preview_pdf(path):
+    import time
+    keep = [(k, v) for k, v in request.args.items(multi=True) if not k.startswith('_pv_')]
+    key = (getattr(g, 'api_user', None) and g.api_user.id, path, tuple(keep))
+    now = time.time()
+    hit = _PREVIEW_CACHE.get(key)
+    if hit and now - hit[0] < _PREVIEW_TTL:
+        return hit[1], None
+    rv = staff_site(path)
+    if isinstance(rv, tuple):
+        rv = current_app.make_response(rv)
+    if rv.status_code != 200 or rv.mimetype != 'application/pdf':
+        return None, rv
+    rv.direct_passthrough = False
+    data = rv.get_data()
+    for k in [k for k, v in _PREVIEW_CACHE.items() if now - v[0] >= _PREVIEW_TTL]:
+        _PREVIEW_CACHE.pop(k, None)
+    while len(_PREVIEW_CACHE) >= _PREVIEW_KEEP:
+        _PREVIEW_CACHE.pop(min(_PREVIEW_CACHE, key=lambda k: _PREVIEW_CACHE[k][0]))
+    _PREVIEW_CACHE[key] = (now, data)
+    return data, None
+
+
+@api_v1_bp.route('/staff/site-preview/<path:path>')
+@staff_required
+def staff_site_preview(path):
+    """?_pv_info=1 → {pages}; otherwise page ?_pv_page (from 1) as a PNG
+    about ?_pv_w pixels wide."""
+    import fitz
+    from flask import Response
+    data, err = _preview_pdf(path)
+    if data is None:
+        if err is not None and err.status_code >= 400 and err.mimetype == 'application/json':
+            return err                          # e.g. not allowed, or too many PDFs at once
+        return api_error('No preview for this file.', 404, 'preview')
+    with fitz.open(stream=data, filetype='pdf') as doc:
+        n = doc.page_count
+        if request.args.get('_pv_info'):
+            r0 = doc[0].rect
+            return jsonify(ok=True, pages=n, width=r0.width, height=r0.height)
+        i = min(max(request.args.get('_pv_page', 1, type=int), 1), n) - 1
+        w = min(max(request.args.get('_pv_w', 900, type=int), 200), 1600)
+        page = doc[i]
+        zoom = w / page.rect.width
+        png = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False).tobytes('png')
+    return Response(png, mimetype='image/png', headers={'Cache-Control': 'private, max-age=120', 'X-Pages': str(n)})
+
+
 # The app's "All features" menu: website areas the app has screens for, each
 # shown only when the website would let this person open it. New areas are
 # added here as the app gains them.
