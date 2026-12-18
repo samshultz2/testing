@@ -41,6 +41,8 @@ import { AnalyticsHubScreen, ExamAspirationsScreen, ExamByClassScreen, ExamCutof
 import { MockDeepScreen, MockHubScreen, MockItemsScreen, MockJambAnalyticsScreen, MockJambExamScreen, MockJambStudentScreen, MockMasteryScreen, MockTrendsScreen, MockValidationScreen, MockWaecAnalyticsScreen, MockWaecBroadsheetScreen, MockWaecExamScreen, MockWaecStudentScreen, MockWaecSubjectScreen } from './src/screens/exams/MockScreens';
 import { AdmApplicantScreen, AdmApplicantsScreen, AdmDashboardScreen, AdmFormScreen } from './src/screens/admin/AdmissionsScreens';
 import { AlumniAnalyticsScreen, AlumniScreen, DocChecksScreen, GraduateCompareScreen, GraduateProfileScreen, GraduatesScreen, GraduateSss3Screen, PromoHistoryScreen, PromoHomeScreen, PromoProcessScreen, PromoRuleFormScreen, PromoRulesScreen } from './src/screens/admin/PromotionScreens';
+import { HrAttendanceScreen, HrDeductionAmountsScreen, HrDepartmentsScreen, HrHomeScreen, HrLeaveScreen, HrLoanNewScreen, HrLoanScreen, HrLoansScreen, HrPayrollRunScreen, HrPayrollScreen, HrRecruitmentScreen, HrReportsScreen, HrSettingsScreen, HrStaffFormScreen, HrStaffProfileScreen, HrStaffScreen, HrVacancyScreen } from './src/screens/admin/HrScreens';
+import { FinAccountingScreen, FinBatchScreen, FinBillingScreen, FinCollectionsScreen, FinDefaultersScreen, FinExpensesScreen, FinHomeScreen, FinInstallmentsScreen, FinItemsScreen, FinLedgerScreen, FinPaymentEditScreen, FinPaymentsScreen, FinRecordScreen, FinReportsScreen, FinSearchScreen, FinStatementScreen, FinStructureScreen } from './src/screens/admin/FinanceScreens';
 import { AcArmsScreen, AcAssignmentScreen, AcAssignmentsScreen, AcClassesScreen, AcCopyScreen, AcSessionFormScreen, AcSessionsScreen, AcSetupScreen, AcTermFormScreen, AcTermScreen, AcTermsScreen } from './src/screens/admin/AcademicsScreens';
 import { CbtActivityScreen, CbtBankPickScreen, CbtDashboardScreen, CbtExamFormScreen, CbtExamScreen, CbtItemsScreen, CbtMonitorScreen, CbtPasswordsScreen, CbtResultsScreen, CbtReviewScreen } from './src/screens/exams/CbtScreens';
 import { ExamTimetablePasteScreen, ExamTimetableScreen, ExamTimetablesScreen } from './src/screens/exams/TimetableScreens';
@@ -195,6 +197,40 @@ function Root() {
           <Stack.Screen name="AcAssignments" component={AcAssignmentsScreen} options={{ title: 'Class setup' }} />
           <Stack.Screen name="AcAssignment" component={AcAssignmentScreen} options={({ route }: any) => ({ title: route.params?.name || 'Class' })} />
           <Stack.Screen name="AcCopy" component={AcCopyScreen} options={{ title: 'Copy a term' }} />
+          <Stack.Screen name="HrHome" component={HrHomeScreen} options={{ title: 'Staff & HR' }} />
+          <Stack.Screen name="HrStaff" component={HrStaffScreen} options={{ title: 'Staff' }} />
+          <Stack.Screen name="HrStaffProfile" component={HrStaffProfileScreen} options={({ route }: any) => ({ title: route.params?.name || 'Staff member' })} />
+          <Stack.Screen name="HrStaffForm" component={HrStaffFormScreen} options={{ title: 'Staff member' }} />
+          <Stack.Screen name="HrAttendance" component={HrAttendanceScreen} options={{ title: 'Staff attendance' }} />
+          <Stack.Screen name="HrLeave" component={HrLeaveScreen} options={{ title: 'Leave' }} />
+          <Stack.Screen name="HrDepartments" component={HrDepartmentsScreen} options={{ title: 'Departments' }} />
+          <Stack.Screen name="HrPayroll" component={HrPayrollScreen} options={{ title: 'Payroll' }} />
+          <Stack.Screen name="HrPayrollRun" component={HrPayrollRunScreen} options={{ title: 'Payroll run' }} />
+          <Stack.Screen name="HrLoans" component={HrLoansScreen} options={{ title: 'Staff loans' }} />
+          <Stack.Screen name="HrLoan" component={HrLoanScreen} options={{ title: 'Loan' }} />
+          <Stack.Screen name="HrLoanNew" component={HrLoanNewScreen} options={{ title: 'New loan' }} />
+          <Stack.Screen name="HrRecruitment" component={HrRecruitmentScreen} options={{ title: 'Recruitment' }} />
+          <Stack.Screen name="HrVacancy" component={HrVacancyScreen} options={{ title: 'Vacancy' }} />
+          <Stack.Screen name="HrReports" component={HrReportsScreen} options={{ title: 'HR reports' }} />
+          <Stack.Screen name="HrSettings" component={HrSettingsScreen} options={{ title: 'HR settings' }} />
+          <Stack.Screen name="HrDeductionAmounts" component={HrDeductionAmountsScreen} options={{ title: 'Deduction amounts' }} />
+          <Stack.Screen name="FinHome" component={FinHomeScreen} options={{ title: 'Finance' }} />
+          <Stack.Screen name="FinPayments" component={FinPaymentsScreen} options={{ title: 'Payments' }} />
+          <Stack.Screen name="FinRecord" component={FinRecordScreen} options={{ title: 'Record a payment' }} />
+          <Stack.Screen name="FinBatch" component={FinBatchScreen} options={{ title: 'Receipts' }} />
+          <Stack.Screen name="FinPaymentEdit" component={FinPaymentEditScreen} options={{ title: 'Edit payment' }} />
+          <Stack.Screen name="FinStatement" component={FinStatementScreen} options={({ route }: any) => ({ title: route.params?.name || 'Statement' })} />
+          <Stack.Screen name="FinDefaulters" component={FinDefaultersScreen} options={{ title: 'Who owes' }} />
+          <Stack.Screen name="FinStructure" component={FinStructureScreen} options={{ title: 'Fee structure' }} />
+          <Stack.Screen name="FinItems" component={FinItemsScreen} options={{ title: 'Fee items' }} />
+          <Stack.Screen name="FinExpenses" component={FinExpensesScreen} options={{ title: 'Expenses' }} />
+          <Stack.Screen name="FinCollections" component={FinCollectionsScreen} options={{ title: 'Collections' }} />
+          <Stack.Screen name="FinReports" component={FinReportsScreen} options={{ title: 'Finance reports' }} />
+          <Stack.Screen name="FinLedger" component={FinLedgerScreen} options={{ title: 'Ledger' }} />
+          <Stack.Screen name="FinAccounting" component={FinAccountingScreen} options={{ title: 'Accounts' }} />
+          <Stack.Screen name="FinBilling" component={FinBillingScreen} options={{ title: 'Billing tools' }} />
+          <Stack.Screen name="FinInstallments" component={FinInstallmentsScreen} options={{ title: 'Instalments' }} />
+          <Stack.Screen name="FinSearch" component={FinSearchScreen} options={{ title: 'Search finance' }} />
           <Stack.Screen name="MockHub" component={MockHubScreen} options={{ title: 'Mock exams' }} />
           <Stack.Screen name="MockTrends" component={MockTrendsScreen} options={{ title: 'Mock trends' }} />
           <Stack.Screen name="MockDeep" component={MockDeepScreen} options={{ title: 'Deep analysis' }} />

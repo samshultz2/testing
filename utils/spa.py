@@ -16,7 +16,10 @@ def current_section_perms():
         from utils.access_control import (BLUEPRINT_MODULE, MODULE_SUBSECTIONS,
                                           module_level, subsection_level, is_read_only)
         ro = bool(is_read_only())
-        bp = (request.endpoint or '').split('.')[0]
+        from flask import g
+        # The app reads website pages through one API route; it names the page's
+        # own endpoint so the page reports that section's permissions.
+        bp = (getattr(g, 'site_endpoint', None) or request.endpoint or '').split('.')[0]
         mod = BLUEPRINT_MODULE.get(bp)
         if not mod:
             return {'module': None, 'level': None, 'write': not ro,

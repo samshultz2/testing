@@ -333,3 +333,42 @@ def test_site_admissions_promotion_academics(client, school, app):
     keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
     assert {'adm', 'adm_list', 'adm_add', 'promo', 'promo_run', 'graduates', 'alumni',
             'ac_setup', 'ac_sessions', 'ac_classes', 'ac_assign'} <= keys
+
+
+def test_site_hr_and_finance(client, school, app):
+    """HR and Finance pages answer as JSON (loans with guarantors and
+    repayments), the page's own sub-section permissions come through, and the
+    menu lists both areas."""
+    h = _hdr(client, 'sapp_admin')
+    for name in ('Ada', 'Bayo', 'Chi', 'Dayo'):
+        r = client.post('/api/v1/staff/site/hr/staff/add', headers=h,
+                        data={'first_name': name, 'surname': 'Staffer', 'salary': '100000', 'status': 'Active'})
+        assert r.get_json()['ok'], r.get_json()
+    staff = client.get('/api/v1/staff/site/hr/staff', headers=h).get_json()['staff']
+    ids = [s['id'] for s in staff if s['full_name'].startswith('Staffer')]
+    assert len(ids) >= 4
+    r = client.post('/api/v1/staff/site/hr/loans/new', headers=h,
+                    data={'staff_id': ids[0], 'principal': '50000', 'monthly_amount': '10000',
+                          'guarantor_ids': ids[1:4], 'purpose': 'Rent'})
+    assert r.get_json()['ok'], r.get_json()
+    loan = client.get('/api/v1/staff/site' + r.get_json()['redirect'], headers=h).get_json()['loan']
+    assert loan['status'] == 'pending' and len(loan['guarantors']) == 3 and loan['outstanding'] > 0
+    assert 'repay' in loan['urls']
+    loans = client.get('/api/v1/staff/site/hr/loans', headers=h).get_json()
+    assert loans['loans'] and loans['perms']['module'] == 'hr'
+    d = client.get('/api/v1/staff/site/hr/', headers=h).get_json()
+    assert d['stats']['active'] >= 4 and 'loans_create' in d['perms']['subs']
+    for path in ('/hr/staff/%d' % ids[0], '/hr/attendance', '/hr/leave', '/hr/departments', '/hr/payroll',
+                 '/hr/recruitment', '/hr/reports', '/hr/settings', '/hr/loans/new',
+                 '/finance/', '/finance/payments', '/finance/payments/record', '/finance/defaulters',
+                 '/finance/structure', '/finance/items', '/finance/expenses', '/finance/collections',
+                 '/finance/reports', '/finance/overview', '/finance/accounting', '/finance/billing-tools',
+                 '/finance/installments', '/finance/search?q=ab'):
+        r = client.get('/api/v1/staff/site' + path, headers=h)
+        assert r.status_code == 200 and isinstance(r.get_json(), dict), (path, r.status_code, r.get_data()[:200])
+    bt = client.get('/api/v1/staff/site/finance/billing-tools', headers=h).get_json()
+    assert bt['perms']['module'] == 'finance' and 'billing_tools_create' in bt['perms']['subs']
+    menu = client.get('/api/v1/staff/menu', headers=h).get_json()
+    keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
+    assert {'hr_home', 'hr_staff', 'hr_payroll', 'hr_loans', 'fin_home', 'fin_record', 'fin_payments',
+            'fin_structure', 'fin_ledger'} <= keys

@@ -2257,7 +2257,38 @@ def loans_list():
     from utils.branch_scope import scope_query
     from utils import staff_loans
     loans = scope_query(StaffLoan.query, StaffLoan).order_by(StaffLoan.created_at.desc()).all()
+    if _wants_json():
+        from utils.spa import current_section_perms
+        return jsonify(ok=True, loans=[_loan_json(l) for l in loans], cfg=staff_loans.settings(),
+                       perms=current_section_perms(),
+                       urls={'new': url_for('hr.loan_new'), 'settings': url_for('hr.loans_settings')})
     return render_template('hr/loans.html', loans=loans, cfg=staff_loans.settings())
+
+
+def _loan_json(l, full=False):
+    """A loan as the app reads it (the list row, or with guarantors and
+    repayments for its own page)."""
+    out = {'id': l.id, 'staff_id': l.staff_id, 'staff_name': l.staff.full_name if l.staff else '',
+           'principal': l.principal, 'total_repayable': l.total_repayable,
+           'total_interest': l.total_interest, 'monthly_amount': l.monthly_amount,
+           'months': l.months, 'amount_repaid': l.amount_repaid or 0, 'outstanding': l.outstanding,
+           'status': l.status, 'purpose': l.purpose or '', 'interest_method': l.interest_method,
+           'interest_rate': l.interest_rate,
+           'date_taken': l.date_taken.isoformat() if l.date_taken else '',
+           'deadline': l.deadline.isoformat() if l.deadline else '',
+           'branch_name': l.branch.name if l.branch else '', 'url': url_for('hr.loan_detail', loan_id=l.id)}
+    if full:
+        out['guarantors'] = [{'staff_id': g.staff_id, 'name': g.staff.full_name if g.staff else '',
+                              'status': g.status, 'acted_by': g.acted_by or '',
+                              'acted_at': g.acted_at.strftime('%d %b %Y') if g.acted_at else '',
+                              'act_url': url_for('hr.loan_guarantor_act', loan_id=l.id, staff_id=g.staff_id)}
+                             for g in l.guarantors]
+        out['repayments'] = [{'amount': r.amount, 'date': r.date.isoformat() if r.date else '',
+                              'source': r.source, 'note': r.note or ''}
+                             for r in sorted(l.repayments, key=lambda r: (r.date or date.min, r.id), reverse=True)]
+        out['urls'] = {'repay': url_for('hr.loan_repay', loan_id=l.id),
+                       'cancel': url_for('hr.loan_cancel', loan_id=l.id), 'list': url_for('hr.loans_list')}
+    return out
 
 
 @hr_bp.route('/loans/settings', methods=['POST'])
@@ -2332,6 +2363,9 @@ def loan_detail(loan_id):
     from utils.branch_scope import require_branch_access
     loan = db.get_or_404(StaffLoan, loan_id)
     require_branch_access(loan.branch_id)
+    if _wants_json():
+        from utils.spa import current_section_perms
+        return jsonify(ok=True, loan=_loan_json(loan, full=True), perms=current_section_perms())
     return render_template('hr/loan_detail.html', loan=loan)
 
 

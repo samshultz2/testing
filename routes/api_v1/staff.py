@@ -257,7 +257,7 @@ SITE_BLOCKED = {'main.set_view_branch', 'main.set_theme', 'main.api_push_subscri
                 'main.api_push_unsubscribe', 'users.impersonate'}
 # Printable website pages (plain HTML meant for the printer): sent as they are,
 # for the app to print or save as PDF.
-PRINT_PAGES = {'scratchcards.print_cards', 'exam_timetable.print_view'}
+PRINT_PAGES = {'scratchcards.print_cards', 'exam_timetable.print_view', 'hr.print_payslip', 'finance.receipt'}
 FILE_TYPES = ('application/pdf', 'text/csv', 'application/zip', 'image/',
               'application/vnd.openxmlformats', 'application/vnd.ms-excel')
 
@@ -412,6 +412,9 @@ TEMPLATE_DATA = {
     'mock_waec.index', 'mock_waec.view_exam', 'mock_waec.broadsheet', 'mock_waec.analytics',
     'mock_waec.subject_analysis', 'mock_waec.deep', 'mock_waec.trends', 'mock_waec.validation',
     'mock_waec.student_progress',
+    # HR loans and finance pages without a JSON mode of their own
+    'hr.loan_new', 'hr.deduction_amounts',
+    'finance.billing_tools', 'finance.installments', 'finance.search',
 }
 _SKIP_KEYS = {'request', 'session', 'g', 'config', 'url_for', 'get_flashed_messages', 'csp_nonce',
               'current_user', 'self', 'ch', 'burl', 'board'}
@@ -455,6 +458,8 @@ def _template_page(endpoint, view_args):
     else:
         out = {k: _tpl_json(ctx[k]) for k in _page_keys(ctx)}
         out['template'] = name
+        from utils.spa import current_section_perms
+        out.setdefault('perms', current_section_perms())
     if endpoint in TEMPLATE_PAGES and 'columns' in ctx:
         out['columns'] = [{'id': at.id, 'name': at.short_name or at.name, 'max': mx} for at, mx in ctx['columns']]
     out['stage'] = 'review' if name.endswith('_review.html') else 'form'
@@ -490,6 +495,8 @@ def staff_site(path):
     if denied is not None:
         return denied
     request.environ['HTTP_X_REQUESTED_WITH'] = 'fetch'
+    from flask import g
+    g.site_endpoint = endpoint                  # the page's own permissions block
     try:
         if endpoint in TEMPLATE_PAGES or endpoint in TEMPLATE_DATA:
             return _template_page(endpoint, view_args)
@@ -589,6 +596,26 @@ MENU = [
         ('ac_classes', 'Classes & arms', 'Class levels, arms and sections', 'grid', 'academics.classes_list', '/academics/classes'),
         ('ac_assign', 'Class setup', 'Open classes for a term, form teachers, students', 'people', 'academics.assignments_list', '/academics/assignments'),
     ]),
+    ('Staff & HR', [
+        ('hr_home', 'HR overview', 'Staff numbers, today\'s attendance, leave and birthdays', 'briefcase', 'hr.dashboard', '/hr/'),
+        ('hr_staff', 'Staff directory', 'Every staff member\'s file, documents and history', 'people-circle', 'hr.staff_list', '/hr/staff'),
+        ('hr_att', 'Staff attendance', 'Mark staff in, lateness and the check-in QR code', 'finger-print', 'hr.attendance', '/hr/attendance'),
+        ('hr_leave', 'Leave', 'Requests, approvals and leave balances', 'airplane', 'hr.leave_list', '/hr/leave'),
+        ('hr_payroll', 'Payroll', 'Monthly salary runs and payslips', 'cash', 'hr.payroll_list', '/hr/payroll'),
+        ('hr_loans', 'Staff loans', 'Loans, guarantors and repayments', 'wallet', 'hr.loans_list', '/hr/loans'),
+        ('hr_recruit', 'Recruitment', 'Vacancies, applicants and interviews', 'person-add', 'hr.recruitment', '/hr/recruitment'),
+        ('hr_more', 'Departments, reports & settings', 'Departments, HR reports, deductions and leave days', 'settings', 'hr.reports', '/hr/reports'),
+    ]),
+    ('Finance', [
+        ('fin_home', 'Finance overview', 'Collected, owed, by class and by method', 'stats-chart', 'finance.dashboard', '/finance/'),
+        ('fin_record', 'Record a payment', 'One student, split by fee item, or a whole class', 'add-circle', 'finance.record_payment', '/finance/payments/record'),
+        ('fin_payments', 'Payments & receipts', 'Every payment with filters, receipts and edits', 'receipt', 'finance.payments_list', '/finance/payments'),
+        ('fin_owing', 'Who owes', 'Balances by class and parent reminders', 'alert-circle', 'finance.defaulters', '/finance/defaulters'),
+        ('fin_structure', 'Fee structure', 'Fee items and what each class pays', 'layers', 'finance.structure', '/finance/structure'),
+        ('fin_expenses', 'Expenses', 'What the school spends, by category', 'cart', 'finance.expenses_list', '/finance/expenses'),
+        ('fin_reports', 'Reports & collections', 'Term reports and money in by date', 'bar-chart', 'finance.reports', '/finance/reports'),
+        ('fin_ledger', 'Ledger & accounts', 'All money in and out, financial statements', 'book', 'finance.overview', '/finance/overview'),
+    ]),
     ('Reports', [
         ('summary', 'School summary', 'Students, attendance, fees and staff at a glance', 'pie-chart', 'reports.summary_report', '/reports/summary'),
         ('reports', 'Data & exports', 'Export students and classes, import students', 'download', 'reports.index', '/reports/'),
@@ -624,6 +651,8 @@ def staff_menu():
         skip |= {'stu_add', 'stu_import'}
     if not allowed('admissions.add_applicant', write=True):
         skip.add('adm_add')
+    if not allowed('finance.record_payment', write=True):
+        skip.add('fin_record')
     sections = []
     for title, items in MENU:
         shown = [{'key': k, 'title': t, 'sub': sub, 'icon': ic, 'url': url}
