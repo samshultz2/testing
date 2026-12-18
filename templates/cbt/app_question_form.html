@@ -77,8 +77,8 @@ textarea.form-control{min-height:7rem;resize:vertical}
 
   <div class="card">
     <span class="form-label">Options <span class="note">— tap the letter of the correct answer</span> <span class="required">*</span></span>
-    {% for L in ['A','B','C','D'] %}
-    {% set text = (q.options[loop.index0][1] if q else '') %}
+    {% for L in (['A','B','C','D','E'] if mock and mock.five else ['A','B','C','D']) %}
+    {% set text = (q['option_' ~ L|lower] if q else '') %}
     <div class="aq-opt">
       <label class="aq-correct"><input type="radio" name="correct_option" value="{{ L }}" {{ 'checked' if q and q.correct_option == L }}><span class="aq-letter">{{ L }}</span></label>
       <input type="text" name="option_{{ L|lower }}" class="form-control" value="{{ (text or '')|mathwrap }}" placeholder="Option {{ L }}" aria-label="Option {{ L }}" data-math-target="Option {{ L }}" data-letter="{{ L }}">
@@ -89,8 +89,19 @@ textarea.form-control{min-height:7rem;resize:vertical}
   <div class="card">
     <div class="row2">
       <div><label class="form-label" for="qmarks">Marks</label><input type="number" name="marks" id="qmarks" class="form-control" step="0.5" min="0.5" inputmode="decimal" value="{{ (q.marks|round(1)) if q and q.marks is not none else (request.args.get('marks') or 1) }}"></div>
-      {% if bank %}<div><label class="form-label" for="qdiff">Difficulty</label><select name="difficulty" id="qdiff" class="form-control">{% for d in ('Easy', 'Medium', 'Hard') %}<option value="{{ d }}" {{ 'selected' if d == (request.args.get('difficulty') or 'Medium') }}>{{ d }}</option>{% endfor %}</select></div>{% else %}<div></div>{% endif %}
+      {% if mock %}<div><label class="form-label" for="qdiff">Difficulty</label><select name="difficulty" id="qdiff" class="form-control"><option value="">— Not set —</option>{% for d in ('easy', 'medium', 'hard') %}<option value="{{ d }}" {{ 'selected' if d == mock.difficulty }}>{{ d|title }}</option>{% endfor %}</select></div>
+      {% elif bank %}<div><label class="form-label" for="qdiff">Difficulty</label><select name="difficulty" id="qdiff" class="form-control">{% for d in ('Easy', 'Medium', 'Hard') %}<option value="{{ d }}" {{ 'selected' if d == (request.args.get('difficulty') or 'Medium') }}>{{ d }}</option>{% endfor %}</select></div>{% else %}<div></div>{% endif %}
     </div>
+    {% if mock %}
+    <div class="row2" style="margin-top:10px">
+      <div><label class="form-label" for="qbody">Exam</label><select name="exam_body" id="qbody" class="form-control">{% for b in ('JAMB', 'WAEC', 'NECO', 'Both', 'Post-UTME') %}<option value="{{ b }}" {{ 'selected' if b == mock.exam_body }}>{{ b }}</option>{% endfor %}</select></div>
+      <div><label class="form-label" for="qyear">Year</label><input type="text" name="exam_year" id="qyear" class="form-control" inputmode="numeric" maxlength="8" value="{{ mock.exam_year or '' }}" placeholder="e.g. 2019"></div>
+    </div>
+    {% if mock.sections and not mock.passage %}
+    <label class="form-label" for="qsection" style="margin-top:10px">Paper section</label>
+    <select name="section" id="qsection" class="form-control"><option value="">— Auto (from the topic) —</option>{% for x in mock.sections %}<option value="{{ x.section }}" {{ 'selected' if x.section == mock.section }}>{{ x.label }}</option>{% endfor %}</select>
+    {% endif %}
+    {% endif %}
     <label class="form-label" for="qtopic" style="margin-top:10px">Topic</label>
     {% set cur_topic = (q.topic if q else request.args.get('topic', '')) or '' %}
     {% set cur_sub = (q.subtopic if q else request.args.get('subtopic', '')) or '' %}
@@ -98,7 +109,7 @@ textarea.form-control{min-height:7rem;resize:vertical}
       <option value="">— Select topic —</option>
       {% set titles = topic_tree|map(attribute='title')|list %}
       {% if cur_topic and cur_topic not in titles %}<option value="{{ cur_topic }}" selected>{{ cur_topic }}</option>{% endif %}
-      {% for t in topic_tree %}<option value="{{ t.title }}" {{ 'selected' if t.title == cur_topic }}>{{ t.title }}{% if t.exam_body != 'Both' %} ({{ t.exam_body }}){% endif %}</option>{% endfor %}
+      {% for t in topic_tree %}<option value="{{ t.title }}" {{ 'selected' if t.title == cur_topic }}>{{ t.title }}{% if t.exam_body and t.exam_body != 'Both' %} ({{ t.exam_body }}){% endif %}</option>{% endfor %}
     </select>
     <label class="form-label" for="qsubtopic" style="margin-top:10px">Sub-topic</label>
     <select name="subtopic" id="qsubtopic" class="form-control" data-current="{{ cur_sub }}"><option value="">— None —</option></select>
@@ -106,6 +117,12 @@ textarea.form-control{min-height:7rem;resize:vertical}
     <script type="application/json" id="topic-tree-data">{{ topic_tree|tojson }}</script>
   </div>
 
+  {% if mock %}
+  <div class="card">
+    <label class="form-label" for="qexpl">Explanation <span class="note">— shown to students after they answer</span></label>
+    <textarea name="explanation" id="qexpl" class="form-control" rows="3" placeholder="Why the answer is right (optional)">{{ (mock.explanation or '')|mathwrap }}</textarea>
+  </div>
+  {% endif %}
   {% with tid='qtext' %}{% include 'cbt/_math_preview.html' %}{% endwith %}
 </form>
 <div class="msg" id="msg" hidden></div>
@@ -149,7 +166,7 @@ textarea.form-control{min-height:7rem;resize:vertical}
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var fd = new FormData(f), out = {};
-    ['question_text', 'option_a', 'option_b', 'option_c', 'option_d', 'correct_option', 'marks', 'topic', 'subtopic', 'remove_image', 'difficulty'].forEach(function (k) {
+    ['question_text', 'option_a', 'option_b', 'option_c', 'option_d', 'correct_option', 'marks', 'topic', 'subtopic', 'remove_image', 'difficulty', 'option_e', 'exam_body', 'exam_year', 'section', 'explanation'].forEach(function (k) {
       var v = fd.get(k); if (v !== null) out[k] = String(v);
     });
     if (!String(out.question_text || '').trim()) { say('Type the question first.'); return; }

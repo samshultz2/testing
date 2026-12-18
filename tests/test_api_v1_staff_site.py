@@ -1390,3 +1390,83 @@ def test_site_cbt_bank_syllabus_and_settings_through_the_app(client, school, app
     menu = client.get('/api/v1/staff/menu', headers=h).get_json()
     keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
     assert {'cbt_bank', 'cbt_syllabus', 'cbt_mastery', 'cbt_lab'} <= keys
+
+
+def test_site_mock_jamb_bank_through_the_app(client, school, app):
+    """The Mock JAMB bank answers the app: browse and filter, write (the maths
+    editor in Mock JAMB mode), edit and delete questions, the coded syllabus
+    (no server file paths), coding questions, analytics, the picture queue,
+    students' reports and the novels with their chapters and questions."""
+    h = _hdr(client, 'sapp_admin')
+    with app.app_context():
+        from models import db, Subject
+        maths = Subject.query.filter_by(name='Mathematics').first() or Subject(name='Mathematics')
+        eng = Subject.query.filter_by(name='English Language').first() or Subject(name='English Language')
+        db.session.add_all([maths, eng]); db.session.commit()
+        mid = maths.id
+    U = '/api/v1/staff/site/mock-jamb'
+    # the editor in Mock JAMB mode
+    r = client.get('/api/v1/staff/cbt/question-editor?mock=1&subject_id=%d' % mid, headers=h)
+    page = r.get_data(as_text=True)
+    assert r.status_code == 200 and 'name="exam_year"' in page and 'name="explanation"' in page and 'qsection' in page
+    for i, yr in enumerate(('2019', '2020', '2020')):
+        r = client.post(U + '/bank/question/add', headers=h, data={
+            'subject_id': mid, 'question_text': 'Bank Q %d: find \\(x\\)' % i, 'option_a': '1', 'option_b': '2',
+            'option_c': '3', 'option_d': '4', 'correct_option': 'B', 'exam_body': 'JAMB', 'exam_year': yr,
+            'difficulty': 'hard', 'topic': 'Algebra', 'explanation': 'Because.'})
+        assert r.get_json()['ok'], r.get_json()
+    b = client.get(U + '/bank?subject_id=%d' % mid, headers=h).get_json()
+    qs = [q for q in b['standalone'] if q['question_text'].startswith('Bank Q')]
+    assert len(qs) == 3 and qs[0]['exam_year'] and 'coverage' in b and '2020' in b['filter_options']['years']
+    f = client.get(U + '/bank?subject_id=%d&year=2020' % mid, headers=h).get_json()
+    assert {q['exam_year'] for q in f['standalone']} == {'2020'}
+    qid = qs[0]['id']
+    r = client.get('/api/v1/staff/cbt/question-editor?mock_question_id=%d' % qid, headers=h)
+    assert r.status_code == 200 and 'Because.' in r.get_data(as_text=True) and 'Save changes' in r.get_data(as_text=True)
+    r = client.post(U + '/bank/question/%d/edit' % qid, headers=h, data={
+        'question_text': 'Edited Q', 'option_a': '1', 'option_b': '2', 'option_c': '3', 'option_d': '4',
+        'correct_option': 'C', 'exam_body': 'WAEC', 'exam_year': '2018', 'explanation': ''})
+    assert r.get_json()['ok']
+    e = next(q for q in client.get(U + '/bank?subject_id=%d' % mid, headers=h).get_json()['standalone'] if q['id'] == qid)
+    assert e['question_text'] == 'Edited Q' and e['correct_option'] == 'C' and e['exam_body'] == 'WAEC'
+    assert client.post(U + '/bank/delete-selected', headers=h, data={'ids': [qs[1]['id'], qs[2]['id']]}).get_json()['ok']
+    # coded syllabus: import a bundled one; the app never sees server paths
+    s = client.get(U + '/bank/syllabus?subject_id=%d' % mid, headers=h).get_json()
+    assert s['bundled'] and all('path' not in v for v in s['bundled'].values())
+    assert client.post(U + '/bank/syllabus/import', headers=h, data={'subject_id': mid, 'bundled': 'mathematics'}).get_json()['ok']
+    s = client.get(U + '/bank/syllabus?subject_id=%d' % mid, headers=h).get_json()
+    assert s['tree'] and s['cover']['items'] > 0
+    un = client.get(U + '/bank/uncoded?subject_id=%d' % mid, headers=h).get_json()
+    assert qid in [q['id'] for q in un['questions']]
+    item = un['tree'][0]['subtopics'][0]['id']
+    assert client.post(U + '/bank/uncoded/assign', headers=h, data={'subject_id': mid, 'code': item, 'ids': [qid]}).get_json()['ok']
+    assert qid not in [q['id'] for q in client.get(U + '/bank/uncoded?subject_id=%d' % mid, headers=h).get_json()['questions']]
+    an = client.get(U + '/bank/analytics?subject_id=%d' % mid, headers=h).get_json()
+    assert an['data']['total'] >= 1
+    assert 'questions' in client.get(U + '/bank/needs-images', headers=h).get_json()
+    assert client.post(U + '/bank/question/%d/set-image' % qid, headers=h, data={'dismiss': '1'}).get_json()['ok']
+    assert client.get(U + '/bank/reports', headers=h).get_json()['status'] == 'open'
+    # novels
+    nv = client.get(U + '/novels', headers=h).get_json()
+    key = nv['items'][0]['key']
+    n = client.get(U + '/novels/%s' % key, headers=h).get_json()
+    assert n['e']['key'] == key and n['sources']
+    assert client.post(U + '/novels/%s/chapter/new' % key, headers=h, data={'number': '1', 'title': 'Start', 'body': 'Once upon a time there was a girl.', 'published': '1'}).get_json()['ok']
+    n = client.get(U + '/novels/%s' % key, headers=h).get_json()
+    ch = n['chapters'][0]
+    assert ch['title'] == 'Start' and ch['words'] > 0
+    assert client.get(U + '/novels/%s/chapter/%d' % (key, ch['id']), headers=h).get_json()['ch']['body'].startswith('Once')
+    raw = '1. Who was there?\nA. a girl\nB. a boy\nC. a dog\nD. nobody\nAnswer: A'
+    chk = client.post(U + '/novels/%s/questions' % key, headers=h, data={'raw': raw, 'action': 'check'}).get_json()
+    assert chk['ok'] and len(chk['preview']) == 1
+    assert client.post(U + '/novels/%s/questions' % key, headers=h, data={'raw': raw, 'action': 'save', 'chapter': '1'}).get_json()['ok']
+    n = client.get(U + '/novels/%s' % key, headers=h).get_json()
+    assert len(n['practice']) == 1
+    assert client.post(U + '/novels/%s/questions/delete' % key, headers=h, data={'ids': [n['practice'][0]['id']]}).get_json()['ok']
+    assert client.post(U + '/novels/%s/chapter/%d/delete' % (key, ch['id']), headers=h).get_json()['ok']
+    menu = client.get('/api/v1/staff/menu', headers=h).get_json()
+    keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
+    assert {'mj_bank', 'mj_novels'} <= keys
+    # leave the shared test database as it was for later tests
+    assert client.post(U + '/bank/question/%d/delete' % qid, headers=h).get_json()['ok']
+    assert client.post(U + '/bank/syllabus/clear', headers=h, data={'subject_id': mid}).get_json()['ok']

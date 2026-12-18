@@ -13,24 +13,29 @@ const B = '/cbt';
  *  MathJax, topic and sub-topic lists, and a figure. Saving goes through the
  *  website's add / edit question view. */
 export function CbtQuestionEditorScreen({ navigation, route }: any) {
-  const { examId, questionId, topic, subtopic, marks, bankSubjectId } = route.params || {};
+  const { examId, questionId, topic, subtopic, marks, bankSubjectId, mock } = route.params || {};
   const bank = bankSubjectId !== undefined;
+  // mock: { subjectId, questionId?, section?, passageId?, examBody?, examYear? } — a Mock JAMB bank question
   const WebView = getWebView();
   const wv = useRef<any>(null);
   const [failed, setFailed] = useState('');
   const [key, setKey] = useState(0);
   const added = useRef(0);
-  useLayoutEffect(() => { navigation.setOptions({ title: questionId ? 'Edit question' : bank ? 'Add to the question bank' : 'Add a question' }); }, [navigation, questionId, bank]);
+  useLayoutEffect(() => { navigation.setOptions({ title: questionId || mock?.questionId ? 'Edit question' : bank || mock ? 'Add to the question bank' : 'Add a question' }); }, [navigation, questionId, bank, mock]);
   if (!WebView) return <Blank icon="construct-outline" title="Install the latest app" text="This version of the app can't show the maths editor. Install the newest EduSyncra Staff app to use it." />;
-  const q = new URLSearchParams(questionId ? { question_id: String(questionId) } : bank ? { bank: '1', subject_id: String(bankSubjectId || ''), topic: topic || '' } : { exam_id: String(examId), topic: topic || '', subtopic: subtopic || '', marks: marks || '' });
+  const q = new URLSearchParams(mock ? (mock.questionId ? { mock_question_id: String(mock.questionId) }
+    : { mock: '1', subject_id: String(mock.subjectId || ''), section: mock.section || '', passage_id: mock.passageId ? String(mock.passageId) : '', exam_body: mock.examBody || '', exam_year: mock.examYear || '', topic: topic || '' })
+    : questionId ? { question_id: String(questionId) } : bank ? { bank: '1', subject_id: String(bankSubjectId || ''), topic: topic || '' } : { exam_id: String(examId), topic: topic || '', subtopic: subtopic || '', marks: marks || '' });
   const uri = `${getBaseUrl()}/api/v1/staff/cbt/question-editor?${q.toString()}`;
   const base = getBaseUrl();
   const call = (fn: string, ...a: any[]) => wv.current?.injectJavaScript(`window.${fn} && window.${fn}(${a.map((x) => JSON.stringify(x)).join(',')});true;`);
   const save = async (m: any) => {
-    const url = questionId ? `${B}/questions/${questionId}/edit` : bank ? `${B}/bank/add` : `${B}/exams/${examId}/questions/add`;
-    const r = await postForm(url, bank ? { ...(m.fields || {}), subject_id: bankSubjectId || '' } : (m.fields || {}), m.image);
+    const url = mock ? (mock.questionId ? `/mock-jamb/bank/question/${mock.questionId}/edit` : '/mock-jamb/bank/question/add')
+      : questionId ? `${B}/questions/${questionId}/edit` : bank ? `${B}/bank/add` : `${B}/exams/${examId}/questions/add`;
+    const extra = mock && !mock.questionId ? { subject_id: mock.subjectId || '', ...(mock.passageId ? { passage_id: mock.passageId } : {}) } : bank ? { subject_id: bankSubjectId || '' } : {};
+    const r = await postForm(url, { ...(m.fields || {}), ...extra }, m.image);
     if (!r.ok) return call('appFailed', r.error);
-    if (questionId) { navigation.goBack(); return; }
+    if (questionId || mock?.questionId) { navigation.goBack(); return; }
     added.current += 1;
     call('appSaved', `${r.message || 'Question added.'} (${added.current} added) Write the next one, or go back when done.`, true);
   };

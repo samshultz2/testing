@@ -436,6 +436,11 @@ TEMPLATE_DATA = {
     'mock_jamb.index', 'mock_jamb.view_exam', 'mock_jamb.subject_analysis', 'mock_jamb.student_progress',
     'mock_jamb.analytics', 'mock_jamb.deep', 'mock_jamb.trends', 'mock_jamb.items', 'mock_jamb.mastery',
     'mock_jamb.student_mastery_view', 'mock_jamb.validation',
+    # the Mock JAMB question bank and its tools
+    'mock_jamb.bank', 'mock_jamb.bank_syllabus', 'mock_jamb.bank_uncoded', 'mock_jamb.bank_analytics',
+    'mock_jamb.bank_needs_images', 'mock_jamb.bank_reports', 'mock_jamb.bank_edit_question',
+    'mock_jamb.novels_library', 'mock_jamb.novel_manage', 'mock_jamb.novel_chapter_edit',
+    'mock_jamb.novel_chapter_new', 'mock_jamb.novel_questions_add',
     'mock_waec.index', 'mock_waec.view_exam', 'mock_waec.broadsheet', 'mock_waec.analytics',
     'mock_waec.subject_analysis', 'mock_waec.deep', 'mock_waec.trends', 'mock_waec.validation',
     'mock_waec.student_progress',
@@ -459,6 +464,8 @@ TEMPLATE_DATA = {
     'hr.loan_new', 'hr.deduction_amounts',
     'finance.billing_tools', 'finance.installments', 'finance.search',
 }
+# Names skipped on most pages that one page needs after all.
+_KEEP_KEYS = {'mock_jamb.novel_chapter_edit': ('ch',), 'mock_jamb.novel_chapter_new': ('ch',)}
 _SKIP_KEYS = {'request', 'session', 'g', 'config', 'url_for', 'get_flashed_messages', 'csp_nonce',
               'current_user', 'self', 'ch', 'burl', 'board'}
 
@@ -489,7 +496,16 @@ def _cbt_question_html(out):
 
 
 # Pages whose JSON also gets display HTML for the app's maths view.
-_HTML_ADDERS = {'cbt.exam_detail': _cbt_question_html, 'cbt.attempt_review': _cbt_question_html}
+def _no_server_paths(out):
+    """The bundled syllabus files are picked by name; where they sit on the
+    server is not the app's business."""
+    for b in (out.get('bundled') or {}).values():
+        if isinstance(b, dict):
+            b.pop('path', None)
+
+
+_HTML_ADDERS = {'cbt.exam_detail': _cbt_question_html, 'cbt.attempt_review': _cbt_question_html,
+                'mock_jamb.bank_syllabus': _no_server_paths}
 
 
 def _template_page(endpoint, view_args):
@@ -528,6 +544,9 @@ def _template_page(endpoint, view_args):
         out = {k: _tpl_json(ctx[k]) for k in _TEMPLATE_KEYS if k in ctx}
     else:
         out = {k: _tpl_json(ctx[k]) for k in _page_keys(ctx)}
+        for k in _KEEP_KEYS.get(endpoint, ()):
+            if k in ctx:
+                out[k] = _tpl_json(ctx[k])
         out['template'] = name
         from utils.spa import current_section_perms
         out.setdefault('perms', current_section_perms())
@@ -705,6 +724,8 @@ MENU = [
         ('cbt', 'Online tests (CBT)', 'Set tests, add questions, watch live, mark', 'desktop', 'cbt.dashboard', '/cbt/'),
         ('cbt_passwords', 'Student passwords', 'Exam portal and app sign-in passwords', 'key', 'cbt.passwords', '/cbt/passwords'),
         ('cbt_activity', 'Student activity', 'Who is online on the portal and app', 'pulse', 'cbt.student_activity', '/cbt/activity'),
+        ('mj_bank', 'Mock JAMB question bank', 'Past and practice questions every mock draws from', 'library', 'mock_jamb.bank', '/mock-jamb/bank'),
+        ('mj_novels', 'Recommended novels', 'JAMB novels: chapters, summaries, practice questions', 'book', 'mock_jamb.novels_library', '/mock-jamb/novels'),
         ('cbt_bank', 'Question bank', 'Saved questions by subject, topic and difficulty', 'library', 'cbt.bank', '/cbt/bank'),
         ('cbt_syllabus', 'Syllabus topics', 'WAEC and JAMB topics for writing questions', 'git-branch', 'cbt.syllabus', '/cbt/syllabus'),
         ('cbt_mastery', 'Topic mastery', 'How students do on each topic in CBT tests', 'analytics', 'cbt.subject_topics', '/cbt/subject-topics'),
@@ -1123,6 +1144,41 @@ def staff_cbt_question_editor():
         return render_template('cbt/app_question_form.html', e=e, q=None, sat=0, bank=True,
                                math_editor=editor_config(subj.name if subj else ''),
                                topic_tree=_subject_topic_tree(subj.id) if subj else [])
+    if request.args.get('mock') or request.args.get('mock_question_id'):
+        # A Mock JAMB bank question: the same editor plus the paper section,
+        # exam body, year, difficulty and the explanation students see.
+        from types import SimpleNamespace
+        from models import db, Subject, MockJAMBQuestion
+        from routes.mock_jamb import _mj_topic_tree
+        from utils.jamb_blueprint import sections_for
+        mq = None
+        if request.args.get('mock_question_id'):
+            denied = gate('mock_jamb.bank_edit_question', write=True)
+            if denied is not None:
+                return denied
+            mq = db.get_or_404(MockJAMBQuestion, request.args.get('mock_question_id', type=int))
+            if mq.mock_exam_id is not None:
+                return _denied()
+            sid = mq.subject_id
+        else:
+            denied = gate('mock_jamb.bank_add_question', write=True)
+            if denied is not None:
+                return denied
+            sid = request.args.get('subject_id', type=int)
+        subj = db.session.get(Subject, sid) if sid else None
+        a = request.args
+        mock = {'sections': sections_for(subj.name) if subj else [],
+                'passage': bool(mq.passage_id) if mq else bool(a.get('passage_id')),
+                'section': mq.section if mq else (a.get('section') or ''),
+                'exam_body': (mq.exam_body if mq else a.get('exam_body')) or 'JAMB',
+                'exam_year': mq.exam_year if mq else (a.get('exam_year') or ''),
+                'difficulty': (mq.difficulty if mq else a.get('difficulty')) or '',
+                'explanation': mq.explanation if mq else '',
+                'five': bool(mq and mq.option_e)}
+        e = SimpleNamespace(subject=subj, subject_id=sid)
+        return render_template('cbt/app_question_form.html', e=e, q=mq, sat=0, bank=True, mock=mock,
+                               math_editor=editor_config(subj.name if subj else ''),
+                               topic_tree=_mj_topic_tree(sid) if sid else [])
     if qid:
         denied = gate('cbt.edit_question', write=True)
         if denied is not None:

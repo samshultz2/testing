@@ -59,6 +59,7 @@ import { LibBooksScreen, LibBorrowerScreen, LibBorrowersScreen, LibHomeScreen, L
 import { SalesAnalyticsScreen, SalesAssetAuditScreen, SalesAssetScreen, SalesAssetsScreen, SalesCountScreen, SalesCountsScreen, SalesHistoryScreen, SalesHomeScreen, SalesMovementsScreen, SalesNewScreen, SalesProductsScreen, SalesPromosScreen, SalesPurchaseScreen, SalesPurchasesScreen, SalesReportsScreen, SalesSupplierScreen, SalesSuppliersScreen } from './src/screens/admin/SalesScreens';
 import { FinAccountingScreen, FinBatchScreen, FinBillingScreen, FinCollectionsScreen, FinDefaultersScreen, FinExpensesScreen, FinHomeScreen, FinInstallmentsScreen, FinItemsScreen, FinLedgerScreen, FinPaymentEditScreen, FinPaymentsScreen, FinRecordScreen, FinReportsScreen, FinSearchScreen, FinStatementScreen, FinStructureScreen } from './src/screens/admin/FinanceScreens';
 import { AcArmsScreen, AcAssignmentScreen, AcAssignmentsScreen, AcClassesScreen, AcCopyScreen, AcSessionFormScreen, AcSessionsScreen, AcSetupScreen, AcTermFormScreen, AcTermScreen, AcTermsScreen } from './src/screens/admin/AcademicsScreens';
+import { MockBankAnalyticsScreen, MockBankScreen, MockBankSyllabusScreen, MockNeedsImagesScreen, MockNovelChapterScreen, MockNovelScreen, MockNovelsScreen, MockReportsScreen, MockUncodedScreen } from './src/screens/exams/MockBankScreens';
 import { CbtBankImportScreen, CbtBankScreen, CbtFillFromJambScreen, CbtLabSetupScreen, CbtSettingsScreen, CbtStudentActivityScreen, CbtSubjectTopicsScreen, CbtSyllabusScreen } from './src/screens/exams/CbtBankScreens';
 import { CbtActivityScreen, CbtBankPickScreen, CbtDashboardScreen, CbtExamFormScreen, CbtExamScreen, CbtItemsScreen, CbtMonitorScreen, CbtPasswordsScreen, CbtResultsScreen, CbtReviewScreen } from './src/screens/exams/CbtScreens';
 import { ExamTimetablePasteScreen, ExamTimetableScreen, ExamTimetablesScreen } from './src/screens/exams/TimetableScreens';
@@ -397,6 +398,15 @@ function Root() {
           <Stack.Screen name="CbtSubjectTopics" component={CbtSubjectTopicsScreen} options={{ title: 'Topic mastery' }} />
           <Stack.Screen name="CbtSettings" component={CbtSettingsScreen} options={{ title: 'CBT settings' }} />
           <Stack.Screen name="CbtLabSetup" component={CbtLabSetupScreen} options={{ title: 'Exam lab setup' }} />
+          <Stack.Screen name="MockBank" component={MockBankScreen} options={{ title: 'Question bank' }} />
+          <Stack.Screen name="MockBankSyllabus" component={MockBankSyllabusScreen} options={{ title: 'JAMB syllabus' }} />
+          <Stack.Screen name="MockUncoded" component={MockUncodedScreen} options={{ title: 'Not yet coded' }} />
+          <Stack.Screen name="MockBankAnalytics" component={MockBankAnalyticsScreen} options={{ title: 'Bank analytics' }} />
+          <Stack.Screen name="MockNeedsImages" component={MockNeedsImagesScreen} options={{ title: 'Need a picture' }} />
+          <Stack.Screen name="MockReports" component={MockReportsScreen} options={{ title: "Students' reports" }} />
+          <Stack.Screen name="MockNovels" component={MockNovelsScreen} options={{ title: 'Recommended novels' }} />
+          <Stack.Screen name="MockNovel" component={MockNovelScreen} options={{ title: 'Novel' }} />
+          <Stack.Screen name="MockNovelChapter" component={MockNovelChapterScreen} options={{ title: 'Chapter' }} />
           <Stack.Screen name="CbtFillFromJamb" component={CbtFillFromJambScreen} options={{ title: 'Fill from Mock JAMB bank' }} />
           <Stack.Screen name="ReportComments" component={CommentsScreen} options={{ title: 'Comments' }} />
           <Stack.Screen name="Behaviour" component={BehaviourScreen} options={{ title: 'Behaviour' }} />
