@@ -89,9 +89,12 @@ def test_mock_waec_breakdown_selects_current_session_sitting(app):
         sess = _active_session()
         b1 = _branch('GB Delta')
         db.session.flush()
-        # 99: the page opens on the active session's highest-numbered sitting,
-        # and other tests may leave lower-numbered mocks in this session.
-        ex = MockWAECExam(name='GB Mock', exam_number=99, session_id=sess.id,
+        # The page opens on the active session's highest-numbered sitting, and
+        # other tests leave mocks (some numbered in the hundreds) in this
+        # session, so number this one above all of them.
+        top = db.session.query(db.func.max(MockWAECExam.exam_number)).filter_by(session_id=sess.id).scalar() or 0
+        num = max(99, top + 1)
+        ex = MockWAECExam(name='GB Mock', exam_number=num, session_id=sess.id,
                           exam_date=datetime.date.today(), branch_id=b1.id)
         db.session.add(ex); db.session.flush()
         s1 = _student(b1.id, 'Five')
@@ -104,7 +107,7 @@ def test_mock_waec_breakdown_selects_current_session_sitting(app):
     html = c.get('/results/subject-branch-breakdown?exam=mock_waec').get_data(as_text=True)
     assert 'GB Delta' in html
     assert 'Chemistry' in html
-    assert 'Mock 99' in html
+    assert f'Mock {num}' in html
 
 
 def test_mock_jamb_breakdown_pivots_subject_slots(app):

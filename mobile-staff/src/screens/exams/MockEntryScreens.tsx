@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, Pressable, TextInput, View } from 'react-native';
+import { Alert, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { act, useSite, withQuery } from '../../site';
-import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { GradeChip } from './ExternalScreens';
 
@@ -262,87 +262,181 @@ export function MockJambEntryScreen({ navigation, route }: any) {
   );
 }
 
-/** Mock WAEC: one subject at a time for the whole class. */
+/** Mock WAEC grid entry: every student against the chosen subjects (like the website), or one subject at a time. */
+const SHORT: Record<string, string> = { 'English Language': 'English', Mathematics: 'Maths', 'Civic Education': 'Civic', 'Further Mathematics': 'F. Maths',
+  'Computer Studies': 'Computer', 'Agricultural Science': 'Agric', 'Christian Religious Studies': 'CRS', 'Islamic Religious Studies': 'IRS',
+  'Literature in English': 'Literature', 'Technical Drawing': 'Tech. Dr.', 'Data Processing': 'Data Proc.', 'Food and Nutrition': 'Food & Nut.' };
+const shortSubj = (n: string) => SHORT[n] || (n.length > 11 ? n.slice(0, 10).trim() + '.' : n);
+const ROW_H = 58;
+const NAME_W = 132;
+const CELL_W = 92;
+
 export function MockWaecGridScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url);
   const d = p.data;
   const { notify, banner } = useNotice();
+  const [mode, setMode] = useState<'grid' | 'one'>(route.params?.subject ? 'one' : 'grid');
   const [subject, setSubject] = useState<string>(route.params?.subject || '');
+  // Edited cells only, keyed "studentId|subject"; everything else reads from the saved results.
   const [vals, setVals] = useState<Record<string, { score: string; absent: boolean }>>({});
+  const [active, setActive] = useState('');
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
-  const subjects: string[] = useMemo(() => {
-    const cols = (d?.subjects || []).map((x: any) => x.name);
-    return subject && !cols.includes(subject) ? [...cols, subject] : cols;
-  }, [d, subject]);
-  useEffect(() => { if (d && !subject && subjects.length) setSubject(subjects[0]); }, [d]); // eslint-disable-line
-  useEffect(() => {
-    if (!d || !subject) return;
-    const v: Record<string, any> = {};
-    (d.students || []).forEach((x: any) => {
-      const c = d.cells?.[String(x.id)]?.[subject];
-      v[x.id] = { score: c && c.score != null ? String(c.score) : '', absent: !!c?.absent };
-    });
-    setVals(v);
-  }, [d, subject]);
-  const slug = (n: string) => (d?.subjects || []).find((x: any) => x.name === n)?.slug || n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const changed = (d?.students || []).filter((x: any) => {
-    const c = d.cells?.[String(x.id)]?.[subject]; const v = vals[x.id];
-    if (!v) return false;
-    return v.absent !== !!c?.absent || (!v.absent && v.score !== (c && c.score != null ? String(c.score) : ''));
+  const [pick, setPick] = useState<string[] | null>(null);
+  const cols: string[] = useMemo(() => (d?.subjects || []).map((x: any) => x.name), [d]);
+  const subjects: string[] = useMemo(() => (subject && !cols.includes(subject) ? [...cols, subject] : cols), [cols, subject]);
+  useEffect(() => { if (d && !subject && cols.length) setSubject(cols[0]); }, [d]); // eslint-disable-line
+  useEffect(() => { setVals({}); setActive(''); }, [d]);
+  const saved = (id: any, sj: string) => {
+    const c = d?.cells?.[String(id)]?.[sj];
+    return { score: c && c.score != null ? String(c.score) : '', absent: !!c?.absent };
+  };
+  const get = (id: any, sj: string) => vals[`${id}|${sj}`] || saved(id, sj);
+  const put = (id: any, sj: string, v: { score: string; absent: boolean }) => setVals((o) => ({ ...o, [`${id}|${sj}`]: v }));
+  const changes = Object.entries(vals).filter(([k, v]) => {
+    const [id, sj] = k.split('|'); const o = saved(id, sj);
+    return v.absent !== o.absent || (!v.absent && v.score !== o.score);
   });
-  const cleared = changed.filter((x: any) => !vals[x.id].absent && vals[x.id].score === '').length;
-  const shown = (d?.students || []).filter((x: any) => !q.trim() || `${x.name} ${x.student_id}`.toLowerCase().includes(q.trim().toLowerCase()));
-  const filled = (d?.students || []).filter((x: any) => vals[x.id]?.absent || vals[x.id]?.score !== '').length;
+  const cleared = changes.filter(([, v]) => !v.absent && v.score === '').length;
+  const students: any[] = d?.students || [];
+  const shown = students.filter((x: any) => !q.trim() || `${x.name} ${x.student_id}`.toLowerCase().includes(q.trim().toLowerCase()));
+  const filledIn = (sj: string) => students.filter((x: any) => { const v = get(x.id, sj); return v.absent || v.score !== ''; }).length;
+  const slug = (n: string) => (d?.subjects || []).find((x: any) => x.name === n)?.slug || n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const save = async () => {
-    if (!changed.length) return notify('info', 'Nothing has changed.');
-    if ((d.students || []).some((x: any) => Number(vals[x.id]?.score) > 100)) return notify('error', 'Scores are out of 100.');
-    const f: Record<string, any> = { action: 'save', col: [subject] };
-    const sl = slug(subject);
-    changed.forEach((x: any) => {
-      const v = vals[x.id];
-      if (v.absent) f[`absent_${x.id}_${sl}`] = 'on'; else if (v.score !== '') f[`score_${x.id}_${sl}`] = v.score;
+    if (!changes.length) return notify('info', 'Nothing has changed.');
+    if (changes.some(([, v]) => !v.absent && Number(v.score) > 100)) return notify('error', 'Scores are out of 100.');
+    const used = new Set<string>(cols);
+    const f: Record<string, any> = { action: 'save' };
+    changes.forEach(([k, v]) => {
+      const [id, sj] = k.split('|'); used.add(sj);
+      if (v.absent) f[`absent_${id}_${slug(sj)}`] = 'on'; else if (v.score !== '') f[`score_${id}_${slug(sj)}`] = v.score;
     });
+    f.col = [...used];
     setBusy(true);
     const r = await act(d.submit_url, f);
     setBusy(false);
     if (!r.ok) return notify('error', r.error || 'Not saved.');
-    notify(cleared ? 'warn' : 'success', `${r.message || 'Saved.'}${cleared ? ` Cleared boxes were left as they were — remove a subject from the student's page.` : ''}`);
+    notify(cleared ? 'warn' : 'success', `${r.message || 'Saved.'}${cleared ? ' Cleared boxes were left as they were — remove a subject from the student\'s page.' : ''}`);
     p.refresh();
+  };
+  // Enter moves down to the next student in the same subject, like the website grid.
+  const next = (id: any, sj: string) => {
+    const i = shown.findIndex((x: any) => x.id === id);
+    const nx = shown[i + 1];
+    setActive(nx ? `${nx.id}|${sj}` : '');
+  };
+  const cell = (x: any, sj: string, wide?: boolean) => {
+    const k = `${x.id}|${sj}`; const v = get(x.id, sj);
+    const g = v.absent ? 'ABS' : waecGrade(v.score);
+    const bad = !v.absent && Number(v.score) > 100;
+    const dirty = !!vals[k] && (vals[k].absent !== saved(x.id, sj).absent || (!vals[k].absent && vals[k].score !== saved(x.id, sj).score));
+    return (
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+        {active === k && !v.absent ? (
+          <TextInput autoFocus value={v.score} onChangeText={(t) => put(x.id, sj, { score: digits(t), absent: false })} keyboardType="number-pad"
+            returnKeyType="next" blurOnSubmit={false} onSubmitEditing={() => next(x.id, sj)} onBlur={() => setActive((a) => (a === k ? '' : a))}
+            accessibilityLabel={`${x.name} ${sj} score`} placeholder="–" placeholderTextColor={C.faint}
+            style={[s.inputWrap, { width: wide ? 64 : 46, minHeight: 40, fontSize: 16, textAlign: 'center', paddingHorizontal: 4, color: C.ink, borderColor: bad ? C.bad : C.brand }]} />
+        ) : (
+          <Pressable onPress={() => !v.absent && setActive(k)} accessibilityLabel={`${x.name} ${sj} score ${v.absent ? 'absent' : v.score || 'blank'}`}
+            style={{ width: wide ? 64 : 46, height: 40, borderRadius: 10, borderWidth: 1, borderColor: bad ? C.bad : dirty ? C.brand : C.line,
+              backgroundColor: v.absent ? '#f8fafc' : dirty ? '#eef2ff' : '#fff', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 16, fontWeight: '700', color: v.absent ? C.faint : C.ink }}>{v.absent ? '' : v.score || '–'}</Text>
+          </Pressable>
+        )}
+        <View style={{ alignItems: 'center', gap: 3 }}>
+          {g && !v.absent ? <Text style={{ fontSize: 11, fontWeight: '800', color: C.slate }}>{g}</Text> : null}
+          <Pressable onPress={() => { put(x.id, sj, { score: v.absent ? '' : v.score, absent: !v.absent }); if (active === k) setActive(''); }} hitSlop={4}
+            accessibilityRole="checkbox" accessibilityLabel={`${x.name} absent for ${sj}`} accessibilityState={{ checked: v.absent }}
+            style={{ paddingHorizontal: 6, height: g && !v.absent ? 20 : 30, borderRadius: 7, justifyContent: 'center', backgroundColor: v.absent ? '#fee2e2' : '#f1f5f9' }}>
+            <Text style={{ fontWeight: '800', fontSize: 10.5, color: v.absent ? C.bad : C.muted }}>AB</Text>
+          </Pressable>
+        </View>
+      </View>
+    );
   };
   return (
     <PageView p={p}>{() => (
       <>
-        <Head title="Enter by subject" sub={`${d.exam?.display_name} · ${filled} of ${d.students?.length || 0} have ${subject || 'a score'}`} />
+        <Head title="Enter results" sub={`${d.exam?.display_name} · ${students.length} students · ${cols.length} subjects`}
+          right={<ActionMenu items={[{ icon: 'albums-outline', label: 'Choose subjects', onPress: () => setPick(cols) }]} />} />
         {banner}
-        <Select label="Subject" value={subject} options={[...subjects, ...(d.all_subjects || []).filter((n: string) => !subjects.includes(n))].map((n: string) => ({
-          value: n, label: n, sub: subjects.includes(n) ? undefined : 'Not entered yet' }))}
-          onChange={(v) => { if (changed.length) notify('warn', 'Unsaved scores were dropped.'); setSubject(v); }} />
+        <Seg value={mode} onChange={(v) => { setActive(''); setMode(v); }} options={[{ value: 'grid', label: 'Whole grid' }, { value: 'one', label: 'One subject' }]} />
+        {mode === 'one' ? (
+          <Select label="Subject" value={subject} options={[...subjects, ...(d.all_subjects || []).filter((n: string) => !subjects.includes(n))].map((n: string) => ({
+            value: n, label: n, sub: subjects.includes(n) ? `${filledIn(n)} of ${students.length} entered` : 'Not entered yet' }))}
+            onChange={(v) => { setActive(''); setSubject(v); }} />
+        ) : null}
         <Search value={q} onChange={setQ} placeholder="Find a student" />
-        {shown.map((x: any) => {
-          const v = vals[x.id] || { score: '', absent: false };
-          const g = v.absent ? 'ABS' : waecGrade(v.score);
-          return (
-            <View key={x.id} style={[s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }]}>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{x.name}</Text>
-                <Text style={{ color: C.muted, fontSize: 12 }}>{x.student_id}{x.stream ? ` · ${x.stream}` : ''}</Text>
+        {mode === 'grid' && students.length ? (
+          <View style={[s.card, { padding: 0, flexDirection: 'row', overflow: 'hidden' }]}>
+            <View style={{ width: NAME_W, borderRightWidth: 1, borderRightColor: C.line }}>
+              <View style={{ height: 46, justifyContent: 'flex-end', paddingHorizontal: 10, paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: C.line }}>
+                <Text style={{ fontSize: 11, fontWeight: '800', color: C.muted }}>STUDENT</Text>
               </View>
-              {g ? <View style={{ marginRight: 8 }}><GradeChip g={g} /></View> : null}
-              <NumBox value={v.absent ? '' : v.score} onChange={(t) => setVals({ ...vals, [x.id]: { score: t, absent: false } })} label={`${x.name} ${subject} score`}
-                placeholder={v.absent ? 'ABS' : '–'} bad={Number(v.score) > 100} width={64} editable={!v.absent} />
-              <Pressable onPress={() => setVals({ ...vals, [x.id]: { score: v.absent ? '' : v.score, absent: !v.absent } })} hitSlop={6}
-                accessibilityLabel={`${x.name} absent`} accessibilityState={{ checked: v.absent }}
-                style={{ marginLeft: 8, paddingHorizontal: 9, height: 44, borderRadius: 10, justifyContent: 'center', backgroundColor: v.absent ? '#fee2e2' : '#f1f5f9' }}>
-                <Text style={{ fontWeight: '800', fontSize: 12, color: v.absent ? C.bad : C.muted }}>ABS</Text>
-              </Pressable>
+              {shown.map((x: any, i: number) => (
+                <View key={x.id} style={{ height: ROW_H, justifyContent: 'center', paddingHorizontal: 10, borderBottomWidth: 1, borderBottomColor: '#eef2f7', backgroundColor: i % 2 ? '#fafbfd' : '#fff' }}>
+                  <Text style={{ fontWeight: '700', color: C.ink, fontSize: 13 }} numberOfLines={2}>{x.name}</Text>
+                  {x.student_id ? <Text style={{ color: C.muted, fontSize: 11 }} numberOfLines={1}>{x.student_id}</Text> : null}
+                </View>
+              ))}
             </View>
-          );
-        })}
-        {!(d.students || []).length ? <Blank icon="people-outline" title="No SSS3 students" text="Mock WAEC results are entered for SSS3 students." /> : null}
-        <SaveBar text={`${changed.length} change${changed.length === 1 ? '' : 's'}`} sub={`${subject} · blank boxes are left as they are`}>
-          <Button title="Save" icon="save" busy={busy} onPress={save} style={{ minHeight: 46 }} />
+            <ScrollView horizontal keyboardShouldPersistTaps="handled" showsHorizontalScrollIndicator>
+              <View>
+                <View style={{ flexDirection: 'row', height: 46, borderBottomWidth: 1, borderBottomColor: C.line }}>
+                  {cols.map((sj) => (
+                    <Pressable key={sj} onPress={() => { setSubject(sj); setMode('one'); }} accessibilityLabel={`${sj}: enter one subject`}
+                      style={{ width: CELL_W, paddingHorizontal: 8, justifyContent: 'flex-end', paddingBottom: 6 }}>
+                      <Text style={{ fontSize: 12, fontWeight: '800', color: C.slate }} numberOfLines={1}>{shortSubj(sj)}</Text>
+                      <Text style={{ fontSize: 10.5, color: C.muted }}>{filledIn(sj)}/{students.length}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+                {shown.map((x: any, i: number) => (
+                  <View key={x.id} style={{ flexDirection: 'row', height: ROW_H, borderBottomWidth: 1, borderBottomColor: '#eef2f7', backgroundColor: i % 2 ? '#fafbfd' : '#fff' }}>
+                    {cols.map((sj) => <View key={sj} style={{ width: CELL_W, paddingHorizontal: 8, justifyContent: 'center' }}>{cell(x, sj)}</View>)}
+                  </View>
+                ))}
+              </View>
+            </ScrollView>
+          </View>
+        ) : null}
+        {mode === 'grid' && students.length && !shown.length ? <Text style={{ color: C.muted, textAlign: 'center' }}>No student matches.</Text> : null}
+        {mode === 'one' && subject ? shown.map((x: any) => (
+          <View key={x.id} style={[s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }]}>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{x.name}</Text>
+              <Text style={{ color: C.muted, fontSize: 12 }}>{x.student_id}{x.stream ? ` · ${x.stream}` : ''}</Text>
+            </View>
+            {cell(x, subject, true)}
+          </View>
+        )) : null}
+        {!students.length ? <Blank icon="people-outline" title="No SSS3 students" text="Set up the SSS3 class for the active term to enter results." /> : null}
+        <SaveBar text={`${changes.length} change${changes.length === 1 ? '' : 's'}`} sub="Tap a box to type · Enter goes to the next student · blank boxes stay as they are · AB = absent">
+          <Button title="Save all" icon="save" busy={busy} onPress={save} style={{ minHeight: 46 }} />
         </SaveBar>
+        <Sheet open={!!pick} title="Subjects in the grid" onClose={() => setPick(null)}>
+          <View style={{ flexDirection: 'row', gap: 16, marginBottom: 4 }}>
+            <Pressable onPress={() => setPick([...(d.all_subjects || [])])}><Text style={{ color: C.brand, fontWeight: '700' }}>Select all</Text></Pressable>
+            <Pressable onPress={() => setPick([])}><Text style={{ color: C.brand, fontWeight: '700' }}>Clear</Text></Pressable>
+          </View>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginVertical: 6 }}>
+            {(d.all_subjects || []).map((n: string) => {
+              const on = (pick || []).includes(n);
+              return (
+                <Pressable key={n} accessibilityRole="checkbox" accessibilityState={{ checked: on }} onPress={() => setPick(on ? (pick || []).filter((x) => x !== n) : [...(pick || []), n])}
+                  style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: on ? C.brand : C.line, backgroundColor: on ? C.brand : '#fff' }}>
+                  <Text style={{ fontSize: 13, color: on ? '#fff' : C.slate, fontWeight: on ? '700' : '400' }}>{n}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          <Button title="Show subjects" disabled={!(pick || []).length} onPress={() => {
+            if (changes.length) notify('warn', 'Unsaved scores were dropped.');
+            const base = String(route.params?.url || '').split('?')[0];
+            p.goUrl(withQuery(base, { col: pick })); setPick(null);
+          }} style={{ marginTop: 10 }} />
+        </Sheet>
       </>
     )}</PageView>
   );

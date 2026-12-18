@@ -296,9 +296,12 @@ def test_score_entry_exposes_blank_sheet_link(app):
 
 
 def _pdf_text(data):
-    import fitz
+    """The PDF's text with all whitespace removed: a narrow column wraps a
+    header like "P.E/M.E" over two lines, and how narrow depends on how many
+    assessment types other tests in the session have added."""
+    import fitz, re
     with fitz.open(stream=data, filetype='pdf') as doc:
-        return ' '.join(p.get_text() for p in doc)
+        return re.sub(r'\s+', '', ''.join(p.get_text() for p in doc))
 
 
 def test_blank_sheet_only_has_the_subjects_own_columns(app):

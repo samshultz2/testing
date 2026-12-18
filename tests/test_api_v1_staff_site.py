@@ -927,6 +927,26 @@ def test_site_mock_entry_through_the_app(client, school, app):
         bio = rows['Biology'].id
     assert client.post(S + '/mock-waec/exam/%d/student/%d/edit' % (eid, sid), headers=h, data={'delete_id': bio}).get_json()['ok']
     assert client.get(S + '/mock-waec/exam/%d/to-term-results' % eid, headers=h).get_json()['page'] == 'to_term'
+    # Grid with chosen subject columns, and a save across two subjects at once.
+    grid = client.get(S + '/mock-waec/exam/%d/grid?col=Mathematics&col=Physics' % eid, headers=h).get_json()
+    assert [x['name'] for x in grid['subjects']] == ['Mathematics', 'Physics']
+    assert client.post(S + '/mock-waec/exam/%d/grid' % eid, headers=h,
+                       data={'action': 'save', 'col': ['Mathematics', 'Physics'], 'score_%d_mathematics' % sid: '66',
+                             'absent_%d_physics' % sid: 'on'}).get_json()['ok']
+    with app.app_context():
+        rows = {r.subject: r for r in MockWAECResult.query.filter_by(mock_exam_id=eid, student_id=sid)}
+        assert rows['Mathematics'].score == 66 and rows['Physics'].is_absent
+    # The PDF print options pages, the same as the website's.
+    bp = client.get(S + '/mock-waec/exam/%d/broadsheet/print' % eid, headers=h).get_json()
+    assert bp['show_orient'] and bp['show_size'] and bp['show_cols'] and bp['show_layout_mode'] and bp['show_names']
+    assert bp['pdf_url'].endswith('/broadsheet.pdf') and bp['xlsx_url'].endswith('/broadsheet/export')
+    assert {'row_total', 'row_sat', 'summary', 'position'} <= {o[0] for o in bp['options']}
+    blank = client.get(S + '/mock-waec/exam/%d/broadsheet/blank' % eid, headers=h).get_json()
+    assert blank['subject_choices'] and blank['pdf_url'].endswith('/broadsheet/blank.pdf')
+    slips = client.get(S + '/mock-waec/exam/%d/slips' % eid, headers=h).get_json()
+    assert slips['show_theme'] and slips['show_signers'] and any(len(o) > 3 and o[3] == 'modern' for o in slips['options'])
+    one = client.get(S + '/mock-waec/exam/%d/student/%d/slip' % (eid, sid), headers=h).get_json()
+    assert one['pdf_url'].endswith('/slip.pdf')
     assert client.post(S + '/mock-waec/exam/%d/delete' % eid, headers=h).get_json()['ok']
     with app.app_context():
         assert MockWAECResult.query.filter_by(mock_exam_id=eid).count() == 0
