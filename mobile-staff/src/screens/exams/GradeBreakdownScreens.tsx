@@ -8,6 +8,7 @@ import { ActionMenu, Badge, Blank, Check, Head, PageView, SaveBar, Search, Seg, 
 import { Button, C, Icon, s, Text } from '../../ui';
 import { GRADE_COL, Panel } from '../results/charts';
 import { Chip, PdfPreview } from '../PdfOptionsScreen';
+import { cameraAllowed } from '../../camera';
 
 /* Grade breakdown (the website's /results/subject-branch-breakdown): for
  * WAEC, JAMB, Mock WAEC or Mock JAMB, the share of candidates in each grade
@@ -386,8 +387,7 @@ export function GradeDistImportScreen({ navigation, route }: any) {
         const bad = check(); if (bad) return notify('error', bad);
         let file: any = null;
         if (kind === 'camera') {
-          const perm = await ImagePicker.requestCameraPermissionsAsync();
-          if (!perm.granted) return notify('error', 'Allow camera access to photograph the report.');
+          if (!(await cameraAllowed('photograph the report'))) return;
           const r = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.85 });
           if (r.canceled || !r.assets?.[0]) return;
           const a: any = r.assets[0];

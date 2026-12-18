@@ -10,6 +10,7 @@ import { Panel } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
 import { F2 } from './AdmissionsScreens';
 import { useRefocus } from './HrScreens';
+import { cameraAllowed } from '../../camera';
 
 /* Calendar & events: the month calendar with each day's events, the agenda
  * list with filters, adding, editing, duplicating and deleting events, and
@@ -330,8 +331,10 @@ export function EvImportScreen({ navigation, route }: any) {
       const a: any = r.assets[0];
       return read({ uri: a.uri, name: a.name || 'calendar', mimeType: a.mimeType, file: a.file });
     }
-    const perm = kind === 'camera' ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) { notify('error', kind === 'camera' ? 'Allow the camera to take a photo.' : 'Allow access to your photos.'); return; }
+    if (kind === 'camera') { if (!(await cameraAllowed())) return; } else {
+      const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!perm.granted) { notify('error', 'Allow access to your photos.'); return; }
+    }
     const r = kind === 'camera'
       ? await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.85 })
       : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.85 });

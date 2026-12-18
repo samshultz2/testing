@@ -6,6 +6,7 @@ import * as Clipboard from 'expo-clipboard';
 import { act, download, upload, useSite, withQuery as withParams } from '../../site';
 import { Banner, Blank, Head, PageView, SaveBar, Seg, Select, Tiles, useNotice } from '../../kit';
 import { Button, C, Icon, IconBox, IconName, s, Text, Tint } from '../../ui';
+import { cameraAllowed } from '../../camera';
 
 /* Score imports: fill a subject's scores from an Excel template, a photo or
  * PDF of the score sheet, a pasted table, a subject sheet with CA columns, or
@@ -156,8 +157,7 @@ export function ScoreImportScreen({ navigation, route }: any) {
     got(await upload(withParams(p.url.split('?')[0], ctx), file, ctx), what);
   };
   const photo = async () => {
-    const perm = await ImagePicker.requestCameraPermissionsAsync();
-    if (!perm.granted) return notify('error', 'Allow camera access to photograph the sheet.');
+    if (!(await cameraAllowed('photograph the sheet'))) return;
     const r = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.8 });
     if (r.canceled || !r.assets?.[0]) return;
     const a: any = r.assets[0];

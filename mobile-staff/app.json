@@ -2,7 +2,7 @@
   "expo": {
     "name": "EduSyncra Staff",
     "slug": "edusyncra-staff",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "runtimeVersion": "1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -22,7 +22,7 @@
     },
     "android": {
       "package": "com.edusyncra.staff",
-      "versionCode": 4,
+      "versionCode": 5,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1E1B4B"
@@ -30,14 +30,14 @@
       "edgeToEdgeEnabled": true,
       "allowBackup": false,
       "permissions": [
-        "android.permission.INTERNET"
+        "android.permission.INTERNET",
+        "android.permission.CAMERA"
       ],
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.CAMERA"
+        "android.permission.WRITE_EXTERNAL_STORAGE"
       ]
     },
     "web": {
@@ -52,7 +52,7 @@
         "expo-image-picker",
         {
           "photosPermission": "EduSyncra Staff uses your photos to read score sheets you choose.",
-          "cameraPermission": "EduSyncra Staff uses the camera to photograph score sheets.",
+          "cameraPermission": "EduSyncra Staff uses the camera for passport photos and to photograph score sheets and results.",
           "microphonePermission": false
         }
       ],

@@ -7,6 +7,7 @@ import { Badge, Banner, Blank, Check, Head, PageView, SaveBar, Seg, Select, Tile
 import { Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { Cols, HBars, LineChart, Panel, StackBar, GRADE_COL } from '../results/charts';
 import { GradeChip } from './ExternalScreens';
+import { cameraAllowed } from '../../camera';
 
 /* WAEC / NECO / JAMB entry tools beyond one-student-at-a-time: quick entry
  * for many students, reading a pasted or photographed result, importing a
@@ -158,8 +159,7 @@ export function ExamReadScreen({ navigation, route }: any) {
   const scan = async (how: 'camera' | 'file') => {
     let file: any = null;
     if (how === 'camera') {
-      const perm = await ImagePicker.requestCameraPermissionsAsync();
-      if (!perm.granted) return notify('error', 'Allow camera access to photograph the result.');
+      if (!(await cameraAllowed('photograph the result'))) return;
       const r = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.85 });
       if (r.canceled || !r.assets?.[0]) return;
       const a: any = r.assets[0];

@@ -1,12 +1,12 @@
 {
- "id": "35b21e1f-e231-74f7-7525-514b2264fbe2",
+ "id": "30db4f41-a81e-9040-0fa8-76921dd67445",
  "runtimeVersion": "1",
- "createdAt": "2026-12-18T17:58:44.000Z",
- "appVersion": "1.2.0",
+ "createdAt": "2026-12-18T18:15:41.000Z",
+ "appVersion": "1.2.1",
  "launchAsset": {
-  "path": "_expo/static/js/android/index-7dbda0809a04d2caed015baf79a602d4.hbc",
-  "hash": "5xkNwl_pp3Q1XP0dY9y-XCxNd1h1-16cHVA1lUq3o6M",
-  "key": "4d3a18c8e4dd3e3a29d520fa1bed7f83",
+  "path": "_expo/static/js/android/index-76b0d3c76dee209ffb96f8a49c94438f.hbc",
+  "hash": "qxxbKuQ114s7BAL3tV1CZ7ITW0CXBI172_o1pGdPWv0",
+  "key": "87d5bcc689dbea4cf701d9d0d609f368",
   "contentType": "application/javascript",
   "fileExtension": ".hbc"
  },
@@ -205,7 +205,7 @@
   "expoClient": {
    "name": "EduSyncra Staff",
    "slug": "edusyncra-staff",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "runtimeVersion": "1",
    "orientation": "portrait",
    "icon": "./assets/icon.png",
@@ -225,7 +225,7 @@
    },
    "android": {
     "package": "com.edusyncra.staff",
-    "versionCode": 4,
+    "versionCode": 5,
     "adaptiveIcon": {
      "foregroundImage": "./assets/adaptive-icon.png",
      "backgroundColor": "#1E1B4B"
@@ -233,14 +233,14 @@
     "edgeToEdgeEnabled": true,
     "allowBackup": false,
     "permissions": [
-     "android.permission.INTERNET"
+     "android.permission.INTERNET",
+     "android.permission.CAMERA"
     ],
     "blockedPermissions": [
      "android.permission.RECORD_AUDIO",
      "android.permission.SYSTEM_ALERT_WINDOW",
      "android.permission.READ_EXTERNAL_STORAGE",
-     "android.permission.WRITE_EXTERNAL_STORAGE",
-     "android.permission.CAMERA"
+     "android.permission.WRITE_EXTERNAL_STORAGE"
     ]
    },
    "web": {
@@ -255,7 +255,7 @@
      "expo-image-picker",
      {
       "photosPermission": "EduSyncra Staff uses your photos to read score sheets you choose.",
-      "cameraPermission": "EduSyncra Staff uses the camera to photograph score sheets.",
+      "cameraPermission": "EduSyncra Staff uses the camera for passport photos and to photograph score sheets and results.",
       "microphonePermission": false
      }
     ],

@@ -10,6 +10,7 @@ import { act } from '../../site';
 import { Banner, SaveBar, Select } from '../../kit';
 import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Screen, Text } from '../../ui';
 import { ChoiceChips, DateParts, initialsOf, opts } from './common';
+import { cameraAllowed } from '../../camera';
 
 const WAEC_MAX = 9;
 const JAMB_MAX = 4;
@@ -103,8 +104,10 @@ export default function StudentFormScreen({ route, navigation }: any) {
   };
 
   const pickPhoto = async (camera: boolean) => {
-    const perm = camera ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) { setErr(camera ? 'Allow the camera to take a passport photo.' : 'Allow photo access to choose a passport photo.'); return; }
+    if (camera) { if (!(await cameraAllowed('take a passport photo'))) return; } else {
+      const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!perm.granted) { setErr('Allow photo access to choose a passport photo.'); return; }
+    }
     const o: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], allowsEditing: true, aspect: [3, 4], quality: 0.6, base64: true };
     const r = camera ? await ImagePicker.launchCameraAsync(o) : await ImagePicker.launchImageLibraryAsync(o);
     if (r.canceled || !r.assets?.[0]) return;
