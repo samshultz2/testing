@@ -41,6 +41,7 @@ import { AnalyticsHubScreen, ExamAspirationsScreen, ExamByClassScreen, ExamCutof
 import { ExamReportScreen } from './src/screens/exams/ExamReportScreen';
 import { MockDeepScreen, MockHubScreen, MockItemsScreen, MockJambAnalyticsScreen, MockJambExamScreen, MockJambStudentScreen, MockMasteryScreen, MockTrendsScreen, MockValidationScreen, MockWaecAnalyticsScreen, MockWaecBroadsheetScreen, MockWaecExamScreen, MockWaecStudentScreen, MockWaecSubjectScreen } from './src/screens/exams/MockScreens';
 import { PdfOptionsScreen } from './src/screens/PdfOptionsScreen';
+import { BroadsheetPrintScreen } from './src/screens/exams/BroadsheetPrintScreen';
 import { MockExamFormScreen, MockJambEntryScreen, MockToTermScreen, MockWaecEntryHubScreen, MockWaecGridScreen, MockWaecPasteScreen, MockWaecStudentEntryScreen } from './src/screens/exams/MockEntryScreens';
 import { BoardAnalyticsScreen, ExamImportScreen, ExamQuickScreen, ExamReadScreen } from './src/screens/exams/ExamToolsScreens';
 import { AdmApplicantScreen, AdmApplicantsScreen, AdmDashboardScreen, AdmFormScreen } from './src/screens/admin/AdmissionsScreens';
@@ -344,6 +345,7 @@ function Root() {
           <Stack.Screen name="BoardAnalytics" component={BoardAnalyticsScreen} options={{ title: 'Analysis' }} />
           <Stack.Screen name="MockExamForm" component={MockExamFormScreen} options={{ title: 'Mock exam' }} />
           <Stack.Screen name="MockJambEntry" component={MockJambEntryScreen} options={{ title: 'Enter Mock JAMB scores' }} />
+          <Stack.Screen name="BroadsheetPrint" component={BroadsheetPrintScreen} options={{ title: 'Print broadsheet' }} />
           <Stack.Screen name="PdfOptions" component={PdfOptionsScreen} options={{ title: 'Print options' }} />
           <Stack.Screen name="MockWaecGrid" component={MockWaecGridScreen} options={{ title: 'Grid entry' }} />
           <Stack.Screen name="MockWaecEntryHub" component={MockWaecEntryHubScreen} options={{ title: 'Enter by student' }} />

@@ -973,6 +973,7 @@ export function WaecBroadsheetScreen({ navigation, route }: any) {
         <>
           <Head title={`${BN} broadsheet`} sub={`${bs.exam_year || d.selected_year} · ${bs.school?.students || 0} candidates`}
             right={<ActionMenu items={[
+              { icon: 'print-outline', label: 'Print / download (with preview)', onPress: () => navigation.navigate('BroadsheetPrint', { url: withQuery(`${R}/${bd}/broadsheet`, { year: d.selected_year }) }) },
               { icon: 'document-outline', label: 'PDF', onPress: () => download(withQuery(`${R}/${bd}/broadsheet.pdf`, { year: d.selected_year }), `${BN} broadsheet`) },
               { icon: 'grid-outline', label: 'Excel', onPress: () => download(withQuery(`${R}/${bd}/broadsheet/export`, { year: d.selected_year }), `${BN} broadsheet`) },
             ]} />} />

@@ -27,7 +27,7 @@ const SIGNERS = [
 const THEMES = ['classic', 'modern', 'profile', 'transcript'];
 const NAMES = [{ value: 'surname', label: 'Surname' }, { value: 'first', label: 'First name' }, { value: 'middle', label: 'Middle name' }];
 
-function Chip({ on, label, onPress }: { on: boolean; label: string; onPress: () => void }) {
+export function Chip({ on, label, onPress }: { on: boolean; label: string; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="checkbox" accessibilityState={{ checked: on }}
       style={{ paddingHorizontal: 13, paddingVertical: 8, borderRadius: 999, borderWidth: 1.5, borderColor: on ? C.brand : C.line, backgroundColor: on ? '#eef2ff' : '#fff' }}>
@@ -51,7 +51,7 @@ function Section({ title, right, children }: { title: string; right?: string; ch
 /** Live preview of the PDF with the current choices, drawn by the server one
  *  page at a time. It waits a moment after the last change before redrawing,
  *  and opens full screen (with zoom) on tap. */
-function PdfPreview({ url }: { url: string }) {
+export function PdfPreview({ url }: { url: string }) {
   const [key, setKey] = useState(url);
   const [info, setInfo] = useState<{ pages: number; ratio: number } | null>(null);
   const [err, setErr] = useState('');
