@@ -21,8 +21,7 @@ def test_alternate_form_roundtrip():
 def _mute_all_sources(monkeypatch, **overrides):
     """Stub every source _sources() tries to a no-hit, except the ones named
     in ``overrides`` (source function name -> replacement callable)."""
-    for name in ('_from_openlibrary', '_from_google', '_from_openlibrary_search',
-                '_from_archive_org', '_from_crossref', '_from_isbndb'):
+    for name in il.SOURCE_NAMES:
         monkeypatch.setattr(il, name, overrides.get(name, lambda isbn: None))
 
 

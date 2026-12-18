@@ -1557,3 +1557,27 @@ def test_site_smaller_tools_through_the_app(client, school, app):
     keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
     assert {'study_groups', 'waec_verify', 'stu_dups', 'stu_move', 'exam_subjects', 'perf', 'adm_data',
             'exam_numbers', 'doc_designs', 'hr_checkin', 'hr_qr', 'tt_designer'} <= keys
+
+
+def test_site_book_finder_through_the_app(client, school, monkeypatch):
+    """The app's book form: ISBN lookup and photo reading go through the proxy."""
+    import io
+    import json
+    from types import SimpleNamespace as NS
+    import utils.book_finder as bf
+    import utils.isbn_lookup as il
+    for name in il.SOURCE_NAMES:
+        monkeypatch.setattr(il, name, lambda isbn: None)
+    monkeypatch.setattr(il, '_from_openlibrary', lambda isbn: {'title': 'App Book', 'source': 'Open Library'})
+    h = _hdr(client, 'sapp_admin')
+    j = client.get('/api/v1/staff/site/library/api/isbn-lookup?isbn=9780306406157&ai=off', headers=h).get_json()
+    assert j['found'] and j['book']['title'] == 'App Book'
+    d = client.get('/api/v1/staff/site/library/books/add', headers=h).get_json()
+    assert 'book_photo' in d['urls'] and 'book_ai' in d
+    monkeypatch.setattr(bf, 'ai_available', lambda: True)
+    rec = {'readable': True, 'found': True, 'title': 'Photo Book', 'isbn13': '', 'isbn10': ''}
+    fake = NS(create=lambda **kw: NS(stop_reason='end_turn', content=[NS(type='text', text=json.dumps(rec))]))
+    monkeypatch.setattr(bf, '_client', lambda: NS(messages=fake, beta=NS(messages=fake)))
+    r = client.post('/api/v1/staff/site/library/api/book-photo', headers=h,
+                    data={'photo': (io.BytesIO(b'\xff\xd8not-really'), 'b.jpg')}, content_type='multipart/form-data')
+    assert r.status_code == 200 and r.get_json()['book']['title'] == 'Photo Book'

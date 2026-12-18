@@ -73,9 +73,10 @@ cryptography==49.0.0
 # Dev/test
 pytest==9.0.3          # 8.3.3 -> CVE-2025-71176
 
-# Optional: enables the Claude-vision OCR fallback (set OCR_VISION_FALLBACK=1 and
-# ANTHROPIC_API_KEY). Not required for the default Tesseract OCR.
-# anthropic==0.69.0
+# Claude: the AI book finder (web search for ISBNs no catalogue has, reading
+# book photos) and the optional vision OCR fallback (OCR_VISION_FALLBACK=1).
+# Both switch themselves off until ANTHROPIC_API_KEY is set.
+anthropic==2.23.0
 
 # Optional: enables offline, no-key local topic tagging of the Mock-JAMB bank
 # (utils/mock_bank_local_tag.py). Pulls in torch (CPU) and numpy; the ~90MB model

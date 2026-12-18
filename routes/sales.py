@@ -27,6 +27,7 @@ from utils.branch_scope import scope_query, branch_for_new, can_access_branch
 from utils import timeutil
 from utils.helpers import get_active_term, get_active_session, parse_date
 from utils.search import like_term
+from utils.security import rate_limited
 from utils.web_exports import xlsx_response, csv_response, formula_guard
 from utils.results_analytics_org import SECTION_LABELS, _section_label
 
@@ -219,18 +220,13 @@ def _apply_product_fields(p, form, is_new=False):
         p.opening_stock = p.stock_qty or 0
 
 
-@sales_bp.route('/api/isbn-lookup')
-@login_required
-def product_isbn_lookup():
-    """Auto-fill a bookshop product from an ISBN (typed or scanned), and flag any
-    existing product with the same barcode/name so stock can be topped up instead
-    of duplicated — the same flow as the library catalogue."""
-    from utils.isbn_lookup import lookup_isbn, normalise_isbn
-    raw = request.args.get('isbn') or ''
-    isbn = normalise_isbn(raw)
-    if not isbn:
-        return jsonify({'error': 'Enter a 10- or 13-digit ISBN.'}), 400
-    meta = lookup_isbn(isbn)
+def _book_product_reply(res):
+    """``book_finder`` result -> a bookshop product to pre-fill, plus any
+    existing product with the same barcode/name so stock can be topped up."""
+    meta = res.get('book') or None
+    parsed = res.get('parsed') or {}
+    isbn = (meta or {}).get('isbn') or parsed.get('isbn') or ''
+    code = isbn or parsed.get('code') or ''
     product = None
     if meta:
         bits = []
@@ -238,19 +234,74 @@ def product_isbn_lookup():
             bits.append(f"by {meta['author']}")
         if meta.get('publisher'):
             bits.append(meta['publisher'])
+        if meta.get('edition'):
+            bits.append(meta['edition'])
         if meta.get('publication_year'):
             bits.append(str(meta['publication_year']))
-        product = {'name': meta.get('title') or '', 'barcode': isbn,
+        if meta.get('class_level'):
+            bits.append(meta['class_level'])
+        name = meta.get('title') or ''
+        if meta.get('subtitle') and len(name) + len(meta['subtitle']) < 110:
+            name = f"{name}: {meta['subtitle']}"
+        product = {'name': name, 'barcode': code,
                    'brand': meta.get('publisher') or '', 'category': 'Textbooks',
-                   'description': ' · '.join(bits)}
-    conds = [Product.barcode == isbn]
+                   'description': ' · '.join(bits), 'cover_url': meta.get('cover_url') or '',
+                   'source': meta.get('source') or '', 'sources': meta.get('sources') or [],
+                   'ai': bool(meta.get('ai')), 'confidence': meta.get('confidence') or '',
+                   'evidence_url': meta.get('evidence_url') or ''}
+    conds = [Product.barcode == code] if code else []
+    if parsed.get('code') and parsed['code'] != code:
+        conds.append(Product.barcode == parsed['code'])
     if meta and meta.get('title'):
         conds.append(func.lower(Product.name) == meta['title'].strip().lower())
     matches = scope_query(Product.query.filter_by(is_active=True), Product).filter(
-        db.or_(*conds)).all()
+        db.or_(*conds)).all() if conds else []
     existing = [{'id': p.id, 'name': p.name, 'stock_qty': p.stock_qty or 0,
                  'restock_url': url_for('sales.restock', product_id=p.id)} for p in matches]
-    return jsonify({'found': bool(meta), 'isbn': isbn, 'product': product or {}, 'existing': existing})
+    return {'ok': True, 'found': bool(meta), 'isbn': isbn, 'code': code, 'product': product or {},
+            'existing': existing, 'ai_used': res.get('ai_used', False),
+            'ai_available': res.get('ai_available', False), 'message': res.get('error', ''),
+            'warning': res.get('warning', '')}
+
+
+@sales_bp.route('/api/isbn-lookup')
+@login_required
+@rate_limited('isbn_lookup', max_requests=30, window_minutes=10)
+def product_isbn_lookup():
+    """Auto-fill a bookshop product from an ISBN or barcode (typed or scanned)
+    — the same multi-catalogue + AI search as the library (utils.book_finder),
+    flagging any existing product so stock can be topped up instead of
+    duplicated. Only the code is sent to the AI."""
+    from utils import book_finder
+    from routes.library import _ai_budget
+    raw = request.args.get('isbn') or request.args.get('code') or ''
+    ai = request.args.get('ai') or 'auto'
+    if ai not in ('auto', 'force', 'off'):
+        ai = 'auto'
+    res = book_finder.find(raw, ai=ai, budget=_ai_budget)
+    if not res['found'] and res['error'] and not res.get('parsed', {}).get('valid'):
+        return jsonify({'error': res['error']}), 400
+    return jsonify(_book_product_reply(res))
+
+
+@sales_bp.route('/api/book-photo', methods=['POST'])
+@login_required
+@rate_limited('book_photo', max_requests=20, window_minutes=60)
+def product_book_photo():
+    """Fill a bookshop product in from a photo of the book (Claude reads it).
+    Only the photo is sent to the AI."""
+    from utils import book_finder
+    from routes.library import _ai_budget
+    f = request.files.get('photo') or request.files.get('file')
+    data = f.read(12 * 1024 * 1024 + 1) if f else b''
+    if not data:
+        return jsonify({'error': 'Choose a photo of the book.'}), 400
+    if len(data) > 12 * 1024 * 1024:
+        return jsonify({'error': 'That photo is too large (12 MB at most).'}), 400
+    if not _ai_budget():
+        return jsonify({'error': 'You have used your AI book searches for now — try again later.'}), 429
+    img, mt = book_finder.shrink_photo(data)
+    return jsonify(_book_product_reply(book_finder.find_from_photo(img, mt)))
 
 
 def _product_dict(p):
@@ -304,6 +355,8 @@ def products():
         'products': [_product_dict(p) for p in rows],
         'add_url': url_for('sales.add_product'),
         'isbn_lookup_url': url_for('sales.product_isbn_lookup'),
+        'book_photo_url': url_for('sales.product_book_photo'),
+        'book_ai': __import__('utils.book_finder', fromlist=['ai_available']).ai_available(),
         'labels_url': url_for('sales.product_labels'),
         'generate_barcodes_url': url_for('sales.generate_barcodes'),
         'asset_categories': FIXED_ASSET_CATEGORIES,

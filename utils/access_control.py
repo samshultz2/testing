@@ -1163,7 +1163,7 @@ _SUBSECTION_ENDPOINTS = {
         # treatment as every other module's pure landing/public page.
         'pos_view': {'receipt'},
         'pos_sell': {'new_sale', 'api_students', 'check_promo'},
-        'catalogue_view': {'products', 'product_isbn_lookup'},
+        'catalogue_view': {'products', 'product_isbn_lookup', 'product_book_photo'},
         'catalogue_create': {'add_product'},
         'catalogue_edit': {'edit_product'},
         'catalogue_labels': {'generate_barcodes', 'product_labels'},

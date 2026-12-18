@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
 import { confirm } from '../../confirm';
 import { api } from '../../api';
-import { act, actJson, canWrite, download, printPage, useSite, withQuery } from '../../site';
+import { act, actJson, canWrite, download, printPage, upload, useSite, withQuery } from '../../site';
+import * as ImagePicker from 'expo-image-picker';
+import { cameraAllowed } from '../../camera';
 import { ActionMenu, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, naira, s, Text } from '../../ui';
 import { HBars, LineChart, Panel, StackBar, Table } from '../results/charts';
@@ -333,13 +335,70 @@ const PRODUCT_FIELDS = ['name', 'category', 'sku', 'barcode', 'brand', 'descript
 const blankProduct = (d: any) => ({ name: '', category: d.categories?.[0] || 'Other', unit_price: '', cost_price: '', stock_qty: '', reorder_level: '5', unit: 'Piece' });
 const str = (v: any) => (v == null ? '' : String(v));
 
-function ProductForm({ f, setF, d, onSave }: { f: any; setF: (f: any) => void; d: any; onSave: (f: any) => void }) {
+/** "Is it a book?" — fill a new product in from its ISBN/barcode or a photo
+ *  (catalogues first, then the AI web search when the school has it on). */
+function BookFill({ f, setF, d, onRestock }: { f: any; setF: (f: any) => void; d: any; onRestock: (x: any) => void }) {
+  const [code, setCode] = useState('');
+  const [look, setLook] = useState<any>(null);
+  const fill = (r: any) => {
+    const p = r.product || {};
+    if (r.found) setF({ ...f, name: f.name?.trim() ? f.name : p.name, brand: f.brand || p.brand, description: f.description || p.description,
+      category: (d.categories || []).includes(p.category) ? p.category : f.category, barcode: p.barcode || code });
+    else setF({ ...f, barcode: r.code || code });
+    setLook({ found: r.found, p: r.found ? p : null, existing: r.existing || [], aiUsed: r.ai_used, message: r.message, warning: r.warning });
+  };
+  const find = async (ai?: 'force') => {
+    setLook({ busy: ai === 'force' ? 'ai' : 'look' });
+    try { fill(await api.site(withQuery(d.isbn_lookup_url, { isbn: code, ai }))); } catch (e: any) { setLook({ error: e?.message || 'Could not look that up.' }); }
+  };
+  const photo = async () => {
+    if (!(await cameraAllowed('photograph the book'))) return;
+    const r = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.8 });
+    if (r.canceled || !r.assets?.[0]) return;
+    const a: any = r.assets[0];
+    setLook({ busy: 'photo' });
+    const res: any = await upload(d.book_photo_url, { uri: a.uri, name: a.fileName || 'book.jpg', mimeType: a.mimeType || 'image/jpeg', file: a.file }, {}, 'photo');
+    if (res.ok) fill(res); else setLook({ error: res.error || 'Could not read that photo.' });
+  };
+  const p = look?.p;
+  const short = code.replace(/\W/g, '').length < 8;
+  return (
+    <View style={[s.card, { padding: 12, marginBottom: 12, borderColor: C.brand, borderWidth: 1 }]}>
+      <Text style={{ color: C.ink, fontWeight: '700', marginBottom: 6 }}>A book? Fill it in from the ISBN</Text>
+      <F2 a={<Field label="ISBN or barcode" value={code} onChangeText={setCode} keyboardType="number-pad" />}
+        b={<Button title="Look up" icon="search" kind="soft" busy={look?.busy === 'look'} disabled={!!look?.busy || short} style={{ marginTop: 22 }} onPress={() => find()} />} />
+      {d.book_ai ? (
+        <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+          <Button title={look?.busy === 'ai' ? 'Searching the web…' : 'Search the web with AI'} icon="globe-outline" kind="ghost" busy={look?.busy === 'ai'} disabled={!!look?.busy || short} onPress={() => find('force')} />
+          <Button title={look?.busy === 'photo' ? 'Reading…' : 'Read from a photo'} icon="camera-outline" kind="ghost" busy={look?.busy === 'photo'} disabled={!!look?.busy} onPress={photo} />
+        </View>
+      ) : null}
+      {look && !look.busy ? (
+        <View style={{ marginTop: 6, gap: 4 }}>
+          {look.warning ? <Text style={{ color: '#b45309', fontSize: 12.5 }}>{look.warning}</Text> : null}
+          <Text style={{ color: look.error ? C.bad : look.found ? '#059669' : C.muted, fontSize: 12.5 }}>
+            {look.error || (look.found ? `Filled in${(p?.sources || []).length ? ' from ' + p.sources.join(', ') : ''}.${p?.ai ? ' Found by the AI on the web — check it against the book.' : ''} Set your prices and save.`
+              : `${look.message || 'Not in the online catalogues.'}${d.book_ai && !look.aiUsed ? ' Try the AI web search or a photo.' : ''} The barcode is kept — type the name.`)}</Text>
+          {(look.existing || []).map((x: any) => (
+            <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 }}>
+              <Text style={{ flex: 1, color: C.ink, fontSize: 13 }}>Already stocked: <Text style={{ fontWeight: '700' }}>{x.name}</Text> ({x.stock_qty} in stock)</Text>
+              {canWrite(d, 'stock_adjust') ? <Button title="Add stock" icon="add" kind="soft" onPress={() => onRestock(x)} /> : null}
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+function ProductForm({ f, setF, d, onSave, onRestock }: { f: any; setF: (f: any) => void; d: any; onSave: (f: any) => void; onRestock?: (x: any) => void }) {
   const [more, setMore] = useState(false);
   const set = (k: string, clean?: (v: string) => string) => (v: string) => setF({ ...f, [k]: clean ? clean(v) : v });
   return (
     <Sheet open={!!f} title={f?.id ? 'Edit product' : 'Add a product'} onClose={() => setF(null)}>
       {f ? (
         <>
+          {!f.id && d.isbn_lookup_url ? <BookFill f={f} setF={setF} d={d} onRestock={(x) => { setF(null); onRestock?.(x); }} /> : null}
           <Field label="Name" value={f.name} onChangeText={set('name')} placeholder="e.g. Exercise book (40 leaves)" />
           <F2 a={<Select label="Category" value={f.category} options={(d.categories || []).map((c: string) => ({ value: c, label: c }))} onChange={set('category')} />}
             b={<Select label="Unit" value={f.unit || 'Piece'} options={(d.units || []).map((c: string) => ({ value: c, label: c }))} onChange={set('unit')} />} />
@@ -452,7 +511,7 @@ export function SalesProductsScreen({ navigation, route }: any) {
               ))}
             </View>
           )}
-          <ProductForm f={f} setF={setF} d={d} onSave={save} />
+          <ProductForm f={f} setF={setF} d={d} onSave={save} onRestock={(x) => setStock({ p: x, mode: 'in', qty: '', reason: d.in_reasons?.[0], unit_cost: '', reference: '', batch_no: '' })} />
           <Sheet open={!!stock} title={stock?.mode === 'in' ? 'Restock' : stock?.mode === 'out' ? 'Take out of stock' : 'Correct to a count'} onClose={() => setStock(null)}>
             {stock ? (
               <>

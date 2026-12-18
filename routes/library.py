@@ -64,13 +64,15 @@ def _urls():
         'reading_lists': 'reading_lists', 'reading_list_add': 'reading_list_add',
         'book_search': 'book_search', 'student_search': 'student_search',
         'staff_search': 'staff_search', 'barcode_lookup': 'barcode_lookup',
-        'isbn_lookup': 'isbn_lookup',
+        'isbn_lookup': 'isbn_lookup', 'book_photo': 'book_photo_lookup',
         'remind_overdue': 'remind_overdue'}.items()}
 
 
 def _render(payload):
     payload['urls'] = {**_urls(), **payload.get('urls', {})}
     payload['is_admin'] = is_admin()
+    from utils.book_finder import ai_available
+    payload['book_ai'] = ai_available()
     from utils.spa import render_or_json
     return render_or_json('library/app.html', 'library_json', payload)
 
@@ -281,42 +283,89 @@ def add_book():
     return _render(_book_payload(None))
 
 
-@library_bp.route('/api/isbn-lookup')
-@login_required
-@rate_limited('isbn_lookup', max_requests=30, window_minutes=10)
-def isbn_lookup():
-    """Auto-fill a book from its ISBN (typed, or scanned from a barcode photo on
-    the client). Returns the fetched metadata plus any existing copies of the
-    same book in this branch, so the librarian can add copies to an existing
-    title instead of creating a duplicate.
+def _ai_budget():
+    """Per-user allowance of AI book searches (they cost money): 40 an hour."""
+    from utils.security import charge_bucket
+    return not charge_bucket('book_ai', 40, 60)
 
-    Fans out to several catalogues/aggregators at once (utils.isbn_lookup) —
-    rate-limited so a runaway client can't hammer those free public APIs."""
-    from utils.isbn_lookup import lookup_isbn, normalise_isbn
+
+def _book_lookup_reply(res):
+    """``book_finder`` result -> the JSON the book form reads, plus any copies
+    of the same book already in this branch (so the librarian can add copies
+    instead of creating a duplicate). Title matches count only when the
+    lookup gave a title — school stock is often many copies of one title."""
     from utils.branch_scope import scope_query
-    raw = request.args.get('isbn') or ''
-    isbn = normalise_isbn(raw)
-    if not isbn:
-        return jsonify({'error': 'Enter a 10- or 13-digit ISBN.'}), 400
-    meta = lookup_isbn(isbn)
-
-    # Look for existing copies: exact ISBN, or (fallback) same title — school
-    # stock is often many copies of one title, so offer to top up rather than
-    # duplicate. Title match is only used when the lookup gave us a title.
-    matches = scope_query(Book.query.filter_by(is_active=True), Book).filter(
-        Book.isbn == isbn).all()
+    meta = res.get('book') or None
+    parsed = res.get('parsed') or {}
+    isbn = (meta or {}).get('isbn') or parsed.get('isbn') or ''
+    code = parsed.get('code') or ''
+    conds = []
+    if isbn:
+        conds.append(Book.isbn == isbn)
+        alt = parsed.get('isbn10') if parsed.get('isbn') == isbn else ''
+        if alt:
+            conds.append(Book.isbn == alt)
+    if code and code != isbn:
+        conds += [Book.barcode == code, Book.isbn == code]
+    base = scope_query(Book.query.filter_by(is_active=True), Book)
+    matches = base.filter(db.or_(*conds)).all() if conds else []
     seen = {b.id for b in matches}
     if meta and meta.get('title'):
         title = meta['title'].strip().lower()
-        for b in scope_query(Book.query.filter_by(is_active=True), Book).filter(
-                func.lower(Book.title) == title).all():
+        for b in base.filter(func.lower(Book.title) == title).all():
             if b.id not in seen:
                 matches.append(b); seen.add(b.id)
     existing = [{'id': b.id, 'title': b.title, 'author': b.author,
                  'isbn': b.isbn, 'copies_total': b.copies_total or 0,
                  'copies_available': b.copies_available or 0,
                  'add_copies_url': url_for('library.add_copies', book_id=b.id)} for b in matches]
-    return jsonify({'found': bool(meta), 'isbn': isbn, 'book': meta or {}, 'existing': existing})
+    return {'ok': True, 'found': bool(meta), 'isbn': isbn, 'code': code, 'kind': parsed.get('kind', ''),
+            'book': meta or {}, 'existing': existing, 'ai_used': res.get('ai_used', False),
+            'ai_available': res.get('ai_available', False), 'message': res.get('error', ''),
+            'warning': res.get('warning', '')}
+
+
+@library_bp.route('/api/isbn-lookup')
+@login_required
+@rate_limited('isbn_lookup', max_requests=30, window_minutes=10)
+def isbn_lookup():
+    """Auto-fill a book from its ISBN or barcode (typed, or scanned).
+
+    ``utils.book_finder`` reads the code (ISBN-10/13, EAN, UPC, add-ons,
+    look-alike letters), asks seven catalogues at once and merges what they
+    know, then — when none of them has it, or ``ai=force`` — has Claude search
+    bookshop and publisher pages for the exact number. ``ai=off`` skips that.
+    Only the code is sent to the AI."""
+    from utils import book_finder
+    raw = request.args.get('isbn') or request.args.get('code') or ''
+    ai = request.args.get('ai') or 'auto'
+    if ai not in ('auto', 'force', 'off'):
+        ai = 'auto'
+    res = book_finder.find(raw, ai=ai, budget=_ai_budget)
+    if not res['found'] and res['error'] and not res.get('parsed', {}).get('valid'):
+        return jsonify({'error': res['error']}), 400
+    return jsonify(_book_lookup_reply(res))
+
+
+@library_bp.route('/api/book-photo', methods=['POST'])
+@login_required
+@rate_limited('book_photo', max_requests=20, window_minutes=60)
+def book_photo_lookup():
+    """Fill a book in from a photo of its cover, title page or copyright page
+    (Claude reads it; any ISBN it reads is then looked up in the catalogues).
+    Only the photo is sent to the AI."""
+    from utils import book_finder
+    f = request.files.get('photo') or request.files.get('file')
+    data = f.read(12 * 1024 * 1024 + 1) if f else b''
+    if not data:
+        return jsonify({'error': 'Choose a photo of the book.'}), 400
+    if len(data) > 12 * 1024 * 1024:
+        return jsonify({'error': 'That photo is too large (12 MB at most).'}), 400
+    if not _ai_budget():
+        return jsonify({'error': 'You have used your AI book searches for now — try again later.'}), 429
+    img, mt = book_finder.shrink_photo(data)
+    res = book_finder.find_from_photo(img, mt)
+    return jsonify(_book_lookup_reply(res))
 
 
 @library_bp.route('/books/<int:book_id>/add-copies', methods=['POST'])

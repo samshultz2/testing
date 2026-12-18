@@ -340,42 +340,80 @@ function BookForm({ d, notify }) {
   const [lookMsg, setLookMsg] = useState(null);
   const [dupes, setDupes] = useState([]);
   const fileRef = useRef(null);
+  const [found, setFound] = useState(null);
+  const photoRef = useRef(null);
   const applyMeta = (m) => setF((s) => {
     const next = { ...s };
-    ['title', 'subtitle', 'author', 'publisher', 'subject', 'keywords', 'description', 'language'].forEach((k) => {
+    ['title', 'subtitle', 'author', 'publisher', 'edition', 'subject', 'keywords', 'description', 'language'].forEach((k) => {
       if (m[k] && !String(next[k] || '').trim()) next[k] = m[k];
     });
+    if (m.class_level && !String(next.keywords || '').toLowerCase().includes(m.class_level.toLowerCase())) {
+      next.keywords = [next.keywords, m.class_level].filter(Boolean).join(', ');
+    }
     if (m.publication_year && !next.publication_year) next.publication_year = m.publication_year;
     if (m.isbn) next.isbn = m.isbn;
+    if (m.barcode && !next.barcode) next.barcode = m.barcode;
     return next;
   });
-  const doLookup = async (isbnArg) => {
+  const showResult = (res, code) => {
+    setDupes(res.existing || []);
+    setFound(res.found ? res.book : null);
+    if (res.found) {
+      applyMeta(res.book);
+      const via = (res.book.sources || [res.book.source]).filter(Boolean).join(', ');
+      const ai = res.book.ai ? ' The AI found this on the web — check it against the book.' : '';
+      setLookMsg({ tone: res.book.ai && res.book.confidence === 'low' ? 'mid' : 'good', text: `Found via ${via} — details filled in.${ai} Check them and save.` });
+    } else {
+      if (code) set('isbn', res.isbn || code);
+      const more = d.book_ai ? (res.ai_used ? ' The AI web search didn’t find it either.' : ' Try the AI web search, or read it from a photo of the cover.') : '';
+      setLookMsg({ tone: 'mid', text: (res.message || 'Not in the online catalogues (common for locally published books).') + more + ' Or just type the title below.' });
+    }
+    if (res.warning) setLookMsg((m) => ({ tone: 'mid', text: res.warning + (m ? ' ' + m.text : '') }));
+  };
+  const doLookup = async (isbnArg, ai) => {
     const isbn = (isbnArg != null ? isbnArg : f.isbn) || '';
-    if (!isbn.trim()) { setLookMsg({ tone: 'mid', text: 'Type or scan an ISBN first.' }); return; }
-    setLooking(true); setLookMsg(null); setDupes([]);
+    if (!isbn.trim()) { setLookMsg({ tone: 'mid', text: 'Type or scan an ISBN or barcode first.' }); return; }
+    setLooking(ai === 'force' ? 'ai' : true); setLookMsg(ai === 'force' ? { tone: 'info', text: 'Searching bookshops and publishers on the web — this can take up to a minute…' } : null); setDupes([]);
     try {
-      const res = await apiGet(`${d.urls.isbn_lookup}?isbn=${encodeURIComponent(isbn)}`);
-      setDupes(res.existing || []);
-      if (res.found) { applyMeta(res.book); setLookMsg({ tone: 'good', text: `Found via ${res.book.source} — details filled in. Check them and save.` }); }
-      else { set('isbn', res.isbn || isbn); setLookMsg({ tone: 'mid', text: 'Not in the online catalogues (common for locally published books). Just type the title below.' }); }
-    } catch (_) {
-      setLookMsg({ tone: 'bad', text: 'Lookup failed — check the connection, or type the details.' });
+      const res = await apiGet(`${d.urls.isbn_lookup}?isbn=${encodeURIComponent(isbn)}${ai ? '&ai=' + ai : ''}`);
+      showResult(res, isbn);
+    } catch (err) {
+      setLookMsg({ tone: 'bad', text: err && err.status === 400 ? err.message : err && err.status === 429 ? 'Too many lookups — wait a few minutes.' : 'Lookup failed — check the connection, or type the details.' });
     } finally { setLooking(false); }
+  };
+  const readPhoto = async (file) => {
+    setLooking('photo'); setLookMsg({ tone: 'info', text: 'Reading the book from your photo…' }); setDupes([]);
+    const r = await postFile(d.urls.book_photo, file);
+    setLooking(false);
+    if (r.ok) showResult(r);
+    else setLookMsg({ tone: 'bad', text: r.error || 'Couldn’t read that photo — try the cover or copyright page in good light.' });
+  };
+  const onPhotoFile = (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (file) readPhoto(file);
   };
   const scanSupported = typeof window !== 'undefined' && 'BarcodeDetector' in window;
   const onScanFile = async (e) => {
     const file = e.target.files && e.target.files[0];
     e.target.value = '';
     if (!file) return;
-    if (!scanSupported) { setLookMsg({ tone: 'mid', text: 'Barcode scanning isn’t supported on this device — type the ISBN instead.' }); return; }
+    if (!scanSupported) {
+      if (d.book_ai) { readPhoto(file); return; }
+      setLookMsg({ tone: 'mid', text: 'Barcode scanning isn’t supported on this device — type the ISBN instead.' }); return;
+    }
     setLookMsg({ tone: 'info', text: 'Reading the barcode…' });
     try {
       const bitmap = await createImageBitmap(file);
       // eslint-disable-next-line no-undef
-      const codes = await new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'code_128'] }).detect(bitmap);
+      const codes = await new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39'] }).detect(bitmap);
       if (codes && codes.length) { const code = codes[0].rawValue; set('isbn', code); doLookup(code); }
+      else if (d.book_ai) readPhoto(file);
       else setLookMsg({ tone: 'mid', text: 'Couldn’t read a barcode — try a sharper photo or type the ISBN.' });
-    } catch (_) { setLookMsg({ tone: 'bad', text: 'Could not read that image. Type the ISBN instead.' }); }
+    } catch (_) {
+      if (d.book_ai) readPhoto(file);
+      else setLookMsg({ tone: 'bad', text: 'Could not read that image. Type the ISBN instead.' });
+    }
   };
   const addCopies = async (dupe) => {
     const n = Number(await promptDialog({ title: 'Add copies', label: `How many copies of “${dupe.title}” to add?`, inputType: 'number', defaultValue: '1' }));
@@ -402,15 +440,38 @@ function BookForm({ d, notify }) {
             <div className="cm-step-h"><span className="cm-ch app sm"><i className="fas fa-barcode" aria-hidden="true" /></span><h3>Quick add by ISBN</h3></div>
             <div className="lb-isbn-r">
               <div className="cm-search grow"><i className="fas fa-barcode" aria-hidden="true" />
-                <input value={f.isbn} placeholder="10 or 13-digit ISBN" inputMode="numeric" aria-label="ISBN"
+                <input value={f.isbn} placeholder="ISBN or barcode" inputMode="numeric" aria-label="ISBN or barcode"
                        onChange={(e) => set('isbn', e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); doLookup(); } }} /></div>
-              <button type="button" className="rs-btn primary" onClick={() => doLookup()} disabled={looking}>
-                <i className={'fas ' + (looking ? 'fa-spinner fa-spin' : 'fa-wand-magic-sparkles')} aria-hidden="true" /> {looking ? 'Looking…' : 'Fill in'}</button>
+              <button type="button" className="rs-btn primary" onClick={() => doLookup()} disabled={!!looking}>
+                <i className={'fas ' + (looking === true ? 'fa-spinner fa-spin' : 'fa-wand-magic-sparkles')} aria-hidden="true" /> {looking === true ? 'Looking…' : 'Fill in'}</button>
               <button type="button" className="rs-btn ghost" onClick={() => fileRef.current && fileRef.current.click()} title="Take a photo of the barcode">
                 <i className="fas fa-camera" aria-hidden="true" /><span className="rs-hide-sm"> Scan</span></button>
               <input ref={fileRef} type="file" accept="image/*" capture="environment" hidden onChange={onScanFile} />
             </div>
+            {d.book_ai && (
+              <div className="lb-isbn-r lb-ai-r">
+                <button type="button" className="rs-btn ghost sm" disabled={!!looking || !f.isbn.trim()} onClick={() => doLookup(null, 'force')}
+                        title="Have the AI search bookshop and publisher sites for this exact number">
+                  <i className={'fas ' + (looking === 'ai' ? 'fa-spinner fa-spin' : 'fa-globe')} aria-hidden="true" /> {looking === 'ai' ? 'Searching the web…' : 'Search the web with AI'}</button>
+                <button type="button" className="rs-btn ghost sm" disabled={!!looking} onClick={() => photoRef.current && photoRef.current.click()}
+                        title="Photograph the cover, title page or copyright page">
+                  <i className={'fas ' + (looking === 'photo' ? 'fa-spinner fa-spin' : 'fa-image')} aria-hidden="true" /> {looking === 'photo' ? 'Reading…' : 'Read from a photo'}</button>
+                <input ref={photoRef} type="file" accept="image/*" capture="environment" hidden onChange={onPhotoFile} />
+              </div>)}
             {lookMsg && <p className={'lb-msg ' + lookMsg.tone} role="status">{lookMsg.text}</p>}
+            {found && (
+              <div className="lb-found">
+                {found.cover_url ? <img src={found.cover_url} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span className="lb-found-ph"><i className="fas fa-book" aria-hidden="true" /></span>}
+                <div>
+                  <b>{found.title}</b>{found.subtitle ? <small> — {found.subtitle}</small> : null}
+                  <small>{[found.author, found.publisher, found.edition, found.publication_year, found.page_count ? `${found.page_count} pages` : '', found.class_level].filter(Boolean).join(' · ')}</small>
+                  <span className="lb-found-tags">
+                    {(found.sources || [found.source]).filter(Boolean).map((x) => <Pill key={x} tone={/AI/.test(x) ? 'info' : undefined}>{x}</Pill>)}
+                    {found.ai && found.confidence && <Pill tone={found.confidence === 'high' ? 'good' : found.confidence === 'low' ? 'bad' : 'mid'}>{found.confidence} confidence</Pill>}
+                    {found.evidence_url && <a href={found.evidence_url} target="_blank" rel="noopener noreferrer"><i className="fas fa-arrow-up-right-from-square" aria-hidden="true" /> Where it was found</a>}
+                  </span>
+                </div>
+              </div>)}
             {dupes.length > 0 && (
               <div className="lb-dupes"><b><i className="fas fa-circle-info" aria-hidden="true" /> Already in your catalogue?</b>
                 {dupes.map((x) => (

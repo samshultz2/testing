@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
+import { ActivityIndicator, Image, Linking, Pressable, ScrollView, View } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
+import { cameraAllowed } from '../../camera';
 import * as DocumentPicker from 'expo-document-picker';
 import { confirm } from '../../confirm';
 import { api } from '../../api';
@@ -255,30 +257,81 @@ function BookForm({ f, setF, d, onSave }: { f: any; setF: (f: any) => void; d: a
   const [look, setLook] = useState<any>(null);
   const [more, setMore] = useState(false);
   const set = (k: string) => (v: string) => setF({ ...f, [k]: v });
-  const isbn = async () => {
-    setLook({ busy: true });
+  const fill = (r: any) => {
+    const b = r.book || {};
+    if (r.found) {
+      const keep = (k: string) => (f[k] && String(f[k]).trim() ? f[k] : b[k] || f[k] || '');
+      let keywords = keep('keywords');
+      if (b.class_level && !String(keywords).toLowerCase().includes(b.class_level.toLowerCase())) keywords = [keywords, b.class_level].filter(Boolean).join(', ');
+      setF({ ...f, isbn: r.isbn || b.isbn || f.isbn, barcode: f.barcode || (r.kind && r.kind !== 'isbn' ? r.code : '') || '',
+        title: keep('title'), subtitle: keep('subtitle'), author: keep('author'), publisher: keep('publisher'),
+        publication_year: f.publication_year || (b.publication_year ? String(b.publication_year) : ''),
+        edition: keep('edition'), language: keep('language'), description: keep('description'), subject: keep('subject'), keywords,
+        category: f.category || b.category || '' });
+    } else if (r.isbn && !f.isbn) setF({ ...f, isbn: r.isbn });
+    setLook({ found: r.found, book: r.found ? b : null, existing: r.existing || [], aiUsed: r.ai_used, message: r.message, warning: r.warning });
+  };
+  const isbn = async (ai?: 'force') => {
+    setLook({ busy: ai === 'force' ? 'ai' : 'look' });
     try {
-      const r: any = await api.site(withQuery(d.urls.isbn_lookup, { isbn: f.isbn }));
-      const b = r.book || {};
-      if (r.found) {
-        setF({ ...f, isbn: r.isbn || f.isbn, title: b.title || f.title, subtitle: b.subtitle || f.subtitle, author: b.author || f.author,
-          publisher: b.publisher || f.publisher, publication_year: b.publication_year ? String(b.publication_year) : f.publication_year,
-          edition: b.edition || f.edition, language: b.language || f.language, description: b.description || f.description,
-          category: f.category || b.category || '', subject: f.subject || b.subject || '' });
-      }
-      setLook({ found: r.found, existing: r.existing || [] });
+      fill(await api.site(withQuery(d.urls.isbn_lookup, { isbn: f.isbn, ai })));
     } catch (e: any) { setLook({ error: e?.message || 'Could not look that up.' }); }
   };
+  const photo = async (kind: 'camera' | 'library') => {
+    if (kind === 'camera') { if (!(await cameraAllowed('photograph the book'))) return; } else {
+      const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!perm.granted) { setLook({ error: 'Allow access to your photos to choose one.' }); return; }
+    }
+    const r = kind === 'camera'
+      ? await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.8 })
+      : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.8 });
+    if (r.canceled || !r.assets?.[0]) return;
+    const a: any = r.assets[0];
+    setLook({ busy: 'photo' });
+    const res: any = await upload(d.urls.book_photo, { uri: a.uri, name: a.fileName || 'book.jpg', mimeType: a.mimeType || 'image/jpeg', file: a.file }, {}, 'photo');
+    if (res.ok) fill(res); else setLook({ error: res.error || 'Could not read that photo.' });
+  };
+  const bk = look?.book;
+  const lookMsg = look?.error || (look?.found
+    ? `Details filled in from ${(bk?.sources || [bk?.source]).filter(Boolean).join(', ')}.${bk?.ai ? ' The AI found this on the web — check it against the book.' : ''}`
+    : look && !look.busy ? `${look.message || 'Not in the online catalogues — common for books published locally.'}${d.book_ai ? (look.aiUsed ? ' The AI web search did not find it either.' : ' Try the AI web search or read it from a photo.') : ''} Or type the details.` : '');
   return (
     <Sheet open={!!f} title={f?.id ? 'Edit book' : 'Add a book'} onClose={() => { setF(null); setLook(null); }}>
       {f ? (
         <>
-          <F2 a={<Field label="ISBN" value={f.isbn} onChangeText={set('isbn')} keyboardType="number-pad" placeholder="10 or 13 digits" />}
-            b={<Button title="Look up" icon="search" kind="soft" busy={look?.busy} disabled={(f.isbn || '').replace(/\D/g, '').length < 10} style={{ marginTop: 22 }} onPress={isbn} />} />
+          <F2 a={<Field label="ISBN or barcode" value={f.isbn} onChangeText={set('isbn')} keyboardType="number-pad" placeholder="Type the number under the barcode" />}
+            b={<Button title="Look up" icon="search" kind="soft" busy={look?.busy === 'look'} disabled={!!look?.busy || (f.isbn || '').replace(/\W/g, '').length < 8} style={{ marginTop: 22 }} onPress={() => isbn()} />} />
+          {d.book_ai ? (
+            <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
+              <Button title={look?.busy === 'ai' ? 'Searching the web…' : 'Search the web with AI'} icon="globe-outline" kind="ghost" busy={look?.busy === 'ai'}
+                disabled={!!look?.busy || (f.isbn || '').replace(/\W/g, '').length < 8} onPress={() => isbn('force')} />
+              <Button title={look?.busy === 'photo' ? 'Reading…' : 'Read from a photo'} icon="camera-outline" kind="ghost" busy={look?.busy === 'photo'} disabled={!!look?.busy}
+                onPress={() => photo('camera')} />
+              <Button title="Choose photo" icon="images-outline" kind="ghost" disabled={!!look?.busy} onPress={() => photo('library')} />
+            </View>
+          ) : null}
+          {look?.busy === 'ai' ? <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>Searching bookshops and publishers for this exact number — this can take up to a minute.</Text> : null}
           {look && !look.busy ? (
             <View style={{ marginBottom: 10 }}>
-              <Text style={{ color: look.error ? C.bad : look.found ? '#059669' : C.muted, fontSize: 13 }}>
-                {look.error || (look.found ? 'Details filled in from the ISBN.' : 'No details found for this ISBN — fill them in.')}</Text>
+              {look.warning ? <Text style={{ color: '#b45309', fontSize: 13, marginBottom: 4 }}>{look.warning}</Text> : null}
+              <Text style={{ color: look.error ? C.bad : look.found ? (bk?.ai && bk?.confidence === 'low' ? '#b45309' : '#059669') : C.muted, fontSize: 13 }}>{lookMsg}</Text>
+              {bk ? (
+                <View style={[s.card, { marginTop: 8, padding: 12, flexDirection: 'row', gap: 12 }]}>
+                  {bk.cover_url ? <Image source={{ uri: bk.cover_url }} style={{ width: 54, height: 78, borderRadius: 6, backgroundColor: '#f1f5f9' }} resizeMode="cover" />
+                    : <View style={{ width: 54, height: 78, borderRadius: 6, backgroundColor: '#f1f5f9', alignItems: 'center', justifyContent: 'center' }}><Icon name="book-outline" size={24} color={C.muted} /></View>}
+                  <View style={{ flex: 1, gap: 3 }}>
+                    <Text style={{ color: C.ink, fontWeight: '700' }}>{bk.title}{bk.subtitle ? `: ${bk.subtitle}` : ''}</Text>
+                    <Text style={{ color: C.muted, fontSize: 12.5 }}>{[bk.author, bk.publisher, bk.edition, bk.publication_year, bk.page_count ? `${bk.page_count} pages` : '', bk.class_level].filter(Boolean).join(' · ')}</Text>
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
+                      {(bk.sources || [bk.source]).filter(Boolean).map((x: string) => <Pill key={x} text={x} tint={/AI/.test(x) ? 'violet' : 'slate'} />)}
+                      {bk.ai && bk.confidence ? <Pill text={`${bk.confidence} confidence`} tint={bk.confidence === 'high' ? 'green' : bk.confidence === 'low' ? 'rose' : 'amber'} /> : null}
+                    </View>
+                    {bk.evidence_url ? (
+                      <Pressable onPress={() => Linking.openURL(bk.evidence_url).catch(() => {})} accessibilityRole="link">
+                        <Text style={{ color: C.brand, fontSize: 12.5, fontWeight: '700', marginTop: 4 }}>Where it was found ›</Text></Pressable>) : null}
+                  </View>
+                </View>
+              ) : null}
               {(look.existing || []).filter((x: any) => x.id !== f.id).map((x: any) => (
                 <View key={x.id} style={[s.card, { marginTop: 8, padding: 12 }]}>
                   <Text style={{ color: C.ink, fontWeight: '700' }}>Already in the library: {x.title}</Text>

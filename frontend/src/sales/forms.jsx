@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { submitJson } from '../lib/forms';
+import { submitJson, postFile } from '../lib/forms';
 import { apiGet } from '../lib/api';
 import { naira } from '../lib/format';
 import { Modal, Button, promptDialog } from '../components/ui';
@@ -34,38 +34,64 @@ export function ProductForm({ d, product, onClose, onSaved }) {
   const [dupes, setDupes] = useState([]);
   const fileRef = useRef(null);
   const scanSupported = typeof window !== 'undefined' && 'BarcodeDetector' in window;
+  const photoRef = useRef(null);
+  const [found, setFound] = useState(null);
   const applyMeta = (m) => setF((s) => {
     const next = { ...s };
     ['name', 'brand', 'description'].forEach((k) => { if (m[k] && !String(next[k] || '').trim()) next[k] = m[k]; });
     if (m.category && (!next.category || next.category === (d.categories[0] || 'Other'))) next.category = m.category;
+    if (m.cover_url && !next.image_url) next.image_url = m.cover_url;
     next.barcode = m.barcode || s.barcode;
     return next;
   });
-  const doLookup = async (isbnArg) => {
+  const showResult = (res, code) => {
+    setDupes(res.existing || []);
+    setFound(res.found ? res.product : null);
+    if (res.found) {
+      applyMeta(res.product);
+      const via = (res.product.sources || []).join(', ');
+      setLookMsg({ tone: res.product.ai ? 'warn' : 'success', text: `Details filled in${via ? ' from ' + via : ''}${res.product.ai ? ' — the AI found this on the web, so check it against the book' : ''}. Set your prices and save.` });
+    } else {
+      if (code) set('barcode', res.isbn || res.code || code);
+      const more = d.book_ai ? (res.ai_used ? ' The AI web search didn’t find it either.' : ' Try “Search the web with AI” or “Read from a photo”.') : '';
+      setLookMsg({ tone: 'warn', text: (res.message || 'Not in the online catalogues (common for locally-published Nigerian books).') + more + ' Barcode saved — you can type the name and details.' });
+    }
+    if (res.warning) setLookMsg((m) => ({ tone: 'warn', text: res.warning + (m ? ' ' + m.text : '') }));
+  };
+  const doLookup = async (isbnArg, ai) => {
     const isbn = (isbnArg != null ? isbnArg : f.barcode) || '';
     if (!isbn.trim()) { setLookMsg({ tone: 'warn', text: 'Enter or scan an ISBN/barcode.' }); return; }
-    setLooking(true); setLookMsg(null); setDupes([]);
+    setLooking(ai === 'force' ? 'ai' : true); setDupes([]);
+    setLookMsg(ai === 'force' ? { tone: 'info', text: 'Searching bookshops and publishers on the web — this can take up to a minute…' } : null);
     try {
-      const res = await apiGet(`${d.isbn_lookup_url}?isbn=${encodeURIComponent(isbn)}`);
-      setDupes(res.existing || []);
-      if (res.found) { applyMeta(res.product); setLookMsg({ tone: 'success', text: 'Details filled in — set your prices and save.' }); }
-      else { set('barcode', res.isbn || isbn); setLookMsg({ tone: 'warn', text: 'Not in the online catalogues (common for locally-published Nigerian books). Barcode saved — just type the name and details.' }); }
-    } catch (e2) { setLookMsg({ tone: 'error', text: 'Lookup failed — type the details instead.' }); }
+      const res = await apiGet(`${d.isbn_lookup_url}?isbn=${encodeURIComponent(isbn)}${ai ? '&ai=' + ai : ''}`);
+      showResult(res, isbn);
+    } catch (e2) { setLookMsg({ tone: 'error', text: e2 && e2.status === 400 ? e2.message : 'Lookup failed — type the details instead.' }); }
     finally { setLooking(false); }
+  };
+  const readPhoto = async (file) => {
+    setLooking('photo'); setDupes([]); setLookMsg({ tone: 'info', text: 'Reading the book from your photo…' });
+    const r = await postFile(d.book_photo_url, file);
+    setLooking(false);
+    if (r.ok) showResult(r); else setLookMsg({ tone: 'error', text: r.error || 'Couldn’t read that photo.' });
   };
   const onScanFile = async (e) => {
     const file = e.target.files && e.target.files[0]; e.target.value = '';
     if (!file) return;
-    if (!scanSupported) { setLookMsg({ tone: 'warn', text: 'Scanning isn’t supported here — type the ISBN.' }); return; }
+    if (!scanSupported) {
+      if (d.book_ai) { readPhoto(file); return; }
+      setLookMsg({ tone: 'warn', text: 'Scanning isn’t supported here — type the ISBN.' }); return;
+    }
     setLookMsg({ tone: 'info', text: 'Reading barcode…' });
     try {
       const bitmap = await createImageBitmap(file);
       // eslint-disable-next-line no-undef
-      const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'code_128'] });
+      const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39'] });
       const codes = await detector.detect(bitmap);
       if (codes && codes.length) { set('barcode', codes[0].rawValue); doLookup(codes[0].rawValue); }
+      else if (d.book_ai) readPhoto(file);
       else setLookMsg({ tone: 'warn', text: 'Couldn’t read a barcode — try a clearer photo.' });
-    } catch (e2) { setLookMsg({ tone: 'error', text: 'Could not read the image.' }); }
+    } catch (e2) { if (d.book_ai) readPhoto(file); else setLookMsg({ tone: 'error', text: 'Could not read the image.' }); }
   };
   const restockDupe = async (dp) => {
     const n = Number(await promptDialog({ title: 'Add stock',
@@ -101,10 +127,24 @@ export function ProductForm({ d, product, onClose, onSaved }) {
                      onChange={(e) => set('barcode', e.target.value)}
                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); doLookup(); } }} />
             </label>
-            <button type="button" className="btn btn-primary" onClick={() => doLookup()} disabled={looking}>{looking ? 'Looking…' : 'Look up'}</button>
+            <button type="button" className="btn btn-primary" onClick={() => doLookup()} disabled={!!looking}>{looking === true ? 'Looking…' : 'Look up'}</button>
             <button type="button" className="btn btn-secondary" onClick={() => fileRef.current && fileRef.current.click()} title={scanSupported ? 'Photo of the barcode' : 'Not supported here'}><i aria-hidden="true" className="fas fa-camera" /> Scan</button>
             <input ref={fileRef} type="file" accept="image/*" capture="environment" style={{ display: 'none' }} onChange={onScanFile} />
           </div>
+          {d.book_ai && (
+            <div style={{ display: 'flex', gap: '.5rem', flexWrap: 'wrap', marginTop: '.5rem' }}>
+              <button type="button" className="btn btn-sm btn-secondary" disabled={!!looking || !String(f.barcode || '').trim()} onClick={() => doLookup(null, 'force')}>
+                <i aria-hidden="true" className={'fas ' + (looking === 'ai' ? 'fa-spinner fa-spin' : 'fa-globe')} /> {looking === 'ai' ? 'Searching the web…' : 'Search the web with AI'}</button>
+              <button type="button" className="btn btn-sm btn-secondary" disabled={!!looking} onClick={() => photoRef.current && photoRef.current.click()}>
+                <i aria-hidden="true" className={'fas ' + (looking === 'photo' ? 'fa-spinner fa-spin' : 'fa-image')} /> {looking === 'photo' ? 'Reading…' : 'Read from a photo'}</button>
+              <input ref={photoRef} type="file" accept="image/*" capture="environment" style={{ display: 'none' }} onChange={(e) => { const fl = e.target.files && e.target.files[0]; e.target.value = ''; if (fl) readPhoto(fl); }} />
+            </div>)}
+          {found && (
+            <div style={{ display: 'flex', gap: '.7rem', alignItems: 'flex-start', marginTop: '.5rem' }}>
+              {found.cover_url && <img src={found.cover_url} alt="" referrerPolicy="no-referrer" style={{ width: 48, height: 70, objectFit: 'cover', borderRadius: 4 }} />}
+              <div className="text-sm"><strong>{found.name}</strong><div className="text-muted">{found.description}</div>
+                {found.evidence_url && <a href={found.evidence_url} target="_blank" rel="noopener noreferrer">Where the AI found it</a>}</div>
+            </div>)}
           {lookMsg && <div className={'alert alert-' + ({ success: 'success', error: 'danger', warn: 'warning', info: 'info' }[lookMsg.tone] || 'info')} role="status" style={{ margin: '.5rem 0 0' }}>{lookMsg.text}</div>}
           {dupes.length > 0 && (
             <div className="alert alert-warning" role="status" style={{ margin: '.5rem 0 0' }}>

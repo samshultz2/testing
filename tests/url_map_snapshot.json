@@ -4551,6 +4551,13 @@
 ]
 ],
 [
+"library.book_photo_lookup",
+"/library/api/book-photo",
+[
+"POST"
+]
+],
+[
 "library.book_search",
 "/library/book-search",
 [
@@ -8489,6 +8496,13 @@
 [
 "sales.pay_supplier",
 "/sales/suppliers/<int:supplier_id>/pay",
+[
+"POST"
+]
+],
+[
+"sales.product_book_photo",
+"/sales/api/book-photo",
 [
 "POST"
 ]

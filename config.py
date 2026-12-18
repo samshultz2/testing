@@ -161,6 +161,19 @@ class Config:
     # University Press Plc, Spectrum, Evans...) actually show up. Optional:
     # the ISBN lookup simply skips this source when no key is configured.
     ISBNDB_API_KEY = os.environ.get('ISBNDB_API_KEY', '')
+    # Optional Google Books API key. Without one Google rate-limits busy server
+    # addresses (HTTP 429), so a key makes that source dependable.
+    GOOGLE_BOOKS_API_KEY = os.environ.get('GOOGLE_BOOKS_API_KEY', '')
+    # Claude-assisted book identification (library and shop): finds a book on
+    # the open web when no catalogue has its ISBN / barcode, and reads a photo
+    # of a cover or copyright page. Self-disabling without ANTHROPIC_API_KEY or
+    # the `anthropic` package. Only the code or the book photo is sent.
+    BOOK_AI_ENABLED = _as_bool(os.environ.get('BOOK_AI_ENABLED'), default=True)
+    BOOK_AI_MODEL = os.environ.get('BOOK_AI_MODEL', 'claude-opus-5-5')
+    BOOK_AI_EFFORT = os.environ.get('BOOK_AI_EFFORT', 'medium')
+    # Search the web automatically when no catalogue knows the code (otherwise
+    # only when someone taps "Search the web").
+    BOOK_AI_AUTO = _as_bool(os.environ.get('BOOK_AI_AUTO'), default=True)
 
     # Email (SMTP). Empty host/from => email features stay disabled.
     SMTP_HOST = os.environ.get('SMTP_HOST', '')
