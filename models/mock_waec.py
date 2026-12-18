@@ -165,6 +165,24 @@ class MockWAECResult(db.Model):
         return self.grade in DISTINCTION_GRADES
 
 
+class AutoAbsent(dict):
+    """A broadsheet cell for a subject the student offers (their saved WAEC
+    subjects) but has no score entered for. It reads like an absent
+    MockWAECResult (``.is_absent`` is True, no score or grade) so every view
+    shows ABS and leaves it out of averages, but nothing is saved: entering a
+    score later simply replaces it. A dict so it also goes out as JSON."""
+
+    def __init__(self, student_id, subject):
+        super().__init__(id=None, student_id=student_id, subject=subject, score=None,
+                         grade=None, is_absent=True, auto_absent=True)
+
+    def __getattr__(self, key):
+        try:
+            return self[key]
+        except KeyError:
+            raise AttributeError(key)
+
+
 def sat_paper(r):
     """True when the student actually sat this paper: not marked absent and
     scored. Averages, grade counts and credit rates are worked out over these
@@ -377,6 +395,15 @@ class MockWAECAnalytics:
             present.add(r.subject)
             cells.setdefault(r.student_id, {})[r.subject] = r
             students[r.student_id] = r.student
+        # A subject a student offers but has no score for is shown as absent.
+        # Only subjects this exam has scores for count, so a paper nobody's
+        # scores are in yet doesn't turn the whole column into ABS.
+        by_lower = {p.lower(): p for p in present}
+        for sid, student in students.items():
+            for name in (student.waec_subject_list or []):
+                subj = by_lower.get(name.lower())
+                if subj and subj not in cells[sid]:
+                    cells[sid][subj] = AutoAbsent(sid, subj)
         subjects = MockWAECAnalytics._ordered_subjects(present)
 
         # Current class arm per student (best-effort — the broadsheet still
