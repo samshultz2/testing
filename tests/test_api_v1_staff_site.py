@@ -724,3 +724,55 @@ def test_site_class_timetable_edit_copy_backups(client, school, app):
     b = client.get('/api/v1/staff/site/timetable/backups', headers=h).get_json()
     assert any(x['label'] == 'App test' for x in b['backups'])
     assert client.get('/api/v1/staff/site/timetable/', headers=_hdr(client, 'sapp_clerk')).status_code == 403
+
+
+def test_site_settings_pages_through_the_app(client, school, app):
+    """Settings through the app: the hub, each page's JSON, saves for school
+    info, grades, traits, assessments, branches; payments and notifications
+    answer JSON too (no secret key comes back)."""
+    h = _hdr(client, 'sapp_admin')
+    keys = {i['key'] for s in client.get('/api/v1/staff/menu', headers=h).get_json()['sections'] for i in s['items']}
+    assert 'settings' in keys
+    ck = {i['key'] for s in client.get('/api/v1/staff/menu', headers=_hdr(client, 'sapp_clerk')).get_json()['sections'] for i in s['items']}
+    assert 'settings' not in ck
+    hub = client.get('/api/v1/staff/site/settings/', headers=h).get_json()
+    assert hub['page'] == 'index' and hub['urls']['school']
+    for path, page in [('school', 'school'), ('academic', 'academic'), ('grades', 'grades'), ('traits', 'traits'),
+                       ('assessments', 'assessments'), ('timetable-slots', 'timetable_slots'), ('branches', 'branches'),
+                       ('backup', 'backup'), ('audit', 'audit'), ('ocr', 'ocr'), ('payments', 'payments'),
+                       ('notifications', 'notifications')]:
+        r = client.get('/api/v1/staff/site/settings/' + path, headers=h)
+        assert r.status_code == 200, (path, r.status_code)
+        d = r.get_json()
+        assert d and d['page'] == page, path
+    pay = client.get('/api/v1/staff/site/settings/payments', headers=h).get_json()
+    assert 'secret_key' not in pay
+    r = client.post('/api/v1/staff/site/settings/school', headers=h, data={
+        'school_name': 'App School', 'school_address': 'Here', 'school_phone': '', 'school_email': '',
+        'school_motto': 'Learn', 'next_term_fees': '', 'next_term_begins': '', 'time_format': '12h'})
+    assert r.get_json()['ok'], r.get_json()
+    r = client.post('/api/v1/staff/site/settings/grades/save', headers=h, data={
+        'grade[]': ['A', 'B', 'F'], 'min_score[]': ['70', '50', '0'], 'max_score[]': ['100', '69', '49'],
+        'remark[]': ['Excellent', '', 'Fail']})
+    assert r.get_json()['ok']
+    g = client.get('/api/v1/staff/site/settings/grades', headers=h).get_json()
+    assert [x['grade'] for x in g['grades']] == ['A', 'B', 'F'] and g['grades'][1]['remark'] == ''
+    r = client.post('/api/v1/staff/site/settings/traits/save', headers=h, data={
+        'key[]': ['', ''], 'label[]': ['Punctuality', 'Neatness'], 'active[]': ['0']})
+    assert r.get_json()['ok']
+    t = client.get('/api/v1/staff/site/settings/traits', headers=h).get_json()
+    assert {x['label']: x['is_active'] for x in t['traits'] if x['label'] in ('Punctuality', 'Neatness')} == {'Punctuality': True, 'Neatness': False}
+    a = client.get('/api/v1/staff/site/settings/assessments', headers=h).get_json()
+    rows = a['assessments']
+    r = client.post('/api/v1/staff/site/settings/assessments/save', headers=h, data={
+        'id[]': [str(x['id']) for x in rows] + [''], 'name[]': [x['name'] for x in rows] + ['Project'],
+        'short_name[]': [x['short_name'] or '' for x in rows] + ['PRJ'], 'max_score[]': [str(x['max_score']) for x in rows] + ['5']})
+    assert r.get_json()['ok']
+    a2 = client.get('/api/v1/staff/site/settings/assessments', headers=h).get_json()
+    assert a2['assessments'][-1]['name'] == 'Project' and len(a2['assessments']) == len(rows) + 1
+    r = client.post('/api/v1/staff/site/settings/branches/add', headers=h, data={'name': 'App Branch', 'code': 'APB'})
+    assert r.get_json()['ok'], r.get_json()
+    r = client.post('/api/v1/staff/site/settings/notifications', headers=h, data={'ch_inapp': 'on'})
+    assert r.get_json()['ok']
+    n = client.get('/api/v1/staff/site/settings/notifications', headers=h).get_json()
+    assert n['prefs']['inapp'] is True and n['prefs']['push'] is False

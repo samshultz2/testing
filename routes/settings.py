@@ -1158,6 +1158,16 @@ def payments_settings():
     from utils.tenant_runtime import current_tenant
     t = current_tenant()
     host = f'{t.subdomain}.{base}' if (t and base) else request.host
+    if _wants_json():   # the staff app (never sends the secret key back)
+        return _render({
+            'page': 'payments', 'provider': pay_gw.active_provider(),
+            'providers': [{'id': p, 'name': gw.PROVIDER_LABELS[p]} for p in gw.PROVIDERS],
+            'configured': pay_gw.is_configured(), 'public_key': pay_gw.public_key(),
+            'has_extra': bool(pay_gw.provider_keys().get('extra')),
+            'webhook_url': f'https://{host}/parent/pay/webhook', 'online': _online_payment_stats(),
+            'finance_url': _safe_url('finance.dashboard'),
+            'submit_url': url_for('settings.payments_settings'), 'back_url': url_for('settings.index'),
+        })
     return render_template('settings/payments.html',
                            provider=pay_gw.active_provider(),
                            providers=[{'id': p, 'name': gw.PROVIDER_LABELS[p]} for p in gw.PROVIDERS],
@@ -2312,6 +2322,16 @@ def notification_prefs():
         else:
             flash('Sign in with a staff account to set notification preferences.', 'warning')
         return redirect(url_for('settings.notification_prefs'))
+    if _wants_json():   # the staff app
+        return _render({
+            'page': 'notifications', 'has_user': bool(uid), 'flag_on': flag_enabled(),
+            'channels': [{'id': ch, 'label': CHANNEL_LABELS.get(ch, ch)} for ch in CHANNELS],
+            'prefs': get_prefs(uid) if uid else {},
+            'push_topics': [{'id': t, 'label': PUSH_TOPIC_LABELS.get(t, t)} for t in PUSH_TOPICS],
+            'push_topic_prefs': get_push_topics(uid) if uid else {},
+            'ready': _channel_readiness(uid),
+            'submit_url': url_for('settings.notification_prefs'), 'back_url': url_for('settings.index'),
+        })
     return render_template('settings/notifications.html',
                            prefs=get_prefs(uid) if uid else {}, channels=CHANNELS,
                            labels=CHANNEL_LABELS, has_user=bool(uid), flag_on=flag_enabled(),

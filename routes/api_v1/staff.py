@@ -667,6 +667,9 @@ MENU = [
         ('users_matrix', 'Access by section', 'Who can open and change each section', 'grid', 'users.matrix', '/users/matrix'),
         ('users_groups', 'Permission groups', 'Ready-made access for a team', 'layers', 'users.groups', '/users/groups'),
     ]),
+    ('Settings', [
+        ('settings', 'Settings', 'School info, academic rules, grades, assessments, periods, backups and more', 'settings', 'settings.index', '/settings/'),
+    ]),
     ('Reports', [
         ('summary', 'School summary', 'Students, attendance, fees and staff at a glance', 'pie-chart', 'reports.summary_report', '/reports/summary'),
         ('reports', 'Data & exports', 'Export students and classes, import students', 'download', 'reports.index', '/reports/'),

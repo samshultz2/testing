@@ -43,6 +43,7 @@ import { AdmApplicantScreen, AdmApplicantsScreen, AdmDashboardScreen, AdmFormScr
 import { AlumniAnalyticsScreen, AlumniScreen, DocChecksScreen, GraduateCompareScreen, GraduateProfileScreen, GraduatesScreen, GraduateSss3Screen, PromoHistoryScreen, PromoHomeScreen, PromoProcessScreen, PromoRuleFormScreen, PromoRulesScreen } from './src/screens/admin/PromotionScreens';
 import { HrAttendanceScreen, HrDeductionAmountsScreen, HrDepartmentsScreen, HrHomeScreen, HrLeaveScreen, HrLoanNewScreen, HrLoanScreen, HrLoansScreen, HrPayrollRunScreen, HrPayrollScreen, HrRecruitmentScreen, HrReportsScreen, HrSettingsScreen, HrStaffFormScreen, HrStaffProfileScreen, HrStaffScreen, HrVacancyScreen } from './src/screens/admin/HrScreens';
 import { EvAgendaScreen, EvCalendarScreen, EvImportScreen } from './src/screens/admin/EventsScreens';
+import { SetAcademicScreen, SetAssessmentsScreen, SetAuditScreen, SetBackupScreen, SetBranchesScreen, SetGradesScreen, SetNotificationsScreen, SetOcrScreen, SetPaymentsScreen, SetSchoolScreen, SetSlotsScreen, SetTraitsScreen, SettingsScreen } from './src/screens/admin/SettingsScreens';
 import { TtBackupsScreen, TtClassScreen, TtEditScreen } from './src/screens/admin/ClassTimetableScreens';
 import { UserFormScreen, UserGroupsScreen, UserScreen, UsersAccessScreen, UsersScreen } from './src/screens/admin/UsersScreens';
 import { LibBooksScreen, LibBorrowerScreen, LibBorrowersScreen, LibHomeScreen, LibIssueScreen, LibLoansScreen, LibReadingListsScreen, LibReportsScreen, LibReservationsScreen, LibSettingsScreen } from './src/screens/admin/LibraryScreens';
@@ -134,6 +135,19 @@ function Root() {
           <Stack.Screen name="Timetable" component={TimetableScreen} options={{ title: 'My timetable' }} />
           <Stack.Screen name="TtClass" component={TtClassScreen} options={{ title: 'Class timetable' }} />
           <Stack.Screen name="TtEdit" component={TtEditScreen} options={{ title: 'Edit timetable' }} />
+          <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: 'Settings' }} />
+          <Stack.Screen name="SetSchool" component={SetSchoolScreen} options={{ title: 'School info' }} />
+          <Stack.Screen name="SetAcademic" component={SetAcademicScreen} options={{ title: 'Academic rules' }} />
+          <Stack.Screen name="SetGrades" component={SetGradesScreen} options={{ title: 'Grade scale' }} />
+          <Stack.Screen name="SetTraits" component={SetTraitsScreen} options={{ title: 'Behaviour traits' }} />
+          <Stack.Screen name="SetAssessments" component={SetAssessmentsScreen} options={{ title: 'Assessments' }} />
+          <Stack.Screen name="SetSlots" component={SetSlotsScreen} options={{ title: 'Timetable periods' }} />
+          <Stack.Screen name="SetBranches" component={SetBranchesScreen} options={{ title: 'Branches' }} />
+          <Stack.Screen name="SetBackup" component={SetBackupScreen} options={{ title: 'Backups' }} />
+          <Stack.Screen name="SetAudit" component={SetAuditScreen} options={{ title: 'Audit log' }} />
+          <Stack.Screen name="SetOcr" component={SetOcrScreen} options={{ title: 'AI result reading' }} />
+          <Stack.Screen name="SetPayments" component={SetPaymentsScreen} options={{ title: 'Online payments' }} />
+          <Stack.Screen name="SetNotifications" component={SetNotificationsScreen} options={{ title: 'My notifications' }} />
           <Stack.Screen name="TtBackups" component={TtBackupsScreen} options={{ title: 'Timetable backups' }} />
           <Stack.Screen name="Student" component={StudentScreen} options={({ route }: any) => ({ title: route.params?.name || 'Student' })} />
           <Stack.Screen name="StudentsList" component={StudentsScreen} options={{ title: 'Students' }} />
