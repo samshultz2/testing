@@ -776,6 +776,14 @@ def test_site_settings_pages_through_the_app(client, school, app):
     assert r.get_json()['ok']
     n = client.get('/api/v1/staff/site/settings/notifications', headers=h).get_json()
     assert n['prefs']['inapp'] is True and n['prefs']['push'] is False
+    # the app shares one database with later tests: put the traits and the
+    # assessment columns back the way they were
+    with app.app_context():
+        from models import db, BehaviouralTrait, AssessmentType
+        AssessmentType.query.filter_by(short_name='PRJ').delete()
+        for t in BehaviouralTrait.query.all():
+            t.is_active = True
+        db.session.commit()
 
 
 def test_site_student_exam_report(client, school, app):
@@ -1318,3 +1326,67 @@ def test_site_communication_through_the_app(client, school, app):
         from utils.sms_gateway import K_TERMII_KEY, K_PROVIDER
         SchoolSettings.set(K_TERMII_KEY, '', 'string', 'k'); SchoolSettings.set(K_PROVIDER, 'none', 'string', 'p')
         db.session.commit()
+
+
+def test_site_cbt_bank_syllabus_and_settings_through_the_app(client, school, app):
+    """The CBT question bank (write with a difficulty, filter, remove one and
+    many), the WAEC/JAMB syllabus (add, edit, sub-topic, remove), topic
+    mastery, the supervisor PIN, lab setup, filling a test from the Mock JAMB
+    bank and one student's activity all answer the app as JSON."""
+    h = _hdr(client, 'sapp_admin')
+    with app.app_context():
+        from models import db, Subject, CBTExam, MockJAMBQuestion, Student
+        subj = Subject(name='Bank Subject'); db.session.add(subj); db.session.flush()
+        ex = CBTExam(title='Fill test', subject_id=subj.id, term_id=school['term']); db.session.add(ex)
+        for i, t in enumerate(['Waves', 'Waves', 'Optics']):
+            db.session.add(MockJAMBQuestion(subject_id=subj.id, topic=t, question_text='Past question %d' % i,
+                                            option_a='a', option_b='b', option_c='c', option_d='d', correct_option='A'))
+        st = Student(student_id='ACT01', first_name='Ade', surname='Active', gender='Male'); db.session.add(st)
+        db.session.commit()
+        sid, eid, stid = subj.id, ex.id, st.id
+    # the question editor in bank mode
+    r = client.get('/api/v1/staff/cbt/question-editor?bank=1&subject_id=%d' % sid, headers=h)
+    assert r.status_code == 200 and 'qdiff' in r.get_data(as_text=True)
+    for txt, diff in (('Bank one', 'Hard'), ('Bank two', 'Easy'), ('Bank three', 'Easy')):
+        r = client.post('/api/v1/staff/site/cbt/bank/add', headers=h, data={
+            'subject_id': sid, 'question_text': txt, 'option_a': '1', 'option_b': '2', 'correct_option': 'A',
+            'topic': 'Motion', 'difficulty': diff, 'marks': '1'})
+        assert r.get_json()['ok'], r.get_json()
+    b = client.get('/api/v1/staff/site/cbt/bank?subject_id=%d' % sid, headers=h).get_json()
+    assert b['pagination']['total'] == 3 and b['subject_counts'][str(sid)] == 3 and b['topics'] == [['Motion', 3]]
+    hard = client.get('/api/v1/staff/site/cbt/bank?subject_id=%d&difficulty=hard' % sid, headers=h).get_json()
+    assert [q['question_text'] for q in hard['questions']] == ['Bank one']
+    ids = [q['id'] for q in b['questions']]
+    assert client.post('/api/v1/staff/site/cbt/bank/%d/delete' % ids[0], headers=h).get_json()['ok']
+    assert client.post('/api/v1/staff/site/cbt/bank/delete', headers=h, data={'ids': ','.join(map(str, ids[1:]))}).get_json()['ok']
+    assert client.get('/api/v1/staff/site/cbt/bank?subject_id=%d' % sid, headers=h).get_json()['pagination']['total'] == 0
+    assert 'subjects' in client.get('/api/v1/staff/site/cbt/bank/import', headers=h).get_json()
+    # syllabus
+    assert client.post('/api/v1/staff/site/cbt/syllabus/add', headers=h, data={'subject_id': sid, 'title': 'Mechanics', 'exam_body': 'JAMB'}).get_json()['ok']
+    sy = client.get('/api/v1/staff/site/cbt/syllabus?subject_id=%d' % sid, headers=h).get_json()
+    top = sy['tree'][0]
+    assert top['title'] == 'Mechanics' and top['exam_body'] == 'JAMB'
+    assert client.post('/api/v1/staff/site/cbt/syllabus/add', headers=h, data={'subject_id': sid, 'title': 'Friction', 'parent_id': top['id']}).get_json()['ok']
+    assert client.post('/api/v1/staff/site/cbt/syllabus/%d/edit' % top['id'], headers=h, data={'title': 'Mechanics I', 'exam_body': 'Both'}).get_json()['ok']
+    sy = client.get('/api/v1/staff/site/cbt/syllabus?subject_id=%d' % sid, headers=h).get_json()
+    assert sy['tree'][0]['title'] == 'Mechanics I' and [x['title'] for x in sy['tree'][0]['subtopics']] == ['Friction']
+    assert client.post('/api/v1/staff/site/cbt/syllabus/%d/delete' % top['id'], headers=h).get_json()['ok']
+    assert client.get('/api/v1/staff/site/cbt/syllabus?subject_id=%d' % sid, headers=h).get_json()['tree'] == []
+    # mastery, settings, lab
+    assert 'subjects' in client.get('/api/v1/staff/site/cbt/subject-topics', headers=h).get_json()
+    assert client.post('/api/v1/staff/site/cbt/settings', headers=h, data={'supervisor_pin': '4321'}).get_json()['ok']
+    assert client.get('/api/v1/staff/site/cbt/settings', headers=h).get_json()['supervisor_pin'] == '4321'
+    assert client.get('/api/v1/staff/site/cbt/lab-setup', headers=h).get_json()['portal_url'].endswith('/exam/login')
+    # fill from the Mock JAMB bank
+    f = client.get('/api/v1/staff/site/cbt/exams/%d/fill-from-jamb' % eid, headers=h).get_json()
+    assert f['total'] == 3 and f['topics'][0] == {'topic': 'Waves', 'value': 'Waves', 'count': 2}
+    r = client.post('/api/v1/staff/site/cbt/exams/%d/fill-from-jamb' % eid, headers=h, data={'topics': ['Waves'], 'count': '5', 'marks': '2'})
+    assert r.get_json()['ok']
+    qs = client.get('/api/v1/staff/site/cbt/exams/%d' % eid, headers=h).get_json()['questions']
+    assert len(qs) == 2 and all(q['marks'] == 2 for q in qs)
+    # one student's activity
+    a = client.get('/api/v1/staff/site/cbt/activity/%d' % stid, headers=h).get_json()
+    assert a['st']['name'] and a['days'] == 30 and a['groups'] == []
+    menu = client.get('/api/v1/staff/menu', headers=h).get_json()
+    keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
+    assert {'cbt_bank', 'cbt_syllabus', 'cbt_mastery', 'cbt_lab'} <= keys

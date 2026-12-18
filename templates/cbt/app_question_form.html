@@ -89,7 +89,7 @@ textarea.form-control{min-height:7rem;resize:vertical}
   <div class="card">
     <div class="row2">
       <div><label class="form-label" for="qmarks">Marks</label><input type="number" name="marks" id="qmarks" class="form-control" step="0.5" min="0.5" inputmode="decimal" value="{{ (q.marks|round(1)) if q and q.marks is not none else (request.args.get('marks') or 1) }}"></div>
-      <div></div>
+      {% if bank %}<div><label class="form-label" for="qdiff">Difficulty</label><select name="difficulty" id="qdiff" class="form-control">{% for d in ('Easy', 'Medium', 'Hard') %}<option value="{{ d }}" {{ 'selected' if d == (request.args.get('difficulty') or 'Medium') }}>{{ d }}</option>{% endfor %}</select></div>{% else %}<div></div>{% endif %}
     </div>
     <label class="form-label" for="qtopic" style="margin-top:10px">Topic</label>
     {% set cur_topic = (q.topic if q else request.args.get('topic', '')) or '' %}
@@ -149,7 +149,7 @@ textarea.form-control{min-height:7rem;resize:vertical}
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var fd = new FormData(f), out = {};
-    ['question_text', 'option_a', 'option_b', 'option_c', 'option_d', 'correct_option', 'marks', 'topic', 'subtopic', 'remove_image'].forEach(function (k) {
+    ['question_text', 'option_a', 'option_b', 'option_c', 'option_d', 'correct_option', 'marks', 'topic', 'subtopic', 'remove_image', 'difficulty'].forEach(function (k) {
       var v = fd.get(k); if (v !== null) out[k] = String(v);
     });
     if (!String(out.question_text || '').trim()) { say('Type the question first.'); return; }
@@ -168,8 +168,8 @@ textarea.form-control{min-height:7rem;resize:vertical}
     btn.disabled = false; btn.textContent = again ? 'Add question' : 'Save changes';
     say(text, true);
     if (again) {   // ready for the next question: keep topic, sub-topic and marks
-      var keep = { topic: topic.value, sub: sub.value, marks: document.getElementById('qmarks').value };
-      f.reset(); topic.value = keep.topic; fill(false); sub.value = keep.sub; document.getElementById('qmarks').value = keep.marks;
+      var dd = document.getElementById('qdiff'); var keep = { topic: topic.value, sub: sub.value, marks: document.getElementById('qmarks').value, diff: dd ? dd.value : '' };
+      f.reset(); topic.value = keep.topic; fill(false); sub.value = keep.sub; document.getElementById('qmarks').value = keep.marks; if (dd && keep.diff) dd.value = keep.diff;
       document.getElementById('figNow').hidden = true; document.getElementById('pickText').textContent = 'Add a figure or diagram';
       window.scrollTo(0, 0);
     }

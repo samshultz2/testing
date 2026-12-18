@@ -72,8 +72,13 @@ export function CbtDashboardScreen({ navigation, route }: any) {
             { icon: 'key-outline', label: 'Student passwords', onPress: () => navigation.navigate('CbtPasswords', { url: B + '/passwords' }) },
             { icon: 'pulse-outline', label: 'Student activity', onPress: () => navigation.navigate('CbtActivity', { url: B + '/activity' }) },
             { icon: 'download-outline', label: 'All results (Excel)', onPress: () => download(withQuery(d.urls.export_all, { term_id: d.term_id }), 'CBT results') },
+            { heading: 'Questions' },
+            { icon: 'library-outline', label: 'Question bank', onPress: () => navigation.navigate('CbtBank', { url: B + '/bank' }) },
+            { icon: 'git-branch-outline', label: 'Syllabus topics', onPress: () => navigation.navigate('CbtSyllabus', { url: B + '/syllabus' }) },
+            { icon: 'analytics-outline', label: 'Topic mastery', onPress: () => navigation.navigate('CbtSubjectTopics', { url: B + '/subject-topics' }) },
             { heading: 'Settings' },
             { icon: 'lock-closed-outline', label: 'Supervisor PIN', onPress: async () => { try { const x: any = await api.site(B + '/settings'); setPin(x.supervisor_pin || ''); } catch (e: any) { notify('error', e.message); } } },
+            { icon: 'desktop-outline', label: 'Exam lab setup', onPress: () => navigation.navigate('CbtLabSetup', { url: B + '/lab-setup' }) },
           ]} />} />
         {banner}
         <Select label="Term" value={d.show_all ? 'all' : d.term_id} options={[...(d.terms || []).map((t: any) => ({ value: t.id, label: t.full_name })), { value: 'all', label: 'All terms' }]} onChange={(v) => p.go({ term_id: v })} />
@@ -258,6 +263,7 @@ export function CbtExamScreen({ navigation, route }: any) {
               { icon: 'cloud-upload-outline', label: 'Import from Excel / CSV', onPress: importFile },
               { icon: 'grid-outline', label: 'Get the import template', onPress: () => download(`${B}/exams/${e.id}/import-template`, 'Question template') },
               { icon: 'library-outline', label: 'Pick from the question bank', onPress: () => navigation.navigate('CbtBankPick', { url: `${B}/exams/${e.id}/import-bank` }) },
+              e.subject_id && { icon: 'shuffle-outline', label: 'Fill from the Mock JAMB bank', onPress: () => navigation.navigate('CbtFillFromJamb', { url: `${B}/exams/${e.id}/fill-from-jamb` }) },
               qs.length && { icon: 'checkbox-outline', label: 'Select questions to delete', onPress: () => setSel([]) },
               { heading: 'More' },
               { icon: 'trash-outline', label: 'Delete test', danger: true, onPress: del },
@@ -775,7 +781,7 @@ export function CbtPasswordsScreen({ route }: any) {
 }
 
 /** Who is online on the student portal and app. */
-export function CbtActivityScreen({ route }: any) {
+export function CbtActivityScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || B + '/activity');
   const d = p.data;
   const [q, setQ] = useState('');
@@ -794,14 +800,14 @@ export function CbtActivityScreen({ route }: any) {
           </View>
           <Search value={q} onChange={setQ} placeholder="Find a student" />
           {(d.rows || []).map((r: any) => (
-            <View key={r.id} style={[s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 11 }]}>
+            <Pressable key={r.id} onPress={() => navigation.navigate('CbtStudentActivity', { url: `${B}/activity/${r.id}` })} style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 11 }, pressed && { opacity: 0.7 }]}>
               <View style={{ width: 10, height: 10, borderRadius: 5, marginRight: 10, backgroundColor: r.online ? C.good : C.faint }} />
               <View style={{ flex: 1 }}>
                 <Text style={{ fontWeight: '600', color: C.ink }}>{r.name}</Text>
                 <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={2}>{r.where || r.class_name || ''}{r.online ? ` · ${r.activity || 'online'}` : r.last_seen_ago ? ` · seen ${r.last_seen_ago}` : ' · never signed in'}{r.device ? ` · ${r.device}` : ''}</Text>
               </View>
               {r.week ? <Badge text={`${r.week} this week`} tint="slate" /> : null}
-            </View>
+            </Pressable>
           ))}
           {!d.rows?.length ? <Blank icon="people-outline" title={d.show === 'online' ? 'Nobody online right now' : 'No students'} text="Change the filters to see more." /> : null}
           {d.total > d.per ? (

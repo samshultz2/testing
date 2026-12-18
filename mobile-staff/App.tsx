@@ -59,6 +59,7 @@ import { LibBooksScreen, LibBorrowerScreen, LibBorrowersScreen, LibHomeScreen, L
 import { SalesAnalyticsScreen, SalesAssetAuditScreen, SalesAssetScreen, SalesAssetsScreen, SalesCountScreen, SalesCountsScreen, SalesHistoryScreen, SalesHomeScreen, SalesMovementsScreen, SalesNewScreen, SalesProductsScreen, SalesPromosScreen, SalesPurchaseScreen, SalesPurchasesScreen, SalesReportsScreen, SalesSupplierScreen, SalesSuppliersScreen } from './src/screens/admin/SalesScreens';
 import { FinAccountingScreen, FinBatchScreen, FinBillingScreen, FinCollectionsScreen, FinDefaultersScreen, FinExpensesScreen, FinHomeScreen, FinInstallmentsScreen, FinItemsScreen, FinLedgerScreen, FinPaymentEditScreen, FinPaymentsScreen, FinRecordScreen, FinReportsScreen, FinSearchScreen, FinStatementScreen, FinStructureScreen } from './src/screens/admin/FinanceScreens';
 import { AcArmsScreen, AcAssignmentScreen, AcAssignmentsScreen, AcClassesScreen, AcCopyScreen, AcSessionFormScreen, AcSessionsScreen, AcSetupScreen, AcTermFormScreen, AcTermScreen, AcTermsScreen } from './src/screens/admin/AcademicsScreens';
+import { CbtBankImportScreen, CbtBankScreen, CbtFillFromJambScreen, CbtLabSetupScreen, CbtSettingsScreen, CbtStudentActivityScreen, CbtSubjectTopicsScreen, CbtSyllabusScreen } from './src/screens/exams/CbtBankScreens';
 import { CbtActivityScreen, CbtBankPickScreen, CbtDashboardScreen, CbtExamFormScreen, CbtExamScreen, CbtItemsScreen, CbtMonitorScreen, CbtPasswordsScreen, CbtResultsScreen, CbtReviewScreen } from './src/screens/exams/CbtScreens';
 import { ExamTimetablePasteScreen, ExamTimetableScreen, ExamTimetablesScreen } from './src/screens/exams/TimetableScreens';
 import { CbtQuestionEditorScreen } from './src/screens/exams/CbtQuestionEditor';
@@ -389,6 +390,14 @@ function Root() {
           <Stack.Screen name="CbtMonitor" component={CbtMonitorScreen} options={{ title: 'Live monitor' }} />
           <Stack.Screen name="CbtPasswords" component={CbtPasswordsScreen} options={{ title: 'Student passwords' }} />
           <Stack.Screen name="CbtActivity" component={CbtActivityScreen} options={{ title: 'Student activity' }} />
+          <Stack.Screen name="CbtStudentActivity" component={CbtStudentActivityScreen} options={{ title: 'Student activity' }} />
+          <Stack.Screen name="CbtBank" component={CbtBankScreen} options={{ title: 'Question bank' }} />
+          <Stack.Screen name="CbtBankImport" component={CbtBankImportScreen} options={{ title: 'Import questions' }} />
+          <Stack.Screen name="CbtSyllabus" component={CbtSyllabusScreen} options={{ title: 'Syllabus topics' }} />
+          <Stack.Screen name="CbtSubjectTopics" component={CbtSubjectTopicsScreen} options={{ title: 'Topic mastery' }} />
+          <Stack.Screen name="CbtSettings" component={CbtSettingsScreen} options={{ title: 'CBT settings' }} />
+          <Stack.Screen name="CbtLabSetup" component={CbtLabSetupScreen} options={{ title: 'Exam lab setup' }} />
+          <Stack.Screen name="CbtFillFromJamb" component={CbtFillFromJambScreen} options={{ title: 'Fill from Mock JAMB bank' }} />
           <Stack.Screen name="ReportComments" component={CommentsScreen} options={{ title: 'Comments' }} />
           <Stack.Screen name="Behaviour" component={BehaviourScreen} options={{ title: 'Behaviour' }} />
           <Stack.Screen name="PrintAll" component={PrintAllScreen} options={{ title: 'Print report cards' }} />

@@ -330,6 +330,10 @@ def _tpl_json(v, depth=0):
         except Exception:
             return None
     if hasattr(v, '_asdict'):                                   # SQLAlchemy rows
+        # an unlabelled column (func.count(...)) has no name: keep such a row
+        # as a plain list so no value is lost
+        if len(v._fields) != len(tuple(v)) or len(set(v._fields)) != len(v._fields):
+            return [_tpl_json(x, depth) for x in tuple(v)]
         return _tpl_json(v._asdict(), depth)
     if hasattr(v, 'items') and hasattr(v, 'pages') and hasattr(v, 'total'):   # pagination
         return {'items': _tpl_json(list(v.items), depth), 'page': v.page, 'pages': v.pages, 'total': v.total}
@@ -405,6 +409,7 @@ TEMPLATE_DATA = {
     # CBT pages without a JSON mode of their own
     'cbt.exam_detail', 'cbt.edit_question', 'cbt.monitor', 'cbt.attempt_review', 'cbt.student_activity',
     'cbt.student_activity_detail', 'cbt.passwords', 'cbt.bank', 'cbt.import_from_bank',
+    'cbt.bank_import', 'cbt.syllabus', 'cbt.fill_from_jamb_bank',
     # results analytics (WAEC / NECO / JAMB, mocks, predictions)
     'results.analytics_hub', 'results.analytics_insights', 'results.analytics_by_class',
     'results.analytics_trends', 'results.at_risk_watchlist', 'results.aspiration_hub',
@@ -700,6 +705,10 @@ MENU = [
         ('cbt', 'Online tests (CBT)', 'Set tests, add questions, watch live, mark', 'desktop', 'cbt.dashboard', '/cbt/'),
         ('cbt_passwords', 'Student passwords', 'Exam portal and app sign-in passwords', 'key', 'cbt.passwords', '/cbt/passwords'),
         ('cbt_activity', 'Student activity', 'Who is online on the portal and app', 'pulse', 'cbt.student_activity', '/cbt/activity'),
+        ('cbt_bank', 'Question bank', 'Saved questions by subject, topic and difficulty', 'library', 'cbt.bank', '/cbt/bank'),
+        ('cbt_syllabus', 'Syllabus topics', 'WAEC and JAMB topics for writing questions', 'git-branch', 'cbt.syllabus', '/cbt/syllabus'),
+        ('cbt_mastery', 'Topic mastery', 'How students do on each topic in CBT tests', 'analytics', 'cbt.subject_topics', '/cbt/subject-topics'),
+        ('cbt_lab', 'Exam lab setup', 'Ready the lab computers; supervisor PIN', 'desktop', 'cbt.lab_setup', '/cbt/lab-setup'),
     ]),
     ('Results analysis', [
         ('exam_analytics', 'Exam analytics', 'WAEC, NECO and JAMB: charts, trends, classes, scorecard', 'analytics', 'results.analytics_hub', '/results/analytics'),
@@ -1100,6 +1109,20 @@ def staff_cbt_question_editor():
     from utils.cbt_symbols import editor_config
     qid = request.args.get('question_id', type=int)
     q = None
+    if request.args.get('bank'):
+        # A question for the school's CBT question bank (no exam): the same
+        # editor, with the subject's topics and a difficulty.
+        from types import SimpleNamespace
+        from models import db, Subject
+        denied = gate('cbt.bank_add', write=True)
+        if denied is not None:
+            return denied
+        sid = request.args.get('subject_id', type=int)
+        subj = db.session.get(Subject, sid) if sid else None
+        e = SimpleNamespace(subject=subj, subject_id=subj.id if subj else None)
+        return render_template('cbt/app_question_form.html', e=e, q=None, sat=0, bank=True,
+                               math_editor=editor_config(subj.name if subj else ''),
+                               topic_tree=_subject_topic_tree(subj.id) if subj else [])
     if qid:
         denied = gate('cbt.edit_question', write=True)
         if denied is not None:

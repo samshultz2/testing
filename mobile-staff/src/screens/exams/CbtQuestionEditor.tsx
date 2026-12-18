@@ -13,21 +13,22 @@ const B = '/cbt';
  *  MathJax, topic and sub-topic lists, and a figure. Saving goes through the
  *  website's add / edit question view. */
 export function CbtQuestionEditorScreen({ navigation, route }: any) {
-  const { examId, questionId, topic, subtopic, marks } = route.params || {};
+  const { examId, questionId, topic, subtopic, marks, bankSubjectId } = route.params || {};
+  const bank = bankSubjectId !== undefined;
   const WebView = getWebView();
   const wv = useRef<any>(null);
   const [failed, setFailed] = useState('');
   const [key, setKey] = useState(0);
   const added = useRef(0);
-  useLayoutEffect(() => { navigation.setOptions({ title: questionId ? 'Edit question' : 'Add a question' }); }, [navigation, questionId]);
+  useLayoutEffect(() => { navigation.setOptions({ title: questionId ? 'Edit question' : bank ? 'Add to the question bank' : 'Add a question' }); }, [navigation, questionId, bank]);
   if (!WebView) return <Blank icon="construct-outline" title="Install the latest app" text="This version of the app can't show the maths editor. Install the newest EduSyncra Staff app to use it." />;
-  const q = new URLSearchParams(questionId ? { question_id: String(questionId) } : { exam_id: String(examId), topic: topic || '', subtopic: subtopic || '', marks: marks || '' });
+  const q = new URLSearchParams(questionId ? { question_id: String(questionId) } : bank ? { bank: '1', subject_id: String(bankSubjectId || ''), topic: topic || '' } : { exam_id: String(examId), topic: topic || '', subtopic: subtopic || '', marks: marks || '' });
   const uri = `${getBaseUrl()}/api/v1/staff/cbt/question-editor?${q.toString()}`;
   const base = getBaseUrl();
   const call = (fn: string, ...a: any[]) => wv.current?.injectJavaScript(`window.${fn} && window.${fn}(${a.map((x) => JSON.stringify(x)).join(',')});true;`);
   const save = async (m: any) => {
-    const url = questionId ? `${B}/questions/${questionId}/edit` : `${B}/exams/${examId}/questions/add`;
-    const r = await postForm(url, m.fields || {}, m.image);
+    const url = questionId ? `${B}/questions/${questionId}/edit` : bank ? `${B}/bank/add` : `${B}/exams/${examId}/questions/add`;
+    const r = await postForm(url, bank ? { ...(m.fields || {}), subject_id: bankSubjectId || '' } : (m.fields || {}), m.image);
     if (!r.ok) return call('appFailed', r.error);
     if (questionId) { navigation.goBack(); return; }
     added.current += 1;
