@@ -1538,7 +1538,7 @@ def new_audit():
             system_qty=p.stock_qty or 0, unit_cost=p.cost_price or 0))
     db.session.commit()
     return _ok(f'Count sheet {audit.reference} ready ({len(products)} items).',
-               url_for('sales.asset_audit_detail', audit_id=audit.id))
+               url_for('sales.audit_detail', audit_id=audit.id))
 
 
 def _audit_detail_payload(a):

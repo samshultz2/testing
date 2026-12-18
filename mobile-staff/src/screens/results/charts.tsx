@@ -236,6 +236,11 @@ export function LineChart({ labels, series, height = 160, suffix = '', min, max 
   const n = labels.length, padX = 18, inner = Math.max(1, w - padX * 2);
   const x = (i: number) => padX + (n === 1 ? inner / 2 : (inner * i) / (n - 1));
   const y = (v: number) => height - ((v - lo) / (hi - lo)) * height;
+  // Long series (e.g. 30 days): small dots, a date every few points, and
+  // values only on the highest and the latest point.
+  const dense = n > 10;
+  const stride = Math.ceil(n / 5);
+  const peak = (vals: (number | null)[]) => vals.reduce<number>((b, v, i) => (v != null && (b < 0 || Number(v) > Number(vals[b])) ? i : b), -1);
   return (
     <View>
       <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height: height + 8, marginTop: 6 }}>
@@ -252,10 +257,12 @@ export function LineChart({ labels, series, height = 160, suffix = '', min, max 
                 return <View key={'l' + i} style={{ position: 'absolute', left: (p.x + q.x) / 2 - len / 2, top: (p.y + q.y) / 2 - 1.5, width: len, height: 3, borderRadius: 2,
                   backgroundColor: col, transform: [{ rotate: `${Math.atan2(dy, dx)}rad` }] }} />;
               })}
-              {pts.map((p, i) => p ? (
+              {pts.map((p, i) => p ? (dense ? (
+                <View key={'d' + i} style={{ position: 'absolute', left: p.x - 2.5, top: p.y - 2.5, width: 5, height: 5, borderRadius: 3, backgroundColor: col }} />
+              ) : (
                 <View key={'d' + i} style={{ position: 'absolute', left: p.x - 5, top: p.y - 5, width: 10, height: 10, borderRadius: 5, backgroundColor: '#fff', borderWidth: 2.5, borderColor: col }} />
-              ) : null)}
-              {pts.map((p, i) => p && (series.length === 1 || i === pts.length - 1) ? (
+              )) : null)}
+              {pts.map((p, i) => p && (dense ? (i === peak(sr.values) || i === pts.length - 1) : (series.length === 1 || i === pts.length - 1)) ? (
                 <Text key={'v' + i} style={{ position: 'absolute', left: p.x - 30, width: 60, textAlign: 'center', top: p.y - 22, fontSize: 11, fontWeight: '800', color: col }}>{f1((p.v))}{suffix}</Text>
               ) : null)}
             </React.Fragment>
@@ -263,7 +270,7 @@ export function LineChart({ labels, series, height = 160, suffix = '', min, max 
         }) : null}
       </View>
       <View style={{ height: 18, marginTop: 4 }}>
-        {w ? labels.map((l, i) => (
+        {w ? labels.map((l, i) => (dense && i % stride && i !== n - 1) || (dense && i !== n - 1 && n - 1 - i < stride / 2) ? null : (
           <Text key={i} numberOfLines={1} style={{ position: 'absolute', left: x(i) - 40, width: 80, textAlign: 'center', fontSize: 11, color: C.muted }}>{l}</Text>
         )) : null}
       </View>

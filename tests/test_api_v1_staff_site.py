@@ -452,3 +452,61 @@ def test_today_clock_card_and_cbt_question_editor(client, school, app):
         db.session.delete(s)
         StaffMember.query.filter_by(surname='Clock').delete()
         db.session.commit()
+
+
+def test_site_library_sales_and_calendar(client, school, app):
+    """The library, shop and calendar pages answer as JSON through the app, a
+    sale prints its receipt, a stock count opens its own count sheet, the
+    calendar downloads as .ics and the menu lists all three areas."""
+    h = _hdr(client, 'sapp_admin')
+    site = '/api/v1/staff/site'
+    menu = client.get('/api/v1/staff/menu', headers=h).get_json()['sections']
+    keys = {i['key'] for s in menu for i in s['items']}
+    assert {'lib_home', 'lib_issue', 'sales_home', 'sales_new', 'sales_assets', 'events'} <= keys
+
+    r = client.post(site + '/library/books/add', headers=h, data={'title': 'App Lib Book', 'copies_total': 2})
+    assert r.get_json()['ok'] is True
+    d = client.get(site + '/library/books?q=App+Lib', headers=h).get_json()
+    assert d['books'][0]['copies_total'] == 2 and 'circulation_issue' in d['perms']['subs']
+    assert client.get(site + '/library/', headers=h).get_json()['page'] == 'dashboard'
+
+    r = client.post(site + '/sales/products/add', headers=h,
+                    data={'name': 'App Pen', 'category': 'Stationery', 'unit_price': 100, 'cost_price': 50, 'stock_qty': 10})
+    assert r.get_json()['ok'] is True
+    pid = next(x['id'] for x in client.get(site + '/sales/products?q=App+Pen', headers=h).get_json()['products'])
+    r = client.post(site + '/sales/new', headers=h, data={'product_id': [pid], 'quantity': [3], 'customer_type': 'Walk-in', 'payment_method': 'Cash'})
+    out = r.get_json()
+    assert out['ok'] is True and out['redirect'].startswith('/sales/receipt/')
+    r = client.get(site + out['redirect'], headers=h)
+    assert r.status_code == 200 and r.mimetype == 'text/html' and 'App Pen' in r.get_data(as_text=True)
+    r = client.post(site + '/sales/audits/new', headers=h, data={'category': 'Stationery'})
+    out = r.get_json()
+    assert out['ok'] is True and out['redirect'].startswith('/sales/audits/'), out
+    count = client.get(site + out['redirect'], headers=h).get_json()
+    assert count['page'] == 'audit_detail' and any(i['product'] == 'App Pen' for i in count['items'])
+    cid = count['id']
+    item = next(i for i in count['items'] if i['product'] == 'App Pen')
+    r = client.post(site + count['save_url'], headers=h, json={'counts': [{'item_id': item['id'], 'counted_qty': 6}]})
+    assert r.get_json()['ok'] is True
+
+    r = client.post(site + '/events/add', headers=h, data={'title': 'App Sports Day', 'category': 'Sport', 'start_date': '2026-12-19', 'all_day': '1'})
+    assert r.get_json()['ok'] is True
+    d = client.get(site + '/events/list?upcoming=0&category=Sport', headers=h).get_json()
+    ev = next(e for e in d['events'] if e['title'] == 'App Sports Day')
+    r = client.get(site + '/events/calendar.ics', headers=h)
+    assert r.status_code == 200 and r.mimetype == 'text/calendar' and 'App Sports Day' in r.get_data(as_text=True)
+
+    # leave nothing behind for other tests
+    with app.app_context():
+        from models import db, Book, Product, Sale, SaleItem, StockAudit, StockAuditItem, StockMovement, SchoolEvent, FinanceTransaction
+        db.session.query(StockAuditItem).filter_by(audit_id=cid).delete()
+        db.session.query(StockAudit).filter_by(id=cid).delete()
+        for s in Sale.query.join(SaleItem).filter(SaleItem.product_id == pid).all():
+            FinanceTransaction.query.filter(FinanceTransaction.origin_type.in_(('sale', 'sale_cogs')),
+                                            FinanceTransaction.origin_id == s.id).delete(synchronize_session=False)
+            SaleItem.query.filter_by(sale_id=s.id).delete(); db.session.delete(s)
+        StockMovement.query.filter_by(product_id=pid).delete()
+        Product.query.filter_by(id=pid).delete()
+        Book.query.filter_by(title='App Lib Book').delete()
+        SchoolEvent.query.filter_by(id=ev['id']).delete()
+        db.session.commit()

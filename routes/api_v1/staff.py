@@ -257,7 +257,8 @@ SITE_BLOCKED = {'main.set_view_branch', 'main.set_theme', 'main.api_push_subscri
                 'main.api_push_unsubscribe', 'users.impersonate'}
 # Printable website pages (plain HTML meant for the printer): sent as they are,
 # for the app to print or save as PDF.
-PRINT_PAGES = {'scratchcards.print_cards', 'exam_timetable.print_view', 'hr.print_payslip', 'finance.receipt'}
+PRINT_PAGES = {'scratchcards.print_cards', 'exam_timetable.print_view', 'hr.print_payslip', 'finance.receipt',
+               'sales.receipt', 'sales.product_labels'}
 FILE_TYPES = ('application/pdf', 'text/csv', 'text/calendar', 'application/zip', 'image/',
               'application/vnd.openxmlformats', 'application/vnd.ms-excel')
 
@@ -636,6 +637,26 @@ MENU = [
         ('fin_reports', 'Reports & collections', 'Term reports and money in by date', 'bar-chart', 'finance.reports', '/finance/reports'),
         ('fin_ledger', 'Ledger & accounts', 'All money in and out, financial statements', 'book', 'finance.overview', '/finance/overview'),
     ]),
+    ('Library', [
+        ('lib_home', 'Library overview', 'Books out, overdue, holds and popular titles', 'library', 'library.dashboard', '/library/'),
+        ('lib_issue', 'Issue a book', 'Lend a book to a student or staff member', 'arrow-forward-circle', 'library.issue', '/library/issue'),
+        ('lib_books', 'Books', 'The catalogue: add, edit, copies, ISBN look-up', 'book', 'library.books', '/library/books'),
+        ('lib_loans', 'Loans & returns', 'Return, renew, lost or damaged, overdue', 'swap-horizontal', 'library.loans', '/library/loans'),
+        ('lib_more', 'Borrowers, holds & reading lists', 'Who has what, reservations, class lists, reports', 'people', 'library.borrowers', '/library/borrowers'),
+    ]),
+    ('Shop & assets', [
+        ('sales_home', 'Sales overview', 'Takings, profit, low stock and best sellers', 'storefront', 'sales.dashboard', '/sales/'),
+        ('sales_new', 'New sale', 'Ring up a sale and print the receipt', 'cart', 'sales.new_sale', '/sales/new'),
+        ('sales_products', 'Products & stock', 'Prices, restock, adjust, labels', 'cube', 'sales.products', '/sales/products'),
+        ('sales_history', 'Sales history & analytics', 'Every sale with filters, charts by product and cashier', 'receipt', 'sales.history', '/sales/history'),
+        ('sales_buying', 'Suppliers & purchase orders', 'Order stock, approve, receive goods, pay suppliers', 'document-text', 'sales.purchases', '/sales/purchases'),
+        ('sales_counts', 'Stock counts', 'Count the shelves and sign off differences', 'clipboard', 'sales.audits', '/sales/audits'),
+        ('sales_assets', 'Fixed assets', 'Register, loans, repairs and physical audits', 'desktop', 'sales.assets', '/sales/assets'),
+    ]),
+    ('Calendar', [
+        ('events', 'School calendar', 'Events, holidays and exams by month', 'calendar', 'events.calendar', '/events/'),
+        ('events_list', 'Events list', 'Everything coming up, by category', 'list', 'events.agenda', '/events/list'),
+    ]),
     ('Reports', [
         ('summary', 'School summary', 'Students, attendance, fees and staff at a glance', 'pie-chart', 'reports.summary_report', '/reports/summary'),
         ('reports', 'Data & exports', 'Export students and classes, import students', 'download', 'reports.index', '/reports/'),
@@ -673,6 +694,10 @@ def staff_menu():
         skip.add('adm_add')
     if not allowed('finance.record_payment', write=True):
         skip.add('fin_record')
+    if not allowed('library.issue', write=True):
+        skip.add('lib_issue')
+    if not allowed('sales.new_sale', write=True):
+        skip.add('sales_new')
     sections = []
     for title, items in MENU:
         shown = [{'key': k, 'title': t, 'sub': sub, 'icon': ic, 'url': url}

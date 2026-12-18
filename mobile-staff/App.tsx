@@ -42,6 +42,9 @@ import { MockDeepScreen, MockHubScreen, MockItemsScreen, MockJambAnalyticsScreen
 import { AdmApplicantScreen, AdmApplicantsScreen, AdmDashboardScreen, AdmFormScreen } from './src/screens/admin/AdmissionsScreens';
 import { AlumniAnalyticsScreen, AlumniScreen, DocChecksScreen, GraduateCompareScreen, GraduateProfileScreen, GraduatesScreen, GraduateSss3Screen, PromoHistoryScreen, PromoHomeScreen, PromoProcessScreen, PromoRuleFormScreen, PromoRulesScreen } from './src/screens/admin/PromotionScreens';
 import { HrAttendanceScreen, HrDeductionAmountsScreen, HrDepartmentsScreen, HrHomeScreen, HrLeaveScreen, HrLoanNewScreen, HrLoanScreen, HrLoansScreen, HrPayrollRunScreen, HrPayrollScreen, HrRecruitmentScreen, HrReportsScreen, HrSettingsScreen, HrStaffFormScreen, HrStaffProfileScreen, HrStaffScreen, HrVacancyScreen } from './src/screens/admin/HrScreens';
+import { EvAgendaScreen, EvCalendarScreen } from './src/screens/admin/EventsScreens';
+import { LibBooksScreen, LibBorrowerScreen, LibBorrowersScreen, LibHomeScreen, LibIssueScreen, LibLoansScreen, LibReadingListsScreen, LibReportsScreen, LibReservationsScreen, LibSettingsScreen } from './src/screens/admin/LibraryScreens';
+import { SalesAnalyticsScreen, SalesAssetAuditScreen, SalesAssetScreen, SalesAssetsScreen, SalesCountScreen, SalesCountsScreen, SalesHistoryScreen, SalesHomeScreen, SalesMovementsScreen, SalesNewScreen, SalesProductsScreen, SalesPromosScreen, SalesPurchaseScreen, SalesPurchasesScreen, SalesReportsScreen, SalesSupplierScreen, SalesSuppliersScreen } from './src/screens/admin/SalesScreens';
 import { FinAccountingScreen, FinBatchScreen, FinBillingScreen, FinCollectionsScreen, FinDefaultersScreen, FinExpensesScreen, FinHomeScreen, FinInstallmentsScreen, FinItemsScreen, FinLedgerScreen, FinPaymentEditScreen, FinPaymentsScreen, FinRecordScreen, FinReportsScreen, FinSearchScreen, FinStatementScreen, FinStructureScreen } from './src/screens/admin/FinanceScreens';
 import { AcArmsScreen, AcAssignmentScreen, AcAssignmentsScreen, AcClassesScreen, AcCopyScreen, AcSessionFormScreen, AcSessionsScreen, AcSetupScreen, AcTermFormScreen, AcTermScreen, AcTermsScreen } from './src/screens/admin/AcademicsScreens';
 import { CbtActivityScreen, CbtBankPickScreen, CbtDashboardScreen, CbtExamFormScreen, CbtExamScreen, CbtItemsScreen, CbtMonitorScreen, CbtPasswordsScreen, CbtResultsScreen, CbtReviewScreen } from './src/screens/exams/CbtScreens';
@@ -220,6 +223,35 @@ function Root() {
           <Stack.Screen name="HrReports" component={HrReportsScreen} options={{ title: 'HR reports' }} />
           <Stack.Screen name="HrSettings" component={HrSettingsScreen} options={{ title: 'HR settings' }} />
           <Stack.Screen name="HrDeductionAmounts" component={HrDeductionAmountsScreen} options={{ title: 'Deduction amounts' }} />
+          <Stack.Screen name="EvCalendar" component={EvCalendarScreen} options={{ title: 'Calendar' }} />
+          <Stack.Screen name="EvAgenda" component={EvAgendaScreen} options={{ title: 'Events' }} />
+          <Stack.Screen name="LibHome" component={LibHomeScreen} options={{ title: 'Library' }} />
+          <Stack.Screen name="LibBooks" component={LibBooksScreen} options={{ title: 'Books' }} />
+          <Stack.Screen name="LibIssue" component={LibIssueScreen} options={{ title: 'Issue a book' }} />
+          <Stack.Screen name="LibLoans" component={LibLoansScreen} options={{ title: 'Loans' }} />
+          <Stack.Screen name="LibBorrowers" component={LibBorrowersScreen} options={{ title: 'Borrowers' }} />
+          <Stack.Screen name="LibBorrower" component={LibBorrowerScreen} options={{ title: 'Borrower' }} />
+          <Stack.Screen name="LibReservations" component={LibReservationsScreen} options={{ title: 'Reservations' }} />
+          <Stack.Screen name="LibReadingLists" component={LibReadingListsScreen} options={{ title: 'Reading lists' }} />
+          <Stack.Screen name="LibReports" component={LibReportsScreen} options={{ title: 'Library reports' }} />
+          <Stack.Screen name="LibSettings" component={LibSettingsScreen} options={{ title: 'Library settings' }} />
+          <Stack.Screen name="SalesHome" component={SalesHomeScreen} options={{ title: 'Sales & stock' }} />
+          <Stack.Screen name="SalesNew" component={SalesNewScreen} options={{ title: 'New sale' }} />
+          <Stack.Screen name="SalesProducts" component={SalesProductsScreen} options={{ title: 'Products' }} />
+          <Stack.Screen name="SalesHistory" component={SalesHistoryScreen} options={{ title: 'Sales history' }} />
+          <Stack.Screen name="SalesAnalytics" component={SalesAnalyticsScreen} options={{ title: 'Sales analytics' }} />
+          <Stack.Screen name="SalesMovements" component={SalesMovementsScreen} options={{ title: 'Stock movements' }} />
+          <Stack.Screen name="SalesSuppliers" component={SalesSuppliersScreen} options={{ title: 'Suppliers' }} />
+          <Stack.Screen name="SalesSupplier" component={SalesSupplierScreen} options={{ title: 'Supplier' }} />
+          <Stack.Screen name="SalesPurchases" component={SalesPurchasesScreen} options={{ title: 'Purchase orders' }} />
+          <Stack.Screen name="SalesPurchase" component={SalesPurchaseScreen} options={{ title: 'Purchase order' }} />
+          <Stack.Screen name="SalesPromos" component={SalesPromosScreen} options={{ title: 'Promo codes' }} />
+          <Stack.Screen name="SalesCounts" component={SalesCountsScreen} options={{ title: 'Stock counts' }} />
+          <Stack.Screen name="SalesCount" component={SalesCountScreen} options={{ title: 'Stock count' }} />
+          <Stack.Screen name="SalesReports" component={SalesReportsScreen} options={{ title: 'Shop reports' }} />
+          <Stack.Screen name="SalesAssets" component={SalesAssetsScreen} options={{ title: 'Fixed assets' }} />
+          <Stack.Screen name="SalesAsset" component={SalesAssetScreen} options={{ title: 'Asset' }} />
+          <Stack.Screen name="SalesAssetAudit" component={SalesAssetAuditScreen} options={{ title: 'Asset audit' }} />
           <Stack.Screen name="FinHome" component={FinHomeScreen} options={{ title: 'Finance' }} />
           <Stack.Screen name="FinPayments" component={FinPaymentsScreen} options={{ title: 'Payments' }} />
           <Stack.Screen name="FinRecord" component={FinRecordScreen} options={{ title: 'Record a payment' }} />
