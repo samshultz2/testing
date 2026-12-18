@@ -653,6 +653,11 @@ MENU = [
         ('sales_counts', 'Stock counts', 'Count the shelves and sign off differences', 'clipboard', 'sales.audits', '/sales/audits'),
         ('sales_assets', 'Fixed assets', 'Register, loans, repairs and physical audits', 'desktop', 'sales.assets', '/sales/assets'),
     ]),
+    ('Timetable', [
+        ('tt_class', 'Class timetables', "Each class's week, periods per subject, PDFs, edit and copy", 'grid', 'timetable.index', '/timetable/'),
+        ('tt_mine', 'My timetable', 'What you teach now, next and this week', 'person', 'timetable.my_timetable', '/timetable/mine'),
+        ('tt_backups', 'Timetable backups', 'Take a copy, restore or delete', 'archive', 'timetable.backups', '/timetable/backups'),
+    ]),
     ('Calendar', [
         ('events', 'School calendar', 'Events, holidays and exams by month', 'calendar', 'events.calendar', '/events/'),
         ('events_list', 'Events list', 'Everything coming up, by category', 'list', 'events.agenda', '/events/list'),

@@ -227,6 +227,9 @@ registerRoutes([
   [/^\/attendance\/alerts(\?|$)/, 'AttAlerts'],
   [/^\/communication\/messages\/\d+(\?|$)/, 'Campaign'],
   [/^\/timetable\/mine(\?|$)/, 'Timetable'],
+  [/^\/timetable\/edit\/\d+\/?(\?|$)/, 'TtEdit'],
+  [/^\/timetable\/backups\/?(\?|$)/, 'TtBackups'],
+  [/^\/timetable\/?(\?|$)/, 'TtClass'],
   [/^\/finance\/?(\?|$)/, 'FinHome'],
   [/^\/communication\/?(\?|$)/, 'Messages'],
 ]);

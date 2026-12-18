@@ -676,3 +676,51 @@ def test_site_users_and_access(client, school, app):
     assert r.get_json()['ok'], r.get_json()
     g = client.get('/api/v1/staff/site/users/groups', headers=h).get_json()
     assert any(x['name'] == 'Bursary' and x['permissions'].get('finance') == 'edit' for x in g['groups'])
+
+
+def test_site_class_timetable_edit_copy_backups(client, school, app):
+    """Class timetables through the app: view, edit a period, copy to another
+    class, PDF, backups; a clerk without the timetable module sees none of it."""
+    h = _hdr(client, 'sapp_admin')
+    keys = {i['key'] for s in client.get('/api/v1/staff/menu', headers=h).get_json()['sections'] for i in s['items']}
+    assert {'tt_class', 'tt_mine', 'tt_backups'} <= keys
+    ck = {i['key'] for s in client.get('/api/v1/staff/menu', headers=_hdr(client, 'sapp_clerk')).get_json()['sections'] for i in s['items']}
+    assert not ck & {'tt_class', 'tt_backups'}
+    with app.app_context():
+        from datetime import time
+        from models import db, TimetableSlot, ClassArmAssignment
+        if not TimetableSlot.query.filter_by(is_break=False, is_active=True).count():
+            db.session.add(TimetableSlot(slot_number=1, name='P1', start_time=time(8, 0), end_time=time(8, 40), order=1,
+                                         is_active=True, is_break=False))
+            db.session.commit()
+        slot = TimetableSlot.query.filter_by(is_break=False, is_active=True).first().id
+        caas = ClassArmAssignment.query.filter_by(term_id=school['term']).all()
+        a1 = caas[0].id
+        a2 = caas[1].id if len(caas) > 1 else None
+    d = client.get(f"/api/v1/staff/site/timetable/?term_id={school['term']}&assignment_id={a1}", headers=h).get_json()
+    assert d['page'] == 'index' and d['urls']['edit'] and 'perms' in d
+    e = client.get('/api/v1/staff/site' + d['urls']['edit'], headers=h).get_json()
+    assert e['page'] == 'edit' and e['save_url']
+    if e['subjects']:
+        sid = e['subjects'][0]['subject_id']
+        r = client.post('/api/v1/staff/site' + e['save_url'], headers=h,
+                        data={f'entry_0_{slot}': str(sid), f'teacher_0_{slot}': 'Mrs Ade'})
+        assert r.get_json()['ok'], r.get_json()
+        with app.app_context():
+            from models import ClassTimetable
+            assert ClassTimetable.query.filter_by(class_arm_assignment_id=a1, day_of_week=0, slot_id=slot,
+                                                  is_active=True).first().teacher_name == 'Mrs Ade'
+        if a2:
+            r = client.post('/api/v1/staff/site/timetable/copy', headers=h,
+                            data={'from_assignment_id': a1, 'to_assignment_id': a2})
+            assert r.get_json()['ok'], r.get_json()
+    d = client.get(f"/api/v1/staff/site/timetable/?term_id={school['term']}&assignment_id={a1}", headers=h).get_json()
+    r = client.get('/api/v1/staff/site' + d['urls']['pdf'], headers=h)
+    assert r.status_code == 200 and r.mimetype == 'application/pdf'
+    b = client.get('/api/v1/staff/site/timetable/backups', headers=h).get_json()
+    assert b['page'] == 'backups'
+    r = client.post('/api/v1/staff/site' + b['create_url'], headers=h, data={'term_id': school['term'], 'label': 'App test'})
+    assert r.get_json()['ok'], r.get_json()
+    b = client.get('/api/v1/staff/site/timetable/backups', headers=h).get_json()
+    assert any(x['label'] == 'App test' for x in b['backups'])
+    assert client.get('/api/v1/staff/site/timetable/', headers=_hdr(client, 'sapp_clerk')).status_code == 403
