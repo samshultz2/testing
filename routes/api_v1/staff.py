@@ -657,6 +657,11 @@ MENU = [
         ('events', 'School calendar', 'Events, holidays and exams by month', 'calendar', 'events.calendar', '/events/'),
         ('events_list', 'Events list', 'Everything coming up, by category', 'list', 'events.agenda', '/events/list'),
     ]),
+    ('Users & access', [
+        ('users', 'Users', 'Accounts, roles, passwords and two-step sign-in', 'people-circle', 'users.index', '/users/'),
+        ('users_matrix', 'Access by section', 'Who can open and change each section', 'grid', 'users.matrix', '/users/matrix'),
+        ('users_groups', 'Permission groups', 'Ready-made access for a team', 'layers', 'users.groups', '/users/groups'),
+    ]),
     ('Reports', [
         ('summary', 'School summary', 'Students, attendance, fees and staff at a glance', 'pie-chart', 'reports.summary_report', '/reports/summary'),
         ('reports', 'Data & exports', 'Export students and classes, import students', 'download', 'reports.index', '/reports/'),
@@ -698,6 +703,10 @@ def staff_menu():
         skip.add('lib_issue')
     if not allowed('sales.new_sale', write=True):
         skip.add('sales_new')
+    # Users & access: for people who may manage accounts (as on the website).
+    from utils.access_control import can_manage_users
+    if not can_manage_users():
+        skip |= {'users', 'users_matrix', 'users_groups'}
     sections = []
     for title, items in MENU:
         shown = [{'key': k, 'title': t, 'sub': sub, 'icon': ic, 'url': url}

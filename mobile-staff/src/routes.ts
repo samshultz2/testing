@@ -148,6 +148,12 @@ registerRoutes([
   [/^\/events\/?(\?|$)/, 'EvCalendar'],
   [/^\/events\/list\/?(\?|$)/, 'EvAgenda'],
   [/^\/events\/import\/?(\?|$)/, 'EvImport'],
+  [/^\/users\/?(\?|$)/, 'Users'],
+  [/^\/users\/add\/?(\?|$)/, 'UserForm'],
+  [/^\/users\/\d+\/edit\/?(\?|$)/, 'UserForm'],
+  [/^\/users\/\d+\/?(\?|$)/, 'User'],
+  [/^\/users\/matrix\/?(\?|$)/, 'UsersAccess'],
+  [/^\/users\/groups\/?(\?|$)/, 'UserGroups'],
   // finance
   [/^\/finance\/payments\/record(\?|$)/, 'FinRecord'],
   [/^\/finance\/payments\/batch(\?|$)/, 'FinBatch'],

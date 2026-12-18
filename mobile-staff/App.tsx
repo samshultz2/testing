@@ -43,6 +43,7 @@ import { AdmApplicantScreen, AdmApplicantsScreen, AdmDashboardScreen, AdmFormScr
 import { AlumniAnalyticsScreen, AlumniScreen, DocChecksScreen, GraduateCompareScreen, GraduateProfileScreen, GraduatesScreen, GraduateSss3Screen, PromoHistoryScreen, PromoHomeScreen, PromoProcessScreen, PromoRuleFormScreen, PromoRulesScreen } from './src/screens/admin/PromotionScreens';
 import { HrAttendanceScreen, HrDeductionAmountsScreen, HrDepartmentsScreen, HrHomeScreen, HrLeaveScreen, HrLoanNewScreen, HrLoanScreen, HrLoansScreen, HrPayrollRunScreen, HrPayrollScreen, HrRecruitmentScreen, HrReportsScreen, HrSettingsScreen, HrStaffFormScreen, HrStaffProfileScreen, HrStaffScreen, HrVacancyScreen } from './src/screens/admin/HrScreens';
 import { EvAgendaScreen, EvCalendarScreen, EvImportScreen } from './src/screens/admin/EventsScreens';
+import { UserFormScreen, UserGroupsScreen, UserScreen, UsersAccessScreen, UsersScreen } from './src/screens/admin/UsersScreens';
 import { LibBooksScreen, LibBorrowerScreen, LibBorrowersScreen, LibHomeScreen, LibIssueScreen, LibLoansScreen, LibReadingListsScreen, LibReportsScreen, LibReservationsScreen, LibSettingsScreen } from './src/screens/admin/LibraryScreens';
 import { SalesAnalyticsScreen, SalesAssetAuditScreen, SalesAssetScreen, SalesAssetsScreen, SalesCountScreen, SalesCountsScreen, SalesHistoryScreen, SalesHomeScreen, SalesMovementsScreen, SalesNewScreen, SalesProductsScreen, SalesPromosScreen, SalesPurchaseScreen, SalesPurchasesScreen, SalesReportsScreen, SalesSupplierScreen, SalesSuppliersScreen } from './src/screens/admin/SalesScreens';
 import { FinAccountingScreen, FinBatchScreen, FinBillingScreen, FinCollectionsScreen, FinDefaultersScreen, FinExpensesScreen, FinHomeScreen, FinInstallmentsScreen, FinItemsScreen, FinLedgerScreen, FinPaymentEditScreen, FinPaymentsScreen, FinRecordScreen, FinReportsScreen, FinSearchScreen, FinStatementScreen, FinStructureScreen } from './src/screens/admin/FinanceScreens';
@@ -226,6 +227,11 @@ function Root() {
           <Stack.Screen name="EvCalendar" component={EvCalendarScreen} options={{ title: 'Calendar' }} />
           <Stack.Screen name="EvAgenda" component={EvAgendaScreen} options={{ title: 'Events' }} />
           <Stack.Screen name="EvImport" component={EvImportScreen} options={{ title: 'Import a calendar' }} />
+          <Stack.Screen name="Users" component={UsersScreen} options={{ title: 'Users' }} />
+          <Stack.Screen name="User" component={UserScreen} options={{ title: 'User' }} />
+          <Stack.Screen name="UserForm" component={UserFormScreen} options={{ title: 'User' }} />
+          <Stack.Screen name="UsersAccess" component={UsersAccessScreen} options={{ title: 'Access by section' }} />
+          <Stack.Screen name="UserGroups" component={UserGroupsScreen} options={{ title: 'Permission groups' }} />
           <Stack.Screen name="LibHome" component={LibHomeScreen} options={{ title: 'Library' }} />
           <Stack.Screen name="LibBooks" component={LibBooksScreen} options={{ title: 'Books' }} />
           <Stack.Screen name="LibIssue" component={LibIssueScreen} options={{ title: 'Issue a book' }} />

@@ -616,3 +616,63 @@ def test_new_unit_tracked_asset_is_not_disposed(client, school, app):
         AssetLog.query.filter_by(asset_id=a['id']).delete()
         FixedAsset.query.filter_by(id=a['id']).delete()
         db.session.commit()
+
+
+def test_site_users_and_access(client, school, app):
+    """Users & access through the app: list, add, view, edit, reset password,
+    access by section (keeps parts), groups; only for account managers."""
+    h = _hdr(client, 'sapp_admin')
+    keys = {i['key'] for s in client.get('/api/v1/staff/menu', headers=h).get_json()['sections'] for i in s['items']}
+    assert {'users', 'users_matrix', 'users_groups'} <= keys
+    ck = {i['key'] for s in client.get('/api/v1/staff/menu', headers=_hdr(client, 'sapp_clerk')).get_json()['sections'] for i in s['items']}
+    assert not ck & {'users', 'users_matrix', 'users_groups'}
+    r = client.get('/api/v1/staff/site/users/', headers=_hdr(client, 'sapp_clerk'))
+    assert r.status_code != 200 or 'users' not in (r.get_json() or {})
+
+    d = client.get('/api/v1/staff/site/users/', headers=h).get_json()
+    assert d['page'] == 'index' and d['users'] and 'matrix_url' in d
+    form = client.get('/api/v1/staff/site/users/add', headers=h).get_json()
+    assert form['page'] == 'add' and form['modules'] and form['password_rules']
+    r = client.post('/api/v1/staff/site/users/add', headers=h, data={
+        'username': 'app.bursar', 'full_name': 'App Bursar', 'email': '', 'password': 'Str0ng!Pass#1',
+        'confirm_password': 'Str0ng!Pass#1', 'role': 'staff', 'scope': 'branch', 'perm_finance': 'edit',
+        'perm_library': 'view', 'manage_scope': 'none', 'rank': '0'})
+    assert r.get_json()['ok'], r.get_json()
+    with app.app_context():
+        from models import User
+        u = User.query.filter_by(username='app.bursar').first()
+        assert u.permission_map.get('finance') == 'edit' and u.permission_map.get('library') == 'view'
+        uid = u.id
+    v = client.get(f'/api/v1/staff/site/users/{uid}', headers=h).get_json()
+    assert v['page'] == 'view' and v['user']['reset_password_url']
+    e = client.get(f'/api/v1/staff/site/users/{uid}/edit', headers=h).get_json()
+    assert e['page'] == 'edit' and e['user']['permission_map']['finance'] == 'edit'
+    r = client.post(f'/api/v1/staff/site/users/{uid}/edit', headers=h, data={
+        'full_name': 'App Bursar', 'role': 'staff', 'scope': 'branch', 'is_active': 'on',
+        'perm_finance': 'edit', 'perm_sales': 'view', 'perm_sales.promos_manage': 'edit', 'manage_scope': 'none', 'rank': '0'})
+    assert r.get_json()['ok'], r.get_json()
+    rp = client.post(f'/api/v1/staff/site/users/{uid}/reset-password', headers=h).get_json()
+    assert rp['ok'] and rp.get('temp_password')
+    # access by section: the app sends each person's full set, parts included
+    m = client.get('/api/v1/staff/site/users/matrix', headers=h).get_json()
+    fields = {}
+    for x in m['users']:
+        if x['is_admin']:
+            continue
+        perms = dict(x['own_perms'] if x['group_name'] else x['perms'])
+        if x['id'] == uid:
+            perms['library'] = 'edit'
+        fields.update({f"perm_{x['id']}_{k}": v for k, v in perms.items() if v})
+        if x['view_only']:
+            fields[f"view_{x['id']}"] = 'on'
+    assert client.post('/api/v1/staff/site/users/matrix', headers=h, data=fields).get_json()['ok']
+    with app.app_context():
+        from models import User
+        pm = User.query.get(uid).permission_map
+        assert pm.get('library') == 'edit' and pm.get('sales.promos_manage') == 'edit' and pm.get('finance') == 'edit'
+    g = client.get('/api/v1/staff/site/users/groups', headers=h).get_json()
+    assert g['page'] == 'groups'
+    r = client.post('/api/v1/staff/site' + g['add_url'], headers=h, data={'name': 'Bursary', 'description': 'Fees', 'perm_finance': 'edit'})
+    assert r.get_json()['ok'], r.get_json()
+    g = client.get('/api/v1/staff/site/users/groups', headers=h).get_json()
+    assert any(x['name'] == 'Bursary' and x['permissions'].get('finance') == 'edit' for x in g['groups'])
