@@ -183,6 +183,7 @@ registerRoutes([
   [/^\/mock-(jamb|waec)\/exam\/\d+\/edit\/?(\?|$)/, 'MockExamForm'],
   [/^\/mock-jamb\/exam\/\d+\/results\/(add|bulk)\/?(\?|$)/, 'MockJambEntry'],
   [/^\/mock-waec\/exam\/\d+\/grid\/?(\?|$)/, 'MockWaecGrid'],
+  [/^\/mock-jamb\/exam\/\d+\/(results\/print|student\/\d+\/result)\/?(\?|$)/, 'PdfOptions'],
   [/^\/mock-waec\/exam\/\d+\/(broadsheet\/print|broadsheet\/blank|slips|student\/\d+\/slip)\/?(\?|$)/, 'PdfOptions'],
   [/^\/mock-waec\/exam\/\d+\/results\/add\/?(\?|$)/, 'MockWaecEntryHub'],
   [/^\/mock-waec\/exam\/\d+\/student\/\d+\/edit\/?(\?|$)/, 'MockWaecStudentEntry'],

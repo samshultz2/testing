@@ -147,7 +147,7 @@ export function MockJambExamScreen({ navigation, route }: any) {
               { icon: 'help-circle-outline', label: 'Question analysis', onPress: () => navigation.navigate('MockItems', { url: u.items }) },
               { heading: 'Download' },
               { icon: 'grid-outline', label: 'Results (Excel)', onPress: () => download(u.export, 'Mock JAMB results') },
-              { icon: 'document-outline', label: 'All result slips (PDF)', onPress: () => download(`/mock-jamb/exam/${e.id}/results.pdf`, 'Result slips') },
+              { icon: 'document-outline', label: 'All result slips (PDF)', onPress: () => navigation.navigate('PdfOptions', { url: `/mock-jamb/exam/${e.id}/results/print` }) },
             ]} />} />
           <Tiles items={[{ label: 'Average', value: n1(st.average), sub: `median ${n1(st.median)}`, tone: st.average >= 200 ? 'good' : 'mid' },
             { label: 'Highest', value: st.max ?? '–', tone: 'good' }, { label: '200 or more', value: st.above_200 ?? 0 }, { label: '250 or more', value: st.above_250 ?? 0 }]} />
@@ -171,7 +171,7 @@ export function MockJambExamScreen({ navigation, route }: any) {
                     <Text style={{ fontFamily: F.head, fontSize: 22, color: r.total_score >= 250 ? C.good : r.total_score >= 200 ? C.brand : C.bad }}>{r.total_score}</Text>
                     <ActionMenu title={`${r.student?.full_name}: actions`} items={[
                       canWrite(d, 'mock_jamb_results_edit') && { icon: 'create-outline', label: 'Correct scores', onPress: () => navigation.navigate('MockJambEntry', { url: u.bulk, student: r.student.id }) },
-                      { icon: 'document-outline', label: 'Result slip (PDF)', onPress: () => download(`${r.slip_url}.pdf`, 'Result slip') },
+                      { icon: 'document-outline', label: 'Result slip (PDF)', onPress: () => navigation.navigate('PdfOptions', { url: r.slip_url }) },
                       canWrite(d, 'mock_jamb_results_delete') && { icon: 'trash-outline', label: 'Delete result', danger: true, onPress: () => Alert.alert('Delete this result?', `${r.student?.full_name}'s score for this mock will be deleted.`, [{ text: 'Cancel', style: 'cancel' },
                         { text: 'Delete', style: 'destructive', onPress: async () => { const x = await act(r.delete_url); if (x.ok) p.refresh(); else Alert.alert('Not deleted', x.error); } }]) },
                     ]} />
@@ -287,6 +287,48 @@ export function MockJambStudentScreen({ navigation, route }: any) {
   );
 }
 
+const WAEC_SORTS = [
+  { value: 'credits', label: 'Most credits', sub: 'Then the higher average' },
+  { value: 'avg', label: 'Average %', sub: 'Highest first' },
+  { value: 'dist', label: 'Most distinctions', sub: 'A1 to B3, then the higher average' },
+  { value: 'total', label: 'Total score', sub: 'All the papers sat added up' },
+  { value: 'sat', label: 'Subjects sat' },
+  { value: 'name', label: 'Name (A–Z)' },
+];
+
+/** The Mock WAEC student list in the chosen order, each with a position
+ *  (ties share it, as on the broadsheet). Students without a value for the
+ *  chosen order (no score in that subject, or absent) go last either way. */
+function waecSort(list: any[], sort: string, rev: boolean, subjOf: (r: any, n: string) => any) {
+  const total = (r: any) => (r.results || []).reduce((a: number, x: any) => a + (!x.is_absent && x.score != null ? Number(x.score) : 0), 0);
+  const key = (r: any): number[] | null => {
+    if (sort.startsWith('subj:')) { const x = subjOf(r, sort.slice(5)); return x && !x.is_absent && x.score != null ? [Number(x.score)] : null; }
+    const avg = r.average_score == null ? null : Number(r.average_score);
+    switch (sort) {
+      case 'avg': return avg == null ? null : [avg];
+      case 'dist': return [r.distinctions || 0, avg ?? -1];
+      case 'total': return [total(r)];
+      case 'sat': return [r.subjects_sat ?? (r.results || []).filter((x: any) => !x.is_absent && x.score != null).length, avg ?? -1];
+      default: return [r.credits || 0, avg ?? -1];
+    }
+  };
+  const nm = (r: any) => `${r.student?.surname || ''} ${r.student?.name || ''}`.toLowerCase();
+  if (sort === 'name') {
+    const out = [...list].sort((a, b) => nm(a).localeCompare(nm(b)));
+    return (rev ? out.reverse() : out).map((r) => ({ r, pos: null }));
+  }
+  const cmp = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return b[i] - a[i]; return 0; };
+  const withKey = list.map((r) => ({ r, k: key(r) }));
+  const has = withKey.filter((x) => x.k).sort((a, b) => cmp(a.k!, b.k!) || nm(a.r).localeCompare(nm(b.r)));
+  let pos = 0;
+  const ranked = has.map((x, i) => {
+    if (i === 0 || cmp(has[i - 1].k!, x.k!) !== 0) pos = i + 1;
+    return { r: x.r, pos: pos as number | null };
+  });
+  const rest = withKey.filter((x) => !x.k).sort((a, b) => nm(a.r).localeCompare(nm(b.r))).map((x) => ({ r: x.r, pos: null }));
+  return [...(rev ? ranked.reverse() : ranked), ...rest];
+}
+
 /** One Mock WAEC: credits, the core subjects, subjects and every student. */
 export function MockWaecExamScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url);
@@ -294,11 +336,16 @@ export function MockWaecExamScreen({ navigation, route }: any) {
   const [view, setView] = useState('students');
   const [q, setQ] = useState('');
   const [only, setOnly] = useState('all');
+  const [sort, setSort] = useState('credits');
+  const [rev, setRev] = useState(false);   // flips the chosen order
   return (
     <PageView p={p}>{() => {
       const e = d.exam || {}; const st = d.stats?.statistics || {};
-      const rows = (d.students || []).filter((r: any) => (only === 'all' || (only === 'ok' ? r.has_5_incl_core : !r.has_5_incl_core))
+      const subjOf = (r: any, name: string) => (r.results || []).find((x: any) => x.subject === name);
+      const ranked = waecSort(d.students || [], sort, rev, subjOf);
+      const rows = ranked.filter(({ r }: any) => (only === 'all' || (only === 'ok' ? r.has_5_incl_core : !r.has_5_incl_core))
         && (!q.trim() || `${r.student?.name} ${r.student?.student_id}`.toLowerCase().includes(q.trim().toLowerCase())));
+      const sortSubj = sort.startsWith('subj:') ? sort.slice(5) : '';
       return (
         <>
           <Head title={e.display_name} sub={`${e.exam_date || ''} · ${d.stats?.student_count || 0} candidates`}
@@ -328,13 +375,28 @@ export function MockWaecExamScreen({ navigation, route }: any) {
             <>
               <Search value={q} onChange={setQ} placeholder="Find a student" />
               <Seg value={only} onChange={setOnly} options={[{ value: 'all', label: 'Everyone' }, { value: 'ok', label: 'On target' }, { value: 'short', label: 'Short' }]} />
-              {rows.map((r: any) => (
+              <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
+                <Select style={{ flex: 1 }} label="Order by" value={sort} onChange={(v) => { setSort(v); setRev(false); }} options={[
+                  ...WAEC_SORTS,
+                  ...(d.stats?.subject_analysis || []).map((x: any) => x.subject).sort().map((n: string) => ({ value: `subj:${n}`, label: `Score in ${n}`, sub: 'Highest first; absent and not taken at the end' })),
+                ]} />
+                <Pressable onPress={() => setRev(!rev)} accessibilityRole="button" accessibilityLabel={rev ? 'Reverse order (on)' : 'Reverse order'}
+                  style={[s.inputWrap, { marginBottom: 12, width: 52, justifyContent: 'center', backgroundColor: rev ? '#eef2ff' : '#fff', borderColor: rev ? C.brand : C.line }]}>
+                  <Icon name="swap-vertical" size={20} color={rev ? C.brand : C.slate} />
+                </Pressable>
+              </View>
+              {rows.map(({ r, pos }: any) => (
                 <Pressable key={r.student?.id} onPress={() => navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${r.student.id}` })} style={({ pressed }) => [s.card, { paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    {sort !== 'name' ? <Text style={{ width: 30, fontWeight: '800', color: pos != null && pos <= 3 && !rev ? '#f59e0b' : C.faint }}>{pos ?? '–'}</Text> : null}
                     <Avatar name={r.student?.name} size={36} />
                     <View style={{ flex: 1, marginLeft: 10 }}>
                       <Text style={{ fontWeight: '700', color: C.ink }}>{r.student?.name}</Text>
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.credits} credit{r.credits === 1 ? '' : 's'} · {r.distinctions} distinction{r.distinctions === 1 ? '' : 's'} · avg {n1(r.average_score)}{r.missing_core?.length ? ` · no ${r.missing_core.join(', ')}` : ''}</Text>
+                      {sortSubj ? (() => { const x = subjOf(r, sortSubj); return (
+                        <Text style={{ color: C.brand, fontSize: 12.5, fontWeight: '700', marginTop: 1 }}>
+                          {sortSubj}: {!x ? 'not taken' : x.is_absent ? 'absent' : `${x.score ?? '–'}${x.grade ? ` (${x.grade})` : ''}`}
+                        </Text>); })() : null}
                     </View>
                     {r.has_5_incl_core ? <Badge text="Benchmark" tint="green" /> : <Badge text="Short" tint="rose" />}
                     <ActionMenu title={`${r.student?.name}: actions`} items={[

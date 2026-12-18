@@ -134,6 +134,7 @@ export function PdfOptionsScreen({ route }: any) {
   const [size, setSize] = useState('A4');
   const [cols, setCols] = useState('');
   const [mode, setMode] = useState('combined');
+  const [order, setOrder] = useState('name');
   const [theme, setTheme] = useState('classic');
   const [signers, setSigners] = useState('both');
   const [bw, setBw] = useState(false);
@@ -164,6 +165,7 @@ export function PdfOptionsScreen({ route }: any) {
     if (d.show_size) q.size = size;
     if (d.show_layout_mode) q.mode = mode;
     if (d.show_signers) q.signers = signers;
+    if (d.show_order && order !== 'name') q.order = order;
     if (d.show_cols && cols !== '') q.cols = cols;
     if (bw && d.show_signers) q.bw = '1';
     if (d.show_names) {
@@ -227,6 +229,19 @@ export function PdfOptionsScreen({ route }: any) {
             </View>
             <Check label="Middle name as initial" sub="Okafor C. John" value={midInit} onChange={setMidInit} />
           </Section>
+        ) : null}
+
+        {d.show_order ? (
+          <Section title="ORDER OF PAGES">
+            <Seg value={order} onChange={setOrder} options={[{ value: 'name', label: 'Surname A–Z' }, { value: 'rank', label: 'Position (highest first)' }]} />
+          </Section>
+        ) : null}
+
+        {'jamb_logo_url' in (d || {}) && !d.jamb_logo_url ? (
+          <View style={[s.card, { flexDirection: 'row', alignItems: 'center', gap: 10 }]}>
+            <Icon name="image-outline" size={20} color={C.muted} />
+            <Text style={{ flex: 1, color: C.muted, fontSize: 13 }}>No JAMB logo uploaded yet, so a plain “Mock UTME” seal is printed. Upload the logo once on the website’s print page.</Text>
+          </View>
         ) : null}
 
         {d.show_theme ? (

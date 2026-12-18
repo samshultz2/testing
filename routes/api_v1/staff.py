@@ -434,6 +434,7 @@ TEMPLATE_DATA = {
     'mock_waec.student_progress',
     # PDF print options (the website's preview page: paper, layout, names, switches)
     'mock_waec.broadsheet_print', 'mock_waec.broadsheet_blank', 'mock_waec.result_slips_all', 'mock_waec.result_slip',
+    'mock_jamb.result_slips_all', 'mock_jamb.result_slip',
     # WAEC / NECO / JAMB entry tools: quick entry, paste, photo scan, file import
     'results.waec_quick_entry', 'results.neco_quick_entry', 'results.paste_waec', 'results.paste_neco',
     'results.scan_waec', 'results.scan_neco', 'results.paste_jamb', 'results.scan_jamb',

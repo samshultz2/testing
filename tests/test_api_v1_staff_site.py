@@ -978,6 +978,17 @@ def test_site_mock_entry_through_the_app(client, school, app):
         res = MockJAMBResult.query.filter_by(mock_exam_id=jid, student_id=sid).one()
         assert res.subject1_score == 75 and res.total_score == 255
         rid = res.id
+    # Mock JAMB result slips: the print options page and a live preview.
+    allp = client.get(S + '/mock-jamb/exam/%d/results/print' % jid, headers=h).get_json()
+    assert allp['show_order'] and allp['show_signers'] and allp['pdf_url'].endswith('/results.pdf')
+    assert {'toc', 'jamb_logo', 'topics'} <= {o[0] for o in allp['options']} and 'jamb_logo_url' in allp
+    one = client.get(S + '/mock-jamb/exam/%d/student/%d/result' % (jid, sid), headers=h).get_json()
+    assert not one['show_order'] and one['pdf_url'].endswith('/result.pdf')
+    P = '/api/v1/staff/site-preview/mock-jamb/exam/%d/results.pdf' % jid
+    info = client.get(P + '?order=rank&topics=0&_pv_info=1', headers=h).get_json()
+    assert info['ok'] and info['pages'] >= 1
+    png = client.get(P + '?order=rank&topics=0&_pv_page=1&_pv_w=400', headers=h)
+    assert png.status_code == 200 and png.data[:4] == b'\x89PNG'
     assert client.post(S + '/mock-jamb/result/%d/delete' % rid, headers=h).get_json()['ok']
     assert client.post(S + '/mock-jamb/exam/%d/delete' % jid, headers=h).get_json()['ok']
 
