@@ -1034,3 +1034,78 @@ def test_site_analytics_actions_through_the_app(client, school, app):
     assert rows[0]['required_subjects'] == ['Biology', 'Chemistry'] and 'exam_year' in rows[0]
     assert client.post(S + rows[0]['delete_url'], headers=h).get_json()['ok']
     assert client.get(S + '/results/cutoffs?university=App%20Uni', headers=h).get_json()['rows'] == []
+
+
+def test_site_generator_setup_through_the_app(client, school, app):
+    """Setting the generator up from the app: teachers (add, subjects,
+    unavailable periods, bulk period raise), subjects and their periods,
+    classes, a class's own periods, streams, rooms, rules, printing details,
+    who teaches what, and the clash / placement rules — with a failed add
+    coming back as an error the app can show."""
+    from models import (db, GenTeacher, GenTeacherAssignment, GenTeacherAvailability, GenSubject, GenSubjectConfig,
+                        GenClassConfig, GenClassSubjectConfig, GenStream, GenRoom, GenTimetableRule, GenPeriodPlacementRule)
+    h = _hdr(client, 'sapp_admin')
+    B = '/api/v1/staff/site/generator'
+    ok = lambda r: r.get_json()['ok']
+    r = client.post(B + '/teachers/add', headers=h, data={'gen_level': 'sss', 'name': 'Setup Teacher', 'max_periods_per_day': '5',
+                                                        'max_periods_per_week': '20', 'available_days[]': ['0', '1', '2']}).get_json()
+    assert r['ok'] and '/generator/teachers/' in r['redirect']
+    tid = int(r['redirect'].rstrip('/').split('/')[-1])
+    assert ok(client.post(B + '/subjects/add', headers=h, data={'gen_level': 'sss', 'name': 'SetupBio', 'category': 'science'}))
+    with app.app_context():
+        sid = GenSubject.query.filter_by(name='SetupBio', school_level='sss').first().id
+    page = client.get(B + '/subjects?gen_level=sss', headers=h).get_json()
+    assert any(x['subject']['id'] == sid for x in page['subjects_data'])
+    assert ok(client.post(B + '/subjects/save', headers=h, data={'gen_level': 'sss', 'subject_id[]': [str(sid)], f'periods_{sid}': '5',
+                                                               f'double_{sid}': 'on', f'double_count_{sid}': '1', f'preferred_{sid}': 'morning'}))
+    assert ok(client.post(B + f'/teachers/{tid}/subjects', headers=h, data={'gen_level': 'sss', 'subject_ids[]': [str(sid)]}))
+    assert ok(client.post(B + f'/teachers/{tid}/availability', headers=h, data={'gen_level': 'sss', 'unavailable[]': ['0_1', '4_8']}))
+    assert ok(client.post(B + '/teachers/bulk-increase-periods', headers=h, data={'gen_level': 'sss', 'increment': '4', 'teacher_ids[]': [str(tid)]}))
+    r = client.post(B + '/classes/add', headers=h, data={'gen_level': 'sss', 'class_name': 'SetupSSS1', 'arm_names': 'A,B'}).get_json()
+    assert r['ok']
+    with app.app_context():
+        cid = GenClassConfig.query.filter_by(class_name='SetupSSS1').first().id
+    assert ok(client.post(B + f'/class-subjects/{cid}/save', headers=h, data={'gen_level': 'sss', 'subject_id[]': [str(sid)], f'enabled_{sid}': 'on',
+                                                                            f'periods_{sid}': '6', f'avoid_afternoon_{sid}': 'on', f'excluded_periods_{sid}': '8, x, 3'}))
+    assert ok(client.post(B + '/assignments/add', headers=h, data={'gen_level': 'sss', 'teacher_id': tid, 'subject_id': sid,
+                                                                  'class_config_id': cid, 'arm_names[]': ['A']}))
+    grid = client.get(B + f'/assignments?gen_level=sss&class={cid}', headers=h).get_json()['grids'][str(cid)]
+    assert grid['rows'][0]['cells'][0]['state'] == 'ok' and grid['rows'][0]['cells'][1]['state'] == 'gap'
+    assert ok(client.post(B + '/streams/add', headers=h, data={'gen_level': 'sss', 'name': 'SetupScience'}))
+    assert ok(client.post(B + '/rooms/add', headers=h, data={'name': 'Setup Lab', 'room_type': 'lab', 'capacity': '30'}))
+    # Saving the rules form rewrites the school-wide generator rules and every
+    # subject's day-separation choice; put them back afterwards so other tests
+    # that share this database still see the defaults.
+    with app.app_context():
+        saved_rules = {r.id: (r.value, r.is_active) for r in GenTimetableRule.query.all()}
+        saved_exempt = {c.id: c.day_separation_exempt for c in GenSubjectConfig.query.all()}
+    assert ok(client.post(B + '/rules/save', headers=h, data={'gen_level': 'sss', 'periods_per_day': '9', 'break_after_period': '4', 'day_start': '08:00',
+                                                            'period_minutes': '40', 'break_minutes': '30', 'max_consecutive': '3', 'no_repeat_same_day': 'on',
+                                                            'day_separation_day_a': '0', 'day_separation_day_b': '4'}))
+    assert ok(client.post(B + '/settings/save', headers=h, data={'school_name': 'Setup School', 'school_address': '', 'academic_year': '', 'term_name': ''}))
+    bad = client.post(B + '/period-placement-rules/add', headers=h, data={'gen_level': 'sss', 'name': 'Too late', 'rule_type': 'fixed',
+                                                                        'period_value': '99', 'subject_id': sid, 'class_name': 'SetupSSS1'})
+    assert bad.status_code == 400 and 'between 1 and' in bad.get_json()['error']
+    assert ok(client.post(B + '/period-placement-rules/add', headers=h, data={'gen_level': 'sss', 'name': 'Bio first', 'rule_type': 'fixed',
+                                                                            'period_value': '1', 'subject_id': sid, 'class_name': 'SetupSSS1'}))
+    with app.app_context():
+        t = db.session.get(GenTeacher, tid)
+        assert t.max_periods_per_week == 24 and t.available_days == '0,1,2'
+        assert GenTeacherAvailability.query.filter_by(teacher_id=tid, is_available=False).count() == 2
+        cfg = GenSubjectConfig.query.filter_by(subject_id=sid, school_level='sss').first()
+        assert cfg.periods_per_week == 5 and cfg.needs_double_period and cfg.preferred_time == 'morning'
+        csc = GenClassSubjectConfig.query.filter_by(class_config_id=cid, subject_id=sid).first()
+        assert csc.periods_per_week == 6 and csc.avoid_afternoon and csc.excluded_periods == '3,8'
+        assert GenTeacherAssignment.query.filter_by(teacher_id=tid, arm_name='A', is_active=True).count() == 1
+        assert GenStream.query.filter_by(name='SetupScience').count() == 1 and GenRoom.query.filter_by(name='Setup Lab').count() == 1
+        assert GenTimetableRule.query.filter_by(rule_type='periods_per_day', school_level='sss').first().value == '9'
+        for r in GenTimetableRule.query.all():
+            if r.id in saved_rules:
+                r.value, r.is_active = saved_rules[r.id]
+            else:
+                db.session.delete(r)
+        for c in GenSubjectConfig.query.all():
+            if c.id in saved_exempt:
+                c.day_separation_exempt = saved_exempt[c.id]
+        db.session.commit()
+        assert GenPeriodPlacementRule.query.filter_by(name='Bio first').count() == 1

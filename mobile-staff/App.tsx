@@ -49,6 +49,7 @@ import { EvAgendaScreen, EvCalendarScreen, EvImportScreen } from './src/screens/
 import { SetAcademicScreen, SetAssessmentsScreen, SetAuditScreen, SetBackupScreen, SetBranchesScreen, SetGradesScreen, SetNotificationsScreen, SetOcrScreen, SetPaymentsScreen, SetSchoolScreen, SetSlotsScreen, SetTraitsScreen, SettingsScreen } from './src/screens/admin/SettingsScreens';
 import { TtBackupsScreen, TtClassScreen, TtEditScreen } from './src/screens/admin/ClassTimetableScreens';
 import { GenBatchScreen, GenEditScreen, GenGenerateScreen, GenHomeScreen, GenMasterScreen, GenReportsScreen, GenResultsScreen, GenTeacherTtScreen } from './src/screens/admin/GeneratorScreens';
+import { GenAssignmentsScreen, GenClashRulesScreen, GenClassScreen, GenClassesScreen, GenClassSubjectsScreen, GenRoomsScreen, GenRulesScreen, GenSettingsScreen, GenStreamScreen, GenStreamsScreen, GenStreamSubjectsScreen, GenSubjectsScreen, GenTeacherScreen, GenTeachersScreen } from './src/screens/admin/GenSetupScreens';
 import { UserFormScreen, UserGroupsScreen, UserScreen, UsersAccessScreen, UsersScreen } from './src/screens/admin/UsersScreens';
 import { LibBooksScreen, LibBorrowerScreen, LibBorrowersScreen, LibHomeScreen, LibIssueScreen, LibLoansScreen, LibReadingListsScreen, LibReportsScreen, LibReservationsScreen, LibSettingsScreen } from './src/screens/admin/LibraryScreens';
 import { SalesAnalyticsScreen, SalesAssetAuditScreen, SalesAssetScreen, SalesAssetsScreen, SalesCountScreen, SalesCountsScreen, SalesHistoryScreen, SalesHomeScreen, SalesMovementsScreen, SalesNewScreen, SalesProductsScreen, SalesPromosScreen, SalesPurchaseScreen, SalesPurchasesScreen, SalesReportsScreen, SalesSupplierScreen, SalesSuppliersScreen } from './src/screens/admin/SalesScreens';
@@ -161,6 +162,20 @@ function Root() {
           <Stack.Screen name="GenReports" component={GenReportsScreen} options={{ title: 'Generator reports' }} />
           <Stack.Screen name="GenTeacherTt" component={GenTeacherTtScreen} options={{ title: 'Teacher timetables' }} />
           <Stack.Screen name="GenMaster" component={GenMasterScreen} options={{ title: 'Whole school' }} />
+          <Stack.Screen name="GenTeachers" component={GenTeachersScreen} options={{ title: "Generator teachers" }} />
+          <Stack.Screen name="GenTeacher" component={GenTeacherScreen} options={{ title: "Teacher" }} />
+          <Stack.Screen name="GenAssignments" component={GenAssignmentsScreen} options={{ title: "Who teaches what" }} />
+          <Stack.Screen name="GenSubjects" component={GenSubjectsScreen} options={{ title: "Generator subjects" }} />
+          <Stack.Screen name="GenClassSubjects" component={GenClassSubjectsScreen} options={{ title: "Periods for each class" }} />
+          <Stack.Screen name="GenStreamSubjects" component={GenStreamSubjectsScreen} options={{ title: "Stream periods" }} />
+          <Stack.Screen name="GenClasses" component={GenClassesScreen} options={{ title: "Generator classes" }} />
+          <Stack.Screen name="GenClass" component={GenClassScreen} options={{ title: "Class" }} />
+          <Stack.Screen name="GenStreams" component={GenStreamsScreen} options={{ title: "Streams" }} />
+          <Stack.Screen name="GenStream" component={GenStreamScreen} options={{ title: "Stream" }} />
+          <Stack.Screen name="GenRooms" component={GenRoomsScreen} options={{ title: "Rooms" }} />
+          <Stack.Screen name="GenRules" component={GenRulesScreen} options={{ title: "Timetable rules" }} />
+          <Stack.Screen name="GenSettings" component={GenSettingsScreen} options={{ title: "Printing details" }} />
+          <Stack.Screen name="GenClashRules" component={GenClashRulesScreen} options={{ title: "Clash rules" }} />
           <Stack.Screen name="Student" component={StudentScreen} options={({ route }: any) => ({ title: route.params?.name || 'Student' })} />
           <Stack.Screen name="StudentsList" component={StudentsScreen} options={{ title: 'Students' }} />
           <Stack.Screen name="StudentForm" component={StudentFormScreen} options={{ title: 'Student' }} />

@@ -95,6 +95,17 @@ export function GenWeek({ grid, ppd, breakAfter, line, onPeriod, day: d0 }:
 }
 
 /** Generator page links shared by the screens. */
+const SETUP: [string, IconName, string, string][] = [
+  ['Subjects', 'book', 'GenSubjects', `${G}/subjects`],
+  ['Classes', 'school', 'GenClasses', `${G}/classes`],
+  ['Class periods', 'layers', 'GenClassSubjects', `${G}/class-subjects`],
+  ['Teachers', 'people', 'GenTeachers', `${G}/teachers`],
+  ['Who teaches what', 'git-network', 'GenAssignments', `${G}/assignments`],
+  ['Rules', 'options', 'GenRules', `${G}/rules`],
+  ['Clash rules', 'shuffle', 'GenClashRules', `${G}/clash-rules`],
+  ['Streams', 'git-branch', 'GenStreams', `${G}/streams`],
+  ['Rooms', 'business', 'GenRooms', `${G}/rooms`],
+];
 const LINKS: [string, IconName, string, string][] = [
   ['Generate', 'flash', 'GenGenerate', `${G}/generate`],
   ['Timetables', 'albums', 'GenResults', `${G}/results`],
@@ -111,7 +122,7 @@ export function GenHomeScreen({ navigation, route }: any) {
   useRefocus(navigation, () => { idx.refresh(); p.refresh(); });
   const d = p.data;
   const go = (url: string) => {
-    const hit = LINKS.find((l) => url.split('?')[0] === l[3]);
+    const hit = [...LINKS, ...SETUP].find((l) => url.split('?')[0] === l[3]);
     if (hit) navigation.navigate(hit[2], { url: gl(url) });
     else openUrl(navigation, gl(url), 'Generator');
   };
@@ -136,6 +147,16 @@ export function GenHomeScreen({ navigation, route }: any) {
                 style={({ pressed }) => [s.card, { width: '31.5%', marginBottom: 0, alignItems: 'center', paddingVertical: 14 }, pressed && { opacity: 0.7 }]}>
                 <Icon name={icon} size={22} color={C.brand} />
                 <Text style={{ marginTop: 6, fontWeight: '700', color: C.ink, fontSize: 13, textAlign: 'center' }}>{label}</Text>
+              </Pressable>
+            ))}
+          </View>
+          <Text style={[s.section, { marginBottom: 8 }]}>SET UP</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+            {SETUP.map(([label, icon, screen, url]) => (
+              <Pressable key={label} accessibilityRole="button" onPress={() => navigation.navigate(screen, { url: gl(url) })}
+                style={({ pressed }) => [s.card, { width: '31.5%', marginBottom: 0, alignItems: 'center', paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
+                <Icon name={icon} size={20} color={C.slate} />
+                <Text style={{ marginTop: 5, fontWeight: '600', color: C.ink, fontSize: 12.5, textAlign: 'center' }}>{label}</Text>
               </Pressable>
             ))}
           </View>

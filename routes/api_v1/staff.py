@@ -421,6 +421,10 @@ TEMPLATE_DATA = {
     'generator.edit_class_config', 'generator.subject_rules', 'generator.subjects_config',
     'generator.class_subjects_list', 'generator.class_subjects_config', 'generator.class_stream_subjects',
     'generator.teachers_list', 'generator.edit_teacher',
+    # their add forms: a failed save comes back as the form with the error
+    'generator.add_teacher', 'generator.add_gen_subject', 'generator.edit_gen_subject', 'generator.add_class_config',
+    'generator.add_stream', 'generator.add_room', 'generator.add_clash_rule', 'generator.add_combined_rule',
+    'generator.add_coschedule_rule', 'generator.add_day_separation_rule', 'generator.add_period_placement_rule',
     # Mock JAMB / Mock WAEC (staff side)
     'mock_jamb.index', 'mock_jamb.view_exam', 'mock_jamb.subject_analysis', 'mock_jamb.student_progress',
     'mock_jamb.analytics', 'mock_jamb.deep', 'mock_jamb.trends', 'mock_jamb.items', 'mock_jamb.mastery',
@@ -473,26 +477,36 @@ _HTML_ADDERS = {'cbt.exam_detail': _cbt_question_html, 'cbt.attempt_review': _cb
 
 def _template_page(endpoint, view_args):
     """Run a template-only page and answer with its data as JSON."""
-    from flask import session, template_rendered
+    from flask import session, template_rendered, message_flashed
     seen = []
+    flashed = []
     me = request._get_current_object()
 
     def grab(sender, template, context, **extra):
         # Signals fire for every request in the app; keep only this one's.
         if request._get_current_object() is me:
             seen.append((template.name, context))
-    template_rendered.connect(grab, current_app._get_current_object())
+
+    def note(sender, message, category, **extra):
+        # A page that shows its own flashes while rendering empties the
+        # session list, so keep a copy of each one as it is made.
+        if request._get_current_object() is me:
+            flashed.append((category, message))
+    app_obj = current_app._get_current_object()
+    template_rendered.connect(grab, app_obj)
+    message_flashed.connect(note, app_obj)
     try:
         rv = current_app.make_response(current_app.view_functions[endpoint](**view_args))
     finally:
-        template_rendered.disconnect(grab, current_app._get_current_object())
+        template_rendered.disconnect(grab, app_obj)
+        message_flashed.disconnect(note, app_obj)
     if 300 <= rv.status_code < 400:
         return _after_post(rv) if request.method == 'POST' else _denied()
     if not seen:
         return rv if rv.mimetype == 'application/json' else api_error('Not available.', 404, 'html')
     name, ctx = seen[0]
     flashes = session.pop('_flashes', None) or []
-    bad = [m for c, m in flashes if c in ('danger', 'error', 'warning')]
+    bad = list(dict.fromkeys(m for c, m in [*flashed, *flashes] if c in ('danger', 'error', 'warning')))
     if endpoint in TEMPLATE_PAGES:
         out = {k: _tpl_json(ctx[k]) for k in _TEMPLATE_KEYS if k in ctx}
     else:
