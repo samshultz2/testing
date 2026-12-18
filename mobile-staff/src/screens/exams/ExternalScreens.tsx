@@ -298,6 +298,7 @@ export function ExamStudentScreen({ navigation, route }: any) {
             right={<ActionMenu items={[
               { icon: 'add-circle-outline', label: `Enter ${name} results`, onPress: () => navigation.navigate('ExamEntry', { url: withQuery(`/results/${board}/add`, { student_id: d.student.id }) }) },
               { icon: 'person-outline', label: 'Student profile', onPress: () => navigation.navigate('Student', { url: `/students/${d.student.id}` }) },
+              board === 'waec' && { icon: 'id-card-outline', label: 'Result slip (PDF / image)', onPress: () => navigation.navigate('WaecCert', { url: withQuery('/results/waec/certificate', { student_id: d.student.id, year: years[0] || '' }) }) },
               { icon: 'school-outline', label: 'JAMB record', onPress: () => navigation.push('JambStudent', { url: `/results/jamb/student/${d.student.id}` }) },
             ]} />} />
           {banner}

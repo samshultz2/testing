@@ -35,7 +35,8 @@ const timeOk = (t: string) => /^\d{1,2}:\d{2}$/.test(t) && Number(t.split(':')[0
 /** Reload a page when the person comes back to it from another screen. */
 function useRefocus(navigation: any, refresh: () => any) {
   const first = useRef(true);
-  useEffect(() => navigation.addListener('focus', () => { if (first.current) { first.current = false; return; } refresh(); }), [navigation]); // eslint-disable-line
+  const fn = useRef(refresh); fn.current = refresh;
+  useEffect(() => navigation.addListener('focus', () => { if (first.current) { first.current = false; return; } fn.current(); }), [navigation]);
 }
 
 /** All timetables, and a new one. */

@@ -14,7 +14,8 @@ const CLASS_COLORS = ['#6366f1', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8
 
 function useRefocus(navigation: any, refresh: () => any) {
   const first = useRef(true);
-  useEffect(() => navigation.addListener('focus', () => { if (first.current) { first.current = false; return; } refresh(); }), [navigation]); // eslint-disable-line
+  const fn = useRef(refresh); fn.current = refresh;
+  useEffect(() => navigation.addListener('focus', () => { if (first.current) { first.current = false; return; } fn.current(); }), [navigation]);
 }
 
 /** Saved plans and a new allocation. */

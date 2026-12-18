@@ -38,6 +38,9 @@ registerRoutes([
   [/^\/reports\/export\/class-students(\?(?!.*assignment_id=\d)|$)/, 'ExportClass'],
   [/^\/reports\/import\/students(\?|$)/, 'ImportStudents'],
   // external exams (WAEC / NECO / JAMB)
+  [/^\/results\/waec\/certificate\/?(\?|$)/, 'WaecCert'],
+  [/^\/results\/waec\/certificate\/bulk\/?(\?|$)/, 'WaecCertBulk'],
+  [/^\/results\/waec\/certificate\/templates\/?(\?|$)/, 'WaecCertTemplates'],
   [/^\/results\/(waec|neco|jamb)\/add(\?|$)/, 'ExamEntry'],
   [/^\/results\/(waec|neco)\/subject\/[^?]+(\?|$)/, 'ExamSubject'],
   [/^\/results\/(waec|neco)\/student\/\d+(\?|$)/, 'ExamStudent'],

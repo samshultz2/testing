@@ -3,10 +3,10 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, useSite, withQuery } from '../../site';
 import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice } from '../../kit';
-import { Avatar, Button, C, F, Field, Icon, IconName, s, Text, Tint, TINT } from '../../ui';
+import { Button, C, F, Field, Icon, IconName, s, Text, Tint, TINT } from '../../ui';
 import { HBars, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from '../exams/ExternalScreens';
-import { Block, Chip, ChoiceChips, InfoLine } from '../students/common';
+import { Block, Chip, ChoiceChips, InfoLine, StudentPhoto } from '../students/common';
 import { F2 } from './AdmissionsScreens';
 
 /* Promotion, graduates and alumni: moving each class up at the end of the
@@ -23,7 +23,8 @@ const GRAD_TINT: Record<string, Tint> = {
 
 function useRefocus(navigation: any, refresh: () => any) {
   const first = useRef(true);
-  useEffect(() => navigation.addListener('focus', () => { if (first.current) { first.current = false; return; } refresh(); }), [navigation]); // eslint-disable-line
+  const fn = useRef(refresh); fn.current = refresh;
+  useEffect(() => navigation.addListener('focus', () => { if (first.current) { first.current = false; return; } fn.current(); }), [navigation]);
 }
 
 function Pill({ text, tint = 'slate' }: { text: string; tint?: Tint }) {
@@ -379,6 +380,7 @@ export function GraduateSss3Screen({ navigation, route }: any) {
               onChange={(v) => setPick(new Set(v ? d.students.map((x: any) => x.id) : []))} />
             {d.students.map((x: any) => (
               <Check key={x.id} label={x.full_name} sub={`${x.student_id}${x.gender ? ` · ${x.gender}` : ''}`} value={pick.has(x.id)}
+                left={<StudentPhoto id={x.id} photo={x.photo_url} name={x.full_name} gender={x.gender} size={36} />}
                 onChange={(v) => { const n = new Set(pick); if (v) n.add(x.id); else n.delete(x.id); setPick(n); }} />
             ))}
           </View>
@@ -424,7 +426,7 @@ export function GraduatesScreen({ navigation, route }: any) {
               {rows.map((g: any, i: number) => (
                 <Pressable key={g.id} onPress={() => navigation.navigate('GraduateProfile', { url: g.profile_url, name: g.full_name })}
                   style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
-                  <Avatar name={g.full_name} size={40} />
+                  <StudentPhoto id={g.id} photo={g.photo_url} name={g.full_name} gender={g.gender} size={44} />
                   <View style={{ flex: 1, marginLeft: 10 }}>
                     <Text style={{ color: C.ink, fontWeight: '700' }}>{g.full_name}</Text>
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{g.student_id}{g.graduation_session ? ` · ${g.graduation_session}` : ''}{g.graduation_date ? ` · ${g.graduation_date}` : ''}</Text>
@@ -482,7 +484,7 @@ export function GraduateProfileScreen({ navigation, route }: any) {
       return (
         <>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 14 }}>
-            <Avatar name={g.full_name} size={56} />
+            <StudentPhoto id={g.id} photo={g.photo_url} name={g.full_name} gender={g.gender} size={64} />
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={{ fontFamily: F.head, fontSize: 21, color: C.ink }}>{g.full_name}</Text>
               <Text style={{ color: C.muted }}>{g.student_id}{d.graduation_session ? ` · class of ${d.graduation_session}` : ''}</Text>
@@ -689,7 +691,7 @@ export function AlumniScreen({ navigation, route }: any) {
               return (
                 <Pressable key={a.id} onPress={() => navigation.navigate('GraduateProfile', { url: a.profile_url, name: a.full_name })}
                   style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
-                  <Avatar name={a.full_name} size={40} />
+                  <StudentPhoto id={a.id} photo={a.photo_url} name={a.full_name} gender={a.gender} size={44} />
                   <View style={{ flex: 1, marginLeft: 10 }}>
                     <Text style={{ color: C.ink, fontWeight: '700' }}>{a.full_name}</Text>
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{a.graduation_session ? `Class of ${a.graduation_session}` : a.student_id}{[a.city, a.country].filter(Boolean).length ? ` · ${[a.city, a.country].filter(Boolean).join(', ')}` : ''}</Text>

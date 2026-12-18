@@ -260,6 +260,7 @@ def graduate_sss3_preview():
     already = [s for s in cohort if s.is_graduated]
     last_day = _session_last_day(sess)
     today = timeutil.today()
+    photos = _photo_srcs([s.id for s in students])
     return _render({
         'page': 'graduate_preview', 'already_count': len(already),
         'confirm_url': url_for('promotion.graduate_sss3'),
@@ -272,8 +273,25 @@ def graduate_sss3_preview():
         'session_end_label': last_day.strftime('%d %B %Y') if last_day else None,
         'today': today.isoformat(), 'today_label': today.strftime('%d %B %Y'),
         'students': [{'id': s.id, 'student_id': s.student_id, 'full_name': s.full_name,
-                      'gender': s.gender} for s in students],
+                      'gender': s.gender, 'photo_url': photos.get(s.id, '')} for s in students],
     })
+
+
+def _photo_srcs(ids):
+    """{student id: photo address} for those with a passport photo (one query)."""
+    if not ids:
+        return {}
+    try:
+        from utils import student_photo
+        v = student_photo.versions(ids)
+        return {i: student_photo.src(i, v[i]) for i in ids if i in v}
+    except Exception:
+        db.session.rollback()
+        return {}
+
+
+def _photo_src(sid):
+    return _photo_srcs([sid]).get(sid, '')
 
 
 @promotion_bp.route('/graduate-sss3', methods=['POST'])
@@ -1115,7 +1133,8 @@ def graduate_profile(student_id):
             'decline_url': url_for('promotion.decline_request', req_id=r.id),
         } for r in doc_requests],
         'student': {'id': student.id, 'full_name': student.full_name,
-                    'student_id': student.student_id, 'gender': student.gender},
+                    'student_id': student.student_id, 'gender': student.gender,
+                    'photo_url': _photo_src(student.id)},
         'record': build_record(student),
         'documents': documents,
         'status': student.graduate_status or 'Graduated',

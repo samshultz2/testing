@@ -30,7 +30,8 @@ const today = () => { const t = new Date(); return `${t.getFullYear()}-${String(
 
 function useRefocus(navigation: any, refresh: () => any) {
   const first = useRef(true);
-  useEffect(() => navigation.addListener('focus', () => { if (first.current) { first.current = false; return; } refresh(); }), [navigation]); // eslint-disable-line
+  const fn = useRef(refresh); fn.current = refresh;
+  useEffect(() => navigation.addListener('focus', () => { if (first.current) { first.current = false; return; } fn.current(); }), [navigation]);
 }
 function Pill({ text, tint = 'slate' }: { text: string; tint?: Tint }) {
   const [bg, fg] = TINT[tint];

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Image, Pressable, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { authImage } from '../../api';
+import { useAuthSource } from '../../authImage';
 import { Select } from '../../kit';
 import { C, F, Icon, IconName, s, Text, TINT, Tint } from '../../ui';
 
@@ -16,8 +16,9 @@ export function StudentPhoto({ id, photo, name, gender, size = 44, radius }:
   { id?: number; photo?: string | null; name?: string; gender?: string | null; size?: number; radius?: number }) {
   const [bad, setBad] = useState(false);
   const r = radius ?? size / 2;
-  if (photo && id && !bad) {
-    return <Image source={authImage(`/staff/students/${id}/photo`)} onError={() => setBad(true)}
+  const src = useAuthSource(photo && id ? `/staff/students/${id}/photo` : null);
+  if (photo && id && !bad && src) {
+    return <Image source={src} onError={() => setBad(true)}
       style={{ width: size, height: size, borderRadius: r, backgroundColor: '#e2e8f0' }} />;
   }
   const bg = gender === 'Female' ? '#fce7f3' : gender === 'Male' ? '#dbeafe' : '#e2e8f0';

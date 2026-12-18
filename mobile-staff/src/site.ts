@@ -37,6 +37,10 @@ export function useSite<T = any>(initialUrl: string): SitePage<T> {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const seq = useRef(0);
+  // Focus listeners keep the first refresh they were given, so refresh must
+  // always reload the page as it is now (filters included), not as it was.
+  const urlRef = useRef(initialUrl);
+  urlRef.current = url;
   const load = useCallback(async (u: string) => {
     const n = ++seq.current;
     setLoading(true); setError('');
@@ -54,7 +58,7 @@ export function useSite<T = any>(initialUrl: string): SitePage<T> {
     data, error, loading, url, setData,
     go: (params) => setUrl((u) => withParams((data as any)?.self_url || u, { ...queryOf(u), ...params })),
     goUrl: (u) => setUrl(u),
-    refresh: () => load(url),
+    refresh: () => load(urlRef.current),
   };
 }
 

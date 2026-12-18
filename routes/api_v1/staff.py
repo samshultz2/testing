@@ -412,6 +412,8 @@ TEMPLATE_DATA = {
     'mock_waec.index', 'mock_waec.view_exam', 'mock_waec.broadsheet', 'mock_waec.analytics',
     'mock_waec.subject_analysis', 'mock_waec.deep', 'mock_waec.trends', 'mock_waec.validation',
     'mock_waec.student_progress',
+    # WAEC result certificate generator, its templates and bulk ZIP
+    'results.waec_cert_generator', 'results.waec_cert_templates', 'results.waec_cert_bulk',
     # HR loans and finance pages without a JSON mode of their own
     'hr.loan_new', 'hr.deduction_amounts',
     'finance.billing_tools', 'finance.installments', 'finance.search',
@@ -552,6 +554,7 @@ MENU = [
         ('waec', 'WAEC results', 'Grades, credits, subjects and each candidate', 'ribbon', 'results.waec_list', '/results/waec'),
         ('neco', 'NECO results', 'Grades, credits, subjects and each candidate', 'ribbon-outline', 'results.neco_list', '/results/neco'),
         ('jamb', 'JAMB results', 'Scores, bands, subjects and rankings', 'school', 'results.jamb_list', '/results/jamb'),
+        ('waec_cert', 'WAEC result slips', 'Branded result slip or certificate as PDF or image', 'id-card', 'results.waec_cert_generator', '/results/waec/certificate'),
         ('exam_entry', 'Enter exam results', 'WAEC, NECO or JAMB, one student at a time', 'add-circle', 'results.add_waec', '/results/waec/add'),
         ('exam_halls', 'Exam halls', 'Seat candidates across halls, classes mixed', 'business', 'exam_halls.index', '/tools/exam-halls/'),
         ('exam_tt', 'Exam timetable', 'WAEC / NECO papers, halls, invigilators and clashes', 'calendar', 'exam_timetable.index', '/tools/exam-timetable/'),

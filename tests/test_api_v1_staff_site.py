@@ -372,3 +372,38 @@ def test_site_hr_and_finance(client, school, app):
     keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
     assert {'hr_home', 'hr_staff', 'hr_payroll', 'hr_loans', 'fin_home', 'fin_record', 'fin_payments',
             'fin_structure', 'fin_ledger'} <= keys
+
+
+def test_site_waec_certificate(client, school, app):
+    """The WAEC result-slip generator, its templates and bulk page answer as
+    JSON; templates can be created; the preview image and the PDF come back as
+    files; the menu lists it."""
+    h = _hdr(client, 'sapp_admin')
+    with app.app_context():
+        from models import db, Student, WAECResult
+        st = Student(student_id='WC001', first_name='Wale', surname='Cert', gender='Male')
+        db.session.add(st); db.session.flush()
+        for subj, g in (('English Language', 'B2'), ('Mathematics', 'A1')):
+            db.session.add(WAECResult(student_id=st.id, exam_year=2025, subject=subj, grade=g))
+        db.session.commit()
+        sid = st.id
+    d = client.get('/api/v1/staff/site/results/waec/certificate', headers=h).get_json()
+    assert any(x['id'] == sid for x in d['students'])
+    d = client.get('/api/v1/staff/site/results/waec/certificate?student_id=%d' % sid, headers=h).get_json()
+    assert d['year'] == 2025 and d['groups'] and d['templates'] and d['preview_url']
+    assert 'cert_generate' in d['perms']['subs']
+    keys = ','.join(k for k, v in d['show'].items() if v)
+    r = client.get('/api/v1/staff/site' + d['preview_url'] + '&template=classic&scale=1&c=' + keys, headers=h)
+    assert r.status_code == 200 and r.mimetype == 'image/png'
+    r = client.post('/api/v1/staff/site/results/waec/certificate/generate', headers=h,
+                    data={'student_id': sid, 'year': 2025, 'template': 'classic', 'format': 'pdf', 'c': keys, 'cfg': '{}'})
+    assert r.status_code == 200 and r.mimetype == 'application/pdf'
+    r = client.post('/api/v1/staff/site/results/waec/certificate/templates', headers=h,
+                    data={'name': 'Leavers', 'base_layout': 'classic', 'year': '2025', 'preset': 'official'})
+    assert r.get_json()['ok'], r.get_json()
+    t = client.get('/api/v1/staff/site/results/waec/certificate/templates', headers=h).get_json()
+    assert t['rows'][0]['name'] == 'Leavers' and t['layouts']
+    b = client.get('/api/v1/staff/site/results/waec/certificate/bulk?year=2025', headers=h).get_json()
+    assert any(x['id'] == sid for x in b['students'])
+    menu = client.get('/api/v1/staff/menu', headers=h).get_json()
+    assert 'waec_cert' in {i['key'] for sec in menu['sections'] for i in sec['items']}

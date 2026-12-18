@@ -259,11 +259,12 @@ export function SaveBar({ text, sub, children }: { text: string; sub?: string; c
 }
 
 /** Check box with a label. */
-export function Check({ label, value, onChange, sub }: { label: string; value: boolean; onChange: (v: boolean) => void; sub?: string }) {
+export function Check({ label, value, onChange, sub, left }: { label: string; value: boolean; onChange: (v: boolean) => void; sub?: string; left?: React.ReactNode }) {
   return (
     <Pressable onPress={() => onChange(!value)} accessibilityRole="checkbox" accessibilityState={{ checked: value }}
-      style={{ flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 8 }}>
+      style={{ flexDirection: 'row', alignItems: left ? 'center' : 'flex-start', paddingVertical: 8 }}>
       <Icon name={value ? 'checkbox' : 'square-outline'} size={22} color={value ? C.brand : C.faint} />
+      {left ? <View style={{ marginLeft: 10 }}>{left}</View> : null}
       <View style={{ marginLeft: 10, flex: 1 }}>
         <Text style={{ color: C.ink, fontSize: 15 }}>{label}</Text>
         {sub ? <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 1 }}>{sub}</Text> : null}
