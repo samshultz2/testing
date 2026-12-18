@@ -70,3 +70,49 @@ def test_pdf_and_app_json(app):
         row = next(r for r in bs['rows'] if r['student'].id == a)
         cell = _tpl_json(row['cells'])['English Language']
     assert cell['is_absent'] is True and cell['score'] is None
+
+
+def _pdf_text(data):
+    import fitz
+    with fitz.open(stream=data, filetype='pdf') as d:
+        return '\n'.join(p.get_text() for p in d)
+
+
+def test_summary_rows_are_each_optional(app):
+    ex, a, b = _setup(app)
+    c = _admin(app)
+    full = _pdf_text(c.get(f'/mock-waec/exam/{ex}/broadsheet.pdf').data)
+    for label in ('No. offered', 'No. sat', 'Total score', 'Average score %', 'Average grade', 'No. failed'):
+        assert label in full
+    q = 'row_offered=0&row_sat=0&row_total=0&row_failed=0'
+    some = _pdf_text(c.get(f'/mock-waec/exam/{ex}/broadsheet.pdf?{q}').data)
+    for label in ('No. offered', 'No. sat', 'Total score', 'No. failed'):
+        assert label not in some
+    assert 'Average score %' in some and 'No. passed' in some
+    ws = load_workbook(io.BytesIO(c.get(f'/mock-waec/exam/{ex}/broadsheet/export?{q}').data)).active
+    labels = {row[1] for row in ws.iter_rows(values_only=True) if row and len(row) > 1}
+    assert 'No. offered' not in labels and 'Total score' not in labels and 'Average grade' in labels
+    page = c.get(f'/mock-waec/exam/{ex}/broadsheet/print').get_data(as_text=True)
+    assert 'row_total' in page and 'Total score row' in page
+
+
+def test_abs_spans_score_and_grade_columns(app):
+    ex, a, b = _setup(app)
+    c = _admin(app)
+    from utils import mock_waec_pdf
+    spans = []
+    real = mock_waec_pdf.TableStyle
+
+    def spy(cmds, *a_, **k):
+        spans.extend(x for x in cmds if x[0] == 'SPAN')
+        return real(cmds, *a_, **k)
+    mock_waec_pdf.TableStyle = spy
+    try:
+        r = c.get(f'/mock-waec/exam/{ex}/broadsheet.pdf?mode=separate&summary=0')
+    finally:
+        mock_waec_pdf.TableStyle = real
+    assert r.status_code == 200 and _pdf_text(r.data).count('ABS') >= 2
+    # Two absent cells, each merged over its Score and Grade sub-columns
+    # (header spans are on rows 0-1; body rows start at 2).
+    body = [x for x in spans if x[1][1] >= 2 and x[1][1] == x[2][1] and x[2][0] == x[1][0] + 1]
+    assert len(body) == 2

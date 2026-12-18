@@ -439,15 +439,18 @@ def _summary_rows(opts, bs):
     rows = []
     if _opt(opts, 'teacher_row') and any(d.get('teacher') for d in bs['subject_summary'].values()):
         rows.append(('Subject teacher', lambda d: _VHead(d.get('teacher') or '—', size=6.5, pad=4)))
-    rows.append(('No. offered', lambda d: d['offered']))
-    rows.append(('No. sat', lambda d: d.get('sat', d['offered'])))
-    if _opt(opts, 'absent_row'):
-        rows.append(('No. absent', lambda d: d.get('absent', 0)))
-    rows += [('No. passed (C6+)', lambda d: d['passed']),
-             ('No. failed', lambda d: d['failed']),
-             ('Total score', lambda d: d['total_score'] if d.get('sat') else '—'),
-             ('Average score %', lambda d: d['avg_score'] if d['avg_score'] is not None else '—'),
-             ('Average grade', lambda d: d['avg_grade'])]
+    # Each row can be switched off on its own (all on unless ?row_x=0).
+    for key, label, fn in (
+            ('row_offered', 'No. offered', lambda d: d['offered']),
+            ('row_sat', 'No. sat', lambda d: d.get('sat', d['offered'])),
+            ('absent_row', 'No. absent', lambda d: d.get('absent', 0)),
+            ('row_passed', 'No. passed (C6+)', lambda d: d['passed']),
+            ('row_failed', 'No. failed', lambda d: d['failed']),
+            ('row_total', 'Total score', lambda d: d['total_score'] if d.get('sat') else '—'),
+            ('row_avg', 'Average score %', lambda d: d['avg_score'] if d['avg_score'] is not None else '—'),
+            ('row_avg_grade', 'Average grade', lambda d: d['avg_grade'])):
+        if _opt(opts, key, key != 'absent_row'):
+            rows.append((label, fn))
     if _opt(opts, 'grade_counts'):
         for g in bs.get('grade_order') or []:
             rows.append((f'No. with {g}', (lambda gg: lambda d: (d.get('distribution') or {}).get(gg, 0))(g)))
@@ -520,6 +523,7 @@ def broadsheet_pdf(bs, exam, school, opts=None, per=8, orient='landscape',
             tail_label['change'] = f'Change since {prev.display_name.replace(" Mock WAEC", " Mock")}'
         shade = _opt(opts, 'borderline')
         border_cells = []                      # (col, row) of 45-49 scores to shade
+        absent_cells = []                      # (col, row) of ABS spanning Score+Grade
         n_subj_cols = 2 * len(group) if separate_cols else len(group)
         # Every individual column (each subject sub-column, and each tail
         # column) is one "unit" wide, except Credits/Average which are
@@ -568,6 +572,7 @@ def broadsheet_pdf(bs, exam, school, opts=None, per=8, orient='landscape',
                         border_cells.append((len(line) + 1, len(data)))
                 if separate_cols:
                     if is_ab:
+                        absent_cells.append((len(line), len(data)))
                         line += ['ABS', '']
                     else:
                         line += [str(r.score), r.grade] if has else ['', '']
@@ -693,6 +698,8 @@ def broadsheet_pdf(bs, exam, school, opts=None, per=8, orient='landscape',
             c0 = lead + n_subj_cols
             style += [('LEFTPADDING', (c0, header_rows), (-1, header_rows - 1 + nrows), 1.5),
                       ('RIGHTPADDING', (c0, header_rows), (-1, header_rows - 1 + nrows), 1.5)]
+        for c, r_ in absent_cells:
+            style.append(('SPAN', (c, r_), (c + 1, r_)))
         for c, r_ in border_cells:
             style.append(('BACKGROUND', (c, r_), (c, r_), _BORDER_FILL))
         style += _wrapped_name_padding(data, header_rows, nrows, name_w, _row_pad(size))

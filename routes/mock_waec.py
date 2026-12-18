@@ -543,15 +543,17 @@ def broadsheet_export(exam_id):
             ws.cell(row=ws.max_row, column=2).font = Font(bold=True)
         if o['teacher_row']:
             _summary_row('Subject teacher', lambda d: d.get('teacher') or '')
-        _summary_row('No. offered', lambda d: d['offered'])
-        _summary_row('No. sat', lambda d: d.get('sat', d['offered']))
-        if o['absent_row']:
-            _summary_row('No. absent', lambda d: d.get('absent', 0))
-        _summary_row('No. passed', lambda d: d['passed'])
-        _summary_row('No. failed', lambda d: d['failed'])
-        _summary_row('Total score', lambda d: d['total_score'] if d.get('sat') else '')
-        _summary_row('Average score %', lambda d: d['avg_score'] if d['avg_score'] is not None else '')
-        _summary_row('Average grade', lambda d: d['avg_grade'])
+        for key, label, fn in (
+                ('row_offered', 'No. offered', lambda d: d['offered']),
+                ('row_sat', 'No. sat', lambda d: d.get('sat', d['offered'])),
+                ('absent_row', 'No. absent', lambda d: d.get('absent', 0)),
+                ('row_passed', 'No. passed', lambda d: d['passed']),
+                ('row_failed', 'No. failed', lambda d: d['failed']),
+                ('row_total', 'Total score', lambda d: d['total_score'] if d.get('sat') else ''),
+                ('row_avg', 'Average score %', lambda d: d['avg_score'] if d['avg_score'] is not None else ''),
+                ('row_avg_grade', 'Average grade', lambda d: d['avg_grade'])):
+            if o[key]:
+                _summary_row(label, fn)
         if o['grade_counts']:
             for g in bs['grade_order']:
                 _summary_row(f'No. with {g}', (lambda gg: lambda d: d['distribution'].get(gg, 0))(g))
@@ -1344,6 +1346,8 @@ _PDF_FLAGS = ('title', 'address', 'contact', 'motto', 'summary', 'signatures', '
              'logo', 'score', 'grade', 'ribbon_exam', 'ribbon_statement',
              # Mock-readiness extras (broadsheet)
              'change', 'readiness', 'borderline', 'absent_row', 'grade_counts', 'teacher_row',
+             # Broadsheet summary rows, each switchable
+             'row_offered', 'row_sat', 'row_passed', 'row_failed', 'row_total', 'row_avg', 'row_avg_grade',
              # Modern result-slip theme (utils.mock_slip_modern.MODERN_OPTIONS)
              'm_stripe', 'm_label', 'm_exam', 'm_session', 'm_date', 'm_class', 'm_gender',
              'm_subjects', 'm_credits', 'm_average', 'm_change', 'm_sn', 'm_core', 'm_stamp', 'm_footer',
@@ -1411,7 +1415,12 @@ _OPTS_BROADSHEET = [('title', '“COMPETENCE RESULT” heading'), ('address', 'S
                     ('change', 'Change since last mock column', False),
                     ('readiness', 'Readiness status column', False),
                     ('borderline', 'Shade borderline scores (45–49)', False),
-                    ('teacher_row', 'Subject teacher row', False), ('absent_row', 'No. absent row', False),
+                    ('teacher_row', 'Subject teacher row', False),
+                    ('row_offered', 'No. offered row'), ('row_sat', 'No. sat row'),
+                    ('absent_row', 'No. absent row', False),
+                    ('row_passed', 'No. passed row'), ('row_failed', 'No. failed row'),
+                    ('row_total', 'Total score row'), ('row_avg', 'Average score % row'),
+                    ('row_avg_grade', 'Average grade row'),
                     ('grade_counts', 'Number at each grade (A1–F9) rows', False),
                     ('sig_principal', 'Principal signature'), ('sig_hod_sci', 'HOD (Sciences) signature'),
                     ('sig_hod_arts', 'HOD (Arts/Humanities) signature'),

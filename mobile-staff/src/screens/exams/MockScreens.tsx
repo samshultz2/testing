@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, View } from 'react-native';
 import { act, canWrite, download, useSite, withQuery } from '../../site';
-import { ActionMenu, Badge, Blank, Head, PageView, Search, Seg, Select, Tiles } from '../../kit';
+import { ActionMenu, Badge, Blank, Check, Head, PageView, Search, Seg, Select, Sheet, Tiles } from '../../kit';
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
 import { CompareRows, Cols, Delta, GRADE_COL, HBars, Insights, LeagueRow, LineChart, n1, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from './ExternalScreens';
@@ -502,11 +502,59 @@ export function MockWaecStudentScreen({ navigation, route }: any) {
   );
 }
 
+// Print switches for the broadsheet PDF / Excel: [flag, label, on by default].
+const BS_COLS: [string, string, boolean][] = [['arm_col', 'Class arm', true], ['credits', 'Credits', true], ['total', 'Total score', true],
+  ['average', 'Average', true], ['position', 'Position', true], ['subjects_sat', 'Subjects sat', true], ['remark', 'Remark', true],
+  ['change', 'Change since last mock', false], ['readiness', 'Readiness status', false]];
+const BS_ROWS: [string, string, boolean][] = [['teacher_row', 'Subject teacher', false], ['row_offered', 'No. offered', true], ['row_sat', 'No. sat', true],
+  ['absent_row', 'No. absent', false], ['row_passed', 'No. passed', true], ['row_failed', 'No. failed', true], ['row_total', 'Total score', true],
+  ['row_avg', 'Average score %', true], ['row_avg_grade', 'Average grade', true], ['grade_counts', 'Number at each grade (A1–F9)', false]];
+
+/** Choose the layout, paper and which columns / summary rows go on the printed broadsheet. */
+function BroadsheetPrint({ examId, open, onClose }: { examId: any; open: boolean; onClose: () => void }) {
+  const init = () => Object.fromEntries([...BS_COLS, ...BS_ROWS, ['summary', '', true], ['borderline', '', false]].map(([k, , v]) => [k, v as boolean]));
+  const [on, setOn] = useState<Record<string, boolean>>(init);
+  const [mode, setMode] = useState('combined');
+  const [size, setSize] = useState('A4');
+  const [busy, setBusy] = useState('');
+  const flip = (k: string) => (v: boolean) => setOn({ ...on, [k]: v });
+  const query = () => {
+    const q: Record<string, string> = { size };
+    if (mode === 'separate') q.mode = 'separate';
+    Object.entries(on).forEach(([k, v]) => { q[k] = v ? '1' : '0'; });
+    return q;
+  };
+  const get = async (kind: 'pdf' | 'xlsx') => {
+    setBusy(kind);
+    const base = kind === 'pdf' ? `/mock-waec/exam/${examId}/broadsheet.pdf` : `/mock-waec/exam/${examId}/broadsheet/export`;
+    await download(withQuery(base, query()), 'Mock WAEC broadsheet');
+    setBusy('');
+  };
+  return (
+    <Sheet open={open} title="Print broadsheet" onClose={onClose}>
+      <Text style={s.section}>LAYOUT</Text>
+      <Seg value={mode} onChange={setMode} options={[{ value: 'combined', label: 'Score & grade together' }, { value: 'separate', label: 'Score | Grade' }]} />
+      <Seg value={size} onChange={setSize} options={['A4', 'A3', 'A2'].map((x) => ({ value: x, label: x }))} />
+      <Check label="Shade scores 45–49" sub="A few marks short of a credit" value={on.borderline} onChange={flip('borderline')} />
+      <Text style={[s.section, { marginTop: 10 }]}>COLUMNS</Text>
+      {BS_COLS.map(([k, l]) => <Check key={k} label={l} value={on[k]} onChange={flip(k)} />)}
+      <Text style={[s.section, { marginTop: 10 }]}>SUMMARY UNDER THE SHEET</Text>
+      <Check label="Show the summary" value={on.summary} onChange={flip('summary')} />
+      {on.summary ? BS_ROWS.map(([k, l]) => <Check key={k} label={l} value={on[k]} onChange={flip(k)} />) : null}
+      <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+        <Button title="PDF" busy={busy === 'pdf'} onPress={() => get('pdf')} style={{ flex: 1 }} />
+        <Button title="Excel" kind="ghost" busy={busy === 'xlsx'} onPress={() => get('xlsx')} style={{ flex: 1 }} />
+      </View>
+    </Sheet>
+  );
+}
+
 /** Mock WAEC broadsheet: every student's grade in every subject. */
 export function MockWaecBroadsheetScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url);
   const d = p.data;
   const [q, setQ] = useState('');
+  const [print, setPrint] = useState(false);
   return (
     <PageView p={p}>{() => {
       const bs = d.bs || {}; const subs: string[] = bs.subjects || [];
@@ -515,8 +563,10 @@ export function MockWaecBroadsheetScreen({ navigation, route }: any) {
       return (
         <>
           <Head title="Broadsheet" sub={bs.exam?.display_name}
-            right={<ActionMenu items={[{ icon: 'document-outline', label: 'PDF', onPress: () => download(`/mock-waec/exam/${bs.exam?.id}/broadsheet.pdf`, 'Mock WAEC broadsheet') },
+            right={<ActionMenu items={[{ icon: 'print-outline', label: 'Print / export…', onPress: () => setPrint(true) },
+              { icon: 'document-outline', label: 'PDF', onPress: () => download(`/mock-waec/exam/${bs.exam?.id}/broadsheet.pdf`, 'Mock WAEC broadsheet') },
               { icon: 'grid-outline', label: 'Excel', onPress: () => download(`/mock-waec/exam/${bs.exam?.id}/broadsheet/export`, 'Mock WAEC broadsheet') }]} />} />
+          <BroadsheetPrint examId={bs.exam?.id} open={print} onClose={() => setPrint(false)} />
           <Tiles items={[{ label: 'Average credits', value: n1(bs.school?.avg_credits) }, { label: '5 incl. Eng & Maths', value: bs.school?.with_5_incl_core ?? 0, sub: pct(bs.school?.with_5_incl_core_pct) },
             { label: 'One grade short', value: bs.borderline_total ?? 0, tone: 'mid' }]} />
           {bs.readiness_counts ? (
