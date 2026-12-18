@@ -952,3 +952,56 @@ def test_site_mock_entry_through_the_app(client, school, app):
         rid = res.id
     assert client.post(S + '/mock-jamb/result/%d/delete' % rid, headers=h).get_json()['ok']
     assert client.post(S + '/mock-jamb/exam/%d/delete' % jid, headers=h).get_json()['ok']
+
+
+def test_site_external_exam_entry_tools(client, school, app):
+    """WAEC / NECO / JAMB through the app beyond one-at-a-time entry: quick
+    entry (preview, then save), reading a pasted result, importing a table
+    (preview, then apply), deleting one subject and several students'
+    sittings, the NECO pages and the per-board analysis."""
+    from models import db, Student, WAECResult
+    h = _hdr(client, 'sapp_admin')
+    with app.app_context():
+        st = Student(student_id='QE001', first_name='Quick', surname='Entry', gender='Female', is_active=True)
+        db.session.add(st); db.session.commit()
+        sid = st.id
+    from tests.conftest import enroll_sss3
+    enroll_sss3(app, sid)
+    S = '/api/v1/staff/site'
+    form = client.get(S + '/results/waec/quick', headers=h).get_json()
+    assert form['ok'] and 'grades' in form and form['preview'] is None
+    pv = client.post(S + '/results/waec/quick?year=2031', headers=h,
+                     data={'data': 'Entry Quick, Eng A1, Maths B2', 'year': 2031}).get_json()
+    row = pv['preview']['rows'][0]
+    assert row['student']['id'] == sid and [it[2] for it in row['items']] == ['A1', 'B2']
+    r = client.post(S + '/results/waec/quick?year=2031', headers=h,
+                    data={'data': 'Entry Quick, Eng A1, Maths B2', 'year': 2031, 'action': 'confirm'}).get_json()
+    assert r['ok'], r
+    with app.app_context():
+        got = {x.subject: x for x in WAECResult.query.filter_by(student_id=sid, exam_year=2031)}
+        assert got['English Language'].grade == 'A1' and got['Mathematics'].grade == 'B2'
+        maths = got['Mathematics'].id
+    # the student page lists result ids, so one subject can be removed
+    page = client.get(S + '/results/waec/student/%d' % sid, headers=h).get_json()
+    assert all(x.get('id') for x in page['waec_summary']['2031']['results'])
+    assert client.post(S + '/results/waec/result/%d/delete' % maths, headers=h).get_json()['ok']
+    # paste reads a result for review
+    pr = client.post(S + '/results/waec/paste', headers=h, data={
+        'data': 'Candidate Name: ENTRY QUICK\nENGLISH LANGUAGE B3\nMATHEMATICS C4', 'exam_year': 2031}).get_json()
+    assert pr['stage'] == 'review' and len(pr['parsed']['subjects']) == 2
+    assert client.post(S + '/results/jamb/paste', headers=h, data={'data': 'Mathematics 70\nTotal 250'}).get_json()['stage'] == 'review'
+    # import a pasted table: preview, then apply
+    table = 'student_id,exam_year,subject,grade\nQE001,2031,Biology,C5\nNOPE,2031,Biology,B2'
+    pv = client.post(S + '/results/import/waec', headers=h, data={'text': table, 'mode': 'preview'}).get_json()
+    assert pv['counts']['new'] == 1 and pv['counts']['error'] == 1
+    ap = client.post(S + '/results/import/waec', headers=h, data={'text': table, 'mode': 'apply'}).get_json()
+    assert ap['added'] == 1
+    # several students' sitting at once
+    r = client.post(S + '/results/waec/delete-bulk', headers=h, data={'year': 2031, 'ids': [sid]}).get_json()
+    assert r['ok'], r
+    with app.app_context():
+        assert WAECResult.query.filter_by(student_id=sid, exam_year=2031).count() == 0
+    for path in ('/results/neco/broadsheet', '/results/neco/analytics', '/results/waec/analytics',
+                 '/results/neco/quick', '/results/import?exam=jamb', '/results/waec/scan'):
+        r = client.get(S + path, headers=h)
+        assert r.status_code == 200 and r.get_json().get('ok'), path

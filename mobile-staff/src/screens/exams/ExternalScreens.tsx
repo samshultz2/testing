@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, TextInput, View } from 'react-native';
-import { act, download, queryOf, useSite, withQuery } from '../../site';
+import { act, canWrite, download, queryOf, useSite, withQuery } from '../../site';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
 import { Cols, HBars, LeagueRow, LineChart, Panel, StackBar, GRADE_COL } from '../results/charts';
@@ -88,6 +88,52 @@ function ExportSheetSimple({ open, onClose, base, year, cols }: { open: boolean;
 const yearOpts = (years: any[]) => (years || []).map((y: any) => ({ value: y, label: `${y} sitting` }));
 
 /** WAEC / NECO dashboard: overview, students and subjects. */
+/** Pick several students on a results list, then delete their sitting. */
+function useBulkDelete(board: Board, p: any, notify: (t: any, m: string) => void) {
+  const [sel, setSel] = useState<Set<number> | null>(null);
+  const [busy, setBusy] = useState(false);
+  const toggle = (id: number) => setSel((x) => { const n = new Set(x || []); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const run = (year: any) => {
+    const ids = Array.from(sel || []);
+    if (!ids.length) return notify('warn', 'Tick the students first.');
+    Alert.alert(`Delete ${ids.length} student${ids.length === 1 ? "'s" : "s'"} ${BOARD_NAME[board]} ${year}?`, 'All their results for this sitting will be removed. This cannot be undone.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Delete', style: 'destructive', onPress: async () => {
+        setBusy(true);
+        const r = await act(`/results/${board}/delete-bulk`, { year, ids });
+        setBusy(false);
+        if (!r.ok) return notify('error', r.error || 'Not deleted.');
+        notify('success', r.message || 'Deleted.'); setSel(null); p.refresh();
+      } }]);
+  };
+  const lead = (id: number) => (sel ? (
+    <Icon name={sel.has(id) ? 'checkbox' : 'square-outline'} size={22} color={sel.has(id) ? C.bad : C.faint} style={{ marginRight: 8 }} />
+  ) : null);
+  const bar = (year: any, total: number) => (sel ? (
+    <SaveBar text={`${sel.size} of ${total} ticked`} sub={`Delete their ${BOARD_NAME[board]} ${year} results`}>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Button title="Cancel" kind="ghost" onPress={() => setSel(null)} />
+        <Button title="Delete" icon="trash" kind="danger" busy={busy} onPress={() => run(year)} />
+      </View>
+    </SaveBar>
+  ) : null);
+  return { sel, start: () => setSel(new Set()), toggle, lead, bar };
+}
+
+/** The entry tools shared by the WAEC / NECO / JAMB dashboards. */
+function entryItems(board: Board, year: any, navigation: any, d: any, bulk: any, setView: (v: any) => void) {
+  const w = canWrite(d);
+  return [
+    w && { heading: 'Enter results' },
+    w && { icon: 'create-outline', label: 'One student at a time', onPress: () => navigation.navigate('ExamEntry', { url: withQuery(`/results/${board}/add`, { year: year || '' }) }) },
+    w && board !== 'jamb' && { icon: 'flash-outline', label: 'Quick entry (many students)', onPress: () => navigation.navigate('ExamQuick', { url: withQuery(`/results/${board}/quick`, { year: year || '' }) }) },
+    w && { icon: 'clipboard-outline', label: 'Paste a result', onPress: () => navigation.navigate('ExamRead', { url: `/results/${board}/paste`, mode: 'paste' }) },
+    w && { icon: 'camera-outline', label: 'Scan a result (photo or PDF)', onPress: () => navigation.navigate('ExamRead', { url: `/results/${board}/paste`, mode: 'scan' }) },
+    w && { icon: 'document-attach-outline', label: 'Import a spreadsheet', onPress: () => navigation.navigate('ExamImport', { url: withQuery('/results/import', { exam: board }) }) },
+    w && year && { icon: 'trash-outline', label: 'Delete several students', danger: true, onPress: () => { setView('students'); bulk.start(); } },
+  ];
+}
+
 export function ExamResultsScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || '/results/waec');
   const board = boardOf(p.url);
@@ -97,6 +143,8 @@ export function ExamResultsScreen({ navigation, route }: any) {
   const [q, setQ] = useState(queryOf(p.url).search || '');
   const [filters, setFilters] = useState(false);
   const [exp, setExp] = useState(false);
+  const { notify, banner } = useNotice();
+  const bulk = useBulkDelete(board, p, notify);
   const [f, setF] = useState<any>({});
   useEffect(() => { if (d) setF({ subject: d.subject_filter || '', grade: d.grade_filter || '', min_a1: d.min_a1 ?? '', min_credits: d.min_credits ?? '' }); }, [d]);
   useEffect(() => {
@@ -113,9 +161,13 @@ export function ExamResultsScreen({ navigation, route }: any) {
         <>
           <Head title={`${name} results`} sub={d.selected_year ? `${d.selected_year} sitting · ${d.bench?.total || 0} candidates` : 'No results yet'}
             right={<ActionMenu items={[
-              { icon: 'add-circle-outline', label: `Enter ${name} results`, onPress: () => navigation.navigate('ExamEntry', { url: withQuery(`/results/${board}/add`, { year: d.selected_year || '' }) }) },
+              ...entryItems(board, d.selected_year, navigation, d, bulk, setView),
+              { heading: 'More' },
               d.selected_year && { icon: 'download-outline', label: 'Export', onPress: () => setExp(true) },
+              board === 'neco' && d.selected_year && { icon: 'grid-outline', label: 'NECO broadsheet', onPress: () => navigation.navigate('WaecBroadsheet', { url: withQuery('/results/neco/broadsheet', { year: d.selected_year }) }) },
+              { icon: 'analytics-outline', label: `${name} analysis`, onPress: () => navigation.navigate('BoardAnalytics', { url: withQuery(`/results/${board}/analytics`, { year: d.selected_year || '' }) }) },
             ]} />} />
+          {banner}
           <BoardSwitch board={board} year={d.selected_year} navigation={navigation} />
           {d.years?.length ? <Select label="Sitting" value={d.selected_year ?? ''} options={yearOpts(d.years)} onChange={(v) => p.go({ year: v })} /> : null}
           {!d.selected_year || !st.total_results && !d.students?.length ? (
@@ -183,9 +235,11 @@ export function ExamResultsScreen({ navigation, route }: any) {
                     </View>
                   ) : null}
                   {(d.students || []).map((x: any) => (
-                    <Pressable key={x.id} onPress={() => navigation.navigate('ExamStudent', { url: `/results/${board}/student/${x.id}` })}
+                    <Pressable key={x.id} onPress={() => (bulk.sel ? bulk.toggle(x.id) : navigation.navigate('ExamStudent', { url: `/results/${board}/student/${x.id}` }))}
+                      accessibilityState={bulk.sel ? { checked: bulk.sel.has(x.id) } : undefined}
                       style={({ pressed }) => [s.card, { paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+                        {bulk.lead(x.id)}
                         <Avatar name={x.name} size={36} />
                         <View style={{ flex: 1, marginLeft: 10 }}>
                           <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{x.name}</Text>
@@ -199,6 +253,7 @@ export function ExamResultsScreen({ navigation, route }: any) {
                     </Pressable>
                   ))}
                   {!d.students?.length ? <Blank icon="search" title="No students match" text="Change the search or filters." /> : null}
+                  {bulk.bar(d.selected_year, d.students?.length || 0)}
                 </>
               ) : null}
               {view === 'subjects' ? (
@@ -288,6 +343,12 @@ export function ExamStudentScreen({ navigation, route }: any) {
       const r = await act(`/results/${board}/student/${d.student.id}/delete/${year}`);
       if (r.ok) { notify('success', r.message); p.refresh(); } else notify('error', r.error);
     } }]);
+  const delOne = (x: any, year: string) => Alert.alert(`Delete ${x.subject}?`, `${d.student.name}'s ${name} ${year} ${x.subject} grade will be removed.`, [
+    { text: 'Cancel', style: 'cancel' },
+    { text: 'Delete', style: 'destructive', onPress: async () => {
+      const r = await act(`/results/${board}/result/${x.id}/delete`);
+      if (r.ok) { notify('success', r.message || `${x.subject} deleted.`); p.refresh(); } else notify('error', r.error);
+    } }]);
   return (
     <PageView p={p}>{() => {
       const years = Object.keys(d.waec_summary || {}).sort().reverse();
@@ -318,6 +379,11 @@ export function ExamStudentScreen({ navigation, route }: any) {
                   <View key={r.subject} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
                     <Text style={{ flex: 1, color: C.ink }}>{r.subject}</Text>
                     <GradeChip g={r.grade} />
+                    {r.id && canWrite(d) ? (
+                      <Pressable onPress={() => delOne(r, y)} hitSlop={8} accessibilityLabel={`Delete ${r.subject} ${y}`} style={{ marginLeft: 10 }}>
+                        <Icon name="trash-outline" size={18} color={C.faint} />
+                      </Pressable>
+                    ) : null}
                   </View>
                 ))}
               </Panel>
@@ -365,6 +431,8 @@ export function JambResultsScreen({ navigation, route }: any) {
   const [range, setRange] = useState(false);
   const [lo, setLo] = useState(''); const [hi, setHi] = useState('');
   const [exp, setExp] = useState(false);
+  const { notify, banner } = useNotice();
+  const bulk = useBulkDelete('jamb', p, notify);
   useEffect(() => { if (d) { setLo(d.min_score ?? ''); setHi(d.max_score ?? ''); } }, [d]);
   useEffect(() => {
     if (!d) return;
@@ -379,9 +447,11 @@ export function JambResultsScreen({ navigation, route }: any) {
         <>
           <Head title="JAMB results" sub={d.selected_year ? `${d.selected_year} sitting · ${d.students?.length || 0} candidates` : 'No results yet'}
             right={<ActionMenu items={[
-              { icon: 'add-circle-outline', label: 'Enter JAMB results', onPress: () => navigation.navigate('ExamEntry', { url: withQuery('/results/jamb/add', { year: d.selected_year || '' }) }) },
+              ...entryItems('jamb', d.selected_year, navigation, d, bulk, setView),
+              { heading: 'More' },
               d.selected_year && { icon: 'download-outline', label: 'Export', onPress: () => setExp(true) },
             ]} />} />
+          {banner}
           <BoardSwitch board="jamb" year={d.selected_year} navigation={navigation} />
           {d.years?.length ? <Select label="Sitting" value={d.selected_year ?? ''} options={yearOpts(d.years)} onChange={(v) => p.go({ year: v })} /> : null}
           {!d.selected_year || !st.mean_score && !d.students?.length ? (
@@ -437,9 +507,11 @@ export function JambResultsScreen({ navigation, route }: any) {
                     </View>
                   ) : null}
                   {(d.students || []).map((x: any) => (
-                    <Pressable key={x.id} onPress={() => navigation.navigate('JambStudent', { url: `/results/jamb/student/${x.id}` })}
+                    <Pressable key={x.id} onPress={() => (bulk.sel ? bulk.toggle(x.id) : navigation.navigate('JambStudent', { url: `/results/jamb/student/${x.id}` }))}
+                      accessibilityState={bulk.sel ? { checked: bulk.sel.has(x.id) } : undefined}
                       style={({ pressed }) => [s.card, { paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
                       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                        {bulk.lead(x.id)}
                         <Text style={{ width: 28, fontWeight: '800', color: x.rank <= 3 ? '#f59e0b' : C.faint }}>{x.rank}</Text>
                         <View style={{ flex: 1 }}>
                           <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{x.name}</Text>
@@ -458,6 +530,7 @@ export function JambResultsScreen({ navigation, route }: any) {
                     </Pressable>
                   ))}
                   {!d.students?.length ? <Blank icon="search" title="No students match" text="Change the search or score range." /> : null}
+                  {bulk.bar(d.selected_year, d.students?.length || 0)}
                 </>
               ) : null}
               {view === 'subjects' ? (
@@ -562,7 +635,20 @@ export function ExamEntryScreen({ navigation, route }: any) {
     const pre = d.preselect && (d.students || []).find((x: any) => String(x.id) === String(d.preselect));
     if (pre && !cur) open(pre);
   }, [d]); // eslint-disable-line
-  const open = (x: any) => setCur({ ...x, subjects: (x.subjects || []).map((sb: any) => ({ ...sb })), total: x.total || '' });
+  // A result read from a paste or a scan arrives as a pre-fill for review.
+  const [pf, setPf] = useState<any>(route.params?.prefill || null);
+  const open = (x: any) => {
+    let subjects = (x.subjects || []).map((sb: any) => ({ ...sb }));
+    let total = x.total || '';
+    if (pf && (!pf.student_id || String(pf.student_id) === String(x.id))) {
+      subjects = (pf.subjects || []).map((sb: any) => ({ name: sb.name || '', value: sb.value ?? '' }));
+      if (jamb) while (subjects.length < 4) subjects.push({ name: '', value: '' });
+      if (pf.total != null) total = String(pf.total);
+      setPf(null);
+      notify('info', 'Read from the result — check every line, then save.');
+    }
+    setCur({ ...x, subjects, total });
+  };
   const shown = useMemo(() => (d?.students || []).filter((x: any) => (only === 'all' || !x.entered)
     && (!q.trim() || (x.name + ' ' + x.student_id).toLowerCase().includes(q.trim().toLowerCase()))), [d, q, only]);
   const done = (d?.students || []).filter((x: any) => x.entered).length;

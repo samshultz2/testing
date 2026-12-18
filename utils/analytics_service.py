@@ -58,7 +58,7 @@ class AcademicAnalytics:
 
             summaries[year] = {
                 'total_subjects': len(year_results),
-                'results': [{'subject': r.subject, 'grade': r.grade} for r in year_results],
+                'results': [{'id': r.id, 'subject': r.subject, 'grade': r.grade} for r in year_results],
                 'a1_count': grades.count('A1'),
                 'distinction_count': sum(1 for g in grades if g in AcademicAnalytics.DISTINCTION_GRADES),
                 'credit_count': sum(1 for g in grades if g in AcademicAnalytics.PASS_GRADES),

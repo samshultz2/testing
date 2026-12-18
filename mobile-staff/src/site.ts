@@ -185,10 +185,10 @@ export async function printPage(url: string, title = 'Page') {
 }
 
 /** Upload a file to a website form (e.g. a spreadsheet of students). */
-export async function upload(url: string, file: { uri: string; name: string; mimeType?: string; file?: any }, fields: Record<string, any> = {}) {
+export async function upload(url: string, file: { uri: string; name: string; mimeType?: string; file?: any }, fields: Record<string, any> = {}, field = 'file') {
   const fd = new FormData();
-  if (Platform.OS === 'web' && file.file) fd.append('file', file.file);
-  else fd.append('file', { uri: file.uri, name: file.name, type: file.mimeType || 'application/octet-stream' } as any);
+  if (Platform.OS === 'web' && file.file) fd.append(field, file.file);
+  else fd.append(field, { uri: file.uri, name: file.name, type: file.mimeType || 'application/octet-stream' } as any);
   Object.entries(fields).forEach(([k, v]) => { if (v !== undefined && v !== null) fd.append(k, String(v)); });
   try {
     const r = await fetch(`${getBaseUrl()}/api/v1/staff/site${url}`, { method: 'POST', body: fd,

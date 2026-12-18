@@ -830,6 +830,8 @@ export function SubjectEnrolmentScreen({ navigation, route }: any) {
 export function WaecBroadsheetScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || `${R}/waec/broadsheet`);
   const d = p.data;
+  const bd = /\/results\/neco\//.test(p.url) ? 'neco' : 'waec';
+  const BN = bd === 'neco' ? 'NECO' : 'WAEC';
   const [q, setQ] = useState('');
   const [view, setView] = useState('sheet');
   return (
@@ -838,10 +840,10 @@ export function WaecBroadsheetScreen({ navigation, route }: any) {
       const rows = (bs.rows || []).filter((r: any) => !q.trim() || r.student?.full_name?.toLowerCase().includes(q.trim().toLowerCase()));
       return (
         <>
-          <Head title="WAEC broadsheet" sub={`${bs.exam_year || d.selected_year} · ${bs.school?.students || 0} candidates`}
+          <Head title={`${BN} broadsheet`} sub={`${bs.exam_year || d.selected_year} · ${bs.school?.students || 0} candidates`}
             right={<ActionMenu items={[
-              { icon: 'document-outline', label: 'PDF', onPress: () => download(withQuery(`${R}/waec/broadsheet.pdf`, { year: d.selected_year }), 'WAEC broadsheet') },
-              { icon: 'grid-outline', label: 'Excel', onPress: () => download(withQuery(`${R}/waec/broadsheet/export`, { year: d.selected_year }), 'WAEC broadsheet') },
+              { icon: 'document-outline', label: 'PDF', onPress: () => download(withQuery(`${R}/${bd}/broadsheet.pdf`, { year: d.selected_year }), `${BN} broadsheet`) },
+              { icon: 'grid-outline', label: 'Excel', onPress: () => download(withQuery(`${R}/${bd}/broadsheet/export`, { year: d.selected_year }), `${BN} broadsheet`) },
             ]} />} />
           <YearPick years={d.years} value={d.selected_year} onChange={(v) => p.go({ year: v })} />
           <Tiles items={[{ label: 'Average credits', value: n1(bs.school?.avg_credits) }, { label: '5+ credits', value: bs.school?.with_5_credits },
@@ -853,7 +855,7 @@ export function WaecBroadsheetScreen({ navigation, route }: any) {
               <Search value={q} onChange={setQ} placeholder="Find a student" />
               <View style={s.card}>
                 <Table head={['Student', 'Credits', ...subs.map((x) => x.replace('Language', '').replace('Mathematics', 'Maths').trim())]} first={150} col={64}
-                  onRow={(i) => navigation.navigate('ExamStudent', { url: `${R}/waec/student/${rows[i].student.id}` })}
+                  onRow={(i) => navigation.navigate('ExamStudent', { url: `${R}/${bd}/student/${rows[i].student.id}` })}
                   rows={rows.map((r: any) => ({ key: r.student.id, cells: [
                     <View><Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{r.student.full_name}</Text>
                       <Text style={{ fontSize: 11.5, color: r.has_5_incl_core ? C.good : C.bad }}>{r.has_5_incl_core ? '5 incl. Eng & Maths' : 'short of benchmark'}</Text></View>,

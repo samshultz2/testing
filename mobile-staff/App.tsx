@@ -41,6 +41,7 @@ import { AnalyticsHubScreen, ExamAspirationsScreen, ExamByClassScreen, ExamCutof
 import { ExamReportScreen } from './src/screens/exams/ExamReportScreen';
 import { MockDeepScreen, MockHubScreen, MockItemsScreen, MockJambAnalyticsScreen, MockJambExamScreen, MockJambStudentScreen, MockMasteryScreen, MockTrendsScreen, MockValidationScreen, MockWaecAnalyticsScreen, MockWaecBroadsheetScreen, MockWaecExamScreen, MockWaecStudentScreen, MockWaecSubjectScreen } from './src/screens/exams/MockScreens';
 import { MockExamFormScreen, MockJambEntryScreen, MockToTermScreen, MockWaecEntryHubScreen, MockWaecGridScreen, MockWaecPasteScreen, MockWaecStudentEntryScreen } from './src/screens/exams/MockEntryScreens';
+import { BoardAnalyticsScreen, ExamImportScreen, ExamQuickScreen, ExamReadScreen } from './src/screens/exams/ExamToolsScreens';
 import { AdmApplicantScreen, AdmApplicantsScreen, AdmDashboardScreen, AdmFormScreen } from './src/screens/admin/AdmissionsScreens';
 import { AlumniAnalyticsScreen, AlumniScreen, DocChecksScreen, GraduateCompareScreen, GraduateProfileScreen, GraduatesScreen, GraduateSss3Screen, PromoHistoryScreen, PromoHomeScreen, PromoProcessScreen, PromoRuleFormScreen, PromoRulesScreen } from './src/screens/admin/PromotionScreens';
 import { HrAttendanceScreen, HrDeductionAmountsScreen, HrDepartmentsScreen, HrHomeScreen, HrLeaveScreen, HrLoanNewScreen, HrLoanScreen, HrLoansScreen, HrPayrollRunScreen, HrPayrollScreen, HrRecruitmentScreen, HrReportsScreen, HrSettingsScreen, HrStaffFormScreen, HrStaffProfileScreen, HrStaffScreen, HrVacancyScreen } from './src/screens/admin/HrScreens';
@@ -320,6 +321,10 @@ function Root() {
           <Stack.Screen name="MockWaecBroadsheet" component={MockWaecBroadsheetScreen} options={{ title: 'Broadsheet' }} />
           <Stack.Screen name="MockWaecExam" component={MockWaecExamScreen} options={{ title: 'Mock WAEC' }} />
           <Stack.Screen name="MockWaecStudent" component={MockWaecStudentScreen} options={{ title: 'Mock WAEC progress' }} />
+          <Stack.Screen name="ExamQuick" component={ExamQuickScreen} options={{ title: 'Quick entry' }} />
+          <Stack.Screen name="ExamRead" component={ExamReadScreen} options={{ title: 'Read a result' }} />
+          <Stack.Screen name="ExamImport" component={ExamImportScreen} options={{ title: 'Import results' }} />
+          <Stack.Screen name="BoardAnalytics" component={BoardAnalyticsScreen} options={{ title: 'Analysis' }} />
           <Stack.Screen name="MockExamForm" component={MockExamFormScreen} options={{ title: 'Mock exam' }} />
           <Stack.Screen name="MockJambEntry" component={MockJambEntryScreen} options={{ title: 'Enter Mock JAMB scores' }} />
           <Stack.Screen name="MockWaecGrid" component={MockWaecGridScreen} options={{ title: 'Enter by subject' }} />

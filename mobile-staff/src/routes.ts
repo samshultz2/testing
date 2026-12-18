@@ -66,7 +66,11 @@ registerRoutes([
   [/^\/results\/student\/\d+\/report\/?(\?|$)/, 'ExamReport'],
   [/^\/results\/cutoffs\/?(\?|$)/, 'ExamCutoffs'],
   [/^\/results\/subject-enrolment\/?(\?|$)/, 'SubjectEnrolment'],
-  [/^\/results\/waec\/broadsheet\/?(\?|$)/, 'WaecBroadsheet'],
+  [/^\/results\/(waec|neco)\/broadsheet\/?(\?|$)/, 'WaecBroadsheet'],
+  [/^\/results\/(waec|neco)\/analytics\/?(\?|$)/, 'BoardAnalytics'],
+  [/^\/results\/(waec|neco)\/quick\/?(\?|$)/, 'ExamQuick'],
+  [/^\/results\/(waec|neco|jamb)\/(paste|scan)\/?(\?|$)/, 'ExamRead'],
+  [/^\/results\/import\/?(\?|$)/, 'ExamImport'],
   // admissions
   [/^\/admissions\/applicants\/add(\?|$)/, 'AdmForm'],
   [/^\/admissions\/applicants\/\d+\/edit(\?|$)/, 'AdmForm'],

@@ -407,6 +407,7 @@ TEMPLATE_DATA = {
     'results.analytics_hub', 'results.analytics_insights', 'results.analytics_by_class',
     'results.analytics_trends', 'results.at_risk_watchlist', 'results.aspiration_hub',
     'results.readiness_funnel', 'results.waec_broadsheet', 'results.waec_analytics',
+    'results.neco_broadsheet', 'results.neco_analytics',
     'results.predictions_dashboard', 'results.focus_areas', 'results.student_predictions',
     'results.student_action_plan',
     # timetable generator (each request names its level with gen_level)
@@ -427,6 +428,10 @@ TEMPLATE_DATA = {
     'mock_waec.index', 'mock_waec.view_exam', 'mock_waec.broadsheet', 'mock_waec.analytics',
     'mock_waec.subject_analysis', 'mock_waec.deep', 'mock_waec.trends', 'mock_waec.validation',
     'mock_waec.student_progress',
+    # WAEC / NECO / JAMB entry tools: quick entry, paste, photo scan, file import
+    'results.waec_quick_entry', 'results.neco_quick_entry', 'results.paste_waec', 'results.paste_neco',
+    'results.scan_waec', 'results.scan_neco', 'results.paste_jamb', 'results.scan_jamb',
+    'results.import_results',
     # WAEC result certificate generator, its templates and bulk ZIP
     'results.waec_cert_generator', 'results.waec_cert_templates', 'results.waec_cert_bulk',
     # HR loans and finance pages without a JSON mode of their own
