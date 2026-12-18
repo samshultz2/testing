@@ -740,6 +740,13 @@
 ]
 ],
 [
+"api_v1.staff_timetable_designer",
+"/api/v1/staff/timetable-designer",
+[
+"GET"
+]
+],
+[
 "api_v1.study_answer",
 "/api/v1/study/answer",
 [

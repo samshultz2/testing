@@ -252,7 +252,7 @@ def staff_proxy(name):
 # exactly what their account allows there. Sign-in, account security, switching
 # into another user and platform pages are never reachable from the app.
 SITE_BLUEPRINTS = set(__import__('utils.access_control', fromlist=['BLUEPRINT_MODULE']).BLUEPRINT_MODULE) | {
-    'users', 'staff_onboarding', 'alumni', 'scratchcards'}
+    'users', 'staff_onboarding', 'alumni', 'scratchcards', 'support', 'study_groups'}
 SITE_BLOCKED = {'main.set_view_branch', 'main.set_theme', 'main.api_push_subscribe',
                 'main.api_push_unsubscribe', 'users.impersonate'}
 # Printable website pages (plain HTML meant for the printer): sent as they are,
@@ -436,6 +436,12 @@ TEMPLATE_DATA = {
     'mock_jamb.index', 'mock_jamb.view_exam', 'mock_jamb.subject_analysis', 'mock_jamb.student_progress',
     'mock_jamb.analytics', 'mock_jamb.deep', 'mock_jamb.trends', 'mock_jamb.items', 'mock_jamb.mastery',
     'mock_jamb.student_mastery_view', 'mock_jamb.validation',
+    # smaller pages: study groups, support tickets, the timetable designer,
+    # certificate verification, duplicate students, moving class records and
+    # the remaining settings pages
+    'study_groups.index', 'study_groups.view_set', 'support.index', 'support.thread', 'timetable.designer',
+    'results.waec_cert_verify', 'main.duplicate_merge', 'main.move_class_records', 'settings.exam_subjects',
+    'settings.performance', 'settings.admissions_data', 'settings.waec_numbers',
     # the Mock JAMB question bank and its tools
     'mock_jamb.bank', 'mock_jamb.bank_syllabus', 'mock_jamb.bank_uncoded', 'mock_jamb.bank_analytics',
     'mock_jamb.bank_needs_images', 'mock_jamb.bank_reports', 'mock_jamb.bank_edit_question',
@@ -465,7 +471,8 @@ TEMPLATE_DATA = {
     'finance.billing_tools', 'finance.installments', 'finance.search',
 }
 # Names skipped on most pages that one page needs after all.
-_KEEP_KEYS = {'mock_jamb.novel_chapter_edit': ('ch',), 'mock_jamb.novel_chapter_new': ('ch',)}
+_KEEP_KEYS = {'mock_jamb.novel_chapter_edit': ('ch',), 'mock_jamb.novel_chapter_new': ('ch',),
+              'settings.exam_subjects': ('config',)}
 _SKIP_KEYS = {'request', 'session', 'g', 'config', 'url_for', 'get_flashed_messages', 'csp_nonce',
               'current_user', 'self', 'ch', 'burl', 'board'}
 
@@ -504,8 +511,15 @@ def _no_server_paths(out):
             b.pop('path', None)
 
 
+def _support_contact_only(out):
+    """The support page needs the platform's contact details, nothing else
+    from the platform settings."""
+    sup = out.get('support') or {}
+    out['support'] = {'support_email': sup.get('support_email') or '', 'support_phone': sup.get('support_phone') or ''}
+
+
 _HTML_ADDERS = {'cbt.exam_detail': _cbt_question_html, 'cbt.attempt_review': _cbt_question_html,
-                'mock_jamb.bank_syllabus': _no_server_paths}
+                'mock_jamb.bank_syllabus': _no_server_paths, 'support.index': _support_contact_only}
 
 
 def _template_page(endpoint, view_args):
@@ -686,6 +700,9 @@ MENU = [
         ('stu_add', 'Add a student', 'Details, class, parents and exam subjects', 'person-add', 'main.add_student', '/students/add'),
         ('stu_import', 'Add students from a list', 'Paste rows from a spreadsheet or an AI reading of a register', 'clipboard', 'main.import_students', '/students?tool=paste'),
         ('stu_trash', 'Deleted students', 'Restore or delete for good', 'archive', 'main.students_trash', '/students/trash'),
+        ('stu_dups', 'Possible duplicates', 'Same pupil entered twice? Merge the records', 'git-merge', 'main.duplicate_merge', '/students/duplicates'),
+        ('stu_move', 'Move class records', "Move a class's scores and attendance to another student", 'swap-horizontal', 'main.move_class_records', '/students/move-records'),
+        ('study_groups', 'Study groups', 'Balanced groups from each student\'s average', 'people-circle', 'study_groups.index', '/tools/study-groups/'),
     ]),
     ('Attendance', [
         ('att_mark', 'Mark daily', "Take a day's register, morning and afternoon", 'checkmark-done-circle', 'attendance.api_mark', '/attendance/mark'),
@@ -716,6 +733,9 @@ MENU = [
         ('basic6_exams', 'Basic 6 exams', 'Common Entrance: entry, analytics, broadsheet', 'happy-outline', 'basic6_exams.dashboard', '/basic6-exams/'),
         ('exam_levels', 'Exam levels', 'Every external exam from Basic 6 to SSS3 at a glance', 'layers', 'exam_levels.index', '/exam-levels/'),
         ('waec_cert', 'WAEC result slips', 'Branded result slip or certificate as PDF or image', 'id-card', 'results.waec_cert_generator', '/results/waec/certificate'),
+        ('waec_verify', 'Check a certificate', 'Confirm a result slip this school issued', 'shield-checkmark', 'results.waec_cert_verify', '/results/waec/verify'),
+        ('exam_numbers', 'Exam numbers', 'WAEC candidate numbers and NECO numbers', 'keypad', 'settings.waec_numbers', '/settings/waec-numbers'),
+        ('exam_subjects', 'Exam subjects', 'What each stream registers for WAEC and JAMB', 'list', 'settings.exam_subjects', '/settings/exam-subjects'),
         ('exam_entry', 'Enter exam results', 'WAEC, NECO or JAMB, one student at a time', 'add-circle', 'results.add_waec', '/results/waec/add'),
         ('exam_halls', 'Exam halls', 'Seat candidates across halls, classes mixed', 'business', 'exam_halls.index', '/tools/exam-halls/'),
         ('exam_tt', 'Exam timetable', 'WAEC / NECO papers, halls, invigilators and clashes', 'calendar', 'exam_timetable.index', '/tools/exam-timetable/'),
@@ -760,6 +780,8 @@ MENU = [
         ('promo_run', 'Promote a class', 'Third-term averages, decisions and enrolment', 'git-branch', 'promotion.process_promotion', '/promotion/process'),
         ('graduates', 'Graduates', 'Leavers, certificates and documents', 'medal', 'promotion.graduates_list', '/promotion/graduates'),
         ('alumni', 'Alumni', 'Where former students are now', 'globe', 'promotion.alumni_directory', '/promotion/alumni'),
+        ('doc_designs', 'Document designs', 'How transcripts, testimonials and letters look', 'color-palette', 'promotion.doc_templates', '/promotion/doc-templates'),
+        ('adm_data', 'Admissions data', 'Universities, courses and cut-off marks for predictions', 'school', 'settings.admissions_data', '/settings/admissions'),
     ]),
     ('School setup', [
         ('ac_setup', 'Term setup checklist', 'What each term needs before teaching starts', 'list-circle', 'academics.term_setup', '/academics/setup'),
@@ -769,6 +791,8 @@ MENU = [
     ]),
     ('Staff & HR', [
         ('hr_home', 'HR overview', 'Staff numbers, today\'s attendance, leave and birthdays', 'briefcase', 'hr.dashboard', '/hr/'),
+        ('hr_checkin', 'My check-in', 'Clock in and this week at a glance', 'finger-print', 'hr.checkin', '/hr/checkin'),
+        ('hr_qr', "Today's check-in code", 'The QR code staff scan to check in', 'qr-code', 'hr.checkin_qr', '/hr/attendance/qr'),
         ('hr_staff', 'Staff directory', 'Every staff member\'s file, documents and history', 'people-circle', 'hr.staff_list', '/hr/staff'),
         ('hr_att', 'Staff attendance', 'Mark staff in, lateness and the check-in QR code', 'finger-print', 'hr.attendance', '/hr/attendance'),
         ('hr_leave', 'Leave', 'Requests, approvals and leave balances', 'airplane', 'hr.leave_list', '/hr/leave'),
@@ -808,6 +832,7 @@ MENU = [
         ('tt_mine', 'My timetable', 'What you teach now, next and this week', 'person', 'timetable.my_timetable', '/timetable/mine'),
         ('tt_backups', 'Timetable backups', 'Take a copy, restore or delete', 'archive', 'timetable.backups', '/timetable/backups'),
         ('tt_generator', 'Timetable generator', 'Generate, review, publish; teacher and whole-school views', 'flash', 'generator.index', '/generator/'),
+        ('tt_designer', 'Timetable designer', 'Design any one-off timetable and print it', 'construct', 'timetable.designer', '/timetable/designer'),
     ]),
     ('Communication', [
         ('comms', 'Communication', 'Messages, delivery and coverage at a glance', 'chatbubbles', 'comms.dashboard', '/communication/'),
@@ -831,6 +856,8 @@ MENU = [
     ]),
     ('Settings', [
         ('settings', 'Settings', 'School info, academic rules, grades, assessments, periods, backups and more', 'settings', 'settings.index', '/settings/'),
+        ('perf', 'Performance', 'Slow pages and database queries', 'speedometer', 'settings.performance', '/settings/performance'),
+        ('support', 'Help & support', 'Ask the EduSyncra team; your tickets', 'help-buoy', 'support.index', '/support/'),
     ]),
     ('Reports', [
         ('summary', 'School summary', 'Students, attendance, fees and staff at a glance', 'pie-chart', 'reports.summary_report', '/reports/summary'),
@@ -877,6 +904,17 @@ def staff_menu():
     from utils.access_control import can_manage_users
     if not can_manage_users():
         skip |= {'users', 'users_matrix', 'users_groups'}
+    # Support tickets go to the platform team: only on a hosted school.
+    from utils.tenant_runtime import current_tenant
+    if current_tenant() is None:
+        skip.add('support')
+    # The check-in QR display: the same people the website offers it to.
+    try:
+        from routes.hr import _can_show_qr
+        if not _can_show_qr():
+            skip.add('hr_qr')
+    except Exception:
+        skip.add('hr_qr')
     sections = []
     for title, items in MENU:
         shown = [{'key': k, 'title': t, 'sub': sub, 'icon': ic, 'url': url}
@@ -1115,6 +1153,20 @@ def _plain(v):
     if isinstance(v, (_dt.date, _dt.time)):
         return v.isoformat()[:5] if isinstance(v, _dt.time) else v.isoformat()
     return v
+
+
+@api_v1_bp.route('/staff/timetable-designer')
+@staff_required
+def staff_timetable_designer():
+    """The website's timetable designer (special one-off timetables: Saturday
+    classes, holiday lessons, any custom grid) as a page for the app's WebView,
+    without the site's menus. Its saves go through the app's signed-in route."""
+    from flask import g as _g
+    denied = gate('timetable.designer')
+    if denied is not None:
+        return denied
+    _g.designer_base = 'timetable/_app_designer_base.html'
+    return current_app.view_functions['timetable.designer']()
 
 
 @api_v1_bp.route('/staff/cbt/question-editor')

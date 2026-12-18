@@ -1470,3 +1470,90 @@ def test_site_mock_jamb_bank_through_the_app(client, school, app):
     # leave the shared test database as it was for later tests
     assert client.post(U + '/bank/question/%d/delete' % qid, headers=h).get_json()['ok']
     assert client.post(U + '/bank/syllabus/clear', headers=h, data={'subject_id': mid}).get_json()['ok']
+
+
+def test_site_smaller_tools_through_the_app(client, school, app):
+    """Study groups, certificate checks, duplicates and moving records, the
+    exam-subject, performance, admissions and exam-number settings, document
+    designs, staff check-in and its QR code, support, and the timetable
+    designer (a bare page for the app whose saves go through the app)."""
+    h = _hdr(client, 'sapp_admin')
+    S = '/api/v1/staff/site'
+    # study groups: make a set, move someone, rename, delete (with a second pupil in the class)
+    with app.app_context():
+        from models import db, Student, StudentEnrollment
+        extra = Student(student_id='SGAPP1', first_name='Group', surname='Mate', gender='Female')
+        db.session.add(extra); db.session.flush()
+        db.session.add(StudentEnrollment(student_id=extra.id, class_arm_assignment_id=school['mine'], is_active=True))
+        db.session.commit(); extra_id = extra.id
+    sg = client.get(S + '/tools/study-groups/', headers=h).get_json()
+    assert sg['ok'] and 'classes' in sg and 'recent' in sg
+    cls = next((c for c in sg['classes'] if c['total'] >= 2 and c['arms']), None)
+    if sg['has_term'] and cls:
+        r = client.post(S + '/tools/study-groups/generate', headers=h, data={
+            'class_id': cls['id'], 'arm_ids[]': [a['id'] for a in cls['arms']], 'group_size': 1, 'title': 'App groups'})
+        assert r.get_json()['ok'], r.get_json()
+        sid = int(r.get_json()['redirect'].rstrip('/').rsplit('/', 1)[1])
+        v = client.get(S + '/tools/study-groups/%d' % sid, headers=h).get_json()['data']
+        assert v['title'] == 'App groups' and len(v['groups']) >= 2
+        g0, g1 = v['groups'][0], v['groups'][1]
+        m = client.post(S + v['urls']['move'], headers=h, data={
+            'student_id': g0['members'][0]['student_id'], 'group_id': g1['id']})
+        assert m.status_code == 200 and m.get_json()['ok'], m.get_json()
+        assert client.post(S + v['urls']['rename'], headers=h, data={'group_id': g1['id'], 'label': 'Eagles'}).status_code == 200
+        v = client.get(S + '/tools/study-groups/%d' % sid, headers=h).get_json()['data']
+        assert any(g['label'] == 'Eagles' and len(g['members']) == 2 for g in v['groups'])
+        assert client.post(S + v['urls']['delete'], headers=h).get_json()['ok']
+    else:
+        raise AssertionError('no class to group: %r' % sg['classes'])
+    with app.app_context():
+        from models import db, Student, StudentEnrollment
+        StudentEnrollment.query.filter_by(student_id=extra_id).delete()
+        db.session.delete(db.session.get(Student, extra_id)); db.session.commit()
+    # certificate check
+    c = client.get(S + '/results/waec/verify?code=NOPE123', headers=h).get_json()
+    assert c['ok'] and c['found'] is False and c['code'] == 'NOPE123'
+    # duplicates and moving records
+    d = client.get(S + '/students/duplicates?loose=1', headers=h).get_json()
+    assert d['ok'] and 'groups' in d and 'classes' in d
+    mr = client.get(S + '/students/move-records', headers=h).get_json()
+    assert mr['ok'] and 'students' in mr and mr['src'] is None
+    # settings pages
+    es = client.get(S + '/settings/exam-subjects', headers=h).get_json()
+    assert es['ok'] and es['config']['waec']['catalog'] and es['streams'] and 'sittings' in es
+    yr = es['sittings'][0]['year'] if es['sittings'] else (es['current_year'] or 2027)
+    ev = client.get(S + '/settings/exam-subjects?year=%d' % yr, headers=h).get_json()
+    assert ev['view']['year'] == yr and 'general' in ev['view']['waec']
+    p = client.get(S + '/settings/performance', headers=h).get_json()
+    assert p['ok'] and 'req_groups' in p and 'query_ms' in p
+    ad = client.get(S + '/settings/admissions?itype=University', headers=h).get_json()
+    assert ad['ok'] and 'universities' in ad and 'type_counts' in ad and ad['filters']['itype'] == 'University'
+    wn = client.get(S + '/settings/waec-numbers?board=neco', headers=h).get_json()
+    assert wn['ok'] and wn['bcfg']['name'] == 'NECO' and 'neco_rows' in wn
+    # document designs, check-in and today's QR code
+    dt = client.get(S + '/promotion/doc-templates?doc_type=transcript', headers=h).get_json()
+    assert dt['templates'] and dt['branding_save_url'] and any(t['is_default'] for t in dt['templates'])
+    ci = client.get(S + '/hr/checkin', headers=h).get_json()
+    assert 'week' in ci and 'geo' in ci
+    qr = client.get(S + '/hr/attendance/qr', headers=h).get_json()
+    assert qr['qr'].startswith('data:image/svg')
+    # support: only contact details of the platform settings reach the app
+    sp = client.get(S + '/support/', headers=h)
+    assert sp.status_code in (200, 404)
+    if sp.status_code == 200:
+        assert set(sp.get_json().get('support') or {}) <= {'support_email', 'support_phone'}
+    # the timetable designer: a bare page; its saves go through the app's sign-in
+    assert client.get('/api/v1/staff/timetable-designer').status_code == 401
+    r = client.get('/api/v1/staff/timetable-designer', headers=h)
+    page = r.get_data(as_text=True)
+    assert r.status_code == 200 and 'saveDesign' in page and '__APP_TOKEN' in page and 'id="sidebar"' not in page
+    j = {**h, 'X-Requested-With': 'fetch'}
+    sv = client.post(S + '/timetable/designer/save', headers=j, json={'name': 'App design', 'layout': 'grid', 'data': {'x': 1}})
+    did = sv.get_json()['id']
+    assert any(x['id'] == did for x in client.get(S + '/timetable/designer/saved', headers=j).get_json())
+    assert client.post(S + '/timetable/designer/delete/%d' % did, headers=j).get_json()['ok']
+    # every tool is on the "All features" menu
+    menu = client.get('/api/v1/staff/menu', headers=h).get_json()
+    keys = {i['key'] for sec in menu['sections'] for i in sec['items']}
+    assert {'study_groups', 'waec_verify', 'stu_dups', 'stu_move', 'exam_subjects', 'perf', 'adm_data',
+            'exam_numbers', 'doc_designs', 'hr_checkin', 'hr_qr', 'tt_designer'} <= keys

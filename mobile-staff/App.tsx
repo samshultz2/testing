@@ -60,6 +60,7 @@ import { SalesAnalyticsScreen, SalesAssetAuditScreen, SalesAssetScreen, SalesAss
 import { FinAccountingScreen, FinBatchScreen, FinBillingScreen, FinCollectionsScreen, FinDefaultersScreen, FinExpensesScreen, FinHomeScreen, FinInstallmentsScreen, FinItemsScreen, FinLedgerScreen, FinPaymentEditScreen, FinPaymentsScreen, FinRecordScreen, FinReportsScreen, FinSearchScreen, FinStatementScreen, FinStructureScreen } from './src/screens/admin/FinanceScreens';
 import { AcArmsScreen, AcAssignmentScreen, AcAssignmentsScreen, AcClassesScreen, AcCopyScreen, AcSessionFormScreen, AcSessionsScreen, AcSetupScreen, AcTermFormScreen, AcTermScreen, AcTermsScreen } from './src/screens/admin/AcademicsScreens';
 import { MockBankAnalyticsScreen, MockBankScreen, MockBankSyllabusScreen, MockNeedsImagesScreen, MockNovelChapterScreen, MockNovelScreen, MockNovelsScreen, MockReportsScreen, MockUncodedScreen } from './src/screens/exams/MockBankScreens';
+import { AdmissionsDataScreen, CheckinQrScreen, CheckinScreen, DocTemplatesScreen, DuplicatesScreen, ExamSittingScreen, ExamSubjectsScreen, MoveRecordsScreen, PerformanceScreen, StudyGroupSetScreen, StudyGroupsScreen, SupportScreen, SupportThreadScreen, TimetableDesignerScreen, WaecNumbersScreen, WaecVerifyScreen } from './src/screens/GapScreens';
 import { CbtBankImportScreen, CbtBankScreen, CbtFillFromJambScreen, CbtLabSetupScreen, CbtSettingsScreen, CbtStudentActivityScreen, CbtSubjectTopicsScreen, CbtSyllabusScreen } from './src/screens/exams/CbtBankScreens';
 import { CbtActivityScreen, CbtBankPickScreen, CbtDashboardScreen, CbtExamFormScreen, CbtExamScreen, CbtItemsScreen, CbtMonitorScreen, CbtPasswordsScreen, CbtResultsScreen, CbtReviewScreen } from './src/screens/exams/CbtScreens';
 import { ExamTimetablePasteScreen, ExamTimetableScreen, ExamTimetablesScreen } from './src/screens/exams/TimetableScreens';
@@ -407,6 +408,22 @@ function Root() {
           <Stack.Screen name="MockNovels" component={MockNovelsScreen} options={{ title: 'Recommended novels' }} />
           <Stack.Screen name="MockNovel" component={MockNovelScreen} options={{ title: 'Novel' }} />
           <Stack.Screen name="MockNovelChapter" component={MockNovelChapterScreen} options={{ title: 'Chapter' }} />
+          <Stack.Screen name="StudyGroups" component={StudyGroupsScreen} options={{ title: 'Study groups' }} />
+          <Stack.Screen name="StudyGroupSet" component={StudyGroupSetScreen} options={{ title: 'Study groups' }} />
+          <Stack.Screen name="Support" component={SupportScreen} options={{ title: 'Help & support' }} />
+          <Stack.Screen name="SupportThread" component={SupportThreadScreen} options={{ title: 'Support ticket' }} />
+          <Stack.Screen name="TimetableDesigner" component={TimetableDesignerScreen} options={{ title: 'Timetable designer' }} />
+          <Stack.Screen name="WaecVerify" component={WaecVerifyScreen} options={{ title: 'Check a certificate' }} />
+          <Stack.Screen name="Duplicates" component={DuplicatesScreen} options={{ title: 'Possible duplicates' }} />
+          <Stack.Screen name="MoveRecords" component={MoveRecordsScreen} options={{ title: 'Move class records' }} />
+          <Stack.Screen name="ExamSubjects" component={ExamSubjectsScreen} options={{ title: 'Exam subjects' }} />
+          <Stack.Screen name="ExamSitting" component={ExamSittingScreen} options={{ title: 'Sitting' }} />
+          <Stack.Screen name="Performance" component={PerformanceScreen} options={{ title: 'Performance' }} />
+          <Stack.Screen name="AdmissionsData" component={AdmissionsDataScreen} options={{ title: 'Admissions data' }} />
+          <Stack.Screen name="WaecNumbers" component={WaecNumbersScreen} options={{ title: 'Exam numbers' }} />
+          <Stack.Screen name="DocTemplates" component={DocTemplatesScreen} options={{ title: 'Document designs' }} />
+          <Stack.Screen name="Checkin" component={CheckinScreen} options={{ title: 'Check in' }} />
+          <Stack.Screen name="CheckinQr" component={CheckinQrScreen} options={{ title: 'Check-in code' }} />
           <Stack.Screen name="CbtFillFromJamb" component={CbtFillFromJambScreen} options={{ title: 'Fill from Mock JAMB bank' }} />
           <Stack.Screen name="ReportComments" component={CommentsScreen} options={{ title: 'Comments' }} />
           <Stack.Screen name="Behaviour" component={BehaviourScreen} options={{ title: 'Behaviour' }} />

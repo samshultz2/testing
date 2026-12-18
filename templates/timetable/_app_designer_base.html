@@ -1,0 +1,68 @@
+{# A bare frame for the timetable designer inside the staff app's WebView: no
+   site menus. The designer's own requests go through the app's sign-in, and
+   PDF / picture exports are handed to the app to save or share. #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ bundle_url('css/fonts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fontawesome/css/all.min.css') }}">
+    <link rel="stylesheet" href="{{ bundle_url('css/style.css') }}">
+    <style>body{background:#f1f5f9;margin:0}.main-content,.content{margin:0!important;padding:10px!important}</style>
+    {% block extra_css %}{% endblock %}
+    <script nonce="{{ csp_nonce }}">
+    (function () {
+      var RN = window.ReactNativeWebView;
+      function post(m) { if (RN) RN.postMessage(JSON.stringify(m)); }
+      // The designer calls the website's /timetable/designer/... addresses;
+      // send them through the app's signed-in route instead.
+      var _fetch = window.fetch.bind(window);
+      window.fetch = function (url, opts) {
+        if (typeof url === 'string' && url.indexOf('/timetable/designer') === 0) {
+          opts = Object.assign({}, opts || {});
+          var h = Object.assign({}, opts.headers || {});
+          h['Authorization'] = 'Bearer ' + (window.__APP_TOKEN || '');
+          h['X-Requested-With'] = 'fetch';
+          opts.headers = h; opts.credentials = 'omit';
+          url = '/api/v1/staff/site' + url;
+        }
+        return _fetch(url, opts);
+      };
+      // Exports: a picture link or a jsPDF save become a file for the app.
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[download]') : null;
+        if (a && /^data:/.test(a.href)) { e.preventDefault(); post({ type: 'file', name: a.getAttribute('download') || 'timetable.png', data: a.href }); }
+      }, true);
+      var blobs = {}, _mk = URL.createObjectURL.bind(URL);
+      URL.createObjectURL = function (b) { var u = _mk(b); if (b instanceof Blob) blobs[u] = b; return u; };
+      var _click = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = function () {
+        if (!RN || !this.hasAttribute('download')) return _click.call(this);
+        var name = this.getAttribute('download') || 'timetable.png';
+        if (/^data:/.test(this.href)) { post({ type: 'file', name: name, data: this.href }); return; }
+        var blob = /^blob:/.test(this.href) && blobs[this.href];
+        if (blob) {   // a picture made with canvas.toBlob (its URL is revoked straight after)
+          var fr = new FileReader();
+          fr.onload = function () { post({ type: 'file', name: name, data: fr.result }); };
+          delete blobs[this.href]; fr.readAsDataURL(blob);
+          return;
+        }
+        return _click.call(this);
+      };
+      window.addEventListener('load', function () {
+        var J = window.jspdf && window.jspdf.jsPDF;
+        if (J && J.API) J.API.save = function (name) { post({ type: 'file', name: name || 'timetable.pdf', data: this.output('datauristring') }); return this; };
+        window.print = function () { post({ type: 'print' }); };
+      });
+    })();
+    </script>
+</head>
+<body>
+<main class="content">
+    {% block content %}{% endblock %}
+</main>
+<script nonce="{{ csp_nonce }}" src="{{ bundle_url('js/csp-behaviors.js') }}"></script>
+</body>
+</html>

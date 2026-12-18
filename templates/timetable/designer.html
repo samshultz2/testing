@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends (g.designer_base or "base.html") %}
 {% block title %}Timetable Designer - {{ app_name }}{% endblock %}
 {% block breadcrumb %}<a href="{{ url_for('timetable.index') }}">Timetable</a> / <span>Designer</span>{% endblock %}
 
