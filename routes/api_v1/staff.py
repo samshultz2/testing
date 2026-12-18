@@ -779,6 +779,17 @@ MENU = [
         ('tt_backups', 'Timetable backups', 'Take a copy, restore or delete', 'archive', 'timetable.backups', '/timetable/backups'),
         ('tt_generator', 'Timetable generator', 'Generate, review, publish; teacher and whole-school views', 'flash', 'generator.index', '/generator/'),
     ]),
+    ('Communication', [
+        ('comms', 'Communication', 'Messages, delivery and coverage at a glance', 'chatbubbles', 'comms.dashboard', '/communication/'),
+        ('comms_inbox', 'Staff inbox', 'Chat with colleagues, one to one or in groups', 'mail', 'comms.inbox', '/communication/inbox'),
+        ('comms_compose', 'New message', 'SMS, WhatsApp, email or in-app to parents or staff', 'create', 'comms.compose', '/communication/compose'),
+        ('comms_ann', 'Announcements', 'Post, pin and edit notices; see who acknowledged', 'megaphone', 'comms.announcements', '/communication/announcements'),
+        ('comms_history', 'Message history', 'Every campaign and announcement, filtered', 'time', 'comms.messages_list', '/communication/messages'),
+        ('comms_templates', 'Message templates', 'Reusable messages with placeholders', 'document-text', 'comms.templates_list', '/communication/templates'),
+        ('comms_contacts', 'Parent contacts', 'Phone numbers by class; who has none', 'call', 'comms.contacts', '/communication/contacts'),
+        ('comms_reports', 'Messaging reports', 'Delivery and usage over any dates', 'stats-chart', 'comms.reports', '/communication/reports'),
+        ('comms_settings', 'Messaging settings', 'SMS gateway, test message and automations', 'settings', 'comms.settings', '/communication/settings'),
+    ]),
     ('Calendar', [
         ('events', 'School calendar', 'Events, holidays and exams by month', 'calendar', 'events.calendar', '/events/'),
         ('events_list', 'Events list', 'Everything coming up, by category', 'list', 'events.agenda', '/events/list'),

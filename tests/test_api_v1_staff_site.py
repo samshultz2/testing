@@ -1257,3 +1257,64 @@ def test_site_school_exams_through_the_app(client, school, app):
     assert rm['ok']
     with app.app_context():
         assert not SchoolExamResult.query.filter_by(student_id=sid, level='jss3', exam_year=2094).count()
+
+
+def test_site_communication_through_the_app(client, school, app):
+    """The communication section from the app: hub, staff chat (start, send,
+    read), announcements, templates, history, contacts, reports, a campaign
+    from the full composer, and settings that never hand back the gateway
+    secrets — a blank secret field keeps the saved one."""
+    from models import db, User, SchoolSettings, MessageTemplate
+    from utils import sms_gateway
+    h = _hdr(client, 'sapp_admin')
+    S = '/api/v1/staff/site/communication'
+    hub = client.get(S + '/', headers=h).get_json()
+    assert 'stats' in hub and 'cov' in hub and hub['urls']['compose']
+    with app.app_context():
+        other = User.query.filter(User.username != 'sapp_admin', User.is_active.is_(True)).first()
+        oid = other.id
+    r = client.post(S + '/inbox/start', headers=h, data={'user_ids': [oid]}).get_json()
+    assert r['ok'] and '/communication/inbox/' in r['redirect']
+    th = r['redirect']
+    sent = client.post('/api/v1/staff/site' + th + '/send', headers=h, data={'body': 'Hello from the app'}).get_json()
+    assert sent['ok']
+    t = client.get('/api/v1/staff/site' + th, headers=h).get_json()
+    assert t['active']['messages'][-1]['body'] == 'Hello from the app' and t['active']['messages'][-1]['mine']
+    assert any(c['id'] == t['active']['id'] for c in client.get(S + '/inbox', headers=h).get_json()['conversations'])
+    users = client.get(S + '/inbox/users?q=', headers=h).get_json()
+    assert isinstance(users, list)
+    a = client.post(S + '/announcements/add', headers=h, data={'title': 'App notice', 'body': 'Hi', 'audience': 'Staff', 'category': 'Info', 'needs_ack': 1}).get_json()
+    assert a['ok']
+    items = client.get(S + '/announcements', headers=h).get_json()['items']
+    mine = next(x for x in items if x['title'] == 'App notice')
+    assert mine['needs_ack'] and client.post(S + '/announcements/%d/ack' % mine['id'], headers=h).get_json()['ok']
+    assert client.post('/api/v1/staff/site' + mine['edit_url'], headers=h, data={'title': 'App notice 2', 'audience': 'All'}).get_json()['ok']
+    assert client.post('/api/v1/staff/site' + mine['delete_url'], headers=h).get_json()['ok']
+    assert client.post(S + '/templates/add', headers=h, data={'name': 'App tpl', 'body': 'Dear {parent}', 'category': 'Test'}).get_json()['ok']
+    tp = next(x for x in client.get(S + '/templates?category=Test', headers=h).get_json()['templates'] if x['name'] == 'App tpl')
+    for u in ('favorite_url', 'duplicate_url'):
+        assert client.post('/api/v1/staff/site' + tp[u], headers=h).get_json()['ok']
+    with app.app_context():
+        assert MessageTemplate.query.filter_by(name='App tpl (copy)').count() == 1
+    comp = client.get(S + '/compose?tpl=%d' % tp['id'], headers=h).get_json()
+    assert comp['pre_body'] == 'Dear {parent}' and comp['channels'] and 'groups' in comp
+    pv = client.post(S + '/compose/preview', headers=h, data={'to': 'parents', 'audience': 'all', 'channel': 'SMS', 'body': 'Hi {parent}'}).get_json()
+    assert 'reachable' in pv
+    hist = client.get(S + '/messages?type=Announcement', headers=h).get_json()
+    assert 'items' in hist and hist['types']
+    assert 'rows' in client.get(S + '/contacts?missing=1', headers=h).get_json()
+    rep = client.get(S + '/reports?from=2020-01-01&to=2099-01-01', headers=h).get_json()
+    assert rep['data']['from'] == '2020-01-01'
+    with app.app_context():
+        from utils.sms_gateway import K_TERMII_KEY
+        SchoolSettings.set(K_TERMII_KEY, 'SECRET-KEY-123', 'string', 'k')
+        db.session.commit()
+    st = client.get(S + '/settings', headers=h)
+    assert b'SECRET-KEY-123' not in st.data and st.get_json()['cfg']['termii_key_set'] is True
+    ok = client.post(S + '/settings/save', headers=h, data={'provider': 'termii', 'sender': 'SCH', 'termii_key': '', 'keep_secrets': 1}).get_json()
+    assert ok['ok']
+    with app.app_context():
+        assert sms_gateway.get_config()['termii_key'] == 'SECRET-KEY-123'
+        from utils.sms_gateway import K_TERMII_KEY, K_PROVIDER
+        SchoolSettings.set(K_TERMII_KEY, '', 'string', 'k'); SchoolSettings.set(K_PROVIDER, 'none', 'string', 'p')
+        db.session.commit()

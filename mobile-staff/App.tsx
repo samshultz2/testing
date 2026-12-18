@@ -28,7 +28,7 @@ import StudentFormScreen from './src/screens/students/FormScreen';
 import { StudentsExportScreen, StudentsPasteScreen, StudentsPhotosScreen, StudentsTrashScreen, StudentsUpdatePasteScreen } from './src/screens/students/ToolScreens';
 import FeesScreen, { FeeStudentScreen } from './src/screens/FeesScreen';
 import NoticesScreen, { NewNoticeScreen } from './src/screens/NoticesScreen';
-import MessagesScreen, { ComposeScreen, MessageScreen } from './src/screens/MessagesScreen';
+import MessagesScreen, { MessageScreen } from './src/screens/MessagesScreen';
 import MeScreen from './src/screens/MeScreen';
 import MenuScreen from './src/screens/MenuScreen';
 import './src/routes';
@@ -77,6 +77,7 @@ import { AttMarkScreen, AttWeekScreen } from './src/screens/attendance/MarkScree
 import { AttAlertsScreen, AttDailyScreen, AttTermlyScreen, AttWeeklyScreen } from './src/screens/attendance/ReportScreens';
 import { AttAnalyticsScreen, AttInterventionsScreen, AttStudentScreen } from './src/screens/attendance/InsightScreens';
 import CampaignScreen from './src/screens/comms/CampaignScreen';
+import { AnnouncementsScreen, CommsComposeScreen, CommsHistoryScreen, CommsHubScreen, CommsReportsScreen, CommsSettingsScreen, ContactsScreen, InboxScreen, InboxThreadScreen, TemplatesScreen } from './src/screens/comms/CommsScreens';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -192,7 +193,16 @@ function Root() {
           <Stack.Screen name="FeeStudent" component={FeeStudentScreen} options={({ route }: any) => ({ title: route.params?.name || 'Fees' })} />
           <Stack.Screen name="NewNotice" component={NewNoticeScreen} options={{ title: 'New notice' }} />
           <Stack.Screen name="Messages" component={MessagesScreen} options={{ title: 'Messages to parents' }} />
-          <Stack.Screen name="Compose" component={ComposeScreen} options={{ title: 'New message' }} />
+          <Stack.Screen name="Compose" component={CommsComposeScreen} options={{ title: 'New message' }} />
+          <Stack.Screen name="CommsHub" component={CommsHubScreen} options={{ title: 'Communication' }} />
+          <Stack.Screen name="Inbox" component={InboxScreen} options={{ title: 'Inbox' }} />
+          <Stack.Screen name="InboxThread" component={InboxThreadScreen} options={{ title: 'Chat' }} />
+          <Stack.Screen name="Announcements" component={AnnouncementsScreen} options={{ title: 'Announcements' }} />
+          <Stack.Screen name="CommsHistory" component={CommsHistoryScreen} options={{ title: 'History' }} />
+          <Stack.Screen name="CommsTemplates" component={TemplatesScreen} options={{ title: 'Templates' }} />
+          <Stack.Screen name="CommsContacts" component={ContactsScreen} options={{ title: 'Contacts' }} />
+          <Stack.Screen name="CommsReports" component={CommsReportsScreen} options={{ title: 'Reports' }} />
+          <Stack.Screen name="CommsSettings" component={CommsSettingsScreen} options={{ title: 'Messaging settings' }} />
           <Stack.Screen name="Message" component={MessageScreen} options={{ title: 'Message' }} />
           <Stack.Screen name="Password" component={PasswordScreen} options={{ title: 'Change password' }} />
           {/* Website areas (each loads the website page's own data and permissions) */}

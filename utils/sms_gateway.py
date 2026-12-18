@@ -40,9 +40,13 @@ def save_config(form):
     """Persist gateway settings from a submitted form dict."""
     SchoolSettings.set(K_PROVIDER, (form.get('provider') or 'none').strip(), 'string', 'SMS provider')
     SchoolSettings.set(K_SENDER, (form.get('sender') or '').strip(), 'string', 'SMS sender ID / from')
-    SchoolSettings.set(K_TERMII_KEY, (form.get('termii_key') or '').strip(), 'string', 'Termii API key')
+    keep = bool(form.get('keep_secrets'))   # the staff app: blank = leave the saved secret
+    key, token = (form.get('termii_key') or '').strip(), (form.get('twilio_token') or '').strip()
+    if key or not keep:
+        SchoolSettings.set(K_TERMII_KEY, key, 'string', 'Termii API key')
     SchoolSettings.set(K_TWILIO_SID, (form.get('twilio_sid') or '').strip(), 'string', 'Twilio Account SID')
-    SchoolSettings.set(K_TWILIO_TOKEN, (form.get('twilio_token') or '').strip(), 'string', 'Twilio Auth Token')
+    if token or not keep:
+        SchoolSettings.set(K_TWILIO_TOKEN, token, 'string', 'Twilio Auth Token')
 
 
 def is_configured(cfg=None):

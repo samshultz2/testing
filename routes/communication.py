@@ -1370,11 +1370,19 @@ def settings():
     cfg = sms_gateway.get_config()
     configured = sms_gateway.is_configured(cfg)
     balance_ok, balance = (sms_gateway.get_balance(cfg) if configured else (False, ''))
+    shown = {'provider': cfg.get('provider', 'none'), 'sender': cfg.get('sender', ''),
+             'termii_key': cfg.get('termii_key', ''), 'twilio_sid': cfg.get('twilio_sid', ''),
+             'twilio_token': cfg.get('twilio_token', '')}
+    from flask import g
+    if getattr(g, 'site_endpoint', None):
+        # The staff app never receives the gateway secrets: it learns only
+        # whether each is set, and a blank field leaves the saved one alone.
+        for k in ('termii_key', 'twilio_token'):
+            shown[k + '_set'] = bool(shown[k])
+            shown[k] = ''
     return _render({
         'page': 'settings', 'nav': _nav_urls(), 'is_admin': _is_admin(),
-        'cfg': {'provider': cfg.get('provider', 'none'), 'sender': cfg.get('sender', ''),
-                'termii_key': cfg.get('termii_key', ''), 'twilio_sid': cfg.get('twilio_sid', ''),
-                'twilio_token': cfg.get('twilio_token', '')},
+        'cfg': shown,
         'providers': [{'key': k, 'label': v} for k, v in sms_gateway.PROVIDERS.items()],
         'configured': configured, 'balance_ok': balance_ok, 'balance': balance,
         'provider_label': sms_gateway.provider_label(cfg),

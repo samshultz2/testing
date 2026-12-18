@@ -3,6 +3,16 @@
 import { registerRoutes } from './site';
 
 registerRoutes([
+  // communication
+  [/^\/communication\/inbox\/\d+\/?(\?|$)/, 'InboxThread'],
+  [/^\/communication\/inbox\/?(\?|$)/, 'Inbox'],
+  [/^\/communication\/compose\/?(\?|$)/, 'Compose'],
+  [/^\/communication\/announcements\/?(\?|$)/, 'Announcements'],
+  [/^\/communication\/messages\/?(\?|$)/, 'CommsHistory'],
+  [/^\/communication\/templates\/?(\?|$)/, 'CommsTemplates'],
+  [/^\/communication\/contacts\/?(\?|$)/, 'CommsContacts'],
+  [/^\/communication\/reports\/?(\?|$)/, 'CommsReports'],
+  [/^\/communication\/settings\/?(\?|$)/, 'CommsSettings'],
   // JSS3 (BECE) and Basic 6 (Common Entrance) exams
   [/^\/exam-levels\/?(\?|$)/, 'ExamLevels'],
   [/^\/(jss3|basic6)-exams\/(state|federal)\/(add|grid)\/?(\?|$)/, 'SchoolExamEntry'],
@@ -298,5 +308,5 @@ registerRoutes([
   [/^\/generator\/clash-rules\/?(\?|$)/, 'GenClashRules'],
   [/^\/timetable\/?(\?|$)/, 'TtClass'],
   [/^\/finance\/?(\?|$)/, 'FinHome'],
-  [/^\/communication\/?(\?|$)/, 'Messages'],
+  [/^\/communication\/?(\?|$)/, 'CommsHub'],
 ]);
