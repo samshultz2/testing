@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Linking, View } from 'react-native';
+import { Linking, Platform, View } from 'react-native';
+import { hasWebView } from '../webview';
 import * as Updates from 'expo-updates';
 import { School } from '../api';
 import { Button, C, Card, IconBox, Text } from '../ui';
@@ -12,7 +13,11 @@ export default function AppUpdateBar({ school }: { school: School | null | undef
   const [busy, setBusy] = useState(false);
   const mine = Number(Updates.runtimeVersion || 0);
   const latest = Number(school?.staff_app?.runtime || 0);
-  const needsApk = !!mine && !!latest && latest > mine && !!school?.staff_app?.download_url;
+  const url = school?.staff_app?.download_url;
+  const tooOld = !!mine && !!latest && latest > mine && !!url;
+  // Installs from before the maths editor (no WebView inside) get it by a new APK.
+  const noEditor = Platform.OS !== 'web' && !hasWebView() && !!url;
+  const needsApk = tooOld || noEditor;
   if (!isUpdatePending && !needsApk) return null;
   return (
     <Card style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12 }}>
@@ -20,7 +25,7 @@ export default function AppUpdateBar({ school }: { school: School | null | undef
       <View style={{ flex: 1, marginHorizontal: 10 }}>
         <Text style={{ fontWeight: '700', color: C.ink }}>{needsApk ? 'New app version' : 'App updated'}</Text>
         <Text style={{ color: C.muted, fontSize: 13 }}>
-          {needsApk ? 'Install the new version to keep getting updates.' : 'Restart to use the new version.'}
+          {tooOld ? 'Install the new version to keep getting updates.' : needsApk ? 'Install it for the CBT maths editor and formulas.' : 'Restart to use the new version.'}
         </Text>
       </View>
       <Button title={needsApk ? 'Get it' : 'Restart'} busy={busy} style={{ minWidth: 92 }} onPress={async () => {

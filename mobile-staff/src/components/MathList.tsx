@@ -1,0 +1,97 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Platform, View } from 'react-native';
+import { getBaseUrl } from '../api';
+import { getWebView } from '../webview';
+
+export type MathItem = {
+  id: number; num: string; html: string; image?: string | null;
+  options: { L: string; html: string; ok?: boolean }[]; meta?: string; picked?: boolean;
+};
+
+/** Questions with their maths drawn by MathJax, exactly as the website shows
+ *  them: one page for the whole list, as tall as its content. null when the
+ *  app can't draw web pages (the caller then shows plain text). */
+export function canDrawMaths() { return Platform.OS === 'web' || !!getWebView(); }
+
+function page(base: string) {
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:transparent;color:#0f172a;font:15px/1.55 -apple-system,system-ui,Roboto,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+.q{background:#fff;border-radius:16px;padding:14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(15,23,42,.06);border:2px solid transparent}
+.q.picked{border-color:#4f46e5}
+.h{display:flex;gap:8px}.n{font-weight:800;color:#4f46e5}.t{flex:1;min-width:0;overflow-wrap:anywhere}
+.box{width:20px;height:20px;border-radius:5px;border:2px solid #cbd5e1;flex:none;margin-top:2px}.picked .box{background:#4f46e5;border-color:#4f46e5}
+img{max-width:100%;max-height:220px;border-radius:8px;border:1px solid #e2e8f0;margin-top:8px;display:block}
+.o{display:flex;gap:8px;align-items:flex-start;padding:3px 0;color:#475569}
+.l{flex:none;width:22px;height:22px;border-radius:11px;background:#f1f5f9;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.o.ok{color:#059669;font-weight:700}.o.ok .l{background:#059669;color:#fff}
+.m{color:#64748b;font-size:12.5px;margin-top:6px}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid #cbd5e1;padding:3px 8px}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)'],['$','$']],displayMath:[['\\\\[','\\\\]'],['$$','$$']],
+ macros:{exponentialE:'{e}',imaginaryI:'{i}',imaginaryJ:'{j}',differentialD:'{\\\\mathrm{d}}',placeholder:['',1]}},
+ options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
+ chtml:{fontURL:'${base}/static/vendor/mathjax/output/chtml/fonts/woff-v2'},
+ startup:{typeset:false,ready:function(){MathJax.startup.defaultReady();window.__mj=true;typeset();}}};
+function post(m){var s=JSON.stringify(m);if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(s)}else if(window.parent!==window){window.parent.postMessage(s,'*')}}
+function size(){post({type:'h',h:document.getElementById('root').getBoundingClientRect().height+4})}
+function typeset(){if(!window.__mj){size();return}var r=document.getElementById('root');MathJax.typesetClear&&MathJax.typesetClear([r]);
+ MathJax.typesetPromise([r]).then(size,size)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+window.renderList=function(items,select){var h='';items.forEach(function(q){
+ h+='<div class="q'+(q.picked?' picked':'')+'" data-id="'+q.id+'"><div class="h">'+(select?'<div class="box"></div>':'')+'<span class="n">'+esc(q.num)+'</span><div class="t">'+q.html+'</div></div>';
+ if(q.image){h+='<img src="'+esc(q.image)+'" alt="Figure">'}
+ q.options.forEach(function(o){h+='<div class="o'+(o.ok?' ok':'')+'"><span class="l">'+esc(o.L)+'</span><div class="t">'+o.html+'</div></div>'});
+ if(q.meta){h+='<div class="m">'+esc(q.meta)+'</div>'}h+='</div>'});
+ var r=document.getElementById('root');r.innerHTML=h;
+ r.querySelectorAll('.q').forEach(function(el){el.addEventListener('click',function(){post({type:'tap',id:+el.getAttribute('data-id')})})});
+ r.querySelectorAll('img').forEach(function(i){i.addEventListener('load',size)});typeset();};
+window.addEventListener('resize',size);
+</script>
+<script src="${base}/static/vendor/mathjax/tex-mml-chtml.js" async></script>
+</head><body><div id="root"></div><script>post({type:'ready'})</script></body></html>`;
+}
+
+export default function MathList({ items, select, onTap }: { items: MathItem[]; select?: boolean; onTap: (id: number) => void }) {
+  const base = getBaseUrl();
+  const html = useMemo(() => page(base), [base]);
+  const [h, setH] = useState(60);
+  const ready = useRef(false);
+  const wv = useRef<any>(null);
+  const frame = useRef<any>(null);
+  const tap = useRef(onTap); tap.current = onTap;
+  const js = `window.renderList(${JSON.stringify(items)},${select ? 'true' : 'false'});true;`;
+  const push = () => {
+    if (!ready.current) return;
+    if (Platform.OS === 'web') frame.current?.contentWindow?.eval?.(js);
+    else wv.current?.injectJavaScript(js);
+  };
+  useEffect(push, [js]); // eslint-disable-line
+  const onMsg = (raw: string) => {
+    let m: any; try { m = JSON.parse(raw); } catch { return; }
+    if (m.type === 'ready') { ready.current = true; push(); }
+    else if (m.type === 'h' && m.h > 0) setH(Math.ceil(m.h));
+    else if (m.type === 'tap') tap.current(m.id);
+  };
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const f = (e: MessageEvent) => { if (frame.current && e.source === frame.current.contentWindow && typeof e.data === 'string') onMsg(e.data); };
+    window.addEventListener('message', f);
+    return () => window.removeEventListener('message', f);
+  }, []); // eslint-disable-line
+  if (Platform.OS === 'web') {
+    return <View style={{ height: h }}>{React.createElement('iframe', { ref: frame, srcDoc: html, style: { border: 0, width: '100%', height: h, background: 'transparent' } })}</View>;
+  }
+  const WebView = getWebView();
+  if (!WebView) return null;
+  return (
+    <View style={{ height: h }}>
+      <WebView ref={wv} originWhitelist={['*']} source={{ html, baseUrl: base + '/' }} style={{ backgroundColor: 'transparent' }}
+        scrollEnabled={false} javaScriptEnabled setSupportMultipleWindows={false} allowsLinkPreview={false}
+        onShouldStartLoadWithRequest={(r: any) => r.url === 'about:blank' || r.url.startsWith(base) || r.url.startsWith('data:')}
+        onMessage={(e: any) => onMsg(e.nativeEvent.data)} />
+    </View>
+  );
+}

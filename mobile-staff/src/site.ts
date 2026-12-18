@@ -95,7 +95,7 @@ export async function openUrl(navigation: any, url: string, title?: string) {
 }
 
 const EXT: Record<string, string> = {
-  'application/pdf': '.pdf', 'text/csv': '.csv', 'application/zip': '.zip', 'image/png': '.png', 'image/jpeg': '.jpg',
+  'application/pdf': '.pdf', 'text/csv': '.csv', 'text/calendar': '.ics', 'application/zip': '.zip', 'image/png': '.png', 'image/jpeg': '.jpg',
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '.xlsx',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document': '.docx',
   'application/vnd.ms-excel': '.xls', 'application/msword': '.doc',
@@ -196,6 +196,29 @@ export async function upload(url: string, file: { uri: string; name: string; mim
     let data: any = null;
     try { data = await r.json(); } catch { data = null; }
     if (!r.ok || !data || data.ok === false) return { ok: false, error: (data && data.error) || `Upload failed (${r.status}).` } as any;
+    return { ...data, ok: true } as any;
+  } catch {
+    return { ok: false, error: 'No connection. Check your internet and try again.' } as any;
+  }
+}
+
+/** Post a website form as multipart, with an optional picture given as
+ *  base64 (from the maths editor page). Same reply shape as act(). */
+export async function postForm(url: string, fields: Record<string, any>, image?: { name: string; type: string; data: string } | null, field = 'image') {
+  const fd = new FormData();
+  Object.entries(fields).forEach(([k, v]) => { if (v !== undefined && v !== null) fd.append(k, String(v)); });
+  try {
+    if (image && image.data) {
+      const safe = (image.name || 'figure.jpg').replace(/[^\w.-]/g, '_');
+      const uri = (FileSystem.cacheDirectory || '') + Date.now() + '-' + safe;
+      await FileSystem.writeAsStringAsync(uri, image.data, { encoding: FileSystem.EncodingType.Base64 });
+      fd.append(field, { uri, name: safe, type: image.type || 'image/jpeg' } as any);
+    }
+    const r = await fetch(`${getBaseUrl()}/api/v1/staff/site${url}`, { method: 'POST', body: fd,
+      headers: { Authorization: 'Bearer ' + getToken(), 'X-Requested-With': 'fetch', Accept: 'application/json' } });
+    let data: any = null;
+    try { data = await r.json(); } catch { data = null; }
+    if (!r.ok || !data || data.ok === false) return { ok: false, error: (data && data.error) || `Could not save (${r.status}).` } as any;
     return { ...data, ok: true } as any;
   } catch {
     return { ok: false, error: 'No connection. Check your internet and try again.' } as any;

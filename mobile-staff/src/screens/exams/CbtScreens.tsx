@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
+import MathList, { canDrawMaths } from '../../components/MathList';
+import { hasWebView } from '../../webview';
 import { confirm } from '../../confirm';
 import * as DocumentPicker from 'expo-document-picker';
 import { act, actJson, download, downloadPost, upload, useSite, withQuery } from '../../site';
-import { api } from '../../api';
+import { api, getBaseUrl } from '../../api';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { Cols, HBars, Panel } from '../results/charts';
@@ -193,7 +195,7 @@ export function CbtExamFormScreen({ navigation, route }: any) {
   );
 }
 
-const EMPTY_Q = { question_text: '', option_a: '', option_b: '', option_c: '', option_d: '', correct_option: '', marks: '1', topic: '' };
+const EMPTY_Q = { question_text: '', option_a: '', option_b: '', option_c: '', option_d: '', correct_option: '', marks: '1', topic: '', subtopic: '' };
 
 /** A test: details, questions and actions. */
 export function CbtExamScreen({ navigation, route }: any) {
@@ -218,7 +220,7 @@ export function CbtExamScreen({ navigation, route }: any) {
     const r = await act(qf.id ? `${B}/questions/${qf.id}/edit` : `${B}/exams/${e.id}/questions/add`, qf);
     setBusy(false);
     if (!r.ok) return notify('error', r.error);
-    notify('success', r.message); setQf(qf.id ? null : { ...EMPTY_Q, topic: qf.topic, marks: qf.marks }); p.refresh();
+    notify('success', r.message); setQf(qf.id ? null : { ...EMPTY_Q, topic: qf.topic, subtopic: qf.subtopic, marks: qf.marks }); p.refresh();
   };
   const importFile = async () => {
     const r = await DocumentPicker.getDocumentAsync({ type: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/csv', '*/*'], copyToCacheDirectory: true });
@@ -227,6 +229,14 @@ export function CbtExamScreen({ navigation, route }: any) {
     const x = await upload(`${B}/exams/${e.id}/import-file`, { uri: a.uri, name: a.name, mimeType: a.mimeType, file: a.file });
     if (x.ok) { notify('success', x.message); p.refresh(); } else notify('error', x.error);
   };
+  // The website's maths editor when this build has it, else the simple form.
+  const write = (last?: any) => hasWebView()
+    ? navigation.navigate('CbtQuestionEditor', { examId: e.id, topic: last?.topic || '', subtopic: last?.subtopic || '', marks: last?.marks || '' })
+    : setQf({ ...EMPTY_Q, ...(last ? { topic: last.topic || '', subtopic: last.subtopic || '', marks: last.marks || '1' } : {}) });
+  const open = (q: any) => hasWebView()
+    ? navigation.navigate('CbtQuestionEditor', { questionId: q.id })
+    : setQf({ id: q.id, question_text: q.question_text || '', option_a: q.option_a || '', option_b: q.option_b || '', option_c: q.option_c || '',
+      option_d: q.option_d || '', correct_option: q.correct_option || '', marks: String(q.marks ?? 1), topic: q.topic || '', subtopic: q.subtopic || '' });
   const del = async () => { if (await confirm('Delete this test?', 'Its questions and every student\'s script are deleted too.', 'Delete')) run(`${B}/exams/${e.id}/delete`, {}, () => navigation.goBack()); };
   return (
     <PageView p={p} footer={() => sel ? (
@@ -244,7 +254,7 @@ export function CbtExamScreen({ navigation, route }: any) {
               { icon: 'create-outline', label: 'Edit details', onPress: () => navigation.navigate('CbtExamForm', { url: `${B}/exams/${e.id}/edit` }) },
               { icon: 'document-text-outline', label: 'Download question paper', onPress: () => setPaper(true) },
               { heading: 'Add questions' },
-              { icon: 'add-circle-outline', label: 'Write a question', onPress: () => setQf({ ...EMPTY_Q }) },
+              { icon: 'add-circle-outline', label: 'Write a question', onPress: () => write() },
               { icon: 'cloud-upload-outline', label: 'Import from Excel / CSV', onPress: importFile },
               { icon: 'grid-outline', label: 'Get the import template', onPress: () => download(`${B}/exams/${e.id}/import-template`, 'Question template') },
               { icon: 'library-outline', label: 'Pick from the question bank', onPress: () => navigation.navigate('CbtBankPick', { url: `${B}/exams/${e.id}/import-bank` }) },
@@ -266,11 +276,18 @@ export function CbtExamScreen({ navigation, route }: any) {
           </View>
           <Tiles items={[{ label: 'Questions', value: qs.length }, { label: 'Total marks', value: marks }]} />
           {e.instructions ? <Banner tone="info" text={e.instructions} /> : null}
-          {qs.map((q: any, i: number) => {
+          {canDrawMaths() && qs.length ? (
+            <MathList select={!!sel} onTap={(id) => { const q = qs.find((x: any) => x.id === id); if (!q) return; if (sel) setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]); else open(q); }}
+              items={qs.map((q: any, i: number) => ({
+                id: q.id, num: `${i + 1}.`, html: q.html ?? q.question_text ?? '', picked: !!sel?.includes(q.id),
+                image: q.image_url ? (q.image_url.startsWith('http') ? q.image_url : getBaseUrl() + q.image_url) : null,
+                options: ['a', 'b', 'c', 'd'].filter((L) => q['option_' + L]).map((L) => ({ L: L.toUpperCase(), html: q[`option_${L}_html`] ?? q['option_' + L], ok: q.correct_option === L.toUpperCase() })),
+                meta: [`${q.marks} mark${Number(q.marks) === 1 ? '' : 's'}`, q.topic, q.subtopic].filter(Boolean).join(' · '),
+              }))} />
+          ) : qs.map((q: any, i: number) => {
             const on = sel?.includes(q.id);
             return (
-              <Pressable key={q.id} onPress={() => sel ? setSel(on ? sel.filter((x) => x !== q.id) : [...sel, q.id]) : setQf({ id: q.id, question_text: q.question_text || '', option_a: q.option_a || '', option_b: q.option_b || '',
-                option_c: q.option_c || '', option_d: q.option_d || '', correct_option: q.correct_option || '', marks: String(q.marks ?? 1), topic: q.topic || '' })}
+              <Pressable key={q.id} onPress={() => sel ? setSel(on ? sel.filter((x) => x !== q.id) : [...sel, q.id]) : open(q)}
                 style={({ pressed }) => [s.card, on && { borderWidth: 2, borderColor: C.brand }, pressed && { opacity: 0.75 }]}>
                 <View style={{ flexDirection: 'row' }}>
                   {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={on ? C.brand : C.faint} style={{ marginRight: 8 }} /> : null}
@@ -300,9 +317,9 @@ export function CbtExamScreen({ navigation, route }: any) {
           })}
           {!qs.length ? (
             <Blank icon="help-circle-outline" title="No questions yet" text="Write questions here, import them from Excel, or pick them from the question bank.">
-              <Button title="Write a question" icon="add" onPress={() => setQf({ ...EMPTY_Q })} style={{ marginTop: 12 }} />
+              <Button title="Write a question" icon="add" onPress={() => write()} style={{ marginTop: 12 }} />
             </Blank>
-          ) : <Button title="Add a question" icon="add" kind="soft" onPress={() => setQf({ ...EMPTY_Q })} style={{ marginBottom: 16 }} />}
+          ) : <Button title="Add a question" icon="add" kind="soft" onPress={() => write(qs[qs.length - 1])} style={{ marginBottom: 16 }} />}
 
           <Sheet open={!!qf} title={qf?.id ? 'Edit question' : 'New question'} onClose={() => setQf(null)}>
             {qf ? (
@@ -323,8 +340,23 @@ export function CbtExamScreen({ navigation, route }: any) {
                 <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 10 }}>Tap ✓ next to the correct option.{qf.id ? ' Changing the answer or marks re-marks scripts already submitted.' : ''}</Text>
                 <View style={{ flexDirection: 'row', gap: 8 }}>
                   <View style={{ flex: 1 }}><Field label="Marks" value={qf.marks} onChangeText={(v) => setQf({ ...qf, marks: v.replace(/[^\d.]/g, '') })} keyboardType="decimal-pad" /></View>
-                  <View style={{ flex: 2 }}><Field label="Topic (optional)" value={qf.topic} onChangeText={(v) => setQf({ ...qf, topic: v })} /></View>
+                  <View style={{ flex: 2 }}>{d.topic_tree?.length ? null : <Field label="Topic (optional)" value={qf.topic} onChangeText={(v) => setQf({ ...qf, topic: v })} />}</View>
                 </View>
+                {d.topic_tree?.length ? (() => {
+                  const tree: any[] = d.topic_tree;
+                  const t = tree.find((x) => x.title === qf.topic);
+                  const topics = tree.map((x) => ({ value: x.title, label: x.title + (x.exam_body && x.exam_body !== 'Both' ? ` (${x.exam_body})` : '') }));
+                  if (qf.topic && !t) topics.unshift({ value: qf.topic, label: qf.topic });
+                  const subs = (t?.subtopics || []).map((x: any) => ({ value: x.title, label: x.title }));
+                  if (qf.subtopic && !subs.some((x: any) => x.value === qf.subtopic)) subs.unshift({ value: qf.subtopic, label: qf.subtopic });
+                  return (
+                    <>
+                      <Select label="Topic" value={qf.topic} blank="— Select topic —" options={topics} onChange={(v) => setQf({ ...qf, topic: v, subtopic: '' })} />
+                      <Select label="Sub-topic" value={qf.subtopic} blank={subs.length ? '— None —' : 'No sub-topics for this topic'} options={subs} onChange={(v) => setQf({ ...qf, subtopic: v })} />
+                    </>
+                  );
+                })() : <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 10 }}>No syllabus topics for this subject yet. Add them on the website (CBT → Syllabus) to pick topics and sub-topics here.</Text>}
+                {!hasWebView() ? <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 10 }}>Install the newest app to get the formula editor and the student view.</Text> : null}
                 <Button title={qf.id ? 'Save question' : 'Add question'} icon="checkmark" busy={busy} onPress={saveQ} />
                 {qf.id ? <Button title="Remove question" icon="trash-outline" kind="danger" style={{ marginTop: 10 }}
                   onPress={() => run(`${B}/questions/${qf.id}/delete`, {}, () => { setQf(null); p.refresh(); })} /> : null}

@@ -46,6 +46,7 @@ import { FinAccountingScreen, FinBatchScreen, FinBillingScreen, FinCollectionsSc
 import { AcArmsScreen, AcAssignmentScreen, AcAssignmentsScreen, AcClassesScreen, AcCopyScreen, AcSessionFormScreen, AcSessionsScreen, AcSetupScreen, AcTermFormScreen, AcTermScreen, AcTermsScreen } from './src/screens/admin/AcademicsScreens';
 import { CbtActivityScreen, CbtBankPickScreen, CbtDashboardScreen, CbtExamFormScreen, CbtExamScreen, CbtItemsScreen, CbtMonitorScreen, CbtPasswordsScreen, CbtResultsScreen, CbtReviewScreen } from './src/screens/exams/CbtScreens';
 import { ExamTimetablePasteScreen, ExamTimetableScreen, ExamTimetablesScreen } from './src/screens/exams/TimetableScreens';
+import { CbtQuestionEditorScreen } from './src/screens/exams/CbtQuestionEditor';
 import { WaecCertBulkScreen, WaecCertScreen, WaecCertTemplatesScreen } from './src/screens/exams/WaecCertScreens';
 import { ExamEntryScreen, ExamResultsScreen, ExamStudentScreen, ExamSubjectScreen, JambResultsScreen, JambStudentScreen } from './src/screens/exams/ExternalScreens';
 import CommentsScreen from './src/screens/results/CommentsScreen';
@@ -150,6 +151,7 @@ function Root() {
           <Stack.Screen name="ExamResults" component={ExamResultsScreen} options={{ title: 'Exam results' }} />
           <Stack.Screen name="ExamSubject" component={ExamSubjectScreen} options={{ title: 'Subject' }} />
           <Stack.Screen name="ExamStudent" component={ExamStudentScreen} options={{ title: 'Student results' }} />
+          <Stack.Screen name="CbtQuestionEditor" component={CbtQuestionEditorScreen} options={{ title: 'Question' }} />
           <Stack.Screen name="WaecCert" component={WaecCertScreen} options={{ title: 'WAEC result slip' }} />
           <Stack.Screen name="WaecCertBulk" component={WaecCertBulkScreen} options={{ title: 'Result slips in bulk' }} />
           <Stack.Screen name="WaecCertTemplates" component={WaecCertTemplatesScreen} options={{ title: 'Slip templates' }} />

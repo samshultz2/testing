@@ -1,9 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { Image, View } from 'react-native';
+import { AppState, Image, View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
 import AppUpdateBar from '../components/AppUpdateBar';
+import ClockCard from '../components/ClockCard';
 import {
   Avatar, C, Card, F, Grid, Hero, HeroChips, HeroText, HeroTitle, IconBox, naira, Row, Screen, Section, Stats, Text, Tile,
 } from '../ui';
@@ -40,14 +41,21 @@ export default function HomeScreen({ navigation }: any) {
   const { user, school, features: f } = useAuth();
   const today = useToday(!!f.timetable);
   const over = useOverview(!!f.dashboard, !!f.fees);
+  const clock = useLoad(() => api.get('/staff/me/today').catch(() => null), []);
   const first = (user?.name || '').split(' ')[0] || 'there';
-  const reload = () => { today.reload(); over.reload(); };
+  const reload = () => { today.reload(); over.reload(); clock.reload(); };
   // Fresh figures when coming back (e.g. after recording a payment or marking the register).
   const ref = useRef(reload); ref.current = reload;
   useEffect(() => {
     let first = true;
     return navigation.addListener('focus', () => { if (first) { first = false; return; } ref.current(); });
   }, [navigation]);
+  // Opening the app again (e.g. the next morning) brings today's clock-in up to date.
+  const cref = useRef(clock.reload); cref.current = clock.reload;
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (st) => { if (st === 'active') cref.current(); });
+    return () => sub.remove();
+  }, []);
   const tiles: [boolean | undefined, string, any, any, string, string][] = [
     [f.attendance, 'Attendance', 'checkbox', 'green', 'Registers, reports and follow-ups', 'Attendance'],
     [f.scores, 'Scores', 'create', 'indigo', 'Enter CA and exam scores', 'Scores'],
@@ -60,7 +68,7 @@ export default function HomeScreen({ navigation }: any) {
   ];
   const st = over.data?.stats; const fin = over.data?.fin;
   return (
-    <Screen top refreshing={(today.loading && !!today.data) || (over.loading && !!over.data)} onRefresh={reload}>
+    <Screen top refreshing={(today.loading && !!today.data) || (over.loading && !!over.data) || (clock.loading && !!clock.data)} onRefresh={reload}>
       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 18 }}>
         {school?.logo_url ? (
           <Image source={{ uri: school.logo_url }} style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: '#fff', marginRight: 10 }} resizeMode="contain" />
@@ -68,6 +76,8 @@ export default function HomeScreen({ navigation }: any) {
         <Text style={{ flex: 1, fontFamily: F.head, fontSize: 17, color: C.ink }} numberOfLines={1}>{school?.name || 'My school'}</Text>
         <Avatar name={user?.name} />
       </View>
+
+      <ClockCard data={clock.data} reload={clock.reload} />
 
       <Hero>
         <HeroTitle>{greeting()}, {first} 👋</HeroTitle>

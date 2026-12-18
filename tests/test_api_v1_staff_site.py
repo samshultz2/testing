@@ -407,3 +407,48 @@ def test_site_waec_certificate(client, school, app):
     assert any(x['id'] == sid for x in b['students'])
     menu = client.get('/api/v1/staff/menu', headers=h).get_json()
     assert 'waec_cert' in {i['key'] for sec in menu['sections'] for i in sec['items']}
+
+
+def test_today_clock_card_and_cbt_question_editor(client, school, app):
+    """Home's clock-in card data, the CBT question editor page for the app's
+    WebView (palette, topic lists), and questions with display HTML."""
+    h = _hdr(client, 'sapp_admin')
+    d = client.get('/api/v1/staff/me/today', headers=h).get_json()
+    assert set(d) >= {'can_clock', 'school_day', 'clock_action', 'today', 'now'}
+    with app.app_context():
+        from models import db, CBTExam, CBTQuestion, Subject, SyllabusTopic, User, StaffMember
+        u = User.query.filter_by(username='sapp_admin').first()
+        db.session.add(StaffMember(first_name='Ada', surname='Clock', status='Active', user_id=u.id))
+        subj = Subject(name='Mathematics X'); db.session.add(subj); db.session.flush()
+        top = SyllabusTopic(subject_id=subj.id, title='Algebra', exam_body='Both', order=1, is_active=True)
+        db.session.add(top); db.session.flush()
+        db.session.add(SyllabusTopic(subject_id=subj.id, title='Indices', exam_body='Both', order=1, is_active=True, parent_id=top.id))
+        ex = CBTExam(title='Editor test', subject_id=subj.id, term_id=school['term'])
+        db.session.add(ex); db.session.flush()
+        q = CBTQuestion(exam_id=ex.id, question_text=r'Find \(\frac{1}{2}\) of [b]8[/b]', option_a='2', option_b='4',
+                        option_c='6', option_d='8', correct_option='B', marks=1, order=1)
+        db.session.add(q); db.session.commit()
+        eid, qid = ex.id, q.id
+    d = client.get('/api/v1/staff/me/today', headers=h).get_json()
+    assert d['can_clock'] and d['clock_action'] in ('in', 'out', 'done')
+    r = client.get('/api/v1/staff/cbt/question-editor?exam_id=%d' % eid, headers=h)
+    assert r.status_code == 200 and r.mimetype == 'text/html'
+    page = r.get_data(as_text=True)
+    assert 'cbt-math-editor' in page and 'Algebra' in page and 'Indices' in page and 'Add question' in page
+    r = client.get('/api/v1/staff/cbt/question-editor?question_id=%d' % qid, headers=h)
+    assert r.status_code == 200 and 'Save changes' in r.get_data(as_text=True)
+    assert client.get('/api/v1/staff/cbt/question-editor?exam_id=%d' % eid).status_code == 401
+    d = client.get('/api/v1/staff/site/cbt/exams/%d' % eid, headers=h).get_json()
+    q = d['questions'][0]
+    assert '<b>8</b>' in q['html'] and r'\frac' in q['html'] and q['option_b_html'] == '4'
+    assert d['topic_tree'][0]['subtopics'][0]['title'] == 'Indices'
+    with app.app_context():   # leave the shared database as it was
+        from models import db, CBTExam, CBTQuestion, Subject, SyllabusTopic, StaffMember
+        CBTQuestion.query.filter_by(exam_id=eid).delete()
+        db.session.delete(db.session.get(CBTExam, eid))
+        s = Subject.query.filter_by(name='Mathematics X').first()
+        SyllabusTopic.query.filter(SyllabusTopic.subject_id == s.id, SyllabusTopic.parent_id.isnot(None)).delete()
+        SyllabusTopic.query.filter_by(subject_id=s.id).delete()
+        db.session.delete(s)
+        StaffMember.query.filter_by(surname='Clock').delete()
+        db.session.commit()

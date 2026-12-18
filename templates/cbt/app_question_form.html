@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>{{ 'Edit question' if q else 'Add a question' }}</title>
+{# The website's CBT question editor for the staff app's WebView: the same
+   symbol palette / visual formula editor (cbt/_math_toolbar.html), student
+   view (cbt/_math_preview.html) and topic lists as the exam page. The form is
+   not posted from here — on save the values go to the app, which sends them
+   through the website's add / edit question view. #}
+<link rel="stylesheet" href="/static/vendor/fontawesome/css/all.min.css">
+<style>
+:root{--primary:#4f46e5;--primary-light:#eef2ff;--primary-alpha:rgba(79,70,229,.14);--success:#16a34a;--success-light:#dcfce7;--danger:#dc2626;
+  --border-color:#e2e8f0;--bg-card:#fff;--text-primary:#0f172a;--text-muted:#64748b;--gray-50:#f8fafc;--gray-100:#f1f5f9;--radius-md:10px}
+*{box-sizing:border-box}
+html,body{margin:0;background:#f1f5f9;color:var(--text-primary);font:15px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+form{padding:14px 14px 96px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.form-label{display:block;font-weight:700;font-size:13px;color:#334155;margin-bottom:6px}
+.required{color:var(--danger)}
+.form-control{width:100%;border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;font:inherit;color:inherit;background:#fff;outline:none}
+.form-control:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-alpha)}
+select.form-control{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+select.form-control:disabled{background-color:#f8fafc;color:#94a3b8}
+textarea.form-control{min-height:7rem;resize:vertical}
+.mx-help{display:block;color:var(--text-muted);font-size:12px;margin-top:6px}
+.aq-opt{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.aq-opt .form-control,.aq-opt .mr-edit{flex:1;min-width:0}
+.aq-correct{position:relative;flex:none;margin:0}
+.aq-correct input{position:absolute;opacity:0;width:100%;height:100%;margin:0}
+.aq-letter{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--border-color);background:#fff;font-weight:800;color:#64748b}
+.aq-correct input:checked + .aq-letter{background:var(--success);border-color:var(--success);color:#fff;box-shadow:0 0 0 4px var(--success-light)}
+.note{color:var(--text-muted);font-size:12.5px;font-weight:400}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fig{display:flex;gap:10px;align-items:center;border:1px dashed #cbd5e1;border-radius:12px;padding:10px}
+.fig img{width:90px;max-height:80px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--border-color)}
+.fig[hidden]{display:none}
+.pick{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed #a5b4fc;border-radius:12px;padding:12px;color:var(--primary);font-weight:700;background:#f8faff}
+.pick input{display:none}
+.warn{border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--border-color);display:flex;gap:10px;align-items:center;z-index:20}
+.bar button{flex:1;border:none;border-radius:14px;min-height:50px;font:inherit;font-weight:800;font-size:16px;background:var(--primary);color:#fff}
+.bar button:disabled{opacity:.6}
+.msg{position:fixed;left:14px;right:14px;bottom:84px;border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;z-index:30;box-shadow:0 6px 20px rgba(15,23,42,.18)}
+.msg.ok{background:#dcfce7;color:#166534}.msg.bad{background:#fee2e2;color:#991b1b}.msg[hidden]{display:none}
+.mxp{margin-top:4px}
+/* buttons inside the editor's formula sheet (the website's .btn look) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border-color);background:#fff;color:#334155;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;min-height:42px}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-secondary{background:#f1f5f9}
+.mr-sheet-del{color:var(--danger)}
+</style>
+</head>
+<body>
+<form id="qf" novalidate>
+  {% if sat %}<div class="warn">{{ sat }} student{{ '' if sat == 1 else 's' }} already submitted this exam. Changing the <b>correct answer</b> or <b>marks</b> re-marks their scripts straight away.</div>{% endif %}
+
+  <div class="card">
+    <label class="form-label" for="qtext">Question <span class="required">*</span></label>
+    {% with tid='qtext', mx=math_editor %}{% include 'cbt/_math_toolbar.html' %}{% endwith %}
+    <textarea name="question_text" id="qtext" class="form-control" rows="5" required placeholder="Type the question. Use the buttons above for fractions, powers, units, equations and symbols.">{{ (q.question_text if q else '')|mathwrap }}</textarea>
+    <small class="mx-help">Type words normally; tap a button to build a formula where your cursor is (the question or the option you tapped last).</small>
+  </div>
+
+  <div class="card">
+    <span class="form-label">Figure or diagram <span class="note">(optional)</span></span>
+    <div class="fig" id="figNow" {{ '' if q and q.image_url else 'hidden' }}>
+      <img id="figImg" src="{{ q.image_url if q and q.image_url else '' }}" alt="Figure">
+      <div style="flex:1">
+        <div id="figName" class="note">{{ 'Current figure' if q and q.image_url else '' }}</div>
+        {% if q and q.image_url %}<label class="note" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" name="remove_image" value="1" id="figRemove"> Remove this figure</label>{% endif %}
+      </div>
+    </div>
+    <label class="pick" style="margin-top:8px"><input type="file" name="image" id="qimage" accept="image/png,image/jpeg,image/gif,image/webp"><span id="pickText">{{ 'Replace the figure' if q and q.image_url else 'Add a figure or diagram' }}</span></label>
+  </div>
+
+  <div class="card">
+    <span class="form-label">Options <span class="note">— tap the letter of the correct answer</span> <span class="required">*</span></span>
+    {% for L in ['A','B','C','D'] %}
+    {% set text = (q.options[loop.index0][1] if q else '') %}
+    <div class="aq-opt">
+      <label class="aq-correct"><input type="radio" name="correct_option" value="{{ L }}" {{ 'checked' if q and q.correct_option == L }}><span class="aq-letter">{{ L }}</span></label>
+      <input type="text" name="option_{{ L|lower }}" class="form-control" value="{{ (text or '')|mathwrap }}" placeholder="Option {{ L }}" aria-label="Option {{ L }}" data-math-target="Option {{ L }}" data-letter="{{ L }}">
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <div class="row2">
+      <div><label class="form-label" for="qmarks">Marks</label><input type="number" name="marks" id="qmarks" class="form-control" step="0.5" min="0.5" inputmode="decimal" value="{{ (q.marks|round(1)) if q and q.marks is not none else (request.args.get('marks') or 1) }}"></div>
+      <div></div>
+    </div>
+    <label class="form-label" for="qtopic" style="margin-top:10px">Topic</label>
+    {% set cur_topic = (q.topic if q else request.args.get('topic', '')) or '' %}
+    {% set cur_sub = (q.subtopic if q else request.args.get('subtopic', '')) or '' %}
+    <select name="topic" id="qtopic" class="form-control">
+      <option value="">— Select topic —</option>
+      {% set titles = topic_tree|map(attribute='title')|list %}
+      {% if cur_topic and cur_topic not in titles %}<option value="{{ cur_topic }}" selected>{{ cur_topic }}</option>{% endif %}
+      {% for t in topic_tree %}<option value="{{ t.title }}" {{ 'selected' if t.title == cur_topic }}>{{ t.title }}{% if t.exam_body != 'Both' %} ({{ t.exam_body }}){% endif %}</option>{% endfor %}
+    </select>
+    <label class="form-label" for="qsubtopic" style="margin-top:10px">Sub-topic</label>
+    <select name="subtopic" id="qsubtopic" class="form-control" data-current="{{ cur_sub }}"><option value="">— None —</option></select>
+    {% if not topic_tree %}<p class="note" style="margin:8px 0 0">No syllabus topics for this subject yet. Add WAEC/JAMB topics on the website (CBT → Syllabus) to tag questions by topic and sub-topic.</p>{% endif %}
+    <script type="application/json" id="topic-tree-data">{{ topic_tree|tojson }}</script>
+  </div>
+
+  {% with tid='qtext' %}{% include 'cbt/_math_preview.html' %}{% endwith %}
+</form>
+<div class="msg" id="msg" hidden></div>
+<div class="bar"><button type="button" id="save">{{ 'Save changes' if q else 'Add question' }}</button></div>
+
+<script nonce="{{ csp_nonce }}">
+(function () {
+  var f = document.getElementById('qf'), btn = document.getElementById('save'), msg = document.getElementById('msg');
+  var RN = window.ReactNativeWebView;
+  function post(m) { if (RN) RN.postMessage(JSON.stringify(m)); }
+  function say(text, ok) { msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'bad'); msg.hidden = false; clearTimeout(say.t); say.t = setTimeout(function () { msg.hidden = true; }, ok ? 2500 : 5000); }
+
+  // Topic → sub-topic list, as on the exam page.
+  var tree = {}; try { JSON.parse(document.getElementById('topic-tree-data').textContent).forEach(function (t) { tree[t.title] = t.subtopics || []; }); } catch (e) {}
+  var topic = document.getElementById('qtopic'), sub = document.getElementById('qsubtopic');
+  function fill(keep) {
+    var subs = tree[topic.value] || [], cur = keep ? sub.getAttribute('data-current') : '', found = false;
+    sub.innerHTML = '<option value="">— None —</option>';
+    subs.forEach(function (s) { var o = document.createElement('option'); o.value = o.textContent = s.title; if (s.title === cur) { o.selected = true; found = true; } sub.appendChild(o); });
+    if (cur && !found) { var o = document.createElement('option'); o.value = o.textContent = cur; o.selected = true; sub.appendChild(o); }
+    sub.disabled = subs.length === 0 && !cur;
+  }
+  fill(true); topic.addEventListener('change', function () { fill(false); });
+
+  // Figure: show what was picked.
+  var file = document.getElementById('qimage');
+  file.addEventListener('change', function () {
+    var x = file.files && file.files[0]; if (!x) return;
+    if (x.size > 10 * 1024 * 1024) { say('That picture is over 10 MB. Choose a smaller one.'); file.value = ''; return; }
+    var r = new FileReader();
+    r.onload = function () { document.getElementById('figImg').src = r.result; document.getElementById('figNow').hidden = false;
+      document.getElementById('figName').textContent = x.name; document.getElementById('pickText').textContent = 'Choose a different picture'; };
+    r.readAsDataURL(x);
+  });
+
+  // Save: the editor's own submit listener (capture phase) copies the visual
+  // formulas into the fields first; then the values go to the app.
+  btn.addEventListener('click', function () {
+    if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable: true }));
+  });
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var fd = new FormData(f), out = {};
+    ['question_text', 'option_a', 'option_b', 'option_c', 'option_d', 'correct_option', 'marks', 'topic', 'subtopic', 'remove_image'].forEach(function (k) {
+      var v = fd.get(k); if (v !== null) out[k] = String(v);
+    });
+    if (!String(out.question_text || '').trim()) { say('Type the question first.'); return; }
+    if (!out.correct_option) { say('Tap the letter of the correct answer.'); return; }
+    btn.disabled = true; btn.textContent = 'Saving…';
+    var x = file.files && file.files[0];
+    if (!x) { post({ type: 'save', fields: out }); return; }
+    var r = new FileReader();
+    r.onload = function () { post({ type: 'save', fields: out, image: { name: x.name, type: x.type || 'image/jpeg', data: String(r.result).split(',')[1] } }); };
+    r.onerror = function () { post({ type: 'save', fields: out }); };
+    r.readAsDataURL(x);
+  });
+
+  // Called by the app after it has saved.
+  window.appSaved = function (text, again) {
+    btn.disabled = false; btn.textContent = again ? 'Add question' : 'Save changes';
+    say(text, true);
+    if (again) {   // ready for the next question: keep topic, sub-topic and marks
+      var keep = { topic: topic.value, sub: sub.value, marks: document.getElementById('qmarks').value };
+      f.reset(); topic.value = keep.topic; fill(false); sub.value = keep.sub; document.getElementById('qmarks').value = keep.marks;
+      document.getElementById('figNow').hidden = true; document.getElementById('pickText').textContent = 'Add a figure or diagram';
+      window.scrollTo(0, 0);
+    }
+  };
+  window.appFailed = function (text) { btn.disabled = false; btn.textContent = '{{ 'Save changes' if q else 'Add question' }}'; say(text || 'Could not save.', false); };
+  post({ type: 'ready' });
+})();
+</script>
+{% include 'cbt/_mathjax.html' %}
+</body>
+</html>

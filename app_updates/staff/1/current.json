@@ -1,12 +1,12 @@
 {
- "id": "6724e8ac-d2f7-721e-6eb7-f3aebaeddac1",
+ "id": "ccda9605-e207-cc55-9c19-37b9f9d93cea",
  "runtimeVersion": "1",
- "createdAt": "2026-12-18T05:52:50.000Z",
- "appVersion": "1.1.0",
+ "createdAt": "2026-12-18T06:17:19.000Z",
+ "appVersion": "1.2.0",
  "launchAsset": {
-  "path": "_expo/static/js/android/index-b0611e9b146917c5e939e0ea2ab6ffe3.hbc",
-  "hash": "zcpWqANVbWNf1GZUUnCq27tt5M06GdZyzc4qcWk6CFs",
-  "key": "d6236572c31bef01710b4cc91c04eff2",
+  "path": "_expo/static/js/android/index-42553b1d9a794cf1b87ad98fc84ae94c.hbc",
+  "hash": "fjb8iYJ75I3KG-nrEHCzseUNtK4Yclsx9FAR-8C9ils",
+  "key": "8b25d591a3cd9f60102f8517e556544e",
   "contentType": "application/javascript",
   "fileExtension": ".hbc"
  },
@@ -205,7 +205,7 @@
   "expoClient": {
    "name": "EduSyncra Staff",
    "slug": "edusyncra-staff",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "runtimeVersion": "1",
    "orientation": "portrait",
    "icon": "./assets/icon.png",
@@ -225,7 +225,7 @@
    },
    "android": {
     "package": "com.edusyncra.staff",
-    "versionCode": 3,
+    "versionCode": 4,
     "adaptiveIcon": {
      "foregroundImage": "./assets/adaptive-icon.png",
      "backgroundColor": "#1E1B4B"

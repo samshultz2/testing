@@ -77,7 +77,7 @@ def test_exam_page_and_overview_offer_delete(app, auth_client):
         e = _exam(2); db.session.commit(); eid = e.id
     html = auth_client.get('/cbt/exams/%d' % eid).get_data(as_text=True)
     assert 'Delete exam' in html and 'data-qsel="exQsel"' in html
-    data = auth_client.get('/cbt/', headers=_h(auth_client)).get_json()
+    data = auth_client.get('/cbt/?term_id=all', headers=_h(auth_client)).get_json()
     assert data['urls']['delete_many'].endswith('/cbt/exams/delete')
     assert any(x['id'] == eid and x['delete_url'].endswith('/cbt/exams/%d/delete' % eid) for x in data['exams']) or not data['exams']
     with app.app_context():

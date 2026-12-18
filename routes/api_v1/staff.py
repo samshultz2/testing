@@ -258,7 +258,7 @@ SITE_BLOCKED = {'main.set_view_branch', 'main.set_theme', 'main.api_push_subscri
 # Printable website pages (plain HTML meant for the printer): sent as they are,
 # for the app to print or save as PDF.
 PRINT_PAGES = {'scratchcards.print_cards', 'exam_timetable.print_view', 'hr.print_payslip', 'finance.receipt'}
-FILE_TYPES = ('application/pdf', 'text/csv', 'application/zip', 'image/',
+FILE_TYPES = ('application/pdf', 'text/csv', 'text/calendar', 'application/zip', 'image/',
               'application/vnd.openxmlformats', 'application/vnd.ms-excel')
 
 
@@ -436,6 +436,21 @@ def _page_keys(ctx):
             and not callable(ctx[k]) and not type(ctx[k]).__name__ == 'module']
 
 
+def _cbt_question_html(out):
+    """CBT questions as the website shows them (bold, underline, tables and
+    pictures rendered, maths left for MathJax), so the app draws the same."""
+    from utils.latex_wrap import cbt_html
+    for q in out.get('questions') or []:
+        if isinstance(q, dict):
+            q['html'] = str(cbt_html(q.get('question_text') or ''))
+            for L in 'abcd':
+                q['option_%s_html' % L] = str(cbt_html(q.get('option_' + L) or ''))
+
+
+# Pages whose JSON also gets display HTML for the app's maths view.
+_HTML_ADDERS = {'cbt.exam_detail': _cbt_question_html, 'cbt.attempt_review': _cbt_question_html}
+
+
 def _template_page(endpoint, view_args):
     """Run a template-only page and answer with its data as JSON."""
     from flask import session, template_rendered
@@ -464,6 +479,8 @@ def _template_page(endpoint, view_args):
         out.setdefault('perms', current_section_perms())
     if endpoint in TEMPLATE_PAGES and 'columns' in ctx:
         out['columns'] = [{'id': at.id, 'name': at.short_name or at.name, 'max': mx} for at, mx in ctx['columns']]
+    if endpoint in _HTML_ADDERS:
+        _HTML_ADDERS[endpoint](out)
     out['stage'] = 'review' if name.endswith('_review.html') else 'form'
     out['notes'] = bad
     # A form page that comes back after a post: for the score imports that
@@ -894,6 +911,81 @@ def _plain(v):
     if isinstance(v, (_dt.date, _dt.time)):
         return v.isoformat()[:5] if isinstance(v, _dt.time) else v.isoformat()
     return v
+
+
+@api_v1_bp.route('/staff/cbt/question-editor')
+@staff_required
+def staff_cbt_question_editor():
+    """The website's CBT question editor (symbol palette, visual formulas,
+    MathJax student view, topic / sub-topic lists, figure) as a page for the
+    app's WebView. Saving goes back to the app, which posts it through the
+    website's own add / edit question view, so the same checks apply."""
+    from flask import render_template
+    from models import CBTQuestion, CBTAttempt
+    from routes.cbt import _exam_403, _subject_topic_tree
+    from utils.cbt_symbols import editor_config
+    qid = request.args.get('question_id', type=int)
+    q = None
+    if qid:
+        denied = gate('cbt.edit_question', write=True)
+        if denied is not None:
+            return denied
+        q = CBTQuestion.query.get_or_404(qid)
+        exam_id = q.exam_id
+    else:
+        denied = gate('cbt.add_question', write=True)
+        if denied is not None:
+            return denied
+        exam_id = request.args.get('exam_id', type=int)
+    try:
+        e = _exam_403(exam_id)
+    except HTTPException as ex:
+        return api_error('Exam not found.' if ex.code == 404 else "You can't change this exam.", ex.code or 404)
+    sat = e.attempts.filter(CBTAttempt.status != 'In progress').count() if q else 0
+    return render_template('cbt/app_question_form.html', e=e, q=q, sat=sat,
+                           math_editor=editor_config(e.subject.name if e.subject else ''),
+                           topic_tree=_subject_topic_tree(e.subject_id))
+
+
+@api_v1_bp.route('/staff/me/today')
+@staff_required
+def staff_my_today():
+    """What the Home screen needs to put clock-in first: whether today is a
+    school day (a weekday inside the active term that is not a holiday or a
+    break), my clock status, and the resumption time."""
+    from models import StaffMember, StaffAttendance, Holiday
+    from utils.access_control import self_scope_level
+    from utils.helpers import get_active_term
+    from utils.hr import get_settings
+    from utils.hr_schema import ensure_hr_schema
+    from utils import timeutil
+    ensure_hr_schema()
+    staff = StaffMember.query.filter_by(user_id=g.api_user.id).first()
+    lvl = self_scope_level('hr.self_attendance') if staff else None
+    now = timeutil.now()
+    day = now.date()
+    out = {'can_clock': bool(staff) and lvl == 'edit', 'school_day': False, 'reason': None,
+           'date': day.isoformat(), 'now': now.strftime('%H:%M'), 'late_time': None,
+           'clock_action': None, 'today': None}
+    if not out['can_clock']:
+        return jsonify(out)
+    term = get_active_term()
+    hol = Holiday.query.filter_by(term_id=term.id, date=day).first() if term else None
+    if day.weekday() >= 5:
+        out['reason'] = 'Weekend'
+    elif hol:
+        out['reason'] = hol.reason or hol.holiday_type or 'Holiday'
+    elif term and ((term.start_date and day < term.start_date) or (term.end_date and day > term.end_date)):
+        out['reason'] = 'Holidays (no term in session)'
+    else:
+        out['school_day'] = True
+    out['late_time'] = get_settings().get('late_time') or None
+    rec = StaffAttendance.query.filter_by(staff_id=staff.id, date=day).first()
+    if rec:
+        out['today'] = {'status': rec.status, 'clock_in': rec.clock_in, 'clock_out': rec.clock_out,
+                        'minutes_late': rec.minutes_late or 0}
+    out['clock_action'] = 'in' if not rec or not rec.clock_in else ('out' if not rec.clock_out else 'done')
+    return jsonify(out)
 
 
 @api_v1_bp.route('/staff/me/hr')
