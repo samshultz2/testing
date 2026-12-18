@@ -46,6 +46,7 @@ import { HrAttendanceScreen, HrDeductionAmountsScreen, HrDepartmentsScreen, HrHo
 import { EvAgendaScreen, EvCalendarScreen, EvImportScreen } from './src/screens/admin/EventsScreens';
 import { SetAcademicScreen, SetAssessmentsScreen, SetAuditScreen, SetBackupScreen, SetBranchesScreen, SetGradesScreen, SetNotificationsScreen, SetOcrScreen, SetPaymentsScreen, SetSchoolScreen, SetSlotsScreen, SetTraitsScreen, SettingsScreen } from './src/screens/admin/SettingsScreens';
 import { TtBackupsScreen, TtClassScreen, TtEditScreen } from './src/screens/admin/ClassTimetableScreens';
+import { GenBatchScreen, GenEditScreen, GenGenerateScreen, GenHomeScreen, GenMasterScreen, GenReportsScreen, GenResultsScreen, GenTeacherTtScreen } from './src/screens/admin/GeneratorScreens';
 import { UserFormScreen, UserGroupsScreen, UserScreen, UsersAccessScreen, UsersScreen } from './src/screens/admin/UsersScreens';
 import { LibBooksScreen, LibBorrowerScreen, LibBorrowersScreen, LibHomeScreen, LibIssueScreen, LibLoansScreen, LibReadingListsScreen, LibReportsScreen, LibReservationsScreen, LibSettingsScreen } from './src/screens/admin/LibraryScreens';
 import { SalesAnalyticsScreen, SalesAssetAuditScreen, SalesAssetScreen, SalesAssetsScreen, SalesCountScreen, SalesCountsScreen, SalesHistoryScreen, SalesHomeScreen, SalesMovementsScreen, SalesNewScreen, SalesProductsScreen, SalesPromosScreen, SalesPurchaseScreen, SalesPurchasesScreen, SalesReportsScreen, SalesSupplierScreen, SalesSuppliersScreen } from './src/screens/admin/SalesScreens';
@@ -150,6 +151,14 @@ function Root() {
           <Stack.Screen name="SetPayments" component={SetPaymentsScreen} options={{ title: 'Online payments' }} />
           <Stack.Screen name="SetNotifications" component={SetNotificationsScreen} options={{ title: 'My notifications' }} />
           <Stack.Screen name="TtBackups" component={TtBackupsScreen} options={{ title: 'Timetable backups' }} />
+          <Stack.Screen name="GenHome" component={GenHomeScreen} options={{ title: 'Timetable generator' }} />
+          <Stack.Screen name="GenGenerate" component={GenGenerateScreen} options={{ title: 'Generate' }} />
+          <Stack.Screen name="GenResults" component={GenResultsScreen} options={{ title: 'Generated timetables' }} />
+          <Stack.Screen name="GenBatch" component={GenBatchScreen} options={{ title: 'Generated timetable' }} />
+          <Stack.Screen name="GenEdit" component={GenEditScreen} options={{ title: 'Edit timetable' }} />
+          <Stack.Screen name="GenReports" component={GenReportsScreen} options={{ title: 'Generator reports' }} />
+          <Stack.Screen name="GenTeacherTt" component={GenTeacherTtScreen} options={{ title: 'Teacher timetables' }} />
+          <Stack.Screen name="GenMaster" component={GenMasterScreen} options={{ title: 'Whole school' }} />
           <Stack.Screen name="Student" component={StudentScreen} options={({ route }: any) => ({ title: route.params?.name || 'Student' })} />
           <Stack.Screen name="StudentsList" component={StudentsScreen} options={{ title: 'Students' }} />
           <Stack.Screen name="StudentForm" component={StudentFormScreen} options={{ title: 'Student' }} />

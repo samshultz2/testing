@@ -232,7 +232,7 @@ export async function act(url: string, fields: Record<string, any> = {}) {
     const r: any = await api.sitePost(url, fields);
     return { ...r, ok: true } as any;
   } catch (e: any) {
-    return { ok: false, error: e?.message || 'Something went wrong.' };
+    return { ok: false, error: e?.message || 'Something went wrong.', redirect: e?.data?.redirect || '' };
   }
 }
 

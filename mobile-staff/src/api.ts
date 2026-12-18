@@ -35,8 +35,10 @@ export const prefs = {
 export class ApiError extends Error {
   status: number;
   code: string;
-  constructor(message: string, status: number, code: string) {
+  data?: any;
+  constructor(message: string, status: number, code: string, data?: any) {
     super(message);
+    this.data = data;
     this.status = status;
     this.code = code;
   }
@@ -155,7 +157,7 @@ async function request<T>(method: string, path: string, body?: unknown, base?: s
       await clearToken();
       onSignedOut && onSignedOut();
     }
-    throw new ApiError(msg, res.status, code);
+    throw new ApiError(msg, res.status, code, data);
   }
   return data as T;
 }

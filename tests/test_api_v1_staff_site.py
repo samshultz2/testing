@@ -802,3 +802,70 @@ def test_site_student_exam_report(client, school, app):
     assert d['urls']['profile'] == '/students/%d' % sid
     r = client.get('/api/v1/staff/site/results/student/%d/report' % sid, headers=_hdr(client, 'sapp_clerk'))
     assert r.status_code in (302, 403) or not (r.get_json() or {}).get('page')
+
+
+def test_site_timetable_generator(client, school, app):
+    """The timetable generator through the app: the menu lists it; its pages
+    answer as JSON for the level the app names; a generation runs and opens
+    its result; a class is edited (the period before the break included);
+    reports, teacher and whole-school views load; the batch is deleted."""
+    from models import (db, Branch, GenSubject, GenTeacher, GenTeacherAssignment, GenClassConfig,
+                        GenSubjectConfig, GenTimetableResult)
+    h = _hdr(client, 'sapp_admin')
+    with app.app_context():
+        bid = Branch.get_default().id
+        subj = GenSubject(branch_id=bid, name='AppGenMaths', school_level='jss')
+        cc = GenClassConfig(branch_id=bid, class_name='AppJSS1', school_level='jss', num_arms=1, arm_names='A')
+        t = GenTeacher(branch_id=bid, name='App Gen Teacher', school_level='jss', max_periods_per_day=8, max_periods_per_week=40)
+        db.session.add_all([subj, cc, t]); db.session.flush()
+        db.session.add(GenSubjectConfig(branch_id=bid, subject_id=subj.id, school_level='jss', periods_per_week=5,
+                                        day_separation_exempt=True))
+        db.session.add(GenTeacherAssignment(branch_id=bid, teacher_id=t.id, subject_id=subj.id,
+                                            class_config_id=cc.id, arm_name='A'))
+        db.session.commit()
+        sid, cid, tid = subj.id, cc.id, t.id
+    keys = {i['key'] for s in client.get('/api/v1/staff/menu', headers=h).get_json()['sections'] for i in s['items']}
+    assert 'tt_generator' in keys
+    B = '/api/v1/staff/site/generator'
+    setup = client.get(B + '/setup?gen_level=jss', headers=h).get_json()
+    assert setup['level'] == 'jss' and setup['steps']
+    gen = client.get(B + '/generate?gen_level=jss', headers=h).get_json()
+    assert any(c['id'] == cid for c in gen['classes']) and gen['level'] == 'jss'
+    r = client.post(B + '/generate/run', headers=h, data={'gen_level': 'jss', 'method': 'global', 'class_ids[]': [str(cid)]})
+    out = r.get_json()
+    assert out['redirect'].startswith('/generator/results/'), out
+    batch = out['redirect'].rsplit('/', 1)[1]
+    v = client.get(B + '/results/%s?gen_level=jss' % batch, headers=h).get_json()
+    assert v['batch_id'] == batch and 'AppJSS1_A' in v['timetables']
+    ba = v['break_after_period']
+    e = client.get(B + '/results/%s/edit/AppJSS1/A?gen_level=jss' % batch, headers=h).get_json()
+    assert any(x['id'] == sid for x in e['subjects']) and any(x['id'] == tid for x in e['teachers'])
+    f = {'gen_level': 'jss'}
+    for d in range(5):
+        for p in range(1, e['periods_per_day'] + 1):
+            f['subject_%d_%d' % (d, p)] = str(sid) if p in (1, ba) else ''
+            f['teacher_%d_%d' % (d, p)] = str(tid) if p in (1, ba) else ''
+    f['locked_0_%d' % ba] = 'on'
+    r = client.post(B + '/results/%s/edit/AppJSS1/A/save' % batch, headers=h, data=f)
+    assert r.get_json()['ok']
+    with app.app_context():
+        rows = GenTimetableResult.query.filter_by(batch_id=batch).all()
+        assert {(x.day_of_week, x.period_number) for x in rows} == {(d, p) for d in range(5) for p in (1, ba)}
+        assert any(x.is_locked and x.period_number == ba and x.day_of_week == 0 for x in rows)
+    lst = client.get(B + '/results?gen_level=jss', headers=h).get_json()
+    assert any(b['batch_id'] == batch for b in lst['batches'])
+    for path in ('/reports?batch_id=%s' % batch, '/reports/clashes/%s' % batch, '/reports/unassigned/%s' % batch,
+                 '/reports/teacher-workload/%s' % batch, '/reports/period-count/%s' % batch, '/assignments/report',
+                 '/teacher-timetable?batch_id=%s&teacher_id=%d' % (batch, tid), '/master-timetable?batch_id=%s&day=0&period=1' % batch):
+        r = client.get(B + path + ('&' if '?' in path else '?') + 'gen_level=jss', headers=h)
+        assert r.status_code == 200 and r.get_json()['ok'], path
+    tt = client.get(B + '/teacher-timetable?batch_id=%s&teacher_id=%d&gen_level=jss' % (batch, tid), headers=h).get_json()
+    assert tt['total_periods'] == 10
+    m = client.get(B + '/master-timetable?batch_id=%s&day=0&period=1&gen_level=jss' % batch, headers=h).get_json()
+    assert any(x['class_name'] == 'AppJSS1' for x in m['master_data'])
+    r = client.get(B + '/results/%s/export?gen_level=jss' % batch, headers=h)
+    assert r.status_code == 200 and 'spreadsheet' in r.mimetype
+    r = client.post(B + '/results/%s/delete' % batch, headers=h, data={'gen_level': 'jss'})
+    assert r.get_json()['ok']
+    ck = client.get(B + '/results?gen_level=jss', headers=_hdr(client, 'sapp_clerk'))
+    assert ck.status_code == 403

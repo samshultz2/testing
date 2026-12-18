@@ -636,9 +636,8 @@ def save_timetable_edit(batch_id, class_name, arm_name):
         
         for day in range(5):
             for period in range(1, periods_per_day + 1):
-                if period == break_after:
-                    continue
-                
+                # The break comes AFTER period `break_after`; that period is a
+                # normal lesson (the form shows it and generation fills it).
                 subject_id = request.form.get(f'subject_{day}_{period}', type=int)
                 teacher_id = request.form.get(f'teacher_{day}_{period}', type=int)
                 is_locked = request.form.get(f'locked_{day}_{period}') == 'on'

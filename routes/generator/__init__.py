@@ -132,6 +132,11 @@ SUBJECT_COLORS = [
 def get_current_level():
     """Get current school level from session"""
     from flask import session
+    # The staff app keeps no session between requests, so it names the level
+    # on each one; the website keeps it in the session.
+    lv = request.values.get('gen_level')
+    if lv in ('jss', 'sss'):
+        return lv
     return session.get('generator_level', 'sss')
 
 

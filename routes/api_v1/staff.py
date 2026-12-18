@@ -257,6 +257,9 @@ SITE_BLOCKED = {'main.set_view_branch', 'main.set_theme', 'main.api_push_subscri
                 'main.api_push_unsubscribe', 'users.impersonate'}
 # Printable website pages (plain HTML meant for the printer): sent as they are,
 # for the app to print or save as PDF.
+# Blueprints whose own before-request hooks (set-up only, no access checks)
+# run for app requests too.
+SITE_BP_HOOKS = {'generator'}
 PRINT_PAGES = {'scratchcards.print_cards', 'exam_timetable.print_view', 'hr.print_payslip', 'finance.receipt',
                'sales.receipt', 'sales.product_labels'}
 FILE_TYPES = ('application/pdf', 'text/csv', 'text/calendar', 'application/zip', 'image/',
@@ -406,6 +409,17 @@ TEMPLATE_DATA = {
     'results.readiness_funnel', 'results.waec_broadsheet', 'results.waec_analytics',
     'results.predictions_dashboard', 'results.focus_areas', 'results.student_predictions',
     'results.student_action_plan',
+    # timetable generator (each request names its level with gen_level)
+    'generator.index', 'generator.setup_guide', 'generator.level_dashboard', 'generator.generate_page',
+    'generator.results_list', 'generator.view_results', 'generator.edit_timetable', 'generator.reports_index',
+    'generator.period_count_report', 'generator.teacher_assignment_summary_report',
+    'generator.teacher_workload_report', 'generator.clash_report', 'generator.unassigned_report',
+    'generator.teacher_timetable', 'generator.master_timetable', 'generator.teacher_assignments',
+    'generator.rules_config', 'generator.generator_settings', 'generator.clash_rules_list',
+    'generator.rooms_list', 'generator.streams_list', 'generator.edit_stream', 'generator.classes_config',
+    'generator.edit_class_config', 'generator.subject_rules', 'generator.subjects_config',
+    'generator.class_subjects_list', 'generator.class_subjects_config', 'generator.class_stream_subjects',
+    'generator.teachers_list', 'generator.edit_teacher',
     # Mock JAMB / Mock WAEC (staff side)
     'mock_jamb.index', 'mock_jamb.view_exam', 'mock_jamb.subject_analysis', 'mock_jamb.student_progress',
     'mock_jamb.analytics', 'mock_jamb.deep', 'mock_jamb.trends', 'mock_jamb.items', 'mock_jamb.mastery',
@@ -456,9 +470,12 @@ def _template_page(endpoint, view_args):
     """Run a template-only page and answer with its data as JSON."""
     from flask import session, template_rendered
     seen = []
+    me = request._get_current_object()
 
     def grab(sender, template, context, **extra):
-        seen.append((template.name, context))
+        # Signals fire for every request in the app; keep only this one's.
+        if request._get_current_object() is me:
+            seen.append((template.name, context))
     template_rendered.connect(grab, current_app._get_current_object())
     try:
         rv = current_app.make_response(current_app.view_functions[endpoint](**view_args))
@@ -517,7 +534,15 @@ def staff_site(path):
     request.environ['HTTP_X_REQUESTED_WITH'] = 'fetch'
     from flask import g
     g.site_endpoint = endpoint                  # the page's own permissions block
+    # Run the page as its own blueprint would: the blueprint's template helpers
+    # (context processors) apply, and its set-up hooks run first.
+    saved_rule = request.url_rule
+    request.url_rule = _Rule(endpoint)
     try:
+        bp = endpoint.split('.')[0]
+        if bp in SITE_BP_HOOKS:
+            for hook in current_app.before_request_funcs.get(bp, ()):
+                hook()
         if endpoint in TEMPLATE_PAGES or endpoint in TEMPLATE_DATA:
             return _template_page(endpoint, view_args)
         rv = current_app.make_response(current_app.view_functions[endpoint](**view_args))
@@ -525,6 +550,8 @@ def staff_site(path):
         if e.code in (401, 403):
             return _denied()
         return api_error(e.description or 'Not found', e.code or 400)
+    finally:
+        request.url_rule = saved_rule
     if 300 <= rv.status_code < 400:
         if request.method != 'POST':
             return _denied()
@@ -657,6 +684,7 @@ MENU = [
         ('tt_class', 'Class timetables', "Each class's week, periods per subject, PDFs, edit and copy", 'grid', 'timetable.index', '/timetable/'),
         ('tt_mine', 'My timetable', 'What you teach now, next and this week', 'person', 'timetable.my_timetable', '/timetable/mine'),
         ('tt_backups', 'Timetable backups', 'Take a copy, restore or delete', 'archive', 'timetable.backups', '/timetable/backups'),
+        ('tt_generator', 'Timetable generator', 'Generate, review, publish; teacher and whole-school views', 'flash', 'generator.index', '/generator/'),
     ]),
     ('Calendar', [
         ('events', 'School calendar', 'Events, holidays and exams by month', 'calendar', 'events.calendar', '/events/'),
