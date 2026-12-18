@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
-import { download, useSite, withQuery } from '../../site';
+import { Alert, Pressable, ScrollView, View } from 'react-native';
+import { act, canWrite, download, useSite, withQuery } from '../../site';
 import { ActionMenu, Badge, Blank, Head, PageView, Search, Seg, Select, Tiles } from '../../kit';
-import { Avatar, C, F, Icon, s, Text } from '../../ui';
+import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
 import { CompareRows, Cols, Delta, GRADE_COL, HBars, Insights, LeagueRow, LineChart, n1, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from './ExternalScreens';
 
@@ -55,6 +55,7 @@ export function MockHubScreen({ navigation, route }: any) {
         <>
           <Head title={kind === 'jamb' ? 'Mock JAMB' : 'Mock WAEC'} sub="Practice exams before the real thing"
             right={<ActionMenu items={[
+              canWrite(d, `mock_${kind}_exam_create`) && { icon: 'add-circle-outline', label: `New ${kind === 'jamb' ? 'Mock JAMB' : 'Mock WAEC'}`, onPress: () => navigation.navigate('MockExamForm', { url: `${base}/exam/create` }) },
               { icon: 'trending-up-outline', label: 'Trends across mocks', onPress: () => navigation.navigate('MockTrends', { url: withQuery(`${base}/trends`, { session_id: d.selected_session_id }) }) },
               kind === 'jamb' && { icon: 'analytics-outline', label: 'Compare mocks', onPress: () => navigation.navigate('MockJambAnalytics', { url: withQuery('/mock-jamb/analytics', { session_id: d.selected_session_id }) }) },
               kind === 'jamb' && { icon: 'checkmark-done-outline', label: 'Mock vs real JAMB', onPress: () => navigation.navigate('MockValidation', { url: '/mock-jamb/validation' }) },
@@ -114,7 +115,11 @@ export function MockHubScreen({ navigation, route }: any) {
               </Pressable>
             );
           })}
-          {!exams.length ? <Blank icon="flask-outline" title="No mocks this session" text="Create a mock on the website, then enter or collect results." /> : null}
+          {!exams.length ? (
+            <Blank icon="flask-outline" title="No mocks this session" text="Create a mock, then enter or collect results.">
+              {canWrite(d, `mock_${kind}_exam_create`) ? <Button title="New mock" icon="add" onPress={() => navigation.navigate('MockExamForm', { url: `${base}/exam/create` })} /> : null}
+            </Blank>
+          ) : null}
         </>
       );
     }}</PageView>
@@ -136,6 +141,8 @@ export function MockJambExamScreen({ navigation, route }: any) {
         <>
           <Head title={e.display_name} sub={`${e.exam_date} · ${d.statistics?.student_count || 0} candidates`}
             right={<ActionMenu items={[
+              canWrite(d, 'mock_jamb_results_create') && { icon: 'create-outline', label: 'Enter or correct scores', onPress: () => navigation.navigate('MockJambEntry', { url: u.bulk }) },
+              canWrite(d, 'mock_jamb_exam_edit') && { icon: 'settings-outline', label: 'Edit or delete this mock', onPress: () => navigation.navigate('MockExamForm', { url: u.edit }) },
               { icon: 'analytics-outline', label: 'Deep analysis', onPress: () => navigation.navigate('MockDeep', { url: u.deep }) },
               { icon: 'help-circle-outline', label: 'Question analysis', onPress: () => navigation.navigate('MockItems', { url: u.items }) },
               { heading: 'Download' },
@@ -162,6 +169,12 @@ export function MockJambExamScreen({ navigation, route }: any) {
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.student?.student_id} · {r.performance_level}</Text>
                     </View>
                     <Text style={{ fontFamily: F.head, fontSize: 22, color: r.total_score >= 250 ? C.good : r.total_score >= 200 ? C.brand : C.bad }}>{r.total_score}</Text>
+                    <ActionMenu title={`${r.student?.full_name}: actions`} items={[
+                      canWrite(d, 'mock_jamb_results_edit') && { icon: 'create-outline', label: 'Correct scores', onPress: () => navigation.navigate('MockJambEntry', { url: u.bulk, student: r.student.id }) },
+                      { icon: 'document-outline', label: 'Result slip (PDF)', onPress: () => download(`${r.slip_url}.pdf`, 'Result slip') },
+                      canWrite(d, 'mock_jamb_results_delete') && { icon: 'trash-outline', label: 'Delete result', danger: true, onPress: () => Alert.alert('Delete this result?', `${r.student?.full_name}'s score for this mock will be deleted.`, [{ text: 'Cancel', style: 'cancel' },
+                        { text: 'Delete', style: 'destructive', onPress: async () => { const x = await act(r.delete_url); if (x.ok) p.refresh(); else Alert.alert('Not deleted', x.error); } }]) },
+                    ]} />
                   </View>
                   <View style={{ flexDirection: 'row', marginTop: 8, gap: 6 }}>
                     {(r.subjects || []).map((x: any) => (
@@ -290,6 +303,13 @@ export function MockWaecExamScreen({ navigation, route }: any) {
         <>
           <Head title={e.display_name} sub={`${e.exam_date || ''} · ${d.stats?.student_count || 0} candidates`}
             right={<ActionMenu items={[
+              canWrite(d, 'mock_waec_results_create') && { heading: 'Enter results' },
+              canWrite(d, 'mock_waec_results_create') && { icon: 'grid-outline', label: 'By subject (whole class)', onPress: () => navigation.navigate('MockWaecGrid', { url: `/mock-waec/exam/${e.id}/grid` }) },
+              canWrite(d, 'mock_waec_results_create') && { icon: 'person-outline', label: 'By student', onPress: () => navigation.navigate('MockWaecEntryHub', { url: `/mock-waec/exam/${e.id}/results/add` }) },
+              canWrite(d, 'mock_waec_results_create') && { icon: 'clipboard-outline', label: 'Paste from a spreadsheet', onPress: () => navigation.navigate('MockWaecPaste', { url: `/mock-waec/exam/${e.id}/results/paste` }) },
+              canWrite(d, 'mock_waec_results_edit') && { icon: 'swap-horizontal-outline', label: 'Copy to term results', onPress: () => navigation.navigate('MockToTerm', { url: `/mock-waec/exam/${e.id}/to-term-results` }) },
+              canWrite(d, 'mock_waec_exam_edit') && { icon: 'settings-outline', label: 'Edit or delete this mock', onPress: () => navigation.navigate('MockExamForm', { url: `/mock-waec/exam/${e.id}/edit` }) },
+              { heading: 'Analysis' },
               { icon: 'analytics-outline', label: 'Analysis', onPress: () => navigation.navigate('MockWaecAnalytics', { url: `/mock-waec/exam/${e.id}/analytics` }) },
               { icon: 'layers-outline', label: 'Deep analysis', onPress: () => navigation.navigate('MockDeep', { url: `/mock-waec/exam/${e.id}/deep` }) },
               { icon: 'grid-outline', label: 'Broadsheet', onPress: () => navigation.navigate('MockWaecBroadsheet', { url: `/mock-waec/exam/${e.id}/broadsheet` }) },
@@ -298,6 +318,7 @@ export function MockWaecExamScreen({ navigation, route }: any) {
               { icon: 'grid-outline', label: 'Results (Excel)', onPress: () => download(`/mock-waec/exam/${e.id}/export`, 'Mock WAEC results') },
               { icon: 'document-outline', label: 'Broadsheet (PDF)', onPress: () => download(`/mock-waec/exam/${e.id}/broadsheet.pdf`, 'Mock WAEC broadsheet') },
               { icon: 'documents-outline', label: 'All result slips (PDF)', onPress: () => download(`/mock-waec/exam/${e.id}/slips.pdf`, 'Result slips') },
+              { icon: 'reader-outline', label: 'Blank broadsheet to fill (PDF)', onPress: () => download(`/mock-waec/exam/${e.id}/broadsheet/blank.pdf`, 'Blank broadsheet') },
             ]} />} />
           <Tiles items={[{ label: 'Average credits', value: n1(st.avg_credits) }, { label: '5+ credits', value: st.with_5_credits ?? 0, sub: pct(st.with_5_credits_pct) },
             { label: '5 incl. Eng & Maths', value: st.with_5_incl_core ?? 0, sub: pct(st.with_5_incl_core_pct), tone: (st.with_5_incl_core_pct || 0) >= 60 ? 'good' : 'bad' }]} />
@@ -316,6 +337,11 @@ export function MockWaecExamScreen({ navigation, route }: any) {
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.credits} credit{r.credits === 1 ? '' : 's'} · {r.distinctions} distinction{r.distinctions === 1 ? '' : 's'} · avg {n1(r.average_score)}{r.missing_core?.length ? ` · no ${r.missing_core.join(', ')}` : ''}</Text>
                     </View>
                     {r.has_5_incl_core ? <Badge text="Benchmark" tint="green" /> : <Badge text="Short" tint="rose" />}
+                    <ActionMenu title={`${r.student?.name}: actions`} items={[
+                      canWrite(d, 'mock_waec_results_edit') && { icon: 'create-outline', label: 'Correct, add or remove subjects', onPress: () => navigation.navigate('MockWaecStudentEntry', { url: `/mock-waec/exam/${e.id}/student/${r.student.id}/edit` }) },
+                      { icon: 'document-outline', label: 'Result slip (PDF)', onPress: () => download(`/mock-waec/exam/${e.id}/student/${r.student.id}/slip.pdf`, 'Result slip') },
+                      { icon: 'trending-up-outline', label: 'Progress across mocks', onPress: () => navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${r.student.id}` }) },
+                    ]} />
                   </View>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
                     {(r.results || []).map((x: any) => <GradeChip key={x.subject} g={x.is_absent ? 'ABS' : x.grade} label={x.subject.slice(0, 3)} />)}

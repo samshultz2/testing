@@ -26,6 +26,10 @@ from utils.csrf import csrf_protect
 from utils.web_exports import xlsx_response, formula_guard
 from utils.analytics_engine import recompute_student_safe
 from utils.subject_match import canonical_subject
+from utils.spa import section_responders
+
+# JSON for the staff app on the entry pages (the website keeps its templates).
+_wants_json, _render, _, _ = section_responders('mock_waec/index.html', 'mock_waec_json', 'mock_waec.index')
 
 mock_waec_bp = Blueprint('mock_waec', __name__, url_prefix='/mock-waec')
 
@@ -138,6 +142,12 @@ def create_exam():
 
     existing = {str(s.id): [e.exam_number for e in MockWAECExam.query.filter_by(session_id=s.id).all()]
                 for s in sessions}
+    if _wants_json():
+        act = get_active_session()
+        return _render({'page': 'create_exam', 'existing_exams': existing,
+                        'sessions': [{'id': s.id, 'name': s.name} for s in sessions],
+                        'active_session_id': act.id if act else None,
+                        'submit_url': url_for('mock_waec.create_exam')})
     return render_template('mock_waec/create_exam.html',
         sessions=sessions, existing_exams=existing, exam=None)
 
@@ -166,6 +176,15 @@ def edit_exam(exam_id):
         db.session.commit()
         flash('Mock WAEC exam updated.', 'success')
         return redirect(url_for('mock_waec.view_exam', exam_id=exam.id))
+    if _wants_json():
+        return _render({'page': 'edit_exam', 'exam': {
+            'id': exam.id, 'name': exam.name or '', 'description': exam.description or '',
+            'exam_date': exam.exam_date.strftime('%Y-%m-%d') if exam.exam_date else '',
+            'end_date': exam.end_date.strftime('%Y-%m-%d') if exam.end_date else '',
+            'is_completed': bool(exam.is_completed), 'display_name': exam.display_name,
+            'session_name': exam.session.name if exam.session else ''},
+            'submit_url': url_for('mock_waec.edit_exam', exam_id=exam.id),
+            'delete_url': url_for('mock_waec.delete_exam', exam_id=exam.id)})
     return render_template('mock_waec/create_exam.html', exam=exam,
         sessions=AcademicSession.query.order_by(AcademicSession.name.desc()).all(),
         existing_exams={})
@@ -331,6 +350,16 @@ def to_term_results(exam_id):
                        detail=f'{exam.display_name} → {term.name}: {res["saved"]} saved, replace={replace}')
         return redirect(url_for('mock_waec.to_term_results', exam_id=exam_id, term_id=term.id))
     p = m2t.plan(exam, term.id) if term else {'rows': [], 'by_subject': {}, 'counts': {}}
+    if _wants_json():
+        rows = [{'student': r['student'].full_name if r['student'] else '', 'student_id': r['student'].id if r['student'] else None,
+                 'class': r['assignment'].display_name if r.get('assignment') else '', 'subject': r['subject'],
+                 'mock': r['mock'], 'status': r['status'], 'target': r.get('target'),
+                 'columns': [{'label': c['label'], 'max': c['max'], 'new': c['new'], 'old': c['old']} for c in r.get('columns') or []]}
+                for r in p.get('rows') or []]
+        return _render({'page': 'to_term', 'exam': {'id': exam.id, 'display_name': exam.display_name},
+                        'terms': [{'id': x.id, 'name': x.name} for x in terms], 'term_id': term.id if term else None,
+                        'rows': rows, 'counts': dict(p.get('counts') or {}), 'can_results': can_results,
+                        'submit_url': url_for('mock_waec.to_term_results', exam_id=exam.id)})
     return render_template('mock_waec/to_term.html', exam=exam, terms=terms, term=term,
                            plan=p, can_results=can_results)
 
@@ -843,6 +872,16 @@ def grid_entry(exam_id):
     existing_results = MockWAECResult.query.filter_by(mock_exam_id=exam_id).all()
     score_map = {(r.student_id, r.subject): r.score for r in existing_results}
     absent_map = {(r.student_id, r.subject): r.is_absent for r in existing_results}
+    if _wants_json():
+        cells = {}
+        for (sid, subj), sc in score_map.items():
+            cells.setdefault(str(sid), {})[subj] = {'score': sc, 'absent': bool(absent_map.get((sid, subj)))}
+        return _render({'page': 'grid_entry', 'exam': {'id': exam.id, 'display_name': exam.display_name},
+                        'students': [{'id': s.id, 'name': s.full_name, 'student_id': s.student_id or '',
+                                      'stream': s.stream or ''} for s in students],
+                        'subjects': [{'name': x, 'slug': _slug(x)} for x in subjects],
+                        'all_subjects': list(WAEC_SUBJECTS), 'cells': cells,
+                        'submit_url': url_for('mock_waec.grid_entry', exam_id=exam.id)})
     return render_template('mock_waec/grid_entry.html',
         exam=exam, students=students, subjects=subjects, all_subjects=WAEC_SUBJECTS,
         score_map=score_map, absent_map=absent_map, slug=_slug)
@@ -926,6 +965,16 @@ def add_result(exam_id):
              'edit_url': url_for('mock_waec.edit_student_results', exam_id=exam_id, student_id=st.id)}
             for st in all_sss3 if st.id in entered]
     pick = request.args.get('student', type=int)
+    if _wants_json():
+        return _render({'page': 'add_result', 'exam': {'id': exam.id, 'display_name': exam.display_name},
+                        'students': [{'id': st.id, 'name': st.full_name, 'student_id': st.student_id or '',
+                                      'stream': st.stream or ''} for st in students],
+                        'subjects': list(_wcfg['catalog'] or WAEC_SUBJECTS), 'grades': list(WAEC_GRADES),
+                        'default_subjects': list(_wcfg['general'] or WAEC_DEFAULT_SUBJECTS),
+                        'stream_defaults': stream_waec_map(),
+                        'subject_map': {str(k): v for k, v in student_subject_map(students).items()},
+                        'done': done, 'preselect': pick if any(st.id == pick for st in students) else None,
+                        'submit_url': url_for('mock_waec.add_result', exam_id=exam.id)})
     return render_template('mock_waec/add_result.html',
         exam=exam, students=students, subjects=_wcfg['catalog'] or WAEC_SUBJECTS, grades=WAEC_GRADES,
         default_subjects=_wcfg['general'] or WAEC_DEFAULT_SUBJECTS, stream_defaults=stream_waec_map(),
@@ -1100,6 +1149,13 @@ def paste_entry(exam_id):
         rows, ok = _parse_paste(text)
         preview = {'rows': rows, 'ok': ok, 'errors': sum(1 for r in rows if r['status'] == 'error')}
 
+    if _wants_json():
+        if preview:   # rows carry the Student model; the app only needs its name
+            preview = {**preview, 'rows': [{**r, 'student': r['student'].full_name if r.get('student') else None}
+                                           for r in preview['rows']]}
+        return _render({'page': 'paste_entry', 'exam': {'id': exam.id, 'display_name': exam.display_name},
+                        'text': text, 'preview': preview,
+                        'submit_url': url_for('mock_waec.paste_entry', exam_id=exam.id)})
     return render_template('mock_waec/paste_entry.html', exam=exam, text=text, preview=preview)
 
 
@@ -1223,6 +1279,13 @@ def edit_student_results(exam_id, student_id):
     have = {r.subject for r in results}
     available = [s for s in WAEC_SUBJECTS if s not in have]
     summary = MockWAECAnalytics._summarise(results) if results else None
+    if _wants_json():
+        return _render({'page': 'edit_student', 'exam': {'id': exam.id, 'display_name': exam.display_name},
+                        'student': {'id': student.id, 'name': student.full_name, 'student_id': student.student_id or ''},
+                        'results': [{'id': r.id, 'subject': r.subject, 'score': r.score, 'grade': r.grade,
+                                     'is_absent': bool(r.is_absent)} for r in results],
+                        'available': available, 'grades': list(WAEC_GRADES), 'summary': summary,
+                        'submit_url': url_for('mock_waec.edit_student_results', exam_id=exam.id, student_id=student.id)})
     return render_template('mock_waec/edit_student.html', exam=exam, student=student,
         results=results, available=available, grades=WAEC_GRADES, summary=summary)
 

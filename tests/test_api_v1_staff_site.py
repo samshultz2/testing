@@ -869,3 +869,86 @@ def test_site_timetable_generator(client, school, app):
     assert r.get_json()['ok']
     ck = client.get(B + '/results?gen_level=jss', headers=_hdr(client, 'sapp_clerk'))
     assert ck.status_code == 403
+
+
+def test_site_mock_entry_through_the_app(client, school, app):
+    """Mock exams are run from the app: a Mock WAEC and a Mock JAMB are
+    created, edited and deleted; Mock WAEC results go in per student, by
+    subject and by paste (preview, then import) and a subject is removed;
+    Mock JAMB scores go in as correct answers. The pages' own CSRF check
+    does not block the app's token-signed posts."""
+    from models import db, Student, AcademicSession, MockWAECResult, MockJAMBResult
+    h = _hdr(client, 'sapp_admin')
+    with app.app_context():
+        sess = AcademicSession.query.filter_by(is_active=True).first() or AcademicSession.query.first()
+        if sess is None:
+            sess = AcademicSession(name='2026/2027', is_active=True)
+            db.session.add(sess); db.session.flush()
+        st = Student(student_id='MK001', first_name='Kofi', surname='Mock', gender='Male', is_active=True)
+        db.session.add(st); db.session.commit()
+        sid = st.id
+    from tests.conftest import enroll_sss3
+    enroll_sss3(app, sid)
+    with app.app_context():
+        from utils.helpers import get_active_session
+        sess_id = get_active_session().id
+    S = '/api/v1/staff/site'
+    form = client.get(S + '/mock-waec/exam/create', headers=h).get_json()
+    assert form['page'] == 'create_exam' and form['sessions']
+    r = client.post(S + '/mock-waec/exam/create', headers=h, data={'session_id': sess_id, 'exam_number': 5,
+                    'exam_date': '2026-11-03', 'name': '', 'description': ''}).get_json()
+    assert r['ok'], r
+    eid = int(r['redirect'].rstrip('/').split('/')[-1])
+    assert client.get(S + '/mock-waec/exam/%d/edit' % eid, headers=h).get_json()['page'] == 'edit_exam'
+    assert client.post(S + '/mock-waec/exam/%d/edit' % eid, headers=h,
+                       data={'name': 'App mock', 'exam_date': '2026-11-03', 'description': ''}).get_json()['ok']
+    # per student
+    r = client.post(S + '/mock-waec/exam/%d/results/add' % eid, headers=h,
+                    data={'student_id': sid, 'subject[]': ['English Language', 'Mathematics', 'Biology'],
+                          'score[]': ['72', '', ''], 'grade[]': ['', '', ''], 'absent[]': ['Biology']}).get_json()
+    assert r['ok'], r
+    page = client.get(S + '/mock-waec/exam/%d/student/%d/edit' % (eid, sid), headers=h).get_json()
+    assert page['page'] == 'edit_student'
+    got = {x['subject']: x for x in page['results']}
+    assert got['English Language']['score'] == 72 and got['Biology']['is_absent'] and 'Mathematics' not in got
+    # by subject (grid)
+    grid = client.get(S + '/mock-waec/exam/%d/grid' % eid, headers=h).get_json()
+    assert grid['page'] == 'grid_entry' and grid['cells'][str(sid)]['English Language']['score'] == 72
+    assert client.post(S + '/mock-waec/exam/%d/grid' % eid, headers=h,
+                       data={'action': 'save', 'col': 'Mathematics', 'score_%d_mathematics' % sid: '64'}).get_json()['ok']
+    # paste: preview, then import
+    text = 'MK001, Physics, 58\nNobody Here, Physics, 40'
+    pv = client.post(S + '/mock-waec/exam/%d/results/paste' % eid, headers=h, data={'action': 'preview', 'data': text}).get_json()
+    assert pv['preview']['errors'] == 1 and pv['preview']['rows'][0]['student'] == 'Mock Kofi', pv['preview']
+    assert client.post(S + '/mock-waec/exam/%d/results/paste' % eid, headers=h, data={'action': 'confirm', 'data': text}).get_json()['ok']
+    with app.app_context():
+        rows = {r.subject: r for r in MockWAECResult.query.filter_by(mock_exam_id=eid, student_id=sid)}
+        assert rows['Mathematics'].score == 64 and rows['Physics'].score == 58
+        bio = rows['Biology'].id
+    assert client.post(S + '/mock-waec/exam/%d/student/%d/edit' % (eid, sid), headers=h, data={'delete_id': bio}).get_json()['ok']
+    assert client.get(S + '/mock-waec/exam/%d/to-term-results' % eid, headers=h).get_json()['page'] == 'to_term'
+    assert client.post(S + '/mock-waec/exam/%d/delete' % eid, headers=h).get_json()['ok']
+    with app.app_context():
+        assert MockWAECResult.query.filter_by(mock_exam_id=eid).count() == 0
+    # Mock JAMB
+    r = client.post(S + '/mock-jamb/exam/create', headers=h, data={'session_id': sess_id, 'exam_number': 5,
+                    'exam_date': '2026-11-10', 'name': '', 'description': ''}).get_json()
+    assert r['ok'], r
+    with app.app_context():
+        from models import MockJAMBExam
+        jid = MockJAMBExam.query.filter_by(session_id=sess_id, exam_number=5).first().id
+    bulk = client.get(S + '/mock-jamb/exam/%d/results/bulk' % jid, headers=h).get_json()
+    assert bulk['page'] == 'bulk_entry' and any(x['id'] == sid for x in bulk['students'])
+    sfx = '_%d' % sid
+    r = client.post(S + '/mock-jamb/exam/%d/results/bulk' % jid, headers=h, data={
+        'subject1' + sfx: 'English Language', 'subject1_correct' + sfx: '45',
+        'subject2' + sfx: 'Mathematics', 'subject2_score' + sfx: '60',
+        'subject3' + sfx: 'Physics', 'subject3_score' + sfx: '70',
+        'subject4' + sfx: 'Chemistry', 'subject4_score' + sfx: '50'}).get_json()
+    assert r['ok'] and not r['problems'], r
+    with app.app_context():
+        res = MockJAMBResult.query.filter_by(mock_exam_id=jid, student_id=sid).one()
+        assert res.subject1_score == 75 and res.total_score == 255
+        rid = res.id
+    assert client.post(S + '/mock-jamb/result/%d/delete' % rid, headers=h).get_json()['ok']
+    assert client.post(S + '/mock-jamb/exam/%d/delete' % jid, headers=h).get_json()['ok']

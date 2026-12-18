@@ -72,7 +72,10 @@ def csrf_protect(f):
     """Decorator form of CSRF protection (kept for explicit per-route use)."""
     @wraps(f)
     def decorated(*args, **kwargs):
-        if request.method not in _SAFE_METHODS and not validate_csrf():
+        # Same exemption as the global hook: the mobile app's API authenticates
+        # with a Bearer token only and never reads the session cookie.
+        if (request.method not in _SAFE_METHODS and not (request.path or '').startswith('/api/v1/')
+                and not validate_csrf()):
             abort(400, description='Invalid or missing CSRF token. Please reload and try again.')
         return f(*args, **kwargs)
     return decorated
