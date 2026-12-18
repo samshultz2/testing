@@ -375,14 +375,33 @@ export function MockWaecAnalyticsScreen({ navigation, route }: any) {
           <Head title="Analysis" sub={e.display_name} />
           <Tiles items={[{ label: 'Average credits', value: n1(sc.avg_credits) }, { label: '5 incl. Eng & Maths', value: n1(sc.with_5_incl_core_pct), unit: '%', tone: (sc.with_5_incl_core_pct || 0) >= 60 ? 'good' : 'bad' },
             { label: 'English credit', value: n1(a.core?.english_pct), unit: '%' }, { label: 'Maths credit', value: n1(a.core?.maths_pct), unit: '%' }]} />
+          {a.core ? <Text style={{ color: C.slate, marginTop: -4 }}>Credit in both English and Maths: <Text style={{ fontWeight: '800', color: C.ink }}>{pct(a.core.both_pct)}</Text></Text> : null}
           <Panel icon="bar-chart" title="Credits per student" sub="How many students got each number of credits">
             <Cols bars={(a.credit_histogram || []).map((h: any) => ({ label: String(h.credits), value: h.count, tone: h.credits >= 5 ? 'good' : h.credits >= 4 ? 'mid' : 'bad' }))} />
           </Panel>
-          <Panel icon="pie-chart" title="Grade spread"><StackBar parts={gradeParts(a.grade_distribution)} /></Panel>
+          <Panel icon="pie-chart" title="Grade spread"><StackBar parts={gradeParts(a.grade_distribution)} />
+            {a.grade_distribution_pct ? <Cols bars={Object.keys(GRADE_COL).filter((g) => a.grade_distribution_pct[g] != null).map((g) => ({ label: g, value: a.grade_distribution_pct[g], tone: /^[ABC]/.test(g) ? 'good' : g === 'D7' || g === 'E8' ? 'mid' : 'bad' }))} /> : null}
+          </Panel>
           {a.score_stats?.overall ? (
-            <Panel icon="stats-chart" title="Scores" sub="All subject scores">
-              <Tiles items={[{ label: 'Mean', value: n1(a.score_stats.overall.mean) }, { label: 'Middle half', value: `${n1(a.score_stats.overall.q1)}–${n1(a.score_stats.overall.q3)}` },
-                { label: 'Range', value: `${a.score_stats.overall.min}–${a.score_stats.overall.max}` }]} />
+            <Panel icon="stats-chart" title="Scores" sub={`${a.score_stats.overall.n} subject scores`}>
+              <Tiles items={[{ label: 'Mean', value: n1(a.score_stats.overall.mean), sub: `middle ${n1(a.score_stats.overall.median)}` }, { label: 'Middle half', value: `${n1(a.score_stats.overall.q1)}–${n1(a.score_stats.overall.q3)}` },
+                { label: 'Range', value: `${a.score_stats.overall.min}–${a.score_stats.overall.max}` }, { label: 'Spread (SD)', value: n1(a.score_stats.overall.std_dev) }]} />
+              {a.score_stats.per_student ? <Text style={{ color: C.muted, fontSize: 12 }}>Student averages: {n1(a.score_stats.per_student.min)}–{n1(a.score_stats.per_student.max)}, mean {n1(a.score_stats.per_student.mean)}{a.score_stats.per_student.std_dev != null ? `, SD ${n1(a.score_stats.per_student.std_dev)}` : ''}</Text> : null}
+            </Panel>
+          ) : null}
+          {a.subject_summary ? (
+            <Panel icon="book" title="Every subject" sub="Tap a subject for its students">
+              <Table head={['Subject', 'Sat', 'Credit %', 'Avg', 'Grade', 'SD', 'Range']} first={130} col={62}
+                onRow={(i) => navigation.navigate('MockWaecSubject', { url: `/mock-waec/exam/${e.id}/subject/${encodeURIComponent((a.subjects || Object.keys(a.subject_summary))[i])}` })}
+                rows={(a.subjects || Object.keys(a.subject_summary)).filter((sb: string) => a.subject_summary[sb]).map((sb: string) => {
+                  const x = a.subject_summary[sb]; const st = a.subject_stats?.[sb] || {};
+                  return { key: sb, cells: [sb, x.sat, <Text style={{ fontWeight: '800', color: x.pass_rate >= 60 ? C.good : x.pass_rate >= 40 ? C.ink : C.bad }}>{n1(x.pass_rate)}</Text>, n1(x.avg_score), <GradeChip g={x.avg_grade} />, n1(st.std_dev), st.n ? `${st.min}–${st.max}` : '–'] };
+                })} />
+            </Panel>
+          ) : null}
+          {a.most_failed?.length ? (
+            <Panel icon="close-circle" title="Most fails" sub="Subjects with the most D7–F9" tone="warn">
+              <HBars rows={a.most_failed.slice(0, 6)} max="auto" label={(r: any) => r.subject} value={(r: any) => r.failed} sub={(r: any) => `of ${r.sat} · ${r.absent ? `${r.absent} absent` : 'none absent'}`} />
             </Panel>
           ) : null}
           <Panel icon="alert-circle" title="Hardest subjects" sub="Lowest credit rate" tone="warn">
@@ -464,9 +483,10 @@ export function MockWaecStudentScreen({ navigation, route }: any) {
           ) : null}
           {d.matrix?.length ? (
             <Panel icon="grid" title="Grades in each mock" sub="★ core subject · last column is the projection">
-              <Table head={['Subject', ...(d.exam_heads || []).map((h: any) => h.label), 'Next']} first={140} col={58}
+              <Table head={['Subject', ...(d.exam_heads || []).map((h: any) => h.label), 'Change', 'Next']} first={140} col={58}
                 rows={d.matrix.map((m: any) => ({ cells: [m.subject + (m.core ? ' ★' : ''), ...m.cells.map((c: any) => (c ? <GradeChip g={c.absent ? 'ABS' : c.grade} /> : <Text style={{ color: C.faint }}>·</Text>)),
-                  m.projected ? <GradeChip g={m.projected} /> : <Text style={{ color: C.faint }}>–</Text>] }))} />
+                  m.change != null ? <Delta v={m.change} small /> : <Text style={{ color: C.faint }}>–</Text>,
+                  m.projected ? <View style={{ alignItems: 'center' }}><GradeChip g={m.projected} />{m.projected_score != null ? <Text style={{ fontSize: 10.5, color: C.muted }}>{Math.round(m.projected_score)}</Text> : null}</View> : <Text style={{ color: C.faint }}>–</Text>] }))} />
             </Panel>
           ) : <Blank icon="clipboard-outline" title="No mock results yet" text="Results appear here after this student sits a Mock WAEC." />}
           {d.sittings?.length ? (
@@ -499,13 +519,21 @@ export function MockWaecBroadsheetScreen({ navigation, route }: any) {
               { icon: 'grid-outline', label: 'Excel', onPress: () => download(`/mock-waec/exam/${bs.exam?.id}/broadsheet/export`, 'Mock WAEC broadsheet') }]} />} />
           <Tiles items={[{ label: 'Average credits', value: n1(bs.school?.avg_credits) }, { label: '5 incl. Eng & Maths', value: bs.school?.with_5_incl_core ?? 0, sub: pct(bs.school?.with_5_incl_core_pct) },
             { label: 'One grade short', value: bs.borderline_total ?? 0, tone: 'mid' }]} />
+          {bs.readiness_counts ? (
+            <Panel icon="flag" title="How close to 5 credits incl. English & Maths">
+              <StackBar parts={[['ok', 'Qualified', '#10b981'], ['one', 'One credit short', '#84cc16'], ['two', 'Two short', '#f59e0b'], ['core', 'Needs English/Maths', '#f97316'], ['far', 'Far off', '#ef4444']]
+                .map(([k, l, c]) => ({ label: l, value: bs.readiness_counts[k] || 0, color: c }))} />
+            </Panel>
+          ) : null}
+          {bs.prev_exam ? <Text style={{ color: C.muted, fontSize: 12 }}>Changes compare with {bs.prev_exam.display_name || bs.prev_exam.name}.</Text> : null}
           <Search value={q} onChange={setQ} placeholder="Find a student" />
           <View style={s.card}>
-            <Table head={['Student', 'Cr', 'Avg', ...subs.map((x) => x.replace('Language', '').replace('Mathematics', 'Maths').trim())]} first={150} col={60}
+            <Table head={['Student', 'Pos', 'Cr', 'Avg', ...subs.map((x) => x.replace('Language', '').replace('Mathematics', 'Maths').trim())]} first={150} col={60}
               onRow={(i) => rows[i].student?.id && navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${rows[i].student.id}` })}
               rows={rows.map((r: any) => ({ key: r.student?.id, cells: [
-                <View><Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{nm(r)}</Text><Text style={{ fontSize: 11.5, color: C.muted }}>{r.arm}</Text></View>,
-                <Text style={{ fontWeight: '800', color: r.has_5_incl_core ? C.good : C.ink }}>{r.credits}</Text>, n1(r.average_score),
+                <View><Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{nm(r)}</Text><Text style={{ fontSize: 11.5, color: r.readiness?.tone === 'good' ? C.good : r.readiness?.tone === 'bad' ? C.bad : C.muted }} numberOfLines={1}>{[r.arm, r.readiness?.label].filter(Boolean).join(' · ')}</Text></View>,
+                r.position ?? '–',
+                <Text style={{ fontWeight: '800', color: r.has_5_incl_core ? C.good : C.ink }}>{r.credits}{r.prev?.credits != null ? <Text style={{ fontSize: 11, color: r.credits >= r.prev.credits ? C.good : C.bad }}> {r.credits - r.prev.credits >= 0 ? '+' : ''}{r.credits - r.prev.credits}</Text> : null}</Text>, n1(r.average_score),
                 ...subs.map((sb) => { const c = r.cells?.[sb]; return c ? <GradeChip g={c.is_absent ? 'ABS' : c.grade} /> : <Text style={{ color: C.faint }}>·</Text>; }),
               ] }))} />
           </View>
@@ -713,6 +741,15 @@ export function MockValidationScreen({ navigation, route }: any) {
                 <Panel icon="analytics" title="How close" sub={`Correlation ${sm.correlation} · within 20 points: ${pct(sm.within20_pct)} · within 40: ${pct(sm.within40_pct)}`}>
                   {(v.pairs || []).map((x: any) => <Row key={`${x.student_id}-${x.year}`} left={x.name} sub={`Mock ${x.mock} → JAMB ${x.actual}`} right={<Delta v={x.actual - x.mock} goodUp={null} />} />)}
                 </Panel>
+                <Panel icon="git-compare" title="Did the mock call 200+ right?" sub={`Cut-off ${th.cutoff}`}>
+                  <Confusion tp={th.tp} fp={th.fp} fn={th.fn} tn={th.tn} pos={`${th.cutoff}+`} neg={`Below ${th.cutoff}`} />
+                  <Text style={{ color: C.slate, fontSize: 13, marginTop: 8 }}>Caught {pct(th.sensitivity)} of those who reached it · right about {pct(th.specificity)} of those who didn't · {pct(th.ppv)} of “will pass” calls came true</Text>
+                </Panel>
+                <Panel icon="trending-up" title="Mock to JAMB line" sub={`JAMB ≈ ${n1(sm.intercept)} + ${sm.slope} × mock · R² ${sm.r_squared}`}>
+                  <Tiles items={[{ label: 'Typical error', value: n1(sm.rmse), sub: 'RMSE, points' }, { label: 'Mock too high', value: sm.over_pred ?? 0 }, { label: 'Mock too low', value: sm.under_pred ?? 0 },
+                    { label: 'Average gap', value: `${sm.bias > 0 ? '+' : ''}${n1(sm.bias)}`, sub: sm.bias_ci_low != null ? `likely ${n1(sm.bias_ci_low)} to ${n1(sm.bias_ci_high)}` : undefined }]} />
+                  {v.scatter?.length ? <Scatter pts={v.scatter.map((x: any) => ({ x: x.mock, y: x.actual, label: x.name }))} xl="Mock" yl="JAMB" min={0} max={400} /> : null}
+                </Panel>
                 {(v.per_mock || []).length > 1 ? (
                   <Panel icon="flask" title="Each mock" sub="Which mock predicted best">
                     {v.per_mock.map((x: any) => <Row key={x.number} left={x.name} sub={`${x.matched} matched · r ${x.correlation}`} right={`±${n1(x.mae)}`} />)}
@@ -733,8 +770,21 @@ export function MockValidationScreen({ navigation, route }: any) {
             <>
               <Tiles items={[{ label: 'Grades compared', value: sm.matched }, { label: 'Exact grade', value: n1(sm.exact_pct), unit: '%' }, { label: 'Within one grade', value: n1(sm.within1_pct), unit: '%' },
                 { label: 'Credit called right', value: n1(sm.credit_accuracy), unit: '%', tone: sm.credit_accuracy >= 80 ? 'good' : 'mid', sub: sm.bias_direction }]} />
+              <Panel icon="git-compare" title="Credit calls" sub={`Correlation ${sm.correlation} · off by ${sm.grade_mae} grades on average (${sm.grade_bias > 0 ? '+' : ''}${sm.grade_bias})`}>
+                <Confusion tp={0} fp={sm.credit_fp} fn={sm.credit_fn} pos="Credit" neg="No credit" only2 />
+                <Text style={{ color: C.slate, fontSize: 13, marginTop: 8 }}>{sm.credit_fp} predicted a credit that didn't come · {sm.credit_fn} got a credit the mock missed. Caught {pct(sm.credit_sensitivity)} of real credits; right about {pct(sm.credit_specificity)} of non-credits.</Text>
+              </Panel>
+              {v.matrix ? (
+                <Panel icon="grid" title="Mock grade → real grade" sub="Rows: mock grade · columns: real WAEC grade · the diagonal is an exact match">
+                  <Table head={['Mock', ...(v.grade_order || [])]} first={56} col={40}
+                    rows={(v.grade_order || []).filter((g: string) => v.matrix[g] && Object.values(v.matrix[g]).some(Boolean)).map((g: string) => ({ key: g, cells: [<GradeChip g={g} />, ...(v.grade_order || []).map((h: string) => {
+                      const n = v.matrix[g]?.[h] || 0;
+                      return <Text style={{ fontWeight: n ? '800' : '400', color: !n ? C.faint : g === h ? C.good : C.ink }}>{n || '·'}</Text>;
+                    })] }))} />
+                </Panel>
+              ) : null}
               <Panel icon="book" title="By subject" sub="Credit calls right · exact grades">
-                {(v.subjects || []).map((x: any) => <Row key={x.subject} left={x.subject} sub={`${x.matched} compared · exact ${pct(x.exact_pct)} · within one ${pct(x.within1_pct)}`} right={pct(x.credit_accuracy)} />)}
+                {(v.subjects || []).map((x: any) => <Row key={x.subject} left={x.subject} sub={`${x.matched} compared · exact ${pct(x.exact_pct)} · within one ${pct(x.within1_pct)} · off by ${x.grade_mae} grades${x.credit_fp || x.credit_fn ? ` · ${x.credit_fp} false credit, ${x.credit_fn} missed` : ''}`} right={pct(x.credit_accuracy)} />)}
               </Panel>
             </>
           )}
@@ -745,32 +795,132 @@ export function MockValidationScreen({ navigation, route }: any) {
   );
 }
 
-/** Mock JAMB question analysis (online mocks): difficulty and weak topics. */
+/** A 2×2 table of predicted vs real outcomes. */
+function Confusion({ tp, fp, fn, tn, pos, neg, only2 }: { tp: number; fp: number; fn: number; tn?: number; pos: string; neg: string; only2?: boolean }) {
+  const cell = (n: any, good: boolean, label: string) => (
+    <View style={{ flex: 1, padding: 10, borderRadius: 10, backgroundColor: good ? '#ecfdf5' : '#fef2f2', alignItems: 'center' }}>
+      <Text style={{ fontSize: 22, fontWeight: '800', color: good ? C.good : C.bad }}>{n ?? '–'}</Text>
+      <Text style={{ fontSize: 11.5, color: C.slate, textAlign: 'center' }}>{label}</Text>
+    </View>
+  );
+  return (
+    <View style={{ gap: 8 }}>
+      <View style={{ flexDirection: 'row', gap: 8 }}>{!only2 ? cell(tp, true, `Mock said ${pos}, it came`) : null}{cell(fp, false, `Mock said ${pos}, it didn't come`)}</View>
+      <View style={{ flexDirection: 'row', gap: 8 }}>{cell(fn, false, `Mock said ${neg.toLowerCase()}, but got ${pos}`)}{!only2 ? cell(tn, true, `Mock said ${neg.toLowerCase()}, and it was`) : null}</View>
+    </View>
+  );
+}
+
+/** Dot plot of mock (x) against the real score (y), with the "same score" line. */
+function Scatter({ pts, xl, yl, min, max }: { pts: { x: number; y: number; label?: string }[]; xl: string; yl: string; min: number; max: number }) {
+  const [w, setW] = useState(0); const h = 200; const [sel, setSel] = useState<number | null>(null);
+  const lo = Math.max(min, Math.floor((Math.min(...pts.map((p) => Math.min(p.x, p.y))) - 10) / 10) * 10);
+  const hi = Math.min(max, Math.ceil((Math.max(...pts.map((p) => Math.max(p.x, p.y))) + 10) / 10) * 10);
+  const sx = (v: number) => ((v - lo) / (hi - lo || 1)) * (w - 12) + 6; const sy = (v: number) => h - 6 - ((v - lo) / (hi - lo || 1)) * (h - 12);
+  return (
+    <View style={{ marginTop: 8 }}>
+      <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height: h, borderLeftWidth: 1, borderBottomWidth: 1, borderColor: C.line }}>
+        {w ? (
+          <>
+            {Array.from({ length: 24 }).map((_, i) => { const v = lo + ((hi - lo) * i) / 23; return <View key={'d' + i} style={{ position: 'absolute', left: sx(v) - 1, top: sy(v) - 1, width: 2, height: 2, borderRadius: 1, backgroundColor: C.faint }} />; })}
+            {pts.map((p, i) => (
+              <Pressable key={i} onPress={() => setSel(sel === i ? null : i)} hitSlop={6}
+                style={{ position: 'absolute', left: sx(p.x) - 6, top: sy(p.y) - 6, width: 12, height: 12, borderRadius: 6, backgroundColor: p.y >= p.x ? C.good : C.bad, opacity: sel == null || sel === i ? 0.85 : 0.3 }} />
+            ))}
+          </>
+        ) : null}
+      </View>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 }}>
+        <Text style={{ fontSize: 11, color: C.muted }}>{xl} {lo}–{hi} → · ↑ {yl}</Text>
+        <Text style={{ fontSize: 11, color: C.muted }}>green: did better than the mock</Text>
+      </View>
+      {sel != null ? <Text style={{ color: C.ink, fontWeight: '700', marginTop: 4 }}>{pts[sel].label}: {xl} {pts[sel].x} → {yl} {pts[sel].y}</Text> : null}
+    </View>
+  );
+}
+
+const ITONE = (band?: string) => (['critical', 'weak', 'hard', 'negative'].includes(band || '') ? C.bad : ['poor', 'fair', 'marginal'].includes(band || '') ? '#d97706' : ['strong', 'excellent', 'good', 'ideal'].includes(band || '') ? C.good : C.slate);
+const ICOL = (band?: string) => (['critical', 'weak', 'hard', 'negative'].includes(band || '') ? '#ef4444' : ['poor', 'fair', 'marginal'].includes(band || '') ? '#f59e0b' : ['strong', 'excellent', 'good', 'ideal'].includes(band || '') ? '#10b981' : '#94a3b8');
+const plainQ = (h: string) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\[\/?[ub]\]/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** Mock JAMB question analysis (online mocks): how hard each question was,
+ * whether it separates strong from weak students, wrong-key suspects. */
 export function MockItemsScreen({ route }: any) {
   const p = useSite(route.params?.url);
   const d = p.data;
+  const [view, setView] = useState('review');
+  const [q, setQ] = useState('');
   return (
     <PageView p={p}>{() => {
       const x = d.data || {};
       if (x.meta?.empty) return <Blank icon="help-circle-outline" title="No online answers yet" text="Question analysis needs students to sit this mock in the app or on the portal." />;
+      const dist = x.distribution || {};
+      const all: any[] = x.items || [];
+      const pool = view === 'review' ? x.flagged || [] : view === 'blank' ? x.blank_heavy || [] : view === 'hard' ? all.filter((i) => i.diff_band === 'hard') : view === 'easy' ? all.filter((i) => i.diff_band === 'easy') : all;
+      const shown = pool.filter((i: any) => !q.trim() || `${plainQ(i.text)} ${i.subject} ${i.topic} ${i.subtopic}`.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 60);
+      const n = (k: string) => (dist.difficulty || []).find((b: any) => b.key === k)?.count || 0;
       return (
         <>
           <Head title="Question analysis" sub={x.meta?.exam_name}
             right={<ActionMenu items={[{ icon: 'document-outline', label: 'PDF', onPress: () => download(withQuery(d.urls.export_pdf, { format: 'pdf' }), 'Question analysis') },
               { icon: 'grid-outline', label: 'Excel', onPress: () => download(withQuery(d.urls.export_excel, { format: 'excel' }), 'Question analysis') }]} />} />
           <Tiles items={(x.kpis || []).map((k: any) => ({ label: k.label, value: k.value, sub: k.sub, tone: TONE[k.tone] || '' }))} />
-          {x.subject_mastery?.length ? <Panel icon="book" title="Subject mastery"><HBars rows={x.subject_mastery} pctSign pm={50} label={(r: any) => r.subject} value={(r: any) => r.mastery ?? r.pct ?? r.p_pct} /></Panel> : null}
-          {x.topics?.length ? <Panel icon="pricetags" title="Topics" sub="Weakest first"><HBars rows={[...x.topics].sort((a: any, b: any) => (a.mastery ?? a.pct ?? 0) - (b.mastery ?? b.pct ?? 0)).slice(0, 15)} pctSign pm={50}
-            label={(r: any) => r.topic || r.name} value={(r: any) => r.mastery ?? r.pct} sub={(r: any) => r.subject} /></Panel> : null}
-          {x.flagged?.length ? (
-            <Panel icon="flag" title="Questions to review" tone="warn">
-              {x.flagged.map((q: any, i: number) => <Row key={i} left={`${q.subject || ''} Q${q.number ?? i + 1}`} sub={q.reason || q.verdict || q.text} right={q.p_pct != null ? pct(q.p_pct) : undefined} />)}
+          {dist.difficulty?.length ? (
+            <Panel icon="speedometer" title="How hard was the paper?" sub="Share of students who got each question right — most should be 30–85%">
+              <StackBar parts={dist.difficulty.map((b: any) => ({ label: b.band, value: b.count, color: b.key === 'hard' ? '#ef4444' : b.key === 'ideal' ? '#10b981' : '#94a3b8' }))} />
             </Panel>
           ) : null}
+          {dist.discrimination?.length ? (
+            <Panel icon="scale" title="Do questions separate strong from weak?" sub="Top vs bottom 27% of scorers. Negative usually means a wrong answer key">
+              <StackBar parts={dist.discrimination.map((b: any) => ({ label: b.band, value: b.count, color: ICOL(b.key) }))} />
+            </Panel>
+          ) : null}
+          {x.subject_mastery?.length ? <Panel icon="book" title="Subject mastery" sub="Weakest first"><HBars rows={x.subject_mastery} pctSign pm={50} label={(r: any) => r.subject} value={(r: any) => r.mastery ?? 0} sub={(r: any) => `${r.items} questions · ${r.correct}/${r.served} correct`} /></Panel> : null}
+          {x.topics?.length ? <Panel icon="pricetags" title="Topics" sub="Weakest first"><HBars rows={[...x.topics].sort((a: any, b: any) => (a.mastery ?? 0) - (b.mastery ?? 0)).slice(0, 15)} pctSign pm={50}
+            label={(r: any) => r.topic} value={(r: any) => r.mastery ?? 0} sub={(r: any) => `${r.subject} · ${r.items} questions`} /></Panel> : null}
           {recItems(x.recommendations).length ? <Panel icon="bulb" title="Recommendations"><Insights items={recItems(x.recommendations)} limit={4} /></Panel> : null}
+          <Seg value={view} onChange={setView} options={[{ value: 'review', label: 'To review', count: x.flagged?.length || 0 }, { value: 'all', label: 'All', count: all.length },
+            { value: 'hard', label: 'Too hard', count: n('hard') }, { value: 'easy', label: 'Too easy', count: n('easy') }, { value: 'blank', label: 'Often blank', count: x.blank_heavy?.length || 0 }]} />
+          <Search value={q} onChange={setQ} placeholder="Search questions, subjects or topics" />
+          {shown.map((it: any) => <ItemCard key={it.id} it={it} />)}
+          {!shown.length ? <Blank icon="checkmark-circle-outline" title={view === 'review' ? 'Nothing needs review' : 'No question matches'} text={view === 'review' ? 'The paper behaved well.' : ''} /> : null}
+          {pool.length > 60 ? <Text style={{ color: C.muted, textAlign: 'center' }}>Showing 60 of {pool.length} — search to narrow down.</Text> : null}
         </>
       );
     }}</PageView>
+  );
+}
+
+function ItemCard({ it }: { it: any }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Pressable onPress={() => setOpen(!open)} style={[s.card, it.needs_review && { borderLeftWidth: 4, borderLeftColor: it.disc_band === 'negative' ? C.bad : '#f59e0b' }]}>
+      <Text style={{ color: C.ink, lineHeight: 20 }} numberOfLines={open ? undefined : 3}>{plainQ(it.text)}</Text>
+      <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>{[it.subject, it.topic, it.subtopic, `key ${it.correct_option}`].filter(Boolean).join(' · ')}</Text>
+      <View style={{ flexDirection: 'row', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
+        <Badge text={`${it.p_value ?? '–'}% right`} tint={it.diff_band === 'hard' ? 'rose' : it.diff_band === 'ideal' ? 'green' : 'slate'} />
+        <Badge text={`D ${it.discrimination ?? '–'} · ${it.disc_label || ''}`} tint={ITONE(it.disc_band) === C.bad ? 'rose' : ITONE(it.disc_band) === C.good ? 'green' : 'amber'} />
+        {it.blank ? <Badge text={`${it.blank} blank${it.blank_rate != null ? ` (${it.blank_rate}%)` : ''}`} tint="slate" /> : null}
+      </View>
+      {open ? (
+        <View style={{ marginTop: 10 }}>
+          {(it.distractors || []).map((o: any) => (
+            <View key={o.letter} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4 }}>
+              <Text style={{ width: 18, fontWeight: '800', color: o.is_correct ? C.good : C.slate }}>{o.letter}</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={{ color: o.is_correct ? C.good : C.ink, fontWeight: o.is_correct ? '700' : '400', fontSize: 13 }} numberOfLines={2}>{plainQ(o.text)}{o.is_correct ? '  ✓' : ''}</Text>
+                <View style={{ height: 6, backgroundColor: '#f1f5f9', borderRadius: 3, marginTop: 3 }}>
+                  <View style={{ height: 6, borderRadius: 3, width: `${Math.max(o.pct || 0, 2)}%`, backgroundColor: o.is_correct ? '#10b981' : (o.pct || 0) >= 25 ? '#ef4444' : '#cbd5e1' }} />
+                </View>
+              </View>
+              <Text style={{ width: 40, textAlign: 'right', color: C.slate, fontSize: 12 }}>{o.pct ?? 0}%</Text>
+            </View>
+          ))}
+          <Text style={{ color: C.muted, fontSize: 12, marginTop: 6 }}>{it.diff_label} · {it.disc_label} discrimination · {it.served} served · {it.blank} left blank</Text>
+          {(it.flags || []).map((f: any, i: number) => <Text key={i} style={{ color: f[0] === 'bad' ? C.bad : '#b45309', fontSize: 12.5, marginTop: 4 }}>• {f[1]}</Text>)}
+        </View>
+      ) : null}
+    </Pressable>
   );
 }
 

@@ -24,7 +24,7 @@ def cutoffs_list():
         'universities': universities, 'selected': selected, 'reference': reference,
         'subjects': list(WAEC_SUBJECTS),
         'rows': [{'id': r.id, 'course_name': r.course_name, 'faculty': r.faculty or '',
-                  'jamb_cutoff': r.jamb_cutoff, 'min_credits': r.min_credits,
+                  'jamb_cutoff': r.jamb_cutoff, 'min_credits': r.min_credits, 'exam_year': r.exam_year,
                   'required_subjects': _json.loads(r.required_subjects or '[]'),
                   'edit_url': url_for('results.cutoffs_list', university=selected, edit=r.id),
                   'delete_url': url_for('results.cutoffs_delete', cid=r.id)} for r in rows],

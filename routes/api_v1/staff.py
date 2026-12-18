@@ -409,7 +409,7 @@ TEMPLATE_DATA = {
     'results.readiness_funnel', 'results.waec_broadsheet', 'results.waec_analytics',
     'results.neco_broadsheet', 'results.neco_analytics',
     'results.predictions_dashboard', 'results.focus_areas', 'results.student_predictions',
-    'results.student_action_plan',
+    'results.student_action_plan', 'results.waec_model_config',
     # timetable generator (each request names its level with gen_level)
     'generator.index', 'generator.setup_guide', 'generator.level_dashboard', 'generator.generate_page',
     'generator.results_list', 'generator.view_results', 'generator.edit_timetable', 'generator.reports_index',

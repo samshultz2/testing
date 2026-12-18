@@ -59,6 +59,7 @@ registerRoutes([
   [/^\/results\/analytics\/watchlist\/?(\?|$)/, 'ExamWatchlist'],
   [/^\/results\/analytics\/insights\/?(\?|$)/, 'ExamInsights'],
   [/^\/results\/analytics\/aspirations\/?(\?|$)/, 'ExamAspirations'],
+  [/^\/results\/predictions\/waec-model\/?(\?|$)/, 'WaecModel'],
   [/^\/results\/(admission-)?readiness\/?(\?|$)/, 'ExamReadiness'],
   [/^\/results\/predictions\/?(\?|$)/, 'ExamPredictions'],
   [/^\/results\/predictions\/focus\/?(\?|$)/, 'ExamFocus'],

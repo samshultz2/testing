@@ -3,7 +3,7 @@ import { Alert, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { act, canWrite, download, queryOf, useSite, withQuery } from '../../site';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
-import { Cols, HBars, LeagueRow, LineChart, Panel, StackBar, GRADE_COL } from '../results/charts';
+import { Cols, Delta, HBars, LeagueRow, LineChart, Panel, StackBar, Table, GRADE_COL } from '../results/charts';
 
 /* External exams: WAEC and NECO (grades A1–F9) and JAMB (scores out of 400).
  * Dashboards with filters, subject analysis, each student's record across
@@ -120,6 +120,34 @@ function useBulkDelete(board: Board, p: any, notify: (t: any, m: string) => void
   return { sel, start: () => setSel(new Set()), toggle, lead, bar };
 }
 
+/** Who has the most of each grade (A1s, B2s, …), one grade at a time. */
+function TopByGrade({ d, board, navigation }: { d: any; board: Board; navigation: any }) {
+  const grades = Object.keys(d.top_by_grade || {}).filter((g) => d.top_by_grade[g]?.length);
+  const [g, setG] = useState('');
+  const cur = g && grades.includes(g) ? g : grades[0];
+  if (!cur) return null;
+  const k = `${cur.toLowerCase()}_count`;
+  return (
+    <Panel icon="ribbon" title={`Most ${cur}s`} sub="Students with the most of one grade">
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 8 }} contentContainerStyle={{ gap: 6 }}>
+        {grades.map((x) => (
+          <Pressable key={x} onPress={() => setG(x)} accessibilityState={{ selected: x === cur }}
+            style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 99, backgroundColor: x === cur ? C.brand : '#f1f5f9' }}>
+            <Text style={{ fontWeight: '700', color: x === cur ? '#fff' : C.slate }}>{x}</Text>
+          </Pressable>
+        ))}
+      </ScrollView>
+      {d.top_by_grade[cur].slice(0, 5).map((x: any, i: number) => (
+        <Pressable key={x.id} onPress={() => navigation.navigate('ExamStudent', { url: `/results/${board}/student/${x.id}` })}
+          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+          <Text style={{ flex: 1, fontWeight: '600', color: C.ink }} numberOfLines={1}>{x.name}</Text>
+          <Text style={{ fontWeight: '800', color: C.ink }}>{x[k] ?? x.grade_counts?.[cur] ?? 0} × {cur}</Text>
+        </Pressable>
+      ))}
+    </Panel>
+  );
+}
+
 /** The entry tools shared by the WAEC / NECO / JAMB dashboards. */
 function entryItems(board: Board, year: any, navigation: any, d: any, bulk: any, setView: (v: any) => void) {
   const w = canWrite(d);
@@ -208,6 +236,21 @@ export function ExamResultsScreen({ navigation, route }: any) {
                       ))}
                     </Panel>
                   ) : null}
+                  <TopByGrade d={d} board={board} navigation={navigation} />
+                  {st.top_subjects_by_a1?.length ? (
+                    <Panel icon="star" title="Most A1s" sub="Subjects with the highest A1 rate">
+                      <HBars rows={st.top_subjects_by_a1.slice(0, 6)} pctSign pm={20} label={(r: any) => r.subject} value={(r: any) => r.a1_rate}
+                        sub={(r: any) => `${r.a1_count} of ${r.total_entries} · credit ${r.pass_rate}%`}
+                        onRow={(r: any) => navigation.navigate('ExamSubject', { url: withQuery(`/results/${board}/subject/${encodeURIComponent(r.subject)}`, { year: d.selected_year }) })} />
+                    </Panel>
+                  ) : null}
+                  {st.most_failed_subjects?.some((r: any) => r.below_credit_count) ? (
+                    <Panel icon="close-circle" title="Most below credit" sub="Share of entries at D7–F9" tone="warn">
+                      <HBars rows={st.most_failed_subjects.filter((r: any) => r.below_credit_count).slice(0, 6)} pctSign pm={101} label={(r: any) => r.subject} value={(r: any) => r.below_credit_rate}
+                        sub={(r: any) => `${r.below_credit_count} of ${r.total_entries} · ${r.fail_count} F9`}
+                        onRow={(r: any) => navigation.navigate('ExamSubject', { url: withQuery(`/results/${board}/subject/${encodeURIComponent(r.subject)}`, { year: d.selected_year }) })} />
+                    </Panel>
+                  ) : null}
                   {d.yoy_data?.waec_trends?.length > 1 && board === 'waec' ? (
                     <Panel icon="trending-up" title="Year on year" sub="Credit rate by sitting">
                       <LineChart labels={d.yoy_data.waec_trends.map((r: any) => String(r.year))} series={[{ name: 'Credit rate', values: d.yoy_data.waec_trends.map((r: any) => r.pass_rate) },
@@ -261,6 +304,19 @@ export function ExamResultsScreen({ navigation, route }: any) {
                   <HBars rows={[...(d.subject_stats || [])].sort((a: any, b: any) => b.pass_rate - a.pass_rate)} pctSign pm={60}
                     label={(r: any) => r.subject} value={(r: any) => r.pass_rate} sub={(r: any) => `${r.total_entries} sat · ${r.a1_count} A1`}
                     onRow={(r: any) => navigation.navigate('ExamSubject', { url: withQuery(`/results/${board}/subject/${encodeURIComponent(r.subject)}`, { year: d.selected_year }) })} />
+                </Panel>
+              ) : null}
+              {view === 'subjects' && d.subjects_by_grade?.length ? (
+                <Panel icon="grid" title="Grades in every subject" sub={d.prev_year ? `Change in credit rate since ${d.prev_year}` : 'Number of candidates at each grade'}>
+                  <Table head={['Subject', 'Sat', ...(d.grades || []), 'Credit', ...(d.prev_year ? ['Change'] : [])]} first={150} col={48}
+                    onRow={(i) => navigation.navigate('ExamSubject', { url: withQuery(`/results/${board}/subject/${encodeURIComponent(d.subjects_by_grade[i].subject)}`, { year: d.selected_year }) })}
+                    rows={[...d.subjects_by_grade.map((r: any) => ({ key: r.subject, cells: [
+                      <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{r.subject}</Text>, r.total,
+                      ...(d.grades || []).map((g: string) => <Text style={{ color: r.grades?.[g] ? TONE_BG[gradeTone(g)][1] : C.faint, fontWeight: r.grades?.[g] ? '800' : '400' }}>{r.grades?.[g] || '·'}</Text>),
+                      `${r.pass_rate}%`, ...(d.prev_year ? [r.delta == null ? '–' : <Delta v={r.delta} small suffix="%" />] : [])] })),
+                      ...(d.subject_totals ? [{ key: 'all', cells: [<Text style={{ fontWeight: '800', color: C.ink }}>All subjects</Text>, d.subject_totals.total,
+                        ...(d.grades || []).map((g: string) => <Text style={{ fontWeight: '800', color: C.ink }}>{d.subject_totals.grades?.[g] || 0}</Text>),
+                        `${d.subject_totals.pass_rate}%`, ...(d.prev_year ? [''] : [])] }] : [])]} />
                 </Panel>
               ) : null}
             </>
@@ -466,8 +522,19 @@ export function JambResultsScreen({ navigation, route }: any) {
                   <Tiles items={[{ label: 'Average score', value: st.mean_score ?? '–', sub: `median ${st.median_score ?? '–'}`, tone: jambTone(st.mean_score || 0) },
                     { label: 'Highest', value: st.max_score ?? '–', sub: `lowest ${st.min_score ?? '–'}` },
                     { label: 'Scored 200+', value: st.above_200 ?? 0, sub: `250+: ${st.above_250 ?? 0}`, tone: 'good' },
-                    { label: 'Scored 300+', value: st.above_300 ?? 0 }]} />
+                    { label: 'Scored 300+', value: st.above_300 ?? 0 }, st.std_deviation != null && { label: 'Spread (SD)', value: st.std_deviation, sub: 'lower = more even' }]} />
                   <AnalyticsCard navigation={navigation} year={d.selected_year} board="jamb" />
+                  {d.correlation ? (
+                    <Panel icon="link" title="WAEC and JAMB together" sub={d.correlation.error ? undefined : `${d.correlation.sample_size} students with both results`}>
+                      {d.correlation.error ? <Text style={{ color: C.muted }}>{d.correlation.error}.</Text> : (
+                        <>
+                          <Tiles items={[{ label: 'Correlation (r)', value: d.correlation.correlation_coefficient, sub: `${String(d.correlation.predictive_power || '').toLowerCase()} predictive power` },
+                            { label: 'Mean WAEC points', value: d.correlation.mean_waec_points, sub: 'lower is better' }, { label: 'Mean JAMB', value: d.correlation.mean_jamb_score }]} />
+                          {d.correlation.interpretation ? <Text style={{ color: C.slate, lineHeight: 20 }}>{d.correlation.interpretation}</Text> : null}
+                        </>
+                      )}
+                    </Panel>
+                  ) : null}
                   <Panel icon="bar-chart" title="Score bands" sub="Candidates per band">
                     <Cols bars={Object.keys(dist).map((k) => ({ label: k.replace('-', '–'), value: dist[k], tone: jambTone(parseInt(k, 10) + 25) }))} />
                   </Panel>

@@ -1005,3 +1005,32 @@ def test_site_external_exam_entry_tools(client, school, app):
                  '/results/neco/quick', '/results/import?exam=jamb', '/results/waec/scan'):
         r = client.get(S + path, headers=h)
         assert r.status_code == 200 and r.get_json().get('ok'), path
+
+
+def test_site_analytics_actions_through_the_app(client, school, app):
+    """The analytics controls the app now offers: the WAEC forecast engine
+    page (read, retrain, change engine), freezing a year's insights, the
+    analytics recompute and adding / deleting a university cut-off."""
+    from models import db
+    from models.models import SchoolSettings
+    from models.waec_grade_predict import SETTING_KEY
+    h = _hdr(client, 'sapp_admin')
+    S = '/api/v1/staff/site'
+    pg = client.get(S + '/results/predictions/waec-model', headers=h).get_json()
+    assert pg['ok'] and 'auto' in pg['methods'] and 'rows' in pg and 'min_bins' in pg
+    assert client.post(S + '/results/predictions/waec-model', headers=h, data={'action': 'retrain'}).get_json()['ok']
+    r = client.post(S + '/results/predictions/waec-model', headers=h, data={'action': 'save_method', 'method': 'bins'}).get_json()
+    assert r['ok'], r
+    with app.app_context():
+        assert SchoolSettings.get(SETTING_KEY) == 'bins'
+    assert client.post(S + '/results/predictions/waec-model', headers=h, data={'action': 'save_method', 'method': 'auto'}).get_json()['ok']
+    r = client.post(S + '/results/analytics/recompute', headers=h).get_json()
+    assert r['ok'], r
+    r = client.post(S + '/results/cutoffs/save', headers=h, data={
+        'university_name': 'App Uni', 'course_name': 'Pharmacy', 'jamb_cutoff': '250', 'min_credits': '5',
+        'required_subjects[]': ['Biology', 'Chemistry']}).get_json()
+    assert r['ok'], r
+    rows = client.get(S + '/results/cutoffs?university=App%20Uni', headers=h).get_json()['rows']
+    assert rows[0]['required_subjects'] == ['Biology', 'Chemistry'] and 'exam_year' in rows[0]
+    assert client.post(S + rows[0]['delete_url'], headers=h).get_json()['ok']
+    assert client.get(S + '/results/cutoffs?university=App%20Uni', headers=h).get_json()['rows'] == []

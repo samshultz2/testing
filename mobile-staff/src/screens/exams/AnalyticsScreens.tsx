@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
-import { download, openUrl, useSite, withQuery } from '../../site';
+import { confirm } from '../../confirm';
+import { act, canWrite, download, openUrl, useSite, withQuery } from '../../site';
 import { api } from '../../api';
-import { ActionMenu, Badge, Banner, Blank, Head, PageView, Search, Seg, Select, Tiles } from '../../kit';
-import { Avatar, C, F, Icon, IconName, s, Text } from '../../ui';
+import { ActionMenu, Badge, Banner, Blank, Head, PageView, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { Avatar, Button, C, F, Field, Icon, IconName, s, Text } from '../../ui';
 import { CompareRows, Cols, Delta, GRADE_COL, HBars, Insights, LeagueRow, LineChart, n1, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from './ExternalScreens';
 
@@ -140,6 +141,12 @@ export function AnalyticsHubScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || `${R}/analytics`);
   const d = p.data;
   const [tab, setTab] = useState('overview');
+  const { notify, banner } = useNotice();
+  const recompute = async () => {
+    if (!(await confirm('Recompute analytics?', 'Refreshes every student\'s stored analytics and the WAEC–JAMB link. It can take a minute.', 'Recompute'))) return;
+    notify('info', 'Recomputing…'); const x = await act(d.recompute_url || `${R}/analytics/recompute`);
+    if (x.ok) { notify('success', x.message || 'Done'); p.refresh(); } else notify('error', x.error || 'Could not recompute');
+  };
   const subj = (board: string) => (sb: string) => navigation.navigate('ExamSubject', { url: withQuery(`${R}/${board}/subject/${encodeURIComponent(sb)}`, { year: d.selected_year }) });
   return (
     <PageView p={p}>{() => {
@@ -147,8 +154,9 @@ export function AnalyticsHubScreen({ navigation, route }: any) {
       const empty = !j && !w && !nc;
       return (
         <>
-          <Head title="Exam analytics" sub={`WAEC, NECO and JAMB · ${d.selected_year}`}
+          <Head title="Exam analytics" sub={`WAEC, NECO and JAMB · ${d.selected_year}${d.analytics_refreshed_at ? ` · refreshed ${String(d.analytics_refreshed_at).slice(0, 16).replace('T', ' ')}` : ''}`}
             right={<ActionMenu items={[
+              canWrite(d, 'analytics_recompute') && { icon: 'refresh', label: 'Recompute analytics', onPress: recompute },
               { heading: 'Download' },
               { icon: 'document-outline', label: 'Board pack (PDF)', onPress: () => download(withQuery(`${R}/analytics/board-pack`, { year: d.selected_year }), 'Board pack') },
               { icon: 'easel-outline', label: 'Slides (PowerPoint)', onPress: () => download(withQuery(`${R}/analytics/deck.pptx`, { year: d.selected_year }), 'Analytics slides') },
@@ -156,6 +164,7 @@ export function AnalyticsHubScreen({ navigation, route }: any) {
               { icon: 'document-text-outline', label: 'CSV', onPress: () => download(withQuery(`${R}/analytics/export.csv`, { year: d.selected_year }), 'Analytics CSV') },
             ]} />} />
           <AnalyticsLinks navigation={navigation} here="AnalyticsHub" />
+          {banner}
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <YearPick years={d.years} value={d.selected_year} onChange={(v) => p.go({ year: v })} />
             <Select style={{ flex: 1 }} label="Compare with" value={d.compare_year ?? ''} blank="No comparison"
@@ -609,7 +618,8 @@ export function ExamPredictionsScreen({ navigation, route }: any) {
       const rows = (d.pred_rows || []).filter((r: any) => (only === 'all' || r.readiness?.status === only) && (!q.trim() || r.student?.name?.toLowerCase().includes(q.trim().toLowerCase())));
       return (
         <>
-          <Head title="Predictions" sub="Projected JAMB and WAEC outcomes" />
+          <Head title="Predictions" sub="Projected JAMB and WAEC outcomes"
+            right={<ActionMenu items={[canWrite(d, 'predictions_config') && { icon: 'options-outline', label: 'WAEC forecast engine', onPress: () => navigation.navigate('WaecModel', { url: d.waec_model_url || `${R}/predictions/waec-model` }) }]} />} />
           <AnalyticsLinks navigation={navigation} here="ExamPredictions" />
           <Tiles items={[{ label: 'Projected JAMB mean', value: n1(o.projected_mean), tone: (o.projected_mean || 0) >= 200 ? 'good' : 'mid' },
             { label: 'Confidence', value: o.mean_confidence ?? '–', unit: '%', sub: `${o.confidence?.high || 0} high · ${o.confidence?.low || 0} low` },
@@ -625,6 +635,28 @@ export function ExamPredictionsScreen({ navigation, route }: any) {
               {d.calibration.waec?.n ? <Text style={{ color: C.slate, marginTop: 4 }}>WAEC: {n1(d.calibration.waec.accuracy ?? d.calibration.waec.hit_rate)}% right ({d.calibration.waec.n} students)</Text> : null}
             </Panel>
           ) : null}
+          {c.assessed ? (
+            <Panel icon="people" title="Projected for this cohort" sub={`${c.assessed} SSS3 students assessed`}>
+              <HBars rows={[{ l: 'JAMB 200+ (or their target)', v: c.projected_jamb_ok_pct, n: c.projected_jamb_ok }, { l: '5 credits incl. English & Maths', v: c.projected_5_incl_core_pct, n: c.projected_5_incl_core },
+                { l: 'Both', v: c.projected_both_pct, n: c.projected_both }]} max={100} pctSign label={(r: any) => r.l} value={(r: any) => r.v ?? 0} sub={(r: any) => `${r.n ?? 0} students`} />
+            </Panel>
+          ) : null}
+          {d.correlation_data?.range_analysis?.length ? (
+            <Panel icon="git-compare" title="Mock score vs real WAEC grade" sub={`${d.correlation_data.total_comparisons} subject results · ${d.correlation_data.unique_students} students`}>
+              {d.correlation_data.range_analysis.map((r: any) => {
+                const dist = Object.entries(r.grade_distribution || {}).sort((a: any, b: any) => (a[0] > b[0] ? 1 : -1));
+                return (
+                  <View key={r.mock_range} style={{ marginBottom: 10 }}>
+                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
+                      <Text style={{ fontWeight: '700', color: C.ink }}>Mock {r.mock_range}%</Text>
+                      <Text style={{ color: C.slate, fontSize: 12 }}>mostly {r.most_common_grade} · avg {n1(r.avg_waec_points)} pts · {r.sample_size}</Text>
+                    </View>
+                    <StackBar parts={dist.map(([g, v]: any) => ({ label: g, value: v, color: GRADE_COL[g] || '#94a3b8' }))} />
+                  </View>
+                );
+              })}
+            </Panel>
+          ) : null}
           <Select label="Show" value={only} onChange={setOnly} options={[{ value: 'all', label: 'Everyone' }, ...['READY', 'CONDITIONAL', 'AT_RISK', 'NOT_READY', 'NO_DATA'].map((k) => ({ value: k, label: `${STATUS[k][0]} (${c.counts?.[k] ?? 0})` }))]} />
           <Search value={q} onChange={setQ} placeholder="Find a student" />
           {rows.map((r: any) => <ReadinessRow key={r.student?.id} r={r} onPress={() => navigation.navigate('ExamPrediction', { url: `${R}/predictions/student/${r.student.id}` })} />)}
@@ -632,6 +664,54 @@ export function ExamPredictionsScreen({ navigation, route }: any) {
         </>
       );
     }}</PageView>
+  );
+}
+
+const ENGINE: Record<string, string> = {
+  auto: 'Recommended — picks the best engine per subject by data volume and cross-checked accuracy.',
+  prior: 'Always use the standard WASSCE boundaries with uncertainty (ignores history).',
+  bins: 'Always use the past grade spread of similar-scoring students.',
+  model: 'Always use the trained model (only useful once trained).',
+};
+
+/** WAEC grade forecast engine: pick the engine and retrain the models. */
+export function WaecModelScreen({ route }: any) {
+  const p = useSite(route.params?.url || `${R}/predictions/waec-model`);
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  const [busy, setBusy] = useState('');
+  const post = async (fields: any, label: string) => {
+    setBusy(label); const r = await act(`${R}/predictions/waec-model`, fields); setBusy('');
+    if (r.ok) { notify('success', r.message || 'Saved'); p.refresh(); } else notify('error', r.error || 'Not saved');
+  };
+  return (
+    <PageView p={p}>{() => (
+      <>
+        <Head title="WAEC forecast engine" sub="How real WAEC grades are predicted from mock scores" />
+        {banner}
+        <Panel icon="options" title="Engine" sub="Applies to the whole school — only a central administrator can change it">
+          {(d.methods || []).map((m: string) => (
+            <Pressable key={m} disabled={!!busy || d.setting === m} onPress={() => post({ action: 'save_method', method: m }, m)}
+              style={{ flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 10, borderTopWidth: 1, borderColor: C.line }}>
+              <Icon name={d.setting === m ? 'radio-button-on' : 'radio-button-off'} size={20} color={d.setting === m ? C.brand : C.muted} style={{ marginRight: 10, marginTop: 1 }} />
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontWeight: '700', color: C.ink, textTransform: 'capitalize' }}>{m}{busy === m ? ' …' : ''}</Text>
+                <Text style={{ color: C.slate, fontSize: 13 }}>{ENGINE[m] || ''}</Text>
+              </View>
+            </Pressable>
+          ))}
+        </Panel>
+        <Panel icon="school" title="Per-subject data (this branch)" sub={`${d.total_pairs || 0} mock → real pairs`}
+          right={<Pressable disabled={!!busy} onPress={() => post({ action: 'retrain' }, 'retrain')}><Text style={{ color: C.brand, fontWeight: '700' }}>{busy === 'retrain' ? 'Retraining…' : 'Retrain'}</Text></Pressable>}>
+          {d.rows?.length ? (
+            <>
+              <Table head={['Subject', 'Pairs', 'Auto picks', 'RPS bins', 'RPS model']} rows={d.rows.map((r: any) => ({ key: r.subject, cells: [r.subject, r.n, r.auto_engine, r.rps_bins ?? '–', r.rps_model ?? '–'] }))} />
+              <Text style={{ color: C.muted, fontSize: 12, marginTop: 6 }}>A subject needs {d.min_bins}+ pairs for the bins engine and {d.min_model}+ before the trained model is considered. Lower RPS is better.</Text>
+            </>
+          ) : <Blank icon="hourglass-outline" title="No graduated cohort yet" text="Once a cohort sits real WAEC and the results are entered, the forecaster starts calibrating. Until then predictions use the standard boundaries." />}
+        </Panel>
+      </>
+    )}</PageView>
   );
 }
 
@@ -764,34 +844,85 @@ export function ExamCutoffsScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || `${R}/cutoffs`);
   const d = p.data;
   const [q, setQ] = useState('');
+  const [ed, setEd] = useState<any>(null);
+  const { notify, banner } = useNotice();
+  const write = canWrite(d, 'cutoffs_write'); const del = canWrite(d, 'cutoffs_delete');
+  const done = (r: any) => { if (r.ok) { notify('success', r.message || 'Saved'); p.refresh(); } else notify('error', r.error || 'Not saved'); };
+  const remove = async (r: any) => { if (await confirm(`Delete ${r.course_name}?`, 'This cut-off will be removed.', 'Delete')) done(await act(r.delete_url)); };
+  const setRef = async () => { if (await confirm(`Use ${d.selected} for the advisor?`, 'The admission advisor and readiness checks will use these cut-offs.', 'Use it')) done(await act(d.urls?.reference || `${R}/cutoffs/reference`, { reference: d.selected })); };
   return (
     <PageView p={p}>{() => {
       const rows = (d.rows || []).filter((r: any) => !q.trim() || `${r.course_name} ${r.faculty}`.toLowerCase().includes(q.trim().toLowerCase()));
       return (
         <>
-          <Head title="Cut-off marks" sub="JAMB marks and O'level subjects per course" />
+          <Head title="Cut-off marks" sub="JAMB marks and O'level subjects per course"
+            right={<ActionMenu items={[write && { icon: 'add-circle-outline', label: 'Add a course', onPress: () => setEd({ university_name: d.selected, course_name: '', faculty: '', jamb_cutoff: '', min_credits: '5', exam_year: '', required_subjects: [] }) },
+              write && { icon: 'add-outline', label: 'Add a university', onPress: () => setEd({ university_name: '', course_name: '', faculty: '', jamb_cutoff: '', min_credits: '5', exam_year: '', required_subjects: [] }) },
+              write && d.reference !== d.selected && { icon: 'compass-outline', label: `Use ${d.selected} for the advisor`, onPress: setRef }]} />} />
           <AnalyticsLinks navigation={navigation} here="ExamCutoffs" />
-          <Select label="University" value={d.selected} options={(d.universities || []).map((u: any) => ({ value: u, label: u }))} onChange={(v) => p.go({ university: v })} />
+          {banner}
+          <Select label="University" value={d.selected} options={(d.universities || []).map((u: any) => ({ value: u, label: u === d.reference ? `${u} (advisor uses this)` : u }))} onChange={(v) => p.go({ university: v })} />
           <Search value={q} onChange={setQ} placeholder="Find a course or faculty" />
           {rows.map((r: any) => (
-            <View key={r.id} style={[s.card, { paddingVertical: 12 }]}>
+            <Pressable key={r.id} disabled={!write} onPress={() => setEd({ ...r, university_name: d.selected, jamb_cutoff: String(r.jamb_cutoff ?? ''), min_credits: String(r.min_credits ?? 5), exam_year: r.exam_year ? String(r.exam_year) : '' })}
+              style={[s.card, { paddingVertical: 12 }]}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }}>{r.course_name}</Text>
-                  <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.faculty} · {r.min_credits} credits</Text>
+                  <Text style={{ color: C.muted, fontSize: 12.5 }}>{[r.faculty, `${r.min_credits} credits`].filter(Boolean).join(' · ')}</Text>
                 </View>
                 <View style={{ alignItems: 'flex-end' }}>
-                  <Text style={{ fontFamily: F.head, fontSize: 20, color: C.brand }}>{r.jamb_cutoff}</Text>
+                  <Text style={{ fontFamily: F.head, fontSize: 20, color: C.brand }}>{r.jamb_cutoff ?? '–'}</Text>
                   <Text style={{ color: C.muted, fontSize: 11 }}>JAMB</Text>
                 </View>
+                {del ? <Pressable onPress={() => remove(r)} hitSlop={8} style={{ marginLeft: 12 }} accessibilityLabel={`Delete ${r.course_name}`}><Icon name="trash-outline" size={18} color={C.bad} /></Pressable> : null}
               </View>
               {r.required_subjects?.length ? <Text style={{ color: C.slate, fontSize: 12.5, marginTop: 6 }}>{r.required_subjects.join(' · ')}</Text> : null}
-            </View>
+            </Pressable>
           ))}
-          {!rows.length ? <Blank icon="ribbon-outline" title="No courses" text="Cut-offs are added on the website." /> : null}
+          {!rows.length ? <Blank icon="ribbon-outline" title="No courses" text={write ? 'Add a course from the ⋯ menu.' : 'No cut-offs for this university yet.'} /> : null}
+          <CutoffSheet ed={ed} subjects={d.subjects || []} onClose={() => setEd(null)}
+            onSave={async (f: any) => { const r = await act(d.urls?.save || `${R}/cutoffs/save`, f); if (r.ok) { setEd(null); if (f.university_name && f.university_name !== d.selected) p.go({ university: f.university_name }); } done(r); return r.ok; }} />
         </>
       );
     }}</PageView>
+  );
+}
+
+function CutoffSheet({ ed, subjects, onClose, onSave }: { ed: any; subjects: string[]; onClose: () => void; onSave: (f: any) => Promise<boolean> }) {
+  const [f, setF] = useState<any>(null);
+  const [busy, setBusy] = useState(false);
+  React.useEffect(() => { setF(ed ? { ...ed } : null); }, [ed]);
+  if (!f) return null;
+  const set = (k: string) => (v: any) => setF({ ...f, [k]: v });
+  const req: string[] = f.required_subjects || [];
+  return (
+    <Sheet open={!!ed} title={f.id ? 'Edit cut-off' : 'New cut-off'} onClose={onClose}>
+      <Field label="University" value={f.university_name} onChangeText={set('university_name')} placeholder="e.g. University of Lagos" />
+      <Field label="Course" value={f.course_name} onChangeText={set('course_name')} placeholder="e.g. Medicine and Surgery" />
+      <Field label="Faculty" value={f.faculty} onChangeText={set('faculty')} />
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <View style={{ flex: 1 }}><Field label="JAMB cut-off" value={f.jamb_cutoff} onChangeText={set('jamb_cutoff')} keyboardType="number-pad" /></View>
+        <View style={{ flex: 1 }}><Field label="Credits needed" value={f.min_credits} onChangeText={set('min_credits')} keyboardType="number-pad" /></View>
+      </View>
+      <Text style={[s.section, { marginTop: 8 }]}>REQUIRED O'LEVEL SUBJECTS ({req.length})</Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginVertical: 8 }}>
+        {subjects.map((sb) => {
+          const on = req.includes(sb);
+          return (
+            <Pressable key={sb} onPress={() => set('required_subjects')(on ? req.filter((x) => x !== sb) : [...req, sb])}
+              style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: on ? C.brand : C.line, backgroundColor: on ? C.brand : '#fff' }}>
+              <Text style={{ fontSize: 12.5, color: on ? '#fff' : C.slate }}>{sb}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <Button title="Save" busy={busy} disabled={!f.course_name?.trim()} onPress={async () => {
+        setBusy(true);
+        await onSave({ ...(f.id ? { id: f.id } : {}), university_name: f.university_name, course_name: f.course_name, faculty: f.faculty, jamb_cutoff: f.jamb_cutoff, min_credits: f.min_credits, exam_year: f.exam_year || '', 'required_subjects[]': req });
+        setBusy(false);
+      }} />
+    </Sheet>
   );
 }
 
@@ -893,13 +1024,27 @@ export function ExamInsightsScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || `${R}/analytics/insights`);
   const d = p.data;
   const [tab, setTab] = useState('wins');
+  const { notify, banner } = useNotice();
+  const freeze = async (un: boolean) => {
+    if (!(await confirm(un ? `Unfreeze ${d.year}?` : `Freeze ${d.year}'s headline numbers?`,
+      un ? 'Comparisons will use live results again.' : 'Year comparisons will keep using them even if records are edited later.', un ? 'Unfreeze' : 'Freeze'))) return;
+    const r = await act(`${R}/analytics/insights/freeze`, { year: d.year, ...(un ? { action: 'unfreeze' } : {}) });
+    if (r.ok) { notify('success', r.message || 'Saved'); p.refresh(); } else notify('error', r.error || 'Not saved');
+  };
   return (
     <PageView p={p}>{() => {
       const x = d.d || {}; const nc = x.near_credit || {}; const risk = d.risk || {};
+      const isWaec = (d.choices || []).find((c: any) => c[1] === d.board_name)?.[0] !== 'neco';
+      const fr = d.frozen;
       return (
         <>
-          <Head title="Insights" sub={`${d.exam_name || d.board_name} ${d.year}`} />
+          <Head title="Insights" sub={`${d.exam_name || d.board_name} ${d.year}`}
+            right={<ActionMenu items={[isWaec && d.year && canWrite(d, 'analytics_recompute') && (fr
+              ? { icon: 'lock-open-outline', label: `Unfreeze ${d.year}`, onPress: () => freeze(true) }
+              : { icon: 'lock-closed-outline', label: `Freeze ${d.year} numbers`, onPress: () => freeze(false) })]} />} />
           <AnalyticsLinks navigation={navigation} here="ExamInsights" />
+          {banner}
+          {fr ? <Banner tone="info" text={`${d.year} headline numbers were frozen${fr._frozen_at ? ` on ${String(fr._frozen_at).slice(0, 10)}` : ''}${fr._frozen_by ? ` by ${fr._frozen_by}` : ''}. Year comparisons use those figures.`} /> : null}
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Select style={{ flex: 1 }} label="Board" value={(d.choices || []).find((c: any) => c[1] === d.board_name)?.[0] || 'waec'} options={(d.choices || []).map((c: any) => ({ value: c[0], label: c[1] }))} onChange={(v) => p.go({ board: v })} />
             <YearPick years={d.years} value={d.year} onChange={(v) => p.go({ year: v })} />
@@ -907,7 +1052,7 @@ export function ExamInsightsScreen({ navigation, route }: any) {
           {x.readiness?.length ? (
             <Tiles items={x.readiness.map((r: any) => ({ label: `${r.label}`, value: n1(r.rate?.pct), unit: '%', sub: r.measure, tone: toneRate(r.rate?.pct) }))} />
           ) : null}
-          <Seg value={tab} onChange={setTab} options={[{ value: 'wins', label: 'Quick wins' }, { value: 'teachers', label: 'Teachers' }, { value: 'fair', label: 'Fairness' }, { value: 'health', label: 'Data' }]} />
+          <Seg value={tab} onChange={setTab} options={[{ value: 'wins', label: 'Quick wins' }, { value: 'teachers', label: 'Teachers' }, { value: 'fair', label: 'Fairness' }, { value: 'more', label: 'Patterns' }, { value: 'health', label: 'Data' }]} />
           {tab === 'wins' ? (
             <>
               <Panel icon="flash" title="One grade short" sub={`Students with a ${nc.near_label || 'D7'} that would complete the benchmark`}>
@@ -954,6 +1099,7 @@ export function ExamInsightsScreen({ navigation, route }: any) {
               </Panel>
             )) : <Blank icon="scale-outline" title="No fairness checks yet" text="Needs results with student gender and class." />
           ) : null}
+          {tab === 'more' ? <InsightPatterns x={x} board={d.board_name || 'WAEC'} /> : null}
           {tab === 'health' ? (
             <Panel icon="medkit" title="Data health" sub="Problems that skew the numbers">
               {(d.health || []).map((h: any) => (
@@ -967,13 +1113,56 @@ export function ExamInsightsScreen({ navigation, route }: any) {
   );
 }
 
+/** The insights' remaining sections: earlier exam → this one, electives,
+ * attendance, intake cohorts, weak topics and anything that failed to load. */
+function InsightPatterns({ x, board }: { x: any; board: string }) {
+  const b = x.bece_to_waec || {}; const a = x.attendance || {}; const el = x.combinations?.electives || [];
+  const errs = Object.entries(x.errors || {});
+  const blank = (t: string) => <Text style={{ color: C.muted }}>{t}</Text>;
+  return (
+    <>
+      {errs.length ? <Banner tone="warn" text={`Some sections could not be worked out: ${errs.map(([k]) => k.replace(/_/g, ' ')).join(', ')}.`} /> : null}
+      {b.applies !== false ? (
+        <Panel icon="git-merge" title={`${b.label || 'BECE'} → ${board}`} sub={`Do strong students stay strong? Grouped by their ${(b.label || 'BECE').split(' (')[0]} results.`}>
+          {b.bands?.length ? (
+            <>
+              <Table head={['Band', 'Students', 'Avg points', 'Benchmark']} rows={b.bands.map((r: any) => ({ key: r.band, cells: [r.band, r.n, n1(r.avg_points), rate(r.five_credit)] }))} />
+              <Text style={{ color: C.muted, fontSize: 12, marginTop: 6 }}>{b.r != null ? `Link r = ${b.r}${b.ci ? ` (likely ${b.ci[0]} to ${b.ci[1]})` : ''}, ${b.n} students.` : `${b.n} students so far — the correlation appears from 15.`}</Text>
+            </>
+          ) : blank(`No ${board} candidates have ${b.label || 'earlier'} results in the app yet.`)}
+        </Panel>
+      ) : null}
+      <Panel icon="shapes" title="Electives: takers vs everyone else" sub="Associations, not causes — strong subjects may attract strong students">
+        {el.length ? el.map((e: any) => <Row key={e.subject} left={e.subject} sub={`Takers ${rate(e.takers)} · others ${rate(e.others)}${e.verdict?.label ? ` · ${e.verdict.label}` : ''}`}
+          right={e.gap != null ? <Delta v={e.gap?.pct ?? e.gap} small goodUp={null} /> : undefined} />) : blank('Needs 10+ students taking and not taking an elective.')}
+      </Panel>
+      <Panel icon="calendar" title="Attendance and results" sub="Session attendance against reaching the benchmark">
+        {a.threshold ? <Insights items={[{ tone: 'insight', title: '85% attendance line', text: `At 85%+ attendance ${a.threshold.above?.pct}% reached the benchmark, against ${a.threshold.below?.pct}% below 85% — ${String(a.threshold.verdict?.label || '').toLowerCase()}.` }]} /> : null}
+        {a.bands?.length ? <HBars rows={a.bands} max={100} pctSign label={(r: any) => r.band} value={(r: any) => r.five_credit?.pct ?? 0} sub={(r: any) => `${r.n} students`} />
+          : blank(`No attendance marked for these ${board} candidates in their exam session.`)}
+      </Panel>
+      {x.cohorts?.length ? (
+        <Panel icon="people" title="Intake cohorts" sub="Each JSS1 intake followed through to the exam">
+          <Table head={['Intake', 'Started', 'Still here', 'Left', 'Joined', 'Sat', 'Benchmark']} first={70}
+            rows={x.cohorts.map((c: any) => ({ key: c.intake, cells: [c.intake, c.started, c.still_here, c.left, c.joined, `${c.sat_waec} (${c.waec_year})`, c.five_credit ? rate(c.five_credit) : '–'] }))} />
+        </Panel>
+      ) : null}
+      {x.weak_topics?.length ? x.weak_topics.map((sb: any) => (
+        <Panel key={sb.subject} icon="search" title={`Weakest topics · ${sb.subject}`} sub="From mock JAMB answers this session">
+          <HBars rows={sb.topics} max={100} pctSign label={(r: any) => r.topic} value={(r: any) => r.correct?.pct ?? 0} sub={(r: any) => `${r.answers} answers`} />
+        </Panel>
+      )) : null}
+    </>
+  );
+}
+
 /** University aspirations: targets, eligibility and the admission funnel. */
 export function ExamAspirationsScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || `${R}/analytics/aspirations`);
   const d = p.data;
   return (
     <PageView p={p}>{() => {
-      const x = d.data || {}; const t = x.totals || {}; const f = x.funnel || {};
+      const x = d.data || {}; const t = x.totals || {}; const f = x.funnel || {}; const ins = x.insight || {};
       return (
         <>
           <Head title="Aspirations" sub="Target universities, courses and admissions" />
@@ -991,6 +1180,44 @@ export function ExamAspirationsScreen({ navigation, route }: any) {
               <Cols bars={x.score_distribution.bands.map((b: string, i: number) => ({ label: b, value: x.score_distribution.projected[i] || 0, tone: i < 2 ? 'bad' : i < 3 ? 'mid' : 'good' }))} />
             </Panel>
           ) : null}
+          {ins.gap_buckets?.some((g: any) => g.count) ? (
+            <Panel icon="swap-vertical" title="Projected JAMB against target" sub={ins.median_gap != null ? `Median gap ${ins.median_gap > 0 ? '+' : ''}${ins.median_gap} · avg projected ${n1(ins.avg_projected)} vs target ${n1(ins.avg_target)}` : undefined}>
+              <Cols bars={ins.gap_buckets.map((g: any) => ({ label: g.label, value: g.count, tone: g.tone === 'off' ? 'bad' : g.tone === 'close' ? 'mid' : 'good' }))} />
+            </Panel>
+          ) : null}
+          {Object.values(ins.blockers || {}).some(Boolean) ? (
+            <Panel icon="warning" title="What holds students back" tone="warn">
+              <HBars rows={[['score', 'JAMB score below the cut-off'], ['credits', 'Not enough O\'level credits'], ['olevel', 'Missing a required O\'level subject'], ['subjects', 'Wrong JAMB subject combination'], ['nodata', 'No exam signal yet']]
+                .map(([k, l]) => ({ l, v: ins.blockers[k] || 0 })).filter((r) => r.v)} max="auto" label={(r: any) => r.l} value={(r: any) => r.v} />
+            </Panel>
+          ) : null}
+          {ins.by_class?.length ? (
+            <Panel icon="layers" title="By class">
+              {ins.by_class.map((c: any) => (
+                <View key={c.name} style={{ marginBottom: 10 }}>
+                  <Text style={{ fontWeight: '700', color: C.ink, marginBottom: 4 }}>{c.name} <Text style={{ color: C.muted, fontWeight: '400', fontSize: 12 }}>· {c.with_target}/{c.total} with a target</Text></Text>
+                  <StackBar parts={['ON_TRACK', 'CLOSE', 'OFF_TRACK', 'NO_DATA'].map((k) => ({ label: STATUS[k][0], value: c[k] || 0, color: STATUS[k][2] }))} />
+                </View>
+              ))}
+            </Panel>
+          ) : null}
+          {f.resolved_outcomes ? (
+            <Panel icon="school" title="Where admitted students went" sub={`${f.resolved_outcomes} decided`}>
+              <HBars rows={[['Target course', f.target_course_rate], ['Target university', f.target_university_rate], ['Another course', f.alternative_course_rate], ['Another university', f.alternative_university_rate], ['No admission', f.no_admission_rate]]
+                .filter(([, v]) => v != null).map(([l, v]) => ({ l, v }))} max={100} pctSign label={(r: any) => r.l} value={(r: any) => r.v} />
+              <Text style={{ color: C.muted, fontSize: 12 }}>Offered {f.offered ?? 0} · declined {f.declined ?? 0} · deferred {f.deferred ?? 0}{ins.backup_rate != null ? ` · ${ins.backup_rate}% have a backup choice` : ''}</Text>
+            </Panel>
+          ) : null}
+          {x.calibration?.resolved_total ? (
+            <Panel icon="locate" title="Were the projections right?" sub={x.calibration.hit_rate != null ? `${x.calibration.hit_rate}% hit rate over ${x.calibration.resolved_total} decided` : undefined}>
+              <Table head={['Projection', 'Admitted', 'Not admitted', 'Admit rate']} rows={x.calibration.rows.filter((r: any) => r.total).map((r: any) => ({ key: r.status, cells: [r.label, r.admitted, r.not_admitted, pct(r.admit_rate)] }))} />
+            </Panel>
+          ) : null}
+          {ins.no_target?.length ? (
+            <Panel icon="flag-outline" title="No target set" sub={`${ins.no_target_total} SSS3 candidates`}>
+              {ins.no_target.slice(0, 30).map((st: any) => <Row key={st.id} left={st.name} sub={st.class} onPress={() => navigation.navigate('Student', { url: `/students/${st.id}` })} />)}
+            </Panel>
+          ) : null}
           {x.top_universities?.length ? <Panel icon="business" title="Most wanted universities"><HBars rows={x.top_universities} max="auto" label={(r: any) => r.name || r.university} value={(r: any) => r.count} /></Panel> : null}
           {x.top_courses?.length ? <Panel icon="school" title="Most wanted courses"><HBars rows={x.top_courses} max="auto" label={(r: any) => r.name || r.course} value={(r: any) => r.count} /></Panel> : null}
           {x.mismatches?.length ? (
@@ -1005,7 +1232,9 @@ export function ExamAspirationsScreen({ navigation, route }: any) {
             </Panel>
           ) : null}
           {x.scholarships?.records ? (
-            <Panel icon="cash" title="Scholarships"><Tiles items={[{ label: 'Recipients', value: x.scholarships.recipients }, { label: 'Awarded', value: x.scholarships.awarded_count }]} /></Panel>
+            <Panel icon="cash" title="Scholarships"><Tiles items={[{ label: 'Recipients', value: x.scholarships.recipients }, { label: 'Awarded', value: x.scholarships.awarded_count }, { label: 'Amount', value: Math.round(x.scholarships.awarded_amount || 0).toLocaleString() }]} />
+              {x.scholarships.by_status?.length ? <HBars rows={x.scholarships.by_status} max="auto" label={(r: any) => r.label || r.status || r.name} value={(r: any) => r.count} /> : null}
+              {x.scholarships.by_university?.length ? <HBars rows={x.scholarships.by_university} max="auto" label={(r: any) => r.label || r.name || r.university} value={(r: any) => r.count} /> : null}</Panel>
           ) : null}
         </>
       );

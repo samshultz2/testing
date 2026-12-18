@@ -37,7 +37,7 @@ import BroadsheetScreen from './src/screens/results/BroadsheetScreen';
 import BulkEntryScreen from './src/screens/results/BulkEntryScreen';
 import { ScoreImportScreen, ScoreImportsScreen } from './src/screens/results/ImportScreens';
 import { ExamHallPlanScreen, ExamHallsScreen } from './src/screens/exams/HallScreens';
-import { AnalyticsHubScreen, ExamAspirationsScreen, ExamByClassScreen, ExamCutoffsScreen, ExamFocusScreen, ExamInsightsScreen, ExamPredictionScreen, ExamPredictionsScreen, ExamReadinessScreen, ExamTrendsScreen, ExamWatchlistScreen, SubjectEnrolmentScreen, WaecBroadsheetScreen } from './src/screens/exams/AnalyticsScreens';
+import { AnalyticsHubScreen, ExamAspirationsScreen, ExamByClassScreen, ExamCutoffsScreen, ExamFocusScreen, ExamInsightsScreen, ExamPredictionScreen, ExamPredictionsScreen, ExamReadinessScreen, ExamTrendsScreen, ExamWatchlistScreen, SubjectEnrolmentScreen, WaecBroadsheetScreen, WaecModelScreen } from './src/screens/exams/AnalyticsScreens';
 import { ExamReportScreen } from './src/screens/exams/ExamReportScreen';
 import { MockDeepScreen, MockHubScreen, MockItemsScreen, MockJambAnalyticsScreen, MockJambExamScreen, MockJambStudentScreen, MockMasteryScreen, MockTrendsScreen, MockValidationScreen, MockWaecAnalyticsScreen, MockWaecBroadsheetScreen, MockWaecExamScreen, MockWaecStudentScreen, MockWaecSubjectScreen } from './src/screens/exams/MockScreens';
 import { MockExamFormScreen, MockJambEntryScreen, MockToTermScreen, MockWaecEntryHubScreen, MockWaecGridScreen, MockWaecPasteScreen, MockWaecStudentEntryScreen } from './src/screens/exams/MockEntryScreens';
@@ -203,6 +203,7 @@ function Root() {
           <Stack.Screen name="ExamWatchlist" component={ExamWatchlistScreen} options={{ title: 'Watchlist' }} />
           <Stack.Screen name="ExamInsights" component={ExamInsightsScreen} options={{ title: 'Insights' }} />
           <Stack.Screen name="ExamAspirations" component={ExamAspirationsScreen} options={{ title: 'Aspirations' }} />
+          <Stack.Screen name="WaecModel" component={WaecModelScreen} options={{ title: "Forecast engine" }} />
           <Stack.Screen name="ExamReadiness" component={ExamReadinessScreen} options={{ title: 'Readiness' }} />
           <Stack.Screen name="ExamPredictions" component={ExamPredictionsScreen} options={{ title: 'Predictions' }} />
           <Stack.Screen name="ExamFocus" component={ExamFocusScreen} options={{ title: 'Focus areas' }} />
