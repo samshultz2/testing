@@ -405,7 +405,7 @@ TEMPLATE_DATA = {
     'results.analytics_trends', 'results.at_risk_watchlist', 'results.aspiration_hub',
     'results.readiness_funnel', 'results.waec_broadsheet', 'results.waec_analytics',
     'results.predictions_dashboard', 'results.focus_areas', 'results.student_predictions',
-    'results.student_action_plan', 'results.student_report',
+    'results.student_action_plan',
     # Mock JAMB / Mock WAEC (staff side)
     'mock_jamb.index', 'mock_jamb.view_exam', 'mock_jamb.subject_analysis', 'mock_jamb.student_progress',
     'mock_jamb.analytics', 'mock_jamb.deep', 'mock_jamb.trends', 'mock_jamb.items', 'mock_jamb.mastery',

@@ -63,6 +63,7 @@ registerRoutes([
   [/^\/results\/predictions\/?(\?|$)/, 'ExamPredictions'],
   [/^\/results\/predictions\/focus\/?(\?|$)/, 'ExamFocus'],
   [/^\/results\/predictions\/student\/\d+\/?(\?|$)/, 'ExamPrediction'],
+  [/^\/results\/student\/\d+\/report\/?(\?|$)/, 'ExamReport'],
   [/^\/results\/cutoffs\/?(\?|$)/, 'ExamCutoffs'],
   [/^\/results\/subject-enrolment\/?(\?|$)/, 'SubjectEnrolment'],
   [/^\/results\/waec\/broadsheet\/?(\?|$)/, 'WaecBroadsheet'],

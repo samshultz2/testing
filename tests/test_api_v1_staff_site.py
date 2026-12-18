@@ -776,3 +776,29 @@ def test_site_settings_pages_through_the_app(client, school, app):
     assert r.get_json()['ok']
     n = client.get('/api/v1/staff/site/settings/notifications', headers=h).get_json()
     assert n['prefs']['inapp'] is True and n['prefs']['push'] is False
+
+
+def test_site_student_exam_report(client, school, app):
+    """A student's exam report answers the app as JSON (WAEC years with
+    credits, JAMB, readiness, the missing-results prompts); a clerk without
+    the external-exams module is refused."""
+    h = _hdr(client, 'sapp_admin')
+    with app.app_context():
+        from models import db, Student, WAECResult
+        st = Student(student_id='ER001', first_name='Esi', surname='Report', gender='Female')
+        db.session.add(st); db.session.flush()
+        for subj, g in (('English Language', 'B2'), ('Mathematics', 'C4'), ('Biology', 'F9')):
+            db.session.add(WAECResult(student_id=st.id, exam_year=2025, subject=subj, grade=g))
+        db.session.commit()
+        sid = st.id
+    r = client.get('/api/v1/staff/site/results/student/%d/report' % sid, headers=h)
+    assert r.status_code == 200, r.status_code
+    d = r.get_json()
+    assert d['page'] == 'exam_report' and d['student']['name'] == 'Report Esi'
+    w = d['waec_years'][0]
+    assert w['year'] == 2025 and w['credits'] == 2 and len(w['rows']) == 3
+    assert 'readiness' in d and 'admission' in d and isinstance(d['junior_sittings'], list)
+    assert all('can_add' in m and m['url'].startswith('/results/') for m in d['missing'])
+    assert d['urls']['profile'] == '/students/%d' % sid
+    r = client.get('/api/v1/staff/site/results/student/%d/report' % sid, headers=_hdr(client, 'sapp_clerk'))
+    assert r.status_code in (302, 403) or not (r.get_json() or {}).get('page')

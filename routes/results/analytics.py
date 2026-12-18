@@ -111,6 +111,75 @@ def subject_enrolment():
     })
 
 
+def _er_plain(v, depth=0):
+    """Exam-report values (dicts, rows, dates, decimals) as plain JSON."""
+    import datetime as _dtm
+    from decimal import Decimal as _Dec
+    if depth > 8:
+        return None
+    if v is None or isinstance(v, (bool, int, float, str)):
+        return v
+    if isinstance(v, _Dec):
+        return float(v)
+    if isinstance(v, (_dtm.date, _dtm.datetime)):
+        return v.strftime('%d %b %Y')
+    if isinstance(v, dict):
+        return {str(k): _er_plain(x, depth + 1) for k, x in v.items() if k != 'scheme'}
+    if isinstance(v, (list, tuple, set)):
+        return [_er_plain(x, depth + 1) for x in v]
+    if hasattr(v, 'subject') and hasattr(v, 'grade'):   # a result row
+        return {'subject': v.subject, 'grade': v.grade,
+                'score': float(v.score) if getattr(v, 'score', None) is not None else None}
+    return str(v)
+
+
+def _exam_report_json(student, ctx, can_add):
+    """The consolidated exam report for the staff app."""
+    def years(rows):
+        return [{'year': y, 'credits': d['credits'], 'distinctions': d['distinctions'],
+                 'rows': [{'subject': r.subject, 'grade': r.grade} for r in d['rows']]} for y, d in rows]
+    sittings = []
+    for sit in ctx.get('junior_sittings') or []:
+        sc, x = sit['scheme'], sit['s']
+        rows = []
+        for r in x.get('results') or []:
+            band = sc.band_for_grade(r.grade) or {}
+            rows.append({'subject': r.subject, 'grade': r.grade, 'kind': sc.kind_of(r.grade),
+                         'score': round(float(r.score), 1) if r.score is not None else None,
+                         'label': band.get('label', '') if isinstance(band, dict) else ''})
+        summ = {k: _er_plain(x.get(k)) for k in ('position', 'cohort', 'credits', 'distinctions', 'avg_pct',
+                                                  'total', 'core_credits', 'exam_number')}
+        sittings.append({'level': sit['level'], 'body': sit['body'], 'year': sit['year'], 'name': sit['name'],
+                         'level_label': sit.get('level_label'), 'summary': summ, 'results': rows,
+                         'next': _er_plain(sit.get('next'))})
+    return _render({
+        'page': 'exam_report',
+        'student': {'id': student.id, 'name': student.full_name, 'student_id': student.student_id,
+                    'gender': student.gender, 'stream': student.stream, 'is_graduated': bool(student.is_graduated),
+                    'photo_url': __import__('utils.student_photo', fromlist=['x']).photo_src(student) or None},
+        'sss3_view': ctx['sss3_view'], 'exam_level': ctx['exam_level'], 'exam_year': ctx['exam_year'],
+        'missing': [dict(m, can_add=can_add(m['sub'])) for m in ctx['missing']],
+        'waec_years': years(ctx['waec_years']), 'neco_years': years(ctx['neco_years']),
+        'jamb': _er_plain(ctx['jamb_list']), 'mock_progress': _er_plain(ctx['mock_progress']),
+        'prediction': _er_plain(ctx['prediction']), 'admission': _er_plain(ctx['admission']),
+        'readiness': _er_plain(ctx['readiness']), 'jamb_combo': _er_plain(ctx['jamb_combo']),
+        'standing': _er_plain(ctx['standing']), 'aspiration': _er_plain(ctx['aspiration']),
+        'recommendations': _er_plain(ctx['recommendations']), 'subject_diag': _er_plain(ctx['subject_diag']),
+        'junior_sittings': sittings,
+        'generated': _date.today().strftime('%d %b %Y'),
+        'urls': {'print': url_for('results.student_report', student_id=student.id),
+                 'profile': url_for('main.view_student', student_id=student.id)},
+    })
+
+
+def _er_can_add(sub):
+    try:
+        from utils.access_control import subsection_level, is_read_only
+        return subsection_level('external_exams', sub) == 'edit' and not is_read_only()
+    except Exception:
+        return True
+
+
 @results_bp.route('/student/<int:student_id>/report')
 @login_required
 def student_report(student_id):
@@ -222,6 +291,12 @@ def student_report(student_id):
         sss3_view = bool(waec or neco or jamb or mock_rows) or exam_level == 'sss3' or (
             exam_level is None and (student.is_graduated or not junior_sittings))
     if not sss3_view:
+        if _wants_json():
+            return _exam_report_json(student, dict(
+                sss3_view=False, exam_level=exam_level, junior_sittings=junior_sittings, missing=missing,
+                exam_year=exam_year, waec_years=[], neco_years=[], jamb_list=[], mock_progress=[],
+                prediction=None, admission=None, readiness=None, jamb_combo=None, standing=None,
+                aspiration=None, recommendations=None, subject_diag=None), _er_can_add)
         return render_template('results/student_report.html', student=student,
             sss3_view=False, exam_level=exam_level, junior_sittings=junior_sittings,
             missing=missing, exam_year=exam_year,
@@ -267,6 +342,13 @@ def student_report(student_id):
     except Exception:
         aspiration = recommendations = subject_diag = None
 
+    if _wants_json():
+        return _exam_report_json(student, dict(
+            waec_years=waec_years, neco_years=neco_years, jamb_list=jamb_list, mock_progress=mock_progress,
+            prediction=prediction, admission=admission, readiness=readiness, jamb_combo=jamb_combo,
+            standing=standing, aspiration=aspiration, recommendations=recommendations,
+            subject_diag=subject_diag, sss3_view=True, exam_level=exam_level,
+            junior_sittings=junior_sittings, missing=missing, exam_year=exam_year), _er_can_add)
     return render_template('results/student_report.html',
         student=student,
         waec_years=waec_years,

@@ -38,6 +38,7 @@ import BulkEntryScreen from './src/screens/results/BulkEntryScreen';
 import { ScoreImportScreen, ScoreImportsScreen } from './src/screens/results/ImportScreens';
 import { ExamHallPlanScreen, ExamHallsScreen } from './src/screens/exams/HallScreens';
 import { AnalyticsHubScreen, ExamAspirationsScreen, ExamByClassScreen, ExamCutoffsScreen, ExamFocusScreen, ExamInsightsScreen, ExamPredictionScreen, ExamPredictionsScreen, ExamReadinessScreen, ExamTrendsScreen, ExamWatchlistScreen, SubjectEnrolmentScreen, WaecBroadsheetScreen } from './src/screens/exams/AnalyticsScreens';
+import { ExamReportScreen } from './src/screens/exams/ExamReportScreen';
 import { MockDeepScreen, MockHubScreen, MockItemsScreen, MockJambAnalyticsScreen, MockJambExamScreen, MockJambStudentScreen, MockMasteryScreen, MockTrendsScreen, MockValidationScreen, MockWaecAnalyticsScreen, MockWaecBroadsheetScreen, MockWaecExamScreen, MockWaecStudentScreen, MockWaecSubjectScreen } from './src/screens/exams/MockScreens';
 import { AdmApplicantScreen, AdmApplicantsScreen, AdmDashboardScreen, AdmFormScreen } from './src/screens/admin/AdmissionsScreens';
 import { AlumniAnalyticsScreen, AlumniScreen, DocChecksScreen, GraduateCompareScreen, GraduateProfileScreen, GraduatesScreen, GraduateSss3Screen, PromoHistoryScreen, PromoHomeScreen, PromoProcessScreen, PromoRuleFormScreen, PromoRulesScreen } from './src/screens/admin/PromotionScreens';
@@ -195,6 +196,7 @@ function Root() {
           <Stack.Screen name="ExamPredictions" component={ExamPredictionsScreen} options={{ title: 'Predictions' }} />
           <Stack.Screen name="ExamFocus" component={ExamFocusScreen} options={{ title: 'Focus areas' }} />
           <Stack.Screen name="ExamPrediction" component={ExamPredictionScreen} options={{ title: 'Student outlook' }} />
+          <Stack.Screen name="ExamReport" component={ExamReportScreen} options={{ title: 'Exam report' }} />
           <Stack.Screen name="ExamCutoffs" component={ExamCutoffsScreen} options={{ title: 'Cut-off marks' }} />
           <Stack.Screen name="SubjectEnrolment" component={SubjectEnrolmentScreen} options={{ title: 'Subject entries' }} />
           <Stack.Screen name="WaecBroadsheet" component={WaecBroadsheetScreen} options={{ title: 'WAEC broadsheet' }} />
