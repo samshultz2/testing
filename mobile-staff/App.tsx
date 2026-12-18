@@ -42,6 +42,7 @@ import { ExamReportScreen } from './src/screens/exams/ExamReportScreen';
 import { MockDeepScreen, MockHubScreen, MockItemsScreen, MockJambAnalyticsScreen, MockJambExamScreen, MockJambStudentScreen, MockMasteryScreen, MockTrendsScreen, MockValidationScreen, MockWaecAnalyticsScreen, MockWaecBroadsheetScreen, MockWaecExamScreen, MockWaecStudentScreen, MockWaecSubjectScreen } from './src/screens/exams/MockScreens';
 import { PdfOptionsScreen } from './src/screens/PdfOptionsScreen';
 import { BroadsheetPrintScreen } from './src/screens/exams/BroadsheetPrintScreen';
+import { GradeBreakdownExportScreen, GradeBreakdownScreen, GradeDistEditScreen, GradeDistImportScreen, GradeDistManageScreen } from './src/screens/exams/GradeBreakdownScreens';
 import { MockExamFormScreen, MockJambEntryScreen, MockToTermScreen, MockWaecEntryHubScreen, MockWaecGridScreen, MockWaecPasteScreen, MockWaecStudentEntryScreen } from './src/screens/exams/MockEntryScreens';
 import { BoardAnalyticsScreen, ExamImportScreen, ExamQuickScreen, ExamReadScreen } from './src/screens/exams/ExamToolsScreens';
 import { AdmApplicantScreen, AdmApplicantsScreen, AdmDashboardScreen, AdmFormScreen } from './src/screens/admin/AdmissionsScreens';
@@ -346,6 +347,11 @@ function Root() {
           <Stack.Screen name="MockExamForm" component={MockExamFormScreen} options={{ title: 'Mock exam' }} />
           <Stack.Screen name="MockJambEntry" component={MockJambEntryScreen} options={{ title: 'Enter Mock JAMB scores' }} />
           <Stack.Screen name="BroadsheetPrint" component={BroadsheetPrintScreen} options={{ title: 'Print broadsheet' }} />
+          <Stack.Screen name="GradeBreakdown" component={GradeBreakdownScreen} options={{ title: 'Grade breakdown' }} />
+          <Stack.Screen name="GradeBreakdownExport" component={GradeBreakdownExportScreen} options={{ title: 'Export' }} />
+          <Stack.Screen name="GradeDistImport" component={GradeDistImportScreen} options={{ title: 'Import branch report' }} />
+          <Stack.Screen name="GradeDistEdit" component={GradeDistEditScreen} options={{ title: 'Edit branch report' }} />
+          <Stack.Screen name="GradeDistManage" component={GradeDistManageScreen} options={{ title: 'Imported reports' }} />
           <Stack.Screen name="PdfOptions" component={PdfOptionsScreen} options={{ title: 'Print options' }} />
           <Stack.Screen name="MockWaecGrid" component={MockWaecGridScreen} options={{ title: 'Grid entry' }} />
           <Stack.Screen name="MockWaecEntryHub" component={MockWaecEntryHubScreen} options={{ title: 'Enter by student' }} />

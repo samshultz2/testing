@@ -37,6 +37,7 @@ const LINKS: [string, string, IconName, string][] = [
   ['Insights', 'ExamInsights', 'bulb', `${R}/analytics/insights`],
   ['Aspirations', 'ExamAspirations', 'flag', `${R}/analytics/aspirations`],
   ['WAEC broadsheet', 'WaecBroadsheet', 'grid', `${R}/waec/broadsheet`],
+  ['Grade breakdown', 'GradeBreakdown', 'pie-chart', `${R}/subject-branch-breakdown`],
   ['Cut-off marks', 'ExamCutoffs', 'ribbon', `${R}/cutoffs`],
   ['Subject entries', 'SubjectEnrolment', 'list', `${R}/subject-enrolment`],
 ];

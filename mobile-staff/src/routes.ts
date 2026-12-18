@@ -54,6 +54,10 @@ registerRoutes([
   // exam hall allocator
   // exam analytics
   [/^\/results\/analytics\/?(\?|$)/, 'AnalyticsHub'],
+  [/^\/results\/subject-branch-breakdown\/?(\?|$)/, 'GradeBreakdown'],
+  [/^\/results\/subject-branch-breakdown\/import\/?(\?|$)/, 'GradeDistImport'],
+  [/^\/results\/subject-branch-breakdown\/import\/edit\/?(\?|$)/, 'GradeDistEdit'],
+  [/^\/results\/subject-branch-breakdown\/imports\/?(\?|$)/, 'GradeDistManage'],
   [/^\/results\/analytics\/trends\/?(\?|$)/, 'ExamTrends'],
   [/^\/results\/analytics\/by-class\/?(\?|$)/, 'ExamByClass'],
   [/^\/results\/analytics\/watchlist\/?(\?|$)/, 'ExamWatchlist'],

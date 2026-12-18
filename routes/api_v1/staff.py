@@ -435,6 +435,9 @@ TEMPLATE_DATA = {
     # PDF print options (the website's preview page: paper, layout, names, switches)
     'mock_waec.broadsheet_print', 'mock_waec.broadsheet_blank', 'mock_waec.result_slips_all', 'mock_waec.result_slip',
     'mock_jamb.result_slips_all', 'mock_jamb.result_slip',
+    # Grade breakdown by subject and branch, and the branch summary sheets imported into it
+    'results.subject_branch_breakdown', 'results.grade_distribution_import', 'results.grade_distribution_manage',
+    'results.grade_distribution_edit',
     # WAEC / NECO / JAMB entry tools: quick entry, paste, photo scan, file import
     'results.waec_quick_entry', 'results.neco_quick_entry', 'results.paste_waec', 'results.paste_neco',
     'results.scan_waec', 'results.scan_neco', 'results.paste_jamb', 'results.scan_jamb',
@@ -692,6 +695,7 @@ MENU = [
     ('Results analysis', [
         ('exam_analytics', 'Exam analytics', 'WAEC, NECO and JAMB: charts, trends, classes, scorecard', 'analytics', 'results.analytics_hub', '/results/analytics'),
         ('exam_trends', 'Exam trends', 'Year on year, any two years compared', 'trending-up', 'results.analytics_trends', '/results/analytics/trends'),
+        ('grade_breakdown', 'Grade breakdown', 'By subject and branch: WAEC, JAMB and the mocks', 'pie-chart', 'results.subject_branch_breakdown', '/results/subject-branch-breakdown'),
         ('exam_watchlist', 'Watchlist & readiness', 'SSS3 candidates off track for admission', 'eye', 'results.at_risk_watchlist', '/results/analytics/watchlist'),
         ('exam_predictions', 'Predictions', 'Projected JAMB and WAEC for every candidate', 'sparkles', 'results.predictions_dashboard', '/results/predictions'),
         ('analytics', 'Class analytics', 'Hardest subjects, students who need help', 'bar-chart', 'subjects.analytics_dashboard', '/subjects/analytics'),

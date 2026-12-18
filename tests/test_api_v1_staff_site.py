@@ -1148,3 +1148,54 @@ def test_site_generator_setup_through_the_app(client, school, app):
                 c.day_separation_exempt = saved_exempt[c.id]
         db.session.commit()
         assert GenPeriodPlacementRule.query.filter_by(name='Bio first').count() == 1
+
+
+def test_site_grade_breakdown_through_the_app(client, school, app):
+    """The Grade breakdown report and its branch imports from the app: the
+    report as JSON, a pasted branch report read into the review step, saved,
+    listed, opened for editing and deleted; the export previews as a PDF."""
+    import uuid
+    from models import db, Branch, BranchGradeDistribution
+    h = _hdr(client, 'sapp_admin')
+    with app.app_context():
+        b = Branch(name='App GD Branch', code=uuid.uuid4().hex[:8].upper())
+        db.session.add(b); db.session.commit()
+        bid = b.id
+    S = '/api/v1/staff/site'
+    B = S + '/results/subject-branch-breakdown'
+    yr = 2091
+    form = client.get(B + '/import?exam=waec', headers=h).get_json()
+    assert form['stage'] == 'form' and any(x['id'] == bid for x in form['branches']) and 'A1' in form['ai_prompt']
+    text = 'Subject\tSAT\tA1\tB2\tB3\tC4\tC5\tC6\tD7\tE8\tF9\nMathematics\t10\t2\t2\t1\t1\t1\t1\t1\t1\t0\nEnglish\t8\t1\t1\t1\t1\t1\t1\t1\t1\t0'
+    rv = client.post(B + '/import?exam=waec', headers=h, data={'branch_id': bid, 'method': 'paste', 'exam_year': yr, 'data': text}).get_json()
+    assert rv['ok'] and rv['stage'] == 'review' and rv['branch']['id'] == bid and rv['period']['exam_year'] == yr
+    subs = {r['subject']: r for r in rv['rows']}
+    assert subs['Mathematics']['candidates'] == 10 and subs['Mathematics']['counts']['A1'] == 2
+    fields = {'exam': 'waec', 'branch_id': bid, 'exam_year': yr, 'source': 'paste',
+              'subject[]': ['Mathematics', 'English Language'], 'candidates[]': ['10', '8']}
+    for i, r in enumerate([subs['Mathematics'], subs.get('English Language') or subs.get('English')]):
+        for g, n in r['counts'].items():
+            fields['band_%d_%s' % (i, g)] = str(n)
+    fields['band_0_A1'] = '3'; fields['band_0_F9'] = ''; fields['band_0_B2'] = '1'
+    saved = client.post(B + '/import/save', headers=h, data=fields).get_json()
+    assert saved['ok'] and 'year=%d' % yr in saved['redirect']
+    with app.app_context():
+        row = BranchGradeDistribution.query.filter_by(branch_id=bid, exam='waec', exam_year=yr, subject='Mathematics').one()
+        assert row.counts()['A1'] == 3
+    rep = client.get(B + '?exam=waec&year=%d' % yr, headers=h).get_json()
+    R = rep['result']
+    assert 'App GD Branch' in R['branches'] and R['table']['Mathematics']['App GD Branch']['uploaded']
+    assert rep['gb_sections'] and rep['gb_columns'] and R['ranking'][0]['branch']
+    batches = client.get(B + '/imports?exam=waec', headers=h).get_json()['batches']
+    mine = [x for x in batches if x['branch_id'] == bid and x['exam_year'] == yr]
+    assert mine and mine[0]['n_subjects'] == 2 and mine[0]['total_candidates'] == 18
+    ed = client.get(B + '/import/edit?exam=waec&branch_id=%d&exam_year=%d' % (bid, yr), headers=h).get_json()
+    assert ed['stage'] == 'review' and ed['editing'] and len(ed['rows']) == 2
+    P = '/api/v1/staff/site-preview/results/subject-branch-breakdown/export.pdf'
+    info = client.get(P + '?exam=waec&year=%d&size=s&sections=hero,subjects&cols=n,rate&subject=Mathematics&_pv_info=1' % yr, headers=h).get_json()
+    assert info['ok'] and info['pages'] >= 1
+    x = client.get(S + '/results/subject-branch-breakdown/export.xlsx?exam=waec&year=%d' % yr, headers=h)
+    assert x.status_code == 200 and x.data[:2] == b'PK'
+    assert client.post(B + '/import/delete', headers=h, data={'exam': 'waec', 'branch_id': bid, 'exam_year': yr}).get_json()['ok']
+    with app.app_context():
+        assert BranchGradeDistribution.query.filter_by(branch_id=bid, exam_year=yr).count() == 0
