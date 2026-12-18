@@ -1,5 +1,6 @@
 """
-Scan a school calendar (Word .docx or an image/PDF) into draft calendar events.
+Scan a school calendar (Word .docx, an image/PDF, or an .ics calendar file
+exported from Google/Outlook/Apple Calendar) into draft calendar events.
 
 Word docs are parsed by table structure (Week | Activity | Dates), pairing each
 activity with its date. Images/PDFs go through Tesseract OCR and are parsed
@@ -143,6 +144,60 @@ def parse_image(file_bytes, filename=''):
     else:
         text = extract_text(file_bytes)
     return parse_text(text)
+
+
+def _ics_unfold(text):
+    # RFC 5545: a line starting with a space/tab continues the previous one.
+    return re.sub(r'\r?\n[ \t]', '', text)
+
+
+def _ics_unescape(v):
+    return (v.replace('\\n', ' ').replace('\\N', ' ').replace('\\,', ',')
+             .replace('\\;', ';').replace('\\\\', '\\')).strip()
+
+
+def _ics_date(v):
+    m = re.match(r'(\d{4})(\d{2})(\d{2})', v or '')
+    if not m:
+        return None
+    try:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return None
+
+
+def parse_ics(file_bytes):
+    """Events from an iCalendar (.ics) file. All-day DTEND is exclusive, so
+    a one-day event ends the day before it says."""
+    from datetime import timedelta
+    try:
+        text = file_bytes.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        text = file_bytes.decode('latin-1')
+    events = []
+    for block in re.findall(r'BEGIN:VEVENT(.*?)END:VEVENT', _ics_unfold(text), re.S):
+        props = {}
+        for line in block.splitlines():
+            if ':' not in line:
+                continue
+            key, val = line.split(':', 1)
+            name = key.split(';', 1)[0].upper()
+            props.setdefault(name, (key.upper(), val))
+        start_key, start_val = props.get('DTSTART', ('', ''))
+        start = _ics_date(start_val)
+        title = _ics_unescape(props.get('SUMMARY', ('', ''))[1])
+        if not (start and title):
+            continue
+        end = _ics_date(props.get('DTEND', ('', ''))[1])
+        all_day = 'VALUE=DATE' in start_key or len(start_val.strip()) == 8
+        if end and all_day:
+            end = end - timedelta(days=1)
+        if end and end <= start:
+            end = None
+        cat = _ics_unescape(props.get('CATEGORIES', ('', ''))[1]).split(',')[0].strip()
+        events.append({'start_date': start, 'end_date': end, 'title': title[:200],
+                       'category': _infer_category(f'{cat} {title}')})
+    return _dedupe(events)
 
 
 def _dedupe(events):

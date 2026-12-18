@@ -347,10 +347,10 @@ function Import({ d, notify }) {
                onDrop={(e) => { e.preventDefault(); setDrag(false); pick(e.dataTransfer.files[0]); }}>
         <span className="ev-drop-ic"><i className={'fas ' + (busy ? 'fa-spinner fa-spin' : 'fa-wand-magic-sparkles')} aria-hidden="true" /></span>
         <h3>{busy ? `Reading ${file ? file.name : 'the file'}…` : 'Drop the calendar here'}</h3>
-        <p>A Word document (.docx), a PDF, or a clear photo of the printed calendar. You’ll check every date before anything is added.</p>
+        <p>A Word document (.docx), a PDF, a clear photo of the printed calendar, or an .ics file exported from Google, Outlook or Apple Calendar. You’ll check every date before anything is added.</p>
         <button type="button" className="rs-btn primary" disabled={busy} onClick={() => ref.current && ref.current.click()}>
           <i className="fas fa-folder-open" aria-hidden="true" /> Choose a file</button>
-        <input ref={ref} type="file" hidden accept=".docx,image/*,.pdf" onChange={(e) => pick(e.target.files[0])} />
+        <input ref={ref} type="file" hidden accept=".docx,image/*,.pdf,.ics,text/calendar" onChange={(e) => pick(e.target.files[0])} />
         <small className="cm-mute">Best results: a Word table of Week / Activity / Dates, or a straight, well-lit photo.</small>
       </section>
     </div>

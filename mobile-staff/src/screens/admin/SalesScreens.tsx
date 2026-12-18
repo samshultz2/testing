@@ -761,6 +761,12 @@ export function SalesSupplierScreen({ navigation, route }: any) {
               canWrite(d, 'purchasing_edit') && { icon: 'create-outline', label: 'Edit supplier', onPress: () => setF({ ...sp }) },
               canWrite(d, 'purchasing_pay') && { icon: 'cash-outline', label: 'Record a payment', onPress: () => setPay({ amount: st.outstanding ? String(st.outstanding) : '', method: d.methods?.[0] || 'Cash', reference: '', note: '', po_id: '' }) },
               canWrite(d, 'purchasing_create') && { icon: 'document-text-outline', label: 'New purchase order', onPress: () => navigation.navigate('SalesPurchases', { url: d.urls.purchases, newFor: sp.id }) },
+              canWrite(d, 'purchasing_edit') && sp.archive_url && { icon: 'archive-outline', label: 'Remove from supplier list', danger: true, onPress: async () => {
+                if (!(await confirm(`Remove ${sp.company_name}?`, 'They come off the supplier list. Their orders and payments stay on record.', 'Remove'))) return;
+                const r = await act(sp.archive_url, {});
+                notify(r.ok ? 'success' : 'error', r.ok ? r.message || 'Supplier removed.' : r.error);
+                if (r.ok) navigation.goBack();
+              } },
             ]} />} />
           {banner}
           <Tiles items={[
@@ -991,13 +997,23 @@ export function SalesPromosScreen({ navigation, route }: any) {
                   sub={[x.description, x.category ? `${x.category} only` : '', x.min_purchase ? `min ${naira(x.min_purchase)}` : '', x.expires_on ? `until ${x.expires_on}` : '',
                     `used ${x.used_count}${x.usage_limit ? ` of ${x.usage_limit}` : ''}`].filter(Boolean).join(' · ')}
                   right={w ? (
-                    <Pressable accessibilityRole="switch" accessibilityState={{ checked: x.is_active }} onPress={() => run(x.toggle_url, {})}>
-                      <Pill text={x.is_active ? 'On' : 'Off'} tint={x.is_active ? 'green' : 'slate'} />
-                    </Pressable>) : <Pill text={x.is_active ? 'On' : 'Off'} tint={x.is_active ? 'green' : 'slate'} />} />
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                      <Pressable accessibilityRole="switch" accessibilityLabel={`${x.code} on`} accessibilityState={{ checked: x.is_active }} onPress={() => run(x.toggle_url, {})} style={{ marginRight: 4 }}>
+                        <Pill text={x.is_active ? 'On' : 'Off'} tint={x.is_active ? 'green' : 'slate'} />
+                      </Pressable>
+                      <ActionMenu title={x.code} items={[
+                        x.edit_url && { icon: 'create-outline', label: 'Edit', onPress: () => setF({ id: x.id, edit_url: x.edit_url, code: x.code, kind: x.kind, value: String(x.value ?? ''), description: x.description || '',
+                          min_purchase: x.min_purchase ? String(x.min_purchase) : '', category: x.category || '', expires_on: x.expires_on || '', usage_limit: x.usage_limit != null ? String(x.usage_limit) : '' }) },
+                        { icon: x.is_active ? 'pause-circle-outline' : 'play-circle-outline', label: x.is_active ? 'Turn off' : 'Turn on', onPress: () => run(x.toggle_url, {}) },
+                        x.delete_url && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: async () => {
+                          if (await confirm(`Delete ${x.code}?`, 'Cashiers can no longer use it. Past sales keep their discount.', 'Delete')) run(x.delete_url, {});
+                        } },
+                      ]} />
+                    </View>) : <Pill text={x.is_active ? 'On' : 'Off'} tint={x.is_active ? 'green' : 'slate'} />} />
               ))}
             </View>
           )}
-          <Sheet open={!!f} title="New promo code" onClose={() => setF(null)}>
+          <Sheet open={!!f} title={f?.id ? `Edit ${f.code}` : 'New promo code'} onClose={() => setF(null)}>
             {f ? (
               <>
                 <Field label="Code" value={f.code} autoCapitalize="characters" onChangeText={(v) => setF({ ...f, code: v.toUpperCase().replace(/\s/g, '') })} placeholder="e.g. BACK10" />
@@ -1008,7 +1024,10 @@ export function SalesPromosScreen({ navigation, route }: any) {
                   b={<Field label="Times it can be used" value={f.usage_limit} keyboardType="number-pad" onChangeText={(v) => setF({ ...f, usage_limit: int(v) })} placeholder="No limit" />} />
                 <Select label="Only for a category" value={f.category} blank="Everything" options={(d.categories || []).map((c: string) => ({ value: c, label: c }))} onChange={(v) => setF({ ...f, category: v })} />
                 <DateParts label="Expires (optional)" value={f.expires_on} onChange={(v) => setF({ ...f, expires_on: v })} fromYear={yr} toYear={yr + 2} />
-                <Button title="Create code" icon="checkmark" disabled={!f.code || !Number(f.value)} onPress={async () => { if (await run(d.add_url, f)) setF(null); }} />
+                <Button title={f.id ? 'Save changes' : 'Create code'} icon="checkmark" disabled={!f.code || !Number(f.value)} onPress={async () => {
+                  const { id, edit_url, ...fields } = f;
+                  if (await run(id ? edit_url : d.add_url, fields)) setF(null);
+                }} />
               </>
             ) : null}
           </Sheet>
@@ -1196,8 +1215,12 @@ function AssetForm({ f, setF, d, onSave }: { f: any; setF: (f: any) => void; d: 
           <Select label="Category" value={f.category} options={(d.categories || []).map((c: string) => ({ value: c, label: c }))} onChange={set('category')} />
           {!f.id ? (
             <>
-              <F2 a={<Field label="Quantity" value={str(f.quantity)} keyboardType="number-pad" onChangeText={set('quantity', int)} />}
-                b={<Select label="Status" value={f.status} options={(d.statuses || []).filter((x: string) => x !== 'Disposed').map((c: string) => ({ value: c, label: c }))} onChange={set('status')} />} />
+              <Check label="Track each item separately" sub="For laptops, projectors, vehicles: each gets its own tag, serial, place and history. Can't be changed later."
+                value={!!f.is_individually_tracked} onChange={(v) => setF({ ...f, is_individually_tracked: v })} />
+              {f.is_individually_tracked ? <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 10 }}>You add the units on the asset's page after saving.</Text> : (
+                <F2 a={<Field label="Quantity" value={str(f.quantity)} keyboardType="number-pad" onChangeText={set('quantity', int)} />}
+                  b={<Select label="Status" value={f.status} options={(d.statuses || []).filter((x: string) => x !== 'Disposed').map((c: string) => ({ value: c, label: c }))} onChange={set('status')} />} />
+              )}
               <F2 a={<Field label="Where" value={str(f.location)} onChangeText={set('location')} placeholder="e.g. ICT lab" />} b={<Field label="In the care of" value={str(f.custodian)} onChangeText={set('custodian')} />} />
             </>
           ) : null}
@@ -1238,8 +1261,17 @@ export function SalesAssetsScreen({ navigation, route }: any) {
   const [f, setF] = useState<any>(null);
   const [sheet, setSheet] = useState<any>(null);
   const [extra, setExtra] = useState<any>({});
+  const [sel, setSel] = useState<number[] | null>(null);
+  const [bulk, setBulk] = useState<any>(null);
   const timer = useRef<any>(null);
   const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v }), 400); };
+  const toggleSel = (id: number) => setSel((x) => (x ? (x.includes(id) ? x.filter((y) => y !== id) : [...x, id]) : [id]));
+  const doBulk = async () => {
+    const { kind, ...fields } = bulk;
+    const url = { transfer: d.bulk_transfer_url, assign: d.bulk_assign_url, dispose: d.bulk_dispose_url, delete: d.bulk_delete_url }[kind as string];
+    if (kind === 'delete' && !(await confirm(`Delete ${sel!.length} asset record${sel!.length === 1 ? '' : 's'}?`, 'The records and their history go for good. Dispose them instead to keep the history.', 'Delete'))) return;
+    if (await run(url, { ...fields, asset_ids: sel })) { setBulk(null); setSel(null); }
+  };
   const loadExtra = async (k: string, url: string) => {
     try { const r = await api.site(url); setExtra((e: any) => ({ ...e, [k]: r })); } catch (e: any) { notify('error', e?.message || 'Could not load.'); }
   };
@@ -1252,7 +1284,8 @@ export function SalesAssetsScreen({ navigation, route }: any) {
   const save = async (x: any) => {
     const fields: any = {};
     ASSET_FIELDS.forEach((k) => { if (x[k] !== undefined && x[k] !== null) fields[k] = x[k]; });
-    if (!x.id) Object.assign(fields, { quantity: x.quantity, status: x.status, location: x.location, custodian: x.custodian });
+    if (!x.id) Object.assign(fields, x.is_individually_tracked ? { is_individually_tracked: 'on', location: x.location, custodian: x.custodian }
+      : { quantity: x.quantity, status: x.status, location: x.location, custodian: x.custodian });
     if (await run(x.id ? x.edit_url : d.add_url, fields)) setF(null);
   };
   const doSheet = async () => {
@@ -1262,14 +1295,22 @@ export function SalesAssetsScreen({ navigation, route }: any) {
     if (await run(url, fields)) { setSheet(null); if (tab === 'loans') loadExtra('loans', d.loans_url); }
   };
   return (
-    <PageView p={p}>{() => {
+    <PageView p={p} footer={sel && tab === 'register' ? () => (
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Button title="Cancel" kind="ghost" onPress={() => setSel(null)} />
+        <Button title={sel.length ? `Act on ${sel.length} selected` : 'Tick assets above'} icon="layers-outline" style={{ flex: 1 }} disabled={!sel.length}
+          onPress={() => setBulk({ kind: 'transfer', location: '', custodian: '', note: '', disposal_amount: '', disposal_note: '', method: 'Cash', disposed_on: '' })} />
+      </View>
+    ) : undefined}>{() => {
       const list = d.assets || [];
       const sm = d.summary || {};
+      const pickable = list.filter((a: any) => !a.is_disposed);
       return (
         <>
           <Head title="Fixed assets" sub={`${sm.count ?? list.length} records · ${sm.quantity ?? 0} items`}
             right={<ActionMenu items={[
               canWrite(d, 'assets_create') && { icon: 'add-circle-outline', label: 'Register an asset', onPress: () => setF({ name: '', category: d.categories?.[0], quantity: '1', status: 'In Use', location: '', custodian: '' }) },
+              canWrite(d, 'assets_bulk') && tab === 'register' && pickable.length > 1 && !sel && { icon: 'checkbox-outline', label: 'Select several', onPress: () => setSel([]) },
               canWrite(d, 'assets_export') && { icon: 'download-outline', label: 'Asset register (Excel)', onPress: () => download(d.export_url, 'Asset register') },
             ]} />} />
           <SalesNav navigation={navigation} here="assets" d={d} />
@@ -1288,15 +1329,24 @@ export function SalesAssetsScreen({ navigation, route }: any) {
               <F2 a={<Select label="Section" value={d.section} blank="All" options={(d.sections || []).map((x: any) => ({ value: x.key, label: x.label }))} onChange={(v) => p.go({ section: v })} />}
                 b={<Select label="Class" value={d.class_id} blank="All" options={(d.classes || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ class_id: v })} />} />
               {sm.total_cost ? <Tiles items={[{ label: 'Cost', value: n0(sm.total_cost) }, { label: 'Book value now', value: n0(sm.total_book) }]} /> : null}
+              {sel ? (
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+                  <Text style={{ flex: 1, color: C.slate }}>{sel.length} of {pickable.length} ticked</Text>
+                  <Pressable hitSlop={8} onPress={() => setSel(sel.length === pickable.length ? [] : pickable.map((a: any) => a.id))}>
+                    <Text style={{ color: C.brand, fontWeight: '700' }}>{sel.length === pickable.length ? 'Untick all' : 'Tick all'}</Text>
+                  </Pressable>
+                </View>
+              ) : null}
               {!list.length ? <Blank icon="desktop-outline" title="No assets" text="Register furniture, computers, lab equipment and vehicles here." /> : (
                 <View style={s.card}>
                   {list.map((a: any, i: number) => (
                     <Line key={a.id} first={!i} title={`${a.name}${a.quantity > 1 ? ` × ${a.quantity}` : ''}`}
-                      sub={[a.category, a.location, a.custodian, a.class_name, a.asset_tag, a.on_loan_quantity ? `${a.on_loan_quantity} on loan` : '', a.maintenance_overdue ? 'service overdue' : ''].filter(Boolean).join(' · ')}
-                      onPress={() => navigation.push('SalesAsset', { url: a.detail_url, name: a.name })}
+                      lead={sel && !a.is_disposed ? <Icon name={sel.includes(a.id) ? 'checkbox' : 'square-outline'} size={22} color={sel.includes(a.id) ? C.brand : C.faint} /> : undefined}
+                      sub={[a.category, a.location, a.custodian, a.class_name, a.asset_tag, a.is_individually_tracked ? 'tracked by unit' : '', a.on_loan_quantity ? `${a.on_loan_quantity} on loan` : '', a.maintenance_overdue ? 'service overdue' : ''].filter(Boolean).join(' · ')}
+                      onPress={() => (sel ? (!a.is_disposed && toggleSel(a.id)) : navigation.push('SalesAsset', { url: a.detail_url, name: a.name }))}
                       right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                         <View style={{ marginRight: 4 }}><Pill text={a.status} tint={ASSET_TINT[a.status] || 'slate'} /></View>
-                        {!a.is_disposed ? <ActionMenu title={a.name} items={[
+                        {!a.is_disposed && !sel ? <ActionMenu title={a.name} items={[
                           canWrite(d, 'assets_edit') && { icon: 'create-outline', label: 'Edit', onPress: () => setF({ ...a }) },
                           canWrite(d, 'assets_edit') && { icon: 'location-outline', label: 'Move to another place', onPress: () => setSheet({ a, kind: 'transfer', location: a.location, custodian: a.custodian, note: '', reference: '' }) },
                           canWrite(d, 'assets_edit') && { icon: 'person-outline', label: 'Hand to someone', onPress: () => setSheet({ a, kind: 'assign', custodian: a.custodian, note: '', reference: '' }) },
@@ -1361,6 +1411,35 @@ export function SalesAssetsScreen({ navigation, route }: any) {
             )
           ) : null}
           <AssetForm f={f} setF={setF} d={d} onSave={save} />
+          <Sheet open={!!bulk} title={`${sel?.length || 0} asset${sel?.length === 1 ? '' : 's'} selected`} onClose={() => setBulk(null)}>
+            {bulk ? (
+              <>
+                <Seg value={bulk.kind} onChange={(v) => setBulk({ ...bulk, kind: v })} options={[
+                  { value: 'transfer', label: 'Move' }, { value: 'assign', label: 'Hand to' },
+                  { value: 'dispose', label: 'Dispose' }, { value: 'delete', label: 'Delete' },
+                ]} />
+                {list.some((a: any) => sel?.includes(a.id) && a.is_individually_tracked) && bulk.kind !== 'delete' ? (
+                  <Text style={{ color: C.warn, marginBottom: 10 }}>Assets tracked unit by unit are skipped — move or dispose their units from the asset's page.</Text>
+                ) : null}
+                {bulk.kind === 'transfer' ? <Field label="New place" value={bulk.location} onChangeText={(v) => setBulk({ ...bulk, location: v })} placeholder="e.g. Science lab" /> : null}
+                {bulk.kind === 'assign' ? <Field label="In the care of" value={bulk.custodian} onChangeText={(v) => setBulk({ ...bulk, custodian: v })} placeholder="Leave blank to unassign" /> : null}
+                {bulk.kind === 'transfer' || bulk.kind === 'assign' ? <Field label="Note" value={bulk.note} onChangeText={(v) => setBulk({ ...bulk, note: v })} /> : null}
+                {bulk.kind === 'dispose' ? (
+                  <>
+                    <Text style={{ color: C.slate, marginBottom: 10 }}>Every item in each selected record is retired. To write off only some, use Dispose on that asset.</Text>
+                    <F2 a={<Field label="Sold for, each (₦)" value={bulk.disposal_amount} keyboardType="decimal-pad" onChangeText={(v) => setBulk({ ...bulk, disposal_amount: num(v) })} />}
+                      b={<Select label="Paid by" value={bulk.method} options={['Cash', 'Transfer', 'POS'].map((x) => ({ value: x, label: x }))} onChange={(v) => setBulk({ ...bulk, method: v || 'Cash' })} />} />
+                    <DateParts label="On" value={bulk.disposed_on} onChange={(v) => setBulk({ ...bulk, disposed_on: v })} fromYear={yr - 2} toYear={yr} />
+                    <Field label="Why" value={bulk.disposal_note} onChangeText={(v) => setBulk({ ...bulk, disposal_note: v })} />
+                  </>
+                ) : null}
+                {bulk.kind === 'delete' ? <Text style={{ color: C.bad, marginBottom: 10 }}>Deleting removes the records and their history for good. Disposing keeps the history.</Text> : null}
+                <Button title={({ transfer: 'Move them', assign: 'Hand them over', dispose: 'Dispose them', delete: 'Delete them' } as Record<string, string>)[bulk.kind]} icon="checkmark"
+                  kind={bulk.kind === 'dispose' || bulk.kind === 'delete' ? 'danger' : 'primary'}
+                  disabled={bulk.kind === 'transfer' && !bulk.location.trim()} onPress={doBulk} />
+              </>
+            ) : null}
+          </Sheet>
           <Sheet open={!!sheet} title={({ transfer: 'Move asset', assign: 'Hand to someone', status: 'Change status', dispose: 'Dispose', checkout: 'Lend out', audit: 'New physical audit' } as any)[sheet?.kind] || ''} onClose={() => setSheet(null)}>
             {sheet ? (
               <>
@@ -1425,13 +1504,26 @@ export function SalesAssetScreen({ navigation, route }: any) {
   const run = useRun(p, notify);
   const d = p.data;
   const [m, setM] = useState<any>(null);
+  const [u, setU] = useState<any>(null);
+  const unitRun = async (url: string, fields: any) => { const { kind, unit, ...rest } = fields; if (await run(url, rest)) setU(null); };
+  const unitSave = () => {
+    const x = u;
+    if (x.kind === 'add') return unitRun(x.url, x.batch ? { count: x.count, prefix: x.prefix, status: x.status, condition: x.condition, location: x.location, custodian: x.custodian }
+      : { unit_tag: x.unit_tag, serial_number: x.serial_number, status: x.status, condition: x.condition, location: x.location, custodian: x.custodian });
+    const url = { edit: x.unit.edit_url, transfer: x.unit.transfer_url, assign: x.unit.assign_url, status: x.unit.status_url, checkout: x.unit.checkout_url, dispose: x.unit.dispose_url }[x.kind as string];
+    return unitRun(url, x);
+  };
   return (
     <PageView p={p}>{() => {
       const a = d.asset || {};
+      const statuses: string[] = (d.statuses || ['In Use', 'In Store', 'Under Repair', 'Lost']).filter((x: string) => x !== 'Disposed');
+      const conds: string[] = d.unit_conditions || ['Good', 'Fair', 'Poor'];
+      const addUnits = () => setU({ kind: 'add', url: a.add_units_url, batch: false, count: '5', prefix: a.asset_tag || '', unit_tag: '', serial_number: '', status: 'In Use', condition: 'Good', location: a.location || '', custodian: '' });
       return (
         <>
           <Head title={a.name || route.params?.name} sub={[a.category, a.location, a.custodian].filter(Boolean).join(' · ')}
             right={!a.is_disposed ? <ActionMenu items={[
+              canWrite(d, 'assets_create') && a.add_units_url && { icon: 'add-circle-outline', label: 'Add units', onPress: addUnits },
               { icon: 'construct-outline', label: 'Log maintenance', onPress: () => setM({ problem: '', status: 'Completed', technician: '', cost: '', started_on: '', completed_on: '', action_taken: '', next_maintenance_on: '' }) },
             ]} /> : undefined} />
           {banner}
@@ -1456,12 +1548,28 @@ export function SalesAssetScreen({ navigation, route }: any) {
                 <View key={k} style={{ flexDirection: 'row', paddingVertical: 4 }}><Text style={{ width: 80, color: C.muted }}>{k}</Text><Text style={{ flex: 1, color: C.ink }}>{v}</Text></View>
               ))}
           </View>
-          {a.units?.length ? (
-            <Panel icon="albums-outline" title={`Units (${a.units.length})`}>
-              {a.units.map((u: any, i: number) => (
-                <Line key={u.id} first={!i} title={u.unit_tag || u.tag || `Unit ${u.id}`} sub={[u.location, u.custodian, u.condition, u.serial_number].filter(Boolean).join(' · ')}
-                  right={<Pill text={u.status} tint={ASSET_TINT[u.status] || 'slate'} />} />
+          {a.is_individually_tracked ? (
+            <Panel icon="albums-outline" title={`Units (${a.units?.length || 0})`}>
+              {!a.units?.length ? <Text style={{ color: C.muted }}>No units registered yet. Each one gets its own tag, place and history.</Text> : a.units.map((x: any, i: number) => (
+                <Line key={x.id} first={!i} title={`${x.unit_tag}${x.serial_number ? ` · ${x.serial_number}` : ''}`}
+                  sub={[x.location, x.custodian, x.condition, x.on_loan ? `lent to ${x.loan_borrower}${x.loan_due_back ? `, due ${x.loan_due_back}` : ''}${x.loan_overdue ? ' (overdue)' : ''}` : '', x.disposed_on && `disposed ${x.disposed_on}`].filter(Boolean).join(' · ')}
+                  right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ marginRight: 4 }}><Pill text={x.is_disposed ? 'Disposed' : x.on_loan ? 'On loan' : x.status} tint={x.is_disposed ? 'slate' : x.on_loan ? (x.loan_overdue ? 'rose' : 'amber') : ASSET_TINT[x.status] || 'slate'} /></View>
+                    {!x.is_disposed ? <ActionMenu title={x.unit_tag} items={[
+                      canWrite(d, 'assets_edit') && { icon: 'create-outline', label: 'Edit tag or serial', onPress: () => setU({ kind: 'edit', unit: x, unit_tag: x.unit_tag, serial_number: x.serial_number }) },
+                      canWrite(d, 'assets_edit') && { icon: 'location-outline', label: 'Move to another place', onPress: () => setU({ kind: 'transfer', unit: x, location: x.location, note: '' }) },
+                      canWrite(d, 'assets_edit') && { icon: 'person-outline', label: 'Hand to someone', onPress: () => setU({ kind: 'assign', unit: x, custodian: x.custodian, note: '' }) },
+                      canWrite(d, 'assets_edit') && { icon: 'swap-horizontal-outline', label: 'Status or condition', onPress: () => setU({ kind: 'status', unit: x, status: x.status, condition: x.condition, note: '' }) },
+                      canWrite(d, 'assets_loans') && !x.on_loan && { icon: 'exit-outline', label: 'Lend out', onPress: () => setU({ kind: 'checkout', unit: x, borrower: '', purpose: '', due_back: '', note: '' }) },
+                      canWrite(d, 'assets_loans') && x.on_loan && x.return_url && { icon: 'enter-outline', label: 'Mark returned', onPress: () => run(x.return_url, {}) },
+                      canWrite(d, 'assets_dispose') && { icon: 'trash-bin-outline', label: 'Dispose', onPress: () => setU({ kind: 'dispose', unit: x, disposal_amount: '', disposed_on: '', disposal_note: '', method: 'Cash' }) },
+                      canWrite(d, 'assets_delete') && { icon: 'trash-outline', label: 'Delete (registered by mistake)', danger: true, onPress: async () => {
+                        if (await confirm(`Delete ${x.unit_tag}?`, 'The unit and its history go for good. Dispose it instead to keep the history.', 'Delete')) run(x.delete_url, {});
+                      } },
+                    ]} /> : null}
+                  </View>} />
               ))}
+              {canWrite(d, 'assets_create') && a.add_units_url && !a.is_disposed ? <Button title="Add units" icon="add" kind="soft" style={{ marginTop: 10 }} onPress={addUnits} /> : null}
             </Panel>
           ) : null}
           <Panel icon="construct-outline" title="Maintenance">
@@ -1482,6 +1590,64 @@ export function SalesAssetScreen({ navigation, route }: any) {
               ))}
             </Panel>
           ) : null}
+          <Sheet open={!!u} title={u ? ({ add: 'Add units', edit: `Edit ${u.unit?.unit_tag}`, transfer: `Move ${u.unit?.unit_tag}`, assign: `Hand ${u.unit?.unit_tag} to…`, status: u.unit?.unit_tag, checkout: `Lend ${u.unit?.unit_tag}`, dispose: `Dispose ${u.unit?.unit_tag}` } as any)[u.kind] : ''} onClose={() => setU(null)}>
+            {u ? (
+              <>
+                {u.kind === 'add' ? (
+                  <>
+                    <Seg value={u.batch ? 'batch' : 'one'} onChange={(v) => setU({ ...u, batch: v === 'batch' })} options={[{ value: 'one', label: 'One unit' }, { value: 'batch', label: 'Several, numbered' }]} />
+                    {u.batch ? (
+                      <F2 a={<Field label="How many" value={u.count} keyboardType="number-pad" onChangeText={(v) => setU({ ...u, count: int(v) })} />}
+                        b={<Field label="Tag starts with" value={u.prefix} autoCapitalize="characters" onChangeText={(v) => setU({ ...u, prefix: v.toUpperCase() })} placeholder="e.g. HPL" />} />
+                    ) : (
+                      <F2 a={<Field label="Tag" value={u.unit_tag} autoCapitalize="characters" onChangeText={(v) => setU({ ...u, unit_tag: v })} placeholder="Blank = next number" />}
+                        b={<Field label="Serial number" value={u.serial_number} onChangeText={(v) => setU({ ...u, serial_number: v })} />} />
+                    )}
+                    {u.batch ? <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 10 }}>Tags carry on from the last number used, e.g. {(u.prefix || 'TAG').trim()}-00001, -00002…</Text> : null}
+                    <F2 a={<Select label="Status" value={u.status} options={statuses.map((x) => ({ value: x, label: x }))} onChange={(v) => setU({ ...u, status: v })} />}
+                      b={<Select label="Condition" value={u.condition} options={conds.map((x) => ({ value: x, label: x }))} onChange={(v) => setU({ ...u, condition: v })} />} />
+                    <F2 a={<Field label="Where" value={u.location} onChangeText={(v) => setU({ ...u, location: v })} />} b={<Field label="In the care of" value={u.custodian} onChangeText={(v) => setU({ ...u, custodian: v })} />} />
+                  </>
+                ) : null}
+                {u.kind === 'edit' ? (
+                  <>
+                    <Field label="Tag" value={u.unit_tag} autoCapitalize="characters" onChangeText={(v) => setU({ ...u, unit_tag: v })} />
+                    <Field label="Serial number" value={u.serial_number} onChangeText={(v) => setU({ ...u, serial_number: v })} />
+                    <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 10 }}>The change is recorded in the unit's history.</Text>
+                  </>
+                ) : null}
+                {u.kind === 'transfer' ? <Field label="New place" value={str(u.location)} onChangeText={(v) => setU({ ...u, location: v })} /> : null}
+                {u.kind === 'assign' ? <Field label="In the care of" value={str(u.custodian)} onChangeText={(v) => setU({ ...u, custodian: v })} placeholder="Leave blank to unassign" /> : null}
+                {u.kind === 'status' ? (
+                  <>
+                    <Text style={s.label}>Status</Text>
+                    <ChoiceChips items={statuses.map((x) => ({ value: x, label: x }))} value={u.status} onChange={(v) => setU({ ...u, status: v || u.status })} />
+                    <Text style={s.label}>Condition</Text>
+                    <ChoiceChips items={conds.map((x) => ({ value: x, label: x }))} value={u.condition} onChange={(v) => setU({ ...u, condition: v || u.condition })} />
+                  </>
+                ) : null}
+                {u.kind === 'checkout' ? (
+                  <>
+                    <Field label="Borrower" value={u.borrower} onChangeText={(v) => setU({ ...u, borrower: v })} placeholder="Name of the person" />
+                    <Field label="What for" value={u.purpose} onChangeText={(v) => setU({ ...u, purpose: v })} />
+                    <DateParts label="Due back" value={u.due_back} onChange={(v) => setU({ ...u, due_back: v })} fromYear={yr} toYear={yr + 1} />
+                  </>
+                ) : null}
+                {u.kind === 'dispose' ? (
+                  <>
+                    <F2 a={<Field label="Sold for (₦)" value={u.disposal_amount} keyboardType="decimal-pad" onChangeText={(v) => setU({ ...u, disposal_amount: num(v) })} />}
+                      b={<Select label="Paid by" value={u.method} options={['Cash', 'Transfer', 'POS'].map((x) => ({ value: x, label: x }))} onChange={(v) => setU({ ...u, method: v || 'Cash' })} />} />
+                    <DateParts label="On" value={u.disposed_on} onChange={(v) => setU({ ...u, disposed_on: v })} fromYear={yr - 2} toYear={yr} />
+                    <Field label="Why" value={u.disposal_note} onChangeText={(v) => setU({ ...u, disposal_note: v })} />
+                  </>
+                ) : null}
+                {['transfer', 'assign', 'status', 'checkout'].includes(u.kind) ? <Field label="Note" value={u.note} onChangeText={(v) => setU({ ...u, note: v })} /> : null}
+                <Button title={u.kind === 'add' ? (u.batch ? `Add ${Number(u.count) || 0} units` : 'Add unit') : 'Save'} icon="checkmark" kind={u.kind === 'dispose' ? 'danger' : 'primary'}
+                  disabled={(u.kind === 'edit' && !str(u.unit_tag).trim()) || (u.kind === 'transfer' && !str(u.location).trim()) || (u.kind === 'checkout' && !u.borrower.trim()) || (u.kind === 'add' && u.batch && !(Number(u.count) > 0))}
+                  onPress={unitSave} />
+              </>
+            ) : null}
+          </Sheet>
           <Sheet open={!!m} title="Log maintenance" onClose={() => setM(null)}>
             {m ? (
               <>

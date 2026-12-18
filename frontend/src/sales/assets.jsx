@@ -1022,6 +1022,10 @@ function AssetUnitsModal({ asset, d, onClose, onSaved, notify }) {
               )}
               {!u.is_disposed && (
                 <div style={{ display: 'flex', gap: '.25rem', flexWrap: 'wrap', marginTop: '.4rem' }}>
+                  {canWrite(d, 'assets_edit') && u.edit_url && <UnitInlineAction label="Edit" icon="fa-pen"
+                    initial={{ unit_tag: u.unit_tag, serial_number: u.serial_number }}
+                    fields={[{ name: 'unit_tag', placeholder: 'Tag', required: true }, { name: 'serial_number', placeholder: 'Serial number' }]}
+                    onSubmit={(p) => doAct(u.edit_url, p)} />}
                   {canWrite(d, 'assets_edit') && <UnitInlineAction label="Transfer" icon="fa-truck-ramp-box"
                     fields={[{ name: 'location', placeholder: 'New location', required: true }]}
                     onSubmit={(p) => doAct(u.transfer_url, p)} />}
@@ -1062,9 +1066,10 @@ function AssetUnitsModal({ asset, d, onClose, onSaved, notify }) {
   );
 }
 
-function UnitInlineAction({ label, icon, fields, onSubmit }) {
+function UnitInlineAction({ label, icon, fields, onSubmit, initial }) {
   const [open, setOpen] = useState(false);
   const [vals, setVals] = useState({});
+  useEffect(() => { if (open && initial) setVals(initial); }, [open]); // eslint-disable-line
   const setV = (k, v) => setVals((s) => ({ ...s, [k]: v }));
   const submit = () => { onSubmit(vals); setOpen(false); setVals({}); };
   return open ? (

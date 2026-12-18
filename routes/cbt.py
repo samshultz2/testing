@@ -1114,6 +1114,18 @@ def item_analysis(exam_id):
         from utils.psychometrics import item_analysis as _analyse
         data = _analyse(e.id)
         cache.set_json(_iak, data, ttl=6 * 3600)
+    # The cached text is cut short for the table; the app draws each question
+    # (maths included) in full, so give it the whole question and options.
+    items = (data or {}).get('items') or []
+    if items:
+        qmap = {q.id: q for q in CBTQuestion.query.filter(
+            CBTQuestion.id.in_([it.get('question_id') for it in items])).all()}
+        for it in items:
+            q = qmap.get(it.get('question_id'))
+            if q:
+                it['full_text'] = q.question_text or ''
+                it['image_url'] = q.image_url or ''
+                it['option_texts'] = {L: getattr(q, 'option_' + L.lower()) or '' for L in 'ABCD'}
     return _render({
         'page': 'item_analysis', 'nav': _nav_urls(),
         'exam': {'id': e.id, 'title': e.title},

@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { ActivityIndicator, Pressable, View } from 'react-native';
+import * as DocumentPicker from 'expo-document-picker';
+import * as ImagePicker from 'expo-image-picker';
 import { confirm } from '../../confirm';
-import { act, canWrite, download, useSite } from '../../site';
+import { act, canWrite, download, upload, useSite } from '../../site';
 import { ActionMenu, Blank, Check, Head, PageView, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Button, C, F, Field, Icon, IconName, s, Text } from '../../ui';
 import { Panel } from '../results/charts';
@@ -10,8 +12,9 @@ import { F2 } from './AdmissionsScreens';
 import { useRefocus } from './HrScreens';
 
 /* Calendar & events: the month calendar with each day's events, the agenda
- * list with filters, and adding, editing, duplicating and deleting events —
- * the website's Calendar section. */
+ * list with filters, adding, editing, duplicating and deleting events, and
+ * importing a term calendar (Word, PDF, photo or .ics) — the website's
+ * Calendar section. */
 
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const CAT_ICON: Record<string, IconName> = {
@@ -161,6 +164,7 @@ export function EvCalendarScreen({ navigation, route }: any) {
           <Head title="Calendar" sub="School events, holidays and exams"
             right={<ActionMenu items={[
               canWrite(d, 'create') && { icon: 'add-circle-outline', label: 'Add an event', onPress: () => ev.setForm(blankEvent(d, sel?.iso)) },
+              canWrite(d, 'import') && { icon: 'cloud-upload-outline', label: 'Import a calendar', onPress: () => navigation.navigate('EvImport', { url: d.urls.import }) },
               { icon: 'list-outline', label: 'Agenda list', onPress: () => navigation.navigate('EvAgenda', { url: d.urls.agenda }) },
               { icon: 'download-outline', label: 'Calendar file (.ics)', onPress: () => download(d.ics_url, 'School calendar') },
             ]} />} />
@@ -258,6 +262,7 @@ export function EvAgendaScreen({ navigation, route }: any) {
           <Head title="Events" sub={`${list.length} event${list.length === 1 ? '' : 's'}`}
             right={<ActionMenu items={[
               canWrite(d, 'create') && { icon: 'add-circle-outline', label: 'Add an event', onPress: () => ev.setForm(blankEvent(d)) },
+              canWrite(d, 'import') && { icon: 'cloud-upload-outline', label: 'Import a calendar', onPress: () => navigation.navigate('EvImport', { url: d.urls.import }) },
               { icon: 'calendar-outline', label: 'Month calendar', onPress: () => navigation.navigate('EvCalendar', { url: d.urls.calendar }) },
               { icon: 'download-outline', label: 'Calendar file (.ics)', onPress: () => download(d.ics_url, 'School calendar') },
             ]} />} />
@@ -287,5 +292,128 @@ export function EvAgendaScreen({ navigation, route }: any) {
         </>
       );
     }}</PageView>
+  );
+}
+
+/* ───────────────────────── Import a calendar ───────────────────────── */
+
+const SOURCES: { icon: IconName; title: string; sub: string; kind: 'file' | 'camera' | 'photo' }[] = [
+  { icon: 'document-attach-outline', title: 'Choose a file', sub: 'Word (.docx), PDF, or an .ics file from Google, Outlook or Apple Calendar', kind: 'file' },
+  { icon: 'camera-outline', title: 'Take a photo', sub: 'Of the printed term calendar — straight on, in good light', kind: 'camera' },
+  { icon: 'image-outline', title: 'Pick a photo', sub: 'A picture of the calendar already on this phone', kind: 'photo' },
+];
+
+/** Read a school calendar into events: pick a file or photo, check every
+ *  row (tick, fix the title, dates and category), then add them in one go. */
+export function EvImportScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || '/events/import');
+  const { notify, banner } = useNotice();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [rev, setRev] = useState<any>(null);
+  const [saving, setSaving] = useState(false);
+  const d = p.data;
+  const yr = new Date().getFullYear();
+
+  const read = async (file: { uri: string; name: string; mimeType?: string; file?: any }) => {
+    setBusy(file.name);
+    const r: any = await upload(d.upload_url || '/events/import', file);
+    setBusy(null);
+    if (!r.ok) { notify('error', r.error); return; }
+    if (!r.rows?.length) { notify('error', 'No dated activities were found. Try a clearer copy, or add events by hand.'); return; }
+    setRev({ rows: r.rows.map((x: any) => ({ ...x, include: true })), categories: r.categories || d.categories || [], terms: r.terms || d.terms || [], save_url: r.save_url, term_id: '' });
+  };
+  const pick = async (kind: 'file' | 'camera' | 'photo') => {
+    if (kind === 'file') {
+      const r = await DocumentPicker.getDocumentAsync({ copyToCacheDirectory: true,
+        type: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/pdf', 'text/calendar', 'image/*', '*/*'] });
+      if (r.canceled || !r.assets?.[0]) return;
+      const a: any = r.assets[0];
+      return read({ uri: a.uri, name: a.name || 'calendar', mimeType: a.mimeType, file: a.file });
+    }
+    const perm = kind === 'camera' ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!perm.granted) { notify('error', kind === 'camera' ? 'Allow the camera to take a photo.' : 'Allow access to your photos.'); return; }
+    const r = kind === 'camera'
+      ? await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.85 })
+      : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.85 });
+    if (r.canceled || !r.assets?.[0]) return;
+    const a: any = r.assets[0];
+    return read({ uri: a.uri, name: a.fileName || 'calendar.jpg', mimeType: a.mimeType || 'image/jpeg', file: a.file });
+  };
+  const setRow = (i: number, x: any) => setRev({ ...rev, rows: rev.rows.map((r: any, j: number) => (j === i ? { ...r, ...x } : r)) });
+  const save = async () => {
+    const fields: Record<string, any> = { term_id: rev.term_id, row_count: rev.rows.length };
+    rev.rows.forEach((r: any, i: number) => {
+      if (r.include) fields[`include_${i}`] = '1';
+      fields[`title_${i}`] = r.title; fields[`start_${i}`] = r.start_date; fields[`end_${i}`] = r.end_date || ''; fields[`category_${i}`] = r.category;
+    });
+    setSaving(true);
+    const r = await act(rev.save_url || '/events/import/save', fields);
+    setSaving(false);
+    if (!r.ok) { notify('error', r.error); return; }
+    notify('success', r.message || 'Events added.');
+    setRev(null);
+    navigation.navigate('EvAgenda', { url: d.urls?.agenda || '/events/list' });
+  };
+
+  return (
+    <PageView p={p} footer={rev ? () => {
+      const n = rev.rows.filter((r: any) => r.include && r.title.trim() && r.start_date).length;
+      return <Button title={n ? `Add ${n} event${n === 1 ? '' : 's'}` : 'Tick events to add'} icon="checkmark" busy={saving} disabled={!n} onPress={save} />;
+    } : undefined}>{() => (
+      <>
+        <Head title="Import a calendar" sub={rev ? `${rev.rows.length} found · check each one` : 'Turn the term calendar into events, no typing'}
+          right={rev ? <ActionMenu items={[{ icon: 'refresh-outline', label: 'Start again', onPress: () => setRev(null) }]} /> : undefined} />
+        {banner}
+        {!rev ? (
+          busy ? (
+            <View style={[s.card, { alignItems: 'center', paddingVertical: 28 }]}>
+              <ActivityIndicator color={C.brand} />
+              <Text style={{ color: C.ink, fontWeight: '700', marginTop: 12 }}>Reading {busy}…</Text>
+              <Text style={{ color: C.muted, marginTop: 4, textAlign: 'center' }}>Photos and PDFs can take a little while.</Text>
+            </View>
+          ) : (
+            <>
+              <View style={s.card}>
+                {SOURCES.map((x, i) => (
+                  <Pressable key={x.kind} accessibilityRole="button" onPress={() => pick(x.kind)}
+                    style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+                    <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: C.brand + '14', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                      <Icon name={x.icon} size={20} color={C.brand} />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ color: C.ink, fontWeight: '700' }}>{x.title}</Text>
+                      <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>{x.sub}</Text>
+                    </View>
+                    <Icon name="chevron-forward" size={18} color={C.faint} />
+                  </Pressable>
+                ))}
+              </View>
+              <Text style={{ color: C.muted, fontSize: 12.5, lineHeight: 19 }}>Best results: a Word table of Week / Activity / Dates, or a calendar exported as .ics. Nothing is added until you check the list and tap Add.</Text>
+            </>
+          )
+        ) : (
+          <>
+            <Select label="Put them in term (optional)" value={rev.term_id} blank="No particular term" options={rev.terms.map((t: any) => ({ value: t.id, label: t.label }))} onChange={(v) => setRev({ ...rev, term_id: v })} />
+            <View style={{ flexDirection: 'row', gap: 8, marginBottom: 10 }}>
+              <Button title="Tick all" kind="soft" style={{ flex: 1 }} onPress={() => setRev({ ...rev, rows: rev.rows.map((r: any) => ({ ...r, include: true })) })} />
+              <Button title="Untick all" kind="soft" style={{ flex: 1 }} onPress={() => setRev({ ...rev, rows: rev.rows.map((r: any) => ({ ...r, include: false })) })} />
+            </View>
+            {rev.rows.map((r: any, i: number) => (
+              <View key={i} style={[s.card, !r.include && { opacity: 0.55 }]}>
+                <Check label={r.include ? 'Add this event' : 'Leave out'} value={r.include} onChange={(v) => setRow(i, { include: v })} />
+                {r.include ? (
+                  <>
+                    <Field label="Title" value={r.title} onChangeText={(v) => setRow(i, { title: v })} />
+                    <DateParts label="Starts" value={r.start_date} onChange={(v) => setRow(i, { start_date: v })} fromYear={yr - 1} toYear={yr + 2} />
+                    <DateParts label="Ends (optional)" value={r.end_date} onChange={(v) => setRow(i, { end_date: v })} fromYear={yr - 1} toYear={yr + 2} />
+                    <ChoiceChips items={rev.categories.map((c: string) => ({ value: c, label: c }))} value={r.category} onChange={(v) => setRow(i, { category: v || 'General' })} />
+                  </>
+                ) : <Text style={{ color: C.ink, fontWeight: '700' }}>{r.title} <Text style={{ color: C.muted, fontWeight: '400' }}>· {r.start_date}</Text></Text>}
+              </View>
+            ))}
+          </>
+        )}
+      </>
+    )}</PageView>
   );
 }

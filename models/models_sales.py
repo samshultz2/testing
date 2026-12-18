@@ -488,6 +488,8 @@ class FixedAsset(db.Model):
     def is_disposed(self):
         """True only once every unit is disposed — a partial disposal (see
         AssetStatusCount) keeps this False for the remaining units."""
+        if self.is_individually_tracked and not self.units.count():
+            return False   # a new unit-tracked type with no units registered yet
         return (self.quantity or 0) > 0 and self.active_quantity <= 0
 
     @property

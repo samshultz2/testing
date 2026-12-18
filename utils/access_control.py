@@ -1178,7 +1178,7 @@ _SUBSECTION_ENDPOINTS = {
                         'unit_history', 'asset_units'},
         'assets_create': {'add_asset', 'convert_to_asset', 'add_units'},
         'assets_edit': {'edit_asset', 'transfer_asset', 'assign_asset', 'move_asset_status',
-                        'transfer_unit', 'assign_unit', 'update_unit_status'},
+                        'transfer_unit', 'assign_unit', 'update_unit_status', 'edit_unit'},
         'assets_dispose': {'dispose_asset', 'dispose_unit'},
         'assets_delete': {'delete_asset', 'delete_unit'},
         'assets_bulk': {'bulk_transfer_assets', 'bulk_assign_assets', 'bulk_dispose_assets',
@@ -1193,7 +1193,7 @@ _SUBSECTION_ENDPOINTS = {
         'assets_export': {'assets_export'},
         'purchasing_view': {'suppliers', 'supplier_detail', 'purchases', 'purchase_detail'},
         'purchasing_create': {'add_supplier', 'new_purchase'},
-        'purchasing_edit': {'edit_supplier'},
+        'purchasing_edit': {'edit_supplier', 'archive_supplier'},
         'purchasing_pay': {'pay_supplier'},
         'purchasing_cancel': {'cancel_purchase'},
         'purchasing_receive': {'receive_purchase'},
@@ -1201,7 +1201,7 @@ _SUBSECTION_ENDPOINTS = {
         'reports_view': {'history', 'analytics', 'reports'},
         'reports_export': {'history_export', 'reports_export'},
         'promos_view': {'promos'},
-        'promos_manage': {'add_promo', 'toggle_promo'},
+        'promos_manage': {'add_promo', 'toggle_promo', 'edit_promo', 'delete_promo'},
     },
 }
 

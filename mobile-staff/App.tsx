@@ -42,7 +42,7 @@ import { MockDeepScreen, MockHubScreen, MockItemsScreen, MockJambAnalyticsScreen
 import { AdmApplicantScreen, AdmApplicantsScreen, AdmDashboardScreen, AdmFormScreen } from './src/screens/admin/AdmissionsScreens';
 import { AlumniAnalyticsScreen, AlumniScreen, DocChecksScreen, GraduateCompareScreen, GraduateProfileScreen, GraduatesScreen, GraduateSss3Screen, PromoHistoryScreen, PromoHomeScreen, PromoProcessScreen, PromoRuleFormScreen, PromoRulesScreen } from './src/screens/admin/PromotionScreens';
 import { HrAttendanceScreen, HrDeductionAmountsScreen, HrDepartmentsScreen, HrHomeScreen, HrLeaveScreen, HrLoanNewScreen, HrLoanScreen, HrLoansScreen, HrPayrollRunScreen, HrPayrollScreen, HrRecruitmentScreen, HrReportsScreen, HrSettingsScreen, HrStaffFormScreen, HrStaffProfileScreen, HrStaffScreen, HrVacancyScreen } from './src/screens/admin/HrScreens';
-import { EvAgendaScreen, EvCalendarScreen } from './src/screens/admin/EventsScreens';
+import { EvAgendaScreen, EvCalendarScreen, EvImportScreen } from './src/screens/admin/EventsScreens';
 import { LibBooksScreen, LibBorrowerScreen, LibBorrowersScreen, LibHomeScreen, LibIssueScreen, LibLoansScreen, LibReadingListsScreen, LibReportsScreen, LibReservationsScreen, LibSettingsScreen } from './src/screens/admin/LibraryScreens';
 import { SalesAnalyticsScreen, SalesAssetAuditScreen, SalesAssetScreen, SalesAssetsScreen, SalesCountScreen, SalesCountsScreen, SalesHistoryScreen, SalesHomeScreen, SalesMovementsScreen, SalesNewScreen, SalesProductsScreen, SalesPromosScreen, SalesPurchaseScreen, SalesPurchasesScreen, SalesReportsScreen, SalesSupplierScreen, SalesSuppliersScreen } from './src/screens/admin/SalesScreens';
 import { FinAccountingScreen, FinBatchScreen, FinBillingScreen, FinCollectionsScreen, FinDefaultersScreen, FinExpensesScreen, FinHomeScreen, FinInstallmentsScreen, FinItemsScreen, FinLedgerScreen, FinPaymentEditScreen, FinPaymentsScreen, FinRecordScreen, FinReportsScreen, FinSearchScreen, FinStatementScreen, FinStructureScreen } from './src/screens/admin/FinanceScreens';
@@ -225,6 +225,7 @@ function Root() {
           <Stack.Screen name="HrDeductionAmounts" component={HrDeductionAmountsScreen} options={{ title: 'Deduction amounts' }} />
           <Stack.Screen name="EvCalendar" component={EvCalendarScreen} options={{ title: 'Calendar' }} />
           <Stack.Screen name="EvAgenda" component={EvAgendaScreen} options={{ title: 'Events' }} />
+          <Stack.Screen name="EvImport" component={EvImportScreen} options={{ title: 'Import a calendar' }} />
           <Stack.Screen name="LibHome" component={LibHomeScreen} options={{ title: 'Library' }} />
           <Stack.Screen name="LibBooks" component={LibBooksScreen} options={{ title: 'Books' }} />
           <Stack.Screen name="LibIssue" component={LibIssueScreen} options={{ title: 'Issue a book' }} />

@@ -846,7 +846,13 @@ export function SupplierDetail({ d, notify }) {
   const s = d.supplier; const st = d.stats || {};
   const [pay, setPay] = useState({ amount: '', method: (d.methods || ['Cash'])[0], reference: '', note: '' });
   const [paying, setPaying] = useState(false);
+  const [editing, setEditing] = useState(false);
   const setP = (k, v) => setPay((x) => ({ ...x, [k]: v }));
+  const archive = async () => {
+    if (!await confirm({ title: `Remove ${s.company_name}?`, message: 'They come off the supplier list. Their orders and payments stay on record.', confirmText: 'Remove' })) return;
+    const r = await submitJson(s.archive_url, {});
+    if (r.ok) nav.go(d.urls.suppliers); else notify('error', r.error || 'Could not remove.');
+  };
   const doPay = async () => {
     if (!(Number(pay.amount) > 0)) { notify('error', 'Enter an amount.'); return; }
     const r = await submitJson(d.pay_url, pay);
@@ -856,7 +862,12 @@ export function SupplierDetail({ d, notify }) {
     <div className="rs sl">
       <Head icon="fa-truck-field" title={s.company_name} sub={[s.contact_person, s.phone, s.email].filter(Boolean).join(' · ') || 'Supplier'}>
         {canWrite(d, 'purchasing_pay') && st.outstanding > 0 && <button type="button" className="rs-btn primary" onClick={() => { setPay((x) => ({ ...x, amount: String(st.outstanding) })); setPaying(true); }}><i className="fas fa-money-bill" aria-hidden="true" /><span className="rs-hide-sm">Record payment</span></button>}
+        {canWrite(d, 'purchasing_edit') && <Menu label="More" items={[
+          { icon: 'fa-pen', label: 'Edit supplier', onClick: () => setEditing(true) },
+          { icon: 'fa-box-archive', label: 'Remove from list', danger: true, onClick: archive },
+        ]} />}
       </Head>
+      {editing && <SupplierForm supplier={s} onClose={() => setEditing(false)} onSaved={() => nav.refresh()} />}
       <SalesNav d={d} />
       <Tiles items={[
         { label: 'You owe', value: short(st.outstanding), tone: st.outstanding > 0 ? 'bad' : 'good' },
@@ -991,11 +1002,23 @@ export function Promos({ d, notify }) {
   const blank = { code: '', description: '', kind: 'percent', value: '', min_purchase: '', category: '', expires_on: '', usage_limit: '' };
   const [f, setF] = useState(blank);
   const [adding, setAdding] = useState(false);
+  const [editId, setEditId] = useState(null);
   const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
+  const editing = editId ? d.promos.find((p) => p.id === editId) : null;
+  const openEdit = (p) => {
+    setF({ code: p.code, description: p.description || '', kind: p.kind, value: String(p.value ?? ''), min_purchase: p.min_purchase ? String(p.min_purchase) : '',
+      category: p.category || '', expires_on: p.expires_on || '', usage_limit: p.usage_limit != null ? String(p.usage_limit) : '' });
+    setEditId(p.id); setAdding(true);
+  };
+  const close = () => { setAdding(false); setEditId(null); setF(blank); };
   const add = async () => {
     if (!f.code.trim()) { notify('error', 'Enter a code.'); return; }
-    const r = await submitJson(d.add_url, f);
-    if (r.ok) { setF(blank); setAdding(false); nav.refresh(); } else notify('error', r.error || 'Could not add code.');
+    const r = await submitJson(editing ? editing.edit_url : d.add_url, f);
+    if (r.ok) { close(); nav.refresh(); } else notify('error', r.error || 'Could not save code.');
+  };
+  const remove = async (p) => {
+    if (!await confirm({ title: `Delete ${p.code}?`, message: 'Cashiers will no longer be able to use it. Past sales keep their discount.', confirmText: 'Delete' })) return;
+    const r = await submitJson(p.delete_url, {}); if (r.ok) nav.refresh(); else notify('error', r.error || 'Could not delete.');
   };
   const toggle = async (p) => { const r = await submitJson(p.toggle_url, {}); if (r.ok) nav.refresh(); else notify('error', r.error || 'Failed.'); };
   const active = d.promos.filter((p) => p.is_active).length;
@@ -1003,7 +1026,7 @@ export function Promos({ d, notify }) {
   return (
     <div className="rs sl">
       <Head icon="fa-tags" title="Promo codes" sub="Discounts cashiers can apply at checkout">
-        {manage && <button type="button" className="rs-btn primary" onClick={() => setAdding(true)}><i className="fas fa-plus" aria-hidden="true" /><span className="rs-hide-sm">New code</span></button>}
+        {manage && <button type="button" className="rs-btn primary" onClick={() => { setF(blank); setEditId(null); setAdding(true); }}><i className="fas fa-plus" aria-hidden="true" /><span className="rs-hide-sm">New code</span></button>}
       </Head>
       <SalesNav d={d} />
       <Tiles items={[
@@ -1017,6 +1040,8 @@ export function Promos({ d, notify }) {
               <div className="sl-promo-top">
                 <span className="code">{p.code}</span>
                 <b className="off-v">{p.kind === 'percent' ? `${p.value}% off` : `${naira(p.value)} off`}</b>
+                {manage && <button type="button" className="rs-icon-btn" onClick={() => openEdit(p)} aria-label={`Edit ${p.code}`}><i className="fas fa-pen" aria-hidden="true" /></button>}
+                {manage && <button type="button" className="rs-icon-btn" onClick={() => remove(p)} aria-label={`Delete ${p.code}`}><i className="fas fa-trash" aria-hidden="true" /></button>}
                 {manage && <button type="button" role="switch" aria-checked={p.is_active} className={'sc-switch' + (p.is_active ? ' on' : '')} onClick={() => toggle(p)} aria-label={`${p.is_active ? 'Turn off' : 'Turn on'} ${p.code}`}><i /></button>}
               </div>
               {p.description && <p>{p.description}</p>}
@@ -1032,7 +1057,7 @@ export function Promos({ d, notify }) {
         </div>
       ) : <Blank icon="fa-tags" title="No promo codes yet"><p>Create a code for open days, staff discounts or bulk buys.</p></Blank>}
       {adding && (
-        <Sheet title="New promo code" onClose={() => setAdding(false)}>
+        <Sheet title={editing ? `Edit ${editing.code}` : 'New promo code'} onClose={close}>
           <div className="sl-form">
             <label className="sl-f"><span>Code</span><input value={f.code} onChange={(e) => set('code', e.target.value.toUpperCase())} placeholder="e.g. OPENDAY10" /></label>
             <div className="sl-f"><span>Discount</span><Seg label="Type" value={f.kind} onChange={(v) => set('kind', v)} options={[{ value: 'percent', label: 'Percent %' }, { value: 'fixed', label: 'Fixed ₦' }]} /></div>
@@ -1044,7 +1069,7 @@ export function Promos({ d, notify }) {
             </div>
             <label className="sl-f"><span>Expires on</span><input type="date" value={f.expires_on} onChange={(e) => set('expires_on', e.target.value)} /></label>
             <label className="sl-f"><span>Description</span><input value={f.description} onChange={(e) => set('description', e.target.value)} placeholder="Shown to the cashier" /></label>
-            <button type="button" className="rs-btn primary wide" onClick={add}><i className="fas fa-plus" aria-hidden="true" /> Create code</button>
+            <button type="button" className="rs-btn primary wide" onClick={add}><i className={'fas ' + (editing ? 'fa-check' : 'fa-plus')} aria-hidden="true" /> {editing ? 'Save changes' : 'Create code'}</button>
           </div>
         </Sheet>
       )}

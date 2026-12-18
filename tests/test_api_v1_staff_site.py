@@ -510,3 +510,109 @@ def test_site_library_sales_and_calendar(client, school, app):
         Book.query.filter_by(title='App Lib Book').delete()
         SchoolEvent.query.filter_by(id=ev['id']).delete()
         db.session.commit()
+
+
+def test_site_calendar_import_assets_units_suppliers_promos_and_cbt_maths(client, school, app):
+    """Through the app: an .ics calendar reads into rows and saves; assets
+    move in bulk; a unit-tracked asset gets units whose tag and serial can
+    be corrected; a supplier comes off the list; a promo code is edited and
+    deleted; CBT item analysis and the bank picker carry the full question."""
+    import io
+    h = _hdr(client, 'sapp_admin')
+    site = '/api/v1/staff/site'
+
+    ics = (b'BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270111\r\nDTEND;VALUE=DATE:20270112\r\n'
+           b'SUMMARY:App ICS resumption\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270215\r\n'
+           b'DTEND;VALUE=DATE:20270220\r\nSUMMARY:App ICS mid-term break\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n')
+    r = client.post(site + '/events/import', headers=h, content_type='multipart/form-data',
+                    data={'file': (io.BytesIO(ics), 'term.ics')})
+    out = r.get_json()
+    assert out['ok'] is True and len(out['rows']) == 2, out
+    brk = next(x for x in out['rows'] if 'break' in x['title'])
+    assert brk['start_date'] == '2027-02-15' and brk['end_date'] == '2027-02-19' and brk['category'] == 'Holiday'
+    form = {'row_count': 2, 'term_id': ''}
+    for i, x in enumerate(out['rows']):
+        form.update({f'include_{i}': '1', f'title_{i}': x['title'], f'start_{i}': x['start_date'],
+                     f'end_{i}': x['end_date'], f'category_{i}': x['category']})
+    assert client.post(site + out['save_url'], headers=h, data=form).get_json()['ok'] is True
+
+    for name in ('App Desk A', 'App Desk B'):
+        assert client.post(site + '/sales/assets/add', headers=h,
+                           data={'name': name, 'category': 'Furniture', 'quantity': 4, 'status': 'In Use'}).get_json()['ok']
+    assert client.post(site + '/sales/assets/add', headers=h,
+                       data={'name': 'App Laptop', 'category': 'Furniture', 'is_individually_tracked': 'on',
+                             'asset_tag': 'APL'}).get_json()['ok']
+    lst = client.get(site + '/sales/assets?q=App', headers=h).get_json()
+    desks = [a['id'] for a in lst['assets'] if a['name'].startswith('App Desk')]
+    laptop = next(a for a in lst['assets'] if a['name'] == 'App Laptop')
+    r = client.post(site + lst['bulk_transfer_url'], headers=h, data={'asset_ids': desks, 'location': 'App Hall'}).get_json()
+    assert r['ok'] is True and '2 asset(s) transferred' in r['message'], r
+    det = client.get(site + laptop['detail_url'], headers=h).get_json()
+    assert det['asset']['add_units_url'] and 'Good' in det['unit_conditions']
+    assert client.post(site + det['asset']['add_units_url'], headers=h, data={'count': 2, 'prefix': 'APL'}).get_json()['ok']
+    det = client.get(site + laptop['detail_url'], headers=h).get_json()
+    u = det['asset']['units'][0]
+    r = client.post(site + u['edit_url'], headers=h, data={'unit_tag': 'APL-X1', 'serial_number': 'SN-77'}).get_json()
+    assert r['ok'] is True, r
+    other = det['asset']['units'][1]
+    r = client.post(site + other['edit_url'], headers=h, data={'unit_tag': 'APL-X1'}).get_json()
+    assert r['ok'] is False and 'already' in r['error']
+    det = client.get(site + laptop['detail_url'], headers=h).get_json()
+    assert any(x['unit_tag'] == 'APL-X1' and x['serial_number'] == 'SN-77' for x in det['asset']['units'])
+    assert any(t['event_type'] == 'edited' for t in det['asset']['timeline'])
+
+    assert client.post(site + '/sales/suppliers/add', headers=h, data={'company_name': 'App Old Supplier'}).get_json()['ok']
+    sup = next(x for x in client.get(site + '/sales/suppliers', headers=h).get_json()['suppliers'] if x['company_name'] == 'App Old Supplier')
+    assert client.post(site + sup['archive_url'], headers=h).get_json()['ok'] is True
+    assert not any(x['company_name'] == 'App Old Supplier' for x in client.get(site + '/sales/suppliers', headers=h).get_json()['suppliers'])
+
+    assert client.post(site + '/sales/promos/add', headers=h, data={'code': 'APPX5', 'kind': 'percent', 'value': 5}).get_json()['ok']
+    promo = next(x for x in client.get(site + '/sales/promos', headers=h).get_json()['promos'] if x['code'] == 'APPX5')
+    r = client.post(site + promo['edit_url'], headers=h, data={'code': 'appx8', 'kind': 'fixed', 'value': 800, 'usage_limit': 3}).get_json()
+    assert r['ok'] is True, r
+    promo = next(x for x in client.get(site + '/sales/promos', headers=h).get_json()['promos'] if x['id'] == promo['id'])
+    assert (promo['code'], promo['kind'], promo['value'], promo['usage_limit']) == ('APPX8', 'fixed', 800, 3)
+    assert client.post(site + promo['delete_url'], headers=h).get_json()['ok'] is True
+
+    with app.app_context():
+        from models import db, CBTExam, CBTQuestion, QuestionBank
+        e = CBTExam(title='App maths CBT')
+        db.session.add(e); db.session.flush()
+        long = r'Simplify \(\frac{x^2-9}{x-3}\) ' + 'and show working. ' * 20
+        db.session.add(CBTQuestion(exam_id=e.id, question_text=long, option_a=r'\(x+3\)', option_b='x', correct_option='A'))
+        bq = QuestionBank(question_text=r'Find \(\sqrt{16}\)', option_a='4', option_b='8', correct_option='A', topic='App roots')
+        db.session.add(bq); db.session.commit()
+        eid, bid = e.id, bq.id
+    ia = client.get(site + f'/cbt/exams/{eid}/item-analysis', headers=h).get_json()
+    for it in (ia['analysis'].get('items') or []):
+        assert it['full_text'].startswith(r'Simplify \(\frac') and it['option_texts']['A'] == r'\(x+3\)'
+    bank = client.get(site + f'/cbt/exams/{eid}/import-bank?topic=App+roots', headers=h).get_json()
+    q = next(x for x in bank['questions'] if x['id'] == bid)
+    assert q['question_text'] == r'Find \(\sqrt{16}\)' and q['option_a'] == '4'
+
+    with app.app_context():
+        from models import db, SchoolEvent, FixedAsset, AssetUnit, AssetLog, Supplier, CBTExam, CBTQuestion, QuestionBank
+        SchoolEvent.query.filter(SchoolEvent.title.like('App ICS%')).delete(synchronize_session=False)
+        ids = [a.id for a in FixedAsset.query.filter(FixedAsset.name.like('App %')).all()]
+        AssetLog.query.filter(AssetLog.asset_id.in_(ids)).delete(synchronize_session=False)
+        AssetUnit.query.filter(AssetUnit.asset_id.in_(ids)).delete(synchronize_session=False)
+        FixedAsset.query.filter(FixedAsset.id.in_(ids)).delete(synchronize_session=False)
+        Supplier.query.filter_by(company_name='App Old Supplier').delete()
+        CBTQuestion.query.filter_by(exam_id=eid).delete()
+        CBTExam.query.filter_by(id=eid).delete()
+        QuestionBank.query.filter_by(id=bid).delete()
+        db.session.commit()
+
+
+def test_new_unit_tracked_asset_is_not_disposed(client, school, app):
+    h = _hdr(client, 'sapp_admin')
+    site = '/api/v1/staff/site'
+    assert client.post(site + '/sales/assets/add', headers=h,
+                       data={'name': 'App Fresh Tablet', 'category': 'Furniture', 'is_individually_tracked': 'on'}).get_json()['ok']
+    a = next(x for x in client.get(site + '/sales/assets?q=Fresh', headers=h).get_json()['assets'] if x['name'] == 'App Fresh Tablet')
+    assert a['is_disposed'] is False
+    with app.app_context():
+        from models import db, FixedAsset, AssetLog
+        AssetLog.query.filter_by(asset_id=a['id']).delete()
+        FixedAsset.query.filter_by(id=a['id']).delete()
+        db.session.commit()

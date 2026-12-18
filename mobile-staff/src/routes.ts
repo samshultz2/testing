@@ -147,6 +147,7 @@ registerRoutes([
   // calendar
   [/^\/events\/?(\?|$)/, 'EvCalendar'],
   [/^\/events\/list\/?(\?|$)/, 'EvAgenda'],
+  [/^\/events\/import\/?(\?|$)/, 'EvImport'],
   // finance
   [/^\/finance\/payments\/record(\?|$)/, 'FinRecord'],
   [/^\/finance\/payments\/batch(\?|$)/, 'FinBatch'],

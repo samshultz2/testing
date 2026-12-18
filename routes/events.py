@@ -261,16 +261,18 @@ def import_calendar():
     if request.method == 'POST':
         f = request.files.get('file')
         if not f or not f.filename:
-            return _err('Choose a Word document or image to scan.', url_for('events.import_calendar'))
+            return _err('Choose a Word document, image, PDF or .ics calendar file.', url_for('events.import_calendar'))
         data = f.read()
         name = f.filename.lower()
         try:
             if name.endswith('.docx'):
                 parsed = calendar_import.parse_docx(data)
+            elif name.endswith(('.ics', '.ical', '.ifb')):
+                parsed = calendar_import.parse_ics(data)
             elif name.endswith(('.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.tif', '.tiff', '.pdf')):
                 parsed = calendar_import.parse_image(data, f.filename)
             else:
-                return _err('Unsupported file. Upload a .docx, image, or PDF.', url_for('events.import_calendar'))
+                return _err('Unsupported file. Upload a .docx, image, PDF or .ics file.', url_for('events.import_calendar'))
         except Exception as e:
             return _err(f'Could not read the file: {e}', url_for('events.import_calendar'))
         if not parsed:

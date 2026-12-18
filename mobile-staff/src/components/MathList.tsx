@@ -5,7 +5,11 @@ import { getWebView } from '../webview';
 
 export type MathItem = {
   id: number; num: string; html: string; image?: string | null;
-  options: { L: string; html: string; ok?: boolean }[]; meta?: string; picked?: boolean;
+  /** ok: the right answer (green); bad: a wrong pick (red); mark: a word after the option, e.g. "42%". */
+  options: { L: string; html: string; ok?: boolean; bad?: boolean; mark?: string }[];
+  meta?: string; picked?: boolean;
+  /** A coloured edge on the left (e.g. right/wrong), a badge top-right, a warning line. */
+  edge?: string; badge?: { text: string; bg: string; fg: string }; note?: string;
 };
 
 /** Questions with their maths drawn by MathJax, exactly as the website shows
@@ -25,6 +29,10 @@ img{max-width:100%;max-height:220px;border-radius:8px;border:1px solid #e2e8f0;m
 .o{display:flex;gap:8px;align-items:flex-start;padding:3px 0;color:#475569}
 .l{flex:none;width:22px;height:22px;border-radius:11px;background:#f1f5f9;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .o.ok{color:#059669;font-weight:700}.o.ok .l{background:#059669;color:#fff}
+.o.bad{color:#dc2626;font-weight:700}.o.bad .l{background:#dc2626;color:#fff}
+.k{flex:none;margin-left:6px;font-size:12px;font-weight:700;color:#64748b}
+.b{flex:none;align-self:flex-start;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800}
+.w{color:#b45309;font-size:12.5px;margin-top:4px}
 .m{color:#64748b;font-size:12.5px;margin-top:6px}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid #cbd5e1;padding:3px 8px}
@@ -41,9 +49,11 @@ function typeset(){if(!window.__mj){size();return}var r=document.getElementById(
  MathJax.typesetPromise([r]).then(size,size)}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 window.renderList=function(items,select){var h='';items.forEach(function(q){
- h+='<div class="q'+(q.picked?' picked':'')+'" data-id="'+q.id+'"><div class="h">'+(select?'<div class="box"></div>':'')+'<span class="n">'+esc(q.num)+'</span><div class="t">'+q.html+'</div></div>';
+ h+='<div class="q'+(q.picked?' picked':'')+'" data-id="'+q.id+'"'+(q.edge?' style="border-left:4px solid '+esc(q.edge)+'"':'')+'><div class="h">'+(select?'<div class="box"></div>':'')+'<span class="n">'+esc(q.num)+'</span><div class="t">'+q.html+'</div>'
+  +(q.badge?'<span class="b" style="background:'+esc(q.badge.bg)+';color:'+esc(q.badge.fg)+'">'+esc(q.badge.text)+'</span>':'')+'</div>';
  if(q.image){h+='<img src="'+esc(q.image)+'" alt="Figure">'}
- q.options.forEach(function(o){h+='<div class="o'+(o.ok?' ok':'')+'"><span class="l">'+esc(o.L)+'</span><div class="t">'+o.html+'</div></div>'});
+ q.options.forEach(function(o){h+='<div class="o'+(o.ok?' ok':o.bad?' bad':'')+'"><span class="l">'+esc(o.L)+'</span><div class="t">'+o.html+'</div>'+(o.mark?'<span class="k">'+esc(o.mark)+'</span>':'')+'</div>'});
+ if(q.note){h+='<div class="w">'+esc(q.note)+'</div>'}
  if(q.meta){h+='<div class="m">'+esc(q.meta)+'</div>'}h+='</div>'});
  var r=document.getElementById('root');r.innerHTML=h;
  r.querySelectorAll('.q').forEach(function(el){el.addEventListener('click',function(){post({type:'tap',id:+el.getAttribute('data-id')})})});
@@ -54,7 +64,10 @@ window.addEventListener('resize',size);
 </head><body><div id="root"></div><script>post({type:'ready'})</script></body></html>`;
 }
 
-export default function MathList({ items, select, onTap }: { items: MathItem[]; select?: boolean; onTap: (id: number) => void }) {
+/** A figure path from the website as a full address. */
+export function figure(url?: string | null) { return url ? (url.startsWith('http') ? url : getBaseUrl() + url) : null; }
+
+export default function MathList({ items, select, onTap }: { items: MathItem[]; select?: boolean; onTap?: (id: number) => void }) {
   const base = getBaseUrl();
   const html = useMemo(() => page(base), [base]);
   const [h, setH] = useState(60);
@@ -73,7 +86,7 @@ export default function MathList({ items, select, onTap }: { items: MathItem[]; 
     let m: any; try { m = JSON.parse(raw); } catch { return; }
     if (m.type === 'ready') { ready.current = true; push(); }
     else if (m.type === 'h' && m.h > 0) setH(Math.ceil(m.h));
-    else if (m.type === 'tap') tap.current(m.id);
+    else if (m.type === 'tap') tap.current?.(m.id);
   };
   useEffect(() => {
     if (Platform.OS !== 'web') return;

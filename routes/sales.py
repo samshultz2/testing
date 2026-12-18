@@ -1095,6 +1095,7 @@ def _supplier_dict(s):
             'bank_details': s.bank_details, 'products_supplied': s.products_supplied,
             'notes': s.notes,
             'edit_url': url_for('sales.edit_supplier', supplier_id=s.id),
+            'archive_url': url_for('sales.archive_supplier', supplier_id=s.id),
             'url': url_for('sales.supplier_detail', supplier_id=s.id)}
 
 
@@ -1150,6 +1151,19 @@ def edit_supplier(supplier_id):
     _apply_supplier_fields(s, request.form)
     db.session.commit()
     return _ok('Supplier updated.', url_for('sales.suppliers'))
+
+
+@sales_bp.route('/suppliers/<int:supplier_id>/archive', methods=['POST'])
+@login_required
+def archive_supplier(supplier_id):
+    """Take a supplier off the list. Their orders and payments stay on
+    record (and in reports); they just stop appearing as a choice."""
+    s = db.get_or_404(Supplier, supplier_id)
+    if not can_access_branch(s.branch_id):
+        return _err('That supplier belongs to another branch.', url_for('sales.suppliers'))
+    s.is_active = False
+    db.session.commit()
+    return _ok(f'"{s.company_name}" removed from the supplier list.', url_for('sales.suppliers'))
 
 
 @sales_bp.route('/suppliers/<int:supplier_id>')
@@ -1435,7 +1449,9 @@ def promos():
                     'category': p.category, 'expires_on': p.expires_on.isoformat() if p.expires_on else '',
                     'usage_limit': p.usage_limit, 'used_count': p.used_count or 0,
                     'is_active': bool(p.is_active),
-                    'toggle_url': url_for('sales.toggle_promo', promo_id=p.id)} for p in rows],
+                    'toggle_url': url_for('sales.toggle_promo', promo_id=p.id),
+                    'edit_url': url_for('sales.edit_promo', promo_id=p.id),
+                    'delete_url': url_for('sales.delete_promo', promo_id=p.id)} for p in rows],
         'categories': PRODUCT_CATEGORIES, 'add_url': url_for('sales.add_promo'),
         'urls': {'dashboard': url_for('sales.dashboard')},
     })
@@ -1462,6 +1478,56 @@ def add_promo():
         created_by=session.get('user') or session.get('username') or 'Admin'))
     db.session.commit()
     return _ok(f'Promo code "{code}" added.', url_for('sales.promos'))
+
+
+@sales_bp.route('/promos/<int:promo_id>/edit', methods=['POST'])
+@login_required
+def edit_promo(promo_id):
+    """Change a promo code's terms. Sales already made with it keep the
+    discount they got — only future checkouts see the new terms."""
+    from utils.security import strip_tags
+    p = db.get_or_404(PromoCode, promo_id)
+    if not can_access_branch(p.branch_id):
+        return _err('That code belongs to another branch.', url_for('sales.promos'))
+    f = request.form
+    if 'code' in f:
+        code = (f.get('code') or '').strip().upper()
+        if not code:
+            return _err('A code is required.', url_for('sales.promos'))
+        clash = scope_query(PromoCode.query.filter(func.upper(PromoCode.code) == code,
+                                                   PromoCode.id != p.id), PromoCode).first()
+        if clash:
+            return _err('That code already exists.', url_for('sales.promos'))
+        p.code = code
+    if 'description' in f:
+        p.description = strip_tags(f.get('description') or '').strip() or None
+    if f.get('kind') in ('percent', 'fixed'):
+        p.kind = f.get('kind')
+    if 'value' in f:
+        p.value = f.get('value', type=float) or 0
+    if 'min_purchase' in f:
+        p.min_purchase = f.get('min_purchase', type=float) or 0
+    if 'category' in f:
+        p.category = (f.get('category') or '').strip() or None
+    if 'expires_on' in f:
+        p.expires_on = parse_date(f.get('expires_on'))
+    if 'usage_limit' in f:
+        p.usage_limit = f.get('usage_limit', type=int)
+    db.session.commit()
+    return _ok(f'{p.code} updated.', url_for('sales.promos'))
+
+
+@sales_bp.route('/promos/<int:promo_id>/delete', methods=['POST'])
+@login_required
+def delete_promo(promo_id):
+    """Remove a promo code. Past sales keep the code text on their receipt."""
+    p = db.get_or_404(PromoCode, promo_id)
+    if not can_access_branch(p.branch_id):
+        return _err('That code belongs to another branch.', url_for('sales.promos'))
+    code = p.code
+    db.session.delete(p)
+    db.session.commit()
+    return _ok(f'{code} deleted.', url_for('sales.promos'))
 
 
 @sales_bp.route('/promos/<int:promo_id>/toggle', methods=['POST'])
@@ -2811,8 +2877,11 @@ def asset_detail(asset_id):
         'active_audit_items': active_audit_items,
         'maintenance_url': url_for('sales.asset_maintenance_list', asset_id=a.id),
         'add_maintenance_url': url_for('sales.add_maintenance', asset_id=a.id),
+        'add_units_url': (url_for('sales.add_units', asset_id=a.id)
+                          if a.is_individually_tracked else ''),
     })
-    return jsonify({'ok': True, 'asset': d})
+    return jsonify({'ok': True, 'asset': d, 'statuses': FIXED_ASSET_STATUSES,
+                    'unit_conditions': UNIT_CONDITIONS})
 
 
 @sales_bp.route('/assets/snapshot')
@@ -3174,6 +3243,7 @@ def _unit_dict(u):
         'status_url': url_for('sales.update_unit_status', unit_id=u.id),
         'dispose_url': url_for('sales.dispose_unit', unit_id=u.id),
         'delete_url': url_for('sales.delete_unit', unit_id=u.id),
+        'edit_url': url_for('sales.edit_unit', unit_id=u.id),
         'history_url': url_for('sales.unit_history', unit_id=u.id),
         'checkout_url': url_for('sales.checkout_unit', unit_id=u.id),
         'on_loan': bool(open_loan),
@@ -3314,6 +3384,47 @@ def add_units(asset_id):
         return _err(f'Error: {str(e)}', url_for('sales.assets'))
 
     return _ok(f'{len(created)} unit(s) registered.', url_for('sales.assets'))
+
+
+@sales_bp.route('/assets/units/<int:unit_id>/edit', methods=['POST'])
+@login_required
+def edit_unit(unit_id):
+    """Correct a unit's tag or serial number (a typo at registration, or a
+    replacement sticker). Place, custodian and status have their own logged
+    actions."""
+    u = db.get_or_404(AssetUnit, unit_id)
+    dest = _redirect_target(url_for('sales.assets'))
+    if not can_access_branch(u.branch_id):
+        return _err('That unit belongs to another branch.', dest)
+    f = request.form
+    notes = []
+    if 'unit_tag' in f:
+        tag = (f.get('unit_tag') or '').strip()
+        if not tag:
+            return _err('A unit needs a tag.', dest)
+        if tag != u.unit_tag:
+            if AssetUnit.query.filter(AssetUnit.unit_tag == tag, AssetUnit.id != u.id).first():
+                return _err(f'Another unit is already tagged {tag}.', dest)
+            notes.append(f'tag: {u.unit_tag} → {tag}')
+            u.unit_tag = tag
+    if 'serial_number' in f:
+        serial = (f.get('serial_number') or '').strip() or None
+        if serial != u.serial_number:
+            notes.append(f'serial: {u.serial_number or "—"} → {serial or "—"}')
+            u.serial_number = serial
+    if not notes:
+        return _ok('Nothing changed.', dest)
+    term = get_active_term()
+    sess = get_active_session()
+    db.session.add(AssetLog(
+        asset_id=u.asset_id, unit_id=u.id, branch_id=u.branch_id, event_type='edited',
+        status_before=u.status, status_after=u.status,
+        location_before=u.location, location_after=u.location,
+        custodian_before=u.custodian, custodian_after=u.custodian,
+        note='; '.join(notes), session_id=sess.id if sess else None,
+        term_id=term.id if term else None, created_by=_actor()))
+    db.session.commit()
+    return _ok(f'"{u.unit_tag}" updated.', dest)
 
 
 @sales_bp.route('/assets/units/<int:unit_id>/transfer', methods=['POST'])

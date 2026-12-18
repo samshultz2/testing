@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
-import MathList, { canDrawMaths } from '../../components/MathList';
+import MathList, { canDrawMaths, figure } from '../../components/MathList';
 import { hasWebView } from '../../webview';
 import { confirm } from '../../confirm';
 import * as DocumentPicker from 'expo-document-picker';
 import { act, actJson, download, downloadPost, upload, useSite, withQuery } from '../../site';
 import { api, getBaseUrl } from '../../api';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
-import { Avatar, Button, C, F, Field, Icon, s, Text } from '../../ui';
+import { Avatar, Button, C, F, Field, Icon, s, Text, TINT } from '../../ui';
 import { Cols, HBars, Panel } from '../results/charts';
 import { DateParts } from '../students/common';
 
@@ -405,6 +405,9 @@ export function CbtBankPickScreen({ navigation, route }: any) {
   const { notify, banner } = useNotice();
   const [picked, setPicked] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
+  const [topic, setTopic] = useState<string | null>(null);
+  const timer = useRef<any>(null);
+  const onTopic = (v: string) => { setTopic(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ topic: v }), 400); };
   const add = async () => {
     setBusy(true);
     const r = await act(p.url.split('?')[0], { bank_id: picked });
@@ -422,7 +425,23 @@ export function CbtBankPickScreen({ navigation, route }: any) {
         <Head title="Question bank" sub={d.e?.title} />
         {banner}
         <Select label="Subject" value={d.subject_id ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v })} />
-        {(d.questions || []).map((q: any) => {
+        <Search value={topic ?? d.topic ?? ''} onChange={onTopic} placeholder="Filter by topic" />
+        {d.questions?.length ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+            <Text style={{ flex: 1, color: C.slate }}>{d.questions.length} question{d.questions.length === 1 ? '' : 's'}</Text>
+            <Pressable hitSlop={8} onPress={() => setPicked(picked.length === d.questions.length ? [] : d.questions.map((q: any) => q.id))}>
+              <Text style={{ color: C.brand, fontWeight: '700' }}>{picked.length === d.questions.length ? 'Untick all' : 'Tick all'}</Text>
+            </Pressable>
+          </View>
+        ) : null}
+        {canDrawMaths() && d.questions?.length ? (
+          <MathList select onTap={(id) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id])}
+            items={d.questions.map((q: any, i: number) => ({
+              id: q.id, num: `${i + 1}.`, html: q.question_text || '', picked: picked.includes(q.id), image: figure(q.image_url),
+              options: ['a', 'b', 'c', 'd'].filter((L) => q['option_' + L]).map((L) => ({ L: L.toUpperCase(), html: q['option_' + L], ok: (q.correct_option || '').toUpperCase() === L.toUpperCase() })),
+              meta: [q.topic || 'No topic', `${q.marks} mark${Number(q.marks) === 1 ? '' : 's'}`].join(' · '),
+            }))} />
+        ) : (d.questions || []).map((q: any) => {
           const on = picked.includes(q.id);
           return (
             <Pressable key={q.id} onPress={() => setPicked(on ? picked.filter((x) => x !== q.id) : [...picked, q.id])}
@@ -505,7 +524,20 @@ export function CbtReviewScreen({ route }: any) {
           <Head title={a.student_name || 'Script'} sub={`${d.exam?.title || ''} · ${a.status || ''}`} />
           <Tiles items={[{ label: 'Score', value: `${a.score ?? '–'}/${a.total ?? '–'}`, tone: (a.score || 0) / (a.total || 1) >= 0.5 ? 'good' : 'bad' },
             { label: 'Violations', value: a.violations || 0, tone: a.violations ? 'mid' : 'good' }, d.total_away ? (d.total_away < 60 ? { label: 'Time away', value: d.total_away, unit: ' s' } : { label: 'Time away', value: Math.round(d.total_away / 60), unit: ' min' }) : null]} />
-          {(d.rows || []).map((r: any, i: number) => (
+          {canDrawMaths() && d.rows?.length ? (
+            <MathList items={d.rows.map((r: any, i: number) => {
+              const key = (r.q.correct_option || '').toUpperCase();
+              return {
+                id: i, num: `${i + 1}.`, html: r.q.question_text || '', image: figure(r.q.image_url),
+                edge: r.is_correct ? C.good : r.selected ? C.bad : C.line,
+                options: ['a', 'b', 'c', 'd'].filter((L) => r.q['option_' + L]).map((L) => {
+                  const U = L.toUpperCase();
+                  return { L: U, html: r.q['option_' + L], ok: key === U, bad: r.selected === U && key !== U, mark: r.selected === U ? 'their answer' : undefined };
+                }),
+                note: r.selected ? undefined : 'Not answered',
+              };
+            })} />
+          ) : (d.rows || []).map((r: any, i: number) => (
             <View key={i} style={[s.card, { borderLeftWidth: 4, borderLeftColor: r.is_correct ? C.good : r.selected ? C.bad : C.line }]}>
               <Text style={{ color: C.ink, lineHeight: 21 }}><Text style={{ fontWeight: '800', color: C.brand }}>{i + 1}. </Text>{plain(r.q.question_text)}</Text>
               {['a', 'b', 'c', 'd'].filter((L) => r.q['option_' + L]).map((L) => {
@@ -554,7 +586,21 @@ export function CbtItemsScreen({ route }: any) {
               <Tiles items={[{ label: 'Reliability (KR-20)', value: sm.kr20 ?? '–', sub: sm.kr20_label }, { label: 'Average', value: sm.mean_pct, unit: '%', sub: `${sm.respondents} scripts` },
                 { label: 'Keep', value: sm.keep, tone: 'good' }, { label: 'Review / rewrite', value: (sm.review || 0) + (sm.reject || 0), tone: sm.reject ? 'bad' : 'mid' }]} />
               {(an.recommendations || []).map((r: any, i: number) => <Banner key={i} tone={r.tone === 'bad' || r.tone === 'danger' ? 'error' : r.tone === 'good' ? 'success' : 'warn'} text={`${r.title}: ${r.text}`} />)}
-              {(an.items || []).map((it: any) => (
+              {canDrawMaths() && an.items?.length ? (
+                <MathList items={an.items.map((it: any) => {
+                  const [bg, fg] = TINT[(VERDICT[it.verdict]?.[1] || 'slate') as keyof typeof TINT];
+                  const texts = it.option_texts || {};
+                  return {
+                    id: it.number, num: `${it.number}.`, html: it.full_text ?? it.text ?? '', image: figure(it.image_url),
+                    badge: { text: VERDICT[it.verdict]?.[0] || it.verdict_label, bg, fg },
+                    options: (it.options || []).filter((o: any) => texts[o.option] || o.picks).map((o: any) => ({
+                      L: o.option, html: texts[o.option] || '', ok: o.is_key,
+                      mark: `${o.rate}%${o.flag === 'weak' ? ' · weak' : o.flag === 'attractive' ? ' · pulls strong students' : ''}`,
+                    })),
+                    meta: `${it.p_pct}% right (${it.p_label}) · discrimination ${it.d ?? '–'} (${it.d_label})${it.blank ? ` · ${it.blank} blank` : ''}${it.topic ? ` · ${it.topic}` : ''}`,
+                  };
+                })} />
+              ) : (an.items || []).map((it: any) => (
                 <View key={it.number} style={s.card}>
                   <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
                     <Text style={{ flex: 1, color: C.ink }}><Text style={{ fontWeight: '800', color: C.brand }}>{it.number}. </Text>{plain(it.text)}</Text>
