@@ -23,6 +23,9 @@ class ApiToken(db.Model):
     device = db.Column(db.String(120))
     platform = db.Column(db.String(20))
     app_version = db.Column(db.String(20))
+    # Staff app: the phone's Expo push token, so the bell reaches the phone.
+    # Tied to this sign-in, so signing out (or a revoked token) stops pushes.
+    push_token = db.Column(db.String(200), index=True)
     created_at = db.Column(db.DateTime, default=local_now)
     last_used_at = db.Column(db.DateTime, default=local_now)
     revoked_at = db.Column(db.DateTime)

@@ -8,6 +8,7 @@ import { ActionMenu, Blank, Head, PageView, Select, Seg, TermClass, Tiles, useNo
 import { Avatar, Button, C, Text } from '../../ui';
 import { Flow, subLine } from './common';
 import { Cols, HBars, Insight, Insights, LeagueRow, n1, Panel, PassSplit, r1, StudentList, toneOf, Trend } from './charts';
+import { tbg, tfg, tbd } from '../../theme';
 
 const plural = (n: number, w: string, pl?: string) => `${n} ${n === 1 ? w : pl || w + 's'}`;
 
@@ -196,7 +197,7 @@ export function InstitutionScreen({ navigation, route }: any) {
             d.is_admin && { icon: auto ? 'toggle' : 'toggle-outline', label: `Auto-email each term: ${auto ? 'On' : 'Off'}`, onPress: toggleAuto },
           ]} />} />
           {banner}
-          <View style={{ backgroundColor: '#fff', borderRadius: 18, padding: 14, marginBottom: 12 }}>
+          <View style={{ backgroundColor: tbg('#fff'), borderRadius: 18, padding: 14, marginBottom: 12 }}>
             <Select label="Term" value={d.term_id} options={d.terms.map((t: any) => ({ value: t.id, label: t.full_name }))}
               onChange={(v) => p.go({ term_id: v, scope: 'school', scope_id: '' })} />
             <Text style={{ color: C.muted, fontSize: 13, marginBottom: 6 }}>Look at</Text>
@@ -303,7 +304,7 @@ function ScoreMenu({ d, title }: { d: any; title: string }) {
 
 function TermOnly({ d, onChange }: { d: any; onChange: (v: any) => void }) {
   return (
-    <View style={{ backgroundColor: '#fff', borderRadius: 18, padding: 14, paddingBottom: 2, marginBottom: 12 }}>
+    <View style={{ backgroundColor: tbg('#fff'), borderRadius: 18, padding: 14, paddingBottom: 2, marginBottom: 12 }}>
       <Select label="Term" value={d.term_id} options={d.terms.map((t: any) => ({ value: t.id, label: t.full_name }))} onChange={onChange} />
     </View>
   );

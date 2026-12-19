@@ -12,6 +12,7 @@ import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Searc
 import { Button, C, Field, Icon, s, Text } from '../ui';
 import { DateParts } from './students/common';
 import { Line, Pill, useRefocus, useRun } from './admin/HrScreens';
+import { tbg, tfg, tbd } from '../theme';
 
 /* The website's remaining stand-alone pages: the Mock JAMB study area (set
  * work and follow it, topic notes), batch-scanning WAEC/JAMB results,
@@ -24,8 +25,8 @@ const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : 0);
 
 function Bar({ value, color = C.brand }: { value: number; color?: string }) {
   return (
-    <View style={{ height: 6, borderRadius: 3, backgroundColor: '#e2e8f0', overflow: 'hidden', marginTop: 6 }}>
-      <View style={{ width: `${Math.max(0, Math.min(100, value))}%`, height: 6, backgroundColor: color }} />
+    <View style={{ height: 6, borderRadius: 3, backgroundColor: tbg('#e2e8f0'), overflow: 'hidden', marginTop: 6 }}>
+      <View style={{ width: `${Math.max(0, Math.min(100, value))}%`, height: 6, backgroundColor: tbg(color) }} />
     </View>
   );
 }
@@ -93,7 +94,7 @@ export function StudyAdminScreen({ navigation, route }: any) {
                 </View>
                 <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>
                   {[x.subject_name, `${(d.cls_names || {})[x.class_id] || ''}${x.arm_id ? ' ' + ((d.arm_names || {})[x.arm_id] || '') : ''}`, `${x.total} questions`].filter(Boolean).join(' · ')}
-                  {x.due_date ? <Text style={{ color: late ? C.bad : C.muted }}> · due {x.due_date}</Text> : null}
+                  {x.due_date ? <Text style={{ color: tfg(late ? C.bad : C.muted) }}> · due {x.due_date}</Text> : null}
                 </Text>
                 <Bar value={pct(x.finished, x.class_size)} />
               </Pressable>
@@ -217,10 +218,10 @@ export function StudyWorkScreen({ navigation, route }: any) {
                   <View key={t.topic} style={{ paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
                     <View style={{ flexDirection: 'row' }}>
                       <Text style={{ flex: 1, color: C.ink }}>{t.topic}</Text>
-                      <Text style={{ color: t.accuracy >= 50 ? C.good : C.bad, fontWeight: '700' }}>{t.accuracy}%</Text>
+                      <Text style={{ color: tfg(t.accuracy >= 50 ? C.good : C.bad), fontWeight: '700' }}>{t.accuracy}%</Text>
                     </View>
                     <Text style={{ color: C.muted, fontSize: 12 }}>{t.answers} answers</Text>
-                    <Bar value={t.accuracy} color={t.accuracy >= 50 ? C.good : C.bad} />
+                    <Bar value={t.accuracy} color={tfg(t.accuracy >= 50 ? C.good : C.bad)} />
                   </View>
                 ))}
               </View>
@@ -425,7 +426,7 @@ export function ScanBatchScreen({ route }: any) {
                   <Check label={it.filename} sub={it.error || (ps.name ? `Name on slip: ${ps.name}` : 'No name read')} value={!!r.include} onChange={(v) => set('include', v)} />
                   {it.error ? null : (
                     <>
-                      {it.score != null ? <Text style={{ color: it.score >= 80 ? C.good : C.warn, fontSize: 12.5, marginBottom: 6 }}>{it.matched_name ? `Matched to ${it.matched_name} (${Math.round(it.score)}% alike)` : 'No student matched — choose one'}</Text> : null}
+                      {it.score != null ? <Text style={{ color: tfg(it.score >= 80 ? C.good : C.warn), fontSize: 12.5, marginBottom: 6 }}>{it.matched_name ? `Matched to ${it.matched_name} (${Math.round(it.score)}% alike)` : 'No student matched — choose one'}</Text> : null}
                       <View style={{ flexDirection: 'row', gap: 8 }}>
                         <Select style={{ flex: 2 }} label="Student" value={r.student_id} options={(rev.students || []).map((st: any) => ({ value: String(st.id), label: `${st.name} · ${st.student_id}` }))} onChange={(v) => set('student_id', v)} />
                         <View style={{ flex: 1 }}><Field label="Year" value={r.year} keyboardType="number-pad" onChangeText={(v: string) => set('year', v.replace(/\D/g, ''))} /></View>
@@ -473,8 +474,8 @@ export function TasksScreen({ navigation, route }: any) {
             </View>
             <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>
               {[j.created_by, j.created_at ? String(j.created_at).slice(0, 16).replace('T', ' ') : '', j.total ? `${j.progress || 0} of ${j.total}` : ''].filter(Boolean).join(' · ')}</Text>
-            {j.total ? <Bar value={pct(j.progress || 0, j.total)} color={j.status === 'failed' ? C.bad : C.brand} /> : null}
-            {j.message ? <Text style={{ color: j.status === 'failed' ? C.bad : C.slate, fontSize: 12.5, marginTop: 6 }}>{j.message}</Text> : null}
+            {j.total ? <Bar value={pct(j.progress || 0, j.total)} color={tfg(j.status === 'failed' ? C.bad : C.brand)} /> : null}
+            {j.message ? <Text style={{ color: tfg(j.status === 'failed' ? C.bad : C.slate), fontSize: 12.5, marginTop: 6 }}>{j.message}</Text> : null}
           </View>
         ))}
       </>
@@ -622,7 +623,7 @@ export function ErrorLogScreen({ navigation, route }: any) {
           ]} />
           <Seg value={kind} onChange={setKind} options={[{ value: 'all', label: 'All' }, { value: 'server', label: 'Server' }, { value: 'client', label: 'Browsers' }]} />
           {!groups.length ? <Blank icon="checkmark-circle-outline" title="No errors" text="Nothing has gone wrong lately." /> : groups.map((g: any, i: number) => (
-            <Pressable key={i} onPress={() => setOpen(g)} style={[s.card, { borderLeftWidth: 4, borderLeftColor: g.e.ts >= d.day_cutoff ? C.bad : C.line }]}>
+            <Pressable key={i} onPress={() => setOpen(g)} style={[s.card, { borderLeftWidth: 4, borderLeftColor: tbd(g.e.ts >= d.day_cutoff ? C.bad : C.line) }]}>
               <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
                 <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }} numberOfLines={2}>{g.e.message}</Text>
                 {g.count > 1 ? <Badge text={`×${g.count}`} tint="rose" /> : null}
@@ -638,8 +639,8 @@ export function ErrorLogScreen({ navigation, route }: any) {
                 <Text style={{ color: C.muted, fontSize: 12.5 }}>{open.count > 1 ? `${open.count} times, first ${open.first}, last ${open.e.ts}` : open.e.ts}</Text>
                 <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>Who: {(open.users || []).filter(Boolean).join(', ') || '—'}</Text>
                 {open.e.detail ? (
-                  <ScrollView horizontal style={{ backgroundColor: '#0f172a', borderRadius: 10, padding: 10, maxHeight: 360 }}>
-                    <Text style={{ color: '#e2e8f0', fontSize: 11.5, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' }}>{open.e.detail}</Text>
+                  <ScrollView horizontal style={{ backgroundColor: tbg('#0f172a'), borderRadius: 10, padding: 10, maxHeight: 360 }}>
+                    <Text style={{ color: tfg('#e2e8f0'), fontSize: 11.5, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' }}>{open.e.detail}</Text>
                   </ScrollView>
                 ) : null}
                 <Button title="Share" icon="share-outline" kind="ghost" style={{ marginTop: 10 }}
@@ -668,7 +669,7 @@ export function ShareAppScreen({ navigation, route }: any) {
           {d.qr_svg ? (
             Platform.OS === 'web'
               ? <Image source={{ uri: 'data:image/svg+xml;utf8,' + encodeURIComponent(d.qr_svg) }} style={{ width: 240, height: 240 }} resizeMode="contain" />
-              : WebView ? <View style={{ width: 240, height: 240 }}><WebView originWhitelist={['*']} scrollEnabled={false} style={{ backgroundColor: '#fff' }}
+              : WebView ? <View style={{ width: 240, height: 240 }}><WebView originWhitelist={['*']} scrollEnabled={false} style={{ backgroundColor: tbg('#fff') }}
                 source={{ html: `<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#fff">${d.qr_svg.replace(/<\?xml[^>]*>/, '')}</body></html>` }} /></View> : null
           ) : null}
           <Text style={{ color: C.ink, fontWeight: '700', marginTop: 10 }}>{d.share_url}</Text>
@@ -755,7 +756,7 @@ export function TermAssessmentScreen({ navigation, route }: any) {
                 onChangeText={(v: string) => setVals({ ...vals, [String(it.at.id)]: v.replace(/\D/g, '') })} /></View>
             </View>
           ))}
-          <Text style={{ color: total === 100 ? C.good : C.warn, fontWeight: '700', textAlign: 'right' }}>Total {total}</Text>
+          <Text style={{ color: tfg(total === 100 ? C.good : C.warn), fontWeight: '700', textAlign: 'right' }}>Total {total}</Text>
         </View>
         {editable && (d.others || []).length ? (
           <>

@@ -7,6 +7,7 @@ import { ActionMenu, Badge, Banner, Blank, Head, PageView, Search, Seg, Select, 
 import { Avatar, Button, C, F, Field, Icon, IconName, s, Text } from '../../ui';
 import { CompareRows, Cols, Delta, GRADE_COL, HBars, Insights, LeagueRow, LineChart, n1, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from './ExternalScreens';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* External-exam analytics (WAEC, NECO, JAMB and the mocks): the website's
  * analytics hub, trends, class comparison, watchlist, readiness, predictions,
@@ -46,7 +47,7 @@ export function AnalyticsLinks({ navigation, here }: { navigation: any; here: st
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }} contentContainerStyle={{ gap: 6 }}>
       {LINKS.filter((l) => l[1] !== here).map(([label, screen, icon, url]) => (
         <Pressable key={screen} onPress={() => navigation.push(screen, { url })}
-          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: '#fff', borderWidth: 1, borderColor: C.line }, pressed && { opacity: 0.6 }]}>
+          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg('#fff'), borderWidth: 1, borderColor: C.line }, pressed && { opacity: 0.6 }]}>
           <Icon name={icon} size={14} color={C.brand} style={{ marginRight: 5 }} />
           <Text style={{ color: C.slate, fontWeight: '600', fontSize: 13 }}>{label}</Text>
         </Pressable>
@@ -59,13 +60,13 @@ function YearPick({ years, value, onChange, label = 'Exam year', blank }: { year
   return <Select label={label} value={value ?? ''} blank={blank} options={(years || []).map((y: any) => ({ value: y, label: String(y) }))} onChange={onChange} style={{ flex: 1 }} />;
 }
 
-const gradeParts = (dist: Record<string, number> = {}, order = Object.keys(GRADE_COL)) => order.map((g) => ({ label: g, value: dist[g] || 0, color: GRADE_COL[g] || '#94a3b8' }));
+const gradeParts = (dist: Record<string, number> = {}, order = Object.keys(GRADE_COL)) => order.map((g) => ({ label: g, value: dist[g] || 0, color: tfg(GRADE_COL[g] || '#94a3b8') }));
 const gradeCols = (dist: Record<string, number> = {}, order = Object.keys(GRADE_COL)) => order.map((g) => ({ label: g, value: dist[g] || 0,
   tone: ['A1', 'B2', 'B3', 'C4', 'C5', 'C6'].includes(g) ? 'good' : ['D7', 'E8'].includes(g) ? 'mid' : 'bad' }));
 
 function Row({ left, right, sub, onPress, lead }: { left: string; right?: React.ReactNode; sub?: string; onPress?: () => void; lead?: React.ReactNode }) {
   return (
-    <Pressable disabled={!onPress} onPress={onPress} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+    <Pressable disabled={!onPress} onPress={onPress} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
       {lead ? <View style={{ marginRight: 10 }}>{lead}</View> : null}
       <View style={{ flex: 1 }}>
         <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{left}</Text>
@@ -82,7 +83,7 @@ function GenderRows({ rows, kind }: { rows: any[]; kind: 'jamb' | 'grade' }) {
   return (
     <Panel icon="people" title="By gender" sub={kind === 'jamb' ? 'Mean score and share at 200+' : 'Credit and distinction rates'}>
       {rows.map((g: any) => (
-        <View key={g.gender} style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+        <View key={g.gender} style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
           <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
             <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>{g.gender}</Text>
             <Text style={{ color: C.muted, fontSize: 12.5 }}>{kind === 'jamb' ? `${g.candidates} candidates` : `${g.entries} entries`}</Text>
@@ -197,10 +198,10 @@ export function AnalyticsHubScreen({ navigation, route }: any) {
                   ) : null}
                   {d.projection ? (
                     <View style={[s.card, { backgroundColor: C.brand }]}>
-                      <Text style={{ color: '#e0e7ff', fontSize: 13 }}>Projected JAMB mean for {d.projection.next_year}</Text>
+                      <Text style={{ color: tfg('#e0e7ff'), fontSize: 13 }}>Projected JAMB mean for {d.projection.next_year}</Text>
                       <Text style={{ color: '#fff', fontFamily: F.head, fontSize: 34, marginTop: 2 }}>{n1(d.projection.projected_mean)}</Text>
-                      <Text style={{ color: '#e0e7ff', fontSize: 13 }}>Likely {n1(d.projection.low)}–{n1(d.projection.high)} · {d.projection.direction === 'up' ? 'trending up' : d.projection.direction === 'down' ? 'trending down' : 'flat'} ({d.projection.slope_per_year}/yr) · confidence {d.projection.confidence}</Text>
-                      <Text style={{ color: '#c7d2fe', fontSize: 11.5, marginTop: 8 }}>A straight-line projection from past years: a guide, not a guarantee.</Text>
+                      <Text style={{ color: tfg('#e0e7ff'), fontSize: 13 }}>Likely {n1(d.projection.low)}–{n1(d.projection.high)} · {d.projection.direction === 'up' ? 'trending up' : d.projection.direction === 'down' ? 'trending down' : 'flat'} ({d.projection.slope_per_year}/yr) · confidence {d.projection.confidence}</Text>
+                      <Text style={{ color: tfg('#c7d2fe'), fontSize: 11.5, marginTop: 8 }}>A straight-line projection from past years: a guide, not a guarantee.</Text>
                     </View>
                   ) : null}
                   {d.subject_scorecard?.length ? (
@@ -261,9 +262,9 @@ function YoY({ yoy, neco }: { yoy: any; neco?: any[] }) {
   const years = Array.from(new Set([...(yoy?.waec_trends || []), ...(yoy?.jamb_trends || []), ...(neco || [])].map((r: any) => r.year))).sort();
   const at = (rows: any[] | undefined, k: string) => years.map((y) => rows?.find((r: any) => r.year === y)?.[k] ?? null);
   const series = [
-    yoy?.waec_trends?.length ? { name: 'WAEC credit %', values: at(yoy.waec_trends, 'pass_rate'), color: '#6366f1' } : null,
-    neco?.length ? { name: 'NECO credit %', values: at(neco, 'pass_rate'), color: '#0ea5e9' } : null,
-    yoy?.jamb_trends?.length ? { name: 'JAMB 200+ %', values: at(yoy.jamb_trends, 'above_200_rate'), color: '#10b981' } : null,
+    yoy?.waec_trends?.length ? { name: 'WAEC credit %', values: at(yoy.waec_trends, 'pass_rate'), color: tfg('#6366f1') } : null,
+    neco?.length ? { name: 'NECO credit %', values: at(neco, 'pass_rate'), color: tfg('#0ea5e9') } : null,
+    yoy?.jamb_trends?.length ? { name: 'JAMB 200+ %', values: at(yoy.jamb_trends, 'above_200_rate'), color: tfg('#10b981') } : null,
   ].filter(Boolean) as any[];
   return (
     <>
@@ -271,7 +272,7 @@ function YoY({ yoy, neco }: { yoy: any; neco?: any[] }) {
       {yoy?.jamb_trends?.length > 1 ? (
         <View style={{ marginTop: 14 }}>
           <Text style={{ fontWeight: '700', color: C.ink, marginBottom: 2 }}>JAMB mean score</Text>
-          <LineChart labels={yoy.jamb_trends.map((r: any) => String(r.year))} series={[{ values: yoy.jamb_trends.map((r: any) => r.mean_score), color: '#10b981' }]} height={110} />
+          <LineChart labels={yoy.jamb_trends.map((r: any) => String(r.year))} series={[{ values: yoy.jamb_trends.map((r: any) => r.mean_score), color: tfg('#10b981') }]} height={110} />
         </View>
       ) : null}
     </>
@@ -313,8 +314,8 @@ function HubMore({ d, navigation }: { d: any; navigation: any }) {
           {wn.head_to_head?.pairs ? (
             <>
               <Text style={{ fontWeight: '700', color: C.ink, marginBottom: 6 }}>Same student, same subject ({wn.head_to_head.pairs} pairs)</Text>
-              <StackBar parts={[{ label: 'WAEC better', value: wn.head_to_head.waec_better, color: '#6366f1' }, { label: 'Same', value: wn.head_to_head.same, color: '#cbd5e1' },
-                { label: 'NECO better', value: wn.head_to_head.neco_better, color: '#0ea5e9' }]} />
+              <StackBar parts={[{ label: 'WAEC better', value: wn.head_to_head.waec_better, color: tfg('#6366f1') }, { label: 'Same', value: wn.head_to_head.same, color: tfg('#cbd5e1') },
+                { label: 'NECO better', value: wn.head_to_head.neco_better, color: tfg('#0ea5e9') }]} />
             </>
           ) : null}
           {wn.subjects?.length ? (
@@ -345,7 +346,7 @@ function HubMore({ d, navigation }: { d: any; navigation: any }) {
       <Panel icon="clipboard" title="Mock WAEC progression" sub="Average credits per student">
         {d.mock_waec_trend?.length ? (
           <>
-            <LineChart labels={d.mock_waec_trend.map((m: any) => m.label)} series={[{ values: d.mock_waec_trend.map((m: any) => m.avg_credits), color: '#10b981' }]} />
+            <LineChart labels={d.mock_waec_trend.map((m: any) => m.label)} series={[{ values: d.mock_waec_trend.map((m: any) => m.avg_credits), color: tfg('#10b981') }]} />
             {d.mock_waec_trend.map((m: any) => <Row key={m.label} left={m.label} sub={`${m.students} students · 5+ credits ${pct(m.with_5_credits_pct)}`} right={n1(m.avg_credits)} />)}
           </>
         ) : <Text style={{ color: C.muted }}>No Mock WAEC results this session yet.</Text>}
@@ -439,8 +440,8 @@ function BoardChips({ t, p }: { t: any; p: any }) {
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }} contentContainerStyle={{ gap: 6 }}>
       {(t.exams || []).map(([k, l]: any) => (
-        <Pressable key={k} onPress={() => p.go({ exam: k, a: '', b: '' })} style={{ paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: t.key === k ? C.brand : '#fff', borderWidth: 1, borderColor: t.key === k ? C.brand : C.line }}>
-          <Text style={{ color: t.key === k ? '#fff' : C.slate, fontWeight: '600' }}>{l}</Text>
+        <Pressable key={k} onPress={() => p.go({ exam: k, a: '', b: '' })} style={{ paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(t.key === k ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(t.key === k ? C.brand : C.line) }}>
+          <Text style={{ color: tfg(t.key === k ? '#fff' : C.slate), fontWeight: '600' }}>{l}</Text>
         </Pressable>
       ))}
     </ScrollView>
@@ -470,7 +471,7 @@ export function ExamByClassScreen({ navigation, route }: any) {
               {u.map((r: any, i: number) => (
                 <View key={r.label} style={s.card}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
-                    <Text style={{ fontWeight: '800', color: i === 0 ? '#f59e0b' : C.faint, width: 24 }}>{i + 1}</Text>
+                    <Text style={{ fontWeight: '800', color: tfg(i === 0 ? '#f59e0b' : C.faint), width: 24 }}>{i + 1}</Text>
                     <Text style={{ flex: 1, fontWeight: '800', color: C.ink, fontSize: 16 }}>{r.label}</Text>
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.students} students</Text>
                   </View>
@@ -489,7 +490,7 @@ export function ExamByClassScreen({ navigation, route }: any) {
 
 function StatusBar({ counts, total }: { counts: Record<string, number>; total?: number }) {
   const keys = ['READY', 'CONDITIONAL', 'AT_RISK', 'NOT_READY', 'NO_DATA'].filter((k) => counts?.[k] != null);
-  return <StackBar parts={keys.map((k) => ({ label: STATUS[k][0], value: counts[k] || 0, color: STATUS[k][2] }))} />;
+  return <StackBar parts={keys.map((k) => ({ label: STATUS[k][0], value: counts[k] || 0, color: tfg(STATUS[k][2]) }))} />;
 }
 
 /** Live watchlist: SSS3 candidates off track, by blocker and by class. */
@@ -590,8 +591,8 @@ export function ExamReadinessScreen({ navigation, route }: any) {
           {f.counts ? <View style={s.card}><StatusBar counts={f.counts} /></View> : null}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 10 }} contentContainerStyle={{ gap: 6 }}>
             {['all', 'READY', 'CONDITIONAL', 'AT_RISK', 'NOT_READY', 'NO_DATA'].map((k) => (
-              <Pressable key={k} onPress={() => setOnly(k)} style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: only === k ? C.brand : '#fff', borderWidth: 1, borderColor: only === k ? C.brand : C.line }}>
-                <Text style={{ color: only === k ? '#fff' : C.slate, fontWeight: '600' }}>{k === 'all' ? 'Everyone' : `${STATUS[k][0]} ${f.counts?.[k] ?? 0}`}</Text>
+              <Pressable key={k} onPress={() => setOnly(k)} style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(only === k ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(only === k ? C.brand : C.line) }}>
+                <Text style={{ color: tfg(only === k ? '#fff' : C.slate), fontWeight: '600' }}>{k === 'all' ? 'Everyone' : `${STATUS[k][0]} ${f.counts?.[k] ?? 0}`}</Text>
               </Pressable>
             ))}
           </ScrollView>
@@ -652,7 +653,7 @@ export function ExamPredictionsScreen({ navigation, route }: any) {
                       <Text style={{ fontWeight: '700', color: C.ink }}>Mock {r.mock_range}%</Text>
                       <Text style={{ color: C.slate, fontSize: 12 }}>mostly {r.most_common_grade} · avg {n1(r.avg_waec_points)} pts · {r.sample_size}</Text>
                     </View>
-                    <StackBar parts={dist.map(([g, v]: any) => ({ label: g, value: v, color: GRADE_COL[g] || '#94a3b8' }))} />
+                    <StackBar parts={dist.map(([g, v]: any) => ({ label: g, value: v, color: tfg(GRADE_COL[g] || '#94a3b8') }))} />
                   </View>
                 );
               })}
@@ -694,7 +695,7 @@ export function WaecModelScreen({ route }: any) {
           {(d.methods || []).map((m: string) => (
             <Pressable key={m} disabled={!!busy || d.setting === m} onPress={() => post({ action: 'save_method', method: m }, m)}
               style={{ flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 10, borderTopWidth: 1, borderColor: C.line }}>
-              <Icon name={d.setting === m ? 'radio-button-on' : 'radio-button-off'} size={20} color={d.setting === m ? C.brand : C.muted} style={{ marginRight: 10, marginTop: 1 }} />
+              <Icon name={d.setting === m ? 'radio-button-on' : 'radio-button-off'} size={20} color={tfg(d.setting === m ? C.brand : C.muted)} style={{ marginRight: 10, marginTop: 1 }} />
               <View style={{ flex: 1 }}>
                 <Text style={{ fontWeight: '700', color: C.ink, textTransform: 'capitalize' }}>{m}{busy === m ? ' …' : ''}</Text>
                 <Text style={{ color: C.slate, fontSize: 13 }}>{ENGINE[m] || ''}</Text>
@@ -738,7 +739,7 @@ export function ExamPredictionScreen({ navigation, route }: any) {
           <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }]}>
             <View style={{ flex: 1 }}>
               <Text style={{ color: C.muted, fontSize: 13 }}>Admission readiness</Text>
-              <Text style={{ fontFamily: F.head, fontSize: 22, color: STATUS[rd.status]?.[2] || C.ink }}>{STATUS[rd.status]?.[0] || 'Unknown'}</Text>
+              <Text style={{ fontFamily: F.head, fontSize: 22, color: tfg(STATUS[rd.status]?.[2] || C.ink) }}>{STATUS[rd.status]?.[0] || 'Unknown'}</Text>
               {rd.target_course ? <Text style={{ color: C.slate, fontSize: 13 }}>Target: {rd.target_course}{rd.target_university ? `, ${rd.target_university}` : ''}</Text> : null}
             </View>
             {rd.aggregate?.aggregate != null ? (
@@ -759,7 +760,7 @@ export function ExamPredictionScreen({ navigation, route }: any) {
             <Panel icon="map" title="Action plan" sub={plan.headline}>
               {plan.narrative && plan.narrative !== plan.headline ? <Text style={{ color: C.slate, lineHeight: 20, marginBottom: 8 }}>{plan.narrative}</Text> : null}
               {(plan.actions || []).map((a: any, i: number) => (
-                <View key={i} style={{ flexDirection: 'row', paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                <View key={i} style={{ flexDirection: 'row', paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                   <Badge text={a.priority} tint={a.priority === 'HIGH' ? 'rose' : a.priority === 'MEDIUM' ? 'amber' : 'slate'} />
                   <View style={{ flex: 1, marginLeft: 8 }}>
                     <Text style={{ fontWeight: '700', color: C.ink }}>{a.area}</Text>
@@ -912,8 +913,8 @@ function CutoffSheet({ ed, subjects, onClose, onSave }: { ed: any; subjects: str
           const on = req.includes(sb);
           return (
             <Pressable key={sb} onPress={() => set('required_subjects')(on ? req.filter((x) => x !== sb) : [...req, sb])}
-              style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: on ? C.brand : C.line, backgroundColor: on ? C.brand : '#fff' }}>
-              <Text style={{ fontSize: 12.5, color: on ? '#fff' : C.slate }}>{sb}</Text>
+              style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: tbd(on ? C.brand : C.line), backgroundColor: tbg(on ? C.brand : '#fff') }}>
+              <Text style={{ fontSize: 12.5, color: tfg(on ? '#fff' : C.slate) }}>{sb}</Text>
             </Pressable>
           );
         })}
@@ -991,7 +992,7 @@ export function WaecBroadsheetScreen({ navigation, route }: any) {
                   onRow={(i) => navigation.navigate('ExamStudent', { url: `${R}/${bd}/student/${rows[i].student.id}` })}
                   rows={rows.map((r: any) => ({ key: r.student.id, cells: [
                     <View><Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{r.student.full_name}</Text>
-                      <Text style={{ fontSize: 11.5, color: r.has_5_incl_core ? C.good : C.bad }}>{r.has_5_incl_core ? '5 incl. Eng & Maths' : 'short of benchmark'}</Text></View>,
+                      <Text style={{ fontSize: 11.5, color: tfg(r.has_5_incl_core ? C.good : C.bad) }}>{r.has_5_incl_core ? '5 incl. Eng & Maths' : 'short of benchmark'}</Text></View>,
                     <Text style={{ fontWeight: '800', color: C.ink }}>{r.credits}</Text>,
                     ...subs.map((sb) => (r.cells?.[sb] ? <GradeChip g={r.cells[sb]} /> : <Text style={{ color: C.faint }}>·</Text>)),
                   ] }))} />
@@ -1002,11 +1003,11 @@ export function WaecBroadsheetScreen({ navigation, route }: any) {
               {subs.map((sb) => {
                 const x = bs.subject_summary?.[sb] || {};
                 return (
-                  <View key={sb} style={{ paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+                  <View key={sb} style={{ paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
                     <View style={{ flexDirection: 'row', marginBottom: 5 }}>
                       <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>{sb}</Text>
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.offered} sat · avg {x.avg_grade} · </Text>
-                      <Text style={{ fontWeight: '800', color: x.pass_rate >= 70 ? C.good : x.pass_rate >= 50 ? C.warn : C.bad }}>{pct(x.pass_rate)}</Text>
+                      <Text style={{ fontWeight: '800', color: tfg(x.pass_rate >= 70 ? C.good : x.pass_rate >= 50 ? C.warn : C.bad) }}>{pct(x.pass_rate)}</Text>
                     </View>
                     <StackBar parts={gradeParts(x.distribution, bs.grade_order)} legend={false} />
                   </View>
@@ -1174,7 +1175,7 @@ export function ExamAspirationsScreen({ navigation, route }: any) {
           {x.insight?.actions?.length ? <Insights items={x.insight.actions.map((a: any) => ({ tone: LEVEL[a.tone] || 'insight', title: a.title, text: a.detail }))} /> : null}
           {x.eligibility?.length ? (
             <Panel icon="flag" title="Against their target">
-              <StackBar parts={x.eligibility.map((e: any) => ({ label: e.label, value: e.count, color: STATUS[e.status]?.[2] || '#94a3b8' }))} />
+              <StackBar parts={x.eligibility.map((e: any) => ({ label: e.label, value: e.count, color: tfg(STATUS[e.status]?.[2] || '#94a3b8') }))} />
             </Panel>
           ) : null}
           {x.score_distribution?.bands ? (
@@ -1198,7 +1199,7 @@ export function ExamAspirationsScreen({ navigation, route }: any) {
               {ins.by_class.map((c: any) => (
                 <View key={c.name} style={{ marginBottom: 10 }}>
                   <Text style={{ fontWeight: '700', color: C.ink, marginBottom: 4 }}>{c.name} <Text style={{ color: C.muted, fontWeight: '400', fontSize: 12 }}>· {c.with_target}/{c.total} with a target</Text></Text>
-                  <StackBar parts={['ON_TRACK', 'CLOSE', 'OFF_TRACK', 'NO_DATA'].map((k) => ({ label: STATUS[k][0], value: c[k] || 0, color: STATUS[k][2] }))} />
+                  <StackBar parts={['ON_TRACK', 'CLOSE', 'OFF_TRACK', 'NO_DATA'].map((k) => ({ label: STATUS[k][0], value: c[k] || 0, color: tfg(STATUS[k][2]) }))} />
                 </View>
               ))}
             </Panel>

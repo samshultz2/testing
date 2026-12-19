@@ -5,6 +5,7 @@ import { useLoad } from '../useLoad';
 import { Select } from '../kit';
 import { C, Card, Empty, ErrorBox, Icon, Loading, Screen, Text } from '../ui';
 import { DayAgenda } from './admin/ClassTimetableScreens';
+import { tbg, tfg, tbd } from '../theme';
 
 /** My timetable: what I teach now / next, lessons per day, and the week a day at a time. */
 export default function TimetableScreen({ navigation }: any) {
@@ -34,8 +35,8 @@ export default function TimetableScreen({ navigation }: any) {
       ) : null}
       {!d.period_count ? <Card><Empty icon="calendar-outline" text={d.empty_message || 'No periods yet.'} /></Card> : (
         <>
-          <Card style={{ backgroundColor: hero.live ? '#ecfdf5' : '#eef2ff' }}>
-            <Text style={{ color: hero.live ? '#047857' : C.brand, fontSize: 12.5, fontWeight: '800', textTransform: 'uppercase' }}>{hero.k}</Text>
+          <Card style={{ backgroundColor: tbg(hero.live ? '#ecfdf5' : '#eef2ff') }}>
+            <Text style={{ color: tfg(hero.live ? '#047857' : C.brand), fontSize: 12.5, fontWeight: '800', textTransform: 'uppercase' }}>{hero.k}</Text>
             <Text style={{ color: C.ink, fontSize: 22, fontWeight: '800', marginTop: 4 }}>{hero.h}</Text>
             {hero.p ? <Text style={{ color: C.slate, marginTop: 2 }}>{hero.p}</Text> : null}
           </Card>
@@ -47,8 +48,8 @@ export default function TimetableScreen({ navigation }: any) {
                 return (
                   <View key={n} style={{ flex: 1, alignItems: 'center' }} accessibilityLabel={`${name}: ${c}`}>
                     <Text style={{ fontSize: 12, fontWeight: '700', color: C.ink }}>{c}</Text>
-                    <View style={{ width: 22, height: Math.max(4, (c / maxD) * 52), borderRadius: 6, marginTop: 3, backgroundColor: n === today ? C.brand : '#c7d2fe' }} />
-                    <Text style={{ fontSize: 12, color: n === today ? C.brand : C.muted, marginTop: 4, fontWeight: n === today ? '800' : '500' }}>{name.slice(0, 3)}</Text>
+                    <View style={{ width: 22, height: Math.max(4, (c / maxD) * 52), borderRadius: 6, marginTop: 3, backgroundColor: tbg(n === today ? C.brand : '#c7d2fe') }} />
+                    <Text style={{ fontSize: 12, color: tfg(n === today ? C.brand : C.muted), marginTop: 4, fontWeight: n === today ? '800' : '500' }}>{name.slice(0, 3)}</Text>
                   </View>
                 );
               })}

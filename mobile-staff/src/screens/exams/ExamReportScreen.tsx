@@ -9,6 +9,7 @@ import { HBars, LineChart, Panel } from '../results/charts';
 import { GradeChip } from './ExternalScreens';
 import { STATUS } from './AnalyticsScreens';
 import { Pill } from '../admin/HrScreens';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* One student's exam report: WAEC, NECO, JAMB, the mocks and the JAMB
  * prediction, admission readiness and the university aspiration, plus the
@@ -31,10 +32,10 @@ function Tabs({ items, value, onChange }: { items: [string, string, IconName, nu
         return (
           <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => onChange(k)}
             style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, paddingVertical: 8, borderRadius: 99, marginRight: 8,
-              backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : '#e2e8f0' }}>
-            <Icon name={icon} size={15} color={on ? '#fff' : C.muted} style={{ marginRight: 6 }} />
-            <Text style={{ color: on ? '#fff' : C.ink, fontWeight: '700', fontSize: 13.5 }}>{label}</Text>
-            {n ? <Text style={{ color: on ? '#e0e7ff' : C.muted, fontSize: 12, marginLeft: 5 }}>{n}</Text> : null}
+              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : '#e2e8f0') }}>
+            <Icon name={icon} size={15} color={tfg(on ? '#fff' : C.muted)} style={{ marginRight: 6 }} />
+            <Text style={{ color: tfg(on ? '#fff' : C.ink), fontWeight: '700', fontSize: 13.5 }}>{label}</Text>
+            {n ? <Text style={{ color: tfg(on ? '#e0e7ff' : C.muted), fontSize: 12, marginLeft: 5 }}>{n}</Text> : null}
           </Pressable>
         );
       })}
@@ -49,7 +50,7 @@ function Chips({ items, tint = 'green' }: { items: string[]; tint?: any }) {
 
 function KV({ k, v }: { k: string; v: any }) {
   return (
-    <View style={{ flexDirection: 'row', paddingVertical: 6, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+    <View style={{ flexDirection: 'row', paddingVertical: 6, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
       <Text style={{ flex: 1, color: C.muted }}>{k}</Text>
       <Text style={{ fontWeight: '700', color: C.ink, textAlign: 'right', flexShrink: 1 }}>{v ?? '–'}</Text>
     </View>
@@ -66,7 +67,7 @@ function SittingCard({ title, sub, chips, rows }: { title: string; sub?: string;
       {chips?.length ? <Chips items={chips} tint="slate" /> : null}
       <View style={{ marginTop: 8 }}>
         {rows.map((r, i) => (
-          <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+          <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
             <Text style={{ flex: 1, color: C.ink }} numberOfLines={1}>{r.subject}</Text>
             {r.extra ? <Text style={{ color: C.muted, fontSize: 12.5, marginRight: 8 }}>{r.extra}</Text> : null}
             <View style={{ marginBottom: -6, marginRight: -6 }}><GradeChip g={r.grade} /></View>
@@ -149,7 +150,7 @@ export function ExamReportScreen({ navigation, route }: any) {
       return (
         <>
           <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }]}>
-            {photo ? <Image source={{ uri: photo }} style={{ width: 54, height: 54, borderRadius: 27, backgroundColor: '#e2e8f0' }} />
+            {photo ? <Image source={{ uri: photo }} style={{ width: 54, height: 54, borderRadius: 27, backgroundColor: tbg('#e2e8f0') }} />
               : <Avatar name={st.name} size={54} />}
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={{ fontFamily: F.head, fontSize: 18, color: C.ink }}>{st.name}</Text>
@@ -166,8 +167,8 @@ export function ExamReportScreen({ navigation, route }: any) {
           </View>
 
           {d.missing?.length ? (
-            <View style={[s.card, { backgroundColor: '#fffbeb', borderWidth: 1, borderColor: '#fde68a' }]}>
-              <Text style={{ fontWeight: '700', color: '#92400e', marginBottom: 4 }}>No {d.missing.map((m: any) => m.label).join(', ')} result for {d.exam_year} yet</Text>
+            <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderWidth: 1, borderColor: tbd('#fde68a') }]}>
+              <Text style={{ fontWeight: '700', color: tfg('#92400e'), marginBottom: 4 }}>No {d.missing.map((m: any) => m.label).join(', ')} result for {d.exam_year} yet</Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
                 {d.missing.filter((m: any) => m.can_add).map((m: any) => (
                   <Button key={m.label} kind="soft" icon="add" title={`Add ${m.label}`} onPress={() => openUrl(navigation, m.url, `Add ${m.label}`)} />
@@ -214,12 +215,12 @@ export function ExamReportScreen({ navigation, route }: any) {
             <>
               {pr ? (
                 <View style={[s.card, { backgroundColor: C.brand }]}>
-                  <Text style={{ color: '#c7d2fe', fontSize: 12.5, fontWeight: '700' }}>PREDICTED JAMB</Text>
+                  <Text style={{ color: tfg('#c7d2fe'), fontSize: 12.5, fontWeight: '700' }}>PREDICTED JAMB</Text>
                   <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: 2 }}>
                     <Text style={{ color: '#fff', fontFamily: F.head, fontSize: 34 }}>{pr.predicted_score}</Text>
-                    <Text style={{ color: '#e0e7ff', marginLeft: 8 }}>range {pr.range?.low}–{pr.range?.high}</Text>
+                    <Text style={{ color: tfg('#e0e7ff'), marginLeft: 8 }}>range {pr.range?.low}–{pr.range?.high}</Text>
                   </View>
-                  <Text style={{ color: '#e0e7ff', marginTop: 2 }}>
+                  <Text style={{ color: tfg('#e0e7ff'), marginTop: 2 }}>
                     {[pr.confidence ? `${pr.confidence} confidence${pr.confidence_level != null ? ` (${pr.confidence_level}%)` : ''}` : null,
                       pr.trend ? `${pr.trend}${pr.improvement_trend ? ` (${pr.improvement_trend > 0 ? '+' : ''}${pr.improvement_trend})` : ''}` : null].filter(Boolean).join(' · ')}
                   </Text>
@@ -230,7 +231,7 @@ export function ExamReportScreen({ navigation, route }: any) {
                 <Panel icon="trending-up" title="Mock JAMB progress" sub={`${mocks.length} sitting${mocks.length === 1 ? '' : 's'}`}>
                   {mocks.length > 1 ? <LineChart labels={mocks.map((m: any, i: number) => `M${i + 1}`)} series={[{ name: 'Score', values: mocks.map((m: any) => m.score) }]} min={0} max={400} /> : null}
                   {mocks.map((m: any, i: number) => (
-                    <View key={i} style={{ flexDirection: 'row', paddingVertical: 7, borderTopWidth: i || mocks.length > 1 ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                    <View key={i} style={{ flexDirection: 'row', paddingVertical: 7, borderTopWidth: i || mocks.length > 1 ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                       <View style={{ flex: 1 }}>
                         <Text style={{ color: C.ink, fontWeight: '600' }}>{m.name}</Text>
                         {m.date ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{m.date}</Text> : null}
@@ -256,9 +257,9 @@ export function ExamReportScreen({ navigation, route }: any) {
             const [lab, tint, col] = ASP(rd.status || 'NO_DATA');
             return (
               <>
-                <View style={[s.card, { borderLeftWidth: 4, borderLeftColor: col }]}>
+                <View style={[s.card, { borderLeftWidth: 4, borderLeftColor: tbd(col) }]}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <Text style={{ fontFamily: F.head, fontSize: 18, color: col, flex: 1 }}>{lab}</Text>
+                    <Text style={{ fontFamily: F.head, fontSize: 18, color: tfg(col), flex: 1 }}>{lab}</Text>
                     {rd.source ? <Pill text={`${rd.source} data`} tint="slate" /> : null}
                   </View>
                   {rd.waec ? <KV k="Credits" v={`${rd.waec.credits}${rd.waec.missing_core?.length ? ` · missing ${rd.waec.missing_core.join(' & ')}` : ''}`} /> : null}
@@ -268,8 +269,8 @@ export function ExamReportScreen({ navigation, route }: any) {
                     <View style={{ marginTop: 8 }}>
                       {rd.blockers.map((b: string, i: number) => (
                         <View key={i} style={{ flexDirection: 'row', marginTop: 3 }}>
-                          <Icon name="alert-circle" size={15} color="#b91c1c" style={{ marginRight: 6, marginTop: 1 }} />
-                          <Text style={{ color: '#7f1d1d', flex: 1 }}>{b}</Text>
+                          <Icon name="alert-circle" size={15} color={tfg('#b91c1c')} style={{ marginRight: 6, marginTop: 1 }} />
+                          <Text style={{ color: tfg('#7f1d1d'), flex: 1 }}>{b}</Text>
                         </View>
                       ))}
                     </View>
@@ -280,7 +281,7 @@ export function ExamReportScreen({ navigation, route }: any) {
                   <Panel icon="git-compare" title="Intended JAMB combination" sub={d.jamb_combo.intended.join(', ')}>
                     {(d.jamb_combo.categories || []).map((c: any, i: number) => (
                       <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 5 }}>
-                        <Icon name={c.fits ? 'checkmark-circle' : 'close-circle'} size={16} color={c.fits ? '#059669' : '#dc2626'} style={{ marginRight: 6 }} />
+                        <Icon name={c.fits ? 'checkmark-circle' : 'close-circle'} size={16} color={tfg(c.fits ? '#059669' : '#dc2626')} style={{ marginRight: 6 }} />
                         <Text style={{ flex: 1, color: C.ink }}>{c.name}{c.missing?.length ? <Text style={{ color: C.muted }}>  needs {c.missing.join(', ')}</Text> : null}</Text>
                       </View>
                     ))}
@@ -294,13 +295,13 @@ export function ExamReportScreen({ navigation, route }: any) {
                     <KV k="5-credit baseline" v={a.meets_ssc ? 'Met' : 'Not met'} />
                     <Text style={{ color: C.muted, marginTop: 10, marginBottom: 2, fontSize: 12.5 }}>Faculties · {a.eligible_count ?? 0} of {a.categories.length} open</Text>
                     {a.categories.map((c: any, i: number) => (
-                      <View key={i} style={{ paddingVertical: 6, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                      <View key={i} style={{ paddingVertical: 6, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                          <Icon name={c.eligible ? 'checkmark-circle' : 'close-circle'} size={16} color={c.eligible ? '#059669' : '#dc2626'} style={{ marginRight: 6 }} />
+                          <Icon name={c.eligible ? 'checkmark-circle' : 'close-circle'} size={16} color={tfg(c.eligible ? '#059669' : '#dc2626')} style={{ marginRight: 6 }} />
                           <Text style={{ flex: 1, color: C.ink, fontWeight: '600' }}>{c.name}</Text>
-                          <Text style={{ color: c.jamb_ok ? C.muted : '#dc2626', fontSize: 12.5 }}>JAMB {c.jamb_required}+</Text>
+                          <Text style={{ color: tfg(c.jamb_ok ? C.muted : '#dc2626'), fontSize: 12.5 }}>JAMB {c.jamb_required}+</Text>
                         </View>
-                        {c.missing?.length ? <Text style={{ color: '#b45309', fontSize: 12.5, marginLeft: 22 }}>Needs a credit in {c.missing.join(', ')}</Text> : null}
+                        {c.missing?.length ? <Text style={{ color: tfg('#b45309'), fontSize: 12.5, marginLeft: 22 }}>Needs a credit in {c.missing.join(', ')}</Text> : null}
                       </View>
                     ))}
                   </Panel>
@@ -308,7 +309,7 @@ export function ExamReportScreen({ navigation, route }: any) {
                 {a.eligible_courses?.length ? (
                   <Panel icon="school" title="Courses within reach" sub={`${a.eligible_course_count ?? a.eligible_courses.length} courses`}>
                     {a.eligible_courses.slice(0, 30).map((c: any, i: number) => (
-                      <View key={i} style={{ flexDirection: 'row', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                      <View key={i} style={{ flexDirection: 'row', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                         <View style={{ flex: 1 }}>
                           <Text style={{ color: C.ink, fontWeight: '600' }}>{c.course}</Text>
                           <Text style={{ color: C.muted, fontSize: 12.5 }}>{c.faculty}</Text>
@@ -329,8 +330,8 @@ export function ExamReportScreen({ navigation, route }: any) {
             const pct = asp.target && asp.projected != null ? Math.min(100, Math.round((asp.projected / asp.target) * 100)) : null;
             return (
               <>
-                <View style={[s.card, { borderLeftWidth: 4, borderLeftColor: col }]}>
-                  <Text style={{ fontFamily: F.head, fontSize: 18, color: col }}>{asp.status_label || lab}</Text>
+                <View style={[s.card, { borderLeftWidth: 4, borderLeftColor: tbd(col) }]}>
+                  <Text style={{ fontFamily: F.head, fontSize: 18, color: tfg(col) }}>{asp.status_label || lab}</Text>
                   <Text style={{ color: C.ink, marginTop: 2 }}>{[asp.course, asp.university, asp.department].filter(Boolean).join(' · ')}</Text>
                   {pct != null ? (
                     <View style={{ marginTop: 10 }}>
@@ -338,22 +339,22 @@ export function ExamReportScreen({ navigation, route }: any) {
                         <Text style={{ flex: 1, color: C.muted, fontSize: 12.5 }}>Projected JAMB {asp.projected} of target {asp.target}</Text>
                         <Text style={{ color: C.muted, fontSize: 12.5 }}>{asp.gap > 0 ? `${asp.gap} to go` : 'Target met'}</Text>
                       </View>
-                      <View style={{ height: 9, backgroundColor: '#eef2f7', borderRadius: 99, marginTop: 5, overflow: 'hidden' }}>
-                        <View style={{ width: `${pct}%`, height: '100%', backgroundColor: col, borderRadius: 99 }} />
+                      <View style={{ height: 9, backgroundColor: tbg('#eef2f7'), borderRadius: 99, marginTop: 5, overflow: 'hidden' }}>
+                        <View style={{ width: `${pct}%`, height: '100%', backgroundColor: tbg(col), borderRadius: 99 }} />
                       </View>
                     </View>
                   ) : null}
-                  {asp.missing_jamb?.length ? <Text style={{ color: col, marginTop: 8, fontSize: 13 }}>Missing required JAMB subject(s): <Text style={{ fontWeight: '700', color: col }}>{asp.missing_jamb.join(', ')}</Text></Text> : null}
-                  {asp.missing_waec?.length ? <Text style={{ color: col, marginTop: 4, fontSize: 13 }}>O'level not yet projected to credit: <Text style={{ fontWeight: '700', color: col }}>{asp.missing_waec.join(', ')}</Text></Text> : null}
+                  {asp.missing_jamb?.length ? <Text style={{ color: tfg(col), marginTop: 8, fontSize: 13 }}>Missing required JAMB subject(s): <Text style={{ fontWeight: '700', color: tfg(col) }}>{asp.missing_jamb.join(', ')}</Text></Text> : null}
+                  {asp.missing_waec?.length ? <Text style={{ color: tfg(col), marginTop: 4, fontSize: 13 }}>O'level not yet projected to credit: <Text style={{ fontWeight: '700', color: tfg(col) }}>{asp.missing_waec.join(', ')}</Text></Text> : null}
                 </View>
                 {d.subject_diag?.length ? (
                   <Panel icon="locate" title="Where the gap is" sub="Target-course subjects by mock average">
                     {d.subject_diag.map((x: any, i: number) => {
                       const [c, l] = LV[x.level] || LV.no_data;
                       return (
-                        <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                        <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                           <Text style={{ flex: 1, color: C.ink }}>{x.subject}</Text>
-                          <Text style={{ color: c, fontWeight: '700' }}>{l}{x.avg != null ? ` · ${x.avg}` : ''}</Text>
+                          <Text style={{ color: tfg(c), fontWeight: '700' }}>{l}{x.avg != null ? ` · ${x.avg}` : ''}</Text>
                         </View>
                       );
                     })}
@@ -366,12 +367,12 @@ export function ExamReportScreen({ navigation, route }: any) {
           {cur === 'aspiration' && d.recommendations?.length ? (
             <Panel icon="bulb" title="Also projected competitive for" sub="At their target institution">
               {d.recommendations.map((r: any, i: number) => (
-                <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                   <View style={{ flex: 1 }}>
                     <Text style={{ color: C.ink, fontWeight: '600' }}>{r.course}</Text>
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{[r.department, `cut-off ${r.cutoff}`, r.subject_fit ? 'subjects fit' : null].filter(Boolean).join(' · ')}</Text>
                   </View>
-                  <Text style={{ color: '#059669', fontWeight: '800' }}>+{r.margin}</Text>
+                  <Text style={{ color: tfg('#059669'), fontWeight: '800' }}>+{r.margin}</Text>
                 </View>
               ))}
             </Panel>
@@ -399,7 +400,7 @@ export function ExamReportScreen({ navigation, route }: any) {
             else if (!jss && n.above_cutoff != null) { good = !!n.above_cutoff; head = `${n.above_cutoff ? 'Above' : 'Below'} the cut-off — total ${n.total} vs ${Math.round(n.cutoff)}`; }
             return (
               <>
-                <View style={[s.card, { backgroundColor: good ? '#059669' : '#ea580c' }]}>
+                <View style={[s.card, { backgroundColor: tbg(good ? '#059669' : '#ea580c') }]}>
                   <Text style={{ color: '#fff', opacity: 0.85, fontSize: 12.5, fontWeight: '700' }}>{jss ? 'SSS1 READINESS' : 'JSS1 PLACEMENT'} · FROM {x.name.toUpperCase()} {x.year}</Text>
                   <Text style={{ color: '#fff', fontFamily: F.head, fontSize: 20, marginTop: 4 }}>{head}</Text>
                   <Text style={{ color: '#fff', marginTop: 4 }}>

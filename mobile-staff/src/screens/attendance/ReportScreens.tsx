@@ -14,12 +14,13 @@ import {
   AttHero, bandOf, byGender, ClassChips, DateStepper, dateOf, Dot, fmtPct, GroupHead, niceDate, pctColor, pctOf, PctBar, PctColumns,
   PctText, pctTone, Person, Pick, Spread, UnmarkedNote, paramsOf, useAttCtx, useClassPick, WeekStepper,
 } from './common';
+import { tbg, tfg, tbd } from '../../theme';
 
 function Round({ icon, color, bg, onPress, label }: { icon: any; color: string; bg: string; onPress: () => void; label: string }) {
   return (
     <Pressable onPress={onPress} accessibilityLabel={label} hitSlop={4}
-      style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: bg, alignItems: 'center', justifyContent: 'center', marginLeft: 6 }}>
-      <Icon name={icon} size={18} color={color} />
+      style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: tbg(bg), alignItems: 'center', justifyContent: 'center', marginLeft: 6 }}>
+      <Icon name={icon} size={18} color={tfg(color)} />
     </Pressable>
   );
 }
@@ -27,9 +28,9 @@ function Round({ icon, color, bg, onPress, label }: { icon: any; color: string; 
 function Chip({ text, on, onPress, icon }: { text: string; on?: boolean; onPress?: () => void; icon?: any }) {
   return (
     <Pressable onPress={onPress} disabled={!onPress} style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, height: 34, borderRadius: 17,
-      backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line, marginRight: 8, marginBottom: 8 }}>
-      {icon ? <Icon name={icon} size={15} color={on ? '#fff' : C.brand} style={{ marginRight: 5 }} /> : null}
-      <Text style={{ fontWeight: '700', color: on ? '#fff' : C.slate, fontSize: 13 }}>{text}</Text>
+      backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line), marginRight: 8, marginBottom: 8 }}>
+      {icon ? <Icon name={icon} size={15} color={tfg(on ? '#fff' : C.brand)} style={{ marginRight: 5 }} /> : null}
+      <Text style={{ fontWeight: '700', color: tfg(on ? '#fff' : C.slate), fontSize: 13 }}>{text}</Text>
     </Pressable>
   );
 }
@@ -88,12 +89,12 @@ export function AttDailyScreen({ route, navigation }: any) {
                   const on = wd.date === date;
                   return (
                     <Pressable key={wd.date} onPress={() => setDate(wd.date)} accessibilityState={{ selected: on }}
-                      style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 14, backgroundColor: on ? '#eef2ff' : '#fff',
-                        borderWidth: 1.5, borderColor: on ? C.brand : C.line }}>
+                      style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 14, backgroundColor: tbg(on ? '#eef2ff' : '#fff'),
+                        borderWidth: 1.5, borderColor: tbd(on ? C.brand : C.line) }}>
                       <Text style={{ fontSize: 11.5, color: C.muted, fontWeight: '700' }}>{dateOf(wd.date).toLocaleDateString('en-GB', { weekday: 'short' })}</Text>
                       <Text style={{ fontFamily: F.head, fontSize: 16, color: C.ink }}>{dateOf(wd.date).getDate()}</Text>
-                      <View style={{ width: '70%', height: 5, backgroundColor: '#eef2f7', borderRadius: 9, marginVertical: 4, overflow: 'hidden' }}>
-                        <View style={{ width: `${pc}%`, height: '100%', backgroundColor: pctColor(pc) }} />
+                      <View style={{ width: '70%', height: 5, backgroundColor: tbg('#eef2f7'), borderRadius: 9, marginVertical: 4, overflow: 'hidden' }}>
+                        <View style={{ width: `${pc}%`, height: '100%', backgroundColor: tbg(pctColor(pc)) }} />
                       </View>
                       <Text style={{ fontSize: 11, color: C.slate, fontWeight: '700' }}>{wd.total ? `${Math.round(pc)}%` : '–'}</Text>
                     </Pressable>
@@ -119,8 +120,8 @@ export function AttDailyScreen({ route, navigation }: any) {
                   <Person key={st.student_id} name={st.student_name} tone="out"
                     sub={st.parent_name ? `${st.parent_name}${st.parent_relationship ? ` (${st.parent_relationship})` : ''}${st.parent_phone ? ` · ${st.parent_phone}` : ''}` : 'No parent contact'}
                     right={<>
-                      {st.parent_phone ? <Round icon="call" color="#047857" bg="#dcfce7" label={`Call ${st.parent_name || 'parent'}`} onPress={() => Linking.openURL('tel:' + st.parent_phone)} /> : null}
-                      {st.wa_intl ? <Round icon="logo-whatsapp" color="#15803d" bg="#dcfce7" label="WhatsApp this parent" onPress={() => Linking.openURL('https://wa.me/' + st.wa_intl)} /> : null}
+                      {st.parent_phone ? <Round icon="call" color={tfg('#047857')} bg="#dcfce7" label={`Call ${st.parent_name || 'parent'}`} onPress={() => Linking.openURL('tel:' + st.parent_phone)} /> : null}
+                      {st.wa_intl ? <Round icon="logo-whatsapp" color={tfg('#15803d')} bg="#dcfce7" label="WhatsApp this parent" onPress={() => Linking.openURL('https://wa.me/' + st.wa_intl)} /> : null}
                     </>} />
                 ))}
               </Panel>
@@ -238,7 +239,7 @@ export function AttWeeklyScreen({ route }: any) {
                         {g.rows.map((st: any) => {
                           const pc = nDays ? (st.weekly_total / (nDays * 2)) * 100 : 0;
                           return (
-                            <View key={st.student_id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                            <View key={st.student_id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                               <View style={{ width: 140 }}>
                                 <Text style={{ fontWeight: '700', color: C.ink, fontSize: 13 }} numberOfLines={1}>{st.student_name}</Text>
                                 <Text style={{ fontSize: 11, color: C.muted }}>AM {st.weekly_morning} · PM {st.weekly_afternoon}</Text>
@@ -277,10 +278,10 @@ function WeekCells({ weekly, weeks }: { weekly: any[]; weeks: any[] }) {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 5 }}>
       {weekly.map((w, i) => {
         const wk = weeks[i];
-        if (!wk || !wk.days_so_far) return <View key={w.week_id} style={{ width: 14, height: 14, borderRadius: 4, marginRight: 3, marginBottom: 3, backgroundColor: '#f1f5f9' }} />;
+        if (!wk || !wk.days_so_far) return <View key={w.week_id} style={{ width: 14, height: 14, borderRadius: 4, marginRight: 3, marginBottom: 3, backgroundColor: tbg('#f1f5f9') }} />;
         const pc = pctOf(w.total, wk.days_so_far * 2);
         return <View key={w.week_id} accessibilityLabel={`Week ${wk.number}: ${fmtPct(pc)}`}
-          style={{ width: 14, height: 14, borderRadius: 4, marginRight: 3, marginBottom: 3, backgroundColor: pctColor(pc), opacity: 0.35 + (pc / 100) * 0.65 }} />;
+          style={{ width: 14, height: 14, borderRadius: 4, marginRight: 3, marginBottom: 3, backgroundColor: tbg(pctColor(pc)), opacity: 0.35 + (pc / 100) * 0.65 }} />;
       })}
     </View>
   );
@@ -360,7 +361,7 @@ export function AttTermlyScreen({ route, navigation }: any) {
                 <GroupHead title={g.title} count={g.rows.length} />
                 {g.rows.map((st: any) => (
                   <Pressable key={st.student_id} onPress={() => navigation.push('AttStudent', { student_id: st.student_id })}
-                    style={({ pressed }) => [{ paddingVertical: 9, borderTopWidth: 1, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+                    style={({ pressed }) => [{ paddingVertical: 9, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <View style={{ flex: 1 }}>
                         <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{st.student_name}</Text>
@@ -415,7 +416,7 @@ export function AttAlertsScreen({ route, navigation }: any) {
       <Text style={s.label}>Flag students below</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }}>
         {[50, 60, 75, 90].map((t) => <Chip key={t} text={`${t}%`} on={thr === t} onPress={() => { setThr(t); setCustom(''); }} />)}
-        <View style={{ flexDirection: 'row', alignItems: 'center', height: 34, borderRadius: 17, borderWidth: 1, borderColor: custom ? C.brand : C.line, backgroundColor: '#fff', paddingHorizontal: 10, marginBottom: 8 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', height: 34, borderRadius: 17, borderWidth: 1, borderColor: tbd(custom ? C.brand : C.line), backgroundColor: tbg('#fff'), paddingHorizontal: 10, marginBottom: 8 }}>
           <TextInput value={custom} onChangeText={(v) => setCustom(v.replace(/[^0-9]/g, '').slice(0, 3))} placeholder="Other" keyboardType="number-pad"
             onSubmitEditing={() => { const n = Number(custom); if (n > 0 && n <= 100) setThr(n); }} onBlur={() => { const n = Number(custom); if (n > 0 && n <= 100) setThr(n); }}
             style={{ width: 48, fontSize: 14, color: C.ink, padding: 0 }} placeholderTextColor={C.faint} accessibilityLabel="Custom threshold" />

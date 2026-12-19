@@ -12,6 +12,7 @@ import { Banner, Check, PageView, Search, Seg, Select, Sheet } from '../../kit';
 import { Button, C, F, Field, Icon, Loading, s, Screen, Text } from '../../ui';
 import { useSite } from '../../site';
 import { Chip, ChoiceChips, StudentPhoto } from './common';
+import { tbg, tfg, tbd } from '../../theme';
 
 // ── Trash ────────────────────────────────────────────────────────────────
 export function StudentsTrashScreen({ route, navigation }: any) {
@@ -37,7 +38,7 @@ export function StudentsTrashScreen({ route, navigation }: any) {
   const ids = [...sel];
   return (
     <PageView p={p} footer={() => ids.length ? (
-      <View style={{ flexDirection: 'row', gap: 10, padding: 14, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: C.line }}>
+      <View style={{ flexDirection: 'row', gap: 10, padding: 14, backgroundColor: tbg('#fff'), borderTopWidth: 1, borderTopColor: C.line }}>
         {canPurge ? <Button kind="danger" title="Delete for good" busy={busy} style={{ flex: 1 }} onPress={async () => {
           if (await confirm('Delete for good', `Permanently delete ${ids.length} student(s) and all their records? This cannot be undone.`, 'Delete')) run(d.urls.bulk_purge, { student_ids: ids }, 'Deleted for good.');
         }} /> : null}
@@ -59,8 +60,8 @@ export function StudentsTrashScreen({ route, navigation }: any) {
             const on = sel.has(x.id);
             return (
               <Pressable key={x.id} onPress={() => (canRestore || canPurge) && setSel((o) => { const n = new Set(o); if (n.has(x.id)) n.delete(x.id); else n.add(x.id); return n; })}
-                style={[s.card, { flexDirection: 'row', alignItems: 'center', marginBottom: 8, padding: 12, borderWidth: 1, borderColor: on ? '#c7d2fe' : 'transparent', backgroundColor: on ? '#eef2ff' : '#fff' }]}>
-                {canRestore || canPurge ? <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
+                style={[s.card, { flexDirection: 'row', alignItems: 'center', marginBottom: 8, padding: 12, borderWidth: 1, borderColor: tbd(on ? '#c7d2fe' : 'transparent'), backgroundColor: tbg(on ? '#eef2ff' : '#fff') }]}>
+                {canRestore || canPurge ? <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 10 }} /> : null}
                 <StudentPhoto id={x.id} photo={x.photo_url} name={x.full_name} gender={x.gender} size={42} />
                 <View style={{ flex: 1, marginLeft: 12 }}>
                   <Text style={{ fontFamily: F.bold, color: C.ink }}>{x.full_name}</Text>
@@ -69,7 +70,7 @@ export function StudentsTrashScreen({ route, navigation }: any) {
                 </View>
                 {canRestore ? (
                   <Pressable onPress={() => run(x.restore_url, {}, `${x.full_name} restored.`)} hitSlop={8} accessibilityLabel={`Restore ${x.full_name}`}
-                    style={{ paddingHorizontal: 10, paddingVertical: 6, backgroundColor: '#eef2ff', borderRadius: 10 }}>
+                    style={{ paddingHorizontal: 10, paddingVertical: 6, backgroundColor: tbg('#eef2ff'), borderRadius: 10 }}>
                     <Text style={{ color: C.brand, fontWeight: '700', fontSize: 13 }}>Restore</Text>
                   </Pressable>
                 ) : null}
@@ -123,7 +124,7 @@ function AiHelp({ prompt }: { prompt: string }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   return (
-    <View style={[s.card, { marginBottom: 12, backgroundColor: '#f5f3ff' }]}>
+    <View style={[s.card, { marginBottom: 12, backgroundColor: tbg('#f5f3ff') }]}>
       <Pressable onPress={() => setOpen(!open)} style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Icon name="sparkles" size={18} color={C.violet} style={{ marginRight: 8 }} />
         <Text style={{ flex: 1, fontFamily: F.bold, color: C.ink }}>No spreadsheet? Use a photo</Text>
@@ -132,7 +133,7 @@ function AiHelp({ prompt }: { prompt: string }) {
       {open ? (
         <>
           <Text style={{ color: C.slate, marginTop: 8, lineHeight: 20 }}>Send a photo of the class list to any AI chat (Claude, Gemini, ChatGPT…) with this prompt, then paste its answer below.</Text>
-          <Text style={{ fontFamily: 'monospace', fontSize: 12, color: C.slate, backgroundColor: '#fff', borderRadius: 10, padding: 10, marginTop: 8 }} selectable>{prompt}</Text>
+          <Text style={{ fontFamily: 'monospace', fontSize: 12, color: C.slate, backgroundColor: tbg('#fff'), borderRadius: 10, padding: 10, marginTop: 8 }} selectable>{prompt}</Text>
           <Button kind="soft" icon={copied ? 'checkmark' : 'copy-outline'} title={copied ? 'Copied' : 'Copy the prompt'} style={{ marginTop: 10 }}
             onPress={async () => { await Clipboard.setStringAsync(prompt); setCopied(true); setTimeout(() => setCopied(false), 2000); }} />
         </>
@@ -146,7 +147,7 @@ function Results({ n, label, messages, onDone }: { n: number; label: string; mes
       <Icon name="checkmark-circle" size={48} color={C.good} />
       <Text style={{ fontFamily: F.head, fontSize: 20, color: C.ink, marginTop: 8 }}>{n} {label}</Text>
       {messages.length ? (
-        <View style={{ alignSelf: 'stretch', marginTop: 12, backgroundColor: '#f8fafc', borderRadius: 12, padding: 10 }}>
+        <View style={{ alignSelf: 'stretch', marginTop: 12, backgroundColor: tbg('#f8fafc'), borderRadius: 12, padding: 10 }}>
           {messages.slice(0, 40).map((m, i) => <Text key={i} style={{ color: C.slate, fontSize: 13, marginBottom: 3 }}>• {m}</Text>)}
         </View>
       ) : null}
@@ -219,12 +220,12 @@ export function StudentsPasteScreen({ route, navigation }: any) {
           ) : null}
           <View style={[s.card, { padding: 0, marginBottom: 12 }]}>
             {rows.slice(0, 200).map((r) => (
-              <View key={r.row} style={{ flexDirection: 'row', padding: 11, borderBottomWidth: 1, borderBottomColor: '#f1f5f9', backgroundColor: r.error || r.warn ? '#fffbeb' : '#fff' }}>
+              <View key={r.row} style={{ flexDirection: 'row', padding: 11, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9'), backgroundColor: tbg(r.error || r.warn ? '#fffbeb' : '#fff') }}>
                 <Text style={{ width: 30, color: C.faint }}>{r.row}</Text>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontFamily: F.bold, color: C.ink }}>{r.name || '—'}</Text>
                   {r.details ? <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={2}>{Object.entries(r.details).filter(([, v]) => v).map(([k, v]) => `${FIELD_LABELS[k] || k}: ${v}`).join(' · ')}</Text> : null}
-                  {r.error || r.warn ? <Text style={{ color: '#b45309', fontSize: 12.5, marginTop: 2 }}>{r.error || r.warn}</Text> : null}
+                  {r.error || r.warn ? <Text style={{ color: tfg('#b45309'), fontSize: 12.5, marginTop: 2 }}>{r.error || r.warn}</Text> : null}
                 </View>
               </View>
             ))}
@@ -337,7 +338,7 @@ export function StudentsUpdatePasteScreen({ route, navigation }: any) {
               </>
             ) : <Text style={{ color: C.warn, fontSize: 13 }}>Correcting names needs the Student ID column to find each student.</Text>}
             <Text style={[s.label, { marginTop: 4 }]}>Headings to use</Text>
-            <Text style={{ fontFamily: 'monospace', fontSize: 12.5, color: C.slate, backgroundColor: '#f8fafc', padding: 10, borderRadius: 10 }} selectable>{tpl.sample}</Text>
+            <Text style={{ fontFamily: 'monospace', fontSize: 12.5, color: C.slate, backgroundColor: tbg('#f8fafc'), padding: 10, borderRadius: 10 }} selectable>{tpl.sample}</Text>
             <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
               <Button kind="soft" icon="copy-outline" title="Copy headings" style={{ flex: 1, paddingVertical: 10 }} onPress={() => Clipboard.setStringAsync(tpl.head + '\n')} />
               <Button kind="soft" icon="sparkles-outline" title="Copy AI prompt" style={{ flex: 1, paddingVertical: 10 }} onPress={() => Clipboard.setStringAsync(tpl.prompt)} />
@@ -357,14 +358,14 @@ export function StudentsUpdatePasteScreen({ route, navigation }: any) {
           </View>
           <View style={[s.card, { padding: 0, marginBottom: 12 }]}>
             {rows.slice(0, 200).map((r) => (
-              <View key={r.row} style={{ padding: 11, borderBottomWidth: 1, borderBottomColor: '#f1f5f9', backgroundColor: r.matched ? '#fff' : '#fffbeb' }}>
+              <View key={r.row} style={{ padding: 11, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9'), backgroundColor: tbg(r.matched ? '#fff' : '#fffbeb') }}>
                 <Text style={{ fontFamily: F.bold, color: C.ink }}>{r.row}. {r.name || '—'} {r.student_code ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.student_code}</Text> : null}</Text>
-                {!r.matched ? <Text style={{ color: '#b45309', fontSize: 12.5 }}>{r.error || 'No matching student in this class.'}</Text>
+                {!r.matched ? <Text style={{ color: tfg('#b45309'), fontSize: 12.5 }}>{r.error || 'No matching student in this class.'}</Text>
                   : r.no_changes ? <Text style={{ color: C.muted, fontSize: 12.5 }}>No changes</Text>
                   : [...(r.changes || []), ...(r.contact_changes || [])].map((c: any, i: number) => (
                     <Text key={i} style={{ color: C.slate, fontSize: 12.5 }}>{typeof c === 'string' ? c : `${c.label || c.field}: ${c.old || '—'} → ${c.new || c.value || ''}`}</Text>
                   ))}
-                {r.warn ? <Text style={{ color: '#b45309', fontSize: 12.5 }}>{r.warn}</Text> : null}
+                {r.warn ? <Text style={{ color: tfg('#b45309'), fontSize: 12.5 }}>{r.warn}</Text> : null}
               </View>
             ))}
           </View>
@@ -404,7 +405,7 @@ export function StudentsPhotosScreen({ route }: any) {
       <Text style={{ color: C.muted, marginTop: 4, marginBottom: 14, lineHeight: 20 }}>
         Choose a .zip of photos, each named by the student's admission number — e.g. STU-001.jpg. Photos are cropped to a passport shape. Files that match no student are listed.</Text>
       {err ? <Banner tone="error" text={err} onClose={() => setErr('')} /> : null}
-      <Pressable onPress={pick} style={[s.card, { alignItems: 'center', paddingVertical: 26, borderWidth: 2, borderStyle: 'dashed', borderColor: file ? C.brand : C.line, marginBottom: 12 }]}>
+      <Pressable onPress={pick} style={[s.card, { alignItems: 'center', paddingVertical: 26, borderWidth: 2, borderStyle: 'dashed', borderColor: tbd(file ? C.brand : C.line), marginBottom: 12 }]}>
         <Icon name={file ? 'document-attach' : 'cloud-upload-outline'} size={34} color={C.brand} />
         <Text style={{ fontFamily: F.bold, color: C.ink, marginTop: 8 }}>{file ? file.name : 'Choose a .zip file'}</Text>
         {file?.size ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{(file.size / 1048576).toFixed(1)} MB · tap to change</Text> : null}
@@ -536,14 +537,14 @@ export function StudentsExportScreen({ route }: any) {
             <Text style={{ flex: 1, fontFamily: F.bold, color: C.ink }}>Preview</Text>
             {pv.pages > 1 ? (
               <>
-                <Pressable disabled={page <= 1} onPress={() => setPage(page - 1)} hitSlop={8}><Icon name="chevron-back" size={20} color={page <= 1 ? C.line : C.brand} /></Pressable>
+                <Pressable disabled={page <= 1} onPress={() => setPage(page - 1)} hitSlop={8}><Icon name="chevron-back" size={20} color={tfg(page <= 1 ? C.line : C.brand)} /></Pressable>
                 <Text style={{ color: C.muted, marginHorizontal: 8 }}>Page {page} of {pv.pages}</Text>
-                <Pressable disabled={page >= pv.pages} onPress={() => setPage(page + 1)} hitSlop={8}><Icon name="chevron-forward" size={20} color={page >= pv.pages ? C.line : C.brand} /></Pressable>
+                <Pressable disabled={page >= pv.pages} onPress={() => setPage(page + 1)} hitSlop={8}><Icon name="chevron-forward" size={20} color={tfg(page >= pv.pages ? C.line : C.brand)} /></Pressable>
               </>
             ) : null}
           </View>
           {!pv.ok && !pv.loading ? <Text style={{ color: C.muted, textAlign: 'center', paddingVertical: 30 }}>No students to show with these choices.</Text> : (
-            <View style={{ aspectRatio: aspect, backgroundColor: '#f1f5f9', borderRadius: 8, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+            <View style={{ aspectRatio: aspect, backgroundColor: tbg('#f1f5f9'), borderRadius: 8, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
               {pv.src ? <Image source={{ uri: pv.src }} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : null}
               {pv.loading ? <ActivityIndicator color={C.brand} style={{ position: 'absolute' }} /> : null}
             </View>

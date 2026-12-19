@@ -718,6 +718,13 @@
 ]
 ],
 [
+"api_v1.staff_push",
+"/api/v1/staff/push",
+[
+"POST"
+]
+],
+[
 "api_v1.staff_site",
 "/api/v1/staff/site/<path:path>",
 [

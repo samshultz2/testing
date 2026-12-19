@@ -7,6 +7,7 @@ import { api } from '../../api';
 import { confirm } from '../../confirm';
 import { ActionMenu, Badge, Blank, Check, Head, PageView, SaveBar, Search, Select, Seg, Sheet, Tiles, useNotice } from '../../kit';
 import { Button, C, Card, Choices, Field, Icon, s, Text } from '../../ui';
+import { tbg, tfg, tbd } from '../../theme';
 
 const LEVELS = [{ value: 'all', label: 'All' }, { value: 'junior', label: 'JSS' }, { value: 'senior', label: 'SSS' }];
 
@@ -236,7 +237,7 @@ export function ClassSubjectsScreen({ navigation, route }: any) {
     <PageView p={p} footer={() => sel.size ? (
       <SaveBar text={`${sel.size} selected`} sub="Set one teacher on all of them">
         <TextInput value={bulkName} onChangeText={setBulkName} placeholder="Teacher (blank clears)" placeholderTextColor={C.faint}
-          style={[s.inputWrap, s.input, { minHeight: 46, width: 150, marginRight: 8, backgroundColor: '#fff' }]} />
+          style={[s.inputWrap, s.input, { minHeight: 46, width: 150, marginRight: 8, backgroundColor: tbg('#fff') }]} />
         <Button title="" icon="checkmark" busy={busy} onPress={applyBulk} style={{ minHeight: 46, width: 52 }} label="Apply teacher" />
       </SaveBar>
     ) : null}>{() => {
@@ -286,9 +287,9 @@ export function ClassSubjectsScreen({ navigation, route }: any) {
                 { label: 'Teachers', value: (d.teachers || []).length, sub: 'names in use' },
               ]} />
               {!d.class_id && empty.length > 0 && canAssign ? (
-                <Card style={{ backgroundColor: '#fffbeb', borderWidth: 1, borderColor: '#fde68a', shadowOpacity: 0 }}>
-                  <Text style={{ fontWeight: '800', color: '#92400e' }}>{empty.length} class{empty.length === 1 ? '' : 'es'} with no subjects this term</Text>
-                  <Text style={{ color: '#92400e', marginTop: 4 }}>{empty.slice(0, 6).map((c: any) => c.name).join(', ')}{empty.length > 6 ? ` +${empty.length - 6} more` : ''}</Text>
+                <Card style={{ backgroundColor: tbg('#fffbeb'), borderWidth: 1, borderColor: tbd('#fde68a'), shadowOpacity: 0 }}>
+                  <Text style={{ fontWeight: '800', color: tfg('#92400e') }}>{empty.length} class{empty.length === 1 ? '' : 'es'} with no subjects this term</Text>
+                  <Text style={{ color: tfg('#92400e'), marginTop: 4 }}>{empty.slice(0, 6).map((c: any) => c.name).join(', ')}{empty.length > 6 ? ` +${empty.length - 6} more` : ''}</Text>
                   <Button title="Copy from a term" kind="ghost" icon="copy" onPress={() => setCopyOpen(true)} style={{ marginTop: 10 }} />
                 </Card>
               ) : null}
@@ -302,17 +303,17 @@ export function ClassSubjectsScreen({ navigation, route }: any) {
                   <Card key={g.key} style={{ paddingVertical: 8 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6 }}>
                       {canEdit ? <Pressable onPress={() => toggleMany(ids, !allOn)} hitSlop={8} style={{ marginRight: 10 }} accessibilityLabel={`Select all in ${g.key}`}>
-                        <Icon name={allOn ? 'checkbox' : 'square-outline'} size={22} color={allOn ? C.brand : C.faint} /></Pressable> : null}
+                        <Icon name={allOn ? 'checkbox' : 'square-outline'} size={22} color={tfg(allOn ? C.brand : C.faint)} /></Pressable> : null}
                       <Text style={{ flex: 1, fontWeight: '800', fontSize: 16.5, color: C.ink }}>{g.key}  <Text style={{ color: C.muted, fontWeight: '500', fontSize: 13.5 }}>{g.list.length} subjects</Text></Text>
                       {miss ? <Badge text={`${miss} no teacher`} tint="amber" /> : null}
                     </View>
                     {g.list.map((cs) => (
                       <View key={cs.id} style={[s.row, { paddingVertical: 11 }]}>
                         {canEdit ? <Pressable onPress={() => toggle(cs.id)} hitSlop={8} style={{ marginRight: 10 }} accessibilityLabel={`Select ${cs.subject}`}>
-                          <Icon name={sel.has(cs.id) ? 'checkbox' : 'square-outline'} size={22} color={sel.has(cs.id) ? C.brand : C.faint} /></Pressable> : null}
+                          <Icon name={sel.has(cs.id) ? 'checkbox' : 'square-outline'} size={22} color={tfg(sel.has(cs.id) ? C.brand : C.faint)} /></Pressable> : null}
                         <Pressable style={{ flex: 1 }} disabled={!canEdit} onPress={() => { setEditing(cs); setTeacher(cs.teacher_name || ''); }}>
                           <Text style={{ fontWeight: '700', fontSize: 15.5, color: C.ink }}>{cs.subject}</Text>
-                          <Text style={{ marginTop: 2, color: cs.teacher_name ? C.slate : '#b45309', fontSize: 13.5 }}>
+                          <Text style={{ marginTop: 2, color: tfg(cs.teacher_name ? C.slate : '#b45309'), fontSize: 13.5 }}>
                             {cs.teacher_name || 'No teacher'}{canEdit ? '  ✎' : ''}</Text>
                         </Pressable>
                         {canDel ? <Pressable onPress={() => del(cs)} hitSlop={8} style={{ padding: 6 }} accessibilityLabel={`Remove ${cs.subject}`}>
@@ -447,7 +448,7 @@ export function AssignSubjectsScreen({ navigation, route }: any) {
                       <View key={x.id} style={[s.row, { paddingVertical: 11, opacity: done ? 0.6 : 1 }]}>
                         <Pressable disabled={done} onPress={() => setRow(x.id, 'checked', !rows[x.id]?.checked)} style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}
                           accessibilityRole="checkbox" accessibilityState={{ checked: on, disabled: done }}>
-                          <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} />
+                          <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 10 }} />
                           <View style={{ flex: 1 }}>
                             <Text style={{ fontWeight: '700', fontSize: 15.5, color: C.ink }}>{x.name}</Text>
                             {done ? <Text style={{ color: C.muted, fontSize: 13 }}>Already assigned · {existing[x.id] || 'No teacher'}</Text> : null}

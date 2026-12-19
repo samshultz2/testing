@@ -11,6 +11,8 @@ import { useLoad } from '../useLoad';
 import ClockCard from '../components/ClockCard';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../kit';
 import { Button, C, Field, Icon, s, Text } from '../ui';
+import { tbg, tfg, tbd } from '../theme';
+import { scanAndCheckIn } from '../scanActions';
 
 /* Pages that each stand alone: study groups, support tickets, the timetable
  * designer, certificate checks, duplicate students and moving class records,
@@ -29,9 +31,9 @@ function Chips({ items, value, onChange }: { items: { value: any; label: string;
       {items.map((it) => {
         const on = String(it.value ?? '') === String(value ?? '');
         return (
-          <Pressable key={String(it.value)} onPress={() => onChange(it.value)} style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-            <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '600' }}>{it.label}</Text>
-            {it.count != null ? <Text style={{ color: on ? '#e0e7ff' : C.muted, fontSize: 12, marginLeft: 5 }}>{it.count}</Text> : null}
+          <Pressable key={String(it.value)} onPress={() => onChange(it.value)} style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '600' }}>{it.label}</Text>
+            {it.count != null ? <Text style={{ color: tfg(on ? '#e0e7ff' : C.muted), fontSize: 12, marginLeft: 5 }}>{it.count}</Text> : null}
           </Pressable>
         );
       })}
@@ -149,7 +151,7 @@ export function StudyGroupSetScreen({ navigation, route }: any) {
             </Pressable>
             {g.members.map((m: any) => (
               <Pressable key={m.student_id} onPress={() => setWho({ ...m, group: g })} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: 1, borderTopColor: C.line }}>
-                {m.is_leader ? <Icon name="star" size={15} color="#d97706" style={{ marginRight: 6 }} /> : null}
+                {m.is_leader ? <Icon name="star" size={15} color={tfg('#d97706')} style={{ marginRight: 6 }} /> : null}
                 <Text style={{ flex: 1, color: C.ink, fontWeight: m.is_leader ? '700' : '400' }}>{m.name}</Text>
                 {m.basis_average != null ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{Number(m.basis_average).toFixed(1)}</Text> : null}
               </Pressable>
@@ -163,7 +165,7 @@ export function StudyGroupSetScreen({ navigation, route }: any) {
                 onPress={() => run(set.urls.leader, { group_id: who.group.id, student_id: who.student_id })} />
               <Text style={{ color: C.slate, fontWeight: '700', marginTop: 14, marginBottom: 6 }}>Move to</Text>
               {(set.groups || []).filter((g: any) => g.id !== who.group.id).map((g: any) => (
-                <Pressable key={g.id} onPress={() => run(set.urls.move, { student_id: who.student_id, group_id: g.id })} style={({ pressed }) => [{ padding: 11, borderRadius: 10, backgroundColor: pressed ? '#eef2ff' : '#f8fafc', marginBottom: 6, flexDirection: 'row' }]}>
+                <Pressable key={g.id} onPress={() => run(set.urls.move, { student_id: who.student_id, group_id: g.id })} style={({ pressed }) => [{ padding: 11, borderRadius: 10, backgroundColor: tbg(pressed ? '#eef2ff' : '#f8fafc'), marginBottom: 6, flexDirection: 'row' }]}>
                   <Text style={{ flex: 1, color: C.ink, fontWeight: '600' }}>{g.label}</Text>
                   <Text style={{ color: C.muted }}>{g.members.length} now</Text>
                 </Pressable>
@@ -213,7 +215,7 @@ export function SupportScreen({ navigation, route }: any) {
           right={<ActionMenu items={[{ icon: 'add-circle-outline', label: 'New ticket', onPress: () => setF({ subject: '', body: '', priority: 'normal' }) }]} />} />
         {banner}
         {d.support?.support_email || d.support?.support_phone ? (
-          <View style={[s.card, { backgroundColor: '#eef2ff', borderColor: '#c7d2fe' }]}>
+          <View style={[s.card, { backgroundColor: tbg('#eef2ff'), borderColor: tbd('#c7d2fe') }]}>
             <Text style={{ color: C.slate }}>Need us urgently?</Text>
             {d.support.support_email ? <Text selectable style={{ color: C.brand, fontWeight: '700', marginTop: 3 }}>{d.support.support_email}</Text> : null}
             {d.support.support_phone ? <Text selectable style={{ color: C.brand, fontWeight: '700', marginTop: 3 }}>{d.support.support_phone}</Text> : null}
@@ -262,7 +264,7 @@ export function SupportThreadScreen({ route }: any) {
   };
   return (
     <PageView p={p} footer={() => d?.ticket && d.ticket.status !== 'closed' ? (
-      <View style={{ flexDirection: 'row', alignItems: 'flex-end', padding: 10, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: C.line }}>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', padding: 10, backgroundColor: tbg('#fff'), borderTopWidth: 1, borderTopColor: C.line }}>
         <View style={{ flex: 1, marginRight: 8 }}><Field label="" value={body} onChangeText={setBody} placeholder="Write a reply" multiline style={{ marginBottom: 0 }} /></View>
         <Button title="Send" icon="send" busy={busy} disabled={!body.trim()} onPress={reply} style={{ minHeight: 46 }} />
       </View>
@@ -274,8 +276,8 @@ export function SupportThreadScreen({ route }: any) {
           const us = !m.is_staff;
           return (
             <View key={m.id} style={{ alignSelf: us ? 'flex-end' : 'flex-start', maxWidth: '86%', marginBottom: 10 }}>
-              <View style={{ backgroundColor: us ? C.brand : '#fff', borderRadius: 14, padding: 11, borderWidth: us ? 0 : 1, borderColor: C.line }}>
-                <Text style={{ color: us ? '#fff' : C.ink, lineHeight: 20 }}>{m.body}</Text>
+              <View style={{ backgroundColor: tbg(us ? C.brand : '#fff'), borderRadius: 14, padding: 11, borderWidth: us ? 0 : 1, borderColor: C.line }}>
+                <Text style={{ color: tfg(us ? '#fff' : C.ink), lineHeight: 20 }}>{m.body}</Text>
               </View>
               <Text style={{ color: C.faint, fontSize: 11.5, marginTop: 3, textAlign: us ? 'right' : 'left' }}>{us ? m.author || 'You' : 'EduSyncra support'} · {(m.at || '').slice(0, 16).replace('T', ' ')}</Text>
             </View>
@@ -310,7 +312,7 @@ export function TimetableDesignerScreen({ navigation }: any) {
     } catch { notify('error', 'Could not save the file. Try again.'); }
   };
   return (
-    <View style={{ flex: 1, backgroundColor: '#f1f5f9' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#f1f5f9') }}>
       {banner}
       {failed ? (
         <Blank icon="cloud-offline-outline" title="Couldn't open the designer" text={failed}>
@@ -321,7 +323,7 @@ export function TimetableDesignerScreen({ navigation }: any) {
           injectedJavaScriptBeforeContentLoaded={`window.__APP_TOKEN=${JSON.stringify(getToken())};window.__APP_BRANCH=${JSON.stringify(getViewBranch())};true;`}
           originWhitelist={[base + '*']} javaScriptEnabled domStorageEnabled setSupportMultipleWindows={false} allowFileAccess={false}
           startInLoadingState renderLoading={() => (
-            <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: '#f1f5f9' }}>
+            <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg('#f1f5f9') }}>
               <ActivityIndicator color={C.brand} /><Text style={{ color: C.muted, marginTop: 8 }}>Opening the designer…</Text>
             </View>
           )}
@@ -348,7 +350,7 @@ export function WaecVerifyScreen({ route }: any) {
         <Field label="Verification code" value={code || d.code || ''} onChangeText={(v: string) => setCode(v.toUpperCase())} autoCapitalize="characters" placeholder="Printed on the certificate" />
         <Button title="Check" icon="shield-checkmark" disabled={!(code || d.code)} onPress={() => p.go({ code: (code || d.code).trim() })} style={{ marginBottom: 14 }} />
         {d.code ? (d.found ? (
-          <View style={[s.card, { borderColor: '#86efac', backgroundColor: '#f0fdf4' }]}>
+          <View style={[s.card, { borderColor: tbd('#86efac'), backgroundColor: tbg('#f0fdf4') }]}>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
               <Icon name="checkmark-circle" size={26} color={C.good} style={{ marginRight: 8 }} />
               <Text style={{ fontWeight: '800', color: C.good, fontSize: 16 }}>Genuine certificate</Text>
@@ -418,7 +420,7 @@ export function DuplicatesScreen({ navigation, route }: any) {
               <View key={g.key} style={[s.card, on && { borderWidth: 2, borderColor: C.brand }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
                   <Pressable hitSlop={8} onPress={() => setPicked(on ? picked.filter((x) => x !== g.key) : [...picked, g.key])} style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
-                    <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={on ? C.brand : C.faint} style={{ marginRight: 8 }} />
+                    <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 8 }} />
                     <Text style={{ fontWeight: '700', color: C.ink }}>{g.members[0]?.student?.name}</Text>
                   </Pressable>
                   <Badge text={`${g.score}% alike`} tint={g.score >= 90 ? 'rose' : 'amber'} />
@@ -426,7 +428,7 @@ export function DuplicatesScreen({ navigation, route }: any) {
                 {(g.warnings || []).map((w: string, i: number) => <Text key={i} style={{ color: C.warn, fontSize: 12.5, marginBottom: 4 }}>{w}</Text>)}
                 {g.members.map((m: any) => (
                   <Pressable key={m.id} onPress={() => setKeep({ ...keep, [g.key]: m.id })} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderTopWidth: 1, borderTopColor: C.line }}>
-                    <Icon name={k === m.id ? 'radio-button-on' : 'radio-button-off'} size={18} color={k === m.id ? C.good : C.faint} style={{ marginRight: 8 }} />
+                    <Icon name={k === m.id ? 'radio-button-on' : 'radio-button-off'} size={18} color={tfg(k === m.id ? C.good : C.faint)} style={{ marginRight: 8 }} />
                     <View style={{ flex: 1 }}>
                       <Text style={{ color: C.ink, fontWeight: k === m.id ? '700' : '400' }}>{m.student.name} <Text style={{ color: C.muted }}>· {m.student.student_id}</Text></Text>
                       <Text style={{ color: C.muted, fontSize: 12 }}>{[m.class, `${m.total} records`, ...(m.summary || []).map(([a, n]: any) => `${a} ${n}`)].filter(Boolean).join(' · ')}</Text>
@@ -465,9 +467,9 @@ export function MoveRecordsScreen({ route }: any) {
     <View style={{ marginBottom: 10 }}>
       <Text style={{ color: C.slate, fontWeight: '700', marginBottom: 6 }}>{label}</Text>
       <Pressable onPress={() => { setQ(''); setPick(k); }} style={[s.card, { flexDirection: 'row', alignItems: 'center' }]}>
-        <Icon name="person-circle-outline" size={24} color={who ? C.brand : C.faint} style={{ marginRight: 10 }} />
+        <Icon name="person-circle-outline" size={24} color={tfg(who ? C.brand : C.faint)} style={{ marginRight: 10 }} />
         <View style={{ flex: 1 }}>
-          <Text style={{ fontWeight: '700', color: who ? C.ink : C.muted }}>{who ? who.name : 'Choose a student'}</Text>
+          <Text style={{ fontWeight: '700', color: tfg(who ? C.ink : C.muted) }}>{who ? who.name : 'Choose a student'}</Text>
           {who ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{who.student_id} · {d.classes?.[who.id] || 'not in a class now'}</Text> : null}
         </View>
         <Icon name="chevron-down" size={18} color={C.faint} />
@@ -571,8 +573,8 @@ export function ExamSubjectsScreen({ navigation, route }: any) {
               {['general', ...d.streams].map((w: string) => {
                 const on = (w === 'general' ? cfg[exam].general : cfg[exam].streams?.[w] || []).includes(subj);
                 return (
-                  <Pressable key={w} onPress={() => toggle(w, subj)} style={{ paddingHorizontal: 11, paddingVertical: 5, borderRadius: 99, backgroundColor: on ? (w === 'general' ? C.good : C.brand) : '#f1f5f9' }}>
-                    <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '600', fontSize: 13 }}>{w === 'general' ? 'Everyone' : w}</Text>
+                  <Pressable key={w} onPress={() => toggle(w, subj)} style={{ paddingHorizontal: 11, paddingVertical: 5, borderRadius: 99, backgroundColor: tbg(on ? (w === 'general' ? C.good : C.brand) : '#f1f5f9') }}>
+                    <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '600', fontSize: 13 }}>{w === 'general' ? 'Everyone' : w}</Text>
                   </Pressable>
                 );
               })}
@@ -643,8 +645,8 @@ export function ExamSittingScreen({ route }: any) {
                 {['general', ...d.streams].map((w: string) => {
                   const on = (w === 'general' ? v[exam].general : v[exam].streams?.[w] || []).includes(subj);
                   return (
-                    <Pressable key={w} onPress={() => toggle(w, subj)} style={{ paddingHorizontal: 11, paddingVertical: 5, borderRadius: 99, backgroundColor: on ? (w === 'general' ? C.good : C.brand) : '#f1f5f9' }}>
-                      <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '600', fontSize: 13 }}>{w === 'general' ? 'Everyone' : w}</Text>
+                    <Pressable key={w} onPress={() => toggle(w, subj)} style={{ paddingHorizontal: 11, paddingVertical: 5, borderRadius: 99, backgroundColor: tbg(on ? (w === 'general' ? C.good : C.brand) : '#f1f5f9') }}>
+                      <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '600', fontSize: 13 }}>{w === 'general' ? 'Everyone' : w}</Text>
                     </Pressable>
                   );
                 })}
@@ -690,7 +692,7 @@ export function PerformanceScreen({ route }: any) {
             return (
               <View key={i} style={s.card}>
                 <Text style={{ color: C.ink, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace', fontSize: 12.5 }} numberOfLines={4}>{label}</Text>
-                <Text style={{ color: g.avg >= 2 * (tab === 'pages' ? d.req_ms : d.query_ms) ? C.bad : C.muted, fontSize: 12.5, marginTop: 4 }}>{bits.filter(Boolean).join(' · ')}</Text>
+                <Text style={{ color: tfg(g.avg >= 2 * (tab === 'pages' ? d.req_ms : d.query_ms) ? C.bad : C.muted), fontSize: 12.5, marginTop: 4 }}>{bits.filter(Boolean).join(' · ')}</Text>
               </View>
             );
           })}
@@ -899,7 +901,7 @@ export function WaecNumbersScreen({ route }: any) {
 
 function Thumb({ url, big }: { url: string; big?: boolean }) {
   const src = useAuthSource('/staff/site' + url);
-  return src ? <Image source={src} style={{ width: '100%', aspectRatio: 0.72, borderRadius: 8, backgroundColor: '#f8fafc', marginBottom: big ? 12 : 8 }} resizeMode="contain" /> : <View style={{ width: '100%', aspectRatio: 0.72, borderRadius: 8, backgroundColor: '#f1f5f9', marginBottom: 8 }} />;
+  return src ? <Image source={src} style={{ width: '100%', aspectRatio: 0.72, borderRadius: 8, backgroundColor: tbg('#f8fafc'), marginBottom: big ? 12 : 8 }} resizeMode="contain" /> : <View style={{ width: '100%', aspectRatio: 0.72, borderRadius: 8, backgroundColor: tbg('#f1f5f9'), marginBottom: 8 }} />;
 }
 
 /** The look of transcripts, testimonials and other documents, and their colours. */
@@ -955,7 +957,7 @@ export function DocTemplatesScreen({ route }: any) {
               {[['primary_color', 'Main colour'], ['accent_color', 'Accent'], ['secondary_color', 'Second colour']].map(([k, l]) => (
                 <View key={k} style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
                   <View style={{ flex: 1 }}><Field label={l} value={brand[k] || ''} onChangeText={(v: string) => setBrand({ ...brand, [k]: v.trim() })} autoCapitalize="none" placeholder="#1e3a8a" /></View>
-                  <View style={{ width: 36, height: 36, borderRadius: 8, marginBottom: 14, borderWidth: 1, borderColor: C.line, backgroundColor: /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(brand[k] || '') ? brand[k] : '#fff' }} />
+                  <View style={{ width: 36, height: 36, borderRadius: 8, marginBottom: 14, borderWidth: 1, borderColor: C.line, backgroundColor: tbg(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(brand[k] || '') ? brand[k] : '#fff') }} />
                 </View>
               ))}
               <Field label="Motto" value={brand.motto || ''} onChangeText={(v: string) => setBrand({ ...brand, motto: v })} />
@@ -982,6 +984,8 @@ export function CheckinScreen({ navigation, route }: any) {
         <Head title="Check in" sub={d.today_label}
           right={d.can_show_qr ? <ActionMenu items={[{ icon: 'qr-code-outline', label: "Show today's QR code", onPress: () => navigation.navigate('CheckinQr', { url: '/hr/attendance/qr' }) }]} /> : undefined} />
         <ClockCard data={clock.data} reload={() => { clock.reload(); p.refresh(); }} />
+        {!d.today?.clock_in ? <Button title="Scan the gate QR code" icon="qr-code-outline" kind="soft" style={{ marginBottom: 12 }}
+          onPress={async () => { const r = await scanAndCheckIn(navigation); if (r?.ok) { clock.reload(); p.refresh(); } }} /> : null}
         {d.today ? (
           <Tiles items={[{ label: 'Status', value: d.today.status || '—', tone: d.today.status === 'Present' ? 'good' : d.today.status === 'Late' ? 'mid' : '' }, { label: 'Clocked in', value: d.today.clock_in || '—' },
             d.today.minutes_late ? { label: 'Late by', value: d.today.minutes_late, unit: ' min', tone: 'bad' } : { label: 'Late after', value: d.settings?.late_time || '—' }]} />
@@ -990,9 +994,9 @@ export function CheckinScreen({ navigation, route }: any) {
         <View style={[s.card, { flexDirection: 'row', justifyContent: 'space-between' }]}>
           {(d.week || []).map((w: any) => (
             <View key={w.date} style={{ alignItems: 'center', flex: 1 }}>
-              <Text style={{ color: w.today ? C.brand : C.muted, fontWeight: '700', fontSize: 12.5 }}>{w.day}</Text>
-              <View style={{ width: 30, height: 30, borderRadius: 15, marginVertical: 5, alignItems: 'center', justifyContent: 'center', backgroundColor: w.status === 'Present' ? '#dcfce7' : w.status === 'Late' ? '#fef3c7' : w.status === 'Absent' ? '#ffe4e6' : '#f1f5f9' }}>
-                <Icon name={w.status === 'Present' ? 'checkmark' : w.status === 'Late' ? 'time-outline' : w.status === 'Absent' ? 'close' : 'remove'} size={16} color={w.status === 'Present' ? C.good : w.status === 'Late' ? '#b45309' : w.status === 'Absent' ? C.bad : C.faint} />
+              <Text style={{ color: tfg(w.today ? C.brand : C.muted), fontWeight: '700', fontSize: 12.5 }}>{w.day}</Text>
+              <View style={{ width: 30, height: 30, borderRadius: 15, marginVertical: 5, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(w.status === 'Present' ? '#dcfce7' : w.status === 'Late' ? '#fef3c7' : w.status === 'Absent' ? '#ffe4e6' : '#f1f5f9') }}>
+                <Icon name={w.status === 'Present' ? 'checkmark' : w.status === 'Late' ? 'time-outline' : w.status === 'Absent' ? 'close' : 'remove'} size={16} color={tfg(w.status === 'Present' ? C.good : w.status === 'Late' ? '#b45309' : w.status === 'Absent' ? C.bad : C.faint)} />
               </View>
               <Text style={{ color: C.faint, fontSize: 11 }}>{w.clock_in || w.date}</Text>
             </View>

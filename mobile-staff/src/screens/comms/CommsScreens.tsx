@@ -8,6 +8,7 @@ import { act, download, openUrl, upload, useSite, withQuery } from '../../site';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, Pill, s, Text } from '../../ui';
 import { HBars, Panel, StackBar } from '../results/charts';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Communication: the hub, the staff inbox (chats), the full message composer,
  * announcements, history, templates, parent contacts, reports and the
@@ -35,7 +36,7 @@ async function uploadAttachment() {
 function AttachChip({ att, onRemove }: { att: any; onRemove?: () => void }) {
   if (!att) return null;
   return (
-    <Pressable onPress={() => att.url && download(att.url, att.name)} style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', backgroundColor: '#eef2ff', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6, marginTop: 6 }}>
+    <Pressable onPress={() => att.url && download(att.url, att.name)} style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', backgroundColor: tbg('#eef2ff'), borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6, marginTop: 6 }}>
       <Icon name="attach" size={16} color={C.brand} />
       <Text style={{ color: C.brand, fontWeight: '600', marginLeft: 4, maxWidth: 220 }} numberOfLines={1}>{att.name}</Text>
       {att.size ? <Text style={{ color: C.muted, fontSize: 12, marginLeft: 6 }}>{att.size}</Text> : null}
@@ -92,7 +93,7 @@ export function CommsHubScreen({ navigation, route }: any) {
           <View style={s.card}>
             {links.map(([ic, t, sub, u], i) => (
               <Pressable key={u} onPress={() => open(u, t)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
-                <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: '#eef2ff', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}><Icon name={ic} size={18} color={C.brand} /></View>
+                <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: tbg('#eef2ff'), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}><Icon name={ic} size={18} color={C.brand} /></View>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }}>{t}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{sub}</Text>
@@ -109,7 +110,7 @@ export function CommsHubScreen({ navigation, route }: any) {
           <Panel icon="time" title="Recent" right={<Pressable onPress={() => open('/communication/messages')}><Text style={{ color: C.brand, fontWeight: '700' }}>All</Text></Pressable>}>
             {!(d.recent || []).length ? <Text style={{ color: C.muted }}>Nothing sent yet.</Text> : d.recent.map((m: any, i: number) => (
               <Pressable key={m.id} onPress={() => open(m.url, m.title)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
-                <Icon name={CH_ICON[m.channel] || 'chatbubble'} size={18} color={CH_COL[m.channel] || C.slate} />
+                <Icon name={CH_ICON[m.channel] || 'chatbubble'} size={18} color={tfg(CH_COL[m.channel] || C.slate)} />
                 <View style={{ flex: 1, marginHorizontal: 10 }}>
                   <Text style={{ color: C.ink, fontWeight: '600' }} numberOfLines={1}>{m.title}</Text>
                   <Text style={{ color: C.muted, fontSize: 12 }} numberOfLines={1}>{m.date} · {m.audience_label}</Text>
@@ -154,7 +155,7 @@ function NewChatSheet({ open, onClose, onStarted }: { open: boolean; onClose: ()
       {picked.length ? (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 8 }}>
           {picked.map((u) => (
-            <Pressable key={u.id} onPress={() => setPicked(picked.filter((x) => x.id !== u.id))} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#eef2ff', borderRadius: 14, paddingHorizontal: 10, paddingVertical: 5, marginRight: 6, marginBottom: 6 }}>
+            <Pressable key={u.id} onPress={() => setPicked(picked.filter((x) => x.id !== u.id))} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg('#eef2ff'), borderRadius: 14, paddingHorizontal: 10, paddingVertical: 5, marginRight: 6, marginBottom: 6 }}>
               <Text style={{ color: C.brand, fontWeight: '600' }}>{u.name}</Text>
               <Icon name="close" size={14} color={C.brand} style={{ marginLeft: 4 }} />
             </Pressable>
@@ -187,7 +188,7 @@ export function InboxScreen({ navigation, route }: any) {
       return (
         <>
           <Head title="Staff inbox" sub={unread ? `${unread} unread` : 'Messages with your colleagues'}
-            right={<Pressable accessibilityLabel="New conversation" onPress={() => setNewOpen(true)} style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: C.brand, alignItems: 'center', justifyContent: 'center' }}><Icon name="create" size={20} color="#fff" /></Pressable>} />
+            right={<Pressable accessibilityLabel="New conversation" onPress={() => setNewOpen(true)} style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: C.brand, alignItems: 'center', justifyContent: 'center' }}><Icon name="create" size={20} color={tfg('#fff')} /></Pressable>} />
           {(p.data.conversations || []).length > 6 ? <Search value={q} onChange={setQ} placeholder="Search conversations" /> : null}
           {!list.length ? (
             <Blank icon="chatbubbles" title="No conversations yet" text="Start a chat with a colleague or a group.">
@@ -198,10 +199,10 @@ export function InboxScreen({ navigation, route }: any) {
               {list.map((c: any, i: number) => (
                 <Pressable key={c.id} onPress={() => navigation.navigate('InboxThread', { url: `/communication/inbox/${c.id}`, title: c.title })}
                   style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
-                  {c.kind === 'group' ? <View style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: '#eef2ff', alignItems: 'center', justifyContent: 'center' }}><Icon name="people" size={20} color={C.brand} /></View> : <Avatar name={c.title} size={42} />}
+                  {c.kind === 'group' ? <View style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: tbg('#eef2ff'), alignItems: 'center', justifyContent: 'center' }}><Icon name="people" size={20} color={C.brand} /></View> : <Avatar name={c.title} size={42} />}
                   <View style={{ flex: 1, marginHorizontal: 10 }}>
                     <Text style={{ fontWeight: c.unread ? '800' : '700', color: C.ink }} numberOfLines={1}>{c.title}</Text>
-                    <Text style={{ color: c.unread ? C.ink : C.muted, fontSize: 13 }} numberOfLines={1}>{c.last || 'No messages yet'}</Text>
+                    <Text style={{ color: tfg(c.unread ? C.ink : C.muted), fontSize: 13 }} numberOfLines={1}>{c.last || 'No messages yet'}</Text>
                   </View>
                   <View style={{ alignItems: 'flex-end' }}>
                     <Text style={{ color: C.muted, fontSize: 11.5 }}>{c.last_at}</Text>
@@ -255,17 +256,17 @@ export function InboxThreadScreen({ navigation, route }: any) {
           return (
             <View key={m.id} style={{ alignItems: m.mine ? 'flex-end' : 'flex-start', marginTop: prev && prev.mine === m.mine ? 3 : 10 }}>
               {showName ? <Text style={{ color: C.muted, fontSize: 11.5, marginBottom: 2, marginLeft: 4 }}>{m.sender}</Text> : null}
-              <View style={{ maxWidth: '82%', backgroundColor: m.mine ? C.brand : '#fff', borderRadius: 16, borderBottomRightRadius: m.mine ? 4 : 16, borderBottomLeftRadius: m.mine ? 16 : 4, paddingHorizontal: 12, paddingVertical: 8 }}>
-                {m.body ? <Text style={{ color: m.mine ? '#fff' : C.ink, fontSize: 15, lineHeight: 20 }}>{m.body}</Text> : null}
+              <View style={{ maxWidth: '82%', backgroundColor: tbg(m.mine ? C.brand : '#fff'), borderRadius: 16, borderBottomRightRadius: m.mine ? 4 : 16, borderBottomLeftRadius: m.mine ? 16 : 4, paddingHorizontal: 12, paddingVertical: 8 }}>
+                {m.body ? <Text style={{ color: tfg(m.mine ? '#fff' : C.ink), fontSize: 15, lineHeight: 20 }}>{m.body}</Text> : null}
                 {m.attachment ? <AttachChip att={m.attachment} /> : null}
-                <Text style={{ color: m.mine ? '#c7d2fe' : C.faint, fontSize: 10.5, marginTop: 3, alignSelf: 'flex-end' }}>{m.at}</Text>
+                <Text style={{ color: tfg(m.mine ? '#c7d2fe' : C.faint), fontSize: 10.5, marginTop: 3, alignSelf: 'flex-end' }}>{m.at}</Text>
               </View>
             </View>
           );
         })}
       </ScrollView>
       {err ? <Banner tone="error" text={err} onClose={() => setErr('')} /> : null}
-      <View style={{ backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: C.line, padding: 8 }}>
+      <View style={{ backgroundColor: tbg('#fff'), borderTopWidth: 1, borderTopColor: C.line, padding: 8 }}>
         {att ? <AttachChip att={att} onRemove={() => setAtt(null)} /> : null}
         <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
           <Pressable accessibilityLabel="Attach a file" onPress={async () => { const a = await uploadAttachment(); if (a) setAtt(a); }} style={{ padding: 9 }}>
@@ -274,8 +275,8 @@ export function InboxThreadScreen({ navigation, route }: any) {
           <TextInput value={text} onChangeText={setText} placeholder="Message" placeholderTextColor={C.faint} multiline accessibilityLabel="Message"
             style={{ flex: 1, maxHeight: 120, backgroundColor: C.bg, borderRadius: 18, paddingHorizontal: 14, paddingVertical: 9, color: C.ink, fontSize: 15 }} />
           <Pressable accessibilityLabel="Send" disabled={busy || (!text.trim() && !att)} onPress={send}
-            style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: text.trim() || att ? C.brand : C.line, alignItems: 'center', justifyContent: 'center', marginLeft: 6 }}>
-            <Icon name="send" size={18} color="#fff" />
+            style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: tbg(text.trim() || att ? C.brand : C.line), alignItems: 'center', justifyContent: 'center', marginLeft: 6 }}>
+            <Icon name="send" size={18} color={tfg('#fff')} />
           </Pressable>
         </View>
       </View>
@@ -416,7 +417,7 @@ export function CommsComposeScreen({ navigation, route }: any) {
                     {f.students.length ? (
                       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 6 }}>
                         {f.students.map((x: any) => (
-                          <Pressable key={x.id} onPress={() => set('students', f.students.filter((y: any) => y.id !== x.id))} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#eef2ff', borderRadius: 14, paddingHorizontal: 10, paddingVertical: 5, marginRight: 6, marginBottom: 6 }}>
+                          <Pressable key={x.id} onPress={() => set('students', f.students.filter((y: any) => y.id !== x.id))} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg('#eef2ff'), borderRadius: 14, paddingHorizontal: 10, paddingVertical: 5, marginRight: 6, marginBottom: 6 }}>
                             <Text style={{ color: C.brand, fontWeight: '600' }}>{x.label}</Text><Icon name="close" size={14} color={C.brand} style={{ marginLeft: 4 }} />
                           </Pressable>
                         ))}
@@ -454,7 +455,7 @@ export function CommsComposeScreen({ navigation, route }: any) {
               ))}
             </ScrollView>
             {prev?.sample ? (
-              <View style={{ backgroundColor: '#f8fafc', borderRadius: 12, padding: 10, marginTop: 10 }}>
+              <View style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 12, padding: 10, marginTop: 10 }}>
                 <Text style={{ color: C.muted, fontSize: 11.5, marginBottom: 3 }}>FIRST RECIPIENT SEES</Text>
                 <Text style={{ color: C.ink }}>{prev.sample}</Text>
               </View>
@@ -522,7 +523,7 @@ export function AnnouncementsScreen({ route }: any) {
           {banner}
           {(p.data.items || []).length > 5 ? <Search value={q} onChange={setQ} placeholder="Search announcements" /> : null}
           {!items.length ? <Blank icon="megaphone" title="No announcements" text="Post a notice for staff, parents or students." /> : items.map((a: any) => (
-            <View key={a.id} style={[s.card, a.is_pinned && { borderWidth: 1, borderColor: '#c7d2fe' }]}>
+            <View key={a.id} style={[s.card, a.is_pinned && { borderWidth: 1, borderColor: tbd('#c7d2fe') }]}>
               <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
                 <View style={{ flex: 1 }}>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginBottom: 4 }}>
@@ -607,8 +608,8 @@ export function CommsHistoryScreen({ navigation, route }: any) {
           {!(d.items || []).length ? <Blank icon="time" title="Nothing found" /> : d.items.map((m: any) => (
             <Pressable key={`${m.kind}${m.id}`} onPress={() => m.kind === 'campaign' ? navigation.navigate('Campaign', { url: m.url }) : openUrl(navigation, '/communication/announcements')} style={[s.card, { paddingVertical: 12 }]}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: '#f1f5f9', alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
-                  <Icon name={CH_ICON[m.type] || 'chatbubble'} size={18} color={CH_COL[m.type] || C.slate} />
+                <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: tbg('#f1f5f9'), alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
+                  <Icon name={CH_ICON[m.type] || 'chatbubble'} size={18} color={tfg(CH_COL[m.type] || C.slate)} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{m.title}</Text>
@@ -696,7 +697,7 @@ export function TemplatesScreen({ navigation, route }: any) {
             <View key={t.id} style={[s.card, !t.is_active && { opacity: 0.6 }]}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Pressable accessibilityLabel={t.is_favorite ? 'Remove from favourites' : 'Add to favourites'} onPress={() => write && run(t.favorite_url)} hitSlop={8} style={{ marginRight: 8 }}>
-                  <Icon name={t.is_favorite ? 'star' : 'star-outline'} size={20} color={t.is_favorite ? '#f59e0b' : C.faint} />
+                  <Icon name={t.is_favorite ? 'star' : 'star-outline'} size={20} color={tfg(t.is_favorite ? '#f59e0b' : C.faint)} />
                 </Pressable>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }}>{t.name}</Text>
@@ -775,7 +776,7 @@ export function ContactsScreen({ navigation, route }: any) {
                   </View>
                   <Pressable accessibilityLabel={`Call ${c.name}`} onPress={() => Linking.openURL(`tel:${c.phone_number}`)} style={{ padding: 8 }}><Icon name="call" size={20} color={C.brand} /></Pressable>
                   <Pressable accessibilityLabel={`Text ${c.name}`} onPress={() => Linking.openURL(`sms:${c.phone_number}`)} style={{ padding: 8 }}><Icon name="chatbubble" size={20} color={C.brand} /></Pressable>
-                  {c.wa_intl ? <Pressable accessibilityLabel={`WhatsApp ${c.name}`} onPress={() => Linking.openURL(`https://wa.me/${c.wa_intl}`)} style={{ padding: 8 }}><Icon name="logo-whatsapp" size={20} color="#16a34a" /></Pressable> : null}
+                  {c.wa_intl ? <Pressable accessibilityLabel={`WhatsApp ${c.name}`} onPress={() => Linking.openURL(`https://wa.me/${c.wa_intl}`)} style={{ padding: 8 }}><Icon name="logo-whatsapp" size={20} color={tfg('#16a34a')} /></Pressable> : null}
                 </View>
               ))}
             </View>
@@ -816,13 +817,13 @@ export function CommsReportsScreen({ route }: any) {
           ]} />
           {(d.sent || d.failed || d.pending) ? (
             <Panel icon="pie-chart" title="Delivery">
-              <StackBar parts={[{ label: 'Sent', value: d.sent || 0, color: C.good }, { label: 'Failed', value: d.failed || 0, color: C.bad }, { label: 'Pending', value: d.pending || 0, color: '#f59e0b' }]} />
+              <StackBar parts={[{ label: 'Sent', value: d.sent || 0, color: C.good }, { label: 'Failed', value: d.failed || 0, color: C.bad }, { label: 'Pending', value: d.pending || 0, color: tfg('#f59e0b') }]} />
             </Panel>
           ) : null}
           <Panel icon="layers" title="By channel">
             {!(d.by_channel || []).length ? <Text style={{ color: C.muted }}>No campaigns in these dates.</Text> : d.by_channel.map((c: any, i: number) => (
               <View key={c.channel} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
-                <Icon name={CH_ICON[c.channel] || 'chatbubble'} size={18} color={CH_COL[c.channel] || C.slate} />
+                <Icon name={CH_ICON[c.channel] || 'chatbubble'} size={18} color={tfg(CH_COL[c.channel] || C.slate)} />
                 <Text style={{ flex: 1, marginLeft: 10, color: C.ink, fontWeight: '600' }}>{c.channel}</Text>
                 <Text style={{ color: C.slate, fontSize: 13 }}>{c.campaigns} campaigns · {c.sent}/{c.recipients} sent</Text>
               </View>

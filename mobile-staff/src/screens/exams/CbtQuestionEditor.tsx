@@ -5,6 +5,7 @@ import { postForm } from '../../site';
 import { getWebView } from '../../webview';
 import { Blank } from '../../kit';
 import { Button, C, Text } from '../../ui';
+import { tbg, tfg, tbd } from '../../theme';
 
 const B = '/cbt';
 
@@ -40,7 +41,7 @@ export function CbtQuestionEditorScreen({ navigation, route }: any) {
     call('appSaved', `${r.message || 'Question added.'} (${added.current} added) Write the next one, or go back when done.`, true);
   };
   return (
-    <View style={{ flex: 1, backgroundColor: '#f1f5f9' }}>
+    <View style={{ flex: 1, backgroundColor: tbg('#f1f5f9') }}>
       {failed ? (
         <Blank icon="cloud-offline-outline" title="Couldn't open the editor" text={failed}>
           <Button title="Try again" icon="refresh" onPress={() => { setFailed(''); setKey(key + 1); }} style={{ marginTop: 12 }} />
@@ -50,7 +51,7 @@ export function CbtQuestionEditorScreen({ navigation, route }: any) {
           originWhitelist={[base + '*']} javaScriptEnabled domStorageEnabled setSupportMultipleWindows={false}
           allowFileAccess={false} mediaPlaybackRequiresUserAction keyboardDisplayRequiresUserAction={false}
           startInLoadingState renderLoading={() => (
-            <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: '#f1f5f9' }}>
+            <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg('#f1f5f9') }}>
               <ActivityIndicator color={C.brand} /><Text style={{ color: C.muted, marginTop: 8 }}>Opening the editor…</Text>
             </View>
           )}

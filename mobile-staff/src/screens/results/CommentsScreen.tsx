@@ -4,6 +4,7 @@ import { act, canWrite, fmtNum, tone, useSite } from '../../site';
 import { ActionMenu, Blank, Head, PageView, SaveBar, Search, Seg, TermClass, Tiles, toneColor, useNotice } from '../../kit';
 import { Avatar, Button, C, Card, Icon, Text } from '../../ui';
 import { Flow, ordinal, subLine } from './common';
+import { tbg, tfg, tbd } from '../../theme';
 
 const PHRASES = [
   { min: 70, text: 'An excellent result. Keep it up!' },
@@ -85,7 +86,7 @@ export default function CommentsScreen({ navigation, route }: any) {
                       <View style={{ flex: 1, marginLeft: 10 }}>
                         <Text style={{ fontWeight: '700', color: C.ink }}>{s.full_name}</Text>
                         <Text style={{ fontSize: 12.5, color: C.muted }}>
-                          {s.average != null ? <>Average <Text style={{ fontWeight: '700', color: toneColor(tone(s.average, pm)) }}>{fmtNum(s.average)}</Text>{s.position ? ` · ${ordinal(s.position)} in class` : ''}</> : 'No results worked out yet'}</Text>
+                          {s.average != null ? <>Average <Text style={{ fontWeight: '700', color: tfg(toneColor(tone(s.average, pm))) }}>{fmtNum(s.average)}</Text>{s.position ? ` · ${ordinal(s.position)} in class` : ''}</> : 'No results worked out yet'}</Text>
                       </View>
                       {(vals['t_' + s.id] || '').trim() && (vals['p_' + s.id] || '').trim() ? <Icon name="checkmark-circle" size={22} color={C.good} /> : null}
                     </View>
@@ -96,7 +97,7 @@ export default function CommentsScreen({ navigation, route }: any) {
                           <Text style={{ fontSize: 13, fontWeight: '600', color: C.slate, marginBottom: 5 }}>{lbl}</Text>
                           <TextInput value={v} onChangeText={(x) => setV(k, x)} multiline editable={canWrite(d, 'scores_enter')}
                             placeholder={sug ? `e.g. ${sug}` : 'Write a comment…'} placeholderTextColor={C.faint} accessibilityLabel={`${lbl} comment for ${s.full_name}`}
-                            style={{ minHeight: 56, borderWidth: 1.5, borderColor: C.line, borderRadius: 12, padding: 10, fontSize: 15, color: C.ink, textAlignVertical: 'top', backgroundColor: '#f8fafc' }} />
+                            style={{ minHeight: 56, borderWidth: 1.5, borderColor: C.line, borderRadius: 12, padding: 10, fontSize: 15, color: C.ink, textAlignVertical: 'top', backgroundColor: tbg('#f8fafc') }} />
                           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
                             {sug && !v.trim() ? <Chip text="Use suggestion" icon onPress={() => setV(k, sug)} /> : null}
                             {w === 't' ? EXTRAS.slice(0, 3).map((x) => <Chip key={x} text={'+ ' + x.replace(/\.$/, '')} onPress={() => append(k, x)} />) : null}
@@ -122,9 +123,9 @@ export default function CommentsScreen({ navigation, route }: any) {
 
 function Chip({ text, onPress, icon }: { text: string; onPress: () => void; icon?: boolean }) {
   return (
-    <Pressable onPress={onPress} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: icon ? C.soft : '#f1f5f9', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 }}>
+    <Pressable onPress={onPress} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg(icon ? C.soft : '#f1f5f9'), borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 }}>
       {icon ? <Icon name="sparkles" size={12} color={C.brand} style={{ marginRight: 4 }} /> : null}
-      <Text style={{ fontSize: 12.5, color: icon ? C.brand : C.slate }}>{text}</Text>
+      <Text style={{ fontSize: 12.5, color: tfg(icon ? C.brand : C.slate) }}>{text}</Text>
     </Pressable>
   );
 }

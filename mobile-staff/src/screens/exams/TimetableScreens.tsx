@@ -6,6 +6,7 @@ import { ActionMenu, Badge, Banner, Blank, Head, PageView, SaveBar, Seg, Select,
 import { Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { DateParts } from '../students/common';
 import { Panel } from '../results/charts';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* WAEC / NECO exam timetable designer: the school's copy of the SSCE
  * timetable — papers with date, time, hall and invigilators — with clashes,
@@ -74,8 +75,8 @@ export function ExamTimetablesScreen({ navigation, route }: any) {
         {(d.rows || []).map((r: any) => (
           <Pressable key={r.t.id} onPress={() => navigation.navigate('ExamTimetable', { url: `${B}/${r.t.id}` })}
             style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center' }, pressed && { opacity: 0.7 }]}>
-            <View style={{ width: 50, height: 50, borderRadius: 14, backgroundColor: r.t.board === 'neco' ? '#dcfce7' : C.soft, alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-              <Text style={{ fontWeight: '800', color: r.t.board === 'neco' ? '#15803d' : C.brand, fontSize: 13 }}>{r.t.board.toUpperCase()}</Text>
+            <View style={{ width: 50, height: 50, borderRadius: 14, backgroundColor: tbg(r.t.board === 'neco' ? '#dcfce7' : C.soft), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+              <Text style={{ fontWeight: '800', color: tfg(r.t.board === 'neco' ? '#15803d' : C.brand), fontSize: 13 }}>{r.t.board.toUpperCase()}</Text>
               <Text style={{ fontSize: 11.5, color: C.muted }}>{r.t.year}</Text>
             </View>
             <View style={{ flex: 1 }}>
@@ -196,7 +197,7 @@ export function ExamTimetableScreen({ navigation, route }: any) {
                   <Text style={{ fontFamily: F.head, fontSize: 15, color: C.slate, marginBottom: 8, marginLeft: 4 }}>{longDate(day.date)}</Text>
                   {day.rows.map((r: any) => (
                     <Pressable key={r.p.id} onPress={() => edit(r.p)} style={({ pressed }) => [s.card, { flexDirection: 'row', paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
-                      <View style={{ width: 70, borderRightWidth: 2, borderRightColor: r.session === 'Morning' ? '#fbbf24' : '#818cf8', marginRight: 12 }}>
+                      <View style={{ width: 70, borderRightWidth: 2, borderRightColor: tbd(r.session === 'Morning' ? '#fbbf24' : '#818cf8'), marginRight: 12 }}>
                         <Text style={{ fontWeight: '800', color: C.ink }}>{clock(r.p.start_time)}</Text>
                         <Text style={{ color: C.muted, fontSize: 12.5 }}>{clock(r.p.end_time)}</Text>
                         <Text style={{ color: C.faint, fontSize: 11.5 }}>{dur(r.minutes)}</Text>
@@ -222,7 +223,7 @@ export function ExamTimetableScreen({ navigation, route }: any) {
               {a.clashes?.length ? (
                 <Panel icon="warning" title="Clashes" sub="Candidates with two papers at the same time" tone="warn">
                   {a.clashes.map((c: any, i: number) => (
-                    <View key={i} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                    <View key={i} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                       <Text style={{ fontWeight: '700', color: C.ink }}>{c.a.subject} × {c.b.subject}</Text>
                       <Text style={{ color: C.muted, fontSize: 13 }}>{longDate(c.a.exam_date)} · {clock(c.a.start_time)} · {(c.students || []).length} students</Text>
                       <Text style={{ color: C.slate, fontSize: 13 }} numberOfLines={3}>{(c.students || []).map((x: any) => x.name || x).join(', ')}</Text>
@@ -261,8 +262,8 @@ export function ExamTimetableScreen({ navigation, route }: any) {
                     const on = paper.start_time === ss.start && paper.end_time === ss.end;
                     return (
                       <Pressable key={ss.label} onPress={() => setPaper({ ...paper, start_time: ss.start, end_time: ss.end })}
-                        style={{ paddingHorizontal: 11, paddingVertical: 7, borderRadius: 99, backgroundColor: on ? C.brand : C.soft }}>
-                        <Text style={{ color: on ? '#fff' : C.brand, fontWeight: '600', fontSize: 13 }}>{ss.label} · {ss.dur}</Text>
+                        style={{ paddingHorizontal: 11, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(on ? C.brand : C.soft) }}>
+                        <Text style={{ color: tfg(on ? '#fff' : C.brand), fontWeight: '600', fontSize: 13 }}>{ss.label} · {ss.dur}</Text>
                       </Pressable>
                     );
                   })}
@@ -312,8 +313,8 @@ export function ExamTimetableScreen({ navigation, route }: any) {
           <Sheet open={printing} title="Notice-board copy" onClose={() => setPrinting(false)}>
             <Text style={{ color: C.muted, marginBottom: 10 }}>One page with every paper, in the design you choose. Print it or save it as PDF.</Text>
             {(d.themes || THEMES_FALLBACK).map((t: any) => (
-              <Pressable key={t[0]} onPress={() => setTheme(t[0])} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
-                <Icon name={theme === t[0] ? 'radio-button-on' : 'radio-button-off'} size={20} color={theme === t[0] ? C.brand : C.faint} style={{ marginRight: 10 }} />
+              <Pressable key={t[0]} onPress={() => setTheme(t[0])} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
+                <Icon name={theme === t[0] ? 'radio-button-on' : 'radio-button-off'} size={20} color={tfg(theme === t[0] ? C.brand : C.faint)} style={{ marginRight: 10 }} />
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '600', color: C.ink }}>{t[1]}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{t[2]}</Text>
@@ -325,7 +326,7 @@ export function ExamTimetableScreen({ navigation, route }: any) {
 
           <Sheet open={!!who} title={who ? `${who.p.subject} · ${who.count} candidates` : ''} onClose={() => setWho(null)}>
             {(who?.cands || []).map((c: any) => (
-              <View key={c.id} style={{ flexDirection: 'row', paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+              <View key={c.id} style={{ flexDirection: 'row', paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
                 <Text style={{ flex: 1, color: C.ink, fontWeight: '600' }}>{c.name}</Text>
                 <Text style={{ color: C.muted }}>{c.reg_no || c.student_id}</Text>
               </View>
@@ -341,8 +342,8 @@ export function ExamTimetableScreen({ navigation, route }: any) {
 function Mini({ icon, text, link }: { icon: any; text: string; link?: boolean }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-      <Icon name={icon} size={13} color={link ? C.brand : C.muted} style={{ marginRight: 3 }} />
-      <Text style={{ fontSize: 12.5, color: link ? C.brand : C.muted, fontWeight: link ? '600' : '400' }}>{text}</Text>
+      <Icon name={icon} size={13} color={tfg(link ? C.brand : C.muted)} style={{ marginRight: 3 }} />
+      <Text style={{ fontSize: 12.5, color: tfg(link ? C.brand : C.muted), fontWeight: link ? '600' : '400' }}>{text}</Text>
     </View>
   );
 }
@@ -406,7 +407,7 @@ export function ExamTimetablePasteScreen({ navigation, route }: any) {
               </View>
             ))}
             {groups.bad.map((r: any) => (
-              <View key={r.line} style={[s.card, { paddingVertical: 11, borderWidth: 1, borderColor: '#fecaca' }]}>
+              <View key={r.line} style={[s.card, { paddingVertical: 11, borderWidth: 1, borderColor: tbd('#fecaca') }]}>
                 <Text style={{ color: C.bad, fontWeight: '700' }}>Line {r.line}: {r.error}</Text>
                 <Text style={{ color: C.muted, fontSize: 13 }} numberOfLines={2}>{r.raw}</Text>
               </View>

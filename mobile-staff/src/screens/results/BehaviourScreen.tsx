@@ -4,6 +4,7 @@ import { act, canWrite, useSite } from '../../site';
 import { ActionMenu, Blank, Head, Meter, PageView, SaveBar, TermClass, useNotice } from '../../kit';
 import { Avatar, Button, C, Card, Icon, Text } from '../../ui';
 import { Flow, subLine } from './common';
+import { tbg, tfg, tbd } from '../../theme';
 
 const RATINGS = [{ v: 5, l: 'Excellent' }, { v: 4, l: 'Very good' }, { v: 3, l: 'Good' }, { v: 2, l: 'Fair' }, { v: 1, l: 'Poor' }];
 const COL: Record<number, string> = { 5: '#059669', 4: '#0d9488', 3: '#4f46e5', 2: '#d97706', 1: '#dc2626' };
@@ -60,7 +61,7 @@ export default function BehaviourScreen({ navigation, route }: any) {
               <Card>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
                   <Pressable disabled={cur === 0} onPress={() => setCur(cur - 1)} hitSlop={8} accessibilityLabel="Previous student">
-                    <Icon name="chevron-back" size={26} color={cur === 0 ? C.line : C.brand} />
+                    <Icon name="chevron-back" size={26} color={tfg(cur === 0 ? C.line : C.brand)} />
                   </Pressable>
                   <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
                     <Avatar name={st.full_name} size={36} />
@@ -70,20 +71,20 @@ export default function BehaviourScreen({ navigation, route }: any) {
                     </View>
                   </View>
                   <Pressable disabled={cur >= n - 1} onPress={() => setCur(cur + 1)} hitSlop={8} accessibilityLabel="Next student">
-                    <Icon name="chevron-forward" size={26} color={cur >= n - 1 ? C.line : C.brand} />
+                    <Icon name="chevron-forward" size={26} color={tfg(cur >= n - 1 ? C.line : C.brand)} />
                   </Pressable>
                 </View>
-                <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#f8fafc', borderRadius: 12, padding: 8, marginBottom: 6 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg('#f8fafc'), borderRadius: 12, padding: 8, marginBottom: 6 }}>
                   <Text style={{ flex: 1, color: C.slate, fontWeight: '600' }}>Rate all traits</Text>
                   {RATINGS.map((r) => <Dot key={r.v} v={r.v} on={false} onPress={() => setRow(st.id, r.v)} />)}
                 </View>
                 {d.traits.map((t: any) => {
                   const v = vals[k(st.id, t.key)];
                   return (
-                    <View key={t.key} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+                    <View key={t.key} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
                       <View style={{ flex: 1 }}>
                         <Text style={{ color: C.ink }}>{t.label}</Text>
-                        <Text style={{ fontSize: 12, color: v ? COL[Number(v)] : C.faint }}>{rLabel(v) || 'Not rated'}</Text>
+                        <Text style={{ fontSize: 12, color: tfg(v ? COL[Number(v)] : C.faint) }}>{rLabel(v) || 'Not rated'}</Text>
                       </View>
                       {[1, 2, 3, 4, 5].map((x) => <Dot key={x} v={x} on={String(v) === String(x)} onPress={() => setOne(st.id, t.key, x)} />)}
                     </View>
@@ -107,8 +108,8 @@ function Dot({ v, on, onPress }: { v: number; on: boolean; onPress: () => void }
   return (
     <Pressable onPress={onPress} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={`${v} ${rLabel(v)}`}
       style={{ width: 36, height: 36, borderRadius: 18, marginLeft: 5, alignItems: 'center', justifyContent: 'center',
-        backgroundColor: on ? COL[v] : '#fff', borderWidth: 1.5, borderColor: on ? COL[v] : C.line }}>
-      <Text style={{ fontWeight: '700', color: on ? '#fff' : COL[v] }}>{v}</Text>
+        backgroundColor: tbg(on ? COL[v] : '#fff'), borderWidth: 1.5, borderColor: tbd(on ? COL[v] : C.line) }}>
+      <Text style={{ fontWeight: '700', color: tfg(on ? '#fff' : COL[v]) }}>{v}</Text>
     </Pressable>
   );
 }

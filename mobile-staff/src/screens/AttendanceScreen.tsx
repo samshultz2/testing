@@ -5,6 +5,7 @@ import { Pressable, View } from 'react-native';
 import { Select } from '../kit';
 import { C, ErrorBox, F, Icon, IconName, Loading, s, Screen, Text } from '../ui';
 import { niceDate, useAttCtx } from './attendance/common';
+import { tbg, tfg, tbd } from '../theme';
 
 type Item = { key: string; title: string; sub: string; icon: IconName; screen: string; mark?: boolean };
 const GROUPS: { title: string; items: Item[] }[] = [
@@ -47,13 +48,13 @@ export default function AttendanceScreen({ navigation }: any) {
           style={({ pressed }) => [{ backgroundColor: C.brand, borderRadius: 22, padding: 18, marginBottom: 16, flexDirection: 'row', alignItems: 'center',
             shadowColor: C.brand, shadowOpacity: 0.3, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 4 }, pressed && { opacity: 0.9 }]}>
           <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
-            <Icon name="clipboard-outline" size={26} color="#fff" />
+            <Icon name="clipboard-outline" size={26} color={tfg('#fff')} />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={{ fontFamily: F.head, fontSize: 18, color: '#fff' }}>Take today's register</Text>
             <Text style={{ color: 'rgba(255,255,255,0.85)', marginTop: 2 }}>{mine ? mine.name : `${d.classes.length} class${d.classes.length === 1 ? '' : 'es'} · ${d.term?.name || ''}`}</Text>
           </View>
-          <Icon name="arrow-forward" size={22} color="#fff" />
+          <Icon name="arrow-forward" size={22} color={tfg('#fff')} />
         </Pressable>
       ) : null}
       {GROUPS.map((g) => {
@@ -65,8 +66,8 @@ export default function AttendanceScreen({ navigation }: any) {
             <View style={[s.card, { paddingVertical: 4 }]}>
               {items.map((it, i) => (
                 <Pressable key={it.key} onPress={() => open(it.screen)}
-                  style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12 }, i > 0 && { borderTopWidth: 1, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
-                  <View style={{ width: 42, height: 42, borderRadius: 13, backgroundColor: '#eef2ff', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
+                  style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12 }, i > 0 && { borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
+                  <View style={{ width: 42, height: 42, borderRadius: 13, backgroundColor: tbg('#eef2ff'), alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
                     <Icon name={it.icon} size={21} color={C.brand} />
                   </View>
                   <View style={{ flex: 1 }}>

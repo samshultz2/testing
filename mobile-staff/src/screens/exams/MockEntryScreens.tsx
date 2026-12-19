@@ -4,6 +4,7 @@ import { act, useSite, withQuery } from '../../site';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { GradeChip } from './ExternalScreens';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Entering and correcting mock results in the staff app: create / edit /
  * delete a mock, Mock JAMB scores (correct answers or scores out of 100),
@@ -29,8 +30,8 @@ function NumBox({ value, onChange, label, placeholder, bad, width, editable = tr
   return (
     <TextInput value={String(value ?? '')} onChangeText={(v) => onChange(digits(v))} keyboardType="number-pad" placeholder={placeholder}
       placeholderTextColor={C.faint} accessibilityLabel={label} editable={editable}
-      style={[s.inputWrap, { color: editable ? C.ink : C.faint, fontSize: 16, textAlign: 'center', width, minHeight: 44, paddingHorizontal: 8,
-        borderColor: bad ? C.bad : C.line, backgroundColor: editable ? '#fff' : '#f8fafc' }]} />
+      style={[s.inputWrap, { color: tfg(editable ? C.ink : C.faint), fontSize: 16, textAlign: 'center', width, minHeight: 44, paddingHorizontal: 8,
+        borderColor: tbd(bad ? C.bad : C.line), backgroundColor: tbg(editable ? '#fff' : '#f8fafc') }]} />
   );
 }
 
@@ -213,7 +214,7 @@ export function MockJambEntryScreen({ navigation, route }: any) {
                   <Text style={{ fontWeight: '700', color: C.ink }}>{x.full_name}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.student_id}{x.arm ? ` · ${x.arm}` : ''}</Text>
                 </View>
-                {x.entered ? <Text style={{ fontFamily: F.head, fontSize: 20, color: x.total_score >= 200 ? C.good : C.bad, marginRight: 4 }}>{x.total_score}</Text> : <Badge text="To do" tint="slate" />}
+                {x.entered ? <Text style={{ fontFamily: F.head, fontSize: 20, color: tfg(x.total_score >= 200 ? C.good : C.bad), marginRight: 4 }}>{x.total_score}</Text> : <Badge text="To do" tint="slate" />}
                 <Icon name="chevron-forward" size={18} color={C.faint} style={{ marginLeft: 6 }} />
               </Pressable>
             ))}
@@ -241,7 +242,7 @@ export function MockJambEntryScreen({ navigation, route }: any) {
                       </>
                     )}
                     <View style={{ flex: 1 }} />
-                    {v != null ? <Text style={{ fontFamily: F.head, fontSize: 22, color: v >= 70 ? C.good : v >= 50 ? C.ink : C.bad }}>{v}</Text> : null}
+                    {v != null ? <Text style={{ fontFamily: F.head, fontSize: 22, color: tfg(v >= 70 ? C.good : v >= 50 ? C.ink : C.bad) }}>{v}</Text> : null}
                   </View>
                 </View>
               );
@@ -348,7 +349,7 @@ function JambGrid({ d, p, notify }: { d: any; p: any; notify: (k: any, m: string
     return (
       <View>
         <Pressable onPress={() => setPickFor({ id: x.id, slot: i })} disabled={i === 0} hitSlop={4} accessibilityLabel={`${x.full_name} subject ${i + 1}: ${sb.name || 'none'}`}>
-          <Text numberOfLines={1} style={{ fontSize: 11, fontWeight: '700', color: sb.name ? C.slate : C.brand, marginBottom: 3 }}>
+          <Text numberOfLines={1} style={{ fontSize: 11, fontWeight: '700', color: tfg(sb.name ? C.slate : C.brand), marginBottom: 3 }}>
             {sb.name ? shortSubj(sb.name) : '+ Subject'}{i > 0 ? ' ▾' : ''}
           </Text>
         </Pressable>
@@ -357,12 +358,12 @@ function JambGrid({ d, p, notify }: { d: any; p: any; notify: (k: any, m: string
             <TextInput autoFocus value={shownVal} onChangeText={(t) => setSub(x, i, { [field]: digits(t) } as any)} keyboardType="number-pad"
               returnKeyType="next" blurOnSubmit={false} onSubmitEditing={() => next(x, i)} onBlur={() => setActive((a) => (a === k ? '' : a))}
               accessibilityLabel={`${x.full_name} ${sb.name} ${mode === 'correct' ? 'correct answers' : 'score'}`} placeholder="–" placeholderTextColor={C.faint}
-              style={[s.inputWrap, { width: 50, minHeight: 38, fontSize: 16, textAlign: 'center', paddingHorizontal: 4, color: C.ink, borderColor: bad ? C.bad : C.brand }]} />
+              style={[s.inputWrap, { width: 50, minHeight: 38, fontSize: 16, textAlign: 'center', paddingHorizontal: 4, color: C.ink, borderColor: tbd(bad ? C.bad : C.brand) }]} />
           ) : (
             <Pressable onPress={() => (sb.name ? setActive(k) : setPickFor({ id: x.id, slot: i }))}
               accessibilityLabel={`${x.full_name} ${sb.name || 'subject ' + (i + 1)} ${mode === 'correct' ? 'correct answers' : 'score'} ${shownVal || 'blank'}`}
-              style={{ width: 50, height: 38, borderRadius: 10, borderWidth: 1, borderColor: bad ? C.bad : rows[x.id] ? C.brand : C.line,
-                backgroundColor: sb.name ? '#fff' : '#f8fafc', alignItems: 'center', justifyContent: 'center' }}>
+              style={{ width: 50, height: 38, borderRadius: 10, borderWidth: 1, borderColor: tbd(bad ? C.bad : rows[x.id] ? C.brand : C.line),
+                backgroundColor: tbg(sb.name ? '#fff' : '#f8fafc'), alignItems: 'center', justifyContent: 'center' }}>
               <Text style={{ fontSize: 16, fontWeight: '700', color: C.ink }}>{shownVal || (mode === 'correct' && sb.score ? '' : '–')}</Text>
             </Pressable>
           )}
@@ -386,7 +387,7 @@ function JambGrid({ d, p, notify }: { d: any; p: any; notify: (k: any, m: string
               <Text style={{ fontSize: 11, fontWeight: '800', color: C.muted }}>STUDENT</Text>
             </View>
             {shown.map((x, n) => (
-              <View key={x.id} style={{ height: JAMB_ROW_H, justifyContent: 'center', paddingHorizontal: 10, borderBottomWidth: 1, borderBottomColor: '#eef2f7', backgroundColor: n % 2 ? '#fafbfd' : '#fff' }}>
+              <View key={x.id} style={{ height: JAMB_ROW_H, justifyContent: 'center', paddingHorizontal: 10, borderBottomWidth: 1, borderBottomColor: tbd('#eef2f7'), backgroundColor: tbg(n % 2 ? '#fafbfd' : '#fff') }}>
                 <Text style={{ fontWeight: '700', color: C.ink, fontSize: 13 }} numberOfLines={2}>{x.full_name}</Text>
                 <Text style={{ color: C.muted, fontSize: 11 }} numberOfLines={1}>{x.student_id}{x.arm ? ` · ${x.arm}` : ''}</Text>
               </View>
@@ -409,10 +410,10 @@ function JambGrid({ d, p, notify }: { d: any; p: any; notify: (k: any, m: string
                 const typed = subs.some((sb) => scoreOf(sb) != null);
                 const tot = typed ? subs.reduce((a, sb) => a + (scoreOf(sb) || 0), 0) : x.total_score;
                 return (
-                  <View key={x.id} style={{ flexDirection: 'row', height: JAMB_ROW_H, borderBottomWidth: 1, borderBottomColor: '#eef2f7', backgroundColor: n % 2 ? '#fafbfd' : '#fff' }}>
+                  <View key={x.id} style={{ flexDirection: 'row', height: JAMB_ROW_H, borderBottomWidth: 1, borderBottomColor: tbd('#eef2f7'), backgroundColor: tbg(n % 2 ? '#fafbfd' : '#fff') }}>
                     {[0, 1, 2, 3].map((i) => <View key={i} style={{ width: JAMB_CELL_W, paddingHorizontal: 8, justifyContent: 'center' }}>{cell(x, i)}</View>)}
                     <View style={{ width: 70, paddingHorizontal: 8, justifyContent: 'center' }}>
-                      <Text style={{ fontFamily: F.head, fontSize: 19, color: tot == null ? C.faint : tot >= 200 ? C.good : C.bad }}>{tot ?? '–'}</Text>
+                      <Text style={{ fontFamily: F.head, fontSize: 19, color: tfg(tot == null ? C.faint : tot >= 200 ? C.good : C.bad) }}>{tot ?? '–'}</Text>
                     </View>
                   </View>
                 );
@@ -438,8 +439,8 @@ function JambGrid({ d, p, notify }: { d: any; p: any; notify: (k: any, m: string
               const on = subsOf(pickRow)[pickFor.slot].name === n;
               return (
                 <Pressable key={n} disabled={taken} onPress={() => { setSub(pickRow, pickFor.slot, { name: n }); setPickFor(null); setActive(`${pickRow.id}|${pickFor.slot}`); }}
-                  style={{ paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#eef2f7', flexDirection: 'row', alignItems: 'center' }}>
-                  <Text style={{ flex: 1, color: taken ? C.faint : on ? C.brand : C.ink, fontWeight: on ? '800' : '500' }}>{n}</Text>
+                  style={{ paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: tbd('#eef2f7'), flexDirection: 'row', alignItems: 'center' }}>
+                  <Text style={{ flex: 1, color: tfg(taken ? C.faint : on ? C.brand : C.ink), fontWeight: on ? '800' : '500' }}>{n}</Text>
                   {taken ? <Text style={{ color: C.faint, fontSize: 12 }}>Already listed</Text> : null}
                 </Pressable>
               );
@@ -525,20 +526,20 @@ export function MockWaecGridScreen({ navigation, route }: any) {
           <TextInput autoFocus value={v.score} onChangeText={(t) => put(x.id, sj, { score: digits(t), absent: false })} keyboardType="number-pad"
             returnKeyType="next" blurOnSubmit={false} onSubmitEditing={() => next(x.id, sj)} onBlur={() => setActive((a) => (a === k ? '' : a))}
             accessibilityLabel={`${x.name} ${sj} score`} placeholder="–" placeholderTextColor={C.faint}
-            style={[s.inputWrap, { width: wide ? 64 : 46, minHeight: 40, fontSize: 16, textAlign: 'center', paddingHorizontal: 4, color: C.ink, borderColor: bad ? C.bad : C.brand }]} />
+            style={[s.inputWrap, { width: wide ? 64 : 46, minHeight: 40, fontSize: 16, textAlign: 'center', paddingHorizontal: 4, color: C.ink, borderColor: tbd(bad ? C.bad : C.brand) }]} />
         ) : (
           <Pressable onPress={() => !v.absent && setActive(k)} accessibilityLabel={`${x.name} ${sj} score ${v.absent ? 'absent' : v.score || 'blank'}`}
-            style={{ width: wide ? 64 : 46, height: 40, borderRadius: 10, borderWidth: 1, borderColor: bad ? C.bad : dirty ? C.brand : C.line,
-              backgroundColor: v.absent ? '#f8fafc' : dirty ? '#eef2ff' : '#fff', alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ fontSize: 16, fontWeight: '700', color: v.absent ? C.faint : C.ink }}>{v.absent ? '' : v.score || '–'}</Text>
+            style={{ width: wide ? 64 : 46, height: 40, borderRadius: 10, borderWidth: 1, borderColor: tbd(bad ? C.bad : dirty ? C.brand : C.line),
+              backgroundColor: tbg(v.absent ? '#f8fafc' : dirty ? '#eef2ff' : '#fff'), alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 16, fontWeight: '700', color: tfg(v.absent ? C.faint : C.ink) }}>{v.absent ? '' : v.score || '–'}</Text>
           </Pressable>
         )}
         <View style={{ alignItems: 'center', gap: 3 }}>
           {g && !v.absent ? <Text style={{ fontSize: 11, fontWeight: '800', color: C.slate }}>{g}</Text> : null}
           <Pressable onPress={() => { put(x.id, sj, { score: v.absent ? '' : v.score, absent: !v.absent }); if (active === k) setActive(''); }} hitSlop={4}
             accessibilityRole="checkbox" accessibilityLabel={`${x.name} absent for ${sj}`} accessibilityState={{ checked: v.absent }}
-            style={{ paddingHorizontal: 6, height: g && !v.absent ? 20 : 30, borderRadius: 7, justifyContent: 'center', backgroundColor: v.absent ? '#fee2e2' : '#f1f5f9' }}>
-            <Text style={{ fontWeight: '800', fontSize: 10.5, color: v.absent ? C.bad : C.muted }}>AB</Text>
+            style={{ paddingHorizontal: 6, height: g && !v.absent ? 20 : 30, borderRadius: 7, justifyContent: 'center', backgroundColor: tbg(v.absent ? '#fee2e2' : '#f1f5f9') }}>
+            <Text style={{ fontWeight: '800', fontSize: 10.5, color: tfg(v.absent ? C.bad : C.muted) }}>AB</Text>
           </Pressable>
         </View>
       </View>
@@ -564,7 +565,7 @@ export function MockWaecGridScreen({ navigation, route }: any) {
                 <Text style={{ fontSize: 11, fontWeight: '800', color: C.muted }}>STUDENT</Text>
               </View>
               {shown.map((x: any, i: number) => (
-                <View key={x.id} style={{ height: ROW_H, justifyContent: 'center', paddingHorizontal: 10, borderBottomWidth: 1, borderBottomColor: '#eef2f7', backgroundColor: i % 2 ? '#fafbfd' : '#fff' }}>
+                <View key={x.id} style={{ height: ROW_H, justifyContent: 'center', paddingHorizontal: 10, borderBottomWidth: 1, borderBottomColor: tbd('#eef2f7'), backgroundColor: tbg(i % 2 ? '#fafbfd' : '#fff') }}>
                   <Text style={{ fontWeight: '700', color: C.ink, fontSize: 13 }} numberOfLines={2}>{x.name}</Text>
                   {x.student_id ? <Text style={{ color: C.muted, fontSize: 11 }} numberOfLines={1}>{x.student_id}</Text> : null}
                 </View>
@@ -582,7 +583,7 @@ export function MockWaecGridScreen({ navigation, route }: any) {
                   ))}
                 </View>
                 {shown.map((x: any, i: number) => (
-                  <View key={x.id} style={{ flexDirection: 'row', height: ROW_H, borderBottomWidth: 1, borderBottomColor: '#eef2f7', backgroundColor: i % 2 ? '#fafbfd' : '#fff' }}>
+                  <View key={x.id} style={{ flexDirection: 'row', height: ROW_H, borderBottomWidth: 1, borderBottomColor: tbd('#eef2f7'), backgroundColor: tbg(i % 2 ? '#fafbfd' : '#fff') }}>
                     {cols.map((sj) => <View key={sj} style={{ width: CELL_W, paddingHorizontal: 8, justifyContent: 'center' }}>{cell(x, sj)}</View>)}
                   </View>
                 ))}
@@ -614,8 +615,8 @@ export function MockWaecGridScreen({ navigation, route }: any) {
               const on = (pick || []).includes(n);
               return (
                 <Pressable key={n} accessibilityRole="checkbox" accessibilityState={{ checked: on }} onPress={() => setPick(on ? (pick || []).filter((x) => x !== n) : [...(pick || []), n])}
-                  style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: on ? C.brand : C.line, backgroundColor: on ? C.brand : '#fff' }}>
-                  <Text style={{ fontSize: 13, color: on ? '#fff' : C.slate, fontWeight: on ? '700' : '400' }}>{n}</Text>
+                  style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: tbd(on ? C.brand : C.line), backgroundColor: tbg(on ? C.brand : '#fff') }}>
+                  <Text style={{ fontSize: 13, color: tfg(on ? '#fff' : C.slate), fontWeight: on ? '700' : '400' }}>{n}</Text>
                 </Pressable>
               );
             })}
@@ -715,8 +716,8 @@ export function MockWaecStudentEntryScreen({ navigation, route }: any) {
                   <Select style={{ flex: 1, marginBottom: 0 }} value={v.absent ? '' : v.grade || auto} options={(d.grades || []).map((g: string) => ({ value: g, label: g, sub: g === auto ? 'From the score' : undefined }))}
                     onChange={(g) => setRows({ ...rows, [x.id]: { ...v, grade: g } })} placeholder={v.absent ? 'Absent' : 'Grade'} />
                   <Pressable onPress={() => setRows({ ...rows, [x.id]: { ...v, absent: !v.absent } })} accessibilityLabel={`${x.subject} absent`} accessibilityState={{ checked: v.absent }}
-                    style={{ paddingHorizontal: 9, height: 44, borderRadius: 10, justifyContent: 'center', backgroundColor: v.absent ? '#fee2e2' : '#f1f5f9' }}>
-                    <Text style={{ fontWeight: '800', fontSize: 12, color: v.absent ? C.bad : C.muted }}>ABS</Text>
+                    style={{ paddingHorizontal: 9, height: 44, borderRadius: 10, justifyContent: 'center', backgroundColor: tbg(v.absent ? '#fee2e2' : '#f1f5f9') }}>
+                    <Text style={{ fontWeight: '800', fontSize: 12, color: tfg(v.absent ? C.bad : C.muted) }}>ABS</Text>
                   </Pressable>
                 </View>
               </View>
@@ -836,7 +837,7 @@ export function MockWaecPasteScreen({ route }: any) {
                   </View>
                   <Badge text={r.status === 'ok' ? 'Ready' : r.status === 'warning' ? 'Check' : 'Skip'} tint={ST[r.status] || 'slate'} />
                 </View>
-                {r.message ? <Text style={{ color: r.status === 'error' ? C.bad : C.muted, fontSize: 12.5, marginTop: 4 }}>{r.message}</Text> : null}
+                {r.message ? <Text style={{ color: tfg(r.status === 'error' ? C.bad : C.muted), fontSize: 12.5, marginTop: 4 }}>{r.message}</Text> : null}
               </View>
             ))}
             <SaveBar text={`${preview.ok ?? 0} result${preview.ok === 1 ? '' : 's'} to import`} sub={preview.errors ? 'Lines with problems are skipped' : 'Existing results are replaced'}>
@@ -889,7 +890,7 @@ export function MockToTermScreen({ route }: any) {
               {(r.columns || []).length ? (
                 <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>
                   {r.columns.map((col: any) => (
-                    <View key={col.label} style={{ flex: 1, backgroundColor: '#f8fafc', borderRadius: 8, padding: 6, alignItems: 'center' }}>
+                    <View key={col.label} style={{ flex: 1, backgroundColor: tbg('#f8fafc'), borderRadius: 8, padding: 6, alignItems: 'center' }}>
                       <Text style={{ fontSize: 11, color: C.muted }}>{col.label} /{col.max}</Text>
                       <Text style={{ fontWeight: '800', color: C.ink }}>{col.new}{col.old != null ? <Text style={{ color: C.faint, fontWeight: '400' }}>  was {col.old}</Text> : null}</Text>
                     </View>

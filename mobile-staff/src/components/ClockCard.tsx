@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, View } from 'react-native';
 import { api, Form } from '../api';
 import { confirm } from '../confirm';
 import { C, F, Icon, Text } from '../ui';
+import { tbg, tfg, tbd } from '../theme';
 
 const mins = (hm?: string | null) => { const [h, m] = String(hm || '').split(':').map(Number); return isNaN(h) ? null : h * 60 + (m || 0); };
 
@@ -23,7 +24,7 @@ export default function ClockCard({ data, reload }: { data: any; reload: () => a
     catch (e: any) { setMsg({ ok: false, text: e.message || 'Could not reach the school. Try again.' }); }
     finally { setBusy(false); }
   };
-  const note = msg ? <Text style={{ color: msg.ok ? (a === 'in' ? '#fff' : C.good) : (a === 'in' ? '#fecaca' : C.bad), fontSize: 13, marginTop: 8, fontWeight: '600' }}>{msg.text}</Text> : null;
+  const note = msg ? <Text style={{ color: tfg(msg.ok ? (a === 'in' ? '#fff' : C.good) : (a === 'in' ? '#fecaca' : C.bad)), fontSize: 13, marginTop: 8, fontWeight: '600' }}>{msg.text}</Text> : null;
 
   if (a === 'in') {
     const late = mins(data.now)! - (mins(data.late_time) ?? 99999);
@@ -31,7 +32,7 @@ export default function ClockCard({ data, reload }: { data: any; reload: () => a
       <View style={{ backgroundColor: C.brand, borderRadius: 20, padding: 18, marginBottom: 16 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <View style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="finger-print" size={24} color="#fff" />
+            <Icon name="finger-print" size={24} color={tfg('#fff')} />
           </View>
           <View style={{ flex: 1, marginLeft: 12 }}>
             <Text style={{ color: '#fff', fontFamily: F.head, fontSize: 18 }}>You haven't clocked in</Text>
@@ -41,7 +42,7 @@ export default function ClockCard({ data, reload }: { data: any; reload: () => a
           </View>
         </View>
         <Pressable onPress={tap} disabled={busy} accessibilityRole="button" accessibilityLabel="Clock in"
-          style={({ pressed }) => ({ marginTop: 14, backgroundColor: '#fff', borderRadius: 14, minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', opacity: pressed || busy ? 0.85 : 1 })}>
+          style={({ pressed }) => ({ marginTop: 14, backgroundColor: tbg('#fff'), borderRadius: 14, minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', opacity: pressed || busy ? 0.85 : 1 })}>
           {busy ? <ActivityIndicator color={C.brand} /> : <><Icon name="time" size={20} color={C.brand} /><Text style={{ color: C.brand, fontFamily: F.bold, fontSize: 16, marginLeft: 8 }}>Clock in now</Text></>}
         </Pressable>
         {note}
@@ -51,9 +52,9 @@ export default function ClockCard({ data, reload }: { data: any; reload: () => a
 
   const status = t?.status === 'Late' ? `Late${t.minutes_late ? ` · ${t.minutes_late} min` : ''}` : t?.status || 'Present';
   return (
-    <View style={{ backgroundColor: '#fff', borderRadius: 16, padding: 12, marginBottom: 14, borderWidth: 1, borderColor: a === 'out' ? '#bbf7d0' : '#e2e8f0' }}>
+    <View style={{ backgroundColor: tbg('#fff'), borderRadius: 16, padding: 12, marginBottom: 14, borderWidth: 1, borderColor: tbd(a === 'out' ? '#bbf7d0' : '#e2e8f0') }}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: a === 'out' ? '#22c55e' : C.faint, marginHorizontal: 6 }} />
+        <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: tbg(a === 'out' ? '#22c55e' : C.faint), marginHorizontal: 6 }} />
         <View style={{ flex: 1, marginLeft: 6 }}>
           <Text style={{ color: C.ink, fontWeight: '700' }}>{a === 'out' ? `Clocked in at ${t?.clock_in}` : `Done for today`}</Text>
           <Text style={{ color: C.muted, fontSize: 12.5 }}>{a === 'out' ? status : `In ${t?.clock_in} · Out ${t?.clock_out} · ${status}`}</Text>

@@ -8,6 +8,7 @@ import { HBars, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from '../exams/ExternalScreens';
 import { Block, Chip, ChoiceChips, InfoLine, StudentPhoto } from '../students/common';
 import { F2 } from './AdmissionsScreens';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Promotion, graduates and alumni: moving each class up at the end of the
  * session, the rules behind the recommendations, graduating SSS3, each
@@ -29,14 +30,14 @@ function useRefocus(navigation: any, refresh: () => any) {
 
 function Pill({ text, tint = 'slate' }: { text: string; tint?: Tint }) {
   const [bg, fg] = TINT[tint];
-  return <View style={{ backgroundColor: bg, borderRadius: 99, paddingHorizontal: 10, paddingVertical: 4 }}><Text style={{ color: fg, fontWeight: '700', fontSize: 12 }}>{text}</Text></View>;
+  return <View style={{ backgroundColor: tbg(bg), borderRadius: 99, paddingHorizontal: 10, paddingVertical: 4 }}><Text style={{ color: tfg(fg), fontWeight: '700', fontSize: 12 }}>{text}</Text></View>;
 }
 
 function Shortcut({ icon, title, sub, tint, onPress }: { icon: IconName; title: string; sub: string; tint: Tint; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center', marginBottom: 10, opacity: pressed ? 0.7 : 1 }]}>
-      <View style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: TINT[tint][0], alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-        <Icon name={icon} size={21} color={TINT[tint][1]} />
+      <View style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: tbg(TINT[tint][0]), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+        <Icon name={icon} size={21} color={tfg(TINT[tint][1])} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={{ color: C.ink, fontWeight: '700', fontSize: 15 }}>{title}</Text>
@@ -68,7 +69,7 @@ export function PromoHomeScreen({ navigation, route }: any) {
         {d.recent?.length ? (
           <Panel icon="list-outline" title="Latest decisions">
             {d.recent.map((r: any, i: number) => (
-              <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+              <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                 <View style={{ flex: 1 }}>
                   <Text style={{ color: C.ink, fontWeight: '700' }}>{r.name}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.from_class} → {r.to_class}{r.stream ? ` (${r.stream})` : ''}</Text>
@@ -245,10 +246,10 @@ export function PromoProcessScreen({ navigation, route }: any) {
                     const v = dec[x.id] || recommended(x);
                     const toName = (d.classes || []).find((c: any) => String(c.id) === String(v.to_class_id))?.name;
                     return (
-                      <View key={x.id} style={{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                      <View key={x.id} style={{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                           <View style={{ width: 52, alignItems: 'center' }}>
-                            <Text style={{ fontFamily: F.head, fontSize: 18, color: x.average == null ? C.faint : x.over_threshold ? '#15803d' : C.bad }}>{x.average == null ? '–' : Math.round(x.average * 10) / 10}</Text>
+                            <Text style={{ fontFamily: F.head, fontSize: 18, color: tfg(x.average == null ? C.faint : x.over_threshold ? '#15803d' : C.bad) }}>{x.average == null ? '–' : Math.round(x.average * 10) / 10}</Text>
                             <Text style={{ color: C.faint, fontSize: 10.5 }}>avg</Text>
                           </View>
                           <View style={{ flex: 1, marginLeft: 8 }}>
@@ -262,8 +263,8 @@ export function PromoProcessScreen({ navigation, route }: any) {
                             const on = v.action === k;
                             return (
                               <Pressable key={k} disabled={!canWrite(d)} onPress={() => setDec({ ...dec, [x.id]: { ...v, action: k } })}
-                                style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 99, marginRight: 6, marginBottom: 4, backgroundColor: on ? TINT[tint][1] : '#fff', borderWidth: 1, borderColor: on ? TINT[tint][1] : C.line }}>
-                                <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '700', fontSize: 12.5 }}>{label}</Text>
+                                style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 99, marginRight: 6, marginBottom: 4, backgroundColor: tbg(on ? TINT[tint][1] : '#fff'), borderWidth: 1, borderColor: tbd(on ? TINT[tint][1] : C.line) }}>
+                                <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 12.5 }}>{label}</Text>
                               </Pressable>
                             );
                           })}
@@ -318,7 +319,7 @@ export function PromoHistoryScreen({ navigation, route }: any) {
           <Select label="Session promoted from" value={d.session_id} blank="—" options={(d.sessions || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ session_id: v })} />
           {recs.length ? (
             <>
-              <StackBar parts={Object.entries(DECISION).filter(([k]) => by[k]).map(([k, [, tint]]) => ({ label: PAST[k], value: by[k], color: TINT[tint][1] }))} />
+              <StackBar parts={Object.entries(DECISION).filter(([k]) => by[k]).map(([k, [, tint]]) => ({ label: PAST[k], value: by[k], color: tfg(TINT[tint][1]) }))} />
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 10 }}>
                 <Chip text={`All ${recs.length}`} tint={show ? 'slate' : 'indigo'} onPress={() => setShow('')} />
                 {Object.keys(by).map((k) => <Chip key={k} text={`${PAST[k] || k} ${by[k]}`} tint={show === k ? 'indigo' : 'slate'} onPress={() => setShow(k)} />)}
@@ -327,7 +328,7 @@ export function PromoHistoryScreen({ navigation, route }: any) {
               <View style={[s.card, { paddingVertical: 4 }]}>
                 {rows.map((r: any, i: number) => (
                   <Pressable key={i} onPress={() => navigation.navigate('Student', { url: r.student_url.replace(/^.*?(\/students\/\d+).*$/, '$1') })}
-                    style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                    style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                     <View style={{ flex: 1 }}>
                       <Text style={{ color: C.ink, fontWeight: '700' }}>{r.name}</Text>
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.from_class} → {r.to_class}{r.stream ? ` (${r.stream})` : ''}{r.to_session ? ` · ${r.to_session}` : ''}</Text>
@@ -414,8 +415,8 @@ export function GraduatesScreen({ navigation, route }: any) {
           <F2 a={<Select label="Graduated in" value={d.session_id} blank="All sessions" options={(d.sessions || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ session_id: v })} />}
             b={<Select label="Status" value={d.status} blank="All" options={(d.statuses || []).map((x: string) => ({ value: x, label: x }))} onChange={(v) => p.go({ status: v })} />} />
           {d.pending_requests ? (
-            <Pressable onPress={() => navigation.navigate('Alumni', { url: d.alumni_url })} style={[s.card, { flexDirection: 'row', alignItems: 'center', marginBottom: 10, borderWidth: 1, borderColor: '#fde68a' }]}>
-              <Icon name="mail-unread-outline" size={20} color="#b45309" />
+            <Pressable onPress={() => navigation.navigate('Alumni', { url: d.alumni_url })} style={[s.card, { flexDirection: 'row', alignItems: 'center', marginBottom: 10, borderWidth: 1, borderColor: tbd('#fde68a') }]}>
+              <Icon name="mail-unread-outline" size={20} color={tfg('#b45309')} />
               <Text style={{ flex: 1, marginLeft: 10, color: C.ink, fontWeight: '700' }}>{d.pending_requests} document request{d.pending_requests === 1 ? '' : 's'} from alumni</Text>
               <Icon name="chevron-forward" size={18} color={C.faint} />
             </Pressable>
@@ -425,7 +426,7 @@ export function GraduatesScreen({ navigation, route }: any) {
             <View style={[s.card, { paddingVertical: 4 }]}>
               {rows.map((g: any, i: number) => (
                 <Pressable key={g.id} onPress={() => navigation.navigate('GraduateProfile', { url: g.profile_url, name: g.full_name })}
-                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                   <StudentPhoto id={g.id} photo={g.photo_url} name={g.full_name} gender={g.gender} size={44} />
                   <View style={{ flex: 1, marginLeft: 10 }}>
                     <Text style={{ color: C.ink, fontWeight: '700' }}>{g.full_name}</Text>
@@ -443,7 +444,7 @@ export function GraduatesScreen({ navigation, route }: any) {
             <Text style={{ color: C.muted, marginBottom: 8 }}>One PDF per graduate in a ZIP file (up to 300). Each is recorded as issued.</Text>
             {(d.doc_types || []).map((t: any) => (
               <Pressable key={t.type} onPress={() => { setBulk(false); download(withQuery(d.bulk_url, { doc_type: t.type, session_id: d.session_id, status: d.status }), t.label); }}
-                style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                 <Icon name="document-outline" size={18} color={C.brand} />
                 <Text style={{ flex: 1, marginLeft: 10, color: C.ink }}>{t.label}</Text>
                 <Icon name="download-outline" size={18} color={C.faint} />
@@ -514,16 +515,16 @@ export function GraduateProfileScreen({ navigation, route }: any) {
           </View>
           <Block icon="documents-outline" title="Documents" count={d.documents?.filter((x: any) => x.number).length}>
             {(d.documents || []).map((x: any) => (
-              <View key={x.type} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+              <View key={x.type} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: x.revoked ? C.faint : C.ink, fontWeight: '700', textDecorationLine: x.revoked ? 'line-through' : 'none' }}>{x.label}</Text>
+                  <Text style={{ color: tfg(x.revoked ? C.faint : C.ink), fontWeight: '700', textDecorationLine: x.revoked ? 'line-through' : 'none' }}>{x.label}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.number ? `${x.number}${x.reprint_count ? ` · reprinted ${x.reprint_count}×` : ''}${x.verify_count ? ` · checked ${x.verify_count}×` : ''}${x.revoked ? ' · revoked' : ''}` : 'Not issued yet'}</Text>
                 </View>
                 {x.number && w ? (
                   <Pressable hitSlop={8} style={{ marginRight: 14 }} onPress={async () => {
                     if (!(await confirm(x.revoked ? 'Reinstate this document?' : 'Revoke this document?', x.revoked ? 'It will verify as valid again.' : 'It will show as invalid when anyone checks it.', x.revoked ? 'Reinstate' : 'Revoke'))) return;
                     run('rev', x.revoke_url, {}, false);
-                  }}><Text style={{ color: x.revoked ? '#15803d' : C.bad, fontWeight: '700', fontSize: 13 }}>{x.revoked ? 'Reinstate' : 'Revoke'}</Text></Pressable>
+                  }}><Text style={{ color: tfg(x.revoked ? '#15803d' : C.bad), fontWeight: '700', fontSize: 13 }}>{x.revoked ? 'Reinstate' : 'Revoke'}</Text></Pressable>
                 ) : null}
                 {w ? (
                   <Pressable hitSlop={8} accessibilityLabel={`${x.number ? 'Reprint' : 'Issue'} ${x.label}`} onPress={async () => { await download(x.download_url, x.label); p.refresh(); }}>
@@ -536,7 +537,7 @@ export function GraduateProfileScreen({ navigation, route }: any) {
           {d.doc_requests?.length ? (
             <Block icon="mail-unread-outline" title="Document requests" count={d.doc_requests.length}>
               {d.doc_requests.map((r: any) => (
-                <View key={r.id} style={{ paddingVertical: 9, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                <View key={r.id} style={{ paddingVertical: 9, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ flex: 1 }}>
                       <Text style={{ color: C.ink, fontWeight: '700' }}>{r.label}</Text>
@@ -558,7 +559,7 @@ export function GraduateProfileScreen({ navigation, route }: any) {
           {d.waec_by_year?.length || d.neco_by_year?.length ? (
             <Block icon="ribbon-outline" title="WAEC and NECO">
               {[...(d.waec_by_year || []).map((x: any) => ({ ...x, board: 'WAEC' })), ...(d.neco_by_year || []).map((x: any) => ({ ...x, board: 'NECO' }))].map((x: any) => (
-                <View key={x.board + x.exam_year} style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                <View key={x.board + x.exam_year} style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                   <Text style={{ color: C.ink, fontWeight: '700', marginBottom: 6 }}>{x.board} {x.exam_year}</Text>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
                     {x.subjects.map((sb: any) => <GradeChip key={sb.subject} g={sb.grade} label={sb.subject.length > 12 ? sb.subject.slice(0, 11) + '…' : sb.subject} />)}
@@ -570,10 +571,10 @@ export function GraduateProfileScreen({ navigation, route }: any) {
           {d.jamb_results?.length ? (
             <Block icon="school-outline" title="JAMB">
               {d.jamb_results.map((j: any) => (
-                <View key={j.exam_year} style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                <View key={j.exam_year} style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                   <View style={{ flexDirection: 'row' }}>
                     <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>JAMB {j.exam_year}</Text>
-                    <Text style={{ fontFamily: F.head, fontSize: 18, color: j.total_score >= 200 ? '#15803d' : C.ink }}>{j.total_score}</Text>
+                    <Text style={{ fontFamily: F.head, fontSize: 18, color: tfg(j.total_score >= 200 ? '#15803d' : C.ink) }}>{j.total_score}</Text>
                   </View>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{j.subjects.filter((x: any) => x.name).map((x: any) => `${x.name} ${x.score ?? '–'}`).join(' · ')}</Text>
                 </View>
@@ -588,7 +589,7 @@ export function GraduateProfileScreen({ navigation, route }: any) {
           {d.status_history?.length ? (
             <Block icon="time-outline" title="Status changes">
               {d.status_history.map((h: any, i: number) => (
-                <View key={i} style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                <View key={i} style={{ paddingVertical: 8, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                   <Text style={{ color: C.ink }}>{h.old} → <Text style={{ fontWeight: '700' }}>{h.new}</Text></Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{h.at}{h.actor ? ` · ${h.actor}` : ''}{h.reason ? ` · ${h.reason}` : ''}</Text>
                 </View>
@@ -665,7 +666,7 @@ export function AlumniScreen({ navigation, route }: any) {
         {d.requests?.length ? (
           <Panel icon="mail-unread-outline" title="Document requests" sub={`${d.requests.length} waiting`} tone="warn">
             {d.requests.map((r: any) => (
-              <View key={r.id} style={{ paddingVertical: 9, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+              <View key={r.id} style={{ paddingVertical: 9, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                 <Pressable onPress={() => r.profile_url && navigation.navigate('GraduateProfile', { url: r.profile_url, name: r.student_name })}>
                   <Text style={{ color: C.ink, fontWeight: '700' }}>{r.student_name} <Text style={{ color: C.muted, fontWeight: '400' }}>{r.admission_no}</Text></Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.label} · {r.requested_at}{r.note ? ` · “${r.note}”` : ''}</Text>
@@ -678,8 +679,8 @@ export function AlumniScreen({ navigation, route }: any) {
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
           <View style={{ flex: 1 }}><Search value={q} onChange={(v) => { setQ(v); if (!v) p.go({ q: '' }); }} placeholder="Name or admission number" /></View>
           <Pressable onPress={() => setFilt({ ...d.filters })} accessibilityLabel="Filters"
-            style={{ height: 46, paddingHorizontal: 14, borderRadius: 14, backgroundColor: active ? C.brand : '#fff', borderWidth: 1, borderColor: active ? C.brand : C.line, flexDirection: 'row', alignItems: 'center' }}>
-            <Icon name="options-outline" size={18} color={active ? '#fff' : C.slate} />
+            style={{ height: 46, paddingHorizontal: 14, borderRadius: 14, backgroundColor: tbg(active ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(active ? C.brand : C.line), flexDirection: 'row', alignItems: 'center' }}>
+            <Icon name="options-outline" size={18} color={tfg(active ? '#fff' : C.slate)} />
             {active ? <Text style={{ color: '#fff', fontWeight: '700', marginLeft: 4 }}>{active}</Text> : null}
           </Pressable>
         </View>
@@ -690,14 +691,14 @@ export function AlumniScreen({ navigation, route }: any) {
               const what = [a.job_title || a.occupation, a.employer].filter(Boolean).join(' at ') || [a.course, a.higher_institution].filter(Boolean).join(', ');
               return (
                 <Pressable key={a.id} onPress={() => navigation.navigate('GraduateProfile', { url: a.profile_url, name: a.full_name })}
-                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                   <StudentPhoto id={a.id} photo={a.photo_url} name={a.full_name} gender={a.gender} size={44} />
                   <View style={{ flex: 1, marginLeft: 10 }}>
                     <Text style={{ color: C.ink, fontWeight: '700' }}>{a.full_name}</Text>
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{a.graduation_session ? `Class of ${a.graduation_session}` : a.student_id}{[a.city, a.country].filter(Boolean).length ? ` · ${[a.city, a.country].filter(Boolean).join(', ')}` : ''}</Text>
                     {what ? <Text style={{ color: C.ink, fontSize: 13, marginTop: 2 }}>{what}</Text> : null}
                   </View>
-                  {a.willing_to_mentor ? <Icon name="heart" size={16} color="#e11d48" /> : null}
+                  {a.willing_to_mentor ? <Icon name="heart" size={16} color={tfg('#e11d48')} /> : null}
                 </Pressable>
               );
             })}
@@ -753,8 +754,8 @@ export function AlumniAnalyticsScreen({ route }: any) {
           {!d.total ? <Blank icon="globe-outline" title="No graduates yet" text="Analytics appear once students graduate." /> : (
             <>
               <Panel icon="navigate-outline" title="Where they went">
-                <StackBar parts={[{ label: 'Working', value: ds.working, color: '#22c55e' }, { label: 'Studying', value: ds.studying, color: '#3b82f6' }, { label: 'Both', value: ds.both, color: '#8b5cf6' },
-                  { label: 'No details', value: (ds.no_info || 0) + (ds.no_profile || 0), color: '#cbd5e1' }]} />
+                <StackBar parts={[{ label: 'Working', value: ds.working, color: tfg('#22c55e') }, { label: 'Studying', value: ds.studying, color: tfg('#3b82f6') }, { label: 'Both', value: ds.both, color: tfg('#8b5cf6') },
+                  { label: 'No details', value: (ds.no_info || 0) + (ds.no_profile || 0), color: tfg('#cbd5e1') }]} />
               </Panel>
               {d.by_session?.length ? <Panel icon="calendar-outline" title="Graduates per session">{top(d.by_session)}</Panel> : null}
               {d.by_status?.length ? <Panel icon="flag-outline" title="Status">{top(d.by_status)}</Panel> : null}
@@ -784,7 +785,7 @@ export function DocChecksScreen({ navigation, route }: any) {
   const RES: Record<string, [string, Tint]> = { valid: ['Valid', 'green'], revoked: ['Revoked', 'rose'], not_found: ['Unknown code', 'amber'] };
   const list = (rows: any[]) => rows.map((v: any, i: number) => (
     <Pressable key={v.id} disabled={!v.student_url} onPress={() => navigation.navigate('GraduateProfile', { url: v.student_url, name: v.student })}
-      style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+      style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
       <View style={{ flex: 1 }}>
         <Text style={{ color: C.ink, fontWeight: '700' }}>{v.student || v.code}</Text>
         <Text style={{ color: C.muted, fontSize: 12.5 }}>{v.doc_label} · {v.at} · {v.source}</Text>

@@ -8,6 +8,7 @@ import { Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { Cols, HBars, LineChart, Panel, StackBar, GRADE_COL } from '../results/charts';
 import { GradeChip } from './ExternalScreens';
 import { cameraAllowed } from '../../camera';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* WAEC / NECO / JAMB entry tools beyond one-student-at-a-time: quick entry
  * for many students, reading a pasted or photographed result, importing a
@@ -216,7 +217,7 @@ export function ExamReadScreen({ navigation, route }: any) {
             </View>
             <Panel icon="ribbon" title={`${NAME[board]} ${got.current_year || ''}`} sub={jamb && got.parsed?.total_score != null ? `Total ${got.parsed.total_score}` : `${(got.parsed?.subjects || []).length} subjects read`}>
               {(got.parsed?.subjects || []).map((x: any, i: number) => (
-                <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                   <Text style={{ flex: 1, color: C.ink }}>{x.subject}</Text>
                   {jamb ? <Text style={{ fontWeight: '800', color: C.ink }}>{x.score ?? '–'}</Text> : <GradeChip g={x.grade} />}
                 </View>
@@ -346,13 +347,13 @@ export function BoardAnalyticsScreen({ navigation, route }: any) {
                 { label: '5+ credits', value: st.students_with_5_credits ?? 0, sub: `of ${st.total_students ?? 0}` },
                 { label: '5 incl. Eng & Maths', value: st.students_with_5_credits_with_english_maths ?? 0, sub: `of ${st.total_students ?? 0}`, tone: 'good' }]} />
               <Panel icon="color-palette" title="Grades" sub={`${st.total_results ?? 0} results in ${st.total_subjects ?? 0} subjects`}>
-                <StackBar parts={Object.keys(GRADE_COL).map((g) => ({ label: g, value: gd[g] || 0, color: GRADE_COL[g] }))} />
+                <StackBar parts={Object.keys(GRADE_COL).map((g) => ({ label: g, value: gd[g] || 0, color: tfg(GRADE_COL[g]) }))} />
                 <Cols bars={Object.keys(GRADE_COL).map((g) => ({ label: g, value: gd[g] || 0, tone: ['A1', 'B2', 'B3'].includes(g) ? 'good' : ['C4', 'C5', 'C6'].includes(g) ? 'mid' : 'bad' }))} />
               </Panel>
               {yc.length > 1 ? (
                 <Panel icon="trending-up" title="Sitting by sitting" sub="Credit and distinction rates">
                   <LineChart labels={yc.map((y: any) => String(y.year))} suffix="%" series={[{ name: 'Credit rate', values: yc.map((y: any) => y.credit_rate) },
-                    { name: 'Distinction rate', values: yc.map((y: any) => y.distinction_rate), color: '#10b981' }]} />
+                    { name: 'Distinction rate', values: yc.map((y: any) => y.distinction_rate), color: tfg('#10b981') }]} />
                   <Text style={{ fontWeight: '700', color: C.ink, marginTop: 10 }}>5 credits incl. English & Maths</Text>
                   <HBars rows={yc} max="auto" label={(r: any) => String(r.year)} value={(r: any) => r['5_credits_eng_maths']} sub={(r: any) => `of ${r.total_students} · ${r['5_credits']} with 5+ credits`} />
                 </Panel>
@@ -368,8 +369,8 @@ export function BoardAnalyticsScreen({ navigation, route }: any) {
                 <Panel icon="trophy" title="Students" sub="Best average points first (lower is better)">
                   {(st.student_stats || []).map((r: any, i: number) => (
                     <Pressable key={r.student_id} onPress={() => navigation.navigate('ExamStudent', { url: `/results/${board}/student/${r.student_id}` })}
-                      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
-                      <Text style={{ width: 28, fontWeight: '800', color: i < 3 ? '#f59e0b' : C.faint }}>{i + 1}</Text>
+                      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
+                      <Text style={{ width: 28, fontWeight: '800', color: tfg(i < 3 ? '#f59e0b' : C.faint) }}>{i + 1}</Text>
                       <View style={{ flex: 1 }}>
                         <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{r.name}</Text>
                         <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.credit_count} credits · {r.a1_count} A1 · {r.total_subjects} subjects</Text>

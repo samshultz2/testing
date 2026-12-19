@@ -4,6 +4,7 @@ import { act, download, downloadPost, useSite } from '../../site';
 import { ActionMenu, Badge, Blank, Check, Head, PageView, SaveBar, Seg, Sheet, Tiles, useNotice } from '../../kit';
 import { Button, C, Field, Icon, s, Text } from '../../ui';
 import { Panel } from '../results/charts';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Exam hall allocator: spread candidates from the chosen classes across
  * halls (balanced by gender, classes mixed so neighbours differ), seat them
@@ -57,7 +58,7 @@ export function ExamHallsScreen({ navigation, route }: any) {
           <Panel icon="bookmark" title="Saved plans">
             {d.plans.map((pl: any, i: number) => (
               <Pressable key={pl.id} onPress={() => navigation.navigate('ExamHallPlan', { url: `${B}/plans/${pl.id}` })}
-                style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+                style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{pl.name}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{pl.total_students} candidates · {pl.hall_count} hall{pl.hall_count === 1 ? '' : 's'} · {(pl.created_at || '').slice(0, 10)}</Text>
@@ -78,8 +79,8 @@ export function ExamHallsScreen({ navigation, route }: any) {
                   return (
                     <Pressable key={a.id} onPress={() => setF({ ...f, assignments: on ? f.assignments.filter((x: any) => x !== a.id) : [...f.assignments, a.id] })}
                       accessibilityState={{ selected: on }} style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, borderWidth: 1.5,
-                        borderColor: on ? C.brand : C.line, backgroundColor: on ? C.soft : '#fff' }}>
-                      <Text style={{ fontWeight: '700', color: on ? C.brand : C.ink }}>{a.label}</Text>
+                        borderColor: tbd(on ? C.brand : C.line), backgroundColor: tbg(on ? C.soft : '#fff') }}>
+                      <Text style={{ fontWeight: '700', color: tfg(on ? C.brand : C.ink) }}>{a.label}</Text>
                       <Text style={{ fontSize: 12, color: C.muted }}>{a.count} students</Text>
                     </Pressable>
                   );
@@ -94,8 +95,8 @@ export function ExamHallsScreen({ navigation, route }: any) {
                   const on = f.streams.includes(st);
                   return (
                     <Pressable key={st} onPress={() => setF({ ...f, streams: on ? f.streams.filter((x: string) => x !== st) : [...f.streams, st] })}
-                      style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: on ? C.brand : C.soft }}>
-                      <Text style={{ color: on ? '#fff' : C.brand, fontWeight: '600' }}>{st}</Text>
+                      style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(on ? C.brand : C.soft) }}>
+                      <Text style={{ color: tfg(on ? '#fff' : C.brand), fontWeight: '600' }}>{st}</Text>
                     </Pressable>
                   );
                 })}
@@ -105,7 +106,7 @@ export function ExamHallsScreen({ navigation, route }: any) {
               {f.halls.map((h: any, i: number) => (
                 <View key={i} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
                   <Pressable onPress={() => setF({ ...f, main: i })} accessibilityLabel={`Main hall ${h.name}`} hitSlop={6} style={{ marginRight: 8 }}>
-                    <Icon name={f.main === i ? 'star' : 'star-outline'} size={20} color={f.main === i ? '#f59e0b' : C.faint} />
+                    <Icon name={f.main === i ? 'star' : 'star-outline'} size={20} color={tfg(f.main === i ? '#f59e0b' : C.faint)} />
                   </Pressable>
                   <TextInput value={h.name} onChangeText={(v) => setHall(i, { name: v })} placeholder={`Hall ${i + 1}`} placeholderTextColor={C.faint} accessibilityLabel={`Hall ${i + 1} name`}
                     style={[s.inputWrap, { flex: 1, color: C.ink, fontSize: 15 }]} />
@@ -193,7 +194,7 @@ export function ExamHallPlanScreen({ navigation, route }: any) {
           { label: 'Halls', value: (res.halls || []).length }, { label: 'Gender balanced', value: res.balanced_by_gender ? 'Yes' : 'No' }]} />
         {classes.length > 1 ? (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 10, gap: 10 }}>
-            {classes.map((c) => <View key={c} style={{ flexDirection: 'row', alignItems: 'center' }}><View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color(c), marginRight: 5 }} /><Text style={{ color: C.slate, fontSize: 13 }}>{c}</Text></View>)}
+            {classes.map((c) => <View key={c} style={{ flexDirection: 'row', alignItems: 'center' }}><View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: tbg(color(c)), marginRight: 5 }} /><Text style={{ color: C.slate, fontSize: 13 }}>{c}</Text></View>)}
           </View>
         ) : null}
         <Seg value={mode} onChange={setMode} options={[{ value: 'seats', label: 'Seat plan' }, { value: 'list', label: 'Lists' }]} />
@@ -203,7 +204,7 @@ export function ExamHallPlanScreen({ navigation, route }: any) {
           return (
             <View key={i} style={s.card}>
               <Pressable onPress={() => setOpen(isOpen ? null : i)} style={{ flexDirection: 'row', alignItems: 'center' }}>
-                {h.is_main ? <Icon name="star" size={16} color="#f59e0b" style={{ marginRight: 6 }} /> : null}
+                {h.is_main ? <Icon name="star" size={16} color={tfg('#f59e0b')} style={{ marginRight: 6 }} /> : null}
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: C.ink, fontSize: 16 }}>{h.name}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{h.count} of {h.capacity} seats · {g.Male || 0} boys · {g.Female || 0} girls{h.seating?.conflicts ? ` · ${h.seating.conflicts} same-class neighbours` : ''}</Text>
@@ -216,14 +217,14 @@ export function ExamHallPlanScreen({ navigation, route }: any) {
               {isOpen && mode === 'seats' ? (
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 10 }}>
                   <View>
-                    <View style={{ alignSelf: 'center', paddingHorizontal: 18, paddingVertical: 4, borderRadius: 6, backgroundColor: '#f1f5f9', marginBottom: 8 }}>
+                    <View style={{ alignSelf: 'center', paddingHorizontal: 18, paddingVertical: 4, borderRadius: 6, backgroundColor: tbg('#f1f5f9'), marginBottom: 8 }}>
                       <Text style={{ fontSize: 11.5, color: C.muted, fontWeight: '700' }}>FRONT</Text>
                     </View>
                     {(h.seating?.rows || []).map((row: any[], ri: number) => (
                       <View key={ri} style={{ flexDirection: 'row', marginBottom: 6 }}>
                         {row.map((cell: any, ci: number) => (
-                          <View key={ci} style={{ width: 74, height: 58, marginRight: 6, borderRadius: 10, padding: 5, backgroundColor: cell ? '#fff' : 'transparent',
-                            borderWidth: cell ? 1.5 : 1, borderStyle: cell ? 'solid' : 'dashed', borderColor: cell ? color(cell.student.class_name) : C.line }}>
+                          <View key={ci} style={{ width: 74, height: 58, marginRight: 6, borderRadius: 10, padding: 5, backgroundColor: tbg(cell ? '#fff' : 'transparent'),
+                            borderWidth: cell ? 1.5 : 1, borderStyle: cell ? 'solid' : 'dashed', borderColor: tbd(cell ? color(cell.student.class_name) : C.line) }}>
                             {cell ? (
                               <>
                                 <Text style={{ fontSize: 10.5, color: C.faint, fontWeight: '700' }}>#{cell.seat}</Text>
@@ -240,10 +241,10 @@ export function ExamHallPlanScreen({ navigation, route }: any) {
               {isOpen && mode === 'list' ? (
                 <View style={{ marginTop: 8 }}>
                   {(h.students || []).map((st: any, k: number) => (
-                    <View key={st.id || k} style={{ flexDirection: 'row', paddingVertical: 7, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                    <View key={st.id || k} style={{ flexDirection: 'row', paddingVertical: 7, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                       <Text style={{ width: 28, color: C.faint, fontWeight: '700' }}>{k + 1}</Text>
                       <Text style={{ flex: 1, color: C.ink }} numberOfLines={1}>{st.name}</Text>
-                      <Text style={{ color: color(st.class_name), fontSize: 12.5, fontWeight: '600' }}>{st.class_name} {st.arm}</Text>
+                      <Text style={{ color: tfg(color(st.class_name)), fontSize: 12.5, fontWeight: '600' }}>{st.class_name} {st.arm}</Text>
                     </View>
                   ))}
                 </View>

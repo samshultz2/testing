@@ -6,6 +6,7 @@ import { ActionMenu, Blank, Head, PageView, SaveBar, Select, Sheet, TermClass, u
 import { Button, C, Field, Icon, s, Text } from '../../ui';
 import { HBars, Panel } from '../results/charts';
 import { Pill, useRefocus, useRun } from './HrScreens';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Class timetables: a class's week a day at a time (Now / Next on today),
  * periods per subject, free periods, the PDF (with or without teachers),
@@ -36,16 +37,16 @@ export function DayAgenda({ d, line }: { d: any; line: (e: any) => { title: stri
           const isT = schoolDay(d.clock) && n === d.clock.weekday;
           return (
             <Pressable key={n} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`${name}, ${plural(c, 'period')}`} onPress={() => setDay(n)}
-              style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : isT ? '#a5b4fc' : C.line }}>
-              <Text style={{ fontWeight: '800', color: on ? '#fff' : C.ink }}>{SHORT[n] || name.slice(0, 3)}</Text>
-              <Text style={{ fontSize: 11.5, color: on ? '#e0e7ff' : C.muted }}>{isT ? 'Today' : c}</Text>
+              style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : isT ? '#a5b4fc' : C.line) }}>
+              <Text style={{ fontWeight: '800', color: tfg(on ? '#fff' : C.ink) }}>{SHORT[n] || name.slice(0, 3)}</Text>
+              <Text style={{ fontSize: 11.5, color: tfg(on ? '#e0e7ff' : C.muted) }}>{isT ? 'Today' : c}</Text>
             </Pressable>
           );
         })}
       </View>
       <View style={[s.card, { paddingVertical: 4 }]}>
         {d.slots.map((x: any, i: number) => {
-          const top = { borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' };
+          const top = { borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') };
           if (x.is_break) return (
             <View key={x.id} style={[{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }, top]}>
               <Text style={{ width: 62, color: C.faint, fontSize: 12.5 }}>{x.start}</Text>
@@ -57,14 +58,14 @@ export function DayAgenda({ d, line }: { d: any; line: (e: any) => { title: stri
           const tag = cur && cur.id === x.id ? 'Now' : nxt && nxt.id === x.id ? 'Next' : null;
           const l = e ? line(e) : null;
           return (
-            <View key={x.id} style={[{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }, top, tag === 'Now' && { backgroundColor: '#f0fdf4', marginHorizontal: -14, paddingHorizontal: 14 }]}>
+            <View key={x.id} style={[{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }, top, tag === 'Now' && { backgroundColor: tbg('#f0fdf4'), marginHorizontal: -14, paddingHorizontal: 14 }]}>
               <View style={{ width: 62 }}>
                 <Text style={{ color: C.ink, fontWeight: '700', fontSize: 13 }}>{x.start}</Text>
                 <Text style={{ color: C.faint, fontSize: 11.5 }}>{x.end}</Text>
               </View>
-              <View style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, marginRight: 10, backgroundColor: e ? hueOf(e.sid) : '#e2e8f0' }} />
+              <View style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, marginRight: 10, backgroundColor: tbg(e ? hueOf(e.sid) : '#e2e8f0') }} />
               <View style={{ flex: 1 }}>
-                <Text style={{ color: e ? C.ink : C.faint, fontWeight: e ? '700' : '400' }}>{l ? l.title : 'Free'}</Text>
+                <Text style={{ color: tfg(e ? C.ink : C.faint), fontWeight: e ? '700' : '400' }}>{l ? l.title : 'Free'}</Text>
                 {l?.sub ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{l.sub}</Text> : null}
               </View>
               {tag ? <Pill text={tag} tint={tag === 'Now' ? 'green' : 'sky'} /> : null}
@@ -230,16 +231,16 @@ export function TtEditScreen({ navigation, route }: any) {
               const on = day === n;
               return (
                 <Pressable key={n} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={name} onPress={() => setDay(n)}
-                  style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-                  <Text style={{ fontWeight: '800', color: on ? '#fff' : C.ink }}>{SHORT[n] || name.slice(0, 3)}</Text>
-                  <Text style={{ fontSize: 11.5, color: on ? '#e0e7ff' : C.muted }}>{c}</Text>
+                  style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+                  <Text style={{ fontWeight: '800', color: tfg(on ? '#fff' : C.ink) }}>{SHORT[n] || name.slice(0, 3)}</Text>
+                  <Text style={{ fontSize: 11.5, color: tfg(on ? '#e0e7ff' : C.muted) }}>{c}</Text>
                 </Pressable>
               );
             })}
           </View>
           <View style={[s.card, { paddingVertical: 4 }]}>
             {(d.slots || []).map((x: any, i: number) => {
-              const top = { borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' };
+              const top = { borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') };
               if (x.is_break) return (
                 <View key={x.id} style={[{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }, top]}>
                   <Text style={{ width: 62, color: C.faint, fontSize: 12.5 }}>{x.start}</Text>
@@ -255,9 +256,9 @@ export function TtEditScreen({ navigation, route }: any) {
                     <Text style={{ color: C.ink, fontWeight: '700', fontSize: 13 }}>{x.start}</Text>
                     <Text style={{ color: C.faint, fontSize: 11.5 }}>{x.name}</Text>
                   </View>
-                  <View style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, marginRight: 10, backgroundColor: c.subject_id ? hueOf(c.subject_id) : '#e2e8f0' }} />
+                  <View style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, marginRight: 10, backgroundColor: tbg(c.subject_id ? hueOf(c.subject_id) : '#e2e8f0') }} />
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: c.subject_id ? C.ink : C.faint, fontWeight: c.subject_id ? '700' : '400' }}>{c.subject_id ? subj[c.subject_id] || 'Subject' : 'Free — tap to set'}</Text>
+                    <Text style={{ color: tfg(c.subject_id ? C.ink : C.faint), fontWeight: c.subject_id ? '700' : '400' }}>{c.subject_id ? subj[c.subject_id] || 'Subject' : 'Free — tap to set'}</Text>
                     {c.subject_id && c.teacher ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{c.teacher}</Text> : null}
                   </View>
                   <Icon name="chevron-forward" size={16} color={C.faint} />
@@ -279,8 +280,8 @@ export function TtEditScreen({ navigation, route }: any) {
                           const t = known[sid] ? [...known[sid]] : [];
                           set(k, { subject_id: sid, teacher: sid ? (pc.subject_id === sid ? pc.teacher : t.length === 1 ? t[0] : pc.teacher) : '' });
                         }}
-                        style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1.5, borderColor: on ? (x.subject_id ? hueOf(x.subject_id) : C.slate) : C.line, backgroundColor: on ? '#f8fafc' : '#fff' }}>
-                        <Text style={{ fontWeight: on ? '800' : '600', color: on ? C.ink : C.slate }}>{x.label}</Text>
+                        style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1.5, borderColor: tbd(on ? (x.subject_id ? hueOf(x.subject_id) : C.slate) : C.line), backgroundColor: tbg(on ? '#f8fafc' : '#fff') }}>
+                        <Text style={{ fontWeight: on ? '800' : '600', color: tfg(on ? C.ink : C.slate) }}>{x.label}</Text>
                       </Pressable>
                     );
                   })}
@@ -291,7 +292,7 @@ export function TtEditScreen({ navigation, route }: any) {
                     {known[pc.subject_id] && [...known[pc.subject_id]].filter((t) => t !== pc.teacher).length ? (
                       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: -4, marginBottom: 10 }}>
                         {[...known[pc.subject_id]].filter((t) => t !== pc.teacher).map((t) => (
-                          <Pressable key={t} onPress={() => set(k, { teacher: t })} style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: '#eef2ff', marginRight: 6 }}>
+                          <Pressable key={t} onPress={() => set(k, { teacher: t })} style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: tbg('#eef2ff'), marginRight: 6 }}>
                             <Text style={{ color: C.brand, fontWeight: '600', fontSize: 13 }}>{t}</Text>
                           </Pressable>
                         ))}
@@ -335,7 +336,7 @@ export function TtBackupsScreen({ navigation, route }: any) {
           ) : (
             <View style={s.card}>
               {d.backups.map((b: any, i: number) => (
-                <View key={b.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                <View key={b.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                   <Icon name="archive-outline" size={20} color={C.slate} />
                   <View style={{ flex: 1, marginLeft: 10 }}>
                     <Text style={{ color: C.ink, fontWeight: '700' }}>{b.label}</Text>

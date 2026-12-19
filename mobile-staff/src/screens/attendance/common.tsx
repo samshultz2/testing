@@ -5,6 +5,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { api, prefs } from '../../api';
 import { queryOf } from '../../site';
 import { C, F, Icon, IconName, s, Text } from '../../ui';
+import { tbg, tfg, tbd } from '../../theme';
 
 /** Screen params, plus the query of a website link it was opened from
  *  (e.g. /attendance/app?student_id=4#/student). */
@@ -85,8 +86,8 @@ export function ClassChips({ classes, value, onChange }: { classes: { id: number
           <Pressable key={c.id} onPress={() => onChange(String(c.id))} accessibilityRole="radio" accessibilityState={{ selected: on }}
             onLayout={(e) => { pos.current[String(c.id)] = e.nativeEvent.layout.x; }}
             style={{ paddingHorizontal: 15, height: 38, borderRadius: 19, justifyContent: 'center',
-              backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-            <Text style={{ fontWeight: '700', color: on ? '#fff' : C.slate }}>{c.name}</Text>
+              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+            <Text style={{ fontWeight: '700', color: tfg(on ? '#fff' : C.slate) }}>{c.name}</Text>
           </Pressable>
         );
       })}
@@ -97,7 +98,7 @@ export function ClassChips({ classes, value, onChange }: { classes: { id: number
 function StepBtn({ icon, onPress, label, disabled }: { icon: IconName; onPress: () => void; label: string; disabled?: boolean }) {
   return (
     <Pressable onPress={onPress} disabled={disabled} accessibilityLabel={label} hitSlop={6}
-      style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: '#fff', borderWidth: 1, borderColor: C.line,
+      style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: tbg('#fff'), borderWidth: 1, borderColor: C.line,
         alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.4 : 1 }}>
       <Icon name={icon} size={20} color={C.brand} />
     </Pressable>
@@ -109,14 +110,14 @@ export function DateStepper({ date, setDate, today }: { date: string; setDate: (
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 }}>
       <StepBtn icon="chevron-back" label="Previous school day" onPress={() => setDate(stepDay(date, -1))} />
-      <View style={{ flex: 1, height: 44, borderRadius: 14, backgroundColor: '#fff', borderWidth: 1, borderColor: C.line,
+      <View style={{ flex: 1, height: 44, borderRadius: 14, backgroundColor: tbg('#fff'), borderWidth: 1, borderColor: C.line,
         flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
         <Icon name="calendar-outline" size={17} color={C.brand} style={{ marginRight: 8 }} />
         <Text style={{ fontWeight: '700', color: C.ink }}>{date ? niceDate(date) : 'Pick a date'}</Text>
       </View>
       <StepBtn icon="chevron-forward" label="Next school day" onPress={() => setDate(stepDay(date, 1))} />
       {today && date !== today ? (
-        <Pressable onPress={() => setDate(today)} style={{ height: 44, paddingHorizontal: 12, borderRadius: 14, backgroundColor: '#eef2ff', justifyContent: 'center' }}>
+        <Pressable onPress={() => setDate(today)} style={{ height: 44, paddingHorizontal: 12, borderRadius: 14, backgroundColor: tbg('#eef2ff'), justifyContent: 'center' }}>
           <Text style={{ color: C.brand, fontWeight: '700' }}>Today</Text>
         </Pressable>
       ) : null}
@@ -132,7 +133,7 @@ export function WeekStepper({ weeks, value, onChange, current }: { weeks: Ctx['w
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 }}>
       <StepBtn icon="chevron-back" label="Previous week" disabled={i <= 0} onPress={() => onChange(String(weeks[i - 1].id))} />
-      <View style={{ flex: 1, height: 44, borderRadius: 14, backgroundColor: '#fff', borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ flex: 1, height: 44, borderRadius: 14, backgroundColor: tbg('#fff'), borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontWeight: '700', color: C.ink }}>{w ? `Week ${w.number}${current && w.id === current ? ' (this week)' : ''}` : 'No weeks set up'}</Text>
         {range ? <Text style={{ fontSize: 12, color: C.muted }}>{range}</Text> : null}
       </View>
@@ -167,8 +168,8 @@ export function Av({ name, gender, tone }: { name: string; gender?: string | nul
   const bg = tone === 'out' ? '#fee2e2' : tone === 'half' ? '#fef3c7' : gender === 'Female' ? '#fce7f3' : gender === 'Male' ? '#dbeafe' : '#e2e8f0';
   const fg = tone === 'out' ? '#b91c1c' : tone === 'half' ? '#b45309' : gender === 'Female' ? '#be185d' : gender === 'Male' ? '#1d4ed8' : C.slate;
   return (
-    <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: bg, alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-      <Text style={{ color: fg, fontWeight: '800', fontSize: 13 }}>{initials(name)}</Text>
+    <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: tbg(bg), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+      <Text style={{ color: tfg(fg), fontWeight: '800', fontSize: 13 }}>{initials(name)}</Text>
     </View>
   );
 }
@@ -179,8 +180,8 @@ export function Dot({ v, label }: { v: boolean | null | undefined; label: string
   const fg = v == null ? C.faint : v ? '#15803d' : '#b91c1c';
   return (
     <View accessibilityLabel={`${label} ${v == null ? 'not marked' : v ? 'present' : 'absent'}`}
-      style={{ width: 30, height: 24, borderRadius: 8, backgroundColor: bg, alignItems: 'center', justifyContent: 'center', marginLeft: 4 }}>
-      <Text style={{ fontSize: 10.5, fontWeight: '800', color: fg }}>{label}</Text>
+      style={{ width: 30, height: 24, borderRadius: 8, backgroundColor: tbg(bg), alignItems: 'center', justifyContent: 'center', marginLeft: 4 }}>
+      <Text style={{ fontSize: 10.5, fontWeight: '800', color: tfg(fg) }}>{label}</Text>
     </View>
   );
 }
@@ -190,11 +191,11 @@ export function Person({ name, sub, gender, tone, right, onPress }:
   { name: string; sub?: string; gender?: string | null; tone?: 'out' | 'half' | ''; right?: React.ReactNode; onPress?: () => void }) {
   return (
     <Pressable disabled={!onPress} onPress={onPress}
-      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
       <Av name={name} gender={gender} tone={tone} />
       <View style={{ flex: 1, marginRight: 8 }}>
         <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{name}</Text>
-        {sub ? <Text style={{ fontSize: 12.5, color: tone === 'out' ? '#b91c1c' : C.muted, marginTop: 1 }} numberOfLines={2}>{sub}</Text> : null}
+        {sub ? <Text style={{ fontSize: 12.5, color: tfg(tone === 'out' ? '#b91c1c' : C.muted), marginTop: 1 }} numberOfLines={2}>{sub}</Text> : null}
       </View>
       {right}
       {onPress ? <Icon name="chevron-forward" size={16} color={C.faint} style={{ marginLeft: 4 }} /> : null}
@@ -205,14 +206,14 @@ export function Person({ name, sub, gender, tone, right, onPress }:
 /** "62.5%" in its tone colour. */
 export function PctText({ v, size = 15 }: { v: number | null | undefined; size?: number }) {
   const c = v == null ? C.muted : pctColor(v);
-  return <Text style={{ fontWeight: '800', color: c === '#f59e0b' ? '#b45309' : c === '#10b981' ? '#047857' : c === '#ef4444' ? '#b91c1c' : c, fontSize: size }}>{fmtPct(v)}</Text>;
+  return <Text style={{ fontWeight: '800', color: tfg(c === '#f59e0b' ? '#b45309' : c === '#10b981' ? '#047857' : c === '#ef4444' ? '#b91c1c' : c), fontSize: size }}>{fmtPct(v)}</Text>;
 }
 
 /** Thin coloured progress bar for a percentage. */
 export function PctBar({ v, width = 70 }: { v: number; width?: number }) {
   return (
-    <View style={{ width, height: 7, backgroundColor: '#eef2f7', borderRadius: 99, overflow: 'hidden', marginRight: 8 }}>
-      <View style={{ width: `${Math.max(2, Math.min(100, v))}%`, height: '100%', backgroundColor: pctColor(v), borderRadius: 99 }} />
+    <View style={{ width, height: 7, backgroundColor: tbg('#eef2f7'), borderRadius: 99, overflow: 'hidden', marginRight: 8 }}>
+      <View style={{ width: `${Math.max(2, Math.min(100, v))}%`, height: '100%', backgroundColor: tbg(pctColor(v)), borderRadius: 99 }} />
     </View>
   );
 }
@@ -235,7 +236,7 @@ export function PctColumns({ rows }: { rows: { label: string; percentage: number
       </Text>
       <View style={{ height: 130, flexDirection: 'row', alignItems: 'flex-end' }}>
         {[75, 50].map((g) => (
-          <View key={g} pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: (g / 100) * 130, borderTopWidth: 1, borderColor: '#e2e8f0', borderStyle: 'dashed' }}>
+          <View key={g} pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: (g / 100) * 130, borderTopWidth: 1, borderColor: tbd('#e2e8f0'), borderStyle: 'dashed' }}>
             <Text style={{ position: 'absolute', right: 0, top: -14, fontSize: 9.5, color: C.faint }}>{g}%</Text>
           </View>
         ))}
@@ -243,7 +244,7 @@ export function PctColumns({ rows }: { rows: { label: string; percentage: number
           <Pressable key={i} onPress={() => setSel(sel === i ? null : i)} accessibilityLabel={`${r.label} ${fmtPct(r.percentage)}`}
             style={{ flex: 1, height: '100%', justifyContent: 'flex-end', alignItems: 'center', paddingHorizontal: 2 }}>
             <View style={{ width: '72%', maxWidth: 26, height: `${Math.max(3, Math.min(100, r.percentage))}%`, borderTopLeftRadius: 5, borderTopRightRadius: 5,
-              backgroundColor: pctColor(r.percentage), opacity: sel == null || sel === i ? 1 : 0.4 }} />
+              backgroundColor: tbg(pctColor(r.percentage)), opacity: sel == null || sel === i ? 1 : 0.4 }} />
           </Pressable>
         ))}
       </View>
@@ -266,20 +267,20 @@ export const bandOf = (p: number) => (p >= 90 ? 'excellent' : p >= 75 ? 'good' :
 export function Spread({ dist, total, active, onPick }: { dist: Record<string, number>; total: number; active?: string; onPick?: (k: string) => void }) {
   return (
     <View>
-      <View style={{ flexDirection: 'row', height: 16, borderRadius: 99, overflow: 'hidden', backgroundColor: '#eef2f7', marginBottom: 8 }}>
-        {BANDS.map((b) => (dist[b.k] ? <View key={b.k} style={{ flex: dist[b.k], backgroundColor: b.c }} /> : null))}
+      <View style={{ flexDirection: 'row', height: 16, borderRadius: 99, overflow: 'hidden', backgroundColor: tbg('#eef2f7'), marginBottom: 8 }}>
+        {BANDS.map((b) => (dist[b.k] ? <View key={b.k} style={{ flex: dist[b.k], backgroundColor: tbg(b.c) }} /> : null))}
       </View>
       {BANDS.map((b) => {
         const on = active === b.k;
         return (
           <Pressable key={b.k} disabled={!onPick || !dist[b.k]} onPress={() => onPick?.(b.k)}
             style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, paddingHorizontal: 6, borderRadius: 10,
-              backgroundColor: on ? '#eef2ff' : 'transparent' }, pressed && { opacity: 0.6 }]}>
-            <View style={{ width: 12, height: 12, borderRadius: 4, backgroundColor: b.c, marginRight: 10 }} />
+              backgroundColor: tbg(on ? '#eef2ff' : 'transparent') }, pressed && { opacity: 0.6 }]}>
+            <View style={{ width: 12, height: 12, borderRadius: 4, backgroundColor: tbg(b.c), marginRight: 10 }} />
             <Text style={{ flex: 1, color: C.ink, fontWeight: '600' }}>{b.t} <Text style={{ color: C.muted, fontWeight: '400', fontSize: 12.5 }}>{b.r}</Text></Text>
             <Text style={{ fontWeight: '800', color: C.ink, width: 34, textAlign: 'right' }}>{dist[b.k] || 0}</Text>
             <Text style={{ color: C.muted, width: 52, textAlign: 'right', fontSize: 12.5 }}>{total ? fmtPct(Math.round(((dist[b.k] || 0) / total) * 1000) / 10) : '–'}</Text>
-            {onPick ? <Icon name={on ? 'checkmark' : 'chevron-forward'} size={15} color={dist[b.k] ? C.brand : 'transparent'} style={{ marginLeft: 4 }} /> : null}
+            {onPick ? <Icon name={on ? 'checkmark' : 'chevron-forward'} size={15} color={tfg(dist[b.k] ? C.brand : 'transparent')} style={{ marginLeft: 4 }} /> : null}
           </Pressable>
         );
       })}
@@ -292,10 +293,10 @@ export function AttHero({ pct, ringLabel, kicker, title, children, warn }:
   { pct: number; ringLabel: string; kicker?: string; title: string; children?: React.ReactNode; warn?: boolean }) {
   const c = pctColor(pct);
   return (
-    <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }, warn && { borderWidth: 1, borderColor: '#fecaca' }]}>
-      <View style={{ width: 86, height: 86, borderRadius: 43, borderWidth: 8, borderColor: c + '40', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
-        <View style={{ position: 'absolute', top: -8, left: -8, right: -8, bottom: -8, borderRadius: 60, borderWidth: 8, borderColor: c,
-          borderLeftColor: pct > 75 ? c : 'transparent', borderBottomColor: pct > 50 ? c : 'transparent', borderRightColor: pct > 25 ? c : 'transparent',
+    <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }, warn && { borderWidth: 1, borderColor: tbd('#fecaca') }]}>
+      <View style={{ width: 86, height: 86, borderRadius: 43, borderWidth: 8, borderColor: tbd(c + '40'), alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
+        <View style={{ position: 'absolute', top: -8, left: -8, right: -8, bottom: -8, borderRadius: 60, borderWidth: 8, borderColor: tbd(c),
+          borderLeftColor: tbd(pct > 75 ? c : 'transparent'), borderBottomColor: tbd(pct > 50 ? c : 'transparent'), borderRightColor: tbd(pct > 25 ? c : 'transparent'),
           transform: [{ rotate: '45deg' }] }} />
         <Text style={{ fontFamily: F.head, fontSize: 17, color: C.ink }}>{Math.round(pct)}%</Text>
         <Text style={{ fontSize: 10, color: C.muted }}>{ringLabel}</Text>
@@ -313,7 +314,7 @@ export function AttHero({ pct, ringLabel, kicker, title, children, warn }:
 export function Pick({ icon, title, text }: { icon: IconName; title: string; text: string }) {
   return (
     <View style={[s.card, { alignItems: 'center', paddingVertical: 26 }]}>
-      <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: '#eef2ff', alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: tbg('#eef2ff'), alignItems: 'center', justifyContent: 'center' }}>
         <Icon name={icon} size={24} color={C.brand} />
       </View>
       <Text style={{ fontFamily: F.head, fontSize: 16.5, color: C.ink, marginTop: 12 }}>{title}</Text>
@@ -327,9 +328,9 @@ export function UnmarkedNote({ classes, what }: { classes?: any[]; what: string 
   if (!classes || !classes.length) return null;
   const names = classes.map((c: any) => (typeof c === 'string' ? c : c.name || c.class)).filter(Boolean);
   return (
-    <View style={{ flexDirection: 'row', backgroundColor: '#fffbeb', borderRadius: 14, padding: 12, marginBottom: 12 }}>
-      <Icon name="warning" size={18} color="#b45309" style={{ marginRight: 8 }} />
-      <Text style={{ flex: 1, color: '#92400e', lineHeight: 19 }}>
+    <View style={{ flexDirection: 'row', backgroundColor: tbg('#fffbeb'), borderRadius: 14, padding: 12, marginBottom: 12 }}>
+      <Icon name="warning" size={18} color={tfg('#b45309')} style={{ marginRight: 8 }} />
+      <Text style={{ flex: 1, color: tfg('#92400e'), lineHeight: 19 }}>
         {names.length} class{names.length === 1 ? ' has' : 'es have'} no attendance marked yet, so {names.length === 1 ? 'it is' : 'they are'} left out of {what}: {names.slice(0, 6).join(', ')}{names.length > 6 ? '…' : ''}.
       </Text>
     </View>

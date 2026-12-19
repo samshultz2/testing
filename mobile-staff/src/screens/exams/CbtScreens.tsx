@@ -10,6 +10,7 @@ import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Searc
 import { Avatar, Button, C, F, Field, Icon, s, Text, TINT } from '../../ui';
 import { Cols, HBars, Panel } from '../results/charts';
 import { DateParts } from '../students/common';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* CBT (online tests): the exams students sit on the exam portal — set them
  * up, write or import questions, publish, watch them live, mark and review
@@ -87,8 +88,8 @@ export function CbtDashboardScreen({ navigation, route }: any) {
         <Search value={q} onChange={setQ} placeholder="Find a test" />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }} contentContainerStyle={{ gap: 6 }}>
           {[['all', 'All'], ['live', 'Open / today'], ['scheduled', 'Scheduled'], ['draft', 'Drafts'], ['closed', 'Closed']].map(([k, l]) => (
-            <Pressable key={k} onPress={() => setShow(k)} style={{ paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: show === k ? C.brand : '#fff', borderWidth: 1, borderColor: show === k ? C.brand : C.line }}>
-              <Text style={{ color: show === k ? '#fff' : C.slate, fontWeight: '600' }}>{l}</Text>
+            <Pressable key={k} onPress={() => setShow(k)} style={{ paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(show === k ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(show === k ? C.brand : C.line) }}>
+              <Text style={{ color: tfg(show === k ? '#fff' : C.slate), fontWeight: '600' }}>{l}</Text>
             </Pressable>
           ))}
         </ScrollView>
@@ -129,8 +130,8 @@ export function CbtDashboardScreen({ navigation, route }: any) {
 function Mini({ icon, text, color }: { icon: any; text: string; color?: string }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-      <Icon name={icon} size={14} color={color || C.muted} style={{ marginRight: 4 }} />
-      <Text style={{ fontSize: 12.5, color: color || C.muted }}>{text}</Text>
+      <Icon name={icon} size={14} color={tfg(color || C.muted)} style={{ marginRight: 4 }} />
+      <Text style={{ fontSize: 12.5, color: tfg(color || C.muted) }}>{text}</Text>
     </View>
   );
 }
@@ -271,7 +272,7 @@ export function CbtExamScreen({ navigation, route }: any) {
           {banner}
           <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }]}>
             <View style={{ flex: 1 }}>
-              <Text style={{ fontWeight: '700', color: e.is_published ? C.good : C.warn }}>{e.is_published ? 'Published: students can see it' : 'Draft: students cannot see it yet'}</Text>
+              <Text style={{ fontWeight: '700', color: tfg(e.is_published ? C.good : C.warn) }}>{e.is_published ? 'Published: students can see it' : 'Draft: students cannot see it yet'}</Text>
               <Text style={{ color: C.muted, fontSize: 13 }}>{e.duration_minutes} min{e.start_time ? ` · ${e.start_time}–${e.end_time || ''}` : ''}{e.strict_mode ? ' · strict' : ''}{e.shuffle ? ' · shuffled' : ''}</Text>
             </View>
             <Button title={e.is_published ? 'Unpublish' : 'Publish'} kind={e.is_published ? 'ghost' : 'primary'} onPress={() => run(`${B}/exams/${e.id}/publish`)} />
@@ -296,7 +297,7 @@ export function CbtExamScreen({ navigation, route }: any) {
               <Pressable key={q.id} onPress={() => sel ? setSel(on ? sel.filter((x) => x !== q.id) : [...sel, q.id]) : open(q)}
                 style={({ pressed }) => [s.card, on && { borderWidth: 2, borderColor: C.brand }, pressed && { opacity: 0.75 }]}>
                 <View style={{ flexDirection: 'row' }}>
-                  {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={on ? C.brand : C.faint} style={{ marginRight: 8 }} /> : null}
+                  {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 8 }} /> : null}
                   <Text style={{ fontWeight: '800', color: C.brand, marginRight: 8 }}>{i + 1}.</Text>
                   <Text style={{ flex: 1, color: C.ink, fontSize: 15, lineHeight: 21 }}>{plain(q.question_text)}</Text>
                 </View>
@@ -306,10 +307,10 @@ export function CbtExamScreen({ navigation, route }: any) {
                     const ok = q.correct_option === L.toUpperCase();
                     return (
                       <View key={L} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 3 }}>
-                        <View style={{ width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', marginRight: 8, backgroundColor: ok ? C.good : '#f1f5f9' }}>
-                          <Text style={{ fontSize: 12, fontWeight: '800', color: ok ? '#fff' : C.slate }}>{L.toUpperCase()}</Text>
+                        <View style={{ width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', marginRight: 8, backgroundColor: tbg(ok ? C.good : '#f1f5f9') }}>
+                          <Text style={{ fontSize: 12, fontWeight: '800', color: tfg(ok ? '#fff' : C.slate) }}>{L.toUpperCase()}</Text>
                         </View>
-                        <Text style={{ flex: 1, color: ok ? C.good : C.slate, fontWeight: ok ? '700' : '400' }}>{plain(q['option_' + L])}</Text>
+                        <Text style={{ flex: 1, color: tfg(ok ? C.good : C.slate), fontWeight: ok ? '700' : '400' }}>{plain(q['option_' + L])}</Text>
                       </View>
                     );
                   })}
@@ -337,8 +338,8 @@ export function CbtExamScreen({ navigation, route }: any) {
                     <View key={L} style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
                       <View style={{ flex: 1 }}><Field label={`Option ${L.toUpperCase()}`} value={qf['option_' + L]} onChangeText={(v) => setQf({ ...qf, ['option_' + L]: v })} /></View>
                       <Pressable onPress={() => setQf({ ...qf, correct_option: L.toUpperCase() })} accessibilityLabel={`${L.toUpperCase()} is correct`}
-                        style={{ marginLeft: 8, marginBottom: 14, width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: ok ? C.good : '#f1f5f9' }}>
-                        <Icon name="checkmark" size={22} color={ok ? '#fff' : C.faint} />
+                        style={{ marginLeft: 8, marginBottom: 14, width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(ok ? C.good : '#f1f5f9') }}>
+                        <Icon name="checkmark" size={22} color={tfg(ok ? '#fff' : C.faint)} />
                       </Pressable>
                     </View>
                   );
@@ -388,7 +389,7 @@ function PaperSheet({ open, onClose, id }: { open: boolean; onClose: () => void;
       <Text style={s.label}>Version</Text>
       {[['paper', 'Question paper', 'For students'], ['marked', 'Teacher copy', 'Correct answers marked'], ['key_end', 'Paper with answer key', 'Key on the last page'], ['key', 'Answer key only', 'One line per question']].map(([k, l, sub]) => (
         <Pressable key={k} onPress={() => setV(k)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9 }}>
-          <Icon name={v === k ? 'radio-button-on' : 'radio-button-off'} size={20} color={v === k ? C.brand : C.faint} style={{ marginRight: 10 }} />
+          <Icon name={v === k ? 'radio-button-on' : 'radio-button-off'} size={20} color={tfg(v === k ? C.brand : C.faint)} style={{ marginRight: 10 }} />
           <View><Text style={{ fontWeight: '600', color: C.ink }}>{l}</Text><Text style={{ color: C.muted, fontSize: 12.5 }}>{sub}</Text></View>
         </Pressable>
       ))}
@@ -452,7 +453,7 @@ export function CbtBankPickScreen({ navigation, route }: any) {
           return (
             <Pressable key={q.id} onPress={() => setPicked(on ? picked.filter((x) => x !== q.id) : [...picked, q.id])}
               style={[s.card, { flexDirection: 'row' }, on && { borderWidth: 2, borderColor: C.brand }]}>
-              <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} />
+              <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 10 }} />
               <View style={{ flex: 1 }}>
                 <Text style={{ color: C.ink }}>{plain(q.question_text)}</Text>
                 <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 3 }}>{q.topic || 'No topic'} · answer {q.correct_option} · {q.marks} mark{Number(q.marks) === 1 ? '' : 's'}</Text>
@@ -499,7 +500,7 @@ export function CbtResultsScreen({ navigation, route }: any) {
                   </View>
                   {a.status === 'In progress' ? <Badge text="Writing" tint="amber" /> : (
                     <View style={{ alignItems: 'flex-end' }}>
-                      <Text style={{ fontFamily: F.head, fontSize: 18, color: (a.percentage || 0) >= 50 ? C.good : C.bad }}>{a.score}/{a.total}</Text>
+                      <Text style={{ fontFamily: F.head, fontSize: 18, color: tfg((a.percentage || 0) >= 50 ? C.good : C.bad) }}>{a.score}/{a.total}</Text>
                       <Text style={{ color: C.muted, fontSize: 12 }}>{a.percentage}%</Text>
                     </View>
                   )}
@@ -544,14 +545,14 @@ export function CbtReviewScreen({ route }: any) {
               };
             })} />
           ) : (d.rows || []).map((r: any, i: number) => (
-            <View key={i} style={[s.card, { borderLeftWidth: 4, borderLeftColor: r.is_correct ? C.good : r.selected ? C.bad : C.line }]}>
+            <View key={i} style={[s.card, { borderLeftWidth: 4, borderLeftColor: tbd(r.is_correct ? C.good : r.selected ? C.bad : C.line) }]}>
               <Text style={{ color: C.ink, lineHeight: 21 }}><Text style={{ fontWeight: '800', color: C.brand }}>{i + 1}. </Text>{plain(r.q.question_text)}</Text>
               {['a', 'b', 'c', 'd'].filter((L) => r.q['option_' + L]).map((L) => {
                 const U = L.toUpperCase(); const key = r.q.correct_option === U; const mine = r.selected === U;
                 return (
                   <View key={L} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 3 }}>
-                    <Icon name={key ? 'checkmark-circle' : mine ? 'close-circle' : 'ellipse-outline'} size={18} color={key ? C.good : mine ? C.bad : C.faint} style={{ marginRight: 6 }} />
-                    <Text style={{ flex: 1, color: key ? C.good : mine ? C.bad : C.slate, fontWeight: key || mine ? '700' : '400' }}>{U}. {plain(r.q['option_' + L])}</Text>
+                    <Icon name={key ? 'checkmark-circle' : mine ? 'close-circle' : 'ellipse-outline'} size={18} color={tfg(key ? C.good : mine ? C.bad : C.faint)} style={{ marginRight: 6 }} />
+                    <Text style={{ flex: 1, color: tfg(key ? C.good : mine ? C.bad : C.slate), fontWeight: key || mine ? '700' : '400' }}>{U}. {plain(r.q['option_' + L])}</Text>
                   </View>
                 );
               })}
@@ -651,14 +652,14 @@ export function CbtMonitorScreen({ route }: any) {
           {rows.map((r: any) => (
             <View key={r.id} style={s.card}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <View style={{ width: 10, height: 10, borderRadius: 5, marginRight: 8, backgroundColor: r.online ? C.good : r.status === 'In progress' ? C.warn : C.faint }} />
+                <View style={{ width: 10, height: 10, borderRadius: 5, marginRight: 8, backgroundColor: tbg(r.online ? C.good : r.status === 'In progress' ? C.warn : C.faint) }} />
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }}>{r.name}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.sid} · {r.status}{r.status === 'In progress' ? ` · ${Math.ceil((r.remaining || 0) / 60)} min left` : r.score != null ? ` · ${r.score}/${r.total}` : ''}</Text>
                 </View>
                 {r.status === 'In progress' ? <Button title="Submit" kind="ghost" onPress={() => force(r)} /> : null}
               </View>
-              <View style={{ height: 6, backgroundColor: '#eef2f7', borderRadius: 99, marginTop: 8, overflow: 'hidden' }}>
+              <View style={{ height: 6, backgroundColor: tbg('#eef2f7'), borderRadius: 99, marginTop: 8, overflow: 'hidden' }}>
                 <View style={{ width: `${r.questions ? (r.answered / r.questions) * 100 : 0}%`, height: '100%', backgroundColor: C.brand }} />
               </View>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 6, gap: 10 }}>
@@ -720,7 +721,7 @@ export function CbtPasswordsScreen({ route }: any) {
             {gen.map((g: any, i: number) => {
               const st = Array.isArray(g) ? g[0] : g.student || g; const pw = Array.isArray(g) ? g[1] : g.password;
               return (
-                <View key={i} style={{ flexDirection: 'row', paddingVertical: 7, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                <View key={i} style={{ flexDirection: 'row', paddingVertical: 7, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                   <Text style={{ flex: 1, color: C.ink }}>{st?.name || st?.full_name}</Text>
                   <Text style={{ fontFamily: F.head, color: C.brand, letterSpacing: 1 }} selectable>{pw}</Text>
                 </View>
@@ -743,7 +744,7 @@ export function CbtPasswordsScreen({ route }: any) {
           return (
             <Pressable key={r.id} onPress={() => setSel(on ? sel.filter((x) => x !== r.id) : [...sel, r.id])} onLongPress={() => setOne({ id: r.id, name: r.name, pw: '' })}
               style={[s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 11 }, on && { borderWidth: 2, borderColor: C.brand }]}>
-              <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} />
+              <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 10 }} />
               <View style={{ flex: 1 }}>
                 <Text style={{ fontWeight: '600', color: C.ink }}>{r.name}</Text>
                 <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.student_id} · {r.where}</Text>
@@ -801,7 +802,7 @@ export function CbtActivityScreen({ navigation, route }: any) {
           <Search value={q} onChange={setQ} placeholder="Find a student" />
           {(d.rows || []).map((r: any) => (
             <Pressable key={r.id} onPress={() => navigation.navigate('CbtStudentActivity', { url: `${B}/activity/${r.id}` })} style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 11 }, pressed && { opacity: 0.7 }]}>
-              <View style={{ width: 10, height: 10, borderRadius: 5, marginRight: 10, backgroundColor: r.online ? C.good : C.faint }} />
+              <View style={{ width: 10, height: 10, borderRadius: 5, marginRight: 10, backgroundColor: tbg(r.online ? C.good : C.faint) }} />
               <View style={{ flex: 1 }}>
                 <Text style={{ fontWeight: '600', color: C.ink }}>{r.name}</Text>
                 <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={2}>{r.where || r.class_name || ''}{r.online ? ` · ${r.activity || 'online'}` : r.last_seen_ago ? ` · seen ${r.last_seen_ago}` : ' · never signed in'}{r.device ? ` · ${r.device}` : ''}</Text>

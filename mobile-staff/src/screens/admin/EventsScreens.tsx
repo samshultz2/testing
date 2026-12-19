@@ -11,6 +11,7 @@ import { ChoiceChips, DateParts } from '../students/common';
 import { F2 } from './AdmissionsScreens';
 import { useRefocus } from './HrScreens';
 import { cameraAllowed } from '../../camera';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Calendar & events: the month calendar with each day's events, the agenda
  * list with filters, adding, editing, duplicating and deleting events, and
@@ -31,15 +32,15 @@ const blankEvent = (d: any, date?: string) => ({
 function EventRow({ e, first, onPress }: { e: any; first?: boolean; onPress?: () => void }) {
   return (
     <Pressable onPress={onPress} disabled={!onPress}
-      style={({ pressed }) => [{ flexDirection: 'row', paddingVertical: 10, borderTopWidth: first ? 0 : 1, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
-      <View style={{ width: 4, borderRadius: 2, backgroundColor: e.color || C.brand, marginRight: 10 }} />
+      style={({ pressed }) => [{ flexDirection: 'row', paddingVertical: 10, borderTopWidth: first ? 0 : 1, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
+      <View style={{ width: 4, borderRadius: 2, backgroundColor: tbg(e.color || C.brand), marginRight: 10 }} />
       <View style={{ flex: 1 }}>
         <Text style={{ color: C.ink, fontWeight: '700' }} numberOfLines={2}>{e.title}</Text>
         <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>
           {[e.date_label, e.time_label || (e.all_day ? 'All day' : ''), e.location].filter(Boolean).join(' · ')}</Text>
       </View>
       <View style={{ alignItems: 'flex-end', justifyContent: 'center', marginLeft: 8 }}>
-        <Text style={{ color: e.color || C.brand, fontWeight: '700', fontSize: 12 }}>{e.category}</Text>
+        <Text style={{ color: tfg(e.color || C.brand), fontWeight: '700', fontSize: 12 }}>{e.category}</Text>
         {e.audience && e.audience !== 'All' ? <Text style={{ color: C.faint, fontSize: 11.5 }}>{e.audience}</Text> : null}
       </View>
     </Pressable>
@@ -53,8 +54,8 @@ function EventSheet({ e, d, onClose, onEdit, run }: { e: any; d: any; onClose: (
       {e ? (
         <>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
-            <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: (e.color || C.brand) + '22', alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
-              <Icon name={CAT_ICON[e.category] || 'calendar-outline'} size={19} color={e.color || C.brand} />
+            <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: tbg((e.color || C.brand) + '22'), alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
+              <Icon name={CAT_ICON[e.category] || 'calendar-outline'} size={19} color={tfg(e.color || C.brand)} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={{ color: C.ink, fontWeight: '700' }}>{e.date_label}</Text>
@@ -190,11 +191,11 @@ export function EvCalendarScreen({ navigation, route }: any) {
                   return (
                     <Pressable key={x.iso} onPress={() => setDay(x.iso)} accessibilityLabel={`${x.iso}, ${x.events.length} event${x.events.length === 1 ? '' : 's'}`}
                       style={{ flex: 1, alignItems: 'center', paddingVertical: 6, borderRadius: 10, minHeight: 46,
-                        backgroundColor: on ? C.brand : x.is_today ? '#eef2ff' : 'transparent' }}>
-                      <Text style={{ fontWeight: x.is_today || on ? '800' : '600', color: on ? '#fff' : x.in_month ? C.ink : C.faint, fontSize: 14 }}>{x.day}</Text>
+                        backgroundColor: tbg(on ? C.brand : x.is_today ? '#eef2ff' : 'transparent') }}>
+                      <Text style={{ fontWeight: x.is_today || on ? '800' : '600', color: tfg(on ? '#fff' : x.in_month ? C.ink : C.faint), fontSize: 14 }}>{x.day}</Text>
                       <View style={{ flexDirection: 'row', marginTop: 4, gap: 2 }}>
                         {x.events.slice(0, 3).map((e: any) => (
-                          <View key={e.id} style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: on ? '#fff' : e.color || C.brand }} />
+                          <View key={e.id} style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: tbg(on ? '#fff' : e.color || C.brand) }} />
                         ))}
                       </View>
                     </Pressable>
@@ -223,7 +224,7 @@ export function EvCalendarScreen({ navigation, route }: any) {
               {Object.entries(counts).map(([k, n]) => (
                 <Pressable key={k} onPress={() => navigation.navigate('EvAgenda', { url: `/events/list?category=${encodeURIComponent(k)}` })}
                   style={{ flexDirection: 'row', alignItems: 'center', marginRight: 14, marginBottom: 6 }}>
-                  <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: d.category_colors?.[k] || C.brand, marginRight: 5 }} />
+                  <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: tbg(d.category_colors?.[k] || C.brand), marginRight: 5 }} />
                   <Text style={{ color: C.slate, fontSize: 13 }}>{k} {n}</Text>
                 </Pressable>
               ))}
@@ -379,8 +380,8 @@ export function EvImportScreen({ navigation, route }: any) {
               <View style={s.card}>
                 {SOURCES.map((x, i) => (
                   <Pressable key={x.kind} accessibilityRole="button" onPress={() => pick(x.kind)}
-                    style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
-                    <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: C.brand + '14', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                    style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
+                    <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: tbg(C.brand + '14'), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
                       <Icon name={x.icon} size={20} color={C.brand} />
                     </View>
                     <View style={{ flex: 1 }}>

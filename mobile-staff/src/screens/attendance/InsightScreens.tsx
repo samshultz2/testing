@@ -9,6 +9,7 @@ import { Button, C, ErrorBox, F, Field, Icon, Loading, Pill, s, Screen, Text } f
 import { HBars, Panel } from '../results/charts';
 import { useLoader } from './MarkScreens';
 import { AttHero, dateOf, fmtPct, GroupHead, initials, pctColor, PctBar, PctColumns, PctText, pctTone, Person, Pick, Spread, UnmarkedNote, useAttCtx, paramsOf } from './common';
+import { tbg, tfg, tbd } from '../../theme';
 
 const STATUS = { present: ['#10b981', 'Present'], late: ['#f59e0b', 'Late / partial'], absent: ['#ef4444', 'Absent'], unmarked: ['#e2e8f0', 'Not marked'] } as Record<string, [string, string]>;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -42,8 +43,8 @@ function TermCalendar({ calendar }: { calendar: any[] }) {
                 return (
                   <View key={i} style={{ width: 34, height: 30, alignItems: 'center', justifyContent: 'center' }}>
                     {dd ? <View accessibilityLabel={c ? `${c.date} ${st![1]}` : undefined}
-                      style={{ width: 28, height: 26, borderRadius: 7, alignItems: 'center', justifyContent: 'center', backgroundColor: st ? st[0] : 'transparent' }}>
-                      <Text style={{ fontSize: 12, color: st && c.status !== 'unmarked' ? '#fff' : c ? C.slate : '#cbd5e1', fontWeight: c ? '700' : '400' }}>{dd}</Text>
+                      style={{ width: 28, height: 26, borderRadius: 7, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(st ? st[0] : 'transparent') }}>
+                      <Text style={{ fontSize: 12, color: tfg(st && c.status !== 'unmarked' ? '#fff' : c ? C.slate : '#cbd5e1'), fontWeight: c ? '700' : '400' }}>{dd}</Text>
                     </View> : null}
                   </View>
                 );
@@ -84,7 +85,7 @@ export function AttStudentScreen({ route, navigation }: any) {
         <View style={[s.card, { paddingVertical: 4, marginTop: -4 }]}>
           {hits.map((h) => (
             <Pressable key={h.id} onPress={() => { setSid(String(h.id)); setQ(''); setHits([]); }}
-              style={({ pressed }) => [{ paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#f1f5f9', flexDirection: 'row', alignItems: 'center' }, pressed && { opacity: 0.6 }]}>
+              style={({ pressed }) => [{ paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9'), flexDirection: 'row', alignItems: 'center' }, pressed && { opacity: 0.6 }]}>
               <Icon name="person-outline" size={18} color={C.brand} style={{ marginRight: 10 }} />
               <Text style={{ flex: 1, color: C.ink, fontWeight: '600' }}>{h.label}</Text>
             </Pressable>
@@ -97,23 +98,23 @@ export function AttStudentScreen({ route, navigation }: any) {
         : !d ? <Loading />
         : (
           <>
-            <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }, d.warning && { borderWidth: 1, borderColor: '#fecaca' }]}>
+            <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }, d.warning && { borderWidth: 1, borderColor: tbd('#fecaca') }]}>
               {d.student.photo_url ? (
                 <Image source={{ uri: `${getBaseUrl()}/api/v1/staff/site${d.student.photo_url}`, headers: authHeaders() }}
-                  style={{ width: 56, height: 56, borderRadius: 28, marginRight: 12, backgroundColor: '#e2e8f0' }} />
+                  style={{ width: 56, height: 56, borderRadius: 28, marginRight: 12, backgroundColor: tbg('#e2e8f0') }} />
               ) : (
-                <View style={{ width: 56, height: 56, borderRadius: 28, marginRight: 12, backgroundColor: '#eef2ff', alignItems: 'center', justifyContent: 'center' }}>
+                <View style={{ width: 56, height: 56, borderRadius: 28, marginRight: 12, backgroundColor: tbg('#eef2ff'), alignItems: 'center', justifyContent: 'center' }}>
                   <Text style={{ color: C.brand, fontWeight: '800', fontSize: 18 }}>{initials(d.student.name)}</Text>
                 </View>
               )}
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: F.head, fontSize: 18, color: C.ink }}>{d.student.name}</Text>
                 <Text style={{ color: C.muted, fontSize: 12.5 }}>{d.student.student_id}{d.student.gender ? ` · ${d.student.gender}` : ''} · {d.overall.terms} term{d.overall.terms === 1 ? '' : 's'}</Text>
-                <Text style={{ marginTop: 4, fontWeight: '700', color: d.warning ? '#b91c1c' : '#047857', fontSize: 12.5 }}>
+                <Text style={{ marginTop: 4, fontWeight: '700', color: tfg(d.warning ? '#b91c1c' : '#047857'), fontSize: 12.5 }}>
                   {d.warning ? `Below the ${d.threshold}% threshold` : 'Attendance is on track'}</Text>
               </View>
               <View style={{ alignItems: 'center' }}>
-                <Text style={{ fontFamily: F.head, fontSize: 22, color: pctColor(d.overall.percentage) }}>{Math.round(d.overall.percentage)}%</Text>
+                <Text style={{ fontFamily: F.head, fontSize: 22, color: tfg(pctColor(d.overall.percentage)) }}>{Math.round(d.overall.percentage)}%</Text>
                 <Text style={{ fontSize: 11, color: C.muted }}>Overall</Text>
               </View>
             </View>
@@ -129,7 +130,7 @@ export function AttStudentScreen({ route, navigation }: any) {
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 10 }}>
                   {Object.entries(STATUS).map(([k, v]) => (
                     <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginRight: 12, marginBottom: 4 }}>
-                      <View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: v[0], marginRight: 5 }} /><Text style={{ fontSize: 12, color: C.muted }}>{v[1]}</Text>
+                      <View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: tbg(v[0]), marginRight: 5 }} /><Text style={{ fontSize: 12, color: C.muted }}>{v[1]}</Text>
                     </View>
                   ))}
                 </View>
@@ -138,7 +139,7 @@ export function AttStudentScreen({ route, navigation }: any) {
             ) : null}
             <Panel icon="albums-outline" title="Term by term">
               {!d.terms.length ? <Text style={{ color: C.muted }}>No attendance recorded yet.</Text> : d.terms.map((t: any) => (
-                <View key={t.enrollment_id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                <View key={t.enrollment_id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                   <View style={{ flex: 1 }}>
                     <Text style={{ fontWeight: '700', color: C.ink }}>{t.term} <Text style={{ color: C.muted, fontWeight: '400' }}>{t.session}</Text></Text>
                     <Text style={{ fontSize: 12, color: C.muted }}>{t.class} · {t.full_days} present · {t.late_days} late · {t.absent_days} absent</Text>
@@ -156,7 +157,7 @@ export function AttStudentScreen({ route, navigation }: any) {
             {(d.notifications || []).length ? (
               <Panel icon="chatbubbles-outline" title="Messages to parents">
                 {d.notifications.map((n: any, i: number) => (
-                  <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                  <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                     <View style={{ flex: 1 }}>
                       <Text style={{ fontWeight: '700', color: C.ink }}>{String(n.title).replace('Attendance: ', '')}</Text>
                       <Text style={{ fontSize: 12, color: C.muted }}>{n.channel} · {n.date}</Text>
@@ -177,8 +178,8 @@ function CaseCard({ iv, compact, onFollow, onStatus, onOpen }:
   { iv: any; compact?: boolean; onFollow?: () => void; onStatus?: (st: string) => void; onOpen?: () => void }) {
   const up = iv.direction === 'up', down = iv.direction === 'down';
   return (
-    <View style={[compact ? { paddingVertical: 10, borderTopWidth: 1, borderTopColor: '#f1f5f9' } : s.card,
-      !compact && iv.status === 'Escalated' && { borderWidth: 1, borderColor: '#fecaca' }]}>
+    <View style={[compact ? { paddingVertical: 10, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') } : s.card,
+      !compact && iv.status === 'Escalated' && { borderWidth: 1, borderColor: tbd('#fecaca') }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Pressable style={{ flex: 1 }} disabled={!onOpen} onPress={onOpen}>
           <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15 }}>{iv.name || iv.reason || 'Intervention'}</Text>
@@ -190,12 +191,12 @@ function CaseCard({ iv, compact, onFollow, onStatus, onOpen }:
         <Text style={{ color: C.muted }}>Was <Text style={{ fontWeight: '800', color: C.ink }}>{iv.baseline != null ? fmtPct(iv.baseline) : '–'}</Text></Text>
         <Icon name="arrow-forward" size={14} color={C.faint} style={{ marginHorizontal: 8 }} />
         <Text style={{ color: C.muted }}>Now </Text><PctText v={iv.current} />
-        {iv.delta != null ? <Text style={{ marginLeft: 10, fontWeight: '800', color: up ? '#047857' : down ? '#b91c1c' : C.muted }}>{up ? '▲' : down ? '▼' : '•'} {iv.delta > 0 ? '+' : ''}{iv.delta}</Text> : null}
+        {iv.delta != null ? <Text style={{ marginLeft: 10, fontWeight: '800', color: tfg(up ? '#047857' : down ? '#b91c1c' : C.muted) }}>{up ? '▲' : down ? '▼' : '•'} {iv.delta > 0 ? '+' : ''}{iv.delta}</Text> : null}
       </View>
       {iv.reason && iv.name ? <Text style={{ color: C.slate, marginTop: 6 }}>{iv.reason}</Text> : null}
       {iv.outcome ? <Text style={{ color: C.slate, marginTop: 4 }}>Outcome: {iv.outcome}</Text> : null}
       {(iv.notes || []).length ? (
-        <View style={{ marginTop: 8, borderLeftWidth: 2, borderLeftColor: '#c7d2fe', paddingLeft: 10 }}>
+        <View style={{ marginTop: 8, borderLeftWidth: 2, borderLeftColor: tbd('#c7d2fe'), paddingLeft: 10 }}>
           {iv.notes.map((n: any, i: number) => (
             <View key={i} style={{ marginBottom: 6 }}>
               <Text style={{ fontWeight: '700', color: C.ink, fontSize: 13 }}>{n.kind} <Text style={{ fontWeight: '400', color: C.muted }}>· {n.date}{n.author ? ` · ${n.author}` : ''}</Text></Text>
@@ -295,8 +296,8 @@ export function AttInterventionsScreen({ route, navigation }: any) {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 8 }}>
           {KINDS.map((k) => (
             <Pressable key={k} onPress={() => setF({ ...f, kind: k })} style={{ paddingHorizontal: 12, height: 34, borderRadius: 17, justifyContent: 'center', marginRight: 8, marginBottom: 8,
-              backgroundColor: f.kind === k ? C.brand : '#fff', borderWidth: 1, borderColor: f.kind === k ? C.brand : C.line }}>
-              <Text style={{ color: f.kind === k ? '#fff' : C.slate, fontWeight: '700', fontSize: 13 }}>{k}</Text>
+              backgroundColor: tbg(f.kind === k ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(f.kind === k ? C.brand : C.line) }}>
+              <Text style={{ color: tfg(f.kind === k ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>{k}</Text>
             </Pressable>
           ))}
         </View>
@@ -372,7 +373,7 @@ export function AttAnalyticsScreen({ route, navigation }: any) {
   const goStudents = (w: string) => { setWho(w); setQ(''); setView('students'); };
   const classRow = (c: any) => (
     <Pressable key={c.caa_id} onPress={() => navigation.push('AttTermly', { assignment_id: c.caa_id })}
-      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: 1, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
       <Text style={{ width: 28, color: C.muted, fontWeight: '800' }}>{rankOf.get(c.caa_id)}</Text>
       <View style={{ flex: 1 }}>
         <Text style={{ fontWeight: '700', color: C.ink }}>{c.class}</Text>
@@ -418,10 +419,10 @@ export function AttAnalyticsScreen({ route, navigation }: any) {
           <Panel icon="calendar-outline" title="By weekday" sub={lowDay ? `Lowest on ${DAYN[lowDay.label] || lowDay.label}` : 'Which days pupils miss most'}>
             <View style={{ flexDirection: 'row', gap: 6 }}>
               {(d.heatmap || []).map((h: any) => (
-                <View key={h.label} style={{ flex: 1, alignItems: 'center', padding: 6, borderRadius: 12, backgroundColor: lowDay && h.label === lowDay.label ? '#fff1f2' : '#f8fafc' }}>
+                <View key={h.label} style={{ flex: 1, alignItems: 'center', padding: 6, borderRadius: 12, backgroundColor: tbg(lowDay && h.label === lowDay.label ? '#fff1f2' : '#f8fafc') }}>
                   <Text style={{ fontSize: 12, fontWeight: '700', color: C.muted }}>{h.label}</Text>
-                  <View style={{ height: 60, width: 14, justifyContent: 'flex-end', marginVertical: 4, backgroundColor: '#eef2f7', borderRadius: 6, overflow: 'hidden' }}>
-                    <View style={{ height: `${Math.max(3, Math.min(100, h.percentage))}%`, backgroundColor: h.percentage ? pctColor(h.percentage) : 'transparent' }} />
+                  <View style={{ height: 60, width: 14, justifyContent: 'flex-end', marginVertical: 4, backgroundColor: tbg('#eef2f7'), borderRadius: 6, overflow: 'hidden' }}>
+                    <View style={{ height: `${Math.max(3, Math.min(100, h.percentage))}%`, backgroundColor: tbg(h.percentage ? pctColor(h.percentage) : 'transparent') }} />
                   </View>
                   <Text style={{ fontSize: 12, fontWeight: '800', color: C.ink }}>{h.percentage ? `${Math.round(h.percentage)}%` : '–'}</Text>
                 </View>
@@ -452,10 +453,10 @@ export function AttAnalyticsScreen({ route, navigation }: any) {
             { value: 'improved', label: 'Up', count: improved.length }, { value: 'declined', label: 'Down', count: declined.length }]} />
           {(who === 'chronic' || who === 'risk') && below.length ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
-              <View style={{ flexDirection: 'row', backgroundColor: '#e2e8f0', borderRadius: 12, padding: 3, marginRight: 8 }}>
+              <View style={{ flexDirection: 'row', backgroundColor: tbg('#e2e8f0'), borderRadius: 12, padding: 3, marginRight: 8 }}>
                 {['SMS', 'Email'].map((c) => (
-                  <Pressable key={c} onPress={() => setChannel(c)} style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 9, backgroundColor: channel === c ? '#fff' : 'transparent' }}>
-                    <Text style={{ fontWeight: '700', color: channel === c ? C.brand : C.slate, fontSize: 13 }}>{c}</Text></Pressable>
+                  <Pressable key={c} onPress={() => setChannel(c)} style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 9, backgroundColor: tbg(channel === c ? '#fff' : 'transparent') }}>
+                    <Text style={{ fontWeight: '700', color: tfg(channel === c ? C.brand : C.slate), fontSize: 13 }}>{c}</Text></Pressable>
                 ))}
               </View>
               <Button title="Notify parents" icon="chatbubble-ellipses-outline" onPress={notifyLow} busy={busy} style={{ flex: 1, height: 42 }} />
@@ -466,7 +467,7 @@ export function AttAnalyticsScreen({ route, navigation }: any) {
             : !rows.length ? <Text style={{ color: C.muted }}>No student matches “{q}”.</Text>
             : rows.map((x) => (who === 'improved' || who === 'declined'
               ? <Person key={x.id + x.class} name={x.name} sub={`${x.class} · ${fmtPct(x.from)} → ${fmtPct(x.to)}`} onPress={() => navigation.push('AttStudent', { student_id: x.id })}
-                  right={<Text style={{ fontWeight: '800', color: x.delta > 0 ? '#047857' : '#b91c1c' }}>{x.delta > 0 ? '+' : ''}{Math.round(x.delta * 10) / 10}</Text>} />
+                  right={<Text style={{ fontWeight: '800', color: tfg(x.delta > 0 ? '#047857' : '#b91c1c') }}>{x.delta > 0 ? '+' : ''}{Math.round(x.delta * 10) / 10}</Text>} />
               : <Person key={x.id + x.class} name={x.name} gender={x.gender} sub={`${x.class}${x.student_id ? ` · ${x.student_id}` : ''}`} tone={x.percentage < d.critical ? 'out' : ''}
                   onPress={() => navigation.push('AttStudent', { student_id: x.id })} right={<PctText v={x.percentage} />} />))}
           {(who === 'chronic' || who === 'risk') && below.length ? <Text style={{ fontSize: 12, color: C.muted, marginTop: 8 }}>Notify parents drafts a message for you to review — nothing sends automatically.</Text> : null}

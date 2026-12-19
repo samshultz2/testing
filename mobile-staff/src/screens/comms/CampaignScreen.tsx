@@ -6,6 +6,7 @@ import { Alert, Linking, Platform, Pressable, View } from 'react-native';
 import { act, download, useSite } from '../../site';
 import { ActionMenu, Banner, Head, PageView, Search, Seg, Tiles } from '../../kit';
 import { Button, C, Icon, Pill, s, Text } from '../../ui';
+import { tbg, tfg, tbd } from '../../theme';
 
 const statusTint = (st: string) => (st === 'Sent' ? 'green' : st === 'Failed' ? 'rose' : 'amber') as any;
 
@@ -71,12 +72,12 @@ export default function CampaignScreen({ route, navigation }: any) {
           {d.rows.length > 8 ? <Search value={q} onChange={setQ} placeholder="Find a parent or student…" /> : null}
           <View style={[s.card, { paddingVertical: 4 }]}>
             {!rows.length ? <Text style={{ color: C.muted, paddingVertical: 14 }}>Nobody here.</Text> : rows.map((r: any) => (
-              <View key={r.id} style={{ paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+              <View key={r.id} style={{ paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <View style={{ flex: 1 }}>
                     <Text style={{ fontWeight: '700', color: C.ink }}>{r.parent_name || 'Parent'}</Text>
                     <Text style={{ fontSize: 12.5, color: C.muted }}>{r.student_name} · {r.phone || 'no contact'}</Text>
-                    {r.error ? <Text style={{ fontSize: 12, color: '#b91c1c' }}>{r.error}</Text> : null}
+                    {r.error ? <Text style={{ fontSize: 12, color: tfg('#b91c1c') }}>{r.error}</Text> : null}
                   </View>
                   <Pill text={r.status} tint={statusTint(r.status)} />
                 </View>
@@ -106,9 +107,9 @@ export default function CampaignScreen({ route, navigation }: any) {
 function Act({ icon, label, onPress, tone }: { icon: any; label: string; onPress: () => void; tone?: boolean }) {
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', height: 34, paddingHorizontal: 11, borderRadius: 10,
-      backgroundColor: tone ? '#dcfce7' : '#eef2ff' }, pressed && { opacity: 0.6 }]}>
-      <Icon name={icon} size={15} color={tone ? '#15803d' : C.brand} style={{ marginRight: 5 }} />
-      <Text style={{ fontWeight: '700', fontSize: 13, color: tone ? '#15803d' : C.brand }}>{label}</Text>
+      backgroundColor: tbg(tone ? '#dcfce7' : '#eef2ff') }, pressed && { opacity: 0.6 }]}>
+      <Icon name={icon} size={15} color={tfg(tone ? '#15803d' : C.brand)} style={{ marginRight: 5 }} />
+      <Text style={{ fontWeight: '700', fontSize: 13, color: tfg(tone ? '#15803d' : C.brand) }}>{label}</Text>
     </Pressable>
   );
 }

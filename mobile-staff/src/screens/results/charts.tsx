@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { toneColor } from '../../kit';
 import { Avatar, C, F, Icon, IconName, s, Text } from '../../ui';
+import { tbg, tfg, tbd } from '../../theme';
 
 export const r1 = (v: any) => (v == null ? null : Math.round(Number(v) * 10) / 10);
 export const toneOf = (v: any, pm: number) => (v == null ? '' : v >= 70 ? 'good' : v >= pm ? 'mid' : 'bad');
@@ -15,9 +16,9 @@ const BAR = { good: '#10b981', mid: '#f59e0b', bad: '#ef4444', '': '#94a3b8', n:
 /** A titled block inside a screen. */
 export function Panel({ icon, title, sub, right, children, tone }: { icon?: IconName; title: string; sub?: string; right?: React.ReactNode; children: React.ReactNode; tone?: 'warn' }) {
   return (
-    <View style={[s.card, tone === 'warn' && { borderWidth: 1, borderColor: '#fde68a' }]}>
+    <View style={[s.card, tone === 'warn' && { borderWidth: 1, borderColor: tbd('#fde68a') }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
-        {icon ? <Icon name={icon} size={18} color={tone === 'warn' ? '#b45309' : C.brand} style={{ marginRight: 8 }} /> : null}
+        {icon ? <Icon name={icon} size={18} color={tfg(tone === 'warn' ? '#b45309' : C.brand)} style={{ marginRight: 8 }} /> : null}
         <View style={{ flex: 1 }}>
           <Text style={{ fontFamily: F.head, fontSize: 16, color: C.ink }}>{title}</Text>
           {sub ? <Text style={{ fontSize: 12.5, color: C.muted, marginTop: 1 }}>{sub}</Text> : null}
@@ -44,11 +45,11 @@ export function HBars<T>({ rows, max = 100, pctSign, pm = 50, label, value, sub,
             <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
               <Text style={{ flex: 1, fontWeight: '600', color: C.ink }} numberOfLines={1}>{label(r)}
                 {sub ? <Text style={{ fontWeight: '400', color: C.muted, fontSize: 12.5 }}>  {sub(r)}</Text> : null}</Text>
-              <Text style={{ fontWeight: '800', color: max === 'auto' ? C.ink : toneColor(t), marginLeft: 8 }}>{v == null ? '–' : f1((v))}{pctSign ? '%' : ''}</Text>
+              <Text style={{ fontWeight: '800', color: tfg(max === 'auto' ? C.ink : toneColor(t)), marginLeft: 8 }}>{v == null ? '–' : f1((v))}{pctSign ? '%' : ''}</Text>
               {onRow ? <Icon name="chevron-forward" size={15} color={C.faint} style={{ marginLeft: 4 }} /> : null}
             </View>
-            <View style={{ height: 8, backgroundColor: '#eef2f7', borderRadius: 99, marginTop: 5, overflow: 'hidden' }}>
-              <View style={{ width: `${w}%`, height: '100%', borderRadius: 99, backgroundColor: BAR[t] }} />
+            <View style={{ height: 8, backgroundColor: tbg('#eef2f7'), borderRadius: 99, marginTop: 5, overflow: 'hidden' }}>
+              <View style={{ width: `${w}%`, height: '100%', borderRadius: 99, backgroundColor: tbg(BAR[t]) }} />
             </View>
           </Pressable>
         );
@@ -69,7 +70,7 @@ export function Cols({ bars, pm = 50 }: { bars: { label: string; value: number; 
           <View key={i} style={{ flex: 1, alignItems: 'center', marginHorizontal: 2 }}>
             <Text style={{ fontSize: 11.5, color: C.slate, fontWeight: '700' }}>{b.value || ''}</Text>
             <View style={{ height: 100, justifyContent: 'flex-end', width: '70%' }}>
-              <View style={{ height: `${((b.value || 0) / m) * 100}%`, backgroundColor: BAR[t] || BAR.n, borderTopLeftRadius: 5, borderTopRightRadius: 5, minHeight: b.value ? 3 : 0 }} />
+              <View style={{ height: `${((b.value || 0) / m) * 100}%`, backgroundColor: tbg(BAR[t] || BAR.n), borderTopLeftRadius: 5, borderTopRightRadius: 5, minHeight: b.value ? 3 : 0 }} />
             </View>
             <Text style={{ fontSize: 10.5, color: C.muted, marginTop: 4 }} numberOfLines={1}>{b.label}</Text>
           </View>
@@ -84,13 +85,13 @@ export function PassSplit({ rate, assessed }: { rate: number; assessed: number }
   const passed = Math.round(((rate || 0) / 100) * (assessed || 0));
   return (
     <View>
-      <View style={{ flexDirection: 'row', height: 16, borderRadius: 99, overflow: 'hidden', backgroundColor: '#fee2e2' }}>
-        <View style={{ width: `${Math.min(100, rate || 0)}%`, backgroundColor: '#10b981' }} />
+      <View style={{ flexDirection: 'row', height: 16, borderRadius: 99, overflow: 'hidden', backgroundColor: tbg('#fee2e2') }}>
+        <View style={{ width: `${Math.min(100, rate || 0)}%`, backgroundColor: tbg('#10b981') }} />
       </View>
       <View style={{ flexDirection: 'row', marginTop: 10, justifyContent: 'space-between' }}>
-        <Text style={{ color: '#047857', fontWeight: '700' }}>● {passed} passed</Text>
+        <Text style={{ color: tfg('#047857'), fontWeight: '700' }}>● {passed} passed</Text>
         <Text style={{ fontFamily: F.head, fontSize: 18, color: C.ink }}>{n1(rate)}%</Text>
-        <Text style={{ color: '#b91c1c', fontWeight: '700' }}>● {(assessed || 0) - passed} below</Text>
+        <Text style={{ color: tfg('#b91c1c'), fontWeight: '700' }}>● {(assessed || 0) - passed} below</Text>
       </View>
     </View>
   );
@@ -111,10 +112,10 @@ export function Insights({ items, limit }: { items: Insight[]; limit?: number })
       {shown.map((it, i) => {
         const t = INS[it.tone || 'insight'] || INS.insight;
         return (
-          <View key={i} style={{ flexDirection: 'row', backgroundColor: t[0], borderRadius: 14, padding: 12, marginBottom: 8 }}>
-            <Icon name={t[2]} size={19} color={t[1]} style={{ marginRight: 10, marginTop: 1 }} />
+          <View key={i} style={{ flexDirection: 'row', backgroundColor: tbg(t[0]), borderRadius: 14, padding: 12, marginBottom: 8 }}>
+            <Icon name={t[2]} size={19} color={tfg(t[1])} style={{ marginRight: 10, marginTop: 1 }} />
             <View style={{ flex: 1 }}>
-              <Text style={{ fontWeight: '800', color: t[1] }}>{it.title}</Text>
+              <Text style={{ fontWeight: '800', color: tfg(t[1]) }}>{it.title}</Text>
               <Text style={{ color: C.slate, marginTop: 2, lineHeight: 19 }}>{it.text}</Text>
             </View>
           </View>
@@ -137,7 +138,7 @@ export function StudentList({ rows, pm, onOpen, empty, showClass, good }:
     <View>
       {rows.map((st, i) => (
         <Pressable key={st.id || i} disabled={!onOpen || !st.id} onPress={() => onOpen?.(st.id)}
-          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
           <Text style={{ width: 24, color: C.muted, fontWeight: '700' }}>{i + 1}</Text>
           <Avatar name={st.name} size={34} />
           <View style={{ flex: 1, marginLeft: 10 }}>
@@ -145,7 +146,7 @@ export function StudentList({ rows, pm, onOpen, empty, showClass, good }:
             {(showClass && st.class) || st.failed != null ? <Text style={{ color: C.muted, fontSize: 12.5 }}>
               {[showClass && st.class, st.failed != null && `${st.failed} subject${st.failed === 1 ? '' : 's'} failing`].filter(Boolean).join(' · ')}</Text> : null}
           </View>
-          <Text style={{ fontWeight: '800', fontSize: 16, color: toneColor(good ? 'good' : toneOf(st.average, pm)) }}>{n1(st.average)}</Text>
+          <Text style={{ fontWeight: '800', fontSize: 16, color: tfg(toneColor(good ? 'good' : toneOf(st.average, pm))) }}>{n1(st.average)}</Text>
           {onOpen && st.id ? <Icon name="id-card-outline" size={19} color={C.brand} style={{ marginLeft: 10 }} /> : null}
         </Pressable>
       ))}
@@ -158,22 +159,22 @@ export function LeagueRow({ rank, title, sub, value, pm, pill, pillTone, onPress
   { rank?: number; title: string; sub?: string; value: any; pm: number; pill?: string; pillTone?: string; onPress?: () => void; lead?: React.ReactNode }) {
   const medal = rank === 1 ? '#f59e0b' : rank === 2 ? '#94a3b8' : rank === 3 ? '#b45309' : '';
   return (
-    <Pressable disabled={!onPress} onPress={onPress} style={({ pressed }) => [{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+    <Pressable disabled={!onPress} onPress={onPress} style={({ pressed }) => [{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        {rank ? <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: medal || '#f1f5f9', alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
-          <Text style={{ fontWeight: '800', fontSize: 12.5, color: medal ? '#fff' : C.slate }}>{rank}</Text></View> : null}
+        {rank ? <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: tbg(medal || '#f1f5f9'), alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
+          <Text style={{ fontWeight: '800', fontSize: 12.5, color: tfg(medal ? '#fff' : C.slate) }}>{rank}</Text></View> : null}
         {lead ? <View style={{ marginRight: 10 }}>{lead}</View> : null}
         <View style={{ flex: 1 }}>
           <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{title}</Text>
           {sub ? <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 1 }} numberOfLines={2}>{sub}</Text> : null}
         </View>
-        {pill ? <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 99, backgroundColor: (toneColor(pillTone || '') || C.slate) + '1f', marginLeft: 6 }}>
-          <Text style={{ fontSize: 11.5, fontWeight: '700', color: pillTone === 'muted' ? C.muted : toneColor(pillTone || '') }}>{pill}</Text></View> : null}
-        <Text style={{ fontWeight: '800', fontSize: 16, marginLeft: 10, color: toneColor(toneOf(value, pm)) }}>{n1(value)}</Text>
+        {pill ? <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 99, backgroundColor: tbg((toneColor(pillTone || '') || C.slate) + '1f'), marginLeft: 6 }}>
+          <Text style={{ fontSize: 11.5, fontWeight: '700', color: tfg(pillTone === 'muted' ? C.muted : toneColor(pillTone || '')) }}>{pill}</Text></View> : null}
+        <Text style={{ fontWeight: '800', fontSize: 16, marginLeft: 10, color: tfg(toneColor(toneOf(value, pm))) }}>{n1(value)}</Text>
         {onPress ? <Icon name="chevron-forward" size={16} color={C.faint} style={{ marginLeft: 4 }} /> : null}
       </View>
-      <View style={{ height: 6, backgroundColor: '#eef2f7', borderRadius: 99, marginTop: 7, overflow: 'hidden' }}>
-        <View style={{ width: `${Math.max(0, Math.min(100, Number(value) || 0))}%`, height: '100%', backgroundColor: BAR[toneOf(value, pm)] }} />
+      <View style={{ height: 6, backgroundColor: tbg('#eef2f7'), borderRadius: 99, marginTop: 7, overflow: 'hidden' }}>
+        <View style={{ width: `${Math.max(0, Math.min(100, Number(value) || 0))}%`, height: '100%', backgroundColor: tbg(BAR[toneOf(value, pm)]) }} />
       </View>
     </Pressable>
   );
@@ -201,14 +202,14 @@ export function Trend({ trends, pm, showPass }: { trends: any; pm: number; showP
                 {names.map((nm) => <Text key={nm} style={{ width: 86, textAlign: 'right', fontWeight: '700', color: C.muted, fontSize: 12.5 }} numberOfLines={1}>{nm}</Text>)}
               </View>
               {trends.subjects.map((sb: any) => (
-                <View key={sb.name} style={{ flexDirection: 'row', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+                <View key={sb.name} style={{ flexDirection: 'row', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
                   <Text style={{ width: 130, color: C.ink }} numberOfLines={1}>{sb.name}</Text>
                   {sb.values.map((v: any, i: number) => {
                     const p = i > 0 ? sb.values[i - 1] : null;
                     const dl = v != null && p != null ? v - p : null;
                     return (
-                      <Text key={i} style={{ width: 86, textAlign: 'right', fontWeight: '700', color: toneColor(toneOf(v, pm)) }}>{n1(v)}
-                        {dl != null && Math.abs(dl) >= 0.5 ? <Text style={{ fontSize: 11, color: dl > 0 ? '#059669' : '#dc2626' }}> {dl > 0 ? '▲' : '▼'}{n1(Math.abs(dl))}</Text> : null}
+                      <Text key={i} style={{ width: 86, textAlign: 'right', fontWeight: '700', color: tfg(toneColor(toneOf(v, pm))) }}>{n1(v)}
+                        {dl != null && Math.abs(dl) >= 0.5 ? <Text style={{ fontSize: 11, color: tfg(dl > 0 ? '#059669' : '#dc2626') }}> {dl > 0 ? '▲' : '▼'}{n1(Math.abs(dl))}</Text> : null}
                       </Text>
                     );
                   })}
@@ -244,7 +245,7 @@ export function LineChart({ labels, series, height = 160, suffix = '', min, max 
   return (
     <View>
       <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height: height + 8, marginTop: 6 }}>
-        {[0, 0.5, 1].map((g) => <View key={g} style={{ position: 'absolute', left: 0, right: 0, top: g * height, height: 1, backgroundColor: '#eef2f7' }} />)}
+        {[0, 0.5, 1].map((g) => <View key={g} style={{ position: 'absolute', left: 0, right: 0, top: g * height, height: 1, backgroundColor: tbg('#eef2f7') }} />)}
         {w ? series.map((sr, si) => {
           const col = sr.color || SERIES[si % SERIES.length];
           const pts = sr.values.map((v, i) => (v == null ? null : { x: x(i), y: y(Number(v)), v: Number(v) }));
@@ -255,15 +256,15 @@ export function LineChart({ labels, series, height = 160, suffix = '', min, max 
                 if (!p || !q) return null;
                 const dx = q.x - p.x, dy = q.y - p.y, len = Math.sqrt(dx * dx + dy * dy);
                 return <View key={'l' + i} style={{ position: 'absolute', left: (p.x + q.x) / 2 - len / 2, top: (p.y + q.y) / 2 - 1.5, width: len, height: 3, borderRadius: 2,
-                  backgroundColor: col, transform: [{ rotate: `${Math.atan2(dy, dx)}rad` }] }} />;
+                  backgroundColor: tbg(col), transform: [{ rotate: `${Math.atan2(dy, dx)}rad` }] }} />;
               })}
               {pts.map((p, i) => p ? (dense ? (
-                <View key={'d' + i} style={{ position: 'absolute', left: p.x - 2.5, top: p.y - 2.5, width: 5, height: 5, borderRadius: 3, backgroundColor: col }} />
+                <View key={'d' + i} style={{ position: 'absolute', left: p.x - 2.5, top: p.y - 2.5, width: 5, height: 5, borderRadius: 3, backgroundColor: tbg(col) }} />
               ) : (
-                <View key={'d' + i} style={{ position: 'absolute', left: p.x - 5, top: p.y - 5, width: 10, height: 10, borderRadius: 5, backgroundColor: '#fff', borderWidth: 2.5, borderColor: col }} />
+                <View key={'d' + i} style={{ position: 'absolute', left: p.x - 5, top: p.y - 5, width: 10, height: 10, borderRadius: 5, backgroundColor: tbg('#fff'), borderWidth: 2.5, borderColor: tbd(col) }} />
               )) : null)}
               {pts.map((p, i) => p && (dense ? (i === peak(sr.values) || i === pts.length - 1) : (series.length === 1 || i === pts.length - 1)) ? (
-                <Text key={'v' + i} style={{ position: 'absolute', left: p.x - 30, width: 60, textAlign: 'center', top: p.y - 22, fontSize: 11, fontWeight: '800', color: col }}>{f1((p.v))}{suffix}</Text>
+                <Text key={'v' + i} style={{ position: 'absolute', left: p.x - 30, width: 60, textAlign: 'center', top: p.y - 22, fontSize: 11, fontWeight: '800', color: tfg(col) }}>{f1((p.v))}{suffix}</Text>
               ) : null)}
             </React.Fragment>
           );
@@ -278,7 +279,7 @@ export function LineChart({ labels, series, height = 160, suffix = '', min, max 
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 6, gap: 12 }}>
           {series.map((sr, si) => (
             <View key={si} style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: sr.color || SERIES[si % SERIES.length], marginRight: 5 }} />
+              <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: tbg(sr.color || SERIES[si % SERIES.length]), marginRight: 5 }} />
               <Text style={{ fontSize: 12, color: C.slate }}>{sr.name}</Text>
             </View>
           ))}
@@ -293,14 +294,14 @@ export function StackBar({ parts, legend = true }: { parts: { label: string; val
   const total = parts.reduce((n, p) => n + (p.value || 0), 0) || 1;
   return (
     <View>
-      <View style={{ flexDirection: 'row', height: 18, borderRadius: 99, overflow: 'hidden', backgroundColor: '#eef2f7' }}>
-        {parts.filter((p) => p.value).map((p, i) => <View key={i} style={{ width: `${(p.value / total) * 100}%`, backgroundColor: p.color }} />)}
+      <View style={{ flexDirection: 'row', height: 18, borderRadius: 99, overflow: 'hidden', backgroundColor: tbg('#eef2f7') }}>
+        {parts.filter((p) => p.value).map((p, i) => <View key={i} style={{ width: `${(p.value / total) * 100}%`, backgroundColor: tbg(p.color) }} />)}
       </View>
       {legend ? (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8, gap: 10 }}>
           {parts.map((p, i) => (
             <View key={i} style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <View style={{ width: 9, height: 9, borderRadius: 3, backgroundColor: p.color, marginRight: 5 }} />
+              <View style={{ width: 9, height: 9, borderRadius: 3, backgroundColor: tbg(p.color), marginRight: 5 }} />
               <Text style={{ fontSize: 12, color: C.slate }}>{p.label} <Text style={{ fontWeight: '700', color: C.ink }}>{p.value}</Text></Text>
             </View>
           ))}
@@ -316,7 +317,7 @@ export function Delta({ v, suffix = '', goodUp = true, small }: { v: number | nu
   const n = Number(v);
   const good = n === 0 || goodUp == null ? null : (n > 0) === goodUp;
   const col = good == null ? C.muted : good ? '#059669' : '#dc2626';
-  return <Text style={{ color: col, fontWeight: '800', fontSize: small ? 12 : 13 }}>{n > 0 ? '▲' : n < 0 ? '▼' : '•'} {f1((Math.abs(n)))}{suffix}</Text>;
+  return <Text style={{ color: tfg(col), fontWeight: '800', fontSize: small ? 12 : 13 }}>{n > 0 ? '▲' : n < 0 ? '▼' : '•'} {f1((Math.abs(n)))}{suffix}</Text>;
 }
 
 /** Two-column comparison rows (A vs B with the change). */
@@ -330,7 +331,7 @@ export function CompareRows({ rows, a, b }: { rows: { label: string; a: any; b: 
         <Text style={{ width: 66, textAlign: 'right', fontSize: 12, fontWeight: '700', color: C.muted }}>Change</Text>
       </View>
       {rows.map((r, i) => (
-        <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+        <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
           <View style={{ flex: 1 }}>
             <Text style={{ color: C.ink, fontWeight: '600' }} numberOfLines={2}>{r.label}</Text>
             {r.sub ? <Text style={{ color: C.muted, fontSize: 11.5 }} numberOfLines={2}>{r.sub}</Text> : null}
@@ -356,10 +357,10 @@ export function Table({ head, rows, first = 140, col = 74, onRow }:
           {head.map((h, i) => <Text key={i} numberOfLines={2} style={{ width: i ? col : first, textAlign: i ? 'center' : 'left', fontWeight: '700', color: C.muted, fontSize: 12 }}>{h}</Text>)}
         </View>
         {rows.map((r, ri) => (
-          <Pressable key={r.key ?? ri} disabled={!onRow} onPress={() => onRow?.(ri)} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+          <Pressable key={r.key ?? ri} disabled={!onRow} onPress={() => onRow?.(ri)} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
             {r.cells.map((c, i) => (
               <View key={i} style={{ width: i ? col : first, alignItems: i ? 'center' : 'flex-start' }}>
-                {typeof c === 'string' || typeof c === 'number' ? <Text numberOfLines={1} style={{ color: i ? C.slate : C.ink, fontWeight: i ? '600' : '700' }}>{c}</Text> : c}
+                {typeof c === 'string' || typeof c === 'number' ? <Text numberOfLines={1} style={{ color: tfg(i ? C.slate : C.ink), fontWeight: i ? '600' : '700' }}>{c}</Text> : c}
               </View>
             ))}
           </Pressable>

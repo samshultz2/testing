@@ -5,6 +5,7 @@ import { ActionMenu, Badge, Blank, Head, PageView, Search, Seg, Select, Tiles } 
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
 import { CompareRows, Cols, Delta, GRADE_COL, HBars, Insights, LeagueRow, LineChart, n1, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from './ExternalScreens';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Mock JAMB and Mock WAEC (staff side): the mocks this session, each mock's
  * results and analysis, the deep report (subjects, arms, teachers, students),
@@ -16,12 +17,12 @@ const TONE: Record<string, string> = { blue: 'n', teal: 'n', green: 'good', ambe
 const BAND: Record<string, any> = { strong: 'green', good: 'green', fair: 'amber', weak: 'rose', critical: 'rose' };
 const DIR: Record<string, string> = { up: '▲', down: '▼', flat: '•' };
 const kindOf = (url: string) => (url.startsWith('/mock-waec') ? 'waec' : 'jamb');
-const gradeParts = (dist: Record<string, number> = {}) => Object.keys(GRADE_COL).map((g) => ({ label: g, value: dist[g] || 0, color: GRADE_COL[g] }));
+const gradeParts = (dist: Record<string, number> = {}) => Object.keys(GRADE_COL).map((g) => ({ label: g, value: dist[g] || 0, color: tfg(GRADE_COL[g]) }));
 const recItems = (rec: any) => [...(rec?.management || []), ...(rec?.teachers || []), ...(rec?.students || [])];
 
 function Row({ left, sub, right, onPress, lead }: { left: string; sub?: string; right?: React.ReactNode; onPress?: () => void; lead?: React.ReactNode }) {
   return (
-    <Pressable disabled={!onPress} onPress={onPress} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+    <Pressable disabled={!onPress} onPress={onPress} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
       {lead ? <View style={{ marginRight: 10 }}>{lead}</View> : null}
       <View style={{ flex: 1 }}>
         <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{left}</Text>
@@ -80,7 +81,7 @@ export function MockHubScreen({ navigation, route }: any) {
               {kind === 'waec' ? (
                 <View style={{ marginTop: 10 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }}>With 5+ credits</Text>
-                  <LineChart labels={cmp.map((c: any, i: number) => `M${c.exam_number ?? i + 1}`)} series={[{ values: cmp.map((c: any) => c.with_5_credits_pct), color: '#10b981' }]} suffix="%" height={100} />
+                  <LineChart labels={cmp.map((c: any, i: number) => `M${c.exam_number ?? i + 1}`)} series={[{ values: cmp.map((c: any) => c.with_5_credits_pct), color: tfg('#10b981') }]} suffix="%" height={100} />
                 </View>
               ) : null}
             </Panel>
@@ -167,12 +168,12 @@ export function MockJambExamScreen({ navigation, route }: any) {
               {rows.map((r: any) => (
                 <Pressable key={r.student?.id} onPress={() => navigation.navigate('MockJambStudent', { url: r.student.progress_url })} style={({ pressed }) => [s.card, { paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <Text style={{ width: 28, fontWeight: '800', color: r.rank <= 3 ? '#f59e0b' : C.faint }}>{r.rank}</Text>
+                    <Text style={{ width: 28, fontWeight: '800', color: tfg(r.rank <= 3 ? '#f59e0b' : C.faint) }}>{r.rank}</Text>
                     <View style={{ flex: 1 }}>
                       <Text style={{ fontWeight: '700', color: C.ink }}>{r.student?.full_name}</Text>
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.student?.student_id} · {r.performance_level}</Text>
                     </View>
-                    <Text style={{ fontFamily: F.head, fontSize: 22, color: r.total_score >= 250 ? C.good : r.total_score >= 200 ? C.brand : C.bad }}>{r.total_score}</Text>
+                    <Text style={{ fontFamily: F.head, fontSize: 22, color: tfg(r.total_score >= 250 ? C.good : r.total_score >= 200 ? C.brand : C.bad) }}>{r.total_score}</Text>
                     <ActionMenu title={`${r.student?.full_name}: actions`} items={[
                       canWrite(d, 'mock_jamb_results_edit') && { icon: 'create-outline', label: 'Correct scores', onPress: () => navigation.navigate('MockJambEntry', { url: u.bulk, student: r.student.id }) },
                       { icon: 'document-outline', label: 'Result slip (PDF)', onPress: () => navigation.navigate('PdfOptions', { url: r.slip_url }) },
@@ -182,9 +183,9 @@ export function MockJambExamScreen({ navigation, route }: any) {
                   </View>
                   <View style={{ flexDirection: 'row', marginTop: 8, gap: 6 }}>
                     {(r.subjects || []).map((x: any) => (
-                      <View key={x.code || x.name} style={{ flex: 1, backgroundColor: '#f8fafc', borderRadius: 8, paddingVertical: 5, alignItems: 'center' }}>
+                      <View key={x.code || x.name} style={{ flex: 1, backgroundColor: tbg('#f8fafc'), borderRadius: 8, paddingVertical: 5, alignItems: 'center' }}>
                         <Text style={{ fontSize: 11, color: C.muted }} numberOfLines={1}>{x.code || x.name}</Text>
-                        <Text style={{ fontWeight: '800', color: (x.score || 0) >= 50 ? C.ink : C.bad }}>{x.score ?? '–'}</Text>
+                        <Text style={{ fontWeight: '800', color: tfg((x.score || 0) >= 50 ? C.ink : C.bad) }}>{x.score ?? '–'}</Text>
                       </View>
                     ))}
                   </View>
@@ -224,7 +225,7 @@ export function MockJambAnalyticsScreen({ navigation, route }: any) {
           {cmp.length ? (
             <Panel icon="trending-up" title="Average score" sub="Each mock">
               <LineChart labels={cmp.map((c: any) => c.exam?.display_name?.replace(' Mock JAMB', '') || '')} series={[{ name: 'Average', values: cmp.map((c: any) => c.average) },
-                { name: 'Highest', values: cmp.map((c: any) => c.max), color: '#10b981' }, { name: 'Lowest', values: cmp.map((c: any) => c.min), color: '#ef4444' }]} />
+                { name: 'Highest', values: cmp.map((c: any) => c.max), color: tfg('#10b981') }, { name: 'Lowest', values: cmp.map((c: any) => c.min), color: tfg('#ef4444') }]} />
             </Panel>
           ) : <Blank icon="analytics-outline" title="No mock results yet" text="Enter Mock JAMB results to compare mocks." />}
           {cmp.length ? (
@@ -271,7 +272,7 @@ export function MockJambStudentScreen({ navigation, route }: any) {
               <Table head={['Subject', ...pr.progress.map((x: any) => `M${x.exam_number}`)]} first={140} col={62}
                 rows={subjects.map((sb: any) => ({ cells: [sb, ...pr.progress.map((x: any) => {
                   const v = (x.subjects || []).find((y: any) => (y.name || y.subject) === sb)?.score;
-                  return <Text style={{ fontWeight: '800', color: v == null ? C.faint : v >= 70 ? C.good : v >= 50 ? C.ink : C.bad }}>{v ?? '–'}</Text>;
+                  return <Text style={{ fontWeight: '800', color: tfg(v == null ? C.faint : v >= 70 ? C.good : v >= 50 ? C.ink : C.bad) }}>{v ?? '–'}</Text>;
                 })] }))} />
             </Panel>
           ) : null}
@@ -386,14 +387,14 @@ export function MockWaecExamScreen({ navigation, route }: any) {
                   ...(d.stats?.subject_analysis || []).map((x: any) => x.subject).sort().map((n: string) => ({ value: `subj:${n}`, label: `Score in ${n}`, sub: 'Highest first; absent and not taken at the end' })),
                 ]} />
                 <Pressable onPress={() => setRev(!rev)} accessibilityRole="button" accessibilityLabel={rev ? 'Reverse order (on)' : 'Reverse order'}
-                  style={[s.inputWrap, { marginBottom: 12, width: 52, justifyContent: 'center', backgroundColor: rev ? '#eef2ff' : '#fff', borderColor: rev ? C.brand : C.line }]}>
-                  <Icon name="swap-vertical" size={20} color={rev ? C.brand : C.slate} />
+                  style={[s.inputWrap, { marginBottom: 12, width: 52, justifyContent: 'center', backgroundColor: tbg(rev ? '#eef2ff' : '#fff'), borderColor: tbd(rev ? C.brand : C.line) }]}>
+                  <Icon name="swap-vertical" size={20} color={tfg(rev ? C.brand : C.slate)} />
                 </Pressable>
               </View>
               {rows.map(({ r, pos }: any) => (
                 <Pressable key={r.student?.id} onPress={() => navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${r.student.id}` })} style={({ pressed }) => [s.card, { paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    {sort !== 'name' ? <Text style={{ width: 30, fontWeight: '800', color: pos != null && pos <= 3 && !rev ? '#f59e0b' : C.faint }}>{pos ?? '–'}</Text> : null}
+                    {sort !== 'name' ? <Text style={{ width: 30, fontWeight: '800', color: tfg(pos != null && pos <= 3 && !rev ? '#f59e0b' : C.faint) }}>{pos ?? '–'}</Text> : null}
                     <Avatar name={r.student?.name} size={36} />
                     <View style={{ flex: 1, marginLeft: 10 }}>
                       <Text style={{ fontWeight: '700', color: C.ink }}>{r.student?.name}</Text>
@@ -462,7 +463,7 @@ export function MockWaecAnalyticsScreen({ navigation, route }: any) {
                 onRow={(i) => navigation.navigate('MockWaecSubject', { url: `/mock-waec/exam/${e.id}/subject/${encodeURIComponent((a.subjects || Object.keys(a.subject_summary))[i])}` })}
                 rows={(a.subjects || Object.keys(a.subject_summary)).filter((sb: string) => a.subject_summary[sb]).map((sb: string) => {
                   const x = a.subject_summary[sb]; const st = a.subject_stats?.[sb] || {};
-                  return { key: sb, cells: [sb, x.sat, <Text style={{ fontWeight: '800', color: x.pass_rate >= 60 ? C.good : x.pass_rate >= 40 ? C.ink : C.bad }}>{n1(x.pass_rate)}</Text>, n1(x.avg_score), <GradeChip g={x.avg_grade} />, n1(st.std_dev), st.n ? `${st.min}–${st.max}` : '–'] };
+                  return { key: sb, cells: [sb, x.sat, <Text style={{ fontWeight: '800', color: tfg(x.pass_rate >= 60 ? C.good : x.pass_rate >= 40 ? C.ink : C.bad) }}>{n1(x.pass_rate)}</Text>, n1(x.avg_score), <GradeChip g={x.avg_grade} />, n1(st.std_dev), st.n ? `${st.min}–${st.max}` : '–'] };
                 })} />
             </Panel>
           ) : null}
@@ -538,7 +539,7 @@ export function MockWaecStudentScreen({ navigation, route }: any) {
             <Panel icon="trending-up" title="Across the mocks">
               <LineChart labels={d.chart.labels} series={[{ name: 'Credits', values: d.chart.credits }]} />
               <Text style={{ fontWeight: '700', color: C.ink, marginTop: 10 }}>Average score</Text>
-              <LineChart labels={d.chart.labels} series={[{ values: d.chart.average, color: '#10b981' }]} height={100} />
+              <LineChart labels={d.chart.labels} series={[{ values: d.chart.average, color: tfg('#10b981') }]} height={100} />
             </Panel>
           ) : null}
           {(f.failing?.length || f.borderline?.length || f.missing_core?.length) ? (
@@ -559,7 +560,7 @@ export function MockWaecStudentScreen({ navigation, route }: any) {
           {d.sittings?.length ? (
             <Panel icon="list" title="Each mock">
               {d.sittings.map((x: any) => <Row key={x.exam_id} left={x.exam} sub={`${x.exam_date} · ${x.distinctions} distinction${x.distinctions === 1 ? '' : 's'} · avg ${n1(x.average_score)}`}
-                right={<Text style={{ fontWeight: '800', color: x.has_5_incl_core ? C.good : C.ink }}>{x.credits} cr {x.d_credits != null ? <Delta v={x.d_credits} small /> : null}</Text>}
+                right={<Text style={{ fontWeight: '800', color: tfg(x.has_5_incl_core ? C.good : C.ink) }}>{x.credits} cr {x.d_credits != null ? <Delta v={x.d_credits} small /> : null}</Text>}
                 onPress={() => navigation.navigate('MockWaecExam', { url: x.exam_url })} />)}
             </Panel>
           ) : null}
@@ -590,7 +591,7 @@ export function MockWaecBroadsheetScreen({ navigation, route }: any) {
           {bs.readiness_counts ? (
             <Panel icon="flag" title="How close to 5 credits incl. English & Maths">
               <StackBar parts={[['ok', 'Qualified', '#10b981'], ['one', 'One credit short', '#84cc16'], ['two', 'Two short', '#f59e0b'], ['core', 'Needs English/Maths', '#f97316'], ['far', 'Far off', '#ef4444']]
-                .map(([k, l, c]) => ({ label: l, value: bs.readiness_counts[k] || 0, color: c }))} />
+                .map(([k, l, c]) => ({ label: l, value: bs.readiness_counts[k] || 0, color: tfg(c) }))} />
             </Panel>
           ) : null}
           {bs.prev_exam ? <Text style={{ color: C.muted, fontSize: 12 }}>Changes compare with {bs.prev_exam.display_name || bs.prev_exam.name}.</Text> : null}
@@ -599,9 +600,9 @@ export function MockWaecBroadsheetScreen({ navigation, route }: any) {
             <Table head={['Student', 'Pos', 'Cr', 'Avg', ...subs.map((x) => x.replace('Language', '').replace('Mathematics', 'Maths').trim())]} first={150} col={60}
               onRow={(i) => rows[i].student?.id && navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${rows[i].student.id}` })}
               rows={rows.map((r: any) => ({ key: r.student?.id, cells: [
-                <View><Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{nm(r)}</Text><Text style={{ fontSize: 11.5, color: r.readiness?.tone === 'good' ? C.good : r.readiness?.tone === 'bad' ? C.bad : C.muted }} numberOfLines={1}>{[r.arm, r.readiness?.label].filter(Boolean).join(' · ')}</Text></View>,
+                <View><Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{nm(r)}</Text><Text style={{ fontSize: 11.5, color: tfg(r.readiness?.tone === 'good' ? C.good : r.readiness?.tone === 'bad' ? C.bad : C.muted) }} numberOfLines={1}>{[r.arm, r.readiness?.label].filter(Boolean).join(' · ')}</Text></View>,
                 r.position ?? '–',
-                <Text style={{ fontWeight: '800', color: r.has_5_incl_core ? C.good : C.ink }}>{r.credits}{r.prev?.credits != null ? <Text style={{ fontSize: 11, color: r.credits >= r.prev.credits ? C.good : C.bad }}> {r.credits - r.prev.credits >= 0 ? '+' : ''}{r.credits - r.prev.credits}</Text> : null}</Text>, n1(r.average_score),
+                <Text style={{ fontWeight: '800', color: tfg(r.has_5_incl_core ? C.good : C.ink) }}>{r.credits}{r.prev?.credits != null ? <Text style={{ fontSize: 11, color: tfg(r.credits >= r.prev.credits ? C.good : C.bad) }}> {r.credits - r.prev.credits >= 0 ? '+' : ''}{r.credits - r.prev.credits}</Text> : null}</Text>, n1(r.average_score),
                 ...subs.map((sb) => { const c = r.cells?.[sb]; return c ? <GradeChip g={c.is_absent ? 'ABS' : c.grade} /> : <Text style={{ color: C.faint }}>·</Text>; }),
               ] }))} />
           </View>
@@ -657,7 +658,7 @@ export function MockDeepScreen({ navigation, route }: any) {
               {waec && x.borderline?.subjects?.length ? (
                 <Panel icon="flash" title="Closest to the line" sub={`If these students reach a credit: ${pct(x.borderline.rate_now)} → ${pct(x.borderline.rate_if_all)} meet the benchmark`}>
                   {x.borderline.subjects.map((b: any) => (
-                    <View key={b.subject} style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+                    <View key={b.subject} style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
                       <Text style={{ fontWeight: '800', color: C.ink }}>{b.subject} <Text style={{ color: C.muted, fontWeight: '400', fontSize: 12.5 }}>· {b.count} close · unlocks {b.unlocks}</Text></Text>
                       {b.students.map((st: any) => <Text key={st.student_id} style={{ color: C.slate, marginTop: 3 }} onPress={() => stu(st.student_id)}>{st.name}: {st.score} ({st.grade}), needs {st.need} more</Text>)}
                     </View>
@@ -699,7 +700,7 @@ export function MockDeepScreen({ navigation, route }: any) {
           {tab === 'teachers' ? (
             <Panel icon="person" title="Teachers" sub="Against the cohort average">
               {(x.teachers || []).map((t: any, i: number) => (
-                <View key={i} style={{ paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+                <View key={i} style={{ paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>{t.teacher || 'No teacher assigned'}</Text>
                     <Delta v={t.delta} />
@@ -750,7 +751,7 @@ export function MockTrendsScreen({ navigation, route }: any) {
               <Panel icon="trending-up" title="The cohort" sub={`${h.primary_label} in each mock`}>
                 <LineChart labels={labels} series={[{ values: t.cohort.map((c: any) => c.primary) }]} />
                 <Text style={{ fontWeight: '700', color: C.ink, marginTop: 10 }}>{h.secondary_label}</Text>
-                <LineChart labels={labels} series={[{ values: t.cohort.map((c: any) => c.secondary), color: '#10b981' }]} suffix="%" height={100} />
+                <LineChart labels={labels} series={[{ values: t.cohort.map((c: any) => c.secondary), color: tfg('#10b981') }]} suffix="%" height={100} />
               </Panel>
               {(t.movers?.improving?.length || t.movers?.declining?.length) ? (
                 <Panel icon="swap-vertical" title="Biggest movers">
@@ -847,7 +848,7 @@ export function MockValidationScreen({ navigation, route }: any) {
                   <Table head={['Mock', ...(v.grade_order || [])]} first={56} col={40}
                     rows={(v.grade_order || []).filter((g: string) => v.matrix[g] && Object.values(v.matrix[g]).some(Boolean)).map((g: string) => ({ key: g, cells: [<GradeChip g={g} />, ...(v.grade_order || []).map((h: string) => {
                       const n = v.matrix[g]?.[h] || 0;
-                      return <Text style={{ fontWeight: n ? '800' : '400', color: !n ? C.faint : g === h ? C.good : C.ink }}>{n || '·'}</Text>;
+                      return <Text style={{ fontWeight: n ? '800' : '400', color: tfg(!n ? C.faint : g === h ? C.good : C.ink) }}>{n || '·'}</Text>;
                     })] }))} />
                 </Panel>
               ) : null}
@@ -866,8 +867,8 @@ export function MockValidationScreen({ navigation, route }: any) {
 /** A 2×2 table of predicted vs real outcomes. */
 function Confusion({ tp, fp, fn, tn, pos, neg, only2 }: { tp: number; fp: number; fn: number; tn?: number; pos: string; neg: string; only2?: boolean }) {
   const cell = (n: any, good: boolean, label: string) => (
-    <View style={{ flex: 1, padding: 10, borderRadius: 10, backgroundColor: good ? '#ecfdf5' : '#fef2f2', alignItems: 'center' }}>
-      <Text style={{ fontSize: 22, fontWeight: '800', color: good ? C.good : C.bad }}>{n ?? '–'}</Text>
+    <View style={{ flex: 1, padding: 10, borderRadius: 10, backgroundColor: tbg(good ? '#ecfdf5' : '#fef2f2'), alignItems: 'center' }}>
+      <Text style={{ fontSize: 22, fontWeight: '800', color: tfg(good ? C.good : C.bad) }}>{n ?? '–'}</Text>
       <Text style={{ fontSize: 11.5, color: C.slate, textAlign: 'center' }}>{label}</Text>
     </View>
   );
@@ -893,7 +894,7 @@ function Scatter({ pts, xl, yl, min, max }: { pts: { x: number; y: number; label
             {Array.from({ length: 24 }).map((_, i) => { const v = lo + ((hi - lo) * i) / 23; return <View key={'d' + i} style={{ position: 'absolute', left: sx(v) - 1, top: sy(v) - 1, width: 2, height: 2, borderRadius: 1, backgroundColor: C.faint }} />; })}
             {pts.map((p, i) => (
               <Pressable key={i} onPress={() => setSel(sel === i ? null : i)} hitSlop={6}
-                style={{ position: 'absolute', left: sx(p.x) - 6, top: sy(p.y) - 6, width: 12, height: 12, borderRadius: 6, backgroundColor: p.y >= p.x ? C.good : C.bad, opacity: sel == null || sel === i ? 0.85 : 0.3 }} />
+                style={{ position: 'absolute', left: sx(p.x) - 6, top: sy(p.y) - 6, width: 12, height: 12, borderRadius: 6, backgroundColor: tbg(p.y >= p.x ? C.good : C.bad), opacity: sel == null || sel === i ? 0.85 : 0.3 }} />
             ))}
           </>
         ) : null}
@@ -935,12 +936,12 @@ export function MockItemsScreen({ route }: any) {
           <Tiles items={(x.kpis || []).map((k: any) => ({ label: k.label, value: k.value, sub: k.sub, tone: TONE[k.tone] || '' }))} />
           {dist.difficulty?.length ? (
             <Panel icon="speedometer" title="How hard was the paper?" sub="Share of students who got each question right — most should be 30–85%">
-              <StackBar parts={dist.difficulty.map((b: any) => ({ label: b.band, value: b.count, color: b.key === 'hard' ? '#ef4444' : b.key === 'ideal' ? '#10b981' : '#94a3b8' }))} />
+              <StackBar parts={dist.difficulty.map((b: any) => ({ label: b.band, value: b.count, color: tfg(b.key === 'hard' ? '#ef4444' : b.key === 'ideal' ? '#10b981' : '#94a3b8') }))} />
             </Panel>
           ) : null}
           {dist.discrimination?.length ? (
             <Panel icon="scale" title="Do questions separate strong from weak?" sub="Top vs bottom 27% of scorers. Negative usually means a wrong answer key">
-              <StackBar parts={dist.discrimination.map((b: any) => ({ label: b.band, value: b.count, color: ICOL(b.key) }))} />
+              <StackBar parts={dist.discrimination.map((b: any) => ({ label: b.band, value: b.count, color: tfg(ICOL(b.key)) }))} />
             </Panel>
           ) : null}
           {x.subject_mastery?.length ? <Panel icon="book" title="Subject mastery" sub="Weakest first"><HBars rows={x.subject_mastery} pctSign pm={50} label={(r: any) => r.subject} value={(r: any) => r.mastery ?? 0} sub={(r: any) => `${r.items} questions · ${r.correct}/${r.served} correct`} /></Panel> : null}
@@ -962,7 +963,7 @@ export function MockItemsScreen({ route }: any) {
 function ItemCard({ it }: { it: any }) {
   const [open, setOpen] = useState(false);
   return (
-    <Pressable onPress={() => setOpen(!open)} style={[s.card, it.needs_review && { borderLeftWidth: 4, borderLeftColor: it.disc_band === 'negative' ? C.bad : '#f59e0b' }]}>
+    <Pressable onPress={() => setOpen(!open)} style={[s.card, it.needs_review && { borderLeftWidth: 4, borderLeftColor: tbd(it.disc_band === 'negative' ? C.bad : '#f59e0b') }]}>
       <Text style={{ color: C.ink, lineHeight: 20 }} numberOfLines={open ? undefined : 3}>{plainQ(it.text)}</Text>
       <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>{[it.subject, it.topic, it.subtopic, `key ${it.correct_option}`].filter(Boolean).join(' · ')}</Text>
       <View style={{ flexDirection: 'row', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
@@ -974,18 +975,18 @@ function ItemCard({ it }: { it: any }) {
         <View style={{ marginTop: 10 }}>
           {(it.distractors || []).map((o: any) => (
             <View key={o.letter} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4 }}>
-              <Text style={{ width: 18, fontWeight: '800', color: o.is_correct ? C.good : C.slate }}>{o.letter}</Text>
+              <Text style={{ width: 18, fontWeight: '800', color: tfg(o.is_correct ? C.good : C.slate) }}>{o.letter}</Text>
               <View style={{ flex: 1 }}>
-                <Text style={{ color: o.is_correct ? C.good : C.ink, fontWeight: o.is_correct ? '700' : '400', fontSize: 13 }} numberOfLines={2}>{plainQ(o.text)}{o.is_correct ? '  ✓' : ''}</Text>
-                <View style={{ height: 6, backgroundColor: '#f1f5f9', borderRadius: 3, marginTop: 3 }}>
-                  <View style={{ height: 6, borderRadius: 3, width: `${Math.max(o.pct || 0, 2)}%`, backgroundColor: o.is_correct ? '#10b981' : (o.pct || 0) >= 25 ? '#ef4444' : '#cbd5e1' }} />
+                <Text style={{ color: tfg(o.is_correct ? C.good : C.ink), fontWeight: o.is_correct ? '700' : '400', fontSize: 13 }} numberOfLines={2}>{plainQ(o.text)}{o.is_correct ? '  ✓' : ''}</Text>
+                <View style={{ height: 6, backgroundColor: tbg('#f1f5f9'), borderRadius: 3, marginTop: 3 }}>
+                  <View style={{ height: 6, borderRadius: 3, width: `${Math.max(o.pct || 0, 2)}%`, backgroundColor: tbg(o.is_correct ? '#10b981' : (o.pct || 0) >= 25 ? '#ef4444' : '#cbd5e1') }} />
                 </View>
               </View>
               <Text style={{ width: 40, textAlign: 'right', color: C.slate, fontSize: 12 }}>{o.pct ?? 0}%</Text>
             </View>
           ))}
           <Text style={{ color: C.muted, fontSize: 12, marginTop: 6 }}>{it.diff_label} · {it.disc_label} discrimination · {it.served} served · {it.blank} left blank</Text>
-          {(it.flags || []).map((f: any, i: number) => <Text key={i} style={{ color: f[0] === 'bad' ? C.bad : '#b45309', fontSize: 12.5, marginTop: 4 }}>• {f[1]}</Text>)}
+          {(it.flags || []).map((f: any, i: number) => <Text key={i} style={{ color: tfg(f[0] === 'bad' ? C.bad : '#b45309'), fontSize: 12.5, marginTop: 4 }}>• {f[1]}</Text>)}
         </View>
       ) : null}
     </Pressable>

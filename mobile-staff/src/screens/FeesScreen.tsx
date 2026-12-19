@@ -4,6 +4,7 @@ import { api, Form } from '../api';
 import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
 import { Button, C, Card, Choices, Empty, ErrorBox, Field, Group, Loading, naira, Pill, Row, Screen, Section, Stats, Text } from '../ui';
+import { tbg, tfg, tbd } from '../theme';
 
 export default function FeesScreen({ navigation }: any) {
   const [q, setQ] = useState('');
@@ -92,9 +93,9 @@ export function FeeStudentScreen({ route }: any) {
           <Section title="Fee items" />
           <Card style={{ paddingVertical: 4 }}>
             {b.lines.map((l: any, i: number) => (
-              <View key={l.id} style={{ flexDirection: 'row', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+              <View key={l.id} style={{ flexDirection: 'row', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                 <Text style={{ flex: 1, color: C.ink }}>{l.name}</Text>
-                <Text style={{ color: l.left > 0 ? C.warn : C.good, fontWeight: '600' }}>{l.left > 0 ? naira(l.left) + ' left' : 'paid'}</Text>
+                <Text style={{ color: tfg(l.left > 0 ? C.warn : C.good), fontWeight: '600' }}>{l.left > 0 ? naira(l.left) + ' left' : 'paid'}</Text>
               </View>
             ))}
             {b.discount ? <Text style={{ color: C.muted, fontSize: 13, paddingVertical: 8 }}>Discount: {naira(b.discount)}</Text> : null}

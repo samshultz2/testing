@@ -7,6 +7,7 @@ import { Button, C, F, Icon, IconName, s, Text } from '../../ui';
 import { HBars, Panel } from '../results/charts';
 import { hueOf } from './ClassTimetableScreens';
 import { Pill, useRefocus, useRun } from './HrScreens';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* The timetable generator: the JSS / SSS hub with its setup checklist,
  * generating (fast or best-fit), the generated timetables (view a class's
@@ -54,9 +55,9 @@ export function GenWeek({ grid, ppd, breakAfter, line, onPeriod, day: d0 }:
           const on = day === i;
           return (
             <Pressable key={n} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`${n}, ${pl(c, 'period')}`} onPress={() => setDay(i)}
-              style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-              <Text style={{ fontWeight: '800', color: on ? '#fff' : C.ink }}>{n}</Text>
-              <Text style={{ fontSize: 11.5, color: on ? '#e0e7ff' : C.muted }}>{c}/{periods.length}</Text>
+              style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+              <Text style={{ fontWeight: '800', color: tfg(on ? '#fff' : C.ink) }}>{n}</Text>
+              <Text style={{ fontSize: 11.5, color: tfg(on ? '#e0e7ff' : C.muted) }}>{c}/{periods.length}</Text>
             </Pressable>
           );
         })}
@@ -69,11 +70,11 @@ export function GenWeek({ grid, ppd, breakAfter, line, onPeriod, day: d0 }:
             <React.Fragment key={p}>
               <Pressable disabled={!onPeriod} onPress={() => onPeriod?.(day, p)} accessibilityRole={onPeriod ? 'button' : undefined}
                 accessibilityLabel={`Period ${p}: ${l ? l.title : 'Free'}`}
-                style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+                style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
                 <Text style={{ width: 34, color: C.muted, fontWeight: '700' }}>P{p}</Text>
-                <View style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, marginRight: 10, backgroundColor: l ? hueOf(l.key ?? e.subject_id) : '#e2e8f0' }} />
+                <View style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, marginRight: 10, backgroundColor: tbg(l ? hueOf(l.key ?? e.subject_id) : '#e2e8f0') }} />
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: l ? C.ink : C.faint, fontWeight: l ? '700' : '400' }}>{l ? l.title : onPeriod ? 'Free — tap to set' : 'Free'}</Text>
+                  <Text style={{ color: tfg(l ? C.ink : C.faint), fontWeight: l ? '700' : '400' }}>{l ? l.title : onPeriod ? 'Free — tap to set' : 'Free'}</Text>
                   {l?.sub ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{l.sub}</Text> : null}
                 </View>
                 {e?.is_locked ? <Icon name="lock-closed" size={14} color={C.muted} style={{ marginLeft: 6 }} /> : null}
@@ -81,7 +82,7 @@ export function GenWeek({ grid, ppd, breakAfter, line, onPeriod, day: d0 }:
                 {onPeriod ? <Icon name="chevron-forward" size={16} color={C.faint} style={{ marginLeft: 4 }} /> : null}
               </Pressable>
               {p === breakAfter ? (
-                <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                   <Icon name="cafe-outline" size={15} color={C.faint} style={{ marginLeft: 8 }} />
                   <Text style={{ marginLeft: 8, color: C.muted, fontStyle: 'italic' }}>Break</Text>
                 </View>
@@ -172,14 +173,14 @@ export function GenHomeScreen({ navigation, route }: any) {
             </Pressable>
           ) : null}
           <Panel icon="list" title="Setup" sub={`${d.done} of ${d.required} steps done`}>
-            <View style={{ height: 8, backgroundColor: '#eef2f7', borderRadius: 99, overflow: 'hidden', marginBottom: 8 }}>
-              <View style={{ width: `${Math.round((d.done / Math.max(1, d.required)) * 100)}%`, height: '100%', backgroundColor: '#10b981', borderRadius: 99 }} />
+            <View style={{ height: 8, backgroundColor: tbg('#eef2f7'), borderRadius: 99, overflow: 'hidden', marginBottom: 8 }}>
+              <View style={{ width: `${Math.round((d.done / Math.max(1, d.required)) * 100)}%`, height: '100%', backgroundColor: tbg('#10b981'), borderRadius: 99 }} />
             </View>
             {steps.map((x: any, i: number) => (
               <Pressable key={i} onPress={() => go(x.url)} accessibilityRole="button"
-                style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+                style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
                 <Icon name={x.done ? 'checkmark-circle' : x.optional ? 'ellipse-outline' : 'alert-circle'} size={20}
-                  color={x.done ? '#10b981' : x.optional ? C.faint : '#f59e0b'} style={{ marginRight: 10 }} />
+                  color={tfg(x.done ? '#10b981' : x.optional ? C.faint : '#f59e0b')} style={{ marginRight: 10 }} />
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '600', color: C.ink }}>{x.title}{x.optional ? <Text style={{ color: C.faint, fontWeight: '400' }}>  optional</Text> : null}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.detail}</Text>
@@ -227,7 +228,7 @@ export function GenGenerateScreen({ navigation, route }: any) {
           {banner}
           {[...errors, ...warns].map((x: any, i: number) => (
             <Pressable key={i} onPress={() => openUrl(navigation, gl(x.url, d.level), x.cta)}
-              style={[s.card, { flexDirection: 'row', alignItems: 'center', borderLeftWidth: 4, borderLeftColor: x.type === 'error' ? '#ef4444' : '#f59e0b' }]}>
+              style={[s.card, { flexDirection: 'row', alignItems: 'center', borderLeftWidth: 4, borderLeftColor: tbd(x.type === 'error' ? '#ef4444' : '#f59e0b') }]}>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontWeight: '700', color: C.ink }}>{x.msg}</Text>
                 {x.hint ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.hint}</Text> : null}
@@ -256,8 +257,8 @@ export function GenGenerateScreen({ navigation, route }: any) {
                   const on = (limit ?? d.solver_cap) === t.value;
                   return (
                     <Pressable key={t.value} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => setLimit(t.value)}
-                      style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-                      <Text style={{ color: on ? '#fff' : C.ink, fontWeight: '700' }}>{t.label}{t.best ? ' (best)' : ''}</Text>
+                      style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+                      <Text style={{ color: tfg(on ? '#fff' : C.ink), fontWeight: '700' }}>{t.label}{t.best ? ' (best)' : ''}</Text>
                     </Pressable>
                   );
                 })}
@@ -303,8 +304,8 @@ export function GenResultsScreen({ navigation, route }: any) {
           return (
             <Pressable key={b.batch_id} accessibilityRole="button"
               onPress={() => picking ? setPicking(on ? picking.filter((x) => x !== b.batch_id) : [...picking, b.batch_id]) : navigation.navigate('GenBatch', { url: gl(`${G}/results/${b.batch_id}`, d.level) })}
-              style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center' }, live && { borderWidth: 1.5, borderColor: '#10b981' }, pressed && { opacity: 0.7 }]}>
-              {picking ? <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
+              style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center' }, live && { borderWidth: 1.5, borderColor: tbd('#10b981') }, pressed && { opacity: 0.7 }]}>
+              {picking ? <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 10 }} /> : null}
               <View style={{ flex: 1 }}>
                 <Text style={{ fontWeight: '700', color: C.ink }}>{when(b.generated_at)}</Text>
                 <Text style={{ color: C.muted, fontSize: 12.5 }}>{pl(b.class_count, 'class arm')} · #{b.batch_id}{i === 0 ? ' · newest' : ''}</Text>
@@ -371,14 +372,14 @@ export function GenBatchScreen({ navigation, route }: any) {
                   const t = d.timetables[x];
                   return (
                     <Pressable key={x} onPress={() => setArm(x)} accessibilityRole="tab" accessibilityState={{ selected: on }}
-                      style={{ paddingHorizontal: 13, paddingVertical: 8, borderRadius: 99, marginRight: 8, backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-                      <Text style={{ color: on ? '#fff' : C.ink, fontWeight: '700' }}>{t.class_name} {t.arm_name}</Text>
+                      style={{ paddingHorizontal: 13, paddingVertical: 8, borderRadius: 99, marginRight: 8, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+                      <Text style={{ color: tfg(on ? '#fff' : C.ink), fontWeight: '700' }}>{t.class_name} {t.arm_name}</Text>
                     </Pressable>
                   );
                 })}
               </ScrollView>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
-                <Text style={{ flex: 1, color: filled < total ? '#b45309' : '#047857', fontWeight: '700' }}>
+                <Text style={{ flex: 1, color: tfg(filled < total ? '#b45309' : '#047857'), fontWeight: '700' }}>
                   {filled}/{total} periods filled{filled < total ? ` · ${total - filled} empty` : ''}
                 </Text>
                 {manage ? <Button kind="soft" icon="create-outline" title="Edit" onPress={() => navigation.navigate('GenEdit', {
@@ -473,8 +474,8 @@ export function GenEditScreen({ navigation, route }: any) {
                     return (
                       <Pressable key={String(x.id)} accessibilityRole="radio" accessibilityState={{ checked: on }}
                         onPress={() => set(k, { s: String(x.id), t: x.id ? (pc.s === String(x.id) ? pc.t : usual[String(x.id)] || '') : '', l: x.id ? pc.l : false })}
-                        style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: on ? (x.id ? hueOf(x.id) : C.slate) : '#fff', borderWidth: 1, borderColor: on ? 'transparent' : C.line }}>
-                        <Text style={{ color: on ? '#fff' : C.ink, fontWeight: '700' }}>{x.short_name || x.name}</Text>
+                        style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(on ? (x.id ? hueOf(x.id) : C.slate) : '#fff'), borderWidth: 1, borderColor: tbd(on ? 'transparent' : C.line) }}>
+                        <Text style={{ color: tfg(on ? '#fff' : C.ink), fontWeight: '700' }}>{x.short_name || x.name}</Text>
                       </Pressable>
                     );
                   })}
@@ -532,9 +533,9 @@ export function GenReportsScreen({ navigation, route }: any) {
               const on = tab === k;
               return (
                 <Pressable key={k} onPress={() => setTab(k)} accessibilityRole="tab" accessibilityState={{ selected: on }}
-                  style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99, marginRight: 8, backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-                  <Icon name={icon} size={14} color={on ? '#fff' : C.muted} style={{ marginRight: 5 }} />
-                  <Text style={{ color: on ? '#fff' : C.ink, fontWeight: '700' }}>{label}</Text>
+                  style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99, marginRight: 8, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+                  <Icon name={icon} size={14} color={tfg(on ? '#fff' : C.muted)} style={{ marginRight: 5 }} />
+                  <Text style={{ color: tfg(on ? '#fff' : C.ink), fontWeight: '700' }}>{label}</Text>
                 </Pressable>
               );
             })}
@@ -554,7 +555,7 @@ export function GenReportsScreen({ navigation, route }: any) {
           {tab === 'clashes' && r.data ? (
             !x.clashes?.length ? <Blank icon="checkmark-circle-outline" title="No clashes" text="No teacher is in two places at once." /> :
               x.clashes.map((c: any, i: number) => (
-                <View key={i} style={[s.card, { borderLeftWidth: 4, borderLeftColor: '#ef4444' }]}>
+                <View key={i} style={[s.card, { borderLeftWidth: 4, borderLeftColor: tbd('#ef4444') }]}>
                   <Text style={{ fontWeight: '700', color: C.ink }}>{tName(c.teacher) || 'Teacher'}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 4 }}>{c.day} · Period {c.period}</Text>
                   {(c.entries || []).map((e: any, j: number) => <Text key={j} style={{ color: C.ink }}>• {e.class}{e.subject ? ` — ${e.subject}` : ''}</Text>)}
@@ -565,10 +566,10 @@ export function GenReportsScreen({ navigation, route }: any) {
             !x.rows?.length || !x.grand_total ? <Blank icon="checkmark-circle-outline" title="No empty periods" text="Every period of every class is filled." /> : (
               <Panel icon="remove-circle" title={`${x.grand_total} empty periods`} sub="By class arm, Monday to Friday">
                 {x.rows.map((row: any, i: number) => (
-                  <View key={i} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                  <View key={i} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                     <View style={{ flexDirection: 'row' }}>
                       <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>{row.class} {row.arm}</Text>
-                      <Text style={{ fontWeight: '800', color: row.total ? '#b45309' : '#047857' }}>{row.total}</Text>
+                      <Text style={{ fontWeight: '800', color: tfg(row.total ? '#b45309' : '#047857') }}>{row.total}</Text>
                     </View>
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{row.per_day.map((n: number, j: number) => `${DAY[j]} ${n}`).join(' · ')}</Text>
                     {row.gaps?.length ? <Text style={{ color: C.faint, fontSize: 12 }} numberOfLines={2}>
@@ -586,7 +587,7 @@ export function GenReportsScreen({ navigation, route }: any) {
                 <HBars rows={rows} max="auto" label={(w: any) => tName(w.teacher)} value={(w: any) => w.total}
                   sub={(w: any) => `(${w.teacher?.max_periods_per_week ?? '–'}) · ${(w.classes || []).length} classes`} />
                 {rows.filter((w) => w.teacher?.max_periods_per_week && w.total > w.teacher.max_periods_per_week).map((w, i) => (
-                  <Text key={i} style={{ color: '#b91c1c', marginTop: 4 }}>{tName(w.teacher)} is over the weekly limit.</Text>
+                  <Text key={i} style={{ color: tfg('#b91c1c'), marginTop: 4 }}>{tName(w.teacher)} is over the weekly limit.</Text>
                 ))}
               </Panel>
             );
@@ -596,7 +597,7 @@ export function GenReportsScreen({ navigation, route }: any) {
             const names: Record<string, string> = Object.fromEntries((ch.subjects || []).map((s2: any) => [String(s2.id), s2.short_name || s2.name]));
             return (
               <>
-                <Text style={{ color: ch.off ? '#b45309' : '#047857', fontWeight: '700', marginBottom: 8 }}>
+                <Text style={{ color: tfg(ch.off ? '#b45309' : '#047857'), fontWeight: '700', marginBottom: 8 }}>
                   {ch.off ? `${pl(ch.off, 'subject')} not getting the periods set for them` : 'Every subject has the periods set for it.'}
                 </Text>
                 {(ch.arms || []).map((a: any, i: number) => (
@@ -605,9 +606,9 @@ export function GenReportsScreen({ navigation, route }: any) {
                       const [want, got] = v || [];
                       const bad = want != null && got !== want;
                       return (
-                        <View key={sid} style={{ flexDirection: 'row', paddingVertical: 5, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                        <View key={sid} style={{ flexDirection: 'row', paddingVertical: 5, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                           <Text style={{ flex: 1, color: C.ink }}>{names[sid] || `Subject ${sid}`}</Text>
-                          <Text style={{ fontWeight: '700', color: bad ? '#b91c1c' : C.ink }}>{got ?? 0}{want != null ? ` / ${want}` : ''}</Text>
+                          <Text style={{ fontWeight: '700', color: tfg(bad ? '#b91c1c' : C.ink) }}>{got ?? 0}{want != null ? ` / ${want}` : ''}</Text>
                         </View>
                       );
                     })}
@@ -621,7 +622,7 @@ export function GenReportsScreen({ navigation, route }: any) {
               x.summary.map((t: any, i: number) => (
                 <Panel key={i} icon="person" title={tName(t.teacher)} sub={`${pl(t.total || 0, 'period')} a week`}>
                   {(t.lines || []).map((l: any, j: number) => (
-                    <Text key={j} style={{ color: l.missing ? '#b45309' : C.ink, paddingVertical: 2 }}>• {l.text}</Text>
+                    <Text key={j} style={{ color: tfg(l.missing ? '#b45309' : C.ink), paddingVertical: 2 }}>• {l.text}</Text>
                   ))}
                 </Panel>
               ))
@@ -700,10 +701,10 @@ export function GenMasterScreen({ navigation, route }: any) {
                   return (
                     <React.Fragment key={pp}>
                       <Pressable onPress={() => q({ period: pp })} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`Period ${pp}`}
-                        style={{ width: 46, alignItems: 'center', paddingVertical: 8, borderRadius: 12, marginRight: 6, backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-                        <Text style={{ fontWeight: '800', color: on ? '#fff' : C.ink }}>P{pp}</Text>
+                        style={{ width: 46, alignItems: 'center', paddingVertical: 8, borderRadius: 12, marginRight: 6, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+                        <Text style={{ fontWeight: '800', color: tfg(on ? '#fff' : C.ink) }}>P{pp}</Text>
                       </Pressable>
-                      {pp === d.break_after_period ? <View style={{ width: 2, backgroundColor: '#e2e8f0', marginRight: 6, borderRadius: 1 }} /> : null}
+                      {pp === d.break_after_period ? <View style={{ width: 2, backgroundColor: tbg('#e2e8f0'), marginRight: 6, borderRadius: 1 }} /> : null}
                     </React.Fragment>
                   );
                 })}
@@ -712,11 +713,11 @@ export function GenMasterScreen({ navigation, route }: any) {
                 {(d.batch_arms || []).map((a: any, i: number) => {
                   const r2: any = busy.get(`${a.class_name}|${a.arm_name}`);
                   return (
-                    <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                    <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                       <Text style={{ width: 96, fontWeight: '700', color: C.ink }}>{a.class_name} {a.arm_name}</Text>
-                      <View style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, marginRight: 10, backgroundColor: r2 ? hueOf(r2.subject.length) : '#e2e8f0' }} />
+                      <View style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, marginRight: 10, backgroundColor: tbg(r2 ? hueOf(r2.subject.length) : '#e2e8f0') }} />
                       <View style={{ flex: 1 }}>
-                        <Text style={{ color: r2 ? C.ink : C.faint, fontWeight: r2 ? '600' : '400' }}>{r2 ? r2.subject : 'Free'}</Text>
+                        <Text style={{ color: tfg(r2 ? C.ink : C.faint), fontWeight: r2 ? '600' : '400' }}>{r2 ? r2.subject : 'Free'}</Text>
                         {r2 ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{r2.teacher}</Text> : null}
                       </View>
                     </View>

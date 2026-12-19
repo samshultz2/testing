@@ -10,6 +10,7 @@ import { ActionMenu, Badge, Banner, Blank, Check, Head, Meter, PageView, SaveBar
 import { Button, C, Field, Icon, s, Text } from '../../ui';
 import { HBars, Panel } from '../results/charts';
 import { plain } from './CbtScreens';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* The Mock JAMB question bank: the past and practice questions every mock
  * draws from by JAMB's blueprint — browse and filter, write and edit,
@@ -32,9 +33,9 @@ function Chips({ items, value, onChange }: { items: { value: any; label: string;
       {items.map((it) => {
         const on = String(it.value ?? '') === String(value ?? '');
         return (
-          <Pressable key={String(it.value)} onPress={() => onChange(it.value)} style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-            <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '600' }}>{it.label}</Text>
-            {it.count != null ? <Text style={{ color: on ? '#e0e7ff' : C.muted, fontSize: 12, marginLeft: 5 }}>{it.count}</Text> : null}
+          <Pressable key={String(it.value)} onPress={() => onChange(it.value)} style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '600' }}>{it.label}</Text>
+            {it.count != null ? <Text style={{ color: tfg(on ? '#e0e7ff' : C.muted), fontSize: 12, marginLeft: 5 }}>{it.count}</Text> : null}
           </Pressable>
         );
       })}
@@ -70,11 +71,11 @@ function QList({ qs, start = 0, sel, onTap, meta }: { qs: any[]; start?: number;
         const on = sel?.includes(q.id);
         return (
           <Pressable key={q.id} onPress={() => onTap(q.id)} style={({ pressed }) => [s.card, { flexDirection: 'row' }, on && { borderWidth: 2, borderColor: C.brand }, pressed && { opacity: 0.75 }]}>
-            {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={on ? C.brand : C.faint} style={{ marginRight: 8 }} /> : null}
+            {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 8 }} /> : null}
             <Text style={{ fontWeight: '800', color: C.brand, marginRight: 8 }}>{start + i + 1}.</Text>
             <View style={{ flex: 1 }}>
               <Text style={{ color: C.ink }}>{plain(q.question_text)}</Text>
-              {opts(q).map((o) => <Text key={o.L} style={{ color: o.ok ? C.good : C.slate, fontWeight: o.ok ? '700' : '400', marginTop: 2 }}>{o.L}. {plain(o.html)}</Text>)}
+              {opts(q).map((o) => <Text key={o.L} style={{ color: tfg(o.ok ? C.good : C.slate), fontWeight: o.ok ? '700' : '400', marginTop: 2 }}>{o.L}. {plain(o.html)}</Text>)}
               <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 4 }}>{meta(q)}</Text>
             </View>
           </Pressable>
@@ -93,11 +94,11 @@ function QSheet({ q, onClose, onEdit, onDelete, extra }: { q: any; onClose: () =
           <Text style={{ color: C.ink, fontSize: 15, lineHeight: 21, marginBottom: 10 }}>{plain(q.question_text)}</Text>
           {q.question_type === 'theory' ? <Text style={{ color: C.slate }}>Model answer: {plain(q.answer_text) || '—'}</Text> : opts(q).map((o) => (
             <View key={o.L} style={{ flexDirection: 'row', paddingVertical: 4 }}>
-              <Text style={{ width: 22, fontWeight: '800', color: o.ok ? C.good : C.muted }}>{o.L}</Text>
-              <Text style={{ flex: 1, color: o.ok ? C.good : C.ink, fontWeight: o.ok ? '700' : '400' }}>{plain(o.html)}</Text>
+              <Text style={{ width: 22, fontWeight: '800', color: tfg(o.ok ? C.good : C.muted) }}>{o.L}</Text>
+              <Text style={{ flex: 1, color: tfg(o.ok ? C.good : C.ink), fontWeight: o.ok ? '700' : '400' }}>{plain(o.html)}</Text>
             </View>
           ))}
-          {q.explanation ? <View style={{ backgroundColor: '#f8fafc', borderRadius: 10, padding: 10, marginTop: 10 }}><Text style={{ color: C.slate, lineHeight: 19 }}>{plain(q.explanation)}</Text></View> : null}
+          {q.explanation ? <View style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 10, padding: 10, marginTop: 10 }}><Text style={{ color: C.slate, lineHeight: 19 }}>{plain(q.explanation)}</Text></View> : null}
           <Text style={{ color: C.muted, marginTop: 10 }}>{[q.subject_name, q.topic, q.subtopic, q.syllabus_item_code, q.exam_body, q.exam_year, q.difficulty, q.source && `from ${q.source}`].filter(Boolean).join(' · ')}</Text>
           {extra}
           <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>
@@ -185,7 +186,7 @@ export function MockBankScreen({ navigation, route }: any) {
           {cov ? (
             <Pressable onPress={() => setShowCov(!showCov)} style={s.card}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Icon name={short ? 'alert-circle' : 'checkmark-circle'} size={20} color={short ? C.warn : C.good} style={{ marginRight: 8 }} />
+                <Icon name={short ? 'alert-circle' : 'checkmark-circle'} size={20} color={tfg(short ? C.warn : C.good)} style={{ marginRight: 8 }} />
                 <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>{short ? `${short} section${short === 1 ? '' : 's'} short for a full mock` : 'Enough questions for a full mock'}</Text>
                 <Icon name={showCov ? 'chevron-up' : 'chevron-down'} size={18} color={C.muted} />
               </View>
@@ -194,9 +195,9 @@ export function MockBankScreen({ navigation, route }: any) {
                 <Pressable key={r.section} onPress={() => p.go({ section: r.section, page: 1 })} style={{ marginTop: 10 }}>
                   <View style={{ flexDirection: 'row' }}>
                     <Text style={{ flex: 1, color: C.slate }}>{r.label}</Text>
-                    <Text style={{ fontWeight: '700', color: r.have >= r.need ? C.good : C.warn }}>{r.have} / {r.need}{r.passage ? ' passages' : ''}</Text>
+                    <Text style={{ fontWeight: '700', color: tfg(r.have >= r.need ? C.good : C.warn) }}>{r.have} / {r.need}{r.passage ? ' passages' : ''}</Text>
                   </View>
-                  <View style={{ marginTop: 4 }}><Meter value={Math.min(r.have, r.need)} max={r.need || 1} color={r.have >= r.need ? C.good : C.warn} /></View>
+                  <View style={{ marginTop: 4 }}><Meter value={Math.min(r.have, r.need)} max={r.need || 1} color={tfg(r.have >= r.need ? C.good : C.warn)} /></View>
                 </Pressable>
               )) : null}
             </Pressable>
@@ -224,7 +225,7 @@ export function MockBankScreen({ navigation, route }: any) {
           ) : null}
           {(d.passages || []).map((x: any) => (
             <View key={x.p.id} style={{ marginBottom: 6 }}>
-              <View style={[s.card, { backgroundColor: '#f8fafc' }]}>
+              <View style={[s.card, { backgroundColor: tbg('#f8fafc') }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
                   <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>{x.p.title || secLabel[x.p.section] || 'Passage'}</Text>
                   <ActionMenu title="Passage" items={[
@@ -323,7 +324,7 @@ export function MockBankSyllabusScreen({ navigation, route }: any) {
                   {years.map(([y, v]) => (
                     <View key={y} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 5 }}>
                       <Text style={{ width: 56, color: C.slate, fontWeight: '600' }}>{y}</Text>
-                      <View style={{ flex: 1, marginRight: 10 }}><Meter value={v.coded} max={v.total || 1} color={v.coded >= v.total ? C.good : C.brand} /></View>
+                      <View style={{ flex: 1, marginRight: 10 }}><Meter value={v.coded} max={v.total || 1} color={tfg(v.coded >= v.total ? C.good : C.brand)} /></View>
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{v.coded}/{v.total}</Text>
                     </View>
                   ))}
@@ -353,7 +354,7 @@ export function MockBankSyllabusScreen({ navigation, route }: any) {
                               <Text style={{ fontWeight: '700', color: C.ink }}>{t.name}</Text>
                               <Text style={{ color: C.muted, fontSize: 12 }}>{t.code} · {t.items?.length || 0} items</Text>
                             </View>
-                            <Text style={{ fontWeight: '700', color: t.banked ? C.brand : C.faint }}>{t.banked}</Text>
+                            <Text style={{ fontWeight: '700', color: tfg(t.banked ? C.brand : C.faint) }}>{t.banked}</Text>
                           </Pressable>
                           {isOpen ? (t.items || []).map((it: any) => (
                             <Pressable key={it.code} onPress={() => navigation.navigate('MockBank', { url: withQuery(M + '/bank', { subject_id: d.subject_id, topic: t.name, subtopic: it.name }) })}
@@ -362,7 +363,7 @@ export function MockBankSyllabusScreen({ navigation, route }: any) {
                                 <Text style={{ color: C.slate }}>{it.name}</Text>
                                 <Text style={{ color: C.faint, fontSize: 11.5 }}>{it.code}</Text>
                               </View>
-                              <Text style={{ fontWeight: '700', color: it.banked ? C.ink : C.bad, marginLeft: 8 }}>{it.banked || 'none'}</Text>
+                              <Text style={{ fontWeight: '700', color: tfg(it.banked ? C.ink : C.bad), marginLeft: 8 }}>{it.banked || 'none'}</Text>
                             </Pressable>
                           )) : null}
                         </View>
@@ -436,7 +437,7 @@ export function MockUncodedScreen({ route }: any) {
                 <View key={t.id} style={{ marginBottom: 8 }}>
                   <Text style={{ fontWeight: '700', color: C.ink, marginBottom: 4 }}>{t.title}</Text>
                   {items.map((x: any) => (
-                    <Pressable key={x.id} onPress={() => assign(x.id)} style={({ pressed }) => [{ paddingVertical: 8, paddingHorizontal: 10, borderRadius: 8, backgroundColor: pressed ? '#eef2ff' : '#f8fafc', marginBottom: 4 }]}>
+                    <Pressable key={x.id} onPress={() => assign(x.id)} style={({ pressed }) => [{ paddingVertical: 8, paddingHorizontal: 10, borderRadius: 8, backgroundColor: tbg(pressed ? '#eef2ff' : '#f8fafc'), marginBottom: 4 }]}>
                       <Text style={{ color: C.slate }}>{x.title}</Text>
                       <Text style={{ color: C.faint, fontSize: 11.5 }}>{x.id}</Text>
                     </Pressable>
@@ -643,8 +644,8 @@ export function MockNovelsScreen({ navigation, route }: any) {
         {(d.items || []).map((n: any) => (
           <Pressable key={n.key} onPress={() => navigation.navigate('MockNovel', { url: `${M}/novels/${n.key}` })} style={({ pressed }) => [s.card, pressed && { opacity: 0.75 }, n.current && { borderWidth: 2, borderColor: C.brand }]}>
             <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-              <View style={{ width: 40, height: 52, borderRadius: 6, backgroundColor: n.current ? C.brand : '#e0e7ff', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-                <Icon name="book" size={20} color={n.current ? '#fff' : C.brand} />
+              <View style={{ width: 40, height: 52, borderRadius: 6, backgroundColor: tbg(n.current ? C.brand : '#e0e7ff'), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                <Icon name="book" size={20} color={tfg(n.current ? '#fff' : C.brand)} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontWeight: '700', color: C.ink, fontSize: 15.5 }}>{n.title}</Text>
@@ -721,7 +722,7 @@ export function MockNovelScreen({ navigation, route }: any) {
           <Text style={{ color: C.slate, fontWeight: '700', marginBottom: 6 }}>Questions students practise</Text>
           {(d.sources || []).map(([v, label, sub]: any) => (
             <Pressable key={v} onPress={() => run(`${M}/novels/${key}/source`, { question_source: v })} style={[s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }, e.mode === v && { borderWidth: 2, borderColor: C.brand }]}>
-              <Icon name={e.mode === v ? 'radio-button-on' : 'radio-button-off'} size={20} color={e.mode === v ? C.brand : C.faint} style={{ marginRight: 10 }} />
+              <Icon name={e.mode === v ? 'radio-button-on' : 'radio-button-off'} size={20} color={tfg(e.mode === v ? C.brand : C.faint)} style={{ marginRight: 10 }} />
               <View style={{ flex: 1 }}>
                 <Text style={{ fontWeight: '600', color: C.ink }}>{label}</Text>
                 <Text style={{ color: C.muted, fontSize: 12.5 }}>{sub}</Text>

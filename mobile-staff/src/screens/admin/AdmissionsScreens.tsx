@@ -7,6 +7,7 @@ import { ActionMenu, Banner, Blank, Head, PageView, SaveBar, Search, Select, She
 import { Avatar, Button, C, F, Field, Icon, s, Text, Tint, TINT } from '../../ui';
 import { HBars, Panel, StackBar } from '../results/charts';
 import { Block, Chip, ChoiceChips, DateParts, InfoLine } from '../students/common';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Admissions: the applicant pipeline from first enquiry to admission —
  * overview, applicants with filters, each application (move it along, admit
@@ -21,8 +22,8 @@ const STAGE_COL: Record<string, string> = { Inquiry: '#94a3b8', Applied: '#0ea5e
 export function StatusPill({ status }: { status: string }) {
   const [bg, fg] = TINT[ADM_TINT[status] || 'slate'];
   return (
-    <View style={{ backgroundColor: bg, borderRadius: 99, paddingHorizontal: 10, paddingVertical: 4 }}>
-      <Text style={{ color: fg, fontWeight: '700', fontSize: 12 }}>{status}</Text>
+    <View style={{ backgroundColor: tbg(bg), borderRadius: 99, paddingHorizontal: 10, paddingVertical: 4 }}>
+      <Text style={{ color: tfg(fg), fontWeight: '700', fontSize: 12 }}>{status}</Text>
     </View>
   );
 }
@@ -76,9 +77,9 @@ export function AdmDashboardScreen({ navigation, route }: any) {
               {todo.length ? (
                 <Panel icon="flag-outline" title="Needs attention">
                   {todo.map((t) => (
-                    <Pressable key={t.text} onPress={() => open(t.url)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
-                      <View style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: TINT[t.tint as Tint][0], alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
-                        <Icon name={t.icon} size={18} color={TINT[t.tint as Tint][1]} />
+                    <Pressable key={t.text} onPress={() => open(t.url)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
+                      <View style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: tbg(TINT[t.tint as Tint][0]), alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
+                        <Icon name={t.icon} size={18} color={tfg(TINT[t.tint as Tint][1])} />
                       </View>
                       <View style={{ flex: 1 }}>
                         <Text style={{ color: C.ink, fontWeight: '700' }}>{t.text}</Text>
@@ -103,7 +104,7 @@ export function AdmDashboardScreen({ navigation, route }: any) {
               {d.classes_full?.length ? (
                 <Panel icon="school-outline" title="By class applied for">
                   {d.classes_full.map((c: any) => (
-                    <View key={c.name} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                    <View key={c.name} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                       <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{c.name}</Text>
                       <Text style={{ color: C.muted, fontSize: 13, marginRight: 12 }}>{c.admitted} admitted{c.avg_score != null ? ` · avg score ${c.avg_score}` : ''}</Text>
                       <Text style={{ fontFamily: F.head, fontSize: 17, color: C.ink }}>{c.count}</Text>
@@ -115,12 +116,12 @@ export function AdmDashboardScreen({ navigation, route }: any) {
                 <HBars rows={d.sources || []} max="auto" label={(r: any) => r.name} value={(r: any) => r.count} />
               </Panel>
               <Panel icon="people-outline" title="Boys and girls">
-                <StackBar parts={[{ label: 'Boys', value: d.gender?.male || 0, color: '#3b82f6' }, { label: 'Girls', value: d.gender?.female || 0, color: '#ec4899' }]} />
+                <StackBar parts={[{ label: 'Boys', value: d.gender?.male || 0, color: tfg('#3b82f6') }, { label: 'Girls', value: d.gender?.female || 0, color: tfg('#ec4899') }]} />
               </Panel>
               <Panel icon="time-outline" title="Latest applications" right={<Pressable onPress={() => open(d.urls.applicants)}><Text style={{ color: C.brand, fontWeight: '700' }}>All</Text></Pressable>}>
                 {(d.recent || []).map((a: any) => (
                   <Pressable key={a.id} onPress={() => navigation.navigate('AdmApplicant', { url: a.detail_url, name: a.full_name })}
-                    style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                    style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                     <Avatar name={a.full_name} size={36} />
                     <View style={{ flex: 1, marginLeft: 10 }}>
                       <Text style={{ color: C.ink, fontWeight: '700' }}>{a.full_name}</Text>
@@ -160,14 +161,14 @@ export function AdmApplicantsScreen({ navigation, route }: any) {
             const on = (d.status || '') === x && !d.possible;
             return (
               <Pressable key={x || 'all'} onPress={() => p.go({ status: x, possible: '' })}
-                style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-                <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '700', fontSize: 13 }}>{x || 'All'}</Text>
+                style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+                <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>{x || 'All'}</Text>
               </Pressable>
             );
           })}
           <Pressable onPress={() => p.go({ possible: d.possible ? '' : '1', status: '' })}
-            style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: d.possible ? '#7c3aed' : '#fff', borderWidth: 1, borderColor: d.possible ? '#7c3aed' : C.line }}>
-            <Text style={{ color: d.possible ? '#fff' : C.slate, fontWeight: '700', fontSize: 13 }}>Already students?</Text>
+            style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(d.possible ? '#7c3aed' : '#fff'), borderWidth: 1, borderColor: tbd(d.possible ? '#7c3aed' : C.line) }}>
+            <Text style={{ color: tfg(d.possible ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>Already students?</Text>
           </Pressable>
         </ScrollView>
         <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -179,18 +180,18 @@ export function AdmApplicantsScreen({ navigation, route }: any) {
           <View style={[s.card, { paddingVertical: 4 }]}>
             {rows.map((a: any, i: number) => (
               <Pressable key={a.id} onPress={() => navigation.navigate('AdmApplicant', { url: a.detail_url, name: a.full_name })}
-                style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                 <Avatar name={a.full_name} size={40} />
                 <View style={{ flex: 1, marginLeft: 10 }}>
                   <Text style={{ color: C.ink, fontWeight: '700', fontSize: 15 }}>{a.full_name}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{a.application_no} · {a.intended_class}{a.applied ? ` · ${a.applied}` : ''}</Text>
-                  {a.match ? <Text style={{ color: '#7c3aed', fontSize: 12.5, marginTop: 2 }}>Looks like {a.match.name} ({a.match.student_id})</Text>
-                    : a.waiting != null && a.waiting >= 14 && ['Inquiry', 'Applied', 'Screening'].includes(a.status) ? <Text style={{ color: '#b45309', fontSize: 12.5, marginTop: 2 }}>Waiting {a.waiting} days</Text> : null}
+                  {a.match ? <Text style={{ color: tfg('#7c3aed'), fontSize: 12.5, marginTop: 2 }}>Looks like {a.match.name} ({a.match.student_id})</Text>
+                    : a.waiting != null && a.waiting >= 14 && ['Inquiry', 'Applied', 'Screening'].includes(a.status) ? <Text style={{ color: tfg('#b45309'), fontSize: 12.5, marginTop: 2 }}>Waiting {a.waiting} days</Text> : null}
                 </View>
                 <View style={{ alignItems: 'flex-end', gap: 4 }}>
                   <StatusPill status={a.status} />
                   {a.entrance_score !== '—' ? <Text style={{ color: C.muted, fontSize: 12 }}>Score {a.entrance_score}</Text> : null}
-                  {a.linked ? <Text style={{ color: '#15803d', fontSize: 12 }}>Linked</Text> : null}
+                  {a.linked ? <Text style={{ color: tfg('#15803d'), fontSize: 12 }}>Linked</Text> : null}
                 </View>
               </Pressable>
             ))}
@@ -268,8 +269,8 @@ export function AdmApplicantScreen({ navigation, route }: any) {
                 const reached = idx >= 0 && i <= idx;
                 return (
                   <React.Fragment key={st}>
-                    {i ? <View style={{ flex: 1, height: 3, backgroundColor: reached ? STAGE_COL[a.status] || C.brand : '#e2e8f0' }} /> : null}
-                    <View style={{ width: i === idx ? 20 : 14, height: i === idx ? 20 : 14, borderRadius: 10, backgroundColor: reached ? STAGE_COL[a.status] || C.brand : '#e2e8f0', borderWidth: i === idx ? 4 : 0, borderColor: TINT[ADM_TINT[a.status] || 'slate'][0] }} />
+                    {i ? <View style={{ flex: 1, height: 3, backgroundColor: tbg(reached ? STAGE_COL[a.status] || C.brand : '#e2e8f0') }} /> : null}
+                    <View style={{ width: i === idx ? 20 : 14, height: i === idx ? 20 : 14, borderRadius: 10, backgroundColor: tbg(reached ? STAGE_COL[a.status] || C.brand : '#e2e8f0'), borderWidth: i === idx ? 4 : 0, borderColor: tbd(TINT[ADM_TINT[a.status] || 'slate'][0]) }} />
                   </React.Fragment>
                 );
               })}
@@ -315,12 +316,12 @@ export function AdmApplicantScreen({ navigation, route }: any) {
           {!done && (d.matches?.length || w) ? (
             <Block icon="link-outline" title="Already a student?" action={w ? 'Find student' : undefined} onAction={() => { setSq(''); setLinkOpen(true); }}>
               {d.matches?.length ? d.matches.map((m: any) => (
-                <View key={m.id} style={{ paddingVertical: 9, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                <View key={m.id} style={{ paddingVertical: 9, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ flex: 1 }}>
                       <Text style={{ color: C.ink, fontWeight: '700' }}>{m.name} <Text style={{ color: C.muted, fontWeight: '400' }}>{m.student_id}</Text></Text>
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{[m.class, m.dob].filter(Boolean).join(' · ')}</Text>
-                      <Text style={{ color: m.strong ? '#7c3aed' : C.muted, fontSize: 12.5, marginTop: 2 }}>{(m.reasons || []).join(' · ')}</Text>
+                      <Text style={{ color: tfg(m.strong ? '#7c3aed' : C.muted), fontSize: 12.5, marginTop: 2 }}>{(m.reasons || []).join(' · ')}</Text>
                     </View>
                     {w ? <Button title="Link" kind="soft" busy={busy === 'link'} onPress={() => link(m)} style={{ minHeight: 36 }} /> : null}
                   </View>
@@ -353,7 +354,7 @@ export function AdmApplicantScreen({ navigation, route }: any) {
               : !found.length ? <Text style={{ color: C.muted }}>No student found.</Text>
                 : found.map((st: any) => (
                   <Pressable key={st.id} onPress={async () => { if (await confirm('Link this student?', `Link the application to ${st.name} (${st.student_id}) and copy over anything their record is missing.`, 'Link')) link(st); }}
-                    style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                    style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                     <Avatar name={st.name} size={34} />
                     <View style={{ flex: 1, marginLeft: 10 }}>
                       <Text style={{ color: C.ink, fontWeight: '700' }}>{st.name}</Text>

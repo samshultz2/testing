@@ -4,6 +4,7 @@ import { download, fmtNum, tone, useSite } from '../../site';
 import { Blank, Head, PageView, Select, Tiles, toneColor } from '../../kit';
 import { Avatar, Button, C, Card, Info, Section, Text } from '../../ui';
 import { ordinal } from './common';
+import { tbg, tfg, tbd } from '../../theme';
 
 /** One student's term report card: subjects with every column, grade and
  *  remark, summary, attendance, behaviour, comments; PDF download. */
@@ -38,7 +39,7 @@ export default function ReportCardScreen({ route }: any) {
               <Card style={{ padding: 0, overflow: 'hidden' }}>
                 <ScrollView horizontal>
                   <View>
-                    <View style={{ flexDirection: 'row', backgroundColor: '#f8fafc', borderBottomWidth: 1, borderBottomColor: C.line }}>
+                    <View style={{ flexDirection: 'row', backgroundColor: tbg('#f8fafc'), borderBottomWidth: 1, borderBottomColor: C.line }}>
                       <Text style={[cell, { width: 140, fontWeight: '700', color: C.slate }]}>Subject</Text>
                       {r.columns.map((c: any, i: number) => <Text key={i} style={[cell, head]}>{c.label}</Text>)}
                       <Text style={[cell, head]}>Total</Text>
@@ -46,10 +47,10 @@ export default function ReportCardScreen({ route }: any) {
                       <Text style={[cell, { width: 110, fontWeight: '700', color: C.slate }]}>Remark</Text>
                     </View>
                     {r.subjects.map((x: any, i: number) => (
-                      <View key={i} style={{ flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+                      <View key={i} style={{ flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
                         <Text style={[cell, { width: 140, color: C.ink }]} numberOfLines={2}>{x.name}</Text>
                         {x.cells.map((v: any, j: number) => <Text key={j} style={[cell, num]}>{v != null ? fmtNum(v) : '–'}</Text>)}
-                        <Text style={[cell, num, { fontWeight: '700', color: toneColor(tone(x.total)) }]}>{x.total ? fmtNum(x.total) : '–'}</Text>
+                        <Text style={[cell, num, { fontWeight: '700', color: tfg(toneColor(tone(x.total))) }]}>{x.total ? fmtNum(x.total) : '–'}</Text>
                         <Text style={[cell, num, { fontWeight: '700' }]}>{x.grade}</Text>
                         <Text style={[cell, { width: 110, color: C.slate }]}>{x.remark}</Text>
                       </View>

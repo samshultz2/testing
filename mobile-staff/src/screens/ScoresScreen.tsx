@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { TextInput, View } from 'react-native';
 import { api, Form } from '../api';
+import { sendOrQueue } from '../outbox';
+import { haptic } from '../native';
 import { useLoad } from '../useLoad';
 import { Button, C, Card, Choices, Empty, ErrorBox, Loading, Screen, Section, Text } from '../ui';
+import { tbg, tfg, tbd } from '../theme';
 
 /** Score entry: class → subject → column (CA1, Exam…) → one score per student.
  *  The website's own score page decides what this person may enter. */
@@ -35,7 +38,10 @@ export default function ScoresScreen({ navigation }: any) {
       const f = new Form({ term_id: d.term_id, assignment_id: sel.assignment_id, class_subject_id: sel.class_subject_id,
         assessment_type_id: sel.assessment_type_id });
       (d.students_data || []).forEach((s: any) => { f.add('student_id[]', s.id); f.add('score[]', (vals[s.id] || '').trim()); });
-      const r = await api.webPost('scores/save', f);
+      const subj = d.class_subjects?.find((c: any) => c.id === sel.class_subject_id)?.subject_name || 'Scores';
+      const r = await sendOrQueue({ kind: 'web', url: 'scores/save', body: f.pairs, label: `Scores · ${subj}` });
+      if (!r.ok) throw new Error(r.error);
+      if (r.queued) haptic.warn(); else haptic.success();
       setMsg(r.message || 'Saved.');
     } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
   };
@@ -74,12 +80,12 @@ export default function ScoresScreen({ navigation }: any) {
               const v = vals[s.id] ?? '';
               const wrong = v.trim() !== '' && (isNaN(Number(v)) || Number(v) < 0 || Number(v) > max);
               return (
-                <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                   <Text style={{ flex: 1, color: C.ink }} numberOfLines={1}>{i + 1}. {s.full_name}</Text>
                   <TextInput value={v} onChangeText={(t) => setVals({ ...vals, [s.id]: t.replace(',', '.') })}
                     keyboardType="decimal-pad" placeholder="—" placeholderTextColor={C.faint} accessibilityLabel={`${s.full_name} score`}
                     style={{ width: 74, height: 40, borderRadius: 10, borderWidth: 1.5, textAlign: 'center', fontSize: 16, color: C.ink,
-                      borderColor: wrong ? C.bad : C.line, backgroundColor: wrong ? '#fff1f2' : '#f8fafc' }} />
+                      borderColor: tbd(wrong ? C.bad : C.line), backgroundColor: tbg(wrong ? '#fff1f2' : '#f8fafc') }} />
                 </View>
               );
             })}

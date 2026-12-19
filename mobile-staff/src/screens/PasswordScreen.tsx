@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { Button, Card, ErrorBox, Field, Hero, HeroText, HeroTitle, P, Screen } from '../ui';
+import { tbg, tfg, tbd } from '../theme';
 
 /** Change password. Also the first screen for an account that must change it. */
 export default function PasswordScreen({ navigation }: any) {
@@ -43,7 +44,7 @@ export default function PasswordScreen({ navigation }: any) {
           Other phones and browsers signed in to your account will be signed out. This phone stays signed in.
         </P>
       </Card>
-      {ok ? <P style={{ textAlign: 'center', color: '#15803d' }}>Password changed.</P> : null}
+      {ok ? <P style={{ textAlign: 'center', color: tfg('#15803d') }}>Password changed.</P> : null}
       {err ? <ErrorBox message={err} /> : null}
       {forced ? <Button title="Sign out" icon="log-out-outline" kind="ghost" onPress={signOut} /> : null}
     </Screen>

@@ -9,6 +9,7 @@ import { Avatar, Button, C, F, Field, Icon, IconName, naira, s, Text, Tint, TINT
 import { HBars, Panel, StackBar, Table } from '../results/charts';
 import { ChoiceChips, DateParts, InfoLine } from '../students/common';
 import { F2 } from './AdmissionsScreens';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Staff & HR: the staff directory and each staff member's file, attendance,
  * leave, departments, payroll and payslips, staff loans, recruitment, reports
@@ -27,8 +28,8 @@ const cap = (x: string) => (x ? x[0].toUpperCase() + x.slice(1) : x);
 export function Pill({ text, tint }: { text: string; tint?: Tint }) {
   const [bg, fg] = TINT[tint || HR_TINT[text] || 'slate'];
   return (
-    <View style={{ backgroundColor: bg, borderRadius: 99, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' }}>
-      <Text style={{ color: fg, fontWeight: '700', fontSize: 12 }}>{cap(text)}</Text>
+    <View style={{ backgroundColor: tbg(bg), borderRadius: 99, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' }}>
+      <Text style={{ color: tfg(fg), fontWeight: '700', fontSize: 12 }}>{cap(text)}</Text>
     </View>
   );
 }
@@ -55,7 +56,7 @@ export function Line({ lead, title, sub, right, onPress, first }:
   { lead?: React.ReactNode; title: string; sub?: string; right?: React.ReactNode; onPress?: () => void; first?: boolean }) {
   return (
     <Pressable disabled={!onPress} onPress={onPress}
-      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: first ? 0 : 1, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: first ? 0 : 1, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
       {lead ? <View style={{ marginRight: 10 }}>{lead}</View> : null}
       <View style={{ flex: 1 }}>
         <Text style={{ color: C.ink, fontWeight: '700' }} numberOfLines={2}>{title}</Text>
@@ -68,8 +69,8 @@ export function Line({ lead, title, sub, right, onPress, first }:
 }
 
 const IconDot = ({ name, tint = 'indigo' }: { name: IconName; tint?: Tint }) => (
-  <View style={{ width: 36, height: 36, borderRadius: 11, backgroundColor: TINT[tint][0], alignItems: 'center', justifyContent: 'center' }}>
-    <Icon name={name} size={18} color={TINT[tint][1]} />
+  <View style={{ width: 36, height: 36, borderRadius: 11, backgroundColor: tbg(TINT[tint][0]), alignItems: 'center', justifyContent: 'center' }}>
+    <Icon name={name} size={18} color={tfg(TINT[tint][1])} />
   </View>
 );
 
@@ -92,9 +93,9 @@ export function HrNav({ navigation, here, nav }: { navigation: any; here: string
           <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: on }}
             onPress={() => { if (!on) navigation.navigate(screen, { url: nav?.[k] }); }}
             style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99,
-              backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-            <Icon name={icon} size={15} color={on ? '#fff' : C.slate} style={{ marginRight: 5 }} />
-            <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '700', fontSize: 13 }}>{label}</Text>
+              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+            <Icon name={icon} size={15} color={tfg(on ? '#fff' : C.slate)} style={{ marginRight: 5 }} />
+            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>{label}</Text>
           </Pressable>
         );
       })}
@@ -145,15 +146,15 @@ export function HrHomeScreen({ navigation, route }: any) {
               <Panel icon="finger-print-outline" title="Attendance today" sub={ta.unmarked ? `${ta.unmarked} of ${ta.total} not marked yet` : `All ${ta.total} marked`}
                 right={<Pressable onPress={() => navigation.navigate('HrAttendance', { url: d.urls.attendance })}><Text style={{ color: C.brand, fontWeight: '700' }}>Mark</Text></Pressable>}>
                 <StackBar parts={[
-                  { label: 'Present', value: ta.present || 0, color: '#22c55e' }, { label: 'Late', value: ta.late || 0, color: '#f59e0b' },
-                  { label: 'Absent', value: ta.absent || 0, color: '#ef4444' }, { label: 'Excused', value: ta.excused || 0, color: '#0ea5e9' },
-                  { label: 'Not marked', value: ta.unmarked || 0, color: '#cbd5e1' }]} />
+                  { label: 'Present', value: ta.present || 0, color: tfg('#22c55e') }, { label: 'Late', value: ta.late || 0, color: tfg('#f59e0b') },
+                  { label: 'Absent', value: ta.absent || 0, color: tfg('#ef4444') }, { label: 'Excused', value: ta.excused || 0, color: tfg('#0ea5e9') },
+                  { label: 'Not marked', value: ta.unmarked || 0, color: tfg('#cbd5e1') }]} />
               </Panel>
               {d.pending_leaves?.length ? (
                 <Panel icon="airplane-outline" title="Leave waiting for you" tone="warn"
                   right={<Pressable onPress={() => navigation.navigate('HrLeave', { url: d.urls.leave_pending })}><Text style={{ color: C.brand, fontWeight: '700' }}>All</Text></Pressable>}>
                   {d.pending_leaves.map((l: any, i: number) => (
-                    <View key={l.id} style={{ paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                    <View key={l.id} style={{ paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                       <Pressable onPress={() => staffOpen(navigation, l.staff_url, l.staff_name)}>
                         <Text style={{ color: C.ink, fontWeight: '700' }}>{l.staff_name}</Text>
                         <Text style={{ color: C.muted, fontSize: 12.5 }}>{l.leave_type} leave · {l.dates} · {l.days} day{l.days === 1 ? '' : 's'}</Text>
@@ -190,9 +191,9 @@ export function HrHomeScreen({ navigation, route }: any) {
                   onRow={(r: any) => { const dep = (d.departments || []).find((x: any) => x.name === r.name); navigation.navigate('HrStaff', { url: dep ? withQuery(B + '/staff', { department_id: dep.id }) : B + '/staff' }); }} />
               </Panel>
               <Panel icon="people-outline" title="Who is on staff">
-                <StackBar parts={[{ label: 'Men', value: st.male || 0, color: '#3b82f6' }, { label: 'Women', value: st.female || 0, color: '#ec4899' }]} />
+                <StackBar parts={[{ label: 'Men', value: st.male || 0, color: tfg('#3b82f6') }, { label: 'Women', value: st.female || 0, color: tfg('#ec4899') }]} />
                 <View style={{ height: 12 }} />
-                <StackBar parts={(st.type_chart || []).map((t: any, i: number) => ({ label: t.name, value: t.count, color: ['#6366f1', '#14b8a6', '#f59e0b'][i % 3] }))} />
+                <StackBar parts={(st.type_chart || []).map((t: any, i: number) => ({ label: t.name, value: t.count, color: tfg(['#6366f1', '#14b8a6', '#f59e0b'][i % 3]) }))} />
               </Panel>
               {st.qual_chart?.length ? (
                 <Panel icon="school-outline" title="Qualifications">
@@ -370,7 +371,7 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
             </View>
           </View>
           {banner}
-          {x.contract_expiring ? <View style={[s.card, { backgroundColor: '#fffbeb', borderColor: '#fde68a' }]}><Text style={{ color: '#92400e' }}>Contract ends {x.contract_end} — {x.contract_days_left} days left.</Text></View> : null}
+          {x.contract_expiring ? <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderColor: tbd('#fde68a') }]}><Text style={{ color: tfg('#92400e') }}>Contract ends {x.contract_end} — {x.contract_days_left} days left.</Text></View> : null}
           <Seg value={tab} onChange={setTab} options={[{ value: 'about', label: 'About' }, { value: 'leave', label: 'Leave' }, { value: 'pay', label: 'Pay' }, { value: 'growth', label: 'Growth' }, { value: 'history', label: 'History' }]} />
           {tab === 'about' ? (
             <>
@@ -436,9 +437,9 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
                   <View key={b.type} style={{ paddingVertical: 7 }}>
                     <View style={{ flexDirection: 'row', marginBottom: 4 }}>
                       <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{b.type}</Text>
-                      <Text style={{ color: b.remaining <= 0 ? C.bad : C.muted }}>{b.remaining} of {b.allowance} days left</Text>
+                      <Text style={{ color: tfg(b.remaining <= 0 ? C.bad : C.muted) }}>{b.remaining} of {b.allowance} days left</Text>
                     </View>
-                    <Meter value={b.taken} max={b.allowance || 1} color={b.remaining <= 0 ? '#ef4444' : undefined} />
+                    <Meter value={b.taken} max={b.allowance || 1} color={tfg(b.remaining <= 0 ? '#ef4444' : undefined)} />
                   </View>
                 ))}
               </View>
@@ -471,8 +472,8 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
               </View>
               <Text style={s.section}>{`ATTENDANCE · ${String(d.attendance_month).toUpperCase()}`}</Text>
               <View style={s.card}>
-                <StackBar parts={[{ label: 'Present', value: d.attendance_summary?.present || 0, color: '#22c55e' }, { label: 'Late', value: d.attendance_summary?.late || 0, color: '#f59e0b' },
-                  { label: 'Absent', value: d.attendance_summary?.absent || 0, color: '#ef4444' }, { label: 'Excused', value: d.attendance_summary?.excused || 0, color: '#0ea5e9' }]} />
+                <StackBar parts={[{ label: 'Present', value: d.attendance_summary?.present || 0, color: tfg('#22c55e') }, { label: 'Late', value: d.attendance_summary?.late || 0, color: tfg('#f59e0b') },
+                  { label: 'Absent', value: d.attendance_summary?.absent || 0, color: tfg('#ef4444') }, { label: 'Excused', value: d.attendance_summary?.excused || 0, color: tfg('#0ea5e9') }]} />
                 {d.attendance_summary?.deduction ? <Text style={{ color: C.bad, marginTop: 8 }}>{naira(d.attendance_summary.deduction)} to be deducted for lateness and absence</Text> : null}
               </View>
               {d.late_breakdown?.days_late ? (
@@ -488,7 +489,7 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
                   <View style={s.card}>
                     {d.salary_history.map((h: any, i: number) => (
                       <Line key={i} first={!i} title={`${naira(h.previous_salary)} → ${naira(h.new_salary)}`} sub={`${h.effective} · ${h.reason}`}
-                        right={<Text style={{ color: h.change >= 0 ? C.good : C.bad, fontWeight: '700' }}>{h.change >= 0 ? '+' : ''}{naira(h.change)}</Text>} />
+                        right={<Text style={{ color: tfg(h.change >= 0 ? C.good : C.bad), fontWeight: '700' }}>{h.change >= 0 ? '+' : ''}{naira(h.change)}</Text>} />
                     ))}
                   </View>
                 </>
@@ -512,7 +513,7 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
               <Text style={s.section}>PERFORMANCE REVIEWS</Text>
               <View style={s.card}>
                 {!d.reviews?.length ? <Text style={{ color: C.muted }}>No reviews yet.</Text> : d.reviews.map((r: any, i: number) => (
-                  <View key={r.id} style={{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                  <View key={r.id} style={{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <View style={{ flex: 1 }}>
                         <Text style={{ color: C.ink, fontWeight: '700' }}>{r.period}</Text>
@@ -533,8 +534,8 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
           {tab === 'history' ? (
             <View style={s.card}>
               {(d.timeline || []).map((t: any, i: number) => (
-                <View key={i} style={{ flexDirection: 'row', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
-                  <View style={{ width: 10, height: 10, borderRadius: 5, marginTop: 5, marginRight: 12, backgroundColor: ({ green: '#22c55e', blue: '#3b82f6', amber: '#f59e0b', red: '#ef4444', violet: '#8b5cf6' } as any)[t.tone] || '#94a3b8' }} />
+                <View key={i} style={{ flexDirection: 'row', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
+                  <View style={{ width: 10, height: 10, borderRadius: 5, marginTop: 5, marginRight: 12, backgroundColor: tbg(({ green: '#22c55e', blue: '#3b82f6', amber: '#f59e0b', red: '#ef4444', violet: '#8b5cf6' } as any)[t.tone] || '#94a3b8') }} />
                   <View style={{ flex: 1 }}>
                     <Text style={{ color: C.ink, fontWeight: '700' }}>{t.title}</Text>
                     {t.detail ? <Text style={{ color: C.slate }}>{t.detail}</Text> : null}
@@ -653,7 +654,7 @@ function LeaveForm({ f, set, types, busy, onSave, staff }: { f: any; set: (k: st
 
 function LeaveLine({ l, first, d, run, del, onStaff }: { l: any; first?: boolean; d: any; run: any; del: any; onStaff?: () => void }) {
   return (
-    <View style={{ paddingVertical: 10, borderTopWidth: first ? 0 : 1, borderTopColor: '#f1f5f9' }}>
+    <View style={{ paddingVertical: 10, borderTopWidth: first ? 0 : 1, borderTopColor: tbd('#f1f5f9') }}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Pressable style={{ flex: 1 }} disabled={!onStaff} onPress={onStaff}>
           <Text style={{ color: C.ink, fontWeight: '700' }}>{l.staff_name ? `${l.staff_name} · ` : ''}{l.leave_type}</Text>
@@ -835,7 +836,7 @@ export function HrAttendanceScreen({ navigation, route }: any) {
               {d.rows.map((r: any, i: number) => {
                 const v = rows[r.id] || { status: 'Present', clock: '' };
                 return (
-                  <View key={r.id} style={{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                  <View key={r.id} style={{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
                       <Avatar name={r.full_name} size={32} />
                       <View style={{ flex: 1, marginLeft: 8 }}>
@@ -848,8 +849,8 @@ export function HrAttendanceScreen({ navigation, route }: any) {
                         const on = v.status === st;
                         return (
                           <Pressable key={st} disabled={!w} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => setRows({ ...rows, [r.id]: { ...v, status: st } })}
-                            style={{ flex: 1, paddingVertical: 7, borderRadius: 9, alignItems: 'center', backgroundColor: on ? ATT_COL[st] : '#fff', borderWidth: 1, borderColor: on ? ATT_COL[st] : C.line }}>
-                            <Text style={{ fontSize: 12, fontWeight: '700', color: on ? '#fff' : C.slate }}>{st}</Text>
+                            style={{ flex: 1, paddingVertical: 7, borderRadius: 9, alignItems: 'center', backgroundColor: tbg(on ? ATT_COL[st] : '#fff'), borderWidth: 1, borderColor: tbd(on ? ATT_COL[st] : C.line) }}>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: tfg(on ? '#fff' : C.slate) }}>{st}</Text>
                           </Pressable>
                         );
                       })}
@@ -881,7 +882,7 @@ function QrSheet({ open, onClose, url }: { open: boolean; onClose: () => void; u
       {!d ? <Text style={{ color: C.muted }}>Loading…</Text> : d.error ? <Text style={{ color: C.bad }}>Could not load the code.</Text> : (
         <View style={{ alignItems: 'center' }}>
           <Text style={{ color: C.muted, marginBottom: 10, textAlign: 'center' }}>Staff scan this with their phone to clock in for {d.today_label}. It changes every day.</Text>
-          <View style={{ backgroundColor: '#fff', padding: 10, borderRadius: 12 }}>
+          <View style={{ backgroundColor: tbg('#fff'), padding: 10, borderRadius: 12 }}>
             <Image source={{ uri: d.qr }} style={{ width: 240, height: 240 }} resizeMode="contain" accessibilityLabel="Check-in QR code" />
           </View>
         </View>
@@ -1077,7 +1078,7 @@ export function HrPayrollRunScreen({ navigation, route }: any) {
           <View style={s.card}>
             {(d.slips || []).map((x: any, i: number) => (
               <Pressable key={x.id} onPress={() => (draft && canWrite(d, 'payroll_edit') ? setSlip({ ...x, basic: String(x.basic ?? ''), allowances: String(x.allowances ?? ''), deductions: String(x.deductions ?? '') }) : printPage(x.print_url, 'Payslip'))}
-                style={({ pressed }) => [{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+                style={({ pressed }) => [{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <Avatar name={x.staff_name} size={34} />
                   <View style={{ flex: 1, marginLeft: 10 }}>
@@ -1152,7 +1153,7 @@ export function HrLoansScreen({ navigation, route }: any) {
             ]} />} />
           <HrNav navigation={navigation} here="loans" />
           {banner}
-          {!c.enabled ? <View style={[s.card, { backgroundColor: '#fffbeb', borderColor: '#fde68a' }]}><Text style={{ color: '#92400e' }}>Staff loans are switched off. Turn them on in loan settings.</Text></View> : null}
+          {!c.enabled ? <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderColor: tbd('#fde68a') }]}><Text style={{ color: tfg('#92400e') }}>Staff loans are switched off. Turn them on in loan settings.</Text></View> : null}
           <Tiles items={[{ label: 'Owed to the school', value: naira(active.reduce((a: number, l: any) => a + (l.outstanding || 0), 0)), sub: `${active.length} active` },
             { label: 'Waiting for guarantors', value: pending.length, tone: pending.length ? 'mid' : '' },
             { label: 'Repaid so far', value: naira(loans.reduce((a: number, l: any) => a + (l.amount_repaid || 0), 0)) },
@@ -1163,7 +1164,7 @@ export function HrLoansScreen({ navigation, route }: any) {
           </Blank> : (
             <View style={s.card}>
               {shown.map((l: any, i: number) => (
-                <Pressable key={l.id} onPress={() => navigation.navigate('HrLoan', { url: l.url })} style={({ pressed }) => [{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+                <Pressable key={l.id} onPress={() => navigation.navigate('HrLoan', { url: l.url })} style={({ pressed }) => [{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Avatar name={l.staff_name} size={36} />
                     <View style={{ flex: 1, marginLeft: 10 }}>
@@ -1236,7 +1237,7 @@ export function HrLoanScreen({ navigation, route }: any) {
           {(l.guarantors || []).length ? (
             <Panel icon="people-outline" title="Guarantors" sub={l.status === 'pending' ? `${ok} of ${l.guarantors.length} approved — paid out once all approve` : undefined}>
               {l.guarantors.map((g: any, i: number) => (
-                <View key={g.staff_id} style={{ paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                <View key={g.staff_id} style={{ paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Avatar name={g.name} size={32} />
                     <View style={{ flex: 1, marginLeft: 10 }}>
@@ -1324,7 +1325,7 @@ export function HrLoanNewScreen({ navigation, route }: any) {
               <Text style={s.section}>{`GUARANTORS · CHOOSE ${c.guarantors_required}`}</Text>
               <View style={s.card}>
                 <ChoiceChips multi items={staff.filter((x: any) => x.value !== f.staff_id)} value={f.guarantor_ids} onChange={(v) => set('guarantor_ids', v)} />
-                <Text style={{ color: f.guarantor_ids.length === c.guarantors_required ? C.good : C.muted }}>{f.guarantor_ids.length} of {c.guarantors_required} chosen</Text>
+                <Text style={{ color: tfg(f.guarantor_ids.length === c.guarantors_required ? C.good : C.muted) }}>{f.guarantor_ids.length} of {c.guarantors_required} chosen</Text>
               </View>
             </>
           )}
@@ -1383,9 +1384,9 @@ export function HrRecruitmentScreen({ navigation, route }: any) {
                 <Pill text={v.status} />
               </View>
               <View style={{ marginTop: 10 }}>
-                <StackBar legend={false} parts={[{ label: 'Applied', value: pl.Applied || 0, color: '#94a3b8' }, { label: 'Shortlisted', value: pl.Shortlisted || 0, color: '#0ea5e9' },
-                  { label: 'Interview', value: pl.Interview || 0, color: '#8b5cf6' }, { label: 'Offered', value: pl.Offered || 0, color: '#f59e0b' },
-                  { label: 'Hired', value: pl.Hired || 0, color: '#22c55e' }, { label: 'Rejected', value: pl.Rejected || 0, color: '#f43f5e' }]} />
+                <StackBar legend={false} parts={[{ label: 'Applied', value: pl.Applied || 0, color: tfg('#94a3b8') }, { label: 'Shortlisted', value: pl.Shortlisted || 0, color: tfg('#0ea5e9') },
+                  { label: 'Interview', value: pl.Interview || 0, color: tfg('#8b5cf6') }, { label: 'Offered', value: pl.Offered || 0, color: tfg('#f59e0b') },
+                  { label: 'Hired', value: pl.Hired || 0, color: tfg('#22c55e') }, { label: 'Rejected', value: pl.Rejected || 0, color: tfg('#f43f5e') }]} />
               </View>
               <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 6 }}>
                 {v.applicants} applicant{v.applicants === 1 ? '' : 's'} · {v.shortlisted} shortlisted · {v.hired} hired{v.closing ? ` · closes ${v.closing}${v.days_left != null && v.days_left >= 0 ? ` (${v.days_left} days)` : ''}` : ''}
@@ -1461,10 +1462,10 @@ export function HrVacancyScreen({ navigation, route }: any) {
                   canWrite(d, 'recruitment_delete') && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: async () => { if (await confirm('Delete this application?', 'This cannot be undone.', 'Delete')) run(a.delete_url, {}); } },
                 ]} />
               </View>
-              {a.rating ? <Text style={{ color: '#b45309', marginTop: 6 }}>{'★'.repeat(a.rating)}{'☆'.repeat(Math.max(0, 5 - a.rating))}</Text> : null}
+              {a.rating ? <Text style={{ color: tfg('#b45309'), marginTop: 6 }}>{'★'.repeat(a.rating)}{'☆'.repeat(Math.max(0, 5 - a.rating))}</Text> : null}
               {a.cover_note ? <Text style={{ color: C.slate, marginTop: 6 }}>{a.cover_note}</Text> : null}
               {(a.interviews || []).map((iv: any) => (
-                <View key={iv.id} style={{ marginTop: 8, padding: 10, borderRadius: 10, backgroundColor: '#f8fafc' }}>
+                <View key={iv.id} style={{ marginTop: 8, padding: 10, borderRadius: 10, backgroundColor: tbg('#f8fafc') }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Icon name="calendar-outline" size={16} color={C.brand} style={{ marginRight: 6 }} />
                     <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{iv.when}</Text>
@@ -1673,7 +1674,7 @@ export function HrDeductionAmountsScreen({ route }: any) {
         {banner}
         <View style={s.card}>
           {(d.rows || []).map((r: any, i: number) => (
-            <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+            <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
               <View style={{ flex: 1 }}>
                 <Text style={{ color: C.ink, fontWeight: '700' }}>{r.name}</Text>
                 <Text style={{ color: C.muted, fontSize: 12 }}>{r.staff_id}</Text>

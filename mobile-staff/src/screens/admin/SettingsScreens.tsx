@@ -11,6 +11,7 @@ import { ChoiceChips } from '../students/common';
 import { F2 } from './AdmissionsScreens';
 import { Line, Pill, useRefocus, useRun } from './HrScreens';
 import { Check } from '../../kit';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Settings: the hub (health strip and every setting grouped by job, with
  * search), school info and logo, academic rules, grade scale, behaviour
@@ -36,8 +37,8 @@ function Stepper({ label, value, onChange, min, max, step = 1, unit, disabled }:
   const clamp = (x: number) => String(Math.max(min, Math.min(max, x)));
   const btn = (d: number, icon: IconName, off: boolean) => (
     <Pressable accessibilityRole="button" accessibilityLabel={`${d < 0 ? 'Less' : 'More'} ${label}`} disabled={disabled || off} onPress={() => onChange(clamp(v + d))}
-      style={{ width: 38, height: 38, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: off || disabled ? '#f1f5f9' : '#eef2ff' }}>
-      <Icon name={icon} size={18} color={off || disabled ? C.faint : C.brand} />
+      style={{ width: 38, height: 38, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(off || disabled ? '#f1f5f9' : '#eef2ff') }}>
+      <Icon name={icon} size={18} color={tfg(off || disabled ? C.faint : C.brand)} />
     </Pressable>
   );
   return (
@@ -58,9 +59,9 @@ function Stepper({ label, value, onChange, min, max, step = 1, unit, disabled }:
 function Note({ tone, icon, children }: { tone: 'good' | 'bad' | 'warn' | 'info'; icon: IconName; children: React.ReactNode }) {
   const t = { good: ['#ecfdf5', '#047857'], bad: ['#fef2f2', '#b91c1c'], warn: ['#fffbeb', '#b45309'], info: ['#eff6ff', '#1d4ed8'] }[tone];
   return (
-    <View style={{ flexDirection: 'row', backgroundColor: t[0], borderRadius: 12, padding: 10, marginBottom: 10 }}>
-      <Icon name={icon} size={17} color={t[1]} />
-      <Text style={{ flex: 1, marginLeft: 8, color: t[1], lineHeight: 19 }}>{children}</Text>
+    <View style={{ flexDirection: 'row', backgroundColor: tbg(t[0]), borderRadius: 12, padding: 10, marginBottom: 10 }}>
+      <Icon name={icon} size={17} color={tfg(t[1])} />
+      <Text style={{ flex: 1, marginLeft: 8, color: tfg(t[1]), lineHeight: 19 }}>{children}</Text>
     </View>
   );
 }
@@ -151,9 +152,9 @@ export function SettingsScreen({ navigation, route }: any) {
               <View style={s.card}>
                 {g.items.map(([url, icon, title, sub, tone], i) => (
                   <Line key={title} first={!i} title={title} sub={sub} onPress={() => openUrl(navigation, url, title)}
-                    lead={<View style={{ width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: g.tint + '18' }}><Icon name={icon} size={19} color={g.tint} /></View>}
+                    lead={<View style={{ width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(g.tint + '18') }}><Icon name={icon} size={19} color={tfg(g.tint)} /></View>}
                     right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                      {tone ? <View style={{ width: 8, height: 8, borderRadius: 4, marginRight: 6, backgroundColor: tone === 'good' ? C.good : tone === 'bad' ? C.bad : C.warn }} /> : null}
+                      {tone ? <View style={{ width: 8, height: 8, borderRadius: 4, marginRight: 6, backgroundColor: tbg(tone === 'good' ? C.good : tone === 'bad' ? C.bad : C.warn) }} /> : null}
                       <Icon name="chevron-forward" size={16} color={C.faint} /></View>} />
                 ))}
               </View>
@@ -213,7 +214,7 @@ export function SetSchoolScreen({ navigation, route }: any) {
           <View style={[s.card, { alignItems: 'center' }]}>
             <Text style={{ color: C.muted, fontSize: 12, fontWeight: '800', alignSelf: 'flex-start', marginBottom: 10 }}>REPORT CARD PREVIEW</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch' }}>
-              <View style={{ width: 58, height: 58, borderRadius: 12, backgroundColor: '#f1f5f9', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+              <View style={{ width: 58, height: 58, borderRadius: 12, backgroundColor: tbg('#f1f5f9'), alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                 {d.logo_url ? <Image source={{ uri: abs(d.logo_url) }} style={{ width: 58, height: 58 }} resizeMode="contain" accessibilityLabel="School logo" />
                   : <Text style={{ fontWeight: '800', color: C.slate, fontSize: 18 }}>{initials}</Text>}
               </View>
@@ -225,8 +226,8 @@ export function SetSchoolScreen({ navigation, route }: any) {
               </View>
             </View>
             <View style={{ alignSelf: 'stretch', marginTop: 12, flexDirection: 'row', alignItems: 'center' }}>
-              <View style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: '#e2e8f0', overflow: 'hidden' }}>
-                <View style={{ width: `${Math.round((100 * done) / checks.length)}%`, height: 6, backgroundColor: done === checks.length ? C.good : C.brand }} />
+              <View style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: tbg('#e2e8f0'), overflow: 'hidden' }}>
+                <View style={{ width: `${Math.round((100 * done) / checks.length)}%`, height: 6, backgroundColor: tbg(done === checks.length ? C.good : C.brand) }} />
               </View>
               <Text style={{ marginLeft: 8, color: C.muted, fontSize: 12.5 }}>{done === checks.length ? 'Complete' : `${checks.length - done} missing`}</Text>
             </View>
@@ -276,7 +277,7 @@ export function SetSchoolScreen({ navigation, route }: any) {
             <Search value={tzQ} onChange={setTzQ} placeholder="e.g. Lagos" />
             {tzs.slice(0, 60).map((z) => (
               <Pressable key={z} onPress={() => { set('timezone')(z); setTzOpen(false); }} style={{ paddingVertical: 10, flexDirection: 'row' }}>
-                <Text style={{ flex: 1, color: z === f.timezone ? C.brand : C.ink, fontWeight: z === f.timezone ? '800' : '400' }}>{z.replace(/_/g, ' ')}</Text>
+                <Text style={{ flex: 1, color: tfg(z === f.timezone ? C.brand : C.ink), fontWeight: z === f.timezone ? '800' : '400' }}>{z.replace(/_/g, ' ')}</Text>
                 {z === f.timezone ? <Icon name="checkmark" size={18} color={C.brand} /> : null}
               </Pressable>
             ))}
@@ -349,11 +350,11 @@ export function SetAcademicScreen({ navigation, route }: any) {
               b={<Stepper label="Each break" value={f.break_duration} onChange={put('break_duration')} min={5} max={60} step={5} unit="min" disabled={!can} />} />
             <View style={{ flexDirection: 'row', height: 26, borderRadius: 8, overflow: 'hidden', marginBottom: 4 }} accessibilityLabel="Day plan">
               {segs.map((g) => (
-                <View key={g.k} style={{ flexGrow: g.w, flexBasis: 0, backgroundColor: g.br ? '#fde68a' : '#c7d2fe', marginRight: 1, alignItems: 'center', justifyContent: 'center' }}>
+                <View key={g.k} style={{ flexGrow: g.w, flexBasis: 0, backgroundColor: tbg(g.br ? '#fde68a' : '#c7d2fe'), marginRight: 1, alignItems: 'center', justifyContent: 'center' }}>
                   <Text style={{ fontSize: 10.5, color: C.slate, fontWeight: '700' }} numberOfLines={1}>{g.label}</Text>
                 </View>
               ))}
-              {spare != null && spare > 0 ? <View style={{ flexGrow: spare, flexBasis: 0, backgroundColor: '#f1f5f9' }} /> : null}
+              {spare != null && spare > 0 ? <View style={{ flexGrow: spare, flexBasis: 0, backgroundColor: tbg('#f1f5f9') }} /> : null}
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 }}>
               <Text style={{ fontSize: 12, color: C.muted }}>{start != null ? fmtMin(start, tf) : '—'}</Text>
@@ -371,7 +372,7 @@ export function SetAcademicScreen({ navigation, route }: any) {
             {promo < pass ? <Note tone="warn" icon="information-circle-outline">Promotion is lower than the pass mark, so a student can be promoted with a failing average.</Note> : null}
           </Panel>
           <Panel icon="id-card-outline" title="Student ID format">
-            <View style={{ backgroundColor: '#f8fafc', borderRadius: 12, padding: 12, marginBottom: 12 }}>
+            <View style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 12, padding: 12, marginBottom: 12 }}>
               <Text style={{ color: C.muted, fontSize: 12, fontWeight: '700' }}>NEXT NEW ID</Text>
               <Text style={{ color: C.ink, fontSize: 22, fontWeight: '800', letterSpacing: 1, marginTop: 2 }}>{idFor(prefix)}</Text>
               <Text style={{ color: C.muted, fontSize: 12.5 }}>{d.latest_id ? `Most recent: ${d.latest_id} · ` : ''}Existing IDs never change.</Text>
@@ -480,10 +481,10 @@ export function SetGradesScreen({ navigation, route }: any) {
           {banner}
           {/* the scale on a 0–100 bar */}
           <View style={[s.card, { paddingVertical: 12 }]}>
-            <View style={{ flexDirection: 'row', height: 28, borderRadius: 8, overflow: 'hidden', backgroundColor: '#f1f5f9' }}>
+            <View style={{ flexDirection: 'row', height: 28, borderRadius: 8, overflow: 'hidden', backgroundColor: tbg('#f1f5f9') }}>
               {[...sorted].reverse().map((r, i, arr) => {
                 const w = Math.max(0, (+r.max_score || 0) - (+r.min_score || 0) + 1);
-                return <View key={i} style={{ flexGrow: w, flexBasis: 0, backgroundColor: bandColor(arr.length - 1 - i, arr.length), alignItems: 'center', justifyContent: 'center', marginRight: 1 }}>
+                return <View key={i} style={{ flexGrow: w, flexBasis: 0, backgroundColor: tbg(bandColor(arr.length - 1 - i, arr.length)), alignItems: 'center', justifyContent: 'center', marginRight: 1 }}>
                   <Text style={{ color: '#fff', fontSize: 10.5, fontWeight: '800' }} numberOfLines={1}>{r.grade}</Text></View>;
               })}
             </View>
@@ -499,7 +500,7 @@ export function SetGradesScreen({ navigation, route }: any) {
             const set = (patch: Partial<GRow>) => setRows(rows.map((x, j) => (j === i ? { ...x, ...patch } : x)));
             const n = counts.get(r) || 0;
             return (
-              <View key={i} style={[s.card, { borderLeftWidth: 4, borderLeftColor: bandColor(sorted.indexOf(r), sorted.length) }]}>
+              <View key={i} style={[s.card, { borderLeftWidth: 4, borderLeftColor: tbd(bandColor(sorted.indexOf(r), sorted.length)) }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
                   <View style={{ width: 70 }}><Field label="Grade" value={r.grade} editable={can} autoCapitalize="characters" onChangeText={(v) => set({ grade: v.toUpperCase() })} /></View>
                   <View style={{ flex: 1 }}><Field label="From" value={r.min_score} editable={can} keyboardType="number-pad" onChangeText={(v) => set({ min_score: v.replace(/\D/g, '') })} /></View>
@@ -553,7 +554,7 @@ export function SetTraitsScreen({ navigation, route }: any) {
             {!rows.length ? <Text style={{ color: C.muted }}>No traits yet.</Text> : rows.map((r, i) => {
               const u = d.usage?.[r.key];
               return (
-                <View key={r.key || `n${i}`} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9', opacity: r.is_active ? 1 : 0.6 }}>
+                <View key={r.key || `n${i}`} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9'), opacity: r.is_active ? 1 : 0.6 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <TextInput value={r.label} editable={can} accessibilityLabel={`Trait ${i + 1}`} placeholder="Trait name"
                       onChangeText={(v) => setRows(rows.map((x, j) => (j === i ? { ...x, label: v } : x)))}
@@ -615,14 +616,14 @@ export function SetAssessmentsScreen({ navigation, route }: any) {
             right={<ActionMenu items={[{ icon: 'calendar-outline', label: 'A term with its own split', onPress: () => navigation.navigate('TermAssessments', { url: '/settings/assessments/terms' }) }]} />} />
           {banner}
           <View style={[s.card, { paddingVertical: 12 }]}>
-            <View style={{ flexDirection: 'row', height: 26, borderRadius: 8, overflow: 'hidden', backgroundColor: '#f1f5f9' }}>
+            <View style={{ flexDirection: 'row', height: 26, borderRadius: 8, overflow: 'hidden', backgroundColor: tbg('#f1f5f9') }}>
               {rows.map((r, i) => (
-                <View key={i} style={{ flexGrow: Number(r.max_score) || 0, flexBasis: 0, backgroundColor: ['#2563eb', '#7c3aed', '#0891b2', '#059669', '#d97706', '#db2777', '#4f46e5'][i % 7], alignItems: 'center', justifyContent: 'center', marginRight: 1 }}>
+                <View key={i} style={{ flexGrow: Number(r.max_score) || 0, flexBasis: 0, backgroundColor: tbg(['#2563eb', '#7c3aed', '#0891b2', '#059669', '#d97706', '#db2777', '#4f46e5'][i % 7]), alignItems: 'center', justifyContent: 'center', marginRight: 1 }}>
                   <Text style={{ color: '#fff', fontSize: 10.5, fontWeight: '800' }} numberOfLines={1}>{r.short_name || r.name}</Text>
                 </View>
               ))}
             </View>
-            <Text style={{ marginTop: 8, fontWeight: '800', color: total === 100 ? C.good : C.warn }}>Total {total}{total === 100 ? ' ✓' : ' — usually 100'}</Text>
+            <Text style={{ marginTop: 8, fontWeight: '800', color: tfg(total === 100 ? C.good : C.warn) }}>Total {total}{total === 100 ? ' ✓' : ' — usually 100'}</Text>
           </View>
           {d.term_custom ? <Note tone="info" icon="information-circle-outline">{d.term_custom.name} uses its own maximums, set on the website (Settings → Assessments → per term).</Note> : null}
           {d.subject_overrides ? <Note tone="info" icon="information-circle-outline">{plural(d.subject_overrides, 'subject')} adjust the Midterm/Theory split for practicals.</Note> : null}
@@ -709,7 +710,7 @@ export function SetSlotsScreen({ navigation, route }: any) {
           {!rows.length ? <Blank icon="calendar-outline" title="No periods yet" text="Rebuild them from the school day (menu)." /> : rows.map((r, i) => {
             const set = (patch: Partial<SRow>) => setRows(rows.map((x, j) => (j === i ? { ...x, ...patch } : x)));
             return (
-              <View key={r.id} style={[s.card, r.is_break && { backgroundColor: '#fffbeb' }]}>
+              <View key={r.id} style={[s.card, r.is_break && { backgroundColor: tbg('#fffbeb') }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
                   <View style={{ flex: 1.3 }}><Field label="Name" value={r.name} editable={can} onChangeText={(v) => set({ name: v })} /></View>
                   <View style={{ flex: 1 }}><Field label="Starts" value={r.start_time} editable={can} keyboardType="number-pad" onChangeText={(v) => set({ start_time: cleanTime(v) })} placeholder="08:00" /></View>
@@ -768,7 +769,7 @@ export function SetBranchesScreen({ navigation, route }: any) {
             return (
               <Pressable key={x.id} onPress={() => open(x)} accessibilityRole="button" accessibilityLabel={`Edit ${x.name}`} style={[s.card, !x.is_active && { opacity: 0.6 }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <View style={{ minWidth: 44, height: 44, paddingHorizontal: 6, borderRadius: 12, backgroundColor: '#eef2ff', alignItems: 'center', justifyContent: 'center' }}>
+                  <View style={{ minWidth: 44, height: 44, paddingHorizontal: 6, borderRadius: 12, backgroundColor: tbg('#eef2ff'), alignItems: 'center', justifyContent: 'center' }}>
                     <Text style={{ color: C.brand, fontWeight: '800' }}>{x.code || x.name.slice(0, 2).toUpperCase()}</Text>
                   </View>
                   <View style={{ flex: 1, marginLeft: 10 }}>
@@ -785,7 +786,7 @@ export function SetBranchesScreen({ navigation, route }: any) {
                   {x.neco_centre ? <Pill text={`NECO ${x.neco_centre}`} tint="sky" /> : null}
                 </View>
                 <Text style={{ color: C.slate, marginTop: 8 }}>{x.students} students · {x.staff} staff · {x.classes} classes this term</Text>
-                <View style={{ height: 5, borderRadius: 3, backgroundColor: '#e2e8f0', marginTop: 6, overflow: 'hidden' }}><View style={{ width: `${share}%`, height: 5, backgroundColor: C.brand }} /></View>
+                <View style={{ height: 5, borderRadius: 3, backgroundColor: tbg('#e2e8f0'), marginTop: 6, overflow: 'hidden' }}><View style={{ width: `${share}%`, height: 5, backgroundColor: C.brand }} /></View>
               </Pressable>
             );
           })}
@@ -827,9 +828,9 @@ export function SetBackupScreen({ navigation, route }: any) {
         <>
           <Head title="Backups" sub="Keep a copy of the school's data somewhere safe" />
           {banner}
-          <View style={[s.card, { backgroundColor: ok ? '#ecfdf5' : '#fffbeb' }]}>
+          <View style={[s.card, { backgroundColor: tbg(ok ? '#ecfdf5' : '#fffbeb') }]}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Icon name={ok ? 'shield-checkmark-outline' : 'warning-outline'} size={28} color={ok ? '#047857' : '#b45309'} />
+              <Icon name={ok ? 'shield-checkmark-outline' : 'warning-outline'} size={28} color={tfg(ok ? '#047857' : '#b45309')} />
               <View style={{ flex: 1, marginLeft: 10 }}>
                 <Text style={{ fontWeight: '800', color: C.ink }}>{days == null ? 'No snapshot yet' : `Last snapshot ${ago(days).toLowerCase()}`}</Text>
                 <Text style={{ color: C.slate, fontSize: 12.5 }}>{ok ? 'Snapshots are taken every day. Download one now and then to keep a copy off the server.' : 'Take a snapshot now, and download a copy to keep off the server.'}</Text>
@@ -902,8 +903,8 @@ export function SetAuditScreen({ navigation, route }: any) {
             <View style={{ flex: 1 }}>
               <Field label="" value={q ?? fl.q ?? ''} onChangeText={setQ} placeholder="Search action, person, record…" returnKeyType="search" onSubmitEditing={() => go({ q: q ?? '' })} />
             </View>
-            <Pressable accessibilityLabel="More filters" onPress={() => setMore(!more)} style={{ marginTop: 4, width: 46, height: 46, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: more ? C.brand : '#fff', borderWidth: 1, borderColor: C.line }}>
-              <Icon name="options-outline" size={20} color={more ? '#fff' : C.slate} />
+            <Pressable accessibilityLabel="More filters" onPress={() => setMore(!more)} style={{ marginTop: 4, width: 46, height: 46, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(more ? C.brand : '#fff'), borderWidth: 1, borderColor: C.line }}>
+              <Icon name="options-outline" size={20} color={tfg(more ? '#fff' : C.slate)} />
             </Pressable>
           </View>
           <ChoiceChips items={[{ value: 'all', label: 'All time' }, { value: 'today', label: 'Today' }, { value: 'week', label: '7 days' }, { value: 'month', label: '30 days' }, ...(range === 'custom' ? [{ value: 'custom', label: 'Custom' }] : [])]}
@@ -922,9 +923,9 @@ export function SetAuditScreen({ navigation, route }: any) {
               {g.rows.map((l, i) => {
                 const [ic, col] = verb(l.action); const isOpen = open === l.id;
                 return (
-                  <View key={l.id} style={{ borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                  <View key={l.id} style={{ borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                     <Pressable onPress={() => setOpen(isOpen ? null : l.id)} accessibilityRole="button" accessibilityState={{ expanded: isOpen }} style={{ flexDirection: 'row', paddingVertical: 9 }}>
-                      <Icon name={ic} size={18} color={col} />
+                      <Icon name={ic} size={18} color={tfg(col)} />
                       <View style={{ flex: 1, marginLeft: 10 }}>
                         <Text style={{ color: C.ink }}><Text style={{ fontWeight: '800' }}>{l.user}</Text> {human(l.action)}{l.target_label ? <Text style={{ fontStyle: 'italic' }}> · {l.target_label}</Text> : null}</Text>
                         <Text style={{ color: C.muted, fontSize: 12 }}>{[l.time, l.role, l.branch].filter(Boolean).join(' · ')}</Text>
@@ -932,7 +933,7 @@ export function SetAuditScreen({ navigation, route }: any) {
                       <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={15} color={C.faint} />
                     </Pressable>
                     {isOpen ? (
-                      <View style={{ backgroundColor: '#f8fafc', borderRadius: 10, padding: 10, marginBottom: 8 }}>
+                      <View style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 10, padding: 10, marginBottom: 8 }}>
                         {[['Detail', l.detail], ['Record', l.target_type ? `${l.target_type}${l.target_label ? ' — ' + l.target_label : ''}` : ''], ['When', l.created_at], ['Action code', l.action], ['IP address', l.ip_address], ['Device', l.user_agent]]
                           .filter(([, v]) => v).map(([k, v]) => (
                             <View key={k} style={{ marginBottom: 6 }}><Text style={{ color: C.muted, fontSize: 11.5, fontWeight: '700' }}>{k}</Text><Text selectable style={{ color: C.ink, fontSize: 13 }}>{v}</Text></View>
@@ -986,8 +987,8 @@ export function SetOcrScreen({ navigation, route }: any) {
         <>
           <Head title="AI result reading" sub="Read handwritten score sheets and WAEC/JAMB slips from photos" />
           {banner}
-          <View style={[s.card, { backgroundColor: d.active ? '#ecfdf5' : '#f8fafc' }]}>
-            <Text style={{ fontWeight: '800', color: d.active ? '#047857' : C.slate }}>{d.active ? 'On — photos are read with Claude' : 'Off'}</Text>
+          <View style={[s.card, { backgroundColor: tbg(d.active ? '#ecfdf5' : '#f8fafc') }]}>
+            <Text style={{ fontWeight: '800', color: tfg(d.active ? '#047857' : C.slate) }}>{d.active ? 'On — photos are read with Claude' : 'Off'}</Text>
             <Text style={{ color: C.slate, fontSize: 12.5, marginTop: 2 }}>{d.has_key ? `Key ${d.key_masked}${d.key_source === 'env' ? ' (from the server)' : ''}` : 'No API key yet.'}{d.anthropic_installed === false ? ' The server is missing the anthropic library.' : ''}</Text>
             {d.last_error ? <Text style={{ color: C.bad, fontSize: 12.5, marginTop: 4 }}>Last error: {String(d.last_error)}</Text> : null}
           </View>
@@ -995,7 +996,7 @@ export function SetOcrScreen({ navigation, route }: any) {
             <Seg value={f.engine} onChange={dr.put('engine')} options={[{ value: 'auto', label: 'Automatic' }, { value: 'claude', label: 'Claude' }, { value: 'tesseract', label: 'Tesseract' }]} />
             {(d.engine_status || []).map((e: any) => (
               <View key={e.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 3 }}>
-                <Icon name={e.available ? 'checkmark-circle' : 'ellipse-outline'} size={16} color={e.available ? C.good : C.faint} />
+                <Icon name={e.available ? 'checkmark-circle' : 'ellipse-outline'} size={16} color={tfg(e.available ? C.good : C.faint)} />
                 <Text style={{ flex: 1, marginLeft: 6, color: C.ink, fontSize: 13 }}>{e.label}{e.hint ? <Text style={{ color: C.muted }}> — {e.hint}</Text> : null}</Text>
               </View>
             ))}
@@ -1019,8 +1020,8 @@ export function SetOcrScreen({ navigation, route }: any) {
               const on = m.id === f.model;
               return (
                 <Pressable key={m.id} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => dr.put('model')(m.id)}
-                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
-                  <Icon name={on ? 'radio-button-on' : 'radio-button-off'} size={20} color={on ? C.brand : C.faint} />
+                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
+                  <Icon name={on ? 'radio-button-on' : 'radio-button-off'} size={20} color={tfg(on ? C.brand : C.faint)} />
                   <View style={{ flex: 1, marginLeft: 10 }}>
                     <Text style={{ color: C.ink, fontWeight: on ? '800' : '600' }}>{m.name}</Text>
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{m.note}</Text>
@@ -1057,8 +1058,8 @@ export function SetPaymentsScreen({ navigation, route }: any) {
         <>
           <Head title="Online fee payments" sub="Parents pay fees online; the money goes straight to the school's account" />
           {banner}
-          <View style={[s.card, { backgroundColor: d.configured ? '#ecfdf5' : '#fffbeb' }]}>
-            <Text style={{ fontWeight: '800', color: d.configured ? '#047857' : '#b45309' }}>{d.configured ? 'Connected — parents can pay online' : 'Not set up — parents can’t pay online yet'}</Text>
+          <View style={[s.card, { backgroundColor: tbg(d.configured ? '#ecfdf5' : '#fffbeb') }]}>
+            <Text style={{ fontWeight: '800', color: tfg(d.configured ? '#047857' : '#b45309') }}>{d.configured ? 'Connected — parents can pay online' : 'Not set up — parents can’t pay online yet'}</Text>
             {d.configured ? <Text style={{ color: C.slate, marginTop: 4 }}>Last 30 days: {o.count} online payment{o.count === 1 ? '' : 's'}, ₦{Number(o.total || 0).toLocaleString()}{o.last ? ` · last on ${o.last}` : ''}</Text> : null}
           </View>
           <Panel icon="card-outline" title="Payment provider">
@@ -1112,7 +1113,7 @@ export function SetNotificationsScreen({ navigation, route }: any) {
               const r = d.ready?.[c.id] || {};
               const why = !r.server ? 'The school hasn’t set this up yet' : !r.target ? (c.id === 'email' ? 'Add an email to your account' : c.id === 'sms' ? 'Add a phone number to your account' : c.id === 'push' ? 'Not switched on in any browser yet' : '') : r.to || '';
               return (
-                <View key={c.id} style={{ flexDirection: 'row', alignItems: 'center', borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                <View key={c.id} style={{ flexDirection: 'row', alignItems: 'center', borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                   <Icon name={CH_ICON[c.id] || 'ellipse-outline'} size={19} color={C.slate} />
                   <View style={{ flex: 1, marginLeft: 8 }}>
                     <Check label={c.label} sub={why} value={!!f.ch[c.id]} onChange={(v) => dr.setF({ ...f, ch: { ...f.ch, [c.id]: v } })} />

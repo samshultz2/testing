@@ -276,8 +276,10 @@ class Config:
     # updates any more and are asked to install the new APK.
     MOBILE_APP_RUNTIME = os.environ.get('MOBILE_APP_RUNTIME', '1')
     # The staff app (mobile-staff/): same idea, its own version and runtime.
-    MOBILE_STAFF_APP_LATEST = os.environ.get('MOBILE_STAFF_APP_LATEST', '1.2.1')
-    MOBILE_STAFF_APP_RUNTIME = os.environ.get('MOBILE_STAFF_APP_RUNTIME', '1')
+    # Staff app phone notifications through the Expo push service (0 turns them off).
+    APP_PUSH_ENABLED = os.environ.get('APP_PUSH_ENABLED', '1')
+    MOBILE_STAFF_APP_LATEST = os.environ.get('MOBILE_STAFF_APP_LATEST', '1.3.0')
+    MOBILE_STAFF_APP_RUNTIME = os.environ.get('MOBILE_STAFF_APP_RUNTIME', '2')
     TENANT_BASE_DOMAIN = os.environ.get('TENANT_BASE_DOMAIN', '')   # e.g. 'edusyncra.site'
     # The school served on the BARE apex host (so the pre-existing school keeps
     # edusyncra.site with no URL change). Empty = apex is the marketing site.

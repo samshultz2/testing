@@ -4,6 +4,7 @@ import { api } from '../api';
 import { useAuth } from '../auth';
 import { APP_VERSION } from '../config';
 import { Button, C, Card, ErrorBox, F, Field, Hero, HeroText, HeroTitle, Icon, IconBox, Screen, Text } from '../ui';
+import { tbg, tfg, tbd } from '../theme';
 
 const deviceInfo = () => ({ device: 'Staff app (' + Platform.OS + ')', platform: Platform.OS, app_version: APP_VERSION });
 
@@ -41,7 +42,7 @@ export default function LoginScreen() {
     <Screen top>
       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 22, marginTop: 4 }}>
         {school?.logo_url ? (
-          <Image source={{ uri: school.logo_url }} style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: '#fff', marginRight: 12 }} resizeMode="contain" />
+          <Image source={{ uri: school.logo_url }} style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: tbg('#fff'), marginRight: 12 }} resizeMode="contain" />
         ) : <View style={{ marginRight: 12 }}><IconBox name="school" tint="slate" size={52} /></View>}
         <View style={{ flex: 1 }}>
           <Text style={{ fontFamily: F.head, fontSize: 19, color: C.ink }} numberOfLines={2}>{school?.name || 'Your school'}</Text>

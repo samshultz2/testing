@@ -77,13 +77,19 @@ def _push_allowed(user_id, category='info'):
 
 
 def _push_fanout(title, body, url, user_id, role, category='info'):
-    from utils import webpush
-    if not webpush.is_configured():
+    from utils import webpush, app_push
+    web_on = webpush.is_configured()
+    app_on = app_push._enabled()
+    if not (web_on or app_on):
         return
     targets = [uid for uid in _push_targets(user_id, role)
                if _push_allowed(uid, category)]
-    if targets:
+    if not targets:
+        return
+    if web_on:
         webpush.push_to_users(targets, title or '', body or '', url)
+    if app_on:
+        app_push.push_to_users(targets, title or '', body or '', url)
 
 
 def deliver_to_user(user_id, title, body='', url=None, *, category='info',

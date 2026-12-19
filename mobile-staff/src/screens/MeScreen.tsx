@@ -6,6 +6,7 @@ import { APP_VERSION } from '../config';
 import { confirm } from '../confirm';
 import { useLoad } from '../useLoad';
 import { download } from '../site';
+import PhoneSettings from '../components/PhoneSettings';
 import { Avatar, Button, C, Card, ErrorBox, Group, Hero, HeroText, HeroTitle, naira, Pill, Row, Screen, Section, Text } from '../ui';
 
 const STATUS_TINT: Record<string, any> = { Present: 'green', Late: 'amber', Absent: 'rose', Leave: 'sky' };
@@ -113,6 +114,8 @@ export default function MeScreen({ navigation }: any) {
           </Group>
         </>
       ) : null}
+
+      <PhoneSettings navigation={navigation} />
 
       <Section title="Account" />
       <Group>

@@ -6,6 +6,7 @@ import { Pressable, TextInput, View } from 'react-native';
 import { download, fmtNum, openUrl, pct, tone, useSite, withQuery } from '../../site';
 import { ActionMenu, Badge, Blank, Head, Meter, PageView, Search, Select, Seg, Sheet, Tiles, toneColor, useNotice } from '../../kit';
 import { Button, C, Card, Choices, Icon, s, Text } from '../../ui';
+import { tbg, tfg, tbd } from '../../theme';
 
 const hasScores = (r: any) => r.total > 0 || Object.keys(r.subjects || {}).length > 0;
 const mean = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
@@ -30,7 +31,7 @@ function ScopePicker({ d, go, action = 'Show results' }: { d: any; go: (p: any) 
         onChange={(v) => go({ term_id: v, scopes: '' })} />
       <Text style={s.label}>Classes</Text>
       <Pressable disabled={!d.term_id} onPress={() => { setSel(new Set(loaded)); setOpen(true); }} style={[s.inputWrap, { justifyContent: 'space-between', marginBottom: 12, opacity: d.term_id ? 1 : 0.5 }]}>
-        <Text style={{ flex: 1, fontWeight: '600', color: scopes.length ? C.ink : C.faint }} numberOfLines={1}>{summary}</Text>
+        <Text style={{ flex: 1, fontWeight: '600', color: tfg(scopes.length ? C.ink : C.faint) }} numberOfLines={1}>{summary}</Text>
         <Icon name="chevron-down" size={18} color={C.muted} />
       </Pressable>
       <Sheet open={open} title="Classes & arms" onClose={() => setOpen(false)}>
@@ -39,9 +40,9 @@ function ScopePicker({ d, go, action = 'Show results' }: { d: any; go: (p: any) 
           const on = ids.filter((i: string) => sel.has(i)).length;
           const all = on === ids.length;
           return (
-            <View key={cls.class_id} style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+            <View key={cls.class_id} style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
               <Pressable onPress={() => toggleClass(cls, !all)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 4 }}>
-                <Icon name={all ? 'checkbox' : on ? 'remove-circle' : 'square-outline'} size={22} color={on ? C.brand : C.faint} />
+                <Icon name={all ? 'checkbox' : on ? 'remove-circle' : 'square-outline'} size={22} color={tfg(on ? C.brand : C.faint)} />
                 <Text style={{ marginLeft: 10, fontWeight: '700', fontSize: 16, color: C.ink, flex: 1 }}>{cls.class_name}</Text>
                 {cls.arms.length > 1 ? <Text style={{ color: C.muted }}>{on}/{cls.arms.length}</Text> : null}
               </Pressable>
@@ -51,8 +52,8 @@ function ScopePicker({ d, go, action = 'Show results' }: { d: any; go: (p: any) 
                     const k = String(a.assignment_id); const onA = sel.has(k);
                     return (
                       <Pressable key={k} onPress={() => toggle(k)} style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 99, borderWidth: 1.5,
-                        borderColor: onA ? C.brand : C.line, backgroundColor: onA ? C.brand : '#fff' }}>
-                        <Text style={{ color: onA ? '#fff' : C.slate, fontWeight: '600' }}>{a.arm_name || cls.class_name}</Text>
+                        borderColor: tbd(onA ? C.brand : C.line), backgroundColor: tbg(onA ? C.brand : '#fff') }}>
+                        <Text style={{ color: tfg(onA ? '#fff' : C.slate), fontWeight: '600' }}>{a.arm_name || cls.class_name}</Text>
                       </Pressable>
                     );
                   })}
@@ -98,7 +99,7 @@ function StudentCard({ r, rank, subjects, pm, multi, value, sub, hi }: any) {
           <Text style={{ fontWeight: '700', color: C.ink }}>{r.student}</Text>
           <Text style={{ fontSize: 12.5, color: C.muted }}>{multi ? r.scope_label + ' · ' : ''}{sub}</Text>
         </View>
-        <Text style={{ fontWeight: '700', fontSize: 17, color: toneColor(value == null ? '' : tone(value, pm)) }}>{value == null ? '–' : fmtNum(value)}</Text>
+        <Text style={{ fontWeight: '700', fontSize: 17, color: tfg(toneColor(value == null ? '' : tone(value, pm))) }}>{value == null ? '–' : fmtNum(value)}</Text>
         <Icon name={open ? 'chevron-up' : 'chevron-down'} size={18} color={C.faint} style={{ marginLeft: 6 }} />
       </Pressable>
       {open ? (
@@ -106,9 +107,9 @@ function StudentCard({ r, rank, subjects, pm, multi, value, sub, hi }: any) {
           {subjects.filter((x: any) => r.subjects[String(x.id)] != null).map((x: any) => {
             const v = r.subjects[String(x.id)];
             return (
-              <View key={x.id} style={{ width: '31%', backgroundColor: hi === String(x.id) ? '#eef2ff' : '#f8fafc', borderRadius: 10, padding: 8 }}>
+              <View key={x.id} style={{ width: '31%', backgroundColor: tbg(hi === String(x.id) ? '#eef2ff' : '#f8fafc'), borderRadius: 10, padding: 8 }}>
                 <Text style={{ fontSize: 11.5, color: C.muted }} numberOfLines={1}>{x.name}</Text>
-                <Text style={{ fontWeight: '700', color: toneColor(tone(v, pm)) }}>{fmtNum(v)}</Text>
+                <Text style={{ fontWeight: '700', color: tfg(toneColor(tone(v, pm))) }}>{fmtNum(v)}</Text>
               </View>
             );
           })}
@@ -217,15 +218,15 @@ export function ExploreScreen({ navigation, route }: any) {
                     const on = focus === sc.assignment_id;
                     return (
                       <Pressable key={sc.assignment_id} onPress={() => setFocus(on ? null : sc.assignment_id)} accessibilityState={{ selected: on }}
-                        style={[s.card, { width: '48.5%', padding: 12, marginBottom: 10, borderWidth: 2, borderColor: on ? C.brand : 'transparent' }]}>
+                        style={[s.card, { width: '48.5%', padding: 12, marginBottom: 10, borderWidth: 2, borderColor: tbd(on ? C.brand : 'transparent') }]}>
                         <Text style={{ fontWeight: '800', color: C.ink }} numberOfLines={1}>{sc.label}</Text>
                         <Text style={{ color: C.muted, fontSize: 12 }}>{st.n} students{filtering ? ` · ${st.match} match` : ''}</Text>
                         <View style={{ flexDirection: 'row', marginTop: 8 }}><Text style={{ flex: 1, color: C.slate, fontSize: 12.5 }}>Average</Text>
-                          <Text style={{ fontWeight: '800', color: toneColor(tone(st.avg, pm)) }}>{st.avg == null ? '–' : fmtNum(r1(st.avg))}</Text></View>
-                        <Meter value={st.avg || 0} max={100} color={toneColor(tone(st.avg, pm))} />
+                          <Text style={{ fontWeight: '800', color: tfg(toneColor(tone(st.avg, pm))) }}>{st.avg == null ? '–' : fmtNum(r1(st.avg))}</Text></View>
+                        <Meter value={st.avg || 0} max={100} color={tfg(toneColor(tone(st.avg, pm)))} />
                         <View style={{ flexDirection: 'row', marginTop: 8 }}><Text style={{ flex: 1, color: C.slate, fontSize: 12.5 }}>Passing</Text>
                           <Text style={{ fontWeight: '800', color: C.ink }}>{st.pass}%</Text></View>
-                        <Meter value={st.pass} max={100} color={st.pass >= 50 ? '#10b981' : '#ef4444'} />
+                        <Meter value={st.pass} max={100} color={tfg(st.pass >= 50 ? '#10b981' : '#ef4444')} />
                       </Pressable>
                     );
                   })}
@@ -313,7 +314,7 @@ export function CombineScreen({ navigation, route }: any) {
   }), [d, subjSel]); // eslint-disable-line
   return (
     <PageView p={p} footer={() => chosen.length && rows.length ? (
-      <View style={{ padding: 12, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: C.line }}>
+      <View style={{ padding: 12, backgroundColor: tbg('#fff'), borderTopWidth: 1, borderTopColor: C.line }}>
         <Button title="Export…" icon="download" onPress={() => setShowExport(true)} />
       </View>
     ) : null}>{() => {
@@ -398,8 +399,8 @@ export function CombineScreen({ navigation, route }: any) {
                     return (
                       <Pressable key={x.id} onPress={() => setSubjSel((set) => { const n = new Set(set); const k = String(x.id); n.has(k) ? n.delete(k) : n.add(k); return n; })}
                         accessibilityState={{ selected: on }} style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, borderWidth: 1.5,
-                          borderColor: on ? C.brand : C.line, backgroundColor: on ? C.brand : '#fff' }}>
-                        <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '600' }}>{on ? '✓ ' : ''}{x.name}</Text>
+                          borderColor: tbd(on ? C.brand : C.line), backgroundColor: tbg(on ? C.brand : '#fff') }}>
+                        <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '600' }}>{on ? '✓ ' : ''}{x.name}</Text>
                       </Pressable>
                     );
                   })}
@@ -413,7 +414,7 @@ export function CombineScreen({ navigation, route }: any) {
                     {conds.map((c, i) => {
                       const isCombo = c.basis.indexOf('combo') === 0;
                       return (
-                        <View key={c.id} style={{ borderBottomWidth: i < conds.length - 1 ? 1 : 0, borderBottomColor: '#f1f5f9', paddingBottom: 8, marginBottom: 8 }}>
+                        <View key={c.id} style={{ borderBottomWidth: i < conds.length - 1 ? 1 : 0, borderBottomColor: tbd('#f1f5f9'), paddingBottom: 8, marginBottom: 8 }}>
                           <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
                             <Text style={{ fontWeight: '800', color: C.brand, flex: 1 }}>{i === 0 ? 'Where' : 'and'}</Text>
                             <Pressable onPress={() => setConds((cs) => (cs.length > 1 ? cs.filter((x) => x.id !== c.id) : cs.map((x) => ({ ...x, value: '' }))))} hitSlop={8} accessibilityLabel="Remove condition">
@@ -456,8 +457,8 @@ export function CombineScreen({ navigation, route }: any) {
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
               {COLS.map(([k, l]) => (
                 <Pressable key={k} onPress={() => setCols((c) => ({ ...c, [k]: !c[k] }))} style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, borderWidth: 1.5,
-                  borderColor: cols[k] ? C.brand : C.line, backgroundColor: cols[k] ? C.soft : '#fff' }}>
-                  <Text style={{ color: cols[k] ? C.brand : C.slate, fontWeight: '600' }}>{cols[k] ? '✓ ' : ''}{l}</Text>
+                  borderColor: tbd(cols[k] ? C.brand : C.line), backgroundColor: tbg(cols[k] ? C.soft : '#fff') }}>
+                  <Text style={{ color: tfg(cols[k] ? C.brand : C.slate), fontWeight: '600' }}>{cols[k] ? '✓ ' : ''}{l}</Text>
                 </Pressable>
               ))}
             </View>

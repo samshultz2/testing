@@ -1,7 +1,9 @@
-import React from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Linking } from 'react-native';
+import * as QuickActions from 'expo-quick-actions';
+import { Platform, Pressable, ScrollView, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,7 +16,7 @@ import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
 import { SpaceGrotesk_600SemiBold } from '@expo-google-fonts/space-grotesk/600SemiBold';
 import { SpaceGrotesk_700Bold } from '@expo-google-fonts/space-grotesk/700Bold';
 import { AuthProvider, useAuth } from './src/auth';
-import { C, F, Loading, Text } from './src/ui';
+import { C, DARK, F, Loading, Text } from './src/ui';
 import SchoolScreen from './src/screens/SchoolScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import PasswordScreen from './src/screens/PasswordScreen';
@@ -32,6 +34,11 @@ import MessagesScreen, { MessageScreen } from './src/screens/MessagesScreen';
 import MeScreen from './src/screens/MeScreen';
 import MenuScreen from './src/screens/MenuScreen';
 import './src/routes';
+import { AppLock, NotificationsScreen, OfflineBar, OutboxScreen, ScanScreen, SearchScreen } from './src/screens/NativeScreens';
+import { navRef, openPath, rootNav, startNotifications } from './src/push';
+import { startOutbox } from './src/outbox';
+import { biometricsReady, lockPref } from './src/native';
+import { scanAndCheckIn, scanAnything } from './src/scanActions';
 import WorkflowScreen from './src/screens/results/WorkflowScreen';
 import BroadsheetScreen from './src/screens/results/BroadsheetScreen';
 import BulkEntryScreen from './src/screens/results/BulkEntryScreen';
@@ -82,11 +89,13 @@ import { AttAlertsScreen, AttDailyScreen, AttTermlyScreen, AttWeeklyScreen } fro
 import { AttAnalyticsScreen, AttInterventionsScreen, AttStudentScreen } from './src/screens/attendance/InsightScreens';
 import CampaignScreen from './src/screens/comms/CampaignScreen';
 import { AnnouncementsScreen, CommsComposeScreen, CommsHistoryScreen, CommsHubScreen, CommsReportsScreen, CommsSettingsScreen, ContactsScreen, InboxScreen, InboxThreadScreen, TemplatesScreen } from './src/screens/comms/CommsScreens';
+import { tbg, tfg, tbd } from './src/theme';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
 
-const theme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, primary: C.brand, background: C.bg, card: C.bg, text: C.ink, border: C.line } };
+const BASE = DARK ? DarkTheme : DefaultTheme;
+const theme = { ...BASE, colors: { ...BASE.colors, primary: C.brand, background: C.bg, card: C.bg, text: C.ink, border: C.line } };
 const header = {
   headerStyle: { backgroundColor: C.bg }, headerShadowVisible: false, headerTintColor: C.ink,
   headerTitleStyle: { fontFamily: F.head, fontSize: 19, color: C.ink }, headerBackButtonDisplayMode: 'minimal' as const,
@@ -94,7 +103,7 @@ const header = {
 };
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 const icon = (name: string) => ({ color, focused }: { color: string; focused: boolean }) =>
-  <Ionicons name={(focused ? name : name + '-outline') as IconName} size={23} color={color} />;
+  <Ionicons name={(focused ? name : name + '-outline') as IconName} size={23} color={tfg(color)} />;
 
 function MainTabs() {
   // Room for an icon plus a DM Sans label, plus the phone's navigation-bar inset.
@@ -104,7 +113,7 @@ function MainTabs() {
     <Tabs.Navigator screenOptions={{
       headerShown: false, tabBarActiveTintColor: C.brand, tabBarInactiveTintColor: C.faint,
       tabBarLabelStyle: { fontSize: 11.5, lineHeight: 15, fontFamily: F.semi, marginTop: 2 },
-      tabBarStyle: { backgroundColor: '#fff', borderTopColor: C.line, height: 64 + insets.bottom },
+      tabBarStyle: { backgroundColor: tbg('#fff'), borderTopColor: C.line, height: 64 + insets.bottom },
       tabBarItemStyle: { paddingTop: 6 },
       sceneStyle: { backgroundColor: C.bg },
     }}>
@@ -134,6 +143,10 @@ function Root() {
       ) : (
         <>
           <Stack.Screen name="Main" component={MainTabs} options={{ headerShown: false }} />
+          <Stack.Screen name="Scan" component={ScanScreen} options={{ title: 'Scan', headerTransparent: true, headerTintColor: '#fff', headerTitleStyle: { fontFamily: F.head, fontSize: 19, color: '#fff' } }} />
+          <Stack.Screen name="Search" component={SearchScreen} options={{ title: 'Search everything' }} />
+          <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ title: 'Notifications' }} />
+          <Stack.Screen name="Outbox" component={OutboxScreen} options={{ title: 'Waiting to send' }} />
           <Stack.Screen name="Attendance" component={AttendanceScreen} />
           <Stack.Screen name="AttMark" component={AttMarkScreen} options={{ title: 'Attendance' }} />
           <Stack.Screen name="AttWeek" component={AttWeekScreen} options={{ title: 'Attendance' }} />
@@ -469,6 +482,61 @@ function Root() {
   );
 }
 
+/** Phone extras while signed in: notifications, the offline outbox, home-screen
+ *  shortcuts, edusyncrastaff:// links, the offline bar and the fingerprint lock. */
+function SignedInExtras() {
+  const { user, features } = useAuth();
+  const [lock, setLock] = useState<{ on: boolean; label: string }>({ on: false, label: 'Fingerprint' });
+  const live = !!user && !user.must_change_password;
+  useEffect(() => {
+    if (!live) return;
+    const stops = [startOutbox(), startNotifications()];
+    (async () => { const [on, b] = await Promise.all([lockPref.get(), biometricsReady()]); setLock({ on: on && b.ok, label: b.label }); })();
+    return () => stops.forEach((f) => f());
+  }, [live]);
+  // Long-press shortcuts on the app icon.
+  useEffect(() => {
+    if (!live || Platform.OS === 'web') return;
+    const ic = (ios: string) => (Platform.OS === 'android' ? 'ic_launcher' : ios);
+    QuickActions.setItems([
+      { id: 'checkin', title: 'Check in', icon: ic('symbol:qrcode.viewfinder') },
+      ...(features.attendance ? [{ id: 'mark', title: 'Mark attendance', icon: ic('symbol:checklist') }] : []),
+      { id: 'search', title: 'Search', icon: ic('search') },
+      { id: 'scan', title: 'Scan a code', icon: ic('symbol:barcode.viewfinder') },
+    ]).catch(() => {});
+    const go = (a?: QuickActions.Action | null) => {
+      if (!a) return;
+      setTimeout(() => {
+        if (a.id === 'checkin') scanAndCheckIn(rootNav);
+        else if (a.id === 'mark') rootNav.navigate('AttMark');
+        else if (a.id === 'search') rootNav.navigate('Search');
+        else if (a.id === 'scan') scanAnything(rootNav);
+      }, 400);
+    };
+    go(QuickActions.initial);
+    const sub = QuickActions.addListener(go);
+    return () => sub.remove();
+  }, [live, features.attendance]);
+  // edusyncrastaff://open?path=/students/4 (links carry a page path only).
+  useEffect(() => {
+    if (!live) return;
+    const handle = (url: string | null) => {
+      const m = (url || '').match(/^edusyncrastaff:\/\/open\?path=([^&#]+)/i);
+      if (m) setTimeout(() => openPath(decodeURIComponent(m[1])), 400);
+    };
+    Linking.getInitialURL().then(handle).catch(() => {});
+    const sub = Linking.addEventListener('url', (e) => handle(e.url));
+    return () => sub.remove();
+  }, [live]);
+  if (!live) return null;
+  return (
+    <>
+      <OfflineBar onOpen={() => rootNav.navigate('Outbox')} />
+      <AppLock enabled={lock.on} label={lock.label} />
+    </>
+  );
+}
+
 /** Shows what went wrong instead of letting the app close, so a staff member can
  *  tell their school (or try again) rather than seeing it vanish. */
 class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { error: Error | null }> {
@@ -478,11 +546,11 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { err
     const e = this.state.error;
     if (!e) return this.props.children;
     return (
-      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, backgroundColor: '#fff' }}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, backgroundColor: tbg('#fff') }}>
         <Text style={{ fontSize: 20, fontWeight: '700', color: C.ink, marginBottom: 8 }}>Something went wrong</Text>
         <Text style={{ color: C.muted, marginBottom: 12 }}>The app hit a problem. Tap Try again. If it keeps happening, show this message to your school.</Text>
-        <View style={{ backgroundColor: '#f4f4f4', borderRadius: 8, padding: 12, marginBottom: 16 }}>
-          <Text selectable style={{ fontSize: 12, color: '#444' }}>{String(e?.message || e).slice(0, 600)}</Text>
+        <View style={{ backgroundColor: tbg('#f4f4f4'), borderRadius: 8, padding: 12, marginBottom: 16 }}>
+          <Text selectable style={{ fontSize: 12, color: tfg('#444') }}>{String(e?.message || e).slice(0, 600)}</Text>
         </View>
         <Pressable onPress={() => this.setState({ error: null })} style={{ backgroundColor: C.brand, padding: 14, borderRadius: 10, alignItems: 'center' }}>
           <Text style={{ color: '#fff', fontWeight: '700' }}>Try again</Text>
@@ -502,9 +570,10 @@ export default function App() {
     <ErrorBoundary>
     <SafeAreaProvider>
       <AuthProvider>
-        <NavigationContainer theme={theme}>
-          <StatusBar style="dark" />
+        <NavigationContainer theme={theme} ref={navRef}>
+          <StatusBar style={DARK ? 'light' : 'dark'} />
           <Root />
+          <SignedInExtras />
         </NavigationContainer>
       </AuthProvider>
     </SafeAreaProvider>

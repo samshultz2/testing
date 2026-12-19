@@ -4,6 +4,7 @@ import { api, Form } from '../api';
 import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
 import { Button, C, Card, Choices, Empty, ErrorBox, Field, Icon, Loading, Pill, Screen, Text } from '../ui';
+import { tbg, tfg, tbd } from '../theme';
 
 const AUDIENCES = [
   { value: 'All', label: 'Everyone' }, { value: 'Staff', label: 'Staff' },
@@ -69,7 +70,7 @@ export function NewNoticeScreen({ navigation, route }: any) {
         <Choices items={AUDIENCES} value={audience} onChange={setAudience} />
         <Pressable onPress={() => setPinned(!pinned)} accessibilityRole="checkbox" accessibilityState={{ checked: pinned }}
           style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 14 }}>
-          <Icon name={pinned ? 'checkbox' : 'square-outline'} size={22} color={pinned ? C.brand : C.faint} />
+          <Icon name={pinned ? 'checkbox' : 'square-outline'} size={22} color={tfg(pinned ? C.brand : C.faint)} />
           <Text style={{ marginLeft: 8, color: C.ink }}>Pin to the top</Text>
         </Pressable>
         {err ? <ErrorBox message={err} /> : null}

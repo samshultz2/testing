@@ -6,6 +6,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { canWrite, download, openUrl, upload, useSite } from '../../site';
 import { Blank, Head, Meter, PageView, Ring, Select, Seg, Tiles, toneColor, useNotice } from '../../kit';
 import { Button, C, Card, Icon, IconBox, IconName, naira, Row, s, Text, Tint } from '../../ui';
+import { tbg, tfg, tbd } from '../../theme';
 
 const pctS = (v: any) => (v == null ? '—' : `${v}%`);
 const toneOf = (v: any, good = 85, mid = 70) => (v == null ? '' : v >= good ? 'good' : v >= mid ? 'mid' : 'bad');
@@ -42,7 +43,7 @@ function Stat({ label, value, sub, tone }: { label: string; value: any; sub?: st
   return (
     <View style={{ flex: 1, minWidth: 90, marginBottom: 8 }}>
       <Text style={{ color: C.muted, fontSize: 12.5 }}>{label}</Text>
-      <Text style={{ fontWeight: '800', fontSize: 18, color: toneColor(tone || '') }}>{value}</Text>
+      <Text style={{ fontWeight: '800', fontSize: 18, color: tfg(toneColor(tone || '')) }}>{value}</Text>
       {sub ? <Text style={{ color: C.muted, fontSize: 12 }}>{sub}</Text> : null}
     </View>
   );
@@ -51,8 +52,8 @@ const StatRow = ({ children }: { children: React.ReactNode }) => <View style={{ 
 
 function GenderBar({ m, f }: { m: number; f: number }) {
   return (
-    <View style={{ flexDirection: 'row', height: 10, borderRadius: 99, overflow: 'hidden', backgroundColor: '#e2e8f0' }}>
-      <View style={{ flex: m || 0.0001, backgroundColor: '#3b82f6' }} /><View style={{ flex: f || 0.0001, backgroundColor: '#ec4899' }} />
+    <View style={{ flexDirection: 'row', height: 10, borderRadius: 99, overflow: 'hidden', backgroundColor: tbg('#e2e8f0') }}>
+      <View style={{ flex: m || 0.0001, backgroundColor: tbg('#3b82f6') }} /><View style={{ flex: f || 0.0001, backgroundColor: tbg('#ec4899') }} />
     </View>
   );
 }
@@ -101,7 +102,7 @@ export function ReportsSummaryScreen({ navigation, route }: any) {
                 </View>
               </View>
               <GenderBar m={st.male} f={st.female} />
-              <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 6, marginBottom: 10 }}><Text style={{ color: '#3b82f6' }}>●</Text> Boys {st.male}   <Text style={{ color: '#ec4899' }}>●</Text> Girls {st.female}</Text>
+              <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 6, marginBottom: 10 }}><Text style={{ color: tfg('#3b82f6') }}>●</Text> Boys {st.male}   <Text style={{ color: tfg('#ec4899') }}>●</Text> Girls {st.female}</Text>
               {st.by_class.map((c: any) => (
                 <View key={c.name} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 4 }}>
                   <Text style={{ width: 70, color: C.slate }} numberOfLines={1}>{c.name}</Text>
@@ -122,7 +123,7 @@ export function ReportsSummaryScreen({ navigation, route }: any) {
                   {at.weekly.map((w: any) => (
                     <View key={w.label} style={{ flex: 1, alignItems: 'center' }}>
                       <View style={{ height: 66, justifyContent: 'flex-end', width: '60%' }}>
-                        <View style={{ height: `${Math.max(4, w.rate)}%`, backgroundColor: toneColor(toneOf(w.rate)), borderRadius: 4 }} /></View>
+                        <View style={{ height: `${Math.max(4, w.rate)}%`, backgroundColor: tbg(toneColor(toneOf(w.rate))), borderRadius: 4 }} /></View>
                       <Text style={{ fontSize: 10.5, color: C.muted, marginTop: 3 }}>{String(w.label).replace('Wk ', 'W')}</Text>
                     </View>
                   ))}
@@ -134,7 +135,7 @@ export function ReportsSummaryScreen({ navigation, route }: any) {
                   {at.low_classes.map((c: any) => (
                     <View key={c.name} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 4 }}>
                       <Text style={{ width: 80, color: C.slate }} numberOfLines={1}>{c.name}</Text>
-                      <View style={{ flex: 1 }}><Meter value={c.rate} max={100} color={toneColor(toneOf(c.rate))} /></View>
+                      <View style={{ flex: 1 }}><Meter value={c.rate} max={100} color={tfg(toneColor(toneOf(c.rate)))} /></View>
                       <Text style={{ width: 46, textAlign: 'right', fontWeight: '700' }}>{c.rate}%</Text>
                     </View>
                   ))}
@@ -146,7 +147,7 @@ export function ReportsSummaryScreen({ navigation, route }: any) {
             <Block icon="wallet" title="Fees this term" link={L.finance} linkText="Finance" navigation={navigation}>
               <Text style={{ fontWeight: '800', fontSize: 22, color: C.ink }}>{naira(Math.round(fi.collected))}</Text>
               <Text style={{ color: C.muted }}>collected of {naira(Math.round(fi.payable))}</Text>
-              <Meter value={fi.collected} max={fi.payable || 1} color={toneColor(toneOf(fi.rate, 80, 50))} />
+              <Meter value={fi.collected} max={fi.payable || 1} color={tfg(toneColor(toneOf(fi.rate, 80, 50)))} />
               <View style={{ height: 10 }} />
               <StatRow>
                 <Stat label="Still owed" value={short(fi.outstanding)} tone={fi.outstanding ? 'bad' : 'good'} sub={fi.defaulters ? plural(fi.defaulters, 'student') : 'all paid'} />
@@ -186,7 +187,7 @@ export function ReportsSummaryScreen({ navigation, route }: any) {
           {ev ? (
             <Block icon="calendar" title="Coming up" link={L.events} linkText="Calendar" navigation={navigation}>
               {ev.upcoming.length ? ev.upcoming.map((e: any, i: number) => (
-                <View key={i} style={{ flexDirection: 'row', paddingVertical: 8, borderLeftWidth: 4, borderLeftColor: e.color || C.brand, paddingLeft: 10, marginBottom: 6 }}>
+                <View key={i} style={{ flexDirection: 'row', paddingVertical: 8, borderLeftWidth: 4, borderLeftColor: tbd(e.color || C.brand), paddingLeft: 10, marginBottom: 6 }}>
                   <Text style={{ width: 54, fontWeight: '800', color: C.ink }}>{fmtDate(e.date)}</Text>
                   <View style={{ flex: 1 }}>
                     <Text style={{ fontWeight: '700', color: C.ink }}>{e.title}</Text>
@@ -307,13 +308,13 @@ export function ImportStudentsScreen({ navigation, route }: any) {
         <Head title="Import students" sub="Add many students at once from Excel or CSV." />
         {banner}
         {result ? (
-          <Card style={{ backgroundColor: '#ecfdf5', shadowOpacity: 0 }}>
-            <Text style={{ fontWeight: '800', color: '#047857' }}>✓ {result.message}</Text>
-            {result.warnings.map((w: string, i: number) => <Text key={i} style={{ color: '#92400e', marginTop: 4 }}>• {w}</Text>)}
-            {result.more ? <Text style={{ color: '#92400e', marginTop: 4 }}>… and {result.more} more</Text> : null}
+          <Card style={{ backgroundColor: tbg('#ecfdf5'), shadowOpacity: 0 }}>
+            <Text style={{ fontWeight: '800', color: tfg('#047857') }}>✓ {result.message}</Text>
+            {result.warnings.map((w: string, i: number) => <Text key={i} style={{ color: tfg('#92400e'), marginTop: 4 }}>• {w}</Text>)}
+            {result.more ? <Text style={{ color: tfg('#92400e'), marginTop: 4 }}>… and {result.more} more</Text> : null}
           </Card>
         ) : null}
-        <Pressable onPress={pick} style={[s.card, { alignItems: 'center', paddingVertical: 26, borderWidth: 2, borderStyle: 'dashed', borderColor: file ? C.brand : C.line }]}>
+        <Pressable onPress={pick} style={[s.card, { alignItems: 'center', paddingVertical: 26, borderWidth: 2, borderStyle: 'dashed', borderColor: tbd(file ? C.brand : C.line) }]}>
           <IconBox name={file ? 'document' : 'cloud-upload'} tint={file ? 'green' : 'indigo'} size={52} />
           <Text style={{ fontWeight: '800', fontSize: 16, color: C.ink, marginTop: 10 }}>{file ? file.name : 'Choose the spreadsheet'}</Text>
           <Text style={{ color: C.muted, textAlign: 'center', marginTop: 6, lineHeight: 19 }}>Only Surname and First name are required. Use the template for the other columns.</Text>

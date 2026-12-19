@@ -5,6 +5,7 @@ import { act, canWrite, download, openUrl, queryOf, useSite, withQuery } from '.
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Button, C, F, Field, Icon, IconName, s, Text } from '../../ui';
 import { Cols, CompareRows, HBars, LineChart, Panel, StackBar, Table, n1 } from '../results/charts';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* JSS3 (BECE) and Basic 6 (Common Entrance / NCEE) exams: the levels hub,
  * each level's dashboard with filters, entry by student or by subject,
@@ -48,16 +49,16 @@ const yearOpts = (ys: any[], cur?: any) => Array.from(new Set([...(ys || []), ..
 function GChip({ g, label, bands, score }: { g: string; label?: string; bands: Band[]; score?: any }) {
   const k = kindOf(bands, g);
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: KIND_BG[k] || '#f1f5f9', borderRadius: 8, paddingHorizontal: 7, paddingVertical: 3, marginRight: 6, marginBottom: 6 }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg(KIND_BG[k] || '#f1f5f9'), borderRadius: 8, paddingHorizontal: 7, paddingVertical: 3, marginRight: 6, marginBottom: 6 }}>
       {label ? <Text style={{ color: C.slate, fontSize: 12, marginRight: 4 }} numberOfLines={1}>{label}</Text> : null}
-      <Text style={{ color: KIND_COL[k] || C.ink, fontWeight: '800', fontSize: 12.5 }}>{g || '–'}</Text>
+      <Text style={{ color: tfg(KIND_COL[k] || C.ink), fontWeight: '800', fontSize: 12.5 }}>{g || '–'}</Text>
       {score != null && score !== '' ? <Text style={{ color: C.muted, fontSize: 11.5, marginLeft: 3 }}>{n1(score)}</Text> : null}
     </View>
   );
 }
 
 function KindBar({ counts }: { counts: Record<string, number> }) {
-  const parts = ['distinction', 'credit', 'pass', 'fail'].map((k) => ({ label: k[0].toUpperCase() + k.slice(1), value: counts?.[k] || 0, color: KIND_COL[k] }));
+  const parts = ['distinction', 'credit', 'pass', 'fail'].map((k) => ({ label: k[0].toUpperCase() + k.slice(1), value: counts?.[k] || 0, color: tfg(KIND_COL[k]) }));
   return parts.some((p) => p.value) ? <StackBar parts={parts} /> : null;
 }
 
@@ -93,7 +94,7 @@ export function ExamLevelsScreen({ navigation, route }: any) {
             <Panel icon="flag" title="Needs attention">
               {h.attention.map((a: any, i: number) => (
                 <Pressable key={i} onPress={() => go(a.href)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
-                  <Icon name={faIcon(a.icon, 'alert-circle')} size={18} color={TONE_COL[a.tone] || C.slate} />
+                  <Icon name={faIcon(a.icon, 'alert-circle')} size={18} color={tfg(TONE_COL[a.tone] || C.slate)} />
                   <Text style={{ flex: 1, color: C.ink, marginHorizontal: 10, fontSize: 13.5 }}>{a.text}</Text>
                   <Text style={{ color: C.brand, fontWeight: '700', fontSize: 12.5 }}>{a.action}</Text>
                 </Pressable>
@@ -113,13 +114,13 @@ export function ExamLevelsScreen({ navigation, route }: any) {
                     {e.value != null ? (
                       <View style={{ alignItems: 'flex-end' }}>
                         <Text style={{ fontFamily: F.bold, fontSize: 18, color: C.ink }}>{n1(e.value)}{e.unit || ''}</Text>
-                        {e.delta != null ? <Text style={{ fontSize: 12, color: e.delta >= 0 ? C.good : C.bad }}>{e.delta >= 0 ? '▲' : '▼'} {n1(Math.abs(e.delta))}{e.delta_unit || ''}{e.prev_period ? ` vs ${e.prev_period}` : ''}</Text> : null}
+                        {e.delta != null ? <Text style={{ fontSize: 12, color: tfg(e.delta >= 0 ? C.good : C.bad) }}>{e.delta >= 0 ? '▲' : '▼'} {n1(Math.abs(e.delta))}{e.delta_unit || ''}{e.prev_period ? ` vs ${e.prev_period}` : ''}</Text> : null}
                       </View>
                     ) : e.add_href ? <Badge text="Add" tint="indigo" /> : null}
                   </View>
                   {e.meter != null ? (
-                    <View style={{ height: 6, borderRadius: 3, backgroundColor: '#eef2f7', marginTop: 7, overflow: 'hidden' }}>
-                      <View style={{ width: `${Math.max(0, Math.min(100, e.meter))}%`, height: 6, backgroundColor: TONE_COL[e.tone] || C.brand }} />
+                    <View style={{ height: 6, borderRadius: 3, backgroundColor: tbg('#eef2f7'), marginTop: 7, overflow: 'hidden' }}>
+                      <View style={{ width: `${Math.max(0, Math.min(100, e.meter))}%`, height: 6, backgroundColor: tbg(TONE_COL[e.tone] || C.brand) }} />
                     </View>
                   ) : null}
                   {(e.facts || []).length ? (
@@ -281,7 +282,7 @@ export function SchoolExamScreen({ navigation, route }: any) {
                     <Pressable key={c.id} onPress={() => picking ? setPicked({ ...picked, [c.id]: !picked[c.id] }) : open(withQuery(`${root(lv)}/${body}/student/${c.id}`, { year }), c.name)}
                       style={[s.card, { paddingVertical: 12 }, picked[c.id] && { borderWidth: 2, borderColor: C.bad }]}>
                       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                        {picking ? <Icon name={picked[c.id] ? 'checkbox' : 'square-outline'} size={22} color={picked[c.id] ? C.bad : C.faint} style={{ marginRight: 8 }} /> : (
+                        {picking ? <Icon name={picked[c.id] ? 'checkbox' : 'square-outline'} size={22} color={tfg(picked[c.id] ? C.bad : C.faint)} style={{ marginRight: 8 }} /> : (
                           <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: C.bg, alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
                             <Text style={{ fontWeight: '800', color: C.ink, fontSize: 13 }}>{c.position ?? '–'}</Text>
                           </View>
@@ -292,7 +293,7 @@ export function SchoolExamScreen({ navigation, route }: any) {
                         </View>
                         <View style={{ alignItems: 'flex-end' }}>
                           <Text style={{ fontFamily: F.bold, color: C.ink }}>{n1(c.avg_pct)}%</Text>
-                          <Text style={{ color: c.meets_benchmark ? C.good : C.muted, fontSize: 12 }}>{c.credits} credit{c.credits === 1 ? '' : 's'}</Text>
+                          <Text style={{ color: tfg(c.meets_benchmark ? C.good : C.muted), fontSize: 12 }}>{c.credits} credit{c.credits === 1 ? '' : 's'}</Text>
                         </View>
                       </View>
                       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 }}>
@@ -323,9 +324,9 @@ export function SchoolExamScreen({ navigation, route }: any) {
                           <Text style={{ color: C.muted, fontSize: 11.5 }}>credit</Text>
                         </View>
                       </View>
-                      <View style={{ marginTop: 8 }}><StackBar legend={false} parts={bands.map((b) => ({ label: b.grade, value: r.grades?.[b.grade] || 0, color: KIND_COL[b.kind] || C.faint }))} /></View>
+                      <View style={{ marginTop: 8 }}><StackBar legend={false} parts={bands.map((b) => ({ label: b.grade, value: r.grades?.[b.grade] || 0, color: tfg(KIND_COL[b.kind] || C.faint) }))} /></View>
                       <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-                        {bands.filter((b) => r.grades?.[b.grade]).map((b) => <Text key={b.grade} style={{ color: KIND_COL[b.kind], fontSize: 12, marginRight: 10, fontWeight: '700' }}>{b.grade} {r.grades[b.grade]}</Text>)}
+                        {bands.filter((b) => r.grades?.[b.grade]).map((b) => <Text key={b.grade} style={{ color: tfg(KIND_COL[b.kind]), fontSize: 12, marginRight: 10, fontWeight: '700' }}>{b.grade} {r.grades[b.grade]}</Text>)}
                       </View>
                     </Pressable>
                   ))}
@@ -339,7 +340,7 @@ export function SchoolExamScreen({ navigation, route }: any) {
                         <Pressable key={c.id} onPress={() => open(withQuery(`${root(lv)}/${body}/student/${c.id}`, { year }), c.name)} style={{ flexDirection: 'row', paddingVertical: 7, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
                           <Text style={{ width: 24, color: C.muted }}>{i + 1}</Text>
                           <Text style={{ flex: 1, color: C.ink }} numberOfLines={1}>{c.name}</Text>
-                          <Text style={{ color: KIND_COL[b.kind], fontWeight: '800' }}>{c.grades?.[b.grade] || 0} × {b.grade}</Text>
+                          <Text style={{ color: tfg(KIND_COL[b.kind]), fontWeight: '800' }}>{c.grades?.[b.grade] || 0} × {b.grade}</Text>
                         </Pressable>
                       ))}
                     </Panel>
@@ -372,7 +373,7 @@ const clean = (rows: any[]): Res[] => (rows || []).filter((r: any) => r.name).ma
 function ScoreBox({ value, onChange, label, width = 64 }: { value: string; onChange: (v: string) => void; label: string; width?: number }) {
   return (
     <TextInput value={value} onChangeText={onChange} keyboardType="decimal-pad" placeholder="Score" placeholderTextColor={C.faint} accessibilityLabel={label}
-      style={{ width, borderWidth: 1, borderColor: C.line, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 8, color: C.ink, textAlign: 'center', backgroundColor: '#fff' }} />
+      style={{ width, borderWidth: 1, borderColor: C.line, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 8, color: C.ink, textAlign: 'center', backgroundColor: tbg('#fff') }} />
   );
 }
 
@@ -383,8 +384,8 @@ function GradePick({ value, onChange, bands }: { value: string; onChange: (g: st
         const on = value === b.grade;
         return (
           <Pressable key={b.grade} onPress={() => onChange(on ? '' : b.grade)} accessibilityLabel={`Grade ${b.grade}`}
-            style={{ minWidth: 34, paddingHorizontal: 8, paddingVertical: 7, borderRadius: 9, marginRight: 5, marginTop: 4, alignItems: 'center', backgroundColor: on ? (KIND_COL[b.kind] || C.brand) : (KIND_BG[b.kind] || C.bg) }}>
-            <Text style={{ fontWeight: '800', fontSize: 13, color: on ? '#fff' : (KIND_COL[b.kind] || C.ink) }}>{b.grade}</Text>
+            style={{ minWidth: 34, paddingHorizontal: 8, paddingVertical: 7, borderRadius: 9, marginRight: 5, marginTop: 4, alignItems: 'center', backgroundColor: tbg(on ? (KIND_COL[b.kind] || C.brand) : (KIND_BG[b.kind] || C.bg)) }}>
+            <Text style={{ fontWeight: '800', fontSize: 13, color: tfg(on ? '#fff' : (KIND_COL[b.kind] || C.ink)) }}>{b.grade}</Text>
           </Pressable>
         );
       })}
@@ -800,7 +801,7 @@ export function SchoolExamAnalyticsScreen({ navigation, route }: any) {
                         <View key={x.id} style={{ flexDirection: 'row', paddingVertical: 5 }}>
                           <Text style={{ flex: 1, color: C.ink }} numberOfLines={1}>{x.name}</Text>
                           <Text style={{ color: C.slate, fontSize: 12.5 }}>{n1(x.internal)}% → {n1(x.external)}%  </Text>
-                          <Text style={{ color: col, fontWeight: '700' }}>{x.gap > 0 ? '+' : ''}{n1(x.gap)}</Text>
+                          <Text style={{ color: tfg(col), fontWeight: '700' }}>{x.gap > 0 ? '+' : ''}{n1(x.gap)}</Text>
                         </View>
                       ))}
                     </View>
@@ -852,12 +853,12 @@ export function SchoolExamCompareScreen({ route }: any) {
               {(c.subjects || []).length ? (
                 <Panel icon="list" title="Subjects" sub="Credit rate in each exam">
                   <Table first={130} head={['Subject', an, bn, 'Gap']} rows={c.subjects.map((x: any) => ({ key: x.subject, cells: [x.subject, `${n1(x.state_credit)}%`, `${n1(x.federal_credit)}%`,
-                    <Text key="g" style={{ textAlign: 'center', width: 74, fontWeight: '700', color: x.diff == null ? C.muted : x.diff >= 0 ? C.good : C.bad }}>{x.diff == null ? '–' : `${x.diff > 0 ? '+' : ''}${n1(x.diff)}`}</Text>] }))} />
+                    <Text key="g" style={{ textAlign: 'center', width: 74, fontWeight: '700', color: tfg(x.diff == null ? C.muted : x.diff >= 0 ? C.good : C.bad) }}>{x.diff == null ? '–' : `${x.diff > 0 ? '+' : ''}${n1(x.diff)}`}</Text>] }))} />
                 </Panel>
               ) : null}
               {ys.length > 1 ? (
                 <Panel icon="trending-up" title="Benchmark rate over the years">
-                  <LineChart labels={ys.map(String)} suffix="%" series={[{ name: an, values: ys.map((y) => at(ts, y)), color: C.brand }, { name: bn, values: ys.map((y) => at(tf, y)), color: '#f59e0b' }]} />
+                  <LineChart labels={ys.map(String)} suffix="%" series={[{ name: an, values: ys.map((y) => at(ts, y)), color: C.brand }, { name: bn, values: ys.map((y) => at(tf, y)), color: tfg('#f59e0b') }]} />
                 </Panel>
               ) : null}
             </>
@@ -895,7 +896,7 @@ export function SchoolExamSubjectScreen({ navigation, route }: any) {
               {(x.by_arm || []).length > 1 ? <Panel icon="people" title="By arm"><HBars rows={x.by_arm} pctSign label={(g: any) => g.group} value={(g: any) => g.credit_rate} sub={(g: any) => `${g.entries} entries · mean ${n1(g.mean_pct)}%`} /></Panel> : null}
               {(x.trend || []).length > 1 ? (
                 <Panel icon="trending-up" title="Credit rate by year">
-                  <LineChart labels={x.trend.map((t: any) => String(t.year))} suffix="%" series={[{ name: 'Credit', values: x.trend.map((t: any) => t.credit_rate) }, { name: 'Pass', values: x.trend.map((t: any) => t.pass_rate), color: '#f59e0b' }]} />
+                  <LineChart labels={x.trend.map((t: any) => String(t.year))} suffix="%" series={[{ name: 'Credit', values: x.trend.map((t: any) => t.credit_rate) }, { name: 'Pass', values: x.trend.map((t: any) => t.pass_rate), color: tfg('#f59e0b') }]} />
                 </Panel>
               ) : null}
               {bands.map((b) => (x.by_grade?.[b.grade] || []).length ? (
@@ -903,7 +904,7 @@ export function SchoolExamSubjectScreen({ navigation, route }: any) {
                   {x.by_grade[b.grade].map((e: any, i: number) => (
                     <Pressable key={e.id} onPress={() => openUrl(navigation, withQuery(`${root(lv)}/${d.body}/student/${e.student_id}`, { year: d.year }), e.student_name)} style={{ flexDirection: 'row', paddingVertical: 7, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
                       <Text style={{ flex: 1, color: C.ink }}>{e.student_name}</Text>
-                      <Text style={{ color: KIND_COL[b.kind], fontWeight: '700' }}>{e.score == null ? b.grade : n1(e.score)}</Text>
+                      <Text style={{ color: tfg(KIND_COL[b.kind]), fontWeight: '700' }}>{e.score == null ? b.grade : n1(e.score)}</Text>
                     </Pressable>
                   ))}
                 </Panel>
@@ -998,8 +999,8 @@ export function SchoolExamBroadsheetScreen({ navigation, route }: any) {
                 <Table first={150} col={70} head={['Candidate', ...subs.map(abbr), 'Credits', 'Avg', 'Pos']}
                   onRow={(i) => openUrl(navigation, withQuery(`${root(lv)}/${d.body}/student/${rows[i].student?.id}`, { year: d.year }), rows[i].student?.full_name)}
                   rows={rows.map((r: any) => ({ key: r.student?.id, cells: [r.student?.full_name,
-                    ...subs.map((x) => <Text key={x} style={{ width: 70, textAlign: 'center', fontWeight: '700', color: KIND_COL[kindOf(bands, r.grades?.[x])] || C.muted }}>{r.cells?.[x] || '–'}</Text>),
-                    <Text key="c" style={{ width: 70, textAlign: 'center', color: r.meets_benchmark ? C.good : C.bad, fontWeight: '700' }}>{r.credits}</Text>, r.avg_grade, r.position ?? '–'] }))} />
+                    ...subs.map((x) => <Text key={x} style={{ width: 70, textAlign: 'center', fontWeight: '700', color: tfg(KIND_COL[kindOf(bands, r.grades?.[x])] || C.muted) }}>{r.cells?.[x] || '–'}</Text>),
+                    <Text key="c" style={{ width: 70, textAlign: 'center', color: tfg(r.meets_benchmark ? C.good : C.bad), fontWeight: '700' }}>{r.credits}</Text>, r.avg_grade, r.position ?? '–'] }))} />
               </View>
               {(bs.subject_summary || []).length ? (
                 <Panel icon="list" title="Subject summary">
@@ -1075,7 +1076,7 @@ export function SchoolExamSettingsScreen({ route }: any) {
             <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderTopColor: C.line, paddingVertical: 8 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <TextInput value={b.grade} onChangeText={(v) => setBand(i, 'grade', v.toUpperCase())} editable={write} accessibilityLabel="Grade" maxLength={3}
-                  style={{ width: 52, borderWidth: 1, borderColor: C.line, borderRadius: 10, padding: 8, textAlign: 'center', fontWeight: '800', color: KIND_COL[b.kind] || C.ink }} />
+                  style={{ width: 52, borderWidth: 1, borderColor: C.line, borderRadius: 10, padding: 8, textAlign: 'center', fontWeight: '800', color: tfg(KIND_COL[b.kind] || C.ink) }} />
                 <TextInput value={b.label} onChangeText={(v) => setBand(i, 'label', v)} editable={write} accessibilityLabel="Label" placeholder="Label"
                   style={{ flex: 1, borderWidth: 1, borderColor: C.line, borderRadius: 10, padding: 8, marginHorizontal: 6, color: C.ink }} />
                 <TextInput value={b.min} onChangeText={(v) => setBand(i, 'min', v)} editable={write} keyboardType="decimal-pad" accessibilityLabel="Lowest %"

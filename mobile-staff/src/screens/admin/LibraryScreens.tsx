@@ -12,6 +12,8 @@ import { HBars, Panel, Table } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
 import { F2 } from './AdmissionsScreens';
 import { Line, Pill, useRefocus, useRun } from './HrScreens';
+import { tbg, tfg, tbd } from '../../theme';
+import { scanCode } from '../../native';
 
 /* Library: the dashboard, catalogue (add, edit, copies, ISBN look-up),
  * issuing and returning books, renewals, lost and damaged books, borrowers,
@@ -49,9 +51,9 @@ function LibNav({ navigation, here, d }: { navigation: any; here: string; d: any
           <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: on }}
             onPress={() => { if (!on) navigation.navigate(screen, { url: urls[k] }); }}
             style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99,
-              backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-            <Icon name={icon} size={15} color={on ? '#fff' : C.slate} style={{ marginRight: 5 }} />
-            <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '700', fontSize: 13 }}>{label}</Text>
+              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+            <Icon name={icon} size={15} color={tfg(on ? '#fff' : C.slate)} style={{ marginRight: 5 }} />
+            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>{label}</Text>
           </Pressable>
         );
       })}
@@ -271,10 +273,10 @@ function BookForm({ f, setF, d, onSave }: { f: any; setF: (f: any) => void; d: a
     } else if (r.isbn && !f.isbn) setF({ ...f, isbn: r.isbn });
     setLook({ found: r.found, book: r.found ? b : null, existing: r.existing || [], aiUsed: r.ai_used, message: r.message, warning: r.warning });
   };
-  const isbn = async (ai?: 'force') => {
+  const isbn = async (ai?: 'force', code?: string) => {
     setLook({ busy: ai === 'force' ? 'ai' : 'look' });
     try {
-      fill(await api.site(withQuery(d.urls.isbn_lookup, { isbn: f.isbn, ai })));
+      fill(await api.site(withQuery(d.urls.isbn_lookup, { isbn: code || f.isbn, ai })));
     } catch (e: any) { setLook({ error: e?.message || 'Could not look that up.' }); }
   };
   const photo = async (kind: 'camera' | 'library') => {
@@ -301,6 +303,8 @@ function BookForm({ f, setF, d, onSave }: { f: any; setF: (f: any) => void; d: a
         <>
           <F2 a={<Field label="ISBN or barcode" value={f.isbn} onChangeText={set('isbn')} keyboardType="number-pad" placeholder="Type the number under the barcode" />}
             b={<Button title="Look up" icon="search" kind="soft" busy={look?.busy === 'look'} disabled={!!look?.busy || (f.isbn || '').replace(/\W/g, '').length < 8} style={{ marginTop: 22 }} onPress={() => isbn()} />} />
+          <Button title="Scan the barcode" icon="barcode-outline" kind="ghost" disabled={!!look?.busy} style={{ marginBottom: 8 }}
+            onPress={async () => { const c = await scanCode(undefined, { kind: 'barcode', title: 'Scan the book', hint: 'The barcode on the back cover (ISBN)' }); if (c) { setF({ ...f, isbn: c }); isbn(undefined, c); } }} />
           {d.book_ai ? (
             <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
               <Button title={look?.busy === 'ai' ? 'Searching the web…' : 'Search the web with AI'} icon="globe-outline" kind="ghost" busy={look?.busy === 'ai'}
@@ -313,12 +317,12 @@ function BookForm({ f, setF, d, onSave }: { f: any; setF: (f: any) => void; d: a
           {look?.busy === 'ai' ? <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>Searching bookshops and publishers for this exact number — this can take up to a minute.</Text> : null}
           {look && !look.busy ? (
             <View style={{ marginBottom: 10 }}>
-              {look.warning ? <Text style={{ color: '#b45309', fontSize: 13, marginBottom: 4 }}>{look.warning}</Text> : null}
-              <Text style={{ color: look.error ? C.bad : look.found ? (bk?.ai && bk?.confidence === 'low' ? '#b45309' : '#059669') : C.muted, fontSize: 13 }}>{lookMsg}</Text>
+              {look.warning ? <Text style={{ color: tfg('#b45309'), fontSize: 13, marginBottom: 4 }}>{look.warning}</Text> : null}
+              <Text style={{ color: tfg(look.error ? C.bad : look.found ? (bk?.ai && bk?.confidence === 'low' ? '#b45309' : '#059669') : C.muted), fontSize: 13 }}>{lookMsg}</Text>
               {bk ? (
                 <View style={[s.card, { marginTop: 8, padding: 12, flexDirection: 'row', gap: 12 }]}>
-                  {bk.cover_url ? <Image source={{ uri: bk.cover_url }} style={{ width: 54, height: 78, borderRadius: 6, backgroundColor: '#f1f5f9' }} resizeMode="cover" />
-                    : <View style={{ width: 54, height: 78, borderRadius: 6, backgroundColor: '#f1f5f9', alignItems: 'center', justifyContent: 'center' }}><Icon name="book-outline" size={24} color={C.muted} /></View>}
+                  {bk.cover_url ? <Image source={{ uri: bk.cover_url }} style={{ width: 54, height: 78, borderRadius: 6, backgroundColor: tbg('#f1f5f9') }} resizeMode="cover" />
+                    : <View style={{ width: 54, height: 78, borderRadius: 6, backgroundColor: tbg('#f1f5f9'), alignItems: 'center', justifyContent: 'center' }}><Icon name="book-outline" size={24} color={C.muted} /></View>}
                   <View style={{ flex: 1, gap: 3 }}>
                     <Text style={{ color: C.ink, fontWeight: '700' }}>{bk.title}{bk.subtitle ? `: ${bk.subtitle}` : ''}</Text>
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{[bk.author, bk.publisher, bk.edition, bk.publication_year, bk.page_count ? `${bk.page_count} pages` : '', bk.class_level].filter(Boolean).join(' · ')}</Text>
@@ -433,7 +437,7 @@ export function LibBooksScreen({ navigation, route }: any) {
             ]} />} />
           <LibNav navigation={navigation} here="books" d={d} />
           {banner}
-          <Search value={q ?? d.q ?? ''} onChange={onQ} placeholder="Title, author, ISBN, barcode, subject" />
+          <Search value={q ?? d.q ?? ''} onChange={onQ} placeholder="Title, author, ISBN, barcode, subject" scan="barcode" />
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Select style={{ flex: 1 }} label="Category" value={d.category} blank="All" options={(d.categories || []).map((c: string) => ({ value: c, label: c }))} onChange={(v) => p.go({ category: v })} />
             {d.subjects?.length ? <Select style={{ flex: 1 }} label="Subject" value={d.subject} blank="All" options={d.subjects.map((c: string) => ({ value: c, label: c }))} onChange={(v) => p.go({ subject: v })} /> : null}
@@ -511,9 +515,10 @@ export function LibIssueScreen({ navigation, route }: any) {
   const [due, setDue] = useState('');
   const [busy, setBusy] = useState(false);
   useEffect(() => { if (d?.preset?.id && !book) setBook({ id: d.preset.id, label: d.preset.title || d.preset.label }); }, [d]);
-  const scan = async () => {
+  const scan = async (given?: string) => {
+    const c = (given || code).trim();
     try {
-      const r: any = await api.site(withQuery(d.urls.barcode_lookup, { code: code.trim() }));
+      const r: any = await api.site(withQuery(d.urls.barcode_lookup, { code: c }));
       const b = r.book || r;
       if (b && b.id) { setBook({ id: b.id, label: b.title || b.label }); setCode(''); } else notify('error', r.error || 'No book has that code.');
     } catch (e: any) { notify('error', e?.message || 'No book has that code.'); }
@@ -531,7 +536,11 @@ export function LibIssueScreen({ navigation, route }: any) {
           <Lookup label="Book" url={d.urls.book_search} value={book} onPick={setBook} placeholder="Title or author" />
           {!book ? (
             <F2 a={<Field label="…or type its barcode / ISBN" value={code} onChangeText={setCode} autoCapitalize="characters" />}
-              b={<Button title="Find" icon="barcode-outline" kind="soft" disabled={!code.trim()} style={{ marginTop: 22 }} onPress={scan} />} />
+              b={<Button title="Find" icon="search" kind="soft" disabled={!code.trim()} style={{ marginTop: 22 }} onPress={() => scan()} />} />
+          ) : null}
+          {!book ? (
+            <Button title="Scan the book's barcode" icon="barcode-outline" kind="ghost" style={{ marginBottom: 8 }}
+              onPress={async () => { const c = await scanCode(navigation, { kind: 'barcode', title: 'Scan the book' }); if (c) { setCode(c); scan(c); } }} />
           ) : null}
           <DateParts label="Due back" value={due || d.default_due} onChange={setDue} fromYear={new Date().getFullYear()} toYear={new Date().getFullYear() + 1} />
           <Button title="Issue book" icon="arrow-forward-circle" busy={busy} disabled={!who || !book} style={{ marginTop: 8 }} onPress={async () => {
@@ -604,7 +613,7 @@ export function LibBorrowersScreen({ navigation, route }: any) {
         <>
           <Head title="Borrowers" sub={`${list.length} with library history`} />
           <LibNav navigation={navigation} here="borrowers" d={d} />
-          <Search value={q ?? d.q ?? ''} onChange={onQ} placeholder="Name or ID" />
+          <Search value={q ?? d.q ?? ''} onChange={onQ} placeholder="Name or ID" scan="barcode" />
           <Seg value={d.type || ''} onChange={(v) => p.go({ type: v })} options={[{ value: '', label: 'Everyone' }, { value: 'student', label: 'Students' }, { value: 'staff', label: 'Staff' }]} />
           {!list.length ? <Blank icon="people-outline" title="No borrowers" text="People who borrow books show here." /> : (
             <View style={s.card}>

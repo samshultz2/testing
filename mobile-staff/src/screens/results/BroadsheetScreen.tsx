@@ -6,6 +6,7 @@ import { Button, C, Card, Icon, s, Text } from '../../ui';
 import { confirm } from '../../confirm';
 import { Flow, subLine } from './common';
 import { ExportSheet } from './ExportSheet';
+import { tbg, tfg, tbd } from '../../theme';
 
 /** Broadsheet: every subject, total, average and position for a class, with
  *  search, a minimum-score filter, export and the class's key numbers. */
@@ -69,8 +70,8 @@ export default function BroadsheetScreen({ navigation, route }: any) {
               {u.export ? <Button title="Export broadsheet" icon="download" kind="ghost" onPress={() => setShowExport(true)} style={{ marginBottom: 12 }} /> : null}
               <Search value={q} onChange={setQ} placeholder="Find a student" />
               <Pressable onPress={() => setShowFilter(!showFilter)} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
-                <Icon name="options" size={18} color={hasFilter ? C.brand : C.slate} />
-                <Text style={{ marginLeft: 6, color: hasFilter ? C.brand : C.slate, fontWeight: '600', flex: 1 }}>
+                <Icon name="options" size={18} color={tfg(hasFilter ? C.brand : C.slate)} />
+                <Text style={{ marginLeft: 6, color: tfg(hasFilter ? C.brand : C.slate), fontWeight: '600', flex: 1 }}>
                   {hasFilter ? `${fieldLabel} ≥ ${minVal}` : 'Filter'}</Text>
                 <Text style={{ color: C.muted }}>{rows.length === n ? `${n} students` : `${rows.length} of ${n}`}</Text>
               </Pressable>
@@ -98,7 +99,7 @@ export default function BroadsheetScreen({ navigation, route }: any) {
                         <Text style={{ fontWeight: '700', color: C.ink }}>{r.student}</Text>
                         <Text style={{ fontSize: 12.5, color: C.muted }}>Total {fmtNum(r.total)} · {r.passed} passed{r.failed ? ` · ${r.failed} failed` : ''}</Text>
                       </View>
-                      <Text style={{ fontWeight: '700', fontSize: 17, color: toneColor(tone(r.average, pm)) }}>{fmtNum(r.average)}</Text>
+                      <Text style={{ fontWeight: '700', fontSize: 17, color: tfg(toneColor(tone(r.average, pm))) }}>{fmtNum(r.average)}</Text>
                       <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={18} color={C.faint} style={{ marginLeft: 6 }} />
                     </Pressable>
                     {isOpen ? (
@@ -107,9 +108,9 @@ export default function BroadsheetScreen({ navigation, route }: any) {
                           {d.class_subjects.map((cs: any) => {
                             const v = r.subjects[String(cs.id)];
                             return (
-                              <View key={cs.id} style={{ width: '31%', backgroundColor: '#f8fafc', borderRadius: 10, padding: 8 }}>
+                              <View key={cs.id} style={{ width: '31%', backgroundColor: tbg('#f8fafc'), borderRadius: 10, padding: 8 }}>
                                 <Text style={{ fontSize: 11.5, color: C.muted }} numberOfLines={1}>{cs.name}</Text>
-                                <Text style={{ fontWeight: '700', color: toneColor(tone(v, pm)) }}>{v != null ? fmtNum(v) : '–'}</Text>
+                                <Text style={{ fontWeight: '700', color: tfg(toneColor(tone(v, pm))) }}>{v != null ? fmtNum(v) : '–'}</Text>
                               </View>
                             );
                           })}
@@ -127,7 +128,7 @@ export default function BroadsheetScreen({ navigation, route }: any) {
                   {subjAvg.map((x: any) => (
                     <View key={x.id} style={{ flexDirection: 'row', paddingVertical: 5 }}>
                       <Text style={{ flex: 1, color: C.slate }}>{x.name}</Text>
-                      <Text style={{ fontWeight: '700', color: toneColor(tone(x.avg, pm)) }}>{fmtNum(Math.round(x.avg * 10) / 10)}</Text>
+                      <Text style={{ fontWeight: '700', color: tfg(toneColor(tone(x.avg, pm))) }}>{fmtNum(Math.round(x.avg * 10) / 10)}</Text>
                     </View>
                   ))}
                 </Card>

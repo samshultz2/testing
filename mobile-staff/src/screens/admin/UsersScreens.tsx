@@ -10,6 +10,7 @@ import { Panel } from '../results/charts';
 import { ChoiceChips } from '../students/common';
 import { F2 } from './AdmissionsScreens';
 import { Line, Pill, useRefocus, useRun } from './HrScreens';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Users & access: who can sign in and what they may open — the list with
  * its warnings, a person's profile (reset password, two-step sign-in,
@@ -41,9 +42,9 @@ function UNav({ navigation, here }: { navigation: any; here: string }) {
     <View style={{ flexDirection: 'row', gap: 6, marginBottom: 12 }}>
       {items.map(([k, label, screen, icon]) => (
         <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: here === k }} onPress={() => here !== k && navigation.navigate(screen)}
-          style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, backgroundColor: here === k ? C.brand : '#fff', borderWidth: 1, borderColor: here === k ? C.brand : C.line }}>
-          <Icon name={icon} size={14} color={here === k ? '#fff' : C.slate} />
-          <Text style={{ marginLeft: 5, color: here === k ? '#fff' : C.slate, fontWeight: '600', fontSize: 13 }}>{label}</Text>
+          style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, backgroundColor: tbg(here === k ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(here === k ? C.brand : C.line) }}>
+          <Icon name={icon} size={14} color={tfg(here === k ? '#fff' : C.slate)} />
+          <Text style={{ marginLeft: 5, color: tfg(here === k ? '#fff' : C.slate), fontWeight: '600', fontSize: 13 }}>{label}</Text>
         </Pressable>
       ))}
     </View>
@@ -57,13 +58,13 @@ function Level({ value, onChange, inherit, label }: { value?: string; onChange: 
     : [['', 'None'], ['view', 'View'], ['edit', 'Edit']];
   const tone: Record<string, string> = { view: '#0369a1', edit: '#15803d', none: '#e11d48', '': C.slate };
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={{ flexDirection: 'row', backgroundColor: '#f1f5f9', borderRadius: 10, padding: 3, marginTop: 6 }}>
+    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={{ flexDirection: 'row', backgroundColor: tbg('#f1f5f9'), borderRadius: 10, padding: 3, marginTop: 6 }}>
       {opts.map(([v, l]) => {
         const on = (value || '') === v;
         return (
           <Pressable key={v || 'x'} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={`${label}: ${l}`} onPress={() => onChange(v)}
-            style={{ flex: v ? 1 : 1.4, paddingVertical: 6, borderRadius: 8, alignItems: 'center', backgroundColor: on ? '#fff' : 'transparent' }}>
-            <Text numberOfLines={1} style={{ fontSize: 12.5, fontWeight: on ? '800' : '600', color: on ? tone[v] : C.muted }}>{l}</Text>
+            style={{ flex: v ? 1 : 1.4, paddingVertical: 6, borderRadius: 8, alignItems: 'center', backgroundColor: tbg(on ? '#fff' : 'transparent') }}>
+            <Text numberOfLines={1} style={{ fontSize: 12.5, fontWeight: on ? '800' : '600', color: tfg(on ? tone[v] : C.muted) }}>{l}</Text>
           </Pressable>
         );
       })}
@@ -97,7 +98,7 @@ function PermEditor({ d, perms, setPerm, setAll, groupPerms }: { d: any; perms: 
         const subSet = subs.filter((x: any) => perms[`${m.key}.${x.sub}`]).length;
         const isOpen = open[m.key] || (!!t && subs.some((x: any) => x.label.toLowerCase().includes(t)));
         return (
-          <View key={m.key} style={{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+          <View key={m.key} style={{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{m.label}</Text>
               {subs.length ? (
@@ -111,7 +112,7 @@ function PermEditor({ d, perms, setPerm, setAll, groupPerms }: { d: any; perms: 
             </View>
             <Level value={perms[m.key]} onChange={(v) => setPerm(m.key, v)} inherit={inh(m.key)} label={m.label} />
             {isOpen ? (
-              <View style={{ marginTop: 6, paddingLeft: 10, borderLeftWidth: 2, borderLeftColor: '#e0e7ff' }}>
+              <View style={{ marginTop: 6, paddingLeft: 10, borderLeftWidth: 2, borderLeftColor: tbd('#e0e7ff') }}>
                 {subs.map((x: any) => {
                   const sk = `${m.key}.${x.sub}`;
                   const cap = (d.capabilities || []).includes(sk);
@@ -299,8 +300,8 @@ export function UserScreen({ navigation, route }: any) {
               <Panel icon="school-outline" title="In their classes">
                 {TEACH.map(([k, l]) => (
                   <View key={k} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 4 }}>
-                    <Icon name={u.teacher[k] ? 'checkmark-circle' : 'close-circle-outline'} size={18} color={u.teacher[k] ? C.good : C.faint} />
-                    <Text style={{ marginLeft: 8, color: u.teacher[k] ? C.ink : C.muted }}>{l}</Text>
+                    <Icon name={u.teacher[k] ? 'checkmark-circle' : 'close-circle-outline'} size={18} color={tfg(u.teacher[k] ? C.good : C.faint)} />
+                    <Text style={{ marginLeft: 8, color: tfg(u.teacher[k] ? C.ink : C.muted) }}>{l}</Text>
                   </View>
                 ))}
               </Panel>
@@ -337,7 +338,7 @@ export function UserScreen({ navigation, route }: any) {
             ) : (
               <>
                 <Text style={{ color: C.ink, lineHeight: 21 }}>{reset.user_email ? "Email couldn't be sent, so share" : 'There is no email on file, so give'} this temporary password to <Text style={{ fontWeight: '800' }}>{reset.username}</Text>. They must change it at their next sign-in.</Text>
-                <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#f1f5f9', borderRadius: 12, padding: 12, marginVertical: 12 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg('#f1f5f9'), borderRadius: 12, padding: 12, marginVertical: 12 }}>
                   <Text selectable style={{ flex: 1, fontSize: 20, fontWeight: '800', letterSpacing: 1, color: C.ink }}>{reset.temp_password}</Text>
                   <Button title={copied ? 'Copied' : 'Copy'} icon={copied ? 'checkmark' : 'copy-outline'} kind="soft"
                     onPress={async () => { await Clipboard.setStringAsync(reset.temp_password || ''); setCopied(true); }} />
@@ -385,8 +386,8 @@ function PwRules({ rules, value }: { rules: any[]; value: string }) {
         const ok = ruleOk(r, value || '');
         return (
           <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 2 }}>
-            <Icon name={ok ? 'checkmark-circle' : 'ellipse-outline'} size={15} color={ok ? C.good : C.faint} />
-            <Text style={{ marginLeft: 6, fontSize: 12.5, color: ok ? C.good : C.muted }}>{r.label}</Text>
+            <Icon name={ok ? 'checkmark-circle' : 'ellipse-outline'} size={15} color={tfg(ok ? C.good : C.faint)} />
+            <Text style={{ marginLeft: 6, fontSize: 12.5, color: tfg(ok ? C.good : C.muted) }}>{r.label}</Text>
           </View>
         );
       })}
@@ -532,8 +533,8 @@ export function UserFormScreen({ navigation, route }: any) {
               const on = f.role === k;
               return (
                 <Pressable key={k} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => onRole(k)}
-                  style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderRadius: 12, borderWidth: 2, borderColor: on ? C.brand : C.line, marginBottom: 8, backgroundColor: on ? '#eef2ff' : '#fff' }}>
-                  <Icon name={icon} size={20} color={on ? C.brand : C.slate} />
+                  style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderRadius: 12, borderWidth: 2, borderColor: tbd(on ? C.brand : C.line), marginBottom: 8, backgroundColor: tbg(on ? '#eef2ff' : '#fff') }}>
+                  <Icon name={icon} size={20} color={tfg(on ? C.brand : C.slate)} />
                   <View style={{ flex: 1, marginLeft: 10 }}>
                     <Text style={{ color: C.ink, fontWeight: '800' }}>{label}</Text>
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{sub}</Text>
@@ -650,7 +651,7 @@ export function UsersAccessScreen({ navigation, route }: any) {
               {shown.map((u: any, i: number) => {
                 const changed = (rows[u.id].perms[mod] || '') !== (init![u.id].perms[mod] || '');
                 return (
-                  <View key={u.id} style={{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                  <View key={u.id} style={{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{u.name}{changed ? ' •' : ''}</Text>
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{[u.display_role, u.group_name].filter(Boolean).join(' · ')}</Text>

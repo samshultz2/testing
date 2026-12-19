@@ -10,8 +10,15 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BRAND } from './config';
+import { DARK } from './theme';
+import { tbg, tfg, tbd } from './theme';
+export { DARK, tbg, tfg, tbd } from './theme';
 
-export const C = {
+export const C = DARK ? {
+  brand: BRAND, brandDark: '#a5b4fc', violet: '#a78bfa', bg: '#0b1220', card: '#151e2e', ink: '#e2e8f0',
+  muted: '#9aa8bc', faint: '#64748b', line: '#26324a', bad: '#f87171', warn: '#fbbf24', good: '#34d399',
+  soft: '#1e2447', slate: '#cbd5e1',
+} : {
   brand: BRAND, brandDark: '#3730a3', violet: '#7c3aed', bg: '#eef2f7', card: '#ffffff', ink: '#1e293b',
   muted: '#64748b', faint: '#94a3b8', line: '#e2e8f0', bad: '#dc2626', warn: '#b45309', good: '#059669',
   soft: '#eef2ff', slate: '#334155',
@@ -37,7 +44,7 @@ export function Text(props: TextProps) {
 
 export type IconName = React.ComponentProps<typeof Ionicons>['name'];
 export function Icon({ name, size = 20, color = C.ink, style }: { name: IconName; size?: number; color?: string; style?: any }) {
-  return <Ionicons name={name} size={size} color={color} style={style} />;
+  return <Ionicons name={name} size={size} color={tfg(color)} style={style} />;
 }
 
 export const TINT = {
@@ -108,7 +115,7 @@ export function PageHead({ title, sub, right }: { title: string; sub?: string; r
 export function IconButton({ name, onPress, label }: { name: IconName; onPress: () => void; label: string }) {
   return (
     <Pressable accessibilityLabel={label} accessibilityRole="button" onPress={onPress}
-      style={({ pressed }) => [{ width: 44, height: 44, borderRadius: 14, backgroundColor: pressed ? C.soft : '#fff',
+      style={({ pressed }) => [{ width: 44, height: 44, borderRadius: 14, backgroundColor: tbg(pressed ? C.soft : '#fff'),
         alignItems: 'center', justifyContent: 'center', marginLeft: 8, borderWidth: 1, borderColor: C.line }]}>
       <Icon name={name} size={20} color={C.slate} />
     </Pressable>
@@ -118,8 +125,8 @@ export function IconButton({ name, onPress, label }: { name: IconName; onPress: 
 export function IconBox({ name, tint = 'indigo', size = 44 }: { name: IconName; tint?: Tint; size?: number }) {
   const [bg, fg] = TINT[tint];
   return (
-    <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>
-      <Icon name={name} size={size * 0.48} color={fg} />
+    <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: tbg(bg), alignItems: 'center', justifyContent: 'center' }}>
+      <Icon name={name} size={size * 0.48} color={tfg(fg)} />
     </View>
   );
 }
@@ -128,8 +135,8 @@ export function Avatar({ name, size = 40, light }: { name?: string; size?: numbe
   const ini = (name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   return (
     <View style={{ width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center',
-      backgroundColor: light ? 'rgba(255,255,255,0.2)' : '#e2e8f0', borderWidth: light ? 1 : 0, borderColor: 'rgba(255,255,255,0.3)' }}>
-      <Text style={{ fontWeight: '700', fontSize: size * 0.36, color: light ? '#fff' : C.slate }}>{ini}</Text>
+      backgroundColor: tbg(light ? 'rgba(255,255,255,0.2)' : '#e2e8f0'), borderWidth: light ? 1 : 0, borderColor: 'rgba(255,255,255,0.3)' }}>
+      <Text style={{ fontWeight: '700', fontSize: size * 0.36, color: tfg(light ? '#fff' : C.slate) }}>{ini}</Text>
     </View>
   );
 }
@@ -141,7 +148,7 @@ export function Hero({ children, style, compact }: { children: React.ReactNode; 
       shadowOffset: { width: 0, height: 10 }, elevation: 6 }, style]}>
       <LinearGradient colors={['#5b50ea', '#4338ca', '#3730a3']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
         style={{ borderRadius: 24, padding: compact ? 18 : 22, overflow: 'hidden' }}>
-        <View pointerEvents="none" style={{ position: 'absolute', right: -60, top: -70, width: 220, height: 220, borderRadius: 110, backgroundColor: '#7c3aed', opacity: 0.55 }} />
+        <View pointerEvents="none" style={{ position: 'absolute', right: -60, top: -70, width: 220, height: 220, borderRadius: 110, backgroundColor: tbg('#7c3aed'), opacity: 0.55 }} />
         <View pointerEvents="none" style={{ position: 'absolute', right: -30, top: 20, width: 150, height: 150, borderRadius: 75, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.16)' }} />
         <View pointerEvents="none" style={{ position: 'absolute', right: 30, top: 70, width: 70, height: 70, borderRadius: 35, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.12)' }} />
         {children}
@@ -153,7 +160,7 @@ export function HeroTitle({ children }: { children: React.ReactNode }) {
   return <RNText style={{ fontFamily: F.head, color: '#fff', fontSize: 25, lineHeight: 31 }}>{children}</RNText>;
 }
 export function HeroText({ children, style }: { children: React.ReactNode; style?: any }) {
-  return <Text style={[{ color: '#e0e7ff', fontSize: 14.5, lineHeight: 20, marginTop: 4 }, style]}>{children}</Text>;
+  return <Text style={[{ color: tfg('#e0e7ff'), fontSize: 14.5, lineHeight: 20, marginTop: 4 }, style]}>{children}</Text>;
 }
 /** Glassy number chips in the hero ("1 test today"). */
 export function HeroChips({ items }: { items: [string | number, string][] }) {
@@ -163,7 +170,7 @@ export function HeroChips({ items }: { items: [string | number, string][] }) {
         <View key={i} style={{ flexDirection: 'row', alignItems: 'baseline', backgroundColor: 'rgba(255,255,255,0.14)',
           borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)', borderRadius: 12, paddingHorizontal: 11, paddingVertical: 7 }}>
           {n !== '' ? <RNText style={{ fontFamily: F.head, color: '#fff', fontSize: 17, marginRight: 5 }}>{n}</RNText> : null}
-          <Text style={{ color: '#e0e7ff', fontSize: 12.5 }}>{l}</Text>
+          <Text style={{ color: tfg('#e0e7ff'), fontSize: 12.5 }}>{l}</Text>
         </View>
       ))}
     </View>
@@ -176,14 +183,14 @@ export function Button({ title, onPress, kind = 'primary', disabled, busy, style
   const fg = { primary: '#fff', danger: '#fff', ghost: C.slate, soft: C.brand, light: C.brandDark }[kind];
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label || title} onPress={onPress} disabled={disabled || busy}
-      style={({ pressed }) => [s.btn, { backgroundColor: bg, opacity: disabled ? 0.45 : 1, transform: [{ scale: pressed ? 0.985 : 1 }] },
+      style={({ pressed }) => [s.btn, { backgroundColor: tbg(bg), opacity: disabled ? 0.45 : 1, transform: [{ scale: pressed ? 0.985 : 1 }] },
         kind === 'primary' && !disabled ? { shadowColor: C.brand, shadowOpacity: 0.28, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 3 } : null,
         kind === 'ghost' && { borderWidth: 1.5, borderColor: C.line }, !title && { paddingHorizontal: 0 }, pressed && { opacity: 0.88 }, style]}>
-      {busy ? <ActivityIndicator color={fg} /> : (
+      {busy ? <ActivityIndicator color={tfg(fg)} /> : (
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          {icon ? <Icon name={icon} size={title ? 18 : 21} color={fg} style={title ? { marginRight: 8 } : undefined} /> : null}
-          {title ? <Text style={[s.btnText, { color: fg }]}>{title}</Text> : null}
-          {iconRight ? <Icon name={iconRight} size={18} color={fg} style={{ marginLeft: 6 }} /> : null}
+          {icon ? <Icon name={icon} size={title ? 18 : 21} color={tfg(fg)} style={title ? { marginRight: 8 } : undefined} /> : null}
+          {title ? <Text style={[s.btnText, { color: tfg(fg) }]}>{title}</Text> : null}
+          {iconRight ? <Icon name={iconRight} size={18} color={tfg(fg)} style={{ marginLeft: 6 }} /> : null}
         </View>
       )}
     </Pressable>
@@ -196,8 +203,8 @@ export function Field({ label, icon, secureTextEntry, ...props }: TextInputProps
   return (
     <View style={{ marginBottom: 14 }}>
       <Text style={s.label}>{label}</Text>
-      <View style={[s.inputWrap, focus && { borderColor: C.brand, backgroundColor: '#fff' }]}>
-        {icon ? <Icon name={icon} size={18} color={focus ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
+      <View style={[s.inputWrap, focus && { borderColor: C.brand, backgroundColor: tbg('#fff') }]}>
+        {icon ? <Icon name={icon} size={18} color={tfg(focus ? C.brand : C.faint)} style={{ marginRight: 10 }} /> : null}
         <TextInput accessibilityLabel={label} placeholderTextColor={C.faint} style={s.input} secureTextEntry={secureTextEntry && hide}
           onFocus={(e) => { setFocus(true); props.onFocus?.(e); }} onBlur={(e) => { setFocus(false); props.onBlur?.(e); }} {...props} />
         {secureTextEntry ? (
@@ -221,10 +228,10 @@ export function Loading({ text }: { text?: string }) {
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <Card style={{ backgroundColor: '#fff1f2', borderWidth: 1, borderColor: '#fecdd3', shadowOpacity: 0 }}>
+    <Card style={{ backgroundColor: tbg('#fff1f2'), borderWidth: 1, borderColor: tbd('#fecdd3'), shadowOpacity: 0 }}>
       <View style={{ flexDirection: 'row' }}>
         <Icon name="alert-circle" size={20} color={C.bad} style={{ marginRight: 10, marginTop: 1 }} />
-        <Text style={{ color: '#9f1239', fontSize: 15, flex: 1, lineHeight: 21 }}>{message}</Text>
+        <Text style={{ color: tfg('#9f1239'), fontSize: 15, flex: 1, lineHeight: 21 }}>{message}</Text>
       </View>
       {onRetry ? <Button title="Try again" kind="ghost" icon="refresh" onPress={onRetry} style={{ marginTop: 12 }} /> : null}
     </Card>
@@ -276,8 +283,8 @@ export function Grid({ children }: { children: React.ReactNode }) {
 export function Pill({ text, color = C.brand, tint }: { text: string; color?: string; tint?: Tint }) {
   const [bg, fg] = tint ? TINT[tint] : [color + '1a', color];
   return (
-    <View style={{ backgroundColor: bg, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' }}>
-      <Text style={{ color: fg, fontSize: 12, fontWeight: '700' }}>{text}</Text>
+    <View style={{ backgroundColor: tbg(bg), borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' }}>
+      <Text style={{ color: tfg(fg), fontSize: 12, fontWeight: '700' }}>{text}</Text>
     </View>
   );
 }
@@ -286,7 +293,7 @@ export function Pill({ text, color = C.brand, tint }: { text: string; color?: st
 export function CalcButton({ onPress }: { onPress: () => void }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel="Calculator" onPress={onPress} hitSlop={6}
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', backgroundColor: pressed ? '#e0e7ff' : C.soft,
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg(pressed ? '#e0e7ff' : C.soft),
         borderRadius: 999, paddingHorizontal: 11, paddingVertical: 6, marginRight: 10 })}>
       <Icon name="calculator" size={15} color={C.brand} style={{ marginRight: 5 }} />
       <Text style={{ color: C.brand, fontWeight: '700', fontSize: 13.5 }}>Calculator</Text>
@@ -297,7 +304,7 @@ export function CalcButton({ onPress }: { onPress: () => void }) {
 /** Small grey chip with an icon ("15 min", "3 questions"). */
 export function Meta({ icon, text }: { icon: IconName; text: string }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#f8fafc', borderWidth: 1, borderColor: C.line,
+    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg('#f8fafc'), borderWidth: 1, borderColor: C.line,
       borderRadius: 10, paddingHorizontal: 9, paddingVertical: 5, marginRight: 6, marginTop: 6 }}>
       <Icon name={icon} size={13} color={C.faint} style={{ marginRight: 5 }} />
       <Text style={{ color: C.slate, fontSize: 12.5 }}>{text}</Text>
@@ -337,7 +344,7 @@ export const s = StyleSheet.create({
   btnText: { fontSize: 16, fontWeight: '700' },
   label: { fontSize: 14, fontWeight: '600', color: C.ink, marginBottom: 7 },
   inputWrap: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: C.line, borderRadius: 14,
-    paddingHorizontal: 14, minHeight: 52, backgroundColor: '#f8fafc' },
+    paddingHorizontal: 14, minHeight: 52, backgroundColor: tbg('#f8fafc') },
   input: { flex: 1, fontSize: 16, color: C.ink, fontFamily: F.regular, paddingVertical: 12, outlineStyle: 'none' } as any,
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 15, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
   rowTitle: { fontSize: 16, fontWeight: '700', color: C.ink },
@@ -355,9 +362,9 @@ export function Choices<T extends string | number>({ items, value, onChange }:
         return (
           <Pressable key={String(it.value)} accessibilityRole="button" accessibilityState={{ selected: on }}
             onPress={() => onChange(it.value)}
-            style={{ backgroundColor: on ? C.brand : '#fff', borderColor: on ? C.brand : C.line, borderWidth: 1.5,
+            style={{ backgroundColor: tbg(on ? C.brand : '#fff'), borderColor: tbd(on ? C.brand : C.line), borderWidth: 1.5,
               borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, marginRight: 8 }}>
-            <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '600', fontSize: 14 }}>{it.label}</Text>
+            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '600', fontSize: 14 }}>{it.label}</Text>
           </Pressable>
         );
       })}
@@ -375,7 +382,7 @@ export function naira(n: number | null | undefined) {
 export function Info({ label, value }: { label: string; value?: string | number | null }) {
   if (value === null || value === undefined || value === '') return null;
   return (
-    <View style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+    <View style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
       <Text style={{ color: C.muted, fontSize: 12.5 }}>{label}</Text>
       <Text style={{ color: C.ink, fontSize: 15.5, marginTop: 2 }}>{String(value)}</Text>
     </View>

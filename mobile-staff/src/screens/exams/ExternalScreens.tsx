@@ -4,6 +4,7 @@ import { act, canWrite, download, queryOf, useSite, withQuery } from '../../site
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
 import { Cols, Delta, HBars, LeagueRow, LineChart, Panel, StackBar, Table, GRADE_COL } from '../results/charts';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* External exams: WAEC and NECO (grades A1–F9) and JAMB (scores out of 400).
  * Dashboards with filters, subject analysis, each student's record across
@@ -22,9 +23,9 @@ const LEVEL: Record<string, string> = { EXCELLENT: 'Excellent', VERY_GOOD: 'Very
 export function GradeChip({ g, label, big }: { g: string; label?: string; big?: boolean }) {
   const [bg, fg] = TONE_BG[gradeTone(g)];
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: bg, borderRadius: 8, paddingHorizontal: big ? 10 : 7, paddingVertical: big ? 5 : 3, marginRight: 6, marginBottom: 6 }}>
-      {label ? <Text style={{ color: fg, fontSize: big ? 13 : 12, marginRight: 5 }}>{label}</Text> : null}
-      <Text style={{ color: fg, fontWeight: '800', fontSize: big ? 14 : 12.5 }}>{g || '–'}</Text>
+    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg(bg), borderRadius: 8, paddingHorizontal: big ? 10 : 7, paddingVertical: big ? 5 : 3, marginRight: 6, marginBottom: 6 }}>
+      {label ? <Text style={{ color: tfg(fg), fontSize: big ? 13 : 12, marginRight: 5 }}>{label}</Text> : null}
+      <Text style={{ color: tfg(fg), fontWeight: '800', fontSize: big ? 14 : 12.5 }}>{g || '–'}</Text>
     </View>
   );
 }
@@ -107,7 +108,7 @@ function useBulkDelete(board: Board, p: any, notify: (t: any, m: string) => void
       } }]);
   };
   const lead = (id: number) => (sel ? (
-    <Icon name={sel.has(id) ? 'checkbox' : 'square-outline'} size={22} color={sel.has(id) ? C.bad : C.faint} style={{ marginRight: 8 }} />
+    <Icon name={sel.has(id) ? 'checkbox' : 'square-outline'} size={22} color={tfg(sel.has(id) ? C.bad : C.faint)} style={{ marginRight: 8 }} />
   ) : null);
   const bar = (year: any, total: number) => (sel ? (
     <SaveBar text={`${sel.size} of ${total} ticked`} sub={`Delete their ${BOARD_NAME[board]} ${year} results`}>
@@ -132,14 +133,14 @@ function TopByGrade({ d, board, navigation }: { d: any; board: Board; navigation
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 8 }} contentContainerStyle={{ gap: 6 }}>
         {grades.map((x) => (
           <Pressable key={x} onPress={() => setG(x)} accessibilityState={{ selected: x === cur }}
-            style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 99, backgroundColor: x === cur ? C.brand : '#f1f5f9' }}>
-            <Text style={{ fontWeight: '700', color: x === cur ? '#fff' : C.slate }}>{x}</Text>
+            style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 99, backgroundColor: tbg(x === cur ? C.brand : '#f1f5f9') }}>
+            <Text style={{ fontWeight: '700', color: tfg(x === cur ? '#fff' : C.slate) }}>{x}</Text>
           </Pressable>
         ))}
       </ScrollView>
       {d.top_by_grade[cur].slice(0, 5).map((x: any, i: number) => (
         <Pressable key={x.id} onPress={() => navigation.navigate('ExamStudent', { url: `/results/${board}/student/${x.id}` })}
-          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
           <Text style={{ flex: 1, fontWeight: '600', color: C.ink }} numberOfLines={1}>{x.name}</Text>
           <Text style={{ fontWeight: '800', color: C.ink }}>{x[k] ?? x.grade_counts?.[cur] ?? 0} × {cur}</Text>
         </Pressable>
@@ -217,7 +218,7 @@ export function ExamResultsScreen({ navigation, route }: any) {
                   <AnalyticsCard navigation={navigation} year={d.selected_year} board={board} />
                   <Panel icon="bar-chart" title="Grade spread" sub="All subjects together">
                     <Cols bars={(d.grades || []).map((g: string) => ({ label: g, value: gd[g] || 0, tone: gradeTone(g) }))} />
-                    <View style={{ marginTop: 10 }}><StackBar parts={(d.grades || []).map((g: string) => ({ label: g, value: gd[g] || 0, color: GRADE_COL[g] || '#94a3b8' }))} /></View>
+                    <View style={{ marginTop: 10 }}><StackBar parts={(d.grades || []).map((g: string) => ({ label: g, value: gd[g] || 0, color: tfg(GRADE_COL[g] || '#94a3b8') }))} /></View>
                   </Panel>
                   {d.weak_subjects?.length ? (
                     <Panel icon="alert-circle" title="Subjects that need help" sub="Lowest credit rate first" tone="warn">
@@ -229,8 +230,8 @@ export function ExamResultsScreen({ navigation, route }: any) {
                     <Panel icon="trophy" title="Best results" sub="Most distinctions, then credits">
                       {d.best_overall.slice(0, 5).map((x: any, i: number) => (
                         <Pressable key={x.id} onPress={() => navigation.navigate('ExamStudent', { url: `/results/${board}/student/${x.id}` })}
-                          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
-                          <Text style={{ width: 24, fontWeight: '800', color: i < 3 ? '#f59e0b' : C.faint }}>{i + 1}</Text>
+                          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
+                          <Text style={{ width: 24, fontWeight: '800', color: tfg(i < 3 ? '#f59e0b' : C.faint) }}>{i + 1}</Text>
                           <Text style={{ flex: 1, fontWeight: '600', color: C.ink }} numberOfLines={1}>{x.name}</Text>
                           <Text style={{ color: C.muted, fontSize: 13 }}>{x.distinction_count} dist · {x.credit_count} cr</Text>
                         </Pressable>
@@ -255,7 +256,7 @@ export function ExamResultsScreen({ navigation, route }: any) {
                   {d.yoy_data?.waec_trends?.length > 1 && board === 'waec' ? (
                     <Panel icon="trending-up" title="Year on year" sub="Credit rate by sitting">
                       <LineChart labels={d.yoy_data.waec_trends.map((r: any) => String(r.year))} series={[{ name: 'Credit rate', values: d.yoy_data.waec_trends.map((r: any) => r.pass_rate) },
-                        { name: 'A1 rate', values: d.yoy_data.waec_trends.map((r: any) => r.a1_rate ?? null), color: '#10b981' }]} suffix="%" />
+                        { name: 'A1 rate', values: d.yoy_data.waec_trends.map((r: any) => r.a1_rate ?? null), color: tfg('#10b981') }]} suffix="%" />
                     </Panel>
                   ) : null}
                 </>
@@ -267,8 +268,8 @@ export function ExamResultsScreen({ navigation, route }: any) {
                     <View style={{ flex: 1 }}>
                       <Select value={d.student_sort} options={(d.waec_sorts || []).map((x: any) => ({ value: x[0], label: x[1] }))} onChange={(v) => p.go({ sort: v, order: '' })} style={{ marginBottom: 0 }} />
                     </View>
-                    <Pressable onPress={() => setFilters(true)} accessibilityLabel="Filters" style={[s.inputWrap, { marginLeft: 8, paddingHorizontal: 14, backgroundColor: active.length ? C.soft : '#f8fafc' }]}>
-                      <Icon name="options-outline" size={18} color={active.length ? C.brand : C.slate} />
+                    <Pressable onPress={() => setFilters(true)} accessibilityLabel="Filters" style={[s.inputWrap, { marginLeft: 8, paddingHorizontal: 14, backgroundColor: tbg(active.length ? C.soft : '#f8fafc') }]}>
+                      <Icon name="options-outline" size={18} color={tfg(active.length ? C.brand : C.slate)} />
                       {active.length ? <Text style={{ color: C.brand, fontWeight: '700', marginLeft: 6 }}>{active.length}</Text> : null}
                     </Pressable>
                   </View>
@@ -313,7 +314,7 @@ export function ExamResultsScreen({ navigation, route }: any) {
                     onRow={(i) => navigation.navigate('ExamSubject', { url: withQuery(`/results/${board}/subject/${encodeURIComponent(d.subjects_by_grade[i].subject)}`, { year: d.selected_year }) })}
                     rows={[...d.subjects_by_grade.map((r: any) => ({ key: r.subject, cells: [
                       <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{r.subject}</Text>, r.total,
-                      ...(d.grades || []).map((g: string) => <Text style={{ color: r.grades?.[g] ? TONE_BG[gradeTone(g)][1] : C.faint, fontWeight: r.grades?.[g] ? '800' : '400' }}>{r.grades?.[g] || '·'}</Text>),
+                      ...(d.grades || []).map((g: string) => <Text style={{ color: tfg(r.grades?.[g] ? TONE_BG[gradeTone(g)][1] : C.faint), fontWeight: r.grades?.[g] ? '800' : '400' }}>{r.grades?.[g] || '·'}</Text>),
                       `${r.pass_rate}%`, ...(d.prev_year ? [r.delta == null ? '–' : <Delta v={r.delta} small suffix="%" />] : [])] })),
                       ...(d.subject_totals ? [{ key: 'all', cells: [<Text style={{ fontWeight: '800', color: C.ink }}>All subjects</Text>, d.subject_totals.total,
                         ...(d.grades || []).map((g: string) => <Text style={{ fontWeight: '800', color: C.ink }}>{d.subject_totals.grades?.[g] || 0}</Text>),
@@ -364,7 +365,7 @@ export function ExamSubjectScreen({ navigation, route }: any) {
               </Panel>
               <Panel icon="people" title="Who got what" sub="Tap a grade to see the students">
                 {(d.grades || []).filter((g: string) => (x.by_grade?.[g] || []).length).map((g: string) => (
-                  <View key={g} style={{ borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                  <View key={g} style={{ borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                     <Pressable onPress={() => setOpen(open === g ? '' : g)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }}>
                       <GradeChip g={g} big />
                       <Text style={{ flex: 1, color: C.slate }}>{x.by_grade[g].length} student{x.by_grade[g].length === 1 ? '' : 's'}</Text>
@@ -433,7 +434,7 @@ export function ExamStudentScreen({ navigation, route }: any) {
                   {b.meets ? <Badge text="5 credits incl. English & Maths" tint="green" /> : b.near ? <Badge text="One credit short of 5 with Eng & Maths" tint="amber" /> : <Badge text={`${b.credits ?? sm.credit_count} credits`} tint="slate" />}
                 </View>
                 {(sm.results || []).map((r: any) => (
-                  <View key={r.subject} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                  <View key={r.subject} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                     <Text style={{ flex: 1, color: C.ink }}>{r.subject}</Text>
                     <GradeChip g={r.grade} />
                     {r.id && canWrite(d) ? (
@@ -473,7 +474,7 @@ export function ExamStudentScreen({ navigation, route }: any) {
 function Line({ icon, color, text }: { icon: any; color: string; text: string }) {
   return (
     <View style={{ flexDirection: 'row', paddingVertical: 5 }}>
-      <Icon name={icon} size={17} color={color} style={{ marginRight: 8, marginTop: 1 }} />
+      <Icon name={icon} size={17} color={tfg(color)} style={{ marginRight: 8, marginTop: 1 }} />
       <Text style={{ flex: 1, color: C.slate, lineHeight: 20 }}>{text}</Text>
     </View>
   );
@@ -551,7 +552,7 @@ export function JambResultsScreen({ navigation, route }: any) {
                     <Panel icon="trending-up" title="Year on year" sub="Average score by sitting">
                       <LineChart labels={d.yoy_data.jamb_trends.map((r: any) => String(r.year))} series={[{ values: d.yoy_data.jamb_trends.map((r: any) => r.mean_score) }]} />
                       <Text style={{ fontWeight: '700', color: C.ink, marginTop: 10 }}>Share at 200+</Text>
-                      <LineChart labels={d.yoy_data.jamb_trends.map((r: any) => String(r.year))} series={[{ values: d.yoy_data.jamb_trends.map((r: any) => r.above_200_rate), color: '#10b981' }]} suffix="%" height={100} />
+                      <LineChart labels={d.yoy_data.jamb_trends.map((r: any) => String(r.year))} series={[{ values: d.yoy_data.jamb_trends.map((r: any) => r.above_200_rate), color: tfg('#10b981') }]} suffix="%" height={100} />
                     </Panel>
                   ) : null}
                 </>
@@ -564,7 +565,7 @@ export function JambResultsScreen({ navigation, route }: any) {
                       <Select value={`${d.sort_by}:${d.sort_order}`} onChange={(v) => { const [a, b] = String(v).split(':'); p.go({ sort: a, order: b }); }} style={{ marginBottom: 0 }}
                         options={[{ value: 'score:desc', label: 'Highest score' }, { value: 'score:asc', label: 'Lowest score' }, { value: 'name:asc', label: 'Name A–Z' }, { value: 'name:desc', label: 'Name Z–A' }]} />
                     </View>
-                    <Pressable onPress={() => setRange(true)} accessibilityLabel="Score range" style={[s.inputWrap, { marginLeft: 8, paddingHorizontal: 14, backgroundColor: d.min_score != null || d.max_score != null ? C.soft : '#f8fafc' }]}>
+                    <Pressable onPress={() => setRange(true)} accessibilityLabel="Score range" style={[s.inputWrap, { marginLeft: 8, paddingHorizontal: 14, backgroundColor: tbg(d.min_score != null || d.max_score != null ? C.soft : '#f8fafc') }]}>
                       <Icon name="options-outline" size={18} color={C.slate} />
                     </Pressable>
                   </View>
@@ -580,18 +581,18 @@ export function JambResultsScreen({ navigation, route }: any) {
                       style={({ pressed }) => [s.card, { paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
                       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                         {bulk.lead(x.id)}
-                        <Text style={{ width: 28, fontWeight: '800', color: x.rank <= 3 ? '#f59e0b' : C.faint }}>{x.rank}</Text>
+                        <Text style={{ width: 28, fontWeight: '800', color: tfg(x.rank <= 3 ? '#f59e0b' : C.faint) }}>{x.rank}</Text>
                         <View style={{ flex: 1 }}>
                           <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{x.name}</Text>
                           <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.student_id} · {LEVEL[x.performance_level] || x.performance_level}</Text>
                         </View>
-                        <Text style={{ fontFamily: F.head, fontSize: 22, color: TONE_BG[jambTone(x.total_score)][1] }}>{x.total_score}</Text>
+                        <Text style={{ fontFamily: F.head, fontSize: 22, color: tfg(TONE_BG[jambTone(x.total_score)][1]) }}>{x.total_score}</Text>
                       </View>
                       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 }}>
                         {(x.subjects || []).map((sb: any) => (
-                          <View key={sb.name} style={{ flexDirection: 'row', backgroundColor: TONE_BG[jambTone(sb.score, 100)][0], borderRadius: 8, paddingHorizontal: 7, paddingVertical: 3, marginRight: 6, marginBottom: 6 }}>
-                            <Text style={{ fontSize: 12, color: TONE_BG[jambTone(sb.score, 100)][1], marginRight: 5 }}>{sb.code || sb.name}</Text>
-                            <Text style={{ fontSize: 12.5, fontWeight: '800', color: TONE_BG[jambTone(sb.score, 100)][1] }}>{sb.score ?? '–'}</Text>
+                          <View key={sb.name} style={{ flexDirection: 'row', backgroundColor: tbg(TONE_BG[jambTone(sb.score, 100)][0]), borderRadius: 8, paddingHorizontal: 7, paddingVertical: 3, marginRight: 6, marginBottom: 6 }}>
+                            <Text style={{ fontSize: 12, color: tfg(TONE_BG[jambTone(sb.score, 100)][1]), marginRight: 5 }}>{sb.code || sb.name}</Text>
+                            <Text style={{ fontSize: 12.5, fontWeight: '800', color: tfg(TONE_BG[jambTone(sb.score, 100)][1]) }}>{sb.score ?? '–'}</Text>
                           </View>
                         ))}
                       </View>
@@ -604,7 +605,7 @@ export function JambResultsScreen({ navigation, route }: any) {
               {view === 'subjects' ? (
                 <Panel icon="book" title="Average by subject" sub="Out of 100">
                   {(d.subject_performance || []).map((r: any, i: number) => (
-                    <View key={r.subject} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                    <View key={r.subject} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                       <HBars rows={[r]} max={100} pm={50} label={(x: any) => x.subject} value={(x: any) => x.avg_score} sub={(x: any) => `${x.count} sat`} />
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>70+: {r.above_70_pct}% · 50+: {r.above_50_pct}% · range {r.min_score}–{r.max_score}</Text>
                     </View>
@@ -664,7 +665,7 @@ export function JambStudentScreen({ navigation, route }: any) {
               { icon: 'create-outline', label: 'Edit scores', onPress: () => navigation.navigate('ExamEntry', { url: withQuery('/results/jamb/add', { year: j.exam_year, student_id: d.student.id }) }) },
               { icon: 'trash-outline', label: 'Delete this sitting', danger: true, onPress: () => del(j.exam_year) },
             ]} />}>
-            <Text style={{ fontFamily: F.head, fontSize: 36, color: TONE_BG[jambTone(j.total_score)][1] }}>{j.total_score}<Text style={{ fontSize: 15, color: C.muted }}> / 400</Text></Text>
+            <Text style={{ fontFamily: F.head, fontSize: 36, color: tfg(TONE_BG[jambTone(j.total_score)][1]) }}>{j.total_score}<Text style={{ fontSize: 15, color: C.muted }}> / 400</Text></Text>
             <HBars rows={j.subjects || []} max={100} pm={50} label={(x: any) => x.subject} value={(x: any) => x.score} />
           </Panel>
         ))}
@@ -789,7 +790,7 @@ export function ExamEntryScreen({ navigation, route }: any) {
                 {jamb ? (
                   <TextInput value={String(sb.value ?? '')} onChangeText={(v) => setSub(i, { value: v.replace(/\D/g, '') })} keyboardType="number-pad" placeholder="Score out of 100"
                     placeholderTextColor={C.faint} accessibilityLabel={`${sb.name || 'Subject ' + (i + 1)} score`}
-                    style={[s.inputWrap, { color: C.ink, fontSize: 16, borderColor: sb.value !== '' && Number(sb.value) > 100 ? C.bad : C.line }]} />
+                    style={[s.inputWrap, { color: C.ink, fontSize: 16, borderColor: tbd(sb.value !== '' && Number(sb.value) > 100 ? C.bad : C.line) }]} />
                 ) : sb.name ? (
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
                     {(d.grades || []).map((g: string) => {
@@ -797,8 +798,8 @@ export function ExamEntryScreen({ navigation, route }: any) {
                       return (
                         <Pressable key={g} onPress={() => setSub(i, { value: on ? '' : g })} accessibilityLabel={`${sb.name} ${g}`} accessibilityState={{ selected: on }}
                           style={{ width: 44, height: 38, borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginRight: 6, marginBottom: 6, borderWidth: 1.5,
-                            backgroundColor: on ? fg : bg, borderColor: on ? fg : 'transparent' }}>
-                          <Text style={{ fontWeight: '800', color: on ? '#fff' : fg }}>{g}</Text>
+                            backgroundColor: tbg(on ? fg : bg), borderColor: tbd(on ? fg : 'transparent') }}>
+                          <Text style={{ fontWeight: '800', color: tfg(on ? '#fff' : fg) }}>{g}</Text>
                         </Pressable>
                       );
                     })}
@@ -811,7 +812,7 @@ export function ExamEntryScreen({ navigation, route }: any) {
             ) : (
               <View style={s.card}>
                 <Text style={s.label}>Total (out of 400)</Text>
-                {typed ? <Text style={{ fontFamily: F.head, fontSize: 28, color: jambSum > 400 ? C.bad : C.ink }}>{jambSum}</Text> : (
+                {typed ? <Text style={{ fontFamily: F.head, fontSize: 28, color: tfg(jambSum > 400 ? C.bad : C.ink) }}>{jambSum}</Text> : (
                   <TextInput value={String(cur.total ?? '')} onChangeText={(v) => setCur({ ...cur, total: v.replace(/\D/g, '') })} keyboardType="number-pad" placeholder="Only if you don't have the subject scores"
                     placeholderTextColor={C.faint} style={[s.inputWrap, { color: C.ink, fontSize: 16 }]} />
                 )}

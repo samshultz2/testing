@@ -39,3 +39,24 @@ It is signed with the same key as the student app (`../mobile/signing/`) and
 lands in `../static/downloads/edusyncra-staff.apk`, downloaded from `/app/staff`.
 Bump `version`/`versionCode` in app.json, `package.json`, `src/config.ts` and
 `MOBILE_STAFF_APP_LATEST` in config.py together.
+
+## Phone features (from 1.3.0, runtime 2)
+
+- **Dark mode** follows the phone, or Me > This phone > Appearance.
+- **Fingerprint / face unlock**: Me > This phone. Locks again after a minute away.
+- **Scanner** (camera): gate QR check-in, library issue and returns, ISBN look-up,
+  product, batch and asset search, and "scan anything" from the Home screen.
+- **Search everything**: features, students, staff, applicants, books, products.
+  Each part goes through the website's own permission checks.
+- **Offline saves**: attendance and score saves made without a connection wait on
+  the phone and are sent when it is back (Me > Waiting to send).
+- **Shortcuts**: long-press the app icon for Check in, Mark attendance, Search, Scan.
+- **Links**: `edusyncrastaff://open?path=/students/4` opens a page (a path only).
+- **Notifications**: the bell on Home. While the app is open it checks every minute
+  and shows new items. For notifications with the app **closed**, set up Expo push
+  once:
+  1. `npx eas init` (free Expo account) to put `extra.eas.projectId` in app.json.
+  2. Create a Firebase project, add the Android app `com.edusyncra.staff`, save
+     `google-services.json` here and set `android.googleServicesFile` in app.json.
+  3. Upload the Firebase service-account key to Expo (`npx eas credentials`, FCM V1).
+  4. Rebuild the APK. The server sends through exp.host (`APP_PUSH_ENABLED`).

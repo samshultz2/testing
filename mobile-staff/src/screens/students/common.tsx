@@ -6,6 +6,7 @@ import * as Clipboard from 'expo-clipboard';
 import { useAuthSource } from '../../authImage';
 import { Select } from '../../kit';
 import { C, F, Icon, IconName, s, Text, TINT, Tint } from '../../ui';
+import { tbg, tfg, tbd } from '../../theme';
 
 export const initialsOf = (name?: string) =>
   (name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
@@ -19,13 +20,13 @@ export function StudentPhoto({ id, photo, name, gender, size = 44, radius }:
   const src = useAuthSource(photo && id ? `/staff/students/${id}/photo` : null);
   if (photo && id && !bad && src) {
     return <Image source={src} onError={() => setBad(true)}
-      style={{ width: size, height: size, borderRadius: r, backgroundColor: '#e2e8f0' }} />;
+      style={{ width: size, height: size, borderRadius: r, backgroundColor: tbg('#e2e8f0') }} />;
   }
   const bg = gender === 'Female' ? '#fce7f3' : gender === 'Male' ? '#dbeafe' : '#e2e8f0';
   const fg = gender === 'Female' ? '#be185d' : gender === 'Male' ? '#1d4ed8' : C.slate;
   return (
-    <View style={{ width: size, height: size, borderRadius: r, backgroundColor: bg, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ color: fg, fontFamily: F.bold, fontSize: size * 0.34 }}>{initialsOf(name)}</Text>
+    <View style={{ width: size, height: size, borderRadius: r, backgroundColor: tbg(bg), alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ color: tfg(fg), fontFamily: F.bold, fontSize: size * 0.34 }}>{initialsOf(name)}</Text>
     </View>
   );
 }
@@ -37,11 +38,11 @@ export function Chip({ text, icon, tint = 'slate', onPress, onClose }:
   return (
     <Pressable disabled={!onPress && !onClose} onPress={onPress || onClose}
       accessibilityLabel={onClose ? `Remove ${text}` : text}
-      style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: bg, borderRadius: 99, paddingHorizontal: 10,
+      style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg(bg), borderRadius: 99, paddingHorizontal: 10,
         paddingVertical: 5, marginRight: 6, marginBottom: 6 }}>
-      {icon ? <Icon name={icon} size={13} color={fg} style={{ marginRight: 4 }} /> : null}
-      <Text style={{ color: fg, fontSize: 12.5, fontWeight: '700' }} numberOfLines={1}>{text}</Text>
-      {onClose ? <Icon name="close" size={14} color={fg} style={{ marginLeft: 4 }} /> : null}
+      {icon ? <Icon name={icon} size={13} color={tfg(fg)} style={{ marginRight: 4 }} /> : null}
+      <Text style={{ color: tfg(fg), fontSize: 12.5, fontWeight: '700' }} numberOfLines={1}>{text}</Text>
+      {onClose ? <Icon name="close" size={14} color={tfg(fg)} style={{ marginLeft: 4 }} /> : null}
     </Pressable>
   );
 }
@@ -54,9 +55,9 @@ export function InfoLine({ label, value, copy = true, children }:
   const text = has ? String(value) : 'Not set';
   return (
     <Pressable disabled={!copy || !has} onLongPress={async () => { await Clipboard.setStringAsync(text); setDone(true); setTimeout(() => setDone(false), 1200); }}
-      style={{ paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+      style={{ paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
       <Text style={{ fontSize: 12.5, color: C.muted }}>{label}{done ? '  · Copied' : ''}</Text>
-      {children || <Text style={{ fontSize: 15, color: has ? C.ink : C.faint, marginTop: 2 }} selectable>{text}</Text>}
+      {children || <Text style={{ fontSize: 15, color: tfg(has ? C.ink : C.faint), marginTop: 2 }} selectable>{text}</Text>}
     </Pressable>
   );
 }
@@ -130,9 +131,9 @@ export function ChoiceChips({ items, value, onChange, multi }:
               onChange(items.map((x) => x.value).filter((x) => n.has(x)).concat([...n].filter((x) => !items.some((i) => i.value === x))));
             }}
             style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99, marginRight: 6, marginBottom: 6,
-              backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-            {on && multi ? <Icon name="checkmark" size={14} color="#fff" style={{ marginRight: 4 }} /> : null}
-            <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '700', fontSize: 13.5 }}>{o.label}</Text>
+              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+            {on && multi ? <Icon name="checkmark" size={14} color={tfg('#fff')} style={{ marginRight: 4 }} /> : null}
+            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 13.5 }}>{o.label}</Text>
           </Pressable>
         );
       })}

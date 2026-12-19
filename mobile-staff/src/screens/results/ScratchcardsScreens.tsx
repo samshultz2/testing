@@ -7,12 +7,13 @@ import { act, canWrite, printPage, useSite } from '../../site';
 import { confirm } from '../../confirm';
 import { ActionMenu, Banner, Blank, Head, Meter, PageView, SaveBar, Search, Select, Seg, Sheet, Tiles, useNotice } from '../../kit';
 import { Button, C, Card, Choices, Icon, s, Text } from '../../ui';
+import { tbg, tfg, tbd } from '../../theme';
 
 function Switch({ on, onPress, label, disabled }: { on: boolean; onPress: () => void; label: string; disabled?: boolean }) {
   return (
     <Pressable onPress={onPress} disabled={disabled} accessibilityRole="switch" accessibilityState={{ checked: on, disabled }} accessibilityLabel={label} hitSlop={8}
-      style={{ width: 46, height: 28, borderRadius: 14, padding: 3, backgroundColor: on ? '#10b981' : '#cbd5e1', opacity: disabled ? 0.5 : 1 }}>
-      <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: '#fff', marginLeft: on ? 18 : 0 }} />
+      style={{ width: 46, height: 28, borderRadius: 14, padding: 3, backgroundColor: tbg(on ? '#10b981' : '#cbd5e1'), opacity: disabled ? 0.5 : 1 }}>
+      <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: tbg('#fff'), marginLeft: on ? 18 : 0 }} />
     </Pressable>
   );
 }
@@ -31,9 +32,9 @@ function LogRow({ r, big }: { r: any; big?: boolean }) {
   const ok = !!r.success;
   const known = (x: any) => x && x !== '—';
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
-      <View style={{ width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: ok ? '#dcfce7' : '#ffe4e6', marginRight: 10 }}>
-        <Icon name={ok ? 'checkmark' : 'close'} size={17} color={ok ? '#15803d' : '#e11d48'} /></View>
+    <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
+      <View style={{ width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(ok ? '#dcfce7' : '#ffe4e6'), marginRight: 10 }}>
+        <Icon name={ok ? 'checkmark' : 'close'} size={17} color={tfg(ok ? '#15803d' : '#e11d48')} /></View>
       <View style={{ flex: 1 }}>
         <Text style={{ fontWeight: '700', color: C.ink }}>{known(r.student) ? r.student : 'Unknown student'}</Text>
         <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={2}>
@@ -117,8 +118,8 @@ export function ScratchcardsScreen({ navigation, route }: any) {
             { label: 'Checks this week', value: st.checks_7d, sub: st.failed_7d ? `${st.failed_7d} failed attempts` : 'no failed attempts', tone: st.failed_7d > st.checks_7d && st.failed_7d > 5 ? 'bad' : '' },
           ]} />
           {current && !current.results_published ? (
-            <Card style={{ backgroundColor: '#fffbeb', borderWidth: 1, borderColor: '#fde68a', shadowOpacity: 0 }}>
-              <Text style={{ color: '#92400e', lineHeight: 20 }}><Text style={{ fontWeight: '800' }}>{current.name}</Text> isn’t released yet, so parents can’t check results with their cards.</Text>
+            <Card style={{ backgroundColor: tbg('#fffbeb'), borderWidth: 1, borderColor: tbd('#fde68a'), shadowOpacity: 0 }}>
+              <Text style={{ color: tfg('#92400e'), lineHeight: 20 }}><Text style={{ fontWeight: '800' }}>{current.name}</Text> isn’t released yet, so parents can’t check results with their cards.</Text>
               {can ? <Button title="Release now" icon="lock-open" onPress={() => run(current.publish_url, {})} style={{ marginTop: 10 }} /> : null}
             </Card>
           ) : null}
@@ -132,7 +133,7 @@ export function ScratchcardsScreen({ navigation, route }: any) {
               <View key={t.id} style={[s.row, { paddingVertical: 11 }]}>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }}>{t.name}</Text>
-                  <Text style={{ color: t.results_published ? '#047857' : C.muted, fontSize: 12.5 }}>{t.results_published ? 'Released — visible on the checker' : 'Hidden from parents'}{t.is_current ? ' · current term' : ''}</Text>
+                  <Text style={{ color: tfg(t.results_published ? '#047857' : C.muted), fontSize: 12.5 }}>{t.results_published ? 'Released — visible on the checker' : 'Hidden from parents'}{t.is_current ? ' · current term' : ''}</Text>
                 </View>
                 <Switch on={!!t.results_published} disabled={!can || busy} onPress={() => run(t.publish_url, {})} label={`${t.results_published ? 'Hide' : 'Release'} ${t.name}`} />
               </View>
@@ -143,7 +144,7 @@ export function ScratchcardsScreen({ navigation, route }: any) {
             <Seg value={d.status || ''} onChange={(v) => go({ status: v })} options={STATUS} />
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
               {can && d.cards.length ? <Pressable onPress={() => setSel(allOnPage ? new Set() : new Set(d.cards.map((c: any) => c.id)))} style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
-                <Icon name={allOnPage ? 'checkbox' : 'square-outline'} size={21} color={allOnPage ? C.brand : C.faint} />
+                <Icon name={allOnPage ? 'checkbox' : 'square-outline'} size={21} color={tfg(allOnPage ? C.brand : C.faint)} />
                 <Text style={{ marginLeft: 8, color: C.slate, fontWeight: '600' }}>Select page</Text></Pressable> : <View style={{ flex: 1 }} />}
               <Text style={{ color: C.muted }}>{pg.total} card{pg.total === 1 ? '' : 's'}</Text>
             </View>
@@ -152,19 +153,19 @@ export function ScratchcardsScreen({ navigation, route }: any) {
             const on = sel.has(c.id);
             return (
               <Pressable key={c.id} onPress={() => can && setSel((x) => { const nn = new Set(x); nn.has(c.id) ? nn.delete(c.id) : nn.add(c.id); return nn; })}
-                style={[s.card, { padding: 14, marginBottom: 10, borderWidth: 2, borderColor: on ? C.brand : 'transparent', opacity: c.is_active ? 1 : 0.65 }]}>
+                style={[s.card, { padding: 14, marginBottom: 10, borderWidth: 2, borderColor: tbd(on ? C.brand : 'transparent'), opacity: c.is_active ? 1 : 0.65 }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  {can ? <Icon name={on ? 'checkbox' : 'square-outline'} size={21} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
+                  {can ? <Icon name={on ? 'checkbox' : 'square-outline'} size={21} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 10 }} /> : null}
                   <View style={{ flex: 1 }}>
                     <Text style={{ fontWeight: '800', color: C.ink }}>{c.serial}</Text>
-                    <Pressable onPress={() => copy(c.pin)} style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4, alignSelf: 'flex-start', backgroundColor: '#f1f5f9', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 }} accessibilityLabel={`Copy PIN for ${c.serial}`}>
+                    <Pressable onPress={() => copy(c.pin)} style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4, alignSelf: 'flex-start', backgroundColor: tbg('#f1f5f9'), borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 }} accessibilityLabel={`Copy PIN for ${c.serial}`}>
                       <Text style={{ fontFamily: 'monospace', color: C.ink, letterSpacing: 1 }}>{c.pin}</Text>
                       <Icon name="copy-outline" size={15} color={C.brand} style={{ marginLeft: 6 }} />
                     </Pressable>
                   </View>
                   <Switch on={!!c.is_active} disabled={!can || busy} onPress={() => run(c.toggle_url, {})} label={`${c.is_active ? 'Disable' : 'Enable'} ${c.serial}`} />
                 </View>
-                <Meter value={c.used_count} max={c.max_uses} color={c.uses_left === 0 ? '#ef4444' : c.used_count ? '#f59e0b' : '#10b981'} />
+                <Meter value={c.used_count} max={c.max_uses} color={tfg(c.uses_left === 0 ? '#ef4444' : c.used_count ? '#f59e0b' : '#10b981')} />
                 <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 5 }}>
                   {c.used_count}/{c.max_uses} used{c.uses_left === 0 ? ' · used up' : ''} · {c.term_name === 'Any' ? 'Any term' : c.term_name} · {c.batch_label !== '—' ? c.batch_label : 'No batch'}{c.student_name ? ` · 🔒 ${c.student_name}` : ''}</Text>
               </Pressable>
@@ -185,13 +186,13 @@ export function ScratchcardsScreen({ navigation, route }: any) {
               <Text style={{ fontWeight: '800', color: C.ink, fontSize: 16 }}>Batches</Text>
               <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 6 }}>Tap one to see its cards</Text>
               {d.batch_summary.map((b: any) => (
-                <Pressable key={b.label || '_'} disabled={!b.label} onPress={() => go({ batch: b.label })} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+                <Pressable key={b.label || '_'} disabled={!b.label} onPress={() => go({ batch: b.label })} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
                   <View style={{ flexDirection: 'row' }}>
-                    <Text style={{ flex: 1, fontWeight: '700', color: (d.batch || '') === b.label ? C.brand : C.ink }}>{b.label || 'No batch name'}</Text>
+                    <Text style={{ flex: 1, fontWeight: '700', color: tfg((d.batch || '') === b.label ? C.brand : C.ink) }}>{b.label || 'No batch name'}</Text>
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{b.checks}/{b.capacity}</Text>
                   </View>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{b.cards} cards · {b.unused} unused · {b.created}</Text>
-                  <Meter value={b.checks} max={b.capacity} color={b.capacity && b.checks / b.capacity > 0.8 ? '#ef4444' : C.brand} />
+                  <Meter value={b.checks} max={b.capacity} color={tfg(b.capacity && b.checks / b.capacity > 0.8 ? '#ef4444' : C.brand)} />
                 </Pressable>
               ))}
             </Card>

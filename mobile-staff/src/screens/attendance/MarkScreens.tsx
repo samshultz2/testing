@@ -3,9 +3,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { api } from '../../api';
 import { actJson } from '../../site';
+import { sendOrQueue } from '../../outbox';
+import { haptic } from '../../native';
 import { ActionMenu, Banner, Head, Meter, SaveBar, Seg } from '../../kit';
 import { Button, C, ErrorBox, Icon, Loading, s, Screen, Text } from '../../ui';
 import { Av, byGender, ClassChips, Ctx, DateStepper, fmtPct, GroupHead, niceDate, Pick, paramsOf, useAttCtx, useClassPick, WeekStepper } from './common';
+import { tbg, tfg, tbd } from '../../theme';
 
 type Mark = { am: boolean; pm: boolean };
 
@@ -13,9 +16,9 @@ function Toggle({ on, label, onPress, a11y }: { on: boolean; label: string; onPr
   return (
     <Pressable onPress={onPress} accessibilityRole="switch" accessibilityState={{ checked: on }} accessibilityLabel={a11y} hitSlop={4}
       style={{ width: 58, height: 40, borderRadius: 12, marginLeft: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-        backgroundColor: on ? '#dcfce7' : '#fee2e2', borderWidth: 1.5, borderColor: on ? '#86efac' : '#fca5a5' }}>
-      <Icon name={on ? 'checkmark' : 'close'} size={15} color={on ? '#15803d' : '#b91c1c'} />
-      <Text style={{ color: on ? '#15803d' : '#b91c1c', fontWeight: '800', fontSize: 13, marginLeft: 2 }}>{label}</Text>
+        backgroundColor: tbg(on ? '#dcfce7' : '#fee2e2'), borderWidth: 1.5, borderColor: tbd(on ? '#86efac' : '#fca5a5') }}>
+      <Icon name={on ? 'checkmark' : 'close'} size={15} color={tfg(on ? '#15803d' : '#b91c1c')} />
+      <Text style={{ color: tfg(on ? '#15803d' : '#b91c1c'), fontWeight: '800', fontSize: 13, marginLeft: 2 }}>{label}</Text>
     </Pressable>
   );
 }
@@ -32,6 +35,11 @@ function useLoader<T>(fn: () => Promise<T> | null, deps: any[]) {
   useEffect(() => { run(); }, deps); // eslint-disable-line react-hooks/exhaustive-deps
   return { ...st, reload: run };
 }
+
+const clsName = (d: any, id: any) => {
+  const a = (d?.assignments || d?.classes || []).find((x: any) => String(x.id ?? x.assignment_id) === String(id));
+  return a?.display_name || a?.name || a?.label || 'class';
+};
 
 /** Today's register: everyone starts present; tap AM / PM, or a name for the whole day. */
 export function AttMarkScreen({ route }: any) {
@@ -75,12 +83,15 @@ export function AttMarkScreen({ route }: any) {
 
   const save = async () => {
     setBusy(true); setMsg(null);
-    const res = await actJson('/attendance/api/mark', { assignment_id: Number(cls), date, mode: 'dual',
-      am: list.filter((x) => get(x.enrollment_id).am).map((x) => x.enrollment_id),
-      pm: list.filter((x) => get(x.enrollment_id).pm).map((x) => x.enrollment_id) });
+    const res = await sendOrQueue({ kind: 'json', url: '/attendance/api/mark', label: `Attendance · ${clsName(d, cls)} · ${niceDate(date)}`,
+      body: { assignment_id: Number(cls), date, mode: 'dual',
+        am: list.filter((x) => get(x.enrollment_id).am).map((x) => x.enrollment_id),
+        pm: list.filter((x) => get(x.enrollment_id).pm).map((x) => x.enrollment_id) } });
     setBusy(false);
-    if (!res.ok) { setMsg({ tone: 'error', text: `Couldn't save: ${res.error}` }); return; }
+    if (!res.ok) { haptic.error(); setMsg({ tone: 'error', text: `Couldn't save: ${res.error}` }); return; }
     setSaved(sig);
+    if (res.queued) { haptic.warn(); setMsg({ tone: 'warn', text: res.message }); return; }
+    haptic.success();
     const full = list.filter((x) => get(x.enrollment_id).am && get(x.enrollment_id).pm).length;
     setMsg({ tone: 'success', text: `Saved for ${niceDate(date, true)}: ${full} of ${list.length} present all day.` });
   };
@@ -125,11 +136,11 @@ export function AttMarkScreen({ route }: any) {
                   <View style={{ flex: 1 }}><Text style={{ fontSize: 12.5, color: C.muted }}>Morning <Text style={{ fontWeight: '800', color: C.ink }}>{am}/{list.length}</Text></Text><Meter value={am} max={list.length} /></View>
                   <View style={{ flex: 1 }}><Text style={{ fontSize: 12.5, color: C.muted }}>Afternoon <Text style={{ fontWeight: '800', color: C.ink }}>{pm}/{list.length}</Text></Text><Meter value={pm} max={list.length} /></View>
                 </View>
-                {!r.week_id ? <Text style={{ color: '#b45309', marginTop: 10 }}>This date is not in a school week, so it can't be saved.</Text> : null}
+                {!r.week_id ? <Text style={{ color: tfg('#b45309'), marginTop: 10 }}>This date is not in a school week, so it can't be saved.</Text> : null}
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: 4, marginBottom: 6 }}>
-                <Icon name={out.length || half.length ? 'person-remove-outline' : 'information-circle-outline'} size={17} color={out.length ? '#b91c1c' : C.muted} style={{ marginRight: 6, marginTop: 1 }} />
-                <Text style={{ flex: 1, color: out.length ? '#b91c1c' : C.muted, lineHeight: 19 }}>
+                <Icon name={out.length || half.length ? 'person-remove-outline' : 'information-circle-outline'} size={17} color={tfg(out.length ? '#b91c1c' : C.muted)} style={{ marginRight: 6, marginTop: 1 }} />
+                <Text style={{ flex: 1, color: tfg(out.length ? '#b91c1c' : C.muted), lineHeight: 19 }}>
                   {out.length ? `Absent all day: ${out.map((x) => x.name).join(', ')}${half.length ? ` · ${half.length} half day` : ''}`
                     : half.length ? `${half.length} student${half.length === 1 ? '' : 's'} out for half the day.`
                     : 'Everyone starts present. Tap AM or PM to mark a session absent, or tap a name for the whole day.'}</Text>
@@ -142,13 +153,13 @@ export function AttMarkScreen({ route }: any) {
                       const c = get(x.enrollment_id);
                       const st = c.am && c.pm ? '' : c.am || c.pm ? 'half' : 'out';
                       return (
-                        <View key={x.enrollment_id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                        <View key={x.enrollment_id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                           <Pressable onPress={() => flipBoth(x.enrollment_id)} style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}
                             accessibilityLabel={`${x.name}: ${st === 'out' ? 'absent' : st === 'half' ? 'half day' : 'present'}. Tap for the whole day.`}>
                             <Av name={x.name} gender={x.gender} tone={st as any} />
                             <View style={{ flex: 1 }}>
-                              <Text style={{ fontWeight: '700', color: st === 'out' ? '#b91c1c' : C.ink }} numberOfLines={1}>{x.name}
-                                {x.medical ? <Text style={{ color: '#e11d48' }}>  ♥</Text> : null}</Text>
+                              <Text style={{ fontWeight: '700', color: tfg(st === 'out' ? '#b91c1c' : C.ink) }} numberOfLines={1}>{x.name}
+                                {x.medical ? <Text style={{ color: tfg('#e11d48') }}>  ♥</Text> : null}</Text>
                               <Text style={{ fontSize: 12, color: C.muted }} numberOfLines={1}>{x.student_id}{st === 'out' ? ' · absent' : st === 'half' ? ' · half day' : ''}{x.medical ? ` · ${x.medical}` : ''}</Text>
                             </View>
                           </Pressable>
@@ -221,10 +232,13 @@ export function AttWeekScreen({ route }: any) {
     setBusy(true); setMsg(null);
     const out: any[] = [];
     list.forEach((x) => days.forEach((dy) => { const c = cell(x.enrollment_id, dy.date); out.push({ enrollment_id: x.enrollment_id, date: dy.date, am: !!c.am, pm: !!c.pm }); }));
-    const res = await actJson('/attendance/api/week/mark', { assignment_id: Number(cls), week_id: Number(week), marks: out });
+    const res = await sendOrQueue({ kind: 'json', url: '/attendance/api/week/mark', label: `Attendance week ${w.week_number} · ${clsName(d, cls)}`,
+      body: { assignment_id: Number(cls), week_id: Number(week), marks: out } });
     setBusy(false);
-    if (!res.ok) { setMsg({ tone: 'error', text: `Couldn't save: ${res.error}` }); return; }
+    if (!res.ok) { haptic.error(); setMsg({ tone: 'error', text: `Couldn't save: ${res.error}` }); return; }
     setSaved(sig);
+    if (res.queued) { haptic.warn(); setMsg({ tone: 'warn', text: res.message }); return; }
+    haptic.success();
     setMsg({ tone: 'success', text: `Week ${w.week_number} saved: ${days.length} days, ${list.length} students (${fmtPct(rate)} present).` });
   };
 
@@ -256,7 +270,7 @@ export function AttWeekScreen({ route }: any) {
               <View style={[s.card, { padding: 0, overflow: 'hidden' }]}>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                   <View>
-                    <View style={{ flexDirection: 'row', backgroundColor: '#f8fafc', borderBottomWidth: 1, borderBottomColor: C.line }}>
+                    <View style={{ flexDirection: 'row', backgroundColor: tbg('#f8fafc'), borderBottomWidth: 1, borderBottomColor: C.line }}>
                       <Text style={{ width: NW, padding: 10, fontWeight: '700', color: C.muted, fontSize: 12.5 }} numberOfLines={1}>Student</Text>
                       {days.map((dy) => {
                         const full = list.filter((x) => { const c = cell(x.enrollment_id, dy.date); return c.am && c.pm; }).length;
@@ -275,7 +289,7 @@ export function AttWeekScreen({ route }: any) {
                         {g.rows.map((x) => {
                           const wk = days.filter((dy) => { const c = cell(x.enrollment_id, dy.date); return c.am && c.pm; }).length;
                           return (
-                            <View key={x.enrollment_id} style={{ flexDirection: 'row', alignItems: 'center', borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
+                            <View key={x.enrollment_id} style={{ flexDirection: 'row', alignItems: 'center', borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                               <Pressable onPress={() => toggleRow(x.enrollment_id)} style={{ width: NW, paddingHorizontal: 10, paddingVertical: 8 }}
                                 accessibilityLabel={`Flip ${x.name}'s whole week`}>
                                 <Text style={{ fontWeight: '700', color: C.ink, fontSize: 13.5 }} numberOfLines={1}>{x.name}</Text>
@@ -288,8 +302,8 @@ export function AttWeekScreen({ route }: any) {
                                     <View key={dy.date} style={{ width: CW, alignItems: 'center', gap: 3, paddingVertical: 4 }}>
                                       {(['am', 'pm'] as const).map((k) => (
                                         <Pressable key={k} onPress={() => setCell(x.enrollment_id, dy.date, { [k]: !c[k] })} accessibilityLabel={`${x.name} ${dy.label} ${k === 'am' ? 'morning' : 'afternoon'}`}
-                                          style={{ width: 42, height: 20, borderRadius: 6, alignItems: 'center', justifyContent: 'center', backgroundColor: c[k] ? '#dcfce7' : '#fee2e2' }}>
-                                          <Text style={{ fontSize: 10, fontWeight: '800', color: c[k] ? '#15803d' : '#b91c1c' }}>{k.toUpperCase()}</Text>
+                                          style={{ width: 42, height: 20, borderRadius: 6, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(c[k] ? '#dcfce7' : '#fee2e2') }}>
+                                          <Text style={{ fontSize: 10, fontWeight: '800', color: tfg(c[k] ? '#15803d' : '#b91c1c') }}>{k.toUpperCase()}</Text>
                                         </Pressable>
                                       ))}
                                     </View>
@@ -301,8 +315,8 @@ export function AttWeekScreen({ route }: any) {
                                     <Pressable onPress={() => { const v = !(c.am && c.pm); setCell(x.enrollment_id, dy.date, { am: v, pm: v }); }}
                                       accessibilityLabel={`${x.name} ${dy.label}`} accessibilityState={{ checked: st === 'on' }}
                                       style={{ width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center',
-                                        backgroundColor: st === 'on' ? '#dcfce7' : st === 'half' ? '#fef3c7' : '#fee2e2' }}>
-                                      <Icon name={st === 'on' ? 'checkmark' : st === 'half' ? 'contrast' : 'close'} size={17} color={st === 'on' ? '#15803d' : st === 'half' ? '#b45309' : '#b91c1c'} />
+                                        backgroundColor: tbg(st === 'on' ? '#dcfce7' : st === 'half' ? '#fef3c7' : '#fee2e2') }}>
+                                      <Icon name={st === 'on' ? 'checkmark' : st === 'half' ? 'contrast' : 'close'} size={17} color={tfg(st === 'on' ? '#15803d' : st === 'half' ? '#b45309' : '#b91c1c')} />
                                     </Pressable>
                                   </View>
                                 );

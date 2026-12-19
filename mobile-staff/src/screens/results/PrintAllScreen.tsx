@@ -4,6 +4,7 @@ import { download, fmtNum, openUrl, tone, useSite } from '../../site';
 import { Blank, Check, Head, PageView, SaveBar, Search, Seg, TermClass, Tiles, toneColor } from '../../kit';
 import { Avatar, Button, C, Card, Icon, Pill, Text } from '../../ui';
 import { ordinal, subLine } from './common';
+import { tbg, tfg, tbd } from '../../theme';
 
 /** A class's report cards: who is ready, pick students, one PDF. */
 export default function PrintAllScreen({ navigation, route }: any) {
@@ -65,9 +66,9 @@ export default function PrintAllScreen({ navigation, route }: any) {
               <Card style={{ paddingVertical: 6 }}>
                 <Check label={`${allShownOn ? 'Untick' : 'Tick'} ${list.length === all.length ? 'everyone' : `these ${list.length}`}`} sub={`${picked.size} of ${all.length} chosen`} value={allShownOn} onChange={toggleShown} />
                 {list.map((s) => (
-                  <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: 1, borderTopColor: '#f1f5f9', opacity: s.scored ? 1 : 0.55 }}>
+                  <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9'), opacity: s.scored ? 1 : 0.55 }}>
                     <Pressable disabled={!s.scored} onPress={() => toggle(s.id)} hitSlop={8} accessibilityRole="checkbox" accessibilityState={{ checked: picked.has(s.id) }} accessibilityLabel={'Include ' + s.full_name}>
-                      <Icon name={picked.has(s.id) ? 'checkbox' : 'square-outline'} size={22} color={picked.has(s.id) ? C.brand : C.faint} />
+                      <Icon name={picked.has(s.id) ? 'checkbox' : 'square-outline'} size={22} color={tfg(picked.has(s.id) ? C.brand : C.faint)} />
                     </Pressable>
                     <View style={{ marginLeft: 10 }}><Avatar name={s.full_name} size={34} /></View>
                     <Pressable style={{ flex: 1, marginLeft: 10 }} onPress={() => openUrl(navigation, s.card_url)}>
@@ -80,7 +81,7 @@ export default function PrintAllScreen({ navigation, route }: any) {
                     </Pressable>
                     <View style={{ alignItems: 'flex-end', marginLeft: 6 }}>
                       {s.average != null ? <>
-                        <Text style={{ fontWeight: '700', color: toneColor(tone(s.average, pm)) }}>{fmtNum(s.average)}</Text>
+                        <Text style={{ fontWeight: '700', color: tfg(toneColor(tone(s.average, pm))) }}>{fmtNum(s.average)}</Text>
                         <Text style={{ fontSize: 11.5, color: C.muted }}>{s.position ? ordinal(s.position) : 'average'}</Text>
                       </> : <Text style={{ color: C.faint }}>—</Text>}
                       {s.scored > 0 && s.pdf_url ? (
@@ -104,7 +105,7 @@ export default function PrintAllScreen({ navigation, route }: any) {
 function Fix({ icon, color, text, action, onPress }: { icon: any; color: string; text: string; action: string; onPress: () => void }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7 }}>
-      <Icon name={icon} size={18} color={color} />
+      <Icon name={icon} size={18} color={tfg(color)} />
       <Text style={{ flex: 1, marginHorizontal: 8, color: C.slate }}>{text}</Text>
       <Pressable onPress={onPress} hitSlop={6}><Text style={{ color: C.brand, fontWeight: '700' }}>{action}</Text></Pressable>
     </View>

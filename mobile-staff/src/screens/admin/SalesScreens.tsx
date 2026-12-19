@@ -11,6 +11,8 @@ import { HBars, LineChart, Panel, StackBar, Table } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
 import { F2 } from './AdmissionsScreens';
 import { Line, Pill, useRefocus, useRun } from './HrScreens';
+import { tbg, tfg, tbd } from '../../theme';
+import { scanCode } from '../../native';
 
 /* Sales & inventory: the shop dashboard, ringing up a sale, products and
  * stock (restock, adjust, labels), sales history and analytics, stock
@@ -57,9 +59,9 @@ function SalesNav({ navigation, here, d }: { navigation: any; here: string; d: a
           <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: on }}
             onPress={() => { if (!on) navigation.navigate(screen, { url: urls[k] }); }}
             style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99,
-              backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-            <Icon name={icon} size={15} color={on ? '#fff' : C.slate} style={{ marginRight: 5 }} />
-            <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '700', fontSize: 13 }}>{label}</Text>
+              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+            <Icon name={icon} size={15} color={tfg(on ? '#fff' : C.slate)} style={{ marginRight: 5 }} />
+            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>{label}</Text>
           </Pressable>
         );
       })}
@@ -113,7 +115,7 @@ export function SalesHomeScreen({ navigation, route }: any) {
         {canWrite(d, 'pos_sell') ? <Button title="New sale" icon="cart" onPress={() => navigation.navigate('SalesNew', { url: d.urls.new_sale })} style={{ marginBottom: 12 }} /> : null}
         {d.trend?.some((x: any) => x.revenue) ? (
           <Panel icon="trending-up-outline" title="Last 30 days">
-            <LineChart labels={d.trend.map((x: any) => x.label)} series={[{ values: d.trend.map((x: any) => x.revenue), color: '#22c55e' }]} />
+            <LineChart labels={d.trend.map((x: any) => x.label)} series={[{ values: d.trend.map((x: any) => x.revenue), color: tfg('#22c55e') }]} />
           </Panel>
         ) : null}
         {d.low_stock?.length ? (
@@ -132,7 +134,7 @@ export function SalesHomeScreen({ navigation, route }: any) {
         ) : null}
         {d.by_method?.length ? (
           <Panel icon="card-outline" title="How buyers paid">
-            <StackBar parts={d.by_method.map((m: any, i: number) => ({ label: `${m.label} ${n0(m.revenue)}`, value: m.revenue, color: COLORS[i % COLORS.length] }))} />
+            <StackBar parts={d.by_method.map((m: any, i: number) => ({ label: `${m.label} ${n0(m.revenue)}`, value: m.revenue, color: tfg(COLORS[i % COLORS.length]) }))} />
           </Panel>
         ) : null}
         {d.by_category?.length ? (
@@ -241,21 +243,21 @@ export function SalesNewScreen({ navigation, route }: any) {
           <SalesNav navigation={navigation} here="new_sale" d={d} />
           {banner}
           {done ? (
-            <View style={[s.card, { borderWidth: 1, borderColor: '#bbf7d0', backgroundColor: '#f0fdf4' }]}>
-              <Text style={{ color: '#15803d', fontWeight: '700' }}>{done.message}</Text>
+            <View style={[s.card, { borderWidth: 1, borderColor: tbd('#bbf7d0'), backgroundColor: tbg('#f0fdf4') }]}>
+              <Text style={{ color: tfg('#15803d'), fontWeight: '700' }}>{done.message}</Text>
               <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
                 {done.receipt ? <Button title="Print receipt" icon="print-outline" kind="soft" style={{ flex: 1 }} onPress={() => receipt(done.receipt)} /> : null}
                 <Button title="Next sale" icon="add" kind="ghost" style={{ flex: 1 }} onPress={() => setDone(null)} />
               </View>
             </View>
           ) : null}
-          <Search value={q} onChange={setQ} placeholder="Product name, SKU or barcode" />
+          <Search value={q} onChange={setQ} placeholder="Product name, SKU or barcode" scan="barcode" />
           {!products.length ? <Blank icon="cube-outline" title="Nothing in stock" text="Add products or restock to start selling." /> : (
             <View style={s.card}>
               {shown.map((x: any, i: number) => {
                 const n = cart[x.id] || 0;
                 return (
-                  <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                  <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                     <Pressable style={{ flex: 1 }} onPress={() => add(x)}>
                       <Text style={{ color: C.ink, fontWeight: '700' }} numberOfLines={2}>{x.name}</Text>
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{naira(priceFor(x, student ? 'Student' : type))} · {x.stock_qty} in stock · {x.category}</Text>
@@ -314,8 +316,8 @@ export function SalesNewScreen({ navigation, route }: any) {
               b={<Button title={promoOk ? `−${naira(promoOk.discount)}` : 'Apply'} icon={promoOk ? 'checkmark' : 'pricetag-outline'} kind="soft" disabled={!promo.trim()} style={{ marginTop: 22 }} onPress={checkPromo} />} />
             <F2 a={<Field label="Extra discount (₦)" value={manual} keyboardType="decimal-pad" onChangeText={(v) => setManual(num(v))} />}
               b={<Field label="Amount paid (₦)" value={paid} keyboardType="decimal-pad" placeholder={String(total)} onChangeText={(v) => setPaid(num(v))} />} />
-            {paid && Number(paid) > total ? <Text style={{ color: '#059669', fontWeight: '700', marginBottom: 8 }}>Change: {naira(Number(paid) - total)}</Text> : null}
-            {paid && Number(paid) < total ? <Text style={{ color: '#b45309', fontWeight: '700', marginBottom: 8 }}>Still owed: {naira(total - Number(paid))}</Text> : null}
+            {paid && Number(paid) > total ? <Text style={{ color: tfg('#059669'), fontWeight: '700', marginBottom: 8 }}>Change: {naira(Number(paid) - total)}</Text> : null}
+            {paid && Number(paid) < total ? <Text style={{ color: tfg('#b45309'), fontWeight: '700', marginBottom: 8 }}>Still owed: {naira(total - Number(paid))}</Text> : null}
             <Field label="Note (optional)" value={notes} onChangeText={setNotes} />
             <View style={{ flexDirection: 'row', marginVertical: 8 }}>
               <Text style={{ flex: 1, fontFamily: F.head, fontSize: 18, color: C.ink }}>Total</Text>
@@ -344,13 +346,13 @@ function BookFill({ f, setF, d, onRestock }: { f: any; setF: (f: any) => void; d
   const fill = (r: any) => {
     const p = r.product || {};
     if (r.found) setF({ ...f, name: f.name?.trim() ? f.name : p.name, brand: f.brand || p.brand, description: f.description || p.description,
-      category: (d.categories || []).includes(p.category) ? p.category : f.category, barcode: p.barcode || code });
+      category: (d.categories || []).includes(p.category) ? p.category : f.category, barcode: p.barcode || r.code || code });
     else setF({ ...f, barcode: r.code || code });
     setLook({ found: r.found, p: r.found ? p : null, existing: r.existing || [], aiUsed: r.ai_used, message: r.message, warning: r.warning });
   };
-  const find = async (ai?: 'force') => {
+  const find = async (ai?: 'force', given?: string) => {
     setLook({ busy: ai === 'force' ? 'ai' : 'look' });
-    try { fill(await api.site(withQuery(d.isbn_lookup_url, { isbn: code, ai }))); } catch (e: any) { setLook({ error: e?.message || 'Could not look that up.' }); }
+    try { fill(await api.site(withQuery(d.isbn_lookup_url, { isbn: given || code, ai }))); } catch (e: any) { setLook({ error: e?.message || 'Could not look that up.' }); }
   };
   const photo = async () => {
     if (!(await cameraAllowed('photograph the book'))) return;
@@ -368,6 +370,8 @@ function BookFill({ f, setF, d, onRestock }: { f: any; setF: (f: any) => void; d
       <Text style={{ color: C.ink, fontWeight: '700', marginBottom: 6 }}>A book? Fill it in from the ISBN</Text>
       <F2 a={<Field label="ISBN or barcode" value={code} onChangeText={setCode} keyboardType="number-pad" />}
         b={<Button title="Look up" icon="search" kind="soft" busy={look?.busy === 'look'} disabled={!!look?.busy || short} style={{ marginTop: 22 }} onPress={() => find()} />} />
+      <Button title="Scan the barcode" icon="barcode-outline" kind="ghost" disabled={!!look?.busy} style={{ marginBottom: 6 }}
+        onPress={async () => { const c = await scanCode(undefined, { kind: 'barcode', title: 'Scan the book' }); if (c) { setCode(c); find(undefined, c); } }} />
       {d.book_ai ? (
         <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
           <Button title={look?.busy === 'ai' ? 'Searching the web…' : 'Search the web with AI'} icon="globe-outline" kind="ghost" busy={look?.busy === 'ai'} disabled={!!look?.busy || short} onPress={() => find('force')} />
@@ -376,8 +380,8 @@ function BookFill({ f, setF, d, onRestock }: { f: any; setF: (f: any) => void; d
       ) : null}
       {look && !look.busy ? (
         <View style={{ marginTop: 6, gap: 4 }}>
-          {look.warning ? <Text style={{ color: '#b45309', fontSize: 12.5 }}>{look.warning}</Text> : null}
-          <Text style={{ color: look.error ? C.bad : look.found ? '#059669' : C.muted, fontSize: 12.5 }}>
+          {look.warning ? <Text style={{ color: tfg('#b45309'), fontSize: 12.5 }}>{look.warning}</Text> : null}
+          <Text style={{ color: tfg(look.error ? C.bad : look.found ? '#059669' : C.muted), fontSize: 12.5 }}>
             {look.error || (look.found ? `Filled in${(p?.sources || []).length ? ' from ' + p.sources.join(', ') : ''}.${p?.ai ? ' Found by the AI on the web — check it against the book.' : ''} Set your prices and save.`
               : `${look.message || 'Not in the online catalogues.'}${d.book_ai && !look.aiUsed ? ' Try the AI web search or a photo.' : ''} The barcode is kept — type the name.`)}</Text>
           {(look.existing || []).map((x: any) => (
@@ -486,7 +490,7 @@ export function SalesProductsScreen({ navigation, route }: any) {
             ]} />} />
           <SalesNav navigation={navigation} here="products" d={d} />
           {banner}
-          <Search value={q ?? d.q ?? ''} onChange={onQ} placeholder="Name, SKU or barcode" />
+          <Search value={q ?? d.q ?? ''} onChange={onQ} placeholder="Name, SKU or barcode" scan="barcode" />
           <Select label="Category" value={d.category} blank="All" options={(d.categories || []).map((c: string) => ({ value: c, label: c }))} onChange={(v) => p.go({ category: v })} />
           <Seg value={d.stock || ''} onChange={(v) => p.go({ stock: v })} options={[{ value: '', label: 'All' }, { value: 'low', label: 'Low' }, { value: 'out', label: 'Out' }]} />
           {!list.length ? (
@@ -599,7 +603,7 @@ export function SalesHistoryScreen({ navigation, route }: any) {
             ]} />} />
           <SalesNav navigation={navigation} here="history" d={d} />
           <Search value={q ?? a.q ?? ''} onChange={onQ} placeholder="Receipt number or buyer" />
-          <Pressable onPress={() => setFilters(true)} style={[s.inputWrap, { marginBottom: 12, backgroundColor: '#fff' }]}>
+          <Pressable onPress={() => setFilters(true)} style={[s.inputWrap, { marginBottom: 12, backgroundColor: tbg('#fff') }]}>
             <Icon name="funnel-outline" size={18} color={C.brand} style={{ marginRight: 8 }} />
             <Text style={{ flex: 1, color: C.ink, fontWeight: '600' }}>{n ? `${n} filter${n === 1 ? '' : 's'} on` : 'Filter by date, method, cashier, product…'}</Text>
             {n ? <Pressable onPress={() => p.go({ from: '', to: '', method: '', cashier: '', buyer_type: '', product_id: '', category: '' })} hitSlop={8}><Text style={{ color: C.muted }}>Clear</Text></Pressable> : <Icon name="chevron-down" size={18} color={C.muted} />}
@@ -613,7 +617,7 @@ export function SalesHistoryScreen({ navigation, route }: any) {
                   onPress={() => setOpen(x)}
                   right={<View style={{ alignItems: 'flex-end' }}>
                     <Text style={{ fontWeight: '700', color: C.ink }}>{naira(x.total)}</Text>
-                    {x.balance > 0 ? <Text style={{ color: '#b45309', fontSize: 12 }}>owes {naira(x.balance)}</Text> : null}
+                    {x.balance > 0 ? <Text style={{ color: tfg('#b45309'), fontSize: 12 }}>owes {naira(x.balance)}</Text> : null}
                   </View>} />
               ))}
             </View>
@@ -670,7 +674,7 @@ export function SalesAnalyticsScreen({ navigation, route }: any) {
           ]} />
           {d.trend?.length > 1 ? (
             <Panel icon="trending-up-outline" title="Revenue by day">
-              <LineChart labels={d.trend.map((x: any) => x.label)} series={[{ values: d.trend.map((x: any) => x.revenue), color: '#22c55e' }]} />
+              <LineChart labels={d.trend.map((x: any) => x.label)} series={[{ values: d.trend.map((x: any) => x.revenue), color: tfg('#22c55e') }]} />
             </Panel>
           ) : null}
           {d.top_products?.length ? (
@@ -685,7 +689,7 @@ export function SalesAnalyticsScreen({ navigation, route }: any) {
           ) : null}
           {d.by_method?.length ? (
             <Panel icon="card-outline" title="How buyers paid">
-              <StackBar parts={d.by_method.map((m: any, i: number) => ({ label: `${m.label} ${n0(m.revenue)}`, value: m.revenue, color: COLORS[i % COLORS.length] }))} />
+              <StackBar parts={d.by_method.map((m: any, i: number) => ({ label: `${m.label} ${n0(m.revenue)}`, value: m.revenue, color: tfg(COLORS[i % COLORS.length]) }))} />
             </Panel>
           ) : null}
           {d.by_cashier?.length ? (
@@ -723,10 +727,10 @@ export function SalesMovementsScreen({ navigation, route }: any) {
             <View style={s.card}>
               {list.map((x: any, i: number) => (
                 <Line key={x.id} first={!i}
-                  lead={<Icon name={x.direction === 'in' ? 'arrow-down-circle' : 'arrow-up-circle'} size={26} color={x.direction === 'in' ? '#16a34a' : '#ea580c'} />}
+                  lead={<Icon name={x.direction === 'in' ? 'arrow-down-circle' : 'arrow-up-circle'} size={26} color={tfg(x.direction === 'in' ? '#16a34a' : '#ea580c')} />}
                   title={x.product} sub={[x.when, x.reason, x.reference, x.by ? `by ${x.by}` : '', x.note].filter(Boolean).join(' · ')}
                   right={<View style={{ alignItems: 'flex-end' }}>
-                    <Text style={{ fontWeight: '700', color: x.direction === 'in' ? '#16a34a' : '#ea580c' }}>{x.direction === 'in' ? '+' : '−'}{x.quantity}</Text>
+                    <Text style={{ fontWeight: '700', color: tfg(x.direction === 'in' ? '#16a34a' : '#ea580c') }}>{x.direction === 'in' ? '+' : '−'}{x.quantity}</Text>
                     <Text style={{ color: C.faint, fontSize: 12 }}>{x.qty_after} after</Text>
                   </View>} />
               ))}
@@ -930,7 +934,7 @@ export function SalesPurchasesScreen({ navigation, route }: any) {
               <>
                 <Select label="Supplier" value={f.supplier_id} options={(d.suppliers || []).map((x: any) => ({ value: x.id, label: x.company_name }))} onChange={(v) => setF({ ...f, supplier_id: v })} />
                 {f.items.map((it: any, i: number) => (
-                  <View key={i} style={[s.card, { padding: 12, backgroundColor: '#f8fafc' }]}>
+                  <View key={i} style={[s.card, { padding: 12, backgroundColor: tbg('#f8fafc') }]}>
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <Text style={{ flex: 1, fontWeight: '700', color: C.slate }}>Item {i + 1}</Text>
                       {f.items.length > 1 ? <Pressable accessibilityLabel={`Remove item ${i + 1}`} hitSlop={8} onPress={() => setF({ ...f, items: f.items.filter((_: any, j: number) => j !== i) })}><Icon name="trash-outline" size={18} color={C.faint} /></Pressable> : null}
@@ -989,16 +993,16 @@ export function SalesPurchaseScreen({ navigation, route }: any) {
             </View>
             <Pill text={po.status} tint={PO_TINT[po.status]} />
           </View>
-          {po.status === 'Pending Approval' && !d.can_approve ? <Text style={{ color: '#b45309', marginBottom: 10 }}>Waiting for someone allowed to approve orders.</Text> : null}
+          {po.status === 'Pending Approval' && !d.can_approve ? <Text style={{ color: tfg('#b45309'), marginBottom: 10 }}>Waiting for someone allowed to approve orders.</Text> : null}
           <Panel icon="list-outline" title="Items">
             {(d.items || []).map((it: any, i: number) => (
-              <View key={it.id} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+              <View key={it.id} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                 <View style={{ flexDirection: 'row' }}>
                   <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{it.description}</Text>
                   <Text style={{ color: C.ink }}>{naira(it.line_total)}</Text>
                 </View>
                 <Text style={{ color: C.muted, fontSize: 12.5 }}>{it.quantity} × {naira(it.unit_cost)} · {it.quantity_received} received{it.outstanding ? ` · ${it.outstanding} to come` : ''}</Text>
-                <View style={{ marginTop: 6 }}><Meter value={it.quantity_received} max={it.quantity || 1} color="#22c55e" /></View>
+                <View style={{ marginTop: 6 }}><Meter value={it.quantity_received} max={it.quantity || 1} color={tfg('#22c55e')} /></View>
               </View>
             ))}
           </Panel>
@@ -1198,11 +1202,11 @@ export function SalesCountScreen({ navigation, route }: any) {
             const v = counts[it.id];
             const diff = v === '' || v == null ? null : Number(v) - (it.system_qty || 0);
             return (
-              <View key={it.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+              <View key={it.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                 <View style={{ flex: 1 }}>
                   <Text style={{ color: C.ink, fontWeight: '700' }}>{it.product}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{it.category} · system says {it.system_qty}
-                    {diff ? <Text style={{ color: diff < 0 ? C.bad : '#059669', fontWeight: '700' }}> · {diff > 0 ? '+' : ''}{diff}</Text> : null}</Text>
+                    {diff ? <Text style={{ color: tfg(diff < 0 ? C.bad : '#059669'), fontWeight: '700' }}> · {diff > 0 ? '+' : ''}{diff}</Text> : null}</Text>
                 </View>
                 {open ? (
                   <TextInput value={v} keyboardType="number-pad" placeholder="–" placeholderTextColor={C.faint} accessibilityLabel={`Counted ${it.product}`}
@@ -1384,7 +1388,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
           ]} />
           {tab === 'register' ? (
             <>
-              <Search value={q ?? d.q ?? ''} onChange={onQ} placeholder="Name, tag, serial or location" />
+              <Search value={q ?? d.q ?? ''} onChange={onQ} placeholder="Name, tag, serial or location" scan="any" />
               <F2 a={<Select label="Category" value={d.category} blank="All" options={(d.categories || []).map((c: string) => ({ value: c, label: c }))} onChange={(v) => p.go({ category: v })} />}
                 b={<Select label="Status" value={d.status} blank="All" options={(d.statuses || []).map((c: string) => ({ value: c, label: c }))} onChange={(v) => p.go({ status: v })} />} />
               <F2 a={<Select label="Section" value={d.section} blank="All" options={(d.sections || []).map((x: any) => ({ value: x.key, label: x.label }))} onChange={(v) => p.go({ section: v })} />}
@@ -1402,7 +1406,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
                 <View style={s.card}>
                   {list.map((a: any, i: number) => (
                     <Line key={a.id} first={!i} title={`${a.name}${a.quantity > 1 ? ` × ${a.quantity}` : ''}`}
-                      lead={sel && !a.is_disposed ? <Icon name={sel.includes(a.id) ? 'checkbox' : 'square-outline'} size={22} color={sel.includes(a.id) ? C.brand : C.faint} /> : undefined}
+                      lead={sel && !a.is_disposed ? <Icon name={sel.includes(a.id) ? 'checkbox' : 'square-outline'} size={22} color={tfg(sel.includes(a.id) ? C.brand : C.faint)} /> : undefined}
                       sub={[a.category, a.location, a.custodian, a.class_name, a.asset_tag, a.is_individually_tracked ? 'tracked by unit' : '', a.on_loan_quantity ? `${a.on_loan_quantity} on loan` : '', a.maintenance_overdue ? 'service overdue' : ''].filter(Boolean).join(' · ')}
                       onPress={() => (sel ? (!a.is_disposed && toggleSel(a.id)) : navigation.push('SalesAsset', { url: a.detail_url, name: a.name }))}
                       right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -1460,7 +1464,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
               <>
                 <Tiles items={[{ label: 'Asset records', value: extra.snapshot.overview?.asset_records ?? 0 }, { label: 'Items in all', value: extra.snapshot.overview?.total_units ?? 0 }]} />
                 <Panel icon="pie-chart-outline" title="By status">
-                  <StackBar parts={Object.entries(extra.snapshot.overview?.by_status || {}).map(([k, v]: any, i) => ({ label: `${k} ${v}`, value: v, color: COLORS[i % COLORS.length] }))} />
+                  <StackBar parts={Object.entries(extra.snapshot.overview?.by_status || {}).map(([k, v]: any, i) => ({ label: `${k} ${v}`, value: v, color: tfg(COLORS[i % COLORS.length]) }))} />
                 </Panel>
                 {[['by_category', 'By category', 'pricetags-outline'], ['by_section', 'By section', 'school-outline']].map(([k, t, ic]) => extra.snapshot[k]?.length ? (
                   <Panel key={k} icon={ic as IconName} title={t}>
@@ -1605,7 +1609,7 @@ export function SalesAssetScreen({ navigation, route }: any) {
           {a.possibly_uneconomical ? <Text style={{ color: C.bad, marginBottom: 10 }}>Repairs now cost more than half its value — it may be cheaper to replace.</Text> : null}
           {a.status_breakdown?.length > 1 ? (
             <Panel icon="pie-chart-outline" title="Where they are">
-              <StackBar parts={a.status_breakdown.map((x: any, i: number) => ({ label: `${x.status} ${x.quantity}`, value: x.quantity, color: COLORS[i % COLORS.length] }))} />
+              <StackBar parts={a.status_breakdown.map((x: any, i: number) => ({ label: `${x.status} ${x.quantity}`, value: x.quantity, color: tfg(COLORS[i % COLORS.length]) }))} />
             </Panel>
           ) : null}
           <View style={s.card}>
@@ -1761,7 +1765,7 @@ export function SalesAssetAuditScreen({ navigation, route }: any) {
               { icon: 'trash-outline', label: 'Delete audit', danger: true, onPress: async () => { if (await confirm('Delete this audit?', a.name, 'Delete')) { const r = await act(a.delete_url, {}); if (r.ok) navigation.goBack(); else notify('error', r.error); } } },
             ]} /> : undefined} />
           {banner}
-          <View style={s.card}><Meter value={checked} max={items.length || 1} color="#22c55e" /></View>
+          <View style={s.card}><Meter value={checked} max={items.length || 1} color={tfg('#22c55e')} /></View>
           {a.status === 'Draft' && w ? <Button title="Start the audit" icon="play" style={{ marginBottom: 12 }} onPress={() => run(a.start_url, {})} /> : null}
           <View style={s.card}>
             {items.map((x: any, i: number) => (
@@ -1823,7 +1827,7 @@ export function SalesBatchesScreen({ navigation, route }: any) {
             <Select style={{ flex: 1 }} label="Show used up" value={d.applied?.empty ? '1' : ''} options={[{ value: '', label: 'No' }, { value: '1', label: 'Yes' }]} onChange={(v) => p.go({ empty: v })} />
           </View>
           <Seg value={st} onChange={setSt} options={[{ value: 'all', label: 'All', count: all.length }, { value: 'expiring', label: 'Soon', count: count('expiring') }, { value: 'expired', label: 'Expired', count: count('expired') }, { value: 'ok', label: 'In date' }]} />
-          <Search value={q} onChange={setQ} placeholder="Product, batch, serial or supplier" />
+          <Search value={q} onChange={setQ} placeholder="Product, batch, serial or supplier" scan="barcode" />
           {!list.length ? <Blank icon="layers-outline" title="No batches" text={all.length ? 'Nothing matches.' : 'Turn on batch tracking for a product, then restock it with a batch number.'} /> : list.map((b) => (
             <View key={b.id} style={s.card}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -1834,7 +1838,7 @@ export function SalesBatchesScreen({ navigation, route }: any) {
                 {[b.batch_no && `Batch ${b.batch_no}`, b.serial_number && `Serial ${b.serial_number}`, b.received_on && `received ${b.received_on}`, b.supplier].filter(Boolean).join(' · ')}</Text>
               <View style={{ flexDirection: 'row', marginTop: 6 }}>
                 <Text style={{ flex: 1, color: C.slate }}>{b.quantity} of {b.original_qty} left{b.unit_cost ? ` · ${n0(b.unit_cost)} each` : ''}</Text>
-                {b.expiry_date ? <Text style={{ color: b.status === 'expired' ? C.bad : b.status === 'expiring' ? C.warn : C.muted, fontWeight: '600' }}>Expires {b.expiry_date}</Text> : null}
+                {b.expiry_date ? <Text style={{ color: tfg(b.status === 'expired' ? C.bad : b.status === 'expiring' ? C.warn : C.muted), fontWeight: '600' }}>Expires {b.expiry_date}</Text> : null}
               </View>
               <Meter value={b.quantity} max={b.original_qty || 1} color={C.brand} />
             </View>

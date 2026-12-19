@@ -9,6 +9,7 @@ import { HBars, LineChart, Panel, StackBar, Table } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
 import { F2 } from './AdmissionsScreens';
 import { Line, Pill, useRefocus, useRun } from './HrScreens';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Finance: the fees dashboard, fee items and structure, recording payments
  * (one student, a split across fee items, or a whole class at once), receipts,
@@ -41,9 +42,9 @@ function FinNav({ navigation, here, nav }: { navigation: any; here: string; nav?
           <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: on }}
             onPress={() => { if (!on) navigation.navigate(screen, { url: nav?.[k] }); }}
             style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99,
-              backgroundColor: on ? C.brand : '#fff', borderWidth: 1, borderColor: on ? C.brand : C.line }}>
-            <Icon name={icon} size={15} color={on ? '#fff' : C.slate} style={{ marginRight: 5 }} />
-            <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '700', fontSize: 13 }}>{label}</Text>
+              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
+            <Icon name={icon} size={15} color={tfg(on ? '#fff' : C.slate)} style={{ marginRight: 5 }} />
+            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>{label}</Text>
           </Pressable>
         );
       })}
@@ -92,7 +93,7 @@ export function FinHomeScreen({ navigation, route }: any) {
           <View style={[s.card, { paddingVertical: 16 }]}>
             <Text style={{ color: C.muted }}>Collected this term</Text>
             <Text style={{ fontFamily: F.head, fontSize: 30, color: C.ink }}>{n0(d.collected)}</Text>
-            <View style={{ marginTop: 10 }}><Meter value={d.collected || 0} max={d.payable_total || d.expected || 1} color="#22c55e" /></View>
+            <View style={{ marginTop: 10 }}><Meter value={d.collected || 0} max={d.payable_total || d.expected || 1} color={tfg('#22c55e')} /></View>
             <Text style={{ color: C.muted, marginTop: 6 }}>{d.rate ?? 0}% of {n0(d.payable_total ?? d.expected)} expected · {n0(d.outstanding)} still owed</Text>
           </View>
           <Tiles items={[
@@ -108,12 +109,12 @@ export function FinHomeScreen({ navigation, route }: any) {
               {d.class_chart.map((c: any, i: number) => {
                 const pc = c.expected ? Math.round((c.collected / c.expected) * 100) : 0;
                 return (
-                  <Pressable key={c.name} onPress={() => navigation.navigate('FinDefaulters', { url: d.urls.defaulters })} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                  <Pressable key={c.name} onPress={() => navigation.navigate('FinDefaulters', { url: d.urls.defaulters })} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                     <View style={{ flexDirection: 'row', marginBottom: 4 }}>
                       <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{c.name}</Text>
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{n0(c.collected)} of {n0(c.expected)} · {pc}%</Text>
                     </View>
-                    <Meter value={c.collected} max={c.expected || 1} color={pc >= 70 ? '#22c55e' : pc >= 40 ? '#f59e0b' : '#ef4444'} />
+                    <Meter value={c.collected} max={c.expected || 1} color={tfg(pc >= 70 ? '#22c55e' : pc >= 40 ? '#f59e0b' : '#ef4444')} />
                   </Pressable>
                 );
               })}
@@ -121,12 +122,12 @@ export function FinHomeScreen({ navigation, route }: any) {
           ) : null}
           {d.trend_chart?.length > 1 ? (
             <Panel icon="trending-up-outline" title="Payments week by week">
-              <LineChart labels={d.trend_chart.map((x: any) => x.label)} series={[{ values: d.trend_chart.map((x: any) => x.amount), color: '#22c55e' }]} />
+              <LineChart labels={d.trend_chart.map((x: any) => x.label)} series={[{ values: d.trend_chart.map((x: any) => x.amount), color: tfg('#22c55e') }]} />
             </Panel>
           ) : null}
           {d.method_chart?.length ? (
             <Panel icon="card-outline" title="How families paid">
-              <StackBar parts={d.method_chart.map((m: any, i: number) => ({ label: `${m.method} ${n0(m.amount)}`, value: m.amount, color: ['#6366f1', '#22c55e', '#f59e0b', '#0ea5e9', '#ec4899', '#94a3b8'][i % 6] }))} />
+              <StackBar parts={d.method_chart.map((m: any, i: number) => ({ label: `${m.method} ${n0(m.amount)}`, value: m.amount, color: tfg(['#6366f1', '#22c55e', '#f59e0b', '#0ea5e9', '#ec4899', '#94a3b8'][i % 6]) }))} />
             </Panel>
           ) : null}
           {d.item_chart?.length ? (
@@ -313,7 +314,7 @@ export function FinRecordScreen({ navigation, route }: any) {
                         {d.roster.map((r: any, i: number) => (
                           <Line key={r.id} first={!i} lead={<Avatar name={r.full_name} size={34} />} title={r.full_name} sub={`${r.student_id} · paid ${n0(r.paid)}`}
                             onPress={() => p.goUrl(r.pick_url)}
-                            right={<Text style={{ fontWeight: '700', color: r.balance > 0 ? C.bad : C.good }}>{r.balance > 0 ? n0(r.balance) : 'Paid'}</Text>} />
+                            right={<Text style={{ fontWeight: '700', color: tfg(r.balance > 0 ? C.bad : C.good) }}>{r.balance > 0 ? n0(r.balance) : 'Paid'}</Text>} />
                         ))}
                       </View>
                     ) : null}
@@ -335,15 +336,15 @@ export function FinRecordScreen({ navigation, route }: any) {
                     <View style={{ flexDirection: 'row', alignItems: 'flex-end', marginBottom: 8 }}>
                       <View style={{ flex: 1 }}>
                         <Text style={{ color: C.muted }}>Balance</Text>
-                        <Text style={{ fontFamily: F.head, fontSize: 26, color: d.bill.balance > 0 ? C.bad : C.good }}>{naira(d.bill.balance)}</Text>
+                        <Text style={{ fontFamily: F.head, fontSize: 26, color: tfg(d.bill.balance > 0 ? C.bad : C.good) }}>{naira(d.bill.balance)}</Text>
                       </View>
                       <Pressable onPress={() => statement(navigation, d.urls.statement, d.student.full_name)}><Text style={{ color: C.brand, fontWeight: '700' }}>Statement</Text></Pressable>
                     </View>
-                    <Meter value={d.bill.paid} max={d.bill.payable || 1} color="#22c55e" />
+                    <Meter value={d.bill.paid} max={d.bill.payable || 1} color={tfg('#22c55e')} />
                     <Text style={{ color: C.muted, marginTop: 6 }}>Paid {naira(d.bill.paid)} of {naira(d.bill.payable)}{d.bill.discount ? ` (after ${naira(d.bill.discount)} discount)` : ''}</Text>
                     {d.bill.balance > 0 ? <Button title={`Pay the full ${naira(d.bill.balance)}`} kind="soft" style={{ marginTop: 10, minHeight: 38 }} onPress={() => { set('amount', String(d.bill.balance)); setSplit({}); }} /> : null}
                   </View>
-                ) : <View style={[s.card, { backgroundColor: '#fffbeb', borderColor: '#fde68a' }]}><Text style={{ color: '#92400e' }}>No fees are set for this student's class this term — the payment is recorded without a bill.</Text></View>}
+                ) : <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderColor: tbd('#fde68a') }]}><Text style={{ color: tfg('#92400e') }}>No fees are set for this student's class this term — the payment is recorded without a bill.</Text></View>}
                 <Text style={s.section}>PAYMENT</Text>
                 <View style={s.card}>
                   <Field label="Amount paid (₦)" value={f.amount} keyboardType="decimal-pad" onChangeText={(v) => set('amount', num(v))} />
@@ -370,7 +371,7 @@ export function FinRecordScreen({ navigation, route }: any) {
                           </View>
                         </View>
                       ))}
-                      {splitTotal ? <Text style={{ color: splitTotal > (Number(f.amount) || 0) ? C.bad : C.muted }}>{naira(splitTotal)} given to items{splitTotal > (Number(f.amount) || 0) ? ' — more than the amount paid' : ''}</Text> : null}
+                      {splitTotal ? <Text style={{ color: tfg(splitTotal > (Number(f.amount) || 0) ? C.bad : C.muted) }}>{naira(splitTotal)} given to items{splitTotal > (Number(f.amount) || 0) ? ' — more than the amount paid' : ''}</Text> : null}
                     </View>
                   </>
                 ) : null}
@@ -394,13 +395,13 @@ export function FinRecordScreen({ navigation, route }: any) {
                     const on = pick.includes(String(r.id));
                     return (
                       <Pressable key={r.id} accessibilityRole="checkbox" accessibilityState={{ checked: on }} onPress={() => setPick(on ? pick.filter((x) => x !== String(r.id)) : [...pick, String(r.id)])}
-                        style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: '#f1f5f9' }}>
-                        <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} />
+                        style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
+                        <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 10 }} />
                         <View style={{ flex: 1 }}>
                           <Text style={{ color: C.ink, fontWeight: '700' }}>{r.full_name}</Text>
                           <Text style={{ color: C.muted, fontSize: 12 }}>{r.student_id} · paid {n0(r.paid)}</Text>
                         </View>
-                        <Text style={{ fontWeight: '700', color: r.balance > 0 ? C.bad : C.good }}>{r.balance > 0 ? n0(r.balance) : 'Paid'}</Text>
+                        <Text style={{ fontWeight: '700', color: tfg(r.balance > 0 ? C.bad : C.good) }}>{r.balance > 0 ? n0(r.balance) : 'Paid'}</Text>
                       </Pressable>
                     );
                   })}
@@ -520,9 +521,9 @@ export function FinStatementScreen({ navigation, route }: any) {
           {banner}
           <TermPick d={d} go={p.go} />
           {d.paylink ? (
-            <View style={[s.card, { backgroundColor: '#ecfdf5', borderColor: '#a7f3d0' }]}>
-              <Text style={{ color: '#065f46', fontWeight: '700' }}>Payment link ready</Text>
-              <Text style={{ color: '#065f46' }} selectable>{d.paylink}</Text>
+            <View style={[s.card, { backgroundColor: tbg('#ecfdf5'), borderColor: tbd('#a7f3d0') }]}>
+              <Text style={{ color: tfg('#065f46'), fontWeight: '700' }}>Payment link ready</Text>
+              <Text style={{ color: tfg('#065f46') }} selectable>{d.paylink}</Text>
               <Button title="Share" icon="share-outline" kind="soft" style={{ marginTop: 8, minHeight: 36 }} onPress={() => Linking.openURL(`https://wa.me/?text=${encodeURIComponent(d.paylink)}`)} />
             </View>
           ) : null}
@@ -530,18 +531,18 @@ export function FinStatementScreen({ navigation, route }: any) {
             <>
               <View style={[s.card, { paddingVertical: 16 }]}>
                 <Text style={{ color: C.muted }}>Balance</Text>
-                <Text style={{ fontFamily: F.head, fontSize: 30, color: b.balance > 0 ? C.bad : C.good }}>{naira(b.balance)}</Text>
-                <View style={{ marginTop: 10 }}><Meter value={b.paid} max={b.payable || 1} color="#22c55e" /></View>
+                <Text style={{ fontFamily: F.head, fontSize: 30, color: tfg(b.balance > 0 ? C.bad : C.good) }}>{naira(b.balance)}</Text>
+                <View style={{ marginTop: 10 }}><Meter value={b.paid} max={b.payable || 1} color={tfg('#22c55e')} /></View>
                 <Text style={{ color: C.muted, marginTop: 6 }}>Fees {naira(b.billed)}{extra(b) ? ` ${extra(b) > 0 ? '+' : '−'} ${naira(Math.abs(extra(b)))} extra charges` : ''}{b.discount ? ` − ${naira(b.discount)} discount` : ''} = {naira(b.payable)} · paid {naira(b.paid)}</Text>
               </View>
               <Panel icon="list-outline" title="Fee items">
                 {b.lines.map((l: any, i: number) => (
-                  <View key={l.id} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                  <View key={l.id} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                     <View style={{ flexDirection: 'row', marginBottom: 4 }}>
                       <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{l.name}</Text>
                       <Text style={{ color: C.ink }}>{naira(l.amount)}</Text>
                     </View>
-                    {l.paid ? <Meter value={l.paid} max={l.amount || 1} color="#22c55e" /> : null}
+                    {l.paid ? <Meter value={l.paid} max={l.amount || 1} color={tfg('#22c55e')} /> : null}
                     {l.paid ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 2 }}>{naira(l.paid)} paid · {naira(l.left)} left</Text> : null}
                   </View>
                 ))}
@@ -636,7 +637,7 @@ export function FinDefaultersScreen({ navigation, route }: any) {
           {!rows.length ? <Blank icon="happy-outline" title={q ? 'No match' : 'Nobody owes'} text={q ? undefined : 'Every student is paid up for this term.'} /> : (
             <View style={s.card}>
               {rows.map((r: any, i: number) => (
-                <Pressable key={r.student_id} onPress={() => statement(navigation, r.statement_url, r.student)} style={({ pressed }) => [{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+                <Pressable key={r.student_id} onPress={() => statement(navigation, r.statement_url, r.student)} style={({ pressed }) => [{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Avatar name={r.student} size={36} />
                     <View style={{ flex: 1, marginLeft: 10 }}>
@@ -650,7 +651,7 @@ export function FinDefaultersScreen({ navigation, route }: any) {
                       </Pressable>
                     ) : null}
                   </View>
-                  <View style={{ marginTop: 6, marginLeft: 46 }}><Meter value={r.paid} max={r.billed || 1} color="#22c55e" /></View>
+                  <View style={{ marginTop: 6, marginLeft: 46 }}><Meter value={r.paid} max={r.billed || 1} color={tfg('#22c55e')} /></View>
                 </Pressable>
               ))}
             </View>
@@ -752,7 +753,7 @@ export function FinStructureScreen({ navigation, route }: any) {
           <View style={s.card}>
             {!d.has_current ? <Text style={{ color: C.muted, marginBottom: 6 }}>No fees set here yet{d.arm_id ? ' — the class-wide amounts apply' : ''}.</Text> : null}
             {(d.items || []).map((it: any, i: number) => (
-              <View key={it.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 4, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+              <View key={it.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 4, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                 <View style={{ flex: 1 }}>
                   <Text style={{ color: C.ink, fontWeight: '700' }}>{it.name}</Text>
                   {it.description ? <Text style={{ color: C.muted, fontSize: 12 }}>{it.description}</Text> : null}
@@ -889,7 +890,7 @@ export function FinCollectionsScreen({ navigation, route }: any) {
         <Tiles items={[{ label: 'Collected', value: naira(d.total), tone: 'good' }, { label: 'Payments', value: d.count ?? 0 }]} />
         {d.day_chart?.length > 1 ? (
           <Panel icon="calendar-outline" title="Day by day">
-            <LineChart labels={d.day_chart.map((x: any) => x.label.slice(5))} series={[{ values: d.day_chart.map((x: any) => x.amount), color: '#22c55e' }]} />
+            <LineChart labels={d.day_chart.map((x: any) => x.label.slice(5))} series={[{ values: d.day_chart.map((x: any) => x.amount), color: tfg('#22c55e') }]} />
           </Panel>
         ) : null}
         {d.method_rows?.length ? (
@@ -1008,12 +1009,12 @@ export function FinLedgerScreen({ navigation, route }: any) {
           </View>
           {L.trend?.length > 1 ? (
             <Panel icon="trending-up-outline" title="Month by month">
-              <LineChart labels={L.trend.map((x: any) => x.label)} series={[{ name: 'In', values: L.trend.map((x: any) => x.revenue), color: '#22c55e' }, { name: 'Out', values: L.trend.map((x: any) => x.expense), color: '#ef4444' }]} />
+              <LineChart labels={L.trend.map((x: any) => x.label)} series={[{ name: 'In', values: L.trend.map((x: any) => x.revenue), color: tfg('#22c55e') }, { name: 'Out', values: L.trend.map((x: any) => x.expense), color: tfg('#ef4444') }]} />
             </Panel>
           ) : null}
           {L.by_source?.length ? (
             <Panel icon="git-merge-outline" title="Where money came from">
-              <StackBar parts={L.by_source.map((x: any, i: number) => ({ label: `${x.key} ${n0(x.total)}`, value: x.total, color: COL[i % 6] }))} />
+              <StackBar parts={L.by_source.map((x: any, i: number) => ({ label: `${x.key} ${n0(x.total)}`, value: x.total, color: tfg(COL[i % 6]) }))} />
             </Panel>
           ) : null}
           {L.by_expense?.length ? (
@@ -1033,10 +1034,10 @@ export function FinLedgerScreen({ navigation, route }: any) {
           ) : null}
           <Panel icon="list-outline" title="Latest entries">
             {!L.recent?.length ? <Text style={{ color: C.muted }}>No entries for these filters.</Text> : L.recent.map((x: any, i: number) => (
-              <Line key={i} first={!i} lead={<View style={{ width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: x.direction === 'in' ? TINT.green[0] : TINT.rose[0] }}>
-                <Icon name={x.direction === 'in' ? 'arrow-down' : 'arrow-up'} size={17} color={x.direction === 'in' ? TINT.green[1] : TINT.rose[1]} /></View>}
+              <Line key={i} first={!i} lead={<View style={{ width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(x.direction === 'in' ? TINT.green[0] : TINT.rose[0]) }}>
+                <Icon name={x.direction === 'in' ? 'arrow-down' : 'arrow-up'} size={17} color={tfg(x.direction === 'in' ? TINT.green[1] : TINT.rose[1])} /></View>}
                 title={x.description} sub={[x.date, x.category, x.method, x.reference, (L.by_branch || []).length > 1 ? x.branch : ''].filter(Boolean).join(' · ')}
-                right={<Text style={{ fontWeight: '700', color: x.direction === 'in' ? C.good : C.bad }}>{x.direction === 'in' ? '+' : '−'}{naira(x.amount)}</Text>} />
+                right={<Text style={{ fontWeight: '700', color: tfg(x.direction === 'in' ? C.good : C.bad) }}>{x.direction === 'in' ? '+' : '−'}{naira(x.amount)}</Text>} />
             ))}
           </Panel>
         </>
@@ -1049,7 +1050,7 @@ function Rows({ rows, total, label }: { rows: { name: string; amount: number }[]
   return (
     <>
       {rows.map((r, i) => (
-        <View key={r.name + i} style={{ flexDirection: 'row', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+        <View key={r.name + i} style={{ flexDirection: 'row', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
           <Text style={{ flex: 1, color: C.slate }}>{r.name}</Text><Text style={{ color: C.ink }}>{naira(r.amount)}</Text>
         </View>
       ))}
@@ -1084,13 +1085,13 @@ export function FinAccountingScreen({ navigation, route }: any) {
               <Panel icon="arrow-down-circle-outline" title="Income"><Rows rows={is.income || []} total={is.total_income} label="Total income" /></Panel>
               {is.cogs ? <Panel icon="cube-outline" title="Cost of sales"><Rows rows={[]} total={is.cogs} label="Cost of goods sold" /><Text style={{ color: C.muted }}>Gross profit {naira(is.gross_profit)}</Text></Panel> : null}
               <Panel icon="arrow-up-circle-outline" title="Operating expenses"><Rows rows={is.operating_expense || is.expense || []} total={is.total_operating_expense ?? is.total_expense} label="Total expenses" /></Panel>
-              <View style={[s.card, { flexDirection: 'row' }]}><Text style={{ flex: 1, fontFamily: F.head, fontSize: 16, color: C.ink }}>{(is.net || 0) >= 0 ? 'Surplus' : 'Deficit'}</Text><Text style={{ fontFamily: F.head, fontSize: 16, color: (is.net || 0) >= 0 ? C.good : C.bad }}>{naira(is.net)}</Text></View>
+              <View style={[s.card, { flexDirection: 'row' }]}><Text style={{ flex: 1, fontFamily: F.head, fontSize: 16, color: C.ink }}>{(is.net || 0) >= 0 ? 'Surplus' : 'Deficit'}</Text><Text style={{ fontFamily: F.head, fontSize: 16, color: tfg((is.net || 0) >= 0 ? C.good : C.bad) }}>{naira(is.net)}</Text></View>
             </>
           ) : null}
           {tab === 'balance' ? (
             <>
-              <View style={[s.card, { backgroundColor: bs.balanced ? '#ecfdf5' : '#fef2f2', borderColor: bs.balanced ? '#a7f3d0' : '#fecaca' }]}>
-                <Text style={{ color: bs.balanced ? '#065f46' : '#991b1b', fontWeight: '700' }}>{bs.balanced ? 'Balanced' : 'Not balanced'} · assets {naira(bs.total_assets)} = liabilities + equity {naira(bs.total_liab_equity)}</Text>
+              <View style={[s.card, { backgroundColor: tbg(bs.balanced ? '#ecfdf5' : '#fef2f2'), borderColor: tbd(bs.balanced ? '#a7f3d0' : '#fecaca') }]}>
+                <Text style={{ color: tfg(bs.balanced ? '#065f46' : '#991b1b'), fontWeight: '700' }}>{bs.balanced ? 'Balanced' : 'Not balanced'} · assets {naira(bs.total_assets)} = liabilities + equity {naira(bs.total_liab_equity)}</Text>
               </View>
               <Panel icon="wallet-outline" title="Assets"><Rows rows={bs.assets || []} total={bs.total_assets} label="Total assets" /></Panel>
               <Panel icon="alert-circle-outline" title="Liabilities"><Rows rows={bs.liabilities || []} total={(bs.total_liab_equity || 0) - (bs.total_equity || 0)} label="Total liabilities" /></Panel>
@@ -1171,7 +1172,7 @@ export function FinBillingScreen({ navigation, route }: any) {
             {!d.charges?.length ? <Text style={{ color: C.muted }}>None yet.</Text> : d.charges.map((c: any, i: number) => (
               <Line key={c.id} first={!i} title={`${c.student} · ${c.description || c.category}`} sub={[c.category, c.date, c.by && `by ${c.by}`].filter(Boolean).join(' · ')}
                 right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <Text style={{ fontWeight: '700', color: c.kind === 'credit' ? C.good : C.ink, marginRight: 6 }}>{c.kind === 'credit' ? '−' : '+'}{naira(c.amount)}</Text>
+                  <Text style={{ fontWeight: '700', color: tfg(c.kind === 'credit' ? C.good : C.ink), marginRight: 6 }}>{c.kind === 'credit' ? '−' : '+'}{naira(c.amount)}</Text>
                   {canWrite(d, 'billing_tools_delete') ? <Pressable accessibilityLabel="Remove" hitSlop={8} onPress={async () => { if (await confirm('Remove this?', `${c.student}: ${naira(c.amount)}`, 'Remove')) run(`${B}/billing-tools/charge/${c.id}/remove`, {}); }}>
                     <Icon name="close-circle-outline" size={20} color={C.faint} /></Pressable> : null}
                 </View>} />

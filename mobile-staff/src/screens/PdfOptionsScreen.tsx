@@ -5,6 +5,7 @@ import { useAuthSource } from '../authImage';
 import { download, useSite, withQuery } from '../site';
 import { Check, Head, PageView, SaveBar, Seg, Select } from '../kit';
 import { Button, C, Icon, s, Text } from '../ui';
+import { tbg, tfg, tbd } from '../theme';
 
 /* The website's PDF print page (paper, layout, subjects, names, theme,
    signature and every "include in the PDF" switch) for any page that uses it:
@@ -30,8 +31,8 @@ const NAMES = [{ value: 'surname', label: 'Surname' }, { value: 'first', label: 
 export function Chip({ on, label, onPress }: { on: boolean; label: string; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="checkbox" accessibilityState={{ checked: on }}
-      style={{ paddingHorizontal: 13, paddingVertical: 8, borderRadius: 999, borderWidth: 1.5, borderColor: on ? C.brand : C.line, backgroundColor: on ? '#eef2ff' : '#fff' }}>
-      <Text style={{ fontSize: 13.5, color: on ? C.brand : C.slate, fontWeight: on ? '700' : '500' }}>{on ? '✓ ' : ''}{label}</Text>
+      style={{ paddingHorizontal: 13, paddingVertical: 8, borderRadius: 999, borderWidth: 1.5, borderColor: tbd(on ? C.brand : C.line), backgroundColor: tbg(on ? '#eef2ff' : '#fff') }}>
+      <Text style={{ fontSize: 13.5, color: tfg(on ? C.brand : C.slate), fontWeight: on ? '700' : '500' }}>{on ? '✓ ' : ''}{label}</Text>
     </Pressable>
   );
 }
@@ -77,8 +78,8 @@ export function PdfPreview({ url }: { url: string }) {
   return (
     <View style={[s.card, { padding: 8 }]}>
       <Pressable onPress={() => { if (src) { setZoom(1); setBig(true); } }} accessibilityLabel="Open the preview full screen">
-        <View style={{ width: '100%', aspectRatio: ratio, backgroundColor: '#f8fafc', borderRadius: 8, overflow: 'hidden', borderWidth: 1, borderColor: C.line }}>
-          {src ? <Image source={src} resizeMode="contain" style={{ width: '100%', height: '100%', backgroundColor: '#fff' }}
+        <View style={{ width: '100%', aspectRatio: ratio, backgroundColor: tbg('#f8fafc'), borderRadius: 8, overflow: 'hidden', borderWidth: 1, borderColor: C.line }}>
+          {src ? <Image source={src} resizeMode="contain" style={{ width: '100%', height: '100%', backgroundColor: tbg('#fff') }}
             onLoad={() => setLoading(false)} onError={() => { setLoading(false); setErr('Could not draw the preview.'); }} /> : null}
           {loading || stale || err ? (
             <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(248,250,252,0.75)', padding: 16 }}>
@@ -101,24 +102,24 @@ export function PdfPreview({ url }: { url: string }) {
         </Pressable>
       </View>
       <Modal visible={big} animationType="fade" onRequestClose={() => setBig(false)}>
-        <View style={{ flex: 1, backgroundColor: '#0f172a' }}>
+        <View style={{ flex: 1, backgroundColor: tbg('#0f172a') }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', padding: 12, paddingTop: 40 }}>
-            <Pressable onPress={() => setBig(false)} accessibilityLabel="Close" style={{ padding: 8 }}><Icon name="close" size={24} color="#fff" /></Pressable>
-            <Text style={{ color: '#cbd5e1', marginLeft: 6 }}>{info ? `Page ${page} of ${info.pages}` : ''}</Text>
+            <Pressable onPress={() => setBig(false)} accessibilityLabel="Close" style={{ padding: 8 }}><Icon name="close" size={24} color={tfg('#fff')} /></Pressable>
+            <Text style={{ color: tfg('#cbd5e1'), marginLeft: 6 }}>{info ? `Page ${page} of ${info.pages}` : ''}</Text>
             <View style={{ flex: 1 }} />
-            <Pressable onPress={() => setZoom((z) => Math.max(1, z - 0.5))} accessibilityLabel="Zoom out" style={{ padding: 8 }}><Icon name="remove-circle-outline" size={26} color="#fff" /></Pressable>
+            <Pressable onPress={() => setZoom((z) => Math.max(1, z - 0.5))} accessibilityLabel="Zoom out" style={{ padding: 8 }}><Icon name="remove-circle-outline" size={26} color={tfg('#fff')} /></Pressable>
             <Text style={{ color: '#fff', width: 52, textAlign: 'center' }}>{Math.round(zoom * 100)}%</Text>
-            <Pressable onPress={() => setZoom((z) => Math.min(4, z + 0.5))} accessibilityLabel="Zoom in" style={{ padding: 8 }}><Icon name="add-circle-outline" size={26} color="#fff" /></Pressable>
+            <Pressable onPress={() => setZoom((z) => Math.min(4, z + 0.5))} accessibilityLabel="Zoom in" style={{ padding: 8 }}><Icon name="add-circle-outline" size={26} color={tfg('#fff')} /></Pressable>
           </View>
           <ScrollView maximumZoomScale={4} minimumZoomScale={1} contentContainerStyle={{ padding: 12 }}>
             <ScrollView horizontal contentContainerStyle={{ width: (width - 24) * zoom }}>
-              {src ? <Image source={src} resizeMode="contain" style={{ width: (width - 24) * zoom, aspectRatio: ratio, backgroundColor: '#fff' }} /> : null}
+              {src ? <Image source={src} resizeMode="contain" style={{ width: (width - 24) * zoom, aspectRatio: ratio, backgroundColor: tbg('#fff') }} /> : null}
             </ScrollView>
           </ScrollView>
           {info && info.pages > 1 ? (
             <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 30, padding: 14 }}>
-              <Pressable disabled={page <= 1} onPress={() => setPage(page - 1)} accessibilityLabel="Previous page" style={{ opacity: page <= 1 ? 0.3 : 1 }}><Icon name="chevron-back-circle" size={36} color="#fff" /></Pressable>
-              <Pressable disabled={page >= info.pages} onPress={() => setPage(page + 1)} accessibilityLabel="Next page" style={{ opacity: page >= info.pages ? 0.3 : 1 }}><Icon name="chevron-forward-circle" size={36} color="#fff" /></Pressable>
+              <Pressable disabled={page <= 1} onPress={() => setPage(page - 1)} accessibilityLabel="Previous page" style={{ opacity: page <= 1 ? 0.3 : 1 }}><Icon name="chevron-back-circle" size={36} color={tfg('#fff')} /></Pressable>
+              <Pressable disabled={page >= info.pages} onPress={() => setPage(page + 1)} accessibilityLabel="Next page" style={{ opacity: page >= info.pages ? 0.3 : 1 }}><Icon name="chevron-forward-circle" size={36} color={tfg('#fff')} /></Pressable>
             </View>
           ) : null}
         </View>

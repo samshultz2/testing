@@ -6,6 +6,7 @@ import { ActionMenu, Badge, Blank, Check, Head, PageView, SaveBar, Search, Seg, 
 import { Button, C, Field, Icon, s, Text } from '../../ui';
 import { genLevel, gl } from './GeneratorScreens';
 import { useRefocus, useRun } from './HrScreens';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Timetable generator setup (the website's /generator setup pages): the
  * generator's teachers (details, subjects, unavailable periods, bulk period
@@ -15,7 +16,7 @@ const G = '/generator';
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const lvName = () => (genLevel.v === 'jss' ? 'Junior (JSS)' : 'Senior (SSS)');
 const daysOf = (t: any) => String(t?.available_days || '0,1,2,3,4').split(',').filter((x) => x !== '').map(Number);
-const chip = (on: boolean) => ({ paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: on ? C.brand : C.line, backgroundColor: on ? C.brand : '#fff' });
+const chip = (on: boolean) => ({ paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: tbd(on ? C.brand : C.line), backgroundColor: tbg(on ? C.brand : '#fff') });
 
 export function Chips({ items, value, onChange }: { items: { value: any; label: string }[]; value: any[]; onChange: (v: any[]) => void }) {
   return (
@@ -25,7 +26,7 @@ export function Chips({ items, value, onChange }: { items: { value: any; label: 
         return (
           <Pressable key={String(it.value)} accessibilityRole="checkbox" accessibilityState={{ checked: on }}
             onPress={() => onChange(on ? value.filter((x) => x !== it.value) : [...value, it.value])} style={chip(on)}>
-            <Text style={{ fontSize: 13, color: on ? '#fff' : C.slate, fontWeight: on ? '700' : '400' }}>{it.label}</Text>
+            <Text style={{ fontSize: 13, color: tfg(on ? '#fff' : C.slate), fontWeight: on ? '700' : '400' }}>{it.label}</Text>
           </Pressable>
         );
       })}
@@ -117,7 +118,7 @@ export function GenTeachersScreen({ navigation, route }: any) {
             return (
               <Pressable key={t.id} onPress={() => sel ? setSel(on ? sel.filter((x) => x !== t.id) : [...sel, t.id]) : navigation.navigate('GenTeacher', { url: gl(`${G}/teachers/${t.id}`, lv) })}
                 style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 12 }, on && { borderWidth: 2, borderColor: C.brand }, pressed && { opacity: 0.7 }]}>
-                {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
+                {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 10 }} /> : null}
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }}>{t.name}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>
@@ -215,8 +216,8 @@ export function GenTeacherScreen({ navigation, route }: any) {
                       return (
                         <Pressable key={k} disabled={!w} accessibilityLabel={`${dn} period ${i + 1} ${no ? 'blocked' : 'free'}`}
                           onPress={() => setOff(no ? off.filter((x) => x !== k) : [...off, k])}
-                          style={{ width: 29, height: 30, marginHorizontal: 1.5, borderRadius: 8, backgroundColor: no ? '#fecaca' : '#ecfdf5', borderWidth: 1, borderColor: no ? '#f87171' : '#a7f3d0', alignItems: 'center', justifyContent: 'center' }}>
-                          <Icon name={no ? 'close' : 'checkmark'} size={14} color={no ? C.bad : C.good} />
+                          style={{ width: 29, height: 30, marginHorizontal: 1.5, borderRadius: 8, backgroundColor: tbg(no ? '#fecaca' : '#ecfdf5'), borderWidth: 1, borderColor: tbd(no ? '#f87171' : '#a7f3d0'), alignItems: 'center', justifyContent: 'center' }}>
+                          <Icon name={no ? 'close' : 'checkmark'} size={14} color={tfg(no ? C.bad : C.good)} />
                         </Pressable>
                       );
                     })}
@@ -280,9 +281,9 @@ export function GenAssignmentsScreen({ navigation, route }: any) {
                       const [bg, bd, fg] = STATE[c.state] || STATE.none;
                       return (
                         <Pressable key={c.arm} disabled={!w} onPress={() => setPick({ row: r, cell: c })} accessibilityLabel={`${r.subject.name} ${c.arm}`}
-                          style={{ minWidth: '47%', flexGrow: 1, padding: 10, borderRadius: 12, backgroundColor: bg, borderWidth: 1, borderColor: bd }}>
+                          style={{ minWidth: '47%', flexGrow: 1, padding: 10, borderRadius: 12, backgroundColor: tbg(bg), borderWidth: 1, borderColor: tbd(bd) }}>
                           <Text style={{ fontSize: 12, color: C.muted, fontWeight: '700' }}>{c.arm || 'All'}{c.periods ? ` · ${c.periods}` : ''}</Text>
-                          <Text style={{ color: fg, fontWeight: '700', marginTop: 2 }} numberOfLines={2}>
+                          <Text style={{ color: tfg(fg), fontWeight: '700', marginTop: 2 }} numberOfLines={2}>
                             {c.who.length ? [...new Set(c.who.map((a: any) => a.teacher_name))].join(' + ') : c.state === 'gap' ? 'No teacher' : 'Not taken'}
                           </Text>
                         </Pressable>
@@ -338,11 +339,11 @@ function AssignSheet({ pick, d, cc, lv, onClose, onDone }: any) {
       <View style={{ maxHeight: 260 }}>
         <ScrollView nestedScrollEnabled>
           {list.map((t: any) => (
-            <Pressable key={t.id} onPress={() => setTid(t.id)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderBottomWidth: 1, borderColor: '#f1f5f9' }}>
-              <Icon name={tid === t.id ? 'radio-button-on' : 'radio-button-off'} size={20} color={tid === t.id ? C.brand : C.faint} style={{ marginRight: 10 }} />
+            <Pressable key={t.id} onPress={() => setTid(t.id)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderBottomWidth: 1, borderColor: tbd('#f1f5f9') }}>
+              <Icon name={tid === t.id ? 'radio-button-on' : 'radio-button-off'} size={20} color={tfg(tid === t.id ? C.brand : C.faint)} style={{ marginRight: 10 }} />
               <View style={{ flex: 1 }}>
                 <Text style={{ color: C.ink, fontWeight: tid === t.id ? '700' : '500' }}>{t.name}</Text>
-                <Text style={{ color: t.load > t.max_periods_per_week ? C.bad : C.muted, fontSize: 12 }}>{t.load}/{t.max_periods_per_week} periods a week{t.can ? ' · teaches this subject' : ''}</Text>
+                <Text style={{ color: tfg(t.load > t.max_periods_per_week ? C.bad : C.muted), fontSize: 12 }}>{t.load}/{t.max_periods_per_week} periods a week{t.can ? ' · teaches this subject' : ''}</Text>
               </View>
             </Pressable>
           ))}
@@ -375,7 +376,7 @@ function Stepper({ label, value, onChange, min = 0, max = 20 }: { label: string;
   const v = n0(value, min);
   const b = (d: number) => (
     <Pressable accessibilityLabel={`${d > 0 ? 'More' : 'Fewer'} ${label}`} onPress={() => onChange(Math.min(max, Math.max(min, v + d)))}
-      style={{ width: 34, height: 34, borderRadius: 10, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff' }}>
+      style={{ width: 34, height: 34, borderRadius: 10, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg('#fff') }}>
       <Icon name={d > 0 ? 'add' : 'remove'} size={18} color={C.brand} />
     </Pressable>
   );
@@ -438,7 +439,7 @@ export function GenSubjectsScreen({ navigation, route }: any) {
             const tags = [cap(c.category || ''), c.double ? `${c.double_count} double` : null, c.preferred !== 'any' ? `${c.preferred}s` : null, c.not_first ? 'not 1st period' : null, c.not_last ? 'not last period' : null].filter(Boolean);
             return (
               <Pressable key={x.subject.id} disabled={!w} onPress={() => setEd({ id: x.subject.id, name: x.subject.name, ...c })}
-                style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderLeftWidth: 4, borderLeftColor: x.color || C.brand }, pressed && { opacity: 0.7 }]}>
+                style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderLeftWidth: 4, borderLeftColor: tbd(x.color || C.brand) }, pressed && { opacity: 0.7 }]}>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }}>{x.subject.name}{x.subject.short_name ? <Text style={{ color: C.muted, fontWeight: '400' }}>  {x.subject.short_name}</Text> : null}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{tags.join(' · ')}{!c.set ? ' · not set yet' : ''}</Text>
@@ -549,7 +550,7 @@ export function GenClassSubjectsScreen({ navigation, route }: any) {
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.is_enabled ? [x.needs_double ? `${x.double_count} double` : null, x.not_first_period || x.global_not_first ? 'not 1st' : null, x.not_last_period || x.global_not_last ? 'not last' : null,
                       x.avoid_morning ? 'not mornings' : null, x.avoid_afternoon ? 'not afternoons' : null, x.excluded_periods ? `never period ${x.excluded_periods}` : null].filter(Boolean).join(' · ') || 'Default placement' : 'Not taken by this class'}</Text>
                   </View>
-                  <Text style={{ fontSize: 20, fontWeight: '800', color: x.is_enabled ? C.brand : C.faint }}>{x.is_enabled ? x.periods : '—'}</Text>
+                  <Text style={{ fontSize: 20, fontWeight: '800', color: tfg(x.is_enabled ? C.brand : C.faint) }}>{x.is_enabled ? x.periods : '—'}</Text>
                 </Pressable>
               ))}
             </>
@@ -607,10 +608,10 @@ export function GenStreamSubjectsScreen({ route }: any) {
             <View key={x.stream.id} style={s.card}>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
                 <Text style={{ flex: 1, fontWeight: '800', color: C.ink, fontSize: 16 }}>{x.stream.name}</Text>
-                <Text style={{ fontWeight: '700', color: tot > d.weekly_capacity ? C.bad : C.good }}>{tot}/{d.weekly_capacity}</Text>
+                <Text style={{ fontWeight: '700', color: tfg(tot > d.weekly_capacity ? C.bad : C.good) }}>{tot}/{d.weekly_capacity}</Text>
               </View>
               {subs.map((y, i) => (
-                <View key={y.id} style={{ borderTopWidth: 1, borderColor: '#f1f5f9', paddingVertical: 4 }}>
+                <View key={y.id} style={{ borderTopWidth: 1, borderColor: tbd('#f1f5f9'), paddingVertical: 4 }}>
                   <Check label={y.name} sub={`school default ${y.global_periods}${y.stream_periods != null ? ` · stream ${y.stream_periods}` : ''}`} value={!!y.is_enabled} onChange={(v) => upd(i, 'is_enabled', v)} />
                   {y.is_enabled ? (
                     <>
@@ -836,7 +837,7 @@ export function GenStreamScreen({ navigation, route }: any) {
               const v = sel[x.id]; const def = d.global_configs?.[String(x.id)]?.periods_per_week;
               const set = (k: string, val: any) => setSel({ ...sel, [x.id]: { ...v, [k]: val } });
               return (
-                <View key={x.id} style={{ borderTopWidth: 1, borderColor: '#f1f5f9', paddingVertical: 2 }}>
+                <View key={x.id} style={{ borderTopWidth: 1, borderColor: tbd('#f1f5f9'), paddingVertical: 2 }}>
                   <Check label={x.name} sub={def != null ? `school default ${def} a week` : undefined} value={!!v}
                     onChange={(c) => { const n = { ...sel }; if (c) n[x.id] = { compulsory: false, periods: '', double: false, double_count: 1 }; else delete n[x.id]; setSel(n); }} />
                   {v ? (
@@ -990,7 +991,7 @@ export function GenRulesScreen({ navigation, route }: any) {
                 {w ? <Pressable onPress={() => setOv({ subject_id: d.subjects?.[0]?.id, class_id: d.classes?.[0]?.id, choice: 'exempt' })}><Text style={{ color: C.brand, fontWeight: '700' }}>Add</Text></Pressable> : null}
               </View>
               {(d.day_separation_class_overrides || []).map((o: any) => (
-                <View key={`${o.subject_id}-${o.class_config_id}`} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderColor: '#f1f5f9' }}>
+                <View key={`${o.subject_id}-${o.class_config_id}`} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderColor: tbd('#f1f5f9') }}>
                   <Text style={{ flex: 1, color: C.ink }}>{o.subject_name} · {o.class_name}</Text>
                   <Badge text={o.exempt ? 'Off' : 'On'} tint={o.exempt ? 'slate' : 'green'} />
                   {w ? <Pressable hitSlop={8} style={{ marginLeft: 10 }} accessibilityLabel={`Clear ${o.subject_name} ${o.class_name}`} onPress={() => run(`${G}/rules/day-separation-class-override`, { gen_level: lv, subject_id: o.subject_id, class_id: o.class_config_id, choice: 'inherit' })}>
@@ -1115,7 +1116,7 @@ export function GenClashRulesScreen({ route }: any) {
                 </View>
                 <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>{k.help}</Text>
                 {rows.map((r) => (
-                  <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderColor: '#f1f5f9', marginTop: 6, opacity: r.is_active ? 1 : 0.5 }}>
+                  <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderColor: tbd('#f1f5f9'), marginTop: 6, opacity: r.is_active ? 1 : 0.5 }}>
                     <View style={{ flex: 1 }}>
                       <Text style={{ fontWeight: '700', color: C.ink }}>{r.name}</Text>
                       <Text style={{ color: C.slate, fontSize: 12.5 }}>{describe(k.key, r)}</Text>
@@ -1123,7 +1124,7 @@ export function GenClashRulesScreen({ route }: any) {
                     {w ? (
                       <>
                         <Pressable hitSlop={8} accessibilityLabel={`${r.is_active ? 'Pause' : 'Turn on'} ${r.name}`} onPress={() => run(`${G}/${k.path}/${r.id}/toggle`, { gen_level: lv })} style={{ marginLeft: 8 }}>
-                          <Icon name={r.is_active ? 'pause-circle-outline' : 'play-circle-outline'} size={22} color={r.is_active ? C.slate : C.good} />
+                          <Icon name={r.is_active ? 'pause-circle-outline' : 'play-circle-outline'} size={22} color={tfg(r.is_active ? C.slate : C.good)} />
                         </Pressable>
                         <Pressable hitSlop={8} accessibilityLabel={`Delete ${r.name}`} onPress={async () => { if (await confirm(`Delete ${r.name}?`, 'The generator will stop following this rule.', 'Delete')) run(`${G}/${k.path}/${r.id}/delete`, { gen_level: lv }); }} style={{ marginLeft: 10 }}>
                           <Icon name="trash-outline" size={19} color={C.bad} />
@@ -1162,7 +1163,7 @@ export function GenClashRulesScreen({ route }: any) {
                 {add.kind === 'cosched' ? (
                   <>
                     {add.members.map((m: any, i: number) => (
-                      <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderColor: '#f1f5f9', paddingTop: i ? 6 : 0 }}>
+                      <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderColor: tbd('#f1f5f9'), paddingTop: i ? 6 : 0 }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                           <Text style={[s.section, { flex: 1 }]}>MEMBER {i + 1}</Text>
                           {add.members.length > 2 ? <Pressable onPress={() => setAdd({ ...add, members: add.members.filter((_: any, j: number) => j !== i) })}><Text style={{ color: C.bad }}>Remove</Text></Pressable> : null}

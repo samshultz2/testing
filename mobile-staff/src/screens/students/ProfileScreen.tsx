@@ -9,6 +9,7 @@ import { act, canWrite, download, openUrl } from '../../site';
 import { ActionMenu, Banner, Search, Seg, Select, Sheet } from '../../kit';
 import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Screen, Text } from '../../ui';
 import { DateParts, Block, Chip, InfoLine, StudentPhoto } from './common';
+import { tbg, tfg, tbd } from '../../theme';
 
 const ELIG: Record<string, [string, string]> = {
   ON_TRACK: ['#059669', 'checkmark-circle'], CLOSE: ['#d97706', 'contrast'], OFF_TRACK: ['#dc2626', 'warning'],
@@ -78,7 +79,7 @@ export default function StudentProfileScreen({ route, navigation }: any) {
         <View style={[s.card, { padding: 0, overflow: 'hidden', marginBottom: 12 }]}>
           <View style={{ height: 64, backgroundColor: C.brand }} />
           <View style={{ alignItems: 'center', marginTop: -44, paddingHorizontal: 16, paddingBottom: 16 }}>
-            <View style={{ borderWidth: 4, borderColor: '#fff', borderRadius: 24 }}>
+            <View style={{ borderWidth: 4, borderColor: tbd('#fff'), borderRadius: 24 }}>
               <StudentPhoto id={st.id} photo={st.photo_url} name={st.full_name} gender={st.gender} size={84} radius={20} />
             </View>
             <Text style={{ fontFamily: F.head, fontSize: 21, color: C.ink, marginTop: 8, textAlign: 'center' }} selectable>{st.full_name}</Text>
@@ -118,7 +119,7 @@ export default function StudentProfileScreen({ route, navigation }: any) {
           {stats.map((t, i) => (
             <Pressable key={i} onPress={t.go} style={[s.card, { width: stats.length % 2 && i === stats.length - 1 ? '100%' : '48.5%', padding: 13, marginBottom: 10 }]}>
               <Text style={{ fontSize: 12.5, color: C.muted }}>{t.label}</Text>
-              <Text style={{ fontFamily: F.head, fontSize: 21, color: t.tone || C.ink, marginTop: 2 }}>{t.value}</Text>
+              <Text style={{ fontFamily: F.head, fontSize: 21, color: tfg(t.tone || C.ink), marginTop: 2 }}>{t.value}</Text>
               <Text style={{ fontSize: 12, color: C.muted }} numberOfLines={1}>{t.sub}</Text>
             </Pressable>
           ))}
@@ -134,13 +135,13 @@ export default function StudentProfileScreen({ route, navigation }: any) {
             {att ? (
               <Block icon="calendar-outline" title="Attendance" action="Full record" onAction={() => openUrl(navigation, att.url, 'Attendance')}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 6 }}>
-                  <View style={{ width: 74, height: 74, borderRadius: 37, borderWidth: 7, borderColor: att.warning ? '#fecaca' : '#bbf7d0', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
-                    <Text style={{ fontFamily: F.head, fontSize: 18, color: att.warning ? C.bad : C.good }}>{Math.round(att.percentage)}%</Text>
+                  <View style={{ width: 74, height: 74, borderRadius: 37, borderWidth: 7, borderColor: tbd(att.warning ? '#fecaca' : '#bbf7d0'), alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
+                    <Text style={{ fontFamily: F.head, fontSize: 18, color: tfg(att.warning ? C.bad : C.good) }}>{Math.round(att.percentage)}%</Text>
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Legend color="#10b981" label="Present" n={att.present_days} />
-                    <Legend color="#f59e0b" label="Late" n={att.late_days} />
-                    <Legend color="#ef4444" label="Absent" n={att.absent_days} />
+                    <Legend color={tfg('#10b981')} label="Present" n={att.present_days} />
+                    <Legend color={tfg('#f59e0b')} label="Late" n={att.late_days} />
+                    <Legend color={tfg('#ef4444')} label="Absent" n={att.absent_days} />
                     {att.terms > 1 ? <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>All {att.terms} terms: {att.overall_percentage}%</Text> : null}
                   </View>
                 </View>
@@ -195,13 +196,13 @@ export default function StudentProfileScreen({ route, navigation }: any) {
 
         {tab === 'exams' ? (
           <>
-            <ExamCard name="WAEC" icon="document-text-outline" color="#059669" value={(d.waec || {}).count} unit="subjects"
+            <ExamCard name="WAEC" icon="document-text-outline" color={tfg('#059669')} value={(d.waec || {}).count} unit="subjects"
               onView={(d.waec || {}).view_url ? () => openUrl(navigation, d.waec.view_url, 'WAEC') : undefined}
               onAdd={(d.waec || {}).add_url ? () => openUrl(navigation, d.waec.add_url, 'WAEC') : undefined} />
-            {d.neco ? <ExamCard name="NECO" icon="document-outline" color="#0e7490" value={d.neco.count} unit="subjects"
+            {d.neco ? <ExamCard name="NECO" icon="document-outline" color={tfg('#0e7490')} value={d.neco.count} unit="subjects"
               onView={d.neco.view_url ? () => openUrl(navigation, d.neco.view_url, 'NECO') : undefined}
               onAdd={d.neco.add_url ? () => openUrl(navigation, d.neco.add_url, 'NECO') : undefined} /> : null}
-            <ExamCard name="JAMB" icon="ribbon-outline" color="#7c3aed" value={jamb ? jamb.score : 0} unit={jamb ? `of 400 · ${jamb.year}` : ''}
+            <ExamCard name="JAMB" icon="ribbon-outline" color={tfg('#7c3aed')} value={jamb ? jamb.score : 0} unit={jamb ? `of 400 · ${jamb.year}` : ''}
               target={(asp && asp.target) || st.jamb_target} score={jamb ? jamb.score : null}
               onAdd={(d.jamb || {}).add_url ? () => openUrl(navigation, d.jamb.add_url, 'JAMB') : undefined} />
             <Block icon="keypad-outline" title="Exam numbers and PINs">
@@ -242,8 +243,8 @@ export default function StudentProfileScreen({ route, navigation }: any) {
               {(d.enrollments || []).length ? (d.enrollments || []).map((e: any, i: number) => (
                 <View key={i} style={{ flexDirection: 'row', paddingVertical: 8 }}>
                   <View style={{ alignItems: 'center', marginRight: 12 }}>
-                    <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: i === 0 ? C.brand : '#cbd5e1', marginTop: 4 }} />
-                    {i < d.enrollments.length - 1 ? <View style={{ width: 2, flex: 1, backgroundColor: '#e2e8f0', marginTop: 2 }} /> : null}
+                    <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: tbg(i === 0 ? C.brand : '#cbd5e1'), marginTop: 4 }} />
+                    {i < d.enrollments.length - 1 ? <View style={{ width: 2, flex: 1, backgroundColor: tbg('#e2e8f0'), marginTop: 2 }} /> : null}
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={{ fontFamily: F.bold, color: C.ink }}>{[e.class, e.arm].filter(Boolean).join(' ')}</Text>
@@ -268,8 +269,8 @@ export default function StudentProfileScreen({ route, navigation }: any) {
           <Block icon="people-outline" title="Parents and guardians" count={contacts.length} action={canEdit ? 'Manage' : undefined}
             onAction={() => navigation.push('StudentForm', { url: urls.edit, section: 'contacts' })}>
             {contacts.length ? contacts.map((c, i) => (
-              <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderBottomWidth: i < contacts.length - 1 ? 1 : 0, borderBottomColor: '#f1f5f9' }}>
-                <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: '#eef2ff', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+              <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderBottomWidth: i < contacts.length - 1 ? 1 : 0, borderBottomColor: tbd('#f1f5f9') }}>
+                <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: tbg('#eef2ff'), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
                   <Text style={{ color: C.brand, fontFamily: F.bold }}>{(c.name || c.relationship || '?').trim()[0]?.toUpperCase()}</Text>
                 </View>
                 <View style={{ flex: 1 }}>
@@ -286,11 +287,11 @@ export default function StudentProfileScreen({ route, navigation }: any) {
               </View>
             )) : <Text style={{ color: C.muted, marginTop: 6 }}>No contacts yet{canEdit ? ' — add a parent or guardian with Manage.' : '.'}</Text>}
             {!contacts.length && canEdit && (d.sibling_contacts || []).length ? (
-              <View style={{ marginTop: 14, backgroundColor: '#f8fafc', borderRadius: 14, padding: 12 }}>
+              <View style={{ marginTop: 14, backgroundColor: tbg('#f8fafc'), borderRadius: 14, padding: 12 }}>
                 <Text style={{ fontFamily: F.bold, color: C.ink }}>Possible {(d.sibling_contacts.length === 1) ? 'sibling' : 'siblings'}</Text>
                 <Text style={{ color: C.muted, fontSize: 13, marginBottom: 8 }}>Same surname. Use their parents' contacts?</Text>
                 {d.sibling_contacts.map((sb: any) => (
-                  <View key={sb.id} style={{ backgroundColor: '#fff', borderRadius: 12, padding: 12, marginBottom: 8 }}>
+                  <View key={sb.id} style={{ backgroundColor: tbg('#fff'), borderRadius: 12, padding: 12, marginBottom: 8 }}>
                     <Pressable onPress={() => navigation.push('Student', { id: sb.id, name: sb.name })}>
                       <Text style={{ fontFamily: F.bold, color: C.brand }}>{sb.name} <Text style={{ color: C.muted, fontSize: 12.5 }}>{sb.student_id}{sb.same_address ? ' · same address' : ''}</Text></Text>
                     </Pressable>
@@ -327,8 +328,8 @@ export const waNumber = (p: string) => { const n = String(p).replace(/\D/g, '');
 function Quick({ icon, label, onPress, tone }: { icon: IconName; label: string; onPress: () => void; tone?: 'green' }) {
   return (
     <Pressable onPress={onPress} accessibilityLabel={label} style={{ alignItems: 'center', minWidth: 54 }}>
-      <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: tone === 'green' ? '#dcfce7' : '#eef2ff', alignItems: 'center', justifyContent: 'center' }}>
-        <Icon name={icon} size={20} color={tone === 'green' ? '#15803d' : C.brand} />
+      <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: tbg(tone === 'green' ? '#dcfce7' : '#eef2ff'), alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name={icon} size={20} color={tfg(tone === 'green' ? '#15803d' : C.brand)} />
       </View>
       <Text style={{ fontSize: 12, color: C.muted, marginTop: 4 }}>{label}</Text>
     </Pressable>
@@ -337,15 +338,15 @@ function Quick({ icon, label, onPress, tone }: { icon: IconName; label: string; 
 function Round({ icon, label, onPress, green }: { icon: IconName; label: string; onPress: () => void; green?: boolean }) {
   return (
     <Pressable onPress={onPress} accessibilityLabel={label} hitSlop={4}
-      style={{ width: 36, height: 36, borderRadius: 18, marginLeft: 6, backgroundColor: green ? '#dcfce7' : '#f1f5f9', alignItems: 'center', justifyContent: 'center' }}>
-      <Icon name={icon} size={17} color={green ? '#15803d' : C.slate} />
+      style={{ width: 36, height: 36, borderRadius: 18, marginLeft: 6, backgroundColor: tbg(green ? '#dcfce7' : '#f1f5f9'), alignItems: 'center', justifyContent: 'center' }}>
+      <Icon name={icon} size={17} color={tfg(green ? '#15803d' : C.slate)} />
     </Pressable>
   );
 }
 function Legend({ color, label, n }: { color: string; label: string; n: number }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 2 }}>
-      <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: color, marginRight: 8 }} />
+      <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: tbg(color), marginRight: 8 }} />
       <Text style={{ flex: 1, color: C.slate }}>{label}</Text>
       <Text style={{ fontFamily: F.bold, color: C.ink }}>{n ?? 0}</Text>
     </View>
@@ -361,7 +362,7 @@ function Clean({ text }: { text: string }) {
 }
 function LinkRow({ icon, title, sub, onPress }: { icon: IconName; title: string; sub: string; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+    <Pressable onPress={onPress} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
       <Icon name={icon} size={20} color={C.brand} style={{ marginRight: 12 }} />
       <View style={{ flex: 1 }}>
         <Text style={{ fontFamily: F.bold, color: C.ink }}>{title}</Text>
@@ -374,7 +375,7 @@ function LinkRow({ icon, title, sub, onPress }: { icon: IconName; title: string;
 function LogItem({ title, date, pill, pillTone = 'slate', body, foot, by, onDelete }:
   { title: string; date?: string; pill?: string; pillTone?: any; body?: string; foot?: string; by?: string; onDelete?: () => void }) {
   return (
-    <View style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+    <View style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' }}>
         <Text style={{ fontFamily: F.bold, color: C.ink, marginRight: 8 }}>{title}</Text>
         {pill ? <Chip text={pill} tint={pillTone} /> : null}
@@ -392,9 +393,9 @@ function ExamCard({ name, icon, color, value, unit, onView, onAdd, target, score
   { name: string; icon: IconName; color: string; value: any; unit: string; onView?: () => void; onAdd?: () => void; target?: number; score?: number | null }) {
   const has = !!value;
   return (
-    <View style={[s.card, { marginBottom: 12, borderLeftWidth: 4, borderLeftColor: color }]}>
+    <View style={[s.card, { marginBottom: 12, borderLeftWidth: 4, borderLeftColor: tbd(color) }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <Icon name={icon} size={20} color={color} style={{ marginRight: 8 }} />
+        <Icon name={icon} size={20} color={tfg(color)} style={{ marginRight: 8 }} />
         <Text style={{ flex: 1, fontFamily: F.head, fontSize: 16, color: C.ink }}>{name}</Text>
         {onView && has ? <Pressable onPress={onView} hitSlop={8} style={{ marginLeft: 14 }}><Text style={{ color: C.brand, fontWeight: '700' }}>View</Text></Pressable> : null}
         {onAdd ? <Pressable onPress={onAdd} hitSlop={8} style={{ marginLeft: 14 }}><Text style={{ color: C.brand, fontWeight: '700' }}>+ Add</Text></Pressable> : null}
@@ -403,8 +404,8 @@ function ExamCard({ name, icon, color, value, unit, onView, onAdd, target, score
         : <Text style={{ color: C.muted, marginTop: 6 }}>No {name} results yet.</Text>}
       {target && score != null ? (
         <View style={{ marginTop: 8 }}>
-          <View style={{ height: 8, backgroundColor: '#eef2f7', borderRadius: 99, overflow: 'hidden' }}>
-            <View style={{ width: `${Math.min(100, (score / 400) * 100)}%`, height: '100%', backgroundColor: score >= target ? C.good : '#f59e0b' }} />
+          <View style={{ height: 8, backgroundColor: tbg('#eef2f7'), borderRadius: 99, overflow: 'hidden' }}>
+            <View style={{ width: `${Math.min(100, (score / 400) * 100)}%`, height: '100%', backgroundColor: tbg(score >= target ? C.good : '#f59e0b') }} />
             <View style={{ position: 'absolute', left: `${Math.min(100, (target / 400) * 100)}%`, top: 0, bottom: 0, width: 2, backgroundColor: C.ink }} />
           </View>
           <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 4 }}>{score >= target ? 'Target met' : `${target - score} below the target of ${target}`}</Text>
@@ -425,8 +426,8 @@ function Aspiration({ st, asp, scholarships }: { st: any; asp: any; scholarships
     <Block icon="school-outline" title="University aspiration">
       {asp?.status ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4, marginBottom: 4 }}>
-          <Icon name={icon as IconName} size={18} color={col} style={{ marginRight: 6 }} />
-          <Text style={{ color: col, fontFamily: F.bold }}>{asp.status_label}</Text>
+          <Icon name={icon as IconName} size={18} color={tfg(col)} style={{ marginRight: 6 }} />
+          <Text style={{ color: tfg(col), fontFamily: F.bold }}>{asp.status_label}</Text>
         </View>
       ) : null}
       {pct != null ? (
@@ -435,8 +436,8 @@ function Aspiration({ st, asp, scholarships }: { st: any; asp: any; scholarships
             <Text style={{ flex: 1, color: C.muted, fontSize: 13 }}>Projected JAMB {proj} of {target}</Text>
             <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 13 }}>{asp.gap > 0 ? `${asp.gap} to go` : 'Target met'}</Text>
           </View>
-          <View style={{ height: 9, backgroundColor: '#eef2f7', borderRadius: 99, overflow: 'hidden', marginTop: 4 }}>
-            <View style={{ width: `${pct}%`, height: '100%', backgroundColor: col }} />
+          <View style={{ height: 9, backgroundColor: tbg('#eef2f7'), borderRadius: 99, overflow: 'hidden', marginTop: 4 }}>
+            <View style={{ width: `${pct}%`, height: '100%', backgroundColor: tbg(col) }} />
           </View>
         </View>
       ) : null}
@@ -456,7 +457,7 @@ function Aspiration({ st, asp, scholarships }: { st: any; asp: any; scholarships
         <View style={{ marginTop: 10 }}>
           <Text style={{ fontFamily: F.bold, color: C.ink, marginBottom: 4 }}>Scholarships</Text>
           {scholarships.map((sc, i) => (
-            <View key={i} style={{ backgroundColor: '#f8fafc', borderRadius: 12, padding: 10, marginBottom: 6 }}>
+            <View key={i} style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 12, padding: 10, marginBottom: 6 }}>
               <Text style={{ fontFamily: F.bold, color: C.ink }}>{sc.name}{sc.status ? <Text style={{ color: C.brand, fontSize: 12.5 }}>  · {sc.status}</Text> : null}</Text>
               <Text style={{ color: C.muted, fontSize: 13 }}>{[sc.provider, sc.amount != null ? `₦${Number(sc.amount).toLocaleString()}` : ''].filter(Boolean).join(' · ')}</Text>
             </View>
@@ -476,7 +477,7 @@ function History({ rows }: { rows: any[] }) {
     <Block icon="time-outline" title="Change history" count={rows.length}>
       {rows.length > 6 ? <View style={{ marginTop: 6 }}><Search value={q} onChange={setQ} placeholder="Search history" /></View> : null}
       {list.map((r, i) => (
-        <View key={i} style={{ paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+        <View key={i} style={{ paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
           <View style={{ flexDirection: 'row' }}>
             <Text style={{ flex: 1, fontFamily: F.bold, color: C.ink }}>{ACTION_LABELS[r.action] || r.action}</Text>
             <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.when}</Text>
@@ -512,7 +513,7 @@ function ClinicForm({ today, busy, onSave }: { today: string; busy: boolean; onS
       <Field label="Complaint or symptom" value={f.complaint} onChangeText={(v) => setF({ ...f, complaint: v })} placeholder="e.g. Headache, fever" />
       <Field label="Treatment given" value={f.treatment} onChangeText={(v) => setF({ ...f, treatment: v })} placeholder="e.g. Paracetamol, rest" />
       <Pressable onPress={() => setF({ ...f, parent_notified: !f.parent_notified })} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, marginBottom: 8 }}>
-        <Icon name={f.parent_notified ? 'checkbox' : 'square-outline'} size={22} color={f.parent_notified ? C.brand : C.faint} />
+        <Icon name={f.parent_notified ? 'checkbox' : 'square-outline'} size={22} color={tfg(f.parent_notified ? C.brand : C.faint)} />
         <Text style={{ marginLeft: 10, color: C.ink }}>Parent was told</Text>
       </Pressable>
       <Button title="Save visit" icon="checkmark" busy={busy} disabled={!f.complaint.trim()} onPress={() => onSave({ ...f, parent_notified: f.parent_notified ? 'on' : '' })} />

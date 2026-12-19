@@ -6,6 +6,7 @@ import { act, canWrite, downloadPost, useSite, withQuery } from '../../site';
 import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Seg, Sheet, useNotice } from '../../kit';
 import { Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { Chip } from '../students/common';
+import { tbg, tfg, tbd } from '../../theme';
 
 const B = '/results/waec/certificate';
 type Comp = { key: string; label: string; available: boolean; default: boolean; config: any };
@@ -19,12 +20,12 @@ function TemplatePicker({ list, value, onChange }: { list: Tpl[]; value: string;
         const on = t.key === value;
         return (
           <Pressable key={t.key} onPress={() => onChange(t.key)} accessibilityRole="radio" accessibilityState={{ checked: on }}
-            style={{ width: 190, padding: 12, borderRadius: 14, backgroundColor: on ? C.soft : '#fff', borderWidth: 1.5, borderColor: on ? C.brand : '#e2e8f0' }}>
+            style={{ width: 190, padding: 12, borderRadius: 14, backgroundColor: tbg(on ? C.soft : '#fff'), borderWidth: 1.5, borderColor: tbd(on ? C.brand : '#e2e8f0') }}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Icon name={on ? 'radio-button-on' : 'radio-button-off'} size={18} color={on ? C.brand : C.faint} />
+              <Icon name={on ? 'radio-button-on' : 'radio-button-off'} size={18} color={tfg(on ? C.brand : C.faint)} />
               <Text style={{ flex: 1, marginLeft: 6, color: C.ink, fontWeight: '700' }} numberOfLines={1}>{t.name}</Text>
             </View>
-            {t.landscape ? <Text style={{ color: '#b45309', fontSize: 11.5, fontWeight: '700', marginTop: 4 }}>LANDSCAPE</Text> : null}
+            {t.landscape ? <Text style={{ color: tfg('#b45309'), fontSize: 11.5, fontWeight: '700', marginTop: 4 }}>LANDSCAPE</Text> : null}
             <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }} numberOfLines={3}>{t.desc}</Text>
           </Pressable>
         );
@@ -47,7 +48,7 @@ function Preview({ url, landscape }: { url: string; landscape: boolean }) {
     <>
       <Pressable onPress={() => { setZoom(1); setBig(true); }} accessibilityLabel="Open the preview full screen"
         style={[s.card, { padding: 8, marginBottom: 12 }]}>
-        <View style={{ width: '100%', aspectRatio: ratio, backgroundColor: '#f8fafc', borderRadius: 8, overflow: 'hidden' }}>
+        <View style={{ width: '100%', aspectRatio: ratio, backgroundColor: tbg('#f8fafc'), borderRadius: 8, overflow: 'hidden' }}>
           {src ? <Image source={src} resizeMode="contain" style={{ width: '100%', height: '100%' }}
             onLoad={() => setBusy(false)} onError={() => { setBusy(false); setBad(true); }} /> : null}
           {busy || bad ? (
@@ -62,17 +63,17 @@ function Preview({ url, landscape }: { url: string; landscape: boolean }) {
         </View>
       </Pressable>
       <Modal visible={big} animationType="fade" onRequestClose={() => setBig(false)}>
-        <View style={{ flex: 1, backgroundColor: '#0f172a' }}>
+        <View style={{ flex: 1, backgroundColor: tbg('#0f172a') }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', padding: 12, paddingTop: 40 }}>
-            <Pressable onPress={() => setBig(false)} accessibilityLabel="Close" style={{ padding: 8 }}><Icon name="close" size={24} color="#fff" /></Pressable>
+            <Pressable onPress={() => setBig(false)} accessibilityLabel="Close" style={{ padding: 8 }}><Icon name="close" size={24} color={tfg('#fff')} /></Pressable>
             <View style={{ flex: 1 }} />
-            <Pressable onPress={() => setZoom((z) => Math.max(1, z - 0.5))} accessibilityLabel="Zoom out" style={{ padding: 8 }}><Icon name="remove-circle-outline" size={26} color="#fff" /></Pressable>
+            <Pressable onPress={() => setZoom((z) => Math.max(1, z - 0.5))} accessibilityLabel="Zoom out" style={{ padding: 8 }}><Icon name="remove-circle-outline" size={26} color={tfg('#fff')} /></Pressable>
             <Text style={{ color: '#fff', width: 52, textAlign: 'center' }}>{Math.round(zoom * 100)}%</Text>
-            <Pressable onPress={() => setZoom((z) => Math.min(3, z + 0.5))} accessibilityLabel="Zoom in" style={{ padding: 8 }}><Icon name="add-circle-outline" size={26} color="#fff" /></Pressable>
+            <Pressable onPress={() => setZoom((z) => Math.min(3, z + 0.5))} accessibilityLabel="Zoom in" style={{ padding: 8 }}><Icon name="add-circle-outline" size={26} color={tfg('#fff')} /></Pressable>
           </View>
           <ScrollView maximumZoomScale={4} minimumZoomScale={1} contentContainerStyle={{ padding: 12 }}>
             <ScrollView horizontal maximumZoomScale={4} contentContainerStyle={{ width: (width - 24) * zoom }}>
-              {src ? <Image source={src} resizeMode="contain" style={{ width: (width - 24) * zoom, aspectRatio: ratio, backgroundColor: '#fff' }} /> : null}
+              {src ? <Image source={src} resizeMode="contain" style={{ width: (width - 24) * zoom, aspectRatio: ratio, backgroundColor: tbg('#fff') }} /> : null}
             </ScrollView>
           </ScrollView>
         </View>
@@ -158,7 +159,7 @@ export function WaecCertScreen({ navigation, route }: any) {
                 <Text style={{ color: C.muted, fontSize: 12.5, paddingTop: 8 }}>Students with WAEC results{list.length >= 50 ? ' · first 50, search to narrow' : ''}</Text>
                 {list.map((x: any, i: number) => (
                   <Pressable key={x.id} onPress={() => navigation.push('WaecCert', { url: x.url })}
-                    style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                    style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                     <Icon name="id-card-outline" size={20} color={C.brand} />
                     <View style={{ flex: 1, marginLeft: 10 }}>
                       <Text style={{ color: C.ink, fontWeight: '700' }}>{x.full_name}</Text>
@@ -188,9 +189,9 @@ export function WaecCertScreen({ navigation, route }: any) {
               {d.years?.length > 1 ? <Select label="Sitting" value={d.year} options={d.years.map((y: number) => ({ value: y, label: String(y) }))} onChange={(v) => p.go({ year: v })} /> : null}
               {d.recommended ? <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>Using the school's template “{d.recommended}” for this year.</Text> : null}
               {(d.warnings || []).length ? (
-                <View style={[s.card, { backgroundColor: '#fffbeb', borderWidth: 1, borderColor: '#fde68a', marginBottom: 12 }]}>
-                  <Text style={{ color: '#92400e', fontWeight: '700', marginBottom: 4 }}>Please note</Text>
-                  {d.warnings.map((w: string, i: number) => <Text key={i} style={{ color: '#92400e', fontSize: 13 }}>• {w}</Text>)}
+                <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderWidth: 1, borderColor: tbd('#fde68a'), marginBottom: 12 }]}>
+                  <Text style={{ color: tfg('#92400e'), fontWeight: '700', marginBottom: 4 }}>Please note</Text>
+                  {d.warnings.map((w: string, i: number) => <Text key={i} style={{ color: tfg('#92400e'), fontSize: 13 }}>• {w}</Text>)}
                 </View>
               ) : null}
               {pv ? <Preview url={pv} landscape={!!cur?.landscape} /> : null}
@@ -217,7 +218,7 @@ export function WaecCertScreen({ navigation, route }: any) {
                       ) : null}
                       {c.key === 'footer_custom' && on.has(c.key) ? (
                         <TextInput value={cfg.footer} onChangeText={(v) => setCfg({ ...cfg, footer: v })} placeholder="Footer text" placeholderTextColor={C.faint}
-                          style={{ marginLeft: 32, marginBottom: 8, borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, color: C.ink, fontFamily: F.regular }} />
+                          style={{ marginLeft: 32, marginBottom: 8, borderWidth: 1, borderColor: tbd('#e2e8f0'), borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, color: C.ink, fontFamily: F.regular }} />
                       ) : null}
                     </View>
                   ) : (
@@ -376,7 +377,7 @@ export function WaecCertTemplatesScreen({ route }: any) {
               {d.db_presets.map((x: any, i: number) => {
                 let n = 0; try { n = JSON.parse(x.components_json || '[]').length; } catch { /* bad json */ }
                 return (
-                  <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+                  <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                     <Icon name="bookmark" size={18} color={C.brand} />
                     <View style={{ flex: 1, marginLeft: 10 }}>
                       <Text style={{ color: C.ink, fontWeight: '700' }}>{x.name}</Text>

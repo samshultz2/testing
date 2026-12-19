@@ -9,6 +9,7 @@ import { Button, C, Icon, s, Text } from '../../ui';
 import { GRADE_COL, Panel } from '../results/charts';
 import { Chip, PdfPreview } from '../PdfOptionsScreen';
 import { cameraAllowed } from '../../camera';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Grade breakdown (the website's /results/subject-branch-breakdown): for
  * WAEC, JAMB, Mock WAEC or Mock JAMB, the share of candidates in each grade
@@ -33,9 +34,9 @@ const periodArgs = (d: any) => (isMock(d.exam)
 /** One row of coloured blocks: the share of each grade / band. */
 function MixBar({ pct, bands, height = 10 }: { pct: Record<string, number>; bands: string[]; height?: number }) {
   return (
-    <View style={{ flexDirection: 'row', height, borderRadius: 99, overflow: 'hidden', backgroundColor: '#f1f5f9', flex: 1 }}
+    <View style={{ flexDirection: 'row', height, borderRadius: 99, overflow: 'hidden', backgroundColor: tbg('#f1f5f9'), flex: 1 }}
       accessibilityLabel={bands.map((b) => `${b} ${pct[b] || 0}%`).join(', ')}>
-      {bands.map((b) => (pct[b] ? <View key={b} style={{ flex: pct[b], backgroundColor: bandColor(bands, b) }} /> : null))}
+      {bands.map((b) => (pct[b] ? <View key={b} style={{ flex: pct[b], backgroundColor: tbg(bandColor(bands, b)) }} /> : null))}
     </View>
   );
 }
@@ -45,7 +46,7 @@ function Legend({ bands, pass }: { bands: string[]; pass: string }) {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 12, paddingHorizontal: 2 }}>
       {bands.map((b) => (
         <View key={b} style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: bandColor(bands, b), marginRight: 4 }} />
+          <View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: tbg(bandColor(bands, b)), marginRight: 4 }} />
           <Text style={{ fontSize: 12, color: C.slate }}>{b}</Text>
         </View>
       ))}
@@ -123,15 +124,15 @@ export function GradeBreakdownScreen({ navigation, route }: any) {
                 {(R.ranking || []).map((r: any) => {
                   const sm = R.summary[r.branch] || {};
                   return (
-                    <View key={r.branch} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#f1f5f9', opacity: r.small ? 0.75 : 1 }}>
+                    <View key={r.branch} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9'), opacity: r.small ? 0.75 : 1 }}>
                       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                        <Text style={{ width: 26, fontWeight: '800', color: r.rank === 1 ? '#f59e0b' : C.faint }}>{r.rank}</Text>
+                        <Text style={{ width: 26, fontWeight: '800', color: tfg(r.rank === 1 ? '#f59e0b' : C.faint) }}>{r.rank}</Text>
                         <View style={{ flex: 1 }}>
                           <Text style={{ fontWeight: '700', color: C.ink }}>{r.branch}</Text>
                           <Text style={{ color: C.muted, fontSize: 12 }}>{r.small ? 'Not ranked · under 5 entries' : `${r.n} entries · ${r.top3_pct}% at ${String(R.ranking_criteria?.top3_col || '').replace(' %', '')}`}</Text>
                         </View>
                         <View style={{ alignItems: 'flex-end' }}>
-                          <Text style={{ fontWeight: '800', color: toneOf(r.pass_pct) }}>{r.pass_pct}%</Text>
+                          <Text style={{ fontWeight: '800', color: tfg(toneOf(r.pass_pct)) }}>{r.pass_pct}%</Text>
                           <Text style={{ color: C.muted, fontSize: 12 }}>GPA {Number(r.gpa).toFixed(2)}</Text>
                         </View>
                       </View>
@@ -166,7 +167,7 @@ export function GradeBreakdownScreen({ navigation, route }: any) {
                   <View key={x} style={s.card}>
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <Text style={{ flex: 1, fontWeight: '800', color: C.ink, fontSize: 15.5 }} numberOfLines={1}>{x}</Text>
-                      <Text style={{ fontWeight: '800', color: toneOf(o.pass_pct), fontSize: 16 }}>{o.pass_pct}%</Text>
+                      <Text style={{ fontWeight: '800', color: tfg(toneOf(o.pass_pct)), fontSize: 16 }}>{o.pass_pct}%</Text>
                       <Text style={{ color: C.muted, fontSize: 12, marginLeft: 4 }}>{pshort.toLowerCase()}</Text>
                     </View>
                     <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 6 }}>{o.n} entries{o.spread != null ? ` · gap between branches ${o.spread} pts` : ''}</Text>
@@ -174,12 +175,12 @@ export function GradeBreakdownScreen({ navigation, route }: any) {
                       const c = R.table[x]?.[br];
                       const isBest = o.best === br;
                       return (
-                        <View key={br} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 5, paddingHorizontal: 6, borderRadius: 8, backgroundColor: isBest ? '#ecfdf5' : 'transparent' }}>
+                        <View key={br} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 5, paddingHorizontal: 6, borderRadius: 8, backgroundColor: tbg(isBest ? '#ecfdf5' : 'transparent') }}>
                           <Text style={{ width: 96, color: C.slate, fontSize: 12.5, fontWeight: isBest ? '800' : '600' }} numberOfLines={1}>{isBest ? '★ ' : ''}{br}{c?.uploaded ? ' ⇪' : ''}</Text>
                           {c ? (<>
                             <Text style={{ width: 30, color: C.muted, fontSize: 12, textAlign: 'right', marginRight: 6 }}>{c.n}</Text>
                             <MixBar pct={c.pct} bands={bands} />
-                            <Text style={{ width: 50, textAlign: 'right', fontWeight: '700', color: toneOf(c.pass_pct), fontSize: 13 }}>{c.pass_pct}%</Text>
+                            <Text style={{ width: 50, textAlign: 'right', fontWeight: '700', color: tfg(toneOf(c.pass_pct)), fontSize: 13 }}>{c.pass_pct}%</Text>
                           </>) : <Text style={{ flex: 1, color: C.faint, fontSize: 12.5, fontStyle: 'italic' }}>Not offered</Text>}
                         </View>
                       );
@@ -189,7 +190,7 @@ export function GradeBreakdownScreen({ navigation, route }: any) {
                         {bands.filter((b) => o.pct[b]).map((b) => <Badge key={b} text={`${b} ${o.pct[b]}%`} tint="slate" />)}
                       </View>
                     ) : null}
-                    {o.top_small ? <Text style={{ color: '#b45309', fontSize: 12.5, marginTop: 6 }}>★ Top grades: {o.top_small.branch} — {o.top_small.text} (small group)</Text> : null}
+                    {o.top_small ? <Text style={{ color: tfg('#b45309'), fontSize: 12.5, marginTop: 6 }}>★ Top grades: {o.top_small.branch} — {o.top_small.text} (small group)</Text> : null}
                   </View>
                 );
               }) : (
@@ -220,19 +221,19 @@ function TableView({ R, subjects, pshort }: { R: any; subjects: string[]; pshort
         <View style={{ flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: C.line, paddingBottom: 6 }}>
           {cell('Subject', W.s, { textAlign: 'left', fontWeight: '700', color: C.muted })}{cell('Branch', W.b, { textAlign: 'left', fontWeight: '700', color: C.muted })}
           {cell('N', W.n, { fontWeight: '700', color: C.muted })}
-          {bands.map((b) => <View key={b} style={{ width: W.x, alignItems: 'center' }}><Text style={{ fontWeight: '700', fontSize: 12, color: bandColor(bands, b) }}>{b}</Text></View>)}
+          {bands.map((b) => <View key={b} style={{ width: W.x, alignItems: 'center' }}><Text style={{ fontWeight: '700', fontSize: 12, color: tfg(bandColor(bands, b)) }}>{b}</Text></View>)}
           {cell(`${pshort} %`, W.p, { fontWeight: '700', color: C.muted })}
         </View>
         {subjects.map((x) => R.branches.map((br: string, i: number) => {
           const c = R.table[x]?.[br];
           return (
-            <View key={x + br} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 0 : 1, borderTopColor: '#e2e8f0' }}>
+            <View key={x + br} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 0 : 1, borderTopColor: tbd('#e2e8f0') }}>
               {cell(i ? '' : x, W.s, { textAlign: 'left', fontWeight: '700', color: C.ink })}
               {cell(br + (c?.uploaded ? ' ⇪' : ''), W.b, { textAlign: 'left' })}
               {c ? (<>
                 {cell(c.n, W.n)}
-                {bands.map((b) => cell(c.pct[b] || '·', W.x, { color: c.pct[b] ? C.ink : C.faint, fontWeight: c.pct[b] >= 20 ? '700' : '400' }))}
-                {cell(`${c.pass_pct}`, W.p, { fontWeight: '800', color: toneOf(c.pass_pct) })}
+                {bands.map((b) => cell(c.pct[b] || '·', W.x, { color: tfg(c.pct[b] ? C.ink : C.faint), fontWeight: c.pct[b] >= 20 ? '700' : '400' }))}
+                {cell(`${c.pass_pct}`, W.p, { fontWeight: '800', color: tfg(toneOf(c.pass_pct)) })}
               </>) : cell('Not offered', W.n + W.x * bands.length + W.p, { color: C.faint, fontStyle: 'italic' })}
             </View>
           );
@@ -507,7 +508,7 @@ function DistReview({ data, navigation, onBack, embedded }: { data: any; navigat
           <View key={i} style={s.card}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 }}>
               <Pressable onPress={() => { setQ(''); setPickFor(i); }} style={[s.inputWrap, { flex: 1, justifyContent: 'space-between' }]} accessibilityLabel={`Subject: ${r.subject || 'choose'}`}>
-                <Text style={{ flex: 1, fontWeight: '700', color: r.subject ? C.ink : C.faint }} numberOfLines={1}>{r.subject || 'Choose a subject'}</Text>
+                <Text style={{ flex: 1, fontWeight: '700', color: tfg(r.subject ? C.ink : C.faint) }} numberOfLines={1}>{r.subject || 'Choose a subject'}</Text>
                 <Icon name="chevron-down" size={16} color={C.muted} />
               </Pressable>
               <View style={{ width: 74 }}>
@@ -521,14 +522,14 @@ function DistReview({ data, navigation, onBack, embedded }: { data: any; navigat
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
               {bands.map((b) => (
                 <View key={b} style={{ width: '18%', minWidth: 58 }}>
-                  <Text style={{ fontSize: 11, fontWeight: '700', color: bandColor(bands, b), textAlign: 'center' }}>{b}</Text>
+                  <Text style={{ fontSize: 11, fontWeight: '700', color: tfg(bandColor(bands, b)), textAlign: 'center' }}>{b}</Text>
                   <TextInput value={r.counts[b]} onChangeText={(v) => set(i, { counts: { ...r.counts, [b]: v.replace(/\D/g, '') } })} keyboardType="number-pad"
                     accessibilityLabel={`${r.subject} ${b}`} placeholder="0" placeholderTextColor={C.faint}
-                    style={{ borderWidth: 1, borderColor: C.line, borderRadius: 8, paddingVertical: 6, textAlign: 'center', color: C.ink, backgroundColor: '#fff' }} />
+                    style={{ borderWidth: 1, borderColor: C.line, borderRadius: 8, paddingVertical: 6, textAlign: 'center', color: C.ink, backgroundColor: tbg('#fff') }} />
                 </View>
               ))}
             </View>
-            <Text style={{ fontSize: 12, marginTop: 6, color: off ? '#b45309' : C.muted }}>
+            <Text style={{ fontSize: 12, marginTop: 6, color: tfg(off ? '#b45309' : C.muted) }}>
               {total} counted{off ? ` · does not match SAT ${sat}` : ''}
             </Text>
           </View>
@@ -545,13 +546,13 @@ function DistReview({ data, navigation, onBack, embedded }: { data: any; navigat
       <Sheet open={pickFor != null} title="Subject" onClose={() => setPickFor(null)}>
         <Search value={q} onChange={setQ} placeholder="Find or type a subject" />
         {q.trim() && !catalog.some((x) => x.toLowerCase() === q.trim().toLowerCase()) ? (
-          <Pressable onPress={() => { set(pickFor!, { subject: q.trim() }); setPickFor(null); }} style={{ paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+          <Pressable onPress={() => { set(pickFor!, { subject: q.trim() }); setPickFor(null); }} style={{ paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
             <Text style={{ color: C.brand, fontWeight: '700' }}>Use “{q.trim()}”</Text>
           </Pressable>
         ) : null}
         {shown.map((x) => (
-          <Pressable key={x} onPress={() => { set(pickFor!, { subject: x }); setPickFor(null); }} style={{ paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
-            <Text style={{ color: pickFor != null && rows[pickFor]?.subject === x ? C.brand : C.ink, fontSize: 15.5 }}>{x}</Text>
+          <Pressable key={x} onPress={() => { set(pickFor!, { subject: x }); setPickFor(null); }} style={{ paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
+            <Text style={{ color: tfg(pickFor != null && rows[pickFor]?.subject === x ? C.brand : C.ink), fontSize: 15.5 }}>{x}</Text>
           </Pressable>
         ))}
       </Sheet>

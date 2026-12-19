@@ -1,13 +1,17 @@
-import React, { useEffect, useRef } from 'react';
-import { AppState, Image, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { AppState, Image, Pressable, View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
 import AppUpdateBar from '../components/AppUpdateBar';
 import ClockCard from '../components/ClockCard';
 import {
-  Avatar, C, Card, F, Grid, Hero, HeroChips, HeroText, HeroTitle, IconBox, naira, Row, Screen, Section, Stats, Text, Tile,
+  C, Card, F, Grid, Hero, HeroChips, HeroText, HeroTitle, Icon, IconBox, IconName, naira, Row, Screen, Section, Stats, Text, Tile,
 } from '../ui';
+import { tbg, tfg, tbd } from '../theme';
+import { haptic } from '../native';
+import { onUnread } from '../push';
+import { scanAnything } from '../scanActions';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -37,7 +41,24 @@ function useOverview(enabled: boolean, fees: boolean) {
   }, [enabled, fees]);
 }
 
+function HeaderIcon({ icon, label, onPress, badge }: { icon: IconName; label: string; onPress: () => void; badge?: number }) {
+  return (
+    <Pressable onPress={() => { haptic.tap(); onPress(); }} hitSlop={6} accessibilityLabel={label}
+      style={({ pressed }) => [{ width: 40, height: 40, borderRadius: 12, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', marginLeft: 8,
+        borderWidth: 1, borderColor: C.line }, pressed && { opacity: 0.6 }]}>
+      <Icon name={icon} size={20} color={C.ink} />
+      {badge ? (
+        <View style={{ position: 'absolute', top: -4, right: -4, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: '#dc2626', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 }}>
+          <Text style={{ color: '#fff', fontSize: 10.5, fontWeight: '800' }}>{badge > 99 ? '99+' : badge}</Text>
+        </View>
+      ) : null}
+    </Pressable>
+  );
+}
+
 export default function HomeScreen({ navigation }: any) {
+  const [bell, setBell] = useState(0);
+  useEffect(() => onUnread(setBell), []);
   const { user, school, features: f } = useAuth();
   const today = useToday(!!f.timetable);
   const over = useOverview(!!f.dashboard, !!f.fees);
@@ -71,10 +92,12 @@ export default function HomeScreen({ navigation }: any) {
     <Screen top refreshing={(today.loading && !!today.data) || (over.loading && !!over.data) || (clock.loading && !!clock.data)} onRefresh={reload}>
       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 18 }}>
         {school?.logo_url ? (
-          <Image source={{ uri: school.logo_url }} style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: '#fff', marginRight: 10 }} resizeMode="contain" />
+          <Image source={{ uri: school.logo_url }} style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: tbg('#fff'), marginRight: 10 }} resizeMode="contain" />
         ) : <View style={{ marginRight: 10 }}><IconBox name="school" tint="slate" size={42} /></View>}
         <Text style={{ flex: 1, fontFamily: F.head, fontSize: 17, color: C.ink }} numberOfLines={1}>{school?.name || 'My school'}</Text>
-        <Avatar name={user?.name} />
+        <HeaderIcon icon="search" label="Search everything" onPress={() => navigation.navigate('Search')} />
+        <HeaderIcon icon="scan" label="Scan a code" onPress={() => scanAnything(navigation)} />
+        <HeaderIcon icon="notifications-outline" label="Notifications" badge={bell} onPress={() => navigation.navigate('Notifications')} />
       </View>
 
       <ClockCard data={clock.data} reload={clock.reload} />
@@ -126,8 +149,8 @@ export default function HomeScreen({ navigation }: any) {
               const now = today.data!.minutes >= p.m0 && today.data!.minutes < p.m1;
               return (
                 <View key={p.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10,
-                  borderBottomWidth: i < today.data!.periods.length - 1 ? 1 : 0, borderBottomColor: '#f1f5f9' }}>
-                  <Text style={{ width: 96, color: now ? C.brand : C.muted, fontSize: 13, fontWeight: '600' }}>{p.start}–{p.end}</Text>
+                  borderBottomWidth: i < today.data!.periods.length - 1 ? 1 : 0, borderBottomColor: tbd('#f1f5f9') }}>
+                  <Text style={{ width: 96, color: tfg(now ? C.brand : C.muted), fontSize: 13, fontWeight: '600' }}>{p.start}–{p.end}</Text>
                   <View style={{ flex: 1 }}>
                     <Text style={{ color: C.ink, fontWeight: '600' }}>{p.cell.name}</Text>
                     <Text style={{ color: C.muted, fontSize: 13 }}>{p.cell.klass}</Text>

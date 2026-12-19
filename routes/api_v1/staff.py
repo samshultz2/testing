@@ -1128,8 +1128,30 @@ def staff_logout():
     from models import db
     from utils import timeutil
     g.api_token.revoked_at = timeutil.now()
+    g.api_token.push_token = None
     db.session.commit()
     return jsonify(ok=True)
+
+
+@api_v1_bp.route('/staff/push', methods=['POST'])
+@staff_required
+@password_change_ok
+def staff_push():
+    """This phone's Expo push token ({token}); an empty token turns pushes off.
+    The token belongs to this sign-in: another account signed in on the same
+    phone takes it over, and signing out ends it."""
+    from models import db
+    from models.models_api import ApiToken
+    from utils.app_push import valid_token
+    tok = str(body().get('token') or '').strip()
+    if tok and not valid_token(tok):
+        return api_error("That isn't a phone push token.", 400, 'bad_token')
+    if tok:
+        ApiToken.query.filter(ApiToken.push_token == tok, ApiToken.id != g.api_token.id).update(
+            {ApiToken.push_token: None}, synchronize_session=False)
+    g.api_token.push_token = tok or None
+    db.session.commit()
+    return jsonify(ok=True, push=bool(tok))
 
 
 @api_v1_bp.route('/staff/password', methods=['POST'])

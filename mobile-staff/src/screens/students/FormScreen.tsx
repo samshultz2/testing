@@ -11,6 +11,7 @@ import { Banner, SaveBar, Select } from '../../kit';
 import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Screen, Text } from '../../ui';
 import { ChoiceChips, DateParts, initialsOf, opts } from './common';
 import { cameraAllowed } from '../../camera';
+import { tbg, tfg, tbd } from '../../theme';
 
 const WAEC_MAX = 9;
 const JAMB_MAX = 4;
@@ -164,7 +165,7 @@ export default function StudentFormScreen({ route, navigation }: any) {
 
         {/* Photo */}
         <View style={[s.card, { flexDirection: 'row', alignItems: 'center', marginBottom: 12 }]}>
-          <View style={{ width: 78, height: 96, borderRadius: 14, backgroundColor: '#eef2ff', overflow: 'hidden', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
+          <View style={{ width: 78, height: 96, borderRadius: 14, backgroundColor: tbg('#eef2ff'), overflow: 'hidden', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
             {photo.uri ? <Image source={{ uri: photo.uri }} style={{ width: 78, height: 96 }} />
               : photo.keep && !photo.removed && d.student?.id ? <Image source={authImage(`/staff/students/${d.student.id}/photo?v=${encodeURIComponent(photo.keep)}`)} style={{ width: 78, height: 96 }} />
               : <Text style={{ fontFamily: F.head, fontSize: 24, color: C.brand }}>{initialsOf(name || '?')}</Text>}
@@ -208,7 +209,7 @@ export default function StudentFormScreen({ route, navigation }: any) {
         <Part id="contacts" open={open} setOpen={setOpen} icon="people-outline" title="Parents and guardians"
           sub={contacts.filter((c) => c.phone_number).length ? `${contacts.filter((c) => c.phone_number).length} with a phone` : 'None yet'} done={contacts.some((c) => c.phone_number)}>
           {contacts.map((c, i) => (
-            <View key={i} style={{ backgroundColor: '#f8fafc', borderRadius: 14, padding: 12, marginBottom: 10 }}>
+            <View key={i} style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 14, padding: 12, marginBottom: 10 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
                 <Text style={{ flex: 1, fontFamily: F.bold, color: C.ink }}>{i === 0 ? 'Main contact' : `Contact ${i + 1}`}</Text>
                 <Pressable onPress={() => { dirty.current = true; setContacts((x) => x.filter((_, j) => j !== i)); }} hitSlop={10} accessibilityLabel="Remove contact">
@@ -236,10 +237,10 @@ export default function StudentFormScreen({ route, navigation }: any) {
             </Pressable>
           ) : null}
           {year && Object.keys(opt.subjects_by_year || {}).length > 1 ? <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 6 }}>Subjects offered for the {(opt.subjects_by_year[year] || {}).label || year} sitting.</Text> : null}
-          <Text style={s.label}>WAEC subjects  <Text style={{ color: waec.length > WAEC_MAX ? C.bad : C.muted }}>{waec.length}/{WAEC_MAX}</Text></Text>
+          <Text style={s.label}>WAEC subjects  <Text style={{ color: tfg(waec.length > WAEC_MAX ? C.bad : C.muted) }}>{waec.length}/{WAEC_MAX}</Text></Text>
           <ChoiceChips multi items={[...new Set([...waecList, ...waec])].map((x) => ({ value: x, label: x }))} value={waec}
             onChange={(v: string[]) => { dirty.current = true; setWaec(v.slice(0, WAEC_MAX)); }} />
-          <Text style={s.label}>JAMB subjects  <Text style={{ color: jamb.length > JAMB_MAX ? C.bad : C.muted }}>{jamb.length}/{JAMB_MAX}</Text></Text>
+          <Text style={s.label}>JAMB subjects  <Text style={{ color: tfg(jamb.length > JAMB_MAX ? C.bad : C.muted) }}>{jamb.length}/{JAMB_MAX}</Text></Text>
           <ChoiceChips multi items={[...new Set([...jambList, ...jamb])].map((x) => ({ value: x, label: x }))} value={jamb}
             onChange={(v: string[]) => { dirty.current = true; setJamb(v.slice(0, JAMB_MAX)); }} />
         </Part>
@@ -288,9 +289,9 @@ export default function StudentFormScreen({ route, navigation }: any) {
               <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
                 {recs.slice(0, 8).map((r) => (
                   <Pressable key={r.course_id} onPress={() => { set('target_course_id', r.course_id); if (r.department) set('target_department', r.department); fetchReq(f.target_university_id, String(r.course_id), true); }}
-                    style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#ecfdf5', borderRadius: 99, paddingHorizontal: 10, paddingVertical: 6, marginRight: 6, marginBottom: 6 }}>
+                    style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg('#ecfdf5'), borderRadius: 99, paddingHorizontal: 10, paddingVertical: 6, marginRight: 6, marginBottom: 6 }}>
                     {r.subject_fit ? <Icon name="checkmark" size={13} color={C.good} style={{ marginRight: 3 }} /> : null}
-                    <Text style={{ color: '#047857', fontWeight: '700', fontSize: 12.5 }}>{r.course} <Text style={{ fontWeight: '500' }}>+{r.margin}</Text></Text>
+                    <Text style={{ color: tfg('#047857'), fontWeight: '700', fontSize: 12.5 }}>{r.course} <Text style={{ fontWeight: '500' }}>+{r.margin}</Text></Text>
                   </Pressable>
                 ))}
               </View>
@@ -313,7 +314,7 @@ export default function StudentFormScreen({ route, navigation }: any) {
 
         <Part id="scholarships" open={open} setOpen={setOpen} icon="trophy-outline" title="Scholarships" sub={schol.filter((x) => x.name).length ? `${schol.filter((x) => x.name).length}` : 'None'} done={schol.some((x) => x.name)}>
           {schol.map((x, i) => (
-            <View key={i} style={{ backgroundColor: '#f8fafc', borderRadius: 14, padding: 12, marginBottom: 10 }}>
+            <View key={i} style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 14, padding: 12, marginBottom: 10 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
                 <Text style={{ flex: 1, fontFamily: F.bold, color: C.ink }}>Scholarship {i + 1}</Text>
                 <Pressable onPress={() => { dirty.current = true; setSchol((l) => l.filter((_, j) => j !== i)); }} hitSlop={10} accessibilityLabel="Remove scholarship"><Icon name="trash-outline" size={18} color={C.faint} /></Pressable>
@@ -342,8 +343,8 @@ function Part({ id, open, setOpen, icon, title, sub, done, children }:
     <View style={[s.card, { marginBottom: 10, paddingVertical: on ? 16 : 14 }]}>
       <Pressable onPress={() => setOpen(on ? '' : id)} accessibilityRole="button" accessibilityState={{ expanded: on }}
         style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <View style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: done ? '#dcfce7' : '#eef2ff', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-          <Icon name={done ? 'checkmark' : icon} size={18} color={done ? '#15803d' : C.brand} />
+        <View style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: tbg(done ? '#dcfce7' : '#eef2ff'), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+          <Icon name={done ? 'checkmark' : icon} size={18} color={tfg(done ? '#15803d' : C.brand)} />
         </View>
         <View style={{ flex: 1 }}>
           <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15.5 }}>{title}</Text>
@@ -358,9 +359,9 @@ function Part({ id, open, setOpen, icon, title, sub, done, children }:
 
 function Small({ icon, label, onPress, danger }: { icon: IconName; label: string; onPress: () => void; danger?: boolean }) {
   return (
-    <Pressable onPress={onPress} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: danger ? '#fff1f2' : '#eef2ff', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 7 }}>
-      <Icon name={icon} size={15} color={danger ? C.bad : C.brand} style={{ marginRight: 4 }} />
-      <Text style={{ color: danger ? C.bad : C.brand, fontWeight: '700', fontSize: 13 }}>{label}</Text>
+    <Pressable onPress={onPress} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg(danger ? '#fff1f2' : '#eef2ff'), borderRadius: 10, paddingHorizontal: 10, paddingVertical: 7 }}>
+      <Icon name={icon} size={15} color={tfg(danger ? C.bad : C.brand)} style={{ marginRight: 4 }} />
+      <Text style={{ color: tfg(danger ? C.bad : C.brand), fontWeight: '700', fontSize: 13 }}>{label}</Text>
     </Pressable>
   );
 }

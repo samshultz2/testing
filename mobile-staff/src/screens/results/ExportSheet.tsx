@@ -4,6 +4,7 @@ import { getBaseUrl, getToken, authHeaders } from '../../api';
 import { download } from '../../site';
 import { Check, Seg, Sheet } from '../../kit';
 import { Button, C, s, Text } from '../../ui';
+import { tbg, tfg, tbd } from '../../theme';
 
 const FORMATS = [['pdf', 'PDF'], ['image', 'Image'], ['word', 'Word'], ['excel', 'Excel']] as const;
 const NOTE: Record<string, string> = {
@@ -42,10 +43,10 @@ export function ExportSheet({ open, onClose, url, options, filter, rowsShown }:
       <L t="Format" />
       <Seg options={FORMATS.map(([v, l]) => ({ value: v, label: l }))} value={o.format} onChange={(v) => set('format', v)} />
       <Text style={{ color: C.muted, fontSize: 13, marginBottom: 6 }}>{NOTE[o.format]}</Text>
-      <View style={{ backgroundColor: '#f1f5f9', borderRadius: 14, overflow: 'hidden', marginTop: 6 }}>
+      <View style={{ backgroundColor: tbg('#f1f5f9'), borderRadius: 14, overflow: 'hidden', marginTop: 6 }}>
         <Image source={preview} style={{ width: '100%', height: 220 }} resizeMode="contain" accessibilityLabel={`Preview of page ${page}`} />
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 8 }}>
-          <Pressable disabled={page <= 1} onPress={() => setPage(page - 1)} hitSlop={8}><Text style={{ color: page <= 1 ? C.faint : C.brand, fontWeight: '700' }}>‹ Previous</Text></Pressable>
+          <Pressable disabled={page <= 1} onPress={() => setPage(page - 1)} hitSlop={8}><Text style={{ color: tfg(page <= 1 ? C.faint : C.brand), fontWeight: '700' }}>‹ Previous</Text></Pressable>
           <Text style={{ color: C.muted, fontSize: 13 }}>Preview · page {page}</Text>
           <Pressable onPress={() => setPage(page + 1)} hitSlop={8}><Text style={{ color: C.brand, fontWeight: '700' }}>Next ›</Text></Pressable>
         </View>

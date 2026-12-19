@@ -7,6 +7,7 @@ import { act, download, upload, useSite, withQuery as withParams } from '../../s
 import { Banner, Blank, Head, PageView, SaveBar, Seg, Select, Tiles, useNotice } from '../../kit';
 import { Button, C, Icon, IconBox, IconName, s, Text, Tint } from '../../ui';
 import { cameraAllowed } from '../../camera';
+import { tbg, tfg, tbd } from '../../theme';
 
 /* Score imports: fill a subject's scores from an Excel template, a photo or
  * PDF of the score sheet, a pasted table, a subject sheet with CA columns, or
@@ -293,7 +294,7 @@ function Cell({ value, max, label, onChange, flagged, width = 58 }: { value: any
     <TextInput value={value == null ? '' : String(value)} onChangeText={onChange} keyboardType="decimal-pad" selectTextOnFocus
       accessibilityLabel={label} placeholder="—" placeholderTextColor={C.faint}
       style={{ width, height: 40, borderRadius: 10, borderWidth: 1.5, textAlign: 'center', fontSize: 15, color: C.ink,
-        borderColor: bad ? C.bad : flagged ? C.warn : C.line, backgroundColor: bad ? '#fff1f2' : flagged ? '#fffbeb' : '#fff' }} />
+        borderColor: tbd(bad ? C.bad : flagged ? C.warn : C.line), backgroundColor: tbg(bad ? '#fff1f2' : flagged ? '#fffbeb' : '#fff') }} />
   );
 }
 

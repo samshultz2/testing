@@ -5,6 +5,7 @@ import { Banner, Blank, Check, Head, Meter, PageView, Ring, TermClass, useNotice
 import { Button, C, Card, Icon, IconBox, IconName, Section, Text } from '../../ui';
 import { confirm } from '../../confirm';
 import { Flow, subLine } from './common';
+import { tbg, tfg, tbd } from '../../theme';
 
 /** Results overview: the checklist for a class's term results, scores still
  *  missing by subject, working out positions, printing and releasing. */
@@ -83,14 +84,14 @@ export default function WorkflowScreen({ navigation, route }: any) {
                   const ok = frac(st) >= 1; const isNext = next && next.key === st.key;
                   return (
                     <Pressable key={st.key} onPress={() => go(st.href)} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 13,
-                      borderBottomWidth: i < steps.length - 1 ? 1 : 0, borderBottomColor: '#f1f5f9' }, pressed && { opacity: 0.6 }]}>
+                      borderBottomWidth: i < steps.length - 1 ? 1 : 0, borderBottomColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
                       <IconBox name={ok ? 'checkmark' : st.icon} tint={ok ? 'green' : isNext ? 'indigo' : 'slate'} size={40} />
                       <View style={{ flex: 1, marginLeft: 12 }}>
                         <Text style={{ fontWeight: '700', color: C.ink }}>{i + 1}. {st.title}</Text>
                         <Text style={{ fontSize: 13, color: C.muted, marginTop: 2 }}>{st.text}</Text>
                         {st.total > 1 ? <Meter value={st.done} max={st.total} /> : null}
                       </View>
-                      <Text style={{ color: isNext ? C.brand : C.muted, fontWeight: '700', marginLeft: 8 }}>{st.action}</Text>
+                      <Text style={{ color: tfg(isNext ? C.brand : C.muted), fontWeight: '700', marginLeft: 8 }}>{st.action}</Text>
                     </Pressable>
                   );
                 })}
@@ -105,13 +106,13 @@ export default function WorkflowScreen({ navigation, route }: any) {
                     {(showDone || !behind.length ? sp : behind).map((x, i, arr) => {
                       const pc = pct(x.entered, x.expected);
                       return (
-                        <Pressable key={x.id} onPress={() => go(x.url)} style={{ paddingVertical: 12, borderBottomWidth: i < arr.length - 1 ? 1 : 0, borderBottomColor: '#f1f5f9' }}>
+                        <Pressable key={x.id} onPress={() => go(x.url)} style={{ paddingVertical: 12, borderBottomWidth: i < arr.length - 1 ? 1 : 0, borderBottomColor: tbd('#f1f5f9') }}>
                           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                             <View style={{ flex: 1 }}>
                               <Text style={{ fontWeight: '700', color: C.ink }}>{x.name}</Text>
                               <Text style={{ fontSize: 12.5, color: C.muted }}>{x.teacher || 'No teacher assigned'}</Text>
                             </View>
-                            <Text style={{ fontWeight: '700', color: pc >= 100 ? C.good : pc >= 50 ? C.warn : C.bad }}>{pc}%</Text>
+                            <Text style={{ fontWeight: '700', color: tfg(pc >= 100 ? C.good : pc >= 50 ? C.warn : C.bad) }}>{pc}%</Text>
                             <Icon name="chevron-forward" size={16} color={C.faint} style={{ marginLeft: 6 }} />
                           </View>
                           <Meter value={x.entered} max={x.expected} />
@@ -131,7 +132,7 @@ export default function WorkflowScreen({ navigation, route }: any) {
                 ) : null}
               </Card>
               {canWrite(d, 'cards') && u.publish ? (
-                <Card style={d.published ? { borderWidth: 1.5, borderColor: '#a7f3d0' } : undefined}>
+                <Card style={d.published ? { borderWidth: 1.5, borderColor: tbd('#a7f3d0') } : undefined}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
                     <IconBox name={d.published ? 'eye' : 'eye-off'} tint={d.published ? 'green' : 'slate'} size={42} />
                     <View style={{ flex: 1, marginLeft: 12 }}>

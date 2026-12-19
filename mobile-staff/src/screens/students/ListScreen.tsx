@@ -10,6 +10,7 @@ import { act, canWrite, downloadPost, openUrl, queryOf } from '../../site';
 import { ActionMenu, Banner, Search, Seg, Select, Sheet } from '../../kit';
 import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Text } from '../../ui';
 import { bulkText, Chip, ChoiceChips, opts, StudentPhoto } from './common';
+import { tbg, tfg, tbd } from '../../theme';
 
 export const SORTS = [
   ['surname|asc', 'Name A–Z'], ['surname|desc', 'Name Z–A'], ['first_name|asc', 'First name'],
@@ -134,7 +135,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
     <View style={{ paddingHorizontal: 16, paddingTop: 14 }}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
         <View style={{ flex: 1 }}>
-          <View style={[s.inputWrap, { backgroundColor: '#fff' }]}>
+          <View style={[s.inputWrap, { backgroundColor: tbg('#fff') }]}>
             <Icon name="search" size={18} color={C.faint} style={{ marginRight: 10 }} />
             <TextInput value={text} onChangeText={setText} placeholder="Name, ID, parent phone or NIN" placeholderTextColor={C.faint}
               style={s.input} autoCorrect={false} returnKeyType="search" accessibilityLabel="Search students" />
@@ -142,11 +143,11 @@ export default function StudentsListScreen({ navigation, route }: any) {
           </View>
         </View>
         <Pressable onPress={() => setFiltersOpen(true)} accessibilityLabel="Filters and sort"
-          style={{ width: 50, height: 50, borderRadius: 14, marginLeft: 8, backgroundColor: chips.length || sorted ? C.brand : '#fff',
-            borderWidth: 1, borderColor: chips.length || sorted ? C.brand : C.line, alignItems: 'center', justifyContent: 'center' }}>
-          <Icon name="options-outline" size={22} color={chips.length || sorted ? '#fff' : C.slate} />
+          style={{ width: 50, height: 50, borderRadius: 14, marginLeft: 8, backgroundColor: tbg(chips.length || sorted ? C.brand : '#fff'),
+            borderWidth: 1, borderColor: tbd(chips.length || sorted ? C.brand : C.line), alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name="options-outline" size={22} color={tfg(chips.length || sorted ? '#fff' : C.slate)} />
           {chips.length ? (
-            <View style={{ position: 'absolute', top: -5, right: -5, minWidth: 20, height: 20, borderRadius: 10, backgroundColor: '#f59e0b',
+            <View style={{ position: 'absolute', top: -5, right: -5, minWidth: 20, height: 20, borderRadius: 10, backgroundColor: tbg('#f59e0b'),
               alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 }}>
               <Text style={{ color: '#fff', fontSize: 11, fontWeight: '800' }}>{chips.length}</Text>
             </View>
@@ -193,15 +194,15 @@ export default function StudentsListScreen({ navigation, route }: any) {
     return (
       <Pressable onPress={() => (selecting ? toggle(st.id) : navigation.push('Student', { id: st.id, name: st.name }))}
         onLongPress={() => { setSelecting(true); toggle(st.id); }} delayLongPress={300}
-        style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', backgroundColor: on ? '#eef2ff' : '#fff', marginHorizontal: 16,
-          paddingHorizontal: 12, paddingVertical: 11, borderRadius: 16, marginBottom: 8, borderWidth: 1, borderColor: on ? '#c7d2fe' : 'transparent' },
+        style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg(on ? '#eef2ff' : '#fff'), marginHorizontal: 16,
+          paddingHorizontal: 12, paddingVertical: 11, borderRadius: 16, marginBottom: 8, borderWidth: 1, borderColor: tbd(on ? '#c7d2fe' : 'transparent') },
           pressed && { opacity: 0.75 }]}>
-        {selecting ? <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
+        {selecting ? <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 10 }} /> : null}
         <StudentPhoto id={st.id} photo={st.photo_url} name={st.name} gender={st.gender} size={46} />
         <View style={{ flex: 1, marginLeft: 12 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15.5, flexShrink: 1 }} numberOfLines={1}>{st.name}</Text>
-            {st.medical ? <Icon name="medkit" size={14} color="#e11d48" style={{ marginLeft: 6 }} /> : null}
+            {st.medical ? <Icon name="medkit" size={14} color={tfg('#e11d48')} style={{ marginLeft: 6 }} /> : null}
           </View>
           <Text style={{ color: C.muted, fontSize: 13, marginTop: 1 }} numberOfLines={1}>{sub || 'Not in a class'}</Text>
           <View style={{ flexDirection: 'row', marginTop: 4, flexWrap: 'wrap' }}>
@@ -269,7 +270,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
           : rows.length > 8 ? <Text style={{ textAlign: 'center', color: C.faint, marginVertical: 12 }}>That's everyone · {d?.total}</Text> : null} />
 
       {selecting ? (
-        <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: C.line,
+        <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: tbg('#fff'), borderTopWidth: 1, borderTopColor: C.line,
           paddingHorizontal: 16, paddingTop: 10, paddingBottom: insets.bottom + 10, flexDirection: 'row', alignItems: 'center' }}>
           <Pressable onPress={endSelect} hitSlop={10} accessibilityLabel="Stop selecting" style={{ marginRight: 12 }}>
             <Icon name="close" size={24} color={C.slate} />
@@ -285,7 +286,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
           style={{ position: 'absolute', right: 18, bottom: 18, width: 58, height: 58, borderRadius: 29, backgroundColor: C.brand,
             alignItems: 'center', justifyContent: 'center', shadowColor: C.brand, shadowOpacity: 0.35, shadowRadius: 12,
             shadowOffset: { width: 0, height: 6 }, elevation: 6 }}>
-          <Icon name="add" size={30} color="#fff" />
+          <Icon name="add" size={30} color={tfg('#fff')} />
         </Pressable>
       ) : null}
 
@@ -324,8 +325,8 @@ export default function StudentsListScreen({ navigation, route }: any) {
 function Mini({ text, tone }: { text: string; tone?: 'f' | 'm' }) {
   const [bg, fg] = tone === 'f' ? ['#fce7f3', '#be185d'] : tone === 'm' ? ['#dbeafe', '#1d4ed8'] : ['#f1f5f9', '#475569'];
   return (
-    <View style={{ backgroundColor: bg, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 1.5, marginRight: 5, marginTop: 2 }}>
-      <Text style={{ color: fg, fontSize: 11.5, fontWeight: '700' }}>{text}</Text>
+    <View style={{ backgroundColor: tbg(bg), borderRadius: 6, paddingHorizontal: 6, paddingVertical: 1.5, marginRight: 5, marginTop: 2 }}>
+      <Text style={{ color: tfg(fg), fontSize: 11.5, fontWeight: '700' }}>{text}</Text>
     </View>
   );
 }
@@ -334,9 +335,9 @@ export function MenuRow({ icon, label, sub, onPress, danger, right }:
   { icon: IconName; label: string; sub?: string; onPress: () => void; danger?: boolean; right?: React.ReactNode }) {
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 13 }, pressed && { opacity: 0.6 }]}>
-      <Icon name={icon} size={20} color={danger ? C.bad : C.brand} style={{ marginRight: 14 }} />
+      <Icon name={icon} size={20} color={tfg(danger ? C.bad : C.brand)} style={{ marginRight: 14 }} />
       <View style={{ flex: 1 }}>
-        <Text style={{ fontSize: 16, color: danger ? C.bad : C.ink }}>{label}</Text>
+        <Text style={{ fontSize: 16, color: tfg(danger ? C.bad : C.ink) }}>{label}</Text>
         {sub ? <Text style={{ fontSize: 12.5, color: C.muted, marginTop: 1 }}>{sub}</Text> : null}
       </View>
       {right}
