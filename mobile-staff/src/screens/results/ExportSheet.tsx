@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Image, Pressable, View } from 'react-native';
-import { getBaseUrl, getToken } from '../../api';
+import { getBaseUrl, getToken, authHeaders } from '../../api';
 import { download } from '../../site';
 import { Check, Seg, Sheet } from '../../kit';
 import { Button, C, s, Text } from '../../ui';
@@ -34,7 +34,7 @@ export function ExportSheet({ open, onClose, url, options, filter, rowsShown }:
   };
   const group = (g: string) => options.filter((op) => op.group === g);
   const preview = { uri: `${getBaseUrl()}/api/v1/staff/site${query('image', { preview: '1', page: String(page) })}`,
-    headers: { Authorization: 'Bearer ' + getToken() } };
+    headers: authHeaders() };
   const L = ({ t }: { t: string }) => <Text style={[s.label, { marginTop: 10 }]}>{t}</Text>;
   return (
     <Sheet open={open} title="Export broadsheet" onClose={onClose}>

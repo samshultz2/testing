@@ -48,9 +48,25 @@ export function setSignedOutHandler(fn: () => void) { onSignedOut = fn; }
 export function getBaseUrl() { return baseUrl; }
 export function getToken() { return token; }
 
+// The branch a central user is viewing (blank = all branches). Sent with
+// every request; the server ignores it for anyone who isn't central staff.
+let viewBranch = '';
+export function getViewBranch() { return viewBranch; }
+export async function setViewBranch(id: string | number | null) {
+  viewBranch = id ? String(id) : '';
+  await prefs.set('view_branch', viewBranch);
+}
+/** The headers every signed-in request carries. */
+export function authHeaders(): Record<string, string> {
+  const h: Record<string, string> = { Authorization: 'Bearer ' + token };
+  if (viewBranch) h['X-View-Branch'] = viewBranch;
+  return h;
+}
+
 export async function loadSaved() {
   baseUrl = (await store.get(K_BASE)) || '';
   token = (await store.get(K_TOKEN)) || '';
+  viewBranch = (await prefs.get('view_branch')) || '';
   return { baseUrl, token };
 }
 
@@ -66,7 +82,8 @@ export async function clearToken() {
 }
 
 export async function forgetSchool() {
-  baseUrl = ''; token = '';
+  baseUrl = ''; token = ''; viewBranch = '';
+  prefs.set('view_branch', '');
   await store.del(K_BASE);
   await store.del(K_TOKEN);
 }
@@ -131,7 +148,7 @@ async function request<T>(method: string, path: string, body?: unknown, base?: s
   // X-Requested-With: the website's pages answer in JSON for their own app shell.
   const headers: Record<string, string> = { Accept: 'application/json', 'X-App-Version': APP_VERSION,
     'X-Requested-With': 'fetch' };
-  if (token && !base) headers.Authorization = `Bearer ${token}`;
+  if (token && !base) Object.assign(headers, authHeaders());
   let payload: string | undefined;
   if (body instanceof Form) {
     headers['Content-Type'] = 'application/x-www-form-urlencoded';
@@ -201,5 +218,5 @@ export type Features = Partial<Record<'attendance' | 'scores' | 'results' | 'tim
 
 /** An image from the API (photos need the sign-in token). */
 export function authImage(path: string) {
-  return { uri: baseUrl + '/api/v1' + path, headers: { Authorization: 'Bearer ' + token } };
+  return { uri: baseUrl + '/api/v1' + path, headers: authHeaders() };
 }

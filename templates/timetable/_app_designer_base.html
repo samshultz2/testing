@@ -24,6 +24,7 @@
           opts = Object.assign({}, opts || {});
           var h = Object.assign({}, opts.headers || {});
           h['Authorization'] = 'Bearer ' + (window.__APP_TOKEN || '');
+          if (window.__APP_BRANCH) h['X-View-Branch'] = window.__APP_BRANCH;
           h['X-Requested-With'] = 'fetch';
           opts.headers = h; opts.credentials = 'omit';
           url = '/api/v1/staff/site' + url;

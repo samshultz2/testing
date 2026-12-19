@@ -157,6 +157,7 @@ function entryItems(board: Board, year: any, navigation: any, d: any, bulk: any,
     w && board !== 'jamb' && { icon: 'flash-outline', label: 'Quick entry (many students)', onPress: () => navigation.navigate('ExamQuick', { url: withQuery(`/results/${board}/quick`, { year: year || '' }) }) },
     w && { icon: 'clipboard-outline', label: 'Paste a result', onPress: () => navigation.navigate('ExamRead', { url: `/results/${board}/paste`, mode: 'paste' }) },
     w && { icon: 'camera-outline', label: 'Scan a result (photo or PDF)', onPress: () => navigation.navigate('ExamRead', { url: `/results/${board}/paste`, mode: 'scan' }) },
+    w && board !== 'neco' && { icon: 'albums-outline', label: 'Scan many results at once', onPress: () => navigation.navigate('ScanBatch', { url: `/results/scan/batch?exam=${board}`, exam: board }) },
     w && { icon: 'document-attach-outline', label: 'Import a spreadsheet', onPress: () => navigation.navigate('ExamImport', { url: withQuery('/results/import', { exam: board }) }) },
     w && year && { icon: 'trash-outline', label: 'Delete several students', danger: true, onPress: () => { setView('students'); bulk.start(); } },
   ];

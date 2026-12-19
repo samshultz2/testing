@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
-import { getBaseUrl, getToken } from '../../api';
+import { getBaseUrl, getToken, authHeaders } from '../../api';
 import { postForm } from '../../site';
 import { getWebView } from '../../webview';
 import { Blank } from '../../kit';
@@ -46,7 +46,7 @@ export function CbtQuestionEditorScreen({ navigation, route }: any) {
           <Button title="Try again" icon="refresh" onPress={() => { setFailed(''); setKey(key + 1); }} style={{ marginTop: 12 }} />
         </Blank>
       ) : (
-        <WebView key={key} ref={wv} source={{ uri, headers: { Authorization: 'Bearer ' + getToken() } }}
+        <WebView key={key} ref={wv} source={{ uri, headers: authHeaders() }}
           originWhitelist={[base + '*']} javaScriptEnabled domStorageEnabled setSupportMultipleWindows={false}
           allowFileAccess={false} mediaPlaybackRequiresUserAction keyboardDisplayRequiresUserAction={false}
           startInLoadingState renderLoading={() => (

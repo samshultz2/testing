@@ -6,7 +6,7 @@ import { Alert, Linking, Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import * as Print from 'expo-print';
-import { api, getBaseUrl, getToken, toForm, withParams } from './api';
+import { api, getBaseUrl, getToken, toForm, withParams, authHeaders } from './api';
 
 /** Add query parameters to a website URL (keeps any it already has). */
 export const withQuery = withParams;
@@ -105,7 +105,7 @@ const EXT: Record<string, string> = {
  *  phone's share sheet to view or save it. */
 export async function download(url: string, title = 'File'): Promise<{ ok: boolean; pages?: number }> {
   const full = `${getBaseUrl()}/api/v1/staff/site${url}`;
-  const headers = { Authorization: 'Bearer ' + getToken() };
+  const headers = authHeaders();
   try {
     if (Platform.OS === 'web') {
       const r = await fetch(full, { headers });
@@ -139,7 +139,7 @@ export async function download(url: string, title = 'File'): Promise<{ ok: boole
  *  selection) and open the share sheet for it. */
 export async function downloadPost(url: string, fields: Record<string, any>, title = 'File'): Promise<{ ok: boolean; error?: string }> {
   const full = `${getBaseUrl()}/api/v1/staff/site${url}`;
-  const headers = { Authorization: 'Bearer ' + getToken(), 'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'fetch' };
+  const headers = { ...authHeaders(), 'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'fetch' };
   try {
     const r = await fetch(full, { method: 'POST', headers, body: toForm(fields).encode() });
     const type = (r.headers.get('Content-Type') || '').split(';')[0].trim();
@@ -172,7 +172,7 @@ export async function downloadPost(url: string, fields: Record<string, any>, tit
  *  print screen, where it can also be saved as a PDF. */
 export async function printPage(url: string, title = 'Page') {
   try {
-    const r = await fetch(`${getBaseUrl()}/api/v1/staff/site${url}`, { headers: { Authorization: 'Bearer ' + getToken(), 'X-Requested-With': 'fetch' } });
+    const r = await fetch(`${getBaseUrl()}/api/v1/staff/site${url}`, { headers: { ...authHeaders(), 'X-Requested-With': 'fetch' } });
     if (!r.ok) throw new Error();
     const html = await r.text();
     if (Platform.OS === 'web') { const w = window.open(''); w?.document.write(html); w?.document.close(); return true; }
@@ -192,7 +192,28 @@ export async function upload(url: string, file: { uri: string; name: string; mim
   Object.entries(fields).forEach(([k, v]) => { if (v !== undefined && v !== null) fd.append(k, String(v)); });
   try {
     const r = await fetch(`${getBaseUrl()}/api/v1/staff/site${url}`, { method: 'POST', body: fd,
-      headers: { Authorization: 'Bearer ' + getToken(), 'X-Requested-With': 'fetch', Accept: 'application/json' } });
+      headers: { ...authHeaders(), 'X-Requested-With': 'fetch', Accept: 'application/json' } });
+    let data: any = null;
+    try { data = await r.json(); } catch { data = null; }
+    if (!r.ok || !data || data.ok === false) return { ok: false, error: (data && data.error) || `Upload failed (${r.status}).` } as any;
+    return { ...data, ok: true } as any;
+  } catch {
+    return { ok: false, error: 'No connection. Check your internet and try again.' } as any;
+  }
+}
+
+/** Several files under one field name (e.g. a batch of result scans), plus
+ *  form fields. Same reply shape as upload(). */
+export async function uploadMany(url: string, files: { uri: string; name: string; mimeType?: string; file?: any }[], fields: Record<string, any> = {}, field = 'files') {
+  const fd = new FormData();
+  for (const file of files) {
+    if (Platform.OS === 'web' && file.file) fd.append(field, file.file);
+    else fd.append(field, { uri: file.uri, name: file.name, type: file.mimeType || 'application/octet-stream' } as any);
+  }
+  Object.entries(fields).forEach(([k, v]) => { if (v !== undefined && v !== null) fd.append(k, String(v)); });
+  try {
+    const r = await fetch(`${getBaseUrl()}/api/v1/staff/site${url}`, { method: 'POST', body: fd,
+      headers: { ...authHeaders(), 'X-Requested-With': 'fetch', Accept: 'application/json' } });
     let data: any = null;
     try { data = await r.json(); } catch { data = null; }
     if (!r.ok || !data || data.ok === false) return { ok: false, error: (data && data.error) || `Upload failed (${r.status}).` } as any;
@@ -215,7 +236,7 @@ export async function postForm(url: string, fields: Record<string, any>, image?:
       fd.append(field, { uri, name: safe, type: image.type || 'image/jpeg' } as any);
     }
     const r = await fetch(`${getBaseUrl()}/api/v1/staff/site${url}`, { method: 'POST', body: fd,
-      headers: { Authorization: 'Bearer ' + getToken(), 'X-Requested-With': 'fetch', Accept: 'application/json' } });
+      headers: { ...authHeaders(), 'X-Requested-With': 'fetch', Accept: 'application/json' } });
     let data: any = null;
     try { data = await r.json(); } catch { data = null; }
     if (!r.ok || !data || data.ok === false) return { ok: false, error: (data && data.error) || `Could not save (${r.status}).` } as any;

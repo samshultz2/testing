@@ -611,7 +611,8 @@ export function SetAssessmentsScreen({ navigation, route }: any) {
       const marks = d.marks || {};
       return (
         <>
-          <Head title="Assessments" sub="The parts of each subject's score" />
+          <Head title="Assessments" sub="The parts of each subject's score"
+            right={<ActionMenu items={[{ icon: 'calendar-outline', label: 'A term with its own split', onPress: () => navigation.navigate('TermAssessments', { url: '/settings/assessments/terms' }) }]} />} />
           {banner}
           <View style={[s.card, { paddingVertical: 12 }]}>
             <View style={{ flexDirection: 'row', height: 26, borderRadius: 8, overflow: 'hidden', backgroundColor: '#f1f5f9' }}>

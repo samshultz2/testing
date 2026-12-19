@@ -1,0 +1,807 @@
+import React, { useEffect, useState } from 'react';
+import { Image, Linking, Platform, Pressable, ScrollView, Share, View } from 'react-native';
+import * as DocumentPicker from 'expo-document-picker';
+import * as ImagePicker from 'expo-image-picker';
+import { getViewBranch, setViewBranch } from '../api';
+import { cameraAllowed } from '../camera';
+import { confirm } from '../confirm';
+import { act, canWrite, upload, uploadMany, useSite, withQuery } from '../site';
+import { getWebView } from '../webview';
+import MathList, { canDrawMaths } from '../components/MathList';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../kit';
+import { Button, C, Field, Icon, s, Text } from '../ui';
+import { DateParts } from './students/common';
+import { Line, Pill, useRefocus, useRun } from './admin/HrScreens';
+
+/* The website's remaining stand-alone pages: the Mock JAMB study area (set
+ * work and follow it, topic notes), batch-scanning WAEC/JAMB results,
+ * background tasks, the branch overview with branch switching, dashboard
+ * widgets, the error log, sharing the school's links, per-term assessment
+ * settings and importing teachers into the timetable generator. */
+
+const today = () => new Date().toISOString().slice(0, 10);
+const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : 0);
+
+function Bar({ value, color = C.brand }: { value: number; color?: string }) {
+  return (
+    <View style={{ height: 6, borderRadius: 3, backgroundColor: '#e2e8f0', overflow: 'hidden', marginTop: 6 }}>
+      <View style={{ width: `${Math.max(0, Math.min(100, value))}%`, height: 6, backgroundColor: color }} />
+    </View>
+  );
+}
+
+/* ───────────────────────── Mock JAMB study area ───────────────────────── */
+
+/** Study work set for classes, repeated questions, JAMB novels and the
+ *  students' study page settings. */
+export function StudyAdminScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || '/mock-jamb/study');
+  useRefocus(navigation, p.refresh);
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  const run = useRun(p, notify);
+  const [w, setW] = useState<any>(null);
+  const [nov, setNov] = useState<any>(null);
+  const [set, setSet] = useState<any>(null);
+  useEffect(() => {
+    if (d) setSet({ exam_date: d.exam_date || '', novel: d.novel_chosen || '', leaderboard: !!d.leaderboard, ai: !!d.ai_enabled,
+      ai_model: d.ai_model || '', parent_weekly: !!d.parent_weekly });
+  }, [d]);
+  const edit = canWrite(d, 'mock_jamb_study_edit');
+  const newWork = () => {
+    const sid = Object.keys(d.subjects || {})[0] || '';
+    const classes = d.classes || [];
+    setW({ title: '', subject_id: sid, n: '20', topic: '', year: '', class_id: classes.length ? String(classes[classes.length - 1].id) : '', arm_id: '', due_date: '', note: '' });
+  };
+  const saveWork = async () => { if (await run('/mock-jamb/study/work/new', w)) setW(null); };
+  const saveSettings = () => run('/mock-jamb/study/settings', {
+    exam_date: set.exam_date, novel: set.novel, ai_model: set.ai_model,
+    leaderboard: set.leaderboard ? '1' : '', ai: set.ai ? '1' : '', parent_weekly: set.parent_weekly ? '1' : '' });
+  return (
+    <PageView p={p}>{() => {
+      const works: any[] = d.works || [];
+      const open = works.filter((x) => x.due_date && x.due_date >= today()).length;
+      const days = d.exam_date ? Math.round((new Date(d.exam_date).getTime() - Date.now()) / 86400000) : null;
+      const subj = w ? (d.subjects || {})[w.subject_id] || { topics: [], years: [] } : null;
+      return (
+        <>
+          <Head title="Study area" sub="Set work for a class and follow who finished"
+            right={<ActionMenu items={[
+              { icon: 'book-outline', label: 'Topic notes', onPress: () => navigation.push('StudyNotes', { url: '/mock-jamb/study/notes' }) },
+              { icon: 'flag-outline', label: `Question reports${d.reports_open ? ` (${d.reports_open})` : ''}`, onPress: () => navigation.push('MockReports', { url: '/mock-jamb/bank/reports' }) },
+              { icon: 'library-outline', label: 'Novel PDFs, chapters and questions', onPress: () => navigation.push('MockNovels', { url: '/mock-jamb/novels' }) },
+            ]} />} />
+          {banner}
+          <Tiles items={[
+            { label: 'Study work set', value: works.length, sub: `${open} still open` },
+            { label: 'Questions reported', value: d.reports_open || 0, tone: d.reports_open ? 'bad' : 'good', sub: d.reports_open ? 'waiting for a check' : 'nothing waiting' },
+            { label: 'JAMB date', value: d.exam_date || 'Not set', sub: days != null && days >= 0 ? `${days} days to go` : 'students see a countdown' },
+            { label: 'AI explanations', value: d.ai_enabled && d.ai_ready ? 'On' : 'Off', sub: d.ai_enabled && !d.ai_ready ? 'needs an API key' : undefined },
+          ]} />
+
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4, marginBottom: 8 }}>
+            <Text style={[s.section, { flex: 1, marginTop: 0, marginBottom: 0 }]}>STUDY WORK</Text>
+            {edit && Object.keys(d.subjects || {}).length ? <Button title="Set work" icon="add" kind="soft" onPress={newWork} /> : null}
+          </View>
+          {!works.length ? <Blank icon="list-outline" title="No study work yet" text="Pick a subject, topic and class: every student in the class gets the same questions on their study page, and you see who finished." /> : works.map((x) => {
+            const late = x.due_date && x.due_date < today();
+            return (
+              <Pressable key={x.id} onPress={() => navigation.push('StudyWork', { url: `/mock-jamb/study/work/${x.id}`, name: x.title })} style={s.card}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{x.title || x.name}</Text>
+                  <Text style={{ color: C.ink, fontWeight: '800' }}>{x.finished}/{x.class_size} <Text style={{ color: C.muted, fontWeight: '400', fontSize: 12 }}>finished</Text></Text>
+                </View>
+                <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>
+                  {[x.subject_name, `${(d.cls_names || {})[x.class_id] || ''}${x.arm_id ? ' ' + ((d.arm_names || {})[x.arm_id] || '') : ''}`, `${x.total} questions`].filter(Boolean).join(' · ')}
+                  {x.due_date ? <Text style={{ color: late ? C.bad : C.muted }}> · due {x.due_date}</Text> : null}
+                </Text>
+                <Bar value={pct(x.finished, x.class_size)} />
+              </Pressable>
+            );
+          })}
+
+          <Text style={s.section}>REPEATED QUESTIONS</Text>
+          <View style={s.card}>
+            <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>Finds past questions asked in more than one paper (word for word or reworded), so students see what examiners keep coming back to.</Text>
+            {(d.rep_subjects || []).map(([name, n]: any) => <Line key={name} title={name} right={<Text style={{ color: C.muted }}>{n} repeated</Text>} />)}
+            {d.rep_job && ['queued', 'running'].includes(d.rep_job.status) ? <Text style={{ color: C.brand, marginTop: 6 }}>{d.rep_job.message || 'Working…'}</Text>
+              : d.rep_job?.finished_at ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 6 }}>Last run {String(d.rep_job.finished_at).slice(0, 16).replace('T', ' ')}{d.rep_job.status === 'failed' ? ` — failed: ${d.rep_job.message}` : ''}</Text> : null}
+            {edit ? <Button title={(d.rep_subjects || []).length ? 'Find them again' : 'Find repeated questions'} icon="search" kind="soft" style={{ marginTop: 10 }}
+              disabled={d.rep_job && ['queued', 'running'].includes(d.rep_job.status)} onPress={() => run('/mock-jamb/study/repeats', {})} /> : null}
+          </View>
+
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 16, marginBottom: 8 }}>
+            <Text style={[s.section, { flex: 1, marginTop: 0, marginBottom: 0 }]}>JAMB NOVELS</Text>
+            {edit ? <Button title="Add novel" icon="add" kind="soft" onPress={() => setNov({ title: '', author: '', first: '', last: '', characters: '' })} /> : null}
+          </View>
+          <View style={s.card}>
+            {(d.novel_list || []).map((n: any, i: number) => {
+              const mine = (d.novel_custom || []).includes((n.title || '').toLowerCase());
+              return (
+                <Line key={n.value || n.title} first={!i} title={n.title}
+                  sub={[n.author || 'Author not given', n.years ? `UTME ${n.years}` : '', mine ? 'added by your school' : ''].filter(Boolean).join(' · ')}
+                  right={mine && edit ? <Pressable hitSlop={8} onPress={async () => { if (await confirm(`Remove ${n.title}?`, 'It stops being a JAMB novel for your students.', 'Remove')) run('/mock-jamb/study/novels', { action: 'remove', title: n.title }); }}>
+                    <Icon name="trash-outline" size={18} color={C.bad} /></Pressable> : undefined} />
+              );
+            })}
+          </View>
+
+          <Text style={s.section}>STUDY PAGE SETTINGS</Text>
+          {set ? (
+            <View style={s.card}>
+              <DateParts label="JAMB exam date" value={set.exam_date} onChange={(v: string) => setSet({ ...set, exam_date: v })} fromYear={new Date().getFullYear()} toYear={new Date().getFullYear() + 2} />
+              <Text style={{ color: C.muted, fontSize: 12, marginBottom: 8 }}>Students see a countdown, and their daily mix grows in the last 60 and 30 days.</Text>
+              <Select label="Novel to study" value={set.novel} blank={`Automatic${d.novel_auto ? ` (now ${String(d.novel_auto).split(' — ')[0]})` : ''}`}
+                options={(d.novel_titles || []).map(([t, n]: any) => ({ value: t, label: `${String(t).split(' — ')[0]} (${n})` }))} onChange={(v) => setSet({ ...set, novel: v })} />
+              <Check label="Weekly class leaderboard" sub="Ranks each class by effort this week, not marks. Names show as first name and initial." value={set.leaderboard} onChange={(v) => setSet({ ...set, leaderboard: v })} />
+              <Check label={'AI "why?" explanations'} sub={`Written once by Claude for each question and saved for every student.${d.ai_enabled && !d.ai_ready ? ' Needs the Anthropic API key in Settings.' : ''}`} value={set.ai} onChange={(v) => setSet({ ...set, ai: v })} />
+              {set.ai ? <Select label="Model for explanations" value={set.ai_model} options={(d.ai_models || []).map(([k, l]: any) => ({ value: k, label: l }))} onChange={(v) => setSet({ ...set, ai_model: v })} /> : null}
+              <Check label="Weekly summary to parents" sub="Every Sunday: days studied, questions answered, accuracy, weakest subject. Needs email sending set up." value={set.parent_weekly} onChange={(v) => setSet({ ...set, parent_weekly: v })} />
+              {edit ? <Button title="Save settings" icon="checkmark" style={{ marginTop: 8 }} onPress={saveSettings} /> : null}
+            </View>
+          ) : null}
+
+          <Sheet open={!!w} title="Set study work" onClose={() => setW(null)}>
+            {w ? (
+              <>
+                <Field label="Title" value={w.title} onChangeText={(v: string) => setW({ ...w, title: v })} placeholder="e.g. Quadratic equations — before Friday" />
+                <Select label="Subject" value={w.subject_id} options={Object.entries(d.subjects || {}).map(([k, v]: any) => ({ value: k, label: v.name }))} onChange={(v) => setW({ ...w, subject_id: v, topic: '', year: '' })} />
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  <Select style={{ flex: 1 }} label="Topic" value={w.topic} blank="Any topic" options={(subj.topics || []).map((t: string) => ({ value: t, label: t }))} onChange={(v) => setW({ ...w, topic: v })} />
+                  <Select style={{ flex: 1 }} label="Year" value={w.year} blank="Any year" options={(subj.years || []).map((t: string) => ({ value: t, label: t }))} onChange={(v) => setW({ ...w, year: v })} />
+                </View>
+                <Text style={s.label}>Questions</Text>
+                <Seg value={w.n} options={(d.work_sizes || [10, 20, 30, 40]).map((n: number) => ({ value: String(n), label: String(n) }))} onChange={(v) => setW({ ...w, n: v })} />
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  <Select style={{ flex: 1 }} label="Class" value={w.class_id} options={(d.classes || []).map((c: any) => ({ value: String(c.id), label: c.name }))} onChange={(v) => setW({ ...w, class_id: v })} />
+                  <Select style={{ flex: 1 }} label="Arm" value={w.arm_id} blank="Every arm" options={(d.arms || []).map((a: any) => ({ value: String(a.id), label: a.name }))} onChange={(v) => setW({ ...w, arm_id: v })} />
+                </View>
+                <DateParts label="Due (optional)" value={w.due_date} onChange={(v: string) => setW({ ...w, due_date: v })} fromYear={new Date().getFullYear()} toYear={new Date().getFullYear() + 1} />
+                <Field label="Note to students (optional)" value={w.note} onChangeText={(v: string) => setW({ ...w, note: v })} />
+                <Button title="Set work" icon="paper-plane" disabled={!w.title.trim() || !w.class_id} onPress={saveWork} />
+              </>
+            ) : null}
+          </Sheet>
+
+          <Sheet open={!!nov} title="Add a JAMB novel" onClose={() => setNov(null)}>
+            {nov ? (
+              <>
+                <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>It becomes the novel for those UTME years everywhere: novel practice, new mock papers and question tagging.</Text>
+                <Field label="Title" value={nov.title} onChangeText={(v: string) => setNov({ ...nov, title: v })} />
+                <Field label="Author" value={nov.author} onChangeText={(v: string) => setNov({ ...nov, author: v })} />
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  <View style={{ flex: 1 }}><Field label="First UTME year" value={nov.first} keyboardType="number-pad" onChangeText={(v: string) => setNov({ ...nov, first: v.replace(/\D/g, '') })} /></View>
+                  <View style={{ flex: 1 }}><Field label="Last UTME year" value={nov.last} keyboardType="number-pad" onChangeText={(v: string) => setNov({ ...nov, last: v.replace(/\D/g, '') })} placeholder="If known" /></View>
+                </View>
+                <Field label="Main characters (optional)" value={nov.characters} onChangeText={(v: string) => setNov({ ...nov, characters: v })} placeholder="e.g. Bepo, Ibidun" />
+                <Button title="Add novel" icon="add" disabled={!nov.title.trim()} onPress={async () => { if (await run('/mock-jamb/study/novels', nov)) setNov(null); }} />
+              </>
+            ) : null}
+          </Sheet>
+        </>
+      );
+    }}</PageView>
+  );
+}
+
+/** One piece of study work: who finished, their marks, the class's weakest topics. */
+export function StudyWorkScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url);
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  const [q, setQ] = useState('');
+  const del = async () => {
+    if (!(await confirm('Remove this study work?', "Students no longer see it, and their marks on it go.", 'Remove'))) return;
+    const r = await act(`/mock-jamb/study/work/${d.a.id}/delete`, {});
+    if (r.ok) navigation.goBack(); else notify('error', r.error);
+  };
+  return (
+    <PageView p={p}>{() => {
+      const a = d.a || {}, pr = d.prog || {};
+      const rows = (pr.rows || []).filter((r: any) => !q.trim() || r.student.name.toLowerCase().includes(q.trim().toLowerCase()));
+      return (
+        <>
+          <Head title={a.title || route.params?.name} sub={[a.subject_name, `${d.cls?.name || ''}${d.arm ? ' ' + d.arm.name : ''}`, `${a.total} questions`, a.due_date ? `due ${a.due_date}` : ''].filter(Boolean).join(' · ')}
+            right={canWrite(d, 'mock_jamb_study_edit') ? <ActionMenu items={[{ icon: 'trash-outline', label: 'Remove this work', danger: true, onPress: del }]} /> : undefined} />
+          {banner}
+          {a.note ? <Banner tone="info" text={a.note} /> : null}
+          <Tiles items={[
+            { label: 'Finished', value: `${pr.done || 0}/${pr.total || 0}`, sub: `${pct(pr.done || 0, pr.total || 0)}% of the class` },
+            { label: 'Class average', value: pr.average != null ? `${pr.average}%` : '—', tone: pr.average == null ? '' : pr.average >= 50 ? 'good' : 'bad' },
+          ]} />
+          {(pr.topics || []).length ? (
+            <>
+              <Text style={s.section}>HARDEST TOPICS</Text>
+              <View style={s.card}>
+                {pr.topics.map((t: any, i: number) => (
+                  <View key={t.topic} style={{ paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
+                    <View style={{ flexDirection: 'row' }}>
+                      <Text style={{ flex: 1, color: C.ink }}>{t.topic}</Text>
+                      <Text style={{ color: t.accuracy >= 50 ? C.good : C.bad, fontWeight: '700' }}>{t.accuracy}%</Text>
+                    </View>
+                    <Text style={{ color: C.muted, fontSize: 12 }}>{t.answers} answers</Text>
+                    <Bar value={t.accuracy} color={t.accuracy >= 50 ? C.good : C.bad} />
+                  </View>
+                ))}
+              </View>
+            </>
+          ) : null}
+          <Text style={s.section}>STUDENTS</Text>
+          <Search value={q} onChange={setQ} placeholder="Find a student" />
+          <View style={s.card}>
+            {!rows.length ? <Text style={{ color: C.muted }}>No students.</Text> : rows.map((r: any, i: number) => (
+              <Line key={r.student.id} first={!i} title={r.student.name} sub={[r.student.student_id, r.class_name].filter(Boolean).join(' · ')}
+                right={r.pct != null ? <Pill text={`${r.pct}%`} tint={r.pct >= 50 ? 'green' : 'rose'} />
+                  : <Pill text={r.result ? 'Started' : 'Not started'} tint={r.result ? 'amber' : 'slate'} />} />
+            ))}
+          </View>
+        </>
+      );
+    }}</PageView>
+  );
+}
+
+/** Lesson notes for each topic of a subject: written by Claude as drafts,
+ *  checked and published by staff. */
+export function StudyNotesScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || '/mock-jamb/study/notes');
+  useRefocus(navigation, p.refresh);
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  const run = useRun(p, notify);
+  const [q, setQ] = useState('');
+  const [f, setF] = useState<'all' | 'none' | 'draft' | 'published'>('all');
+  const busy = d?.job && ['queued', 'running'].includes(d.job.status);
+  useEffect(() => {
+    if (!busy) return;
+    const t = setTimeout(() => p.refresh(), 6000);
+    return () => clearTimeout(t);
+  }, [busy, d]);
+  return (
+    <PageView p={p}>{() => {
+      const rows = (d.rows || []).filter((r: any) => {
+        const st = r.note ? (r.note.status === 'published' ? 'published' : r.note.body ? 'draft' : 'none') : 'none';
+        return (f === 'all' || f === st) && (!q.trim() || r.topic.toLowerCase().includes(q.trim().toLowerCase()));
+      });
+      const sid = d.subject?.id;
+      const missing = (d.rows || []).filter((r: any) => !r.note || !r.note.body).length;
+      return (
+        <>
+          <Head title="Topic notes" sub="Short lessons students read before practising a topic" />
+          {banner}
+          <Select label="Subject" value={sid ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v })} />
+          <Tiles items={[
+            { label: 'Topics', value: (d.rows || []).length },
+            { label: 'Published', value: d.published || 0, tone: 'good' },
+            { label: 'Drafts to check', value: d.drafts || 0, tone: d.drafts ? 'bad' : '' },
+          ]} />
+          {busy ? <Banner tone="info" text={d.job.message || 'Writing notes… each topic appears as a draft for you to check.'} /> : null}
+          {!d.ai_ready ? <Banner tone="warn" text="Notes are written by Claude: add the Anthropic API key in Settings first. You can still write or edit notes yourself." /> : null}
+          {d.ai_ready && sid && missing && canWrite(d, 'mock_jamb_study_edit') ? (
+            <Button title={`Write notes for the ${missing} topic${missing === 1 ? '' : 's'} without them`} icon="sparkles-outline" kind="soft" disabled={busy} style={{ marginBottom: 12 }}
+              onPress={async () => { if (await confirm('Write the missing notes?', 'Claude writes a draft for each topic in the background. You check and publish each one.', 'Write')) run('/mock-jamb/study/notes/write', { subject_id: sid }); }} />
+          ) : null}
+          <Seg value={f} onChange={setF} options={[{ value: 'all', label: 'All' }, { value: 'none', label: 'None' }, { value: 'draft', label: 'Drafts' }, { value: 'published', label: 'Live' }]} />
+          <Search value={q} onChange={setQ} placeholder="Find a topic" />
+          <View style={s.card}>
+            {!rows.length ? <Text style={{ color: C.muted }}>No topics here.</Text> : rows.map((r: any, i: number) => {
+              const n = r.note;
+              const st = n ? (n.status === 'published' ? 'Published' : n.body ? 'Draft' : 'Empty') : 'No notes';
+              return (
+                <Line key={r.topic} first={!i} title={r.topic} sub={`${r.count} question${r.count === 1 ? '' : 's'}${r.outdated ? ' · more questions since the notes were written' : ''}`}
+                  onPress={n ? () => navigation.push('StudyNote', { url: `/mock-jamb/study/notes/${n.id}`, name: r.topic })
+                    : d.ai_ready && canWrite(d, 'mock_jamb_study_edit') ? async () => { if (await confirm(`Write notes for ${r.topic}?`, 'Claude writes a draft from its questions. It takes about a minute.', 'Write')) run('/mock-jamb/study/notes/write', { subject_id: sid, topic: r.topic }); } : undefined}
+                  right={<Pill text={st} tint={st === 'Published' ? 'green' : st === 'Draft' ? 'amber' : 'slate'} />} />
+              );
+            })}
+          </View>
+        </>
+      );
+    }}</PageView>
+  );
+}
+
+/** One topic's notes: read them as students will, edit, publish. */
+export function StudyNoteScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url);
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  const [body, setBody] = useState<string | null>(null);
+  const [tab, setTab] = useState<'read' | 'edit'>('read');
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { if (d) setBody(d.note?.body || ''); }, [d]);
+  const save = async (action: string) => {
+    if (action === 'delete' && !(await confirm('Delete these notes?', 'Students stop seeing them. Claude can write them again later.', 'Delete'))) return;
+    setBusy(true);
+    const r = await act(`/mock-jamb/study/notes/${d.note.id}`, { action, body: body ?? '' });
+    setBusy(false);
+    if (!r.ok) { notify('error', r.error); return; }
+    if (action === 'delete') { navigation.goBack(); return; }
+    notify('success', r.message || 'Saved.'); p.refresh();
+  };
+  const edit = canWrite(d, 'mock_jamb_study_edit');
+  return (
+    <PageView p={p} footer={() => edit && d?.note ? (
+      <SaveBar text={d.note.status === 'published' ? 'Published' : 'Draft'} sub={d.note.status === 'published' ? 'Students can read it' : 'Students can’t see it yet'}>
+        {body !== (d.note.body || '') ? <Button title="Save" kind="soft" busy={busy} onPress={() => save('save')} style={{ minHeight: 46, marginRight: 8 }} /> : null}
+        {d.note.status === 'published'
+          ? <Button title="Unpublish" kind="ghost" busy={busy} onPress={() => save('unpublish')} style={{ minHeight: 46 }} />
+          : <Button title="Publish" icon="checkmark" busy={busy} disabled={!(body || '').trim()} onPress={() => save('publish')} style={{ minHeight: 46 }} />}
+      </SaveBar>
+    ) : null}>{() => (
+      <>
+        <Head title={d.note?.topic || route.params?.name} sub={`${d.subject?.name || ''} · ${d.count} question${d.count === 1 ? '' : 's'}`}
+          right={edit ? <ActionMenu items={[{ icon: 'trash-outline', label: 'Delete these notes', danger: true, onPress: () => save('delete') }]} /> : undefined} />
+        {banner}
+        {d.outdated ? <Banner tone="warn" text="More questions were added since these notes were written — check they still cover them." /> : null}
+        {edit ? <Seg value={tab} onChange={setTab} options={[{ value: 'read', label: 'As students see it' }, { value: 'edit', label: 'Edit' }]} /> : null}
+        {tab === 'edit' && edit ? (
+          <>
+            <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 6 }}>Markdown: ## for headings, - for lists, **bold**, and maths between $…$. Save, then check it on the other tab.</Text>
+            <Field label="Notes" value={body ?? ''} onChangeText={setBody} multiline style={{ minHeight: 320, textAlignVertical: 'top' }} />
+          </>
+        ) : canDrawMaths() ? (
+          <MathList items={[{ id: 1, num: '', html: d.html || '<p><i>No notes yet.</i></p>', options: [] }]} />
+        ) : <View style={s.card}><Text style={{ color: C.ink }}>{d.note?.body || 'No notes yet.'}</Text></View>}
+      </>
+    )}</PageView>
+  );
+}
+
+/* ───────────────────────── Batch result scan ───────────────────────── */
+
+/** Several WAEC or JAMB result slips at once: each is read, matched to its
+ *  student, checked here and saved. */
+export function ScanBatchScreen({ route }: any) {
+  const p = useSite(route.params?.url || '/results/scan/batch');
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  const [exam, setExam] = useState<'waec' | 'jamb'>(route.params?.exam === 'jamb' ? 'jamb' : 'waec');
+  const [busy, setBusy] = useState(false);
+  const [rev, setRev] = useState<any>(null);
+  const [rows, setRows] = useState<any[]>([]);
+  const send = async (files: any[]) => {
+    if (!files.length) return;
+    setBusy(true);
+    const r = await uploadMany('/results/scan/batch', files, { exam }, 'result_images');
+    setBusy(false);
+    if (!r.ok) { notify('error', r.error); return; }
+    setRev(r);
+    const yr = String(r.current_year || new Date().getFullYear());
+    setRows((r.items || []).map((it: any) => ({ include: !it.error && !!it.matched_id, student_id: it.matched_id ? String(it.matched_id) : '', year: yr })));
+  };
+  const pickFiles = async () => {
+    const r = await DocumentPicker.getDocumentAsync({ type: ['image/*', 'application/pdf'], multiple: true, copyToCacheDirectory: true });
+    if (r.canceled) return;
+    send((r.assets || []).slice(0, 20).map((a: any) => ({ uri: a.uri, name: a.name, mimeType: a.mimeType, file: a.file })));
+  };
+  const shoot = async () => {
+    if (!(await cameraAllowed('photograph the result slips'))) return;
+    const r = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.85 });
+    if (r.canceled || !r.assets?.[0]) return;
+    const a: any = r.assets[0];
+    send([{ uri: a.uri, name: a.fileName || 'result.jpg', mimeType: a.mimeType || 'image/jpeg', file: a.file }]);
+  };
+  const save = async () => {
+    const fields: any = { action: 'save', exam, count: rev.items.length };
+    rev.items.forEach((it: any, i: number) => {
+      const r = rows[i];
+      if (r.include) fields[`include_${i}`] = '1';
+      fields[`student_id_${i}`] = r.student_id; fields[`year_${i}`] = r.year; fields[`data_${i}`] = it.data_json || '{}';
+    });
+    setBusy(true);
+    const r = await act('/results/scan/batch', fields);
+    setBusy(false);
+    if (r.ok) { notify('success', r.message || 'Results saved.'); setRev(null); setRows([]); } else notify('error', r.error);
+  };
+  const n = rows.filter((r) => r.include && r.student_id).length;
+  return (
+    <PageView p={p} footer={() => rev ? (
+      <SaveBar text={`${n} result${n === 1 ? '' : 's'} to save`} sub="Ticked slips with a student">
+        <Button title="Save" icon="checkmark" busy={busy} disabled={!n} onPress={save} style={{ minHeight: 46 }} />
+      </SaveBar>
+    ) : null}>{() => (
+      <>
+        <Head title="Scan results in a batch" sub="Up to 20 slips: each is read and matched to its student" />
+        {banner}
+        {!rev ? (
+          <>
+            <Seg value={exam} onChange={setExam} options={[{ value: 'waec', label: 'WAEC' }, { value: 'jamb', label: 'JAMB' }]} />
+            <View style={s.card}>
+              <Text style={{ color: C.muted, marginBottom: 10 }}>Choose photos or PDFs of the {exam === 'jamb' ? 'JAMB result slips' : 'WAEC result printouts'} — one student each. You check every match before anything is saved.</Text>
+              <Button title={busy ? 'Reading the slips…' : 'Choose files'} icon="images-outline" busy={busy} onPress={pickFiles} />
+              <Button title="Take a photo" icon="camera-outline" kind="ghost" disabled={busy} style={{ marginTop: 8 }} onPress={shoot} />
+            </View>
+          </>
+        ) : (
+          <>
+            <Banner tone="info" text={`${rev.items.length} slip${rev.items.length === 1 ? '' : 's'} read. Check each student and year, untick any that are wrong, then save.`} />
+            {rev.items.map((it: any, i: number) => {
+              const r = rows[i] || {};
+              const set = (k: string, v: any) => setRows(rows.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
+              const ps = it.parsed || {};
+              return (
+                <View key={i} style={[s.card, r.include && { borderWidth: 2, borderColor: C.brand }]}>
+                  <Check label={it.filename} sub={it.error || (ps.name ? `Name on slip: ${ps.name}` : 'No name read')} value={!!r.include} onChange={(v) => set('include', v)} />
+                  {it.error ? null : (
+                    <>
+                      {it.score != null ? <Text style={{ color: it.score >= 80 ? C.good : C.warn, fontSize: 12.5, marginBottom: 6 }}>{it.matched_name ? `Matched to ${it.matched_name} (${Math.round(it.score)}% alike)` : 'No student matched — choose one'}</Text> : null}
+                      <View style={{ flexDirection: 'row', gap: 8 }}>
+                        <Select style={{ flex: 2 }} label="Student" value={r.student_id} options={(rev.students || []).map((st: any) => ({ value: String(st.id), label: `${st.name} · ${st.student_id}` }))} onChange={(v) => set('student_id', v)} />
+                        <View style={{ flex: 1 }}><Field label="Year" value={r.year} keyboardType="number-pad" onChangeText={(v: string) => set('year', v.replace(/\D/g, ''))} /></View>
+                      </View>
+                      <Text style={{ color: C.muted, fontSize: 12.5 }}>
+                        {(ps.subjects || []).map((x: any) => `${x.subject} ${exam === 'jamb' ? x.score ?? '' : x.grade ?? ''}`).join(' · ') || 'No subjects read'}
+                        {exam === 'jamb' && ps.total_score ? ` · total ${ps.total_score}` : ''}</Text>
+                    </>
+                  )}
+                </View>
+              );
+            })}
+            <Button title="Start again" kind="ghost" icon="refresh" onPress={() => { setRev(null); setRows([]); }} />
+          </>
+        )}
+      </>
+    )}</PageView>
+  );
+}
+
+/* ───────────────────────── Background tasks ───────────────────────── */
+
+const JOB_TINT: Record<string, any> = { queued: 'slate', running: 'sky', done: 'green', finished: 'green', failed: 'rose', cancelled: 'slate' };
+
+/** Long jobs (imports, report cards, AI tagging…) and how far each has got. */
+export function TasksScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || '/results/tasks');
+  useRefocus(navigation, p.refresh);
+  const d = p.data;
+  const live = (d?.jobs || []).some((j: any) => ['queued', 'running'].includes(j.status));
+  useEffect(() => {
+    if (!live) return;
+    const t = setTimeout(() => p.refresh(), 5000);
+    return () => clearTimeout(t);
+  }, [live, d]);
+  return (
+    <PageView p={p}>{() => (
+      <>
+        <Head title="Background tasks" sub={d.async_on ? 'Long jobs run here while you carry on' : 'Long jobs run straight away on this server'} />
+        {!(d.jobs || []).length ? <Blank icon="hourglass-outline" title="No tasks yet" text="Big imports and batch jobs show here with their progress." /> : d.jobs.map((j: any) => (
+          <View key={j.id} style={s.card}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{String(j.kind || '').replace(/_/g, ' ').replace(/^./, (c: string) => c.toUpperCase())}</Text>
+              <Pill text={j.status} tint={JOB_TINT[j.status] || 'slate'} />
+            </View>
+            <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>
+              {[j.created_by, j.created_at ? String(j.created_at).slice(0, 16).replace('T', ' ') : '', j.total ? `${j.progress || 0} of ${j.total}` : ''].filter(Boolean).join(' · ')}</Text>
+            {j.total ? <Bar value={pct(j.progress || 0, j.total)} color={j.status === 'failed' ? C.bad : C.brand} /> : null}
+            {j.message ? <Text style={{ color: j.status === 'failed' ? C.bad : C.slate, fontSize: 12.5, marginTop: 6 }}>{j.message}</Text> : null}
+          </View>
+        ))}
+      </>
+    )}</PageView>
+  );
+}
+
+/* ───────────────────────── Branches ───────────────────────── */
+
+/** Every branch side by side for central staff, and which one the app shows. */
+export function BranchOverviewScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || '/branch-overview');
+  const d = p.data;
+  const [viewing, setViewing] = useState(getViewBranch());
+  const pick = async (id: any, name: string) => {
+    await setViewBranch(id);
+    setViewing(id ? String(id) : '');
+    navigation.reset({ index: 0, routes: [{ name: 'Main' }] });
+    void name;
+  };
+  return (
+    <PageView p={p}>{() => {
+      const rows: any[] = d.rows || [];
+      const t = d.totals || {};
+      const cur = rows.find((r) => String(r.branch.id) === viewing);
+      return (
+        <>
+          <Head title="Branch overview" sub={`${d.active_term?.name || ''}${d.year_label ? ` · exams ${d.year_label}` : ''}`} />
+          <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }]}>
+            <Icon name="git-branch-outline" size={22} color={C.brand} style={{ marginRight: 10 }} />
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: C.muted, fontSize: 12 }}>The app is showing</Text>
+              <Text style={{ color: C.ink, fontWeight: '700' }}>{cur ? cur.branch.name : 'All branches'}</Text>
+            </View>
+            {viewing ? <Button title="All branches" kind="soft" onPress={() => pick(null, 'All')} /> : null}
+          </View>
+          {(d.years || []).length > 1 ? (
+            <Select label="Exam year" value={d.year ?? ''} options={(d.years || []).map((y: any) => (Array.isArray(y) ? { value: y[0], label: y[1] } : { value: y, label: String(y) }))} onChange={(v) => p.go({ year: v })} />
+          ) : null}
+          <Tiles items={[
+            { label: 'Students', value: t.students ?? 0, sub: `${t.staff ?? 0} staff` },
+            { label: 'Fees collected', value: `₦${Math.round(t.collected || 0).toLocaleString()}` },
+            { label: 'WAEC 5 credits', value: t.waec ? `${pct(t.waec_pass || 0, t.waec)}%` : '—', sub: t.waec ? `${t.waec_pass}/${t.waec} with English & Maths` : undefined },
+            { label: 'JAMB average', value: t.jamb_avg ?? '—', sub: t.jamb ? `${t.jamb} candidates` : undefined },
+          ]} />
+          {rows.map((r) => {
+            const on = String(r.branch.id) === viewing;
+            return (
+              <View key={r.branch.id} style={[s.card, on && { borderWidth: 2, borderColor: C.brand }]}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
+                  <Text style={{ flex: 1, color: C.ink, fontWeight: '800', fontSize: 16 }}>{r.branch.name}{r.branch.code ? <Text style={{ color: C.muted, fontWeight: '400' }}> · {r.branch.code}</Text> : null}</Text>
+                  {on ? <Pill text="Showing" tint="indigo" /> : <Button title="View" kind="soft" onPress={() => pick(r.branch.id, r.branch.name)} />}
+                </View>
+                {[
+                  ['Students', r.students, `${r.staff} staff${r.ratio ? ` · ${r.ratio} per staff` : ''}`],
+                  ['Fees this term', `₦${Math.round(r.collected || 0).toLocaleString()}`, ''],
+                  ['Shop sales', `₦${Math.round(r.sales || 0).toLocaleString()}`, d.sales_period ? 'this term' : 'all time'],
+                  ['WAEC', r.waec ? `${r.waec_rate}%` : '—', r.waec ? `${r.waec_pass}/${r.waec} with 5 credits` : 'no results'],
+                  ['JAMB', r.jamb_avg ?? '—', r.jamb ? `average of ${r.jamb}` : 'no results'],
+                ].map(([k, v, sub]: any, i) => (
+                  <View key={k} style={{ flexDirection: 'row', paddingVertical: 5, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
+                    <Text style={{ flex: 1, color: C.slate }}>{k}</Text>
+                    <Text style={{ color: C.ink, fontWeight: '700' }}>{v}</Text>
+                    {sub ? <Text style={{ color: C.muted, fontSize: 12, marginLeft: 8, width: 130, textAlign: 'right' }}>{sub}</Text> : null}
+                  </View>
+                ))}
+              </View>
+            );
+          })}
+        </>
+      );
+    }}</PageView>
+  );
+}
+
+/* ───────────────────────── Dashboard widgets ───────────────────────── */
+
+/** Which blocks the website dashboard shows for you. */
+export function DashboardCustomizeScreen({ route }: any) {
+  const p = useSite(route.params?.url || '/dashboard/customize');
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  const [on, setOn] = useState<string[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { if (d) setOn(d.enabled || []); }, [d]);
+  const save = async () => {
+    const fields: any = {};
+    (on || []).forEach((k) => { fields[`w_${k}`] = 'on'; });
+    setBusy(true);
+    const r = await act('/dashboard/customize', fields);
+    setBusy(false);
+    if (r.ok) notify('success', 'Dashboard updated.'); else notify('error', r.error);
+  };
+  return (
+    <PageView p={p} footer={() => on ? (
+      <SaveBar text={`${on.length} block${on.length === 1 ? '' : 's'} shown`}><Button title="Save" icon="checkmark" busy={busy} onPress={save} style={{ minHeight: 46 }} /></SaveBar>
+    ) : null}>{() => {
+      const groups: Record<string, any[]> = {};
+      (d.widgets || []).forEach((w: any) => { (groups[w[2]] = groups[w[2]] || []).push(w); });
+      return (
+        <>
+          <Head title="Dashboard blocks" sub="What your website dashboard shows" />
+          {banner}
+          {Object.entries(groups).map(([g, ws]) => (
+            <View key={g}>
+              <Text style={s.section}>{g.toUpperCase()}</Text>
+              <View style={s.card}>
+                {ws.map(([k, label]: any) => (
+                  <Check key={k} label={label} value={!!on?.includes(k)} onChange={(v) => setOn(v ? [...(on || []), k] : (on || []).filter((x) => x !== k))} />
+                ))}
+              </View>
+            </View>
+          ))}
+        </>
+      );
+    }}</PageView>
+  );
+}
+
+/* ───────────────────────── Error log ───────────────────────── */
+
+/** What went wrong on the server and in browsers lately, repeats grouped. */
+export function ErrorLogScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || '/error-log');
+  useRefocus(navigation, p.refresh);
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  const run = useRun(p, notify);
+  const [kind, setKind] = useState<'all' | 'server' | 'client'>('all');
+  const [open, setOpen] = useState<any>(null);
+  return (
+    <PageView p={p}>{() => {
+      const sm = d.summary || {};
+      const groups = (d.groups || []).filter((g: any) => kind === 'all' || (kind === 'server' ? g.e.kind === 'server' : g.e.kind !== 'server'));
+      return (
+        <>
+          <Head title="Error log" sub="Newest first; repeats of one problem grouped"
+            right={sm.total ? <ActionMenu items={[{ icon: 'trash-outline', label: 'Clear the log', danger: true, onPress: async () => { if (await confirm('Clear the error log?', 'The list starts empty again.', 'Clear')) run('/error-log/clear', {}); } }]} /> : undefined} />
+          {banner}
+          <Tiles items={[
+            { label: 'Last 24 hours', value: sm.day ?? 0, tone: sm.day ? 'bad' : 'good' },
+            { label: 'Different problems', value: sm.distinct ?? 0 },
+            { label: 'Server', value: sm.server ?? 0 },
+            { label: 'Browsers and apps', value: sm.client ?? 0 },
+          ]} />
+          <Seg value={kind} onChange={setKind} options={[{ value: 'all', label: 'All' }, { value: 'server', label: 'Server' }, { value: 'client', label: 'Browsers' }]} />
+          {!groups.length ? <Blank icon="checkmark-circle-outline" title="No errors" text="Nothing has gone wrong lately." /> : groups.map((g: any, i: number) => (
+            <Pressable key={i} onPress={() => setOpen(g)} style={[s.card, { borderLeftWidth: 4, borderLeftColor: g.e.ts >= d.day_cutoff ? C.bad : C.line }]}>
+              <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
+                <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }} numberOfLines={2}>{g.e.message}</Text>
+                {g.count > 1 ? <Badge text={`×${g.count}`} tint="rose" /> : null}
+              </View>
+              <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }} numberOfLines={1}>{[g.e.kind, g.e.where, g.e.ts].filter(Boolean).join(' · ')}</Text>
+            </Pressable>
+          ))}
+          <Sheet open={!!open} title="Error" onClose={() => setOpen(null)}>
+            {open ? (
+              <>
+                <Text style={{ color: C.ink, fontWeight: '700', marginBottom: 6 }}>{open.e.message}</Text>
+                <Text style={{ color: C.muted, fontSize: 12.5 }}>{open.e.kind} · {open.e.where}</Text>
+                <Text style={{ color: C.muted, fontSize: 12.5 }}>{open.count > 1 ? `${open.count} times, first ${open.first}, last ${open.e.ts}` : open.e.ts}</Text>
+                <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>Who: {(open.users || []).filter(Boolean).join(', ') || '—'}</Text>
+                {open.e.detail ? (
+                  <ScrollView horizontal style={{ backgroundColor: '#0f172a', borderRadius: 10, padding: 10, maxHeight: 360 }}>
+                    <Text style={{ color: '#e2e8f0', fontSize: 11.5, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' }}>{open.e.detail}</Text>
+                  </ScrollView>
+                ) : null}
+                <Button title="Share" icon="share-outline" kind="ghost" style={{ marginTop: 10 }}
+                  onPress={() => Share.share({ message: `${open.e.message}\n${open.e.where}\n${open.e.ts}\n\n${open.e.detail || ''}` })} />
+              </>
+            ) : null}
+          </Sheet>
+        </>
+      );
+    }}</PageView>
+  );
+}
+
+/* ───────────────────────── Share the school's links ───────────────────────── */
+
+/** The school's web address as a QR code, and each sign-in page to send. */
+export function ShareAppScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || '/share');
+  const d = p.data;
+  const WebView = getWebView();
+  return (
+    <PageView p={p}>{() => (
+      <>
+        <Head title="Share" sub="Point staff, parents and students to the right page" />
+        <View style={[s.card, { alignItems: 'center' }]}>
+          {d.qr_svg ? (
+            Platform.OS === 'web'
+              ? <Image source={{ uri: 'data:image/svg+xml;utf8,' + encodeURIComponent(d.qr_svg) }} style={{ width: 240, height: 240 }} resizeMode="contain" />
+              : WebView ? <View style={{ width: 240, height: 240 }}><WebView originWhitelist={['*']} scrollEnabled={false} style={{ backgroundColor: '#fff' }}
+                source={{ html: `<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#fff">${d.qr_svg.replace(/<\?xml[^>]*>/, '')}</body></html>` }} /></View> : null
+          ) : null}
+          <Text style={{ color: C.ink, fontWeight: '700', marginTop: 10 }}>{d.share_url}</Text>
+          <Text style={{ color: C.muted, fontSize: 12.5, textAlign: 'center', marginTop: 4 }}>Scan with a phone camera to open the school’s site.</Text>
+          <Button title="Share the link" icon="share-social-outline" style={{ marginTop: 12, alignSelf: 'stretch' }} onPress={() => Share.share({ message: d.share_url })} />
+        </View>
+        <Text style={s.section}>SIGN-IN PAGES</Text>
+        <View style={s.card}>
+          {(d.portals || []).map((x: any, i: number) => (
+            <Line key={x.url} first={!i} title={x.title} sub={`${x.sub} · ${x.url}`}
+              right={<View style={{ flexDirection: 'row', gap: 14 }}>
+                <Pressable hitSlop={8} accessibilityLabel={`Share ${x.title}`} onPress={() => Share.share({ message: `${x.title}: ${x.url}` })}><Icon name="share-outline" size={19} color={C.brand} /></Pressable>
+                <Pressable hitSlop={8} accessibilityLabel={`Open ${x.title}`} onPress={() => Linking.openURL(x.url).catch(() => {})}><Icon name="open-outline" size={19} color={C.slate} /></Pressable>
+              </View>} />
+          ))}
+        </View>
+      </>
+    )}</PageView>
+  );
+}
+
+/* ───────────────────────── Per-term assessment settings ───────────────────────── */
+
+/** Which terms use their own maximum marks for each assessment. */
+export function TermAssessmentsScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || '/settings/assessments/terms');
+  useRefocus(navigation, p.refresh);
+  const d = p.data;
+  return (
+    <PageView p={p}>{() => (
+      <>
+        <Head title="Assessments by term" sub={`Normal split: ${(d.default || []).map((x: any) => `${x.name} ${x.max}`).join(' · ')} = ${d.default_total}`} />
+        <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 10 }}>Give a term its own maximum marks (e.g. no mid-term test in third term). Every other term keeps the normal split.</Text>
+        {(d.groups || []).map((g: any) => (
+          <View key={g.session?.id ?? 'x'}>
+            <Text style={s.section}>{(g.session?.name || 'Session').toUpperCase()}</Text>
+            <View style={s.card}>
+              {g.rows.map((r: any, i: number) => (
+                <Line key={r.term.id} first={!i} title={r.term.name} sub={`${r.parts.map((x: any) => `${x.name} ${x.max}`).join(' · ')} = ${r.total}`}
+                  onPress={() => navigation.push('TermAssessment', { url: `/settings/assessments/terms/${r.term.id}`, name: r.term.name })}
+                  right={<Pill text={r.custom ? 'Own split' : 'Normal'} tint={r.custom ? 'violet' : 'slate'} />} />
+              ))}
+            </View>
+          </View>
+        ))}
+      </>
+    )}</PageView>
+  );
+}
+
+export function TermAssessmentScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url);
+  const d = p.data;
+  const { notify, banner } = useNotice();
+  const [vals, setVals] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+  const [copy, setCopy] = useState('');
+  useEffect(() => { if (d) setVals(Object.fromEntries((d.items || []).map((i: any) => [String(i.at.id), String(i.max ?? 0)]))); }, [d]);
+  const total = Object.values(vals).reduce((a, v) => a + (Number(v) || 0), 0);
+  const tid = d?.term?.id;
+  const go = async (url: string, fields: any, back = false) => {
+    setBusy(true);
+    const r = await act(url, fields);
+    setBusy(false);
+    if (!r.ok) { notify('error', r.error); return; }
+    if (back) navigation.goBack(); else { notify('success', r.message || 'Saved.'); p.refresh(); }
+  };
+  const editable = canWrite(d);
+  return (
+    <PageView p={p} footer={() => editable && d ? (
+      <SaveBar text={`Total ${total}`} sub={total === 100 ? 'Adds up to 100' : 'Usually 100 — check the split'}>
+        <Button title="Save for this term" icon="checkmark" busy={busy} onPress={() => go(`/settings/assessments/terms/${tid}/save`, { 'at_id[]': Object.keys(vals), 'max_score[]': Object.values(vals) })} style={{ minHeight: 46 }} />
+      </SaveBar>
+    ) : null}>{() => (
+      <>
+        <Head title={d.term?.name || route.params?.name} sub={d.custom ? 'This term has its own split' : 'Uses the normal split'}
+          right={editable && d.custom ? <ActionMenu items={[{ icon: 'refresh-outline', label: 'Go back to the normal split', onPress: async () => { if (await confirm('Use the normal split?', 'This term goes back to the normal maximum marks.', 'Reset')) go(`/settings/assessments/terms/${tid}/save`, { clear: '1' }, true); } }]} /> : undefined} />
+        {banner}
+        <View style={s.card}>
+          {(d.items || []).map((it: any) => (
+            <View key={it.at.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Text style={{ flex: 1, color: C.ink, fontWeight: '600' }}>{it.at.name}</Text>
+              <View style={{ width: 110 }}><Field label="Out of" value={vals[String(it.at.id)] ?? ''} keyboardType="number-pad" editable={editable}
+                onChangeText={(v: string) => setVals({ ...vals, [String(it.at.id)]: v.replace(/\D/g, '') })} /></View>
+            </View>
+          ))}
+          <Text style={{ color: total === 100 ? C.good : C.warn, fontWeight: '700', textAlign: 'right' }}>Total {total}</Text>
+        </View>
+        {editable && (d.others || []).length ? (
+          <>
+            <Text style={s.section}>COPY FROM ANOTHER TERM</Text>
+            <View style={s.card}>
+              <Select label="Term" value={copy} options={d.others.map((t: any) => ({ value: String(t.id), label: t.name }))} onChange={setCopy} />
+              <Button title="Copy its split" icon="copy-outline" kind="soft" disabled={!copy || busy} onPress={() => go(`/settings/assessments/terms/${tid}/copy`, { from_term_id: copy })} />
+            </View>
+          </>
+        ) : null}
+      </>
+    )}</PageView>
+  );
+}
+
+/* ───────────────────────── Generator: import teachers ───────────────────────── */
+
+/** Add many timetable-generator teachers at once from a CSV file. */
+export function GenTeacherImportScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || '/generator/teachers/import');
+  const { notify, banner } = useNotice();
+  const [busy, setBusy] = useState(false);
+  const pick = async () => {
+    const r = await DocumentPicker.getDocumentAsync({ type: ['text/csv', 'text/comma-separated-values', 'application/vnd.ms-excel', 'text/plain'], copyToCacheDirectory: true });
+    if (r.canceled || !r.assets?.[0]) return;
+    const a: any = r.assets[0];
+    if (!/\.csv$/i.test(a.name || '')) { notify('error', 'Choose a .csv file.'); return; }
+    setBusy(true);
+    const res: any = await upload(withQuery('/generator/teachers/import', route.params?.gen_level ? { gen_level: route.params.gen_level } : {}), { uri: a.uri, name: a.name, mimeType: 'text/csv', file: a.file });
+    setBusy(false);
+    if (res.ok) { notify('success', res.message || 'Teachers imported.'); setTimeout(() => navigation.goBack(), 900); } else notify('error', res.error);
+  };
+  return (
+    <PageView p={p}>{() => (
+      <>
+        <Head title="Import teachers" sub="For the timetable generator" />
+        {banner}
+        <View style={s.card}>
+          <Text style={{ color: C.ink, fontWeight: '700', marginBottom: 6 }}>A CSV file with these columns</Text>
+          {[['name', 'required'], ['staff_id', 'optional'], ['phone', 'optional'], ['email', 'optional'], ['max_per_day', 'periods a day, default 6'], ['max_per_week', 'periods a week, default 30']].map(([k, v]) => (
+            <Text key={k} style={{ color: C.slate, marginBottom: 2 }}><Text style={{ fontWeight: '700', fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' }}>{k}</Text> — {v}</Text>
+          ))}
+          <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 8 }}>Teachers already in the generator (same name) are skipped.</Text>
+          <Button title="Choose the CSV file" icon="document-attach-outline" busy={busy} style={{ marginTop: 12 }} onPress={pick} />
+        </View>
+      </>
+    )}</PageView>
+  );
+}

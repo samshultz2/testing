@@ -95,6 +95,7 @@ export function GenTeachersScreen({ navigation, route }: any) {
             right={<ActionMenu items={[
               w && { icon: 'person-add-outline', label: 'Add a teacher', onPress: () => setAdd({ ...blankTeacher }) },
               w && { icon: 'checkbox-outline', label: 'Select several', onPress: () => setSel([]) },
+              w && { icon: 'document-attach-outline', label: 'Import from a CSV file', onPress: () => navigation.navigate('GenTeacherImport', { url: gl(`${G}/teachers/import`, lv), gen_level: lv }) },
               { icon: 'git-network-outline', label: 'Who teaches what', onPress: () => navigation.navigate('GenAssignments', { url: gl(`${G}/assignments`, lv) }) },
             ]} />} />
           {banner}

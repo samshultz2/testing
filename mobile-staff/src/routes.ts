@@ -3,6 +3,22 @@
 import { registerRoutes } from './site';
 
 registerRoutes([
+  // stand-alone pages (batch #2)
+  [/^\/mock-jamb\/study\/work\/\d+\/?(\?|$)/, 'StudyWork'],
+  [/^\/mock-jamb\/study\/notes\/\d+\/?(\?|$)/, 'StudyNote'],
+  [/^\/mock-jamb\/study\/notes\/?(\?|$)/, 'StudyNotes'],
+  [/^\/mock-jamb\/study\/?(\?|$)/, 'StudyAdmin'],
+  [/^\/results\/scan\/batch\/?(\?|$)/, 'ScanBatch'],
+  [/^\/results\/tasks\/?(\?|$)/, 'Tasks'],
+  [/^\/branch-overview\/?(\?|$)/, 'BranchOverview'],
+  [/^\/dashboard\/customize\/?(\?|$)/, 'DashCustomize'],
+  [/^\/error-log\/?(\?|$)/, 'ErrorLog'],
+  [/^\/share\/?(\?|$)/, 'ShareApp'],
+  [/^\/settings\/assessments\/terms\/\d+\/?(\?|$)/, 'TermAssessment'],
+  [/^\/settings\/assessments\/terms\/?(\?|$)/, 'TermAssessments'],
+  [/^\/generator\/teachers\/import\/?(\?|$)/, 'GenTeacherImport'],
+  [/^\/sales\/batches\/?(\?|$)/, 'SalesBatches'],
+  [/^\/sales\/assets\/analytics\/?(\?|$)/, 'SalesAssetAnalytics'],
   // communication
   [/^\/communication\/inbox\/\d+\/?(\?|$)/, 'InboxThread'],
   [/^\/communication\/inbox\/?(\?|$)/, 'Inbox'],

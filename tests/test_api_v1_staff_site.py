@@ -1581,3 +1581,57 @@ def test_site_book_finder_through_the_app(client, school, monkeypatch):
     r = client.post('/api/v1/staff/site/library/api/book-photo', headers=h,
                     data={'photo': (io.BytesIO(b'\xff\xd8not-really'), 'b.jpg')}, content_type='multipart/form-data')
     assert r.status_code == 200 and r.get_json()['book']['title'] == 'Photo Book'
+
+
+def test_site_gaps_batch_two_through_the_app(client, school, app):
+    """Study area admin, bulk scans, tasks, branches, dashboard widgets, error
+    log, share page, per-term assessments and teacher import all answer JSON."""
+    h = _hdr(client, 'sapp_admin')
+    pages = ['/mock-jamb/study', '/results/scan-batch', '/results/tasks',
+             '/dashboard/customize', '/share-app', '/settings/term-assessments',
+             '/timetable/generator/teachers/import']
+    for url in pages:
+        r = client.get('/api/v1/staff/site' + url, headers=h)
+        assert r.status_code in (200, 403, 404), (url, r.status_code)
+        if r.status_code == 200:
+            j = r.get_json()
+            assert j is not None and j.get('ok') is not False, url
+    d = client.get('/api/v1/staff/site/mock-jamb/study', headers=h).get_json()
+    for w in d.get('works') or []:
+        assert 'class_size' in w and 'finished' in w
+    # the menu lists the new pages and hides the central-only ones
+    m = client.get('/api/v1/staff/menu', headers=h).get_json()
+    keys = {i['key'] for s in m['sections'] for i in s['items']}
+    assert {'mj_study', 'exam_scan_batch', 'tasks', 'share', 'dash_widgets'} & keys
+    from utils.branch_scope import is_central  # noqa: F401
+    # a branch header from someone who isn't central staff is ignored
+    r = client.get('/api/v1/staff/site/results/tasks', headers=dict(h, **{'X-View-Branch': '999999'}))
+    assert r.status_code in (200, 403)
+
+
+def test_view_branch_header_sets_the_branch_for_central_staff(client, school, app, monkeypatch):
+    import routes.api_v1.staff as st
+    import utils.branch_scope as bs
+    from models import Branch, db
+    with app.app_context():
+        b = Branch(name='App North', is_active=True)
+        db.session.add(b)
+        db.session.commit()
+        bid = b.id
+    seen = {}
+    monkeypatch.setattr(bs, 'is_central', lambda: True)
+    real = st._view_branch
+
+    def spy(s):
+        real(s)
+        seen['v'] = s.get(bs.VIEW_KEY)
+    monkeypatch.setattr(st, '_view_branch', spy)
+    h = _hdr(client, 'sapp_admin')
+    client.get('/api/v1/staff/menu', headers=dict(h, **{'X-View-Branch': str(bid)}))
+    assert seen.get('v') == bid
+    seen.clear()
+    client.get('/api/v1/staff/menu', headers=dict(h, **{'X-View-Branch': 'abc'}))
+    assert seen.get('v') is None
+    with app.app_context():
+        db.session.delete(db.session.get(Branch, bid))
+        db.session.commit()

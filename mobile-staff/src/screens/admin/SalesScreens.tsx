@@ -36,6 +36,7 @@ const NAV: [string, string, string, IconName, string?][] = [
   ['suppliers', 'Suppliers', 'SalesSuppliers', 'business-outline', 'purchasing_view'],
   ['promos', 'Promo codes', 'SalesPromos', 'pricetag-outline', 'promos_view'],
   ['audits', 'Stock counts', 'SalesCounts', 'clipboard-outline', 'counts_view'],
+  ['batches', 'Batches', 'SalesBatches', 'layers-outline', 'stock_view'],
   ['reports', 'Reports', 'SalesReports', 'bar-chart-outline', 'reports_view'],
   ['assets', 'Assets', 'SalesAssets', 'desktop-outline', 'assets_view'],
 ];
@@ -1338,7 +1339,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
     if (!d) return;
     if (tab === 'loans') loadExtra('loans', d.loans_url);
     if (tab === 'audits') loadExtra('audits', d.audits_url);
-    if (tab === 'snapshot') loadExtra('snapshot', d.snapshot_url);
+    if (tab === 'snapshot') { loadExtra('snapshot', d.snapshot_url); if (d.snapshot_terms_url) loadExtra('terms', d.snapshot_terms_url); }
   }, [tab, d]);
   const save = async (x: any) => {
     const fields: any = {};
@@ -1371,6 +1372,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
               canWrite(d, 'assets_create') && { icon: 'add-circle-outline', label: 'Register an asset', onPress: () => setF({ name: '', category: d.categories?.[0], quantity: '1', status: 'In Use', location: '', custodian: '' }) },
               canWrite(d, 'assets_bulk') && tab === 'register' && pickable.length > 1 && !sel && { icon: 'checkbox-outline', label: 'Select several', onPress: () => setSel([]) },
               canWrite(d, 'assets_export') && { icon: 'download-outline', label: 'Asset register (Excel)', onPress: () => download(d.export_url, 'Asset register') },
+              d.analytics_url && { icon: 'analytics-outline', label: 'Asset analytics', onPress: () => navigation.push('SalesAssetAnalytics', { url: d.analytics_url }) },
             ]} />} />
           <SalesNav navigation={navigation} here="assets" d={d} />
           {banner}
@@ -1466,6 +1468,12 @@ export function SalesAssetsScreen({ navigation, route }: any) {
                       sub={(r: any) => Object.entries(r.by_status || {}).map(([s2, v]) => `${v} ${s2.toLowerCase()}`).join(', ')} />
                   </Panel>
                 ) : null)}
+                {extra.terms?.columns?.length ? (
+                  <Panel icon="calendar-outline" title={`Term by term · ${extra.terms.session}`} sub="Items in each state at the end of each term">
+                    <Table head={['', ...extra.terms.columns.map((c: any) => String(c.term).split(' - ')[0].replace(' Term', ''))]} first={110} col={80}
+                      rows={(extra.terms.statuses || []).map((st: string) => ({ key: st, cells: [st, ...extra.terms.columns.map((c: any) => String(c.totals?.[st] ?? 0))] }))} />
+                  </Panel>
+                ) : null}
               </>
             )
           ) : null}
@@ -1778,6 +1786,120 @@ export function SalesAssetAuditScreen({ navigation, route }: any) {
               </>
             ) : null}
           </Sheet>
+        </>
+      );
+    }}</PageView>
+  );
+}
+
+/* ───────────────────────── Stock batches ───────────────────────── */
+
+const BATCH_TINT: Record<string, any> = { ok: 'green', expiring: 'amber', expired: 'rose', empty: 'slate' };
+const BATCH_LABEL: Record<string, string> = { ok: 'In date', expiring: 'Expires soon', expired: 'Expired', empty: 'Used up' };
+
+/** Stock received in batches: batch numbers, serials, what is left and when it expires. */
+export function SalesBatchesScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || B + '/batches');
+  useRefocus(navigation, p.refresh);
+  const d = p.data;
+  const [st, setSt] = useState('all');
+  const [q, setQ] = useState('');
+  return (
+    <PageView p={p}>{() => {
+      const all: any[] = d.batches || [];
+      const count = (k: string) => all.filter((b) => b.status === k).length;
+      const list = all.filter((b) => (st === 'all' || b.status === st)
+        && (!q.trim() || `${b.product} ${b.batch_no} ${b.serial_number} ${b.supplier} ${b.reference}`.toLowerCase().includes(q.trim().toLowerCase())));
+      return (
+        <>
+          <Head title="Stock batches" sub={`${all.length} batch${all.length === 1 ? '' : 'es'} of batch-tracked products`} />
+          <SalesNav navigation={navigation} here="batches" d={d} />
+          <Tiles items={[
+            { label: 'Expire within 30 days', value: count('expiring'), tone: count('expiring') ? 'bad' : 'good' },
+            { label: 'Expired, still in stock', value: count('expired'), tone: count('expired') ? 'bad' : 'good' },
+          ]} />
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <Select style={{ flex: 1 }} label="Product" value={d.applied?.product_id ?? ''} blank="All products" options={(d.options?.products || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ product_id: v })} />
+            <Select style={{ flex: 1 }} label="Show used up" value={d.applied?.empty ? '1' : ''} options={[{ value: '', label: 'No' }, { value: '1', label: 'Yes' }]} onChange={(v) => p.go({ empty: v })} />
+          </View>
+          <Seg value={st} onChange={setSt} options={[{ value: 'all', label: 'All', count: all.length }, { value: 'expiring', label: 'Soon', count: count('expiring') }, { value: 'expired', label: 'Expired', count: count('expired') }, { value: 'ok', label: 'In date' }]} />
+          <Search value={q} onChange={setQ} placeholder="Product, batch, serial or supplier" />
+          {!list.length ? <Blank icon="layers-outline" title="No batches" text={all.length ? 'Nothing matches.' : 'Turn on batch tracking for a product, then restock it with a batch number.'} /> : list.map((b) => (
+            <View key={b.id} style={s.card}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{b.product}</Text>
+                <Pill text={BATCH_LABEL[b.status] || b.status} tint={BATCH_TINT[b.status] || 'slate'} />
+              </View>
+              <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>
+                {[b.batch_no && `Batch ${b.batch_no}`, b.serial_number && `Serial ${b.serial_number}`, b.received_on && `received ${b.received_on}`, b.supplier].filter(Boolean).join(' · ')}</Text>
+              <View style={{ flexDirection: 'row', marginTop: 6 }}>
+                <Text style={{ flex: 1, color: C.slate }}>{b.quantity} of {b.original_qty} left{b.unit_cost ? ` · ${n0(b.unit_cost)} each` : ''}</Text>
+                {b.expiry_date ? <Text style={{ color: b.status === 'expired' ? C.bad : b.status === 'expiring' ? C.warn : C.muted, fontWeight: '600' }}>Expires {b.expiry_date}</Text> : null}
+              </View>
+              <Meter value={b.quantity} max={b.original_qty || 1} color={C.brand} />
+            </View>
+          ))}
+        </>
+      );
+    }}</PageView>
+  );
+}
+
+/* ───────────────────────── Asset analytics ───────────────────────── */
+
+/** What the school owns: value, where it is, who holds it, what changed. */
+export function SalesAssetAnalyticsScreen({ navigation, route }: any) {
+  const p = useSite(route.params?.url || B + '/assets/analytics');
+  const d = p.data;
+  return (
+    <PageView p={p}>{() => {
+      const o = d.overview || {};
+      const al = d.alerts || {};
+      const f = d.filters || {};
+      const opts = d.options || {};
+      const groups: [string, string, IconName][] = [['by_category', 'By category', 'pricetags-outline'], ['by_status', 'By status', 'pulse-outline'],
+        ['by_section', 'By section', 'school-outline'], ['by_class', 'By class', 'people-outline'], ['by_teacher', 'By person holding them', 'person-outline']];
+      return (
+        <>
+          <Head title="Asset analytics" sub="Value, placement and changes over time" />
+          {opts.categories || opts.statuses ? (
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              {opts.categories ? <Select style={{ flex: 1 }} label="Category" value={f.category} blank="All" options={opts.categories.map((c: string) => ({ value: c, label: c }))} onChange={(v) => p.go({ category: v })} /> : null}
+              {opts.statuses ? <Select style={{ flex: 1 }} label="Status" value={f.status} blank="All" options={opts.statuses.map((c: string) => ({ value: c, label: c }))} onChange={(v) => p.go({ status: v })} /> : null}
+            </View>
+          ) : null}
+          <Tiles items={[
+            { label: 'Asset records', value: o.count ?? 0, sub: `${o.quantity ?? 0} items` },
+            { label: 'Cost', value: n0(o.total_cost), sub: `book value ${n0(o.total_book)}` },
+            o.unassigned_placement ? { label: 'Not placed', value: o.unassigned_placement, sub: 'no class, section or holder', tone: 'bad' } : null,
+            o.disposed_units ? { label: 'Disposed', value: o.disposed_units } : null,
+          ]} />
+          {(al.lost?.length || al.under_repair?.length || al.maintenance_due?.length) ? (
+            <Panel icon="warning-outline" title="Needs attention" tone="warn">
+              {[['lost', 'Lost'], ['under_repair', 'Under repair'], ['maintenance_due', 'Service due']].map(([k, t]) => (al[k] || []).map((a: any, i: number) => (
+                <Line key={`${k}${a.id ?? i}`} title={a.name} sub={[t, a.quantity ? `${a.quantity} item${a.quantity === 1 ? '' : 's'}` : '', a.next_maintenance_on ? `${a.overdue ? 'was due' : 'due'} ${a.next_maintenance_on}` : ''].filter(Boolean).join(' · ')}
+                  onPress={a.id ? () => navigation.push('SalesAsset', { url: `/sales/assets/${a.id}/detail`, name: a.name }) : undefined} />
+              )))}
+            </Panel>
+          ) : null}
+          {(d.comparison || []).length ? (
+            <Panel icon="git-compare-outline" title="Then and now" sub="Items in each category">
+              <Table head={['', 'Now', d.comparison[0].last_week_label || 'Last week', d.comparison[0].last_term_label || 'Last term', d.comparison[0].last_session_label || 'Last session']} first={120} col={78}
+                rows={d.comparison.map((r: any) => ({ key: r.category, cells: [r.category, String(r.now), r.last_week ?? '—', r.last_term ?? '—', r.last_session ?? '—'].map(String) }))} />
+            </Panel>
+          ) : null}
+          {groups.map(([k, t, ic]) => (d[k] || []).length ? (
+            <Panel key={k} icon={ic} title={t}>
+              <HBars rows={d[k]} max="auto" label={(r: any) => r.label} value={(r: any) => r.quantity}
+                sub={(r: any) => `${r.quantity} items · ${r.count} record${r.count === 1 ? '' : 's'}${r.cost ? ` · ${n0(r.cost)}` : ''}`} />
+            </Panel>
+          ) : null)}
+          {d.recent?.acquired?.length || d.recent?.transferred?.length ? (
+            <Panel icon="time-outline" title="Recently">
+              {(d.recent.acquired || []).slice(0, 8).map((a: any, i: number) => <Line key={`a${i}`} first={!i} title={a.name} sub={`Added ${a.date} · ${a.quantity} · ${a.category}`} />)}
+              {(d.recent.transferred || []).slice(0, 8).map((a: any, i: number) => <Line key={`t${i}`} title={a.name} sub={`Moved ${a.date}: ${a.from || '—'} → ${a.to || '—'}`} />)}
+            </Panel>
+          ) : null}
         </>
       );
     }}</PageView>

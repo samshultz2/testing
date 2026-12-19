@@ -56,10 +56,11 @@ import { GenBatchScreen, GenEditScreen, GenGenerateScreen, GenHomeScreen, GenMas
 import { GenAssignmentsScreen, GenClashRulesScreen, GenClassScreen, GenClassesScreen, GenClassSubjectsScreen, GenRoomsScreen, GenRulesScreen, GenSettingsScreen, GenStreamScreen, GenStreamsScreen, GenStreamSubjectsScreen, GenSubjectsScreen, GenTeacherScreen, GenTeachersScreen } from './src/screens/admin/GenSetupScreens';
 import { UserFormScreen, UserGroupsScreen, UserScreen, UsersAccessScreen, UsersScreen } from './src/screens/admin/UsersScreens';
 import { LibBooksScreen, LibBorrowerScreen, LibBorrowersScreen, LibHomeScreen, LibIssueScreen, LibLoansScreen, LibReadingListsScreen, LibReportsScreen, LibReservationsScreen, LibSettingsScreen } from './src/screens/admin/LibraryScreens';
-import { SalesAnalyticsScreen, SalesAssetAuditScreen, SalesAssetScreen, SalesAssetsScreen, SalesCountScreen, SalesCountsScreen, SalesHistoryScreen, SalesHomeScreen, SalesMovementsScreen, SalesNewScreen, SalesProductsScreen, SalesPromosScreen, SalesPurchaseScreen, SalesPurchasesScreen, SalesReportsScreen, SalesSupplierScreen, SalesSuppliersScreen } from './src/screens/admin/SalesScreens';
+import { SalesAnalyticsScreen, SalesAssetAuditScreen, SalesAssetScreen, SalesAssetsScreen, SalesCountScreen, SalesCountsScreen, SalesHistoryScreen, SalesHomeScreen, SalesMovementsScreen, SalesNewScreen, SalesProductsScreen, SalesPromosScreen, SalesPurchaseScreen, SalesPurchasesScreen, SalesReportsScreen, SalesSupplierScreen, SalesSuppliersScreen, SalesBatchesScreen, SalesAssetAnalyticsScreen } from './src/screens/admin/SalesScreens';
 import { FinAccountingScreen, FinBatchScreen, FinBillingScreen, FinCollectionsScreen, FinDefaultersScreen, FinExpensesScreen, FinHomeScreen, FinInstallmentsScreen, FinItemsScreen, FinLedgerScreen, FinPaymentEditScreen, FinPaymentsScreen, FinRecordScreen, FinReportsScreen, FinSearchScreen, FinStatementScreen, FinStructureScreen } from './src/screens/admin/FinanceScreens';
 import { AcArmsScreen, AcAssignmentScreen, AcAssignmentsScreen, AcClassesScreen, AcCopyScreen, AcSessionFormScreen, AcSessionsScreen, AcSetupScreen, AcTermFormScreen, AcTermScreen, AcTermsScreen } from './src/screens/admin/AcademicsScreens';
 import { MockBankAnalyticsScreen, MockBankScreen, MockBankSyllabusScreen, MockNeedsImagesScreen, MockNovelChapterScreen, MockNovelScreen, MockNovelsScreen, MockReportsScreen, MockUncodedScreen } from './src/screens/exams/MockBankScreens';
+import { BranchOverviewScreen, DashboardCustomizeScreen, ErrorLogScreen, GenTeacherImportScreen, ScanBatchScreen, ShareAppScreen, StudyAdminScreen, StudyNoteScreen, StudyNotesScreen, StudyWorkScreen, TasksScreen, TermAssessmentScreen, TermAssessmentsScreen } from './src/screens/Gap2Screens';
 import { AdmissionsDataScreen, CheckinQrScreen, CheckinScreen, DocTemplatesScreen, DuplicatesScreen, ExamSittingScreen, ExamSubjectsScreen, MoveRecordsScreen, PerformanceScreen, StudyGroupSetScreen, StudyGroupsScreen, SupportScreen, SupportThreadScreen, TimetableDesignerScreen, WaecNumbersScreen, WaecVerifyScreen } from './src/screens/GapScreens';
 import { CbtBankImportScreen, CbtBankScreen, CbtFillFromJambScreen, CbtLabSetupScreen, CbtSettingsScreen, CbtStudentActivityScreen, CbtSubjectTopicsScreen, CbtSyllabusScreen } from './src/screens/exams/CbtBankScreens';
 import { CbtActivityScreen, CbtBankPickScreen, CbtDashboardScreen, CbtExamFormScreen, CbtExamScreen, CbtItemsScreen, CbtMonitorScreen, CbtPasswordsScreen, CbtResultsScreen, CbtReviewScreen } from './src/screens/exams/CbtScreens';
@@ -301,6 +302,21 @@ function Root() {
           <Stack.Screen name="LibIssue" component={LibIssueScreen} options={{ title: 'Issue a book' }} />
           <Stack.Screen name="LibLoans" component={LibLoansScreen} options={{ title: 'Loans' }} />
           <Stack.Screen name="LibBorrowers" component={LibBorrowersScreen} options={{ title: 'Borrowers' }} />
+          <Stack.Screen name="StudyAdmin" component={StudyAdminScreen} options={{ title: 'Study area' }} />
+          <Stack.Screen name="StudyWork" component={StudyWorkScreen} options={{ title: 'Study work' }} />
+          <Stack.Screen name="StudyNotes" component={StudyNotesScreen} options={{ title: 'Topic notes' }} />
+          <Stack.Screen name="StudyNote" component={StudyNoteScreen} options={{ title: 'Notes' }} />
+          <Stack.Screen name="ScanBatch" component={ScanBatchScreen} options={{ title: 'Batch scan' }} />
+          <Stack.Screen name="Tasks" component={TasksScreen} options={{ title: 'Background tasks' }} />
+          <Stack.Screen name="BranchOverview" component={BranchOverviewScreen} options={{ title: 'Branches' }} />
+          <Stack.Screen name="DashCustomize" component={DashboardCustomizeScreen} options={{ title: 'Dashboard blocks' }} />
+          <Stack.Screen name="ErrorLog" component={ErrorLogScreen} options={{ title: 'Error log' }} />
+          <Stack.Screen name="ShareApp" component={ShareAppScreen} options={{ title: 'Share' }} />
+          <Stack.Screen name="TermAssessments" component={TermAssessmentsScreen} options={{ title: 'Assessments by term' }} />
+          <Stack.Screen name="TermAssessment" component={TermAssessmentScreen} options={{ title: 'Term assessments' }} />
+          <Stack.Screen name="GenTeacherImport" component={GenTeacherImportScreen} options={{ title: 'Import teachers' }} />
+          <Stack.Screen name="SalesBatches" component={SalesBatchesScreen} options={{ title: 'Stock batches' }} />
+          <Stack.Screen name="SalesAssetAnalytics" component={SalesAssetAnalyticsScreen} options={{ title: 'Asset analytics' }} />
           <Stack.Screen name="LibBorrower" component={LibBorrowerScreen} options={{ title: 'Borrower' }} />
           <Stack.Screen name="LibReservations" component={LibReservationsScreen} options={{ title: 'Reservations' }} />
           <Stack.Screen name="LibReadingLists" component={LibReadingListsScreen} options={{ title: 'Reading lists' }} />

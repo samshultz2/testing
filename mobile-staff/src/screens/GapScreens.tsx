@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Platform, Pressable, ScrollView, View } from 'react-native';
 import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
-import { api, getBaseUrl, getToken } from '../api';
+import { api, getBaseUrl, getToken, getViewBranch, authHeaders } from '../api';
 import { useAuthSource } from '../authImage';
 import { confirm } from '../confirm';
 import { act, actJson, download, useSite, withQuery } from '../site';
@@ -317,8 +317,8 @@ export function TimetableDesignerScreen({ navigation }: any) {
           <Button title="Try again" icon="refresh" onPress={() => { setFailed(''); setKey(key + 1); }} style={{ marginTop: 12 }} />
         </Blank>
       ) : (
-        <WebView key={key} source={{ uri, headers: { Authorization: 'Bearer ' + getToken() } }}
-          injectedJavaScriptBeforeContentLoaded={`window.__APP_TOKEN=${JSON.stringify(getToken())};true;`}
+        <WebView key={key} source={{ uri, headers: authHeaders() }}
+          injectedJavaScriptBeforeContentLoaded={`window.__APP_TOKEN=${JSON.stringify(getToken())};window.__APP_BRANCH=${JSON.stringify(getViewBranch())};true;`}
           originWhitelist={[base + '*']} javaScriptEnabled domStorageEnabled setSupportMultipleWindows={false} allowFileAccess={false}
           startInLoadingState renderLoading={() => (
             <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: '#f1f5f9' }}>

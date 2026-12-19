@@ -5,6 +5,7 @@ import { useAuth } from '../auth';
 import { APP_VERSION } from '../config';
 import { confirm } from '../confirm';
 import { useLoad } from '../useLoad';
+import { download } from '../site';
 import { Avatar, Button, C, Card, ErrorBox, Group, Hero, HeroText, HeroTitle, naira, Pill, Row, Screen, Section, Text } from '../ui';
 
 const STATUS_TINT: Record<string, any> = { Present: 'green', Late: 'amber', Absent: 'rose', Leave: 'sky' };
@@ -82,6 +83,32 @@ export default function MeScreen({ navigation }: any) {
               <Row key={i} title={`${naira(l.principal)} taken ${l.taken}`} icon="cash" tint="amber"
                 sub={`Repaid ${naira(l.repaid)} of ${naira(l.repayable)} · ${naira(l.monthly)} a month`}
                 right={<Pill text={l.status} tint="slate" />} />
+            ))}
+          </Group>
+        </>
+      ) : null}
+
+      {h?.leave_balances?.length ? (
+        <>
+          <Section title="Leave left this year" />
+          <Group>
+            {h.leave_balances.map((b: any, i: number) => (
+              <Row key={i} title={b.type} icon="airplane" tint="sky" sub={`${b.taken} of ${b.allowance} days taken`}
+                right={<Pill text={`${b.remaining} left`} tint={b.remaining > 0 ? 'green' : 'rose'} />} />
+            ))}
+          </Group>
+        </>
+      ) : null}
+
+      {h?.documents?.length ? (
+        <>
+          <Section title="My documents" />
+          <Group>
+            {h.documents.map((d: any) => (
+              <Row key={d.id} title={d.title} icon="document-text" tint={d.expired ? 'rose' : 'indigo'}
+                sub={[d.type, d.version > 1 ? `version ${d.version}` : '', d.expires ? `${d.expired ? 'expired' : 'expires'} ${d.expires}` : ''].filter(Boolean).join(' · ')}
+                onPress={d.has_file ? () => download(d.url, d.title) : undefined}
+                right={d.has_file ? undefined : <Pill text="No file" tint="slate" />} />
             ))}
           </Group>
         </>

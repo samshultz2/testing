@@ -2,7 +2,7 @@
 // intervention cases for students who keep missing school.
 import React, { useEffect, useState } from 'react';
 import { Image, Pressable, TextInput, View } from 'react-native';
-import { api, getBaseUrl, getToken } from '../../api';
+import { api, getBaseUrl, getToken, authHeaders } from '../../api';
 import { actJson, download, openUrl } from '../../site';
 import { ActionMenu, Banner, Head, Search, Seg, Select, Sheet, Tiles } from '../../kit';
 import { Button, C, ErrorBox, F, Field, Icon, Loading, Pill, s, Screen, Text } from '../../ui';
@@ -99,7 +99,7 @@ export function AttStudentScreen({ route, navigation }: any) {
           <>
             <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }, d.warning && { borderWidth: 1, borderColor: '#fecaca' }]}>
               {d.student.photo_url ? (
-                <Image source={{ uri: `${getBaseUrl()}/api/v1/staff/site${d.student.photo_url}`, headers: { Authorization: 'Bearer ' + getToken() } }}
+                <Image source={{ uri: `${getBaseUrl()}/api/v1/staff/site${d.student.photo_url}`, headers: authHeaders() }}
                   style={{ width: 56, height: 56, borderRadius: 28, marginRight: 12, backgroundColor: '#e2e8f0' }} />
               ) : (
                 <View style={{ width: 56, height: 56, borderRadius: 28, marginRight: 12, backgroundColor: '#eef2ff', alignItems: 'center', justifyContent: 'center' }}>

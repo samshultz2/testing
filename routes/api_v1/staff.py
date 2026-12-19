@@ -103,7 +103,24 @@ def _become(user):
     set_session_scope(user)
     set_session_org(user)
     s['must_change_password'] = bool(user.must_change_password)
+    _view_branch(s)
     g.pop('_effective_perms', None)
+
+
+def _view_branch(s):
+    """Central staff pick the branch they view in the app; it comes on each
+    request as ``X-View-Branch`` (the website keeps it in the session). Anyone
+    else, or a branch that isn't active, is ignored."""
+    raw = (request.headers.get('X-View-Branch') or '').strip()
+    if not raw.isdigit():
+        return
+    from utils.branch_scope import is_central, VIEW_KEY
+    from models import Branch, db
+    if not is_central():
+        return
+    b = db.session.get(Branch, int(raw))
+    if b is not None and b.is_active:
+        s[VIEW_KEY] = b.id
 
 
 def staff_required(f):
@@ -469,6 +486,12 @@ TEMPLATE_DATA = {
     # HR loans and finance pages without a JSON mode of their own
     'hr.loan_new', 'hr.deduction_amounts',
     'finance.billing_tools', 'finance.installments', 'finance.search',
+    # Smaller pages: Mock JAMB study area admin, batch result scans, background
+    # tasks, branch overview, dashboard widgets, error log, share the app,
+    # per-term assessment settings, timetable generator teacher import
+    'mock_jamb.study_admin', 'mock_jamb.study_work_view', 'mock_jamb.study_notes_admin', 'mock_jamb.study_note_edit',
+    'results.scan_batch', 'results.tasks', 'main.branch_overview', 'main.dashboard_customize', 'main.error_log',
+    'main.share_app', 'settings.term_assessments', 'settings.term_assessment_edit', 'generator.import_teachers',
 }
 # Names skipped on most pages that one page needs after all.
 _KEEP_KEYS = {'mock_jamb.novel_chapter_edit': ('ch',), 'mock_jamb.novel_chapter_new': ('ch',),
@@ -518,8 +541,22 @@ def _support_contact_only(out):
     out['support'] = {'support_email': sup.get('support_email') or '', 'support_phone': sup.get('support_phone') or ''}
 
 
+def _study_work_counts(out):
+    """Each piece of study work with its class size and how many finished
+    (the page keys those by tuple, which JSON can't carry), and the pages it
+    opens."""
+    sizes, done = out.get('sizes') or {}, out.get('done') or {}
+    for w in out.get('works') or []:
+        if isinstance(w, dict):
+            w['class_size'] = sizes.get('(%s, %s)' % (w.get('class_id'), w.get('arm_id')), 0)
+            w['finished'] = done.get(str(w.get('id')), 0)
+    out.pop('sizes', None)
+    out.pop('done', None)
+
+
 _HTML_ADDERS = {'cbt.exam_detail': _cbt_question_html, 'cbt.attempt_review': _cbt_question_html,
-                'mock_jamb.bank_syllabus': _no_server_paths, 'support.index': _support_contact_only}
+                'mock_jamb.bank_syllabus': _no_server_paths, 'support.index': _support_contact_only,
+                'mock_jamb.study_admin': _study_work_counts}
 
 
 def _template_page(endpoint, view_args):
@@ -737,6 +774,7 @@ MENU = [
         ('exam_numbers', 'Exam numbers', 'WAEC candidate numbers and NECO numbers', 'keypad', 'settings.waec_numbers', '/settings/waec-numbers'),
         ('exam_subjects', 'Exam subjects', 'What each stream registers for WAEC and JAMB', 'list', 'settings.exam_subjects', '/settings/exam-subjects'),
         ('exam_entry', 'Enter exam results', 'WAEC, NECO or JAMB, one student at a time', 'add-circle', 'results.add_waec', '/results/waec/add'),
+        ('exam_scan_batch', 'Scan results in a batch', 'Up to 20 WAEC or JAMB slips, each matched to its student', 'scan', 'results.scan_batch', '/results/scan/batch'),
         ('exam_halls', 'Exam halls', 'Seat candidates across halls, classes mixed', 'business', 'exam_halls.index', '/tools/exam-halls/'),
         ('exam_tt', 'Exam timetable', 'WAEC / NECO papers, halls, invigilators and clashes', 'calendar', 'exam_timetable.index', '/tools/exam-timetable/'),
         ('mock_jamb', 'Mock JAMB', 'Mocks, rankings, subjects, trends and each student', 'flask', 'mock_jamb.index', '/mock-jamb/'),
@@ -746,6 +784,7 @@ MENU = [
         ('cbt_activity', 'Student activity', 'Who is online on the portal and app', 'pulse', 'cbt.student_activity', '/cbt/activity'),
         ('mj_bank', 'Mock JAMB question bank', 'Past and practice questions every mock draws from', 'library', 'mock_jamb.bank', '/mock-jamb/bank'),
         ('mj_novels', 'Recommended novels', 'JAMB novels: chapters, summaries, practice questions', 'book', 'mock_jamb.novels_library', '/mock-jamb/novels'),
+        ('mj_study', 'Mock JAMB study area', 'Set study work, follow who finished, topic notes', 'book-outline', 'mock_jamb.study_admin', '/mock-jamb/study'),
         ('cbt_bank', 'Question bank', 'Saved questions by subject, topic and difficulty', 'library', 'cbt.bank', '/cbt/bank'),
         ('cbt_syllabus', 'Syllabus topics', 'WAEC and JAMB topics for writing questions', 'git-branch', 'cbt.syllabus', '/cbt/syllabus'),
         ('cbt_mastery', 'Topic mastery', 'How students do on each topic in CBT tests', 'analytics', 'cbt.subject_topics', '/cbt/subject-topics'),
@@ -825,7 +864,9 @@ MENU = [
         ('sales_history', 'Sales history & analytics', 'Every sale with filters, charts by product and cashier', 'receipt', 'sales.history', '/sales/history'),
         ('sales_buying', 'Suppliers & purchase orders', 'Order stock, approve, receive goods, pay suppliers', 'document-text', 'sales.purchases', '/sales/purchases'),
         ('sales_counts', 'Stock counts', 'Count the shelves and sign off differences', 'clipboard', 'sales.audits', '/sales/audits'),
+        ('sales_batches', 'Stock batches', 'Batch numbers, serials and expiry dates', 'layers', 'sales.batches', '/sales/batches'),
         ('sales_assets', 'Fixed assets', 'Register, loans, repairs and physical audits', 'desktop', 'sales.assets', '/sales/assets'),
+        ('sales_asset_stats', 'Asset analytics', 'Value, where things are, changes since last term', 'analytics', 'sales.assets_analytics', '/sales/assets/analytics'),
     ]),
     ('Timetable', [
         ('tt_class', 'Class timetables', "Each class's week, periods per subject, PDFs, edit and copy", 'grid', 'timetable.index', '/timetable/'),
@@ -856,6 +897,12 @@ MENU = [
     ]),
     ('Settings', [
         ('settings', 'Settings', 'School info, academic rules, grades, assessments, periods, backups and more', 'settings', 'settings.index', '/settings/'),
+        ('term_assess', 'Assessments by term', 'A term with its own maximum marks', 'options', 'settings.term_assessments', '/settings/assessments/terms'),
+        ('branches', 'Branch overview', 'Every branch side by side; choose which the app shows', 'git-branch', 'main.branch_overview', '/branch-overview'),
+        ('dash_widgets', 'Dashboard blocks', 'What your website dashboard shows', 'apps', 'main.dashboard_customize', '/dashboard/customize'),
+        ('tasks', 'Background tasks', 'Long imports and batch jobs, and how far they got', 'hourglass', 'results.tasks', '/results/tasks'),
+        ('share', "Share the school's links", 'QR code and sign-in pages for staff, parents, students', 'share-social', 'main.share_app', '/share'),
+        ('error_log', 'Error log', 'What went wrong lately, repeats grouped', 'bug', 'main.error_log', '/error-log'),
         ('perf', 'Performance', 'Slow pages and database queries', 'speedometer', 'settings.performance', '/settings/performance'),
         ('support', 'Help & support', 'Ask the EduSyncra team; your tickets', 'help-buoy', 'support.index', '/support/'),
     ]),
@@ -908,6 +955,13 @@ def staff_menu():
     from utils.tenant_runtime import current_tenant
     if current_tenant() is None:
         skip.add('support')
+    # Branch overview for central staff; the error log for central admins.
+    from utils.branch_scope import is_central
+    from utils.access_control import is_admin
+    if not is_central():
+        skip.add('branches')
+    if not (is_central() and is_admin()):
+        skip.add('error_log')
     # The check-in QR display: the same people the website offers it to.
     try:
         from routes.hr import _can_show_qr

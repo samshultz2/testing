@@ -59,6 +59,7 @@ export function MockHubScreen({ navigation, route }: any) {
               { icon: 'trending-up-outline', label: 'Trends across mocks', onPress: () => navigation.navigate('MockTrends', { url: withQuery(`${base}/trends`, { session_id: d.selected_session_id }) }) },
               kind === 'jamb' && { icon: 'analytics-outline', label: 'Compare mocks', onPress: () => navigation.navigate('MockJambAnalytics', { url: withQuery('/mock-jamb/analytics', { session_id: d.selected_session_id }) }) },
               kind === 'jamb' && { icon: 'checkmark-done-outline', label: 'Mock vs real JAMB', onPress: () => navigation.navigate('MockValidation', { url: '/mock-jamb/validation' }) },
+              kind === 'jamb' && { icon: 'book-outline', label: 'Study area', onPress: () => navigation.navigate('StudyAdmin', { url: '/mock-jamb/study' }) },
               kind === 'jamb' && { icon: 'school-outline', label: 'Topic mastery', onPress: () => navigation.navigate('MockMastery', { url: '/mock-jamb/mastery' }) },
               kind === 'jamb' && { icon: 'library-outline', label: 'Question bank', onPress: () => navigation.navigate('MockBank', { url: '/mock-jamb/bank' }) },
               kind === 'jamb' && { icon: 'book-outline', label: 'Recommended novels', onPress: () => navigation.navigate('MockNovels', { url: '/mock-jamb/novels' }) },
