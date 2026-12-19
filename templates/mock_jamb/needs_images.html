@@ -150,7 +150,7 @@
   .ni-bulk.float form{flex:1 1 100%;display:grid;grid-template-columns:2fr 1fr 1fr;gap:.4rem}
   .ni-bulk.float form .rs-btn{justify-content:center;padding-left:.4rem;padding-right:.4rem}
   .ni-bulk.float .ni-lbl{display:none}
-  .ni-bulk.float [data-bulk=dismiss_all]{display:none}
+  .ni-bulk.float [data-bulk=dismiss_all],.ni-bulk.float #niAiAll{display:none}
   .ni-bulk:not(.float) form{display:none}
   .ni-feed-pad{height:150px}
   .ni-toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -207,7 +207,7 @@
       {% if filtered %}<a class="rs-btn ghost" href="{{ url_for('mock_jamb.bank_needs_images') }}" title="Clear filters"><i class="fas fa-xmark" aria-hidden="true"></i><span class="rs-hide-sm"> Clear</span></a>{% endif %}
     </form>
     <details class="ni-how"><summary><i class="fas fa-circle-info" aria-hidden="true"></i> How this works</summary>
-      <p>Every bank question that refers to a picture it doesn't have — a diagram, figure, graph, map or circuit — flagged on import or worded around one. They're <strong>held out of exams</strong> until the picture is added. <strong>Fetch from myschool</strong> finds the question on myschool.ng and attaches its diagram; <strong>Upload</strong> adds your own (on a computer you can also drop or paste a picture); <strong>No image needed</strong> clears a false alarm.</p>
+      <p>Every bank question that refers to a picture it doesn't have — a diagram, figure, graph, map or circuit — flagged on import or worded around one. They're <strong>held out of exams</strong> until the picture is added. <strong>Fetch from myschool</strong> finds the question on myschool.ng and attaches its diagram; <strong>Upload</strong> adds your own (on a computer you can also drop or paste a picture); <strong>No image needed</strong> clears a false alarm. <strong>Check with AI</strong> asks AI whether each question really needs a picture: the ones it is sure can be answered from their text are cleared, and anything it isn't sure about stays here for you. Only the question, its options and its passage are sent (it uses the AI key in Settings → OCR).</p>
     </details>
   </section>
 
@@ -217,7 +217,7 @@
     <button type="button" class="ni-clear" id="niClearSel" aria-label="Clear selection"><i class="fas fa-xmark" aria-hidden="true"></i></button>
     <span id="niCount" class="ni-count">0 selected</span>
     <span class="sp"></span>
-    <form method="post" id="niBulkForm" action="{{ url_for('mock_jamb.bank_needs_images_bulk') }}">
+    <form method="post" id="niBulkForm" action="{{ url_for('mock_jamb.bank_needs_images_bulk') }}" data-ai="{{ url_for('mock_jamb.bank_needs_images_ai') }}">
       <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
       <input type="hidden" name="action" id="niAction" value="dismiss">
       <input type="hidden" name="question_ids" id="niIds" value="">
@@ -225,9 +225,11 @@
       <input type="hidden" name="year" value="{{ year or '' }}">
       <input type="hidden" name="exam_body" value="{{ exam_body or '' }}">
       <button type="button" class="rs-btn primary" id="niFetchSel" data-sel title="Fetch the selected questions' diagrams from myschool.ng"><i class="fas fa-cloud-arrow-down" aria-hidden="true"></i> Fetch<span class="ni-lbl">&nbsp;from myschool</span></button>
+      <button type="button" class="rs-btn" id="niAiSel" data-sel title="Ask AI whether the selected questions really need a picture; the ones that don't are cleared"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Check<span class="ni-lbl">&nbsp;with AI</span></button>
       <button type="button" class="rs-btn" data-bulk="dismiss" data-sel title="Mark the selected questions as not needing an image"><i class="fas fa-check-double" aria-hidden="true"></i><span class="ni-lbl"> No image needed</span></button>
       <button type="button" class="rs-btn ghost danger" data-bulk="delete" data-sel title="Delete the selected questions"><i class="fas fa-trash" aria-hidden="true"></i><span class="ni-lbl"> Delete</span></button>
       {% if not search %}<button type="button" class="rs-btn ghost" data-bulk="dismiss_all" title="Mark every question matching these filters as not needing an image"><i class="fas fa-list-check" aria-hidden="true"></i><span class="ni-lbl"> All <span data-part="matching">{{ matching }}</span>: no image</span></button>{% endif %}
+      <button type="button" class="rs-btn ghost" id="niAiAll" title="Ask AI about every question matching these filters; the ones that don't need a picture are cleared, the rest stay"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span class="ni-lbl"> AI check all</span></button>
     </form>
     <div class="ni-prog" id="niProg"><span class="bar"><i></i></span><span id="niProgTxt"></span><button type="button" class="rs-btn ghost" id="niStop">Stop</button></div>
   </div>
@@ -708,6 +710,75 @@
             return;
         }
         if (e.target.closest && e.target.closest('#niStop')) stopped = true;
+    });
+
+    // ---------- AI check: does each flagged question really need a picture? ----------
+    function aiRun(mode, ids){
+        var form = document.getElementById('niBulkForm');
+        if (running || !form) return;
+        running = true; stopped = false; update();
+        var prog = document.getElementById('niProg'), bar = prog.querySelector('.bar i'),
+            txt = document.getElementById('niProgTxt'), stopBtn = document.getElementById('niStop');
+        prog.classList.add('on'); stopBtn.hidden = false;
+        var total = mode === 'all' ? 0 : ids.length, done = 0, cleared = [], after = 0, i = 0, err = null;
+        var qs = new URLSearchParams(location.search);
+        function paint(){
+            bar.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+            txt.textContent = 'AI checked ' + done + (total ? ' of ' + total : '') + ' · ' + cleared.length + " don't need a picture";
+        }
+        function note(id, cls, html){ var c = document.querySelector('.ni-q[data-qid="' + id + '"]'); if (c) show(c, cls, html); }
+        function finish(){
+            running = false; stopBtn.hidden = true; paint();
+            txt.textContent += stopped ? ' · stopped' : err ? '' : ' · finished';
+            update();
+            if (!err) toast(cleared.length ? 'AI cleared ' + cleared.length + " question(s) that don't need a picture. The rest stay in the list."
+                                           : 'AI found no false alarms: every checked question needs a picture.', 'success');
+            if (cleared.length) setTimeout(function(){
+                if (mode === 'all') load(location.pathname + location.search, {replace: true});
+                else removeCards(cleared);
+            }, 1400);
+        }
+        (function next(){
+            paint();
+            if (stopped) return finish();
+            var fd = new FormData(); fd.set('_csrf_token', CSRF);
+            if (mode === 'all') {
+                fd.set('scope', 'all'); fd.set('after', after);
+                ['subject_id', 'year', 'exam_body'].forEach(function(k){ var el = form.querySelector('[name=' + k + ']'); fd.set(k, el ? el.value : ''); });
+                fd.set('q', qs.get('q') || '');
+            } else {
+                var chunk = ids.slice(i, i + 8); i += chunk.length;
+                if (!chunk.length) return finish();
+                fd.set('question_ids', chunk.join(','));
+                chunk.forEach(function(id){ note(id, '', '<i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> AI is checking this question…'); });
+            }
+            post(form.dataset.ai, fd).then(function(r){
+                if (!r.ok) { err = r.error || r.message || 'The AI check failed.'; toast(err, 'error'); return finish(); }
+                done += r.checked || 0;
+                if (mode === 'all') { total = done + (r.remaining || 0); if (r.after) after = r.after; }
+                (r.kept || []).forEach(function(k){ note(k.id, 'warn', '<i class="fas fa-image" aria-hidden="true"></i> AI: needs a picture — ' + esc(k.why)); });
+                (r.cleared || []).forEach(function(c){
+                    cleared.push(c.id);
+                    note(c.id, 'ok', '<i class="fas fa-circle-check" aria-hidden="true"></i> AI: no picture needed — ' + esc(c.why));
+                    var cb = document.querySelector('.ni-q[data-qid="' + c.id + '"] .ni-check'); if (cb) { cb.checked = false; cb.disabled = true; }
+                });
+                if (mode === 'all' ? r.done : i >= ids.length) return finish();
+                next();
+            }).catch(function(){ err = 'Network problem — try again.'; toast(err, 'error'); finish(); });
+        })();
+    }
+    document.addEventListener('click', function(e){
+        if (e.target.closest && e.target.closest('#niAiSel')) {
+            var ids = selected().map(function(c){ return c.value; });
+            if (!ids.length) { toast('Select the questions to check first.', 'warning'); return; }
+            aiRun('sel', ids);
+            return;
+        }
+        if (e.target.closest && e.target.closest('#niAiAll')) {
+            var n = (document.querySelector('[data-part="matching"]') || {}).textContent || 'the';
+            ask('Ask AI about all ' + n + ' question(s) matching these filters? The ones it is sure don\'t need a picture are cleared; the rest stay in the list.')
+                .then(function(ok){ if (ok) aiRun('all', []); });
+        }
     });
     window.addEventListener('beforeunload', function(e){ if (running) { e.preventDefault(); e.returnValue = ''; } });
 

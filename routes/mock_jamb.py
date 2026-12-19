@@ -2988,6 +2988,64 @@ def bank_needs_images_bulk():
                      back=back, removed=ids)
 
 
+@mock_jamb_bp.route('/bank/needs-images/ai-check', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_needs_images_ai():
+    """AI second opinion on flagged questions: each one the AI is confident
+    can be answered from its text alone is marked "no image needed"; the rest
+    stay in the queue. One small batch per call (JSON), so the page and the
+    app loop with progress and can stop at any time.
+
+    ``question_ids`` (comma list) checks those; ``scope=all`` checks every
+    flagged question matching ``subject_id`` / ``year`` / ``exam_body`` / ``q``,
+    resuming after question id ``after``."""
+    from utils import needs_image_ai
+    ok, cfg = needs_image_ai.config()
+    if not ok:
+        return jsonify(ok=False, error=cfg), 400
+    base = MockJAMBQuestion.query.filter(
+        MockJAMBQuestion.mock_exam_id.is_(None),
+        MockJAMBQuestion.needs_image.is_(True))
+    if (request.form.get('scope') or '') == 'all':
+        subject_id = request.form.get('subject_id', type=int)
+        year = (request.form.get('year') or '').strip()
+        exam_body = (request.form.get('exam_body') or '').strip()
+        search = (request.form.get('q') or '').strip()
+        if subject_id:
+            base = base.filter(MockJAMBQuestion.subject_id == subject_id)
+        if year:
+            base = base.filter(MockJAMBQuestion.exam_year == year)
+        if exam_body:
+            base = base.filter(MockJAMBQuestion.exam_body == exam_body)
+        if search:
+            base = base.filter(MockJAMBQuestion.question_text.ilike('%' + search[:80] + '%'))
+        after = request.form.get('after', 0, type=int) or 0
+        pending = base.filter(MockJAMBQuestion.id > after).order_by(MockJAMBQuestion.id)
+        remaining = pending.count()
+        rows = pending.limit(needs_image_ai.BATCH).all()
+    else:
+        raw = request.form.get('question_ids') or ''
+        ids = [int(x) for x in raw.split(',') if x.strip().isdigit()][:needs_image_ai.BATCH]
+        rows = base.filter(MockJAMBQuestion.id.in_(ids)).order_by(MockJAMBQuestion.id).all() if ids else []
+        remaining = len(rows)
+    if not rows:
+        return jsonify(ok=True, checked=0, cleared=[], kept=[], remaining=0, done=True, after=None)
+    subj_name = {s.id: s.name for s in _mock_subjects()}
+    r = needs_image_ai.check(rows, subj_name)
+    if r['error'] and not r['cleared']:
+        db.session.rollback()
+        return jsonify(ok=False, error=r['error']), 502
+    db.session.commit()
+    if r['cleared']:
+        from utils.audit import log_action
+        log_action('mock_jamb.bank_needs_images_ai',
+                   detail=f"cleared={len(r['cleared'])} kept={len(r['kept'])}")
+    left = max(0, remaining - len(rows))
+    return jsonify(ok=True, checked=len(rows), cleared=r['cleared'], kept=r['kept'],
+                   remaining=left, done=left == 0, after=rows[-1].id)
+
+
 @mock_jamb_bp.route('/bank/images/repair', methods=['POST'])
 @login_required
 @csrf_protect

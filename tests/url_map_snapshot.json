@@ -5449,6 +5449,13 @@
 ]
 ],
 [
+"mock_jamb.bank_needs_images_ai",
+"/mock-jamb/bank/needs-images/ai-check",
+[
+"POST"
+]
+],
+[
 "mock_jamb.bank_needs_images_bulk",
 "/mock-jamb/bank/needs-images/bulk",
 [

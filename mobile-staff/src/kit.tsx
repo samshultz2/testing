@@ -248,8 +248,27 @@ export function Badge({ text, tint = 'slate' }: { text: string | number; tint?: 
 }
 
 /** Sticky save bar at the bottom of a long form. */
-export function SaveBar({ text, sub, children }: { text: string; sub?: string; children: React.ReactNode }) {
+export function SaveBar({ text, sub, children, onClose }: { text: string; sub?: string; children: React.ReactNode; onClose?: () => void }) {
   const insets = useSafeAreaInsets();
+  if (onClose) {
+    // Two rows (count and ✕ on top, buttons sharing the width below) for bars
+    // with more buttons than fit beside the text on a phone.
+    return (
+      <View style={{ backgroundColor: tbg('#fff'), borderTopWidth: 1, borderTopColor: C.line,
+        paddingHorizontal: 16, paddingTop: 10, paddingBottom: insets.bottom + 10 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontWeight: '700', color: C.ink }}>{text}</Text>
+            {sub ? <Text style={{ fontSize: 12, color: C.muted }}>{sub}</Text> : null}
+          </View>
+          <Pressable onPress={onClose} hitSlop={10} accessibilityRole="button" accessibilityLabel="Cancel">
+            <Icon name="close" size={22} color={C.muted} />
+          </Pressable>
+        </View>
+        <View style={{ flexDirection: 'row', gap: 8 }}>{children}</View>
+      </View>
+    );
+  }
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg('#fff'), borderTopWidth: 1, borderTopColor: C.line,
       paddingHorizontal: 16, paddingTop: 10, paddingBottom: insets.bottom + 10 }}>

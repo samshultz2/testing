@@ -528,32 +528,86 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
     if (!(await confirm(...ask[action]))) return;
     done(await act(M + '/bank/needs-images/bulk', { action, question_ids: (ids || []).join(','), subject_id: d.subject_id || '', year: d.year || '', exam_body: d.exam_body || '' }));
   };
+  // AI check: does each question really need a picture? Cleared ones leave the list.
+  const [ai, setAi] = useState<{ running: boolean; done: number; total: number; cleared: number; stopped?: boolean; error?: string } | null>(null);
+  const [aiNotes, setAiNotes] = useState<Record<number, { ok: boolean; why: string }>>({});
+  const stopAi = useRef(false);
+  const runAi = async (ids?: number[]) => {
+    if (ai?.running) return;
+    if (!ids && !(await confirm(`Ask AI about all ${d.matching ?? ''} matching questions?`, "The ones it is sure don't need a picture are cleared. The rest stay in the list.", 'Check'))) return;
+    stopAi.current = false;
+    setSel(null); setView(null);
+    let done = 0, cleared = 0, after = 0, i = 0, total = ids ? ids.length : 0, error = '';
+    setAi({ running: true, done, total, cleared });
+    while (!stopAi.current) {
+      let r: any;
+      if (ids) {
+        const chunk = ids.slice(i, i + 8); i += chunk.length;
+        if (!chunk.length) break;
+        r = await act(M + '/bank/needs-images/ai-check', { question_ids: chunk.join(',') });
+      } else {
+        r = await act(M + '/bank/needs-images/ai-check', { scope: 'all', after, subject_id: d.subject_id || '', year: d.year || '', exam_body: d.exam_body || '', q: d.search || '' });
+      }
+      if (!r.ok) { error = r.error; break; }
+      done += r.checked || 0;
+      if (!ids) { total = done + (r.remaining || 0); if (r.after) after = r.after; }
+      cleared += (r.cleared || []).length;
+      const notes: Record<number, { ok: boolean; why: string }> = {};
+      (r.cleared || []).forEach((x: any) => { notes[x.id] = { ok: true, why: x.why }; });
+      (r.kept || []).forEach((x: any) => { notes[x.id] = { ok: false, why: x.why }; });
+      setAiNotes((n) => ({ ...n, ...notes }));
+      setAi({ running: true, done, total, cleared });
+      if (ids ? i >= ids.length : r.done) break;
+    }
+    setAi({ running: false, done, total, cleared, stopped: stopAi.current, error });
+    if (error) notify('error', error);
+    else notify('success', cleared ? `AI cleared ${cleared} question${cleared === 1 ? '' : 's'} that don't need a picture. The rest stay here.` : 'AI found no false alarms: every checked question needs a picture.');
+    if (cleared) p.refresh();
+  };
   return (
     <PageView p={p} footer={() => sel ? (
-      <SaveBar text={`${sel.length} selected`}>
-        <Button title="Cancel" kind="ghost" onPress={() => setSel(null)} style={{ minHeight: 46, marginRight: 6 }} />
-        <Button title="Fine as is" kind="soft" disabled={!sel.length} onPress={() => bulk('dismiss', sel)} style={{ minHeight: 46, marginRight: 6 }} />
-        <Button title="Delete" kind="danger" disabled={!sel.length} onPress={() => bulk('delete', sel)} style={{ minHeight: 46 }} />
+      <SaveBar text={`${sel.length} selected`} sub="Tap questions to select them" onClose={() => setSel(null)}>
+        <Button title="Ask AI" icon="sparkles-outline" disabled={!sel.length} onPress={() => runAi(sel)} style={{ minHeight: 46, flex: 1.2 }} />
+        <Button title="Fine as is" kind="soft" disabled={!sel.length} onPress={() => bulk('dismiss', sel)} style={{ minHeight: 46, flex: 1 }} />
+        <Button title="Delete" kind="danger" disabled={!sel.length} onPress={() => bulk('delete', sel)} style={{ minHeight: 46, flex: 1 }} />
       </SaveBar>
     ) : null}>{() => {
       const qs = d.questions || [];
       const pg = d.pagination || {};
       return (
         <>
-          <Head title="Need a picture" sub="Kept out of mocks until a figure is added"
+          <Head title="Need a picture" sub="Kept out of mocks until a figure is added. AI can check which really need one."
             right={<ActionMenu items={[
+              qs.length && { icon: 'sparkles-outline', label: `Check all ${d.matching ?? ''} with AI`, onPress: () => runAi() },
               qs.length && { icon: 'checkbox-outline', label: 'Select questions', onPress: () => setSel([]) },
               d.matching && { icon: 'checkmark-done-outline', label: `Mark all ${d.matching} as fine`, onPress: () => bulk('dismiss_all') },
             ]} />} />
           {banner}
+          {ai ? (
+            <View style={[s.card, { borderWidth: 1, borderColor: tbd('#c7d2fe') }]}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Icon name="sparkles" size={18} color={C.brand} style={{ marginRight: 8 }} />
+                <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{ai.running ? 'AI is checking…' : ai.error ? 'AI check stopped' : ai.stopped ? 'AI check stopped' : 'AI check finished'}</Text>
+                {ai.running ? <Button title="Stop" kind="ghost" onPress={() => { stopAi.current = true; }} style={{ minHeight: 36 }} />
+                  : <Pressable onPress={() => setAi(null)} hitSlop={10} accessibilityLabel="Close"><Icon name="close" size={20} color={C.muted} /></Pressable>}
+              </View>
+              <View style={{ height: 8, borderRadius: 999, backgroundColor: C.line, marginTop: 10, overflow: 'hidden' }}>
+                <View style={{ width: `${ai.total ? Math.round((ai.done / ai.total) * 100) : 0}%`, height: '100%', backgroundColor: C.brand, borderRadius: 999 }} />
+              </View>
+              <Text style={{ color: C.muted, fontSize: 13, marginTop: 8 }}>
+                {`${ai.done}${ai.total ? ` of ${ai.total}` : ''} checked · ${ai.cleared} don't need a picture`}{ai.error ? ` · ${ai.error}` : ''}
+              </Text>
+            </View>
+          ) : null}
           <Tiles items={[{ label: 'Waiting', value: d.total, tone: d.total ? 'mid' : 'good' }, { label: 'Marked fine', value: d.dismissed }]} />
-          <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v, page: 1 })} items={[{ value: '', label: 'All subjects', count: d.total }, ...(d.subject_counts || []).map((x: any) => (Array.isArray(x) ? { value: x[0], label: d.subj_name?.[x[0]] || String(x[0]), count: x[1] } : { value: x.subject_id, label: x.name, count: x.count }))]} />
+          <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v, page: 1 })} items={[{ value: '', label: 'All subjects', count: d.total }, ...(d.subject_counts || []).map((x: any) => (Array.isArray(x) ? { value: x[0], label: d.subj_name?.[x[0]] || String(x[0]), count: x.length > 2 ? x[2] : x[1] } : { value: x.subject_id, label: x.name, count: x.count }))]} />
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Select style={{ flex: 1 }} label="Year" value={d.year || ''} blank="Any" options={(d.years || []).map((y: any) => ({ value: y, label: String(y) }))} onChange={(v) => p.go({ year: v, page: 1 })} />
             <Select style={{ flex: 1 }} label="Exam" value={d.exam_body || ''} blank="Any" options={['JAMB', 'WAEC', 'NECO'].map((x) => ({ value: x, label: x }))} onChange={(v) => p.go({ exam_body: v, page: 1 })} />
           </View>
           <QList qs={qs} start={(pg.page - 1) * (d.per_page || 20)} sel={sel} onTap={(id) => { if (sel) setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]); else setView(qs.find((x: any) => x.id === id)); }}
-            meta={(x: any) => [d.subj_name?.[x.subject_id], d.reasons?.[x.id], x.exam_year].filter(Boolean).join(' · ')} />
+            meta={(x: any) => [d.subj_name?.[x.subject_id], d.reasons?.[x.id], x.exam_year,
+              aiNotes[x.id] && (aiNotes[x.id].ok ? `AI: no picture needed — ${aiNotes[x.id].why}` : `AI: needs a picture — ${aiNotes[x.id].why}`)].filter(Boolean).join(' · ')} />
           {!qs.length ? <Blank icon="image-outline" title="Nothing waiting" text="Questions that mention a figure the bank doesn't have show here." /> : null}
           <Pager page={pg.page} pages={pg.pages} go={(n) => p.go({ page: n })} />
           <QSheet q={view} onClose={() => setView(null)}
@@ -562,7 +616,9 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
             extra={view ? (
               <>
                 {d.reasons?.[view.id] ? <Banner tone="warn" text={d.reasons[view.id]} /> : null}
+                {aiNotes[view.id] ? <Banner tone={aiNotes[view.id].ok ? 'success' : 'warn'} text={`AI: ${aiNotes[view.id].ok ? 'no picture needed' : 'needs a picture'} — ${aiNotes[view.id].why}`} /> : null}
                 <Button title="Add the picture" icon="image" onPress={() => addPicture(view)} style={{ marginTop: 8 }} />
+                <Button title="Ask AI if it needs one" icon="sparkles-outline" kind="soft" onPress={() => runAi([view.id])} style={{ marginTop: 6 }} />
                 <Button title="It doesn't need one" icon="checkmark" kind="ghost" onPress={async () => done(await act(`${M}/bank/question/${view.id}/set-image`, { dismiss: '1' }))} style={{ marginTop: 6 }} />
               </>
             ) : null} />
