@@ -183,7 +183,7 @@ def sync_soon(every=600):
     Edits, imports and the needs-images page still call ``sync(force=True)``."""
     import os
     import threading
-    from flask import copy_current_request_context, has_request_context
+    from flask import current_app, g, has_request_context
     from models import db
     if os.environ.get('POSYHUB_TESTING') == '1' or not has_request_context():
         return sync(every=every)
@@ -192,22 +192,34 @@ def sync_soon(every=600):
     if now - _last.get(key, -1e9) < every or _running.get(key):
         return None
     _running[key] = True
+    # The thread gets its own app context carrying only this school's database
+    # (and tenant, for its upload folder). It must NOT share the page's request:
+    # pushing a copied request context re-matches the URL on that same request
+    # object, which changes request.url_rule under the page while it renders
+    # (the app's /staff/site proxy then lost the page's template helpers).
+    app = current_app._get_current_object()
+    tenant = g.__dict__.get('tenant')
+    engine = g.__dict__.get('tenant_engine')
 
-    @copy_current_request_context
     def run():
-        try:
-            sync(force=True)
-        except Exception:
+        with app.app_context():
+            if tenant is not None:
+                g.tenant = tenant
+            if engine is not None:
+                g.tenant_engine = engine
             try:
-                db.session.rollback()
+                sync(force=True)
             except Exception:
-                pass
-        finally:
-            _running.pop(key, None)
-            try:
-                db.session.remove()
-            except Exception:
-                pass
+                try:
+                    db.session.rollback()
+                except Exception:
+                    pass
+            finally:
+                _running.pop(key, None)
+                try:
+                    db.session.remove()
+                except Exception:
+                    pass
 
     threading.Thread(target=run, name='mock-figures-sync', daemon=True).start()
     return None
