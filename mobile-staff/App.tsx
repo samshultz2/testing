@@ -33,6 +33,7 @@ import NoticesScreen, { NewNoticeScreen } from './src/screens/NoticesScreen';
 import MessagesScreen, { MessageScreen } from './src/screens/MessagesScreen';
 import MeScreen from './src/screens/MeScreen';
 import MenuScreen from './src/screens/MenuScreen';
+import AreaScreen from './src/screens/AreaScreen';
 import './src/routes';
 import { AppLock, NotificationsScreen, OfflineBar, OutboxScreen, ScanScreen, SearchScreen } from './src/screens/NativeScreens';
 import { navRef, openPath, rootNav, startNotifications } from './src/push';
@@ -120,7 +121,7 @@ function MainTabs() {
       <Tabs.Screen name="Home" component={HomeScreen} options={{ tabBarIcon: icon('home'), title: 'Home' }} />
       {features.students ? <Tabs.Screen name="Students" component={StudentsScreen} options={{ tabBarIcon: icon('people'), title: 'Students', headerShown: true, ...tabHeader }} /> : null}
       {features.notices ? <Tabs.Screen name="Notices" component={NoticesScreen} options={{ tabBarIcon: icon('megaphone'), title: 'Notices', headerShown: true, ...tabHeader }} /> : null}
-      <Tabs.Screen name="All" component={MenuScreen} options={{ tabBarIcon: icon('grid'), title: 'All features' }} />
+      <Tabs.Screen name="All" component={MenuScreen} options={{ tabBarIcon: icon('grid'), title: 'Menu' }} />
       <Tabs.Screen name="Me" component={MeScreen} options={{ tabBarIcon: icon('person-circle'), title: 'Me' }} />
     </Tabs.Navigator>
   );
@@ -144,6 +145,7 @@ function Root() {
         <>
           <Stack.Screen name="Main" component={MainTabs} options={{ headerShown: false }} />
           <Stack.Screen name="Scan" component={ScanScreen} options={{ title: 'Scan', headerTransparent: true, headerTintColor: '#fff', headerTitleStyle: { fontFamily: F.head, fontSize: 19, color: '#fff' } }} />
+          <Stack.Screen name="Area" component={AreaScreen} options={({ route }: any) => ({ title: route.params?.title || 'Menu' })} />
           <Stack.Screen name="Search" component={SearchScreen} options={{ title: 'Search everything' }} />
           <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ title: 'Notifications' }} />
           <Stack.Screen name="Outbox" component={OutboxScreen} options={{ title: 'Waiting to send' }} />

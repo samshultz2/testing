@@ -318,7 +318,7 @@ export function Stats({ items }: { items: [string | number, string][] }) {
     <View style={{ flexDirection: 'row' }}>
       {items.map(([v, l], i) => (
         <View key={i} style={{ flex: 1, alignItems: 'center' }}>
-          <RNText style={{ fontFamily: F.head, fontSize: 22, color: C.ink }}>{v}</RNText>
+          <RNText style={{ fontFamily: F.head, fontSize: 22, color: C.ink }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{fitValue(v)}</RNText>
           <Text style={{ fontSize: 12, color: C.muted, marginTop: 2 }}>{l}</Text>
         </View>
       ))}
@@ -376,6 +376,26 @@ export function Choices<T extends string | number>({ items, value, onChange }:
 export function naira(n: number | null | undefined) {
   const v = Number(n || 0);
   return '₦' + v.toLocaleString('en-NG', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+}
+
+/** Big amounts made short for tiles and cards: ₦3.09m, ₦185k, ₦1.2b. */
+export function nairaShort(n: number | null | undefined) {
+  const v = Number(n || 0);
+  const a = Math.abs(v);
+  const cut = (x: number, d: number) => String(Number(x.toFixed(d)));
+  const sign = v < 0 ? '-' : '';
+  if (a >= 1e9) return `${sign}₦${cut(a / 1e9, 2)}b`;
+  if (a >= 1e6) return `${sign}₦${cut(a / 1e6, 2)}m`;
+  if (a >= 1e5) return `${sign}₦${cut(a / 1e3, 0)}k`;
+  return naira(v);
+}
+
+/** A stat value that would not fit: long ₦ amounts become short (₦38.46m). */
+export function fitValue(v: any) {
+  if (typeof v !== 'string') return v;
+  const m = v.match(/^(-?)₦\s?([\d,]+(?:\.\d+)?)$/);
+  if (!m || v.length <= 9) return v;
+  return nairaShort(Number((m[1] || '') + m[2].replace(/,/g, '')));
 }
 
 /** A label over a small piece of text, for detail pages. */

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { C, ErrorBox, F, Icon, IconBox, IconName, Loading, s, Screen, Text, Tint, TINT } from './ui';
+import { C, ErrorBox, F, fitValue, Icon, IconBox, IconName, Loading, s, Screen, Text, Tint, TINT } from './ui';
 import { tbg, tfg, tbd } from './theme';
 import { scanInto, ScanKind } from './native';
 
@@ -127,8 +127,8 @@ export function Tiles({ items }: { items: ({ label: string; value: any; unit?: s
       {list.map((t, i) => (
         <View key={i} style={[s.card, { width: '48.5%', padding: 14, marginBottom: 10 }]}>
           <Text style={{ fontSize: 12.5, color: C.muted }} numberOfLines={1}>{t.label}</Text>
-          <Text style={{ fontFamily: F.head, fontSize: 22, color: tfg(toneColor(t.tone || '')), marginTop: 4 }} numberOfLines={1}>
-            {t.value ?? '–'}{t.unit ? <Text style={{ fontSize: 14, color: C.muted }}>{t.unit}</Text> : null}</Text>
+          <Text style={{ fontFamily: F.head, fontSize: 22, color: tfg(toneColor(t.tone || '')), marginTop: 4 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
+            {fitValue(t.value) ?? '–'}{t.unit ? <Text style={{ fontSize: 14, color: C.muted }}>{t.unit}</Text> : null}</Text>
           {t.sub ? <Text style={{ fontSize: 12, color: C.muted, marginTop: 2 }} numberOfLines={2}>{t.sub}</Text> : null}
         </View>
       ))}

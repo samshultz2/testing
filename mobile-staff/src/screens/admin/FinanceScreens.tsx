@@ -336,7 +336,7 @@ export function FinRecordScreen({ navigation, route }: any) {
                     <View style={{ flexDirection: 'row', alignItems: 'flex-end', marginBottom: 8 }}>
                       <View style={{ flex: 1 }}>
                         <Text style={{ color: C.muted }}>Balance</Text>
-                        <Text style={{ fontFamily: F.head, fontSize: 26, color: tfg(d.bill.balance > 0 ? C.bad : C.good) }}>{naira(d.bill.balance)}</Text>
+                        <Text style={{ fontFamily: F.head, fontSize: 26, color: tfg(d.bill.balance > 0 ? C.bad : C.good) }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{naira(d.bill.balance)}</Text>
                       </View>
                       <Pressable onPress={() => statement(navigation, d.urls.statement, d.student.full_name)}><Text style={{ color: C.brand, fontWeight: '700' }}>Statement</Text></Pressable>
                     </View>

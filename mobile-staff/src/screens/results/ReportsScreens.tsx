@@ -145,7 +145,7 @@ export function ReportsSummaryScreen({ navigation, route }: any) {
           ) : null}
           {fi ? (
             <Block icon="wallet" title="Fees this term" link={L.finance} linkText="Finance" navigation={navigation}>
-              <Text style={{ fontWeight: '800', fontSize: 22, color: C.ink }}>{naira(Math.round(fi.collected))}</Text>
+              <Text style={{ fontWeight: '800', fontSize: 22, color: C.ink }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{naira(Math.round(fi.collected))}</Text>
               <Text style={{ color: C.muted }}>collected of {naira(Math.round(fi.payable))}</Text>
               <Meter value={fi.collected} max={fi.payable || 1} color={tfg(toneColor(toneOf(fi.rate, 80, 50)))} />
               <View style={{ height: 10 }} />

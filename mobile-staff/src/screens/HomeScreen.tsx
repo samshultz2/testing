@@ -6,7 +6,7 @@ import { useLoad } from '../useLoad';
 import AppUpdateBar from '../components/AppUpdateBar';
 import ClockCard from '../components/ClockCard';
 import {
-  C, Card, F, Grid, Hero, HeroChips, HeroText, HeroTitle, Icon, IconBox, IconName, naira, Row, Screen, Section, Stats, Text, Tile,
+  C, Card, F, Grid, Hero, HeroChips, HeroText, HeroTitle, Icon, IconBox, IconName, naira, nairaShort, Row, Screen, Section, Stats, Text, Tile,
 } from '../ui';
 import { tbg, tfg, tbd } from '../theme';
 import { haptic } from '../native';
@@ -120,18 +120,7 @@ export default function HomeScreen({ navigation }: any) {
             <Stats items={[[st.total_students ?? 0, 'students'], [Math.round(st.average_attendance || 0) + '%', 'attendance'],
               [st.male_students ?? 0, 'boys'], [st.female_students ?? 0, 'girls']]} />
           </Card>
-          {fin ? (
-            <Card>
-              <Text style={{ color: C.muted, fontSize: 13, marginBottom: 10 }}>Fees · {fin.selected_term}</Text>
-              <Stats items={[[naira(fin.collected), 'collected'], [naira(fin.outstanding), 'outstanding'],
-                [Math.round(fin.rate || 0) + '%', 'paid']]} />
-              {fin.defaulter_count ? (
-                <Text style={{ color: C.warn, fontSize: 13, marginTop: 12, textAlign: 'center' }}>
-                  {fin.defaulter_count} student{fin.defaulter_count === 1 ? '' : 's'} owing
-                </Text>
-              ) : null}
-            </Card>
-          ) : null}
+          {fin ? <FeesCard fin={fin} onOpen={() => navigation.navigate('FinHome')} onOwing={() => navigation.navigate('FinDefaulters')} /> : null}
         </>
       ) : null}
 
@@ -163,7 +152,7 @@ export default function HomeScreen({ navigation }: any) {
         </>
       ) : null}
 
-      <Row title="All features" sub="Everything your account can use" icon="grid" tint="indigo" onPress={() => navigation.navigate('All')} />
+      <Row title="Menu" sub="Every area your account can use" icon="grid" tint="indigo" onPress={() => navigation.navigate('All')} />
 
       {!Object.entries(f).some(([k, v]) => v && !['self_service', 'dashboard'].includes(k)) ? (
         <Card>
@@ -172,5 +161,52 @@ export default function HomeScreen({ navigation }: any) {
         </Card>
       ) : null}
     </Screen>
+  );
+}
+
+/** Term fees at a glance: short amounts that never wrap, a progress bar, tap for exact figures. */
+function FeesCard({ fin, onOpen, onOwing }: { fin: any; onOpen: () => void; onOwing: () => void }) {
+  const [exact, setExact] = useState(false);
+  const collected = Number(fin.collected || 0);
+  const outstanding = Number(fin.outstanding || 0);
+  const total = Number(fin.payable_total || 0) || collected + outstanding;
+  const rate = Math.max(0, Math.min(100, Number(fin.rate ?? (total ? (collected / total) * 100 : 0))));
+  const money = exact ? naira : nairaShort;
+  return (
+    <Card>
+      <Pressable onPress={() => { haptic.tap(); setExact((x) => !x); }} accessibilityRole="button"
+        accessibilityLabel={`Fees: ${naira(collected)} collected of ${naira(total)}, ${Math.round(rate)}% paid. Tap for ${exact ? 'short' : 'exact'} amounts`}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <Text style={{ flex: 1, color: C.muted, fontSize: 13 }} numberOfLines={1}>Fees · {fin.selected_term}</Text>
+          <View style={{ backgroundColor: C.soft, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}>
+            <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: 12 }}>{Math.round(rate)}% paid</Text>
+          </View>
+        </View>
+        <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: 8, flexWrap: 'wrap' }}>
+          <Text style={{ fontFamily: F.head, fontSize: 28, color: C.ink, letterSpacing: -0.3, marginRight: 6 }}
+            numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{money(collected)}</Text>
+          <Text style={{ color: C.muted, fontSize: 13 }} numberOfLines={1}>collected of {money(total)}</Text>
+        </View>
+        <View style={{ height: 10, borderRadius: 999, backgroundColor: C.line, marginTop: 12, overflow: 'hidden' }}>
+          <View style={{ width: `${rate}%`, height: '100%', borderRadius: 999, backgroundColor: C.good }} />
+        </View>
+        <Text style={{ color: C.faint, fontSize: 11, marginTop: 6 }}>{exact ? 'Tap for short amounts' : 'Tap for exact amounts'}</Text>
+      </Pressable>
+      <View style={{ height: 1, backgroundColor: C.line, marginVertical: 12 }} />
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <Pressable onPress={onOpen} style={{ flex: 1 }} accessibilityRole="button" accessibilityLabel="Open finance overview">
+          <Text style={{ color: C.muted, fontSize: 12 }}>Outstanding</Text>
+          <Text style={{ fontFamily: F.head, fontSize: 18, color: C.ink, marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{money(outstanding)}</Text>
+        </Pressable>
+        <View style={{ width: 1, alignSelf: 'stretch', backgroundColor: C.line, marginHorizontal: 12 }} />
+        <Pressable onPress={onOwing} style={{ flex: 1 }} accessibilityRole="button" accessibilityLabel="Open who owes">
+          <Text style={{ color: C.muted, fontSize: 12 }}>Students owing</Text>
+          <Text style={{ fontFamily: F.head, fontSize: 18, color: fin.defaulter_count ? C.warn : C.good, marginTop: 2 }}>{fin.defaulter_count ?? 0}</Text>
+        </Pressable>
+        <Pressable onPress={onOpen} hitSlop={10} accessibilityLabel="Open finance">
+          <Icon name="chevron-forward" size={18} color={C.faint} />
+        </Pressable>
+      </View>
+    </Card>
   );
 }

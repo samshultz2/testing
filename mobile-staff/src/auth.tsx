@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { forgetPush } from './push';
 import { clearOutbox } from './outbox';
+import { clearMenuPrefs } from './menuAreas';
 import { api, clearToken, Features, forgetSchool, loadSaved, saveSession, School, setSignedOutHandler, StaffUser } from './api';
 
 type AuthState = {
@@ -65,6 +66,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const changeSchool = useCallback(async () => {
     await forgetPush();
     clearOutbox();
+    clearMenuPrefs();
     try { await api.post('/staff/logout'); } catch { /* ignore */ }
     await forgetSchool();
     setBase(''); setSchoolState(null); setUser(null);
