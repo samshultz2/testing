@@ -1660,3 +1660,36 @@ def test_me_lists_branches_for_the_app_switcher(client, school, app, monkeypatch
     monkeypatch.setattr(bs, 'is_central', lambda: False)
     b = client.get('/api/v1/staff/me', headers=h).get_json()['user']['branches']
     assert b['central'] is False and b['list'] == []
+
+
+def test_home_birthdays_through_the_app(client, school, app):
+    """The app's Home reads the dashboard's birthday widget: today's and this
+    week's birthdays, each with the student id so the app can open the profile."""
+    from datetime import date, timedelta
+    from models import Student, db
+    from utils import timeutil
+    today = timeutil.today()
+    soon = today + timedelta(days=3)
+    with app.app_context():
+        st = db.session.get(Student, school['kid'])
+        old_dob = st.date_of_birth
+        st.date_of_birth = date(today.year - 12, today.month, today.day) if not (today.month == 2 and today.day == 29) \
+            else date(2012, 2, 29)
+        db.session.commit()
+    h = _hdr(client, 'sapp_admin')
+    try:
+        d = client.get('/api/v1/staff/site/api/dashboard/widget/people', headers=h).get_json()
+        assert [b['id'] for b in d['birthdays_today']] == [school['kid']]
+        assert d['birthdays_today'][0]['full_name'] and 'date_label' in d['birthdays_today'][0]
+        with app.app_context():
+            st = db.session.get(Student, school['kid'])
+            st.date_of_birth = date(2012, soon.month, min(soon.day, 28))
+            db.session.commit()
+        d = client.get('/api/v1/staff/site/api/dashboard/widget/people', headers=h).get_json()
+        if soon.day <= 28:
+            assert school['kid'] in [b['id'] for b in d['birthdays_week']]
+    finally:
+        with app.app_context():
+            st = db.session.get(Student, school['kid'])
+            st.date_of_birth = old_dob
+            db.session.commit()

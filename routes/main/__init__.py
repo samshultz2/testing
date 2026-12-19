@@ -349,9 +349,8 @@ def dashboard_payload():
         class_stats=class_stats,
         attendance_stats=_dash_attendance_stats(active_term, tscope),
         headline_kpis=_dash_headline_kpis(active_term, active_session, tscope),
-        birthdays_today=[{'full_name': s.full_name, 'age': s.age} for s in birthdays_today],
-        birthdays_week=[{'full_name': s.full_name,
-                         'date_label': s.date_of_birth.strftime('%d %b')} for s in birthdays_week],
+        birthdays_today=[_ser_birthday(s) for s in birthdays_today],
+        birthdays_week=[_ser_birthday(s) for s in birthdays_week],
         age_distribution=_dash_age_distribution(tscope),
         religion_stats=_dash_religion_stats(tscope),
         total_subjects=Subject.query.filter_by(is_active=True).count(),
@@ -1177,9 +1176,8 @@ def _dash_widget_slice(block_id):
             Student.query.filter_by(is_active=True), tscope).order_by(
             Student.created_at.desc()).limit(5).all()
         return {
-            'birthdays_today': [{'full_name': s.full_name, 'age': s.age} for s in bt],
-            'birthdays_week': [{'full_name': s.full_name,
-                                'date_label': s.date_of_birth.strftime('%d %b')} for s in bw],
+            'birthdays_today': [_ser_birthday(s) for s in bt],
+            'birthdays_week': [_ser_birthday(s) for s in bw],
             'recent_students': [_ser_student_brief(s) for s in recent_students],
             'recent_activity': [{'action': a.action, 'detail': a.detail, 'user': a.user,
                                  'created_at': a.created_at.strftime('%d %b %H:%M') if a.created_at else ''}
@@ -1459,6 +1457,12 @@ def _viewer_student_scope(query):
     if tids is not None:
         q = q.filter(Student.id.in_(tids or [-1]))
     return q
+
+
+def _ser_birthday(s):
+    """A birthday row for the dashboard (website widget and staff app)."""
+    return {'id': s.id, 'full_name': s.full_name, 'age': s.age,
+            'date_label': s.date_of_birth.strftime('%d %b') if s.date_of_birth else ''}
 
 
 def _dash_birthdays(tscope=None):

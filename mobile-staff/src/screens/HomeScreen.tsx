@@ -7,7 +7,7 @@ import AppUpdateBar from '../components/AppUpdateBar';
 import ClockCard from '../components/ClockCard';
 import BranchSwitcher from '../components/BranchSwitcher';
 import {
-  C, Card, F, Grid, Hero, HeroChips, HeroText, HeroTitle, Icon, IconBox, IconName, naira, nairaShort, Row, Screen, Section, Stats, Text, Tile,
+  Avatar, C, Card, F, Grid, Hero, HeroChips, HeroText, HeroTitle, Icon, IconBox, IconName, naira, nairaShort, Row, Screen, Section, Stats, Text, Tile,
 } from '../ui';
 import { tbg, tfg, tbd } from '../theme';
 import { haptic } from '../native';
@@ -42,6 +42,16 @@ function useOverview(enabled: boolean, fees: boolean) {
   }, [enabled, fees]);
 }
 
+/** Students' birthdays today and this week (the website dashboard's own widget). */
+function useBirthdays(enabled: boolean) {
+  return useLoad(async () => {
+    if (!enabled) return null;
+    const d = await api.site('/api/dashboard/widget/people').catch(() => null);
+    if (!d) return null;
+    return { today: (d.birthdays_today || []) as any[], week: (d.birthdays_week || []) as any[] };
+  }, [enabled]);
+}
+
 function HeaderIcon({ icon, label, onPress, badge }: { icon: IconName; label: string; onPress: () => void; badge?: number }) {
   return (
     <Pressable onPress={() => { haptic.tap(); onPress(); }} hitSlop={6} accessibilityLabel={label}
@@ -64,8 +74,9 @@ export default function HomeScreen({ navigation }: any) {
   const today = useToday(!!f.timetable);
   const over = useOverview(!!f.dashboard, !!f.fees);
   const clock = useLoad(() => api.get('/staff/me/today').catch(() => null), []);
+  const bdays = useBirthdays(!!(f.students || f.dashboard));
   const first = (user?.name || '').split(' ')[0] || 'there';
-  const reload = () => { today.reload(); over.reload(); clock.reload(); };
+  const reload = () => { today.reload(); over.reload(); clock.reload(); bdays.reload(); };
   // Fresh figures when coming back (e.g. after recording a payment or marking the register).
   const ref = useRef(reload); ref.current = reload;
   useEffect(() => {
@@ -126,6 +137,8 @@ export default function HomeScreen({ navigation }: any) {
         </>
       ) : null}
 
+      {bdays.data ? <BirthdaysCard data={bdays.data} navigation={navigation} /> : null}
+
       <Grid>
         {tiles.filter((t) => t[0]).map(([, title, icon, tint, sub, screen]) => (
           <Tile key={title} icon={icon} tint={tint} title={title} sub={sub} onPress={() => navigation.navigate(screen)} />
@@ -163,6 +176,44 @@ export default function HomeScreen({ navigation }: any) {
         </Card>
       ) : null}
     </Screen>
+  );
+}
+
+/** Birthdays today (highlighted) and in the next six days; tap a name for the profile. */
+function BirthdaysCard({ data, navigation }: { data: { today: any[]; week: any[] }; navigation: any }) {
+  const [all, setAll] = useState(false);
+  const rows = [...data.today.map((s) => ({ ...s, now: true })), ...data.week.map((s) => ({ ...s, now: false }))];
+  const shown = all ? rows : rows.slice(0, 5);
+  return (
+    <>
+      <Section title={data.today.length ? `🎂 Birthdays · ${data.today.length} today` : '🎂 Birthdays this week'} />
+      <Card style={{ paddingVertical: 4 }}>
+        {rows.length ? shown.map((s, i) => {
+          const age = s.age != null ? Number(s.age) + (s.now ? 0 : 1) : null;
+          return (
+            <Pressable key={`${s.id}-${i}`} accessibilityRole="button"
+              onPress={() => { haptic.tap(); if (s.id) navigation.navigate('Student', { url: `/students/${s.id}` }); }}
+              style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, paddingHorizontal: s.now ? 8 : 0,
+                marginHorizontal: s.now ? -8 : 0, borderRadius: s.now ? 10 : 0, backgroundColor: s.now ? tbg('#fef3c7') : 'transparent',
+                borderBottomWidth: !s.now && i < shown.length - 1 ? 1 : 0, borderBottomColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
+              <Avatar name={s.full_name} size={34} />
+              <View style={{ flex: 1, marginLeft: 10 }}>
+                <Text style={{ color: C.ink, fontWeight: '600' }} numberOfLines={1}>{s.full_name}</Text>
+                <Text style={{ color: C.muted, fontSize: 12.5 }}>
+                  {s.now ? 'Today' : s.date_label}{age ? ` · turns ${age}` : ''}
+                </Text>
+              </View>
+              {s.now ? <Text style={{ fontSize: 18 }}>🎉</Text> : <Icon name="chevron-forward" size={16} color={C.muted} />}
+            </Pressable>
+          );
+        }) : <Text style={{ color: C.muted, paddingVertical: 10 }}>No birthdays in the next 7 days.</Text>}
+        {rows.length > 5 ? (
+          <Pressable onPress={() => setAll((x) => !x)} style={{ paddingVertical: 10, alignItems: 'center' }}>
+            <Text style={{ color: C.brand, fontWeight: '700' }}>{all ? 'Show fewer' : `Show all ${rows.length}`}</Text>
+          </Pressable>
+        ) : null}
+      </Card>
+    </>
   );
 }
 
