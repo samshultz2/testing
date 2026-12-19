@@ -212,6 +212,8 @@ export type School = {
 export type StaffUser = {
   id: number; username: string; name: string; email: string; phone: string; role: string; role_label: string;
   is_admin: boolean; is_teacher: boolean; must_change_password: boolean; modules: string[];
+  /** Branch picker data (missing on older servers). */
+  branches?: { central: boolean; list: { id: number; name: string; code: string }[]; viewing: number | null; own: string | null };
 };
 export type Features = Partial<Record<'attendance' | 'scores' | 'results' | 'timetable' | 'students' | 'fees' | 'record_payment'
   | 'notices' | 'post_notice' | 'messages' | 'dashboard' | 'self_service', boolean>>;

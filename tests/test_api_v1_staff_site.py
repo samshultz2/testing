@@ -1635,3 +1635,28 @@ def test_view_branch_header_sets_the_branch_for_central_staff(client, school, ap
     with app.app_context():
         db.session.delete(db.session.get(Branch, bid))
         db.session.commit()
+
+
+def test_me_lists_branches_for_the_app_switcher(client, school, app, monkeypatch):
+    """/staff/me carries the branch picker: central staff get the active
+    branches and the one in view; branch staff only their branch's name."""
+    import utils.branch_scope as bs
+    from models import Branch, db
+    with app.app_context():
+        ids = []
+        for n in ('Switch East', 'Switch West'):
+            b = Branch.query.filter_by(name=n).first() or Branch(name=n, is_active=True)
+            db.session.add(b)
+            db.session.flush()
+            ids.append(b.id)
+        db.session.commit()
+    h = _hdr(client, 'sapp_admin')
+    monkeypatch.setattr(bs, 'is_central', lambda: True)
+    b = client.get('/api/v1/staff/me', headers=dict(h, **{'X-View-Branch': str(ids[1])})).get_json()['user']['branches']
+    assert b['central'] is True and b['viewing'] == ids[1]
+    assert {x['id'] for x in b['list']} >= set(ids)
+    b = client.get('/api/v1/staff/me', headers=h).get_json()['user']['branches']
+    assert b['viewing'] is None
+    monkeypatch.setattr(bs, 'is_central', lambda: False)
+    b = client.get('/api/v1/staff/me', headers=h).get_json()['user']['branches']
+    assert b['central'] is False and b['list'] == []

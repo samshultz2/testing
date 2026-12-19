@@ -5,6 +5,7 @@ import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
 import AppUpdateBar from '../components/AppUpdateBar';
 import ClockCard from '../components/ClockCard';
+import BranchSwitcher from '../components/BranchSwitcher';
 import {
   C, Card, F, Grid, Hero, HeroChips, HeroText, HeroTitle, Icon, IconBox, IconName, naira, nairaShort, Row, Screen, Section, Stats, Text, Tile,
 } from '../ui';
@@ -99,6 +100,7 @@ export default function HomeScreen({ navigation }: any) {
         <HeaderIcon icon="scan" label="Scan a code" onPress={() => scanAnything(navigation)} />
         <HeaderIcon icon="notifications-outline" label="Notifications" badge={bell} onPress={() => navigation.navigate('Notifications')} />
       </View>
+      <BranchSwitcher navigation={navigation} />
 
       <ClockCard data={clock.data} reload={clock.reload} />
 

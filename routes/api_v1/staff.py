@@ -1020,7 +1020,29 @@ def user_payload(user):
         'is_admin': is_admin(), 'is_teacher': t is not None,
         'must_change_password': bool(user.must_change_password),
         'modules': sorted({k.split('.', 1)[0] for k in perms}),
+        'branches': branches_payload(),
     }
+
+
+def branches_payload():
+    """The branch picker for the app's header: central staff get every
+    active branch and the one in view (None = all branches); branch staff get
+    only their own branch's name. Empty when the school has one branch."""
+    try:
+        from flask import session
+        from models import Branch, db
+        from utils.branch_scope import is_central, BRANCH_KEY, VIEW_KEY
+        rows = Branch.query.filter_by(is_active=True).order_by(Branch.name).all()
+        if len(rows) < 2:
+            return {'central': False, 'list': [], 'viewing': None, 'own': None}
+        if is_central():
+            viewing = session.get(VIEW_KEY)
+            return {'central': True, 'list': [{'id': b.id, 'name': b.name, 'code': b.code or ''} for b in rows],
+                    'viewing': viewing if any(b.id == viewing for b in rows) else None, 'own': None}
+        own = db.session.get(Branch, session.get(BRANCH_KEY)) if session.get(BRANCH_KEY) else None
+        return {'central': False, 'list': [], 'viewing': None, 'own': own.name if own else None}
+    except Exception:
+        return {'central': False, 'list': [], 'viewing': None, 'own': None}
 
 
 def _signed_in(user, device, platform, app_version):
