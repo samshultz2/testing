@@ -599,7 +599,7 @@ export function CbtItemsScreen({ route }: any) {
                   const texts = it.option_texts || {};
                   return {
                     id: it.number, num: `${it.number}.`, html: it.full_text ?? it.text ?? '', image: figure(it.image_url),
-                    badge: { text: VERDICT[it.verdict]?.[0] || it.verdict_label, bg, fg },
+                    badge: { text: VERDICT[it.verdict]?.[0] || it.verdict_label, bg: tbg(bg), fg: tfg(fg) },
                     options: (it.options || []).filter((o: any) => texts[o.option] || o.picks).map((o: any) => ({
                       L: o.option, html: texts[o.option] || '', ok: o.is_key,
                       mark: `${o.rate}%${o.flag === 'weak' ? ' · weak' : o.flag === 'attractive' ? ' · pulls strong students' : ''}`,

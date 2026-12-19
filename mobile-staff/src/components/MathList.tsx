@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { getBaseUrl } from '../api';
 import { getWebView } from '../webview';
+import { C, DARK } from '../ui';
 
 export type MathItem = {
   id: number; num: string; html: string; image?: string | null;
@@ -16,6 +17,17 @@ export type MathItem = {
  *  them: one page for the whole list, as tall as its content. null when the
  *  app can't draw web pages (the caller then shows plain text). */
 export function canDrawMaths() { return Platform.OS === 'web' || !!getWebView(); }
+
+// Dark look: the app's dark palette (cards, ink, muted text, greens/reds).
+const DARK_CSS = `html,body{color:${C.ink};color-scheme:dark}
+.q{background:${C.card};box-shadow:none;border-color:${C.line}}
+.q.picked{border-color:#818cf8}.n{color:#a5b4fc}.picked .box{background:#6366f1;border-color:#6366f1}
+.box{border-color:#475569}img{border-color:${C.line};background:#fff}
+.o{color:${C.slate}}.l{background:#1e293b;color:${C.ink}}
+.o.ok{color:${C.good}}.o.ok .l{background:#059669;color:#fff}
+.o.bad{color:${C.bad}}.o.bad .l{background:#dc2626;color:#fff}
+.k,.m{color:${C.muted}}.w{color:${C.warn}}
+td,th{border-color:#334155}a{color:#a5b4fc}`;
 
 function page(base: string) {
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -36,6 +48,7 @@ img{max-width:100%;max-height:220px;border-radius:8px;border:1px solid #e2e8f0;m
 .m{color:#64748b;font-size:12.5px;margin-top:6px}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid #cbd5e1;padding:3px 8px}
+${DARK ? DARK_CSS : ''}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)'],['$','$']],displayMath:[['\\\\[','\\\\]'],['$$','$$']],

@@ -70,10 +70,12 @@ function shift(v: any, kind: 'bg' | 'fg' | 'bd'): any {
   const [h, s, l] = toHsl(rgb);
   const neutral = s < 0.2;
   let out: HSL | null = null;
+  // Greys and white turn into the app's navy (not flat charcoal), so converted
+  // surfaces match the dark palette's cards and inputs.
   if (kind === 'bg' && l > 0.8) {
-    out = neutral ? [h, Math.min(s, 0.3), 0.11 + (1 - l) * 0.75] : [h, Math.min(s, 0.5), 0.17];
+    out = neutral ? [218, 0.36, 0.12 + (1 - l) * 0.75] : [h, Math.min(s, 0.5), 0.17];
   } else if (kind === 'bd' && l > 0.7) {
-    out = neutral ? [h, Math.min(s, 0.25), 0.22] : [h, Math.min(s, 0.45), 0.3];
+    out = neutral ? [218, 0.3, 0.22] : [h, Math.min(s, 0.45), 0.3];
   } else if (kind === 'fg' && l < 0.42) {
     out = neutral ? [h, Math.min(s, 0.2), Math.min(0.92, 1 - l * 0.85)] : [h, Math.min(s, 0.85), 0.72];
   }
