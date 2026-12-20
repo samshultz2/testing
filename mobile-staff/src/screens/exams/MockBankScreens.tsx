@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
+import * as Clipboard from 'expo-clipboard';
 import { Linking, Pressable, ScrollView, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import MathList, { canDrawMaths, figure } from '../../components/MathList';
 import { hasWebView } from '../../webview';
 import { confirm } from '../../confirm';
-import { act, canWrite, download, upload, useSite, withQuery } from '../../site';
+import { act, canWrite, download, saveImage, upload, useSite, withQuery } from '../../site';
 import { api } from '../../api';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Button, C, Field, Icon, s, Text } from '../../ui';
@@ -1525,6 +1526,20 @@ export function MockReportsScreen({ navigation, route }: any) {
     else notify('success', `${stopBulk.current ? 'Stopped. ' : ''}${t.done} answer${t.done === 1 ? '' : 's'} accepted, ${t.sol} solution${t.sol === 1 ? '' : 's'} written.`);
     p.refresh();
   };
+  const [copied, setCopied] = useState<number | null>(null);
+  /** The question (with its passage) and options as plain text, ready to paste. */
+  const copyQ = async (q: any) => {
+    const passage = d.passages?.[q.id];
+    const lines = [
+      passage ? `${passage.title || 'Passage'}\n${plain(passage.body)}\n` : '',
+      plain(q.question_text),
+      ...(q.question_type === 'theory' ? [] : opts(q).map((o) => `${o.L}. ${plain(o.html)}`)),
+    ].filter(Boolean);
+    await Clipboard.setStringAsync(lines.join('\n'));
+    setCopied(q.id); setTimeout(() => setCopied((c) => (c === q.id ? null : c)), 1800);
+  };
+  const [saving, setSaving] = useState<number | null>(null);
+  const savePic = async (q: any) => { setSaving(q.id); await saveImage(q.image_url, `question-${q.id}`); setSaving(null); };
   const when = (t?: string) => {
     if (!t) return '';
     const x = new Date(t.replace(' ', 'T'));
@@ -1603,6 +1618,11 @@ export function MockReportsScreen({ navigation, route }: any) {
                     )) : null}
                   </>
                 )}
+                <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
+                  <Button title={copied === q.id ? 'Copied' : theory ? 'Copy question' : 'Copy question & options'} icon={copied === q.id ? 'checkmark' : 'copy-outline'} kind="ghost"
+                    onPress={() => copyQ(q)} style={{ flex: 1.5, minHeight: 40 }} />
+                  {q.image_url ? <Button title="Save picture" icon="download-outline" kind="ghost" busy={saving === q.id} onPress={() => savePic(q)} style={{ flex: 1, minHeight: 40 }} /> : null}
+                </View>
                 {q.explanation ? <Why q={q} /> : null}
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                   {Object.entries(g.reasons || {}).map(([k, n]: any) => <Tag key={k} text={`${REASON[k] || k}${n > 1 ? ` ×${n}` : ''}`} bg={/answer|key|wrong/i.test(k) ? '#fee2e2' : '#fef3c7'} fg={/answer|key|wrong/i.test(k) ? '#b91c1c' : '#b45309'} bold />)}

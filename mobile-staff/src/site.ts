@@ -282,3 +282,25 @@ export function tone(v: any, pm = 50): 'good' | 'mid' | 'bad' | '' {
   const n = Number(v);
   return n >= 70 ? 'good' : n >= pm ? 'mid' : 'bad';
 }
+
+/** Save a question's picture: download it and open the phone's share sheet
+ *  (Save to gallery / Files, WhatsApp…). The sign-in token only goes to the
+ *  school's own server, never to another site the picture may come from. */
+export async function saveImage(src: string, name = 'question'): Promise<boolean> {
+  const base = getBaseUrl();
+  const full = src.startsWith('http') ? src : base + src;
+  const own = full.startsWith(base + '/');
+  try {
+    if (Platform.OS === 'web') { window.open(full); return true; }
+    const ext = (/\.(png|jpe?g|gif|webp|svg)(?:[?#]|$)/i.exec(full) || [])[1] || 'png';
+    const to = (FileSystem.cacheDirectory || '') + `${Date.now()}-${name.replace(/[^\w.-]/g, '_')}.${ext.toLowerCase()}`;
+    const r = await FileSystem.downloadAsync(full, to, own ? { headers: authHeaders() } : {});
+    if (r.status !== 200) throw new Error();
+    const type = (r.headers['Content-Type'] || r.headers['content-type'] || '').split(';')[0].trim();
+    await Sharing.shareAsync(r.uri, { mimeType: type || `image/${ext === 'jpg' ? 'jpeg' : ext}`, dialogTitle: 'Save the picture' });
+    return true;
+  } catch {
+    Alert.alert('Could not save the picture', 'Check your connection and try again.');
+    return false;
+  }
+}
