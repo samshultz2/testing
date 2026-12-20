@@ -86,6 +86,7 @@
 .qb-acts{display:flex;gap:.3rem;align-items:flex-start}
 .qb-acts form{margin:0}
 .qb-ic{width:2.1rem;height:2.1rem;padding:0;justify-content:center}
+.qb-copy.done{color:var(--success,#16a34a)}
 .qb-passage{border:1px solid var(--border-color);border-radius:var(--rs-r,16px);background:var(--bg-card);overflow:hidden}
 .qb-tx.pre{white-space:pre-line}
 .qb-tx u,.qb-opt u,.qb-pbody u{text-decoration-thickness:2px;text-underline-offset:3px}
@@ -309,7 +310,7 @@
 {% endif %}
 {%- endmacro %}
 
-{% macro show_q(q, n) -%}
+{% macro show_q(q, n, p=none) -%}
 <article class="qb-q qsel-item" data-qid="{{ q.id }}"{% if q.question_type != 'theory' %} data-obj="1"{% endif %}>
   {% if can_del %}{{ qsel_check('qbSel', q.id, 'question ' ~ n) }}{% endif %}
   <span class="qb-n">{{ n }}</span>
@@ -342,13 +343,19 @@
       {% if q.needs_image or (q.source or '') == 'myschool' %}{% set sl = src_link(q) %}{% if sl[0] %}<a class="qb-tag src" href="{{ sl[0] }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> {{ 'myschool.ng' if sl[1] else 'Find on myschool.ng' }}</a>{% endif %}{% endif %}
     </div>
   </div>
-  {% if can_edit or can_del %}<div class="qb-acts">
+  <textarea class="qb-copytext" hidden aria-hidden="true">{% if p and p.body %}{{ p.title or 'Passage' }}
+{{ p.body | plain_question }}
+
+{% endif %}{{ q.question_text | plain_question }}{% if q.question_type != 'theory' %}{% for opt, val in q.options %}{% if val %}
+{{ opt }}. {{ val | plain_question }}{% endif %}{% endfor %}{% endif %}</textarea>
+  <div class="qb-acts">
+    <button type="button" class="rs-btn ghost qb-ic qb-copy" title="{{ 'Copy the question' if q.question_type == 'theory' else 'Copy the question and its options' }}" aria-label="Copy question {{ n }}"><i class="fas fa-copy" aria-hidden="true"></i></button>
     {% if can_edit %}<a href="{{ url_for('mock_jamb.bank_edit_question', question_id=q.id) }}" class="rs-btn ghost qb-ic" title="Edit" aria-label="Edit question {{ n }}"><i class="fas fa-pen" aria-hidden="true"></i></a>{% endif %}
     {% if can_del %}<form method="post" action="{{ url_for('mock_jamb.bank_delete_question', question_id=q.id) }}" data-confirm="Delete this question?">
       <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
       <button class="rs-btn ghost danger qb-ic" title="Delete" aria-label="Delete question {{ n }}"><i class="fas fa-trash" aria-hidden="true"></i></button>
     </form>{% endif %}
-  </div>{% endif %}
+  </div>
 </article>
 {%- endmacro %}
 
@@ -432,7 +439,7 @@
     </div>
     {% if p.image_url %}{{ qfig(p.image_url, 'Passage figure', style='margin:.7rem 1rem 0') }}{% endif %}
     <div class="qb-pbody">{{ p.body | question_html }}</div>
-    <div class="qb-list">{% for q in grp.questions %}{{ show_q(q, loop.index) }}{% endfor %}</div>
+    <div class="qb-list">{% for q in grp.questions %}{{ show_q(q, loop.index, p) }}{% endfor %}</div>
     {% if can_edit %}<details class="qb-add" data-passage-form="{{ p.id }}"><summary><i class="fas fa-plus" aria-hidden="true"></i> Add a question to this passage</summary></details>{% endif %}
   </section>
   {% endfor %}
@@ -627,6 +634,27 @@
 
 {% block extra_js %}{{ qsel_assets() }}{% include "mock_jamb/_mathjax.html" %}{{ qfig_js() }}{{ subject_picker_assets() }}{{ novel_picker_assets() }}
 {% if subject and can_write_sub("external_exams", "mock_jamb_bank_scrape") %}
+<script nonce="{{ csp_nonce }}">
+(function(){
+  // Copy a question and its options as plain text (delegated: works after paging too).
+  function copyText(t){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function(ok, bad){
+      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : bad(); } catch (e) { bad(e); } finally { ta.remove(); }
+    });
+  }
+  document.addEventListener('click', function(e){
+    var c = e.target.closest && e.target.closest('.qb-copy'); if (!c) return;
+    var t = c.closest('.qb-q').querySelector('.qb-copytext').value.replace(/\n{3,}/g, '\n\n').trim();
+    var i = c.querySelector('i'), ot = c.title;
+    function show(icon, text){ i.className = icon; c.title = text; c.classList.add('done');
+      setTimeout(function(){ i.className = 'fas fa-copy'; c.title = ot; c.classList.remove('done'); }, 1800); }
+    copyText(t).then(function(){ show('fas fa-check', 'Copied'); }, function(){ show('fas fa-xmark', 'Could not copy'); });
+  });
+})();
+</script>
 <script nonce="{{ csp_nonce }}">
 (function(){
     // ---- myschool.ng harvest chunker ----

@@ -478,6 +478,13 @@ export function MockBankScreen({ navigation, route }: any) {
   // website-style extras: the inline AI panel, open "Why" boxes and passages, import and delete sheets
   const [aiOpen, setAiOpen] = useState(false);
   const [openWhy, setOpenWhy] = useState<Record<number, boolean>>({});
+  const [copied, setCopied] = useState<number | null>(null);
+  const copyQ = async (x: any) => {
+    // a passage question copies with its passage
+    const grp = (d?.passages || []).find((g: any) => (g.questions || []).some((y: any) => y.id === x.id));
+    await copyQuestion(x, grp?.p);
+    setCopied(x.id); setTimeout(() => setCopied((c) => (c === x.id ? null : c)), 1800);
+  };
   const [openP, setOpenP] = useState<Record<number, boolean>>({});
   const [imp, setImp] = useState<any>(null);
   const [wipe, setWipe] = useState<any>(null);
@@ -571,6 +578,12 @@ export function MockBankScreen({ navigation, route }: any) {
                 <Text style={{ color: tfg('#3730a3'), fontWeight: '800', fontSize: 12.5 }}>{n}</Text>
               </View>
               <View style={{ flex: 1 }} />
+              {!sel ? (
+                <Pressable onPress={() => copyQ(x)} hitSlop={8} accessibilityLabel={copied === x.id ? 'Copied' : `Copy question ${n}${theory ? '' : ' and its options'}`} style={{ padding: 6, marginRight: 4, flexDirection: 'row', alignItems: 'center' }}>
+                  <Icon name={copied === x.id ? 'checkmark' : 'copy-outline'} size={19} color={copied === x.id ? C.good : C.slate} />
+                  {copied === x.id ? <Text style={{ color: C.good, fontWeight: '700', fontSize: 12.5, marginLeft: 3 }}>Copied</Text> : null}
+                </Pressable>
+              ) : null}
               {canEdit && !sel && !theory ? (
                 <Pressable onPress={() => setAiAsk({ ids: [x.id] })} hitSlop={8} accessibilityLabel={`Check question ${n} with AI`} style={{ padding: 6, marginRight: 4 }}><Icon name="sparkles-outline" size={19} color={C.brand} /></Pressable>
               ) : null}
