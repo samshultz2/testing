@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as Clipboard from 'expo-clipboard';
-import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { Image, Linking, Pressable, ScrollView, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import MathList, { canDrawMaths, figure } from '../../components/MathList';
@@ -88,6 +88,37 @@ function QList({ qs, start = 0, sel, onTap, meta, badge }: { qs: any[]; start?: 
   );
 }
 
+/** Text that needs the maths page: formulas, formatting, tables, HTML or entities.
+ *  Plain words are drawn natively, which is far quicker than starting a web page
+ *  (and its maths engine) for every question on the screen. */
+const RICH = /\\\(|\\\[|\$|<[a-z/!]|\[\/?(?:b|u|i|table)\b|&#?\w+;|\\[a-zA-Z]/i;
+function needsMathPage(texts: (string | null | undefined)[], image?: string | null) {
+  return texts.some((t) => RICH.test(t || '')) || /\.svg(?:[?#]|$)/i.test(image || '');
+}
+
+/** A bank question's text, picture and options: native when it's plain, the maths page when it isn't. */
+function QBody({ x, theory }: { x: any; theory: boolean }) {
+  const os = theory ? [] : opts(x);
+  if (canDrawMaths() && needsMathPage([x.question_text, ...os.map((o) => o.html)], x.image_url)) {
+    return <MathList items={[{ id: x.id, num: '', html: x.question_text || '', image: figure(x.image_url), options: os }]} flat={C.card} />;
+  }
+  return (
+    <>
+      <Text style={{ color: C.ink, lineHeight: 21 }}>{plain(x.question_text)}</Text>
+      {x.image_url ? (
+        <Image source={{ uri: figure(x.image_url)! }} resizeMode="contain" accessibilityLabel="Question figure"
+          style={{ width: '100%', height: 200, marginTop: 8, borderRadius: 8, backgroundColor: '#fff' }} />
+      ) : null}
+      {os.map((o) => (
+        <View key={o.L} style={{ flexDirection: 'row', paddingVertical: 4, paddingHorizontal: 6, borderRadius: 8, marginTop: 2, backgroundColor: o.ok ? tbg('#dcfce7') : 'transparent' }}>
+          <Text style={{ width: 22, fontWeight: '800', color: tfg(o.ok ? C.good : C.muted) }}>{o.L}</Text>
+          <Text style={{ flex: 1, color: tfg(o.ok ? C.good : C.ink), fontWeight: o.ok ? '700' : '400' }}>{plain(o.html)}</Text>
+        </View>
+      ))}
+    </>
+  );
+}
+
 /** "Why the answer is correct", with its maths drawn when the app can. */
 function Why({ q }: { q: any }) {
   const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -96,7 +127,7 @@ function Why({ q }: { q: any }) {
       <Text style={{ color: C.brand, fontWeight: '800', marginBottom: 4 }}>
         <Icon name="bulb-outline" size={14} color={C.brand} /> Why the answer is correct{q.explanation_source === 'ai' ? ' · by AI' : ''}
       </Text>
-      {canDrawMaths()
+      {canDrawMaths() && needsMathPage([q.explanation])
         ? <MathList items={[{ id: q.id, num: '', html: esc(String(q.explanation)).replace(/\n/g, '<br>'), options: [] }]} flat={tbg('#f8fafc')} />
         : <Text style={{ color: C.slate, lineHeight: 19 }}>{plain(q.explanation)}</Text>}
     </View>
@@ -479,6 +510,7 @@ export function MockBankScreen({ navigation, route }: any) {
   const [aiOpen, setAiOpen] = useState(false);
   const [openWhy, setOpenWhy] = useState<Record<number, boolean>>({});
   const [copied, setCopied] = useState<number | null>(null);
+  const [saving, setSaving] = useState<number | null>(null);
   const copyQ = async (x: any) => {
     // a passage question copies with its passage
     const grp = (d?.passages || []).find((g: any) => (g.questions || []).some((y: any) => y.id === x.id));
@@ -578,6 +610,12 @@ export function MockBankScreen({ navigation, route }: any) {
                 <Text style={{ color: tfg('#3730a3'), fontWeight: '800', fontSize: 12.5 }}>{n}</Text>
               </View>
               <View style={{ flex: 1 }} />
+              {!sel && x.image_url ? (
+                <Pressable onPress={async () => { setSaving(x.id); await saveImage(x.image_url, `question-${x.id}`); setSaving(null); }} disabled={saving === x.id}
+                  hitSlop={8} accessibilityLabel={`Save the picture for question ${n}`} style={{ padding: 6, marginRight: 4, opacity: saving === x.id ? 0.4 : 1 }}>
+                  <Icon name="download-outline" size={19} color={C.slate} />
+                </Pressable>
+              ) : null}
               {!sel ? (
                 <Pressable onPress={() => copyQ(x)} hitSlop={8} accessibilityLabel={copied === x.id ? 'Copied' : `Copy question ${n}${theory ? '' : ' and its options'}`} style={{ padding: 6, marginRight: 4, flexDirection: 'row', alignItems: 'center' }}>
                   <Icon name={copied === x.id ? 'checkmark' : 'copy-outline'} size={19} color={copied === x.id ? C.good : C.slate} />
@@ -594,19 +632,7 @@ export function MockBankScreen({ navigation, route }: any) {
                 <Pressable onPress={() => del([x.id])} hitSlop={8} accessibilityLabel={`Delete question ${n}`} style={{ padding: 6, marginLeft: 4 }}><Icon name="trash-outline" size={19} color={tfg('#dc2626')} /></Pressable>
               ) : null}
             </View>
-            {canDrawMaths() ? (
-              <MathList items={[{ id: x.id, num: '', html: x.question_text || '', image: figure(x.image_url), options: theory ? [] : opts(x) }]} flat={C.card} />
-            ) : (
-              <>
-                <Text style={{ color: C.ink, lineHeight: 21 }}>{plain(x.question_text)}</Text>
-                {!theory ? opts(x).map((o) => (
-                  <View key={o.L} style={{ flexDirection: 'row', paddingVertical: 4, paddingHorizontal: 6, borderRadius: 8, marginTop: 2, backgroundColor: o.ok ? tbg('#dcfce7') : 'transparent' }}>
-                    <Text style={{ width: 22, fontWeight: '800', color: tfg(o.ok ? C.good : C.muted) }}>{o.L}</Text>
-                    <Text style={{ flex: 1, color: tfg(o.ok ? C.good : C.ink), fontWeight: o.ok ? '700' : '400' }}>{plain(o.html)}</Text>
-                  </View>
-                )) : null}
-              </>
-            )}
+            <QBody x={x} theory={theory} />
             {theory ? (
               x.answer_text ? (
                 <Pressable onPress={() => setOpenWhy({ ...openWhy, [x.id]: !openWhy[x.id] })} style={{ marginTop: 8 }}>
@@ -1441,19 +1467,7 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
                     {openPassage[x.id] ? <Text style={{ color: C.slate, lineHeight: 20, marginTop: 4 }}>{plain(passage.body)}</Text> : null}
                   </Pressable>
                 ) : null}
-                {canDrawMaths() ? (
-                  <MathList items={[{ id: x.id, num: '', html: x.question_text || '', image: figure(x.image_url), options: theory ? [] : opts(x) }]} flat={C.card} />
-                ) : (
-                  <>
-                    <Text style={{ color: C.ink, lineHeight: 21 }}>{plain(x.question_text)}</Text>
-                    {!theory ? opts(x).map((o) => (
-                      <View key={o.L} style={{ flexDirection: 'row', paddingVertical: 4, paddingHorizontal: 6, borderRadius: 8, marginTop: 2, backgroundColor: o.ok ? tbg('#dcfce7') : 'transparent' }}>
-                        <Text style={{ width: 22, fontWeight: '800', color: tfg(o.ok ? C.good : C.muted) }}>{o.L}</Text>
-                        <Text style={{ flex: 1, color: tfg(o.ok ? C.good : C.ink), fontWeight: o.ok ? '700' : '400' }}>{plain(o.html)}</Text>
-                      </View>
-                    )) : null}
-                  </>
-                )}
+                <QBody x={x} theory={theory} />
                 {f && tone ? (
                   <View style={{ backgroundColor: tbg(tone[0]), borderRadius: 10, padding: 10, marginTop: 10 }}>
                     <View style={{ flexDirection: 'row' }}>
@@ -1638,19 +1652,7 @@ export function MockReportsScreen({ navigation, route }: any) {
                     {openPassage[q.id] ? <Text style={{ color: C.slate, lineHeight: 20, marginTop: 4 }}>{plain(passage.body)}</Text> : null}
                   </Pressable>
                 ) : null}
-                {canDrawMaths() ? (
-                  <MathList items={[{ id: q.id, num: '', html: q.question_text || '', image: figure(q.image_url), options: theory ? [] : opts(q) }]} flat={C.card} />
-                ) : (
-                  <>
-                    <Text style={{ color: C.ink, lineHeight: 21 }}>{plain(q.question_text)}</Text>
-                    {!theory ? opts(q).map((o) => (
-                      <View key={o.L} style={{ flexDirection: 'row', paddingVertical: 4, paddingHorizontal: 6, borderRadius: 8, marginTop: 2, backgroundColor: o.ok ? tbg('#dcfce7') : 'transparent' }}>
-                        <Text style={{ width: 22, fontWeight: '800', color: tfg(o.ok ? C.good : C.muted) }}>{o.L}</Text>
-                        <Text style={{ flex: 1, color: tfg(o.ok ? C.good : C.ink), fontWeight: o.ok ? '700' : '400' }}>{plain(o.html)}</Text>
-                      </View>
-                    )) : null}
-                  </>
-                )}
+                <QBody x={q} theory={theory} />
                 <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
                   <Button title={copied === q.id ? 'Copied' : theory ? 'Copy question' : 'Copy question & options'} icon={copied === q.id ? 'checkmark' : 'copy-outline'} kind="ghost"
                     onPress={() => copyQ(q)} style={{ flex: 1.5, minHeight: 40 }} />

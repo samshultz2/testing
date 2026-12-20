@@ -86,7 +86,7 @@
 .qb-acts{display:flex;gap:.3rem;align-items:flex-start}
 .qb-acts form{margin:0}
 .qb-ic{width:2.1rem;height:2.1rem;padding:0;justify-content:center}
-.qb-copy.done{color:var(--success,#16a34a)}
+.qb-copy.done,.qb-save.done{color:var(--success,#16a34a)}
 .qb-passage{border:1px solid var(--border-color);border-radius:var(--rs-r,16px);background:var(--bg-card);overflow:hidden}
 .qb-tx.pre{white-space:pre-line}
 .qb-tx u,.qb-opt u,.qb-pbody u{text-decoration-thickness:2px;text-underline-offset:3px}
@@ -349,6 +349,7 @@
 {% endif %}{{ q.question_text | plain_question }}{% if q.question_type != 'theory' %}{% for opt, val in q.options %}{% if val %}
 {{ opt }}. {{ val | plain_question }}{% endif %}{% endfor %}{% endif %}</textarea>
   <div class="qb-acts">
+    {% if q.image_url %}<button type="button" class="rs-btn ghost qb-ic qb-save" data-src="{{ q.image_url }}" data-name="question-{{ q.id }}" title="Download the picture" aria-label="Download the picture for question {{ n }}"><i class="fas fa-download" aria-hidden="true"></i></button>{% endif %}
     <button type="button" class="rs-btn ghost qb-ic qb-copy" title="{{ 'Copy the question' if q.question_type == 'theory' else 'Copy the question and its options' }}" aria-label="Copy question {{ n }}"><i class="fas fa-copy" aria-hidden="true"></i></button>
     {% if can_edit %}<a href="{{ url_for('mock_jamb.bank_edit_question', question_id=q.id) }}" class="rs-btn ghost qb-ic" title="Edit" aria-label="Edit question {{ n }}"><i class="fas fa-pen" aria-hidden="true"></i></a>{% endif %}
     {% if can_del %}<form method="post" action="{{ url_for('mock_jamb.bank_delete_question', question_id=q.id) }}" data-confirm="Delete this question?">
@@ -652,6 +653,23 @@
     function show(icon, text){ i.className = icon; c.title = text; c.classList.add('done');
       setTimeout(function(){ i.className = 'fas fa-copy'; c.title = ot; c.classList.remove('done'); }, 1800); }
     copyText(t).then(function(){ show('fas fa-check', 'Copied'); }, function(){ show('fas fa-xmark', 'Could not copy'); });
+  });
+  // Download a question's picture.
+  document.addEventListener('click', function(e){
+    var s = e.target.closest && e.target.closest('.qb-save'); if (!s || s.disabled) return;
+    var src = s.getAttribute('data-src'), name = s.getAttribute('data-name'), i = s.querySelector('i');
+    s.disabled = true;
+    fetch(src, {credentials: 'same-origin'}).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){
+      var ext = ((b.type.split(';')[0].split('/')[1]) || 'png').replace('svg+xml', 'svg').replace('jpeg', 'jpg');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name + '.' + ext;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      i.className = 'fas fa-check'; s.classList.add('done');
+      setTimeout(function(){ i.className = 'fas fa-download'; s.classList.remove('done'); }, 1800);
+    }).catch(function(){
+      // A picture on another site can't be fetched from here: open it so it can be saved.
+      window.open(src, '_blank', 'noopener');
+    }).then(function(){ s.disabled = false; });
   });
 })();
 </script>

@@ -497,7 +497,8 @@ TEMPLATE_DATA = {
 _KEEP_KEYS = {'mock_jamb.novel_chapter_edit': ('ch',), 'mock_jamb.novel_chapter_new': ('ch',),
               'settings.exam_subjects': ('config',)}
 _SKIP_KEYS = {'request', 'session', 'g', 'config', 'url_for', 'get_flashed_messages', 'csp_nonce',
-              'current_user', 'self', 'ch', 'burl', 'board'}
+              'current_user', 'self', 'ch', 'burl', 'board',
+              'math_editor'}   # the website's maths-toolbar settings (~40 KB); the app has its own editor
 
 
 def _page_keys(ctx):
@@ -599,6 +600,10 @@ def _template_page(endpoint, view_args):
             if k in ctx:
                 out[k] = _tpl_json(ctx[k])
         out['template'] = name
+        # The bank sends its page of questions as `standalone`; its pager need
+        # not carry the same questions a second time.
+        if endpoint == 'mock_jamb.bank' and isinstance(out.get('pagination'), dict):
+            out['pagination'].pop('items', None)
         from utils.spa import current_section_perms
         out.setdefault('perms', current_section_perms())
     if endpoint in TEMPLATE_PAGES and 'columns' in ctx:
