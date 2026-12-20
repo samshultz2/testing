@@ -1487,6 +1487,13 @@ export function MockReportsScreen({ navigation, route }: any) {
     setBusy('');
     if (r.ok) { notify('success', action === 'dismissed' ? 'Report dismissed.' : action === 'needs_picture' ? 'Sent to the Need a picture list.' : 'Marked as fixed.'); p.refresh(); } else notify('error', r.error);
   };
+  const accept = async (q: any, pick: string) => {
+    if (!(await confirm(`Make ${pick} the correct answer?`, `Instead of ${(q.correct_option || '?').toUpperCase()}. The AI writes “Why the answer is correct” for ${pick}, and the question leaves this list. It can take up to a minute.`, `Accept ${pick}`))) return;
+    setBusy(`${q.id}:accept`);
+    const r = await act(`${M}/bank/reports/${q.id}/resolve`, { action: 'accept_ai', answer: pick });
+    setBusy('');
+    if (r.ok) { notify(r.notes?.length ? 'info' : 'success', [r.message, ...(r.notes || [])].filter(Boolean).join(' ')); p.refresh(); } else notify('error', r.error);
+  };
   const when = (t?: string) => {
     if (!t) return '';
     const x = new Date(t.replace(' ', 'T'));
@@ -1512,6 +1519,7 @@ export function MockReportsScreen({ navigation, route }: any) {
             const src = d.sources?.[q.id];
             const chips = [d.subject_names?.[q.subject_id], q.exam_body && `${q.exam_body}${q.exam_year ? ` ${q.exam_year}` : ''}`, q.topic, `#${q.id}`].filter(Boolean);
             const theory = q.question_type === 'theory';
+            const pick: string = d.ai_picks?.[q.id] || '';
             return (
               <View key={q.id} style={[s.card, { paddingBottom: 12 }]}>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
@@ -1540,6 +1548,12 @@ export function MockReportsScreen({ navigation, route }: any) {
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                   {Object.entries(g.reasons || {}).map(([k, n]: any) => <Tag key={k} text={`${REASON[k] || k}${n > 1 ? ` ×${n}` : ''}`} bg={/answer|key|wrong/i.test(k) ? '#fee2e2' : '#fef3c7'} fg={/answer|key|wrong/i.test(k) ? '#b91c1c' : '#b45309'} bold />)}
                 </View>
+                {pick ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10, padding: 10, borderRadius: 10, backgroundColor: tbg('#eef2ff'), borderWidth: 1, borderColor: tbd('#c7d2fe') }}>
+                    <Icon name="sparkles" size={16} color={tfg(C.brand)} style={{ marginRight: 8 }} />
+                    <Text style={{ flex: 1, color: C.ink }}>The AI's answer is <Text style={{ fontWeight: '800' }}>{pick}</Text>{opts(q).find((o) => o.L === pick) ? <Text style={{ color: C.slate }}>{` (${plain(opts(q).find((o) => o.L === pick)!.html).slice(0, 60)})`}</Text> : null}; the key says <Text style={{ fontWeight: '800' }}>{(q.correct_option || '?').toUpperCase()}</Text>.</Text>
+                  </View>
+                ) : null}
                 {(g.reports || []).map((r: any) => (
                   <View key={r.id} style={{ borderWidth: 1, borderColor: C.line, borderRadius: 10, padding: 9, marginTop: 8 }}>
                     <Text style={{ color: C.muted, fontSize: 12 }}>{r.student_id ? (d.students?.[r.student_id]?.full_name || d.students?.[r.student_id]?.name || 'A student') : 'AI answer check'}{r.created_at ? ` · ${when(r.created_at)}` : ''}</Text>
@@ -1549,6 +1563,10 @@ export function MockReportsScreen({ navigation, route }: any) {
                 {edit ? (
                   <View style={{ marginTop: 12 }}>
                     <Button title="Edit question" icon="create-outline" onPress={() => navigation.navigate('CbtQuestionEditor', { mock: { questionId: q.id } })} />
+                    {open && pick ? (
+                      <Button title={busy === `${q.id}:accept` ? 'Writing the solution…' : `Accept the AI's answer: ${pick}`} icon="sparkles" busy={busy === `${q.id}:accept`}
+                        disabled={!!busy} onPress={() => accept(q, pick)} style={{ marginTop: 8 }} />
+                    ) : null}
                     {open ? (
                       <>
                         <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>

@@ -5129,6 +5129,8 @@ def bank_reports():
                            subject_names=names, students=students, src_link=mock_figures.source_link,
                            # for the staff app, which can't call src_link or follow q.passage
                            sources={g['question'].id: mock_figures.source_link(g['question'])[0] for g in groups},
+                           ai_picks={g['question'].id: p for g in groups
+                                     for p in [__import__('utils.answer_ai', fromlist=['x']).suggested(g['question'], g['reports'])] if p},
                            passages={g['question'].id: {'title': g['question'].passage.title, 'body': g['question'].passage.body}
                                      for g in groups if g['question'].passage is not None},
                            index_url=url_for('mock_jamb.index'), bank_url=url_for('mock_jamb.bank'))
@@ -5142,6 +5144,8 @@ def bank_report_resolve(question_id):
     from flask import session as _sess
     q = db.get_or_404(MockJAMBQuestion, question_id)
     action = request.form.get('action')
+    if action == 'accept_ai':
+        return _accept_ai_answer(q)
     if action == 'needs_picture':
         q.needs_image = True
         q.image_required = True
@@ -5166,6 +5170,39 @@ def bank_report_resolve(question_id):
         return jsonify({'ok': True, 'resolved': n})
     flash({'needs_picture': 'Sent to the Needs images list.', 'dismissed': 'Report dismissed.'}.get(action, 'Marked as fixed.'), 'success')
     return redirect(request.form.get('next') or url_for('mock_jamb.bank_reports'))
+
+
+def _accept_ai_answer(q):
+    """Reported questions: take the AI's answer as the key, have it write the
+    solution, and close the question's reports."""
+    from models import QuestionReport
+    from utils import answer_ai, study_work
+    from flask import session as _sess
+    fetch = request.headers.get('X-Requested-With') == 'fetch'
+    back = request.form.get('next') or url_for('mock_jamb.bank_reports')
+    reports = QuestionReport.query.filter_by(question_id=q.id, status='open').all()
+    pick = answer_ai.suggested(q, reports)
+    want = (request.form.get('answer') or '').strip().upper()[:1]
+    if not pick or (want and want != pick):
+        msg = "There's no AI answer to accept for this question any more. Refresh the page."
+        if fetch:
+            return jsonify(ok=False, error=msg), 400
+        flash(msg, 'error')
+        return redirect(back)
+    old = answer_ai.key_of(q) or '?'
+    subject = db.session.get(Subject, q.subject_id)
+    wrote, why = answer_ai.accept(q, pick, subject.name if subject else '', q.exam_body or 'JAMB')
+    n = study_work.resolve_reports(q.id, 'fixed', by=_sess.get('user_id'))
+    db.session.commit()
+    from utils.audit import log_action
+    log_action('mock_jamb.bank_accept_ai_answer', detail=f'{old} -> {pick}', target_type='mock_jamb_question',
+               target_id=q.id)
+    msg = (f'The answer is now {pick} (was {old}). '
+           + ('The AI wrote “Why the answer is correct”.' if wrote else f'No solution written: {why}.'))
+    if fetch:
+        return jsonify(ok=True, resolved=n, message=msg, answer=pick, solution=wrote)
+    flash(msg, 'success' if wrote else 'info')
+    return redirect(back)
 
 
 @mock_jamb_bp.app_template_global('mj_reports_count')

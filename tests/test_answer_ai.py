@@ -248,3 +248,50 @@ def test_bank_filters_by_ai_check(app):
     assert 'What is 0 + 1?' in html and 'What is 1 + 1?' not in html and 'What is 2 + 1?' not in html
     html = c.get(f'/mock-jamb/bank?subject_id={sid}&ai=none').get_data(as_text=True)
     assert 'What is 2 + 1?' in html and 'What is 0 + 1?' not in html
+
+
+def test_accept_the_ai_answer_from_reports(app, monkeypatch):
+    """Reported questions: accepting the AI's answer makes it the key, writes
+    the solution (only when the AI lands on it again) and closes the reports."""
+    from models import db, MockJAMBQuestion, QuestionReport
+    sid, ids = _seed(app, 2)
+    a, b = ids
+    with app.app_context():
+        q = db.session.get(MockJAMBQuestion, b)
+        q.explanation, q.explanation_source = 'Old reasoning for A.', 'staff'
+        db.session.commit()
+    _fake(monkeypatch, lambda r, sol: {'answer': 'C', 'confident': True, 'solution': 'Step 1: count on.\nSo the answer is 3.'})
+    c = _admin(app)
+    _post(c, question_ids='%d,%d' % (a, b))                       # both reported: AI says C, key A
+    page = c.get('/mock-jamb/bank/reports').get_data(as_text=True)
+    assert "Accept the AI&#39;s answer: C" in page or "Accept the AI's answer: C" in page
+    r = c.post('/mock-jamb/bank/reports/%d/resolve' % a, data={'_csrf_token': _csrf(c), 'action': 'accept_ai', 'answer': 'C'},
+               headers={'X-Requested-With': 'fetch'}).get_json()
+    assert r['ok'] and r['answer'] == 'C' and r['solution']
+    with app.app_context():
+        q = db.session.get(MockJAMBQuestion, a)
+        assert q.correct_option == 'C' and q.explanation.startswith('Step 1') and q.explanation_source == 'ai'
+        assert q.ai_answer_check == 'agree'
+        assert QuestionReport.query.filter_by(question_id=a, status='open').count() == 0
+        assert QuestionReport.query.filter_by(question_id=a, status='fixed').count() == 1
+    # this time the AI wanders off: the key still changes, the old (staff) reasoning for A goes, no new solution
+    _fake(monkeypatch, lambda r, sol: {'answer': 'B', 'confident': True, 'solution': 'It is B.'})
+    r = c.post('/mock-jamb/bank/reports/%d/resolve' % b, data={'_csrf_token': _csrf(c), 'action': 'accept_ai', 'answer': 'C'},
+               headers={'X-Requested-With': 'fetch'}).get_json()
+    assert r['ok'] and not r['solution'] and 'No solution written' in r['message']
+    with app.app_context():
+        q = db.session.get(MockJAMBQuestion, b)
+        assert q.correct_option == 'C' and not q.explanation
+    # nothing left to accept
+    r = c.post('/mock-jamb/bank/reports/%d/resolve' % b, data={'_csrf_token': _csrf(c), 'action': 'accept_ai', 'answer': 'C'},
+               headers={'X-Requested-With': 'fetch'})
+    assert r.status_code == 400
+
+
+def test_suggestion_from_the_why_explainer_note(app):
+    from types import SimpleNamespace as NS
+    from utils.answer_ai import suggested
+    q = NS(options=[('A', '1'), ('B', '2'), ('C', '3'), ('D', '4')], correct_option='B', ai_answer=None, ai_answer_check=None)
+    rep = NS(student_id=None, reason='wrong_answer', note='AI check: the answer looks like D, not B. Because…')
+    assert suggested(q, [rep]) == 'D'
+    assert suggested(q, [NS(student_id=5, reason='wrong_answer', note='looks like D')]) == ''

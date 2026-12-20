@@ -302,3 +302,50 @@ def check(questions, subject, body='JAMB', solutions=False, replace_staff=False)
     settle(send, got, {q.id for q in again}, second, second_ran, solutions, replace_staff, res)
     db.session.flush()
     return res
+
+
+# ---- accepting the AI's answer from the reported questions ----------------
+_PICK = re.compile(r'(?:looks like|thinks)\s+([A-E])\b')
+
+
+def suggested(q, reports=()):
+    """The option the AI says is right for a reported question, or ''. From
+    the answer check (``ai_answer``) or, failing that, an AI report's note
+    ("the answer looks like C, not B")."""
+    valid = {L for L, v in q.options if (v or '').strip()}
+    key = key_of(q)
+    pick = (q.ai_answer or '').strip().upper()[:1] if q.ai_answer_check == 'differ' else ''
+    if not pick:
+        for r in reports:
+            if r.student_id is None and r.reason == 'wrong_answer' and r.note:
+                m = _PICK.search(r.note)
+                if m:
+                    pick = m.group(1)
+                    break
+    return pick if pick in valid and pick != key else ''
+
+
+def accept(q, letter, subject_name, body='JAMB'):
+    """Make ``letter`` the key and have the AI write "Why the answer is
+    correct" for it (worked out blind, as always: it is only kept when the AI
+    lands on the same answer). The old explanation argued for the old key,
+    so it goes either way. Returns (solution_written, note). The caller
+    commits and closes the reports."""
+    from models import local_now
+    q.correct_option = letter
+    q.explanation, q.explanation_source = None, None
+    q.ai_answer, q.ai_checked_at = letter, local_now()
+    q.ai_answer_check = 'agree'
+    ok, cfg = config()
+    if not ok:
+        return False, cfg
+    try:
+        got = ask([q], subject_name, body, True, cfg, effort='high', timeout=90)
+    except Exception as exc:
+        return False, _friendly(exc)
+    r = got.get(q.id)
+    sol = (r or {}).get('solution', '')[:3000]
+    if answer_of(q, r) == letter and sol:
+        q.explanation, q.explanation_source = sol, 'ai'
+        return True, ''
+    return False, "the AI didn't land on the same answer this time, so no solution was written"

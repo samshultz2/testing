@@ -22,6 +22,9 @@
 .qr-opts{display:flex;flex-direction:column;gap:.3rem;margin-top:.6rem;font-size:.88rem}
 .qr-opts div{display:flex;gap:.5rem;padding:.3rem .5rem;border-radius:8px}
 .qr-opts div.key{background:color-mix(in srgb,var(--success,#16a34a) 12%,transparent);font-weight:700}
+.qr-opts div.aipick{outline:2px dashed color-mix(in srgb,var(--primary) 55%,transparent);outline-offset:-2px}
+.qr-opts div.aipick::after{content:"AI";margin-left:auto;font-size:.68rem;font-weight:800;color:var(--primary)}
+.qr-accept{display:grid;gap:.3rem;margin:0 0 .5rem}.qr-accept small{color:var(--text-muted);font-size:.76rem}
 .qr-opts b{flex:none;width:1.2rem}
 .qr-why{margin-top:.6rem;font-size:.85rem;line-height:1.5;color:var(--text-secondary);border-left:3px solid var(--primary);padding-left:.6rem}
 .qr-side{display:flex;flex-direction:column;gap:.6rem;min-width:0}
@@ -68,7 +71,7 @@
         {% if q.passage %}<details><summary style="cursor:pointer;font-weight:650;font-size:.85rem">{{ q.passage.title or 'Passage' }}</summary><div class="qr-q" style="margin:.4rem 0">{{ q.passage.body | question_html }}</div></details>{% endif %}
         <div class="qr-q">{{ q.question_text | question_html }}</div>
         {% if q.image_url %}<img class="qr-img" src="{{ q.image_url }}" alt="Question figure" loading="lazy" referrerpolicy="no-referrer">{% endif %}
-        {% if q.question_type != 'theory' %}<div class="qr-opts">{% for opt, val in q.options %}{% if val %}<div class="{{ 'key' if (q.correct_option or '')|upper == opt }}"><b>{{ opt }}</b><span>{{ val | question_html }}</span></div>{% endif %}{% endfor %}</div>{% endif %}
+        {% if q.question_type != 'theory' %}<div class="qr-opts">{% for opt, val in q.options %}{% if val %}<div class="{{ 'key' if (q.correct_option or '')|upper == opt }}{{ ' aipick' if ai_picks.get(q.id) == opt }}"{% if ai_picks.get(q.id) == opt %} title="The AI's answer"{% endif %}><b>{{ opt }}</b><span>{{ val | question_html }}</span></div>{% endif %}{% endfor %}</div>{% endif %}
         {% if q.explanation %}<div class="qr-why"><b>Explanation{{ ' (AI)' if q.explanation_source == 'ai' }}:</b> {{ q.explanation | question_html }}</div>{% endif %}
       </div>
       <div class="qr-side">
@@ -81,6 +84,15 @@
         {% if can_edit %}
         <div class="qr-acts">
           <a class="rs-btn primary" href="{{ url_for('mock_jamb.bank_edit_question', question_id=q.id) }}"><i class="fas fa-pen" aria-hidden="true"></i> Edit question</a>
+          {% if status == 'open' and ai_picks.get(q.id) %}{% set pick = ai_picks[q.id] %}
+          <form method="post" action="{{ url_for('mock_jamb.bank_report_resolve', question_id=q.id) }}" class="qr-accept"
+                data-confirm="Make {{ pick }} the correct answer (instead of {{ (q.correct_option or '?')|upper }})? The AI writes “Why the answer is correct” for it, and the question leaves this list.">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ request.full_path }}">
+            <input type="hidden" name="answer" value="{{ pick }}">
+            <button class="rs-btn primary" name="action" value="accept_ai"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Accept the AI's answer: {{ pick }}</button>
+            <small>Makes {{ pick }} the key, writes the solution and closes the report. Takes up to a minute.</small>
+          </form>
+          {% endif %}
           {% if status == 'open' %}
           <form method="post" action="{{ url_for('mock_jamb.bank_report_resolve', question_id=q.id) }}">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ request.full_path }}">
