@@ -1676,7 +1676,28 @@ def bank():
                            syllabus_url=(None if _has_coded(subject_id) else url_for('cbt.syllabus', subject_id=subject_id or '')),
                            coded_syllabus_url=url_for('mock_jamb.bank_syllabus', subject_id=subject_id or ''),
                            analytics_url=url_for('mock_jamb.bank_analytics', subject_id=subject_id or ''),
-                           index_url=url_for('mock_jamb.index'))
+                           index_url=url_for('mock_jamb.index'),
+                           bank_untagged=bank_untagged, bank_sources=bank_sources,
+                           **_bank_app_extras(standalone, passages))
+
+
+def _bank_app_extras(standalone, passages):
+    """For the staff app, which can't call the template helpers: each shown
+    question's topic label and myschool.ng link, and each passage's kind."""
+    from utils import mock_figures
+    ql = _coded_label_helper()['qlabel']
+    qs = list(standalone or []) + [q for x in (passages or []) for q in x['questions']]
+    labels, sources, exact = {}, {}, {}
+    for q in qs:
+        t = ql(q) or ()
+        if t and t[0]:
+            labels[q.id] = t[0] + (' › ' + t[1] if len(t) > 1 and t[1] else '')
+        if q.needs_image or (q.source or '') == 'myschool':
+            url, ok = mock_figures.source_link(q)
+            if url:
+                sources[q.id], exact[q.id] = url, bool(ok)
+    return {'labels': labels, 'sources': sources, 'source_exact': exact,
+            'passage_kinds': {x['p'].id: x['p'].kind_label for x in (passages or [])}}
 
 
 def _syllabus_tree(subject_id):

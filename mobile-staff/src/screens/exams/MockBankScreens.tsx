@@ -176,7 +176,7 @@ export function MockBankScreen({ navigation, route }: any) {
         r = await act(M + '/bank/ai-answers', { ...base, question_ids: chunk.join(',') });
       } else {
         r = await act(M + '/bank/ai-answers', { ...base, scope: 'all', after, skip_checked: aiOpt.skip ? '1' : '', subject_id: d.subject_id || '',
-          section: d.section || '', topic: d.f_topic || '', subtopic: d.f_subtopic || '', year: d.f_year || '', exam_body: d.f_body || '', q: d.q_search || '' });
+          section: d.section || '', topic: d.f_topic || '', subtopic: d.f_subtopic || '', year: d.f_year || '', exam_body: d.f_body || '', q: d.q_search || '', ai: d.f_ai || '' });
       }
       if (!r.ok) { t.error = r.error; break; }
       t.done += r.checked || 0; t.sol += r.solutions || 0;
@@ -218,11 +218,47 @@ export function MockBankScreen({ navigation, route }: any) {
       if (r.ok) { notify('success', r.message); p.refresh(); } else notify('error', r.error);
     }
   };
+  // website-style extras: the inline AI panel, open "Why" boxes and passages, import and delete sheets
+  const [aiOpen, setAiOpen] = useState(false);
+  const [openWhy, setOpenWhy] = useState<Record<number, boolean>>({});
+  const [openP, setOpenP] = useState<Record<number, boolean>>({});
+  const [imp, setImp] = useState<any>(null);
+  const [wipe, setWipe] = useState<any>(null);
+  const [busy, setBusy] = useState('');
+  const doImport = async () => {
+    if (!imp.rows.trim()) return notify('error', 'Paste the questions, one per line.');
+    setBusy('import');
+    const r = await act(M + '/bank/import', { ...imp, subject_id: d.subject_id });
+    setBusy('');
+    if (r.ok) { notify('success', r.message); setImp(null); p.refresh(); } else notify('error', r.error);
+  };
+  const doWipe = async () => {
+    const what = wipe.scope === 'all' ? `everything in ${d.subject?.name}` : wipe.scope === 'untagged' ? 'the untagged questions' : wipe.scope === 'source' ? `the questions from ${wipe.source || 'an unknown source'}` : `the ${wipe.year} questions`;
+    if (wipe.scope === 'year' && !wipe.year.trim()) return notify('error', 'Type the year.');
+    if (!(await confirm(`Delete ${what}?`, "Passages left empty go too. This can't be undone.", 'Delete'))) return;
+    setBusy('wipe');
+    const r = await act(M + '/bank/delete-bulk', { ...wipe, subject_id: d.subject_id });
+    setBusy('');
+    if (r.ok) { notify('success', r.message); setWipe(null); p.refresh(); } else notify('error', r.error);
+  };
+  const delMatching = async () => {
+    if (!(await confirm(`Delete all ${d.filtered_total} ${d.subject?.name || ''} questions matching these filters?`, "Passages left empty go too. This can't be undone.", 'Delete all'))) return;
+    const r = await act(M + '/bank/delete-bulk', { scope: 'filtered', subject_id: d.subject_id, section: d.section || '', q: d.q_search || '', topic: d.f_topic || '',
+      subtopic: d.f_subtopic || '', year: d.f_year || '', exam_body: d.f_body || '', qtype: d.f_type || '', ai: d.f_ai || '' });
+    if (r.ok) { notify('success', r.message); p.refresh(); } else notify('error', r.error);
+  };
+  const repair = async () => {
+    setBusy('repair');
+    const r = await act(M + '/bank/images/repair');
+    setBusy('');
+    if (r.ok) { notify('success', r.message || 'Done.'); p.refresh(); } else notify('error', r.error);
+  };
+
   return (
     <PageView p={p} footer={() => sel ? (
-      <SaveBar text={`${sel.length} selected`} sub="Tap questions to select them" onClose={() => setSel(null)}>
+      <SaveBar text={`${sel.length} selected`} sub="Tick questions to act on them together" onClose={() => setSel(null)}>
         <Button title="Check with AI" icon="sparkles-outline" disabled={!sel.length} onPress={() => setAiAsk({ ids: sel })} style={{ minHeight: 46, flex: 1.4 }} />
-        <Button title="Delete" icon="trash" kind="danger" disabled={!sel.length} onPress={() => del(sel)} style={{ minHeight: 46, flex: 1 }} />
+        {canWrite(d, 'mock_jamb_bank_delete') ? <Button title="Delete" icon="trash" kind="danger" disabled={!sel.length} onPress={() => del(sel)} style={{ minHeight: 46, flex: 1 }} /> : null}
       </SaveBar>
     ) : null}>{() => {
       const counts = d.subject_counts || {};
@@ -230,156 +266,353 @@ export function MockBankScreen({ navigation, route }: any) {
       const pg = d.pager || {};
       const pagination = d.pagination || {};
       const all = [...(d.passages || []).flatMap((x: any) => x.questions || []), ...(d.standalone || [])];
-      const tap = (id: number) => { if (sel) setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]); else setView(all.find((x: any) => x.id === id) || null); };
       const secLabel = Object.fromEntries((d.sections || []).map((x: any) => [x.section, x.label]));
-      const meta = (x: any) => [!d.section && secLabel[x.section], x.topic, x.subtopic, x.exam_body, x.exam_year].filter(Boolean).join(' · ');
       const cov = d.coverage;
-      const short = (cov?.rows || []).filter((r: any) => r.have < r.need).length;
+      const rows = cov?.rows || [];
+      const short = rows.filter((r: any) => r.short).length;
       const subs = d.f_topic ? (fo.subtopics_by_topic || {})[d.f_topic] || [] : fo.all_subtopics || [];
-      const filtered = d.f_topic || d.f_subtopic || d.f_year || d.f_body || d.f_type || d.q_search;
+      const filtered = d.f_topic || d.f_subtopic || d.f_year || d.f_body || d.f_type || d.q_search || d.f_ai;
       const secPassage = (d.sections || []).find((x: any) => x.section === d.section)?.passage;
+      const canEdit = canWrite(d, 'mock_jamb_bank_edit');
+      const canDel = canWrite(d, 'mock_jamb_bank_delete');
+      const pageIds = all.filter((x: any) => x.question_type !== 'theory').map((x: any) => x.id);
+      const start = ((pg.page || 1) - 1) * (d.has_passage_sections && !d.section ? 10 : 20);
+      const newPassage = () => setPassage({ title: '', body: '', section: d.section && secPassage ? d.section : (d.sections || []).find((x: any) => x.passage)?.section || '', kind: 'comprehension' });
+
+      const card = (x: any, n: number) => {
+        const on = !!sel?.includes(x.id);
+        const v = verdict(x);
+        const theory = x.question_type === 'theory';
+        const src = d.sources?.[x.id];
+        const note = aiNotes[x.id];
+        const tags: { text: string; bg?: string; fg?: string; onPress?: () => void }[] = [
+          theory && { text: '✎ Theory', bg: '#ede9fe', fg: '#6d28d9' },
+          x.section && { text: secLabel[x.section] || x.section.replace(/_/g, ' '), bg: '#e0e7ff', fg: '#4338ca' },
+          d.labels?.[x.id] && { text: d.labels[x.id], ...(d.labels[x.id].startsWith('Not yet coded') ? { bg: '#fef3c7', fg: '#b45309' } : {}) },
+          x.exam_body && { text: x.exam_body }, x.exam_year && { text: String(x.exam_year) },
+          x.difficulty && { text: x.difficulty[0].toUpperCase() + x.difficulty.slice(1) },
+          x.source && { text: String(x.source).toUpperCase() },
+          { text: `${String(x.marks ?? 1).replace(/\.0$/, '')} mark${Number(x.marks ?? 1) === 1 ? '' : 's'}` },
+          x.needs_image && { text: '🖼 needs image', bg: '#fef3c7', fg: '#b45309' },
+          v?.v === 'agree' && { text: '✓ AI agrees', bg: '#dcfce7', fg: '#166534' },
+          v?.v === 'differ' && { text: `AI says ${v.ai || '?'}`, bg: '#fee2e2', fg: '#b91c1c', onPress: () => navigation.navigate('MockReports', { url: M + '/bank/reports' }) },
+          v?.v === 'kept' && { text: 'Key confirmed', bg: '#e0e7ff', fg: '#3730a3' },
+          v?.v === 'unsure' && { text: 'AI unsure' },
+          src && { text: d.source_exact?.[x.id] ? '↗ myschool.ng' : '↗ Find on myschool.ng', bg: '#e0f2fe', fg: '#0369a1', onPress: () => Linking.openURL(src) },
+        ].filter(Boolean) as any[];
+        const Card: any = sel ? Pressable : View;
+        return (
+          <Card key={x.id} {...(sel ? { onPress: () => setSel(on ? sel.filter((y) => y !== x.id) : [...sel, x.id]) } : {})}
+            style={[s.card, { paddingBottom: 12 }, x.needs_image && { borderLeftWidth: 4, borderLeftColor: '#d97706' }, on && { borderWidth: 2, borderColor: C.brand }]}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
+              {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={C.brand} style={{ marginRight: 8 }} /> : null}
+              <View style={{ minWidth: 26, height: 26, borderRadius: 13, backgroundColor: tbg('#eef2ff'), alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 }}>
+                <Text style={{ color: C.brand, fontWeight: '800', fontSize: 12.5 }}>{n}</Text>
+              </View>
+              <View style={{ flex: 1 }} />
+              {canEdit && !sel && !theory ? (
+                <Pressable onPress={() => setAiAsk({ ids: [x.id] })} hitSlop={8} accessibilityLabel={`Check question ${n} with AI`} style={{ padding: 6, marginRight: 4 }}><Icon name="sparkles-outline" size={19} color={C.brand} /></Pressable>
+              ) : null}
+              {canEdit && !sel ? (
+                <Pressable onPress={() => edit(x)} hitSlop={8} accessibilityLabel={`Edit question ${n}`} style={{ padding: 6 }}><Icon name="create-outline" size={19} color={C.slate} /></Pressable>
+              ) : null}
+              {canDel && !sel ? (
+                <Pressable onPress={() => del([x.id])} hitSlop={8} accessibilityLabel={`Delete question ${n}`} style={{ padding: 6, marginLeft: 4 }}><Icon name="trash-outline" size={19} color={tfg('#dc2626')} /></Pressable>
+              ) : null}
+            </View>
+            {canDrawMaths() ? (
+              <MathList items={[{ id: x.id, num: '', html: x.question_text || '', image: figure(x.image_url), options: theory ? [] : opts(x) }]} flat={C.card} />
+            ) : (
+              <>
+                <Text style={{ color: C.ink, lineHeight: 21 }}>{plain(x.question_text)}</Text>
+                {!theory ? opts(x).map((o) => (
+                  <View key={o.L} style={{ flexDirection: 'row', paddingVertical: 4, paddingHorizontal: 6, borderRadius: 8, marginTop: 2, backgroundColor: o.ok ? tbg('#dcfce7') : 'transparent' }}>
+                    <Text style={{ width: 22, fontWeight: '800', color: tfg(o.ok ? C.good : C.muted) }}>{o.L}</Text>
+                    <Text style={{ flex: 1, color: tfg(o.ok ? C.good : C.ink), fontWeight: o.ok ? '700' : '400' }}>{plain(o.html)}</Text>
+                  </View>
+                )) : null}
+              </>
+            )}
+            {theory ? (
+              x.answer_text ? (
+                <Pressable onPress={() => setOpenWhy({ ...openWhy, [x.id]: !openWhy[x.id] })} style={{ marginTop: 8 }}>
+                  <Text style={{ color: C.brand, fontWeight: '700' }}>{openWhy[x.id] ? '▾' : '▸'} Model answer</Text>
+                  {openWhy[x.id] ? <Text style={{ color: C.slate, lineHeight: 20, marginTop: 4 }}>{plain(x.answer_text)}</Text> : null}
+                </Pressable>
+              ) : <Text style={{ color: C.muted, marginTop: 8, fontStyle: 'italic' }}>No model answer saved.</Text>
+            ) : x.explanation ? (
+              openWhy[x.id] ? <Pressable onPress={() => setOpenWhy({ ...openWhy, [x.id]: false })}><Why q={x} /></Pressable> : (
+                <Pressable onPress={() => setOpenWhy({ ...openWhy, [x.id]: true })} style={{ marginTop: 8 }}>
+                  <Text style={{ color: C.brand, fontWeight: '700' }}>▸ Why the answer is correct{x.explanation_source === 'ai' ? <Text style={{ color: C.muted, fontWeight: '400' }}> · by AI</Text> : null}</Text>
+                </Pressable>
+              )
+            ) : null}
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+              {tags.map((t, i) => t.onPress
+                ? <Pressable key={i} onPress={sel ? undefined : t.onPress}><Tag text={t.text} bg={t.bg} fg={t.fg} /></Pressable>
+                : <Tag key={i} text={t.text} bg={t.bg} fg={t.fg} />)}
+            </View>
+            {note ? (
+              <View style={{ backgroundColor: tbg(note.v === 'agree' ? '#dcfce7' : note.v === 'differ' ? '#fee2e2' : '#f1f5f9'), borderRadius: 10, padding: 9, marginTop: 10 }}>
+                <Text style={{ color: tfg(note.v === 'agree' ? '#166534' : note.v === 'differ' ? '#b91c1c' : '#475569'), lineHeight: 19 }}>
+                  {note.v === 'agree' ? `AI agrees with the key${note.sol ? ' · solution written' : ''}`
+                    : note.v === 'differ' ? `AI thinks ${note.ai}, the key says ${note.key || '?'}${note.sure ? '' : ' (not sure)'} · reported for you to check`
+                    : `AI unsure (${note.why || "it couldn't work it out"}). Left as it is; the next run tries it again.`}
+                </Text>
+              </View>
+            ) : null}
+          </Card>
+        );
+      };
+
       return (
         <>
-          <Head title="Mock JAMB question bank" sub={d.subject ? `${d.subject.name} · ${pagination.total ?? 0} stand-alone question${pagination.total === 1 ? '' : 's'}${d.passage_total ? ` · ${d.passage_total} passages` : ''}` : 'Pick a subject'}
+          <Head title="Question Bank" sub={d.subject ? `${d.subject.name} · ${cov?.total ?? 0} banked · every mock draws a fresh JAMB-shaped paper per student from here` : 'One bank per subject. Every mock draws from it.'}
             right={<ActionMenu items={[
-              d.subject && { icon: 'add-circle-outline', label: 'Write a question', onPress: () => write() },
-              d.subject && d.has_passage_sections && { icon: 'document-text-outline', label: 'Add a passage', onPress: () => setPassage({ title: '', body: '', section: d.section && secPassage ? d.section : (d.sections || []).find((x: any) => x.passage)?.section || '', kind: 'comprehension' }) },
-              all.length && { icon: 'sparkles-outline', label: 'Check answers with AI', onPress: () => setAiAsk({ ids: null }) },
+              d.subject && canEdit && { icon: 'add-circle-outline', label: 'Add question', onPress: () => write() },
+              d.subject && canEdit && { icon: 'document-attach-outline', label: 'Bulk import (paste)', onPress: () => setImp({ rows: '', default_section: d.section || '', default_year: '', exam_body: 'JAMB' }) },
+              d.subject && canEdit && d.has_passage_sections && { icon: 'document-text-outline', label: 'Add a passage', onPress: newPassage },
+              d.subject && canDel && { icon: 'trash-outline', label: 'Delete questions', danger: true, onPress: () => setWipe({ scope: 'all', source: (d.bank_sources || [])[0]?.source || '', year: '' }) },
               all.length && { icon: 'checkbox-outline', label: 'Select questions', onPress: () => setSel([]) },
-              { heading: 'Bank tools' },
-              { icon: 'git-network-outline', label: 'JAMB syllabus (codes)', onPress: () => navigation.navigate('MockBankSyllabus', { url: d.coded_syllabus_url }) },
+              { heading: 'Bank' },
+              { icon: 'analytics-outline', label: 'Topic analytics', onPress: () => navigation.navigate('MockBankAnalytics', { url: d.analytics_url }) },
+              { icon: 'git-network-outline', label: 'Coded syllabus', onPress: () => navigation.navigate('MockBankSyllabus', { url: d.coded_syllabus_url }) },
               { icon: 'pricetag-outline', label: 'Questions not yet coded', onPress: () => navigation.navigate('MockUncoded', { url: withQuery(M + '/bank/uncoded', { subject_id: d.subject_id || '' }) }) },
-              { icon: 'image-outline', label: `Need a picture${d.needs_image_count ? ` (${d.needs_image_count})` : ''}`, onPress: () => navigation.navigate('MockNeedsImages', { url: M + '/bank/needs-images' }) },
+              { icon: 'image-outline', label: `Questions needing images${d.needs_image_count ? ` (${d.needs_image_count})` : ''}`, onPress: () => navigation.navigate('MockNeedsImages', { url: M + '/bank/needs-images' }) },
               { icon: 'flag-outline', label: 'Reported questions', onPress: () => navigation.navigate('MockReports', { url: M + '/bank/reports' }) },
-              { icon: 'analytics-outline', label: 'Bank analytics', onPress: () => navigation.navigate('MockBankAnalytics', { url: d.analytics_url }) },
               d.novel_section && { icon: 'book-outline', label: 'Recommended novels', onPress: () => navigation.navigate('MockNovels', { url: M + '/novels' }) },
             ]} />} />
           {banner}
-          {ai ? (
-            <View style={[s.card, { borderWidth: 1, borderColor: tbd('#c7d2fe') }]}>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Icon name="sparkles" size={18} color={C.brand} style={{ marginRight: 8 }} />
-                <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{ai.running ? 'AI is checking answers…' : ai.error || ai.stopped ? 'AI check stopped' : 'AI check finished'}</Text>
-                {ai.running ? <Button title="Stop" kind="ghost" onPress={() => { stopAi.current = true; }} style={{ minHeight: 36 }} />
-                  : <Pressable onPress={() => setAi(null)} hitSlop={10} accessibilityLabel="Close"><Icon name="close" size={20} color={C.muted} /></Pressable>}
-              </View>
-              <View style={{ height: 8, borderRadius: 999, backgroundColor: C.line, marginTop: 10, overflow: 'hidden' }}>
-                <View style={{ width: `${ai.total ? Math.round((ai.done / ai.total) * 100) : 0}%`, height: '100%', backgroundColor: C.brand, borderRadius: 999 }} />
-              </View>
-              <Text style={{ color: C.muted, fontSize: 13, marginTop: 8 }}>
-                {`${ai.done}${ai.total ? ` of ${ai.total}` : ''} checked · ${ai.agree} agree · ${ai.differ} reported${ai.unsure ? ` · ${ai.unsure} unsure` : ''}${ai.sol ? ` · ${ai.sol} solutions written` : ''}`}{ai.error ? ` · ${ai.error}` : ''}
-              </Text>
-              {!ai.running && ai.differ ? <Button title="See the reported questions" icon="flag-outline" kind="soft" onPress={() => navigation.navigate('MockReports', { url: M + '/bank/reports' })} style={{ marginTop: 10, minHeight: 40 }} /> : null}
-            </View>
-          ) : null}
-          <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v, section: '', topic: '', subtopic: '', page: 1 })}
+          <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v, section: '', topic: '', subtopic: '', ai: '', page: 1 })}
             items={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name, count: counts[x.id] || 0 }))} />
-          {cov ? (
-            <Pressable onPress={() => setShowCov(!showCov)} style={s.card}>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Icon name={short ? 'alert-circle' : 'checkmark-circle'} size={20} color={tfg(short ? C.warn : C.good)} style={{ marginRight: 8 }} />
-                <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>{short ? `${short} section${short === 1 ? '' : 's'} short for a full mock` : 'Enough questions for a full mock'}</Text>
-                <Icon name={showCov ? 'chevron-up' : 'chevron-down'} size={18} color={C.muted} />
-              </View>
-              {cov.untagged ? <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 4 }}>{cov.untagged} question{cov.untagged === 1 ? '' : 's'} with no section yet</Text> : null}
-              {showCov ? (cov.rows || []).map((r: any) => (
-                <Pressable key={r.section} onPress={() => p.go({ section: r.section, page: 1 })} style={{ marginTop: 10 }}>
-                  <View style={{ flexDirection: 'row' }}>
-                    <Text style={{ flex: 1, color: C.slate }}>{r.label}</Text>
-                    <Text style={{ fontWeight: '700', color: tfg(r.have >= r.need ? C.good : C.warn) }}>{r.have} / {r.need}{r.passage ? ' passages' : ''}</Text>
-                  </View>
-                  <View style={{ marginTop: 4 }}><Meter value={Math.min(r.have, r.need)} max={r.need || 1} color={tfg(r.have >= r.need ? C.good : C.warn)} /></View>
-                </Pressable>
-              )) : null}
-            </Pressable>
-          ) : null}
-          {(d.sections || []).length ? <Chips value={d.section ?? ''} onChange={(v) => p.go({ section: v, page: 1 })} items={[{ value: '', label: 'All sections' }, ...d.sections.map((x: any) => ({ value: x.section, label: x.label }))]} /> : null}
-          {d.subject ? (
+          {!d.subject ? <Blank icon="book-outline" title="No subjects" text="Add subjects first, then build each one's question bank here." /> : (
             <>
-              <View style={{ flexDirection: 'row', gap: 8 }}>
-                <Select style={{ flex: 1 }} label="Topic" value={d.f_topic || ''} blank="All topics" options={(fo.topics || []).map((t: string) => ({ value: t, label: t }))} onChange={(v) => p.go({ topic: v, subtopic: '', page: 1 })} />
-                <Select style={{ flex: 1 }} label="Sub-topic" value={d.f_subtopic || ''} blank="All" options={subs.map((t: string) => ({ value: t, label: t }))} onChange={(v) => p.go({ subtopic: v, page: 1 })} />
-              </View>
-              <View style={{ flexDirection: 'row', gap: 8 }}>
-                <Select style={{ flex: 1 }} label="Year" value={d.f_year || ''} blank="Any year" options={(fo.years || []).map((t: string) => ({ value: t, label: t }))} onChange={(v) => p.go({ year: v, page: 1 })} />
-                <Select style={{ flex: 1 }} label="Exam" value={d.f_body || ''} blank="Any" options={(fo.exam_bodies || []).map((t: string) => ({ value: t, label: t }))} onChange={(v) => p.go({ exam_body: v, page: 1 })} />
-                {d.has_theory ? <Select style={{ flex: 1 }} label="Type" value={d.f_type || ''} blank="Both" options={[{ value: 'objective', label: 'Objective' }, { value: 'theory', label: 'Theory' }]} onChange={(v) => p.go({ qtype: v, page: 1 })} /> : null}
-              </View>
-              <Search value={q ?? d.q_search ?? ''} onChange={onSearch} placeholder="Search question text" />
-              {filtered || d.section ? (
-                <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
-                  <Text style={{ flex: 1, color: C.slate }}>{d.filtered_total} match{d.filtered_total === 1 ? '' : 'es'}</Text>
-                  <Pressable hitSlop={8} onPress={() => { setQ(''); p.go({ topic: '', subtopic: '', year: '', exam_body: '', qtype: '', q: '', section: '', page: 1 }); }}><Text style={{ color: C.brand, fontWeight: '700' }}>Clear filters</Text></Pressable>
+              <Tiles items={[
+                { label: 'Banked', value: cov?.total ?? 0, sub: d.subject.name },
+                { label: 'No section', value: cov?.untagged ?? 0, sub: 'not drawn by section', tone: cov?.untagged ? 'mid' : undefined },
+                { label: 'Sections short', value: `${short} / ${rows.length}`, sub: short ? 'fewer than one paper needs' : 'every section covered', tone: short ? 'bad' : 'good' },
+                { label: 'Need images', value: d.needs_image_count ?? 0, sub: 'all subjects · held out of exams', tone: d.needs_image_count ? 'mid' : undefined },
+              ]} />
+              {d.needs_image_count ? (
+                <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderWidth: 1, borderColor: tbd('#fde68a') }]}>
+                  <View style={{ flexDirection: 'row' }}>
+                    <Icon name="image-outline" size={18} color={tfg('#b45309')} style={{ marginRight: 8, marginTop: 1 }} />
+                    <Text style={{ flex: 1, color: tfg('#92400e'), lineHeight: 19 }}>
+                      <Text style={{ fontWeight: '800', color: tfg('#92400e') }}>{d.needs_image_count}</Text>{` question${d.needs_image_count === 1 ? ' needs' : 's need'} a picture (diagram, graph, figure) and ${d.needs_image_count === 1 ? 'is' : 'are'} held out of exams until you add it.`}
+                    </Text>
+                  </View>
+                  <Button title="Review & add images" icon="list-outline" kind="soft" onPress={() => navigation.navigate('MockNeedsImages', { url: M + '/bank/needs-images' })} style={{ marginTop: 10 }} />
                 </View>
               ) : null}
-            </>
-          ) : null}
-          {(d.passages || []).map((x: any) => (
-            <View key={x.p.id} style={{ marginBottom: 6 }}>
-              <View style={[s.card, { backgroundColor: tbg('#f8fafc') }]}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
-                  <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>{x.p.title || secLabel[x.p.section] || 'Passage'}</Text>
-                  <ActionMenu title="Passage" items={[
-                    { icon: 'add-outline', label: 'Add a question to it', onPress: () => write({ passageId: x.p.id, section: x.p.section }) },
-                    { icon: 'create-outline', label: 'Edit passage', onPress: () => setPassage({ id: x.p.id, title: x.p.title || '', body: x.p.body || '', section: x.p.section, kind: x.p.kind }) },
-                    { icon: 'trash-outline', label: 'Delete passage', danger: true, onPress: () => delPassage(x.p) },
-                  ]} />
+              {d.external_images && canEdit ? (
+                <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderWidth: 1, borderColor: tbd('#fde68a') }]}>
+                  <View style={{ flexDirection: 'row' }}>
+                    <Icon name="unlink-outline" size={18} color={tfg('#b45309')} style={{ marginRight: 8, marginTop: 1 }} />
+                    <Text style={{ flex: 1, color: tfg('#92400e'), lineHeight: 19 }}>
+                      {`${d.external_images} picture${d.external_images === 1 ? ' still links' : 's still link'} to another website (usually myschool.ng), which blocks them, so they show as broken images. Save copies on this server; any that can't be downloaded move to the needs-images list.`}
+                    </Text>
+                  </View>
+                  <Button title="Fix broken pictures" icon="construct-outline" busy={busy === 'repair'} onPress={repair} style={{ marginTop: 10 }} />
                 </View>
-                <Text style={{ color: C.slate, lineHeight: 20 }} numberOfLines={8}>{plain(x.p.body)}</Text>
+              ) : null}
+              {rows.length ? (
+                <View style={s.card}>
+                  <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 8 }}>
+                    <Text style={{ flex: 1, fontWeight: '800', color: C.ink }}>Section coverage</Text>
+                    <Text style={{ color: C.muted, fontSize: 12 }}>stock vs one JAMB paper · tap to filter</Text>
+                  </View>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                    {[{ section: '', label: 'All sections', have: cov.total, need: 0 }, ...rows].map((r: any) => {
+                      const on = (d.section || '') === r.section;
+                      const pct = r.need ? Math.min(100, Math.max(3, Math.round((r.have / r.need) * 100))) : 100;
+                      const col = r.short ? '#dc2626' : r.need ? '#16a34a' : C.brand;
+                      return (
+                        <Pressable key={r.section || 'all'} onPress={() => p.go({ section: r.section, page: 1 })}
+                          style={{ width: '48%', flexGrow: 1, borderWidth: on ? 2 : 1, borderColor: on ? C.brand : C.line, borderRadius: 10, padding: 9, backgroundColor: tbg(r.short ? '#fef2f2' : '#fff') }}>
+                          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                            <Text style={{ flex: 1, color: C.slate, fontSize: 12.5 }} numberOfLines={2}>{r.label}{r.passage ? ' ¶' : ''}</Text>
+                            <Text style={{ fontWeight: '800', color: C.ink, marginLeft: 4 }}>{r.have}</Text>
+                          </View>
+                          <View style={{ height: 5, borderRadius: 99, backgroundColor: C.line, marginTop: 6, overflow: 'hidden' }}>
+                            <View style={{ width: `${pct}%`, height: '100%', backgroundColor: tfg(col), borderRadius: 99 }} />
+                          </View>
+                          <Text style={{ color: tfg(r.short ? '#b91c1c' : C.muted), fontSize: 11, marginTop: 4 }}>{r.section === '' ? 'every section' : r.need ? `${r.short ? 'short — ' : ''}${r.need} per paper` : 'no fixed quota'}</Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                  {short ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 10, lineHeight: 17 }}>Sections in red have fewer questions than a single JAMB paper draws. Add more so each student still gets a varied paper.</Text> : null}
+                </View>
+              ) : null}
+              <View style={s.card}>
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  <Select style={{ flex: 1 }} label="Exam" value={d.f_body || ''} blank="Any exam" options={(fo.exam_bodies || []).map((t: string) => ({ value: t, label: t }))} onChange={(v) => p.go({ exam_body: v, page: 1 })} />
+                  <Select style={{ flex: 1 }} label="Type" value={d.f_type || ''} blank="Objective & theory" options={[{ value: 'objective', label: 'Objective only' }, { value: 'theory', label: `Theory only${d.has_theory ? '' : ' (none yet)'}` }]} onChange={(v) => p.go({ qtype: v, page: 1 })} />
+                </View>
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  <Select style={{ flex: 1 }} label="Year" value={d.f_year || ''} blank="Any year" options={(fo.years || []).map((t: string) => ({ value: t, label: t }))} onChange={(v) => p.go({ year: v, page: 1 })} />
+                  <Select style={{ flex: 1 }} label="AI check" value={d.f_ai || ''} blank="Any AI check" options={Object.entries(d.ai_filters || {}).map(([k, l]: any) => ({ value: k, label: l }))} onChange={(v) => p.go({ ai: v, page: 1 })} />
+                </View>
+                <Select label="Topic" value={d.f_topic || ''} blank="All topics" options={(fo.topics || []).map((t: string) => ({ value: t, label: t }))} onChange={(v) => p.go({ topic: v, subtopic: '', page: 1 })} />
+                <Select label="Sub-topic" value={d.f_subtopic || ''} blank="All sub-topics" options={subs.map((t: string) => ({ value: t, label: t }))} onChange={(v) => p.go({ subtopic: v, page: 1 })} />
+                <Search value={q ?? d.q_search ?? ''} onChange={onSearch} placeholder="Search question text" />
+                {filtered ? <Button title="Clear" icon="close" kind="ghost" onPress={() => { setQ(''); p.go({ topic: '', subtopic: '', year: '', exam_body: '', qtype: '', ai: '', q: '', page: 1 }); }} /> : null}
               </View>
-              <QList qs={x.questions || []} sel={sel} onTap={tap} meta={meta} badge={(q) => aiBadge(verdict(q))} />
-              {!x.questions?.length ? <Text style={{ color: C.muted, marginBottom: 10 }}>No questions on this passage yet.</Text> : null}
-            </View>
-          ))}
-          <QList qs={d.standalone || []} start={((pg.page || 1) - 1) * (d.has_passage_sections && !d.section ? 10 : 20)} sel={sel} onTap={tap} meta={meta} badge={(q) => aiBadge(verdict(q))} />
-          {d.subject && !all.length && !(d.passages || []).length ? (
-            <Blank icon="library-outline" title={filtered || d.section ? 'No questions match' : 'No questions yet'} text={filtered || d.section ? 'Change or clear the filters.' : 'Write questions here, or import past questions on the website.'}>
-              {!filtered ? <Button title="Write a question" icon="add" onPress={() => write()} style={{ marginTop: 12 }} /> : null}
-            </Blank>
-          ) : null}
-          <Pager page={pg.page} pages={pg.pages} go={(n) => p.go({ page: n })} />
-          <QSheet q={view} onClose={() => setView(null)} onEdit={() => edit(view)} onDelete={() => del([view.id])}
-            extra={view && view.question_type !== 'theory' ? (() => {
-              const v = verdict(view);
-              return (
-                <>
-                  {v?.v === 'agree' ? <Banner tone="success" text="AI worked it out and got the same answer as the key." /> : null}
-                  {v?.v === 'differ' ? <Banner tone="warn" text={`AI thinks the answer is ${v.ai || '?'}, not ${view.correct_option || '?'}${v.sure === false ? ' (it isn\'t sure)' : ''}. It's in Reported questions for you to check.`} /> : null}
-                  {v?.v === 'kept' ? <Banner tone="info" text={`AI picked ${v.ai || '?'}; you checked and kept the key.`} /> : null}
-                  {v?.v === 'unsure' ? <Banner tone="info" text={`AI unsure (${v.why || "it couldn't work it out"}), so it left it alone. The next run tries it again.`} /> : null}
-                  <Button title="Check this answer with AI" icon="sparkles-outline" kind="soft" onPress={() => setAiAsk({ ids: [view.id] })} style={{ marginTop: 8 }} />
-                </>
-              );
-            })() : null} />
+              {canDel && d.filtered_total && !sel ? (
+                <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }]}>
+                  <Text style={{ flex: 1, color: C.slate }}><Text style={{ fontWeight: '800', color: C.ink }}>{d.filtered_total}</Text>{` question${d.filtered_total === 1 ? '' : 's'} match these filters`}</Text>
+                  <Button title={`Delete all ${d.filtered_total}`} icon="trash" kind="danger" onPress={delMatching} style={{ minHeight: 38 }} />
+                </View>
+              ) : null}
+              {canEdit && all.length ? (
+                <View style={[s.card, { borderWidth: 1, borderColor: tbd('#c7d2fe') }]}>
+                  <Pressable onPress={() => setAiOpen(!aiOpen)} style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <Icon name="sparkles" size={18} color={C.brand} style={{ marginRight: 8 }} />
+                    <Text style={{ flex: 1, color: C.ink, fontWeight: '800' }}>AI answer check <Text style={{ color: C.muted, fontWeight: '400', fontSize: 12.5 }}>· checks the keys, can write solutions</Text></Text>
+                    <Icon name={aiOpen || ai ? 'chevron-up' : 'chevron-down'} size={18} color={C.muted} />
+                  </Pressable>
+                  {aiOpen && !ai?.running ? (
+                    <View style={{ marginTop: 8 }}>
+                      <Text style={{ color: C.slate, lineHeight: 20 }}>AI works out each question without seeing the key. A different answer is checked a second time; only when both runs agree is the question reported for you to check. The key is never changed. Novel, theory and picture-less questions are skipped.</Text>
+                      <Check label="Write step-by-step solutions in “Why the answer is correct”" sub="Only where the AI agrees with the key. Easy-to-follow numbered steps, with the working shown." value={aiOpt.sol} onChange={(v) => setAiOpt({ ...aiOpt, sol: v })} />
+                      {aiOpt.sol ? <View style={{ marginLeft: 30 }}><Check label="Also replace solutions written by staff" sub="Off: only empty ones and earlier AI ones are filled in." value={aiOpt.rep} onChange={(v) => setAiOpt({ ...aiOpt, rep: v })} /></View> : null}
+                      <Check label="Skip questions already checked" sub="For “Check all”: saves time and AI credit on a re-run. Unsure ones are tried again." value={aiOpt.skip} onChange={(v) => setAiOpt({ ...aiOpt, skip: v })} />
+                      <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+                        <Button title={`Check this page (${pageIds.length})`} icon="sparkles" disabled={!pageIds.length} onPress={() => runAi(pageIds)} style={{ flex: 1 }} />
+                        {d.filtered_total ? <Button title={`Check all ${d.filtered_total}`} icon="list-outline" kind="soft" onPress={() => runAi(null)} style={{ flex: 1 }} /> : null}
+                      </View>
+                    </View>
+                  ) : null}
+                  {ai ? (
+                    <View style={{ marginTop: 10 }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                        <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{ai.running ? 'Checking…' : ai.error || ai.stopped ? 'AI check stopped' : 'AI check finished'}</Text>
+                        {ai.running ? <Button title="Stop" kind="ghost" onPress={() => { stopAi.current = true; }} style={{ minHeight: 36 }} />
+                          : <Pressable onPress={() => setAi(null)} hitSlop={10} accessibilityLabel="Close"><Icon name="close" size={20} color={C.muted} /></Pressable>}
+                      </View>
+                      <View style={{ height: 8, borderRadius: 999, backgroundColor: C.line, marginTop: 8, overflow: 'hidden' }}>
+                        <View style={{ width: `${ai.total ? Math.round((ai.done / ai.total) * 100) : 0}%`, height: '100%', backgroundColor: C.brand, borderRadius: 999 }} />
+                      </View>
+                      <Text style={{ color: C.muted, fontSize: 13, marginTop: 8 }}>
+                        {`${ai.done}${ai.total ? ` of ${ai.total}` : ''} checked · ${ai.agree} agree · ${ai.differ} reported${ai.unsure ? ` · ${ai.unsure} unsure` : ''}${ai.sol ? ` · ${ai.sol} solutions written` : ''}`}{ai.error ? ` · ${ai.error}` : ''}
+                      </Text>
+                      {!ai.running && ai.differ ? <Button title="See the reported questions" icon="flag-outline" kind="soft" onPress={() => navigation.navigate('MockReports', { url: M + '/bank/reports' })} style={{ marginTop: 10, minHeight: 40 }} /> : null}
+                    </View>
+                  ) : null}
+                </View>
+              ) : null}
+              {sel ? (
+                <Pressable onPress={() => setSel(sel.length === all.length ? [] : all.map((x: any) => x.id))} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
+                  <Icon name={sel.length === all.length && all.length ? 'checkbox' : 'square-outline'} size={22} color={C.brand} style={{ marginRight: 8 }} />
+                  <Text style={{ color: C.ink, fontWeight: '600' }}>{`Select all ${all.length} on this page`}</Text>
+                </Pressable>
+              ) : null}
+              {d.passage_total ? (
+                <Text style={{ fontWeight: '800', color: C.ink, fontSize: 16, marginTop: 4, marginBottom: 8 }}>Passages ({d.passage_total}){d.section ? ` · ${secLabel[d.section] || d.section}` : ''}</Text>
+              ) : null}
+              {(d.passages || []).map((x: any) => (
+                <View key={x.p.id} style={{ marginBottom: 6 }}>
+                  <View style={[s.card, { backgroundColor: tbg('#f8fafc') }]}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
+                      <View style={{ flex: 1 }}>
+                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 4 }}>
+                          <Tag text={d.passage_kinds?.[x.p.id] || 'Passage'} bg="#e0e7ff" fg="#4338ca" />
+                          {x.p.section ? <Tag text={secLabel[x.p.section] || x.p.section} /> : null}
+                          <Tag text={`${(x.questions || []).length} question${(x.questions || []).length === 1 ? '' : 's'}`} />
+                        </View>
+                        {x.p.title ? <Text style={{ fontWeight: '700', color: C.ink }}>{x.p.title}</Text> : null}
+                      </View>
+                      {canEdit || canDel ? (
+                        <ActionMenu title="Passage" items={[
+                          canEdit && { icon: 'add-outline', label: 'Add a question to this passage', onPress: () => write({ passageId: x.p.id, section: x.p.section }) },
+                          canEdit && { icon: 'create-outline', label: 'Edit passage', onPress: () => setPassage({ id: x.p.id, title: x.p.title || '', body: x.p.body || '', section: x.p.section, kind: x.p.kind }) },
+                          canDel && { icon: 'trash-outline', label: 'Delete passage', danger: true, onPress: () => delPassage(x.p) },
+                        ]} />
+                      ) : null}
+                    </View>
+                    <Pressable onPress={() => setOpenP({ ...openP, [x.p.id]: !openP[x.p.id] })}>
+                      <Text style={{ color: C.slate, lineHeight: 20 }} numberOfLines={openP[x.p.id] ? undefined : 6}>{plain(x.p.body)}</Text>
+                      <Text style={{ color: C.brand, fontWeight: '700', marginTop: 4 }}>{openP[x.p.id] ? 'Show less' : 'Read the whole passage'}</Text>
+                    </Pressable>
+                    {x.p.image_url && canDrawMaths() ? <MathList items={[{ id: -x.p.id, num: '', html: '', image: figure(x.p.image_url), options: [] }]} flat={tbg('#f8fafc')} /> : null}
+                  </View>
+                  {(x.questions || []).map((y: any, i: number) => card(y, i + 1))}
+                  {!x.questions?.length ? <Text style={{ color: C.muted, marginBottom: 10 }}>No questions on this passage yet.</Text> : null}
+                </View>
+              ))}
+              {(d.standalone || []).length || !(d.passages || []).length ? (
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4, marginBottom: 8 }}>
+                  <Text style={{ flex: 1, fontWeight: '800', color: C.ink, fontSize: 16 }}>Stand-alone questions ({pagination.total ?? (d.standalone || []).length}){d.section ? ` · ${secLabel[d.section] || d.section}` : ''}</Text>
+                  {canEdit ? <Button title="Add" icon="add" kind="soft" onPress={() => write()} style={{ minHeight: 36 }} /> : null}
+                </View>
+              ) : null}
+              {(d.standalone || []).map((x: any, i: number) => card(x, start + i + 1))}
+              {!all.length && !(d.passages || []).length ? (
+                <Blank icon="library-outline" title={filtered || d.section ? 'No questions match' : 'No questions yet'} text={filtered || d.section ? 'Change or clear the filters.' : 'Add questions here, paste a batch with Bulk import, or download past questions on the website.'}>
+                  {!filtered && canEdit ? <Button title="Add question" icon="add" onPress={() => write()} style={{ marginTop: 12 }} /> : null}
+                </Blank>
+              ) : null}
+              <Pager page={pg.page} pages={pg.pages} go={(n) => p.go({ page: n })} />
+            </>
+          )}
           <Sheet open={!!aiAsk} title="AI answer check" onClose={() => setAiAsk(null)}>
-            {aiAsk ? (() => {
-              const pageIds = all.filter((x: any) => x.question_type !== 'theory').map((x: any) => x.id);
-              return (
-                <>
-                  <Text style={{ color: C.slate, lineHeight: 20, marginBottom: 6 }}>
-                    AI works out each question without seeing the answer key. If its answer is different, the key is left as it is and the question goes to Reported questions for you to check. Novel, theory and picture-less questions are skipped.
-                  </Text>
-                  <Check label="Write step-by-step solutions" sub="In “Why the answer is correct”, only where the AI agrees with the key. Easy numbered steps with the working shown." value={aiOpt.sol} onChange={(v) => setAiOpt({ ...aiOpt, sol: v })} />
-                  {aiOpt.sol ? <View style={{ marginLeft: 30 }}><Check label="Also replace solutions staff wrote" sub="Off: only empty ones and earlier AI ones are filled in." value={aiOpt.rep} onChange={(v) => setAiOpt({ ...aiOpt, rep: v })} /></View> : null}
-                  {!aiAsk.ids ? <Check label="Skip questions already checked" sub="Saves time and AI credit on a re-run." value={aiOpt.skip} onChange={(v) => setAiOpt({ ...aiOpt, skip: v })} /> : null}
-                  {aiAsk.ids ? (
-                    <Button title={`Check ${aiAsk.ids.length === 1 ? 'this question' : `${aiAsk.ids.length} questions`}`} icon="sparkles" onPress={() => runAi(aiAsk.ids)} style={{ marginTop: 12 }} />
-                  ) : (
-                    <>
-                      <Button title={`Check this page (${pageIds.length})`} icon="sparkles" disabled={!pageIds.length} onPress={() => runAi(pageIds)} style={{ marginTop: 12 }} />
-                      {d.filtered_total ? <Button title={`Check all ${d.filtered_total} matching`} icon="list-outline" kind="soft" onPress={() => runAi(null)} style={{ marginTop: 8 }} /> : null}
-                    </>
-                  )}
-                </>
-              );
-            })() : null}
+            {aiAsk ? (
+              <>
+                <Text style={{ color: C.slate, lineHeight: 20, marginBottom: 6 }}>
+                  AI works out each question without seeing the key. A different answer is checked a second time; only when both runs agree is the question reported for you to check.
+                </Text>
+                <Check label="Write step-by-step solutions" sub="In “Why the answer is correct”, only where the AI agrees with the key." value={aiOpt.sol} onChange={(v) => setAiOpt({ ...aiOpt, sol: v })} />
+                {aiOpt.sol ? <View style={{ marginLeft: 30 }}><Check label="Also replace solutions staff wrote" sub="Off: only empty ones and earlier AI ones are filled in." value={aiOpt.rep} onChange={(v) => setAiOpt({ ...aiOpt, rep: v })} /></View> : null}
+                <Button title={`Check ${aiAsk.ids && aiAsk.ids.length === 1 ? 'this question' : `${(aiAsk.ids || []).length} questions`}`} icon="sparkles" onPress={() => { setAiOpen(true); runAi(aiAsk.ids); }} style={{ marginTop: 12 }} />
+              </>
+            ) : null}
+          </Sheet>
+          <Sheet open={!!imp} title="Bulk import questions" onClose={() => setImp(null)}>
+            {imp ? (
+              <>
+                <Text style={{ color: C.slate, lineHeight: 20, marginBottom: 8 }}>Paste one question per line: question | A | B | C | D | correct letter | topic (optional). For example: What is 2+2? | 3 | 4 | 5 | 6 | B | number</Text>
+                <Select label="Default section" value={imp.default_section} blank="— None —" options={(d.sections || []).map((x: any) => ({ value: x.section, label: x.label }))} onChange={(v) => setImp({ ...imp, default_section: v })} />
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  <Field label="Default year" value={imp.default_year} onChangeText={(v: string) => setImp({ ...imp, default_year: v })} placeholder="e.g. 2019" style={{ flex: 1 }} />
+                  <Select style={{ flex: 1 }} label="Exam body" value={imp.exam_body} options={['JAMB', 'WAEC', 'Both'].map((x) => ({ value: x, label: x }))} onChange={(v) => setImp({ ...imp, exam_body: v })} />
+                </View>
+                <Field label="Questions" value={imp.rows} onChangeText={(v: string) => setImp({ ...imp, rows: v })} multiline style={{ minHeight: 160 }} placeholder="What is 2+2? | 3 | 4 | 5 | 6 | B | number" />
+                <Button title="Import" icon="document-attach-outline" busy={busy === 'import'} onPress={doImport} />
+              </>
+            ) : null}
+          </Sheet>
+          <Sheet open={!!wipe} title="Delete questions" onClose={() => setWipe(null)}>
+            {wipe ? (
+              <>
+                <Text style={{ color: C.slate, lineHeight: 20, marginBottom: 8 }}>{`Clear ${d.subject?.name || 'this subject'} (or part of it) and start again. Mocks already set keep their own copies.`}</Text>
+                {(d.bank_sources || []).length ? (
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+                    {d.bank_sources.map((r: any) => <Tag key={r.source || 'none'} text={`${String(r.label).toUpperCase()}: ${r.count}`} />)}
+                  </View>
+                ) : null}
+                <Select label="What to delete" value={wipe.scope} options={[
+                  { value: 'all', label: `Everything in ${d.subject?.name || 'this subject'}` },
+                  { value: 'untagged', label: `Only untagged (no topic)${d.bank_untagged ? ` — ${d.bank_untagged}` : ''}` },
+                  { value: 'source', label: 'Only from a source…' },
+                  { value: 'year', label: 'Only a year…' },
+                ]} onChange={(v) => setWipe({ ...wipe, scope: v })} />
+                {wipe.scope === 'source' ? <Select label="Source" value={wipe.source} options={(d.bank_sources || []).map((r: any) => ({ value: r.source, label: `${String(r.label).toUpperCase()} (${r.count})` }))} onChange={(v) => setWipe({ ...wipe, source: v })} /> : null}
+                {wipe.scope === 'year' ? <Field label="Year" value={wipe.year} onChangeText={(v: string) => setWipe({ ...wipe, year: v })} placeholder="e.g. 2019" /> : null}
+                <Button title="Delete matching" icon="trash" kind="danger" busy={busy === 'wipe'} onPress={doWipe} />
+              </>
+            ) : null}
           </Sheet>
           <Sheet open={!!passage} title={passage?.id ? 'Edit passage' : 'New passage'} onClose={() => setPassage(null)}>
             {passage ? (
               <>
-                {!passage.id ? <Select label="Section" value={passage.section} options={(d.sections || []).filter((x: any) => x.passage).map((x: any) => ({ value: x.section, label: x.label }))} onChange={(v) => setPassage({ ...passage, section: v, kind: v === 'cloze' ? 'cloze' : 'comprehension' })} /> : null}
-                <Field label="Title (optional)" value={passage.title} onChangeText={(v: string) => setPassage({ ...passage, title: v })} />
-                <Field label="Passage" value={passage.body} onChangeText={(v: string) => setPassage({ ...passage, body: v })} multiline style={{ minHeight: 160 }} />
+                {!passage.id ? (
+                  <>
+                    <Select label="Type" value={passage.kind} options={[['comprehension', 'Comprehension passage'], ['cloze', 'Cloze passage'], ['summary', 'Summary passage'], ['oral', 'Oral / register'], ['general', 'Shared instruction']].map(([v, l]) => ({ value: v, label: l }))} onChange={(v) => setPassage({ ...passage, kind: v })} />
+                    <Select label="Section" value={passage.section} blank="— None —" options={(d.sections || []).filter((x: any) => x.passage).map((x: any) => ({ value: x.section, label: x.label }))} onChange={(v) => setPassage({ ...passage, section: v })} />
+                  </>
+                ) : null}
+                <Field label="Title (optional)" value={passage.title} onChangeText={(v: string) => setPassage({ ...passage, title: v })} placeholder="e.g. Passage I" />
+                <Field label="Passage / instruction text" value={passage.body} onChangeText={(v: string) => setPassage({ ...passage, body: v })} multiline style={{ minHeight: 160 }} />
                 <Button title="Save" icon="checkmark" onPress={savePassage} />
               </>
             ) : null}
