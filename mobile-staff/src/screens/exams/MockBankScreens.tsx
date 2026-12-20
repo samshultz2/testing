@@ -155,7 +155,7 @@ export function MockBankScreen({ navigation, route }: any) {
   const [aiAsk, setAiAsk] = useState<{ ids: number[] | null } | null>(null);
   const [aiOpt, setAiOpt] = useState({ sol: false, rep: false, skip: true });
   const [ai, setAi] = useState<AiRun | null>(null);
-  const [aiNotes, setAiNotes] = useState<Record<number, { v: string; ai?: string; key?: string; sure?: boolean; sol?: boolean }>>({});
+  const [aiNotes, setAiNotes] = useState<Record<number, { v: string; ai?: string; key?: string; sure?: boolean; sol?: boolean; why?: string }>>({});
   const stopAi = useRef(false);
   const runAi = async (ids: number[] | null) => {
     if (ai?.running) return;
@@ -184,7 +184,7 @@ export function MockBankScreen({ navigation, route }: any) {
       const notes: Record<number, any> = {};
       (r.agree || []).forEach((x: any) => { t.agree++; notes[x.id] = { v: 'agree', sol: x.solution }; });
       (r.differ || []).forEach((x: any) => { t.differ++; notes[x.id] = { v: 'differ', ai: x.ai, key: x.key, sure: x.sure }; });
-      (r.unsure || []).forEach((x: any) => { t.unsure++; notes[x.id] = { v: 'unsure' }; });
+      (r.unsure || []).forEach((x: any) => { t.unsure++; notes[x.id] = { v: 'unsure', why: x.why }; });
       setAiNotes((n) => ({ ...n, ...notes }));
       setAi({ ...t });
       if (ids ? i >= ids.length : (r.done || !r.checked)) break;
@@ -346,7 +346,7 @@ export function MockBankScreen({ navigation, route }: any) {
                   {v?.v === 'agree' ? <Banner tone="success" text="AI worked it out and got the same answer as the key." /> : null}
                   {v?.v === 'differ' ? <Banner tone="warn" text={`AI thinks the answer is ${v.ai || '?'}, not ${view.correct_option || '?'}${v.sure === false ? ' (it isn\'t sure)' : ''}. It's in Reported questions for you to check.`} /> : null}
                   {v?.v === 'kept' ? <Banner tone="info" text={`AI picked ${v.ai || '?'}; you checked and kept the key.`} /> : null}
-                  {v?.v === 'unsure' ? <Banner tone="info" text="AI couldn't work this one out, so it left it alone." /> : null}
+                  {v?.v === 'unsure' ? <Banner tone="info" text={`AI unsure (${v.why || "it couldn't work it out"}), so it left it alone. The next run tries it again.`} /> : null}
                   <Button title="Check this answer with AI" icon="sparkles-outline" kind="soft" onPress={() => setAiAsk({ ids: [view.id] })} style={{ marginTop: 8 }} />
                 </>
               );

@@ -1468,11 +1468,17 @@ def _bank_filter_args(src):
     qtype = g('qtype')
     return {'section': g('section'), 'topic': g('topic'), 'subtopic': g('subtopic'),
             'year': g('year'), 'body': g('exam_body'),
-            'qtype': qtype if qtype in ('objective', 'theory') else None, 'q': g('q')}
+            'qtype': qtype if qtype in ('objective', 'theory') else None, 'q': g('q'),
+            'ai': g('ai') if g('ai') in AI_CHECK_FILTERS else None}
+
+
+# the bank's "AI check" filter: value -> label
+AI_CHECK_FILTERS = {'none': 'Not checked by AI', 'agree': 'AI agrees', 'differ': 'AI says another answer',
+                    'unsure': 'AI unsure', 'kept': 'Key confirmed after a check'}
 
 
 def _bank_query_filter(subject_id, section=None, topic=None, subtopic=None, year=None,
-                       body=None, qtype=None, q=None):
+                       body=None, qtype=None, q=None, ai=None):
     """A function applying the bank list's filters to a MockJAMBQuestion query —
     shared by the page and by 'delete everything matching these filters', so
     both always mean the same questions."""
@@ -1505,6 +1511,10 @@ def _bank_query_filter(subject_id, section=None, topic=None, subtopic=None, year
                                  | (MockJAMBQuestion.question_type != 'theory'))
         if q:
             query = query.filter(MockJAMBQuestion.question_text.ilike(f'%{q}%'))
+        if ai == 'none':
+            query = query.filter(MockJAMBQuestion.ai_answer_check.is_(None))
+        elif ai in AI_CHECK_FILTERS:
+            query = query.filter(MockJAMBQuestion.ai_answer_check == ai)
         return query
     return _apply
 
@@ -1547,6 +1557,8 @@ def bank():
     f_body = (request.args.get('exam_body') or '').strip() or None
     f_type = (request.args.get('qtype') or '').strip()
     f_type = f_type if f_type in ('objective', 'theory') else None
+    f_ai = (request.args.get('ai') or '').strip()
+    f_ai = f_ai if f_ai in AI_CHECK_FILTERS else None
     page = max(1, request.args.get('page', 1, type=int))
     passages, standalone, coverage, sections = [], [], None, []
     pagination = pager = None
@@ -1558,7 +1570,7 @@ def bank():
         coverage = _bank_coverage(subject)
         filter_options = _bank_filter_options(subject_id)
         _apply = _bank_query_filter(subject_id, section=section, topic=f_topic, subtopic=f_subtopic,
-                                    year=f_year, body=f_body, qtype=f_type, q=q_search)
+                                    year=f_year, body=f_body, qtype=f_type, q=q_search, ai=f_ai)
 
         # Paging keeps every page small (fast on slow networks): 20 questions
         # a page. Passage subjects (English) page their passages too: 4 a page
@@ -1573,7 +1585,7 @@ def bank():
             p_per, s_per = 0, 20
         else:
             p_per, s_per = 2, 10
-        q_filtered = bool(f_topic or f_subtopic or f_year or f_body or f_type or q_search)
+        q_filtered = bool(f_topic or f_subtopic or f_year or f_body or f_type or q_search or f_ai)
         if p_per:
             pq = MockJAMBPassage.query.filter_by(subject_id=subject_id).filter(
                 MockJAMBPassage.mock_exam_id.is_(None))
@@ -1656,6 +1668,7 @@ def bank():
                            filter_options=filter_options,
                            f_topic=f_topic, f_subtopic=f_subtopic, f_year=f_year, f_body=f_body,
                            f_type=f_type, has_theory=_has_theory(subject_id),
+                           f_ai=f_ai, ai_filters=AI_CHECK_FILTERS,
                            has_passage_sections=any(s['passage'] for s in sections),
                            novel_section=any(s['section'] == 'novel' for s in sections),
                            novel_cards=(_novel_choices()[0] if section == 'novel' else []),
@@ -3079,7 +3092,8 @@ def bank_ai_answers():
     ``question_ids`` (comma list) checks those; ``scope=all`` checks every
     objective question matching the bank filters, resuming after question id
     ``after``; ``skip_checked=1`` leaves out questions the AI already checked
-    (or, with solutions, already has a solution for)."""
+    (or, with solutions, already has a solution for), but tries "unsure" ones
+    again."""
     from utils import answer_ai
     ok, cfg = answer_ai.config()
     if not ok:
@@ -3099,16 +3113,20 @@ def bank_ai_answers():
             subject_id, section=(f.get('section') or '').strip() or None,
             topic=(f.get('topic') or '').strip() or None, subtopic=(f.get('subtopic') or '').strip() or None,
             year=(f.get('year') or '').strip() or None, body=(f.get('exam_body') or '').strip() or None,
-            q=(f.get('q') or '').strip()[:80] or None)
+            q=(f.get('q') or '').strip()[:80] or None,
+            ai=(f.get('ai') or '').strip() if (f.get('ai') or '').strip() in AI_CHECK_FILTERS else None)
         base = apply(base.filter(MockJAMBQuestion.subject_id == subject_id))
         base = base.filter((MockJAMBQuestion.section.is_(None)) | (MockJAMBQuestion.section != 'novel'))
         if f.get('skip_checked') == '1':
             if solutions:
                 base = base.filter(
-                    ((MockJAMBQuestion.ai_answer_check.is_(None)) | (MockJAMBQuestion.ai_answer_check == 'agree'))
+                    ((MockJAMBQuestion.ai_answer_check.is_(None))
+                     | (MockJAMBQuestion.ai_answer_check.in_(('agree', 'unsure'))))
                     & ((MockJAMBQuestion.explanation.is_(None)) | (MockJAMBQuestion.explanation == '')))
             else:
-                base = base.filter(MockJAMBQuestion.ai_answer_check.is_(None))
+                # "unsure" ones get another try
+                base = base.filter((MockJAMBQuestion.ai_answer_check.is_(None))
+                                   | (MockJAMBQuestion.ai_answer_check == 'unsure'))
         after = f.get('after', 0, type=int) or 0
         pending = base.filter(MockJAMBQuestion.id > after).order_by(MockJAMBQuestion.id)
         remaining = pending.count()

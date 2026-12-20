@@ -12,7 +12,7 @@ def _fake(monkeypatch, answers, seen=None):
     from utils import answer_ai as ai
     monkeypatch.setattr(ai, 'config', lambda: (True, {'key': 'k', 'model': 'm'}))
 
-    def ask(rows, subject, body, solutions, cfg):
+    def ask(rows, subject, body, solutions, cfg, effort='medium', timeout=80):
         if seen is not None:
             seen.extend(r.id for r in rows)
         return {r.id: answers(r, solutions) for r in rows}
@@ -179,3 +179,72 @@ def test_reports_page_gives_the_app_sources_and_passages(app, monkeypatch):
     assert c.get('/mock-jamb/bank/reports').status_code == 200
     assert seen['passages'][ids[0]] == {'title': 'Read this', 'body': 'Once upon a time.'}
     assert ids[0] in seen['sources']
+
+
+def test_second_opinion_before_reporting(app, monkeypatch):
+    """A different answer is worked out again on its own, more carefully:
+    only two runs picking the same wrong option file a report. A second run
+    that agrees with the key counts as agreed; runs that disagree are unsure."""
+    from models import db, MockJAMBQuestion, QuestionReport
+    sid, ids = _seed(app, 3)
+    flip, split, twice = ids
+    calls = {}
+
+    def ask(rows, subject, body, solutions, cfg, effort='medium', timeout=80):
+        out = {}
+        for r in rows:
+            n = calls[r.id] = calls.get(r.id, 0) + 1
+            if n > 1:
+                assert effort == 'high' and len(rows) == 1
+            a = {flip: 'CA', split: 'CB', twice: 'CC'}[r.id][min(n, 2) - 1]
+            out[r.id] = {'answer': a, 'confident': True, 'solution': 'Step 1: add one. So the answer is 1.'}
+        return out
+    from utils import answer_ai as ai
+    monkeypatch.setattr(ai, 'config', lambda: (True, {'key': 'k', 'model': 'm'}))
+    monkeypatch.setattr(ai, 'ask', ask)
+    c = _admin(app)
+    j = _post(c, question_ids=','.join(map(str, ids)), solutions='1').get_json()
+    assert [x['id'] for x in j['agree']] == [flip] and j['solutions'] == 1
+    assert [x['id'] for x in j['unsure']] == [split]
+    assert [x['id'] for x in j['differ']] == [twice]
+    with app.app_context():
+        assert db.session.get(MockJAMBQuestion, flip).ai_answer_check == 'agree'
+        assert db.session.get(MockJAMBQuestion, split).ai_answer_check == 'unsure'
+        reps = QuestionReport.query.filter(QuestionReport.question_id.in_(ids)).all()
+        assert [r.question_id for r in reps] == [twice]
+
+
+def test_unsure_questions_are_tried_again(app, monkeypatch):
+    from models import db, MockJAMBQuestion
+    sid, ids = _seed(app, 2)
+    seen = []
+    _fake(monkeypatch, lambda r, sol: {'answer': 'A', 'confident': True, 'solution': ''}, seen)
+    with app.app_context():
+        db.session.get(MockJAMBQuestion, ids[0]).ai_answer_check = 'unsure'
+        db.session.get(MockJAMBQuestion, ids[1]).ai_answer_check = 'agree'
+        db.session.commit()
+    c = _admin(app)
+    j = _post(c, scope='all', subject_id=sid, skip_checked='1').get_json()
+    assert j['ok'] and seen == [ids[0]]
+
+
+def test_solutions_never_name_option_letters():
+    """Students see the options shuffled, so the solution prompt forbids letters."""
+    from utils.answer_ai import _instructions
+    t = _instructions(True, 'Physics', 'JAMB')
+    assert 'NEVER mention an option letter' in t and '<letter>' not in t
+
+
+def test_bank_filters_by_ai_check(app):
+    """The bank's AI check filter lists, e.g., only the questions the AI was unsure about."""
+    from models import db, MockJAMBQuestion
+    sid, ids = _seed(app, 3)
+    with app.app_context():
+        for qid, v in zip(ids, ('unsure', 'agree', None)):
+            db.session.get(MockJAMBQuestion, qid).ai_answer_check = v
+        db.session.commit()
+    c = _admin(app)
+    html = c.get(f'/mock-jamb/bank?subject_id={sid}&ai=unsure').get_data(as_text=True)
+    assert 'What is 0 + 1?' in html and 'What is 1 + 1?' not in html and 'What is 2 + 1?' not in html
+    html = c.get(f'/mock-jamb/bank?subject_id={sid}&ai=none').get_data(as_text=True)
+    assert 'What is 2 + 1?' in html and 'What is 0 + 1?' not in html

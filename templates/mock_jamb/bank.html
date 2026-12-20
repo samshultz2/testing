@@ -235,6 +235,8 @@
     <select name="qtype" aria-label="Question type" title="{{ '' if has_theory else 'No theory questions in this subject yet' }}"><option value="">Objective &amp; theory</option>
       <option value="objective" {{ 'selected' if f_type == 'objective' }}>Objective only</option>
       <option value="theory" {{ 'selected' if f_type == 'theory' }}>Theory only{{ '' if has_theory else ' (none yet)' }}</option></select>
+    <select name="ai" aria-label="AI answer check"><option value="">Any AI check</option>
+      {% for k, v in ai_filters.items() %}<option value="{{ k }}" {{ 'selected' if f_ai == k }}>{{ v }}</option>{% endfor %}</select>
     <select name="year" aria-label="Year"><option value="">Any year</option>
       {% for y in filter_options.years %}<option value="{{ y }}" {{ 'selected' if f_year == y }}>{{ y }}</option>{% endfor %}</select>
     <select name="topic" id="fTopic" aria-label="Topic"><option value="">All topics</option>
@@ -243,7 +245,7 @@
       {% for st in ((filter_options.subtopics_by_topic or {}).get(f_topic) or filter_options.all_subtopics if f_topic else filter_options.all_subtopics) %}<option value="{{ st }}" {{ 'selected' if f_subtopic == st }}>{{ st }}</option>{% endfor %}</select>
     {% endif %}
     <label class="qb-search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><input type="search" name="q" value="{{ q_search or '' }}" placeholder="Search question text" aria-label="Search question text"></label>
-    {% if f_topic or f_subtopic or f_year or f_body or f_type or q_search %}
+    {% if f_topic or f_subtopic or f_year or f_body or f_type or q_search or f_ai %}
     <a href="{{ url_for('mock_jamb.bank', subject_id=subject_id, section=section or none) }}" class="rs-btn ghost"><i class="fas fa-xmark" aria-hidden="true"></i> Clear</a>
     {% endif %}
   </form>
@@ -294,7 +296,7 @@
 {% macro pager_nav() -%}
 {% if pager and pager.pages > 1 %}
 <nav class="qb-pager" aria-label="Pages">
-  {% set args = {'subject_id': subject_id, 'section': section, 'q': q_search or none, 'topic': f_topic or none, 'subtopic': f_subtopic or none, 'year': f_year or none, 'exam_body': f_body or none, 'qtype': f_type or none} %}
+  {% set args = {'subject_id': subject_id, 'section': section, 'q': q_search or none, 'topic': f_topic or none, 'subtopic': f_subtopic or none, 'year': f_year or none, 'exam_body': f_body or none, 'qtype': f_type or none, 'ai': f_ai or none} %}
   {% if pager.prev %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank', page=pager.prev, **args) }}"><i class="fas fa-chevron-left" aria-hidden="true"></i> Prev</a>{% endif %}
   <span class="rs-muted" style="font-size:.84rem">Page {{ pager.page }} of {{ pager.pages }}</span>
   {% if pager.next %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank', page=pager.next, **args) }}">Next <i class="fas fa-chevron-right" aria-hidden="true"></i></a>{% endif %}
@@ -346,7 +348,7 @@
 {%- endmacro %}
 
   {# ---- Select & delete: ticked questions, or everything the filters match ---- #}
-  {% set list_args = {'subject_id': subject_id, 'section': section, 'q': q_search or none, 'topic': f_topic or none, 'subtopic': f_subtopic or none, 'year': f_year or none, 'exam_body': f_body or none, 'qtype': f_type or none} %}
+  {% set list_args = {'subject_id': subject_id, 'section': section, 'q': q_search or none, 'topic': f_topic or none, 'subtopic': f_subtopic or none, 'year': f_year or none, 'exam_body': f_body or none, 'qtype': f_type or none, 'ai': f_ai or none} %}
   {% if can_del and subject and (standalone or passages) %}
   <div class="rs-card qb-selbar qsel-wrap">
     {% if filtered_total %}
@@ -356,7 +358,7 @@
       <input type="hidden" name="subject_id" value="{{ subject_id }}">
       <input type="hidden" name="scope" value="filtered">
       <input type="hidden" name="next" value="{{ url_for('mock_jamb.bank', **list_args) }}">
-      {% for k, v in [('section', section), ('q', q_search), ('topic', f_topic), ('subtopic', f_subtopic), ('year', f_year), ('exam_body', f_body), ('qtype', f_type)] %}{% if v %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
+      {% for k, v in [('section', section), ('q', q_search), ('topic', f_topic), ('subtopic', f_subtopic), ('year', f_year), ('exam_body', f_body), ('qtype', f_type), ('ai', f_ai)] %}{% if v %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
       <span class="qb-delall-n"><b>{{ filtered_total }}</b> question{{ '' if filtered_total == 1 else 's' }} match these filters</span>
       <button class="rs-btn sm danger"><i class="fas fa-trash" aria-hidden="true"></i> Delete all {{ filtered_total }}</button>
     </form>
@@ -367,7 +369,7 @@
   {% endif %}
   {% if can_edit and subject and (standalone or passages) %}
   <details class="rs-card qb-ai" id="qbAi" data-url="{{ url_for('mock_jamb.bank_ai_answers') }}" data-reports="{{ url_for('mock_jamb.bank_reports') }}"
-           data-subject="{{ subject_id }}" data-filters='{{ {"section": section or "", "q": q_search or "", "topic": f_topic or "", "subtopic": f_subtopic or "", "year": f_year or "", "exam_body": f_body or ""} | tojson }}'>
+           data-subject="{{ subject_id }}" data-filters='{{ {"section": section or "", "q": q_search or "", "topic": f_topic or "", "subtopic": f_subtopic or "", "year": f_year or "", "exam_body": f_body or "", "ai": f_ai or ""} | tojson }}'>
     <summary><i class="fas fa-wand-magic-sparkles" aria-hidden="true" style="color:var(--primary)"></i> AI answer check <small>· checks the keys, can write solutions</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
     <div class="qb-ai-b">
       <p>The AI works out each objective question <b>without seeing the answer key</b>. If its answer is different, the key is left as it is and the question is <a href="{{ url_for('mock_jamb.bank_reports') }}">reported</a> for you to check, the same as a student's report. Novel questions, theory questions and questions still waiting for a picture are skipped.</p>
@@ -1036,7 +1038,7 @@
                 t.done += d.checked; t.sol += d.solutions || 0;
                 (d.agree || []).forEach(function(x){ t.agree++; note(x.id, '<i class="fas fa-robot"></i> AI agrees with the key' + (x.solution ? ' · solution written' : ''), 'ok'); });
                 (d.differ || []).forEach(function(x){ t.differ++; note(x.id, '<i class="fas fa-flag"></i> AI thinks <b>' + esc(x.ai) + '</b>, the key says <b>' + esc(x.key || '?') + '</b>' + (x.sure ? '' : ' (not sure)') + ' · reported for you to check', 'bad'); });
-                (d.unsure || []).forEach(function(x){ t.unsure++; note(x.id, '<i class="fas fa-robot"></i> The AI couldn\u2019t work this one out. Left as it is.'); });
+                (d.unsure || []).forEach(function(x){ t.unsure++; note(x.id, '<i class="fas fa-robot"></i> AI unsure (' + esc(x.why || 'it couldn\u2019t work it out') + '). Left as it is; the next run tries it again.'); });
                 (d.skipped || []).forEach(function(x){ note(x.id, 'Skipped: ' + esc(x.why)); });
                 if (!ids) { after = d.after; if (d.done || !d.checked) return finish('AI check finished · ' + t.done + ' checked'); }
                 step();
