@@ -86,7 +86,8 @@
 .ni-links a{font-weight:650;text-decoration:none;display:inline-flex;gap:.35rem;align-items:center}
 .ni-links .ni-src{color:#2563eb}
 .ni-links .ni-copy{font:inherit;font-weight:650;border:0;background:none;padding:0;cursor:pointer;color:var(--primary);display:inline-flex;gap:.35rem;align-items:center}
-.ni-links .ni-copy.done{color:var(--success)}
+.ni-links .ni-copy.done,.ni-save.done{color:var(--success)}
+.ni-save{font:inherit;font-weight:650;border:0;background:none;padding:0;cursor:pointer;color:var(--primary);display:inline-flex;gap:.35rem;align-items:center}
 .ni-body.done .ni-act{display:none}
 .ni-q.leaving{transition:opacity .25s,transform .25s;opacity:0;transform:translateX(12px)}
 .ni-busy{opacity:.6;pointer-events:none}
@@ -299,6 +300,7 @@
 {{ opt }}. {{ val | plain_question }}{% endif %}{% endfor %}</textarea>
         <div class="ni-links">
           <button type="button" class="ni-copy" title="Copy the question and its options as text"><i class="fas fa-copy" aria-hidden="true"></i> <span>Copy question &amp; options</span></button>
+          {% if q.image_url %}<button type="button" class="ni-save" data-src="{{ q.image_url }}" data-name="question-{{ q.id }}" title="Download the picture this question has now"><i class="fas fa-download" aria-hidden="true"></i> <span>Download picture</span></button>{% endif %}
           {% if sl[0] %}<a href="{{ sl[0] }}" class="ni-src" target="_blank" rel="noopener noreferrer" title="{{ 'Open the original question on myschool.ng to save its diagram' if sl[1] else 'Search myschool.ng for this question' }}"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> {{ 'Open on myschool.ng' if sl[1] else 'Find on myschool.ng' }}</a>{% endif %}
           {% if can_edit %}<a href="{{ url_for('mock_jamb.bank_edit_question', question_id=q.id) }}"><i class="fas fa-pen" aria-hidden="true"></i> Edit</a>{% endif %}
         </div>
@@ -352,6 +354,24 @@
     function show(icon, text){ i.className = icon; sp.textContent = text; c.classList.add('done');
       setTimeout(function(){ i.className = oi; sp.textContent = ot; c.classList.remove('done'); }, 1800); }
     copyText(t).then(function(){ show('fas fa-check', 'Copied'); }, function(){ show('fas fa-xmark', 'Could not copy'); });
+  });
+  // Download a question's picture (the one it has, or the one just fetched).
+  document.addEventListener('click', function(e){
+    var s = e.target.closest && e.target.closest('.ni-save'); if (!s || s.disabled) return;
+    var src = s.getAttribute('data-src'), name = s.getAttribute('data-name');
+    var i = s.querySelector('i'), sp = s.querySelector('span'), oi = i.className, ot = sp.textContent;
+    s.disabled = true;
+    fetch(src, {credentials: 'same-origin'}).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){
+      var ext = ((b.type.split(';')[0].split('/')[1]) || 'png').replace('svg+xml', 'svg').replace('jpeg', 'jpg');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name + '.' + ext;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      i.className = 'fas fa-check'; sp.textContent = 'Downloaded'; s.classList.add('done');
+      setTimeout(function(){ i.className = oi; sp.textContent = ot; s.classList.remove('done'); }, 1800);
+    }).catch(function(){
+      // A picture on another site can't be fetched from here: open it so it can be saved.
+      window.open(src, '_blank', 'noopener');
+    }).then(function(){ s.disabled = false; });
   });
 })();
 </script>
@@ -696,7 +716,7 @@
             if (r.status === 'searching' && tries < 12 && !stopped) return fetchOne(card, tries + 1);
             var link = r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">Open on myschool.ng</a>' : '';
             if (r.status === 'attached') {
-                show(card, 'ok', '<i class="fas fa-circle-check" aria-hidden="true"></i> ' + esc(r.message) + link + '<img src="' + esc(r.image_url) + '" alt="Downloaded diagram">');
+                show(card, 'ok', '<i class="fas fa-circle-check" aria-hidden="true"></i> ' + esc(r.message) + link + ' <button type="button" class="ni-save" data-src="' + esc(r.image_url) + '" data-name="question-' + esc(card.dataset.qid) + '"><i class="fas fa-download" aria-hidden="true"></i> <span>Download picture</span></button><img src="' + esc(r.image_url) + '" alt="Downloaded diagram">');
                 var b = bodyOf(card); if (b) b.classList.add('done');
                 var cb = card.querySelector('.ni-check'); if (cb) { cb.checked = false; cb.disabled = true; }
             } else if (r.status === 'no_image' || r.status === 'not_found' || r.status === 'searching') {

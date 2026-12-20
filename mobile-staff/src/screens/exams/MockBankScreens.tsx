@@ -1181,6 +1181,7 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
   const [openPassage, setOpenPassage] = useState<Record<number, boolean>>({});
   const [busy, setBusy] = useState('');
   const [copied, setCopied] = useState<number | null>(null);
+  const [saving, setSaving] = useState<number | null>(null);
   const copyQ = async (x: any) => {
     await copyQuestion(x, d.passages?.[x.id]);
     setCopied(x.id); setTimeout(() => setCopied((c) => (c === x.id ? null : c)), 1800);
@@ -1461,8 +1462,14 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
                   </View>
                 ) : null}
                 {!sel ? (
-                  <Button title={copied === x.id ? 'Copied' : theory ? 'Copy question' : 'Copy question & options'} icon={copied === x.id ? 'checkmark' : 'copy-outline'}
-                    kind="ghost" onPress={() => copyQ(x)} style={{ marginTop: 10 }} />
+                  <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
+                    <Button title={copied === x.id ? 'Copied' : theory ? 'Copy question' : 'Copy question & options'} icon={copied === x.id ? 'checkmark' : 'copy-outline'}
+                      kind="ghost" onPress={() => copyQ(x)} style={{ flex: 1.4 }} />
+                    {f?.image_url || x.image_url ? (
+                      <Button title="Save picture" icon="download-outline" kind="ghost" busy={saving === x.id}
+                        onPress={async () => { setSaving(x.id); await saveImage(f?.image_url || x.image_url, `question-${x.id}`); setSaving(null); }} style={{ flex: 1 }} />
+                    ) : null}
+                  </View>
                 ) : null}
                 {edit && !sel ? (
                   <View style={{ marginTop: 8, gap: 8 }}>
