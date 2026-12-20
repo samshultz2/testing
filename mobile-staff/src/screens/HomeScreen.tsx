@@ -120,7 +120,7 @@ export default function HomeScreen({ navigation }: any) {
         <HeroText>{user?.role_label}{school?.name ? ' · ' + school.name : ''}</HeroText>
         <HeroChips items={[
           ...(today.data ? [[today.data.periods.length, today.data.periods.length === 1 ? 'period today' : 'periods today'] as [number, string]] : []),
-          ['', DAYS[today.data?.day ?? ((new Date().getDay() + 6) % 7)]],
+          [new Date().getDate(), `${new Date().toLocaleString('en-GB', { month: 'short' })} · ${DAYS[today.data?.day ?? ((new Date().getDay() + 6) % 7)]}`],
         ]} />
       </Hero>
 

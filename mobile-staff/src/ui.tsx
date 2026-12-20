@@ -167,10 +167,13 @@ export function HeroChips({ items }: { items: [string | number, string][] }) {
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
       {items.map(([n, l], i) => (
-        <View key={i} style={{ flexDirection: 'row', alignItems: 'baseline', backgroundColor: 'rgba(255,255,255,0.14)',
-          borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)', borderRadius: 12, paddingHorizontal: 11, paddingVertical: 7 }}>
-          {n !== '' ? <RNText style={{ fontFamily: F.head, color: '#fff', fontSize: 17, marginRight: 5 }}>{n}</RNText> : null}
-          <Text style={{ color: tfg('#e0e7ff'), fontSize: 12.5 }}>{l}</Text>
+        // Every chip the same height with its text centred, whether or not it has a number.
+        <View key={i} style={{ minHeight: 38, justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.14)',
+          borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+            {n !== '' ? <RNText style={{ fontFamily: F.head, color: '#fff', fontSize: 17, marginRight: 5 }}>{n}</RNText> : null}
+            <Text style={{ color: tfg('#e0e7ff'), fontSize: 12.5 }}>{l}</Text>
+          </View>
         </View>
       ))}
     </View>

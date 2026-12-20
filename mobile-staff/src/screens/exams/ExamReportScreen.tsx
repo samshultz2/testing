@@ -5,6 +5,7 @@ import { openUrl, useSite } from '../../site';
 import { getBaseUrl } from '../../api';
 import { ActionMenu, Blank, PageView, Tiles } from '../../kit';
 import { Avatar, Button, C, F, Icon, IconName, s, Text } from '../../ui';
+import { StudentPhoto } from '../students/common';
 import { HBars, LineChart, Panel } from '../results/charts';
 import { GradeChip } from './ExternalScreens';
 import { STATUS } from './AnalyticsScreens';
@@ -144,14 +145,13 @@ export function ExamReportScreen({ navigation, route }: any) {
         ...(jr.length ? [['next', jr[0].level === 'jss3' ? 'SSS1 readiness' : 'JSS1 placement', 'arrow-up-circle'] as [string, string, IconName]] : []),
       ];
       const cur = tabs.some((t) => t[0] === tab) ? tab : tabs[0][0];
-      const photo = st.photo_url ? (st.photo_url.startsWith('http') ? st.photo_url : `${getBaseUrl()}${st.photo_url}`) : null;
       const levelTag = d.exam_level === 'jss3' ? 'JSS3' : d.exam_level === 'sss3' ? 'SSS3' : d.exam_level === 'basic6' && jr[0] ? jr[0].level_label : null;
 
       return (
         <>
           <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }]}>
-            {photo ? <Image source={{ uri: photo }} style={{ width: 54, height: 54, borderRadius: 27, backgroundColor: tbg('#e2e8f0') }} />
-              : <Avatar name={st.name} size={54} />}
+            {/* signed in like the student list, so the school's server lets the photo through */}
+            <StudentPhoto id={st.id} photo={st.photo_url} name={st.name} gender={st.gender} size={54} />
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={{ fontFamily: F.head, fontSize: 18, color: C.ink }}>{st.name}</Text>
               <Text style={{ color: C.muted, fontSize: 13 }}>
