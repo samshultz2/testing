@@ -965,6 +965,18 @@ def create_app(config_class=None):
         from utils.mathtext import question_html
         return question_html(value)
 
+    @app.template_filter('plain_question')
+    def plain_question_filter(value):
+        """A Mock JAMB question/passage/option as plain text for copying:
+        tags dropped and maths turned into readable symbols (x², (1)/(2))."""
+        import html as _html
+        import re as _re
+        from utils.mathtext import latex_to_text
+        t = _re.sub(r'<br\s*/?>|</p>|</div>|</li>|</tr>', '\n', str(value or ''), flags=_re.I)
+        t = _html.unescape(_re.sub(r'<[^>]+>', '', t))
+        t = '\n'.join(latex_to_text(line) for line in t.split('\n')).strip()
+        return _re.sub(r'\((\w+)\)/\((\w+)\)', r'\1/\2', t)   # (1)/(2) -> 1/2
+
     @app.template_filter('mathwrap')
     def mathwrap_filter(value):
         """CBT text with bare LaTeX (``\\frac{3}{4}`` typed without ``\\( … \\)``)

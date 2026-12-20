@@ -32,6 +32,7 @@
 .qr-bulk-bar{height:7px;border-radius:9px;background:var(--gray-200,#e5e7eb);overflow:hidden}.qr-bulk-bar i{display:block;height:100%;width:0;background:var(--primary);transition:width .3s}
 .qr-accept{display:grid;gap:.3rem;margin:0 0 .5rem}.qr-accept small{color:var(--text-muted);font-size:.76rem}
 .qr-opts b{flex:none;width:1.2rem}
+.qr-tools{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}.qr-tools .rs-btn.done{color:var(--success,#16a34a)}
 .qr-why{margin-top:.6rem;font-size:.85rem;line-height:1.5;color:var(--text-secondary);border-left:3px solid var(--primary);padding-left:.6rem}
 .qr-side{display:flex;flex-direction:column;gap:.6rem;min-width:0}
 .qr-reasons{display:flex;flex-wrap:wrap;gap:.35rem}
@@ -93,6 +94,15 @@
         <div class="qr-q">{{ q.question_text | question_html }}</div>
         {% if q.image_url %}<img class="qr-img" src="{{ q.image_url }}" alt="Question figure" loading="lazy" referrerpolicy="no-referrer">{% endif %}
         {% if q.question_type != 'theory' %}<div class="qr-opts">{% for opt, val in q.options %}{% if val %}<div class="{{ 'key' if (q.correct_option or '')|upper == opt }}{{ ' aipick' if ai_picks.get(q.id) == opt }}"{% if ai_picks.get(q.id) == opt %} title="The AI's answer"{% endif %}><b>{{ opt }}</b><span>{{ val | question_html }}</span></div>{% endif %}{% endfor %}</div>{% endif %}
+        <textarea class="qr-copytext" hidden aria-hidden="true">{% if q.passage %}{{ q.passage.title or 'Passage' }}
+{{ q.passage.body | plain_question }}
+
+{% endif %}{{ q.question_text | plain_question }}{% if q.question_type != 'theory' %}{% for opt, val in q.options %}{% if val %}
+{{ opt }}. {{ val | plain_question }}{% endif %}{% endfor %}{% endif %}</textarea>
+        <div class="qr-tools">
+          <button type="button" class="rs-btn ghost sm qr-copy"><i class="fas fa-copy" aria-hidden="true"></i> <span>{{ 'Copy question' if q.question_type == 'theory' else 'Copy question & options' }}</span></button>
+          {% if q.image_url %}<button type="button" class="rs-btn ghost sm qr-save" data-src="{{ q.image_url }}" data-name="question-{{ q.id }}"><i class="fas fa-download" aria-hidden="true"></i> <span>Download picture</span></button>{% endif %}
+        </div>
         {% if q.explanation %}<div class="qr-why"><b>Explanation{{ ' (AI)' if q.explanation_source == 'ai' }}:</b> {{ q.explanation | question_html }}</div>{% endif %}
       </div>
       <div class="qr-side">
@@ -145,6 +155,45 @@
 {% endblock %}
 {% block extra_js %}{% include "mock_jamb/_mathjax.html" %}
 <script nonce="{{ csp_nonce }}">
+(function(){
+  // Copy a question and its options as plain text; download its picture.
+  function flash(btn, icon, text){
+    var i = btn.querySelector('i'), sp = btn.querySelector('span'), oi = i.className, ot = sp.textContent;
+    i.className = icon; sp.textContent = text; btn.classList.add('done');
+    setTimeout(function(){ i.className = oi; sp.textContent = ot; btn.classList.remove('done'); }, 1800);
+  }
+  function copyText(t){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function(ok, bad){
+      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : bad(); } catch (e) { bad(e); } finally { ta.remove(); }
+    });
+  }
+  document.addEventListener('click', function(e){
+    var c = e.target.closest('.qr-copy');
+    if (c) {
+      var t = c.closest('.qr-item').querySelector('.qr-copytext').value.replace(/\n{3,}/g, '\n\n').trim();
+      copyText(t).then(function(){ flash(c, 'fas fa-check', 'Copied'); }, function(){ flash(c, 'fas fa-xmark', 'Could not copy'); });
+      return;
+    }
+    var s = e.target.closest('.qr-save');
+    if (s) {
+      var src = s.getAttribute('data-src'), name = s.getAttribute('data-name');
+      s.disabled = true;
+      fetch(src, {credentials: 'same-origin'}).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){
+        var ext = ((b.type.split(';')[0].split('/')[1]) || 'png').replace('svg+xml', 'svg').replace('jpeg', 'jpg');
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name + '.' + ext;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        flash(s, 'fas fa-check', 'Downloaded');
+      }).catch(function(){
+        // Pictures on another site can't be fetched from here: open them so they can be saved.
+        window.open(src, '_blank', 'noopener');
+      }).then(function(){ s.disabled = false; });
+    }
+  });
+})();
 (function(){
   // Accept every AI answer on this list, a few questions per request so it shows progress and can stop.
   var box = document.getElementById('qrBulk'); if (!box) return;

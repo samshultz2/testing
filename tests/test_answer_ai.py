@@ -330,7 +330,15 @@ def test_reports_page_is_paged_but_accept_all_covers_every_page(app, monkeypatch
     page1 = c.get('/mock-jamb/bank/reports?subject_id=%d' % sid).get_data(as_text=True)
     assert page1.count('class="qr-item"') == 20 and 'Page 1 of 2' in page1
     assert 'Accept all 23 AI answers' in page1
+    assert page1.count('class="qr-copytext"') == 20 and 'Copy question &amp; options' in page1
     page2 = c.get('/mock-jamb/bank/reports?subject_id=%d&page=2' % sid).get_data(as_text=True)
     assert page2.count('class="qr-item"') == 3 and 'Page 2 of 2' in page2
     # a page past the end shows the last one
     assert c.get('/mock-jamb/bank/reports?subject_id=%d&page=9' % sid).get_data(as_text=True).count('class="qr-item"') == 3
+
+
+def test_plain_question_filter_for_copying(app):
+    f = app.jinja_env.filters['plain_question']
+    assert f(r'Solve \( x^2 = \frac{1}{2} \) <b>now</b>') == 'Solve x² = 1/2 now'
+    assert f('a<br>b &amp; c') == 'a\nb & c'
+    assert f(None) == ''
