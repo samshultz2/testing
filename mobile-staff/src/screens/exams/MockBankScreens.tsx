@@ -1160,6 +1160,16 @@ export function MockBankAnalyticsScreen({ navigation, route }: any) {
  * fetching diagrams from myschool.ng and the AI check. */
 type Fetched = { status: string; message?: string; url?: string; image_url?: string; busy?: boolean; tries?: number };
 
+/** Put a question (with its passage) and its options on the clipboard as plain text. */
+async function copyQuestion(q: any, passage?: any) {
+  const lines = [
+    passage?.body ? `${passage.title || 'Passage'}\n${plain(passage.body)}\n` : '',
+    plain(q.question_text),
+    ...(q.question_type === 'theory' ? [] : opts(q).map((o) => `${o.L}. ${plain(o.html)}`)),
+  ].filter(Boolean);
+  await Clipboard.setStringAsync(lines.join('\n'));
+}
+
 export function MockNeedsImagesScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || M + '/bank/needs-images');
   useRefocus(navigation, p.refresh);
@@ -1170,6 +1180,11 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
   const [how, setHow] = useState(false);
   const [openPassage, setOpenPassage] = useState<Record<number, boolean>>({});
   const [busy, setBusy] = useState('');
+  const [copied, setCopied] = useState<number | null>(null);
+  const copyQ = async (x: any) => {
+    await copyQuestion(x, d.passages?.[x.id]);
+    setCopied(x.id); setTimeout(() => setCopied((c) => (c === x.id ? null : c)), 1800);
+  };
   useEffect(() => {
     if (q == null || q === (d?.search || '')) return;
     const t = setTimeout(() => p.go({ q, page: 1 }), 450);
@@ -1445,8 +1460,12 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
                     <Text style={{ flex: 1, color: tfg(note.ok ? '#15803d' : '#3730a3'), lineHeight: 19 }}>{`AI: ${note.ok ? 'no picture needed' : 'needs a picture'} — ${note.why}`}</Text>
                   </View>
                 ) : null}
+                {!sel ? (
+                  <Button title={copied === x.id ? 'Copied' : theory ? 'Copy question' : 'Copy question & options'} icon={copied === x.id ? 'checkmark' : 'copy-outline'}
+                    kind="ghost" onPress={() => copyQ(x)} style={{ marginTop: 10 }} />
+                ) : null}
                 {edit && !sel ? (
-                  <View style={{ marginTop: 12, gap: 8 }}>
+                  <View style={{ marginTop: 8, gap: 8 }}>
                     <View style={{ flexDirection: 'row', gap: 8 }}>
                       <Button title="Fetch from myschool" icon="cloud-download-outline" busy={!!f?.busy} disabled={running || f?.status === 'attached'} onPress={() => fetchSingle(x.id)} style={{ flex: 1.4 }} />
                       <Button title="Upload" icon="image-outline" kind="soft" busy={busy === `${x.id}:up`} onPress={() => addPicture(x)} style={{ flex: 1 }} />
@@ -1529,13 +1548,7 @@ export function MockReportsScreen({ navigation, route }: any) {
   const [copied, setCopied] = useState<number | null>(null);
   /** The question (with its passage) and options as plain text, ready to paste. */
   const copyQ = async (q: any) => {
-    const passage = d.passages?.[q.id];
-    const lines = [
-      passage ? `${passage.title || 'Passage'}\n${plain(passage.body)}\n` : '',
-      plain(q.question_text),
-      ...(q.question_type === 'theory' ? [] : opts(q).map((o) => `${o.L}. ${plain(o.html)}`)),
-    ].filter(Boolean);
-    await Clipboard.setStringAsync(lines.join('\n'));
+    await copyQuestion(q, d.passages?.[q.id]);
     setCopied(q.id); setTimeout(() => setCopied((c) => (c === q.id ? null : c)), 1800);
   };
   const [saving, setSaving] = useState<number | null>(null);

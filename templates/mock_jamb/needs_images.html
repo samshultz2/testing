@@ -85,6 +85,8 @@
 .ni-links{grid-column:1 / -1;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;font-size:.82rem;padding-top:.15rem}
 .ni-links a{font-weight:650;text-decoration:none;display:inline-flex;gap:.35rem;align-items:center}
 .ni-links .ni-src{color:#2563eb}
+.ni-links .ni-copy{font:inherit;font-weight:650;border:0;background:none;padding:0;cursor:pointer;color:var(--primary);display:inline-flex;gap:.35rem;align-items:center}
+.ni-links .ni-copy.done{color:var(--success)}
 .ni-body.done .ni-act{display:none}
 .ni-q.leaving{transition:opacity .25s,transform .25s;opacity:0;transform:translateX(12px)}
 .ni-busy{opacity:.6;pointer-events:none}
@@ -290,7 +292,13 @@
           <button class="rs-btn"><i class="fas fa-check" aria-hidden="true"></i> No image needed</button>
         </form>
         {% endif %}
+        <textarea class="ni-copytext" hidden aria-hidden="true">{% if q.passage and q.passage.body %}{{ q.passage.title or 'Passage' }}
+{{ q.passage.body | plain_question }}
+
+{% endif %}{{ q.question_text | plain_question }}{% for opt, val in q.options %}{% if val %}
+{{ opt }}. {{ val | plain_question }}{% endif %}{% endfor %}</textarea>
         <div class="ni-links">
+          <button type="button" class="ni-copy" title="Copy the question and its options as text"><i class="fas fa-copy" aria-hidden="true"></i> <span>Copy question &amp; options</span></button>
           {% if sl[0] %}<a href="{{ sl[0] }}" class="ni-src" target="_blank" rel="noopener noreferrer" title="{{ 'Open the original question on myschool.ng to save its diagram' if sl[1] else 'Search myschool.ng for this question' }}"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> {{ 'Open on myschool.ng' if sl[1] else 'Find on myschool.ng' }}</a>{% endif %}
           {% if can_edit %}<a href="{{ url_for('mock_jamb.bank_edit_question', question_id=q.id) }}"><i class="fas fa-pen" aria-hidden="true"></i> Edit</a>{% endif %}
         </div>
@@ -326,6 +334,27 @@
 {% endblock %}
 
 {% block extra_js %}{% include "mock_jamb/_mathjax.html" %}
+<script nonce="{{ csp_nonce }}">
+(function(){
+  // Copy a question and its options as plain text.
+  function copyText(t){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function(ok, bad){
+      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : bad(); } catch (e) { bad(e); } finally { ta.remove(); }
+    });
+  }
+  document.addEventListener('click', function(e){
+    var c = e.target.closest && e.target.closest('.ni-copy'); if (!c) return;
+    var t = c.closest('.ni-body').querySelector('.ni-copytext').value.replace(/\n{3,}/g, '\n\n').trim();
+    var i = c.querySelector('i'), sp = c.querySelector('span'), oi = i.className, ot = sp.textContent;
+    function show(icon, text){ i.className = icon; sp.textContent = text; c.classList.add('done');
+      setTimeout(function(){ i.className = oi; sp.textContent = ot; c.classList.remove('done'); }, 1800); }
+    copyText(t).then(function(){ show('fas fa-check', 'Copied'); }, function(){ show('fas fa-xmark', 'Could not copy'); });
+  });
+})();
+</script>
 <script nonce="{{ csp_nonce }}">
 (function(){
     // Needs images works like an app: everything happens in place (no reloads).

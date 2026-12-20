@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Linking, Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
+import * as SecureStore from 'expo-secure-store';
 import * as Print from 'expo-print';
 import { api, getBaseUrl, getToken, toForm, withParams, authHeaders } from './api';
 
@@ -286,19 +287,71 @@ export function tone(v: any, pm = 50): 'good' | 'mid' | 'bad' | '' {
 /** Save a question's picture: download it and open the phone's share sheet
  *  (Save to gallery / Files, WhatsApp…). The sign-in token only goes to the
  *  school's own server, never to another site the picture may come from. */
+const PIC_DIR_KEY = 'edusyncra.pictureFolder';
+
+/** A readable name for a picked Android folder ("Pictures", "Download/EduSyncra"). */
+function folderName(uri: string) {
+  const tail = decodeURIComponent(uri.split('/tree/')[1] || '').split('/document/')[0];
+  return (tail.split(':')[1] || tail || 'the folder you chose');
+}
+
+/** Ask once (Android) for the folder pictures are saved into; remembered after that. */
+async function pictureFolder(ask: boolean): Promise<string | null> {
+  const SAF = FileSystem.StorageAccessFramework;
+  if (!ask) { try { const v = await SecureStore.getItemAsync(PIC_DIR_KEY); if (v) return v; } catch { /* ask below */ } }
+  const ok = await new Promise<boolean>((done) => Alert.alert(
+    'Where should pictures go?',
+    'Pick a folder on your phone, such as Pictures or Download, and tap "Use this folder". You only do this once: after that, pictures save straight there and show in your gallery.',
+    [{ text: 'Not now', style: 'cancel', onPress: () => done(false) }, { text: 'Choose folder', onPress: () => done(true) }],
+    { cancelable: true, onDismiss: () => done(false) },
+  ));
+  if (!ok) return null;
+  const r = await SAF.requestDirectoryPermissionsAsync(SAF.getUriForDirectoryInRoot('Pictures'));
+  if (!r.granted) return null;
+  try { await SecureStore.setItemAsync(PIC_DIR_KEY, r.directoryUri); } catch { /* still save this one */ }
+  return r.directoryUri;
+}
+
+/**
+ * Save a question picture to the phone. Android: straight into the folder the
+ * user picked once (it shows in the gallery). iPhone: the share sheet, whose
+ * "Save Image" puts it in Photos. Web: opens it.
+ */
 export async function saveImage(src: string, name = 'question'): Promise<boolean> {
   const base = getBaseUrl();
   const full = src.startsWith('http') ? src : base + src;
-  const own = full.startsWith(base + '/');
+  const own = full.startsWith(base + '/');   // the sign-in token only ever goes to the school's server
   try {
     if (Platform.OS === 'web') { window.open(full); return true; }
-    const ext = (/\.(png|jpe?g|gif|webp|svg)(?:[?#]|$)/i.exec(full) || [])[1] || 'png';
-    const to = (FileSystem.cacheDirectory || '') + `${Date.now()}-${name.replace(/[^\w.-]/g, '_')}.${ext.toLowerCase()}`;
+    const safe = name.replace(/[^\w.-]/g, '_');
+    const guess = ((/\.(png|jpe?g|gif|webp|svg)(?:[?#]|$)/i.exec(full) || [])[1] || 'png').toLowerCase();
+    const to = (FileSystem.cacheDirectory || '') + `${Date.now()}-${safe}.${guess}`;
     const r = await FileSystem.downloadAsync(full, to, own ? { headers: authHeaders() } : {});
     if (r.status !== 200) throw new Error();
-    const type = (r.headers['Content-Type'] || r.headers['content-type'] || '').split(';')[0].trim();
-    await Sharing.shareAsync(r.uri, { mimeType: type || `image/${ext === 'jpg' ? 'jpeg' : ext}`, dialogTitle: 'Save the picture' });
-    return true;
+    const type = (r.headers['Content-Type'] || r.headers['content-type'] || '').split(';')[0].trim()
+      || `image/${guess === 'jpg' ? 'jpeg' : guess === 'svg' ? 'svg+xml' : guess}`;
+    if (Platform.OS !== 'android') {
+      await Sharing.shareAsync(r.uri, { mimeType: type, dialogTitle: 'Save the picture', UTI: 'public.image' });
+      return true;
+    }
+    const data = await FileSystem.readAsStringAsync(r.uri, { encoding: FileSystem.EncodingType.Base64 });
+    FileSystem.deleteAsync(r.uri, { idempotent: true }).catch(() => {});
+    const SAF = FileSystem.StorageAccessFramework;
+    for (const ask of [false, true]) {
+      const dir = await pictureFolder(ask);
+      if (!dir) return false;
+      try {
+        // Android adds the right extension from the type.
+        const file = await SAF.createFileAsync(dir, safe, type);
+        await FileSystem.writeAsStringAsync(file, data, { encoding: FileSystem.EncodingType.Base64 });
+        Alert.alert('Picture saved', `Saved to ${folderName(dir)}. You'll find it in your gallery or Files app.`);
+        return true;
+      } catch {
+        // The folder was removed or its permission taken back: forget it and ask again once.
+        try { await SecureStore.deleteItemAsync(PIC_DIR_KEY); } catch { /* ignore */ }
+      }
+    }
+    throw new Error();
   } catch {
     Alert.alert('Could not save the picture', 'Check your connection and try again.');
     return false;

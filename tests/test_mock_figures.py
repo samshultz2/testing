@@ -243,6 +243,8 @@ def test_needs_images_page_size(app):
     assert count(c.get(f'/mock-jamb/bank/needs-images?subject_id={sid}').get_data(as_text=True)) == 20
     html = c.get(f'/mock-jamb/bank/needs-images?subject_id={sid}&per_page=40').get_data(as_text=True)
     assert count(html) == 40 and 'per_page=40' in html                # kept in the pager links
+    assert html.count('class="ni-copytext"') == 40 and 'Copy question &amp; options' in html
+    assert 'Use the diagram above to answer item 0.\nA. ' in html     # question then its options, as text
     assert count(c.get(f'/mock-jamb/bank/needs-images?subject_id={sid}&per_page=100').get_data(as_text=True)) == 45
     assert count(c.get(f'/mock-jamb/bank/needs-images?subject_id={sid}&per_page=9999').get_data(as_text=True)) == 20
 
