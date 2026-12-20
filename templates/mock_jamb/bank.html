@@ -75,6 +75,11 @@
 .qb-ai-bar i{display:block;height:100%;width:0;background:var(--primary);transition:width .3s}
 .qb-ai-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.86rem}
 .qb-ai-row b{flex:1}
+.qb-ai-bg{display:grid;gap:.45rem;padding:.7rem .8rem;border-radius:10px;border:1px dashed var(--border-color);font-size:.86rem}
+.qb-ai-bg p{margin:0;color:var(--text-secondary)}
+.qb-ai-bg[hidden],.qb-ai-batch[hidden]{display:none}
+.qb-ai-batch{display:grid;gap:.4rem;padding:.7rem .8rem;border-radius:10px;background:color-mix(in srgb,#0ea5e9 7%,var(--bg-card));border:1px solid color-mix(in srgb,#0ea5e9 28%,var(--border-color))}
+.qb-ai-batch small{color:var(--text-muted)}
 .qb-ai-note{margin:.45rem 0 0;font-size:.82rem;padding:.45rem .6rem;border-radius:8px;background:color-mix(in srgb,var(--primary) 6%,var(--bg-card))}
 .qb-ai-note.bad{background:color-mix(in srgb,var(--danger,#dc2626) 9%,var(--bg-card));color:var(--danger,#dc2626)}
 .qb-ai-note.ok{background:color-mix(in srgb,var(--success,#16a34a) 10%,var(--bg-card));color:var(--success,#16a34a)}
@@ -379,6 +384,24 @@
       <div class="qb-ai-go">
         <button type="button" class="rs-btn primary sm" data-ai-run="page"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> <span>Check this page</span></button>
         {% if filtered_total %}<button type="button" class="rs-btn sm" data-ai-run="all" data-n="{{ filtered_total }}"><i class="fas fa-list-check" aria-hidden="true"></i> Check all {{ filtered_total }} matching</button>{% endif %}
+      </div>
+      {% if ai_batch_ok %}
+      <div class="qb-ai-bg" id="qbAiBg"{% if ai_batch and ai_batch.stage in ('queued','checking','second','saving') %} hidden{% endif %}>
+        <p><i class="fas fa-moon" aria-hidden="true"></i> <b>Or run it in the background</b>: half the AI price, results usually within the hour, and you can close this page or the app and come back later. Same rules: unsure and different answers get a second, careful look.</p>
+        <div class="qb-ai-go">
+          <button type="button" class="rs-btn sm" data-ai-bg="page"><i class="fas fa-clock" aria-hidden="true"></i> <span>Background: this page</span></button>
+          {% if filtered_total %}<button type="button" class="rs-btn sm" data-ai-bg="all" data-n="{{ filtered_total }}"><i class="fas fa-clock" aria-hidden="true"></i> Background: all {{ filtered_total }} matching</button>{% endif %}
+        </div>
+      </div>
+      {% else %}
+      <p class="rs-muted" style="margin:0;font-size:.8rem"><i class="fas fa-circle-info" aria-hidden="true"></i> Running it in the background (half price, you can leave the page) needs the background worker turned on for this school.</p>
+      {% endif %}
+      <div class="qb-ai-batch" id="qbAiBatch" hidden data-status="{{ url_for('mock_jamb.bank_ai_answers_batch_status', subject_id=subject_id) }}"
+           data-start="{{ url_for('mock_jamb.bank_ai_answers_batch') }}" data-cancel="{{ url_for('mock_jamb.bank_ai_answers_batch_cancel') }}">
+        <div class="qb-ai-row"><b id="qbAiBTxt"></b><button type="button" class="rs-btn ghost sm" id="qbAiBStop">Stop</button></div>
+        <div class="qb-ai-bar"><i id="qbAiBBar"></i></div>
+        <div class="qb-ai-row" id="qbAiBSum" style="color:var(--text-secondary)"></div>
+        <small id="qbAiBNote"></small>
       </div>
       <div class="qb-ai-prog" id="qbAiProg" hidden>
         <div class="qb-ai-row"><b id="qbAiTxt">Starting…</b><button type="button" class="rs-btn ghost sm" id="qbAiStop">Stop</button></div>
@@ -1047,6 +1070,77 @@
         if (!ids) t.total = 0;
         step();
     }
+
+    // Background run (Message Batches through the jobs worker): survives leaving the page.
+    var BG = {{ (ai_batch or none) | tojson }}, bgTimer = null, ACTIVE = ['queued', 'checking', 'second', 'saving'];
+    var STAGE = {queued: 'Waiting for the background worker', checking: 'Claude is checking the questions',
+                 second: 'Second, careful look at the unsure and different ones', saving: 'Saving the results',
+                 done: 'Background check finished', cancelled: 'Background check stopped', failed: 'Background check failed'};
+    function bgShow(st){
+        var b = $('qbAiBatch'); if (!b) return;
+        if (!st) { b.hidden = true; return; }
+        var on = ACTIVE.indexOf(st.stage) >= 0;
+        b.hidden = false; var bg = $('qbAiBg'); if (bg) bg.hidden = on;
+        var tot = st.batch_total || 0, dn = st.done || 0;
+        $('qbAiBTxt').textContent = (STAGE[st.stage] || st.stage) + (on && tot ? ' · ' + dn + ' of ' + tot : '') + (on ? '…' : '');
+        $('qbAiBBar').style.width = (on ? (tot ? Math.round(100 * dn / tot) : 3) : 100) + '%';
+        $('qbAiBStop').hidden = !on; $('qbAiBStop').disabled = false; $('qbAiBStop').textContent = 'Stop';
+        $('qbAiBSum').innerHTML = '<span><i class="fas fa-check" style="color:var(--success,#16a34a)"></i> ' + (st.agree || 0) + ' agree</span>' +
+            '<span><i class="fas fa-flag" style="color:var(--danger,#dc2626)"></i> ' + (st.differ || 0) + ' reported</span>' +
+            (st.unsure ? '<span>' + st.unsure + ' unsure</span>' : '') + (st.with_solutions ? '<span><i class="fas fa-lightbulb"></i> ' + (st.solutions || 0) + ' solutions</span>' : '') +
+            (st.skipped ? '<span>' + st.skipped + ' skipped</span>' : '') +
+            (!on && st.differ ? '<a class="rs-btn sm" href="' + $('qbAi').getAttribute('data-reports') + '"><i class="fas fa-flag"></i> See the reports</a>' : '') +
+            (!on && st.stage === 'done' ? '<button type="button" class="rs-btn sm ghost" data-bg-reload><i class="fas fa-rotate"></i> Show the changes</button>' : '');
+        $('qbAiBNote').textContent = (st.message || '') + (on ? ' You can leave this page; it keeps going.' : '') +
+            (st.updated_at ? ' · updated ' + String(st.updated_at).replace('T', ' ').slice(0, 16) : '');
+        clearTimeout(bgTimer);
+        if (on) bgTimer = setTimeout(bgPoll, 15000);
+    }
+    function bgPoll(){
+        var b = $('qbAiBatch'); if (!b) return;
+        fetch(b.getAttribute('data-status'), {credentials: 'same-origin', headers: {'Accept': 'application/json'}})
+            .then(function(r){ return r.json(); }).then(function(d){ bgShow(d.state); })
+            .catch(function(){ bgTimer = setTimeout(bgPoll, 30000); });
+    }
+    function bgPost(url, fields){
+        var fd = new FormData(); fd.append('_csrf_token', CSRF);
+        Object.keys(fields).forEach(function(k){ if (fields[k] !== '' && fields[k] != null) fd.append(k, fields[k]); });
+        return fetch(url, {method: 'POST', body: fd, credentials: 'same-origin',
+            headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRFToken': CSRF}})
+            .then(function(r){ return r.json().catch(function(){ return {ok: false, error: 'The server answered with an error (' + r.status + ').'}; }); })
+            .catch(function(){ return {ok: false, error: 'Network problem. Check the connection and try again.'}; });
+    }
+    document.addEventListener('click', function(e){
+        if (e.target.closest && e.target.closest('[data-bg-reload]')) { window.qbReload ? window.qbReload() : location.reload(); return; }
+        if (e.target.id === 'qbAiBStop') {
+            if (!confirm('Stop the background check? Questions already settled keep their results.')) return;
+            e.target.disabled = true; e.target.textContent = 'Stopping…';
+            bgPost($('qbAiBatch').getAttribute('data-cancel'), {subject_id: $('qbAi').getAttribute('data-subject')}).then(function(d){
+                if (d.state) bgShow(d.state); (window.qbToast || function(){})(d.message || d.error, d.ok ? 'success' : 'error'); });
+            return;
+        }
+        var btn = e.target.closest && e.target.closest('[data-ai-bg]'); if (!btn || running) return;
+        var mode = btn.getAttribute('data-ai-bg'), sol = $('qbAiSol').checked, box = $('qbAi');
+        var f = {subject_id: box.getAttribute('data-subject'), solutions: sol ? '1' : '', replace_staff: $('qbAiRep').checked ? '1' : ''};
+        if (mode === 'page') {
+            var ids = picked().length ? picked() : pageIds();
+            if (!ids.length) { (window.qbToast || alert)('No objective questions on this page.', 'warning'); return; }
+            f.question_ids = ids.join(',');
+        } else {
+            var flt = JSON.parse(box.getAttribute('data-filters') || '{}');
+            Object.keys(flt).forEach(function(k){ f[k] = flt[k]; });
+            f.skip_checked = $('qbAiSkip').checked ? '1' : '';
+        }
+        if (!confirm('Check ' + (mode === 'page' ? f.question_ids.split(',').length : btn.getAttribute('data-n')) + ' question(s) in the background' +
+            (sol ? ' and write solutions' : '') + '? It costs half the live price, usually finishes within the hour, and you can leave this page.')) return;
+        btn.disabled = true;
+        bgPost($('qbAiBatch').getAttribute('data-start'), f).then(function(d){
+            btn.disabled = false;
+            if (!d.ok) return (window.qbToast || alert)(d.error || 'Could not start the background check.', 'error');
+            bgShow(d.state); (window.qbToast || function(){})(d.message, 'success');
+        });
+    });
+    if (BG) bgShow(BG);
 })();
 </script>
 {% endblock %}

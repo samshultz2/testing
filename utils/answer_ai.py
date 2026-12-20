@@ -186,6 +186,78 @@ def _report(q, note):
     return report(None, q, 'wrong_answer', note)
 
 
+def key_of(q):
+    return (q.correct_option or '').strip().upper()[:1]
+
+
+def answer_of(q, r):
+    """The AI's option for ``q`` from a reply, or '' when it gave none (or one
+    the question doesn't have)."""
+    valid = {L for L, v in q.options if (v or '').strip()}
+    return r['answer'] if r and r.get('answer') in valid else ''
+
+
+def needs_second(q, r):
+    """A different answer, or none: worth a second, more careful look."""
+    return answer_of(q, r) != key_of(q)
+
+
+def settle(questions, got, again, second, second_ran, solutions, replace_staff, res,
+           missing_why='no time left for a second look'):
+    """Record the verdicts. ``got`` holds each question's first reply; for the
+    ids in ``again`` (those that got a second look) ``second`` holds the
+    careful reply and ``second_ran`` the ids it ran for. Fills ``res``."""
+    from models import db, local_now
+    now = local_now()
+    for q in questions:
+        key = key_of(q)
+        r = got.get(q.id)
+        a1 = answer_of(q, r)
+        if q.id in again:
+            r2 = second.get(q.id)
+            a2 = answer_of(q, r2)
+            if q.id in second_ran and a2 and a2 == key:
+                r, a1 = r2, a2                          # the careful run agrees with the key
+            elif q.id in second_ran and a1 and a1 == a2:
+                r = {'answer': a1, 'confident': r['confident'] and r2['confident'],
+                     'solution': r2['solution'] or r['solution']}
+            else:
+                q.ai_answer_check, q.ai_answer, q.ai_checked_at = 'unsure', None, now
+                why = ('the two runs gave different answers' if q.id in second_ran and a1 and a2
+                       else "it couldn't work it out" if q.id in second_ran or not a1
+                       else missing_why)
+                res['unsure'].append({'id': q.id, 'why': why})
+                continue
+        if not a1:
+            q.ai_answer_check, q.ai_answer, q.ai_checked_at = 'unsure', None, now
+            res['unsure'].append({'id': q.id, 'why': "it couldn't work it out"})
+            continue
+        q.ai_answer, q.ai_checked_at = r['answer'], now
+        if r['answer'] == key:
+            q.ai_answer_check = 'agree'
+            wrote = False
+            sol = (r.get('solution') or '')[:3000]
+            if solutions and sol and (not (q.explanation or '').strip()
+                                      or q.explanation_source == 'ai' or replace_staff):
+                q.explanation, q.explanation_source = sol, 'ai'
+                wrote = True
+                res['solutions'] += 1
+            res['agree'].append({'id': q.id, 'solution': wrote})
+        elif not r['confident']:
+            # a different answer it isn't sure of: worth a look, flagged as unsure
+            q.ai_answer_check = 'differ'
+            _report(q, f"AI answer check: worked out twice, it thinks {r['answer']}, not {key or '?'}, but isn't sure. "
+                    + (r.get('solution') or '')[:380])
+            res['differ'].append({'id': q.id, 'ai': r['answer'], 'key': key, 'sure': False})
+        else:
+            q.ai_answer_check = 'differ'
+            _report(q, f"AI answer check: worked out twice, the answer looks like {r['answer']}, not {key or '?'}. "
+                    + (r.get('solution') or '')[:400])
+            res['differ'].append({'id': q.id, 'ai': r['answer'], 'key': key, 'sure': True})
+    db.session.flush()
+    return res
+
+
 def check(questions, subject, body='JAMB', solutions=False, replace_staff=False):
     """Check a batch. Returns {'agree': [...], 'differ': [...], 'unsure': [...],
     'skipped': [...], 'solutions': n, 'error': str|None}; each list holds
@@ -212,18 +284,11 @@ def check(questions, subject, body='JAMB', solutions=False, replace_staff=False)
         res['error'] = _friendly(exc)
         return res
 
-    def key_of(q):
-        return (q.correct_option or '').strip().upper()[:1]
-
-    def answer_of(q, r):
-        valid = {L for L, v in q.options if (v or '').strip()}
-        return r['answer'] if r and r['answer'] in valid else ''
-
     # Second opinion: a question it got "wrong" or couldn't decide is worked
     # out again on its own at a higher effort, so one off run never files a
     # report. Kept inside the request's time limit (the web server stops a
     # request after 120 s); without time or on an error they stay "unsure".
-    again = [q for q in send if answer_of(q, got.get(q.id)) != key_of(q)]
+    again = [q for q in send if needs_second(q, got.get(q.id))]
     second, second_ran = {}, set()
     for q in again:
         left = 108 - (time.monotonic() - started)
@@ -234,51 +299,6 @@ def check(questions, subject, body='JAMB', solutions=False, replace_staff=False)
             second_ran.add(q.id)
         except Exception:
             break
-    now = local_now()
-    for q in send:
-        key = key_of(q)
-        r = got.get(q.id)
-        a1 = answer_of(q, r)
-        if q in again:
-            r2 = second.get(q.id)
-            a2 = answer_of(q, r2)
-            if q.id in second_ran and a2 and a2 == key:
-                r, a1 = r2, a2                          # the careful run agrees with the key
-            elif q.id in second_ran and a1 and a1 == a2:
-                r = {'answer': a1, 'confident': r['confident'] and r2['confident'],
-                     'solution': r2['solution'] or r['solution']}
-            else:
-                q.ai_answer_check, q.ai_answer, q.ai_checked_at = 'unsure', None, now
-                why = ('the two runs gave different answers' if q.id in second_ran and a1 and a2
-                       else "it couldn't work it out" if q.id in second_ran or not a1
-                       else 'no time left for a second look')
-                res['unsure'].append({'id': q.id, 'why': why})
-                continue
-        if not a1:
-            q.ai_answer_check, q.ai_answer, q.ai_checked_at = 'unsure', None, now
-            res['unsure'].append({'id': q.id, 'why': "it couldn't work it out"})
-            continue
-        q.ai_answer, q.ai_checked_at = r['answer'], now
-        if r['answer'] == key:
-            q.ai_answer_check = 'agree'
-            wrote = False
-            sol = r['solution'][:3000]
-            if solutions and sol and (not (q.explanation or '').strip()
-                                      or q.explanation_source == 'ai' or replace_staff):
-                q.explanation, q.explanation_source = sol, 'ai'
-                wrote = True
-                res['solutions'] += 1
-            res['agree'].append({'id': q.id, 'solution': wrote})
-        elif not r['confident']:
-            # a different answer it isn't sure of: worth a look, flagged as unsure
-            q.ai_answer_check = 'differ'
-            _report(q, f"AI answer check: worked out twice, it thinks {r['answer']}, not {key or '?'}, but isn't sure. "
-                    + r['solution'][:380])
-            res['differ'].append({'id': q.id, 'ai': r['answer'], 'key': key, 'sure': False})
-        else:
-            q.ai_answer_check = 'differ'
-            _report(q, f"AI answer check: worked out twice, the answer looks like {r['answer']}, not {key or '?'}. "
-                    + r['solution'][:400])
-            res['differ'].append({'id': q.id, 'ai': r['answer'], 'key': key, 'sure': True})
+    settle(send, got, {q.id for q in again}, second, second_ran, solutions, replace_staff, res)
     db.session.flush()
     return res

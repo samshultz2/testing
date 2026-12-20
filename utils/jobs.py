@@ -313,6 +313,14 @@ def _handle_bank_batch_retag(job, subject_id=None, model='', year=None, exam_bod
 
 
 
+@register('bank_ai_answers_batch')
+def _handle_bank_ai_answers_batch(job, **params):
+    """AI answer check of bank questions through Claude's Message Batches API,
+    in steps (see utils.answer_ai_batch.run_job)."""
+    from utils.answer_ai_batch import run_job
+    return run_job(job, **params)
+
+
 @register('bank_harvest')
 def _handle_bank_harvest(job, **_):
     """Download questions from myschool.ng in the background (see

@@ -361,6 +361,10 @@ function NovelAssign({ d, notify, onDone }: { d: any; notify: (t: any, m: string
 }
 
 /** The Mock JAMB bank for one subject. */
+const BG_ACTIVE = ['queued', 'checking', 'second', 'saving'];
+const BG_STAGE: Record<string, string> = { queued: 'Waiting for the background worker', checking: 'Claude is checking the questions',
+  second: 'Second, careful look', saving: 'Saving the results', done: 'Background check finished', cancelled: 'Background check stopped', failed: 'Background check failed' };
+
 export function MockBankScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || M + '/bank');
   useRefocus(navigation, p.refresh);
@@ -415,6 +419,37 @@ export function MockBankScreen({ navigation, route }: any) {
     if (t.error) notify('error', t.error);
     else notify(t.differ ? 'info' : 'success', `AI checked ${t.done}: ${t.agree} agree, ${t.differ} reported${t.unsure ? `, ${t.unsure} unsure` : ''}${aiOpt.sol ? `, ${t.sol} solution${t.sol === 1 ? '' : 's'} written` : ''}.`);
     if (t.done) p.refresh();
+  };
+  // The background run (half price, Claude's batch mode through the jobs worker): it keeps going if the app is closed.
+  const [bg, setBg] = useState<any>(null);
+  const bgWas = useRef('');
+  useEffect(() => { if (d) setBg(d.ai_batch || null); }, [d?.ai_batch?.updated_at, d?.subject_id]);
+  const bgOn = !!bg && BG_ACTIVE.includes(bg.stage);
+  useEffect(() => {
+    if (bgOn) bgWas.current = bg.stage;
+    else if (bgWas.current && bg?.stage === 'done') { bgWas.current = ''; p.refresh(); }
+    if (!bgOn || !d?.subject_id) return;
+    const t = setTimeout(() => {
+      api.site(withQuery(M + '/bank/ai-answers/batch-status', { subject_id: d.subject_id }))
+        .then((r: any) => setBg(r?.state || null)).catch(() => setBg({ ...bg }));
+    }, 15000);
+    return () => clearTimeout(t);
+  }, [bg, d?.subject_id]);
+  const runBg = async (ids: number[] | null) => {
+    const n = ids ? ids.length : d.filtered_total;
+    if (!(await confirm(`Check ${n} question${n === 1 ? '' : 's'} in the background?`,
+      `Half the AI price, usually done within the hour. You can close the app and come back${aiOpt.sol ? '. Solutions are written where it agrees with the key' : ''}.`, 'Start'))) return;
+    const base: any = { subject_id: d.subject_id || '', solutions: aiOpt.sol ? '1' : '', replace_staff: aiOpt.sol && aiOpt.rep ? '1' : '' };
+    const r = await act(M + '/bank/ai-answers/batch', ids ? { ...base, question_ids: ids.join(',') } : {
+      ...base, skip_checked: aiOpt.skip ? '1' : '', section: d.section || '', topic: d.f_topic || '', subtopic: d.f_subtopic || '',
+      year: d.f_year || '', exam_body: d.f_body || '', q: d.q_search || '', ai: d.f_ai || '' });
+    if (!r.ok) return notify('error', r.error);
+    setBg(r.state); setAiOpen(true); setSel(null); notify('success', r.message);
+  };
+  const stopBg = async () => {
+    if (!(await confirm('Stop the background check?', 'Questions already settled keep their results.', 'Stop'))) return;
+    const r = await act(M + '/bank/ai-answers/batch-cancel', { subject_id: d.subject_id || '' });
+    if (r.ok) { setBg(r.state); notify('success', r.message); } else notify('error', r.error);
   };
   const verdict = (x: any) => aiNotes[x.id] || (x.ai_answer_check ? { v: x.ai_answer_check, ai: x.ai_answer } : undefined);
   const onSearch = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v, page: 1 }), 450); };
@@ -708,6 +743,33 @@ export function MockBankScreen({ navigation, route }: any) {
                         <Button title={`Check this page (${pageIds.length})`} icon="sparkles" disabled={!pageIds.length} onPress={() => runAi(pageIds)} style={{ flex: 1 }} />
                         {d.filtered_total ? <Button title={`Check all ${d.filtered_total}`} icon="list-outline" kind="soft" onPress={() => runAi(null)} style={{ flex: 1 }} /> : null}
                       </View>
+                      {d.ai_batch_ok ? (!bgOn ? (
+                        <View style={{ marginTop: 12, padding: 12, borderRadius: 12, borderWidth: 1, borderStyle: 'dashed', borderColor: C.line }}>
+                          <Text style={{ color: C.slate, lineHeight: 20 }}><Text style={{ fontWeight: '800', color: C.ink }}>Or run it in the background: </Text>half the AI price, usually done within the hour, and you can close the app and come back later. Same rules, including the second look.</Text>
+                          <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
+                            <Button title={`This page (${pageIds.length})`} icon="time-outline" kind="soft" disabled={!pageIds.length} onPress={() => runBg(pageIds)} style={{ flex: 1, minHeight: 40 }} />
+                            {d.filtered_total ? <Button title={`All ${d.filtered_total}`} icon="time-outline" kind="soft" onPress={() => runBg(null)} style={{ flex: 1, minHeight: 40 }} /> : null}
+                          </View>
+                        </View>) : null
+                      ) : <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 10 }}>Running it in the background (half price, you can leave) needs the background worker turned on for this school.</Text>}
+                    </View>
+                  ) : null}
+                  {bg ? (
+                    <View style={{ marginTop: 10, padding: 12, borderRadius: 12, backgroundColor: tbg('#f0f9ff'), borderWidth: 1, borderColor: tbd('#bae6fd') }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                        <Icon name={bgOn ? 'time-outline' : bg.stage === 'done' ? 'checkmark-circle' : 'alert-circle-outline'} size={18} color={tfg('#0369a1')} style={{ marginRight: 8 }} />
+                        <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{(BG_STAGE[bg.stage] || bg.stage) + (bgOn && bg.batch_total ? ` · ${bg.done || 0} of ${bg.batch_total}` : '') + (bgOn ? '…' : '')}</Text>
+                        {bgOn ? <Button title="Stop" kind="ghost" onPress={stopBg} style={{ minHeight: 36 }} />
+                          : <Pressable onPress={() => setBg(null)} hitSlop={10} accessibilityLabel="Close"><Icon name="close" size={20} color={C.muted} /></Pressable>}
+                      </View>
+                      <View style={{ height: 8, borderRadius: 999, backgroundColor: C.line, marginTop: 8, overflow: 'hidden' }}>
+                        <View style={{ width: `${bgOn ? (bg.batch_total ? Math.max(3, Math.round(((bg.done || 0) / bg.batch_total) * 100)) : 3) : 100}%`, height: '100%', backgroundColor: tfg('#0284c7'), borderRadius: 999 }} />
+                      </View>
+                      <Text style={{ color: C.slate, fontSize: 13, marginTop: 8 }}>
+                        {`${bg.agree || 0} agree · ${bg.differ || 0} reported${bg.unsure ? ` · ${bg.unsure} unsure` : ''}${bg.with_solutions ? ` · ${bg.solutions || 0} solutions` : ''}${bg.skipped ? ` · ${bg.skipped} skipped` : ''}`}
+                      </Text>
+                      <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 4 }}>{`${bg.message || ''}${bgOn ? ' You can leave this screen; it keeps going.' : ''}${bg.updated_at ? ` · updated ${String(bg.updated_at).replace('T', ' ').slice(0, 16)}` : ''}`}</Text>
+                      {!bgOn && bg.differ ? <Button title="See the reported questions" icon="flag-outline" kind="soft" onPress={() => navigation.navigate('MockReports', { url: M + '/bank/reports' })} style={{ marginTop: 10, minHeight: 40 }} /> : null}
                     </View>
                   ) : null}
                   {ai ? (
@@ -792,6 +854,7 @@ export function MockBankScreen({ navigation, route }: any) {
                 <Check label="Write step-by-step solutions" sub="In “Why the answer is correct”, only where the AI agrees with the key." value={aiOpt.sol} onChange={(v) => setAiOpt({ ...aiOpt, sol: v })} />
                 {aiOpt.sol ? <View style={{ marginLeft: 30 }}><Check label="Also replace solutions staff wrote" sub="Off: only empty ones and earlier AI ones are filled in." value={aiOpt.rep} onChange={(v) => setAiOpt({ ...aiOpt, rep: v })} /></View> : null}
                 <Button title={`Check ${aiAsk.ids && aiAsk.ids.length === 1 ? 'this question' : `${(aiAsk.ids || []).length} questions`}`} icon="sparkles" onPress={() => { setAiOpen(true); runAi(aiAsk.ids); }} style={{ marginTop: 12 }} />
+                {d.ai_batch_ok && !bgOn && aiAsk.ids && aiAsk.ids.length > 1 ? <Button title="Check them in the background (half price)" icon="time-outline" kind="soft" onPress={() => { const ids = aiAsk.ids; setAiAsk(null); runBg(ids); }} style={{ marginTop: 8 }} /> : null}
               </>
             ) : null}
           </Sheet>

@@ -1519,6 +1519,15 @@ def _bank_query_filter(subject_id, section=None, topic=None, subtopic=None, year
     return _apply
 
 
+def _ai_batch_state(subject_id):
+    try:
+        from utils.answer_ai_batch import state
+        return state(subject_id) if subject_id else None
+    except Exception:
+        db.session.rollback()
+        return None
+
+
 def _jobs_on():
     from utils import jobs
     try:
@@ -1669,6 +1678,7 @@ def bank():
                            f_topic=f_topic, f_subtopic=f_subtopic, f_year=f_year, f_body=f_body,
                            f_type=f_type, has_theory=_has_theory(subject_id),
                            f_ai=f_ai, ai_filters=AI_CHECK_FILTERS,
+                           ai_batch=_ai_batch_state(subject_id), ai_batch_ok=_jobs_on(),
                            has_passage_sections=any(s['passage'] for s in sections),
                            novel_section=any(s['section'] == 'novel' for s in sections),
                            novel_cards=(_novel_choices()[0] if section == 'novel' else []),
@@ -3099,6 +3109,103 @@ def bank_needs_images_ai():
                    remaining=left, done=left == 0, after=rows[-1].id)
 
 
+def _ai_answers_matching(f, subject_id, solutions):
+    """Objective bank questions of a subject matching the bank filters in
+    ``f`` (as the list shows them), for the AI answer check; with
+    ``skip_checked=1`` minus those already checked (unsure ones stay in)."""
+    base = MockJAMBQuestion.query.filter(
+        MockJAMBQuestion.mock_exam_id.is_(None),
+        (MockJAMBQuestion.question_type.is_(None)) | (MockJAMBQuestion.question_type != 'theory'))
+    apply = _bank_query_filter(
+        subject_id, section=(f.get('section') or '').strip() or None,
+        topic=(f.get('topic') or '').strip() or None, subtopic=(f.get('subtopic') or '').strip() or None,
+        year=(f.get('year') or '').strip() or None, body=(f.get('exam_body') or '').strip() or None,
+        q=(f.get('q') or '').strip()[:80] or None,
+        ai=(f.get('ai') or '').strip() if (f.get('ai') or '').strip() in AI_CHECK_FILTERS else None)
+    base = apply(base.filter(MockJAMBQuestion.subject_id == subject_id))
+    base = base.filter((MockJAMBQuestion.section.is_(None)) | (MockJAMBQuestion.section != 'novel'))
+    if f.get('skip_checked') == '1':
+        if solutions:
+            base = base.filter(
+                ((MockJAMBQuestion.ai_answer_check.is_(None))
+                 | (MockJAMBQuestion.ai_answer_check.in_(('agree', 'unsure'))))
+                & ((MockJAMBQuestion.explanation.is_(None)) | (MockJAMBQuestion.explanation == '')))
+        else:
+            # "unsure" ones get another try
+            base = base.filter((MockJAMBQuestion.ai_answer_check.is_(None))
+                               | (MockJAMBQuestion.ai_answer_check == 'unsure'))
+    return base
+
+
+@mock_jamb_bp.route('/bank/ai-answers/batch', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_ai_answers_batch():
+    """Start the AI answer check in the background (Claude's Message Batches
+    API: half price, results usually within the hour; the page can be closed).
+    ``question_ids`` checks those; otherwise every objective question matching
+    the bank filters (``skip_checked=1`` leaves out checked ones)."""
+    from utils import answer_ai, answer_ai_batch, jobs
+    ok, cfg = answer_ai.config()
+    if not ok:
+        return jsonify(ok=False, error=cfg), 400
+    if not jobs.async_enabled():
+        return jsonify(ok=False, error='Background checks need the jobs worker (the edusyncra-jobs service, '
+                                       'ASYNC_JOBS=1). The live check works now.'), 400
+    f = request.form
+    subject_id = f.get('subject_id', type=int)
+    subject = db.session.get(Subject, subject_id) if subject_id else None
+    if not subject:
+        return jsonify(ok=False, error='Pick a subject first.'), 400
+    if answer_ai_batch.running(subject_id):
+        return jsonify(ok=False, error=f'An AI check of {subject.name} is already running. '
+                                       'Wait for it, or stop it first.'), 400
+    solutions = f.get('solutions') == '1'
+    raw = [int(x) for x in (f.get('question_ids') or '').split(',') if x.strip().isdigit()]
+    if raw:
+        ids = [i for (i,) in MockJAMBQuestion.query.filter(
+            MockJAMBQuestion.id.in_(raw), MockJAMBQuestion.subject_id == subject_id,
+            MockJAMBQuestion.mock_exam_id.is_(None)).with_entities(MockJAMBQuestion.id).all()]
+    else:
+        ids = [i for (i,) in _ai_answers_matching(f, subject_id, solutions)
+               .order_by(MockJAMBQuestion.id).with_entities(MockJAMBQuestion.id).all()]
+    if not ids:
+        return jsonify(ok=False, error='No questions to check with these settings.'), 400
+    st = answer_ai_batch.start(subject, ids, solutions=solutions, replace_staff=f.get('replace_staff') == '1',
+                               created_by=session.get('username'))
+    from utils.audit import log_action
+    log_action('mock_jamb.bank_ai_answers_batch', detail=f'questions={len(ids)} solutions={int(solutions)}',
+               target_type='subject', target_id=subject_id)
+    capped = len(ids) > answer_ai_batch.MAX_QUESTIONS
+    return jsonify(ok=True, state=st, message=(
+        f'AI check of {st["total"]} {subject.name} question(s) started in the background. You can leave this page; '
+        'results usually come back within the hour.' + (f' (The first {answer_ai_batch.MAX_QUESTIONS} only: '
+                                                       'run it again for the rest.)' if capped else '')))
+
+
+@mock_jamb_bp.route('/bank/ai-answers/batch-status')
+@login_required
+def bank_ai_answers_batch_status():
+    """The subject's background AI check, for the bank page and the app (no AI
+    call: the worker checks Claude, this only reads what it saved)."""
+    from utils import answer_ai_batch
+    subject_id = request.args.get('subject_id', type=int)
+    st = answer_ai_batch.state(subject_id) if subject_id else None
+    return jsonify(found=bool(st), state=st)
+
+
+@mock_jamb_bp.route('/bank/ai-answers/batch-cancel', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_ai_answers_batch_cancel():
+    from utils import answer_ai_batch
+    subject_id = request.form.get('subject_id', type=int)
+    if not subject_id:
+        return jsonify(ok=False, error='Pick a subject first.'), 400
+    st = answer_ai_batch.cancel(subject_id)
+    return jsonify(ok=True, state=st, message='Background AI check stopped. Finished questions keep their results.')
+
+
 @mock_jamb_bp.route('/bank/ai-answers', methods=['POST'])
 @login_required
 @csrf_protect
@@ -3130,24 +3237,7 @@ def bank_ai_answers():
         subject_id = f.get('subject_id', type=int)
         if not subject_id:
             return jsonify(ok=False, error='Pick a subject first.'), 400
-        apply = _bank_query_filter(
-            subject_id, section=(f.get('section') or '').strip() or None,
-            topic=(f.get('topic') or '').strip() or None, subtopic=(f.get('subtopic') or '').strip() or None,
-            year=(f.get('year') or '').strip() or None, body=(f.get('exam_body') or '').strip() or None,
-            q=(f.get('q') or '').strip()[:80] or None,
-            ai=(f.get('ai') or '').strip() if (f.get('ai') or '').strip() in AI_CHECK_FILTERS else None)
-        base = apply(base.filter(MockJAMBQuestion.subject_id == subject_id))
-        base = base.filter((MockJAMBQuestion.section.is_(None)) | (MockJAMBQuestion.section != 'novel'))
-        if f.get('skip_checked') == '1':
-            if solutions:
-                base = base.filter(
-                    ((MockJAMBQuestion.ai_answer_check.is_(None))
-                     | (MockJAMBQuestion.ai_answer_check.in_(('agree', 'unsure'))))
-                    & ((MockJAMBQuestion.explanation.is_(None)) | (MockJAMBQuestion.explanation == '')))
-            else:
-                # "unsure" ones get another try
-                base = base.filter((MockJAMBQuestion.ai_answer_check.is_(None))
-                                   | (MockJAMBQuestion.ai_answer_check == 'unsure'))
+        base = _ai_answers_matching(f, subject_id, solutions)
         after = f.get('after', 0, type=int) or 0
         pending = base.filter(MockJAMBQuestion.id > after).order_by(MockJAMBQuestion.id)
         remaining = pending.count()
