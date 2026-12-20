@@ -6,6 +6,7 @@ import MathList, { canDrawMaths, figure } from '../../components/MathList';
 import { hasWebView } from '../../webview';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, upload, useSite, withQuery } from '../../site';
+import { api } from '../../api';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Button, C, Field, Icon, s, Text } from '../../ui';
 import { HBars, Panel } from '../results/charts';
@@ -139,6 +140,226 @@ function QSheet({ q, onClose, onEdit, onDelete, extra }: { q: any; onClose: () =
   );
 }
 
+
+/** Download past questions from myschool.ng into the bank, as on the website:
+ * exam, question kind, years and subjects. With the server's background
+ * worker on it runs there (the app can close); otherwise the app drives it
+ * in small steps while this card stays open. Stop and resume any time. */
+function MyschoolDownload({ d, notify, onClose, onAdded }: { d: any; notify: (t: any, m: string) => void; onClose: () => void; onAdded: () => void }) {
+  const subjects: any[] = d.subjects || [];
+  const jambOk = new Set((d.jamb_ok_ids || []).map(Number));
+  const [exam, setExam] = useState('jamb');
+  const [kind, setKind] = useState('objective');
+  const [y1, setY1] = useState('2010');
+  const [y2, setY2] = useState('2023');
+  const [picked, setPicked] = useState<number[]>(d.subject_id ? [d.subject_id] : []);
+  const [st, setSt] = useState<any>(null);
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const alive = useRef(true);
+  const looping = useRef(false);
+  const added = useRef<number | null>(null);
+  const school = exam === 'waec' || exam === 'neco';
+  const na = (id: number) => exam === 'jamb' && !jambOk.has(Number(id));
+  useEffect(() => {
+    alive.current = true;
+    api.site(M + '/bank/scrape/status').then((s: any) => { if (alive.current) go(s); }).catch(() => {});
+    return () => { alive.current = false; looping.current = false; };
+  }, []);
+  const show = (s: any) => {
+    setSt(s);
+    // refresh the list once a run stops (not every step: the card must stay put)
+    if (s && s.status !== 'running' && added.current !== null && (s.added || 0) > added.current) { added.current = null; onAdded(); }
+  };
+  const go = (s: any) => {
+    show(s);
+    if (!s || s.status !== 'running') return;
+    if (added.current === null) added.current = s.added || 0;
+    if (s.runner === 'server') watch(); else loop();
+  };
+  const watch = async () => {
+    while (alive.current) {
+      await new Promise((r) => setTimeout(r, 4000));
+      if (!alive.current) return;
+      const s: any = await api.site(M + '/bank/scrape/status').catch(() => null);
+      if (!s) continue;
+      show(s);
+      if (s.status !== 'running') return;
+    }
+  };
+  const loop = async () => {
+    if (looping.current) return;
+    looping.current = true;
+    while (alive.current && looping.current) {
+      const r = await act(M + '/bank/scrape/step');
+      if (!r.ok) { setErr('Network hiccup. Progress is saved; tap Resume to continue.'); setSt((x: any) => ({ ...(x || {}), status: 'paused' })); break; }
+      show(r);
+      if (r.status !== 'running') break;
+    }
+    looping.current = false;
+  };
+  const start = async () => {
+    setErr('');
+    const ids = picked.filter((id) => !na(id));
+    if (!ids.length) return setErr('Pick at least one subject.');
+    if (+y1 && +y2 && +y1 > +y2) return setErr('The start year is after the end year.');
+    setBusy(true);
+    const r = await act(M + '/bank/scrape/start', { subject_ids: ids.join(','), exam, kind: school ? kind : 'objective', year_from: y1, year_to: y2 });
+    setBusy(false);
+    if (!r.ok || r.error) return setErr(r.error || 'Could not start the download. Check your connection and try again.');
+    added.current = 0;
+    go(r);
+  };
+  const resume = async () => { setErr(''); added.current = st?.added || 0; const r = await act(M + '/bank/scrape/resume'); if (!r.ok || r.error) return setErr(r.error || 'Could not resume.'); go(r); };
+  const stop = async () => { looping.current = false; const r = await act(M + '/bank/scrape/stop'); if (r.ok) show(r); notify('info', 'Download paused. Resume any time.'); };
+  const status = st?.status || 'none';
+  const running = status === 'running';
+  const counts = (x: any) => [`${x.added || 0} added${x.theory ? ` (${x.theory} theory)` : ''}`, x.duplicates && `${x.duplicates} already banked`,
+    x.needs_image && `${x.needs_image} need a figure (held for review)`, x.skipped && `${x.skipped} skipped`, x.tables && `${x.tables} with tables`, x.images && `${x.images} with images`].filter(Boolean).join(' · ');
+  const eta = st?.eta_s;
+  const etaTxt = running ? (eta == null ? 'working out time left…' : eta < 90 ? 'about a minute left' : eta < 3600 ? `about ${Math.round(eta / 60)} min left` : `about ${(eta / 3600).toFixed(1).replace('.0', '')} h left`) : '';
+  let note = st?.last_error || '';
+  if (!note && status === 'done' && (st?.empty_subjects || []).length) {
+    note = `No ${(st.exam || 'JAMB').toUpperCase()} questions on myschool for: ${st.empty_subjects.join(', ')}. They may only be offered under a different exam (try WAEC or NECO), or they aren't on myschool.`;
+  }
+  return (
+    <View style={[s.card, { borderWidth: 1, borderColor: tbd('#bae6fd') }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <Icon name="cloud-download" size={18} color={tfg('#0369a1')} style={{ marginRight: 8 }} />
+        <Text style={{ flex: 1, color: C.ink, fontWeight: '800' }}>Download from myschool.ng</Text>
+        {!running ? <Pressable onPress={onClose} hitSlop={10} accessibilityLabel="Close"><Icon name="close" size={20} color={C.muted} /></Pressable> : null}
+      </View>
+      {!running ? (
+        <>
+          <Text style={{ color: C.slate, lineHeight: 19, marginTop: 6, fontSize: 13 }}>
+            Downloads past questions for the ticked subjects across the chosen years, skipping duplicates. Each question is tagged with its section, topic and year. Questions that rely on a diagram it can't fetch are saved but held out of exams until you add the picture.
+            {d.harvest_on_server ? ' It runs on the server: once started you can leave this page or close the app.' : ' It runs in steps from the app: keep this page open while it runs.'}
+          </Text>
+          {school ? <Text style={{ color: C.muted, lineHeight: 18, marginTop: 6, fontSize: 12.5 }}>WAEC and NECO questions are saved tagged with their exam and are not used in JAMB mocks unless you tick that exam on a mock's Paper blueprint. Theory questions never go into a JAMB mock.</Text> : null}
+          <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
+            <Select style={{ flex: 1 }} label="Exam" value={exam} options={[{ value: 'jamb', label: 'JAMB' }, { value: 'waec', label: 'WAEC' }, { value: 'neco', label: 'NECO' }, { value: 'post-utme', label: 'Post-UTME' }]}
+              onChange={(v) => { setExam(v); if (v !== 'waec' && v !== 'neco') setKind('objective'); }} />
+            <Select style={{ flex: 1 }} label="Questions" value={school ? kind : 'objective'}
+              options={school ? [{ value: 'objective', label: 'Objective' }, { value: 'theory', label: 'Theory' }, { value: 'both', label: 'Objective & theory' }] : [{ value: 'objective', label: 'Objective' }]} onChange={setKind} />
+          </View>
+          {!school ? <Text style={{ color: C.muted, fontSize: 12, marginTop: -6, marginBottom: 6 }}>Theory papers are WAEC and NECO only</Text> : null}
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <View style={{ flex: 1 }}><Field label="Start year" value={y1} onChangeText={setY1} keyboardType="number-pad" /></View>
+            <View style={{ flex: 1 }}><Field label="End year" value={y2} onChangeText={setY2} keyboardType="number-pad" /></View>
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>
+            <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>Subjects</Text>
+            <Pressable onPress={() => setPicked(subjects.filter((x) => !na(x.id)).map((x) => x.id))} hitSlop={8}><Text style={{ color: C.brand, fontWeight: '700', marginRight: 14 }}>All</Text></Pressable>
+            <Pressable onPress={() => setPicked([])} hitSlop={8}><Text style={{ color: C.brand, fontWeight: '700' }}>None</Text></Pressable>
+          </View>
+          {subjects.map((x) => {
+            const off = na(x.id);
+            return (
+              <View key={x.id} style={{ opacity: off ? 0.5 : 1 }}>
+                <Check label={x.name} sub={off ? 'Not on myschool for JAMB' : undefined} value={!off && picked.includes(x.id)}
+                  onChange={(v) => { if (!off) setPicked(v ? [...picked, x.id] : picked.filter((y) => y !== x.id)); }} />
+              </View>
+            );
+          })}
+          <Text style={{ color: C.muted, fontSize: 12, lineHeight: 17, marginTop: 4 }}>myschool draws most diagrams with JavaScript, so this download rarely captures them. Add those pictures from Questions needing images.</Text>
+        </>
+      ) : null}
+      {status !== 'none' ? (
+        <View style={{ marginTop: 12 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+            <Text style={{ fontWeight: '800', color: C.ink, marginRight: 8 }}>{`${(st.percent || 0) >= 10 ? Math.round(st.percent) : st.percent || 0}%`}</Text>
+            <Text style={{ flex: 1, color: C.muted, fontSize: 12.5 }}>{etaTxt}</Text>
+          </View>
+          <View style={{ height: 8, borderRadius: 999, backgroundColor: C.line, marginTop: 6, overflow: 'hidden' }}>
+            <View style={{ width: `${Math.min(100, st.percent || 0)}%`, height: '100%', backgroundColor: tfg('#0284c7'), borderRadius: 999 }} />
+          </View>
+          <Text style={{ color: C.ink, fontWeight: '700', marginTop: 8 }}>
+            {running ? (st.runner === 'server' ? 'Downloading on the server: you can leave this page' : 'Downloading…') : status === 'paused' ? 'Paused' : status === 'done' ? 'Done ✓' : status}
+          </Text>
+          <Text style={{ color: C.slate, fontSize: 13, marginTop: 2, lineHeight: 18 }}>
+            {`${counts(st)} (${st.cells_done || 0}/${st.cells_total || 0} subject-years)`}
+            {st.current ? ` · now: ${st.current.subject} ${st.current.year}${st.cell_total ? ` (question ${Math.min((st.cell_done || 0) + 1, st.cell_total)} of ${st.cell_total})` : ''}` : ''}
+          </Text>
+        </View>
+      ) : null}
+      {err || note ? <Text style={{ color: tfg('#b45309'), marginTop: 8, lineHeight: 18 }}>{err || note}</Text> : null}
+      <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
+        {running ? <Button title="Stop" icon="pause" kind="ghost" onPress={stop} style={{ flex: 1 }} /> : (
+          <>
+            <Button title={status === 'done' ? 'Restart' : 'Start download'} icon={status === 'done' ? 'refresh' : 'play'} busy={busy} onPress={start} style={{ flex: 1 }} />
+            {status === 'paused' ? <Button title="Resume" icon="play" kind="soft" onPress={resume} style={{ flex: 1 }} /> : null}
+          </>
+        )}
+      </View>
+    </View>
+  );
+}
+
+/** Tag the Novel section's questions with the JAMB-approved novel, as on the website. */
+function NovelAssign({ d, notify, onDone }: { d: any; notify: (t: any, m: string) => void; onDone: () => void }) {
+  const cards: any[] = d.novel_cards || [];
+  const [pick, setPick] = useState<string>(cards[0]?.value || '');
+  const [other, setOther] = useState('');
+  const [scope, setScope] = useState('untagged');
+  const [busy, setBusy] = useState(false);
+  const untagged = (d.novel_untagged || [])[0] || 0;
+  const assign = async () => {
+    if (!pick || (pick === '__other__' && !other.trim())) return notify('error', 'Pick the novel first.');
+    setBusy(true);
+    const r = await act(M + '/bank/assign-novel', { subject_id: d.subject_id, novel_title: pick, novel_title_other: other, scope });
+    setBusy(false);
+    if (r.ok) { notify('success', r.message); onDone(); } else notify('error', r.error);
+  };
+  const card = (value: string, children: React.ReactNode) => {
+    const on = pick === value;
+    return (
+      <Pressable key={value} onPress={() => setPick(value)} accessibilityRole="radio" accessibilityState={{ checked: on }}
+        style={{ flexDirection: 'row', alignItems: 'flex-start', borderWidth: 1.5, borderColor: on ? C.brand : C.line, borderRadius: 14, padding: 11, marginBottom: 8, backgroundColor: tbg(on ? '#eef2ff' : '#fff') }}>
+        <View style={{ flex: 1 }}>{children}</View>
+        <Icon name={on ? 'checkmark-circle' : 'ellipse-outline'} size={20} color={on ? C.brand : C.faint} />
+      </Pressable>
+    );
+  };
+  return (
+    <View style={s.card}>
+      <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15.5 }}><Icon name="book" size={15} color={C.brand} /> Assign the approved novel</Text>
+      <Text style={{ color: C.slate, lineHeight: 19, marginTop: 6, marginBottom: 10, fontSize: 13 }}>
+        Tag these Novel-section questions with the JAMB-approved novel they belong to. A mock that names this novel (in its Paper blueprint) draws its Novel questions only from the matching set, so each year's paper tests the correct text.
+      </Text>
+      {untagged ? (
+        <View style={{ backgroundColor: tbg('#fffbeb'), borderRadius: 10, padding: 10, marginBottom: 10, flexDirection: 'row' }}>
+          <Icon name="warning" size={17} color={tfg('#b45309')} style={{ marginRight: 7, marginTop: 1 }} />
+          <Text style={{ flex: 1, color: tfg('#92400e'), lineHeight: 18 }}>
+            <Text style={{ fontWeight: '800', color: tfg('#92400e') }}>{`${untagged} Novel question${untagged === 1 ? ' has' : 's have'} no novel title`}</Text>
+            {` (blank or just “Recommended Novel”), so no mock can use ${untagged === 1 ? 'it' : 'them'} yet. Pick the novel below, set Apply to “Untagged novel questions”, then Assign.`}
+          </Text>
+        </View>
+      ) : null}
+      <Text style={{ fontWeight: '700', color: C.ink, marginBottom: 6 }}>Which novel?</Text>
+      {cards.map((c) => card(c.value, (
+        <>
+          <Text style={{ fontWeight: '700', color: C.ink }}>{c.title}</Text>
+          {c.author ? <Text style={{ color: C.muted, fontSize: 13 }}>{c.author}</Text> : null}
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 5 }}>
+            {c.years ? <Tag text={`JAMB ${c.years}`} bg="#e0e7ff" fg="#4338ca" /> : null}
+            <Tag text={`${c.count || 'No'} question${c.count === 1 ? '' : 's'} in bank`} bg={c.count ? '#dcfce7' : '#f1f5f9'} fg={c.count ? '#166534' : '#64748b'} />
+          </View>
+        </>
+      )))}
+      {card('__other__', (
+        <>
+        <Text style={{ fontWeight: '700', color: C.ink }}>✎ Something else…</Text>
+        <Text style={{ color: C.muted, fontSize: 13 }}>A newly announced text</Text>
+        {pick === '__other__' ? <View style={{ marginTop: 8 }}><Field label="Title — Author" value={other} onChangeText={setOther} placeholder="e.g. The Lekki Headmaster — Kabir Alabi Garba" /></View> : null}
+        </>
+      ))}
+      <Select label="Apply to" value={scope} options={[{ value: 'untagged', label: 'Untagged novel questions' }, { value: 'all', label: 'All novel questions' },
+        { value: 'untagged_any', label: 'Untagged questions that mention a novel → make them Novel' }]} onChange={setScope} />
+      <Button title="Assign novel" icon="pricetag" busy={busy} onPress={assign} />
+    </View>
+  );
+}
+
 /** The Mock JAMB bank for one subject. */
 export function MockBankScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || M + '/bank');
@@ -225,6 +446,10 @@ export function MockBankScreen({ navigation, route }: any) {
   const [imp, setImp] = useState<any>(null);
   const [wipe, setWipe] = useState<any>(null);
   const [busy, setBusy] = useState('');
+  const [dl, setDl] = useState(false);
+  useEffect(() => {   // a download already running on the server shows straight away
+    api.site(M + '/bank/scrape/status').then((x: any) => { if (x?.status === 'running') setDl(true); }).catch(() => {});
+  }, []);
   const doImport = async () => {
     if (!imp.rows.trim()) return notify('error', 'Paste the questions, one per line.');
     setBusy('import');
@@ -307,7 +532,7 @@ export function MockBankScreen({ navigation, route }: any) {
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
               {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={C.brand} style={{ marginRight: 8 }} /> : null}
               <View style={{ minWidth: 26, height: 26, borderRadius: 13, backgroundColor: tbg('#eef2ff'), alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 }}>
-                <Text style={{ color: C.brand, fontWeight: '800', fontSize: 12.5 }}>{n}</Text>
+                <Text style={{ color: tfg('#3730a3'), fontWeight: '800', fontSize: 12.5 }}>{n}</Text>
               </View>
               <View style={{ flex: 1 }} />
               {canEdit && !sel && !theory ? (
@@ -370,6 +595,7 @@ export function MockBankScreen({ navigation, route }: any) {
           <Head title="Question Bank" sub={d.subject ? `${d.subject.name} · ${cov?.total ?? 0} banked · every mock draws a fresh JAMB-shaped paper per student from here` : 'One bank per subject. Every mock draws from it.'}
             right={<ActionMenu items={[
               d.subject && canEdit && { icon: 'add-circle-outline', label: 'Add question', onPress: () => write() },
+              canWrite(d, 'mock_jamb_bank_scrape') && { icon: 'cloud-download-outline', label: 'Download from myschool.ng', onPress: () => setDl(true) },
               d.subject && canEdit && { icon: 'document-attach-outline', label: 'Bulk import (paste)', onPress: () => setImp({ rows: '', default_section: d.section || '', default_year: '', exam_body: 'JAMB' }) },
               d.subject && canEdit && d.has_passage_sections && { icon: 'document-text-outline', label: 'Add a passage', onPress: newPassage },
               d.subject && canDel && { icon: 'trash-outline', label: 'Delete questions', danger: true, onPress: () => setWipe({ scope: 'all', source: (d.bank_sources || [])[0]?.source || '', year: '' }) },
@@ -383,6 +609,7 @@ export function MockBankScreen({ navigation, route }: any) {
               d.novel_section && { icon: 'book-outline', label: 'Recommended novels', onPress: () => navigation.navigate('MockNovels', { url: M + '/novels' }) },
             ]} />} />
           {banner}
+          {dl ? <MyschoolDownload d={d} notify={notify} onClose={() => setDl(false)} onAdded={p.refresh} /> : null}
           <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v, section: '', topic: '', subtopic: '', ai: '', page: 1 })}
             items={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name, count: counts[x.id] || 0 }))} />
           {!d.subject ? <Blank icon="book-outline" title="No subjects" text="Add subjects first, then build each one's question bank here." /> : (
@@ -540,6 +767,7 @@ export function MockBankScreen({ navigation, route }: any) {
                   {!x.questions?.length ? <Text style={{ color: C.muted, marginBottom: 10 }}>No questions on this passage yet.</Text> : null}
                 </View>
               ))}
+              {d.section === 'novel' && canEdit && (d.novel_cards || []).length ? <NovelAssign d={d} notify={notify} onDone={p.refresh} /> : null}
               {(d.standalone || []).length || !(d.passages || []).length ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4, marginBottom: 8 }}>
                   <Text style={{ flex: 1, fontWeight: '800', color: C.ink, fontSize: 16 }}>Stand-alone questions ({pagination.total ?? (d.standalone || []).length}){d.section ? ` · ${secLabel[d.section] || d.section}` : ''}</Text>
@@ -573,7 +801,7 @@ export function MockBankScreen({ navigation, route }: any) {
                 <Text style={{ color: C.slate, lineHeight: 20, marginBottom: 8 }}>Paste one question per line: question | A | B | C | D | correct letter | topic (optional). For example: What is 2+2? | 3 | 4 | 5 | 6 | B | number</Text>
                 <Select label="Default section" value={imp.default_section} blank="— None —" options={(d.sections || []).map((x: any) => ({ value: x.section, label: x.label }))} onChange={(v) => setImp({ ...imp, default_section: v })} />
                 <View style={{ flexDirection: 'row', gap: 8 }}>
-                  <Field label="Default year" value={imp.default_year} onChangeText={(v: string) => setImp({ ...imp, default_year: v })} placeholder="e.g. 2019" style={{ flex: 1 }} />
+                  <View style={{ flex: 1 }}><Field label="Default year" value={imp.default_year} onChangeText={(v: string) => setImp({ ...imp, default_year: v })} placeholder="e.g. 2019" /></View>
                   <Select style={{ flex: 1 }} label="Exam body" value={imp.exam_body} options={['JAMB', 'WAEC', 'Both'].map((x) => ({ value: x, label: x }))} onChange={(v) => setImp({ ...imp, exam_body: v })} />
                 </View>
                 <Field label="Questions" value={imp.rows} onChangeText={(v: string) => setImp({ ...imp, rows: v })} multiline style={{ minHeight: 160 }} placeholder="What is 2+2? | 3 | 4 | 5 | 6 | B | number" />
@@ -1097,7 +1325,7 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
                 style={[s.card, { paddingBottom: 12 }, on && { borderWidth: 2, borderColor: C.brand }]}>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8, alignItems: 'center' }}>
                   {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={C.brand} /> : null}
-                  <Tag text={`${(pg.page - 1) * (d.per_page || 20) + i + 1}`} bg="#e0e7ff" fg={C.brand} />
+                  <Tag text={`${(pg.page - 1) * (d.per_page || 20) + i + 1}`} bg="#e0e7ff" fg="#3730a3" />
                   {chips.map((c: string, k: number) => <Tag key={k} text={c} />)}
                   {d.reasons?.[x.id] ? <Tag text={`🖼 ${d.reasons[x.id]}`} bg="#fef3c7" fg="#b45309" /> : null}
                   <Tag text={`#${x.id}`} />
