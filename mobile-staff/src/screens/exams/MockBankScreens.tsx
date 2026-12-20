@@ -630,20 +630,40 @@ export function MockBankAnalyticsScreen({ navigation, route }: any) {
   );
 }
 
-/** Questions that need a picture before a mock can use them. */
+/** Questions that need a picture before a mock can use them — laid out like
+ * the website: tiles, filters, each question in full with its own actions,
+ * fetching diagrams from myschool.ng and the AI check. */
+type Fetched = { status: string; message?: string; url?: string; image_url?: string; busy?: boolean; tries?: number };
+
 export function MockNeedsImagesScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || M + '/bank/needs-images');
   useRefocus(navigation, p.refresh);
   const d = p.data;
   const { notify, banner } = useNotice();
-  const [view, setView] = useState<any>(null);
   const [sel, setSel] = useState<number[] | null>(null);
-  const done = (r: any) => { if (r.ok) { notify('success', r.message); setView(null); setSel(null); p.refresh(); } else notify('error', r.error); };
+  const [q, setQ] = useState<string | null>(null);
+  const [how, setHow] = useState(false);
+  const [openPassage, setOpenPassage] = useState<Record<number, boolean>>({});
+  const [busy, setBusy] = useState('');
+  useEffect(() => {
+    if (q == null || q === (d?.search || '')) return;
+    const t = setTimeout(() => p.go({ q, page: 1 }), 450);
+    return () => clearTimeout(t);
+  }, [q]);
+  const done = (r: any) => { if (r.ok) { notify('success', r.message); setSel(null); p.refresh(); } else notify('error', r.error); };
   const addPicture = async (x: any) => {
     const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.85 });
     if (r.canceled || !r.assets?.[0]) return;
     const a: any = r.assets[0];
+    setBusy(`${x.id}:up`);
     done(await upload(`${M}/bank/question/${x.id}/set-image`, { uri: a.uri, name: a.fileName || 'figure.jpg', mimeType: a.mimeType || 'image/jpeg', file: a.file }, {}, 'image'));
+    setBusy('');
+  };
+  const notNeeded = async (x: any) => {
+    setBusy(`${x.id}:no`);
+    const r = await act(`${M}/bank/question/${x.id}/set-image`, { dismiss: '1' });
+    setBusy('');
+    done(r.ok ? { ...r, message: r.message || 'Marked as not needing a picture.' } : r);
   };
   const bulk = async (action: string, ids?: number[]) => {
     const ask: Record<string, [string, string, string]> = {
@@ -652,8 +672,49 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
       dismiss_all: ['Mark every matching question as fine?', `All ${d.matching} go back into the exam pool as they are.`, 'Mark all'],
     };
     if (!(await confirm(...ask[action]))) return;
-    done(await act(M + '/bank/needs-images/bulk', { action, question_ids: (ids || []).join(','), subject_id: d.subject_id || '', year: d.year || '', exam_body: d.exam_body || '' }));
+    done(await act(M + '/bank/needs-images/bulk', { action, question_ids: (ids || []).join(','), subject_id: d.subject_id || '', year: d.year || '', exam_body: d.exam_body || '', q: d.search || '' }));
   };
+  const repair = async () => {
+    setBusy('repair');
+    const r = await act(M + '/bank/images/repair');
+    setBusy('');
+    if (r.ok) { notify('success', r.message || 'Done.'); p.refresh(); } else notify('error', r.error);
+  };
+
+  // Fetch diagrams from myschool.ng, one question at a time (like the website).
+  const [fetched, setFetched] = useState<Record<number, Fetched>>({});
+  const [fq, setFq] = useState<{ running: boolean; done: number; total: number; got: number; stopped?: boolean } | null>(null);
+  const stopFetch = useRef(false);
+  const fetchOne = async (id: number): Promise<string> => {
+    for (let tries = 0; ; tries++) {
+      setFetched((f) => ({ ...f, [id]: { status: 'busy', busy: true, tries } }));
+      const r: any = await act(`${M}/bank/question/${id}/fetch-figure`);
+      if (!r.ok && !r.status) { setFetched((f) => ({ ...f, [id]: { status: 'error', message: r.error || 'Network problem — try again.' } })); return 'error'; }
+      if (r.status === 'searching' && tries < 12 && !stopFetch.current) continue;
+      setFetched((f) => ({ ...f, [id]: { status: r.status, message: r.message, url: r.url, image_url: r.image_url } }));
+      return r.status;
+    }
+  };
+  const fetchMany = async (ids: number[]) => {
+    if (fq?.running || !ids.length) return;
+    stopFetch.current = false;
+    setSel(null);
+    let n = 0, got = 0;
+    setFq({ running: true, done: 0, total: ids.length, got: 0 });
+    for (const id of ids) {
+      if (stopFetch.current) break;
+      if ((await fetchOne(id)) === 'attached') got++;
+      n++;
+      setFq({ running: true, done: n, total: ids.length, got });
+    }
+    setFq({ running: false, done: n, total: ids.length, got, stopped: stopFetch.current });
+    if (got) notify('success', `Added ${got} picture${got === 1 ? '' : 's'} from myschool.ng. Refresh to see the list without them.`);
+  };
+  const fetchSingle = async (id: number) => {
+    stopFetch.current = false;
+    await fetchOne(id);
+  };
+
   // AI check: does each question really need a picture? Cleared ones leave the list.
   const [ai, setAi] = useState<{ running: boolean; done: number; total: number; cleared: number; stopped?: boolean; error?: string } | null>(null);
   const [aiNotes, setAiNotes] = useState<Record<number, { ok: boolean; why: string }>>({});
@@ -662,7 +723,7 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
     if (ai?.running) return;
     if (!ids && !(await confirm(`Ask AI about all ${d.matching ?? ''} matching questions?`, "The ones it is sure don't need a picture are cleared. The rest stay in the list.", 'Check'))) return;
     stopAi.current = false;
-    setSel(null); setView(null);
+    setSel(null);
     let done = 0, cleared = 0, after = 0, i = 0, total = ids ? ids.length : 0, error = '';
     setAi({ running: true, done, total, cleared });
     while (!stopAi.current) {
@@ -690,64 +751,184 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
     else notify('success', cleared ? `AI cleared ${cleared} question${cleared === 1 ? '' : 's'} that don't need a picture. The rest stay here.` : 'AI found no false alarms: every checked question needs a picture.');
     if (cleared) p.refresh();
   };
+
+  const Progress = ({ icon, title, running, pct, text, onStop, onClose }: any) => (
+    <View style={[s.card, { borderWidth: 1, borderColor: tbd('#c7d2fe') }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <Icon name={icon} size={18} color={C.brand} style={{ marginRight: 8 }} />
+        <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{title}</Text>
+        {running ? <Button title="Stop" kind="ghost" onPress={onStop} style={{ minHeight: 36 }} />
+          : <Pressable onPress={onClose} hitSlop={10} accessibilityLabel="Close"><Icon name="close" size={20} color={C.muted} /></Pressable>}
+      </View>
+      <View style={{ height: 8, borderRadius: 999, backgroundColor: C.line, marginTop: 10, overflow: 'hidden' }}>
+        <View style={{ width: `${pct}%`, height: '100%', backgroundColor: C.brand, borderRadius: 999 }} />
+      </View>
+      <Text style={{ color: C.muted, fontSize: 13, marginTop: 8 }}>{text}</Text>
+    </View>
+  );
+
   return (
     <PageView p={p} footer={() => sel ? (
-      <SaveBar text={`${sel.length} selected`} sub="Tap questions to select them" onClose={() => setSel(null)}>
-        <Button title="Ask AI" icon="sparkles-outline" disabled={!sel.length} onPress={() => runAi(sel)} style={{ minHeight: 46, flex: 1.2 }} />
-        <Button title="Fine as is" kind="soft" disabled={!sel.length} onPress={() => bulk('dismiss', sel)} style={{ minHeight: 46, flex: 1 }} />
-        <Button title="Delete" kind="danger" disabled={!sel.length} onPress={() => bulk('delete', sel)} style={{ minHeight: 46, flex: 1 }} />
+      <SaveBar text={`${sel.length} selected`} sub="Tick questions to act on them together" onClose={() => setSel(null)}>
+        <View style={{ flex: 1, gap: 8 }}>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <Button title="Fetch from myschool" icon="cloud-download-outline" disabled={!sel.length} onPress={() => fetchMany(sel)} style={{ minHeight: 46, flex: 1.4 }} />
+            <Button title="Ask AI" icon="sparkles-outline" kind="soft" disabled={!sel.length} onPress={() => runAi(sel)} style={{ minHeight: 46, flex: 1 }} />
+          </View>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <Button title="No image needed" icon="checkmark" kind="soft" disabled={!sel.length} onPress={() => bulk('dismiss', sel)} style={{ minHeight: 46, flex: 1.4 }} />
+            <Button title="Delete" kind="danger" disabled={!sel.length} onPress={() => bulk('delete', sel)} style={{ minHeight: 46, flex: 1 }} />
+          </View>
+        </View>
       </SaveBar>
     ) : null}>{() => {
       const qs = d.questions || [];
       const pg = d.pagination || {};
+      const edit = canWrite(d, 'mock_jamb_bank_edit');
+      const counts: any[] = d.subject_counts || [];
+      const top = counts.length ? counts.reduce((m: any, x: any) => (x[2] > m[2] ? x : m), counts[0]) : null;
+      const filtered = !!(d.subject_id || d.year || d.exam_body || d.search);
+      const running = !!(fq?.running || ai?.running);
+      const ids = qs.map((x: any) => x.id);
+      const Card: any = sel ? Pressable : View;   // a card only takes taps while selecting
       return (
         <>
-          <Head title="Need a picture" sub="Kept out of mocks until a figure is added. AI can check which really need one."
+          <Head title="Questions needing images" sub={d.total ? `${d.total} question${d.total === 1 ? '' : 's'} waiting for a picture` : 'Every question that needs a picture has one'}
             right={<ActionMenu items={[
-              qs.length && { icon: 'sparkles-outline', label: `Check all ${d.matching ?? ''} with AI`, onPress: () => runAi() },
-              qs.length && { icon: 'checkbox-outline', label: 'Select questions', onPress: () => setSel([]) },
-              d.matching && { icon: 'checkmark-done-outline', label: `Mark all ${d.matching} as fine`, onPress: () => bulk('dismiss_all') },
+              edit && qs.length && { icon: 'checkbox-outline', label: 'Select questions', onPress: () => setSel([]) },
+              edit && qs.length && { icon: 'cloud-download-outline', label: `Fetch this page from myschool (${qs.length})`, onPress: () => fetchMany(ids) },
+              edit && qs.length && { icon: 'sparkles-outline', label: `Check all ${d.matching ?? ''} with AI`, onPress: () => runAi() },
+              edit && d.matching && !d.search && { icon: 'checkmark-done-outline', label: `Mark all ${d.matching} as fine`, onPress: () => bulk('dismiss_all') },
+              edit && d.external && { icon: 'construct-outline', label: 'Fix broken pictures', onPress: repair },
+              { icon: 'library-outline', label: 'Back to the question bank', onPress: () => navigation.navigate('MockBank', { url: M + '/bank' }) },
             ]} />} />
           {banner}
-          {ai ? (
-            <View style={[s.card, { borderWidth: 1, borderColor: tbd('#c7d2fe') }]}>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Icon name="sparkles" size={18} color={C.brand} style={{ marginRight: 8 }} />
-                <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{ai.running ? 'AI is checking…' : ai.error ? 'AI check stopped' : ai.stopped ? 'AI check stopped' : 'AI check finished'}</Text>
-                {ai.running ? <Button title="Stop" kind="ghost" onPress={() => { stopAi.current = true; }} style={{ minHeight: 36 }} />
-                  : <Pressable onPress={() => setAi(null)} hitSlop={10} accessibilityLabel="Close"><Icon name="close" size={20} color={C.muted} /></Pressable>}
+          {fq ? <Progress icon="cloud-download" title={fq.running ? 'Fetching from myschool.ng…' : fq.stopped ? 'Fetching stopped' : 'Fetching finished'} running={fq.running}
+            pct={fq.total ? Math.round((fq.done / fq.total) * 100) : 0} text={`${fq.done} of ${fq.total} checked · ${fq.got} added`}
+            onStop={() => { stopFetch.current = true; }} onClose={() => { setFq(null); if (fq.got) p.refresh(); }} /> : null}
+          {ai ? <Progress icon="sparkles" title={ai.running ? 'AI is checking…' : ai.error || ai.stopped ? 'AI check stopped' : 'AI check finished'} running={ai.running}
+            pct={ai.total ? Math.round((ai.done / ai.total) * 100) : 0}
+            text={`${ai.done}${ai.total ? ` of ${ai.total}` : ''} checked · ${ai.cleared} don't need a picture${ai.error ? ` · ${ai.error}` : ''}`}
+            onStop={() => { stopAi.current = true; }} onClose={() => setAi(null)} /> : null}
+          <Tiles items={[
+            { label: 'Need a picture', value: d.total ?? 0, sub: 'held out of exams', tone: d.total ? 'mid' : 'good' },
+            { label: 'Subjects', value: counts.length, sub: top ? `${top[1]} has the most` : '—' },
+            { label: 'Showing', value: d.matching ?? 0, sub: filtered ? 'with these filters' : 'all of them' },
+            { label: 'Ruled not needed', value: d.dismissed ?? 0, sub: 'false alarms cleared' },
+          ]} />
+          {d.external ? (
+            <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderWidth: 1, borderColor: tbd('#fde68a') }]}>
+              <View style={{ flexDirection: 'row' }}>
+                <Icon name="warning-outline" size={18} color={tfg('#b45309')} style={{ marginRight: 8, marginTop: 1 }} />
+                <Text style={{ flex: 1, color: tfg('#92400e'), lineHeight: 19 }}>
+                  {`${d.external} picture${d.external === 1 ? ' still links' : 's still link'} to another website, so ${d.external === 1 ? 'it shows' : 'they show'} as broken. Save copies on this server.`}
+                </Text>
               </View>
-              <View style={{ height: 8, borderRadius: 999, backgroundColor: C.line, marginTop: 10, overflow: 'hidden' }}>
-                <View style={{ width: `${ai.total ? Math.round((ai.done / ai.total) * 100) : 0}%`, height: '100%', backgroundColor: C.brand, borderRadius: 999 }} />
-              </View>
-              <Text style={{ color: C.muted, fontSize: 13, marginTop: 8 }}>
-                {`${ai.done}${ai.total ? ` of ${ai.total}` : ''} checked · ${ai.cleared} don't need a picture`}{ai.error ? ` · ${ai.error}` : ''}
-              </Text>
+              {edit ? <Button title="Fix broken pictures" icon="construct-outline" kind="soft" busy={busy === 'repair'} onPress={repair} style={{ marginTop: 10 }} /> : null}
             </View>
           ) : null}
-          <Tiles items={[{ label: 'Waiting', value: d.total, tone: d.total ? 'mid' : 'good' }, { label: 'Marked fine', value: d.dismissed }]} />
-          <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v, page: 1 })} items={[{ value: '', label: 'All subjects', count: d.total }, ...(d.subject_counts || []).map((x: any) => (Array.isArray(x) ? { value: x[0], label: d.subj_name?.[x[0]] || String(x[0]), count: x.length > 2 ? x[2] : x[1] } : { value: x.subject_id, label: x.name, count: x.count }))]} />
+          {counts.length ? <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v, page: 1 })}
+            items={[{ value: '', label: 'All subjects', count: d.total }, ...counts.map((x: any) => ({ value: x[0], label: x[1] || d.subj_name?.[x[0]] || String(x[0]), count: x[2] }))]} /> : null}
+          <Search value={q ?? d.search ?? ''} onChange={setQ} placeholder="Search the question text" />
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Select style={{ flex: 1 }} label="Year" value={d.year || ''} blank="Any" options={(d.years || []).map((y: any) => ({ value: y, label: String(y) }))} onChange={(v) => p.go({ year: v, page: 1 })} />
-            <Select style={{ flex: 1 }} label="Exam" value={d.exam_body || ''} blank="Any" options={['JAMB', 'WAEC', 'NECO'].map((x) => ({ value: x, label: x }))} onChange={(v) => p.go({ exam_body: v, page: 1 })} />
+            <Select style={{ flex: 1 }} label="Exam" value={d.exam_body || ''} blank="Any" options={[{ value: 'JAMB', label: 'JAMB' }, { value: 'WAEC', label: 'WAEC' }, { value: 'Both', label: 'Both' }]} onChange={(v) => p.go({ exam_body: v, page: 1 })} />
+            <Select style={{ flex: 0.8 }} label="Per page" value={String(d.per_page || 20)} options={[20, 40, 50, 100, 150, 200, 250, 300].map((n) => ({ value: String(n), label: String(n) }))} onChange={(v) => p.go({ per_page: v, page: 1 })} />
           </View>
-          <QList qs={qs} start={(pg.page - 1) * (d.per_page || 20)} sel={sel} onTap={(id) => { if (sel) setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]); else setView(qs.find((x: any) => x.id === id)); }}
-            meta={(x: any) => [d.subj_name?.[x.subject_id], d.reasons?.[x.id], x.exam_year,
-              aiNotes[x.id] && (aiNotes[x.id].ok ? `AI: no picture needed — ${aiNotes[x.id].why}` : `AI: needs a picture — ${aiNotes[x.id].why}`)].filter(Boolean).join(' · ')} />
-          {!qs.length ? <Blank icon="image-outline" title="Nothing waiting" text="Questions that mention a figure the bank doesn't have show here." /> : null}
+          {filtered ? <Button title="Clear filters" icon="close" kind="ghost" onPress={() => { setQ(''); p.go({ subject_id: '', year: '', exam_body: '', q: '', page: 1 }); }} style={{ marginBottom: 10 }} /> : null}
+          <Pressable onPress={() => setHow(!how)} style={[s.card, { paddingVertical: 12 }]}>
+            <Text style={{ color: C.brand, fontWeight: '700' }}>{how ? '▾' : '▸'} How this works</Text>
+            {how ? (
+              <Text style={{ color: C.slate, lineHeight: 20, marginTop: 6 }}>
+                {'Questions that mention a diagram, graph or figure the bank doesn\'t have are kept out of mocks until a picture is added.\n\n• Fetch from myschool finds the same question on myschool.ng and attaches its diagram.\n• Upload adds a picture from your phone.\n• No image needed puts the question back into the exam pool as it is.\n• Ask AI checks whether a question really needs a picture and clears the false alarms.'}
+              </Text>
+            ) : null}
+          </Pressable>
+          {sel ? (
+            <Pressable onPress={() => setSel(sel.length === ids.length ? [] : ids)} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
+              <Icon name={sel.length === ids.length && ids.length ? 'checkbox' : 'square-outline'} size={22} color={C.brand} style={{ marginRight: 8 }} />
+              <Text style={{ color: C.ink, fontWeight: '600' }}>{`Select all ${ids.length} on this page`}</Text>
+            </Pressable>
+          ) : null}
+          {qs.map((x: any, i: number) => {
+            const passage = d.passages?.[x.id];
+            const src = d.sources?.[x.id];
+            const f = fetched[x.id];
+            const note = aiNotes[x.id];
+            const on = !!sel?.includes(x.id);
+            const theory = x.question_type === 'theory';
+            const chips = [d.subj_name?.[x.subject_id], (x.exam_body || x.exam_year) && `${x.exam_body || ''}${x.exam_year ? ` ${x.exam_year}` : ''}`.trim(), d.labels?.[x.id]].filter(Boolean);
+            const tone = f && (f.status === 'attached' ? ['#dcfce7', '#15803d', 'checkmark-circle'] : f.status === 'busy' ? ['#eef2ff', C.brand, 'sync'] : ['no_image', 'not_found', 'searching'].includes(f.status) ? ['#fef3c7', '#b45309', 'warning'] : ['#fee2e2', '#b91c1c', 'close-circle']);
+            return (
+              <Card key={x.id} {...(sel ? { onPress: () => setSel(on ? sel.filter((y) => y !== x.id) : [...sel, x.id]) } : {})}
+                style={[s.card, { paddingBottom: 12 }, on && { borderWidth: 2, borderColor: C.brand }]}>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8, alignItems: 'center' }}>
+                  {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={C.brand} /> : null}
+                  <Tag text={`${(pg.page - 1) * (d.per_page || 20) + i + 1}`} bg="#e0e7ff" fg={C.brand} />
+                  {chips.map((c: string, k: number) => <Tag key={k} text={c} />)}
+                  {d.reasons?.[x.id] ? <Tag text={`🖼 ${d.reasons[x.id]}`} bg="#fef3c7" fg="#b45309" /> : null}
+                  <Tag text={`#${x.id}`} />
+                </View>
+                {passage ? (
+                  <Pressable onPress={() => setOpenPassage({ ...openPassage, [x.id]: !openPassage[x.id] })} style={{ marginBottom: 6 }}>
+                    <Text style={{ color: C.brand, fontWeight: '700' }}>{openPassage[x.id] ? '▾' : '▸'} {passage.title || 'Passage'}</Text>
+                    {openPassage[x.id] ? <Text style={{ color: C.slate, lineHeight: 20, marginTop: 4 }}>{plain(passage.body)}</Text> : null}
+                  </Pressable>
+                ) : null}
+                {canDrawMaths() ? (
+                  <MathList items={[{ id: x.id, num: '', html: x.question_text || '', image: figure(x.image_url), options: theory ? [] : opts(x) }]} flat={C.card} />
+                ) : (
+                  <>
+                    <Text style={{ color: C.ink, lineHeight: 21 }}>{plain(x.question_text)}</Text>
+                    {!theory ? opts(x).map((o) => (
+                      <View key={o.L} style={{ flexDirection: 'row', paddingVertical: 4, paddingHorizontal: 6, borderRadius: 8, marginTop: 2, backgroundColor: o.ok ? tbg('#dcfce7') : 'transparent' }}>
+                        <Text style={{ width: 22, fontWeight: '800', color: tfg(o.ok ? C.good : C.muted) }}>{o.L}</Text>
+                        <Text style={{ flex: 1, color: tfg(o.ok ? C.good : C.ink), fontWeight: o.ok ? '700' : '400' }}>{plain(o.html)}</Text>
+                      </View>
+                    )) : null}
+                  </>
+                )}
+                {f && tone ? (
+                  <View style={{ backgroundColor: tbg(tone[0]), borderRadius: 10, padding: 10, marginTop: 10 }}>
+                    <View style={{ flexDirection: 'row' }}>
+                      <Icon name={tone[2] as any} size={17} color={tfg(tone[1])} style={{ marginRight: 7, marginTop: 1 }} />
+                      <Text style={{ flex: 1, color: tfg(tone[1]), lineHeight: 19, fontWeight: '600' }}>
+                        {f.busy ? (f.tries ? 'Still searching myschool.ng…' : 'Looking for this question on myschool.ng…') : (f.message || 'Something went wrong.')}
+                      </Text>
+                    </View>
+                    {f.url ? <Pressable onPress={() => Linking.openURL(f.url!)}><Text style={{ color: C.brand, fontWeight: '700', marginTop: 6 }}>Open on myschool.ng ›</Text></Pressable> : null}
+                    {f.image_url && canDrawMaths() ? (
+                      <MathList items={[{ id: -x.id, num: '', html: '', image: figure(f.image_url), options: [] }]} flat={tbg(tone[0])} />
+                    ) : null}
+                  </View>
+                ) : null}
+                {note ? (
+                  <View style={{ backgroundColor: tbg(note.ok ? '#dcfce7' : '#eef2ff'), borderRadius: 10, padding: 10, marginTop: 10, flexDirection: 'row' }}>
+                    <Icon name="sparkles" size={16} color={tfg(note.ok ? '#15803d' : C.brand)} style={{ marginRight: 7, marginTop: 1 }} />
+                    <Text style={{ flex: 1, color: tfg(note.ok ? '#15803d' : '#3730a3'), lineHeight: 19 }}>{`AI: ${note.ok ? 'no picture needed' : 'needs a picture'} — ${note.why}`}</Text>
+                  </View>
+                ) : null}
+                {edit && !sel ? (
+                  <View style={{ marginTop: 12, gap: 8 }}>
+                    <View style={{ flexDirection: 'row', gap: 8 }}>
+                      <Button title="Fetch from myschool" icon="cloud-download-outline" busy={!!f?.busy} disabled={running || f?.status === 'attached'} onPress={() => fetchSingle(x.id)} style={{ flex: 1.4 }} />
+                      <Button title="Upload" icon="image-outline" kind="soft" busy={busy === `${x.id}:up`} onPress={() => addPicture(x)} style={{ flex: 1 }} />
+                    </View>
+                    <View style={{ flexDirection: 'row', gap: 8 }}>
+                      <Button title="No image needed" icon="checkmark" kind="ghost" busy={busy === `${x.id}:no`} onPress={() => notNeeded(x)} style={{ flex: 1.4 }} />
+                      <Button title="Ask AI" icon="sparkles-outline" kind="ghost" disabled={running} onPress={() => runAi([x.id])} style={{ flex: 1 }} />
+                    </View>
+                    <View style={{ flexDirection: 'row', gap: 8 }}>
+                      {src ? <Button title={d.source_exact?.[x.id] ? 'myschool.ng' : 'Find on myschool.ng'} icon="open-outline" kind="ghost" onPress={() => Linking.openURL(src)} style={{ flex: 1.4 }} /> : null}
+                      <Button title="Edit" icon="create-outline" kind="ghost" onPress={() => navigation.navigate('CbtQuestionEditor', { mock: { questionId: x.id } })} style={{ flex: 1 }} />
+                    </View>
+                  </View>
+                ) : null}
+              </Card>
+            );
+          })}
+          {!qs.length ? <Blank icon="image-outline" title={filtered ? 'Nothing matches these filters' : 'Nothing waiting'} text="Questions that mention a figure the bank doesn't have show here." /> : null}
           <Pager page={pg.page} pages={pg.pages} go={(n) => p.go({ page: n })} />
-          <QSheet q={view} onClose={() => setView(null)}
-            onEdit={() => { const x = view; setView(null); navigation.navigate('CbtQuestionEditor', { mock: { questionId: x.id } }); }}
-            onDelete={() => bulk('delete', [view.id])}
-            extra={view ? (
-              <>
-                {d.reasons?.[view.id] ? <Banner tone="warn" text={d.reasons[view.id]} /> : null}
-                {aiNotes[view.id] ? <Banner tone={aiNotes[view.id].ok ? 'success' : 'warn'} text={`AI: ${aiNotes[view.id].ok ? 'no picture needed' : 'needs a picture'} — ${aiNotes[view.id].why}`} /> : null}
-                <Button title="Add the picture" icon="image" onPress={() => addPicture(view)} style={{ marginTop: 8 }} />
-                <Button title="Ask AI if it needs one" icon="sparkles-outline" kind="soft" onPress={() => runAi([view.id])} style={{ marginTop: 6 }} />
-                <Button title="It doesn't need one" icon="checkmark" kind="ghost" onPress={async () => done(await act(`${M}/bank/question/${view.id}/set-image`, { dismiss: '1' }))} style={{ marginTop: 6 }} />
-              </>
-            ) : null} />
         </>
       );
     }}</PageView>

@@ -2897,7 +2897,22 @@ def bank_needs_images():
                            matching=pagination.total, external=external, per_page=per_page,
                            pagination=pagination, questions=pagination.items,
                            total=total, index_url=url_for('mock_jamb.index'),
-                           bank_url=url_for('mock_jamb.bank'))
+                           bank_url=url_for('mock_jamb.bank'), **_needs_images_app_extras(pagination.items))
+
+
+def _needs_images_app_extras(items):
+    """For the staff app, which can't call the template helpers: each
+    question's topic label, myschool.ng link and passage."""
+    from utils import mock_figures
+    ql = _coded_label_helper()['qlabel']
+    links = {x.id: mock_figures.source_link(x) for x in items}
+    return {
+        'labels': {x.id: ' › '.join(t for t in (ql(x) or ()) if t) for x in items},
+        'sources': {k: v[0] for k, v in links.items() if v[0]},
+        'source_exact': {k: bool(v[1]) for k, v in links.items() if v[0]},
+        'passages': {x.id: {'title': x.passage.title, 'body': x.passage.body}
+                     for x in items if x.passage is not None},
+    }
 
 
 def _wants_json():

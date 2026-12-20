@@ -109,3 +109,30 @@ def test_prompt_sends_only_question_content(app):
     assert ai._extract('noise [{"id": 5, "needed": false, "confident": true, "why": "ok"}]') == \
         {5: {'needed': False, 'confident': True, 'why': 'ok'}}
     assert ai._extract('[{"id": 6}]')[6]['needed'] is True          # missing answer = keep
+
+
+def test_needs_images_page_gives_the_app_labels_sources_and_passages(app, monkeypatch):
+    """The staff app's Need a picture screen gets each question's topic label,
+    myschool.ng link and passage in the page data (it can't call the
+    template helpers)."""
+    import flask
+    from models import db, MockJAMBPassage, MockJAMBQuestion
+    sid, ids = _seed(app, ['From the diagram above, find x.'])
+    with app.app_context():
+        pa = MockJAMBPassage(subject_id=sid, title='Read this', body='Once upon a time.')
+        db.session.add(pa); db.session.flush()
+        q = db.session.get(MockJAMBQuestion, ids[0]); q.passage_id = pa.id; q.topic = 'Mechanics'
+        db.session.commit()
+    seen = {}
+    orig = flask.templating._render
+
+    def spy(app_, template, context):
+        if template.name == 'mock_jamb/needs_images.html':
+            seen.update(context)
+        return orig(app_, template, context)
+    monkeypatch.setattr(flask.templating, '_render', spy)
+    c = _admin(app)
+    assert c.get(f'/mock-jamb/bank/needs-images?subject_id={sid}').status_code == 200
+    assert seen['passages'][ids[0]] == {'title': 'Read this', 'body': 'Once upon a time.'}
+    assert 'myschool.ng' in seen['sources'][ids[0]] and seen['source_exact'][ids[0]] is False
+    assert 'Mechanics' in seen['labels'][ids[0]]
