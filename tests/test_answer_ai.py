@@ -153,3 +153,29 @@ def test_prompt_hides_the_key():
     assert 'B' not in str(ai._instructions(False, 'Maths', 'JAMB')).split('answer key')[0][-5:]
     assert 'correct' not in it and 'key' not in it
     assert ai._extract('noise [{"id": 7, "answer": "b"}] tail') == [{'id': 7, 'answer': 'b'}]
+
+
+def test_reports_page_gives_the_app_sources_and_passages(app, monkeypatch):
+    """The staff app's Reported questions screen gets each question's source
+    link and passage in the page data (it can't call the template helpers)."""
+    from models import db, MockJAMBPassage, MockJAMBQuestion, QuestionReport
+    sid, ids = _seed(app, 1)
+    with app.app_context():
+        pa = MockJAMBPassage(subject_id=sid, title='Read this', body='Once upon a time.')
+        db.session.add(pa); db.session.flush()
+        q = db.session.get(MockJAMBQuestion, ids[0]); q.passage_id = pa.id
+        db.session.add(QuestionReport(question_id=ids[0], reason='wrong_answer', note='x', status='open'))
+        db.session.commit()
+    seen = {}
+    c = _admin(app)
+    import flask
+    orig = flask.templating._render
+
+    def spy(app_, template, context):
+        if template.name == 'mock_jamb/bank_reports.html':
+            seen.update(context)
+        return orig(app_, template, context)
+    monkeypatch.setattr(flask.templating, '_render', spy)
+    assert c.get('/mock-jamb/bank/reports').status_code == 200
+    assert seen['passages'][ids[0]] == {'title': 'Read this', 'body': 'Once upon a time.'}
+    assert ids[0] in seen['sources']

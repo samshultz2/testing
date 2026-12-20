@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Linking, Pressable, ScrollView, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import MathList, { canDrawMaths, figure } from '../../components/MathList';
@@ -95,7 +95,7 @@ function Why({ q }: { q: any }) {
         <Icon name="bulb-outline" size={14} color={C.brand} /> Why the answer is correct{q.explanation_source === 'ai' ? ' · by AI' : ''}
       </Text>
       {canDrawMaths()
-        ? <MathList items={[{ id: q.id, num: '', html: esc(String(q.explanation)).replace(/\n/g, '<br>'), options: [] }]} />
+        ? <MathList items={[{ id: q.id, num: '', html: esc(String(q.explanation)).replace(/\n/g, '<br>'), options: [] }]} flat={tbg('#f8fafc')} />
         : <Text style={{ color: C.slate, lineHeight: 19 }}>{plain(q.explanation)}</Text>}
     </View>
   );
@@ -757,57 +757,112 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
 const REASON: Record<string, string> = { wrong_answer: 'Wrong answer', wrong_key: 'Wrong answer', typo: 'Typo', unclear: 'Unclear', missing_image: 'Picture missing', no_image: 'Picture missing', explanation: 'Bad explanation', other: 'Other', ai_key: 'AI thinks the key is wrong' };
 
 /** Questions students reported while studying. */
+/** A small rounded label, like the website's tags. */
+function Tag({ text, bg = '#f1f5f9', fg = '#475569', bold }: { text: string; bg?: string; fg?: string; bold?: boolean }) {
+  return (
+    <View style={{ backgroundColor: tbg(bg), borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 }}>
+      <Text style={{ color: tfg(fg), fontSize: bold ? 13 : 12, fontWeight: bold ? '800' : '700' }}>{text}</Text>
+    </View>
+  );
+}
+
 export function MockReportsScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || M + '/bank/reports');
   useRefocus(navigation, p.refresh);
   const d = p.data;
   const { notify, banner } = useNotice();
-  const [view, setView] = useState<any>(null);
-  const resolve = async (g: any, action: string) => {
-    const r = await act(`${M}/bank/reports/${g.question.id}/resolve`, { action });
-    if (r.ok) { notify('success', action === 'dismissed' ? 'Report dismissed.' : action === 'needs_picture' ? 'Sent to the Need a picture list.' : 'Marked as fixed.'); setView(null); p.refresh(); } else notify('error', r.error);
+  const [busy, setBusy] = useState<string>('');
+  const [keepAi, setKeepAi] = useState<Record<number, boolean>>({});     // unticked "also remove the AI explanation"
+  const [openPassage, setOpenPassage] = useState<Record<number, boolean>>({});
+  const resolve = async (q: any, action: string) => {
+    setBusy(`${q.id}:${action}`);
+    const fields: any = { action };
+    if (action === 'fixed' && q.explanation_source === 'ai' && !keepAi[q.id]) fields.clear_ai = '1';
+    const r = await act(`${M}/bank/reports/${q.id}/resolve`, fields);
+    setBusy('');
+    if (r.ok) { notify('success', action === 'dismissed' ? 'Report dismissed.' : action === 'needs_picture' ? 'Sent to the Need a picture list.' : 'Marked as fixed.'); p.refresh(); } else notify('error', r.error);
+  };
+  const when = (t?: string) => {
+    if (!t) return '';
+    const x = new Date(t.replace(' ', 'T'));
+    return isNaN(x.getTime()) ? t.slice(0, 16) : `${x.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][x.getMonth()]}, ${String(x.getHours()).padStart(2, '0')}:${String(x.getMinutes()).padStart(2, '0')}`;
   };
   return (
     <PageView p={p}>{() => {
       const groups = d.groups || [];
+      const nopen = d.counts?.open || 0;
+      const open = d.status === 'open';
+      const edit = canWrite(d, 'mock_jamb_bank_edit');
       return (
         <>
-          <Head title="Reported questions" sub="Flagged by students while studying, and by the AI answer check" />
+          <Head title="Reported questions" sub={nopen ? `${nopen} question${nopen === 1 ? '' : 's'} waiting for a check` : 'Nothing waiting: students report problems from their study page'}
+            right={<ActionMenu items={[{ icon: 'library-outline', label: 'Back to the question bank', onPress: () => navigation.navigate('MockBank', { url: M + '/bank' }) }]} />} />
           {banner}
-          <Seg value={d.status} onChange={(v) => p.go({ status: v })} options={[{ value: 'open', label: 'Open', count: d.counts?.open || 0 }, { value: 'fixed', label: 'Fixed', count: d.counts?.fixed || 0 }, { value: 'dismissed', label: 'Dismissed', count: d.counts?.dismissed || 0 }]} />
+          <Seg value={d.status} onChange={(v) => p.go({ status: v === 'open' ? '' : v, subject_id: '' })}
+            options={[{ value: 'open', label: 'Waiting', count: nopen }, { value: 'fixed', label: 'Fixed', count: d.counts?.fixed || 0 }, { value: 'dismissed', label: 'Dismissed', count: d.counts?.dismissed || 0 }]} />
           {(d.subject_counts || []).length > 1 ? <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v })} items={[{ value: '', label: 'All subjects' }, ...d.subject_counts.map(([id, name, n]: any) => ({ value: id, label: name, count: n }))]} /> : null}
-          {groups.map((g: any) => (
-            <Pressable key={g.question.id} onPress={() => setView(g)} style={({ pressed }) => [s.card, pressed && { opacity: 0.75 }]}>
-              <Text style={{ color: C.ink }} numberOfLines={3}>{plain(g.question.question_text)}</Text>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
-                {Object.entries(g.reasons || {}).map(([k, n]: any) => <Badge key={k} text={`${REASON[k] || k} ×${n}`} tint={k.includes('answer') || k.includes('key') ? 'rose' : 'amber'} />)}
-              </View>
-              <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 6 }}>{[d.subject_names?.[g.question.subject_id], `${g.reports.length} report${g.reports.length === 1 ? '' : 's'}`, (g.latest || '').slice(0, 10)].filter(Boolean).join(' · ')}</Text>
-            </Pressable>
-          ))}
-          {!groups.length ? <Blank icon="flag-outline" title={d.status === 'open' ? 'No open reports' : 'Nothing here'} text="When a student or the AI answer check reports a question, it shows here." /> : null}
-          <QSheet q={view?.question} onClose={() => setView(null)}
-            onEdit={() => { const x = view.question; setView(null); navigation.navigate('CbtQuestionEditor', { mock: { questionId: x.id } }); }}
-            extra={view ? (
-              <View style={{ marginTop: 10 }}>
-                {view.reports.map((r: any) => (
-                  <View key={r.id} style={{ paddingVertical: 6, borderTopWidth: 1, borderTopColor: C.line }}>
-                    <Text style={{ fontWeight: '600', color: C.ink }}>{REASON[r.reason] || r.reason}{r.student_id ? ` · ${d.students?.[r.student_id]?.name || 'a student'}` : ' · AI check'}</Text>
-                    {r.note ? <Text style={{ color: C.slate }}>{r.note}</Text> : null}
-                    <Text style={{ color: C.faint, fontSize: 11.5 }}>{(r.created_at || '').slice(0, 16).replace('T', ' ')}</Text>
+          {groups.map((g: any) => {
+            const q = g.question;
+            const passage = d.passages?.[q.id];
+            const src = d.sources?.[q.id];
+            const chips = [d.subject_names?.[q.subject_id], q.exam_body && `${q.exam_body}${q.exam_year ? ` ${q.exam_year}` : ''}`, q.topic, `#${q.id}`].filter(Boolean);
+            const theory = q.question_type === 'theory';
+            return (
+              <View key={q.id} style={[s.card, { paddingBottom: 12 }]}>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+                  {chips.map((c: string, i: number) => <Tag key={i} text={c} />)}
+                </View>
+                {passage ? (
+                  <Pressable onPress={() => setOpenPassage({ ...openPassage, [q.id]: !openPassage[q.id] })} style={{ marginBottom: 6 }}>
+                    <Text style={{ color: C.brand, fontWeight: '700' }}>{openPassage[q.id] ? '▾' : '▸'} {passage.title || 'Passage'}</Text>
+                    {openPassage[q.id] ? <Text style={{ color: C.slate, lineHeight: 20, marginTop: 4 }}>{plain(passage.body)}</Text> : null}
+                  </Pressable>
+                ) : null}
+                {canDrawMaths() ? (
+                  <MathList items={[{ id: q.id, num: '', html: q.question_text || '', image: figure(q.image_url), options: theory ? [] : opts(q) }]} flat={C.card} />
+                ) : (
+                  <>
+                    <Text style={{ color: C.ink, lineHeight: 21 }}>{plain(q.question_text)}</Text>
+                    {!theory ? opts(q).map((o) => (
+                      <View key={o.L} style={{ flexDirection: 'row', paddingVertical: 4, paddingHorizontal: 6, borderRadius: 8, marginTop: 2, backgroundColor: o.ok ? tbg('#dcfce7') : 'transparent' }}>
+                        <Text style={{ width: 22, fontWeight: '800', color: tfg(o.ok ? C.good : C.muted) }}>{o.L}</Text>
+                        <Text style={{ flex: 1, color: tfg(o.ok ? C.good : C.ink), fontWeight: o.ok ? '700' : '400' }}>{plain(o.html)}</Text>
+                      </View>
+                    )) : null}
+                  </>
+                )}
+                {q.explanation ? <Why q={q} /> : null}
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+                  {Object.entries(g.reasons || {}).map(([k, n]: any) => <Tag key={k} text={`${REASON[k] || k}${n > 1 ? ` ×${n}` : ''}`} bg={/answer|key|wrong/i.test(k) ? '#fee2e2' : '#fef3c7'} fg={/answer|key|wrong/i.test(k) ? '#b91c1c' : '#b45309'} bold />)}
+                </View>
+                {(g.reports || []).map((r: any) => (
+                  <View key={r.id} style={{ borderWidth: 1, borderColor: C.line, borderRadius: 10, padding: 9, marginTop: 8 }}>
+                    <Text style={{ color: C.muted, fontSize: 12 }}>{r.student_id ? (d.students?.[r.student_id]?.full_name || d.students?.[r.student_id]?.name || 'A student') : 'AI answer check'}{r.created_at ? ` · ${when(r.created_at)}` : ''}</Text>
+                    <Text style={{ color: C.ink, marginTop: 2, lineHeight: 19 }}>{plain(r.note) || REASON[r.reason] || r.reason}</Text>
                   </View>
                 ))}
-                {d.status === 'open' ? (
-                  <>
-                    <Button title="Mark as fixed" icon="checkmark" onPress={() => resolve(view, 'fixed')} style={{ marginTop: 10 }} />
-                    <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>
-                      <Button title="Needs a picture" icon="image-outline" kind="soft" style={{ flex: 1 }} onPress={() => resolve(view, 'needs_picture')} />
-                      <Button title="Dismiss" kind="ghost" style={{ flex: 1 }} onPress={() => resolve(view, 'dismissed')} />
-                    </View>
-                  </>
+                {edit ? (
+                  <View style={{ marginTop: 12 }}>
+                    <Button title="Edit question" icon="create-outline" onPress={() => navigation.navigate('CbtQuestionEditor', { mock: { questionId: q.id } })} />
+                    {open ? (
+                      <>
+                        <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+                          <Button title="Fixed" icon="checkmark" kind="soft" busy={busy === `${q.id}:fixed`} onPress={() => resolve(q, 'fixed')} style={{ flex: 1 }} />
+                          <Button title="Needs a picture" icon="image-outline" kind="ghost" busy={busy === `${q.id}:needs_picture`} onPress={() => resolve(q, 'needs_picture')} style={{ flex: 1.3 }} />
+                        </View>
+                        <Button title="Nothing wrong" icon="close" kind="ghost" busy={busy === `${q.id}:dismissed`} onPress={() => resolve(q, 'dismissed')} style={{ marginTop: 8 }} />
+                        {q.explanation_source === 'ai' ? (
+                          <Check label="Also remove the AI explanation when marking fixed" value={!keepAi[q.id]} onChange={(v) => setKeepAi({ ...keepAi, [q.id]: !v })} />
+                        ) : null}
+                      </>
+                    ) : null}
+                    {src ? <Button title="Source" icon="open-outline" kind="ghost" onPress={() => Linking.openURL(src)} style={{ marginTop: 8 }} /> : null}
+                  </View>
                 ) : null}
               </View>
-            ) : null} />
+            );
+          })}
+          {!groups.length ? <Blank icon="checkmark-circle-outline" title={open ? 'No reported questions waiting' : 'None here yet'} text="Students tap the flag on a question in their study page to report a wrong answer, a missing picture or a broken table. The AI answer check reports here too." /> : null}
         </>
       );
     }}</PageView>

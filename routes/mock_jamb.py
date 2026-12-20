@@ -4983,6 +4983,10 @@ def bank_reports():
                            subject_id=subject_id, subject_counts=sorted(((k, names.get(k, ''), v) for k, v in subj.items()),
                                                                        key=lambda x: x[1].lower()),
                            subject_names=names, students=students, src_link=mock_figures.source_link,
+                           # for the staff app, which can't call src_link or follow q.passage
+                           sources={g['question'].id: mock_figures.source_link(g['question'])[0] for g in groups},
+                           passages={g['question'].id: {'title': g['question'].passage.title, 'body': g['question'].passage.body}
+                                     for g in groups if g['question'].passage is not None},
                            index_url=url_for('mock_jamb.index'), bank_url=url_for('mock_jamb.bank'))
 
 

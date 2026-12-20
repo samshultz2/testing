@@ -35,6 +35,7 @@ function page(base: string) {
 *{box-sizing:border-box}html,body{margin:0;background:transparent;color:#0f172a;font:15px/1.55 -apple-system,system-ui,Roboto,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
 .q{background:#fff;border-radius:16px;padding:14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(15,23,42,.06);border:2px solid transparent}
 .q.picked{border-color:#4f46e5}
+.flat .q{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 0 2px;margin:0;border-radius:0}
 .h{display:flex;gap:8px}.n{font-weight:800;color:#4f46e5}.t{flex:1;min-width:0;overflow-wrap:anywhere}
 .box{width:20px;height:20px;border-radius:5px;border:2px solid #cbd5e1;flex:none;margin-top:2px}.picked .box{background:#4f46e5;border-color:#4f46e5}
 img{max-width:100%;max-height:220px;border-radius:8px;border:1px solid #e2e8f0;margin-top:8px;display:block}
@@ -61,11 +62,12 @@ function size(){post({type:'h',h:document.getElementById('root').getBoundingClie
 function typeset(){if(!window.__mj){size();return}var r=document.getElementById('root');MathJax.typesetClear&&MathJax.typesetClear([r]);
  MathJax.typesetPromise([r]).then(size,size)}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function bu(h){return String(h==null?'':h).replace(/\\[(\\/?)(b|u|i)\\]/g,'<$1$2>')}
 window.renderList=function(items,select){var h='';items.forEach(function(q){
- h+='<div class="q'+(q.picked?' picked':'')+'" data-id="'+q.id+'"'+(q.edge?' style="border-left:4px solid '+esc(q.edge)+'"':'')+'><div class="h">'+(select?'<div class="box"></div>':'')+'<span class="n">'+esc(q.num)+'</span><div class="t">'+q.html+'</div>'
+ h+='<div class="q'+(q.picked?' picked':'')+'" data-id="'+q.id+'"'+(q.edge?' style="border-left:4px solid '+esc(q.edge)+'"':'')+'><div class="h">'+(select?'<div class="box"></div>':'')+'<span class="n">'+esc(q.num)+'</span><div class="t">'+bu(q.html)+'</div>'
   +(q.badge?'<span class="b" style="background:'+esc(q.badge.bg)+';color:'+esc(q.badge.fg)+'">'+esc(q.badge.text)+'</span>':'')+'</div>';
  if(q.image){h+='<img src="'+esc(q.image)+'" alt="Figure">'}
- q.options.forEach(function(o){h+='<div class="o'+(o.ok?' ok':o.bad?' bad':'')+'"><span class="l">'+esc(o.L)+'</span><div class="t">'+o.html+'</div>'+(o.mark?'<span class="k">'+esc(o.mark)+'</span>':'')+'</div>'});
+ q.options.forEach(function(o){h+='<div class="o'+(o.ok?' ok':o.bad?' bad':'')+'"><span class="l">'+esc(o.L)+'</span><div class="t">'+bu(o.html)+'</div>'+(o.mark?'<span class="k">'+esc(o.mark)+'</span>':'')+'</div>'});
  if(q.note){h+='<div class="w">'+esc(q.note)+'</div>'}
  if(q.meta){h+='<div class="m">'+esc(q.meta)+'</div>'}h+='</div>'});
  var r=document.getElementById('root');r.innerHTML=h;
@@ -80,7 +82,8 @@ window.addEventListener('resize',size);
 /** A figure path from the website as a full address. */
 export function figure(url?: string | null) { return url ? (url.startsWith('http') ? url : getBaseUrl() + url) : null; }
 
-export default function MathList({ items, select, onTap }: { items: MathItem[]; select?: boolean; onTap?: (id: number) => void }) {
+export default function MathList({ items, select, onTap, flat }: { items: MathItem[]; select?: boolean; onTap?: (id: number) => void;
+  /** No card of its own, on this background colour: for a question shown inside another card. */ flat?: string }) {
   const base = getBaseUrl();
   const html = useMemo(() => page(base), [base]);
   const [h, setH] = useState(60);
@@ -88,7 +91,7 @@ export default function MathList({ items, select, onTap }: { items: MathItem[]; 
   const wv = useRef<any>(null);
   const frame = useRef<any>(null);
   const tap = useRef(onTap); tap.current = onTap;
-  const js = `window.renderList(${JSON.stringify(items)},${select ? 'true' : 'false'});true;`;
+  const js = `document.body.classList.toggle('flat',${flat ? 'true' : 'false'});document.documentElement.style.background=document.body.style.background=${JSON.stringify(flat || '')};window.renderList(${JSON.stringify(items)},${select ? 'true' : 'false'});true;`;
   const push = () => {
     if (!ready.current) return;
     if (Platform.OS === 'web') frame.current?.contentWindow?.eval?.(js);
