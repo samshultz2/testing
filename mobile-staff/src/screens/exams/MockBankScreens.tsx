@@ -1494,6 +1494,25 @@ export function MockReportsScreen({ navigation, route }: any) {
     setBusy('');
     if (r.ok) { notify(r.notes?.length ? 'info' : 'success', [r.message, ...(r.notes || [])].filter(Boolean).join(' ')); p.refresh(); } else notify('error', r.error);
   };
+  // Accept every AI answer on the list, a few at a time so it shows progress and can stop.
+  const [bulk, setBulk] = useState<{ done: number; total: number; sol: number; running: boolean; error?: string } | null>(null);
+  const stopBulk = useRef(false);
+  const acceptAll = async (ids: number[]) => {
+    if (!(await confirm(`Accept all ${ids.length} AI answers?`, 'Each becomes the correct answer, the AI writes “Why the answer is correct”, and the reports close as fixed. Look through them first: the AI can be wrong too. It goes a few at a time and you can stop it.', 'Accept all'))) return;
+    stopBulk.current = false;
+    const t = { done: 0, total: ids.length, sol: 0, running: true, error: undefined as string | undefined };
+    setBulk({ ...t });
+    for (let i = 0; i < ids.length && !stopBulk.current; i += 3) {
+      const r = await act(`${M}/bank/reports/accept-ai`, { question_ids: ids.slice(i, i + 3).join(',') });
+      if (!r.ok) { t.error = r.error; break; }
+      t.done += (r.accepted || []).length; t.sol += r.solutions || 0;
+      setBulk({ ...t });
+    }
+    t.running = false; setBulk({ ...t });
+    if (t.error) notify('error', t.error);
+    else notify('success', `${stopBulk.current ? 'Stopped. ' : ''}${t.done} answer${t.done === 1 ? '' : 's'} accepted, ${t.sol} solution${t.sol === 1 ? '' : 's'} written.`);
+    p.refresh();
+  };
   const when = (t?: string) => {
     if (!t) return '';
     const x = new Date(t.replace(' ', 'T'));
@@ -1513,6 +1532,34 @@ export function MockReportsScreen({ navigation, route }: any) {
           <Seg value={d.status} onChange={(v) => p.go({ status: v === 'open' ? '' : v, subject_id: '' })}
             options={[{ value: 'open', label: 'Waiting', count: nopen }, { value: 'fixed', label: 'Fixed', count: d.counts?.fixed || 0 }, { value: 'dismissed', label: 'Dismissed', count: d.counts?.dismissed || 0 }]} />
           {(d.subject_counts || []).length > 1 ? <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v })} items={[{ value: '', label: 'All subjects' }, ...d.subject_counts.map(([id, name, n]: any) => ({ value: id, label: name, count: n }))]} /> : null}
+          {(() => {
+            const pickIds = Object.keys(d.ai_picks || {}).map(Number);
+            if (!(edit && open && (pickIds.length || bulk))) return null;
+            return (
+              <View style={[s.card, { borderWidth: 1, borderColor: tbd('#c7d2fe'), backgroundColor: tbg('#f5f7ff') }]}>
+                {pickIds.length && !bulk?.running ? (
+                  <>
+                    <Text style={{ color: C.ink, lineHeight: 20 }}><Text style={{ fontWeight: '800' }}>{pickIds.length}</Text>{` question${pickIds.length === 1 ? '' : 's'} here ${pickIds.length === 1 ? 'has' : 'have'} an AI answer that differs from the key${d.subject_id ? ` in ${d.subject_names?.[d.subject_id] || 'this subject'}` : ''}.`}</Text>
+                    <Text style={{ color: C.muted, fontSize: 12.5, lineHeight: 18, marginTop: 4 }}>Each AI answer becomes the key, the AI writes “Why the answer is correct”, and the reports close as fixed. Look through them first: the AI can be wrong too.</Text>
+                    <Button title={`Accept all ${pickIds.length} AI answers`} icon="checkmark-done" disabled={!!busy} onPress={() => acceptAll(pickIds)} style={{ marginTop: 10 }} />
+                  </>
+                ) : null}
+                {bulk ? (
+                  <View style={{ marginTop: pickIds.length && !bulk.running ? 12 : 0 }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                      <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{bulk.running ? `Accepting… ${bulk.done} of ${bulk.total}` : bulk.error ? 'Stopped by an error' : `${bulk.done} accepted, ${bulk.sol} solution${bulk.sol === 1 ? '' : 's'} written`}</Text>
+                      {bulk.running ? <Button title="Stop" kind="ghost" onPress={() => { stopBulk.current = true; }} style={{ minHeight: 36 }} />
+                        : <Pressable onPress={() => setBulk(null)} hitSlop={10} accessibilityLabel="Close"><Icon name="close" size={20} color={C.muted} /></Pressable>}
+                    </View>
+                    <View style={{ height: 8, borderRadius: 999, backgroundColor: C.line, marginTop: 8, overflow: 'hidden' }}>
+                      <View style={{ width: `${bulk.total ? Math.round((bulk.done / bulk.total) * 100) : 0}%`, height: '100%', backgroundColor: C.brand, borderRadius: 999 }} />
+                    </View>
+                    {bulk.error ? <Text style={{ color: tfg(C.bad), fontSize: 12.5, marginTop: 6 }}>{bulk.error}</Text> : null}
+                  </View>
+                ) : null}
+              </View>
+            );
+          })()}
           {groups.map((g: any) => {
             const q = g.question;
             const passage = d.passages?.[q.id];

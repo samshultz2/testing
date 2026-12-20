@@ -5505,6 +5505,13 @@
 ]
 ],
 [
+"mock_jamb.bank_reports_accept_ai",
+"/mock-jamb/bank/reports/accept-ai",
+[
+"POST"
+]
+],
+[
 "mock_jamb.bank_retag",
 "/mock-jamb/bank/retag",
 [

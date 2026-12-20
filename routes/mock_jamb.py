@@ -5205,6 +5205,50 @@ def _accept_ai_answer(q):
     return redirect(back)
 
 
+@mock_jamb_bp.route('/bank/reports/accept-ai', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_reports_accept_ai():
+    """Accept the AI's answer for several reported questions at once (the
+    page sends a few at a time so it can show progress): each becomes the
+    key, the AI writes the solutions (one call per subject), and the reports
+    close as fixed. JSON."""
+    from models import QuestionReport
+    from utils import answer_ai, study_work
+    from flask import session as _sess
+    ids = [int(x) for x in (request.form.get('question_ids') or '').split(',') if x.strip().isdigit()][:6]
+    if not ids:
+        return jsonify(ok=False, error='No questions given.'), 400
+    rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(ids)).all()
+    reps = {}
+    for r in QuestionReport.query.filter(QuestionReport.question_id.in_(ids), QuestionReport.status == 'open').all():
+        reps.setdefault(r.question_id, []).append(r)
+    by_subject, skipped = {}, []
+    for q in rows:
+        pick = answer_ai.suggested(q, reps.get(q.id, []))
+        if pick:
+            by_subject.setdefault(q.subject_id, []).append((q, pick, answer_ai.key_of(q) or '?'))
+        else:
+            skipped.append(q.id)
+    accepted = []
+    for sid, items in by_subject.items():
+        subject = db.session.get(Subject, sid)
+        bodies = {q.exam_body for q, _, _ in items if q.exam_body}
+        res = answer_ai.accept_many([(q, p) for q, p, _ in items], subject.name if subject else '',
+                                    bodies.pop() if len(bodies) == 1 else 'JAMB')
+        for q, p, old in items:
+            wrote, why = res[q.id]
+            study_work.resolve_reports(q.id, 'fixed', by=_sess.get('user_id'))
+            accepted.append({'id': q.id, 'answer': p, 'old': old, 'solution': wrote, 'why': why})
+    db.session.commit()
+    if accepted:
+        from utils.audit import log_action
+        log_action('mock_jamb.bank_accept_ai_answer', detail='bulk: ' + ', '.join(
+            f"#{x['id']} {x['old']}->{x['answer']}" for x in accepted)[:480])
+    return jsonify(ok=True, accepted=accepted, skipped=skipped,
+                   solutions=sum(1 for x in accepted if x['solution']))
+
+
 @mock_jamb_bp.app_template_global('mj_reports_count')
 def _mj_reports_count():
     """Open question reports, for the bank's Reports tab badge."""

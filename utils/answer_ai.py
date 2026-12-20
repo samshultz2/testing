@@ -327,25 +327,37 @@ def suggested(q, reports=()):
 
 def accept(q, letter, subject_name, body='JAMB'):
     """Make ``letter`` the key and have the AI write "Why the answer is
-    correct" for it (worked out blind, as always: it is only kept when the AI
-    lands on the same answer). The old explanation argued for the old key,
-    so it goes either way. Returns (solution_written, note). The caller
-    commits and closes the reports."""
+    correct" for it (see ``accept_many``). Returns (solution_written, note)."""
+    return accept_many([(q, letter)], subject_name, body)[q.id]
+
+
+def accept_many(pairs, subject_name, body='JAMB'):
+    """Make each question's chosen letter its key and have the AI write "Why
+    the answer is correct" in one call (worked out blind, as always: a
+    solution is only kept when the AI lands on the same answer). The old
+    explanation argued for the old key, so it goes either way.
+    Returns {id: (solution_written, note)}. The caller commits and closes
+    the reports."""
     from models import local_now
-    q.correct_option = letter
-    q.explanation, q.explanation_source = None, None
-    q.ai_answer, q.ai_checked_at = letter, local_now()
-    q.ai_answer_check = 'agree'
+    now = local_now()
+    for q, letter in pairs:
+        q.correct_option = letter
+        q.explanation, q.explanation_source = None, None
+        q.ai_answer, q.ai_checked_at, q.ai_answer_check = letter, now, 'agree'
+    out = {}
     ok, cfg = config()
     if not ok:
-        return False, cfg
+        return {q.id: (False, cfg) for q, _ in pairs}
     try:
-        got = ask([q], subject_name, body, True, cfg, effort='high', timeout=90)
+        got = ask([q for q, _ in pairs], subject_name, body, True, cfg, effort='high', timeout=100)
     except Exception as exc:
-        return False, _friendly(exc)
-    r = got.get(q.id)
-    sol = (r or {}).get('solution', '')[:3000]
-    if answer_of(q, r) == letter and sol:
-        q.explanation, q.explanation_source = sol, 'ai'
-        return True, ''
-    return False, "the AI didn't land on the same answer this time, so no solution was written"
+        return {q.id: (False, _friendly(exc)) for q, _ in pairs}
+    for q, letter in pairs:
+        r = got.get(q.id)
+        sol = (r or {}).get('solution', '')[:3000]
+        if answer_of(q, r) == letter and sol:
+            q.explanation, q.explanation_source = sol, 'ai'
+            out[q.id] = (True, '')
+        else:
+            out[q.id] = (False, "the AI didn't land on the same answer this time, so no solution was written")
+    return out

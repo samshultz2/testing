@@ -24,6 +24,11 @@
 .qr-opts div.key{background:color-mix(in srgb,var(--success,#16a34a) 12%,transparent);font-weight:700}
 .qr-opts div.aipick{outline:2px dashed color-mix(in srgb,var(--primary) 55%,transparent);outline-offset:-2px}
 .qr-opts div.aipick::after{content:"AI";margin-left:auto;font-size:.68rem;font-weight:800;color:var(--primary)}
+.qr-bulk{display:grid;gap:.45rem;padding:.8rem 1rem;margin-bottom:1rem;border-radius:14px;background:color-mix(in srgb,var(--primary) 6%,var(--bg-card));border:1px solid color-mix(in srgb,var(--primary) 25%,var(--border-color))}
+.qr-bulk small{color:var(--text-muted);font-size:.8rem}
+.qr-bulk-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;font-size:.9rem}.qr-bulk-row>span,.qr-bulk-row>b{flex:1;min-width:200px}
+.qr-bulk-prog{display:grid;gap:.4rem}.qr-bulk-prog[hidden]{display:none}
+.qr-bulk-bar{height:7px;border-radius:9px;background:var(--gray-200,#e5e7eb);overflow:hidden}.qr-bulk-bar i{display:block;height:100%;width:0;background:var(--primary);transition:width .3s}
 .qr-accept{display:grid;gap:.3rem;margin:0 0 .5rem}.qr-accept small{color:var(--text-muted);font-size:.76rem}
 .qr-opts b{flex:none;width:1.2rem}
 .qr-why{margin-top:.6rem;font-size:.85rem;line-height:1.5;color:var(--text-secondary);border-left:3px solid var(--primary);padding-left:.6rem}
@@ -63,6 +68,20 @@
   </div>
 
   {% if groups %}
+  {% if can_edit and status == 'open' and ai_picks %}
+  <div class="qr-bulk" id="qrBulk" data-url="{{ url_for('mock_jamb.bank_reports_accept_ai') }}" data-ids="{{ ai_picks.keys()|join(',') }}">
+    <div class="qr-bulk-row">
+      <span><i class="fas fa-wand-magic-sparkles" aria-hidden="true" style="color:var(--primary)"></i>
+        <b>{{ ai_picks|length }}</b> question{{ '' if ai_picks|length == 1 else 's' }} here {{ 'has' if ai_picks|length == 1 else 'have' }} an AI answer that differs from the key{% if subject_id %} in {{ subject_names.get(subject_id, 'this subject') }}{% endif %}.</span>
+      <button type="button" class="rs-btn primary" id="qrBulkGo"><i class="fas fa-check-double" aria-hidden="true"></i> Accept all {{ ai_picks|length }} AI answers</button>
+    </div>
+    <small>Each AI answer becomes the key, the AI writes “Why the answer is correct”, and the reports close as fixed. Look through them first: the AI can be wrong too.</small>
+    <div class="qr-bulk-prog" id="qrBulkProg" hidden>
+      <div class="qr-bulk-row"><b id="qrBulkTxt">Starting…</b><button type="button" class="rs-btn ghost sm" id="qrBulkStop">Stop</button></div>
+      <div class="qr-bulk-bar"><i id="qrBulkBar"></i></div>
+    </div>
+  </div>
+  {% endif %}
   <div class="qr-list">
     {% for g in groups %}{% set q = g.question %}
     <article class="qr-item" id="q{{ q.id }}">
@@ -115,4 +134,44 @@
   {% endif %}
 </div>
 {% endblock %}
-{% block extra_js %}{% include "mock_jamb/_mathjax.html" %}{% endblock %}
+{% block extra_js %}{% include "mock_jamb/_mathjax.html" %}
+<script nonce="{{ csp_nonce }}">
+(function(){
+  // Accept every AI answer on this list, a few questions per request so it shows progress and can stop.
+  var box = document.getElementById('qrBulk'); if (!box) return;
+  var CSRF = (document.querySelector('meta[name=csrf-token]') || {}).content || '';
+  var go = document.getElementById('qrBulkGo'), stopB = document.getElementById('qrBulkStop'), stopped = false;
+  function $(id){ return document.getElementById(id); }
+  stopB.addEventListener('click', function(){ stopped = true; stopB.disabled = true; stopB.textContent = 'Stopping…'; });
+  go.addEventListener('click', function(){
+    var ids = box.getAttribute('data-ids').split(',').filter(Boolean);
+    if (!confirm('Accept the AI\u2019s answer for all ' + ids.length + ' questions? Each becomes the correct answer, the AI writes the solution, and the reports close. It goes a few at a time; you can stop it.')) return;
+    go.disabled = true; $('qrBulkProg').hidden = false;
+    var i = 0, done = 0, sol = 0, failed = '';
+    function show(msg){ $('qrBulkTxt').textContent = msg; $('qrBulkBar').style.width = Math.round(100 * i / ids.length) + '%'; }
+    function finish(){
+      show((stopped ? 'Stopped · ' : failed ? failed + ' · ' : 'Done · ') + done + ' accepted, ' + sol + ' solution' + (sol === 1 ? '' : 's') + ' written. Reloading…');
+      stopB.hidden = true; setTimeout(function(){ location.reload(); }, done ? 1500 : 4000);
+    }
+    function step(){
+      if (stopped || i >= ids.length) return finish();
+      var chunk = ids.slice(i, i + 3); i += chunk.length;
+      show('Accepting… ' + done + ' of ' + ids.length);
+      var fd = new FormData(); fd.append('_csrf_token', CSRF); fd.append('question_ids', chunk.join(','));
+      fetch(box.getAttribute('data-url'), {method: 'POST', body: fd, credentials: 'same-origin',
+          headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRFToken': CSRF}})
+        .then(function(r){ return r.json().catch(function(){ return {ok: false, error: 'The server answered with an error (' + r.status + ').'}; }); })
+        .catch(function(){ return {ok: false, error: 'Network problem.'}; })
+        .then(function(d){
+          if (!d.ok) { failed = d.error || 'Failed'; return finish(); }
+          (d.accepted || []).forEach(function(x){
+            done++; if (x.solution) sol++;
+            var a = document.getElementById('q' + x.id); if (a) a.style.opacity = '.45';
+          });
+          step();
+        });
+    }
+    step();
+  });
+})();
+</script>{% endblock %}

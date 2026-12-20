@@ -295,3 +295,27 @@ def test_suggestion_from_the_why_explainer_note(app):
     rep = NS(student_id=None, reason='wrong_answer', note='AI check: the answer looks like D, not B. Because…')
     assert suggested(q, [rep]) == 'D'
     assert suggested(q, [NS(student_id=5, reason='wrong_answer', note='looks like D')]) == ''
+
+
+def test_accept_all_ai_answers_in_bulk(app, monkeypatch):
+    from models import db, MockJAMBQuestion, QuestionReport
+    sid, ids = _seed(app, 3)
+    calls = []
+
+    def ans(r, sol):
+        return {'answer': 'C', 'confident': True, 'solution': 'Step 1: count on.\nSo the answer is 3.'}
+    _fake(monkeypatch, ans, seen=calls)
+    c = _admin(app)
+    _post(c, question_ids=','.join(map(str, ids[:2])))              # two disputed: AI says C
+    page = c.get('/mock-jamb/bank/reports?subject_id=%d' % sid).get_data(as_text=True)
+    assert 'Accept all 2 AI answers' in page
+    calls.clear()
+    j = c.post('/mock-jamb/bank/reports/accept-ai', data={'_csrf_token': _csrf(c), 'question_ids': ','.join(map(str, ids))}).get_json()
+    assert j['ok'] and sorted(x['id'] for x in j['accepted']) == sorted(ids[:2]) and j['skipped'] == [ids[2]]
+    assert j['solutions'] == 2 and sorted(calls) == sorted(ids[:2])  # one call for the subject, the third never sent
+    with app.app_context():
+        for i in ids[:2]:
+            q = db.session.get(MockJAMBQuestion, i)
+            assert q.correct_option == 'C' and q.explanation_source == 'ai'
+            assert QuestionReport.query.filter_by(question_id=i, status='open').count() == 0
+        assert db.session.get(MockJAMBQuestion, ids[2]).correct_option == 'A'
