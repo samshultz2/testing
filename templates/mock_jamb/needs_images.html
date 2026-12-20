@@ -94,6 +94,7 @@
 .ni-toast.bad{background:var(--danger)}
 .ni-toast.warn{background:#b45309}
 .ni-pager{display:flex;gap:.5rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:.6rem 0}
+.ni-pager.top{padding:0 0 .6rem}
 .ni-pane{display:none}
 
 /* ---------- desktop: list + detail workspace ---------- */
@@ -236,6 +237,13 @@
   {% endif %}
 
   <div class="ni-work">
+  {% if pagination and pagination.pages > 1 %}
+  <nav class="ni-pager top" aria-label="Pages" data-part="pagertop">
+    {% if pagination.has_prev %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank_needs_images', page=pagination.prev_num, **args) }}" aria-label="Previous page"><i class="fas fa-chevron-left" aria-hidden="true"></i></a>{% endif %}
+    <span class="rs-muted" style="font-size:.84rem">Showing {{ (pagination.page - 1) * pagination.per_page + 1 }}–{{ (pagination.page - 1) * pagination.per_page + questions|length }} of {{ pagination.total }} · page {{ pagination.page }} of {{ pagination.pages }}</span>
+    {% if pagination.has_next %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank_needs_images', page=pagination.next_num, **args) }}" aria-label="Next page"><i class="fas fa-chevron-right" aria-hidden="true"></i></a>{% endif %}
+  </nav>
+  {% endif %}
   <div class="ni-list" id="niList" role="list">
   {% for q in questions %}
   {% set n = (pagination.page - 1) * pagination.per_page + loop.index %}
@@ -503,7 +511,7 @@
                 var h = document.querySelector('.rs-head-t p'), h2 = doc.querySelector('.rs-head-t p');
                 if (h && h2) h.textContent = h2.textContent;
                 if (opts.partsOnly) {
-                    ['tiles', 'chips', 'pager', 'external', 'matching'].forEach(function(k){
+                    ['tiles', 'chips', 'pager', 'pagertop', 'external', 'matching'].forEach(function(k){
                         var a = box.querySelector('[data-part="' + k + '"]'), b = fresh.querySelector('[data-part="' + k + '"]');
                         if (a && b) a.replaceWith(b); else if (a && !b) a.remove();
                     });
@@ -559,7 +567,7 @@
         var u = new URL(a.href, location.href);
         if (u.origin !== location.origin || u.pathname !== BASE) return;
         e.preventDefault();
-        load(u.pathname + u.search, {push: true, scroll: !!a.closest('[data-part="pager"]')});
+        load(u.pathname + u.search, {push: true, scroll: !!a.closest('[data-part="pager"], [data-part="pagertop"]')});
     });
     window.addEventListener('popstate', function(){ load(location.pathname + location.search, {}); });
 

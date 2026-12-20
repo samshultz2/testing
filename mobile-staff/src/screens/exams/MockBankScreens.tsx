@@ -1368,6 +1368,18 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
               </Text>
             ) : null}
           </Pressable>
+          {(pg.pages || 1) > 1 ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
+              <Pressable disabled={pg.page <= 1} onPress={() => p.go({ page: pg.page - 1 })} hitSlop={8} accessibilityLabel="Previous page"
+                style={{ padding: 8, borderRadius: 10, borderWidth: 1, borderColor: C.line, opacity: pg.page <= 1 ? 0.35 : 1 }}>
+                <Icon name="chevron-back" size={18} color={C.ink} /></Pressable>
+              <Text style={{ flex: 1, textAlign: 'center', color: C.slate, fontSize: 13 }}>
+                {`${(pg.page - 1) * (d.per_page || 20) + 1}–${(pg.page - 1) * (d.per_page || 20) + qs.length} of ${pg.total} · page ${pg.page} of ${pg.pages}`}</Text>
+              <Pressable disabled={pg.page >= pg.pages} onPress={() => p.go({ page: pg.page + 1 })} hitSlop={8} accessibilityLabel="Next page"
+                style={{ padding: 8, borderRadius: 10, borderWidth: 1, borderColor: C.line, opacity: pg.page >= pg.pages ? 0.35 : 1 }}>
+                <Icon name="chevron-forward" size={18} color={C.ink} /></Pressable>
+            </View>
+          ) : null}
           {sel ? (
             <Pressable onPress={() => setSel(sel.length === ids.length ? [] : ids)} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
               <Icon name={sel.length === ids.length && ids.length ? 'checkbox' : 'square-outline'} size={22} color={C.brand} style={{ marginRight: 8 }} />
