@@ -120,18 +120,18 @@ const TONE = { good: '#059669', mid: '#b45309', bad: '#dc2626', '': C.ink } as c
 export const toneColor = (t: string) => (TONE as any)[t] || C.ink;
 
 /** Two-column stat tiles. */
-export function Tiles({ items }: { items: ({ label: string; value: any; unit?: string; sub?: string; tone?: string } | false | null | undefined)[] }) {
+export function Tiles({ items }: { items: ({ label: string; value: any; unit?: string; sub?: string; tone?: string; onPress?: () => void } | false | null | undefined)[] }) {
   const list = items.filter(Boolean) as any[];
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
-      {list.map((t, i) => (
-        <View key={i} style={[s.card, { width: '48.5%', padding: 14, marginBottom: 10 }]}>
+      {list.map((t, i) => { const Box: any = t.onPress ? Pressable : View; return (
+        <Box key={i} onPress={t.onPress} accessibilityRole={t.onPress ? 'button' : undefined} style={[s.card, { width: '48.5%', padding: 14, marginBottom: 10 }]}>
           <Text style={{ fontSize: 12.5, color: C.muted }} numberOfLines={1}>{t.label}</Text>
           <Text style={{ fontFamily: F.head, fontSize: 22, color: tfg(toneColor(t.tone || '')), marginTop: 4 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
             {fitValue(t.value) ?? '–'}{t.unit ? <Text style={{ fontSize: 14, color: C.muted }}>{t.unit}</Text> : null}</Text>
           {t.sub ? <Text style={{ fontSize: 12, color: C.muted, marginTop: 2 }} numberOfLines={2}>{t.sub}</Text> : null}
-        </View>
-      ))}
+        </Box>
+      ); })}
     </View>
   );
 }

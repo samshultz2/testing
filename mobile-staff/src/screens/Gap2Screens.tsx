@@ -33,6 +33,41 @@ function Bar({ value, color = C.brand }: { value: number; color?: string }) {
 
 /* ───────────────────────── Mock JAMB study area ───────────────────────── */
 
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+/** '2026-12-18' as "18 Dec 2026" (long) or "Fri 18 Dec". */
+function niceDate(iso?: string | null, withDay = false) {
+  if (!iso) return '';
+  const [y, m, dd] = String(iso).slice(0, 10).split('-').map(Number);
+  if (!y || !m || !dd) return String(iso);
+  const dt = new Date(y, m - 1, dd);
+  return withDay ? `${DAY[dt.getDay()]} ${dd} ${MON[m - 1]}` : `${dd} ${MON[m - 1]} ${y}`;
+}
+
+/** A website-style card: an icon and a title, then its body. */
+function SaCard({ icon, title, right, children }: { icon: any; title: string; right?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <View style={[s.card, { marginTop: 12 }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
+        <Icon name={icon} size={18} color={C.brand} style={{ marginRight: 8 }} />
+        <Text style={{ flex: 1, color: C.ink, fontWeight: '800', fontSize: 16 }}>{title}</Text>
+        {right}
+      </View>
+      {children}
+    </View>
+  );
+}
+
+function SetRow({ title, sub, pill, first, children }: { title: string; sub: string; pill?: React.ReactNode; first?: boolean; children?: React.ReactNode }) {
+  return (
+    <View style={{ paddingVertical: first ? 0 : 12, paddingBottom: 12, borderTopWidth: first ? 0 : 1, borderTopColor: C.line }}>
+      <Text style={{ color: C.ink, fontWeight: '700' }}>{title}{pill}</Text>
+      <Text style={{ color: C.muted, fontSize: 12.5, lineHeight: 18, marginTop: 3 }}>{sub}</Text>
+      {children}
+    </View>
+  );
+}
+
 /** Study work set for classes, repeated questions, JAMB novels and the
  *  students' study page settings. */
 export function StudyAdminScreen({ navigation, route }: any) {
@@ -75,47 +110,46 @@ export function StudyAdminScreen({ navigation, route }: any) {
           {banner}
           <Tiles items={[
             { label: 'Study work set', value: works.length, sub: `${open} still open` },
-            { label: 'Questions reported', value: d.reports_open || 0, tone: d.reports_open ? 'bad' : 'good', sub: d.reports_open ? 'waiting for a check' : 'nothing waiting' },
-            { label: 'JAMB date', value: d.exam_date || 'Not set', sub: days != null && days >= 0 ? `${days} days to go` : 'students see a countdown' },
-            { label: 'AI explanations', value: d.ai_enabled && d.ai_ready ? 'On' : 'Off', sub: d.ai_enabled && !d.ai_ready ? 'needs an API key' : undefined },
+            { label: 'Questions reported', value: d.reports_open || 0, tone: d.reports_open ? 'bad' : 'good', sub: d.reports_open ? 'waiting for a check' : 'nothing waiting',
+              onPress: () => navigation.push('MockReports', { url: '/mock-jamb/bank/reports' }) },
+            { label: 'JAMB date', value: d.exam_date ? niceDate(d.exam_date) : 'Not set', sub: days != null && days >= 0 ? `${days} days to go` : 'students see a countdown' },
+            { label: 'AI explanations', value: d.ai_enabled && d.ai_ready ? 'On' : 'Off', sub: d.ai_enabled && d.ai_ready ? 'saved once, reused' : d.ai_enabled ? 'needs an API key' : 'turn on below' },
           ]} />
 
-          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4, marginBottom: 8 }}>
-            <Text style={[s.section, { flex: 1, marginTop: 0, marginBottom: 0 }]}>STUDY WORK</Text>
-            {edit && Object.keys(d.subjects || {}).length ? <Button title="Set work" icon="add" kind="soft" onPress={newWork} /> : null}
-          </View>
-          {!works.length ? <Blank icon="list-outline" title="No study work yet" text="Pick a subject, topic and class: every student in the class gets the same questions on their study page, and you see who finished." /> : works.map((x) => {
-            const late = x.due_date && x.due_date < today();
-            return (
-              <Pressable key={x.id} onPress={() => navigation.push('StudyWork', { url: `/mock-jamb/study/work/${x.id}`, name: x.title })} style={s.card}>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{x.title || x.name}</Text>
-                  <Text style={{ color: C.ink, fontWeight: '800' }}>{x.finished}/{x.class_size} <Text style={{ color: C.muted, fontWeight: '400', fontSize: 12 }}>finished</Text></Text>
-                </View>
-                <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>
-                  {[x.subject_name, `${(d.cls_names || {})[x.class_id] || ''}${x.arm_id ? ' ' + ((d.arm_names || {})[x.arm_id] || '') : ''}`, `${x.total} questions`].filter(Boolean).join(' · ')}
-                  {x.due_date ? <Text style={{ color: tfg(late ? C.bad : C.muted) }}> · due {x.due_date}</Text> : null}
-                </Text>
-                <Bar value={pct(x.finished, x.class_size)} />
-              </Pressable>
-            );
-          })}
+          <SaCard icon="list-outline" title="Study work"
+            right={edit && Object.keys(d.subjects || {}).length ? <Button title="Set work" icon="add" kind="soft" onPress={newWork} style={{ minHeight: 38 }} /> : undefined}>
+            {!works.length ? <Text style={{ color: C.muted, lineHeight: 20 }}>{Object.keys(d.subjects || {}).length ? 'No study work yet. Tap “Set work” and pick a subject, topic and class: every student in the class gets the same questions on their study page, and you see who finished and which topics the class found hardest.' : 'There are no objective questions in the bank yet.'}</Text> : works.map((x, i) => {
+              const late = x.due_date && x.due_date < today();
+              return (
+                <Pressable key={x.id} onPress={() => navigation.push('StudyWork', { url: `/mock-jamb/study/work/${x.id}`, name: x.title })}
+                  style={{ paddingVertical: 11, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }} numberOfLines={1}>{x.title || x.name}</Text>
+                    <Text style={{ color: C.ink, fontWeight: '800' }}>{x.finished}/{x.class_size} <Text style={{ color: C.muted, fontWeight: '400', fontSize: 12 }}>finished</Text></Text>
+                  </View>
+                  <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>
+                    {[x.subject_name, `${(d.cls_names || {})[x.class_id] || ''}${x.arm_id ? ' ' + ((d.arm_names || {})[x.arm_id] || '') : ''}`, `${x.total} questions`].filter(Boolean).join(' · ')}
+                    {x.due_date ? <Text style={{ color: tfg(late ? C.bad : C.muted) }}> · due {niceDate(x.due_date, true)}</Text> : null}
+                  </Text>
+                  <Bar value={pct(x.finished, x.class_size)} />
+                </Pressable>
+              );
+            })}
+          </SaCard>
 
-          <Text style={s.section}>REPEATED QUESTIONS</Text>
-          <View style={s.card}>
-            <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>Finds past questions asked in more than one paper (word for word or reworded), so students see what examiners keep coming back to.</Text>
-            {(d.rep_subjects || []).map(([name, n]: any) => <Line key={name} title={name} right={<Text style={{ color: C.muted }}>{n} repeated</Text>} />)}
+          <SaCard icon="repeat-outline" title="Repeated questions">
+            <Text style={{ color: C.muted, fontSize: 12.5, lineHeight: 18, marginBottom: 8 }}>Finds past questions asked in more than one paper — word for word or reworded — and groups them, so students can see what examiners keep coming back to (Study → a subject → Repeated questions). Run it again after downloading new questions.</Text>
+            {(d.rep_subjects || []).map(([name, n]: any) => <Line key={name} title={name} right={<Text style={{ color: C.ink, fontWeight: '700' }}>{n} repeated question{n === 1 ? '' : 's'}</Text>} />)}
             {d.rep_job && ['queued', 'running'].includes(d.rep_job.status) ? <Text style={{ color: C.brand, marginTop: 6 }}>{d.rep_job.message || 'Working…'}</Text>
               : d.rep_job?.finished_at ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 6 }}>Last run {String(d.rep_job.finished_at).slice(0, 16).replace('T', ' ')}{d.rep_job.status === 'failed' ? ` — failed: ${d.rep_job.message}` : ''}</Text> : null}
-            {edit ? <Button title={(d.rep_subjects || []).length ? 'Find them again' : 'Find repeated questions'} icon="search" kind="soft" style={{ marginTop: 10 }}
+            {edit ? <Button title={(d.rep_subjects || []).length ? 'Find repeated questions again' : 'Find repeated questions'} icon="search" style={{ marginTop: 10 }}
               disabled={d.rep_job && ['queued', 'running'].includes(d.rep_job.status)} onPress={() => run('/mock-jamb/study/repeats', {})} /> : null}
-          </View>
+          </SaCard>
 
-          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 16, marginBottom: 8 }}>
-            <Text style={[s.section, { flex: 1, marginTop: 0, marginBottom: 0 }]}>JAMB NOVELS</Text>
-            {edit ? <Button title="Add novel" icon="add" kind="soft" onPress={() => setNov({ title: '', author: '', first: '', last: '', characters: '' })} /> : null}
-          </View>
-          <View style={s.card}>
+          <SaCard icon="book-outline" title="JAMB novels"
+            right={edit ? <Button title="Add" icon="add" kind="soft" onPress={() => setNov({ title: '', author: '', first: '', last: '', characters: '' })} style={{ minHeight: 38 }} /> : undefined}>
+            <Text style={{ color: C.muted, fontSize: 12.5, lineHeight: 18 }}>When JAMB names a new recommended text, add it here. It becomes the novel for those UTME years everywhere: students' Novel practice, new mock papers, and tagging of downloaded questions. The main characters' names help recognise questions about the book.</Text>
+            <Button title="PDF, chapters & practice questions" icon="library-outline" kind="ghost" onPress={() => navigation.push('MockNovels', { url: '/mock-jamb/novels' })} style={{ marginTop: 8, marginBottom: 4, minHeight: 40 }} />
             {(d.novel_list || []).map((n: any, i: number) => {
               const mine = (d.novel_custom || []).includes((n.title || '').toLowerCase());
               return (
@@ -125,21 +159,40 @@ export function StudyAdminScreen({ navigation, route }: any) {
                     <Icon name="trash-outline" size={18} color={C.bad} /></Pressable> : undefined} />
               );
             })}
-          </View>
+          </SaCard>
 
-          <Text style={s.section}>STUDY PAGE SETTINGS</Text>
           {set ? (
-            <View style={s.card}>
-              <DateParts label="JAMB exam date" value={set.exam_date} onChange={(v: string) => setSet({ ...set, exam_date: v })} fromYear={new Date().getFullYear()} toYear={new Date().getFullYear() + 2} />
-              <Text style={{ color: C.muted, fontSize: 12, marginBottom: 8 }}>Students see a countdown, and their daily mix grows in the last 60 and 30 days.</Text>
-              <Select label="Novel to study" value={set.novel} blank={`Automatic${d.novel_auto ? ` (now ${String(d.novel_auto).split(' — ')[0]})` : ''}`}
-                options={(d.novel_titles || []).map(([t, n]: any) => ({ value: t, label: `${String(t).split(' — ')[0]} (${n})` }))} onChange={(v) => setSet({ ...set, novel: v })} />
-              <Check label="Weekly class leaderboard" sub="Ranks each class by effort this week, not marks. Names show as first name and initial." value={set.leaderboard} onChange={(v) => setSet({ ...set, leaderboard: v })} />
-              <Check label={'AI "why?" explanations'} sub={`Written once by Claude for each question and saved for every student.${d.ai_enabled && !d.ai_ready ? ' Needs the Anthropic API key in Settings.' : ''}`} value={set.ai} onChange={(v) => setSet({ ...set, ai: v })} />
-              {set.ai ? <Select label="Model for explanations" value={set.ai_model} options={(d.ai_models || []).map(([k, l]: any) => ({ value: k, label: l }))} onChange={(v) => setSet({ ...set, ai_model: v })} /> : null}
-              <Check label="Weekly summary to parents" sub="Every Sunday: days studied, questions answered, accuracy, weakest subject. Needs email sending set up." value={set.parent_weekly} onChange={(v) => setSet({ ...set, parent_weekly: v })} />
+            <SaCard icon="options-outline" title="Study page settings">
+              <View pointerEvents={edit ? 'auto' : 'none'} style={{ opacity: edit ? 1 : 0.6 }}>
+                <SetRow first title="JAMB exam date" sub="Students see a countdown with how many weak topics they have left, and their Daily mix grows to 4 questions a subject in the last 60 days and 5 in the last 30.">
+                  <DateParts label="" value={set.exam_date} onChange={(v: string) => setSet({ ...set, exam_date: v })} fromYear={new Date().getFullYear()} toYear={new Date().getFullYear() + 2} />
+                </SetRow>
+                <SetRow title="Novel to study" sub={`The JAMB recommended novel students practise from their study page. Automatic picks the text JAMB set for the coming UTME${d.novel_auto ? ` (now: ${String(d.novel_auto).split(' — ')[0]})` : ''}.`}>
+                  <Select label="" value={set.novel} blank="Automatic"
+                    options={(d.novel_titles || []).map(([t, n]: any) => ({ value: t, label: `${String(t).split(' — ')[0]} (${n})` }))} onChange={(v) => setSet({ ...set, novel: v })} />
+                </SetRow>
+                <View style={{ borderTopWidth: 1, borderTopColor: C.line, paddingTop: 4 }}>
+                  <Check label="Weekly class leaderboard" sub="Ranks each class by effort this week (1 point a question, 5 a finished Daily mix), not by marks, so weaker students aren't put off. Names show as first name and initial. Off by default." value={set.leaderboard} onChange={(v) => setSet({ ...set, leaderboard: v })} />
+                </View>
+                <View style={{ borderTopWidth: 1, borderTopColor: C.line, paddingTop: 4 }}>
+                  {d.ai_enabled ? (
+                    <View style={{ flexDirection: 'row', marginTop: 8 }}>
+                      <Text style={{ fontSize: 11.5, fontWeight: '800', borderRadius: 6, paddingHorizontal: 7, paddingVertical: 2, overflow: 'hidden',
+                        backgroundColor: tbg(d.ai_ready ? '#dcfce7' : '#fef3c7'), color: tfg(d.ai_ready ? '#15803d' : '#b45309') }}>
+                        {d.ai_ready ? 'working' : d.ai_installed ? 'no API key' : 'package missing'}</Text>
+                    </View>
+                  ) : null}
+                  <Check label={'AI "why?" explanations'} sub="After answering, a student can ask why the key is right. Each explanation is written once by Claude and saved for every student, so you pay once per question (a student can ask for at most 30 new ones a day). If the AI thinks the marked answer is wrong it doesn't explain: it reports the question to you instead. Uses the Anthropic API key from Settings (the one used for OCR and tagging)." value={set.ai} onChange={(v) => setSet({ ...set, ai: v })} />
+                </View>
+                <SetRow title="Model for explanations" sub="Opus writes the clearest explanations; Haiku costs the least. The AI answer check in the question bank uses it too.">
+                  <Select label="" value={set.ai_model} options={(d.ai_models || []).map(([k, l]: any) => ({ value: k, label: l }))} onChange={(v) => setSet({ ...set, ai_model: v })} />
+                </SetRow>
+                <View style={{ borderTopWidth: 1, borderTopColor: C.line, paddingTop: 4 }}>
+                  <Check label="Weekly summary to parents" sub="Every Sunday, parents with an email address get their child's week: days studied, questions answered, accuracy, weakest subject and projected JAMB score. Parents also see this in the parent portal. Needs email sending set up." value={set.parent_weekly} onChange={(v) => setSet({ ...set, parent_weekly: v })} />
+                </View>
+              </View>
               {edit ? <Button title="Save settings" icon="checkmark" style={{ marginTop: 8 }} onPress={saveSettings} /> : null}
-            </View>
+            </SaCard>
           ) : null}
 
           <Sheet open={!!w} title="Set study work" onClose={() => setW(null)}>
