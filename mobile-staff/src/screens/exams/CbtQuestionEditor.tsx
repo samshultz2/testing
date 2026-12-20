@@ -5,7 +5,7 @@ import { postForm } from '../../site';
 import { getWebView } from '../../webview';
 import { Blank } from '../../kit';
 import { Button, C, Text } from '../../ui';
-import { tbg, tfg, tbd } from '../../theme';
+import { DARK, tbg, tfg, tbd } from '../../theme';
 
 const B = '/cbt';
 
@@ -27,6 +27,7 @@ export function CbtQuestionEditorScreen({ navigation, route }: any) {
   const q = new URLSearchParams(mock ? (mock.questionId ? { mock_question_id: String(mock.questionId) }
     : { mock: '1', subject_id: String(mock.subjectId || ''), section: mock.section || '', passage_id: mock.passageId ? String(mock.passageId) : '', exam_body: mock.examBody || '', exam_year: mock.examYear || '', topic: topic || '' })
     : questionId ? { question_id: String(questionId) } : bank ? { bank: '1', subject_id: String(bankSubjectId || ''), topic: topic || '' } : { exam_id: String(examId), topic: topic || '', subtopic: subtopic || '', marks: marks || '' });
+  if (DARK) q.set('theme', 'dark');   // the page then uses the app's dark colours
   const uri = `${getBaseUrl()}/api/v1/staff/cbt/question-editor?${q.toString()}`;
   const base = getBaseUrl();
   const call = (fn: string, ...a: any[]) => wv.current?.injectJavaScript(`window.${fn} && window.${fn}(${a.map((x) => JSON.stringify(x)).join(',')});true;`);
@@ -48,6 +49,7 @@ export function CbtQuestionEditorScreen({ navigation, route }: any) {
         </Blank>
       ) : (
         <WebView key={key} ref={wv} source={{ uri, headers: authHeaders() }}
+          style={{ backgroundColor: DARK ? '#0b1220' : '#f1f5f9' }}
           originWhitelist={[base + '*']} javaScriptEnabled domStorageEnabled setSupportMultipleWindows={false}
           allowFileAccess={false} mediaPlaybackRequiresUserAction keyboardDisplayRequiresUserAction={false}
           startInLoadingState renderLoading={() => (

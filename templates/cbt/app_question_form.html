@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+{% set dark = request.args.get('theme') == 'dark' %}<html lang="en"{% if dark %} class="dark" data-theme="dark"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -10,6 +10,7 @@
    not posted from here — on save the values go to the app, which sends them
    through the website's add / edit question view. #}
 <link rel="stylesheet" href="/static/vendor/fontawesome/css/all.min.css">
+{% if dark %}<meta name="color-scheme" content="dark">{% endif %}
 <style>
 :root{--primary:#4f46e5;--primary-light:#eef2ff;--primary-alpha:rgba(79,70,229,.14);--success:#16a34a;--success-light:#dcfce7;--danger:#dc2626;
   --border-color:#e2e8f0;--bg-card:#fff;--text-primary:#0f172a;--text-muted:#64748b;--gray-50:#f8fafc;--gray-100:#f1f5f9;--radius-md:10px}
@@ -50,6 +51,38 @@ textarea.form-control{min-height:7rem;resize:vertical}
 .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
 .btn-secondary{background:#f1f5f9}
 .mr-sheet-del{color:var(--danger)}
+/* Dark mode, in the app's own dark colours (the app adds ?theme=dark). The
+   formula toolbar, visual editor and preview read these variables too. */
+html.dark{--primary:#818cf8;--primary-light:#1e2447;--primary-alpha:rgba(129,140,248,.22);--success:#34d399;--success-light:rgba(52,211,153,.16);
+  --danger:#f87171;--border-color:#26324a;--border-light:#26324a;--bg-card:#151e2e;--text-primary:#e2e8f0;--text-secondary:#cbd5e1;
+  --text-muted:#9aa8bc;--gray-50:#111a29;--gray-100:#1b2638;color-scheme:dark}
+html.dark,html.dark body{background:#0b1220;color:var(--text-primary)}
+html.dark .card{background:var(--bg-card);box-shadow:none;border:1px solid var(--border-color)}
+html.dark .form-label{color:var(--text-secondary)}
+html.dark .form-control{background-color:#0f1828;color:var(--text-primary)}
+html.dark select.form-control{background-image:linear-gradient(45deg,transparent 50%,#9aa8bc 50%),linear-gradient(135deg,#9aa8bc 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+html.dark select.form-control:disabled{background-color:#111a29;color:#64748b}
+html.dark .form-control::placeholder{color:#64748b}
+html.dark .aq-letter{background:#0f1828;color:var(--text-muted)}
+html.dark .aq-correct input:checked + .aq-letter{background:#059669;border-color:#059669;color:#fff}
+html.dark .fig{border-color:#334155}
+html.dark .fig img{background:#fff;border-color:var(--border-color)}
+html.dark .pick{background:#151d38;border-color:#4f5bd5;color:#a5b4fc}
+html.dark .warn{background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.35);color:#fbbf24}
+html.dark .bar{background:#0f1828;border-top-color:var(--border-color)}
+html.dark .bar button{background:#4f46e5}
+html.dark .msg.ok{background:#064e3b;color:#a7f3d0}html.dark .msg.bad{background:#7f1d1d;color:#fecaca}
+html.dark .btn{background:#1b2638;color:var(--text-primary);border-color:var(--border-color)}
+html.dark .btn-primary{background:#4f46e5;border-color:#4f46e5;color:#fff}
+html.dark .btn-secondary{background:#1b2638}
+html.dark .mx-kind[aria-pressed="true"]{background:#4f46e5;border-color:#4f46e5}
+html.dark [data-mx-active]{box-shadow:0 0 0 3px rgba(129,140,248,.25)}
+html.dark .mr-edit,html.dark .mr-edit math-field,html.dark .mr-sheet-field math-field,html.dark .mx-btn{color:var(--text-primary)}
+html.dark math-field{--text-color:#e2e8f0;--caret-color:#a5b4fc;--selection-background-color:rgba(129,140,248,.3);--placeholder-color:#9aa8bc;color:#e2e8f0}
+html.dark .mr-sheet{background:rgba(0,0,0,.6)}
+html.dark .mr-sheet-card{box-shadow:0 12px 32px rgba(0,0,0,.6);border:1px solid var(--border-color)}
+html.dark .mxp img{background:#fff}
+html.dark a{color:#a5b4fc}
 </style>
 </head>
 <body>
