@@ -57,12 +57,13 @@ function Pager({ page, pages, go }: { page: number; pages: number; go: (n: numbe
 const opts = (q: any) => LETTERS.filter((L) => q['option_' + L]).map((L) => ({ L: L.toUpperCase(), html: q['option_' + L], ok: (q.correct_option || '').toUpperCase() === L.toUpperCase() }));
 
 /** Questions as cards: drawn with their maths where the app can, else as plain text. */
-function QList({ qs, start = 0, sel, onTap, meta }: { qs: any[]; start?: number; sel?: number[] | null; onTap: (id: number) => void; meta: (q: any) => string }) {
+function QList({ qs, start = 0, sel, onTap, meta, badge }: { qs: any[]; start?: number; sel?: number[] | null; onTap: (id: number) => void; meta: (q: any) => string;
+  badge?: (q: any) => { text: string; bg: string; fg: string } | undefined }) {
   if (!qs.length) return null;
   if (canDrawMaths()) {
     return <MathList select={!!sel} onTap={onTap} items={qs.map((q, i) => ({
       id: q.id, num: `${start + i + 1}.`, html: q.question_text || '', picked: !!sel?.includes(q.id), image: figure(q.image_url),
-      edge: q.needs_image ? '#d97706' : undefined, options: opts(q), meta: meta(q),
+      edge: q.needs_image ? '#d97706' : undefined, options: opts(q), meta: meta(q), badge: badge?.(q),
     }))} />;
   }
   return (
@@ -76,7 +77,7 @@ function QList({ qs, start = 0, sel, onTap, meta }: { qs: any[]; start?: number;
             <View style={{ flex: 1 }}>
               <Text style={{ color: C.ink }}>{plain(q.question_text)}</Text>
               {opts(q).map((o) => <Text key={o.L} style={{ color: tfg(o.ok ? C.good : C.slate), fontWeight: o.ok ? '700' : '400', marginTop: 2 }}>{o.L}. {plain(o.html)}</Text>)}
-              <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 4 }}>{meta(q)}</Text>
+              <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 4 }}>{[badge?.(q)?.text, meta(q)].filter(Boolean).join(' · ')}</Text>
             </View>
           </Pressable>
         );
@@ -84,6 +85,33 @@ function QList({ qs, start = 0, sel, onTap, meta }: { qs: any[]; start?: number;
     </>
   );
 }
+
+/** "Why the answer is correct", with its maths drawn when the app can. */
+function Why({ q }: { q: any }) {
+  const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return (
+    <View style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 10, padding: 10, marginTop: 10 }}>
+      <Text style={{ color: C.brand, fontWeight: '800', marginBottom: 4 }}>
+        <Icon name="bulb-outline" size={14} color={C.brand} /> Why the answer is correct{q.explanation_source === 'ai' ? ' · by AI' : ''}
+      </Text>
+      {canDrawMaths()
+        ? <MathList items={[{ id: q.id, num: '', html: esc(String(q.explanation)).replace(/\n/g, '<br>'), options: [] }]} />
+        : <Text style={{ color: C.slate, lineHeight: 19 }}>{plain(q.explanation)}</Text>}
+    </View>
+  );
+}
+
+/** The AI answer check's verdict on a question, as a small badge. */
+function aiBadge(v?: { v: string; ai?: string }) {
+  if (!v) return undefined;
+  if (v.v === 'agree') return { text: 'AI agrees', bg: tbg('#dcfce7'), fg: tfg('#166534') };
+  if (v.v === 'differ') return { text: `AI says ${v.ai || '?'}`, bg: tbg('#fee2e2'), fg: tfg('#b91c1c') };
+  if (v.v === 'kept') return { text: 'Key confirmed', bg: tbg('#e0e7ff'), fg: tfg('#3730a3') };
+  if (v.v === 'unsure') return { text: 'AI unsure', bg: tbg('#f1f5f9'), fg: tfg('#475569') };
+  return undefined;
+}
+
+type AiRun = { running: boolean; done: number; total: number; agree: number; differ: number; unsure: number; sol: number; stopped?: boolean; error?: string };
 
 /** One bank question in full, with edit and delete. */
 function QSheet({ q, onClose, onEdit, onDelete, extra }: { q: any; onClose: () => void; onEdit?: () => void; onDelete?: () => void; extra?: React.ReactNode }) {
@@ -98,7 +126,7 @@ function QSheet({ q, onClose, onEdit, onDelete, extra }: { q: any; onClose: () =
               <Text style={{ flex: 1, color: tfg(o.ok ? C.good : C.ink), fontWeight: o.ok ? '700' : '400' }}>{plain(o.html)}</Text>
             </View>
           ))}
-          {q.explanation ? <View style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 10, padding: 10, marginTop: 10 }}><Text style={{ color: C.slate, lineHeight: 19 }}>{plain(q.explanation)}</Text></View> : null}
+          {q.explanation ? <Why q={q} /> : null}
           <Text style={{ color: C.muted, marginTop: 10 }}>{[q.subject_name, q.topic, q.subtopic, q.syllabus_item_code, q.exam_body, q.exam_year, q.difficulty, q.source && `from ${q.source}`].filter(Boolean).join(' · ')}</Text>
           {extra}
           <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>
@@ -123,6 +151,51 @@ export function MockBankScreen({ navigation, route }: any) {
   const [passage, setPassage] = useState<any>(null);
   const [showCov, setShowCov] = useState(false);
   const timer = useRef<any>(null);
+  // AI answer check: it solves the questions without the key; a different answer is reported.
+  const [aiAsk, setAiAsk] = useState<{ ids: number[] | null } | null>(null);
+  const [aiOpt, setAiOpt] = useState({ sol: false, rep: false, skip: true });
+  const [ai, setAi] = useState<AiRun | null>(null);
+  const [aiNotes, setAiNotes] = useState<Record<number, { v: string; ai?: string; key?: string; sure?: boolean; sol?: boolean }>>({});
+  const stopAi = useRef(false);
+  const runAi = async (ids: number[] | null) => {
+    if (ai?.running) return;
+    if (!ids && !(await confirm(`Let AI check all ${d.filtered_total ?? ''} matching questions?`,
+      `It goes a few at a time and uses AI credit. Questions where it gets a different answer are reported for you to check${aiOpt.sol ? '; where it agrees, it writes a step-by-step solution' : ''}.`, 'Check'))) return;
+    setAiAsk(null); setSel(null); setView(null);
+    stopAi.current = false;
+    const size = aiOpt.sol ? 3 : 6;
+    const t: AiRun = { running: true, done: 0, total: ids ? ids.length : 0, agree: 0, differ: 0, unsure: 0, sol: 0 };
+    let after = 0, i = 0;
+    setAi({ ...t });
+    while (!stopAi.current) {
+      const base = { solutions: aiOpt.sol ? '1' : '', replace_staff: aiOpt.sol && aiOpt.rep ? '1' : '' };
+      let r: any;
+      if (ids) {
+        const chunk = ids.slice(i, i + size); i += chunk.length;
+        if (!chunk.length) break;
+        r = await act(M + '/bank/ai-answers', { ...base, question_ids: chunk.join(',') });
+      } else {
+        r = await act(M + '/bank/ai-answers', { ...base, scope: 'all', after, skip_checked: aiOpt.skip ? '1' : '', subject_id: d.subject_id || '',
+          section: d.section || '', topic: d.f_topic || '', subtopic: d.f_subtopic || '', year: d.f_year || '', exam_body: d.f_body || '', q: d.q_search || '' });
+      }
+      if (!r.ok) { t.error = r.error; break; }
+      t.done += r.checked || 0; t.sol += r.solutions || 0;
+      if (!ids) { t.total = t.done + (r.remaining || 0); if (r.after) after = r.after; }
+      const notes: Record<number, any> = {};
+      (r.agree || []).forEach((x: any) => { t.agree++; notes[x.id] = { v: 'agree', sol: x.solution }; });
+      (r.differ || []).forEach((x: any) => { t.differ++; notes[x.id] = { v: 'differ', ai: x.ai, key: x.key, sure: x.sure }; });
+      (r.unsure || []).forEach((x: any) => { t.unsure++; notes[x.id] = { v: 'unsure' }; });
+      setAiNotes((n) => ({ ...n, ...notes }));
+      setAi({ ...t });
+      if (ids ? i >= ids.length : (r.done || !r.checked)) break;
+    }
+    t.running = false; t.stopped = stopAi.current;
+    setAi({ ...t });
+    if (t.error) notify('error', t.error);
+    else notify(t.differ ? 'info' : 'success', `AI checked ${t.done}: ${t.agree} agree, ${t.differ} reported${t.unsure ? `, ${t.unsure} unsure` : ''}${aiOpt.sol ? `, ${t.sol} solution${t.sol === 1 ? '' : 's'} written` : ''}.`);
+    if (t.done) p.refresh();
+  };
+  const verdict = (x: any) => aiNotes[x.id] || (x.ai_answer_check ? { v: x.ai_answer_check, ai: x.ai_answer } : undefined);
   const onSearch = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v, page: 1 }), 450); };
   const write = (extra: any = {}) => {
     if (!hasWebView()) return notify('error', 'Writing questions needs the maths editor, which this version of the app does not have. Install the newest app.');
@@ -147,9 +220,9 @@ export function MockBankScreen({ navigation, route }: any) {
   };
   return (
     <PageView p={p} footer={() => sel ? (
-      <SaveBar text={`${sel.length} selected`} sub="Tick questions to delete">
-        <Button title="Cancel" kind="ghost" onPress={() => setSel(null)} style={{ minHeight: 46, marginRight: 8 }} />
-        <Button title="Delete" icon="trash" kind="danger" disabled={!sel.length} onPress={() => del(sel)} style={{ minHeight: 46 }} />
+      <SaveBar text={`${sel.length} selected`} sub="Tap questions to select them" onClose={() => setSel(null)}>
+        <Button title="Check with AI" icon="sparkles-outline" disabled={!sel.length} onPress={() => setAiAsk({ ids: sel })} style={{ minHeight: 46, flex: 1.4 }} />
+        <Button title="Delete" icon="trash" kind="danger" disabled={!sel.length} onPress={() => del(sel)} style={{ minHeight: 46, flex: 1 }} />
       </SaveBar>
     ) : null}>{() => {
       const counts = d.subject_counts || {};
@@ -171,16 +244,34 @@ export function MockBankScreen({ navigation, route }: any) {
             right={<ActionMenu items={[
               d.subject && { icon: 'add-circle-outline', label: 'Write a question', onPress: () => write() },
               d.subject && d.has_passage_sections && { icon: 'document-text-outline', label: 'Add a passage', onPress: () => setPassage({ title: '', body: '', section: d.section && secPassage ? d.section : (d.sections || []).find((x: any) => x.passage)?.section || '', kind: 'comprehension' }) },
-              all.length && { icon: 'checkbox-outline', label: 'Select questions to delete', onPress: () => setSel([]) },
+              all.length && { icon: 'sparkles-outline', label: 'Check answers with AI', onPress: () => setAiAsk({ ids: null }) },
+              all.length && { icon: 'checkbox-outline', label: 'Select questions', onPress: () => setSel([]) },
               { heading: 'Bank tools' },
               { icon: 'git-network-outline', label: 'JAMB syllabus (codes)', onPress: () => navigation.navigate('MockBankSyllabus', { url: d.coded_syllabus_url }) },
               { icon: 'pricetag-outline', label: 'Questions not yet coded', onPress: () => navigation.navigate('MockUncoded', { url: withQuery(M + '/bank/uncoded', { subject_id: d.subject_id || '' }) }) },
               { icon: 'image-outline', label: `Need a picture${d.needs_image_count ? ` (${d.needs_image_count})` : ''}`, onPress: () => navigation.navigate('MockNeedsImages', { url: M + '/bank/needs-images' }) },
-              { icon: 'flag-outline', label: 'Students\' reports', onPress: () => navigation.navigate('MockReports', { url: M + '/bank/reports' }) },
+              { icon: 'flag-outline', label: 'Reported questions', onPress: () => navigation.navigate('MockReports', { url: M + '/bank/reports' }) },
               { icon: 'analytics-outline', label: 'Bank analytics', onPress: () => navigation.navigate('MockBankAnalytics', { url: d.analytics_url }) },
               d.novel_section && { icon: 'book-outline', label: 'Recommended novels', onPress: () => navigation.navigate('MockNovels', { url: M + '/novels' }) },
             ]} />} />
           {banner}
+          {ai ? (
+            <View style={[s.card, { borderWidth: 1, borderColor: tbd('#c7d2fe') }]}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Icon name="sparkles" size={18} color={C.brand} style={{ marginRight: 8 }} />
+                <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{ai.running ? 'AI is checking answers…' : ai.error || ai.stopped ? 'AI check stopped' : 'AI check finished'}</Text>
+                {ai.running ? <Button title="Stop" kind="ghost" onPress={() => { stopAi.current = true; }} style={{ minHeight: 36 }} />
+                  : <Pressable onPress={() => setAi(null)} hitSlop={10} accessibilityLabel="Close"><Icon name="close" size={20} color={C.muted} /></Pressable>}
+              </View>
+              <View style={{ height: 8, borderRadius: 999, backgroundColor: C.line, marginTop: 10, overflow: 'hidden' }}>
+                <View style={{ width: `${ai.total ? Math.round((ai.done / ai.total) * 100) : 0}%`, height: '100%', backgroundColor: C.brand, borderRadius: 999 }} />
+              </View>
+              <Text style={{ color: C.muted, fontSize: 13, marginTop: 8 }}>
+                {`${ai.done}${ai.total ? ` of ${ai.total}` : ''} checked · ${ai.agree} agree · ${ai.differ} reported${ai.unsure ? ` · ${ai.unsure} unsure` : ''}${ai.sol ? ` · ${ai.sol} solutions written` : ''}`}{ai.error ? ` · ${ai.error}` : ''}
+              </Text>
+              {!ai.running && ai.differ ? <Button title="See the reported questions" icon="flag-outline" kind="soft" onPress={() => navigation.navigate('MockReports', { url: M + '/bank/reports' })} style={{ marginTop: 10, minHeight: 40 }} /> : null}
+            </View>
+          ) : null}
           <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v, section: '', topic: '', subtopic: '', page: 1 })}
             items={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name, count: counts[x.id] || 0 }))} />
           {cov ? (
@@ -236,18 +327,53 @@ export function MockBankScreen({ navigation, route }: any) {
                 </View>
                 <Text style={{ color: C.slate, lineHeight: 20 }} numberOfLines={8}>{plain(x.p.body)}</Text>
               </View>
-              <QList qs={x.questions || []} sel={sel} onTap={tap} meta={meta} />
+              <QList qs={x.questions || []} sel={sel} onTap={tap} meta={meta} badge={(q) => aiBadge(verdict(q))} />
               {!x.questions?.length ? <Text style={{ color: C.muted, marginBottom: 10 }}>No questions on this passage yet.</Text> : null}
             </View>
           ))}
-          <QList qs={d.standalone || []} start={((pg.page || 1) - 1) * (d.has_passage_sections && !d.section ? 10 : 20)} sel={sel} onTap={tap} meta={meta} />
+          <QList qs={d.standalone || []} start={((pg.page || 1) - 1) * (d.has_passage_sections && !d.section ? 10 : 20)} sel={sel} onTap={tap} meta={meta} badge={(q) => aiBadge(verdict(q))} />
           {d.subject && !all.length && !(d.passages || []).length ? (
             <Blank icon="library-outline" title={filtered || d.section ? 'No questions match' : 'No questions yet'} text={filtered || d.section ? 'Change or clear the filters.' : 'Write questions here, or import past questions on the website.'}>
               {!filtered ? <Button title="Write a question" icon="add" onPress={() => write()} style={{ marginTop: 12 }} /> : null}
             </Blank>
           ) : null}
           <Pager page={pg.page} pages={pg.pages} go={(n) => p.go({ page: n })} />
-          <QSheet q={view} onClose={() => setView(null)} onEdit={() => edit(view)} onDelete={() => del([view.id])} />
+          <QSheet q={view} onClose={() => setView(null)} onEdit={() => edit(view)} onDelete={() => del([view.id])}
+            extra={view && view.question_type !== 'theory' ? (() => {
+              const v = verdict(view);
+              return (
+                <>
+                  {v?.v === 'agree' ? <Banner tone="success" text="AI worked it out and got the same answer as the key." /> : null}
+                  {v?.v === 'differ' ? <Banner tone="warn" text={`AI thinks the answer is ${v.ai || '?'}, not ${view.correct_option || '?'}${v.sure === false ? ' (it isn\'t sure)' : ''}. It's in Reported questions for you to check.`} /> : null}
+                  {v?.v === 'kept' ? <Banner tone="info" text={`AI picked ${v.ai || '?'}; you checked and kept the key.`} /> : null}
+                  {v?.v === 'unsure' ? <Banner tone="info" text="AI couldn't work this one out, so it left it alone." /> : null}
+                  <Button title="Check this answer with AI" icon="sparkles-outline" kind="soft" onPress={() => setAiAsk({ ids: [view.id] })} style={{ marginTop: 8 }} />
+                </>
+              );
+            })() : null} />
+          <Sheet open={!!aiAsk} title="AI answer check" onClose={() => setAiAsk(null)}>
+            {aiAsk ? (() => {
+              const pageIds = all.filter((x: any) => x.question_type !== 'theory').map((x: any) => x.id);
+              return (
+                <>
+                  <Text style={{ color: C.slate, lineHeight: 20, marginBottom: 6 }}>
+                    AI works out each question without seeing the answer key. If its answer is different, the key is left as it is and the question goes to Reported questions for you to check. Novel, theory and picture-less questions are skipped.
+                  </Text>
+                  <Check label="Write step-by-step solutions" sub="In “Why the answer is correct”, only where the AI agrees with the key. Easy numbered steps with the working shown." value={aiOpt.sol} onChange={(v) => setAiOpt({ ...aiOpt, sol: v })} />
+                  {aiOpt.sol ? <View style={{ marginLeft: 30 }}><Check label="Also replace solutions staff wrote" sub="Off: only empty ones and earlier AI ones are filled in." value={aiOpt.rep} onChange={(v) => setAiOpt({ ...aiOpt, rep: v })} /></View> : null}
+                  {!aiAsk.ids ? <Check label="Skip questions already checked" sub="Saves time and AI credit on a re-run." value={aiOpt.skip} onChange={(v) => setAiOpt({ ...aiOpt, skip: v })} /> : null}
+                  {aiAsk.ids ? (
+                    <Button title={`Check ${aiAsk.ids.length === 1 ? 'this question' : `${aiAsk.ids.length} questions`}`} icon="sparkles" onPress={() => runAi(aiAsk.ids)} style={{ marginTop: 12 }} />
+                  ) : (
+                    <>
+                      <Button title={`Check this page (${pageIds.length})`} icon="sparkles" disabled={!pageIds.length} onPress={() => runAi(pageIds)} style={{ marginTop: 12 }} />
+                      {d.filtered_total ? <Button title={`Check all ${d.filtered_total} matching`} icon="list-outline" kind="soft" onPress={() => runAi(null)} style={{ marginTop: 8 }} /> : null}
+                    </>
+                  )}
+                </>
+              );
+            })() : null}
+          </Sheet>
           <Sheet open={!!passage} title={passage?.id ? 'Edit passage' : 'New passage'} onClose={() => setPassage(null)}>
             {passage ? (
               <>
@@ -646,7 +772,7 @@ export function MockReportsScreen({ navigation, route }: any) {
       const groups = d.groups || [];
       return (
         <>
-          <Head title="Students' reports" sub="Questions students flagged while studying" />
+          <Head title="Reported questions" sub="Flagged by students while studying, and by the AI answer check" />
           {banner}
           <Seg value={d.status} onChange={(v) => p.go({ status: v })} options={[{ value: 'open', label: 'Open', count: d.counts?.open || 0 }, { value: 'fixed', label: 'Fixed', count: d.counts?.fixed || 0 }, { value: 'dismissed', label: 'Dismissed', count: d.counts?.dismissed || 0 }]} />
           {(d.subject_counts || []).length > 1 ? <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v })} items={[{ value: '', label: 'All subjects' }, ...d.subject_counts.map(([id, name, n]: any) => ({ value: id, label: name, count: n }))]} /> : null}
@@ -659,7 +785,7 @@ export function MockReportsScreen({ navigation, route }: any) {
               <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 6 }}>{[d.subject_names?.[g.question.subject_id], `${g.reports.length} report${g.reports.length === 1 ? '' : 's'}`, (g.latest || '').slice(0, 10)].filter(Boolean).join(' · ')}</Text>
             </Pressable>
           ))}
-          {!groups.length ? <Blank icon="flag-outline" title={d.status === 'open' ? 'No open reports' : 'Nothing here'} text="When a student reports a question while studying, it shows here." /> : null}
+          {!groups.length ? <Blank icon="flag-outline" title={d.status === 'open' ? 'No open reports' : 'Nothing here'} text="When a student or the AI answer check reports a question, it shows here." /> : null}
           <QSheet q={view?.question} onClose={() => setView(null)}
             onEdit={() => { const x = view.question; setView(null); navigation.navigate('CbtQuestionEditor', { mock: { questionId: x.id } }); }}
             extra={view ? (
