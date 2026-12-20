@@ -1,0 +1,155 @@
+"""AI answer check on the Mock JAMB bank: it solves questions blind, files a
+"wrong answer" report (never changes the key) when it disagrees, writes
+solutions only where it agrees and never over a staff one unless asked,
+walks "all matching" in batches, skips novel/theory questions, and
+remembers a dismissed dispute."""
+import uuid
+
+from tests.test_mock_figures import _admin, _csrf, _q
+
+
+def _fake(monkeypatch, answers, seen=None):
+    from utils import answer_ai as ai
+    monkeypatch.setattr(ai, 'config', lambda: (True, {'key': 'k', 'model': 'm'}))
+
+    def ask(rows, subject, body, solutions, cfg):
+        if seen is not None:
+            seen.extend(r.id for r in rows)
+        return {r.id: answers(r, solutions) for r in rows}
+    monkeypatch.setattr(ai, 'ask', ask)
+
+
+def _seed(app, n=3, **kw):
+    from models import db, Subject
+    with app.app_context():
+        s = Subject(name='AiAns ' + uuid.uuid4().hex[:6], is_active=True)
+        db.session.add(s); db.session.flush()
+        qs = []
+        for i in range(n):
+            q = _q(s.id, 'What is %d + 1?' % i, **kw)
+            q.option_a, q.option_b, q.option_c, q.option_d = str(i + 1), str(i + 2), str(i + 3), str(i)
+            q.correct_option = 'A'
+            qs.append(q)
+        db.session.add_all(qs); db.session.commit()
+        return s.id, [q.id for q in qs]
+
+
+def _post(c, **data):
+    data['_csrf_token'] = _csrf(c)
+    return c.post('/mock-jamb/bank/ai-answers', data=data)
+
+
+def test_disagreement_is_reported_and_key_is_kept(app, monkeypatch):
+    from models import db, MockJAMBQuestion, QuestionReport
+    sid, ids = _seed(app, 3)
+    agree, differ, unsure = ids
+
+    def ans(r, sol):
+        if r.id == agree:
+            return {'answer': 'A', 'confident': True, 'solution': 'Step 1: add one.\nSo the answer is A.'}
+        if r.id == differ:
+            return {'answer': 'C', 'confident': True, 'solution': 'It is C because ...'}
+        return {'answer': '', 'confident': False, 'solution': ''}
+    _fake(monkeypatch, ans)
+    c = _admin(app)
+    j = _post(c, question_ids=','.join(map(str, ids)), solutions='1').get_json()
+    assert j['ok'] and j['checked'] == 3 and j['solutions'] == 1
+    assert [x['id'] for x in j['agree']] == [agree]
+    assert j['differ'] == [{'id': differ, 'ai': 'C', 'key': 'A', 'sure': True}]
+    assert [x['id'] for x in j['unsure']] == [unsure]
+    with app.app_context():
+        a = db.session.get(MockJAMBQuestion, agree)
+        assert a.ai_answer_check == 'agree' and a.explanation.startswith('Step 1') and a.explanation_source == 'ai'
+        d = db.session.get(MockJAMBQuestion, differ)
+        assert d.correct_option == 'A' and d.ai_answer_check == 'differ' and d.ai_answer == 'C'
+        assert not d.explanation                       # no solution for a disputed question
+        reps = QuestionReport.query.filter_by(question_id=differ, status='open').all()
+        assert len(reps) == 1 and reps[0].reason == 'wrong_answer' and reps[0].student_id is None
+        assert 'not A' in reps[0].note
+        assert db.session.get(MockJAMBQuestion, unsure).ai_answer_check == 'unsure'
+    # a re-run updates the same report rather than adding another
+    _post(c, question_ids=str(differ))
+    with app.app_context():
+        assert QuestionReport.query.filter_by(question_id=differ, status='open').count() == 1
+    # dismissing the report keeps the key and marks it confirmed
+    c.post('/mock-jamb/bank/reports/%d/resolve' % differ, data={'_csrf_token': _csrf(c), 'action': 'dismissed'})
+    with app.app_context():
+        assert db.session.get(MockJAMBQuestion, differ).ai_answer_check == 'kept'
+
+
+def test_staff_solutions_are_kept_unless_asked(app, monkeypatch):
+    from models import db, MockJAMBQuestion
+    sid, ids = _seed(app, 1)
+    with app.app_context():
+        q = db.session.get(MockJAMBQuestion, ids[0])
+        q.explanation, q.explanation_source = 'Mine.', 'staff'
+        db.session.commit()
+    _fake(monkeypatch, lambda r, s: {'answer': 'A', 'confident': True, 'solution': 'AI steps'})
+    c = _admin(app)
+    j = _post(c, question_ids=str(ids[0]), solutions='1').get_json()
+    assert j['solutions'] == 0
+    with app.app_context():
+        assert db.session.get(MockJAMBQuestion, ids[0]).explanation == 'Mine.'
+    j = _post(c, question_ids=str(ids[0]), solutions='1', replace_staff='1').get_json()
+    assert j['solutions'] == 1
+    with app.app_context():
+        assert db.session.get(MockJAMBQuestion, ids[0]).explanation == 'AI steps'
+
+
+def test_all_matching_walks_in_batches_and_skips_checked(app, monkeypatch):
+    from utils import answer_ai as ai
+    monkeypatch.setattr(ai, 'BATCH_CHECK', 2)
+    sid, ids = _seed(app, 5)
+    seen = []
+    _fake(monkeypatch, lambda r, s: {'answer': 'A', 'confident': True, 'solution': 'x'}, seen)
+    c = _admin(app)
+
+    def walk():
+        after, calls = 0, 0
+        while True:
+            j = _post(c, scope='all', subject_id=sid, after=after, skip_checked='1').get_json()
+            assert j['ok']
+            if j['checked']:
+                calls += 1
+            if j['done']:
+                return calls
+            after = j['after']
+    assert walk() == 3 and sorted(seen) == sorted(ids)
+    seen.clear()
+    assert walk() == 0 and seen == []            # already checked: nothing sent again
+
+
+def test_novel_and_theory_are_never_sent(app, monkeypatch):
+    from models import db, MockJAMBQuestion
+    sid, ids = _seed(app, 2)
+    with app.app_context():
+        a, b = (db.session.get(MockJAMBQuestion, i) for i in ids)
+        a.section = 'novel'
+        b.question_type = 'theory'
+        db.session.commit()
+    seen = []
+    _fake(monkeypatch, lambda r, s: {'answer': 'B', 'confident': True, 'solution': ''}, seen)
+    c = _admin(app)
+    j = _post(c, question_ids=str(ids[0])).get_json()
+    assert seen == [] and j['skipped'][0]['why'] == 'novel'
+
+
+def test_no_key_sends_nothing(app, monkeypatch):
+    from utils import answer_ai as ai
+    monkeypatch.setattr(ai, 'config', lambda: (False, 'No AI key is set up. Add an Anthropic API key in Settings → OCR.'))
+    sid, ids = _seed(app, 1)
+    c = _admin(app)
+    r = _post(c, question_ids=str(ids[0]))
+    assert r.status_code == 400 and 'key' in r.get_json()['error']
+
+
+def test_prompt_hides_the_key():
+    from types import SimpleNamespace as N
+    from utils import answer_ai as ai
+    q = N(id=7, question_text='<p>2 + 2 = ?</p>', options=[('A', '3'), ('B', '4'), ('C', ''), ('D', '5')],
+          exam_year='2019', passage=None, correct_option='B')
+    it = ai._item(q)
+    assert it['question'] == '2 + 2 = ?' and it['options'] == {'A': '3', 'B': '4', 'D': '5'}
+    assert 'B' not in str(ai._instructions(False, 'Maths', 'JAMB')).split('answer key')[0][-5:]
+    assert 'correct' not in it and 'key' not in it
+    assert ai._extract('noise [{"id": 7, "answer": "b"}] tail') == [{'id': 7, 'answer': 'b'}]

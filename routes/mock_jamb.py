@@ -2519,10 +2519,14 @@ def bank_edit_question(question_id):
         return redirect(_bank_url(q.subject_id))
     subject = db.session.get(Subject, q.subject_id)
     if request.method == 'POST':
+        old_key = q.correct_option
         err = _read_bank_question(request.form, q, request.files, subject)
         if err:
             flash(err, 'error')
             return redirect(url_for('mock_jamb.bank_edit_question', question_id=question_id))
+        if (q.correct_option or '') != (old_key or ''):
+            # the AI's verdict was about the old key
+            q.ai_answer_check = q.ai_answer = q.ai_checked_at = None
         db.session.commit()
         flash('Question updated.', 'success')
         return redirect(_bank_url(q.subject_id, q.section))
@@ -3044,6 +3048,79 @@ def bank_needs_images_ai():
     left = max(0, remaining - len(rows))
     return jsonify(ok=True, checked=len(rows), cleared=r['cleared'], kept=r['kept'],
                    remaining=left, done=left == 0, after=rows[-1].id)
+
+
+@mock_jamb_bp.route('/bank/ai-answers', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_ai_answers():
+    """AI answer check: the AI solves objective questions without seeing the
+    key. Where its answer differs, a "wrong answer" report goes to staff (the
+    same as a student's) and the key is left alone; where it agrees, and
+    ``solutions=1``, its step-by-step working fills "Why the answer is
+    correct" (never over a staff-written one unless ``replace_staff=1``).
+    One small batch per call (JSON) so the page loops with progress.
+
+    ``question_ids`` (comma list) checks those; ``scope=all`` checks every
+    objective question matching the bank filters, resuming after question id
+    ``after``; ``skip_checked=1`` leaves out questions the AI already checked
+    (or, with solutions, already has a solution for)."""
+    from utils import answer_ai
+    ok, cfg = answer_ai.config()
+    if not ok:
+        return jsonify(ok=False, error=cfg), 400
+    f = request.form
+    solutions = f.get('solutions') == '1'
+    replace_staff = f.get('replace_staff') == '1'
+    size = answer_ai.batch_size(solutions)
+    base = MockJAMBQuestion.query.filter(
+        MockJAMBQuestion.mock_exam_id.is_(None),
+        (MockJAMBQuestion.question_type.is_(None)) | (MockJAMBQuestion.question_type != 'theory'))
+    if (f.get('scope') or '') == 'all':
+        subject_id = f.get('subject_id', type=int)
+        if not subject_id:
+            return jsonify(ok=False, error='Pick a subject first.'), 400
+        apply = _bank_query_filter(
+            subject_id, section=(f.get('section') or '').strip() or None,
+            topic=(f.get('topic') or '').strip() or None, subtopic=(f.get('subtopic') or '').strip() or None,
+            year=(f.get('year') or '').strip() or None, body=(f.get('exam_body') or '').strip() or None,
+            q=(f.get('q') or '').strip()[:80] or None)
+        base = apply(base.filter(MockJAMBQuestion.subject_id == subject_id))
+        base = base.filter((MockJAMBQuestion.section.is_(None)) | (MockJAMBQuestion.section != 'novel'))
+        if f.get('skip_checked') == '1':
+            if solutions:
+                base = base.filter(
+                    ((MockJAMBQuestion.ai_answer_check.is_(None)) | (MockJAMBQuestion.ai_answer_check == 'agree'))
+                    & ((MockJAMBQuestion.explanation.is_(None)) | (MockJAMBQuestion.explanation == '')))
+            else:
+                base = base.filter(MockJAMBQuestion.ai_answer_check.is_(None))
+        after = f.get('after', 0, type=int) or 0
+        pending = base.filter(MockJAMBQuestion.id > after).order_by(MockJAMBQuestion.id)
+        remaining = pending.count()
+        rows = pending.limit(size).all()
+    else:
+        ids = [int(x) for x in (f.get('question_ids') or '').split(',') if x.strip().isdigit()][:size]
+        rows = base.filter(MockJAMBQuestion.id.in_(ids)).order_by(MockJAMBQuestion.id).all() if ids else []
+        remaining = len(rows)
+    if not rows:
+        return jsonify(ok=True, checked=0, agree=[], differ=[], unsure=[], skipped=[], solutions=0,
+                       remaining=0, done=True, after=None)
+    subj = db.session.get(Subject, rows[0].subject_id)
+    bodies = {r.exam_body for r in rows if r.exam_body}
+    r = answer_ai.check(rows, subj.name if subj else '', body=(bodies.pop() if len(bodies) == 1 else 'JAMB'),
+                        solutions=solutions, replace_staff=replace_staff)
+    if r['error']:
+        db.session.rollback()
+        return jsonify(ok=False, error=r['error']), 502
+    db.session.commit()
+    from utils.audit import log_action
+    log_action('mock_jamb.bank_ai_answers',
+               detail=f"agree={len(r['agree'])} differ={len(r['differ'])} unsure={len(r['unsure'])} "
+                      f"solutions={r['solutions']}", target_type='subject', target_id=rows[0].subject_id)
+    left = max(0, remaining - len(rows))
+    return jsonify(ok=True, checked=len(rows), agree=r['agree'], differ=r['differ'], unsure=r['unsure'],
+                   skipped=r['skipped'], solutions=r['solutions'], remaining=left, done=left == 0,
+                   after=rows[-1].id)
 
 
 @mock_jamb_bp.route('/bank/images/repair', methods=['POST'])
@@ -4928,6 +5005,13 @@ def bank_report_resolve(question_id):
         status = 'fixed'
     if action == 'fixed' and request.form.get('clear_ai') and q.explanation_source == 'ai':
         q.explanation, q.explanation_source = None, None
+    if q.ai_answer_check == 'differ':
+        # the AI answer check's dispute is settled: dismissed = the key stays
+        # (don't re-report it on the next run); fixed = check it afresh
+        if status == 'dismissed':
+            q.ai_answer_check = 'kept'
+        else:
+            q.ai_answer_check = q.ai_answer = q.ai_checked_at = None
     n = study_work.resolve_reports(q.id, status, by=_sess.get('user_id'))
     db.session.commit()
     if request.headers.get('X-Requested-With') == 'fetch':

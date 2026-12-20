@@ -5350,6 +5350,13 @@
 ]
 ],
 [
+"mock_jamb.bank_ai_answers",
+"/mock-jamb/bank/ai-answers",
+[
+"POST"
+]
+],
+[
 "mock_jamb.bank_ai_retag",
 "/mock-jamb/bank/ai-retag",
 [

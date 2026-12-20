@@ -53,6 +53,31 @@
 .qb-tag.src{text-decoration:none;background:color-mix(in srgb,#2563eb 10%,var(--bg-card));color:#2563eb}
 .qb-tag.src:hover{background:color-mix(in srgb,#2563eb 18%,var(--bg-card))}
 .qb-tag.warn{background:color-mix(in srgb,var(--warning) 14%,var(--bg-card));color:var(--warning)}
+.qb-tag.ok{background:color-mix(in srgb,var(--success,#16a34a) 13%,var(--bg-card));color:var(--success,#16a34a)}
+.qb-tag.bad{background:color-mix(in srgb,var(--danger,#dc2626) 12%,var(--bg-card));color:var(--danger,#dc2626);text-decoration:none}
+.qb-ai{margin:0 0 .9rem;padding:0}
+.qb-ai>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;font-weight:700}
+.qb-ai>summary::-webkit-details-marker{display:none}
+.qb-ai>summary small{font-weight:500;color:var(--text-muted)}
+.qb-ai>summary .fa-chevron-down{margin-left:auto;transition:transform .2s;color:var(--text-muted)}
+.qb-ai[open]>summary .fa-chevron-down{transform:rotate(180deg)}
+.qb-ai-b{padding:0 1rem 1rem;display:grid;gap:.7rem}
+.qb-ai-b p{margin:0;font-size:.86rem;color:var(--text-secondary);line-height:1.55}
+.qb-ai-opt{display:flex;gap:.55rem;align-items:flex-start;font-size:.88rem;cursor:pointer;margin:0}
+.qb-ai-opt input{width:18px;height:18px;margin-top:.1rem;accent-color:var(--primary);flex:none}
+.qb-ai-opt small{display:block;color:var(--text-muted);font-size:.78rem}
+.qb-ai-opt.sub{margin-left:1.6rem}
+.qb-ai-opt.sub[hidden]{display:none}
+.qb-ai-go{display:flex;gap:.5rem;flex-wrap:wrap}
+.qb-ai-prog{display:grid;gap:.4rem;padding:.7rem .8rem;border-radius:10px;background:color-mix(in srgb,var(--primary) 6%,var(--bg-card));border:1px solid color-mix(in srgb,var(--primary) 22%,var(--border-color))}
+.qb-ai-prog[hidden]{display:none}
+.qb-ai-bar{height:7px;border-radius:9px;background:var(--gray-200,#e5e7eb);overflow:hidden}
+.qb-ai-bar i{display:block;height:100%;width:0;background:var(--primary);transition:width .3s}
+.qb-ai-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.86rem}
+.qb-ai-row b{flex:1}
+.qb-ai-note{margin:.45rem 0 0;font-size:.82rem;padding:.45rem .6rem;border-radius:8px;background:color-mix(in srgb,var(--primary) 6%,var(--bg-card))}
+.qb-ai-note.bad{background:color-mix(in srgb,var(--danger,#dc2626) 9%,var(--bg-card));color:var(--danger,#dc2626)}
+.qb-ai-note.ok{background:color-mix(in srgb,var(--success,#16a34a) 10%,var(--bg-card));color:var(--success,#16a34a)}
 .qb-acts{display:flex;gap:.3rem;align-items:flex-start}
 .qb-acts form{margin:0}
 .qb-ic{width:2.1rem;height:2.1rem;padding:0;justify-content:center}
@@ -278,7 +303,7 @@
 {%- endmacro %}
 
 {% macro show_q(q, n) -%}
-<article class="qb-q qsel-item">
+<article class="qb-q qsel-item" data-qid="{{ q.id }}"{% if q.question_type != 'theory' %} data-obj="1"{% endif %}>
   {% if can_del %}{{ qsel_check('qbSel', q.id, 'question ' ~ n) }}{% endif %}
   <span class="qb-n">{{ n }}</span>
   <div class="qb-body">
@@ -291,6 +316,7 @@
     <div class="qb-opts">
       {% for opt, val in q.options %}{% if val %}<div class="qb-opt {{ 'key' if q.correct_option == opt }}"><b>{{ opt }}</b><span>{{ val | question_html }}</span></div>{% endif %}{% endfor %}
     </div>
+    {% if q.explanation %}<details class="qb-ans"><summary><i class="fas fa-lightbulb" aria-hidden="true"></i> Why the answer is correct{% if q.explanation_source == 'ai' %} <small class="rs-muted">· by AI</small>{% endif %}</summary><div class="qb-ans-b">{{ q.explanation | question_html }}</div></details>{% endif %}
     {% endif %}
     <div class="qb-meta">
       {% if q.question_type == 'theory' %}<span class="qb-tag theory"><i class="fas fa-pen-nib" aria-hidden="true"></i> Theory</span>{% endif %}
@@ -302,6 +328,10 @@
       {% if q.source %}<span class="qb-tag">{{ q.source|upper }}</span>{% endif %}
       <span class="qb-tag">{{ q.marks|round(1)|string|replace('.0', '') }} mark{{ '' if q.marks == 1 else 's' }}</span>
       {% if q.needs_image %}<span class="qb-tag warn"><i class="fas fa-image" aria-hidden="true"></i> needs image</span>{% endif %}
+      {% if q.ai_answer_check == 'agree' %}<span class="qb-tag ok" title="The AI worked it out and got the same answer"><i class="fas fa-robot" aria-hidden="true"></i> AI agrees</span>
+      {% elif q.ai_answer_check == 'differ' %}<a class="qb-tag bad" href="{{ url_for('mock_jamb.bank_reports') }}" title="Reported for a person to check"><i class="fas fa-robot" aria-hidden="true"></i> AI says {{ q.ai_answer }}</a>
+      {% elif q.ai_answer_check == 'kept' %}<span class="qb-tag" title="The AI picked {{ q.ai_answer }}; staff checked and kept the key"><i class="fas fa-user-check" aria-hidden="true"></i> Key confirmed</span>
+      {% elif q.ai_answer_check == 'unsure' %}<span class="qb-tag" title="The AI couldn't work this one out"><i class="fas fa-robot" aria-hidden="true"></i> AI unsure</span>{% endif %}
       {% if q.needs_image or (q.source or '') == 'myschool' %}{% set sl = src_link(q) %}{% if sl[0] %}<a class="qb-tag src" href="{{ sl[0] }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> {{ 'myschool.ng' if sl[1] else 'Find on myschool.ng' }}</a>{% endif %}{% endif %}
     </div>
   </div>
@@ -334,6 +364,27 @@
     {{ qsel_bar('qbSel', url_for('mock_jamb.bank_delete_selected'), 'Delete', "This can't be undone.",
                 hidden={'next': url_for('mock_jamb.bank', page=(pager.page if pager else none), **list_args)}) }}
   </div>
+  {% endif %}
+  {% if can_edit and subject and (standalone or passages) %}
+  <details class="rs-card qb-ai" id="qbAi" data-url="{{ url_for('mock_jamb.bank_ai_answers') }}" data-reports="{{ url_for('mock_jamb.bank_reports') }}"
+           data-subject="{{ subject_id }}" data-filters='{{ {"section": section or "", "q": q_search or "", "topic": f_topic or "", "subtopic": f_subtopic or "", "year": f_year or "", "exam_body": f_body or ""} | tojson }}'>
+    <summary><i class="fas fa-wand-magic-sparkles" aria-hidden="true" style="color:var(--primary)"></i> AI answer check <small>· checks the keys, can write solutions</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+    <div class="qb-ai-b">
+      <p>The AI works out each objective question <b>without seeing the answer key</b>. If its answer is different, the key is left as it is and the question is <a href="{{ url_for('mock_jamb.bank_reports') }}">reported</a> for you to check, the same as a student's report. Novel questions, theory questions and questions still waiting for a picture are skipped.</p>
+      <label class="qb-ai-opt"><input type="checkbox" id="qbAiSol"> <span>Write step-by-step solutions in “Why the answer is correct”<small>Only where the AI agrees with the key. Easy-to-follow numbered steps, with the working shown.</small></span></label>
+      <label class="qb-ai-opt sub" id="qbAiRepWrap" hidden><input type="checkbox" id="qbAiRep"> <span>Also replace solutions written by staff<small>Off: only empty ones and earlier AI ones are filled in.</small></span></label>
+      <label class="qb-ai-opt"><input type="checkbox" id="qbAiSkip" checked> <span>Skip questions already checked<small>For “Check all”: saves time and AI credit on a re-run.</small></span></label>
+      <div class="qb-ai-go">
+        <button type="button" class="rs-btn primary sm" data-ai-run="page"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> <span>Check this page</span></button>
+        {% if filtered_total %}<button type="button" class="rs-btn sm" data-ai-run="all" data-n="{{ filtered_total }}"><i class="fas fa-list-check" aria-hidden="true"></i> Check all {{ filtered_total }} matching</button>{% endif %}
+      </div>
+      <div class="qb-ai-prog" id="qbAiProg" hidden>
+        <div class="qb-ai-row"><b id="qbAiTxt">Starting…</b><button type="button" class="rs-btn ghost sm" id="qbAiStop">Stop</button></div>
+        <div class="qb-ai-bar"><i id="qbAiBar"></i></div>
+        <div class="qb-ai-row" id="qbAiSum" style="color:var(--text-secondary)"></div>
+      </div>
+    </div>
+  </details>
   {% endif %}
   <div class="qb-selroot" data-qsel="qbSel">
 
@@ -790,6 +841,8 @@
             old.replaceWith(s);
         });
     }
+    window.qbReload = function(){ return load(location.pathname + location.search); };
+    window.qbToast = toast;
     function load(url, opts){
         opts = opts || {};
         var n = ++seq, box = live(); box.setAttribute('aria-busy', 'true');
@@ -894,6 +947,104 @@
     if (location.hash.indexOf('#qb') === 0) openPanel(location.hash.slice(1));
     history.replaceState({qb: 1}, '', location.href);
     scrollChips();
+})();
+</script>
+<script nonce="{{ csp_nonce }}">
+(function(){
+    // AI answer check: small batches, so it can show progress and stop at any time.
+    var CSRF = (document.querySelector('meta[name=csrf-token]') || {}).content || '';
+    var running = false, stopped = false;
+    function $(id){ return document.getElementById(id); }
+    function esc(t){ var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
+    function picked(){
+        return Array.prototype.map.call(document.querySelectorAll('#qbLive input.qsel-box:checked'), function(b){
+            var a = b.closest('article[data-obj]'); return a ? a.getAttribute('data-qid') : null; }).filter(Boolean);
+    }
+    function pageIds(){
+        return Array.prototype.map.call(document.querySelectorAll('#qbLive article[data-obj]'), function(a){ return a.getAttribute('data-qid'); });
+    }
+    function label(){
+        var b = document.querySelector('[data-ai-run="page"] span'); if (!b) return;
+        var n = picked().length; b.textContent = n ? ('Check ' + n + ' selected') : 'Check this page';
+    }
+    document.addEventListener('change', function(e){
+        if (e.target.id === 'qbAiSol') { var w = $('qbAiRepWrap'); if (w) w.hidden = !e.target.checked; }
+        if (e.target.classList && e.target.classList.contains('qsel-box') || e.target.hasAttribute && e.target.hasAttribute('data-qsel-all')) setTimeout(label, 0);
+    });
+    document.addEventListener('click', function(e){
+        if (e.target.closest && e.target.closest('[data-qsel-cancel]')) setTimeout(label, 0);
+        if (e.target.id === 'qbAiStop') { stopped = true; e.target.disabled = true; e.target.textContent = 'Stopping…'; return; }
+        var btn = e.target.closest && e.target.closest('[data-ai-run]'); if (!btn || running) return;
+        var mode = btn.getAttribute('data-ai-run'), sol = $('qbAiSol').checked;
+        if (mode === 'all' && !confirm('Let the AI check all ' + btn.getAttribute('data-n') + ' questions matching these filters' +
+            (sol ? ' and write solutions' : '') + '? It goes a few questions at a time and uses AI credit. You can stop it any time.')) return;
+        run(mode, sol);
+    });
+    function note(id, html, tone){
+        var a = document.querySelector('#qbLive article[data-qid="' + id + '"] .qb-body'); if (!a) return;
+        var n = a.querySelector('.qb-ai-note'); if (!n) { n = document.createElement('div'); a.appendChild(n); }
+        n.className = 'qb-ai-note ' + (tone || ''); n.innerHTML = html;
+    }
+    function post(fields){
+        var fd = new FormData(); fd.append('_csrf_token', CSRF);
+        Object.keys(fields).forEach(function(k){ if (fields[k] !== '' && fields[k] != null) fd.append(k, fields[k]); });
+        return fetch($('qbAi').getAttribute('data-url'), {method: 'POST', body: fd, credentials: 'same-origin',
+            headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRFToken': CSRF}})
+            .then(function(r){ return r.json().catch(function(){ return {ok: false, error: 'The server answered with an error (' + r.status + ').'}; }); })
+            .catch(function(){ return {ok: false, error: 'Network problem. Check the connection and try again.'}; });
+    }
+    function run(mode, sol){
+        var box = $('qbAi'), size = sol ? 3 : 6, rep = $('qbAiRep').checked, skip = $('qbAiSkip').checked;
+        var ids = mode === 'page' ? (picked().length ? picked() : pageIds()) : null;
+        if (ids && !ids.length) { (window.qbToast || alert)('No objective questions on this page.', 'warning'); return; }
+        var t = {done: 0, total: ids ? ids.length : 0, agree: 0, differ: 0, unsure: 0, sol: 0}, after = 0, i = 0;
+        running = true; stopped = false;
+        document.querySelectorAll('[data-ai-run]').forEach(function(b){ b.disabled = true; });
+        var stop = $('qbAiStop'); stop.disabled = false; stop.textContent = 'Stop'; stop.hidden = false;
+        $('qbAiProg').hidden = false; $('qbAiSum').innerHTML = '';
+        function show(msg){
+            $('qbAiTxt').textContent = msg;
+            $('qbAiBar').style.width = (t.total ? Math.round(100 * t.done / t.total) : 0) + '%';
+            $('qbAiSum').innerHTML = '<span><i class="fas fa-check" style="color:var(--success,#16a34a)"></i> ' + t.agree + ' agree</span>' +
+                '<span><i class="fas fa-flag" style="color:var(--danger,#dc2626)"></i> ' + t.differ + ' reported</span>' +
+                (t.unsure ? '<span>' + t.unsure + ' unsure</span>' : '') + (sol ? '<span><i class="fas fa-lightbulb"></i> ' + t.sol + ' solutions written</span>' : '');
+        }
+        function finish(msg, tone){
+            running = false; stop.hidden = true;
+            document.querySelectorAll('[data-ai-run]').forEach(function(b){ b.disabled = false; });
+            show(msg);
+            if (t.differ) $('qbAiSum').insertAdjacentHTML('beforeend', '<a class="rs-btn sm" href="' + box.getAttribute('data-reports') + '"><i class="fas fa-flag"></i> See the reports</a>');
+            if (t.done) $('qbAiSum').insertAdjacentHTML('beforeend', '<button type="button" class="rs-btn sm ghost" id="qbAiShow"><i class="fas fa-rotate"></i> Show the changes</button>');
+            var sh = $('qbAiShow'); if (sh) sh.onclick = function(){ window.qbReload ? window.qbReload() : location.reload(); };
+            (window.qbToast || function(){})(msg, tone);
+        }
+        function step(){
+            if (stopped) return finish('Stopped · ' + t.done + ' checked', 'warning');
+            var f = {solutions: sol ? '1' : '', replace_staff: rep ? '1' : ''};
+            if (ids) {
+                if (i >= ids.length) return finish('AI check finished · ' + t.done + ' checked');
+                f.question_ids = ids.slice(i, i + size).join(','); i += size;
+            } else {
+                var flt = JSON.parse(box.getAttribute('data-filters') || '{}');
+                Object.keys(flt).forEach(function(k){ f[k] = flt[k]; });
+                f.scope = 'all'; f.subject_id = box.getAttribute('data-subject'); f.after = after; f.skip_checked = skip ? '1' : '';
+            }
+            show('Checking… ' + t.done + (t.total ? ' of ' + t.total : ''));
+            post(f).then(function(d){
+                if (!d.ok) return finish(d.error || 'The AI check failed.', 'error');
+                if (!ids && !t.total) t.total = d.checked + d.remaining;
+                t.done += d.checked; t.sol += d.solutions || 0;
+                (d.agree || []).forEach(function(x){ t.agree++; note(x.id, '<i class="fas fa-robot"></i> AI agrees with the key' + (x.solution ? ' · solution written' : ''), 'ok'); });
+                (d.differ || []).forEach(function(x){ t.differ++; note(x.id, '<i class="fas fa-flag"></i> AI thinks <b>' + esc(x.ai) + '</b>, the key says <b>' + esc(x.key || '?') + '</b>' + (x.sure ? '' : ' (not sure)') + ' · reported for you to check', 'bad'); });
+                (d.unsure || []).forEach(function(x){ t.unsure++; note(x.id, '<i class="fas fa-robot"></i> The AI couldn\u2019t work this one out. Left as it is.'); });
+                (d.skipped || []).forEach(function(x){ note(x.id, 'Skipped: ' + esc(x.why)); });
+                if (!ids) { after = d.after; if (d.done || !d.checked) return finish('AI check finished · ' + t.done + ' checked'); }
+                step();
+            });
+        }
+        if (!ids) t.total = 0;
+        step();
+    }
 })();
 </script>
 {% endblock %}
