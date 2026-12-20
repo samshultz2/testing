@@ -197,7 +197,7 @@ export function Button({ title, onPress, kind = 'primary', disabled, busy, style
   );
 }
 
-export function Field({ label, icon, secureTextEntry, ...props }: TextInputProps & { label: string; icon?: IconName }) {
+export function Field({ label, icon, secureTextEntry, style, ...props }: TextInputProps & { label: string; icon?: IconName }) {
   const [focus, setFocus] = useState(false);
   const [hide, setHide] = useState(true);
   return (
@@ -205,7 +205,7 @@ export function Field({ label, icon, secureTextEntry, ...props }: TextInputProps
       <Text style={s.label}>{label}</Text>
       <View style={[s.inputWrap, focus && { borderColor: C.brand, backgroundColor: tbg('#fff') }]}>
         {icon ? <Icon name={icon} size={18} color={tfg(focus ? C.brand : C.faint)} style={{ marginRight: 10 }} /> : null}
-        <TextInput accessibilityLabel={label} placeholderTextColor={C.faint} style={s.input} secureTextEntry={secureTextEntry && hide}
+        <TextInput accessibilityLabel={label} placeholderTextColor={C.faint} style={[s.input, style]} secureTextEntry={secureTextEntry && hide}
           onFocus={(e) => { setFocus(true); props.onFocus?.(e); }} onBlur={(e) => { setFocus(false); props.onBlur?.(e); }} {...props} />
         {secureTextEntry ? (
           <Pressable accessibilityLabel={hide ? 'Show password' : 'Hide password'} onPress={() => setHide(!hide)} hitSlop={10}>

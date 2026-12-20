@@ -318,34 +318,66 @@ export function StudyNotesScreen({ navigation, route }: any) {
         return (f === 'all' || f === st) && (!q.trim() || r.topic.toLowerCase().includes(q.trim().toLowerCase()));
       });
       const sid = d.subject?.id;
-      const missing = (d.rows || []).filter((r: any) => !r.note || !r.note.body).length;
+      const all: any[] = d.rows || [];
+      const missing = all.filter((r: any) => !r.note || !r.note.body).length;
+      const edit = canWrite(d, 'mock_jamb_study_edit');
+      const write = async (topic: string, again: boolean) => {
+        if (await confirm(`${again ? 'Rewrite' : 'Write'} the notes for ${topic}?`, again ? 'Claude writes them again from the past questions and they go back to draft. Your edits to the old notes are replaced.' : 'Claude writes a draft from its past questions. It takes about a minute.', again ? 'Rewrite' : 'Write'))
+          run('/mock-jamb/study/notes/write', { subject_id: sid, topic });
+      };
       return (
         <>
-          <Head title="Topic notes" sub="Short lessons students read before practising a topic" />
+          <Head title="Topic notes" sub="Lesson notes students read before practising — written from each topic's past questions"
+            right={<ActionMenu items={[{ icon: 'book-outline', label: 'Study area', onPress: () => navigation.push('StudyAdmin', { url: '/mock-jamb/study' }) }]} />} />
           {banner}
           <Select label="Subject" value={sid ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v })} />
-          <Tiles items={[
-            { label: 'Topics', value: (d.rows || []).length },
-            { label: 'Published', value: d.published || 0, tone: 'good' },
-            { label: 'Drafts to check', value: d.drafts || 0, tone: d.drafts ? 'bad' : '' },
-          ]} />
-          {busy ? <Banner tone="info" text={d.job.message || 'Writing notes… each topic appears as a draft for you to check.'} /> : null}
-          {!d.ai_ready ? <Banner tone="warn" text="Notes are written by Claude: add the Anthropic API key in Settings first. You can still write or edit notes yourself." /> : null}
-          {d.ai_ready && sid && missing && canWrite(d, 'mock_jamb_study_edit') ? (
-            <Button title={`Write notes for the ${missing} topic${missing === 1 ? '' : 's'} without them`} icon="sparkles-outline" kind="soft" disabled={busy} style={{ marginBottom: 12 }}
-              onPress={async () => { if (await confirm('Write the missing notes?', 'Claude writes a draft for each topic in the background. You check and publish each one.', 'Write')) run('/mock-jamb/study/notes/write', { subject_id: sid }); }} />
+          {sid ? (
+            <>
+              <Tiles items={[
+                { label: 'Topics', value: all.length, sub: 'with past questions' },
+                { label: 'Published', value: d.published || 0, tone: d.published ? 'good' : '', sub: 'students can read' },
+                { label: 'Waiting for a check', value: d.drafts || 0, tone: d.drafts ? 'mid' : '', sub: 'drafts' },
+                { label: 'No notes yet', value: all.filter((r: any) => !r.note).length, sub: 'students see past questions only' },
+              ]} />
+              {busy ? <Banner tone="info" text={`Writing notes: ${d.job.message || 'starting…'} This page updates by itself.`} />
+                : d.job?.status === 'failed' ? <Banner tone="warn" text={`The last run stopped: ${d.job.message || 'unknown error'}`} /> : null}
+              <View style={[s.card, { marginBottom: 12 }]}>
+                <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19 }}>Claude writes each topic's notes from its past questions and answer keys: the key ideas, a few worked examples and the common traps. Notes start as <Text style={{ fontWeight: '800', color: C.ink }}>drafts</Text> — read them, fix anything, then <Text style={{ fontWeight: '800', color: C.ink }}>publish</Text>. Students only see published notes; for every other topic they see the past questions with their answers. Each topic costs one AI call (the same Anthropic key as the “Why?” explanations).{!d.ai_ready ? <Text style={{ fontWeight: '800', color: tfg(C.bad) }}> Add the Anthropic API key in Settings to write notes.</Text> : null}</Text>
+                {d.ai_ready && all.length && edit ? (
+                  <Button title={missing ? `Write notes for every topic without them (${missing})` : 'Every topic has notes'} icon="sparkles" disabled={busy || !missing} style={{ marginTop: 10 }}
+                    onPress={async () => { if (await confirm('Write the missing notes?', 'Claude writes a draft for each topic without notes, in the background. Come back in a few minutes; each topic appears as a draft for you to check.', 'Write')) run('/mock-jamb/study/notes/write', { subject_id: sid }); }} />
+                ) : null}
+              </View>
+            </>
           ) : null}
           <Seg value={f} onChange={setF} options={[{ value: 'all', label: 'All' }, { value: 'none', label: 'None' }, { value: 'draft', label: 'Drafts' }, { value: 'published', label: 'Live' }]} />
           <Search value={q} onChange={setQ} placeholder="Find a topic" />
           <View style={s.card}>
-            {!rows.length ? <Text style={{ color: C.muted }}>No topics here.</Text> : rows.map((r: any, i: number) => {
+            {!rows.length ? <Text style={{ color: C.muted }}>{all.length ? 'No topics here.' : 'No topics with past questions in this subject yet.'}</Text> : rows.map((r: any, i: number) => {
               const n = r.note;
-              const st = n ? (n.status === 'published' ? 'Published' : n.body ? 'Draft' : 'Empty') : 'No notes';
+              const has = !!(n && n.body);
+              const live = has && n.status === 'published';
+              const when = has && n.updated_at ? niceDate(n.updated_at).replace(/ \d{4}$/, '') : '';
               return (
-                <Line key={r.topic} first={!i} title={r.topic} sub={`${r.count} question${r.count === 1 ? '' : 's'}${r.outdated ? ' · more questions since the notes were written' : ''}`}
-                  onPress={n ? () => navigation.push('StudyNote', { url: `/mock-jamb/study/notes/${n.id}`, name: r.topic })
-                    : d.ai_ready && canWrite(d, 'mock_jamb_study_edit') ? async () => { if (await confirm(`Write notes for ${r.topic}?`, 'Claude writes a draft from its questions. It takes about a minute.', 'Write')) run('/mock-jamb/study/notes/write', { subject_id: sid, topic: r.topic }); } : undefined}
-                  right={<Pill text={st} tint={st === 'Published' ? 'green' : st === 'Draft' ? 'amber' : 'slate'} />} />
+                <View key={r.topic} style={{ paddingVertical: 11, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
+                    <Text style={{ color: C.ink, fontWeight: '700', flexShrink: 1 }}>{r.topic}</Text>
+                    {has ? <Pill text={live ? 'Published' : 'Draft'} tint={live ? 'green' : 'amber'} /> : null}
+                    {r.outdated ? <Pill text="Out of date" tint="rose" /> : null}
+                    {n && n.error && !n.body ? <Pill text="Not written" tint="rose" /> : null}
+                  </View>
+                  <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 3 }}>
+                    {`${r.count} past question${r.count === 1 ? '' : 's'}${has ? ` · ${n.source === 'staff' ? 'edited by a teacher' : 'written by AI'}${when ? ` · ${when}` : ''}` : ''}`}</Text>
+                  {n && n.error && !n.body ? <Text style={{ color: tfg(C.bad), fontSize: 12, marginTop: 2 }}>{n.error}</Text> : null}
+                  {has || (edit && d.ai_ready) ? (
+                    <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+                      {has ? <Button title={live ? 'Edit' : 'Check'} icon={live ? 'create-outline' : 'eye-outline'} kind={live ? 'ghost' : 'primary'}
+                        onPress={() => navigation.push('StudyNote', { url: `/mock-jamb/study/notes/${n.id}`, name: r.topic })} style={{ flex: 1, minHeight: 38 }} /> : null}
+                      {edit && d.ai_ready ? <Button title={has ? 'Rewrite' : 'Write with AI'} icon="sparkles-outline" kind="soft" disabled={busy}
+                        onPress={() => write(r.topic, has)} style={{ flex: 1, minHeight: 38 }} /> : null}
+                    </View>
+                  ) : null}
+                </View>
               );
             })}
           </View>
@@ -365,7 +397,7 @@ export function StudyNoteScreen({ navigation, route }: any) {
   const [busy, setBusy] = useState(false);
   useEffect(() => { if (d) setBody(d.note?.body || ''); }, [d]);
   const save = async (action: string) => {
-    if (action === 'delete' && !(await confirm('Delete these notes?', 'Students stop seeing them. Claude can write them again later.', 'Delete'))) return;
+    if (action === 'delete' && !(await confirm('Delete these notes?', 'Students will see the past questions only. Claude can write them again later.', 'Delete'))) return;
     setBusy(true);
     const r = await act(`/mock-jamb/study/notes/${d.note.id}`, { action, body: body ?? '' });
     setBusy(false);
@@ -380,18 +412,23 @@ export function StudyNoteScreen({ navigation, route }: any) {
         {body !== (d.note.body || '') ? <Button title="Save" kind="soft" busy={busy} onPress={() => save('save')} style={{ minHeight: 46, marginRight: 8 }} /> : null}
         {d.note.status === 'published'
           ? <Button title="Unpublish" kind="ghost" busy={busy} onPress={() => save('unpublish')} style={{ minHeight: 46 }} />
-          : <Button title="Publish" icon="checkmark" busy={busy} disabled={!(body || '').trim()} onPress={() => save('publish')} style={{ minHeight: 46 }} />}
+          : <Button title="Save & publish" icon="checkmark" busy={busy} disabled={!(body || '').trim()} onPress={() => save('publish')} style={{ minHeight: 46 }} />}
       </SaveBar>
     ) : null}>{() => (
       <>
         <Head title={d.note?.topic || route.params?.name} sub={`${d.subject?.name || ''} · ${d.count} question${d.count === 1 ? '' : 's'}`}
           right={edit ? <ActionMenu items={[{ icon: 'trash-outline', label: 'Delete these notes', danger: true, onPress: () => save('delete') }]} /> : undefined} />
         {banner}
-        {d.outdated ? <Banner tone="warn" text="More questions were added since these notes were written — check they still cover them." /> : null}
+        {d.note ? (
+          <View style={{ flexDirection: 'row', marginBottom: 10 }}>
+            <Pill text={d.note.status === 'published' ? 'Published — students can read these' : 'Draft — students can’t see these yet'} tint={d.note.status === 'published' ? 'green' : 'amber'} />
+          </View>
+        ) : null}
+        {d.outdated ? <Banner tone="warn" text="Many questions have been added since these were written — consider rewriting." /> : null}
         {edit ? <Seg value={tab} onChange={setTab} options={[{ value: 'read', label: 'As students see it' }, { value: 'edit', label: 'Edit' }]} /> : null}
         {tab === 'edit' && edit ? (
           <>
-            <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 6 }}>Markdown: ## for headings, - for lists, **bold**, and maths between $…$. Save, then check it on the other tab.</Text>
+            <Text style={{ color: C.muted, fontSize: 12.5, lineHeight: 18, marginBottom: 6 }}>## Heading, ### Sub-heading, - bullet, 1. step, **bold**; maths as \( x^2 \). Check each fact against the answer key — the AI can slip. Save, then check it on the other tab.</Text>
             <Field label="Notes" value={body ?? ''} onChangeText={setBody} multiline style={{ minHeight: 320, textAlignVertical: 'top' }} />
           </>
         ) : canDrawMaths() ? (
