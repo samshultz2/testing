@@ -1529,17 +1529,17 @@ export function MockReportsScreen({ navigation, route }: any) {
           <Head title="Reported questions" sub={nopen ? `${nopen} question${nopen === 1 ? '' : 's'} waiting for a check` : 'Nothing waiting: students report problems from their study page'}
             right={<ActionMenu items={[{ icon: 'library-outline', label: 'Back to the question bank', onPress: () => navigation.navigate('MockBank', { url: M + '/bank' }) }]} />} />
           {banner}
-          <Seg value={d.status} onChange={(v) => p.go({ status: v === 'open' ? '' : v, subject_id: '' })}
+          <Seg value={d.status} onChange={(v) => p.go({ status: v === 'open' ? '' : v, subject_id: '', page: '' })}
             options={[{ value: 'open', label: 'Waiting', count: nopen }, { value: 'fixed', label: 'Fixed', count: d.counts?.fixed || 0 }, { value: 'dismissed', label: 'Dismissed', count: d.counts?.dismissed || 0 }]} />
-          {(d.subject_counts || []).length > 1 ? <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v })} items={[{ value: '', label: 'All subjects' }, ...d.subject_counts.map(([id, name, n]: any) => ({ value: id, label: name, count: n }))]} /> : null}
+          {(d.subject_counts || []).length > 1 ? <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v, page: '' })} items={[{ value: '', label: 'All subjects' }, ...d.subject_counts.map(([id, name, n]: any) => ({ value: id, label: name, count: n }))]} /> : null}
           {(() => {
-            const pickIds = Object.keys(d.ai_picks || {}).map(Number);
+            const pickIds: number[] = d.ai_pick_ids || Object.keys(d.ai_picks || {}).map(Number);
             if (!(edit && open && (pickIds.length || bulk))) return null;
             return (
               <View style={[s.card, { borderWidth: 1, borderColor: tbd('#c7d2fe'), backgroundColor: tbg('#f5f7ff') }]}>
                 {pickIds.length && !bulk?.running ? (
                   <>
-                    <Text style={{ color: C.ink, lineHeight: 20 }}><Text style={{ fontWeight: '800' }}>{pickIds.length}</Text>{` question${pickIds.length === 1 ? '' : 's'} here ${pickIds.length === 1 ? 'has' : 'have'} an AI answer that differs from the key${d.subject_id ? ` in ${d.subject_names?.[d.subject_id] || 'this subject'}` : ''}.`}</Text>
+                    <Text style={{ color: C.ink, lineHeight: 20 }}><Text style={{ fontWeight: '800' }}>{pickIds.length}</Text>{` reported question${pickIds.length === 1 ? '' : 's'}${(d.pager?.pages || 1) > 1 ? ' (on every page)' : ''} ${pickIds.length === 1 ? 'has' : 'have'} an AI answer that differs from the key${d.subject_id ? ` in ${d.subject_names?.[d.subject_id] || 'this subject'}` : ''}.`}</Text>
                     <Text style={{ color: C.muted, fontSize: 12.5, lineHeight: 18, marginTop: 4 }}>Each AI answer becomes the key, the AI writes “Why the answer is correct”, and the reports close as fixed. Look through them first: the AI can be wrong too.</Text>
                     <Button title={`Accept all ${pickIds.length} AI answers`} icon="checkmark-done" disabled={!!busy} onPress={() => acceptAll(pickIds)} style={{ marginTop: 10 }} />
                   </>
@@ -1632,6 +1632,12 @@ export function MockReportsScreen({ navigation, route }: any) {
               </View>
             );
           })}
+          {(d.pager?.pages || 1) > 1 ? (
+            <>
+              <Text style={{ color: C.muted, fontSize: 12.5, textAlign: 'center', marginTop: 4 }}>{`${d.pager.total} questions · 20 a page`}</Text>
+              <Pager page={d.pager.page} pages={d.pager.pages} go={(n) => p.go({ page: n })} />
+            </>
+          ) : null}
           {!groups.length ? <Blank icon="checkmark-circle-outline" title={open ? 'No reported questions waiting' : 'None here yet'} text="Students tap the flag on a question in their study page to report a wrong answer, a missing picture or a broken table. The AI answer check reports here too." /> : null}
         </>
       );

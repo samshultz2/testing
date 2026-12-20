@@ -319,3 +319,18 @@ def test_accept_all_ai_answers_in_bulk(app, monkeypatch):
             assert q.correct_option == 'C' and q.explanation_source == 'ai'
             assert QuestionReport.query.filter_by(question_id=i, status='open').count() == 0
         assert db.session.get(MockJAMBQuestion, ids[2]).correct_option == 'A'
+
+
+def test_reports_page_is_paged_but_accept_all_covers_every_page(app, monkeypatch):
+    sid, ids = _seed(app, 23)
+    _fake(monkeypatch, lambda r, sol: {'answer': 'C', 'confident': True, 'solution': ''})
+    c = _admin(app)
+    for i in range(0, 23, 6):
+        _post(c, question_ids=','.join(map(str, ids[i:i + 6])))
+    page1 = c.get('/mock-jamb/bank/reports?subject_id=%d' % sid).get_data(as_text=True)
+    assert page1.count('class="qr-item"') == 20 and 'Page 1 of 2' in page1
+    assert 'Accept all 23 AI answers' in page1
+    page2 = c.get('/mock-jamb/bank/reports?subject_id=%d&page=2' % sid).get_data(as_text=True)
+    assert page2.count('class="qr-item"') == 3 and 'Page 2 of 2' in page2
+    # a page past the end shows the last one
+    assert c.get('/mock-jamb/bank/reports?subject_id=%d&page=9' % sid).get_data(as_text=True).count('class="qr-item"') == 3

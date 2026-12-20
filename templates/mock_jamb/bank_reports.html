@@ -24,6 +24,7 @@
 .qr-opts div.key{background:color-mix(in srgb,var(--success,#16a34a) 12%,transparent);font-weight:700}
 .qr-opts div.aipick{outline:2px dashed color-mix(in srgb,var(--primary) 55%,transparent);outline-offset:-2px}
 .qr-opts div.aipick::after{content:"AI";margin-left:auto;font-size:.68rem;font-weight:800;color:var(--primary)}
+.qr-pager{display:flex;gap:.5rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:1rem 0}
 .qr-bulk{display:grid;gap:.45rem;padding:.8rem 1rem;margin-bottom:1rem;border-radius:14px;background:color-mix(in srgb,var(--primary) 6%,var(--bg-card));border:1px solid color-mix(in srgb,var(--primary) 25%,var(--border-color))}
 .qr-bulk small{color:var(--text-muted);font-size:.8rem}
 .qr-bulk-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;font-size:.9rem}.qr-bulk-row>span,.qr-bulk-row>b{flex:1;min-width:200px}
@@ -68,12 +69,13 @@
   </div>
 
   {% if groups %}
-  {% if can_edit and status == 'open' and ai_picks %}
-  <div class="qr-bulk" id="qrBulk" data-url="{{ url_for('mock_jamb.bank_reports_accept_ai') }}" data-ids="{{ ai_picks.keys()|join(',') }}">
+  {% set npick = ai_pick_ids|length %}
+  {% if can_edit and status == 'open' and npick %}
+  <div class="qr-bulk" id="qrBulk" data-url="{{ url_for('mock_jamb.bank_reports_accept_ai') }}" data-ids="{{ ai_pick_ids|join(',') }}">
     <div class="qr-bulk-row">
       <span><i class="fas fa-wand-magic-sparkles" aria-hidden="true" style="color:var(--primary)"></i>
-        <b>{{ ai_picks|length }}</b> question{{ '' if ai_picks|length == 1 else 's' }} here {{ 'has' if ai_picks|length == 1 else 'have' }} an AI answer that differs from the key{% if subject_id %} in {{ subject_names.get(subject_id, 'this subject') }}{% endif %}.</span>
-      <button type="button" class="rs-btn primary" id="qrBulkGo"><i class="fas fa-check-double" aria-hidden="true"></i> Accept all {{ ai_picks|length }} AI answers</button>
+        <b>{{ npick }}</b> reported question{{ '' if npick == 1 else 's' }}{% if pager.pages > 1 %} (on every page){% endif %} {{ 'has' if npick == 1 else 'have' }} an AI answer that differs from the key{% if subject_id %} in {{ subject_names.get(subject_id, 'this subject') }}{% endif %}.</span>
+      <button type="button" class="rs-btn primary" id="qrBulkGo"><i class="fas fa-check-double" aria-hidden="true"></i> Accept all {{ npick }} AI answers</button>
     </div>
     <small>Each AI answer becomes the key, the AI writes “Why the answer is correct”, and the reports close as fixed. Look through them first: the AI can be wrong too.</small>
     <div class="qr-bulk-prog" id="qrBulkProg" hidden>
@@ -128,6 +130,13 @@
     </article>
     {% endfor %}
   </div>
+  {% if pager.pages > 1 %}{% set pargs = {'status': (status if status != 'open' else none), 'subject_id': subject_id} %}
+  <nav class="qr-pager" aria-label="Pages">
+    {% if pager.prev %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank_reports', page=pager.prev, **pargs) }}"><i class="fas fa-chevron-left" aria-hidden="true"></i> Prev</a>{% endif %}
+    <span class="rs-muted" style="font-size:.84rem">Page {{ pager.page }} of {{ pager.pages }} · {{ pager.total }} questions</span>
+    {% if pager.next %}<a class="rs-btn" href="{{ url_for('mock_jamb.bank_reports', page=pager.next, **pargs) }}">Next <i class="fas fa-chevron-right" aria-hidden="true"></i></a>{% endif %}
+  </nav>
+  {% endif %}
   {% else %}
   <div class="qr-empty"><i class="fas fa-circle-check" style="font-size:1.6rem;color:var(--success,#16a34a)" aria-hidden="true"></i>
     <p style="margin:.6rem 0 0">{{ 'No reported questions waiting.' if status == 'open' else 'None here yet.' }} Students tap the flag on a question in their study page to report a wrong answer, a missing picture or a broken table.</p></div>

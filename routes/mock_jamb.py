@@ -5114,7 +5114,17 @@ def bank_reports():
     from utils import study_work, mock_figures
     status = request.args.get('status') if request.args.get('status') in ('open', 'fixed', 'dismissed') else 'open'
     subject_id = request.args.get('subject_id', type=int)
-    groups = study_work.grouped_reports(status, subject_id)
+    all_groups = study_work.grouped_reports(status, subject_id)
+    from utils.answer_ai import suggested
+    # every AI pick on the list (for "Accept all"), but only one page of questions is shown
+    all_picks = {g['question'].id: p for g in all_groups for p in [suggested(g['question'], g['reports'])] if p} \
+        if status == 'open' else {}
+    per = 20
+    pages = max(1, (len(all_groups) + per - 1) // per)
+    page = min(max(1, request.args.get('page', 1, type=int)), pages)
+    groups = all_groups[(page - 1) * per: page * per]
+    pager = {'page': page, 'pages': pages, 'total': len(all_groups), 'per_page': per,
+             'prev': page - 1 if page > 1 else None, 'next': page + 1 if page < pages else None}
     counts = dict(db.session.query(QuestionReport.status, func.count(func.distinct(QuestionReport.question_id)))
                   .group_by(QuestionReport.status).all())
     subj = dict(db.session.query(MockJAMBQuestion.subject_id, func.count(func.distinct(QuestionReport.question_id)))
@@ -5129,8 +5139,8 @@ def bank_reports():
                            subject_names=names, students=students, src_link=mock_figures.source_link,
                            # for the staff app, which can't call src_link or follow q.passage
                            sources={g['question'].id: mock_figures.source_link(g['question'])[0] for g in groups},
-                           ai_picks={g['question'].id: p for g in groups
-                                     for p in [__import__('utils.answer_ai', fromlist=['x']).suggested(g['question'], g['reports'])] if p},
+                           ai_picks={g['question'].id: all_picks[g['question'].id] for g in groups if g['question'].id in all_picks},
+                           ai_pick_ids=list(all_picks), pager=pager,
                            passages={g['question'].id: {'title': g['question'].passage.title, 'body': g['question'].passage.body}
                                      for g in groups if g['question'].passage is not None},
                            index_url=url_for('mock_jamb.index'), bank_url=url_for('mock_jamb.bank'))
