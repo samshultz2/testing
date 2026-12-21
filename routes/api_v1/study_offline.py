@@ -29,13 +29,44 @@ def _objective(q):
     return q.filter((Q.question_type.is_(None)) | (Q.question_type != 'theory'))
 
 
+_FP_COLS = ('passage_id', 'exam_year', 'topic', 'question_text', 'image_url', 'option_a', 'option_b', 'option_c',
+            'option_d', 'option_e', 'correct_option', 'explanation', 'repeat_count', 'question_type')
+
+
+def _fingerprints(qs):
+    """{id: short hash of what the student sees}. Questions have no "edited
+    at" time, so the phone compares these to find new and changed questions."""
+    import hashlib
+    from models import MockJAMBPassage as P
+    pids = {q.passage_id for q in qs if q.passage_id}
+    passages = {p.id: (p.title or '', p.body or '') for p in P.query.filter(P.id.in_(pids)).all()} if pids else {}
+    out = {}
+    for q in qs:
+        parts = [str(getattr(q, c) or '') for c in _FP_COLS]
+        parts.extend(passages.get(q.passage_id, ('', '')))
+        out[q.id] = hashlib.sha1('\x1f'.join(parts).encode('utf-8', 'replace')).hexdigest()[:12]
+    return out
+
+
 def _serialize(qs):
     from utils import study
     items = _abs_items(study.serialize(qs, g.api_student))
+    fp = _fingerprints(qs)
     for it in items:            # the phone keeps only what it needs
         for k in ('bookmarked', 'theory', 'answer'):
             it.pop(k, None)
+        it['v'] = fp.get(it.get('id'), '')
     return plain(items)
+
+
+def _subject_meta(subject_id, base):
+    from models import MockJAMBQuestion as Q
+    from utils import topic_notes as tn
+    topics = tn.topic_counts(subject_id)
+    notes = tn.notes_by_topic(subject_id)
+    return {'topics': [t for t, _n in topics],
+            'lessons': {t: str(tn.render(n.body)) for t, n in notes.items() if n.status == 'published' and n.body},
+            'years': sorted({y for (y,) in base.with_entities(Q.exam_year).distinct().all() if y}, reverse=True)}
 
 
 @api_v1_bp.route('/study/offline/pack/<int:subject_id>')
@@ -44,7 +75,7 @@ def study_offline_pack(subject_id):
     """One page of a subject's questions. Page 0 also carries the topics and
     the published topic lessons."""
     from models import db, Subject, MockJAMBQuestion as Q
-    from utils import study, topic_notes as tn
+    from utils import study
     subject = db.session.get(Subject, subject_id)
     if subject is None:
         return api_error('Subject not found.', 404, 'none')
@@ -58,12 +89,38 @@ def study_offline_pack(subject_id):
            'next': offset + PAGE if offset + PAGE < total else None,
            'items': _serialize(qs), 'server_time': _ms(_now())}
     if offset == 0:
-        topics = tn.topic_counts(subject_id)
-        notes = tn.notes_by_topic(subject_id)
-        out['topics'] = [t for t, _n in topics]
-        out['lessons'] = {t: str(tn.render(n.body)) for t, n in notes.items()
-                          if n.status == 'published' and n.body}
-        out['years'] = sorted({y for (y,) in base.with_entities(Q.exam_year).distinct().all() if y}, reverse=True)
+        out.update(_subject_meta(subject_id, base))
+    return jsonify(out)
+
+
+@api_v1_bp.route('/study/offline/versions/<int:subject_id>')
+@student_required
+def study_offline_versions(subject_id):
+    """Every usable question of a saved subject with its fingerprint, so the
+    phone can fetch only what is new or changed (and drop what is gone)."""
+    from models import db, Subject, MockJAMBQuestion as Q
+    from utils import study
+    if db.session.get(Subject, subject_id) is None:
+        return api_error('Subject not found.', 404, 'none')
+    qs = _objective(study.usable(subject_id)).order_by(Q.id).all()
+    fp = _fingerprints(qs)
+    return jsonify(subject_id=subject_id, versions=[[q.id, fp[q.id]] for q in qs], server_time=_ms(_now()))
+
+
+@api_v1_bp.route('/study/offline/items/<int:subject_id>', methods=['POST'])
+@student_required
+def study_offline_items(subject_id):
+    """Chosen questions of a subject (new or changed ones), with the topics,
+    lessons and years again."""
+    from models import db, Subject, MockJAMBQuestion as Q
+    from utils import study
+    if db.session.get(Subject, subject_id) is None:
+        return api_error('Subject not found.', 404, 'none')
+    ids = [int(i) for i in (body().get('ids') or []) if str(i).isdigit()][:PAGE]
+    base = _objective(study.usable(subject_id))
+    qs = base.filter(Q.id.in_(ids or [-1])).order_by(Q.id).all()
+    out = {'subject_id': subject_id, 'items': _serialize(qs), 'server_time': _ms(_now())}
+    out.update(_subject_meta(subject_id, base))
     return jsonify(out)
 
 

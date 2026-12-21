@@ -936,6 +936,13 @@
 ]
 ],
 [
+"api_v1.study_offline_items",
+"/api/v1/study/offline/items/<int:subject_id>",
+[
+"POST"
+]
+],
+[
 "api_v1.study_offline_pack",
 "/api/v1/study/offline/pack/<int:subject_id>",
 [
@@ -947,6 +954,13 @@
 "/api/v1/study/offline/sync",
 [
 "POST"
+]
+],
+[
+"api_v1.study_offline_versions",
+"/api/v1/study/offline/versions/<int:subject_id>",
+[
+"GET"
 ]
 ],
 [

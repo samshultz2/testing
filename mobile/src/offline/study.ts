@@ -17,7 +17,9 @@ import { AppState, Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system';
 import { api, getBaseUrl, getToken } from '../api';
 import { vault } from './vault';
-import { isOnline, onNet } from './net';
+import { sha256 } from '@noble/hashes/sha2';
+import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils';
+import { isOnline, onNet, onWifi } from './net';
 import { saveLocalMath } from './maths';
 
 export type Item = {
@@ -25,9 +27,11 @@ export type Item = {
   passage: { title: string; html: string } | null; image: string | null; explain: string;
   topic: string; year: string; body: string; subject: string; subject_id?: number; note?: string;
   novel?: boolean; why?: string; calc?: boolean; repeat?: number;
+  /** The school's fingerprint of this question: changes when it is edited. */
+  v?: string;
 };
 type SubjectMeta = { id: number; name: string; count: number; saved_at: number; pages: number;
-  topics: string[]; years: string[]; pictures: boolean };
+  topics: string[]; years: string[]; pictures: boolean; checked_at?: number };
 type Day = { day: string; ids: number[]; done: boolean; correct: number | null };
 type Meta = {
   uid: number; subjects: Record<string, SubjectMeta>;
@@ -102,14 +106,61 @@ export async function lessonFor(sid: number, topic: string): Promise<string> {
   return ((await vault.get<Record<string, string>>(lessonsDoc(sid))) || {})[topic] || '';
 }
 
-/** The picture of a question kept on the phone, as a data: link. */
+// Pictures inside the question text, options, passage or explanation
+// (<img src="…">). Each is saved once, named after its address.
+const IMG_SRC = /<img\b[^>]*?\bsrc\s*=\s*(["'])(.*?)\1/gi;
+const absUrl = (src: string, base: string) =>
+  /^https?:\/\//i.test(src) ? src : src.startsWith('//') ? 'https:' + src : src.startsWith('/') && base ? base + src : '';
+const inlineFile = (url: string) => IMG + 'u' + bytesToHex(sha256(utf8ToBytes(url))).slice(0, 24) + '.txt';
+const htmlParts = (it: Item) => [it.html, it.explain, it.passage?.html || '', ...(it.options || []).map((o) => o[1] || '')];
+function inlineUrls(it: Item, base: string) {
+  const out = new Set<string>();
+  for (const h of htmlParts(it)) {
+    if (!h || h.indexOf('<img') < 0) continue;
+    for (const m of h.matchAll(IMG_SRC)) { const u = absUrl(m[2].replace(/&amp;/g, '&'), base); if (u) out.add(u); }
+  }
+  return [...out];
+}
+/** Swap the saved copies into a piece of question HTML. */
+async function swapInline(h: string, base: string, cache: Map<string, string | null>) {
+  if (!h || h.indexOf('<img') < 0) return h;
+  const found = [...h.matchAll(IMG_SRC)];
+  let out = h;
+  for (const m of found) {
+    const u = absUrl(m[2].replace(/&amp;/g, '&'), base);
+    if (!u) continue;
+    if (!cache.has(u)) {
+      const f = inlineFile(u);
+      cache.set(u, (await FileSystem.getInfoAsync(f)).exists ? await FileSystem.readAsStringAsync(f) : null);
+    }
+    const data = cache.get(u);
+    if (data) out = out.split(m[0]).join(m[0].replace(m[2], data));
+  }
+  return out;
+}
+
+/** The pictures of a question kept on the phone, as data: links. */
 async function withPicture(it: Item): Promise<Item> {
-  if (web || !it.image) return it;
+  if (web) return it;
+  let out = it;
   try {
-    const f = IMG + it.id + '.txt';
-    if ((await FileSystem.getInfoAsync(f)).exists) return { ...it, image: await FileSystem.readAsStringAsync(f) };
-  } catch { /* fall back to the link */ }
-  return it;
+    if (it.image) {
+      const f = IMG + it.id + '.txt';
+      if ((await FileSystem.getInfoAsync(f)).exists) out = { ...out, image: await FileSystem.readAsStringAsync(f) };
+    }
+    if (htmlParts(it).some((h) => h && h.indexOf('<img') >= 0)) {
+      const base = getBaseUrl();
+      const cache = new Map<string, string | null>();
+      out = {
+        ...out,
+        html: await swapInline(it.html, base, cache),
+        explain: await swapInline(it.explain, base, cache),
+        passage: it.passage ? { ...it.passage, html: await swapInline(it.passage.html, base, cache) } : it.passage,
+        options: await Promise.all((it.options || []).map(async (o) => [o[0], await swapInline(o[1], base, cache)] as [string, string])),
+      };
+    }
+  } catch { /* fall back to the links */ }
+  return out;
 }
 export async function withPictures(list: Item[]) { return Promise.all(list.map(withPicture)); }
 
@@ -275,37 +326,110 @@ export async function downloadSubject(sid: number, name: string, pictures: boole
   } finally { emit({ downloading: '' }); }
 }
 
+/** Fetch one picture into ``f`` as a data: link. */
+async function savePicture(url: string, f: string) {
+  if ((await FileSystem.getInfoAsync(f)).exists) return;
+  const base = getBaseUrl();
+  const tmp = f.replace(/\.txt$/, '.bin');
+  // only the school's own pictures carry the sign-in token
+  const own = !!base && url.startsWith(base + '/');
+  try {
+    const r = await FileSystem.downloadAsync(url, tmp, own ? { headers: { Authorization: 'Bearer ' + getToken() } } : {});
+    const type = (r.headers['Content-Type'] || r.headers['content-type'] || 'image/png').split(';')[0];
+    if (r.status === 200 && type.startsWith('image/')) {
+      const b64 = await FileSystem.readAsStringAsync(tmp, { encoding: FileSystem.EncodingType.Base64 });
+      await FileSystem.writeAsStringAsync(f, `data:${type};base64,${b64}`);
+    }
+  } finally { await FileSystem.deleteAsync(tmp, { idempotent: true }).catch(() => {}); }
+}
+
 async function savePictures(list: Item[], onStep?: (done: number, total: number) => void) {
   if (web) return;
   await FileSystem.makeDirectoryAsync(IMG, { intermediates: true }).catch(() => {});
-  const want = list.filter((x) => x.image && /^https?:\/\//.test(x.image));
-  let n = 0;
-  for (const it of want) {
-    n++;
-    const f = IMG + it.id + '.txt';
-    try {
-      if ((await FileSystem.getInfoAsync(f)).exists) continue;
-      const base = getBaseUrl();
-      const tmp = IMG + it.id + '.bin';
-      // only the school's own pictures carry the sign-in token
-      const own = !!base && it.image!.startsWith(base + '/');
-      const r = await FileSystem.downloadAsync(it.image!, tmp, own ? { headers: { Authorization: 'Bearer ' + getToken() } } : {});
-      if (r.status === 200) {
-        const type = (r.headers['Content-Type'] || r.headers['content-type'] || 'image/png').split(';')[0];
-        const b64 = await FileSystem.readAsStringAsync(tmp, { encoding: FileSystem.EncodingType.Base64 });
-        await FileSystem.writeAsStringAsync(f, `data:${type};base64,${b64}`);
-      }
-      await FileSystem.deleteAsync(tmp, { idempotent: true });
-    } catch { /* that one stays a link */ }
-    if (onStep && n % 10 === 0) onStep(n, want.length);
+  const base = getBaseUrl();
+  const jobs: [string, string][] = [];
+  const seen = new Set<string>();
+  for (const it of list) {
+    if (it.image && /^https?:\/\//.test(it.image)) jobs.push([it.image, IMG + it.id + '.txt']);
+    for (const u of inlineUrls(it, base)) if (!seen.has(u)) { seen.add(u); jobs.push([u, inlineFile(u)]); }
   }
+  let n = 0;
+  for (const [url, f] of jobs) {
+    n++;
+    try { await savePicture(url, f); } catch { /* that one stays a link */ }
+    if (onStep && n % 10 === 0) onStep(n, jobs.length);
+  }
+}
+
+const PAGE = 300;
+const UPDATE_EVERY = 7 * DAY;
+
+/** Bring a saved subject up to date: fetch only the questions that are new or
+ *  were edited at school, drop the ones that are gone. Returns how many came. */
+export async function updateSubject(sid: number): Promise<{ added: number; changed: number; removed: number }> {
+  const m = await getMeta();
+  const sm = m.subjects[String(sid)];
+  if (!sm) return { added: 0, changed: 0, removed: 0 };
+  const v: any = await api.get(`/study/offline/versions/${sid}`);
+  const mine = await subjectItems(sid);
+  const byId = new Map(mine.map((x) => [x.id, x]));
+  const want: number[] = [];
+  let added = 0, changed = 0;
+  for (const [id, h] of v.versions as [number, string][]) {
+    const had = byId.get(id);
+    if (!had) { want.push(id); added++; } else if (had.v !== h) { want.push(id); changed++; }
+  }
+  const keep = new Set((v.versions as [number, string][]).map((x) => x[0]));
+  const removed = mine.filter((x) => !keep.has(x.id)).length;
+  const fresh = new Map<number, Item>();
+  let extra: any = null;
+  for (let i = 0; i < want.length; i += PAGE) {
+    const d: any = await api.post(`/study/offline/items/${sid}`, { ids: want.slice(i, i + PAGE) });
+    extra = d;
+    for (const x of d.items as Item[]) fresh.set(x.id, { ...x, subject_id: sid });
+  }
+  if (!want.length && !removed) {
+    sm.checked_at = Date.now(); await putMeta(m);
+    return { added: 0, changed: 0, removed: 0 };
+  }
+  const list: Item[] = [];
+  for (const [id] of v.versions as [number, string][]) { const it = fresh.get(id) || byId.get(id); if (it) list.push(it); }
+  let k = 0;
+  for (let i = 0; i < list.length; i += PAGE, k++) await vault.set(page(sid, k), list.slice(i, i + PAGE));
+  for (let j = k; j < sm.pages; j++) await vault.del(page(sid, j));
+  if (extra) await vault.set(lessonsDoc(sid), extra.lessons || {});
+  items.set(sid, list);
+  const m2 = await getMeta();
+  m2.subjects[String(sid)] = { ...sm, count: list.length, pages: k, checked_at: Date.now(),
+    topics: extra?.topics || sm.topics, years: extra ? (extra.years || []).map(String) : sm.years };
+  await putMeta(m2);
+  if (sm.pictures && !web) {
+    // an edited question may have a new picture: fetch it again
+    for (const id of fresh.keys()) await FileSystem.deleteAsync(IMG + id + '.txt', { idempotent: true }).catch(() => {});
+    await savePictures([...fresh.values()]);
+  }
+  return { added, changed, removed };
+}
+
+/** Once a week, on Wi-Fi only, bring every saved subject up to date. */
+async function updateSaved() {
+  const m = await getMeta();
+  const due = Object.values(m.subjects).filter((sm) => Date.now() - (sm.checked_at || sm.saved_at) > UPDATE_EVERY);
+  if (!due.length || !(await onWifi())) return;
+  for (const sm of due) { try { await updateSubject(sm.id); } catch { /* next time */ } }
 }
 
 export async function removeSubject(sid: number) {
   const m = await getMeta();
   const sm = m.subjects[String(sid)];
   if (!sm) return;
-  if (!web) for (const it of await subjectItems(sid)) await FileSystem.deleteAsync(IMG + it.id + '.txt', { idempotent: true }).catch(() => {});
+  if (!web) {
+    const base = getBaseUrl();
+    for (const it of await subjectItems(sid)) {
+      await FileSystem.deleteAsync(IMG + it.id + '.txt', { idempotent: true }).catch(() => {});
+      for (const u of inlineUrls(it, base)) await FileSystem.deleteAsync(inlineFile(u), { idempotent: true }).catch(() => {});
+    }
+  }
   for (let k = 0; k < sm.pages; k++) await vault.del(page(sid, k));
   await vault.del(lessonsDoc(sid));
   items.delete(sid);
@@ -388,6 +512,7 @@ export function syncStudy(force = false): Promise<boolean> {
       m2.last_ok = Date.now();
       await putMeta(m2);
       await refreshAhead();
+      await updateSaved();
       wait = 30000; nextTry = 0;
       emit({ error: '' });
       if (q2.answers.length > 0) setTimeout(() => { syncStudy(true); }, 500);    // more than one batch

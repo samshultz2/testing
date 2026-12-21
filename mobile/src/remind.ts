@@ -102,3 +102,19 @@ export async function clearReminders() {
     await Promise.all(all.filter((n) => n.identifier.startsWith('study-')).map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)));
   } catch { /* nothing set */ }
 }
+
+/** "Send a test reminder in 1 minute": checks this phone really shows them.
+ *  'ok', 'blocked' (notifications are off for the app) or 'web'. */
+export async function testReminder(): Promise<'ok' | 'blocked' | 'web'> {
+  if (web) return 'web';
+  if (!(await allowed(true))) return 'blocked';
+  try {
+    await Notifications.cancelScheduledNotificationAsync('test-reminder').catch(() => {});
+    await Notifications.scheduleNotificationAsync({
+      identifier: 'test-reminder',
+      content: { title: 'Test reminder ✅', body: 'Reminders work on this phone. Your Daily mix reminder will look like this.', data: { path: '/study' } },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 60, channelId: 'study' } as any,
+    });
+    return 'ok';
+  } catch { return 'blocked'; }
+}

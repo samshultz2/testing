@@ -15,3 +15,11 @@ export function isOnline() { return online; }
 export function sawOffline() { set(false); }
 export function sawOnline() { set(true); }
 export function onNet(f: (on: boolean) => void) { subs.add(f); return () => { subs.delete(f); }; }
+
+/** On Wi-Fi (or a cable) rather than mobile data: big downloads wait for this. */
+export async function onWifi() {
+  try {
+    const s = await Network.getNetworkStateAsync();
+    return reach(s) && (s.type === Network.NetworkStateType.WIFI || s.type === Network.NetworkStateType.ETHERNET);
+  } catch { return false; }
+}

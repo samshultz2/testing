@@ -125,3 +125,24 @@ def test_app_use_shows_on_student_activity(app, client, four):
         p = StudentPresence.query.filter_by(student_id=stid).one()
         assert p.area == 'out' and p.last_seen < student_presence.online_cut()
         StudentPresence.query.filter_by(student_id=stid).delete(); db.session.commit()
+
+
+def test_saved_subject_updates_only_what_changed(app, client, four):
+    _c, sids, stid = four
+    tok = _tok(app, client, stid)
+    pack = client.get('/api/v1/study/offline/pack/%d' % sids[2], headers=_h(tok)).get_json()
+    have = {x['id']: x['v'] for x in pack['items']}
+    assert all(have.values())
+    v = client.get('/api/v1/study/offline/versions/%d' % sids[2], headers=_h(tok)).get_json()
+    assert dict((i, h) for i, h in v['versions']) == have          # nothing changed yet
+    ids = sorted(have)
+    with app.app_context():
+        q = db.session.get(MockJAMBQuestion, ids[0])
+        q.explanation = (q.explanation or '') + ' Edited.'
+        db.session.commit()
+    v = dict((i, h) for i, h in client.get('/api/v1/study/offline/versions/%d' % sids[2], headers=_h(tok)).get_json()['versions'])
+    changed = [i for i in v if have.get(i) != v[i]]
+    assert changed == [ids[0]]
+    got = client.post('/api/v1/study/offline/items/%d' % sids[2], headers=_h(tok), json={'ids': changed}).get_json()
+    assert [x['id'] for x in got['items']] == [ids[0]] and got['items'][0]['v'] == v[ids[0]]
+    assert 'Edited.' in got['items'][0]['explain'] and 'topics' in got and 'lessons' in got

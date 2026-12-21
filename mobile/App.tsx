@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -17,6 +17,7 @@ import { AuthProvider, useAuth } from './src/auth';
 import { C, F, Loading, Text } from './src/ui';
 import SchoolScreen from './src/screens/SchoolScreen';
 import LoginScreen from './src/screens/LoginScreen';
+import { PinLockScreen, ReconnectScreen } from './src/screens/LockScreens';
 import HomeScreen from './src/screens/HomeScreen';
 import ResultsScreen from './src/screens/ResultsScreen';
 import ReportScreen from './src/screens/ReportScreen';
@@ -96,12 +97,15 @@ function SignedIn({ id }: { id: number }) {
 }
 
 function Root() {
-  const { ready, baseUrl, school, student } = useAuth();
+  const { ready, baseUrl, school, student, stale, locked } = useAuth();
   if (!ready) return <Loading text="Starting…" />;
+  if (stale) return <ReconnectScreen />;
   return (
     <>
       {student ? <SignedIn id={student.id} /> : null}
       <Routes baseUrl={baseUrl} school={school} student={student} />
+      {/* A cover, not a new screen: what the student was doing (even a test) stays put underneath. */}
+      {student && locked ? <View style={[StyleSheet.absoluteFill, { backgroundColor: C.bg }]}><PinLockScreen /></View> : null}
     </>
   );
 }

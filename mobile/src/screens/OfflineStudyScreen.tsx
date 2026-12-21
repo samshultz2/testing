@@ -9,10 +9,10 @@ import { confirm } from '../confirm';
 import { deletePack, listPacks, Pack, pendingCount, syncAnswers } from '../offline';
 import { isOnline, onNet } from '../offline/net';
 import {
-  aheadDays, doneToday, downloadSubject, onStudyStatus, removeSubject, spaceUsed, stats, streak, StudyStatus,
+  aheadDays, doneToday, downloadSubject, onStudyStatus, removeSubject, updateSubject, spaceUsed, stats, streak, StudyStatus,
   subjectList, SubjectStats, syncStudy,
 } from '../offline/study';
-import { prettyTime, remindersOn, remindTime, schedule, setReminders } from '../remind';
+import { prettyTime, remindersOn, remindTime, schedule, setReminders, testReminder } from '../remind';
 import {
   Button, C, Card, Empty, Grid, Hero, HeroChips, HeroText, HeroTitle, Icon, Loading, P, Pill, Row, Screen, Section, Text, Tile,
 } from '../ui';
@@ -96,6 +96,12 @@ export default function OfflineStudyScreen({ navigation }: any) {
     if (!ok) setMsg('Notifications are off for EduSyncra. Turn them on in the phone’s Settings to get reminders.');
     refresh();
   };
+  const tryReminder = async () => {
+    const r = await testReminder();
+    setMsg(r === 'ok' ? 'A test reminder will pop up in about 1 minute. You can leave the app.'
+      : r === 'web' ? 'Reminders only work in the phone app.'
+      : 'Notifications are off for EduSyncra. Turn them on in the phone’s Settings, then try again.');
+  };
 
   if (!subs || !info) return <Loading />;
   const have = new Set(subs.map((x) => x.id));
@@ -141,6 +147,7 @@ export default function OfflineStudyScreen({ navigation }: any) {
         <Check on={info.remind} onPress={toggleRemind}
           label={`Remind me at ${prettyTime(info.time)} — ${info.time === '18:00' ? 'until we learn when you usually study' : 'when you usually study'}`} />
         <P muted style={{ marginTop: 4 }}>No reminder on days you’ve already done your Daily mix. Works with no data.</P>
+        <Button title="Send a test reminder in 1 minute" kind="ghost" icon="notifications-outline" onPress={tryReminder} style={{ marginTop: 10 }} />
       </Card>
 
       <Section title="Save a subject" />
@@ -183,6 +190,16 @@ export function OfflineSubjectScreen({ route, navigation }: any) {
   const [s, setS] = useState<SubjectStats | null>(null);
   const [meta, setMeta] = useState<any>(null);
   const [busy, setBusy] = useState('');
+  const [note, setNote] = useState('');
+  const update = async () => {
+    setBusy('update'); setNote('');
+    try {
+      const r = await updateSubject(sid);
+      const bits = [r.added && `${r.added} new`, r.changed && `${r.changed} corrected`, r.removed && `${r.removed} removed`].filter(Boolean);
+      setNote(bits.length ? 'Updated: ' + bits.join(', ') + '.' : 'Already up to date.');
+      await load();
+    } catch (e: any) { setNote(e?.message || 'Could not update.'); } finally { setBusy(''); }
+  };
   const load = useCallback(async () => {
     setS(await stats(sid));
     setMeta((await subjectList()).find((x) => x.id === sid) || null);
@@ -240,8 +257,10 @@ export function OfflineSubjectScreen({ route, navigation }: any) {
       <Section title="This subject" />
       <Card>
         <Button title={busy === 'update' ? 'Updating…' : 'Update now'} kind="ghost" icon="cloud-download" disabled={!online || !!busy}
-          onPress={async () => { setBusy('update'); try { await downloadSubject(sid, name, meta.pictures); await load(); } catch { /* shown on the main page */ } finally { setBusy(''); } }} />
-        {!online ? <P muted style={{ marginTop: 6 }}>Connect to the internet to get new questions.</P> : null}
+          onPress={update} />
+        {note ? <P muted style={{ marginTop: 6 }}>{note}</P> : null}
+        {!online ? <P muted style={{ marginTop: 6 }}>Connect to the internet to get new questions.</P>
+          : <P muted style={{ marginTop: 6 }}>Only new and corrected questions are fetched. This also happens by itself once a week on Wi-Fi.</P>}
         <Button title="Remove from this phone" kind="ghost" style={{ marginTop: 8 }} onPress={async () => {
           if (await confirm('Remove ' + name + '?', 'Answers waiting to be sent are kept and still go to your school.', 'Remove')) {
             await removeSubject(sid); navigation.goBack();

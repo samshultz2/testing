@@ -1,9 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Linking } from 'react-native';
+import { AppState, Linking } from 'react-native';
 import { api, clearToken, forgetSchool, loadSaved, saveSession, School, schoolUrlFrom, setSignedOutHandler, Student } from './api';
 import { PLATFORM_DOMAIN } from './config';
 import { vault } from './offline/vault';
 import { wipeStudy } from './offline/study';
+import { clearPin, hasPin, RELOCK_MS } from './offline/lock';
 import { clearReminders } from './remind';
 
 /** What an "Open the app" link from the school's page filled in for the student. */
@@ -37,16 +38,28 @@ type AuthState = {
   changeSchool: () => Promise<void>;
   setSchool: (s: School | null, base?: string) => void;
   prefill: Prefill;
+  /** Opened offline after 30 days without the school: must connect first. */
+  stale: boolean;
+  retry: () => Promise<void>;
+  /** The student's app PIN is being asked for. */
+  locked: boolean;
+  unlock: () => void;
 };
 
 const Ctx = createContext<AuthState | null>(null);
 
 const ME = 'me';
+/** The app opens without the school for this long after it was last online. */
+export const OFFLINE_DAYS = 30;
+const DAY = 86400000;
 /** Everything kept on the phone for this student goes at sign-out. */
 async function forgetOffline() {
   await clearReminders();
   await wipeStudy();
+  await clearPin();
 }
+const remember = (base: string, school: School, student: Student) =>
+  vault.set(ME, { base, school, student, checked: Date.now() }).catch(() => {});
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
@@ -54,8 +67,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [school, setSchoolState] = useState<School | null>(null);
   const [student, setStudent] = useState<Student | null>(null);
   const [prefill, setPrefill] = useState<Prefill>({ schoolText: '', studentId: '' });
+  const [stale, setStale] = useState(false);
+  const [locked, setLocked] = useState(false);
   const signedIn = useRef(false);
   signedIn.current = !!student;
+  const awayAt = useRef(0);
 
   // A link from the school's Get-the-app page. Ignored while signed in. A
   // school on the EduSyncra domain is opened straight away (the student just
@@ -72,25 +88,57 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch { /* offline or not found: the school box stays filled in */ }
   }, []);
 
+  // Signed in with the token saved on this phone. With no connection, open with
+  // what the phone saved last time, for up to 30 days since it last reached
+  // the school (then it must connect once, so a removed student or a changed
+  // password takes effect).
+  const openSaved = useCallback(async (base: string) => {
+    try {
+      const me = await api.get('/me');
+      setSchoolState(me.school); setStudent(me.student); setStale(false);
+      remember(base, me.school, me.student);
+    } catch (e: any) {
+      const last = e?.code === 'offline' ? await vault.get<any>(ME).catch(() => null) : null;
+      if (!last || last.base !== base) throw e;
+      setSchoolState(last.school);
+      // Saved before this rule: counts from now.
+      if (!last.checked) remember(base, last.school, last.student);
+      if (last.checked && Date.now() - last.checked > OFFLINE_DAYS * DAY) { setStale(true); return; }
+      setStudent(last.student);
+    }
+    if (await hasPin()) setLocked(true);
+  }, []);
+
+  const retry = useCallback(async () => {
+    const saved = await loadSaved();
+    if (!saved.baseUrl || !saved.token) { setStale(false); return; }
+    try { await openSaved(saved.baseUrl); } catch (e: any) {
+      if (e?.code !== 'offline') { setStale(false); setStudent(null); }
+      throw e;
+    }
+  }, [openSaved]);
+
+  // Ask for the PIN again after a minute away from the app.
   useEffect(() => {
-    setSignedOutHandler(() => { forgetOffline(); setStudent(null); });
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'background') awayAt.current = Date.now();
+      else if (st === 'active' && awayAt.current && Date.now() - awayAt.current > RELOCK_MS && signedIn.current) {
+        awayAt.current = 0;
+        hasPin().then((on) => { if (on) setLocked(true); });
+      }
+    });
+    return () => sub.remove();
+  }, []);
+
+  useEffect(() => {
+    setSignedOutHandler(() => { forgetOffline(); setStudent(null); setLocked(false); setStale(false); });
     (async () => {
       const saved = await loadSaved();
       setBase(saved.baseUrl);
       if (saved.baseUrl) {
         try {
           if (saved.token) {
-            try {
-              const me = await api.get('/me');
-              setSchoolState(me.school); setStudent(me.student);
-              vault.set(ME, { base: saved.baseUrl, school: me.school, student: me.student }).catch(() => {});
-            } catch (e: any) {
-              // No connection: open with what this phone saved last time, so
-              // offline study works for as long as needed.
-              const last = e?.code === 'offline' ? await vault.get<any>(ME).catch(() => null) : null;
-              if (!last || last.base !== saved.baseUrl) throw e;
-              setSchoolState(last.school); setStudent(last.student);
-            }
+            await openSaved(saved.baseUrl);
           } else {
             const s = await api.probe(saved.baseUrl, '/school');
             setSchoolState(s.school);
@@ -105,26 +153,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     })();
     const sub = Linking.addEventListener('url', (e) => { handleLink(e.url); });
     return () => sub.remove();
-  }, [handleLink]);
+  }, [handleLink, openSaved]);
 
   const signIn = useCallback(async (base: string, token: string, s: School, st: Student) => {
     await saveSession(base, token);
-    setBase(base); setSchoolState(s); setStudent(st);
-    vault.set(ME, { base, school: s, student: st }).catch(() => {});
+    setBase(base); setSchoolState(s); setStudent(st); setStale(false);
+    remember(base, s, st);
   }, []);
 
   const signOut = useCallback(async () => {
     try { await api.post('/auth/logout'); } catch { /* token may already be dead */ }
     await clearToken();
     await forgetOffline();
-    setStudent(null);
+    setStudent(null); setLocked(false); setStale(false);
   }, []);
 
   const changeSchool = useCallback(async () => {
     try { await api.post('/auth/logout'); } catch { /* ignore */ }
     await forgetSchool();
     await forgetOffline();
-    setBase(''); setSchoolState(null); setStudent(null);
+    setBase(''); setSchoolState(null); setStudent(null); setLocked(false); setStale(false);
   }, []);
 
   const setSchool = useCallback((s: School | null, base?: string) => {
@@ -132,8 +180,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (base !== undefined) setBase(base);
   }, []);
 
-  const value = useMemo(() => ({ ready, baseUrl, school, student, signIn, signOut, changeSchool, setSchool, prefill }),
-    [ready, baseUrl, school, student, signIn, signOut, changeSchool, setSchool, prefill]);
+  const unlock = useCallback(() => setLocked(false), []);
+  const value = useMemo(() => ({ ready, baseUrl, school, student, signIn, signOut, changeSchool, setSchool, prefill, stale, retry, locked, unlock }),
+    [ready, baseUrl, school, student, signIn, signOut, changeSchool, setSchool, prefill, stale, retry, locked, unlock]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
