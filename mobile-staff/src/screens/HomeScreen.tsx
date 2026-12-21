@@ -89,7 +89,7 @@ function Head({ title, action, onAction }: { title: string; action?: string; onA
 export default function HomeScreen({ navigation }: any) {
   const [bell, setBell] = useState(0);
   useEffect(() => onUnread(setBell), []);
-  const { user, school, features: f } = useAuth();
+  const { user, school, features: f, offline, daysLeft } = useAuth();
   const today = useToday(!!f.timetable);
   const over = useOverview(!!f.dashboard, !!f.fees);
   const clock = useLoad(() => api.get('/staff/me/today').catch(() => null), []);
@@ -161,6 +161,25 @@ export default function HomeScreen({ navigation }: any) {
         <HeaderIcon icon="notifications-outline" label="Notifications" badge={bell} onPress={() => navigation.navigate('Notifications')} />
       </View>
 
+      {offline ? (
+        <View style={{ backgroundColor: tbg('#1e293b'), borderRadius: 18, padding: 16, marginBottom: 16 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Icon name="cloud-offline-outline" size={20} color="#fff" />
+            <Text style={{ color: '#fff', fontFamily: F.bold, fontSize: 15.5, marginLeft: 8, flex: 1 }}>You're offline</Text>
+            <Text style={{ color: '#cbd5e1', fontSize: 12 }}>{daysLeft} day{daysLeft === 1 ? '' : 's'} left</Text>
+          </View>
+          <Text style={{ color: '#cbd5e1', marginTop: 6, lineHeight: 19 }}>
+            {f.attendance ? 'Registers kept on this phone still work. Everything is sent when the internet is back.' : 'Some pages need the internet. The app reconnects by itself.'}
+          </Text>
+          {f.attendance ? (
+            <Pressable onPress={() => navigation.navigate('AttMark')} accessibilityRole="button"
+              style={{ backgroundColor: '#fff', borderRadius: 12, paddingVertical: 10, alignItems: 'center', marginTop: 12 }}>
+              <Text style={{ color: '#0f172a', fontFamily: F.bold }}>Take the register</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : null}
+
       <View style={{ marginBottom: 16, paddingHorizontal: 2 }}>
         <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: 12, letterSpacing: 1 }}>
           {`${DAYS[weekday()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`.toUpperCase()}
@@ -198,7 +217,7 @@ export default function HomeScreen({ navigation }: any) {
         <>
           <Head title="School at a glance" action={f.attendance ? 'Insights' : undefined} onAction={() => navigation.navigate('AttAnalytics')} />
           <View style={{ flexDirection: 'row', gap: 10, marginBottom: 10 }}>
-            <StudentsTile st={st} onPress={f.students ? () => navigation.navigate('Students') : undefined} />
+            <StudentsTile st={st} onPress={f.students ? () => navigation.navigate(navigation.getState()?.routeNames?.includes('Students') ? 'Students' : 'StudentsList') : undefined} />
             <AttendanceTile st={st} pulse={pulse.data} onPress={f.attendance ? () => navigation.navigate('Attendance') : undefined} />
           </View>
           {fin ? <FeesCard fin={fin} onOpen={() => navigation.navigate('FinHome')} onOwing={() => navigation.navigate('FinDefaulters')} /> : null}

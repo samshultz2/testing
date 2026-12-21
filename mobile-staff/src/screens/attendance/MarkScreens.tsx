@@ -1,5 +1,5 @@
 // Taking the register: one day (morning and afternoon) or a whole week.
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { api } from '../../api';
 import { actJson } from '../../site';
@@ -9,6 +9,9 @@ import { ActionMenu, Banner, Head, Meter, SaveBar, Seg } from '../../kit';
 import { Button, C, ErrorBox, Icon, Loading, s, Screen, Text } from '../../ui';
 import { Av, byGender, ClassChips, Ctx, DateStepper, fmtPct, GroupHead, niceDate, Pick, paramsOf, useAttCtx, useClassPick, WeekStepper } from './common';
 import { tbg, tfg, tbd } from '../../theme';
+import { getClass, getMeta, localToday, onAttStatus, saveLocal, syncAttendance } from '../../offline/attendance';
+import { ClassDoc, dayInfo, Meta, previousTaken, rosterFor } from '../../offline/attMath';
+import { OfflineStrip } from '../OfflineScreens';
 
 type Mark = { am: boolean; pm: boolean };
 
@@ -42,26 +45,61 @@ const clsName = (d: any, id: any) => {
 };
 
 /** Today's register: everyone starts present; tap AM / PM, or a name for the whole day. */
-export function AttMarkScreen({ route }: any) {
+/** The phone's own copy of a class register (kept for offline use), refreshed
+ *  whenever a sync brings new marks. `checked` is false until we know. */
+function useOfflineClass(cls: string) {
+  const [st, setSt] = useState<{ checked: boolean; doc: ClassDoc | null; meta: Meta | null; for: string }>({ checked: false, doc: null, meta: null, for: '' });
+  const [tick, setTick] = useState(0);
+  useEffect(() => onAttStatus((x) => setTick(x.last_ok + x.classes)), []);
+  useEffect(() => {
+    let live = true;
+    if (!cls) { setSt({ checked: true, doc: null, meta: null, for: '' }); return; }
+    Promise.all([getClass(cls), getMeta()]).then(([doc, meta]) => {
+      if (live) setSt({ checked: true, doc: doc && meta ? doc : null, meta: meta || null, for: cls });
+    }).catch(() => live && setSt({ checked: true, doc: null, meta: null, for: cls }));
+    return () => { live = false; };
+  }, [cls, tick]);
+  return st.for === cls || !cls ? st : { checked: false, doc: null, meta: null, for: '' };
+}
+
+export function AttMarkScreen({ route, navigation }: any) {
   const p = paramsOf(route);
   const ctx = useAttCtx(p.term_id);
   const d = ctx.data;
   const [cls, setCls] = useClassPick(d, p.assignment_id);
   const [date, setDate] = useState<string>(p.date || '');
   useEffect(() => { if (d && !date) setDate(d.today); }, [d]); // eslint-disable-line react-hooks/exhaustive-deps
-  const roster = useLoader<any>(() => (cls && date ? api.site('/attendance/api/roster', { assignment_id: cls, date }) : null), [cls, date]);
+  const off = useOfflineClass(cls);
+  const local = off.doc && off.meta ? { doc: off.doc, meta: off.meta } : null;
+  // Kept on this phone: read the register from the phone (instant, works offline).
+  const localRoster = useMemo(() => {
+    if (!local || !date) return null;
+    const info = dayInfo(local.meta, date);
+    const future = date > localToday();
+    return { students: rosterFor(local.doc, date), class_name: local.doc.name, date, week_id: future ? null : info.week_id,
+      school_day: info.school_day && !future, holiday: info.holiday, weekend: info.weekend, future };
+  }, [local?.doc, local?.meta, date]); // eslint-disable-line react-hooks/exhaustive-deps
+  const roster = useLoader<any>(() => (cls && date && off.checked && !local ? api.site('/attendance/api/roster', { assignment_id: cls, date }) : null),
+    [cls, date, off.checked, !!local]);
+  const r = localRoster || roster.data;
   const [marks, setMarks] = useState<Record<number, Mark>>({});
   const [saved, setSaved] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: any; text: string } | null>(null);
+  const dirty = useRef('');
 
   useEffect(() => {
+    // A background sync must not wipe taps that haven't been saved yet.
+    const key = cls + '|' + date;
+    if (dirty.current === key) return;
     const m: Record<number, Mark> = {};
-    (roster.data?.students || []).forEach((x: any) => { m[x.enrollment_id] = { am: !!x.morning_present, pm: !!x.afternoon_present }; });
+    (r?.students || []).forEach((x: any) => { m[x.enrollment_id] = { am: !!x.morning_present, pm: !!x.afternoon_present }; });
     setMarks(m); setSaved(''); setMsg(null);
-  }, [roster.data]);
+  }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { dirty.current = ''; }, [cls, date]);
+  const touch = () => { dirty.current = cls + '|' + date; };
 
-  const list: any[] = roster.data?.students || [];
+  const list: any[] = r?.students || [];
   const get = (id: number) => marks[id] || { am: true, pm: true };
   const am = list.filter((x) => get(x.enrollment_id).am).length;
   const pm = list.filter((x) => get(x.enrollment_id).pm).length;
@@ -69,33 +107,49 @@ export function AttMarkScreen({ route }: any) {
   const half = list.filter((x) => get(x.enrollment_id).am !== get(x.enrollment_id).pm);
   const sig = date + JSON.stringify(marks);
   const isSaved = saved === sig;
-  const r = roster.data;
   const notSchool = r && r.school_day === false;
   const editable = r && list.length && !notSchool && r.week_id;
 
-  const setAll = (sess: 'am' | 'pm' | 'all', v: boolean) => setMarks(() => {
+  const setAll = (sess: 'am' | 'pm' | 'all', v: boolean) => { touch(); setMarks(() => {
     const m: Record<number, Mark> = {};
     list.forEach((x) => { const c = get(x.enrollment_id); m[x.enrollment_id] = { am: sess === 'pm' ? c.am : v, pm: sess === 'am' ? c.pm : v }; });
     return m;
-  });
-  const flip = (id: number, sess: 'am' | 'pm') => setMarks((m) => ({ ...m, [id]: { ...get(id), [sess]: !get(id)[sess] } }));
-  const flipBoth = (id: number) => setMarks((m) => { const c = get(id); const v = !(c.am || c.pm); return { ...m, [id]: { am: v, pm: v } }; });
+  }); };
+  const flip = (id: number, sess: 'am' | 'pm') => { touch(); setMarks((m) => ({ ...m, [id]: { ...get(id), [sess]: !get(id)[sess] } })); };
+  const flipBoth = (id: number) => { touch(); setMarks((m) => { const c = get(id); const v = !(c.am || c.pm); return { ...m, [id]: { am: v, pm: v } }; }); };
 
   const save = async () => {
     setBusy(true); setMsg(null);
+    const full = list.filter((x) => get(x.enrollment_id).am && get(x.enrollment_id).pm).length;
+    if (local) {
+      try {
+        await saveLocal(Number(cls), list.map((x) => ({ enrollment_id: x.enrollment_id, date, ...get(x.enrollment_id) })));
+      } catch (e: any) { setBusy(false); haptic.error(); setMsg({ tone: 'error', text: `Couldn't save: ${e?.message || e}` }); return; }
+      setBusy(false); setSaved(sig); dirty.current = ''; haptic.success();
+      setMsg({ tone: 'success', text: `Saved for ${niceDate(date, true)}: ${full} of ${list.length} present all day.${d?.offline ? ' It will be sent when you\'re back online.' : ''}` });
+      return;
+    }
     const res = await sendOrQueue({ kind: 'json', url: '/attendance/api/mark', label: `Attendance · ${clsName(d, cls)} · ${niceDate(date)}`,
       body: { assignment_id: Number(cls), date, mode: 'dual',
         am: list.filter((x) => get(x.enrollment_id).am).map((x) => x.enrollment_id),
         pm: list.filter((x) => get(x.enrollment_id).pm).map((x) => x.enrollment_id) } });
     setBusy(false);
     if (!res.ok) { haptic.error(); setMsg({ tone: 'error', text: `Couldn't save: ${res.error}` }); return; }
-    setSaved(sig);
+    setSaved(sig); dirty.current = '';
     if (res.queued) { haptic.warn(); setMsg({ tone: 'warn', text: res.message }); return; }
     haptic.success();
-    const full = list.filter((x) => get(x.enrollment_id).am && get(x.enrollment_id).pm).length;
     setMsg({ tone: 'success', text: `Saved for ${niceDate(date, true)}: ${full} of ${list.length} present all day.` });
   };
   const copyPrev = async () => {
+    if (local) {
+      const from = previousTaken(local.doc, local.meta, date);
+      if (!from) { setMsg({ tone: 'warn', text: 'Nothing to copy from the previous school day.' }); return; }
+      const m: Record<number, Mark> = {};
+      rosterFor(local.doc, from).forEach((x) => { m[x.enrollment_id] = { am: x.morning_present, pm: x.afternoon_present }; });
+      touch(); setMarks(m);
+      setMsg({ tone: 'success', text: `Copied the marks from ${niceDate(from)}. Check them, then tap Save.` });
+      return;
+    }
     setBusy(true); setMsg(null);
     const res = await actJson('/attendance/api/copy-previous', { assignment_id: Number(cls), date });
     setBusy(false);
@@ -103,29 +157,35 @@ export function AttMarkScreen({ route }: any) {
     setMsg({ tone: res.copied ? 'success' : 'warn', text: res.copied ? `Copied ${res.copied} marks from ${niceDate(res.from)}.` : (res.note || 'Nothing to copy from the previous school day.') });
     roster.reload();
   };
+  const reload = () => { if (local) syncAttendance(); else roster.reload(); };
+  const loadingRoster = local ? false : roster.loading;
 
   if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading />;
   if (!d.can_mark) return <Screen><Pick icon="lock-closed-outline" title="View only" text="Your account can see attendance reports but not mark registers." /></Screen>;
 
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
-      <Screen refreshing={roster.loading} onRefresh={roster.reload}>
-        <Head title="Take the register" sub={d.term?.name}
+      <Screen refreshing={loadingRoster} onRefresh={reload}>
+        <Head title="Take the register" sub={d.offline ? `${d.term?.name || ''} · offline` : d.term?.name}
           right={editable ? <ActionMenu title="Register" items={[
             { icon: 'checkmark-done', label: 'Everyone present', onPress: () => setAll('all', true) },
             { icon: 'close-circle-outline', label: 'Everyone absent', onPress: () => setAll('all', false) },
             { icon: 'sunny-outline', label: 'Clear morning (AM)', onPress: () => setAll('am', false) },
             { icon: 'moon-outline', label: 'Clear afternoon (PM)', onPress: () => setAll('pm', false) },
             { icon: 'copy-outline', label: 'Copy the previous school day', onPress: copyPrev },
+            ...(local ? [{ icon: 'stats-chart-outline' as const, label: 'Class figures (works offline)', onPress: () => navigation.navigate('AttOfflineStats', { assignment_id: cls }) }] : []),
           ]} /> : null} />
         <ClassChips classes={d.classes} value={cls} onChange={setCls} />
         {date ? <DateStepper date={date} setDate={setDate} today={d.today} /> : null}
+        <OfflineStrip kept={!!local} onOpen={() => navigation.navigate('Offline')} />
         {msg ? <Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /> : null}
         {!cls ? <Pick icon="hand-left-outline" title="Pick a class" text="Choose a class above to load its register." />
-          : roster.error ? <ErrorBox message={roster.error} onRetry={roster.reload} />
+          : !local && roster.error ? (d.offline
+            ? <Pick icon="cloud-offline-outline" title="Not kept on this phone" text="This class's register isn't saved for offline use. Connect to the internet, then turn it on in Offline registers." />
+            : <ErrorBox message={roster.error} onRetry={roster.reload} />)
           : !r ? <Loading />
-          : notSchool ? <Pick icon="calendar-clear-outline" title="Not a school day"
-              text={r.holiday ? `${niceDate(r.date, true)} is ${r.holiday.type ? r.holiday.type.toLowerCase() : 'a holiday'}: ${r.holiday.reason}.` : r.weekend ? 'This date is a weekend.' : 'This date is not a school day.'} />
+          : notSchool ? <Pick icon="calendar-clear-outline" title={r.future ? 'Not yet' : 'Not a school day'}
+              text={r.future ? "That day hasn't come yet." : r.holiday ? `${niceDate(r.date, true)} is ${r.holiday.type ? r.holiday.type.toLowerCase() : 'a holiday'}: ${r.holiday.reason}.` : r.weekend ? 'This date is a weekend.' : 'This date is not a school day.'} />
           : !list.length ? <Pick icon="people-outline" title="No students enrolled" text="This class has no active enrolments for the term." />
           : (
             <>

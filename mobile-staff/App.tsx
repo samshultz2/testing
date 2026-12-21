@@ -94,6 +94,8 @@ import { AttAnalyticsScreen, AttInterventionsScreen, AttStudentScreen } from './
 import CampaignScreen from './src/screens/comms/CampaignScreen';
 import { AnnouncementsScreen, CommsComposeScreen, CommsHistoryScreen, CommsHubScreen, CommsReportsScreen, CommsSettingsScreen, ContactsScreen, InboxScreen, InboxThreadScreen, TemplatesScreen } from './src/screens/comms/CommsScreens';
 import { tbg, tfg, tbd } from './src/theme';
+import { AttOfflineStatsScreen, OfflineLockScreen, OfflineScreen } from './src/screens/OfflineScreens';
+import { startAttendanceSync, syncAttendance } from './src/offline/attendance';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -112,7 +114,12 @@ const icon = (name: string) => ({ color, focused }: { color: string; focused: bo
 function MainTabs() {
   // Room for an icon plus a DM Sans label, plus the phone's navigation-bar inset.
   const insets = useSafeAreaInsets();
-  const { features } = useAuth();
+  const { features, user, offline } = useAuth();
+  // The second tab is the thing this person opens most: class teachers take
+  // registers, bursars take fees, everyone else browses students.
+  const second = features.attendance && user?.is_teacher && !user?.is_admin ? 'register'
+    : offline && features.attendance ? 'register'
+    : features.students ? 'students' : features.fees ? 'fees' : null;
   return (
     <Tabs.Navigator screenOptions={{
       headerShown: false, tabBarActiveTintColor: C.brand, tabBarInactiveTintColor: C.faint,
@@ -122,7 +129,10 @@ function MainTabs() {
       sceneStyle: { backgroundColor: C.bg },
     }}>
       <Tabs.Screen name="Home" component={HomeScreen} options={{ tabBarIcon: icon('home'), title: 'Home' }} />
-      {features.students ? <Tabs.Screen name="Students" component={StudentsScreen} options={{ tabBarIcon: icon('people'), title: 'Students', headerShown: true, ...tabHeader }} /> : null}
+      {second === 'register' ? <Tabs.Screen name="Register" component={AttMarkScreen} options={{ tabBarIcon: icon('checkbox'), title: 'Register', headerShown: true, headerTitle: 'Attendance', ...tabHeader }} />
+        : second === 'students' ? <Tabs.Screen name="Students" component={StudentsScreen} options={{ tabBarIcon: icon('people'), title: 'Students', headerShown: true, ...tabHeader }} />
+        : second === 'fees' ? <Tabs.Screen name="FeesTab" component={FeesScreen} options={{ tabBarIcon: icon('wallet'), title: 'Fees', headerShown: true, headerTitle: 'Fees and payments', ...tabHeader }} />
+        : null}
       <Tabs.Screen name="QuickAdd" component={Blank} options={{ title: '', tabBarButton: () => <QuickAddButton /> }} />
       <Tabs.Screen name="All" component={MenuScreen} options={{ tabBarIcon: icon('grid'), title: 'Menu' }} />
       <Tabs.Screen name="Me" component={MeScreen} options={{ tabBarIcon: icon('person-circle'), title: 'Me' }} />
@@ -134,8 +144,9 @@ const tabHeader = { headerStyle: { backgroundColor: C.bg }, headerShadowVisible:
   headerTitleStyle: { fontFamily: F.head, fontSize: 19, color: C.ink } };
 
 function Root() {
-  const { ready, baseUrl, school, user } = useAuth();
+  const { ready, baseUrl, school, user, locked } = useAuth();
   if (!ready) return <Loading text="Starting…" />;
+  if (locked) return <OfflineLockScreen />;
   return (
     <Stack.Navigator screenOptions={header}>
       {!baseUrl || !school ? (
@@ -152,6 +163,8 @@ function Root() {
           <Stack.Screen name="Search" component={SearchScreen} options={{ title: 'Search everything' }} />
           <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ title: 'Notifications' }} />
           <Stack.Screen name="Outbox" component={OutboxScreen} options={{ title: 'Waiting to send' }} />
+          <Stack.Screen name="Offline" component={OfflineScreen} options={{ title: 'Working offline' }} />
+          <Stack.Screen name="AttOfflineStats" component={AttOfflineStatsScreen} options={{ title: 'Class figures' }} />
           <Stack.Screen name="Attendance" component={AttendanceScreen} />
           <Stack.Screen name="AttMark" component={AttMarkScreen} options={{ title: 'Attendance' }} />
           <Stack.Screen name="AttWeek" component={AttWeekScreen} options={{ title: 'Attendance' }} />
@@ -491,9 +504,16 @@ function Root() {
 /** Phone extras while signed in: notifications, the offline outbox, home-screen
  *  shortcuts, edusyncrastaff:// links, the offline bar and the fingerprint lock. */
 function SignedInExtras() {
-  const { user, features } = useAuth();
+  const { user, features, locked, offline } = useAuth();
   const [lock, setLock] = useState<{ on: boolean; label: string }>({ on: false, label: 'Fingerprint' });
-  const live = !!user && !user.must_change_password;
+  const live = !!user && !user.must_change_password && !locked;
+  // Registers kept on the phone, synced in the background.
+  useEffect(() => {
+    if (!live || !features.attendance || !user) return;
+    return startAttendanceSync(user.id);
+  }, [live, features.attendance, user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Back online after working offline: send the register marks straight away.
+  useEffect(() => { if (live && features.attendance && !offline) syncAttendance(); }, [offline]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!live) return;
     const stops = [startOutbox(), startNotifications()];
@@ -537,8 +557,8 @@ function SignedInExtras() {
   if (!live) return null;
   return (
     <>
-      <OfflineBar onOpen={() => rootNav.navigate('Outbox')} />
-      <AppLock enabled={lock.on} label={lock.label} />
+      <OfflineBar onOpen={() => rootNav.navigate('Outbox')} onRegisters={features.attendance ? () => rootNav.navigate('Offline') : undefined} />
+      <AppLock enabled={lock.on} label={lock.label} unlocked={offline} />
     </>
   );
 }

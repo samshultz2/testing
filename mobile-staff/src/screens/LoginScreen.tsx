@@ -9,7 +9,7 @@ import { tbg, tfg, tbd } from '../theme';
 const deviceInfo = () => ({ device: 'Staff app (' + Platform.OS + ')', platform: Platform.OS, app_version: APP_VERSION });
 
 export default function LoginScreen() {
-  const { school, baseUrl, signIn, changeSchool } = useAuth();
+  const { school, baseUrl, signIn, changeSchool, offlineNote } = useAuth();
   const [username, setUsername] = useState('');
   const [pw, setPw] = useState('');
   const [ticket, setTicket] = useState('');        // two-step sign-in waiting for a code
@@ -65,6 +65,12 @@ export default function LoginScreen() {
         </>
       ) : (
         <>
+          {offlineNote ? (
+            <Card style={{ flexDirection: 'row', alignItems: 'flex-start', backgroundColor: tbg('#fffbeb'), borderColor: tbd('#fde68a') }}>
+              <Icon name="cloud-offline-outline" size={18} color={tfg('#b45309')} style={{ marginRight: 8, marginTop: 1 }} />
+              <Text style={{ flex: 1, color: tfg('#92400e'), lineHeight: 19 }}>{offlineNote}</Text>
+            </Card>
+          ) : null}
           <Hero compact>
             <HeroTitle>Staff sign-in</HeroTitle>
             <HeroText>Use the username (or email) and password you use on the school website.</HeroText>

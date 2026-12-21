@@ -2,7 +2,8 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { forgetPush } from './push';
 import { clearOutbox } from './outbox';
 import { clearMenuPrefs } from './menuAreas';
-import { api, clearToken, Features, forgetSchool, loadSaved, saveSession, School, setSignedOutHandler, StaffUser } from './api';
+import { api, ApiError, clearToken, Features, forgetSchool, getToken, loadSaved, saveSession, School, setSignedOutHandler, StaffUser } from './api';
+import { forgetOffline, rememberOnline, savedSession } from './offline/session';
 
 type AuthState = {
   ready: boolean;
@@ -10,6 +11,14 @@ type AuthState = {
   school: School | null;
   user: StaffUser | null;
   features: Features;
+  /** Opened without a connection from the saved account (registers still work). */
+  offline: boolean;
+  /** Offline and waiting for the fingerprint, phone lock or app PIN. */
+  locked: boolean;
+  /** Why the sign-in screen shows instead of offline use ('' when it doesn't apply). */
+  offlineNote: string;
+  daysLeft: number;
+  unlock: () => void;
   signIn: (base: string, token: string, school: School, user: StaffUser, features: Features) => Promise<void>;
   refresh: () => Promise<void>;
   setUser: (u: StaffUser) => void;
@@ -26,41 +35,72 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [school, setSchoolState] = useState<School | null>(null);
   const [user, setUser] = useState<StaffUser | null>(null);
   const [features, setFeatures] = useState<Features>({});
+  const [offline, setOffline] = useState(false);
+  const [locked, setLocked] = useState(false);
+  const [offlineNote, setOfflineNote] = useState('');
+  const [daysLeft, setDaysLeft] = useState(0);
+
+  const online = useCallback((me: any) => {
+    setSchoolState(me.school); setUser(me.user); setFeatures(me.features || {});
+    setOffline(false); setLocked(false); setOfflineNote('');
+    rememberOnline(me.school, me.user, me.features || {}).catch(() => {});
+  }, []);
 
   useEffect(() => {
-    setSignedOutHandler(() => setUser(null));
+    // The school ended this sign-in (signed out elsewhere, account stopped):
+    // nothing of it stays on the phone.
+    setSignedOutHandler(() => { setUser(null); setOffline(false); setLocked(false); forgetOffline().catch(() => {}); });
     (async () => {
       const saved = await loadSaved();
       setBase(saved.baseUrl);
       if (saved.baseUrl) {
         try {
           if (!saved.token) throw new Error('no token');
-          const me = await api.get('/staff/me');
-          setSchoolState(me.school); setUser(me.user); setFeatures(me.features || {});
-        } catch {
-          // Offline or signed out: show the sign-in screen for the saved school.
-          try { const s = await api.probe(saved.baseUrl, '/school'); setSchoolState(s.school); } catch { /* offline */ }
+          online(await api.get('/staff/me'));
+        } catch (e: any) {
+          const noNet = e instanceof ApiError && e.code === 'offline';
+          const s = noNet && saved.token ? await savedSession().catch(() => null) : null;
+          if (s && !s.expired) {
+            setSchoolState(s.school); setUser(s.user); setFeatures(s.features || {});
+            setOffline(true); setLocked(true); setDaysLeft(s.days_left);
+          } else {
+            if (s?.expired) {
+              setSchoolState(s.school);
+              setOfflineNote(`This phone has been offline for over 30 days. Connect to the internet and sign in to keep working. Registers saved on the phone are kept and will be sent.`);
+            }
+            // Offline or signed out: show the sign-in screen for the saved school.
+            try { const r = await api.probe(saved.baseUrl, '/school'); setSchoolState(r.school); } catch { /* offline */ }
+          }
         }
       }
       setReady(true);
     })();
-  }, []);
+  }, [online]);
+
+  // While working offline, look for the connection every 30 seconds.
+  useEffect(() => {
+    if (!offline) return;
+    const t = setInterval(() => {
+      if (!getToken()) return;
+      api.get('/staff/me').then(online).catch(() => {});
+    }, 30000);
+    return () => clearInterval(t);
+  }, [offline, online]);
 
   const signIn = useCallback(async (base: string, token: string, s: School, u: StaffUser, f: Features) => {
     await saveSession(base, token);
-    setBase(base); setSchoolState(s); setUser(u); setFeatures(f || {});
-  }, []);
+    setBase(base);
+    online({ school: s, user: u, features: f || {} });
+  }, [online]);
 
-  const refresh = useCallback(async () => {
-    const me = await api.get('/staff/me');
-    setSchoolState(me.school); setUser(me.user); setFeatures(me.features || {});
-  }, []);
+  const refresh = useCallback(async () => { online(await api.get('/staff/me')); }, [online]);
 
   const signOut = useCallback(async () => {
     await forgetPush();
     try { await api.post('/staff/logout'); } catch { /* token may already be dead */ }
     await clearToken();
-    setUser(null);
+    await forgetOffline().catch(() => {});
+    setUser(null); setOffline(false); setLocked(false);
   }, []);
 
   const changeSchool = useCallback(async () => {
@@ -69,7 +109,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     clearMenuPrefs();
     try { await api.post('/staff/logout'); } catch { /* ignore */ }
     await forgetSchool();
-    setBase(''); setSchoolState(null); setUser(null);
+    await forgetOffline().catch(() => {});
+    setBase(''); setSchoolState(null); setUser(null); setOffline(false); setLocked(false); setOfflineNote('');
   }, []);
 
   const setSchool = useCallback((s: School | null, base?: string) => {
@@ -77,8 +118,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (base !== undefined) setBase(base);
   }, []);
 
-  const value = useMemo(() => ({ ready, baseUrl, school, user, features, signIn, refresh, setUser, signOut, changeSchool, setSchool }),
-    [ready, baseUrl, school, user, features, signIn, refresh, signOut, changeSchool, setSchool]);
+  const unlock = useCallback(() => setLocked(false), []);
+
+  const value = useMemo(() => ({ ready, baseUrl, school, user, features, offline, locked, offlineNote, daysLeft, unlock,
+    signIn, refresh, setUser, signOut, changeSchool, setSchool }),
+    [ready, baseUrl, school, user, features, offline, locked, offlineNote, daysLeft, unlock, signIn, refresh, signOut, changeSchool, setSchool]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

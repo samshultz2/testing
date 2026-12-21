@@ -1,6 +1,7 @@
 // Phone-only extras: the camera scanner, search across everything, the
 // notification bell, saves waiting to send, the offline bar, the fingerprint
 // lock and rows that swipe to reveal actions.
+import { onAttStatus } from '../offline/attendance';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, AppState, PanResponder, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { CameraView, useCameraPermissions, BarcodeType } from 'expo-camera';
@@ -287,23 +288,27 @@ export function OutboxScreen() {
 
 // ---------------------------------------------------------------- offline bar
 /** A thin bar under the status bar: offline, or saves waiting to send. */
-export function OfflineBar({ onOpen }: { onOpen: () => void }) {
+export function OfflineBar({ onOpen, onRegisters }: { onOpen: () => void; onRegisters?: () => void }) {
   const net = useNetworkState();
   const [jobs, setJobs] = useState<Job[]>([]);
+  const [att, setAtt] = useState(0);
   const insets = useSafeAreaInsets();
   useEffect(() => onOutbox(setJobs), []);
+  useEffect(() => onAttStatus((s) => setAtt(s.pending)), []);
   const off = net.isConnected === false || net.isInternetReachable === false;
-  const waiting = jobs.length;
+  const waiting = jobs.length + att;
   if (!off && !waiting) return null;
   const failed = jobs.some((j) => j.error);
+  // Register marks sync by themselves; the outbox screen is for other saves.
+  const open = !jobs.length && att && onRegisters ? onRegisters : onOpen;
   return (
-    <Pressable onPress={onOpen} style={{ position: 'absolute', left: 16, right: 16, bottom: insets.bottom + 74, zIndex: 50,
+    <Pressable onPress={open} style={{ position: 'absolute', left: 16, right: 16, bottom: insets.bottom + 74, zIndex: 50,
       paddingVertical: 9, paddingHorizontal: 14, borderRadius: 14, elevation: 6, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 8,
       backgroundColor: off ? '#334155' : failed ? '#b91c1c' : '#b45309', flexDirection: 'row', alignItems: 'center' }}>
       <Icon name={off ? 'cloud-offline-outline' : failed ? 'alert-circle-outline' : 'cloud-upload-outline'} size={16} color="#fff" />
       <Text style={{ color: '#fff', marginLeft: 8, flex: 1, fontSize: 13 }} numberOfLines={1}>
-        {off ? `You're offline${waiting ? ` · ${waiting} waiting to send` : ' · attendance and scores will be kept'}`
-          : failed ? 'A save was not accepted. Tap to see it.' : `${waiting} save${waiting === 1 ? '' : 's'} waiting to send · tap to send now`}
+        {off ? `You're offline${waiting ? ` \u00b7 ${waiting} waiting to send` : ' \u00b7 registers still work'}`
+          : failed ? 'A save was not accepted. Tap to see it.' : `${waiting} change${waiting === 1 ? '' : 's'} waiting to send \u00b7 tap to see`}
       </Text>
       {!off && waiting ? <Badge text={waiting} /> : null}
     </Pressable>
@@ -315,11 +320,12 @@ const RELOCK_MS = 60000;
 
 /** Covers the app until the fingerprint (or phone PIN) unlocks it; locks again
  *  after a minute in the background. */
-export function AppLock({ enabled, label }: { enabled: boolean; label: string }) {
-  const [locked, setLocked] = useState(enabled);
+export function AppLock({ enabled, label, unlocked }: { enabled: boolean; label: string; unlocked?: boolean }) {
+  // `unlocked`: the person just unlocked the offline screen, so don't ask twice.
+  const [locked, setLocked] = useState(enabled && !unlocked);
   const away = useRef(0);
   const tryUnlock = useCallback(async () => { if (await unlockWithBiometrics()) { haptic.success(); setLocked(false); } }, []);
-  useEffect(() => { setLocked(enabled); if (enabled) tryUnlock(); }, [enabled, tryUnlock]);
+  useEffect(() => { if (unlocked) return; setLocked(enabled); if (enabled) tryUnlock(); }, [enabled, tryUnlock]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!enabled) return;
     const sub = AppState.addEventListener('change', (s) => {

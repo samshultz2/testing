@@ -4,6 +4,7 @@ import { api, Form } from '../api';
 import { useAuth } from '../auth';
 import { APP_VERSION } from '../config';
 import { confirm } from '../confirm';
+import { attStatus } from '../offline/attendance';
 import { useLoad } from '../useLoad';
 import { download } from '../site';
 import PhoneSettings from '../components/PhoneSettings';
@@ -12,7 +13,7 @@ import { Avatar, Button, C, Card, ErrorBox, Group, Hero, HeroText, HeroTitle, na
 const STATUS_TINT: Record<string, any> = { Present: 'green', Late: 'amber', Absent: 'rose', Leave: 'sky' };
 
 export default function MeScreen({ navigation }: any) {
-  const { user, school, signOut, changeSchool } = useAuth();
+  const { user, school, signOut, changeSchool, features } = useAuth();
   const hr = useLoad(() => api.get('/staff/me/hr'));
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
@@ -119,11 +120,17 @@ export default function MeScreen({ navigation }: any) {
 
       <Section title="Account" />
       <Group>
+        {features.attendance ? <Row title="Offline registers" sub="Take attendance with no internet" icon="cloud-offline" tint="green" onPress={() => navigation.navigate('Offline')} /> : null}
         <Row title="Change password" icon="key" tint="indigo" onPress={() => navigation.navigate('Password')} />
         <Row title="Change school" sub={school?.name} icon="business" tint="sky"
           onPress={async () => { if (await confirm('Change school?', 'You’ll be signed out of this school.', 'Change')) changeSchool(); }} />
         <Row title="Sign out" icon="log-out" tint="rose"
-          onPress={async () => { if (await confirm('Sign out?', 'You’ll need your password to sign in again.', 'Sign out')) signOut(); }} />
+          onPress={async () => {
+            const waiting = attStatus().pending;
+            const msg = waiting ? `${waiting} register mark${waiting === 1 ? ' hasn’t' : 's haven’t'} been sent to the school yet and will be lost. Connect to the internet first to send them.`
+              : 'You’ll need your password to sign in again. Registers kept on this phone are removed.';
+            if (await confirm(waiting ? 'Marks not sent yet' : 'Sign out?', msg, waiting ? 'Sign out anyway' : 'Sign out')) signOut();
+          }} />
       </Group>
       <Text style={{ textAlign: 'center', marginTop: 8, fontSize: 12.5, color: C.faint }}>EduSyncra Staff {APP_VERSION}</Text>
     </Screen>

@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { api, prefs } from '../../api';
 import { queryOf } from '../../site';
+import { getMeta, localToday } from '../../offline/attendance';
 import { C, F, Icon, IconName, s, Text } from '../../ui';
 import { tbg, tfg, tbd } from '../../theme';
 
@@ -18,6 +19,8 @@ export type Ctx = {
   can_mark: boolean; classes: { id: number; name: string }[]; default_class: number | null; default_week: number | null;
   term: { id: number; name: string } | null; terms: { id: number; name: string; active?: boolean }[];
   today: string; weeks: { id: number; number: number; start: string; end: string }[];
+  /** Built from the phone's copy because there's no connection. */
+  offline?: boolean;
 };
 
 /** The attendance context for a term (null = the active term). */
@@ -28,7 +31,16 @@ export function useAttCtx(termId?: number | null) {
   const load = async () => {
     setLoading(true); setError('');
     try { setD(await api.site<Ctx>('/attendance/api/context', { term_id: termId || '' })); }
-    catch (e: any) { setError(e?.message || 'Could not load attendance.'); }
+    catch (e: any) {
+      // No connection: work from the copy kept on this phone, if there is one.
+      const m = e?.code === 'offline' && !termId ? await getMeta() : null;
+      if (m && m.term) {
+        const today = localToday();
+        const wk = m.weeks.find((w) => w.start <= today && today <= w.end) || m.weeks[m.weeks.length - 1];
+        setD({ can_mark: true, classes: m.classes, default_class: null, default_week: wk ? wk.id : null, term: m.term,
+          terms: [{ ...m.term, active: true }], today, weeks: m.weeks, offline: true });
+      } else setError(e?.message || 'Could not load attendance.');
+    }
     finally { setLoading(false); }
   };
   useEffect(() => { load(); }, [termId]); // eslint-disable-line react-hooks/exhaustive-deps
