@@ -96,6 +96,7 @@ import { AnnouncementsScreen, CommsComposeScreen, CommsHistoryScreen, CommsHubSc
 import { tbg, tfg, tbd } from './src/theme';
 import { AttOfflineStatsScreen, OfflineLockScreen, OfflineScreen } from './src/screens/OfflineScreens';
 import { startAttendanceSync, syncAttendance } from './src/offline/attendance';
+import { startScoreSync, syncScores } from './src/offline/scores';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -512,8 +513,16 @@ function SignedInExtras() {
     if (!live || !features.attendance || !user) return;
     return startAttendanceSync(user.id);
   }, [live, features.attendance, user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Back online after working offline: send the register marks straight away.
-  useEffect(() => { if (live && features.attendance && !offline) syncAttendance(); }, [offline]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!live || !features.scores || !user) return;
+    return startScoreSync(user.id);
+  }, [live, features.scores, user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Back online after working offline: send what's waiting straight away.
+  useEffect(() => {
+    if (!live || offline) return;
+    if (features.attendance) syncAttendance();
+    if (features.scores) syncScores();
+  }, [offline]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!live) return;
     const stops = [startOutbox(), startNotifications()];
@@ -557,7 +566,7 @@ function SignedInExtras() {
   if (!live) return null;
   return (
     <>
-      <OfflineBar onOpen={() => rootNav.navigate('Outbox')} onRegisters={features.attendance ? () => rootNav.navigate('Offline') : undefined} />
+      <OfflineBar onOpen={() => rootNav.navigate('Outbox')} onRegisters={features.attendance || features.scores ? () => rootNav.navigate('Offline') : undefined} />
       <AppLock enabled={lock.on} label={lock.label} unlocked={offline} />
     </>
   );

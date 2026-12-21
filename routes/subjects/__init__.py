@@ -109,6 +109,9 @@ def persist_scores(term_id, assignment_id, class_subject_id, subject_id, items,
     if results_locked(term_id):
         return None
     may_edit = can_edit_existing_results(assignment_id, subject_id)
+    # who saved it, so a phone that later replaces it offline can tell them
+    from flask_login import current_user
+    by = (getattr(current_user, 'full_name', None) or getattr(current_user, 'username', None) or None)
     counts = {'saved': 0, 'rejected': 0, 'blocked': 0}
     changes = []
     for student_id, at_id, raw, max_score in items:
@@ -145,11 +148,12 @@ def persist_scores(term_id, assignment_id, class_subject_id, subject_id, items,
                 continue
             changes.append((student_id, old, val))
             existing.score = val
+            existing.marked_by = by
             counts['saved'] += 1
         else:
             db.session.add(StudentScore(
                 student_id=student_id, class_subject_id=class_subject_id,
-                assessment_type_id=at_id, score=val))
+                assessment_type_id=at_id, score=val, marked_by=by))
             changes.append((student_id, None, val))
             counts['saved'] += 1
     log_score_changes(term_id, class_subject_id, changes)

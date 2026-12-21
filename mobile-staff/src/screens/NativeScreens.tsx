@@ -2,6 +2,7 @@
 // notification bell, saves waiting to send, the offline bar, the fingerprint
 // lock and rows that swipe to reveal actions.
 import { onAttStatus } from '../offline/attendance';
+import { onScoreStatus } from '../offline/scores';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, AppState, PanResponder, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { CameraView, useCameraPermissions, BarcodeType } from 'expo-camera';
@@ -294,20 +295,22 @@ export function OfflineBar({ onOpen, onRegisters }: { onOpen: () => void; onRegi
   const [att, setAtt] = useState(0);
   const insets = useSafeAreaInsets();
   useEffect(() => onOutbox(setJobs), []);
+  const [sc, setSc] = useState(0);
   useEffect(() => onAttStatus((s) => setAtt(s.pending)), []);
+  useEffect(() => onScoreStatus((s) => setSc(s.pending)), []);
   const off = net.isConnected === false || net.isInternetReachable === false;
-  const waiting = jobs.length + att;
+  const waiting = jobs.length + att + sc;
   if (!off && !waiting) return null;
   const failed = jobs.some((j) => j.error);
   // Register marks sync by themselves; the outbox screen is for other saves.
-  const open = !jobs.length && att && onRegisters ? onRegisters : onOpen;
+  const open = !jobs.length && att + sc && onRegisters ? onRegisters : onOpen;
   return (
     <Pressable onPress={open} style={{ position: 'absolute', left: 16, right: 16, bottom: insets.bottom + 74, zIndex: 50,
       paddingVertical: 9, paddingHorizontal: 14, borderRadius: 14, elevation: 6, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 8,
       backgroundColor: off ? '#334155' : failed ? '#b91c1c' : '#b45309', flexDirection: 'row', alignItems: 'center' }}>
       <Icon name={off ? 'cloud-offline-outline' : failed ? 'alert-circle-outline' : 'cloud-upload-outline'} size={16} color="#fff" />
       <Text style={{ color: '#fff', marginLeft: 8, flex: 1, fontSize: 13 }} numberOfLines={1}>
-        {off ? `You're offline${waiting ? ` \u00b7 ${waiting} waiting to send` : ' \u00b7 registers still work'}`
+        {off ? `You're offline${waiting ? ` \u00b7 ${waiting} waiting to send` : ' \u00b7 registers and scores still work'}`
           : failed ? 'A save was not accepted. Tap to see it.' : `${waiting} change${waiting === 1 ? '' : 's'} waiting to send \u00b7 tap to see`}
       </Text>
       {!off && waiting ? <Badge text={waiting} /> : null}

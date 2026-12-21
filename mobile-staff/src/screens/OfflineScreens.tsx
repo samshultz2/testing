@@ -7,12 +7,13 @@ import { useAuth } from '../auth';
 import { confirm } from '../confirm';
 import { haptic } from '../native';
 import { Banner, Check, Head, Sheet } from '../kit';
-import { Button, C, Card, Empty, F, Field, Icon, Loading, Row, Screen, Stats, Text } from '../ui';
+import { Button, C, Card, Empty, F, Field, Icon, IconName, Loading, Row, Screen, Stats, Text } from '../ui';
 import { checkPin, clearPin, hasPin, setPin, unlockKind, unlockWithDevice, OFFLINE_DAYS } from '../offline/session';
 import { classStats, ClassDoc, Meta } from '../offline/attMath';
 import { niceDate } from './attendance/common';
 import { clearNotes, getClass, getMeta, keptClasses, localToday, onAttStatus, setKept, Status, syncAttendance, wipeAttendance } from '../offline/attendance';
 import { vault } from '../offline/vault';
+import { clearScoreNotes, getScoreMeta, keptSheets, onScoreStatus, ScoreMeta, ScoreStatus, setSheetKept, syncScores, wipeScores } from '../offline/scores';
 
 export function ago(ms: number) {
   if (!ms) return 'never';
@@ -95,52 +96,88 @@ export function OfflineLockScreen() {
   );
 }
 
+const Label = ({ children }: { children: string }) => (
+  <Text style={{ fontFamily: F.semi, color: C.muted, fontSize: 12, letterSpacing: 0.6, marginTop: 18, marginBottom: 6, marginLeft: 4 }}>{children}</Text>
+);
+
+/** One kind of offline work: what's on the phone, what's waiting, last sync. */
+function StatusCard({ icon, title, ready, pending, unit, kept, keptUnit, last, error, empty }: {
+  icon: IconName; title: string; ready: boolean; pending: number; unit: string; kept: number; keptUnit: string; last: number; error: string; empty: string;
+}) {
+  const tone = pending ? '#b45309' : ready ? '#15803d' : C.muted;
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }}>
+      <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name={icon} size={20} color={C.brand} />
+      </View>
+      <View style={{ flex: 1, marginLeft: 12 }}>
+        <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15 }}>{title}</Text>
+        <Text style={{ color: tone, marginTop: 2, fontSize: 13 }}>
+          {pending ? `${pending} ${unit}${pending === 1 ? '' : 's'} waiting to send` : ready ? `${kept} ${keptUnit}${kept === 1 ? '' : 's'} on this phone · synced ${ago(last)}` : empty}
+        </Text>
+        {error && error !== 'offline' ? <Text style={{ color: '#b91c1c', marginTop: 2, fontSize: 12.5 }}>{error}</Text> : null}
+      </View>
+      <Icon name={pending ? 'cloud-upload-outline' : ready ? 'cloud-done-outline' : 'cloud-download-outline'} size={20} color={tone} />
+    </View>
+  );
+}
+
+export function useScoreStatus() {
+  const [s, setS] = useState<ScoreStatus | null>(null);
+  useEffect(() => onScoreStatus(setS), []);
+  return s;
+}
+
 /** What this phone keeps for offline use, and the controls for it. */
 export function OfflineScreen({ navigation }: any) {
   const { features, offline } = useAuth();
   const st = useAttStatus();
+  const sc = useScoreStatus();
   const [meta, setMeta] = useState<any>(null);
   const [keep, setKeep] = useState<number[] | null>(null);
+  const [smeta, setSmeta] = useState<ScoreMeta | null>(null);
+  const [skeep, setSkeep] = useState<string[] | null>(null);
   const [lock, setLock] = useState<'device' | 'pin' | 'none' | null>(null);
   const [pinOpen, setPinOpen] = useState(false);
   const [size, setSize] = useState(0);
+  const [showAll, setShowAll] = useState(false);
   const load = useCallback(async () => {
-    const [m, k, l, z] = await Promise.all([getMeta(), keptClasses(), unlockKind(), vault.size()]);
-    setMeta(m); setKeep(k); setLock(l); setSize(z);
+    const [m, k, sm, sk, l, z] = await Promise.all([getMeta(), keptClasses(), getScoreMeta(), keptSheets(), unlockKind(), vault.size()]);
+    setMeta(m); setKeep(k); setSmeta(sm); setSkeep(sk); setLock(l); setSize(z);
   }, []);
-  useEffect(() => { load(); }, [load, st?.last_ok, st?.classes]);
-  if (!st) return <Loading />;
-  if (!features.attendance) return <Screen><Empty icon="cloud-offline-outline" text="Offline registers are for staff who take attendance." /></Screen>;
+  useEffect(() => { load(); }, [load, st?.last_ok, st?.classes, sc?.last_ok, sc?.sheets]);
+  if (!st || !sc) return <Loading />;
+  const doAtt = !!features.attendance, doSc = !!features.scores;
+  if (!doAtt && !doSc) return <Screen><Empty icon="cloud-offline-outline" text="Nothing in your work runs offline yet." /></Screen>;
   const classes: { id: number; name: string }[] = meta?.classes || [];
   const on = (id: number) => (keep ? keep.includes(id) : classes.length <= 6);
+  const sheets = smeta?.sheets || [];
+  const son = (k: string) => (skeep ? skeep.includes(k) : sheets.length <= 12);
+  const shownSheets = showAll || sheets.length <= 8 ? sheets : sheets.filter((x) => son(x.key)).concat(sheets.filter((x) => !son(x.key)).slice(0, Math.max(0, 8 - sheets.filter((x) => son(x.key)).length)));
+  const syncing = st.syncing || sc.syncing;
+  const notes = [...(doAtt ? st.notes : []), ...(doSc ? sc.notes : [])].sort((a, b) => b.at - a.at);
+  const waiting = (doAtt ? st.pending : 0) + (doSc ? sc.pending : 0);
+  const syncAll = async () => {
+    const r = await Promise.all([doAtt ? syncAttendance() : true, doSc ? syncScores({ full: true }) : true]);
+    if (r.every(Boolean)) haptic.success();
+  };
   return (
-    <Screen refreshing={st.syncing} onRefresh={() => syncAttendance()}>
-      <Head title="Offline registers" sub="Take attendance with no internet for up to 30 days" />
-      {st.notes.map((n, i) => <Banner key={i} tone={n.tone} text={n.text} onClose={i === 0 ? clearNotes : undefined} />)}
-      <Card>
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <Icon name={st.pending ? 'cloud-upload-outline' : st.ready ? 'cloud-done-outline' : 'cloud-download-outline'} size={26}
-            color={st.pending ? '#b45309' : st.ready ? '#15803d' : C.muted} />
-          <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15.5 }}>
-              {st.pending ? `${st.pending} mark${st.pending === 1 ? '' : 's'} waiting to send` : st.ready ? 'Ready to work offline' : 'Not downloaded yet'}
-            </Text>
-            <Text style={{ color: C.muted, marginTop: 2, fontSize: 13 }}>
-              {st.ready ? `${st.classes} class${st.classes === 1 ? '' : 'es'} on this phone · synced ${ago(st.last_ok)}` : 'Connect to the internet to download your registers.'}
-              {size ? ` · ${(size / 1024).toFixed(0)} KB` : ''}
-            </Text>
-          </View>
-        </View>
-        {st.error && st.error !== 'offline' ? <Text style={{ color: '#b91c1c', marginTop: 10 }}>{st.error}</Text> : null}
-        <Button title={st.syncing ? 'Syncing…' : offline || st.error === 'offline' ? 'Try to sync' : 'Sync now'} icon="sync" busy={st.syncing}
-          style={{ marginTop: 14 }} onPress={async () => { if (await syncAttendance()) haptic.success(); }} />
+    <Screen refreshing={syncing} onRefresh={syncAll}>
+      <Head title="Working offline" sub={`Keep working with no internet for up to ${OFFLINE_DAYS} days`} />
+      {notes.map((n, i) => <Banner key={i} tone={n.tone} text={n.text} onClose={i === 0 ? () => { clearNotes(); clearScoreNotes(); } : undefined} />)}
+      <Card style={{ paddingVertical: 4 }}>
+        {doAtt ? <StatusCard icon="checkbox-outline" title="Registers" ready={st.ready} pending={st.pending} unit="mark" kept={st.classes} keptUnit="class"
+          last={st.last_ok} error={st.error} empty="Connect to the internet to download your registers." /> : null}
+        {doSc ? <StatusCard icon="create-outline" title="Score sheets" ready={sc.ready} pending={sc.pending} unit="score" kept={sc.sheets} keptUnit="sheet"
+          last={sc.last_ok} error={sc.error} empty="Connect to the internet to download your score sheets." /> : null}
+        <Button title={syncing ? 'Syncing…' : offline || st.error === 'offline' || sc.error === 'offline' ? 'Try to sync' : 'Sync now'} icon="sync" busy={syncing}
+          style={{ marginTop: 6, marginBottom: 10 }} onPress={syncAll} />
+        {size ? <Text style={{ color: C.faint, fontSize: 12, textAlign: 'center', marginBottom: 8 }}>{(size / 1024).toFixed(0)} KB on this phone</Text> : null}
       </Card>
 
-      {classes.length ? (
+      {doAtt && classes.length ? (
         <>
-          <Text style={{ fontFamily: F.semi, color: C.muted, fontSize: 12, letterSpacing: 0.6, marginTop: 18, marginBottom: 6, marginLeft: 4 }}>
-            CLASSES KEPT ON THIS PHONE
-          </Text>
+          <Label>REGISTERS KEPT ON THIS PHONE</Label>
           <Card style={{ paddingVertical: 4 }}>
             {classes.map((c) => (
               <View key={c.id} style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -158,9 +195,26 @@ export function OfflineScreen({ navigation }: any) {
         </>
       ) : null}
 
-      <Text style={{ fontFamily: F.semi, color: C.muted, fontSize: 12, letterSpacing: 0.6, marginTop: 18, marginBottom: 6, marginLeft: 4 }}>
-        OPENING THE APP OFFLINE
-      </Text>
+      {doSc && sheets.length ? (
+        <>
+          <Label>SCORE SHEETS KEPT ON THIS PHONE</Label>
+          <Card style={{ paddingVertical: 4 }}>
+            {shownSheets.map((x) => (
+              <Check key={x.key} label={`${x.subject} · ${x.class_name}`} value={son(x.key)}
+                onChange={async (v) => { await setSheetKept(x.key, v); load(); }}
+                sub={`${x.columns.length} column${x.columns.length === 1 ? '' : 's'} · ${son(x.key) ? 'works offline' : 'online only'}`} />
+            ))}
+            {shownSheets.length < sheets.length ? (
+              <Pressable onPress={() => setShowAll(true)} style={{ paddingVertical: 12, alignItems: 'center' }}>
+                <Text style={{ color: C.brand, fontFamily: F.semi }}>Show all {sheets.length} sheets</Text>
+              </Pressable>
+            ) : null}
+          </Card>
+          {smeta?.locked ? <Text style={{ color: C.bad, fontSize: 12.5, marginTop: 6, marginHorizontal: 4 }}>This term's results are published, so scores can't be changed.</Text> : null}
+        </>
+      ) : null}
+
+      <Label>OPENING THE APP OFFLINE</Label>
       <Card style={{ paddingVertical: 4 }}>
         {lock === 'device' ? (
           <Row icon="finger-print" tint="green" title="Uses your phone's lock" sub="Fingerprint, face or screen lock opens the app offline." />
@@ -173,14 +227,14 @@ export function OfflineScreen({ navigation }: any) {
         )}
       </Card>
       <Text style={{ color: C.faint, fontSize: 12.5, marginTop: 10, marginHorizontal: 4, lineHeight: 18 }}>
-        Registers are kept encrypted on this phone and removed when you sign out. If you and someone else change the same
-        student's day, the most recent change is kept and the other person is told. Connect at least once every {OFFLINE_DAYS} days.
+        Everything is kept encrypted on this phone and removed when you sign out. If you and someone else change the same
+        mark or score, the most recent change is kept and the other person is told. Connect at least once every {OFFLINE_DAYS} days.
       </Text>
 
-      {st.ready ? (
-        <Button title="Remove registers from this phone" kind="ghost" icon="trash-outline" style={{ marginTop: 16 }} onPress={async () => {
-          const msg = st.pending ? `${st.pending} marks haven't been sent yet and will be lost.` : 'You can download them again any time.';
-          if (await confirm('Remove offline registers?', msg, 'Remove')) { await wipeAttendance(); load(); }
+      {st.ready || sc.ready ? (
+        <Button title="Remove offline work from this phone" kind="ghost" icon="trash-outline" style={{ marginTop: 16 }} onPress={async () => {
+          const msg = waiting ? `${waiting} change${waiting === 1 ? " hasn't" : "s haven't"} been sent yet and will be lost.` : 'You can download it again any time.';
+          if (await confirm('Remove offline work?', msg, 'Remove')) { await Promise.all([wipeAttendance(), wipeScores()]); load(); }
         }} />
       ) : null}
       <PinSheet open={pinOpen} has={lock === 'pin'} onClose={() => { setPinOpen(false); load(); }} />
@@ -220,6 +274,25 @@ export function OfflineStrip({ kept, onOpen }: { kept: boolean; onOpen: () => vo
       <Icon name={st.syncing ? 'sync' : waiting ? 'cloud-upload-outline' : 'cloud-done-outline'} size={15} color={tone} />
       <Text style={{ color: tone, fontSize: 12.5, marginLeft: 6, flex: 1 }} numberOfLines={1}>
         {st.syncing ? 'Syncing…' : waiting ? `Works offline · ${waiting} mark${waiting === 1 ? '' : 's'} waiting to send`
+          : `Works offline · synced ${ago(st.last_ok)}`}
+      </Text>
+      <Icon name="chevron-forward" size={14} color={C.faint} />
+    </Pressable>
+  );
+}
+
+/** The same strip for a score sheet. */
+export function ScoreStrip({ kept, onOpen }: { kept: boolean; onOpen: () => void }) {
+  const st = useScoreStatus();
+  if (!st || !kept) return null;
+  const waiting = st.pending;
+  const tone = st.syncing ? C.muted : waiting ? '#b45309' : '#15803d';
+  return (
+    <Pressable onPress={onOpen} accessibilityRole="button" accessibilityLabel="Offline score sheets"
+      style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10, paddingHorizontal: 4 }}>
+      <Icon name={st.syncing ? 'sync' : waiting ? 'cloud-upload-outline' : 'cloud-done-outline'} size={15} color={tone} />
+      <Text style={{ color: tone, fontSize: 12.5, marginLeft: 6, flex: 1 }} numberOfLines={1}>
+        {st.syncing ? 'Syncing…' : waiting ? `Works offline · ${waiting} score${waiting === 1 ? '' : 's'} waiting to send`
           : `Works offline · synced ${ago(st.last_ok)}`}
       </Text>
       <Icon name="chevron-forward" size={14} color={C.faint} />

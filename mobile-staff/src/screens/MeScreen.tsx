@@ -5,6 +5,7 @@ import { useAuth } from '../auth';
 import { APP_VERSION } from '../config';
 import { confirm } from '../confirm';
 import { attStatus } from '../offline/attendance';
+import { scoreStatus } from '../offline/scores';
 import { useLoad } from '../useLoad';
 import { download } from '../site';
 import PhoneSettings from '../components/PhoneSettings';
@@ -120,15 +121,15 @@ export default function MeScreen({ navigation }: any) {
 
       <Section title="Account" />
       <Group>
-        {features.attendance ? <Row title="Offline registers" sub="Take attendance with no internet" icon="cloud-offline" tint="green" onPress={() => navigation.navigate('Offline')} /> : null}
+        {features.attendance || features.scores ? <Row title="Working offline" sub="Registers and scores with no internet" icon="cloud-offline" tint="green" onPress={() => navigation.navigate('Offline')} /> : null}
         <Row title="Change password" icon="key" tint="indigo" onPress={() => navigation.navigate('Password')} />
         <Row title="Change school" sub={school?.name} icon="business" tint="sky"
           onPress={async () => { if (await confirm('Change school?', 'You’ll be signed out of this school.', 'Change')) changeSchool(); }} />
         <Row title="Sign out" icon="log-out" tint="rose"
           onPress={async () => {
-            const waiting = attStatus().pending;
-            const msg = waiting ? `${waiting} register mark${waiting === 1 ? ' hasn’t' : 's haven’t'} been sent to the school yet and will be lost. Connect to the internet first to send them.`
-              : 'You’ll need your password to sign in again. Registers kept on this phone are removed.';
+            const waiting = attStatus().pending + scoreStatus().pending;
+            const msg = waiting ? `${waiting} change${waiting === 1 ? ' hasn’t' : 's haven’t'} been sent to the school yet and will be lost. Connect to the internet first to send them.`
+              : 'You’ll need your password to sign in again. Offline work kept on this phone is removed.';
             if (await confirm(waiting ? 'Marks not sent yet' : 'Sign out?', msg, waiting ? 'Sign out anyway' : 'Sign out')) signOut();
           }} />
       </Group>
