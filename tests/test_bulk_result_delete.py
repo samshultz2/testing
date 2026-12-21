@@ -100,6 +100,12 @@ def test_jss3_bulk_delete_removes_results_and_sitting_for_that_body_only(app):
                                                           'ids': [str(keep)]}).status_code == 302
     with app.app_context():
         assert SchoolExamResult.query.filter_by(student_id=keep, level='jss3').count() == 4
+        # the app's database is shared with later tests: take this test's
+        # sittings back out so year totals elsewhere start clean
+        ids = [a, b, keep]
+        SchoolExamResult.query.filter(SchoolExamResult.student_id.in_(ids)).delete(synchronize_session=False)
+        SchoolExamCandidate.query.filter(SchoolExamCandidate.student_id.in_(ids)).delete(synchronize_session=False)
+        db.session.commit()
 
 
 def test_bulk_delete_endpoints_are_delete_permissions():

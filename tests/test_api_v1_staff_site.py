@@ -776,6 +776,9 @@ def test_site_settings_pages_through_the_app(client, school, app):
     assert r.get_json()['ok']
     n = client.get('/api/v1/staff/site/settings/notifications', headers=h).get_json()
     assert n['prefs']['inapp'] is True and n['prefs']['push'] is False
+    # turn every channel and push topic back on so later push tests still send
+    client.post('/api/v1/staff/site/settings/notifications', headers=h, data=dict(
+        [('ch_' + c['id'], 'on') for c in n['channels']] + [('pushcat_' + t['id'], 'on') for t in n['push_topics']]))
     # the app shares one database with later tests: put the traits and the
     # assessment columns back the way they were
     with app.app_context():
