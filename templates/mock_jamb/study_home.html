@@ -90,6 +90,14 @@
       <span class="end"><span class="tag">School mock</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
     </a>
     {% endif %}
+    {% if fixed and fixed.count %}
+    <form class="sa-row" method="post" action="{{ url_for('mock_jamb_portal.study_reports_seen') }}" style="margin:0">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <span class="ic gr"><i class="fas fa-flag-checkered" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ fixed.count }} question{{ '' if fixed.count == 1 else 's' }} you reported {{ 'was' if fixed.count == 1 else 'were' }} fixed</b><small>Thanks for flagging {{ 'it' if fixed.count == 1 else 'them' }}{% if fixed.items %} · “{{ fixed.items[0].question }}”{% endif %}</small></span>
+      <span class="end"><button type="submit" class="tag good" style="border:0;cursor:pointer">Got it</button></span>
+    </form>
+    {% endif %}
   </div>
 
   <h2 class="sa-h">Practise</h2>

@@ -957,6 +957,13 @@
 ]
 ],
 [
+"api_v1.study_reports_seen",
+"/api/v1/study/reports/seen",
+[
+"POST"
+]
+],
+[
 "api_v1.study_sprint",
 "/api/v1/study/sprint",
 [
@@ -6316,6 +6323,13 @@
 [
 "mock_jamb_portal.study_report",
 "/exam/mock-jamb/study/report",
+[
+"POST"
+]
+],
+[
+"mock_jamb_portal.study_reports_seen",
+"/exam/mock-jamb/study/reports/seen",
 [
 "POST"
 ]

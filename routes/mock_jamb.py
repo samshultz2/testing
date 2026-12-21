@@ -4526,7 +4526,24 @@ def study_home():
                                daily_streak=study.daily_streak(student),
                                daily_size=(row.total if row else study.daily_per_subject() * len(dsubs)),
                                proj=proj, countdown=study.countdown(student),
-                               work=study_work.work_for(student), board=board)
+                               work=study_work.work_for(student), board=board,
+                               fixed=study_work.fixed_for(student))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/reports/seen', methods=['POST'])
+@csrf_protect
+def study_reports_seen():
+    """The student read the "questions you reported were fixed" note."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_work
+        study_work.mark_fixed_seen(_study_student())
+        if request.headers.get('X-Requested-With') == 'fetch':
+            return jsonify({'ok': True})
+        return redirect(url_for('mock_jamb_portal.study_home'))
     return _inner()
 
 

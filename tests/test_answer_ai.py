@@ -368,3 +368,32 @@ def test_reported_questions_are_held_back_until_fixed_or_dismissed(app):
         QuestionReport.query.filter_by(id=rid).delete()
         MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(ids)).delete(synchronize_session=False)
         db.session.commit()
+
+
+def test_student_is_told_when_their_report_is_fixed(app, monkeypatch):
+    """Fixing a question tells the students who reported it (a phone notice
+    with a site path only, and a note on the study page they can clear)."""
+    from models import db, Student, MockJAMBQuestion, QuestionReport
+    from utils import study_work, study_remind
+    sent = []
+    monkeypatch.setattr(study_remind, 'push_students', lambda ids, title, body='', url=None, **kw: sent.append((ids, url)) or 1)
+    sid, ids = _seed(app, n=2)
+    with app.app_context():
+        st = Student(student_id='RF' + uuid.uuid4().hex[:6], first_name='Rae', surname='Fixed', gender='Female')
+        db.session.add(st); db.session.flush()
+        db.session.add(QuestionReport(question_id=ids[0], student_id=st.id, reason='wrong_answer', status='open'))
+        db.session.add(QuestionReport(question_id=ids[1], reason='wrong_answer', status='open'))   # AI check
+        db.session.commit()
+        assert study_work.fixed_for(st)['count'] == 0
+        study_work.resolve_reports(ids[0], 'fixed')
+        study_work.resolve_reports(ids[1], 'dismissed')
+        db.session.commit()
+        assert sent == [([st.id], '/exam/mock-jamb/study')]
+        f = study_work.fixed_for(st)
+        assert f['count'] == 1 and f['items'][0]['question']
+        assert study_work.mark_fixed_seen(st) == 1
+        assert study_work.fixed_for(st)['count'] == 0
+        QuestionReport.query.filter(QuestionReport.question_id.in_(ids)).delete(synchronize_session=False)
+        MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(ids)).delete(synchronize_session=False)
+        db.session.delete(db.session.get(Student, st.id))
+        db.session.commit()

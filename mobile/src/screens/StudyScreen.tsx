@@ -90,6 +90,13 @@ export default function StudyScreen({ navigation }: any) {
             sub={`${d.fix.left} of ${d.fix.total} missed in ${d.fix.name} still to put right`}
             onPress={() => go('Practice', { source: '/study/fix', title: 'Fix your mock' })} />
         ) : null}
+        {d.fixed?.count ? (
+          <Row icon="flag" tint="green"
+            title={`${d.fixed.count} question${d.fixed.count === 1 ? '' : 's'} you reported ${d.fixed.count === 1 ? 'was' : 'were'} fixed`}
+            sub={`Thanks for flagging ${d.fixed.count === 1 ? 'it' : 'them'}${d.fixed.items?.[0] ? ' · “' + d.fixed.items[0].question + '”' : ''}`}
+            right={<Pill text="Got it" tint="green" />}
+            onPress={() => { api.post('/study/reports/seen', {}).catch(() => {}).finally(reload); }} />
+        ) : null}
       </Group>
 
       <Section title="Practise" />

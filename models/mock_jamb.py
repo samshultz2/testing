@@ -791,6 +791,7 @@ class QuestionReport(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.now)
     resolved_at = db.Column(db.DateTime)
     resolved_by = db.Column(db.Integer)
+    seen_at = db.Column(db.DateTime)     # the student saw the "it's fixed" note
 
     question = db.relationship('MockJAMBQuestion')
 

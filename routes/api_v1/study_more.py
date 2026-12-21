@@ -53,6 +53,7 @@ def home_extras(st):
     out['sprint'] = study.english_subject() is not None
     out['novel'] = study.novel_for_students()
     out['work'] = [_work_row(w) for w in study_work.work_for(st)]
+    out['fixed'] = study_work.fixed_for(st)
     out['leaderboard'] = None
     if study_work.leaderboard_on():
         b = study_work.leaderboard(st)
@@ -90,6 +91,13 @@ def study_note():
     text = study.save_note(g.api_student, q.id, d.get('text'))
     db.session.commit()
     return jsonify(ok=True, note=text or '')
+
+
+@api_v1_bp.route('/study/reports/seen', methods=['POST'])
+@student_required
+def study_reports_seen():
+    from utils import study_work
+    return jsonify(ok=True, cleared=study_work.mark_fixed_seen(g.api_student))
 
 
 @api_v1_bp.route('/study/report', methods=['POST'])

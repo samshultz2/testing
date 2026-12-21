@@ -92,6 +92,10 @@ def ensure_mock_jamb_schema():
             if col not in mq:
                 stmts.append(f'ALTER TABLE mock_jamb_questions ADD COLUMN {col} {ddl}')
 
+    qr = _cols(insp, 'question_reports')
+    if qr is not None and 'seen_at' not in qr:
+        stmts.append('ALTER TABLE question_reports ADD COLUMN seen_at TIMESTAMP')
+
     nc = _cols(insp, 'jamb_novel_chapters')
     if nc and 'summary' not in nc:
         stmts.append('ALTER TABLE jamb_novel_chapters ADD COLUMN summary TEXT')

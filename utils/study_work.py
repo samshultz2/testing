@@ -215,14 +215,60 @@ def grouped_reports(status='open', subject_id=None):
                                                   -(g['latest'].timestamp() if g['latest'] else 0)))
 
 
-def resolve_reports(question_id, status, by=None):
+def resolve_reports(question_id, status, by=None, tell=True):
+    """Close a question's open reports. When it was fixed, the students who
+    reported it get a phone notice (a site path only) and a note on their
+    study page."""
     from models import QuestionReport, local_now
-    n = 0
+    n, who = 0, set()
     for r in QuestionReport.query.filter_by(question_id=question_id, status='open').all():
         r.status = status
         r.resolved_at = local_now()
         r.resolved_by = by
+        if r.student_id:
+            who.add(r.student_id)
         n += 1
+    if status == 'fixed' and who and tell:
+        try:
+            from utils.study_remind import push_students
+            push_students(sorted(who), 'A question you reported was fixed',
+                          'Thanks for flagging it. It is back in your practice.', url='/exam/mock-jamb/study')
+        except Exception:
+            pass
+    return n
+
+
+def fixed_for(student, days=30, limit=5):
+    """This student's reports fixed lately that they haven't been told about."""
+    from models import QuestionReport, local_now
+    import html as _html
+    import re as _re
+    try:
+        rows = (QuestionReport.query.filter(QuestionReport.student_id == student.id, QuestionReport.status == 'fixed',
+                                            QuestionReport.seen_at.is_(None),
+                                            QuestionReport.resolved_at >= local_now() - timedelta(days=days))
+                .order_by(QuestionReport.resolved_at.desc()).all())
+    except Exception:
+        from models import db
+        db.session.rollback()
+        return {'count': 0, 'items': []}
+    items, seen = [], set()
+    for r in rows:
+        if r.question_id in seen:
+            continue
+        seen.add(r.question_id)
+        text = ' '.join(_html.unescape(_re.sub(r'<[^>]+>', ' ', (r.question.question_text if r.question else '') or '')).split())
+        items.append({'id': r.id, 'question': (text[:90] + '…') if len(text) > 90 else text,
+                      'reason': r.reason_label, 'when': r.resolved_at.strftime('%d %b') if r.resolved_at else ''})
+    return {'count': len(items), 'items': items[:limit]}
+
+
+def mark_fixed_seen(student):
+    from models import db, QuestionReport, local_now
+    n = (QuestionReport.query.filter(QuestionReport.student_id == student.id, QuestionReport.status == 'fixed',
+                                     QuestionReport.seen_at.is_(None))
+         .update({QuestionReport.seen_at: local_now()}, synchronize_session=False))
+    db.session.commit()
     return n
 
 

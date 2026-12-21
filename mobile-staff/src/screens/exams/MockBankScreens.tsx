@@ -1660,6 +1660,8 @@ export function MockReportsScreen({ navigation, route }: any) {
                 </View>
                 {q.explanation ? <Why q={q} /> : null}
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+                  {(() => { const n = (g.reports || []).filter((r: any) => r.student_id).length;
+                    return n ? <Tag text={`👥 Reported by ${n} student${n === 1 ? '' : 's'}`} bg="#fef3c7" fg="#b45309" bold /> : null; })()}
                   {Object.entries(g.reasons || {}).map(([k, n]: any) => <Tag key={k} text={`${REASON[k] || k}${n > 1 ? ` ×${n}` : ''}`} bg={/answer|key|wrong/i.test(k) ? '#fee2e2' : '#fef3c7'} fg={/answer|key|wrong/i.test(k) ? '#b91c1c' : '#b45309'} bold />)}
                 </View>
                 {pick ? (
