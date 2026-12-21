@@ -10,7 +10,7 @@ import { C, F, Icon, Text } from '../ui';
 import { tbg } from '../theme';
 import { haptic } from '../native';
 
-export default function BranchSwitcher({ navigation }: { navigation: any }) {
+export default function BranchSwitcher({ navigation, compact }: { navigation: any; compact?: boolean }) {
   const { user, refresh } = useAuth();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -18,6 +18,7 @@ export default function BranchSwitcher({ navigation }: { navigation: any }) {
   if (!b) return null;
   if (!b.central) {
     if (!b.own) return null;
+    if (compact) return <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 1 }} numberOfLines={1}>{b.own}</Text>;
     return (
       <View style={chip(false)}>
         <Icon name="git-branch-outline" size={15} color={C.brand} style={{ marginRight: 6 }} />
@@ -55,6 +56,14 @@ export default function BranchSwitcher({ navigation }: { navigation: any }) {
   };
   return (
     <>
+      {compact ? (
+        <Pressable onPress={() => { haptic.tap(); setOpen(true); }} disabled={busy} hitSlop={8}
+          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginTop: 1 }, pressed ? { opacity: 0.6 } : null]}
+          accessibilityRole="button" accessibilityLabel={`Showing ${cur ? cur.name : 'all branches'}. Switch branch`}>
+          <Text style={{ color: C.muted, fontSize: 12.5, flexShrink: 1 }} numberOfLines={1}>{busy ? 'Switching…' : cur ? cur.name : 'All branches'}</Text>
+          <Icon name="chevron-down" size={13} color={C.muted} style={{ marginLeft: 3 }} />
+        </Pressable>
+      ) : (
       <Pressable onPress={() => { haptic.tap(); setOpen(true); }} disabled={busy} style={({ pressed }) => [chip(true), pressed ? { opacity: 0.7 } : null]}
         accessibilityRole="button" accessibilityLabel={`Showing ${cur ? cur.name : 'all branches'}. Switch branch`}>
         <Icon name="git-branch-outline" size={15} color={C.brand} style={{ marginRight: 6 }} />
@@ -62,6 +71,7 @@ export default function BranchSwitcher({ navigation }: { navigation: any }) {
         <Text style={{ color: C.ink, fontFamily: F.semi, fontSize: 13, flexShrink: 1 }} numberOfLines={1}>{busy ? 'Switching…' : cur ? cur.name : 'All branches'}</Text>
         <Icon name="chevron-down" size={15} color={C.muted} style={{ marginLeft: 4 }} />
       </Pressable>
+      )}
       <Sheet open={open} title="Switch branch" onClose={() => setOpen(false)}>
         <Text style={{ color: C.muted, fontSize: 13, marginBottom: 8 }}>Everything in the app (students, fees, results, staff…) follows the branch you pick.</Text>
         <Option id={null} name="All branches" sub="Every branch together" />

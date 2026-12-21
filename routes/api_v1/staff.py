@@ -1396,6 +1396,69 @@ def staff_my_today():
     return jsonify(out)
 
 
+@api_v1_bp.route('/staff/home/pulse')
+@staff_required
+def staff_home_pulse():
+    """Extra figures for the Home screen: attendance for each school day this
+    week (and last week's average, for the trend), and counts of things that
+    need someone's attention. Each part appears only when this person may open
+    the website page it comes from, over the students they may see."""
+    from sqlalchemy import func
+    from models import db, Attendance, StudentEnrollment, Student
+    from routes.main import _viewer_student_scope
+    from utils import timeutil
+    today = timeutil.now().date()
+    out = {'week': None, 'last_week': None, 'attention': []}
+    can_att = allowed('attendance.api_analytics')
+    if can_att:
+        ids = _viewer_student_scope(Student.current_query()).with_entities(Student.id).subquery()
+
+        def rows(d0, d1):
+            return (db.session.query(Attendance.date, func.count(Attendance.id),
+                                     func.sum(db.case((Attendance.morning_present.is_(True), 1), else_=0)
+                                              + db.case((Attendance.afternoon_present.is_(True), 1), else_=0)))
+                    .join(StudentEnrollment, StudentEnrollment.id == Attendance.enrollment_id)
+                    .filter(StudentEnrollment.student_id.in_(db.select(ids)),
+                            Attendance.date >= d0, Attendance.date <= d1)
+                    .group_by(Attendance.date).all())
+
+        mon = today - timedelta(days=today.weekday())
+        got = {d: (n, p or 0) for d, n, p in rows(mon - timedelta(days=7), mon + timedelta(days=4))}
+        week = []
+        for i in range(5):
+            d = mon + timedelta(days=i)
+            n, p = got.get(d, (0, 0))
+            week.append({'date': d.isoformat(), 'label': d.strftime('%a'), 'today': d == today,
+                         'pct': round(p * 50.0 / n, 1) if n else None})
+        out['week'] = week
+        last = [got[d] for d in got if d < mon]
+        n, p = sum(x[0] for x in last), sum(x[1] for x in last)
+        out['last_week'] = round(p * 50.0 / n, 1) if n else None
+
+        # Students absent (both sessions) on each of the last three days a register was taken.
+        days = [d for (d,) in db.session.query(Attendance.date).filter(
+            Attendance.date <= today, Attendance.date >= today - timedelta(days=21))
+            .distinct().order_by(Attendance.date.desc()).limit(3).all()]
+        if len(days) == 3:
+            absent = (db.session.query(StudentEnrollment.student_id)
+                      .join(Attendance, Attendance.enrollment_id == StudentEnrollment.id)
+                      .filter(StudentEnrollment.student_id.in_(db.select(ids)), Attendance.date.in_(days),
+                              Attendance.morning_present.is_(False), Attendance.afternoon_present.is_(False))
+                      .group_by(StudentEnrollment.student_id)
+                      .having(func.count(func.distinct(Attendance.date)) == 3).count())
+            if absent:
+                out['attention'].append({'key': 'absent', 'count': absent, 'title': 'Absent 3 days running',
+                                         'sub': 'Follow up with parents', 'screen': 'AttInterventions'})
+    if allowed('mock_jamb.bank_reports'):
+        from models import QuestionReport
+        n = (db.session.query(func.count(func.distinct(QuestionReport.question_id)))
+             .filter(QuestionReport.status == 'open').scalar() or 0)
+        if n:
+            out['attention'].append({'key': 'reports', 'count': n, 'title': 'Reported questions',
+                                     'sub': 'Mock JAMB question bank', 'screen': 'MockReports'})
+    return jsonify(out)
+
+
 @api_v1_bp.route('/staff/me/hr')
 @staff_required
 def staff_my_hr():

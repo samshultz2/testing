@@ -1461,7 +1461,9 @@ def _viewer_student_scope(query):
 
 def _ser_birthday(s):
     """A birthday row for the dashboard (website widget and staff app)."""
-    return {'id': s.id, 'full_name': s.full_name, 'age': s.age,
+    from utils.student_photo import photo_src
+    return {'id': s.id, 'full_name': s.full_name, 'age': s.age, 'gender': s.gender,
+            'photo_url': photo_src(s) or '',
             'date_label': s.date_of_birth.strftime('%d %b') if s.date_of_birth else ''}
 
 

@@ -1693,3 +1693,47 @@ def test_home_birthdays_through_the_app(client, school, app):
             st = db.session.get(Student, school['kid'])
             st.date_of_birth = old_dob
             db.session.commit()
+
+
+def test_home_pulse_week_attendance_and_attention(client, school, app):
+    """Home's weekly attendance bars and 'needs your attention' counts, with
+    the same permissions as the website pages they come from."""
+    from datetime import timedelta
+    with app.app_context():
+        from models import db, Attendance, StudentEnrollment, Week
+        from utils import timeutil
+        today = timeutil.now().date()
+        wk = Week.query.filter_by(term_id=school['term']).first()
+        en = StudentEnrollment.query.filter_by(student_id=school['kid']).first()
+        days = [today - timedelta(days=i) for i in range(3)]
+        kept = {}      # rows other tests left behind: put them back afterwards
+        for d in days:
+            row = Attendance.query.filter_by(enrollment_id=en.id, date=d).first()
+            if row:
+                kept[d] = (row.morning_present, row.afternoon_present)
+                row.morning_present = row.afternoon_present = False
+            else:
+                db.session.add(Attendance(enrollment_id=en.id, week_id=wk.id, date=d,
+                                          morning_present=False, afternoon_present=False))
+        db.session.commit()
+        eid = en.id
+    try:
+        d = client.get('/api/v1/staff/home/pulse', headers=_hdr(client, 'sapp_admin')).get_json()
+        assert len(d['week']) == 5 and [w['label'] for w in d['week']] == ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+        if today.weekday() < 5:
+            assert [w for w in d['week'] if w['today']][0]['pct'] == 0
+        assert any(a['key'] == 'absent' and a['count'] >= 1 for a in d['attention'])
+        # a clerk who may only see student profiles gets neither
+        d = client.get('/api/v1/staff/home/pulse', headers=_hdr(client, 'sapp_clerk')).get_json()
+        assert d['week'] is None and not any(a['key'] == 'absent' for a in d['attention'])
+        assert client.get('/api/v1/staff/home/pulse').status_code == 401
+    finally:
+        with app.app_context():
+            from models import db, Attendance
+            for d in days:
+                row = Attendance.query.filter_by(enrollment_id=eid, date=d).first()
+                if d in kept:
+                    row.morning_present, row.afternoon_present = kept[d]
+                elif row:
+                    db.session.delete(row)
+            db.session.commit()
