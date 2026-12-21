@@ -2,7 +2,7 @@
 
 Adds question_reports.seen_at. Guarded/idempotent.
 
-Revision ID: f1b3d5e7a9c2
+Revision ID: 7c3e9a1d5b2f
 Revises: e6a8c0d2f4b7
 Create Date: 2026-12-21 09:00:00.000000
 """
@@ -10,7 +10,7 @@ from alembic import op
 import sqlalchemy as sa
 
 
-revision = 'f1b3d5e7a9c2'
+revision = '7c3e9a1d5b2f'
 down_revision = 'e6a8c0d2f4b7'
 branch_labels = None
 depends_on = None
