@@ -325,7 +325,10 @@ def _store_paper_subject(attempt, subject_id, items):
         if it['kind'] == 'passage':
             enc.append({'p': it['passage'].id, 'q': [q.id for q in it['questions']]})
         else:
-            enc.append({'q': it['q'].id})
+            e = {'q': it['q'].id}
+            if it.get('was'):       # swapped in for a reported question (utils.mock_running)
+                e['was'] = it['was']
+            enc.append(e)
     data = _load_paper(attempt)
     data[str(subject_id)] = enc
     try:
@@ -364,7 +367,7 @@ def _rebuild_from_paper(attempt, subject_id):
         elif 'q' in e:
             q = qmap.get(e['q'])
             if q:
-                items.append({'kind': 'question', 'q': q})
+                items.append({'kind': 'question', 'q': q, **({'was': e['was']} if e.get('was') else {})})
                 served.add(q.id)
     if not served:
         return None
@@ -728,15 +731,19 @@ def grade_attempt(attempt):
     student = attempt.student
     subject_ids = subject_ids_for_attempt(exam, student, attempt)
 
+    from utils.mock_running import answer_for
     ans = {a.question_id: a for a in attempt.answers}
     per = []
     for sid in subject_ids:
-        _items, served = subject_items(exam, sid, attempt)
+        items, served = subject_items(exam, sid, attempt)
+        # A question swapped in for a reported one: an answer to the old one,
+        # given from a page opened before the swap, counts in its place.
+        was = {it['q'].id: it.get('was') for it in items if it['kind'] == 'question' and it.get('was')}
         qs = (MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(served)).all()
               if served else [])
         total_marks = sum((q.marks or 1) for q in qs)
         earned = sum((q.marks or 1) for q in qs
-                     if ans.get(q.id) and ans[q.id].is_correct)
+                     if (a := answer_for(attempt, ans, q.id, was.get(q.id))) is not None and a.is_correct)
         scaled = round(earned / total_marks * 100) if total_marks else 0
         per.append((db.session.get(Subject, sid).name, scaled))
 

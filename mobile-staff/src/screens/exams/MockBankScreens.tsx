@@ -1695,6 +1695,15 @@ export function MockReportsScreen({ navigation, route }: any) {
                         ) : null}
                       </>
                     ) : null}
+                    {d.running?.[q.id]?.can_swap ? (() => { const n = d.running[q.id].can_swap; return (
+                      <Button title={`Swap out of ${n} running paper${n === 1 ? '' : 's'}`} icon="shuffle-outline" kind="ghost" busy={busy === `${q.id}:swap`} disabled={!!busy}
+                        style={{ marginTop: 8 }} onPress={async () => {
+                          if (!(await confirm('Swap it out of running mocks?', `${n} student${n === 1 ? ' is' : 's are'} sitting a mock with this question and haven't answered it yet. Each gets a clean question on the same topic instead. Students who already answered it keep it.`, 'Swap'))) return;
+                          setBusy(`${q.id}:swap`);
+                          const r = await act(d.swap_urls?.[q.id] || `${M}/bank/question/${q.id}/swap-running`, {});
+                          setBusy('');
+                          if (r.ok) { notify(r.swapped ? 'success' : 'info', r.message); p.refresh(); } else notify('error', r.error);
+                        }} />); })() : null}
                     {src ? <Button title="Source" icon="open-outline" kind="ghost" onPress={() => Linking.openURL(src)} style={{ marginTop: 8 }} /> : null}
                   </View>
                 ) : null}

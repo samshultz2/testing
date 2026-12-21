@@ -136,6 +136,13 @@
             {% if q.explanation_source == 'ai' %}<label><input type="checkbox" name="clear_ai" value="1" checked> Also remove the AI explanation when marking fixed</label>{% endif %}
           </form>
           {% endif %}
+          {% if running.get(q.id) %}{% set ru = running[q.id] %}
+          <form method="post" action="{{ url_for('mock_jamb.bank_swap_running', question_id=q.id) }}"
+                data-confirm="Swap this question out of {{ ru.can_swap }} running mock paper{{ 's' if ru.can_swap != 1 }}? Each of those students gets a clean question on the same topic instead. Students who already answered it keep it.">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ request.full_path }}">
+            <button class="rs-btn ghost"><i class="fas fa-shuffle" aria-hidden="true"></i> Swap out of {{ ru.can_swap }} running paper{{ 's' if ru.can_swap != 1 }}</button>
+          </form>
+          {% endif %}
           {% set src = src_link(q)[0] %}{% if src %}<a class="rs-btn ghost" href="{{ src }}" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Source</a>{% endif %}
         </div>
         {% endif %}

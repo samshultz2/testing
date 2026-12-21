@@ -2572,7 +2572,15 @@ def bank_edit_question(question_id):
             # the AI's verdict was about the old key
             q.ai_answer_check = q.ai_answer = q.ai_checked_at = None
         db.session.commit()
-        flash('Question updated.', 'success')
+        msg = 'Question updated.'
+        if (q.correct_option or '') != (old_key or ''):
+            # answers already given in mock sittings are marked on the new key
+            from utils.mock_running import remark
+            r = remark(q)
+            if r['answers']:
+                msg += f" {r['answers']} answer{'s' if r['answers'] != 1 else ''} in mock sittings re-marked" \
+                       + (f", {r['results']} result{'s' if r['results'] != 1 else ''} updated." if r['results'] else '.')
+        flash(msg, 'success')
         return redirect(_bank_url(q.subject_id, q.section))
     from utils import mock_figures
     from utils.cbt_symbols import editor_config as _mx_config
@@ -5150,7 +5158,11 @@ def bank_reports():
     names = {s.id: s.name for s in Subject.query.filter(Subject.id.in_(list(subj) or [-1])).all()}
     students = {s.id: s for s in Student.query.filter(Student.id.in_(
         {r.student_id for g in groups for r in g['reports'] if r.student_id} or {-1})).all()}
-    return render_template('mock_jamb/bank_reports.html', groups=groups, status=status, counts=counts,
+    # Running mock sittings that still hold each question (so staff can swap it out).
+    from utils.mock_running import running_use
+    running = {g['question'].id: u for g in groups if (u := running_use(g['question'].id))['can_swap']}
+    return render_template('mock_jamb/bank_reports.html', groups=groups, status=status, counts=counts, running=running,
+                           swap_urls={qid: url_for('mock_jamb.bank_swap_running', question_id=qid) for qid in running},
                            subject_id=subject_id, subject_counts=sorted(((k, names.get(k, ''), v) for k, v in subj.items()),
                                                                        key=lambda x: x[1].lower()),
                            subject_names=names, students=students, src_link=mock_figures.source_link,
@@ -5193,9 +5205,37 @@ def bank_report_resolve(question_id):
             q.ai_answer_check = q.ai_answer = q.ai_checked_at = None
     n = study_work.resolve_reports(q.id, status, by=_sess.get('user_id'))
     db.session.commit()
+    from utils import mock_running
+    rem = mock_running.remark(q) if status == 'fixed' else {'answers': 0, 'results': 0}
+    use = mock_running.running_use(q.id)
     if request.headers.get('X-Requested-With') == 'fetch':
-        return jsonify({'ok': True, 'resolved': n})
+        return jsonify({'ok': True, 'resolved': n, 'remarked': rem, 'running': use,
+                        'swap_url': url_for('mock_jamb.bank_swap_running', question_id=q.id)})
     flash({'needs_picture': 'Sent to the Needs images list.', 'dismissed': 'Report dismissed.'}.get(action, 'Marked as fixed.'), 'success')
+    return redirect(request.form.get('next') or url_for('mock_jamb.bank_reports'))
+
+
+@mock_jamb_bp.route('/bank/question/<int:question_id>/swap-running', methods=['GET', 'POST'])
+@login_required
+@csrf_protect
+def bank_swap_running(question_id):
+    """Running mock sittings and a reported question: GET says how many
+    papers hold it (JSON); POST swaps it, where the student hasn't answered
+    it yet, for a clean question on the same topic (utils.mock_running)."""
+    from utils import mock_running
+    q = db.get_or_404(MockJAMBQuestion, question_id)
+    if request.method == 'GET':
+        return jsonify(ok=True, running=mock_running.running_use(q.id))
+    res = mock_running.swap_out(q)
+    db.session.commit()
+    if res['swapped']:
+        from utils.audit import log_action
+        log_action('mock_jamb.bank_swap_running', detail=f"{res['swapped']} papers", target_type='mock_jamb_question',
+                   target_id=q.id)
+    msg = mock_running.summary_text(res)
+    if request.headers.get('X-Requested-With') == 'fetch':
+        return jsonify(ok=True, message=msg, **res)
+    flash(msg, 'success' if res['swapped'] else 'info')
     return redirect(request.form.get('next') or url_for('mock_jamb.bank_reports'))
 
 
@@ -5221,6 +5261,8 @@ def _accept_ai_answer(q):
     wrote, why = answer_ai.accept(q, pick, subject.name if subject else '', q.exam_body or 'JAMB')
     n = study_work.resolve_reports(q.id, 'fixed', by=_sess.get('user_id'))
     db.session.commit()
+    from utils.mock_running import remark
+    remark(q)
     from utils.audit import log_action
     log_action('mock_jamb.bank_accept_ai_answer', detail=f'{old} -> {pick}', target_type='mock_jamb_question',
                target_id=q.id)
@@ -5268,6 +5310,10 @@ def bank_reports_accept_ai():
             study_work.resolve_reports(q.id, 'fixed', by=_sess.get('user_id'))
             accepted.append({'id': q.id, 'answer': p, 'old': old, 'solution': wrote, 'why': why})
     db.session.commit()
+    from utils.mock_running import remark
+    for sid, items in by_subject.items():
+        for q, _p, _old in items:
+            remark(q)
     if accepted:
         from utils.audit import log_action
         log_action('mock_jamb.bank_accept_ai_answer', detail='bulk: ' + ', '.join(
