@@ -160,6 +160,8 @@ def logout():
     from utils import timeutil
     g.api_token.revoked_at = timeutil.now()
     db.session.commit()
+    from utils.student_presence import clear
+    clear(g.api_student.id)
     return jsonify(ok=True)
 
 

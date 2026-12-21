@@ -90,6 +90,8 @@ def student_required(f):
             return api_error('Please sign in again.', 401, 'auth')
         g.api_token = tok
         g.api_student = tok.student
+        from utils.student_presence import touch_app
+        touch_app(tok.student_id, tok)
         return f(*args, **kwargs)
     return wrapper
 

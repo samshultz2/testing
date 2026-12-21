@@ -7,6 +7,17 @@ from tests.test_api_v1_auth import _h
 from tests.test_api_v1_study_more import _tok
 from tests.test_study_more import four  # noqa: F401  (fixture)
 from routes.api_v1.staff_offline import _ms, _now
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _drop_tokens(app, four):
+    yield
+    from models import ApiToken, StudentPresence
+    with app.app_context():
+        ApiToken.query.filter_by(student_id=four[2]).delete()
+        StudentPresence.query.filter_by(student_id=four[2]).delete()
+        db.session.commit()
 
 
 def test_pack_ahead_sync_and_drop(app, client, four):
@@ -93,3 +104,24 @@ def test_usual_time_and_home_card(app, client, four):
         with app.app_context():
             StudyAnswer.query.filter_by(student_id=stid).delete()
             db.session.commit()
+
+
+def test_app_use_shows_on_student_activity(app, client, four):
+    from models import StudentPresence
+    from utils import student_presence
+    _c, sids, stid = four
+    tok = _tok(app, client, stid)
+    assert client.get('/api/v1/study/subjects/%d' % sids[2], headers=_h(tok)).status_code == 200
+    with app.app_context():
+        p = StudentPresence.query.filter_by(student_id=stid).one()
+        assert p.activity.startswith('App: Studying:') and p.area == 'study'
+        assert p.device.startswith('EduSyncra app') and p.last_seen >= student_presence.online_cut()
+    # an answer only refreshes the time; the screen label stays
+    client.get('/api/v1/study/daily', headers=_h(tok))
+    with app.app_context():
+        assert StudentPresence.query.filter_by(student_id=stid).one().activity == 'App: Daily mix'
+    client.post('/api/v1/auth/logout', headers=_h(tok))
+    with app.app_context():
+        p = StudentPresence.query.filter_by(student_id=stid).one()
+        assert p.area == 'out' and p.last_seen < student_presence.online_cut()
+        StudentPresence.query.filter_by(student_id=stid).delete(); db.session.commit()

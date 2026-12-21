@@ -47,7 +47,7 @@
 {% endblock %}
 {% block content %}
 <div class="rs bx ac">
-  {% call bx_head('fa-users-viewfinder', 'Student activity', 'Who is on the student portal now, what they are doing, and when each student last logged in') %}
+  {% call bx_head('fa-users-viewfinder', 'Student activity', 'Who is on the student portal or the EduSyncra app now, what they are doing, and when each student last logged in') %}
     <a class="rs-btn ghost" href="{{ url_for('cbt.student_activity', show=show, class_id=class_id or '', arm_id=arm_id or '', q=q, format='xlsx') }}" data-native><i class="fas fa-file-excel" aria-hidden="true"></i><span class="rs-hide-sm">Export</span></a>
   {% endcall %}
   <div class="no-print">{% include 'cbt/_tabs.html' %}</div>

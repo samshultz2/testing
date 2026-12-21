@@ -51,10 +51,55 @@ _LABELS = {
 }
 _MODES = {'quiz': 'timed quiz', 'drill': 'speed drill'}
 
+# The phone app (/api/v1). Only screens a student opens are listed; saving an
+# answer or syncing only refreshes "last seen" so the label stays on the screen.
+_APP = 'api_v1.'
+_APP_LABELS = {_APP + k: v for k, v in {
+    'home': ('app', 'App: Home'),
+    'notices': ('app', 'App: Notices'),
+    'timetable': ('app', 'App: Timetable'),
+    'result_terms': ('app', 'App: Results'),
+    'result_view': ('app', 'App: Viewing a result'),
+    'cbt_exams': ('cbt', 'App: On the tests page'),
+    'cbt_start': ('cbt', 'App: Starting CBT: {exam}'),
+    'cbt_paper': ('cbt', 'App: Taking CBT: {exam}'),
+    'cbt_result': ('cbt', 'App: Viewing CBT result: {exam}'),
+    'mock_exams': ('mock', 'App: On the Mock JAMB page'),
+    'mock_start': ('mock', 'App: Mock JAMB: {mock}'),
+    'mock_result': ('mock', 'App: Finished Mock JAMB: {mock}'),
+    'mock_review': ('mock', 'App: Reviewing Mock JAMB: {mock}'),
+    'study_home': ('study', 'App: Study home'),
+    'study_daily': ('study', 'App: Daily mix'),
+    'study_subject': ('study', 'App: Studying: {subject}'),
+    'study_questions': ('study', 'App: {subject} {mode}'),
+    'study_cards': ('study', 'App: Flashcards'),
+    'study_progress': ('study', 'App: Looking at progress'),
+    'study_leaderboard': ('study', 'App: Leaderboard'),
+    'study_work_list': ('study', 'App: Study work'),
+    'study_work_questions': ('study', 'App: Study work from a teacher'),
+    'study_fix': ('study', 'App: Fixing mock mistakes'),
+    'study_surewrong': ('study', 'App: Fixing "sure but wrong"'),
+    'study_sprint': ('study', 'App: English sprint'),
+    'study_novel': ('study', 'App: Novel practice'),
+    'study_novel_chapter': ('study', 'App: Reading the novel'),
+    'study_topic_notes': ('study', 'App: Reading notes: {subject}'),
+    'study_repeats': ('study', 'App: Repeated questions: {subject}'),
+    'study_plan': ('study', 'App: Looking at the week plan'),
+    'study_papers': ('study', 'App: Practice papers'),
+    'study_paper': ('study', 'App: Sitting a practice paper'),
+    'study_paper_mistakes': ('study', 'App: Reviewing a practice paper'),
+    'study_offline_pack': ('study', 'App: Saving {subject} for offline'),
+}.items()}
+# POSTs that are worth a label of their own.
+_APP_POSTS = {
+    _APP + 'study_offline_sync': ('study', 'App: Sent offline study'),
+    _APP + 'study_paper_start': ('study', 'App: Sitting a practice paper'),
+}
 
-def _label(endpoint, args, view_args):
+
+def _label(endpoint, args, view_args, labels=None):
     from models import db, Subject, CBTExam, MockJAMBExam
-    area, tpl = _LABELS[endpoint]
+    area, tpl = (labels or _LABELS)[endpoint]
     va = view_args or {}
     vals = {'exam': '', 'mock': '', 'subject': '', 'mode': 'practice'}
     try:
@@ -110,6 +155,41 @@ def touch(student_id):
             info = parse_user_agent(request.headers.get('User-Agent') or '')
             row.device = ' · '.join(x for x in (info.get('model') or info.get('device_type'), info.get('browser')) if x)[:80]
             row.ip = (request.headers.get('X-Forwarded-For', request.remote_addr) or '')[:60]
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+
+
+def touch_app(student_id, token=None):
+    """Stamp presence for a phone-app (/api/v1) request."""
+    from flask import request
+    from models import db, StudentPresence, local_now
+    if not student_id:
+        return
+    try:
+        now = local_now()
+        ep = request.endpoint or ''
+        labels = _APP_POSTS if request.method == 'POST' else _APP_LABELS
+        page = ep in labels
+        label = _label(ep, request.args, request.view_args, labels) if page else None
+        row = StudentPresence.query.filter_by(student_id=student_id).first()
+        fresh = row is not None and row.last_seen and (now - row.last_seen).total_seconds() < WRITE_EVERY
+        if fresh and (not page or label == (row.area, row.activity)):
+            return
+        if row is None:
+            row = StudentPresence(student_id=student_id)
+            db.session.add(row)
+        row.last_seen = now
+        if page:
+            row.area, row.activity = label
+            row.since = now
+            row.path = (request.full_path or '')[:250].rstrip('?')
+        elif row.area == 'out' or not (row.activity or '').startswith('App'):
+            # Was on the website (or signed out) and now uses the app.
+            row.area, row.activity, row.since = 'app', 'App: open', now
+        dev = (getattr(token, 'device', '') or '').strip()
+        row.device = ('EduSyncra app' + (' · ' + dev if dev else ''))[:80]
+        row.ip = (request.headers.get('X-Forwarded-For', request.remote_addr) or '')[:60]
         db.session.commit()
     except Exception:
         db.session.rollback()
