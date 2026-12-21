@@ -731,6 +731,13 @@
 ]
 ],
 [
+"api_v1.staff_offline_clock_sync",
+"/api/v1/staff/offline/clock/sync",
+[
+"POST"
+]
+],
+[
 "api_v1.staff_offline_scores_meta",
 "/api/v1/staff/offline/scores",
 [

@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Image, Pressable, ScrollView, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { api, Form } from '../api';
+import { api, ApiError, Form } from '../api';
+import { clockLocal, loadClock, onClockStatus } from '../offline/clock';
 import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
 import { confirm } from '../confirm';
@@ -92,7 +93,10 @@ export default function HomeScreen({ navigation }: any) {
   const { user, school, features: f, offline, daysLeft } = useAuth();
   const today = useToday(!!f.timetable);
   const over = useOverview(!!f.dashboard, !!f.fees);
-  const clock = useLoad(() => api.get('/staff/me/today').catch(() => null), []);
+  const clock = useLoad(() => loadClock().catch(() => null), []);
+  // A clock tap saved offline has reached the school: show the school's record.
+  const ckPending = useRef(0);
+  useEffect(() => onClockStatus((s) => { if (ckPending.current && !s.pending) clock.reload(); ckPending.current = s.pending; }), []); // eslint-disable-line react-hooks/exhaustive-deps
   const pulse = useLoad(() => api.get('/staff/home/pulse').catch(() => null), []);
   const bdays = useBirthdays(!!(f.students || f.dashboard));
   const first = (user?.name || '').split(' ')[0] || 'there';
@@ -380,15 +384,26 @@ function NowCard({ clock, reloadClock, tt, schoolDay, f, navigation, mini }:
   const tap = async () => {
     if (a === 'out' && !(await confirm('Clock out now?', `It's ${clock.now}. You can't clock back in today after this.`, 'Clock out'))) return;
     setBusy(true); setMsg(null);
-    try { const r = await api.webPost('me/clock', new Form({})); setMsg({ ok: true, text: r.message || 'Done.' }); await reloadClock(); }
-    catch (e: any) { setMsg({ ok: false, text: e.message || 'Could not reach the school. Try again.' }); }
-    finally { setBusy(false); }
+    const saveHere = async () => {
+      const at = await clockLocal(a === 'out' ? 'out' : 'in');
+      setMsg({ ok: true, text: `Clocked ${a === 'out' ? 'out' : 'in'} at ${at} on this phone. It will be sent to the school when you're back online.` });
+      await reloadClock();
+    };
+    try {
+      // Taps already waiting go first, so this one follows them in order.
+      if (clock?.waiting || clock?.offline) await saveHere();
+      else { const r = await api.webPost('me/clock', new Form({})); setMsg({ ok: true, text: r.message || 'Done.' }); await reloadClock(); }
+    } catch (e: any) {
+      if (e instanceof ApiError && e.code === 'offline') await saveHere();
+      else setMsg({ ok: false, text: e.message || 'Could not reach the school. Try again.' });
+    } finally { setBusy(false); }
   };
   const periods: any[] = tt?.periods || [];
   const m = tt?.minutes ?? 0;
   const cur = periods.find((p) => m >= p.m0 && m < p.m1);
   const next = periods.find((p) => p.m0 > m);
-  const status = t?.status === 'Late' ? `late${t.minutes_late ? ` · ${t.minutes_late} min` : ''}` : 'on time';
+  const status = (t?.status === 'Late' ? `late${t.minutes_late ? ` · ${t.minutes_late} min` : ''}` : 'on time')
+    + (clock?.waiting ? ' · not sent yet' : '');
 
   let label: string; let labelIcon: IconName | 'dot' = 'dot'; let title: string; let sub = ''; let progress: [number, string, string, string] | null = null;
   const buttons: { text: string; icon: IconName; go: () => void; primary?: boolean; busy?: boolean }[] = [];

@@ -97,6 +97,7 @@ import { tbg, tfg, tbd } from './src/theme';
 import { AttOfflineStatsScreen, OfflineLockScreen, OfflineScreen } from './src/screens/OfflineScreens';
 import { startAttendanceSync, syncAttendance } from './src/offline/attendance';
 import { startScoreSync, syncScores } from './src/offline/scores';
+import { startClockSync, syncClock } from './src/offline/clock';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -517,11 +518,17 @@ function SignedInExtras() {
     if (!live || !features.scores || !user) return;
     return startScoreSync(user.id);
   }, [live, features.scores, user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Clock-in taps made with no connection.
+  useEffect(() => {
+    if (!live || !user) return;
+    return startClockSync(user.id);
+  }, [live, user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   // Back online after working offline: send what's waiting straight away.
   useEffect(() => {
     if (!live || offline) return;
     if (features.attendance) syncAttendance();
     if (features.scores) syncScores();
+    syncClock();
   }, [offline]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!live) return;
