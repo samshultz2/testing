@@ -48,10 +48,14 @@ def questions(subject_id, title, chapter=None, which='both'):
     from utils.novels import chapter_of, PRACTICE
     if not subject_id or not title:
         return []
-    rows = (Q.query.filter(Q.subject_id == subject_id, Q.mock_exam_id.is_(None), Q.section == 'novel',
-                           Q.needs_image.isnot(True),
-                           (Q.question_type.is_(None)) | (Q.question_type != 'theory'))
-            .order_by(Q.id).all())
+    rows = Q.query.filter(Q.subject_id == subject_id, Q.mock_exam_id.is_(None), Q.section == 'novel',
+                          Q.needs_image.isnot(True),
+                          (Q.question_type.is_(None)) | (Q.question_type != 'theory'))
+    from utils.study import not_reported
+    held = not_reported(Q)
+    if held is not None:
+        rows = rows.filter(held)
+    rows = rows.order_by(Q.id).all()
     out = []
     for q in rows:
         if not same_novel(title, q.topic or ''):

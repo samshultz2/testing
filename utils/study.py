@@ -34,11 +34,37 @@ def _req_memo(name, key, fn):
     return store[k]
 
 
+_REPORT_TABLE = {}
+
+
+def not_reported(model):
+    """SQL condition: the question has no open report (from a student, or the
+    AI answer check). Reported questions are held back from studying and from
+    new mock papers until staff fix or dismiss the report. Returns None (no
+    condition) on a database that has never had a report table."""
+    from models import db, QuestionReport
+    key = str(db.engine.url)
+    if not _REPORT_TABLE.get(key):
+        from sqlalchemy import inspect
+        try:
+            _REPORT_TABLE[key] = inspect(db.engine).has_table('question_reports')
+        except Exception:
+            return None
+        if not _REPORT_TABLE[key]:
+            _REPORT_TABLE.pop(key, None)        # look again next time (it may be created later)
+            return None
+    held = db.select(QuestionReport.question_id).where(QuestionReport.status == 'open')
+    return model.id.notin_(held)
+
+
 def usable(subject_id=None):
     """Bank questions a student may study: not tied to one mock, not waiting
-    for a missing picture."""
+    for a missing picture, not under an open report."""
     from models import MockJAMBQuestion as Q
     q = Q.query.filter(Q.mock_exam_id.is_(None), Q.needs_image.isnot(True))
+    held = not_reported(Q)
+    if held is not None:
+        q = q.filter(held)
     if subject_id:
         q = q.filter(Q.subject_id == subject_id)
     # a novel set to "real JAMB only" / "practice only" hides the other kind

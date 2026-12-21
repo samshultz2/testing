@@ -342,3 +342,29 @@ def test_plain_question_filter_for_copying(app):
     assert f(r'Solve \( x^2 = \frac{1}{2} \) <b>now</b>') == 'Solve x² = 1/2 now'
     assert f('a<br>b &amp; c') == 'a\nb & c'
     assert f(None) == ''
+
+
+def test_reported_questions_are_held_back_until_fixed_or_dismissed(app):
+    """An open report (a student's or the AI check's) keeps a question out of
+    the study area, novel practice and new Mock JAMB papers; fixing or
+    dismissing it brings the question back."""
+    from models import db, MockJAMBExam, MockJAMBQuestion, QuestionReport
+    from utils import study
+    from utils.mock_jamb_sitting import _load_subject_pool
+    sid, ids = _seed(app, n=3)
+    with app.app_context():
+        r = QuestionReport(question_id=ids[0], reason='wrong_answer', status='open')
+        db.session.add(r); db.session.commit()
+        rid = r.id
+        exam = MockJAMBExam(name='Held back check')        # a bank-drawn mock (not saved)
+        study_ids = {q.id for q in study.usable(sid).all()}
+        pool_ids = {q.id for q in _load_subject_pool(exam, sid)[1]}
+        assert ids[0] not in study_ids and {ids[1], ids[2]} <= study_ids
+        assert ids[0] not in pool_ids and {ids[1], ids[2]} <= pool_ids
+        db.session.get(QuestionReport, rid).status = 'dismissed'
+        db.session.commit()
+        assert ids[0] in {q.id for q in study.usable(sid).all()}
+        assert ids[0] in {q.id for q in _load_subject_pool(exam, sid)[1]}
+        QuestionReport.query.filter_by(id=rid).delete()
+        MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(ids)).delete(synchronize_session=False)
+        db.session.commit()

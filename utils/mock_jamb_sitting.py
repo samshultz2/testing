@@ -283,11 +283,17 @@ def _load_subject_pool(exam, subject_id):
                 .filter(MockJAMBPassage.subject_id == subject_id,
                         _pool_condition(MockJAMBPassage, exam))
                 .order_by(MockJAMBPassage.order, MockJAMBPassage.id).all())
-    qrows = (MockJAMBQuestion.query
-             .filter(MockJAMBQuestion.subject_id == subject_id,
-                     _pool_condition(MockJAMBQuestion, exam),
-                     MockJAMBQuestion.needs_image.isnot(True))   # hold out figure-less questions
-             .order_by(MockJAMBQuestion.order, MockJAMBQuestion.id).all())
+    q = (MockJAMBQuestion.query
+         .filter(MockJAMBQuestion.subject_id == subject_id,
+                 _pool_condition(MockJAMBQuestion, exam),
+                 MockJAMBQuestion.needs_image.isnot(True)))   # hold out figure-less questions
+    # ...and questions someone reported, until staff fix or dismiss the report
+    # (a paper already drawn for a sitting keeps its questions).
+    from utils.study import not_reported
+    held = not_reported(MockJAMBQuestion)
+    if held is not None:
+        q = q.filter(held)
+    qrows = q.order_by(MockJAMBQuestion.order, MockJAMBQuestion.id).all()
     return passages, qrows
 
 

@@ -242,10 +242,13 @@ def mock_fix(student):
            .order_by(MockJAMBAttempt.submitted_at.desc()).first())
     if att is None:
         return None
-    wrong = [qid for (qid,) in db.session.query(MockJAMBAnswer.question_id)
-             .join(Q, Q.id == MockJAMBAnswer.question_id)
-             .filter(MockJAMBAnswer.attempt_id == att.id, MockJAMBAnswer.is_correct.isnot(True),
-                     Q.mock_exam_id.is_(None), Q.needs_image.isnot(True)).all()]
+    from utils.study import not_reported
+    held = not_reported(Q)
+    wq = (db.session.query(MockJAMBAnswer.question_id)
+          .join(Q, Q.id == MockJAMBAnswer.question_id)
+          .filter(MockJAMBAnswer.attempt_id == att.id, MockJAMBAnswer.is_correct.isnot(True),
+                  Q.mock_exam_id.is_(None), Q.needs_image.isnot(True)))
+    wrong = [qid for (qid,) in (wq.filter(held) if held is not None else wq).all()]
     if not wrong:
         return {'attempt': att, 'name': att.exam.name if att.exam else 'School mock', 'total': 0, 'left': []}
     fixed = set()
