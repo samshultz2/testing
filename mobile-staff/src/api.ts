@@ -216,7 +216,7 @@ export type StaffUser = {
   branches?: { central: boolean; list: { id: number; name: string; code: string }[]; viewing: number | null; own: string | null };
 };
 export type Features = Partial<Record<'attendance' | 'scores' | 'results' | 'timetable' | 'students' | 'fees' | 'record_payment' | 'add_student'
-  | 'notices' | 'post_notice' | 'messages' | 'dashboard' | 'self_service', boolean>>;
+  | 'notices' | 'post_notice' | 'messages' | 'dashboard' | 'self_service' | 'library_desk', boolean>>;
 
 /** An image from the API (photos need the sign-in token). */
 export function authImage(path: string) {

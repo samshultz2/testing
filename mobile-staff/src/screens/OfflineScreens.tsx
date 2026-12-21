@@ -13,6 +13,7 @@ import { classStats, ClassDoc, Meta } from '../offline/attMath';
 import { niceDate } from './attendance/common';
 import { clearNotes, getClass, getMeta, keptClasses, localToday, onAttStatus, setKept, Status, syncAttendance, wipeAttendance } from '../offline/attendance';
 import { vault } from '../offline/vault';
+import { clearLibNotes, LibStatus, onLibStatus, syncLibrary, wipeLibrary } from '../offline/library';
 import { clearClockNotes, ClockStatus, onClockStatus, syncClock, wipeClock } from '../offline/clock';
 import { clearScoreNotes, getScoreMeta, keptSheets, onScoreStatus, ScoreMeta, ScoreStatus, setSheetKept, syncScores, wipeScores } from '../offline/scores';
 
@@ -136,6 +137,8 @@ export function OfflineScreen({ navigation }: any) {
   const sc = useScoreStatus();
   const [ck, setCk] = useState<ClockStatus | null>(null);
   useEffect(() => onClockStatus(setCk), []);
+  const [lb, setLb] = useState<LibStatus | null>(null);
+  useEffect(() => onLibStatus(setLb), []);
   const [meta, setMeta] = useState<any>(null);
   const [keep, setKeep] = useState<number[] | null>(null);
   const [smeta, setSmeta] = useState<ScoreMeta | null>(null);
@@ -150,29 +153,31 @@ export function OfflineScreen({ navigation }: any) {
   }, []);
   useEffect(() => { load(); }, [load, st?.last_ok, st?.classes, sc?.last_ok, sc?.sheets]);
   if (!st || !sc) return <Loading />;
-  const doAtt = !!features.attendance, doSc = !!features.scores;
-  if (!doAtt && !doSc) return <Screen><Empty icon="cloud-offline-outline" text="Nothing in your work runs offline yet." /></Screen>;
+  const doAtt = !!features.attendance, doSc = !!features.scores, doLib = !!features.library_desk;
+  if (!doAtt && !doSc && !doLib) return <Screen><Empty icon="cloud-offline-outline" text="Nothing in your work runs offline yet." /></Screen>;
   const classes: { id: number; name: string }[] = meta?.classes || [];
   const on = (id: number) => (keep ? keep.includes(id) : classes.length <= 6);
   const sheets = smeta?.sheets || [];
   const son = (k: string) => (skeep ? skeep.includes(k) : sheets.length <= 12);
   const shownSheets = showAll || sheets.length <= 8 ? sheets : sheets.filter((x) => son(x.key)).concat(sheets.filter((x) => !son(x.key)).slice(0, Math.max(0, 8 - sheets.filter((x) => son(x.key)).length)));
-  const syncing = st.syncing || sc.syncing;
-  const notes = [...(doAtt ? st.notes : []), ...(doSc ? sc.notes : []), ...(ck?.notes || [])].sort((a, b) => b.at - a.at);
-  const waiting = (doAtt ? st.pending : 0) + (doSc ? sc.pending : 0) + (ck?.pending || 0);
+  const syncing = st.syncing || sc.syncing || !!lb?.syncing;
+  const notes = [...(doAtt ? st.notes : []), ...(doSc ? sc.notes : []), ...(ck?.notes || []), ...(doLib && lb ? lb.notes : [])].sort((a, b) => b.at - a.at);
+  const waiting = (doAtt ? st.pending : 0) + (doSc ? sc.pending : 0) + (ck?.pending || 0) + (doLib && lb ? lb.pending : 0);
   const syncAll = async () => {
-    const r = await Promise.all([doAtt ? syncAttendance() : true, doSc ? syncScores({ full: true }) : true, syncClock()]);
+    const r = await Promise.all([doAtt ? syncAttendance() : true, doSc ? syncScores({ full: true }) : true, syncClock(), doLib ? syncLibrary({ full: true }) : true]);
     if (r.every(Boolean)) haptic.success();
   };
   return (
     <Screen refreshing={syncing} onRefresh={syncAll}>
       <Head title="Working offline" sub={`Keep working with no internet for up to ${OFFLINE_DAYS} days`} />
-      {notes.map((n, i) => <Banner key={i} tone={n.tone} text={n.text} onClose={i === 0 ? () => { clearNotes(); clearScoreNotes(); clearClockNotes(); } : undefined} />)}
+      {notes.map((n, i) => <Banner key={i} tone={n.tone} text={n.text} onClose={i === 0 ? () => { clearNotes(); clearScoreNotes(); clearClockNotes(); clearLibNotes(); } : undefined} />)}
       <Card style={{ paddingVertical: 4 }}>
         {doAtt ? <StatusCard icon="checkbox-outline" title="Registers" ready={st.ready} pending={st.pending} unit="mark" kept={st.classes} keptUnit="class"
           last={st.last_ok} error={st.error} empty="Connect to the internet to download your registers." /> : null}
         {doSc ? <StatusCard icon="create-outline" title="Score sheets" ready={sc.ready} pending={sc.pending} unit="score" kept={sc.sheets} keptUnit="sheet"
           last={sc.last_ok} error={sc.error} empty="Connect to the internet to download your score sheets." /> : null}
+        {doLib && lb ? <StatusCard icon="library-outline" title="Library desk" ready={lb.ready} pending={lb.pending} unit="change" kept={lb.books} keptUnit="book"
+          last={lb.last_ok} error={lb.error} empty="Connect to the internet to download the library." /> : null}
         {ck?.pending ? (
           <Row icon="time-outline" tint="cyan" title={`${ck.pending} clock ${ck.pending === 1 ? 'tap' : 'taps'} waiting`}
             sub="Recorded at the time you tapped, once it reaches the school." />
@@ -181,6 +186,12 @@ export function OfflineScreen({ navigation }: any) {
           style={{ marginTop: 6, marginBottom: 10 }} onPress={syncAll} />
         {size ? <Text style={{ color: C.faint, fontSize: 12, textAlign: 'center', marginBottom: 8 }}>{(size / 1024).toFixed(0)} KB on this phone</Text> : null}
       </Card>
+
+      {doLib && lb?.ready ? (
+        <Card style={{ paddingVertical: 4, marginBottom: 4 }}>
+          <Row icon="library-outline" tint="amber" title="Open the library desk" sub="Lend and take back books, online or not" onPress={() => navigation.navigate('LibDesk')} />
+        </Card>
+      ) : null}
 
       {doAtt && classes.length ? (
         <>
@@ -238,10 +249,10 @@ export function OfflineScreen({ navigation }: any) {
         mark or score, the most recent change is kept and the other person is told. Connect at least once every {OFFLINE_DAYS} days.
       </Text>
 
-      {st.ready || sc.ready ? (
+      {st.ready || sc.ready || lb?.ready ? (
         <Button title="Remove offline work from this phone" kind="ghost" icon="trash-outline" style={{ marginTop: 16 }} onPress={async () => {
           const msg = waiting ? `${waiting} change${waiting === 1 ? " hasn't" : "s haven't"} been sent yet and will be lost.` : 'You can download it again any time.';
-          if (await confirm('Remove offline work?', msg, 'Remove')) { await Promise.all([wipeAttendance(), wipeScores(), wipeClock()]); load(); }
+          if (await confirm('Remove offline work?', msg, 'Remove')) { await Promise.all([wipeAttendance(), wipeScores(), wipeClock(), wipeLibrary()]); load(); }
         }} />
       ) : null}
       <PinSheet open={pinOpen} has={lock === 'pin'} onClose={() => { setPinOpen(false); load(); }} />

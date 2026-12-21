@@ -4,6 +4,7 @@
 import { onAttStatus } from '../offline/attendance';
 import { onScoreStatus } from '../offline/scores';
 import { onClockStatus } from '../offline/clock';
+import { onLibStatus } from '../offline/library';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, AppState, PanResponder, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { CameraView, useCameraPermissions, BarcodeType } from 'expo-camera';
@@ -301,12 +302,14 @@ export function OfflineBar({ onOpen, onRegisters }: { onOpen: () => void; onRegi
   useEffect(() => onScoreStatus((s) => setSc(s.pending)), []);
   const [ck, setCk] = useState(0);
   useEffect(() => onClockStatus((s) => setCk(s.pending)), []);
+  const [lb, setLb] = useState(0);
+  useEffect(() => onLibStatus((s) => setLb(s.pending)), []);
   const off = net.isConnected === false || net.isInternetReachable === false;
-  const waiting = jobs.length + att + sc + ck;
+  const waiting = jobs.length + att + sc + ck + lb;
   if (!off && !waiting) return null;
   const failed = jobs.some((j) => j.error);
   // Register marks sync by themselves; the outbox screen is for other saves.
-  const open = !jobs.length && att + sc + ck && onRegisters ? onRegisters : onOpen;
+  const open = !jobs.length && att + sc + ck + lb && onRegisters ? onRegisters : onOpen;
   return (
     <Pressable onPress={open} style={{ position: 'absolute', left: 16, right: 16, bottom: insets.bottom + 74, zIndex: 50,
       paddingVertical: 9, paddingHorizontal: 14, borderRadius: 14, elevation: 6, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 8,

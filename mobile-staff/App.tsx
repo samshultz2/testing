@@ -98,6 +98,8 @@ import { AttOfflineStatsScreen, OfflineLockScreen, OfflineScreen } from './src/s
 import { startAttendanceSync, syncAttendance } from './src/offline/attendance';
 import { startScoreSync, syncScores } from './src/offline/scores';
 import { startClockSync, syncClock } from './src/offline/clock';
+import { startLibrarySync, syncLibrary } from './src/offline/library';
+import { LibDeskScreen } from './src/screens/admin/LibDeskScreen';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -334,6 +336,7 @@ function Root() {
           <Stack.Screen name="LibHome" component={LibHomeScreen} options={{ title: 'Library' }} />
           <Stack.Screen name="LibBooks" component={LibBooksScreen} options={{ title: 'Books' }} />
           <Stack.Screen name="LibIssue" component={LibIssueScreen} options={{ title: 'Issue a book' }} />
+          <Stack.Screen name="LibDesk" component={LibDeskScreen} options={{ title: 'Library desk' }} />
           <Stack.Screen name="LibLoans" component={LibLoansScreen} options={{ title: 'Loans' }} />
           <Stack.Screen name="LibBorrowers" component={LibBorrowersScreen} options={{ title: 'Borrowers' }} />
           <Stack.Screen name="StudyAdmin" component={StudyAdminScreen} options={{ title: 'Study area' }} />
@@ -518,6 +521,10 @@ function SignedInExtras() {
     if (!live || !features.scores || !user) return;
     return startScoreSync(user.id);
   }, [live, features.scores, user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!live || !features.library_desk || !user) return;
+    return startLibrarySync(user.id);
+  }, [live, features.library_desk, user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   // Clock-in taps made with no connection.
   useEffect(() => {
     if (!live || !user) return;
@@ -529,6 +536,7 @@ function SignedInExtras() {
     if (features.attendance) syncAttendance();
     if (features.scores) syncScores();
     syncClock();
+    if (features.library_desk) syncLibrary();
   }, [offline]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!live) return;

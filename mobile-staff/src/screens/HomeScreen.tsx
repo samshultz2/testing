@@ -173,12 +173,17 @@ export default function HomeScreen({ navigation }: any) {
             <Text style={{ color: '#cbd5e1', fontSize: 12 }}>{daysLeft} day{daysLeft === 1 ? '' : 's'} left</Text>
           </View>
           <Text style={{ color: '#cbd5e1', marginTop: 6, lineHeight: 19 }}>
-            {f.attendance || f.scores ? 'Registers and score sheets kept on this phone still work. Everything is sent when the internet is back.' : 'Some pages need the internet. The app reconnects by itself.'}
+            {f.attendance || f.scores || f.library_desk ? `${[f.attendance && 'Registers', f.scores && 'score sheets', f.library_desk && 'the library desk'].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase())} kept on this phone still work. Everything is sent when the internet is back.` : 'Some pages need the internet. The app reconnects by itself.'}
           </Text>
           {f.attendance ? (
             <Pressable onPress={() => navigation.navigate('AttMark')} accessibilityRole="button"
               style={{ backgroundColor: '#fff', borderRadius: 12, paddingVertical: 10, alignItems: 'center', marginTop: 12 }}>
               <Text style={{ color: '#0f172a', fontFamily: F.bold }}>Take the register</Text>
+            </Pressable>
+          ) : f.library_desk ? (
+            <Pressable onPress={() => navigation.navigate('LibDesk')} accessibilityRole="button"
+              style={{ backgroundColor: '#fff', borderRadius: 12, paddingVertical: 10, alignItems: 'center', marginTop: 12 }}>
+              <Text style={{ color: '#0f172a', fontFamily: F.bold }}>Open the library desk</Text>
             </Pressable>
           ) : null}
         </View>

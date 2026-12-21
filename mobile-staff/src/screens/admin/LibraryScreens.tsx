@@ -14,6 +14,8 @@ import { F2 } from './AdmissionsScreens';
 import { Line, Pill, useRefocus, useRun } from './HrScreens';
 import { tbg, tfg, tbd } from '../../theme';
 import { scanCode } from '../../native';
+import { useAuth } from '../../auth';
+import { LibDeskScreen } from './LibDeskScreen';
 
 /* Library: the dashboard, catalogue (add, edit, copies, ISBN look-up),
  * issuing and returning books, renewals, lost and damaged books, borrowers,
@@ -183,11 +185,13 @@ function useLoanActions(p: any, d: any, notify: (t: any, m: string) => void) {
 
 export function LibHomeScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || B + '/');
+  const { offline, features } = useAuth();
   useRefocus(navigation, p.refresh);
   const { notify, banner } = useNotice();
   const d = p.data;
   const loans = useLoanActions(p, d || {}, notify);
   const run = useRun(p, notify);
+  if (!d && features.library_desk && (offline || /no connection/i.test(p.error))) return <LibDeskScreen navigation={navigation} route={route} />;
   return (
     <PageView p={p}>{() => (
       <>
@@ -211,7 +215,10 @@ export function LibHomeScreen({ navigation, route }: any) {
           (d.lost || d.damaged) ? { label: 'Lost / damaged', value: `${d.lost} / ${d.damaged}`, tone: 'mid' } : null,
         ]} />
         {canWrite(d, 'circulation_issue') ? (
-          <Button title="Issue a book" icon="arrow-forward-circle" onPress={() => navigation.navigate('LibIssue', { url: d.urls.issue })} style={{ marginBottom: 12 }} />
+          <Button title="Issue a book" icon="arrow-forward-circle" onPress={() => navigation.navigate('LibIssue', { url: d.urls.issue })} style={{ marginBottom: 8 }} />
+        ) : null}
+        {features.library_desk ? (
+          <Button title="Library desk · works offline" icon="cloud-done-outline" kind="ghost" onPress={() => navigation.navigate('LibDesk')} style={{ marginBottom: 12 }} />
         ) : null}
         {d.overdue_list?.length ? (
           <Panel icon="alert-circle-outline" title="Overdue" tone="warn"
@@ -506,6 +513,7 @@ export function LibBooksScreen({ navigation, route }: any) {
 
 export function LibIssueScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || B + '/issue');
+  const { offline, features } = useAuth();
   const { notify, banner } = useNotice();
   const d = p.data;
   const [type, setType] = useState<'student' | 'staff'>('student');
@@ -523,6 +531,7 @@ export function LibIssueScreen({ navigation, route }: any) {
       if (b && b.id) { setBook({ id: b.id, label: b.title || b.label }); setCode(''); } else notify('error', r.error || 'No book has that code.');
     } catch (e: any) { notify('error', e?.message || 'No book has that code.'); }
   };
+  if (!d && features.library_desk && (offline || /no connection/i.test(p.error))) return <LibDeskScreen navigation={navigation} route={route} />;
   return (
     <PageView p={p}>{() => (
       <>

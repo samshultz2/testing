@@ -1241,6 +1241,8 @@ def features():
     out['scores'] = out['scores'] and bool(can_enter_results() or is_admin())
     out['dashboard'] = is_admin()
     out['self_service'] = True
+    # The library desk that lends and takes back books, offline too.
+    out['library_desk'] = allowed('library.issue', write=True) or allowed('library.return_loan', write=True)
     return out
 
 
