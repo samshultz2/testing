@@ -9,6 +9,8 @@ import { confirm } from '../confirm';
 import { openPdf } from '../pdf';
 import WebDoc from '../components/WebDoc';
 import { useLoad } from '../useLoad';
+import { isKept, keepAll, keptGet } from '../offline/kept';
+import { notesFromPack, subjectList } from '../offline/study';
 import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Pill, Row, Screen, Text } from '../ui';
 
 export function Chips({ items, value, onChange }: { items: [string, string][]; value: string; onChange: (v: string) => void }) {
@@ -25,10 +27,23 @@ export function Chips({ items, value, onChange }: { items: [string, string][]; v
 
 // ---- the JAMB novel -------------------------------------------------------
 export function NovelScreen({ navigation }: any) {
-  const { data, error, loading, reload } = useLoad(() => api.get('/study/novel'));
+  const { data, error, loading, reload } = useLoad(() => keptGet<any>('/study/novel'));
   const [n, setN] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [saving, setSaving] = useState('');
+  const [kept, setKept] = useState(false);
+  React.useEffect(() => {
+    if (data?.chapters?.length) isKept(`/study/novel/chapters/${data.chapters[data.chapters.length - 1].number}`).then(setKept);
+  }, [data]);
+  const saveNovel = async () => {
+    setErr(''); setSaving('Saving…');
+    try {
+      await keepAll(['/study/novel', ...data.chapters.map((c: any) => `/study/novel/chapters/${c.number}`)],
+        (d, t) => setSaving(`Saving ${d} of ${t}…`));
+      setKept(true);
+    } catch (e: any) { setErr(e.message); } finally { setSaving(''); }
+  };
   if (loading && !data) return <Loading />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const size = n ?? data.default;
@@ -45,9 +60,14 @@ export function NovelScreen({ navigation }: any) {
           <Button title="Start" onPress={() => navigation.navigate('Practice', { source: `/study/novel/questions?n=${size}&shuffle=1`, title: 'Novel' })} />
         </Card>
       ) : null}
+      {data._kept_at ? <P muted>You are offline — showing the copy saved on this phone.</P> : null}
       {data.chapters.length ? (
         <>
           <H2>Read the novel</H2>
+          {!data._kept_at ? (
+            <Button title={saving || (kept ? 'Saved on this phone · save again' : 'Save the novel to read with no data')} kind="ghost"
+              icon={kept ? 'checkmark-circle' : 'cloud-download-outline'} busy={!!saving} onPress={saveNovel} />
+          ) : null}
           <Card style={{ paddingVertical: 4 }}>
             {data.chapters.map((c: any) => (
               <Row key={c.number} title={`Chapter ${c.number}${c.title ? ' · ' + c.title : ''}`}
@@ -72,7 +92,7 @@ export function NovelChapterScreen({ route, navigation }: any) {
   const { baseUrl } = useAuth();
   const [number, setNumber] = useState<number>(route.params.number);
   const [summary, setSummary] = useState(false);
-  const { data, error, loading, reload } = useLoad(() => api.get(`/study/novel/chapters/${number}`), [number]);
+  const { data, error, loading, reload } = useLoad(() => keptGet<any>(`/study/novel/chapters/${number}`), [number]);
   React.useEffect(() => { navigation.setOptions({ title: `Chapter ${number}` }); }, [navigation, number]);
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (loading || !data) return <Loading />;
@@ -112,8 +132,15 @@ export function openPlanBlock(navigation: any, b: any) {
 export function TopicNotesScreen({ route, navigation }: any) {
   const { baseUrl } = useAuth();
   const { subjectId, topic, n } = route.params;
-  const { data, error, loading, reload } = useLoad(
-    () => api.get(`/study/subjects/${subjectId}/notes?topic=${encodeURIComponent(topic)}`), [subjectId, topic]);
+  const { data, error, loading, reload } = useLoad(async () => {
+    const path = `/study/subjects/${subjectId}/notes?topic=${encodeURIComponent(topic)}`;
+    try { return await keptGet<any>(path); } catch (e: any) {
+      // offline and never opened: make it from the subject saved on this phone
+      const local = e?.code === 'offline' ? await notesFromPack(subjectId, topic) : null;
+      if (local) return local;
+      throw e;
+    }
+  }, [subjectId, topic]);
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (loading || !data) return <Loading />;
   let h = data.lesson ? `<div class="passage" style="font-size:16px">${data.lesson}</div>` : '';
@@ -125,9 +152,16 @@ export function TopicNotesScreen({ route, navigation }: any) {
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <WebDoc base={baseUrl} body={h} />
       <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
-        <Button title={n ? `Start the ${n} questions` : 'Practise this topic'} onPress={() => navigation.navigate('Practice', {
-          subjectId, title: topic, mode: 'practice', query: `mode=practice&pick=all&n=${n || 20}&topic=${encodeURIComponent(topic)}`,
-        })} />
+        <Button title={n ? `Start the ${n} questions` : 'Practise this topic'} onPress={async () => {
+          // offline: practise from the subject saved on this phone
+          if ((data._kept_at || data.from_phone) && (await subjectList()).some((x) => x.id === subjectId)) {
+            navigation.navigate('Practice', { local: { sid: subjectId, set: 'topic', topic, n: n || 20 }, title: topic });
+            return;
+          }
+          navigation.navigate('Practice', {
+            subjectId, title: topic, mode: 'practice', query: `mode=practice&pick=all&n=${n || 20}&topic=${encodeURIComponent(topic)}`,
+          });
+        }} />
       </View>
     </View>
   );

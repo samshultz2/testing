@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Platform, View } from 'react-native';
 import { useAuth } from '../auth';
 import { hasPin } from '../offline/lock';
+import { setUpdatesOn, updatesOn } from '../updates';
 import { PinSettingsCard } from './LockScreens';
 import { APP_VERSION } from '../config';
 import { Avatar, C, Group, Hero, HeroChips, HeroText, HeroTitle, PageHead, Row, Screen, Section, Text } from '../ui';
@@ -13,7 +14,9 @@ export default function MeScreen({ navigation }: any) {
     Alert.alert('Are you sure?', msg, [{ text: 'Cancel', style: 'cancel' }, { text: 'Yes', onPress: fn }]);
   };
   const [pinOn, setPinOn] = useState(false);
-  useEffect(() => { hasPin().then(setPinOn); }, []);
+  const [news, setNews] = useState(true);
+  useEffect(() => { hasPin().then(setPinOn); updatesOn().then(setNews); }, []);
+  const flipNews = async () => { await setUpdatesOn(!news); setNews(!news); };
   const name = `${student?.first_name || ''} ${student?.surname || ''}`.trim();
   return (
     <Screen top>
@@ -37,6 +40,12 @@ export default function MeScreen({ navigation }: any) {
       <Group>
         <Row icon="stats-chart" tint="indigo" title="Study progress" sub="Scores, streaks and weak topics" onPress={() => navigation.navigate('Progress')} />
         <Row icon="calculator" tint="slate" title="Calculator" sub="The same one as in JAMB" onPress={() => navigation.navigate('Calculator')} />
+      </Group>
+      <Section title="Notifications" />
+      <Group>
+        <Row icon={news ? 'notifications' : 'notifications-off-outline'} tint="amber" title={`School updates: ${news ? 'on' : 'off'}`}
+          sub="Results released, new tests, study work and notices. Tap to turn them off or on." onPress={flipNews} />
+        <Row icon="alarm-outline" tint="indigo" title="Study reminders" sub="Daily mix reminder and a test reminder" onPress={() => navigation.navigate('Offline')} />
       </Group>
       <Section title="Privacy" />
       <PinSettingsCard on={pinOn} onChange={setPinOn} />

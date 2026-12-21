@@ -140,7 +140,7 @@ def test_target_progress_and_settings_pages(app, cleanup):
                                                        'subscription': {'endpoint': 'https://push.example/x' + str(stid),
                                                                         'keys': {'p256dh': 'k', 'auth': 'a'}}},
                headers=H).get_json()
-    assert r == {'ok': True, 'remind': True, 'remind_at': '07:30'}
+    assert r == {'ok': True, 'remind': True, 'remind_at': '07:30', 'at': '07:30'}
     assert c.post('/exam/mock-jamb/study/settings', json={'remind_at': '25:00'}, headers=H).get_json()['remind_at'] == '07:30'
 
 
@@ -171,6 +171,41 @@ def test_daily_reminder_goes_once_and_not_after_studying(app, cleanup, monkeypat
         study_remind.run_reminders(app, now=datetime(2031, 3, 4, 18, 30))
         assert len(sent) == 1                                                 # studied already that day
         StudyAnswer.query.filter_by(student_id=stid).delete(); db.session.commit()
+
+
+def test_reminder_when_the_student_usually_studies(app, cleanup, monkeypatch):
+    from datetime import datetime
+    from utils import study_remind
+    c, sids, stid = cleanup
+    sent = []
+    monkeypatch.setattr(study_remind, 'available', lambda app=None: True)
+    monkeypatch.setattr(study_remind, 'push_students', lambda ids, title, body='', url=None, app=None, wait=False:
+                        sent.append(tuple(ids)) or 1)
+    study_remind._usual_cache.clear()
+    with app.app_context():
+        qid = MockJAMBQuestion.query.filter_by(subject_id=sids[0]).first().id
+        for d in (1, 2, 3):                       # studies around 20:10 most days
+            db.session.add(StudyAnswer(student_id=stid, question_id=qid, subject_id=sids[0], selected='A',
+                                       is_correct=True, created_at=datetime(2031, 5, d, 20, 10)))
+        db.session.add(StudyPrefs(student_id=stid, remind=True, remind_at='auto'))
+        db.session.add(StudentPushSubscription(student_id=stid, endpoint='https://push.example/a' + str(stid),
+                                               p256dh='k', auth='a'))
+        db.session.commit()
+    monkeypatch.setattr(study_remind, 'usual_time', lambda st, days=30, now=None: '19:55')
+    try:
+        with app.app_context():
+            study_remind.run_reminders(app, now=datetime(2031, 5, 5, 18, 30))
+            assert sent == []                              # not 18:00 any more: waits for their time
+            study_remind.run_reminders(app, now=datetime(2031, 5, 5, 19, 56))
+            assert sent == [(stid,)]
+        H = {'X-CSRFToken': 'tok'}
+        r = c.post('/exam/mock-jamb/study/settings', json={'remind_at': 'auto'}, headers=H).get_json()
+        assert r['remind_at'] == 'auto' and r['at'] == '19:55'
+        assert 'When I usually study' in c.get('/exam/mock-jamb/study/settings').get_data(as_text=True)
+    finally:
+        with app.app_context():
+            StudyAnswer.query.filter_by(student_id=stid).delete(); db.session.commit()
+        study_remind._usual_cache.clear()
 
 
 def test_english_sprint_by_part(app, cleanup):

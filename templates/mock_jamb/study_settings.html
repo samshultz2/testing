@@ -16,7 +16,10 @@
     <label class="sa-row" for="stRemind"><span class="ic or"><i class="fas fa-bell" aria-hidden="true"></i></span>
       <span class="tx"><b>Daily reminder</b><small>{{ 'A nudge on this phone when your Daily mix is ready — skipped on days you\'ve already studied.' if push_ok else 'Your school hasn\'t switched on phone reminders yet.' }}</small></span>
       <span class="sa-switch"><input type="checkbox" id="stRemind" {{ 'checked' if remind and has_device }} {{ 'disabled' if not push_ok }} aria-label="Daily reminder"><span></span></span></label>
-    <label class="sa-row" for="stTime"><span class="ic sl"><i class="fas fa-clock" aria-hidden="true"></i></span>
+    <label class="sa-row" for="stAuto"><span class="ic cy"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+      <span class="tx"><b>When I usually study</b><small id="stAutoTx">{% if usual %}You usually start around {{ usual }} — the reminder comes then.{% else %}We learn your usual time after a few days of study (18:00 until then).{% endif %}</small></span>
+      <span class="sa-switch"><input type="checkbox" id="stAuto" {{ 'checked' if auto }} {{ 'disabled' if not push_ok }} aria-label="Remind me when I usually study"><span></span></span></label>
+    <label class="sa-row" for="stTime" id="stTimeRow" {{ 'hidden' if auto }}><span class="ic sl"><i class="fas fa-clock" aria-hidden="true"></i></span>
       <span class="tx"><b>Remind me at</b><small>Also tells you when a teacher sets you study work</small></span>
       <input type="time" id="stTime" class="st-time" value="{{ remind_at }}" step="900" {{ 'disabled' if not push_ok }}></label>
   </div>
@@ -46,6 +49,8 @@
   var URL_ = {{ url_for('mock_jamb_portal.study_settings_page')|tojson }}, KEY = {{ vapid|tojson }};
   var CSRF = document.querySelector('meta[name=csrf-token]').content;
   var remind = document.getElementById('stRemind'), time = document.getElementById('stTime'), msg = document.getElementById('stRemindMsg');
+  var auto = document.getElementById('stAuto'), timeRow = document.getElementById('stTimeRow');
+  function wanted(){ return auto && auto.checked ? 'auto' : time.value; }
   function say(t, cls){ msg.textContent = t; msg.className = 'st-msg ' + (cls || ''); }
   function post(body){
     return fetch(URL_, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'X-CSRFToken': CSRF},
@@ -66,9 +71,15 @@
   if (remind && !remind.disabled) remind.addEventListener('change', function(){
     if (!remind.checked) { post({remind: false}).then(function(){ say('Reminders off.'); }); return; }
     say('Turning on…');
-    subscribe().then(function(sub){ return post({remind: true, remind_at: time.value, subscription: sub.toJSON()}); })
-      .then(function(r){ say('Reminders on — every day at ' + r.remind_at + '.', 'ok'); })
+    subscribe().then(function(sub){ return post({remind: true, remind_at: wanted(), subscription: sub.toJSON()}); })
+      .then(function(r){ say(r.remind_at === 'auto' ? 'Reminders on — when you usually study (today ' + r.at + ').' : 'Reminders on — every day at ' + r.remind_at + '.', 'ok'); })
       .catch(function(e){ remind.checked = false; say((e && e.message) || 'Couldn\'t turn reminders on.', 'bad'); });
+  });
+  if (auto && !auto.disabled) auto.addEventListener('change', function(){
+    timeRow.hidden = auto.checked;
+    post({remind_at: wanted()}).then(function(r){
+      if (remind.checked) say(r.remind_at === 'auto' ? 'Reminders now come when you usually study (today ' + r.at + ').' : 'Reminder time set to ' + r.remind_at + '.', 'ok');
+    });
   });
   if (time && !time.disabled) time.addEventListener('change', function(){
     post({remind_at: time.value}).then(function(r){ if (remind.checked) say('Reminder time set to ' + r.remind_at + '.', 'ok'); });

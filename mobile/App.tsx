@@ -46,6 +46,7 @@ import { api } from './src/api';
 import { startStudySync } from './src/offline/study';
 import { loadLocalMath } from './src/offline/maths';
 import { rememberRhythm, schedule } from './src/remind';
+import { navRef, startUpdates } from './src/updates';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -90,7 +91,8 @@ function SignedIn({ id }: { id: number }) {
     const stop = startStudySync(id);
     api.get('/study/rhythm').then((r: any) => rememberRhythm({ chosen: r.chosen })).catch(() => {}).finally(() => { schedule(); });
     api.get('/study').then((d: any) => rememberRhythm({ size: d?.daily?.size || 0 })).catch(() => {});
-    return stop;
+    const stopUpdates = startUpdates();
+    return () => { stop(); stopUpdates(); };
   }, [id]);
   useReminderRefresh();
   return null;
@@ -184,7 +186,7 @@ export default function App() {
     <ErrorBoundary>
     <SafeAreaProvider>
       <AuthProvider>
-        <NavigationContainer theme={theme}>
+        <NavigationContainer theme={theme} ref={navRef}>
           <StatusBar style="dark" />
           <Root />
         </NavigationContainer>

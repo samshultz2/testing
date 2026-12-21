@@ -1,0 +1,76 @@
+"""What's new for the student, for phone notifications.
+
+The app asks for this when it opens, comes back to the front and every few
+minutes while open. Each item has a stable ``key``; the phone remembers the
+keys it has seen and shows a notification for each new one (the first check
+on a phone only remembers, so old news isn't replayed). Items carry a title,
+a short body and an app screen name, never a password or sign-in token.
+"""
+from flask import g, jsonify
+
+from routes.api_v1 import api_v1_bp, student_required
+
+
+def _add(out, key, kind, title, body, screen, params=None):
+    out.append({'key': key, 'kind': kind, 'title': title[:120], 'body': (body or '')[:240],
+                'screen': screen, 'params': params or {}})
+
+
+@api_v1_bp.route('/updates')
+@student_required
+def updates():
+    from models import CBTExam, Term
+    from routes.api_v1.student import _enrollment, _notices
+    from routes.cbt import _active_term, _student_placement
+    from utils import timeutil, study_work
+    st = g.api_student
+    out = []
+    # Results released for a term the student was in a class for.
+    try:
+        for t in Term.query.filter_by(results_published=True).order_by(Term.id.desc()).limit(3).all():
+            if _enrollment(st.id, t) is not None:
+                name = t.full_name if t.session else t.name
+                _add(out, 'res-%d' % t.id, 'result', 'Your results are out 🎉', (name + ' results have been released.').strip(),
+                     'Results')
+    except Exception:
+        pass
+    # New CBT tests for the class, today or later.
+    try:
+        class_id, arm_id = _student_placement(st.id, _active_term())
+        if class_id:
+            q = CBTExam.query.filter(CBTExam.is_published.is_(True), CBTExam.exam_date >= timeutil.today(),
+                                     CBTExam.class_id == class_id)
+            q = q.filter((CBTExam.arm_id.is_(None)) | (CBTExam.arm_id == arm_id))
+            for e in q.order_by(CBTExam.exam_date).limit(10).all():
+                when = 'today' if e.exam_date == timeutil.today() else e.exam_date.strftime('%a %d %b')
+                _add(out, 'cbt-%d' % e.id, 'test', 'New test: ' + (e.title or 'CBT'),
+                     'On %s%s.' % (when, (' · ' + e.window_label) if getattr(e, 'window_label', '') else ''), 'Exams')
+    except Exception:
+        pass
+    # Mock JAMB papers the student can sit.
+    try:
+        from routes.api_v1.exams import mock_exams
+        for m in (mock_exams().get_json() or {}).get('exams', [])[:5]:
+            if not m.get('submitted'):
+                _add(out, 'mock-%d' % m['id'], 'test', 'Mock JAMB: ' + m['name'],
+                     ('On ' + m['date'] + '.') if m.get('date') else 'Ready to sit.', 'Exams')
+    except Exception:
+        pass
+    # Study work set by a teacher.
+    try:
+        for w in study_work.work_for(st)[:10]:
+            a = w['a']
+            if w['done']:
+                continue
+            due = (' Due ' + a.due_date.strftime('%a %d %b') + '.') if a.due_date else ''
+            _add(out, 'work-%d' % a.id, 'work', 'Study work: ' + a.title,
+                 ('%s · %d questions.%s' % (a.subject.name if a.subject else '', a.total or 0, due)).strip(' ·'), 'Study')
+    except Exception:
+        pass
+    # School notices.
+    try:
+        for n in _notices(5):
+            _add(out, 'notice-%d' % n['id'], 'notice', n['title'] or 'New notice', n['body'][:200], 'Notices')
+    except Exception:
+        pass
+    return jsonify(items=out)

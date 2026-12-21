@@ -160,9 +160,31 @@ def usual_time(student, days=30, now=None):
     return '%02d:%02d' % (m // 60, m % 60)
 
 
+AUTO = 'auto'          # remind_at: "when I usually study"
+DEFAULT_AT = '18:00'
+_usual_cache = {}      # (student_id, date) -> "HH:MM" for 'auto' students, worked out once a day
+
+
+def remind_time(student, prefs, today=None):
+    """The time today's reminder goes: the chosen time, or for 'auto' the
+    time this student usually studies (18:00 until that is known)."""
+    at = (prefs.remind_at if prefs is not None else None) or DEFAULT_AT
+    if at != AUTO:
+        return at
+    from models import local_now
+    today = today or local_now().date()
+    key = (student.id, today)
+    if key not in _usual_cache:
+        if len(_usual_cache) > 20000:
+            _usual_cache.clear()
+        _usual_cache[key] = usual_time(student) or DEFAULT_AT
+    return _usual_cache[key]
+
+
 def run_reminders(app, now=None):
     """Send today's reminders that are due (called every minute by the
-    scheduler). Returns how many students were reminded."""
+    scheduler). Returns how many students were reminded. Students on 'auto'
+    are reminded at the time they usually study."""
     from models import db, Student, StudyPrefs, StudentPushSubscription, local_now
     if not available(app):
         return 0
@@ -171,7 +193,7 @@ def run_reminders(app, now=None):
     try:
         rows = (StudyPrefs.query.join(StudentPushSubscription,
                                       StudentPushSubscription.student_id == StudyPrefs.student_id)
-                .filter(StudyPrefs.remind.is_(True), StudyPrefs.remind_at <= hhmm,
+                .filter(StudyPrefs.remind.is_(True), (StudyPrefs.remind_at <= hhmm) | (StudyPrefs.remind_at == AUTO),
                         (StudyPrefs.last_reminded_on.is_(None)) | (StudyPrefs.last_reminded_on < today))
                 .distinct().limit(500).all())
     except Exception:
@@ -179,8 +201,10 @@ def run_reminders(app, now=None):
         return 0
     sent = 0
     for p in rows:
-        p.last_reminded_on = today
         st = db.session.get(Student, p.student_id)
+        if p.remind_at == AUTO and st is not None and remind_time(st, p, today) > hhmm:
+            continue                        # not their usual time yet
+        p.last_reminded_on = today
         if st is None or st.is_active is False:
             continue
         msg = reminder_text(st, today)

@@ -269,5 +269,5 @@ def study_rhythm():
     prefs = study_remind.prefs_for(st)
     return jsonify(usual=study_remind.usual_time(st), done=bool(row and row.completed_at),
                    studied_today=study_remind.studied_today(st),
-                   chosen=(prefs.remind_at if prefs is not None and prefs.remind else None),
+                   chosen=(prefs.remind_at if prefs is not None and prefs.remind and prefs.remind_at != 'auto' else None),
                    streak=study.daily_streak(st))

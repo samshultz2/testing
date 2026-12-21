@@ -5675,15 +5675,18 @@ def study_settings_page():
             if 'remind' in d:
                 prefs.remind = bool(d.get('remind'))
             at = str(d.get('remind_at') or '')
-            if re.fullmatch(r'([01]\d|2[0-3]):[0-5]\d', at):
+            if re.fullmatch(r'([01]\d|2[0-3]):[0-5]\d', at) or at == rm.AUTO:
                 prefs.remind_at = at
             if d.get('subscription'):
                 rm.save_subscription(student, d['subscription'])
             db.session.commit()
-            return jsonify({'ok': True, 'remind': prefs.remind, 'remind_at': prefs.remind_at})
+            return jsonify({'ok': True, 'remind': prefs.remind, 'remind_at': prefs.remind_at,
+                            'at': rm.remind_time(student, prefs)})
         prefs = rm.prefs_for(student)
+        at = (prefs.remind_at if prefs else None) or rm.DEFAULT_AT
         return render_template('mock_jamb/study_settings.html', student=student,
-                               remind=bool(prefs and prefs.remind), remind_at=(prefs.remind_at if prefs else '18:00'),
+                               remind=bool(prefs and prefs.remind), auto=(at == rm.AUTO),
+                               remind_at=(rm.DEFAULT_AT if at == rm.AUTO else at), usual=rm.usual_time(student),
                                push_ok=rm.available(), vapid=rm.public_key() or '',
                                has_device=rm.has_device(student))
     return _inner()

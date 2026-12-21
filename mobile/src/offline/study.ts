@@ -106,6 +106,23 @@ export async function lessonFor(sid: number, topic: string): Promise<string> {
   return ((await vault.get<Record<string, string>>(lessonsDoc(sid))) || {})[topic] || '';
 }
 
+/** A topic's notes page made from a saved subject (same shape as the school's
+ *  page): the lesson, then what was asked with the answers. Null if the
+ *  subject isn't on this phone. */
+export async function notesFromPack(sid: number, topic: string) {
+  const m = await getMeta();
+  if (!m.subjects[String(sid)]) return null;
+  const qs = (await subjectItems(sid)).filter((x) => x.topic === topic);
+  const shown = await withPictures(qs.slice(0, 40));
+  return {
+    topic, lesson: await lessonFor(sid, topic), total: qs.length, from_phone: true,
+    facts: shown.map((x) => ({
+      body: x.body, year: x.year, html: x.html, image: x.image, letter: x.correct || '',
+      answer: (x.options.find((o) => o[0] === x.correct) || ['', ''])[1], why: x.explain,
+    })),
+  };
+}
+
 // Pictures inside the question text, options, passage or explanation
 // (<img src="…">). Each is saved once, named after its address.
 const IMG_SRC = /<img\b[^>]*?\bsrc\s*=\s*(["'])(.*?)\1/gi;

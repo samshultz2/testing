@@ -280,6 +280,13 @@ class Config:
     APP_PUSH_ENABLED = os.environ.get('APP_PUSH_ENABLED', '1')
     MOBILE_STAFF_APP_LATEST = os.environ.get('MOBILE_STAFF_APP_LATEST', '1.4.1')
     MOBILE_STAFF_APP_RUNTIME = os.environ.get('MOBILE_STAFF_APP_RUNTIME', '3')
+    # Where the APKs are downloaded from when the server has no copy in
+    # static/downloads/ (so big APK files need not live in git). A copy on the
+    # server always wins. The size is only shown on the Get-the-app page.
+    MOBILE_APP_APK_URL = os.environ.get('MOBILE_APP_APK_URL', '')
+    MOBILE_APP_APK_MB = os.environ.get('MOBILE_APP_APK_MB', '')
+    MOBILE_STAFF_APP_APK_URL = os.environ.get('MOBILE_STAFF_APP_APK_URL', '')
+    MOBILE_STAFF_APP_APK_MB = os.environ.get('MOBILE_STAFF_APP_APK_MB', '')
     TENANT_BASE_DOMAIN = os.environ.get('TENANT_BASE_DOMAIN', '')   # e.g. 'edusyncra.site'
     # The school served on the BARE apex host (so the pre-existing school keeps
     # edusyncra.site with no URL change). Empty = apex is the marketing site.

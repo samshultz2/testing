@@ -1139,6 +1139,13 @@
 ]
 ],
 [
+"api_v1.updates",
+"/api/v1/updates",
+[
+"GET"
+]
+],
+[
 "app_updates.asset",
 "/app-updates/assets/<app>/<runtime>/<uid>/<path:path>",
 [

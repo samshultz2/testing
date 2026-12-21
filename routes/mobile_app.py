@@ -1,12 +1,16 @@
 """Public "Get the app" page and the Android app download (APK).
 
 The APK is built by mobile/scripts/build-android.sh into static/downloads/.
-A Google Play link shows once MOBILE_APP_PLAY_URL is configured.
+A copy there is served directly; without one, the download goes to
+MOBILE_APP_APK_URL (MOBILE_STAFF_APP_APK_URL for the staff app), so the APK can
+be hosted outside git. A Google Play link shows once MOBILE_APP_PLAY_URL is
+configured.
 """
 import os
+import zlib
 from urllib.parse import quote
 
-from flask import Blueprint, abort, current_app, render_template, request, send_file, session, url_for
+from flask import Blueprint, abort, current_app, redirect, render_template, request, send_file, session, url_for
 
 mobile_app_bp = Blueprint('mobile_app', __name__)
 
@@ -18,14 +22,29 @@ def _apk_path(name=APK_NAME):
     return os.path.join(current_app.root_path, 'static', 'downloads', name)
 
 
+def _hosted(staff=False):
+    """(url, size in MB) of the APK hosted elsewhere, or ('', 0)."""
+    cfg = current_app.config
+    url = (cfg.get('MOBILE_STAFF_APP_APK_URL' if staff else 'MOBILE_APP_APK_URL') or '').strip()
+    if not url.startswith('https://'):
+        return '', 0
+    try:
+        mb = round(float(cfg.get('MOBILE_STAFF_APP_APK_MB' if staff else 'MOBILE_APP_APK_MB') or 0), 1)
+    except (TypeError, ValueError):
+        mb = 0
+    return url, mb
+
+
 def app_info(staff=False):
     path = _apk_path(STAFF_APK_NAME if staff else APK_NAME)
     size = os.path.getsize(path) if os.path.isfile(path) else 0
-    return {'has_apk': bool(size), 'size_mb': round(size / 1048576, 1) if size else 0,
+    version = current_app.config.get('MOBILE_STAFF_APP_LATEST' if staff else 'MOBILE_APP_LATEST', '') or '1.0.0'
+    url, mb = ('', 0) if size else _hosted(staff)
+    return {'has_apk': bool(size or url), 'size_mb': round(size / 1048576, 1) if size else mb,
             'play_url': '' if staff else current_app.config.get('MOBILE_APP_PLAY_URL', ''),
-            'version': current_app.config.get('MOBILE_STAFF_APP_LATEST' if staff else 'MOBILE_APP_LATEST', '') or '1.0.0',
+            'version': version, 'hosted_url': url,
             # changes whenever a new APK is put in place, so no phone gets a stale copy
-            'stamp': int(os.path.getmtime(path)) if size else 0}
+            'stamp': int(os.path.getmtime(path)) if size else (zlib.crc32(url.encode()) if url else 0)}
 
 
 def school_address():
@@ -116,6 +135,10 @@ def download_staff_apk():
 def _send_apk(name, download_name, info):
     path = _apk_path(name)
     if not os.path.isfile(path):
+        if info.get('hosted_url'):
+            resp = redirect(info['hosted_url'], 302)
+            resp.headers['Cache-Control'] = 'no-cache'
+            return resp
         abort(404)
     resp = send_file(path, mimetype='application/vnd.android.package-archive', as_attachment=True,
                      download_name=download_name % info['version'], max_age=0, conditional=True)

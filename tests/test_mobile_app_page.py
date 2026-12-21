@@ -100,3 +100,17 @@ def test_staff_app_page_and_download(app, client, monkeypatch, tmp_path):
     r = client.get('/app/edusyncra-staff.apk')
     assert r.status_code == 200 and 'EduSyncra-Staff-1.0.3.apk' in r.headers['Content-Disposition']
     assert client.get('/app/edusyncra.apk').status_code == 404          # the student app is separate
+
+
+def test_apk_hosted_outside_git(app, client, monkeypatch):
+    import routes.mobile_app as m
+    monkeypatch.setattr(m, '_apk_path', lambda name=None: '/nonexistent/x.apk')
+    monkeypatch.setitem(app.config, 'MOBILE_APP_APK_URL', 'https://downloads.example.org/edusyncra-1.3.0.apk')
+    monkeypatch.setitem(app.config, 'MOBILE_APP_APK_MB', '41.5')
+    page = client.get('/app').get_data(as_text=True)
+    assert 'Download for Android' in page and '41.5' in page
+    r = client.get('/app/edusyncra.apk')
+    assert r.status_code == 302 and r.headers['Location'] == 'https://downloads.example.org/edusyncra-1.3.0.apk'
+    monkeypatch.setitem(app.config, 'MOBILE_APP_APK_URL', 'http://insecure.example/x.apk')    # https only
+    assert client.get('/app/edusyncra.apk').status_code == 404
+    assert client.get('/app/edusyncra-staff.apk').status_code == 404

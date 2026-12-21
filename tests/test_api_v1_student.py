@@ -115,3 +115,19 @@ def test_unreleased_term_cannot_be_unlocked(app, client, student):  # noqa: F811
     r = client.post('/api/v1/results/check', headers=_h(tok), json={'pin': pin, 'term_id': tid})
     assert r.status_code == 400 and r.get_json()['code'] == 'not_released'
     assert client.get('/api/v1/results/%d' % tid, headers=_h(tok)).get_json()['code'] == 'not_released'
+
+
+def test_updates_feed_for_phone_notifications(app, client, scored):
+    from models import db, Announcement
+    with app.app_context():
+        a = Announcement(title='Inter-house sports', body='Friday at 10am', audience='Students')
+        db.session.add(a); db.session.commit()
+        nid = a.id
+    tok = _login(client, scored).get_json()['token']
+    items = client.get('/api/v1/updates', headers=_h(tok)).get_json()['items']
+    keys = {x['key']: x for x in items}
+    assert 'res-%d' % scored['term'] in keys and keys['res-%d' % scored['term']]['screen'] == 'Results'
+    assert 'notice-%d' % nid in keys and keys['notice-%d' % nid]['title'] == 'Inter-house sports'
+    assert all(set(x) >= {'key', 'title', 'body', 'screen'} for x in items)
+    assert not any('token' in str(x).lower() for x in items)
+    assert client.get('/api/v1/updates').status_code == 401
