@@ -75,14 +75,18 @@ def test_updates_answer_on_any_host_without_a_school(app, client, monkeypatch):
 
 
 def test_app_is_told_its_runtime_and_where_to_get_a_new_apk(app, client):
+    old = app.config['MOBILE_APP_RUNTIME']
     app.config['MOBILE_APP_RUNTIME'] = '1'
-    a = client.get('/api/v1/school').get_json()['school']['app']
-    assert a['runtime'] == '1' and a['download_url'].endswith('/app')
+    try:
+        a = client.get('/api/v1/school').get_json()['school']['app']
+        assert a['runtime'] == '1' and a['download_url'].endswith('/app')
+    finally:
+        app.config['MOBILE_APP_RUNTIME'] = old
 
 
 def test_app_json_runtime_matches_the_server(app):
     cfg = json.load(open(os.path.join(app.root_path, 'mobile', 'app.json')))['expo']
-    assert cfg['runtimeVersion'] == app.config['MOBILE_APP_RUNTIME'] == '1'
+    assert cfg['runtimeVersion'] == app.config['MOBILE_APP_RUNTIME'] == '2'
     assert cfg['updates']['url'] == 'https://edusyncra.site/app-updates/manifest'
     assert os.path.isfile(os.path.join(app.root_path, 'app_updates', 'student', cfg['runtimeVersion'], 'current.json'))
 

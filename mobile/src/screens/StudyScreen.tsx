@@ -21,15 +21,23 @@ function Abbr({ name, i }: { name: string; i: number }) {
 }
 
 export default function StudyScreen({ navigation }: any) {
-  const { data, error, loading, reload } = useLoad(() => api.get('/study'));
+  const { data, error, code, loading, reload } = useLoad(() => api.get('/study'));
   useFocusEffect(React.useCallback(() => { reload(); }, [reload]));
   if (loading && !data) return <Loading />;
   if (error && !data) {
+    const off = code === 'offline';
     return (
-      <Screen top>
+      <Screen top refreshing={loading} onRefresh={reload}>
         <PageHead title="Study" sub="JAMB & WAEC past questions" />
-        <ErrorBox message={error} onRetry={reload} />
-        <Button title="Open offline sets" kind="ghost" onPress={() => navigation.navigate('Offline')} />
+        {off ? (
+          <Hero compact>
+            <HeroTitle>No connection — keep studying</HeroTitle>
+            <HeroText>Subjects saved on this phone work with no data: practice, timed papers, flash cards and your Daily mix. Everything is sent to your school when you’re back online.</HeroText>
+            <Button title="Start today’s Daily mix" kind="light" icon="flash" style={{ marginTop: 14 }}
+              onPress={() => navigation.navigate('Practice', { daily: true, title: 'Daily mix' })} />
+          </Hero>
+        ) : <ErrorBox message={error} onRetry={reload} />}
+        <Button title="Study with no data" icon="cloud-download" kind={off ? 'primary' : 'ghost'} onPress={() => navigation.navigate('Offline')} />
       </Screen>
     );
   }
@@ -108,7 +116,7 @@ export default function StudyScreen({ navigation }: any) {
         {d.novel ? <Tile icon="book" tint="sky" title="Novel" sub={d.novel.split(' — ')[0]} onPress={() => go('Novel')} /> : null}
         <Tile icon="layers" tint="green" title="Flashcards" sub={d.cards?.due ? `${d.cards.due} due today` : 'A few minutes a day'} onPress={() => go('Cards')} />
         {d.leaderboard ? <Tile icon="trophy" tint="amber" title="Leaderboard" sub={d.leaderboard.me ? `You: #${d.leaderboard.me.rank} of ${d.leaderboard.size}` : 'This week in your class'} onPress={() => go('Leaderboard')} /> : null}
-        <Tile icon="cloud-download" tint="slate" title="Offline sets" sub="Study with no data" onPress={() => go('Offline')} />
+        <Tile icon="cloud-download" tint="slate" title="No-data study" sub="Save subjects, study offline" onPress={() => go('Offline')} />
       </Grid>
 
       <Section title="Subjects" />

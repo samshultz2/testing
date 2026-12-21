@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import { APP_VERSION, PLATFORM_DOMAIN } from './config';
+import { sawOffline, sawOnline } from './offline/net';
 
 const K_BASE = 'esa_base_url';
 const K_TOKEN = 'esa_token';
@@ -93,8 +94,10 @@ async function request<T>(method: string, path: string, body?: unknown, base?: s
       credentials: 'omit',
     });
   } catch {
+    sawOffline();
     throw new ApiError('No connection. Check your internet and try again.', 0, 'offline');
   }
+  sawOnline();
   let data: any = null;
   try { data = await res.json(); } catch { data = null; }
   if (!res.ok) {

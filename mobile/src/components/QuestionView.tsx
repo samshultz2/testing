@@ -10,8 +10,8 @@ export type QData = {
 
 /** One question at a time in a long-lived page: switching questions swaps the
  *  content in place, so MathJax loads once per sitting. */
-export default function QuestionView({ base, q, dollars, onPick }:
-  { base: string; q: QData | null; dollars?: boolean; onPick?: (key: string) => void }) {
+export default function QuestionView({ base, q, dollars, local, onPick }:
+  { base: string; q: QData | null; dollars?: boolean; local?: boolean; onPick?: (key: string) => void }) {
   const ref = useRef<WebDocHandle>(null);
   const ready = useRef(false);
   const latest = useRef(q);
@@ -27,7 +27,7 @@ export default function QuestionView({ base, q, dollars, onPick }:
   useEffect(push, [q]);
 
   return (
-    <WebDoc ref={ref} base={base} dollars={dollars}
+    <WebDoc ref={ref} base={base} dollars={dollars} local={local}
       onMessage={(m) => {
         if (m.type === 'ready') { ready.current = true; push(); }
         else if (m.type === 'pick' && pick.current) pick.current(m.key);

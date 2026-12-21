@@ -2,14 +2,18 @@ import React, { forwardRef, useImperativeHandle, useMemo, useRef } from 'react';
 import { View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { shellHtml } from './shell';
+import { isOnline } from '../offline/net';
+import { localMath } from '../offline/maths';
 
 export type WebDocHandle = { run: (js: string) => void };
-type Props = { base: string; dollars?: boolean; body?: string; onMessage?: (m: any) => void };
+type Props = { base: string; dollars?: boolean; body?: string; local?: boolean; onMessage?: (m: any) => void };
 
 /** A sandboxed page for question/answer HTML and maths. */
-const WebDoc = forwardRef<WebDocHandle, Props>(({ base, dollars = false, body = '', onMessage }, ref) => {
+const WebDoc = forwardRef<WebDocHandle, Props>(({ base, dollars = false, body = '', local = false, onMessage }, ref) => {
   const wv = useRef<WebView>(null);
-  const html = useMemo(() => shellHtml(base, dollars, body), [base, dollars, body]);
+  // Offline (or an offline set): draw maths with the copy kept on the phone.
+  const lm = local || !isOnline() ? localMath() : null;
+  const html = useMemo(() => shellHtml(base, dollars, body, lm), [base, dollars, body, lm]);
   useImperativeHandle(ref, () => ({ run: (js: string) => wv.current?.injectJavaScript(js + ';true;') }), []);
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>

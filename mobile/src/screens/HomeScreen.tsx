@@ -1,59 +1,124 @@
-import React from 'react';
-import { Image, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Image, Pressable, ScrollView, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useFocusEffect } from '@react-navigation/native';
 import { api, getBaseUrl, getToken } from '../api';
 import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
 import AppUpdateBar from '../components/AppUpdateBar';
+import { vault } from '../offline/vault';
+import { aheadDays, doneToday, streak } from '../offline/study';
+import { useOnline, useStudyStatus } from './OfflineStudyScreen';
 import {
-  Avatar, C, Card, Empty, ErrorBox, F, Grid, Group, Hero, HeroChips, HeroText, HeroTitle, Icon, IconBox, Loading,
-  Row, Screen, Section, Text, Tile,
+  Avatar, C, Card, Empty, ErrorBox, F, Group, Icon, IconBox, IconName, Loading, Row, Screen, Section, Text, TINT, Tint,
 } from '../ui';
+
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const HOME = 'home_cache';
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+}
+
+/** Home, kept on the phone so it still opens with no data. */
+function useHome() {
+  const online = useOnline();
+  const r = useLoad(async () => {
+    try {
+      const d = await api.get('/home');
+      vault.set(HOME, { ...d, saved_at: Date.now() }).catch(() => {});
+      return d;
+    } catch (e: any) {
+      if (e?.code !== 'offline') throw e;
+      const saved = await vault.get<any>(HOME);
+      if (!saved) throw e;
+      return { ...saved, offline: true };
+    }
+  });
+  useEffect(() => { if (online && r.data?.offline) r.reload(); }, [online]);  // eslint-disable-line react-hooks/exhaustive-deps
+  return r;
+}
 
 export default function HomeScreen({ navigation }: any) {
   const { student, school } = useAuth();
-  const { data, error, loading, reload } = useLoad(() => api.get('/home'));
+  const { data, error, loading, reload } = useHome();
+  const online = useOnline();
+  const ost = useStudyStatus();
+  const [local, setLocal] = useState<{ streak: number; done: boolean; ahead: number }>({ streak: 0, done: false, ahead: 0 });
+  const loadLocal = React.useCallback(async () => {
+    setLocal({ streak: await streak(), done: await doneToday(), ahead: await aheadDays() });
+  }, []);
+  useFocusEffect(React.useCallback(() => { loadLocal(); }, [loadLocal]));
+  useEffect(() => { loadLocal(); }, [ost?.last_ok, ost?.pending, loadLocal]);
+
   const st = data?.student || student;
   const periods = (data?.today?.periods || []).filter((p: any) => p.subject || p.is_break);
-  const lessons = periods.filter((p: any) => !p.is_break).length;
+  const lessons = periods.filter((p: any) => !p.is_break);
   const sch = data?.school || school;
+  const d = new Date();
+  const go = (screen: string, params?: any) => navigation.navigate(screen, params);
+
+  const actions: [string, IconName, Tint, () => void][] = [
+    ['Daily mix', 'flash', 'orange', () => go('Practice', { daily: true, title: 'Daily mix' })],
+    ['Study', 'book', 'indigo', () => go('Study')],
+    ['Tests', 'create', 'rose', () => go('Exams')],
+    ['Flash\ncards', 'albums', 'violet', () => go('Cards')],
+    ['Results', 'ribbon', 'green', () => go('Results')],
+    ['Timetable', 'calendar', 'cyan', () => go('Timetable')],
+    ['No-data\nstudy', 'cloud-download', 'slate', () => go('Offline')],
+    ['Notices', 'megaphone', 'amber', () => go('Notices')],
+  ];
+
   return (
-    <Screen top refreshing={loading && !!data} onRefresh={reload}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 18 }}>
-        {sch?.logo_url ? (
+    <Screen top refreshing={loading && !!data} onRefresh={() => { reload(); loadLocal(); }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
+        {sch?.logo_url && online ? (
           <Image source={{ uri: sch.logo_url }} style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: '#fff', marginRight: 10 }} resizeMode="contain" />
         ) : <View style={{ marginRight: 10 }}><IconBox name="school" tint="slate" size={42} /></View>}
         <Text style={{ flex: 1, fontFamily: F.head, fontSize: 17, color: C.ink }} numberOfLines={1}>{sch?.name || 'My school'}</Text>
-        {st?.has_photo ? (
-          <Image source={{ uri: getBaseUrl() + '/api/v1/me/photo', headers: { Authorization: 'Bearer ' + getToken() } }}
-            style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: '#e2e8f0' }} />
-        ) : <Avatar name={`${st?.first_name || ''} ${st?.surname || ''}`} />}
+        <Pressable onPress={() => go('Me')} accessibilityLabel="Me" hitSlop={6}>
+          {st?.has_photo && online ? (
+            <Image source={{ uri: getBaseUrl() + '/api/v1/me/photo', headers: { Authorization: 'Bearer ' + getToken() } }}
+              style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: '#e2e8f0' }} />
+          ) : <Avatar name={`${st?.first_name || ''} ${st?.surname || ''}`} />}
+        </Pressable>
       </View>
 
-      <Hero>
-        <HeroTitle>Hi {st?.first_name || 'there'} 👋</HeroTitle>
-        <HeroText>{[st?.class, st?.student_id].filter(Boolean).join(' · ') || 'Welcome back'}</HeroText>
-        <HeroChips items={[
-          [lessons, lessons === 1 ? 'lesson today' : 'lessons today'],
-          [data?.notices?.length ?? 0, 'notices'],
-          ...(data?.term ? [['', data.term.name] as [string, string]] : []),
-        ]} />
-      </Hero>
+      <View style={{ marginBottom: 14, paddingHorizontal: 2 }}>
+        <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: 12, letterSpacing: 1 }}>
+          {`${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`.toUpperCase()}
+        </Text>
+        <Text style={{ color: C.ink, fontFamily: F.head, fontSize: 27, letterSpacing: -0.5, marginTop: 4 }} numberOfLines={2}>{greeting()}, {st?.first_name || 'there'}</Text>
+        <Text style={{ color: C.muted, fontSize: 14, marginTop: 3 }} numberOfLines={1}>
+          {[st?.class, st?.student_id, data?.term?.name].filter(Boolean).join(' · ') || 'Welcome back'}
+        </Text>
+      </View>
+
+      <NowCard data={data} lessons={lessons} local={local} online={online} go={go} />
 
       <AppUpdateBar school={sch} />
-      {error ? <ErrorBox message={error} onRetry={reload} /> : null}
+      {error && !data ? <ErrorBox message={error} onRetry={reload} /> : null}
 
-      <Grid>
-        <Tile icon="create" tint="indigo" title="Tests" sub="Today's CBT & Mock JAMB" onPress={() => navigation.navigate('Exams')} />
-        <Tile icon="book" tint="orange" title="Study" sub="Past questions & daily mix" onPress={() => navigation.navigate('Study')} />
-        <Tile icon="ribbon" tint="violet" title="Results" sub="Your report cards" onPress={() => navigation.navigate('Results')} />
-        <Tile icon="calendar" tint="cyan" title="Timetable" sub="Your class periods" onPress={() => navigation.navigate('Timetable')} />
-      </Grid>
+      <SectionHead title="Quick actions" />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16 }} contentContainerStyle={{ paddingHorizontal: 12 }}>
+        {actions.map(([label, icon, tint, fn]) => (
+          <Pressable key={label} onPress={fn} accessibilityRole="button" accessibilityLabel={label.replace('\n', ' ')}
+            style={({ pressed }) => [{ width: 80, alignItems: 'center', paddingVertical: 2 }, pressed && { opacity: 0.6 }]}>
+            <View style={{ width: 58, height: 58, borderRadius: 19, backgroundColor: TINT[tint][0], alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name={icon} size={25} color={TINT[tint][1]} />
+            </View>
+            <Text style={{ color: C.ink, fontFamily: F.semi, fontSize: 11.5, lineHeight: 15, textAlign: 'center', marginTop: 7 }}>{label}</Text>
+          </Pressable>
+        ))}
+      </ScrollView>
 
       {loading && !data ? <Loading /> : null}
 
       {data?.today ? (
         <>
-          <Section title={`Today · ${data.today.name}`} action="Full week" onAction={() => navigation.navigate('Timetable')} />
+          <Section title={`Today · ${data.today.name}`} action="Full week" onAction={() => go('Timetable')} />
           <Card style={{ paddingVertical: 8 }}>
             {periods.length ? periods.map((p: any, i: number) => (
               <View key={i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9,
@@ -80,17 +145,126 @@ export default function HomeScreen({ navigation }: any) {
 
       {data?.notices?.length ? (
         <>
-          <Section title="Notices" action="See all" onAction={() => navigation.navigate('Notices')} />
+          <Section title="Notices" action="See all" onAction={() => go('Notices')} />
           <Group>
             {data.notices.map((n: any) => (
               <Row key={n.id} icon={n.pinned ? 'pin' : 'megaphone'} tint={n.pinned ? 'rose' : 'amber'} title={n.title}
                 sub={n.body ? (n.body.length > 110 ? n.body.slice(0, 110) + '…' : n.body) : undefined}
-                onPress={() => navigation.navigate('Notices')} />
+                onPress={() => go('Notices')} />
             ))}
           </Group>
         </>
       ) : null}
       {data?.term ? <Text style={{ color: C.faint, textAlign: 'center', fontSize: 12.5, marginTop: 6 }}>{data.term.full_name}</Text> : null}
     </Screen>
+  );
+}
+
+function SectionHead({ title }: { title: string }) {
+  return <Text style={{ color: C.ink, fontFamily: F.bold, fontSize: 16, marginTop: 16, marginBottom: 10, paddingHorizontal: 2 }}>{title}</Text>;
+}
+
+/** The "right now" card: the lesson on now (or next), else today's tests,
+ *  else the Daily mix — with the streak and the next mock underneath. */
+function NowCard({ data, lessons, local, online, go }:
+  { data: any; lessons: any[]; local: { streak: number; done: boolean; ahead: number }; online: boolean; go: (s: string, p?: any) => void }) {
+  const now = data?.now || {};
+  const study = now.study || {};
+  const done = !!study.done || local.done;
+  const run = Math.max(study.streak || 0, local.streak || 0);
+  const size = study.size || 0;
+  const tests = data?.offline ? 0 : (now.tests_today || 0);
+  const mock = now.next_mock;
+  const d = new Date();
+  const m = d.getHours() * 60 + d.getMinutes();
+  const cur = lessons.find((p) => p.m0 != null && m >= p.m0 && m < p.m1);
+  const next = lessons.find((p) => p.m0 != null && p.m0 > m);
+  const mixReady = (study.has_mix ?? true) && (online ? !data?.offline : local.ahead > 0);
+
+  let label = '', icon: IconName | 'dot' = 'dot', title = '', sub = '';
+  let progress: [number, string, string, string] | null = null;
+  const buttons: { text: string; icon: IconName; go: () => void; primary?: boolean }[] = [];
+  const mixButton = { text: done ? 'Daily mix again' : 'Start Daily mix', icon: 'flash' as IconName, go: () => go('Practice', { daily: true, title: 'Daily mix' }) };
+  if (!online || data?.offline) {
+    label = 'Offline · study with no data'; icon = 'cloud-offline-outline';
+    title = local.ahead ? (done ? 'Daily mix done ✓' : 'Your Daily mix is saved on this phone') : 'Save subjects to study with no data';
+    sub = local.ahead ? `${local.ahead} day${local.ahead === 1 ? '' : 's'} of Daily mixes saved · answers are sent when you're back online` : 'Do this once while you have data.';
+    if (local.ahead) buttons.push({ ...mixButton, primary: true });
+    buttons.push({ text: 'No-data study', icon: 'cloud-download-outline', go: () => go('Offline'), primary: !local.ahead });
+  } else if (cur) {
+    label = 'In class now'; title = cur.subject;
+    sub = `Until ${cur.end}${next ? ` · then ${next.subject} at ${next.start}` : ''}`;
+    progress = [Math.min(1, (m - cur.m0) / Math.max(1, cur.m1 - cur.m0)), cur.start, `${Math.max(0, cur.m1 - m)} min left`, cur.end];
+    if (tests) buttons.push({ text: `${tests} test${tests === 1 ? '' : 's'} today`, icon: 'create-outline', go: () => go('Exams'), primary: true });
+    buttons.push({ text: 'Timetable', icon: 'calendar-outline', go: () => go('Timetable') });
+  } else if (tests) {
+    label = 'Tests today'; icon = 'create-outline';
+    title = `${tests} test${tests === 1 ? '' : 's'} open for you today`;
+    sub = next ? `Next lesson: ${next.subject} at ${next.start}` : 'Open it when your teacher says so.';
+    buttons.push({ text: 'Open tests', icon: 'create-outline', go: () => go('Exams'), primary: true });
+    if (mixReady) buttons.push(mixButton);
+  } else if (next) {
+    label = 'Next lesson'; icon = 'time-outline';
+    title = next.subject; sub = `${next.start} – ${next.end} · in ${next.m0 - m} min`;
+    if (mixReady) buttons.push({ ...mixButton, primary: true });
+    buttons.push({ text: 'Timetable', icon: 'calendar-outline', go: () => go('Timetable') });
+  } else {
+    label = done ? 'Daily mix done' : 'Study time'; icon = done ? 'checkmark-circle-outline' : 'flash-outline';
+    title = done ? `Well done${run > 1 ? ` · ${run}-day streak` : ''} ✓` : (mixReady ? 'Your Daily mix is ready' : 'Practise past questions');
+    sub = done ? 'Come back tomorrow for a new mix — or practise a weak topic.' : size ? `${size} questions · about ${Math.max(1, Math.round(size * 0.75))} minutes` : 'JAMB and WAEC past questions, marked as you go.';
+    if (mixReady) buttons.push({ ...mixButton, primary: !done });
+    buttons.push({ text: 'Study', icon: 'book-outline', go: () => go('Study'), primary: !mixReady || done });
+  }
+  const mini: [string, string][] = [
+    [String(run), run === 1 ? 'day streak' : 'day streak'],
+    [mock ? (mock.days === 0 ? 'Today' : `${mock.days}d`) : '—', mock ? 'to next mock' : 'no mock set'],
+    [done ? '✓' : String(size || '—'), done ? 'mix done' : 'in today’s mix'],
+  ];
+  return (
+    <LinearGradient colors={['#7c3aed', '#4f46e5', '#3730a3']} start={{ x: 1, y: 0 }} end={{ x: 0, y: 1 }}
+      style={{ borderRadius: 24, padding: 18, marginBottom: 6, overflow: 'hidden' }}>
+      <View style={{ position: 'absolute', right: -60, top: -60, width: 200, height: 200, borderRadius: 100, borderWidth: 28, borderColor: 'rgba(255,255,255,0.07)' }} />
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        {icon === 'dot'
+          ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#4ade80', marginRight: 7 }} />
+          : <Icon name={icon} size={15} color="#fff" style={{ marginRight: 6, opacity: 0.85 }} />}
+        <Text style={{ color: 'rgba(255,255,255,0.85)', fontFamily: F.semi, fontSize: 11.5, letterSpacing: 0.6, flexShrink: 1 }} numberOfLines={1}>{label.toUpperCase()}</Text>
+      </View>
+      <Text style={{ color: '#fff', fontFamily: F.head, fontSize: 21, marginTop: 8 }} numberOfLines={2}>{title}</Text>
+      {sub ? <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 13.5, marginTop: 3 }} numberOfLines={2}>{sub}</Text> : null}
+      {progress ? (
+        <>
+          <View style={{ height: 6, borderRadius: 6, backgroundColor: 'rgba(255,255,255,0.2)', marginTop: 14, overflow: 'hidden' }}>
+            <View style={{ width: `${progress[0] * 100}%`, height: '100%', borderRadius: 6, backgroundColor: '#fff' }} />
+          </View>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 }}>
+            {progress.slice(1).map((x, i) => <Text key={i} style={{ color: 'rgba(255,255,255,0.8)', fontSize: 12 }}>{x as string}</Text>)}
+          </View>
+        </>
+      ) : null}
+      <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
+        {mini.map(([v, l], i) => (
+          <Pressable key={i} disabled={i !== 1 || !mock} onPress={() => go('Exams')}
+            style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)', borderRadius: 14, paddingVertical: 9, paddingHorizontal: 11 }}>
+            <Text style={{ color: '#fff', fontFamily: F.head, fontSize: 18 }}>{v}</Text>
+            <Text style={{ color: 'rgba(255,255,255,0.8)', fontSize: 11.5 }} numberOfLines={1}>{l}</Text>
+          </Pressable>
+        ))}
+      </View>
+      {buttons.length ? (
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>
+          {buttons.slice(0, 2).map((b) => (
+            <Pressable key={b.text} onPress={b.go} accessibilityRole="button" accessibilityLabel={b.text}
+              style={({ pressed }) => [{ flex: 1, minHeight: 46, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
+                b.primary ? { backgroundColor: '#fff' } : { backgroundColor: 'rgba(255,255,255,0.14)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)' },
+                pressed && { opacity: 0.8 }]}>
+              <Icon name={b.icon} size={18} color={b.primary ? '#3730a3' : '#fff'} />
+              <Text style={{ color: b.primary ? '#3730a3' : '#fff', fontFamily: F.bold, fontSize: 14.5, marginLeft: 7 }} numberOfLines={1}>{b.text}</Text>
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
+      {mock ? <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12, marginTop: 10 }} numberOfLines={1}>Next mock: {mock.name}</Text> : null}
+    </LinearGradient>
   );
 }

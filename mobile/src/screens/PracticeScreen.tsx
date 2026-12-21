@@ -4,6 +4,9 @@ import { api } from '../api';
 import { useAuth } from '../auth';
 import { confirm } from '../confirm';
 import { getPack, queueAnswer } from '../offline';
+import { answerLocal, buildSet, dailyDoneLocal, dailyFor, lessonFor, noteDailyDone, todayIso } from '../offline/study';
+import { isOnline } from '../offline/net';
+import { remindAfterStudy } from '../remind';
 import Palette from '../components/Palette';
 import LessonSheet from '../components/LessonSheet';
 import QuestionTools from '../components/QuestionTools';
@@ -27,25 +30,42 @@ export const DEFAULT_REASONS: [string, string][] = [
 ];
 
 /** Any set of study questions. Where they come from (route params):
- *  daily | subjectId+query | source (an API path) | packKey (kept on the phone).
+ *  daily | subjectId+query | source (an API path) | packKey (an older saved set)
+ *  | local {sid, set, topic, year, n} (a subject kept on the phone). The Daily
+ *  mix falls back to the one saved ahead when there is no connection.
  *  mode: practice (answers as you go) | quiz (timed, marked at the end) | drill. */
 export default function PracticeScreen({ route, navigation }: any) {
   const { baseUrl } = useAuth();
-  const { daily, subjectId, query, source, packKey, workId, mode: m0, title } = route.params;
+  const { daily, subjectId, query, source, packKey, workId, mode: m0, title, local } = route.params;
   const reasons: [string, string][] = route.params.reasons || DEFAULT_REASONS;
-  const offline = !!packKey;
   const mode: 'practice' | 'quiz' | 'drill' | 'daily' = daily ? 'daily' : (m0 || 'practice');
   const quiz = mode === 'quiz';
   const { data, error, loading, reload } = useLoad(async () => {
     if (packKey) {
       const p = await getPack(packKey);
       if (!p) throw new Error('That offline set is no longer on this phone.');
-      return { items: p.items };
+      return { items: p.items, legacy: true };
     }
-    if (daily) return api.get('/study/daily');
+    if (local) {
+      const list = await buildSet(local.sid, local.set, local);
+      if (!list.length) throw new Error(local.set === 'mistakes' ? 'No mistakes to go over — well done.' : 'No questions on this phone for that choice.');
+      const lesson = local.topic ? await lessonFor(local.sid, local.topic) : '';
+      return { items: list, local: true, minutes: local.minutes, lesson, lesson_topic: local.topic };
+    }
+    if (daily) {
+      const saved = async () => {
+        const d = await dailyFor();
+        if (!d) throw new Error('No Daily mix saved on this phone for today. Save a subject on the "Study with no data" page while you have data.');
+        return { items: d.items, done: d.done, local: true };
+      };
+      if (!isOnline()) return saved();
+      try { return await api.get('/study/daily'); } catch (e: any) { if (e?.code === 'offline') return saved(); throw e; }
+    }
     if (source) return api.get(source);
     return api.get(`/study/subjects/${subjectId}/questions?${query}`);
   }, []);
+  const legacy = !!data?.legacy;
+  const offline = legacy || !!data?.local;
   const items: Item[] = data?.items || [];
   useEffect(() => { if (data?.title) navigation.setOptions({ title: data.title }); }, [data, navigation]);
   const [i, setI] = useState(0);
@@ -74,10 +94,15 @@ export default function PracticeScreen({ route, navigation }: any) {
     if (marks[q.id]) return;
     const right = key === q.correct;
     setMarks((mm) => ({ ...mm, [q.id]: { picked: key, correct: right, key: q.correct || '' } }));
+    const m = mode === 'daily' ? 'daily' : mode === 'drill' ? 'drill' : 'practice';
     try {
-      if (offline) await queueAnswer(baseUrl, { qid: q.id, selected: key, at: localIso() });
-      else await api.post('/study/answer', { qid: q.id, selected: key, correct: right, mode: mode === 'daily' ? 'daily' : mode === 'drill' ? 'drill' : 'practice', seconds: secs() });
-    } catch (e: any) { setErr(e.message); }
+      if (legacy) await queueAnswer(baseUrl, { qid: q.id, selected: key, at: localIso() });
+      else if (offline) await answerLocal(q as any, key, m);
+      else await api.post('/study/answer', { qid: q.id, selected: key, correct: right, mode: m, seconds: secs() });
+    } catch (e: any) {
+      if (e?.code === 'offline') { try { await answerLocal({ ...(q as any), subject_id: subjectId }, key, m); } catch (e2: any) { setErr(e2.message); } }
+      else setErr(e.message);
+    }
   };
 
   const theory = async (how: 'yes' | 'partly' | 'no') => {
@@ -89,6 +114,18 @@ export default function PracticeScreen({ route, navigation }: any) {
   const handIn = useCallback(async () => {
     if (handedIn) return;
     setBusy(true);
+    if (offline) {                               // marked on the phone
+      const mm: Record<number, Mark> = {};
+      for (const x of items) {
+        if (x.theory) continue;
+        const p = picks[x.id] || '';
+        mm[x.id] = { picked: p || null, correct: !!p && p === x.correct, key: x.correct || '', explain: x.explain };
+        if (p && !legacy) await answerLocal(x as any, p, 'quiz').catch(() => {});
+        else if (p) await queueAnswer(baseUrl, { qid: x.id, selected: p, at: localIso() }).catch(() => {});
+      }
+      setMarks(mm); setHandedIn(true); goto(0); setBusy(false);
+      return;
+    }
     try {
       const r = await api.post('/study/submit', { answers: items.filter((x) => !x.theory).map((x) => ({ qid: x.id, selected: picks[x.id] || null })) });
       const mm: Record<number, Mark> = {};
@@ -98,7 +135,7 @@ export default function PracticeScreen({ route, navigation }: any) {
       }
       setMarks(mm); setHandedIn(true); goto(0);
     } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
-  }, [handedIn, items, picks]);
+  }, [handedIn, items, picks, offline, legacy, baseUrl]);
 
   const left = useCountdown(quiz && data ? (data.minutes || 10) * 60 : null, () => { handIn(); });
 
@@ -108,10 +145,13 @@ export default function PracticeScreen({ route, navigation }: any) {
   const done = async () => {
     if (!reported.current && finishedAll) {
       reported.current = true;
+      const day = todayIso();
       try {
-        if (daily) await api.post('/study/daily/done', { correct: score });
+        if (daily && offline) await dailyDoneLocal(day, score);
+        else if (daily) { await api.post('/study/daily/done', { correct: score }); await noteDailyDone(day, score); }
         else if (workId) await api.post(`/study/work/${workId}/done`, { correct: score });
-      } catch { /* not critical */ }
+      } catch (e: any) { if (daily && e?.code === 'offline') await dailyDoneLocal(day, score).catch(() => {}); }
+      if (daily) remindAfterStudy(true);
     }
     navigation.goBack();
   };
@@ -163,9 +203,9 @@ export default function PracticeScreen({ route, navigation }: any) {
         {quiz && !handedIn ? <Text style={{ fontWeight: '700', fontSize: 17, color: left < 60 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
           : <Text style={{ color: C.brandDark, fontWeight: '700' }}>{score} right</Text>}
       </View>
-      {offline ? <Text style={{ backgroundColor: C.soft, color: C.brandDark, padding: 6, fontSize: 12, textAlign: 'center' }}>Offline set — answers are sent next time you sync</Text> : null}
+      {offline ? <Text style={{ backgroundColor: C.soft, color: C.brandDark, padding: 6, fontSize: 12, textAlign: 'center' }}>Kept on this phone — marked here, sent to your school when you are online</Text> : null}
       {err ? <Text style={{ backgroundColor: '#fff6f5', color: C.bad, padding: 8 }} onPress={() => setErr('')}>{err}</Text> : null}
-      <QuestionView base={baseUrl} onPick={answer}
+      <QuestionView base={baseUrl} onPick={answer} local={offline}
         q={{
           num: [tag, q.subject, q.body, q.year, q.topic].filter(Boolean).join(' · '), html: q.html, image: q.image,
           passage: q.passage, selected: sel, locked: reveal,
@@ -191,7 +231,7 @@ export default function PracticeScreen({ route, navigation }: any) {
       <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line }}>
         <Button title="" label="Back" icon="chevron-back" kind="ghost" onPress={() => goto(Math.max(0, i - 1))} disabled={i === 0} style={{ width: 52 }} />
         {!offline ? <Button title="" label={isBookmarked ? 'Remove bookmark' : 'Bookmark'} icon={isBookmarked ? 'star' : 'star-outline'} kind="ghost" onPress={bookmark} style={{ width: 52 }} /> : null}
-        {!offline ? <Button title="" label="Note or report" icon="create-outline" kind="ghost" onPress={() => setTools(true)} style={{ width: 52 }} /> : null}
+        {!legacy ? <Button title="" label={offline ? 'Report a problem' : 'Note or report'} icon={offline ? 'flag-outline' : 'create-outline'} kind="ghost" onPress={() => setTools(true)} style={{ width: 52 }} /> : null}
         {data?.lesson ? <Button title="" label={`Notes on ${data.lesson_topic}`} icon="book-outline" kind="ghost" onPress={() => setLessonOpen(true)} style={{ width: 52 }} /> : null}
         {quiz && !handedIn ? <Button title="…" kind="ghost" onPress={() => setPal(true)} style={{ width: 52 }} /> : null}
         {i < items.length - 1
@@ -211,8 +251,8 @@ export default function PracticeScreen({ route, navigation }: any) {
       <Palette visible={pal} count={items.length} current={i} onClose={() => setPal(false)} onPick={goto}
         answered={(k) => !!picks[items[k].id]} />
       {data?.lesson ? <LessonSheet visible={lessonOpen} onClose={() => setLessonOpen(false)} topic={data.lesson_topic}
-        html={data.lesson} base={baseUrl} /> : null}
-      <QuestionTools visible={tools} onClose={() => setTools(false)} qid={q.id} note={note} reasons={reasons}
+        html={data.lesson} base={baseUrl} local={offline} /> : null}
+      <QuestionTools visible={tools} onClose={() => setTools(false)} qid={q.id} note={note} reasons={reasons} local={offline}
         onNote={(t) => setNotes((n) => ({ ...n, [q.id]: t }))} />
     </View>
   );

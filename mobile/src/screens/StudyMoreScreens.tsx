@@ -6,7 +6,6 @@ import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { confirm } from '../confirm';
-import { deletePack, listPacks, MAX_PACKS, Pack, pendingCount, savePack, syncAnswers } from '../offline';
 import { openPdf } from '../pdf';
 import WebDoc from '../components/WebDoc';
 import { useLoad } from '../useLoad';
@@ -241,76 +240,6 @@ export function SprintScreen({ navigation }: any) {
         <Chips items={data.sizes.map((x: number) => [String(x), String(x)])} value={String(size)} onChange={(v) => setN(Number(v))} />
         <Button title="Start sprint" style={{ marginTop: 8 }} onPress={() => navigation.navigate('Practice', {
           source: `/study/sprint?section=${encodeURIComponent(section)}&n=${size}`, title: 'English sprint' })} />
-      </Card>
-    </Screen>
-  );
-}
-
-// ---- offline sets ---------------------------------------------------------------------
-export function OfflineScreen({ navigation }: any) {
-  const { baseUrl } = useAuth();
-  const [packs, setPacks] = useState<Pack[] | null>(null);
-  const [pending, setPending] = useState(0);
-  const [msg, setMsg] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [subject, setSubject] = useState<number | null>(null);
-  const [n, setN] = useState(40);
-  const subjects = useLoad(() => api.get('/study').then((d: any) => d.subjects).catch(() => []));
-
-  const refresh = useCallback(async () => {
-    setPacks(await listPacks(baseUrl));
-    setPending(await pendingCount(baseUrl));
-  }, [baseUrl]);
-  const sync = useCallback(async (quiet = false) => {
-    try {
-      const sent = await syncAnswers(baseUrl);
-      if (sent && !quiet) setMsg(`${sent} answer${sent === 1 ? '' : 's'} sent to your school.`);
-    } catch (e: any) { if (!quiet) setMsg(e.code === 'offline' ? 'No connection — answers are kept on this phone.' : e.message); }
-    refresh();
-  }, [baseUrl, refresh]);
-  useFocusEffect(React.useCallback(() => { sync(true); }, [sync]));
-
-  const download = async () => {
-    if (!subject) { setMsg('Choose a subject first.'); return; }
-    setBusy(true); setMsg('');
-    try {
-      const d = await api.get(`/study/subjects/${subject}/pack?n=${n}`);
-      await savePack({ subject: d.subject, subject_id: d.subject_id, topic: d.topic, pick: d.pick, saved_at: d.saved_at,
-        items: d.items, school: baseUrl });
-      setMsg(`${d.items.length} ${d.subject} questions saved. You can answer them with no data.`);
-      refresh();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(false); }
-  };
-
-  const list: any[] = (subjects.data as any) || [];
-  return (
-    <Screen>
-      <P muted style={{ marginBottom: 10 }}>Save a set of questions while you have data, then practise with none. Your answers are sent to the school next time you are online.</P>
-      {pending ? (
-        <Card style={{ borderColor: C.warn }}>
-          <P>{pending} answer{pending === 1 ? '' : 's'} waiting to be sent.</P>
-          <Button title="Send now" kind="ghost" style={{ marginTop: 8 }} onPress={() => sync()} />
-        </Card>
-      ) : null}
-      {msg ? <Card><P>{msg}</P></Card> : null}
-      <H2>On this phone</H2>
-      <Card style={{ paddingVertical: 4 }}>
-        {packs && !packs.length ? <P muted>No sets saved yet.</P> : null}
-        {(packs || []).map((p) => (
-          <Row key={p.key} title={`${p.subject} · ${p.items.length} questions`} sub={`Saved ${p.saved_at.slice(0, 10)}`}
-            right={<Text style={{ color: C.bad, fontWeight: '700', padding: 6 }} onPress={async () => {
-              if (await confirm('Remove this set?', 'It will be deleted from this phone.', 'Remove')) { await deletePack(p.key); refresh(); }
-            }}>Remove</Text>}
-            onPress={() => navigation.navigate('Practice', { packKey: p.key, title: p.subject })} />
-        ))}
-      </Card>
-      <H2>Save a new set</H2>
-      <Card>
-        {subjects.loading ? <Loading /> : null}
-        <Chips items={list.map((s: any) => [String(s.id), s.name] as [string, string])} value={String(subject ?? '')} onChange={(v) => setSubject(Number(v))} />
-        <Chips items={[['20', '20'], ['40', '40'], ['60', '60']]} value={String(n)} onChange={(v) => setN(Number(v))} />
-        <Button title="Save for offline" busy={busy} disabled={(packs?.length || 0) >= MAX_PACKS} onPress={download} />
-        {(packs?.length || 0) >= MAX_PACKS ? <P muted style={{ marginTop: 6 }}>Remove a set to save another (up to {MAX_PACKS}).</P> : null}
       </Card>
     </Screen>
   );

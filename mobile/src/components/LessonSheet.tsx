@@ -4,8 +4,8 @@ import { C, Icon, Text } from '../ui';
 import WebDoc from './WebDoc';
 
 /** The topic's lesson note, opened over the questions so the student keeps their place. */
-export default function LessonSheet({ visible, onClose, topic, html, base }:
-  { visible: boolean; onClose: () => void; topic: string; html: string; base: string }) {
+export default function LessonSheet({ visible, onClose, topic, html, base, local }:
+  { visible: boolean; onClose: () => void; topic: string; html: string; base: string; local?: boolean }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,.35)', justifyContent: 'flex-end' }}>
@@ -18,7 +18,7 @@ export default function LessonSheet({ visible, onClose, topic, html, base }:
               <Icon name="close" size={20} color={C.slate} />
             </Pressable>
           </View>
-          <WebDoc base={base} body={`<div class="passage" style="font-size:16px">${html}</div>`} />
+          <WebDoc base={base} local={local} body={`<div class="passage" style="font-size:16px">${html}</div>`} />
         </View>
       </View>
     </Modal>

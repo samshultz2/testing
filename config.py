@@ -269,12 +269,12 @@ class Config:
     # Mobile app: the Google Play link (shown on /app once set) and the app
     # versions the API reports so old installs can be asked to update.
     MOBILE_APP_PLAY_URL = os.environ.get('MOBILE_APP_PLAY_URL', '')
-    MOBILE_APP_LATEST = os.environ.get('MOBILE_APP_LATEST', '1.2.5')
+    MOBILE_APP_LATEST = os.environ.get('MOBILE_APP_LATEST', '1.3.0')
     MOBILE_APP_MIN = os.environ.get('MOBILE_APP_MIN', '')
     # The app's native "runtime" (mobile/app.json runtimeVersion) in the APK on
     # the download page. Phones on an older runtime can't take over-the-air
     # updates any more and are asked to install the new APK.
-    MOBILE_APP_RUNTIME = os.environ.get('MOBILE_APP_RUNTIME', '1')
+    MOBILE_APP_RUNTIME = os.environ.get('MOBILE_APP_RUNTIME', '2')
     # The staff app (mobile-staff/): same idea, its own version and runtime.
     # Staff app phone notifications through the Expo push service (0 turns them off).
     APP_PUSH_ENABLED = os.environ.get('APP_PUSH_ENABLED', '1')

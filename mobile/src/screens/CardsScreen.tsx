@@ -4,11 +4,20 @@ import { api } from '../api';
 import { useAuth } from '../auth';
 import QuestionView from '../components/QuestionView';
 import { useLoad } from '../useLoad';
+import { cardSet } from '../offline/study';
 import { Button, C, CalcButton, Card, ErrorBox, H2, Loading, P, Screen, Text } from '../ui';
 
-export default function CardsScreen({ navigation }: any) {
+/** Flash cards from the school (spaced out by box) or, with route.params.local
+ *  (a subject id), from a subject kept on the phone: missed ones first. */
+export default function CardsScreen({ navigation, route }: any) {
   const { baseUrl } = useAuth();
-  const { data, error, loading, reload } = useLoad(() => api.get('/study/cards'));
+  const local: number | undefined = route?.params?.local;
+  const { data, error, loading, reload } = useLoad(async () => {
+    if (!local) return api.get('/study/cards');
+    const list = await cardSet(local, 20);
+    return { local: true, cards: list.map((x) => ({ id: x.id, front: x.html, options: x.options, correct: x.correct,
+      why: x.explain, topic: x.topic, image: x.image, box: 0 })) };
+  });
   const [i, setI] = useState(0);
   useEffect(() => {
     navigation.setOptions({ headerRight: data?.calculator ? () => <CalcButton onPress={() => navigation.navigate('Calculator')} /> : undefined });
@@ -33,7 +42,7 @@ export default function CardsScreen({ navigation }: any) {
   const c = cards[i];
   const grade = async (knew: boolean) => {
     setTally((t) => ({ knew: t.knew + (knew ? 1 : 0), again: t.again + (knew ? 0 : 1) }));
-    try { await api.post(`/study/cards/${c.id}`, { knew }); } catch { /* try again next time */ }
+    if (!data.local) { try { await api.post(`/study/cards/${c.id}`, { knew }); } catch { /* try again next time */ } }
     setI(i + 1); setFlipped(false); setPicked(null);
   };
   const hasOptions = c.options && c.options.length;
@@ -44,7 +53,7 @@ export default function CardsScreen({ navigation }: any) {
     extra: flipped ? (hasOptions ? (c.why ? '<b>Why:</b> ' + c.why : '') : c.back) : '' };
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
-      <QuestionView base={baseUrl} q={front as any} onPick={(k) => { setPicked(k); setFlipped(true); }} />
+      <QuestionView base={baseUrl} local={!!data.local} q={front as any} onPick={(k) => { setPicked(k); setFlipped(true); }} />
       <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
         {!flipped ? <Button title={hasOptions ? 'Show answer' : 'Flip card'} onPress={() => setFlipped(true)} /> : (
           <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -52,7 +61,7 @@ export default function CardsScreen({ navigation }: any) {
             <Button title="Knew it" style={{ flex: 1 }} onPress={() => grade(true)} />
           </View>
         )}
-        <Text style={{ textAlign: 'center', color: C.muted, marginTop: 6, fontSize: 12 }}>{c.box ? `Box ${c.box}` : 'New card'} · cards you know come back less often</Text>
+        <Text style={{ textAlign: 'center', color: C.muted, marginTop: 6, fontSize: 12 }}>{data.local ? 'From this phone · works with no data' : `${c.box ? `Box ${c.box}` : 'New card'} · cards you know come back less often`}</Text>
       </View>
     </View>
   );

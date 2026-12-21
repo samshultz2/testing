@@ -126,6 +126,40 @@ def reminder_text(student, today):
     return 'Your Daily mix is ready', body
 
 
+def studied_today(student, today=None):
+    from datetime import datetime
+    from models import StudyAnswer, local_now
+    today = today or local_now().date()
+    start = datetime.combine(today, datetime.min.time())
+    return StudyAnswer.query.filter(StudyAnswer.student_id == student.id,
+                                    StudyAnswer.created_at >= start).first() is not None
+
+
+def usual_time(student, days=30, now=None):
+    """The time of day this student usually starts studying ("HH:MM"), or None
+    while there isn't enough to go on (answers on at least 3 different days).
+
+    Each day counts once, at the time of its first answer; the reminder is set
+    15 minutes before the most common of those start hours (the median start
+    minute within that hour), so it comes just as they would sit down anyway."""
+    from collections import Counter
+    from datetime import timedelta
+    from sqlalchemy import func
+    from models import db, StudyAnswer, local_now
+    now = now or local_now()
+    rows = (db.session.query(func.min(StudyAnswer.created_at))
+            .filter(StudyAnswer.student_id == student.id, StudyAnswer.created_at >= now - timedelta(days=days))
+            .group_by(func.date(StudyAnswer.created_at)).all())
+    starts = [t for (t,) in rows if t is not None]
+    if len(starts) < 3:
+        return None
+    hours = Counter(t.hour for t in starts)
+    best = max(hours.items(), key=lambda kv: (kv[1], -kv[0]))[0]
+    mins = sorted(t.hour * 60 + t.minute for t in starts if t.hour == best)
+    m = max(0, mins[len(mins) // 2] - 15)
+    return '%02d:%02d' % (m // 60, m % 60)
+
+
 def run_reminders(app, now=None):
     """Send today's reminders that are due (called every minute by the
     scheduler). Returns how many students were reminded."""

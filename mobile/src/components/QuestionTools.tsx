@@ -1,15 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { api } from '../api';
+import { reportLocal } from '../offline/study';
 import { Button, C, s, Text } from '../ui';
 
 type Props = {
   visible: boolean; onClose: () => void; qid: number; note: string;
   reasons: [string, string][]; onNote: (text: string) => void;
+  /** No connection: reports wait on the phone; notes need the school. */
+  local?: boolean;
 };
 
 /** "My note" and "Something's wrong with this question" for one question. */
-export default function QuestionTools({ visible, onClose, qid, note, reasons, onNote }: Props) {
+export default function QuestionTools({ visible, onClose, qid, note, reasons, onNote, local }: Props) {
   const [text, setText] = useState(note);
   const [reason, setReason] = useState('');
   const [detail, setDetail] = useState('');
@@ -27,10 +30,20 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
   const report = async () => {
     if (!reason) { setMsg('Choose what is wrong first.'); return; }
     setBusy(true); setMsg('');
+    const later = async () => {
+      await reportLocal(qid, reason, detail);
+      setMsg('Saved — it goes to your teachers when you are online. The question is taken out of your sets.');
+      setReason(''); setDetail('');
+    };
     try {
-      await api.post('/study/report', { qid, reason, note: detail });
-      setMsg('Thanks — your teachers will check this question.'); setReason(''); setDetail('');
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(false); }
+      if (local) await later();
+      else {
+        await api.post('/study/report', { qid, reason, note: detail });
+        setMsg('Thanks — your teachers will check this question.'); setReason(''); setDetail('');
+      }
+    } catch (e: any) {
+      if (e?.code === 'offline') { try { await later(); } catch (e2: any) { setMsg(e2.message); } } else setMsg(e.message);
+    } finally { setBusy(false); }
   };
 
   return (
@@ -39,13 +52,15 @@ export default function QuestionTools({ visible, onClose, qid, note, reasons, on
         style={{ flex: 1, backgroundColor: 'rgba(0,0,0,.35)', justifyContent: 'flex-end' }}>
         <View style={{ backgroundColor: '#fff', borderTopLeftRadius: 18, borderTopRightRadius: 18, padding: 16, maxHeight: '85%' }}>
           <ScrollView keyboardShouldPersistTaps="handled">
+            {local ? null : <>
             <Text style={s.h2}>My note on this question</Text>
             <TextInput value={text} onChangeText={setText} multiline maxLength={500}
               placeholder="A tip for yourself — e.g. the formula you forgot"
               placeholderTextColor={C.faint} style={[s.inputWrap, s.input, { flex: 0, minHeight: 90, paddingTop: 12, textAlignVertical: "top" }]} />
             <Button title="Save note" kind="ghost" busy={busy} onPress={saveNote} style={{ marginTop: 8 }} />
+            </>}
 
-            <Text style={[s.h2, { marginTop: 18 }]}>Something wrong with it?</Text>
+            <Text style={[s.h2, { marginTop: local ? 0 : 18 }]}>Something wrong with it?</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
               {reasons.map(([k, label]) => (
                 <Pressable key={k} onPress={() => setReason(k)} style={{

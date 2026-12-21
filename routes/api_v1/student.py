@@ -153,7 +153,54 @@ def home():
         today = tt['days'][wd]
     return jsonify(student=student_payload(st), school=school_payload(),
                    term=_term_dict(term) if term else None,
-                   notices=_notices(5), today=today)
+                   notices=_notices(5), today=today, now=_right_now(st))
+
+
+def _right_now(st):
+    """What the Home "right now" card shows: today's tests, the next mock and
+    the study streak. Each part is left out if it can't be worked out."""
+    from models import db
+    from utils import timeutil
+    out = {}
+    try:
+        from models import CBTExam, CBTAttempt
+        from routes.cbt import _active_term, _student_placement
+        class_id, arm_id = _student_placement(st.id, _active_term())
+        if class_id:
+            q = CBTExam.query.filter(CBTExam.is_published.is_(True), CBTExam.exam_date == timeutil.today(),
+                                     CBTExam.class_id == class_id)
+            q = q.filter((CBTExam.arm_id.is_(None)) | (CBTExam.arm_id == arm_id))
+            done = {a.exam_id for a in CBTAttempt.query.filter_by(student_id=st.id, status='Submitted').all()}
+            out['tests_today'] = len([e for e in q.all() if e.id not in done])
+    except Exception:
+        db.session.rollback()
+    try:
+        from models import MockJAMBExam, MockJAMBAttempt
+        nxt = None
+        for e in (MockJAMBExam.query.filter(MockJAMBExam.is_published.is_(True), MockJAMBExam.is_active.is_(True),
+                                            MockJAMBExam.exam_date >= timeutil.today())
+                  .order_by(MockJAMBExam.exam_date).limit(5).all()):
+            if e.branch_id and st.branch_id and e.branch_id != st.branch_id:
+                continue
+            att = MockJAMBAttempt.query.filter_by(mock_exam_id=e.id, student_id=st.id).first()
+            if att is not None and att.status == 'Submitted':
+                continue
+            nxt = {'id': e.id, 'name': e.display_name, 'date': e.exam_date.isoformat(),
+                   'days': (e.exam_date - timeutil.today()).days}
+            break
+        out['next_mock'] = nxt
+    except Exception:
+        db.session.rollback()
+    try:
+        from utils import study
+        row = study.daily(st, create=False)
+        dsubs = study.daily_subjects(st)
+        out['study'] = {'streak': study.daily_streak(st), 'done': bool(row and row.completed_at),
+                        'size': row.total if row else study.daily_per_subject() * len(dsubs),
+                        'has_mix': bool(dsubs)}
+    except Exception:
+        db.session.rollback()
+    return out
 
 
 @api_v1_bp.route('/notices')

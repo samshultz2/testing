@@ -37,9 +37,14 @@ import ProgressScreen from './src/screens/ProgressScreen';
 import CalculatorScreen from './src/screens/CalculatorScreen';
 import { PaperHomeScreen, PaperResultScreen, PaperSitScreen } from './src/screens/PaperScreens';
 import {
-  LeaderboardScreen, NovelChapterScreen, NovelScreen, OfflineScreen, PlanScreen, RepeatsScreen, SprintScreen,
+  LeaderboardScreen, NovelChapterScreen, NovelScreen, PlanScreen, RepeatsScreen, SprintScreen,
   TopicNotesScreen,
 } from './src/screens/StudyMoreScreens';
+import OfflineStudyScreen, { OfflineSubjectScreen, useReminderRefresh } from './src/screens/OfflineStudyScreen';
+import { api } from './src/api';
+import { startStudySync } from './src/offline/study';
+import { loadLocalMath } from './src/offline/maths';
+import { rememberRhythm, schedule } from './src/remind';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -76,9 +81,32 @@ function MainTabs() {
   );
 }
 
+/** While signed in: keep offline study in step with the school and set the
+ *  study reminders from when this student usually studies. */
+function SignedIn({ id }: { id: number }) {
+  React.useEffect(() => {
+    loadLocalMath();
+    const stop = startStudySync(id);
+    api.get('/study/rhythm').then((r: any) => rememberRhythm({ chosen: r.chosen })).catch(() => {}).finally(() => { schedule(); });
+    api.get('/study').then((d: any) => rememberRhythm({ size: d?.daily?.size || 0 })).catch(() => {});
+    return stop;
+  }, [id]);
+  useReminderRefresh();
+  return null;
+}
+
 function Root() {
   const { ready, baseUrl, school, student } = useAuth();
   if (!ready) return <Loading text="Starting…" />;
+  return (
+    <>
+      {student ? <SignedIn id={student.id} /> : null}
+      <Routes baseUrl={baseUrl} school={school} student={student} />
+    </>
+  );
+}
+
+function Routes({ baseUrl, school, student }: { baseUrl: string; school: any; student: any }) {
   return (
     <Stack.Navigator screenOptions={header}>
       {!baseUrl || !school ? (
@@ -111,7 +139,8 @@ function Root() {
           <Stack.Screen name="Plan" component={PlanScreen} options={{ title: 'Study plan' }} />
           <Stack.Screen name="Leaderboard" component={LeaderboardScreen} options={{ title: 'Class leaderboard' }} />
           <Stack.Screen name="Sprint" component={SprintScreen} options={{ title: 'English sprint' }} />
-          <Stack.Screen name="Offline" component={OfflineScreen} options={{ title: 'Study with no data' }} />
+          <Stack.Screen name="Offline" component={OfflineStudyScreen} options={{ title: 'Study with no data' }} />
+          <Stack.Screen name="OfflineSubject" component={OfflineSubjectScreen} options={({ route }: any) => ({ title: route.params?.name || 'Subject' })} />
         </>
       )}
     </Stack.Navigator>

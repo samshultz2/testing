@@ -1,6 +1,8 @@
 // The HTML page questions are drawn in. MathJax and figures load from the
-// school's own website (the same files its CBT pages use).
-export function shellHtml(base: string, dollars: boolean, body = '') {
+// school's own website (the same files its CBT pages use). With ``localMath``
+// (the copy kept on the phone for offline sets) MathJax is written into the
+// page instead and draws formulas as SVG, so nothing has to be fetched.
+export function shellHtml(base: string, dollars: boolean, body = '', localMath: string | null = null) {
   const inline = dollars ? "[['\\\\(','\\\\)'],['$','$']]" : "[['\\\\(','\\\\)']]";
   const display = dollars ? "[['\\\\[','\\\\]'],['$$','$$']]" : "[['\\\\[','\\\\]']]";
   return `<!doctype html><html><head><meta charset="utf-8">
@@ -36,7 +38,7 @@ mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 window.MathJax={tex:{inlineMath:${inline},displayMath:${display},
  macros:{exponentialE:'{e}',imaginaryI:'{i}',imaginaryJ:'{j}',differentialD:'{\\\\mathrm{d}}',placeholder:['',1]}},
  options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
- chtml:{fontURL:'${base}/static/vendor/mathjax/output/chtml/fonts/woff-v2'},
+ chtml:{fontURL:'${base}/static/vendor/mathjax/output/chtml/fonts/woff-v2'},svg:{fontCache:'global'},
  startup:{typeset:false,ready:function(){MathJax.startup.defaultReady();window.__mjReady=true;window.__typeset&&window.__typeset();}}};
 function post(m){var s=JSON.stringify(m);if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(s)}else if(window.parent!==window){window.parent.postMessage(s,'*')}}
 window.__typeset=function(){if(!window.__mjReady){return}var r=document.getElementById('root');
@@ -58,7 +60,7 @@ window.renderQ=function(q){var h='';
 document.addEventListener('copy',function(e){e.preventDefault()});
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
 </script>
-<script src="${base}/static/vendor/mathjax/tex-mml-chtml.js" async></script>
+${localMath ? '<script>' + localMath.replace(/<\/script/gi, '<\\/script') + '</script>' : `<script src="${base}/static/vendor/mathjax/tex-mml-chtml.js" async></script>`}
 </head><body><div id="root">${body}</div>
 <script>post({type:'ready'});if(document.getElementById('root').innerHTML){window.__typeset()}</script>
 </body></html>`;
