@@ -26,6 +26,10 @@ def test_offline_register_pack_sync_and_most_recent_edit_wins(client, school, ap
         other_eid = StudentEnrollment.query.filter_by(student_id=school['other_kid']).first().id
         row = Attendance.query.filter_by(enrollment_id=eid, date=monday).first()
         kept_row = (row.morning_present, row.afternoon_present, row.marked_by, row.updated_at) if row else None
+        if row:   # start from "present all day" whatever earlier tests left (restored below)
+            row.morning_present = row.afternoon_present = True
+            row.updated_at = row.marked_at = now - timedelta(days=2)
+            db.session.commit()
         teacher_id = User.query.filter_by(username='sapp_teacher').first().id
         notes_before = Notification.query.filter_by(user_id=teacher_id).count()
     t, a = _hdr(client, 'sapp_teacher'), _hdr(client, 'sapp_admin')
