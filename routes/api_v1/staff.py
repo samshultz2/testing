@@ -1225,6 +1225,7 @@ FEATURES = {
     'record_payment': ('finance.record_payment', True),
     'notices': ('comms.announcements', False),
     'post_notice': ('comms.add_announcement', True),
+    'add_student': ('main.add_student', True),
     'messages': ('comms.compose', True),
     'results': ('subjects.workflow', False),
 }

@@ -129,6 +129,7 @@ export default function HomeScreen({ navigation }: any) {
     [f.record_payment, 'Record\npayment', 'wallet-outline', 'amber', () => navigation.navigate('FinRecord')],
     [f.fees && !f.record_payment, 'Fees and\nbalances', 'wallet-outline', 'amber', () => navigation.navigate('Fees')],
     [f.post_notice, 'Send\nnotice', 'megaphone-outline', 'rose', () => navigation.navigate('NewNotice')],
+    [f.notices, 'Notices', 'newspaper-outline', 'orange', () => navigation.navigate('Notices')],
     [f.messages, 'Message\nparents', 'chatbubbles-outline', 'sky', () => navigation.navigate('Compose')],
     [f.results, 'Results', 'ribbon-outline', 'violet', () => navigation.navigate('ResultsWorkflow')],
     [f.timetable, 'Timetable', 'calendar-outline', 'cyan', () => navigation.navigate('Timetable')],

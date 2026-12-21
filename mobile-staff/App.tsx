@@ -30,6 +30,9 @@ import StudentFormScreen from './src/screens/students/FormScreen';
 import { StudentsExportScreen, StudentsPasteScreen, StudentsPhotosScreen, StudentsTrashScreen, StudentsUpdatePasteScreen } from './src/screens/students/ToolScreens';
 import FeesScreen, { FeeStudentScreen } from './src/screens/FeesScreen';
 import NoticesScreen, { NewNoticeScreen } from './src/screens/NoticesScreen';
+import QuickAddButton from './src/components/QuickAddButton';
+
+const Blank = () => null;
 import MessagesScreen, { MessageScreen } from './src/screens/MessagesScreen';
 import MeScreen from './src/screens/MeScreen';
 import MenuScreen from './src/screens/MenuScreen';
@@ -120,7 +123,7 @@ function MainTabs() {
     }}>
       <Tabs.Screen name="Home" component={HomeScreen} options={{ tabBarIcon: icon('home'), title: 'Home' }} />
       {features.students ? <Tabs.Screen name="Students" component={StudentsScreen} options={{ tabBarIcon: icon('people'), title: 'Students', headerShown: true, ...tabHeader }} /> : null}
-      {features.notices ? <Tabs.Screen name="Notices" component={NoticesScreen} options={{ tabBarIcon: icon('megaphone'), title: 'Notices', headerShown: true, ...tabHeader }} /> : null}
+      <Tabs.Screen name="QuickAdd" component={Blank} options={{ title: '', tabBarButton: () => <QuickAddButton /> }} />
       <Tabs.Screen name="All" component={MenuScreen} options={{ tabBarIcon: icon('grid'), title: 'Menu' }} />
       <Tabs.Screen name="Me" component={MeScreen} options={{ tabBarIcon: icon('person-circle'), title: 'Me' }} />
     </Tabs.Navigator>
@@ -210,6 +213,7 @@ function Root() {
           <Stack.Screen name="StudentsExport" component={StudentsExportScreen} options={{ title: 'Export' }} />
           <Stack.Screen name="Fees" component={FeesScreen} options={{ title: 'Fees and payments' }} />
           <Stack.Screen name="FeeStudent" component={FeeStudentScreen} options={({ route }: any) => ({ title: route.params?.name || 'Fees' })} />
+          <Stack.Screen name="Notices" component={NoticesScreen} options={{ title: 'Notices' }} />
           <Stack.Screen name="NewNotice" component={NewNoticeScreen} options={{ title: 'New notice' }} />
           <Stack.Screen name="Messages" component={MessagesScreen} options={{ title: 'Messages to parents' }} />
           <Stack.Screen name="Compose" component={CommsComposeScreen} options={{ title: 'New message' }} />

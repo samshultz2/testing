@@ -2,13 +2,13 @@
 // select mode with bulk actions, row actions, and the add / import / export
 // tools — gated by the same permissions as the website.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api, prefs } from '../../api';
 import { confirm } from '../../confirm';
 import { act, canWrite, downloadPost, openUrl, queryOf } from '../../site';
 import { ActionMenu, Banner, Search, Seg, Select, Sheet } from '../../kit';
-import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Text } from '../../ui';
+import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Text, TINT } from '../../ui';
 import { bulkText, Chip, ChoiceChips, opts, StudentPhoto } from './common';
 import { tbg, tfg, tbd } from '../../theme';
 
@@ -87,8 +87,25 @@ export default function StudentsListScreen({ navigation, route }: any) {
     const t = setTimeout(() => setQuery((q) => (q.search === text.trim() ? q : { ...q, search: text.trim() })), 450);
     return () => clearTimeout(t);
   }, [text]);
-  // Coming back from a profile or form: refresh quietly so edits show.
-  useEffect(() => navigation.addListener('focus', () => { if (d) load(query, 1); }), [navigation, d, query, load]);
+  // Coming back from a profile or form: refresh the pages already loaded,
+  // quietly and in place, so edits show and the list stays where it was.
+  const pageRef = useRef(1); pageRef.current = page;
+  const refresh = useCallback(async (q: Q) => {
+    const n = ++seq.current;
+    const pages = Math.max(1, pageRef.current);
+    try {
+      const rs: any[] = await Promise.all(Array.from({ length: pages }, (_, i) => api.site('/api/students', params(q, i + 1))));
+      if (n !== seq.current) return;
+      const seen = new Set<number>(); const all: any[] = [];
+      rs.forEach((r) => (r.students || []).forEach((x: any) => { if (!seen.has(x.id)) { seen.add(x.id); all.push(x); } }));
+      setD({ ...rs[0], has_next: rs[rs.length - 1].has_next });
+      setRows(all);
+      setError('');
+    } catch { /* keep what is on screen; pull down to retry */ }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const hasD = useRef(false); hasD.current = !!d;
+  const qRef = useRef(query); qRef.current = query;
+  useEffect(() => navigation.addListener('focus', () => { if (hasD.current) refresh(qRef.current); }), [navigation, refresh]);
 
   const filters = d?.filters || {};
   const canAdd = !!d && (d.can_add || canWrite(d, 'create'));
@@ -121,7 +138,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
     const r = await act(url, fields);
     if (!r.ok || r.error) { setMsg({ tone: 'error', text: r.error || 'That did not work.' }); return false; }
     setMsg({ tone: 'success', text: bulkText(r, ok) });
-    load(query, 1);
+    refresh(query);
     return true;
   };
   const saveSet = (name: string) => {
@@ -131,29 +148,69 @@ export default function StudentsListScreen({ navigation, route }: any) {
   };
   const [naming, setNaming] = useState<string | null>(null);
 
+  const tone = (on: boolean) => ({ backgroundColor: on ? C.brand : C.card, borderColor: on ? C.brand : C.line });
+  const classList: any[] = filters.classes || [];
   const header = (
-    <View style={{ paddingHorizontal: 16, paddingTop: 14 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-        <View style={{ flex: 1 }}>
-          <View style={[s.inputWrap, { backgroundColor: tbg('#fff') }]}>
-            <Icon name="search" size={18} color={C.faint} style={{ marginRight: 10 }} />
-            <TextInput value={text} onChangeText={setText} placeholder="Name, ID, parent phone or NIN" placeholderTextColor={C.faint}
-              style={s.input} autoCorrect={false} returnKeyType="search" accessibilityLabel="Search students" />
-            {text ? <Pressable onPress={() => setText('')} hitSlop={10} accessibilityLabel="Clear search"><Icon name="close-circle" size={18} color={C.faint} /></Pressable> : null}
-          </View>
+    <View style={{ paddingHorizontal: 16, paddingTop: 12 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', height: 50, borderRadius: 16, paddingHorizontal: 14,
+          backgroundColor: C.card, borderWidth: 1, borderColor: C.line }}>
+          <Icon name="search" size={18} color={C.faint} style={{ marginRight: 10 }} />
+          <TextInput value={text} onChangeText={setText} placeholder="Name, ID, parent phone or NIN" placeholderTextColor={C.faint}
+            style={{ flex: 1, fontSize: 15.5, color: C.ink, fontFamily: F.regular, paddingVertical: 0 }} autoCorrect={false} returnKeyType="search" accessibilityLabel="Search students" />
+          {text ? <Pressable onPress={() => setText('')} hitSlop={10} accessibilityLabel="Clear search"><Icon name="close-circle" size={18} color={C.faint} /></Pressable> : null}
         </View>
         <Pressable onPress={() => setFiltersOpen(true)} accessibilityLabel="Filters and sort"
-          style={{ width: 50, height: 50, borderRadius: 14, marginLeft: 8, backgroundColor: tbg(chips.length || sorted ? C.brand : '#fff'),
-            borderWidth: 1, borderColor: tbd(chips.length || sorted ? C.brand : C.line), alignItems: 'center', justifyContent: 'center' }}>
-          <Icon name="options-outline" size={22} color={tfg(chips.length || sorted ? '#fff' : C.slate)} />
+          style={[{ width: 50, height: 50, borderRadius: 16, marginLeft: 8, borderWidth: 1, alignItems: 'center', justifyContent: 'center' }, tone(!!(chips.length || sorted))]}>
+          <Icon name="options-outline" size={22} color={chips.length || sorted ? '#fff' : C.ink} />
           {chips.length ? (
-            <View style={{ position: 'absolute', top: -5, right: -5, minWidth: 20, height: 20, borderRadius: 10, backgroundColor: tbg('#f59e0b'),
-              alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 }}>
-              <Text style={{ color: '#fff', fontSize: 11, fontWeight: '800' }}>{chips.length}</Text>
+            <View style={{ position: 'absolute', top: -5, right: -5, minWidth: 20, height: 20, borderRadius: 10, backgroundColor: '#f59e0b',
+              alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, borderWidth: 2, borderColor: C.bg }}>
+              <Text style={{ color: '#fff', fontSize: 10.5, fontFamily: F.bold }}>{chips.length}</Text>
             </View>
           ) : null}
         </Pressable>
       </View>
+
+      {classList.length ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16, marginTop: 12 }}
+          contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }} keyboardShouldPersistTaps="handled">
+          {[{ id: '', name: 'All classes' }, ...classList].map((c: any) => {
+            const on = String(query.class_id || '') === String(c.id);
+            return (
+              <Pressable key={String(c.id)} onPress={() => set({ class_id: on && c.id ? '' : String(c.id), arm_id: '' })} accessibilityRole="button"
+                accessibilityState={{ selected: on }} style={[{ height: 36, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, justifyContent: 'center' }, tone(on)]}>
+                <Text style={{ color: on ? '#fff' : C.ink, fontFamily: F.semi, fontSize: 13 }}>{c.name}</Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      ) : null}
+
+      {d ? (
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
+          {([['', d.total, d.total === 1 ? 'student' : 'students', 'people-outline', 'violet'],
+            ['Male', summary.male ?? '–', 'boys', 'male', 'sky'],
+            ['Female', summary.female ?? '–', 'girls', 'female', 'rose']] as [string, any, string, IconName, keyof typeof TINT][]).map(([g, n, l, ic, tint]) => {
+            const on = g ? query.gender === g : false;
+            return (
+              <Pressable key={l} disabled={!g} onPress={() => set({ gender: on ? '' : g })} accessibilityRole={g ? 'button' : undefined}
+                accessibilityLabel={g ? `${n} ${l}. ${on ? 'Show everyone' : `Show only ${l}`}` : `${n} ${l}`}
+                style={{ flex: 1, flexDirection: 'row', alignItems: 'center', padding: 10, borderRadius: 16, borderWidth: 1,
+                  backgroundColor: on ? tbg(TINT[tint][0]) : C.card, borderColor: on ? tfg(TINT[tint][1]) : C.line }}>
+                <View style={{ width: 30, height: 30, borderRadius: 10, backgroundColor: tbg(TINT[tint][0]), alignItems: 'center', justifyContent: 'center', marginRight: 8 }}>
+                  <Icon name={ic} size={16} color={tfg(TINT[tint][1])} />
+                </View>
+                <View style={{ flexShrink: 1 }}>
+                  <Text style={{ color: C.ink, fontFamily: F.head, fontSize: 17 }} numberOfLines={1}>{n}</Text>
+                  <Text style={{ color: C.muted, fontSize: 11.5 }} numberOfLines={1}>{l}</Text>
+                </View>
+              </Pressable>
+            );
+          })}
+        </View>
+      ) : null}
+
       {chips.length || sorted ? (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 10 }}>
           {chips.map((c) => <Chip key={c.k} text={c.label} tint="indigo" onClose={() => set({ [c.k]: '' } as any)} />)}
@@ -170,17 +227,22 @@ export default function StudentsListScreen({ navigation, route }: any) {
       {msg ? <View style={{ marginTop: 10 }}><Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /></View> : null}
       {error && d ? <View style={{ marginTop: 10 }}><Banner tone="error" text={error} /></View> : null}
       {d ? (
-        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 12, marginBottom: 6 }}>
-          <Text style={{ flex: 1, color: C.muted }}>
-            <Text style={{ fontFamily: F.bold, color: C.ink }}>{d.total}</Text> student{d.total === 1 ? '' : 's'}
-            {summary.male || summary.female ? `  ·  ${summary.male || 0} male  ·  ${summary.female || 0} female` : ''}
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 16, marginBottom: 8, paddingHorizontal: 2 }}>
+          <Text style={{ flex: 1, color: C.muted, fontFamily: F.semi, fontSize: 12, letterSpacing: 0.6 }} numberOfLines={1}>
+            {(hasFilters ? 'MATCHING · ' : '') + sortLabel.toUpperCase()}
           </Text>
           {selecting ? (
             <Pressable onPress={() => setSel((x) => {
               const n = new Set(x); const all = rows.every((r) => n.has(r.id));
               rows.forEach((r) => (all ? n.delete(r.id) : n.add(r.id))); return n;
             })} hitSlop={8}>
-              <Text style={{ color: C.brand, fontWeight: '700' }}>{rows.length && rows.every((r) => sel.has(r.id)) ? 'Unselect all' : `Select all ${rows.length}`}</Text>
+              <Text style={{ color: C.brand, fontFamily: F.bold }}>{rows.length && rows.every((r) => sel.has(r.id)) ? 'Unselect all' : `Select all ${rows.length}`}</Text>
+            </Pressable>
+          ) : canAdd ? (
+            <Pressable onPress={() => navigation.push('StudentForm', { url: d.add_url })} hitSlop={8} accessibilityLabel="Add a student"
+              style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Icon name="person-add-outline" size={16} color={C.brand} />
+              <Text style={{ color: C.brand, fontFamily: F.bold, marginLeft: 5 }}>Add</Text>
             </Pressable>
           ) : null}
         </View>
@@ -190,31 +252,38 @@ export default function StudentsListScreen({ navigation, route }: any) {
 
   const renderRow = ({ item: st }: any) => {
     const on = sel.has(st.id);
-    const sub = [st.student_id, st.current_class].filter(Boolean).join('  ·  ');
+    const extra = [st.age != null ? `${st.age} yrs` : '', st.stream, st.religion].filter(Boolean);
+    const ring = st.gender === 'Female' ? '#f472b6' : st.gender === 'Male' ? '#60a5fa' : C.line;
     return (
       <Pressable onPress={() => (selecting ? toggle(st.id) : navigation.push('Student', { id: st.id, name: st.name }))}
         onLongPress={() => { setSelecting(true); toggle(st.id); }} delayLongPress={300}
-        style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg(on ? '#eef2ff' : '#fff'), marginHorizontal: 16,
-          paddingHorizontal: 12, paddingVertical: 11, borderRadius: 16, marginBottom: 8, borderWidth: 1, borderColor: tbd(on ? '#c7d2fe' : 'transparent') },
-          pressed && { opacity: 0.75 }]}>
-        {selecting ? <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 10 }} /> : null}
-        <StudentPhoto id={st.id} photo={st.photo_url} name={st.name} gender={st.gender} size={46} />
-        <View style={{ flex: 1, marginLeft: 12 }}>
+        accessibilityRole="button" accessibilityLabel={`${st.name}, ${st.current_class || 'not in a class'}`}
+        style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 16, marginBottom: 8, padding: 12, borderRadius: 20,
+          backgroundColor: on ? C.soft : C.card, borderWidth: 1, borderColor: on ? C.brand : C.line }, pressed && { opacity: 0.75 }]}>
+        {selecting ? <Icon name={on ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
+        <View style={{ padding: 2, borderRadius: 30, borderWidth: 2, borderColor: ring }}>
+          <StudentPhoto id={st.id} photo={st.photo_url} name={st.name} gender={st.gender} size={48} />
+        </View>
+        <View style={{ flex: 1, marginLeft: 12, minWidth: 0 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15.5, flexShrink: 1 }} numberOfLines={1}>{st.name}</Text>
             {st.medical ? <Icon name="medkit" size={14} color={tfg('#e11d48')} style={{ marginLeft: 6 }} /> : null}
+            {st.is_graduated ? <Icon name="school" size={14} color={C.violet} style={{ marginLeft: 6 }} /> : null}
           </View>
-          <Text style={{ color: C.muted, fontSize: 13, marginTop: 1 }} numberOfLines={1}>{sub || 'Not in a class'}</Text>
-          <View style={{ flexDirection: 'row', marginTop: 4, flexWrap: 'wrap' }}>
-            {st.gender ? <Mini text={st.gender} tone={st.gender === 'Female' ? 'f' : 'm'} /> : null}
-            {st.age != null ? <Mini text={`${st.age} yrs`} /> : null}
-            {st.stream ? <Mini text={st.stream} /> : null}
-            {st.religion ? <Mini text={st.religion} /> : null}
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
+            {st.current_class ? (
+              <View style={{ backgroundColor: C.soft, borderRadius: 7, paddingHorizontal: 7, paddingVertical: 2, marginRight: 6, flexShrink: 1 }}>
+                <Text style={{ color: C.brand, fontFamily: F.semi, fontSize: 11.5 }} numberOfLines={1}>{st.current_class}</Text>
+              </View>
+            ) : <Text style={{ color: C.faint, fontSize: 12, marginRight: 6 }}>No class</Text>}
+            <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={1}>{st.student_id}</Text>
           </View>
+          {extra.length ? <Text style={{ color: C.faint, fontSize: 12, marginTop: 3 }} numberOfLines={1}>{extra.join('  ·  ')}</Text> : null}
         </View>
         {!selecting && (canEdit || canDelete) ? (
-          <Pressable onPress={() => setRowFor(st)} hitSlop={10} accessibilityLabel={`More for ${st.name}`} style={{ padding: 6 }}>
-            <Icon name="ellipsis-vertical" size={18} color={C.faint} />
+          <Pressable onPress={() => setRowFor(st)} hitSlop={10} accessibilityLabel={`More for ${st.name}`}
+            style={{ width: 34, height: 34, borderRadius: 12, alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="ellipsis-horizontal" size={18} color={C.faint} />
           </Pressable>
         ) : !selecting ? <Icon name="chevron-forward" size={16} color={C.faint} /> : null}
       </Pressable>
@@ -281,13 +350,6 @@ export default function StudentsListScreen({ navigation, route }: any) {
           </View>
           <Button title="Actions" icon="flash-outline" disabled={!ids.length} onPress={() => setBulkOpen(true)} style={{ paddingHorizontal: 18 }} />
         </View>
-      ) : canAdd ? (
-        <Pressable onPress={() => navigation.push('StudentForm', { url: d.add_url })} accessibilityLabel="Add a student"
-          style={{ position: 'absolute', right: 18, bottom: 18, width: 58, height: 58, borderRadius: 29, backgroundColor: C.brand,
-            alignItems: 'center', justifyContent: 'center', shadowColor: C.brand, shadowOpacity: 0.35, shadowRadius: 12,
-            shadowOffset: { width: 0, height: 6 }, elevation: 6 }}>
-          <Icon name="add" size={30} color={tfg('#fff')} />
-        </Pressable>
       ) : null}
 
       <FilterSheet open={filtersOpen} onClose={() => setFiltersOpen(false)} filters={filters} query={query} canSss3={canSss3}
