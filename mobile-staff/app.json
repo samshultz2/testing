@@ -2,7 +2,7 @@
   "expo": {
     "name": "EduSyncra Staff",
     "slug": "edusyncra-staff",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "runtimeVersion": "3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -22,7 +22,7 @@
     },
     "android": {
       "package": "com.edusyncra.staff",
-      "versionCode": 7,
+      "versionCode": 8,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1E1B4B"

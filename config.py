@@ -278,7 +278,7 @@ class Config:
     # The staff app (mobile-staff/): same idea, its own version and runtime.
     # Staff app phone notifications through the Expo push service (0 turns them off).
     APP_PUSH_ENABLED = os.environ.get('APP_PUSH_ENABLED', '1')
-    MOBILE_STAFF_APP_LATEST = os.environ.get('MOBILE_STAFF_APP_LATEST', '1.4.0')
+    MOBILE_STAFF_APP_LATEST = os.environ.get('MOBILE_STAFF_APP_LATEST', '1.4.1')
     MOBILE_STAFF_APP_RUNTIME = os.environ.get('MOBILE_STAFF_APP_RUNTIME', '3')
     TENANT_BASE_DOMAIN = os.environ.get('TENANT_BASE_DOMAIN', '')   # e.g. 'edusyncra.site'
     # The school served on the BARE apex host (so the pre-existing school keeps
