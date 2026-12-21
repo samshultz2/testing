@@ -2064,9 +2064,22 @@ def _students_payload():
         # Clear any aborted transaction so the rest of the payload still builds.
         db.session.rollback()
         summary = {'total': pg.total, 'male': 0, 'female': 0, 'streams': 0}
+    # The app's A-Z rail: how many students start with each letter of the
+    # sorted name (only asked for on the first page of a name sort).
+    letters = None
+    sort_col = {'surname': Student.surname, 'first_name': Student.first_name}.get(request.args.get('sort', 'surname'))
+    if request.args.get('letters') == '1' and sort_col is not None and pg.page == 1:
+        try:
+            first = func.upper(func.substr(func.trim(sort_col), 1, 1))
+            letters = {(k or '#'): int(n) for k, n in _students_query().order_by(None)
+                       .with_entities(first, func.count(Student.id)).group_by(first).all()}
+        except Exception:
+            db.session.rollback()
+            letters = None
     return {
         'students': students,
         'summary': summary,
+        'letters': letters,
         'page': pg.page, 'pages': pg.pages or 1, 'total': pg.total,
         'per_page': per_page, 'has_next': pg.has_next, 'has_prev': pg.has_prev,
         'applied': {

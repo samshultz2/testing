@@ -117,10 +117,14 @@ export default function HomeScreen({ navigation }: any) {
     attention.push({ key: 'fees', title: 'Fees owing', sub: `${fin.defaulter_count} students · ${nairaShort(fin.outstanding)} outstanding`, count: Number(fin.defaulter_count),
       icon: 'wallet-outline', tint: 'amber', go: () => navigation.navigate('FinDefaulters') });
   }
+  const LOOK: Record<string, [IconName, Tint]> = {
+    absent: ['warning-outline', 'rose'], reports: ['flag-outline', 'indigo'], scores: ['create-outline', 'orange'],
+    staff_clock: ['time-outline', 'cyan'], library: ['library-outline', 'amber'], applicants: ['person-add-outline', 'green'],
+  };
   for (const a of (pulse.data?.attention || []) as any[]) {
-    attention.push({ key: a.key, title: a.title, sub: a.sub, count: a.count,
-      icon: a.key === 'absent' ? 'warning-outline' : a.key === 'reports' ? 'flag-outline' : 'alert-circle-outline',
-      tint: a.key === 'absent' ? 'rose' : a.key === 'reports' ? 'indigo' : 'violet', go: () => navigation.navigate(a.screen) });
+    const [icon, tint] = LOOK[a.key] || ['alert-circle-outline', 'violet'];
+    attention.push({ key: a.key, title: a.title, sub: a.sub, count: a.count, icon, tint,
+      go: () => navigation.navigate(a.screen, a.params || {}) });
   }
 
   const actions: [boolean | undefined, string, IconName, Tint, () => void][] = [

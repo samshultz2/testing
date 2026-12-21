@@ -1457,7 +1457,99 @@ def staff_home_pulse():
         if n:
             out['attention'].append({'key': 'reports', 'count': n, 'title': 'Reported questions',
                                      'sub': 'Mock JAMB question bank', 'screen': 'MockReports'})
+    for fn in (_pulse_scores, _pulse_staff_clock, _pulse_library, _pulse_applicants):
+        try:
+            item = fn(today)
+        except Exception:
+            db.session.rollback()
+            item = None
+        if item:
+            out['attention'].append(item)
     return jsonify(out)
+
+
+def _pulse_scores(today):
+    """My subjects with no scores yet, from four weeks before the term ends."""
+    if not allowed('subjects.scores_entry', True):
+        return None
+    from models import (db, Teacher, TeacherSubjectAssignment as TSA, ClassArmAssignment, ClassSubject,
+                        StudentScore, StudentEnrollment)
+    from utils.helpers import get_active_term
+    term = get_active_term()
+    if term is None:
+        return None
+    if term.end_date:
+        if today < term.end_date - timedelta(days=28):
+            return None
+    elif not term.start_date or today < term.start_date + timedelta(days=42):
+        return None
+    t = Teacher.query.filter_by(user_id=g.api_user.id).first()
+    if t is None:
+        return None
+    rows = (TSA.query.join(ClassArmAssignment, ClassArmAssignment.id == TSA.class_arm_assignment_id)
+            .filter(TSA.teacher_id == t.id, TSA.is_active.is_(True), ClassArmAssignment.term_id == term.id).all())
+    missing = 0
+    for a in rows[:40]:
+        caa = a.class_arm_assignment
+        cs = ClassSubject.query.filter_by(term_id=term.id, class_id=caa.class_id, subject_id=a.subject_id,
+                                          is_active=True).first()
+        if cs is None:
+            continue
+        sids = db.select(StudentEnrollment.student_id).where(
+            StudentEnrollment.class_arm_assignment_id == caa.id, StudentEnrollment.is_active.is_(True))
+        if not db.session.query(StudentScore.id).filter(StudentScore.class_subject_id == cs.id,
+                                                        StudentScore.student_id.in_(sids)).first():
+            missing += 1
+    if not missing:
+        return None
+    return {'key': 'scores', 'count': missing, 'title': 'Scores not entered',
+            'sub': f'{missing} of your classes · {term.name}', 'screen': 'Scores'}
+
+
+def _pulse_staff_clock(today):
+    """Staff with no attendance mark yet today (school days, from 9am)."""
+    if today.weekday() >= 5 or not allowed('hr.attendance'):
+        return None
+    from utils import timeutil
+    if timeutil.now().hour < 9:
+        return None
+    from models.models_hr import StaffMember, StaffAttendance
+    from models import db
+    from utils.branch_scope import scope_query
+    staff = scope_query(StaffMember.query.filter_by(is_active=True, status='Active'), StaffMember)
+    total = staff.count()
+    if not total:
+        return None
+    marked = db.select(StaffAttendance.staff_id).where(StaffAttendance.date == today)
+    n = staff.filter(StaffMember.id.notin_(marked)).count()
+    if not n or n == total:      # nobody marked at all: the register just isn't used today
+        return None
+    return {'key': 'staff_clock', 'count': n, 'title': 'Staff not clocked in',
+            'sub': f'{total - n} of {total} in so far today', 'screen': 'HrAttendance'}
+
+
+def _pulse_library(today):
+    if not allowed('library.dashboard'):
+        return None
+    from models.models_library import BookLoan
+    from routes.library import _scope_loans
+    n = _scope_loans(BookLoan.query).filter(BookLoan.status == 'Borrowed', BookLoan.due_date < today).count()
+    if not n:
+        return None
+    return {'key': 'library', 'count': n, 'title': 'Library books overdue',
+            'sub': 'Remind the borrowers', 'screen': 'LibLoans', 'params': {'url': '/library/loans?status=Overdue'}}
+
+
+def _pulse_applicants(today):
+    if not allowed('admissions.applicants'):
+        return None
+    from models.models_admissions import Applicant
+    from utils.branch_scope import scope_query
+    n = scope_query(Applicant.query, Applicant).filter(Applicant.status.in_(['Applied', 'Screening'])).count()
+    if not n:
+        return None
+    return {'key': 'applicants', 'count': n, 'title': 'Applicants waiting',
+            'sub': 'Applied or in screening', 'screen': 'AdmApplicants'}
 
 
 @api_v1_bp.route('/staff/me/hr')

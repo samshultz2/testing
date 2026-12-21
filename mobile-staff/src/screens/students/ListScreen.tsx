@@ -11,6 +11,7 @@ import { ActionMenu, Banner, Search, Seg, Select, Sheet } from '../../kit';
 import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Text, TINT } from '../../ui';
 import { bulkText, Chip, ChoiceChips, opts, StudentPhoto } from './common';
 import { tbg, tfg, tbd } from '../../theme';
+import { haptic } from '../../native';
 
 export const SORTS = [
   ['surname|asc', 'Name A–Z'], ['surname|desc', 'Name Z–A'], ['first_name|asc', 'First name'],
@@ -55,6 +56,8 @@ export default function StudentsListScreen({ navigation, route }: any) {
   const [rowFor, setRowFor] = useState<any>(null);
   const [saved, setSaved] = useState<{ name: string; query: Q }[]>([]);
   const seq = useRef(0);
+  const [letters, setLetters] = useState<Record<string, number> | null>(null);
+  const listRef = useRef<FlatList>(null);
 
   useEffect(() => { prefs.get('stu_saved').then((v) => { try { setSaved(JSON.parse(v || '[]') || []); } catch { /* bad pref */ } }); }, []);
   const storeSaved = (list: { name: string; query: Q }[]) => { setSaved(list); prefs.set('stu_saved', JSON.stringify(list)); };
@@ -63,6 +66,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
     const [sort, order] = [q.sort || 'surname', q.order || 'asc'];
     const out: Record<string, any> = { page: p, per_page: PER_PAGE, sort, order };
     Object.entries(q).forEach(([k, v]) => { if (v && k !== 'sort' && k !== 'order') out[k] = v; });
+    if (p === 1) out.letters = '1';
     return out;
   };
   const load = useCallback(async (q: Q, p = 1) => {
@@ -73,6 +77,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
       const r: any = await api.site('/api/students', params(q, p));
       if (n !== seq.current) return;
       setD(r);
+      if (p === 1) setLetters(r.letters || null);
       setRows((old) => (p === 1 ? r.students || [] : [...old, ...(r.students || []).filter((x: any) => !old.some((o) => o.id === x.id))]));
       setPage(p);
     } catch (e: any) {
@@ -99,6 +104,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
       const seen = new Set<number>(); const all: any[] = [];
       rs.forEach((r) => (r.students || []).forEach((x: any) => { if (!seen.has(x.id)) { seen.add(x.id); all.push(x); } }));
       setD({ ...rs[0], has_next: rs[rs.length - 1].has_next });
+      setLetters(rs[0].letters || null);
       setRows(all);
       setError('');
     } catch { /* keep what is on screen; pull down to retry */ }
@@ -151,7 +157,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
   const tone = (on: boolean) => ({ backgroundColor: on ? C.brand : C.card, borderColor: on ? C.brand : C.line });
   const classList: any[] = filters.classes || [];
   const header = (
-    <View style={{ paddingHorizontal: 16, paddingTop: 12 }}>
+    <View style={{ paddingHorizontal: 16, paddingTop: 12 }} onLayout={(e) => { headH.current = e.nativeEvent.layout.height; }}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', height: 50, borderRadius: 16, paddingHorizontal: 14,
           backgroundColor: C.card, borderWidth: 1, borderColor: C.line }}>
@@ -250,15 +256,56 @@ export default function StudentsListScreen({ navigation, route }: any) {
     </View>
   );
 
-  const renderRow = ({ item: st }: any) => {
+  // A-Z: a letter header where the first letter changes, and a rail to jump.
+  const nameCol = query.sort === 'first_name' ? 'first_name' : query.sort === 'surname' || !query.sort ? 'surname' : '';
+  const letterOf = (st: any) => { const c = String(st?.[nameCol] || '').trim().charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+  const rail = nameCol && letters ? Object.keys(letters).filter((k) => letters[k] > 0)
+    .sort((a, b) => (a === '#' ? 1 : b === '#' ? -1 : a.localeCompare(b)) * (query.order === 'desc' ? -1 : 1)) : [];
+  const showRail = rail.length >= 4 && (d?.total || 0) > 20 && !selecting;
+  const [jumping, setJumping] = useState('');
+  // the rail appears once the filters and tiles have scrolled away
+  const headH = useRef(400);
+  const [pastHead, setPastHead] = useState(false);
+  const scrollTo = (i: number) => listRef.current?.scrollToIndex({ index: i, animated: true, viewPosition: 0 });
+  const jump = async (L: string) => {
+    haptic.tap();
+    let list = rows;
+    let i = list.findIndex((x) => letterOf(x) === L);
+    if (i < 0 && d?.has_next && letters) {
+      // load the pages up to where that letter starts (from the counts)
+      let before = 0;
+      for (const k of rail) { if (k === L) break; before += letters[k] || 0; }
+      const need = Math.min(Math.floor(before / PER_PAGE) + 1, page + 15);
+      if (need > page) {
+        setJumping(L);
+        try {
+          const rs: any[] = await Promise.all(Array.from({ length: need - page }, (_, k) => api.site('/api/students', params(query, page + 1 + k))));
+          const seen = new Set(list.map((x) => x.id)); const add: any[] = [];
+          rs.forEach((r) => (r.students || []).forEach((x: any) => { if (!seen.has(x.id)) { seen.add(x.id); add.push(x); } }));
+          list = [...list, ...add];
+          setRows(list); setPage(need); setD((o: any) => ({ ...o, has_next: rs[rs.length - 1].has_next }));
+        } catch { /* stay put */ } finally { setJumping(''); }
+        i = list.findIndex((x) => letterOf(x) === L);
+      }
+    }
+    if (i >= 0) setTimeout(() => scrollTo(i), 60);
+  };
+
+  const renderRow = ({ item: st, index }: any) => {
     const on = sel.has(st.id);
+    const head = nameCol && (index === 0 || letterOf(rows[index - 1]) !== letterOf(st)) ? letterOf(st) : '';
     const extra = [st.age != null ? `${st.age} yrs` : '', st.stream, st.religion].filter(Boolean);
     const ring = st.gender === 'Female' ? '#f472b6' : st.gender === 'Male' ? '#60a5fa' : C.line;
     return (
+      <View>
+      {head ? (
+        <Text style={{ marginHorizontal: 20, marginTop: index === 0 ? 0 : 8, marginBottom: 6, color: C.brand, fontFamily: F.head, fontSize: 15, letterSpacing: 0.5 }}
+          accessibilityRole="header">{head}</Text>
+      ) : null}
       <Pressable onPress={() => (selecting ? toggle(st.id) : navigation.push('Student', { id: st.id, name: st.name }))}
         onLongPress={() => { setSelecting(true); toggle(st.id); }} delayLongPress={300}
         accessibilityRole="button" accessibilityLabel={`${st.name}, ${st.current_class || 'not in a class'}`}
-        style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 16, marginBottom: 8, padding: 12, borderRadius: 20,
+        style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', marginLeft: 16, marginRight: showRail ? 34 : 16, marginBottom: 8, padding: 12, borderRadius: 20,
           backgroundColor: on ? C.soft : C.card, borderWidth: 1, borderColor: on ? C.brand : C.line }, pressed && { opacity: 0.75 }]}>
         {selecting ? <Icon name={on ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
         <View style={{ padding: 2, borderRadius: 30, borderWidth: 2, borderColor: ring }}>
@@ -287,6 +334,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
           </Pressable>
         ) : !selecting ? <Icon name="chevron-forward" size={16} color={C.faint} /> : null}
       </Pressable>
+      </View>
     );
   };
 
@@ -321,7 +369,13 @@ export default function StudentsListScreen({ navigation, route }: any) {
 
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
-      <FlatList data={rows} keyExtractor={(x) => String(x.id)} renderItem={renderRow} ListHeaderComponent={header}
+      <FlatList ref={listRef} data={rows} keyExtractor={(x) => String(x.id)} renderItem={renderRow} ListHeaderComponent={header}
+        scrollEventThrottle={100}
+        onScroll={(e) => { const past = e.nativeEvent.contentOffset.y > headH.current - 60; if (past !== pastHead) setPastHead(past); }}
+        onScrollToIndexFailed={(info) => {
+          listRef.current?.scrollToOffset({ offset: info.averageItemLength * info.index, animated: false });
+          setTimeout(() => scrollTo(info.index), 120);
+        }}
         keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: selecting ? 120 : 100 }}
         refreshControl={<RefreshControl refreshing={loading && !!d} onRefresh={() => load(query, 1)} colors={[C.brand]} tintColor={C.brand} />}
         onEndReachedThreshold={0.4} onEndReached={() => { if (d?.has_next && !more && !loading) load(query, page + 1); }}
@@ -349,6 +403,20 @@ export default function StudentsListScreen({ navigation, route }: any) {
             <Text style={{ color: C.muted, fontSize: 12 }}>{ids.length ? 'Tap Actions to work on them' : 'Tap students to select them'}</Text>
           </View>
           <Button title="Actions" icon="flash-outline" disabled={!ids.length} onPress={() => setBulkOpen(true)} style={{ paddingHorizontal: 18 }} />
+        </View>
+      ) : null}
+
+      {showRail && pastHead ? (
+        <View pointerEvents="box-none" style={{ position: 'absolute', right: 2, top: 0, bottom: selecting ? 120 : 90, justifyContent: 'center' }}>
+          <View style={{ backgroundColor: C.card, borderRadius: 14, paddingVertical: 6, paddingHorizontal: 2, borderWidth: 1, borderColor: C.line, opacity: 0.94 }}>
+            {rail.map((L) => (
+              <Pressable key={L} onPress={() => jump(L)} hitSlop={{ left: 14, right: 6 }} accessibilityLabel={`Jump to ${L}`}
+                style={{ width: 22, height: rail.length > 20 ? 17 : 21, alignItems: 'center', justifyContent: 'center' }}>
+                {jumping === L ? <ActivityIndicator size="small" color={C.brand} style={{ transform: [{ scale: 0.6 }] }} />
+                  : <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: 11 }}>{L}</Text>}
+              </Pressable>
+            ))}
+          </View>
         </View>
       ) : null}
 

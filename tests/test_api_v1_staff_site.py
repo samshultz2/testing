@@ -1740,3 +1740,49 @@ def test_home_pulse_week_attendance_and_attention(client, school, app):
                 elif row:
                     db.session.delete(row)
             db.session.commit()
+
+
+def test_home_pulse_library_and_applicants(client, school, app):
+    """More 'needs your attention' items: overdue library books and applicants
+    waiting, each only with access to the website page it comes from."""
+    from datetime import timedelta
+    with app.app_context():
+        from models import db
+        from models.models_library import Book, BookLoan
+        from models.models_admissions import Applicant
+        from utils import timeutil
+        today = timeutil.now().date()
+        b = Book(title='Pulse overdue book', copies_total=1, copies_available=0)
+        db.session.add(b); db.session.flush()
+        ln = BookLoan(book_id=b.id, student_id=school['kid'], borrowed_date=today - timedelta(days=20),
+                      due_date=today - timedelta(days=5), status='Borrowed')
+        ap = Applicant(first_name='Pulse', surname='Applicant', status='Applied')
+        db.session.add_all([ln, ap]); db.session.commit()
+        ids = (b.id, ln.id, ap.id)
+    try:
+        d = client.get('/api/v1/staff/home/pulse', headers=_hdr(client, 'sapp_admin')).get_json()
+        got = {a['key']: a for a in d['attention']}
+        assert got['library']['count'] >= 1 and got['library']['screen'] == 'LibLoans'
+        assert got['library']['params']['url'].startswith('/library/loans')
+        assert got['applicants']['count'] >= 1 and got['applicants']['screen'] == 'AdmApplicants'
+        d = client.get('/api/v1/staff/home/pulse', headers=_hdr(client, 'sapp_clerk')).get_json()
+        assert not {'library', 'applicants'} & {a['key'] for a in d['attention']}
+    finally:
+        with app.app_context():
+            from models import db
+            from models.models_library import Book, BookLoan
+            from models.models_admissions import Applicant
+            db.session.query(BookLoan).filter_by(id=ids[1]).delete()
+            db.session.query(Book).filter_by(id=ids[0]).delete()
+            db.session.query(Applicant).filter_by(id=ids[2]).delete()
+            db.session.commit()
+
+
+def test_students_list_letter_counts_for_the_a_to_z_rail(client, school):
+    h = _hdr(client, 'sapp_admin')
+    d = client.get('/api/v1/staff/site/api/students?letters=1&sort=surname&order=asc', headers=h).get_json()
+    assert d['letters'] and sum(d['letters'].values()) == d['total']
+    assert all(len(k) == 1 for k in d['letters'])
+    # only asked for on page one of a name sort
+    assert client.get('/api/v1/staff/site/api/students?letters=1&sort=student_id', headers=h).get_json()['letters'] is None
+    assert client.get('/api/v1/staff/site/api/students?sort=surname', headers=h).get_json()['letters'] is None
