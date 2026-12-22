@@ -321,6 +321,14 @@ def _handle_bank_ai_answers_batch(job, **params):
     return run_job(job, **params)
 
 
+@register('bank_calc_explain')
+def _handle_bank_calc_explain(job, **params):
+    """Rewrite calculation explanations in the Mock JAMB bank through Claude's
+    Message Batches API, in steps (see utils.calc_explain.run_job)."""
+    from utils.calc_explain import run_job
+    return run_job(job, **params)
+
+
 @register('bank_harvest')
 def _handle_bank_harvest(job, **_):
     """Download questions from myschool.ng in the background (see

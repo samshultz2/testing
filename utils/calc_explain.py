@@ -1,0 +1,459 @@
+"""Rewrite "Why the answer is correct" for calculation questions in the Mock
+JAMB bank, in one fixed layout:
+
+    Formula:   v = u + at
+    Where:     • v = final velocity (m/s) • u = initial velocity ...
+    Given:     • u = 5 m/s • a = 2 m/s² • t = 4 s
+    Find:      v
+    Solution:  v = 5 + 2 × 4
+               v = 13 m/s
+    Answer:    13 m/s
+
+(a worked answer that needs two formulas gets one such block per formula,
+"Step 1", "Step 2", in order).
+
+Which questions: objective bank questions in a calculation subject (Physics,
+Mathematics, Chemistry, Economics, Accounting and their variants) that the AI
+answer check agreed with ("agree", or "kept" after a person confirmed the
+key), with no open report. The AI decides per question whether it is a
+calculation at all; ones that aren't are remembered and left alone. One
+rewritten in this layout already is not sent again.
+
+Safety, the same as the answer check: the AI solves each question without
+seeing the key. Only when it lands on the key, sure of itself, is the
+explanation replaced (whoever wrote the old one). A sure, different answer
+files a "The marked answer is wrong" report for a person to check and leaves
+the explanation alone; an unsure one changes nothing. Option letters are never
+written: students see the options shuffled.
+
+Runs in the background through Anthropic's Message Batches API (half price,
+results usually within the hour), one run per subject at a time, driven by
+the jobs worker. Only question content is sent: no student or staff data.
+"""
+from __future__ import annotations
+
+import json
+import re
+
+MAX_QUESTIONS = 5000
+_ACTIVE = ('queued', 'writing', 'saving')
+_MAX_POLLS = 2000
+_SUBJECTS = re.compile(r'physics|math|chemistry|economics|account', re.I)
+MARK = '[b]Find:[/b]'          # every rewritten explanation has it (see render)
+
+
+# ---- which questions --------------------------------------------------------
+def subject_ok(subject):
+    return bool(subject is not None and _SUBJECTS.search(subject.name or ''))
+
+
+def _skip_key(subject_id):
+    return f'mock_calc_explain_not_calc_{int(subject_id)}'
+
+
+def not_calc_ids(subject_id):
+    from models import SchoolSettings
+    try:
+        v = SchoolSettings.get(_skip_key(subject_id))
+    except Exception:
+        return set()
+    return {int(x) for x in v} if isinstance(v, list) else set()
+
+
+def _remember_not_calc(subject_id, ids):
+    from models import SchoolSettings
+    if not ids:
+        return
+    have = not_calc_ids(subject_id) | {int(i) for i in ids}
+    SchoolSettings.set(_skip_key(subject_id), sorted(have), 'json',
+                       'Bank questions the AI found are not calculations (skipped by the explanation rewrite)')
+
+
+def eligible_query(subject_id, redo=False):
+    """Bank questions of the subject the rewrite would send. ``redo`` also
+    takes ones already in the new layout and ones found not to be calculations."""
+    from models import db, MockJAMBQuestion, QuestionReport
+    open_reported = db.session.query(QuestionReport.question_id).filter(QuestionReport.status == 'open')
+    q = MockJAMBQuestion.query.filter(
+        MockJAMBQuestion.subject_id == subject_id,
+        MockJAMBQuestion.mock_exam_id.is_(None),
+        (MockJAMBQuestion.question_type.is_(None)) | (MockJAMBQuestion.question_type == 'objective'),
+        (MockJAMBQuestion.section.is_(None)) | (MockJAMBQuestion.section != 'novel'),
+        MockJAMBQuestion.ai_answer_check.in_(('agree', 'kept')),
+        ~MockJAMBQuestion.id.in_(open_reported))
+    if not redo:
+        q = q.filter((MockJAMBQuestion.explanation.is_(None))
+                     | (~MockJAMBQuestion.explanation.contains(MARK)))
+        skip = not_calc_ids(subject_id)
+        if skip:
+            q = q.filter(~MockJAMBQuestion.id.in_(list(skip)))
+    return q
+
+
+def eligible_ids(subject_id, redo=False):
+    from models import MockJAMBQuestion
+    from utils.answer_ai import skip_reason
+    rows = eligible_query(subject_id, redo).order_by(MockJAMBQuestion.id).all()
+    return [q.id for q in rows if not skip_reason(q)]
+
+
+# ---- asking -----------------------------------------------------------------
+def instructions(subject, body):
+    return '\n\n'.join([
+        f"You are writing worked solutions for a {body} {subject} past-question bank used by Nigerian "
+        "secondary-school students. You get ONE objective question with its options.",
+        "First decide whether it is a CALCULATION question: one whose answer has to be worked out with "
+        "numbers or algebra (using a formula, an equation or arithmetic). Questions answered by recalling "
+        "a fact, a definition, a law in words or reading a statement are NOT calculations.",
+        "Then solve it yourself carefully and pick the correct option. You are not shown the answer key "
+        "on purpose: solve it independently. If the answer depends on something you were not given (a "
+        "figure you can't see, a missing table), set \"answer\" to \"\" and \"confident\" to false. Set "
+        "\"confident\" to true only when you are sure.",
+        "For a calculation, lay the working out as one or more PARTS, one per formula, in the order "
+        "they are used (most questions need one part; use two or more only when a first result feeds a "
+        "second formula, and then list that result under \"given\" of the later part). Each part has:\n"
+        "- \"name\": the formula's usual name in a few words (e.g. \"Equation of motion\", \"Ohm's law\"), "
+        "or \"\".\n"
+        "- \"formula\": the formula in symbols, BEFORE any numbers are put in (e.g. v = u + at). If no "
+        "standard formula applies (plain arithmetic), \"\".\n"
+        "- \"where\": EVERY symbol in the formula with what it stands for and its usual unit (\"\" if "
+        "none), e.g. {\"symbol\": \"v\", \"meaning\": \"final velocity\", \"unit\": \"m/s\"}. Empty when "
+        "there is no formula.\n"
+        "- \"given\": the value of each known quantity, from the question (or a standard constant, "
+        "saying so in \"note\", e.g. g = 10 m/s², \"standard value\"), with its unit, e.g. "
+        "{\"symbol\": \"u\", \"value\": \"5\\\\ \\\\text{m/s}\", \"note\": \"\"}. Convert units first "
+        "where needed and show the converted value.\n"
+        "- \"find\": the symbol of the quantity being worked out in this part (e.g. \"v\").\n"
+        "- \"working\": the lines of working, one per line: first rearrange the formula for the unknown "
+        "if needed, then substitute the values, then each arithmetic step, ending with the unknown = "
+        "the result and its unit. Show every step a student needs; don't skip steps.",
+        "Write formula, symbols, values and working lines as LaTeX WITHOUT any delimiters (no \\\\( \\\\), "
+        "no $): e.g. \"v = u + at\", \"\\\\frac{1}{2}mv^{2}\", \"9.8\\\\ \\\\text{m/s}^{2}\". Use "
+        "\\\\times for multiplication. Meanings and notes are plain words.",
+        "\"answer_text\": the final answer itself as the student would see it among the options (e.g. "
+        "\"13 m/s\"), LaTeX allowed inside \\\\( \\\\). \"mistake\": optionally one short sentence on the "
+        "slip behind the most tempting wrong option, by its value, else \"\".",
+        "Students see the options in a shuffled order, so NEVER mention an option letter (no \"A\", "
+        "\"option C\", \"(b)\") anywhere except the \"answer\" field.",
+        "For a question that is NOT a calculation, still give \"answer\" and \"confident\", set "
+        "\"calculation\" to false and leave \"parts\" empty.",
+        'Reply with ONLY one JSON object: {"id": <id>, "calculation": true or false, "answer": "<letter '
+        'or empty>", "confident": true or false, "parts": [{"name": "", "formula": "", "where": [], '
+        '"given": [], "find": "", "working": []}], "answer_text": "", "mistake": ""}',
+    ])
+
+
+def build_requests(questions, subject, body, model):
+    from utils.ai_tag_params import thinks
+    from utils.answer_ai import _item
+    from utils.study_work import _image_block
+    system = [{'type': 'text', 'text': instructions(subject, body), 'cache_control': {'type': 'ephemeral'}}]
+    reqs = []
+    for q in questions:
+        content = []
+        img = _image_block(q.image_url or (q.passage.image_url if q.passage is not None else None))
+        if img:
+            content.append({'type': 'text', 'text': f'Figure for question id {q.id}:'})
+            content.append(img)
+        content.append({'type': 'text', 'text': 'Question:\n' + json.dumps(_item(q), ensure_ascii=False)})
+        params = {'model': model, 'max_tokens': 2500, 'system': system,
+                  'messages': [{'role': 'user', 'content': content}]}
+        if thinks(model):
+            # careful working: give the thinking room, capped for a plain request
+            params['max_tokens'] = 16000
+            params['output_config'] = {'effort': 'high'}
+        reqs.append({'custom_id': f'q{q.id}', 'params': params})
+    return reqs
+
+
+def parse(text):
+    """The reply object from a model's text, or None."""
+    m = re.search(r'\{.*\}', text or '', re.S)
+    if not m:
+        return None
+    try:
+        x = json.loads(m.group(0))
+    except ValueError:
+        return None
+    return x if isinstance(x, dict) else None
+
+
+# ---- the layout ---------------------------------------------------------------
+_DELIMS = re.compile(r'\\\(|\\\)|\\\[|\\\]|\$')
+_MARKS = re.compile(r'\[/?(?:b|u|i|ul|ol|br|\*)\]')
+
+
+def _tex(s):
+    """A LaTeX piece for \\( … \\): no delimiters or bank marks of its own."""
+    s = _MARKS.sub('', _DELIMS.sub('', str(s or ''))).strip()
+    return s
+
+
+def _words(s):
+    return _MARKS.sub('', str(s or '')).replace('\n', ' ').strip()
+
+
+def _m(s):
+    t = _tex(s)
+    return f'\\({t}\\)' if t else ''
+
+
+def render(r):
+    """The explanation text in the bank's marks ([b], [ul][*], [br], \\( \\)),
+    or '' when the reply can't fill the layout."""
+    parts = [p for p in (r.get('parts') or []) if isinstance(p, dict)]
+    parts = [p for p in parts if [w for w in (p.get('working') or []) if _tex(w)] and _tex(p.get('find'))]
+    if not parts:
+        return ''
+    out = []
+    many = len(parts) > 1
+    for i, p in enumerate(parts, 1):
+        name = _words(p.get('name'))
+        if many:
+            out.append(f"[b]Step {i}{': ' + name if name else ''}[/b]")
+        formula = _tex(p.get('formula'))
+        if formula:
+            out.append(f"[b]Formula{' (' + name + ')' if name and not many else ''}:[/b] {_m(formula)}")
+            where = []
+            for w in p.get('where') or []:
+                if isinstance(w, dict) and _tex(w.get('symbol')) and _words(w.get('meaning')):
+                    unit = _words(w.get('unit'))
+                    where.append(f"[*]{_m(w['symbol'])} = {_words(w['meaning'])}{f' (in {unit})' if unit else ''}")
+            if where:
+                out.append('[b]Where:[/b][ul]' + ''.join(where) + '[/ul]')
+        given = []
+        for g in p.get('given') or []:
+            if isinstance(g, dict) and _tex(g.get('symbol')) and _tex(g.get('value')):
+                note = _words(g.get('note'))
+                given.append(f"[*]{_m(_tex(g['symbol']) + ' = ' + _tex(g['value']))}{f' ({note})' if note else ''}")
+        if given:
+            out.append('[b]Given:[/b][ul]' + ''.join(given) + '[/ul]')
+        out.append(f"{MARK} {_m(p.get('find'))}")
+        lines = [_m(w) for w in p.get('working') or [] if _tex(w)]
+        out.append('[b]Solution:[/b][br]' + '[br]'.join(lines))
+    ans = str(r.get('answer_text') or '').strip()
+    ans = _MARKS.sub('', ans)
+    if not ans:
+        return ''
+    out.append(f'[b]Answer:[/b] {ans}')
+    mistake = _words(r.get('mistake'))
+    if mistake:
+        out.append(f'[b]Watch out:[/b] {mistake}')
+    text = ''
+    for piece in out:              # a list is a block of its own: no extra break after it
+        if text and not text.endswith('[/ul]'):
+            text += '[br]'
+        text += piece
+    return text[:6000]
+
+
+_LETTER = re.compile(r'\b[Oo]ptions?\s+\(?[A-E]\b|\b[Aa]nswer is\s+\(?[A-E]\)?(?:[.,;]|$)|\b[A-E]\s+is (?:the )?correct')
+_MATH = re.compile(r'\\\(.*?\\\)', re.S)
+
+
+def apply(questions, replies, res):
+    """Settle each question from its reply (see the module docstring)."""
+    from models import db, local_now
+    from utils import answer_ai
+    now = local_now()
+    not_calc = {}
+    for q in questions:
+        r = replies.get(q.id)
+        if not r:
+            res['failed'] += 1
+            continue
+        key = answer_ai.key_of(q)
+        valid = {L for L, v in q.options if (v or '').strip()}
+        a = str(r.get('answer') or '').strip().upper()[:1]
+        a = a if a in valid else ''
+        sure = r.get('confident') is True
+        if a and sure and a != key:
+            q.ai_answer_check, q.ai_answer, q.ai_checked_at = 'differ', a, now
+            answer_ai._report(q, f'AI answer check: while rewriting the explanation it worked out {a}, '
+                                 f'not {key or "?"}. Explanation left as it was.')
+            res['reported'] += 1
+            continue
+        if r.get('calculation') is not True:
+            if r.get('calculation') is False:
+                not_calc.setdefault(q.subject_id, []).append(q.id)
+                res['not_calc'] += 1
+            else:
+                res['left'] += 1
+            continue
+        if not (a and sure and a == key):
+            res['left'] += 1
+            continue
+        text = render(r)
+        if not text or _LETTER.search(_MATH.sub(' ', text)):
+            res['left'] += 1
+            continue
+        q.explanation, q.explanation_source, q.ai_checked_at = text, 'ai', now
+        res['rewritten'] += 1
+    for sid, ids in not_calc.items():
+        _remember_not_calc(sid, ids)
+    db.session.flush()
+    return res
+
+
+# ---- the background run --------------------------------------------------------
+def _key(subject_id):
+    return f'mock_calc_explain_run_{int(subject_id)}'
+
+
+def state(subject_id):
+    from models import SchoolSettings
+    try:
+        st = SchoolSettings.get(_key(subject_id))
+    except Exception:
+        return None
+    return st if isinstance(st, dict) else None
+
+
+def _save(subject_id, st):
+    from models import SchoolSettings, local_now
+    st['updated_at'] = local_now().isoformat(timespec='seconds')
+    SchoolSettings.set(_key(subject_id), st, 'json', 'Calculation explanations being rewritten in the background')
+
+
+def running(subject_id):
+    st = state(subject_id)
+    return bool(st and st.get('stage') in _ACTIVE)
+
+
+def start(subject, ids, created_by=None):
+    from models import local_now
+    from utils import jobs
+    ids = list(ids)[:MAX_QUESTIONS]
+    st = {'stage': 'queued', 'subject_id': subject.id, 'subject': subject.name, 'total': len(ids),
+          'done': 0, 'batch_total': 0, 'rewritten': 0, 'not_calc': 0, 'reported': 0, 'left': 0, 'failed': 0,
+          'batch_id': None, 'message': 'Waiting for the background worker…',
+          'started_at': local_now().isoformat(timespec='seconds'), 'by': created_by or ''}
+    _save(subject.id, st)
+    jobs.enqueue('bank_calc_explain', {'subject_id': subject.id, 'ids': ids, 'phase': 'submit'})
+    return state(subject.id)
+
+
+def cancel(subject_id):
+    st = state(subject_id)
+    if not st or st.get('stage') not in _ACTIVE:
+        return st
+    bid = st.get('batch_id')
+    if bid:
+        try:
+            from utils.answer_ai import config
+            ok, cfg = config()
+            if ok:
+                import anthropic
+                anthropic.Anthropic(api_key=cfg['key']).messages.batches.cancel(bid)
+        except Exception:
+            pass
+    st.update(stage='cancelled', message='Stopped. Explanations already rewritten stay.')
+    _save(subject_id, st)
+    return state(subject_id)
+
+
+def read_results(client, batch_id):
+    out = {}
+    for entry in client.messages.batches.results(batch_id):
+        cid = getattr(entry, 'custom_id', '') or ''
+        result = getattr(entry, 'result', None)
+        if not cid.startswith('q') or getattr(result, 'type', None) != 'succeeded':
+            continue
+        try:
+            qid = int(cid[1:])
+        except ValueError:
+            continue
+        msg = getattr(result, 'message', None)
+        if getattr(msg, 'stop_reason', '') == 'refusal':
+            continue
+        text = ''.join(getattr(b, 'text', '') or '' for b in (getattr(msg, 'content', None) or []))
+        x = parse(text)
+        if x is not None:
+            out[qid] = x
+    return out
+
+
+def run_job(job, subject_id=None, ids=(), phase='submit', batch_id=None, attempt=0, **_):
+    """One step: submit -> poll ... -> save. Re-enqueues the next step."""
+    from models import db, Subject, MockJAMBQuestion
+    from utils import jobs
+    from utils import answer_ai
+    from utils.answer_ai_batch import _body, _progress
+    st = state(subject_id)
+    if not st or st.get('stage') == 'cancelled':
+        return {'phase': 'cancelled'}
+    subject = db.session.get(Subject, subject_id)
+    ok, cfg = answer_ai.config()
+    if not ok or subject is None:
+        st.update(stage='failed', message=cfg if not ok else 'Subject not found.')
+        _save(subject_id, st)
+        return {'error': st['message']}
+    import anthropic
+    client = anthropic.Anthropic(api_key=cfg['key'], max_retries=2)
+    params = {'subject_id': subject_id, 'ids': list(ids)}
+
+    if phase == 'submit':
+        rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(list(ids) or [-1])).order_by(MockJAMBQuestion.id).all()
+        send = [q for q in rows if not answer_ai.skip_reason(q)]
+        if not send:
+            st.update(stage='done', message='Nothing to rewrite.')
+            _save(subject_id, st)
+            return {'phase': 'done'}
+        try:
+            bid = client.messages.batches.create(
+                requests=build_requests(send, subject.name, _body(send), cfg['model'])).id
+        except Exception as exc:
+            st.update(stage='failed', message=answer_ai._friendly(exc))
+            _save(subject_id, st)
+            return {'error': st['message']}
+        st.update(stage='writing', batch_id=bid, done=0, batch_total=len(send),
+                  message=f'Sent {len(send)} question(s) to Claude. Results usually come back within the hour.')
+        _save(subject_id, st)
+        jobs.enqueue('bank_calc_explain', {**params, 'ids': [q.id for q in send], 'phase': 'poll',
+                                           'batch_id': bid, 'attempt': 0}, branch_id=job.branch_id)
+        return {'phase': 'submitted', 'batch_id': bid, 'requests': len(send)}
+
+    try:
+        status, done, total = _progress(client, batch_id)
+    except Exception as exc:
+        status, done, total = None, st.get('done', 0), st.get('batch_total', 0)
+        if attempt >= _MAX_POLLS:
+            st.update(stage='failed', message=answer_ai._friendly(exc))
+            _save(subject_id, st)
+            return {'error': st['message']}
+    st.update(done=done, batch_total=total or st.get('batch_total', 0))
+    if status != 'ended':
+        if attempt >= _MAX_POLLS:
+            st.update(stage='failed', message='Claude took too long. Start it again; finished questions are kept.')
+            _save(subject_id, st)
+            return {'phase': 'timeout'}
+        _save(subject_id, st)
+        jobs.enqueue('bank_calc_explain', {**params, 'phase': 'poll', 'batch_id': batch_id,
+                                           'attempt': attempt + 1}, branch_id=job.branch_id)
+        return {'phase': 'processing', 'done': done, 'total': total}
+
+    st.update(stage='saving', message='Saving the explanations…')
+    _save(subject_id, st)
+    replies = read_results(client, batch_id)
+    rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(list(ids) or [-1])).all()
+    res = {'rewritten': 0, 'not_calc': 0, 'reported': 0, 'left': 0, 'failed': 0}
+    apply(rows, replies, res)
+    db.session.commit()
+    for k, v in res.items():
+        st[k] = st.get(k, 0) + v
+    st.update(stage='done', message=summary(st))
+    _save(subject_id, st)
+    return {'phase': 'done', **res}
+
+
+def summary(st):
+    bits = [f"{st.get('rewritten', 0)} explanation(s) rewritten"]
+    if st.get('not_calc'):
+        bits.append(f"{st['not_calc']} not calculations (left alone)")
+    if st.get('reported'):
+        bits.append(f"{st['reported']} reported: the AI got a different answer")
+    if st.get('left'):
+        bits.append(f"{st['left']} left as they were (the AI wasn't sure)")
+    if st.get('failed'):
+        bits.append(f"{st['failed']} didn't come back (run it again)")
+    return 'Done: ' + ', '.join(bits) + '.'

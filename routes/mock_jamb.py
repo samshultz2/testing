@@ -1679,6 +1679,7 @@ def bank():
                            f_type=f_type, has_theory=_has_theory(subject_id),
                            f_ai=f_ai, ai_filters=AI_CHECK_FILTERS,
                            ai_batch=_ai_batch_state(subject_id), ai_batch_ok=_jobs_on(),
+                           calc=calc_info(subject_id),
                            has_passage_sections=any(s['passage'] for s in sections),
                            novel_section=any(s['section'] == 'novel' for s in sections),
                            novel_cards=(_novel_choices()[0] if section == 'novel' else []),
@@ -3212,6 +3213,82 @@ def bank_ai_answers_batch_cancel():
         return jsonify(ok=False, error='Pick a subject first.'), 400
     st = answer_ai_batch.cancel(subject_id)
     return jsonify(ok=True, state=st, message='Background AI check stopped. Finished questions keep their results.')
+
+
+@mock_jamb_bp.route('/bank/calc-explain', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_calc_explain():
+    """Rewrite "Why the answer is correct" for the subject's calculation
+    questions in the Formula / Where / Given / Find / Solution layout, in the
+    background (see utils.calc_explain). ``redo=1`` also redoes ones already
+    rewritten and ones found not to be calculations."""
+    from utils import answer_ai, calc_explain, jobs
+    ok, cfg = answer_ai.config()
+    if not ok:
+        return jsonify(ok=False, error=cfg), 400
+    if not jobs.async_enabled():
+        return jsonify(ok=False, error='This needs the background worker (the edusyncra-jobs service, ASYNC_JOBS=1).'), 400
+    subject_id = request.form.get('subject_id', type=int)
+    subject = db.session.get(Subject, subject_id) if subject_id else None
+    if not subject:
+        return jsonify(ok=False, error='Pick a subject first.'), 400
+    if not calc_explain.subject_ok(subject):
+        return jsonify(ok=False, error='Calculation explanations are for Physics, Mathematics, Chemistry, '
+                                       'Economics and Accounting.'), 400
+    if calc_explain.running(subject_id) or answer_ai_batch_running(subject_id):
+        return jsonify(ok=False, error=f'An AI run on {subject.name} is already going. Wait for it, or stop it first.'), 400
+    ids = calc_explain.eligible_ids(subject_id, redo=request.form.get('redo') == '1')
+    if not ids:
+        return jsonify(ok=False, error='No questions to rewrite: none are checked by the AI, agreed and '
+                                       'unreported, or all are done already.'), 400
+    st = calc_explain.start(subject, ids, created_by=session.get('username'))
+    from utils.audit import log_action
+    log_action('mock_jamb.bank_calc_explain', detail=f'questions={len(ids)}', target_type='subject', target_id=subject_id)
+    return jsonify(ok=True, state=st, message=(
+        f'Rewriting the explanations of {st["total"]} {subject.name} question(s) in the background. You can leave '
+        'this page; results usually come back within the hour.'))
+
+
+def answer_ai_batch_running(subject_id):
+    from utils import answer_ai_batch
+    return answer_ai_batch.running(subject_id)
+
+
+@mock_jamb_bp.route('/bank/calc-explain/status')
+@login_required
+def bank_calc_explain_status():
+    from utils import calc_explain
+    subject_id = request.args.get('subject_id', type=int)
+    return jsonify(calc_info(subject_id))
+
+
+@mock_jamb_bp.route('/bank/calc-explain/cancel', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_calc_explain_cancel():
+    from utils import calc_explain
+    subject_id = request.form.get('subject_id', type=int)
+    if not subject_id:
+        return jsonify(ok=False, error='Pick a subject first.'), 400
+    st = calc_explain.cancel(subject_id)
+    return jsonify(ok=True, state=st, message='Stopped. Explanations already rewritten stay.')
+
+
+def calc_info(subject_id):
+    """For the bank page and the app: whether the subject qualifies, how many
+    questions a run would send, and the latest run."""
+    from utils import calc_explain
+    subject = db.session.get(Subject, subject_id) if subject_id else None
+    if not calc_explain.subject_ok(subject):
+        return {'ok': False}
+    try:
+        n = calc_explain.eligible_query(subject_id).count()
+        st = calc_explain.state(subject_id)
+    except Exception:
+        db.session.rollback()
+        return {'ok': False}
+    return {'ok': True, 'pending': n, 'state': st, 'workers': _jobs_on()}
 
 
 @mock_jamb_bp.route('/bank/ai-answers', methods=['POST'])

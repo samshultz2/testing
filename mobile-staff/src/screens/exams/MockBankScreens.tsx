@@ -406,6 +406,89 @@ const BG_ACTIVE = ['queued', 'checking', 'second', 'saving'];
 const BG_STAGE: Record<string, string> = { queued: 'Waiting for the background worker', checking: 'Claude is checking the questions',
   second: 'Second, careful look', saving: 'Saving the results', done: 'Background check finished', cancelled: 'Background check stopped', failed: 'Background check failed' };
 
+const CALC_ON = ['queued', 'writing', 'saving'];
+const CALC_STAGE: Record<string, string> = { queued: 'Waiting for the background worker', writing: 'Claude is writing the explanations',
+  saving: 'Saving the explanations', done: 'Finished', cancelled: 'Stopped', failed: 'Failed' };
+
+/** Rewrite "Why the answer is correct" of calculation questions: formula, what each symbol means, values, working. */
+function CalcCard({ d, notify, refresh, onReports }: { d: any; notify: (k: any, m: string) => void; refresh: () => void; onReports: () => void }) {
+  const c = d.calc || {};
+  const [st, setSt] = useState<any>(c.state || null);
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const was = useRef('');
+  useEffect(() => { setSt(c.state || null); }, [c.state?.updated_at, d.subject_id]);
+  const on = !!st && CALC_ON.includes(st.stage);
+  useEffect(() => {
+    if (on) was.current = st.stage;
+    else if (was.current && st?.stage === 'done') { was.current = ''; refresh(); }
+    if (!on || !d.subject_id) return;
+    const t = setTimeout(() => {
+      api.site(withQuery(M + '/bank/calc-explain/status', { subject_id: d.subject_id }))
+        .then((r: any) => setSt(r?.state || null)).catch(() => setSt({ ...st }));
+    }, 15000);
+    return () => clearTimeout(t);
+  }, [st, d.subject_id]);
+  const start = async (redo: boolean) => {
+    if (!(await confirm(redo ? 'Redo every explanation?' : `Rewrite up to ${c.pending} explanation${c.pending === 1 ? '' : 's'}?`,
+      redo ? 'Every agreed, unreported question in this subject is sent again, including ones already rewritten and ones found not to be calculations. This uses more AI credit.'
+        : 'Half the AI price, usually done within the hour. You can close the app and come back.', 'Start'))) return;
+    setBusy(true);
+    const r = await act(M + '/bank/calc-explain', { subject_id: d.subject_id || '', redo: redo ? '1' : '' });
+    setBusy(false);
+    if (!r.ok) return notify('error', r.error);
+    setSt(r.state); setOpen(true); notify('success', r.message);
+  };
+  const stop = async () => {
+    if (!(await confirm('Stop rewriting?', 'Explanations already rewritten stay.', 'Stop'))) return;
+    const r = await act(M + '/bank/calc-explain/cancel', { subject_id: d.subject_id || '' });
+    if (r.ok) { setSt(r.state); notify('success', r.message); } else notify('error', r.error);
+  };
+  const tot = st?.batch_total || 0, dn = st?.done || 0;
+  return (
+    <View style={s.card}>
+      <Pressable onPress={() => setOpen(!open)} style={{ flexDirection: 'row', alignItems: 'center' }} accessibilityRole="button">
+        <View style={{ marginRight: 12 }}><IconDot icon="calculator-outline" tone="violet" /></View>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }}>Calculation explanations</Text>
+          <Text style={{ color: C.muted, fontSize: 12.5 }}>{on ? `${CALC_STAGE[st.stage]}${tot ? ` · ${dn} of ${tot}` : ''}…` : c.pending ? `${c.pending} waiting · formula, symbols, values, working` : 'Formula, symbols, values, working'}</Text>
+        </View>
+        <Icon name={open || on ? 'chevron-up' : 'chevron-down'} size={18} color={C.faint} />
+      </Pressable>
+      {open || on ? (
+        <View style={{ marginTop: 10 }}>
+          {!on ? (
+            <>
+              <Text style={{ color: C.slate, lineHeight: 20 }}>
+                {'Rewrites “Why the answer is correct” for calculation questions: the formula, what each symbol stands for, the given values, what we are finding, the working step by step, then the answer.\n\nOnly questions the AI check agreed with, not unsure and not reported. The AI solves each again without the key; the explanation is replaced (a teacher\'s too) only when it gets the same answer. A different answer is reported instead.'}
+              </Text>
+              {c.workers ? (
+                <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
+                  {c.pending ? <Button title={`Rewrite ${c.pending}`} icon="calculator-outline" busy={busy} onPress={() => start(false)} style={{ flex: 1.4, minHeight: 44 }} /> : null}
+                  <Button title="Redo all" icon="refresh" kind="ghost" disabled={busy} onPress={() => start(true)} style={{ flex: 1, minHeight: 44 }} />
+                </View>
+              ) : <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 8 }}>This needs the background worker turned on for this school.</Text>}
+            </>
+          ) : null}
+          {st ? (
+            <View style={{ marginTop: on ? 0 : 12, padding: 12, borderRadius: 14, backgroundColor: C.bg }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Text style={{ flex: 1, fontFamily: F.semi, color: C.ink }}>{CALC_STAGE[st.stage] || st.stage}</Text>
+                {on ? <Button title="Stop" kind="ghost" onPress={stop} style={{ minHeight: 36 }} /> : null}
+              </View>
+              <View style={{ height: 6, borderRadius: 3, backgroundColor: C.line, marginTop: 8, overflow: 'hidden' }}>
+                <View style={{ width: `${on ? (tot ? Math.round((dn / tot) * 100) : 3) : 100}%`, height: 6, borderRadius: 3, backgroundColor: C.brand }} />
+              </View>
+              <Text style={{ color: C.slate, fontSize: 12.5, marginTop: 8, lineHeight: 18 }}>{st.message}</Text>
+              {!on && st.reported ? <Button title="See the reports" icon="flag-outline" kind="soft" onPress={onReports} style={{ marginTop: 10, minHeight: 40 }} /> : null}
+            </View>
+          ) : null}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
 export function MockBankScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || M + '/bank');
   useRefocus(navigation, p.refresh);
@@ -775,6 +858,7 @@ export function MockBankScreen({ navigation, route }: any) {
                   <Button title={`Delete all ${d.filtered_total}`} icon="trash" kind="danger" onPress={delMatching} style={{ minHeight: 38 }} />
                 </View>
               ) : null}
+              {canEdit && d.calc?.ok ? <CalcCard d={d} notify={notify} refresh={p.refresh} onReports={() => navigation.navigate('MockReports', { url: M + '/bank/reports' })} /> : null}
               {canEdit && all.length ? (
                 <View style={[s.card, { borderWidth: 1, borderColor: tbd('#c7d2fe') }]}>
                   <Pressable onPress={() => setAiOpen(!aiOpen)} style={{ flexDirection: 'row', alignItems: 'center' }}>

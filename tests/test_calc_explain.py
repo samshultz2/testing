@@ -1,0 +1,175 @@
+"""Calculation explanations: only agreed, unreported calculation-subject
+questions are sent; a blind answer matching the key rewrites the explanation
+(a teacher's too) in the Formula / Where / Given / Find / Solution layout; a
+sure different answer is reported and the explanation kept; non-calculations
+are remembered and left alone; option letters never get written."""
+import json
+import uuid
+from types import SimpleNamespace as NS
+
+from tests.test_mock_figures import _admin, _csrf, _q
+
+
+def _seed(app, name='Physics'):
+    from models import db, Subject, QuestionReport
+    with app.app_context():
+        s = Subject(name=f'{name} {uuid.uuid4().hex[:5]}', is_active=True)
+        db.session.add(s); db.session.flush()
+        rows = {}
+        for k, check in [('calc', 'agree'), ('teacher', 'agree'), ('notcalc', 'agree'), ('differ', 'kept'),
+                         ('letter', 'agree'), ('unsure', 'unsure'), ('unchecked', None), ('reported', 'agree')]:
+            q = _q(s.id, f'{k}: a car starts at 5 m/s and accelerates at 2 m/s^2 for 4 s. Final speed?')
+            q.option_a, q.option_b, q.option_c, q.option_d = '13 m/s', '8 m/s', '20 m/s', '10 m/s'
+            q.ai_answer_check = check
+            if k == 'teacher':
+                q.explanation, q.explanation_source = 'Use v = u + at.', 'staff'
+            db.session.add(q); db.session.flush()
+            rows[k] = q.id
+        db.session.add(QuestionReport(question_id=rows['reported'], student_id=None, reason='typo', note='x', status='open'))
+        db.session.commit()
+        return s.id, rows
+
+
+PART = {'name': 'Equation of motion', 'formula': 'v = u + at',
+        'where': [{'symbol': 'v', 'meaning': 'final velocity', 'unit': 'm/s'},
+                  {'symbol': 'u', 'meaning': 'initial velocity', 'unit': 'm/s'},
+                  {'symbol': 'a', 'meaning': 'acceleration', 'unit': 'm/s²'},
+                  {'symbol': 't', 'meaning': 'time', 'unit': 's'}],
+        'given': [{'symbol': 'u', 'value': '5\\ \\text{m/s}', 'note': ''},
+                  {'symbol': 'a', 'value': '2\\ \\text{m/s}^{2}', 'note': ''},
+                  {'symbol': 't', 'value': '4\\ \\text{s}', 'note': ''}],
+        'find': 'v', 'working': ['v = 5 + 2 \\times 4', 'v = 5 + 8', 'v = 13\\ \\text{m/s}']}
+
+
+def _reply(kind):
+    if kind == 'notcalc':
+        return {'calculation': False, 'answer': 'A', 'confident': True, 'parts': []}
+    if kind == 'differ':
+        return {'calculation': True, 'answer': 'C', 'confident': True, 'parts': [PART], 'answer_text': '20 m/s'}
+    r = {'calculation': True, 'answer': 'A', 'confident': True, 'parts': [PART], 'answer_text': '13 m/s',
+         'mistake': 'Adding 2 and 4 first gives 11, not 13.'}
+    if kind == 'letter':
+        r['answer_text'] = '13 m/s, so option A is the one'
+    return r
+
+
+class _Batches:
+    def __init__(self, kinds):
+        self.kinds, self.made = kinds, []
+
+    def create(self, requests):
+        self.made.append(requests)
+        return NS(id='c%d' % len(self.made))
+
+    def retrieve(self, bid):
+        n = len(self.made[-1])
+        return NS(processing_status='ended', request_counts=NS(processing=0, succeeded=n, errored=0, canceled=0, expired=0))
+
+    def results(self, bid):
+        for r in self.made[int(bid[1:]) - 1]:
+            qid = int(r['custom_id'][1:])
+            text = json.dumps({'id': qid, **_reply(self.kinds[qid])})
+            yield NS(custom_id=r['custom_id'], result=NS(type='succeeded', message=NS(
+                stop_reason='end_turn', content=[NS(type='text', text='Here:\n' + text)])))
+
+    def cancel(self, bid):
+        pass
+
+
+def _setup(monkeypatch, kinds):
+    import anthropic
+    from utils import answer_ai, jobs
+    monkeypatch.setattr(answer_ai, 'config', lambda: (True, {'key': 'k', 'model': 'm'}))
+    b = _Batches(kinds)
+    monkeypatch.setattr(anthropic, 'Anthropic', lambda **kw: NS(messages=NS(batches=b)))
+    queue = []
+    monkeypatch.setattr(jobs, 'enqueue', lambda kind, params, branch_id=None: queue.append((kind, params)))
+    monkeypatch.setattr(jobs, 'async_enabled', lambda app=None: True)
+    return b, queue
+
+
+def _drain(app, queue):
+    from utils.calc_explain import run_job
+    with app.app_context():
+        while queue:
+            kind, params = queue.pop(0)
+            assert kind == 'bank_calc_explain'
+            run_job(NS(branch_id=None), **params)
+
+
+def test_render_layout_and_html():
+    from utils.calc_explain import render
+    from utils.mathtext import question_html
+    t = render(_reply('calc'))
+    assert t.startswith('[b]Formula (Equation of motion):[/b] \\(v = u + at\\)')
+    assert '[b]Where:[/b][ul][*]\\(v\\) = final velocity (in m/s)' in t
+    assert '[b]Given:[/b][ul][*]\\(u = 5\\ \\text{m/s}\\)' in t
+    assert '[b]Find:[/b] \\(v\\)' in t and '[b]Solution:[/b][br]\\(v = 5 + 2 \\times 4\\)[br]' in t
+    assert t.endswith('[b]Answer:[/b] 13 m/s[br][b]Watch out:[/b] Adding 2 and 4 first gives 11, not 13.')
+    html = str(question_html(t))
+    assert '<ul' in html and '<li>' in html and '[*]' not in html and '<b>Find:</b>' in html
+    # two formulas: numbered steps
+    two = render({**_reply('calc'), 'parts': [PART, {**PART, 'name': 'Kinetic energy'}]})
+    assert '[b]Step 1: Equation of motion[/b]' in two and '[b]Step 2: Kinetic energy[/b]' in two
+    # nothing to lay out: nothing written
+    assert render({'parts': [{'formula': 'x', 'working': []}], 'answer_text': '1'}) == ''
+
+
+def test_only_agreed_unreported_questions_are_sent_and_settled(app, monkeypatch):
+    from models import db, MockJAMBQuestion, QuestionReport
+    from utils import calc_explain
+    sid, rows = _seed(app)
+    kinds = {v: k for k, v in rows.items()}
+    b, queue = _setup(monkeypatch, kinds)
+    c = _admin(app)
+    j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, '_csrf_token': _csrf(c)}).get_json()
+    assert j['ok'], j
+    _drain(app, queue)
+    sent = {int(r['custom_id'][1:]) for r in b.made[0]}
+    assert sent == {rows[k] for k in ('calc', 'teacher', 'notcalc', 'differ', 'letter')}
+    # only question content goes out, and the key is not in it
+    body = json.dumps(b.made[0][0]['params'])
+    assert 'correct_option' not in body and '"A"' not in body.split('options')[0]
+    with app.app_context():
+        get = lambda k: db.session.get(MockJAMBQuestion, rows[k])
+        for k in ('calc', 'teacher'):
+            assert calc_explain.MARK in get(k).explanation and get(k).explanation_source == 'ai'
+        assert get('notcalc').explanation is None
+        assert rows['notcalc'] in calc_explain.not_calc_ids(sid)
+        d = get('differ')
+        assert d.explanation is None and d.ai_answer_check == 'differ' and d.ai_answer == 'C' and d.correct_option == 'A'
+        assert QuestionReport.query.filter_by(question_id=rows['differ'], status='open', reason='wrong_answer').count() == 1
+        assert get('letter').explanation is None          # named an option letter: not written
+        st = calc_explain.state(sid)
+        assert st['stage'] == 'done' and (st['rewritten'], st['not_calc'], st['reported'], st['left']) == (2, 1, 1, 1)
+        # a second run sends nothing already done, reported or found not a calculation
+        assert calc_explain.eligible_ids(sid) == [rows['letter']]
+        assert set(calc_explain.eligible_ids(sid, redo=True)) == {rows[k] for k in ('calc', 'teacher', 'notcalc', 'letter')}
+
+
+def test_non_calculation_subjects_and_bank_page(app, monkeypatch):
+    sid, _ = _seed(app, name='Biology')
+    psid, _ = _seed(app, name='Further Mathematics')
+    _setup(monkeypatch, {})
+    c = _admin(app)
+    j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, '_csrf_token': _csrf(c)}).get_json()
+    assert not j['ok'] and 'Physics' in j['error']
+    assert c.get(f'/mock-jamb/bank/calc-explain/status?subject_id={sid}').get_json() == {'ok': False}
+    s = c.get(f'/mock-jamb/bank/calc-explain/status?subject_id={psid}').get_json()
+    assert s['ok'] and s['pending'] == 5
+    page = c.get(f'/mock-jamb/bank?subject_id={psid}').get_data(as_text=True)
+    assert 'Calculation explanations' in page and 'Rewrite up to 5 explanations' in page
+    assert 'Calculation explanations' not in c.get(f'/mock-jamb/bank?subject_id={sid}').get_data(as_text=True)
+
+
+def test_stop(app, monkeypatch):
+    from utils import calc_explain
+    sid, rows = _seed(app)
+    _, queue = _setup(monkeypatch, {v: k for k, v in rows.items()})
+    c = _admin(app)
+    assert c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, '_csrf_token': _csrf(c)}).get_json()['ok']
+    j = c.post('/mock-jamb/bank/calc-explain/cancel', data={'subject_id': sid, '_csrf_token': _csrf(c)}).get_json()
+    assert j['ok'] and j['state']['stage'] == 'cancelled'
+    _drain(app, queue)
+    with app.app_context():
+        assert calc_explain.state(sid)['stage'] == 'cancelled'
