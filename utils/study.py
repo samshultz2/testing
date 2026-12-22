@@ -291,11 +291,11 @@ def build_set(student, subject_id, mode='practice', n=20, year=None, body=None, 
     return [rows[i] for i in ids if i in rows]
 
 
-def serialize(qs, student, shuffle_options=False, rng=None):
+def serialize(qs, student, shuffle_options=True, rng=None):
     """Questions as the study page needs them (text already made safe HTML).
 
     ``shuffle_options``: list each question's options in a new random order
-    (the novel sets, so students learn the answer, not its letter). Each
+    (on by default, so students learn the answer, not its letter). Each
     option keeps its real letter as its value, so answers are marked and
     saved exactly as before; the page labels options A, B, C... by position."""
     rng = rng or random.Random()

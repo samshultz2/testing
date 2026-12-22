@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -19,6 +19,8 @@ export default function CardsScreen({ navigation, route }: any) {
       why: x.explain, why_ai: !!(x as any).explain_ai, topic: x.topic, image: x.image, box: 0 })) };
   });
   const [i, setI] = useState(0);
+  // each card's options in a random order (kept while it's on screen), labelled A, B, C… by position
+  const orders = useRef<Record<string, [string, string][]>>({});
   useEffect(() => {
     navigation.setOptions({ headerRight: data?.calculator ? () => <CalcButton onPress={() => navigation.navigate('Calculator')} /> : undefined });
   }, [data, navigation]);
@@ -40,9 +42,12 @@ export default function CardsScreen({ navigation, route }: any) {
     );
   }
   const c = cards[i];
+  const opts: [string, string][] = c.options && c.options.length
+    ? (orders.current[c.id] = orders.current[c.id] || mix([...c.options])) : [];
+  const pos = (L: string | null) => { const n = opts.findIndex(([k]) => k === L); return n < 0 ? (L || '') : 'ABCDEFGH'.charAt(n); };
   // After answering: the explanation, or the right answer when there is none yet.
   const whyHtml = (x: any, pick: string | null) => {
-    const right = x.correct ? `<b>Answer: ${x.correct}</b>${pick && pick !== x.correct ? ` (you picked ${pick})` : pick ? ' ✓' : ''}` : '';
+    const right = x.correct ? `<b>Answer: ${pos(x.correct)}</b>${pick && pick !== x.correct ? ` (you picked ${pos(pick)})` : pick ? ' ✓' : ''}` : '';
     if (x.why) return `${right}<br><br><b>Why:</b> ${x.why}`;
     return `${right}<br><br><span style="color:#64748b">No explanation has been added for this question yet.</span>`;
   };
@@ -54,7 +59,7 @@ export default function CardsScreen({ navigation, route }: any) {
   const hasOptions = c.options && c.options.length;
   const front = { num: `${i + 1} of ${cards.length}${c.topic ? ' · ' + c.topic : ''}`, html: c.front, image: c.image || null,
     selected: picked, locked: flipped,
-    options: hasOptions ? c.options.map(([L, h]: [string, string]) => ({ key: L, label: L, html: h,
+    options: hasOptions ? opts.map(([L, h], n) => ({ key: L, label: 'ABCDEFGH'.charAt(n), html: h,
       state: flipped ? (L === c.correct ? 'right' : L === picked ? 'wrong' : null) : null })) : [],
     extra: flipped ? (hasOptions ? whyHtml(c, picked) : c.back) : '' };
   return (
@@ -71,4 +76,9 @@ export default function CardsScreen({ navigation, route }: any) {
       </View>
     </View>
   );
+}
+
+function mix<T>(a: T[]) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
 }

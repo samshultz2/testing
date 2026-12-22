@@ -116,16 +116,24 @@
   function meta(c) {
     return '<div class="fc-meta"><span class="src-' + c.source + '">' + (LABEL[c.source] || 'Card') + '</span>' + (c.topic ? '<span>' + esc(c.topic) + '</span>' : '') + '</div>';
   }
+  // Options in a random order per card, labelled A, B, C... by position (each keeps
+  // its real letter for marking), so students learn the answer, not its letter.
+  function mix(c) {
+    if (c._mixed || !c.options || c.options.length < 2) return;
+    for (var k = c.options.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = c.options[k]; c.options[k] = c.options[j]; c.options[j] = t; }
+    c._mixed = true;
+  }
+  function pos(c, L) { for (var n = 0; n < c.options.length; n++) if (c.options[n][0] === L) return 'ABCDEFGH'.charAt(n); return L; }
   function opts(c, onBack) {
     if (!c.options.length) return '';
-    return '<div class="fc-opts">' + c.options.map(function (o) {
+    return '<div class="fc-opts">' + c.options.map(function (o, n) {
       var cls = '';
       if (onBack) cls = o[0] === c.correct ? ' ok' : (o[0] === picked ? ' no' : '');
-      return '<' + (onBack ? 'div' : 'button type="button" data-opt="' + o[0] + '"') + ' class="fc-opt' + cls + '"><span class="l">' + o[0] + '</span><span>' + o[1] + '</span></' + (onBack ? 'div' : 'button') + '>';
+      return '<' + (onBack ? 'div' : 'button type="button" data-opt="' + o[0] + '"') + ' class="fc-opt' + cls + '"><span class="l">' + 'ABCDEFGH'.charAt(n) + '</span><span>' + o[1] + '</span></' + (onBack ? 'div' : 'button') + '>';
     }).join('') + '</div>';
   }
   function show() {
-    var c = cards[i]; picked = null; flipped = false;
+    var c = cards[i]; picked = null; flipped = false; mix(c);
     card.classList.remove('flipped');
     front.innerHTML = meta(c) + '<div class="fc-q">' + c.front + '</div>' + (c.image ? '<img class="fc-img" src="' + esc(c.image) + '" alt="Figure" loading="lazy" referrerpolicy="no-referrer">' : '') + opts(c, false)
       + '<div class="fc-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> ' + (c.options.length ? 'Pick an answer, or tap the card to see it' : 'Tap to turn the card over') + '</div>';
@@ -144,9 +152,9 @@
     flipped = true;
     var verdict = '';
     if (c.options.length) {
-      verdict = picked == null ? '<p class="fc-verdict nt"><i class="fas fa-eye"></i> The answer is ' + esc(c.correct) + '</p>'
-        : picked === c.correct ? '<p class="fc-verdict ok"><i class="fas fa-circle-check"></i> Right — ' + esc(c.correct) + '</p>'
-        : '<p class="fc-verdict no"><i class="fas fa-circle-xmark"></i> You chose ' + esc(picked) + ' — the answer is ' + esc(c.correct) + '</p>';
+      verdict = picked == null ? '<p class="fc-verdict nt"><i class="fas fa-eye"></i> The answer is ' + esc(pos(c, c.correct)) + '</p>'
+        : picked === c.correct ? '<p class="fc-verdict ok"><i class="fas fa-circle-check"></i> Right — ' + esc(pos(c, c.correct)) + '</p>'
+        : '<p class="fc-verdict no"><i class="fas fa-circle-xmark"></i> You chose ' + esc(pos(c, picked)) + ' — the answer is ' + esc(pos(c, c.correct)) + '</p>';
     }
     back.innerHTML = meta(c) + (c.options.length
         ? verdict + '<div class="fc-q" style="font-size:.95rem;color:#475569">' + c.front + '</div>' + opts(c, true) + (c.why ? '<div class="fc-why"><b>Why:</b> ' + c.why + '' + '</div>' : '<div class="fc-why" style="color:#64748b">No explanation has been added for this question yet.</div>')

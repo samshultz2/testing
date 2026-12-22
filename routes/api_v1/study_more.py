@@ -23,7 +23,7 @@ def _abs(url):
     return url or ''
 
 
-def _items_for(qs, shuffle_options=False, **extra):
+def _items_for(qs, shuffle_options=True, **extra):
     from utils import study
     out = {'items': plain(_abs_items(study.serialize(qs, g.api_student, shuffle_options=shuffle_options)))}
     out.update(extra)

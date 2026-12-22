@@ -421,9 +421,11 @@ def test_novel_options_are_shuffled_but_marked_on_their_real_letter(app, novel):
         orders = {tuple(o[0] for o in study.serialize([q], st, shuffle_options=True, rng=random.Random(s))[0]['options'])
                   for s in range(30)}
         plain = study.serialize([q], st)[0]
+        fixed = study.serialize([q], st, shuffle_options=False)[0]
+    assert [o[0] for o in fixed['options']] == ['A', 'B', 'C', 'D']
     assert len(orders) > 1                                       # the order changes from set to set
     assert all(sorted(o) == ['A', 'B', 'C', 'D'] for o in orders)
-    assert [o[0] for o in plain['options']] == ['A', 'B', 'C', 'D']   # other pages: unchanged
+    assert sorted(o[0] for o in plain['options']) == ['A', 'B', 'C', 'D']   # all study pages shuffle now
     assert plain['correct'] == 'A'
 
     # The student's page: options shuffled, each still carrying its real letter and text.

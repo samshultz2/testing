@@ -66,7 +66,11 @@ export default function PracticeScreen({ route, navigation }: any) {
   }, []);
   const legacy = !!data?.legacy;
   const offline = legacy || !!data?.local;
-  const items: Item[] = data?.items || [];
+  // Options in a new order every time a set starts (also for questions saved on
+  // the phone), so students learn the answer, not its position. Each option keeps
+  // its real letter for marking; the page labels them A, B, C… by position.
+  const items: Item[] = useMemo(() => (data?.items || []).map((x: Item) => (
+    !x.theory && x.options && x.options.length > 1 ? { ...x, options: mix([...x.options]) } : x)), [data]);
   useEffect(() => { if (data?.title) navigation.setOptions({ title: data.title }); }, [data, navigation]);
   const [i, setI] = useState(0);
   const [marks, setMarks] = useState<Record<number, Mark>>({});
@@ -325,4 +329,9 @@ function localIso() {
 function setParam(qs: string, k: string, v: string) {
   const parts = qs.split('&').filter((x) => x && !x.startsWith(k + '='));
   return [...parts, `${k}=${encodeURIComponent(v)}`].join('&');
+}
+
+function mix<T>(a: T[]) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
 }
