@@ -6,7 +6,7 @@ from tests.test_api_v1_staff import school  # noqa: F401  (fixture)
 
 
 def _weekday():
-    d = date.today()
+    d = date.today() + timedelta(days=40)          # a day no other test has taken a register on
     while d.weekday() >= 5:
         d += timedelta(days=1)
     return d
