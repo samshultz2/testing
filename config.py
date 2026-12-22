@@ -269,7 +269,7 @@ class Config:
     # Mobile app: the Google Play link (shown on /app once set) and the app
     # versions the API reports so old installs can be asked to update.
     MOBILE_APP_PLAY_URL = os.environ.get('MOBILE_APP_PLAY_URL', '')
-    MOBILE_APP_LATEST = os.environ.get('MOBILE_APP_LATEST', '1.4.0')
+    MOBILE_APP_LATEST = os.environ.get('MOBILE_APP_LATEST', '1.5.0')
     MOBILE_APP_MIN = os.environ.get('MOBILE_APP_MIN', '')
     # The app's native "runtime" (mobile/app.json runtimeVersion) in the APK on
     # the download page. Phones on an older runtime can't take over-the-air
@@ -285,7 +285,7 @@ class Config:
     # school's own Get-the-app page. Each address names its version, so a new
     # APK is a new address. A copy in static/downloads/ always wins.
     _APK_SOURCE = 'https://raw.githubusercontent.com/samshultz2/testing/app-downloads/'
-    MOBILE_APP_APK_URL = os.environ.get('MOBILE_APP_APK_URL', _APK_SOURCE + 'student/edusyncra-1.4.0.apk')
+    MOBILE_APP_APK_URL = os.environ.get('MOBILE_APP_APK_URL', _APK_SOURCE + 'student/edusyncra-1.5.0.apk')
     MOBILE_APP_APK_MB = os.environ.get('MOBILE_APP_APK_MB', '40.0,arm64:29.7,armv7:25.3')
     MOBILE_STAFF_APP_APK_URL = os.environ.get('MOBILE_STAFF_APP_APK_URL', _APK_SOURCE + 'staff/edusyncra-staff-1.7.0.apk')
     MOBILE_STAFF_APP_APK_MB = os.environ.get('MOBILE_STAFF_APP_APK_MB', '52.9,arm64:39.4,armv7:33.4')
