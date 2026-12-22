@@ -21,7 +21,7 @@ export function canDrawMaths() { return Platform.OS === 'web' || !!getWebView();
 // Dark look: the app's dark palette (cards, ink, muted text, greens/reds).
 const DARK_CSS = `html,body{color:${C.ink};color-scheme:dark}
 .q{background:${C.card};box-shadow:none;border-color:${C.line}}
-.q.picked{border-color:#818cf8}.n{color:#a5b4fc}.picked .box{background:#6366f1;border-color:#6366f1}
+.q.picked{border-color:#818cf8}.n{color:#c7d2fe;background:#312e81}.m{border-color:${C.line}}.picked .box{background:#6366f1;border-color:#6366f1}
 .box{border-color:#475569}img{border-color:${C.line};background:#fff}
 .o{color:${C.slate}}.l{background:#1e293b;color:${C.ink}}
 .o.ok{color:${C.good}}.o.ok .l{background:#059669;color:#fff}
@@ -33,20 +33,21 @@ function page(base: string) {
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:transparent;color:#0f172a;font:15px/1.55 -apple-system,system-ui,Roboto,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
-.q{background:#fff;border-radius:16px;padding:14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(15,23,42,.06);border:2px solid transparent}
+.q{background:#fff;border-radius:22px;padding:16px;margin:0 0 12px;box-shadow:0 1px 3px rgba(15,23,42,.05),0 6px 16px rgba(15,23,42,.04);border:2px solid transparent}
 .q.picked{border-color:#4f46e5}
 .flat .q{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 0 2px;margin:0;border-radius:0}
-.h{display:flex;gap:8px}.n{font-weight:800;color:#4f46e5}.t{flex:1;min-width:0;overflow-wrap:anywhere}
+.h{display:flex;gap:10px}.n{flex:none;min-width:28px;height:28px;padding:0 7px;border-radius:9px;background:#eef2ff;color:#4f46e5;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}.t{flex:1;min-width:0;overflow-wrap:anywhere}
 .box{width:20px;height:20px;border-radius:5px;border:2px solid #cbd5e1;flex:none;margin-top:2px}.picked .box{background:#4f46e5;border-color:#4f46e5}
 img{max-width:100%;max-height:220px;border-radius:8px;border:1px solid #e2e8f0;margin-top:8px;display:block}
-.o{display:flex;gap:8px;align-items:flex-start;padding:3px 0;color:#475569}
-.l{flex:none;width:22px;height:22px;border-radius:11px;background:#f1f5f9;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.o{display:flex;gap:10px;align-items:flex-start;padding:4px 0 4px 38px;color:#475569}
+.nn .o{padding-left:0}
+.l{flex:none;width:24px;height:24px;border-radius:8px;background:#f1f5f9;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .o.ok{color:#059669;font-weight:700}.o.ok .l{background:#059669;color:#fff}
 .o.bad{color:#dc2626;font-weight:700}.o.bad .l{background:#dc2626;color:#fff}
 .k{flex:none;margin-left:6px;font-size:12px;font-weight:700;color:#64748b}
 .b{flex:none;align-self:flex-start;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800}
 .w{color:#b45309;font-size:12.5px;margin-top:4px}
-.m{color:#64748b;font-size:12.5px;margin-top:6px}
+.m{color:#64748b;font-size:12.5px;margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid #cbd5e1;padding:3px 8px}
 ${DARK ? DARK_CSS : ''}
@@ -64,7 +65,7 @@ function typeset(){if(!window.__mj){size();return}var r=document.getElementById(
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function bu(h){return String(h==null?'':h).replace(/\\[(\\/?)(b|u|i)\\]/g,'<$1$2>')}
 window.renderList=function(items,select){var h='';items.forEach(function(q){
- h+='<div class="q'+(q.picked?' picked':'')+'" data-id="'+q.id+'"'+(q.edge?' style="border-left:4px solid '+esc(q.edge)+'"':'')+'><div class="h">'+(select?'<div class="box"></div>':'')+'<span class="n">'+esc(q.num)+'</span><div class="t">'+bu(q.html)+'</div>'
+ h+='<div class="q'+(q.picked?' picked':'')+(q.num?'':' nn')+'" data-id="'+q.id+'"'+(q.edge?' style="border-left:4px solid '+esc(q.edge)+'"':'')+'><div class="h">'+(select?'<div class="box"></div>':'')+(q.num?'<span class="n">'+esc(String(q.num).replace(/[.]$/,''))+'</span>':'')+'<div class="t">'+bu(q.html)+'</div>'
   +(q.badge?'<span class="b" style="background:'+esc(q.badge.bg)+';color:'+esc(q.badge.fg)+'">'+esc(q.badge.text)+'</span>':'')+'</div>';
  if(q.image){h+='<img src="'+esc(q.image)+'" alt="Figure">'}
  q.options.forEach(function(o){h+='<div class="o'+(o.ok?' ok':o.bad?' bad':'')+'"><span class="l">'+esc(o.L)+'</span><div class="t">'+bu(o.html)+'</div>'+(o.mark?'<span class="k">'+esc(o.mark)+'</span>':'')+'</div>'});

@@ -9,8 +9,8 @@ import { hasWebView } from '../../webview';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, saveImage, upload, useSite, withQuery } from '../../site';
 import { api } from '../../api';
-import { ActionMenu, Badge, Banner, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
-import { Button, C, Field, Icon, s, Text } from '../../ui';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, IconDot, GroupHead, LetterTile, StatStrip } from '../../kit';
+import { Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { HBars, Panel } from '../results/charts';
 import { plain } from './CbtScreens';
 import { tbg, tfg, tbd } from '../../theme';
@@ -76,7 +76,9 @@ function QList({ qs, start = 0, sel, onTap, meta, badge }: { qs: any[]; start?: 
         return (
           <Pressable key={q.id} onPress={() => onTap(q.id)} style={({ pressed }) => [s.card, { flexDirection: 'row' }, on && { borderWidth: 2, borderColor: C.brand }, pressed && { opacity: 0.75 }]}>
             {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 8 }} /> : null}
-            <Text style={{ fontWeight: '800', color: C.brand, marginRight: 8 }}>{start + i + 1}.</Text>
+            <View style={{ minWidth: 28, height: 28, paddingHorizontal: 6, borderRadius: 9, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
+              <Text style={{ fontFamily: F.bold, color: C.brand, fontSize: 13 }}>{start + i + 1}</Text>
+            </View>
             <View style={{ flex: 1 }}>
               <Text style={{ color: C.ink }}>{plain(q.question_text)}</Text>
               {opts(q).map((o) => <Text key={o.L} style={{ color: tfg(o.ok ? C.good : C.slate), fontWeight: o.ok ? '700' : '400', marginTop: 2 }}>{o.L}. {plain(o.html)}</Text>)}
@@ -607,8 +609,8 @@ export function MockBankScreen({ navigation, route }: any) {
             style={[s.card, { paddingBottom: 12 }, x.needs_image && { borderLeftWidth: 4, borderLeftColor: '#d97706' }, on && { borderWidth: 2, borderColor: C.brand }]}>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
               {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={C.brand} style={{ marginRight: 8 }} /> : null}
-              <View style={{ minWidth: 26, height: 26, borderRadius: 13, backgroundColor: tbg('#eef2ff'), alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 }}>
-                <Text style={{ color: tfg('#3730a3'), fontWeight: '800', fontSize: 12.5 }}>{n}</Text>
+              <View style={{ minWidth: 30, height: 30, borderRadius: 10, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 7 }}>
+                <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: 13 }}>{n}</Text>
               </View>
               <View style={{ flex: 1 }} />
               {!sel && x.image_url ? (
@@ -697,9 +699,9 @@ export function MockBankScreen({ navigation, route }: any) {
                 { label: 'Need images', value: d.needs_image_count ?? 0, sub: 'all subjects · held out of exams', tone: d.needs_image_count ? 'mid' : undefined },
               ]} />
               {d.needs_image_count ? (
-                <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderWidth: 1, borderColor: tbd('#fde68a') }]}>
+                <View style={[s.card, { backgroundColor: tbg('#fffbeb') }]}>
                   <View style={{ flexDirection: 'row' }}>
-                    <Icon name="image-outline" size={18} color={tfg('#b45309')} style={{ marginRight: 8, marginTop: 1 }} />
+                    <View style={{ marginRight: 12 }}><IconDot icon="image-outline" tone="amber" /></View>
                     <Text style={{ flex: 1, color: tfg('#92400e'), lineHeight: 19 }}>
                       <Text style={{ fontWeight: '800', color: tfg('#92400e') }}>{d.needs_image_count}</Text>{` question${d.needs_image_count === 1 ? ' needs' : 's need'} a picture (diagram, graph, figure) and ${d.needs_image_count === 1 ? 'is' : 'are'} held out of exams until you add it.`}
                     </Text>
@@ -708,9 +710,9 @@ export function MockBankScreen({ navigation, route }: any) {
                 </View>
               ) : null}
               {d.external_images && canEdit ? (
-                <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderWidth: 1, borderColor: tbd('#fde68a') }]}>
+                <View style={[s.card, { backgroundColor: tbg('#fffbeb') }]}>
                   <View style={{ flexDirection: 'row' }}>
-                    <Icon name="unlink-outline" size={18} color={tfg('#b45309')} style={{ marginRight: 8, marginTop: 1 }} />
+                    <View style={{ marginRight: 12 }}><IconDot icon="unlink-outline" tone="amber" /></View>
                     <Text style={{ flex: 1, color: tfg('#92400e'), lineHeight: 19 }}>
                       {`${d.external_images} picture${d.external_images === 1 ? ' still links' : 's still link'} to another website (usually myschool.ng), which blocks them, so they show as broken images. Save copies on this server; any that can't be downloaded move to the needs-images list.`}
                     </Text>
@@ -721,7 +723,7 @@ export function MockBankScreen({ navigation, route }: any) {
               {rows.length ? (
                 <View style={s.card}>
                   <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 8 }}>
-                    <Text style={{ flex: 1, fontWeight: '800', color: C.ink }}>Section coverage</Text>
+                    <Text style={{ flex: 1, fontFamily: F.headSemi, fontSize: 16, color: C.ink }}>Section coverage</Text>
                     <Text style={{ color: C.muted, fontSize: 12 }}>stock vs one JAMB paper · tap to filter</Text>
                   </View>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -731,10 +733,10 @@ export function MockBankScreen({ navigation, route }: any) {
                       const col = r.short ? '#dc2626' : r.need ? '#16a34a' : C.brand;
                       return (
                         <Pressable key={r.section || 'all'} onPress={() => p.go({ section: r.section, page: 1 })}
-                          style={{ width: '48%', flexGrow: 1, borderWidth: on ? 2 : 1, borderColor: on ? C.brand : C.line, borderRadius: 10, padding: 9, backgroundColor: tbg(r.short ? '#fef2f2' : '#fff') }}>
+                          style={{ width: '48%', flexGrow: 1, borderWidth: 2, borderColor: on ? C.ink : 'transparent', borderRadius: 14, padding: 10, backgroundColor: r.short ? tbg('#fef2f2') : C.bg }}>
                           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                             <Text style={{ flex: 1, color: C.slate, fontSize: 12.5 }} numberOfLines={2}>{r.label}{r.passage ? ' ¶' : ''}</Text>
-                            <Text style={{ fontWeight: '800', color: C.ink, marginLeft: 4 }}>{r.have}</Text>
+                            <Text style={{ fontFamily: F.head, fontSize: 16, color: C.ink, marginLeft: 4 }}>{r.have}</Text>
                           </View>
                           <View style={{ height: 5, borderRadius: 99, backgroundColor: C.line, marginTop: 6, overflow: 'hidden' }}>
                             <View style={{ width: `${pct}%`, height: '100%', backgroundColor: tfg(col), borderRadius: 99 }} />
@@ -838,7 +840,7 @@ export function MockBankScreen({ navigation, route }: any) {
                 </Pressable>
               ) : null}
               {d.passage_total ? (
-                <Text style={{ fontWeight: '800', color: C.ink, fontSize: 16, marginTop: 4, marginBottom: 8 }}>Passages ({d.passage_total}){d.section ? ` · ${secLabel[d.section] || d.section}` : ''}</Text>
+                <Text style={{ fontFamily: F.headSemi, color: C.ink, fontSize: 17, marginTop: 4, marginBottom: 8 }}>Passages ({d.passage_total}){d.section ? ` · ${secLabel[d.section] || d.section}` : ''}</Text>
               ) : null}
               {(d.passages || []).map((x: any) => (
                 <View key={x.p.id} style={{ marginBottom: 6 }}>
@@ -873,7 +875,7 @@ export function MockBankScreen({ navigation, route }: any) {
               {d.section === 'novel' && canEdit && (d.novel_cards || []).length ? <NovelAssign d={d} notify={notify} onDone={p.refresh} /> : null}
               {(d.standalone || []).length || !(d.passages || []).length ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4, marginBottom: 8 }}>
-                  <Text style={{ flex: 1, fontWeight: '800', color: C.ink, fontSize: 16 }}>Stand-alone questions ({pagination.total ?? (d.standalone || []).length}){d.section ? ` · ${secLabel[d.section] || d.section}` : ''}</Text>
+                  <Text style={{ flex: 1, fontFamily: F.headSemi, color: C.ink, fontSize: 17 }}>Stand-alone questions ({pagination.total ?? (d.standalone || []).length}){d.section ? ` · ${secLabel[d.section] || d.section}` : ''}</Text>
                   {canEdit ? <Button title="Add" icon="add" kind="soft" onPress={() => write()} style={{ minHeight: 36 }} /> : null}
                 </View>
               ) : null}
@@ -1032,7 +1034,7 @@ export function MockBankSyllabusScreen({ navigation, route }: any) {
                 return (
                   <View key={sec.code} style={{ marginBottom: 8 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: 6 }}>
-                      <Text style={{ flex: 1, fontWeight: '800', color: C.ink }}>{sec.name}</Text>
+                      <Text style={{ flex: 1, fontFamily: F.headSemi, fontSize: 16, color: C.ink }}>{sec.name}</Text>
                       <Badge text={`${sec.banked} questions`} tint={sec.banked ? 'indigo' : 'slate'} />
                     </View>
                     {topics.map((t: any) => {
@@ -1040,16 +1042,17 @@ export function MockBankSyllabusScreen({ navigation, route }: any) {
                       return (
                         <View key={t.code} style={[s.card, { paddingVertical: 10 }]}>
                           <Pressable onPress={() => setOpen({ ...open, [t.code]: !open[t.code] })} style={{ flexDirection: 'row', alignItems: 'center' }}>
-                            <Icon name={isOpen ? 'chevron-down' : 'chevron-forward'} size={18} color={C.muted} style={{ marginRight: 6 }} />
+                            <View style={{ marginRight: 12 }}><LetterTile text={t.name} by={t.code} size={38} /></View>
                             <View style={{ flex: 1 }}>
-                              <Text style={{ fontWeight: '700', color: C.ink }}>{t.name}</Text>
+                              <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }}>{t.name}</Text>
                               <Text style={{ color: C.muted, fontSize: 12 }}>{t.code} · {t.items?.length || 0} items</Text>
                             </View>
-                            <Text style={{ fontWeight: '700', color: tfg(t.banked ? C.brand : C.faint) }}>{t.banked}</Text>
+                            <Text style={{ fontFamily: F.head, fontSize: 17, color: tfg(t.banked ? C.brand : C.faint) }}>{t.banked}</Text>
+                            <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={18} color={C.faint} style={{ marginLeft: 8 }} />
                           </Pressable>
                           {isOpen ? (t.items || []).map((it: any) => (
                             <Pressable key={it.code} onPress={() => navigation.navigate('MockBank', { url: withQuery(M + '/bank', { subject_id: d.subject_id, topic: t.name, subtopic: it.name }) })}
-                              style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, marginLeft: 24, borderTopWidth: 1, borderTopColor: C.line }}>
+                              style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, marginLeft: 50, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                               <View style={{ flex: 1 }}>
                                 <Text style={{ color: C.slate }}>{it.name}</Text>
                                 <Text style={{ color: C.faint, fontSize: 11.5 }}>{it.code}</Text>
@@ -1176,12 +1179,13 @@ export function MockBankAnalyticsScreen({ navigation, route }: any) {
               {(tab === 'topics' ? a.topics || [] : a.subtopics || []).map((t: any, i: number) => (
                 <Pressable key={i} onPress={() => navigation.navigate('MockBank', { url: withQuery(M + '/bank', { subject_id: d.subject_id, topic: t.topic, subtopic: t.subtopic || '' }) })} style={s.card}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ marginRight: 12 }}><LetterTile text={t.subtopic || t.topic} by={t.topic} size={38} /></View>
                     <View style={{ flex: 1 }}>
-                      <Text style={{ fontWeight: '700', color: C.ink }}>{t.subtopic || t.topic}</Text>
+                      <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }}>{t.subtopic || t.topic}</Text>
                       {t.subtopic ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{t.topic}</Text> : null}
                     </View>
                     {t.cold ? <Badge text="Not set lately" tint="amber" /> : null}
-                    <Text style={{ fontWeight: '800', color: C.brand, marginLeft: 8 }}>{t.count}</Text>
+                    <Text style={{ fontFamily: F.head, fontSize: 18, color: C.brand, marginLeft: 8 }}>{t.count}</Text>
                   </View>
                   <View style={{ marginTop: 6 }}><Meter value={t.pct} max={Math.max(...(tab === 'topics' ? a.topics : a.subtopics).map((x: any) => x.pct), 1)} /></View>
                   <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>{t.pct}% of the bank{t.years?.length ? ` · set in ${t.years.slice(0, 6).join(', ')}${t.years.length > 6 ? '…' : ''}` : ''}</Text>
@@ -1398,7 +1402,7 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
             { label: 'Ruled not needed', value: d.dismissed ?? 0, sub: 'false alarms cleared' },
           ]} />
           {d.external ? (
-            <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderWidth: 1, borderColor: tbd('#fde68a') }]}>
+            <View style={[s.card, { backgroundColor: tbg('#fffbeb') }]}>
               <View style={{ flexDirection: 'row' }}>
                 <Icon name="warning-outline" size={18} color={tfg('#b45309')} style={{ marginRight: 8, marginTop: 1 }} />
                 <Text style={{ flex: 1, color: tfg('#92400e'), lineHeight: 19 }}>
@@ -1532,8 +1536,8 @@ const REASON: Record<string, string> = { wrong_answer: 'Wrong answer', wrong_key
 /** A small rounded label, like the website's tags. */
 function Tag({ text, bg = '#f1f5f9', fg = '#475569', bold }: { text: string; bg?: string; fg?: string; bold?: boolean }) {
   return (
-    <View style={{ backgroundColor: tbg(bg), borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 }}>
-      <Text style={{ color: tfg(fg), fontSize: bold ? 13 : 12, fontWeight: bold ? '800' : '700' }}>{text}</Text>
+    <View style={{ backgroundColor: tbg(bg), borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 }}>
+      <Text style={{ color: tfg(fg), fontSize: bold ? 12.5 : 12, fontFamily: bold ? F.bold : F.semi }}>{text}</Text>
     </View>
   );
 }
@@ -1611,7 +1615,7 @@ export function MockReportsScreen({ navigation, route }: any) {
             const pickIds: number[] = d.ai_pick_ids || Object.keys(d.ai_picks || {}).map(Number);
             if (!(edit && open && (pickIds.length || bulk))) return null;
             return (
-              <View style={[s.card, { borderWidth: 1, borderColor: tbd('#c7d2fe'), backgroundColor: tbg('#f5f7ff') }]}>
+              <View style={[s.card, { backgroundColor: tbg('#eef2ff') }]}>
                 {pickIds.length && !bulk?.running ? (
                   <>
                     <Text style={{ color: C.ink, lineHeight: 20 }}><Text style={{ fontWeight: '800' }}>{pickIds.length}</Text>{` reported question${pickIds.length === 1 ? '' : 's'}${(d.pager?.pages || 1) > 1 ? ' (on every page)' : ''} ${pickIds.length === 1 ? 'has' : 'have'} an AI answer that differs from the key${d.subject_id ? ` in ${d.subject_names?.[d.subject_id] || 'this subject'}` : ''}.`}</Text>
@@ -1644,9 +1648,19 @@ export function MockReportsScreen({ navigation, route }: any) {
             const pick: string = d.ai_picks?.[q.id] || '';
             return (
               <View key={q.id} style={[s.card, { paddingBottom: 12 }]}>
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
-                  {chips.map((c: string, i: number) => <Tag key={i} text={c} />)}
-                </View>
+                {(() => {
+                  const n = (g.reports || []).filter((r: any) => r.student_id).length;
+                  const key = Object.keys(g.reasons || {}).some((k) => /answer|key|wrong/i.test(k));
+                  return (
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
+                      <View style={{ marginRight: 12 }}><IconDot icon={n ? 'flag' : 'sparkles'} tone={key ? 'rose' : n ? 'amber' : 'indigo'} /></View>
+                      <View style={{ flex: 1 }}>
+                        <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }}>{n ? `Reported by ${n} student${n === 1 ? '' : 's'}` : 'Flagged by the AI check'}</Text>
+                        <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={2}>{chips.join(' · ')}</Text>
+                      </View>
+                    </View>
+                  );
+                })()}
                 {passage ? (
                   <Pressable onPress={() => setOpenPassage({ ...openPassage, [q.id]: !openPassage[q.id] })} style={{ marginBottom: 6 }}>
                     <Text style={{ color: C.brand, fontWeight: '700' }}>{openPassage[q.id] ? '▾' : '▸'} {passage.title || 'Passage'}</Text>
@@ -1661,20 +1675,21 @@ export function MockReportsScreen({ navigation, route }: any) {
                 </View>
                 {q.explanation ? <Why q={q} /> : null}
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-                  {(() => { const n = (g.reports || []).filter((r: any) => r.student_id).length;
-                    return n ? <Tag text={`👥 Reported by ${n} student${n === 1 ? '' : 's'}`} bg="#fef3c7" fg="#b45309" bold /> : null; })()}
                   {Object.entries(g.reasons || {}).map(([k, n]: any) => <Tag key={k} text={`${REASON[k] || k}${n > 1 ? ` ×${n}` : ''}`} bg={/answer|key|wrong/i.test(k) ? '#fee2e2' : '#fef3c7'} fg={/answer|key|wrong/i.test(k) ? '#b91c1c' : '#b45309'} bold />)}
                 </View>
                 {pick ? (
-                  <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10, padding: 10, borderRadius: 10, backgroundColor: tbg('#eef2ff'), borderWidth: 1, borderColor: tbd('#c7d2fe') }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10, padding: 12, borderRadius: 14, backgroundColor: tbg('#eef2ff') }}>
                     <Icon name="sparkles" size={16} color={tfg(C.brand)} style={{ marginRight: 8 }} />
                     <Text style={{ flex: 1, color: C.ink }}>The AI's answer is <Text style={{ fontWeight: '800' }}>{pick}</Text>{opts(q).find((o) => o.L === pick) ? <Text style={{ color: C.slate }}>{` (${plain(opts(q).find((o) => o.L === pick)!.html).slice(0, 60)})`}</Text> : null}; the key says <Text style={{ fontWeight: '800' }}>{(q.correct_option || '?').toUpperCase()}</Text>.</Text>
                   </View>
                 ) : null}
                 {(g.reports || []).map((r: any) => (
-                  <View key={r.id} style={{ borderWidth: 1, borderColor: C.line, borderRadius: 10, padding: 9, marginTop: 8 }}>
-                    <Text style={{ color: C.muted, fontSize: 12 }}>{r.student_id ? (d.students?.[r.student_id]?.full_name || d.students?.[r.student_id]?.name || 'A student') : 'AI answer check'}{r.created_at ? ` · ${when(r.created_at)}` : ''}</Text>
-                    <Text style={{ color: C.ink, marginTop: 2, lineHeight: 19 }}>{plain(r.note) || REASON[r.reason] || r.reason}</Text>
+                  <View key={r.id} style={{ flexDirection: 'row', marginTop: 10 }}>
+                    <View style={{ marginRight: 10 }}><LetterTile text={r.student_id ? (d.students?.[r.student_id]?.full_name || d.students?.[r.student_id]?.name || 'A student') : 'AI'} by={String(r.student_id || 'ai')} size={30} /></View>
+                    <View style={{ flex: 1, backgroundColor: C.bg, borderRadius: 14, borderTopLeftRadius: 4, paddingHorizontal: 12, paddingVertical: 9 }}>
+                      <Text style={{ color: C.muted, fontSize: 12 }}>{r.student_id ? (d.students?.[r.student_id]?.full_name || d.students?.[r.student_id]?.name || 'A student') : 'AI answer check'}{r.created_at ? ` · ${when(r.created_at)}` : ''}</Text>
+                      <Text style={{ color: C.ink, marginTop: 2, lineHeight: 19 }}>{plain(r.note) || REASON[r.reason] || r.reason}</Text>
+                    </View>
                   </View>
                 ))}
                 {edit ? (
@@ -1735,22 +1750,21 @@ export function MockNovelsScreen({ navigation, route }: any) {
         <Head title="Recommended novels" sub="Chapters, summaries and questions students study" />
         {(d.items || []).map((n: any) => (
           <Pressable key={n.key} onPress={() => navigation.navigate('MockNovel', { url: `${M}/novels/${n.key}` })} style={({ pressed }) => [s.card, pressed && { opacity: 0.75 }, n.current && { borderWidth: 2, borderColor: C.brand }]}>
-            <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-              <View style={{ width: 40, height: 52, borderRadius: 6, backgroundColor: tbg(n.current ? C.brand : '#e0e7ff'), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-                <Icon name="book" size={20} color={tfg(n.current ? '#fff' : C.brand)} />
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ width: 54, height: 72, borderRadius: 10, backgroundColor: n.current ? C.ink : tbg('#e0e7ff'), alignItems: 'center', justifyContent: 'center', marginRight: 14, borderLeftWidth: 5, borderLeftColor: n.current ? '#6366f1' : tbd('#a5b4fc') }}>
+                <Icon name="book" size={22} color={n.current ? C.bg : tfg(C.brand)} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontWeight: '700', color: C.ink, fontSize: 15.5 }}>{n.title}</Text>
+                <Text style={{ fontFamily: F.headSemi, color: C.ink, fontSize: 16.5 }}>{n.title}</Text>
                 <Text style={{ color: C.muted, fontSize: 13 }}>{n.author}{n.years ? ` · JAMB ${n.years}` : ''}</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
                   {n.current ? <Badge text="Current" tint="green" /> : null}
-                  <Badge text={`${n.chapters} chapter${n.chapters === 1 ? '' : 's'}`} tint="slate" />
-                  <Badge text={`${n.jamb} past Qs`} tint="violet" />
-                  <Badge text={`${n.practice} practice`} tint="indigo" />
                   {n.has_pdf ? <Badge text="PDF" tint="sky" /> : null}
                 </View>
               </View>
+              <Icon name="chevron-forward" size={18} color={C.faint} />
             </View>
+            <StatStrip style={{ marginTop: 12 }} items={[[n.chapters, n.chapters === 1 ? 'Chapter' : 'Chapters'], [n.jamb, 'Past JAMB Qs'], [n.practice, 'Practice Qs']]} />
           </Pressable>
         ))}
       </>

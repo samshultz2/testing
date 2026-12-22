@@ -8,7 +8,7 @@ import { hasWebView } from '../../webview';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, upload, useSite, withQuery } from '../../site';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
-import { Button, C, Field, Icon, IconName, s, Text } from '../../ui';
+import { Button, C, F, Field, Icon, IconName, s, Text } from '../../ui';
 import { HBars, Panel } from '../results/charts';
 import { plain } from './CbtScreens';
 import { tbg, tfg, tbd } from '../../theme';
@@ -123,7 +123,9 @@ export function CbtBankScreen({ navigation, route }: any) {
             return (
               <Pressable key={x.id} onPress={() => tap(x.id)} style={({ pressed }) => [s.card, { flexDirection: 'row' }, on && { borderWidth: 2, borderColor: C.brand }, pressed && { opacity: 0.75 }]}>
                 {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 8 }} /> : null}
-                <Text style={{ fontWeight: '800', color: C.brand, marginRight: 8 }}>{(pg.page - 1) * 25 + i + 1}.</Text>
+                <View style={{ minWidth: 28, height: 28, paddingHorizontal: 6, borderRadius: 9, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
+                  <Text style={{ fontFamily: F.bold, color: C.brand, fontSize: 13 }}>{(pg.page - 1) * 25 + i + 1}</Text>
+                </View>
                 <View style={{ flex: 1 }}>
                   <Text style={{ color: C.ink }}>{plain(x.question_text)}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 3 }}>{x.topic || 'No topic'} · answer {x.correct_option} · {x.marks} mark{Number(x.marks) === 1 ? '' : 's'}</Text>
