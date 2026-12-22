@@ -192,3 +192,29 @@ def test_answer_check_never_overwrites_a_calculation_explanation(app, monkeypatc
                          True, True, res)
         assert q.explanation == text and res['solutions'] == 0
         assert answer_ai.CALC_MARK == calc_explain.MARK
+
+
+def test_try_on_picked_questions(app, monkeypatch):
+    """A trial on picked questions sends only those (even one done before),
+    never a reported or "AI unsure" one."""
+    from utils import calc_explain
+    sid, rows = _seed(app)
+    b, queue = _setup(monkeypatch, {v: k for k, v in rows.items()})
+    c = _admin(app)
+    pick = [rows['calc'], rows['unsure'], rows['reported']]
+    j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, 'question_ids': ','.join(map(str, pick)),
+                                                     '_csrf_token': _csrf(c)}).get_json()
+    assert j['ok'] and j['state']['total'] == 1 and '2 picked question(s) left out' in j['message']
+    _drain(app, queue)
+    assert [int(r['custom_id'][1:]) for r in b.made[0]] == [rows['calc']]
+    with app.app_context():
+        assert calc_explain.state(sid)['rewritten'] == 1
+    # done already: a trial still sends it again
+    j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, 'question_ids': str(rows['calc']),
+                                                     '_csrf_token': _csrf(c)}).get_json()
+    assert j['ok'] and j['state']['total'] == 1
+    _drain(app, queue)
+    # only reported / unsure picked: nothing to send
+    j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, 'question_ids': f"{rows['unsure']},{rows['reported']}",
+                                                     '_csrf_token': _csrf(c)})
+    assert j.status_code == 400 and 'None of those' in j.get_json()['error']

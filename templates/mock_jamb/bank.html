@@ -420,7 +420,7 @@
   </details>
   {% endif %}
   {% if can_edit and calc and calc.ok %}
-  <details class="rs-card qb-ai" id="qbCalc" data-subject="{{ subject_id }}" data-start="{{ url_for('mock_jamb.bank_calc_explain') }}"
+  <details class="rs-card qb-ai" id="qbCalc" data-state="{{ (calc.state or none) | tojson | forceescape }}" data-subject="{{ subject_id }}" data-start="{{ url_for('mock_jamb.bank_calc_explain') }}"
            data-status="{{ url_for('mock_jamb.bank_calc_explain_status', subject_id=subject_id) }}" data-cancel="{{ url_for('mock_jamb.bank_calc_explain_cancel') }}"
            data-reports="{{ url_for('mock_jamb.bank_reports') }}"{% if calc.state and calc.state.stage in ('queued','writing','saving') %} open{% endif %}>
     <summary><i class="fas fa-calculator" aria-hidden="true" style="color:var(--primary)"></i> Calculation explanations <small>· formula, what each letter means, values, working</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
@@ -431,9 +431,10 @@
       <div class="qb-ai-go" id="qbCalcGo">
         {% if calc.pending %}<button type="button" class="rs-btn primary sm" data-calc-run="" data-n="{{ calc.pending }}"><i class="fas fa-calculator" aria-hidden="true"></i> Rewrite up to {{ calc.pending }} explanation{{ '' if calc.pending == 1 else 's' }}</button>
         {% else %}<span class="rs-muted" style="font-size:.85rem">Nothing waiting: every question is done.</span>{% endif %}
+        <button type="button" class="rs-btn sm" data-calc-run="pick"><i class="fas fa-flask" aria-hidden="true"></i> <span id="qbCalcPickTxt">Try on this page</span></button>
         <button type="button" class="rs-btn ghost sm" data-calc-run="1"><i class="fas fa-rotate" aria-hidden="true"></i> Redo all</button>
       </div>
-      <small class="rs-muted">Runs in the background at half the AI price, usually within the hour; you can leave this page or use the app meanwhile.</small>
+      <small class="rs-muted">To try it first, press <b>Select</b> above the questions and tick a few (or tick none to use this page's questions), then press “Try”. Then open their “Why the answer is correct”. Runs in the background at half the AI price, usually within the hour; you can leave this page or use the app meanwhile.</small>
       {% else %}
       <p class="rs-muted" style="margin:0;font-size:.8rem"><i class="fas fa-circle-info" aria-hidden="true"></i> This needs the background worker turned on for this school.</p>
       {% endif %}
@@ -445,61 +446,7 @@
       </div>
     </div>
   </details>
-  <script>
-  (function(){
-    var box = document.getElementById('qbCalc'); if (!box) return;
-    var $ = function(id){ return document.getElementById(id); };
-    var CS = (document.querySelector('input[name=_csrf_token]') || {}).value || '';
-    var ON = ['queued', 'writing', 'saving'], timer = null;
-    var STAGE = {queued: 'Waiting for the background worker', writing: 'Claude is writing the explanations', saving: 'Saving the explanations',
-                 done: 'Finished', cancelled: 'Stopped', failed: 'Failed'};
-    function show(st){
-      var b = $('qbCalcRun'); if (!st) { b.hidden = true; return; }
-      var on = ON.indexOf(st.stage) >= 0, tot = st.batch_total || 0, dn = st.done || 0;
-      b.hidden = false; var go = $('qbCalcGo'); if (go) go.hidden = on;
-      $('qbCalcTxt').textContent = (STAGE[st.stage] || st.stage) + (on && tot ? ' · ' + dn + ' of ' + tot : '') + (on ? '…' : '');
-      $('qbCalcBar').style.width = (on ? (tot ? Math.round(100 * dn / tot) : 3) : 100) + '%';
-      $('qbCalcStop').hidden = !on; $('qbCalcStop').disabled = false; $('qbCalcStop').textContent = 'Stop';
-      $('qbCalcSum').innerHTML = '<span><i class="fas fa-check" style="color:var(--success,#16a34a)"></i> ' + (st.rewritten || 0) + ' rewritten</span>' +
-        (st.not_calc ? '<span>' + st.not_calc + ' not calculations</span>' : '') +
-        (st.left ? '<span>' + st.left + ' left as they were</span>' : '') +
-        (!on && st.stage === 'done' && st.rewritten ? '<button type="button" class="rs-btn sm ghost" data-bg-reload><i class="fas fa-rotate"></i> Show the changes</button>' : '');
-      $('qbCalcNote').textContent = (st.message || '') + (st.updated_at ? ' · updated ' + String(st.updated_at).replace('T', ' ').slice(0, 16) : '');
-      clearTimeout(timer); if (on) timer = setTimeout(poll, 15000);
-    }
-    function poll(){
-      fetch(box.getAttribute('data-status'), {credentials: 'same-origin', headers: {'Accept': 'application/json'}})
-        .then(function(r){ return r.json(); }).then(function(d){ show(d.state); }).catch(function(){ timer = setTimeout(poll, 30000); });
-    }
-    function post(url, f){
-      var fd = new FormData(); fd.append('_csrf_token', CS); Object.keys(f).forEach(function(k){ fd.append(k, f[k]); });
-      return fetch(url, {method: 'POST', body: fd, credentials: 'same-origin', headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRFToken': CS}})
-        .then(function(r){ return r.json().catch(function(){ return {ok: false, error: 'The server answered with an error (' + r.status + ').'}; }); })
-        .catch(function(){ return {ok: false, error: 'Network problem. Check the connection and try again.'}; });
-    }
-    var toast = function(m, k){ (window.qbToast || alert)(m, k); };
-    box.addEventListener('click', function(e){
-      if (e.target.closest && e.target.closest('[data-bg-reload]') && !document.getElementById('qbAi')) { location.reload(); return; }
-      if (e.target.id === 'qbCalcStop') {
-        if (!confirm('Stop rewriting? Explanations already rewritten stay.')) return;
-        e.target.disabled = true; e.target.textContent = 'Stopping…';
-        post(box.getAttribute('data-cancel'), {subject_id: box.getAttribute('data-subject')}).then(function(d){ if (d.state) show(d.state); toast(d.message || d.error, d.ok ? 'success' : 'error'); });
-        return;
-      }
-      var btn = e.target.closest && e.target.closest('[data-calc-run]'); if (!btn) return;
-      var redo = btn.getAttribute('data-calc-run') === '1';
-      if (!confirm(redo ? 'Redo the explanations of every unreported, not-unsure question in this subject, including ones already rewritten and ones found not to be calculations? This uses more AI credit.'
-                        : 'Rewrite the explanations of up to ' + btn.getAttribute('data-n') + ' question(s) in the background? It costs half the live AI price and usually finishes within the hour.')) return;
-      btn.disabled = true;
-      post(box.getAttribute('data-start'), {subject_id: box.getAttribute('data-subject'), redo: redo ? '1' : ''}).then(function(d){
-        btn.disabled = false;
-        if (!d.ok) return toast(d.error || 'Could not start.', 'error');
-        box.open = true; show(d.state); toast(d.message, 'success');
-      });
-    });
-    show({{ (calc.state or none) | tojson }});
-  })();
-  </script>
+
   {% endif %}
   <div class="qb-selroot" data-qsel="qbSel">
 
@@ -717,6 +664,87 @@
 
 {% block extra_js %}{{ qsel_assets() }}{% include "mock_jamb/_mathjax.html" %}{{ qfig_js() }}{{ subject_picker_assets() }}{{ novel_picker_assets() }}
 {% if subject and can_write_sub("external_exams", "mock_jamb_bank_scrape") %}
+<script nonce="{{ csp_nonce }}">
+  (function(){
+    // The card lives inside #qbLive, which is swapped on filtering, so look it up each time.
+    var $ = function(id){ return document.getElementById(id); };
+    var box = null;
+    var CS = (document.querySelector('input[name=_csrf_token]') || {}).value || '';
+    var ON = ['queued', 'writing', 'saving'], timer = null;
+    var STAGE = {queued: 'Waiting for the background worker', writing: 'Claude is writing the explanations', saving: 'Saving the explanations',
+                 done: 'Finished', cancelled: 'Stopped', failed: 'Failed'};
+    function show(st){
+      box = $('qbCalc'); var b = $('qbCalcRun'); if (!box || !b) return; if (!st) { b.hidden = true; return; }
+      var on = ON.indexOf(st.stage) >= 0, tot = st.batch_total || 0, dn = st.done || 0;
+      b.hidden = false; var go = $('qbCalcGo'); if (go) go.hidden = on;
+      $('qbCalcTxt').textContent = (STAGE[st.stage] || st.stage) + (on && tot ? ' · ' + dn + ' of ' + tot : '') + (on ? '…' : '');
+      $('qbCalcBar').style.width = (on ? (tot ? Math.round(100 * dn / tot) : 3) : 100) + '%';
+      $('qbCalcStop').hidden = !on; $('qbCalcStop').disabled = false; $('qbCalcStop').textContent = 'Stop';
+      $('qbCalcSum').innerHTML = '<span><i class="fas fa-check" style="color:var(--success,#16a34a)"></i> ' + (st.rewritten || 0) + ' rewritten</span>' +
+        (st.not_calc ? '<span>' + st.not_calc + ' not calculations</span>' : '') +
+        (st.left ? '<span>' + st.left + ' left as they were</span>' : '') +
+        (!on && st.stage === 'done' && st.rewritten ? '<button type="button" class="rs-btn sm ghost" data-bg-reload><i class="fas fa-rotate"></i> Show the changes</button>' : '');
+      $('qbCalcNote').textContent = (st.message || '') + (st.updated_at ? ' · updated ' + String(st.updated_at).replace('T', ' ').slice(0, 16) : '');
+      clearTimeout(timer); if (on) timer = setTimeout(poll, 15000);
+    }
+    function poll(){
+      box = $('qbCalc'); if (!box) return;
+      fetch(box.getAttribute('data-status'), {credentials: 'same-origin', headers: {'Accept': 'application/json'}})
+        .then(function(r){ return r.json(); }).then(function(d){ show(d.state); }).catch(function(){ timer = setTimeout(poll, 30000); });
+    }
+    function post(url, f){
+      var fd = new FormData(); fd.append('_csrf_token', CS); Object.keys(f).forEach(function(k){ fd.append(k, f[k]); });
+      return fetch(url, {method: 'POST', body: fd, credentials: 'same-origin', headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'X-CSRFToken': CS}})
+        .then(function(r){ return r.json().catch(function(){ return {ok: false, error: 'The server answered with an error (' + r.status + ').'}; }); })
+        .catch(function(){ return {ok: false, error: 'Network problem. Check the connection and try again.'}; });
+    }
+    var toast = function(m, k){ (window.qbToast || alert)(m, k); };
+    function ticked(){ return Array.prototype.map.call(document.querySelectorAll('#qbLive input.qsel-box:checked'), function(b){
+      var a = b.closest('article[data-qid]'); return a ? a.getAttribute('data-qid') : null; }).filter(Boolean); }
+    function onPage(){ return Array.prototype.map.call(document.querySelectorAll('#qbLive article[data-obj]'), function(a){ return a.getAttribute('data-qid'); }).filter(Boolean); }
+    document.addEventListener('change', function(e){
+      if (!e.target.classList || !e.target.classList.contains('qsel-box')) return;
+      var n = ticked().length, t = document.getElementById('qbCalcPickTxt'); if (t) t.textContent = n ? 'Try on ' + n + ' ticked' : 'Try on this page';
+    });
+    document.addEventListener('click', function(e){
+      box = $('qbCalc'); if (!box || !box.contains(e.target)) return;
+      if (e.target.closest && e.target.closest('[data-bg-reload]') && !document.getElementById('qbAi')) { location.reload(); return; }
+      if (e.target.id === 'qbCalcStop') {
+        if (!confirm('Stop rewriting? Explanations already rewritten stay.')) return;
+        e.target.disabled = true; e.target.textContent = 'Stopping…';
+        post(box.getAttribute('data-cancel'), {subject_id: box.getAttribute('data-subject')}).then(function(d){ if (d.state) show(d.state); toast(d.message || d.error, d.ok ? 'success' : 'error'); });
+        return;
+      }
+      var btn = e.target.closest && e.target.closest('[data-calc-run]'); if (!btn) return;
+      var mode = btn.getAttribute('data-calc-run'), redo = mode === '1';
+      if (mode === 'pick') {
+        var ids = ticked(); if (!ids.length) ids = onPage();
+        if (!ids.length) return toast('No questions on this page.', 'warning');
+        if (!confirm('Try the calculation explanation on ' + ids.length + ' question(s)? Reported and “AI unsure” ones are left out; ones that aren\'t calculations stay as they are.')) return;
+        btn.disabled = true;
+        post(box.getAttribute('data-start'), {subject_id: box.getAttribute('data-subject'), question_ids: ids.join(',')}).then(function(d){
+          btn.disabled = false;
+          if (!d.ok) return toast(d.error || 'Could not start.', 'error');
+          box.open = true; show(d.state); toast(d.message, 'success');
+        });
+        return;
+      }
+      if (!confirm(redo ? 'Redo the explanations of every unreported, not-unsure question in this subject, including ones already rewritten and ones found not to be calculations? This uses more AI credit.'
+                        : 'Rewrite the explanations of up to ' + btn.getAttribute('data-n') + ' question(s) in the background? It costs half the live AI price and usually finishes within the hour.')) return;
+      btn.disabled = true;
+      post(box.getAttribute('data-start'), {subject_id: box.getAttribute('data-subject'), redo: redo ? '1' : ''}).then(function(d){
+        btn.disabled = false;
+        if (!d.ok) return toast(d.error || 'Could not start.', 'error');
+        box.open = true; show(d.state); toast(d.message, 'success');
+      });
+    });
+    // show the card's saved run, now and whenever filtering swaps a new card in
+    var seen = null;
+    function pick(){ var c = $('qbCalc'); if (!c || c === seen) return; seen = c;
+      try { show(JSON.parse(c.getAttribute('data-state') || 'null')); } catch (e) {} }
+    pick(); new MutationObserver(pick).observe(document.body, {childList: true, subtree: true});
+  })();
+</script>
 <script nonce="{{ csp_nonce }}">
 (function(){
   // Copy a question and its options as plain text (delegated: works after paging too).

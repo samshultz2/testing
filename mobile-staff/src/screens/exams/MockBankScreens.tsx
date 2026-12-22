@@ -411,7 +411,7 @@ const CALC_STAGE: Record<string, string> = { queued: 'Waiting for the background
   saving: 'Saving the explanations', done: 'Finished', cancelled: 'Stopped', failed: 'Failed' };
 
 /** Rewrite "Why the answer is correct" of calculation questions: formula, what each symbol means, values, working. */
-function CalcCard({ d, notify, refresh, onReports }: { d: any; notify: (k: any, m: string) => void; refresh: () => void; onReports: () => void }) {
+function CalcCard({ d, notify, refresh, onPick }: { d: any; notify: (k: any, m: string) => void; refresh: () => void; onPick: () => void }) {
   const c = d.calc || {};
   const [st, setSt] = useState<any>(c.state || null);
   const [open, setOpen] = useState(false);
@@ -463,10 +463,14 @@ function CalcCard({ d, notify, refresh, onReports }: { d: any; notify: (k: any, 
                 {'Rewrites “Why the answer is correct” for calculation questions: the formula, what each symbol stands for, the given values, what we are finding, the working step by step, then the answer.\n\nEvery question that is not reported and not marked “AI unsure” is taken as having the right answer: the AI writes the working that reaches it, replacing the explanation (a teacher\'s too). Questions that aren\'t calculations are left alone.'}
               </Text>
               {c.workers ? (
+                <>
+                <Button title="Try on some questions first" icon="flask-outline" kind="soft" onPress={onPick} style={{ marginTop: 12, minHeight: 44 }} />
+                <Text style={{ color: C.muted, fontSize: 12, marginTop: 6, lineHeight: 17 }}>Tick a few questions, press “Calc explanation” at the bottom, then open their “Why the answer is correct”.</Text>
                 <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
                   {c.pending ? <Button title={`Rewrite ${c.pending}`} icon="calculator-outline" busy={busy} onPress={() => start(false)} style={{ flex: 1.4, minHeight: 44 }} /> : null}
                   <Button title="Redo all" icon="refresh" kind="ghost" disabled={busy} onPress={() => start(true)} style={{ flex: 1, minHeight: 44 }} />
                 </View>
+                </>
               ) : <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 8 }}>This needs the background worker turned on for this school.</Text>}
             </>
           ) : null}
@@ -569,6 +573,13 @@ export function MockBankScreen({ navigation, route }: any) {
     if (!r.ok) return notify('error', r.error);
     setBg(r.state); setAiOpen(true); setSel(null); notify('success', r.message);
   };
+  const tryCalc = async (ids: number[]) => {
+    if (!(await confirm(`Try the calculation explanation on ${ids.length} question${ids.length === 1 ? '' : 's'}?`,
+      'Reported and “AI unsure” ones are left out; ones that aren\'t calculations stay as they are. Usually done within the hour.', 'Start'))) return;
+    const r = await act(M + '/bank/calc-explain', { subject_id: d.subject_id || '', question_ids: ids.join(',') });
+    if (!r.ok) return notify('error', r.error);
+    setSel(null); notify('success', r.message); p.refresh();
+  };
   const stopBg = async () => {
     if (!(await confirm('Stop the background check?', 'Questions already settled keep their results.', 'Stop'))) return;
     const r = await act(M + '/bank/ai-answers/batch-cancel', { subject_id: d.subject_id || '' });
@@ -649,6 +660,7 @@ export function MockBankScreen({ navigation, route }: any) {
     <PageView p={p} footer={() => sel ? (
       <SaveBar text={`${sel.length} selected`} sub="Tick questions to act on them together" onClose={() => setSel(null)}>
         <Button title="Check with AI" icon="sparkles-outline" disabled={!sel.length} onPress={() => setAiAsk({ ids: sel })} style={{ minHeight: 46, flex: 1.4 }} />
+        {d?.calc?.ok && d?.calc?.workers ? <Button title="Calc explanation" icon="calculator-outline" kind="soft" disabled={!sel.length} onPress={() => tryCalc(sel)} style={{ minHeight: 46, flex: 1.4 }} /> : null}
         {canWrite(d, 'mock_jamb_bank_delete') ? <Button title="Delete" icon="trash" kind="danger" disabled={!sel.length} onPress={() => del(sel)} style={{ minHeight: 46, flex: 1 }} /> : null}
       </SaveBar>
     ) : null}>{() => {
@@ -857,7 +869,7 @@ export function MockBankScreen({ navigation, route }: any) {
                   <Button title={`Delete all ${d.filtered_total}`} icon="trash" kind="danger" onPress={delMatching} style={{ minHeight: 38 }} />
                 </View>
               ) : null}
-              {canEdit && d.calc?.ok ? <CalcCard d={d} notify={notify} refresh={p.refresh} onReports={() => navigation.navigate('MockReports', { url: M + '/bank/reports' })} /> : null}
+              {canEdit && d.calc?.ok ? <CalcCard d={d} notify={notify} refresh={p.refresh} onPick={() => { setSel([]); notify('info', 'Tick the questions to try, then press “Calc explanation” at the bottom.'); }} /> : null}
               {canEdit && all.length ? (
                 <View style={[s.card, { borderWidth: 1, borderColor: tbd('#c7d2fe') }]}>
                   <Pressable onPress={() => setAiOpen(!aiOpen)} style={{ flexDirection: 'row', alignItems: 'center' }}>

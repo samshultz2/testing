@@ -3238,16 +3238,20 @@ def bank_calc_explain():
                                        'Economics and Accounting.'), 400
     if calc_explain.running(subject_id) or answer_ai_batch_running(subject_id):
         return jsonify(ok=False, error=f'An AI run on {subject.name} is already going. Wait for it, or stop it first.'), 400
-    ids = calc_explain.eligible_ids(subject_id, redo=request.form.get('redo') == '1')
+    picked = [int(x) for x in (request.form.get('question_ids') or '').split(',') if x.strip().isdigit()]
+    ids = calc_explain.eligible_ids(subject_id, redo=request.form.get('redo') == '1', only=picked or None)
     if not ids:
-        return jsonify(ok=False, error='No questions to rewrite: every question is reported, marked AI unsure, '
-                                       'or done already.'), 400
+        return jsonify(ok=False, error=('None of those questions can be sent: they are reported, marked AI unsure, '
+                                        'theory or novel questions, or waiting for a picture.') if picked else
+                       'No questions to rewrite: every question is reported, marked AI unsure, or done already.'), 400
+    left_out = len(set(picked) - set(ids)) if picked else 0
     st = calc_explain.start(subject, ids, created_by=session.get('username'))
     from utils.audit import log_action
     log_action('mock_jamb.bank_calc_explain', detail=f'questions={len(ids)}', target_type='subject', target_id=subject_id)
     return jsonify(ok=True, state=st, message=(
         f'Rewriting the explanations of {st["total"]} {subject.name} question(s) in the background. You can leave '
-        'this page; results usually come back within the hour.'))
+        'this page; results usually come back within the hour.'
+        + (f' {left_out} picked question(s) left out (reported, AI unsure, theory, novel or waiting for a picture).' if left_out else '')))
 
 
 def answer_ai_batch_running(subject_id):

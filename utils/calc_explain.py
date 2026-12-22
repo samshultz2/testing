@@ -88,10 +88,15 @@ def eligible_query(subject_id, redo=False):
     return q
 
 
-def eligible_ids(subject_id, redo=False):
+def eligible_ids(subject_id, redo=False, only=None):
+    """``only``: just these question ids (a trial on picked questions; they go
+    even if done before, but never reported or "AI unsure" ones)."""
     from models import MockJAMBQuestion
     from utils.answer_ai import skip_reason
-    rows = eligible_query(subject_id, redo).order_by(MockJAMBQuestion.id).all()
+    q = eligible_query(subject_id, redo or only is not None)
+    if only is not None:
+        q = q.filter(MockJAMBQuestion.id.in_(list(only) or [-1]))
+    rows = q.order_by(MockJAMBQuestion.id).all()
     return [q.id for q in rows if not skip_reason(q)]
 
 
