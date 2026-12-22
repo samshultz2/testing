@@ -92,7 +92,7 @@ export default function CbtSitScreen({ route, navigation }: any) {
     });
   }), [navigation, stage, sync]);
 
-  if (stage === 'loading') return <Loading text="Loading your test…" />;
+  if (stage === 'loading') return <Loading page text="Loading your test…" />;
   if (stage === 'intro') {
     return (
       <Screen>

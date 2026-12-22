@@ -108,7 +108,7 @@ export default function ScoresScreen({ navigation }: any) {
     } catch (e: any) { haptic.error(); setErr(e.message); } finally { setBusy(false); }
   };
 
-  if (page.loading && !d) return <Loading />;
+  if (page.loading && !d) return <Loading page />;
   if (page.error && !d) return <Screen><ErrorBox message={page.error} onRetry={page.reload} /></Screen>;
   if (!d) return null;
   return (

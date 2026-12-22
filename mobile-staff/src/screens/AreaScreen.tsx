@@ -13,7 +13,7 @@ export default function AreaScreen({ navigation, route }: any) {
   const { menu, areas } = useMenu();
   const { pins } = useMenuPrefs();
   const area = areas.find((a) => a.id === route.params?.id);
-  if (menu.loading && !menu.data) return <Loading />;
+  if (menu.loading && !menu.data) return <Loading page />;
   if (menu.error && !menu.data) return <Screen><ErrorBox message={menu.error} onRetry={menu.reload} /></Screen>;
   if (!area) return <Screen><Empty icon="lock-closed" text="This area isn't available on your account." /></Screen>;
   return (

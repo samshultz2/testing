@@ -93,6 +93,73 @@ def study_offline_pack(subject_id):
     return jsonify(out)
 
 
+_PIC_REF = __import__('re').compile(r"/static/uploads/([^\"'?#\s]+\.(?:png|jpe?g|gif|webp))", __import__('re').I)
+
+
+def _pack_size(subject_id):
+    """(questions, pictures, text bytes, picture bytes) of a subject saved for
+    offline, pictures counted as their phone-sized copies (a copy not made yet
+    is estimated from the original). Kept for 10 minutes."""
+    import json
+    import os
+    import time
+    from flask import current_app
+    from models import db, MockJAMBQuestion as Q, MockJAMBPassage as Passage
+    from utils import study, phone_pics
+    key = (subject_id, current_app.config.get('SQLALCHEMY_DATABASE_URI'))
+    hit = _size_cache.get(key)
+    if hit and time.time() - hit[0] < 600:
+        return hit[1]
+    base = _objective(study.usable(subject_id))
+    total = base.count()
+    sample = base.order_by(Q.id).limit(60).all()
+    per = len(json.dumps(_serialize(sample))) / max(1, len(sample)) if sample else 0
+    refs = set()
+    cols = (Q.image_url, Q.question_text, Q.explanation, Q.option_a, Q.option_b, Q.option_c, Q.option_d)
+    for row in base.with_entities(*cols).all():
+        for v in row:
+            if v and 'static/uploads/' in v:
+                refs.update(m.group(1) for m in _PIC_REF.finditer(v))
+    try:
+        for (pid,) in base.with_entities(Q.passage_id).filter(Q.passage_id.isnot(None)).distinct().all():
+            ps = db.session.get(Passage, pid)
+            for v in (getattr(ps, 'image_url', None), getattr(ps, 'body', None)):
+                if v and 'static/uploads/' in v:
+                    refs.update(m.group(1) for m in _PIC_REF.finditer(v))
+    except Exception:
+        pass
+    pic_bytes = 0
+    for rel in refs:
+        src = phone_pics.source_path(current_app, rel)
+        if not src:
+            continue
+        try:
+            got = phone_pics.phone_copy(current_app, rel) if len(refs) <= 150 else None
+            pic_bytes += os.path.getsize(got[0]) if got else min(os.path.getsize(src), 90_000)
+        except Exception:
+            pic_bytes += min(os.path.getsize(src), 90_000)
+    out = (total, len(refs), int(per * total * 1.15), int(pic_bytes * 1.37))     # stored base64 on the phone
+    _size_cache[key] = (time.time(), out)
+    return out
+
+
+_size_cache = {}
+
+
+@api_v1_bp.route('/study/offline/size/<int:subject_id>')
+@student_required
+def study_offline_size(subject_id):
+    """How much a subject takes to save for offline, with and without pictures,
+    so the phone can say so before downloading."""
+    from models import db, Subject
+    if db.session.get(Subject, subject_id) is None:
+        return api_error('Subject not found.', 404, 'none')
+    n, pics, text_b, pic_b = _pack_size(subject_id)
+    mb = lambda b: round(b / 1048576, 2)
+    return jsonify(questions=n, pictures=pics, text_mb=mb(text_b), pictures_mb=mb(pic_b),
+                   total_mb=mb(text_b + pic_b))
+
+
 @api_v1_bp.route('/study/offline/versions/<int:subject_id>')
 @student_required
 def study_offline_versions(subject_id):

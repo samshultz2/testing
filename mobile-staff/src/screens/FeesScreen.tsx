@@ -64,7 +64,7 @@ export function FeeStudentScreen({ route }: any) {
   const [err, setErr] = useState('');
   const [done, setDone] = useState('');
 
-  if (st.loading && !st.data) return <Loading />;
+  if (st.loading && !st.data) return <Loading page />;
   if (st.error) return <Screen><ErrorBox message={st.error} onRetry={st.reload} /></Screen>;
   const d = st.data; const b = d.bill;
   const methods: string[] = form.data?.methods || ['Cash', 'Bank Transfer', 'POS'];

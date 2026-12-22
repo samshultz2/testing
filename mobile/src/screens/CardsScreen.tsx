@@ -25,7 +25,7 @@ export default function CardsScreen({ navigation, route }: any) {
   const [flipped, setFlipped] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [tally, setTally] = useState({ knew: 0, again: 0 });
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const cards = data.cards || [];
   if (!cards.length || i >= cards.length) {

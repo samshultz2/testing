@@ -14,8 +14,8 @@ export default function CbtResultScreen({ route }: any) {
     if (data?.status === 'grading') { const t = setTimeout(reload, 5000); return () => clearTimeout(t); }
   }, [data, reload]);
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  if (loading && !data) return <Loading />;
-  if (data.status === 'grading') return <Loading text="Marking your test…" />;
+  if (loading && !data) return <Loading page />;
+  if (data.status === 'grading') return <Loading page text="Marking your test…" />;
   const rows = data.review.map((r: any, i: number) => {
     const letters = 'ABCD';
     return {

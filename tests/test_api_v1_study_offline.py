@@ -146,3 +146,53 @@ def test_saved_subject_updates_only_what_changed(app, client, four):
     got = client.post('/api/v1/study/offline/items/%d' % sids[2], headers=_h(tok), json={'ids': changed}).get_json()
     assert [x['id'] for x in got['items']] == [ids[0]] and got['items'][0]['v'] == v[ids[0]]
     assert 'Edited.' in got['items'][0]['explain'] and 'topics' in got and 'lessons' in got
+
+
+def test_phone_sized_pictures_and_subject_size(app, client, four, tmp_path):
+    """Question pictures go to phones as small copies, and a subject says how
+    much it takes to save before downloading."""
+    import os
+    from PIL import Image
+    from utils import phone_pics
+    _c, sids, stid = four
+    tok = _tok(app, client, stid)
+    folder = os.path.join(app.root_path, 'static', 'uploads', 'mock_jamb')
+    os.makedirs(folder, exist_ok=True)
+    name = 'phonepic_test_%d.png' % stid
+    path = os.path.join(folder, name)
+    im = Image.new('RGB', (2400, 1600))
+    px = im.load()
+    for x in range(0, 2400, 3):                  # a busy "photo" so the PNG is big
+        for y in range(0, 1600, 3):
+            px[x, y] = ((x * 7) % 255, (y * 3) % 255, (x + y) % 255)
+    im.save(path, 'PNG')
+    app.config['PHONE_PICS_DIR'] = str(tmp_path / 'pp')
+    old_text = None
+    try:
+        with app.app_context():
+            q = MockJAMBQuestion.query.filter_by(subject_id=sids[2], mock_exam_id=None).first()
+            q.image_url, qid = '/static/uploads/mock_jamb/' + name, q.id
+            old_text = q.question_text
+            q.question_text = (old_text or '') + ' [img: /static/uploads/mock_jamb/%s]' % name
+            db.session.commit()
+        r = client.get('/api/v1/pic/mock_jamb/' + name)
+        assert r.status_code == 200 and r.mimetype in ('image/jpeg', 'image/png')
+        assert len(r.data) < os.path.getsize(path) / 3                  # much smaller
+        assert Image.open(__import__('io').BytesIO(r.data)).width == phone_pics.WIDTH
+        assert 'no-store' not in r.headers.get('Cache-Control', '') and 'max-age' in r.headers['Cache-Control']
+        assert client.get('/api/v1/pic/mock_jamb/' + name).data == r.data            # made once, kept
+        assert client.get('/api/v1/pic/../config.py').status_code == 404
+        assert client.get('/api/v1/pic/mock_jamb/nothere.png').status_code == 404
+        pack = client.get('/api/v1/study/offline/pack/%d' % sids[2], headers=_h(tok)).get_json()
+        it = next(x for x in pack['items'] if x['id'] == qid)
+        assert it['image'].endswith('/api/v1/pic/mock_jamb/' + name) and it['image'].startswith('http')
+        assert '/api/v1/pic/mock_jamb/' + name in it['html'] and '/static/uploads/' not in it['html']
+        z = client.get('/api/v1/study/offline/size/%d' % sids[2], headers=_h(tok)).get_json()
+        assert z['questions'] == pack['total'] and z['pictures'] == 1
+        assert z['text_mb'] >= 0 and 0 < z['pictures_mb'] < 1 and z['total_mb'] >= z['pictures_mb']
+        assert client.get('/api/v1/study/offline/size/999999', headers=_h(tok)).status_code == 404
+    finally:
+        os.remove(path)
+        with app.app_context():
+            q = db.session.get(MockJAMBQuestion, qid)
+            q.image_url = None; q.question_text = old_text; db.session.commit()

@@ -53,7 +53,7 @@ export function AttDailyScreen({ route, navigation }: any) {
   const abs = useLoader<any>(() => (cls && date ? api.site('/attendance/api/absentees', q) : null), [cls, date]);
   const reload = () => { sum.reload(); week.reload(); abs.reload(); };
 
-  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading />;
+  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading page />;
   const x = sum.data;
   const total = x ? x.total_students : 0;
   const rate = x ? (x.attendance_percentage ?? (total ? ((x.morning_present + x.afternoon_present) / (2 * total)) * 100 : 0)) : 0;
@@ -183,7 +183,7 @@ export function AttWeeklyScreen({ route }: any) {
   const [week, setWeek] = useState('');
   useEffect(() => { if (d && !week) setWeek(String(p.week_id || d.default_week || d.weeks[0]?.id || '')); }, [d]); // eslint-disable-line react-hooks/exhaustive-deps
   const rep = useLoader<any>(() => (cls && week ? api.site('/attendance/api/report/weekly', { assignment_id: cls, week_id: week }) : null), [cls, week]);
-  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading />;
+  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading page />;
   const w = rep.data;
   const ct = w?.class_totals;
   const maxPossible = w ? w.total_students * w.times_opened : 0;
@@ -298,13 +298,13 @@ export function AttTermlyScreen({ route, navigation }: any) {
   const [q, setQ] = useState('');
   const setCls = (v: string) => { setClsRaw(v); setBand(''); setQ(''); };
   const rep = useLoader<any>(() => (cls ? api.site('/attendance/api/report/termly', { assignment_id: cls }) : null), [cls]);
-  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading />;
+  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading page />;
 
   const body = () => {
     if (!cls) return <Pick icon="hand-left-outline" title="Pick a class" text={`Choose a class to see its termly attendance${d.term ? ` for ${d.term.name}` : ''}.`} />;
     if (rep.error) return /no weeks/i.test(rep.error) ? <Pick icon="calendar-outline" title="No weeks set up yet" text="Add this term's weeks in Term Setup, then the termly report fills in as attendance is marked." /> : <ErrorBox message={rep.error} onRetry={rep.reload} />;
     const r = rep.data;
-    if (!r) return <Loading />;
+    if (!r) return <Loading page />;
     const ct = r.class_totals; const ti = r.term_info;
     const soFar = ti.times_opened_so_far ?? ti.total_times_opened;
     const daysSoFar = ti.school_days_so_far ?? ti.total_school_days;
@@ -402,7 +402,7 @@ export function AttAlertsScreen({ route, navigation }: any) {
   const [thr, setThr] = useState(75);
   const [custom, setCustom] = useState('');
   const rep = useLoader<any>(() => (d ? api.site('/attendance/api/report/alerts', { threshold: thr, term_id: d.term?.id || '' }) : null), [d, thr]);
-  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading />;
+  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading page />;
   const r = rep.data;
   const critical = r ? r.alerts.filter((x: any) => x.status === 'critical').length : 0;
   const byClass: Record<string, any[]> = {};

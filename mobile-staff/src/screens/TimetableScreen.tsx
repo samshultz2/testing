@@ -11,7 +11,7 @@ import { tbg, tfg, tbd } from '../theme';
 export default function TimetableScreen({ navigation }: any) {
   const [term, setTerm] = useState<any>('');
   const t = useLoad(() => api.web('timetable/mine', term ? { term_id: term } : {}), [term]);
-  if (t.loading && !t.data) return <Loading />;
+  if (t.loading && !t.data) return <Loading page />;
   if (t.error) return <Screen><ErrorBox message={t.error} onRetry={t.reload} /></Screen>;
   const d: any = t.data;
   const clock = d.clock || { weekday: 0, minutes: 0 };

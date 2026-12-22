@@ -172,7 +172,7 @@ export default function PracticeScreen({ route, navigation }: any) {
     finally { setWhyBusy(false); }
   };
 
-  if (loading) return <Loading text="Picking questions…" />;
+  if (loading) return <Loading page text="Picking questions…" />;
   if (error) return <Screen><ErrorBox message={error} onRetry={offline ? undefined : reload} /></Screen>;
   if (!q) return <Screen><Card><P muted>No questions.</P></Card></Screen>;
 

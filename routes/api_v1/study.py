@@ -26,10 +26,26 @@ def _abs_items(items):
     """Make image links absolute, and mark questions from subjects that get the
     JAMB calculator (Maths, Physics, Chemistry …) so the app can offer it."""
     from utils.mock_jamb_sitting import is_calculation_subject
+    from utils.phone_pics import phone_html, phone_url
     host = request.host_url.rstrip('/')
     for it in items:
+        # pictures come as phone-sized copies (smaller downloads)
+        if it.get('image'):
+            it['image'] = phone_url(str(it['image']), host)
         if it.get('image') and str(it['image']).startswith('/'):
             it['image'] = host + it['image']
+        for k, v in list(it.items()):
+            if isinstance(v, str) and 'static/uploads/' in v and k != 'image':
+                it[k] = phone_html(v, host)
+            elif k == 'options' and isinstance(v, (list, dict)):
+                vals = v.items() if isinstance(v, dict) else enumerate(v)
+                for i, o in list(vals):
+                    if isinstance(o, str):
+                        v[i] = phone_html(o, host)
+                    elif isinstance(o, dict):
+                        for kk, vv in o.items():
+                            if isinstance(vv, str):
+                                o[kk] = phone_html(vv, host)
         it['calc'] = bool(it.get('subject') and is_calculation_subject(it['subject']))
     return items
 

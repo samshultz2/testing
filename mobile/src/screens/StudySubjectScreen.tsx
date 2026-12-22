@@ -26,7 +26,7 @@ export default function StudySubjectScreen({ route, navigation }: any) {
   const [pick, setPick] = useState('all');
   const [n, setN] = useState(20);
   const [topic, setTopic] = useState('');
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const topics: any[] = (data.topics || []).filter((t: any) => t.topic || t.name);
   return (

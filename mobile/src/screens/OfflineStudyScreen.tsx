@@ -57,6 +57,7 @@ export default function OfflineStudyScreen({ navigation }: any) {
   const [legacy, setLegacy] = useState<Pack[]>([]);
   const [legacyPending, setLegacyPending] = useState(0);
   const [pictures, setPictures] = useState(false);
+  const [sizes, setSizes] = useState<Record<number, { text_mb: number; pictures_mb: number; pictures: number }>>({});
   const [prog, setProg] = useState('');
   const [msg, setMsg] = useState('');
 
@@ -82,6 +83,28 @@ export default function OfflineStudyScreen({ navigation }: any) {
     refresh();
   };
 
+  // How much each subject takes to save (asked once each, while online).
+  useEffect(() => {
+    if (!online || !server) return;
+    let live = true;
+    (async () => {
+      for (const x of server) {
+        if (!live || sizes[x.id]) continue;
+        try {
+          const r: any = await api.get(`/study/offline/size/${x.id}`);
+          if (live) setSizes((o) => ({ ...o, [x.id]: r }));
+        } catch { /* size just isn't shown */ }
+      }
+    })();
+    return () => { live = false; };
+  }, [online, server]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sizeOf = (id: number) => {
+    const z = sizes[id];
+    if (!z) return '';
+    const mbs = pictures ? z.text_mb + z.pictures_mb : z.text_mb;
+    return ' · ' + (mbs < 0.1 ? 'under 0.1 MB' : `about ${mbs.toFixed(1)} MB`) + (pictures && z.pictures ? ` (${z.pictures} pictures)` : '');
+  };
+
   const save = async (s: any) => {
     setMsg(''); setProg(`${s.name}: starting…`);
     try {
@@ -103,7 +126,7 @@ export default function OfflineStudyScreen({ navigation }: any) {
       : 'Notifications are off for EduSyncra. Turn them on in the phone’s Settings, then try again.');
   };
 
-  if (!subs || !info) return <Loading />;
+  if (!subs || !info) return <Loading page />;
   const have = new Set(subs.map((x) => x.id));
   const toAdd = (server || []).filter((x) => !have.has(x.id));
   const pending = (st?.pending || 0) + legacyPending;
@@ -155,10 +178,10 @@ export default function OfflineStudyScreen({ navigation }: any) {
         {!online ? <P muted>Connect to the internet to save more subjects.</P> : server === null ? <Loading /> : !toAdd.length
           ? <P muted>All your subjects are on this phone.</P> : (
           <>
-            <Check on={pictures} onPress={() => setPictures(!pictures)} label="Include pictures (diagrams and graphs) — uses more data" />
+            <Check on={pictures} onPress={() => setPictures(!pictures)} label="Include pictures (diagrams and graphs) — the sizes below change with this" />
             {toAdd.map((x) => (
               <Row key={x.id} icon="cloud-download" tint={x.mine ? 'indigo' : 'slate'} title={x.name}
-                sub={`${x.questions} questions${x.mine ? ' · your subject' : ''}`}
+                sub={`${x.questions} questions${sizeOf(x.id)}${x.mine ? ' · your subject' : ''}`}
                 right={<Pill text="Save" tint="indigo" />} onPress={prog ? undefined : () => save(x)} />
             ))}
           </>
@@ -206,7 +229,7 @@ export function OfflineSubjectScreen({ route, navigation }: any) {
   }, [sid]);
   useFocusEffect(useCallback(() => { load(); }, [load]));
   useEffect(() => { navigation.setOptions({ title: name }); }, [name, navigation]);
-  if (!s || !meta) return <Loading />;
+  if (!s || !meta) return <Loading page />;
   const go = (set: string, extra: any = {}, title = name) => navigation.navigate('Practice', { local: { sid, set, n: 20, ...extra }, title, ...(extra.quiz ? { mode: 'quiz' } : {}) });
   const topics = s.topics.filter((t) => t.questions > 0);
   return (

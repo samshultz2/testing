@@ -15,7 +15,7 @@ export default function NoticesScreen({ navigation }: any) {
   const { features } = useAuth();
   const n = useLoad(() => api.web('notices'));
   const [open, setOpen] = useState<number | null>(null);
-  if (n.loading && !n.data) return <Loading />;
+  if (n.loading && !n.data) return <Loading page />;
   const items = n.data?.items || [];
   return (
     <Screen refreshing={n.loading && !!n.data} onRefresh={n.reload}>

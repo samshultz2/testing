@@ -20,7 +20,7 @@ export default function ResultsScreen({ navigation }: any) {
     } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
   };
 
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   const terms = data?.terms || [];
   return (
     <Screen top refreshing={loading} onRefresh={reload}>

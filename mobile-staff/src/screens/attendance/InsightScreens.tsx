@@ -231,7 +231,7 @@ export function AttInterventionsScreen({ route, navigation }: any) {
   const [f, setF] = useState({ kind: 'Note', body: '', next_action: '', next_date: '' });
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: any; text: string } | null>(null);
-  if (!t) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading />;
+  if (!t) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading page />;
   const d = rep.data;
   const v = view || (d && d.active.length ? 'active' : d && d.recommendations.length ? 'recommended' : 'active');
   const status = async (id: number, st: string) => {
@@ -325,7 +325,7 @@ export function AttAnalyticsScreen({ route, navigation }: any) {
   const [channel, setChannel] = useState('SMS');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: any; text: string } | null>(null);
-  if (!t) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading />;
+  if (!t) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading page />;
   const d = rep.data;
   const head = (
     <Head title="Attendance analytics" sub={t.term?.name}
@@ -336,7 +336,7 @@ export function AttAnalyticsScreen({ route, navigation }: any) {
   );
   if (!tid) return <Screen>{head}<Pick icon="analytics-outline" title="No term" text="Set up a term to see analytics." /></Screen>;
   if (rep.error) return <Screen>{head}<ErrorBox message={rep.error} onRetry={rep.reload} /></Screen>;
-  if (!d) return <Loading text="Crunching attendance…" />;
+  if (!d) return <Loading page text="Crunching attendance…" />;
 
   const k = d.kpis; const dist = d.distribution;
   const total = dist.excellent + dist.good + dist.fair + dist.poor;

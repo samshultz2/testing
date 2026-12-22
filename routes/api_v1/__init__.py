@@ -104,8 +104,10 @@ def body():
 
 @api_v1_bp.after_request
 def _api_headers(resp):
-    # Personal data: never cache on a shared device or proxy.
-    resp.headers['Cache-Control'] = 'no-store'
+    # Personal data: never cache on a shared device or proxy (phone-sized
+    # question pictures are public files and may be cached).
+    if request.endpoint != 'api_v1.phone_pic':
+        resp.headers['Cache-Control'] = 'no-store'
     resp.headers['X-API-Version'] = str(API_VERSION)
     # Any origin may call: the API takes no cookies (Bearer token only), so a
     # page can only act for a student whose token it already holds.
@@ -116,4 +118,4 @@ def _api_headers(resp):
     return resp
 
 
-from routes.api_v1 import auth, student, exams, study, study_more, staff, staff_offline, staff_offline_scores, staff_offline_clock, staff_offline_library, study_offline, updates  # noqa: E402,F401  (registers routes)
+from routes.api_v1 import auth, student, exams, study, study_more, staff, staff_offline, staff_offline_scores, staff_offline_clock, staff_offline_library, study_offline, updates, pics  # noqa: E402,F401  (registers routes)

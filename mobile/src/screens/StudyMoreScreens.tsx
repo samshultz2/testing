@@ -44,7 +44,7 @@ export function NovelScreen({ navigation }: any) {
       setKept(true);
     } catch (e: any) { setErr(e.message); } finally { setSaving(''); }
   };
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const size = n ?? data.default;
   const p = data.progress;
@@ -95,7 +95,7 @@ export function NovelChapterScreen({ route, navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => keptGet<any>(`/study/novel/chapters/${number}`), [number]);
   React.useEffect(() => { navigation.setOptions({ title: `Chapter ${number}` }); }, [navigation, number]);
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  if (loading || !data) return <Loading />;
+  if (loading || !data) return <Loading page />;
   const body = `<h3 style="margin-top:0">${esc(data.chapter_title || 'Chapter ' + data.number)}</h3>`
     + `<p style="color:#64748b;font-size:14px">${summary ? data.summary_minutes : data.minutes} min read${summary ? ' · summary' : ''}</p>`
     + `<div style="-webkit-user-select:text;user-select:text">${summary ? data.summary_html : data.html}</div>`;
@@ -142,7 +142,7 @@ export function TopicNotesScreen({ route, navigation }: any) {
     }
   }, [subjectId, topic]);
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  if (loading || !data) return <Loading />;
+  if (loading || !data) return <Loading page />;
   let h = data.lesson ? `<div class="passage" style="font-size:16px">${data.lesson}</div>` : '';
   h += `<h3>What JAMB asked (${data.total} past question${data.total === 1 ? '' : 's'})</h3>`;
   h += data.facts.map((f: any) => `<div class="review-item"><div class="qnum">${esc([f.body, f.year].filter(Boolean).join(' '))}</div>${f.html}`
@@ -173,7 +173,7 @@ export function RepeatsScreen({ route }: any) {
   const [page, setPage] = useState(1);
   const { data, error, loading, reload } = useLoad(() => api.get(`/study/subjects/${subjectId}/repeats?page=${page}`), [subjectId, page]);
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  if (loading || !data) return <Loading />;
+  if (loading || !data) return <Loading page />;
   if (!data.groups.length) return <Screen><Card><P muted>No repeated questions found in {data.subject} yet.</P></Card></Screen>;
   const h = data.groups.map((g: any) => {
     const m = g.main;
@@ -203,7 +203,7 @@ export function PlanScreen({ navigation }: any) {
   const { data, error, loading, reload, setData } = useLoad(() => api.get('/study/plan'));
   useFocusEffect(React.useCallback(() => { reload(); }, [reload]));
   const [busy, setBusy] = useState(false);
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   if (error && !data) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const open = (b: any) => openPlanBlock(navigation, b);
   return (
@@ -239,7 +239,7 @@ export function PlanScreen({ navigation }: any) {
 // ---- class leaderboard -------------------------------------------------------------
 export function LeaderboardScreen() {
   const { data, error, loading, reload } = useLoad(() => api.get('/study/leaderboard'));
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   return (
     <Screen refreshing={loading} onRefresh={reload}>
@@ -261,7 +261,7 @@ export function SprintScreen({ navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => api.get('/study/sprint'));
   const [section, setSection] = useState('');
   const [n, setN] = useState<number | null>(null);
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const size = n ?? data.size;
   return (

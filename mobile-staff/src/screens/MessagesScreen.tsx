@@ -51,7 +51,7 @@ export function ComposeScreen({ navigation, route }: any) {
     return () => clearTimeout(t);
   }, [q, to]);
 
-  if (form.loading && !d) return <Loading />;
+  if (form.loading && !d) return <Loading page />;
   if (form.error) return <Screen><ErrorBox message={form.error} onRetry={form.reload} /></Screen>;
   const send = async () => {
     setBusy(true); setErr('');
@@ -110,7 +110,7 @@ export function MessageScreen({ route }: any) {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState(route.params.note || '');
   const [err, setErr] = useState('');
-  if (m.loading && !m.data) return <Loading />;
+  if (m.loading && !m.data) return <Loading page />;
   if (m.error) return <Screen><ErrorBox message={m.error} onRetry={m.reload} /></Screen>;
   const d = m.data; const msg = d.msg;
   const sendAll = async () => {

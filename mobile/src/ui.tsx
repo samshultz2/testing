@@ -255,8 +255,16 @@ export function Field({ label, icon, secureTextEntry, ...props }: TextInputProps
   );
 }
 
-export function Loading({ text }: { text?: string }) {
-  return <Skeleton text={text} />;
+/** Loading. ``page``: the whole screen is waiting, so show placeholder cards;
+ *  otherwise a spinner where the content will go (inside a card or list). */
+export function Loading({ text, page }: { text?: string; page?: boolean }) {
+  if (page) return <Skeleton text={text} />;
+  return (
+    <View style={{ padding: 28, alignItems: 'center', justifyContent: 'center' }}>
+      <ActivityIndicator size="large" color={C.brand} />
+      {text ? <Text style={{ marginTop: 12, color: C.muted }}>{text}</Text> : null}
+    </View>
+  );
 }
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {

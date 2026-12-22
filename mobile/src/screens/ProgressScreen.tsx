@@ -9,7 +9,7 @@ import {
 
 export default function ProgressScreen({ navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => api.get('/study/progress'));
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const p = data.projection || {};
   const ov = data.overview || {};

@@ -11,8 +11,8 @@ export default function MockResultScreen({ route, navigation }: any) {
     if (data?.status === 'grading') { const t = setTimeout(reload, 5000); return () => clearTimeout(t); }
   }, [data, reload]);
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  if (loading && !data) return <Loading />;
-  if (data.status === 'grading') return <Loading text="Marking your paper…" />;
+  if (loading && !data) return <Loading page />;
+  if (data.status === 'grading') return <Loading page text="Marking your paper…" />;
   return (
     <Screen>
       <H1>{data.exam.name}</H1>

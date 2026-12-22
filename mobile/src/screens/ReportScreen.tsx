@@ -27,7 +27,7 @@ export default function ReportScreen({ route }: any) {
     } catch (e: any) { setPdfErr(e.message || 'Could not download the report card.'); } finally { setBusy(false); }
   };
 
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const r = data.report;
   return (

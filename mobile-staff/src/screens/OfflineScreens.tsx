@@ -58,7 +58,7 @@ export function OfflineLockScreen() {
       : `That PIN isn't right. ${r.left} tr${r.left === 1 ? 'y' : 'ies'} left.`);
     if (r.result === 'locked') setKind('none');
   };
-  if (!kind) return <Loading />;
+  if (!kind) return <Loading page />;
   return (
     <View style={{ flex: 1, backgroundColor: C.bg, paddingTop: insets.top + 40, paddingHorizontal: 24 }}>
       <View style={{ alignItems: 'center' }}>
@@ -152,7 +152,7 @@ export function OfflineScreen({ navigation }: any) {
     setMeta(m); setKeep(k); setSmeta(sm); setSkeep(sk); setLock(l); setSize(z);
   }, []);
   useEffect(() => { load(); }, [load, st?.last_ok, st?.classes, sc?.last_ok, sc?.sheets]);
-  if (!st || !sc) return <Loading />;
+  if (!st || !sc) return <Loading page />;
   const doAtt = !!features.attendance, doSc = !!features.scores, doLib = !!features.library_desk;
   if (!doAtt && !doSc && !doLib) return <Screen><Empty icon="cloud-offline-outline" text="Nothing in your work runs offline yet." /></Screen>;
   const classes: { id: number; name: string }[] = meta?.classes || [];
@@ -328,7 +328,7 @@ export function AttOfflineStatsScreen({ route, navigation }: any) {
     Promise.all([getClass(id), getMeta()]).then(([doc, meta]) => setData(doc && meta ? { doc, meta } : null)).catch(() => setData(null));
   }, [id, st?.last_ok]);
   const stats = useMemo(() => (data ? classStats(data.doc, data.meta, localToday()) : null), [data]);
-  if (data === undefined) return <Loading />;
+  if (data === undefined) return <Loading page />;
   if (!data || !stats) return <Screen><Empty icon="cloud-offline-outline" text="This class isn't kept on this phone." /></Screen>;
   const { meta, doc } = data;
   const band = (p: number) => (p >= 90 ? '#15803d' : p >= 75 ? C.brand : p >= 50 ? '#b45309' : '#b91c1c');

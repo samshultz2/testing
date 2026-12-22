@@ -8,7 +8,7 @@ export default function TimetableScreen() {
   const { data, error, loading, reload } = useLoad(() => api.get('/timetable'));
   const today = new Date().getDay();               // 0 Sunday … 6 Saturday
   const [day, setDay] = useState(today >= 1 && today <= 5 ? today - 1 : 0);
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   const tt = data?.timetable;
   return (
     <Screen refreshing={loading} onRefresh={reload}>

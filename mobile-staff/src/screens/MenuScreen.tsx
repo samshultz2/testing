@@ -41,7 +41,7 @@ export default function MenuScreen({ navigation }: any) {
   const { menu, areas } = useMenu();
   const { pins, recents } = useMenuPrefs();
   const [edit, setEdit] = useState(false);
-  if (menu.loading && !menu.data) return <Loading />;
+  if (menu.loading && !menu.data) return <Loading page />;
   if (menu.error && !menu.data) return <Screen top><ErrorBox message={menu.error} onRetry={menu.reload} /></Screen>;
   const pinned = pins.map((k) => findItem(areas, k)).filter(Boolean) as NonNullable<ReturnType<typeof findItem>>[];
   const recent = recents.map((r) => ({ r, f: findItem(areas, r.key) })).filter((x) => x.f).slice(0, 4);

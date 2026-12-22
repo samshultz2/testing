@@ -371,7 +371,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
     });
   }, [navigation, d, query, saved, hasFilters]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!d && loading) return <Loading text="Loading students…" />;
+  if (!d && loading) return <Loading page text="Loading students…" />;
   if (!d && error) return <View style={{ flex: 1, backgroundColor: C.bg, padding: 16 }}><ErrorBox message={error} onRetry={() => load(query, 1)} /></View>;
 
   return (

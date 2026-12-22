@@ -105,7 +105,7 @@ function SignedIn({ id }: { id: number }) {
 
 function Root() {
   const { ready, baseUrl, school, student, stale, locked } = useAuth();
-  if (!ready) return <Loading text="Starting…" />;
+  if (!ready) return <Loading page text="Starting…" />;
   if (stale) return <ReconnectScreen />;
   return (
     <>

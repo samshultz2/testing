@@ -22,7 +22,7 @@ export function PaperHomeScreen({ navigation }: any) {
   const [chosen, setChosen] = useState<number[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   if (error && !data) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const pick = chosen ?? data.chosen;
   const toggle = (id: number) => setChosen(pick.includes(id) ? pick.filter((x: number) => x !== id)
@@ -127,7 +127,7 @@ export function PaperSitScreen({ route, navigation }: any) {
     });
   }), [navigation, paper, sync]);
 
-  if (!paper) return err ? <Screen><ErrorBox message={err} onRetry={load} /></Screen> : <Loading text="Preparing your paper…" />;
+  if (!paper) return err ? <Screen><ErrorBox message={err} onRetry={load} /></Screen> : <Loading page text="Preparing your paper…" />;
   const S = subjects[sub];
   const i = pos[sub] || 0;
   const q = S.qs[i];
@@ -182,7 +182,7 @@ export function PaperResultScreen({ route, navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => api.get(`/study/papers/${id}`), [id]);
   const [sub, setSub] = useState(0);
   const [show, setShow] = useState<'score' | 'review'>('score');
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (data.status !== 'submitted') return <Screen><P>This paper is still in progress.</P></Screen>;
   const chip = (label: string, on: boolean, press: () => void, key?: any) => (

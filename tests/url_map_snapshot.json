@@ -605,6 +605,13 @@
 ]
 ],
 [
+"api_v1.phone_pic",
+"/api/v1/pic/<path:rel>",
+[
+"GET"
+]
+],
+[
 "api_v1.ping",
 "/api/v1/ping",
 [
@@ -945,6 +952,13 @@
 [
 "api_v1.study_offline_pack",
 "/api/v1/study/offline/pack/<int:subject_id>",
+[
+"GET"
+]
+],
+[
+"api_v1.study_offline_size",
+"/api/v1/study/offline/size/<int:subject_id>",
 [
 "GET"
 ]

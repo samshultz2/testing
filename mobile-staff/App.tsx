@@ -155,7 +155,7 @@ const tabHeader = { headerStyle: { backgroundColor: C.bg }, headerShadowVisible:
 
 function Root() {
   const { ready, baseUrl, school, user, locked } = useAuth();
-  if (!ready) return <Loading text="Starting…" />;
+  if (!ready) return <Loading page text="Starting…" />;
   if (locked) return <OfflineLockScreen />;
   return (
     <Stack.Navigator screenOptions={header}>

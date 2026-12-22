@@ -66,7 +66,7 @@ export default function MockSitScreen({ route, navigation }: any) {
     });
   }), [navigation, stage, sync]);
 
-  if (stage === 'loading') return <Loading text="Preparing your paper…" />;
+  if (stage === 'loading') return <Loading page text="Preparing your paper…" />;
   if (stage === 'intro') {
     return (
       <Screen>

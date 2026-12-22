@@ -40,7 +40,7 @@ export default function StudentProfileScreen({ route, navigation }: any) {
   useEffect(() => { load(); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => navigation.addListener('focus', () => { if (d) load(); }), [navigation, d]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!d) return loading ? <Loading /> : <Screen><ErrorBox message={error} onRetry={load} /></Screen>;
+  if (!d) return loading ? <Loading page /> : <Screen><ErrorBox message={error} onRetry={load} /></Screen>;
   const st = d.student || {};
   const urls = d.urls || {};
   const canEdit = canWrite(d, 'edit');

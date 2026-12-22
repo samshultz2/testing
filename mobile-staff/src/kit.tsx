@@ -301,7 +301,7 @@ export function Check({ label, value, onChange, sub, left }: { label: string; va
 export function PageView({ p, children, footer }: { p: { data: any; error: string; loading: boolean; refresh: () => any }; children: () => React.ReactNode; footer?: () => React.ReactNode }) {
   if (!p.data) {
     if (p.error) return <Screen><ErrorBox message={p.error} onRetry={p.refresh} /></Screen>;
-    return <Loading />;
+    return <Loading page />;
   }
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>

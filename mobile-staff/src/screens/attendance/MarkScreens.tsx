@@ -160,7 +160,7 @@ export function AttMarkScreen({ route, navigation }: any) {
   const reload = () => { if (local) syncAttendance(); else roster.reload(); };
   const loadingRoster = local ? false : roster.loading;
 
-  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading />;
+  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading page />;
   if (!d.can_mark) return <Screen><Pick icon="lock-closed-outline" title="View only" text="Your account can see attendance reports but not mark registers." /></Screen>;
 
   return (
@@ -302,7 +302,7 @@ export function AttWeekScreen({ route }: any) {
     setMsg({ tone: 'success', text: `Week ${w.week_number} saved: ${days.length} days, ${list.length} students (${fmtPct(rate)} present).` });
   };
 
-  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading />;
+  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading page />;
   if (!d.can_mark) return <Screen><Pick icon="lock-closed-outline" title="View only" text="Your account can see attendance reports but not mark registers." /></Screen>;
   const CW = split ? 52 : 40;
   const NW = 124;

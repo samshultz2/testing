@@ -30,7 +30,7 @@ export default function AttendanceScreen({ navigation }: any) {
   const [termId, setTermId] = useState<number | null>(null);
   const ctx = useAttCtx(termId);
   const d = ctx.data;
-  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading />;
+  if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading page />;
   const tid = termId || d.term?.id || null;
   const open = (screen: string, extra: Record<string, any> = {}) => navigation.push(screen, { term_id: tid, ...extra });
   const mine = d.default_class ? d.classes.find((c) => c.id === d.default_class) : null;

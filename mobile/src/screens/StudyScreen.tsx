@@ -23,7 +23,7 @@ function Abbr({ name, i }: { name: string; i: number }) {
 export default function StudyScreen({ navigation }: any) {
   const { data, error, code, loading, reload } = useLoad(() => api.get('/study'));
   useFocusEffect(React.useCallback(() => { reload(); }, [reload]));
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   if (error && !data) {
     const off = code === 'offline';
     return (

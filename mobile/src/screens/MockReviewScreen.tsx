@@ -14,7 +14,7 @@ export default function MockReviewScreen({ route }: any) {
   const { data, error, loading, reload } = useLoad(
     () => api.get(`/mock/${route.params.examId}/review${sid ? '?s=' + sid : ''}`), [sid]);
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  if (!data) return <Loading />;
+  if (!data) return <Loading page />;
   const rows = show === 'all' ? data.rows : data.rows.filter((r: any) => r.state !== 'correct');
   const chip = (label: string, on: boolean, press: () => void, key?: any) => (
     <Pressable key={key ?? label} onPress={press} style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: on ? C.brand : C.soft }}>

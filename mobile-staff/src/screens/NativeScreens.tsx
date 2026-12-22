@@ -51,7 +51,7 @@ export function ScanScreen({ navigation, route }: any) {
       </View>
     </Card>
   );
-  if (!perm) return <Loading />;
+  if (!perm) return <Loading page />;
   if (!perm.granted) {
     return (
       <Screen>
@@ -223,7 +223,7 @@ export function NotificationsScreen({ navigation }: any) {
     try { await api.sitePost('/api/notifications/read-all'); } catch { /* ignore */ }
     load();
   };
-  if (!d) return err ? <Screen><Blank icon="cloud-offline-outline" title="Couldn't load" text={err}><Button title="Try again" onPress={load} /></Blank></Screen> : <Loading />;
+  if (!d) return err ? <Screen><Blank icon="cloud-offline-outline" title="Couldn't load" text={err}><Button title="Try again" onPress={load} /></Blank></Screen> : <Loading page />;
   const items: any[] = d.items || [];
   return (
     <Screen refreshing={loading} onRefresh={load}>

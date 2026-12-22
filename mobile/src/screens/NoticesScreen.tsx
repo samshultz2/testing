@@ -6,7 +6,7 @@ import { C, Card, Empty, ErrorBox, IconBox, Loading, P, Pill, Screen, Text } fro
 
 export default function NoticesScreen() {
   const { data, error, loading, reload } = useLoad(() => api.get('/notices'));
-  if (loading && !data) return <Loading />;
+  if (loading && !data) return <Loading page />;
   return (
     <Screen refreshing={loading} onRefresh={reload}>
       {error ? <ErrorBox message={error} onRetry={reload} /> : null}

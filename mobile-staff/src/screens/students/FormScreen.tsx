@@ -153,7 +153,7 @@ export default function StudentFormScreen({ route, navigation }: any) {
     else navigation.goBack();
   };
 
-  if (!d) return error ? <Screen><ErrorBox message={error} onRetry={load} /></Screen> : <Loading text="Opening the form…" />;
+  if (!d) return error ? <Screen><ErrorBox message={error} onRetry={load} /></Screen> : <Loading page text="Opening the form…" />;
   const name = [f.surname, f.first_name].filter(Boolean).join(' ');
   const done = (keys: string[]) => keys.some((k) => (f[k] || '').trim());
 
