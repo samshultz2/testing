@@ -107,7 +107,7 @@ export function GradeBreakdownScreen({ navigation, route }: any) {
             </Blank>
           ) : (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 { label: `${pshort} rate`, value: O.pass_pct, unit: '%', sub: `${O.pass_n} of ${O.n} entries`, tone: O.pass_pct >= 70 ? 'good' : O.pass_pct >= 50 ? 'mid' : 'bad' },
                 { label: 'Subject entries', value: O.n, sub: `${R.subjects.length} subjects` },
                 top && { label: 'Top branch', value: top.branch, sub: `GPA ${Number(top.gpa).toFixed(2)} · ${top.pass_pct}%` },

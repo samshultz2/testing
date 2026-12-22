@@ -253,7 +253,7 @@ export function SchoolExamScreen({ navigation, route }: any) {
             </Blank>
           ) : (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 { label: 'Candidates', value: k.candidates ?? 0 },
                 { label: `${sc.benchmark_credits || 5}+ credits`, value: n1(k.benchmark_rate), unit: '%', tone: (k.benchmark_rate ?? 0) >= 50 ? 'good' : 'bad' },
                 { label: 'Credit in core', value: n1(k.core_credit_rate), unit: '%' },
@@ -650,7 +650,7 @@ export function SchoolExamPasteScreen({ navigation, route }: any) {
           {!pv ? <Button title="Check" icon="eye" busy={busy} onPress={check} /> : (
             <>
               {(prev.errors || []).map((e: string, i: number) => <Banner key={i} tone="warn" text={e} />)}
-              <Tiles items={[{ label: 'Ready to save', value: prev.n_ready ?? 0, tone: 'good' }, { label: 'Lines', value: rows.length }]} />
+              <Tiles hero items={[{ label: 'Ready to save', value: prev.n_ready ?? 0, tone: 'good' }, { label: 'Lines', value: rows.length }]} />
               {rows.map((r: any) => {
                 const stu = r.student;
                 const bad = (r.errors || []).length && !r.placement;
@@ -743,7 +743,7 @@ export function SchoolExamAnalyticsScreen({ navigation, route }: any) {
           {(d.years || []).length ? <Select label="Exam year" value={d.year} options={yearOpts(d.years, d.year)} onChange={(v) => p.go({ year: v })} /> : null}
           {!k.candidates ? <Blank icon="analytics" title="No results for this year yet" /> : (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 { label: 'Candidates', value: k.candidates },
                 { label: `${sc.benchmark_credits}+ credits`, value: n1(k.benchmark_rate), unit: '%' },
                 { label: 'Credit in core', value: n1(k.core_credit_rate), unit: '%' },
@@ -843,7 +843,7 @@ export function SchoolExamCompareScreen({ route }: any) {
           {(d.years || []).length ? <Select label="Exam year" value={d.year} options={yearOpts(d.years, d.year)} onChange={(v) => p.go({ year: v })} /> : null}
           {!a.candidates && !b.candidates ? <Blank icon="git-compare" title="No results to compare for this year" /> : (
             <>
-              <Tiles items={[{ label: 'Sat both', value: c.both ?? 0 }, { label: 'Correlation', value: c.corr == null ? '–' : n1(c.corr), sub: 'Same students, both exams' }]} />
+              <Tiles hero items={[{ label: 'Sat both', value: c.both ?? 0 }, { label: 'Correlation', value: c.corr == null ? '–' : n1(c.corr), sub: 'Same students, both exams' }]} />
               <Panel icon="git-compare" title="Headline numbers">
                 <CompareRows a={an} b={bn} rows={[
                   { label: 'Candidates', a: a.candidates ?? null, b: b.candidates ?? null, goodUp: null },
@@ -888,7 +888,7 @@ export function SchoolExamSubjectScreen({ navigation, route }: any) {
           {(d.years || []).length ? <Select label="Exam year" value={d.year} options={yearOpts(d.years, d.year)} onChange={(v) => p.go({ year: v })} /> : null}
           {!r.entries ? <Blank icon="book" title="No entries for this subject this year" /> : (
             <>
-              <Tiles items={[{ label: 'Entries', value: r.entries }, { label: 'Credit rate', value: n1(r.credit_rate), unit: '%' }, { label: 'Pass rate', value: n1(r.pass_rate), unit: '%' },
+              <Tiles hero items={[{ label: 'Entries', value: r.entries }, { label: 'Credit rate', value: n1(r.credit_rate), unit: '%' }, { label: 'Pass rate', value: n1(r.pass_rate), unit: '%' },
                 { label: 'Mean', value: n1(r.mean_pct), unit: '%' }, x.relative_gap != null ? { label: 'vs other subjects', value: `${x.relative_gap > 0 ? '+' : ''}${n1(x.relative_gap)}`, unit: ' pts', tone: x.relative_gap >= 0 ? 'good' : 'bad' } : null]} />
               <Panel icon="bar-chart" title="Grades"><GradeBars dist={r.grades} bands={bands} /></Panel>
               <Panel icon="male-female" title="By gender">
@@ -953,7 +953,7 @@ export function SchoolExamStudentScreen({ navigation, route }: any) {
                   canWrite(d, `${lv}_create`) && { icon: 'create', label: 'Edit these results', onPress: () => openUrl(navigation, withQuery(`${root(lv)}/${x.body}/add`, { year, student_id: d.student.id })) },
                   canWrite(d, `${lv}_delete`) && { icon: 'trash', label: 'Delete this sitting', danger: true, onPress: () => del(x.body, year, x.name) },
                 ]} />}>
-                <Tiles items={[{ label: 'Credits', value: sm.credits ?? 0, tone: sm.meets_benchmark ? 'good' : 'bad' }, { label: 'Distinctions', value: sm.distinctions ?? 0 }, { label: 'Average', value: n1(sm.avg_pct), unit: '%' }]} />
+                <Tiles hero items={[{ label: 'Credits', value: sm.credits ?? 0, tone: sm.meets_benchmark ? 'good' : 'bad' }, { label: 'Distinctions', value: sm.distinctions ?? 0 }, { label: 'Average', value: n1(sm.avg_pct), unit: '%' }]} />
                 {(sm.results || []).map((r: any, i: number) => (
                   <View key={r.id || i} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderTopColor: C.line }}>
                     <Text style={{ flex: 1, color: C.ink }}>{r.subject}</Text>
@@ -994,7 +994,7 @@ export function SchoolExamBroadsheetScreen({ navigation, route }: any) {
           {!rows.length ? <Blank icon="grid" title="No results for this year yet" /> : (
             <>
               <Button title="Print or download" icon="print" onPress={() => navigation.navigate('BroadsheetPrint', { url: withQuery(p.url.split('?')[0], { year: d.year }) })} />
-              <Tiles items={[{ label: 'Candidates', value: k.candidates }, { label: 'Benchmark', value: n1(k.benchmark_rate), unit: '%' }, { label: 'Average', value: n1(k.avg_pct), unit: '%' }]} />
+              <Tiles hero items={[{ label: 'Candidates', value: k.candidates }, { label: 'Benchmark', value: n1(k.benchmark_rate), unit: '%' }, { label: 'Average', value: n1(k.avg_pct), unit: '%' }]} />
               <Seg value={order} onChange={setOrder} options={[{ value: 'position', label: 'By position' }, { value: 'name', label: 'By name' }]} />
               <View style={s.card}>
                 <Table first={150} col={70} head={['Candidate', ...subs.map(abbr), 'Credits', 'Avg', 'Pos']}

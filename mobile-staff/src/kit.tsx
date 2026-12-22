@@ -136,9 +136,21 @@ const TONE = { good: '#059669', mid: '#b45309', bad: '#dc2626', '': C.ink } as c
 export const toneColor = (t: string) => (TONE as any)[t] || C.ink;
 
 /** Stat tiles: one soft card holding a two-column grid of numbers, split by hairlines. */
-export function Tiles({ items }: { items: ({ label: string; value: any; unit?: string; sub?: string; tone?: string; onPress?: () => void } | false | null | undefined)[] }) {
-  const list = items.filter(Boolean) as any[];
-  if (!list.length) return null;
+export function Tiles({ items, hero }: { hero?: boolean; items: ({ label: string; value: any; unit?: string; sub?: string; tone?: string; onPress?: () => void } | false | null | undefined)[] }) {
+  const all = items.filter(Boolean) as any[];
+  if (!all.length) return null;
+  if (hero) {
+    // The first figure leads on the dark card (a ring when it is a percentage); the rest follow in the grid.
+    const [h, ...rest] = all;
+    const pct = h.unit === '%' && Number.isFinite(Number(h.value)) ? Number(h.value) : null;
+    const head = (
+      <KeyHero kicker={String(h.label || '')} value={pct != null ? `${fitValue(h.value)}%` : `${fitValue(h.value) ?? '–'}${h.unit && h.unit !== '%' ? h.unit : ''}`}
+        sub={h.sub} ring={pct} ringLabel={pct != null ? String(h.label || '').split(' ')[0] : undefined} />
+    );
+    return h.onPress ? <><Pressable onPress={h.onPress} accessibilityRole="button">{head}</Pressable>{rest.length ? <Tiles items={rest} /> : null}</>
+      : <>{head}{rest.length ? <Tiles items={rest} /> : null}</>;
+  }
+  const list = all;
   const rows: any[][] = [];
   list.forEach((t, i) => { if (i % 2 === 0) rows.push([t]); else rows[rows.length - 1].push(t); });
   return (

@@ -81,7 +81,7 @@ export function CommsHubScreen({ navigation, route }: any) {
             <Button title="Email" kind="soft" icon="mail" onPress={() => open(withQuery('/communication/compose', { channel: 'Email' }))} style={{ flex: 1 }} />
             <Button title="Notice" kind="soft" icon="megaphone" onPress={() => open('/communication/announcements')} style={{ flex: 1 }} />
           </View>
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Sent today', value: st.sent_today ?? 0, sub: `SMS ${st.sms_today ?? 0} · Email ${st.email_today ?? 0}` },
             { label: 'Delivery', value: st.success_rate == null ? '–' : st.success_rate, unit: st.success_rate == null ? '' : '%', tone: st.failed ? 'mid' : 'good', sub: st.failed ? `${st.failed} failed` : undefined },
             { label: 'Scheduled', value: st.scheduled ?? 0 },
@@ -820,7 +820,7 @@ export function CommsReportsScreen({ route }: any) {
               { icon: 'document', label: 'Download CSV', onPress: () => download(withQuery(u.export_csv, { from: d.from, to: d.to }), 'Messaging report') },
             ]} />} />
           <View style={s.card}><DateRange from={d.from} to={d.to} onApply={(a, b) => p.go({ from: a, to: b })} /></View>
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Campaigns', value: d.total_campaigns ?? 0 },
             { label: 'Recipients', value: d.recipients ?? 0 },
             { label: 'Delivered', value: d.delivery_rate == null ? '–' : d.delivery_rate, unit: d.delivery_rate == null ? '' : '%', sub: `${d.sent ?? 0} sent · ${d.failed ?? 0} failed`, tone: d.failed ? 'mid' : 'good' },

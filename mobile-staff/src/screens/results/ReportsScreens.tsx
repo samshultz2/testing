@@ -80,7 +80,7 @@ export function ReportsSummaryScreen({ navigation, route }: any) {
         <>
           <RNav d={d} active="summary" navigation={navigation} />
           <Head title="School summary" sub={[d.term, d.session].filter(Boolean).join(' · ') || 'No active term'} />
-          <Tiles items={[
+          <Tiles hero items={[
             st && { label: 'Students', value: st.total, sub: `${st.male} boys · ${st.female} girls` },
             at && { label: 'Attendance this term', value: at.term_rate ?? '—', unit: at.term_rate == null ? '' : '%', tone: toneOf(at.term_rate), sub: at.today_rate == null ? 'not marked today' : `${at.today_rate}% today` },
             fi && { label: 'Fees collected', value: fi.rate ?? '—', unit: fi.rate == null ? '' : '%', tone: toneOf(fi.rate, 80, 50), sub: `${short(fi.collected)} of ${short(fi.payable)}` },

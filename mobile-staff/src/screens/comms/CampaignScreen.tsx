@@ -45,7 +45,7 @@ export default function CampaignScreen({ route, navigation }: any) {
                 { text: 'Cancel', style: 'cancel' }, { text: 'Delete', style: 'destructive', onPress: () => run('delete', d.urls.delete, () => navigation.goBack()) }]) },
             ]} />} />
           {msg ? <Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /> : null}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Recipients', value: m.recipient_count, sub: m.created_at ? `Created ${m.created_at}` : undefined },
             { label: 'Sent', value: m.sent_count, unit: `/${m.recipient_count}`, tone: d.pending_count ? 'mid' : 'good', sub: `${d.pending_count} pending` },
             d.failed_count ? { label: 'Failed', value: d.failed_count, tone: 'bad' } : null,

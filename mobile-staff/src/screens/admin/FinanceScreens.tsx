@@ -630,7 +630,7 @@ export function FinDefaultersScreen({ navigation, route }: any) {
             <View style={{ flex: 1.3 }}><TermPick d={d} go={p.go} /></View>
             <Select style={{ flex: 1 }} label="Class" value={d.class_id} blank="All" options={(d.classes || []).map((c: any) => ({ value: c.id, label: c.name }))} onChange={(v) => p.go({ class_id: v })} />
           </View>
-          <Tiles items={[{ label: 'Still owed', value: n0(t.balance), tone: t.balance ? 'bad' : 'good' }, { label: 'Paid in full', value: `${t.cleared ?? 0} of ${t.enrolled ?? 0}`, tone: 'good' },
+          <Tiles hero items={[{ label: 'Still owed', value: n0(t.balance), tone: t.balance ? 'bad' : 'good' }, { label: 'Paid in full', value: `${t.cleared ?? 0} of ${t.enrolled ?? 0}`, tone: 'good' },
             { label: 'Collected', value: n0(t.all_paid ?? t.paid) }, t.no_fee ? { label: 'No fees set', value: t.no_fee, tone: 'mid' } : null]} />
           <Search value={q} onChange={setQ} placeholder="Find a student" />
           {!rows.length ? <Blank icon="happy-outline" title={q ? 'No match' : 'Nobody owes'} text={q ? undefined : 'Every student is paid up for this term.'} /> : (
@@ -886,7 +886,7 @@ export function FinCollectionsScreen({ navigation, route }: any) {
           <DateParts label="To" value={d.to_date} onChange={(v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && p.go({ to: v })} fromYear={new Date().getFullYear() - 3} />
           <TermPick d={d} go={p.go} blank="Any term" />
         </View>
-        <Tiles items={[{ label: 'Collected', value: naira(d.total), tone: 'good' }, { label: 'Payments', value: d.count ?? 0 }]} />
+        <Tiles hero items={[{ label: 'Collected', value: naira(d.total), tone: 'good' }, { label: 'Payments', value: d.count ?? 0 }]} />
         {d.day_chart?.length > 1 ? (
           <Panel icon="calendar-outline" title="Day by day">
             <LineChart labels={d.day_chart.map((x: any) => x.label.slice(5))} series={[{ values: d.day_chart.map((x: any) => x.amount), color: tfg('#22c55e') }]} />
@@ -918,7 +918,7 @@ export function FinReportsScreen({ navigation, route }: any) {
           right={canWrite(d, 'reports_export') ? <Button title="Export" icon="download-outline" kind="soft" style={{ minHeight: 40 }} onPress={() => download(d.export_url, 'Finance report')} /> : null} />
         <FinNav navigation={navigation} here="reports" nav={d.nav} />
         <TermPick d={d} go={p.go} />
-        <Tiles items={[{ label: 'Expected', value: n0(d.payable ?? d.expected) }, { label: 'Collected', value: n0(d.collected), sub: `${d.rate ?? 0}%`, tone: 'good' },
+        <Tiles hero items={[{ label: 'Expected', value: n0(d.payable ?? d.expected) }, { label: 'Collected', value: n0(d.collected), sub: `${d.rate ?? 0}%`, tone: 'good' },
           { label: 'Outstanding', value: n0(d.outstanding), tone: d.outstanding ? 'bad' : '' }, { label: 'Expenses', value: n0(d.expenses) },
           { label: 'Net', value: n0(d.net), tone: (d.net || 0) >= 0 ? 'good' : 'bad' }, d.discounts ? { label: 'Discounts', value: n0(d.discounts) } : null]} />
         <Panel icon="school-outline" title="By class">
@@ -996,7 +996,7 @@ export function FinLedgerScreen({ navigation, route }: any) {
           <FinNav navigation={navigation} here="overview" nav={d.nav} />
           {banner}
           <LedgerFilters d={d} go={p.go} />
-          <Tiles items={[{ label: 'Money in', value: n0(L.revenue), tone: 'good' }, { label: 'Money out', value: n0(L.expense), tone: L.expense ? 'bad' : '' },
+          <Tiles hero items={[{ label: 'Money in', value: n0(L.revenue), tone: 'good' }, { label: 'Money out', value: n0(L.expense), tone: L.expense ? 'bad' : '' },
             { label: 'Net', value: n0(L.net), tone: (L.net || 0) >= 0 ? 'good' : 'bad' }, { label: 'Entries', value: L.count ?? 0 }]} />
           <View style={[s.card, { flexDirection: 'row', justifyContent: 'space-between' }]}>
             {[['Today', L.today], ['This week', L.week], ['This month', L.month], ['This year', L.year]].map(([k, v]: any) => (
@@ -1080,7 +1080,7 @@ export function FinAccountingScreen({ navigation, route }: any) {
           <Seg value={tab} onChange={setTab} options={[{ value: 'income', label: 'Income' }, { value: 'balance', label: 'Balance' }, { value: 'cash', label: 'Cash flow' }, { value: 'trial', label: 'Trial' }, { value: 'coa', label: 'Accounts' }]} />
           {tab === 'income' ? (
             <>
-              <Tiles items={[{ label: 'Income', value: n0(is.total_income), tone: 'good' }, { label: 'Expenses', value: n0(is.total_expense) }, { label: 'Surplus', value: n0(is.net), tone: (is.net || 0) >= 0 ? 'good' : 'bad' }]} />
+              <Tiles hero items={[{ label: 'Income', value: n0(is.total_income), tone: 'good' }, { label: 'Expenses', value: n0(is.total_expense) }, { label: 'Surplus', value: n0(is.net), tone: (is.net || 0) >= 0 ? 'good' : 'bad' }]} />
               <Panel icon="arrow-down-circle-outline" title="Income"><Rows rows={is.income || []} total={is.total_income} label="Total income" /></Panel>
               {is.cogs ? <Panel icon="cube-outline" title="Cost of sales"><Rows rows={[]} total={is.cogs} label="Cost of goods sold" /><Text style={{ color: C.muted }}>Gross profit {naira(is.gross_profit)}</Text></Panel> : null}
               <Panel icon="arrow-up-circle-outline" title="Operating expenses"><Rows rows={is.operating_expense || is.expense || []} total={is.total_operating_expense ?? is.total_expense} label="Total expenses" /></Panel>

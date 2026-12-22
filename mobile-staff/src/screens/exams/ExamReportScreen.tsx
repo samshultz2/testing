@@ -178,7 +178,7 @@ export function ExamReportScreen({ navigation, route }: any) {
           ) : null}
 
           {sr ? (
-            <Tiles items={[
+            <Tiles hero items={[
               { label: 'WAEC credits', value: waec ? waec.credits : '–', sub: waec ? `${waec.year} · ${pl(waec.distinctions, 'distinction')}` : 'Not recorded', tone: credTone(waec?.credits) },
               { label: 'NECO credits', value: neco ? neco.credits : '–', sub: neco ? `${neco.year} · ${pl(neco.distinctions, 'distinction')}` : 'Not recorded', tone: credTone(neco?.credits) },
               { label: 'Best JAMB', value: jambBest ?? '–', sub: d.admission?.jamb_band || (jambBest ? '' : 'Not recorded'), tone: jambBest == null ? '' : jambBest >= 200 ? 'good' : jambBest >= 160 ? 'mid' : 'bad' },

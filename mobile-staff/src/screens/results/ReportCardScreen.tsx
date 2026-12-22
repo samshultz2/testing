@@ -28,7 +28,7 @@ export default function ReportCardScreen({ route }: any) {
             <Blank icon="document-outline" title="No results for this term" text="No scores have been entered for this student in this term yet." />
           ) : (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 { label: 'Average', value: fmtNum(r.average_pct), unit: '%', tone: tone(r.average_pct), sub: `Grade ${r.overall_grade} · ${r.result_status}` },
                 { label: 'Position', value: r.position_in_class ? ordinal(r.position_in_class) : '–', sub: `of ${r.no_in_class} in class${r.position_in_arm ? ` · ${ordinal(r.position_in_arm)} in arm` : ''}` },
                 { label: 'Total score', value: fmtNum(r.total_score), sub: `out of ${r.scores_obtainable}` },

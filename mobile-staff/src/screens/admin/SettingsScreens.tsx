@@ -138,7 +138,7 @@ export function SettingsScreen({ navigation, route }: any) {
         <>
           <Head title="Settings" sub="Everything that shapes how the school runs" />
           {admin ? (
-            <Tiles items={[
+            <Tiles hero items={[
               { label: 'Last backup', value: ago(h.backup_days), tone: h.backup_days == null || h.backup_days > 7 ? 'mid' : 'good' },
               u.payments && { label: 'Online payments', value: h.payments_on ? 'On' : 'Off', tone: h.payments_on ? 'good' : 'mid' },
               h.errors_24h != null && { label: 'Errors · 24h', value: h.errors_24h, tone: h.errors_24h ? 'bad' : 'good' },
@@ -754,7 +754,7 @@ export function SetBranchesScreen({ navigation, route }: any) {
           <Head title="Branches" sub="Each campus, its people and its student-ID prefix"
             right={<ActionMenu items={[{ icon: 'add-circle-outline', label: 'Add a branch', onPress: () => open() }]} />} />
           {banner}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Active branches', value: rows.filter((x) => x.is_active).length },
             { label: 'Students', value: total },
             { label: 'Staff accounts', value: rows.reduce((n, x) => n + (x.staff || 0), 0) + (un.staff || 0) },
@@ -838,7 +838,7 @@ export function SetBackupScreen({ navigation, route }: any) {
             </View>
             <Button title="Snapshot now" icon="camera-outline" busy={busy} style={{ marginTop: 10 }} onPress={async () => { setBusy(true); await run(d.create_url, {}); setBusy(false); }} />
           </View>
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Database size', value: size(d.db_size || 0) },
             { label: 'Students', value: d.counts?.students },
             { label: 'Sessions', value: d.counts?.sessions, sub: `${d.counts?.terms} terms` },
@@ -895,7 +895,7 @@ export function SetAuditScreen({ navigation, route }: any) {
       return (
         <>
           <Head title="Audit log" sub="Every sensitive change: who, what, when. Entries can't be edited." />
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Today', value: st.today ?? '—' }, { label: 'Last 7 days', value: st.week ?? '—' },
             { label: 'People active · 7 days', value: st.people ?? '—' }, { label: 'Deletes & access changes', value: st.risky ?? '—', tone: st.risky ? 'mid' : undefined, sub: 'last 7 days' },
           ]} />

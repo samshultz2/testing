@@ -263,7 +263,7 @@ export function GenAssignmentsScreen({ navigation, route }: any) {
             right={<ActionMenu items={[{ icon: 'people-outline', label: 'Generator teachers', onPress: () => navigation.navigate('GenTeachers', { url: gl(`${G}/teachers`, lv) }) },
               { icon: 'document-text-outline', label: 'Assignment summary', onPress: () => navigation.navigate('GenReports', { url: gl(`${G}/assignments/report`, lv) }) }]} />} />
           {banner}
-          <Tiles items={[{ label: 'Covered', value: `${Math.max(0, (d.cells_total || 0) - (d.gaps_total || 0))}/${d.cells_total || 0}`, tone: d.gaps_total ? 'mid' : 'good' },
+          <Tiles hero items={[{ label: 'Covered', value: `${Math.max(0, (d.cells_total || 0) - (d.gaps_total || 0))}/${d.cells_total || 0}`, tone: d.gaps_total ? 'mid' : 'good' },
             { label: 'No teacher', value: d.gaps_total || 0, tone: d.gaps_total ? 'bad' : 'good' }, { label: 'Two teachers', value: d.clash_total || 0, tone: d.clash_total ? 'mid' : 'good' }]} />
           {!classes.length ? <Blank icon="school-outline" title="No classes yet" text="Set up the generator's classes first." /> : (
             <>

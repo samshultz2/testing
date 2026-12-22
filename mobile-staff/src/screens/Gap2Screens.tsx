@@ -108,7 +108,7 @@ export function StudyAdminScreen({ navigation, route }: any) {
               { icon: 'library-outline', label: 'Novel PDFs, chapters and questions', onPress: () => navigation.push('MockNovels', { url: '/mock-jamb/novels' }) },
             ]} />} />
           {banner}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Study work set', value: works.length, sub: `${open} still open` },
             { label: 'Questions reported', value: d.reports_open || 0, tone: d.reports_open ? 'bad' : 'good', sub: d.reports_open ? 'waiting for a check' : 'nothing waiting',
               onPress: () => navigation.push('MockReports', { url: '/mock-jamb/bank/reports' }) },
@@ -259,7 +259,7 @@ export function StudyWorkScreen({ navigation, route }: any) {
             right={canWrite(d, 'mock_jamb_study_edit') ? <ActionMenu items={[{ icon: 'trash-outline', label: 'Remove this work', danger: true, onPress: del }]} /> : undefined} />
           {banner}
           {a.note ? <Banner tone="info" text={a.note} /> : null}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Finished', value: `${pr.done || 0}/${pr.total || 0}`, sub: `${pct(pr.done || 0, pr.total || 0)}% of the class` },
             { label: 'Class average', value: pr.average != null ? `${pr.average}%` : '—', tone: pr.average == null ? '' : pr.average >= 50 ? 'good' : 'bad' },
           ]} />
@@ -333,7 +333,7 @@ export function StudyNotesScreen({ navigation, route }: any) {
           <Select label="Subject" value={sid ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v })} />
           {sid ? (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 { label: 'Topics', value: all.length, sub: 'with past questions' },
                 { label: 'Published', value: d.published || 0, tone: d.published ? 'good' : '', sub: 'students can read' },
                 { label: 'Waiting for a check', value: d.drafts || 0, tone: d.drafts ? 'mid' : '', sub: 'drafts' },
@@ -605,7 +605,7 @@ export function BranchOverviewScreen({ navigation, route }: any) {
           {(d.years || []).length > 1 ? (
             <Select label="Exam year" value={d.year ?? ''} options={(d.years || []).map((y: any) => (Array.isArray(y) ? { value: y[0], label: y[1] } : { value: y, label: String(y) }))} onChange={(v) => p.go({ year: v })} />
           ) : null}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Students', value: t.students ?? 0, sub: `${t.staff ?? 0} staff` },
             { label: 'Fees collected', value: `₦${Math.round(t.collected || 0).toLocaleString()}` },
             { label: 'WAEC 5 credits', value: t.waec ? `${pct(t.waec_pass || 0, t.waec)}%` : '—', sub: t.waec ? `${t.waec_pass}/${t.waec} with English & Maths` : undefined },
@@ -705,7 +705,7 @@ export function ErrorLogScreen({ navigation, route }: any) {
           <Head title="Error log" sub="Newest first; repeats of one problem grouped"
             right={sm.total ? <ActionMenu items={[{ icon: 'trash-outline', label: 'Clear the log', danger: true, onPress: async () => { if (await confirm('Clear the error log?', 'The list starts empty again.', 'Clear')) run('/error-log/clear', {}); } }]} /> : undefined} />
           {banner}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Last 24 hours', value: sm.day ?? 0, tone: sm.day ? 'bad' : 'good' },
             { label: 'Different problems', value: sm.distinct ?? 0 },
             { label: 'Server', value: sm.server ?? 0 },

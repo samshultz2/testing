@@ -190,7 +190,7 @@ export function ExamHallPlanScreen({ navigation, route }: any) {
             saved && { icon: 'trash-outline', label: 'Delete plan', danger: true, onPress: del },
           ]} />} />
         {banner}
-        <Tiles items={[{ label: 'Candidates', value: res.total_students }, { label: 'Seats', value: res.total_capacity, tone: res.total_capacity >= res.total_students ? 'good' : 'bad' },
+        <Tiles hero items={[{ label: 'Candidates', value: res.total_students }, { label: 'Seats', value: res.total_capacity, tone: res.total_capacity >= res.total_students ? 'good' : 'bad' },
           { label: 'Halls', value: (res.halls || []).length }, { label: 'Gender balanced', value: res.balanced_by_gender ? 'Yes' : 'No' }]} />
         {classes.length > 1 ? (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 10, gap: 10 }}>

@@ -455,7 +455,7 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
           ) : null}
           {tab === 'pay' ? (
             <>
-              <Tiles items={[{ label: 'Monthly salary', value: naira(x.salary) }, { label: 'Deductions a month', value: naira(d.deductions?.total_monthly) }]} />
+              <Tiles hero items={[{ label: 'Monthly salary', value: naira(x.salary) }, { label: 'Deductions a month', value: naira(d.deductions?.total_monthly) }]} />
               <Text style={s.section}>PAYSLIPS</Text>
               <View style={s.card}>
                 {!d.payslips?.length ? <Text style={{ color: C.muted }}>No payslips yet.</Text> : d.payslips.map((ps: any, i: number) => (
@@ -830,7 +830,7 @@ export function HrAttendanceScreen({ navigation, route }: any) {
             <Pressable accessibilityLabel="Next day" onPress={() => shift(1)} hitSlop={10} style={{ padding: 6 }}><Icon name="chevron-forward" size={22} color={C.brand} /></Pressable>
           </View>
           <Select label="Department" value={d.dept_id} blank="All departments" options={(d.departments || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ department_id: v })} />
-          <Tiles items={[{ label: 'Present', value: sm.present ?? 0, tone: 'good' }, { label: 'Late', value: sm.late ?? 0, tone: sm.late ? 'mid' : '' },
+          <Tiles hero items={[{ label: 'Present', value: sm.present ?? 0, tone: 'good' }, { label: 'Late', value: sm.late ?? 0, tone: sm.late ? 'mid' : '' },
             { label: 'Absent', value: sm.absent ?? 0, tone: sm.absent ? 'bad' : '' }, { label: 'Deductions', value: naira(sm.deduction) }]} />
           {!d.rows?.length ? <Blank icon="people-outline" title="No staff to mark" text="Add staff in the directory first." /> : (
             <View style={s.card}>
@@ -1073,7 +1073,7 @@ export function HrPayrollRunScreen({ navigation, route }: any) {
             <Pill text={r.status} />
             {r.posted_expense_id ? <Pill text="Posted to expenses" tint="sky" /> : null}
           </View>
-          <Tiles items={[{ label: 'Net pay', value: naira(d.total) }, { label: 'Basic', value: naira(tot.basic) },
+          <Tiles hero items={[{ label: 'Net pay', value: naira(d.total) }, { label: 'Basic', value: naira(tot.basic) },
             { label: 'Allowances', value: naira(tot.allow) }, { label: 'Deductions', value: naira(tot.ded), tone: tot.ded ? 'bad' : '' }]} />
           {draft ? <Text style={{ color: C.muted, marginBottom: 8 }}>Draft — tap a payslip to change its basic, allowances or other deductions.</Text> : null}
           <View style={s.card}>
@@ -1155,7 +1155,7 @@ export function HrLoansScreen({ navigation, route }: any) {
           <HrNav navigation={navigation} here="loans" />
           {banner}
           {!c.enabled ? <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderColor: tbd('#fde68a') }]}><Text style={{ color: tfg('#92400e') }}>Staff loans are switched off. Turn them on in loan settings.</Text></View> : null}
-          <Tiles items={[{ label: 'Owed to the school', value: naira(active.reduce((a: number, l: any) => a + (l.outstanding || 0), 0)), sub: `${active.length} active` },
+          <Tiles hero items={[{ label: 'Owed to the school', value: naira(active.reduce((a: number, l: any) => a + (l.outstanding || 0), 0)), sub: `${active.length} active` },
             { label: 'Waiting for guarantors', value: pending.length, tone: pending.length ? 'mid' : '' },
             { label: 'Repaid so far', value: naira(loans.reduce((a: number, l: any) => a + (l.amount_repaid || 0), 0)) },
             { label: 'Fully repaid', value: loans.filter((l: any) => l.status === 'paid').length, tone: 'good' }]} />

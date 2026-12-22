@@ -606,7 +606,7 @@ export function SalesHistoryScreen({ navigation, route }: any) {
             <Text style={{ flex: 1, color: C.ink, fontWeight: '600' }}>{n ? `${n} filter${n === 1 ? '' : 's'} on` : 'Filter by date, method, cashier, product…'}</Text>
             {n ? <Pressable onPress={() => p.go({ from: '', to: '', method: '', cashier: '', buyer_type: '', product_id: '', category: '' })} hitSlop={8}><Text style={{ color: C.muted }}>Clear</Text></Pressable> : <Icon name="chevron-down" size={18} color={C.muted} />}
           </Pressable>
-          <Tiles items={[{ label: 'Revenue', value: n0(sm.revenue) }, { label: 'Items sold', value: sm.units ?? 0 }]} />
+          <Tiles hero items={[{ label: 'Revenue', value: n0(sm.revenue) }, { label: 'Items sold', value: sm.units ?? 0 }]} />
           {!list.length ? <Blank icon="receipt-outline" title="No sales" text="Nothing matches these filters." /> : (
             <View style={s.card}>
               {list.map((x: any, i: number) => (
@@ -666,7 +666,7 @@ export function SalesAnalyticsScreen({ navigation, route }: any) {
             <Range from={d.from} to={d.to} go={p.go} />
             <Select label="One product" value={d.product_id ?? ''} blank="All products" options={(d.products || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ product_id: v })} />
           </View>
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Revenue', value: n0(sm.revenue) }, { label: 'Profit', value: n0(sm.profit), tone: (sm.profit || 0) >= 0 ? 'good' : 'bad' },
             { label: 'Sales', value: sm.count ?? 0 }, { label: 'Average sale', value: n0(sm.avg_sale) }, { label: 'Items sold', value: sm.units ?? 0 },
           ]} />
@@ -831,7 +831,7 @@ export function SalesSupplierScreen({ navigation, route }: any) {
               } },
             ]} />} />
           {banner}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Owed to them', value: n0(st.outstanding), tone: st.outstanding ? 'mid' : 'good' }, { label: 'Paid', value: n0(st.paid) },
             { label: 'Received', value: n0(st.received_value) }, { label: 'Orders', value: st.orders ?? 0, sub: `${n0(st.ordered_value)} ordered` },
           ]} />
@@ -1194,7 +1194,7 @@ export function SalesCountScreen({ navigation, route }: any) {
             } },
           ]} />} />
         {banner}
-        {!open ? <Tiles items={[{ label: 'Net difference', value: naira(d.variance_value), tone: d.variance_value < 0 ? 'bad' : 'good' }, { label: 'Signed off by', value: d.approved_by || '–' }]} /> : null}
+        {!open ? <Tiles hero items={[{ label: 'Net difference', value: naira(d.variance_value), tone: d.variance_value < 0 ? 'bad' : 'good' }, { label: 'Signed off by', value: d.approved_by || '–' }]} /> : null}
         <View style={s.card}>
           {(d.items || []).map((it: any, i: number) => {
             const v = counts[it.id];
@@ -1391,7 +1391,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
                 b={<Select label="Status" value={d.status} blank="All" options={(d.statuses || []).map((c: string) => ({ value: c, label: c }))} onChange={(v) => p.go({ status: v })} />} />
               <F2 a={<Select label="Section" value={d.section} blank="All" options={(d.sections || []).map((x: any) => ({ value: x.key, label: x.label }))} onChange={(v) => p.go({ section: v })} />}
                 b={<Select label="Class" value={d.class_id} blank="All" options={(d.classes || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ class_id: v })} />} />
-              {sm.total_cost ? <Tiles items={[{ label: 'Cost', value: n0(sm.total_cost) }, { label: 'Book value now', value: n0(sm.total_book) }]} /> : null}
+              {sm.total_cost ? <Tiles hero items={[{ label: 'Cost', value: n0(sm.total_cost) }, { label: 'Book value now', value: n0(sm.total_book) }]} /> : null}
               {sel ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
                   <Text style={{ flex: 1, color: C.slate }}>{sel.length} of {pickable.length} ticked</Text>
@@ -1596,7 +1596,7 @@ export function SalesAssetScreen({ navigation, route }: any) {
               { icon: 'construct-outline', label: 'Log maintenance', onPress: () => setM({ problem: '', status: 'Completed', technician: '', cost: '', started_on: '', completed_on: '', action_taken: '', next_maintenance_on: '' }) },
             ]} /> : undefined} />
           {banner}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Quantity', value: a.quantity, sub: a.on_loan_quantity ? `${a.on_loan_quantity} on loan` : undefined },
             { label: 'Status', value: a.status },
             a.acquisition_cost ? { label: 'Cost', value: n0(a.acquisition_cost) } : null,
@@ -1816,7 +1816,7 @@ export function SalesBatchesScreen({ navigation, route }: any) {
         <>
           <Head title="Stock batches" sub={`${all.length} batch${all.length === 1 ? '' : 'es'} of batch-tracked products`} />
           <SalesNav navigation={navigation} here="batches" d={d} />
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Expire within 30 days', value: count('expiring'), tone: count('expiring') ? 'bad' : 'good' },
             { label: 'Expired, still in stock', value: count('expired'), tone: count('expired') ? 'bad' : 'good' },
           ]} />
@@ -1870,7 +1870,7 @@ export function SalesAssetAnalyticsScreen({ navigation, route }: any) {
               {opts.statuses ? <Select style={{ flex: 1 }} label="Status" value={f.status} blank="All" options={opts.statuses.map((c: string) => ({ value: c, label: c }))} onChange={(v) => p.go({ status: v })} /> : null}
             </View>
           ) : null}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Asset records', value: o.count ?? 0, sub: `${o.quantity ?? 0} items` },
             { label: 'Cost', value: n0(o.total_cost), sub: `book value ${n0(o.total_book)}` },
             o.unassigned_placement ? { label: 'Not placed', value: o.unassigned_placement, sub: 'no class, section or holder', tone: 'bad' } : null,

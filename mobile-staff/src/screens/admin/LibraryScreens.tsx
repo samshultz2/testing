@@ -656,7 +656,7 @@ export function LibBorrowerScreen({ navigation, route }: any) {
         <>
           <Head title={b.name} sub={[b.type === 'staff' ? 'Staff' : 'Student', b.ref, b.class].filter(Boolean).join(' · ')} />
           {banner}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Out now', value: st.out ?? 0 }, { label: 'Overdue', value: st.overdue ?? 0, tone: st.overdue ? 'bad' : 'good' },
             { label: 'Borrowed in all', value: st.total ?? 0 }, { label: 'Fines', value: naira(st.fines || 0), tone: st.fines ? 'mid' : '' },
             (st.lost || st.damaged) ? { label: 'Lost / damaged', value: `${st.lost} / ${st.damaged}`, tone: 'mid' } : null,

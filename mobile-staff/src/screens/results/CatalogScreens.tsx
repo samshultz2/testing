@@ -67,7 +67,7 @@ export function SubjectsScreen({ navigation, route }: any) {
             ]} />} />
           {banner}
           <SubNav navigation={navigation} d={d} active="list" />
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Subjects', value: all.length, sub: `${all.filter((x) => x.for_junior).length} JSS · ${all.filter((x) => x.for_senior).length} SSS` },
             { label: 'Not taught', value: unused, tone: unused ? 'mid' : 'good', sub: unused ? 'no class this term' : 'all in use' },
           ]} />
@@ -280,7 +280,7 @@ export function ClassSubjectsScreen({ navigation, route }: any) {
           </Card>
           {!d.term_id ? <Blank icon="hand-left-outline" title="Choose a term" text="Pick a term to see and assign class subjects." /> : (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 { label: 'Assignments', value: (d.class_subjects || []).length, sub: 'subject × class' },
                 { label: 'Classes set up', value: covered, unit: `/${d.classes.length}`, tone: covered === d.classes.length ? 'good' : covered ? 'mid' : 'bad', sub: 'have subjects' },
                 { label: 'No teacher', value: totalMissing, tone: totalMissing ? 'mid' : 'good', sub: totalMissing ? 'need a teacher' : 'all have one' },

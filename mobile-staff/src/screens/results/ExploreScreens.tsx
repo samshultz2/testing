@@ -204,7 +204,7 @@ export function ExploreScreen({ navigation, route }: any) {
           <ScopePicker d={d} go={p.go} />
           {rows.length ? (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 { label: 'Students', value: all.n, sub: `${scopes.length} arm${scopes.length === 1 ? '' : 's'} · ${all.scored} with scores` },
                 all.avg != null && { label: 'Average', value: fmtNum(r1(all.avg)), unit: '%', tone: tone(all.avg, pm) },
                 { label: 'Passing', value: all.pass, unit: '%', sub: `${all.passN} of ${all.scored} at ${pm}+`, tone: all.pass >= 50 ? 'good' : 'bad' },
@@ -432,7 +432,7 @@ export function CombineScreen({ navigation, route }: any) {
                     })}
                     <Button title="Add condition" icon="add" kind="ghost" onPress={() => setConds((cs) => [...cs, { id: condId.current++, basis: 'all_average', component: '', op: 'gte', value: String(pm) }])} />
                   </Card>
-                  <Tiles items={[
+                  <Tiles hero items={[
                     { label: active ? 'Qualify' : 'Students', value: matching.length, sub: active ? `of ${rows.length} students` : `${scopes.length} arm${scopes.length === 1 ? '' : 's'}`, tone: active ? (matching.length ? 'good' : 'bad') : '' },
                     matching.length > 0 && avg != null && { label: 'Combined average', value: fmtNum(r1(avg)), unit: '%', tone: tone(avg, pm) },
                     best && { label: 'Best combined', value: fmtNum(best.combo_average), unit: '%', sub: best.student },

@@ -184,7 +184,7 @@ export function ExamTimetableScreen({ navigation, route }: any) {
               { icon: 'trash-outline', label: 'Delete timetable', danger: true, onPress: remove },
             ]} />} />
           {banner}
-          <Tiles items={[{ label: 'Papers', value: a.rows?.length || 0, sub: `${a.subjects || 0} subjects` },
+          <Tiles hero items={[{ label: 'Papers', value: a.rows?.length || 0, sub: `${a.subjects || 0} subjects` },
             { label: 'Candidates', value: a.candidates || 0, sub: `${a.registered || 0} with exam numbers` },
             { label: 'Clashes', value: a.clashes?.length || 0, tone: a.clashes?.length ? 'bad' : 'good' },
             { label: 'Subjects with no paper', value: a.missing?.length || 0, tone: a.missing?.length ? 'mid' : 'good' }]} />
@@ -397,7 +397,7 @@ export function ExamTimetablePasteScreen({ navigation, route }: any) {
         </View>
         {prev ? (
           <>
-            <Tiles items={[{ label: 'Ready', value: prev.summary?.ok ?? 0, tone: 'good' }, { label: 'Problems', value: prev.summary?.errors ?? 0, tone: prev.summary?.errors ? 'bad' : 'good' },
+            <Tiles hero items={[{ label: 'Ready', value: prev.summary?.ok ?? 0, tone: 'good' }, { label: 'Problems', value: prev.summary?.errors ?? 0, tone: prev.summary?.errors ? 'bad' : 'good' },
               { label: 'Already there', value: prev.summary?.dups ?? 0 }, { label: 'Unknown subjects', value: prev.summary?.unknown ?? 0, tone: prev.summary?.unknown ? 'mid' : 'good' }]} />
             {groups.ok.map((r: any) => (
               <View key={r.line} style={[s.card, { paddingVertical: 11 }]}>

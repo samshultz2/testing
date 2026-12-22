@@ -120,7 +120,7 @@ export function AttStudentScreen({ route, navigation }: any) {
               </View>
             </View>
             {d.warning && !hasOpen ? <Button title="Open an intervention" icon="medkit-outline" onPress={openCase} style={{ marginBottom: 12 }} /> : null}
-            <Tiles items={[
+            <Tiles hero items={[
               { label: 'Full days', value: d.overall.full_days, tone: 'good' },
               { label: 'Late / partial', value: d.overall.late_days, tone: d.overall.late_days ? 'mid' : '' },
               { label: 'Absent days', value: d.overall.absent_days, tone: d.overall.absent_days ? 'bad' : '' },
@@ -259,7 +259,7 @@ export function AttInterventionsScreen({ route, navigation }: any) {
       {msg ? <Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /> : null}
       {rep.error ? <ErrorBox message={rep.error} onRetry={rep.reload} /> : !d ? <Loading /> : (
         <>
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Active cases', value: d.counts.active, tone: d.counts.active ? 'mid' : '' },
             { label: 'Improving', value: d.counts.improved, tone: 'good' },
             { label: 'Declining', value: d.counts.declining, tone: d.counts.declining ? 'bad' : '' },

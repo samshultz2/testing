@@ -345,7 +345,7 @@ export function SubjectScorecardScreen({ route }: any) {
           {!d.subject_id ? <Blank icon="book-outline" title="No subject chosen" text="Open a subject from institution analytics." />
             : !ready ? <Blank icon="bar-chart-outline" title="No scores yet" text={`No scores for ${sc ? sc.subject : 'this subject'} this term.`} /> : (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 { label: 'Average', value: n1(s.average), tone: toneOf(s.average, pm), sub: `pass mark ${pm}` },
                 { label: 'Pass rate', value: n1(s.pass_rate), unit: '%', tone: s.pass_rate >= 50 ? 'good' : 'bad' },
                 { label: 'Distinctions', value: n1(s.distinction_rate), unit: '%', tone: 'good' },
@@ -411,7 +411,7 @@ export function TeacherScorecardScreen({ navigation, route }: any) {
           {!d.teacher_name ? <Blank icon="school-outline" title="No teacher chosen" text="Open a teacher from institution analytics." />
             : !ready ? <Blank icon="bar-chart-outline" title="No scores yet" text={`No scored subjects for ${d.teacher_name} this term.`} /> : (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 { label: 'Average', value: n1(s.average), tone: toneOf(s.average, pm), sub: `pass mark ${pm}` },
                 { label: 'Pass rate', value: n1(s.pass_rate), unit: '%', tone: s.pass_rate >= 50 ? 'good' : 'bad' },
                 { label: 'Teaches', value: `${s.subjects} subj.`, sub: `${plural(s.classes, 'class', 'classes')} · ${s.students} students` },

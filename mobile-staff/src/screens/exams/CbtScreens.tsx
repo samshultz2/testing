@@ -282,7 +282,7 @@ export function CbtExamScreen({ navigation, route }: any) {
             <Button title="Live monitor" icon="pulse" kind="soft" style={{ flex: 1 }} onPress={() => navigation.navigate('CbtMonitor', { url: `${B}/exams/${e.id}/monitor`, id: e.id })} />
             <Button title="Results" icon="stats-chart" kind="soft" style={{ flex: 1 }} onPress={() => navigation.navigate('CbtResults', { url: `${B}/exams/${e.id}/results` })} />
           </View>
-          <Tiles items={[{ label: 'Questions', value: qs.length }, { label: 'Total marks', value: marks }]} />
+          <Tiles hero items={[{ label: 'Questions', value: qs.length }, { label: 'Total marks', value: marks }]} />
           {e.instructions ? <Banner tone="info" text={e.instructions} /> : null}
           {canDrawMaths() && qs.length ? (
             <MathList select={!!sel} onTap={(id) => { const q = qs.find((x: any) => x.id === id); if (!q) return; if (sel) setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]); else open(q); }}
@@ -486,7 +486,7 @@ export function CbtResultsScreen({ navigation, route }: any) {
               { icon: 'download-outline', label: 'Export (Excel)', onPress: () => download(d.urls.export, 'CBT results') },
               { icon: 'analytics-outline', label: 'Item analysis', onPress: () => navigation.navigate('CbtItems', { url: d.urls.item_analysis }) },
             ]} />} />
-          <Tiles items={[{ label: 'Submitted', value: d.submitted_count, sub: `of ${at.length} started` }, { label: 'Average score', value: d.avg, sub: `out of ${d.exam?.total_marks}` },
+          <Tiles hero items={[{ label: 'Submitted', value: d.submitted_count, sub: `of ${at.length} started` }, { label: 'Average score', value: d.avg, sub: `out of ${d.exam?.total_marks}` },
             { label: 'Highest', value: pcts.length ? Math.max(...pcts) : '–', unit: pcts.length ? '%' : '' }, { label: 'Lowest', value: pcts.length ? Math.min(...pcts) : '–', unit: pcts.length ? '%' : '' }]} />
           <Seg value={view} onChange={setView} options={[{ value: 'students', label: 'Students', count: at.length }, { value: 'questions', label: 'Questions', count: d.analysis?.length }]} />
           {view === 'students' ? (
@@ -530,7 +530,7 @@ export function CbtReviewScreen({ route }: any) {
       return (
         <>
           <Head title={a.student_name || 'Script'} sub={`${d.exam?.title || ''} · ${a.status || ''}`} />
-          <Tiles items={[{ label: 'Score', value: `${a.score ?? '–'}/${a.total ?? '–'}`, tone: (a.score || 0) / (a.total || 1) >= 0.5 ? 'good' : 'bad' },
+          <Tiles hero items={[{ label: 'Score', value: `${a.score ?? '–'}/${a.total ?? '–'}`, tone: (a.score || 0) / (a.total || 1) >= 0.5 ? 'good' : 'bad' },
             { label: 'Violations', value: a.violations || 0, tone: a.violations ? 'mid' : 'good' }, d.total_away ? (d.total_away < 60 ? { label: 'Time away', value: d.total_away, unit: ' s' } : { label: 'Time away', value: Math.round(d.total_away / 60), unit: ' min' }) : null]} />
           {canDrawMaths() && d.rows?.length ? (
             <MathList items={d.rows.map((r: any, i: number) => {
@@ -591,7 +591,7 @@ export function CbtItemsScreen({ route }: any) {
               { icon: 'grid-outline', label: 'Excel', onPress: () => download(d.urls.export_excel, 'Item analysis') }]} />} />
           {an.meta?.insufficient ? <Blank icon="hourglass-outline" title="Not enough scripts yet" text={an.meta.reason} /> : (
             <>
-              <Tiles items={[{ label: 'Reliability (KR-20)', value: sm.kr20 ?? '–', sub: sm.kr20_label }, { label: 'Average', value: sm.mean_pct, unit: '%', sub: `${sm.respondents} scripts` },
+              <Tiles hero items={[{ label: 'Reliability (KR-20)', value: sm.kr20 ?? '–', sub: sm.kr20_label }, { label: 'Average', value: sm.mean_pct, unit: '%', sub: `${sm.respondents} scripts` },
                 { label: 'Keep', value: sm.keep, tone: 'good' }, { label: 'Review / rewrite', value: (sm.review || 0) + (sm.reject || 0), tone: sm.reject ? 'bad' : 'mid' }]} />
               {(an.recommendations || []).map((r: any, i: number) => <Banner key={i} tone={r.tone === 'bad' || r.tone === 'danger' ? 'error' : r.tone === 'good' ? 'success' : 'warn'} text={`${r.title}: ${r.text}`} />)}
               {canDrawMaths() && an.items?.length ? (
@@ -647,7 +647,7 @@ export function CbtMonitorScreen({ route }: any) {
         <>
           <Head title="Live monitor" sub={`${d.e?.title || ''} · updated ${live?.server_time || '…'}`} />
           {banner}
-          <Tiles items={[{ label: 'Writing now', value: live?.in_progress ?? '–', tone: 'good' }, { label: 'Submitted', value: live?.submitted ?? '–' },
+          <Tiles hero items={[{ label: 'Writing now', value: live?.in_progress ?? '–', tone: 'good' }, { label: 'Submitted', value: live?.submitted ?? '–' },
             { label: 'Two devices', value: live?.concurrent ?? 0, tone: live?.concurrent ? 'bad' : 'good' }]} />
           <Seg value={only} onChange={setOnly} options={[{ value: 'all', label: 'All' }, { value: 'writing', label: 'Writing' }, { value: 'flag', label: 'Flagged' }, { value: 'done', label: 'Done' }]} />
           {rows.map((r: any) => (
@@ -794,7 +794,7 @@ export function CbtActivityScreen({ navigation, route }: any) {
       return (
         <>
           <Head title="Student activity" sub="Who is using the student portal and app" />
-          <Tiles items={[{ label: 'Online now', value: st.online, tone: 'good' }, { label: 'Active today', value: st.today }, { label: 'Never signed in', value: st.never, tone: st.never ? 'mid' : 'good' }]} />
+          <Tiles hero items={[{ label: 'Online now', value: st.online, tone: 'good' }, { label: 'Active today', value: st.today }, { label: 'Never signed in', value: st.never, tone: st.never ? 'mid' : 'good' }]} />
           <Seg value={d.show} onChange={(v) => p.go({ show: v, page: 1 })} options={[{ value: 'online', label: 'Online' }, { value: 'all', label: 'Everyone' }, { value: 'inactive', label: 'Inactive 7d+' }]} />
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Select style={{ flex: 1 }} value={d.class_id ?? ''} blank="All classes" options={(d.classes || []).map((c: any) => ({ value: c.id, label: c.name }))} onChange={(v) => p.go({ class_id: v, page: 1 })} />

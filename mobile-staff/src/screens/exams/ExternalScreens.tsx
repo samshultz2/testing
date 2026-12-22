@@ -358,7 +358,7 @@ export function ExamSubjectScreen({ navigation, route }: any) {
           </View>
           {!x || !x.total ? <Blank icon="book-outline" title="No results" text="Nobody sat this subject in this sitting." /> : (
             <>
-              <Tiles items={[{ label: 'Credit rate', value: x.credit_rate, unit: '%', tone: x.credit_rate >= 70 ? 'good' : x.credit_rate >= 50 ? 'mid' : 'bad', sub: `${x.credit_count} of ${x.total}` },
+              <Tiles hero items={[{ label: 'Credit rate', value: x.credit_rate, unit: '%', tone: x.credit_rate >= 70 ? 'good' : x.credit_rate >= 50 ? 'mid' : 'bad', sub: `${x.credit_count} of ${x.total}` },
                 { label: 'Distinctions', value: x.distinction_rate, unit: '%', sub: `${x.distinction_count} students` },
                 { label: 'Failed (F9)', value: x.fail_rate, unit: '%', tone: x.fail_count ? 'bad' : 'good', sub: `${x.fail_count} students` },
                 { label: 'Average points', value: x.average_points, sub: `out of ${x.max_points}` }]} />
@@ -523,7 +523,7 @@ export function JambResultsScreen({ navigation, route }: any) {
               <Seg value={view} onChange={setView} options={[{ value: 'overview', label: 'Overview' }, { value: 'students', label: 'Students', count: d.students?.length }, { value: 'subjects', label: 'Subjects', count: d.subject_performance?.length }]} />
               {view === 'overview' ? (
                 <>
-                  <Tiles items={[{ label: 'Average score', value: st.mean_score ?? '–', sub: `median ${st.median_score ?? '–'}`, tone: jambTone(st.mean_score || 0) },
+                  <Tiles hero items={[{ label: 'Average score', value: st.mean_score ?? '–', sub: `median ${st.median_score ?? '–'}`, tone: jambTone(st.mean_score || 0) },
                     { label: 'Highest', value: st.max_score ?? '–', sub: `lowest ${st.min_score ?? '–'}` },
                     { label: 'Scored 200+', value: st.above_200 ?? 0, sub: `250+: ${st.above_250 ?? 0}`, tone: 'good' },
                     { label: 'Scored 300+', value: st.above_300 ?? 0 }, st.std_deviation != null && { label: 'Spread (SD)', value: st.std_deviation, sub: 'lower = more even' }]} />

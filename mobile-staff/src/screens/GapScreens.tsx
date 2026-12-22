@@ -683,7 +683,7 @@ export function PerformanceScreen({ route }: any) {
           <Head title="Performance" sub={`Pages slower than ${d.req_ms} ms and queries slower than ${d.query_ms} ms`}
             right={<ActionMenu items={[{ icon: 'trash-outline', label: 'Clear the samples', danger: true, onPress: async () => { const r = await act('/settings/performance', {}); if (r.ok) { notify('success', r.message); p.refresh(); } else notify('error', r.error); } }]} />} />
           {banner}
-          <Tiles items={[{ label: 'Slow pages', value: (d.slow_requests || []).length, tone: (d.slow_requests || []).length ? 'mid' : 'good' }, { label: 'Slow queries', value: (d.slow_queries || []).length, tone: (d.slow_queries || []).length ? 'mid' : 'good' }]} />
+          <Tiles hero items={[{ label: 'Slow pages', value: (d.slow_requests || []).length, tone: (d.slow_requests || []).length ? 'mid' : 'good' }, { label: 'Slow queries', value: (d.slow_queries || []).length, tone: (d.slow_queries || []).length ? 'mid' : 'good' }]} />
           <Seg value={tab} onChange={setTab} options={[{ value: 'pages', label: 'Pages' }, { value: 'queries', label: 'Queries' }]} />
           {(groups.length ? groups : raw).map((g: any, i: number) => {
             const label = g.key || `${g.method || ''} ${g.path || g.sql || ''}`.trim();
@@ -859,7 +859,7 @@ export function WaecNumbersScreen({ route }: any) {
           {board === 'waec' ? (
             <>
               <Seg value={d.mode} onChange={(v) => p.go({ mode: v, board })} options={[{ value: 'fill', label: 'Fill missing only' }, { value: 'renumber', label: 'Renumber everyone' }]} />
-              <Tiles items={[{ label: 'New', value: plan.counts?.new, tone: 'good' }, { label: 'Change', value: plan.counts?.change, tone: plan.counts?.change ? 'mid' : '' }, { label: 'Keep', value: plan.counts?.keep }]} />
+              <Tiles hero items={[{ label: 'New', value: plan.counts?.new, tone: 'good' }, { label: 'Change', value: plan.counts?.change, tone: plan.counts?.change ? 'mid' : '' }, { label: 'Keep', value: plan.counts?.keep }]} />
               {(plan.missing || []).length ? <Banner tone="warn" text={`${plan.missing.length} student(s) have no centre (set one above): ${plan.missing.slice(0, 5).map((x: any) => x.name).join(', ')}${plan.missing.length > 5 ? '…' : ''}`} /> : null}
               {(plan.centres || []).map((g: any) => (
                 <View key={g.centre} style={{ marginBottom: 8 }}>
@@ -987,7 +987,7 @@ export function CheckinScreen({ navigation, route }: any) {
         {!d.today?.clock_in ? <Button title="Scan the gate QR code" icon="qr-code-outline" kind="soft" style={{ marginBottom: 12 }}
           onPress={async () => { const r = await scanAndCheckIn(navigation); if (r?.ok) { clock.reload(); p.refresh(); } }} /> : null}
         {d.today ? (
-          <Tiles items={[{ label: 'Status', value: d.today.status || '—', tone: d.today.status === 'Present' ? 'good' : d.today.status === 'Late' ? 'mid' : '' }, { label: 'Clocked in', value: d.today.clock_in || '—' },
+          <Tiles hero items={[{ label: 'Status', value: d.today.status || '—', tone: d.today.status === 'Present' ? 'good' : d.today.status === 'Late' ? 'mid' : '' }, { label: 'Clocked in', value: d.today.clock_in || '—' },
             d.today.minutes_late ? { label: 'Late by', value: d.today.minutes_late, unit: ' min', tone: 'bad' } : { label: 'Late after', value: d.settings?.late_time || '—' }]} />
         ) : null}
         <Text style={{ color: C.slate, fontWeight: '700', marginBottom: 6 }}>This week</Text>

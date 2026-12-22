@@ -698,7 +698,7 @@ export function MockWaecStudentEntryScreen({ navigation, route }: any) {
             right={<ActionMenu items={[{ icon: 'person-outline', label: 'Mock WAEC progress', onPress: () => navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${d.student.id}` }) }]} />} />
           {banner}
           {(d.results || []).length ? (
-            <Tiles items={[{ label: 'Credits', value: sm.credits ?? 0, sub: `${sm.distinctions ?? 0} distinctions` }, { label: 'Average', value: sm.average_score ?? '–' },
+            <Tiles hero items={[{ label: 'Credits', value: sm.credits ?? 0, sub: `${sm.distinctions ?? 0} distinctions` }, { label: 'Average', value: sm.average_score ?? '–' },
               { label: '5 incl. Eng & Maths', value: sm.has_5_incl_core ? 'Yes' : 'No', tone: sm.has_5_incl_core ? 'good' : 'bad', sub: sm.missing_core?.length ? `no ${sm.missing_core.join(', ')}` : undefined }]} />
           ) : <Banner tone="info" text="No results yet for this mock. Fill in the subjects below and save." />}
           {(d.results || []).map((x: any) => {
@@ -827,7 +827,7 @@ export function MockWaecPasteScreen({ route }: any) {
         </View>
         {!preview ? <Button title="Check" icon="eye" busy={busy} onPress={check} /> : (
           <>
-            <Tiles items={[{ label: 'Ready', value: preview.ok ?? 0, tone: 'good' }, { label: 'Problems', value: preview.errors ?? 0, tone: preview.errors ? 'bad' : undefined }, { label: 'Lines', value: preview.rows?.length ?? 0 }]} />
+            <Tiles hero items={[{ label: 'Ready', value: preview.ok ?? 0, tone: 'good' }, { label: 'Problems', value: preview.errors ?? 0, tone: preview.errors ? 'bad' : undefined }, { label: 'Lines', value: preview.rows?.length ?? 0 }]} />
             {(preview.rows || []).map((r: any, i: number) => (
               <View key={i} style={[s.card, { paddingVertical: 10 }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>

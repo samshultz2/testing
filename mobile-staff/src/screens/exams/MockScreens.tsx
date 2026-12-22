@@ -157,7 +157,7 @@ export function MockJambExamScreen({ navigation, route }: any) {
               { icon: 'grid-outline', label: 'Results (Excel)', onPress: () => download(u.export, 'Mock JAMB results') },
               { icon: 'document-outline', label: 'All result slips (PDF)', onPress: () => navigation.navigate('PdfOptions', { url: `/mock-jamb/exam/${e.id}/results/print` }) },
             ]} />} />
-          <Tiles items={[{ label: 'Average', value: n1(st.average), sub: `median ${n1(st.median)}`, tone: st.average >= 200 ? 'good' : 'mid' },
+          <Tiles hero items={[{ label: 'Average', value: n1(st.average), sub: `median ${n1(st.median)}`, tone: st.average >= 200 ? 'good' : 'mid' },
             { label: 'Highest', value: st.max ?? '–', tone: 'good' }, { label: '200 or more', value: st.above_200 ?? 0 }, { label: '250 or more', value: st.above_250 ?? 0 }]} />
           <Seg value={view} onChange={setView} options={[{ value: 'students', label: 'Ranking', count: d.results?.length }, { value: 'subjects', label: 'Subjects', count: d.statistics?.subject_analysis?.length }, { value: 'bands', label: 'Bands' }]} />
           {view === 'students' ? (
@@ -262,7 +262,7 @@ export function MockJambStudentScreen({ navigation, route }: any) {
           <Head title={st.full_name} sub={`${st.student_id} · Mock JAMB`}
             right={<ActionMenu items={[{ icon: 'sparkles-outline', label: 'Predictions & action plan', onPress: () => navigation.navigate('ExamPrediction', { url: `/results/predictions/student/${st.id}` }) },
               { icon: 'clipboard-outline', label: 'Mock WAEC progress', onPress: () => navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${st.id}` }) }]} />} />
-          <Tiles items={[{ label: 'Latest', value: pr.latest_score ?? '–', tone: (pr.latest_score || 0) >= 200 ? 'good' : 'mid' }, { label: 'Best', value: pr.best_score ?? '–' },
+          <Tiles hero items={[{ label: 'Latest', value: pr.latest_score ?? '–', tone: (pr.latest_score || 0) >= 200 ? 'good' : 'mid' }, { label: 'Best', value: pr.best_score ?? '–' },
             { label: 'Average', value: n1(pr.average_score) }, pd.predicted_score ? { label: 'Predicted JAMB', value: pd.predicted_score, sub: `${pd.range?.low}–${pd.range?.high} · ${pd.confidence} confidence`, tone: 'good' } : null]} />
           {pd.recommendation ? <Insights items={[{ tone: pd.trend === 'improving' ? 'positive' : pd.trend === 'declining' ? 'negative' : 'insight', title: pd.trend === 'improving' ? 'Improving' : pd.trend === 'declining' ? 'Slipping' : 'Steady', text: pd.recommendation }]} /> : null}
           {(pr.progress || []).length ? (
@@ -376,7 +376,7 @@ export function MockWaecExamScreen({ navigation, route }: any) {
               { icon: 'documents-outline', label: 'All result slips (PDF)', onPress: () => navigation.navigate('PdfOptions', { url: `/mock-waec/exam/${e.id}/slips` }) },
               { icon: 'reader-outline', label: 'Blank broadsheet to fill (PDF)', onPress: () => navigation.navigate('PdfOptions', { url: `/mock-waec/exam/${e.id}/broadsheet/blank` }) },
             ]} />} />
-          <Tiles items={[{ label: 'Average credits', value: n1(st.avg_credits) }, { label: '5+ credits', value: st.with_5_credits ?? 0, sub: pct(st.with_5_credits_pct) },
+          <Tiles hero items={[{ label: 'Average credits', value: n1(st.avg_credits) }, { label: '5+ credits', value: st.with_5_credits ?? 0, sub: pct(st.with_5_credits_pct) },
             { label: '5 incl. Eng & Maths', value: st.with_5_incl_core ?? 0, sub: pct(st.with_5_incl_core_pct), tone: (st.with_5_incl_core_pct || 0) >= 60 ? 'good' : 'bad' }]} />
           <View style={s.card}><StackBar parts={gradeParts(d.stats?.grade_distribution)} /></View>
           <Seg value={view} onChange={setView} options={[{ value: 'students', label: 'Students', count: d.students?.length }, { value: 'subjects', label: 'Subjects', count: d.stats?.subject_analysis?.length }]} />
@@ -444,7 +444,7 @@ export function MockWaecAnalyticsScreen({ navigation, route }: any) {
       return (
         <>
           <Head title="Analysis" sub={e.display_name} />
-          <Tiles items={[{ label: 'Average credits', value: n1(sc.avg_credits) }, { label: '5 incl. Eng & Maths', value: n1(sc.with_5_incl_core_pct), unit: '%', tone: (sc.with_5_incl_core_pct || 0) >= 60 ? 'good' : 'bad' },
+          <Tiles hero items={[{ label: 'Average credits', value: n1(sc.avg_credits) }, { label: '5 incl. Eng & Maths', value: n1(sc.with_5_incl_core_pct), unit: '%', tone: (sc.with_5_incl_core_pct || 0) >= 60 ? 'good' : 'bad' },
             { label: 'English credit', value: n1(a.core?.english_pct), unit: '%' }, { label: 'Maths credit', value: n1(a.core?.maths_pct), unit: '%' }]} />
           {a.core ? <Text style={{ color: C.slate, marginTop: -4 }}>Credit in both English and Maths: <Text style={{ fontWeight: '800', color: C.ink }}>{pct(a.core.both_pct)}</Text></Text> : null}
           <Panel icon="bar-chart" title="Credits per student" sub="How many students got each number of credits">
@@ -507,7 +507,7 @@ export function MockWaecSubjectScreen({ navigation, route }: any) {
       return (
         <>
           <Head title={d.subject} sub={d.exam?.display_name} />
-          <Tiles items={[{ label: 'Credit rate', value: n1(x.credit_rate ?? x.pass_rate), unit: '%', tone: (x.credit_rate || 0) >= 60 ? 'good' : 'bad' }, { label: 'Average score', value: n1(x.avg_score) },
+          <Tiles hero items={[{ label: 'Credit rate', value: n1(x.credit_rate ?? x.pass_rate), unit: '%', tone: (x.credit_rate || 0) >= 60 ? 'good' : 'bad' }, { label: 'Average score', value: n1(x.avg_score) },
             { label: 'Distinctions', value: x.distinction_count ?? 0 }, { label: 'Range', value: `${x.min_score ?? '–'}–${x.max_score ?? '–'}` }]} />
           <Panel icon="bar-chart" title="Grades">
             <Cols bars={(x.distribution || []).map((g: any) => ({ label: g.grade, value: g.count, tone: ['A1', 'B2', 'B3', 'C4', 'C5', 'C6'].includes(g.grade) ? 'good' : ['D7', 'E8'].includes(g.grade) ? 'mid' : 'bad' }))} />
@@ -536,7 +536,7 @@ export function MockWaecStudentScreen({ navigation, route }: any) {
           <Head title={st.name} sub={`${st.student_id}${d.klass ? ` · ${d.klass}` : ''} · Mock WAEC`}
             right={<ActionMenu items={[{ icon: 'sparkles-outline', label: 'Predictions & action plan', onPress: () => navigation.navigate('ExamPrediction', { url: `/results/predictions/student/${st.id}` }) },
               { icon: 'flask-outline', label: 'Mock JAMB progress', onPress: () => navigation.navigate('MockJambStudent', { url: `/mock-jamb/student/${st.id}` }) }]} />} />
-          <Tiles items={[{ label: 'Latest credits', value: pr.latest_credits ?? '–', tone: pr.latest_has_5_incl_core ? 'good' : 'bad', sub: pr.latest_has_5_incl_core ? 'incl. Eng & Maths' : (pr.latest_missing_core || []).length ? `no ${pr.latest_missing_core.join(', ')}` : '' },
+          <Tiles hero items={[{ label: 'Latest credits', value: pr.latest_credits ?? '–', tone: pr.latest_has_5_incl_core ? 'good' : 'bad', sub: pr.latest_has_5_incl_core ? 'incl. Eng & Maths' : (pr.latest_missing_core || []).length ? `no ${pr.latest_missing_core.join(', ')}` : '' },
             { label: 'Best', value: pr.best_credits ?? '–' }, pd.predicted_credits != null ? { label: 'Projected credits', value: pd.predicted_credits, sub: `${pd.confidence}% confidence · ${String(pd.trend || '').toLowerCase()}`, tone: pd.meets_minimum_incl_core ? 'good' : 'bad' } : null]} />
           {d.chart?.labels?.length > 1 ? (
             <Panel icon="trending-up" title="Across the mocks">
@@ -589,7 +589,7 @@ export function MockWaecBroadsheetScreen({ navigation, route }: any) {
             right={<ActionMenu items={[{ icon: 'print-outline', label: 'Print / export (choose options)', onPress: () => navigation.navigate('PdfOptions', { url: `/mock-waec/exam/${bs.exam?.id}/broadsheet/print` }) },
               { icon: 'document-outline', label: 'PDF (default options)', onPress: () => download(`/mock-waec/exam/${bs.exam?.id}/broadsheet.pdf`, 'Mock WAEC broadsheet') },
               { icon: 'grid-outline', label: 'Excel', onPress: () => download(`/mock-waec/exam/${bs.exam?.id}/broadsheet/export`, 'Mock WAEC broadsheet') }]} />} />
-          <Tiles items={[{ label: 'Average credits', value: n1(bs.school?.avg_credits) }, { label: '5 incl. Eng & Maths', value: bs.school?.with_5_incl_core ?? 0, sub: pct(bs.school?.with_5_incl_core_pct) },
+          <Tiles hero items={[{ label: 'Average credits', value: n1(bs.school?.avg_credits) }, { label: '5 incl. Eng & Maths', value: bs.school?.with_5_incl_core ?? 0, sub: pct(bs.school?.with_5_incl_core_pct) },
             { label: 'One grade short', value: bs.borderline_total ?? 0, tone: 'mid' }]} />
           {bs.readiness_counts ? (
             <Panel icon="flag" title="How close to 5 credits incl. English & Maths">
@@ -749,7 +749,7 @@ export function MockTrendsScreen({ navigation, route }: any) {
           </View>
           {!(t.cohort || []).length ? <Blank icon="trending-up-outline" title="No mock results yet" text="Trends appear once mocks have results." /> : (
             <>
-              <Tiles items={[{ label: h.primary_label, value: n1(h.primary_last), sub: `from ${n1(h.primary_first)} ${DIR[h.primary_direction] || ''} ${n1(h.primary_delta)}`, tone: h.primary_direction === 'up' ? 'good' : h.primary_direction === 'down' ? 'bad' : '' },
+              <Tiles hero items={[{ label: h.primary_label, value: n1(h.primary_last), sub: `from ${n1(h.primary_first)} ${DIR[h.primary_direction] || ''} ${n1(h.primary_delta)}`, tone: h.primary_direction === 'up' ? 'good' : h.primary_direction === 'down' ? 'bad' : '' },
                 { label: h.secondary_label, value: n1(h.secondary_last), unit: '%', sub: `from ${n1(h.secondary_first)}%`, tone: h.secondary_direction === 'up' ? 'good' : h.secondary_direction === 'down' ? 'bad' : '' }]} />
               <Panel icon="trending-up" title="The cohort" sub={`${h.primary_label} in each mock`}>
                 <LineChart labels={labels} series={[{ values: t.cohort.map((c: any) => c.primary) }]} />
@@ -808,7 +808,7 @@ export function MockValidationScreen({ navigation, route }: any) {
             </View>
             {!sm.matched ? <Blank icon="checkmark-done-outline" title="Nothing to compare yet" text="Needs students with both this mock and a real JAMB score." /> : (
               <>
-                <Tiles items={[{ label: 'Students matched', value: sm.matched }, { label: 'Off by (average)', value: n1(sm.mae), sub: 'points' },
+                <Tiles hero items={[{ label: 'Students matched', value: sm.matched }, { label: 'Off by (average)', value: n1(sm.mae), sub: 'points' },
                   { label: 'Mock mean → JAMB', value: `${n1(sm.mock_mean)} → ${n1(sm.actual_mean)}`, sub: sm.bias_direction }, { label: `Called ${th.cutoff}+ right`, value: n1(th.accuracy), unit: '%', tone: th.accuracy >= 80 ? 'good' : 'mid' }]} />
                 <Panel icon="analytics" title="How close" sub={`Correlation ${sm.correlation} · within 20 points: ${pct(sm.within20_pct)} · within 40: ${pct(sm.within40_pct)}`}>
                   {(v.pairs || []).map((x: any) => <Row key={`${x.student_id}-${x.year}`} left={x.name} sub={`Mock ${x.mock} → JAMB ${x.actual}`} right={<Delta v={x.actual - x.mock} goodUp={null} />} />)}

@@ -255,7 +255,7 @@ export function CbtSyllabusScreen({ route }: any) {
             ]} />} />
           {banner}
           <Select label="Subject" value={d.subject_id ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v })} />
-          {tree.length ? <Tiles items={[{ label: 'Topics', value: tree.length }, { label: 'Sub-topics', value: nSubs }]} /> : null}
+          {tree.length ? <Tiles hero items={[{ label: 'Topics', value: tree.length }, { label: 'Sub-topics', value: nSubs }]} /> : null}
           {tree.length > 6 ? <Search value={q} onChange={setQ} placeholder="Find a topic" /> : null}
           {shown.map((t: any) => {
             const isOpen = open[t.id] || t._force;
@@ -347,7 +347,7 @@ export function CbtSubjectTopicsScreen({ route }: any) {
           {!d.subjects?.length ? <Blank icon="analytics-outline" title="No CBT tests yet" text="Topic mastery appears once tests with topic-tagged questions have been taken." /> : null}
           {a && !a.meta?.insufficient && a.topics?.length ? (
             <>
-              <Tiles items={[{ label: 'Average mastery', value: sm.mean_mastery, unit: '%', tone: sm.mean_mastery >= 70 ? 'good' : sm.mean_mastery >= 50 ? 'mid' : 'bad' },
+              <Tiles hero items={[{ label: 'Average mastery', value: sm.mean_mastery, unit: '%', tone: sm.mean_mastery >= 70 ? 'good' : sm.mean_mastery >= 50 ? 'mid' : 'bad' },
                 { label: 'Weak topics', value: sm.weak, tone: sm.weak ? 'bad' : 'good' }, { label: 'Secure', value: sm.secure, sub: `of ${sm.topics}` }]} />
               {(a.recommendations || []).map((r: any, i: number) => (
                 <Banner key={i} tone={r.tone === 'negative' ? 'error' : r.tone === 'watch' ? 'warn' : r.tone === 'positive' ? 'success' : 'info'} text={`${r.title}: ${r.text}`} />
@@ -542,7 +542,7 @@ export function CbtStudentActivityScreen({ route }: any) {
           </View>
         </View>
         <Seg value={d.days} onChange={(v) => p.go({ days: v })} options={[{ value: 7, label: '7 days' }, { value: 30, label: '30 days' }, { value: 90, label: '90 days' }]} />
-        <Tiles items={[{ label: 'Days active', value: d.days_active }, { label: 'Sign-ins', value: d.n_logins }, { label: 'Practice answers', value: d.n_answers }]} />
+        <Tiles hero items={[{ label: 'Days active', value: d.days_active }, { label: 'Sign-ins', value: d.n_logins }, { label: 'Practice answers', value: d.n_answers }]} />
         {(d.groups || []).map(([date, evs]: any) => (
           <View key={date} style={{ marginBottom: 6 }}>
             <Text style={{ color: C.slate, fontWeight: '700', marginBottom: 6, marginTop: 4 }}>{day(date)}</Text>

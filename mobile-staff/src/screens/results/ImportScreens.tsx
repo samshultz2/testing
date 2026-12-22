@@ -331,7 +331,7 @@ function RowsReview({ r, ctx, notify, onSaved, onBack }: any) {
   };
   return (
     <>
-      <Tiles items={[{ label: 'Rows read', value: rows.length }, { label: 'Matched', value: matched, tone: 'good' },
+      <Tiles hero items={[{ label: 'Rows read', value: rows.length }, { label: 'Matched', value: matched, tone: 'good' },
         { label: 'Need a look', value: issues, tone: issues ? 'mid' : 'good' }]} />
       <Seg value={only} onChange={setOnly} options={[{ value: 'all', label: 'All rows', count: rows.length }, { value: 'todo', label: 'Need a look', count: issues }]} />
       {rows.map((x, i) => (only === 'todo' && !todo(x)) ? null : (

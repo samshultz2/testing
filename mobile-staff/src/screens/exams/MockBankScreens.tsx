@@ -690,7 +690,7 @@ export function MockBankScreen({ navigation, route }: any) {
             items={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name, count: counts[x.id] || 0 }))} />
           {!d.subject ? <Blank icon="book-outline" title="No subjects" text="Add subjects first, then build each one's question bank here." /> : (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 { label: 'Banked', value: cov?.total ?? 0, sub: d.subject.name },
                 { label: 'No section', value: cov?.untagged ?? 0, sub: 'not drawn by section', tone: cov?.untagged ? 'mid' : undefined },
                 { label: 'Sections short', value: `${short} / ${rows.length}`, sub: short ? 'fewer than one paper needs' : 'every section covered', tone: short ? 'bad' : 'good' },
@@ -1003,7 +1003,7 @@ export function MockBankSyllabusScreen({ navigation, route }: any) {
             </Blank>
           ) : (
             <>
-              <Tiles items={[{ label: 'Items covered', value: d.cover?.covered, sub: `of ${d.cover?.items}`, tone: d.cover?.items && d.cover.covered / d.cover.items >= 0.7 ? 'good' : 'mid' },
+              <Tiles hero items={[{ label: 'Items covered', value: d.cover?.covered, sub: `of ${d.cover?.items}`, tone: d.cover?.items && d.cover.covered / d.cover.items >= 0.7 ? 'good' : 'mid' },
                 { label: 'Questions coded', value: d.tagged_count, sub: `of ${d.total_questions_q}` }, { label: 'Years fully coded', value: d.years_done, sub: `of ${d.years_with_q}` }]} />
               {(d.blueprint || []).length ? (
                 <Panel title="Paper blueprint" sub="Questions per section in a full mock">
@@ -1157,7 +1157,7 @@ export function MockBankAnalyticsScreen({ navigation, route }: any) {
           <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v })} items={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name, count: d.subject_counts?.[x.id] || 0 }))} />
           {a.total ? (
             <>
-              <Tiles items={[{ label: 'Questions', value: a.total }, { label: 'No topic', value: a.untagged, tone: a.untagged ? 'mid' : 'good' }, { label: 'Years', value: (a.by_year || []).length }]} />
+              <Tiles hero items={[{ label: 'Questions', value: a.total }, { label: 'No topic', value: a.untagged, tone: a.untagged ? 'mid' : 'good' }, { label: 'Years', value: (a.by_year || []).length }]} />
               {(a.by_year || []).length ? (
                 <Panel title="By year" sub="Past questions banked per paper year">
                   <HBars rows={[...a.by_year].sort((x: any, y: any) => y.year - x.year)} max="auto" label={(r: any) => String(r.year || 'No year')} value={(r: any) => r.count} />
@@ -1391,7 +1391,7 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
             pct={ai.total ? Math.round((ai.done / ai.total) * 100) : 0}
             text={`${ai.done}${ai.total ? ` of ${ai.total}` : ''} checked · ${ai.cleared} don't need a picture${ai.error ? ` · ${ai.error}` : ''}`}
             onStop={() => { stopAi.current = true; }} onClose={() => setAi(null)} /> : null}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Need a picture', value: d.total ?? 0, sub: 'held out of exams', tone: d.total ? 'mid' : 'good' },
             { label: 'Subjects', value: counts.length, sub: top ? `${top[1]} has the most` : '—' },
             { label: 'Showing', value: d.matching ?? 0, sub: filtered ? 'with these filters' : 'all of them' },
@@ -1810,7 +1810,7 @@ export function MockNovelScreen({ navigation, route }: any) {
             ]} />} />
           {banner}
           {d.is_current ? <Banner tone="success" text="This is the novel students are studying now." /> : null}
-          <Tiles items={[{ label: 'Chapters', value: chapters.length }, { label: 'Past JAMB Qs', value: e.jamb }, { label: 'Practice Qs', value: practice.length }]} />
+          <Tiles hero items={[{ label: 'Chapters', value: chapters.length }, { label: 'Past JAMB Qs', value: e.jamb }, { label: 'Practice Qs', value: practice.length }]} />
           <Text style={{ color: C.slate, fontWeight: '700', marginBottom: 6 }}>Questions students practise</Text>
           {(d.sources || []).map(([v, label, sub]: any) => (
             <Pressable key={v} onPress={() => run(`${M}/novels/${key}/source`, { question_source: v })} style={[s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }, e.mode === v && { borderWidth: 2, borderColor: C.brand }]}>

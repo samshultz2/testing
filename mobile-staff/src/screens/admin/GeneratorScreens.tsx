@@ -136,7 +136,7 @@ export function GenHomeScreen({ navigation, route }: any) {
           <Head title="Timetable generator" sub="Build every class's week automatically" />
           <LevelSeg counts={idx.data ? { jss: idx.data.jss_stats?.classes, sss: idx.data.sss_stats?.classes } : undefined}
             onChange={(v) => p.goUrl(gl(`${G}/setup`, v))} />
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Teachers', value: st.teachers ?? '–' },
             { label: 'Subjects', value: st.subjects ?? '–' },
             { label: 'Classes', value: st.classes ?? '–' },
@@ -543,7 +543,7 @@ export function GenReportsScreen({ navigation, route }: any) {
           {r.loading && !r.data ? <Text style={{ color: C.muted }}>Loading…</Text> : null}
           {tab === 'home' ? (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 { label: 'Teacher clashes', value: ov.clashes ?? 0, tone: ov.clashes ? 'bad' : 'good' },
                 { label: 'Empty periods', value: ov.empty ?? 0, tone: ov.empty ? 'mid' : 'good' },
                 { label: 'Overloaded teachers', value: ov.overloaded ?? 0, tone: ov.overloaded ? 'bad' : 'good' },

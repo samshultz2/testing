@@ -47,7 +47,7 @@ export default function PrintAllScreen({ navigation, route }: any) {
             <Blank icon="people-outline" title="No students in this class" text={`Add students to ${d.selected_label} first.`} />
           ) : (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 { label: 'Students', value: all.length, sub: d.n_subjects ? `${d.n_subjects} subjects` : '' },
                 { label: 'Ready to print', value: `${nReady}/${all.length}`, sub: 'Scores + both comments', tone: nReady === all.length ? 'good' : '' },
                 { label: 'No scores yet', value: noScores.length, sub: noScores.length ? 'Can’t be printed' : 'Everyone has results', tone: noScores.length ? 'bad' : 'good' },

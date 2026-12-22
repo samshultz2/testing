@@ -87,7 +87,7 @@ export function ExamQuickScreen({ navigation, route }: any) {
           </View>
           {!pv ? <Button title="Check" icon="eye" busy={busy} onPress={check} /> : (
             <>
-              <Tiles items={[{ label: 'Ready to save', value: pv.preview?.n_ready ?? 0, tone: 'good' }, { label: 'Grades', value: pv.preview?.n_results ?? 0 },
+              <Tiles hero items={[{ label: 'Ready to save', value: pv.preview?.n_ready ?? 0, tone: 'good' }, { label: 'Grades', value: pv.preview?.n_results ?? 0 },
                 { label: 'Lines', value: rows.length }]} />
               {rows.map((r: any) => {
                 const st = r.student;
@@ -294,7 +294,7 @@ export function ExamImportScreen({ navigation, route }: any) {
           </View>
           {!pv ? <Button title="Check" icon="eye" busy={busy} onPress={() => send('preview')} /> : (
             <>
-              <Tiles items={[{ label: 'Results to save', value: c.results ?? 0, tone: 'good' }, { label: 'New', value: c.new ?? 0 }, { label: 'Changes', value: c.update ?? 0 },
+              <Tiles hero items={[{ label: 'Results to save', value: c.results ?? 0, tone: 'good' }, { label: 'New', value: c.new ?? 0 }, { label: 'Changes', value: c.update ?? 0 },
                 { label: 'Problems', value: c.error ?? 0, tone: c.error ? 'bad' : undefined }]} />
               <Seg value={show} onChange={setShow} options={['new', 'update', 'same', 'error'].map((k) => ({ value: k, label: LABEL[k], count: c[k] || 0 }))} />
               {rows.slice(0, 200).map((r: any) => (
@@ -342,7 +342,7 @@ export function BoardAnalyticsScreen({ navigation, route }: any) {
           {(d.years || []).length > 1 ? <Select label="Sitting" value={d.selected_year} options={d.years.map((y: any) => ({ value: y, label: String(y) }))} onChange={(v) => p.go({ year: v })} /> : null}
           {!d.selected_year ? <Blank icon="analytics-outline" title={`No ${NAME[board]} results yet`} /> : (
             <>
-              <Tiles items={[{ label: 'Credit rate', value: st.overall_credit_rate ?? '–', unit: '%', tone: (st.overall_credit_rate || 0) >= 70 ? 'good' : 'mid' },
+              <Tiles hero items={[{ label: 'Credit rate', value: st.overall_credit_rate ?? '–', unit: '%', tone: (st.overall_credit_rate || 0) >= 70 ? 'good' : 'mid' },
                 { label: 'Distinction rate', value: st.overall_distinction_rate ?? '–', unit: '%' },
                 { label: '5+ credits', value: st.students_with_5_credits ?? 0, sub: `of ${st.total_students ?? 0}` },
                 { label: '5 incl. Eng & Maths', value: st.students_with_5_credits_with_english_maths ?? 0, sub: `of ${st.total_students ?? 0}`, tone: 'good' }]} />

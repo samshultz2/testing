@@ -111,7 +111,7 @@ export function ScratchcardsScreen({ navigation, route }: any) {
           ]} />} />
           {banner}
           {can ? <Button title="Generate cards" icon="add" onPress={() => setSheet('gen')} style={{ marginBottom: 12 }} /> : null}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Ready to sell', value: st.unused, sub: 'active, never used', tone: st.unused < 20 ? 'mid' : 'good' },
             { label: 'Checks used', value: st.used, sub: `${usedPct}% of ${st.capacity}` },
             { label: 'Used up', value: st.exhausted, sub: `of ${st.total} cards` },
@@ -242,7 +242,7 @@ export function ScratchLogsScreen({ route }: any) {
       return (
         <>
           <Head title="Result check log" sub="Every attempt on the public result checker (latest 500)" />
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Attempts', value: d.rows.length },
             { label: 'Successful', value: ok, tone: 'good' },
             { label: 'Failed', value: d.rows.length - ok, tone: d.rows.length - ok ? 'bad' : '' },

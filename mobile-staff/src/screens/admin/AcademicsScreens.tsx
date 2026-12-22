@@ -376,7 +376,7 @@ export function AcTermScreen({ navigation, route }: any) {
               <Meter value={t.progress} max={100} />
             </View>
           ) : null}
-          <Tiles items={[{ label: 'Weeks', value: st.weeks, sub: st.expected_weeks ? `${st.expected_weeks} expected` : undefined }, { label: 'School days', value: st.school_days, sub: `${st.holiday_days} holiday` },
+          <Tiles hero items={[{ label: 'Weeks', value: st.weeks, sub: st.expected_weeks ? `${st.expected_weeks} expected` : undefined }, { label: 'School days', value: st.school_days, sub: `${st.holiday_days} holiday` },
             { label: 'Attendance taken', value: st.coverage, unit: '%', sub: `${st.taken_days} of ${st.past_days} days`, tone: st.coverage >= 90 ? 'good' : st.coverage >= 60 ? 'mid' : 'bad' }]} />
           <Panel icon="umbrella-outline" title="Holidays and breaks" right={w ? <Pressable onPress={() => setHol({ date: today(), end_date: '', holiday_type: 'Public Holiday', reason: '' })}><Text style={{ color: C.brand, fontWeight: '700' }}>Add</Text></Pressable> : undefined}>
             {!d.breaks?.length ? <Text style={{ color: C.muted }}>No holidays marked. They're skipped when counting school days.</Text> : d.breaks.map((b: any, i: number) => (
@@ -477,7 +477,7 @@ export function AcClassesScreen({ navigation, route }: any) {
               { icon: 'people-outline', label: 'Class setup for the term', onPress: () => navigation.navigate('AcAssignments', { url: d.urls.assignments }) },
             ]} />} />
           {banner}
-          <Tiles items={[{ label: 'Classes', value: d.totals?.classes }, { label: 'Open this term', value: d.totals?.opened }, { label: 'Arms', value: d.totals?.arms }, { label: 'Students', value: d.totals?.students }]} />
+          <Tiles hero items={[{ label: 'Classes', value: d.totals?.classes }, { label: 'Open this term', value: d.totals?.opened }, { label: 'Arms', value: d.totals?.arms }, { label: 'Students', value: d.totals?.students }]} />
           <Alerts items={d.alerts} navigation={navigation} />
           {d.suggest?.length && canWrite(d) ? (
             <Panel icon="bulb-outline" title="Suggested classes">
@@ -760,7 +760,7 @@ export function AcAssignmentScreen({ navigation, route }: any) {
               {d.siblings.map((x: any) => <Chip key={x.id} text={x.name} tint={x.id === a.id ? 'indigo' : 'slate'} onPress={() => x.id !== a.id && navigation.replace('AcAssignment', { url: x.url, name: x.name })} />)}
             </ScrollView>
           ) : null}
-          <Tiles items={[{ label: 'Students', value: d.enrollments?.length || 0 }, { label: 'Boys', value: boys }, { label: 'Girls', value: (d.enrollments?.length || 0) - boys }]} />
+          <Tiles hero items={[{ label: 'Students', value: d.enrollments?.length || 0 }, { label: 'Boys', value: boys }, { label: 'Girls', value: (d.enrollments?.length || 0) - boys }]} />
           <Pressable disabled={!w} onPress={() => setFt({ form_teacher: a.form_teacher || '', form_teacher_phone: a.form_teacher_phone || '' })} style={[s.card, { flexDirection: 'row', alignItems: 'center', marginBottom: 12 }]}>
             <Icon name="person-circle-outline" size={26} color={tfg(a.form_teacher ? C.brand : C.faint)} />
             <View style={{ flex: 1, marginLeft: 10 }}>

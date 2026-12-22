@@ -273,7 +273,7 @@ export function EvAgendaScreen({ navigation, route }: any) {
             options={[{ value: '1', label: 'Coming up' }, { value: '0', label: 'All, past too' }]} />
           <ChoiceChips items={(d.categories || []).map((c: string) => ({ value: c, label: c }))} value={d.category} onChange={(v) => p.go({ category: v })} />
           {d.upcoming === '1' && list.length ? (
-            <Tiles items={[
+            <Tiles hero items={[
               { label: 'Coming up', value: list.length },
               { label: 'Holidays', value: list.filter((e: any) => e.category === 'Holiday').length },
             ]} />

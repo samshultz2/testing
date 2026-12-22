@@ -174,7 +174,7 @@ export function AnalyticsHubScreen({ navigation, route }: any) {
           </View>
           {empty ? <Blank icon="pie-chart-outline" title="No exam data for this year" text="Enter WAEC, NECO or JAMB results, or pick another year." /> : (
             <>
-              <Tiles items={[
+              <Tiles hero items={[
                 j ? { label: 'JAMB mean', value: n1(j.mean_score), sub: `${j.total_students} candidates`, tone: j.mean_score >= 200 ? 'good' : j.mean_score >= 150 ? 'mid' : 'bad' } : null,
                 d.cutoff ? { label: 'JAMB 200+', value: n1(d.cutoff.eligible_200_pct), unit: '%', sub: `${d.cutoff.competitive_250_pct}% at 250+`, tone: toneRate(d.cutoff.eligible_200_pct, 65, 40) } : null,
                 w ? { label: 'WAEC credit rate', value: n1(w.overall_pass_rate), unit: '%', tone: toneRate(w.overall_pass_rate, 75, 60) } : null,
@@ -464,7 +464,7 @@ export function ExamByClassScreen({ navigation, route }: any) {
           <YearPick years={d.years} value={d.selected_year} onChange={(v) => p.go({ year: v })} />
           {!u.length ? <Blank icon="layers-outline" title="No arms to compare" text="Results need students placed in classes for this year." /> : (
             <>
-              <Tiles items={[{ label: 'Arms', value: x.summary?.arms }, { label: 'Candidates', value: x.summary?.candidates }, { label: 'JAMB mean', value: n1(x.summary?.jamb_mean) }]} />
+              <Tiles hero items={[{ label: 'Arms', value: x.summary?.arms }, { label: 'Candidates', value: x.summary?.candidates }, { label: 'JAMB mean', value: n1(x.summary?.jamb_mean) }]} />
               {x.recommendations?.length ? <Insights items={x.recommendations} /> : null}
               <Select label="Rank by" value={sort} onChange={setSort} options={[{ value: 'credit_rate', label: 'WAEC credit rate' }, { value: 'five_core_rate', label: '5 credits incl. Eng & Maths' },
                 { value: 'distinction_rate', label: 'Distinction rate' }, { value: 'jamb_mean', label: 'JAMB mean' }, { value: 'jamb_above_rate', label: `JAMB ${x.summary?.cutoff || 200}+` }]} />
@@ -511,7 +511,7 @@ export function ExamWatchlistScreen({ navigation, route }: any) {
         <>
           <Head title="Watchlist" sub="SSS3 candidates off track for admission" />
           <AnalyticsLinks navigation={navigation} here="ExamWatchlist" />
-          <Tiles items={[{ label: 'Assessed', value: x.assessed }, { label: 'Ready', value: x.all_counts?.READY ?? 0, tone: 'good' },
+          <Tiles hero items={[{ label: 'Assessed', value: x.assessed }, { label: 'Ready', value: x.all_counts?.READY ?? 0, tone: 'good' },
             { label: 'Need help', value: (x.all_counts?.CONDITIONAL || 0) + (x.all_counts?.AT_RISK || 0) + (x.all_counts?.NOT_READY || 0), tone: 'bad' },
             { label: 'Credit Eng & Maths', value: n1(x.projected?.core_pct), unit: '%', sub: 'projected' }]} />
           {x.all_counts ? <View style={s.card}><StatusBar counts={x.all_counts} /></View> : null}
@@ -586,7 +586,7 @@ export function ExamReadinessScreen({ navigation, route }: any) {
         <>
           <Head title="Admission readiness" sub={`${d.active_session?.name || ''} · ${f.assessed || 0} assessed`} />
           <AnalyticsLinks navigation={navigation} here="ExamReadiness" />
-          <Tiles items={[{ label: 'Ready', value: f.counts?.READY ?? 0, tone: 'good' }, { label: 'JAMB on track', value: n1(f.projected_jamb_ok_pct), unit: '%' },
+          <Tiles hero items={[{ label: 'Ready', value: f.counts?.READY ?? 0, tone: 'good' }, { label: 'JAMB on track', value: n1(f.projected_jamb_ok_pct), unit: '%' },
             { label: '5 credits incl. Eng & Maths', value: n1(f.projected_5_incl_core_pct), unit: '%' }, { label: 'Both', value: n1(f.projected_both_pct), unit: '%', tone: toneRate(f.projected_both_pct) }]} />
           {f.counts ? <View style={s.card}><StatusBar counts={f.counts} /></View> : null}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 10 }} contentContainerStyle={{ gap: 6 }}>
@@ -623,7 +623,7 @@ export function ExamPredictionsScreen({ navigation, route }: any) {
           <Head title="Predictions" sub="Projected JAMB and WAEC outcomes"
             right={<ActionMenu items={[canWrite(d, 'predictions_config') && { icon: 'options-outline', label: 'WAEC forecast engine', onPress: () => navigation.navigate('WaecModel', { url: d.waec_model_url || `${R}/predictions/waec-model` }) }]} />} />
           <AnalyticsLinks navigation={navigation} here="ExamPredictions" />
-          <Tiles items={[{ label: 'Projected JAMB mean', value: n1(o.projected_mean), tone: (o.projected_mean || 0) >= 200 ? 'good' : 'mid' },
+          <Tiles hero items={[{ label: 'Projected JAMB mean', value: n1(o.projected_mean), tone: (o.projected_mean || 0) >= 200 ? 'good' : 'mid' },
             { label: 'Confidence', value: o.mean_confidence ?? '–', unit: '%', sub: `${o.confidence?.high || 0} high · ${o.confidence?.low || 0} low` },
             { label: 'Ready', value: c.counts?.READY ?? 0, sub: `of ${c.assessed || 0}`, tone: 'good' }, { label: 'Both on track', value: n1(c.projected_both_pct), unit: '%' }]} />
           {o.bands?.length ? (
@@ -750,7 +750,7 @@ export function ExamPredictionScreen({ navigation, route }: any) {
             ) : null}
           </View>
           {rd.blockers?.length ? <Insights items={rd.blockers.map((b: string) => ({ tone: 'negative', title: 'Blocker', text: b }))} /> : null}
-          <Tiles items={[
+          <Tiles hero items={[
             rd.jamb?.score != null ? { label: rd.jamb.source === 'actual' ? 'JAMB score' : 'Projected JAMB', value: rd.jamb.score, sub: rd.jamb.band, tone: rd.jamb.score >= 200 ? 'good' : 'mid' } : null,
             jp ? { label: 'Predicted JAMB', value: jp.predicted_score, sub: jp.score_range ? `${jp.score_range.low}–${jp.score_range.high}` : jp.performance_level } : null,
             rd.waec?.credits != null ? { label: rd.waec.source === 'actual' ? 'WAEC credits' : 'Projected credits', value: rd.waec.credits, tone: rd.waec.meets_ssc ? 'good' : 'bad', sub: rd.waec.meets_ssc ? 'meets 5 incl. Eng & Maths' : `missing ${(rd.waec.missing_core || []).join(', ') || 'credits'}` } : null,
@@ -942,7 +942,7 @@ export function SubjectEnrolmentScreen({ navigation, route }: any) {
           <AnalyticsLinks navigation={navigation} here="SubjectEnrolment" />
           <Seg value={d.only_sss3 ? 'sss3' : 'all'} onChange={(v) => p.goUrl(v === 'sss3' ? d.urls.sss3 : d.urls.all)} options={[{ value: 'sss3', label: 'SSS3 only' }, { value: 'all', label: 'All students' }]} />
           <Seg value={b} onChange={setB} options={[{ value: 'waec', label: 'WAEC', count: d.waec_rows?.length }, { value: 'jamb', label: 'JAMB', count: d.jamb_rows?.length }]} />
-          <Tiles items={[{ label: 'Entered', value: b === 'waec' ? d.waec_enrolled : d.jamb_enrolled, sub: `expected ${b === 'waec' ? d.waec_expected : d.jamb_expected} subjects each` },
+          <Tiles hero items={[{ label: 'Entered', value: b === 'waec' ? d.waec_enrolled : d.jamb_enrolled, sub: `expected ${b === 'waec' ? d.waec_expected : d.jamb_expected} subjects each` },
             { label: 'Wrong number of subjects', value: mis.length, tone: mis.length ? 'bad' : 'good' }]} />
           <Panel icon="book" title="Students per subject">
             <HBars rows={rows || []} max="auto" label={(r: any) => r.subject} value={(r: any) => r.count} sub={(r: any) => `${r.pct}%`} />
@@ -980,7 +980,7 @@ export function WaecBroadsheetScreen({ navigation, route }: any) {
               { icon: 'grid-outline', label: 'Excel', onPress: () => download(withQuery(`${R}/${bd}/broadsheet/export`, { year: d.selected_year }), `${BN} broadsheet`) },
             ]} />} />
           <YearPick years={d.years} value={d.selected_year} onChange={(v) => p.go({ year: v })} />
-          <Tiles items={[{ label: 'Average credits', value: n1(bs.school?.avg_credits) }, { label: '5+ credits', value: bs.school?.with_5_credits },
+          <Tiles hero items={[{ label: 'Average credits', value: n1(bs.school?.avg_credits) }, { label: '5+ credits', value: bs.school?.with_5_credits },
             { label: '5 incl. Eng & Maths', value: bs.school?.with_5_incl_core, sub: pct(bs.school?.with_5_incl_core_pct), tone: toneRate(bs.school?.with_5_incl_core_pct) }]} />
           <View style={s.card}><StackBar parts={gradeParts(bs.grade_distribution, bs.grade_order)} /></View>
           <Seg value={view} onChange={setView} options={[{ value: 'sheet', label: 'Students', count: rows.length }, { value: 'subjects', label: 'Subjects', count: subs.length }]} />
@@ -1059,7 +1059,7 @@ export function ExamInsightsScreen({ navigation, route }: any) {
           {tab === 'wins' ? (
             <>
               <Panel icon="flash" title="One grade short" sub={`Students with a ${nc.near_label || 'D7'} that would complete the benchmark`}>
-                <Tiles items={[{ label: 'Meet it now', value: rate(nc.meets) }, { label: 'With one more credit', value: rate(nc.meets_if_one_more), tone: 'good' }]} />
+                <Tiles hero items={[{ label: 'Meet it now', value: rate(nc.meets) }, { label: 'With one more credit', value: rate(nc.meets_if_one_more), tone: 'good' }]} />
                 {(nc.students || []).map((st: any) => <Row key={st.id} left={st.name} sub={`${st.credits} credits · ${nc.near_label || 'D7'} in ${(st.d7 || []).join(', ')}`}
                   onPress={() => navigation.navigate('ExamStudent', { url: `${R}/waec/student/${st.id}` })} />)}
                 {!nc.students?.length ? <Text style={{ color: C.muted }}>No one is a single grade short.</Text> : null}
@@ -1170,7 +1170,7 @@ export function ExamAspirationsScreen({ navigation, route }: any) {
         <>
           <Head title="Aspirations" sub="Target universities, courses and admissions" />
           <AnalyticsLinks navigation={navigation} here="ExamAspirations" />
-          <Tiles items={[{ label: 'With a target', value: t.with_target ?? 0, sub: `of ${t.sss3 ?? 0} SSS3 · ${n1(t.coverage)}%`, tone: toneRate(t.coverage) },
+          <Tiles hero items={[{ label: 'With a target', value: t.with_target ?? 0, sub: `of ${t.sss3 ?? 0} SSS3 · ${n1(t.coverage)}%`, tone: toneRate(t.coverage) },
             { label: 'Applied', value: f.applied ?? 0 }, { label: 'Admitted', value: f.admitted ?? 0, tone: 'good' }, { label: 'Conversion', value: n1(f.conversion), unit: '%' }]} />
           {x.insight?.actions?.length ? <Insights items={x.insight.actions.map((a: any) => ({ tone: LEVEL[a.tone] || 'insight', title: a.title, text: a.detail }))} /> : null}
           {x.eligibility?.length ? (

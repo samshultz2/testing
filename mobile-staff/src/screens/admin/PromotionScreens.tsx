@@ -233,7 +233,7 @@ export function PromoProcessScreen({ navigation, route }: any) {
           {!d.from_session_id || !d.class_id ? <Blank icon="git-branch-outline" title="Choose a session and class" text="You'll see each student's third-term average and a recommendation." />
             : !st.length ? <Blank icon="alert-circle-outline" title="No students found" text="This class has no students in the session's third term, or the third term isn't set up." /> : (
               <>
-                <Tiles items={[{ label: 'Students', value: st.length }, { label: 'At or above pass mark', value: st.filter((x: any) => x.over_threshold).length, tone: 'good' },
+                <Tiles hero items={[{ label: 'Students', value: st.length }, { label: 'At or above pass mark', value: st.filter((x: any) => x.over_threshold).length, tone: 'good' },
                   { label: 'Below', value: st.filter((x: any) => x.average != null && !x.over_threshold).length, tone: 'bad' }]} />
                 {canWrite(d) ? (
                   <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 10 }} contentContainerStyle={{ gap: 6 }}>
@@ -663,7 +663,7 @@ export function AlumniScreen({ navigation, route }: any) {
             d.email_configured && canWrite(d) && { icon: 'mail-outline', label: `Email the ${d.contactable} shown with an email`, onPress: () => setMail({ subject: '', body: '' }) },
           ]} />} />
         {banner}
-        <Tiles items={[{ label: 'Shown', value: d.shown }, { label: 'With email', value: d.contactable }, { label: 'Mentors', value: d.mentors, tone: d.mentors ? 'good' : '' }]} />
+        <Tiles hero items={[{ label: 'Shown', value: d.shown }, { label: 'With email', value: d.contactable }, { label: 'Mentors', value: d.mentors, tone: d.mentors ? 'good' : '' }]} />
         {d.requests?.length ? (
           <Panel icon="mail-unread-outline" title="Document requests" sub={`${d.requests.length} waiting`} tone="warn">
             {d.requests.map((r: any) => (
@@ -750,7 +750,7 @@ export function AlumniAnalyticsScreen({ route }: any) {
       return (
         <>
           <Head title="Alumni analytics" sub={`${d.total} graduates`} />
-          <Tiles items={[{ label: 'With details', value: d.with_profile, sub: d.total ? `${Math.round((d.with_profile / d.total) * 100)}%` : undefined }, { label: 'Working', value: d.employed },
+          <Tiles hero items={[{ label: 'With details', value: d.with_profile, sub: d.total ? `${Math.round((d.with_profile / d.total) * 100)}%` : undefined }, { label: 'Working', value: d.employed },
             { label: 'Further study', value: d.higher_ed }, { label: 'Mentors', value: d.mentors, tone: d.mentors ? 'good' : '' }]} />
           {!d.total ? <Blank icon="globe-outline" title="No graduates yet" text="Analytics appear once students graduate." /> : (
             <>
@@ -799,7 +799,7 @@ export function DocChecksScreen({ navigation, route }: any) {
       <>
         <Head title="Document checks" sub="Employers and universities checking certificates" />
         <Select label="Period" value={d.days} options={[30, 90, 180, 365].map((x) => ({ value: x, label: `Last ${x} days` }))} onChange={(v) => p.go({ days: v })} />
-        <Tiles items={[{ label: 'Checks', value: d.summary?.total }, { label: 'Valid', value: d.summary?.valid, tone: 'good' }, { label: 'Revoked', value: d.summary?.revoked, tone: d.summary?.revoked ? 'bad' : '' },
+        <Tiles hero items={[{ label: 'Checks', value: d.summary?.total }, { label: 'Valid', value: d.summary?.valid, tone: 'good' }, { label: 'Revoked', value: d.summary?.revoked, tone: d.summary?.revoked ? 'bad' : '' },
           { label: 'Unknown codes', value: d.summary?.not_found, tone: d.summary?.not_found ? 'mid' : '' }]} />
         {d.rows?.length ? <Panel icon="shield-checkmark-outline" title="Checks">{list(d.rows)}</Panel> : <Blank icon="shield-checkmark-outline" title="No checks in this period" />}
         {d.unknown?.length ? <Panel icon="alert-circle-outline" title="Codes we don't recognise" tone="warn">{list(d.unknown)}</Panel> : null}

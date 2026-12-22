@@ -175,7 +175,7 @@ export function UsersScreen({ navigation, route }: any) {
             right={<ActionMenu items={[{ icon: 'person-add-outline', label: 'Add a user', onPress: () => navigation.navigate('UserForm', { url: d.add_url }) }]} />} />
           <UNav navigation={navigation} here="users" />
           {banner}
-          <Tiles items={[
+          <Tiles hero items={[
             { label: 'Active', value: active.length, sub: `${users.length - active.length} inactive` },
             { label: 'Admins', value: counts.admin || 0, sub: noMfa.length ? `${noMfa.length} without 2FA` : 'all protected', tone: noMfa.length ? 'bad' : 'good' },
             { label: 'Teachers', value: counts.teacher || 0 },
