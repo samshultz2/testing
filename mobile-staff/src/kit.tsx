@@ -1,6 +1,6 @@
 // Building blocks shared by the website-area screens: pickers, sheets, menus,
 // stat tiles, progress bars, search, banners and section headers.
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, ErrorBox, F, fitValue, Icon, IconBox, IconName, Loading, s, Screen, Text, Tint, TINT } from './ui';
@@ -31,23 +31,32 @@ export function Sheet({ open, title, onClose, children }:
 }
 
 /** A labelled drop-down: shows the choice, opens a searchable list. */
+const PICK_PAGE = 60;
 export function Select({ label, value, options, onChange, placeholder = 'Choose…', blank, style }:
   { label?: string; value: any; options: Opt[]; onChange: (v: any) => void; placeholder?: string; blank?: string; style?: any }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
+  const [limit, setLimit] = useState(PICK_PAGE);
   const cur = options.find((o) => String(o.value) === String(value ?? ''));
-  const all = blank !== undefined ? [{ value: '', label: blank }, ...options] : options;
-  const shown = q.trim() ? all.filter((o) => o.label.toLowerCase().includes(q.trim().toLowerCase())) : all;
+  // Long lists (universities, courses) draw a page at a time, the current
+  // choice first: drawing a thousand rows at once made the sheet slow to open.
+  const matches = useMemo((): Opt[] => {
+    const all = blank !== undefined ? [{ value: '', label: blank }, ...options] : options;
+    const t = q.trim().toLowerCase();
+    if (t) return all.filter((o) => (o.label + ' ' + (o.sub || '')).toLowerCase().includes(t));
+    return cur ? [cur, ...all.filter((o) => o !== cur)] : all;
+  }, [options, blank, q, cur]);
+  const shown = matches.slice(0, limit);
   return (
     <View style={[{ marginBottom: 12 }, style]}>
       {label ? <Text style={s.label}>{label}</Text> : null}
       <Pressable accessibilityRole="button" accessibilityLabel={(label ? label + ': ' : '') + (cur?.label || placeholder)}
-        onPress={() => { setQ(''); setOpen(true); }} style={[s.inputWrap, { justifyContent: 'space-between' }]}>
+        onPress={() => { setQ(''); setLimit(PICK_PAGE); setOpen(true); }} style={[s.inputWrap, { justifyContent: 'space-between' }]}>
         <Text style={{ flex: 1, fontSize: 15.5, color: tfg(cur ? C.ink : C.faint) }} numberOfLines={1}>{cur?.label || (value === '' && blank) || placeholder}</Text>
         <Icon name="chevron-down" size={18} color={C.muted} />
       </Pressable>
       <Sheet open={open} title={label || placeholder} onClose={() => setOpen(false)}>
-        {all.length > 8 ? <Search value={q} onChange={setQ} placeholder="Search" /> : null}
+        {options.length > 8 ? <Search value={q} onChange={(v) => { setQ(v); setLimit(PICK_PAGE); }} placeholder="Search" /> : null}
         {shown.map((o) => {
           const on = String(o.value) === String(value ?? '');
           return (
@@ -63,6 +72,12 @@ export function Select({ label, value, options, onChange, placeholder = 'Choose�
           );
         })}
         {!shown.length ? <Text style={{ color: C.muted, paddingVertical: 16 }}>Nothing matches.</Text> : null}
+        {matches.length > shown.length ? (
+          <Pressable onPress={() => setLimit((n) => n + PICK_PAGE * 2)} accessibilityRole="button"
+            style={({ pressed }) => [{ paddingVertical: 14, alignItems: 'center' }, pressed && { opacity: 0.6 }]}>
+            <Text style={{ color: C.brand, fontWeight: '700' }}>Show more ({matches.length - shown.length} left) · or type to search</Text>
+          </Pressable>
+        ) : null}
       </Sheet>
     </View>
   );
