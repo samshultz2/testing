@@ -7,7 +7,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { confirm } from '../../confirm';
 import { api } from '../../api';
 import { act, canWrite, download, upload, useSite, withQuery } from '../../site';
-import { ActionMenu, Blank, Check, Head, PageView, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Blank, Check, Head, PageView, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
 import { Button, C, Field, Icon, IconName, naira, s, Text } from '../../ui';
 import { HBars, Panel, Table } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
@@ -207,11 +207,11 @@ export function LibHomeScreen({ navigation, route }: any) {
           ]} />} />
         <LibNav navigation={navigation} here="dashboard" d={d} />
         {banner}
+        <KeyHero kicker="Available on the shelf" value={d.available} sub={`of ${d.copies} copies`}
+          ring={d.copies ? (d.available / d.copies) * 100 : 0} ringLabel="On shelf"
+          chips={[[d.on_loan, 'on loan'], [d.active_borrowers, d.active_borrowers === 1 ? 'borrower' : 'borrowers'], [`${d.issued_today}/${d.returned_today}`, 'out/in today']]} />
         <Tiles items={[
-          { label: 'Available copies', value: d.available, sub: `of ${d.copies}` },
-          { label: 'On loan', value: d.on_loan, sub: `${d.active_borrowers} borrower${d.active_borrowers === 1 ? '' : 's'}` },
           { label: 'Overdue', value: d.overdue, tone: d.overdue ? 'bad' : 'good' },
-          { label: 'Today', value: `${d.issued_today} out · ${d.returned_today} in` },
           (d.res_ready || d.res_queued) ? { label: 'Holds', value: `${d.res_ready} ready`, sub: `${d.res_queued} waiting` } : null,
           (d.lost || d.damaged) ? { label: 'Lost / damaged', value: `${d.lost} / ${d.damaged}`, tone: 'mid' } : null,
         ]} />

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, TextInput, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { act, canWrite, download, openUrl, queryOf, useSite, withQuery } from '../../site';
-import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
 import { Button, C, F, Field, Icon, IconName, s, Text } from '../../ui';
 import { Cols, CompareRows, HBars, LineChart, Panel, StackBar, Table, n1 } from '../results/charts';
 import { tbg, tfg, tbd } from '../../theme';
@@ -89,7 +89,8 @@ export function ExamLevelsScreen({ navigation, route }: any) {
       return (
         <>
           <Head title="Exam levels" sub="Every external exam your school sits, from Basic 6 to SSS3" />
-          <Tiles items={[{ label: 'Candidates', value: t.candidates ?? 0 }, { label: 'Exams with results', value: t.exams ?? 0 }, { label: 'Levels', value: t.levels ?? (h.levels || []).length }]} />
+          <KeyHero kicker="Candidates" value={t.candidates ?? 0}
+            chips={[[t.exams ?? 0, 'exams with results'], [t.levels ?? (h.levels || []).length, 'levels']]} />
           {(h.attention || []).length ? (
             <Panel icon="flag" title="Needs attention">
               {h.attention.map((a: any, i: number) => (

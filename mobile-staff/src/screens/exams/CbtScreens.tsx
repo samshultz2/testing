@@ -7,7 +7,7 @@ import { confirm } from '../../confirm';
 import * as DocumentPicker from 'expo-document-picker';
 import { act, actJson, download, downloadPost, upload, useSite, withQuery } from '../../site';
 import { api, getBaseUrl } from '../../api';
-import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, s, Text, TINT } from '../../ui';
 import { Cols, HBars, Panel } from '../results/charts';
 import { DateParts } from '../students/common';
@@ -84,8 +84,8 @@ export function CbtDashboardScreen({ navigation, route }: any) {
           ]} />} />
         {banner}
         <Select label="Term" value={d.show_all ? 'all' : d.term_id} options={[...(d.terms || []).map((t: any) => ({ value: t.id, label: t.full_name })), { value: 'all', label: 'All terms' }]} onChange={(v) => p.go({ term_id: v })} />
-        <Tiles items={[{ label: 'Tests', value: d.total, sub: `${d.published} published` }, { label: 'Open today', value: d.today_count, tone: d.today_count ? 'good' : '' },
-          { label: 'Scripts submitted', value: d.attempts }]} />
+        <KeyHero kicker="Open today" value={d.today_count} sub={d.today_count === 1 ? 'test running' : 'tests running'}
+          chips={[[d.total, 'tests'], [d.published, 'published'], [d.attempts, 'scripts in']]} />
         <Search value={q} onChange={setQ} placeholder="Find a test" />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }} contentContainerStyle={{ gap: 6 }}>
           {[['all', 'All'], ['live', 'Open / today'], ['scheduled', 'Scheduled'], ['draft', 'Drafts'], ['closed', 'Closed']].map(([k, l]) => (

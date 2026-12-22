@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { C, ErrorBox, F, fitValue, Icon, IconBox, IconName, Loading, s, Screen, Text, Tint, TINT } from './ui';
+import { C, ErrorBox, F, fitValue, Hero, HeroChips, Icon, IconBox, IconName, Loading, s, Screen, Text, Tint, TINT } from './ui';
 import { DARK, tbg, tfg, tbd } from './theme';
 import { scanInto, ScanKind } from './native';
 
@@ -194,6 +194,31 @@ export function Ring({ value, label, size = 92, dark }: { value: number; label?:
       <Text style={{ fontFamily: F.head, fontSize: 20, color: dark ? '#fff' : C.ink }}>{p}%</Text>
       {label ? <Text style={{ fontSize: 11, color: dark ? 'rgba(255,255,255,0.65)' : C.muted }}>{label}</Text> : null}
     </View>
+  );
+}
+
+/** A module's headline number on the dark Midnight card, with an optional ring and chips. */
+export function KeyHero({ kicker, value, sub, ring, ringLabel, chips, children }:
+  { kicker: string; value: any; sub?: string; ring?: number | null; ringLabel?: string; chips?: ([string | number, string] | null | false | undefined)[]; children?: React.ReactNode }) {
+  const list = (chips || []).filter(Boolean) as [string | number, string][];
+  return (
+    <Hero compact>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <View style={{ flex: 1, paddingRight: 10 }}>
+          <Text style={{ color: 'rgba(255,255,255,0.7)', fontFamily: F.semi, fontSize: 13 }}>{kicker}</Text>
+          <Text style={{ fontFamily: F.head, fontSize: 32, color: '#fff', letterSpacing: -0.5, marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{fitValue(value) ?? '–'}</Text>
+          {sub ? <Text style={{ color: 'rgba(255,255,255,0.72)', fontSize: 13 }}>{sub}</Text> : null}
+        </View>
+        {ring != null ? (
+          <View style={{ alignItems: 'center' }}>
+            <Ring value={ring} dark size={78} />
+            {ringLabel ? <Text style={{ color: 'rgba(255,255,255,0.7)', fontSize: 11.5, marginTop: 4 }}>{ringLabel}</Text> : null}
+          </View>
+        ) : null}
+      </View>
+      {children}
+      {list.length ? <HeroChips items={list} /> : null}
+    </Hero>
   );
 }
 

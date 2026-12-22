@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { afterTouch } from '../../touch';
 import { act, canWrite, download, queryOf, useSite, withQuery } from '../../site';
-import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
 import { Cols, Delta, HBars, LeagueRow, LineChart, Panel, StackBar, Table, GRADE_COL } from '../results/charts';
 import { tbg, tfg, tbd } from '../../theme';
@@ -210,11 +210,12 @@ export function ExamResultsScreen({ navigation, route }: any) {
               <Seg value={view} onChange={setView} options={[{ value: 'overview', label: 'Overview' }, { value: 'students', label: 'Students', count: d.students?.length }, { value: 'subjects', label: 'Subjects', count: d.subject_stats?.length }]} />
               {view === 'overview' ? (
                 <>
+                  <KeyHero kicker="Credit rate (A1–C6)" value={st.overall_pass_rate != null ? `${st.overall_pass_rate}%` : '–'}
+                    sub={`${st.total_results ?? 0} results · ${st.unique_students ?? 0} students`}
+                    ring={st.overall_pass_rate ?? 0} ringLabel="Credits" />
                   <Tiles items={[
-                    { label: 'Credit rate (A1–C6)', value: st.overall_pass_rate ?? '–', unit: '%', tone: (st.overall_pass_rate ?? 0) >= 70 ? 'good' : 'mid' },
                     { label: 'Distinctions (A1–B3)', value: st.overall_distinction_rate ?? '–', unit: '%' },
                     { label: '5 credits incl. Eng & Maths', value: d.bench?.meets ?? 0, sub: `of ${d.bench?.total || 0} · ${d.bench?.near || 0} one short`, tone: 'good' },
-                    { label: 'Results entered', value: st.total_results ?? 0, sub: `${st.unique_students ?? 0} students` },
                   ]} />
                   <AnalyticsCard navigation={navigation} year={d.selected_year} board={board} />
                   <Panel icon="bar-chart" title="Grade spread" sub="All subjects together">

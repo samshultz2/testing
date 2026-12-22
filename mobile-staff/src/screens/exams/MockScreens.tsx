@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, View } from 'react-native';
 import { act, canWrite, download, useSite, withQuery } from '../../site';
-import { ActionMenu, Badge, Blank, Head, PageView, Search, Seg, Select, Tiles } from '../../kit';
+import { ActionMenu, Badge, Blank, Head, PageView, Search, Seg, Select, Tiles, KeyHero } from '../../kit';
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
 import { CompareRows, Cols, Delta, GRADE_COL, HBars, Insights, LeagueRow, LineChart, n1, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from './ExternalScreens';
@@ -69,11 +69,14 @@ export function MockHubScreen({ navigation, route }: any) {
           <KindSwitch kind={kind} navigation={navigation} />
           {(d.sessions || []).length > 1 ? <Select label="Session" value={d.selected_session_id} options={d.sessions.map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ session_id: v })} /> : null}
           {kind === 'jamb' ? (
-            <Tiles items={[{ label: 'Mocks', value: d.stats?.count ?? exams.length, sub: d.stats?.remaining ? `${d.stats.remaining} more planned` : undefined },
-              { label: 'Average score', value: n1(d.stats?.avg_score), sub: 'out of 400', tone: (d.stats?.avg_score || 0) >= 200 ? 'good' : 'mid' }, { label: 'Results', value: d.stats?.total_results ?? 0 }]} />
+            <KeyHero kicker="Average mock score" value={n1(d.stats?.avg_score)} sub="out of 400"
+              ring={((d.stats?.avg_score || 0) / 400) * 100} ringLabel="of 400"
+              chips={[[d.stats?.count ?? exams.length, 'mocks'], d.stats?.remaining ? [d.stats.remaining, 'more planned'] : null, [d.stats?.total_results ?? 0, 'results']]} />
           ) : (
-            <Tiles items={[{ label: 'Mocks', value: exams.length }, cmp.length ? { label: 'Latest: avg credits', value: n1(cmp[cmp.length - 1].avg_credits) } : null,
-              cmp.length ? { label: 'Latest: 5+ credits', value: n1(cmp[cmp.length - 1].with_5_credits_pct), unit: '%', tone: cmp[cmp.length - 1].with_5_credits_pct >= 60 ? 'good' : 'mid' } : null]} />
+            <KeyHero kicker={cmp.length ? 'Latest mock: average credits' : 'Mocks'} value={cmp.length ? n1(cmp[cmp.length - 1].avg_credits) : exams.length}
+              sub={cmp.length ? 'per student' : undefined}
+              ring={cmp.length ? cmp[cmp.length - 1].with_5_credits_pct : null} ringLabel="5+ credits"
+              chips={[[exams.length, exams.length === 1 ? 'mock' : 'mocks']]} />
           )}
           {cmp.length > 1 ? (
             <Panel icon="trending-up" title="Across the mocks" sub={kind === 'jamb' ? 'Average score' : 'Average credits per student'}>

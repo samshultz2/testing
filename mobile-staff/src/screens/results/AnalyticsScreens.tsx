@@ -4,7 +4,7 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import { act, canWrite, download, openUrl, useSite, withQuery } from '../../site';
-import { ActionMenu, Blank, Head, PageView, Select, Seg, TermClass, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Blank, Head, PageView, Select, Seg, TermClass, Tiles, useNotice, KeyHero } from '../../kit';
 import { Avatar, Button, C, Text } from '../../ui';
 import { Flow, subLine } from './common';
 import { Cols, HBars, Insight, Insights, LeagueRow, n1, Panel, PassSplit, r1, StudentList, toneOf, Trend } from './charts';
@@ -89,9 +89,11 @@ export function AnalyticsScreen({ navigation, route }: any) {
             : !ready ? <Blank icon="bar-chart-outline" title="No scores yet" text="Enter some scores for this class to unlock analytics.">
               {u.scores ? <Button title="Enter scores" icon="create" onPress={() => openUrl(navigation, u.scores)} /> : null}</Blank> : (
             <>
+              <KeyHero kicker="Class average" value={n1(s.class_average)}
+                sub={s.trend != null ? `${s.trend >= 0 ? '▲' : '▼'} ${n1(Math.abs(s.trend))} vs last term` : `pass mark ${pm}`}
+                ring={s.pass_rate} ringLabel="Passed"
+                chips={[[`${s.assessed}/${s.students}`, 'assessed']]} />
               <Tiles items={[
-                { label: 'Class average', value: n1(s.class_average), tone: toneOf(s.class_average, pm), sub: s.trend != null ? `${s.trend >= 0 ? '▲' : '▼'} ${n1(Math.abs(s.trend))} vs last term` : `pass mark ${pm}` },
-                { label: 'Pass rate', value: n1(s.pass_rate), unit: '%', tone: s.pass_rate >= 50 ? 'good' : 'bad', sub: `${s.assessed} of ${s.students} assessed` },
                 { label: 'Highest average', value: n1(s.highest), sub: s.top_student || '', tone: 'good' },
                 { label: 'Lowest average', value: n1(s.lowest), tone: toneOf(s.lowest, pm) },
                 { label: 'Scores entered', value: n1(s.completion), unit: '%', tone: s.completion >= 90 ? '' : 'mid' },
@@ -213,9 +215,10 @@ export function InstitutionScreen({ navigation, route }: any) {
           {needsPick ? <Blank icon="layers-outline" title={`Choose a ${d.scope === 'arm' ? 'class arm' : d.scope}`} text="Pick one above to roll up its results." />
             : !ready ? <Blank icon="bar-chart-outline" title="No scores yet" text={`No scores have been entered for ${a ? a.scope_label : 'this selection'} yet.`} /> : (
             <>
+              <KeyHero kicker="Average score" value={n1(s.class_average)} sub={`pass mark ${pm}`}
+                ring={s.pass_rate} ringLabel="Passed"
+                chips={[[`${s.assessed}/${s.students}`, 'students']]} />
               <Tiles items={[
-                { label: 'Average score', value: n1(s.class_average), tone: toneOf(s.class_average, pm), sub: `${s.assessed} of ${s.students} students` },
-                { label: 'Pass rate', value: n1(s.pass_rate), unit: '%', tone: s.pass_rate >= 50 ? 'good' : 'bad', sub: `pass mark ${pm}` },
                 { label: 'Distinctions', value: n1(s.distinction_rate), unit: '%', tone: 'good', sub: `average ${s.distinction_mark}+` },
                 { label: 'Highest / lowest', value: n1(s.highest), sub: `lowest ${n1(s.lowest)}` },
                 { label: 'Scores entered', value: n1(s.completion), unit: '%', tone: s.completion >= 85 ? '' : 'mid', sub: plural(s.units || 0, String(a.unit_kind || 'unit').toLowerCase()) },

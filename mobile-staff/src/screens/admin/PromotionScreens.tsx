@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, useSite, withQuery } from '../../site';
-import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
 import { Button, C, F, Field, Icon, IconName, s, Text, Tint, TINT } from '../../ui';
 import { HBars, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from '../exams/ExternalScreens';
@@ -60,7 +60,8 @@ export function PromoHomeScreen({ navigation, route }: any) {
     <PageView p={p}>{() => (
       <>
         <Head title="Promotion" sub={d.active_session ? `Active session ${d.active_session}` : 'No active session'} />
-        <Tiles items={[{ label: 'Rules', value: d.rules_count }, { label: 'Decisions recorded', value: d.promotions_count }, { label: 'Graduates', value: d.graduates_count }]} />
+        <KeyHero kicker={d.active_session ? `Session ${d.active_session}` : 'No active session'} value={d.promotions_count} sub="promotion decisions recorded"
+          chips={[[d.rules_count, d.rules_count === 1 ? 'rule' : 'rules'], [d.graduates_count, d.graduates_count === 1 ? 'graduate' : 'graduates']]} />
         <Shortcut icon="git-branch-outline" tint="indigo" title="Promote a class" sub="Third-term averages, a decision per student, then enrol them" onPress={() => navigation.navigate('PromoProcess', { url: d.urls.process })} />
         <Shortcut icon="options-outline" tint="sky" title="Promotion rules" sub="Pass mark, next class, stream and required subjects" onPress={() => navigation.navigate('PromoRules', { url: d.urls.rules })} />
         <Shortcut icon="time-outline" tint="amber" title="History" sub="Every decision made, by session" onPress={() => navigation.navigate('PromoHistory', { url: d.urls.history })} />

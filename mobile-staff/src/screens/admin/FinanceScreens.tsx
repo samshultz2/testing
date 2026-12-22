@@ -4,7 +4,7 @@ import { afterTouch } from '../../touch';
 import { confirm } from '../../confirm';
 import { api } from '../../api';
 import { act, canWrite, download, printPage, useSite, withQuery } from '../../site';
-import { ActionMenu, MenuItem, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, MenuItem, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, naira, s, Text, TINT } from '../../ui';
 import { HBars, LineChart, Panel, StackBar, Table } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
@@ -92,15 +92,10 @@ export function FinHomeScreen({ navigation, route }: any) {
               {canWrite(d, 'structure_edit') ? <Button title="Set up fees" icon="layers-outline" onPress={() => navigation.navigate('FinStructure', { url: d.urls.structure })} /> : null}
             </Blank>
           ) : null}
-          <View style={[s.card, { paddingVertical: 16 }]}>
-            <Text style={{ color: C.muted }}>Collected this term</Text>
-            <Text style={{ fontFamily: F.head, fontSize: 30, color: C.ink }}>{n0(d.collected)}</Text>
-            <View style={{ marginTop: 10 }}><Meter value={d.collected || 0} max={d.payable_total || d.expected || 1} color={tfg('#22c55e')} /></View>
-            <Text style={{ color: C.muted, marginTop: 6 }}>{d.rate ?? 0}% of {n0(d.payable_total ?? d.expected)} expected · {n0(d.outstanding)} still owed</Text>
-          </View>
+          <KeyHero kicker="Collected this term" value={n0(d.collected)} sub={`of ${n0(d.payable_total ?? d.expected)} expected`}
+            ring={d.rate ?? 0} ringLabel="Collected"
+            chips={[[n0(d.outstanding), 'still owed'], [d.enrolled ?? 0, 'billed'], [d.defaulter_count ?? 0, 'owing']]} />
           <Tiles items={[
-            { label: 'Students billed', value: d.enrolled ?? 0 },
-            { label: 'Owing', value: d.defaulter_count ?? 0, tone: d.defaulter_count ? 'bad' : 'good' },
             { label: 'Expenses', value: n0(d.expenses) },
             { label: 'Net (in − out)', value: n0(d.net), tone: (d.net || 0) >= 0 ? 'good' : 'bad' },
             d.discounts ? { label: 'Discounts given', value: n0(d.discounts) } : null,

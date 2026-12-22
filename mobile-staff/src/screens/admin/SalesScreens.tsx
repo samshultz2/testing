@@ -6,7 +6,7 @@ import { api } from '../../api';
 import { act, actJson, canWrite, download, printPage, upload, useSite, withQuery } from '../../site';
 import * as ImagePicker from 'expo-image-picker';
 import { cameraAllowed } from '../../camera';
-import { ActionMenu, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, naira, s, Text } from '../../ui';
 import { HBars, LineChart, Panel, StackBar, Table } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
@@ -99,11 +99,8 @@ export function SalesHomeScreen({ navigation, route }: any) {
             canSee(d, 'purchasing_view') && { icon: 'document-text-outline', label: 'Purchase orders', onPress: () => navigation.navigate('SalesPurchases', { url: d.urls.purchases }) },
           ]} />} />
         <SalesNav navigation={navigation} here="dashboard" d={d} />
-        <View style={[s.card, { paddingVertical: 16 }]}>
-          <Text style={{ color: C.muted }}>Sold today</Text>
-          <Text style={{ fontFamily: F.head, fontSize: 30, color: C.ink }}>{n0(d.today_total)}</Text>
-          <Text style={{ color: C.muted, marginTop: 4 }}>{d.today_count} sale{d.today_count === 1 ? '' : 's'} · {n0(d.week_total)} this week</Text>
-        </View>
+        <KeyHero kicker="Sold today" value={n0(d.today_total)} sub={`${d.today_count} sale${d.today_count === 1 ? '' : 's'}`}
+          chips={[[n0(d.week_total), 'this week'], [n0(d.month_total), 'this month']]} />
         <Tiles items={[
           { label: 'This month', value: n0(d.month_total) },
           { label: 'Profit this month', value: n0(d.month_profit), tone: (d.month_profit || 0) >= 0 ? 'good' : 'bad' },

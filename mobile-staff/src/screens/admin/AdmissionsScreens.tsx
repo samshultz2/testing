@@ -4,7 +4,7 @@ import { afterTouch } from '../../touch';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, useSite, withQuery } from '../../site';
 import { api } from '../../api';
-import { ActionMenu, Banner, Blank, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Banner, Blank, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, s, Text, Tint, TINT } from '../../ui';
 import { HBars, Panel, StackBar } from '../results/charts';
 import { Block, Chip, ChoiceChips, DateParts, InfoLine } from '../students/common';
@@ -66,9 +66,9 @@ export function AdmDashboardScreen({ navigation, route }: any) {
               ...formMenu(navigation),
             ]} />} />
           <Select label="Session" value={d.session_id} blank="All sessions" options={(d.sessions || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ session_id: v })} />
-          <Tiles items={[{ label: 'Applicants', value: st.total ?? 0, sub: d.new_week ? `${d.new_week} new this week` : undefined },
-            { label: 'In progress', value: st.pending ?? 0 }, { label: 'Admitted', value: st.admitted ?? 0, sub: `${st.conversion ?? 0}% of applicants`, tone: st.admitted ? 'good' : '' },
-            { label: 'Rejected', value: st.rejected ?? 0, tone: st.rejected ? 'bad' : '' }]} />
+          <KeyHero kicker="Applicants" value={st.total ?? 0} sub={d.new_week ? `${d.new_week} new this week` : undefined}
+            ring={st.conversion ?? 0} ringLabel="Admitted"
+            chips={[[st.pending ?? 0, 'in progress'], [st.admitted ?? 0, 'admitted'], [st.rejected ?? 0, 'rejected']]} />
           {!st.total ? (
             <Blank icon="person-add-outline" title="No applicants yet" text="Add an applicant, or hand parents the blank application form.">
               {canWrite(d) ? <Button title="New applicant" icon="add" onPress={() => navigation.navigate('AdmForm', { url: d.urls.add })} /> : null}

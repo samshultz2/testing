@@ -5,7 +5,7 @@ import { api } from '../../api';
 import * as DocumentPicker from 'expo-document-picker';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, printPage, upload, useSite, withQuery } from '../../site';
-import { ActionMenu, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, naira, s, Text, Tint, TINT } from '../../ui';
 import { HBars, Panel, StackBar, Table } from '../results/charts';
 import { ChoiceChips, DateParts, InfoLine } from '../students/common';
@@ -132,9 +132,9 @@ export function HrHomeScreen({ navigation, route }: any) {
             ]} />} />
           <HrNav navigation={navigation} here="dashboard" nav={d.nav} />
           {banner}
+          <KeyHero kicker="Active staff" value={st.active ?? 0} sub={`${st.teaching ?? 0} teaching · ${st.non_teaching ?? 0} non-teaching`}
+            chips={[[naira(st.monthly_payroll), 'monthly payroll']]} />
           <Tiles items={[
-            { label: 'Active staff', value: st.active ?? 0, sub: `${st.teaching ?? 0} teaching · ${st.non_teaching ?? 0} non-teaching` },
-            { label: 'Monthly payroll', value: naira(st.monthly_payroll) },
             { label: 'On leave', value: st.on_leave ?? 0, sub: st.pending_leave ? `${st.pending_leave} waiting for approval` : undefined, tone: st.pending_leave ? 'mid' : '' },
             { label: 'New this term', value: st.new_hires ?? 0, sub: st.contract_expiring ? `${st.contract_expiring} contract(s) ending soon` : undefined, tone: st.contract_expiring ? 'mid' : '' },
           ]} />
