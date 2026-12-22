@@ -26,9 +26,15 @@ export default function StudySubjectScreen({ route, navigation }: any) {
   const [pick, setPick] = useState('all');
   const [n, setN] = useState(20);
   const [topic, setTopic] = useState('');
+  const [allTopics, setAllTopics] = useState(false);
   if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  const topics: any[] = (data.topics || []).filter((t: any) => t.topic || t.name);
+  // every topic with questions to practise (not the "not coded yet" bucket), A–Z
+  const topics: any[] = (data.topics || []).filter((t: any) => (t.topic || t.name) && !t.uncoded)
+    .sort((a: any, b: any) => String(a.topic || a.name).localeCompare(String(b.topic || b.name)));
+  const FEW = 12;
+  const shown = allTopics || topics.length <= FEW + 2 ? topics
+    : [...topics.slice(0, FEW), ...topics.slice(FEW).filter((t: any) => (t.topic || t.name) === topic)];
   return (
     <Screen>
       <H1>{name}</H1>
@@ -43,8 +49,9 @@ export default function StudySubjectScreen({ route, navigation }: any) {
         {topics.length ? (
           <>
             <H2>Topic</H2>
-            <Chips items={[['', 'All topics'], ...topics.slice(0, 30).map((t: any) => [t.topic || t.name, `${t.topic || t.name}${t.accuracy != null ? ` (${t.accuracy}%)` : ''}`] as [string, string])]}
-              value={topic} onChange={setTopic} />
+            <Chips items={[['', 'All topics'], ...shown.map((t: any) => [t.topic || t.name, `${t.topic || t.name}${t.accuracy != null ? ` (${t.accuracy}%)` : ''}`] as [string, string]),
+              ...(shown.length < topics.length ? [['__more', `Show all ${topics.length} topics`] as [string, string]] : [])]}
+              value={topic} onChange={(v) => (v === '__more' ? setAllTopics(true) : setTopic(v))} />
           </>
         ) : null}
         <Button title="Start" style={{ marginTop: 10 }} onPress={() => navigation.navigate('Practice', {
