@@ -172,3 +172,26 @@ def test_smaller_builds_for_newer_and_older_phones(app, client, monkeypatch, tmp
     assert r.status_code == 302 and r.headers['Location'].endswith('/edusyncra-1.4.0-armv7.apk')
     assert client.get('/app/edusyncra-x86.apk').status_code == 404
     assert client.get('/app/edusyncra-staff-arm64.apk').status_code == 404      # staff: not published
+
+
+def test_download_waits_for_a_fetch_already_running(app, client, monkeypatch, tmp_path):
+    """Opening the page starts the fetch in the background; a tap on Download
+    meanwhile waits for it and gets the file, not a redirect."""
+    import threading, time
+    import routes.mobile_app as m
+    monkeypatch.setattr(m, '_apk_path', lambda name=None: '/nonexistent/' + (name or 'x.apk'))
+    monkeypatch.setitem(app.config, 'APP_DOWNLOADS_DIR', str(tmp_path))
+    monkeypatch.setitem(app.config, 'MOBILE_APP_APK_URL', 'https://downloads.example.org/student/edusyncra-9.9.9.apk')
+    started = threading.Event()
+
+    def slow(url, dest):
+        started.set()
+        time.sleep(0.6)
+        with open(dest, 'wb') as f:
+            f.write(b'PK\x03\x04' + b'x' * 100)
+        return True
+    monkeypatch.setattr(m, '_download', slow)
+    client.get('/app')                                   # warm-up starts in the background
+    assert started.wait(2)
+    r = client.get('/app/edusyncra.apk')
+    assert r.status_code == 200 and r.get_data().startswith(b'PK')

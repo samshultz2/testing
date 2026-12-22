@@ -30,6 +30,8 @@ def app():
         # never fetch the real app downloads from the internet in tests
         MOBILE_APP_APK_URL = ''
         MOBILE_STAFF_APP_APK_URL = ''
+        MOBILE_APP_APK_VARIANTS = ''
+        MOBILE_STAFF_APP_APK_VARIANTS = ''
         APP_DOWNLOADS_DIR = os.path.join(tmpdir, 'app_downloads')
 
     return create_app(TestConfig)

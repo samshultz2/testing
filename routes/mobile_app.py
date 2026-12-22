@@ -62,7 +62,7 @@ def _hosted(staff=False, variant=''):
 
 
 MAX_APK = 200 * 1048576
-_fetching = set()
+_fetching = {}                 # url -> Event set when its fetch ends
 _fetch_lock = threading.Lock()
 
 
@@ -105,17 +105,23 @@ def _download(url, dest):
                 pass
 
 
-def _ensure_kept(url, wait=True):
+def _ensure_kept(url, wait=True, wait_secs=150):
     """The local copy of ``url``, fetching it if needed ('' if not there).
-    With wait=False the fetch runs in the background and '' comes back now."""
+    With wait=False the fetch runs in the background and '' comes back now.
+    A download that arrives while a fetch is already running waits for it
+    (up to ``wait_secs``) rather than being sent elsewhere."""
     dest = _kept_path(url)
     if os.path.isfile(dest):
         return dest
     with _fetch_lock:
-        busy = url in _fetching
+        done = _fetching.get(url)
+        busy = done is not None
         if not busy:
-            _fetching.add(url)
+            done = _fetching[url] = threading.Event()
     if busy:
+        if wait:
+            done.wait(wait_secs)
+            return dest if os.path.isfile(dest) else ''
         return ''
     app = current_app._get_current_object()
 
@@ -125,7 +131,8 @@ def _ensure_kept(url, wait=True):
                 _download(url, dest)
             finally:
                 with _fetch_lock:
-                    _fetching.discard(url)
+                    _fetching.pop(url, None)
+                done.set()
     if not wait:
         threading.Thread(target=run, daemon=True).start()
         return ''

@@ -269,31 +269,31 @@ class Config:
     # Mobile app: the Google Play link (shown on /app once set) and the app
     # versions the API reports so old installs can be asked to update.
     MOBILE_APP_PLAY_URL = os.environ.get('MOBILE_APP_PLAY_URL', '')
-    MOBILE_APP_LATEST = os.environ.get('MOBILE_APP_LATEST', '1.3.0')
+    MOBILE_APP_LATEST = os.environ.get('MOBILE_APP_LATEST', '1.4.0')
     MOBILE_APP_MIN = os.environ.get('MOBILE_APP_MIN', '')
     # The app's native "runtime" (mobile/app.json runtimeVersion) in the APK on
     # the download page. Phones on an older runtime can't take over-the-air
     # updates any more and are asked to install the new APK.
-    MOBILE_APP_RUNTIME = os.environ.get('MOBILE_APP_RUNTIME', '2')
+    MOBILE_APP_RUNTIME = os.environ.get('MOBILE_APP_RUNTIME', '3')
     # The staff app (mobile-staff/): same idea, its own version and runtime.
     # Staff app phone notifications through the Expo push service (0 turns them off).
     APP_PUSH_ENABLED = os.environ.get('APP_PUSH_ENABLED', '1')
-    MOBILE_STAFF_APP_LATEST = os.environ.get('MOBILE_STAFF_APP_LATEST', '1.4.1')
-    MOBILE_STAFF_APP_RUNTIME = os.environ.get('MOBILE_STAFF_APP_RUNTIME', '3')
+    MOBILE_STAFF_APP_LATEST = os.environ.get('MOBILE_STAFF_APP_LATEST', '1.5.0')
+    MOBILE_STAFF_APP_RUNTIME = os.environ.get('MOBILE_STAFF_APP_RUNTIME', '4')
     # The APK files (kept out of the main code in git). The server fetches the
     # one named here once, keeps it in APP_DOWNLOADS_DIR and serves it from the
     # school's own Get-the-app page. Each address names its version, so a new
     # APK is a new address. A copy in static/downloads/ always wins.
     _APK_SOURCE = 'https://raw.githubusercontent.com/samshultz2/testing/app-downloads/'
-    MOBILE_APP_APK_URL = os.environ.get('MOBILE_APP_APK_URL', _APK_SOURCE + 'student/edusyncra-1.3.0.apk')
-    MOBILE_APP_APK_MB = os.environ.get('MOBILE_APP_APK_MB', '41.5')
-    MOBILE_STAFF_APP_APK_URL = os.environ.get('MOBILE_STAFF_APP_APK_URL', _APK_SOURCE + 'staff/edusyncra-staff-1.4.1.apk')
-    MOBILE_STAFF_APP_APK_MB = os.environ.get('MOBILE_STAFF_APP_APK_MB', '54.7')
+    MOBILE_APP_APK_URL = os.environ.get('MOBILE_APP_APK_URL', _APK_SOURCE + 'student/edusyncra-1.4.0.apk')
+    MOBILE_APP_APK_MB = os.environ.get('MOBILE_APP_APK_MB', '40.0,arm64:29.7,armv7:25.3')
+    MOBILE_STAFF_APP_APK_URL = os.environ.get('MOBILE_STAFF_APP_APK_URL', _APK_SOURCE + 'staff/edusyncra-staff-1.5.0.apk')
+    MOBILE_STAFF_APP_APK_MB = os.environ.get('MOBILE_STAFF_APP_APK_MB', '52.4,arm64:39.0,armv7:33.0')
     # Smaller builds published next to the full APK (same address with -arm64 /
     # -armv7 before .apk): 'arm64,armv7'. Sizes go in the _MB setting as
     # '41.5,arm64:25.0,armv7:23.1'.
-    MOBILE_APP_APK_VARIANTS = os.environ.get('MOBILE_APP_APK_VARIANTS', '')
-    MOBILE_STAFF_APP_APK_VARIANTS = os.environ.get('MOBILE_STAFF_APP_APK_VARIANTS', '')
+    MOBILE_APP_APK_VARIANTS = os.environ.get('MOBILE_APP_APK_VARIANTS', 'arm64,armv7')
+    MOBILE_STAFF_APP_APK_VARIANTS = os.environ.get('MOBILE_STAFF_APP_APK_VARIANTS', 'arm64,armv7')
     APP_DOWNLOADS_DIR = os.environ.get('APP_DOWNLOADS_DIR', os.path.join(BASE_DIR, 'uploads', 'app_downloads'))
     TENANT_BASE_DOMAIN = os.environ.get('TENANT_BASE_DOMAIN', '')   # e.g. 'edusyncra.site'
     # The school served on the BARE apex host (so the pre-existing school keeps
@@ -461,6 +461,8 @@ class TestingConfig(Config):
     TESTING = True
     MOBILE_APP_APK_URL = ''
     MOBILE_STAFF_APP_APK_URL = ''
+    MOBILE_APP_APK_VARIANTS = ''
+    MOBILE_STAFF_APP_APK_VARIANTS = ''
     DEBUG = False
     WTF_CSRF_ENABLED = False
 
