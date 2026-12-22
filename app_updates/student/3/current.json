@@ -1,12 +1,12 @@
 {
- "id": "80bfae2e-4576-00a5-1a6d-9d6b890668c5",
+ "id": "050dba39-6672-5d18-2e37-f958d005f0c8",
  "runtimeVersion": "3",
- "createdAt": "2026-12-22T09:22:33.000Z",
- "appVersion": "1.4.0",
+ "createdAt": "2026-12-22T12:47:09.000Z",
+ "appVersion": "1.5.0",
  "launchAsset": {
-  "path": "_expo/static/js/android/index-94d789bd72f42193c7e8707829405b8c.hbc",
-  "hash": "WUJ-zB640I5vQ_D-0sxUsan9XRXzb9Gtrds8syIyvd4",
-  "key": "23858153b8b2b40478ec04386fb31668",
+  "path": "_expo/static/js/android/index-ccee3b83c6ee41577a9720726ab1bc11.hbc",
+  "hash": "DhmwqxLm68BbthcTDrQmYQFhF_wRRXzZB5OHUA4KnNo",
+  "key": "194464da6cc3929fb932d6557fb05d1c",
   "contentType": "application/javascript",
   "fileExtension": ".hbc"
  },
@@ -205,7 +205,7 @@
   "expoClient": {
    "name": "EduSyncra",
    "slug": "edusyncra",
-   "version": "1.4.0",
+   "version": "1.5.0",
    "runtimeVersion": "3",
    "orientation": "portrait",
    "icon": "./assets/icon.png",
@@ -225,7 +225,7 @@
    },
    "android": {
     "package": "com.edusyncra.app",
-    "versionCode": 12,
+    "versionCode": 13,
     "adaptiveIcon": {
      "foregroundImage": "./assets/adaptive-icon.png",
      "backgroundColor": "#11433C"
@@ -245,7 +245,8 @@
      "android.permission.READ_EXTERNAL_STORAGE",
      "android.permission.WRITE_EXTERNAL_STORAGE",
      "android.permission.CAMERA"
-    ]
+    ],
+    "googleServicesFile": "./google-services.json"
    },
    "web": {
     "favicon": "./assets/favicon.png"
@@ -266,6 +267,12 @@
     "expo-local-authentication",
     "expo-background-task"
    ],
+   "owner": "edusyncra-team",
+   "extra": {
+    "eas": {
+     "projectId": "45328b51-e8ff-47f6-ac4c-f0d35dca26a0"
+    }
+   },
    "sdkVersion": "53.0.0",
    "platforms": [
     "ios",
