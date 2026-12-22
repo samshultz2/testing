@@ -99,7 +99,7 @@ export const TINT = {
 export type Tint = keyof typeof TINT;
 
 const shadow = {
-  shadowColor: '#0f172a', shadowOpacity: 0.07, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2,
+  shadowColor: '#1e1b4b', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 4 }, elevation: 1,
 };
 
 export function Screen({ children, refreshing, onRefresh, pad = true, top = false }:
@@ -136,8 +136,11 @@ export function P({ children, muted, style }: { children: React.ReactNode; muted
 export function Section({ title, action, onAction, style }: { title: string; action?: string; onAction?: () => void; style?: any }) {
   return (
     <View style={[{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, marginBottom: 10, paddingHorizontal: 2 }, style]}>
-      <Text style={s.section}>{title.toUpperCase()}</Text>
-      {action ? <Text onPress={onAction} style={{ color: C.brand, fontWeight: '700', fontSize: 14 }}>{action}</Text> : null}
+      <Text style={{ fontFamily: F.headSemi, color: C.ink, fontSize: 17, letterSpacing: -0.2, flexShrink: 1 }}>{title}</Text>
+      {action ? (
+        <Text onPress={onAction} suppressHighlighting style={{ color: C.brand, fontFamily: F.bold, fontSize: 13, backgroundColor: C.soft,
+          paddingHorizontal: 12, paddingVertical: 5, borderRadius: 99, overflow: 'hidden' }}>{action}</Text>
+      ) : null}
     </View>
   );
 }
@@ -159,8 +162,8 @@ export function PageHead({ title, sub, right }: { title: string; sub?: string; r
 export function IconButton({ name, onPress, label }: { name: IconName; onPress: () => void; label: string }) {
   return (
     <Pressable accessibilityLabel={label} accessibilityRole="button" onPress={onPress}
-      style={({ pressed }) => [{ width: 44, height: 44, borderRadius: 14, backgroundColor: tbg(pressed ? C.soft : '#fff'),
-        alignItems: 'center', justifyContent: 'center', marginLeft: 8, borderWidth: 1, borderColor: C.line }]}>
+      style={({ pressed }) => [{ width: 44, height: 44, borderRadius: 22, backgroundColor: pressed ? C.soft : C.card,
+        alignItems: 'center', justifyContent: 'center', marginLeft: 8, ...shadow }]}>
       <Icon name={name} size={20} color={C.slate} />
     </Pressable>
   );
@@ -185,16 +188,18 @@ export function Avatar({ name, size = 40, light }: { name?: string; size?: numbe
   );
 }
 
-/** The indigo gradient card at the top of a page, with soft rings for decoration. */
+/** The dark "Midnight" card at the top of a page (the logo's colours): a
+ *  violet glow from the top-right and a faint cyan one from the bottom-left. */
 export function Hero({ children, style, compact }: { children: React.ReactNode; style?: ViewStyle; compact?: boolean }) {
   return (
-    <View style={[{ borderRadius: 24, marginBottom: 18, shadowColor: '#4f46e5', shadowOpacity: 0.3, shadowRadius: 18,
-      shadowOffset: { width: 0, height: 10 }, elevation: 6 }, style]}>
-      <LinearGradient colors={['#5b50ea', '#4338ca', '#3730a3']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
-        style={{ borderRadius: 24, padding: compact ? 18 : 22, overflow: 'hidden' }}>
-        <View pointerEvents="none" style={{ position: 'absolute', right: -60, top: -70, width: 220, height: 220, borderRadius: 110, backgroundColor: tbg('#7c3aed'), opacity: 0.55 }} />
-        <View pointerEvents="none" style={{ position: 'absolute', right: -30, top: 20, width: 150, height: 150, borderRadius: 75, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.16)' }} />
-        <View pointerEvents="none" style={{ position: 'absolute', right: 30, top: 70, width: 70, height: 70, borderRadius: 35, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.12)' }} />
+    <View style={[{ borderRadius: 26, marginBottom: 18, shadowColor: '#1e1b4b', shadowOpacity: 0.25, shadowRadius: 18,
+      shadowOffset: { width: 0, height: 10 }, elevation: 5 }, style]}>
+      <LinearGradient colors={['#1c1a3a', '#0d0c1d']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+        style={{ borderRadius: 26, padding: compact ? 18 : 22, overflow: 'hidden' }}>
+        <LinearGradient pointerEvents="none" colors={['rgba(109,93,252,0.55)', 'rgba(109,93,252,0)']} start={{ x: 1, y: 0 }} end={{ x: 0.35, y: 0.75 }}
+          style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
+        <LinearGradient pointerEvents="none" colors={['rgba(34,211,238,0.2)', 'rgba(34,211,238,0)']} start={{ x: 0, y: 1 }} end={{ x: 0.45, y: 0.45 }}
+          style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
         {children}
       </LinearGradient>
     </View>
@@ -204,7 +209,7 @@ export function HeroTitle({ children }: { children: React.ReactNode }) {
   return <RNText maxFontSizeMultiplier={FS} style={{ fontFamily: F.head, color: '#fff', fontSize: 25, lineHeight: 31 }}>{children}</RNText>;
 }
 export function HeroText({ children, style }: { children: React.ReactNode; style?: any }) {
-  return <Text style={[{ color: tfg('#e0e7ff'), fontSize: 14.5, lineHeight: 20, marginTop: 4 }, style]}>{children}</Text>;
+  return <Text style={[{ color: 'rgba(255,255,255,0.78)', fontSize: 14.5, lineHeight: 20, marginTop: 4 }, style]}>{children}</Text>;
 }
 /** Glassy number chips in the hero ("1 test today"). */
 export function HeroChips({ items }: { items: [string | number, string][] }) {
@@ -212,11 +217,11 @@ export function HeroChips({ items }: { items: [string | number, string][] }) {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
       {items.map(([n, l], i) => (
         // Every chip the same height with its text centred, whether or not it has a number.
-        <View key={i} style={{ minHeight: 38, justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.14)',
-          borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6 }}>
+        <View key={i} style={{ minHeight: 38, justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.08)',
+          borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6 }}>
           <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
             {n !== '' ? <RNText maxFontSizeMultiplier={FS} style={{ fontFamily: F.head, color: '#fff', fontSize: 17, marginRight: 5 }}>{n}</RNText> : null}
-            <Text style={{ color: tfg('#e0e7ff'), fontSize: 12.5 }}>{l}</Text>
+            <Text style={{ color: 'rgba(255,255,255,0.78)', fontSize: 12.5 }}>{l}</Text>
           </View>
         </View>
       ))}
@@ -304,7 +309,7 @@ export function Row({ title, sub, right, onPress, icon, tint, lead }:
   return (
     <Pressable onPress={onPress} disabled={!onPress} android_ripple={onPress ? RIPPLE : undefined}
       style={({ pressed }) => [s.row, pressed && onPress && !ANDROID ? { opacity: 0.6 } : null]}>
-      {lead ? <View style={{ marginRight: 14 }}>{lead}</View> : icon ? <View style={{ marginRight: 14 }}><IconBox name={icon} tint={tint} size={42} /></View> : null}
+      {lead ? <View style={{ marginRight: 14 }}>{lead}</View> : icon ? <View style={{ marginRight: 14 }}><IconBox name={icon} tint={tint} size={40} /></View> : null}
       <View style={{ flex: 1 }}>
         <Text style={s.rowTitle}>{title}</Text>
         {sub ? <Text style={s.rowSub}>{sub}</Text> : null}
@@ -397,8 +402,8 @@ export const s = StyleSheet.create({
   inputWrap: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: C.line, borderRadius: 14,
     paddingHorizontal: 14, minHeight: 52, backgroundColor: tbg('#f8fafc') },
   input: { flex: 1, fontSize: 16, color: C.ink, fontFamily: F.regular, paddingVertical: 12, outlineStyle: 'none' } as any,
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 15, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
-  rowTitle: { fontSize: 16, fontWeight: '700', color: C.ink },
+  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
+  rowTitle: { fontSize: 15.5, fontFamily: F.semi, color: C.ink },
   rowSub: { fontSize: 13.5, color: C.muted, marginTop: 3, lineHeight: 19 },
 });
 

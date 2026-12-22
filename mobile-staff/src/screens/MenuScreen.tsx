@@ -8,7 +8,10 @@ import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
 import { openUrl } from '../site';
 import { C, Card, Empty, ErrorBox, F, Icon, IconBox, Loading, Screen, Text } from '../ui';
-import { tbg } from '../theme';
+import { DARK, tbg } from '../theme';
+
+/** Borderless surfaces with a soft lift (a thin line in dark mode instead). */
+const LIFT = DARK ? { borderWidth: 1, borderColor: C.line } : { shadowColor: '#1e1b4b', shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 1 };
 import { haptic } from '../native';
 import { scanAnything } from '../scanActions';
 import { addRecent, ago, BuiltArea, buildAreas, findItem, getMenuPrefs, MenuData, onMenuPrefs, togglePin } from '../menuAreas';
@@ -60,30 +63,31 @@ export default function MenuScreen({ navigation }: any) {
   const recent = recents.map((r) => ({ r, f: findItem(areas, r.key) })).filter((x) => x.f).slice(0, 4);
   return (
     <Screen top refreshing={menu.loading} onRefresh={menu.reload}>
-      <Text style={{ fontFamily: F.head, fontSize: 28, color: C.ink, letterSpacing: -0.3 }}>Menu</Text>
-      <Text style={{ color: C.muted, marginBottom: 14 }}>{(menu.data as any)?._kept
+      <Text style={{ fontFamily: F.head, fontSize: 30, color: C.ink, letterSpacing: -0.8 }}>Menu</Text>
+      <Text style={{ color: C.muted, marginTop: 2, marginBottom: 16, fontSize: 14 }}>{(menu.data as any)?._kept
         ? 'No connection: Students, registers and scores work offline; most other pages need the internet.'
         : 'Everything your account can use'}</Text>
 
-      <View style={{ flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: C.line, borderRadius: 14,
-        backgroundColor: tbg('#fff'), paddingHorizontal: 14, marginBottom: 16 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', borderRadius: 16,
+        backgroundColor: C.card, paddingHorizontal: 14, marginBottom: 20, ...LIFT }}>
         <Pressable onPress={() => navigation.navigate('Search')} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', paddingVertical: 13 }}
           accessibilityRole="search" accessibilityLabel="Search pages, students and staff">
           <Icon name="search" size={18} color={C.faint} style={{ marginRight: 10 }} />
           <Text style={{ color: C.faint, fontSize: 15 }} numberOfLines={1}>Search pages, students, staff…</Text>
         </Pressable>
-        <Pressable onPress={() => scanAnything(navigation)} hitSlop={10} accessibilityLabel="Scan a code">
-          <Icon name="scan" size={20} color={C.brand} />
+        <Pressable onPress={() => scanAnything(navigation)} hitSlop={10} accessibilityLabel="Scan a code"
+          style={{ width: 34, height: 34, borderRadius: 11, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name="scan" size={18} color={C.brand} />
         </Pressable>
       </View>
 
       <Head title="Pinned" action={pinned.length ? (edit ? 'Done' : 'Edit') : undefined} onAction={() => setEdit((e) => !e)} />
       {pinned.length ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -4, marginBottom: 18 }} contentContainerStyle={{ paddingHorizontal: 4 }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -4, marginBottom: 18 }} contentContainerStyle={{ paddingHorizontal: 4, paddingVertical: 6 }}>
           {pinned.map(({ item, area }) => (
             <Pressable key={item.key} onPress={() => (edit ? togglePin(item.key) : openItem(navigation, item))}
               accessibilityLabel={edit ? `Unpin ${item.title}` : item.title}
-              style={({ pressed }) => [{ width: 104, marginRight: 10, padding: 12, borderRadius: 16, backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+              style={({ pressed }) => [{ width: 108, marginRight: 10, padding: 13, borderRadius: 20, backgroundColor: C.card, ...LIFT },
                 pressed ? { opacity: 0.7 } : null]}>
               <IconBox name={item.icon} tint={area.tint} size={36} />
               <Text style={{ fontFamily: F.semi, fontSize: 13, color: C.ink, marginTop: 8 }} numberOfLines={2}>{item.title}</Text>
@@ -131,24 +135,28 @@ export default function MenuScreen({ navigation }: any) {
 
 function Head({ title, action, onAction }: { title: string; action?: string; onAction?: () => void }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8, marginLeft: 4 }}>
-      <Text style={{ flex: 1, fontFamily: F.bold, color: C.muted, fontSize: 12.5, letterSpacing: 0.6 }}>{title.toUpperCase()}</Text>
-      {action ? <Pressable onPress={onAction} hitSlop={10}><Text style={{ color: C.brand, fontFamily: F.semi, fontSize: 13.5 }}>{action}</Text></Pressable> : null}
+    <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10, marginLeft: 2 }}>
+      <Text style={{ flex: 1, fontFamily: F.headSemi, color: C.ink, fontSize: 17, letterSpacing: -0.2 }}>{title}</Text>
+      {action ? (
+        <Pressable onPress={onAction} hitSlop={10} style={{ backgroundColor: C.soft, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 99 }}>
+          <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: 13 }}>{action}</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
 
 function AreaGrid({ areas, onOpen }: { areas: BuiltArea[]; onOpen: (a: BuiltArea) => void }) {
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -5 }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 }}>
       {areas.map((a) => (
-        <View key={a.id} style={{ width: '33.333%', padding: 5 }}>
+        <View key={a.id} style={{ width: '33.333%', padding: 6 }}>
           <Pressable onPress={() => onOpen(a)} accessibilityRole="button" accessibilityLabel={`${a.title}, ${a.count} pages`}
-            style={({ pressed }) => [{ backgroundColor: C.card, borderRadius: 18, borderWidth: 1, borderColor: C.line, paddingVertical: 14,
-              paddingHorizontal: 8, alignItems: 'center', minHeight: 116 }, pressed ? { opacity: 0.7, transform: [{ scale: 0.98 }] } : null]}>
-            <IconBox name={a.icon} tint={a.tint} size={44} />
-            <Text style={{ fontFamily: F.semi, color: C.ink, fontSize: 13, marginTop: 8, textAlign: 'center' }} numberOfLines={2}>{a.title}</Text>
-            <Text style={{ color: C.muted, fontSize: 11.5, marginTop: 2 }}>{a.count} page{a.count === 1 ? '' : 's'}</Text>
+            style={({ pressed }) => [{ backgroundColor: C.card, borderRadius: 22, paddingVertical: 16,
+              paddingHorizontal: 8, alignItems: 'center', minHeight: 120, ...LIFT }, pressed ? { opacity: 0.75, transform: [{ scale: 0.97 }] } : null]}>
+            <IconBox name={a.icon} tint={a.tint} size={46} />
+            <Text style={{ fontFamily: F.semi, color: C.ink, fontSize: 13, marginTop: 9, textAlign: 'center' }} numberOfLines={2}>{a.title}</Text>
+            <Text style={{ color: C.faint, fontSize: 11.5, marginTop: 2 }}>{a.count} page{a.count === 1 ? '' : 's'}</Text>
           </Pressable>
         </View>
       ))}

@@ -29,7 +29,7 @@ export default function AreaScreen({ navigation, route }: any) {
       {area.sections.map((s) => (
         <View key={s.title} style={{ marginBottom: 8 }}>
           {area.sections.length > 1 ? (
-            <Text style={{ fontFamily: F.bold, color: C.muted, fontSize: 12.5, letterSpacing: 0.6, marginBottom: 6, marginLeft: 4 }}>{s.title.toUpperCase()}</Text>
+            <Text style={{ fontFamily: F.headSemi, color: C.ink, fontSize: 16, marginBottom: 8, marginLeft: 2 }}>{s.title}</Text>
           ) : null}
           <Card style={{ paddingVertical: 2 }}>
             {s.items.map((i, n) => {
