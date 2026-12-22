@@ -121,6 +121,7 @@ export function NovelChapterScreen({ route, navigation }: any) {
 
 // A plan block: its lesson note first when it has one not yet read, else the questions.
 export function openPlanBlock(navigation: any, b: any) {
+  if (b.kind === 'rest' || b.kind === 'exam') return;
   if (b.kind === 'paper') navigation.navigate('PaperHome');
   else if (b.kind === 'review') navigation.navigate('Cards');
   else if (b.read_first) navigation.navigate('TopicNotes', { subjectId: b.subject_id, topic: b.topic, n: b.n || b.need });
@@ -209,24 +210,47 @@ export function PlanScreen({ navigation }: any) {
   return (
     <Screen refreshing={loading} onRefresh={reload}>
       <Card>
+        {data.phase ? <Text style={{ color: C.brand, fontWeight: '800', fontSize: 12, letterSpacing: 0.5, marginBottom: 2 }}>{data.phase.label.toUpperCase()}</Text> : null}
         <H2>This week: {data.done} of {data.total} done</H2>
         <View style={{ height: 8, backgroundColor: C.soft, borderRadius: 4 }}>
           <View style={{ height: 8, width: `${data.total ? Math.round(100 * data.done / data.total) : 0}%`, backgroundColor: C.brand, borderRadius: 4 }} />
         </View>
-        {data.countdown ? <P muted style={{ marginTop: 8 }}>{data.countdown.days} days to JAMB</P> : null}
+        {data.countdown ? <P muted style={{ marginTop: 8 }}>{data.countdown.days} day{data.countdown.days === 1 ? '' : 's'} to JAMB{data.phase ? ' · ' + data.phase.about : ''}</P>
+          : <P muted style={{ marginTop: 8 }}>When your school sets the JAMB date, your plan will count down to it.</P>}
+        {data.catchup ? <P style={{ marginTop: 6, color: C.warn }}>{data.catchup} block{data.catchup === 1 ? '' : 's'} you missed last week {data.catchup === 1 ? 'is' : 'are'} at the start of this week.</P> : null}
+        {data.focus?.length > 1 ? <P muted style={{ marginTop: 6 }}>This week: {data.focus.map((f: any) => `${f.subject} ×${f.blocks}`).join(' · ')} — weaker subjects get more days.</P> : null}
         {!data.has_subjects ? <P muted style={{ marginTop: 8 }}>Your JAMB subjects aren't recorded yet. Ask your school to add them, and your plan will be made from just those subjects.</P> : null}
       </Card>
       {data.days.map((d: any) => (
         <Card key={d.date} style={d.is_today ? { borderColor: C.brand, borderWidth: 2 } : undefined}>
           <H2>{DAY[new Date(d.date + 'T12:00:00').getDay()]} {d.date.slice(8)}{d.is_today ? ' · Today' : ''}</H2>
-          {!d.blocks.length ? <P muted>Rest day</P> : d.blocks.map((b: any, k: number) => (
-            <Row key={k} title={b.topic || b.subject} sub={`${b.kind === 'topic' ? b.subject + ' · ' : ''}${b.read_first ? 'read the note, then ' + b.need + ' questions' : b.done + '/' + b.need}${!b.read_first && b.note && b.kind === 'topic' ? ' · note read ✓' : ''}`}
+          {!d.blocks.length ? <P muted>Rest day</P> : d.blocks.map((b: any, k: number) => (b.kind === 'rest' || b.kind === 'exam') ? (
+            <Row key={k} icon={b.kind === 'exam' ? 'flag' : 'bed-outline'} tint={b.kind === 'exam' ? 'green' : 'slate'} title={b.subject} sub={b.topic} />
+          ) : (
+            <Row key={k} title={b.topic || b.subject} sub={`${b.why ? b.why + ' · ' : ''}${b.kind === 'topic' ? b.subject + ' · ' : ''}${b.read_first ? 'read the note, then ' + b.need + ' questions' : b.done + '/' + b.need}${!b.read_first && b.note && b.kind === 'topic' ? ' · note read ✓' : ''}`}
               right={<Pill text={b.state === 'done' ? 'Done' : b.state === 'missed' ? 'Missed' : b.state === 'today' ? 'Today' : 'Later'}
                 color={b.state === 'done' ? C.good : b.state === 'missed' ? C.bad : b.state === 'today' ? C.brand : C.muted} />}
               onPress={b.state === 'done' ? undefined : () => open(b)} />
           ))}
         </Card>
       ))}
+      {data.road?.length ? (
+        <Card>
+          <H2>Your road to JAMB</H2>
+          {data.road.map((r: any, k: number) => (
+            <View key={k} style={{ flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 6 }}>
+              <View style={{ width: 12, height: 12, borderRadius: 6, marginTop: 4, marginRight: 10, backgroundColor: r.is_now ? C.brand : C.line }} />
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontWeight: r.is_now ? '800' : '600', color: C.ink }}>{r.label}{r.is_now ? ' · now' : ''}</Text>
+                <Text style={{ color: C.muted, fontSize: 13 }}>From {fmtDay(r.from)} · {r.weeks} week{r.weeks === 1 ? '' : 's'}</Text>
+              </View>
+            </View>
+          ))}
+          <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6 }}>
+            <Text style={{ marginRight: 8 }}>🏁</Text><Text style={{ fontWeight: '700', color: C.good }}>JAMB · {data.countdown ? fmtDay(data.countdown.date) : ''}</Text>
+          </View>
+        </Card>
+      ) : null}
       <Button title="Rebuild from my latest results" kind="ghost" busy={busy} onPress={async () => {
         if (!(await confirm('Rebuild your plan?', 'Your plan for this week will be made again from your latest results.', 'Rebuild'))) return;
         setBusy(true);
@@ -234,6 +258,11 @@ export function PlanScreen({ navigation }: any) {
       }} />
     </Screen>
   );
+}
+
+function fmtDay(iso: string) {
+  const d = new Date(String(iso).slice(0, 10) + 'T12:00:00');
+  return `${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]}`;
 }
 
 // ---- class leaderboard -------------------------------------------------------------

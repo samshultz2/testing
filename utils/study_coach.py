@@ -324,40 +324,207 @@ def _topic_queue(student, subject_id):
     return [r['topic'] for r in weak + low + untried + rest]
 
 
+PLAN_VERSION = 2
+CATCH_UP_MAX = 3               # missed blocks carried into the next week
+
+# Phases of the countdown to JAMB, by days left at the start of the week.
+PHASES = (
+    # (key, label, from days left (inclusive), topic blocks a day, paper days (0 = Monday), what it's for)
+    ('build', 'Cover every topic', 91, 1, (6,), 'One topic a day, weakest first, so every topic gets covered.'),
+    ('strengthen', 'Strengthen weak subjects', 31, 1, (6,), 'Weaker subjects get more days. A practice paper on Sundays.'),
+    ('practice', 'Exam practice', 8, 2, (2, 6), 'Two topics a day and practice papers on Wednesday and Sunday.'),
+    ('final', 'Final week', 0, 1, (2,), 'Light revision: flashcards, your mistakes and one last paper. Rest the day before.'),
+)
+
+
+def phase_for(days_left):
+    """The countdown phase for a number of days left, or None with no exam date."""
+    if days_left is None or days_left < 0:
+        return None
+    for p in PHASES:
+        if days_left >= p[2]:
+            return p
+    return PHASES[-1]
+
+
+def phase_info(days_left):
+    p = phase_for(days_left)
+    return {'key': p[0], 'label': p[1], 'about': p[5]} if p else None
+
+
+def subject_weights(student, subjects):
+    """({subject id: weight}, {subject id: score}) — weaker subjects weigh more
+    (from the projected score, or recent accuracy when there isn't one yet).
+    Untried subjects count as weak."""
+    from sqlalchemy import func
+    from models import db, StudyAnswer
+    from utils import study
+    scores = {}
+    try:
+        pr = study.projection(student)
+        for r in (pr or {}).get('subjects', []):
+            if r.get('score') is not None and r.get('answered'):
+                scores[r['id']] = r['score']
+    except Exception:
+        pass
+    for sub in subjects:
+        if sub.id in scores:
+            continue
+        n, c = (db.session.query(func.count(StudyAnswer.id), func.sum(func.cast(StudyAnswer.is_correct, db.Integer)))
+                .filter(StudyAnswer.student_id == student.id, StudyAnswer.subject_id == sub.id,
+                        StudyAnswer.created_at >= _since()).one())
+        scores[sub.id] = round(100 * (c or 0) / n) if n else 40
+    scores = {sub.id: scores[sub.id] for sub in subjects}
+    # 40% → 3.0, 60% → 2.0, 80% → 1.0, 90%+ → 0.5
+    return {sid: max(0.5, (100 - min(sc, 100)) / 20.0) for sid, sc in scores.items()}, scores
+
+
+def _share_slots(weights, slots):
+    """Split ``slots`` between subjects by weight (each gets at least one when
+    there are enough), ordered so the same subject isn't twice running."""
+    ids = list(weights)
+    if not ids or slots <= 0:
+        return []
+    base = {i: (1 if slots >= len(ids) else 0) for i in ids}
+    left = slots - sum(base.values())
+    tot = sum(weights.values()) or 1
+    raw = {i: left * weights[i] / tot for i in ids}
+    for i in ids:
+        base[i] += int(raw[i])
+    rem = slots - sum(base.values())
+    for i in sorted(ids, key=lambda i: (-(raw[i] - int(raw[i])), -weights[i]))[:rem]:
+        base[i] += 1
+    out, last = [], None
+    pool = dict(base)
+    while sum(pool.values()):
+        choices = sorted([i for i in ids if pool[i] > 0], key=lambda i: (-pool[i], -weights[i]))
+        pick = next((i for i in choices if i != last), choices[0])
+        out.append(pick)
+        pool[pick] -= 1
+        last = pick
+    return out
+
+
+def _missed_last_week(student, week):
+    """Topic blocks from last week's plan that weren't finished (latest first)."""
+    from models import StudyPlan
+    prev = StudyPlan.query.filter_by(student_id=student.id, week=week - timedelta(days=7)).first()
+    if prev is None:
+        return []
+    try:
+        items = json.loads(prev.items or '[]')
+    except ValueError:
+        return []
+    out = []
+    for it in reversed(items):
+        if it.get('kind') != 'topic' or it.get('catchup') or not it.get('subject_id'):
+            continue
+        if _done_count(student, it) < (it.get('n') or 1):
+            out.append(it)
+        if len(out) >= CATCH_UP_MAX:
+            break
+    return out
+
+
 def build_plan(student, week=None):
-    """Mon–Sat: one block a day (two in the last 30 days), rotating subjects,
-    weakest topics first; Sunday: a practice paper or flashcards + mistakes."""
+    """The week's blocks, counting down to the JAMB date when the school has set
+    one (see PHASES): weaker subjects get more days, weakest topics first, and
+    blocks missed last week come first. Without a date: one block a day."""
     from utils import study
     week = week or week_start()
     subjects = my_subjects(student)
-    days_left = study.days_to_exam()
-    per_day = 2 if (days_left is not None and days_left <= 30) else 1
-    queues = {s.id: _topic_queue(student, s.id) for s in subjects}
-    used = {s.id: 0 for s in subjects}
-    items, k = [], 0
-    for d in range(6):
+    exam = study.exam_date()
+    days_left = (exam - week).days if exam else None
+    if days_left is not None and days_left < 0:
+        exam, days_left = None, None
+    ph = phase_for(days_left)
+    per_day = ph[3] if ph else 1
+    paper_days = set(ph[4]) if ph else {6}
+    papers_ok = len(subjects) >= 2 and days_left is not None and days_left <= 60
+    weights, _scores = subject_weights(student, subjects) if subjects else ({}, {})
+    by_id = {sub.id: sub for sub in subjects}
+    queues = {sub.id: _topic_queue(student, sub.id) for sub in subjects}
+    used = {sub.id: 0 for sub in subjects}
+    today = _today()
+    days = []
+    for d in range(7):
         day = week + timedelta(days=d)
-        for _ in range(per_day):
-            if not subjects:
-                break
-            s = subjects[k % len(subjects)]
-            k += 1
-            q = queues.get(s.id) or []
-            topic = q[used[s.id] % len(q)] if q else None
-            used[s.id] += 1
-            items.append({'day': day.isoformat(), 'kind': 'topic', 'subject_id': s.id, 'subject': s.name,
-                          'topic': topic, 'n': PLAN_BLOCK})
-    sunday = (week + timedelta(days=6)).isoformat()
-    if days_left is not None and days_left <= 60 and len(subjects) >= 2:
-        items.append({'day': sunday, 'kind': 'paper', 'subject': 'Practice paper', 'topic': None, 'n': 0})
-    else:
-        items.append({'day': sunday, 'kind': 'review', 'subject': 'Review', 'topic': 'Flashcards and mistakes', 'n': 0})
+        if exam and day > exam:
+            break
+        if week == week_start(today) and day < today:
+            continue            # made mid-week (a rebuild): plan from today on, nothing on days already gone
+        if exam and day == exam:
+            days.append((day, 'exam'))
+        elif exam and day == exam - timedelta(days=1):
+            days.append((day, 'rest'))
+        elif d in paper_days:
+            days.append((day, 'paper' if papers_ok else ('review' if d == 6 else 'topic')))
+        elif ph and ph[0] == 'final':
+            days.append((day, 'review'))
+        else:
+            days.append((day, 'topic'))
+    room = sum(per_day for _day, kind in days if kind == 'topic')
+    catch = [c for c in (_missed_last_week(student, week) if subjects else []) if c.get('subject_id') in by_id]
+    catch = catch[:max(0, min(CATCH_UP_MAX, room - len(subjects)))] if room > len(subjects) else []
+    order = _share_slots(weights, room - len(catch))
+    weakest = max(weights, key=weights.get) if len(weights) > 1 else None
+    blocks = [{'kind': 'topic', 'subject_id': c['subject_id'], 'subject': c.get('subject'), 'topic': c.get('topic'),
+               'n': c.get('n') or PLAN_BLOCK, 'catchup': True, 'why': 'Missed last week'} for c in catch]
+    for sid in order:
+        q = queues.get(sid) or []
+        topic = q[used[sid] % len(q)] if q else None
+        used[sid] += 1
+        blocks.append({'kind': 'topic', 'subject_id': sid, 'subject': by_id[sid].name, 'topic': topic, 'n': PLAN_BLOCK,
+                       'why': 'Your weakest subject' if sid == weakest else ''})
+    items, k = [], 0
+    for day, kind in days:
+        iso = day.isoformat()
+        if kind == 'topic':
+            for _ in range(per_day):
+                if k < len(blocks):
+                    items.append(dict(blocks[k], day=iso))
+                    k += 1
+        elif kind == 'paper':
+            items.append({'day': iso, 'kind': 'paper', 'subject': 'Practice paper', 'topic': None, 'n': 0})
+        elif kind == 'review':
+            items.append({'day': iso, 'kind': 'review', 'subject': 'Review', 'topic': 'Flashcards and mistakes', 'n': 0})
+        elif kind == 'rest':
+            items.append({'day': iso, 'kind': 'rest', 'subject': 'Rest day', 'topic': 'Rest, pack your things and sleep early', 'n': 0})
+        else:
+            items.append({'day': iso, 'kind': 'exam', 'subject': 'JAMB day', 'topic': 'Good luck! You have prepared for this.', 'n': 0})
+    for it in items:
+        it['v'] = PLAN_VERSION
     return items
 
 
+def road(student, today=None):
+    """Week by week from now to the JAMB date, one line per phase: what each
+    stretch is for, how many weeks it lasts, and which one is now."""
+    from utils import study
+    exam = study.exam_date()
+    today = today or _today()
+    if not exam or exam < today:
+        return []
+    now = week_start(today)
+    weeks, wk = [], now
+    while wk <= exam and len(weeks) < 80:
+        weeks.append((wk, phase_for((exam - wk).days)))
+        wk += timedelta(days=7)
+    out = []
+    for wk, ph in weeks:
+        if out and out[-1]['phase'] == ph[0]:
+            out[-1]['weeks'] += 1
+            out[-1]['is_now'] = out[-1]['is_now'] or wk == now
+            continue
+        out.append({'phase': ph[0], 'label': ph[1], 'about': ph[5], 'from': wk, 'weeks': 1, 'is_now': wk == now})
+    return out
+
+
 def _stale(items, student):
-    """A saved week that plans a subject the student no longer takes for JAMB
-    (or plans topics when they have no JAMB subjects recorded)."""
+    """A saved week made by an older planner, or one that plans a subject the
+    student no longer takes for JAMB (or topics when they have no JAMB subjects)."""
+    if items and any(it.get('v') != PLAN_VERSION for it in items):
+        return True
     ids = {s.id for s in my_subjects(student)}
     return any(it.get('kind') == 'topic' and it.get('subject_id') not in ids for it in items)
 
@@ -453,6 +620,10 @@ def plan_view(student, week=None, today=None, only_today=False):
     for it in items:
         if only_today and it['day'] != today.isoformat():
             continue
+        if it['kind'] in ('rest', 'exam'):          # nothing to tick off
+            out.append(dict(it, done=0, need=0, complete=False, note=False, note_read=False, read_first=False,
+                            state=it['kind']))
+            continue
         done = _done_count(student, it)
         need = it['n'] or 1
         if it['kind'] == 'review':
@@ -470,6 +641,12 @@ def plan_view(student, week=None, today=None, only_today=False):
         day = (row.week + timedelta(days=d))
         days.append({'date': day, 'iso': day.isoformat(), 'blocks': [x for x in out if x['day'] == day.isoformat()],
                      'is_today': day == today})
+    from utils import study
+    exam = study.exam_date()
+    left = (exam - today).days if exam else None
+    ticks = [x for x in out if x['kind'] not in ('rest', 'exam')]
     return {'week': row.week, 'days': days, 'items': out,
-            'done': sum(1 for x in out if x['complete']), 'total': len(out),
+            'done': sum(1 for x in ticks if x['complete']), 'total': len(ticks),
+            'phase': phase_info(left), 'road': road(student, today),
+            'catchup': sum(1 for x in out if x.get('catchup')),
             'today': [x for x in out if x['day'] == today.isoformat()]}

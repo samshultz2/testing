@@ -155,8 +155,11 @@ def test_week_plan_ticks_off(app, stu):
     with app.app_context():
         st = db.session.get(Student, stid)
         pv = sc.plan_view(st)
-        assert len(pv['days']) == 7 and pv['total'] == 7
-        assert [it['kind'] for it in pv['items']][:6] == ['topic'] * 6 and pv['items'][6]['kind'] in ('review', 'paper')
+        # a plan made mid-week starts today: Mon–Sat topic days still to come, then Sunday's review
+        left = 6 - local_now().date().weekday()
+        assert len(pv['days']) == 7 and pv['total'] == left + 1
+        assert [it['kind'] for it in pv['items']][:left] == ['topic'] * left and pv['items'][-1]['kind'] in ('review', 'paper')
+        assert all(it['day'] >= local_now().date().isoformat() for it in pv['items'])
         today_item = pv['today'][0]
         # Monday–Saturday are topic days, Sunday is the review day (by design):
         # take today's topic, or Monday's when the test runs on a Sunday.
@@ -188,7 +191,7 @@ def _today_block(app, stid, sid, topic):
         row, items = sc.plan(st)
         items = [it for it in items if it['day'] != local_now().date().isoformat()]
         items.append({'day': local_now().date().isoformat(), 'kind': 'topic', 'subject_id': sid,
-                      'subject': db.session.get(Subject, sid).name, 'topic': topic, 'n': 20})
+                      'subject': db.session.get(Subject, sid).name, 'topic': topic, 'n': 20, 'v': sc.PLAN_VERSION})
         row.items = json.dumps(items)
         db.session.commit()
 

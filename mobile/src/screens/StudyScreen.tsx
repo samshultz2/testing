@@ -69,7 +69,9 @@ export default function StudyScreen({ navigation }: any) {
 
       <Section title="Today" action="My week" onAction={() => go('Plan')} />
       <Group>
-        {(d.plan_today || []).map((b: any, k: number) => (
+        {(d.plan_today || []).map((b: any, k: number) => (b.kind === 'rest' || b.kind === 'exam') ? (
+          <Row key={'p' + k} icon={b.kind === 'exam' ? 'flag' : 'bed-outline'} tint={b.kind === 'exam' ? 'green' : 'slate'} title={b.subject} sub={b.topic} />
+        ) : (
           <Row key={'p' + k} icon={b.complete ? 'checkmark-circle' : b.read_first ? 'book-outline' : 'git-branch-outline'}
             tint={b.complete ? 'green' : 'indigo'} title={b.topic || b.subject}
             sub={b.kind === 'topic'

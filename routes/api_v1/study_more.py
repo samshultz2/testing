@@ -399,7 +399,18 @@ def _plan_json(st):
     pv = sc.plan_view(st)
     return plain({'week': pv['week'], 'done': pv['done'], 'total': pv['total'],
                   'days': [{'date': d['iso'], 'is_today': d['is_today'], 'blocks': d['blocks']} for d in pv['days']],
-                  'countdown': study.countdown(st), 'has_subjects': bool(sc.my_subjects(st))})
+                  'countdown': study.countdown(st), 'has_subjects': bool(sc.my_subjects(st)),
+                  'phase': pv['phase'], 'road': pv['road'], 'catchup': pv['catchup'],
+                  'focus': _plan_focus(pv)})
+
+
+def _plan_focus(pv):
+    """Topic blocks per subject this week, most first (where the time goes)."""
+    n = {}
+    for it in pv['items']:
+        if it['kind'] == 'topic' and it.get('subject'):
+            n[it['subject']] = n.get(it['subject'], 0) + 1
+    return [{'subject': k, 'blocks': v} for k, v in sorted(n.items(), key=lambda kv: -kv[1])]
 
 
 @api_v1_bp.route('/study/plan')

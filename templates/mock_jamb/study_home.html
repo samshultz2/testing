@@ -56,12 +56,17 @@
   <h2 class="sa-h">Today <a href="{{ url_for('mock_jamb_portal.study_plan') }}">My week</a></h2>
   <div class="sa-list">
     {% for it in plan_today %}
+    {% if it.kind in ('rest', 'exam') %}
+    <div class="sa-row"><span class="ic {{ 'gr' if it.kind == 'exam' else 'sl' }}"><i class="fas {{ 'fa-flag-checkered' if it.kind == 'exam' else 'fa-bed' }}" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ it.subject }}</b><small>{{ it.topic }}</small></span></div>
+    {% else %}
     {% set href = url_for('mock_jamb_portal.study_paper_home') if it.kind == 'paper' else (url_for('mock_jamb_portal.study_cards') if it.kind == 'review' else (url_for('mock_jamb_portal.study_topic_notes', subject_id=it.subject_id, topic=it.topic, plan=it.n) if it.read_first else url_for('mock_jamb_portal.study_session', subject_id=it.subject_id, mode='practice', topic=it.topic or '', n=it.n))) %}
     <a class="sa-row" href="{{ href }}">
       <span class="ic {{ 'gr' if it.complete else 'in' }}"><i class="fas {{ 'fa-circle-check' if it.complete else ('fa-file-lines' if it.kind == 'paper' else ('fa-layer-group' if it.kind == 'review' else 'fa-route')) }}" aria-hidden="true"></i></span>
       <span class="tx"><b>{{ it.subject }}{% if it.topic and it.kind == 'topic' %} · {{ it.topic }}{% endif %}</b><small>Your plan for today · {% if it.kind == 'paper' %}a full practice paper{% elif it.kind == 'review' %}flashcards and mistakes{% elif it.read_first %}read the note, then {{ it.n }} questions{% elif it.note %}note read ✓ · {{ it.n }} questions{% else %}{{ it.n }} questions{% endif %}</small></span>
       <span class="end"><span class="tag {{ 'good' if it.complete else '' }}">{% if it.complete %}Done{% elif it.kind == 'paper' %}To do{% elif it.read_first %}Read first{% else %}{{ it.done }}/{{ it.need }}{% endif %}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
     </a>
+    {% endif %}
     {% endfor %}
     {% if not daily_subjects %}
     <div class="sa-row">

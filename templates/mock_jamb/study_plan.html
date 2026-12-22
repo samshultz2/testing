@@ -29,7 +29,7 @@
     {% set pct = (100 * pv.done / pv.total)|round|int if pv.total else 0 %}
     <span class="pl-ring" style="--p:{{ pct }}" aria-hidden="true"><b>{{ pv.done }}/{{ pv.total }}</b></span>
     <span class="tx"><b>{% if pv.total and pv.done == pv.total %}Week complete — well done!{% elif pv.today and pv.today|selectattr('complete')|list|length == pv.today|length %}Today's done. See you tomorrow.{% else %}{{ pv.total - pv.done }} block{{ '' if (pv.total - pv.done) == 1 else 's' }} left this week{% endif %}</b>
-      <small>Each block ticks itself off when you answer its questions — any way you practise them counts.</small></span>
+      <small>{% if pv.phase %}<b style="display:inline;font-size:inherit">{{ pv.phase.label }}:</b> {{ pv.phase.about }} {% endif %}Each block ticks itself off when you answer its questions — any way you practise them counts.{% if pv.catchup %} {{ pv.catchup }} block{{ '' if pv.catchup == 1 else 's' }} you missed last week {{ 'is' if pv.catchup == 1 else 'are' }} at the start.{% endif %}</small></span>
   </section>
 
   {% for d in pv.days if d.blocks %}
@@ -38,14 +38,21 @@
     <h3>{{ d.date.strftime('%A %d %b') }}{% if d.is_today %} <span class="now">Today</span>{% endif %}</h3>
     <div class="sa-list">
       {% for it in d.blocks %}
+      {% if it.kind in ('rest', 'exam') %}
+      <div class="sa-row {{ 'today' if d.is_today }}">
+        <span class="ic {{ 'gr' if it.kind == 'exam' else 'sl' }}"><i class="fas {{ 'fa-flag-checkered' if it.kind == 'exam' else 'fa-bed' }}" aria-hidden="true"></i></span>
+        <span class="tx"><b>{{ it.subject }}</b><small>{{ it.topic }}</small></span>
+      </div>
+      {% else %}
       {% set href = url_for('mock_jamb_portal.study_paper_home') if it.kind == 'paper' else (url_for('mock_jamb_portal.study_cards') if it.kind == 'review' else (url_for('mock_jamb_portal.study_topic_notes', subject_id=it.subject_id, topic=it.topic, plan=it.n) if it.read_first else url_for('mock_jamb_portal.study_session', subject_id=it.subject_id, mode='practice', topic=it.topic or '', n=it.n))) %}
       <a class="sa-row {{ it.state }}" href="{{ href }}">
         <span class="ic {{ 'gr' if it.complete else ('sl' if it.state == 'missed' else ('in' if it.state == 'today' else 'sl')) }}"><i class="fas {{ 'fa-circle-check' if it.complete else ('fa-file-lines' if it.kind == 'paper' else ('fa-layer-group' if it.kind == 'review' else 'fa-route')) }}" aria-hidden="true"></i></span>
         <span class="tx"><b>{{ it.subject }}{% if it.topic and it.kind == 'topic' %} · {{ it.topic }}{% endif %}</b>
-          <small>{% if it.kind == 'paper' %}A full practice paper — exam conditions{% elif it.kind == 'review' %}Flashcards and the questions you missed this week{% elif it.read_first %}Read the note, then {{ it.n }} questions{% elif it.note %}Note read ✓ · {{ it.n }} questions{% else %}{{ it.n }} questions{% endif %}{% if it.state == 'missed' %} · missed — you can still do it{% endif %}</small>
+          <small>{% if it.why %}<b style="display:inline;font-size:inherit;color:#b45309">{{ it.why }}</b> · {% endif %}{% if it.kind == 'paper' %}A full practice paper — exam conditions{% elif it.kind == 'review' %}Flashcards and the questions you missed this week{% elif it.read_first %}Read the note, then {{ it.n }} questions{% elif it.note %}Note read ✓ · {{ it.n }} questions{% else %}{{ it.n }} questions{% endif %}{% if it.state == 'missed' %} · missed — you can still do it{% endif %}</small>
           {% if it.kind != 'paper' and not it.complete and it.done %}<span class="prog" aria-hidden="true"><i style="width:{{ (100 * it.done / it.need)|round|int }}%"></i></span>{% endif %}</span>
         <span class="end"><span class="tag {{ 'good' if it.complete else ('warn' if it.state == 'today' else '') }}">{% if it.complete %}Done{% elif it.kind == 'paper' %}{{ 'Today' if it.state == 'today' else 'To do' }}{% else %}{{ it.done }}/{{ it.need }}{% endif %}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
       </a>
+      {% endif %}
       {% endfor %}
     </div>
   </div>
@@ -59,7 +66,18 @@
 <aside class="sa-side">
   <h2 class="sa-h">How your plan is made</h2>
   {% if not has_subjects %}<section class="sa-card"><p style="margin:0"><b>Your JAMB subjects aren't recorded yet.</b> Ask your school to add them, and your plan will be made from just those subjects.</p></section>{% endif %}
-  <section class="sa-card"><p class="sa-muted" style="margin:0">Your JAMB subjects take turns, one block a day{% if countdown and countdown.days <= 30 %} — two a day now that JAMB is close{% endif %}. Topics come in order of need: weak topics first, then the ones you get wrong most, then ones you haven't tried. Sunday is for {{ 'a practice paper' if countdown and countdown.days <= 60 else 'flashcards and your mistakes' }}. A new plan is made every Monday from your latest results. When a topic has a lesson note, read it first, then answer its questions.</p></section>
+  {% if pv.road %}
+  <section class="sa-card"><b style="display:block;margin-bottom:.4rem">Your road to JAMB</b>
+    {% for r in pv.road %}
+    <div style="display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;{{ 'font-weight:600' if r.is_now }}">
+      <i class="fas {{ 'fa-location-dot' if r.is_now else 'fa-circle' }}" style="color:{{ 'var(--px)' if r.is_now else '#cbd5e1' }};font-size:{{ '.95rem' if r.is_now else '.55rem' }};margin-top:.3rem;width:14px;text-align:center" aria-hidden="true"></i>
+      <span><span>{{ r.label }}</span><small class="sa-muted" style="display:block;font-weight:400">From {{ r.from.strftime('%d %b') }} · {{ r.weeks }} week{{ '' if r.weeks == 1 else 's' }}{{ ' · now' if r.is_now }}</small></span>
+    </div>
+    {% endfor %}
+    <div style="display:flex;gap:.6rem;padding:.35rem 0"><i class="fas fa-flag-checkered" style="color:#16a34a;width:14px" aria-hidden="true"></i><span>JAMB · {{ countdown.date.strftime('%d %b %Y') if countdown else '' }}</span></div>
+  </section>
+  {% endif %}
+  <section class="sa-card"><p class="sa-muted" style="margin:0">Each Monday a new week is made from your latest results. Weaker subjects get more days (the lower your score in a subject, the more often it comes up), and topics come in order of need: weak topics first, then the ones you get wrong most, then ones you haven't tried. Blocks you missed last week come first. {% if countdown %}As JAMB gets closer the plan moves from covering every topic, to strengthening weak subjects, to exam practice with papers, to a light final week with a rest day before the exam.{% else %}When your school sets the JAMB date, your plan counts down to it.{% endif %} When a topic has a lesson note, read it first, then answer its questions.</p></section>
 </aside>
 </div>
 {% endblock %}
