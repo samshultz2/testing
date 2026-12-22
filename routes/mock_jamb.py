@@ -3240,8 +3240,8 @@ def bank_calc_explain():
         return jsonify(ok=False, error=f'An AI run on {subject.name} is already going. Wait for it, or stop it first.'), 400
     ids = calc_explain.eligible_ids(subject_id, redo=request.form.get('redo') == '1')
     if not ids:
-        return jsonify(ok=False, error='No questions to rewrite: none are checked by the AI, agreed and '
-                                       'unreported, or all are done already.'), 400
+        return jsonify(ok=False, error='No questions to rewrite: every question is reported, marked AI unsure, '
+                                       'or done already.'), 400
     st = calc_explain.start(subject, ids, created_by=session.get('username'))
     from utils.audit import log_action
     log_action('mock_jamb.bank_calc_explain', detail=f'questions={len(ids)}', target_type='subject', target_id=subject_id)

@@ -1,8 +1,9 @@
-"""Calculation explanations: only agreed, unreported calculation-subject
-questions are sent; a blind answer matching the key rewrites the explanation
-(a teacher's too) in the Formula / Where / Given / Find / Solution layout; a
-sure different answer is reported and the explanation kept; non-calculations
-are remembered and left alone; option letters never get written."""
+"""Calculation explanations: every calculation-subject question that is not
+reported and not "AI unsure" is sent with its marked answer, taken as correct;
+working that reaches it rewrites the explanation (a teacher's too) in the
+Formula / Where / Given / Find / Solution layout; working that can't reach it
+changes nothing; non-calculations are remembered and left alone; option
+letters never get written."""
 import json
 import uuid
 from types import SimpleNamespace as NS
@@ -43,10 +44,10 @@ PART = {'name': 'Equation of motion', 'formula': 'v = u + at',
 
 def _reply(kind):
     if kind == 'notcalc':
-        return {'calculation': False, 'answer': 'A', 'confident': True, 'parts': []}
-    if kind == 'differ':
-        return {'calculation': True, 'answer': 'C', 'confident': True, 'parts': [PART], 'answer_text': '20 m/s'}
-    r = {'calculation': True, 'answer': 'A', 'confident': True, 'parts': [PART], 'answer_text': '13 m/s',
+        return {'calculation': False, 'reached': True, 'parts': []}
+    if kind == 'differ':          # can't reach the marked answer
+        return {'calculation': True, 'reached': False, 'parts': []}
+    r = {'calculation': True, 'reached': True, 'parts': [PART], 'answer_text': '13 m/s',
          'mistake': 'Adding 2 and 4 first gives 11, not 13.'}
     if kind == 'letter':
         r['answer_text'] = '13 m/s, so option A is the one'
@@ -115,7 +116,7 @@ def test_render_layout_and_html():
     assert render({'parts': [{'formula': 'x', 'working': []}], 'answer_text': '1'}) == ''
 
 
-def test_only_agreed_unreported_questions_are_sent_and_settled(app, monkeypatch):
+def test_unreported_not_unsure_questions_are_sent_with_their_answer(app, monkeypatch):
     from models import db, MockJAMBQuestion, QuestionReport
     from utils import calc_explain
     sid, rows = _seed(app)
@@ -126,25 +127,25 @@ def test_only_agreed_unreported_questions_are_sent_and_settled(app, monkeypatch)
     assert j['ok'], j
     _drain(app, queue)
     sent = {int(r['custom_id'][1:]) for r in b.made[0]}
-    assert sent == {rows[k] for k in ('calc', 'teacher', 'notcalc', 'differ', 'letter')}
-    # only question content goes out, and the key is not in it
-    body = json.dumps(b.made[0][0]['params'])
-    assert 'correct_option' not in body and '"A"' not in body.split('options')[0]
+    assert sent == {rows[k] for k in ('calc', 'teacher', 'notcalc', 'differ', 'letter', 'unchecked')}
+    # question content only, with the marked answer as its value (no letter)
+    item = json.loads(b.made[0][0]['params']['messages'][0]['content'][-1]['text'].split('\n', 1)[1])
+    assert item['correct_answer'] == '13 m/s' and set(item) <= {'id', 'question', 'options', 'year', 'passage', 'correct_answer'}
     with app.app_context():
         get = lambda k: db.session.get(MockJAMBQuestion, rows[k])
-        for k in ('calc', 'teacher'):
+        for k in ('calc', 'teacher', 'unchecked'):
             assert calc_explain.MARK in get(k).explanation and get(k).explanation_source == 'ai'
         assert get('notcalc').explanation is None
         assert rows['notcalc'] in calc_explain.not_calc_ids(sid)
         d = get('differ')
-        assert d.explanation is None and d.ai_answer_check == 'differ' and d.ai_answer == 'C' and d.correct_option == 'A'
-        assert QuestionReport.query.filter_by(question_id=rows['differ'], status='open', reason='wrong_answer').count() == 1
+        assert d.explanation is None and d.ai_answer_check == 'kept' and d.correct_option == 'A'
+        assert QuestionReport.query.filter_by(question_id=rows['differ']).count() == 0
         assert get('letter').explanation is None          # named an option letter: not written
         st = calc_explain.state(sid)
-        assert st['stage'] == 'done' and (st['rewritten'], st['not_calc'], st['reported'], st['left']) == (2, 1, 1, 1)
+        assert st['stage'] == 'done' and (st['rewritten'], st['not_calc'], st['left']) == (3, 1, 2)
         # a second run sends nothing already done, reported or found not a calculation
-        assert calc_explain.eligible_ids(sid) == [rows['letter']]
-        assert set(calc_explain.eligible_ids(sid, redo=True)) == {rows[k] for k in ('calc', 'teacher', 'notcalc', 'letter')}
+        assert set(calc_explain.eligible_ids(sid)) == {rows['differ'], rows['letter']}
+        assert set(calc_explain.eligible_ids(sid, redo=True)) == {rows[k] for k in ('calc', 'teacher', 'notcalc', 'differ', 'letter', 'unchecked')}
 
 
 def test_non_calculation_subjects_and_bank_page(app, monkeypatch):
@@ -156,9 +157,9 @@ def test_non_calculation_subjects_and_bank_page(app, monkeypatch):
     assert not j['ok'] and 'Physics' in j['error']
     assert c.get(f'/mock-jamb/bank/calc-explain/status?subject_id={sid}').get_json() == {'ok': False}
     s = c.get(f'/mock-jamb/bank/calc-explain/status?subject_id={psid}').get_json()
-    assert s['ok'] and s['pending'] == 5
+    assert s['ok'] and s['pending'] == 6
     page = c.get(f'/mock-jamb/bank?subject_id={psid}').get_data(as_text=True)
-    assert 'Calculation explanations' in page and 'Rewrite up to 5 explanations' in page
+    assert 'Calculation explanations' in page and 'Rewrite up to 6 explanations' in page
     assert 'Calculation explanations' not in c.get(f'/mock-jamb/bank?subject_id={sid}').get_data(as_text=True)
 
 

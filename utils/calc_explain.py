@@ -13,18 +13,16 @@ JAMB bank, in one fixed layout:
 "Step 1", "Step 2", in order).
 
 Which questions: objective bank questions in a calculation subject (Physics,
-Mathematics, Chemistry, Economics, Accounting and their variants) that the AI
-answer check agreed with ("agree", or "kept" after a person confirmed the
-key), with no open report. The AI decides per question whether it is a
-calculation at all; ones that aren't are remembered and left alone. One
-rewritten in this layout already is not sent again.
+Mathematics, Chemistry, Economics, Accounting and their variants) with no
+open report and not marked "AI unsure" by the answer check. For those the
+marked answer is taken as correct: the AI is given it and writes the working
+that reaches it. The AI decides per question whether it is a calculation at
+all; ones that aren't are remembered and left alone. One rewritten in this
+layout already is not sent again.
 
-Safety, the same as the answer check: the AI solves each question without
-seeing the key. Only when it lands on the key, sure of itself, is the
-explanation replaced (whoever wrote the old one). A sure, different answer
-files a "The marked answer is wrong" report for a person to check and leaves
-the explanation alone; an unsure one changes nothing. Option letters are never
-written: students see the options shuffled.
+The explanation is replaced (whoever wrote the old one) only when the AI's
+working reaches the marked answer; if it can't, nothing changes. Option
+letters are never written: students see the options shuffled.
 
 Runs in the background through Anthropic's Message Batches API (half price,
 results usually within the hour), one run per subject at a time, driven by
@@ -79,7 +77,7 @@ def eligible_query(subject_id, redo=False):
         MockJAMBQuestion.mock_exam_id.is_(None),
         (MockJAMBQuestion.question_type.is_(None)) | (MockJAMBQuestion.question_type == 'objective'),
         (MockJAMBQuestion.section.is_(None)) | (MockJAMBQuestion.section != 'novel'),
-        MockJAMBQuestion.ai_answer_check.in_(('agree', 'kept')),
+        (MockJAMBQuestion.ai_answer_check.is_(None)) | (MockJAMBQuestion.ai_answer_check != 'unsure'),
         ~MockJAMBQuestion.id.in_(open_reported))
     if not redo:
         q = q.filter((MockJAMBQuestion.explanation.is_(None))
@@ -105,10 +103,10 @@ def instructions(subject, body):
         "First decide whether it is a CALCULATION question: one whose answer has to be worked out with "
         "numbers or algebra (using a formula, an equation or arithmetic). Questions answered by recalling "
         "a fact, a definition, a law in words or reading a statement are NOT calculations.",
-        "Then solve it yourself carefully and pick the correct option. You are not shown the answer key "
-        "on purpose: solve it independently. If the answer depends on something you were not given (a "
-        "figure you can't see, a missing table), set \"answer\" to \"\" and \"confident\" to false. Set "
-        "\"confident\" to true only when you are sure.",
+        "The question comes with its CORRECT answer (\"correct_answer\"): it has been checked, so take it "
+        "as right and write the working that reaches it. If you genuinely cannot reach that answer from the "
+        "question (something is missing, such as a figure you can't see), set \"reached\" to false and "
+        "leave \"parts\" empty; otherwise \"reached\" is true.",
         "For a calculation, lay the working out as one or more PARTS, one per formula, in the order "
         "they are used (most questions need one part; use two or more only when a first result feeds a "
         "second formula, and then list that result under \"given\" of the later part). Each part has:\n"
@@ -127,20 +125,27 @@ def instructions(subject, body):
         "- \"working\": the lines of working, one per line: first rearrange the formula for the unknown "
         "if needed, then substitute the values, then each arithmetic step, ending with the unknown = "
         "the result and its unit. Show every step a student needs; don't skip steps.",
-        "Write formula, symbols, values and working lines as LaTeX WITHOUT any delimiters (no \\\\( \\\\), "
-        "no $): e.g. \"v = u + at\", \"\\\\frac{1}{2}mv^{2}\", \"9.8\\\\ \\\\text{m/s}^{2}\". Use "
+        "Write formula, symbols, values and working lines as LaTeX WITHOUT any delimiters (no \\( \\) "
+        "and no $): e.g. \"v = u + at\", \"\\\\frac{1}{2}mv^{2}\", \"9.8\\\\ \\\\text{m/s}^{2}\". Use "
         "\\\\times for multiplication. Meanings and notes are plain words.",
         "\"answer_text\": the final answer itself as the student would see it among the options (e.g. "
         "\"13 m/s\"), LaTeX allowed inside \\\\( \\\\). \"mistake\": optionally one short sentence on the "
         "slip behind the most tempting wrong option, by its value, else \"\".",
         "Students see the options in a shuffled order, so NEVER mention an option letter (no \"A\", "
-        "\"option C\", \"(b)\") anywhere except the \"answer\" field.",
-        "For a question that is NOT a calculation, still give \"answer\" and \"confident\", set "
-        "\"calculation\" to false and leave \"parts\" empty.",
-        'Reply with ONLY one JSON object: {"id": <id>, "calculation": true or false, "answer": "<letter '
-        'or empty>", "confident": true or false, "parts": [{"name": "", "formula": "", "where": [], '
-        '"given": [], "find": "", "working": []}], "answer_text": "", "mistake": ""}',
+        "\"option C\", \"(b)\") anywhere.",
+        "For a question that is NOT a calculation, set \"calculation\" to false and leave \"parts\" empty.",
+        'Reply with ONLY one JSON object: {"id": <id>, "calculation": true or false, "reached": true or false, '
+        '"parts": [{"name": "", "formula": "", "where": [], "given": [], "find": "", "working": []}], '
+        '"answer_text": "", "mistake": ""}',
     ])
+
+
+def _plain_opt(q, letter):
+    from utils.answer_ai import _plain
+    for L, v in q.options:
+        if L == letter:
+            return _plain(v, 400)
+    return ''
 
 
 def build_requests(questions, subject, body, model):
@@ -155,7 +160,10 @@ def build_requests(questions, subject, body, model):
         if img:
             content.append({'type': 'text', 'text': f'Figure for question id {q.id}:'})
             content.append(img)
-        content.append({'type': 'text', 'text': 'Question:\n' + json.dumps(_item(q), ensure_ascii=False)})
+        item = _item(q)
+        key = (q.correct_option or '').strip().upper()[:1]
+        item['correct_answer'] = _plain_opt(q, key)
+        content.append({'type': 'text', 'text': 'Question:\n' + json.dumps(item, ensure_ascii=False)})
         params = {'model': model, 'max_tokens': 2500, 'system': system,
                   'messages': [{'role': 'user', 'content': content}]}
         if thinks(model):
@@ -254,7 +262,6 @@ _MATH = re.compile(r'\\\(.*?\\\)', re.S)
 def apply(questions, replies, res):
     """Settle each question from its reply (see the module docstring)."""
     from models import db, local_now
-    from utils import answer_ai
     now = local_now()
     not_calc = {}
     for q in questions:
@@ -262,25 +269,11 @@ def apply(questions, replies, res):
         if not r:
             res['failed'] += 1
             continue
-        key = answer_ai.key_of(q)
-        valid = {L for L, v in q.options if (v or '').strip()}
-        a = str(r.get('answer') or '').strip().upper()[:1]
-        a = a if a in valid else ''
-        sure = r.get('confident') is True
-        if a and sure and a != key:
-            q.ai_answer_check, q.ai_answer, q.ai_checked_at = 'differ', a, now
-            answer_ai._report(q, f'AI answer check: while rewriting the explanation it worked out {a}, '
-                                 f'not {key or "?"}. Explanation left as it was.')
-            res['reported'] += 1
+        if r.get('calculation') is False:
+            not_calc.setdefault(q.subject_id, []).append(q.id)
+            res['not_calc'] += 1
             continue
-        if r.get('calculation') is not True:
-            if r.get('calculation') is False:
-                not_calc.setdefault(q.subject_id, []).append(q.id)
-                res['not_calc'] += 1
-            else:
-                res['left'] += 1
-            continue
-        if not (a and sure and a == key):
+        if r.get('calculation') is not True or r.get('reached') is not True:
             res['left'] += 1
             continue
         text = render(r)
@@ -450,10 +443,8 @@ def summary(st):
     bits = [f"{st.get('rewritten', 0)} explanation(s) rewritten"]
     if st.get('not_calc'):
         bits.append(f"{st['not_calc']} not calculations (left alone)")
-    if st.get('reported'):
-        bits.append(f"{st['reported']} reported: the AI got a different answer")
     if st.get('left'):
-        bits.append(f"{st['left']} left as they were (the AI wasn't sure)")
+        bits.append(f"{st['left']} left as they were (the AI couldn't reach the marked answer)")
     if st.get('failed'):
         bits.append(f"{st['failed']} didn't come back (run it again)")
     return 'Done: ' + ', '.join(bits) + '.'

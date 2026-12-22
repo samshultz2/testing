@@ -426,11 +426,11 @@
     <summary><i class="fas fa-calculator" aria-hidden="true" style="color:var(--primary)"></i> Calculation explanations <small>· formula, what each letter means, values, working</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
     <div class="qb-ai-b">
       <p>Rewrites “Why the answer is correct” for this subject's <b>calculation</b> questions in one layout: the <b>formula</b>, <b>what each symbol stands for</b>, the <b>given values</b>, <b>what we are finding</b>, then the <b>working</b> step by step and the <b>answer</b>.</p>
-      <p>Only questions the AI answer check <b>agreed</b> with, not unsure and not reported. The AI solves each one again without the key: the explanation is replaced (including one a teacher wrote) only when it lands on the same answer; a different answer is <a href="{{ url_for('mock_jamb.bank_reports') }}">reported</a> and the explanation left alone. Questions that aren't calculations are left alone.</p>
+      <p>Every question that is <b>not reported</b> and <b>not marked “AI unsure”</b> is taken as having the right answer: the AI is given that answer and writes the working that reaches it. The explanation is replaced (including one a teacher wrote). Questions that aren't calculations, and ones it can't work through, are left alone.</p>
       {% if calc.workers %}
       <div class="qb-ai-go" id="qbCalcGo">
         {% if calc.pending %}<button type="button" class="rs-btn primary sm" data-calc-run="" data-n="{{ calc.pending }}"><i class="fas fa-calculator" aria-hidden="true"></i> Rewrite up to {{ calc.pending }} explanation{{ '' if calc.pending == 1 else 's' }}</button>
-        {% else %}<span class="rs-muted" style="font-size:.85rem">Nothing waiting: every agreed calculation question is done.</span>{% endif %}
+        {% else %}<span class="rs-muted" style="font-size:.85rem">Nothing waiting: every question is done.</span>{% endif %}
         <button type="button" class="rs-btn ghost sm" data-calc-run="1"><i class="fas fa-rotate" aria-hidden="true"></i> Redo all</button>
       </div>
       <small class="rs-muted">Runs in the background at half the AI price, usually within the hour; you can leave this page or use the app meanwhile.</small>
@@ -462,9 +462,7 @@
       $('qbCalcStop').hidden = !on; $('qbCalcStop').disabled = false; $('qbCalcStop').textContent = 'Stop';
       $('qbCalcSum').innerHTML = '<span><i class="fas fa-check" style="color:var(--success,#16a34a)"></i> ' + (st.rewritten || 0) + ' rewritten</span>' +
         (st.not_calc ? '<span>' + st.not_calc + ' not calculations</span>' : '') +
-        (st.reported ? '<span><i class="fas fa-flag" style="color:var(--danger,#dc2626)"></i> ' + st.reported + ' reported</span>' : '') +
         (st.left ? '<span>' + st.left + ' left as they were</span>' : '') +
-        (!on && st.reported ? '<a class="rs-btn sm" href="' + box.getAttribute('data-reports') + '"><i class="fas fa-flag"></i> See the reports</a>' : '') +
         (!on && st.stage === 'done' && st.rewritten ? '<button type="button" class="rs-btn sm ghost" data-bg-reload><i class="fas fa-rotate"></i> Show the changes</button>' : '');
       $('qbCalcNote').textContent = (st.message || '') + (st.updated_at ? ' · updated ' + String(st.updated_at).replace('T', ' ').slice(0, 16) : '');
       clearTimeout(timer); if (on) timer = setTimeout(poll, 15000);
@@ -490,7 +488,7 @@
       }
       var btn = e.target.closest && e.target.closest('[data-calc-run]'); if (!btn) return;
       var redo = btn.getAttribute('data-calc-run') === '1';
-      if (!confirm(redo ? 'Redo the explanations of every agreed, unreported question in this subject, including ones already rewritten and ones found not to be calculations? This uses more AI credit.'
+      if (!confirm(redo ? 'Redo the explanations of every unreported, not-unsure question in this subject, including ones already rewritten and ones found not to be calculations? This uses more AI credit.'
                         : 'Rewrite the explanations of up to ' + btn.getAttribute('data-n') + ' question(s) in the background? It costs half the live AI price and usually finishes within the hour.')) return;
       btn.disabled = true;
       post(box.getAttribute('data-start'), {subject_id: box.getAttribute('data-subject'), redo: redo ? '1' : ''}).then(function(d){

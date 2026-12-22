@@ -431,7 +431,7 @@ function CalcCard({ d, notify, refresh, onReports }: { d: any; notify: (k: any, 
   }, [st, d.subject_id]);
   const start = async (redo: boolean) => {
     if (!(await confirm(redo ? 'Redo every explanation?' : `Rewrite up to ${c.pending} explanation${c.pending === 1 ? '' : 's'}?`,
-      redo ? 'Every agreed, unreported question in this subject is sent again, including ones already rewritten and ones found not to be calculations. This uses more AI credit.'
+      redo ? 'Every unreported, not-unsure question in this subject is sent again, including ones already rewritten and ones found not to be calculations. This uses more AI credit.'
         : 'Half the AI price, usually done within the hour. You can close the app and come back.', 'Start'))) return;
     setBusy(true);
     const r = await act(M + '/bank/calc-explain', { subject_id: d.subject_id || '', redo: redo ? '1' : '' });
@@ -460,7 +460,7 @@ function CalcCard({ d, notify, refresh, onReports }: { d: any; notify: (k: any, 
           {!on ? (
             <>
               <Text style={{ color: C.slate, lineHeight: 20 }}>
-                {'Rewrites “Why the answer is correct” for calculation questions: the formula, what each symbol stands for, the given values, what we are finding, the working step by step, then the answer.\n\nOnly questions the AI check agreed with, not unsure and not reported. The AI solves each again without the key; the explanation is replaced (a teacher\'s too) only when it gets the same answer. A different answer is reported instead.'}
+                {'Rewrites “Why the answer is correct” for calculation questions: the formula, what each symbol stands for, the given values, what we are finding, the working step by step, then the answer.\n\nEvery question that is not reported and not marked “AI unsure” is taken as having the right answer: the AI writes the working that reaches it, replacing the explanation (a teacher\'s too). Questions that aren\'t calculations are left alone.'}
               </Text>
               {c.workers ? (
                 <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
@@ -480,7 +480,6 @@ function CalcCard({ d, notify, refresh, onReports }: { d: any; notify: (k: any, 
                 <View style={{ width: `${on ? (tot ? Math.round((dn / tot) * 100) : 3) : 100}%`, height: 6, borderRadius: 3, backgroundColor: C.brand }} />
               </View>
               <Text style={{ color: C.slate, fontSize: 12.5, marginTop: 8, lineHeight: 18 }}>{st.message}</Text>
-              {!on && st.reported ? <Button title="See the reports" icon="flag-outline" kind="soft" onPress={onReports} style={{ marginTop: 10, minHeight: 40 }} /> : null}
             </View>
           ) : null}
         </View>
