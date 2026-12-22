@@ -94,7 +94,7 @@ function QList({ qs, start = 0, sel, onTap, meta, badge }: { qs: any[]; start?: 
 /** Text that needs the maths page: formulas, formatting, tables, HTML or entities.
  *  Plain words are drawn natively, which is far quicker than starting a web page
  *  (and its maths engine) for every question on the screen. */
-const RICH = /\\\(|\\\[|\$|<[a-z/!]|\[\/?(?:b|u|i|table)\b|&#?\w+;|\\[a-zA-Z]/i;
+const RICH = /\\\(|\\\[|\$|<[a-z/!]|\[\/?(?:b|u|i|table|ul|ol)\b|&#?\w+;|\\[a-zA-Z]/i;
 function needsMathPage(texts: (string | null | undefined)[], image?: string | null) {
   return texts.some((t) => RICH.test(t || '')) || /\.svg(?:[?#]|$)/i.test(image || '');
 }
@@ -122,6 +122,12 @@ function QBody({ x, theory }: { x: any; theory: boolean }) {
   );
 }
 
+/** Explanation text arrives hard-wrapped mid-sentence: join those lines like the website does,
+ *  keeping blank lines between paragraphs and breaks before numbered or bulleted steps. */
+function flow(t: string) {
+  return t.replace(/\r/g, '').replace(/[ \t]*\n(?!\n)(?!\s*(?:\d+[.)]|[-•]|Step\b|\[\*\]|\[\/?(?:ul|ol)))/g, (m, i, all) => (all[i - 1] === '\n' ? m : ' '));
+}
+
 /** "Why the answer is correct", with its maths drawn when the app can. */
 function Why({ q }: { q: any }) {
   const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -131,8 +137,8 @@ function Why({ q }: { q: any }) {
         <Icon name="bulb-outline" size={14} color={C.brand} /> Why the answer is correct{q.explanation_source === 'ai' ? ' · by AI' : ''}
       </Text>
       {canDrawMaths() && needsMathPage([q.explanation])
-        ? <MathList items={[{ id: q.id, num: '', html: esc(String(q.explanation)).replace(/\n/g, '<br>'), options: [] }]} flat={tbg('#f8fafc')} />
-        : <Text style={{ color: C.slate, lineHeight: 19 }}>{plain(q.explanation)}</Text>}
+        ? <MathList items={[{ id: q.id, num: '', html: esc(flow(String(q.explanation))).replace(/\n/g, '<br>'), options: [] }]} flat={tbg('#f8fafc')} />
+        : <Text style={{ color: C.slate, lineHeight: 19 }}>{plain(flow(String(q.explanation)))}</Text>}
     </View>
   );
 }

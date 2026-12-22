@@ -41,6 +41,7 @@ function page(base: string) {
 img{max-width:100%;max-height:220px;border-radius:8px;border:1px solid #e2e8f0;margin-top:8px;display:block}
 .o{display:flex;gap:10px;align-items:flex-start;padding:4px 0 4px 38px;color:#475569}
 .nn .o{padding-left:0}
+.ql{margin:6px 0;padding-left:22px}.ql li{margin:3px 0}.qp{list-style:none;padding-left:4px}
 .l{flex:none;width:24px;height:24px;border-radius:8px;background:#f1f5f9;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .o.ok{color:#059669;font-weight:700}.o.ok .l{background:#059669;color:#fff}
 .o.bad{color:#dc2626;font-weight:700}.o.bad .l{background:#dc2626;color:#fff}
@@ -63,7 +64,8 @@ function size(){post({type:'h',h:document.getElementById('root').getBoundingClie
 function typeset(){if(!window.__mj){size();return}var r=document.getElementById('root');MathJax.typesetClear&&MathJax.typesetClear([r]);
  MathJax.typesetPromise([r]).then(size,size)}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function bu(h){return String(h==null?'':h).replace(/\\[(\\/?)(b|u|i)\\]/g,'<$1$2>')}
+function li(h){return h.replace(/\\[(ul|ol)(-plain)?\\]([\\s\\S]*?)\\[\\/\\1\\]/g,function(m,t,pl,body){var it=body.split('[*]').slice(1);return '<'+t+' class="ql'+(pl?' qp':'')+'">'+it.map(function(x){return '<li>'+x.replace(/^(\\s|<br>)+|(\\s|<br>)+$/g,'')+'</li>'}).join('')+'</'+t+'>'})}
+function bu(h){h=String(h==null?'':h).replace(/\\[br\\]/g,'<br>');if(h.indexOf('[*]')>=0)h=li(h.replace(/(<br>|\\n)*(\\[\\/?(?:ul|ol)(?:-plain)?\\])(<br>|\\n)*/g,'$2'));return h.replace(/\\[(\\/?)(b|u|i)\\]/g,'<$1$2>')}
 window.renderList=function(items,select){var h='';items.forEach(function(q){
  h+='<div class="q'+(q.picked?' picked':'')+(q.num?'':' nn')+'" data-id="'+q.id+'"'+(q.edge?' style="border-left:4px solid '+esc(q.edge)+'"':'')+'><div class="h">'+(select?'<div class="box"></div>':'')+(q.num?'<span class="n">'+esc(String(q.num).replace(/[.]$/,''))+'</span>':'')+'<div class="t">'+bu(q.html)+'</div>'
   +(q.badge?'<span class="b" style="background:'+esc(q.badge.bg)+';color:'+esc(q.badge.fg)+'">'+esc(q.badge.text)+'</span>':'')+'</div>';
