@@ -44,7 +44,7 @@
 <section class="sa-card tn-pane" data-pane="lesson" {{ 'hidden' if not lesson }}>
   {% if lesson %}
   <div class="tn-lesson">{{ lesson }}</div>
-  <p class="tn-by"><i class="fas fa-circle-check" style="color:#16a34a" aria-hidden="true"></i> {{ 'Written with AI from past questions and checked by your teachers' if note.source == 'ai' else 'From your teachers' }}</p>
+  {% if note.source != 'ai' %}<p class="tn-by"><i class="fas fa-circle-check" style="color:#16a34a" aria-hidden="true"></i> From your teachers</p>{% endif %}
   {% endif %}
 </section>
 

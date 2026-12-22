@@ -132,7 +132,7 @@
     }
     function whyBlock(q, s) {
       if (q.theory || !LIKE_PRACTICE || !s.done) return '';
-      if (q.explain) return '<div class="sx-why"><h4><i class="fas fa-lightbulb"></i> Why ' + esc(lab(q, q.correct)) + '?' + (q.explain_ai ? '<em>Written by AI · report it if it looks wrong</em>' : '') + '</h4>' + q.explain + '</div>';
+      if (q.explain) return '<div class="sx-why"><h4><i class="fas fa-lightbulb"></i> Why ' + esc(lab(q, q.correct)) + '?</h4>' + q.explain + '</div>';
       if (s.whyLoading) return '<p class="sx-msg"><i class="fas fa-circle-notch fa-spin"></i> Getting an explanation…</p>';
       if (s.whyMsg) return '<p class="sx-msg ' + (s.whyCls || '') + '">' + s.whyMsg + '</p>';
       return '';

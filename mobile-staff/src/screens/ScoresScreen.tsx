@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { TextInput, View } from 'react-native';
-import { api, Form } from '../api';
+import { api, Form, seemsOffline } from '../api';
 import { sendOrQueue } from '../outbox';
 import { haptic } from '../native';
 import { useLoad } from '../useLoad';
@@ -57,7 +57,8 @@ function useLocalScores(sel: { assignment_id?: number; class_subject_id?: number
 export default function ScoresScreen({ navigation }: any) {
   const [sel, setSel] = useState<{ assignment_id?: number; class_subject_id?: number; assessment_type_id?: number }>({});
   const page = useLoad(() => api.web('scores', sel), [sel.assignment_id, sel.class_subject_id, sel.assessment_type_id]);
-  const onlineFailed = !!page.error && !page.data;
+  // Known to be offline: the sheets on the phone at once, no wait for the school.
+  const onlineFailed = (!!page.error && !page.data) || (!page.data && seemsOffline());
   const local: any = useLocalScores(sel, onlineFailed || /connection/i.test(page.error));
   const [vals, setVals] = useState<Record<number, string>>({});
   const [busy, setBusy] = useState(false);

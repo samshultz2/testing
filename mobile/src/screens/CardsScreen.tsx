@@ -40,10 +40,10 @@ export default function CardsScreen({ navigation, route }: any) {
     );
   }
   const c = cards[i];
-  // After answering: the explanation (marked when the AI wrote it), or the right answer when there is none yet.
+  // After answering: the explanation, or the right answer when there is none yet.
   const whyHtml = (x: any, pick: string | null) => {
     const right = x.correct ? `<b>Answer: ${x.correct}</b>${pick && pick !== x.correct ? ` (you picked ${pick})` : pick ? ' ✓' : ''}` : '';
-    if (x.why) return `${right}<br><br><b>Why:</b> ${x.why}${x.why_ai ? '<br><i style="color:#64748b">Explanation written by AI. Check with your teacher if unsure.</i>' : ''}`;
+    if (x.why) return `${right}<br><br><b>Why:</b> ${x.why}`;
     return `${right}<br><br><span style="color:#64748b">No explanation has been added for this question yet.</span>`;
   };
   const grade = async (knew: boolean) => {

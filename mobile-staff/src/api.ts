@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
+import * as Network from 'expo-network';
 import { APP_VERSION, PLATFORM_DOMAIN } from './config';
 
 const K_BASE = 'ess_base_url';
@@ -142,7 +143,34 @@ export class Form {
   encode() { return this.pairs.map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v)).join('&'); }
 }
 
-async function request<T>(method: string, path: string, body?: unknown, base?: string): Promise<T> {
+// ---- knowing quickly that there is no connection ---------------------------------
+// With no signal (or Wi-Fi with no internet) a request can hang for a long time
+// before failing, so screens that have a copy on the phone were slow to show it.
+// When the phone says it has no network, requests fail at once; when it can't
+// reach the internet, or a request just failed for want of a connection, reads
+// give up after a few seconds. Any answer from the school clears it.
+let netDown = false;            // the phone reports no network at all
+let netDoubt = false;           // connected, but the internet isn't reachable
+let failedAt = 0;               // last time a request failed for want of a connection
+const DOUBT_MS = 4000, READ_MS = 15000, RECENT_MS = 20000;
+try {
+  const take = (st: any) => { netDown = st?.isConnected === false; netDoubt = st?.isInternetReachable === false; };
+  Network.getNetworkStateAsync().then(take).catch(() => {});
+  Network.addNetworkStateListener(take);
+} catch { /* not available (e.g. some web builds) */ }
+/** True when the app should expect no connection right now. */
+export function seemsOffline() { return netDown || netDoubt || Date.now() - failedAt < RECENT_MS; }
+
+async function fetchWithin(url: string, init: RequestInit, ms: number) {
+  if (!ms || typeof AbortController === 'undefined') return fetch(url, init);
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try { return await fetch(url, { ...init, signal: ctl.signal }); }
+  catch (e) { if (ctl.signal.aborted) throw new Error('timeout'); throw e; }
+  finally { clearTimeout(t); }
+}
+
+async function request<T>(method: string, path: string, body?: unknown, base?: string, within?: number): Promise<T> {
   const root = base || baseUrl;
   if (!root) throw new ApiError('Choose your school first.', 0, 'no_school');
   // X-Requested-With: the website's pages answer in JSON for their own app shell.
@@ -158,11 +186,21 @@ async function request<T>(method: string, path: string, body?: unknown, base?: s
     payload = JSON.stringify(body);
   }
   let res: Response;
+  const NO_NET = 'No connection. Check your internet and try again.';
+  if (netDown && !base) { failedAt = Date.now(); throw new ApiError(NO_NET, 0, 'offline'); }
+  // Reads give up quickly when the connection is in doubt; saves and uploads
+  // are never cut short (they may be slow on a weak connection).
+  const wait = within || (method !== 'GET' ? 0 : (netDoubt || Date.now() - failedAt < RECENT_MS) ? DOUBT_MS : READ_MS);
   try {
-    res = await fetch(root + '/api/v1' + path, { method, headers, body: payload, credentials: 'omit' });
-  } catch {
-    throw new ApiError('No connection. Check your internet and try again.', 0, 'offline');
+    res = await fetchWithin(root + '/api/v1' + path, { method, headers, body: payload, credentials: 'omit' }, wait);
+  } catch (e: any) {
+    // A network failure, or a read with no answer in 15 s, starts the
+    // quick-give-up spell. A quick give-up doesn't extend it, so a slow but
+    // working connection gets full-length tries again 20 s later.
+    if (e?.message !== 'timeout' || wait >= 5000) failedAt = Date.now();
+    throw new ApiError(NO_NET, 0, 'offline');
   }
+  failedAt = 0; netDoubt = false;
   let data: any = null;
   try { data = await res.json(); } catch { data = null; }
   if (!res.ok || (data && data.ok === false)) {
@@ -188,6 +226,8 @@ export function qs(params: Record<string, string | number | null | undefined>) {
 
 export const api = {
   get: <T = any>(path: string) => request<T>('GET', path),
+  /** A read that gives up after ``ms`` (e.g. at start-up, when a saved copy can stand in). */
+  getWithin: <T = any>(path: string, ms: number) => request<T>('GET', path, undefined, undefined, ms),
   post: <T = any>(path: string, body: unknown = {}) => request<T>('POST', path, body),
   /** A website page the staff app reuses (see routes/api_v1/staff.py PROXY). */
   web: <T = any>(path: string, params: Record<string, any> = {}) => request<T>('GET', '/staff/w/' + path + qs(params)),

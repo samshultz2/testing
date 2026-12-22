@@ -56,7 +56,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (saved.baseUrl) {
         try {
           if (!saved.token) throw new Error('no token');
-          online(await api.get('/staff/me'));
+          // With a session saved on the phone, don't keep the person waiting on
+          // a bad connection: after 5 s the app opens on what's saved.
+          const kept = await savedSession().catch(() => null);
+          online(await (kept ? api.getWithin('/staff/me', 5000) : api.get('/staff/me')));
         } catch (e: any) {
           const noNet = e instanceof ApiError && e.code === 'offline';
           const s = noNet && saved.token ? await savedSession().catch(() => null) : null;

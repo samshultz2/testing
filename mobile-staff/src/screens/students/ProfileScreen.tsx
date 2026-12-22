@@ -58,15 +58,23 @@ export default function StudentProfileScreen({ route, navigation }: any) {
   const [busy, setBusy] = useState(false);
   const load = async () => {
     setLoading(true); setError('');
+    // The copy on the phone shows at once (no wait on a slow or missing
+    // connection); the school's answer replaces it when it arrives.
+    let live = false;
+    if (!d) offlineProfile(Number(id)).then((local) => {
+      if (local && !live) { setD((cur: any) => cur || { ...local, _early: true }); navigation.setOptions({ title: local.student?.full_name || 'Student' }); }
+    }).catch(() => {});
     try {
       const r = await api.site(`/api/students/${id}`);
+      live = true;
       setD(r); navigation.setOptions({ title: r.student?.full_name || 'Student' });
       keepProfile(Number(id), r);
     } catch (e: any) {
       // No connection: the copy kept on the phone (or the basics from the list).
       const local = isOfflineErr(e) ? await offlineProfile(Number(id)) : null;
+      live = true;
       if (local) { setD(local); navigation.setOptions({ title: local.student?.full_name || 'Student' }); }
-      else setError(e?.message || 'Could not load this student.');
+      else { live = true; setD((cur: any) => (cur?._early ? null : cur)); setError(e?.message || 'Could not load this student.'); }
     }
     finally { setLoading(false); }
   };
@@ -148,7 +156,7 @@ export default function StudentProfileScreen({ route, navigation }: any) {
           </View>
         </View>
         {msg ? <Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /> : null}
-        {d.offline ? <Banner tone="info" text={d.basic ? 'No connection: showing the basics saved on this phone. Open this profile once online to keep all of it.'
+        {d.offline && !(d._early && loading) ? <Banner tone="info" text={d.basic ? 'No connection: showing the basics saved on this phone. Open this profile once online to keep all of it.'
           : `No connection: showing the copy saved on this phone ${new Date(d.offline_at).toLocaleDateString()}. Changes need the internet.`} /> : null}
 
         {/* Quick facts */}
