@@ -4,7 +4,7 @@ import * as Clipboard from 'expo-clipboard';
 import { confirm } from '../../confirm';
 import { api } from '../../api';
 import { act, useSite } from '../../site';
-import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice, LIST_CARD, ProfileHero } from '../../kit';
+import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice, LIST_CARD, ProfileHero, GroupHead, IconDot } from '../../kit';
 import { Avatar, Button, C, Field, Icon, IconName, s, Text } from '../../ui';
 import { Panel } from '../results/charts';
 import { ChoiceChips } from '../students/common';
@@ -182,20 +182,29 @@ export function UsersScreen({ navigation, route }: any) {
             { label: 'Signed in this week', value: active.filter((u) => u.last_days != null && u.last_days < 7).length, sub: `of ${active.length}` },
           ]} />
           {alerts.length ? (
-            <View style={s.card}>
-              <Text style={{ color: C.muted, fontSize: 12, fontWeight: '700', marginBottom: 4 }}>WORTH CHECKING</Text>
-              {alerts.map((a, i) => (
-                <Line key={a.k} first={!i} title={a.t} lead={<Icon name={a.icon} size={18} color={C.slate} />}
-                  onPress={() => setFlag(flag === a.k ? '' : a.k)} right={<Pill text={flag === a.k ? 'Showing' : 'Show'} tint={flag === a.k ? 'indigo' : a.tint} />} />
-              ))}
-            </View>
+            <>
+              <GroupHead title="Worth checking" />
+              <View style={LIST_CARD}>
+                {alerts.map((a, i) => (
+                  <Line key={a.k} first={!i} title={a.t} lead={<IconDot icon={a.icon} tone={a.tint} />}
+                    onPress={() => setFlag(flag === a.k ? '' : a.k)} right={<Pill text={flag === a.k ? 'Showing' : 'Show'} tint={flag === a.k ? 'indigo' : a.tint} />} />
+                ))}
+              </View>
+            </>
           ) : null}
           <Search value={q} onChange={setQ} placeholder="Name, username, email, role…" />
           <ChoiceChips items={KINDS.map(([k, l]) => ({ value: k, label: `${l} ${counts[k] || 0}` }))} value={kind} onChange={(v) => { setKind(v || ''); setFlag(''); }} />
           {!rows.length ? <Blank icon="people-outline" title={users.length ? 'No one matches' : 'No users yet'} /> : (
-            <View style={LIST_CARD}>
-              {rows.map((u, i) => (
-                <Line key={u.id} first={!i} lead={<Avatar name={u.full_name || u.username} size={38} />}
+            <>{(kind || flag ? [[kind ? (KINDS.find((k) => k[0] === kind)?.[1] || '') : 'Matching', rows]] as [string, any[]][]
+              : KINDS.slice(1).map(([k, l]) => [l, rows.filter((u) => kindOf(u) === k)] as [string, any[]]).filter((g) => g[1].length)).map(([label, list]) => (
+              <View key={label}>
+                <GroupHead title={label} right={String(list.length)} />
+                <View style={LIST_CARD}>
+              {list.map((u: any, i: number) => (
+                <Line key={u.id} first={!i} lead={<View>
+                  <Avatar name={u.full_name || u.username} size={42} />
+                  {u.is_active && u.last_days != null && u.last_days < 7 ? <View style={{ position: 'absolute', right: -1, bottom: -1, width: 13, height: 13, borderRadius: 7, backgroundColor: '#22c55e', borderWidth: 2, borderColor: C.card }} /> : null}
+                </View>}
                   title={`${u.full_name || u.username}${u.is_self ? ' (you)' : ''}`}
                   sub={[`@${u.username}`, u.display_role, u.group, u.branch, u.is_active ? seen(u.last_days) : '', u.is_active && u.is_admin && !u.mfa ? 'no 2FA' : ''].filter(Boolean).join(' · ')}
                   onPress={() => navigation.push('User', { url: u.view_url })}
@@ -208,7 +217,9 @@ export function UsersScreen({ navigation, route }: any) {
                     ]} />
                   </View>} />
               ))}
-            </View>
+                </View>
+              </View>
+            ))}</>
           )}
         </>
       );

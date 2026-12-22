@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Pressable, ScrollView, TextInput, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { act, download, printPage, useSite } from '../../site';
-import { ActionMenu, Badge, Banner, Blank, Head, PageView, SaveBar, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Badge, Banner, Blank, Head, PageView, SaveBar, Seg, Select, Sheet, Tiles, useNotice, GroupHead, LIST_CARD } from '../../kit';
 import { Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { DateParts } from '../students/common';
 import { Panel } from '../results/charts';
@@ -75,12 +75,12 @@ export function ExamTimetablesScreen({ navigation, route }: any) {
         {(d.rows || []).map((r: any) => (
           <Pressable key={r.t.id} onPress={() => navigation.navigate('ExamTimetable', { url: `${B}/${r.t.id}` })}
             style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center' }, pressed && { opacity: 0.7 }]}>
-            <View style={{ width: 50, height: 50, borderRadius: 14, backgroundColor: tbg(r.t.board === 'neco' ? '#dcfce7' : C.soft), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-              <Text style={{ fontWeight: '800', color: tfg(r.t.board === 'neco' ? '#15803d' : C.brand), fontSize: 13 }}>{r.t.board.toUpperCase()}</Text>
-              <Text style={{ fontSize: 11.5, color: C.muted }}>{r.t.year}</Text>
+            <View style={{ width: 54, height: 54, borderRadius: 17, backgroundColor: r.t.board === 'neco' ? tbg('#15803d') : C.ink, alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+              <Text style={{ fontFamily: F.bold, color: r.t.board === 'neco' ? '#fff' : C.bg, fontSize: 13 }}>{r.t.board.toUpperCase()}</Text>
+              <Text style={{ fontSize: 11.5, color: r.t.board === 'neco' ? '#fff' : C.bg, opacity: 0.75 }}>{r.t.year}</Text>
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={{ fontWeight: '700', color: C.ink, fontSize: 15.5 }} numberOfLines={2}>{r.t.title}</Text>
+              <Text style={{ fontFamily: F.headSemi, color: C.ink, fontSize: 16 }} numberOfLines={2}>{r.t.title}</Text>
               <Text style={{ color: C.muted, fontSize: 13, marginTop: 2 }}>
                 {r.papers} paper{r.papers === 1 ? '' : 's'}{r.first ? ` · ${shortDate(r.first)} – ${shortDate(r.last)}` : ''}
               </Text>
@@ -193,17 +193,20 @@ export function ExamTimetableScreen({ navigation, route }: any) {
             <>
               {!a.days?.length ? <Blank icon="calendar-outline" title="No papers yet" text="Add papers one at a time, or paste the whole timetable at once." /> : null}
               {(a.days || []).map((day: any) => (
-                <View key={day.date} style={{ marginBottom: 6 }}>
-                  <Text style={{ fontFamily: F.head, fontSize: 15, color: C.slate, marginBottom: 8, marginLeft: 4 }}>{longDate(day.date)}</Text>
-                  {day.rows.map((r: any) => (
-                    <Pressable key={r.p.id} onPress={() => edit(r.p)} style={({ pressed }) => [s.card, { flexDirection: 'row', paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
-                      <View style={{ width: 70, borderRightWidth: 2, borderRightColor: tbd(r.session === 'Morning' ? '#fbbf24' : '#818cf8'), marginRight: 12 }}>
-                        <Text style={{ fontWeight: '800', color: C.ink }}>{clock(r.p.start_time)}</Text>
-                        <Text style={{ color: C.muted, fontSize: 12.5 }}>{clock(r.p.end_time)}</Text>
-                        <Text style={{ color: C.faint, fontSize: 11.5 }}>{dur(r.minutes)}</Text>
+                <View key={day.date}>
+                  <GroupHead title={longDate(day.date)} right={`${day.rows.length} paper${day.rows.length === 1 ? '' : 's'}`} />
+                  <View style={LIST_CARD}>
+                  {day.rows.map((r: any, i: number) => {
+                    const am = r.session === 'Morning';
+                    return (
+                    <Pressable key={r.p.id} onPress={() => edit(r.p)} style={({ pressed }) => [{ flexDirection: 'row', paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.7 }]}>
+                      <View style={{ width: 66, borderRadius: 14, paddingVertical: 8, alignItems: 'center', marginRight: 12, alignSelf: 'flex-start', backgroundColor: tbg(am ? '#fef3c7' : '#e0e7ff') }}>
+                        <Text style={{ fontFamily: F.head, fontSize: 15, color: tfg(am ? '#b45309' : '#4338ca') }}>{clock(r.p.start_time)}</Text>
+                        <Text style={{ color: tfg(am ? '#b45309' : '#4338ca'), fontSize: 11.5, opacity: 0.85 }}>to {clock(r.p.end_time)}</Text>
+                        <Text style={{ color: tfg(am ? '#b45309' : '#4338ca'), fontSize: 11, opacity: 0.7 }}>{dur(r.minutes)}</Text>
                       </View>
                       <View style={{ flex: 1 }}>
-                        <Text style={{ fontWeight: '700', color: C.ink, fontSize: 15.5 }}>{r.p.subject}</Text>
+                        <Text style={{ fontFamily: F.semi, color: C.ink, fontSize: 15.5 }}>{r.p.subject}</Text>
                         {r.p.paper ? <Text style={{ color: C.slate, fontSize: 13.5 }}>{r.p.paper}</Text> : null}
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 5, gap: 10 }}>
                           {r.p.venue ? <Mini icon="business-outline" text={r.p.venue} /> : null}
@@ -212,7 +215,9 @@ export function ExamTimetableScreen({ navigation, route }: any) {
                         </View>
                       </View>
                     </Pressable>
-                  ))}
+                    );
+                  })}
+                  </View>
                 </View>
               ))}
               <Button title="Add a paper" icon="add" kind="soft" onPress={() => setPaper(blank())} style={{ marginBottom: 10 }} />

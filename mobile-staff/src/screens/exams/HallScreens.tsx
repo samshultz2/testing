@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { act, download, downloadPost, useSite } from '../../site';
-import { ActionMenu, Badge, Blank, Check, Head, PageView, SaveBar, Seg, Sheet, Tiles, useNotice } from '../../kit';
-import { Button, C, Field, Icon, s, Text } from '../../ui';
+import { ActionMenu, Badge, Blank, Check, Head, PageView, SaveBar, Seg, Sheet, Tiles, useNotice, IconDot } from '../../kit';
+import { Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { Panel } from '../results/charts';
 import { tbg, tfg, tbd } from '../../theme';
 
@@ -58,9 +58,10 @@ export function ExamHallsScreen({ navigation, route }: any) {
           <Panel icon="bookmark" title="Saved plans">
             {d.plans.map((pl: any, i: number) => (
               <Pressable key={pl.id} onPress={() => navigation.navigate('ExamHallPlan', { url: `${B}/plans/${pl.id}` })}
-                style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
+                style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
+                <View style={{ marginRight: 12 }}><IconDot icon="grid-outline" tone="violet" /></View>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{pl.name}</Text>
+                  <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }} numberOfLines={1}>{pl.name}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{pl.total_students} candidates · {pl.hall_count} hall{pl.hall_count === 1 ? '' : 's'} · {(pl.created_at || '').slice(0, 10)}</Text>
                 </View>
                 <Icon name="chevron-forward" size={18} color={C.faint} />
@@ -204,13 +205,16 @@ export function ExamHallPlanScreen({ navigation, route }: any) {
           return (
             <View key={i} style={s.card}>
               <Pressable onPress={() => setOpen(isOpen ? null : i)} style={{ flexDirection: 'row', alignItems: 'center' }}>
-                {h.is_main ? <Icon name="star" size={16} color={tfg('#f59e0b')} style={{ marginRight: 6 }} /> : null}
+                <View style={{ marginRight: 12 }}><IconDot icon={h.is_main ? 'star' : 'business-outline'} tone={h.is_main ? 'amber' : 'indigo'} size={44} /></View>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontWeight: '700', color: C.ink, fontSize: 16 }}>{h.name}</Text>
+                  <Text style={{ fontFamily: F.headSemi, color: C.ink, fontSize: 16 }}>{h.name}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{h.count} of {h.capacity} seats · {g.Male || 0} boys · {g.Female || 0} girls{h.seating?.conflicts ? ` · ${h.seating.conflicts} same-class neighbours` : ''}</Text>
                 </View>
                 <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={18} color={C.faint} />
               </Pressable>
+              <View style={{ height: 6, borderRadius: 3, backgroundColor: tbg('#eef2f7'), marginTop: 10, overflow: 'hidden' }}>
+                <View style={{ width: `${Math.min(100, h.capacity ? (h.count / h.capacity) * 100 : 0)}%`, height: 6, borderRadius: 3, backgroundColor: h.count > h.capacity ? C.bad : C.brand }} />
+              </View>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 }}>
                 {Object.keys(h.by_class || {}).map((c) => <Badge key={c} text={`${c}: ${h.by_class[c]}`} tint="slate" />)}
               </View>

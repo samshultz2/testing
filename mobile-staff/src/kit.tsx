@@ -156,7 +156,9 @@ export function Tiles({ items, hero }: { hero?: boolean; items: ({ label: string
   }
   const list = all;
   const rows: any[][] = [];
-  list.forEach((t, i) => { if (i % 2 === 0) rows.push([t]); else rows[rows.length - 1].push(t); });
+  // Three figures share one row; otherwise pairs, with an odd last figure filling its row.
+  if (list.length === 3) rows.push(list);
+  else list.forEach((t, i) => { if (i % 2 === 0) rows.push([t]); else rows[rows.length - 1].push(t); });
   return (
     <View style={{ backgroundColor: C.card, borderRadius: 22, marginBottom: 14, overflow: 'hidden', ...(DARK ? { borderWidth: 1, borderColor: C.line } : TILE_LIFT) }}>
       {rows.map((r, ri) => (
@@ -169,7 +171,7 @@ export function Tiles({ items, hero }: { hero?: boolean; items: ({ label: string
                 style={{ flex: 1, paddingHorizontal: 16, paddingVertical: 14, borderLeftWidth: ci ? 1 : 0, borderLeftColor: tbd('#f1f5f9') }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   {t.tone ? <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: col, marginRight: 6 }} /> : null}
-                  <Text style={{ flex: 1, fontSize: 12.5, color: C.muted, fontFamily: F.semi }} numberOfLines={1}>{t.label}</Text>
+                  <Text style={{ flex: 1, fontSize: 12.5, color: C.muted, fontFamily: F.semi }} numberOfLines={list.length === 3 ? 2 : 1}>{t.label}</Text>
                   {t.onPress ? <Icon name="chevron-forward" size={14} color={C.faint} /> : null}
                 </View>
                 <Text style={{ fontFamily: F.head, fontSize: 24, color: col, marginTop: 4, letterSpacing: -0.3 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
@@ -178,7 +180,6 @@ export function Tiles({ items, hero }: { hero?: boolean; items: ({ label: string
               </Box>
             );
           })}
-          {r.length === 1 && list.length > 1 ? <View style={{ flex: 1, borderLeftWidth: 1, borderLeftColor: tbd('#f1f5f9') }} /> : null}
         </View>
       ))}
     </View>

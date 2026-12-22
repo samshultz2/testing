@@ -7,7 +7,7 @@ import { confirm } from '../../confirm';
 import * as DocumentPicker from 'expo-document-picker';
 import { act, actJson, download, downloadPost, upload, useSite, withQuery } from '../../site';
 import { api, getBaseUrl } from '../../api';
-import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, StatStrip, LetterTile } from '../../kit';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, StatStrip, LetterTile, ResultCard } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, s, Text, TINT } from '../../ui';
 import { Cols, HBars, Panel } from '../results/charts';
 import { DateParts } from '../students/common';
@@ -267,18 +267,23 @@ export function CbtExamScreen({ navigation, route }: any) {
               { icon: 'trash-outline', label: 'Delete test', danger: true, onPress: del },
             ]} />} />
           {banner}
-          <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }]}>
-            <View style={{ flex: 1 }}>
-              <Text style={{ fontWeight: '700', color: tfg(e.is_published ? C.good : C.warn) }}>{e.is_published ? 'Published: students can see it' : 'Draft: students cannot see it yet'}</Text>
-              <Text style={{ color: C.muted, fontSize: 13 }}>{e.duration_minutes} min{e.start_time ? ` · ${e.start_time}–${e.end_time || ''}` : ''}{e.strict_mode ? ' · strict' : ''}{e.shuffle ? ' · shuffled' : ''}</Text>
+          <KeyHero kicker={e.is_published ? 'Published · students can see it' : 'Draft · students cannot see it yet'}
+            value={`${qs.length} question${qs.length === 1 ? '' : 's'}`} sub={`${marks} mark${marks === 1 ? '' : 's'}`}>
+            <Text style={{ color: 'rgba(255,255,255,0.72)', fontSize: 13, marginTop: 8 }}>{e.duration_minutes} min{e.start_time ? ` · ${e.start_time}–${e.end_time || ''}` : ''}{e.strict_mode ? ' · strict' : ''}{e.shuffle ? ' · shuffled' : ''}</Text>
+            <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>
+              <Pressable onPress={() => run(`${B}/exams/${e.id}/publish`)} accessibilityRole="button"
+                style={({ pressed }) => [{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10, borderRadius: 14, backgroundColor: e.is_published ? 'rgba(255,255,255,0.12)' : '#22c55e' }, pressed && { opacity: 0.8 }]}>
+                <Icon name={e.is_published ? 'eye-off-outline' : 'rocket-outline'} size={17} color="#fff" />
+                <Text style={{ color: '#fff', fontFamily: F.bold, marginLeft: 6 }}>{e.is_published ? 'Unpublish' : 'Publish'}</Text>
+              </Pressable>
+              <Pressable onPress={() => navigation.navigate('CbtMonitor', { url: `${B}/exams/${e.id}/monitor`, id: e.id })} accessibilityRole="button" style={({ pressed }) => [{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.16)' }, pressed && { opacity: 0.8 }]}>
+                <Icon name="pulse" size={17} color="#fff" /><Text style={{ color: '#fff', fontFamily: F.bold, marginLeft: 6 }}>Monitor</Text>
+              </Pressable>
+              <Pressable onPress={() => navigation.navigate('CbtResults', { url: `${B}/exams/${e.id}/results` })} accessibilityRole="button" style={({ pressed }) => [{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.16)' }, pressed && { opacity: 0.8 }]}>
+                <Icon name="stats-chart" size={17} color="#fff" /><Text style={{ color: '#fff', fontFamily: F.bold, marginLeft: 6 }}>Results</Text>
+              </Pressable>
             </View>
-            <Button title={e.is_published ? 'Unpublish' : 'Publish'} kind={e.is_published ? 'ghost' : 'primary'} onPress={() => run(`${B}/exams/${e.id}/publish`)} />
-          </View>
-          <View style={{ flexDirection: 'row', gap: 8, marginBottom: 12 }}>
-            <Button title="Live monitor" icon="pulse" kind="soft" style={{ flex: 1 }} onPress={() => navigation.navigate('CbtMonitor', { url: `${B}/exams/${e.id}/monitor`, id: e.id })} />
-            <Button title="Results" icon="stats-chart" kind="soft" style={{ flex: 1 }} onPress={() => navigation.navigate('CbtResults', { url: `${B}/exams/${e.id}/results` })} />
-          </View>
-          <Tiles hero items={[{ label: 'Questions', value: qs.length }, { label: 'Total marks', value: marks }]} />
+          </KeyHero>
           {e.instructions ? <Banner tone="info" text={e.instructions} /> : null}
           {canDrawMaths() && qs.length ? (
             <MathList select={!!sel} onTap={(id) => { const q = qs.find((x: any) => x.id === id); if (!q) return; if (sel) setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]); else open(q); }}
@@ -295,7 +300,9 @@ export function CbtExamScreen({ navigation, route }: any) {
                 style={({ pressed }) => [s.card, on && { borderWidth: 2, borderColor: C.brand }, pressed && { opacity: 0.75 }]}>
                 <View style={{ flexDirection: 'row' }}>
                   {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={tfg(on ? C.brand : C.faint)} style={{ marginRight: 8 }} /> : null}
-                  <Text style={{ fontWeight: '800', color: C.brand, marginRight: 8 }}>{i + 1}.</Text>
+                  <View style={{ width: 28, height: 28, borderRadius: 10, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
+                    <Text style={{ fontFamily: F.bold, color: C.brand, fontSize: 13 }}>{i + 1}</Text>
+                  </View>
                   <Text style={{ flex: 1, color: C.ink, fontSize: 15, lineHeight: 21 }}>{plain(q.question_text)}</Text>
                 </View>
                 {q.image_url ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>Has a figure</Text> : null}
@@ -488,20 +495,13 @@ export function CbtResultsScreen({ navigation, route }: any) {
           {view === 'students' ? (
             <>
               {pcts.length ? <Panel icon="bar-chart" title="Score bands" sub="Percentage scores"><Cols bars={bands} /></Panel> : null}
-              {[...at].sort((a: any, b: any) => (b.percentage || 0) - (a.percentage || 0)).map((a: any) => (
-                <Pressable key={a.id} onPress={() => navigation.navigate('CbtReview', { url: a.review_url })} style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
-                  <Avatar name={a.student} size={36} />
-                  <View style={{ flex: 1, marginLeft: 10 }}>
-                    <Text style={{ fontWeight: '700', color: C.ink }}>{a.student}</Text>
-                    <Text style={{ color: C.muted, fontSize: 12.5 }}>{a.student_id} · {a.status}{a.violations ? ` · ${a.violations} violation${a.violations === 1 ? '' : 's'}` : ''}</Text>
-                  </View>
-                  {a.status === 'In progress' ? <Badge text="Writing" tint="amber" /> : (
-                    <View style={{ alignItems: 'flex-end' }}>
-                      <Text style={{ fontFamily: F.head, fontSize: 18, color: tfg((a.percentage || 0) >= 50 ? C.good : C.bad) }}>{a.score}/{a.total}</Text>
-                      <Text style={{ color: C.muted, fontSize: 12 }}>{a.percentage}%</Text>
-                    </View>
-                  )}
-                </Pressable>
+              {[...at].sort((a: any, b: any) => (b.percentage || 0) - (a.percentage || 0)).map((a: any, i: number) => (
+                <ResultCard key={a.id} onPress={() => navigation.navigate('CbtReview', { url: a.review_url })}
+                  rank={a.status === 'In progress' ? '–' : i + 1} name={a.student}
+                  sub={`${a.student_id} · ${a.status}${a.violations ? ` · ${a.violations} violation${a.violations === 1 ? '' : 's'}` : ''}`}
+                  badge={a.status === 'In progress' ? <Badge text="Writing" tint="amber" /> : undefined}
+                  score={a.status === 'In progress' ? undefined : `${a.percentage}%`} outOf={a.status === 'In progress' ? undefined : `${a.score}/${a.total}`}
+                  tone={(a.percentage || 0) >= 70 ? 'good' : (a.percentage || 0) >= 50 ? 'mid' : (a.percentage || 0) >= 40 ? 'warn' : 'bad'} />
               ))}
               {!at.length ? <Blank icon="document-outline" title="No scripts yet" text="Results appear as students submit." /> : null}
             </>
