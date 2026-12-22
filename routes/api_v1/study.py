@@ -264,10 +264,19 @@ def study_card_grade(card_id):
 @api_v1_bp.route('/study/progress')
 @student_required
 def study_progress():
-    from utils import study, study_coach
+    from utils import study, study_coach, study_work
     st = g.api_student
     proj = study.projection(st)
     study.record_progress(st, proj)
-    return jsonify(plain({'projection': proj, 'series': study.progress_series(st),
+    week = None
+    try:
+        w = study_work.parent_summary(st)
+        if w:
+            week = {'days': w['days'], 'answered': w['answered'], 'accuracy': w['accuracy'],
+                    'dailies': w['dailies'], 'weakest': w['weakest'], 'subjects': w['subjects'][:6],
+                    'text': study_work.student_week_text(w)}
+    except Exception:
+        week = None
+    return jsonify(plain({'projection': proj, 'series': study.progress_series(st), 'week': week,
                           'target': study.target_info(st), 'overview': study.overview(st),
                           'confidence': study_coach.confidence(st), 'speed': study_coach.speed(st)}))

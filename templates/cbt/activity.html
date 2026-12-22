@@ -43,6 +43,13 @@
   .sact-li span::after{content:' · '}
 }
 @media (prefers-reduced-motion:reduce){.sact-live i{animation:none}}
+.sact-week{margin:0 0 14px;border:1px solid var(--rs-line,#e5e7eb);border-radius:12px;padding:10px 14px;background:var(--rs-card,#fff)}
+.sact-week>summary{cursor:pointer;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;list-style:none}
+.sact-week>summary::-webkit-details-marker{display:none}
+.sact-week-sum{font-weight:400;color:var(--rs-muted,#6b7280);font-size:.88rem}
+.sact-week[open]>summary{margin-bottom:10px}
+.sact-bar-mini{display:inline-block;width:60px;height:6px;border-radius:3px;background:var(--rs-line,#e5e7eb);vertical-align:middle;overflow:hidden}
+.sact-bar-mini>i{display:block;height:100%;background:#10b981}
 </style>
 {% endblock %}
 {% block content %}
@@ -59,11 +66,35 @@
     <div class="rs-tile"><span class="l">Never logged in</span><span class="v">{{ stats.never }}</span><span class="s">since tracking began</span></div>
   </div>
 
+  {% if usage %}
+  <details class="sact-week" {{ 'open' if show == 'nostudy' }}>
+    <summary><i class="fas fa-chart-simple" aria-hidden="true"></i> This week <span class="muted">since {{ usage.since.strftime('%a %d %b') }}</span>
+      <span class="sact-week-sum">{{ usage.app }} used the app · {{ usage.web }} the website · {{ usage.studied }} of {{ usage.total }} studied · {{ usage.minutes }} study min</span></summary>
+    <div class="rs-tiles">
+      <div class="rs-tile"><span class="l">Used the app</span><span class="v">{{ usage.app }}</span><span class="s">EduSyncra app on a phone</span></div>
+      <div class="rs-tile"><span class="l">Used the website</span><span class="v">{{ usage.web }}</span><span class="s">student portal in a browser</span></div>
+      <div class="rs-tile"><span class="l">Studied</span><span class="v">{{ usage.studied }}</span><span class="s">answered past questions · {{ usage.not_studied }} did not</span></div>
+      <div class="rs-tile"><span class="l">Study time</span><span class="v">{{ usage.minutes }}</span><span class="s">minutes on questions</span></div>
+    </div>
+    {% if usage.classes|length > 1 %}
+    <div class="rs-table-wrap"><table class="rs-table sact-week-t">
+      <thead><tr><th>Class</th><th>Students</th><th>Studied</th><th>App</th><th>Website</th><th>Study min</th></tr></thead>
+      <tbody>{% for c in usage.classes %}
+        <tr><td>{{ c.name }}</td><td>{{ c.total }}</td>
+          <td><span class="sact-bar-mini"><i style="width:{{ c.pct }}%"></i></span> {{ c.studied }} <span class="muted">({{ c.pct }}%)</span></td>
+          <td>{{ c.app }}</td><td>{{ c.web }}</td><td>{{ c.minutes }}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+    {% endif %}
+  </details>
+  {% endif %}
+
   <div class="sact-bar">
     <div class="rs-seg sact-seg" role="tablist" aria-label="Show">
       <a href="{{ url_for('cbt.student_activity', show='online', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'online' }}">Online now <em>{{ stats.online }}</em></a>
       <a href="{{ url_for('cbt.student_activity', show='all', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'all' }}">All students</a>
       <a href="{{ url_for('cbt.student_activity', show='inactive', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'inactive' }}">Inactive <em>{{ stats.idle + stats.never }}</em></a>
+      {% if usage %}<a href="{{ url_for('cbt.student_activity', show='nostudy', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'nostudy' }}">Not studied this week <em>{{ usage.not_studied }}</em></a>{% endif %}
     </div>
     <form method="get" id="acForm">
       <input type="hidden" name="show" value="{{ show }}">

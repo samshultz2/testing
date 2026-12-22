@@ -103,6 +103,12 @@ def _tick_one(app):
             run_reminders(app)
         except Exception:
             app.logger.exception('study reminders failed')
+        # Weekly study summary to each student's phone (Sundays from 5 pm).
+        try:
+            from utils.study_work import run_weekly_student_summary
+            run_weekly_student_summary(app)
+        except Exception:
+            app.logger.exception('weekly student summary failed')
         # Weekly study summary to parents (Sundays; opt-in automation).
         if SchoolSettings.get('last_study_parent_date') != today:
             try:

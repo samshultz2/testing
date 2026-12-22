@@ -98,6 +98,44 @@ def summary(ids_rows):
             'total': len(ids_rows)}
 
 
+def week_usage(rows, now=None):
+    """This week (since Monday) for the students in ``rows`` (from roster):
+    how many used the app, the website, studied past questions, the study
+    minutes, and the same per class. Reads the app sign-ins (last use of each
+    app token), the website login log and the study answers."""
+    from models import db, local_now, ApiToken, CBTLoginEvent as E, StudyAnswer as A
+    now = now or local_now()
+    monday = (now - timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    ids = [r['id'] for r in rows] or [-1]
+    app_ids = {i for (i,) in db.session.query(ApiToken.student_id).filter(
+        ApiToken.kind == 'student', ApiToken.student_id.in_(ids), ApiToken.last_used_at >= monday).distinct()}
+    web_ids = {i for (i,) in db.session.query(E.student_id).filter(
+        E.event == 'login', E.student_id.in_(ids), E.created_at >= monday).distinct()}
+    for r in rows:                       # on the website now or earlier this week (not via the app)
+        if r.get('last_seen') and r['last_seen'] >= monday and not (r.get('device') or '').startswith('EduSyncra app'):
+            web_ids.add(r['id'])
+    secs = dict(db.session.query(A.student_id, db.func.coalesce(db.func.sum(A.seconds), 0))
+                .filter(A.student_id.in_(ids), A.created_at >= monday).group_by(A.student_id).all())
+    studied = {r['id'] for r in rows if r.get('week')}
+    classes = {}
+    for r in rows:
+        c = classes.setdefault(r.get('where') or 'Not in a class',
+                               {'name': r.get('where') or 'Not in a class', 'total': 0, 'app': 0, 'web': 0,
+                                'studied': 0, 'minutes': 0})
+        c['total'] += 1
+        c['app'] += r['id'] in app_ids
+        c['web'] += r['id'] in web_ids
+        c['studied'] += r['id'] in studied
+        c['minutes'] += int(secs.get(r['id'], 0) or 0)
+    for c in classes.values():
+        c['minutes'] = round(c['minutes'] / 60)
+        c['pct'] = round(100 * c['studied'] / c['total']) if c['total'] else 0
+    return {'since': monday, 'app': len(app_ids), 'web': len(web_ids), 'studied': len(studied),
+            'not_studied': len(rows) - len(studied), 'total': len(rows),
+            'minutes': round(sum(int(v or 0) for v in secs.values()) / 60),
+            'classes': sorted(classes.values(), key=lambda c: (c['pct'], c['name']))}
+
+
 def timeline(student, days=30, now=None):
     """Newest-first events for one student over the last ``days`` days."""
     from models import (db, local_now, CBTLoginEvent, CBTAttempt, CBTExam, MockJAMBAttempt, MockJAMBExam,

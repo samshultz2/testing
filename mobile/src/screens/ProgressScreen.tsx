@@ -26,6 +26,22 @@ export default function ProgressScreen({ navigation }: any) {
           ...(p.confidence ? [['', p.confidence + ' estimate'] as [string, string]] : []),
         ]} />
       </Hero>
+      {data.week ? (
+        <>
+          <Section title="Your last 7 days" />
+          <Card>
+            <View style={{ flexDirection: 'row', marginBottom: 12 }}>
+              {Array.from({ length: 7 }).map((_, i) => (
+                <View key={i} style={{ flex: 1, height: 8, marginRight: i < 6 ? 4 : 0, borderRadius: 4,
+                  backgroundColor: i < data.week.days ? C.brand : C.soft }} />
+              ))}
+            </View>
+            <Stats items={[[data.week.days + '/7', 'days studied'], [data.week.answered, 'questions'],
+              [data.week.accuracy != null ? data.week.accuracy + '%' : '—', 'correct']]} />
+            <P muted style={{ marginTop: 12, marginBottom: 0 }}>{data.week.text}</P>
+          </Card>
+        </>
+      ) : null}
       <Section title="By subject" />
       <Card>
         {(p.subjects || []).map((s: any) => (

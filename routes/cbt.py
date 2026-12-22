@@ -1659,17 +1659,21 @@ def results_export_all():
 @login_required
 def student_activity():
     """Who's on the student portal now, what they're doing, and when each
-    student last logged in. ``show``: online | all | inactive."""
+    student last logged in. ``show``: online | all | inactive | nostudy (no
+    past questions since Monday)."""
     from utils import student_activity as sa
     a = request.args
-    show = a.get('show') if a.get('show') in ('online', 'all', 'inactive') else 'online'
+    show = a.get('show') if a.get('show') in ('online', 'all', 'inactive', 'nostudy') else 'online'
     class_id, arm_id, q = a.get('class_id', type=int), a.get('arm_id', type=int), (a.get('q') or '').strip()
     rows, _c = sa.roster(class_id, arm_id, q, 'all')
     stats = sa.summary(rows)
+    usage = sa.week_usage(rows) if a.get('partial') != '1' else None
     if show == 'online':
         rows = [r for r in rows if r['online']]
     elif show == 'inactive':
         rows = [r for r in rows if r['idle_days'] is None or r['idle_days'] >= 7]
+    elif show == 'nostudy':
+        rows = sorted((r for r in rows if not r['week']), key=lambda r: (r['where'], r['name']))
     if a.get('format') == 'xlsx':
         return _activity_xlsx(rows, show)
     page = max(1, a.get('page', type=int) or 1)
@@ -1679,7 +1683,7 @@ def student_activity():
     classes = SchoolClass.query.filter_by(is_active=True).order_by(SchoolClass.level).all()
     arms = ClassArm.query.filter_by(is_active=True, is_default=False).order_by(ClassArm.name).all()
     tpl = 'cbt/_activity_rows.html' if a.get('partial') == '1' else 'cbt/activity.html'
-    return render_template(tpl, rows=rows_page, total=total, page=page, per=per, stats=stats, show=show,
+    return render_template(tpl, rows=rows_page, total=total, page=page, per=per, stats=stats, show=show, usage=usage,
                            class_id=class_id, arm_id=arm_id, q=q, classes=classes, arms=arms,
                            online_minutes=__import__('utils.student_presence', fromlist=['x']).ONLINE_MINUTES)
 

@@ -385,6 +385,67 @@ def summary_text(student, s):
     return ' '.join(parts)
 
 
+WEEK_FROM_HOUR = 17          # Sunday's summary goes out from 5 pm (school time)
+
+
+def week_report_day(now=None):
+    """The Sunday whose summary the student should see now (Sunday from 5 pm
+    to Tuesday night), else None."""
+    from models import local_now
+    now = now or local_now()
+    d = now.date()
+    if d.weekday() == 6 and now.hour >= WEEK_FROM_HOUR:
+        return d
+    if d.weekday() in (0, 1):
+        return d - timedelta(days=d.weekday() + 1)
+    return None
+
+
+def student_week_text(s):
+    """The student's own weekly summary (second person), from parent_summary."""
+    if not s['answered']:
+        return "You didn't practise past questions this week. Ten minutes on the Daily mix tomorrow is a great restart."
+    parts = ["You studied on %d of the last 7 days: %d questions, %d%% correct." % (s['days'], s['answered'], s['accuracy'])]
+    if s['dailies']:
+        parts.append("Daily mix finished %d time%s." % (s['dailies'], '' if s['dailies'] == 1 else 's'))
+    if s['weakest']:
+        parts.append("Work on %s next (%d%%)." % (s['weakest']['name'], s['weakest']['accuracy']))
+    if s['projection']:
+        parts.append("Projected JAMB score: about %d." % s['projection']['total'])
+    return ' '.join(parts)
+
+
+def run_weekly_student_summary(app, now=None):
+    """Sunday from 5 pm: send each student with reminders on a device their
+    own week of study (Web Push). The app shows the same summary from the
+    updates feed. Runs once per Sunday across all workers. Never raises."""
+    from models import db, local_now, SchoolSettings
+    now = now or local_now()
+    day = now.date()
+    if day.weekday() != 6 or now.hour < WEEK_FROM_HOUR or SchoolSettings.get('last_study_week_push') == day.isoformat():
+        return 0
+    SchoolSettings.set('last_study_week_push', day.isoformat(), 'string', 'Last Sunday the weekly study summary was sent')
+    sent = 0
+    try:
+        from models import Student, StudentPushSubscription
+        from utils.study_remind import available, push_students
+        if not available(app):
+            return 0
+        ids = [i for (i,) in db.session.query(StudentPushSubscription.student_id).distinct().all()]
+        for st in Student.query.filter(Student.id.in_(ids or [-1]), Student.is_active.isnot(False),
+                                       Student.deleted_at.is_(None)).all():
+            s = parent_summary(st, day)
+            if s and push_students([st.id], 'Your study this week', student_week_text(s),
+                                   '/exam/mock-jamb/study/progress', app=app):
+                sent += 1
+    except Exception:
+        try:
+            app.logger.exception('weekly student summary failed')
+        except Exception:
+            pass
+    return sent
+
+
 def run_weekly_parent_summary(app, today=None, force=False):
     """Once a week (from Sunday), email each parent with an email address a
     summary of their child's study. Opt in via the automation center

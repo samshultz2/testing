@@ -17,7 +17,7 @@
   </a>
   {% endfor %}
   {% else %}
-  <div class="sact-empty">{% if show == 'online' %}<i class="fas fa-moon" aria-hidden="true"></i> No students are on the portal right now.{% elif show == 'inactive' %}Everyone has been active in the last 7 days.{% else %}No students match.{% endif %}</div>
+  <div class="sact-empty">{% if show == 'online' %}<i class="fas fa-moon" aria-hidden="true"></i> No students are on the portal right now.{% elif show == 'inactive' %}Everyone has been active in the last 7 days.{% elif show == 'nostudy' %}<i class="fas fa-circle-check" aria-hidden="true"></i> Everyone here has studied this week.{% else %}No students match.{% endif %}</div>
   {% endif %}
 </div>
 {% if total > per %}

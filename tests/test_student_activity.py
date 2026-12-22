@@ -160,3 +160,47 @@ def test_scanner_paths_get_a_plain_404(app):
         r = c.get(p)
         assert r.status_code == 404 and r.data == b'Not found', p
     assert c.get('/login').status_code == 200          # real pages unaffected
+
+
+def test_week_usage_app_web_and_not_studied(app, kid, auth_client):
+    """'This week' on the activity page: app vs website users, who studied,
+    study minutes, and the 'Not studied this week' tab."""
+    from models import ApiToken, local_now
+    from utils import student_activity as sa
+    _c, sid, stid = kid
+    row = lambda week: [{'id': stid, 'where': 'SS3 Gold', 'week': week, 'last_seen': None, 'device': ''}]
+    with app.app_context():
+        u = sa.week_usage(row(0))
+        assert (u['total'], u['studied'], u['app'], u['web'], u['not_studied']) == (1, 0, 0, 0, 1)
+        q = MockJAMBQuestion.query.filter_by(subject_id=sid).first()
+        db.session.add(StudyAnswer(student_id=stid, question_id=q.id, subject_id=sid, selected='A', is_correct=True,
+                                   mode='practice', seconds=90, created_at=local_now()))
+        db.session.add(ApiToken(kind='student', student_id=stid, token_hash='wk' + uuid.uuid4().hex,
+                                last_used_at=local_now()))
+        db.session.add(CBTLoginEvent(student_id=stid, event='login', created_at=local_now()))
+        db.session.commit()
+        u = sa.week_usage(row(1))
+        assert (u['studied'], u['app'], u['web'], u['not_studied']) == (1, 1, 1, 0)
+        assert u['minutes'] == 2 and u['classes'][0] == {'name': 'SS3 Gold', 'total': 1, 'app': 1, 'web': 1,
+                                                         'studied': 1, 'minutes': 2, 'pct': 100}
+        ApiToken.query.filter_by(student_id=stid).delete()
+        db.session.commit()
+    page = auth_client.get('/cbt/activity?show=all').get_data(as_text=True)
+    assert 'This week' in page and 'Used the app' in page and 'Not studied this week' in page
+    assert auth_client.get('/cbt/activity?show=nostudy').status_code == 200
+
+
+def test_student_week_summary_text_and_feed_window(app):
+    import datetime as dt
+    from utils import study_work as sw
+    sun = dt.datetime(2026, 12, 20, 18, 0)              # a Sunday, 6 pm
+    assert sw.week_report_day(sun) == sun.date()
+    assert sw.week_report_day(sun.replace(hour=9)) is None
+    assert sw.week_report_day(sun + dt.timedelta(days=2)) == sun.date()       # Tuesday
+    assert sw.week_report_day(sun + dt.timedelta(days=3)) is None             # Wednesday
+    s = {'answered': 40, 'days': 4, 'accuracy': 65, 'dailies': 2, 'weakest': {'name': 'Physics', 'accuracy': 48},
+         'projection': {'total': 231, 'out_of': 400}}
+    t = sw.student_week_text(s)
+    assert t.startswith('You studied on 4 of the last 7 days: 40 questions, 65% correct.')
+    assert 'Work on Physics next (48%)' in t and 'about 231' in t
+    assert "didn't practise" in sw.student_week_text(dict(s, answered=0))

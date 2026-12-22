@@ -67,6 +67,16 @@ def updates():
                  ('%s · %d questions.%s' % (a.subject.name if a.subject else '', a.total or 0, due)).strip(' ·'), 'Study')
     except Exception:
         pass
+    # The student's own week of study (Sunday evening to Tuesday).
+    try:
+        day = study_work.week_report_day()
+        if day:
+            s = study_work.parent_summary(st, day)
+            if s:
+                _add(out, 'week-' + day.isoformat(), 'week', 'Your study this week 📊',
+                     study_work.student_week_text(s), 'Progress')
+    except Exception:
+        pass
     # School notices.
     try:
         for n in _notices(5):
