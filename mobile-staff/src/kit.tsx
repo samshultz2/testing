@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, ErrorBox, F, fitValue, Icon, IconBox, IconName, Loading, s, Screen, Text, Tint, TINT } from './ui';
-import { tbg, tfg, tbd } from './theme';
+import { DARK, tbg, tfg, tbd } from './theme';
 import { scanInto, ScanKind } from './native';
 
 export type Opt = { value: string | number; label: string; sub?: string };
@@ -135,22 +135,40 @@ export function Seg({ options, value, onChange }: { options: { value: any; label
 const TONE = { good: '#059669', mid: '#b45309', bad: '#dc2626', '': C.ink } as const;
 export const toneColor = (t: string) => (TONE as any)[t] || C.ink;
 
-/** Two-column stat tiles. */
+/** Stat tiles: one soft card holding a two-column grid of numbers, split by hairlines. */
 export function Tiles({ items }: { items: ({ label: string; value: any; unit?: string; sub?: string; tone?: string; onPress?: () => void } | false | null | undefined)[] }) {
   const list = items.filter(Boolean) as any[];
+  if (!list.length) return null;
+  const rows: any[][] = [];
+  list.forEach((t, i) => { if (i % 2 === 0) rows.push([t]); else rows[rows.length - 1].push(t); });
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
-      {list.map((t, i) => { const Box: any = t.onPress ? Pressable : View; return (
-        <Box key={i} onPress={t.onPress} accessibilityRole={t.onPress ? 'button' : undefined} style={[s.card, { width: '48.5%', padding: 14, marginBottom: 10 }]}>
-          <Text style={{ fontSize: 12.5, color: C.muted }} numberOfLines={1}>{t.label}</Text>
-          <Text style={{ fontFamily: F.head, fontSize: 22, color: tfg(toneColor(t.tone || '')), marginTop: 4 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
-            {fitValue(t.value) ?? '–'}{t.unit ? <Text style={{ fontSize: 14, color: C.muted }}>{t.unit}</Text> : null}</Text>
-          {t.sub ? <Text style={{ fontSize: 12, color: C.muted, marginTop: 2 }} numberOfLines={2}>{t.sub}</Text> : null}
-        </Box>
-      ); })}
+    <View style={{ backgroundColor: C.card, borderRadius: 22, marginBottom: 14, overflow: 'hidden', ...(DARK ? { borderWidth: 1, borderColor: C.line } : TILE_LIFT) }}>
+      {rows.map((r, ri) => (
+        <View key={ri} style={{ flexDirection: 'row', borderTopWidth: ri ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
+          {r.map((t, ci) => {
+            const Box: any = t.onPress ? Pressable : View;
+            const col = tfg(toneColor(t.tone || ''));
+            return (
+              <Box key={ci} onPress={t.onPress} accessibilityRole={t.onPress ? 'button' : undefined}
+                style={{ flex: 1, paddingHorizontal: 16, paddingVertical: 14, borderLeftWidth: ci ? 1 : 0, borderLeftColor: tbd('#f1f5f9') }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  {t.tone ? <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: col, marginRight: 6 }} /> : null}
+                  <Text style={{ flex: 1, fontSize: 12.5, color: C.muted, fontFamily: F.semi }} numberOfLines={1}>{t.label}</Text>
+                  {t.onPress ? <Icon name="chevron-forward" size={14} color={C.faint} /> : null}
+                </View>
+                <Text style={{ fontFamily: F.head, fontSize: 24, color: col, marginTop: 4, letterSpacing: -0.3 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
+                  {fitValue(t.value) ?? '–'}{t.unit ? <Text style={{ fontSize: 14, color: C.muted }}>{t.unit}</Text> : null}</Text>
+                {t.sub ? <Text style={{ fontSize: 12, color: C.muted, marginTop: 1 }} numberOfLines={2}>{t.sub}</Text> : null}
+              </Box>
+            );
+          })}
+          {r.length === 1 && list.length > 1 ? <View style={{ flex: 1, borderLeftWidth: 1, borderLeftColor: tbd('#f1f5f9') }} /> : null}
+        </View>
+      ))}
     </View>
   );
 }
+const TILE_LIFT = { shadowColor: '#1e1b4b', shadowOpacity: 0.07, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 2 };
 
 /** Progress bar (green when full, amber from half, red below). */
 export function Meter({ value, max, color }: { value: number; max: number; color?: string }) {
@@ -246,8 +264,8 @@ export function Head({ title, sub, right }: { title: string; sub?: string; right
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 14 }}>
       <View style={{ flex: 1 }}>
-        <Text style={{ fontFamily: F.head, fontSize: 22, color: C.ink }}>{title}</Text>
-        {sub ? <Text style={{ color: C.muted, marginTop: 2 }}>{sub}</Text> : null}
+        <Text style={{ fontFamily: F.head, fontSize: 24, color: C.ink, letterSpacing: -0.4 }}>{title}</Text>
+        {sub ? <Text style={{ color: C.muted, marginTop: 2, fontSize: 14 }}>{sub}</Text> : null}
       </View>
       {right ? <View style={{ flexDirection: 'row', gap: 8, marginLeft: 8 }}>{right}</View> : null}
     </View>
@@ -271,11 +289,12 @@ export function SaveBar({ text, sub, children, onClose }: { text: string; sub?: 
     // Two rows (count and ✕ on top, buttons sharing the width below) for bars
     // with more buttons than fit beside the text on a phone.
     return (
-      <View style={{ backgroundColor: tbg('#fff'), borderTopWidth: 1, borderTopColor: C.line,
-        paddingHorizontal: 16, paddingTop: 10, paddingBottom: insets.bottom + 10 }}>
+      <View style={{ backgroundColor: C.card, borderTopLeftRadius: 22, borderTopRightRadius: 22,
+        shadowColor: '#1e1b4b', shadowOpacity: 0.1, shadowRadius: 16, shadowOffset: { width: 0, height: -4 }, elevation: 10,
+        paddingHorizontal: 16, paddingTop: 12, paddingBottom: insets.bottom + 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
           <View style={{ flex: 1 }}>
-            <Text style={{ fontWeight: '700', color: C.ink }}>{text}</Text>
+            <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15 }}>{text}</Text>
             {sub ? <Text style={{ fontSize: 12, color: C.muted }}>{sub}</Text> : null}
           </View>
           <Pressable onPress={onClose} hitSlop={10} accessibilityRole="button" accessibilityLabel="Cancel">

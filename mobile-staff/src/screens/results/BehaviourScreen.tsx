@@ -78,7 +78,7 @@ export default function BehaviourScreen({ navigation, route }: any) {
                   const full = ratedCount(x) === d.traits.length;
                   return (
                     <Pressable key={x.id} onPress={() => setCur(i)} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={`${x.full_name}${full ? ', fully rated' : ''}`}
-                      style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99, marginHorizontal: 3, backgroundColor: on ? C.ink : C.card }}>
+                      style={{ flexDirection: 'row', alignItems: 'center', height: 38, paddingHorizontal: 12, borderRadius: 19, marginHorizontal: 3, backgroundColor: on ? C.ink : C.card }}>
                       {full ? <Icon name="checkmark-circle" size={15} color={on ? C.bg : tfg('#16a34a')} style={{ marginRight: 5 }} /> : null}
                       <Text style={{ color: on ? C.bg : C.slate, fontFamily: F.semi, fontSize: 13 }} numberOfLines={1}>{x.full_name.split(' ').slice(0, 2).join(' ')}</Text>
                     </Pressable>

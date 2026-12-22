@@ -15,12 +15,17 @@ const BAR = { good: '#10b981', mid: '#f59e0b', bad: '#ef4444', '': '#94a3b8', n:
 
 /** A titled block inside a screen. */
 export function Panel({ icon, title, sub, right, children, tone }: { icon?: IconName; title: string; sub?: string; right?: React.ReactNode; children: React.ReactNode; tone?: 'warn' }) {
+  const warn = tone === 'warn';
   return (
-    <View style={[s.card, tone === 'warn' && { borderWidth: 1, borderColor: tbd('#fde68a') }]}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
-        {icon ? <Icon name={icon} size={18} color={tfg(tone === 'warn' ? '#b45309' : C.brand)} style={{ marginRight: 8 }} /> : null}
+    <View style={[s.card, { borderRadius: 22, padding: 16 }, warn && { borderWidth: 1, borderColor: tbd('#fde68a') }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+        {icon ? (
+          <View style={{ width: 32, height: 32, borderRadius: 11, backgroundColor: tbg(warn ? '#fef3c7' : C.soft), alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
+            <Icon name={icon} size={16} color={tfg(warn ? '#b45309' : C.brand)} />
+          </View>
+        ) : null}
         <View style={{ flex: 1 }}>
-          <Text style={{ fontFamily: F.head, fontSize: 16, color: C.ink }}>{title}</Text>
+          <Text style={{ fontFamily: F.headSemi, fontSize: 16, color: C.ink }}>{title}</Text>
           {sub ? <Text style={{ fontSize: 12.5, color: C.muted, marginTop: 1 }}>{sub}</Text> : null}
         </View>
         {right}

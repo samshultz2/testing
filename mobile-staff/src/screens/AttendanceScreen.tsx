@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Select } from '../kit';
-import { C, ErrorBox, F, Icon, IconName, Loading, s, Screen, Text } from '../ui';
+import { C, ErrorBox, F, Hero, Icon, IconName, Loading, Screen, Text } from '../ui';
+import { LIFT } from './comms/NoticeCard';
 import { niceDate, useAttCtx } from './attendance/common';
 import { tbg, tfg, tbd } from '../theme';
 
@@ -38,7 +39,7 @@ export default function AttendanceScreen({ navigation }: any) {
 
   return (
     <Screen refreshing={ctx.loading} onRefresh={ctx.refresh}>
-      <Text style={{ fontFamily: F.head, fontSize: 22, color: C.ink }}>{niceDate(d.today, true)}</Text>
+      <Text style={{ fontFamily: F.head, fontSize: 24, color: C.ink, letterSpacing: -0.4 }}>{niceDate(d.today, true)}</Text>
       <Text style={{ color: C.muted, marginTop: 2, marginBottom: 14 }}>{d.term?.name || 'No active term'}</Text>
       {d.terms.length > 1 ? (
         <Select label="Term" value={tid ?? ''} onChange={(v) => setTermId(Number(v))}
@@ -46,16 +47,21 @@ export default function AttendanceScreen({ navigation }: any) {
       ) : null}
       {d.can_mark ? (
         <Pressable onPress={() => open('AttMark', mine ? { assignment_id: mine.id } : {})} accessibilityRole="button"
-          style={({ pressed }) => [{ backgroundColor: C.brand, borderRadius: 22, padding: 18, marginBottom: 16, flexDirection: 'row', alignItems: 'center',
-            shadowColor: C.brand, shadowOpacity: 0.3, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 4 }, pressed && { opacity: 0.9 }]}>
-          <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
-            <Icon name="clipboard-outline" size={26} color={tfg('#fff')} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={{ fontFamily: F.head, fontSize: 18, color: '#fff' }}>Take today's register</Text>
-            <Text style={{ color: 'rgba(255,255,255,0.85)', marginTop: 2 }}>{mine ? mine.name : `${d.classes.length} class${d.classes.length === 1 ? '' : 'es'} · ${d.term?.name || ''}`}</Text>
-          </View>
-          <Icon name="arrow-forward" size={22} color={tfg('#fff')} />
+          style={({ pressed }) => [pressed && { opacity: 0.9 }]}>
+          <Hero compact>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ width: 54, height: 54, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.16)', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
+                <Icon name="clipboard-outline" size={26} color="#fff" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: F.head, fontSize: 19, color: '#fff' }}>Take today's register</Text>
+                <Text style={{ color: 'rgba(255,255,255,0.75)', marginTop: 2 }}>{mine ? mine.name : `${d.classes.length} class${d.classes.length === 1 ? '' : 'es'} · ${d.term?.name || ''}`}</Text>
+              </View>
+              <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
+                <Icon name="arrow-forward" size={20} color="#1c1a3a" />
+              </View>
+            </View>
+          </Hero>
         </Pressable>
       ) : null}
       {GROUPS.map((g) => {
@@ -63,8 +69,8 @@ export default function AttendanceScreen({ navigation }: any) {
         if (!items.length) return null;
         return (
           <View key={g.title}>
-            <Text style={[s.section, { marginBottom: 8, marginTop: 4 }]}>{g.title.toUpperCase()}</Text>
-            <View style={[s.card, { paddingVertical: 4 }]}>
+            <Text style={{ fontFamily: F.headSemi, color: C.ink, fontSize: 17, letterSpacing: -0.2, marginBottom: 10, marginLeft: 2, marginTop: 4 }}>{g.title}</Text>
+            <View style={[LIFT, { backgroundColor: C.card, borderRadius: 22, paddingHorizontal: 16, paddingVertical: 4, marginBottom: 16 }]}>
               {items.map((it, i) => (
                 <Pressable key={it.key} onPress={() => open(it.screen)}
                   style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12 }, i > 0 && { borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
@@ -72,7 +78,7 @@ export default function AttendanceScreen({ navigation }: any) {
                     <Icon name={it.icon} size={21} color={C.brand} />
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontWeight: '700', color: C.ink, fontSize: 15.5 }}>{it.title}</Text>
+                    <Text style={{ fontFamily: F.semi, color: C.ink, fontSize: 15.5 }}>{it.title}</Text>
                     <Text style={{ color: C.muted, fontSize: 13, marginTop: 1 }}>{it.sub}</Text>
                   </View>
                   <Icon name="chevron-forward" size={18} color={C.faint} />

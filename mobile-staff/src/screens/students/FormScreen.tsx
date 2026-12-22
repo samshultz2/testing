@@ -174,19 +174,21 @@ export default function StudentFormScreen({ route, navigation }: any) {
 
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }}
-        contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 10, paddingBottom: 8 }} accessibilityRole="tablist">
+      <View style={{ height: 58, flexShrink: 0 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flex: 1 }}
+        contentContainerStyle={{ paddingHorizontal: 12, alignItems: 'center' }} accessibilityRole="tablist">
         {tabs.map((t) => {
           const on = t.key === open;
           return (
             <Pressable key={t.key} onPress={() => go(t.key)} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`${t.label}${t.done ? ', filled in' : ''}`}
-              style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, paddingVertical: 9, borderRadius: 99, marginHorizontal: 3, backgroundColor: on ? C.ink : C.card }}>
+              style={{ flexDirection: 'row', alignItems: 'center', height: 40, paddingHorizontal: 14, borderRadius: 20, marginHorizontal: 3, backgroundColor: on ? C.ink : C.card }}>
               <Icon name={t.done && !on ? 'checkmark-circle' : t.icon} size={15} color={on ? C.bg : t.done ? tfg('#16a34a') : C.slate} />
-              <Text style={{ marginLeft: 6, color: on ? C.bg : C.slate, fontFamily: F.semi, fontSize: 13.5 }}>{t.label}</Text>
+              <Text style={{ marginLeft: 6, color: on ? C.bg : C.slate, fontFamily: F.semi, fontSize: 13.5, lineHeight: 18 }} numberOfLines={1}>{t.label}</Text>
             </Pressable>
           );
         })}
       </ScrollView>
+      </View>
       <ScrollView ref={scroll} contentContainerStyle={{ padding: 16, paddingTop: 6, paddingBottom: 30 }} keyboardShouldPersistTaps="handled">
         {err ? <Banner tone="error" text={err} onClose={() => setErr('')} /> : null}
         {note ? <Banner tone="info" text={note} onClose={() => setNote('')} /> : null}
