@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { act, canWrite, useSite } from '../../site';
-import { ActionMenu, Blank, Head, Meter, PageView, SaveBar, TermClass, useNotice } from '../../kit';
-import { Avatar, Button, C, Card, Icon, Text } from '../../ui';
+import { ActionMenu, Blank, Head, PageView, Ring, SaveBar, TermClass, useNotice } from '../../kit';
+import { Avatar, Button, C, F, Hero, Icon, Text } from '../../ui';
+import { LIFT } from '../comms/NoticeCard';
 import { Flow, subLine } from './common';
 import { tbg, tfg, tbd } from '../../theme';
 
@@ -53,12 +54,38 @@ export default function BehaviourScreen({ navigation, route }: any) {
           <Flow d={d} current="affective" navigation={navigation} />
           {st ? (
             <>
-              <Card style={{ paddingVertical: 12 }}>
-                <Text style={{ color: C.slate }}><Text style={{ fontWeight: '700' }}>{fullyRated}</Text> of {n} students fully rated</Text>
-                <Meter value={fullyRated} max={n} />
-                <Text style={{ color: C.muted, fontSize: 12, marginTop: 8 }}>{RATINGS.map((r) => `${r.v} ${r.l}`).join(' · ')}</Text>
-              </Card>
-              <Card>
+              <Hero compact>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ color: 'rgba(255,255,255,0.7)', fontFamily: F.semi, fontSize: 13 }}>Fully rated</Text>
+                    <Text style={{ fontFamily: F.head, color: '#fff', fontSize: 30 }}>{fullyRated}<Text style={{ fontSize: 17, color: 'rgba(255,255,255,0.65)' }}> of {n}</Text></Text>
+                    <Text style={{ color: 'rgba(255,255,255,0.7)', fontSize: 12.5 }}>{d.traits.length} traits for each student</Text>
+                  </View>
+                  <Ring value={n ? (fullyRated / n) * 100 : 0} dark size={76} />
+                </View>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 12 }}>
+                  {RATINGS.map((r) => (
+                    <View key={r.v} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 99, paddingHorizontal: 9, paddingVertical: 4, marginRight: 6, marginTop: 6 }}>
+                      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: COL[r.v], marginRight: 5 }} />
+                      <Text style={{ color: '#fff', fontSize: 12, fontFamily: F.semi }}>{r.v} {r.l}</Text>
+                    </View>
+                  ))}
+                </View>
+              </Hero>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12, marginHorizontal: -2 }}>
+                {d.students.map((x: any, i: number) => {
+                  const on = i === Math.min(cur, n - 1);
+                  const full = ratedCount(x) === d.traits.length;
+                  return (
+                    <Pressable key={x.id} onPress={() => setCur(i)} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={`${x.full_name}${full ? ', fully rated' : ''}`}
+                      style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99, marginHorizontal: 3, backgroundColor: on ? C.ink : C.card }}>
+                      {full ? <Icon name="checkmark-circle" size={15} color={on ? C.bg : tfg('#16a34a')} style={{ marginRight: 5 }} /> : null}
+                      <Text style={{ color: on ? C.bg : C.slate, fontFamily: F.semi, fontSize: 13 }} numberOfLines={1}>{x.full_name.split(' ').slice(0, 2).join(' ')}</Text>
+                    </Pressable>
+                  );
+                })}
+              </ScrollView>
+              <View style={[LIFT, { backgroundColor: C.card, borderRadius: 22, padding: 16, marginBottom: 14 }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
                   <Pressable disabled={cur === 0} onPress={() => setCur(cur - 1)} hitSlop={8} accessibilityLabel="Previous student">
                     <Icon name="chevron-back" size={26} color={tfg(cur === 0 ? C.line : C.brand)} />
@@ -66,7 +93,7 @@ export default function BehaviourScreen({ navigation, route }: any) {
                   <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
                     <Avatar name={st.full_name} size={36} />
                     <View style={{ marginLeft: 10 }}>
-                      <Text style={{ fontWeight: '700', color: C.ink }}>{st.full_name}</Text>
+                      <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }}>{st.full_name}</Text>
                       <Text style={{ fontSize: 12, color: C.muted }}>Student {cur + 1} of {n} · {ratedCount(st)}/{d.traits.length} rated</Text>
                     </View>
                   </View>
@@ -74,7 +101,7 @@ export default function BehaviourScreen({ navigation, route }: any) {
                     <Icon name="chevron-forward" size={26} color={tfg(cur >= n - 1 ? C.line : C.brand)} />
                   </Pressable>
                 </View>
-                <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg('#f8fafc'), borderRadius: 12, padding: 8, marginBottom: 6 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: C.bg, borderRadius: 16, padding: 8, marginBottom: 6 }}>
                   <Text style={{ flex: 1, color: C.slate, fontWeight: '600' }}>Rate all traits</Text>
                   {RATINGS.map((r) => <Dot key={r.v} v={r.v} on={false} onPress={() => setRow(st.id, r.v)} />)}
                 </View>
@@ -90,8 +117,8 @@ export default function BehaviourScreen({ navigation, route }: any) {
                     </View>
                   );
                 })}
-                {cur < n - 1 ? <Button title="Next student" iconRight="arrow-forward" kind="ghost" onPress={() => setCur(cur + 1)} style={{ marginTop: 12 }} /> : null}
-              </Card>
+                {cur < n - 1 ? <Button title="Next student" iconRight="arrow-forward" kind="soft" onPress={() => setCur(cur + 1)} style={{ marginTop: 12 }} /> : null}
+              </View>
             </>
           ) : d.selected ? (
             <Blank icon="people-outline" title="No students" text="No students are enrolled in this class for the term." />
@@ -108,7 +135,7 @@ function Dot({ v, on, onPress }: { v: number; on: boolean; onPress: () => void }
   return (
     <Pressable onPress={onPress} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={`${v} ${rLabel(v)}`}
       style={{ width: 36, height: 36, borderRadius: 18, marginLeft: 5, alignItems: 'center', justifyContent: 'center',
-        backgroundColor: tbg(on ? COL[v] : '#fff'), borderWidth: 1.5, borderColor: tbd(on ? COL[v] : C.line) }}>
+        backgroundColor: on ? tbg(COL[v]) : C.card, borderWidth: 1.5, borderColor: tbd(on ? COL[v] : C.line) }}>
       <Text style={{ fontWeight: '700', color: tfg(on ? '#fff' : COL[v]) }}>{v}</Text>
     </Pressable>
   );

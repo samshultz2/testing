@@ -398,7 +398,7 @@ export function AttAnalyticsScreen({ route, navigation }: any) {
       {head}
       <AttHero pct={k.overall} ringLabel="Overall" warn={k.overall < d.threshold}
         kicker={`${k.school_days} school days · ${k.students} students · ${k.classes} classes`} title="School attendance">
-        {say.length ? <Text style={{ color: C.slate, marginTop: 4, lineHeight: 19, fontSize: 13 }}>{say.join(' ')}</Text> : null}
+        {say.length ? <Text style={{ color: 'rgba(255,255,255,0.8)', marginTop: 10, lineHeight: 19, fontSize: 13 }}>{say.join(' ')}</Text> : null}
       </AttHero>
       <UnmarkedNote classes={d.unmarked_classes} what="the analytics" />
       {msg ? <Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /> : null}

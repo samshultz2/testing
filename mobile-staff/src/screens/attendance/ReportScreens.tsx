@@ -6,13 +6,13 @@ import * as Clipboard from 'expo-clipboard';
 import * as Print from 'expo-print';
 import { api } from '../../api';
 import { actJson, download, openUrl } from '../../site';
-import { ActionMenu, Banner, Head, Meter, Search, Seg, Tiles } from '../../kit';
-import { C, ErrorBox, F, Icon, Loading, s, Screen, Text } from '../../ui';
+import { ActionMenu, Banner, Head, Search, Seg, Tiles } from '../../kit';
+import { C, ErrorBox, F, Hero, HeroChips, Icon, Loading, s, Screen, Text } from '../../ui';
 import { Panel } from '../results/charts';
 import { useLoader } from './MarkScreens';
 import { AttOfflineFallback, isNoNet } from '../OfflineScreens';
 import {
-  AttHero, bandOf, byGender, ClassChips, DateStepper, dateOf, Dot, fmtPct, GroupHead, niceDate, pctColor, pctOf, PctBar, PctColumns,
+  AttHero, HeroBar, bandOf, byGender, ClassChips, DateStepper, dateOf, Dot, fmtPct, GroupHead, niceDate, pctColor, pctOf, PctBar, PctColumns,
   PctText, pctTone, Person, Pick, Spread, UnmarkedNote, paramsOf, useAttCtx, useClassPick, WeekStepper,
 } from './common';
 import { tbg, tfg, tbd } from '../../theme';
@@ -29,9 +29,9 @@ function Round({ icon, color, bg, onPress, label }: { icon: any; color: string; 
 function Chip({ text, on, onPress, icon }: { text: string; on?: boolean; onPress?: () => void; icon?: any }) {
   return (
     <Pressable onPress={onPress} disabled={!onPress} style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, height: 34, borderRadius: 17,
-      backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line), marginRight: 8, marginBottom: 8 }}>
-      {icon ? <Icon name={icon} size={15} color={tfg(on ? '#fff' : C.brand)} style={{ marginRight: 5 }} /> : null}
-      <Text style={{ fontWeight: '700', color: tfg(on ? '#fff' : C.slate), fontSize: 13 }}>{text}</Text>
+      backgroundColor: on ? C.ink : C.bg, marginRight: 8, marginBottom: 8 }}>
+      {icon ? <Icon name={icon} size={15} color={on ? C.bg : C.brand} style={{ marginRight: 5 }} /> : null}
+      <Text style={{ fontFamily: F.bold, color: on ? C.bg : C.slate, fontSize: 13 }}>{text}</Text>
     </Pressable>
   );
 }
@@ -90,27 +90,22 @@ export function AttDailyScreen({ route, navigation }: any) {
                   const on = wd.date === date;
                   return (
                     <Pressable key={wd.date} onPress={() => setDate(wd.date)} accessibilityState={{ selected: on }}
-                      style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 14, backgroundColor: tbg(on ? '#eef2ff' : '#fff'),
-                        borderWidth: 1.5, borderColor: tbd(on ? C.brand : C.line) }}>
-                      <Text style={{ fontSize: 11.5, color: C.muted, fontWeight: '700' }}>{dateOf(wd.date).toLocaleDateString('en-GB', { weekday: 'short' })}</Text>
-                      <Text style={{ fontFamily: F.head, fontSize: 16, color: C.ink }}>{dateOf(wd.date).getDate()}</Text>
+                      style={{ flex: 1, alignItems: 'center', paddingVertical: 9, borderRadius: 16, backgroundColor: on ? C.ink : C.card }}>
+                      <Text style={{ fontSize: 11.5, color: on ? C.bg : C.muted, fontFamily: F.bold }}>{dateOf(wd.date).toLocaleDateString('en-GB', { weekday: 'short' })}</Text>
+                      <Text style={{ fontFamily: F.head, fontSize: 16, color: on ? C.bg : C.ink }}>{dateOf(wd.date).getDate()}</Text>
                       <View style={{ width: '70%', height: 5, backgroundColor: tbg('#eef2f7'), borderRadius: 9, marginVertical: 4, overflow: 'hidden' }}>
                         <View style={{ width: `${pc}%`, height: '100%', backgroundColor: tbg(pctColor(pc)) }} />
                       </View>
-                      <Text style={{ fontSize: 11, color: C.slate, fontWeight: '700' }}>{wd.total ? `${Math.round(pc)}%` : '–'}</Text>
+                      <Text style={{ fontSize: 11, color: on ? C.bg : C.slate, fontFamily: F.bold }}>{wd.total ? `${Math.round(pc)}%` : '–'}</Text>
                     </Pressable>
                   );
                 })}
               </View>
             ) : null}
             {x.school_day === false ? <Banner tone="warn" text={x.holiday ? `Holiday: ${x.holiday.reason}. Marks aren't expected on this day.` : 'This date is not a school day.'} /> : null}
-            <Tiles items={[
-              { label: 'Attendance', value: fmtPct(rate), sub: niceDate(x.date), tone: total ? pctTone(rate) : '' },
-              { label: 'Students', value: total, sub: x.class_name },
-              { label: 'Morning', value: x.morning_present, unit: `/${total}`, sub: `${x.morning_absent} absent`, tone: x.morning_absent ? 'mid' : 'good' },
-              { label: 'Afternoon', value: x.afternoon_present, unit: `/${total}`, sub: `${x.afternoon_absent} absent`, tone: x.afternoon_absent ? 'mid' : 'good' },
-            ]} />
-            {a && a.absentees?.length ? (
+            <AttHero pct={total ? rate : 0} ringLabel="Present" kicker={niceDate(x.date)} title={x.class_name} warn={rate > 0 && rate < 75}>
+              <HeroChips items={[[total, 'students'], [`${x.morning_present}/${total}`, 'mornings'], [`${x.afternoon_present}/${total}`, 'afternoons'], ...(absent ? [[absent, 'absent'] as [number, string]] : [])]} />
+            </AttHero>            {a && a.absentees?.length ? (
               <Panel icon="person-remove-outline" title={`Absent (${a.absentees.length})`} sub="Reach parents in one tap" tone="warn">
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 4 }}>
                   <Chip icon="logo-whatsapp" text="Share list" onPress={() => Linking.openURL('https://wa.me/?text=' + encodeURIComponent(a.share_text))} />
@@ -212,10 +207,8 @@ export function AttWeeklyScreen({ route, navigation }: any) {
         : (
           <>
             <AttHero pct={ct.weekly_percentage} ringLabel="Attendance" kicker={`Week ${w.week_info.week_number} · ${niceDate(w.week_info.start_date)} – ${niceDate(w.week_info.end_date)}`} title={w.class_name}>
-              <Text style={{ fontSize: 12.5, color: C.muted, marginTop: 6 }}>Morning {ct.total_morning}/{maxPossible}</Text>
-              <Meter value={ct.total_morning} max={maxPossible} color={C.brand} />
-              <Text style={{ fontSize: 12.5, color: C.muted, marginTop: 6 }}>Afternoon {ct.total_afternoon}/{maxPossible}</Text>
-              <Meter value={ct.total_afternoon} max={maxPossible} color={C.brand} />
+              <HeroBar label="Morning" value={ct.total_morning} max={maxPossible} />
+              <HeroBar label="Afternoon" value={ct.total_afternoon} max={maxPossible} />
             </AttHero>
             <Tiles items={[
               { label: 'Students', value: w.total_students, sub: `${w.total_male} boys · ${w.total_female} girls` },
@@ -340,8 +333,8 @@ export function AttTermlyScreen({ route, navigation }: any) {
       <>
         <AttHero pct={classPct} ringLabel={done ? 'This term' : 'So far'} warn={classPct < 75}
           kicker={done ? `Term complete · ${ti.total_school_days} school days` : `Week ${curWeek} of ${ti.total_weeks} · ${daysSoFar} of ${ti.total_school_days} days`} title={r.class_name}>
-          {say.length ? <Text style={{ color: C.slate, marginTop: 4, lineHeight: 19, fontSize: 13 }}>{say.join(' ')}</Text> : null}
-          <Text style={{ color: C.muted, marginTop: 6, fontSize: 12.5 }}>☀ Mornings <Text style={{ fontWeight: '800', color: C.ink }}>{fmtPct(amPct)}</Text>   ⛅ Afternoons <Text style={{ fontWeight: '800', color: C.ink }}>{fmtPct(pmPct)}</Text></Text>
+          {say.length ? <Text style={{ color: 'rgba(255,255,255,0.8)', marginTop: 10, lineHeight: 19, fontSize: 13 }}>{say.join(' ')}</Text> : null}
+          <HeroChips items={[[fmtPct(amPct), 'mornings'], [fmtPct(pmPct), 'afternoons']]} />
         </AttHero>
         <Tiles items={[
           { label: 'On roll', value: n, sub: `${boys} boys · ${girls} girls` },
@@ -427,13 +420,11 @@ export function AttAlertsScreen({ route, navigation }: any) {
       </View>
       {rep.error ? (isNoNet(rep.error) ? <AttOfflineFallback navigation={navigation} /> : <ErrorBox message={rep.error} onRetry={rep.reload} />) : !r ? <Loading /> : (
         <>
-          <Tiles items={[
-            { label: 'Flagged', value: r.alerts.length, sub: `below ${r.threshold}%`, tone: r.alerts.length ? 'mid' : 'good' },
-            { label: 'Critical', value: critical, sub: 'need urgent follow-up', tone: critical ? 'bad' : '' },
-            { label: 'Warning', value: r.alerts.length - critical, sub: 'keep an eye on', tone: r.alerts.length - critical ? 'mid' : '' },
-            { label: 'Classes affected', value: Object.keys(byClass).length, sub: r.term?.name },
-          ]} />
-          <UnmarkedNote classes={r.unmarked_classes} what="the alerts" />
+          <Hero compact>
+            <Text style={{ color: 'rgba(255,255,255,0.7)', fontFamily: F.semi, fontSize: 13 }}>{r.term?.name || 'This term'} · below {r.threshold}%</Text>
+            <Text style={{ fontFamily: F.head, color: '#fff', fontSize: 30, marginTop: 2 }}>{r.alerts.length}<Text style={{ fontSize: 16, color: 'rgba(255,255,255,0.7)' }}> {r.alerts.length === 1 ? 'student' : 'students'} flagged</Text></Text>
+            <HeroChips items={[[critical, 'critical'], [r.alerts.length - critical, 'warning'], [Object.keys(byClass).length, Object.keys(byClass).length === 1 ? 'class' : 'classes']]} />
+          </Hero>          <UnmarkedNote classes={r.unmarked_classes} what="the alerts" />
           {!r.alerts.length ? <Pick icon="checkmark-circle-outline" title="No students flagged" text={`Every student you can see is at or above ${r.threshold}% for this term.`} /> : (
             <View style={[s.card, { paddingVertical: 4 }]}>
               {Object.entries(byClass).map(([c, list]) => (

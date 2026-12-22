@@ -12,6 +12,7 @@ import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Screen, Text
 import { ChoiceChips, DateParts, initialsOf, opts } from './common';
 import { cameraAllowed } from '../../camera';
 import { tbg, tfg, tbd } from '../../theme';
+import { LIFT } from '../comms/NoticeCard';
 
 const WAEC_MAX = 9;
 const JAMB_MAX = 4;
@@ -39,9 +40,10 @@ export default function StudentFormScreen({ route, navigation }: any) {
   const [err, setErr] = useState('');
   const [note, setNote] = useState('');
   const [recs, setRecs] = useState<any[]>([]);
-  const [open, setOpen] = useState<string>(route.params?.section || 'basics');
+  const [open, setOpen] = useState<string>(({ basics: 'personal', numbers: 'identity', pastoral: 'identity', scholarships: 'admission' } as Record<string, string>)[route.params?.section] || route.params?.section || 'personal');
   const dirty = useRef(false);
   const scroll = useRef<ScrollView>(null);
+  const go = (k: string) => { setOpen(k); scroll.current?.scrollTo({ y: 0, animated: false }); };
 
   const load = async () => {
     setError('');
@@ -120,10 +122,10 @@ export default function StudentFormScreen({ route, navigation }: any) {
 
   const save = async () => {
     setErr('');
-    if (!f.surname?.trim() || !f.first_name?.trim()) { setErr('Enter the surname and first name.'); setOpen('basics'); scroll.current?.scrollTo({ y: 0 }); return; }
-    if (!f.gender) { setErr('Choose the gender.'); setOpen('basics'); scroll.current?.scrollTo({ y: 0 }); return; }
+    if (!f.surname?.trim() || !f.first_name?.trim()) { setErr('Enter the surname and first name.'); go('personal'); return; }
+    if (!f.gender) { setErr('Choose the gender.'); go('personal'); return; }
     const bad = contacts.find((c) => c.phone_number && c.phone_number.replace(/\D/g, '').length < 7);
-    if (bad) { setErr(`Check the phone number for ${bad.name || 'a parent'}.`); setOpen('contacts'); return; }
+    if (bad) { setErr(`Check the phone number for ${bad.name || 'a parent'}.`); go('contacts'); return; }
     const fields: Record<string, any> = {};
     TEXT_FIELDS.forEach((k) => { if (!d.can_medical && ['blood_group', 'genotype', 'allergies', 'medical_conditions', 'disabilities', 'medications', 'medical_notes', 'emergency_medical'].includes(k)) return; fields[k] = (f[k] || '').trim(); });
     if (!/^\d{4}-\d{2}-\d{2}$/.test(fields.date_of_birth || '')) fields.date_of_birth = '';
@@ -156,58 +158,55 @@ export default function StudentFormScreen({ route, navigation }: any) {
   if (!d) return error ? <Screen><ErrorBox message={error} onRetry={load} /></Screen> : <Loading page text="Opening the form…" />;
   const name = [f.surname, f.first_name].filter(Boolean).join(' ');
   const done = (keys: string[]) => keys.some((k) => (f[k] || '').trim());
+  const tabs = ([
+    { key: 'personal', label: 'Personal', icon: 'person-outline', done: done(['surname', 'first_name']) && !!f.gender },
+    { key: 'contacts', label: 'Contacts', icon: 'people-outline', done: contacts.some((c) => c.phone_number) },
+    !isEdit && enrol && { key: 'class', label: 'Class', icon: 'school-outline', done: !!caa },
+    { key: 'aspiration', label: 'Aspiration', icon: 'ribbon-outline', done: done(['target_university_id', 'target_course_id', 'career_goal']) },
+    { key: 'admission', label: 'Admission', icon: 'trophy-outline', done: !!f.admission_status || schol.some((x) => x.name) },
+    { key: 'identity', label: 'Identity', icon: 'id-card-outline', done: done(['nin', 'waec_reg_number', 'jamb_reg_number', 'neco_reg_number', 'house', 'boarding_status']) || !!(photo.data || (photo.keep && !photo.removed)) },
+    d.can_medical && { key: 'medical', label: 'Medical', icon: 'medkit-outline', done: done(['blood_group', 'genotype', 'allergies', 'medical_conditions']) },
+    { key: 'subjects', label: 'Exam subjects', icon: 'book-outline', done: waec.length > 0 || jamb.length > 0 },
+  ].filter(Boolean) as { key: string; label: string; icon: IconName; done: boolean }[]);
+  const ti = Math.max(0, tabs.findIndex((t) => t.key === open));
+  const prevTab = tabs[ti - 1];
+  const nextTab = tabs[ti + 1];
 
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
-      <ScrollView ref={scroll} contentContainerStyle={{ padding: 16, paddingBottom: 30 }} keyboardShouldPersistTaps="handled">
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }}
+        contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 10, paddingBottom: 8 }} accessibilityRole="tablist">
+        {tabs.map((t) => {
+          const on = t.key === open;
+          return (
+            <Pressable key={t.key} onPress={() => go(t.key)} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`${t.label}${t.done ? ', filled in' : ''}`}
+              style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, paddingVertical: 9, borderRadius: 99, marginHorizontal: 3, backgroundColor: on ? C.ink : C.card }}>
+              <Icon name={t.done && !on ? 'checkmark-circle' : t.icon} size={15} color={on ? C.bg : t.done ? tfg('#16a34a') : C.slate} />
+              <Text style={{ marginLeft: 6, color: on ? C.bg : C.slate, fontFamily: F.semi, fontSize: 13.5 }}>{t.label}</Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+      <ScrollView ref={scroll} contentContainerStyle={{ padding: 16, paddingTop: 6, paddingBottom: 30 }} keyboardShouldPersistTaps="handled">
         {err ? <Banner tone="error" text={err} onClose={() => setErr('')} /> : null}
         {note ? <Banner tone="info" text={note} onClose={() => setNote('')} /> : null}
 
-        {/* Photo */}
-        <View style={[s.card, { flexDirection: 'row', alignItems: 'center', marginBottom: 12 }]}>
-          <View style={{ width: 78, height: 96, borderRadius: 14, backgroundColor: tbg('#eef2ff'), overflow: 'hidden', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
-            {photo.uri ? <Image source={{ uri: photo.uri }} style={{ width: 78, height: 96 }} />
-              : photo.keep && !photo.removed && d.student?.id ? <Image source={authImage(`/staff/students/${d.student.id}/photo?v=${encodeURIComponent(photo.keep)}`)} style={{ width: 78, height: 96 }} />
-              : <Text style={{ fontFamily: F.head, fontSize: 24, color: C.brand }}>{initialsOf(name || '?')}</Text>}
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15 }}>Passport photo</Text>
-            <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>Used on ID cards and report cards</Text>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-              <Small icon="camera-outline" label="Take" onPress={() => pickPhoto(true)} />
-              <Small icon="image-outline" label="Choose" onPress={() => pickPhoto(false)} />
-              {photo.data || (photo.keep && !photo.removed) ? <Small icon="trash-outline" label="Remove" danger onPress={() => { dirty.current = true; setPhoto((p) => ({ keep: p.keep, removed: true })); }} /> : null}
-            </View>
-          </View>
-        </View>
-
-        <Part id="basics" open={open} setOpen={setOpen} icon="person-outline" title="Name and personal details" done={done(['surname', 'first_name'])}>
+        <Tab id="personal" open={open} title="Personal" note="Name, gender, birth date and stream">
           <Field label="Surname *" value={f.surname} onChangeText={(v) => set('surname', v)} autoCapitalize="words" placeholder="e.g. Okafor" />
           <Field label="First name *" value={f.first_name} onChangeText={(v) => set('first_name', v)} autoCapitalize="words" placeholder="e.g. Chidi" />
           <Field label="Middle name" value={f.middle_name} onChangeText={(v) => set('middle_name', v)} autoCapitalize="words" />
           <Text style={s.label}>Gender *</Text>
           <ChoiceChips items={(opt.genders || ['Male', 'Female']).map((g: string) => ({ value: g, label: g }))} value={f.gender} onChange={(v) => set('gender', v)} />
           <DateParts label="Date of birth" value={f.date_of_birth} onChange={(v) => set('date_of_birth', v)} fromYear={new Date().getFullYear() - 30} toYear={new Date().getFullYear() - 2} />
+          <Text style={s.label}>Stream</Text>
+          <ChoiceChips items={opts(opt.streams)} value={f.stream} onChange={(v) => { set('stream', v); if (v) fillFromStream(v); }} />
+          <Text style={{ color: C.muted, fontSize: 12.5, marginTop: -4, marginBottom: 10 }}>Picking a stream fills in their exam subjects.</Text>
           <Text style={s.label}>Religion</Text>
           <ChoiceChips items={opts(opt.religions)} value={f.religion} onChange={(v) => set('religion', v)} />
           <Field label="Home address" value={f.home_address} onChangeText={(v) => set('home_address', v)} multiline />
           <Field label="Hobbies" value={f.hobbies} onChangeText={(v) => set('hobbies', v)} placeholder="e.g. Football, reading" />
-        </Part>
-
-        {!isEdit && enrol ? (
-          <Part id="class" open={open} setOpen={setOpen} icon="school-outline" title="Class" sub={klass ? klass.label : 'Not placed yet'} done={!!caa}>
-            {enrol.has_classes ? (
-              <>
-                <Select label={`Class for ${enrol.term_label}`} value={caa} blank="Don't place in a class yet"
-                  options={(enrol.classes || []).map((c: any) => ({ value: String(c.id), label: c.label, sub: c.branch || '' }))} onChange={(v) => { dirty.current = true; setCaa(String(v)); }} />
-                <Text style={{ color: C.muted, fontSize: 13, marginBottom: 6 }}>They'll be enrolled in this class for the current term.</Text>
-              </>
-            ) : <Text style={{ color: C.muted }}>There are no classes you can place students in this term.</Text>}
-          </Part>
-        ) : null}
-
-        <Part id="contacts" open={open} setOpen={setOpen} icon="people-outline" title="Parents and guardians"
-          sub={contacts.filter((c) => c.phone_number).length ? `${contacts.filter((c) => c.phone_number).length} with a phone` : 'None yet'} done={contacts.some((c) => c.phone_number)}>
+        </Tab>
+        <Tab id="contacts" open={open} title="Contacts" note="Parents and guardians the school can reach">
           {contacts.map((c, i) => (
             <View key={i} style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 14, padding: 12, marginBottom: 10 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
@@ -226,58 +225,19 @@ export default function StudentFormScreen({ route, navigation }: any) {
           <Button kind="soft" icon="add" title={contacts.length ? 'Add another contact' : 'Add a parent or guardian'}
             onPress={() => setContacts((x) => [...x, { name: '', phone_number: '', email: '', relationship: x.length === 0 ? 'Father' : x.length === 1 ? 'Mother' : 'Guardian' }])} />
           <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 8 }}>The first contact is the main one for messages and calls.</Text>
-        </Part>
-
-        <Part id="subjects" open={open} setOpen={setOpen} icon="book-outline" title="Stream and exam subjects" sub={`${waec.length} WAEC · ${jamb.length} JAMB`} done={!!f.stream || waec.length > 0}>
-          <Text style={s.label}>Stream</Text>
-          <ChoiceChips items={opts(opt.streams)} value={f.stream} onChange={(v) => { set('stream', v); if (v) fillFromStream(v); }} />
-          {f.stream && (streamWaec[f.stream] || []).length ? (
-            <Pressable onPress={() => fillFromStream(f.stream, true)} style={{ marginBottom: 10 }}>
-              <Text style={{ color: C.brand, fontWeight: '700' }}>Reset subjects to the {f.stream} list</Text>
-            </Pressable>
-          ) : null}
-          {year && Object.keys(opt.subjects_by_year || {}).length > 1 ? <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 6 }}>Subjects offered for the {(opt.subjects_by_year[year] || {}).label || year} sitting.</Text> : null}
-          <Text style={s.label}>WAEC subjects  <Text style={{ color: tfg(waec.length > WAEC_MAX ? C.bad : C.muted) }}>{waec.length}/{WAEC_MAX}</Text></Text>
-          <ChoiceChips multi items={[...new Set([...waecList, ...waec])].map((x) => ({ value: x, label: x }))} value={waec}
-            onChange={(v: string[]) => { dirty.current = true; setWaec(v.slice(0, WAEC_MAX)); }} />
-          <Text style={s.label}>JAMB subjects  <Text style={{ color: tfg(jamb.length > JAMB_MAX ? C.bad : C.muted) }}>{jamb.length}/{JAMB_MAX}</Text></Text>
-          <ChoiceChips multi items={[...new Set([...jambList, ...jamb])].map((x) => ({ value: x, label: x }))} value={jamb}
-            onChange={(v: string[]) => { dirty.current = true; setJamb(v.slice(0, JAMB_MAX)); }} />
-        </Part>
-
-        <Part id="numbers" open={open} setOpen={setOpen} icon="keypad-outline" title="NIN and exam numbers" done={done(['nin', 'waec_reg_number', 'jamb_reg_number', 'neco_reg_number'])}>
-          <Field label="NIN" value={f.nin} onChangeText={(v) => set('nin', v)} keyboardType="number-pad" maxLength={11} placeholder="11 digits" />
-          <Field label="WAEC reg. number" value={f.waec_reg_number} onChangeText={(v) => set('waec_reg_number', v)} autoCapitalize="characters" />
-          <Field label="WAEC serial number" value={f.serial_number} onChangeText={(v) => set('serial_number', v)} autoCapitalize="characters" />
-          <Field label="WAEC e-PIN" value={f.waec_epin} onChangeText={(v) => set('waec_epin', v)} autoCapitalize="characters" />
-          <Field label="NECO reg. number" value={f.neco_reg_number} onChangeText={(v) => set('neco_reg_number', v)} autoCapitalize="characters" />
-          <Field label="NECO token / e-PIN" value={f.neco_epin} onChangeText={(v) => set('neco_epin', v)} autoCapitalize="characters" />
-          <Field label="JAMB reg. number" value={f.jamb_reg_number} onChangeText={(v) => set('jamb_reg_number', v)} autoCapitalize="characters" />
-          <Field label="JAMB profile code" value={f.jamb_profile_code} onChangeText={(v) => set('jamb_profile_code', v)} />
-        </Part>
-
-        <Part id="pastoral" open={open} setOpen={setOpen} icon="flag-outline" title="House and boarding" done={done(['house', 'boarding_status'])}>
-          <Field label="House" value={f.house} onChangeText={(v) => set('house', v)} placeholder="e.g. Blue House" maxLength={40} />
-          <Text style={s.label}>Day or boarding</Text>
-          <ChoiceChips items={[{ value: 'Day', label: 'Day' }, { value: 'Boarding', label: 'Boarding' }]} value={f.boarding_status} onChange={(v) => set('boarding_status', v)} />
-        </Part>
-
-        {d.can_medical ? (
-          <Part id="medical" open={open} setOpen={setOpen} icon="medkit-outline" title="Medical" done={done(['blood_group', 'genotype', 'allergies', 'medical_conditions'])}>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              <Select style={{ flex: 1 }} label="Blood group" value={f.blood_group} blank="Not known" options={['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((x) => ({ value: x, label: x }))} onChange={(v) => set('blood_group', v)} />
-              <Select style={{ flex: 1 }} label="Genotype" value={f.genotype} blank="Not known" options={['AA', 'AS', 'SS', 'AC', 'SC'].map((x) => ({ value: x, label: x }))} onChange={(v) => set('genotype', v)} />
-            </View>
-            <Field label="Allergies" value={f.allergies} onChangeText={(v) => set('allergies', v)} placeholder="e.g. Peanuts, penicillin" />
-            <Field label="Medical conditions" value={f.medical_conditions} onChangeText={(v) => set('medical_conditions', v)} placeholder="Separate with commas, e.g. Asthma, Sickle cell" />
-            <Field label="Disabilities" value={f.disabilities} onChangeText={(v) => set('disabilities', v)} />
-            <Field label="Medications" value={f.medications} onChangeText={(v) => set('medications', v)} />
-            <Field label="Notes" value={f.medical_notes} onChangeText={(v) => set('medical_notes', v)} multiline />
-            <Field label="What to do in an emergency" value={f.emergency_medical} onChangeText={(v) => set('emergency_medical', v)} multiline />
-          </Part>
+        </Tab>
+        {!isEdit && enrol ? (
+          <Tab id="class" open={open} title="Class" note={enrol.term_label}>
+            {enrol.has_classes ? (
+              <>
+                <Select label={`Class for ${enrol.term_label}`} value={caa} blank="Don't place in a class yet"
+                  options={(enrol.classes || []).map((c: any) => ({ value: String(c.id), label: c.label, sub: c.branch || '' }))} onChange={(v) => { dirty.current = true; setCaa(String(v)); }} />
+                <Text style={{ color: C.muted, fontSize: 13, marginBottom: 6 }}>They'll be enrolled in this class for the current term.</Text>
+              </>
+            ) : <Text style={{ color: C.muted }}>There are no classes you can place students in this term.</Text>}
+          </Tab>
         ) : null}
-
-        <Part id="aspiration" open={open} setOpen={setOpen} icon="ribbon-outline" title="University aspiration" done={done(['target_university_id', 'target_course_id', 'career_goal'])}>
+        <Tab id="aspiration" open={open} title="Aspiration" note="University, course and career goal">
           <Select label="Target university" value={f.target_university_id} blank="None" options={uniOpts}
             onChange={(v) => { set('target_university_id', v); if (v && f.target_course_id) fetchReq(String(v), f.target_course_id, false);
               if (d.urls?.recommend) api.site(d.urls.recommend, { university_id: v || '' }).then((x: any) => setRecs(x.recommendations || [])).catch(() => null); }} />
@@ -302,6 +262,8 @@ export default function StudentFormScreen({ route, navigation }: any) {
           <Select label="Second choice university" value={f.target2_university_id} blank="None" options={uniOpts} onChange={(v) => set('target2_university_id', v)} />
           <Select label="Second choice course" value={f.target2_course_id} blank="None" options={courseOpts} onChange={(v) => set('target2_course_id', v)} />
           <Field label="Career goal" value={f.career_goal} onChangeText={(v) => set('career_goal', v)} placeholder="e.g. Medical doctor" />
+        </Tab>
+        <Tab id="admission" open={open} title="Admission" note="Admission offers and scholarships">
           <Text style={s.label}>Admission status</Text>
           <ChoiceChips items={opts(opt.admission_statuses)} value={f.admission_status} onChange={(v) => set('admission_status', v)} />
           {['Offered', 'Admitted'].includes(f.admission_status) || f.admitted_university_id ? (
@@ -310,9 +272,7 @@ export default function StudentFormScreen({ route, navigation }: any) {
               <Select label="Admitted to (course)" value={f.admitted_course_id} blank="None" options={courseOpts} onChange={(v) => set('admitted_course_id', v)} />
             </>
           ) : null}
-        </Part>
-
-        <Part id="scholarships" open={open} setOpen={setOpen} icon="trophy-outline" title="Scholarships" sub={schol.filter((x) => x.name).length ? `${schol.filter((x) => x.name).length}` : 'None'} done={schol.some((x) => x.name)}>
+          <Text style={[s.label, { marginTop: 10 }]}>Scholarships</Text>
           {schol.map((x, i) => (
             <View key={i} style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 14, padding: 12, marginBottom: 10 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
@@ -326,7 +286,71 @@ export default function StudentFormScreen({ route, navigation }: any) {
             </View>
           ))}
           <Button kind="soft" icon="add" title="Add a scholarship" onPress={() => setSchol((l) => [...l, { name: '', provider: '', amount: '', status: '' }])} />
-        </Part>
+        </Tab>
+        <Tab id="identity" open={open} title="Identity" note="Photo, NIN, house and exam numbers">
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
+          <View style={{ width: 78, height: 96, borderRadius: 14, backgroundColor: tbg('#eef2ff'), overflow: 'hidden', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
+            {photo.uri ? <Image source={{ uri: photo.uri }} style={{ width: 78, height: 96 }} />
+              : photo.keep && !photo.removed && d.student?.id ? <Image source={authImage(`/staff/students/${d.student.id}/photo?v=${encodeURIComponent(photo.keep)}`)} style={{ width: 78, height: 96 }} />
+              : <Text style={{ fontFamily: F.head, fontSize: 24, color: C.brand }}>{initialsOf(name || '?')}</Text>}
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15 }}>Passport photo</Text>
+            <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>Used on ID cards and report cards</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              <Small icon="camera-outline" label="Take" onPress={() => pickPhoto(true)} />
+              <Small icon="image-outline" label="Choose" onPress={() => pickPhoto(false)} />
+              {photo.data || (photo.keep && !photo.removed) ? <Small icon="trash-outline" label="Remove" danger onPress={() => { dirty.current = true; setPhoto((p) => ({ keep: p.keep, removed: true })); }} /> : null}
+            </View>
+          </View>
+        </View>
+
+          <Field label="NIN" value={f.nin} onChangeText={(v) => set('nin', v)} keyboardType="number-pad" maxLength={11} placeholder="11 digits" />
+          <Field label="WAEC reg. number" value={f.waec_reg_number} onChangeText={(v) => set('waec_reg_number', v)} autoCapitalize="characters" />
+          <Field label="WAEC serial number" value={f.serial_number} onChangeText={(v) => set('serial_number', v)} autoCapitalize="characters" />
+          <Field label="WAEC e-PIN" value={f.waec_epin} onChangeText={(v) => set('waec_epin', v)} autoCapitalize="characters" />
+          <Field label="NECO reg. number" value={f.neco_reg_number} onChangeText={(v) => set('neco_reg_number', v)} autoCapitalize="characters" />
+          <Field label="NECO token / e-PIN" value={f.neco_epin} onChangeText={(v) => set('neco_epin', v)} autoCapitalize="characters" />
+          <Field label="JAMB reg. number" value={f.jamb_reg_number} onChangeText={(v) => set('jamb_reg_number', v)} autoCapitalize="characters" />
+          <Field label="JAMB profile code" value={f.jamb_profile_code} onChangeText={(v) => set('jamb_profile_code', v)} />
+          <Field label="House" value={f.house} onChangeText={(v) => set('house', v)} placeholder="e.g. Blue House" maxLength={40} />
+          <Text style={s.label}>Day or boarding</Text>
+          <ChoiceChips items={[{ value: 'Day', label: 'Day' }, { value: 'Boarding', label: 'Boarding' }]} value={f.boarding_status} onChange={(v) => set('boarding_status', v)} />
+        </Tab>
+        {d.can_medical ? (
+          <Tab id="medical" open={open} title="Medical" note="Confidential: only staff allowed to see medical details">
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <Select style={{ flex: 1 }} label="Blood group" value={f.blood_group} blank="Not known" options={['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((x) => ({ value: x, label: x }))} onChange={(v) => set('blood_group', v)} />
+              <Select style={{ flex: 1 }} label="Genotype" value={f.genotype} blank="Not known" options={['AA', 'AS', 'SS', 'AC', 'SC'].map((x) => ({ value: x, label: x }))} onChange={(v) => set('genotype', v)} />
+            </View>
+            <Field label="Allergies" value={f.allergies} onChangeText={(v) => set('allergies', v)} placeholder="e.g. Peanuts, penicillin" />
+            <Field label="Medical conditions" value={f.medical_conditions} onChangeText={(v) => set('medical_conditions', v)} placeholder="Separate with commas, e.g. Asthma, Sickle cell" />
+            <Field label="Disabilities" value={f.disabilities} onChangeText={(v) => set('disabilities', v)} />
+            <Field label="Medications" value={f.medications} onChangeText={(v) => set('medications', v)} />
+            <Field label="Notes" value={f.medical_notes} onChangeText={(v) => set('medical_notes', v)} multiline />
+            <Field label="What to do in an emergency" value={f.emergency_medical} onChangeText={(v) => set('emergency_medical', v)} multiline />
+          </Tab>
+        ) : null}
+        <Tab id="subjects" open={open} title="Exam subjects" note="WAEC and JAMB registration subjects">
+          {f.stream ? <Text style={{ color: C.muted, fontSize: 13, marginBottom: 8 }}>Stream: <Text style={{ fontFamily: F.bold, color: C.ink }}>{f.stream}</Text> (change it under Personal)</Text>
+            : <Text style={{ color: C.muted, fontSize: 13, marginBottom: 8 }}>Choose a stream under Personal to fill these in for you.</Text>}
+          {f.stream && (streamWaec[f.stream] || []).length ? (
+            <Pressable onPress={() => fillFromStream(f.stream, true)} style={{ marginBottom: 10 }}>
+              <Text style={{ color: C.brand, fontWeight: '700' }}>Reset subjects to the {f.stream} list</Text>
+            </Pressable>
+          ) : null}
+          {year && Object.keys(opt.subjects_by_year || {}).length > 1 ? <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 6 }}>Subjects offered for the {(opt.subjects_by_year[year] || {}).label || year} sitting.</Text> : null}
+          <Text style={s.label}>WAEC subjects  <Text style={{ color: tfg(waec.length > WAEC_MAX ? C.bad : C.muted) }}>{waec.length}/{WAEC_MAX}</Text></Text>
+          <ChoiceChips multi items={[...new Set([...waecList, ...waec])].map((x) => ({ value: x, label: x }))} value={waec}
+            onChange={(v: string[]) => { dirty.current = true; setWaec(v.slice(0, WAEC_MAX)); }} />
+          <Text style={s.label}>JAMB subjects  <Text style={{ color: tfg(jamb.length > JAMB_MAX ? C.bad : C.muted) }}>{jamb.length}/{JAMB_MAX}</Text></Text>
+          <ChoiceChips multi items={[...new Set([...jambList, ...jamb])].map((x) => ({ value: x, label: x }))} value={jamb}
+            onChange={(v: string[]) => { dirty.current = true; setJamb(v.slice(0, JAMB_MAX)); }} />
+        </Tab>
+        <View style={{ flexDirection: 'row', gap: 10, marginTop: 4 }}>
+          {prevTab ? <Button kind="ghost" icon="chevron-back" title={prevTab.label} onPress={() => go(prevTab.key)} style={{ flex: 1 }} /> : <View style={{ flex: 1 }} />}
+          {nextTab ? <Button kind="soft" iconRight="chevron-forward" title={nextTab.label} onPress={() => go(nextTab.key)} style={{ flex: 1 }} /> : <View style={{ flex: 1 }} />}
+        </View>
       </ScrollView>
       <SaveBar text={name || (isEdit ? 'Edit student' : 'New student')} sub={isEdit ? d.student?.student_id : klass ? `Into ${klass.label}` : 'A student ID is given on save'}>
         <Button title={isEdit ? 'Save changes' : 'Add student'} icon="checkmark" busy={busy} onPress={save} style={{ paddingHorizontal: 18 }} />
@@ -335,25 +359,17 @@ export default function StudentFormScreen({ route, navigation }: any) {
   );
 }
 
-/** A collapsible form section; one is open at a time. */
-function Part({ id, open, setOpen, icon, title, sub, done, children }:
-  { id: string; open: string; setOpen: (v: string) => void; icon: IconName; title: string; sub?: string; done?: boolean; children: React.ReactNode }) {
-  const on = open === id;
+/** One tab's content: a heading line and a card. Only the open tab shows. */
+function Tab({ id, open, title, note, children }: { id: string; open: string; title: string; note?: string; children: React.ReactNode }) {
+  if (open !== id) return null;
   return (
-    <View style={[s.card, { marginBottom: 10, paddingVertical: on ? 16 : 14 }]}>
-      <Pressable onPress={() => setOpen(on ? '' : id)} accessibilityRole="button" accessibilityState={{ expanded: on }}
-        style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <View style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: tbg(done ? '#dcfce7' : '#eef2ff'), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-          <Icon name={done ? 'checkmark' : icon} size={18} color={tfg(done ? '#15803d' : C.brand)} />
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15.5 }}>{title}</Text>
-          {sub && !on ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{sub}</Text> : null}
-        </View>
-        <Icon name={on ? 'chevron-up' : 'chevron-down'} size={18} color={C.muted} />
-      </Pressable>
-      {on ? <View style={{ marginTop: 14 }}>{children}</View> : null}
-    </View>
+    <>
+      <View style={{ marginHorizontal: 4, marginBottom: 10 }}>
+        <Text style={{ fontFamily: F.headSemi, fontSize: 19, color: C.ink }}>{title}</Text>
+        {note ? <Text style={{ color: C.muted, fontSize: 13 }}>{note}</Text> : null}
+      </View>
+      <View style={[LIFT, { backgroundColor: C.card, borderRadius: 22, padding: 16, marginBottom: 14 }]}>{children}</View>
+    </>
   );
 }
 

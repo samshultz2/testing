@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 import { act, canWrite, fmtNum, tone, useSite } from '../../site';
-import { ActionMenu, Blank, Head, PageView, SaveBar, Search, Seg, TermClass, Tiles, toneColor, useNotice } from '../../kit';
-import { Avatar, Button, C, Card, Icon, Text } from '../../ui';
+import { ActionMenu, Blank, Head, PageView, Ring, SaveBar, Search, Seg, TermClass, toneColor, useNotice } from '../../kit';
+import { Avatar, Button, C, F, Hero, Icon, Text } from '../../ui';
+import { LIFT } from '../comms/NoticeCard';
 import { Flow, ordinal, subLine } from './common';
 import { tbg, tfg, tbd } from '../../theme';
 
@@ -71,20 +72,31 @@ export default function CommentsScreen({ navigation, route }: any) {
           <Flow d={d} current="comments" navigation={navigation} />
           {d.has_students ? (
             <>
-              <Tiles items={[
-                { label: 'Form teacher', value: `${tDone}/${n}`, sub: tDone === n ? 'All written' : `${n - tDone} to write`, tone: tDone === n ? 'good' : '' },
-                { label: 'Principal', value: `${pDone}/${n}`, sub: pDone === n ? 'All written' : `${n - pDone} to write`, tone: pDone === n ? 'good' : '' },
-              ]} />
+              <Hero compact>
+                <Text style={{ color: 'rgba(255,255,255,0.7)', fontFamily: F.semi, fontSize: 13 }}>Comments written</Text>
+                <View style={{ flexDirection: 'row', marginTop: 12 }}>
+                  {[[tDone, 'Form teacher'], [pDone, 'Principal']].map(([x, l]) => (
+                    <View key={String(l)} style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
+                      <Ring value={n ? (Number(x) / n) * 100 : 0} dark size={64} />
+                      <View style={{ marginLeft: 10, flex: 1 }}>
+                        <Text style={{ fontFamily: F.head, color: '#fff', fontSize: 20 }}>{x}<Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.65)' }}>/{n}</Text></Text>
+                        <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12.5 }} numberOfLines={1}>{l}</Text>
+                        <Text style={{ color: Number(x) === n ? '#86efac' : 'rgba(255,255,255,0.6)', fontSize: 12 }} numberOfLines={1}>{Number(x) === n ? 'All written' : `${n - Number(x)} to write`}</Text>
+                      </View>
+                    </View>
+                  ))}
+                </View>
+              </Hero>
               <Search value={q} onChange={setQ} placeholder="Find a student" />
               <Seg value={show} onChange={setShow} options={[{ value: 'all', label: 'All', count: n }, { value: 't', label: 'No teacher', count: n - savedT }, { value: 'p', label: 'No principal', count: n - savedP }]} />
               {list.map((s: any) => {
                 const sug = suggestFor(s.average);
                 return (
-                  <Card key={s.id}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
+                  <View key={s.id} style={[LIFT, { backgroundColor: C.card, borderRadius: 22, padding: 16, marginBottom: 12 }]}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
                       <Avatar name={s.full_name} size={38} />
                       <View style={{ flex: 1, marginLeft: 10 }}>
-                        <Text style={{ fontWeight: '700', color: C.ink }}>{s.full_name}</Text>
+                        <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }}>{s.full_name}</Text>
                         <Text style={{ fontSize: 12.5, color: C.muted }}>
                           {s.average != null ? <>Average <Text style={{ fontWeight: '700', color: tfg(toneColor(tone(s.average, pm))) }}>{fmtNum(s.average)}</Text>{s.position ? ` · ${ordinal(s.position)} in class` : ''}</> : 'No results worked out yet'}</Text>
                       </View>
@@ -94,10 +106,10 @@ export default function CommentsScreen({ navigation, route }: any) {
                       const k = w + '_' + s.id; const v = vals[k] ?? '';
                       return (
                         <View key={w} style={{ marginBottom: 8 }}>
-                          <Text style={{ fontSize: 13, fontWeight: '600', color: C.slate, marginBottom: 5 }}>{lbl}</Text>
+                          <Text style={{ fontSize: 12.5, fontFamily: F.bold, color: C.muted, marginBottom: 6 }}>{lbl}</Text>
                           <TextInput value={v} onChangeText={(x) => setV(k, x)} multiline editable={canWrite(d, 'scores_enter')}
                             placeholder={sug ? `e.g. ${sug}` : 'Write a comment…'} placeholderTextColor={C.faint} accessibilityLabel={`${lbl} comment for ${s.full_name}`}
-                            style={{ minHeight: 56, borderWidth: 1.5, borderColor: C.line, borderRadius: 12, padding: 10, fontSize: 15, color: C.ink, textAlignVertical: 'top', backgroundColor: tbg('#f8fafc') }} />
+                            style={{ minHeight: 60, borderRadius: 16, padding: 12, fontSize: 15, color: C.ink, textAlignVertical: 'top', backgroundColor: C.bg }} />
                           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
                             {sug && !v.trim() ? <Chip text="Use suggestion" icon onPress={() => setV(k, sug)} /> : null}
                             {w === 't' ? EXTRAS.slice(0, 3).map((x) => <Chip key={x} text={'+ ' + x.replace(/\.$/, '')} onPress={() => append(k, x)} />) : null}
@@ -105,7 +117,7 @@ export default function CommentsScreen({ navigation, route }: any) {
                         </View>
                       );
                     })}
-                  </Card>
+                  </View>
                 );
               })}
               {!list.length ? <Text style={{ color: C.muted, textAlign: 'center', padding: 16 }}>{show === 'all' ? 'No students match.' : 'Nothing missing here — well done.'}</Text> : null}

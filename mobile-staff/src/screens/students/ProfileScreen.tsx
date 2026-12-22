@@ -8,7 +8,7 @@ import { api } from '../../api';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, openUrl } from '../../site';
 import { ActionMenu, Banner, Search, Seg, Select, Sheet } from '../../kit';
-import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Screen, Text } from '../../ui';
+import { Button, C, ErrorBox, F, Field, Hero, Icon, IconName, Loading, s, Screen, Text } from '../../ui';
 import { DateParts, Block, Chip, InfoLine, StudentPhoto } from './common';
 import { tbg, tfg, tbd } from '../../theme';
 import { isOfflineErr, keepProfile, offlineProfile } from '../../offline/students';
@@ -119,46 +119,48 @@ export default function StudentProfileScreen({ route, navigation }: any) {
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
       <Screen refreshing={loading} onRefresh={load}>
-        {/* Header: soft wash, round photo, name, then a row of action buttons */}
-        <LinearGradient colors={[tbg('#e8e6ff'), C.bg]} style={{ marginHorizontal: -16, marginTop: -16, paddingTop: 22, paddingHorizontal: 16, alignItems: 'center' }}>
-          <View style={{ padding: 4, borderRadius: 60, backgroundColor: C.card, ...LIFT }}>
-            <StudentPhoto id={st.id} photo={st.photo_url} name={st.full_name} gender={st.gender} size={96} />
+        {/* Header: the dark Midnight card with photo, name, tags and actions */}
+        <Hero>
+          <View style={{ alignItems: 'center' }}>
+          <View style={{ padding: 3, borderRadius: 60, backgroundColor: 'rgba(255,255,255,0.18)' }}>
+            <StudentPhoto id={st.id} photo={st.photo_url} name={st.full_name} gender={st.gender} size={92} />
           </View>
-          <Text style={{ fontFamily: F.head, fontSize: 23, color: C.ink, marginTop: 12, textAlign: 'center', letterSpacing: -0.3 }} selectable>{st.full_name}</Text>
-          <Text style={{ color: C.muted, marginTop: 3, fontSize: 14 }} selectable>{[curClass || 'No class', st.student_id].filter(Boolean).join('  ·  ')}</Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 10 }}>
-            {st.is_graduated ? <Chip text={`Graduate${st.graduated_on ? ' · ' + st.graduated_on : ''}`} icon="school" tint="amber" /> : null}
-            {st.gender ? <Chip text={st.gender} icon={st.gender === 'Male' ? 'male' : 'female'} tint={st.gender === 'Male' ? 'sky' : 'rose'} /> : null}
-            {st.age != null ? <Chip text={`${st.age} yrs`} icon="gift-outline" /> : null}
-            {st.stream ? <Chip text={st.stream} icon="cube-outline" /> : null}
-            {st.house ? <Chip text={st.house} icon="flag-outline" /> : null}
-            {st.boarding_status ? <Chip text={st.boarding_status} icon="bed-outline" /> : null}
+          <Text style={{ fontFamily: F.head, fontSize: 23, color: '#fff', marginTop: 12, textAlign: 'center', letterSpacing: -0.3 }} selectable>{st.full_name}</Text>
+          <Text style={{ color: 'rgba(255,255,255,0.72)', marginTop: 3, fontSize: 14 }} selectable>{[curClass || 'No class', st.student_id].filter(Boolean).join('  ·  ')}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 12 }}>
+            {st.is_graduated ? <Glass text={`Graduate${st.graduated_on ? ' · ' + st.graduated_on : ''}`} icon="school" /> : null}
+            {st.gender ? <Glass text={st.gender} icon={st.gender === 'Male' ? 'male' : 'female'} /> : null}
+            {st.age != null ? <Glass text={`${st.age} yrs`} icon="gift-outline" /> : null}
+            {st.stream ? <Glass text={st.stream} icon="cube-outline" /> : null}
+            {st.house ? <Glass text={st.house} icon="flag-outline" /> : null}
+            {st.boarding_status ? <Glass text={st.boarding_status} icon="bed-outline" /> : null}
           </View>
-        </LinearGradient>
-        <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 10, marginTop: 14, marginBottom: 16 }}>
-          {primary?.phone_number
-            ? <Quick icon="call" label="Call" onPress={() => ring(primary)} tone="green" />
-            : <Quick icon="people-outline" label="Contacts" onPress={() => setTab('contacts')} />}
-          <Quick icon="document-text-outline" label="Report" onPress={() => openUrl(navigation, urls.report_card, 'Report card')} />
-          <Quick icon="bar-chart-outline" label="Exams" onPress={() => setTab('exams')} />
-          {canEdit ? <Quick icon="create-outline" label="Edit" onPress={() => navigation.push('StudentForm', { url: urls.edit })} /> : null}
-          <View style={{ alignItems: 'center', width: 62 }}>
-            <ActionMenu title="More" buttonStyle={{ width: 54, height: 54, borderRadius: 18, ...LIFT }} items={[
-                urls.id_card && { icon: 'card-outline', label: 'ID card (PDF)', onPress: () => download(urls.id_card, 'ID card') },
-                urls.exam_report && { icon: 'document-outline', label: 'Exam report', onPress: () => openUrl(navigation, urls.exam_report, 'Exam report') },
-                urls.predictions && { icon: 'trending-up-outline', label: 'Predictions', onPress: () => openUrl(navigation, urls.predictions, 'Predictions') },
-                att?.url && { icon: 'calendar-outline', label: 'Attendance record', onPress: () => openUrl(navigation, att.url, 'Attendance') },
-                canEdit && urls.graduate && { icon: st.is_graduated ? 'arrow-undo-outline' : 'school-outline', label: st.is_graduated ? 'Undo graduation' : 'Mark as graduate', onPress: graduate },
-              ]} />
-            <Text style={{ fontSize: 12, color: C.muted, marginTop: 6, fontFamily: F.medium }}>More</Text>
+          <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 8, marginTop: 14 }}>
+            {primary?.phone_number
+              ? <Quick icon="call" label="Call" onPress={() => ring(primary)} tone="green" />
+              : <Quick icon="people-outline" label="Contacts" onPress={() => setTab('contacts')} />}
+            <Quick icon="document-text-outline" label="Report" onPress={() => openUrl(navigation, urls.report_card, 'Report card')} />
+            <Quick icon="bar-chart-outline" label="Exams" onPress={() => setTab('exams')} />
+            {canEdit ? <Quick icon="create-outline" label="Edit" onPress={() => navigation.push('StudentForm', { url: urls.edit })} /> : null}
+            <View style={{ alignItems: 'center', width: 62 }}>
+              <ActionMenu title="More" buttonStyle={{ width: 50, height: 50, borderRadius: 17, backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.16)' }} iconColor="#fff" items={[
+                  urls.id_card && { icon: 'card-outline', label: 'ID card (PDF)', onPress: () => download(urls.id_card, 'ID card') },
+                  urls.exam_report && { icon: 'document-outline', label: 'Exam report', onPress: () => openUrl(navigation, urls.exam_report, 'Exam report') },
+                  urls.predictions && { icon: 'trending-up-outline', label: 'Predictions', onPress: () => openUrl(navigation, urls.predictions, 'Predictions') },
+                  att?.url && { icon: 'calendar-outline', label: 'Attendance record', onPress: () => openUrl(navigation, att.url, 'Attendance') },
+                  canEdit && urls.graduate && { icon: st.is_graduated ? 'arrow-undo-outline' : 'school-outline', label: st.is_graduated ? 'Undo graduation' : 'Mark as graduate', onPress: graduate },
+                ]} />
+              <Text style={{ fontSize: 12, color: 'rgba(255,255,255,0.75)', marginTop: 6, fontFamily: F.medium }}>More</Text>
+            </View>
           </View>
-        </View>
+          </View>
+        </Hero>
         {msg ? <Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /> : null}
         {d.offline && !(d._early && loading) ? <Banner tone="info" text={d.basic ? 'No connection: showing the basics saved on this phone. Open this profile once online to keep all of it.'
           : `No connection: showing the copy saved on this phone ${new Date(d.offline_at).toLocaleDateString()}. Changes need the internet.`} /> : null}
 
         {/* Quick facts: one strip, tap a number to jump to it */}
-        <View style={[s.card, { flexDirection: 'row', padding: 0, paddingVertical: 14, marginBottom: 14 }]}>
+        <View style={[{ backgroundColor: C.card, borderRadius: 22, flexDirection: 'row', paddingVertical: 16, marginBottom: 14 }, LIFT]}>
           {stats.slice(0, 4).map((t, i) => (
             <Pressable key={i} onPress={t.go} accessibilityLabel={`${t.label}: ${t.value}, ${t.sub}`}
               style={{ flex: 1, alignItems: 'center', paddingHorizontal: 4, borderLeftWidth: i ? 1 : 0, borderLeftColor: C.line }}>
@@ -410,11 +412,21 @@ function Quick({ icon, label, onPress, tone }: { icon: IconName; label: string; 
   const green = tone === 'green';
   return (
     <Pressable onPress={onPress} accessibilityLabel={label} style={({ pressed }) => [{ alignItems: 'center', width: 62 }, pressed && { opacity: 0.7 }]}>
-      <View style={{ width: 54, height: 54, borderRadius: 18, backgroundColor: green ? tbg('#16a34a') : C.card, alignItems: 'center', justifyContent: 'center', ...LIFT }}>
-        <Icon name={icon} size={22} color={green ? '#fff' : C.brand} />
+      <View style={{ width: 50, height: 50, borderRadius: 17, alignItems: 'center', justifyContent: 'center',
+        backgroundColor: green ? '#22c55e' : 'rgba(255,255,255,0.12)', borderWidth: green ? 0 : 1, borderColor: 'rgba(255,255,255,0.16)' }}>
+        <Icon name={icon} size={21} color="#fff" />
       </View>
-      <Text style={{ fontSize: 12, color: C.muted, marginTop: 6, fontFamily: F.medium }}>{label}</Text>
+      <Text style={{ fontSize: 12, color: 'rgba(255,255,255,0.75)', marginTop: 6, fontFamily: F.medium }}>{label}</Text>
     </Pressable>
+  );
+}
+/** A see-through tag on the dark header. */
+function Glass({ text, icon }: { text: string; icon?: IconName }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: 99, paddingHorizontal: 10, paddingVertical: 5, marginHorizontal: 3, marginBottom: 6 }}>
+      {icon ? <Icon name={icon} size={13} color="rgba(255,255,255,0.85)" style={{ marginRight: 4 }} /> : null}
+      <Text style={{ color: '#fff', fontSize: 12.5, fontFamily: F.semi }} numberOfLines={1}>{text}</Text>
+    </View>
   );
 }
 function Round({ icon, label, onPress, green }: { icon: IconName; label: string; onPress: () => void; green?: boolean }) {

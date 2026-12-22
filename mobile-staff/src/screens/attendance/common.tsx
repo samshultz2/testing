@@ -5,7 +5,8 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { api, prefs } from '../../api';
 import { queryOf } from '../../site';
 import { getMeta, localToday } from '../../offline/attendance';
-import { C, F, Icon, IconName, s, Text } from '../../ui';
+import { C, F, Hero, Icon, IconName, s, Text } from '../../ui';
+import { Ring } from '../../kit';
 import { tbg, tfg, tbd } from '../../theme';
 
 /** Screen params, plus the query of a website link it was opened from
@@ -306,20 +307,40 @@ export function Spread({ dist, total, active, onPick }: { dist: Record<string, n
 /** Small hero block: ring of a % on the left, title and lines on the right. */
 export function AttHero({ pct, ringLabel, kicker, title, children, warn }:
   { pct: number; ringLabel: string; kicker?: string; title: string; children?: React.ReactNode; warn?: boolean }) {
-  const c = pctColor(pct);
   return (
-    <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }, warn && { borderWidth: 1, borderColor: tbd('#fecaca') }]}>
-      <View style={{ width: 86, height: 86, borderRadius: 43, borderWidth: 8, borderColor: tbd(c + '40'), alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
-        <View style={{ position: 'absolute', top: -8, left: -8, right: -8, bottom: -8, borderRadius: 60, borderWidth: 8, borderColor: tbd(c),
-          borderLeftColor: tbd(pct > 75 ? c : 'transparent'), borderBottomColor: tbd(pct > 50 ? c : 'transparent'), borderRightColor: tbd(pct > 25 ? c : 'transparent'),
-          transform: [{ rotate: '45deg' }] }} />
-        <Text style={{ fontFamily: F.head, fontSize: 17, color: C.ink }}>{Math.round(pct)}%</Text>
-        <Text style={{ fontSize: 10, color: C.muted }}>{ringLabel}</Text>
+    <Hero compact>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <View style={{ flex: 1, paddingRight: 12 }}>
+          {kicker ? <Text style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.7)', fontFamily: F.semi }}>{kicker}</Text> : null}
+          <Text style={{ fontFamily: F.head, fontSize: 21, color: '#fff', marginTop: 2 }}>{title}</Text>
+          {warn ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', backgroundColor: 'rgba(248,113,113,0.2)', borderRadius: 99, paddingHorizontal: 9, paddingVertical: 3, marginTop: 6 }}>
+              <Icon name="alert-circle" size={13} color="#fca5a5" style={{ marginRight: 4 }} />
+              <Text style={{ color: '#fecaca', fontSize: 12, fontFamily: F.semi }}>Below target</Text>
+            </View>
+          ) : null}
+        </View>
+        <View style={{ alignItems: 'center' }}>
+          <Ring value={pct} dark size={84} />
+          <Text style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.7)', marginTop: 4 }}>{ringLabel}</Text>
+        </View>
       </View>
-      <View style={{ flex: 1 }}>
-        {kicker ? <Text style={{ fontSize: 12, color: C.muted, fontWeight: '700' }}>{kicker}</Text> : null}
-        <Text style={{ fontFamily: F.head, fontSize: 18, color: C.ink, marginTop: 1 }}>{title}</Text>
-        {children}
+      {children}
+    </Hero>
+  );
+}
+
+/** A thin bar for use on the dark header. */
+export function HeroBar({ label, value, max }: { label: string; value: number; max: number }) {
+  const w = max ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
+  return (
+    <View style={{ marginTop: 10 }}>
+      <View style={{ flexDirection: 'row' }}>
+        <Text style={{ flex: 1, color: 'rgba(255,255,255,0.75)', fontSize: 12.5 }}>{label}</Text>
+        <Text style={{ color: '#fff', fontSize: 12.5, fontFamily: F.bold }}>{value}/{max}</Text>
+      </View>
+      <View style={{ height: 6, borderRadius: 9, backgroundColor: 'rgba(255,255,255,0.12)', marginTop: 4, overflow: 'hidden' }}>
+        <View style={{ width: `${w}%`, height: '100%', borderRadius: 9, backgroundColor: '#a5b4fc' }} />
       </View>
     </View>
   );

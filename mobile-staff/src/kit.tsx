@@ -170,9 +170,9 @@ export function Ring({ value, label, size = 92, dark }: { value: number; label?:
   return (
     <View style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 8, borderColor: dark ? 'rgba(255,255,255,0.12)' : tbd(c + '33'),
       alignItems: 'center', justifyContent: 'center' }}>
-      <View style={{ position: 'absolute', top: -8, left: -8, right: -8, bottom: -8, borderRadius: size, borderWidth: 8,
+      {p > 0 ? <View style={{ position: 'absolute', top: -8, left: -8, right: -8, bottom: -8, borderRadius: size, borderWidth: 8,
         borderColor: dark ? c : tbd(c), borderLeftColor: p > 75 ? (dark ? c : tbd(c)) : 'transparent', borderBottomColor: p > 50 ? (dark ? c : tbd(c)) : 'transparent',
-        borderRightColor: p > 25 ? (dark ? c : tbd(c)) : 'transparent', transform: [{ rotate: '45deg' }] }} />
+        borderRightColor: p > 25 ? (dark ? c : tbd(c)) : 'transparent', transform: [{ rotate: '45deg' }] }} /> : null}
       <Text style={{ fontFamily: F.head, fontSize: 20, color: dark ? '#fff' : C.ink }}>{p}%</Text>
       {label ? <Text style={{ fontSize: 11, color: dark ? 'rgba(255,255,255,0.65)' : C.muted }}>{label}</Text> : null}
     </View>
@@ -215,7 +215,7 @@ export function useNotice() {
 export type MenuItem = { icon: IconName; label: string; onPress: () => void; danger?: boolean } | { heading: string } | false | null | undefined;
 
 /** "⋯" button that opens a sheet of actions (headings group them). */
-export function ActionMenu({ items, title = 'Actions', buttonStyle }: { items: MenuItem[]; title?: string; buttonStyle?: any }) {
+export function ActionMenu({ items, title = 'Actions', buttonStyle, iconColor }: { items: MenuItem[]; title?: string; buttonStyle?: any; iconColor?: string }) {
   const [open, setOpen] = useState(false);
   const list = items.filter(Boolean) as any[];
   if (!list.some((x) => !x.heading)) return null;
@@ -224,7 +224,7 @@ export function ActionMenu({ items, title = 'Actions', buttonStyle }: { items: M
       <Pressable onPress={() => setOpen(true)} hitSlop={8} accessibilityLabel={title}
         style={[{ width: 40, height: 40, borderRadius: 12, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center',
           shadowColor: '#0f172a', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 1 }, buttonStyle]}>
-        <Icon name="ellipsis-horizontal" size={20} color={C.slate} />
+        <Icon name="ellipsis-horizontal" size={20} color={iconColor || C.slate} />
       </Pressable>
       <Sheet open={open} title={title} onClose={() => setOpen(false)}>
         {list.map((it, i) => it.heading ? (
