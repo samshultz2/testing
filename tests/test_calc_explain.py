@@ -253,3 +253,20 @@ def test_small_run_goes_straight_to_claude(app, monkeypatch):
         assert st['stage'] == 'done' and st['done'] == 6, st['message']
         assert (st['rewritten'], st['not_calc'], st['left']) == (3, 1, 2)
         assert calc_explain.MARK in db.session.get(MockJAMBQuestion, rows['teacher']).explanation
+
+
+def test_rearranging_is_said_in_words():
+    """Say lines (e.g. making a variable the subject) render as words between
+    the maths lines; a part with only say lines and no maths is not enough."""
+    from utils.calc_explain import render
+    from utils.mathtext import question_html
+    part = {**PART, 'find': 'a', 'given': [], 'working': [
+        {'say': 'Make \\(a\\) the subject of the formula.'}, {'say': 'Subtract \\(u\\) from both sides:'},
+        'v - u = at', {'say': 'Divide both sides by \\(t\\):'}, 'a = \\frac{v - u}{t}',
+        {'say': 'Substitute the given values:'}, 'a = \\frac{13 - 5}{4}', 'a = \\frac{8}{4}', 'a = 2\\ \\text{m/s}^{2}']}
+    t = render({'calculation': True, 'reached': True, 'parts': [part], 'answer_text': '2 m/s²'})
+    assert '[b]Solution:[/b][br]Make \\(a\\) the subject of the formula.[br]Subtract \\(u\\) from both sides:[br]\\(v - u = at\\)' in t
+    html = str(question_html(t))
+    assert '<br>Make \\(a\\) the subject of the formula.<br>' in html
+    only_words = {**part, 'working': [{'say': 'Make a the subject.'}]}
+    assert render({'parts': [only_words], 'answer_text': '2'}) == ''

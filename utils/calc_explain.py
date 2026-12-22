@@ -130,12 +130,25 @@ def instructions(subject, body):
         "{\"symbol\": \"u\", \"value\": \"5\\\\ \\\\text{m/s}\", \"note\": \"\"}. Convert units first "
         "where needed and show the converted value.\n"
         "- \"find\": the symbol of the quantity being worked out in this part (e.g. \"v\").\n"
-        "- \"working\": the lines of working, one per line: first rearrange the formula for the unknown "
-        "if needed, then substitute the values, then each arithmetic step, ending with the unknown = "
-        "the result and its unit. Show every step a student needs; don't skip steps.",
-        "Write formula, symbols, values and working lines as LaTeX WITHOUT any delimiters (no \\( \\) "
+        "- \"working\": the full working, one step per line, with NO step skipped. Each line is EITHER a "
+        "line of maths (a LaTeX string) OR a sentence saying what is done next, written as "
+        "{\"say\": \"...\"} in plain words (symbols in it inside \\\\( \\\\)). The order:\n"
+        "  1. If the unknown is not already alone on one side, SAY so before rearranging, naming it, "
+        "e.g. {\"say\": \"Make \\\\(a\\\\) the subject of the formula.\"}. Then rearrange ONE operation at a "
+        "time, each with its own say line first (e.g. {\"say\": \"Subtract \\\\(u\\\\) from both sides:\"}, "
+        "\"v - u = at\", {\"say\": \"Divide both sides by \\\\(t\\\\):\"}, \"a = \\\\frac{v - u}{t}\"). Never jump "
+        "from the formula to the rearranged form in one line.\n"
+        "  2. SAY that the values are put in ({\"say\": \"Substitute the given values:\"}), then the line "
+        "with the numbers in place.\n"
+        "  3. Each arithmetic step on its own line (one operation at a time: multiply, then add, and so "
+        "on), with a say line wherever the step isn't obvious (e.g. squaring, taking a square root, "
+        "converting units, cancelling).\n"
+        "  4. End with the unknown = the result and its unit.\n"
+        "Write for a student seeing this for the first time: nothing should appear without the line "
+        "before it explaining how it came about.",
+        "Write formula, symbols, values and the maths lines of the working as LaTeX WITHOUT any delimiters (no \\( \\) "
         "and no $): e.g. \"v = u + at\", \"\\\\frac{1}{2}mv^{2}\", \"9.8\\\\ \\\\text{m/s}^{2}\". Use "
-        "\\\\times for multiplication. Meanings and notes are plain words.",
+        "\\\\times for multiplication. Meanings, notes and say lines are plain words.",
         "\"answer_text\": the final answer itself as the student would see it among the options (e.g. "
         "\"13 m/s\"), LaTeX allowed inside \\\\( \\\\). \"mistake\": optionally one short sentence on the "
         "slip behind the most tempting wrong option, by its value, else \"\".",
@@ -143,7 +156,8 @@ def instructions(subject, body):
         "\"option C\", \"(b)\") anywhere.",
         "For a question that is NOT a calculation, set \"calculation\" to false and leave \"parts\" empty.",
         'Reply with ONLY one JSON object: {"id": <id>, "calculation": true or false, "reached": true or false, '
-        '"parts": [{"name": "", "formula": "", "where": [], "given": [], "find": "", "working": []}], '
+        '"parts": [{"name": "", "formula": "", "where": [], "given": [], "find": "", '
+        '"working": [{"say": ""}, "<maths>", ...]}], '
         '"answer_text": "", "mistake": ""}',
     ])
 
@@ -215,11 +229,22 @@ def _m(s):
     return f'\\({t}\\)' if t else ''
 
 
+def _line(w):
+    """A working line: a sentence ({"say": ...}, shown in words, maths inside
+    \\( \\) kept) or a line of maths."""
+    if isinstance(w, dict):
+        t = str(w.get('say') or '').replace('\n', ' ')
+        t = _MARKS.sub('', t).strip()
+        return t
+    return _m(w)
+
+
 def render(r):
     """The explanation text in the bank's marks ([b], [ul][*], [br], \\( \\)),
     or '' when the reply can't fill the layout."""
     parts = [p for p in (r.get('parts') or []) if isinstance(p, dict)]
-    parts = [p for p in parts if [w for w in (p.get('working') or []) if _tex(w)] and _tex(p.get('find'))]
+    parts = [p for p in parts if [w for w in (p.get('working') or []) if not isinstance(w, dict) and _tex(w)]
+             and _tex(p.get('find'))]
     if not parts:
         return ''
     out = []
@@ -246,7 +271,8 @@ def render(r):
         if given:
             out.append('[b]Given:[/b][ul]' + ''.join(given) + '[/ul]')
         out.append(f"{MARK} {_m(p.get('find'))}")
-        lines = [_m(w) for w in p.get('working') or [] if _tex(w)]
+        lines = [_line(w) for w in p.get('working') or []]
+        lines = [x for x in lines if x]
         out.append('[b]Solution:[/b][br]' + '[br]'.join(lines))
     ans = str(r.get('answer_text') or '').strip()
     ans = _MARKS.sub('', ans)
