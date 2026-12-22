@@ -7,8 +7,15 @@
 // for a connection), and shows a notification for each new item (the first check on a phone only remembers what is there, so old
 // news isn't replayed). Tapping one opens the right screen. Only a title, a
 // short line and a screen name travel, never a password or sign-in token.
+//
+// Instant push: when the school has push set up, the phone gives the school its
+// push address (tied to this sign-in; signing out ends it) and the school sends
+// new items straight away. The phone's own checks then only keep track of what
+// it has seen, so nothing shows twice; without push they show items as before.
 import { AppState, Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
+import Constants from 'expo-constants';
+import * as Device from 'expo-device';
 import { createNavigationContainerRef } from '@react-navigation/native';
 import * as TaskManager from 'expo-task-manager';
 import * as BackgroundTask from 'expo-background-task';
@@ -20,6 +27,7 @@ export const navRef = createNavigationContainerRef<any>();
 const web = Platform.OS === 'web';
 const SEEN = 'upd_seen';
 const PREF = 'upd_on';
+const PUSH = 'upd_push';
 const TABS = new Set(['Home', 'Exams', 'Study', 'Results', 'Me']);
 const STACK = new Set(['Notices', 'Offline', 'Timetable', 'Progress', 'Challenge', 'Challenges', 'Plan']);
 
@@ -63,6 +71,7 @@ export async function checkUpdates(background = false) {
     if (!fresh.length) return;
     await vault.set(SEEN, [...seen, ...fresh.map((x) => x.key)].slice(-500));
     if (web || !(await updatesOn()) || !(await allowed(!background))) return;
+    if (await vault.get<boolean>(PUSH).catch(() => false)) return;   // the school sends these itself
     const show = fresh.length > 3
       ? [...fresh.slice(0, 2), { key: 'more', kind: 'more', title: `${fresh.length - 2} more updates from school`, body: 'Open the app to see them.', screen: 'Home' }]
       : fresh;
@@ -77,7 +86,7 @@ export async function checkUpdates(background = false) {
 
 /** Taps on notifications (school news and study reminders) open their screen. */
 function onTap(data: any) {
-  if (data?.screen) openScreen(String(data.screen));
+  if (data?.screen) openScreen(String(data.screen), data.params && typeof data.params === 'object' ? data.params : undefined);
   else if (data?.path === '/study') openScreen('Study');
 }
 
@@ -89,7 +98,7 @@ export function startUpdates() {
       if (resp) setTimeout(() => onTap(resp.notification.request.content.data), 700);
     }).catch(() => {});
   }
-  checkUpdates();
+  registerPush().finally(() => checkUpdates());
   startBackground();
   const a = AppState.addEventListener('change', (s) => { if (s === 'active') checkUpdates(); });
   const t = setInterval(() => { if (AppState.currentState === 'active') checkUpdates(); }, 5 * 60000);
@@ -125,4 +134,29 @@ export async function startBackground() {
 export async function stopBackground() {
   if (web) return;
   try { if (await TaskManager.isTaskRegisteredAsync(BG_TASK)) await BackgroundTask.unregisterTaskAsync(BG_TASK); } catch { /* none */ }
+}
+
+/** Give the school this phone's push address, where push is set up (the app
+ *  build has an Expo project and the school's server accepts it). Any failure
+ *  leaves the phone checking for news itself, as before. */
+export async function registerPush() {
+  if (web || !Device.isDevice) return false;
+  try {
+    if (!(await updatesOn()) || !(await allowed(true))) { await vault.set(PUSH, false); return false; }
+    const projectId = (Constants.expoConfig as any)?.extra?.eas?.projectId || (Constants as any).easConfig?.projectId;
+    if (!projectId) { await vault.set(PUSH, false); return false; }
+    const token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
+    const r: any = await api.post('/push', { token });
+    await vault.set(PUSH, !!r?.push);
+    return !!r?.push;
+  } catch {
+    await vault.set(PUSH, false).catch(() => {});
+    return false;
+  }
+}
+
+/** Turning school news off on the phone also stops the school's pushes. */
+export async function setPushOff() {
+  try { await api.post('/push', { token: '' }); } catch { /* offline: signing out ends it anyway */ }
+  await vault.set(PUSH, false).catch(() => {});
 }

@@ -62,6 +62,7 @@
       ],
       "expo-local-authentication",
       "expo-background-task"
-    ]
+    ],
+    "owner": "edusyncra-team"
   }
 }

@@ -121,3 +121,103 @@ def push_to_users(user_ids, title, body='', url=None, app=None):
 
     threading.Thread(target=_send_all, args=(msgs, _GONE.update), daemon=True, name='app-push').start()
     return len(msgs)
+
+
+# ---- the student app ------------------------------------------------------------
+# The student app's "what's new" list (routes/api_v1/updates.items_for) is
+# worked out here for each phone that has push on, about once a minute (the jobs
+# worker's tick), and anything new goes to that phone straight away. Each phone's
+# seen keys are kept in AnalyticsCache ("apppush-<sign-in id>"), so nothing is
+# sent twice; the first look at a phone only remembers, so old news isn't sent.
+# A push holds the title, a short line and the app screen to open, nothing else.
+
+SEEN_PREFIX = 'apppush-'
+SEEN_DAYS = 60
+
+
+def student_messages(token, items):
+    """Expo messages for these new items (at most two, then "N more")."""
+    show = items if len(items) <= 3 else items[:2] + [
+        {'title': '%d more updates from school' % (len(items) - 2), 'body': 'Open the app to see them.',
+         'screen': 'Home', 'params': {}}]
+    out = []
+    for x in show:
+        params = x.get('params') or {}
+        out.append({'to': token, 'title': (x.get('title') or '')[:150], 'body': (x.get('body') or '')[:400],
+                    'sound': None, 'channelId': 'school', 'priority': 'high',
+                    'data': {'screen': str(x.get('screen') or 'Home')[:40],
+                             'params': {k: v for k, v in params.items() if isinstance(v, (int, str))}}})
+    return out
+
+
+def run_student_push(app, send=True):
+    """One pass for the current school; returns the messages sent."""
+    if not _enabled(app):
+        return []
+    import json as _json
+    from datetime import timedelta
+    from flask import g, has_request_context
+    from models import db, local_now
+    from models.analytics_models import AnalyticsCache
+    from models.models_api import ApiToken
+    try:
+        toks = ApiToken.query.filter(ApiToken.kind == 'student', ApiToken.revoked_at.is_(None),
+                                     ApiToken.push_token.isnot(None)).all()
+        kept = {c.cache_key: c for c in AnalyticsCache.query.filter(
+            AnalyticsCache.cache_key.like(SEEN_PREFIX + '%')).all()}
+    except Exception:
+        db.session.rollback()
+        return []
+    live = {SEEN_PREFIX + str(t.id) for t in toks}
+    for k, row in kept.items():                       # signed out or switched off
+        if k not in live:
+            db.session.delete(row)
+    msgs = []
+    from routes.api_v1.updates import items_for
+
+    def one_pass():
+        prev_student = g.get('api_student')
+        try:
+            for t in toks:
+                st = t.student
+                if st is None or not valid_token(t.push_token) or not getattr(st, 'is_active', True):
+                    continue
+                try:
+                    items = items_for(st)
+                except Exception:
+                    db.session.rollback()
+                    continue
+                key = SEEN_PREFIX + str(t.id)
+                row = kept.get(key)
+                keys = [x['key'] for x in items]
+                if row is None:                       # first look at this phone: just remember
+                    row = AnalyticsCache(cache_key=key, cache_value=_json.dumps(keys))
+                    db.session.add(row)
+                    kept[key] = row
+                else:
+                    try:
+                        seen = _json.loads(row.cache_value) or []
+                    except ValueError:
+                        seen = []
+                    had = set(seen)
+                    fresh = [x for x in items if x['key'] not in had]
+                    if fresh:
+                        msgs.extend(student_messages(t.push_token, fresh))
+                        row.cache_value = _json.dumps((seen + [x['key'] for x in fresh])[-300:])
+                row.expires_at = local_now() + timedelta(days=SEEN_DAYS)
+        finally:
+            g.api_student = prev_student
+
+    if has_request_context():
+        one_pass()
+    else:
+        with app.test_request_context('/'):
+            one_pass()
+    try:
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        return []
+    if msgs and send:
+        _send_all(msgs, on_gone=_prune)
+    return msgs

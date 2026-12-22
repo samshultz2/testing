@@ -1,0 +1,53 @@
+"""Student app push: the phone's token, and the job that sends new school news."""
+from tests.test_api_v1_auth import _h, _login, student  # noqa: F401  (fixture)
+from tests.test_api_v1_student import scored  # noqa: F401  (fixture)
+
+TOKEN = 'ExponentPushToken[abcdefghij0123456789]'
+
+
+def test_push_token_saved_and_cleared_on_sign_out(app, client, student):  # noqa: F811
+    from models.models_api import ApiToken
+    tok = _login(client, student).get_json()['token']
+    r = client.post('/api/v1/push', headers=_h(tok), json={'token': 'not a token'})
+    assert r.status_code == 400
+    assert client.post('/api/v1/push', headers=_h(tok), json={'token': TOKEN}).get_json()['push'] is True
+    with app.app_context():
+        assert ApiToken.query.filter_by(push_token=TOKEN).count() == 1
+    client.post('/api/v1/auth/logout', headers=_h(tok))
+    with app.app_context():
+        assert ApiToken.query.filter_by(push_token=TOKEN).count() == 0
+    assert client.post('/api/v1/push', json={'token': TOKEN}).status_code == 401
+
+
+def test_new_news_is_pushed_once_and_old_news_never(app, client, scored, monkeypatch):  # noqa: F811
+    import utils.app_push as ap
+    from models import db, Announcement
+    from models.analytics_models import AnalyticsCache
+    monkeypatch.setattr(ap, '_enabled', lambda app=None: True)
+    tok = _login(client, scored).get_json()['token']
+    client.post('/api/v1/push', headers=_h(tok), json={'token': TOKEN})
+    with app.app_context():
+        assert ap.run_student_push(app, send=False) == []          # first look: only remembers
+        a = Announcement(title='Sports day moved', body='Now on Friday at 10am', audience='Students')
+        db.session.add(a); db.session.commit()
+        msgs = ap.run_student_push(app, send=False)
+        assert [m['title'] for m in msgs] == ['Sports day moved']
+        m = msgs[0]
+        assert m['to'] == TOKEN and m['data'] == {'screen': 'Notices', 'params': {}}
+        assert m['channelId'] == 'school'
+        # only the title, a short line and the screen travel: no sign-in token, no marks
+        assert set(m) == {'to', 'title', 'body', 'sound', 'channelId', 'priority', 'data'}
+        assert ap.run_student_push(app, send=False) == []          # never twice
+    # signed out: no more pushes, and what the job kept for that phone goes
+    client.post('/api/v1/auth/logout', headers=_h(tok))
+    with app.app_context():
+        assert ap.run_student_push(app, send=False) == []
+        assert AnalyticsCache.query.filter(AnalyticsCache.cache_key.like('apppush-%')).count() == 0
+
+
+def test_many_new_items_are_grouped():
+    import utils.app_push as ap
+    items = [{'key': str(i), 'title': 'T%d' % i, 'body': 'b', 'screen': 'Exams', 'params': {'id': i}} for i in range(5)]
+    msgs = ap.student_messages(TOKEN, items)
+    assert [m['title'] for m in msgs] == ['T0', 'T1', '3 more updates from school']
+    assert msgs[0]['data'] == {'screen': 'Exams', 'params': {'id': 0}}

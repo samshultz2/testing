@@ -159,6 +159,7 @@ def logout():
     from models import db
     from utils import timeutil
     g.api_token.revoked_at = timeutil.now()
+    g.api_token.push_token = None          # no more school news to this phone
     db.session.commit()
     from utils.student_presence import clear
     clear(g.api_student.id)

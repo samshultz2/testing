@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Platform, View } from 'react-native';
 import { useAuth } from '../auth';
 import { hasPin } from '../offline/lock';
-import { setUpdatesOn, updatesOn } from '../updates';
+import { registerPush, setPushOff, setUpdatesOn, updatesOn } from '../updates';
 import { PinSettingsCard } from './LockScreens';
 import { APP_VERSION } from '../config';
 import { Avatar, C, Group, Hero, HeroChips, HeroText, HeroTitle, PageHead, Row, Screen, Section, Text } from '../ui';
@@ -16,7 +16,10 @@ export default function MeScreen({ navigation }: any) {
   const [pinOn, setPinOn] = useState(false);
   const [news, setNews] = useState(true);
   useEffect(() => { hasPin().then(setPinOn); updatesOn().then(setNews); }, []);
-  const flipNews = async () => { await setUpdatesOn(!news); setNews(!news); };
+  const flipNews = async () => {
+    await setUpdatesOn(!news); setNews(!news);
+    if (news) setPushOff(); else registerPush();     // the school's pushes follow this switch
+  };
   const name = `${student?.first_name || ''} ${student?.surname || ''}`.trim();
   return (
     <Screen top>

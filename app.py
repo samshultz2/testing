@@ -103,6 +103,12 @@ def _tick_one(app):
             run_register_reminders(app)
         except Exception:
             app.logger.exception('register reminders failed')
+        # School news to the student app (results out, new tests, notices...).
+        try:
+            from utils.app_push import run_student_push
+            run_student_push(app)
+        except Exception:
+            app.logger.exception('student app push failed')
         # Students' daily study reminders (each at the time they chose).
         try:
             from utils.study_remind import run_reminders

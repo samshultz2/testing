@@ -30,7 +30,8 @@ def scored(app, student):  # noqa: F811
         term.results_published = True
         db.session.commit()
         tid = term.id
-    yield dict(student, term=tid)
+        sname = subj.name
+    yield dict(student, term=tid, subject=sname)
     with app.app_context():
         db.session.get(Term, tid).results_published = was
         db.session.commit()
@@ -77,7 +78,9 @@ def test_result_needs_card_then_stays_open(app, client, scored):
     assert r.status_code == 200, r.get_data(as_text=True)
     data = r.get_json()
     assert data['uses_left'] == 2
-    row = next(s for s in data['report']['subjects'] if s['teacher'] == 'Mr Okafor')
+    # this fixture's own subject (an earlier test may have left another of Mr Okafor's)
+    row = next(s for s in data['report']['subjects'] if s['teacher'] == 'Mr Okafor'
+               and scored['subject'] in (s.get('name'), s.get('subject'), s.get('subject_name')))
     assert row['total'] == 15
     # Re-opening costs nothing more.
     r = client.get('/api/v1/results/%d' % scored['term'], headers=_h(tok))
