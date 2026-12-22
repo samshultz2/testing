@@ -127,3 +127,25 @@ export async function wipeCalls() {
   await Promise.all([vault.del(K.pending), vault.del(K.failed)]);
   emit(0);
 }
+
+/** When each student's parent was last called: from the school when online
+ *  (and kept), else the kept answer; calls waiting on this phone count too. */
+export async function lastCalls(ids: number[]): Promise<Record<string, string>> {
+  const out: Record<string, string> = {};
+  if (!ids.length) return out;
+  const key = 'pc_last';
+  let got: Record<string, { called_at: string }> = {};
+  try {
+    got = (await api.get<{ last: Record<string, { called_at: string }> }>('/staff/calls/last?ids=' + ids.join(','))).last;
+    const old = (await vault.get<Record<string, { called_at: string }>>(key)) || {};
+    await vault.set(key, { ...old, ...got });
+  } catch {
+    got = (await vault.get<Record<string, { called_at: string }>>(key)) || {};
+  }
+  ids.forEach((i) => { if (got[String(i)]) out[String(i)] = got[String(i)].called_at; });
+  for (const c of await pending()) {
+    const k = String(c.student_id);
+    if (ids.includes(c.student_id) && (!out[k] || out[k] < c.called_at)) out[k] = c.called_at;
+  }
+  return out;
+}

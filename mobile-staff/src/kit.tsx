@@ -313,7 +313,14 @@ export function Check({ label, value, onChange, sub, left }: { label: string; va
 
 /** A website page screen: loading, error with retry, pull to refresh, and an
  *  optional bar pinned under the scrolling content. */
-export function PageView({ p, children, footer }: { p: { data: any; error: string; loading: boolean; refresh: () => any }; children: () => React.ReactNode; footer?: () => React.ReactNode }) {
+function keptWhen(at: number) {
+  const d = new Date(at), now = new Date();
+  const t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  if (d.toDateString() === now.toDateString()) return `today at ${t}`;
+  return `on ${d.toLocaleDateString([], { day: 'numeric', month: 'short' })} at ${t}`;
+}
+
+export function PageView({ p, children, footer }: { p: { data: any; error: string; loading: boolean; refresh: () => any; keptAt?: number }; children: () => React.ReactNode; footer?: () => React.ReactNode }) {
   if (!p.data) {
     if (p.error) return <Screen><ErrorBox message={p.error} onRetry={p.refresh} /></Screen>;
     return <Loading page />;
@@ -322,6 +329,7 @@ export function PageView({ p, children, footer }: { p: { data: any; error: strin
     <View style={{ flex: 1, backgroundColor: C.bg }}>
       <Screen refreshing={p.loading} onRefresh={p.refresh}>
         {p.error ? <Banner tone="error" text={p.error} /> : null}
+        {p.keptAt ? <Banner tone="info" text={`No connection. This is the copy saved ${keptWhen(p.keptAt)}, to read; changes need the internet.`} /> : null}
         {children()}
       </Screen>
       {footer ? footer() : null}

@@ -145,7 +145,7 @@ export default function HomeScreen({ navigation }: any) {
     [f.post_notice, 'Send\nnotice', 'megaphone-outline', 'rose', () => navigation.navigate('NewNotice')],
     [f.notices, 'Notices', 'newspaper-outline', 'orange', () => navigation.navigate('Notices')],
     [f.messages, 'Message\nparents', 'chatbubbles-outline', 'sky', () => navigation.navigate('Compose')],
-    [f.results, 'Results', 'ribbon-outline', 'violet', () => navigation.navigate('ResultsWorkflow')],
+    [f.results, 'Results', 'ribbon-outline', 'violet', () => navigation.navigate(offline ? 'ResOffline' : 'ResultsWorkflow')],
     [f.timetable, 'Timetable', 'calendar-outline', 'cyan', () => navigation.navigate('Timetable')],
     [f.attendance, 'Attendance\nreports', 'stats-chart-outline', 'green', () => navigation.navigate('Attendance')],
     [true, 'Scan a\ncode', 'scan-outline', 'slate', () => scanAnything(navigation)],

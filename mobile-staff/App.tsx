@@ -94,6 +94,9 @@ import { ExportClassScreen, ImportStudentsScreen, ReportsScreen, ReportsSummaryS
 import { AttMarkScreen, AttWeekScreen } from './src/screens/attendance/MarkScreens';
 import { AttAlertsScreen, AttDailyScreen, AttTermlyScreen, AttWeeklyScreen } from './src/screens/attendance/ReportScreens';
 import { AttFollowUpScreen } from './src/screens/attendance/FollowUpScreen';
+import { ResOfflineClassScreen, ResOfflineScreen, ResOfflineStudentScreen } from './src/screens/results/OfflineResultsScreens';
+import { startResultsSync } from './src/offline/results';
+import { startPageSync } from './src/offline/pages';
 import { AttAnalyticsScreen, AttInterventionsScreen, AttStudentScreen } from './src/screens/attendance/InsightScreens';
 import CampaignScreen from './src/screens/comms/CampaignScreen';
 import { AnnouncementsScreen, CommsComposeScreen, CommsHistoryScreen, CommsHubScreen, CommsReportsScreen, CommsSettingsScreen, ContactsScreen, InboxScreen, InboxThreadScreen, TemplatesScreen } from './src/screens/comms/CommsScreens';
@@ -191,6 +194,9 @@ function Root() {
           <Stack.Screen name="AttTermly" component={AttTermlyScreen} options={{ title: 'Attendance' }} />
           <Stack.Screen name="AttAlerts" component={AttAlertsScreen} options={{ title: 'Attendance' }} />
           <Stack.Screen name="AttFollowUp" component={AttFollowUpScreen} options={{ title: 'Attendance' }} />
+          <Stack.Screen name="ResOffline" component={ResOfflineScreen} options={{ title: 'Results' }} />
+          <Stack.Screen name="ResOfflineClass" component={ResOfflineClassScreen} options={{ title: 'Results' }} />
+          <Stack.Screen name="ResOfflineStudent" component={ResOfflineStudentScreen} options={{ title: 'Report' }} />
           <Stack.Screen name="AttStudent" component={AttStudentScreen} options={{ title: 'Attendance' }} />
           <Stack.Screen name="AttAnalytics" component={AttAnalyticsScreen} options={{ title: 'Attendance' }} />
           <Stack.Screen name="AttInterventions" component={AttInterventionsScreen} options={{ title: 'Attendance' }} />
@@ -550,6 +556,16 @@ function SignedInExtras() {
     if (!live || !features.library_desk || !user) return;
     return startLibrarySync(user.id);
   }, [live, features.library_desk, user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // This term's results for the classes this person may see, to read offline.
+  useEffect(() => {
+    if (!live || !features.results || !user) return;
+    return startResultsSync(user.id);
+  }, [live, features.results, user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Class timetables and the school calendar fetched ahead, to read offline.
+  useEffect(() => {
+    if (!live || !user) return;
+    return startPageSync(features);
+  }, [live, user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   // Clock-in taps made with no connection.
   useEffect(() => {
     if (!live || !user) return;

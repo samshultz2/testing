@@ -1,10 +1,11 @@
-// Attendance and scores saved without a connection wait on the phone and are
+// Attendance, scores and welfare records saved without a connection wait on the phone and are
 // sent, in order, as soon as the internet is back. Anything the school turns
 // down (e.g. the term closed meanwhile) stays listed with the reason, to retry
 // or discard under Me > Waiting to send.
 import { AppState } from 'react-native';
 import * as Network from 'expo-network';
 import { api, ApiError, Form, prefs } from './api';
+import { vault } from './offline/vault';
 
 export type Job = {
   id: string; label: string; at: number;
@@ -18,13 +19,19 @@ let loaded = false;
 let flushing = false;
 const listeners = new Set<(j: Job[]) => void>();
 
+// Kept in the encrypted vault (no size limit; wiped on sign-out). Jobs saved
+// by an older version in the small settings store move across once.
 async function load() {
   if (loaded) return;
   loaded = true;
-  try { jobs = JSON.parse((await prefs.get('outbox')) || '[]') || []; } catch { jobs = []; }
+  try { jobs = (await vault.get<Job[]>('outbox')) || []; } catch { jobs = []; }
+  try {
+    const old = JSON.parse((await prefs.get('outbox')) || '[]') || [];
+    if (old.length) { jobs = [...old, ...jobs]; await vault.set('outbox', jobs); await prefs.set('outbox', '[]'); }
+  } catch { /* nothing to move */ }
   emit();
 }
-function save() { prefs.set('outbox', JSON.stringify(jobs)); emit(); }
+function save() { vault.set('outbox', jobs).catch(() => {}); emit(); }
 function emit() { listeners.forEach((f) => f([...jobs])); }
 
 export function onOutbox(f: (j: Job[]) => void) {

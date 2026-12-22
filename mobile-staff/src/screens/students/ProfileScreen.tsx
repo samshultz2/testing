@@ -11,6 +11,7 @@ import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Screen, Text
 import { DateParts, Block, Chip, InfoLine, StudentPhoto } from './common';
 import { tbg, tfg, tbd } from '../../theme';
 import { isOfflineErr, keepProfile, offlineProfile } from '../../offline/students';
+import { Job, onOutbox, sendOrQueue } from '../../outbox';
 import { callsFor, CallLog, dismissFailed, localStamp, logCall, OUTCOMES, outcomeLabel, REASONS, reasonLabel } from '../../offline/calls';
 
 const ELIG: Record<string, [string, string]> = {
@@ -35,6 +36,21 @@ export default function StudentProfileScreen({ route, navigation }: any) {
   const [callWho, setCallWho] = useState<any>(null);
   const [calls, setCalls] = useState<{ calls: CallLog[]; offline: boolean } | null>(null);
   const loadCalls = () => callsFor(Number(id)).then(setCalls).catch(() => {});
+  const [jobs, setJobs] = useState<Job[]>([]);
+  useEffect(() => onOutbox(setJobs), []);
+  // Discipline and sick bay records go through the outbox: saved on the phone
+  // with no connection and sent when it is back.
+  const saveRecord = async (url: string, f: any, what: string, ok: string) => {
+    if (!url) { setMsg({ tone: 'error', text: 'Only the basics of this student are on this phone. Connect to the internet to add records.' }); return true; }
+    setBusy(true);
+    const r = await sendOrQueue({ kind: 'form', url, body: f,
+      label: `${what} · ${d?.student?.full_name || 'student'} · ${new Date().toLocaleString()}` });
+    setBusy(false);
+    if (!r.ok) { setMsg({ tone: 'error', text: r.error || 'That did not work.' }); return false; }
+    setMsg({ tone: r.queued ? 'info' : 'success', text: r.queued ? `${what} saved on this phone. It is sent when the internet is back.` : ok });
+    if (!r.queued) load();
+    return true;
+  };
   useEffect(() => { loadCalls(); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   // Ring a parent, then note how it went (the form is waiting when they come back).
   const ring = (c: any) => { setCallWho(c); Linking.openURL('tel:' + String(c.phone_number).replace(/\s+/g, '')); setTimeout(() => setSheet('call'), 600); };
@@ -69,6 +85,8 @@ export default function StudentProfileScreen({ route, navigation }: any) {
   const asp = d.aspiration;
   const discipline: any[] = d.discipline || [];
   const clinic: any[] = d.clinic || [];
+  const waitDisc = jobs.filter((j) => urls.discipline_add && j.url === urls.discipline_add);
+  const waitClinic = jobs.filter((j) => urls.clinic_add && j.url === urls.clinic_add);
   const jamb = (d.jamb || {}).latest;
   const run = async (url: string, fields: Record<string, any>, ok: string) => {
     setBusy(true);
@@ -244,19 +262,27 @@ export default function StudentProfileScreen({ route, navigation }: any) {
 
         {tab === 'records' ? (
           <>
-            <Block icon="hammer-outline" title="Discipline" count={discipline.length} action="+ Add" onAction={() => setSheet('discipline')}>
+            <Block icon="hammer-outline" title="Discipline" count={discipline.length + waitDisc.length} action="+ Add" onAction={() => setSheet('discipline')}>
+              {waitDisc.map((j) => (
+                <LogItem key={j.id} title={j.body.category || 'Incident'} date={j.body.date} pill={j.error ? 'Not sent' : 'Waiting to send'} pillTone={j.error ? 'rose' : 'amber'}
+                  body={j.body.description} foot={j.error || (j.body.action_taken ? `Action: ${j.body.action_taken}` : 'Saved on this phone')} />
+              ))}
               {discipline.length ? discipline.map((r) => (
                 <LogItem key={r.id} title={r.category || 'Incident'} date={r.date} pill={r.severity} pillTone={r.severity === 'Major' ? 'rose' : 'amber'}
                   body={r.description} foot={r.action_taken ? `Action: ${r.action_taken}` : 'No action recorded'} by={r.reported_by}
                   onDelete={async () => { if (await confirm('Remove record', 'Remove this discipline record?', 'Remove')) run(r.delete_url, {}, 'Record removed.'); }} />
-              )) : <Clean text="No discipline records." />}
+              )) : waitDisc.length ? null : <Clean text="No discipline records." />}
             </Block>
-            <Block icon="bandage-outline" title="Sick bay" count={clinic.length} action="+ Add" onAction={() => setSheet('clinic')}>
+            <Block icon="bandage-outline" title="Sick bay" count={clinic.length + waitClinic.length} action="+ Add" onAction={() => setSheet('clinic')}>
+              {waitClinic.map((j) => (
+                <LogItem key={j.id} title={j.body.complaint || 'Visit'} date={j.body.date} pill={j.error ? 'Not sent' : 'Waiting to send'} pillTone={j.error ? 'rose' : 'amber'}
+                  foot={j.error || (j.body.treatment ? `Treatment: ${j.body.treatment}` : 'Saved on this phone')} />
+              ))}
               {clinic.length ? clinic.map((v) => (
                 <LogItem key={v.id} title={v.complaint} date={v.date} pill={v.parent_notified ? 'Parent told' : 'Parent not told'} pillTone={v.parent_notified ? 'green' : 'amber'}
                   foot={v.treatment ? `Treatment: ${v.treatment}` : 'No treatment recorded'} by={v.attended_by}
                   onDelete={async () => { if (await confirm('Remove visit', 'Remove this sick bay visit?', 'Remove')) run(v.delete_url, {}, 'Visit removed.'); }} />
-              )) : <Clean text="No sick bay visits." />}
+              )) : waitClinic.length ? null : <Clean text="No sick bay visits." />}
             </Block>
             <Block icon="school-outline" title="Class history" count={(d.enrollments || []).length}>
               {(d.enrollments || []).length ? (d.enrollments || []).map((e: any, i: number) => (
@@ -356,11 +382,11 @@ export default function StudentProfileScreen({ route, navigation }: any) {
 
       <Sheet open={sheet === 'discipline'} title="Add a discipline record" onClose={() => setSheet('')}>
         <DisciplineForm categories={d.discipline_categories || []} today={d.today} busy={busy}
-          onSave={async (f) => { if (await run(urls.discipline_add, f, 'Discipline record added.')) setSheet(''); }} />
+          onSave={async (f) => { if (await saveRecord(urls.discipline_add, f, 'Discipline record', 'Discipline record added.')) setSheet(''); }} />
       </Sheet>
       <Sheet open={sheet === 'clinic'} title="Add a sick bay visit" onClose={() => setSheet('')}>
         <ClinicForm today={d.today} busy={busy}
-          onSave={async (f) => { if (await run(urls.clinic_add, f, 'Sick bay visit added.')) setSheet(''); }} />
+          onSave={async (f) => { if (await saveRecord(urls.clinic_add, f, 'Sick bay visit', 'Sick bay visit added.')) setSheet(''); }} />
       </Sheet>
     </View>
   );

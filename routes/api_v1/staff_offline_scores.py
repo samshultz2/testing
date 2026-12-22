@@ -115,8 +115,9 @@ def _sheet_ok(asg_id, cs_id):
 @staff_required
 def staff_offline_scores_sheet(asg_id, cs_id):
     """One score sheet: its students and every score saved in it. Sheets are
-    small (a class by a few columns), so the phone always takes the whole
-    sheet; that also brings deleted scores across."""
+    small (a class by a few columns), so the phone takes the whole sheet when
+    anything changed (that also brings deleted scores across); ``?v=`` answers
+    {same: true} when nothing did."""
     from models import StudentScore
     from utils.assessments import subject_columns
     ok = _sheet_ok(asg_id, cs_id)
@@ -132,11 +133,18 @@ def staff_offline_scores_sheet(asg_id, cs_id):
                                        StudentScore.assessment_type_id.in_(col_ids or [-1])).all():
         scores.setdefault(str(s.student_id), {})[str(s.assessment_type_id)] = [
             s.score, _ms(s.updated_at or s.created_at)]
+    students = [{'id': e.student_id, 'student_id': e.student.student_id or '', 'name': e.student.full_name,
+                 'gender': e.student.gender or ''} for e in roster]
+    # Unchanged since the phone's copy: a few bytes instead of the whole sheet
+    # (lets the phone keep every sheet a person may fill in, not just a few).
+    import hashlib
+    import json
+    v = hashlib.sha1(json.dumps([students, scores], sort_keys=True, default=str).encode()).hexdigest()[:16]
+    if request.args.get('v') == v:
+        return jsonify(same=True, v=v, server_time=_ms(_now()))
     return jsonify(
         key=_sheet_key(a.id, cs.id), assignment_id=a.id, class_subject_id=cs.id, term_id=a.term_id,
-        students=[{'id': e.student_id, 'student_id': e.student.student_id or '', 'name': e.student.full_name,
-                   'gender': e.student.gender or ''} for e in roster],
-        scores=scores, server_time=_ms(_now()),
+        students=students, scores=scores, server_time=_ms(_now()), v=v,
     )
 
 

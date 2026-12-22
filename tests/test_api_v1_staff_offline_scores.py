@@ -55,6 +55,8 @@ def test_offline_score_sheets_sync_and_rules(client, school, app):
         col = sheet['columns'][0]
         assert client.get('/api/v1/staff/offline/scores', headers=_hdr(client, 'sapp_clerk')).status_code == 403
         doc = client.get(f'/api/v1/staff/offline/scores/sheet/{aid}/{cs_id}', headers=t).get_json()
+        same = client.get(f'/api/v1/staff/offline/scores/sheet/{aid}/{cs_id}?v={doc["v"]}', headers=t).get_json()
+        assert same['same'] is True and same['v'] == doc['v']                  # unchanged: a few bytes
         assert kid in [s['id'] for s in doc['students']] and doc['scores'] == {}
         assert client.get(f'/api/v1/staff/offline/scores/sheet/{school["other"]}/{cs_id}', headers=t).status_code == 403
 

@@ -30,3 +30,17 @@ def test_calls_sync_once_and_list(client, school):
     rows = client.get('/api/v1/staff/students/%d/calls' % school['kid'], headers=a).get_json()['calls']
     assert len(rows) == 1 and not rows[0]['mine']
     assert client.get('/api/v1/staff/students/%d/calls' % school['kid']).status_code == 401
+
+
+def test_last_call_lookup_is_scoped(client, school):
+    from models import local_now
+    t, a = _hdr(client, 'sapp_teacher'), _hdr(client, 'sapp_admin')
+    now = local_now().isoformat(timespec='minutes')
+    for key, sid in (('l-call-0001', school['kid']), ('l-call-0002', school['other_kid'])):
+        client.post('/api/v1/staff/calls/sync', headers=a, json={'calls': [
+            {'key': key, 'student_id': sid, 'called_at': now, 'outcome': 'spoke', 'reason': 'absence'}]})
+    ids = f"{school['kid']},{school['other_kid']},x"
+    mine = client.get(f'/api/v1/staff/calls/last?ids={ids}', headers=t).get_json()['last']
+    assert set(mine) == {str(school['kid'])} and mine[str(school['kid'])]['called_at'][:10] == now[:10]
+    allc = client.get(f'/api/v1/staff/calls/last?ids={ids}', headers=a).get_json()['last']
+    assert set(allc) == {str(school['kid']), str(school['other_kid'])}

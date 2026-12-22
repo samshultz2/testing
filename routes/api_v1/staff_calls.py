@@ -127,3 +127,24 @@ def staff_calls_sync():
                 rejected.append({'key': key, 'reason': 'Could not save this call.'})
     db.session.commit()
     return jsonify(saved=saved, rejected=rejected)
+
+
+@api_v1_bp.route('/staff/calls/last')
+@staff_required
+def staff_calls_last():
+    """When each of these students' parents was last called (for "suggested
+    calls"): ?ids=1,2,3 (at most 200). Students this person can't open are
+    left out."""
+    denied = gate('main.view_student', write=False)
+    if denied is not None:
+        return denied
+    from utils.parent_calls import last_calls
+    ids = []
+    for x in (request.args.get('ids') or '').split(',')[:200]:
+        try:
+            ids.append(int(x))
+        except ValueError:
+            pass
+    ok = [st.id for st in (_student(i) for i in ids) if st is not None]
+    rows = last_calls(ok)
+    return jsonify(last={str(k): {'called_at': v['called_at'], 'outcome': v['outcome']} for k, v in rows.items()})

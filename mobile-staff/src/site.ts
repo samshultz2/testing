@@ -8,6 +8,8 @@ import * as Sharing from 'expo-sharing';
 import * as SecureStore from 'expo-secure-store';
 import * as Print from 'expo-print';
 import { api, getBaseUrl, getToken, toForm, withParams, authHeaders } from './api';
+import { keepPage, keptPage } from './offline/pages';
+import { isOfflineErr } from './offline/students';
 
 /** Add query parameters to a website URL (keeps any it already has). */
 export const withQuery = withParams;
@@ -29,6 +31,8 @@ export type SitePage<T = any> = {
   goUrl: (url: string) => void;
   refresh: () => Promise<void>;
   setData: (d: T) => void;
+  /** When the page shown is the copy kept on the phone (no connection), when it was saved. */
+  keptAt: number;
 };
 
 /** Load a website page and keep it in step with its filters. */
@@ -37,6 +41,7 @@ export function useSite<T = any>(initialUrl: string): SitePage<T> {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [keptAt, setKeptAt] = useState(0);
   const seq = useRef(0);
   // Focus listeners keep the first refresh they were given, so refresh must
   // always reload the page as it is now (filters included), not as it was.
@@ -47,16 +52,21 @@ export function useSite<T = any>(initialUrl: string): SitePage<T> {
     setLoading(true); setError('');
     try {
       const d = await api.site<T>(u);
-      if (n === seq.current) setData(d);
+      if (n === seq.current) { setData(d); setKeptAt(0); }
+      keepPage(u, d).catch(() => {});
     } catch (e: any) {
-      if (n === seq.current) setError(e?.message || 'Something went wrong.');
+      // No connection: the copy kept the last time this page opened, to read.
+      const k = isOfflineErr(e) ? await keptPage<T>(u).catch(() => null) : null;
+      if (n === seq.current) {
+        if (k) { setData(k.data); setKeptAt(k.at); } else setError(e?.message || 'Something went wrong.');
+      }
     } finally {
       if (n === seq.current) setLoading(false);
     }
   }, []);
   useEffect(() => { load(url); }, [url, load]);
   return {
-    data, error, loading, url, setData,
+    data, error, loading, url, setData, keptAt,
     go: (params) => setUrl((u) => withParams((data as any)?.self_url || u, { ...queryOf(u), ...params })),
     goUrl: (u) => setUrl(u),
     refresh: () => load(urlRef.current),

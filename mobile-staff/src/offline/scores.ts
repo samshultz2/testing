@@ -23,7 +23,6 @@ export type ScoreChange = { assignment_id: number; class_subject_id: number; ass
   score: number | null; at: number };
 export type ScoreStatus = { ready: boolean; sheets: number; pending: number; syncing: boolean; last_ok: number; error: string; notes: Note[] };
 
-const MAX_SHEETS_AUTO = 12;    // keep every sheet offline when there are this few
 let userId = 0;
 let status: ScoreStatus = { ready: false, sheets: 0, pending: 0, syncing: false, last_ok: 0, error: '', notes: [] };
 const listeners = new Set<(s: ScoreStatus) => void>();
@@ -50,15 +49,12 @@ export async function initScores(uid: number) {
   emit({ ready: !!meta, sheets: meta ? (await offlineKeys(meta)).length : 0, pending: p.length, last_ok: s.last_ok, notes: s.notes });
 }
 
-/** Sheets kept on the phone: subjects the person is assigned to teach always,
- *  unless they turned one off; every sheet when there are only a few; plus any they chose. */
+/** Sheets kept on the phone: every sheet this person may fill in (the school
+ *  sends only those), unless they turned one off. A sheet that hasn't changed
+ *  costs a few bytes to check, so many sheets stay light. */
 export async function offlineKeys(meta: ScoreMeta) {
-  const keep = await keptSheets();
   const dropped = (await vault.get<string[]>(K.dropped)) || [];
-  const all = meta.sheets.map((x) => x.key);
-  const mine = meta.sheets.filter((x) => x.mine && !dropped.includes(x.key)).map((x) => x.key);
-  const chosen = keep ? all.filter((k) => keep.includes(k)) : all.length <= MAX_SHEETS_AUTO ? all : [];
-  return all.filter((k) => chosen.includes(k) || mine.includes(k));
+  return meta.sheets.map((x) => x.key).filter((k) => !dropped.includes(k));
 }
 
 export async function setSheetKept(k: string, on: boolean) {
@@ -196,7 +192,9 @@ async function pull() {
   const waiting = new Map(queued.map((c) => [ckey(c), c]));
   for (const k of keys) {
     const info = meta.sheets.find((x) => x.key === k)!;
-    const d: any = await api.get(`/staff/offline/scores/sheet/${info.assignment_id}/${info.class_subject_id}`);
+    const have: any = await getSheet(k);
+    const d: any = await api.get(`/staff/offline/scores/sheet/${info.assignment_id}/${info.class_subject_id}` + (have?.v ? `?v=${have.v}` : ''));
+    if (d.same && have) continue;                     // unchanged since our copy (our unsent scores are already on it)
     const scores: SheetDoc['scores'] = d.scores;
     // unsent scores stay on top of the fresh copy
     waiting.forEach((c) => {

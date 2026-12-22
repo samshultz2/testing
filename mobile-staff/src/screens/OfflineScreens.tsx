@@ -15,6 +15,8 @@ import { clearNotes, getClass, getMeta, localToday, offlineClassIds, onAttStatus
 import { vault } from '../offline/vault';
 import { onProfileStatus, ProfileStatus, studentDir, syncStudents } from '../offline/students';
 import { wipeCalls } from '../offline/calls';
+import { ResMeta, resultsMeta, wipeResults } from '../offline/results';
+import { keptPageCount, wipePages } from '../offline/pages';
 import { clearLibNotes, LibStatus, onLibStatus, syncLibrary, wipeLibrary } from '../offline/library';
 import { clearClockNotes, ClockStatus, onClockStatus, syncClock, wipeClock } from '../offline/clock';
 import { clearScoreNotes, getScoreMeta, offlineKeys, onScoreStatus, ScoreMeta, ScoreStatus, setSheetKept, syncScores, wipeScores } from '../offline/scores';
@@ -158,6 +160,9 @@ export function OfflineScreen({ navigation }: any) {
   useEffect(() => { loadDir(); }, [loadDir]);
   const [ps, setPs] = useState<ProfileStatus | null>(null);
   useEffect(() => onProfileStatus(setPs), []);
+  const [rs, setRs] = useState<ResMeta | null>(null);
+  const [pages, setPages] = useState(0);
+  useEffect(() => { resultsMeta().then(setRs); keptPageCount().then(setPages); }, []);
   const load = useCallback(async () => {
     const [m, sm, l, z] = await Promise.all([getMeta(), getScoreMeta(), unlockKind(), vault.size()]);
     // the same rule the sync uses: your own classes and subjects, plus any you chose
@@ -202,6 +207,13 @@ export function OfflineScreen({ navigation }: any) {
               extra={dir && ps?.total ? (ps.busy ? `Full details: ${ps.kept} of ${ps.total} downloaded…` : `Full details kept for ${ps.kept} of ${ps.total}`) : undefined}
               empty="Connect to the internet to download your students. Tap to try now." />
           </Pressable>
+        ) : null}
+        {features.results && rs?.classes.length ? (
+          <Row icon="ribbon-outline" tint="violet" title="Results" sub={`${rs.term?.name || 'This term'} · ${rs.classes.length} ${rs.classes.length === 1 ? 'class' : 'classes'}, report cards to read offline`}
+            onPress={() => navigation.navigate('ResOffline')} />
+        ) : null}
+        {pages ? (
+          <Row icon="albums-outline" tint="slate" title="Pages saved to read" sub={`${pages} pages you opened, class timetables and the calendar`} />
         ) : null}
         {doLib && lb ? <StatusCard icon="library-outline" title="Library desk" ready={lb.ready} pending={lb.pending} unit="change" kept={lb.books} keptUnit="book"
           last={lb.last_ok} error={lb.error} empty="Connect to the internet to download the library." /> : null}
@@ -279,7 +291,7 @@ export function OfflineScreen({ navigation }: any) {
       {st.ready || sc.ready || lb?.ready ? (
         <Button title="Remove offline work from this phone" kind="ghost" icon="trash-outline" style={{ marginTop: 16 }} onPress={async () => {
           const msg = waiting ? `${waiting} change${waiting === 1 ? " hasn't" : "s haven't"} been sent yet and will be lost.` : 'You can download it again any time.';
-          if (await confirm('Remove offline work?', msg, 'Remove')) { await Promise.all([wipeAttendance(), wipeScores(), wipeClock(), wipeLibrary(), wipeCalls()]); load(); }
+          if (await confirm('Remove offline work?', msg, 'Remove')) { await Promise.all([wipeAttendance(), wipeScores(), wipeClock(), wipeLibrary(), wipeCalls(), wipeResults(), wipePages()]); load(); }
         }} />
       ) : null}
       <PinSheet open={pinOpen} has={lock === 'pin'} onClose={() => { setPinOpen(false); load(); }} />

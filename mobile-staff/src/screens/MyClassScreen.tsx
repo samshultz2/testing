@@ -10,6 +10,23 @@ import { classStats, ClassDoc, dayInfo, Meta } from '../offline/attMath';
 import { getClass, getMeta, localToday, syncAttendance } from '../offline/attendance';
 import { DirStudent, studentDir, syncStudents } from '../offline/students';
 import { niceDate } from './attendance/common';
+import { lastCalls } from '../offline/calls';
+
+/** Days in a row this student was marked absent, up to the latest register taken. */
+function absentStreak(doc: ClassDoc, enrollmentId: number, today: string) {
+  const takenDays = new Set<string>();
+  Object.values(doc.marks).forEach((m) => Object.keys(m || {}).forEach((d) => { if (d <= today) takenDays.add(d); }));
+  const days = [...takenDays].sort().reverse();
+  const mine = doc.marks[String(enrollmentId)] || {};
+  let n = 0;
+  for (const d of days) {
+    const r = mine[d];
+    if (!r) continue;                                // not marked that day: skip, don't break the run
+    if (!r[0] && !r[1]) n++; else break;
+  }
+  return n;
+}
+const daysSince = (stamp: string) => (stamp ? Math.floor((Date.now() - new Date(stamp.replace(' ', 'T')).getTime()) / 864e5) : 999);
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
@@ -31,6 +48,7 @@ export default function MyClassScreen({ navigation }: any) {
   const [mine, setMine] = useState<One[] | null>(null);
   const [dir, setDir] = useState<Map<string, DirStudent>>(new Map());
   const [busy, setBusy] = useState(false);
+  const [called, setCalled] = useState<Record<string, string>>({});
   const load = useCallback(async () => {
     const meta = await getMeta();
     const out: One[] = [];
@@ -41,7 +59,10 @@ export default function MyClassScreen({ navigation }: any) {
     }
     setMine(out);
     const d = await studentDir();
-    setDir(new Map((d?.students || []).map((s) => [s.student_id, s])));
+    const map = new Map((d?.students || []).map((s) => [s.student_id, s]));
+    setDir(map);
+    const ids = out.flatMap((o) => o.doc.students.map((s) => map.get(s.student_id)?.id)).filter(Boolean) as number[];
+    lastCalls(ids).then(setCalled).catch(() => {});
   }, []);
   useEffect(() => { load(); }, [load]);
   useEffect(() => navigation.addListener('focus', load), [navigation, load]);
@@ -102,6 +123,34 @@ export default function MyClassScreen({ navigation }: any) {
                   onPress={() => navigation.navigate('AttMark', { assignment_id: doc.id, date: missed[0] })} />
               ) : null}
             </Card>
+
+            {(() => {
+              // Suggested calls: away 3 or more days running, or below the line,
+              // and no call to the parent in the last week.
+              const belowIds = new Set(stats.below.map((r) => r.enrollment_id));
+              const sugg = doc.students.map((s) => {
+                const sid = dir.get(s.student_id)?.id;
+                const streak = absentStreak(doc, s.enrollment_id, today);
+                const low = belowIds.has(s.enrollment_id);
+                const recent = sid ? daysSince(called[String(sid)] || '') < 7 : false;
+                return { s, streak, low, recent, pct: stats.below.find((r) => r.enrollment_id === s.enrollment_id)?.pct };
+              }).filter((x) => (x.streak >= 3 || x.low) && !x.recent)
+                .sort((a, b) => b.streak - a.streak || (a.pct ?? 100) - (b.pct ?? 100)).slice(0, 8);
+              if (!sugg.length) return null;
+              return (
+                <>
+                  <SectionTitle title="Suggested calls" />
+                  <Card style={{ paddingVertical: 4 }}>
+                    {sugg.map(({ s, streak, pct }) => (
+                      <Row key={s.enrollment_id} icon="call-outline" tint="amber" title={s.name}
+                        sub={[streak >= 3 ? `Absent ${streak} days in a row` : '', pct != null ? `${Math.round(pct)}% attendance` : '', 'no call this week'].filter(Boolean).join(' · ')}
+                        right={parent(s.student_id) ? <CallButton onPress={() => call(s.student_id)} /> : undefined}
+                        onPress={() => open(s.student_id)} />
+                    ))}
+                  </Card>
+                </>
+              );
+            })()}
 
             {absent.length ? (
               <>
