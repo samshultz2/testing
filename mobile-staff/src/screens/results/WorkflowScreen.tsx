@@ -9,12 +9,16 @@ import { tbg, tfg, tbd } from '../../theme';
 
 /** Results overview: the checklist for a class's term results, scores still
  *  missing by subject, working out positions, printing and releasing. */
+import { ResOfflineScreen } from './OfflineResultsScreens';
+
 export default function WorkflowScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || '/subjects/workflow');
   const { notify, banner } = useNotice();
   const [busy, setBusy] = useState(false);
   const [showDone, setShowDone] = useState(false);
   const [notifyParents, setNotifyParents] = useState(false);
+  // No connection: this term's results kept on the phone, to read.
+  if ((!p.data && /no connection/i.test(p.error || '')) || p.keptAt) return <ResOfflineScreen navigation={navigation} />;
   return (
     <PageView p={p}>{() => {
       const d = p.data; const s = d.steps; const u = d.urls || {};
