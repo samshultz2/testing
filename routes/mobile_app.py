@@ -1,12 +1,20 @@
 """Public "Get the app" page and the Android app download (APK).
 
-The APK is built by mobile/scripts/build-android.sh into static/downloads/.
-A copy there is served directly; without one, the download goes to
-MOBILE_APP_APK_URL (MOBILE_STAFF_APP_APK_URL for the staff app), so the APK can
-be hosted outside git. A Google Play link shows once MOBILE_APP_PLAY_URL is
-configured.
+Students always download from the school's own site (/app/edusyncra.apk):
+
+1. A copy in static/downloads/ (put there by hand or by a build) is served as is.
+2. Otherwise the APK named by MOBILE_APP_APK_URL (MOBILE_STAFF_APP_APK_URL for
+   the staff app) is fetched once by the server, kept in APP_DOWNLOADS_DIR
+   (outside git) and served from there. The address names the version, so a new
+   APK is fetched once when the setting changes. Opening the Get-the-app page
+   starts the fetch in the background, so the first student doesn't wait.
+3. Only if that fetch fails is the student sent to the address itself.
+
+A Google Play link shows once MOBILE_APP_PLAY_URL is configured.
 """
+import hashlib
 import os
+import threading
 import zlib
 from urllib.parse import quote
 
@@ -35,11 +43,85 @@ def _hosted(staff=False):
     return url, mb
 
 
+MAX_APK = 200 * 1048576
+_fetching = set()
+_fetch_lock = threading.Lock()
+
+
+def _kept_path(url):
+    """Where the server keeps its copy of the APK at ``url``."""
+    d = current_app.config.get('APP_DOWNLOADS_DIR') or os.path.join(current_app.root_path, 'uploads', 'app_downloads')
+    return os.path.join(d, hashlib.sha256(url.encode()).hexdigest()[:20] + '.apk')
+
+
+def _download(url, dest):
+    """Fetch the APK into ``dest`` (written to a temporary name, then moved into
+    place, so a half-finished copy is never served). True when it is there."""
+    import requests
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    tmp = '%s.%d.%d.part' % (dest, os.getpid(), threading.get_ident())
+    try:
+        with requests.get(url, stream=True, timeout=(10, 120)) as r:
+            if r.status_code != 200:
+                return False
+            n = 0
+            with open(tmp, 'wb') as f:
+                for chunk in r.iter_content(1 << 20):
+                    n += len(chunk)
+                    if n > MAX_APK:
+                        return False
+                    f.write(chunk)
+        with open(tmp, 'rb') as f:
+            if f.read(4) != b'PK\x03\x04':          # an APK is a zip file
+                return False
+        os.replace(tmp, dest)
+        return True
+    except Exception:
+        current_app.logger.warning('Could not fetch the app download from %s', url, exc_info=True)
+        return False
+    finally:
+        if os.path.exists(tmp):
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+
+
+def _ensure_kept(url, wait=True):
+    """The local copy of ``url``, fetching it if needed ('' if not there).
+    With wait=False the fetch runs in the background and '' comes back now."""
+    dest = _kept_path(url)
+    if os.path.isfile(dest):
+        return dest
+    with _fetch_lock:
+        busy = url in _fetching
+        if not busy:
+            _fetching.add(url)
+    if busy:
+        return ''
+    app = current_app._get_current_object()
+
+    def run():
+        with app.app_context():
+            try:
+                _download(url, dest)
+            finally:
+                with _fetch_lock:
+                    _fetching.discard(url)
+    if not wait:
+        threading.Thread(target=run, daemon=True).start()
+        return ''
+    run()
+    return dest if os.path.isfile(dest) else ''
+
+
 def app_info(staff=False):
     path = _apk_path(STAFF_APK_NAME if staff else APK_NAME)
     size = os.path.getsize(path) if os.path.isfile(path) else 0
     version = current_app.config.get('MOBILE_STAFF_APP_LATEST' if staff else 'MOBILE_APP_LATEST', '') or '1.0.0'
     url, mb = ('', 0) if size else _hosted(staff)
+    if url and os.path.isfile(_kept_path(url)):
+        mb = round(os.path.getsize(_kept_path(url)) / 1048576, 1)
     return {'has_apk': bool(size or url), 'size_mb': round(size / 1048576, 1) if size else mb,
             'play_url': '' if staff else current_app.config.get('MOBILE_APP_PLAY_URL', ''),
             'version': version, 'hosted_url': url,
@@ -98,7 +180,10 @@ def get_app():
         qr = qr_svg_data_uri(page_url)
     except Exception:
         qr = ''
-    return render_template('mobile_app/get_app.html', info=app_info(), school=school, code=code,
+    info = app_info()
+    if info['hosted_url']:
+        _ensure_kept(info['hosted_url'], wait=False)       # ready before anyone taps Download
+    return render_template('mobile_app/get_app.html', info=info, school=school, code=code,
                            address=address, page_url=page_url, qr=qr,
                            open_link=open_link(address, _portal_student_id()),
                            android=('android' in (request.headers.get('User-Agent') or '').lower()))
@@ -118,7 +203,10 @@ def get_staff_app():
         qr = qr_svg_data_uri(page_url)
     except Exception:
         qr = ''
-    return render_template('mobile_app/get_staff_app.html', info=app_info(staff=True), school=school,
+    info = app_info(staff=True)
+    if info['hosted_url']:
+        _ensure_kept(info['hosted_url'], wait=False)
+    return render_template('mobile_app/get_staff_app.html', info=info, school=school,
                            code=code, address=address, page_url=page_url, qr=qr)
 
 
@@ -135,11 +223,13 @@ def download_staff_apk():
 def _send_apk(name, download_name, info):
     path = _apk_path(name)
     if not os.path.isfile(path):
-        if info.get('hosted_url'):
+        if not info.get('hosted_url'):
+            abort(404)
+        path = _ensure_kept(info['hosted_url'])
+        if not path:                     # couldn't fetch it just now: send them to the address
             resp = redirect(info['hosted_url'], 302)
             resp.headers['Cache-Control'] = 'no-cache'
             return resp
-        abort(404)
     resp = send_file(path, mimetype='application/vnd.android.package-archive', as_attachment=True,
                      download_name=download_name % info['version'], max_age=0, conditional=True)
     resp.headers['Cache-Control'] = 'no-cache'          # always check for a newer app

@@ -280,13 +280,16 @@ class Config:
     APP_PUSH_ENABLED = os.environ.get('APP_PUSH_ENABLED', '1')
     MOBILE_STAFF_APP_LATEST = os.environ.get('MOBILE_STAFF_APP_LATEST', '1.4.1')
     MOBILE_STAFF_APP_RUNTIME = os.environ.get('MOBILE_STAFF_APP_RUNTIME', '3')
-    # Where the APKs are downloaded from when the server has no copy in
-    # static/downloads/ (so big APK files need not live in git). A copy on the
-    # server always wins. The size is only shown on the Get-the-app page.
-    MOBILE_APP_APK_URL = os.environ.get('MOBILE_APP_APK_URL', '')
-    MOBILE_APP_APK_MB = os.environ.get('MOBILE_APP_APK_MB', '')
-    MOBILE_STAFF_APP_APK_URL = os.environ.get('MOBILE_STAFF_APP_APK_URL', '')
-    MOBILE_STAFF_APP_APK_MB = os.environ.get('MOBILE_STAFF_APP_APK_MB', '')
+    # The APK files (kept out of the main code in git). The server fetches the
+    # one named here once, keeps it in APP_DOWNLOADS_DIR and serves it from the
+    # school's own Get-the-app page. Each address names its version, so a new
+    # APK is a new address. A copy in static/downloads/ always wins.
+    _APK_SOURCE = 'https://raw.githubusercontent.com/samshultz2/testing/app-downloads/'
+    MOBILE_APP_APK_URL = os.environ.get('MOBILE_APP_APK_URL', _APK_SOURCE + 'student/edusyncra-1.3.0.apk')
+    MOBILE_APP_APK_MB = os.environ.get('MOBILE_APP_APK_MB', '41.5')
+    MOBILE_STAFF_APP_APK_URL = os.environ.get('MOBILE_STAFF_APP_APK_URL', _APK_SOURCE + 'staff/edusyncra-staff-1.4.1.apk')
+    MOBILE_STAFF_APP_APK_MB = os.environ.get('MOBILE_STAFF_APP_APK_MB', '54.7')
+    APP_DOWNLOADS_DIR = os.environ.get('APP_DOWNLOADS_DIR', os.path.join(BASE_DIR, 'uploads', 'app_downloads'))
     TENANT_BASE_DOMAIN = os.environ.get('TENANT_BASE_DOMAIN', '')   # e.g. 'edusyncra.site'
     # The school served on the BARE apex host (so the pre-existing school keeps
     # edusyncra.site with no URL change). Empty = apex is the marketing site.
@@ -451,6 +454,8 @@ class ProductionConfig(Config):
 class TestingConfig(Config):
     """Testing configuration"""
     TESTING = True
+    MOBILE_APP_APK_URL = ''
+    MOBILE_STAFF_APP_APK_URL = ''
     DEBUG = False
     WTF_CSRF_ENABLED = False
 

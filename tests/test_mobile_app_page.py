@@ -102,9 +102,48 @@ def test_staff_app_page_and_download(app, client, monkeypatch, tmp_path):
     assert client.get('/app/edusyncra.apk').status_code == 404          # the student app is separate
 
 
-def test_apk_hosted_outside_git(app, client, monkeypatch):
+def test_apk_fetched_once_and_served_from_the_school_site(app, client, monkeypatch, tmp_path):
     import routes.mobile_app as m
     monkeypatch.setattr(m, '_apk_path', lambda name=None: '/nonexistent/x.apk')
+    url = 'https://downloads.example.org/student/edusyncra-1.3.0.apk'
+    monkeypatch.setitem(app.config, 'MOBILE_APP_APK_URL', url)
+    monkeypatch.setitem(app.config, 'MOBILE_APP_APK_MB', '41.5')
+    monkeypatch.setitem(app.config, 'APP_DOWNLOADS_DIR', str(tmp_path / 'dl'))
+    body = b'PK\x03\x04' + b'7' * 4096
+    calls = []
+
+    class Resp:
+        status_code = 200
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def iter_content(self, n): yield body
+
+    import requests
+    monkeypatch.setattr(requests, 'get', lambda u, **kw: calls.append(u) or Resp())
+    page = client.get('/app').get_data(as_text=True)          # starts fetching in the background
+    assert 'Download for Android' in page and '41.5' in page
+    for _ in range(50):                                        # let the background fetch finish
+        if (tmp_path / 'dl').exists() and any(p.suffix == '.apk' for p in (tmp_path / 'dl').iterdir()):
+            break
+        import time; time.sleep(0.05)
+    r = client.get('/app/edusyncra.apk')
+    assert r.status_code == 200 and r.data == body               # from the school's own site, no redirect
+    assert 'EduSyncra-' in r.headers['Content-Disposition'] and r.mimetype == 'application/vnd.android.package-archive'
+    client.get('/app/edusyncra.apk')
+    assert calls == [url]                                        # fetched only once
+    # a broken fetch (not an APK): the student is sent to the address instead
+    monkeypatch.setitem(app.config, 'MOBILE_APP_APK_URL', url.replace('1.3.0', '1.3.1'))
+    body = b'<html>not found</html>'
+    r = client.get('/app/edusyncra.apk')
+    assert r.status_code == 302 and r.headers['Location'].endswith('edusyncra-1.3.1.apk')
+    assert not [p for p in (tmp_path / 'dl').iterdir() if p.name.endswith('.part')]
+
+
+def test_apk_hosted_outside_git(app, client, monkeypatch, tmp_path):
+    import routes.mobile_app as m
+    monkeypatch.setattr(m, '_apk_path', lambda name=None: '/nonexistent/x.apk')
+    monkeypatch.setattr(m, '_download', lambda url, dest: False)       # can't fetch: redirect
+    monkeypatch.setitem(app.config, 'APP_DOWNLOADS_DIR', str(tmp_path))
     monkeypatch.setitem(app.config, 'MOBILE_APP_APK_URL', 'https://downloads.example.org/edusyncra-1.3.0.apk')
     monkeypatch.setitem(app.config, 'MOBILE_APP_APK_MB', '41.5')
     page = client.get('/app').get_data(as_text=True)

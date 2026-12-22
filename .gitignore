@@ -54,3 +54,7 @@ loadtest/students.csv
 # React frontend build deps (the built bundle in static/js/react/ IS committed)
 frontend/node_modules/
 .playwright/
+
+# Built APKs: published to the app-downloads branch (scripts/publish-apk.sh),
+# never committed with the code. Servers fetch and keep them in uploads/.
+static/downloads/*.apk

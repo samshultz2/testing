@@ -27,6 +27,10 @@ def app():
         SQLALCHEMY_DATABASE_URI = (os.environ.get('TEST_DATABASE_URL')
                                    or 'sqlite:///' + os.path.join(tmpdir, 'test.db'))
         BACKUP_RETENTION = 0
+        # never fetch the real app downloads from the internet in tests
+        MOBILE_APP_APK_URL = ''
+        MOBILE_STAFF_APP_APK_URL = ''
+        APP_DOWNLOADS_DIR = os.path.join(tmpdir, 'app_downloads')
 
     return create_app(TestConfig)
 
