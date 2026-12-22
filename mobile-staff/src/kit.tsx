@@ -164,17 +164,17 @@ export function Meter({ value, max, color }: { value: number; max: number; color
 }
 
 /** Big percentage in a ring-coloured circle. */
-export function Ring({ value, label, size = 92 }: { value: number; label?: string; size?: number }) {
+export function Ring({ value, label, size = 92, dark }: { value: number; label?: string; size?: number; dark?: boolean }) {
   const p = Math.max(0, Math.min(100, Math.round(value || 0)));
-  const c = p >= 100 ? C.good : p >= 50 ? C.brand : '#d97706';
+  const c = dark ? (p >= 100 ? '#4ade80' : '#a5b4fc') : p >= 50 ? (p >= 100 ? C.good : C.brand) : '#d97706';
   return (
-    <View style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 8, borderColor: tbd(c + '33'),
+    <View style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 8, borderColor: dark ? 'rgba(255,255,255,0.12)' : tbd(c + '33'),
       alignItems: 'center', justifyContent: 'center' }}>
       <View style={{ position: 'absolute', top: -8, left: -8, right: -8, bottom: -8, borderRadius: size, borderWidth: 8,
-        borderColor: tbd(c), borderLeftColor: tbd(p > 75 ? c : 'transparent'), borderBottomColor: tbd(p > 50 ? c : 'transparent'),
-        borderRightColor: tbd(p > 25 ? c : 'transparent'), transform: [{ rotate: '45deg' }] }} />
-      <Text style={{ fontFamily: F.head, fontSize: 20, color: C.ink }}>{p}%</Text>
-      {label ? <Text style={{ fontSize: 11, color: C.muted }}>{label}</Text> : null}
+        borderColor: dark ? c : tbd(c), borderLeftColor: p > 75 ? (dark ? c : tbd(c)) : 'transparent', borderBottomColor: p > 50 ? (dark ? c : tbd(c)) : 'transparent',
+        borderRightColor: p > 25 ? (dark ? c : tbd(c)) : 'transparent', transform: [{ rotate: '45deg' }] }} />
+      <Text style={{ fontFamily: F.head, fontSize: 20, color: dark ? '#fff' : C.ink }}>{p}%</Text>
+      {label ? <Text style={{ fontSize: 11, color: dark ? 'rgba(255,255,255,0.65)' : C.muted }}>{label}</Text> : null}
     </View>
   );
 }

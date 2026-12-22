@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { act, canWrite, openUrl, pct, useSite } from '../../site';
 import { Banner, Blank, Check, Head, Meter, PageView, Ring, TermClass, useNotice } from '../../kit';
-import { Button, C, Card, Icon, IconBox, IconName, Section, Text } from '../../ui';
+import { Button, C, Card, F, Hero, Icon, IconBox, IconName, Section, Text } from '../../ui';
 import { confirm } from '../../confirm';
 import { Flow, subLine } from './common';
 import { tbg, tfg, tbd } from '../../theme';
@@ -71,31 +71,49 @@ export default function WorkflowScreen({ navigation, route }: any) {
             <Blank icon="hand-left-outline" title="Choose a class" text="Pick a term and class above to see its results checklist, which subjects are still missing scores, and to release results." />
           ) : (
             <>
-              <Card>
+              <Hero compact>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <Ring value={overall} label="ready" />
+                  <Ring value={overall} label="ready" dark size={84} />
                   <View style={{ flex: 1, marginLeft: 16 }}>
-                    <Text style={{ fontSize: 17, fontWeight: '700', color: C.ink }}>
+                    <Text style={{ fontFamily: F.head, fontSize: 19, color: '#fff', lineHeight: 24 }}>
                       {doneCount === steps.length ? 'Ready to print and release' : `${doneCount} of ${steps.length} steps done`}</Text>
-                    <Text style={{ color: C.muted, marginTop: 4, lineHeight: 20 }}>
+                    <Text style={{ color: 'rgba(255,255,255,0.72)', marginTop: 5, lineHeight: 19, fontSize: 13.5 }}>
                       {next ? `Next: ${next.todo}.` : `Every step is complete for ${d.selected_label}.`}</Text>
                   </View>
                 </View>
-                {next && next.href ? <Button title={next.action} iconRight="arrow-forward" onPress={() => go(next.href)} style={{ marginTop: 14 }} /> : null}
-              </Card>
-              <Card style={{ paddingVertical: 4 }}>
+                {next && next.href ? (
+                  <Pressable accessibilityRole="button" onPress={() => go(next.href)} style={({ pressed }) => [{ marginTop: 16, height: 46, borderRadius: 14,
+                    backgroundColor: '#fff', flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, pressed && { opacity: 0.8 }]}>
+                    <Text style={{ fontFamily: F.bold, color: '#15132b', fontSize: 15 }}>{next.action}</Text>
+                    <Icon name="arrow-forward" size={17} color="#15132b" style={{ marginLeft: 6 }} />
+                  </Pressable>
+                ) : null}
+              </Hero>
+              <Section title="Steps" />
+              <Card style={{ paddingVertical: 8 }}>
                 {steps.map((st, i) => {
-                  const ok = frac(st) >= 1; const isNext = next && next.key === st.key;
+                  const ok = frac(st) >= 1; const isNext = next && next.key === st.key; const last = i === steps.length - 1;
                   return (
-                    <Pressable key={st.key} onPress={() => go(st.href)} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 13,
-                      borderBottomWidth: i < steps.length - 1 ? 1 : 0, borderBottomColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
-                      <IconBox name={ok ? 'checkmark' : st.icon} tint={ok ? 'green' : isNext ? 'indigo' : 'slate'} size={40} />
-                      <View style={{ flex: 1, marginLeft: 12 }}>
-                        <Text style={{ fontWeight: '700', color: C.ink }}>{i + 1}. {st.title}</Text>
-                        <Text style={{ fontSize: 13, color: C.muted, marginTop: 2 }}>{st.text}</Text>
-                        {st.total > 1 ? <Meter value={st.done} max={st.total} /> : null}
+                    <Pressable key={st.key} onPress={() => go(st.href)} accessibilityRole="button" accessibilityLabel={`${st.title}. ${st.text}. ${st.action}`}
+                      style={({ pressed }) => [{ flexDirection: 'row' }, pressed && { opacity: 0.6 }]}>
+                      <View style={{ width: 34, alignItems: 'center' }}>
+                        <View style={{ width: 30, height: 30, borderRadius: 15, marginTop: 10, alignItems: 'center', justifyContent: 'center',
+                          backgroundColor: ok ? tbg('#16a34a') : isNext ? C.brand : tbg('#f1f5f9') }}>
+                          {ok ? <Icon name="checkmark" size={16} color="#fff" />
+                            : <Text style={{ fontFamily: F.bold, fontSize: 13, color: isNext ? '#fff' : C.muted }}>{i + 1}</Text>}
+                        </View>
+                        {!last ? <View style={{ flex: 1, width: 2, marginVertical: 3, borderRadius: 1, backgroundColor: ok ? tbg('#86efac') : C.line }} /> : null}
                       </View>
-                      <Text style={{ color: tfg(isNext ? C.brand : C.muted), fontWeight: '700', marginLeft: 8 }}>{st.action}</Text>
+                      <View style={{ flex: 1, marginLeft: 12, paddingTop: 12, paddingBottom: last ? 10 : 16 }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                          <Text style={{ flex: 1, fontFamily: F.semi, fontSize: 15.5, color: C.ink }}>{st.title}</Text>
+                          <View style={{ paddingHorizontal: 11, paddingVertical: 5, borderRadius: 99, backgroundColor: isNext ? C.brand : C.soft }}>
+                            <Text style={{ fontFamily: F.bold, fontSize: 12.5, color: isNext ? '#fff' : C.brand }}>{st.action}</Text>
+                          </View>
+                        </View>
+                        <Text style={{ fontSize: 13, color: C.muted, marginTop: 2 }}>{st.text}</Text>
+                        {st.total > 1 && !ok ? <Meter value={st.done} max={st.total} /> : null}
+                      </View>
                     </Pressable>
                   );
                 })}
@@ -113,10 +131,12 @@ export default function WorkflowScreen({ navigation, route }: any) {
                         <Pressable key={x.id} onPress={() => go(x.url)} style={{ paddingVertical: 12, borderBottomWidth: i < arr.length - 1 ? 1 : 0, borderBottomColor: tbd('#f1f5f9') }}>
                           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                             <View style={{ flex: 1 }}>
-                              <Text style={{ fontWeight: '700', color: C.ink }}>{x.name}</Text>
+                              <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }}>{x.name}</Text>
                               <Text style={{ fontSize: 12.5, color: C.muted }}>{x.teacher || 'No teacher assigned'}</Text>
                             </View>
-                            <Text style={{ fontWeight: '700', color: tfg(pc >= 100 ? C.good : pc >= 50 ? C.warn : C.bad) }}>{pc}%</Text>
+                            <View style={{ paddingHorizontal: 9, paddingVertical: 4, borderRadius: 99, backgroundColor: tbg(pc >= 100 ? '#dcfce7' : pc >= 50 ? '#fef3c7' : '#fee2e2') }}>
+                              <Text style={{ fontFamily: F.bold, fontSize: 12.5, color: tfg(pc >= 100 ? '#15803d' : pc >= 50 ? '#b45309' : '#b91c1c') }}>{pc}%</Text>
+                            </View>
                             <Icon name="chevron-forward" size={16} color={C.faint} style={{ marginLeft: 6 }} />
                           </View>
                           <Meter value={x.entered} max={x.expected} />
@@ -136,11 +156,11 @@ export default function WorkflowScreen({ navigation, route }: any) {
                 ) : null}
               </Card>
               {canWrite(d, 'cards') && u.publish ? (
-                <Card style={d.published ? { borderWidth: 1.5, borderColor: tbd('#a7f3d0') } : undefined}>
+                <Card style={d.published ? { backgroundColor: tbg('#f0fdf4') } : undefined}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
                     <IconBox name={d.published ? 'eye' : 'eye-off'} tint={d.published ? 'green' : 'slate'} size={42} />
                     <View style={{ flex: 1, marginLeft: 12 }}>
-                      <Text style={{ fontWeight: '700', color: C.ink }}>{d.published ? 'Released' : 'Not released'}</Text>
+                      <Text style={{ fontFamily: F.headSemi, fontSize: 16.5, color: C.ink }}>{d.published ? 'Released' : 'Not released'}</Text>
                       <Text style={{ fontSize: 13, color: C.muted }}>{d.published ? 'Parents and the result checker can see this term’s results.' : 'Parents can’t see this term’s results yet.'}</Text>
                     </View>
                   </View>

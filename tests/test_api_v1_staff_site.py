@@ -1684,6 +1684,11 @@ def test_home_birthdays_through_the_app(client, school, app):
         d = client.get('/api/v1/staff/site/api/dashboard/widget/people', headers=h).get_json()
         assert [b['id'] for b in d['birthdays_today']] == [school['kid']]
         assert d['birthdays_today'][0]['full_name'] and 'date_label' in d['birthdays_today'][0]
+        # The card shows the student's class this term, as the students list does.
+        from routes.main import current_class_map
+        with app.app_context():
+            want = current_class_map([school['kid']]).get(school['kid']) or ''
+        assert want and d['birthdays_today'][0]['class_name'] == want
         with app.app_context():
             st = db.session.get(Student, school['kid'])
             st.date_of_birth = date(2012, soon.month, min(soon.day, 28))

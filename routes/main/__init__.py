@@ -298,6 +298,7 @@ def dashboard_payload():
 
     active_enrollments, total_classes, class_stats = _dash_class_stats(active_term, tscope)
     birthdays_today, birthdays_week = _dash_birthdays(tscope)
+    bd_classes = current_class_map([x.id for x in list(birthdays_today) + list(birthdays_week)])
     recent_students = _student_scope(
         Student.query.filter_by(is_active=True), tscope).order_by(
         Student.created_at.desc()).limit(5).all()
@@ -349,8 +350,8 @@ def dashboard_payload():
         class_stats=class_stats,
         attendance_stats=_dash_attendance_stats(active_term, tscope),
         headline_kpis=_dash_headline_kpis(active_term, active_session, tscope),
-        birthdays_today=[_ser_birthday(s) for s in birthdays_today],
-        birthdays_week=[_ser_birthday(s) for s in birthdays_week],
+        birthdays_today=[_ser_birthday(s, bd_classes) for s in birthdays_today],
+        birthdays_week=[_ser_birthday(s, bd_classes) for s in birthdays_week],
         age_distribution=_dash_age_distribution(tscope),
         religion_stats=_dash_religion_stats(tscope),
         total_subjects=Subject.query.filter_by(is_active=True).count(),
@@ -1172,12 +1173,13 @@ def _dash_widget_slice(block_id):
                 'total_students': _dash_student_counts(tscope)['total_students']}
     if block_id == 'people':
         bt, bw = _dash_birthdays(tscope)
+        bcls = current_class_map([x.id for x in list(bt) + list(bw)])
         recent_students = _student_scope(
             Student.query.filter_by(is_active=True), tscope).order_by(
             Student.created_at.desc()).limit(5).all()
         return {
-            'birthdays_today': [_ser_birthday(s) for s in bt],
-            'birthdays_week': [_ser_birthday(s) for s in bw],
+            'birthdays_today': [_ser_birthday(s, bcls) for s in bt],
+            'birthdays_week': [_ser_birthday(s, bcls) for s in bw],
             'recent_students': [_ser_student_brief(s) for s in recent_students],
             'recent_activity': [{'action': a.action, 'detail': a.detail, 'user': a.user,
                                  'created_at': a.created_at.strftime('%d %b %H:%M') if a.created_at else ''}
@@ -1459,10 +1461,12 @@ def _viewer_student_scope(query):
     return q
 
 
-def _ser_birthday(s):
-    """A birthday row for the dashboard (website widget and staff app)."""
+def _ser_birthday(s, classes=None):
+    """A birthday row for the dashboard (website widget and staff app).
+    ``classes`` is {student id: current class name} for the whole list."""
     from utils.student_photo import photo_src
     return {'id': s.id, 'full_name': s.full_name, 'age': s.age, 'gender': s.gender,
+            'class_name': (classes or {}).get(s.id) or '',
             'photo_url': photo_src(s) or '',
             'date_label': s.date_of_birth.strftime('%d %b') if s.date_of_birth else ''}
 

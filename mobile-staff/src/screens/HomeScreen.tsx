@@ -531,22 +531,26 @@ function Birthdays({ data, navigation }: { data: { today: any[]; week: any[] }; 
     <>
       <Head title={data.today.length ? `🎂 Birthdays · ${data.today.length} today` : '🎂 Birthdays this week'} />
       <Tile style={{ paddingHorizontal: 0 }}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 12, gap: 6 }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 12, gap: 8 }}>
           {rows.map((s, i) => {
             const age = s.age != null ? Number(s.age) + (s.now ? 0 : 1) : null;
             return (
               <Pressable key={`${s.id}-${i}`} accessibilityRole="button"
-                accessibilityLabel={`${s.full_name}, ${s.now ? 'today' : s.date_label}${age ? `, turns ${age}` : ''}`}
-                onPress={() => { haptic.tap(); if (s.id) navigation.navigate('Student', { url: `/students/${s.id}` }); }}
-                style={({ pressed }) => [{ width: 72, alignItems: 'center' }, pressed && { opacity: 0.6 }]}>
+                accessibilityLabel={`${s.full_name}${s.class_name ? ', ' + s.class_name : ''}, ${s.now ? 'today' : s.date_label}${age ? `, turns ${age}` : ''}`}
+                onPress={() => { haptic.tap(); if (s.id) navigation.navigate('Student', { id: s.id, name: s.full_name }); }}
+                style={({ pressed }) => [{ width: 136, alignItems: 'center', paddingVertical: 12, paddingHorizontal: 8, borderRadius: 18,
+                  backgroundColor: s.now ? tbg('#fdf2f8') : tbg('#f6f7fb') }, pressed && { opacity: 0.6 }]}>
                 <View style={{ padding: 3, borderRadius: 34, borderWidth: 2, borderColor: s.now ? '#f472b6' : 'transparent' }}>
                   <StudentPhoto id={s.id} photo={s.photo_url} name={s.full_name} gender={s.gender} size={52} />
                   {s.now ? <Text style={{ position: 'absolute', right: -4, bottom: -4, fontSize: 16 }}>🎉</Text> : null}
                 </View>
-                <Text style={{ color: C.ink, fontFamily: F.semi, fontSize: 12, marginTop: 5 }} numberOfLines={1}>{String(s.full_name || '').split(' ')[0]}</Text>
-                <Text style={{ color: s.now ? '#db2777' : C.muted, fontSize: 11, fontFamily: s.now ? F.bold : F.regular }} numberOfLines={1}>
-                  {s.now ? 'Today' : dayOf(s.date_label)}{age ? ` · ${age}` : ''}
-                </Text>
+                <Text style={{ color: C.ink, fontFamily: F.semi, fontSize: 13, marginTop: 7, textAlign: 'center', lineHeight: 17 }} numberOfLines={2}>{s.full_name}</Text>
+                <Text style={{ color: C.muted, fontSize: 12, marginTop: 2, textAlign: 'center' }} numberOfLines={1}>{s.class_name || 'No class'}</Text>
+                <View style={{ marginTop: 7, paddingHorizontal: 9, paddingVertical: 3, borderRadius: 99, backgroundColor: s.now ? tbg('#fce7f3') : C.card }}>
+                  <Text style={{ color: s.now ? tfg('#db2777') : C.slate, fontSize: 11.5, fontFamily: F.bold }} numberOfLines={1}>
+                    {s.now ? 'Today' : `${dayOf(s.date_label)} ${s.date_label}`}{age ? ` · turns ${age}` : ''}
+                  </Text>
+                </View>
               </Pressable>
             );
           })}

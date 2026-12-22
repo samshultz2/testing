@@ -1,7 +1,6 @@
 import React from 'react';
 import { Pressable, ScrollView } from 'react-native';
-import { C, Icon, IconName, Text } from '../../ui';
-import { tbg, tfg, tbd } from '../../theme';
+import { C, F, Icon, IconName, Text } from '../../ui';
 
 const FLOW: { key: string; label: string; icon: IconName; screen: string }[] = [
   { key: 'workflow', label: 'Overview', icon: 'list', screen: 'ResultsWorkflow' },
@@ -16,16 +15,15 @@ export function Flow({ d, current, navigation }: { d: any; current: string; navi
   const f = (d.nav && d.nav.flow) || {};
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 14 }} contentContainerStyle={{ gap: 8 }}>
-      {FLOW.map((s, i) => {
+      {FLOW.map((s) => {
         const on = s.key === current;
         return (
           <Pressable key={s.key} accessibilityRole="tab" accessibilityState={{ selected: on }}
             onPress={() => { if (!on) navigation.replace(s.screen, { url: f[s.key] }); }}
-            style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999,
-              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1.5, borderColor: tbd(on ? C.brand : C.line) }}>
-            <Text style={{ fontWeight: '700', color: tfg(on ? '#fff' : C.faint), marginRight: 6, fontSize: 12 }}>{i + 1}</Text>
-            <Icon name={s.icon} size={15} color={tfg(on ? '#fff' : C.slate)} style={{ marginRight: 5 }} />
-            <Text style={{ fontWeight: '600', color: tfg(on ? '#fff' : C.slate), fontSize: 14 }}>{s.label}</Text>
+            style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999,
+              backgroundColor: on ? C.ink : C.card }}>
+            <Icon name={s.icon} size={15} color={on ? C.bg : C.muted} style={{ marginRight: 6 }} />
+            <Text style={{ fontFamily: on ? F.bold : F.medium, color: on ? C.bg : C.slate, fontSize: 14 }}>{s.label}</Text>
           </Pressable>
         );
       })}
