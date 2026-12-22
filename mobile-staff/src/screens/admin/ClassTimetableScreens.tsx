@@ -3,7 +3,8 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, openUrl, useSite } from '../../site';
 import { ActionMenu, Blank, Head, PageView, SaveBar, Select, Sheet, TermClass, useNotice } from '../../kit';
-import { Button, C, Field, Icon, s, Text } from '../../ui';
+import { Button, C, F, Field, Icon, s, Text } from '../../ui';
+import { LIFT } from '../comms/NoticeCard';
 import { HBars, Panel } from '../results/charts';
 import { Pill, useRefocus, useRun } from './HrScreens';
 import { tbg, tfg, tbd } from '../../theme';
@@ -37,14 +38,14 @@ export function DayAgenda({ d, line }: { d: any; line: (e: any) => { title: stri
           const isT = schoolDay(d.clock) && n === d.clock.weekday;
           return (
             <Pressable key={n} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`${name}, ${plural(c, 'period')}`} onPress={() => setDay(n)}
-              style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : isT ? '#a5b4fc' : C.line) }}>
-              <Text style={{ fontWeight: '800', color: tfg(on ? '#fff' : C.ink) }}>{SHORT[n] || name.slice(0, 3)}</Text>
-              <Text style={{ fontSize: 11.5, color: tfg(on ? '#e0e7ff' : C.muted) }}>{isT ? 'Today' : c}</Text>
+              style={{ flex: 1, alignItems: 'center', paddingVertical: 9, borderRadius: 16, backgroundColor: on ? C.ink : C.card, borderWidth: isT && !on ? 1.5 : 0, borderColor: tbd('#a5b4fc') }}>
+              <Text style={{ fontFamily: F.bold, color: on ? C.bg : C.ink }}>{SHORT[n] || name.slice(0, 3)}</Text>
+              <Text style={{ fontSize: 11.5, color: on ? C.bg : C.muted, opacity: on ? 0.75 : 1 }}>{isT ? 'Today' : c}</Text>
             </Pressable>
           );
         })}
       </View>
-      <View style={[s.card, { paddingVertical: 4 }]}>
+      <View style={[LIFT, { backgroundColor: C.card, borderRadius: 22, paddingHorizontal: 14, paddingVertical: 4, marginBottom: 16, overflow: 'hidden' }]}>
         {d.slots.map((x: any, i: number) => {
           const top = { borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') };
           if (x.is_break) return (
@@ -58,14 +59,14 @@ export function DayAgenda({ d, line }: { d: any; line: (e: any) => { title: stri
           const tag = cur && cur.id === x.id ? 'Now' : nxt && nxt.id === x.id ? 'Next' : null;
           const l = e ? line(e) : null;
           return (
-            <View key={x.id} style={[{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }, top, tag === 'Now' && { backgroundColor: tbg('#f0fdf4'), marginHorizontal: -14, paddingHorizontal: 14 }]}>
+            <View key={x.id} style={[{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12 }, top, tag === 'Now' && { backgroundColor: tbg('#f0fdf4'), marginHorizontal: -14, paddingHorizontal: 14 }]}>
               <View style={{ width: 62 }}>
-                <Text style={{ color: C.ink, fontWeight: '700', fontSize: 13 }}>{x.start}</Text>
+                <Text style={{ color: C.ink, fontFamily: F.bold, fontSize: 13 }}>{x.start}</Text>
                 <Text style={{ color: C.faint, fontSize: 11.5 }}>{x.end}</Text>
               </View>
-              <View style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, marginRight: 10, backgroundColor: tbg(e ? hueOf(e.sid) : '#e2e8f0') }} />
+              <View style={{ width: 5, alignSelf: 'stretch', borderRadius: 3, marginRight: 12, backgroundColor: tbg(e ? hueOf(e.sid) : '#e2e8f0') }} />
               <View style={{ flex: 1 }}>
-                <Text style={{ color: tfg(e ? C.ink : C.faint), fontWeight: e ? '700' : '400' }}>{l ? l.title : 'Free'}</Text>
+                <Text style={{ color: tfg(e ? C.ink : C.faint), fontFamily: e ? F.semi : undefined, fontSize: 15 }}>{l ? l.title : 'Free'}</Text>
                 {l?.sub ? <Text style={{ color: C.muted, fontSize: 12.5 }}>{l.sub}</Text> : null}
               </View>
               {tag ? <Pill text={tag} tint={tag === 'Now' ? 'green' : 'sky'} /> : null}

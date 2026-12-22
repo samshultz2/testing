@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 import { act, canWrite, fmtNum, openUrl, pct, tone, useSite } from '../../site';
-import { ActionMenu, Badge, Blank, Head, PageView, Search, Select, TermClass, Tiles, toneColor, useNotice } from '../../kit';
-import { Button, C, Card, Icon, s, Text } from '../../ui';
+import { ActionMenu, Blank, Head, PageView, Ring, Search, Select, TermClass, toneColor, useNotice } from '../../kit';
+import { Button, C, Card, F, Hero, HeroChips, Icon, s, Section, Text } from '../../ui';
+import { LIFT } from '../comms/NoticeCard';
 import { confirm } from '../../confirm';
 import { Flow, subLine } from './common';
 import { ExportSheet } from './ExportSheet';
 import { tbg, tfg, tbd } from '../../theme';
+
+const MEDAL = [{ fg: '#b45309', bg: '#fef3c7' }, { fg: '#475569', bg: '#e2e8f0' }, { fg: '#c2410c', bg: '#ffedd5' }];
 
 /** Broadsheet: every subject, total, average and position for a class, with
  *  search, a minimum-score filter, export and the class's key numbers. */
@@ -43,7 +46,8 @@ export default function BroadsheetScreen({ navigation, route }: any) {
         const r = await act(u.compute, { term_id: d.term_id, assignment_id: d.assignment_id });
         if (r.ok) { notify('success', r.message); p.refresh(); } else notify('error', r.error || 'Could not compute.');
       };
-      const medal = (pos: number) => (pos === 1 ? 'amber' : pos === 2 ? 'slate' : pos === 3 ? 'orange' : 'indigo') as any;
+      const podium = !hasFilter && !term ? d.rows.filter((r: any) => r.total > 0 && r.position >= 1 && r.position <= 3)
+        .sort((a: any, b: any) => a.position - b.position).slice(0, 3) : [];
       return (
         <>
           <Head title="Broadsheet" sub={subLine(d) || 'Every subject and position for a class'} right={n ? <ActionMenu items={[
@@ -60,13 +64,31 @@ export default function BroadsheetScreen({ navigation, route }: any) {
           <Flow d={d} current="broadsheet" navigation={navigation} />
           {n ? (
             <>
-              <Tiles items={[
-                { label: 'Students', value: n, sub: `${scored.length} with scores` },
-                { label: 'Class average', value: fmtNum(Math.round(avg * 10) / 10), unit: '%', tone: tone(avg, pm) },
-                { label: 'Passing', value: pct(passing, scored.length), unit: '%', sub: `${passing} of ${scored.length} at ${pm}+`, tone: pct(passing, scored.length) >= 50 ? 'good' : 'bad' },
-                top && top.total > 0 && { label: 'Top student', value: fmtNum(top.average), unit: '%', sub: top.student },
-                weakest && { label: 'Weakest subject', value: fmtNum(Math.round(weakest.avg * 10) / 10), sub: weakest.name, tone: tone(weakest.avg, pm) },
-              ]} />
+              <Hero compact>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ color: 'rgba(255,255,255,0.7)', fontFamily: F.semi, fontSize: 13 }}>Class average</Text>
+                    <Text style={{ fontFamily: F.head, color: '#fff', fontSize: 34 }}>{fmtNum(Math.round(avg * 10) / 10)}<Text style={{ fontSize: 18, color: 'rgba(255,255,255,0.7)' }}>%</Text></Text>
+                    <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13 }}>{n} students · {scored.length} with scores</Text>
+                  </View>
+                  <Ring value={pct(passing, scored.length)} label="passing" dark size={84} />
+                </View>
+                <HeroChips items={[[passing, `of ${scored.length} at ${pm}+`],
+                  ...(weakest ? [[fmtNum(Math.round(weakest.avg)), `weakest: ${weakest.name}`] as [string, string]] : [])]} />
+              </Hero>
+              {podium.length ? (
+                <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>
+                  {podium.map((r: any) => (
+                    <View key={r.student_id} style={[LIFT, { flex: 1, backgroundColor: C.card, borderRadius: 20, padding: 12, alignItems: 'center' }]}>
+                      <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: tbg(MEDAL[r.position - 1].bg), alignItems: 'center', justifyContent: 'center' }}>
+                        <Icon name={r.position === 1 ? 'trophy' : 'medal'} size={17} color={tfg(MEDAL[r.position - 1].fg)} />
+                      </View>
+                      <Text style={{ fontFamily: F.semi, color: C.ink, fontSize: 13, textAlign: 'center', marginTop: 8 }} numberOfLines={2}>{r.student}</Text>
+                      <Text style={{ fontFamily: F.bold, color: tfg(MEDAL[r.position - 1].fg), fontSize: 15, marginTop: 2 }}>{fmtNum(r.average)}%</Text>
+                    </View>
+                  ))}
+                </View>
+              ) : null}
               {u.export ? <Button title="Export broadsheet" icon="download" kind="ghost" onPress={() => setShowExport(true)} style={{ marginBottom: 12 }} /> : null}
               <Search value={q} onChange={setQ} placeholder="Find a student" />
               <Pressable onPress={() => setShowFilter(!showFilter)} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
@@ -88,50 +110,71 @@ export default function BroadsheetScreen({ navigation, route }: any) {
                   {hasFilter ? <Button title="Clear filter" kind="ghost" onPress={() => setMinScore('')} style={{ marginTop: 10 }} /> : null}
                 </Card>
               ) : null}
-              {rows.map((r: any) => {
-                const isOpen = open === r.student_id;
-                return (
-                  <Card key={r.student_id} style={{ padding: 14, marginBottom: 10 }}>
-                    <Pressable onPress={() => setOpen(isOpen ? null : r.student_id)} accessibilityState={{ expanded: isOpen }}
-                      style={{ flexDirection: 'row', alignItems: 'center' }}>
-                      <Badge text={r.position || '–'} tint={medal(r.position)} />
-                      <View style={{ flex: 1, marginLeft: 12 }}>
-                        <Text style={{ fontWeight: '700', color: C.ink }}>{r.student}</Text>
-                        <Text style={{ fontSize: 12.5, color: C.muted }}>Total {fmtNum(r.total)} · {r.passed} passed{r.failed ? ` · ${r.failed} failed` : ''}</Text>
+              {rows.length ? (
+                <View style={[LIFT, { backgroundColor: C.card, borderRadius: 22, overflow: 'hidden', marginBottom: 16 }]}>
+                  {rows.map((r: any, i: number) => {
+                    const isOpen = open === r.student_id;
+                    const col = tfg(toneColor(tone(r.average, pm)));
+                    const md = r.position >= 1 && r.position <= 3 ? MEDAL[r.position - 1] : null;
+                    return (
+                      <View key={r.student_id} style={{ borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
+                        <Pressable onPress={() => setOpen(isOpen ? null : r.student_id)} accessibilityRole="button" accessibilityState={{ expanded: isOpen }}
+                          style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 12 }, pressed && { backgroundColor: C.soft }]}>
+                          <View style={{ width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(md ? md.bg : '#f1f5f9') }}>
+                            <Text style={{ fontFamily: F.bold, fontSize: 13, color: tfg(md ? md.fg : '#475569') }}>{r.position || '–'}</Text>
+                          </View>
+                          <View style={{ flex: 1, marginLeft: 12 }}>
+                            <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }} numberOfLines={1}>{r.student}</Text>
+                            <Text style={{ fontSize: 12.5, color: C.muted }}>Total {fmtNum(r.total)} · {r.passed} passed{r.failed ? ` · ${r.failed} failed` : ''}</Text>
+                            <View style={{ height: 5, borderRadius: 5, backgroundColor: tbg('#eef2f7'), marginTop: 6, overflow: 'hidden' }}>
+                              <View style={{ width: `${Math.max(0, Math.min(100, r.average || 0))}%`, height: '100%', borderRadius: 5, backgroundColor: col }} />
+                            </View>
+                          </View>
+                          <Text style={{ fontFamily: F.bold, fontSize: 17, color: col, marginLeft: 12, minWidth: 44, textAlign: 'right' }}>{fmtNum(r.average)}</Text>
+                          <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={17} color={C.faint} style={{ marginLeft: 4 }} />
+                        </Pressable>
+                        {isOpen ? (
+                          <View style={{ paddingHorizontal: 14, paddingBottom: 14 }}>
+                            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                              {d.class_subjects.map((cs: any) => {
+                                const v = r.subjects[String(cs.id)];
+                                return (
+                                  <View key={cs.id} style={{ width: '31%', backgroundColor: C.bg, borderRadius: 14, padding: 9 }}>
+                                    <Text style={{ fontSize: 11.5, color: C.muted }} numberOfLines={1}>{cs.name}</Text>
+                                    <Text style={{ fontFamily: F.bold, fontSize: 15, color: v != null ? tfg(toneColor(tone(v, pm))) : C.faint }}>{v != null ? fmtNum(v) : '–'}</Text>
+                                  </View>
+                                );
+                              })}
+                            </View>
+                            {r.card_url ? <Button title="Report card" icon="id-card" kind="soft" onPress={() => openUrl(navigation, r.card_url)} style={{ marginTop: 12 }} /> : null}
+                          </View>
+                        ) : null}
                       </View>
-                      <Text style={{ fontWeight: '700', fontSize: 17, color: tfg(toneColor(tone(r.average, pm))) }}>{fmtNum(r.average)}</Text>
-                      <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={18} color={C.faint} style={{ marginLeft: 6 }} />
-                    </Pressable>
-                    {isOpen ? (
-                      <View style={{ marginTop: 12 }}>
-                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                          {d.class_subjects.map((cs: any) => {
-                            const v = r.subjects[String(cs.id)];
-                            return (
-                              <View key={cs.id} style={{ width: '31%', backgroundColor: tbg('#f8fafc'), borderRadius: 10, padding: 8 }}>
-                                <Text style={{ fontSize: 11.5, color: C.muted }} numberOfLines={1}>{cs.name}</Text>
-                                <Text style={{ fontWeight: '700', color: tfg(toneColor(tone(v, pm))) }}>{v != null ? fmtNum(v) : '–'}</Text>
-                              </View>
-                            );
-                          })}
-                        </View>
-                        {r.card_url ? <Button title="Report card" icon="id-card" kind="ghost" onPress={() => openUrl(navigation, r.card_url)} style={{ marginTop: 10 }} /> : null}
-                      </View>
-                    ) : null}
-                  </Card>
-                );
-              })}
+                    );
+                  })}
+                </View>
+              ) : null}
               {!rows.length ? <Text style={{ color: C.muted, textAlign: 'center', padding: 16 }}>No students match.</Text> : null}
               {subjAvg.length && !hasFilter && !term ? (
-                <Card>
-                  <Text style={{ fontWeight: '700', color: C.ink, marginBottom: 8 }}>Subject averages</Text>
-                  {subjAvg.map((x: any) => (
-                    <View key={x.id} style={{ flexDirection: 'row', paddingVertical: 5 }}>
-                      <Text style={{ flex: 1, color: C.slate }}>{x.name}</Text>
-                      <Text style={{ fontWeight: '700', color: tfg(toneColor(tone(x.avg, pm))) }}>{fmtNum(Math.round(x.avg * 10) / 10)}</Text>
-                    </View>
-                  ))}
-                </Card>
+                <>
+                  <Section title="Subject averages" />
+                  <View style={[LIFT, { backgroundColor: C.card, borderRadius: 22, padding: 16, marginBottom: 14 }]}>
+                    {subjAvg.slice().sort((x: any, y: any) => y.avg - x.avg).map((x: any) => {
+                      const col = tfg(toneColor(tone(x.avg, pm)));
+                      return (
+                        <View key={x.id} style={{ marginBottom: 11 }}>
+                          <View style={{ flexDirection: 'row', marginBottom: 5 }}>
+                            <Text style={{ flex: 1, color: C.ink, fontFamily: F.medium, fontSize: 14 }} numberOfLines={1}>{x.name}</Text>
+                            <Text style={{ fontFamily: F.bold, color: col, fontSize: 14 }}>{fmtNum(Math.round(x.avg * 10) / 10)}</Text>
+                          </View>
+                          <View style={{ height: 8, borderRadius: 8, backgroundColor: tbg('#eef2f7'), overflow: 'hidden' }}>
+                            <View style={{ width: `${Math.max(0, Math.min(100, x.avg))}%`, height: '100%', borderRadius: 8, backgroundColor: col }} />
+                          </View>
+                        </View>
+                      );
+                    })}
+                  </View>
+                </>
               ) : null}
               <Text style={{ color: C.muted, fontSize: 12.5, textAlign: 'center' }}>
                 Green 70 and above · amber {pm}–69 · red below {pm} (fail)</Text>

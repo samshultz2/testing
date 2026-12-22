@@ -1,30 +1,83 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Linking, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 import { afterTouch } from '../touch';
 import { api, Form } from '../api';
 import { useLoad } from '../useLoad';
 import { confirm } from '../confirm';
-import { Button, C, Card, Choices, Empty, ErrorBox, Field, Group, Loading, Pill, Row, Screen, Section, Text } from '../ui';
+import { Avatar, Button, C, Card, Choices, Empty, ErrorBox, F, Field, Icon, IconName, Loading, Pill, Row, Screen, Section, Text } from '../ui';
+import { tbg, tfg, tbd } from '../theme';
+import { LIFT } from './comms/NoticeCard';
 import { useLeaveGuard } from '../leaveGuard';
+
+const CH: Record<string, { icon: IconName; fg: string; bg: string }> = {
+  SMS: { icon: 'chatbox-ellipses', fg: '#0369a1', bg: '#e0f2fe' },
+  WhatsApp: { icon: 'logo-whatsapp', fg: '#15803d', bg: '#dcfce7' },
+  Email: { icon: 'mail', fg: '#7c3aed', bg: '#ede9fe' },
+};
+const chOf = (t: string) => CH[t] || { icon: 'chatbubbles' as IconName, fg: '#4338ca', bg: '#e0e7ff' };
+
+/** A big tappable card that starts something (new message, new notice). */
+export function StartCard({ icon, title, sub, onPress }: { icon: IconName; title: string; sub: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button"
+      style={({ pressed }) => [LIFT, { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderRadius: 22, padding: 14, marginBottom: 16 }, pressed && { opacity: 0.7 }]}>
+      <View style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: C.brand, alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name={icon} size={20} color="#fff" />
+      </View>
+      <View style={{ flex: 1, marginLeft: 12 }}>
+        <Text style={{ fontFamily: F.semi, color: C.ink, fontSize: 15.5 }}>{title}</Text>
+        <Text style={{ color: C.muted, fontSize: 13 }}>{sub}</Text>
+      </View>
+      <Icon name="add-circle" size={24} color={C.brand} />
+    </Pressable>
+  );
+}
+
+function SentBar({ sent, total }: { sent: number; total: number }) {
+  const p = total ? Math.min(100, Math.round((sent / total) * 100)) : 0;
+  return (
+    <View style={{ height: 6, borderRadius: 6, backgroundColor: tbg('#e2e8f0'), overflow: 'hidden', marginTop: 8 }}>
+      <View style={{ width: `${p}%`, height: '100%', borderRadius: 6, backgroundColor: tbg(p >= 100 ? '#16a34a' : '#6366f1') }} />
+    </View>
+  );
+}
 
 export default function MessagesScreen({ navigation }: any) {
   const list = useLoad(() => api.web('messages'));
   const items = (list.data?.items || []).filter((i: any) => i.kind === 'campaign');
   return (
     <Screen refreshing={list.loading && !!list.data} onRefresh={list.reload}>
-      <Button title="New message to parents" icon="create-outline" style={{ marginBottom: 14 }}
+      <StartCard icon="create" title="New message to parents" sub="SMS or WhatsApp, to everyone, a class or chosen students"
         onPress={() => navigation.navigate('Compose', { onDone: list.reload })} />
       {list.error ? <ErrorBox message={list.error} onRetry={list.reload} /> : null}
       {list.loading && !list.data ? <Loading /> : null}
       <Section title="Recent messages" />
-      <Group>
-        {items.length ? items.map((m: any) => (
-          <Row key={`${m.kind}-${m.id}`} title={m.title || m.subject || 'Message'}
-            sub={[m.date, m.audience_label, m.type, `${m.sent_count}/${m.recipient_count} sent`].filter(Boolean).join(' · ')}
-            icon="chatbubbles" tint="sky" right={m.status ? <Pill text={m.status} tint="slate" /> : undefined}
-            onPress={() => navigation.navigate('Message', { id: m.id })} />
-        )) : !list.loading ? <Empty icon="chatbubbles-outline" text="No messages sent yet." /> : null}
-      </Group>
+      {items.length ? (
+        <View style={[LIFT, { backgroundColor: C.card, borderRadius: 22, overflow: 'hidden', marginBottom: 16 }]}>
+          {items.map((m: any, i: number) => {
+            const ch = chOf(m.type);
+            return (
+              <Pressable key={`${m.kind}-${m.id}`} onPress={() => navigation.navigate('Message', { id: m.id })} accessibilityRole="button"
+                style={({ pressed }) => [{ flexDirection: 'row', paddingHorizontal: 14, paddingVertical: 13, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { backgroundColor: C.soft }]}>
+                <View style={{ width: 40, height: 40, borderRadius: 13, backgroundColor: tbg(ch.bg), alignItems: 'center', justifyContent: 'center' }}>
+                  <Icon name={ch.icon} size={19} color={tfg(ch.fg)} />
+                </View>
+                <View style={{ flex: 1, marginLeft: 12 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <Text style={{ flex: 1, fontFamily: F.semi, fontSize: 15, color: C.ink }} numberOfLines={1}>{m.title || m.subject || 'Message'}</Text>
+                    <Text style={{ color: C.faint, fontSize: 12, marginLeft: 8 }}>{m.date}</Text>
+                  </View>
+                  <Text style={{ color: C.muted, fontSize: 13 }} numberOfLines={1}>{[m.audience_label, m.type, m.status].filter(Boolean).join(' · ')}</Text>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ flex: 1 }}><SentBar sent={m.sent_count} total={m.recipient_count} /></View>
+                    <Text style={{ color: C.slate, fontSize: 12, fontFamily: F.bold, marginLeft: 10, marginTop: 8 }}>{m.sent_count}/{m.recipient_count}</Text>
+                  </View>
+                </View>
+              </Pressable>
+            );
+          })}
+        </View>
+      ) : !list.loading ? <Card><Empty icon="chatbubbles-outline" text="No messages sent yet." /></Card> : null}
     </Screen>
   );
 }
@@ -129,31 +182,60 @@ export function MessageScreen({ route }: any) {
     await Linking.openURL(url);
     try { await api.webPost(`messages/${id}/recipient/${r.id}/sent`, new Form({})); m.reload(); } catch { /* ignore */ }
   };
+  const ch = chOf(msg.channel);
+  const done = msg.recipient_count && msg.sent_count >= msg.recipient_count;
   return (
     <Screen refreshing={m.loading} onRefresh={m.reload}>
-      <Card>
-        <Text style={{ fontSize: 17, fontWeight: '700', color: C.ink }}>{msg.title}</Text>
-        <Text style={{ color: C.muted, fontSize: 13, marginTop: 2 }}>{[msg.channel, msg.audience_label, msg.created_at].filter(Boolean).join(' · ')}</Text>
-        <Text style={{ color: C.slate, marginTop: 10, lineHeight: 21 }}>{msg.body}</Text>
-        <View style={{ flexDirection: 'row', marginTop: 12, gap: 6 }}>
-          <Pill text={msg.status} tint="slate" />
-          <Pill text={`${msg.sent_count}/${msg.recipient_count} sent`} tint={msg.sent_count >= msg.recipient_count ? 'green' : 'amber'} />
+      <View style={[LIFT, { backgroundColor: C.card, borderRadius: 22, padding: 16, marginBottom: 14 }]}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <View style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: tbg(ch.bg), alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name={ch.icon} size={20} color={tfg(ch.fg)} />
+          </View>
+          <View style={{ flex: 1, marginLeft: 12 }}>
+            <Text style={{ fontFamily: F.headSemi, fontSize: 17, color: C.ink }}>{msg.title}</Text>
+            <Text style={{ color: C.muted, fontSize: 13 }}>{[msg.channel, msg.audience_label, msg.created_at].filter(Boolean).join(' · ')}</Text>
+          </View>
         </View>
-      </Card>
-      {note ? <Text style={{ color: C.good, textAlign: 'center', marginBottom: 10, fontWeight: '600' }}>{note}</Text> : null}
+        <View style={{ backgroundColor: C.bg, borderRadius: 16, borderTopLeftRadius: 4, padding: 12, marginTop: 14 }}>
+          <Text style={{ color: C.ink, lineHeight: 21.5, fontSize: 14.5 }}>{msg.body}</Text>
+        </View>
+        <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: 14 }}>
+          <Text style={{ fontFamily: F.head, fontSize: 24, color: C.ink }}>{msg.sent_count}</Text>
+          <Text style={{ color: C.muted, marginLeft: 5, flex: 1 }}>of {msg.recipient_count} sent</Text>
+          <Pill text={done ? 'All sent' : msg.status} tint={done ? 'green' : 'slate'} />
+        </View>
+        <SentBar sent={msg.sent_count} total={msg.recipient_count} />
+      </View>
+      {note ? <Text style={{ color: C.good, textAlign: 'center', marginBottom: 10, fontFamily: F.semi }}>{note}</Text> : null}
       {err ? <ErrorBox message={err} /> : null}
       {d.gateway_ready && d.pending_count ? <Button title={`Send to ${d.pending_count} now`} icon="send" busy={busy} onPress={sendAll} style={{ marginBottom: 14 }} /> : null}
       {!d.gateway_ready && d.pending_count ? (
-        <Text style={{ color: C.muted, fontSize: 13, marginBottom: 10 }}>Tap a parent to open {msg.channel === 'SMS' ? 'SMS' : 'WhatsApp'} with the message ready. It’s marked sent when you come back.</Text>
+        <View style={{ flexDirection: 'row', backgroundColor: C.soft, borderRadius: 16, padding: 12, marginBottom: 14 }}>
+          <Icon name="information-circle" size={18} color={C.brand} />
+          <Text style={{ color: C.slate, fontSize: 13, marginLeft: 8, flex: 1, lineHeight: 19 }}>Tap a parent to open {msg.channel === 'SMS' ? 'SMS' : 'WhatsApp'} with the message ready. It’s marked sent when you come back.</Text>
+        </View>
       ) : null}
       <Section title={`Recipients (${d.rows?.length || 0})`} />
-      <Group>
-        {(d.rows || []).map((r: any) => (
-          <Row key={r.id} title={r.parent_name || 'Parent'} sub={`${r.student_name} · ${r.phone || 'no number'}`}
-            icon={r.status === 'Sent' ? 'checkmark-circle' : 'ellipse-outline'} tint={r.status === 'Sent' ? 'green' : 'slate'}
-            onPress={!d.gateway_ready && r.status !== 'Sent' && r.phone ? () => viaPhone(r) : undefined} />
-        ))}
-      </Group>
+      <View style={[LIFT, { backgroundColor: C.card, borderRadius: 22, overflow: 'hidden', marginBottom: 16 }]}>
+        {(d.rows || []).map((r: any, i: number) => {
+          const ok = r.status === 'Sent';
+          const tap = !d.gateway_ready && !ok && r.phone ? () => viaPhone(r) : undefined;
+          return (
+            <Pressable key={r.id} onPress={tap} disabled={!tap} accessibilityRole={tap ? 'button' : undefined}
+              style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { backgroundColor: C.soft }]}>
+              <Avatar name={r.parent_name || r.student_name} size={38} />
+              <View style={{ flex: 1, marginLeft: 12 }}>
+                <Text style={{ fontFamily: F.semi, color: C.ink, fontSize: 14.5 }} numberOfLines={1}>{r.parent_name || 'Parent'}</Text>
+                <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={1}>{r.student_name} · {r.phone || 'no number'}</Text>
+              </View>
+              {ok ? <Icon name="checkmark-circle" size={22} color={tfg('#16a34a')} />
+                : tap ? <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg(ch.bg), borderRadius: 99, paddingHorizontal: 10, paddingVertical: 5 }}>
+                    <Icon name={ch.icon} size={14} color={tfg(ch.fg)} /><Text style={{ color: tfg(ch.fg), fontFamily: F.bold, fontSize: 12, marginLeft: 4 }}>Send</Text></View>
+                  : <Icon name="ellipse-outline" size={20} color={C.faint} />}
+            </Pressable>
+          );
+        })}
+      </View>
     </Screen>
   );
 }

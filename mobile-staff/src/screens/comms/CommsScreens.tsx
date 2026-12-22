@@ -9,7 +9,7 @@ import { act, download, openUrl, upload, useSite, withQuery } from '../../site';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, Pill, s, Text } from '../../ui';
 import { HBars, Panel, StackBar } from '../results/charts';
-import { AudienceChips, NoticeCard } from './NoticeCard';
+import { AudienceChips, LIFT, NoticeCard } from './NoticeCard';
 import { tbg, tfg, tbd } from '../../theme';
 import { useLeaveGuard } from '../../leaveGuard';
 
@@ -198,18 +198,27 @@ export function InboxScreen({ navigation, route }: any) {
               <Button title="New conversation" icon="create" onPress={() => setNewOpen(true)} style={{ marginTop: 10 }} />
             </Blank>
           ) : (
-            <View style={[s.card, { paddingVertical: 4 }]}>
+            <View style={[LIFT, { backgroundColor: C.card, borderRadius: 22, overflow: 'hidden', marginBottom: 16 }]}>
               {list.map((c: any, i: number) => (
                 <Pressable key={c.id} onPress={() => navigation.navigate('InboxThread', { url: `/communication/inbox/${c.id}`, title: c.title })}
-                  style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
-                  {c.kind === 'group' ? <View style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: tbg('#eef2ff'), alignItems: 'center', justifyContent: 'center' }}><Icon name="people" size={20} color={C.brand} /></View> : <Avatar name={c.title} size={42} />}
-                  <View style={{ flex: 1, marginHorizontal: 10 }}>
-                    <Text style={{ fontWeight: c.unread ? '800' : '700', color: C.ink }} numberOfLines={1}>{c.title}</Text>
-                    <Text style={{ color: tfg(c.unread ? C.ink : C.muted), fontSize: 13 }} numberOfLines={1}>{c.last || 'No messages yet'}</Text>
+                  accessibilityRole="button" accessibilityLabel={`${c.title}${c.unread ? `, ${c.unread} unread` : ''}`}
+                  style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 13, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') },
+                    c.unread ? { backgroundColor: tbg('#f5f7ff') } : null, pressed && { backgroundColor: C.soft }]}>
+                  <View>
+                    {c.kind === 'group'
+                      ? <View style={{ width: 46, height: 46, borderRadius: 16, backgroundColor: tbg('#e0e7ff'), alignItems: 'center', justifyContent: 'center' }}><Icon name="people" size={21} color={C.brand} /></View>
+                      : <Avatar name={c.title} size={46} />}
+                    {c.unread ? <View style={{ position: 'absolute', right: -1, top: -1, width: 13, height: 13, borderRadius: 7, backgroundColor: C.brand, borderWidth: 2, borderColor: C.card }} /> : null}
                   </View>
-                  <View style={{ alignItems: 'flex-end' }}>
-                    <Text style={{ color: C.muted, fontSize: 11.5 }}>{c.last_at}</Text>
-                    {c.unread ? <View style={{ minWidth: 20, height: 20, borderRadius: 10, backgroundColor: C.brand, alignItems: 'center', justifyContent: 'center', marginTop: 4, paddingHorizontal: 5 }}><Text style={{ color: '#fff', fontSize: 11.5, fontWeight: '800' }}>{c.unread}</Text></View> : null}
+                  <View style={{ flex: 1, marginHorizontal: 12 }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                      <Text style={{ flex: 1, fontFamily: c.unread ? F.bold : F.semi, fontSize: 15, color: C.ink }} numberOfLines={1}>{c.title}</Text>
+                      <Text style={{ color: c.unread ? C.brand : C.faint, fontSize: 11.5, fontFamily: c.unread ? F.bold : undefined, marginLeft: 8 }}>{c.last_at}</Text>
+                    </View>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 2 }}>
+                      <Text style={{ flex: 1, color: tfg(c.unread ? C.ink : C.muted), fontSize: 13.5 }} numberOfLines={1}>{c.last || 'No messages yet'}</Text>
+                      {c.unread ? <View style={{ minWidth: 20, height: 20, borderRadius: 10, backgroundColor: C.brand, alignItems: 'center', justifyContent: 'center', marginLeft: 8, paddingHorizontal: 6 }}><Text style={{ color: '#fff', fontSize: 11.5, fontFamily: F.bold }}>{c.unread}</Text></View> : null}
+                    </View>
                   </View>
                 </Pressable>
               ))}
@@ -259,7 +268,7 @@ export function InboxThreadScreen({ navigation, route }: any) {
           return (
             <View key={m.id} style={{ alignItems: m.mine ? 'flex-end' : 'flex-start', marginTop: prev && prev.mine === m.mine ? 3 : 10 }}>
               {showName ? <Text style={{ color: C.muted, fontSize: 11.5, marginBottom: 2, marginLeft: 4 }}>{m.sender}</Text> : null}
-              <View style={{ maxWidth: '82%', backgroundColor: tbg(m.mine ? C.brand : '#fff'), borderRadius: 16, borderBottomRightRadius: m.mine ? 4 : 16, borderBottomLeftRadius: m.mine ? 16 : 4, paddingHorizontal: 12, paddingVertical: 8 }}>
+              <View style={[!m.mine && LIFT, { maxWidth: '82%', backgroundColor: m.mine ? C.brand : C.card, borderRadius: 20, borderBottomRightRadius: m.mine ? 6 : 20, borderBottomLeftRadius: m.mine ? 20 : 6, paddingHorizontal: 14, paddingVertical: 9 }]}>
                 {m.body ? <Text style={{ color: tfg(m.mine ? '#fff' : C.ink), fontSize: 15, lineHeight: 20 }}>{m.body}</Text> : null}
                 {m.attachment ? <AttachChip att={m.attachment} /> : null}
                 <Text style={{ color: tfg(m.mine ? '#c7d2fe' : C.faint), fontSize: 10.5, marginTop: 3, alignSelf: 'flex-end' }}>{m.at}</Text>
@@ -269,16 +278,16 @@ export function InboxThreadScreen({ navigation, route }: any) {
         })}
       </ScrollView>
       {err ? <Banner tone="error" text={err} onClose={() => setErr('')} /> : null}
-      <View style={{ backgroundColor: tbg('#fff'), borderTopWidth: 1, borderTopColor: C.line, padding: 8 }}>
+      <View style={{ backgroundColor: C.bg, paddingHorizontal: 10, paddingBottom: 10, paddingTop: 4 }}>
         {att ? <AttachChip att={att} onRemove={() => setAtt(null)} /> : null}
-        <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
+        <View style={[LIFT, { flexDirection: 'row', alignItems: 'flex-end', backgroundColor: C.card, borderRadius: 26, padding: 5 }]}>
           <Pressable accessibilityLabel="Attach a file" onPress={async () => { const a = await uploadAttachment(); if (a) setAtt(a); }} style={{ padding: 9 }}>
             <Icon name="attach" size={22} color={C.slate} />
           </Pressable>
           <TextInput value={text} onChangeText={setText} placeholder="Message" placeholderTextColor={C.faint} multiline accessibilityLabel="Message"
-            style={{ flex: 1, maxHeight: 120, backgroundColor: C.bg, borderRadius: 18, paddingHorizontal: 14, paddingVertical: 9, color: C.ink, fontSize: 15 }} />
+            style={{ flex: 1, maxHeight: 120, paddingHorizontal: 6, paddingVertical: 10, color: C.ink, fontSize: 15 }} />
           <Pressable accessibilityLabel="Send" disabled={busy || (!text.trim() && !att)} onPress={send}
-            style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: tbg(text.trim() || att ? C.brand : C.line), alignItems: 'center', justifyContent: 'center', marginLeft: 6 }}>
+            style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: tbg(text.trim() || att ? C.brand : C.line), alignItems: 'center', justifyContent: 'center', marginLeft: 6 }}>
             <Icon name="send" size={18} color={tfg('#fff')} />
           </Pressable>
         </View>

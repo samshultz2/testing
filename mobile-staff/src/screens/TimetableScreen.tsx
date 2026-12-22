@@ -3,7 +3,9 @@ import { Pressable, View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
 import { Select } from '../kit';
-import { C, Card, Empty, ErrorBox, Icon, Loading, Screen, Text } from '../ui';
+import { LinearGradient } from 'expo-linear-gradient';
+import { C, Card, Empty, ErrorBox, F, Hero, HeroChips, Icon, Loading, Screen, Section, Text } from '../ui';
+import { LIFT } from './comms/NoticeCard';
 import { DayAgenda } from './admin/ClassTimetableScreens';
 import { tbg, tfg, tbd } from '../theme';
 import { kept } from '../offline/kept';
@@ -26,6 +28,7 @@ export default function TimetableScreen({ navigation }: any) {
   const mins = nxt ? nxt.m0 - clock.minutes : 0;
   const inT = mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins} min`;
   const maxD = Math.max(1, ...Object.values(d.by_day || {}).map(Number));
+  const week = Object.values(d.by_day || {}).reduce((a: number, x: any) => a + (Number(x) || 0), 0);
   const hero = curE ? { k: `Teaching now · until ${cur.end}`, h: curE.name, p: curE.klass, live: true }
     : nxtE ? { k: `Next · ${nxt.start}${mins > 0 ? ` (in ${inT})` : ''}`, h: nxtE.name, p: nxtE.klass }
       : { k: today >= 0 ? 'Today' : 'Weekend', h: today >= 0 ? (todays.length ? 'Done for today' : 'No lessons today') : 'Enjoy the weekend', p: today >= 0 ? `${todays.length} lesson${todays.length === 1 ? '' : 's'} today` : '' };
@@ -36,26 +39,35 @@ export default function TimetableScreen({ navigation }: any) {
       ) : null}
       {!d.period_count ? <Card><Empty icon="calendar-outline" text={d.empty_message || 'No periods yet.'} /></Card> : (
         <>
-          <Card style={{ backgroundColor: tbg(hero.live ? '#ecfdf5' : '#eef2ff') }}>
-            <Text style={{ color: tfg(hero.live ? '#047857' : C.brand), fontSize: 12.5, fontWeight: '800', textTransform: 'uppercase' }}>{hero.k}</Text>
-            <Text style={{ color: C.ink, fontSize: 22, fontWeight: '800', marginTop: 4 }}>{hero.h}</Text>
-            {hero.p ? <Text style={{ color: C.slate, marginTop: 2 }}>{hero.p}</Text> : null}
-          </Card>
-          <Card>
-            <Text style={{ color: C.muted, fontSize: 12, fontWeight: '700', marginBottom: 8 }}>LESSONS PER DAY</Text>
-            <View style={{ flexDirection: 'row', alignItems: 'flex-end', height: 86 }}>
+          <Hero compact>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              {hero.live ? <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: '#4ade80', marginRight: 7 }} /> : null}
+              <Text style={{ color: hero.live ? '#86efac' : 'rgba(255,255,255,0.7)', fontFamily: F.semi, fontSize: 13 }}>{hero.k}</Text>
+            </View>
+            <Text style={{ fontFamily: F.head, color: '#fff', fontSize: 26, marginTop: 6 }} numberOfLines={2}>{hero.h}</Text>
+            {hero.p ? <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 14, marginTop: 2 }}>{hero.p}</Text> : null}
+            <HeroChips items={[[week, week === 1 ? 'lesson this week' : 'lessons this week'],
+              ...(d.classes?.length ? [[d.classes.length, d.classes.length === 1 ? 'class' : 'classes'] as [number, string]] : [])]} />
+          </Hero>
+          <Section title="Lessons per day" />
+          <View style={[LIFT, { backgroundColor: C.card, borderRadius: 22, padding: 16, marginBottom: 16 }]}>
+            <View style={{ flexDirection: 'row', alignItems: 'flex-end', height: 96 }}>
               {(d.days || []).map(([n, name]: [number, string]) => {
                 const c = d.by_day?.[n] || 0;
+                const on = n === today;
                 return (
                   <View key={n} style={{ flex: 1, alignItems: 'center' }} accessibilityLabel={`${name}: ${c}`}>
-                    <Text style={{ fontSize: 12, fontWeight: '700', color: C.ink }}>{c}</Text>
-                    <View style={{ width: 22, height: Math.max(4, (c / maxD) * 52), borderRadius: 6, marginTop: 3, backgroundColor: tbg(n === today ? C.brand : '#c7d2fe') }} />
-                    <Text style={{ fontSize: 12, color: tfg(n === today ? C.brand : C.muted), marginTop: 4, fontWeight: n === today ? '800' : '500' }}>{name.slice(0, 3)}</Text>
+                    <Text style={{ fontSize: 12.5, fontFamily: F.bold, color: on ? C.brand : C.ink }}>{c}</Text>
+                    <View style={{ width: 26, height: Math.max(6, (c / maxD) * 56), borderRadius: 9, marginTop: 4, overflow: 'hidden', backgroundColor: tbg('#e0e7ff') }}>
+                      {on ? <LinearGradient colors={['#8B7CFF', '#6366f1']} style={{ flex: 1 }} /> : null}
+                    </View>
+                    <Text style={{ fontSize: 12, color: tfg(on ? C.brand : C.muted), marginTop: 5, fontFamily: on ? F.bold : F.medium }}>{name.slice(0, 3)}</Text>
                   </View>
                 );
               })}
             </View>
-          </Card>
+          </View>
+          <Section title="Day by day" />
           <DayAgenda d={d} line={(e) => ({ title: e.name, sub: e.klass })} />
         </>
       )}
@@ -63,7 +75,7 @@ export default function TimetableScreen({ navigation }: any) {
       <Pressable onPress={() => navigation.navigate('TtClass')} accessibilityRole="button"
         style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', padding: 12 }}>
         <Icon name="grid-outline" size={16} color={C.brand} />
-        <Text style={{ color: C.brand, fontWeight: '700', marginLeft: 6 }}>Class timetables</Text>
+        <Text style={{ color: C.brand, fontFamily: F.bold, marginLeft: 6 }}>Class timetables</Text>
       </Pressable>
     </Screen>
   );
