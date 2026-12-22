@@ -53,6 +53,23 @@
       <span class="end"><button type="button" class="p-btn sm" id="shInstallBtn">Install</button><button type="button" class="ic-btn" id="shInstallX" aria-label="Not now" style="border:0;background:none;color:#94a3b8;cursor:pointer;width:34px;height:34px"><i class="fas fa-xmark"></i></button></span></div>
   </div>
 
+  {% if week_goal %}
+  {% set wg = week_goal %}
+  <a class="sa-list" href="{{ url_for('mock_jamb_portal.study_session', subject_id=wg.subject_id, mode='practice') }}" style="display:block;text-decoration:none;margin-bottom:.7rem" aria-label="This week's goal: {{ wg.line }}">
+    <div class="sa-row" style="gap:.9rem">
+      <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="flex:none">
+        <circle cx="28" cy="28" r="23" fill="none" stroke="#e2e8f0" stroke-width="7"/>
+        <circle cx="28" cy="28" r="23" fill="none" stroke="{{ '#16a34a' if wg.met else '#4f46e5' }}" stroke-width="7" stroke-linecap="round"
+          stroke-dasharray="{{ (144.5 * wg.pct / 100)|round(1) }} 144.5" transform="rotate(-90 28 28)"/>
+        <text x="28" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">{{ wg.pct }}%</text>
+      </svg>
+      <span class="tx"><b>{% if wg.met %}Goal met · {{ wg.subject }}{% else %}This week: {{ wg.target }} {{ wg.subject }} questions{% endif %}</b>
+        <small>{{ wg.done }} of {{ wg.target }} done · {{ wg.line }}</small></span>
+      <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </div>
+  </a>
+  {% endif %}
+
   <h2 class="sa-h">Today <a href="{{ url_for('mock_jamb_portal.study_plan') }}">My week</a></h2>
   <div class="sa-list">
     {% for it in plan_today %}

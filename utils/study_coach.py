@@ -703,3 +703,68 @@ def plan_view(student, week=None, today=None, only_today=False):
             'phase': phase_info(left), 'road': road(student, today),
             'catchup': sum(1 for x in out if x.get('catchup')),
             'today': [x for x in out if x['day'] == today.isoformat()]}
+
+
+# ---- weekly goal -----------------------------------------------------------------
+def _goal_target(score):
+    """Questions for the week: more when the subject is weak."""
+    if score is None or score < 40:
+        return 80
+    if score < 60:
+        return 60
+    return 40
+
+
+def week_goal(student, today=None):
+    """This week's goal in the focus JAMB subject: {subject_id, subject, target,
+    done, pct, met, just_met, days_left, line} or None (JAMB over, or no JAMB
+    subjects). ``done`` counts different questions answered this week."""
+    from datetime import datetime, timedelta
+    from models import db, local_now, Subject, StudyAnswer, StudyWeekGoal
+    now = local_now()
+    today = today or now.date()
+    monday = today - timedelta(days=today.weekday())
+    try:
+        StudyWeekGoal.__table__.create(bind=db.engine, checkfirst=True)
+        g = StudyWeekGoal.query.filter_by(student_id=student.id, week_start=monday).first()
+        if g is None:
+            f = focus_subject(student, today)
+            if not f:
+                return None
+            g = StudyWeekGoal(student_id=student.id, week_start=monday, subject_id=f['id'],
+                              target=_goal_target(f.get('score')))
+            db.session.add(g)
+            db.session.commit()
+    except Exception:
+        db.session.rollback()
+        return None
+    from utils import study
+    if not study.jamb_focus(student, today):
+        return None
+    sub = db.session.get(Subject, g.subject_id)
+    start = datetime.combine(monday, datetime.min.time())
+    done = (db.session.query(db.func.count(db.distinct(StudyAnswer.question_id)))
+            .filter(StudyAnswer.student_id == student.id, StudyAnswer.subject_id == g.subject_id,
+                    StudyAnswer.created_at >= start, StudyAnswer.created_at < start + timedelta(days=7))
+            .scalar() or 0)
+    met = done >= g.target
+    just_met = False
+    if met and g.met_at is None:
+        g.met_at = now
+        just_met = True
+        try:
+            db.session.commit()
+        except Exception:
+            db.session.rollback()
+    name = sub.name if sub else 'your focus subject'
+    left = 6 - today.weekday()
+    if met:
+        line = 'Well done! You hit your %s goal for this week. 🎉' % name
+    else:
+        more = g.target - done
+        line = '%d more %s question%s this week%s.' % (
+            more, name, '' if more == 1 else 's',
+            '' if left <= 0 else ' · %d day%s left' % (left, '' if left == 1 else 's'))
+    return {'subject_id': g.subject_id, 'subject': name, 'target': g.target, 'done': min(done, g.target),
+            'answered': done, 'pct': min(100, round(100 * done / g.target)) if g.target else 0,
+            'met': met, 'just_met': just_met, 'days_left': left, 'line': line}

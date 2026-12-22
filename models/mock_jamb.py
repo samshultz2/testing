@@ -839,6 +839,23 @@ class StudyAssignmentResult(db.Model):
     __table_args__ = (db.UniqueConstraint('assignment_id', 'student_id', name='unique_study_assignment_result'),)
 
 
+class StudyWeekGoal(db.Model):
+    """A student's goal for one week (Monday to Sunday): questions to answer in
+    their focus JAMB subject. Fixed when the week's first look sets it, so the
+    goal doesn't move about as scores change during the week."""
+    __tablename__ = 'study_week_goals'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)
+    week_start = db.Column(db.Date, nullable=False)
+    subject_id = db.Column(db.Integer, nullable=False)
+    target = db.Column(db.Integer, nullable=False)
+    met_at = db.Column(db.DateTime)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+    __table_args__ = (db.UniqueConstraint('student_id', 'week_start', name='unique_study_week_goal'),)
+
+
 class MockJAMBSyllabus(db.Model):
     """A subject's imported JAMB syllabus (one canonical row per subject).
 

@@ -20,6 +20,35 @@ function Abbr({ name, i }: { name: string; i: number }) {
   );
 }
 
+/** A ring of small segments filling with progress (plain views, so it works on old phones too). */
+function Ring({ pct, size = 64, color }: { pct: number; size?: number; color: string }) {
+  const N = 24, r = size / 2 - 5, on = Math.round((Math.max(0, Math.min(100, pct)) / 100) * N);
+  return (
+    <View style={{ width: size, height: size }} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: pct }}>
+      {Array.from({ length: N }).map((_, i) => {
+        const a = (i / N) * 2 * Math.PI - Math.PI / 2;
+        return <View key={i} style={{ position: 'absolute', width: 4, height: 10, borderRadius: 2,
+          left: size / 2 + r * Math.cos(a) - 2, top: size / 2 + r * Math.sin(a) - 5,
+          backgroundColor: i < on ? color : C.line, transform: [{ rotate: `${(i / N) * 360}deg` }] }} />;
+      })}
+      <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontFamily: F.bold, fontSize: 14, color: C.ink }}>{pct}%</Text>
+      </View>
+    </View>
+  );
+}
+
+function GoalCard({ g, onPress }: { g: any; onPress: () => void }) {
+  const col = g.met ? '#16a34a' : C.brand;
+  return (
+    <Card style={{ marginBottom: 12 }}>
+      <Row lead={<Ring pct={g.pct} color={col} />} onPress={onPress}
+        title={g.met ? `Goal met · ${g.subject} 🎉` : `This week: ${g.target} ${g.subject} questions`}
+        sub={`${g.done} of ${g.target} done · ${g.line}`} />
+    </Card>
+  );
+}
+
 export default function StudyScreen({ navigation }: any) {
   const { data, error, code, loading, reload } = useLoad(() => api.get('/study'));
   useFocusEffect(React.useCallback(() => { reload(); }, [reload]));
@@ -66,6 +95,8 @@ export default function StudyScreen({ navigation }: any) {
         {hasJamb ? <Button title={d.daily.done ? 'Do the Daily mix again' : 'Start Daily mix'} kind="light" icon="flash"
           onPress={() => go('Practice', { daily: true, title: 'Daily mix' })} style={{ marginTop: 16 }} /> : null}
       </Hero>
+
+      {d.week_goal ? <GoalCard g={d.week_goal} onPress={() => go('StudySubject', { subjectId: d.week_goal.subject_id, name: d.week_goal.subject })} /> : null}
 
       <Section title="Today" action="My week" onAction={() => go('Plan')} />
       <Group>

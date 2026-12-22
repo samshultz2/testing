@@ -154,3 +154,32 @@ def test_weekly_focus_names_the_weakest_jamb_subject(app, four):
     with app.app_context():
         assert sc.focus_subject(db.session.get(Student, stid), MON) is None
     _set_exam(app, None)
+
+
+def test_week_goal_in_focus_subject_then_well_done(app, client, four):
+    from models import StudyWeekGoal
+    from utils import study_coach as sc
+    _c, sids, stid = four
+    today = datetime.date.today()
+    _set_exam(app, today + datetime.timedelta(days=60))
+    for sid in sids[:3]:
+        _answers(app, stid, sid, True)
+    _answers(app, stid, sids[3], False)            # Biology weakest
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        StudyWeekGoal.__table__.create(bind=db.engine, checkfirst=True)
+        StudyWeekGoal.query.filter_by(student_id=stid).delete(); db.session.commit()
+        g = sc.week_goal(st, today)
+        assert g['subject'].startswith('Biology') and g['target'] == 80 and g['done'] == 10 and not g['met']
+        assert g['line'].startswith('70 more Biology') and 'questions this week' in g['line']
+        row = StudyWeekGoal.query.filter_by(student_id=stid).one()
+        row.target = 10; db.session.commit()               # pretend the goal was small
+        g = sc.week_goal(st, today)
+        assert g['met'] and g['just_met'] and g['pct'] == 100 and g['line'].startswith('Well done!')
+        assert sc.week_goal(st, today)['just_met'] is False   # "well done" fires once
+        assert StudyWeekGoal.query.filter_by(student_id=stid).count() == 1   # fixed for the week
+    _set_exam(app, today - datetime.timedelta(days=1))  # JAMB over: no goal
+    with app.app_context():
+        assert sc.week_goal(db.session.get(Student, stid), today) is None
+        StudyWeekGoal.query.filter_by(student_id=stid).delete(); db.session.commit()
+    _set_exam(app, None)

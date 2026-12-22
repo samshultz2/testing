@@ -76,6 +76,7 @@ def study_home():
         'cards': sc.deck_counts(st), 'projection': proj, 'countdown': study.countdown(st),
         'target': study.target_info(st), 'plan_today': plan_today,
         'jamb_focus': study.jamb_focus(st),
+        'week_goal': sc.week_goal(st),
     }))
 
 
