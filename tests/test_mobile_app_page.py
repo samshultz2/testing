@@ -153,3 +153,22 @@ def test_apk_hosted_outside_git(app, client, monkeypatch, tmp_path):
     monkeypatch.setitem(app.config, 'MOBILE_APP_APK_URL', 'http://insecure.example/x.apk')    # https only
     assert client.get('/app/edusyncra.apk').status_code == 404
     assert client.get('/app/edusyncra-staff.apk').status_code == 404
+
+
+def test_smaller_builds_for_newer_and_older_phones(app, client, monkeypatch, tmp_path):
+    import routes.mobile_app as m
+    monkeypatch.setattr(m, '_apk_path', lambda name=None: '/nonexistent/' + (name or 'x.apk'))
+    monkeypatch.setattr(m, '_download', lambda url, dest: False)
+    monkeypatch.setitem(app.config, 'APP_DOWNLOADS_DIR', str(tmp_path))
+    monkeypatch.setitem(app.config, 'MOBILE_APP_APK_URL', 'https://downloads.example.org/student/edusyncra-1.4.0.apk')
+    monkeypatch.setitem(app.config, 'MOBILE_APP_APK_MB', '41.5,arm64:25.2,armv7:23.4')
+    assert 'Smaller downloads' not in client.get('/app').get_data(as_text=True)     # none published yet
+    assert client.get('/app/edusyncra-arm64.apk').status_code == 404
+    monkeypatch.setitem(app.config, 'MOBILE_APP_APK_VARIANTS', 'arm64,armv7')
+    page = client.get('/app').get_data(as_text=True)
+    assert 'Download for Android (41.5 MB)' in page and 'newer phones (25.2 MB)' in page
+    assert 'older or low-cost phones (23.4 MB)' in page and 'getHighEntropyValues' in page
+    r = client.get('/app/edusyncra-armv7.apk')
+    assert r.status_code == 302 and r.headers['Location'].endswith('/edusyncra-1.4.0-armv7.apk')
+    assert client.get('/app/edusyncra-x86.apk').status_code == 404
+    assert client.get('/app/edusyncra-staff-arm64.apk').status_code == 404      # staff: not published

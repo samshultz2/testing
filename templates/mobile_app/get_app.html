@@ -46,8 +46,9 @@ ul.f{padding-left:20px;margin:6px 0}
       <a class="btn" href="{{ info.play_url }}" rel="noopener">Get it on Google Play</a>
     {% endif %}
     {% if info.has_apk %}
-      <a class="btn {% if info.play_url %}alt{% endif %}" href="{{ url_for('mobile_app.download_apk', v=info.stamp) }}" download>Download for Android ({{ info.size_mb }} MB)</a>
+      <a class="btn {% if info.play_url %}alt{% endif %}" id="dlMain" href="{{ url_for('mobile_app.download_apk', v=info.stamp) }}" download>Download for Android ({{ info.size_mb }} MB)</a>
       <p class="muted">Version {{ info.version }} · Android 7 or newer · free.</p>
+      {% with btn_id='dlMain' %}{% include 'mobile_app/_variants.html' %}{% endwith %}
     {% elif not info.play_url %}
       <p class="muted">The app download is being prepared. Please check back soon.</p>
     {% endif %}

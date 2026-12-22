@@ -57,7 +57,8 @@
           "icon": "./assets/notification-icon.png",
           "color": "#4f46e5"
         }
-      ]
+      ],
+      "expo-background-task"
     ]
   }
 }

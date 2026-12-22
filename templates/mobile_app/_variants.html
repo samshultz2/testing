@@ -1,0 +1,26 @@
+{# The smaller builds under the main Download button. The main button is the
+   full app (installs on every Android phone); where the browser says whether
+   the phone is 64-bit or 32-bit, it switches to the smaller build for it. #}
+{% if info.variants %}
+<p class="muted" style="margin:.4rem 0 0;font-size:.85rem;line-height:1.5">
+  Smaller downloads:
+  {% if info.variants.arm64 %}<a href="{{ info.variants.arm64.href }}" download>newer phones{% if info.variants.arm64.size_mb %} ({{ info.variants.arm64.size_mb }} MB){% endif %}</a>{% endif %}
+  {% if info.variants.arm64 and info.variants.armv7 %} · {% endif %}
+  {% if info.variants.armv7 %}<a href="{{ info.variants.armv7.href }}" download>older or low-cost phones{% if info.variants.armv7.size_mb %} ({{ info.variants.armv7.size_mb }} MB){% endif %}</a>{% endif %}
+  <br>If your phone says <i>“App not installed”</i>, use the main button: it works on every phone.
+</p>
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var btn = document.getElementById('{{ btn_id }}');
+  var pick = {{ {'64': info.variants.arm64, '32': info.variants.armv7}|tojson }};
+  var uad = navigator.userAgentData;
+  if (!btn || !uad || !uad.getHighEntropyValues) return;
+  uad.getHighEntropyValues(['bitness']).then(function(v){
+    var p = pick[String(v && v.bitness || '')];
+    if (!p) return;
+    btn.href = p.href;
+    if (p.size_mb) btn.textContent = 'Download for Android (' + p.size_mb + ' MB)';
+  }).catch(function(){});
+})();
+</script>
+{% endif %}

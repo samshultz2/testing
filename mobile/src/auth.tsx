@@ -54,6 +54,8 @@ export const OFFLINE_DAYS = 30;
 const DAY = 86400000;
 /** Everything kept on the phone for this student goes at sign-out. */
 async function forgetOffline() {
+  const { stopBackground } = await import('./updates');
+  await stopBackground();
   await clearReminders();
   await wipeStudy();
   await clearPin();

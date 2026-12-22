@@ -11,7 +11,9 @@ import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
 import Constants from 'expo-constants';
 import { createNavigationContainerRef, StackActions } from '@react-navigation/native';
-import { api, prefs } from './api';
+import * as TaskManager from 'expo-task-manager';
+import * as BackgroundTask from 'expo-background-task';
+import { api, loadSaved, prefs } from './api';
 import { openUrl } from './site';
 
 export const navRef = createNavigationContainerRef<any>();
@@ -76,6 +78,7 @@ export async function registerPush(): Promise<{ allowed: boolean; push: boolean 
 }
 
 export async function forgetPush() {
+  await stopBackground();
   try { if (pushToken) await api.post('/staff/push', { token: '' }); } catch { /* signed out anyway */ }
   pushToken = null;
 }
@@ -115,7 +118,49 @@ export function startNotifications() {
     }).catch(() => {});
   }
   registerPush().finally(() => checkBell());
+  startBackground();
   const a = AppState.addEventListener('change', (s) => { if (s === 'active') checkBell(); });
   const t = setInterval(() => { if (AppState.currentState === 'active') checkBell(); }, 60000);
   return () => { subs.forEach((s) => s.remove()); a.remove(); clearInterval(t); };
+}
+
+// ---- in the background, with the app closed ------------------------------------
+// About every 15 minutes (Android picks the time and waits for a connection):
+// new bell items become phone notifications, and work saved offline (registers,
+// scores, other waiting changes) is sent to the school.
+export const BG_TASK = 'ess-bell-and-sync';
+if (!web) {
+  try {
+    TaskManager.defineTask(BG_TASK, async () => {
+      try {
+        const s = await loadSaved();
+        if (!s.baseUrl || !s.token) return BackgroundTask.BackgroundTaskResult.Success;
+        await checkBell(true);
+        const { savedSession } = await import('./offline/session');
+        const me = await savedSession();
+        const uid = me?.user?.id;
+        if (uid) {
+          const att = await import('./offline/attendance');
+          await att.initAttendance(uid); await att.syncAttendance();
+          const sc = await import('./offline/scores');
+          await sc.initScores(uid); await sc.syncScores();
+        }
+        const { flush } = await import('./outbox');
+        await flush();
+      } catch { /* try again next time */ }
+      return BackgroundTask.BackgroundTaskResult.Success;
+    });
+  } catch { /* defined already */ }
+}
+
+export async function startBackground() {
+  if (web) return;
+  try {
+    if ((await BackgroundTask.getStatusAsync()) !== BackgroundTask.BackgroundTaskStatus.Available) return;
+    if (!(await TaskManager.isTaskRegisteredAsync(BG_TASK))) await BackgroundTask.registerTaskAsync(BG_TASK, { minimumInterval: 15 });
+  } catch { /* not on this phone */ }
+}
+export async function stopBackground() {
+  if (web) return;
+  try { if (await TaskManager.isTaskRegisteredAsync(BG_TASK)) await BackgroundTask.unregisterTaskAsync(BG_TASK); } catch { /* none */ }
 }

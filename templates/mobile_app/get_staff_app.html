@@ -45,8 +45,9 @@ ul.f{padding-left:20px;margin:6px 0}
     </ul>
     <p class="muted">You see only what your school account allows — the same as on the website.</p>
     {% if info.has_apk %}
-      <a class="btn" href="{{ url_for('mobile_app.download_staff_apk', v=info.stamp) }}" download>Download for Android ({{ info.size_mb }} MB)</a>
+      <a class="btn" id="dlStaff" href="{{ url_for('mobile_app.download_staff_apk', v=info.stamp) }}" download>Download for Android ({{ info.size_mb }} MB)</a>
       <p class="muted">Version {{ info.version }} · Android 7 or newer · free.</p>
+      {% with btn_id='dlStaff' %}{% include 'mobile_app/_variants.html' %}{% endwith %}
     {% else %}
       <p class="muted">The staff app download is being prepared. Please check back soon.</p>
     {% endif %}

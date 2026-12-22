@@ -5398,6 +5398,20 @@
 ]
 ],
 [
+"mobile_app.download_staff_variant",
+"/app/edusyncra-staff-<any(arm64, armv7):variant>.apk",
+[
+"GET"
+]
+],
+[
+"mobile_app.download_variant",
+"/app/edusyncra-<any(arm64, armv7):variant>.apk",
+[
+"GET"
+]
+],
+[
 "mobile_app.get_app",
 "/app",
 [

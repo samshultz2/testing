@@ -5,6 +5,7 @@
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import * as Crypto from 'expo-crypto';
+import * as LocalAuthentication from 'expo-local-authentication';
 import { pbkdf2 } from '@noble/hashes/pbkdf2';
 import { sha256 } from '@noble/hashes/sha2';
 import { utf8ToBytes } from '@noble/hashes/utils';
@@ -33,7 +34,7 @@ export async function setPin(pin: string) {
   await sdel(K_TRIES);
 }
 
-export async function clearPin() { await sdel(K_PIN).catch(() => {}); await sdel(K_TRIES).catch(() => {}); }
+export async function clearPin() { await sdel(K_PIN).catch(() => {}); await sdel(K_TRIES).catch(() => {}); await sdel(K_BIO).catch(() => {}); }
 
 /** 'ok', 'wrong' (with tries left) or 'out' after too many wrong PINs. */
 export async function checkPin(pin: string): Promise<{ result: 'ok' | 'wrong' | 'out'; left: number }> {
@@ -45,4 +46,30 @@ export async function checkPin(pin: string): Promise<{ result: 'ok' | 'wrong' | 
   if (hash(unb64(salt), pin) === h) { await sdel(K_TRIES); return { result: 'ok', left: MAX_TRIES }; }
   await sset(K_TRIES, String(tries + 1));
   return tries + 1 >= MAX_TRIES ? { result: 'out', left: 0 } : { result: 'wrong', left: MAX_TRIES - tries - 1 };
+}
+
+// ---- fingerprint / face unlock (with the PIN as the fallback) ---------------------
+const K_BIO = 'esa_pin_bio';
+
+/** Can this phone unlock with a fingerprint (or face)? And what to call it. */
+export async function bioReady(): Promise<{ ok: boolean; label: string }> {
+  if (web) return { ok: false, label: 'Fingerprint' };
+  try {
+    const [hw, enrolled, types] = await Promise.all([
+      LocalAuthentication.hasHardwareAsync(), LocalAuthentication.isEnrolledAsync(),
+      LocalAuthentication.supportedAuthenticationTypesAsync()]);
+    const T = LocalAuthentication.AuthenticationType;
+    const face = types.includes(T.FACIAL_RECOGNITION) && !types.includes(T.FINGERPRINT);
+    return { ok: hw && enrolled, label: face ? 'Face unlock' : 'Fingerprint' };
+  } catch { return { ok: false, label: 'Fingerprint' }; }
+}
+export async function bioOn() { return (await sget(K_BIO).catch(() => null)) === '1'; }
+export async function setBio(on: boolean) { if (on) await sset(K_BIO, '1'); else await sdel(K_BIO); }
+export async function bioUnlock(): Promise<boolean> {
+  try {
+    const r = await LocalAuthentication.authenticateAsync({
+      promptMessage: 'Unlock EduSyncra', cancelLabel: 'Use PIN', disableDeviceFallback: true });
+    if (r.success) await sdel(K_TRIES);
+    return r.success;
+  } catch { return false; }
 }

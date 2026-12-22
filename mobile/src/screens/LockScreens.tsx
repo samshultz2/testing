@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Alert, Image, View } from 'react-native';
 import { useAuth, OFFLINE_DAYS } from '../auth';
-import { checkPin, goodPin, setPin, clearPin } from '../offline/lock';
+import { bioOn, bioReady, bioUnlock, checkPin, clearPin, goodPin, setBio, setPin } from '../offline/lock';
 import { Button, C, Card, ErrorBox, F, Field, Hero, HeroText, HeroTitle, IconBox, Screen, Text } from '../ui';
 
 function SchoolHead() {
@@ -25,6 +25,15 @@ export function PinLockScreen() {
   const [pin, setPinText] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [bio, setBioLabel] = useState('');
+  const tryBio = async () => { if (await bioUnlock()) unlock(); };
+  useEffect(() => {
+    (async () => {
+      const r = await bioReady();
+      if (r.ok && (await bioOn())) { setBioLabel(r.label); tryBio(); }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const go = async (p = pin) => {
     if (!goodPin(p)) return;
@@ -51,6 +60,7 @@ export function PinLockScreen() {
           onChangeText={(t) => { const v = t.replace(/\D/g, '').slice(0, 6); setPinText(v); }}
           onSubmitEditing={() => go()} returnKeyType="go" placeholder="4 to 6 digits" />
         <Button title="Unlock" icon="lock-open-outline" onPress={() => go()} busy={busy} disabled={!goodPin(pin)} />
+        {bio ? <Button title={`Use ${bio.toLowerCase()}`} kind="soft" icon="finger-print" onPress={tryBio} style={{ marginTop: 10 }} /> : null}
       </Card>
       {err ? <ErrorBox message={err} /> : null}
       <Button title="Forgot PIN" kind="ghost" icon="help-circle-outline" onPress={forgot} />
@@ -87,6 +97,12 @@ export function ReconnectScreen() {
 
 /** Me → App PIN: set, change or turn off. */
 export function PinSettingsCard({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+  const [bio, setBioState] = useState<{ ok: boolean; label: string; on: boolean }>({ ok: false, label: 'Fingerprint', on: false });
+  useEffect(() => { (async () => { const r = await bioReady(); setBioState({ ...r, on: await bioOn() }); })(); }, [on]);
+  const flipBio = async () => {
+    if (!bio.on && !(await bioUnlock())) return;          // prove it works before turning it on
+    await setBio(!bio.on); setBioState({ ...bio, on: !bio.on });
+  };
   const [a, setA] = useState('');
   const [b, setB] = useState('');
   const [busy, setBusy] = useState(false);
@@ -123,6 +139,10 @@ export function PinSettingsCard({ on, onChange }: { on: boolean; onChange: (on: 
           {on ? <Button title="Turn off" kind="ghost" onPress={off} style={{ flex: 1 }} /> : null}
         </View>
       )}
+      {on && bio.ok && !open ? (
+        <Button title={bio.on ? `${bio.label}: on (tap to turn off)` : `Also unlock with ${bio.label.toLowerCase()}`}
+          kind="ghost" icon="finger-print" onPress={flipBio} style={{ marginTop: 10 }} />
+      ) : null}
     </Card>
   );
 }

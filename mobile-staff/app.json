@@ -84,7 +84,8 @@
           "color": "#4f46e5"
         }
       ],
-      "expo-quick-actions"
+      "expo-quick-actions",
+      "expo-background-task"
     ]
   }
 }

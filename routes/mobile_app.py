@@ -24,23 +24,41 @@ mobile_app_bp = Blueprint('mobile_app', __name__)
 
 APK_NAME = 'edusyncra.apk'
 STAFF_APK_NAME = 'edusyncra-staff.apk'      # the staff and admin app (mobile-staff/)
+# Smaller builds next to the full one (which installs on every phone):
+# arm64 for modern 64-bit phones, armv7 for older and low-cost 32-bit phones.
+VARIANTS = ('arm64', 'armv7')
+
+
+def _variant_name(name, variant):
+    return name if not variant else name[:-4] + '-' + variant + '.apk'
 
 
 def _apk_path(name=APK_NAME):
     return os.path.join(current_app.root_path, 'static', 'downloads', name)
 
 
-def _hosted(staff=False):
-    """(url, size in MB) of the APK hosted elsewhere, or ('', 0)."""
+def _hosted(staff=False, variant=''):
+    """(url, size in MB) of the APK hosted elsewhere, or ('', 0). A smaller
+    build sits next to the full one with -arm64 / -armv7 before ".apk", and is
+    only offered when listed in MOBILE_(STAFF_)APP_APK_VARIANTS."""
     cfg = current_app.config
-    url = (cfg.get('MOBILE_STAFF_APP_APK_URL' if staff else 'MOBILE_APP_APK_URL') or '').strip()
-    if not url.startswith('https://'):
+    pre = 'MOBILE_STAFF_APP_APK_' if staff else 'MOBILE_APP_APK_'
+    url = (cfg.get(pre + 'URL') or '').strip()
+    if not url.startswith('https://') or not url.endswith('.apk'):
         return '', 0
-    try:
-        mb = round(float(cfg.get('MOBILE_STAFF_APP_APK_MB' if staff else 'MOBILE_APP_APK_MB') or 0), 1)
-    except (TypeError, ValueError):
-        mb = 0
-    return url, mb
+    sizes = {}
+    for part in str(cfg.get(pre + 'MB') or '').split(','):
+        k, _, v = part.strip().rpartition(':')
+        try:
+            sizes[k] = round(float(v), 1)
+        except ValueError:
+            pass
+    if variant:
+        listed = [x.strip() for x in str(cfg.get(pre + 'VARIANTS') or '').split(',')]
+        if variant not in listed:
+            return '', 0
+        url = url[:-4] + '-' + variant + '.apk'
+    return url, sizes.get(variant, 0)
 
 
 MAX_APK = 200 * 1048576
@@ -115,18 +133,34 @@ def _ensure_kept(url, wait=True):
     return dest if os.path.isfile(dest) else ''
 
 
-def app_info(staff=False):
-    path = _apk_path(STAFF_APK_NAME if staff else APK_NAME)
+def app_info(staff=False, variant=''):
+    path = _apk_path(_variant_name(STAFF_APK_NAME if staff else APK_NAME, variant))
     size = os.path.getsize(path) if os.path.isfile(path) else 0
     version = current_app.config.get('MOBILE_STAFF_APP_LATEST' if staff else 'MOBILE_APP_LATEST', '') or '1.0.0'
-    url, mb = ('', 0) if size else _hosted(staff)
+    url, mb = ('', 0) if size else _hosted(staff, variant)
     if url and os.path.isfile(_kept_path(url)):
         mb = round(os.path.getsize(_kept_path(url)) / 1048576, 1)
-    return {'has_apk': bool(size or url), 'size_mb': round(size / 1048576, 1) if size else mb,
+    info = {'has_apk': bool(size or url), 'size_mb': round(size / 1048576, 1) if size else mb,
             'play_url': '' if staff else current_app.config.get('MOBILE_APP_PLAY_URL', ''),
-            'version': version, 'hosted_url': url,
+            'version': version, 'hosted_url': url, 'variant': variant,
             # changes whenever a new APK is put in place, so no phone gets a stale copy
             'stamp': int(os.path.getmtime(path)) if size else (zlib.crc32(url.encode()) if url else 0)}
+    if not variant:
+        info['variants'] = {}
+        for v in VARIANTS:
+            vi = app_info(staff, v)
+            if vi['has_apk']:
+                ep = 'mobile_app.download_staff_variant' if staff else 'mobile_app.download_variant'
+                info['variants'][v] = {'size_mb': vi['size_mb'], 'href': url_for(ep, variant=v, v=vi['stamp']),
+                                       'hosted_url': vi['hosted_url']}
+    return info
+
+
+def _warm(info):
+    """Fetch the hosted APKs in the background so they are ready on the server."""
+    for u in [info['hosted_url']] + [x['hosted_url'] for x in info.get('variants', {}).values()]:
+        if u:
+            _ensure_kept(u, wait=False)
 
 
 def school_address():
@@ -181,8 +215,7 @@ def get_app():
     except Exception:
         qr = ''
     info = app_info()
-    if info['hosted_url']:
-        _ensure_kept(info['hosted_url'], wait=False)       # ready before anyone taps Download
+    _warm(info)                                         # ready before anyone taps Download
     return render_template('mobile_app/get_app.html', info=info, school=school, code=code,
                            address=address, page_url=page_url, qr=qr,
                            open_link=open_link(address, _portal_student_id()),
@@ -204,8 +237,7 @@ def get_staff_app():
     except Exception:
         qr = ''
     info = app_info(staff=True)
-    if info['hosted_url']:
-        _ensure_kept(info['hosted_url'], wait=False)
+    _warm(info)
     return render_template('mobile_app/get_staff_app.html', info=info, school=school,
                            code=code, address=address, page_url=page_url, qr=qr)
 
@@ -220,9 +252,20 @@ def download_staff_apk():
     return _send_apk(STAFF_APK_NAME, 'EduSyncra-Staff-%s.apk', app_info(staff=True))
 
 
+@mobile_app_bp.route('/app/edusyncra-<any(arm64, armv7):variant>.apk')
+def download_variant(variant):
+    return _send_apk(_variant_name(APK_NAME, variant), 'EduSyncra-%s-' + variant + '.apk', app_info(variant=variant))
+
+
+@mobile_app_bp.route('/app/edusyncra-staff-<any(arm64, armv7):variant>.apk')
+def download_staff_variant(variant):
+    return _send_apk(_variant_name(STAFF_APK_NAME, variant), 'EduSyncra-Staff-%s-' + variant + '.apk',
+                     app_info(staff=True, variant=variant))
+
+
 def _send_apk(name, download_name, info):
     path = _apk_path(name)
-    if not os.path.isfile(path):
+    if not os.path.isfile(path) or not info['has_apk']:
         if not info.get('hosted_url'):
             abort(404)
         path = _ensure_kept(info['hosted_url'])

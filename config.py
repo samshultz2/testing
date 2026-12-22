@@ -289,6 +289,11 @@ class Config:
     MOBILE_APP_APK_MB = os.environ.get('MOBILE_APP_APK_MB', '41.5')
     MOBILE_STAFF_APP_APK_URL = os.environ.get('MOBILE_STAFF_APP_APK_URL', _APK_SOURCE + 'staff/edusyncra-staff-1.4.1.apk')
     MOBILE_STAFF_APP_APK_MB = os.environ.get('MOBILE_STAFF_APP_APK_MB', '54.7')
+    # Smaller builds published next to the full APK (same address with -arm64 /
+    # -armv7 before .apk): 'arm64,armv7'. Sizes go in the _MB setting as
+    # '41.5,arm64:25.0,armv7:23.1'.
+    MOBILE_APP_APK_VARIANTS = os.environ.get('MOBILE_APP_APK_VARIANTS', '')
+    MOBILE_STAFF_APP_APK_VARIANTS = os.environ.get('MOBILE_STAFF_APP_APK_VARIANTS', '')
     APP_DOWNLOADS_DIR = os.environ.get('APP_DOWNLOADS_DIR', os.path.join(BASE_DIR, 'uploads', 'app_downloads'))
     TENANT_BASE_DOMAIN = os.environ.get('TENANT_BASE_DOMAIN', '')   # e.g. 'edusyncra.site'
     # The school served on the BARE apex host (so the pre-existing school keeps
