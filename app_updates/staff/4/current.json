@@ -1,12 +1,12 @@
 {
- "id": "b2dcb5d0-d371-78ba-a1a2-84d3b3cfc1f9",
+ "id": "bad9edd8-9980-d53a-f7e2-2ab24c1fa9bb",
  "runtimeVersion": "4",
- "createdAt": "2026-12-22T09:22:21.000Z",
+ "createdAt": "2026-12-22T09:44:32.000Z",
  "appVersion": "1.5.0",
  "launchAsset": {
-  "path": "_expo/static/js/android/index-2c72b7938eba22f73deb12fb5e43236a.hbc",
-  "hash": "H1U5xe0WmXrZshIgha4TiEF3p3OGruz1-kL0EIUFYSk",
-  "key": "181509ee21c7d55dedac5d17c8cab6db",
+  "path": "_expo/static/js/android/index-d78d0c73271b33b3fbd7f2bf49b6a01a.hbc",
+  "hash": "9cUstUhClAWFb3DybCGu8rNxJ6SzBUVMytlz0dE5Ypw",
+  "key": "96dff760db25f41909da026c98a9c71a",
   "contentType": "application/javascript",
   "fileExtension": ".hbc"
  },
@@ -194,9 +194,9 @@
    "fileExtension": ".ttf"
   },
   {
-   "path": "assets/f8452e78837853b1fdbacf8b4950238d",
-   "hash": "KHrGWSbzmm-LjBfpix2RGED9AqAJxaTCKDUZGIRFyVI",
-   "key": "f8452e78837853b1fdbacf8b4950238d",
+   "path": "assets/8d76d325261885136d7135281bf366fb",
+   "hash": "jtdtVjzPWbbxHzYwrnWQa7SFZfsUt9DDckJvpy6QDnE",
+   "key": "8d76d325261885136d7135281bf366fb",
    "contentType": "image/png",
    "fileExtension": ".png"
   }
@@ -221,14 +221,15 @@
    "splash": {
     "image": "./assets/splash-icon.png",
     "resizeMode": "contain",
-    "backgroundColor": "#ffffff"
+    "backgroundColor": "#0B0B16"
    },
    "android": {
     "package": "com.edusyncra.staff",
     "versionCode": 9,
     "adaptiveIcon": {
      "foregroundImage": "./assets/adaptive-icon.png",
-     "backgroundColor": "#1E1B4B"
+     "backgroundImage": "./assets/adaptive-bg.png",
+     "backgroundColor": "#0B0B16"
     },
     "edgeToEdgeEnabled": true,
     "allowBackup": false,
@@ -284,7 +285,7 @@
      "expo-notifications",
      {
       "icon": "./assets/notification-icon.png",
-      "color": "#4f46e5"
+      "color": "#6D5DFC"
      }
     ],
     "expo-quick-actions",
