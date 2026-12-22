@@ -47,6 +47,7 @@ import { startStudySync } from './src/offline/study';
 import { loadLocalMath } from './src/offline/maths';
 import { rememberRhythm, schedule } from './src/remind';
 import { navRef, startUpdates } from './src/updates';
+import { report, setScreen, startProblemReports } from './src/crash';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -97,6 +98,7 @@ function SignedIn({ id }: { id: number }) {
     api.get('/study/rhythm').then((r: any) => rememberRhythm({ chosen: r.chosen })).catch(() => {}).finally(() => { schedule(); });
     api.get('/study').then((d: any) => rememberRhythm({ size: d?.daily?.size || 0 })).catch(() => {});
     const stopUpdates = startUpdates();
+    startProblemReports();
     return () => { stop(); stopUpdates(); };
   }, [id]);
   useReminderRefresh();
@@ -163,6 +165,7 @@ function Routes({ baseUrl, school, student }: { baseUrl: string; school: any; st
 class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null };
   static getDerivedStateFromError(error: Error) { return { error }; }
+  componentDidCatch(error: Error) { report(error, true); }
   render() {
     const e = this.state.error;
     if (!e) return this.props.children;
@@ -191,7 +194,7 @@ export default function App() {
     <ErrorBoundary>
     <SafeAreaProvider>
       <AuthProvider>
-        <NavigationContainer theme={theme} ref={navRef}>
+        <NavigationContainer theme={theme} ref={navRef} onReady={() => setScreen(navRef.getCurrentRoute()?.name)} onStateChange={() => setScreen(navRef.getCurrentRoute()?.name)}>
           <StatusBar style="dark" />
           <Root />
         </NavigationContainer>

@@ -1655,6 +1655,42 @@ def results_export_all():
 # ADMIN — STUDENT PORTAL PASSWORDS
 # ============================================================================
 
+@cbt_bp.route('/app-problems', methods=['GET', 'POST'])
+@admin_required
+def app_problems():
+    """Problems the EduSyncra apps hit on phones (screen, phone model, app
+    version and the error; never who was using it). Mark one fixed to hide it;
+    it comes back by itself if it happens again."""
+    from models import db, local_now, AppErrorReport
+    from utils import app_errors
+    app_errors.ensure_table()
+    if request.method == 'POST':
+        rid = request.form.get('id', type=int)
+        row = db.session.get(AppErrorReport, rid) if rid else None
+        if request.form.get('action') == 'fix_all':
+            q = AppErrorReport.query.filter(AppErrorReport.resolved_at.is_(None))
+            if request.form.get('app') in ('student', 'staff'):
+                q = q.filter(AppErrorReport.app == request.form.get('app'))
+            n = q.update({AppErrorReport.resolved_at: local_now()}, synchronize_session=False)
+            db.session.commit()
+            flash('%d problem%s marked fixed.' % (n, '' if n == 1 else 's'), 'success')
+        elif row is not None:
+            row.resolved_at = None if request.form.get('action') == 'reopen' else local_now()
+            db.session.commit()
+        return redirect(url_for('cbt.app_problems', show=request.form.get('show') or 'open',
+                                app=request.form.get('app') or ''))
+    show = request.args.get('show') if request.args.get('show') in ('open', 'fixed', 'all') else 'open'
+    app = request.args.get('app') if request.args.get('app') in ('student', 'staff') else ''
+    rows = app_errors.recent(show, app or None)
+    week_ago = local_now() - timedelta(days=7)
+    open_rows = app_errors.recent('open', None, 1000)
+    stats = {'open': len(open_rows),
+             'week': sum(r.count or 0 for r in open_rows if r.last_at and r.last_at >= week_ago),
+             'crashes': sum(1 for r in open_rows if r.kind == 'crash'),
+             'phones': len({p for r in open_rows for p in (r.phones or '').split(', ') if p})}
+    return render_template('cbt/app_problems.html', rows=rows, show=show, app=app, stats=stats)
+
+
 @cbt_bp.route('/activity')
 @login_required
 def student_activity():

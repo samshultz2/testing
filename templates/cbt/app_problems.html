@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% block title %}App problems - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('cbt.dashboard') }}">CBT</a> / <span>App problems</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.ap-list{display:flex;flex-direction:column;gap:10px}
+.ap-item{border:1px solid var(--rs-line,#e5e7eb);border-radius:12px;padding:12px 14px;background:var(--rs-card,#fff)}
+.ap-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.ap-msg{font-weight:600;word-break:break-word;flex:1 1 280px}
+.ap-meta{color:var(--rs-muted,#6b7280);font-size:.85rem;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.ap-tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;background:#eef2ff;color:#4338ca}
+.ap-tag.crash{background:#fee2e2;color:#b91c1c}
+.ap-tag.staff{background:#ecfdf5;color:#047857}
+.ap-item details{margin-top:6px}
+.ap-item summary{cursor:pointer;color:var(--rs-muted,#6b7280);font-size:.85rem}
+.ap-item pre{white-space:pre-wrap;word-break:break-word;font-size:.75rem;background:var(--gray-50,#f9fafb);border-radius:8px;padding:8px;max-height:260px;overflow:auto;margin:6px 0 0}
+.ap-act{margin-left:auto}
+.ap-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ap-note{color:var(--rs-muted,#6b7280);font-size:.85rem;margin:0 0 12px}
+</style>
+{% endblock %}
+{% block content %}
+<div class="rs bx ac">
+  {% call bx_head('fa-bug', 'App problems', 'Errors the EduSyncra apps hit on phones, so they can be fixed. Never shows who was using the app.') %}{% endcall %}
+  <div class="no-print">{% include 'cbt/_tabs.html' %}</div>
+
+  <div class="rs-tiles">
+    <div class="rs-tile"><span class="l">Open problems</span><span class="v">{{ stats.open }}</span><span class="s">not marked fixed</span></div>
+    <div class="rs-tile"><span class="l">Times this week</span><span class="v">{{ stats.week }}</span><span class="s">counted on open problems</span></div>
+    <div class="rs-tile"><span class="l">Crashes</span><span class="v">{{ stats.crashes }}</span><span class="s">the app had to restart</span></div>
+    <div class="rs-tile"><span class="l">Phone models</span><span class="v">{{ stats.phones }}</span><span class="s">seen with problems</span></div>
+  </div>
+
+  <div class="ap-filters">
+    {% for v, label in [('open','Open'),('fixed','Marked fixed'),('all','All')] %}
+      <a class="rs-btn sm {{ 'primary' if show == v else 'ghost' }}" href="{{ url_for('cbt.app_problems', show=v, app=app) }}">{{ label }}</a>
+    {% endfor %}
+    <span style="width:8px"></span>
+    {% for v, label in [('','Both apps'),('student','Student app'),('staff','Staff app')] %}
+      <a class="rs-btn sm {{ 'primary' if app == v else 'ghost' }}" href="{{ url_for('cbt.app_problems', show=show, app=v) }}">{{ label }}</a>
+    {% endfor %}
+    {% if show == 'open' and rows %}
+    <form method="post" style="margin-left:auto" onsubmit="return confirm('Mark every open problem shown here as fixed?')">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="fix_all"><input type="hidden" name="app" value="{{ app }}"><input type="hidden" name="show" value="{{ show }}">
+      <button class="rs-btn ghost" type="submit"><i class="fas fa-check-double" aria-hidden="true"></i> Mark all fixed</button>
+    </form>
+    {% endif %}
+  </div>
+  <p class="ap-note">The same problem is counted on one line. Marked-fixed problems come back here by themselves if they happen again. Names, emails, phone numbers and sign-in details are removed before anything is saved.</p>
+
+  {% if rows %}
+  <div class="ap-list">
+    {% for r in rows %}
+    <div class="ap-item">
+      <div class="ap-top">
+        <span class="ap-tag {{ 'staff' if r.app == 'staff' }}">{{ 'Staff app' if r.app == 'staff' else 'Student app' }}</span>
+        {% if r.kind == 'crash' %}<span class="ap-tag crash">Crash</span>{% endif %}
+        <span class="ap-msg">{{ r.message }}</span>
+        <form method="post" class="ap-act">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="id" value="{{ r.id }}"><input type="hidden" name="show" value="{{ show }}"><input type="hidden" name="app" value="{{ app }}">
+          {% if r.resolved_at %}
+          <button class="rs-btn ghost" name="action" value="reopen" type="submit">Reopen</button>
+          {% else %}
+          <button class="rs-btn ghost" name="action" value="fixed" type="submit"><i class="fas fa-check" aria-hidden="true"></i> Fixed</button>
+          {% endif %}
+        </form>
+      </div>
+      <div class="ap-meta">
+        <span><b>{{ r.count }}</b> time{{ '' if r.count == 1 else 's' }}</span>
+        {% if r.screen %}<span>Screen: {{ r.screen }}</span>{% endif %}
+        <span>Version {{ r.app_version or '?' }}{% if r.update_id %} (update {{ r.update_id }}){% endif %}</span>
+        {% if r.platform %}<span>{{ r.platform|capitalize }} {{ r.os_version or '' }}</span>{% endif %}
+        <span>Phones: {{ r.phones or r.device or 'unknown' }}</span>
+        <span>Last {{ r.last_at.strftime('%d %b %Y, %H:%M') if r.last_at }}{% if r.first_at and r.first_at != r.last_at %} · first {{ r.first_at.strftime('%d %b') }}{% endif %}</span>
+        {% if r.resolved_at %}<span>Marked fixed {{ r.resolved_at.strftime('%d %b') }}</span>{% endif %}
+      </div>
+      {% if r.stack %}<details><summary>Technical details</summary><pre>{{ r.stack }}</pre></details>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="rs-empty" style="padding:28px;text-align:center;color:var(--rs-muted,#6b7280)">
+    <i class="fas fa-circle-check" style="font-size:1.6rem;color:#10b981"></i>
+    <p style="margin:8px 0 0">{{ 'No open problems. The apps are running smoothly.' if show == 'open' else 'Nothing here.' }}</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

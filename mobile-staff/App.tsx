@@ -41,6 +41,7 @@ import './src/routes';
 import { AppLock, NotificationsScreen, OfflineBar, OutboxScreen, ScanScreen, SearchScreen } from './src/screens/NativeScreens';
 import { touchWatch } from './src/touch';
 import { navRef, openPath, rootNav, startNotifications } from './src/push';
+import { report, setScreen, startProblemReports } from './src/crash';
 import { startOutbox } from './src/outbox';
 import { biometricsReady, lockPref } from './src/native';
 import { scanAndCheckIn, scanAnything } from './src/scanActions';
@@ -547,6 +548,7 @@ function SignedInExtras() {
   useEffect(() => {
     if (!live) return;
     const stops = [startOutbox(), startNotifications()];
+    startProblemReports();
     (async () => { const [on, b] = await Promise.all([lockPref.get(), biometricsReady()]); setLock({ on: on && b.ok, label: b.label }); })();
     return () => stops.forEach((f) => f());
   }, [live]);
@@ -598,6 +600,7 @@ function SignedInExtras() {
 class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null };
   static getDerivedStateFromError(error: Error) { return { error }; }
+  componentDidCatch(error: Error) { report(error, true); }
   render() {
     const e = this.state.error;
     if (!e) return this.props.children;
@@ -627,7 +630,7 @@ export default function App() {
     <SafeAreaProvider>
       <View style={{ flex: 1 }} {...touchWatch}>
       <AuthProvider>
-        <NavigationContainer theme={theme} ref={navRef}>
+        <NavigationContainer theme={theme} ref={navRef} onReady={() => setScreen(navRef.getCurrentRoute()?.name)} onStateChange={() => setScreen(navRef.getCurrentRoute()?.name)}>
           <StatusBar style={DARK ? 'light' : 'dark'} />
           <Root />
           <SignedInExtras />
