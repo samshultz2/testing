@@ -150,6 +150,27 @@ def student_messages(token, items):
     return out
 
 
+def remember_seen(api_token, items):
+    """Record ``items`` as already seen by this phone (on registering)."""
+    import json as _json
+    from datetime import timedelta
+    from models import db, local_now
+    from models.analytics_models import AnalyticsCache
+    key = SEEN_PREFIX + str(api_token.id)
+    row = AnalyticsCache.query.filter_by(cache_key=key).first()
+    if row is None:
+        row = AnalyticsCache(cache_key=key, cache_value='[]')
+        db.session.add(row)
+    try:
+        seen = _json.loads(row.cache_value) or []
+    except ValueError:
+        seen = []
+    keys = [x['key'] for x in items]
+    row.cache_value = _json.dumps((seen + [k for k in keys if k not in set(seen)])[-300:])
+    row.expires_at = local_now() + timedelta(days=SEEN_DAYS)
+    db.session.commit()
+
+
 def run_student_push(app, send=True):
     """One pass for the current school; returns the messages sent."""
     if not _enabled(app):

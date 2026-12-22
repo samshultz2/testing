@@ -27,7 +27,10 @@ def test_new_news_is_pushed_once_and_old_news_never(app, client, scored, monkeyp
     tok = _login(client, scored).get_json()['token']
     client.post('/api/v1/push', headers=_h(tok), json={'token': TOKEN})
     with app.app_context():
-        assert ap.run_student_push(app, send=False) == []          # first look: only remembers
+        # registering already noted what the phone had, so a notice right after is new
+        a0 = Announcement(title='Posted straight after', body='x', audience='Students')
+        db.session.add(a0); db.session.commit()
+        assert [m['title'] for m in ap.run_student_push(app, send=False)] == ['Posted straight after']
         a = Announcement(title='Sports day moved', body='Now on Friday at 10am', audience='Students')
         db.session.add(a); db.session.commit()
         msgs = ap.run_student_push(app, send=False)

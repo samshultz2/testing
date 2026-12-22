@@ -130,3 +130,30 @@ def test_announcements_list_shows_ack_count(app):
     client = _admin(app)
     body = client.get('/communication/announcements').get_data(as_text=True)
     assert '"needs_ack"' in body and '"ack_count"' in body
+
+
+def test_staff_notice_rings_other_staff_bells(app):
+    """A notice for everyone or for staff reaches each other staff member's bell
+    (and so their phone); a students-only notice doesn't."""
+    from models import User
+    client = _admin(app)
+    tok = _ptoken(client)
+    with app.app_context():
+        other = User.query.filter(User.is_active.is_(True), User.username != 'admin', User.id != 1).first()
+        if other is None:
+            other = User(username='bellmate', email='bellmate@example.com', role='teacher', is_active=True)
+            other.set_password('Bellmate123!')
+            db.session.add(other); db.session.commit()
+        oid = other.id
+    for title, aud in (('STAFFBELL1', 'Staff'), ('STUDBELL1', 'Students')):
+        r = client.post('/communication/announcements/add', headers={'X-Requested-With': 'fetch'},
+                        data={'title': title, 'body': 'Meeting at 2pm', 'audience': aud, '_csrf_token': tok}).get_json()
+        assert r['ok']
+    with app.app_context():
+        assert Notification.query.filter_by(user_id=oid, title='📢 STAFFBELL1').count() == 1
+        assert Notification.query.filter(Notification.title.like('%STUDBELL1')).count() == 0
+    with client.session_transaction() as sess:
+        me = sess.get('user_id')
+    with app.app_context():
+        if me:
+            assert Notification.query.filter_by(user_id=me, title='📢 STAFFBELL1').count() == 0

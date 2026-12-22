@@ -38,8 +38,17 @@ def student_push():
     if tok:
         ApiToken.query.filter(ApiToken.push_token == tok, ApiToken.id != g.api_token.id).update(
             {ApiToken.push_token: None}, synchronize_session=False)
+    changed = (g.api_token.push_token or None) != (tok or None)
     g.api_token.push_token = tok or None
     db.session.commit()
+    if tok and changed:
+        # Remember what this phone already has right now, so anything that
+        # comes after this moment is pushed (not taken for old news).
+        try:
+            from utils.app_push import remember_seen
+            remember_seen(g.api_token, items_for(g.api_student))
+        except Exception:
+            db.session.rollback()
     return jsonify(ok=True, push=bool(tok))
 
 

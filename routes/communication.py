@@ -238,7 +238,27 @@ def add_announcement():
     _read_announcement(a)
     db.session.add(a)
     db.session.commit()
+    _tell_staff(a)
     return _ok('Announcement posted.', url_for('comms.announcements'))
+
+
+def _tell_staff(a):
+    """A notice for everyone or for staff rings each staff member's bell (and
+    so reaches their phone), except the person who posted it. Students' phones
+    get notices through the student app's own news."""
+    if (a.audience or 'All') not in ('All', 'Staff') or not a.is_active:
+        return
+    try:
+        from flask import session
+        from models import User
+        from utils.notify import notify
+        me = session.get('user_id')
+        ids = [u.id for u in User.query.filter(User.is_active.is_(True)).all() if u.id != me]
+        for uid in ids[:500]:
+            notify('📢 ' + (a.title or 'New notice'), (a.body or '')[:200],
+                   '/communication/announcements', user_id=uid, category='announcement')
+    except Exception:
+        db.session.rollback()
 
 
 @comms_bp.route('/announcements/<int:ann_id>/edit', methods=['POST'])
