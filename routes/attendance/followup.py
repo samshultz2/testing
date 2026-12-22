@@ -5,6 +5,8 @@ import csv
 import io
 from datetime import datetime, timedelta
 
+from models import local_now
+
 from routes.attendance import *  # noqa: F401,F403
 
 
@@ -17,7 +19,7 @@ def _scope(term_id=None):
 
 
 def _since(term):
-    return datetime.combine(term.start_date, datetime.min.time()) if term.start_date else datetime.now() - timedelta(days=120)
+    return datetime.combine(term.start_date, datetime.min.time()) if term.start_date else local_now() - timedelta(days=120)
 
 
 def followup_data(term, caas, class_id=None, status=''):
@@ -56,7 +58,7 @@ def calls_data(term, caas, class_id=None, reason='', outcome='', days=None):
     cls_of = {e.student_id: e.class_arm_assignment_id for e in enr}
     names = {c.id: c.display_name for c in caas}
     q = ParentCallLog.query.filter(ParentCallLog.student_id.in_(list(cls_of) or [-1]),
-                                   ParentCallLog.called_at >= (datetime.now() - timedelta(days=days) if days else _since(term)))
+                                   ParentCallLog.called_at >= (local_now() - timedelta(days=days) if days else _since(term)))
     if reason in PC.REASONS:
         q = q.filter(ParentCallLog.reason == reason)
     if outcome in PC.OUTCOMES:
