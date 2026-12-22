@@ -5,7 +5,7 @@ import uuid
 import pytest
 
 from models import (db, Student, StudyAnswer, StudyChallenge, StudyChallengeEntry, SchoolSettings,
-                    StudentEnrollment, ApiToken)
+                    StudentEnrollment, ApiToken, StudentPresence)
 from tests.conftest import enroll_sss3, auth_csrf
 from tests.test_api_v1_auth import _h
 from tests.test_api_v1_study_more import _tok
@@ -31,6 +31,7 @@ def pair(app, four):
             StudyAnswer.query.filter_by(student_id=i).delete()
             ApiToken.query.filter_by(student_id=i).delete()
             StudentEnrollment.query.filter_by(student_id=i).delete()
+            StudentPresence.query.filter_by(student_id=i).delete()
             db.session.delete(db.session.get(Student, i))
         ApiToken.query.filter_by(student_id=stid).delete()
         SchoolSettings.query.filter_by(key='study_challenges').delete()
@@ -41,7 +42,10 @@ def test_challenge_a_classmate_end_to_end(app, client, pair):
     sids, stid, mid, oid = pair
     a, b = _tok(app, client, stid), _tok(app, client, mid)
     home = client.get('/api/v1/study/challenges', headers=_h(a)).get_json()
-    assert [m['name'] for m in home['classmates']] == ['Tobi A.']
+    # other tests may leave students in the same class: check who is and isn't listed
+    ids = [m['id'] for m in home['classmates']]
+    assert mid in ids and oid not in ids and stid not in ids
+    assert next(m['name'] for m in home['classmates'] if m['id'] == mid) == 'Tobi A.'
     assert any(s['id'] == sids[1] for s in home['subjects'])
     # only classmates
     r = client.post('/api/v1/study/challenges', headers=_h(a), json={'friend_id': oid, 'subject_id': sids[1]})

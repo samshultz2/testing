@@ -129,6 +129,8 @@ def test_purging_a_student_clears_study_and_portal_records(app, auth_client):
         st = Student(student_id='PG' + uuid.uuid4().hex[:6], first_name='Old', surname='Leaver', gender='Male',
                      is_active=False)
         db.session.add(st); db.session.flush()
+        # SQLite can reuse a deleted student's id; drop any row another test left behind
+        StudentPresence.query.filter_by(student_id=st.id).delete()
         q = MockJAMBQuestion(subject_id=s.id, question_text='Q?', option_a='a', option_b='b', correct_option='A', marks=1)
         db.session.add(q); db.session.flush()
         db.session.add_all([
