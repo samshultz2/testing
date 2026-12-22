@@ -9,7 +9,7 @@ import { hasWebView } from '../../webview';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, saveImage, upload, useSite, withQuery } from '../../site';
 import { api } from '../../api';
-import { ActionMenu, Badge, Banner, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, IconDot, GroupHead, LetterTile, StatStrip } from '../../kit';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, IconDot, GroupHead, LetterTile, StatStrip, LIST_CARD } from '../../kit';
 import { Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { HBars, Panel } from '../results/charts';
 import { plain } from './CbtScreens';
@@ -1404,7 +1404,7 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
           {d.external ? (
             <View style={[s.card, { backgroundColor: tbg('#fffbeb') }]}>
               <View style={{ flexDirection: 'row' }}>
-                <Icon name="warning-outline" size={18} color={tfg('#b45309')} style={{ marginRight: 8, marginTop: 1 }} />
+                <View style={{ marginRight: 12 }}><IconDot icon="warning-outline" tone="amber" /></View>
                 <Text style={{ flex: 1, color: tfg('#92400e'), lineHeight: 19 }}>
                   {`${d.external} picture${d.external === 1 ? ' still links' : 's still link'} to another website, so ${d.external === 1 ? 'it shows' : 'they show'} as broken. Save copies on this server.`}
                 </Text>
@@ -1422,7 +1422,11 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
           </View>
           {filtered ? <Button title="Clear filters" icon="close" kind="ghost" onPress={() => { setQ(''); p.go({ subject_id: '', year: '', exam_body: '', q: '', page: 1 }); }} style={{ marginBottom: 10 }} /> : null}
           <Pressable onPress={() => setHow(!how)} style={[s.card, { paddingVertical: 12 }]}>
-            <Text style={{ color: C.brand, fontWeight: '700' }}>{how ? '▾' : '▸'} How this works</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ marginRight: 12 }}><IconDot icon="help-circle-outline" tone="sky" /></View>
+              <Text style={{ flex: 1, color: C.ink, fontFamily: F.semi, fontSize: 15 }}>How this works</Text>
+              <Icon name={how ? 'chevron-up' : 'chevron-down'} size={18} color={C.faint} />
+            </View>
             {how ? (
               <Text style={{ color: C.slate, lineHeight: 20, marginTop: 6 }}>
                 {'Questions that mention a diagram, graph or figure the bank doesn\'t have are kept out of mocks until a picture is added.\n\n• Fetch from myschool finds the same question on myschool.ng and attaches its diagram.\n• Upload adds a picture from your phone.\n• No image needed puts the question back into the exam pool as it is.\n• Ask AI checks whether a question really needs a picture and clears the false alarms.'}
@@ -1432,12 +1436,12 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
           {(pg.pages || 1) > 1 ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
               <Pressable disabled={pg.page <= 1} onPress={() => p.go({ page: pg.page - 1 })} hitSlop={8} accessibilityLabel="Previous page"
-                style={{ padding: 8, borderRadius: 10, borderWidth: 1, borderColor: C.line, opacity: pg.page <= 1 ? 0.35 : 1 }}>
+                style={{ padding: 9, borderRadius: 12, backgroundColor: C.card, opacity: pg.page <= 1 ? 0.35 : 1 }}>
                 <Icon name="chevron-back" size={18} color={C.ink} /></Pressable>
               <Text style={{ flex: 1, textAlign: 'center', color: C.slate, fontSize: 13 }}>
                 {`${(pg.page - 1) * (d.per_page || 20) + 1}–${(pg.page - 1) * (d.per_page || 20) + qs.length} of ${pg.total} · page ${pg.page} of ${pg.pages}`}</Text>
               <Pressable disabled={pg.page >= pg.pages} onPress={() => p.go({ page: pg.page + 1 })} hitSlop={8} accessibilityLabel="Next page"
-                style={{ padding: 8, borderRadius: 10, borderWidth: 1, borderColor: C.line, opacity: pg.page >= pg.pages ? 0.35 : 1 }}>
+                style={{ padding: 9, borderRadius: 12, backgroundColor: C.card, opacity: pg.page >= pg.pages ? 0.35 : 1 }}>
                 <Icon name="chevron-forward" size={18} color={C.ink} /></Pressable>
             </View>
           ) : null}
@@ -1459,13 +1463,22 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
             return (
               <Card key={x.id} {...(sel ? { onPress: () => setSel(on ? sel.filter((y) => y !== x.id) : [...sel, x.id]) } : {})}
                 style={[s.card, { paddingBottom: 12 }, on && { borderWidth: 2, borderColor: C.brand }]}>
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 8, alignItems: 'center' }}>
-                  {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={20} color={C.brand} /> : null}
-                  <Tag text={`${(pg.page - 1) * (d.per_page || 20) + i + 1}`} bg="#e0e7ff" fg="#3730a3" />
-                  {chips.map((c: string, k: number) => <Tag key={k} text={c} />)}
-                  {d.reasons?.[x.id] ? <Tag text={`🖼 ${d.reasons[x.id]}`} bg="#fef3c7" fg="#b45309" /> : null}
-                  <Tag text={`#${x.id}`} />
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
+                  {sel ? <Icon name={on ? 'checkbox' : 'square-outline'} size={22} color={C.brand} style={{ marginRight: 8 }} /> : null}
+                  <View style={{ minWidth: 30, height: 30, paddingHorizontal: 6, borderRadius: 10, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
+                    <Text style={{ fontFamily: F.bold, color: C.brand, fontSize: 13 }}>{(pg.page - 1) * (d.per_page || 20) + i + 1}</Text>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontFamily: F.semi, fontSize: 14.5, color: C.ink }} numberOfLines={1}>{chips[0] || 'Question'}</Text>
+                    <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={1}>{[...chips.slice(1), `#${x.id}`].join(' · ')}</Text>
+                  </View>
                 </View>
+                {d.reasons?.[x.id] ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', backgroundColor: tbg('#fef3c7'), borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5, marginBottom: 10 }}>
+                    <Icon name="image-outline" size={14} color={tfg('#b45309')} />
+                    <Text style={{ color: tfg('#b45309'), fontFamily: F.semi, fontSize: 12.5, marginLeft: 6 }}>{d.reasons[x.id]}</Text>
+                  </View>
+                ) : null}
                 {passage ? (
                   <Pressable onPress={() => setOpenPassage({ ...openPassage, [x.id]: !openPassage[x.id] })} style={{ marginBottom: 6 }}>
                     <Text style={{ color: C.brand, fontWeight: '700' }}>{openPassage[x.id] ? '▾' : '▸'} {passage.title || 'Passage'}</Text>
@@ -1825,35 +1838,41 @@ export function MockNovelScreen({ navigation, route }: any) {
           {banner}
           {d.is_current ? <Banner tone="success" text="This is the novel students are studying now." /> : null}
           <Tiles hero items={[{ label: 'Chapters', value: chapters.length }, { label: 'Past JAMB Qs', value: e.jamb }, { label: 'Practice Qs', value: practice.length }]} />
-          <Text style={{ color: C.slate, fontWeight: '700', marginBottom: 6 }}>Questions students practise</Text>
-          {(d.sources || []).map(([v, label, sub]: any) => (
-            <Pressable key={v} onPress={() => run(`${M}/novels/${key}/source`, { question_source: v })} style={[s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }, e.mode === v && { borderWidth: 2, borderColor: C.brand }]}>
-              <Icon name={e.mode === v ? 'radio-button-on' : 'radio-button-off'} size={20} color={tfg(e.mode === v ? C.brand : C.faint)} style={{ marginRight: 10 }} />
+          <GroupHead title="Questions students practise" />
+          <View style={LIST_CARD}>
+          {(d.sources || []).map(([v, label, sub]: any, i: number) => (
+            <Pressable key={v} onPress={() => run(`${M}/novels/${key}/source`, { question_source: v })} accessibilityRole="radio" accessibilityState={{ checked: e.mode === v }}
+              style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.7 }]}>
+              <View style={{ width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: e.mode === v ? C.brand : C.line, alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                {e.mode === v ? <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: C.brand }} /> : null}
+              </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontWeight: '600', color: C.ink }}>{label}</Text>
+                <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }}>{label}</Text>
                 <Text style={{ color: C.muted, fontSize: 12.5 }}>{sub}</Text>
               </View>
             </Pressable>
           ))}
-          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8, marginBottom: 6 }}>
-            <Text style={{ flex: 1, color: C.slate, fontWeight: '700' }}>Chapters</Text>
-            <Pressable hitSlop={8} onPress={() => navigation.navigate('MockNovelChapter', { url: `${M}/novels/${key}/chapter/new` })}><Text style={{ color: C.brand, fontWeight: '700' }}>Add</Text></Pressable>
           </View>
-          {chapters.map((c: any) => (
-            <Pressable key={c.id} onPress={() => navigation.navigate('MockNovelChapter', { url: `${M}/novels/${key}/chapter/${c.id}` })} style={[s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }]}>
-              <Text style={{ width: 30, fontWeight: '800', color: C.brand }}>{c.number}</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontWeight: '600', color: C.ink }}>{c.title || `Chapter ${c.number}`}</Text>
-                <Text style={{ color: C.muted, fontSize: 12.5 }}>{c.words} words{c.summary ? ' · has a summary' : ''}{d.ch_counts?.[c.number] ? ` · ${d.ch_counts[c.number]} questions` : ''}</Text>
-              </View>
-              {!c.published ? <Badge text="Hidden" tint="amber" /> : null}
-            </Pressable>
-          ))}
+          <GroupHead title="Chapters" right={<Pressable hitSlop={8} onPress={() => navigation.navigate('MockNovelChapter', { url: `${M}/novels/${key}/chapter/new` })}><Text style={{ color: C.brand, fontFamily: F.bold }}>+ Add</Text></Pressable>} />
+          {chapters.length ? (
+            <View style={LIST_CARD}>
+              {chapters.map((c: any, i: number) => (
+                <Pressable key={c.id} onPress={() => navigation.navigate('MockNovelChapter', { url: `${M}/novels/${key}/chapter/${c.id}` })}
+                  style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.7 }]}>
+                  <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: c.published ? C.soft : tbg('#fef3c7'), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                    <Text style={{ fontFamily: F.head, fontSize: 16, color: c.published ? C.brand : tfg('#b45309') }}>{c.number}</Text>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }} numberOfLines={1}>{c.title || `Chapter ${c.number}`}</Text>
+                    <Text style={{ color: C.muted, fontSize: 12.5 }}>{c.words} words{c.summary ? ' · has a summary' : ''}{d.ch_counts?.[c.number] ? ` · ${d.ch_counts[c.number]} questions` : ''}</Text>
+                  </View>
+                  {!c.published ? <Badge text="Hidden" tint="amber" /> : <Icon name="chevron-forward" size={18} color={C.faint} />}
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
           {!chapters.length ? <Text style={{ color: C.muted, marginBottom: 10 }}>No chapters yet. Add them so students can read and study by chapter.</Text> : null}
-          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8, marginBottom: 6 }}>
-            <Text style={{ flex: 1, color: C.slate, fontWeight: '700' }}>Practice questions</Text>
-            <Pressable hitSlop={8} onPress={() => setPaste({ raw: '', chapter: '' })}><Text style={{ color: C.brand, fontWeight: '700' }}>Add</Text></Pressable>
-          </View>
+          <GroupHead title="Practice questions" right={<Pressable hitSlop={8} onPress={() => setPaste({ raw: '', chapter: '' })}><Text style={{ color: C.brand, fontFamily: F.bold }}>+ Add</Text></Pressable>} />
           <QList qs={practice} sel={sel} onTap={(id) => { if (sel) setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]); else setView(practice.find((x: any) => x.id === id)); }}
             meta={(x: any) => [x.subtopic].filter(Boolean).join(' · ')} />
           {!practice.length ? <Text style={{ color: C.muted, marginBottom: 16 }}>None yet.</Text> : null}
@@ -1919,13 +1938,22 @@ export function MockNovelChapterScreen({ navigation, route }: any) {
         <Head title={d.ch ? `Chapter ${d.ch.number}` : 'New chapter'} sub={d.e?.title}
           right={d.ch ? <ActionMenu items={[{ icon: 'trash-outline', label: 'Delete chapter', danger: true, onPress: del }]} /> : undefined} />
         {banner}
+        <View style={s.card}>
+        <Text style={[s.section, { marginBottom: 8 }]}>Chapter</Text>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Field label="Number" value={f.number} onChangeText={(v: string) => setF({ ...f, number: v.replace(/\D/g, '') })} keyboardType="number-pad" style={{ width: 90 }} />
           <Field label="Title (optional)" value={f.title} onChangeText={(v: string) => setF({ ...f, title: v })} style={{ flex: 1 }} />
         </View>
-        <Field label="Chapter text" value={f.body} onChangeText={(v: string) => setF({ ...f, body: v })} multiline style={{ minHeight: 260 }} />
-        <Field label="Summary (optional)" value={f.summary} onChangeText={(v: string) => setF({ ...f, summary: v })} multiline style={{ minHeight: 100 }} />
         <Check label="Students can read it" value={f.published} onChange={(v) => setF({ ...f, published: v })} />
+        </View>
+        <View style={s.card}>
+        <Text style={[s.section, { marginBottom: 8 }]}>Text</Text>
+        <Field label="Chapter text" value={f.body} onChangeText={(v: string) => setF({ ...f, body: v })} multiline style={{ minHeight: 260 }} />
+        </View>
+        <View style={s.card}>
+        <Text style={[s.section, { marginBottom: 8 }]}>Summary</Text>
+        <Field label="Summary (optional)" value={f.summary} onChangeText={(v: string) => setF({ ...f, summary: v })} multiline style={{ minHeight: 100 }} />
+        </View>
       </>
     ) : null}</PageView>
   );

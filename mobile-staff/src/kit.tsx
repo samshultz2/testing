@@ -405,11 +405,11 @@ export function ListCard({ children, style }: { children: React.ReactNode; style
 }
 
 /** A small heading above a group of rows, e.g. a day. */
-export function GroupHead({ title, right }: { title: string; right?: string }) {
+export function GroupHead({ title, right }: { title: string; right?: React.ReactNode }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: 6, marginBottom: 8, marginHorizontal: 4 }}>
       <Text style={{ flex: 1, fontFamily: F.headSemi, fontSize: 15, color: C.ink }}>{title}</Text>
-      {right ? <Text style={{ color: C.muted, fontFamily: F.semi, fontSize: 13 }}>{right}</Text> : null}
+      {typeof right === 'string' || typeof right === 'number' ? <Text style={{ color: C.muted, fontFamily: F.semi, fontSize: 13 }}>{right}</Text> : right || null}
     </View>
   );
 }
