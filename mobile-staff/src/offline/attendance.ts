@@ -24,7 +24,6 @@ export type Status = {
   notes: Note[];
 };
 
-const MAX_CLASSES_AUTO = 6;    // keep every class offline when there are this few
 let userId = 0;
 let status: Status = { ready: false, classes: 0, pending: 0, syncing: false, last_ok: 0, error: '', notes: [] };
 const listeners = new Set<(s: Status) => void>();
@@ -54,15 +53,12 @@ export async function initAttendance(uid: number) {
   emit({ ready: !!meta, classes: meta ? (await offlineClassIds(meta)).length : 0, pending: p.length, last_ok: s.last_ok, notes: s.notes });
 }
 
-/** Classes kept on the phone: the person's own (form teacher) always, unless
- *  they turned one off; every class when there are only a few; plus any they chose. */
+/** Classes kept on the phone: every class this person may mark or view
+ *  (the school sends only those), unless they turned one off. After the first
+ *  download only changes come down, so even many classes stay light. */
 export async function offlineClassIds(meta: MetaDoc) {
-  const keep = await keptClasses();
   const dropped = (await vault.get<number[]>(K.dropped)) || [];
-  const all = meta.classes.map((c) => c.id);
-  const mine = meta.classes.filter((c) => c.mine && !dropped.includes(c.id)).map((c) => c.id);
-  const chosen = keep ? all.filter((id) => keep.includes(id)) : all.length <= MAX_CLASSES_AUTO ? all : [];
-  return all.filter((id) => chosen.includes(id) || mine.includes(id));
+  return meta.classes.map((c) => c.id).filter((id) => !dropped.includes(id));
 }
 
 /** Is this class's register kept on the phone? */

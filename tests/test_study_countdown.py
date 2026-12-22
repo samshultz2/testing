@@ -132,3 +132,25 @@ def test_rebuilt_mid_week_plans_from_today(app, four):
     today = local_now().date()
     items = _plan(app, stid, sc.week_start(today))
     assert items and all(i['day'] >= today.isoformat() for i in items)
+
+
+def test_weekly_focus_names_the_weakest_jamb_subject(app, four):
+    from utils import study_coach as sc
+    from utils.study_remind import reminder_text
+    _c, sids, stid = four
+    _set_exam(app, MON + datetime.timedelta(days=40))
+    for sid in sids[:3]:
+        _answers(app, stid, sid, True)
+    _answers(app, stid, sids[3], False)            # Biology: all wrong
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        f = sc.focus_subject(st, MON)
+        assert f['name'].startswith('Biology') and f['days_left'] == 40
+        line = sc.focus_line(f)
+        assert 'Biology' in line and '40 days to JAMB' in line
+        title, body = reminder_text(st, MON + datetime.timedelta(days=7))      # the next Monday
+        assert title.startswith('This week: focus on Biology') and 'Daily mix' in body
+    _set_exam(app, MON - datetime.timedelta(days=1))                          # JAMB is over
+    with app.app_context():
+        assert sc.focus_subject(db.session.get(Student, stid), MON) is None
+    _set_exam(app, None)

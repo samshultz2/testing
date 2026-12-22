@@ -21,6 +21,8 @@ import { openUrl } from '../site';
 import { tbg, tfg } from '../theme';
 import { kept } from '../offline/kept';
 import { isOfflineErr, localStudents } from '../offline/students';
+import { useAuth } from '../auth';
+import { noFees } from './MenuScreen';
 
 // ---------------------------------------------------------------- scanner
 const BARS: BarcodeType[] = ['ean13', 'ean8', 'upc_a', 'upc_e', 'code128', 'code39', 'code93', 'itf14', 'codabar'];
@@ -95,6 +97,7 @@ type Hit = { key: string; title: string; sub?: string; icon: IconName; open: () 
 type Group = { title: string; hits: Hit[] };
 
 export function SearchScreen({ navigation, route }: any) {
+  const { user } = useAuth();
   const [q, setQ] = useState<string>(route?.params?.q || '');
   useEffect(() => { if (route?.params?.q) setQ(route.params.q); }, [route?.params?.q]);
   const [groups, setGroups] = useState<Group[]>([]);
@@ -102,7 +105,7 @@ export function SearchScreen({ navigation, route }: any) {
   const menu = useRef<any[] | null>(null);
   const seq = useRef(0);
   useEffect(() => {
-    kept('menu', () => api.get('/staff/menu')).then((m: any) => { menu.current = (m.sections || []).flatMap((s: any) => s.items.map((i: any) => ({ ...i, section: s.title }))); })
+    kept('menu', () => api.get('/staff/menu')).then((raw: any) => { const m = user?.is_teacher && !user?.is_admin ? noFees(raw) : raw; menu.current = (m.sections || []).flatMap((s: any) => s.items.map((i: any) => ({ ...i, section: s.title }))); })
       .catch(() => { menu.current = []; });
   }, []);
   const run = useCallback(async (text: string) => {
@@ -322,7 +325,7 @@ export function OfflineBar({ onOpen, onRegisters }: { onOpen: () => void; onRegi
       backgroundColor: off ? '#334155' : failed ? '#b91c1c' : '#b45309', flexDirection: 'row', alignItems: 'center' }}>
       <Icon name={off ? 'cloud-offline-outline' : failed ? 'alert-circle-outline' : 'cloud-upload-outline'} size={16} color="#fff" />
       <Text style={{ color: '#fff', marginLeft: 8, flex: 1, fontSize: 13 }} numberOfLines={1}>
-        {off ? `You're offline${waiting ? ` \u00b7 ${waiting} waiting to send` : ' \u00b7 registers and scores still work'}`
+        {off ? `You're offline${waiting ? ` \u00b7 ${waiting} waiting to send` : ' \u00b7 students, registers and scores still work'}`
           : failed ? 'A save was not accepted. Tap to see it.' : `${waiting} change${waiting === 1 ? '' : 's'} waiting to send \u00b7 tap to see`}
       </Text>
       {!off && waiting ? <Badge text={waiting} /> : null}

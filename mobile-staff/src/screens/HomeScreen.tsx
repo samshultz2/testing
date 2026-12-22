@@ -14,7 +14,7 @@ import { tbg, tfg, DARK } from '../theme';
 import { haptic } from '../native';
 import { onUnread } from '../push';
 import { scanAnything } from '../scanActions';
-import { kept } from '../offline/kept';
+import { useKeptLoad } from '../offline/kept';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -28,39 +28,38 @@ function greeting() {
   return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 }
 
-/** My timetable: today's periods, and the next school day's (for evenings and weekends). */
+/** My timetable: today's periods, and the next school day's (for evenings and weekends).
+ *  The last copy shows at once; today and the time then come from the phone's clock. */
+function shapeToday(t: any) {
+  const now = new Date();
+  const day = t._kept ? weekday() : t.clock?.weekday ?? weekday();
+  const on = (d: number) => (t.slots || []).map((s: any) => ({ ...s, cell: t.grid?.[`${d}_${s.id}`] })).filter((s: any) => s.cell);
+  let nextDay = (day + 1) % 7; let next: any[] = [];
+  for (let i = 1; i <= 7; i++) {
+    const d = (day + i) % 7; const p = on(d);
+    if (p.length) { nextDay = d; next = p; break; }
+  }
+  return { day, periods: on(day), minutes: t._kept ? now.getHours() * 60 + now.getMinutes() : t.clock?.minutes ?? 0, total: t.period_count || 0, nextDay, next };
+}
 function useToday(enabled: boolean) {
-  return useLoad(async () => {
-    if (!enabled) return null;
-    const t: any = await kept('tt_mine', () => api.web('timetable/mine'));
-    // a copy kept from earlier: today and the time come from the phone's clock
-    const now = new Date();
-    const day = t._kept ? weekday() : t.clock?.weekday ?? weekday();
-    const on = (d: number) => (t.slots || []).map((s: any) => ({ ...s, cell: t.grid?.[`${d}_${s.id}`] })).filter((s: any) => s.cell);
-    let nextDay = (day + 1) % 7; let next: any[] = [];
-    for (let i = 1; i <= 7; i++) {
-      const d = (day + i) % 7; const p = on(d);
-      if (p.length) { nextDay = d; next = p; break; }
-    }
-    return { day, periods: on(day), minutes: t._kept ? now.getHours() * 60 + now.getMinutes() : t.clock?.minutes ?? 0, total: t.period_count || 0, nextDay, next };
-  }, [enabled]);
+  return useKeptLoad<any, ReturnType<typeof shapeToday>>(enabled ? 'tt_mine' : null,
+    async () => (enabled ? api.web('timetable/mine') : null), [enabled], shapeToday);
 }
 
 function useOverview(enabled: boolean, fees: boolean) {
-  return useLoad(async () => {
+  return useKeptLoad<any>(enabled ? 'home_over' + (fees ? '_f' : '') : null, async () => {
     if (!enabled) return null;
     const [stats, fin] = await Promise.all([
-      kept('stats', () => api.web('stats')), fees ? kept('finance', () => api.web('finance')).catch(() => null) : Promise.resolve(null)]);
+      api.web('stats'), fees ? api.web('finance').catch(() => null) : Promise.resolve(null)]);
     return { stats, fin };
   }, [enabled, fees]);
 }
 
 /** Students' birthdays today and this week (the website dashboard's own widget). */
 function useBirthdays(enabled: boolean) {
-  return useLoad(async () => {
+  return useKeptLoad<any>(enabled ? 'home_bdays' : null, async () => {
     if (!enabled) return null;
-    const d = await api.site('/api/dashboard/widget/people').catch(() => null);
-    if (!d) return null;
+    const d = await api.site('/api/dashboard/widget/people');
     return { today: (d.birthdays_today || []) as any[], week: (d.birthdays_week || []) as any[] };
   }, [enabled]);
 }
@@ -95,12 +94,13 @@ export default function HomeScreen({ navigation }: any) {
   useEffect(() => onUnread(setBell), []);
   const { user, school, features: f, offline, daysLeft } = useAuth();
   const today = useToday(!!f.timetable);
-  const over = useOverview(!!f.dashboard, !!f.fees);
+  const noFeesHere = !!user?.is_teacher && !user?.is_admin;      // teachers see no fee figures
+  const over = useOverview(!!f.dashboard, !!f.fees && !noFeesHere);
   const clock = useLoad(() => loadClock().catch(() => null), []);
   // A clock tap saved offline has reached the school: show the school's record.
   const ckPending = useRef(0);
   useEffect(() => onClockStatus((s) => { if (ckPending.current && !s.pending) clock.reload(); ckPending.current = s.pending; }), []); // eslint-disable-line react-hooks/exhaustive-deps
-  const pulse = useLoad(() => api.get('/staff/home/pulse').catch(() => null), []);
+  const pulse = useKeptLoad<any>('home_pulse', () => api.get('/staff/home/pulse'), []);
   const bdays = useBirthdays(!!(f.students || f.dashboard));
   const first = (user?.name || '').split(' ')[0] || 'there';
   const reload = () => { today.reload(); over.reload(); clock.reload(); bdays.reload(); pulse.reload(); };
@@ -134,11 +134,14 @@ export default function HomeScreen({ navigation }: any) {
       go: () => navigation.navigate(a.screen, a.params || {}) });
   }
 
+  // Teachers (who are not also admins) see no fee shortcuts.
+  const teacherOnly = !!user?.is_teacher && !user?.is_admin;
   const actions: [boolean | undefined, string, IconName, Tint, () => void][] = [
+    [f.attendance && user?.is_teacher, 'My\nclass', 'school-outline', 'violet', () => navigation.navigate('MyClass')],
     [f.attendance, 'Take\nattendance', 'checkbox-outline', 'green', () => navigation.navigate('AttMark')],
     [f.scores, 'Enter\nscores', 'create-outline', 'indigo', () => navigation.navigate('Scores')],
-    [f.record_payment, 'Record\npayment', 'wallet-outline', 'amber', () => navigation.navigate('FinRecord')],
-    [f.fees && !f.record_payment, 'Fees and\nbalances', 'wallet-outline', 'amber', () => navigation.navigate('Fees')],
+    [f.record_payment && !teacherOnly, 'Record\npayment', 'wallet-outline', 'amber', () => navigation.navigate('FinRecord')],
+    [f.fees && !f.record_payment && !teacherOnly, 'Fees and\nbalances', 'wallet-outline', 'amber', () => navigation.navigate('Fees')],
     [f.post_notice, 'Send\nnotice', 'megaphone-outline', 'rose', () => navigation.navigate('NewNotice')],
     [f.notices, 'Notices', 'newspaper-outline', 'orange', () => navigation.navigate('Notices')],
     [f.messages, 'Message\nparents', 'chatbubbles-outline', 'sky', () => navigation.navigate('Compose')],

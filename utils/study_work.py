@@ -408,7 +408,9 @@ def student_week_text(s):
     parts = ["You studied on %d of the last 7 days: %d questions, %d%% correct." % (s['days'], s['answered'], s['accuracy'])]
     if s['dailies']:
         parts.append("Daily mix finished %d time%s." % (s['dailies'], '' if s['dailies'] == 1 else 's'))
-    if s['weakest']:
+    if s.get('focus'):
+        parts.append(s['focus'])
+    elif s['weakest']:
         parts.append("Work on %s next (%d%%)." % (s['weakest']['name'], s['weakest']['accuracy']))
     if s['projection']:
         parts.append("Projected JAMB score: about %d." % s['projection']['total'])
@@ -435,6 +437,12 @@ def run_weekly_student_summary(app, now=None):
         for st in Student.query.filter(Student.id.in_(ids or [-1]), Student.is_active.isnot(False),
                                        Student.deleted_at.is_(None)).all():
             s = parent_summary(st, day)
+            if s:
+                try:                       # the JAMB subject that needs most work, for the week ahead
+                    from utils.study_coach import focus_line, focus_subject
+                    s['focus'] = focus_line(focus_subject(st, day))
+                except Exception:
+                    db.session.rollback()
             if s and push_students([st.id], 'Your study this week', student_week_text(s),
                                    '/exam/mock-jamb/study/progress', app=app):
                 sent += 1

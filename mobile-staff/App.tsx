@@ -36,6 +36,7 @@ const Blank = () => null;
 import MessagesScreen, { MessageScreen } from './src/screens/MessagesScreen';
 import MeScreen from './src/screens/MeScreen';
 import MenuScreen from './src/screens/MenuScreen';
+import MyClassScreen from './src/screens/MyClassScreen';
 import AreaScreen from './src/screens/AreaScreen';
 import './src/routes';
 import { AppLock, NotificationsScreen, OfflineBar, OutboxScreen, ScanScreen, SearchScreen } from './src/screens/NativeScreens';
@@ -96,12 +97,13 @@ import { AttAnalyticsScreen, AttInterventionsScreen, AttStudentScreen } from './
 import CampaignScreen from './src/screens/comms/CampaignScreen';
 import { AnnouncementsScreen, CommsComposeScreen, CommsHistoryScreen, CommsHubScreen, CommsReportsScreen, CommsSettingsScreen, ContactsScreen, InboxScreen, InboxThreadScreen, TemplatesScreen } from './src/screens/comms/CommsScreens';
 import { tbg, tfg, tbd } from './src/theme';
-import { AttOfflineStatsScreen, OfflineLockScreen, OfflineScreen } from './src/screens/OfflineScreens';
+import { AttOfflineOverviewScreen, AttOfflineStatsScreen, OfflineLockScreen, OfflineScreen } from './src/screens/OfflineScreens';
 import { startAttendanceSync, syncAttendance } from './src/offline/attendance';
 import { startScoreSync, syncScores } from './src/offline/scores';
 import { startClockSync, syncClock } from './src/offline/clock';
 import { startLibrarySync, syncLibrary } from './src/offline/library';
 import { startStudentSync } from './src/offline/students';
+import { startCallSync } from './src/offline/calls';
 import { LibDeskScreen } from './src/screens/admin/LibDeskScreen';
 
 const Stack = createNativeStackNavigator();
@@ -126,12 +128,12 @@ const icon = (name: string) => ({ color, focused }: { color: string; focused: bo
 function MainTabs() {
   // Room for an icon plus a DM Sans label, plus the phone's navigation-bar inset.
   const insets = useSafeAreaInsets();
-  const { features, user, offline } = useAuth();
+  const { features, user } = useAuth();
   // The second tab is the thing this person opens most: class teachers take
   // registers, bursars take fees, everyone else browses students.
+  // The same tabs online and offline (students, registers and profiles all work offline).
   const second = features.attendance && user?.is_teacher && !user?.is_admin ? 'register'
-    : offline && features.attendance ? 'register'
-    : features.students ? 'students' : features.fees ? 'fees' : null;
+    : features.students ? 'students' : features.fees && !(user?.is_teacher && !user?.is_admin) ? 'fees' : null;
   return (
     <Tabs.Navigator screenOptions={{
       headerShown: false, tabBarActiveTintColor: C.brand, tabBarInactiveTintColor: C.faint, tabBarAllowFontScaling: false,
@@ -177,6 +179,8 @@ function Root() {
           <Stack.Screen name="Notifications" component={NotificationsScreen} options={{ title: 'Notifications' }} />
           <Stack.Screen name="Outbox" component={OutboxScreen} options={{ title: 'Waiting to send' }} />
           <Stack.Screen name="Offline" component={OfflineScreen} options={{ title: 'Working offline' }} />
+          <Stack.Screen name="MyClass" component={MyClassScreen} options={{ title: 'My class' }} />
+          <Stack.Screen name="AttOfflineOverview" component={AttOfflineOverviewScreen} options={{ title: 'Attendance (offline)' }} />
           <Stack.Screen name="AttOfflineStats" component={AttOfflineStatsScreen} options={{ title: 'Class figures' }} />
           <Stack.Screen name="Attendance" component={AttendanceScreen} />
           <Stack.Screen name="AttMark" component={AttMarkScreen} options={{ title: 'Attendance' }} />
@@ -534,6 +538,11 @@ function SignedInExtras() {
   useEffect(() => {
     if (!live || !features.students || !user) return;
     return startStudentSync(user.id);
+  }, [live, features.students, user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Calls to parents logged on this phone (also with no connection).
+  useEffect(() => {
+    if (!live || !features.students || !user) return;
+    return startCallSync(user.id);
   }, [live, features.students, user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!live || !features.library_desk || !user) return;

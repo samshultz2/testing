@@ -93,8 +93,26 @@ def updates():
         if day:
             s = study_work.parent_summary(st, day)
             if s:
+                try:
+                    from utils.study_coach import focus_line, focus_subject
+                    s['focus'] = focus_line(focus_subject(st, day))
+                except Exception:
+                    pass
                 _add(out, 'week-' + day.isoformat(), 'week', 'Your study this week 📊',
                      study_work.student_week_text(s), 'Progress')
+    except Exception:
+        pass
+    # Monday and Tuesday: the JAMB subject that needs the most work this week.
+    try:
+        from models import local_now
+        from utils.study_coach import focus_line, focus_subject
+        today = local_now().date()
+        if today.weekday() in (0, 1):
+            f = focus_subject(st, today)
+            if f:
+                monday = today - __import__('datetime').timedelta(days=today.weekday())
+                _add(out, 'focus-' + monday.isoformat(), 'plan', 'This week: focus on %s' % f['name'],
+                     focus_line(f), 'Plan')
     except Exception:
         pass
     # School notices.

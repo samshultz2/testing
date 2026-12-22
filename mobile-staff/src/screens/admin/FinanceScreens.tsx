@@ -11,6 +11,7 @@ import { ChoiceChips, DateParts } from '../students/common';
 import { F2 } from './AdmissionsScreens';
 import { Line, Pill, useRefocus, useRun } from './HrScreens';
 import { tbg, tfg, tbd } from '../../theme';
+import { useLeaveGuard } from '../../leaveGuard';
 
 /* Finance: the fees dashboard, fee items and structure, recording payments
  * (one student, a split across fee items, or a whole class at once), receipts,
@@ -225,6 +226,7 @@ export function FinRecordScreen({ navigation, route }: any) {
   const [busy, setBusy] = useState(false);
   const [feeItems, setFeeItems] = useState<any[]>([]);
   const timer = useRef<any>(null);
+  useLeaveGuard(navigation, () => !busy && mode === 'one' && !!f?.amount, 'a payment');
   useEffect(() => {
     // The fee items on the chosen students' bills (for "the same amount for one item").
     if (!d || mode !== 'class' || bulk.mode !== 'fixed' || !pick.length) { setFeeItems([]); return; }
@@ -261,6 +263,7 @@ export function FinRecordScreen({ navigation, route }: any) {
     setBusy(false);
     if (!r.ok) return notify('error', r.error);
     notify('success', r.message || 'Payment recorded.');
+    setF((x: any) => ({ ...x, amount: '' }));         // recorded: nothing left unsaved
     const id = /\/payments\/(\d+)\//.exec(r.redirect || '')?.[1];
     if (id) printPrompt(Number(id));
     p.refresh();

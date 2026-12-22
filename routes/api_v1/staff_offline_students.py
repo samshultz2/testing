@@ -96,3 +96,41 @@ def staff_offline_students():
     if request.args.get('v') == v:
         return jsonify(same=True, v=v)
     return jsonify(v=v, students=students, capped=capped, count=len(students))
+
+
+PROFILE_BATCH = 25
+
+
+@api_v1_bp.route('/staff/offline/students/profiles')
+@staff_required
+def staff_offline_student_profiles():
+    """Full profiles (the same as the website's student page) for up to 25
+    students at a time, so every student this person may open is kept on the
+    phone in full. Students they may not open are left out (listed in
+    ``skipped``). Editing and deleting stay online-only."""
+    from werkzeug.exceptions import HTTPException
+    from routes.main import _student_or_redirect, _student_view_payload
+    if not allowed('main.api_student_view'):
+        return api_error("You can't view students.", 403, 'forbidden')
+    ids = []
+    for x in (request.args.get('ids') or '').split(',')[:PROFILE_BATCH]:
+        try:
+            ids.append(int(x))
+        except ValueError:
+            continue
+    profiles, skipped = {}, []
+    for sid in ids:
+        try:
+            st, err = _student_or_redirect(sid)
+        except HTTPException:
+            st, err = None, True
+        if err or st is None:
+            skipped.append(sid)
+            continue
+        try:
+            profiles[str(sid)] = _student_view_payload(st)
+        except Exception:
+            from models import db
+            db.session.rollback()
+            skipped.append(sid)
+    return jsonify(profiles=profiles, skipped=skipped)

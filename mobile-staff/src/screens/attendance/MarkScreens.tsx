@@ -12,6 +12,7 @@ import { tbg, tfg, tbd } from '../../theme';
 import { getClass, getMeta, localToday, onAttStatus, saveLocal, syncAttendance } from '../../offline/attendance';
 import { ClassDoc, dayInfo, Meta, previousTaken, rosterFor } from '../../offline/attMath';
 import { OfflineStrip } from '../OfflineScreens';
+import { useLeaveGuard } from '../../leaveGuard';
 
 type Mark = { am: boolean; pm: boolean };
 
@@ -98,6 +99,7 @@ export function AttMarkScreen({ route, navigation }: any) {
   }, [r]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { dirty.current = ''; }, [cls, date]);
   const touch = () => { dirty.current = cls + '|' + date; };
+  useLeaveGuard(navigation, () => !!dirty.current, 'marks');
 
   const list: any[] = r?.students || [];
   const get = (id: number) => marks[id] || { am: true, pm: true };

@@ -10,6 +10,7 @@ import { HBars, Panel } from '../results/charts';
 import { useLoader } from './MarkScreens';
 import { AttHero, dateOf, fmtPct, GroupHead, initials, pctColor, PctBar, PctColumns, PctText, pctTone, Person, Pick, Spread, UnmarkedNote, useAttCtx, paramsOf } from './common';
 import { tbg, tfg, tbd } from '../../theme';
+import { AttOfflineFallback, isNoNet } from '../OfflineScreens';
 
 const STATUS = { present: ['#10b981', 'Present'], late: ['#f59e0b', 'Late / partial'], absent: ['#ef4444', 'Absent'], unmarked: ['#e2e8f0', 'Not marked'] } as Record<string, [string, string]>;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -335,7 +336,7 @@ export function AttAnalyticsScreen({ route, navigation }: any) {
       ]} /> : null} />
   );
   if (!tid) return <Screen>{head}<Pick icon="analytics-outline" title="No term" text="Set up a term to see analytics." /></Screen>;
-  if (rep.error) return <Screen>{head}<ErrorBox message={rep.error} onRetry={rep.reload} /></Screen>;
+  if (rep.error) return <Screen>{head}{isNoNet(rep.error) ? <AttOfflineFallback navigation={navigation} /> : <ErrorBox message={rep.error} onRetry={rep.reload} />}</Screen>;
   if (!d) return <Loading page text="Crunching attendance…" />;
 
   const k = d.kpis; const dist = d.distribution;

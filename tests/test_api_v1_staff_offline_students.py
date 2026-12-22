@@ -28,3 +28,13 @@ def test_own_class_is_flagged_for_the_phone(client, school):
     sc = client.get('/api/v1/staff/offline/scores', headers=t)
     if sc.status_code == 200:
         assert all('mine' in x for x in sc.get_json()['sheets'])
+
+
+def test_full_profiles_in_batches_are_scoped(client, school):
+    t, a = _hdr(client, 'sapp_teacher'), _hdr(client, 'sapp_admin')
+    ids = '%d,%d,999999' % (school['kid'], school['other_kid'])
+    r = client.get('/api/v1/staff/offline/students/profiles?ids=' + ids, headers=t).get_json()
+    assert list(r['profiles']) == [str(school['kid'])] and set(r['skipped']) == {school['other_kid'], 999999}
+    assert r['profiles'][str(school['kid'])]['student']['id'] == school['kid']
+    r = client.get('/api/v1/staff/offline/students/profiles?ids=' + ids, headers=a).get_json()
+    assert set(r['profiles']) == {str(school['kid']), str(school['other_kid'])}

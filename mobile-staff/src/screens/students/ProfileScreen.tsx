@@ -11,6 +11,7 @@ import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Screen, Text
 import { DateParts, Block, Chip, InfoLine, StudentPhoto } from './common';
 import { tbg, tfg, tbd } from '../../theme';
 import { isOfflineErr, keepProfile, offlineProfile } from '../../offline/students';
+import { callsFor, CallLog, dismissFailed, localStamp, logCall, OUTCOMES, outcomeLabel, REASONS, reasonLabel } from '../../offline/calls';
 
 const ELIG: Record<string, [string, string]> = {
   ON_TRACK: ['#059669', 'checkmark-circle'], CLOSE: ['#d97706', 'contrast'], OFF_TRACK: ['#dc2626', 'warning'],
@@ -30,7 +31,14 @@ export default function StudentProfileScreen({ route, navigation }: any) {
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState(route.params?.tab || 'overview');
   const [msg, setMsg] = useState<{ tone: any; text: string } | null>(null);
-  const [sheet, setSheet] = useState<'' | 'discipline' | 'clinic'>('');
+  const [sheet, setSheet] = useState<'' | 'discipline' | 'clinic' | 'call'>('');
+  const [callWho, setCallWho] = useState<any>(null);
+  const [calls, setCalls] = useState<{ calls: CallLog[]; offline: boolean } | null>(null);
+  const loadCalls = () => callsFor(Number(id)).then(setCalls).catch(() => {});
+  useEffect(() => { loadCalls(); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Ring a parent, then note how it went (the form is waiting when they come back).
+  const ring = (c: any) => { setCallWho(c); Linking.openURL('tel:' + String(c.phone_number).replace(/\s+/g, '')); setTimeout(() => setSheet('call'), 600); };
+  useEffect(() => { if (route.params?.logCall && d) { const cs: any[] = d.contacts || []; setCallWho(cs.find((x) => x.is_primary) || cs[0] || null); setTab('contacts'); setSheet('call'); navigation.setParams({ logCall: undefined }); } }, [route.params?.logCall, !!d]); // eslint-disable-line react-hooks/exhaustive-deps
   const [busy, setBusy] = useState(false);
   const load = async () => {
     setLoading(true); setError('');
@@ -103,7 +111,7 @@ export default function StudentProfileScreen({ route, navigation }: any) {
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-around', alignSelf: 'stretch', marginTop: 10 }}>
               {primary?.phone_number
-                ? <Quick icon="call" label="Call" onPress={() => Linking.openURL('tel:' + primary.phone_number)} tone="green" />
+                ? <Quick icon="call" label="Call" onPress={() => ring(primary)} tone="green" />
                 : <Quick icon="people-outline" label="Contacts" onPress={() => setTab('contacts')} />}
               <Quick icon="document-text-outline" label="Report" onPress={() => openUrl(navigation, urls.report_card, 'Report card')} />
               <Quick icon="bar-chart-outline" label="Exams" onPress={() => setTab('exams')} />
@@ -292,7 +300,7 @@ export default function StudentProfileScreen({ route, navigation }: any) {
                   <>
                     <Round icon="chatbubble-outline" label={`Text ${c.name || 'contact'}`} onPress={() => Linking.openURL('sms:' + c.phone_number)} />
                     <Round icon="logo-whatsapp" label={`WhatsApp ${c.name || 'contact'}`} onPress={() => Linking.openURL('https://wa.me/' + waNumber(c.phone_number))} />
-                    <Round icon="call" label={`Call ${c.name || 'contact'}`} green onPress={() => Linking.openURL('tel:' + c.phone_number)} />
+                    <Round icon="call" label={`Call ${c.name || 'contact'}`} green onPress={() => ring(c)} />
                   </>
                 ) : null}
               </View>
@@ -319,7 +327,32 @@ export default function StudentProfileScreen({ route, navigation }: any) {
             ) : null}
           </Block>
         ) : null}
+
+        {tab === 'contacts' ? (
+          <Block icon="call-outline" title="Calls to parents" count={calls?.calls.length || undefined} action="Log a call"
+            onAction={() => { setCallWho(primary || null); setSheet('call'); }}>
+            {calls?.calls.length ? calls.calls.slice(0, 15).map((c) => (
+              <LogItem key={c.key} title={c.contact_name || c.relationship || 'Parent'}
+                date={c.called_at.replace('T', ' ')}
+                pill={c.problem ? 'Not saved' : c.waiting ? 'Waiting to send' : outcomeLabel(c.outcome)}
+                pillTone={c.problem ? 'rose' : c.waiting ? 'amber' : c.outcome === 'spoke' ? 'green' : 'slate'}
+                body={[reasonLabel(c.reason), c.note].filter(Boolean).join(' — ')}
+                foot={c.problem || c.contact_phone} by={c.waiting || c.problem ? 'you' : c.mine ? 'you' : c.by}
+                onDelete={c.problem ? () => dismissFailed(c.key).then(loadCalls) : undefined} />
+            )) : <Text style={{ color: C.muted, marginTop: 6 }}>No calls logged yet. Calls made from here can be noted, even with no connection.</Text>}
+          </Block>
+        ) : null}
       </Screen>
+
+      <Sheet open={sheet === 'call'} title="Log a call" onClose={() => setSheet('')}>
+        <CallForm contacts={contacts} who={callWho}
+          onSave={async (f) => {
+            await logCall({ ...f, student_id: Number(id) });
+            setSheet(''); setTab('contacts');
+            setMsg({ tone: 'success', text: calls?.offline ? 'Call saved on this phone. It is sent when the internet is back.' : 'Call logged.' });
+            setTimeout(loadCalls, 1200); loadCalls();
+          }} />
+      </Sheet>
 
       <Sheet open={sheet === 'discipline'} title="Add a discipline record" onClose={() => setSheet('')}>
         <DisciplineForm categories={d.discipline_categories || []} today={d.today} busy={busy}
@@ -516,6 +549,42 @@ function DisciplineForm({ categories, today, busy, onSave }: { categories: strin
     </>
   );
 }
+function CallForm({ contacts, who, onSave }: { contacts: any[]; who: any; onSave: (f: Omit<CallLog, 'key' | 'student_id'>) => void }) {
+  const [c, setC] = useState<any>(who || contacts[0] || null);
+  const [outcome, setOutcome] = useState<CallLog['outcome']>('spoke');
+  const [reason, setReason] = useState('');
+  const [note, setNote] = useState('');
+  useEffect(() => { setC(who || contacts[0] || null); }, [who]); // eslint-disable-line react-hooks/exhaustive-deps
+  const chips = (opts: [string, string][], v: string, set: (x: any) => void) => (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+      {opts.map(([k, l]) => (
+        <Pressable key={k} onPress={() => set(v === k ? '' : k)} accessibilityRole="button" accessibilityState={{ selected: v === k }}
+          style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: v === k ? C.brand : tbd('#e2e8f0'), backgroundColor: v === k ? tbg('#eef2ff') : 'transparent' }}>
+          <Text style={{ color: v === k ? C.brand : C.slate, fontFamily: v === k ? F.bold : F.regular, fontSize: 13.5 }}>{l}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+  return (
+    <>
+      {contacts.length > 1 ? (
+        <>
+          <Text style={{ color: C.muted, fontSize: 13, marginBottom: 6 }}>Who did you call?</Text>
+          {chips(contacts.map((x, i) => [String(i), `${x.name || x.relationship || 'Contact'}`]), String(contacts.indexOf(c)), (k) => setC(contacts[Number(k)] || c))}
+        </>
+      ) : c ? <Text style={{ color: C.ink, fontFamily: F.bold, marginBottom: 10 }}>{c.name || c.relationship || 'Parent'} · {c.phone_number}</Text> : null}
+      <Text style={{ color: C.muted, fontSize: 13, marginBottom: 6 }}>How did it go?</Text>
+      {chips(OUTCOMES, outcome, (k) => setOutcome(k || 'spoke'))}
+      <Text style={{ color: C.muted, fontSize: 13, marginBottom: 6 }}>About</Text>
+      {chips(REASONS, reason, setReason)}
+      <Field label="Note (optional)" value={note} onChangeText={setNote} placeholder="e.g. Unwell, back on Monday" multiline />
+      <Button title="Save call" icon="checkmark" onPress={() => onSave({
+        contact_name: c?.name || '', contact_phone: c?.phone_number || '', relationship: c?.relationship || '',
+        outcome, reason, note: note.trim(), called_at: localStamp() })} />
+    </>
+  );
+}
+
 function ClinicForm({ today, busy, onSave }: { today: string; busy: boolean; onSave: (f: any) => void }) {
   const [f, setF] = useState({ date: today || '', complaint: '', treatment: '', parent_notified: false });
   return (

@@ -10,6 +10,7 @@ import { ActionMenu, Banner, Head, Meter, Search, Seg, Tiles } from '../../kit';
 import { C, ErrorBox, F, Icon, Loading, s, Screen, Text } from '../../ui';
 import { Panel } from '../results/charts';
 import { useLoader } from './MarkScreens';
+import { AttOfflineFallback, isNoNet } from '../OfflineScreens';
 import {
   AttHero, bandOf, byGender, ClassChips, DateStepper, dateOf, Dot, fmtPct, GroupHead, niceDate, pctColor, pctOf, PctBar, PctColumns,
   PctText, pctTone, Person, Pick, Spread, UnmarkedNote, paramsOf, useAttCtx, useClassPick, WeekStepper,
@@ -78,7 +79,7 @@ export function AttDailyScreen({ route, navigation }: any) {
       {date ? <DateStepper date={date} setDate={setDate} today={d.today} /> : null}
       {msg ? <Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /> : null}
       {!cls ? <Pick icon="hand-left-outline" title="Pick a class" text="Choose a class to see who was present." />
-        : sum.error ? <ErrorBox message={sum.error} onRetry={reload} />
+        : sum.error ? (isNoNet(sum.error) ? <AttOfflineFallback navigation={navigation} assignment_id={cls} /> : <ErrorBox message={sum.error} onRetry={reload} />)
         : !x ? <Loading />
         : (
           <>
@@ -175,7 +176,7 @@ function registerHtml(w: any, school: string) {
 }
 
 /** A week: rate, counts, and each student's mornings and afternoons. */
-export function AttWeeklyScreen({ route }: any) {
+export function AttWeeklyScreen({ route, navigation }: any) {
   const p = paramsOf(route);
   const ctx = useAttCtx(p.term_id);
   const d = ctx.data;
@@ -206,7 +207,7 @@ export function AttWeeklyScreen({ route }: any) {
       <WeekStepper weeks={d.weeks} value={week} onChange={setWeek} current={d.default_week} />
       {!cls ? <Pick icon="hand-left-outline" title="Pick a class" text="Choose a class to see the week's attendance." />
         : !week ? <Pick icon="calendar-outline" title="No weeks set up" text="This term has no weeks set up yet." />
-        : rep.error ? <ErrorBox message={rep.error} onRetry={rep.reload} />
+        : rep.error ? (isNoNet(rep.error) ? <AttOfflineFallback navigation={navigation} assignment_id={cls} /> : <ErrorBox message={rep.error} onRetry={rep.reload} />)
         : !w ? <Loading />
         : (
           <>
@@ -302,6 +303,7 @@ export function AttTermlyScreen({ route, navigation }: any) {
 
   const body = () => {
     if (!cls) return <Pick icon="hand-left-outline" title="Pick a class" text={`Choose a class to see its termly attendance${d.term ? ` for ${d.term.name}` : ''}.`} />;
+    if (rep.error && isNoNet(rep.error)) return <AttOfflineFallback navigation={navigation} assignment_id={cls} />;
     if (rep.error) return /no weeks/i.test(rep.error) ? <Pick icon="calendar-outline" title="No weeks set up yet" text="Add this term's weeks in Term Setup, then the termly report fills in as attendance is marked." /> : <ErrorBox message={rep.error} onRetry={rep.reload} />;
     const r = rep.data;
     if (!r) return <Loading page />;
@@ -423,7 +425,7 @@ export function AttAlertsScreen({ route, navigation }: any) {
           <Text style={{ color: C.muted }}>%</Text>
         </View>
       </View>
-      {rep.error ? <ErrorBox message={rep.error} onRetry={rep.reload} /> : !r ? <Loading /> : (
+      {rep.error ? (isNoNet(rep.error) ? <AttOfflineFallback navigation={navigation} /> : <ErrorBox message={rep.error} onRetry={rep.reload} />) : !r ? <Loading /> : (
         <>
           <Tiles items={[
             { label: 'Flagged', value: r.alerts.length, sub: `below ${r.threshold}%`, tone: r.alerts.length ? 'mid' : 'good' },

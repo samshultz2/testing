@@ -388,6 +388,35 @@ def subject_weights(student, subjects):
     return {sid: max(0.5, (100 - min(sc, 100)) / 20.0) for sid, sc in scores.items()}, scores
 
 
+def focus_subject(student, today=None):
+    """The JAMB subject that needs the most work right now, for the weekly
+    nudge: {'name', 'score', 'days_left', 'phase'} or None (no JAMB subjects,
+    or JAMB is over)."""
+    from utils import study
+    if not study.jamb_focus(student, today):
+        return None
+    subs = my_subjects(student)
+    if not subs:
+        return None
+    weights, scores = subject_weights(student, subs)
+    best = max(subs, key=lambda x: (weights.get(x.id, 0), -scores.get(x.id, 0)))
+    left = study.days_to_exam(today)
+    ph = phase_for(left)
+    return {'id': best.id, 'name': best.name, 'score': scores.get(best.id), 'days_left': left,
+            'phase': ph[1] if ph else None}
+
+
+def focus_line(f):
+    """One sentence for the weekly nudge, e.g. "Physics needs you most (42%)."."""
+    if not f:
+        return ''
+    out = '%s needs you most this week (%d%%).' % (f['name'], f['score'] or 0)
+    if f['days_left'] is not None and f['days_left'] >= 0:
+        out += ' %d day%s to JAMB%s.' % (f['days_left'], '' if f['days_left'] == 1 else 's',
+                                       ' · ' + f['phase'] if f.get('phase') else '')
+    return out
+
+
 def _share_slots(weights, slots):
     """Split ``slots`` between subjects by weight (each gets at least one when
     there are enough), ordered so the same subject isn't twice running."""

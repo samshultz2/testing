@@ -4,6 +4,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { api } from '../api';
+import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
 import { openUrl } from '../site';
 import { C, Card, Empty, ErrorBox, F, Icon, IconBox, Loading, Screen, Text } from '../ui';
@@ -11,11 +12,22 @@ import { tbg } from '../theme';
 import { haptic } from '../native';
 import { scanAnything } from '../scanActions';
 import { addRecent, ago, BuiltArea, buildAreas, findItem, getMenuPrefs, MenuData, onMenuPrefs, togglePin } from '../menuAreas';
-import { kept } from '../offline/kept';
+import { useKeptLoad } from '../offline/kept';
+
+const FEE_URL = /\/(finance|fees?|payments?|bursary|billing)(\/|\?|$)/i;
+/** The menu without fee and payment pages. */
+export function noFees(m: MenuData): MenuData {
+  return { ...m, sections: (m.sections || []).map((x) => ({ ...x, items: x.items.filter((i) => !FEE_URL.test(i.url) && !/^fin_/.test(i.key)) }))
+    .filter((x) => x.items.length) };
+}
 
 export function useMenu() {
-  const menu = useLoad(() => kept('menu', () => api.get<MenuData>('/staff/menu')));
-  const areas = useMemo(() => buildAreas(menu.data), [menu.data]);
+  const menu = useKeptLoad<MenuData>('menu', () => api.get<MenuData>('/staff/menu'), []);
+  const { user } = useAuth();
+  // Teachers (who are not also admins) see no fee pages.
+  const teacherOnly = !!user?.is_teacher && !user?.is_admin;
+  const data = useMemo(() => (teacherOnly && menu.data ? noFees(menu.data) : menu.data), [menu.data, teacherOnly]);
+  const areas = useMemo(() => buildAreas(data), [data]);
   return { menu, areas };
 }
 

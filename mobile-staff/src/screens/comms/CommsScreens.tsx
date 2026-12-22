@@ -10,6 +10,7 @@ import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Searc
 import { Avatar, Button, C, F, Field, Icon, IconName, Pill, s, Text } from '../../ui';
 import { HBars, Panel, StackBar } from '../results/charts';
 import { tbg, tfg, tbd } from '../../theme';
+import { useLeaveGuard } from '../../leaveGuard';
 
 /* Communication: the hub, the staff inbox (chats), the full message composer,
  * announcements, history, templates, parent contacts, reports and the
@@ -310,6 +311,8 @@ export function CommsComposeScreen({ navigation, route }: any) {
   const [groupOpen, setGroupOpen] = useState(false);
   const bodyRef = useRef<TextInput>(null);
   const sel = useRef({ start: 0, end: 0 });
+  const sent = useRef(false);
+  useLeaveGuard(navigation, () => !sent.current && !!f && String(f.body || '').trim() !== String(pre.body || d?.pre_body || '').trim(), 'a message');
   useEffect(() => {
     if (!d || f) return;
     const students = pre.students?.length ? pre.students.map((x: any) => ({ id: x.id, label: x.name || x.label })) : (d.pre_students || []);
@@ -376,6 +379,7 @@ export function CommsComposeScreen({ navigation, route }: any) {
     setBusy(false);
     if (!r.ok) return notify('error', r.error || 'Not created.');
     const url = r.redirect || '/communication/messages';
+    sent.current = true;
     if (/\/messages\/\d+/.test(url)) navigation.replace('Campaign', { url }); else navigation.goBack();
   };
   return (

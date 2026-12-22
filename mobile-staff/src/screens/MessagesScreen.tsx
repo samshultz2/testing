@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Linking, View } from 'react-native';
 import { afterTouch } from '../touch';
 import { api, Form } from '../api';
 import { useLoad } from '../useLoad';
 import { confirm } from '../confirm';
 import { Button, C, Card, Choices, Empty, ErrorBox, Field, Group, Loading, Pill, Row, Screen, Section, Text } from '../ui';
+import { useLeaveGuard } from '../leaveGuard';
 
 export default function MessagesScreen({ navigation }: any) {
   const list = useLoad(() => api.web('messages'));
@@ -41,6 +42,8 @@ export function ComposeScreen({ navigation, route }: any) {
   const [body, setBody] = useState(pre.body || '');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const sent = useRef(false);
+  useLeaveGuard(navigation, () => !sent.current && body.trim() !== String(pre.body || '').trim(), 'a message');
   const d = form.data;
   useEffect(() => { if (d && !channel) setChannel(d.pre_channel || d.channels?.[0] || 'SMS'); }, [d]);
   useEffect(() => {
@@ -62,6 +65,7 @@ export function ComposeScreen({ navigation, route }: any) {
       if (to === 'students') picked.forEach((s) => f.add('student_ids', s.id));
       const r = await api.webPost('messages/compose', f);
       route.params?.onDone?.();
+      sent.current = true;
       const id = Number(String(r.redirect || '').match(/messages\/(\d+)/)?.[1] || 0);
       if (id) navigation.replace('Message', { id, note: r.message }); else navigation.goBack();
     } catch (e: any) { setErr(e.message); setBusy(false); }

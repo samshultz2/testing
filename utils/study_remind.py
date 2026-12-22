@@ -123,6 +123,15 @@ def reminder_text(student, today):
             body += ' Also due %s: %s.' % ('today' if due[0]['days_left'] == 0 else 'tomorrow', due[0]['a'].title)
     except Exception:
         pass
+    # Mondays, as the week's plan starts: name the JAMB subject that needs the most work.
+    if today.weekday() == 0:
+        try:
+            from utils.study_coach import focus_line, focus_subject
+            f = focus_subject(student, today)
+            if f:
+                return 'This week: focus on %s' % f['name'], focus_line(f) + ' Your Daily mix is ready: ' + body
+        except Exception:
+            pass
     return 'Your Daily mix is ready', body
 
 

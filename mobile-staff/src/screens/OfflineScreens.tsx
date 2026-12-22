@@ -9,10 +9,12 @@ import { haptic } from '../native';
 import { Banner, Check, Head, Sheet } from '../kit';
 import { Button, C, Card, Empty, F, Field, Icon, IconName, Loading, Row, Screen, Stats, Text } from '../ui';
 import { checkPin, clearPin, hasPin, setPin, unlockKind, unlockWithDevice, OFFLINE_DAYS } from '../offline/session';
-import { classStats, ClassDoc, Meta } from '../offline/attMath';
+import { classStats, ClassDoc, dayInfo, Meta } from '../offline/attMath';
 import { niceDate } from './attendance/common';
 import { clearNotes, getClass, getMeta, localToday, offlineClassIds, onAttStatus, setKept, Status, syncAttendance, wipeAttendance } from '../offline/attendance';
 import { vault } from '../offline/vault';
+import { onProfileStatus, ProfileStatus, studentDir, syncStudents } from '../offline/students';
+import { wipeCalls } from '../offline/calls';
 import { clearLibNotes, LibStatus, onLibStatus, syncLibrary, wipeLibrary } from '../offline/library';
 import { clearClockNotes, ClockStatus, onClockStatus, syncClock, wipeClock } from '../offline/clock';
 import { clearScoreNotes, getScoreMeta, offlineKeys, onScoreStatus, ScoreMeta, ScoreStatus, setSheetKept, syncScores, wipeScores } from '../offline/scores';
@@ -103,8 +105,10 @@ const Label = ({ children }: { children: string }) => (
 );
 
 /** One kind of offline work: what's on the phone, what's waiting, last sync. */
-function StatusCard({ icon, title, ready, pending, unit, kept, keptUnit, last, error, empty }: {
-  icon: IconName; title: string; ready: boolean; pending: number; unit: string; kept: number; keptUnit: string; last: number; error: string; empty: string;
+const plural = (w: string, n: number) => (n === 1 ? w : /(s|ch|sh|x)$/.test(w) ? w + 'es' : w + 's');
+
+function StatusCard({ icon, title, ready, pending, unit, kept, keptUnit, last, error, empty, extra }: {
+  icon: IconName; title: string; ready: boolean; pending: number; unit: string; kept: number; keptUnit: string; last: number; error: string; empty: string; extra?: string;
 }) {
   const tone = pending ? '#b45309' : ready ? '#15803d' : C.muted;
   return (
@@ -115,8 +119,9 @@ function StatusCard({ icon, title, ready, pending, unit, kept, keptUnit, last, e
       <View style={{ flex: 1, marginLeft: 12 }}>
         <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15 }}>{title}</Text>
         <Text style={{ color: tone, marginTop: 2, fontSize: 13 }}>
-          {pending ? `${pending} ${unit}${pending === 1 ? '' : 's'} waiting to send` : ready ? `${kept} ${keptUnit}${kept === 1 ? '' : 's'} on this phone · synced ${ago(last)}` : empty}
+          {pending ? `${pending} ${plural(unit, pending)} waiting to send` : ready ? `${kept} ${plural(keptUnit, kept)} on this phone · synced ${ago(last)}` : empty}
         </Text>
+        {extra ? <Text style={{ color: C.muted, marginTop: 2, fontSize: 12.5 }}>{extra}</Text> : null}
         {error && error !== 'offline' ? <Text style={{ color: '#b91c1c', marginTop: 2, fontSize: 12.5 }}>{error}</Text> : null}
       </View>
       <Icon name={pending ? 'cloud-upload-outline' : ready ? 'cloud-done-outline' : 'cloud-download-outline'} size={20} color={tone} />
@@ -147,6 +152,12 @@ export function OfflineScreen({ navigation }: any) {
   const [pinOpen, setPinOpen] = useState(false);
   const [size, setSize] = useState(0);
   const [showAll, setShowAll] = useState(false);
+  const [dir, setDir] = useState<{ n: number; at: number; capped: boolean } | null>(null);
+  const [dirBusy, setDirBusy] = useState(false);
+  const loadDir = useCallback(() => studentDir().then((d) => setDir(d ? { n: d.students.length, at: d.at, capped: d.capped } : null)), []);
+  useEffect(() => { loadDir(); }, [loadDir]);
+  const [ps, setPs] = useState<ProfileStatus | null>(null);
+  useEffect(() => onProfileStatus(setPs), []);
   const load = useCallback(async () => {
     const [m, sm, l, z] = await Promise.all([getMeta(), getScoreMeta(), unlockKind(), vault.size()]);
     // the same rule the sync uses: your own classes and subjects, plus any you chose
@@ -155,8 +166,8 @@ export function OfflineScreen({ navigation }: any) {
   }, []);
   useEffect(() => { load(); }, [load, st?.last_ok, st?.classes, sc?.last_ok, sc?.sheets]);
   if (!st || !sc) return <Loading page />;
-  const doAtt = !!features.attendance, doSc = !!features.scores, doLib = !!features.library_desk;
-  if (!doAtt && !doSc && !doLib) return <Screen><Empty icon="cloud-offline-outline" text="Nothing in your work runs offline yet." /></Screen>;
+  const doAtt = !!features.attendance, doSc = !!features.scores, doLib = !!features.library_desk, doStu = !!features.students;
+  if (!doAtt && !doSc && !doLib && !doStu) return <Screen><Empty icon="cloud-offline-outline" text="Nothing in your work runs offline yet." /></Screen>;
   const classes: { id: number; name: string; mine?: boolean }[] = meta?.classes || [];
   const on = (id: number) => (keep ? keep.includes(id) : classes.length <= 6);
   const sheets = smeta?.sheets || [];
@@ -166,6 +177,7 @@ export function OfflineScreen({ navigation }: any) {
   const notes = [...(doAtt ? st.notes : []), ...(doSc ? sc.notes : []), ...(ck?.notes || []), ...(doLib && lb ? lb.notes : [])].sort((a, b) => b.at - a.at);
   const waiting = (doAtt ? st.pending : 0) + (doSc ? sc.pending : 0) + (ck?.pending || 0) + (doLib && lb ? lb.pending : 0);
   const syncAll = async () => {
+    if (doStu) syncStudents(true).then(loadDir);
     const r = await Promise.all([doAtt ? syncAttendance() : true, doSc ? syncScores({ full: true }) : true, syncClock(), doLib ? syncLibrary({ full: true }) : true]);
     if (r.every(Boolean)) haptic.success();
   };
@@ -176,8 +188,21 @@ export function OfflineScreen({ navigation }: any) {
       <Card style={{ paddingVertical: 4 }}>
         {doAtt ? <StatusCard icon="checkbox-outline" title="Registers" ready={st.ready} pending={st.pending} unit="mark" kept={st.classes} keptUnit="class"
           last={st.last_ok} error={st.error} empty="Connect to the internet to download your registers." /> : null}
+        {doAtt && st.ready && st.classes ? (
+          <Row icon="stats-chart-outline" tint="green" title="Attendance figures" sub="Every kept class, worked out on this phone"
+            onPress={() => navigation.navigate('AttOfflineOverview')} />
+        ) : null}
         {doSc ? <StatusCard icon="create-outline" title="Score sheets" ready={sc.ready} pending={sc.pending} unit="score" kept={sc.sheets} keptUnit="sheet"
           last={sc.last_ok} error={sc.error} empty="Connect to the internet to download your score sheets." /> : null}
+        {doStu ? (
+          <Pressable onPress={async () => { setDirBusy(true); await syncStudents(true); await loadDir(); setDirBusy(false); }} accessibilityRole="button"
+            accessibilityLabel="Download the students list again">
+            <StatusCard icon="people-outline" title={dirBusy ? 'Students · downloading…' : 'Students'} ready={!!dir} pending={0} unit="change" kept={dir?.n || 0} keptUnit="student"
+              last={dir?.at || 0} error={dir?.capped ? 'Only the first 6,000 students are kept.' : ''}
+              extra={dir && ps?.total ? (ps.busy ? `Full details: ${ps.kept} of ${ps.total} downloaded…` : `Full details kept for ${ps.kept} of ${ps.total}`) : undefined}
+              empty="Connect to the internet to download your students. Tap to try now." />
+          </Pressable>
+        ) : null}
         {doLib && lb ? <StatusCard icon="library-outline" title="Library desk" ready={lb.ready} pending={lb.pending} unit="change" kept={lb.books} keptUnit="book"
           last={lb.last_ok} error={lb.error} empty="Connect to the internet to download the library." /> : null}
         {ck?.pending ? (
@@ -254,7 +279,7 @@ export function OfflineScreen({ navigation }: any) {
       {st.ready || sc.ready || lb?.ready ? (
         <Button title="Remove offline work from this phone" kind="ghost" icon="trash-outline" style={{ marginTop: 16 }} onPress={async () => {
           const msg = waiting ? `${waiting} change${waiting === 1 ? " hasn't" : "s haven't"} been sent yet and will be lost.` : 'You can download it again any time.';
-          if (await confirm('Remove offline work?', msg, 'Remove')) { await Promise.all([wipeAttendance(), wipeScores(), wipeClock(), wipeLibrary()]); load(); }
+          if (await confirm('Remove offline work?', msg, 'Remove')) { await Promise.all([wipeAttendance(), wipeScores(), wipeClock(), wipeLibrary(), wipeCalls()]); load(); }
         }} />
       ) : null}
       <PinSheet open={pinOpen} has={lock === 'pin'} onClose={() => { setPinOpen(false); load(); }} />
@@ -380,3 +405,114 @@ export function AttOfflineStatsScreen({ route, navigation }: any) {
     </Screen>
   );
 }
+
+/** Attendance across every class kept on this phone, worked out on the phone:
+ *  the reports and analytics with no connection (same rules as the website). */
+export function AttOfflineOverviewScreen({ navigation }: any) {
+  const st = useAttStatus();
+  const [all, setAll] = useState<{ docs: ClassDoc[]; meta: Meta } | null | undefined>(undefined);
+  useEffect(() => {
+    (async () => {
+      const meta = await getMeta();
+      if (!meta) return setAll(null);
+      const docs: ClassDoc[] = [];
+      for (const id of await offlineClassIds(meta)) { const d = await getClass(id); if (d) docs.push(d); }
+      setAll({ docs, meta });
+    })().catch(() => setAll(null));
+  }, [st?.last_ok, st?.pending]);
+  const today = localToday();
+  const sum = useMemo(() => {
+    if (!all) return null;
+    const classes = all.docs.map((doc) => {
+      const s = classStats(doc, all.meta, today);
+      const rows = doc.students.map((x) => doc.marks[String(x.enrollment_id)]?.[today]);
+      const taken = rows.some(Boolean);
+      return { doc, s, taken, absent: rows.filter((r) => r && !r[0] && !r[1]).length, half: rows.filter((r) => r && !r[0] !== !r[1]).length };
+    });
+    const marked = classes.filter((c) => c.s.marked);
+    const sessions = marked.reduce((n, c) => n + c.s.students.reduce((m, x) => m + x.present, 0), 0);
+    const opened = marked.reduce((n, c) => n + c.s.students.length * c.s.opened, 0);
+    const below = classes.flatMap((c) => c.s.below.map((x) => ({ ...x, cls: c.doc.name, cid: c.doc.id }))).sort((a, b) => a.pct - b.pct);
+    return {
+      classes, overall: opened ? Math.round((1000 * sessions) / opened) / 10 : null,
+      students: classes.reduce((n, c) => n + c.doc.students.length, 0),
+      absentToday: classes.reduce((n, c) => n + c.absent, 0),
+      notTaken: classes.filter((c) => !c.taken), below,
+      critical: below.filter((x) => x.pct < all.meta.critical),
+    };
+  }, [all, today]);
+  if (all === undefined) return <Loading page />;
+  if (!all || !sum || !all.docs.length) {
+    return <Screen><Empty icon="cloud-offline-outline" text="No registers are kept on this phone yet. Connect to the internet once and they download by themselves." /></Screen>;
+  }
+  const info = dayInfo(all.meta, today);
+  const band = (p: number) => (p >= 90 ? '#15803d' : p >= 75 ? C.brand : p >= 50 ? '#b45309' : '#b91c1c');
+  const label = (t: string) => <Text style={{ fontFamily: F.semi, color: C.muted, fontSize: 12, letterSpacing: 0.6, marginTop: 14, marginBottom: 6, marginLeft: 4 }}>{t}</Text>;
+  return (
+    <Screen>
+      <Head title="Attendance" sub={`${all.meta.term?.name || ''} · from this phone · ${all.docs.length} class${all.docs.length === 1 ? '' : 'es'}`} />
+      <Card>
+        <Stats items={[[sum.overall == null ? '—' : `${sum.overall}%`, 'This term'], [info.school_day ? sum.absentToday : '—', 'Absent today'],
+          [sum.below.length, `Below ${all.meta.threshold}%`]]} />
+      </Card>
+      {info.school_day && sum.notTaken.length ? (
+        <Banner tone="warn" text={`Today's register not taken yet: ${sum.notTaken.map((c) => c.doc.name).join(', ')}.`} />
+      ) : null}
+      {label(info.school_day ? 'TODAY BY CLASS' : 'CLASSES')}
+      <Card style={{ paddingVertical: 4 }}>
+        {[...sum.classes].sort((a, b) => (a.s.overall ?? 101) - (b.s.overall ?? 101)).map((c) => (
+          <Pressable key={c.doc.id} onPress={() => navigation.navigate('AttOfflineStats', { assignment_id: c.doc.id })}
+            style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: 1, borderTopColor: C.line }}>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontFamily: F.bold, color: C.ink }}>{c.doc.name}</Text>
+              <Text style={{ color: C.muted, fontSize: 12.5 }}>
+                {info.school_day ? (c.taken ? `${c.absent} absent${c.half ? ` · ${c.half} half day` : ''} today` : 'Not taken today') : `${c.doc.students.length} students`}
+                {c.s.below.length ? ` · ${c.s.below.length} below ${all.meta.threshold}%` : ''}
+              </Text>
+            </View>
+            <Text style={{ fontFamily: F.head, fontSize: 16, color: c.s.overall == null ? C.faint : band(c.s.overall) }}>{c.s.overall == null ? '—' : `${c.s.overall}%`}</Text>
+            <Icon name="chevron-forward" size={16} color={C.faint} style={{ marginLeft: 6 }} />
+          </Pressable>
+        ))}
+      </Card>
+      {sum.below.length ? (
+        <>
+          {label(`BELOW ${all.meta.threshold}% · ${sum.critical.length} BELOW ${all.meta.critical}%`)}
+          <Card style={{ paddingVertical: 4 }}>
+            {sum.below.slice(0, 40).map((x) => (
+              <Pressable key={`${x.cid}-${x.enrollment_id}`} onPress={() => navigation.navigate('AttOfflineStats', { assignment_id: x.cid })}
+                style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: C.line }}>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontFamily: F.bold, color: C.ink }} numberOfLines={1}>{x.name}</Text>
+                  <Text style={{ color: C.muted, fontSize: 12 }}>{x.cls} · absent {x.absent_days} day{x.absent_days === 1 ? '' : 's'}</Text>
+                </View>
+                <Text style={{ fontFamily: F.head, fontSize: 16, color: band(x.pct) }}>{x.pct}%</Text>
+              </Pressable>
+            ))}
+          </Card>
+        </>
+      ) : null}
+      <Text style={{ color: C.faint, textAlign: 'center', fontSize: 12, marginVertical: 12 }}>Worked out on this phone from the saved registers, including marks waiting to be sent.</Text>
+    </Screen>
+  );
+}
+
+/** Shown in place of an attendance report when there is no connection. */
+export function AttOfflineFallback({ navigation, assignment_id }: { navigation: any; assignment_id?: any }) {
+  return (
+    <Card>
+      <View style={{ alignItems: 'center', paddingVertical: 8 }}>
+        <Icon name="cloud-offline-outline" size={30} color={C.muted} />
+        <Text style={{ fontFamily: F.bold, color: C.ink, marginTop: 8, textAlign: 'center' }}>No connection</Text>
+        <Text style={{ color: C.muted, textAlign: 'center', marginTop: 4, marginBottom: 12 }}>
+          The figures from the registers saved on this phone are ready, worked out the same way.
+        </Text>
+        {assignment_id ? <Button title="This class's figures" icon="stats-chart-outline" style={{ alignSelf: 'stretch', marginBottom: 8 }}
+          onPress={() => navigation.navigate('AttOfflineStats', { assignment_id })} /> : null}
+        <Button title="All classes" icon="grid-outline" kind={assignment_id ? 'soft' : undefined} style={{ alignSelf: 'stretch' }}
+          onPress={() => navigation.navigate('AttOfflineOverview')} />
+      </View>
+    </Card>
+  );
+}
+export const isNoNet = (err: any) => /no connection/i.test(String(err || ''));

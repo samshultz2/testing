@@ -3,9 +3,10 @@
 //
 // One compact download (scoped by the school exactly like the website list),
 // refreshed in the background; when nothing changed the school answers in a
-// few bytes. Profiles opened online are also kept (the most recent 80), so a
-// profile looked at before shows in full offline; any other student shows
-// the basics from the list. All of it sits in the encrypted vault and is
+// few bytes. Then every student's full profile (the same as the website's
+// student page) is downloaded in small batches and refreshed daily, so any
+// student this person may open shows in full with no connection. Editing and
+// deleting need the internet. All of it sits in the encrypted vault and is
 // wiped on sign-out.
 import { AppState } from 'react-native';
 import * as Network from 'expo-network';
@@ -23,7 +24,59 @@ export type DirStudent = {
 type Dir = { v: string; students: DirStudent[]; capped: boolean; at: number; user_id: number };
 
 const K = { dir: 'stu_dir', filters: 'stu_filters', profs: 'stu_profs', prof: (id: number | string) => `stu_prof_${id}` };
-const KEEP_PROFILES = 80;
+const PROFILE_FRESH = 20 * 60 * 60 * 1000;  // refresh a kept profile about once a day
+const BATCH = 25;
+export type ProfileStatus = { kept: number; total: number; busy: boolean };
+let pstat: ProfileStatus = { kept: 0, total: 0, busy: false };
+const plisten = new Set<(s: ProfileStatus) => void>();
+const pemit = (p: Partial<ProfileStatus>) => { pstat = { ...pstat, ...p }; plisten.forEach((f) => f(pstat)); };
+export function onProfileStatus(f: (s: ProfileStatus) => void) { plisten.add(f); f(pstat); return () => { plisten.delete(f); }; }
+
+/** id -> when its full profile was saved (older phones kept a plain list). */
+async function index(): Promise<Record<string, number>> {
+  const v = await vault.get<any>(K.profs);
+  if (Array.isArray(v)) return Object.fromEntries(v.map((id: number) => [String(id), 1]));
+  return v || {};
+}
+
+let filling: Promise<void> | null = null;
+/** Download (or refresh) the full profile of every student in the list. */
+export function fillProfiles(force = false): Promise<void> {
+  if (filling) return filling;
+  filling = (async () => {
+    const d = await dir();
+    if (!d || !userId) return;
+    const uid = userId;
+    const idx = await index();
+    const want = new Set(d.students.map((x) => String(x.id)));
+    for (const id of Object.keys(idx)) if (!want.has(id)) { await vault.del(K.prof(id)); delete idx[id]; }   // left the list
+    const now = Date.now();
+    const todo = d.students.map((x) => String(x.id))
+      .filter((id) => force || !idx[id] || now - idx[id] > PROFILE_FRESH)
+      .sort((a, b) => (idx[a] || 0) - (idx[b] || 0));                  // never-kept first, then the oldest
+    pemit({ total: d.students.length, kept: Object.keys(idx).length, busy: todo.length > 0 });
+    try {
+      for (let i = 0; i < todo.length; i += BATCH) {
+        if (userId !== uid) return;                                     // signed out meanwhile
+        const ids = todo.slice(i, i + BATCH);
+        const r: any = await api.get('/staff/offline/students/profiles?ids=' + ids.join(','));
+        for (const [id, p] of Object.entries<any>(r.profiles || {})) {
+          await vault.set(K.prof(id), { ...p, _kept_at: Date.now() });
+          idx[id] = Date.now();
+        }
+        for (const id of r.skipped || []) { await vault.del(K.prof(id)); delete idx[String(id)]; }
+        await vault.set(K.profs, idx);
+        pemit({ kept: Object.keys(idx).length });
+      }
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 403) return;
+    } finally {
+      await vault.set(K.profs, idx).catch(() => {});
+      pemit({ busy: false, kept: Object.keys(idx).length });
+    }
+  })().finally(() => { filling = null; });
+  return filling;
+}
 const EVERY = 3 * 60 * 60 * 1000;           // refresh the list every 3 hours at most
 let userId = 0;
 let running: Promise<boolean> | null = null;
@@ -51,6 +104,7 @@ export function syncStudents(force = false): Promise<boolean> {
         : { v: r.v, students: r.students || [], capped: !!r.capped, at: Date.now(), user_id: userId };
       mem = next;
       await vault.set(K.dir, next);
+      fillProfiles();
       return true;
     } catch (e: any) {
       if (e instanceof ApiError && e.status === 403) await wipeStudents();     // no longer allowed
@@ -66,7 +120,8 @@ export function startStudentSync(uid: number) {
   userId = uid;
   vault.get<Dir>(K.dir).then(async (d) => {
     if (d && d.user_id !== uid) await wipeStudents();       // someone else's list
-    syncStudents();
+    const ok = await syncStudents();
+    if (ok) fillProfiles();                                 // also when the list itself was fresh
   });
   const a = AppState.addEventListener('change', (st) => { if (st === 'active') syncStudents(); });
   let n: { remove: () => void } | null = null;
@@ -75,8 +130,8 @@ export function startStudentSync(uid: number) {
 }
 
 export async function wipeStudents() {
-  const ids = (await vault.get<number[]>(K.profs)) || [];
-  for (const id of ids) await vault.del(K.prof(id));
+  for (const id of Object.keys(await index())) await vault.del(K.prof(id));
+  pemit({ kept: 0, total: 0, busy: false });
   await Promise.all([vault.del(K.dir), vault.del(K.filters), vault.del(K.profs)]);
   mem = null;
 }
@@ -125,14 +180,13 @@ export async function localStudents(q: Record<string, any>, page: number, perPag
   };
 }
 
-/** Keep a profile opened online (the most recent few) for offline use. */
+/** Keep a profile just opened online (the freshest copy) for offline use. */
 export async function keepProfile(id: number, data: any) {
-  if (!id || !data) return;
+  if (!id || !data || !userId) return;
   await vault.set(K.prof(id), { ...data, _kept_at: Date.now() });
-  const ids = ((await vault.get<number[]>(K.profs)) || []).filter((x) => x !== id);
-  ids.unshift(id);
-  for (const old of ids.slice(KEEP_PROFILES)) await vault.del(K.prof(old));
-  await vault.set(K.profs, ids.slice(0, KEEP_PROFILES));
+  const idx = await index();
+  idx[String(id)] = Date.now();
+  await vault.set(K.profs, idx);
 }
 
 /** A profile with no connection: the full one if it was opened before, else

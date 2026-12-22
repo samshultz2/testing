@@ -8,6 +8,7 @@ import { Button, C, Card, Choices, Empty, ErrorBox, Loading, Screen, Section, Te
 import { tbg, tfg, tbd } from '../theme';
 import { getScoreMeta, getSheet, onScoreStatus, saveScoresLocal, scoreStatus, syncScores, ScoreMeta, SheetDoc, sheetKey } from '../offline/scores';
 import { ScoreStrip } from './OfflineScreens';
+import { useLeaveGuard } from '../leaveGuard';
 
 /** Score entry: class → subject → column (CA1, Exam…) → one score per student.
  *  The website's own score page decides what this person may enter. */
@@ -65,6 +66,7 @@ export default function ScoresScreen({ navigation }: any) {
   const d: any = local || page.data;
   const dirty = useRef('');
   const selKey = `${sel.assignment_id}|${sel.class_subject_id}|${sel.assessment_type_id}`;
+  useLeaveGuard(navigation, () => !!dirty.current, 'scores');
 
   useEffect(() => {
     if (!d) return;
