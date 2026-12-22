@@ -46,6 +46,7 @@ import { api } from './src/api';
 import { startStudySync } from './src/offline/study';
 import { loadLocalMath } from './src/offline/maths';
 import { rememberRhythm, schedule } from './src/remind';
+import { ChallengeScreen, ChallengesScreen } from './src/screens/ChallengeScreens';
 import { navRef, startUpdates } from './src/updates';
 import { report, setScreen, startProblemReports } from './src/crash';
 
@@ -151,6 +152,8 @@ function Routes({ baseUrl, school, student }: { baseUrl: string; school: any; st
           <Stack.Screen name="Repeats" component={RepeatsScreen} options={({ route }: any) => ({ title: 'Repeated · ' + (route.params?.name || '') })} />
           <Stack.Screen name="Plan" component={PlanScreen} options={{ title: 'Study plan' }} />
           <Stack.Screen name="Leaderboard" component={LeaderboardScreen} options={{ title: 'Class leaderboard' }} />
+          <Stack.Screen name="Challenges" component={ChallengesScreen} options={{ title: 'Challenges' }} />
+          <Stack.Screen name="Challenge" component={ChallengeScreen} options={{ title: 'Challenge' }} />
           <Stack.Screen name="Sprint" component={SprintScreen} options={{ title: 'English sprint' }} />
           <Stack.Screen name="Offline" component={OfflineStudyScreen} options={{ title: 'Study with no data' }} />
           <Stack.Screen name="OfflineSubject" component={OfflineSubjectScreen} options={({ route }: any) => ({ title: route.params?.name || 'Subject' })} />

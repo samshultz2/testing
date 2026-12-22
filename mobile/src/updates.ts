@@ -21,7 +21,7 @@ const web = Platform.OS === 'web';
 const SEEN = 'upd_seen';
 const PREF = 'upd_on';
 const TABS = new Set(['Home', 'Exams', 'Study', 'Results', 'Me']);
-const STACK = new Set(['Notices', 'Offline', 'Timetable', 'Progress']);
+const STACK = new Set(['Notices', 'Offline', 'Timetable', 'Progress', 'Challenge', 'Challenges', 'Plan']);
 
 type Item = { key: string; kind: string; title: string; body: string; screen: string; params?: any };
 

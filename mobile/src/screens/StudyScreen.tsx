@@ -116,6 +116,7 @@ export default function StudyScreen({ navigation }: any) {
         {d.novel ? <Tile icon="book" tint="sky" title="Novel" sub={d.novel.split(' — ')[0]} onPress={() => go('Novel')} /> : null}
         <Tile icon="layers" tint="green" title="Flashcards" sub={d.cards?.due ? `${d.cards.due} due today` : 'A few minutes a day'} onPress={() => go('Cards')} />
         {d.leaderboard ? <Tile icon="trophy" tint="amber" title="Leaderboard" sub={d.leaderboard.me ? `You: #${d.leaderboard.me.rank} of ${d.leaderboard.size}` : 'This week in your class'} onPress={() => go('Leaderboard')} /> : null}
+        {d.challenges ? <Tile icon="flash" tint="rose" title="Challenge a friend" sub={d.challenges.waiting ? `${d.challenges.waiting} waiting for you` : 'Same 10 questions — who wins?'} onPress={() => go('Challenges')} /> : null}
         <Tile icon="cloud-download" tint="slate" title="No-data study" sub="Save subjects, study offline" onPress={() => go('Offline')} />
       </Grid>
 

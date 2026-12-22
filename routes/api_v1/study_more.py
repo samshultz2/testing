@@ -59,6 +59,13 @@ def home_extras(st):
         b = study_work.leaderboard(st)
         if b:
             out['leaderboard'] = {'me': b['me'], 'size': b['size']}
+    out['challenges'] = None
+    try:
+        from utils import study_challenge as sc
+        if sc.enabled():
+            out['challenges'] = {'waiting': len(sc.waiting_for(st))}
+    except Exception:
+        pass
     return out
 
 

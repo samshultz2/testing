@@ -67,6 +67,26 @@ def updates():
                  ('%s · %d questions.%s' % (a.subject.name if a.subject else '', a.total or 0, due)).strip(' ·'), 'Study')
     except Exception:
         pass
+    # A classmate challenged the student.
+    try:
+        from utils import study_challenge as sc
+        if sc.enabled():
+            from models import db, Student, Subject
+            for c in sc.waiting_for(st):
+                who, subj = db.session.get(Student, c.created_by), db.session.get(Subject, c.subject_id)
+                _add(out, 'chal-%d' % c.id, 'challenge', '%s challenged you ⚔️' % sc.short_name(who),
+                     '%d %s questions. Beat their score!' % (len(sc._qids(c)), subj.name if subj else ''),
+                     'Challenge', {'id': c.id})
+            # a challenge the student sent has been played back
+            for s in sc.list_for(st, 10):
+                if s['sent_by_me'] and s['status'] == 'done':
+                    _add(out, 'chaldone-%d' % s['id'], 'challenge',
+                         {'win': 'You won your challenge 🏆', 'lose': '%s won your challenge' % s['friend'],
+                          'draw': 'Your challenge was a draw'}.get(s.get('result'), 'Challenge finished'),
+                         '%s · you %s, %s %s.' % (s['subject'], s['my_score'], s['friend'], s['friend_score']),
+                         'Challenge', {'id': s['id']})
+    except Exception:
+        pass
     # The student's own week of study (Sunday evening to Tuesday).
     try:
         day = study_work.week_report_day()

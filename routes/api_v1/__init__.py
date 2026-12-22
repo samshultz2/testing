@@ -118,4 +118,4 @@ def _api_headers(resp):
     return resp
 
 
-from routes.api_v1 import auth, student, exams, study, study_more, staff, staff_offline, staff_offline_scores, staff_offline_clock, staff_offline_library, study_offline, updates, pics, app_errors  # noqa: E402,F401  (registers routes)
+from routes.api_v1 import auth, student, exams, study, study_more, staff, staff_offline, staff_offline_scores, staff_offline_clock, staff_offline_library, study_offline, updates, pics, app_errors, challenges  # noqa: E402,F401  (registers routes)

@@ -5030,6 +5030,7 @@ def study_admin():
                            cls_names=cls_names, arm_names=arm_names,
                            subjects=_study_subject_topics(), work_sizes=study_work.WORK_SIZES,
                            exam_date=study.exam_date(), leaderboard=bool(study.setting(study.SETTING_LEADERBOARD, False)),
+                           challenges=bool(study.setting(study.SETTING_CHALLENGES, True)),
                            ai_enabled=bool(study.setting(study.SETTING_AI, False)), ai_model=cfg['model'],
                            ai_models=study.AI_MODELS, ai_ready=(cfg['installed'] and cfg['has_key']),
                            ai_installed=cfg['installed'],
@@ -5114,6 +5115,7 @@ def study_settings():
             raw = ''
     SchoolSettings.set(study.SETTING_EXAM_DATE, raw, 'string', 'JAMB exam date for the study countdown')
     SchoolSettings.set(study.SETTING_LEADERBOARD, bool(f.get('leaderboard')), 'bool', 'Weekly study leaderboard')
+    SchoolSettings.set(study.SETTING_CHALLENGES, bool(f.get('challenges')), 'bool', 'Students can challenge classmates in the app')
     if 'novel' in f:
         SchoolSettings.set(study.SETTING_NOVEL, (f.get('novel') or '').strip()[:150], 'string',
                            'Novel students study (empty = automatic)')

@@ -237,7 +237,7 @@ export function PlanScreen({ navigation }: any) {
 }
 
 // ---- class leaderboard -------------------------------------------------------------
-export function LeaderboardScreen() {
+export function LeaderboardScreen({ navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => api.get('/study/leaderboard'));
   if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
@@ -252,6 +252,7 @@ export function LeaderboardScreen() {
         ))}
       </Card>
       {data.me && !data.me_shown ? <Card><P>You: #{data.me.rank} of {data.size} with {data.me.points} points.</P></Card> : null}
+      <Button title="Challenge a classmate" icon="flash" kind="ghost" style={{ marginTop: 10 }} onPress={() => navigation.navigate('Challenges')} />
     </Screen>
   );
 }

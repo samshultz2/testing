@@ -535,6 +535,7 @@ def daily_streak(student, today=None):
 # ---- school settings for the study area -----------------------------------
 SETTING_EXAM_DATE = 'study_exam_date'          # ISO date of the JAMB exam (UTME)
 SETTING_LEADERBOARD = 'study_leaderboard'      # bool, off by default
+SETTING_CHALLENGES = 'study_challenges'       # bool, on by default: challenge a classmate
 SETTING_AI = 'study_ai_explain'                # bool, off by default
 SETTING_AI_MODEL = 'study_ai_model'
 AI_MODELS = (('claude-opus-5-5', 'Claude Opus 5.5 — best explanations'),

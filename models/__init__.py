@@ -66,6 +66,7 @@ from .models_exam_timetable import ExamTimetable, ExamTimetablePaper
 from .models_jobs import BackgroundJob
 from .models_api import ApiToken
 from .models_app_errors import AppErrorReport
+from .models_challenges import StudyChallenge, StudyChallengeEntry
 
 __all__ = [
     'db', 'local_now', 'init_db', 'BackgroundJob', 'NotificationPreference', 'PushSubscription',
