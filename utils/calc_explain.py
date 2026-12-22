@@ -261,8 +261,7 @@ _MATH = re.compile(r'\\\(.*?\\\)', re.S)
 
 def apply(questions, replies, res):
     """Settle each question from its reply (see the module docstring)."""
-    from models import db, local_now
-    now = local_now()
+    from models import db
     not_calc = {}
     for q in questions:
         r = replies.get(q.id)
@@ -280,7 +279,7 @@ def apply(questions, replies, res):
         if not text or _LETTER.search(_MATH.sub(' ', text)):
             res['left'] += 1
             continue
-        q.explanation, q.explanation_source, q.ai_checked_at = text, 'ai', now
+        q.explanation, q.explanation_source = text, 'ai'     # the answer check's own fields are not touched
         res['rewritten'] += 1
     for sid, ids in not_calc.items():
         _remember_not_calc(sid, ids)

@@ -174,3 +174,21 @@ def test_stop(app, monkeypatch):
     _drain(app, queue)
     with app.app_context():
         assert calc_explain.state(sid)['stage'] == 'cancelled'
+
+
+def test_answer_check_never_overwrites_a_calculation_explanation(app, monkeypatch):
+    """The normal AI answer check is separate: its solutions don't replace a
+    calculation explanation, and the rewrite leaves the check's fields alone."""
+    from models import db, MockJAMBQuestion
+    from utils import answer_ai, calc_explain
+    sid, rows = _seed(app)
+    with app.app_context():
+        q = db.session.get(MockJAMBQuestion, rows['calc'])
+        calc_explain.apply([q], {q.id: _reply('calc')}, {'rewritten': 0, 'not_calc': 0, 'left': 0, 'failed': 0})
+        assert q.ai_checked_at is None and q.ai_answer_check == 'agree'
+        text = q.explanation
+        res = {'agree': [], 'differ': [], 'unsure': [], 'skipped': [], 'solutions': 0, 'error': None}
+        answer_ai.settle([q], {q.id: {'answer': 'A', 'confident': True, 'solution': 'Step 1: add.'}}, set(), {}, set(),
+                         True, True, res)
+        assert q.explanation == text and res['solutions'] == 0
+        assert answer_ai.CALC_MARK == calc_explain.MARK
