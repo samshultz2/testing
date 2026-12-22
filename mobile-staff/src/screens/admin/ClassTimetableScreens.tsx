@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, openUrl, useSite } from '../../site';
-import { ActionMenu, Blank, Head, PageView, SaveBar, Select, Sheet, TermClass, useNotice, LIST_CARD } from '../../kit';
+import { ActionMenu, Blank, Head, PageView, SaveBar, Select, Sheet, TermClass, useNotice, LIST_CARD, KeyHero } from '../../kit';
 import { Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { LIFT } from '../comms/NoticeCard';
 import { HBars, Panel } from '../results/charts';
@@ -110,6 +110,9 @@ export function TtClassScreen({ navigation, route }: any) {
               text={d.has_term && !d.assignments?.length ? 'Open classes in Class setup first.' : undefined} />
           ) : (
             <>
+              <KeyHero kicker="Periods filled" value={`${st.periods ?? 0}/${st.slots ?? 0}`} sub={sel.display_name}
+                ring={st.slots ? ((st.periods || 0) / st.slots) * 100 : null} ringLabel="Filled"
+                chips={[[legend.length, legend.length === 1 ? 'subject' : 'subjects'], [st.teachers || 0, st.teachers === 1 ? 'teacher' : 'teachers'], free > 0 ? [free, 'free'] : null]} />
               {!legend.length ? (
                 <Panel icon="alert-circle-outline" title="Worth checking" tone="warn">
                   <Text style={{ color: C.ink }}>{sel.display_name} has no subjects set for this term, so there is nothing to timetable yet.</Text>

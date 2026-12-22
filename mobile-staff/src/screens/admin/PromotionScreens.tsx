@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, useSite, withQuery } from '../../site';
-import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice, KeyHero, LIST_CARD } from '../../kit';
+import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice, KeyHero, LIST_CARD, ProfileHero } from '../../kit';
 import { Button, C, F, Field, Icon, IconName, s, Text, Tint, TINT } from '../../ui';
 import { HBars, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from '../exams/ExternalScreens';
@@ -247,14 +247,14 @@ export function PromoProcessScreen({ navigation, route }: any) {
                     const v = dec[x.id] || recommended(x);
                     const toName = (d.classes || []).find((c: any) => String(c.id) === String(v.to_class_id))?.name;
                     return (
-                      <View key={x.id} style={{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
+                      <View key={x.id} style={{ paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                          <View style={{ width: 52, alignItems: 'center' }}>
+                          <View style={{ width: 52, paddingVertical: 6, borderRadius: 14, alignItems: 'center', backgroundColor: tbg(x.average == null ? '#f1f5f9' : x.over_threshold ? '#dcfce7' : '#ffe4e6') }}>
                             <Text style={{ fontFamily: F.head, fontSize: 18, color: tfg(x.average == null ? C.faint : x.over_threshold ? '#15803d' : C.bad) }}>{x.average == null ? '–' : Math.round(x.average * 10) / 10}</Text>
                             <Text style={{ color: C.faint, fontSize: 10.5 }}>avg</Text>
                           </View>
                           <View style={{ flex: 1, marginLeft: 8 }}>
-                            <Text style={{ color: C.ink, fontWeight: '700' }}>{x.name}</Text>
+                            <Text style={{ color: C.ink, fontFamily: F.semi, fontSize: 15 }}>{x.name}</Text>
                             <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.student_no} · {x.assignment}</Text>
                             <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.recommendation?.message}{x.existing_status ? ` · saved: ${DECISION[x.existing_status]?.[0] || x.existing_status}` : ''}</Text>
                           </View>
@@ -264,8 +264,8 @@ export function PromoProcessScreen({ navigation, route }: any) {
                             const on = v.action === k;
                             return (
                               <Pressable key={k} disabled={!canWrite(d)} onPress={() => setDec({ ...dec, [x.id]: { ...v, action: k } })}
-                                style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 99, marginRight: 6, marginBottom: 4, backgroundColor: tbg(on ? TINT[tint][1] : '#fff'), borderWidth: 1, borderColor: tbd(on ? TINT[tint][1] : C.line) }}>
-                                <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 12.5 }}>{label}</Text>
+                                style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 99, marginRight: 6, marginBottom: 4, backgroundColor: on ? tbg(TINT[tint][1]) : C.card, borderWidth: 1, borderColor: on ? tbd(TINT[tint][1]) : C.line }}>
+                                <Text style={{ color: on ? '#fff' : C.slate, fontWeight: '700', fontSize: 12.5 }}>{label}</Text>
                               </Pressable>
                             );
                           })}
@@ -485,13 +485,14 @@ export function GraduateProfileScreen({ navigation, route }: any) {
       const a = d.alumni || {};
       return (
         <>
-          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 14 }}>
-            <StudentPhoto id={g.id} photo={g.photo_url} name={g.full_name} gender={g.gender} size={64} />
-            <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={{ fontFamily: F.head, fontSize: 21, color: C.ink }}>{g.full_name}</Text>
-              <Text style={{ color: C.muted }}>{g.student_id}{d.graduation_session ? ` · class of ${d.graduation_session}` : ''}</Text>
-            </View>
-            <ActionMenu items={[
+          <ProfileHero picture={<StudentPhoto id={g.id} photo={g.photo_url} name={g.full_name} gender={g.gender} size={86} />} name={g.full_name}
+            sub={`${g.student_id}${d.graduation_session ? ` · class of ${d.graduation_session}` : ''}`}
+            tags={[d.status, a.job_title || a.occupation, a.employer || a.higher_institution]}
+            actions={[
+              { icon: 'person-outline', label: 'Record', onPress: () => navigation.navigate('Student', { url: `/students/${g.id}` }) },
+              w && { icon: 'briefcase-outline', label: 'Alumni', onPress: () => { setAl({ ...a }); setSheet('alumni'); } },
+            ]}
+            menu={[
               { icon: 'person-outline', label: 'Full student record', onPress: () => navigation.navigate('Student', { url: `/students/${g.id}` }) },
               w && { icon: 'flag-outline', label: 'Change status', onPress: () => { setSt({ status: d.status, reason: '' }); setSheet('status'); } },
               w && { icon: 'briefcase-outline', label: 'Edit alumni details', onPress: () => { setAl({ ...a }); setSheet('alumni'); } },
@@ -505,7 +506,6 @@ export function GraduateProfileScreen({ navigation, route }: any) {
                 const r = await act(d.urls.ungraduate); if (r.ok) navigation.goBack(); else notify('error', r.error);
               } },
             ]} />
-          </View>
           {banner}
           <View style={[s.card, { marginBottom: 12, flexDirection: 'row', alignItems: 'center' }]}>
             <View style={{ flex: 1 }}>

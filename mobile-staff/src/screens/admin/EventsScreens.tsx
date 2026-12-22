@@ -4,7 +4,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, upload, useSite } from '../../site';
-import { ActionMenu, Blank, Check, Head, PageView, Seg, Select, Sheet, Tiles, useNotice, LIST_CARD } from '../../kit';
+import { ActionMenu, Blank, Check, Head, PageView, Seg, Select, Sheet, Tiles, useNotice, LIST_CARD, GroupHead } from '../../kit';
 import { Button, C, F, Field, Icon, IconName, s, Text } from '../../ui';
 import { Panel } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
@@ -30,19 +30,31 @@ const blankEvent = (d: any, date?: string) => ({
 
 /** One event as a row: colour bar, title, when and where. */
 function EventRow({ e, first, onPress }: { e: any; first?: boolean; onPress?: () => void }) {
+  const dt = e.start_date ? new Date(e.start_date + 'T12:00:00') : null;
+  const col = e.color || C.brand;
   return (
     <Pressable onPress={onPress} disabled={!onPress}
-      style={({ pressed }) => [{ flexDirection: 'row', paddingVertical: 10, borderTopWidth: first ? 0 : 1, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
-      <View style={{ width: 4, borderRadius: 2, backgroundColor: tbg(e.color || C.brand), marginRight: 10 }} />
+      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: first ? 0 : 1, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
+      <View style={{ width: 50, height: 54, borderRadius: 15, backgroundColor: tbg(col + '1f'), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+        {dt ? (
+          <>
+            <Text style={{ fontSize: 11, color: tfg(col), fontFamily: F.semi, textTransform: 'uppercase' }}>{dt.toLocaleDateString(undefined, { month: 'short' })}</Text>
+            <Text style={{ fontSize: 20, color: tfg(col), fontFamily: F.head, marginTop: -2 }}>{dt.getDate()}</Text>
+          </>
+        ) : <Icon name="calendar-outline" size={20} color={tfg(col)} />}
+      </View>
       <View style={{ flex: 1 }}>
-        <Text style={{ color: C.ink, fontWeight: '700' }} numberOfLines={2}>{e.title}</Text>
+        <Text style={{ color: C.ink, fontFamily: F.semi, fontSize: 15 }} numberOfLines={2}>{e.title}</Text>
         <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>
           {[e.date_label, e.time_label || (e.all_day ? 'All day' : ''), e.location].filter(Boolean).join(' · ')}</Text>
+        <View style={{ flexDirection: 'row', marginTop: 5 }}>
+          <View style={{ backgroundColor: tbg(col + '1f'), borderRadius: 99, paddingHorizontal: 8, paddingVertical: 2 }}>
+            <Text style={{ color: tfg(col), fontFamily: F.semi, fontSize: 11.5 }}>{e.category}</Text>
+          </View>
+          {e.audience && e.audience !== 'All' ? <Text style={{ color: C.faint, fontSize: 11.5, marginLeft: 6, alignSelf: 'center' }}>{e.audience}</Text> : null}
+        </View>
       </View>
-      <View style={{ alignItems: 'flex-end', justifyContent: 'center', marginLeft: 8 }}>
-        <Text style={{ color: tfg(e.color || C.brand), fontWeight: '700', fontSize: 12 }}>{e.category}</Text>
-        {e.audience && e.audience !== 'All' ? <Text style={{ color: C.faint, fontSize: 11.5 }}>{e.audience}</Text> : null}
-      </View>
+      {onPress ? <Icon name="chevron-forward" size={16} color={C.faint} /> : null}
     </Pressable>
   );
 }
@@ -284,7 +296,7 @@ export function EvAgendaScreen({ navigation, route }: any) {
             </Blank>
           ) : groups.map(([k, rows]) => (
             <View key={k}>
-              <Text style={{ fontFamily: F.head, color: C.slate, fontSize: 14, marginBottom: 6, marginTop: 4 }}>{k}</Text>
+              <GroupHead title={k} right={String(rows.length)} />
               <View style={LIST_CARD}>
                 {rows.map((e: any, i: number) => <EventRow key={e.id} e={e} first={!i} onPress={() => ev.setOpen(e)} />)}
               </View>

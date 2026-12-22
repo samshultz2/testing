@@ -168,8 +168,8 @@ export function AdmApplicantsScreen({ navigation, route }: any) {
             );
           })}
           <Pressable onPress={() => p.go({ possible: d.possible ? '' : '1', status: '' })}
-            style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(d.possible ? '#7c3aed' : '#fff'), borderWidth: 1, borderColor: tbd(d.possible ? '#7c3aed' : C.line) }}>
-            <Text style={{ color: tfg(d.possible ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>Already students?</Text>
+            style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: d.possible ? tbg('#7c3aed') : C.card, borderWidth: 1, borderColor: d.possible ? tbd('#7c3aed') : C.line }}>
+            <Text style={{ color: d.possible ? '#fff' : C.slate, fontWeight: '700', fontSize: 13 }}>Already students?</Text>
           </Pressable>
         </ScrollView>
         <View style={{ flexDirection: 'row', gap: 8 }}>

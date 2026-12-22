@@ -4,7 +4,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { confirm } from '../../confirm';
 import { getBaseUrl } from '../../api';
 import { act, canWrite, download, openUrl, upload, useSite } from '../../site';
-import { ActionMenu, Blank, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, LIST_CARD } from '../../kit';
+import { ActionMenu, Blank, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, LIST_CARD, GroupHead } from '../../kit';
 import { Button, C, F, Field, Icon, IconName, s, Text } from '../../ui';
 import { Panel } from '../results/charts';
 import { ChoiceChips } from '../students/common';
@@ -148,11 +148,11 @@ export function SettingsScreen({ navigation, route }: any) {
           <Search value={q} onChange={setQ} placeholder="Find a setting…" />
           {!shown.length ? <Blank icon="search-outline" title="No setting matches" text="Try another word." /> : shown.map((g) => (
             <View key={g.key}>
-              <Text style={{ color: C.ink, fontSize: 15.5,  marginBottom: 6, marginTop: 4, fontFamily: F.headSemi }}>{g.title}</Text>
+              <GroupHead title={g.title} />
               <View style={LIST_CARD}>
                 {g.items.map(([url, icon, title, sub, tone], i) => (
                   <Line key={title} first={!i} title={title} sub={sub} onPress={() => openUrl(navigation, url, title)}
-                    lead={<View style={{ width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(g.tint + '18') }}><Icon name={icon} size={19} color={tfg(g.tint)} /></View>}
+                    lead={<View style={{ width: 40, height: 40, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(g.tint + '1f') }}><Icon name={icon} size={20} color={tfg(g.tint)} /></View>}
                     right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       {tone ? <View style={{ width: 8, height: 8, borderRadius: 4, marginRight: 6, backgroundColor: tbg(tone === 'good' ? C.good : tone === 'bad' ? C.bad : C.warn) }} /> : null}
                       <Icon name="chevron-forward" size={16} color={C.faint} /></View>} />
