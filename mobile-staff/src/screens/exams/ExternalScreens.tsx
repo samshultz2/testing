@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { afterTouch } from '../../touch';
 import { act, canWrite, download, queryOf, useSite, withQuery } from '../../site';
-import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, StatStrip } from '../../kit';
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
 import { Cols, Delta, HBars, LeagueRow, LineChart, Panel, StackBar, Table, GRADE_COL } from '../results/charts';
 import { tbg, tfg, tbd } from '../../theme';
@@ -287,13 +287,14 @@ export function ExamResultsScreen({ navigation, route }: any) {
                       style={({ pressed }) => [s.card, { paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
                         {bulk.lead(x.id)}
-                        <Avatar name={x.name} size={36} />
+                        <Avatar name={x.name} size={42} />
                         <View style={{ flex: 1, marginLeft: 10 }}>
-                          <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{x.name}</Text>
-                          <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.student_id} · {x.credit_count} credits · {x.distinction_count} distinctions · avg {x.avg_points}</Text>
+                          <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }} numberOfLines={1}>{x.name}</Text>
+                          <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.student_id}</Text>
                         </View>
                         {x.bench?.meets ? <Badge text="5 credits ✓" tint="green" /> : x.bench?.near ? <Badge text="1 short" tint="amber" /> : null}
                       </View>
+                      <StatStrip style={{ marginTop: 0, marginBottom: 10 }} items={[[x.credit_count ?? 0, 'credits', x.bench?.meets ? '#16a34a' : undefined], [x.distinction_count ?? 0, 'distinctions'], [x.avg_points ?? '–', 'avg points']]} />
                       <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
                         {(x.results || []).map((r: any) => <GradeChip key={r.subject} g={r.grade} label={r.code || r.subject} />)}
                       </View>
@@ -762,7 +763,7 @@ export function ExamEntryScreen({ navigation, route }: any) {
             <Seg value={only} onChange={setOnly} options={[{ value: 'all', label: 'All', count: d.students?.length }, { value: 'todo', label: 'Not entered', count: (d.students?.length || 0) - done }]} />
             {shown.map((x: any) => (
               <Pressable key={x.id} onPress={() => open(x)} style={({ pressed }) => [s.card, { flexDirection: 'row', alignItems: 'center', paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
-                <Avatar name={x.name} size={36} />
+                <Avatar name={x.name} size={42} />
                 <View style={{ flex: 1, marginLeft: 10 }}>
                   <Text style={{ fontWeight: '700', color: C.ink }}>{x.name}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.student_id}{x.stream ? ` · ${x.stream}` : ''}{jamb && x.total ? ` · ${x.total}` : ''}</Text>

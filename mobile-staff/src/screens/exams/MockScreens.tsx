@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, View } from 'react-native';
 import { act, canWrite, download, useSite, withQuery } from '../../site';
-import { ActionMenu, Badge, Blank, Head, PageView, Search, Seg, Select, Tiles, KeyHero } from '../../kit';
+import { ActionMenu, Badge, Blank, Head, PageView, Search, Seg, Select, Tiles, KeyHero, StatStrip } from '../../kit';
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
 import { CompareRows, Cols, Delta, GRADE_COL, HBars, Insights, LeagueRow, LineChart, n1, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from './ExternalScreens';
@@ -22,10 +22,10 @@ const recItems = (rec: any) => [...(rec?.management || []), ...(rec?.teachers ||
 
 function Row({ left, sub, right, onPress, lead }: { left: string; sub?: string; right?: React.ReactNode; onPress?: () => void; lead?: React.ReactNode }) {
   return (
-    <Pressable disabled={!onPress} onPress={onPress} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
-      {lead ? <View style={{ marginRight: 10 }}>{lead}</View> : null}
+    <Pressable disabled={!onPress} onPress={onPress} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
+      {lead ? <View style={{ marginRight: 12 }}>{lead}</View> : null}
       <View style={{ flex: 1 }}>
-        <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{left}</Text>
+        <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }} numberOfLines={1}>{left}</Text>
         {sub ? <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 1 }} numberOfLines={3}>{sub}</Text> : null}
       </View>
       {typeof right === 'string' || typeof right === 'number' ? <Text style={{ fontWeight: '800', color: C.ink, marginLeft: 8 }}>{right}</Text> : right}
@@ -95,30 +95,20 @@ export function MockHubScreen({ navigation, route }: any) {
               <Pressable key={e.id} onPress={() => navigation.navigate(kind === 'jamb' ? 'MockJambExam' : 'MockWaecExam', { url: e.view_url || `${base}/exam/${e.id}` })}
                 style={({ pressed }) => [s.card, pressed && { opacity: 0.7 }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-                    <Text style={{ fontFamily: F.head, color: C.brand, fontSize: 16 }}>M{e.exam_number}</Text>
+                  <View style={{ width: 46, height: 46, borderRadius: 15, backgroundColor: C.ink, alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                    <Text style={{ fontFamily: F.head, color: C.bg, fontSize: 16 }}>M{e.exam_number}</Text>
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontWeight: '700', color: C.ink, fontSize: 16 }}>{e.display_name}</Text>
+                    <Text style={{ fontFamily: F.headSemi, color: C.ink, fontSize: 16.5 }}>{e.display_name}</Text>
                     <Text style={{ color: C.muted, fontSize: 13 }}>{e.exam_date}{e.session_name ? ` · ${e.session_name}` : ''}</Text>
                   </View>
                   {e.is_completed ? <Badge text="Done" tint="green" /> : <Badge text="Open" tint="amber" />}
                 </View>
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8, gap: 14 }}>
-                  {kind === 'jamb' ? (
-                    <>
-                      <Text style={{ color: C.slate, fontSize: 13 }}>{e.student_count} students</Text>
-                      <Text style={{ color: C.slate, fontSize: 13 }}>Average <Text style={{ fontWeight: '800' }}>{n1(e.average_score)}</Text></Text>
-                      <Text style={{ color: C.slate, fontSize: 13 }}>200+ <Text style={{ fontWeight: '800' }}>{e.above_200}</Text></Text>
-                    </>
-                  ) : c ? (
-                    <>
-                      <Text style={{ color: C.slate, fontSize: 13 }}>{c.student_count} students</Text>
-                      <Text style={{ color: C.slate, fontSize: 13 }}>Avg credits <Text style={{ fontWeight: '800' }}>{n1(c.avg_credits)}</Text></Text>
-                      <Text style={{ color: C.slate, fontSize: 13 }}>5+ credits <Text style={{ fontWeight: '800' }}>{pct(c.with_5_credits_pct)}</Text></Text>
-                    </>
-                  ) : null}
-                </View>
+                {kind === 'jamb' ? (
+                  <StatStrip items={[[e.student_count ?? 0, 'students'], [n1(e.average_score), 'average'], [e.above_200 ?? 0, '200 and above']]} />
+                ) : c ? (
+                  <StatStrip items={[[c.student_count ?? 0, 'students'], [n1(c.avg_credits), 'avg credits'], [pct(c.with_5_credits_pct), '5+ credits']]} />
+                ) : null}
               </Pressable>
             );
           })}

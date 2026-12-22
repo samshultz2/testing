@@ -150,7 +150,7 @@ export function SearchScreen({ navigation, route }: any) {
       {busy && !groups.length ? <Loading text="Searching…" /> : null}
       {groups.map((g) => (
         <View key={g.title} style={{ marginBottom: 8 }}>
-          <Text style={{ fontWeight: '800', color: C.muted, fontSize: 12.5, letterSpacing: 0.6, marginBottom: 6, marginLeft: 4 }}>{g.title.toUpperCase()}</Text>
+          <Text style={{ color: C.ink, fontSize: 15.5, marginBottom: 6, marginLeft: 4, fontFamily: F.headSemi }}>{g.title}</Text>
           <Card style={{ paddingVertical: 2 }}>
             {g.hits.map((h, i) => (
               <Pressable key={h.key} onPress={() => { haptic.tap(); h.open(); }}

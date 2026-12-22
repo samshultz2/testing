@@ -7,7 +7,7 @@ import { confirm } from '../../confirm';
 import * as DocumentPicker from 'expo-document-picker';
 import { act, actJson, download, downloadPost, upload, useSite, withQuery } from '../../site';
 import { api, getBaseUrl } from '../../api';
-import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, StatStrip, LetterTile } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, s, Text, TINT } from '../../ui';
 import { Cols, HBars, Panel } from '../results/charts';
 import { DateParts } from '../students/common';
@@ -97,20 +97,16 @@ export function CbtDashboardScreen({ navigation, route }: any) {
         {exams.map((e: any) => (
           <Pressable key={e.id} onPress={() => navigation.navigate('CbtExam', { url: e.detail_url })} style={({ pressed }) => [s.card, pressed && { opacity: 0.7 }]}>
             <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
+              <View style={{ marginRight: 12 }}><LetterTile text={e.subject || e.title} size={44} /></View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontWeight: '700', color: C.ink, fontSize: 16 }} numberOfLines={2}>{e.title}</Text>
-                <Text style={{ color: C.muted, fontSize: 13, marginTop: 2 }}>{e.subject} · {e.class_name} · {e.exam_date}{e.opens ? ` · ${e.opens}–${e.closes}` : ''}</Text>
+                <Text style={{ fontFamily: F.headSemi, color: C.ink, fontSize: 16 }} numberOfLines={2}>{e.title}</Text>
+                <Text style={{ color: C.muted, fontSize: 13, marginTop: 2 }}>{e.subject} · {e.class_name}</Text>
+                <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 1 }}>{e.exam_date}{e.opens ? ` · ${e.opens}–${e.closes}` : ''}{e.strict ? ' · strict' : ''}</Text>
               </View>
               <Badge text={STATE[e.state]?.[0] || e.state} tint={STATE[e.state]?.[1] || 'slate'} />
             </View>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8, gap: 12 }}>
-              <Mini icon="help-circle-outline" text={`${e.question_count} questions`} />
-              <Mini icon="time-outline" text={`${e.duration} min`} />
-              {e.strict ? <Mini icon="shield-checkmark-outline" text="Strict" /> : null}
-              <Mini icon="checkmark-done-outline" text={`${e.done} done`} />
-              {e.live ? <Mini icon="radio-button-on" text={`${e.live} writing now`} color={C.good} /> : null}
-              {e.avg != null ? <Mini icon="stats-chart-outline" text={`avg ${e.avg}%`} /> : null}
-            </View>
+            <StatStrip items={[[e.question_count ?? 0, 'questions'], [`${e.duration}m`, 'time'], [e.done ?? 0, 'done'],
+              e.live ? [e.live, 'writing now', '#16a34a'] : e.avg != null ? [`${e.avg}%`, 'average'] : null]} />
           </Pressable>
         ))}
         {!exams.length ? (

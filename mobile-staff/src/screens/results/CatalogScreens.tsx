@@ -5,8 +5,8 @@ import { Pressable, TextInput, View } from 'react-native';
 import { act, canWrite, useSite } from '../../site';
 import { api } from '../../api';
 import { confirm } from '../../confirm';
-import { ActionMenu, Badge, Blank, Check, Head, PageView, SaveBar, Search, Select, Seg, Sheet, Tiles, useNotice } from '../../kit';
-import { Button, C, Card, Choices, Field, Icon, s, Text } from '../../ui';
+import { ActionMenu, Badge, Blank, Check, Head, PageView, SaveBar, Search, Select, Seg, Sheet, Tiles, useNotice, GroupHead, LIST_CARD, LetterTile } from '../../kit';
+import { Button, C, Card, Choices, F, Field, Icon, s, Text } from '../../ui';
 import { tbg, tfg, tbd } from '../../theme';
 
 const LEVELS = [{ value: 'all', label: 'All' }, { value: 'junior', label: 'JSS' }, { value: 'senior', label: 'SSS' }];
@@ -75,12 +75,14 @@ export function SubjectsScreen({ navigation, route }: any) {
           <Seg value={level} onChange={setLevel} options={[...LEVELS, { value: 'unused', label: 'Unused' }]} />
           {cats.length > 1 ? <Choices items={[{ value: '', label: 'All categories' }, ...cats.map((c) => ({ value: c, label: c }))]} value={cat} onChange={setCat} /> : null}
           {Object.keys(groups).length ? Object.entries(groups).map(([g, rows]) => (
-            <Card key={g} style={{ paddingVertical: 6 }}>
-              <Text style={{ fontWeight: '800', color: C.muted, fontSize: 12.5, letterSpacing: 0.6, marginTop: 8, marginBottom: 2 }}>{g.toUpperCase()} · {rows.length}</Text>
-              {rows.map((x) => (
-                <View key={x.id} style={s.row}>
+            <View key={g}>
+              <GroupHead title={g} right={String(rows.length)} />
+              <View style={LIST_CARD}>
+              {rows.map((x, i) => (
+                <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
+                  <View style={{ marginRight: 12 }}><LetterTile text={x.name} size={42} /></View>
                   <View style={{ flex: 1 }}>
-                    <Text style={s.rowTitle}>{x.name}{x.short_name ? <Text style={{ color: C.muted, fontWeight: '500' }}>  {x.short_name}</Text> : null}</Text>
+                    <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }}>{x.name}{x.short_name ? <Text style={{ color: C.muted, fontFamily: F.medium }}>  {x.short_name}</Text> : null}</Text>
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 6, gap: 6 }}>
                       {x.for_junior ? <Badge text="JSS" tint="sky" /> : null}
                       {x.for_senior ? <Badge text="SSS" tint="violet" /> : null}
@@ -88,13 +90,14 @@ export function SubjectsScreen({ navigation, route }: any) {
                       <Badge text={x.classes ? `${x.classes} class${x.classes === 1 ? '' : 'es'}` : 'Not taught'} tint={x.classes ? 'green' : 'rose'} />
                     </View>
                   </View>
-                  {canEdit ? <Pressable hitSlop={8} onPress={() => navigation.push('SubjectForm', { url: x.edit_url })} accessibilityLabel={`Edit ${x.name}`} style={{ padding: 8 }}>
-                    <Icon name="create-outline" size={21} color={C.brand} /></Pressable> : null}
-                  {canDel ? <Pressable hitSlop={8} onPress={() => del(x)} accessibilityLabel={`Delete ${x.name}`} style={{ padding: 8 }}>
-                    <Icon name="trash-outline" size={20} color={C.bad} /></Pressable> : null}
+                  {canEdit || canDel ? <ActionMenu flat title={x.name} items={[
+                    canEdit && { icon: 'create-outline', label: 'Edit', onPress: () => navigation.push('SubjectForm', { url: x.edit_url }) },
+                    canDel && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: () => del(x) },
+                  ]} /> : null}
                 </View>
               ))}
-            </Card>
+              </View>
+            </View>
           )) : <Blank icon="book-outline" title={all.length ? 'Nothing matches' : 'No subjects yet'} text={all.length ? 'Try another search or filter.' : 'Add the subjects your school offers.'}>
             {!all.length && canAdd ? <Button title="Add many at once" icon="albums" onPress={() => navigation.push('SubjectsBulkAdd', { url: d.urls.bulk_add })} /> : null}
           </Blank>}
@@ -437,7 +440,7 @@ export function AssignSubjectsScreen({ navigation, route }: any) {
               {Object.entries(groups).map(([cat, list]) => (
                 <Card key={cat} style={{ paddingVertical: 6 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8 }}>
-                    <Text style={{ flex: 1, fontWeight: '800', color: C.muted, fontSize: 12.5, letterSpacing: 0.6 }}>{cat.toUpperCase()} · {list.length}</Text>
+                    <Text style={{ flex: 1,  color: C.ink, fontSize: 15.5, fontFamily: F.headSemi }}>{cat} · {list.length}</Text>
                     <Pressable onPress={() => setMany(list, !list.filter(pickable).every((x) => rows[x.id]?.checked))} hitSlop={8}>
                       <Text style={{ color: C.brand, fontWeight: '700' }}>Toggle</Text></Pressable>
                   </View>

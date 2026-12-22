@@ -141,11 +141,15 @@ export function Tiles({ items, hero }: { hero?: boolean; items: ({ label: string
   if (!all.length) return null;
   if (hero) {
     // The first figure leads on the dark card (a ring when it is a percentage); the rest follow in the grid.
-    const [h, ...rest] = all;
+    const [h, ...more] = all;
+    // A single plain second figure rides on the dark card as a chip rather than sitting alone below it.
+    const fold = more.length === 1 && !more[0].onPress ? more[0] : null;
+    const rest = fold ? [] : more;
     const pct = h.unit === '%' && Number.isFinite(Number(h.value)) ? Number(h.value) : null;
     const head = (
       <KeyHero kicker={String(h.label || '')} value={pct != null ? `${fitValue(h.value)}%` : `${fitValue(h.value) ?? '–'}${h.unit && h.unit !== '%' ? h.unit : ''}`}
-        sub={h.sub} ring={pct} ringLabel={pct != null ? String(h.label || '').split(' ')[0] : undefined} />
+        sub={h.sub} ring={pct} ringLabel={pct != null ? String(h.label || '').split(' ')[0] : undefined}
+        chips={fold ? [[`${fitValue(fold.value) ?? '–'}${fold.unit || ''}`, String(fold.label || '').toLowerCase()]] : undefined} />
     );
     return h.onPress ? <><Pressable onPress={h.onPress} accessibilityRole="button">{head}</Pressable>{rest.length ? <Tiles items={rest} /> : null}</>
       : <>{head}{rest.length ? <Tiles items={rest} /> : null}</>;
@@ -267,6 +271,58 @@ export function payIcon(m: string): IconName {
 /** The style of a soft card holding a list of rows. */
 export const LIST_CARD = { backgroundColor: C.card, borderRadius: 22, paddingHorizontal: 16, paddingVertical: 4, marginBottom: 14,
   ...(DARK ? { borderWidth: 1, borderColor: C.line } : { shadowColor: '#1e1b4b', shadowOpacity: 0.07, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 2 }) };
+/** A round green square with the icon for how a payment was made. */
+export function PayDot({ method, size = 40 }: { method: string; size?: number }) {
+  return (
+    <View style={{ width: size, height: size, borderRadius: size * 0.35, backgroundColor: tbg('#dcfce7'), alignItems: 'center', justifyContent: 'center' }}>
+      <Icon name={payIcon(method)} size={size * 0.48} color={tfg('#15803d')} />
+    </View>
+  );
+}
+
+const DOT_TONES: Record<string, [string, string]> = {
+  indigo: ['#e0e7ff', '#4338ca'], green: ['#dcfce7', '#15803d'], amber: ['#fef3c7', '#b45309'], rose: ['#ffe4e6', '#be123c'],
+  sky: ['#e0f2fe', '#0369a1'], violet: ['#ede9fe', '#6d28d9'], slate: ['#f1f5f9', '#475569'], pink: ['#fce7f3', '#be185d'] };
+/** A soft coloured square with an icon, to lead a row. */
+export function IconDot({ icon, tone = 'indigo', size = 40 }: { icon: IconName; tone?: string; size?: number }) {
+  const [bg, fg] = DOT_TONES[tone] || DOT_TONES.indigo;
+  return (
+    <View style={{ width: size, height: size, borderRadius: size * 0.35, backgroundColor: tbg(bg), alignItems: 'center', justifyContent: 'center' }}>
+      <Icon name={icon} size={size * 0.48} color={tfg(fg)} />
+    </View>
+  );
+}
+
+/** Two to four small figures side by side in a soft strip, for a card. */
+export function StatStrip({ items, style }: { items: ([React.ReactNode, string, string?] | null | false | undefined)[]; style?: any }) {
+  const xs = items.filter(Boolean) as [React.ReactNode, string, string?][];
+  return (
+    <View style={[{ flexDirection: 'row', backgroundColor: C.bg, borderRadius: 14, paddingVertical: 10, marginTop: 12 }, style]}>
+      {xs.map(([v, l, color], i) => (
+        <View key={i} style={{ flex: 1, alignItems: 'center', borderLeftWidth: i ? 1 : 0, borderLeftColor: C.line }}>
+          <Text style={{ fontFamily: F.head, fontSize: 16, color: color ? tfg(color) : C.ink }} numberOfLines={1}>{v}</Text>
+          <Text style={{ fontSize: 11.5, color: C.muted, marginTop: 1 }} numberOfLines={1}>{l}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const TILE_TONES = [['#e0e7ff', '#4338ca'], ['#fce7f3', '#be185d'], ['#dcfce7', '#15803d'], ['#fef3c7', '#b45309'], ['#e0f2fe', '#0369a1'], ['#ede9fe', '#6d28d9'], ['#ffe4e6', '#be123c']];
+/** A coloured square with up to two letters, its colour fixed by the text (e.g. a product's category). */
+export function LetterTile({ text, by, size = 44, radius }: { text: string; by?: string; size?: number; radius?: number }) {
+  const k = by || text || '';
+  let h = 0; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
+  const [bg, fg] = TILE_TONES[h % TILE_TONES.length];
+  const words = (text || '?').split(/[\s(]+/).filter((w) => /[A-Za-z0-9]/.test(w[0] || ''));
+  const letters = (words.length > 1 ? words.slice(0, 2).map((w) => w[0]).join('') : (words[0] || '?').slice(0, 2)).toUpperCase();
+  return (
+    <View style={{ width: size, height: size, borderRadius: radius ?? size * 0.32, backgroundColor: tbg(bg), alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ color: tfg(fg), fontFamily: F.bold, fontSize: size * 0.36 }}>{letters}</Text>
+    </View>
+  );
+}
+
 /** A soft, borderless card for a list of rows. */
 export function ListCard({ children, style }: { children: React.ReactNode; style?: any }) {
   return <View style={[{ backgroundColor: C.card, borderRadius: 22, paddingHorizontal: 16, paddingVertical: 4, marginBottom: 14 },

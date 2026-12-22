@@ -4,7 +4,7 @@ import { afterTouch } from '../../touch';
 import { confirm } from '../../confirm';
 import { api } from '../../api';
 import { act, canWrite, download, printPage, useSite, withQuery } from '../../site';
-import { ActionMenu, MenuItem, Blank, Check, GroupHead, Head, ListCard, Meter, PageView, payIcon, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, LIST_CARD } from '../../kit';
+import { ActionMenu, MenuItem, Blank, Check, GroupHead, Head, ListCard, Meter, PageView, payIcon, PayDot, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, LIST_CARD } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, naira, s, Text, TINT } from '../../ui';
 import { HBars, LineChart, Panel, StackBar, Table } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
@@ -191,7 +191,7 @@ export function FinPaymentsScreen({ navigation, route }: any) {
                   <GroupHead title={day} right={naira(rows.reduce((t: number, x: any) => t + (Number(x.amount) || 0), 0))} />
                   <ListCard>
                     {rows.map((x: any, i: number) => (
-                      <Line key={x.id} first={!i} lead={<MethodDot method={x.method} />} title={x.student}
+                      <Line key={x.id} first={!i} lead={<PayDot method={x.method} />} title={x.student}
                         sub={`${x.method} · ${x.receipt_no}${x.received_by && x.received_by !== '—' ? ` · by ${x.received_by}` : ''}`}
                         right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                           <Text style={{ fontFamily: F.bold, color: C.ink, marginRight: 4 }}>{naira(x.amount)}</Text>
@@ -225,13 +225,6 @@ function byMethod(list: any[]): [string, number][] {
   const m = new Map<string, number>();
   list.forEach((x) => m.set(x.method || 'Other', (m.get(x.method || 'Other') || 0) + (Number(x.amount) || 0)));
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
-}
-function MethodDot({ method }: { method: string }) {
-  return (
-    <View style={{ width: 40, height: 40, borderRadius: 14, backgroundColor: tbg('#dcfce7'), alignItems: 'center', justifyContent: 'center' }}>
-      <Icon name={payIcon(method)} size={19} color={tfg('#15803d')} />
-    </View>
-  );
 }
 
 /* ───────────────────────── Record a payment ───────────────────────── */
@@ -583,7 +576,7 @@ export function FinStatementScreen({ navigation, route }: any) {
           <GroupHead title="Payments" right={d.payments?.length ? `${d.payments.length}` : undefined} />
           <ListCard>
             {!d.payments?.length ? <Text style={{ color: C.muted, paddingVertical: 14 }}>No payments this term.</Text> : d.payments.map((x: any, i: number) => (
-              <Line key={x.id} first={!i} lead={<MethodDot method={x.method} />} title={naira(x.amount)} sub={`${x.date} · ${x.method} · ${x.receipt_no}`}
+              <Line key={x.id} first={!i} lead={<PayDot method={x.method} />} title={naira(x.amount)} sub={`${x.date} · ${x.method} · ${x.receipt_no}`}
                 right={<ActionMenu flat title={x.receipt_no} buttonStyle={{ backgroundColor: 'transparent', shadowOpacity: 0, elevation: 0, width: 32, height: 32 }} items={[...receiptMenu(x),
                   canWrite(d, 'payments_edit') && { icon: 'create-outline', label: 'Edit', onPress: () => navigation.navigate('FinPaymentEdit', { url: x.edit_url }) }]} />} />
             ))}

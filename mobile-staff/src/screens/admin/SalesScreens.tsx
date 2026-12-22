@@ -6,12 +6,12 @@ import { api } from '../../api';
 import { act, actJson, canWrite, download, printPage, upload, useSite, withQuery } from '../../site';
 import * as ImagePicker from 'expo-image-picker';
 import { cameraAllowed } from '../../camera';
-import { ActionMenu, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, LIST_CARD } from '../../kit';
+import { ActionMenu, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, LIST_CARD, GroupHead, IconDot, LetterTile, PayDot } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, naira, s, Text } from '../../ui';
 import { HBars, LineChart, Panel, StackBar, Table } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
 import { F2 } from './AdmissionsScreens';
-import { Line, Pill, useRefocus, useRun } from './HrScreens';
+import { groupBy, Line, Pill, useRefocus, useRun } from './HrScreens';
 import { tbg, tfg, tbd } from '../../theme';
 import { scanCode } from '../../native';
 
@@ -120,7 +120,7 @@ export function SalesHomeScreen({ navigation, route }: any) {
           <Panel icon="alert-circle-outline" title="Running low" tone="warn"
             right={<Pressable onPress={() => navigation.navigate('SalesProducts', { url: withQuery(d.urls.products, { stock: 'low' }) })}><Text style={{ color: C.brand, fontWeight: '700' }}>All</Text></Pressable>}>
             {d.low_stock.map((x: any, i: number) => (
-              <Line key={x.name} first={!i} title={x.name} sub={`${x.category} · reorder at ${x.reorder_level}`}
+              <Line key={x.name} first={!i} lead={<LetterTile text={x.name} by={x.category} size={40} />} title={x.name} sub={`${x.category} · reorder at ${x.reorder_level}`}
                 right={<Pill text={`${x.stock_qty} left`} tint={x.stock_qty ? 'amber' : 'rose'} />} />
             ))}
           </Panel>
@@ -143,7 +143,7 @@ export function SalesHomeScreen({ navigation, route }: any) {
         <Panel icon="time-outline" title="Latest sales"
           right={canSee(d, 'reports_view') ? <Pressable onPress={() => navigation.navigate('SalesHistory', { url: d.urls.history })}><Text style={{ color: C.brand, fontWeight: '700' }}>All</Text></Pressable> : undefined}>
           {!d.recent?.length ? <Text style={{ color: C.muted }}>No sales yet.</Text> : d.recent.map((x: any, i: number) => (
-            <Line key={x.id} first={!i} lead={<Avatar name={x.buyer || 'Walk-in'} size={34} />} title={x.buyer || 'Walk-in'}
+            <Line key={x.id} first={!i} lead={<PayDot method={x.payment_method} />} title={x.buyer || 'Walk-in'}
               sub={`${x.when} · ${x.payment_method} · ${x.receipt_no} · ${x.item_count} item${x.item_count === 1 ? '' : 's'}`}
               onPress={() => receipt(x.receipt_url)} right={<Text style={{ fontWeight: '700', color: C.ink }}>{naira(x.total)}</Text>} />
           ))}
@@ -241,8 +241,14 @@ export function SalesNewScreen({ navigation, route }: any) {
           <SalesNav navigation={navigation} here="new_sale" d={d} />
           {banner}
           {done ? (
-            <View style={[s.card, { borderWidth: 1, borderColor: tbd('#bbf7d0'), backgroundColor: tbg('#f0fdf4') }]}>
-              <Text style={{ color: tfg('#15803d'), fontWeight: '700' }}>{done.message}</Text>
+            <View style={[LIST_CARD, { padding: 16, paddingVertical: 16 }]}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: tbg('#dcfce7'), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}><Icon name="checkmark" size={24} color={tfg('#15803d')} /></View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: C.ink, fontFamily: F.head, fontSize: 18 }}>{naira(done.total)}</Text>
+                  <Text style={{ color: C.muted }}>{done.message}</Text>
+                </View>
+              </View>
               <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
                 {done.receipt ? <Button title="Print receipt" icon="print-outline" kind="soft" style={{ flex: 1 }} onPress={() => receipt(done.receipt)} /> : null}
                 <Button title="Next sale" icon="add" kind="ghost" style={{ flex: 1 }} onPress={() => setDone(null)} />
@@ -251,33 +257,45 @@ export function SalesNewScreen({ navigation, route }: any) {
           ) : null}
           <Search value={q} onChange={setQ} placeholder="Product name, SKU or barcode" scan="barcode" />
           {!products.length ? <Blank icon="cube-outline" title="Nothing in stock" text="Add products or restock to start selling." /> : (
-            <View style={LIST_CARD}>
-              {shown.map((x: any, i: number) => {
-                const n = cart[x.id] || 0;
-                return (
-                  <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
-                    <Pressable style={{ flex: 1 }} onPress={() => add(x)}>
-                      <Text style={{ color: C.ink, fontWeight: '700' }} numberOfLines={2}>{x.name}</Text>
-                      <Text style={{ color: C.muted, fontSize: 12.5 }}>{naira(priceFor(x, student ? 'Student' : type))} · {x.stock_qty} in stock · {x.category}</Text>
-                    </Pressable>
-                    {n ? (
-                      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                        <Pressable accessibilityLabel={`One less ${x.name}`} hitSlop={6} onPress={() => add(x, -1)} style={{ padding: 6 }}><Icon name="remove-circle" size={26} color={C.brand} /></Pressable>
-                        <TextInput value={String(n)} keyboardType="number-pad" accessibilityLabel={`Quantity of ${x.name}`}
-                          onChangeText={(v) => add(x, (Number(int(v)) || 0) - n)}
-                          style={{ width: 40, textAlign: 'center', fontWeight: '700', fontSize: 16, color: C.ink }} />
-                        <Pressable accessibilityLabel={`One more ${x.name}`} hitSlop={6} disabled={n >= x.stock_qty} onPress={() => add(x, 1)} style={{ padding: 6, opacity: n >= x.stock_qty ? 0.35 : 1 }}><Icon name="add-circle" size={26} color={C.brand} /></Pressable>
-                      </View>
-                    ) : (
-                      <Pressable accessibilityLabel={`Add ${x.name}`} onPress={() => add(x)} style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 99, backgroundColor: C.soft }}>
-                        <Text style={{ color: C.brand, fontWeight: '700' }}>Add</Text>
+            <>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -5 }}>
+                {shown.map((x: any) => {
+                  const n = cart[x.id] || 0;
+                  return (
+                    <View key={x.id} style={{ width: '50%', padding: 5 }}>
+                      <Pressable onPress={() => add(x)} accessibilityLabel={`Add ${x.name}`}
+                        style={({ pressed }) => [LIST_CARD, { marginBottom: 0, padding: 12, paddingVertical: 12, minHeight: 168 },
+                          n ? { borderWidth: 2, borderColor: C.brand } : null, pressed && { opacity: 0.85 }]}>
+                        <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
+                          <LetterTile text={x.name} by={x.category} size={42} />
+                          <View style={{ flex: 1 }} />
+                          {n ? <View style={{ minWidth: 26, height: 26, borderRadius: 13, backgroundColor: C.brand, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 }}>
+                            <Text style={{ color: '#fff', fontFamily: F.bold, fontSize: 13 }}>{n}</Text></View> : null}
+                        </View>
+                        <Text style={{ color: C.ink, fontFamily: F.semi, fontSize: 14.5, marginTop: 10, minHeight: 38 }} numberOfLines={2}>{x.name}</Text>
+                        <Text style={{ color: C.ink, fontFamily: F.head, fontSize: 16, marginTop: 2 }}>{naira(priceFor(x, student ? 'Student' : type))}</Text>
+                        <Text style={{ color: x.stock_qty <= (x.reorder_level || 0) ? tfg('#b45309') : C.muted, fontSize: 12 }}>{x.stock_qty} in stock</Text>
+                        {n ? (
+                          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, backgroundColor: C.bg, borderRadius: 99 }}>
+                            <Pressable accessibilityLabel={`One less ${x.name}`} hitSlop={6} onPress={() => add(x, -1)} style={{ padding: 6 }}><Icon name="remove" size={20} color={C.brand} /></Pressable>
+                            <TextInput value={String(n)} keyboardType="number-pad" accessibilityLabel={`Quantity of ${x.name}`}
+                              onChangeText={(v) => add(x, (Number(int(v)) || 0) - n)}
+                              style={{ width: 40, textAlign: 'center', fontWeight: '700', fontSize: 15, color: C.ink, paddingVertical: 2 }} />
+                            <Pressable accessibilityLabel={`One more ${x.name}`} hitSlop={6} disabled={n >= x.stock_qty} onPress={() => add(x, 1)} style={{ padding: 6, opacity: n >= x.stock_qty ? 0.35 : 1 }}><Icon name="add" size={20} color={C.brand} /></Pressable>
+                          </View>
+                        ) : (
+                          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginTop: 8, paddingVertical: 7, borderRadius: 99, backgroundColor: C.soft }}>
+                            <Icon name="add" size={16} color={C.brand} /><Text style={{ color: C.brand, fontFamily: F.bold, marginLeft: 4 }}>Add</Text>
+                          </View>
+                        )}
                       </Pressable>
-                    )}
-                  </View>
-                );
-              })}
-              {!shown.length ? <Text style={{ color: C.muted, paddingVertical: 10 }}>Nothing matches.</Text> : null}
-            </View>
+                    </View>
+                  );
+                })}
+              </View>
+              {!shown.length ? <Text style={{ color: C.muted, paddingVertical: 10, textAlign: 'center' }}>Nothing matches.</Text> : null}
+              <View style={{ height: 12 }} />
+            </>
           )}
           <Sheet open={checkout} title="Checkout" onClose={() => setCheckout(false)}>
             {lines.map((l) => (
@@ -498,7 +516,7 @@ export function SalesProductsScreen({ navigation, route }: any) {
           ) : (
             <View style={LIST_CARD}>
               {list.map((x: any, i: number) => (
-                <Line key={x.id} first={!i} title={x.name}
+                <Line key={x.id} first={!i} title={x.name} lead={<LetterTile text={x.name} by={x.category} size={42} />}
                   sub={[x.category, naira(x.unit_price), x.cost_price ? `cost ${naira(x.cost_price)}` : '', x.margin_pct != null ? `${Math.round(x.margin_pct)}% margin` : '', x.sku].filter(Boolean).join(' · ')}
                   right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ marginRight: 4 }}><Pill text={`${x.stock_qty} ${x.unit ? x.unit.toLowerCase() : ''}`.trim()} tint={x.out_of_stock ? 'rose' : x.low_stock ? 'amber' : 'green'} /></View>
@@ -608,10 +626,13 @@ export function SalesHistoryScreen({ navigation, route }: any) {
           </Pressable>
           <Tiles hero items={[{ label: 'Revenue', value: n0(sm.revenue) }, { label: 'Items sold', value: sm.units ?? 0 }]} />
           {!list.length ? <Blank icon="receipt-outline" title="No sales" text="Nothing matches these filters." /> : (
+            <>{groupBy(list, (x: any) => (x.when || '').split(' ').slice(0, 3).join(' ') || '—').map(([day, rows]) => (
+              <View key={day}>
+              <GroupHead title={day} right={naira(rows.reduce((t: number, x: any) => t + (Number(x.total) || 0), 0))} />
             <View style={LIST_CARD}>
-              {list.map((x: any, i: number) => (
-                <Line key={x.id} first={!i} lead={<Avatar name={x.buyer || 'Walk-in'} size={34} />} title={x.buyer || 'Walk-in'}
-                  sub={[x.when, x.payment_method, x.receipt_no, x.class_arm, x.cashier ? `by ${x.cashier}` : ''].filter(Boolean).join(' · ')}
+              {rows.map((x: any, i: number) => (
+                <Line key={x.id} first={!i} lead={<PayDot method={x.payment_method} />} title={x.buyer || 'Walk-in'}
+                  sub={[(x.when || '').split(' ').slice(3).join(' '), x.payment_method, x.receipt_no, x.class_arm, x.cashier ? `by ${x.cashier}` : ''].filter(Boolean).join(' · ')}
                   onPress={() => setOpen(x)}
                   right={<View style={{ alignItems: 'flex-end' }}>
                     <Text style={{ fontWeight: '700', color: C.ink }}>{naira(x.total)}</Text>
@@ -619,6 +640,8 @@ export function SalesHistoryScreen({ navigation, route }: any) {
                   </View>} />
               ))}
             </View>
+              </View>
+            ))}</>
           )}
           <Sheet open={filters} title="Filter sales" onClose={() => setFilters(false)}>
             <Range from={a.from} to={a.to} go={p.go} />
@@ -791,7 +814,7 @@ export function SalesSuppliersScreen({ navigation, route }: any) {
           ) : (
             <View style={LIST_CARD}>
               {list.map((x: any, i: number) => (
-                <Line key={x.id} first={!i} title={x.company_name} sub={[x.contact_person, x.phone, `${x.orders} order${x.orders === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}
+                <Line key={x.id} first={!i} lead={<LetterTile text={x.company_name} size={40} />} title={x.company_name} sub={[x.contact_person, x.phone, `${x.orders} order${x.orders === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}
                   onPress={() => navigation.push('SalesSupplier', { url: x.url })}
                   right={x.outstanding > 0 ? <Pill text={`owe ${n0(x.outstanding)}`} tint="amber" /> : undefined} />
               ))}
@@ -844,13 +867,13 @@ export function SalesSupplierScreen({ navigation, route }: any) {
           ) : null}
           <Panel icon="document-text-outline" title="Purchase orders">
             {!d.orders?.length ? <Text style={{ color: C.muted }}>No orders yet.</Text> : d.orders.map((o: any, i: number) => (
-              <Line key={o.id} first={!i} title={`${o.po_number} · ${naira(o.total)}`} sub={[o.created_at, o.status].filter(Boolean).join(' · ')}
+              <Line key={o.id} first={!i} lead={<IconDot icon="document-text-outline" />} title={`${o.po_number} · ${naira(o.total)}`} sub={[o.created_at, o.status].filter(Boolean).join(' · ')}
                 onPress={() => navigation.push('SalesPurchase', { url: o.url })} />
             ))}
           </Panel>
           <Panel icon="cash-outline" title="Payments">
             {!d.payments?.length ? <Text style={{ color: C.muted }}>No payments yet.</Text> : d.payments.map((x: any, i: number) => (
-              <Line key={x.id ?? i} first={!i} title={naira(x.amount)} sub={[x.date || x.when, x.method, x.reference, x.po_number, x.note].filter(Boolean).join(' · ')} />
+              <Line key={x.id ?? i} first={!i} lead={<PayDot method={x.method || ''} />} title={naira(x.amount)} sub={[x.date || x.when, x.method, x.reference, x.po_number, x.note].filter(Boolean).join(' · ')} />
             ))}
           </Panel>
           <SupplierForm f={f} setF={setF} onSave={async (x) => {
@@ -922,7 +945,7 @@ export function SalesPurchasesScreen({ navigation, route }: any) {
           ) : (
             <View style={LIST_CARD}>
               {list.map((o: any, i: number) => (
-                <Line key={o.id} first={!i} title={`${o.po_number} · ${o.supplier || ''}`} sub={[o.created_at, o.expected_date ? `expected ${o.expected_date}` : '', naira(o.total)].filter(Boolean).join(' · ')}
+                <Line key={o.id} first={!i} lead={<IconDot icon="document-text-outline" tone={o.status === 'Received' ? 'green' : o.status === 'Cancelled' ? 'slate' : 'amber'} />} title={`${o.po_number} · ${o.supplier || ''}`} sub={[o.created_at, o.expected_date ? `expected ${o.expected_date}` : '', naira(o.total)].filter(Boolean).join(' · ')}
                   onPress={() => navigation.push('SalesPurchase', { url: o.url })} right={<Pill text={o.status} tint={PO_TINT[o.status]} />} />
               ))}
             </View>
@@ -1055,7 +1078,7 @@ export function SalesPromosScreen({ navigation, route }: any) {
           ) : (
             <View style={LIST_CARD}>
               {list.map((x: any, i: number) => (
-                <Line key={x.id} first={!i} title={`${x.code} · ${x.kind === 'percent' ? `${x.value}% off` : `${naira(x.value)} off`}`}
+                <Line key={x.id} first={!i} lead={<IconDot icon="pricetag-outline" tone="pink" />} title={`${x.code} · ${x.kind === 'percent' ? `${x.value}% off` : `${naira(x.value)} off`}`}
                   sub={[x.description, x.category ? `${x.category} only` : '', x.min_purchase ? `min ${naira(x.min_purchase)}` : '', x.expires_on ? `until ${x.expires_on}` : '',
                     `used ${x.used_count}${x.usage_limit ? ` of ${x.usage_limit}` : ''}`].filter(Boolean).join(' · ')}
                   right={w ? (
@@ -1126,7 +1149,7 @@ export function SalesCountsScreen({ navigation, route }: any) {
           ) : (
             <View style={LIST_CARD}>
               {list.map((x: any, i: number) => (
-                <Line key={x.id} first={!i} title={`${x.reference} · ${x.scope}`}
+                <Line key={x.id} first={!i} lead={<IconDot icon="clipboard-outline" tone="sky" />} title={`${x.reference} · ${x.scope}`}
                   sub={[x.when, `${x.counted} of ${x.items} counted`, x.started_by && `by ${x.started_by}`, x.variance_value ? `difference ${naira(x.variance_value)}` : ''].filter(Boolean).join(' · ')}
                   onPress={() => navigation.push('SalesCount', { url: x.url })} right={<Pill text={x.status} tint={COUNT_TINT[x.status]} />} />
               ))}
@@ -1404,7 +1427,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
                 <View style={LIST_CARD}>
                   {list.map((a: any, i: number) => (
                     <Line key={a.id} first={!i} title={`${a.name}${a.quantity > 1 ? ` × ${a.quantity}` : ''}`}
-                      lead={sel && !a.is_disposed ? <Icon name={sel.includes(a.id) ? 'checkbox' : 'square-outline'} size={22} color={tfg(sel.includes(a.id) ? C.brand : C.faint)} /> : undefined}
+                      lead={sel && !a.is_disposed ? <Icon name={sel.includes(a.id) ? 'checkbox' : 'square-outline'} size={22} color={tfg(sel.includes(a.id) ? C.brand : C.faint)} /> : <LetterTile text={a.name} by={a.category} size={40} />}
                       sub={[a.category, a.location, a.custodian, a.class_name, a.asset_tag, a.is_individually_tracked ? 'tracked by unit' : '', a.on_loan_quantity ? `${a.on_loan_quantity} on loan` : '', a.maintenance_overdue ? 'service overdue' : ''].filter(Boolean).join(' · ')}
                       onPress={() => (sel ? (!a.is_disposed && toggleSel(a.id)) : navigation.push('SalesAsset', { url: a.detail_url, name: a.name }))}
                       right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -1430,7 +1453,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
             !extra.loans ? <Text style={{ color: C.muted }}>Loading…</Text> : !extra.loans.loans?.length ? <Blank icon="exit-outline" title="Nothing on loan" text="Lend an asset from the register's ⋯ menu." /> : (
               <View style={LIST_CARD}>
                 {extra.loans.loans.map((l: any, i: number) => (
-                  <Line key={l.id} first={!i} title={`${l.asset_name}${l.quantity > 1 ? ` × ${l.quantity}` : ''}${l.unit_tag ? ` (${l.unit_tag})` : ''}`}
+                  <Line key={l.id} first={!i} lead={<IconDot icon="swap-horizontal" tone="violet" />} title={`${l.asset_name}${l.quantity > 1 ? ` × ${l.quantity}` : ''}${l.unit_tag ? ` (${l.unit_tag})` : ''}`}
                     sub={[l.borrower, `out ${l.checked_out_at}`, l.due_back ? `due ${l.due_back}` : '', l.purpose].filter(Boolean).join(' · ')}
                     right={canWrite(d, 'assets_loans') ? (
                       <Button title="Returned" kind={l.is_overdue ? 'danger' : 'soft'} style={{ paddingHorizontal: 12, minHeight: 36 }} onPress={async () => {
@@ -1447,7 +1470,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
                 {!extra.audits.audits?.length ? <Blank icon="search-outline" title="No audits" text="Walk round and check every asset is where it should be." /> : (
                   <View style={LIST_CARD}>
                     {extra.audits.audits.map((x: any, i: number) => (
-                      <Line key={x.id} first={!i} title={x.name}
+                      <Line key={x.id} first={!i} lead={<LetterTile text={x.name} by={x.category} size={40} />} title={x.name}
                         sub={[x.created_at, `${x.total_items} item${x.total_items === 1 ? '' : 's'}`, Object.entries(x.counts || {}).map(([k, v]) => `${v} ${k.toLowerCase()}`).join(', ')].filter(Boolean).join(' · ')}
                         onPress={() => navigation.push('SalesAssetAudit', { url: x.detail_url, perms: d.perms, states: d.audit_item_states })}
                         right={<Pill text={x.status} tint={x.status === 'Completed' ? 'green' : x.status === 'Draft' ? 'slate' : 'amber'} />} />
@@ -1620,7 +1643,7 @@ export function SalesAssetScreen({ navigation, route }: any) {
           {a.is_individually_tracked ? (
             <Panel icon="albums-outline" title={`Units (${a.units?.length || 0})`}>
               {!a.units?.length ? <Text style={{ color: C.muted }}>No units registered yet. Each one gets its own tag, place and history.</Text> : a.units.map((x: any, i: number) => (
-                <Line key={x.id} first={!i} title={`${x.unit_tag}${x.serial_number ? ` · ${x.serial_number}` : ''}`}
+                <Line key={x.id} first={!i} lead={<IconDot icon="barcode-outline" tone="slate" />} title={`${x.unit_tag}${x.serial_number ? ` · ${x.serial_number}` : ''}`}
                   sub={[x.location, x.custodian, x.condition, x.on_loan ? `lent to ${x.loan_borrower}${x.loan_due_back ? `, due ${x.loan_due_back}` : ''}${x.loan_overdue ? ' (overdue)' : ''}` : '', x.disposed_on && `disposed ${x.disposed_on}`].filter(Boolean).join(' · ')}
                   right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ marginRight: 4 }}><Pill text={x.is_disposed ? 'Disposed' : x.on_loan ? 'On loan' : x.status} tint={x.is_disposed ? 'slate' : x.on_loan ? (x.loan_overdue ? 'rose' : 'amber') : ASSET_TINT[x.status] || 'slate'} /></View>
@@ -1643,7 +1666,7 @@ export function SalesAssetScreen({ navigation, route }: any) {
           ) : null}
           <Panel icon="construct-outline" title="Maintenance">
             {!a.maintenance?.length ? <Text style={{ color: C.muted }}>No repairs or services logged.</Text> : a.maintenance.map((x: any, i: number) => (
-              <Line key={x.id} first={!i} title={x.problem || x.action_taken || 'Service'}
+              <Line key={x.id} first={!i} lead={<IconDot icon="construct-outline" tone="amber" />} title={x.problem || x.action_taken || 'Service'}
                 sub={[x.started_on || x.created_at, x.status, x.technician, x.cost ? naira(x.cost) : '', x.action_taken].filter(Boolean).join(' · ')}
                 right={canWrite(d, 'assets_maintenance') && x.delete_url ? <Pressable accessibilityLabel="Delete this record" hitSlop={8} onPress={async () => {
                   if (await confirm('Delete this maintenance record?', x.problem || '', 'Delete')) run(x.delete_url, {});
@@ -1767,7 +1790,7 @@ export function SalesAssetAuditScreen({ navigation, route }: any) {
           {a.status === 'Draft' && w ? <Button title="Start the audit" icon="play" style={{ marginBottom: 12 }} onPress={() => run(a.start_url, {})} /> : null}
           <View style={LIST_CARD}>
             {items.map((x: any, i: number) => (
-              <Line key={x.id} first={!i} title={`${x.asset_name}${x.unit_tag ? ` · ${x.unit_tag}` : ''}`}
+              <Line key={x.id} first={!i} lead={<IconDot icon="checkbox-outline" tone="green" />} title={`${x.asset_name}${x.unit_tag ? ` · ${x.unit_tag}` : ''}`}
                 sub={[`expected at ${x.expected_location || '—'}`, x.quantity_expected ? `${x.quantity_found ?? '?'} of ${x.quantity_expected} found` : '', x.found_location && x.found_location !== x.expected_location ? `found at ${x.found_location}` : '', x.note].filter(Boolean).join(' · ')}
                 onPress={w && a.status === 'In Progress' ? () => setMark({ x, state: x.state === 'Pending' ? 'Verified' : x.state, quantity_found: String(x.quantity_found ?? x.quantity_expected ?? ''), found_location: x.found_location || x.expected_location || '', note: x.note || '' }) : undefined}
                 right={<Pill text={x.state} tint={AUDIT_STATE_TINT[x.state] || 'slate'} />} />

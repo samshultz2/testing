@@ -5,7 +5,7 @@ import { confirm } from '../../confirm';
 import { getBaseUrl } from '../../api';
 import { act, canWrite, download, openUrl, upload, useSite } from '../../site';
 import { ActionMenu, Blank, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, LIST_CARD } from '../../kit';
-import { Button, C, Field, Icon, IconName, s, Text } from '../../ui';
+import { Button, C, F, Field, Icon, IconName, s, Text } from '../../ui';
 import { Panel } from '../results/charts';
 import { ChoiceChips } from '../students/common';
 import { F2 } from './AdmissionsScreens';
@@ -148,7 +148,7 @@ export function SettingsScreen({ navigation, route }: any) {
           <Search value={q} onChange={setQ} placeholder="Find a setting…" />
           {!shown.length ? <Blank icon="search-outline" title="No setting matches" text="Try another word." /> : shown.map((g) => (
             <View key={g.key}>
-              <Text style={{ color: C.muted, fontSize: 12, fontWeight: '800', marginBottom: 6, marginTop: 4, letterSpacing: 0.4 }}>{g.title.toUpperCase()}</Text>
+              <Text style={{ color: C.ink, fontSize: 15.5,  marginBottom: 6, marginTop: 4, fontFamily: F.headSemi }}>{g.title}</Text>
               <View style={LIST_CARD}>
                 {g.items.map(([url, icon, title, sub, tone], i) => (
                   <Line key={title} first={!i} title={title} sub={sub} onPress={() => openUrl(navigation, url, title)}
