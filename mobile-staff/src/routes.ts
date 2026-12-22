@@ -315,6 +315,7 @@ registerRoutes([
   [/^\/attendance\/weekly(\?|$)/, 'AttWeekly'],
   [/^\/attendance\/termly(\?|$)/, 'AttTermly'],
   [/^\/attendance\/alerts(\?|$)/, 'AttAlerts'],
+  [/^\/attendance\/follow-up(\?|$)/, 'AttFollowUp'],
   [/^\/communication\/messages\/\d+(\?|$)/, 'Campaign'],
   [/^\/settings\/?\/?(\?|$)/, 'Settings'],
   [/^\/settings\/school\/?(\?|$)/, 'SetSchool'],

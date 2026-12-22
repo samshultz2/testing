@@ -13,6 +13,7 @@ from datetime import datetime, timedelta
 from flask import g, jsonify, request, send_file
 
 from routes.api_v1 import api_v1_bp, api_error, body, student_required
+from routes.api_v1.study import jamb_only  # noqa: E402
 from routes.api_v1.study import _abs_items, _bank_question, plain
 
 
@@ -341,6 +342,9 @@ def study_novel_pdf():
 @api_v1_bp.route('/study/subjects/<int:subject_id>/notes')
 @student_required
 def study_topic_notes(subject_id):
+    _off = jamb_only(subject_id)
+    if _off is not None:
+        return _off
     from models import db, Subject
     from utils import topic_notes as tn
     subject = db.session.get(Subject, subject_id)
@@ -364,6 +368,9 @@ def study_topic_notes(subject_id):
 @api_v1_bp.route('/study/subjects/<int:subject_id>/repeats')
 @student_required
 def study_repeats(subject_id):
+    _off = jamb_only(subject_id)
+    if _off is not None:
+        return _off
     from models import db, Subject
     from utils import question_repeats as qr
     from utils.latex_wrap import normalize
@@ -535,6 +542,9 @@ def study_paper_mistakes(paper_id):
 @api_v1_bp.route('/study/subjects/<int:subject_id>/pack')
 @student_required
 def study_pack(subject_id):
+    _off = jamb_only(subject_id)
+    if _off is not None:
+        return _off
     from models import db, Subject, local_now
     from utils import study
     subject = db.session.get(Subject, subject_id)

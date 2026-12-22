@@ -93,6 +93,7 @@ import { ScratchcardsScreen, ScratchLogsScreen } from './src/screens/results/Scr
 import { ExportClassScreen, ImportStudentsScreen, ReportsScreen, ReportsSummaryScreen } from './src/screens/results/ReportsScreens';
 import { AttMarkScreen, AttWeekScreen } from './src/screens/attendance/MarkScreens';
 import { AttAlertsScreen, AttDailyScreen, AttTermlyScreen, AttWeeklyScreen } from './src/screens/attendance/ReportScreens';
+import { AttFollowUpScreen } from './src/screens/attendance/FollowUpScreen';
 import { AttAnalyticsScreen, AttInterventionsScreen, AttStudentScreen } from './src/screens/attendance/InsightScreens';
 import CampaignScreen from './src/screens/comms/CampaignScreen';
 import { AnnouncementsScreen, CommsComposeScreen, CommsHistoryScreen, CommsHubScreen, CommsReportsScreen, CommsSettingsScreen, ContactsScreen, InboxScreen, InboxThreadScreen, TemplatesScreen } from './src/screens/comms/CommsScreens';
@@ -189,6 +190,7 @@ function Root() {
           <Stack.Screen name="AttWeekly" component={AttWeeklyScreen} options={{ title: 'Attendance' }} />
           <Stack.Screen name="AttTermly" component={AttTermlyScreen} options={{ title: 'Attendance' }} />
           <Stack.Screen name="AttAlerts" component={AttAlertsScreen} options={{ title: 'Attendance' }} />
+          <Stack.Screen name="AttFollowUp" component={AttFollowUpScreen} options={{ title: 'Attendance' }} />
           <Stack.Screen name="AttStudent" component={AttStudentScreen} options={{ title: 'Attendance' }} />
           <Stack.Screen name="AttAnalytics" component={AttAnalyticsScreen} options={{ title: 'Attendance' }} />
           <Stack.Screen name="AttInterventions" component={AttInterventionsScreen} options={{ title: 'Attendance' }} />

@@ -30,6 +30,16 @@ def test_only_jamb_subjects_until_jamb_is_over(app, setup):
                 got = {s['id'] for s in study.subjects_for(st)}
                 assert study.jamb_focus(st) is focused
                 assert sid in got and (oid in got) is (not focused)
+        # direct links to another subject go back to the study home until JAMB is over
+        _set_exam(app, datetime.date.today() + datetime.timedelta(days=30))
+        r = c.get('/exam/mock-jamb/study/%d' % oid)
+        assert r.status_code == 302 and r.headers['Location'].rstrip('/').endswith('/exam/mock-jamb/study')
+        assert c.get('/exam/mock-jamb/study/%d' % sid).status_code == 200
+        with app.test_request_context():
+            st = db.session.get(Student, stid)
+            assert study.subject_allowed(st, sid) and not study.subject_allowed(st, oid)
+        _set_exam(app, datetime.date.today() - datetime.timedelta(days=1))
+        assert c.get('/exam/mock-jamb/study/%d' % oid).status_code == 200
         # a student with no JAMB subjects keeps every subject
         _set_exam(app, None)
         with app.test_request_context():

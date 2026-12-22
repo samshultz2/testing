@@ -27,7 +27,7 @@ export const AREAS: AreaDef[] = [
   { id: 'students', title: 'Students', icon: 'people', tint: 'sky', blurb: 'Records, admissions, promotion and alumni',
     groups: [['Students', ['Students']], ['Admissions', ['Admissions']], ['Promotion & graduates', ['Promotion & graduates']]] },
   { id: 'attendance', title: 'Attendance', icon: 'checkmark-done', tint: 'green', blurb: 'Mark registers and follow up absence',
-    groups: [['Daily', ['att_mark', 'att_week']], ['Reports', ['att_daily', 'att_weekly', 'att_termly', 'att_alerts']],
+    groups: [['Daily', ['att_mark', 'att_week']], ['Reports', ['att_daily', 'att_weekly', 'att_termly', 'att_alerts', 'att_followup']],
       ['Insights', ['Attendance']]] },
   { id: 'finance', title: 'Fees & Finance', icon: 'wallet', tint: 'amber', blurb: 'Payments, who owes, fee set-up and reports',
     groups: [['Daily', ['fin_record', 'fin_payments', 'fin_owing']], ['Set-up', ['fin_structure', 'fin_expenses']],

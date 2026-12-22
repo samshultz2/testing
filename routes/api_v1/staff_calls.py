@@ -17,19 +17,9 @@ from routes.api_v1.staff import gate, staff_required
 OUTCOMES = ('spoke', 'no_answer', 'busy', 'wrong_number', 'message')
 REASONS = ('absence', 'lateness', 'behaviour', 'academics', 'health', 'other')
 MAX_BATCH = 100
-_tables_ok = False
 
 
-def ensure_table():
-    global _tables_ok
-    if _tables_ok:
-        return
-    from models import db, ParentCallLog
-    try:
-        ParentCallLog.__table__.create(bind=db.engine, checkfirst=True)
-        _tables_ok = True
-    except Exception:
-        db.session.rollback()
+from utils.parent_calls import ensure_table  # noqa: E402
 
 
 def _student(sid):
@@ -65,12 +55,8 @@ def _when(v):
 
 
 def _row(c, me):
-    by = c.user
-    return {'id': c.id, 'key': c.key, 'student_id': c.student_id, 'contact_name': c.contact_name or '',
-            'contact_phone': c.contact_phone or '', 'relationship': c.relationship or '', 'outcome': c.outcome,
-            'reason': c.reason or '', 'note': c.note or '', 'called_at': c.called_at.isoformat(timespec='minutes'),
-            'by': (getattr(by, 'full_name', None) or getattr(by, 'username', None) or 'Staff') if by else 'Staff',
-            'mine': c.user_id == me}
+    from utils.parent_calls import row
+    return row(c, me)
 
 
 @api_v1_bp.route('/staff/students/<int:student_id>/calls')

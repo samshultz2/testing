@@ -288,4 +288,48 @@
 <div id="student-view-app"><p class="text-muted" style="padding:2rem 0">Loading…</p></div>
 <script type="application/json" id="student-data">{{ student_json|tojson }}</script>
 <script src="{{ bundle_url('js/react/student-view-app.js') }}" defer></script>
+
+{# Calls to parents: logged here or from the staff app (also offline). #}
+<div class="card mt-3" id="calls">
+  <div class="card-header" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem">
+    <h3><i class="fas fa-phone"></i> Calls to parents {% if calls %}<span class="text-muted" style="font-weight:500">({{ calls|length }})</span>{% endif %}</h3>
+    <button type="button" class="btn btn-secondary btn-sm" onclick="var f=document.getElementById('call-form');f.hidden=!f.hidden;if(!f.hidden)f.querySelector('select,textarea').focus()"><i class="fas fa-plus"></i> Log a call</button>
+  </div>
+  <div class="card-body">
+    <form id="call-form" method="post" action="{{ url_for('main.log_parent_call', student_id=student_id) }}" hidden
+          style="display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:1rem">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+      <div class="form-group"><label class="form-label">Who</label>
+        <select name="contact_id" class="form-control">
+          {% for c in call_contacts %}<option value="{{ c.id }}">{{ c.name or c.relationship or 'Contact' }}{% if c.relationship and c.name %} ({{ c.relationship }}){% endif %} · {{ c.phone_number }}</option>{% endfor %}
+          <option value="">Someone else</option>
+        </select></div>
+      <div class="form-group"><label class="form-label">How did it go?</label>
+        <select name="outcome" class="form-control">{% for k, v in call_outcomes.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+      <div class="form-group"><label class="form-label">About</label>
+        <select name="reason" class="form-control"><option value="">—</option>{% for k, v in call_reasons.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+      <div class="form-group"><label class="form-label">When</label>
+        <input type="datetime-local" name="called_at" class="form-control"></div>
+      <div class="form-group" style="grid-column:1/-1"><label class="form-label">Note</label>
+        <textarea name="note" class="form-control" rows="2" placeholder="e.g. Unwell, back on Monday"></textarea></div>
+      <div style="grid-column:1/-1"><button class="btn btn-primary" type="submit"><i class="fas fa-check"></i> Save call</button></div>
+    </form>
+    {% if calls %}
+    <div class="table-wrapper"><table class="data-table table-stack">
+      <thead><tr><th>When</th><th>Who</th><th>Outcome</th><th>About</th><th>Note</th><th>By</th></tr></thead>
+      <tbody>
+      {% for c in calls %}
+        <tr><td data-label="When">{{ c.when }}</td>
+            <td data-label="Who">{{ c.contact_name or c.relationship or 'Parent' }}{% if c.contact_phone %}<br><span class="text-muted">{{ c.contact_phone }}</span>{% endif %}</td>
+            <td data-label="Outcome"><span class="badge {% if c.outcome == 'spoke' %}badge-success{% else %}badge-secondary{% endif %}">{{ c.outcome_label }}</span></td>
+            <td data-label="About">{{ c.reason_label or '—' }}</td>
+            <td data-label="Note">{{ c.note or '—' }}</td>
+            <td data-label="By">{{ c.by }}</td></tr>
+      {% endfor %}
+      </tbody></table></div>
+    {% else %}
+    <p class="text-muted" style="margin:0">No calls logged yet. Calls noted here or in the staff app show for everyone who can open this student.</p>
+    {% endif %}
+  </div>
+</div>
 {% endblock %}

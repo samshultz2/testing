@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Attendance follow-up - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('attendance.index') }}">Attendance</a> / <span>Follow-up</span>{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Attendance follow-up</h1>
+  {% if tab == 'calls' %}
+  <a href="{{ url_for('attendance.followup_calls_csv', term_id=d.term.id, class_id=class_id, reason=reason, outcome=outcome) }}" class="btn btn-secondary"><i class="fas fa-download"></i> Export calls</a>
+  {% endif %}
+</div>
+<p class="text-muted" style="margin-top:-.5rem">{{ d.term.name }} · students below {{ d.threshold }}% and whether their parents have been called this term.</p>
+
+<div class="stats-grid mb-3">
+  <div class="stat-card"><div class="stat-icon warning"><i class="fas fa-user-clock"></i></div>
+    <div class="stat-content"><h3>{{ d.total }}</h3><p>Below {{ d.threshold }}%</p></div></div>
+  <div class="stat-card"><div class="stat-icon success"><i class="fas fa-phone"></i></div>
+    <div class="stat-content"><h3>{{ d.called }}</h3><p>Parents called</p></div></div>
+  <div class="stat-card"><div class="stat-icon danger"><i class="fas fa-phone-slash"></i></div>
+    <div class="stat-content"><h3>{{ d.not_called }}</h3><p>Not called yet{% if d.critical_not_called %} · {{ d.critical_not_called }} below {{ d.critical }}%{% endif %}</p></div></div>
+</div>
+
+<div class="card mb-3"><div class="card-body">
+  <form method="GET" class="filter-form">
+    <input type="hidden" name="tab" value="{{ tab }}">
+    <div class="form-group"><label class="form-label">Class</label>
+      <select name="class_id" class="form-control" data-autosubmit><option value="">All my classes</option>
+        {% for c in d.classes %}<option value="{{ c.id }}" {% if class_id == c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+    {% if tab == 'calls' %}
+    <div class="form-group"><label class="form-label">About</label>
+      <select name="reason" class="form-control" data-autosubmit><option value="">Any</option>
+        {% for k, v in reasons.items() %}<option value="{{ k }}" {% if reason == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="form-group"><label class="form-label">Outcome</label>
+      <select name="outcome" class="form-control" data-autosubmit><option value="">Any</option>
+        {% for k, v in outcomes.items() %}<option value="{{ k }}" {% if outcome == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+    {% else %}
+    <div class="form-group"><label class="form-label">Show</label>
+      <select name="status" class="form-control" data-autosubmit>
+        <option value="">Everyone below the line</option>
+        <option value="not_called" {% if status == 'not_called' %}selected{% endif %}>Not called yet</option>
+        <option value="called" {% if status == 'called' %}selected{% endif %}>Called</option></select></div>
+    {% endif %}
+  </form>
+</div></div>
+
+<div class="tabs mb-3" style="display:flex;gap:.5rem">
+  <a class="btn {% if tab != 'calls' %}btn-primary{% else %}btn-secondary{% endif %}" href="{{ url_for('attendance.followup', class_id=class_id) }}">Students to follow up</a>
+  <a class="btn {% if tab == 'calls' %}btn-primary{% else %}btn-secondary{% endif %}" href="{{ url_for('attendance.followup', tab='calls', class_id=class_id) }}">Calls log</a>
+</div>
+
+{% if tab == 'calls' %}
+<div class="card"><div class="card-body" style="padding:0">
+  {% if calls %}
+  <div class="table-wrapper"><table class="data-table table-stack">
+    <thead><tr><th>When</th><th>Student</th><th>Class</th><th>Who</th><th>Outcome</th><th>About</th><th>Note</th><th>By</th></tr></thead>
+    <tbody>{% for c in calls %}
+      <tr><td data-label="When">{{ c.when }}</td>
+          <td data-label="Student"><a href="{{ url_for('main.view_student', student_id=c.student_id) }}#calls">{{ c.student }}</a></td>
+          <td data-label="Class">{{ c['class'] }}</td>
+          <td data-label="Who">{{ c.contact_name or c.relationship or 'Parent' }}</td>
+          <td data-label="Outcome"><span class="badge {% if c.outcome == 'spoke' %}badge-success{% else %}badge-secondary{% endif %}">{{ c.outcome_label }}</span></td>
+          <td data-label="About">{{ c.reason_label or '—' }}</td><td data-label="Note">{{ c.note or '—' }}</td><td data-label="By">{{ c.by }}</td></tr>
+    {% endfor %}</tbody></table></div>
+  {% else %}<p class="text-muted" style="padding:1.25rem;margin:0">No calls logged this term{% if reason or outcome %} for these filters{% endif %}.</p>{% endif %}
+</div></div>
+{% else %}
+<div class="card"><div class="card-body" style="padding:0">
+  {% if d.students %}
+  <div class="table-wrapper"><table class="data-table table-stack">
+    <thead><tr><th>Student</th><th>Class</th><th>Attendance</th><th>Last call this term</th><th></th></tr></thead>
+    <tbody>{% for s in d.students %}
+      <tr><td data-label="Student"><a href="{{ url_for('main.view_student', student_id=s.id) }}">{{ s.name }}</a><br><span class="text-muted">{{ s.student_id }}</span></td>
+          <td data-label="Class">{{ s['class'] }}</td>
+          <td data-label="Attendance"><strong style="color:{% if s.critical %}var(--danger){% else %}var(--warning){% endif %}">{{ s.percentage }}%</strong></td>
+          <td data-label="Last call">{% if s.last_call %}{{ s.last_call.when }} · {{ s.last_call.outcome_label }}<br><span class="text-muted">{{ s.last_call.by }}{% if s.last_call.reason_label %} · {{ s.last_call.reason_label }}{% endif %}</span>
+              {% else %}<span class="badge badge-danger">Not called</span>{% endif %}</td>
+          <td><a class="btn btn-secondary btn-sm" href="{{ url_for('main.view_student', student_id=s.id) }}#calls"><i class="fas fa-phone"></i> Log a call</a></td></tr>
+    {% endfor %}</tbody></table></div>
+  {% else %}<p class="text-muted" style="padding:1.25rem;margin:0">{% if status %}Nobody here for this filter.{% else %}No student is below {{ d.threshold }}% this term. 🎉{% endif %}</p>{% endif %}
+</div></div>
+{% endif %}
+{% endblock %}

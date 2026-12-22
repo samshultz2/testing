@@ -4,6 +4,7 @@
 {% block content %}
 <div class="page-header">
     <h1>Attendance Alerts</h1>
+    <a href="{{ url_for('attendance.followup') }}" class="btn btn-secondary"><i class="fas fa-phone"></i> Follow-up and calls</a>
     {% if alerts %}
     <a href="{{ url_for('attendance.export_alerts', term_id=term_id, threshold=threshold) }}" class="btn btn-secondary"><i class="fas fa-download"></i> Export</a>
     {% endif %}

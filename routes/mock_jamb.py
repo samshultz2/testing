@@ -4565,6 +4565,10 @@ def study_subject(subject_id):
         from utils import study
         student = _study_student()
         subject = db.get_or_404(Subject, subject_id)
+        from utils.study import subject_allowed as _sub_ok
+        if not _sub_ok(student, subject_id):
+            flash('Until JAMB is over, the study area keeps to your four JAMB subjects.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
         if not study.usable(subject_id).first():
             flash('There are no past questions for this subject yet.', 'info')
             return redirect(url_for('mock_jamb_portal.study_home'))
@@ -4649,6 +4653,10 @@ def study_session(subject_id):
         from utils import study
         student = _study_student()
         subject = db.get_or_404(Subject, subject_id)
+        from utils.study import subject_allowed as _sub_ok
+        if not _sub_ok(student, subject_id):
+            flash('Until JAMB is over, the study area keeps to your four JAMB subjects.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
         a = request.args
         mode = a.get('mode') if a.get('mode') in study.MODES else 'practice'
         pick = a.get('pick') if a.get('pick') in study.PICKS else 'all'
@@ -4915,6 +4923,10 @@ def study_pack(subject_id):
         from utils import study
         student = _study_student()
         subject = db.get_or_404(Subject, subject_id)
+        from utils.study import subject_allowed as _sub_ok
+        if not _sub_ok(student, subject_id):
+            flash('Until JAMB is over, the study area keeps to your four JAMB subjects.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
         a = request.args
         pick = a.get('pick') if a.get('pick') in study.PICKS else 'all'
         n = max(5, min(a.get('n', type=int) or 40, 60))
@@ -5544,6 +5556,10 @@ def study_repeats(subject_id):
         from utils.latex_wrap import normalize
         student = _study_student()
         subject = db.get_or_404(Subject, subject_id)
+        from utils.study import subject_allowed as _sub_ok
+        if not _sub_ok(student, subject_id):
+            flash('Until JAMB is over, the study area keeps to your four JAMB subjects.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
         groups = qr.subject_groups(subject_id)
         page = max(1, request.args.get('page', type=int) or 1)
         per = 25
@@ -5860,6 +5876,10 @@ def study_topic_notes(subject_id):
         from utils import topic_notes as tn
         student = _study_student()
         subject = db.get_or_404(Subject, subject_id)
+        from utils.study import subject_allowed as _sub_ok
+        if not _sub_ok(student, subject_id):
+            flash('Until JAMB is over, the study area keeps to your four JAMB subjects.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
         topic = (request.args.get('topic') or '').strip()
         if not topic:
             return redirect(url_for('mock_jamb_portal.study_subject', subject_id=subject_id))

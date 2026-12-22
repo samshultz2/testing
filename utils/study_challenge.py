@@ -67,6 +67,8 @@ def create(student, friend_id, subject_id, rng=None):
         raise ChallengeError('You can only challenge a classmate.', 'not_classmate')
     if db.session.get(Subject, subject_id) is None:
         raise ChallengeError('Subject not found.', 'none')
+    if not study.subject_allowed(student, subject_id):
+        raise ChallengeError('Until JAMB is over, challenges are in your JAMB subjects.', 'jamb_only')
     now = local_now()
     open_sent = StudyChallenge.query.filter(StudyChallenge.created_by == student.id,
                                             StudyChallenge.expires_at > now).count()

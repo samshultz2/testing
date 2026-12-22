@@ -262,7 +262,19 @@ def deck(student, subject_id=None, today=None, make_new=True):
                                StudyCard.due <= today)
     if subject_id:
         q = q.filter(StudyCard.subject_id == subject_id)
+    keep = _focus_ids(student)
+    if keep is not None:                        # until JAMB is over: JAMB subjects only
+        q = q.filter(StudyCard.subject_id.in_(keep or [-1]))
     return q.order_by(StudyCard.box, StudyCard.due, StudyCard.id).limit(DECK_MAX).all()
+
+
+def _focus_ids(student):
+    """The JAMB subject ids while study keeps to them, else None (no limit)."""
+    from utils import study
+    if not study.jamb_focus(student):
+        return None
+    ids = [r['id'] for r in study.jamb_subject_rows(student)]
+    return ids or None
 
 
 def deck_counts(student, today=None):
@@ -270,6 +282,9 @@ def deck_counts(student, today=None):
     from models import StudyCard
     today = today or _today()
     base = StudyCard.query.filter(StudyCard.student_id == student.id)
+    keep = _focus_ids(student)
+    if keep is not None:
+        base = base.filter(StudyCard.subject_id.in_(keep))
     return {'due': base.filter(StudyCard.due.isnot(None), StudyCard.due <= today).count(),
             'total': base.count(), 'mastered': base.filter(StudyCard.box >= MASTERED_BOX).count()}
 

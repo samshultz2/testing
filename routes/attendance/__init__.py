@@ -196,4 +196,4 @@ def _scoped_caa(assignment_id):
 
 __all__ = [_n for _n in dir() if not _n.startswith('__')]
 
-from . import marking, reports, api  # noqa: E402,F401  (registers routes)
+from . import marking, reports, api, followup  # noqa: E402,F401  (registers routes)

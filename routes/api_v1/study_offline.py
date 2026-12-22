@@ -16,6 +16,7 @@ from datetime import timedelta
 from flask import g, jsonify, request
 
 from routes.api_v1 import api_v1_bp, api_error, body, student_required
+from routes.api_v1.study import jamb_only  # noqa: E402
 from routes.api_v1.staff_offline import _from_ms, _ms, _now
 from routes.api_v1.study import _abs_items, _bank_question, plain
 
@@ -74,6 +75,9 @@ def _subject_meta(subject_id, base):
 def study_offline_pack(subject_id):
     """One page of a subject's questions. Page 0 also carries the topics and
     the published topic lessons."""
+    _off = jamb_only(subject_id)
+    if _off is not None:
+        return _off
     from models import db, Subject, MockJAMBQuestion as Q
     from utils import study
     subject = db.session.get(Subject, subject_id)
@@ -151,6 +155,9 @@ _size_cache = {}
 def study_offline_size(subject_id):
     """How much a subject takes to save for offline, with and without pictures,
     so the phone can say so before downloading."""
+    _off = jamb_only(subject_id)
+    if _off is not None:
+        return _off
     from models import db, Subject
     if db.session.get(Subject, subject_id) is None:
         return api_error('Subject not found.', 404, 'none')
@@ -165,6 +172,9 @@ def study_offline_size(subject_id):
 def study_offline_versions(subject_id):
     """Every usable question of a saved subject with its fingerprint, so the
     phone can fetch only what is new or changed (and drop what is gone)."""
+    _off = jamb_only(subject_id)
+    if _off is not None:
+        return _off
     from models import db, Subject, MockJAMBQuestion as Q
     from utils import study
     if db.session.get(Subject, subject_id) is None:
@@ -179,6 +189,9 @@ def study_offline_versions(subject_id):
 def study_offline_items(subject_id):
     """Chosen questions of a subject (new or changed ones), with the topics,
     lessons and years again."""
+    _off = jamb_only(subject_id)
+    if _off is not None:
+        return _off
     from models import db, Subject, MockJAMBQuestion as Q
     from utils import study
     if db.session.get(Subject, subject_id) is None:

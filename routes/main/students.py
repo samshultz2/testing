@@ -477,8 +477,33 @@ def view_student(student_id):
     if err:
         flash(err[1], 'error')
         return redirect(url_for('main.students_list'))
+    from utils import parent_calls as PC
     return render_template('students/view.html', student_json=_student_view_payload(student),
-                           student_name=student.full_name)
+                           student_name=student.full_name, student_id=student.id,
+                           calls=PC.for_student(student.id, 30), call_outcomes=PC.OUTCOMES, call_reasons=PC.REASONS,
+                           call_contacts=student.parent_contacts.all())
+
+
+@main_bp.route('/students/<int:student_id>/calls', methods=['POST'])
+@login_required
+def log_parent_call(student_id):
+    """Note a call to a student's parent (also logged from the staff app)."""
+    from utils import parent_calls as PC
+    from models import ParentContact
+    student, err = _student_or_redirect(student_id)
+    if err:
+        flash(err[1], 'error')
+        return redirect(url_for('main.students_list'))
+    data = dict(request.form)
+    cid = request.form.get('contact_id', type=int)
+    pc = db.session.get(ParentContact, cid) if cid else None
+    if pc is not None and pc.student_id == student.id:
+        data.update(contact_name=pc.name or '', contact_phone=pc.phone_number or '', relationship=pc.relationship or '')
+    from utils.access_control import get_current_user
+    me = get_current_user()
+    PC.add(student, me.id if me else None, data)
+    flash('Call logged.', 'success')
+    return redirect(url_for('main.view_student', student_id=student.id) + '#calls')
 
 
 @main_bp.route('/api/students/<int:student_id>')

@@ -7,6 +7,7 @@ from flask import g, jsonify, request
 from routes.api_v1 import api_v1_bp, api_error, body, student_required
 
 
+
 def plain(v):
     """Make helper output JSON-safe (dates, model rows, tuples, sets)."""
     if isinstance(v, dict):
@@ -116,9 +117,26 @@ def study_daily_done():
     return jsonify(ok=True, streak=study.daily_streak(st))
 
 
+
+def jamb_only(subject_id):
+    """Until JAMB is over a student studies only their JAMB subjects: refuse
+    any other subject (a link from before, an old offline pack)."""
+    from models import db, Subject
+    from utils import study
+    st = getattr(g, 'api_student', None)
+    if st is None or db.session.get(Subject, subject_id) is None:
+        return None                     # the route itself answers "not found"
+    if not study.subject_allowed(st, subject_id):
+        return api_error('Until JAMB is over, study keeps to your four JAMB subjects.', 403, 'jamb_only')
+    return None
+
+
 @api_v1_bp.route('/study/subjects/<int:subject_id>')
 @student_required
 def study_subject(subject_id):
+    _off = jamb_only(subject_id)
+    if _off is not None:
+        return _off
     from models import db, Subject
     from utils import study
     st = g.api_student
@@ -145,6 +163,9 @@ def study_subject(subject_id):
 def study_questions(subject_id):
     """A practice set. mode: practice (instant feedback) | quiz (timed, marked
     at the end) | drill; pick: all/new/due/mistakes/bookmarks/weak/repeats."""
+    _off = jamb_only(subject_id)
+    if _off is not None:
+        return _off
     from models import db, Subject
     from utils import study
     from utils.mock_jamb_sitting import is_calculation_subject

@@ -756,6 +756,7 @@ MENU = [
         ('att_interventions', 'Interventions', 'Follow up students who keep missing school', 'medkit', 'attendance.api_interventions', '/attendance/app?tab=interventions'),
         ('att_student', 'Student attendance record', "One student's record across terms", 'person-circle', 'attendance.api_student_search', '/attendance/app?tab=student'),
         ('att_alerts', 'Attendance alerts', 'Students below a threshold', 'notifications', 'attendance.api_report_alerts', '/attendance/alerts'),
+        ('att_followup', 'Follow-up and calls', 'Who is below the line and whether parents were called', 'call', 'attendance.followup', '/attendance/follow-up'),
     ]),
     ('Term results', [
         ('workflow', 'Results workflow', 'Scores to report cards, step by step', 'git-network', 'subjects.workflow', '/subjects/workflow'),

@@ -97,6 +97,15 @@ def all_subjects_for(student):
     return [dict(r) for r in _req_memo('subjects_for', student.id, lambda: _subjects_for(student))]
 
 
+def subject_allowed(student, subject_id, today=None):
+    """May this student study this subject now? Until JAMB is over, a student
+    with JAMB subjects studies only those (direct links included)."""
+    if not jamb_focus(student, today):
+        return True
+    rows = jamb_subject_rows(student)
+    return not rows or any(r['id'] == int(subject_id) for r in rows)
+
+
 def jamb_focus(student, today=None):
     """True while the study area should stay on the student's JAMB subjects:
     they have JAMB subjects recorded and the JAMB date (if set) hasn't passed."""

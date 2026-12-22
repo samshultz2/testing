@@ -23,6 +23,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
     { key: 'interventions', title: 'Interventions', sub: 'Follow up students who keep missing school', icon: 'medkit-outline', screen: 'AttInterventions' },
     { key: 'student', title: 'Student record', sub: 'One student’s attendance across terms', icon: 'person-circle-outline', screen: 'AttStudent' },
     { key: 'alerts', title: 'Alerts', sub: 'Students below a threshold', icon: 'notifications-outline', screen: 'AttAlerts' },
+    { key: 'followup', title: 'Follow-up and calls', sub: 'Who is below the line and whether parents were called', icon: 'call-outline', screen: 'AttFollowUp' },
   ] },
 ];
 
