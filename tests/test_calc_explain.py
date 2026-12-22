@@ -86,6 +86,8 @@ def _setup(monkeypatch, kinds):
     queue = []
     monkeypatch.setattr(jobs, 'enqueue', lambda kind, params, branch_id=None: queue.append((kind, params)))
     monkeypatch.setattr(jobs, 'async_enabled', lambda app=None: True)
+    from utils import calc_explain
+    monkeypatch.setattr(calc_explain, 'QUICK_MAX', 0)     # these tests cover the batch path
     return b, queue
 
 
@@ -218,3 +220,36 @@ def test_try_on_picked_questions(app, monkeypatch):
     j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, 'question_ids': f"{rows['unsure']},{rows['reported']}",
                                                      '_csrf_token': _csrf(c)})
     assert j.status_code == 400 and 'None of those' in j.get_json()['error']
+
+
+def test_small_run_goes_straight_to_claude(app, monkeypatch):
+    """Up to QUICK_MAX questions skip the batch queue: each is asked directly
+    (same request), saved as it returns, and Stop is honoured."""
+    import anthropic
+    from models import db, MockJAMBQuestion
+    from utils import calc_explain
+    sid, rows = _seed(app)
+    kinds = {v: k for k, v in rows.items()}
+    b, queue = _setup(monkeypatch, kinds)
+    monkeypatch.setattr(calc_explain, 'QUICK_MAX', 20)
+    asked = []
+
+    def create(**p):
+        item = json.loads(p['messages'][0]['content'][-1]['text'].split('\n', 1)[1])
+        asked.append(item['id'])
+        assert 'output_config' not in p
+        text = json.dumps({'id': item['id'], **_reply(kinds[item['id']])})
+        return NS(stop_reason='end_turn', content=[NS(type='text', text=text)])
+    monkeypatch.setattr(anthropic, 'Anthropic', lambda **kw: NS(messages=NS(batches=b, create=create)))
+    c = _admin(app)
+    j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, '_csrf_token': _csrf(c)}).get_json()
+    assert j['ok'] and 'a few minutes' in j['message']
+    assert queue[0][1]['phase'] == 'quick'
+    _drain(app, queue)
+    assert not b.made                                   # no batch was made
+    assert set(asked) == {rows[k] for k in ('calc', 'teacher', 'notcalc', 'differ', 'letter', 'unchecked')}
+    with app.app_context():
+        st = calc_explain.state(sid)
+        assert st['stage'] == 'done' and st['done'] == 6, st['message']
+        assert (st['rewritten'], st['not_calc'], st['left']) == (3, 1, 2)
+        assert calc_explain.MARK in db.session.get(MockJAMBQuestion, rows['teacher']).explanation

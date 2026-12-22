@@ -3250,7 +3250,8 @@ def bank_calc_explain():
     log_action('mock_jamb.bank_calc_explain', detail=f'questions={len(ids)}', target_type='subject', target_id=subject_id)
     return jsonify(ok=True, state=st, message=(
         f'Rewriting the explanations of {st["total"]} {subject.name} question(s) in the background. You can leave '
-        'this page; results usually come back within the hour.'
+        + ('this page; a small run like this takes a few minutes.' if st['total'] <= calc_explain.QUICK_MAX
+           else 'this page; results usually come back within the hour.')
         + (f' {left_out} picked question(s) left out (reported, AI unsure, theory, novel or waiting for a picture).' if left_out else '')))
 
 

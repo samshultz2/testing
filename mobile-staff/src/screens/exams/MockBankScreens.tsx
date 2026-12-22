@@ -575,7 +575,7 @@ export function MockBankScreen({ navigation, route }: any) {
   };
   const tryCalc = async (ids: number[]) => {
     if (!(await confirm(`Try the calculation explanation on ${ids.length} question${ids.length === 1 ? '' : 's'}?`,
-      'Reported and “AI unsure” ones are left out; ones that aren\'t calculations stay as they are. Usually done within the hour.', 'Start'))) return;
+      'Reported and “AI unsure” ones are left out; ones that aren\'t calculations stay as they are. Up to 20 go straight to Claude and take a few minutes.', 'Start'))) return;
     const r = await act(M + '/bank/calc-explain', { subject_id: d.subject_id || '', question_ids: ids.join(',') });
     if (!r.ok) return notify('error', r.error);
     setSel(null); notify('success', r.message); p.refresh();

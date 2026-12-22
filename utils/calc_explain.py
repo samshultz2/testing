@@ -31,11 +31,14 @@ the jobs worker. Only question content is sent: no student or staff data.
 from __future__ import annotations
 
 import json
+import logging
 import re
 
 MAX_QUESTIONS = 5000
 _ACTIVE = ('queued', 'writing', 'saving')
 _MAX_POLLS = 2000
+QUICK_MAX = 20        # up to this many go straight to Claude (normal price, minutes) instead of the batch queue
+_QUICK_WORKERS = 5
 _SUBJECTS = re.compile(r'physics|math|chemistry|economics|account', re.I)
 MARK = '[b]Find:[/b]'          # every rewritten explanation has it (see render)
 
@@ -172,9 +175,10 @@ def build_requests(questions, subject, body, model):
         params = {'model': model, 'max_tokens': 2500, 'system': system,
                   'messages': [{'role': 'user', 'content': content}]}
         if thinks(model):
-            # careful working: give the thinking room, capped for a plain request
-            params['max_tokens'] = 16000
-            params['output_config'] = {'effort': 'high'}
+            # the answer is given, so it only has to lay out the working: medium
+            # effort (as the answer check uses) is enough and much quicker than high
+            params['max_tokens'] = 12000
+            params['output_config'] = {'effort': 'medium'}
         reqs.append({'custom_id': f'q{q.id}', 'params': params})
     return reqs
 
@@ -326,7 +330,11 @@ def start(subject, ids, created_by=None):
           'batch_id': None, 'message': 'Waiting for the background worker…',
           'started_at': local_now().isoformat(timespec='seconds'), 'by': created_by or ''}
     _save(subject.id, st)
-    jobs.enqueue('bank_calc_explain', {'subject_id': subject.id, 'ids': ids, 'phase': 'submit'})
+    quick = len(ids) <= QUICK_MAX
+    if quick:
+        st['message'] = 'Waiting for the background worker… (a small run: straight to Claude, a few minutes)'
+        _save(subject.id, st)
+    jobs.enqueue('bank_calc_explain', {'subject_id': subject.id, 'ids': ids, 'phase': 'quick' if quick else 'submit'})
     return state(subject.id)
 
 
@@ -389,6 +397,9 @@ def run_job(job, subject_id=None, ids=(), phase='submit', batch_id=None, attempt
     client = anthropic.Anthropic(api_key=cfg['key'], max_retries=2)
     params = {'subject_id': subject_id, 'ids': list(ids)}
 
+    if phase == 'quick':
+        return _run_quick(subject, st, ids, cfg)
+
     if phase == 'submit':
         rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(list(ids) or [-1])).order_by(MockJAMBQuestion.id).all()
         send = [q for q in rows if not answer_ai.skip_reason(q)]
@@ -440,6 +451,69 @@ def run_job(job, subject_id=None, ids=(), phase='submit', batch_id=None, attempt
         st[k] = st.get(k, 0) + v
     st.update(stage='done', message=summary(st))
     _save(subject_id, st)
+    return {'phase': 'done', **res}
+
+
+def _ask_one(cfg, params):
+    """One question straight to Claude (same request as in a batch)."""
+    import anthropic
+    p = dict(params)
+    kw = {}
+    if 'output_config' in p:
+        kw['extra_body'] = {'output_config': p.pop('output_config')}
+    client = anthropic.Anthropic(api_key=cfg['key'], timeout=300, max_retries=2)
+    msg = client.messages.create(**p, **kw)
+    if getattr(msg, 'stop_reason', '') == 'refusal':
+        return None
+    return parse(''.join(getattr(b, 'text', '') or '' for b in (msg.content or [])))
+
+
+def _run_quick(subject, st, ids, cfg):
+    """A small run: each question straight to Claude, a few at a time, saving
+    as they come back. Stop is honoured between questions."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    from models import db, MockJAMBQuestion
+    from utils import answer_ai
+    from utils.answer_ai_batch import _body
+    sid = subject.id
+    rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(list(ids) or [-1])).order_by(MockJAMBQuestion.id).all()
+    send = [q for q in rows if not answer_ai.skip_reason(q)]
+    if not send:
+        st.update(stage='done', message='Nothing to rewrite.')
+        _save(sid, st)
+        return {'phase': 'done'}
+    reqs = {int(r['custom_id'][1:]): r['params'] for r in build_requests(send, subject.name, _body(send), cfg['model'])}
+    by_id = {q.id: q for q in send}
+    st.update(stage='writing', done=0, batch_total=len(send),
+              message=f'Claude is working through {len(send)} question(s) now; usually a few minutes.')
+    _save(sid, st)
+    res = {'rewritten': 0, 'not_calc': 0, 'reported': 0, 'left': 0, 'failed': 0}
+    errors = []
+    with ThreadPoolExecutor(max_workers=_QUICK_WORKERS) as pool:
+        futs = {pool.submit(_ask_one, cfg, p): qid for qid, p in reqs.items()}
+        for fut in as_completed(futs):
+            qid = futs[fut]
+            try:
+                reply = fut.result()
+            except Exception as exc:
+                reply = None
+                errors.append(exc)
+                logging.getLogger(__name__).warning('calc explanation request failed: %s', type(exc).__name__)
+            now = state(sid) or {}
+            if now.get('stage') == 'cancelled':
+                for f in futs:
+                    f.cancel()
+                db.session.commit()
+                return {'phase': 'cancelled', **res}
+            apply([by_id[qid]], {qid: reply} if reply else {}, res)
+            db.session.commit()
+            st.update(done=st.get('done', 0) + 1, **res)
+            _save(sid, st)
+    if errors and len(errors) == len(send):
+        st.update(stage='failed', message=answer_ai._friendly(errors[0]))
+    else:
+        st.update(stage='done', message=summary(st))
+    _save(sid, st)
     return {'phase': 'done', **res}
 
 
