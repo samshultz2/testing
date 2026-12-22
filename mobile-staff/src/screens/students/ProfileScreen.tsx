@@ -1,6 +1,7 @@
 // One student's profile, laid out like the website: header with quick
 // actions, quick facts, then Overview / Exams / Records / Contacts tabs with
 // the discipline and sick-bay forms, sibling contact copying and history.
+import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useState } from 'react';
 import { Linking, Pressable, TextInput, View } from 'react-native';
 import { api } from '../../api';
@@ -118,57 +119,58 @@ export default function StudentProfileScreen({ route, navigation }: any) {
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
       <Screen refreshing={loading} onRefresh={load}>
-        {/* Header */}
-        <View style={[s.card, { padding: 0, overflow: 'hidden', marginBottom: 12 }]}>
-          <View style={{ height: 64, backgroundColor: C.brand }} />
-          <View style={{ alignItems: 'center', marginTop: -44, paddingHorizontal: 16, paddingBottom: 16 }}>
-            <View style={{ borderWidth: 4, borderColor: tbd('#fff'), borderRadius: 24 }}>
-              <StudentPhoto id={st.id} photo={st.photo_url} name={st.full_name} gender={st.gender} size={84} radius={20} />
-            </View>
-            <Text style={{ fontFamily: F.head, fontSize: 21, color: C.ink, marginTop: 8, textAlign: 'center' }} selectable>{st.full_name}</Text>
-            <Text style={{ color: C.muted, marginTop: 2 }} selectable>{[st.student_id, curClass].filter(Boolean).join('  ·  ')}</Text>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 10 }}>
-              {st.is_graduated ? <Chip text={`Graduate${st.graduated_on ? ' · ' + st.graduated_on : ''}`} icon="school" tint="amber" /> : null}
-              {st.gender ? <Chip text={st.gender} icon={st.gender === 'Male' ? 'male' : 'female'} tint={st.gender === 'Male' ? 'sky' : 'rose'} /> : null}
-              {st.age != null ? <Chip text={`${st.age} yrs`} icon="gift-outline" /> : null}
-              {st.stream ? <Chip text={st.stream} icon="cube-outline" /> : null}
-              {st.house ? <Chip text={st.house} icon="flag-outline" /> : null}
-              {st.boarding_status ? <Chip text={st.boarding_status} icon="bed-outline" /> : null}
-            </View>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-around', alignSelf: 'stretch', marginTop: 10 }}>
-              {primary?.phone_number
-                ? <Quick icon="call" label="Call" onPress={() => ring(primary)} tone="green" />
-                : <Quick icon="people-outline" label="Contacts" onPress={() => setTab('contacts')} />}
-              <Quick icon="document-text-outline" label="Report" onPress={() => openUrl(navigation, urls.report_card, 'Report card')} />
-              <Quick icon="bar-chart-outline" label="Exams" onPress={() => setTab('exams')} />
-              {canEdit ? <Quick icon="create-outline" label="Edit" onPress={() => navigation.push('StudentForm', { url: urls.edit })} /> : null}
-              <View style={{ alignItems: 'center' }}>
-                <ActionMenu title="More" items={[
-                  urls.id_card && { icon: 'card-outline', label: 'ID card (PDF)', onPress: () => download(urls.id_card, 'ID card') },
-                  urls.exam_report && { icon: 'document-outline', label: 'Exam report', onPress: () => openUrl(navigation, urls.exam_report, 'Exam report') },
-                  urls.predictions && { icon: 'trending-up-outline', label: 'Predictions', onPress: () => openUrl(navigation, urls.predictions, 'Predictions') },
-                  att?.url && { icon: 'calendar-outline', label: 'Attendance record', onPress: () => openUrl(navigation, att.url, 'Attendance') },
-                  canEdit && urls.graduate && { icon: st.is_graduated ? 'arrow-undo-outline' : 'school-outline', label: st.is_graduated ? 'Undo graduation' : 'Mark as graduate', onPress: graduate },
-                ]} />
-                <Text style={{ fontSize: 12, color: C.muted, marginTop: 4 }}>More</Text>
-              </View>
-            </View>
+        {/* Header: soft wash, round photo, name, then a row of action buttons */}
+        <LinearGradient colors={[tbg('#e8e6ff'), C.bg]} style={{ marginHorizontal: -16, marginTop: -16, paddingTop: 22, paddingHorizontal: 16, alignItems: 'center' }}>
+          <View style={{ padding: 4, borderRadius: 60, backgroundColor: C.card, ...LIFT }}>
+            <StudentPhoto id={st.id} photo={st.photo_url} name={st.full_name} gender={st.gender} size={96} />
+          </View>
+          <Text style={{ fontFamily: F.head, fontSize: 23, color: C.ink, marginTop: 12, textAlign: 'center', letterSpacing: -0.3 }} selectable>{st.full_name}</Text>
+          <Text style={{ color: C.muted, marginTop: 3, fontSize: 14 }} selectable>{[curClass || 'No class', st.student_id].filter(Boolean).join('  ·  ')}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 10 }}>
+            {st.is_graduated ? <Chip text={`Graduate${st.graduated_on ? ' · ' + st.graduated_on : ''}`} icon="school" tint="amber" /> : null}
+            {st.gender ? <Chip text={st.gender} icon={st.gender === 'Male' ? 'male' : 'female'} tint={st.gender === 'Male' ? 'sky' : 'rose'} /> : null}
+            {st.age != null ? <Chip text={`${st.age} yrs`} icon="gift-outline" /> : null}
+            {st.stream ? <Chip text={st.stream} icon="cube-outline" /> : null}
+            {st.house ? <Chip text={st.house} icon="flag-outline" /> : null}
+            {st.boarding_status ? <Chip text={st.boarding_status} icon="bed-outline" /> : null}
+          </View>
+        </LinearGradient>
+        <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 10, marginTop: 14, marginBottom: 16 }}>
+          {primary?.phone_number
+            ? <Quick icon="call" label="Call" onPress={() => ring(primary)} tone="green" />
+            : <Quick icon="people-outline" label="Contacts" onPress={() => setTab('contacts')} />}
+          <Quick icon="document-text-outline" label="Report" onPress={() => openUrl(navigation, urls.report_card, 'Report card')} />
+          <Quick icon="bar-chart-outline" label="Exams" onPress={() => setTab('exams')} />
+          {canEdit ? <Quick icon="create-outline" label="Edit" onPress={() => navigation.push('StudentForm', { url: urls.edit })} /> : null}
+          <View style={{ alignItems: 'center', width: 62 }}>
+            <ActionMenu title="More" buttonStyle={{ width: 54, height: 54, borderRadius: 18, ...LIFT }} items={[
+                urls.id_card && { icon: 'card-outline', label: 'ID card (PDF)', onPress: () => download(urls.id_card, 'ID card') },
+                urls.exam_report && { icon: 'document-outline', label: 'Exam report', onPress: () => openUrl(navigation, urls.exam_report, 'Exam report') },
+                urls.predictions && { icon: 'trending-up-outline', label: 'Predictions', onPress: () => openUrl(navigation, urls.predictions, 'Predictions') },
+                att?.url && { icon: 'calendar-outline', label: 'Attendance record', onPress: () => openUrl(navigation, att.url, 'Attendance') },
+                canEdit && urls.graduate && { icon: st.is_graduated ? 'arrow-undo-outline' : 'school-outline', label: st.is_graduated ? 'Undo graduation' : 'Mark as graduate', onPress: graduate },
+              ]} />
+            <Text style={{ fontSize: 12, color: C.muted, marginTop: 6, fontFamily: F.medium }}>More</Text>
           </View>
         </View>
         {msg ? <Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /> : null}
         {d.offline && !(d._early && loading) ? <Banner tone="info" text={d.basic ? 'No connection: showing the basics saved on this phone. Open this profile once online to keep all of it.'
           : `No connection: showing the copy saved on this phone ${new Date(d.offline_at).toLocaleDateString()}. Changes need the internet.`} /> : null}
 
-        {/* Quick facts */}
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
-          {stats.map((t, i) => (
-            <Pressable key={i} onPress={t.go} style={[s.card, { width: stats.length % 2 && i === stats.length - 1 ? '100%' : '48.5%', padding: 13, marginBottom: 10 }]}>
-              <Text style={{ fontSize: 12.5, color: C.muted }}>{t.label}</Text>
-              <Text style={{ fontFamily: F.head, fontSize: 21, color: tfg(t.tone || C.ink), marginTop: 2 }}>{t.value}</Text>
-              <Text style={{ fontSize: 12, color: C.muted }} numberOfLines={1}>{t.sub}</Text>
+        {/* Quick facts: one strip, tap a number to jump to it */}
+        <View style={[s.card, { flexDirection: 'row', padding: 0, paddingVertical: 14, marginBottom: 14 }]}>
+          {stats.slice(0, 4).map((t, i) => (
+            <Pressable key={i} onPress={t.go} accessibilityLabel={`${t.label}: ${t.value}, ${t.sub}`}
+              style={{ flex: 1, alignItems: 'center', paddingHorizontal: 4, borderLeftWidth: i ? 1 : 0, borderLeftColor: C.line }}>
+              <Text style={{ fontFamily: F.head, fontSize: 20, color: tfg(t.tone || C.ink) }} numberOfLines={1}>{t.value}</Text>
+              <Text style={{ fontSize: 12, color: C.muted, marginTop: 2, fontFamily: F.medium }} numberOfLines={1}>{t.label}</Text>
             </Pressable>
           ))}
         </View>
+        {stats.length > 4 ? (
+          <Text style={{ color: C.muted, fontSize: 12.5, textAlign: 'center', marginTop: -6, marginBottom: 12 }}>
+            {stats.slice(4).map((t) => `${t.label}: ${t.value}${t.sub ? ' ' + t.sub : ''}`).join('  ·  ')}</Text>
+        ) : null}
 
         <Seg value={tab} onChange={setTab} options={[
           { value: 'overview', label: 'Overview' }, { value: 'exams', label: 'Exams' },
@@ -403,13 +405,15 @@ export default function StudentProfileScreen({ route, navigation }: any) {
 /** 0803… → 234803… for WhatsApp links. */
 export const waNumber = (p: string) => { const n = String(p).replace(/\D/g, ''); return n.startsWith('0') ? '234' + n.slice(1) : n; };
 
+const LIFT = { shadowColor: '#1e1b4b', shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 4 }, elevation: 2 };
 function Quick({ icon, label, onPress, tone }: { icon: IconName; label: string; onPress: () => void; tone?: 'green' }) {
+  const green = tone === 'green';
   return (
-    <Pressable onPress={onPress} accessibilityLabel={label} style={{ alignItems: 'center', minWidth: 54 }}>
-      <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: tbg(tone === 'green' ? '#dcfce7' : '#eef2ff'), alignItems: 'center', justifyContent: 'center' }}>
-        <Icon name={icon} size={20} color={tfg(tone === 'green' ? '#15803d' : C.brand)} />
+    <Pressable onPress={onPress} accessibilityLabel={label} style={({ pressed }) => [{ alignItems: 'center', width: 62 }, pressed && { opacity: 0.7 }]}>
+      <View style={{ width: 54, height: 54, borderRadius: 18, backgroundColor: green ? tbg('#16a34a') : C.card, alignItems: 'center', justifyContent: 'center', ...LIFT }}>
+        <Icon name={icon} size={22} color={green ? '#fff' : C.brand} />
       </View>
-      <Text style={{ fontSize: 12, color: C.muted, marginTop: 4 }}>{label}</Text>
+      <Text style={{ fontSize: 12, color: C.muted, marginTop: 6, fontFamily: F.medium }}>{label}</Text>
     </Pressable>
   );
 }

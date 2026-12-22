@@ -47,37 +47,40 @@ export function Chip({ text, icon, tint = 'slate', onPress, onClose }:
   );
 }
 
-/** Label above a value; long-press copies the value. */
+/** A label and its value on one line (long values drop below); long-press copies the value. */
 export function InfoLine({ label, value, copy = true, children }:
   { label: string; value?: any; copy?: boolean; children?: React.ReactNode }) {
   const [done, setDone] = useState(false);
   const has = value !== null && value !== undefined && value !== '';
   const text = has ? String(value) : 'Not set';
+  const stack = !!children || text.length > 26;
   return (
     <Pressable disabled={!copy || !has} onLongPress={async () => { await Clipboard.setStringAsync(text); setDone(true); setTimeout(() => setDone(false), 1200); }}
-      style={{ paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9') }}>
-      <Text style={{ fontSize: 12.5, color: C.muted }}>{label}{done ? '  · Copied' : ''}</Text>
-      {children || <Text style={{ fontSize: 15, color: tfg(has ? C.ink : C.faint), marginTop: 2 }} selectable>{text}</Text>}
+      style={{ paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: tbd('#f1f5f9'), flexDirection: stack ? 'column' : 'row', alignItems: stack ? 'stretch' : 'center' }}>
+      <Text style={{ fontSize: 14, color: C.muted, flex: stack ? undefined : 1, marginRight: 12 }}>{label}{done ? '  · Copied' : ''}</Text>
+      {children || <Text style={{ fontSize: 15, color: tfg(has ? C.ink : C.faint), fontFamily: has ? F.medium : F.regular, marginTop: stack ? 3 : 0, textAlign: stack ? 'left' : 'right', flexShrink: 1 }} selectable>{text}</Text>}
     </Pressable>
   );
 }
 
-/** A white card with an icon heading and an optional action on the right. */
+/** A card with an icon heading and an optional action on the right. */
 export function Block({ icon, title, count, action, onAction, children }:
   { icon: IconName; title: string; count?: number; action?: string; onAction?: () => void; children: React.ReactNode }) {
   return (
-    <View style={[s.card, { marginBottom: 12 }]}>
+    <View style={[s.card, { marginBottom: 12, paddingTop: 16 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>
-        <Icon name={icon} size={18} color={C.brand} style={{ marginRight: 8 }} />
-        <Text style={{ flex: 1, fontFamily: F.head, fontSize: 16, color: C.ink }}>{title}
-          {count ? <Text style={{ color: C.muted, fontSize: 14 }}>  {count}</Text> : null}</Text>
+        <View style={{ width: 30, height: 30, borderRadius: 10, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
+          <Icon name={icon} size={16} color={C.brand} />
+        </View>
+        <Text style={{ flex: 1, fontFamily: F.headSemi, fontSize: 16, color: C.ink }}>{title}
+          {count ? <Text style={{ color: C.faint, fontSize: 14 }}>  {count}</Text> : null}</Text>
         {action && onAction ? (
-          <Pressable onPress={onAction} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text style={{ color: C.brand, fontWeight: '700' }}>{action}</Text>
+          <Pressable onPress={onAction} hitSlop={8} style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 99, backgroundColor: C.soft }}>
+            <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: 13 }}>{action}</Text>
           </Pressable>
         ) : null}
       </View>
-      {children}
+      <View style={{ marginBottom: -1, overflow: 'hidden' }}>{children}</View>
     </View>
   );
 }

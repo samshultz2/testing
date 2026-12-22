@@ -25,6 +25,8 @@ const BLANK = { search: '', class_id: '', arm_id: '', gender: '', religion: '', 
 type Q = typeof BLANK;
 const FILTER_KEYS = ['class_id', 'arm_id', 'gender', 'religion', 'stream', 'house', 'boarding', 'profile', 'subject'] as const;
 const PER_PAGE = 30;
+/** A barely-there lift for borderless surfaces. */
+const SOFT = { shadowColor: '#0f172a', shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 2 }, elevation: 1 };
 const savedAgo = (at: number) => { const m = Math.round((Date.now() - at) / 60000); return m < 2 ? 'just now' : m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
 
 function profileLabel(filters: any, key: string) {
@@ -172,20 +174,20 @@ export default function StudentsListScreen({ navigation, route }: any) {
   };
   const [naming, setNaming] = useState<string | null>(null);
 
-  const tone = (on: boolean) => ({ backgroundColor: on ? C.brand : C.card, borderColor: on ? C.brand : C.line });
+  const tone = (on: boolean) => ({ backgroundColor: on ? C.brand : C.card });
   const classList: any[] = filters.classes || [];
   const header = (
     <View style={{ paddingHorizontal: 16, paddingTop: 12 }} onLayout={(e) => { headH.current = e.nativeEvent.layout.height; }}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', height: 50, borderRadius: 16, paddingHorizontal: 14,
-          backgroundColor: C.card, borderWidth: 1, borderColor: C.line }}>
+        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', height: 48, borderRadius: 14, paddingHorizontal: 14,
+          backgroundColor: C.card, ...SOFT }}>
           <Icon name="search" size={18} color={C.faint} style={{ marginRight: 10 }} />
           <TextInput value={text} onChangeText={setText} placeholder="Name, ID, parent phone or NIN" placeholderTextColor={C.faint}
             style={{ flex: 1, fontSize: 15.5, color: C.ink, fontFamily: F.regular, paddingVertical: 0 }} autoCorrect={false} returnKeyType="search" accessibilityLabel="Search students" />
           {text ? <Pressable onPress={() => setText('')} hitSlop={10} accessibilityLabel="Clear search"><Icon name="close-circle" size={18} color={C.faint} /></Pressable> : null}
         </View>
         <Pressable onPress={() => setFiltersOpen(true)} accessibilityLabel="Filters and sort"
-          style={[{ width: 50, height: 50, borderRadius: 16, marginLeft: 8, borderWidth: 1, alignItems: 'center', justifyContent: 'center' }, tone(!!(chips.length || sorted))]}>
+          style={[{ width: 48, height: 48, borderRadius: 14, marginLeft: 8, alignItems: 'center', justifyContent: 'center', ...SOFT }, tone(!!(chips.length || sorted))]}>
           <Icon name="options-outline" size={22} color={chips.length || sorted ? '#fff' : C.ink} />
           {chips.length ? (
             <View style={{ position: 'absolute', top: -5, right: -5, minWidth: 20, height: 20, borderRadius: 10, backgroundColor: '#f59e0b',
@@ -203,8 +205,9 @@ export default function StudentsListScreen({ navigation, route }: any) {
             const on = String(query.class_id || '') === String(c.id);
             return (
               <Pressable key={String(c.id)} onPress={() => set({ class_id: on && c.id ? '' : String(c.id), arm_id: '' })} accessibilityRole="button"
-                accessibilityState={{ selected: on }} style={[{ height: 36, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, justifyContent: 'center' }, tone(on)]}>
-                <Text style={{ color: on ? '#fff' : C.ink, fontFamily: F.semi, fontSize: 13 }}>{c.name}</Text>
+                accessibilityState={{ selected: on }} style={{ height: 34, paddingHorizontal: 14, borderRadius: 999, justifyContent: 'center',
+                  backgroundColor: on ? C.ink : C.card }}>
+                <Text style={{ color: on ? C.bg : C.slate, fontFamily: on ? F.bold : F.medium, fontSize: 13 }}>{c.name}</Text>
               </Pressable>
             );
           })}
@@ -212,23 +215,16 @@ export default function StudentsListScreen({ navigation, route }: any) {
       ) : null}
 
       {d ? (
-        <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
-          {([['', d.total, d.total === 1 ? 'student' : 'students', 'people-outline', 'violet'],
-            ['Male', summary.male ?? '–', 'boys', 'male', 'sky'],
-            ['Female', summary.female ?? '–', 'girls', 'female', 'rose']] as [string, any, string, IconName, keyof typeof TINT][]).map(([g, n, l, ic, tint]) => {
-            const on = g ? query.gender === g : false;
+        <View style={{ flexDirection: 'row', marginTop: 14, padding: 4, borderRadius: 14, backgroundColor: tbg('#e4e8f0') }} accessibilityRole="tablist">
+          {([['', d.total, 'All'], ['Male', summary.male ?? '–', 'Boys'], ['Female', summary.female ?? '–', 'Girls']] as [string, any, string][]).map(([g, n, l]) => {
+            const on = (query.gender || '') === g;
             return (
-              <Pressable key={l} disabled={!g} onPress={() => set({ gender: on ? '' : g })} accessibilityRole={g ? 'button' : undefined}
-                accessibilityLabel={g ? `${n} ${l}. ${on ? 'Show everyone' : `Show only ${l}`}` : `${n} ${l}`}
-                style={{ flex: 1, flexDirection: 'row', alignItems: 'center', padding: 10, borderRadius: 16, borderWidth: 1,
-                  backgroundColor: on ? tbg(TINT[tint][0]) : C.card, borderColor: on ? tfg(TINT[tint][1]) : C.line }}>
-                <View style={{ width: 30, height: 30, borderRadius: 10, backgroundColor: tbg(TINT[tint][0]), alignItems: 'center', justifyContent: 'center', marginRight: 8 }}>
-                  <Icon name={ic} size={16} color={tfg(TINT[tint][1])} />
-                </View>
-                <View style={{ flexShrink: 1 }}>
-                  <Text style={{ color: C.ink, fontFamily: F.head, fontSize: 17 }} numberOfLines={1}>{n}</Text>
-                  <Text style={{ color: C.muted, fontSize: 11.5 }} numberOfLines={1}>{l}</Text>
-                </View>
+              <Pressable key={l} onPress={() => set({ gender: g })} accessibilityRole="tab" accessibilityState={{ selected: on }}
+                accessibilityLabel={`${l}: ${n}`}
+                style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', height: 36, borderRadius: 10,
+                  backgroundColor: on ? C.card : 'transparent', ...(on ? SOFT : null) }}>
+                <Text style={{ color: on ? C.ink : C.muted, fontFamily: on ? F.bold : F.medium, fontSize: 13.5 }}>{l}</Text>
+                <Text style={{ color: on ? C.brand : C.faint, fontFamily: F.bold, fontSize: 13.5, marginLeft: 6 }}>{n}</Text>
               </Pressable>
             );
           })}
@@ -252,9 +248,9 @@ export default function StudentsListScreen({ navigation, route }: any) {
       {error && d ? <View style={{ marginTop: 10 }}><Banner tone="error" text={error} /></View> : null}
       {d?.offline ? <View style={{ marginTop: 10 }}><Banner tone="info" text={`No connection: showing the list saved on this phone${d.at ? ' ' + savedAgo(d.at) : ''}. Changes need the internet.`} /></View> : null}
       {d ? (
-        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 16, marginBottom: 8, paddingHorizontal: 2 }}>
-          <Text style={{ flex: 1, color: C.muted, fontFamily: F.semi, fontSize: 12, letterSpacing: 0.6 }} numberOfLines={1}>
-            {(hasFilters ? 'MATCHING · ' : '') + sortLabel.toUpperCase()}
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 18, marginBottom: 6, paddingHorizontal: 4 }}>
+          <Text style={{ flex: 1, color: C.muted, fontFamily: F.medium, fontSize: 13 }} numberOfLines={1}>
+            {(hasFilters ? `${d.total} matching · ` : '') + sortLabel}
           </Text>
           {selecting ? (
             <Pressable onPress={() => setSel((x) => {
@@ -310,49 +306,50 @@ export default function StudentsListScreen({ navigation, route }: any) {
     if (i >= 0) setTimeout(() => scrollTo(i), 60);
   };
 
+  // Rows sit in one rounded card per letter, divided by hairlines.
   const renderRow = ({ item: st, index }: any) => {
     const on = sel.has(st.id);
-    const head = nameCol && (index === 0 || letterOf(rows[index - 1]) !== letterOf(st)) ? letterOf(st) : '';
-    const extra = [st.age != null ? `${st.age} yrs` : '', st.stream, st.religion].filter(Boolean);
-    const ring = st.gender === 'Female' ? '#f472b6' : st.gender === 'Male' ? '#60a5fa' : C.line;
+    const first = index === 0 || letterOf(rows[index - 1]) !== letterOf(st);
+    const last = index === rows.length - 1 || letterOf(rows[index + 1]) !== letterOf(st);
+    const head = nameCol && first ? letterOf(st) : '';
+    const sub = [st.current_class || 'No class', st.student_id].filter(Boolean).join('  ·  ');
+    const extra = [st.age != null ? `${st.age} yrs` : '', st.stream, st.religion].filter(Boolean).join('  ·  ');
+    const R = 18;
     return (
-      <View>
+      <View style={{ marginLeft: 16, marginRight: showRail ? 34 : 16 }}>
       {head ? (
-        <Text style={{ marginHorizontal: 20, marginTop: index === 0 ? 0 : 8, marginBottom: 6, color: C.brand, fontFamily: F.head, fontSize: 15, letterSpacing: 0.5 }}
+        <Text style={{ marginLeft: 6, marginTop: index === 0 ? 4 : 16, marginBottom: 6, color: C.muted, fontFamily: F.bold, fontSize: 12.5, letterSpacing: 1 }}
           accessibilityRole="header">{head}</Text>
       ) : null}
+      <View style={[{ backgroundColor: on ? C.soft : C.card, overflow: 'hidden' },
+        first && { borderTopLeftRadius: R, borderTopRightRadius: R }, last && { borderBottomLeftRadius: R, borderBottomRightRadius: R },
+        first && !nameCol && index === 0 && { marginTop: 4 }]}>
       <Pressable onPress={() => (selecting ? toggle(st.id) : navigation.push('Student', { id: st.id, name: st.name }))}
         onLongPress={() => { haptic.press(); setSelecting(true); toggle(st.id); }} delayLongPress={500}
+        android_ripple={{ color: 'rgba(79,70,229,0.10)' }}
         accessibilityRole="button" accessibilityLabel={`${st.name}, ${st.current_class || 'not in a class'}`}
-        style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', marginLeft: 16, marginRight: showRail ? 34 : 16, marginBottom: 8, padding: 12, borderRadius: 20,
-          backgroundColor: on ? C.soft : C.card, borderWidth: 1, borderColor: on ? C.brand : C.line }, pressed && { opacity: 0.75 }]}>
+        style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingLeft: 14, paddingRight: 8, paddingVertical: 11 },
+          pressed && { backgroundColor: tbg('#f5f6fb') }]}>
         {selecting ? <Icon name={on ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
-        <View style={{ padding: 2, borderRadius: 30, borderWidth: 2, borderColor: ring }}>
-          <StudentPhoto id={st.id} photo={st.photo_url} name={st.name} gender={st.gender} size={48} />
-        </View>
+        <StudentPhoto id={st.id} photo={st.photo_url} name={st.name} gender={st.gender} size={44} />
         <View style={{ flex: 1, marginLeft: 12, minWidth: 0 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15.5, flexShrink: 1 }} numberOfLines={1}>{st.name}</Text>
-            {st.medical ? <Icon name="medkit" size={14} color={tfg('#e11d48')} style={{ marginLeft: 6 }} /> : null}
-            {st.is_graduated ? <Icon name="school" size={14} color={C.violet} style={{ marginLeft: 6 }} /> : null}
+            <Text style={{ fontFamily: F.semi, color: C.ink, fontSize: 15.5, flexShrink: 1 }} numberOfLines={1}>{st.name}</Text>
+            {st.medical ? <Icon name="medkit" size={13} color={tfg('#e11d48')} style={{ marginLeft: 6 }} /> : null}
+            {st.is_graduated ? <Icon name="school" size={13} color={C.violet} style={{ marginLeft: 6 }} /> : null}
           </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
-            {st.current_class ? (
-              <View style={{ backgroundColor: C.soft, borderRadius: 7, paddingHorizontal: 7, paddingVertical: 2, marginRight: 6, flexShrink: 1 }}>
-                <Text style={{ color: C.brand, fontFamily: F.semi, fontSize: 11.5 }} numberOfLines={1}>{st.current_class}</Text>
-              </View>
-            ) : <Text style={{ color: C.faint, fontSize: 12, marginRight: 6 }}>No class</Text>}
-            <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={1}>{st.student_id}</Text>
-          </View>
-          {extra.length ? <Text style={{ color: C.faint, fontSize: 12, marginTop: 3 }} numberOfLines={1}>{extra.join('  ·  ')}</Text> : null}
+          <Text style={{ color: st.current_class ? C.muted : C.faint, fontSize: 13, marginTop: 2 }} numberOfLines={1}>{sub}</Text>
+          {extra ? <Text style={{ color: C.faint, fontSize: 12, marginTop: 1 }} numberOfLines={1}>{extra}</Text> : null}
         </View>
         {!selecting && (canEdit || canDelete) ? (
           <Pressable onPress={() => setRowFor(st)} hitSlop={10} accessibilityLabel={`More for ${st.name}`}
-            style={{ width: 34, height: 34, borderRadius: 12, alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="ellipsis-horizontal" size={18} color={C.faint} />
+            style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="ellipsis-vertical" size={17} color={C.faint} />
           </Pressable>
-        ) : !selecting ? <Icon name="chevron-forward" size={16} color={C.faint} /> : null}
+        ) : !selecting ? <Icon name="chevron-forward" size={16} color={C.faint} style={{ marginRight: 6 }} /> : null}
       </Pressable>
+      {!last ? <View style={{ height: 1, backgroundColor: C.line, marginLeft: selecting ? 104 : 70, opacity: 0.7 }} /> : null}
+      </View>
       </View>
     );
   };

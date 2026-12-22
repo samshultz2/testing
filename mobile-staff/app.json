@@ -18,14 +18,15 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0B0B16"
     },
     "android": {
       "package": "com.edusyncra.staff",
       "versionCode": 9,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#1E1B4B"
+        "backgroundImage": "./assets/adaptive-bg.png",
+        "backgroundColor": "#0B0B16"
       },
       "edgeToEdgeEnabled": true,
       "allowBackup": false,
@@ -81,7 +82,7 @@
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#4f46e5"
+          "color": "#6D5DFC"
         }
       ],
       "expo-quick-actions",

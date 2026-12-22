@@ -116,13 +116,14 @@ export function Search({ value, onChange, placeholder = 'Search', scan }: { valu
 /** Segmented control (two to four options). */
 export function Seg({ options, value, onChange }: { options: { value: any; label: string; count?: number }[]; value: any; onChange: (v: any) => void }) {
   return (
-    <View style={{ flexDirection: 'row', backgroundColor: tbg('#e2e8f0'), borderRadius: 14, padding: 4, marginBottom: 12 }}>
+    <View style={{ flexDirection: 'row', backgroundColor: tbg('#e4e8f0'), borderRadius: 14, padding: 4, marginBottom: 12 }}>
       {options.map((o) => {
         const on = o.value === value;
         return (
           <Pressable key={String(o.value)} onPress={() => onChange(o.value)} accessibilityRole="button" accessibilityState={{ selected: on }}
-            style={{ flex: 1, alignItems: 'center', paddingVertical: 9, borderRadius: 11, backgroundColor: tbg(on ? '#fff' : 'transparent') }}>
-            <Text style={{ fontWeight: '700', fontSize: 13.5, color: tfg(on ? C.brand : C.slate) }} numberOfLines={1}>
+            style={[{ flex: 1, alignItems: 'center', paddingVertical: 9, borderRadius: 11, backgroundColor: on ? C.card : 'transparent' },
+              on && { shadowColor: '#0f172a', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 1 }]}>
+            <Text style={{ fontFamily: on ? F.bold : F.medium, fontSize: 13.5, color: on ? C.ink : C.muted }} numberOfLines={1}>
               {o.label}{o.count !== undefined ? ` ${o.count}` : ''}</Text>
           </Pressable>
         );
@@ -214,14 +215,15 @@ export function useNotice() {
 export type MenuItem = { icon: IconName; label: string; onPress: () => void; danger?: boolean } | { heading: string } | false | null | undefined;
 
 /** "⋯" button that opens a sheet of actions (headings group them). */
-export function ActionMenu({ items, title = 'Actions' }: { items: MenuItem[]; title?: string }) {
+export function ActionMenu({ items, title = 'Actions', buttonStyle }: { items: MenuItem[]; title?: string; buttonStyle?: any }) {
   const [open, setOpen] = useState(false);
   const list = items.filter(Boolean) as any[];
   if (!list.some((x) => !x.heading)) return null;
   return (
     <>
       <Pressable onPress={() => setOpen(true)} hitSlop={8} accessibilityLabel={title}
-        style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: tbg('#fff'), alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: C.line }}>
+        style={[{ width: 40, height: 40, borderRadius: 12, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center',
+          shadowColor: '#0f172a', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 1 }, buttonStyle]}>
         <Icon name="ellipsis-horizontal" size={20} color={C.slate} />
       </Pressable>
       <Sheet open={open} title={title} onClose={() => setOpen(false)}>
