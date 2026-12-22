@@ -123,6 +123,7 @@ export default function StudyScreen({ navigation }: any) {
       </Grid>
 
       <Section title="Subjects" />
+      {d.jamb_focus ? <P muted style={{ marginTop: -4, marginBottom: 8, fontSize: 13 }}>Just your JAMB subjects until JAMB is over. The other subjects come back after the exam.</P> : null}
       <Group>
         {!d.subjects.length ? <Empty icon="library-outline" text="No past questions yet. Ask your school to add them." /> : null}
         {d.subjects.map((s: any, i: number) => (

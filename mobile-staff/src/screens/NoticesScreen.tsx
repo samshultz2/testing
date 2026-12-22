@@ -5,6 +5,7 @@ import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
 import { Button, C, Card, Choices, Empty, ErrorBox, Field, Icon, Loading, Pill, Screen, Text } from '../ui';
 import { tbg, tfg, tbd } from '../theme';
+import { kept } from '../offline/kept';
 
 const AUDIENCES = [
   { value: 'All', label: 'Everyone' }, { value: 'Staff', label: 'Staff' },
@@ -13,7 +14,7 @@ const AUDIENCES = [
 
 export default function NoticesScreen({ navigation }: any) {
   const { features } = useAuth();
-  const n = useLoad(() => api.web('notices'));
+  const n = useLoad(() => kept('notices', () => api.web('notices')));
   const [open, setOpen] = useState<number | null>(null);
   if (n.loading && !n.data) return <Loading page />;
   const items = n.data?.items || [];

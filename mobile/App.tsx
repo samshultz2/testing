@@ -63,7 +63,7 @@ const header = {
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 const icon = (name: string) => ({ color, focused }: { color: string; focused: boolean }) =>
   // Material-style pill behind the selected tab's icon.
-  <View style={{ paddingHorizontal: 16, paddingVertical: 3, borderRadius: 999,
+  <View style={{ width: 56, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center',
     backgroundColor: focused && /^#[0-9a-f]{6}$/i.test(color) ? color + '1f' : 'transparent' }}>
     <Ionicons name={(focused ? name : name + '-outline') as IconName} size={22} color={color} />
   </View>;
@@ -79,6 +79,7 @@ function MainTabs() {
       tabBarLabelStyle: { fontSize: 11.5, lineHeight: 15, fontFamily: F.semi, marginTop: 2 },
       tabBarStyle: { backgroundColor: '#fff', borderTopColor: C.line, height: 64 + insets.bottom },
       tabBarItemStyle: { paddingTop: 6 },
+      tabBarIconStyle: { width: 56, height: 30 },   // as big as the pill (Android squeezes the icon out of a smaller box)
       sceneStyle: { backgroundColor: C.bg },
     }}>
       <Tabs.Screen name="Home" component={HomeScreen} options={{ tabBarIcon: icon('home'), title: 'Home' }} />

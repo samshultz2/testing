@@ -4530,6 +4530,7 @@ def study_home():
                                sprint_ok=study.english_subject() is not None,
                                novel=study.novel_for_students(),
                                subjects=study.subjects_for(student), ov=study.overview(student),
+                               jamb_focus=study.jamb_focus(student),
                                daily_row=row, daily_subjects=dsubs,
                                daily_streak=study.daily_streak(student),
                                daily_size=(row.total if row else study.daily_per_subject() * len(dsubs)),

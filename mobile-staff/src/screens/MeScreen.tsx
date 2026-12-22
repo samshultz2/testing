@@ -12,12 +12,13 @@ import { useLoad } from '../useLoad';
 import { download } from '../site';
 import PhoneSettings from '../components/PhoneSettings';
 import { Avatar, Button, C, Card, ErrorBox, Group, Hero, HeroText, HeroTitle, naira, Pill, Row, Screen, Section, Text } from '../ui';
+import { kept } from '../offline/kept';
 
 const STATUS_TINT: Record<string, any> = { Present: 'green', Late: 'amber', Absent: 'rose', Leave: 'sky' };
 
 export default function MeScreen({ navigation }: any) {
   const { user, school, signOut, changeSchool, features } = useAuth();
-  const hr = useLoad(() => api.get('/staff/me/hr'));
+  const hr = useLoad(() => kept('me_hr', () => api.get('/staff/me/hr')));
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   const [err, setErr] = useState('');

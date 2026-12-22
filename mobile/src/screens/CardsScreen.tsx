@@ -16,7 +16,7 @@ export default function CardsScreen({ navigation, route }: any) {
     if (!local) return api.get('/study/cards');
     const list = await cardSet(local, 20);
     return { local: true, cards: list.map((x) => ({ id: x.id, front: x.html, options: x.options, correct: x.correct,
-      why: x.explain, topic: x.topic, image: x.image, box: 0 })) };
+      why: x.explain, why_ai: !!(x as any).explain_ai, topic: x.topic, image: x.image, box: 0 })) };
   });
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -40,6 +40,12 @@ export default function CardsScreen({ navigation, route }: any) {
     );
   }
   const c = cards[i];
+  // After answering: the explanation (marked when the AI wrote it), or the right answer when there is none yet.
+  const whyHtml = (x: any, pick: string | null) => {
+    const right = x.correct ? `<b>Answer: ${x.correct}</b>${pick && pick !== x.correct ? ` (you picked ${pick})` : pick ? ' ✓' : ''}` : '';
+    if (x.why) return `${right}<br><br><b>Why:</b> ${x.why}${x.why_ai ? '<br><i style="color:#64748b">Explanation written by AI. Check with your teacher if unsure.</i>' : ''}`;
+    return `${right}<br><br><span style="color:#64748b">No explanation has been added for this question yet.</span>`;
+  };
   const grade = async (knew: boolean) => {
     setTally((t) => ({ knew: t.knew + (knew ? 1 : 0), again: t.again + (knew ? 0 : 1) }));
     if (!data.local) { try { await api.post(`/study/cards/${c.id}`, { knew }); } catch { /* try again next time */ } }
@@ -50,7 +56,7 @@ export default function CardsScreen({ navigation, route }: any) {
     selected: picked, locked: flipped,
     options: hasOptions ? c.options.map(([L, h]: [string, string]) => ({ key: L, label: L, html: h,
       state: flipped ? (L === c.correct ? 'right' : L === picked ? 'wrong' : null) : null })) : [],
-    extra: flipped ? (hasOptions ? (c.why ? '<b>Why:</b> ' + c.why : '') : c.back) : '' };
+    extra: flipped ? (hasOptions ? whyHtml(c, picked) : c.back) : '' };
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <QuestionView base={baseUrl} local={!!data.local} q={front as any} onPick={(k) => { setPicked(k); setFlipped(true); }} />

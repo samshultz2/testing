@@ -74,6 +74,12 @@ def staff_offline_scores_meta():
     term = _term(request.args.get('term_id', type=int))
     if term is None:
         return jsonify(term=None, sheets=[], server_time=_ms(_now()))
+    from routes.api_v1.staff_offline import own_profile
+    prof = own_profile()
+    mine = set()
+    if prof is not None:            # subjects this person is assigned to teach: always kept offline
+        mine = {(x.class_arm_assignment_id, x.subject_id)
+                for x in prof.subject_assignments.filter_by(is_active=True).all()}
     sheets = []
     for a, cs, cols in _sheets(term):
         sheets.append({
@@ -81,6 +87,7 @@ def staff_offline_scores_meta():
             'class_name': a.display_name, 'subject': cs.subject.name,
             'columns': [{'id': at.id, 'name': at.name, 'max': mx} for at, mx in cols],
             'may_edit': bool(can_edit_existing_results(a.id, cs.subject_id)),
+            'mine': (a.id, cs.subject_id) in mine,
         })
     sheets.sort(key=lambda s: (s['class_name'], s['subject']))
     return jsonify(term={'id': term.id, 'name': term.full_name}, locked=bool(results_locked(term.id)),

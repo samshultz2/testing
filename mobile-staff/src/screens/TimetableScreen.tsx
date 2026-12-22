@@ -6,11 +6,12 @@ import { Select } from '../kit';
 import { C, Card, Empty, ErrorBox, Icon, Loading, Screen, Text } from '../ui';
 import { DayAgenda } from './admin/ClassTimetableScreens';
 import { tbg, tfg, tbd } from '../theme';
+import { kept } from '../offline/kept';
 
 /** My timetable: what I teach now / next, lessons per day, and the week a day at a time. */
 export default function TimetableScreen({ navigation }: any) {
   const [term, setTerm] = useState<any>('');
-  const t = useLoad(() => api.web('timetable/mine', term ? { term_id: term } : {}), [term]);
+  const t = useLoad(() => kept('tt_mine' + (term ? '_' + term : ''), () => api.web('timetable/mine', term ? { term_id: term } : {})), [term]);
   if (t.loading && !t.data) return <Loading page />;
   if (t.error) return <Screen><ErrorBox message={t.error} onRetry={t.reload} /></Screen>;
   const d: any = t.data;

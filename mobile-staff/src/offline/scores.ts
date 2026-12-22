@@ -12,7 +12,7 @@ import type { Note } from './attendance';
 
 export type Column = { id: number; name: string; max: number };
 export type SheetInfo = { key: string; assignment_id: number; class_subject_id: number; class_name: string; subject: string;
-  columns: Column[]; may_edit: boolean };
+  columns: Column[]; may_edit: boolean; mine?: boolean };
 export type ScoreMeta = { term: { id: number; name: string } | null; locked: boolean; sheets: SheetInfo[];
   server_time: number; user_id: number; fetched_at: number };
 /** scores[student_id][assessment_type_id] = [score or null (cleared), edited ms] */
@@ -31,7 +31,7 @@ const emit = (p: Partial<ScoreStatus>) => { status = { ...status, ...p }; listen
 export function onScoreStatus(f: (s: ScoreStatus) => void) { listeners.add(f); f(status); return () => { listeners.delete(f); }; }
 export const scoreStatus = () => status;
 
-const K = { meta: 'sc_meta', pending: 'sc_pending', sync: 'sc_sync', keep: 'sc_keep', sheet: (k: string) => `sc_sheet_${k}` };
+const K = { meta: 'sc_meta', pending: 'sc_pending', sync: 'sc_sync', keep: 'sc_keep', dropped: 'sc_dropped', sheet: (k: string) => `sc_sheet_${k}` };
 export const sheetKey = (aid: number | string, csid: number | string) => `${aid}-${csid}`;
 const ckey = (c: ScoreChange) => `${c.assignment_id}|${c.class_subject_id}|${c.assessment_type_id}|${c.student_id}`;
 type Sync = { last_ok: number; notes: Note[] };
@@ -50,11 +50,15 @@ export async function initScores(uid: number) {
   emit({ ready: !!meta, sheets: meta ? (await offlineKeys(meta)).length : 0, pending: p.length, last_ok: s.last_ok, notes: s.notes });
 }
 
-async function offlineKeys(meta: ScoreMeta) {
+/** Sheets kept on the phone: subjects the person is assigned to teach always,
+ *  unless they turned one off; every sheet when there are only a few; plus any they chose. */
+export async function offlineKeys(meta: ScoreMeta) {
   const keep = await keptSheets();
+  const dropped = (await vault.get<string[]>(K.dropped)) || [];
   const all = meta.sheets.map((x) => x.key);
-  if (!keep) return all.length <= MAX_SHEETS_AUTO ? all : [];
-  return all.filter((k) => keep.includes(k));
+  const mine = meta.sheets.filter((x) => x.mine && !dropped.includes(x.key)).map((x) => x.key);
+  const chosen = keep ? all.filter((k) => keep.includes(k)) : all.length <= MAX_SHEETS_AUTO ? all : [];
+  return all.filter((k) => chosen.includes(k) || mine.includes(k));
 }
 
 export async function setSheetKept(k: string, on: boolean) {
@@ -62,6 +66,8 @@ export async function setSheetKept(k: string, on: boolean) {
   const cur = (await keptSheets()) || (meta ? await offlineKeys(meta) : []);
   const next = on ? [...new Set([...cur, k])] : cur.filter((x) => x !== k);
   await vault.set(K.keep, next);
+  const dropped = (await vault.get<string[]>(K.dropped)) || [];
+  await vault.set(K.dropped, on ? dropped.filter((x) => x !== k) : [...new Set([...dropped, k])]);
   if (!on && !(await pending()).some((c) => sheetKey(c.assignment_id, c.class_subject_id) === k)) await vault.del(K.sheet(k));
   if (on) await syncScores({ full: true }); else emit({ sheets: next.length });
 }
@@ -211,7 +217,7 @@ export async function clearScoreNotes() {
 export async function wipeScores() {
   const meta = await getScoreMeta();
   for (const x of meta?.sheets || []) await vault.del(K.sheet(x.key));
-  await Promise.all([vault.del(K.meta), vault.del(K.pending), vault.del(K.sync), vault.del(K.keep)]);
+  await Promise.all([vault.del(K.meta), vault.del(K.pending), vault.del(K.sync), vault.del(K.keep), vault.del(K.dropped)]);
   emit({ ready: false, sheets: 0, pending: 0, last_ok: 0, notes: [], error: '' });
 }
 

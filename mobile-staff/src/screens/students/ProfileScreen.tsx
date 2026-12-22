@@ -10,6 +10,7 @@ import { ActionMenu, Banner, Search, Seg, Select, Sheet } from '../../kit';
 import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Screen, Text } from '../../ui';
 import { DateParts, Block, Chip, InfoLine, StudentPhoto } from './common';
 import { tbg, tfg, tbd } from '../../theme';
+import { isOfflineErr, keepProfile, offlineProfile } from '../../offline/students';
 
 const ELIG: Record<string, [string, string]> = {
   ON_TRACK: ['#059669', 'checkmark-circle'], CLOSE: ['#d97706', 'contrast'], OFF_TRACK: ['#dc2626', 'warning'],
@@ -33,8 +34,16 @@ export default function StudentProfileScreen({ route, navigation }: any) {
   const [busy, setBusy] = useState(false);
   const load = async () => {
     setLoading(true); setError('');
-    try { const r = await api.site(`/api/students/${id}`); setD(r); navigation.setOptions({ title: r.student?.full_name || 'Student' }); }
-    catch (e: any) { setError(e?.message || 'Could not load this student.'); }
+    try {
+      const r = await api.site(`/api/students/${id}`);
+      setD(r); navigation.setOptions({ title: r.student?.full_name || 'Student' });
+      keepProfile(Number(id), r);
+    } catch (e: any) {
+      // No connection: the copy kept on the phone (or the basics from the list).
+      const local = isOfflineErr(e) ? await offlineProfile(Number(id)) : null;
+      if (local) { setD(local); navigation.setOptions({ title: local.student?.full_name || 'Student' }); }
+      else setError(e?.message || 'Could not load this student.');
+    }
     finally { setLoading(false); }
   };
   useEffect(() => { load(); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -113,6 +122,8 @@ export default function StudentProfileScreen({ route, navigation }: any) {
           </View>
         </View>
         {msg ? <Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /> : null}
+        {d.offline ? <Banner tone="info" text={d.basic ? 'No connection: showing the basics saved on this phone. Open this profile once online to keep all of it.'
+          : `No connection: showing the copy saved on this phone ${new Date(d.offline_at).toLocaleDateString()}. Changes need the internet.`} /> : null}
 
         {/* Quick facts */}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>

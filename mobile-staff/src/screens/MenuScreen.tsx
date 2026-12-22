@@ -11,9 +11,10 @@ import { tbg } from '../theme';
 import { haptic } from '../native';
 import { scanAnything } from '../scanActions';
 import { addRecent, ago, BuiltArea, buildAreas, findItem, getMenuPrefs, MenuData, onMenuPrefs, togglePin } from '../menuAreas';
+import { kept } from '../offline/kept';
 
 export function useMenu() {
-  const menu = useLoad(() => api.get<MenuData>('/staff/menu'));
+  const menu = useLoad(() => kept('menu', () => api.get<MenuData>('/staff/menu')));
   const areas = useMemo(() => buildAreas(menu.data), [menu.data]);
   return { menu, areas };
 }
@@ -48,7 +49,9 @@ export default function MenuScreen({ navigation }: any) {
   return (
     <Screen top refreshing={menu.loading} onRefresh={menu.reload}>
       <Text style={{ fontFamily: F.head, fontSize: 28, color: C.ink, letterSpacing: -0.3 }}>Menu</Text>
-      <Text style={{ color: C.muted, marginBottom: 14 }}>Everything your account can use</Text>
+      <Text style={{ color: C.muted, marginBottom: 14 }}>{(menu.data as any)?._kept
+        ? 'No connection: Students, registers and scores work offline; most other pages need the internet.'
+        : 'Everything your account can use'}</Text>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: C.line, borderRadius: 14,
         backgroundColor: tbg('#fff'), paddingHorizontal: 14, marginBottom: 16 }}>

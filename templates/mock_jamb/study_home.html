@@ -116,6 +116,7 @@
   </div>
 
   <h2 class="sa-h" id="subjects">Subjects</h2>
+  {% if jamb_focus %}<p class="sa-muted" style="margin:-.3rem 0 .6rem;font-size:.8rem">Just your JAMB subjects until JAMB is over. The other subjects come back after the exam.</p>{% endif %}
   {% set mine = subjects|selectattr('mine')|list %}{% set rest = subjects|rejectattr('mine')|list %}
   {% if subjects %}
   <div class="sa-list">

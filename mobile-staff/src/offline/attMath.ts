@@ -11,7 +11,7 @@ export type Week = { id: number; number: number; start: string; end: string };
 export type Holiday = { date: string; reason: string; type: string };
 export type Meta = {
   term: { id: number; name: string } | null; weeks: Week[]; holidays: Holiday[];
-  classes: { id: number; name: string }[]; threshold: number; critical: number; today: string;
+  classes: { id: number; name: string; mine?: boolean }[]; threshold: number; critical: number; today: string;
 };
 export type Student = { enrollment_id: number; student_id: string; name: string; gender: string };
 /** marks[enrollment_id][date] = [am 0/1, pm 0/1, edited ms] */

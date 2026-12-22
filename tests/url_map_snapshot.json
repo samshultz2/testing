@@ -822,6 +822,13 @@
 ]
 ],
 [
+"api_v1.staff_offline_students",
+"/api/v1/staff/offline/students",
+[
+"GET"
+]
+],
+[
 "api_v1.staff_password",
 "/api/v1/staff/password",
 [

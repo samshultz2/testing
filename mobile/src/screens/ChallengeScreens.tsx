@@ -31,11 +31,16 @@ export function ChallengesScreen({ navigation }: any) {
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
+  const [all, setAll] = useState(false);
   useEffect(() => navigation.addListener('focus', () => reload()), [navigation]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   const mates = (data.classmates as any[]).filter((m) => !q || m.name.toLowerCase().includes(q.toLowerCase()));
+  // a short list (the chosen classmate first); "Show all" or a search for more
+  const SHORT = 6;
+  const shown = all || q ? mates.slice(0, 60)
+    : [...mates.filter((m) => m.id === friend), ...mates.filter((m) => m.id !== friend)].slice(0, SHORT);
   const chosen = data.classmates.find((m: any) => m.id === friend);
   const groups: [string, any[]][] = [
     ['Your turn', data.challenges.filter((c: any) => c.status === 'your_turn')],
@@ -86,13 +91,15 @@ export function ChallengesScreen({ navigation }: any) {
               onChange={(v) => setSubject(Number(v))} />
             <Text style={{ fontWeight: '700', marginVertical: 6 }}>2. Pick a classmate{chosen ? `: ${chosen.name}` : ''}</Text>
             {data.classmates.length > 8 ? <Field label="Find a classmate" icon="search" value={q} onChangeText={setQ} autoCorrect={false} /> : null}
-            <View style={{ maxHeight: 280 }}>
-              {mates.slice(0, 40).map((m: any) => (
-                <Row key={m.id} icon={friend === m.id ? 'checkmark-circle' : 'person-outline'} tint={friend === m.id ? 'green' : 'slate'}
-                  title={m.name} onPress={() => setFriend(m.id)} />
-              ))}
-              {!mates.length ? <P muted>No classmate matches “{q}”.</P> : null}
-            </View>
+            {shown.map((m: any) => (
+              <Row key={m.id} icon={friend === m.id ? 'checkmark-circle' : 'person-outline'} tint={friend === m.id ? 'green' : 'slate'}
+                title={m.name} onPress={() => setFriend(m.id)} />
+            ))}
+            {!mates.length ? <P muted>No classmate matches “{q}”.</P> : null}
+            {!q && mates.length > SHORT ? (
+              <Button title={all ? 'Show fewer' : `Show all ${mates.length} classmates`} kind="soft"
+                onPress={() => setAll((x) => !x)} style={{ marginTop: 4 }} />
+            ) : null}
             {msg ? <P style={{ color: C.bad, marginTop: 6 }}>{msg}</P> : null}
             <Button title={chosen && subject ? `Challenge ${chosen.name}` : 'Challenge'} icon="flash" busy={busy}
               disabled={!friend || !subject} style={{ marginTop: 10 }} onPress={start} />

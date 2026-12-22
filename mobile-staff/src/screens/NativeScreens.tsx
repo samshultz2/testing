@@ -19,6 +19,8 @@ import { clearOutbox, discard, flush, Job, onOutbox, retry } from '../outbox';
 import { checkBell, openPath, setUnread } from '../push';
 import { openUrl } from '../site';
 import { tbg, tfg } from '../theme';
+import { kept } from '../offline/kept';
+import { isOfflineErr, localStudents } from '../offline/students';
 
 // ---------------------------------------------------------------- scanner
 const BARS: BarcodeType[] = ['ean13', 'ean8', 'upc_a', 'upc_e', 'code128', 'code39', 'code93', 'itf14', 'codabar'];
@@ -100,7 +102,7 @@ export function SearchScreen({ navigation, route }: any) {
   const menu = useRef<any[] | null>(null);
   const seq = useRef(0);
   useEffect(() => {
-    api.get('/staff/menu').then((m: any) => { menu.current = (m.sections || []).flatMap((s: any) => s.items.map((i: any) => ({ ...i, section: s.title }))); })
+    kept('menu', () => api.get('/staff/menu')).then((m: any) => { menu.current = (m.sections || []).flatMap((s: any) => s.items.map((i: any) => ({ ...i, section: s.title }))); })
       .catch(() => { menu.current = []; });
   }, []);
   const run = useCallback(async (text: string) => {
@@ -113,8 +115,11 @@ export function SearchScreen({ navigation, route }: any) {
       .map((i) => ({ key: 'm' + i.key, title: i.title, sub: i.section, icon: 'apps-outline', open: () => openUrl(navigation, i.url, i.title) }));
     if (n === seq.current) setGroups(pages.length ? [{ title: 'Features', hits: pages }] : []);
     const ask = (url: string, params: any) => api.site(url, params).catch(() => null as any);
+    // students: the list kept on the phone answers when there is no connection
+    const askStudents = () => api.site('/api/students', { search: t, per_page: 6, page: 1 })
+      .catch((e) => (isOfflineErr(e) ? localStudents({ search: t }, 1, 6) : null) as any);
     const [stu, staff, books, prods, apps] = await Promise.all([
-      ask('/api/students', { search: t, per_page: 6, page: 1 }), ask('/hr/staff', { q: t }), ask('/library/books', { q: t }),
+      askStudents(), ask('/hr/staff', { q: t }), ask('/library/books', { q: t }),
       ask('/sales/products', { q: t }), ask('/admissions/applicants', { q: t })]);
     if (n !== seq.current) return;
     const out: Group[] = pages.length ? [{ title: 'Features', hits: pages }] : [];

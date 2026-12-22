@@ -36,7 +36,7 @@ export function onAttStatus(f: (s: Status) => void) {
 }
 export const attStatus = () => status;
 
-const K = { meta: 'att_meta', pending: 'att_pending', sync: 'att_sync', keep: 'att_keep', cls: (id: number | string) => `att_cls_${id}` };
+const K = { meta: 'att_meta', pending: 'att_pending', sync: 'att_sync', keep: 'att_keep', dropped: 'att_dropped', cls: (id: number | string) => `att_cls_${id}` };
 const key = (c: { assignment_id: number; enrollment_id: number; date: string }) => `${c.assignment_id}|${c.enrollment_id}|${c.date}`;
 
 export async function getMeta() { return vault.get<MetaDoc>(K.meta); }
@@ -54,11 +54,15 @@ export async function initAttendance(uid: number) {
   emit({ ready: !!meta, classes: meta ? (await offlineClassIds(meta)).length : 0, pending: p.length, last_ok: s.last_ok, notes: s.notes });
 }
 
-async function offlineClassIds(meta: MetaDoc) {
+/** Classes kept on the phone: the person's own (form teacher) always, unless
+ *  they turned one off; every class when there are only a few; plus any they chose. */
+export async function offlineClassIds(meta: MetaDoc) {
   const keep = await keptClasses();
+  const dropped = (await vault.get<number[]>(K.dropped)) || [];
   const all = meta.classes.map((c) => c.id);
-  if (!keep) return all.length <= MAX_CLASSES_AUTO ? all : [];
-  return all.filter((id) => keep.includes(id));
+  const mine = meta.classes.filter((c) => c.mine && !dropped.includes(c.id)).map((c) => c.id);
+  const chosen = keep ? all.filter((id) => keep.includes(id)) : all.length <= MAX_CLASSES_AUTO ? all : [];
+  return all.filter((id) => chosen.includes(id) || mine.includes(id));
 }
 
 /** Is this class's register kept on the phone? */
@@ -70,6 +74,8 @@ export async function setKept(id: number, on: boolean) {
   const cur = (await keptClasses()) || (meta ? await offlineClassIds(meta) : []);
   const next = on ? [...new Set([...cur, id])] : cur.filter((x) => x !== id);
   await vault.set(K.keep, next);
+  const dropped = (await vault.get<number[]>(K.dropped)) || [];
+  await vault.set(K.dropped, on ? dropped.filter((x) => x !== id) : [...new Set([...dropped, id])]);
   if (!on) {
     const p = await pending();
     if (!p.some((c) => c.assignment_id === id)) await vault.del(K.cls(id));
@@ -244,7 +250,7 @@ export async function clearNotes() {
 export async function wipeAttendance() {
   const meta = await getMeta();
   for (const c of meta?.classes || []) await vault.del(K.cls(c.id));
-  await Promise.all([vault.del(K.meta), vault.del(K.pending), vault.del(K.sync), vault.del(K.keep)]);
+  await Promise.all([vault.del(K.meta), vault.del(K.pending), vault.del(K.sync), vault.del(K.keep), vault.del(K.dropped)]);
   emit({ ready: false, classes: 0, pending: 0, last_ok: 0, notes: [], error: '' });
 }
 

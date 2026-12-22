@@ -81,10 +81,29 @@ def student_subject_names(student):
 
 
 def subjects_for(student):
-    """Subjects with questions to study: the student's own first (English
-    leading), then the rest — each with question count, how many they've
-    tried and their accuracy."""
+    """Subjects with questions to study, each with question count, how many
+    they've tried and their accuracy. Until JAMB is over a student with JAMB
+    subjects sees only those (English first); otherwise their own subjects
+    come first, then the rest."""
+    if jamb_focus(student):
+        mine = jamb_subject_rows(student)
+        if mine:
+            return mine
+    return all_subjects_for(student)
+
+
+def all_subjects_for(student):
+    """Every subject with questions, the student's own first (English leading)."""
     return [dict(r) for r in _req_memo('subjects_for', student.id, lambda: _subjects_for(student))]
+
+
+def jamb_focus(student, today=None):
+    """True while the study area should stay on the student's JAMB subjects:
+    they have JAMB subjects recorded and the JAMB date (if set) hasn't passed."""
+    if not [n for n in (getattr(student, 'jamb_subject_list', None) or []) if (n or '').strip()]:
+        return False
+    left = days_to_exam(today)
+    return left is None or left >= 0
 
 
 def _subjects_for(student):
@@ -405,7 +424,7 @@ def jamb_subject_rows(student):
     if not reg:
         return []
     reg.add(key('English Language'))
-    mine = [r for r in subjects_for(student) if key(r['name']) in reg]
+    mine = [r for r in all_subjects_for(student) if key(r['name']) in reg]
     mine.sort(key=lambda r: ('english' not in r['name'].lower(), r['name'].lower()))
     return mine
 

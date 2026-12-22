@@ -149,7 +149,7 @@
         : '<p class="fc-verdict no"><i class="fas fa-circle-xmark"></i> You chose ' + esc(picked) + ' — the answer is ' + esc(c.correct) + '</p>';
     }
     back.innerHTML = meta(c) + (c.options.length
-        ? verdict + '<div class="fc-q" style="font-size:.95rem;color:#475569">' + c.front + '</div>' + opts(c, true) + (c.why ? '<div class="fc-why"><b>Why:</b> ' + c.why + '</div>' : '')
+        ? verdict + '<div class="fc-q" style="font-size:.95rem;color:#475569">' + c.front + '</div>' + opts(c, true) + (c.why ? '<div class="fc-why"><b>Why:</b> ' + c.why + (c.why_ai ? '<br><i style="color:#64748b">Explanation written by AI. Check with your teacher if unsure.</i>' : '') + '</div>' : '<div class="fc-why" style="color:#64748b">No explanation has been added for this question yet.</div>')
         : '<div class="fc-ans">' + c.back + '</div>');
     front.setAttribute('aria-hidden', 'true'); back.setAttribute('aria-hidden', 'false');
     card.classList.add('flipped');

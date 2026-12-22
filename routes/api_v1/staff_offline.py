@@ -46,6 +46,16 @@ def _markable(term):
     return [a for a in rows if can_mark_attendance(a.id) and can_access_class(a.id)]
 
 
+def own_profile():
+    """The signed-in person's teacher record, admins who also teach included."""
+    from utils.access_control import get_current_user
+    u = get_current_user()
+    try:
+        return getattr(u, 'teacher_profile', None) if u else None
+    except Exception:
+        return None
+
+
 def _term(term_id=None):
     from models import db, Term
     from utils.helpers import get_active_term
@@ -77,6 +87,8 @@ def staff_offline_attendance_meta():
         return jsonify(term=None, classes=[], server_time=_ms(_now()))
     classes = _markable(term)
     names = _class_names(classes)
+    prof = own_profile()
+    mine = prof.form_class_ids if prof is not None else set()
     weeks = Week.query.filter_by(term_id=term.id).order_by(Week.week_number).all()
     return jsonify(
         term={'id': term.id, 'name': term.full_name},
@@ -84,7 +96,9 @@ def staff_offline_attendance_meta():
                 'end': w.end_date.isoformat()} for w in weeks],
         holidays=[{'date': h.date.isoformat(), 'reason': h.reason or '', 'type': h.holiday_type or ''}
                   for h in Holiday.query.filter_by(term_id=term.id).all()],
-        classes=sorted(({'id': a.id, 'name': names[a.id]} for a in classes), key=lambda c: c['name']),
+        # ``mine``: the person is form teacher of it, so the phone always keeps it offline
+        classes=sorted(({'id': a.id, 'name': names[a.id], 'mine': a.id in mine} for a in classes),
+                       key=lambda c: c['name']),
         threshold=warning_threshold(), critical=CRITICAL_PCT,
         today=_now().date().isoformat(), server_time=_ms(_now()),
     )

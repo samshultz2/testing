@@ -13,6 +13,7 @@ import { bulkText, Chip, ChoiceChips, opts, StudentPhoto } from './common';
 import { tbg, tfg, tbd } from '../../theme';
 import { haptic } from '../../native';
 import { afterTouch, touching, untilUntouched } from '../../touch';
+import { isOfflineErr, localStudents, saveFilters } from '../../offline/students';
 
 export const SORTS = [
   ['surname|asc', 'Name A–Z'], ['surname|desc', 'Name Z–A'], ['first_name|asc', 'First name'],
@@ -24,6 +25,7 @@ const BLANK = { search: '', class_id: '', arm_id: '', gender: '', religion: '', 
 type Q = typeof BLANK;
 const FILTER_KEYS = ['class_id', 'arm_id', 'gender', 'religion', 'stream', 'house', 'boarding', 'profile', 'subject'] as const;
 const PER_PAGE = 30;
+const savedAgo = (at: number) => { const m = Math.round((Date.now() - at) / 60000); return m < 2 ? 'just now' : m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
 
 function profileLabel(filters: any, key: string) {
   for (const g of filters?.profile || []) {
@@ -75,7 +77,16 @@ export default function StudentsListScreen({ navigation, route }: any) {
     if (p === 1) setLoading(true); else setMore(true);
     setError('');
     try {
-      const r: any = await api.site('/api/students', params(q, p));
+      let r: any;
+      try {
+        r = await api.site('/api/students', params(q, p));
+        if (p === 1) saveFilters(r.filters);
+      } catch (e: any) {
+        // No connection: answer from the list kept on the phone.
+        const local = isOfflineErr(e) ? await localStudents(q, p, PER_PAGE) : null;
+        if (!local) throw e;
+        r = local;
+      }
       if (n !== seq.current) return;
       if (touching()) await untilUntouched();      // never swap the rows under a tapping finger
       if (n !== seq.current) return;
@@ -239,6 +250,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
       ) : null}
       {msg ? <View style={{ marginTop: 10 }}><Banner tone={msg.tone} text={msg.text} onClose={() => setMsg(null)} /></View> : null}
       {error && d ? <View style={{ marginTop: 10 }}><Banner tone="error" text={error} /></View> : null}
+      {d?.offline ? <View style={{ marginTop: 10 }}><Banner tone="info" text={`No connection: showing the list saved on this phone${d.at ? ' ' + savedAgo(d.at) : ''}. Changes need the internet.`} /></View> : null}
       {d ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 16, marginBottom: 8, paddingHorizontal: 2 }}>
           <Text style={{ flex: 1, color: C.muted, fontFamily: F.semi, fontSize: 12, letterSpacing: 0.6 }} numberOfLines={1}>

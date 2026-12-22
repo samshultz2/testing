@@ -157,12 +157,20 @@ def _fact_cards(subject_id, topic, body):
     return out
 
 
+def _shows_why(q):
+    """Explanations show on cards as they do in practice: AI-written ones too
+    (marked), except on set-novel questions, which the AI hasn't read."""
+    if not q.explanation:
+        return False
+    return not (q.explanation_source == 'ai' and (q.section or '') == 'novel')
+
+
 def _q_back(q):
     """The answer side of a question card: the correct option (and why)."""
     L = (q.correct_option or '').upper()
     opt = dict(q.options).get(L, '') if L else ''
     back = ('[b]%s.[/b] %s' % (L, opt)) if L else (q.answer_text or '')
-    if q.explanation and q.explanation_source != 'ai':
+    if _shows_why(q):
         back += '\n\n' + q.explanation
     return back
 
@@ -298,8 +306,9 @@ def card_view(c):
         out['front'] = str(render(normalize(q.question_text or '')))
         out['options'] = [[L, str(render(normalize(v)))] for L, v in q.options if v and str(v).strip()]
         out['correct'] = (q.correct_option or '').upper()
-        if q.explanation and q.explanation_source != 'ai':
+        if _shows_why(q):
             out['why'] = str(render(normalize(q.explanation)))      # line breaks kept by CSS (pre-line), so \[ … \] stays intact
+            out['why_ai'] = q.explanation_source == 'ai'
         out['image'] = q.image_url or ''
     return out
 

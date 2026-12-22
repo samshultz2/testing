@@ -11,11 +11,11 @@ import { Button, C, Card, Empty, F, Field, Icon, IconName, Loading, Row, Screen,
 import { checkPin, clearPin, hasPin, setPin, unlockKind, unlockWithDevice, OFFLINE_DAYS } from '../offline/session';
 import { classStats, ClassDoc, Meta } from '../offline/attMath';
 import { niceDate } from './attendance/common';
-import { clearNotes, getClass, getMeta, keptClasses, localToday, onAttStatus, setKept, Status, syncAttendance, wipeAttendance } from '../offline/attendance';
+import { clearNotes, getClass, getMeta, localToday, offlineClassIds, onAttStatus, setKept, Status, syncAttendance, wipeAttendance } from '../offline/attendance';
 import { vault } from '../offline/vault';
 import { clearLibNotes, LibStatus, onLibStatus, syncLibrary, wipeLibrary } from '../offline/library';
 import { clearClockNotes, ClockStatus, onClockStatus, syncClock, wipeClock } from '../offline/clock';
-import { clearScoreNotes, getScoreMeta, keptSheets, onScoreStatus, ScoreMeta, ScoreStatus, setSheetKept, syncScores, wipeScores } from '../offline/scores';
+import { clearScoreNotes, getScoreMeta, offlineKeys, onScoreStatus, ScoreMeta, ScoreStatus, setSheetKept, syncScores, wipeScores } from '../offline/scores';
 
 export function ago(ms: number) {
   if (!ms) return 'never';
@@ -148,14 +148,16 @@ export function OfflineScreen({ navigation }: any) {
   const [size, setSize] = useState(0);
   const [showAll, setShowAll] = useState(false);
   const load = useCallback(async () => {
-    const [m, k, sm, sk, l, z] = await Promise.all([getMeta(), keptClasses(), getScoreMeta(), keptSheets(), unlockKind(), vault.size()]);
+    const [m, sm, l, z] = await Promise.all([getMeta(), getScoreMeta(), unlockKind(), vault.size()]);
+    // the same rule the sync uses: your own classes and subjects, plus any you chose
+    const [k, sk] = await Promise.all([m ? offlineClassIds(m) : null, sm ? offlineKeys(sm) : null]);
     setMeta(m); setKeep(k); setSmeta(sm); setSkeep(sk); setLock(l); setSize(z);
   }, []);
   useEffect(() => { load(); }, [load, st?.last_ok, st?.classes, sc?.last_ok, sc?.sheets]);
   if (!st || !sc) return <Loading page />;
   const doAtt = !!features.attendance, doSc = !!features.scores, doLib = !!features.library_desk;
   if (!doAtt && !doSc && !doLib) return <Screen><Empty icon="cloud-offline-outline" text="Nothing in your work runs offline yet." /></Screen>;
-  const classes: { id: number; name: string }[] = meta?.classes || [];
+  const classes: { id: number; name: string; mine?: boolean }[] = meta?.classes || [];
   const on = (id: number) => (keep ? keep.includes(id) : classes.length <= 6);
   const sheets = smeta?.sheets || [];
   const son = (k: string) => (skeep ? skeep.includes(k) : sheets.length <= 12);
@@ -201,7 +203,7 @@ export function OfflineScreen({ navigation }: any) {
               <View key={c.id} style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <View style={{ flex: 1 }}>
                   <Check label={c.name} value={on(c.id)} onChange={async (v) => { await setKept(c.id, v); load(); }}
-                    sub={on(c.id) ? 'Works offline' : 'Online only'} />
+                    sub={`${c.mine ? 'Your class · ' : ''}${on(c.id) ? 'Works offline' : 'Online only'}`} />
                 </View>
                 {on(c.id) ? (
                   <Pressable hitSlop={8} accessibilityLabel={`${c.name} figures`} onPress={() => navigation.navigate('AttOfflineStats', { assignment_id: c.id })}
@@ -220,7 +222,7 @@ export function OfflineScreen({ navigation }: any) {
             {shownSheets.map((x) => (
               <Check key={x.key} label={`${x.subject} · ${x.class_name}`} value={son(x.key)}
                 onChange={async (v) => { await setSheetKept(x.key, v); load(); }}
-                sub={`${x.columns.length} column${x.columns.length === 1 ? '' : 's'} · ${son(x.key) ? 'works offline' : 'online only'}`} />
+                sub={`${x.mine ? 'Your subject · ' : ''}${x.columns.length} column${x.columns.length === 1 ? '' : 's'} · ${son(x.key) ? 'works offline' : 'online only'}`} />
             ))}
             {shownSheets.length < sheets.length ? (
               <Pressable onPress={() => setShowAll(true)} style={{ paddingVertical: 12, alignItems: 'center' }}>

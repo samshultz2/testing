@@ -49,6 +49,7 @@ def test_offline_score_sheets_sync_and_rules(client, school, app):
     try:
         meta = client.get('/api/v1/staff/offline/scores', headers=t).get_json()
         sheet = next(s for s in meta['sheets'] if s['class_subject_id'] == cs_id)
+        assert sheet["mine"] is True                                           # their subject: kept offline by itself
         assert sheet['assignment_id'] == aid and sheet['subject'] == 'Offline Physics' and sheet['may_edit']
         assert all(s['assignment_id'] == aid for s in meta['sheets'])          # only the teacher's class
         col = sheet['columns'][0]

@@ -14,6 +14,7 @@ import { tbg, tfg, DARK } from '../theme';
 import { haptic } from '../native';
 import { onUnread } from '../push';
 import { scanAnything } from '../scanActions';
+import { kept } from '../offline/kept';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -31,15 +32,17 @@ function greeting() {
 function useToday(enabled: boolean) {
   return useLoad(async () => {
     if (!enabled) return null;
-    const t = await api.web('timetable/mine');
-    const day = t.clock?.weekday ?? weekday();
+    const t: any = await kept('tt_mine', () => api.web('timetable/mine'));
+    // a copy kept from earlier: today and the time come from the phone's clock
+    const now = new Date();
+    const day = t._kept ? weekday() : t.clock?.weekday ?? weekday();
     const on = (d: number) => (t.slots || []).map((s: any) => ({ ...s, cell: t.grid?.[`${d}_${s.id}`] })).filter((s: any) => s.cell);
     let nextDay = (day + 1) % 7; let next: any[] = [];
     for (let i = 1; i <= 7; i++) {
       const d = (day + i) % 7; const p = on(d);
       if (p.length) { nextDay = d; next = p; break; }
     }
-    return { day, periods: on(day), minutes: t.clock?.minutes ?? 0, total: t.period_count || 0, nextDay, next };
+    return { day, periods: on(day), minutes: t._kept ? now.getHours() * 60 + now.getMinutes() : t.clock?.minutes ?? 0, total: t.period_count || 0, nextDay, next };
   }, [enabled]);
 }
 
@@ -47,7 +50,7 @@ function useOverview(enabled: boolean, fees: boolean) {
   return useLoad(async () => {
     if (!enabled) return null;
     const [stats, fin] = await Promise.all([
-      api.web('stats'), fees ? api.web('finance').catch(() => null) : Promise.resolve(null)]);
+      kept('stats', () => api.web('stats')), fees ? kept('finance', () => api.web('finance')).catch(() => null) : Promise.resolve(null)]);
     return { stats, fin };
   }, [enabled, fees]);
 }
