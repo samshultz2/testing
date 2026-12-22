@@ -37,6 +37,8 @@ function profileLabel(filters: any, key: string) {
   return key === 'incomplete' ? 'Incomplete profile' : key;
 }
 
+const ROW2_H = 66, ROW3_H = 80, HEAD_H = 44, HEAD0_H = 30;
+
 export default function StudentsListScreen({ navigation, route }: any) {
   const insets = useSafeAreaInsets();
   const start = useMemo(() => {
@@ -310,8 +312,24 @@ export default function StudentsListScreen({ navigation, route }: any) {
         i = list.findIndex((x) => letterOf(x) === L);
       }
     }
-    if (i >= 0) { retries.current = 0; setTimeout(() => scrollTo(i), 60); }
+    if (i >= 0) { retries.current = 0; setTimeout(() => scrollTo(i), list === rows ? 30 : 150); }
   };
+
+  // Every row has a fixed height (from its data), so the list knows exactly where
+  // each letter starts, even for rows it hasn't drawn yet: the A-Z jump lands right.
+  const extraOf = (st: any) => [st.age != null ? `${st.age} yrs` : '', st.stream, st.religion].filter(Boolean).join('  ·  ');
+  const layout = useMemo(() => {
+    const len: number[] = [], off: number[] = [];
+    let y = 0;
+    rows.forEach((st: any, index: number) => {
+      const first = index === 0 || letterOf(rows[index - 1]) !== letterOf(st);
+      const last = index === rows.length - 1 || letterOf(rows[index + 1]) !== letterOf(st);
+      const h = (nameCol && first ? (index === 0 ? HEAD0_H : HEAD_H) : 0) + (first && !nameCol && index === 0 ? 4 : 0)
+        + (extraOf(st) ? ROW3_H : ROW2_H) + (last ? 0 : 1);
+      off.push(y); len.push(h); y += h;
+    });
+    return { len, off };
+  }, [rows, nameCol]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Rows sit in one rounded card per letter, divided by hairlines.
   const renderRow = ({ item: st, index }: any) => {
@@ -320,13 +338,15 @@ export default function StudentsListScreen({ navigation, route }: any) {
     const last = index === rows.length - 1 || letterOf(rows[index + 1]) !== letterOf(st);
     const head = nameCol && first ? letterOf(st) : '';
     const sub = [st.current_class || 'No class', st.student_id].filter(Boolean).join('  ·  ');
-    const extra = [st.age != null ? `${st.age} yrs` : '', st.stream, st.religion].filter(Boolean).join('  ·  ');
+    const extra = extraOf(st);
     const R = 18;
     return (
       <View style={{ marginLeft: 16, marginRight: showRail ? 34 : 16 }}>
       {head ? (
-        <Text style={{ marginLeft: 6, marginTop: index === 0 ? 4 : 16, marginBottom: 6, color: C.muted, fontFamily: F.bold, fontSize: 12.5, letterSpacing: 1 }}
-          accessibilityRole="header">{head}</Text>
+        <View style={{ height: index === 0 ? HEAD0_H : HEAD_H, justifyContent: 'flex-end', paddingBottom: 6 }}>
+          <Text style={{ marginLeft: 6, color: C.muted, fontFamily: F.bold, fontSize: 12.5, letterSpacing: 1 }} maxFontSizeMultiplier={1.2}
+            accessibilityRole="header">{head}</Text>
+        </View>
       ) : null}
       <View style={[{ backgroundColor: on ? C.soft : C.card, overflow: 'hidden' },
         first && { borderTopLeftRadius: R, borderTopRightRadius: R }, last && { borderBottomLeftRadius: R, borderBottomRightRadius: R },
@@ -335,18 +355,18 @@ export default function StudentsListScreen({ navigation, route }: any) {
         onLongPress={() => { haptic.press(); setSelecting(true); toggle(st.id); }} delayLongPress={500}
         android_ripple={{ color: 'rgba(79,70,229,0.10)' }}
         accessibilityRole="button" accessibilityLabel={`${st.name}, ${st.current_class || 'not in a class'}`}
-        style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingLeft: 14, paddingRight: 8, paddingVertical: 11 },
+        style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingLeft: 14, paddingRight: 8, height: extra ? ROW3_H : ROW2_H },
           pressed && { backgroundColor: tbg('#f5f6fb') }]}>
         {selecting ? <Icon name={on ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={on ? C.brand : C.faint} style={{ marginRight: 10 }} /> : null}
         <StudentPhoto id={st.id} photo={st.photo_url} name={st.name} gender={st.gender} size={44} />
         <View style={{ flex: 1, marginLeft: 12, minWidth: 0 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text style={{ fontFamily: F.semi, color: C.ink, fontSize: 15.5, flexShrink: 1 }} numberOfLines={1}>{st.name}</Text>
+            <Text style={{ fontFamily: F.semi, color: C.ink, fontSize: 15.5, flexShrink: 1 }} numberOfLines={1} maxFontSizeMultiplier={1.2}>{st.name}</Text>
             {st.medical ? <Icon name="medkit" size={13} color={tfg('#e11d48')} style={{ marginLeft: 6 }} /> : null}
             {st.is_graduated ? <Icon name="school" size={13} color={C.violet} style={{ marginLeft: 6 }} /> : null}
           </View>
-          <Text style={{ color: st.current_class ? C.muted : C.faint, fontSize: 13, marginTop: 2 }} numberOfLines={1}>{sub}</Text>
-          {extra ? <Text style={{ color: C.faint, fontSize: 12, marginTop: 1 }} numberOfLines={1}>{extra}</Text> : null}
+          <Text style={{ color: st.current_class ? C.muted : C.faint, fontSize: 13, marginTop: 2 }} numberOfLines={1} maxFontSizeMultiplier={1.2}>{sub}</Text>
+          {extra ? <Text style={{ color: C.faint, fontSize: 12, marginTop: 1 }} numberOfLines={1} maxFontSizeMultiplier={1.2}>{extra}</Text> : null}
         </View>
         {!selecting && (canEdit || canDelete) ? (
           <Pressable onPress={() => setRowFor(st)} hitSlop={10} accessibilityLabel={`More for ${st.name}`}
@@ -393,6 +413,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }} onLayout={(e) => setViewH(e.nativeEvent.layout.height)}>
       <FlatList ref={listRef} data={rows} keyExtractor={(x) => String(x.id)} renderItem={renderRow} ListHeaderComponent={header}
+        getItemLayout={(_, i) => ({ length: layout.len[i] || ROW2_H, offset: headPx + (layout.off[i] || 0), index: i })}
         scrollEventThrottle={100}
         onScroll={(e) => { const y = e.nativeEvent.contentOffset.y; scrollY.setValue(y); const past = y > headH.current - 60; if (past !== pastHead) setPastHead(past); }}
         onScrollToIndexFailed={(info) => {
@@ -432,20 +453,30 @@ export default function StudentsListScreen({ navigation, route }: any) {
 
       {showRail && viewH ? (() => {
         const bottomPad = selecting ? 120 : 90;
-        // letters shrink a little while the filters are still on screen, so the rail fits below them
-        const room = viewH - bottomPad - (pastHead ? 8 : Math.max(8, headPx + 6));
-        const itemH = Math.max(13, Math.min(rail.length > 20 ? 17 : 21, Math.floor((room - 14) / rail.length)));
-        const railH = rail.length * itemH + 14;
-        const start = Math.max(8, Math.min(headPx + 6, viewH - bottomPad - railH));
-        const top = scrollY.interpolate({ inputRange: [0, Math.max(1, start - 8)], outputRange: [start, 8], extrapolate: 'clamp' });
+        // Never over the filters: below them at first (sliding up as they scroll away).
+        // Letters shrink to fit; if they still can't, every 2nd/3rd letter shows until scrolled.
+        const start = pastHead ? 8 : headPx + 6;
+        const room = viewH - bottomPad - start;
+        const full = rail.length > 20 ? 17 : 21;
+        let letters = rail;
+        let itemH = Math.min(full, Math.floor((room - 14) / rail.length));
+        if (itemH < 13) {
+          const fit = Math.max(2, Math.floor((room - 14) / 13));
+          const step = Math.ceil(rail.length / fit);
+          letters = rail.filter((_, k) => k % step === 0);
+          itemH = 13;
+        }
+        if (room < 60) return null;
+        const railH = letters.length * itemH + 14;
+        const top = pastHead ? 8 : scrollY.interpolate({ inputRange: [0, Math.max(1, start - 8)], outputRange: [start, 8], extrapolate: 'clamp' });
         return (
           <Animated.View pointerEvents="box-none" style={{ position: 'absolute', right: 2, top, height: railH }}>
             <View style={{ backgroundColor: C.card, borderRadius: 14, paddingVertical: 6, paddingHorizontal: 2, borderWidth: 1, borderColor: C.line, opacity: 0.94 }}>
-              {rail.map((L) => (
+              {letters.map((L) => (
                 <Pressable key={L} onPress={() => jump(L)} hitSlop={{ left: 14, right: 6 }} accessibilityLabel={`Jump to ${L}`}
                   style={{ width: 22, height: itemH, alignItems: 'center', justifyContent: 'center' }}>
                   {jumping === L ? <ActivityIndicator size="small" color={C.brand} style={{ transform: [{ scale: 0.6 }] }} />
-                    : <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: itemH < 15 ? 10 : 11 }}>{L}</Text>}
+                    : <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: itemH < 15 ? 10 : 11 }} maxFontSizeMultiplier={1}>{L}</Text>}
                 </Pressable>
               ))}
             </View>
