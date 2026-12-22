@@ -70,6 +70,29 @@ def _remember_not_calc(subject_id, ids):
                        'Bank questions the AI found are not calculations (skipped by the explanation rewrite)')
 
 
+def _unreached_key(subject_id):
+    return f'mock_calc_explain_unreached_{int(subject_id)}'
+
+
+def unreached_ids(subject_id):
+    """Questions whose marked answer the AI couldn't work its way to: not
+    counted as waiting (sending them again changes nothing); Redo all and
+    Try still send them."""
+    from models import SchoolSettings
+    try:
+        v = SchoolSettings.get(_unreached_key(subject_id))
+    except Exception:
+        return set()
+    return {int(x) for x in v} if isinstance(v, list) else set()
+
+
+def _remember_unreached(subject_id, ids, drop=()):
+    from models import SchoolSettings
+    have = (unreached_ids(subject_id) | {int(i) for i in ids}) - {int(i) for i in drop}
+    SchoolSettings.set(_unreached_key(subject_id), sorted(have), 'json',
+                       "Bank questions whose marked answer the AI couldn't work out (explanation rewrite)")
+
+
 def eligible_query(subject_id, redo=False):
     """Bank questions of the subject the rewrite would send. ``redo`` also
     takes ones already in the new layout and ones found not to be calculations."""
@@ -85,7 +108,7 @@ def eligible_query(subject_id, redo=False):
     if not redo:
         q = q.filter((MockJAMBQuestion.explanation.is_(None))
                      | (~MockJAMBQuestion.explanation.contains(MARK)))
-        skip = not_calc_ids(subject_id)
+        skip = not_calc_ids(subject_id) | unreached_ids(subject_id)
         if skip:
             q = q.filter(~MockJAMBQuestion.id.in_(list(skip)))
     return q
@@ -186,12 +209,14 @@ def build_requests(questions, subject, body, model):
         key = (q.correct_option or '').strip().upper()[:1]
         item['correct_answer'] = _plain_opt(q, key)
         content.append({'type': 'text', 'text': 'Question:\n' + json.dumps(item, ensure_ascii=False)})
-        params = {'model': model, 'max_tokens': 2500, 'system': system,
+        params = {'model': model, 'max_tokens': 4000, 'system': system,
                   'messages': [{'role': 'user', 'content': content}]}
         if thinks(model):
             # the answer is given, so it only has to lay out the working: medium
             # effort (as the answer check uses) is enough and much quicker than high
-            params['max_tokens'] = 12000
+            # the thinking and the reply share this: too little and the reply is
+            # cut off mid-way and lost, so leave plenty (it's only billed as used)
+            params['max_tokens'] = 20000
             params['output_config'] = {'effort': 'medium'}
         reqs.append({'custom_id': f'q{q.id}', 'params': params})
     return reqs
@@ -294,30 +319,41 @@ _LETTER = re.compile(r'\b[Oo]ptions?\s+\(?[A-E]\b|\b[Aa]nswer is\s+\(?[A-E]\)?(?
 _MATH = re.compile(r'\\\(.*?\\\)', re.S)
 
 
-def apply(questions, replies, res):
-    """Settle each question from its reply (see the module docstring)."""
+def apply(questions, replies, res, retry=None):
+    """Settle each question from its reply (see the module docstring).
+    ``retry`` (a list) collects ids worth sending once more: no usable reply,
+    or a reply that didn't fill the layout."""
     from models import db
-    not_calc = {}
+    not_calc, unreached, reached = {}, {}, {}
     for q in questions:
         r = replies.get(q.id)
         if not r:
             res['failed'] += 1
+            if retry is not None:
+                retry.append(q.id)
             continue
         if r.get('calculation') is False:
             not_calc.setdefault(q.subject_id, []).append(q.id)
             res['not_calc'] += 1
             continue
-        if r.get('calculation') is not True or r.get('reached') is not True:
-            res['left'] += 1
+        if r.get('calculation') is True and r.get('reached') is False:
+            unreached.setdefault(q.subject_id, []).append(q.id)
+            res['unreached'] = res.get('unreached', 0) + 1
             continue
-        text = render(r)
+        text = render(r) if r.get('calculation') is True else ''
         if not text or _LETTER.search(_MATH.sub(' ', text)):
             res['left'] += 1
+            if retry is not None:
+                retry.append(q.id)
             continue
         q.explanation, q.explanation_source = text, 'ai'     # the answer check's own fields are not touched
+        reached.setdefault(q.subject_id, []).append(q.id)
         res['rewritten'] += 1
     for sid, ids in not_calc.items():
         _remember_not_calc(sid, ids)
+    for sid in set(unreached) | set(reached):
+        if unreached.get(sid) or (reached.get(sid) and set(reached[sid]) & unreached_ids(sid)):
+            _remember_unreached(sid, unreached.get(sid, []), drop=reached.get(sid, []))
     db.session.flush()
     return res
 
@@ -383,28 +419,46 @@ def cancel(subject_id):
     return state(subject_id)
 
 
-def read_results(client, batch_id):
+def _why(why, k):
+    if why is not None:
+        why[k] = why.get(k, 0) + 1
+
+
+def read_results(client, batch_id, why=None):
+    """{question id: reply}; ``why`` counts the ones lost, by reason (no content)."""
     out = {}
     for entry in client.messages.batches.results(batch_id):
         cid = getattr(entry, 'custom_id', '') or ''
         result = getattr(entry, 'result', None)
-        if not cid.startswith('q') or getattr(result, 'type', None) != 'succeeded':
+        if not cid.startswith('q'):
             continue
         try:
             qid = int(cid[1:])
         except ValueError:
             continue
-        msg = getattr(result, 'message', None)
-        if getattr(msg, 'stop_reason', '') == 'refusal':
+        kind = getattr(result, 'type', None)
+        if kind != 'succeeded':
+            _why(why, 'expired' if kind == 'expired' else 'error')
             continue
-        text = ''.join(getattr(b, 'text', '') or '' for b in (getattr(msg, 'content', None) or []))
-        x = parse(text)
+        msg = getattr(result, 'message', None)
+        x = _reply_of(msg, why)
         if x is not None:
             out[qid] = x
     return out
 
 
-def run_job(job, subject_id=None, ids=(), phase='submit', batch_id=None, attempt=0, **_):
+def _reply_of(msg, why=None):
+    stop = getattr(msg, 'stop_reason', '')
+    if stop == 'refusal':
+        _why(why, 'refused')
+        return None
+    x = parse(''.join(getattr(b, 'text', '') or '' for b in (getattr(msg, 'content', None) or [])))
+    if x is None:
+        _why(why, 'cut_off' if stop == 'max_tokens' else 'unreadable')
+    return x
+
+
+def run_job(job, subject_id=None, ids=(), phase='submit', batch_id=None, attempt=0, round=0, **_):
     """One step: submit -> poll ... -> save. Re-enqueues the next step."""
     from models import db, Subject, MockJAMBQuestion
     from utils import jobs
@@ -421,7 +475,7 @@ def run_job(job, subject_id=None, ids=(), phase='submit', batch_id=None, attempt
         return {'error': st['message']}
     import anthropic
     client = anthropic.Anthropic(api_key=cfg['key'], max_retries=2)
-    params = {'subject_id': subject_id, 'ids': list(ids)}
+    params = {'subject_id': subject_id, 'ids': list(ids), 'round': round}
 
     if phase == 'quick':
         return _run_quick(subject, st, ids, cfg)
@@ -468,19 +522,30 @@ def run_job(job, subject_id=None, ids=(), phase='submit', batch_id=None, attempt
 
     st.update(stage='saving', message='Saving the explanations…')
     _save(subject_id, st)
-    replies = read_results(client, batch_id)
+    why = {}
+    replies = read_results(client, batch_id, why)
     rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(list(ids) or [-1])).all()
-    res = {'rewritten': 0, 'not_calc': 0, 'reported': 0, 'left': 0, 'failed': 0}
-    apply(rows, replies, res)
+    res = {'rewritten': 0, 'not_calc': 0, 'unreached': 0, 'left': 0, 'failed': 0}
+    retry = []
+    apply(rows, replies, res, retry)
     db.session.commit()
+    again = bool(retry) and round == 0 and (state(subject_id) or {}).get('stage') != 'cancelled'
+    if again:                       # their turn comes in the second round
+        res['failed'] = res['left'] = 0
     for k, v in res.items():
         st[k] = st.get(k, 0) + v
+    if again:
+        st.update(stage='queued', message=f"{len(retry)} didn't come back or came back incomplete; sending them once more…")
+        _save(subject_id, st)
+        jobs.enqueue('bank_calc_explain', {**params, 'ids': retry, 'phase': 'submit', 'round': 1}, branch_id=job.branch_id)
+        return {'phase': 'retrying', 'retry': len(retry), **res}
+    st['why'] = why
     st.update(stage='done', message=summary(st))
     _save(subject_id, st)
     return {'phase': 'done', **res}
 
 
-def _ask_one(cfg, params):
+def _ask_one(cfg, params, why=None):
     """One question straight to Claude (same request as in a batch)."""
     import anthropic
     p = dict(params)
@@ -489,9 +554,7 @@ def _ask_one(cfg, params):
         kw['extra_body'] = {'output_config': p.pop('output_config')}
     client = anthropic.Anthropic(api_key=cfg['key'], timeout=300, max_retries=2)
     msg = client.messages.create(**p, **kw)
-    if getattr(msg, 'stop_reason', '') == 'refusal':
-        return None
-    return parse(''.join(getattr(b, 'text', '') or '' for b in (msg.content or [])))
+    return _reply_of(msg, why)
 
 
 def _run_quick(subject, st, ids, cfg):
@@ -513,29 +576,53 @@ def _run_quick(subject, st, ids, cfg):
     st.update(stage='writing', done=0, batch_total=len(send),
               message=f'Claude is working through {len(send)} question(s) now; usually a few minutes.')
     _save(sid, st)
-    res = {'rewritten': 0, 'not_calc': 0, 'reported': 0, 'left': 0, 'failed': 0}
-    errors = []
-    with ThreadPoolExecutor(max_workers=_QUICK_WORKERS) as pool:
-        futs = {pool.submit(_ask_one, cfg, p): qid for qid, p in reqs.items()}
-        for fut in as_completed(futs):
-            qid = futs[fut]
-            try:
-                reply = fut.result()
-            except Exception as exc:
-                reply = None
-                errors.append(exc)
-                logging.getLogger(__name__).warning('calc explanation request failed: %s', type(exc).__name__)
-            now = state(sid) or {}
-            if now.get('stage') == 'cancelled':
-                for f in futs:
-                    f.cancel()
+    res = {'rewritten': 0, 'not_calc': 0, 'unreached': 0, 'left': 0, 'failed': 0}
+    errors, why = [], {}
+    todo = list(reqs)
+    for rnd in (0, 1):                       # the lost ones get one more go
+        retry = []
+        with ThreadPoolExecutor(max_workers=_QUICK_WORKERS) as pool:
+            futs = {}
+            for qid in todo:
+                w = {}
+                futs[pool.submit(_ask_one, cfg, reqs[qid], w)] = (qid, w)
+            for fut in as_completed(futs):
+                qid, w = futs[fut]
+                try:
+                    reply = fut.result()
+                except Exception as exc:
+                    reply = None
+                    errors.append(exc)
+                    w = {'error': 1}
+                    logging.getLogger(__name__).warning('calc explanation request failed: %s', type(exc).__name__)
+                now = state(sid) or {}
+                if now.get('stage') == 'cancelled':
+                    for f in futs:
+                        f.cancel()
+                    db.session.commit()
+                    return {'phase': 'cancelled', **res}
+                last = rnd == 1
+                lost = []
+                apply([by_id[qid]], {qid: reply} if reply else {}, res, lost)
+                if lost and not last:        # not counted yet: it goes again
+                    retry.append(qid)
+                    res['failed'] -= 1 if not reply else 0
+                    res['left'] -= 1 if reply else 0
+                elif lost:
+                    for k, v in w.items():
+                        why[k] = why.get(k, 0) + v
                 db.session.commit()
-                return {'phase': 'cancelled', **res}
-            apply([by_id[qid]], {qid: reply} if reply else {}, res)
-            db.session.commit()
-            st.update(done=st.get('done', 0) + 1, **res)
-            _save(sid, st)
-    if errors and len(errors) == len(send):
+                if not lost or last:
+                    st['done'] = st.get('done', 0) + 1
+                st.update(**res)
+                _save(sid, st)
+        if not retry:
+            break
+        todo = retry
+        st['message'] = f"{len(retry)} didn't come back or came back incomplete; trying them once more…"
+        _save(sid, st)
+    st['why'] = why
+    if errors and len(errors) >= 2 * len(send) - st.get('rewritten', 0) and not st.get('rewritten'):
         st.update(stage='failed', message=answer_ai._friendly(errors[0]))
     else:
         st.update(stage='done', message=summary(st))
@@ -547,8 +634,14 @@ def summary(st):
     bits = [f"{st.get('rewritten', 0)} explanation(s) rewritten"]
     if st.get('not_calc'):
         bits.append(f"{st['not_calc']} not calculations (left alone)")
+    if st.get('unreached'):
+        bits.append(f"{st['unreached']} where the AI couldn't work its way to the marked answer (left as they were; "
+                    "these aren't sent again unless you press Redo all, and may have a wrong key or a missing figure)")
     if st.get('left'):
-        bits.append(f"{st['left']} left as they were (the AI couldn't reach the marked answer)")
+        bits.append(f"{st['left']} came back incomplete twice (left as they were)")
     if st.get('failed'):
-        bits.append(f"{st['failed']} didn't come back (run it again)")
+        why = st.get('why') or {}
+        names = {'cut_off': 'cut off', 'unreadable': 'unreadable', 'refused': 'declined', 'error': 'errors', 'expired': 'expired'}
+        detail = ', '.join(f"{names.get(k, k)}: {v}" for k, v in sorted(why.items()) if v)
+        bits.append(f"{st['failed']} didn't come back even after a second try{f' ({detail})' if detail else ''}")
     return 'Done: ' + ', '.join(bits) + '.'

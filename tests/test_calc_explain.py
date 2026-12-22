@@ -144,9 +144,13 @@ def test_unreported_not_unsure_questions_are_sent_with_their_answer(app, monkeyp
         assert QuestionReport.query.filter_by(question_id=rows['differ']).count() == 0
         assert get('letter').explanation is None          # named an option letter: not written
         st = calc_explain.state(sid)
-        assert st['stage'] == 'done' and (st['rewritten'], st['not_calc'], st['left']) == (3, 1, 2)
+        assert st['stage'] == 'done' and (st['rewritten'], st['not_calc'], st['unreached'], st['left']) == (3, 1, 1, 1)
+        # the incomplete one (option letter in it) was sent once more, alone
+        assert len(b.made) == 2 and [int(r['custom_id'][1:]) for r in b.made[1]] == [rows['letter']]
+        # couldn't reach the answer: remembered, not counted as waiting
+        assert calc_explain.unreached_ids(sid) == {rows['differ']}
         # a second run sends nothing already done, reported or found not a calculation
-        assert set(calc_explain.eligible_ids(sid)) == {rows['differ'], rows['letter']}
+        assert set(calc_explain.eligible_ids(sid)) == {rows['letter']}
         assert set(calc_explain.eligible_ids(sid, redo=True)) == {rows[k] for k in ('calc', 'teacher', 'notcalc', 'differ', 'letter', 'unchecked')}
 
 
@@ -251,7 +255,8 @@ def test_small_run_goes_straight_to_claude(app, monkeypatch):
     with app.app_context():
         st = calc_explain.state(sid)
         assert st['stage'] == 'done' and st['done'] == 6, st['message']
-        assert (st['rewritten'], st['not_calc'], st['left']) == (3, 1, 2)
+        assert (st['rewritten'], st['not_calc'], st['unreached'], st['left']) == (3, 1, 1, 1)
+        assert asked.count(rows['letter']) == 2 and asked.count(rows['calc']) == 1
         assert calc_explain.MARK in db.session.get(MockJAMBQuestion, rows['teacher']).explanation
 
 
@@ -270,3 +275,33 @@ def test_rearranging_is_said_in_words():
     assert '<br>Make \\(a\\) the subject of the formula.<br>' in html
     only_words = {**part, 'working': [{'say': 'Make a the subject.'}]}
     assert render({'parts': [only_words], 'answer_text': '2'}) == ''
+
+
+def test_lost_replies_are_retried_once_and_counted_by_reason(app, monkeypatch):
+    """A reply cut off (max_tokens) is sent once more; if it's lost again the
+    summary says why. One that comes back the second time is saved."""
+    from utils import calc_explain
+    sid, rows = _seed(app)
+    kinds = {v: k for k, v in rows.items()}
+    b, queue = _setup(monkeypatch, kinds)
+    first = {'n': 0}
+    real = b.results
+
+    def results(bid):
+        for e in real(bid):
+            qid = int(e.custom_id[1:])
+            if qid == rows['calc'] or (qid == rows['teacher'] and bid == 'c1'):
+                e.result.message.stop_reason = 'max_tokens'
+                e.result.message.content[0].text = '{"id": %d, "calculation": true, "parts": [' % qid
+            yield e
+    b.results = results
+    c = _admin(app)
+    j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, '_csrf_token': _csrf(c)}).get_json()
+    assert j['ok']
+    _drain(app, queue)
+    assert sorted(int(r['custom_id'][1:]) for r in b.made[1]) == sorted([rows['calc'], rows['teacher'], rows['letter']])
+    with app.app_context():
+        st = calc_explain.state(sid)
+        assert st['stage'] == 'done' and st['failed'] == 1 and st['why'] == {'cut_off': 1}
+        assert 'cut off: 1' in st['message'] and 'second try' in st['message']
+        assert st['rewritten'] == 2            # unchecked, and teacher on its second go
