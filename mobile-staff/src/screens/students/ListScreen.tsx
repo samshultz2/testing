@@ -2,7 +2,7 @@
 // select mode with bulk actions, row actions, and the add / import / export
 // tools — gated by the same permissions as the website.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, TextInput, View } from 'react-native';
+import { ActivityIndicator, Animated, FlatList, Pressable, RefreshControl, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api, prefs } from '../../api';
 import { confirm } from '../../confirm';
@@ -177,7 +177,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
   const tone = (on: boolean) => ({ backgroundColor: on ? C.brand : C.card });
   const classList: any[] = filters.classes || [];
   const header = (
-    <View style={{ paddingHorizontal: 16, paddingTop: 12 }} onLayout={(e) => { headH.current = e.nativeEvent.layout.height; }}>
+    <View style={{ paddingHorizontal: 16, paddingTop: 12 }} onLayout={(e) => { headH.current = e.nativeEvent.layout.height; setHeadPx(Math.round(e.nativeEvent.layout.height)); }}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', height: 48, borderRadius: 14, paddingHorizontal: 14,
           backgroundColor: C.card, ...SOFT }}>
@@ -281,6 +281,11 @@ export default function StudentsListScreen({ navigation, route }: any) {
   // the rail appears once the filters and tiles have scrolled away
   const headH = useRef(400);
   const [pastHead, setPastHead] = useState(false);
+  // the rail shows from the start, just below the filters and tiles, and slides
+  // up as they scroll away (no re-render per scroll: an Animated value)
+  const scrollY = useRef(new Animated.Value(0)).current;
+  const [headPx, setHeadPx] = useState(400);
+  const [viewH, setViewH] = useState(0);
   // jump straight there (no animation): animating made the list crawl through every letter on the way
   const retries = useRef(0);
   const scrollTo = (i: number) => listRef.current?.scrollToIndex({ index: i, animated: false, viewPosition: 0 });
@@ -386,10 +391,10 @@ export default function StudentsListScreen({ navigation, route }: any) {
   if (!d && error) return <View style={{ flex: 1, backgroundColor: C.bg, padding: 16 }}><ErrorBox message={error} onRetry={() => load(query, 1)} /></View>;
 
   return (
-    <View style={{ flex: 1, backgroundColor: C.bg }}>
+    <View style={{ flex: 1, backgroundColor: C.bg }} onLayout={(e) => setViewH(e.nativeEvent.layout.height)}>
       <FlatList ref={listRef} data={rows} keyExtractor={(x) => String(x.id)} renderItem={renderRow} ListHeaderComponent={header}
         scrollEventThrottle={100}
-        onScroll={(e) => { const past = e.nativeEvent.contentOffset.y > headH.current - 60; if (past !== pastHead) setPastHead(past); }}
+        onScroll={(e) => { const y = e.nativeEvent.contentOffset.y; scrollY.setValue(y); const past = y > headH.current - 60; if (past !== pastHead) setPastHead(past); }}
         onScrollToIndexFailed={(info) => {
           // not laid out yet: land near it by the average row height, then settle exactly
           listRef.current?.scrollToOffset({ offset: headH.current + info.averageItemLength * info.index, animated: false });
@@ -425,19 +430,28 @@ export default function StudentsListScreen({ navigation, route }: any) {
         </View>
       ) : null}
 
-      {showRail && pastHead ? (
-        <View pointerEvents="box-none" style={{ position: 'absolute', right: 2, top: 0, bottom: selecting ? 120 : 90, justifyContent: 'center' }}>
-          <View style={{ backgroundColor: C.card, borderRadius: 14, paddingVertical: 6, paddingHorizontal: 2, borderWidth: 1, borderColor: C.line, opacity: 0.94 }}>
-            {rail.map((L) => (
-              <Pressable key={L} onPress={() => jump(L)} hitSlop={{ left: 14, right: 6 }} accessibilityLabel={`Jump to ${L}`}
-                style={{ width: 22, height: rail.length > 20 ? 17 : 21, alignItems: 'center', justifyContent: 'center' }}>
-                {jumping === L ? <ActivityIndicator size="small" color={C.brand} style={{ transform: [{ scale: 0.6 }] }} />
-                  : <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: 11 }}>{L}</Text>}
-              </Pressable>
-            ))}
-          </View>
-        </View>
-      ) : null}
+      {showRail && viewH ? (() => {
+        const bottomPad = selecting ? 120 : 90;
+        // letters shrink a little while the filters are still on screen, so the rail fits below them
+        const room = viewH - bottomPad - (pastHead ? 8 : Math.max(8, headPx + 6));
+        const itemH = Math.max(13, Math.min(rail.length > 20 ? 17 : 21, Math.floor((room - 14) / rail.length)));
+        const railH = rail.length * itemH + 14;
+        const start = Math.max(8, Math.min(headPx + 6, viewH - bottomPad - railH));
+        const top = scrollY.interpolate({ inputRange: [0, Math.max(1, start - 8)], outputRange: [start, 8], extrapolate: 'clamp' });
+        return (
+          <Animated.View pointerEvents="box-none" style={{ position: 'absolute', right: 2, top, height: railH }}>
+            <View style={{ backgroundColor: C.card, borderRadius: 14, paddingVertical: 6, paddingHorizontal: 2, borderWidth: 1, borderColor: C.line, opacity: 0.94 }}>
+              {rail.map((L) => (
+                <Pressable key={L} onPress={() => jump(L)} hitSlop={{ left: 14, right: 6 }} accessibilityLabel={`Jump to ${L}`}
+                  style={{ width: 22, height: itemH, alignItems: 'center', justifyContent: 'center' }}>
+                  {jumping === L ? <ActivityIndicator size="small" color={C.brand} style={{ transform: [{ scale: 0.6 }] }} />
+                    : <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: itemH < 15 ? 10 : 11 }}>{L}</Text>}
+                </Pressable>
+              ))}
+            </View>
+          </Animated.View>
+        );
+      })() : null}
 
       <FilterSheet open={filtersOpen} onClose={() => setFiltersOpen(false)} filters={filters} query={query} canSss3={canSss3}
         onApply={(q) => { setQuery((old) => ({ ...old, ...q })); setFiltersOpen(false); }} />
