@@ -281,7 +281,9 @@ export default function StudentsListScreen({ navigation, route }: any) {
   // the rail appears once the filters and tiles have scrolled away
   const headH = useRef(400);
   const [pastHead, setPastHead] = useState(false);
-  const scrollTo = (i: number) => listRef.current?.scrollToIndex({ index: i, animated: true, viewPosition: 0 });
+  // jump straight there (no animation): animating made the list crawl through every letter on the way
+  const retries = useRef(0);
+  const scrollTo = (i: number) => listRef.current?.scrollToIndex({ index: i, animated: false, viewPosition: 0 });
   const jump = async (L: string) => {
     haptic.tap();
     let list = rows;
@@ -303,7 +305,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
         i = list.findIndex((x) => letterOf(x) === L);
       }
     }
-    if (i >= 0) setTimeout(() => scrollTo(i), 60);
+    if (i >= 0) { retries.current = 0; setTimeout(() => scrollTo(i), 60); }
   };
 
   // Rows sit in one rounded card per letter, divided by hairlines.
@@ -389,8 +391,9 @@ export default function StudentsListScreen({ navigation, route }: any) {
         scrollEventThrottle={100}
         onScroll={(e) => { const past = e.nativeEvent.contentOffset.y > headH.current - 60; if (past !== pastHead) setPastHead(past); }}
         onScrollToIndexFailed={(info) => {
-          listRef.current?.scrollToOffset({ offset: info.averageItemLength * info.index, animated: false });
-          setTimeout(() => scrollTo(info.index), 120);
+          // not laid out yet: land near it by the average row height, then settle exactly
+          listRef.current?.scrollToOffset({ offset: headH.current + info.averageItemLength * info.index, animated: false });
+          if (retries.current++ < 4) setTimeout(() => scrollTo(info.index), 50);
         }}
         keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ paddingBottom: selecting ? 120 : 100 }}
         refreshControl={<RefreshControl refreshing={loading && !!d} onRefresh={() => load(query, 1)} colors={[C.brand]} tintColor={C.brand} />}
