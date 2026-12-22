@@ -67,8 +67,8 @@ function useBirthdays(enabled: boolean) {
 function HeaderIcon({ icon, label, onPress, badge }: { icon: IconName; label: string; onPress: () => void; badge?: number }) {
   return (
     <Pressable onPress={() => { haptic.tap(); onPress(); }} hitSlop={6} accessibilityLabel={label}
-      style={({ pressed }) => [{ width: 42, height: 42, borderRadius: 14, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', marginLeft: 8,
-        borderWidth: 1, borderColor: C.line }, pressed && { opacity: 0.6 }]}>
+      style={({ pressed }) => [{ width: 42, height: 42, borderRadius: 21, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', marginLeft: 8,
+        shadowColor: '#0f172a', shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 1 }, pressed && { opacity: 0.6 }]}>
       <Icon name={icon} size={20} color={C.ink} />
       {badge ? (
         <View style={{ position: 'absolute', top: -5, right: -5, minWidth: 19, height: 19, borderRadius: 10, backgroundColor: '#e11d48', alignItems: 'center', justifyContent: 'center',
@@ -82,9 +82,11 @@ function HeaderIcon({ icon, label, onPress, badge }: { icon: IconName; label: st
 
 function Head({ title, action, onAction }: { title: string; action?: string; onAction?: () => void }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 14, marginBottom: 10, paddingHorizontal: 2 }}>
-      <Text style={{ color: C.ink, fontFamily: F.bold, fontSize: 16 }}>{title}</Text>
-      {action ? <Text onPress={onAction} suppressHighlighting style={{ color: C.brand, fontFamily: F.semi, fontSize: 13.5 }}>{action}</Text> : null}
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 20, marginBottom: 10, paddingHorizontal: 2 }}>
+      <Text style={{ color: C.ink, fontFamily: F.headSemi, fontSize: 17, letterSpacing: -0.2 }}>{title}</Text>
+      {action ? (
+        <Text onPress={onAction} suppressHighlighting style={{ color: C.brand, fontFamily: F.bold, fontSize: 13, backgroundColor: C.soft, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 99, overflow: 'hidden' }}>{action}</Text>
+      ) : null}
     </View>
   );
 }
@@ -196,10 +198,10 @@ export default function HomeScreen({ navigation }: any) {
       ) : null}
 
       <View style={{ marginBottom: 16, paddingHorizontal: 2 }}>
-        <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: 12, letterSpacing: 1 }}>
-          {`${DAYS[weekday()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`.toUpperCase()}
+        <Text style={{ color: C.muted, fontFamily: F.medium, fontSize: 13.5 }}>
+          {`${DAYS[weekday()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`}
         </Text>
-        <Text style={{ color: C.ink, fontFamily: F.head, fontSize: 27, letterSpacing: -0.5, marginTop: 4 }} numberOfLines={2}>{greeting()}, {first}</Text>
+        <Text style={{ color: C.ink, fontFamily: F.head, fontSize: 28, letterSpacing: -0.8, marginTop: 2 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{greeting()}, {first}</Text>
         <Text style={{ color: C.muted, fontSize: 14, marginTop: 3 }} numberOfLines={1}>
           {[user?.role_label, fin?.selected_term].filter(Boolean).join(' · ')}
         </Text>
@@ -214,17 +216,17 @@ export default function HomeScreen({ navigation }: any) {
       {!nothing ? (
         <>
           <Head title="Quick actions" action="Menu" onAction={() => navigation.navigate('All')} />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16 }} contentContainerStyle={{ paddingHorizontal: 12 }}>
-            {actions.filter((a) => a[0]).map(([, label, icon, tint, go]) => (
+          <Tile style={{ flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 6, paddingVertical: 10 }}>
+            {actions.filter((a) => a[0]).slice(0, 8).map(([, label, icon, tint, go]) => (
               <Pressable key={label} onPress={() => { haptic.tap(); go(); }} accessibilityRole="button" accessibilityLabel={label.replace('\n', ' ')}
-                style={({ pressed }) => [{ width: 82, alignItems: 'center', paddingVertical: 2 }, pressed && { opacity: 0.6 }]}>
-                <View style={{ width: 58, height: 58, borderRadius: 19, backgroundColor: tbg(TINT[tint][0]), alignItems: 'center', justifyContent: 'center' }}>
-                  <Icon name={icon} size={25} color={tfg(TINT[tint][1])} />
+                style={({ pressed }) => [{ width: '25%', alignItems: 'center', paddingVertical: 8 }, pressed && { opacity: 0.6 }]}>
+                <View style={{ width: 50, height: 50, borderRadius: 17, backgroundColor: tbg(TINT[tint][0]), alignItems: 'center', justifyContent: 'center' }}>
+                  <Icon name={icon} size={23} color={tfg(TINT[tint][1])} />
                 </View>
-                <Text style={{ color: C.ink, fontFamily: F.semi, fontSize: 11.5, lineHeight: 15, textAlign: 'center', marginTop: 7 }}>{label}</Text>
+                <Text style={{ color: C.slate, fontFamily: F.medium, fontSize: 11.5, lineHeight: 15, textAlign: 'center', marginTop: 6 }} numberOfLines={2}>{label}</Text>
               </Pressable>
             ))}
-          </ScrollView>
+          </Tile>
         </>
       ) : null}
 
@@ -272,7 +274,7 @@ export default function HomeScreen({ navigation }: any) {
                 const done = !showTomorrow && tt.minutes >= p.m1;
                 return (
                   <View key={p.id} style={{ width: 150, borderRadius: 18, padding: 12, opacity: done ? 0.55 : 1,
-                    backgroundColor: now ? C.soft : C.card, borderWidth: 1, borderColor: now ? C.soft : C.line }}>
+                    backgroundColor: now ? C.soft : C.card, borderWidth: DARK ? 1 : 0, borderColor: C.line }}>
                     <Text style={{ color: now ? C.brand : C.muted, fontFamily: F.semi, fontSize: 11.5 }} numberOfLines={1}>{now ? 'NOW · ' : ''}{p.start} – {p.end}</Text>
                     <Text style={{ color: C.ink, fontFamily: F.bold, fontSize: 14.5, marginTop: 6 }} numberOfLines={1}>{p.cell.name}</Text>
                     <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 1 }} numberOfLines={1}>{p.cell.klass}</Text>
@@ -298,8 +300,8 @@ export default function HomeScreen({ navigation }: any) {
 
 /** A plain rounded panel (card colour, thin border, soft shadow in light mode). */
 function Tile({ children, style, onPress, label }: { children: React.ReactNode; style?: any; onPress?: () => void; label?: string }) {
-  const base = { backgroundColor: C.card, borderRadius: 20, padding: 14, borderWidth: 1, borderColor: C.line, marginBottom: 10,
-    ...(DARK ? null : { shadowColor: '#0f172a', shadowOpacity: 0.05, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 1 }) };
+  const base = { backgroundColor: C.card, borderRadius: 22, padding: 16, marginBottom: 10,
+    ...(DARK ? { borderWidth: 1, borderColor: C.line } : { shadowColor: '#1e1b4b', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 4 }, elevation: 1 }) };
   if (!onPress) return <View style={[base, style]}>{children}</View>;
   return (
     <Pressable onPress={() => { haptic.tap(); onPress(); }} accessibilityRole="button" accessibilityLabel={label}
@@ -347,7 +349,10 @@ function AttendanceTile({ st, pulse, onPress }: { st: any; pulse: any; onPress?:
     <Tile style={{ flex: 1, marginBottom: 0 }} onPress={onPress} label={`Attendance ${Math.round(st.average_attendance || 0)}% this term`}>
       <TileHead icon="checkbox-outline" tint="green" title="Attendance" />
       <Text style={big}>{Math.round(st.average_attendance || 0)}%</Text>
-      <Text style={{ color: C.muted, fontSize: 12, marginTop: 2 }} numberOfLines={1}>this term</Text>
+      <View style={{ height: 8, borderRadius: 8, overflow: 'hidden', marginTop: 10, backgroundColor: C.line }}>
+        <LinearGradient colors={['#34d399', '#059669']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ width: `${Math.min(100, Math.round(st.average_attendance || 0))}%`, height: '100%' }} />
+      </View>
+      <Text style={{ color: C.muted, fontSize: 12, marginTop: 6 }} numberOfLines={1}>this term</Text>
       {thisWeek != null ? (
         <Text style={{ color: C.muted, fontSize: 12, marginTop: 6 }} numberOfLines={1}>
           {delta != null ? (
@@ -453,9 +458,13 @@ function NowCard({ clock, reloadClock, tt, schoolDay, f, navigation, mini }:
   }
   const showMini = !schoolDay && !!mini;
   return (
-    <LinearGradient colors={['#7c3aed', '#4f46e5', '#3730a3']} start={{ x: 1, y: 0 }} end={{ x: 0, y: 1 }}
-      style={{ borderRadius: 24, padding: 18, marginBottom: 6, overflow: 'hidden' }}>
-      <View style={{ position: 'absolute', right: -60, top: -60, width: 200, height: 200, borderRadius: 100, borderWidth: 28, borderColor: 'rgba(255,255,255,0.07)' }} />
+    <LinearGradient colors={['#1c1a3a', '#0d0c1d']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+      style={{ borderRadius: 26, padding: 20, marginBottom: 6, overflow: 'hidden' }}>
+      {/* the logo's glow: violet top-right, cyan bottom-left */}
+      <LinearGradient colors={['rgba(109,93,252,0.55)', 'rgba(109,93,252,0)']} start={{ x: 1, y: 0 }} end={{ x: 0.35, y: 0.75 }}
+        style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
+      <LinearGradient colors={['rgba(34,211,238,0.22)', 'rgba(34,211,238,0)']} start={{ x: 0, y: 1 }} end={{ x: 0.45, y: 0.45 }}
+        style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         {labelIcon === 'dot'
           ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: a === 'out' || a === 'done' ? '#4ade80' : 'rgba(255,255,255,0.6)', marginRight: 7 }} />
@@ -467,7 +476,7 @@ function NowCard({ clock, reloadClock, tt, schoolDay, f, navigation, mini }:
       {progress ? (
         <>
           <View style={{ height: 6, borderRadius: 6, backgroundColor: 'rgba(255,255,255,0.2)', marginTop: 14, overflow: 'hidden' }}>
-            <View style={{ width: `${progress[0] * 100}%`, height: '100%', borderRadius: 6, backgroundColor: '#fff' }} />
+            <LinearGradient colors={['#8B7CFF', '#22D3EE']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ width: `${progress[0] * 100}%`, height: '100%', borderRadius: 6 }} />
           </View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 }}>
             {progress.slice(1).map((x, i) => <Text key={i} style={{ color: 'rgba(255,255,255,0.8)', fontSize: 12 }}>{x as string}</Text>)}
@@ -488,13 +497,13 @@ function NowCard({ clock, reloadClock, tt, schoolDay, f, navigation, mini }:
         <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>
           {buttons.map((b) => (
             <Pressable key={b.text} onPress={() => { haptic.tap(); b.go(); }} disabled={b.busy} accessibilityRole="button" accessibilityLabel={b.text}
-              style={({ pressed }) => [{ flex: 1, minHeight: 46, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-                b.primary ? { backgroundColor: '#fff' } : { backgroundColor: 'rgba(255,255,255,0.14)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)' },
+              style={({ pressed }) => [{ flex: 1, minHeight: 48, borderRadius: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
+                b.primary ? { backgroundColor: '#fff' } : { backgroundColor: 'rgba(255,255,255,0.10)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.16)' },
                 (pressed || b.busy) && { opacity: 0.8 }]}>
-              {b.busy ? <ActivityIndicator color={b.primary ? '#3730a3' : '#fff'} /> : (
+              {b.busy ? <ActivityIndicator color={b.primary ? '#15132b' : '#fff'} /> : (
                 <>
-                  <Icon name={b.icon} size={18} color={b.primary ? '#3730a3' : '#fff'} />
-                  <Text style={{ color: b.primary ? '#3730a3' : '#fff', fontFamily: F.bold, fontSize: 14.5, marginLeft: 7 }} numberOfLines={1}>{b.text}</Text>
+                  <Icon name={b.icon} size={18} color={b.primary ? '#15132b' : '#fff'} />
+                  <Text style={{ color: b.primary ? '#15132b' : '#fff', fontFamily: F.bold, fontSize: 14.5, marginLeft: 7 }} numberOfLines={1}>{b.text}</Text>
                 </>
               )}
             </Pressable>
