@@ -9,6 +9,7 @@ import { act, download, openUrl, upload, useSite, withQuery } from '../../site';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, Pill, s, Text } from '../../ui';
 import { HBars, Panel, StackBar } from '../results/charts';
+import { AudienceChips, NoticeCard } from './NoticeCard';
 import { tbg, tfg, tbd } from '../../theme';
 import { useLeaveGuard } from '../../leaveGuard';
 
@@ -504,6 +505,7 @@ export function AnnouncementsScreen({ route }: any) {
   const [edit, setEdit] = useState<any>(null);
   const [busy, setBusy] = useState(false);
   const [q, setQ] = useState('');
+  const [aud, setAud] = useState('');
   const write = !p.data?.perms?.read_only;
   const save = async () => {
     if (!edit.title.trim()) return notify('error', 'Give it a title.');
@@ -521,34 +523,33 @@ export function AnnouncementsScreen({ route }: any) {
   return (
     <PageView p={p}>{() => {
       const ql = q.trim().toLowerCase();
-      const items = (p.data.items || []).filter((a: any) => !ql || `${a.title} ${a.body}`.toLowerCase().includes(ql));
+      const items = (p.data.items || []).filter((a: any) => (!aud || a.audience === aud) && (!ql || `${a.title} ${a.body}`.toLowerCase().includes(ql)));
       return (
         <>
           <Head title="Announcements" sub={`${(p.data.items || []).length} posted`} right={write ? <Button title="Post" icon="add" onPress={() => setEdit({ ...blank })} /> : undefined} />
           {banner}
           {(p.data.items || []).length > 5 ? <Search value={q} onChange={setQ} placeholder="Search announcements" /> : null}
+          <AudienceChips items={p.data.items || []} value={aud} onChange={setAud} />
           {!items.length ? <Blank icon="megaphone" title="No announcements" text="Post a notice for staff, parents or students." /> : items.map((a: any) => (
-            <View key={a.id} style={[s.card, a.is_pinned && { borderWidth: 1, borderColor: tbd('#c7d2fe') }]}>
-              <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-                <View style={{ flex: 1 }}>
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginBottom: 4 }}>
-                    {a.is_pinned ? <Icon name="pin" size={14} color={C.brand} style={{ marginRight: 4 }} /> : null}
-                    <Badge text={a.category} tint={a.category === 'Urgent' ? 'rose' : 'indigo'} />
-                    <Text style={{ color: C.muted, fontSize: 12, marginLeft: 6 }}>{a.audience} · {a.created_at}{a.created_by ? ` · ${a.created_by}` : ''}</Text>
-                  </View>
-                  <Text style={{ fontFamily: F.bold, fontSize: 16, color: C.ink }}>{a.title}</Text>
-                </View>
-                {write ? <ActionMenu items={[{ icon: 'create', label: 'Edit', onPress: () => setEdit({ ...a }) }, { icon: 'trash', label: 'Delete', danger: true, onPress: () => del(a) }]} /> : null}
-              </View>
-              {a.body ? <Text style={{ color: C.slate, marginTop: 6, lineHeight: 20 }}>{a.body}</Text> : null}
+            <NoticeCard key={a.id} a={a}
+              right={write ? <ActionMenu items={[{ icon: 'create', label: 'Edit', onPress: () => setEdit({ ...a }) }, { icon: 'trash', label: 'Delete', danger: true, onPress: () => del(a) }]} /> : undefined}>
               <AttachChip att={a.attachment} />
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 }}>
-                {a.starts_on || a.ends_on ? <Text style={{ color: C.muted, fontSize: 12, marginRight: 12 }}>Shows {a.starts_on || 'now'} – {a.ends_on || 'until removed'}</Text> : null}
-                {a.needs_ack ? <Text style={{ color: C.good, fontSize: 12, fontWeight: '700' }}>{a.ack_count} acknowledged</Text> : null}
-                {!a.is_active ? <Text style={{ color: C.bad, fontSize: 12, marginLeft: 8 }}>Hidden</Text> : null}
-              </View>
-              {a.needs_ack ? <Button title="I've read this" kind="ghost" icon="checkmark-done" onPress={async () => { const r = await act(`/communication/announcements/${a.id}/ack`); notify(r.ok ? 'success' : 'error', r.ok ? 'Acknowledged.' : r.error); p.refresh(); }} style={{ marginTop: 8 }} /> : null}
-            </View>
+              {a.starts_on || a.ends_on || a.needs_ack ? (
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
+                  {a.starts_on || a.ends_on ? (
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 14 }}>
+                      <Icon name="calendar-outline" size={14} color={C.muted} />
+                      <Text style={{ color: C.muted, fontSize: 12.5, marginLeft: 5 }}>{a.starts_on || 'Now'} – {a.ends_on || 'until removed'}</Text>
+                    </View>) : null}
+                  {a.needs_ack ? (
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                      <Icon name="checkmark-done" size={15} color={tfg('#15803d')} />
+                      <Text style={{ color: tfg('#15803d'), fontSize: 12.5, fontFamily: F.bold, marginLeft: 5 }}>{a.ack_count} read it</Text>
+                    </View>) : null}
+                </View>
+              ) : null}
+              {a.needs_ack ? <Button title="I've read this" kind="soft" icon="checkmark-done" onPress={async () => { const r = await act(`/communication/announcements/${a.id}/ack`); notify(r.ok ? 'success' : 'error', r.ok ? 'Acknowledged.' : r.error); p.refresh(); }} style={{ marginTop: 10 }} /> : null}
+            </NoticeCard>
           ))}
           <Sheet open={!!edit} title={edit?.id ? 'Edit announcement' : 'New announcement'} onClose={() => setEdit(null)}>
             {edit ? (
