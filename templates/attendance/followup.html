@@ -78,4 +78,17 @@
   {% else %}<p class="text-muted" style="padding:1.25rem;margin:0">{% if status %}Nobody here for this filter.{% else %}No student is below {{ d.threshold }}% this term. 🎉{% endif %}</p>{% endif %}
 </div></div>
 {% endif %}
+{% if remind %}
+<div class="card" style="margin-top:1rem"><div class="card-body">
+  <h3 style="margin-top:0;font-size:1.05rem"><i class="fas fa-bell"></i> Register reminders</h3>
+  <p class="text-muted" style="margin-top:0">On school days, a form teacher whose register isn't taken by the first time gets a reminder in the app and on their phone. Admins get one list of classes still not taken at the second time.</p>
+  <form method="post" action="{{ url_for('attendance.followup_reminders') }}" style="display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <label style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" name="on" value="1" {% if remind[0] %}checked{% endif %}> Send reminders</label>
+    <label>Remind form teachers at<br><input type="time" name="at" value="{{ remind[1] }}" class="form-control" required></label>
+    <label>List for admins at<br><input type="time" name="admin_at" value="{{ remind[2] }}" class="form-control" required></label>
+    <button class="btn btn-primary">Save</button>
+  </form>
+</div></div>
+{% endif %}
 {% endblock %}

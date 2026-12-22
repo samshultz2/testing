@@ -635,7 +635,7 @@ _SUBSECTION_ENDPOINTS = {
                     'api_report_daily', 'api_report_weekly', 'api_report_termly',
                     'api_report_alerts', 'export_weekly', 'export_termly',
                     'export_alerts', 'attendance_alerts', 'print_register',
-                    'api_student_profile', 'followup', 'followup_calls_csv'},
+                    'api_student_profile', 'followup', 'followup_calls_csv', 'followup_reminders'},
         'interventions': {'api_interventions', 'api_intervention_open',
                           'api_intervention_note', 'api_intervention_status'},
         'notify': {'api_notify_absentees', 'api_notify_low'},

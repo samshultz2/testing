@@ -33,3 +33,19 @@ def test_student_page_shows_and_logs_calls(auth_client, school):
     assert 'Calls to parents' in html and 'Fever, back Monday' in html and 'Spoke to them' in html
     page = auth_client.get('/attendance/follow-up?tab=calls').get_data(as_text=True)
     assert 'Attendance follow-up' in page and 'Fever, back Monday' in page
+
+
+def test_admin_sets_register_reminder_times(app, auth_client, school):
+    from tests.conftest import auth_csrf
+    from models import SchoolSettings
+    ctx = app.app_context(); ctx.push()
+    r = auth_client.post('/attendance/follow-up/reminders', data={
+        '_csrf_token': auth_csrf(auth_client), 'on': '1', 'at': '09:45', 'admin_at': '12:30'})
+    assert r.status_code == 302
+    assert SchoolSettings.get('register_remind_at') == '09:45' and SchoolSettings.get('register_admin_at') == '12:30'
+    bad = auth_client.post('/attendance/follow-up/reminders', data={
+        '_csrf_token': auth_csrf(auth_client), 'at': '25:00', 'admin_at': '12:30'})
+    assert bad.status_code == 302 and SchoolSettings.get('register_remind_at') == '09:45'
+    assert 'Register reminders' in auth_client.get('/attendance/follow-up').get_data(as_text=True)
+    SchoolSettings.set('register_remind_at', '10:00', 'string', 't'); SchoolSettings.set('register_admin_at', '12:00', 'string', 't')
+    ctx.pop()

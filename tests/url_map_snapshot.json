@@ -1510,6 +1510,13 @@
 ]
 ],
 [
+"attendance.followup_reminders",
+"/attendance/follow-up/reminders",
+[
+"POST"
+]
+],
+[
 "attendance.index",
 "/attendance/",
 [

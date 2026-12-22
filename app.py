@@ -97,6 +97,12 @@ def _tick_one(app):
                                'Last date the daily fee-reminder job ran')
         # Daily library reminders (overdue + due-soon), opt-in via the automation
         # center; a DB-shared marker fires them once per day across all workers.
+        # Register reminders: form teachers at the set time, admins at midday.
+        try:
+            from utils.register_remind import run_register_reminders
+            run_register_reminders(app)
+        except Exception:
+            app.logger.exception('register reminders failed')
         # Students' daily study reminders (each at the time they chose).
         try:
             from utils.study_remind import run_reminders

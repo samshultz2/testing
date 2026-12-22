@@ -90,7 +90,10 @@ def followup():
     calls = calls_data(term, caas, cid, request.args.get('reason', ''), request.args.get('outcome', '')) if tab == 'calls' else []
     if request.args.get('format') == 'json' or request.headers.get('X-Requested-With') == 'fetch':
         return jsonify({**d, 'calls': calls})
+    from utils.access_control import is_admin
+    from utils.register_remind import settings as remind_settings
     return render_template('attendance/followup.html', d=d, calls=calls, tab=tab, class_id=cid,
+                           remind=remind_settings() if is_admin() else None,
                            status=request.args.get('status', ''), reason=request.args.get('reason', ''),
                            outcome=request.args.get('outcome', ''), reasons=PC.REASONS, outcomes=PC.OUTCOMES)
 
@@ -113,3 +116,26 @@ def followup_calls_csv():
                     r['contact_phone'], r['outcome_label'], r['reason_label'], r['note'], r['by']])
     return Response(buf.getvalue(), mimetype='text/csv',
                     headers={'Content-Disposition': 'attachment; filename="parent-calls-%s.csv"' % term.name.replace(' ', '-')})
+
+
+@attendance_bp.route('/follow-up/reminders', methods=['POST'])
+@login_required
+def followup_reminders():
+    """Admins: register reminder times (form teachers, then the midday list)."""
+    import re
+    from models import SchoolSettings
+    from utils.access_control import is_admin
+    from utils.register_remind import SET_ADMIN_AT, SET_AT, SET_ON
+    if not is_admin():
+        flash('Only admins can change register reminders.', 'error')
+        return redirect(url_for('attendance.followup'))
+    hhmm = re.compile(r'^([01]\d|2[0-3]):[0-5]\d$')
+    at, admin_at = (request.form.get('at') or '').strip(), (request.form.get('admin_at') or '').strip()
+    if not (hhmm.match(at) and hhmm.match(admin_at)):
+        flash('Enter the times as HH:MM, e.g. 10:00.', 'error')
+        return redirect(url_for('attendance.followup'))
+    SchoolSettings.set(SET_ON, '1' if request.form.get('on') else '0', 'string', 'Register reminders on')
+    SchoolSettings.set(SET_AT, at, 'string', 'Time form teachers are reminded to take the register')
+    SchoolSettings.set(SET_ADMIN_AT, admin_at, 'string', 'Time admins get the classes-not-taken list')
+    flash('Register reminders saved.', 'success')
+    return redirect(url_for('attendance.followup'))
