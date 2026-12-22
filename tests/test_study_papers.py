@@ -161,7 +161,9 @@ def test_daily_reminder_goes_once_and_not_after_studying(app, cleanup, monkeypat
         study_remind.run_reminders(app, now=day)
         assert sent == []                                                     # not yet 18:00
         study_remind.run_reminders(app, now=day.replace(hour=18, minute=5))
-        assert len(sent) == 1 and sent[0][0] == (stid,) and sent[0][1] == 'Your Daily mix is ready'
+        assert len(sent) == 1 and sent[0][0] == (stid,)
+        # a Monday: the week's JAMB focus subject leads, else the plain daily title
+        assert sent[0][1] == 'Your Daily mix is ready' or sent[0][1].startswith('This week: focus on')
         study_remind.run_reminders(app, now=day.replace(hour=19))
         assert len(sent) == 1                                                 # once a day
         db.session.add(StudyAnswer(student_id=stid, question_id=MockJAMBQuestion.query.filter_by(
