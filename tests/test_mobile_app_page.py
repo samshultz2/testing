@@ -102,6 +102,15 @@ def test_staff_app_page_and_download(app, client, monkeypatch, tmp_path):
     assert client.get('/app/edusyncra.apk').status_code == 404          # the student app is separate
 
 
+def _zip_bytes():
+    """A small but complete zip file, standing in for an APK."""
+    import io, zipfile
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:
+        z.writestr('AndroidManifest.xml', 'x' * 4096)
+    return b.getvalue()
+
+
 def test_apk_fetched_once_and_served_from_the_school_site(app, client, monkeypatch, tmp_path):
     import routes.mobile_app as m
     monkeypatch.setattr(m, '_apk_path', lambda name=None: '/nonexistent/x.apk')
@@ -109,11 +118,12 @@ def test_apk_fetched_once_and_served_from_the_school_site(app, client, monkeypat
     monkeypatch.setitem(app.config, 'MOBILE_APP_APK_URL', url)
     monkeypatch.setitem(app.config, 'MOBILE_APP_APK_MB', '41.5')
     monkeypatch.setitem(app.config, 'APP_DOWNLOADS_DIR', str(tmp_path / 'dl'))
-    body = b'PK\x03\x04' + b'7' * 4096
+    body = _zip_bytes()
     calls = []
 
     class Resp:
         status_code = 200
+        headers = {}
         def __enter__(self): return self
         def __exit__(self, *a): return False
         def iter_content(self, n): yield body
@@ -195,3 +205,39 @@ def test_download_waits_for_a_fetch_already_running(app, client, monkeypatch, tm
     assert started.wait(2)
     r = client.get('/app/edusyncra.apk')
     assert r.status_code == 200 and r.get_data().startswith(b'PK')
+
+
+def test_cut_off_apk_is_never_kept_or_served(app, client, monkeypatch, tmp_path):
+    """A fetch that stops part-way (the phone would say "package appears to be
+    invalid") is thrown away, and a broken copy kept earlier is fetched again."""
+    import routes.mobile_app as m
+    monkeypatch.setattr(m, '_apk_path', lambda name=None: '/nonexistent/x.apk')
+    url = 'https://downloads.example.org/staff/edusyncra-staff-1.7.0.apk'
+    monkeypatch.setitem(app.config, 'MOBILE_STAFF_APP_APK_URL', url)
+    monkeypatch.setitem(app.config, 'APP_DOWNLOADS_DIR', str(tmp_path / 'dl'))
+    whole = _zip_bytes()
+    state = {'body': whole[:len(whole) // 2], 'length': len(whole)}
+
+    class Resp:
+        status_code = 200
+        def __init__(self): self.headers = {'Content-Length': str(state['length'])}
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def iter_content(self, n): yield state['body']
+
+    import requests
+    monkeypatch.setattr(requests, 'get', lambda u, **kw: Resp())
+    with app.test_request_context('/'):
+        dest = m._kept_path(url)
+        assert m._download(url, dest) is False and not __import__('os').path.exists(dest)
+        # cut off without a length from the server: the missing zip ending gives it away
+        state['length'] = 0
+        assert m._download(url, dest) is False
+    # a broken copy already on the server is replaced by a whole one
+    import os
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    with open(dest, 'wb') as f:
+        f.write(whole[:len(whole) // 2])
+    state.update(body=whole, length=len(whole))
+    r = client.get('/app/edusyncra-staff.apk')
+    assert r.status_code == 200 and r.data == whole

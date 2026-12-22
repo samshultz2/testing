@@ -82,6 +82,7 @@ def _download(url, dest):
         with requests.get(url, stream=True, timeout=(10, 120)) as r:
             if r.status_code != 200:
                 return False
+            want = int(r.headers.get('Content-Length') or 0)
             n = 0
             with open(tmp, 'wb') as f:
                 for chunk in r.iter_content(1 << 20):
@@ -89,9 +90,13 @@ def _download(url, dest):
                     if n > MAX_APK:
                         return False
                     f.write(chunk)
-        with open(tmp, 'rb') as f:
-            if f.read(4) != b'PK\x03\x04':          # an APK is a zip file
-                return False
+        # A connection that drops part-way can end without an error: never keep
+        # a cut-off copy, or every phone is refused with "package appears to be invalid".
+        if want and n != want:
+            current_app.logger.warning('App download from %s stopped at %d of %d bytes', url, n, want)
+            return False
+        if not _whole_apk(tmp):
+            return False
         os.replace(tmp, dest)
         return True
     except Exception:
@@ -105,6 +110,19 @@ def _download(url, dest):
                 pass
 
 
+def _whole_apk(path):
+    """True when ``path`` is a complete zip (an APK): it starts as one and its
+    closing directory is there, which a cut-off file lacks."""
+    import zipfile
+    try:
+        with open(path, 'rb') as f:
+            if f.read(4) != b'PK\x03\x04':
+                return False
+        return zipfile.is_zipfile(path)
+    except OSError:
+        return False
+
+
 def _ensure_kept(url, wait=True, wait_secs=150):
     """The local copy of ``url``, fetching it if needed ('' if not there).
     With wait=False the fetch runs in the background and '' comes back now.
@@ -112,7 +130,12 @@ def _ensure_kept(url, wait=True, wait_secs=150):
     (up to ``wait_secs``) rather than being sent elsewhere."""
     dest = _kept_path(url)
     if os.path.isfile(dest):
-        return dest
+        if _whole_apk(dest):
+            return dest
+        try:                             # a broken copy from before: fetch it again
+            os.remove(dest)
+        except OSError:
+            pass
     with _fetch_lock:
         done = _fetching.get(url)
         busy = done is not None
