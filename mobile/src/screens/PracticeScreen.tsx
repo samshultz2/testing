@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { confirm } from '../confirm';
@@ -81,6 +81,8 @@ export default function PracticeScreen({ route, navigation }: any) {
   const [notes, setNotes] = useState<Record<number, string>>({});
   const [why, setWhy] = useState<Record<number, string>>({});
   const [whyBusy, setWhyBusy] = useState(false);
+  const [showRes, setShowRes] = useState(false);   // the results card, as on the website
+  const resShown = useRef(false);
   const shown = useRef(Date.now());
   const reported = useRef(false);
 
@@ -123,7 +125,7 @@ export default function PracticeScreen({ route, navigation }: any) {
         if (p && !legacy) await answerLocal(x as any, p, 'quiz').catch(() => {});
         else if (p) await queueAnswer(baseUrl, { qid: x.id, selected: p, at: localIso() }).catch(() => {});
       }
-      setMarks(mm); setHandedIn(true); goto(0); setBusy(false);
+      setMarks(mm); setHandedIn(true); goto(0); resShown.current = true; setShowRes(true); setBusy(false);
       return;
     }
     try {
@@ -133,14 +135,20 @@ export default function PracticeScreen({ route, navigation }: any) {
         const res = r.results[String(x.id)];
         if (res) mm[x.id] = { picked: picks[x.id] || null, correct: res.correct, key: res.key, explain: res.explain };
       }
-      setMarks(mm); setHandedIn(true); goto(0);
+      setMarks(mm); setHandedIn(true); goto(0); resShown.current = true; setShowRes(true);
     } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
   }, [handedIn, items, picks, offline, legacy, baseUrl]);
 
-  const left = useCountdown(quiz && data ? (data.minutes || 10) * 60 : null, () => { handIn(); });
+  // stops once handed in, so the screen isn't redrawn every second while reviewing
+  const left = useCountdown(quiz && data && !handedIn ? (data.minutes || 10) * 60 : null, () => { handIn(); });
 
   const score = useMemo(() => Object.values(marks).filter((x) => x.correct).length, [marks]);
   const finishedAll = items.length > 0 && (quiz ? handedIn : items.every((x) => marks[x.id]));
+
+  // practice: show the results card once the last question is answered
+  useEffect(() => {
+    if (finishedAll && !resShown.current) { resShown.current = true; const t = setTimeout(() => setShowRes(true), 900); return () => clearTimeout(t); }
+  }, [finishedAll]);
 
   const done = async () => {
     if (!reported.current && finishedAll) {
@@ -195,13 +203,57 @@ export default function PracticeScreen({ route, navigation }: any) {
   const isBookmarked = marked[q.id] ?? q.bookmarked;
   const tag = q.why === 'review' ? 'Review' : q.why === 'new' ? 'New' : '';
 
+  // ---- results card (as on the website): %, message, topics, next steps ----
+  const results = () => {
+    const doneN = items.filter((x) => marks[x.id]).length;
+    const pct = doneN ? Math.round((100 * score) / doneN) : 0;
+    const tone = (p: number) => (p >= 70 ? C.good : p >= 50 ? '#b45309' : C.bad);
+    const tops: Record<string, [number, number]> = {};
+    items.forEach((x: any) => { const mk2 = marks[x.id]; if (!mk2 || !x.topic) return; const t = tops[x.topic] = tops[x.topic] || [0, 0]; t[1]++; if (mk2.correct) t[0]++; });
+    const tk = Object.keys(tops).sort((a, b) => tops[a][0] / tops[a][1] - tops[b][0] / tops[b][1]);
+    const wrong = doneN - score;
+    const again = !daily && !workId && !packKey && !source;
+    const mistakes = again && wrong > 0 && (local || query);
+    const goMistakes = () => navigation.replace('Practice', local ? { ...route.params, local: { ...local, set: 'mistakes' } }
+      : { ...route.params, mode: 'practice', query: setParam(setParam(query || '', 'pick', 'mistakes'), 'mode', 'practice') });
+    return (
+      <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: C.bg }}>
+        <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+          <Card style={{ alignItems: 'stretch' }}>
+            <Text style={{ textAlign: 'center', fontSize: 56, fontWeight: '800', color: tone(pct) }}>{pct}%</Text>
+            <Text style={{ textAlign: 'center', color: C.slate, fontSize: 16 }}>{score} of {doneN} correct{doneN < items.length ? ` · ${items.length - doneN} skipped` : ''}</Text>
+            <Text style={{ textAlign: 'center', color: C.ink, fontWeight: '700', marginTop: 10, fontSize: 16 }}>
+              {pct >= 70 ? 'Great work — keep it up!' : pct >= 50 ? 'Good effort — review the ones you missed.' : 'Keep going — practise the topics below.'}</Text>
+            {offline ? <P muted style={{ textAlign: 'center', marginTop: 6 }}>Kept on this phone and sent to your school when you're back online.</P> : null}
+            {tk.length ? (
+              <View style={{ marginTop: 14, borderTopWidth: 1, borderTopColor: C.line }}>
+                {tk.map((t) => { const [a, n] = tops[t]; return (
+                  <View key={t} style={{ flexDirection: 'row', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
+                    <Text style={{ flex: 1, color: C.ink }}>{t}</Text>
+                    <Text style={{ fontWeight: '800', color: tone(Math.round((100 * a) / n)) }}>{a}/{n}</Text>
+                  </View>); })}
+              </View>
+            ) : null}
+            <View style={{ gap: 10, marginTop: 16 }}>
+              <Button title="Review my answers" icon="list-outline" onPress={() => { setShowRes(false); goto(0); }} />
+              {mistakes ? <Button title="Practise my mistakes" icon="refresh" kind="ghost" onPress={goMistakes} /> : null}
+              {again ? <Button title="Another set like this" icon="shuffle" kind="ghost" onPress={() => navigation.replace('Practice', { ...route.params })} /> : null}
+              <Button title={again ? 'Choose something else' : 'Done'} icon="options-outline" kind="ghost" onPress={done} />
+            </View>
+          </Card>
+        </ScrollView>
+      </View>
+    );
+  };
+
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
         <Text style={{ flex: 1, fontWeight: '700', color: C.ink }} numberOfLines={1}>{data?.title || title} · {i + 1}/{items.length}</Text>
         {q.calc || data?.calculator || isCalcSubject(q.subject) ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
         {quiz && !handedIn ? <Text style={{ fontWeight: '700', fontSize: 17, color: left < 60 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
-          : <Text style={{ color: C.brandDark, fontWeight: '700' }}>{score} right</Text>}
+          : <Pressable onPress={() => finishedAll && setShowRes(true)} hitSlop={8} accessibilityRole={finishedAll ? 'button' : undefined}>
+              <Text style={{ color: C.brandDark, fontWeight: '700' }}>{score} right{finishedAll ? ' ›' : ''}</Text></Pressable>}
       </View>
       {offline ? <Text style={{ backgroundColor: C.soft, color: C.brandDark, padding: 6, fontSize: 12, textAlign: 'center' }}>Kept on this phone — marked here, sent to your school when you are online</Text> : null}
       {err ? <Text style={{ backgroundColor: '#fff6f5', color: C.bad, padding: 8 }} onPress={() => setErr('')}>{err}</Text> : null}
@@ -248,6 +300,7 @@ export default function PracticeScreen({ route, navigation }: any) {
           <Text style={{ textAlign: 'center', fontWeight: '700', color: C.brandDark }}>You got {score} of {items.length} right.</Text>
         </View>
       ) : null}
+      {showRes ? results() : null}
       <Palette visible={pal} count={items.length} current={i} onClose={() => setPal(false)} onPick={goto}
         answered={(k) => !!picks[items[k].id]} />
       {data?.lesson ? <LessonSheet visible={lessonOpen} onClose={() => setLessonOpen(false)} topic={data.lesson_topic}
@@ -266,4 +319,10 @@ function esc(t: string) {
 function localIso() {
   const d = new Date(), p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+
+/** A query string with one parameter set (added or replaced). */
+function setParam(qs: string, k: string, v: string) {
+  const parts = qs.split('&').filter((x) => x && !x.startsWith(k + '='));
+  return [...parts, `${k}=${encodeURIComponent(v)}`].join('&');
 }

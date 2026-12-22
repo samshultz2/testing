@@ -19,17 +19,29 @@ export default function QuestionView({ base, q, dollars, local, onPick }:
   const pick = useRef(onPick);
   pick.current = onPick;
 
-  const push = () => {
-    if (ready.current && latest.current) {
-      ref.current?.run(`window.renderQ(${JSON.stringify(latest.current)})`);
-    }
+  // Only redraw when something changed (a timer ticking re-renders the screen
+  // every second), and keep the scroll position when it's the same question:
+  // renderQ scrolls to the top, which is right only for a new question.
+  const sent = useRef('');
+  const which = useRef('');
+  const push = (force?: boolean) => {
+    if (!ready.current || !latest.current) return;
+    const json = JSON.stringify(latest.current);
+    if (!force && json === sent.current) return;
+    const id = `${latest.current.num || ''}|${latest.current.html}`;
+    const same = !force && id === which.current;
+    sent.current = json; which.current = id;
+    ref.current?.run(same
+      ? `(function(){var y=window.scrollY;window.renderQ(${json});window.scrollTo(0,y);})()`
+      : `window.renderQ(${json})`);
   };
-  useEffect(push, [q]);
+  const json = q ? JSON.stringify(q) : '';
+  useEffect(() => push(), [json]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <WebDoc ref={ref} base={base} dollars={dollars} local={local}
       onMessage={(m) => {
-        if (m.type === 'ready') { ready.current = true; push(); }
+        if (m.type === 'ready') { ready.current = true; push(true); }
         else if (m.type === 'pick' && pick.current) pick.current(m.key);
       }} />
   );
