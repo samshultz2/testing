@@ -4,7 +4,8 @@ import { api, Form, seemsOffline } from '../api';
 import { sendOrQueue } from '../outbox';
 import { haptic } from '../native';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, Choices, Empty, ErrorBox, Loading, Screen, Section, Text } from '../ui';
+import { Button, C, Card, Choices, Empty, ErrorBox, F, Icon, Loading, Screen, Section, Text } from '../ui';
+import { SaveBar } from '../kit';
 import { tbg, tfg, tbd } from '../theme';
 import { getScoreMeta, getSheet, onScoreStatus, saveScoresLocal, scoreStatus, syncScores, ScoreMeta, SheetDoc, sheetKey } from '../offline/scores';
 import { ScoreStrip } from './OfflineScreens';
@@ -114,7 +115,10 @@ export default function ScoresScreen({ navigation }: any) {
   if (page.loading && !d) return <Loading page />;
   if (page.error && !d) return <Screen><ErrorBox message={page.error} onRetry={page.reload} /></Screen>;
   if (!d) return null;
+  const total = (d.students_data || []).length;
+  const filled = (d.students_data || []).filter((x: any) => { const v = (vals[x.id] || '').trim(); return v !== '' && !isNaN(Number(v)) && Number(v) >= 0 && Number(v) <= max; }).length;
   return (
+    <View style={{ flex: 1, backgroundColor: C.bg }}>
     <Screen>
       <Section title={(d.terms?.find((t: any) => t.id === d.term_id)?.full_name || 'This term') + (d.offline && onlineFailed ? ' · offline' : '')} />
       <ScoreStrip kept={!!local?.has_selection || !!local?.sheet_key && !local?.missing} onOpen={() => navigation.navigate('Offline')} />
@@ -124,14 +128,17 @@ export default function ScoresScreen({ navigation }: any) {
         <Button title="Import from Excel, photo or paste" icon="cloud-upload-outline" kind="soft" style={{ marginBottom: 12 }}
           onPress={() => navigation.navigate('ScoreImports', { term_id: d.term_id, assignment_id: sel.assignment_id, class_subject_id: sel.class_subject_id })} />
       ) : null}
+      {d.assignments?.length ? <Step n={1} label="Class" /> : null}
       {d.assignments?.length ? (
         <Choices items={d.assignments.map((a: any) => ({ value: a.id, label: a.display_name }))} value={sel.assignment_id}
           onChange={(v) => setSel({ assignment_id: v })} />
       ) : <Card><Empty icon="school-outline" text="You have no classes to enter scores for this term." /></Card>}
+      {sel.assignment_id && d.class_subjects?.length ? <Step n={2} label="Subject" /> : null}
       {sel.assignment_id ? (d.class_subjects?.length ? (
         <Choices items={d.class_subjects.map((c: any) => ({ value: c.id, label: c.subject_name }))} value={sel.class_subject_id}
           onChange={(v) => setSel({ assignment_id: sel.assignment_id, class_subject_id: v })} />
       ) : <Card><Empty icon="book-outline" text="No subjects of yours in this class." /></Card>) : null}
+      {sel.class_subject_id ? <Step n={3} label="Score column" /> : null}
       {sel.class_subject_id ? (
         <Choices items={(d.assessment_types || []).map((a: any) => ({ value: a.id, label: `${a.name} /${a.max_score}` }))}
           value={sel.assessment_type_id} onChange={(v) => setSel({ ...sel, assessment_type_id: v })} />
@@ -139,21 +146,35 @@ export default function ScoresScreen({ navigation }: any) {
       {page.loading && !local ? <Loading /> : null}
       {d.has_selection && (local || !page.loading) ? (
         <>
-          <Card style={{ paddingVertical: 6 }}>
-            <View style={{ flexDirection: 'row', paddingVertical: 8 }}>
-              <Text style={{ flex: 1, color: C.muted, fontSize: 13 }}>{d.selected_subject} · {d.selected_assessment}</Text>
-              <Text style={{ color: C.muted, fontSize: 13 }}>out of {max}</Text>
+          <Card style={{ paddingTop: 16, paddingBottom: 6 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: F.headSemi, color: C.ink, fontSize: 17 }} numberOfLines={1}>{d.selected_subject}</Text>
+                <Text style={{ color: C.muted, fontSize: 13.5, marginTop: 1 }}>{d.selected_assessment} · out of {max}</Text>
+              </View>
+              <View style={{ alignItems: 'flex-end' }}>
+                <Text style={{ fontFamily: F.head, fontSize: 20, color: filled === total && total ? tfg('#15803d') : C.ink }}>{filled}<Text style={{ fontSize: 13, color: C.faint }}> / {total}</Text></Text>
+                <Text style={{ color: C.muted, fontSize: 12 }}>entered</Text>
+              </View>
+            </View>
+            <View style={{ height: 6, borderRadius: 6, backgroundColor: C.line, marginTop: 12, marginBottom: 6, overflow: 'hidden' }}>
+              <View style={{ width: `${total ? (filled / total) * 100 : 0}%`, height: '100%', borderRadius: 6, backgroundColor: filled === total ? tbg('#16a34a') : C.brand }} />
             </View>
             {(d.students_data || []).map((s: any, i: number) => {
               const v = vals[s.id] ?? '';
               const wrong = v.trim() !== '' && (isNaN(Number(v)) || Number(v) < 0 || Number(v) > max);
+              const has = v.trim() !== '' && !wrong;
               return (
-                <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 7, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
-                  <Text style={{ flex: 1, color: C.ink }} numberOfLines={1}>{i + 1}. {s.full_name}</Text>
+                <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
+                  <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: tbg(has ? '#dcfce7' : '#f1f5f9'), alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
+                    {has ? <Icon name="checkmark" size={14} color={tfg('#15803d')} />
+                      : <Text style={{ color: C.muted, fontFamily: F.bold, fontSize: 11.5 }}>{i + 1}</Text>}
+                  </View>
+                  <Text style={{ flex: 1, color: C.ink, fontFamily: F.medium, fontSize: 15 }} numberOfLines={1}>{s.full_name}</Text>
                   <TextInput value={v} onChangeText={(t) => { dirty.current = selKey; setVals({ ...vals, [s.id]: t.replace(',', '.') }); }}
-                    keyboardType="decimal-pad" placeholder="—" placeholderTextColor={C.faint} accessibilityLabel={`${s.full_name} score`}
-                    style={{ width: 74, height: 40, borderRadius: 10, borderWidth: 1.5, textAlign: 'center', fontSize: 16, color: C.ink,
-                      borderColor: tbd(wrong ? C.bad : C.line), backgroundColor: tbg(wrong ? '#fff1f2' : '#f8fafc') }} />
+                    keyboardType="decimal-pad" placeholder="–" placeholderTextColor={C.faint} accessibilityLabel={`${s.full_name} score`}
+                    style={{ width: 70, height: 42, borderRadius: 14, borderWidth: wrong ? 1.5 : 0, textAlign: 'center', fontSize: 17, fontFamily: F.bold,
+                      color: wrong ? C.bad : C.ink, borderColor: C.bad, backgroundColor: tbg(wrong ? '#fff1f2' : has ? '#eef2ff' : '#f3f5f9'), outlineStyle: 'none' } as any} />
                 </View>
               );
             })}
@@ -161,11 +182,28 @@ export default function ScoresScreen({ navigation }: any) {
           </Card>
           {bad ? <Text style={{ color: C.bad, textAlign: 'center', marginBottom: 10 }}>Scores must be between 0 and {max}.</Text> : null}
           {err ? <ErrorBox message={err} /> : null}
-          {msg ? <Text style={{ color: C.good, textAlign: 'center', marginBottom: 10, fontWeight: '600' }}>{msg}</Text> : null}
-          <Button title="Save scores" icon="save-outline" busy={busy} disabled={bad || !d.students_data?.length} onPress={save} />
-          <Text style={{ color: C.muted, fontSize: 12.5, textAlign: 'center', marginTop: 10 }}>Leave a box empty to skip that student.</Text>
+          {msg ? <Text style={{ color: C.good, textAlign: 'center', marginBottom: 10, fontFamily: F.semi }}>{msg}</Text> : null}
+          <Text style={{ color: C.muted, fontSize: 12.5, textAlign: 'center', marginTop: 4, marginBottom: 12 }}>Leave a box empty to skip that student.</Text>
         </>
       ) : null}
     </Screen>
+    {d.has_selection && (local || !page.loading) && d.students_data?.length ? (
+      <SaveBar text={`${filled} of ${total} entered`} sub={bad ? `Scores must be 0 to ${max}` : `${d.selected_subject} · ${d.selected_assessment}`}>
+        <Button title="Save" icon="checkmark" busy={busy} disabled={bad} onPress={save} style={{ minWidth: 120 }} />
+      </SaveBar>
+    ) : null}
+    </View>
+  );
+}
+
+/** "① Class" — the step label above each row of choices. */
+function Step({ n, label }: { n: number; label: string }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8, marginLeft: 2 }}>
+      <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: C.soft, alignItems: 'center', justifyContent: 'center', marginRight: 7 }}>
+        <Text style={{ color: C.brand, fontFamily: F.bold, fontSize: 11 }}>{n}</Text>
+      </View>
+      <Text style={{ color: C.muted, fontFamily: F.semi, fontSize: 13 }}>{label}</Text>
+    </View>
   );
 }

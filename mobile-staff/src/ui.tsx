@@ -418,9 +418,8 @@ export function Choices<T extends string | number>({ items, value, onChange }:
         return (
           <Pressable key={String(it.value)} accessibilityRole="button" accessibilityState={{ selected: on }}
             onPress={() => onChange(it.value)}
-            style={{ backgroundColor: tbg(on ? C.brand : '#fff'), borderColor: tbd(on ? C.brand : C.line), borderWidth: 1.5,
-              borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, marginRight: 8 }}>
-            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '600', fontSize: 14 }}>{it.label}</Text>
+            style={{ backgroundColor: on ? C.ink : C.card, borderRadius: 999, paddingHorizontal: 15, paddingVertical: 9, marginRight: 8 }}>
+            <Text style={{ color: on ? C.bg : C.slate, fontFamily: on ? F.bold : F.medium, fontSize: 14 }}>{it.label}</Text>
           </Pressable>
         );
       })}

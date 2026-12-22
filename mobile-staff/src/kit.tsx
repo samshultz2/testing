@@ -287,10 +287,11 @@ export function SaveBar({ text, sub, children, onClose }: { text: string; sub?: 
     );
   }
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg('#fff'), borderTopWidth: 1, borderTopColor: C.line,
-      paddingHorizontal: 16, paddingTop: 10, paddingBottom: insets.bottom + 10 }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderTopLeftRadius: 22, borderTopRightRadius: 22,
+      shadowColor: '#1e1b4b', shadowOpacity: 0.1, shadowRadius: 16, shadowOffset: { width: 0, height: -4 }, elevation: 10,
+      paddingHorizontal: 18, paddingTop: 12, paddingBottom: insets.bottom + 12 }}>
       <View style={{ flex: 1, marginRight: 10 }}>
-        <Text style={{ fontWeight: '700', color: C.ink }}>{text}</Text>
+        <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 15 }}>{text}</Text>
         {sub ? <Text style={{ fontSize: 12, color: C.muted }}>{sub}</Text> : null}
       </View>
       {children}
