@@ -53,6 +53,17 @@ def run(app, a):
     live = ApiToken.query.filter(ApiToken.revoked_at.is_(None), ApiToken.push_token.isnot(None))
     print('Staff phones that can get pushes:  ', live.filter(ApiToken.kind == 'staff').count())
     print('Student phones that can get pushes:', live.filter(ApiToken.kind == 'student').count())
+    from utils.app_push import recent_log
+    log = recent_log()
+    if log:
+        print('Last student pushes sent (newest last):')
+        for e in log[-8:]:
+            ans = ', '.join('%s x%s' % (k, v) for k, v in (e.get('answers') or {}).items()) or 'no answer recorded'
+            print('  %s  %s message(s) to %s phone(s)  Expo: %s' % (e.get('at'), e.get('messages'), e.get('phones'), ans))
+        print('  (ok = delivered to Google for the phone; InvalidCredentials = the Firebase key is not on expo.dev'
+              ' for that app; DeviceNotRegistered = app removed or signed out)')
+    else:
+        print('Last student pushes sent: none yet. Post a notice for Students, wait a minute, run this again.')
     if a.staff:
         u = User.query.filter_by(username=a.staff).first()
         if u is None:

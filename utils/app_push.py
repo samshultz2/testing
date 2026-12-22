@@ -55,27 +55,40 @@ def messages(tokens, title, body='', url=None):
              'channelId': 'default', 'priority': 'high', 'data': {'url': path[:300]}} for t in tokens]
 
 
-def _post(batch, timeout=10):
-    """Send one batch (<=100); returns the tokens Expo says are gone."""
+def _post(batch, timeout=10, tally=None):
+    """Send one batch (<=100); returns the tokens Expo says are gone. When
+    ``tally`` is a dict, counts each answer ('ok' or Expo's error code)."""
     import requests
     gone = []
     try:
         r = requests.post(EXPO_URL, data=json.dumps(batch), timeout=timeout,
                           headers={'Content-Type': 'application/json', 'Accept': 'application/json'})
-        tickets = (r.json() or {}).get('data') or []
-        for msg, tk in zip(batch, tickets if isinstance(tickets, list) else []):
-            if (tk or {}).get('status') == 'error' and \
+        body = r.json() or {}
+        tickets = body.get('data') or []
+        if tally is not None and not isinstance(tickets, list):
+            tickets = []
+        if tally is not None and not tickets:
+            err = (body.get('errors') or [{}])[0]
+            tally[err.get('code') or ('HTTP %s' % r.status_code)] = tally.get(err.get('code') or ('HTTP %s' % r.status_code), 0) + len(batch)
+        for msg, tk in zip(batch, tickets):
+            tk = tk or {}
+            if tally is not None:
+                k = 'ok' if tk.get('status') == 'ok' else ((tk.get('details') or {}).get('error') or 'error')
+                tally[k] = tally.get(k, 0) + 1
+            if tk.get('status') == 'error' and \
                     ((tk.get('details') or {}).get('error') == 'DeviceNotRegistered'):
                 gone.append(msg['to'])
-    except Exception:
-        pass
+    except Exception as e:
+        if tally is not None:
+            k = 'could not reach Expo (%s)' % e.__class__.__name__
+            tally[k] = tally.get(k, 0) + len(batch)
     return gone
 
 
-def _send_all(msgs, on_gone=None):
+def _send_all(msgs, on_gone=None, tally=None):
     gone = []
     for i in range(0, len(msgs), 100):
-        gone += _post(msgs[i:i + 100])
+        gone += _post(msgs[i:i + 100], tally=tally)
     if gone and on_gone:
         try:
             on_gone(gone)
@@ -148,6 +161,43 @@ def student_messages(token, items):
                     'data': {'screen': str(x.get('screen') or 'Home')[:40],
                              'params': {k: v for k, v in params.items() if isinstance(v, (int, str))}}})
     return out
+
+
+LOG_KEY = 'apppush-log'
+
+
+def _log(entry):
+    """Keep the last 20 student push sends (time, how many, Expo's answers);
+    no names, no push addresses. Shown by scripts/push_check.py."""
+    import json as _json
+    from datetime import timedelta
+    from models import db, local_now
+    from models.analytics_models import AnalyticsCache
+    try:
+        row = AnalyticsCache.query.filter_by(cache_key=LOG_KEY).first()
+        if row is None:
+            row = AnalyticsCache(cache_key=LOG_KEY, cache_value='[]')
+            db.session.add(row)
+        try:
+            rows = _json.loads(row.cache_value) or []
+        except ValueError:
+            rows = []
+        entry['at'] = local_now().strftime('%Y-%m-%d %H:%M:%S')
+        row.cache_value = _json.dumps((rows + [entry])[-20:])
+        row.expires_at = local_now() + timedelta(days=365)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+
+
+def recent_log():
+    import json as _json
+    from models.analytics_models import AnalyticsCache
+    row = AnalyticsCache.query.filter_by(cache_key=LOG_KEY).first()
+    try:
+        return _json.loads(row.cache_value) if row else []
+    except ValueError:
+        return []
 
 
 def remember_seen(api_token, items):
@@ -240,5 +290,47 @@ def run_student_push(app, send=True):
         db.session.rollback()
         return []
     if msgs and send:
-        _send_all(msgs, on_gone=_prune)
+        tally = {}
+        _send_all(msgs, on_gone=_prune, tally=tally)
+        _log({'phones': len({m['to'] for m in msgs}), 'messages': len(msgs), 'answers': tally})
     return msgs
+
+
+def student_push_now(app):
+    """Run the student pass straight away (e.g. a notice was just posted), in
+    the background so the page answers at once. On PostgreSQL it shares the
+    scheduler's lock, so it never runs alongside the minute job (no doubles);
+    if the job is running right now, the job sends it instead."""
+    if not _enabled(app):
+        return
+    import threading
+    from flask import g
+    eng = g.get('tenant_engine')
+
+    def work():
+        with app.app_context():
+            if eng is not None:
+                g.tenant_engine = eng
+            from models import db
+            from sqlalchemy import text
+            locked = False
+            try:
+                if db.session.get_bind().dialect.name == 'postgresql':
+                    from app import _SCHED_LOCK_KEY
+                    locked = bool(db.session.execute(text('SELECT pg_try_advisory_lock(:k)'),
+                                                     {'k': _SCHED_LOCK_KEY}).scalar())
+                    if not locked:
+                        return
+                run_student_push(app)
+            except Exception:
+                db.session.rollback()
+            finally:
+                if locked:
+                    try:
+                        db.session.execute(text('SELECT pg_advisory_unlock(:k)'), {'k': _SCHED_LOCK_KEY})
+                        db.session.commit()
+                    except Exception:
+                        db.session.rollback()
+                db.session.remove()
+
+    threading.Thread(target=work, daemon=True).start()

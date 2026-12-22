@@ -83,18 +83,28 @@ def _tick_one(app):
         if not got:
             return                                  # another worker owns this tick
     try:
-        from utils.comms import dispatch_due_scheduled
-        dispatch_due_scheduled()
+        # Each step is guarded on its own so one failing never stops the rest
+        # (e.g. the student app's school-news push below).
+        try:
+            from utils.comms import dispatch_due_scheduled
+            dispatch_due_scheduled()
+        except Exception:
+            db.session.rollback()
+            app.logger.exception('scheduled messages failed')
         # Daily fee reminders: a DB-shared marker so they fire once per day across
         # ALL workers (a per-process flag would fire once per worker).
         import time as _t
         from models.models import SchoolSettings
         today = _t.strftime('%Y-%m-%d')
-        if SchoolSettings.get('last_fee_reminder_date') != today:
-            from utils.reminders import run_fee_reminders
-            run_fee_reminders(app)                  # opt-in; no-op unless enabled
-            SchoolSettings.set('last_fee_reminder_date', today, 'string',
-                               'Last date the daily fee-reminder job ran')
+        try:
+            if SchoolSettings.get('last_fee_reminder_date') != today:
+                from utils.reminders import run_fee_reminders
+                run_fee_reminders(app)                  # opt-in; no-op unless enabled
+                SchoolSettings.set('last_fee_reminder_date', today, 'string',
+                                   'Last date the daily fee-reminder job ran')
+        except Exception:
+            db.session.rollback()
+            app.logger.exception('fee reminders failed')
         # Daily library reminders (overdue + due-soon), opt-in via the automation
         # center; a DB-shared marker fires them once per day across all workers.
         # Register reminders: form teachers at the set time, admins at midday.

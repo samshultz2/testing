@@ -239,6 +239,13 @@ def add_announcement():
     db.session.add(a)
     db.session.commit()
     _tell_staff(a)
+    if (a.audience or 'All') in ('All', 'Students'):
+        try:
+            from flask import current_app
+            from utils.app_push import student_push_now
+            student_push_now(current_app._get_current_object())
+        except Exception:
+            pass
     return _ok('Announcement posted.', url_for('comms.announcements'))
 
 
