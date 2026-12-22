@@ -56,10 +56,15 @@ const header = {
   headerStyle: { backgroundColor: C.bg }, headerShadowVisible: false, headerTintColor: C.ink,
   headerTitleStyle: { fontFamily: F.head, fontSize: 19, color: C.ink }, headerBackButtonDisplayMode: 'minimal' as const,
   contentStyle: { backgroundColor: C.bg },
+  animation: 'slide_from_right' as const,       // native, smooth on old phones too
 };
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 const icon = (name: string) => ({ color, focused }: { color: string; focused: boolean }) =>
-  <Ionicons name={(focused ? name : name + '-outline') as IconName} size={23} color={color} />;
+  // Material-style pill behind the selected tab's icon.
+  <View style={{ paddingHorizontal: 16, paddingVertical: 3, borderRadius: 999,
+    backgroundColor: focused && /^#[0-9a-f]{6}$/i.test(color) ? color + '1f' : 'transparent' }}>
+    <Ionicons name={(focused ? name : name + '-outline') as IconName} size={22} color={color} />
+  </View>;
 
 function MainTabs() {
   // React Navigation's default bar is 49pt tall: too short for an icon plus a
@@ -68,7 +73,7 @@ function MainTabs() {
   const insets = useSafeAreaInsets();
   return (
     <Tabs.Navigator screenOptions={{
-      headerShown: false, tabBarActiveTintColor: C.brand, tabBarInactiveTintColor: C.faint,
+      headerShown: false, tabBarActiveTintColor: C.brand, tabBarInactiveTintColor: C.faint, tabBarAllowFontScaling: false,
       tabBarLabelStyle: { fontSize: 11.5, lineHeight: 15, fontFamily: F.semi, marginTop: 2 },
       tabBarStyle: { backgroundColor: '#fff', borderTopColor: C.line, height: 64 + insets.bottom },
       tabBarItemStyle: { paddingTop: 6 },

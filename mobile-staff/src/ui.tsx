@@ -1,10 +1,9 @@
 // The app's look, matched to the school web portal: slate background, white
 // rounded cards with soft shadows, an indigo accent, DM Sans for text and
 // Space Grotesk for headings, and icon tiles in soft tints.
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, TextInput,
-  TextInputProps, TextProps, View, ViewStyle,
+  AccessibilityInfo, ActivityIndicator, Animated, Easing, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, TextInput, TextInputProps, TextProps, View, ViewStyle,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -36,10 +35,55 @@ function family(w: any) {
 }
 
 /** Text in DM Sans: picks the font file that matches the style's fontWeight. */
+/** Biggest text size the app follows from the phone's font setting. Phones set
+ *  to huge text still get bigger letters, but layouts don't break. */
+export const FS = 1.3;
+
+/** Android's own touch ripple (drawn natively; older phones too). */
+const ANDROID = Platform.OS === 'android';
+const RIPPLE = { color: 'rgba(79,70,229,0.12)', foreground: true };
+const RIPPLE_LIGHT = { color: 'rgba(255,255,255,0.25)', foreground: true };
+
+// Is "Remove animations" on? Then the loading placeholders stay still.
+let reduceMotion = false;
+AccessibilityInfo.isReduceMotionEnabled?.().then((v) => { reduceMotion = !!v; }).catch(() => {});
+AccessibilityInfo.addEventListener?.('reduceMotionChanged', (v: boolean) => { reduceMotion = !!v; });
+
+/** Grey shapes where the content will appear, gently pulsing (cheap: one
+ *  opacity animation on the native side, fine on old phones). */
+function Skeleton({ text }: { text?: string }) {
+  const pulse = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (reduceMotion) return;
+    const a = Animated.loop(Animated.sequence([
+      Animated.timing(pulse, { toValue: 0.5, duration: 750, easing: Easing.inOut(Easing.ease), useNativeDriver: Platform.OS !== 'web' }),
+      Animated.timing(pulse, { toValue: 1, duration: 750, easing: Easing.inOut(Easing.ease), useNativeDriver: Platform.OS !== 'web' }),
+    ]));
+    a.start();
+    return () => a.stop();
+  }, [pulse]);
+  const bar = (w: any, h = 12, mt = 10) => <View style={{ width: w, height: h, borderRadius: h / 2, backgroundColor: '#e2e8f0', marginTop: mt }} />;
+  return (
+    <View style={{ flex: 1, backgroundColor: C.bg, padding: 16 }} accessibilityRole="progressbar" accessibilityLabel={text || 'Loading'}>
+      <Animated.View style={{ opacity: pulse }}>
+        <View style={{ height: 132, borderRadius: 24, backgroundColor: '#dfe4f3', marginBottom: 16 }} />
+        {[0, 1, 2].map((i) => (
+          <View key={i} style={[s.card, { flexDirection: 'row', alignItems: 'center' }]}>
+            <View style={{ width: 42, height: 42, borderRadius: 13, backgroundColor: '#e2e8f0', marginRight: 14 }} />
+            <View style={{ flex: 1 }}>{bar(i === 1 ? '50%' : '68%', 13, 0)}{bar(i === 2 ? '80%' : '92%', 10)}</View>
+          </View>
+        ))}
+      </Animated.View>
+      {text ? <Text style={{ marginTop: 6, color: C.muted, textAlign: 'center' }}>{text}</Text> : null}
+    </View>
+  );
+}
+
+/** Text in DM Sans (capped font scaling, see FS). */
 export function Text(props: TextProps) {
   const st: any = StyleSheet.flatten(props.style) || {};
-  if (st.fontFamily) return <RNText {...props} />;
-  return <RNText {...props} style={[props.style, { fontFamily: family(st.fontWeight), fontWeight: 'normal' }]} />;
+  if (st.fontFamily) return <RNText maxFontSizeMultiplier={FS} {...props} />;
+  return <RNText maxFontSizeMultiplier={FS} {...props} style={[props.style, { fontFamily: family(st.fontWeight), fontWeight: 'normal' }]} />;
 }
 
 export type IconName = React.ComponentProps<typeof Ionicons>['name'];
@@ -82,8 +126,8 @@ export function Group({ children, style }: { children: React.ReactNode; style?: 
   </View>;
 }
 
-export function H1({ children, style }: { children: React.ReactNode; style?: any }) { return <RNText style={[s.h1, style]}>{children}</RNText>; }
-export function H2({ children, style }: { children: React.ReactNode; style?: any }) { return <RNText style={[s.h2, style]}>{children}</RNText>; }
+export function H1({ children, style }: { children: React.ReactNode; style?: any }) { return <RNText maxFontSizeMultiplier={FS} style={[s.h1, style]}>{children}</RNText>; }
+export function H2({ children, style }: { children: React.ReactNode; style?: any }) { return <RNText maxFontSizeMultiplier={FS} style={[s.h2, style]}>{children}</RNText>; }
 export function P({ children, muted, style }: { children: React.ReactNode; muted?: boolean; style?: any }) {
   return <Text style={[s.p, muted && { color: C.muted }, style]}>{children}</Text>;
 }
@@ -103,7 +147,7 @@ export function PageHead({ title, sub, right }: { title: string; sub?: string; r
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
       <View style={{ flex: 1 }}>
-        <RNText style={{ fontFamily: F.head, fontSize: 28, color: C.ink, letterSpacing: -0.3 }}>{title}</RNText>
+        <RNText maxFontSizeMultiplier={FS} style={{ fontFamily: F.head, fontSize: 28, color: C.ink, letterSpacing: -0.3 }}>{title}</RNText>
         {sub ? <Text style={{ color: C.muted, fontSize: 14, marginTop: 2 }}>{sub}</Text> : null}
       </View>
       {right}
@@ -157,7 +201,7 @@ export function Hero({ children, style, compact }: { children: React.ReactNode; 
   );
 }
 export function HeroTitle({ children }: { children: React.ReactNode }) {
-  return <RNText style={{ fontFamily: F.head, color: '#fff', fontSize: 25, lineHeight: 31 }}>{children}</RNText>;
+  return <RNText maxFontSizeMultiplier={FS} style={{ fontFamily: F.head, color: '#fff', fontSize: 25, lineHeight: 31 }}>{children}</RNText>;
 }
 export function HeroText({ children, style }: { children: React.ReactNode; style?: any }) {
   return <Text style={[{ color: tfg('#e0e7ff'), fontSize: 14.5, lineHeight: 20, marginTop: 4 }, style]}>{children}</Text>;
@@ -171,7 +215,7 @@ export function HeroChips({ items }: { items: [string | number, string][] }) {
         <View key={i} style={{ minHeight: 38, justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.14)',
           borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6 }}>
           <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-            {n !== '' ? <RNText style={{ fontFamily: F.head, color: '#fff', fontSize: 17, marginRight: 5 }}>{n}</RNText> : null}
+            {n !== '' ? <RNText maxFontSizeMultiplier={FS} style={{ fontFamily: F.head, color: '#fff', fontSize: 17, marginRight: 5 }}>{n}</RNText> : null}
             <Text style={{ color: tfg('#e0e7ff'), fontSize: 12.5 }}>{l}</Text>
           </View>
         </View>
@@ -186,9 +230,10 @@ export function Button({ title, onPress, kind = 'primary', disabled, busy, style
   const fg = { primary: '#fff', danger: '#fff', ghost: C.slate, soft: C.brand, light: C.brandDark }[kind];
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label || title} onPress={onPress} disabled={disabled || busy}
+      android_ripple={kind === 'primary' || kind === 'danger' ? RIPPLE_LIGHT : RIPPLE}
       style={({ pressed }) => [s.btn, { backgroundColor: tbg(bg), opacity: disabled ? 0.45 : 1, transform: [{ scale: pressed ? 0.985 : 1 }] },
         kind === 'primary' && !disabled ? { shadowColor: C.brand, shadowOpacity: 0.28, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 3 } : null,
-        kind === 'ghost' && { borderWidth: 1.5, borderColor: C.line }, !title && { paddingHorizontal: 0 }, pressed && { opacity: 0.88 }, style]}>
+        kind === 'ghost' && { borderWidth: 1.5, borderColor: C.line }, !title && { paddingHorizontal: 0 }, pressed && !ANDROID && { opacity: 0.88 }, style]}>
       {busy ? <ActivityIndicator color={tfg(fg)} /> : (
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           {icon ? <Icon name={icon} size={title ? 18 : 21} color={tfg(fg)} style={title ? { marginRight: 8 } : undefined} /> : null}
@@ -208,7 +253,7 @@ export function Field({ label, icon, secureTextEntry, style, ...props }: TextInp
       <Text style={s.label}>{label}</Text>
       <View style={[s.inputWrap, focus && { borderColor: C.brand, backgroundColor: tbg('#fff') }]}>
         {icon ? <Icon name={icon} size={18} color={tfg(focus ? C.brand : C.faint)} style={{ marginRight: 10 }} /> : null}
-        <TextInput accessibilityLabel={label} placeholderTextColor={C.faint} style={[s.input, style]} secureTextEntry={secureTextEntry && hide}
+        <TextInput maxFontSizeMultiplier={FS} accessibilityLabel={label} placeholderTextColor={C.faint} style={[s.input, style]} secureTextEntry={secureTextEntry && hide}
           onFocus={(e) => { setFocus(true); props.onFocus?.(e); }} onBlur={(e) => { setFocus(false); props.onBlur?.(e); }} {...props} />
         {secureTextEntry ? (
           <Pressable accessibilityLabel={hide ? 'Show password' : 'Hide password'} onPress={() => setHide(!hide)} hitSlop={10}>
@@ -221,12 +266,7 @@ export function Field({ label, icon, secureTextEntry, style, ...props }: TextInp
 }
 
 export function Loading({ text }: { text?: string }) {
-  return (
-    <View style={{ padding: 40, alignItems: 'center', flex: 1, justifyContent: 'center', backgroundColor: C.bg }}>
-      <ActivityIndicator size="large" color={C.brand} />
-      {text ? <Text style={{ marginTop: 12, color: C.muted }}>{text}</Text> : null}
-    </View>
-  );
+  return <Skeleton text={text} />;
 }
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
@@ -254,8 +294,8 @@ export function Empty({ icon = 'sparkles-outline', text }: { icon?: IconName; te
 export function Row({ title, sub, right, onPress, icon, tint, lead }:
   { title: string; sub?: string; right?: React.ReactNode; onPress?: () => void; icon?: IconName; tint?: Tint; lead?: React.ReactNode }) {
   return (
-    <Pressable onPress={onPress} disabled={!onPress}
-      style={({ pressed }) => [s.row, pressed && onPress ? { opacity: 0.6 } : null]}>
+    <Pressable onPress={onPress} disabled={!onPress} android_ripple={onPress ? RIPPLE : undefined}
+      style={({ pressed }) => [s.row, pressed && onPress && !ANDROID ? { opacity: 0.6 } : null]}>
       {lead ? <View style={{ marginRight: 14 }}>{lead}</View> : icon ? <View style={{ marginRight: 14 }}><IconBox name={icon} tint={tint} size={42} /></View> : null}
       <View style={{ flex: 1 }}>
         <Text style={s.rowTitle}>{title}</Text>
@@ -271,7 +311,7 @@ export function Row({ title, sub, right, onPress, icon, tint, lead }:
 export function Tile({ icon, tint = 'indigo', title, sub, onPress }:
   { icon: IconName; tint?: Tint; title: string; sub?: string; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [s.card, s.tile, pressed && { opacity: 0.7 }]}>
+    <Pressable onPress={onPress} android_ripple={RIPPLE} style={({ pressed }) => [s.card, s.tile, pressed && !ANDROID && { opacity: 0.7 }]}>
       <IconBox name={icon} tint={tint} size={42} />
       <Text style={{ fontSize: 16, fontWeight: '700', color: C.ink, marginTop: 14 }}>{title}</Text>
       {sub ? <Text style={{ fontSize: 13, color: C.muted, marginTop: 3, lineHeight: 18 }}>{sub}</Text> : null}
@@ -321,7 +361,7 @@ export function Stats({ items }: { items: [string | number, string][] }) {
     <View style={{ flexDirection: 'row' }}>
       {items.map(([v, l], i) => (
         <View key={i} style={{ flex: 1, alignItems: 'center' }}>
-          <RNText style={{ fontFamily: F.head, fontSize: 22, color: C.ink }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{fitValue(v)}</RNText>
+          <RNText maxFontSizeMultiplier={FS} style={{ fontFamily: F.head, fontSize: 22, color: C.ink }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{fitValue(v)}</RNText>
           <Text style={{ fontSize: 12, color: C.muted, marginTop: 2 }}>{l}</Text>
         </View>
       ))}
@@ -338,12 +378,12 @@ export function fmtClock(sec: number) {
 
 export const s = StyleSheet.create({
   card: { backgroundColor: C.card, borderRadius: 20, padding: 18, marginBottom: 14, ...shadow },
-  tile: { width: '48%', padding: 16, minHeight: 138 },
+  tile: { overflow: ANDROID ? 'hidden' : 'visible', width: '48%', padding: 16, minHeight: 138 },
   h1: { fontSize: 24, fontFamily: F.head, color: C.ink, marginBottom: 6, letterSpacing: -0.2 },
   h2: { fontSize: 18, fontFamily: F.head, color: C.ink, marginBottom: 8 },
   p: { fontSize: 15, color: C.ink, lineHeight: 22 },
   section: { fontSize: 12.5, fontFamily: F.bold, color: C.muted, letterSpacing: 1 },
-  btn: { minHeight: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
+  btn: { minHeight: 52, borderRadius: 16, overflow: ANDROID ? 'hidden' : 'visible', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
   btnText: { fontSize: 16, fontWeight: '700' },
   label: { fontSize: 14, fontWeight: '600', color: C.ink, marginBottom: 7 },
   inputWrap: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: C.line, borderRadius: 14,
