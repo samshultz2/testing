@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "406310507817",
+    "project_id": "edusyncra-e56df",
+    "storage_bucket": "edusyncra-e56df.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:406310507817:android:65e93e594e8b3adf401338",
+        "android_client_info": {
+          "package_name": "com.edusyncra.staff"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCKo8ni6_nNaOa3NbjYYWXi9ZjGTkqrV34"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

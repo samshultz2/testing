@@ -2,7 +2,7 @@
   "expo": {
     "name": "EduSyncra Staff",
     "slug": "edusyncra-staff",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "runtimeVersion": "4",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -22,7 +22,7 @@
     },
     "android": {
       "package": "com.edusyncra.staff",
-      "versionCode": 10,
+      "versionCode": 11,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundImage": "./assets/adaptive-bg.png",
@@ -44,7 +44,8 @@
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE"
-      ]
+      ],
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -87,6 +88,12 @@
       ],
       "expo-quick-actions",
       "expo-background-task"
-    ]
+    ],
+    "owner": "edusyncra-team",
+    "extra": {
+      "eas": {
+        "projectId": "6fbe3044-2df9-4c31-80de-3ae7c8321521"
+      }
+    }
   }
 }
