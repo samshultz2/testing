@@ -6,7 +6,7 @@ import { actJson } from '../../site';
 import { sendOrQueue } from '../../outbox';
 import { haptic } from '../../native';
 import { ActionMenu, Banner, Head, Meter, SaveBar, Seg } from '../../kit';
-import { Button, C, ErrorBox, Icon, Loading, s, Screen, Text } from '../../ui';
+import { Button, C, ErrorBox, F, Icon, Loading, s, Screen, Text } from '../../ui';
 import { Av, byGender, ClassChips, Ctx, DateStepper, fmtPct, GroupHead, niceDate, Pick, paramsOf, useAttCtx, useClassPick, WeekStepper } from './common';
 import { tbg, tfg, tbd } from '../../theme';
 import { getClass, getMeta, localToday, onAttStatus, saveLocal, syncAttendance } from '../../offline/attendance';
@@ -16,13 +16,14 @@ import { useLeaveGuard } from '../../leaveGuard';
 
 type Mark = { am: boolean; pm: boolean };
 
+/** One session switch: soft green when present, solid red when absent (easy to spot). */
 function Toggle({ on, label, onPress, a11y }: { on: boolean; label: string; onPress: () => void; a11y: string }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="switch" accessibilityState={{ checked: on }} accessibilityLabel={a11y} hitSlop={4}
-      style={{ width: 58, height: 40, borderRadius: 12, marginLeft: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-        backgroundColor: tbg(on ? '#dcfce7' : '#fee2e2'), borderWidth: 1.5, borderColor: tbd(on ? '#86efac' : '#fca5a5') }}>
-      <Icon name={on ? 'checkmark' : 'close'} size={15} color={tfg(on ? '#15803d' : '#b91c1c')} />
-      <Text style={{ color: tfg(on ? '#15803d' : '#b91c1c'), fontWeight: '800', fontSize: 13, marginLeft: 2 }}>{label}</Text>
+      style={({ pressed }) => [{ width: 58, height: 38, borderRadius: 19, marginLeft: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+        backgroundColor: on ? tbg('#dcfce7') : tbg('#ef4444') }, pressed && { transform: [{ scale: 0.95 }] }]}>
+      <Icon name={on ? 'checkmark' : 'close'} size={15} color={on ? tfg('#15803d') : '#fff'} />
+      <Text style={{ color: on ? tfg('#15803d') : '#fff', fontFamily: F.bold, fontSize: 13, marginLeft: 2 }}>{label}</Text>
     </Pressable>
   );
 }
@@ -192,11 +193,30 @@ export function AttMarkScreen({ route, navigation }: any) {
           : (
             <>
               <View style={s.card}>
-                <Text style={{ fontWeight: '800', color: C.ink, fontSize: 16 }}>{r.class_name}</Text>
-                <Text style={{ color: C.muted, marginTop: 2 }}>{niceDate(r.date, true)} · {list.length} students</Text>
-                <View style={{ flexDirection: 'row', gap: 14, marginTop: 8 }}>
-                  <View style={{ flex: 1 }}><Text style={{ fontSize: 12.5, color: C.muted }}>Morning <Text style={{ fontWeight: '800', color: C.ink }}>{am}/{list.length}</Text></Text><Meter value={am} max={list.length} /></View>
-                  <View style={{ flex: 1 }}><Text style={{ fontSize: 12.5, color: C.muted }}>Afternoon <Text style={{ fontWeight: '800', color: C.ink }}>{pm}/{list.length}</Text></Text><Meter value={pm} max={list.length} /></View>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontFamily: F.headSemi, color: C.ink, fontSize: 17 }}>{r.class_name}</Text>
+                    <Text style={{ color: C.muted, marginTop: 2, fontSize: 13.5 }}>{niceDate(r.date, true)} · {list.length} students</Text>
+                  </View>
+                  {isSaved ? (
+                    <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tbg('#dcfce7'), borderRadius: 99, paddingHorizontal: 10, paddingVertical: 4 }}>
+                      <Icon name="checkmark-circle" size={14} color={tfg('#15803d')} />
+                      <Text style={{ color: tfg('#15803d'), fontFamily: F.bold, fontSize: 12, marginLeft: 4 }}>Saved</Text>
+                    </View>
+                  ) : null}
+                </View>
+                <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
+                  {([['sunny-outline', 'Morning', am], ['moon-outline', 'Afternoon', pm]] as const).map(([ic, l, n]) => (
+                    <View key={l} style={{ flex: 1, backgroundColor: tbg('#f6f7fb'), borderRadius: 16, padding: 12 }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                        <Icon name={ic} size={14} color={C.muted} />
+                        <Text style={{ fontSize: 12.5, color: C.muted, marginLeft: 5, fontFamily: F.medium }}>{l}</Text>
+                      </View>
+                      <Text style={{ fontFamily: F.head, fontSize: 22, color: n === list.length ? C.ink : tfg('#b91c1c'), marginTop: 4 }}>
+                        {n}<Text style={{ fontSize: 14, color: C.faint }}> / {list.length}</Text></Text>
+                      <Meter value={n} max={list.length} />
+                    </View>
+                  ))}
                 </View>
                 {!r.week_id ? <Text style={{ color: tfg('#b45309'), marginTop: 10 }}>This date is not in a school week, so it can't be saved.</Text> : null}
               </View>
@@ -215,12 +235,12 @@ export function AttMarkScreen({ route, navigation }: any) {
                       const c = get(x.enrollment_id);
                       const st = c.am && c.pm ? '' : c.am || c.pm ? 'half' : 'out';
                       return (
-                        <View key={x.enrollment_id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
+                        <View key={x.enrollment_id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>
                           <Pressable onPress={() => flipBoth(x.enrollment_id)} style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}
                             accessibilityLabel={`${x.name}: ${st === 'out' ? 'absent' : st === 'half' ? 'half day' : 'present'}. Tap for the whole day.`}>
                             <Av name={x.name} gender={x.gender} tone={st as any} />
                             <View style={{ flex: 1 }}>
-                              <Text style={{ fontWeight: '700', color: tfg(st === 'out' ? '#b91c1c' : C.ink) }} numberOfLines={1}>{x.name}
+                              <Text style={{ fontFamily: F.semi, fontSize: 15, color: tfg(st === 'out' ? '#b91c1c' : C.ink) }} numberOfLines={1}>{x.name}
                                 {x.medical ? <Text style={{ color: tfg('#e11d48') }}>  ♥</Text> : null}</Text>
                               <Text style={{ fontSize: 12, color: C.muted }} numberOfLines={1}>{x.student_id}{st === 'out' ? ' · absent' : st === 'half' ? ' · half day' : ''}{x.medical ? ` · ${x.medical}` : ''}</Text>
                             </View>

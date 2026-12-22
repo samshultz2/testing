@@ -97,9 +97,8 @@ export function ClassChips({ classes, value, onChange }: { classes: { id: number
         return (
           <Pressable key={c.id} onPress={() => onChange(String(c.id))} accessibilityRole="radio" accessibilityState={{ selected: on }}
             onLayout={(e) => { pos.current[String(c.id)] = e.nativeEvent.layout.x; }}
-            style={{ paddingHorizontal: 15, height: 38, borderRadius: 19, justifyContent: 'center',
-              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-            <Text style={{ fontWeight: '700', color: tfg(on ? '#fff' : C.slate) }}>{c.name}</Text>
+            style={{ paddingHorizontal: 15, height: 36, borderRadius: 18, justifyContent: 'center', backgroundColor: on ? C.ink : C.card }}>
+            <Text style={{ fontFamily: on ? F.bold : F.medium, fontSize: 13.5, color: on ? C.bg : C.slate }}>{c.name}</Text>
           </Pressable>
         );
       })}
@@ -110,7 +109,7 @@ export function ClassChips({ classes, value, onChange }: { classes: { id: number
 function StepBtn({ icon, onPress, label, disabled }: { icon: IconName; onPress: () => void; label: string; disabled?: boolean }) {
   return (
     <Pressable onPress={onPress} disabled={disabled} accessibilityLabel={label} hitSlop={6}
-      style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: tbg('#fff'), borderWidth: 1, borderColor: C.line,
+      style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: C.card, shadowColor: '#1e1b4b', shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 1,
         alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.4 : 1 }}>
       <Icon name={icon} size={20} color={C.brand} />
     </Pressable>
@@ -122,14 +121,14 @@ export function DateStepper({ date, setDate, today }: { date: string; setDate: (
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 }}>
       <StepBtn icon="chevron-back" label="Previous school day" onPress={() => setDate(stepDay(date, -1))} />
-      <View style={{ flex: 1, height: 44, borderRadius: 14, backgroundColor: tbg('#fff'), borderWidth: 1, borderColor: C.line,
+      <View style={{ flex: 1, height: 44, borderRadius: 22, backgroundColor: C.card, shadowColor: '#1e1b4b', shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 1,
         flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
         <Icon name="calendar-outline" size={17} color={C.brand} style={{ marginRight: 8 }} />
-        <Text style={{ fontWeight: '700', color: C.ink }}>{date ? niceDate(date) : 'Pick a date'}</Text>
+        <Text style={{ fontFamily: F.semi, color: C.ink, fontSize: 15 }}>{date ? niceDate(date) : 'Pick a date'}</Text>
       </View>
       <StepBtn icon="chevron-forward" label="Next school day" onPress={() => setDate(stepDay(date, 1))} />
       {today && date !== today ? (
-        <Pressable onPress={() => setDate(today)} style={{ height: 44, paddingHorizontal: 12, borderRadius: 14, backgroundColor: tbg('#eef2ff'), justifyContent: 'center' }}>
+        <Pressable onPress={() => setDate(today)} style={{ height: 44, paddingHorizontal: 14, borderRadius: 22, backgroundColor: C.soft, justifyContent: 'center' }}>
           <Text style={{ color: C.brand, fontWeight: '700' }}>Today</Text>
         </Pressable>
       ) : null}
@@ -145,8 +144,8 @@ export function WeekStepper({ weeks, value, onChange, current }: { weeks: Ctx['w
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 }}>
       <StepBtn icon="chevron-back" label="Previous week" disabled={i <= 0} onPress={() => onChange(String(weeks[i - 1].id))} />
-      <View style={{ flex: 1, height: 44, borderRadius: 14, backgroundColor: tbg('#fff'), borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ fontWeight: '700', color: C.ink }}>{w ? `Week ${w.number}${current && w.id === current ? ' (this week)' : ''}` : 'No weeks set up'}</Text>
+      <View style={{ flex: 1, minHeight: 44, borderRadius: 22, backgroundColor: C.card, shadowColor: '#1e1b4b', shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 4 }}>
+        <Text style={{ fontFamily: F.semi, color: C.ink }}>{w ? `Week ${w.number}${current && w.id === current ? ' (this week)' : ''}` : 'No weeks set up'}</Text>
         {range ? <Text style={{ fontSize: 12, color: C.muted }}>{range}</Text> : null}
       </View>
       <StepBtn icon="chevron-forward" label="Next week" disabled={i < 0 || i >= weeks.length - 1} onPress={() => onChange(String(weeks[i + 1].id))} />
@@ -168,9 +167,13 @@ export function byGender<T extends { gender?: string | null }>(rows: T[]) {
 
 export function GroupHead({ title, count }: { title: string; count?: number }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 12, paddingBottom: 6 }}>
-      <Text style={[s.section, { flex: 1 }]}>{title.toUpperCase()}</Text>
-      {count != null ? <Text style={{ color: C.muted, fontWeight: '700', fontSize: 12 }}>{count}</Text> : null}
+    <View style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 14, paddingBottom: 6 }}>
+      <Text style={{ flex: 1, fontFamily: F.bold, fontSize: 13, color: C.muted, letterSpacing: 0.3 }}>{title}</Text>
+      {count != null ? (
+        <View style={{ minWidth: 24, height: 22, borderRadius: 11, paddingHorizontal: 7, backgroundColor: tbg('#f1f5f9'), alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ color: C.slate, fontFamily: F.bold, fontSize: 12 }}>{count}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -180,8 +183,8 @@ export function Av({ name, gender, tone }: { name: string; gender?: string | nul
   const bg = tone === 'out' ? '#fee2e2' : tone === 'half' ? '#fef3c7' : gender === 'Female' ? '#fce7f3' : gender === 'Male' ? '#dbeafe' : '#e2e8f0';
   const fg = tone === 'out' ? '#b91c1c' : tone === 'half' ? '#b45309' : gender === 'Female' ? '#be185d' : gender === 'Male' ? '#1d4ed8' : C.slate;
   return (
-    <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: tbg(bg), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-      <Text style={{ color: tfg(fg), fontWeight: '800', fontSize: 13 }}>{initials(name)}</Text>
+    <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: tbg(bg), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+      <Text style={{ color: tfg(fg), fontFamily: F.bold, fontSize: 13.5 }}>{initials(name)}</Text>
     </View>
   );
 }
