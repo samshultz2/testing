@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { afterTouch } from '../../touch';
 import { act, canWrite, download, queryOf, useSite, withQuery } from '../../site';
-import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, StatStrip } from '../../kit';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, StatStrip, ResultCard, ScoreCells, ProfileHero } from '../../kit';
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
 import { Cols, Delta, HBars, LeagueRow, LineChart, Panel, StackBar, Table, GRADE_COL } from '../results/charts';
 import { tbg, tfg, tbd } from '../../theme';
@@ -282,23 +282,14 @@ export function ExamResultsScreen({ navigation, route }: any) {
                     </View>
                   ) : null}
                   {(d.students || []).map((x: any) => (
-                    <Pressable key={x.id} onPress={() => (bulk.sel ? bulk.toggle(x.id) : navigation.navigate('ExamStudent', { url: `/results/${board}/student/${x.id}` }))}
-                      accessibilityState={bulk.sel ? { checked: bulk.sel.has(x.id) } : undefined}
-                      style={({ pressed }) => [s.card, { paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
-                        {bulk.lead(x.id)}
-                        <Avatar name={x.name} size={42} />
-                        <View style={{ flex: 1, marginLeft: 10 }}>
-                          <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }} numberOfLines={1}>{x.name}</Text>
-                          <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.student_id}</Text>
-                        </View>
-                        {x.bench?.meets ? <Badge text="5 credits ✓" tint="green" /> : x.bench?.near ? <Badge text="1 short" tint="amber" /> : null}
-                      </View>
-                      <StatStrip style={{ marginTop: 0, marginBottom: 10 }} items={[[x.credit_count ?? 0, 'credits', x.bench?.meets ? '#16a34a' : undefined], [x.distinction_count ?? 0, 'distinctions'], [x.avg_points ?? '–', 'avg points']]} />
+                    <ResultCard key={x.id} lead={bulk.lead(x.id)} checked={bulk.sel ? bulk.sel.has(x.id) : undefined}
+                      onPress={() => (bulk.sel ? bulk.toggle(x.id) : navigation.navigate('ExamStudent', { url: `/results/${board}/student/${x.id}` }))}
+                      name={x.name} sub={`${x.student_id} · ${x.distinction_count} distinction${x.distinction_count === 1 ? '' : 's'} · avg ${x.avg_points}`}
+                      score={x.credit_count ?? 0} outOf="credits" tone={x.bench?.meets ? 'good' : x.bench?.near ? 'warn' : 'bad'}>
                       <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
                         {(x.results || []).map((r: any) => <GradeChip key={r.subject} g={r.grade} label={r.code || r.subject} />)}
                       </View>
-                    </Pressable>
+                    </ResultCard>
                   ))}
                   {!d.students?.length ? <Blank icon="search" title="No students match" text="Change the search or filters." /> : null}
                   {bulk.bar(d.selected_year, d.students?.length || 0)}
@@ -416,13 +407,14 @@ export function ExamStudentScreen({ navigation, route }: any) {
       const pr = d.jamb_prediction; const risk = d.risk_assessment; const rec = d.recommendations || {};
       return (
         <>
-          <Head title={d.student?.name} sub={`${d.student?.student_id || ''} · ${name} results`}
-            right={<ActionMenu items={[
+          <ProfileHero picture={<Avatar name={d.student?.name} size={80} />} name={d.student?.name || ''} sub={`${d.student?.student_id || ''} · ${name} results`} tags={undefined}
+            stats={years.length ? [[d.waec_summary[years[0]]?.credit_count ?? '–', `credits · ${years[0]}`], [d.waec_summary[years[0]]?.distinction_count ?? '–', 'distinctions'], [d.waec_summary[years[0]]?.average_points ?? '–', 'avg points']] : undefined}
+            menu={[
               { icon: 'add-circle-outline', label: `Enter ${name} results`, onPress: () => navigation.navigate('ExamEntry', { url: withQuery(`/results/${board}/add`, { student_id: d.student.id }) }) },
               { icon: 'person-outline', label: 'Student profile', onPress: () => navigation.navigate('Student', { url: `/students/${d.student.id}` }) },
               board === 'waec' && { icon: 'id-card-outline', label: 'Result slip (PDF / image)', onPress: () => navigation.navigate('WaecCert', { url: withQuery('/results/waec/certificate', { student_id: d.student.id, year: years[0] || '' }) }) },
               { icon: 'school-outline', label: 'JAMB record', onPress: () => navigation.push('JambStudent', { url: `/results/jamb/student/${d.student.id}` }) },
-            ]} />} />
+            ]} />
           {banner}
           {!years.length ? <Blank icon="ribbon-outline" title={`No ${name} results`} text="Nothing has been entered for this student yet." /> : null}
           {years.map((y) => {
@@ -579,27 +571,13 @@ export function JambResultsScreen({ navigation, route }: any) {
                     </View>
                   ) : null}
                   {(d.students || []).map((x: any) => (
-                    <Pressable key={x.id} onPress={() => (bulk.sel ? bulk.toggle(x.id) : navigation.navigate('JambStudent', { url: `/results/jamb/student/${x.id}` }))}
-                      accessibilityState={bulk.sel ? { checked: bulk.sel.has(x.id) } : undefined}
-                      style={({ pressed }) => [s.card, { paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                        {bulk.lead(x.id)}
-                        <Text style={{ width: 28, fontWeight: '800', color: tfg(x.rank <= 3 ? '#f59e0b' : C.faint) }}>{x.rank}</Text>
-                        <View style={{ flex: 1 }}>
-                          <Text style={{ fontWeight: '700', color: C.ink }} numberOfLines={1}>{x.name}</Text>
-                          <Text style={{ color: C.muted, fontSize: 12.5 }}>{x.student_id} · {LEVEL[x.performance_level] || x.performance_level}</Text>
-                        </View>
-                        <Text style={{ fontFamily: F.head, fontSize: 22, color: tfg(TONE_BG[jambTone(x.total_score)][1]) }}>{x.total_score}</Text>
-                      </View>
-                      <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 }}>
-                        {(x.subjects || []).map((sb: any) => (
-                          <View key={sb.name} style={{ flexDirection: 'row', backgroundColor: tbg(TONE_BG[jambTone(sb.score, 100)][0]), borderRadius: 8, paddingHorizontal: 7, paddingVertical: 3, marginRight: 6, marginBottom: 6 }}>
-                            <Text style={{ fontSize: 12, color: tfg(TONE_BG[jambTone(sb.score, 100)][1]), marginRight: 5 }}>{sb.code || sb.name}</Text>
-                            <Text style={{ fontSize: 12.5, fontWeight: '800', color: tfg(TONE_BG[jambTone(sb.score, 100)][1]) }}>{sb.score ?? '–'}</Text>
-                          </View>
-                        ))}
-                      </View>
-                    </Pressable>
+                    <ResultCard key={x.id} lead={bulk.lead(x.id)} checked={bulk.sel ? bulk.sel.has(x.id) : undefined}
+                      onPress={() => (bulk.sel ? bulk.toggle(x.id) : navigation.navigate('JambStudent', { url: `/results/jamb/student/${x.id}` }))}
+                      rank={x.rank} name={x.name} sub={`${x.student_id} · ${LEVEL[x.performance_level] || x.performance_level}`}
+                      score={x.total_score} outOf="of 400" tone={x.total_score >= 250 ? 'good' : x.total_score >= 200 ? 'mid' : x.total_score >= 160 ? 'warn' : 'bad'}>
+                      {(x.subjects || []).length ? <ScoreCells items={x.subjects.map((sb: any) => ({ label: sb.code || sb.name, value: sb.score ?? '–',
+                        tone: sb.score == null ? 'none' : sb.score >= 70 ? 'good' : sb.score >= 50 ? 'mid' : sb.score >= 40 ? 'warn' : 'bad' }))} /> : null}
+                    </ResultCard>
                   ))}
                   {!d.students?.length ? <Blank icon="search" title="No students match" text="Change the search or score range." /> : null}
                   {bulk.bar(d.selected_year, d.students?.length || 0)}
@@ -654,12 +632,13 @@ export function JambStudentScreen({ navigation, route }: any) {
   return (
     <PageView p={p}>{() => (
       <>
-        <Head title={d.student?.name} sub={`${d.student?.student_id || ''} · JAMB results`}
-          right={<ActionMenu items={[
+        <ProfileHero picture={<Avatar name={d.student?.name} size={80} />} name={d.student?.name || ''} sub={`${d.student?.student_id || ''} · JAMB results`} tags={undefined}
+            stats={(d.jamb_summary || []).length ? [[d.jamb_summary[0].total_score ?? '–', `of 400 · ${d.jamb_summary[0].exam_year}`], [d.jamb_summary[0].average_per_subject ?? '–', 'per subject']] : undefined}
+            menu={[
             { icon: 'add-circle-outline', label: 'Enter JAMB results', onPress: () => navigation.navigate('ExamEntry', { url: withQuery('/results/jamb/add', { student_id: d.student.id }) }) },
             { icon: 'ribbon-outline', label: 'WAEC record', onPress: () => navigation.push('ExamStudent', { url: `/results/waec/student/${d.student.id}` }) },
             { icon: 'person-outline', label: 'Student profile', onPress: () => navigation.navigate('Student', { url: `/students/${d.student.id}` }) },
-          ]} />} />
+          ]} />
         {banner}
         {!(d.jamb_summary || []).length ? <Blank icon="school-outline" title="No JAMB results" text="Nothing has been entered for this student yet." /> : null}
         {(d.jamb_summary || []).map((j: any) => (

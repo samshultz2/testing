@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, View } from 'react-native';
 import { act, canWrite, download, useSite, withQuery } from '../../site';
-import { ActionMenu, Badge, Blank, Head, PageView, Search, Seg, Select, Tiles, KeyHero, StatStrip } from '../../kit';
+import { ActionMenu, Badge, Blank, Head, PageView, Search, Seg, Select, Tiles, KeyHero, StatStrip, ResultCard, ScoreCells, ProfileHero } from '../../kit';
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
 import { CompareRows, Cols, Delta, GRADE_COL, HBars, Insights, LeagueRow, LineChart, n1, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from './ExternalScreens';
@@ -159,30 +159,18 @@ export function MockJambExamScreen({ navigation, route }: any) {
                   onChange={(v) => { const [s1, o] = String(v).split(':'); p.go({ sort: s1, order: o }); }} />
               </View>
               {rows.map((r: any) => (
-                <Pressable key={r.student?.id} onPress={() => navigation.navigate('MockJambStudent', { url: r.student.progress_url })} style={({ pressed }) => [s.card, { paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <Text style={{ width: 28, fontWeight: '800', color: tfg(r.rank <= 3 ? '#f59e0b' : C.faint) }}>{r.rank}</Text>
-                    <View style={{ flex: 1 }}>
-                      <Text style={{ fontWeight: '700', color: C.ink }}>{r.student?.full_name}</Text>
-                      <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.student?.student_id} · {r.performance_level}</Text>
-                    </View>
-                    <Text style={{ fontFamily: F.head, fontSize: 22, color: tfg(r.total_score >= 250 ? C.good : r.total_score >= 200 ? C.brand : C.bad) }}>{r.total_score}</Text>
-                    <ActionMenu flat title={`${r.student?.full_name}: actions`} items={[
+                <ResultCard key={r.student?.id} onPress={() => navigation.navigate('MockJambStudent', { url: r.student.progress_url })}
+                  rank={r.rank} name={r.student?.full_name} sub={`${r.student?.student_id} · ${r.performance_level}`}
+                  score={r.total_score} outOf="of 400" tone={r.total_score >= 250 ? 'good' : r.total_score >= 200 ? 'mid' : r.total_score >= 160 ? 'warn' : 'bad'}
+                  menu={<ActionMenu flat title={`${r.student?.full_name}: actions`} items={[
                       canWrite(d, 'mock_jamb_results_edit') && { icon: 'create-outline', label: 'Correct scores', onPress: () => navigation.navigate('MockJambEntry', { url: u.bulk, student: r.student.id }) },
                       { icon: 'document-outline', label: 'Result slip (PDF)', onPress: () => navigation.navigate('PdfOptions', { url: r.slip_url }) },
                       canWrite(d, 'mock_jamb_results_delete') && { icon: 'trash-outline', label: 'Delete result', danger: true, onPress: () => Alert.alert('Delete this result?', `${r.student?.full_name}'s score for this mock will be deleted.`, [{ text: 'Cancel', style: 'cancel' },
                         { text: 'Delete', style: 'destructive', onPress: async () => { const x = await act(r.delete_url); if (x.ok) p.refresh(); else Alert.alert('Not deleted', x.error); } }]) },
-                    ]} />
-                  </View>
-                  <View style={{ flexDirection: 'row', marginTop: 8, gap: 6 }}>
-                    {(r.subjects || []).map((x: any) => (
-                      <View key={x.code || x.name} style={{ flex: 1, backgroundColor: tbg('#f8fafc'), borderRadius: 8, paddingVertical: 5, alignItems: 'center' }}>
-                        <Text style={{ fontSize: 11, color: C.muted }} numberOfLines={1}>{x.code || x.name}</Text>
-                        <Text style={{ fontWeight: '800', color: tfg((x.score || 0) >= 50 ? C.ink : C.bad) }}>{x.score ?? '–'}</Text>
-                      </View>
-                    ))}
-                  </View>
-                </Pressable>
+                    ]} />}>
+                  <ScoreCells items={(r.subjects || []).map((x: any) => ({ label: x.code || x.name, value: x.score ?? '–',
+                    tone: x.score == null ? 'none' : x.score >= 70 ? 'good' : x.score >= 50 ? 'mid' : x.score >= 40 ? 'warn' : 'bad' }))} />
+                </ResultCard>
               ))}
               {!rows.length ? <Blank icon="document-outline" title="No results" text="No results match, or none have been entered for this mock." /> : null}
             </>
@@ -249,11 +237,10 @@ export function MockJambStudentScreen({ navigation, route }: any) {
       const subjects = Array.from(new Set((pr.progress || []).flatMap((x: any) => (x.subjects || []).map((y: any) => y.name || y.subject))));
       return (
         <>
-          <Head title={st.full_name} sub={`${st.student_id} · Mock JAMB`}
-            right={<ActionMenu items={[{ icon: 'sparkles-outline', label: 'Predictions & action plan', onPress: () => navigation.navigate('ExamPrediction', { url: `/results/predictions/student/${st.id}` }) },
-              { icon: 'clipboard-outline', label: 'Mock WAEC progress', onPress: () => navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${st.id}` }) }]} />} />
-          <Tiles hero items={[{ label: 'Latest', value: pr.latest_score ?? '–', tone: (pr.latest_score || 0) >= 200 ? 'good' : 'mid' }, { label: 'Best', value: pr.best_score ?? '–' },
-            { label: 'Average', value: n1(pr.average_score) }, pd.predicted_score ? { label: 'Predicted JAMB', value: pd.predicted_score, sub: `${pd.range?.low}–${pd.range?.high} · ${pd.confidence} confidence`, tone: 'good' } : null]} />
+          <ProfileHero picture={<Avatar name={st.full_name} size={80} />} name={st.full_name || ''} sub={`${st.student_id} · Mock JAMB`} tags={[st.jamb_target ? `Target ${st.jamb_target}` : null]}
+            stats={[[pr.latest_score ?? '–', 'latest'], [pr.best_score ?? '–', 'best'], [n1(pr.average_score), 'average'], pd.predicted_score ? [pd.predicted_score, `predicted (${pd.range?.low}–${pd.range?.high})`] : null]}
+            menu={[{ icon: 'sparkles-outline', label: 'Predictions & action plan', onPress: () => navigation.navigate('ExamPrediction', { url: `/results/predictions/student/${st.id}` }) },
+              { icon: 'clipboard-outline', label: 'Mock WAEC progress', onPress: () => navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${st.id}` }) }]} />
           {pd.recommendation ? <Insights items={[{ tone: pd.trend === 'improving' ? 'positive' : pd.trend === 'declining' ? 'negative' : 'insight', title: pd.trend === 'improving' ? 'Improving' : pd.trend === 'declining' ? 'Slipping' : 'Steady', text: pd.recommendation }]} /> : null}
           {(pr.progress || []).length ? (
             <Panel icon="trending-up" title="Score across the mocks" sub={st.jamb_target ? `Target ${st.jamb_target}` : undefined}>
@@ -385,29 +372,23 @@ export function MockWaecExamScreen({ navigation, route }: any) {
                 </Pressable>
               </View>
               {rows.map(({ r, pos }: any) => (
-                <Pressable key={r.student?.id} onPress={() => navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${r.student.id}` })} style={({ pressed }) => [s.card, { paddingVertical: 12 }, pressed && { opacity: 0.7 }]}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    {sort !== 'name' ? <Text style={{ width: 30, fontWeight: '800', color: tfg(pos != null && pos <= 3 && !rev ? '#f59e0b' : C.faint) }}>{pos ?? '–'}</Text> : null}
-                    <Avatar name={r.student?.name} size={36} />
-                    <View style={{ flex: 1, marginLeft: 10 }}>
-                      <Text style={{ fontWeight: '700', color: C.ink }}>{r.student?.name}</Text>
-                      <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.credits} credit{r.credits === 1 ? '' : 's'} · {r.distinctions} distinction{r.distinctions === 1 ? '' : 's'} · avg {n1(r.average_score)}{r.missing_core?.length ? ` · no ${r.missing_core.join(', ')}` : ''}</Text>
-                      {sortSubj ? (() => { const x = subjOf(r, sortSubj); return (
+                <ResultCard key={r.student?.id} onPress={() => navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${r.student.id}` })}
+                  rank={sort !== 'name' ? pos : undefined} name={r.student?.name}
+                  sub={`${r.distinctions} distinction${r.distinctions === 1 ? '' : 's'} · avg ${n1(r.average_score)}${r.missing_core?.length ? ` · no ${r.missing_core.join(', ')}` : ''}`}
+                  extra={<>{sortSubj ? (() => { const x = subjOf(r, sortSubj); return (
                         <Text style={{ color: C.brand, fontSize: 12.5, fontWeight: '700', marginTop: 1 }}>
                           {sortSubj}: {!x ? 'not taken' : x.is_absent ? 'absent' : `${x.score ?? '–'}${x.grade ? ` (${x.grade})` : ''}`}
-                        </Text>); })() : null}
-                    </View>
-                    {r.has_5_incl_core ? <Badge text="Benchmark" tint="green" /> : <Badge text="Short" tint="rose" />}
-                    <ActionMenu flat title={`${r.student?.name}: actions`} items={[
+                        </Text>); })() : null}</>}
+                  score={r.credits ?? 0} outOf="credits" tone={r.has_5_incl_core ? 'good' : (r.credits || 0) >= 5 ? 'warn' : 'bad'}
+                  menu={<ActionMenu flat title={`${r.student?.name}: actions`} items={[
                       canWrite(d, 'mock_waec_results_edit') && { icon: 'create-outline', label: 'Correct, add or remove subjects', onPress: () => navigation.navigate('MockWaecStudentEntry', { url: `/mock-waec/exam/${e.id}/student/${r.student.id}/edit` }) },
                       { icon: 'document-outline', label: 'Result slip (PDF)', onPress: () => navigation.navigate('PdfOptions', { url: `/mock-waec/exam/${e.id}/student/${r.student.id}/slip` }) },
                       { icon: 'trending-up-outline', label: 'Progress across mocks', onPress: () => navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${r.student.id}` }) },
-                    ]} />
-                  </View>
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
+                    ]} />}>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
                     {(r.results || []).map((x: any) => <GradeChip key={x.subject} g={x.is_absent ? 'ABS' : x.grade} label={x.subject.slice(0, 3)} />)}
                   </View>
-                </Pressable>
+                </ResultCard>
               ))}
               {!rows.length ? <Blank icon="people-outline" title="No students" text="No results match." /> : null}
             </>
@@ -523,11 +504,10 @@ export function MockWaecStudentScreen({ navigation, route }: any) {
       const st = d.student || {}; const pd = d.prediction || {}; const pr = d.progress || {}; const f = d.focus || {};
       return (
         <>
-          <Head title={st.name} sub={`${st.student_id}${d.klass ? ` · ${d.klass}` : ''} · Mock WAEC`}
-            right={<ActionMenu items={[{ icon: 'sparkles-outline', label: 'Predictions & action plan', onPress: () => navigation.navigate('ExamPrediction', { url: `/results/predictions/student/${st.id}` }) },
-              { icon: 'flask-outline', label: 'Mock JAMB progress', onPress: () => navigation.navigate('MockJambStudent', { url: `/mock-jamb/student/${st.id}` }) }]} />} />
-          <Tiles hero items={[{ label: 'Latest credits', value: pr.latest_credits ?? '–', tone: pr.latest_has_5_incl_core ? 'good' : 'bad', sub: pr.latest_has_5_incl_core ? 'incl. Eng & Maths' : (pr.latest_missing_core || []).length ? `no ${pr.latest_missing_core.join(', ')}` : '' },
-            { label: 'Best', value: pr.best_credits ?? '–' }, pd.predicted_credits != null ? { label: 'Projected credits', value: pd.predicted_credits, sub: `${pd.confidence}% confidence · ${String(pd.trend || '').toLowerCase()}`, tone: pd.meets_minimum_incl_core ? 'good' : 'bad' } : null]} />
+          <ProfileHero picture={<Avatar name={st.name} size={80} />} name={st.name || ''} sub={`${st.student_id}${d.klass ? ` · ${d.klass}` : ''} · Mock WAEC`} tags={[pr.latest_has_5_incl_core ? '5 credits incl. Eng & Maths' : (pr.latest_missing_core || []).length ? `No ${pr.latest_missing_core.join(', ')}` : null]}
+            stats={[[pr.latest_credits ?? '–', 'latest credits'], [pr.best_credits ?? '–', 'best'], pd.predicted_credits != null ? [pd.predicted_credits, `projected · ${pd.confidence}%`] : null]}
+            menu={[{ icon: 'sparkles-outline', label: 'Predictions & action plan', onPress: () => navigation.navigate('ExamPrediction', { url: `/results/predictions/student/${st.id}` }) },
+              { icon: 'flask-outline', label: 'Mock JAMB progress', onPress: () => navigation.navigate('MockJambStudent', { url: `/mock-jamb/student/${st.id}` }) }]} />
           {d.chart?.labels?.length > 1 ? (
             <Panel icon="trending-up" title="Across the mocks">
               <LineChart labels={d.chart.labels} series={[{ name: 'Credits', values: d.chart.credits }]} />

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { C, ErrorBox, F, fitValue, Hero, HeroChips, Icon, IconBox, IconName, Loading, s, Screen, Text, Tint, TINT } from './ui';
+import { Avatar, C, ErrorBox, F, fitValue, Hero, HeroChips, Icon, IconBox, IconName, Loading, s, Screen, Text, Tint, TINT } from './ui';
 import { DARK, tbg, tfg, tbd } from './theme';
 import { scanInto, ScanKind } from './native';
 
@@ -214,11 +214,13 @@ export function Ring({ value, label, size = 92, dark }: { value: number; label?:
 }
 
 /** A person's header on the dark card: picture, name, a line under it, see-through tags and round actions. */
-export function ProfileHero({ picture, name, sub, tags, actions, menu }:
+export function ProfileHero({ picture, name, sub, tags, actions, menu, stats }:
   { picture: React.ReactNode; name: string; sub?: string; tags?: (string | false | null | undefined)[];
+    stats?: ([React.ReactNode, string] | false | null | undefined)[];
     actions?: ({ icon: IconName; label: string; onPress: () => void; green?: boolean } | false | null | undefined)[]; menu?: MenuItem[] }) {
   const t = (tags || []).filter(Boolean) as string[];
   const a = (actions || []).filter(Boolean) as { icon: IconName; label: string; onPress: () => void; green?: boolean }[];
+  const st = (stats || []).filter(Boolean) as [React.ReactNode, string][];
   const round = (green?: boolean) => ({ width: 50, height: 50, borderRadius: 17, alignItems: 'center' as const, justifyContent: 'center' as const,
     backgroundColor: green ? '#22c55e' : 'rgba(255,255,255,0.12)', borderWidth: green ? 0 : 1, borderColor: 'rgba(255,255,255,0.16)' });
   return (
@@ -232,6 +234,16 @@ export function ProfileHero({ picture, name, sub, tags, actions, menu }:
             {t.map((x, i) => (
               <View key={i} style={{ backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: 99, paddingHorizontal: 10, paddingVertical: 4, marginHorizontal: 3, marginBottom: 6 }}>
                 <Text style={{ color: '#fff', fontSize: 12.5, fontFamily: F.semi }} numberOfLines={1}>{x}</Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
+        {st.length ? (
+          <View style={{ flexDirection: 'row', alignSelf: 'stretch', marginTop: 12, backgroundColor: 'rgba(255,255,255,0.10)', borderRadius: 16, paddingVertical: 10 }}>
+            {st.map(([v, l], i) => (
+              <View key={i} style={{ flex: 1, alignItems: 'center', borderLeftWidth: i ? 1 : 0, borderLeftColor: 'rgba(255,255,255,0.14)', paddingHorizontal: 4 }}>
+                <Text style={{ color: '#fff', fontFamily: F.head, fontSize: 20 }} numberOfLines={1}>{v}</Text>
+                <Text style={{ color: 'rgba(255,255,255,0.7)', fontSize: 11.5, textAlign: 'center' }} numberOfLines={2}>{l}</Text>
               </View>
             ))}
           </View>
@@ -304,6 +316,68 @@ export function StatStrip({ items, style }: { items: ([React.ReactNode, string, 
           <Text style={{ fontSize: 11.5, color: C.muted, marginTop: 1 }} numberOfLines={1}>{l}</Text>
         </View>
       ))}
+    </View>
+  );
+}
+
+const SCORE_TONES: Record<string, [string, string]> = { good: ['#dcfce7', '#15803d'], mid: ['#e0e7ff', '#4338ca'], warn: ['#fef3c7', '#b45309'], bad: ['#ffe4e6', '#be123c'], none: ['#f1f5f9', '#64748b'] };
+
+/** 1st, 2nd and 3rd in gold, silver and bronze; the rest as a plain number. */
+export function RankBadge({ rank }: { rank: number | string | null | undefined }) {
+  const n = Number(rank);
+  const medal = n === 1 ? ['#fef3c7', '#b45309'] : n === 2 ? ['#e2e8f0', '#475569'] : n === 3 ? ['#ffedd5', '#c2410c'] : null;
+  return (
+    <View style={{ width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', marginRight: 8,
+      backgroundColor: medal ? tbg(medal[0]) : 'transparent' }}>
+      <Text style={{ fontFamily: F.bold, fontSize: 13, color: medal ? tfg(medal[1]) : C.faint }}>{rank ?? '–'}</Text>
+    </View>
+  );
+}
+
+/** A student's result: rank, picture, name, a coloured score box, and whatever goes below (subject scores, grades). */
+export function ResultCard({ rank, name, sub, extra, score, outOf, tone = 'mid', badge, menu, lead, onPress, children, checked }:
+  { rank?: number | string | null; name: string; sub?: string; extra?: React.ReactNode; score?: React.ReactNode; outOf?: string; tone?: string;
+    badge?: React.ReactNode; menu?: React.ReactNode; lead?: React.ReactNode; onPress?: () => void; children?: React.ReactNode; checked?: boolean }) {
+  const [bg, fg] = SCORE_TONES[tone] || SCORE_TONES.mid;
+  return (
+    <Pressable onPress={onPress} disabled={!onPress} accessibilityState={checked != null ? { checked } : undefined}
+      style={({ pressed }) => [LIST_CARD, { padding: 14, paddingVertical: 14 }, checked && { borderWidth: 2, borderColor: C.brand }, pressed && { opacity: 0.8 }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        {lead}
+        {rank !== undefined ? <RankBadge rank={rank} /> : null}
+        <Avatar name={name} size={42} />
+        <View style={{ flex: 1, marginLeft: 10 }}>
+          <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }} numberOfLines={1}>{name}</Text>
+          {sub ? <Text style={{ color: C.muted, fontSize: 12.5 }} numberOfLines={2}>{sub}</Text> : null}
+          {extra}
+        </View>
+        {badge}
+        {score !== undefined ? (
+          <View style={{ minWidth: 58, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 14, backgroundColor: tbg(bg), alignItems: 'center', marginLeft: 8 }}>
+            <Text style={{ fontFamily: F.head, fontSize: 20, color: tfg(fg) }}>{score}</Text>
+            {outOf ? <Text style={{ fontSize: 10.5, color: tfg(fg), opacity: 0.8 }}>{outOf}</Text> : null}
+          </View>
+        ) : null}
+        {menu ? <View style={{ marginLeft: 6 }}>{menu}</View> : null}
+      </View>
+      {children ? <View style={{ marginTop: 12 }}>{children}</View> : null}
+    </Pressable>
+  );
+}
+
+/** Subject scores side by side, each tinted by how good it is. */
+export function ScoreCells({ items }: { items: { label: string; value: React.ReactNode; tone?: string }[] }) {
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+      {items.map((x, i) => {
+        const [bg, fg] = SCORE_TONES[x.tone || 'none'] || SCORE_TONES.none;
+        return (
+          <View key={i} style={{ flexGrow: 1, flexBasis: '22%', backgroundColor: tbg(bg), borderRadius: 12, paddingVertical: 7, alignItems: 'center' }}>
+            <Text style={{ fontSize: 11, color: tfg(fg), opacity: 0.85 }} numberOfLines={1}>{x.label}</Text>
+            <Text style={{ fontFamily: F.bold, fontSize: 15, color: tfg(fg) }}>{x.value}</Text>
+          </View>
+        );
+      })}
     </View>
   );
 }
