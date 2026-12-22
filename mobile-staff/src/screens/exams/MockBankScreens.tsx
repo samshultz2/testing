@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as Clipboard from 'expo-clipboard';
+import { afterTouch } from '../../touch';
 import { Image, Linking, Pressable, ScrollView, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
@@ -484,7 +485,7 @@ export function MockBankScreen({ navigation, route }: any) {
     if (r.ok) { setBg(r.state); notify('success', r.message); } else notify('error', r.error);
   };
   const verdict = (x: any) => aiNotes[x.id] || (x.ai_answer_check ? { v: x.ai_answer_check, ai: x.ai_answer } : undefined);
-  const onSearch = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v, page: 1 }), 450); };
+  const onSearch = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => afterTouch(() => p.go({ q: v, page: 1 })), 450); };
   const write = (extra: any = {}) => {
     if (!hasWebView()) return notify('error', 'Writing questions needs the maths editor, which this version of the app does not have. Install the newest app.');
     navigation.navigate('CbtQuestionEditor', { mock: { subjectId: d.subject_id, section: d.section || '', ...extra }, topic: d.f_topic || '' });
@@ -1079,7 +1080,7 @@ export function MockUncodedScreen({ route }: any) {
   const [code, setCode] = useState<string | null>(null);
   const [q, setQ] = useState<string | null>(null);
   const timer = useRef<any>(null);
-  const onSearch = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v, page: 1 }), 450); };
+  const onSearch = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => afterTouch(() => p.go({ q: v, page: 1 })), 450); };
   const assign = async (c: string) => {
     const r = await act(M + '/bank/uncoded/assign', { subject_id: d.subject_id, code: c, ids: picked });
     if (r.ok) { notify('success', r.message); setPicked([]); setCode(null); p.refresh(); } else notify('error', r.error);
@@ -1227,7 +1228,7 @@ export function MockNeedsImagesScreen({ navigation, route }: any) {
   };
   useEffect(() => {
     if (q == null || q === (d?.search || '')) return;
-    const t = setTimeout(() => p.go({ q, page: 1 }), 450);
+    const t = setTimeout(() => afterTouch(() => p.go({ q, page: 1 })), 450);
     return () => clearTimeout(t);
   }, [q]);
   const done = (r: any) => { if (r.ok) { notify('success', r.message); setSel(null); p.refresh(); } else notify('error', r.error); };

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Linking, Pressable, ScrollView, View } from 'react-native';
+import { afterTouch } from '../../touch';
 import * as ImagePicker from 'expo-image-picker';
 import { cameraAllowed } from '../../camera';
 import * as DocumentPicker from 'expo-document-picker';
@@ -404,7 +405,7 @@ export function LibBooksScreen({ navigation, route }: any) {
   useEffect(() => {
     if (d && route.params?.add && !opened.current && canWrite(d, 'catalogue_create')) { opened.current = true; setF(blankBook()); }
   }, [d, route.params?.add]);
-  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v }), 400); };
+  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => afterTouch(() => p.go({ q: v })), 400); };
   const importCsv = async () => {
     if (!(await confirm('Import books from a CSV file?', 'The first row names the columns: title (needed), author, isbn, category, subject, shelf, copies, price…', 'Choose file'))) return;
     const r = await DocumentPicker.getDocumentAsync({ type: ['text/csv', 'text/comma-separated-values', '*/*'], copyToCacheDirectory: true });
@@ -614,7 +615,7 @@ export function LibBorrowersScreen({ navigation, route }: any) {
   const d = p.data;
   const [q, setQ] = useState<string | null>(null);
   const timer = useRef<any>(null);
-  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v }), 400); };
+  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => afterTouch(() => p.go({ q: v })), 400); };
   return (
     <PageView p={p}>{() => {
       const list = d.borrowers || [];

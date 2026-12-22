@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
+import { afterTouch } from '../../touch';
 import MathList, { canDrawMaths, figure } from '../../components/MathList';
 import { hasWebView } from '../../webview';
 import { confirm } from '../../confirm';
@@ -414,7 +415,7 @@ export function CbtBankPickScreen({ navigation, route }: any) {
   const [busy, setBusy] = useState(false);
   const [topic, setTopic] = useState<string | null>(null);
   const timer = useRef<any>(null);
-  const onTopic = (v: string) => { setTopic(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ topic: v }), 400); };
+  const onTopic = (v: string) => { setTopic(v); clearTimeout(timer.current); timer.current = setTimeout(() => afterTouch(() => p.go({ topic: v })), 400); };
   const add = async () => {
     setBusy(true);
     const r = await act(p.url.split('?')[0], { bank_id: picked });

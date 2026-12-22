@@ -39,6 +39,7 @@ import MenuScreen from './src/screens/MenuScreen';
 import AreaScreen from './src/screens/AreaScreen';
 import './src/routes';
 import { AppLock, NotificationsScreen, OfflineBar, OutboxScreen, ScanScreen, SearchScreen } from './src/screens/NativeScreens';
+import { touchWatch } from './src/touch';
 import { navRef, openPath, rootNav, startNotifications } from './src/push';
 import { startOutbox } from './src/outbox';
 import { biometricsReady, lockPref } from './src/native';
@@ -624,6 +625,7 @@ export default function App() {
   return (
     <ErrorBoundary>
     <SafeAreaProvider>
+      <View style={{ flex: 1 }} {...touchWatch}>
       <AuthProvider>
         <NavigationContainer theme={theme} ref={navRef}>
           <StatusBar style={DARK ? 'light' : 'dark'} />
@@ -631,6 +633,7 @@ export default function App() {
           <SignedInExtras />
         </NavigationContainer>
       </AuthProvider>
+      </View>
     </SafeAreaProvider>
     </ErrorBoundary>
   );

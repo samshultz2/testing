@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Linking, View } from 'react-native';
+import { afterTouch } from '../touch';
 import { api, Form } from '../api';
 import { useLoad } from '../useLoad';
 import { confirm } from '../confirm';
@@ -44,9 +45,9 @@ export function ComposeScreen({ navigation, route }: any) {
   useEffect(() => { if (d && !channel) setChannel(d.pre_channel || d.channels?.[0] || 'SMS'); }, [d]);
   useEffect(() => {
     if (to !== 'students' || q.trim().length < 2) { setFound([]); return; }
-    const t = setTimeout(async () => {
+    const t = setTimeout(() => afterTouch(async () => {
       try { const r = await api.web('messages/students', { q: q.trim() }); setFound(Array.isArray(r) ? r : []); } catch { /* ignore */ }
-    }, 350);
+    }), 350);
     return () => clearTimeout(t);
   }, [q, to]);
 

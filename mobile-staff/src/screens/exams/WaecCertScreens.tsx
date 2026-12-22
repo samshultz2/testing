@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Image, Modal, Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
+import { afterTouch } from '../../touch';
 import { useAuthSource } from '../../authImage';
 import { confirm } from '../../confirm';
 import { act, canWrite, downloadPost, useSite, withQuery } from '../../site';
@@ -104,7 +105,7 @@ export function WaecCertScreen({ navigation, route }: any) {
   // Live search of students with WAEC results (picker stage).
   useEffect(() => {
     if (!d || d.student) return;
-    const t = setTimeout(() => p.go({ q }), 400);
+    const t = setTimeout(() => afterTouch(() => p.go({ q })), 400);
     return () => clearTimeout(t);
   }, [q]); // eslint-disable-line
   const keys = comps.filter((c) => c.available && on.has(c.key)).map((c) => c.key);

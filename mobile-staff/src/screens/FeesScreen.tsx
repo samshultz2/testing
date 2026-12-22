@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
+import { afterTouch } from '../touch';
 import { api, Form } from '../api';
 import { useAuth } from '../auth';
 import { useLoad } from '../useLoad';
@@ -13,9 +14,9 @@ export default function FeesScreen({ navigation }: any) {
   useEffect(() => {
     const term = q.trim();
     if (term.length < 2) { setFound(null); return; }
-    const t = setTimeout(async () => {
+    const t = setTimeout(() => afterTouch(async () => {
       try { setFound(await api.web('fees/search', { q: term })); setErr(''); } catch (e: any) { setErr(e.message); }
-    }, 350);
+    }), 350);
     return () => clearTimeout(t);
   }, [q]);
   const recent = useLoad(() => api.web('fees/payments'));

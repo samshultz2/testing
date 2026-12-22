@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
+import { afterTouch } from '../../touch';
 import { confirm } from '../../confirm';
 import { api } from '../../api';
 import { act, actJson, canWrite, download, printPage, upload, useSite, withQuery } from '../../site';
@@ -457,7 +458,7 @@ export function SalesProductsScreen({ navigation, route }: any) {
   useEffect(() => {
     if (d && route.params?.add && !opened.current && canWrite(d, 'catalogue_create')) { opened.current = true; setF(blankProduct(d)); }
   }, [d, route.params?.add]);
-  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v }), 400); };
+  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => afterTouch(() => p.go({ q: v })), 400); };
   const save = async (x: any) => {
     const fields: Record<string, any> = {};
     PRODUCT_FIELDS.forEach((k) => { if (x[k] !== undefined) fields[k] = x[k] ?? ''; });
@@ -586,7 +587,7 @@ export function SalesHistoryScreen({ navigation, route }: any) {
   const [filters, setFilters] = useState(false);
   const [open, setOpen] = useState<any>(null);
   const timer = useRef<any>(null);
-  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v }), 400); };
+  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => afterTouch(() => p.go({ q: v })), 400); };
   return (
     <PageView p={p}>{() => {
       const a = d.applied || {};
@@ -1328,7 +1329,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
   const [sel, setSel] = useState<number[] | null>(null);
   const [bulk, setBulk] = useState<any>(null);
   const timer = useRef<any>(null);
-  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v }), 400); };
+  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => afterTouch(() => p.go({ q: v })), 400); };
   const toggleSel = (id: number) => setSel((x) => (x ? (x.includes(id) ? x.filter((y) => y !== id) : [...x, id]) : [id]));
   const doBulk = async () => {
     const { kind, ...fields } = bulk;

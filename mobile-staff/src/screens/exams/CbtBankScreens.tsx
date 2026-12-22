@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { afterTouch } from '../../touch';
 import * as Clipboard from 'expo-clipboard';
 import * as DocumentPicker from 'expo-document-picker';
 import MathList, { canDrawMaths, figure } from '../../components/MathList';
@@ -60,7 +61,7 @@ export function CbtBankScreen({ navigation, route }: any) {
   const [sel, setSel] = useState<number[] | null>(null);
   const [view, setView] = useState<any>(null);
   const timer = useRef<any>(null);
-  const onSearch = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v, page: 1 }), 450); };
+  const onSearch = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => afterTouch(() => p.go({ q: v, page: 1 })), 450); };
   const canAdd = canWrite(d, 'bank_create');
   const canDel = canWrite(d, 'bank_delete');
   const canImport = canWrite(d, 'bank_import');

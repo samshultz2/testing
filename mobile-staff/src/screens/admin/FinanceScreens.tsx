@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { afterTouch } from '../../touch';
 import { confirm } from '../../confirm';
 import { api } from '../../api';
 import { act, canWrite, download, printPage, useSite, withQuery } from '../../site';
@@ -161,7 +162,7 @@ export function FinPaymentsScreen({ navigation, route }: any) {
   const d = p.data;
   const [q, setQ] = useState<string | null>(null);
   const timer = useRef<any>(null);
-  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v }), 400); };
+  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => afterTouch(() => p.go({ q: v })), 400); };
   const remove = async (x: any) => {
     if (!(await confirm('Delete this payment?', `${naira(x.amount)} from ${x.student} (${x.receipt_no}). The student's balance goes back up.`, 'Delete'))) return;
     const r = await act(x.delete_url, { reason: 'Deleted from the staff app' });
@@ -1245,7 +1246,7 @@ export function FinSearchScreen({ navigation, route }: any) {
   const d = p.data;
   const [q, setQ] = useState<string | null>(null);
   const timer = useRef<any>(null);
-  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v }), 400); };
+  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => afterTouch(() => p.go({ q: v })), 400); };
   return (
     <PageView p={p}>{() => {
       const r = d.results || {};

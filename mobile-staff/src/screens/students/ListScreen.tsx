@@ -12,6 +12,7 @@ import { Button, C, ErrorBox, F, Field, Icon, IconName, Loading, s, Text, TINT }
 import { bulkText, Chip, ChoiceChips, opts, StudentPhoto } from './common';
 import { tbg, tfg, tbd } from '../../theme';
 import { haptic } from '../../native';
+import { afterTouch, touching, untilUntouched } from '../../touch';
 
 export const SORTS = [
   ['surname|asc', 'Name A–Z'], ['surname|desc', 'Name Z–A'], ['first_name|asc', 'First name'],
@@ -76,6 +77,8 @@ export default function StudentsListScreen({ navigation, route }: any) {
     try {
       const r: any = await api.site('/api/students', params(q, p));
       if (n !== seq.current) return;
+      if (touching()) await untilUntouched();      // never swap the rows under a tapping finger
+      if (n !== seq.current) return;
       setD(r);
       if (p === 1) setLetters(r.letters || null);
       setRows((old) => (p === 1 ? r.students || [] : [...old, ...(r.students || []).filter((x: any) => !old.some((o) => o.id === x.id))]));
@@ -89,7 +92,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
   useEffect(() => { load(query, 1); }, [query, load]);
   // Typing settles for half a second before the list reloads.
   useEffect(() => {
-    const t = setTimeout(() => setQuery((q) => (q.search === text.trim() ? q : { ...q, search: text.trim() })), 450);
+    const t = setTimeout(() => afterTouch(() => setQuery((q) => (q.search === text.trim() ? q : { ...q, search: text.trim() }))), 450);
     return () => clearTimeout(t);
   }, [text]);
   // Coming back from a profile or form: refresh the pages already loaded,
@@ -101,7 +104,11 @@ export default function StudentsListScreen({ navigation, route }: any) {
     try {
       const rs: any[] = await Promise.all(Array.from({ length: pages }, (_, i) => api.site('/api/students', params(q, i + 1))));
       if (n !== seq.current) return;
+      if (touching()) await untilUntouched();
+      if (n !== seq.current) return;
       const seen = new Set<number>(); const all: any[] = [];
+      if (touching()) await untilUntouched();
+      if (n !== seq.current) return;
       rs.forEach((r) => (r.students || []).forEach((x: any) => { if (!seen.has(x.id)) { seen.add(x.id); all.push(x); } }));
       setD({ ...rs[0], has_next: rs[rs.length - 1].has_next });
       setLetters(rs[0].letters || null);
@@ -303,7 +310,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
           accessibilityRole="header">{head}</Text>
       ) : null}
       <Pressable onPress={() => (selecting ? toggle(st.id) : navigation.push('Student', { id: st.id, name: st.name }))}
-        onLongPress={() => { setSelecting(true); toggle(st.id); }} delayLongPress={300}
+        onLongPress={() => { haptic.press(); setSelecting(true); toggle(st.id); }} delayLongPress={500}
         accessibilityRole="button" accessibilityLabel={`${st.name}, ${st.current_class || 'not in a class'}`}
         style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', marginLeft: 16, marginRight: showRail ? 34 : 16, marginBottom: 8, padding: 12, borderRadius: 20,
           backgroundColor: on ? C.soft : C.card, borderWidth: 1, borderColor: on ? C.brand : C.line }, pressed && { opacity: 0.75 }]}>
@@ -376,7 +383,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
           listRef.current?.scrollToOffset({ offset: info.averageItemLength * info.index, animated: false });
           setTimeout(() => scrollTo(info.index), 120);
         }}
-        keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: selecting ? 120 : 100 }}
+        keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ paddingBottom: selecting ? 120 : 100 }}
         refreshControl={<RefreshControl refreshing={loading && !!d} onRefresh={() => load(query, 1)} colors={[C.brand]} tintColor={C.brand} />}
         onEndReachedThreshold={0.4} onEndReached={() => { if (d?.has_next && !more && !loading) load(query, page + 1); }}
         ListEmptyComponent={!loading ? (

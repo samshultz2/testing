@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { afterTouch } from '../../touch';
 import * as DocumentPicker from 'expo-document-picker';
 import * as Clipboard from 'expo-clipboard';
 import { useFocusEffect } from '@react-navigation/native';
@@ -138,7 +139,7 @@ function NewChatSheet({ open, onClose, onStarted }: { open: boolean; onClose: ()
   useEffect(() => { if (!open) { setQ(''); setPicked([]); setTitle(''); setErr(''); } }, [open]);
   useEffect(() => {
     if (!open) return;
-    const t = setTimeout(() => { api.site('/communication/inbox/users', { q: q.trim() }).then((r: any) => setFound(Array.isArray(r) ? r : [])).catch(() => setFound([])); }, 300);
+    const t = setTimeout(() => afterTouch(() => { api.site('/communication/inbox/users', { q: q.trim() }).then((r: any) => setFound(Array.isArray(r) ? r : [])).catch(() => setFound([])); }), 300);
     return () => clearTimeout(t);
   }, [q, open]);
   const start = async () => {
@@ -343,7 +344,7 @@ export function CommsComposeScreen({ navigation, route }: any) {
   }, [fields]); // eslint-disable-line
   useEffect(() => {
     if (f?.audience !== 'students' || q.trim().length < 2) { setFound([]); return; }
-    const t = setTimeout(() => { api.site('/communication/students/search', { q: q.trim() }).then((r: any) => setFound(Array.isArray(r) ? r : [])).catch(() => {}); }, 300);
+    const t = setTimeout(() => afterTouch(() => { api.site('/communication/students/search', { q: q.trim() }).then((r: any) => setFound(Array.isArray(r) ? r : [])).catch(() => {}); }), 300);
     return () => clearTimeout(t);
   }, [q, f?.audience]);
   const insert = (ph: string) => {

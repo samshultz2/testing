@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
+import { afterTouch } from '../../touch';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, useSite, withQuery } from '../../site';
 import { api } from '../../api';
@@ -218,7 +219,7 @@ export function AdmApplicantScreen({ navigation, route }: any) {
   const [found, setFound] = useState<any[]>([]);
   useEffect(() => {
     if (!linkOpen || sq.trim().length < 2 || !d?.urls?.student_search) { setFound([]); return; }
-    const t = setTimeout(async () => { try { setFound(await api.site<any[]>(withQuery(d.urls.student_search, { q: sq.trim() })) as any); } catch { setFound([]); } }, 300);
+    const t = setTimeout(() => afterTouch(async () => { try { setFound(await api.site<any[]>(withQuery(d.urls.student_search, { q: sq.trim() })) as any); } catch { setFound([]); } }), 300);
     return () => clearTimeout(t);
   }, [sq, linkOpen]); // eslint-disable-line
   const run = async (key: string, url: string, fields: any = {}, after?: (r: any) => void) => {

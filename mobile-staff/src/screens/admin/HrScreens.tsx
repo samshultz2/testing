@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Image, Linking, Pressable, ScrollView, View } from 'react-native';
+import { afterTouch } from '../../touch';
 import { api } from '../../api';
 import * as DocumentPicker from 'expo-document-picker';
 import { confirm } from '../../confirm';
@@ -229,7 +230,7 @@ export function HrStaffScreen({ navigation, route }: any) {
   const [q, setQ] = useState<string | null>(null);
   const [msg, setMsg] = useState<any>(null);
   const timer = useRef<any>(null);
-  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => p.go({ q: v }), 400); };
+  const onQ = (v: string) => { setQ(v); clearTimeout(timer.current); timer.current = setTimeout(() => afterTouch(() => p.go({ q: v })), 400); };
   const importCsv = async () => {
     const r = await DocumentPicker.getDocumentAsync({ type: ['text/csv', 'text/comma-separated-values', '*/*'], copyToCacheDirectory: true });
     if (r.canceled || !r.assets?.[0]) return;

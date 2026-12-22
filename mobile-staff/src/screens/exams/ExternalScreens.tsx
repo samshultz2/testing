@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { afterTouch } from '../../touch';
 import { act, canWrite, download, queryOf, useSite, withQuery } from '../../site';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
 import { Avatar, Button, C, F, Icon, s, Text } from '../../ui';
@@ -179,7 +180,7 @@ export function ExamResultsScreen({ navigation, route }: any) {
   useEffect(() => { if (d) setF({ subject: d.subject_filter || '', grade: d.grade_filter || '', min_a1: d.min_a1 ?? '', min_credits: d.min_credits ?? '' }); }, [d]);
   useEffect(() => {
     if (!d) return;
-    const t = setTimeout(() => { if ((d.search || '') !== q) p.go({ search: q }); }, 450);
+    const t = setTimeout(() => afterTouch(() => { if ((d.search || '') !== q) p.go({ search: q }); }), 450);
     return () => clearTimeout(t);
   }, [q]); // eslint-disable-line
   const active = d ? [d.subject_filter && `${d.subject_filter}${d.grade_filter ? ' ' + d.grade_filter : ''}`, d.min_a1 && `≥${d.min_a1} A1`, d.min_credits && `≥${d.min_credits} credits`].filter(Boolean) : [];
@@ -494,7 +495,7 @@ export function JambResultsScreen({ navigation, route }: any) {
   useEffect(() => { if (d) { setLo(d.min_score ?? ''); setHi(d.max_score ?? ''); } }, [d]);
   useEffect(() => {
     if (!d) return;
-    const t = setTimeout(() => { if ((d.search || '') !== q) p.go({ search: q }); }, 450);
+    const t = setTimeout(() => afterTouch(() => { if ((d.search || '') !== q) p.go({ search: q }); }), 450);
     return () => clearTimeout(t);
   }, [q]); // eslint-disable-line
   return (

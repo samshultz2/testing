@@ -2,6 +2,7 @@
 // notification bell, saves waiting to send, the offline bar, the fingerprint
 // lock and rows that swipe to reveal actions.
 import { onAttStatus } from '../offline/attendance';
+import { afterTouch } from '../touch';
 import { onScoreStatus } from '../offline/scores';
 import { onClockStatus } from '../offline/clock';
 import { onLibStatus } from '../offline/library';
@@ -134,7 +135,7 @@ export function SearchScreen({ navigation, route }: any) {
     setGroups(out);
     setBusy(false);
   }, [navigation]);
-  useEffect(() => { const h = setTimeout(() => run(q), 350); return () => clearTimeout(h); }, [q, run]);
+  useEffect(() => { const h = setTimeout(() => afterTouch(() => run(q)), 350); return () => clearTimeout(h); }, [q, run]);
   return (
     <Screen>
       <Search value={q} onChange={setQ} placeholder="Students, staff, books, products, features…" scan="any" />
