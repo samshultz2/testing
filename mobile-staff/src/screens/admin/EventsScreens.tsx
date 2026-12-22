@@ -4,7 +4,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, upload, useSite } from '../../site';
-import { ActionMenu, Blank, Check, Head, PageView, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Blank, Check, Head, PageView, Seg, Select, Sheet, Tiles, useNotice, LIST_CARD } from '../../kit';
 import { Button, C, F, Field, Icon, IconName, s, Text } from '../../ui';
 import { Panel } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
@@ -285,7 +285,7 @@ export function EvAgendaScreen({ navigation, route }: any) {
           ) : groups.map(([k, rows]) => (
             <View key={k}>
               <Text style={{ fontFamily: F.head, color: C.slate, fontSize: 14, marginBottom: 6, marginTop: 4 }}>{k}</Text>
-              <View style={s.card}>
+              <View style={LIST_CARD}>
                 {rows.map((e: any, i: number) => <EventRow key={e.id} e={e} first={!i} onPress={() => ev.setOpen(e)} />)}
               </View>
             </View>
@@ -377,7 +377,7 @@ export function EvImportScreen({ navigation, route }: any) {
             </View>
           ) : (
             <>
-              <View style={s.card}>
+              <View style={LIST_CARD}>
                 {SOURCES.map((x, i) => (
                   <Pressable key={x.kind} accessibilityRole="button" onPress={() => pick(x.kind)}
                     style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>

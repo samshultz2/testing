@@ -440,8 +440,8 @@ function BoardChips({ t, p }: { t: any; p: any }) {
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }} contentContainerStyle={{ gap: 6 }}>
       {(t.exams || []).map(([k, l]: any) => (
-        <Pressable key={k} onPress={() => p.go({ exam: k, a: '', b: '' })} style={{ paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(t.key === k ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(t.key === k ? C.brand : C.line) }}>
-          <Text style={{ color: tfg(t.key === k ? '#fff' : C.slate), fontWeight: '600' }}>{l}</Text>
+        <Pressable key={k} onPress={() => p.go({ exam: k, a: '', b: '' })} style={{ paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: t.key === k ? C.ink : C.card, borderWidth: 1, borderColor: t.key === k ? C.ink : C.line }}>
+          <Text style={{ color: (t.key === k ? C.bg : C.slate), fontWeight: '600' }}>{l}</Text>
         </Pressable>
       ))}
     </ScrollView>
@@ -591,8 +591,8 @@ export function ExamReadinessScreen({ navigation, route }: any) {
           {f.counts ? <View style={s.card}><StatusBar counts={f.counts} /></View> : null}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 10 }} contentContainerStyle={{ gap: 6 }}>
             {['all', 'READY', 'CONDITIONAL', 'AT_RISK', 'NOT_READY', 'NO_DATA'].map((k) => (
-              <Pressable key={k} onPress={() => setOnly(k)} style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(only === k ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(only === k ? C.brand : C.line) }}>
-                <Text style={{ color: tfg(only === k ? '#fff' : C.slate), fontWeight: '600' }}>{k === 'all' ? 'Everyone' : `${STATUS[k][0]} ${f.counts?.[k] ?? 0}`}</Text>
+              <Pressable key={k} onPress={() => setOnly(k)} style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: only === k ? C.ink : C.card, borderWidth: 1, borderColor: only === k ? C.ink : C.line }}>
+                <Text style={{ color: (only === k ? C.bg : C.slate), fontWeight: '600' }}>{k === 'all' ? 'Everyone' : `${STATUS[k][0]} ${f.counts?.[k] ?? 0}`}</Text>
               </Pressable>
             ))}
           </ScrollView>

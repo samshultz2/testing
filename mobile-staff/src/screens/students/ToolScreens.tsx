@@ -556,7 +556,7 @@ export function StudentsExportScreen({ route }: any) {
       <Sheet open={pickFields} title="Columns" onClose={() => setPickFields(false)}>
         {groups.map(([g, keys]) => (
           <View key={g}>
-            <Text style={[s.section, { marginTop: 8 }]}>{g.toUpperCase()}</Text>
+            <Text style={[s.section, { marginTop: 8 }]}>{g}</Text>
             {keys.map((k) => <Check key={k} label={LABELS[k] || k} value={fields.includes(k)} onChange={() => toggleField(k)} />)}
           </View>
         ))}

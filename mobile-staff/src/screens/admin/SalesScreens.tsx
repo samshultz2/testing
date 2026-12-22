@@ -6,7 +6,7 @@ import { api } from '../../api';
 import { act, actJson, canWrite, download, printPage, upload, useSite, withQuery } from '../../site';
 import * as ImagePicker from 'expo-image-picker';
 import { cameraAllowed } from '../../camera';
-import { ActionMenu, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
+import { ActionMenu, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, LIST_CARD } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, naira, s, Text } from '../../ui';
 import { HBars, LineChart, Panel, StackBar, Table } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
@@ -60,9 +60,9 @@ function SalesNav({ navigation, here, d }: { navigation: any; here: string; d: a
           <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: on }}
             onPress={() => { if (!on) navigation.navigate(screen, { url: urls[k] }); }}
             style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99,
-              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-            <Icon name={icon} size={15} color={tfg(on ? '#fff' : C.slate)} style={{ marginRight: 5 }} />
-            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>{label}</Text>
+              backgroundColor: on ? C.ink : C.card, borderWidth: 0, borderColor: 'transparent' }}>
+            <Icon name={icon} size={15} color={(on ? C.bg : C.slate)} style={{ marginRight: 5 }} />
+            <Text style={{ color: (on ? C.bg : C.slate), fontWeight: '700', fontSize: 13 }}>{label}</Text>
           </Pressable>
         );
       })}
@@ -251,7 +251,7 @@ export function SalesNewScreen({ navigation, route }: any) {
           ) : null}
           <Search value={q} onChange={setQ} placeholder="Product name, SKU or barcode" scan="barcode" />
           {!products.length ? <Blank icon="cube-outline" title="Nothing in stock" text="Add products or restock to start selling." /> : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {shown.map((x: any, i: number) => {
                 const n = cart[x.id] || 0;
                 return (
@@ -496,13 +496,13 @@ export function SalesProductsScreen({ navigation, route }: any) {
               {canWrite(d, 'catalogue_create') && !d.q ? <Button title="Add a product" icon="add" onPress={() => setF(blankProduct(d))} /> : null}
             </Blank>
           ) : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {list.map((x: any, i: number) => (
                 <Line key={x.id} first={!i} title={x.name}
                   sub={[x.category, naira(x.unit_price), x.cost_price ? `cost ${naira(x.cost_price)}` : '', x.margin_pct != null ? `${Math.round(x.margin_pct)}% margin` : '', x.sku].filter(Boolean).join(' · ')}
                   right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ marginRight: 4 }}><Pill text={`${x.stock_qty} ${x.unit ? x.unit.toLowerCase() : ''}`.trim()} tint={x.out_of_stock ? 'rose' : x.low_stock ? 'amber' : 'green'} /></View>
-                    <ActionMenu title={x.name} items={[
+                    <ActionMenu flat title={x.name} items={[
                       canWrite(d, 'stock_adjust') && { icon: 'arrow-down-circle-outline', label: 'Restock', onPress: () => setStock({ p: x, mode: 'in', qty: '', reason: d.in_reasons?.[0], unit_cost: str(x.cost_price), reference: '', batch_no: '' }) },
                       canWrite(d, 'stock_adjust') && { icon: 'arrow-up-circle-outline', label: 'Take out of stock', onPress: () => setStock({ p: x, mode: 'out', qty: '', reason: d.out_reasons?.[0], note: '', reference: '' }) },
                       canWrite(d, 'stock_adjust') && { icon: 'calculator-outline', label: 'Correct to a count', onPress: () => setStock({ p: x, mode: 'count', counted: String(x.stock_qty), note: '' }) },
@@ -608,7 +608,7 @@ export function SalesHistoryScreen({ navigation, route }: any) {
           </Pressable>
           <Tiles hero items={[{ label: 'Revenue', value: n0(sm.revenue) }, { label: 'Items sold', value: sm.units ?? 0 }]} />
           {!list.length ? <Blank icon="receipt-outline" title="No sales" text="Nothing matches these filters." /> : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {list.map((x: any, i: number) => (
                 <Line key={x.id} first={!i} lead={<Avatar name={x.buyer || 'Walk-in'} size={34} />} title={x.buyer || 'Walk-in'}
                   sub={[x.when, x.payment_method, x.receipt_no, x.class_arm, x.cashier ? `by ${x.cashier}` : ''].filter(Boolean).join(' · ')}
@@ -722,7 +722,7 @@ export function SalesMovementsScreen({ navigation, route }: any) {
           <F2 a={<Select label="Product" value={a.product_id} blank="Any" options={(o.products || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ product_id: v })} />}
             b={<Select label="Reason" value={a.reason} blank="Any" options={(o.reasons || []).map((x: string) => ({ value: x, label: x }))} onChange={(v) => p.go({ reason: v })} />} />
           {!list.length ? <Blank icon="swap-vertical-outline" title="No movements" text="Sales, restocks and adjustments show here." /> : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {list.map((x: any, i: number) => (
                 <Line key={x.id} first={!i}
                   lead={<Icon name={x.direction === 'in' ? 'arrow-down-circle' : 'arrow-up-circle'} size={26} color={tfg(x.direction === 'in' ? '#16a34a' : '#ea580c')} />}
@@ -789,7 +789,7 @@ export function SalesSuppliersScreen({ navigation, route }: any) {
               {canWrite(d, 'purchasing_create') ? <Button title="Add a supplier" icon="add" onPress={() => setF({ company_name: '' })} /> : null}
             </Blank>
           ) : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {list.map((x: any, i: number) => (
                 <Line key={x.id} first={!i} title={x.company_name} sub={[x.contact_person, x.phone, `${x.orders} order${x.orders === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}
                   onPress={() => navigation.push('SalesSupplier', { url: x.url })}
@@ -920,7 +920,7 @@ export function SalesPurchasesScreen({ navigation, route }: any) {
           {!list.length ? (
             <Blank icon="document-text-outline" title="No purchase orders" text={!d.suppliers?.length ? 'Add a supplier first, then order stock from them.' : 'Orders you raise for suppliers show here.'} />
           ) : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {list.map((o: any, i: number) => (
                 <Line key={o.id} first={!i} title={`${o.po_number} · ${o.supplier || ''}`} sub={[o.created_at, o.expected_date ? `expected ${o.expected_date}` : '', naira(o.total)].filter(Boolean).join(' · ')}
                   onPress={() => navigation.push('SalesPurchase', { url: o.url })} right={<Pill text={o.status} tint={PO_TINT[o.status]} />} />
@@ -1053,7 +1053,7 @@ export function SalesPromosScreen({ navigation, route }: any) {
               {w ? <Button title="New promo code" icon="add" onPress={() => setF(blank)} /> : null}
             </Blank>
           ) : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {list.map((x: any, i: number) => (
                 <Line key={x.id} first={!i} title={`${x.code} · ${x.kind === 'percent' ? `${x.value}% off` : `${naira(x.value)} off`}`}
                   sub={[x.description, x.category ? `${x.category} only` : '', x.min_purchase ? `min ${naira(x.min_purchase)}` : '', x.expires_on ? `until ${x.expires_on}` : '',
@@ -1063,7 +1063,7 @@ export function SalesPromosScreen({ navigation, route }: any) {
                       <Pressable accessibilityRole="switch" accessibilityLabel={`${x.code} on`} accessibilityState={{ checked: x.is_active }} onPress={() => run(x.toggle_url, {})} style={{ marginRight: 4 }}>
                         <Pill text={x.is_active ? 'On' : 'Off'} tint={x.is_active ? 'green' : 'slate'} />
                       </Pressable>
-                      <ActionMenu title={x.code} items={[
+                      <ActionMenu flat title={x.code} items={[
                         x.edit_url && { icon: 'create-outline', label: 'Edit', onPress: () => setF({ id: x.id, edit_url: x.edit_url, code: x.code, kind: x.kind, value: String(x.value ?? ''), description: x.description || '',
                           min_purchase: x.min_purchase ? String(x.min_purchase) : '', category: x.category || '', expires_on: x.expires_on || '', usage_limit: x.usage_limit != null ? String(x.usage_limit) : '' }) },
                         { icon: x.is_active ? 'pause-circle-outline' : 'play-circle-outline', label: x.is_active ? 'Turn off' : 'Turn on', onPress: () => run(x.toggle_url, {}) },
@@ -1124,7 +1124,7 @@ export function SalesCountsScreen({ navigation, route }: any) {
               {w ? <Button title="Start a count" icon="add" onPress={() => setF({ category: '', location: '', note: '' })} /> : null}
             </Blank>
           ) : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {list.map((x: any, i: number) => (
                 <Line key={x.id} first={!i} title={`${x.reference} · ${x.scope}`}
                   sub={[x.when, `${x.counted} of ${x.items} counted`, x.started_by && `by ${x.started_by}`, x.variance_value ? `difference ${naira(x.variance_value)}` : ''].filter(Boolean).join(' · ')}
@@ -1195,7 +1195,7 @@ export function SalesCountScreen({ navigation, route }: any) {
           ]} />} />
         {banner}
         {!open ? <Tiles hero items={[{ label: 'Net difference', value: naira(d.variance_value), tone: d.variance_value < 0 ? 'bad' : 'good' }, { label: 'Signed off by', value: d.approved_by || '–' }]} /> : null}
-        <View style={s.card}>
+        <View style={LIST_CARD}>
           {(d.items || []).map((it: any, i: number) => {
             const v = counts[it.id];
             const diff = v === '' || v == null ? null : Number(v) - (it.system_qty || 0);
@@ -1401,7 +1401,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
                 </View>
               ) : null}
               {!list.length ? <Blank icon="desktop-outline" title="No assets" text="Register furniture, computers, lab equipment and vehicles here." /> : (
-                <View style={s.card}>
+                <View style={LIST_CARD}>
                   {list.map((a: any, i: number) => (
                     <Line key={a.id} first={!i} title={`${a.name}${a.quantity > 1 ? ` × ${a.quantity}` : ''}`}
                       lead={sel && !a.is_disposed ? <Icon name={sel.includes(a.id) ? 'checkbox' : 'square-outline'} size={22} color={tfg(sel.includes(a.id) ? C.brand : C.faint)} /> : undefined}
@@ -1409,7 +1409,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
                       onPress={() => (sel ? (!a.is_disposed && toggleSel(a.id)) : navigation.push('SalesAsset', { url: a.detail_url, name: a.name }))}
                       right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                         <View style={{ marginRight: 4 }}><Pill text={a.status} tint={ASSET_TINT[a.status] || 'slate'} /></View>
-                        {!a.is_disposed && !sel ? <ActionMenu title={a.name} items={[
+                        {!a.is_disposed && !sel ? <ActionMenu flat title={a.name} items={[
                           canWrite(d, 'assets_edit') && { icon: 'create-outline', label: 'Edit', onPress: () => setF({ ...a }) },
                           canWrite(d, 'assets_edit') && { icon: 'location-outline', label: 'Move to another place', onPress: () => setSheet({ a, kind: 'transfer', location: a.location, custodian: a.custodian, note: '', reference: '' }) },
                           canWrite(d, 'assets_edit') && { icon: 'person-outline', label: 'Hand to someone', onPress: () => setSheet({ a, kind: 'assign', custodian: a.custodian, note: '', reference: '' }) },
@@ -1428,7 +1428,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
           ) : null}
           {tab === 'loans' ? (
             !extra.loans ? <Text style={{ color: C.muted }}>Loading…</Text> : !extra.loans.loans?.length ? <Blank icon="exit-outline" title="Nothing on loan" text="Lend an asset from the register's ⋯ menu." /> : (
-              <View style={s.card}>
+              <View style={LIST_CARD}>
                 {extra.loans.loans.map((l: any, i: number) => (
                   <Line key={l.id} first={!i} title={`${l.asset_name}${l.quantity > 1 ? ` × ${l.quantity}` : ''}${l.unit_tag ? ` (${l.unit_tag})` : ''}`}
                     sub={[l.borrower, `out ${l.checked_out_at}`, l.due_back ? `due ${l.due_back}` : '', l.purpose].filter(Boolean).join(' · ')}
@@ -1445,7 +1445,7 @@ export function SalesAssetsScreen({ navigation, route }: any) {
               <>
                 {canWrite(d, 'assets_audit') ? <Button title="New physical audit" icon="add" kind="soft" style={{ marginBottom: 12 }} onPress={() => setSheet({ kind: 'audit', name: '', category_filter: '', description: '' })} /> : null}
                 {!extra.audits.audits?.length ? <Blank icon="search-outline" title="No audits" text="Walk round and check every asset is where it should be." /> : (
-                  <View style={s.card}>
+                  <View style={LIST_CARD}>
                     {extra.audits.audits.map((x: any, i: number) => (
                       <Line key={x.id} first={!i} title={x.name}
                         sub={[x.created_at, `${x.total_items} item${x.total_items === 1 ? '' : 's'}`, Object.entries(x.counts || {}).map(([k, v]) => `${v} ${k.toLowerCase()}`).join(', ')].filter(Boolean).join(' · ')}
@@ -1624,7 +1624,7 @@ export function SalesAssetScreen({ navigation, route }: any) {
                   sub={[x.location, x.custodian, x.condition, x.on_loan ? `lent to ${x.loan_borrower}${x.loan_due_back ? `, due ${x.loan_due_back}` : ''}${x.loan_overdue ? ' (overdue)' : ''}` : '', x.disposed_on && `disposed ${x.disposed_on}`].filter(Boolean).join(' · ')}
                   right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ marginRight: 4 }}><Pill text={x.is_disposed ? 'Disposed' : x.on_loan ? 'On loan' : x.status} tint={x.is_disposed ? 'slate' : x.on_loan ? (x.loan_overdue ? 'rose' : 'amber') : ASSET_TINT[x.status] || 'slate'} /></View>
-                    {!x.is_disposed ? <ActionMenu title={x.unit_tag} items={[
+                    {!x.is_disposed ? <ActionMenu flat title={x.unit_tag} items={[
                       canWrite(d, 'assets_edit') && { icon: 'create-outline', label: 'Edit tag or serial', onPress: () => setU({ kind: 'edit', unit: x, unit_tag: x.unit_tag, serial_number: x.serial_number }) },
                       canWrite(d, 'assets_edit') && { icon: 'location-outline', label: 'Move to another place', onPress: () => setU({ kind: 'transfer', unit: x, location: x.location, note: '' }) },
                       canWrite(d, 'assets_edit') && { icon: 'person-outline', label: 'Hand to someone', onPress: () => setU({ kind: 'assign', unit: x, custodian: x.custodian, note: '' }) },
@@ -1765,7 +1765,7 @@ export function SalesAssetAuditScreen({ navigation, route }: any) {
           {banner}
           <View style={s.card}><Meter value={checked} max={items.length || 1} color={tfg('#22c55e')} /></View>
           {a.status === 'Draft' && w ? <Button title="Start the audit" icon="play" style={{ marginBottom: 12 }} onPress={() => run(a.start_url, {})} /> : null}
-          <View style={s.card}>
+          <View style={LIST_CARD}>
             {items.map((x: any, i: number) => (
               <Line key={x.id} first={!i} title={`${x.asset_name}${x.unit_tag ? ` · ${x.unit_tag}` : ''}`}
                 sub={[`expected at ${x.expected_location || '—'}`, x.quantity_expected ? `${x.quantity_found ?? '?'} of ${x.quantity_expected} found` : '', x.found_location && x.found_location !== x.expected_location ? `found at ${x.found_location}` : '', x.note].filter(Boolean).join(' · ')}

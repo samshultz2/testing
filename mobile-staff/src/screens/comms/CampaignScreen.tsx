@@ -52,7 +52,7 @@ export default function CampaignScreen({ route, navigation }: any) {
             { label: 'Status', value: m.status, sub: m.scheduled_at ? `Scheduled ${m.scheduled_at}` : m.created_by ? `By ${m.created_by}` : undefined },
           ]} />
           <View style={s.card}>
-            <Text style={[s.section, { marginBottom: 6 }]}>MESSAGE</Text>
+            <Text style={[s.section, { marginBottom: 6 }]}>Message</Text>
             <Text style={{ color: C.ink, lineHeight: 21 }}>{m.body}</Text>
             {!email && d.segments ? <Text style={{ fontSize: 12, color: C.muted, marginTop: 6 }}>{typeof d.segments === 'object' ? `${d.segments.chars} characters · ${d.segments.segments} SMS` : `${d.segments} SMS per parent`}</Text> : null}
           </View>

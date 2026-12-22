@@ -89,8 +89,8 @@ export function CbtDashboardScreen({ navigation, route }: any) {
         <Search value={q} onChange={setQ} placeholder="Find a test" />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }} contentContainerStyle={{ gap: 6 }}>
           {[['all', 'All'], ['live', 'Open / today'], ['scheduled', 'Scheduled'], ['draft', 'Drafts'], ['closed', 'Closed']].map(([k, l]) => (
-            <Pressable key={k} onPress={() => setShow(k)} style={{ paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(show === k ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(show === k ? C.brand : C.line) }}>
-              <Text style={{ color: tfg(show === k ? '#fff' : C.slate), fontWeight: '600' }}>{l}</Text>
+            <Pressable key={k} onPress={() => setShow(k)} style={{ paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: show === k ? C.ink : C.card, borderWidth: 1, borderColor: show === k ? C.ink : C.line }}>
+              <Text style={{ color: (show === k ? C.bg : C.slate), fontWeight: '600' }}>{l}</Text>
             </Pressable>
           ))}
         </ScrollView>

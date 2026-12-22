@@ -4,7 +4,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { confirm } from '../../confirm';
 import { getBaseUrl } from '../../api';
 import { act, canWrite, download, openUrl, upload, useSite } from '../../site';
-import { ActionMenu, Blank, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Blank, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, LIST_CARD } from '../../kit';
 import { Button, C, Field, Icon, IconName, s, Text } from '../../ui';
 import { Panel } from '../results/charts';
 import { ChoiceChips } from '../students/common';
@@ -149,7 +149,7 @@ export function SettingsScreen({ navigation, route }: any) {
           {!shown.length ? <Blank icon="search-outline" title="No setting matches" text="Try another word." /> : shown.map((g) => (
             <View key={g.key}>
               <Text style={{ color: C.muted, fontSize: 12, fontWeight: '800', marginBottom: 6, marginTop: 4, letterSpacing: 0.4 }}>{g.title.toUpperCase()}</Text>
-              <View style={s.card}>
+              <View style={LIST_CARD}>
                 {g.items.map(([url, icon, title, sub, tone], i) => (
                   <Line key={title} first={!i} title={title} sub={sub} onPress={() => openUrl(navigation, url, title)}
                     lead={<View style={{ width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: tbg(g.tint + '18') }}><Icon name={icon} size={19} color={tfg(g.tint)} /></View>}
@@ -560,7 +560,7 @@ export function SetTraitsScreen({ navigation, route }: any) {
                       onChangeText={(v) => setRows(rows.map((x, j) => (j === i ? { ...x, label: v } : x)))}
                       style={{ flex: 1, fontSize: 15.5, color: C.ink, fontWeight: '600', paddingVertical: 6 }} />
                     {can ? (
-                      <ActionMenu title={r.label || 'Trait'} items={[
+                      <ActionMenu flat title={r.label || 'Trait'} items={[
                         { icon: r.is_active ? 'eye-off-outline' : 'eye-outline', label: r.is_active ? 'Hide from report cards' : 'Show on report cards', onPress: () => setRows(rows.map((x, j) => (j === i ? { ...x, is_active: !x.is_active } : x))) },
                         i > 0 && { icon: 'arrow-up', label: 'Move up', onPress: () => move(i, -1) },
                         i < rows.length - 1 && { icon: 'arrow-down', label: 'Move down', onPress: () => move(i, 1) },
@@ -638,7 +638,7 @@ export function SetAssessmentsScreen({ navigation, route }: any) {
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
                   {k ? <Icon name={k[1]} size={16} color={C.slate} /> : null}
                   <Text style={{ flex: 1, marginLeft: k ? 6 : 0, color: C.muted, fontSize: 12.5 }}>{k ? k[0] : 'New'}{entered ? ` · ${entered} marks entered${d.marks_term ? ` in ${d.marks_term}` : ''}` : ''}</Text>
-                  {can ? <ActionMenu title={r.name || 'Assessment'} items={[
+                  {can ? <ActionMenu flat title={r.name || 'Assessment'} items={[
                     i > 0 && { icon: 'arrow-up', label: 'Move up', onPress: () => { const n = [...rows]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; setRows(n); } },
                     i < rows.length - 1 && { icon: 'arrow-down', label: 'Move down', onPress: () => { const n = [...rows]; [n[i + 1], n[i]] = [n[i], n[i + 1]]; setRows(n); } },
                     { icon: 'trash-outline', label: 'Remove', danger: true, onPress: async () => {

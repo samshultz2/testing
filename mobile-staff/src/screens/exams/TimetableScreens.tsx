@@ -85,7 +85,7 @@ export function ExamTimetablesScreen({ navigation, route }: any) {
                 {r.papers} paper{r.papers === 1 ? '' : 's'}{r.first ? ` · ${shortDate(r.first)} – ${shortDate(r.last)}` : ''}
               </Text>
             </View>
-            <ActionMenu title={r.t.title} items={[
+            <ActionMenu flat title={r.t.title} items={[
               { icon: 'copy-outline', label: 'Duplicate', onPress: () => run(`${B}/${r.t.id}/duplicate`) },
               { icon: 'trash-outline', label: 'Delete', danger: true, onPress: () => Alert.alert('Delete this timetable?', r.t.title, [
                 { text: 'Cancel', style: 'cancel' }, { text: 'Delete', style: 'destructive', onPress: () => run(`${B}/${r.t.id}/delete`) }]) },

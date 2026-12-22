@@ -177,7 +177,7 @@ export function MockJambExamScreen({ navigation, route }: any) {
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.student?.student_id} · {r.performance_level}</Text>
                     </View>
                     <Text style={{ fontFamily: F.head, fontSize: 22, color: tfg(r.total_score >= 250 ? C.good : r.total_score >= 200 ? C.brand : C.bad) }}>{r.total_score}</Text>
-                    <ActionMenu title={`${r.student?.full_name}: actions`} items={[
+                    <ActionMenu flat title={`${r.student?.full_name}: actions`} items={[
                       canWrite(d, 'mock_jamb_results_edit') && { icon: 'create-outline', label: 'Correct scores', onPress: () => navigation.navigate('MockJambEntry', { url: u.bulk, student: r.student.id }) },
                       { icon: 'document-outline', label: 'Result slip (PDF)', onPress: () => navigation.navigate('PdfOptions', { url: r.slip_url }) },
                       canWrite(d, 'mock_jamb_results_delete') && { icon: 'trash-outline', label: 'Delete result', danger: true, onPress: () => Alert.alert('Delete this result?', `${r.student?.full_name}'s score for this mock will be deleted.`, [{ text: 'Cancel', style: 'cancel' },
@@ -408,7 +408,7 @@ export function MockWaecExamScreen({ navigation, route }: any) {
                         </Text>); })() : null}
                     </View>
                     {r.has_5_incl_core ? <Badge text="Benchmark" tint="green" /> : <Badge text="Short" tint="rose" />}
-                    <ActionMenu title={`${r.student?.name}: actions`} items={[
+                    <ActionMenu flat title={`${r.student?.name}: actions`} items={[
                       canWrite(d, 'mock_waec_results_edit') && { icon: 'create-outline', label: 'Correct, add or remove subjects', onPress: () => navigation.navigate('MockWaecStudentEntry', { url: `/mock-waec/exam/${e.id}/student/${r.student.id}/edit` }) },
                       { icon: 'document-outline', label: 'Result slip (PDF)', onPress: () => navigation.navigate('PdfOptions', { url: `/mock-waec/exam/${e.id}/student/${r.student.id}/slip` }) },
                       { icon: 'trending-up-outline', label: 'Progress across mocks', onPress: () => navigation.navigate('MockWaecStudent', { url: `/mock-waec/student/${r.student.id}` }) },

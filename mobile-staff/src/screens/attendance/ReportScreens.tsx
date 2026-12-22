@@ -6,7 +6,7 @@ import * as Clipboard from 'expo-clipboard';
 import * as Print from 'expo-print';
 import { api } from '../../api';
 import { actJson, download, openUrl } from '../../site';
-import { ActionMenu, Banner, Head, Search, Seg, Tiles } from '../../kit';
+import { ActionMenu, Banner, Head, Search, Seg, Tiles, LIST_CARD } from '../../kit';
 import { C, ErrorBox, F, Hero, HeroChips, Icon, Loading, s, Screen, Text } from '../../ui';
 import { Panel } from '../results/charts';
 import { useLoader } from './MarkScreens';
@@ -426,7 +426,7 @@ export function AttAlertsScreen({ route, navigation }: any) {
             <HeroChips items={[[critical, 'critical'], [r.alerts.length - critical, 'warning'], [Object.keys(byClass).length, Object.keys(byClass).length === 1 ? 'class' : 'classes']]} />
           </Hero>          <UnmarkedNote classes={r.unmarked_classes} what="the alerts" />
           {!r.alerts.length ? <Pick icon="checkmark-circle-outline" title="No students flagged" text={`Every student you can see is at or above ${r.threshold}% for this term.`} /> : (
-            <View style={[s.card, { paddingVertical: 4 }]}>
+            <View style={LIST_CARD}>
               {Object.entries(byClass).map(([c, list]) => (
                 <View key={c}>
                   <GroupHead title={c} count={list.length} />

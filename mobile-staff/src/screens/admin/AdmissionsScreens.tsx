@@ -4,7 +4,7 @@ import { afterTouch } from '../../touch';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, useSite, withQuery } from '../../site';
 import { api } from '../../api';
-import { ActionMenu, Banner, Blank, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
+import { ActionMenu, Banner, Blank, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice, KeyHero, LIST_CARD, ProfileHero } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, s, Text, Tint, TINT } from '../../ui';
 import { HBars, Panel, StackBar } from '../results/charts';
 import { Block, Chip, ChoiceChips, DateParts, InfoLine } from '../students/common';
@@ -162,8 +162,8 @@ export function AdmApplicantsScreen({ navigation, route }: any) {
             const on = (d.status || '') === x && !d.possible;
             return (
               <Pressable key={x || 'all'} onPress={() => p.go({ status: x, possible: '' })}
-                style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-                <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>{x || 'All'}</Text>
+                style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: on ? C.ink : C.card, borderWidth: 1, borderColor: on ? C.ink : C.line }}>
+                <Text style={{ color: (on ? C.bg : C.slate), fontWeight: '700', fontSize: 13 }}>{x || 'All'}</Text>
               </Pressable>
             );
           })}
@@ -178,7 +178,7 @@ export function AdmApplicantsScreen({ navigation, route }: any) {
         </View>
         <Search value={q} onChange={setQ} placeholder="Name, application no. or parent's phone" />
         {!rows.length ? <Blank icon="search-outline" title="No applicants here" text={q ? 'Nothing matches your search.' : 'Try another stage or session.'} /> : (
-          <View style={[s.card, { paddingVertical: 4 }]}>
+          <View style={LIST_CARD}>
             {rows.map((a: any, i: number) => (
               <Pressable key={a.id} onPress={() => navigation.navigate('AdmApplicant', { url: a.detail_url, name: a.full_name })}
                 style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
@@ -241,13 +241,14 @@ export function AdmApplicantScreen({ navigation, route }: any) {
       const done = !!a.admitted_student_id;
       return (
         <>
-          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 14 }}>
-            <Avatar name={a.full_name} size={56} />
-            <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={{ fontFamily: F.head, fontSize: 21, color: C.ink }}>{a.full_name}</Text>
-              <Text style={{ color: C.muted }}>{a.application_no}{a.intended_class ? ` · ${a.intended_class}` : ''}{a.session ? ` · ${a.session}` : ''}</Text>
-            </View>
-            <ActionMenu items={[
+          <ProfileHero picture={<Avatar name={a.full_name} size={86} />} name={a.full_name}
+            sub={[a.application_no, a.intended_class, a.session].filter(Boolean).join(' · ')}
+            tags={[a.status, done ? 'Now a student' : null]}
+            actions={[
+              w && { icon: 'create-outline', label: 'Edit', onPress: () => navigation.navigate('AdmForm', { url: d.urls.edit }) },
+              done && { icon: 'person-outline', label: 'Student', onPress: () => navigation.navigate('Student', { url: `/students/${a.admitted_student_id}` }) },
+            ]}
+            menu={[
               w && { icon: 'create-outline', label: 'Edit application', onPress: () => navigation.navigate('AdmForm', { url: d.urls.edit }) },
               { icon: 'document-outline', label: 'Applicant record (PDF)', onPress: () => download(withQuery(d.urls.docx.replace('format=docx', 'format=pdf'), { download: 1 }), a.full_name) },
               { icon: 'print-outline', label: 'Record, black & white (PDF)', onPress: () => download(withQuery(d.urls.docx.replace('format=docx', 'format=pdf'), { bw: 1, download: 1 }), a.full_name) },
@@ -258,7 +259,6 @@ export function AdmApplicantScreen({ navigation, route }: any) {
                 run('del', d.urls.delete, {}, () => navigation.goBack());
               } },
             ]} />
-          </View>
           {banner}
           <View style={[s.card, { marginBottom: 12 }]}>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
@@ -411,7 +411,7 @@ export function AdmFormScreen({ navigation, route }: any) {
       <>
         <Head title={edit ? 'Edit application' : 'New applicant'} sub="Only the names are required" />
         {banner}
-        <Text style={s.section}>APPLICANT</Text>
+        <Text style={s.section}>Applicant</Text>
         <View style={s.card}>
           <F2 a={<Field label="First name" value={f.first_name} onChangeText={(v) => set('first_name', v)} />} b={<Field label="Surname" value={f.surname} onChangeText={(v) => set('surname', v)} />} />
           <Field label="Middle name" value={f.middle_name} onChangeText={(v) => set('middle_name', v)} />
@@ -420,7 +420,7 @@ export function AdmFormScreen({ navigation, route }: any) {
           <DateParts label="Date of birth" value={f.date_of_birth} onChange={(v) => set('date_of_birth', v)} fromYear={new Date().getFullYear() - 25} />
           <Field label="Previous school" value={f.previous_school} onChangeText={(v) => set('previous_school', v)} />
         </View>
-        <Text style={s.section}>APPLICATION</Text>
+        <Text style={s.section}>Application</Text>
         <View style={s.card}>
           <F2 a={<Select label="Session" value={f.session_id} blank="—" options={(d.sessions || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => set('session_id', v)} />}
             b={<Select label="Class applying for" value={f.intended_class_id} blank="—" options={(d.classes || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => set('intended_class_id', v)} />} />
@@ -428,19 +428,19 @@ export function AdmFormScreen({ navigation, route }: any) {
             b={<Field label="Entrance score" value={String(f.entrance_score ?? '')} onChangeText={(v) => set('entrance_score', v.replace(/[^\d.]/g, ''))} keyboardType="decimal-pad" />} />
           {!edit ? <Select label="Stage" value={f.status} options={(d.statuses || []).filter((x: string) => x !== 'Admitted').map((x: string) => ({ value: x, label: x }))} onChange={(v) => set('status', v)} /> : null}
         </View>
-        <Text style={s.section}>PARENT OR GUARDIAN</Text>
+        <Text style={s.section}>Parent or guardian</Text>
         <View style={s.card}>
           <F2 a={<Field label="Name" value={f.parent_name} onChangeText={(v) => set('parent_name', v)} />} b={<Field label="Relationship" value={f.relationship} onChangeText={(v) => set('relationship', v)} placeholder="e.g. Mother" />} />
           <F2 a={<Field label="Phone" value={f.parent_phone} onChangeText={(v) => set('parent_phone', v)} keyboardType="phone-pad" />} b={<Field label="Email" value={f.parent_email} onChangeText={(v) => set('parent_email', v)} keyboardType="email-address" autoCapitalize="none" />} />
           <Field label="Home address" value={f.address} onChangeText={(v) => set('address', v)} multiline />
         </View>
-        <Text style={s.section}>EMERGENCY CONTACT</Text>
+        <Text style={s.section}>Emergency contact</Text>
         <View style={s.card}>
           <F2 a={<Field label="Name" value={f.emergency_name} onChangeText={(v) => set('emergency_name', v)} />} b={<Field label="Relationship" value={f.emergency_relationship} onChangeText={(v) => set('emergency_relationship', v)} />} />
           <Field label="Phone" value={f.emergency_phone} onChangeText={(v) => set('emergency_phone', v)} keyboardType="phone-pad" />
           <Field label="Address" value={f.emergency_address} onChangeText={(v) => set('emergency_address', v)} multiline />
         </View>
-        <Text style={s.section}>ORIGIN AND HEALTH</Text>
+        <Text style={s.section}>Origin and health</Text>
         <View style={s.card}>
           <F2 a={<Field label="Country" value={f.country} onChangeText={(v) => set('country', v)} />} b={<Field label="State of origin" value={f.state_of_origin} onChangeText={(v) => set('state_of_origin', v)} />} />
           <F2 a={<Field label="L.G.A." value={f.lga} onChangeText={(v) => set('lga', v)} />} b={<Field label="Father's occupation" value={f.father_occupation} onChangeText={(v) => set('father_occupation', v)} />} />
@@ -450,7 +450,7 @@ export function AdmFormScreen({ navigation, route }: any) {
           <Text style={s.label}>Genotype</Text>
           <ChoiceChips items={['AA', 'AS', 'AC', 'SS', 'SC'].map((x) => ({ value: x, label: x }))} value={f.genotype} onChange={(v) => set('genotype', v)} />
         </View>
-        <Text style={s.section}>NOTES</Text>
+        <Text style={s.section}>Notes</Text>
         <View style={s.card}>
           <Field label="Notes" value={f.notes} onChangeText={(v) => set('notes', v)} multiline placeholder="Interview notes, siblings in school…" />
         </View>

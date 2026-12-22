@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, useSite, withQuery } from '../../site';
-import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
+import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice, KeyHero, LIST_CARD } from '../../kit';
 import { Button, C, F, Field, Icon, IconName, s, Text, Tint, TINT } from '../../ui';
 import { HBars, Panel, StackBar, Table } from '../results/charts';
 import { GradeChip } from '../exams/ExternalScreens';
@@ -152,7 +152,7 @@ export function PromoRuleFormScreen({ navigation, route }: any) {
           <F2 a={<Field label="Minimum average (%)" value={f.min_average} onChangeText={(v) => set('min_average', v.replace(/[^\d.]/g, ''))} keyboardType="decimal-pad" />}
             b={<Field label="Priority" value={f.priority} onChangeText={(v) => set('priority', v.replace(/\D/g, ''))} keyboardType="number-pad" />} />
         </View>
-        <Text style={s.section}>MUST PASS THESE SUBJECTS (OPTIONAL)</Text>
+        <Text style={s.section}>Must pass these subjects (optional)</Text>
         <View style={s.card}>
           <ChoiceChips multi items={(d.subjects || []).map((x: any) => ({ value: String(x.id), label: x.name }))} value={f.req} onChange={(v) => set('req', v)} />
         </View>
@@ -242,7 +242,7 @@ export function PromoProcessScreen({ navigation, route }: any) {
                     <Chip text="Skip everyone" tint="slate" onPress={() => setAll((x) => ({ ...recommended(x), action: 'skip' }))} />
                   </ScrollView>
                 ) : null}
-                <View style={[s.card, { paddingVertical: 4 }]}>
+                <View style={LIST_CARD}>
                   {st.map((x: any, i: number) => {
                     const v = dec[x.id] || recommended(x);
                     const toName = (d.classes || []).find((c: any) => String(c.id) === String(v.to_class_id))?.name;
@@ -326,7 +326,7 @@ export function PromoHistoryScreen({ navigation, route }: any) {
                 {Object.keys(by).map((k) => <Chip key={k} text={`${PAST[k] || k} ${by[k]}`} tint={show === k ? 'indigo' : 'slate'} onPress={() => setShow(k)} />)}
               </View>
               <Search value={q} onChange={setQ} placeholder="Find a student" />
-              <View style={[s.card, { paddingVertical: 4 }]}>
+              <View style={LIST_CARD}>
                 {rows.map((r: any, i: number) => (
                   <Pressable key={i} onPress={() => navigation.navigate('Student', { url: r.student_url.replace(/^.*?(\/students\/\d+).*$/, '$1') })}
                     style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
@@ -424,7 +424,7 @@ export function GraduatesScreen({ navigation, route }: any) {
           ) : null}
           <Search value={q} onChange={setQ} placeholder="Find a graduate" />
           {!rows.length ? <Blank icon="medal-outline" title="No graduates here" text={d.graduates?.length ? 'Nothing matches your search.' : 'Graduate the SSS3 class at the end of the session.'} /> : (
-            <View style={[s.card, { paddingVertical: 4 }]}>
+            <View style={LIST_CARD}>
               {rows.map((g: any, i: number) => (
                 <Pressable key={g.id} onPress={() => navigation.navigate('GraduateProfile', { url: g.profile_url, name: g.full_name })}
                   style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
@@ -680,14 +680,14 @@ export function AlumniScreen({ navigation, route }: any) {
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
           <View style={{ flex: 1 }}><Search value={q} onChange={(v) => { setQ(v); if (!v) p.go({ q: '' }); }} placeholder="Name or admission number" /></View>
           <Pressable onPress={() => setFilt({ ...d.filters })} accessibilityLabel="Filters"
-            style={{ height: 46, paddingHorizontal: 14, borderRadius: 14, backgroundColor: tbg(active ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(active ? C.brand : C.line), flexDirection: 'row', alignItems: 'center' }}>
-            <Icon name="options-outline" size={18} color={tfg(active ? '#fff' : C.slate)} />
-            {active ? <Text style={{ color: '#fff', fontWeight: '700', marginLeft: 4 }}>{active}</Text> : null}
+            style={{ height: 46, paddingHorizontal: 14, borderRadius: 14, backgroundColor: active ? C.ink : C.card, borderWidth: 1, borderColor: active ? C.ink : C.line, flexDirection: 'row', alignItems: 'center' }}>
+            <Icon name="options-outline" size={18} color={(active ? C.bg : C.slate)} />
+            {active ? <Text style={{ color: C.bg, fontWeight: '700', marginLeft: 4 }}>{active}</Text> : null}
           </Pressable>
         </View>
         {q !== (d.filters?.q || '') && q.trim() ? <Button title={`Search “${q.trim()}”`} kind="soft" onPress={() => p.go({ q: q.trim() })} style={{ marginBottom: 10 }} /> : null}
         {!d.alumni?.length ? <Blank icon="globe-outline" title="No alumni here" text={active || d.filters?.q ? 'Try fewer filters.' : 'Graduates appear here; add where they are now on their profile.'} /> : (
-          <View style={[s.card, { paddingVertical: 4 }]}>
+          <View style={LIST_CARD}>
             {d.alumni.map((a: any, i: number) => {
               const what = [a.job_title || a.occupation, a.employer].filter(Boolean).join(' at ') || [a.course, a.higher_institution].filter(Boolean).join(', ');
               return (

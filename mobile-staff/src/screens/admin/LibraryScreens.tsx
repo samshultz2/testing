@@ -7,7 +7,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { confirm } from '../../confirm';
 import { api } from '../../api';
 import { act, canWrite, download, upload, useSite, withQuery } from '../../site';
-import { ActionMenu, Blank, Check, Head, PageView, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
+import { ActionMenu, Blank, Check, Head, PageView, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, LIST_CARD } from '../../kit';
 import { Button, C, Field, Icon, IconName, naira, s, Text } from '../../ui';
 import { HBars, Panel, Table } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
@@ -54,9 +54,9 @@ function LibNav({ navigation, here, d }: { navigation: any; here: string; d: any
           <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: on }}
             onPress={() => { if (!on) navigation.navigate(screen, { url: urls[k] }); }}
             style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99,
-              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-            <Icon name={icon} size={15} color={tfg(on ? '#fff' : C.slate)} style={{ marginRight: 5 }} />
-            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>{label}</Text>
+              backgroundColor: on ? C.ink : C.card, borderWidth: 0, borderColor: 'transparent' }}>
+            <Icon name={icon} size={15} color={(on ? C.bg : C.slate)} style={{ marginRight: 5 }} />
+            <Text style={{ color: (on ? C.bg : C.slate), fontWeight: '700', fontSize: 13 }}>{label}</Text>
           </Pressable>
         );
       })}
@@ -123,13 +123,17 @@ function LoanLine({ l, d, first, navigation, onAct, showBorrower = true }:
   const tag = open && l.is_overdue ? 'Overdue' : l.status;
   return (
     <Line first={first} title={l.book}
+      lead={<View style={{ width: 40, height: 40, borderRadius: 14, alignItems: 'center', justifyContent: 'center',
+        backgroundColor: tbg(tag === 'Overdue' || tag === 'Lost' || tag === 'Damaged' ? '#ffe4e6' : open ? '#e0e7ff' : '#dcfce7') }}>
+        <Icon name={tag === 'Overdue' ? 'alarm-outline' : tag === 'Lost' || tag === 'Damaged' ? 'alert-circle-outline' : open ? 'book-outline' : 'checkmark-done'} size={19}
+          color={tfg(tag === 'Overdue' || tag === 'Lost' || tag === 'Damaged' ? '#be123c' : open ? '#4338ca' : '#15803d')} /></View>}
       sub={[showBorrower ? l.student : '', `Out ${l.borrowed}`, open ? `due ${l.due}` : l.returned ? `back ${l.returned}` : '',
         l.is_overdue && open ? `${l.days_overdue} day${l.days_overdue === 1 ? '' : 's'} late` : '',
         l.fine ? `fine ${naira(l.fine)}` : '', l.replacement_cost ? `cost ${naira(l.replacement_cost)}` : '',
         l.renew_count ? `renewed ${l.renew_count}×` : ''].filter(Boolean).join(' · ')}
       right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <View style={{ marginRight: 4 }}><Pill text={tag} tint={LOAN_TINT[tag]} /></View>
-        <ActionMenu title={l.book} items={[
+        <ActionMenu flat title={l.book} items={[
           open && canWrite(d, 'circulation_return') && { icon: 'arrow-undo-outline', label: 'Return', onPress: () => onAct('return', l) },
           open && canWrite(d, 'circulation_return') && { icon: 'refresh-outline', label: 'Renew', onPress: () => onAct('return', { ...l, renewOnly: true }) },
           open && canWrite(d, 'circulation_return') && { icon: 'alert-circle-outline', label: 'Lost or damaged', onPress: () => onAct('mark', l) },
@@ -456,17 +460,19 @@ export function LibBooksScreen({ navigation, route }: any) {
               {canWrite(d, 'catalogue_create') && !d.q ? <Button title="Add a book" icon="add" onPress={() => setF(blankBook())} /> : null}
             </Blank>
           ) : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {list.map((b: any, i: number) => {
                 const out = (b.copies_available || 0) <= 0;
                 return (
                   <Line key={b.id} first={!i} title={b.title}
+                    lead={<View style={{ width: 40, height: 48, borderRadius: 8, backgroundColor: tbg(b.reference_only ? '#e2e8f0' : out ? '#ffe4e6' : '#e0e7ff'), alignItems: 'center', justifyContent: 'center' }}>
+                      <Icon name="book" size={19} color={tfg(b.reference_only ? '#475569' : out ? '#be123c' : '#4338ca')} /></View>}
                     sub={[b.author, b.category, b.shelf ? `shelf ${b.shelf}${b.rack ? '/' + b.rack : ''}` : '', b.isbn].filter(Boolean).join(' · ')}
                     right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <View style={{ alignItems: 'flex-end', marginRight: 4 }}>
                         {b.reference_only ? <Pill text="Reference" tint="slate" /> : <Pill text={`${b.copies_available}/${b.copies_total}`} tint={out ? 'rose' : 'green'} />}
                       </View>
-                      <ActionMenu title={b.title} items={[
+                      <ActionMenu flat title={b.title} items={[
                         !b.reference_only && !out && canWrite(d, 'circulation_issue') && { icon: 'arrow-forward-circle-outline', label: 'Issue this book', onPress: () => navigation.navigate('LibIssue', { url: `${B}/issue?book_id=${b.id}`, book: { id: b.id, label: b.title } }) },
                         !b.reference_only && canWrite(d, 'reservations_create') && { icon: 'bookmark-outline', label: 'Reserve for someone', onPress: () => setHold({ book: b, type: 'student', who: null }) },
                         canWrite(d, 'catalogue_edit') && { icon: 'create-outline', label: 'Edit', onPress: () => edit(b) },
@@ -596,7 +602,7 @@ export function LibLoansScreen({ navigation, route }: any) {
             { value: 'Returned', label: 'Returned' }, { value: 'Lost', label: `Lost ${c.Lost ?? ''}` },
             { value: 'Damaged', label: `Damaged ${c.Damaged ?? ''}` }, { value: 'all', label: 'All' }]} />
           {!list.length ? <Blank icon="swap-horizontal-outline" title="No loans here" text="Books issued from the library show here." /> : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {list.map((l: any, i: number) => <LoanLine key={l.id} l={l} d={d} first={!i} navigation={navigation} onAct={loans.onAct} />)}
             </View>
           )}
@@ -626,7 +632,7 @@ export function LibBorrowersScreen({ navigation, route }: any) {
           <Search value={q ?? d.q ?? ''} onChange={onQ} placeholder="Name or ID" scan="barcode" />
           <Seg value={d.type || ''} onChange={(v) => p.go({ type: v })} options={[{ value: '', label: 'Everyone' }, { value: 'student', label: 'Students' }, { value: 'staff', label: 'Staff' }]} />
           {!list.length ? <Blank icon="people-outline" title="No borrowers" text="People who borrow books show here." /> : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {list.map((b: any, i: number) => (
                 <Line key={`${b.type}${b.id}`} first={!i} title={b.name} sub={[b.ref, b.class, `${b.total} borrowed`].filter(Boolean).join(' · ')}
                   onPress={() => navigation.push('LibBorrower', { url: b.url })}
@@ -699,7 +705,7 @@ export function LibReservationsScreen({ navigation, route }: any) {
             { value: 'open', label: 'Open' }, { value: 'Ready', label: 'Ready' }, { value: 'Queued', label: 'Waiting' },
             { value: 'Fulfilled', label: 'Collected' }, { value: 'Cancelled', label: 'Cancelled' }, { value: 'Expired', label: 'Expired' }, { value: 'all', label: 'All' }]} />
           {!list.length ? <Blank icon="bookmark-outline" title="No reservations" text="Reserve a book from the catalogue when every copy is out." /> : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {list.map((r: any, i: number) => {
                 const open = r.status === 'Ready' || r.status === 'Queued';
                 return (
@@ -707,7 +713,7 @@ export function LibReservationsScreen({ navigation, route }: any) {
                     sub={[r.borrower, `placed ${r.created}`, r.status === 'Ready' && r.expires ? `collect by ${r.expires}` : '', r.status === 'Queued' ? `${r.available} on the shelf` : ''].filter(Boolean).join(' · ')}
                     right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <View style={{ marginRight: 4 }}><Pill text={r.status} tint={RES_TINT[r.status]} /></View>
-                      {open ? <ActionMenu title={r.book} items={[
+                      {open ? <ActionMenu flat title={r.book} items={[
                         r.status === 'Ready' && canWrite(d, 'reservations_fulfill') && { icon: 'arrow-forward-circle-outline', label: 'Issue it now', onPress: () => run(r.fulfill_url, {}) },
                         canWrite(d, 'reservations_cancel') && { icon: 'close-circle-outline', label: 'Cancel', danger: true, onPress: async () => { if (await confirm('Cancel this reservation?', `${r.book} for ${r.borrower}.`, 'Cancel it')) run(r.cancel_url, {}); } },
                       ]} /> : null}

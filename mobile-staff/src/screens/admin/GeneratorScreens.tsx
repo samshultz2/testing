@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, openUrl, useSite, withQuery } from '../../site';
-import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Seg, Select, Sheet, Tiles, useNotice, LIST_CARD } from '../../kit';
 import { Button, C, F, Icon, IconName, s, Text } from '../../ui';
 import { HBars, Panel } from '../results/charts';
 import { hueOf } from './ClassTimetableScreens';
@@ -55,14 +55,14 @@ export function GenWeek({ grid, ppd, breakAfter, line, onPeriod, day: d0 }:
           const on = day === i;
           return (
             <Pressable key={n} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`${n}, ${pl(c, 'period')}`} onPress={() => setDay(i)}
-              style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-              <Text style={{ fontWeight: '800', color: tfg(on ? '#fff' : C.ink) }}>{n}</Text>
+              style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: on ? C.ink : C.card, borderWidth: 1, borderColor: on ? C.ink : C.line }}>
+              <Text style={{ fontWeight: '800', color: (on ? C.bg : C.ink) }}>{n}</Text>
               <Text style={{ fontSize: 11.5, color: tfg(on ? '#e0e7ff' : C.muted) }}>{c}/{periods.length}</Text>
             </Pressable>
           );
         })}
       </View>
-      <View style={[s.card, { paddingVertical: 4 }]}>
+      <View style={LIST_CARD}>
         {periods.map((p, i) => {
           const e = cell(day, p);
           const l = e ? line(e) : null;
@@ -151,7 +151,7 @@ export function GenHomeScreen({ navigation, route }: any) {
               </Pressable>
             ))}
           </View>
-          <Text style={[s.section, { marginBottom: 8 }]}>SET UP</Text>
+          <Text style={[s.section, { marginBottom: 8 }]}>Set up</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
             {SETUP.map(([label, icon, screen, url]) => (
               <Pressable key={label} accessibilityRole="button" onPress={() => navigation.navigate(screen, { url: gl(url) })}
@@ -257,8 +257,8 @@ export function GenGenerateScreen({ navigation, route }: any) {
                   const on = (limit ?? d.solver_cap) === t.value;
                   return (
                     <Pressable key={t.value} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => setLimit(t.value)}
-                      style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-                      <Text style={{ color: tfg(on ? '#fff' : C.ink), fontWeight: '700' }}>{t.label}{t.best ? ' (best)' : ''}</Text>
+                      style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: on ? C.ink : C.card, borderWidth: 1, borderColor: on ? C.ink : C.line }}>
+                      <Text style={{ color: (on ? C.bg : C.ink), fontWeight: '700' }}>{t.label}{t.best ? ' (best)' : ''}</Text>
                     </Pressable>
                   );
                 })}
@@ -372,8 +372,8 @@ export function GenBatchScreen({ navigation, route }: any) {
                   const t = d.timetables[x];
                   return (
                     <Pressable key={x} onPress={() => setArm(x)} accessibilityRole="tab" accessibilityState={{ selected: on }}
-                      style={{ paddingHorizontal: 13, paddingVertical: 8, borderRadius: 99, marginRight: 8, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-                      <Text style={{ color: tfg(on ? '#fff' : C.ink), fontWeight: '700' }}>{t.class_name} {t.arm_name}</Text>
+                      style={{ paddingHorizontal: 13, paddingVertical: 8, borderRadius: 99, marginRight: 8, backgroundColor: on ? C.ink : C.card, borderWidth: 1, borderColor: on ? C.ink : C.line }}>
+                      <Text style={{ color: (on ? C.bg : C.ink), fontWeight: '700' }}>{t.class_name} {t.arm_name}</Text>
                     </Pressable>
                   );
                 })}
@@ -475,7 +475,7 @@ export function GenEditScreen({ navigation, route }: any) {
                       <Pressable key={String(x.id)} accessibilityRole="radio" accessibilityState={{ checked: on }}
                         onPress={() => set(k, { s: String(x.id), t: x.id ? (pc.s === String(x.id) ? pc.t : usual[String(x.id)] || '') : '', l: x.id ? pc.l : false })}
                         style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(on ? (x.id ? hueOf(x.id) : C.slate) : '#fff'), borderWidth: 1, borderColor: tbd(on ? 'transparent' : C.line) }}>
-                        <Text style={{ color: tfg(on ? '#fff' : C.ink), fontWeight: '700' }}>{x.short_name || x.name}</Text>
+                        <Text style={{ color: (on ? C.bg : C.ink), fontWeight: '700' }}>{x.short_name || x.name}</Text>
                       </Pressable>
                     );
                   })}
@@ -533,9 +533,9 @@ export function GenReportsScreen({ navigation, route }: any) {
               const on = tab === k;
               return (
                 <Pressable key={k} onPress={() => setTab(k)} accessibilityRole="tab" accessibilityState={{ selected: on }}
-                  style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99, marginRight: 8, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-                  <Icon name={icon} size={14} color={tfg(on ? '#fff' : C.muted)} style={{ marginRight: 5 }} />
-                  <Text style={{ color: tfg(on ? '#fff' : C.ink), fontWeight: '700' }}>{label}</Text>
+                  style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99, marginRight: 8, backgroundColor: on ? C.ink : C.card, borderWidth: 1, borderColor: on ? C.ink : C.line }}>
+                  <Icon name={icon} size={14} color={(on ? C.bg : C.muted)} style={{ marginRight: 5 }} />
+                  <Text style={{ color: (on ? C.bg : C.ink), fontWeight: '700' }}>{label}</Text>
                 </Pressable>
               );
             })}
@@ -701,15 +701,15 @@ export function GenMasterScreen({ navigation, route }: any) {
                   return (
                     <React.Fragment key={pp}>
                       <Pressable onPress={() => q({ period: pp })} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`Period ${pp}`}
-                        style={{ width: 46, alignItems: 'center', paddingVertical: 8, borderRadius: 12, marginRight: 6, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-                        <Text style={{ fontWeight: '800', color: tfg(on ? '#fff' : C.ink) }}>P{pp}</Text>
+                        style={{ width: 46, alignItems: 'center', paddingVertical: 8, borderRadius: 12, marginRight: 6, backgroundColor: on ? C.ink : C.card, borderWidth: 1, borderColor: on ? C.ink : C.line }}>
+                        <Text style={{ fontWeight: '800', color: (on ? C.bg : C.ink) }}>P{pp}</Text>
                       </Pressable>
                       {pp === d.break_after_period ? <View style={{ width: 2, backgroundColor: tbg('#e2e8f0'), marginRight: 6, borderRadius: 1 }} /> : null}
                     </React.Fragment>
                   );
                 })}
               </ScrollView>
-              <View style={[s.card, { paddingVertical: 4 }]}>
+              <View style={LIST_CARD}>
                 {(d.batch_arms || []).map((a: any, i: number) => {
                   const r2: any = busy.get(`${a.class_name}|${a.arm_name}`);
                   return (

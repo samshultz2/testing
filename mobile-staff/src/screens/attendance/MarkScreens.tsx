@@ -5,7 +5,7 @@ import { api } from '../../api';
 import { actJson } from '../../site';
 import { sendOrQueue } from '../../outbox';
 import { haptic } from '../../native';
-import { ActionMenu, Banner, Head, Meter, SaveBar, Seg } from '../../kit';
+import { ActionMenu, Banner, Head, Meter, SaveBar, Seg, LIST_CARD } from '../../kit';
 import { Button, C, ErrorBox, F, Icon, Loading, s, Screen, Text } from '../../ui';
 import { Av, byGender, ClassChips, Ctx, DateStepper, fmtPct, GroupHead, niceDate, Pick, paramsOf, useAttCtx, useClassPick, WeekStepper } from './common';
 import { tbg, tfg, tbd } from '../../theme';
@@ -227,7 +227,7 @@ export function AttMarkScreen({ route, navigation }: any) {
                     : half.length ? `${half.length} student${half.length === 1 ? '' : 's'} out for half the day.`
                     : 'Everyone starts present. Tap AM or PM to mark a session absent, or tap a name for the whole day.'}</Text>
               </View>
-              <View style={[s.card, { paddingVertical: 4 }]}>
+              <View style={LIST_CARD}>
                 {byGender(list).map((g) => (
                   <View key={g.title}>
                     <GroupHead title={g.title} count={g.rows.length} />
@@ -367,7 +367,7 @@ export function AttWeekScreen({ route }: any) {
                     </View>
                     {byGender(list).map((g) => (
                       <View key={g.title}>
-                        <Text style={[s.section, { paddingHorizontal: 10, paddingTop: 10, paddingBottom: 4 }]}>{g.title.toUpperCase()}</Text>
+                        <Text style={[s.section, { paddingHorizontal: 10, paddingTop: 10, paddingBottom: 4 }]}>{g.title}</Text>
                         {g.rows.map((x) => {
                           const wk = days.filter((dy) => { const c = cell(x.enrollment_id, dy.date); return c.am && c.pm; }).length;
                           return (

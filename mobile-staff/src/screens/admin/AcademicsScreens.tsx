@@ -3,7 +3,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { confirm } from '../../confirm';
 import { act, canWrite, openUrl, useSite, withQuery } from '../../site';
 import { api } from '../../api';
-import { ActionMenu, Banner, Blank, Check, Head, Meter, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Banner, Blank, Check, Head, Meter, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice, LIST_CARD } from '../../kit';
 import { Button, C, F, Field, Icon, IconName, s, Text, Tint, TINT } from '../../ui';
 import { Panel, Table } from '../results/charts';
 import { Chip, ChoiceChips, DateParts } from '../students/common';
@@ -175,7 +175,7 @@ export function AcSessionsScreen({ navigation, route }: any) {
                 <SessionDates x={x} />
               </View>
               {canWrite(d) ? (
-                <ActionMenu title={x.name} items={[
+                <ActionMenu flat title={x.name} items={[
                   { icon: 'create-outline', label: 'Edit name and dates', onPress: () => navigation.navigate('AcSessionForm', { url: x.edit_url }) },
                   !x.is_active && { icon: 'flash-outline', label: 'Make this the active session', onPress: async () => {
                     if (await confirm(`Make ${x.name} active?`, 'Pages that follow the active session will switch to it.', 'Make active')) runAct(x.activate_url, {}, notify, p.refresh);
@@ -262,7 +262,7 @@ export function AcTermsScreen({ navigation, route }: any) {
           <Alerts items={d.alerts} navigation={navigation} />
           {!d.terms?.length ? <Blank icon="calendar-outline" title="No terms yet" text="Add the terms of the session." /> : Object.entries(bySess).map(([sess, terms]) => (
             <View key={sess}>
-              <Text style={s.section}>{sess.toUpperCase()}</Text>
+              <Text style={s.section}>{sess}</Text>
               {terms.map((t: any) => (
                 <Pressable key={t.id} onPress={() => navigation.navigate('AcTerm', { url: t.view_url, name: t.name })}
                   style={[s.card, { marginBottom: 10, borderWidth: t.is_active ? 1.5 : 0, borderColor: C.brand }]}>
@@ -276,7 +276,7 @@ export function AcTermsScreen({ navigation, route }: any) {
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{t.start_date && t.end_date ? `${t.start_date} – ${t.end_date}` : 'Dates not set'}{t.week ? ` · week ${t.week} of ${t.weeks}` : ` · ${t.weeks} weeks`}</Text>
                     </View>
                     {canWrite(d) ? (
-                      <ActionMenu title={`${t.name} ${t.session}`} items={[
+                      <ActionMenu flat title={`${t.name} ${t.session}`} items={[
                         { icon: 'create-outline', label: 'Edit dates', onPress: () => navigation.navigate('AcTermForm', { url: t.edit_url }) },
                         { icon: 'checkbox-outline', label: 'Setup checklist', onPress: () => navigation.navigate('AcSetup', { url: t.setup_url }) },
                         !t.is_active && { icon: 'flash-outline', label: 'Make this the active term', onPress: async () => {
@@ -488,8 +488,8 @@ export function AcClassesScreen({ navigation, route }: any) {
           ) : null}
           {Object.entries(groups).map(([sec, list]) => (
             <View key={sec}>
-              <Text style={s.section}>{secLabel(sec).toUpperCase()}</Text>
-              <View style={[s.card, { paddingVertical: 4 }]}>
+              <Text style={s.section}>{secLabel(sec)}</Text>
+              <View style={LIST_CARD}>
                 {list.map((c: any, i: number) => (
                   <View key={c.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                     <View style={{ width: 38, height: 38, borderRadius: 10, backgroundColor: tbg(c.opened ? '#eef2ff' : '#f1f5f9'), alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
@@ -500,7 +500,7 @@ export function AcClassesScreen({ navigation, route }: any) {
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{c.students} students · {c.subjects} subjects{c.arms?.filter((a: any) => !a.default).length ? ` · ${c.arms.filter((a: any) => !a.default).map((a: any) => a.name).join(', ')}` : ''}</Text>
                     </View>
                     {canWrite(d) ? (
-                      <ActionMenu title={c.name} items={[
+                      <ActionMenu flat title={c.name} items={[
                         { icon: 'create-outline', label: 'Edit class', onPress: () => setF({ url: c.edit_url, name: c.name, level: String(c.level), description: c.description || '', section: c.section || '', edit: true }) },
                         { icon: 'trash-outline', label: 'Delete class', danger: true, onPress: async () => {
                           if (await confirm(`Delete ${c.name}?`, c.students ? 'It has students — the website will refuse if it is in use.' : 'This class will be removed.', 'Delete')) runAct(c.delete_url, {}, notify, p.refresh);
@@ -573,7 +573,7 @@ export function AcArmsScreen({ navigation, route }: any) {
             </Panel>
           ) : null}
           {!arms.length ? <Blank icon="git-branch-outline" title="No arms yet" text="Add arms such as A, B or Gold, Silver." /> : (
-            <View style={[s.card, { paddingVertical: 4 }]}>
+            <View style={LIST_CARD}>
               {arms.map((a: any, i: number) => (
                 <View key={a.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                   <View style={{ flex: 1 }}>
@@ -581,7 +581,7 @@ export function AcArmsScreen({ navigation, route }: any) {
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{a.students} students{a.classes?.length ? ` · ${a.classes.join(', ')}` : ''}{a.description ? ` · ${a.description}` : ''}</Text>
                   </View>
                   {canWrite(d) && a.edit_url ? (
-                    <ActionMenu title={a.name} items={[
+                    <ActionMenu flat title={a.name} items={[
                       { icon: 'create-outline', label: 'Rename', onPress: () => setF({ url: a.edit_url, name: a.name, description: a.description || '', edit: true }) },
                       { icon: 'trash-outline', label: 'Delete arm', danger: true, onPress: async () => {
                         if (await confirm(`Delete ${a.name}?`, a.students ? 'It has students this term.' : 'This arm will be removed.', 'Delete')) runAct(a.delete_url, {}, notify, p.refresh);
@@ -653,8 +653,8 @@ export function AcAssignmentsScreen({ navigation, route }: any) {
             </Blank>
           ) : byClass.map(([c, arms]) => (
             <View key={c.id}>
-              <Text style={s.section}>{c.name.toUpperCase()}</Text>
-              <View style={[s.card, { paddingVertical: 4 }]}>
+              <Text style={s.section}>{c.name}</Text>
+              <View style={LIST_CARD}>
                 {arms.map((a: any, i: number) => (
                   <Pressable key={a.id} onPress={() => navigation.navigate('AcAssignment', { url: a.view_url, name: a.name })}
                     style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
@@ -667,7 +667,7 @@ export function AcAssignmentsScreen({ navigation, route }: any) {
                       <Text style={{ color: C.faint, fontSize: 11 }}>{a.boys}♂ {a.girls}♀</Text>
                     </View>
                     {w ? (
-                      <ActionMenu title={a.name} items={[
+                      <ActionMenu flat title={a.name} items={[
                         { icon: 'person-outline', label: 'Form teacher', onPress: () => setFt({ url: a.edit_teacher_url, form_teacher: a.form_teacher || '', form_teacher_phone: a.form_teacher_phone || '', name: a.name }) },
                         { icon: 'trash-outline', label: 'Close for this term', danger: true, onPress: async () => {
                           if (await confirm(`Remove ${a.name} from this term?`, a.ever ? 'It has had students this term, so the website may refuse.' : 'The class is closed for this term.', 'Remove')) runAct(a.delete_url, {}, notify, p.refresh);
@@ -773,7 +773,7 @@ export function AcAssignmentScreen({ navigation, route }: any) {
           {!rows.length ? <Blank icon="people-outline" title={d.enrollments?.length ? 'No match' : 'No students yet'} text={d.enrollments?.length ? undefined : 'Add students to this class.'}>
             {w && !d.enrollments?.length ? <Button title="Add students" icon="person-add" onPress={() => { setAddPick(new Set()); setAddOpen(true); }} /> : null}
           </Blank> : (
-            <View style={[s.card, { paddingVertical: 4 }]}>
+            <View style={LIST_CARD}>
               {rows.map((e: any, i: number) => (
                 <Pressable key={e.id} onPress={() => pick ? setPick((old) => { const n = new Set(old || []); if (n.has(e.student_id)) n.delete(e.student_id); else n.add(e.student_id); return n; }) : navigation.navigate('Student', { url: `/students/${e.student_id}`, name: e.full_name })}
                   style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>

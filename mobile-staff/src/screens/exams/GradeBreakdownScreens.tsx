@@ -114,7 +114,7 @@ export function GradeBreakdownScreen({ navigation, route }: any) {
                 worst && R.subjects.length > 1 && { label: 'Weakest subject', value: worst, sub: `${so[worst].pass_pct}%${best && best !== worst ? ` · best ${best} ${so[best].pass_pct}%` : ''}`, tone: 'bad' },
               ]} />
               <View style={s.card}>
-                <Text style={[s.section, { marginBottom: 8 }]}>{`ALL ENTRIES BY ${d.band_label.toUpperCase()}`}</Text>
+                <Text style={[s.section, { marginBottom: 8 }]}>{`ALL ENTRIES BY ${d.band_label}`}</Text>
                 <MixBar pct={O.pct || {}} bands={bands} height={14} />
                 <View style={{ height: 10 }} />
                 <Legend bands={bands} pass={d.pass_label} />
@@ -152,7 +152,7 @@ export function GradeBreakdownScreen({ navigation, route }: any) {
                 ) : null}
               </Panel>
 
-              <Text style={[s.section, { marginTop: 4 }]}>BY SUBJECT</Text>
+              <Text style={[s.section, { marginTop: 4 }]}>By subject</Text>
               <Search value={q} onChange={setQ} placeholder="Find a subject" />
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 <Select style={{ flex: 1 }} label="Order" value={sort} onChange={setSort} options={[
@@ -292,22 +292,22 @@ export function GradeBreakdownExportScreen({ route }: any) {
           {!problem ? <PdfPreview url={url('pdf')} /> : <View style={[s.card, { alignItems: 'center', padding: 24 }]}><Text style={{ color: C.bad }}>{problem}</Text></View>}
           {fmt !== 'pdf' ? <Text style={{ color: C.muted, fontSize: 12, textAlign: 'center', marginTop: -6, marginBottom: 10 }}>The preview shows the PDF; the {FORMATS.find((f) => f.value === fmt)?.label} file has the same content.</Text> : null}
           <View style={s.card}>
-            <Text style={s.section}>FORMAT</Text>
+            <Text style={s.section}>Format</Text>
             <Seg value={fmt} onChange={setFmt} options={FORMATS} />
             <Text style={s.label}>Table text size</Text>
             <Seg value={size} onChange={setSize} options={[{ value: 's', label: 'Small' }, { value: 'm', label: 'Medium' }, { value: 'l', label: 'Large' }]} />
           </View>
           <View style={s.card}>
-            <Text style={s.section}>INCLUDE</Text>
+            <Text style={s.section}>Include</Text>
             {SEC.map(([k, l]: any) => <Check key={k} label={l} value={sv.includes(k)} onChange={() => tog(sv, setSecs, k)} />)}
           </View>
           <View style={s.card}>
-            <Text style={s.section}>TABLE COLUMNS</Text>
+            <Text style={s.section}>Table columns</Text>
             {COL.map(([k, l]: any) => <Check key={k} label={l} value={cv.includes(k)} onChange={() => tog(cv, setCols, k)} />)}
           </View>
           <View style={s.card}>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
-              <Text style={[s.section, { flex: 1, marginBottom: 0 }]}>SUBJECTS</Text>
+              <Text style={[s.section, { flex: 1, marginBottom: 0 }]}>Subjects</Text>
               <Text style={{ color: C.muted, fontSize: 12.5, fontWeight: '700' }}>{subv.length} of {subjects.length}</Text>
             </View>
             <View style={{ flexDirection: 'row', gap: 16, marginBottom: 8 }}>
@@ -320,7 +320,7 @@ export function GradeBreakdownExportScreen({ route }: any) {
           </View>
           {branches.length > 1 ? (
             <View style={s.card}>
-              <Text style={s.section}>BRANCHES</Text>
+              <Text style={s.section}>Branches</Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                 {branches.map((x) => <Chip key={x} on={brv.includes(x)} label={x} onPress={() => tog(brv, setBrs, x)} />)}
               </View>
@@ -584,7 +584,7 @@ export function GradeDistManageScreen({ navigation, route }: any) {
                 <Text style={{ color: C.muted, fontSize: 12.5 }}>{b.period_label} · {b.n_subjects} subject{b.n_subjects === 1 ? '' : 's'} · {b.total_candidates} candidates</Text>
                 <Text style={{ color: C.faint, fontSize: 12 }}>From {({ paste: 'pasted text', file: 'a spreadsheet', photo: 'a photo', manual: 'manual entry' } as any)[b.source] || b.source}{b.last_updated ? ` · ${String(b.last_updated).slice(0, 10)}` : ''}</Text>
               </View>
-              <ActionMenu title={`${b.branch_name}: actions`} items={[
+              <ActionMenu flat title={`${b.branch_name}: actions`} items={[
                 { icon: 'pie-chart-outline', label: 'See in the report', onPress: () => navigation.navigate('GradeBreakdown', { url: withQuery(BASE, { exam, ...(b.exam_year ? { year: b.exam_year } : { mock: `${b.mock_session_id}_${b.mock_exam_number}` }) }) }) },
                 canWrite(d, 'grade_distribution_create') && { icon: 'create-outline', label: 'Edit', onPress: () => navigation.navigate('GradeDistEdit', { url: withQuery(`${BASE}/import/edit`, { exam, branch_id: b.branch_id, ...key }) }) },
                 canWrite(d, 'grade_distribution_delete') && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: () => Alert.alert('Delete this import?', `${b.branch_name}'s ${b.period_label} report (${b.n_subjects} subjects) will be deleted.`, [

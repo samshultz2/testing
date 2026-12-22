@@ -4,7 +4,7 @@ import { afterTouch } from '../../touch';
 import { useAuthSource } from '../../authImage';
 import { confirm } from '../../confirm';
 import { act, canWrite, downloadPost, useSite, withQuery } from '../../site';
-import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Seg, Sheet, useNotice } from '../../kit';
+import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Seg, Sheet, useNotice, LIST_CARD } from '../../kit';
 import { Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { Chip } from '../students/common';
 import { tbg, tfg, tbd } from '../../theme';
@@ -362,7 +362,7 @@ export function WaecCertTemplatesScreen({ route }: any) {
                     <Chip text={presetOf(r)} tint="indigo" />
                   </View>
                 </View>
-                {w ? <ActionMenu title={r.name} items={[
+                {w ? <ActionMenu flat title={r.name} items={[
                   { icon: 'create-outline', label: 'Edit', onPress: () => setForm({ id: r.id, name: r.name, description: r.description || '', base_layout: r.base_layout, year: r.year ?? '', branch_id: r.branch_id ?? '', is_default: !!r.is_default, preset: '' }) },
                   { icon: 'copy-outline', label: 'Duplicate', onPress: () => run(`${B}/templates/${r.id}/duplicate`) },
                   !r.is_default && { icon: 'star-outline', label: 'Make default', onPress: () => run(`${B}/templates/${r.id}/default`) },
@@ -374,7 +374,7 @@ export function WaecCertTemplatesScreen({ route }: any) {
           ))) : (!d.db_presets?.length ? (
             <Blank icon="bookmark-outline" title="No saved presets" text="Save your choices from a student's result slip page to reuse them." />
           ) : (
-            <View style={[s.card, { paddingVertical: 4 }]}>
+            <View style={LIST_CARD}>
               {d.db_presets.map((x: any, i: number) => {
                 let n = 0; try { n = JSON.parse(x.components_json || '[]').length; } catch { /* bad json */ }
                 return (

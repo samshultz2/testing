@@ -60,7 +60,7 @@ function TeacherForm({ f, setF }: { f: any; setF: (f: any) => void }) {
         <View style={{ flex: 1 }}><Field label="Most periods a week" value={String(f.max_periods_per_week ?? '')} onChangeText={set('max_periods_per_week')} keyboardType="number-pad" /></View>
       </View>
       <Select label="Prefers" value={f.preferred_time || 'any'} options={PREF} onChange={set('preferred_time')} />
-      <Text style={[s.section, { marginTop: 10 }]}>WORKING DAYS</Text>
+      <Text style={[s.section, { marginTop: 10 }]}>Working days</Text>
       <Chips items={DAYS.map((d, i) => ({ value: i, label: d }))} value={f.days || []} onChange={set('days')} />
       <Check label="Part-time" value={!!f.is_part_time} onChange={set('is_part_time')} />
     </>
@@ -198,7 +198,7 @@ export function GenTeacherScreen({ navigation, route }: any) {
             {w && dirtyS ? <Button title="Save subjects" busy={busy === 's'} onPress={() => save('s', 'subjects', { 'subject_ids[]': subs.map(String) })} /> : null}
           </View>
           <View style={s.card}>
-            <Text style={s.section}>PERIODS THEY CAN'T TEACH</Text>
+            <Text style={s.section}>Periods they can't teach</Text>
             <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>Tap a period to block it (red). The generator never puts them in a blocked period.</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <View>
@@ -322,7 +322,7 @@ function AssignSheet({ pick, d, cc, lv, onClose, onDone }: any) {
     <Sheet open={!!pick} title={`${pick.row.subject.name} · ${cc?.class_name || ''} ${pick.cell.arm || ''}`} onClose={onClose}>
       {pick.cell.who.length ? (
         <>
-          <Text style={s.section}>TEACHING NOW</Text>
+          <Text style={s.section}>Teaching now</Text>
           {pick.cell.who.map((a: any) => (
             <View key={a.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
               <View style={{ flex: 1 }}>
@@ -351,7 +351,7 @@ function AssignSheet({ pick, d, cc, lv, onClose, onDone }: any) {
       </View>
       {allArms.length > 1 ? (
         <>
-          <Text style={[s.section, { marginTop: 10 }]}>ARMS (NONE = ALL ARMS)</Text>
+          <Text style={[s.section, { marginTop: 10 }]}>Arms (none = all arms)</Text>
           <Chips items={allArms.map((a) => ({ value: a, label: a }))} value={arms} onChange={setArms} />
         </>
       ) : null}
@@ -733,7 +733,7 @@ export function GenClassScreen({ navigation, route }: any) {
           </View>
           {cc.has_streams ? (
             <View style={s.card}>
-              <Text style={s.section}>STREAM FOR EACH ARM</Text>
+              <Text style={s.section}>Stream for each arm</Text>
               {!d.streams?.length ? <Text style={{ color: C.muted, marginTop: 6 }}>Add streams first (Classes ⋯ Streams).</Text> : armList.map((a: string) => (
                 <Select key={a} label={a} value={arms[a] ?? ''} blank="No stream" options={(d.streams || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => setArms({ ...arms, [a]: v })} />
               ))}
@@ -949,7 +949,7 @@ export function GenRulesScreen({ navigation, route }: any) {
               { icon: 'settings-outline', label: 'Printing details', onPress: () => navigation.navigate('GenSettings', { url: gl(`${G}/settings`, lv) }) }]} />} />
           {banner}
           <View style={s.card}>
-            <Text style={s.section}>THE SCHOOL DAY</Text>
+            <Text style={s.section}>The school day</Text>
             <Stepper label="Periods a day" value={f.periods_per_day} min={4} max={12} onChange={set('periods_per_day')} />
             <Stepper label="Break after period" value={f.break_after_period} min={1} max={11} onChange={set('break_after_period')} />
             <Field label="Day starts (HH:MM)" value={f.day_start} onChangeText={set('day_start')} placeholder="08:20" />
@@ -957,14 +957,14 @@ export function GenRulesScreen({ navigation, route }: any) {
             <Stepper label="Break length (min)" value={f.break_minutes} min={0} max={120} onChange={set('break_minutes')} />
           </View>
           <View style={s.card}>
-            <Text style={s.section}>SPREADING SUBJECTS</Text>
+            <Text style={s.section}>Spreading subjects</Text>
             <Check label="A subject at most once a day" sub="Except planned double periods" value={f.no_repeat_same_day} onChange={set('no_repeat_same_day')} />
             <Check label="Spread each subject across the week" value={f.distribute_evenly} onChange={set('distribute_evenly')} />
             <Check label="Different first-period subject each day" value={f.first_period_no_repeat} onChange={set('first_period_no_repeat')} />
             <Stepper label="Most periods in a row for a teacher" value={f.max_consecutive} min={1} max={6} onChange={set('max_consecutive')} />
           </View>
           <View style={s.card}>
-            <Text style={s.section}>TWO DAYS APART</Text>
+            <Text style={s.section}>Two days apart</Text>
             <Check label="Keep chosen subjects off two days" sub="A subject on one of these days isn't on the other" value={f.day_separation_enabled} onChange={set('day_separation_enabled')} />
             {f.day_separation_enabled ? (
               <>
@@ -987,7 +987,7 @@ export function GenRulesScreen({ navigation, route }: any) {
           {f.day_separation_enabled ? (
             <View style={s.card}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Text style={[s.section, { flex: 1 }]}>CLASS EXCEPTIONS</Text>
+                <Text style={[s.section, { flex: 1 }]}>Class exceptions</Text>
                 {w ? <Pressable onPress={() => setOv({ subject_id: d.subjects?.[0]?.id, class_id: d.classes?.[0]?.id, choice: 'exempt' })}><Text style={{ color: C.brand, fontWeight: '700' }}>Add</Text></Pressable> : null}
               </View>
               {(d.day_separation_class_overrides || []).map((o: any) => (
@@ -1140,8 +1140,8 @@ export function GenClashRulesScreen({ route }: any) {
             {add ? (
               <>
                 <Field label="Rule name" value={add.name} onChangeText={(v) => setAdd({ ...add, name: v })} placeholder="e.g. Mr Ojo's Physics" />
-                {add.kind === 'clash' ? (<><Text style={s.section}>THIS</Text><Slot pre="source_" f={add} setF={setAdd} /><Text style={[s.section, { marginTop: 8 }]}>NEVER AT THE SAME TIME AS</Text><Slot pre="target_" f={add} setF={setAdd} needClass={false} /></>) : null}
-                {add.kind === 'combined' ? (<><Text style={s.section}>THIS CLASS</Text><Slot pre="shadow_" f={add} setF={setAdd} /><Text style={[s.section, { marginTop: 8 }]}>JOINS THIS LESSON</Text><Slot pre="teacher_" f={add} setF={setAdd} /></>) : null}
+                {add.kind === 'clash' ? (<><Text style={s.section}>This</Text><Slot pre="source_" f={add} setF={setAdd} /><Text style={[s.section, { marginTop: 8 }]}>Never at the same time as</Text><Slot pre="target_" f={add} setF={setAdd} needClass={false} /></>) : null}
+                {add.kind === 'combined' ? (<><Text style={s.section}>This class</Text><Slot pre="shadow_" f={add} setF={setAdd} /><Text style={[s.section, { marginTop: 8 }]}>Joins this lesson</Text><Slot pre="teacher_" f={add} setF={setAdd} /></>) : null}
                 {add.kind === 'daysep' || add.kind === 'place' ? <Slot pre="" f={add} setF={setAdd} /> : null}
                 {add.kind === 'daysep' ? (
                   <View style={{ flexDirection: 'row', gap: 8 }}>

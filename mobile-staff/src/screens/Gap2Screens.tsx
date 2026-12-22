@@ -8,7 +8,7 @@ import { confirm } from '../confirm';
 import { act, canWrite, upload, uploadMany, useSite, withQuery } from '../site';
 import { getWebView } from '../webview';
 import MathList, { canDrawMaths } from '../components/MathList';
-import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../kit';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, LIST_CARD } from '../kit';
 import { Button, C, Field, Icon, s, Text } from '../ui';
 import { DateParts } from './students/common';
 import { Line, Pill, useRefocus, useRun } from './admin/HrScreens';
@@ -265,8 +265,8 @@ export function StudyWorkScreen({ navigation, route }: any) {
           ]} />
           {(pr.topics || []).length ? (
             <>
-              <Text style={s.section}>HARDEST TOPICS</Text>
-              <View style={s.card}>
+              <Text style={s.section}>Hardest topics</Text>
+              <View style={LIST_CARD}>
                 {pr.topics.map((t: any, i: number) => (
                   <View key={t.topic} style={{ paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
                     <View style={{ flexDirection: 'row' }}>
@@ -280,7 +280,7 @@ export function StudyWorkScreen({ navigation, route }: any) {
               </View>
             </>
           ) : null}
-          <Text style={s.section}>STUDENTS</Text>
+          <Text style={s.section}>Students</Text>
           <Search value={q} onChange={setQ} placeholder="Find a student" />
           <View style={s.card}>
             {!rows.length ? <Text style={{ color: C.muted }}>No students.</Text> : rows.map((r: any, i: number) => (
@@ -671,8 +671,8 @@ export function DashboardCustomizeScreen({ route }: any) {
           {banner}
           {Object.entries(groups).map(([g, ws]) => (
             <View key={g}>
-              <Text style={s.section}>{g.toUpperCase()}</Text>
-              <View style={s.card}>
+              <Text style={s.section}>{g}</Text>
+              <View style={LIST_CARD}>
                 {ws.map(([k, label]: any) => (
                   <Check key={k} label={label} value={!!on?.includes(k)} onChange={(v) => setOn(v ? [...(on || []), k] : (on || []).filter((x) => x !== k))} />
                 ))}
@@ -766,8 +766,8 @@ export function ShareAppScreen({ navigation, route }: any) {
           <Text style={{ color: C.muted, fontSize: 12.5, textAlign: 'center', marginTop: 4 }}>Scan with a phone camera to open the school’s site.</Text>
           <Button title="Share the link" icon="share-social-outline" style={{ marginTop: 12, alignSelf: 'stretch' }} onPress={() => Share.share({ message: d.share_url })} />
         </View>
-        <Text style={s.section}>SIGN-IN PAGES</Text>
-        <View style={s.card}>
+        <Text style={s.section}>Sign-in pages</Text>
+        <View style={LIST_CARD}>
           {(d.portals || []).map((x: any, i: number) => (
             <Line key={x.url} first={!i} title={x.title} sub={`${x.sub} · ${x.url}`}
               right={<View style={{ flexDirection: 'row', gap: 14 }}>
@@ -795,8 +795,8 @@ export function TermAssessmentsScreen({ navigation, route }: any) {
         <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 10 }}>Give a term its own maximum marks (e.g. no mid-term test in third term). Every other term keeps the normal split.</Text>
         {(d.groups || []).map((g: any) => (
           <View key={g.session?.id ?? 'x'}>
-            <Text style={s.section}>{(g.session?.name || 'Session').toUpperCase()}</Text>
-            <View style={s.card}>
+            <Text style={s.section}>{(g.session?.name || 'Session')}</Text>
+            <View style={LIST_CARD}>
               {g.rows.map((r: any, i: number) => (
                 <Line key={r.term.id} first={!i} title={r.term.name} sub={`${r.parts.map((x: any) => `${x.name} ${x.max}`).join(' · ')} = ${r.total}`}
                   onPress={() => navigation.push('TermAssessment', { url: `/settings/assessments/terms/${r.term.id}`, name: r.term.name })}
@@ -838,7 +838,7 @@ export function TermAssessmentScreen({ navigation, route }: any) {
         <Head title={d.term?.name || route.params?.name} sub={d.custom ? 'This term has its own split' : 'Uses the normal split'}
           right={editable && d.custom ? <ActionMenu items={[{ icon: 'refresh-outline', label: 'Go back to the normal split', onPress: async () => { if (await confirm('Use the normal split?', 'This term goes back to the normal maximum marks.', 'Reset')) go(`/settings/assessments/terms/${tid}/save`, { clear: '1' }, true); } }]} /> : undefined} />
         {banner}
-        <View style={s.card}>
+        <View style={LIST_CARD}>
           {(d.items || []).map((it: any) => (
             <View key={it.at.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
               <Text style={{ flex: 1, color: C.ink, fontWeight: '600' }}>{it.at.name}</Text>
@@ -850,7 +850,7 @@ export function TermAssessmentScreen({ navigation, route }: any) {
         </View>
         {editable && (d.others || []).length ? (
           <>
-            <Text style={s.section}>COPY FROM ANOTHER TERM</Text>
+            <Text style={s.section}>Copy from another term</Text>
             <View style={s.card}>
               <Select label="Term" value={copy} options={d.others.map((t: any) => ({ value: String(t.id), label: t.name }))} onChange={setCopy} />
               <Button title="Copy its split" icon="copy-outline" kind="soft" disabled={!copy || busy} onPress={() => go(`/settings/assessments/terms/${tid}/copy`, { from_term_id: copy })} />

@@ -209,6 +209,80 @@ export function Ring({ value, label, size = 92, dark }: { value: number; label?:
   );
 }
 
+/** A person's header on the dark card: picture, name, a line under it, see-through tags and round actions. */
+export function ProfileHero({ picture, name, sub, tags, actions, menu }:
+  { picture: React.ReactNode; name: string; sub?: string; tags?: (string | false | null | undefined)[];
+    actions?: ({ icon: IconName; label: string; onPress: () => void; green?: boolean } | false | null | undefined)[]; menu?: MenuItem[] }) {
+  const t = (tags || []).filter(Boolean) as string[];
+  const a = (actions || []).filter(Boolean) as { icon: IconName; label: string; onPress: () => void; green?: boolean }[];
+  const round = (green?: boolean) => ({ width: 50, height: 50, borderRadius: 17, alignItems: 'center' as const, justifyContent: 'center' as const,
+    backgroundColor: green ? '#22c55e' : 'rgba(255,255,255,0.12)', borderWidth: green ? 0 : 1, borderColor: 'rgba(255,255,255,0.16)' });
+  return (
+    <Hero>
+      <View style={{ alignItems: 'center' }}>
+        <View style={{ padding: 3, borderRadius: 60, backgroundColor: 'rgba(255,255,255,0.18)' }}>{picture}</View>
+        <Text style={{ fontFamily: F.head, fontSize: 22, color: '#fff', marginTop: 10, textAlign: 'center', letterSpacing: -0.3 }} selectable>{name}</Text>
+        {sub ? <Text style={{ color: 'rgba(255,255,255,0.72)', marginTop: 2, fontSize: 14, textAlign: 'center' }}>{sub}</Text> : null}
+        {t.length ? (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 10 }}>
+            {t.map((x, i) => (
+              <View key={i} style={{ backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: 99, paddingHorizontal: 10, paddingVertical: 4, marginHorizontal: 3, marginBottom: 6 }}>
+                <Text style={{ color: '#fff', fontSize: 12.5, fontFamily: F.semi }} numberOfLines={1}>{x}</Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
+        {a.length || menu ? (
+          <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 8, marginTop: 12 }}>
+            {a.map((x) => (
+              <Pressable key={x.label} onPress={x.onPress} accessibilityLabel={x.label} style={({ pressed }) => [{ alignItems: 'center', width: 62 }, pressed && { opacity: 0.7 }]}>
+                <View style={round(x.green)}><Icon name={x.icon} size={21} color="#fff" /></View>
+                <Text style={{ fontSize: 12, color: 'rgba(255,255,255,0.75)', marginTop: 6, fontFamily: F.medium }}>{x.label}</Text>
+              </Pressable>
+            ))}
+            {menu ? (
+              <View style={{ alignItems: 'center', width: 62 }}>
+                <ActionMenu title="More" items={menu} iconColor="#fff" buttonStyle={{ ...round(), shadowOpacity: 0, elevation: 0 }} />
+                <Text style={{ fontSize: 12, color: 'rgba(255,255,255,0.75)', marginTop: 6, fontFamily: F.medium }}>More</Text>
+              </View>
+            ) : null}
+          </View>
+        ) : null}
+      </View>
+    </Hero>
+  );
+}
+
+/** An icon for how a payment was made. */
+export function payIcon(m: string): IconName {
+  const x = (m || '').toLowerCase();
+  if (x.includes('cash')) return 'cash-outline';
+  if (x.includes('transfer') || x.includes('bank')) return 'swap-horizontal-outline';
+  if (x.includes('pos') || x.includes('card')) return 'card-outline';
+  if (x.includes('online') || x.includes('paystack') || x.includes('flutter')) return 'globe-outline';
+  if (x.includes('cheque')) return 'document-text-outline';
+  return 'wallet-outline';
+}
+
+/** The style of a soft card holding a list of rows. */
+export const LIST_CARD = { backgroundColor: C.card, borderRadius: 22, paddingHorizontal: 16, paddingVertical: 4, marginBottom: 14,
+  ...(DARK ? { borderWidth: 1, borderColor: C.line } : { shadowColor: '#1e1b4b', shadowOpacity: 0.07, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 2 }) };
+/** A soft, borderless card for a list of rows. */
+export function ListCard({ children, style }: { children: React.ReactNode; style?: any }) {
+  return <View style={[{ backgroundColor: C.card, borderRadius: 22, paddingHorizontal: 16, paddingVertical: 4, marginBottom: 14 },
+    DARK ? { borderWidth: 1, borderColor: C.line } : TILE_LIFT, style]}>{children}</View>;
+}
+
+/** A small heading above a group of rows, e.g. a day. */
+export function GroupHead({ title, right }: { title: string; right?: string }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: 6, marginBottom: 8, marginHorizontal: 4 }}>
+      <Text style={{ flex: 1, fontFamily: F.headSemi, fontSize: 15, color: C.ink }}>{title}</Text>
+      {right ? <Text style={{ color: C.muted, fontFamily: F.semi, fontSize: 13 }}>{right}</Text> : null}
+    </View>
+  );
+}
+
 /** A module's headline number on the dark Midnight card, with an optional ring and chips. */
 export function KeyHero({ kicker, value, sub, ring, ringLabel, chips, children }:
   { kicker: string; value: any; sub?: string; ring?: number | null; ringLabel?: string; chips?: ([string | number, string] | null | false | undefined)[]; children?: React.ReactNode }) {
@@ -270,7 +344,7 @@ export function useNotice() {
 export type MenuItem = { icon: IconName; label: string; onPress: () => void; danger?: boolean } | { heading: string } | false | null | undefined;
 
 /** "⋯" button that opens a sheet of actions (headings group them). */
-export function ActionMenu({ items, title = 'Actions', buttonStyle, iconColor }: { items: MenuItem[]; title?: string; buttonStyle?: any; iconColor?: string }) {
+export function ActionMenu({ items, title = 'Actions', buttonStyle, iconColor, flat }: { items: MenuItem[]; title?: string; buttonStyle?: any; iconColor?: string; flat?: boolean }) {
   const [open, setOpen] = useState(false);
   const list = items.filter(Boolean) as any[];
   if (!list.some((x) => !x.heading)) return null;
@@ -278,12 +352,13 @@ export function ActionMenu({ items, title = 'Actions', buttonStyle, iconColor }:
     <>
       <Pressable onPress={() => setOpen(true)} hitSlop={8} accessibilityLabel={title}
         style={[{ width: 40, height: 40, borderRadius: 12, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center',
-          shadowColor: '#0f172a', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 1 }, buttonStyle]}>
+          shadowColor: '#0f172a', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
+          flat && { width: 34, height: 34, borderRadius: 17, backgroundColor: C.bg, shadowOpacity: 0, elevation: 0 }, buttonStyle]}>
         <Icon name="ellipsis-horizontal" size={20} color={iconColor || C.slate} />
       </Pressable>
       <Sheet open={open} title={title} onClose={() => setOpen(false)}>
         {list.map((it, i) => it.heading ? (
-          <Text key={i} style={[s.section, { marginTop: i ? 16 : 0, marginBottom: 4 }]}>{it.heading.toUpperCase()}</Text>
+          <Text key={i} style={[s.section, { marginTop: i ? 16 : 0, marginBottom: 4 }]}>{it.heading}</Text>
         ) : (
           <Pressable key={i} onPress={() => { setOpen(false); setTimeout(it.onPress, 250); }}
             style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 13 }, pressed && { opacity: 0.6 }]}>

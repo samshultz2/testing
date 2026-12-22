@@ -34,8 +34,8 @@ function Chips({ items, value, onChange }: { items: { value: any; label: string;
       {items.map((it) => {
         const on = String(it.value ?? '') === String(value ?? '');
         return (
-          <Pressable key={String(it.value)} onPress={() => onChange(it.value)} style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '600' }}>{it.label}</Text>
+          <Pressable key={String(it.value)} onPress={() => onChange(it.value)} style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: on ? C.ink : C.card, borderWidth: 1, borderColor: on ? C.ink : C.line }}>
+            <Text style={{ color: (on ? C.bg : C.slate), fontWeight: '600' }}>{it.label}</Text>
             {it.count != null ? <Text style={{ color: tfg(on ? '#e0e7ff' : C.muted), fontSize: 12, marginLeft: 5 }}>{it.count}</Text> : null}
           </Pressable>
         );
@@ -269,7 +269,7 @@ export function CbtSyllabusScreen({ route }: any) {
                   </View>
                   <Badge text={t.exam_body === 'Both' ? 'WAEC & JAMB' : t.exam_body} tint={t.exam_body === 'JAMB' ? 'violet' : t.exam_body === 'WAEC' ? 'sky' : 'slate'} />
                   {canEdit || canDel || canAdd ? (
-                    <ActionMenu title={t.title} items={[
+                    <ActionMenu flat title={t.title} items={[
                       canAdd && { icon: 'add-outline', label: 'Add a sub-topic', onPress: () => { setOpen({ ...open, [t.id]: true }); setForm({ title: '', parent_id: t.id, parent: t.title, exam_body: t.exam_body }); } },
                       canEdit && { icon: 'create-outline', label: 'Rename / change exam', onPress: () => setForm({ id: t.id, title: t.title, exam_body: t.exam_body }) },
                       canDel && { icon: 'trash-outline', label: 'Remove', danger: true, onPress: () => del(t, false) },

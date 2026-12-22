@@ -4,7 +4,7 @@ import * as Clipboard from 'expo-clipboard';
 import { confirm } from '../../confirm';
 import { api } from '../../api';
 import { act, useSite } from '../../site';
-import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Blank, Check, Head, PageView, SaveBar, Search, Select, Sheet, Tiles, useNotice, LIST_CARD, ProfileHero } from '../../kit';
 import { Avatar, Button, C, Field, Icon, IconName, s, Text } from '../../ui';
 import { Panel } from '../results/charts';
 import { ChoiceChips } from '../students/common';
@@ -42,9 +42,9 @@ function UNav({ navigation, here }: { navigation: any; here: string }) {
     <View style={{ flexDirection: 'row', gap: 6, marginBottom: 12 }}>
       {items.map(([k, label, screen, icon]) => (
         <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: here === k }} onPress={() => here !== k && navigation.navigate(screen)}
-          style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, backgroundColor: tbg(here === k ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(here === k ? C.brand : C.line) }}>
-          <Icon name={icon} size={14} color={tfg(here === k ? '#fff' : C.slate)} />
-          <Text style={{ marginLeft: 5, color: tfg(here === k ? '#fff' : C.slate), fontWeight: '600', fontSize: 13 }}>{label}</Text>
+          style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, backgroundColor: here === k ? C.ink : C.card, borderWidth: 0, borderColor: 'transparent' }}>
+          <Icon name={icon} size={14} color={(here === k ? C.bg : C.slate)} />
+          <Text style={{ marginLeft: 5, color: (here === k ? C.bg : C.slate), fontWeight: '600', fontSize: 13 }}>{label}</Text>
         </Pressable>
       ))}
     </View>
@@ -193,7 +193,7 @@ export function UsersScreen({ navigation, route }: any) {
           <Search value={q} onChange={setQ} placeholder="Name, username, email, role…" />
           <ChoiceChips items={KINDS.map(([k, l]) => ({ value: k, label: `${l} ${counts[k] || 0}` }))} value={kind} onChange={(v) => { setKind(v || ''); setFlag(''); }} />
           {!rows.length ? <Blank icon="people-outline" title={users.length ? 'No one matches' : 'No users yet'} /> : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {rows.map((u, i) => (
                 <Line key={u.id} first={!i} lead={<Avatar name={u.full_name || u.username} size={38} />}
                   title={`${u.full_name || u.username}${u.is_self ? ' (you)' : ''}`}
@@ -201,7 +201,7 @@ export function UsersScreen({ navigation, route }: any) {
                   onPress={() => navigation.push('User', { url: u.view_url })}
                   right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     {!u.is_active ? <View style={{ marginRight: 4 }}><Pill text="Inactive" tint="rose" /></View> : null}
-                    <ActionMenu title={u.full_name || u.username} items={[
+                    <ActionMenu flat title={u.full_name || u.username} items={[
                       { icon: 'create-outline', label: 'Edit access', onPress: () => navigation.navigate('UserForm', { url: u.edit_url }) },
                       !u.is_self && { icon: u.is_active ? 'ban-outline' : 'checkmark-circle-outline', label: u.is_active ? 'Deactivate' : 'Reactivate', onPress: () => toggle(u) },
                       u.can_delete && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: () => del(u) },
@@ -246,19 +246,14 @@ export function UserScreen({ navigation, route }: any) {
       const mods = (u.module_access || []) as any[];
       return (
         <>
-          <View style={[s.card, { flexDirection: 'row', alignItems: 'center' }]}>
-            <Avatar name={u.full_name || u.username} size={56} />
-            <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={{ color: C.ink, fontWeight: '800', fontSize: 18 }}>{u.full_name || u.username}{u.is_self ? ' (you)' : ''}</Text>
-              <Text style={{ color: C.muted, marginTop: 2 }}>{[`@${u.username}`, u.branch, u.group].filter(Boolean).join(' · ')}</Text>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 6 }}>
-                <Pill text={u.display_role} tint={ROLE_TINT[u.role_badge] || 'slate'} />
-                <Pill text={u.is_active ? 'Active' : 'Inactive'} tint={u.is_active ? 'green' : 'rose'} />
-                <Pill text={u.mfa_enabled ? '2FA on' : 'No 2FA'} tint={u.mfa_enabled ? 'green' : u.is_admin ? 'rose' : 'slate'} />
-                {u.view_only ? <Pill text="View only" tint="amber" /> : null}
-              </View>
-            </View>
-            <ActionMenu items={[
+          <ProfileHero picture={<Avatar name={u.full_name || u.username} size={86} />} name={`${u.full_name || u.username}${u.is_self ? ' (you)' : ''}`}
+            sub={[`@${u.username}`, u.branch, u.group].filter(Boolean).join(' · ')}
+            tags={[u.display_role, u.is_active ? 'Active' : 'Inactive', u.mfa_enabled ? '2FA on' : 'No 2FA', u.view_only && 'View only']}
+            actions={[
+              { icon: 'create-outline', label: 'Edit', onPress: () => navigation.navigate('UserForm', { url: u.edit_url }) },
+              { icon: 'key-outline', label: 'Password', onPress: doReset },
+            ]}
+            menu={[
               { icon: 'create-outline', label: 'Edit', onPress: () => navigation.navigate('UserForm', { url: u.edit_url }) },
               { icon: 'key-outline', label: 'Reset password', onPress: doReset },
               u.mfa_enabled && { icon: 'shield-outline', label: 'Turn off two-step sign-in', onPress: async () => {
@@ -269,7 +264,6 @@ export function UserScreen({ navigation, route }: any) {
                 run(u.toggle_url, {});
               } },
             ]} />
-          </View>
           {banner}
           <View style={s.card}>
             {[['Email', u.email || '—'], ['Phone', u.phone || '—'], ['Last seen', `${seen(u.last_days)}${u.last_login && u.last_login !== 'Never' ? ` · ${u.last_login}` : ''}`],
@@ -637,7 +631,7 @@ export function UsersAccessScreen({ navigation, route }: any) {
       return (
         <>
           <Head title="Access by section" sub="Who can open each part of the website and app"
-            right={<ActionMenu title={`Everyone for ${m?.label || 'this section'}`} items={[
+            right={<ActionMenu flat title={`Everyone for ${m?.label || 'this section'}`} items={[
               { icon: 'create-outline', label: 'Everyone can edit', onPress: () => setCol('edit') },
               { icon: 'eye-outline', label: 'Everyone can view', onPress: () => setCol('view') },
               { icon: 'remove-circle-outline', label: 'Clear for everyone', onPress: () => setCol('') },
@@ -647,7 +641,7 @@ export function UsersAccessScreen({ navigation, route }: any) {
           <Select label="Section" value={mod} options={(d.modules || []).map((x: any) => ({ value: x.key, label: x.label }))} onChange={(v) => setMod(v)} />
           <Search value={q} onChange={setQ} placeholder="Find a person" />
           {!editable.length ? <Blank icon="people-outline" title="Only admins so far" text="Admins always have full access. Add staff or teachers to set their access here." /> : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {shown.map((u: any, i: number) => {
                 const changed = (rows[u.id].perms[mod] || '') !== (init![u.id].perms[mod] || '');
                 return (
@@ -718,7 +712,7 @@ export function UserGroupsScreen({ navigation, route }: any) {
                   <Text style={{ color: C.ink, fontWeight: '800' }}>{x.name}</Text>
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{[x.description || 'No description', x.branch_name, plural(x.user_count || 0, 'member')].join(' · ')}</Text>
                 </View>
-                {x.manageable ? <ActionMenu title={x.name} items={[
+                {x.manageable ? <ActionMenu flat title={x.name} items={[
                   { icon: 'create-outline', label: 'Edit', onPress: () => start(x) },
                   { icon: 'trash-outline', label: 'Delete', danger: true, onPress: async () => {
                     if (await confirm(`Delete "${x.name}"?`, `${plural(x.user_count || 0, 'member')} keep their own settings but lose what this group gave them.`, 'Delete')) run(x.delete_url, {});

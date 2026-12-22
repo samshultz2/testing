@@ -428,7 +428,7 @@ export function ExamStudentScreen({ navigation, route }: any) {
             const sm = d.waec_summary[y]; const b = d.bench?.[y] || {};
             return (
               <Panel key={y} icon="ribbon" title={`${name} ${y}`} sub={`${sm.credit_count} credits · ${sm.distinction_count} distinctions · avg ${sm.average_points}`}
-                right={<ActionMenu title={`${name} ${y}`} items={[
+                right={<ActionMenu flat title={`${name} ${y}`} items={[
                   { icon: 'create-outline', label: 'Edit grades', onPress: () => navigation.navigate('ExamEntry', { url: withQuery(`/results/${board}/add`, { year: y, student_id: d.student.id }) }) },
                   { icon: 'trash-outline', label: 'Delete this sitting', danger: true, onPress: () => del(y) },
                 ]} />}>
@@ -663,7 +663,7 @@ export function JambStudentScreen({ navigation, route }: any) {
         {!(d.jamb_summary || []).length ? <Blank icon="school-outline" title="No JAMB results" text="Nothing has been entered for this student yet." /> : null}
         {(d.jamb_summary || []).map((j: any) => (
           <Panel key={j.exam_year} icon="school" title={`JAMB ${j.exam_year}`} sub={`${LEVEL[j.performance_level] || j.performance_level} · ${j.average_per_subject} per subject`}
-            right={<ActionMenu title={`JAMB ${j.exam_year}`} items={[
+            right={<ActionMenu flat title={`JAMB ${j.exam_year}`} items={[
               { icon: 'create-outline', label: 'Edit scores', onPress: () => navigation.navigate('ExamEntry', { url: withQuery('/results/jamb/add', { year: j.exam_year, student_id: d.student.id }) }) },
               { icon: 'trash-outline', label: 'Delete this sitting', danger: true, onPress: () => del(j.exam_year) },
             ]} />}>

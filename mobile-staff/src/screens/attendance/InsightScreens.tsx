@@ -297,8 +297,8 @@ export function AttInterventionsScreen({ route, navigation }: any) {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 8 }}>
           {KINDS.map((k) => (
             <Pressable key={k} onPress={() => setF({ ...f, kind: k })} style={{ paddingHorizontal: 12, height: 34, borderRadius: 17, justifyContent: 'center', marginRight: 8, marginBottom: 8,
-              backgroundColor: tbg(f.kind === k ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(f.kind === k ? C.brand : C.line) }}>
-              <Text style={{ color: tfg(f.kind === k ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>{k}</Text>
+              backgroundColor: f.kind === k ? C.ink : C.card, borderWidth: 1, borderColor: f.kind === k ? C.ink : C.line }}>
+              <Text style={{ color: (f.kind === k ? C.bg : C.slate), fontWeight: '700', fontSize: 13 }}>{k}</Text>
             </Pressable>
           ))}
         </View>

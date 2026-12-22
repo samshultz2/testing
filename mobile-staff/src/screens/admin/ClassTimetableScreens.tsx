@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, openUrl, useSite } from '../../site';
-import { ActionMenu, Blank, Head, PageView, SaveBar, Select, Sheet, TermClass, useNotice } from '../../kit';
+import { ActionMenu, Blank, Head, PageView, SaveBar, Select, Sheet, TermClass, useNotice, LIST_CARD } from '../../kit';
 import { Button, C, F, Field, Icon, s, Text } from '../../ui';
 import { LIFT } from '../comms/NoticeCard';
 import { HBars, Panel } from '../results/charts';
@@ -216,7 +216,7 @@ export function TtEditScreen({ navigation, route }: any) {
       return (
         <>
           <Head title={`Edit ${d.assignment?.display_name || ''}`} sub="Tap a period to set its subject and teacher"
-            right={<ActionMenu title={`${SHORT[day]}`} items={[
+            right={<ActionMenu flat title={`${SHORT[day]}`} items={[
               { heading: `Fill ${SHORT[day]} from…` },
               ...(d.days || []).filter(([n]: [number]) => n !== day).map(([n, name]: [number, string]) => ({ icon: 'copy-outline' as const, label: `Copy ${name}`, onPress: () => copyDay(n) })),
               { icon: 'trash-outline', label: `Clear ${SHORT[day]}`, danger: true, onPress: async () => {
@@ -232,14 +232,14 @@ export function TtEditScreen({ navigation, route }: any) {
               const on = day === n;
               return (
                 <Pressable key={n} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={name} onPress={() => setDay(n)}
-                  style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-                  <Text style={{ fontWeight: '800', color: tfg(on ? '#fff' : C.ink) }}>{SHORT[n] || name.slice(0, 3)}</Text>
+                  style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: on ? C.ink : C.card, borderWidth: 1, borderColor: on ? C.ink : C.line }}>
+                  <Text style={{ fontWeight: '800', color: (on ? C.bg : C.ink) }}>{SHORT[n] || name.slice(0, 3)}</Text>
                   <Text style={{ fontSize: 11.5, color: tfg(on ? '#e0e7ff' : C.muted) }}>{c}</Text>
                 </Pressable>
               );
             })}
           </View>
-          <View style={[s.card, { paddingVertical: 4 }]}>
+          <View style={LIST_CARD}>
             {(d.slots || []).map((x: any, i: number) => {
               const top = { borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') };
               if (x.is_break) return (
@@ -335,7 +335,7 @@ export function TtBackupsScreen({ navigation, route }: any) {
               {mk ? <Button title="Back up now" icon="save-outline" onPress={() => setLabel('')} /> : null}
             </Blank>
           ) : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {d.backups.map((b: any, i: number) => (
                 <View key={b.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                   <Icon name="archive-outline" size={20} color={C.slate} />
@@ -343,7 +343,7 @@ export function TtBackupsScreen({ navigation, route }: any) {
                     <Text style={{ color: C.ink, fontWeight: '700' }}>{b.label}</Text>
                     <Text style={{ color: C.muted, fontSize: 12.5 }}>{b.when} · {plural(b.entry_count || 0, 'period')}</Text>
                   </View>
-                  <ActionMenu title={b.label} items={[
+                  <ActionMenu flat title={b.label} items={[
                     canWrite(d, 'backups_restore') && { icon: 'refresh-outline', label: 'Restore this backup', onPress: async () => {
                       if (await confirm(`Restore "${b.label}"?`, "Every class timetable for the term goes back to this copy. Today's timetable is backed up first.", 'Restore')) run(b.restore_url, {});
                     } },

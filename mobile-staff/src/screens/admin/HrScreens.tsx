@@ -5,7 +5,7 @@ import { api } from '../../api';
 import * as DocumentPicker from 'expo-document-picker';
 import { confirm } from '../../confirm';
 import { act, canWrite, download, printPage, upload, useSite, withQuery } from '../../site';
-import { ActionMenu, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
+import { ActionMenu, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, LIST_CARD, ProfileHero, GroupHead } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, naira, s, Text, Tint, TINT } from '../../ui';
 import { HBars, Panel, StackBar, Table } from '../results/charts';
 import { ChoiceChips, DateParts, InfoLine } from '../students/common';
@@ -53,14 +53,21 @@ export function useRun(p: { refresh: () => any }, notify: (t: any, m: string) =>
 }
 
 /** A tappable list line: lead, title + sub, something on the right. */
+/** Rows grouped by a key, in the order the keys first appear. */
+export function groupBy<T>(rows: T[], key: (r: T) => string): [string, T[]][] {
+  const m = new Map<string, T[]>();
+  rows.forEach((r) => { const k = key(r); if (!m.has(k)) m.set(k, []); m.get(k)!.push(r); });
+  return [...m.entries()];
+}
+
 export function Line({ lead, title, sub, right, onPress, first }:
   { lead?: React.ReactNode; title: string; sub?: string; right?: React.ReactNode; onPress?: () => void; first?: boolean }) {
   return (
     <Pressable disabled={!onPress} onPress={onPress}
-      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: first ? 0 : 1, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
-      {lead ? <View style={{ marginRight: 10 }}>{lead}</View> : null}
+      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: first ? 0 : 1, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
+      {lead ? <View style={{ marginRight: 12 }}>{lead}</View> : null}
       <View style={{ flex: 1 }}>
-        <Text style={{ color: C.ink, fontWeight: '700' }} numberOfLines={2}>{title}</Text>
+        <Text style={{ color: C.ink, fontFamily: F.semi, fontSize: 15 }} numberOfLines={2}>{title}</Text>
         {sub ? <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 1 }} numberOfLines={3}>{sub}</Text> : null}
       </View>
       {right ? <View style={{ marginLeft: 8, alignItems: 'flex-end' }}>{right}</View> : null}
@@ -94,9 +101,9 @@ export function HrNav({ navigation, here, nav }: { navigation: any; here: string
           <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: on }}
             onPress={() => { if (!on) navigation.navigate(screen, { url: nav?.[k] }); }}
             style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99,
-              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-            <Icon name={icon} size={15} color={tfg(on ? '#fff' : C.slate)} style={{ marginRight: 5 }} />
-            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>{label}</Text>
+              backgroundColor: on ? C.ink : C.card, borderWidth: 0, borderColor: 'transparent' }}>
+            <Icon name={icon} size={15} color={(on ? C.bg : C.slate)} style={{ marginRight: 5 }} />
+            <Text style={{ color: (on ? C.bg : C.slate), fontWeight: '700', fontSize: 13 }}>{label}</Text>
           </Pressable>
         );
       })}
@@ -270,13 +277,20 @@ export function HrStaffScreen({ navigation, route }: any) {
             <Blank icon="people-outline" title={a.q || a.department_id || a.staff_type || a.status ? 'No staff match' : 'No staff yet'}
               text={a.q || a.department_id || a.staff_type || a.status ? 'Try other filters.' : 'Add staff one at a time or import a CSV.'} />
           ) : (
-            <View style={s.card}>
-              {d.staff.map((x: any, i: number) => (
-                <Line key={x.id} first={!i} lead={<Avatar name={x.full_name} size={40} />} title={x.full_name}
-                  sub={[x.designation, x.department, x.staff_id].filter(Boolean).join(' · ')}
-                  onPress={() => staffOpen(navigation, x.url, x.full_name)} right={x.status !== 'Active' ? <Pill text={x.status} /> : <Icon name="chevron-forward" size={18} color={C.faint} />} />
+            <>
+              {groupBy(d.staff, (x: any) => x.department || 'No department').map(([dep, rows]) => (
+                <View key={dep}>
+                  <GroupHead title={dep} right={String(rows.length)} />
+                  <View style={LIST_CARD}>
+                    {rows.map((x: any, i: number) => (
+                      <Line key={x.id} first={!i} lead={<Avatar name={x.full_name} size={42} />} title={x.full_name}
+                        sub={[x.designation, x.staff_id].filter(Boolean).join(' · ')}
+                        onPress={() => staffOpen(navigation, x.url, x.full_name)} right={x.status !== 'Active' ? <Pill text={x.status} /> : <Icon name="chevron-forward" size={18} color={C.faint} />} />
+                    ))}
+                  </View>
+                </View>
               ))}
-            </View>
+            </>
           )}
           <Sheet open={!!msg} title={`Message ${n} staff`} onClose={() => setMsg(null)}>
             {msg ? (
@@ -341,18 +355,16 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
       const life = canWrite(d, 'staff_lifecycle');
       return (
         <>
-          <View style={[s.card, { alignItems: 'center', paddingVertical: 18 }]}>
-            <Avatar name={x.full_name} size={64} />
-            <Text style={{ fontFamily: F.head, fontSize: 21, color: C.ink, marginTop: 8, textAlign: 'center' }}>{x.full_name}</Text>
-            <Text style={{ color: C.muted, marginTop: 2, textAlign: 'center' }}>{[x.designation, x.department].filter(Boolean).join(' · ')}</Text>
-            <View style={{ flexDirection: 'row', gap: 6, marginTop: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
-              <Pill text={x.status} /><Pill text={x.staff_id} tint="slate" /><Pill text={x.staff_type} tint="indigo" /><Pill text={x.employment_type} tint="sky" />
-            </View>
-            <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>
-              {x.phone ? <Button title="Call" icon="call-outline" kind="soft" onPress={() => Linking.openURL('tel:' + x.phone)} style={{ minHeight: 38 }} /> : null}
-              {x.wa_intl ? <Button title="WhatsApp" icon="logo-whatsapp" kind="soft" onPress={() => Linking.openURL('https://wa.me/' + x.wa_intl)} style={{ minHeight: 38 }} /> : null}
-              {x.email ? <Button title="Email" icon="mail-outline" kind="soft" onPress={() => Linking.openURL('mailto:' + x.email)} style={{ minHeight: 38 }} /> : null}
-              <ActionMenu items={[
+          <ProfileHero picture={<Avatar name={x.full_name} size={86} />} name={x.full_name}
+            sub={[x.designation, x.department].filter(Boolean).join(' · ')}
+            tags={[x.status, x.staff_id, x.staff_type, x.employment_type]}
+            actions={[
+              x.phone && { icon: 'call', label: 'Call', green: true, onPress: () => Linking.openURL('tel:' + x.phone) },
+              x.wa_intl && { icon: 'logo-whatsapp', label: 'WhatsApp', onPress: () => Linking.openURL('https://wa.me/' + x.wa_intl) },
+              x.email && { icon: 'mail-outline', label: 'Email', onPress: () => Linking.openURL('mailto:' + x.email) },
+              w && { icon: 'create-outline', label: 'Edit', onPress: () => navigation.navigate('HrStaffForm', { url: d.urls.edit }) },
+            ]}
+            menu={[
                 { heading: 'Record' },
                 w && { icon: 'create-outline', label: 'Edit details', onPress: () => navigation.navigate('HrStaffForm', { url: d.urls.edit }) },
                 w && { icon: 'chatbox-ellipses-outline', label: 'Add a note to the timeline', onPress: () => open('note', { title: '', detail: '', effective_date: d.today }) },
@@ -368,15 +380,13 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
                   if (!(await confirm('Delete this staff member?', `${x.full_name}'s record, payslips and history will be removed.`, 'Delete'))) return;
                   const r = await act(d.urls.delete, {}); if (!r.ok) return notify('error', r.error); navigation.goBack();
                 } },
-              ]} />
-            </View>
-          </View>
+            ]} />
           {banner}
           {x.contract_expiring ? <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderColor: tbd('#fde68a') }]}><Text style={{ color: tfg('#92400e') }}>Contract ends {x.contract_end} — {x.contract_days_left} days left.</Text></View> : null}
           <Seg value={tab} onChange={setTab} options={[{ value: 'about', label: 'About' }, { value: 'leave', label: 'Leave' }, { value: 'pay', label: 'Pay' }, { value: 'growth', label: 'Growth' }, { value: 'history', label: 'History' }]} />
           {tab === 'about' ? (
             <>
-              <Text style={s.section}>EMPLOYMENT</Text>
+              <Text style={s.section}>Employment</Text>
               <View style={s.card}>
                 <Fact label="Employed" value={x.date_employed ? `${x.date_employed} · ${x.years_of_service} yr${x.years_of_service === 1 ? '' : 's'} here` : ''} />
                 <Fact label="Experience in total" value={x.total_experience_years ? `${x.total_experience_years} years` : ''} />
@@ -386,7 +396,7 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
                 <Fact label="Certifications" value={x.certifications} />
                 {d.teaching_load ? <Fact label="Teaching load" value={typeof d.teaching_load === 'object' ? `${d.teaching_load.subjects ?? ''} subjects · ${d.teaching_load.classes ?? ''} classes` : String(d.teaching_load)} /> : null}
               </View>
-              <Text style={s.section}>PERSONAL</Text>
+              <Text style={s.section}>Personal</Text>
               <View style={s.card}>
                 <Fact label="Gender" value={x.gender} />
                 <Fact label="Date of birth" value={x.date_of_birth ? `${x.date_of_birth}${x.age ? ` · ${x.age} years` : ''}` : ''} />
@@ -398,7 +408,7 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
               </View>
               {x.nok_name || x.emergency_name ? (
                 <>
-                  <Text style={s.section}>NEXT OF KIN AND EMERGENCY</Text>
+                  <Text style={s.section}>Next of kin and emergency</Text>
                   <View style={s.card}>
                     <Fact label="Next of kin" value={[x.nok_name, x.nok_relationship].filter(Boolean).join(' · ')} />
                     <Fact label="Next of kin phone" value={x.nok_phone} />
@@ -407,7 +417,7 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
                   </View>
                 </>
               ) : null}
-              <Text style={s.section}>BANK AND STATUTORY</Text>
+              <Text style={s.section}>Bank and statutory</Text>
               <View style={s.card}>
                 <Fact label="Bank" value={x.bank_name} />
                 <Fact label="Account number" value={x.account_number} />
@@ -415,13 +425,13 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
                 <Fact label="Tax ID" value={x.tax_id} />
                 <Fact label="Pension" value={[x.pension_provider, x.pension_pin].filter(Boolean).join(' · ')} />
               </View>
-              {x.notes ? <><Text style={s.section}>NOTES</Text><View style={s.card}><Text style={{ color: C.ink }}>{x.notes}</Text></View></> : null}
-              <Text style={s.section}>DOCUMENTS</Text>
+              {x.notes ? <><Text style={s.section}>Notes</Text><View style={s.card}><Text style={{ color: C.ink }}>{x.notes}</Text></View></> : null}
+              <Text style={s.section}>Documents</Text>
               <View style={s.card}>
                 {!d.documents?.length ? <Text style={{ color: C.muted }}>No documents yet.</Text> : d.documents.map((doc: any, i: number) => (
                   <Line key={doc.id} first={!i} lead={<IconDot name="document-text-outline" tint={doc.is_expired ? 'rose' : 'sky'} />}
                     title={doc.title} sub={[doc.doc_type, doc.size, doc.version > 1 ? `version ${doc.version}` : '', doc.expires_on ? `${doc.is_expired ? 'expired' : 'expires'} ${doc.expires_on}` : ''].filter(Boolean).join(' · ')}
-                    right={<ActionMenu title={doc.title} items={[
+                    right={<ActionMenu flat title={doc.title} items={[
                       doc.download_url && { icon: 'download-outline', label: 'Open', onPress: () => download(doc.download_url, doc.title) },
                       w && { icon: 'refresh-outline', label: 'Upload a new version', onPress: () => open('document', { title: doc.title, doc_type: doc.doc_type, replace_url: doc.replace_url }) },
                       w && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: () => del(doc.delete_url, 'this document') },
@@ -432,7 +442,7 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
           ) : null}
           {tab === 'leave' ? (
             <>
-              <Text style={s.section}>LEAVE LEFT THIS YEAR</Text>
+              <Text style={s.section}>Leave left this year</Text>
               <View style={s.card}>
                 {(d.leave_balances || []).filter((b: any) => b.allowance || b.taken).map((b: any) => (
                   <View key={b.type} style={{ paddingVertical: 7 }}>
@@ -444,7 +454,7 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
                   </View>
                 ))}
               </View>
-              <Text style={s.section}>LEAVE RECORDS</Text>
+              <Text style={s.section}>Leave records</Text>
               <View style={s.card}>
                 {!d.leaves?.length ? <Text style={{ color: C.muted }}>No leave recorded.</Text> : d.leaves.map((l: any, i: number) => (
                   <LeaveLine key={l.id} l={l} first={!i} d={d} run={run} del={del} />
@@ -456,14 +466,14 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
           {tab === 'pay' ? (
             <>
               <Tiles hero items={[{ label: 'Monthly salary', value: naira(x.salary) }, { label: 'Deductions a month', value: naira(d.deductions?.total_monthly) }]} />
-              <Text style={s.section}>PAYSLIPS</Text>
+              <Text style={s.section}>Payslips</Text>
               <View style={s.card}>
                 {!d.payslips?.length ? <Text style={{ color: C.muted }}>No payslips yet.</Text> : d.payslips.map((ps: any, i: number) => (
                   <Line key={ps.print_url} first={!i} title={ps.period} sub={`Basic ${naira(ps.basic)}${ps.allowances ? ` · allowances ${naira(ps.allowances)}` : ''}${ps.total_deductions ? ` · deductions ${naira(ps.total_deductions)}` : ''}`}
                     onPress={() => printPage(ps.print_url, 'Payslip')} right={<Text style={{ fontFamily: F.head, color: C.ink }}>{naira(ps.net)}</Text>} />
                 ))}
               </View>
-              <Text style={s.section}>RECURRING DEDUCTIONS</Text>
+              <Text style={s.section}>Recurring deductions</Text>
               <View style={s.card}>
                 {!d.deductions?.items?.length ? <Text style={{ color: C.muted }}>None set up. Add deduction types in HR settings.</Text> : d.deductions.items.map((it: any, i: number) => (
                   <Line key={it.name} first={!i} title={it.name} sub={`${it.assigned ? 'Set for this person' : 'School default'}${it.contributed ? ` · ${naira(it.contributed)} paid over ${it.months} month${it.months === 1 ? '' : 's'}` : ''}`}
@@ -471,7 +481,7 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
                     right={<Text style={{ fontWeight: '700', color: C.ink }}>{naira(it.monthly)}</Text>} />
                 ))}
               </View>
-              <Text style={s.section}>{`ATTENDANCE · ${String(d.attendance_month).toUpperCase()}`}</Text>
+              <Text style={s.section}>{`ATTENDANCE · ${String(d.attendance_month)}`}</Text>
               <View style={s.card}>
                 <StackBar parts={[{ label: 'Present', value: d.attendance_summary?.present || 0, color: tfg('#22c55e') }, { label: 'Late', value: d.attendance_summary?.late || 0, color: tfg('#f59e0b') },
                   { label: 'Absent', value: d.attendance_summary?.absent || 0, color: tfg('#ef4444') }, { label: 'Excused', value: d.attendance_summary?.excused || 0, color: tfg('#0ea5e9') }]} />
@@ -486,8 +496,8 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
               ) : null}
               {d.salary_history?.length ? (
                 <>
-                  <Text style={s.section}>SALARY HISTORY</Text>
-                  <View style={s.card}>
+                  <Text style={s.section}>Salary history</Text>
+                  <View style={LIST_CARD}>
                     {d.salary_history.map((h: any, i: number) => (
                       <Line key={i} first={!i} title={`${naira(h.previous_salary)} → ${naira(h.new_salary)}`} sub={`${h.effective} · ${h.reason}`}
                         right={<Text style={{ color: tfg(h.change >= 0 ? C.good : C.bad), fontWeight: '700' }}>{h.change >= 0 ? '+' : ''}{naira(h.change)}</Text>} />
@@ -499,19 +509,19 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
           ) : null}
           {tab === 'growth' ? (
             <>
-              <Text style={s.section}>TRAINING</Text>
+              <Text style={s.section}>Training</Text>
               <View style={s.card}>
                 {!d.training?.length ? <Text style={{ color: C.muted }}>No training recorded.</Text> : d.training.map((t: any, i: number) => (
                   <Line key={t.id} first={!i} lead={<IconDot name="ribbon-outline" tint="violet" />} title={t.title}
                     sub={[t.kind, t.provider, t.dates, t.hours ? `${t.hours} hrs` : '', t.note].filter(Boolean).join(' · ')}
-                    right={<ActionMenu title={t.title} items={[
+                    right={<ActionMenu flat title={t.title} items={[
                       t.certificate_url && { icon: 'download-outline', label: 'Certificate', onPress: () => download(t.certificate_url, 'Certificate') },
                       w && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: () => del(t.delete_url, 'this training record') },
                     ]} />} />
                 ))}
               </View>
               {w ? <Button title="Add training" icon="add" kind="soft" onPress={() => open('training', { title: '', kind: 'Training', provider: '', start_date: d.today, hours: '', note: '' })} /> : null}
-              <Text style={s.section}>PERFORMANCE REVIEWS</Text>
+              <Text style={s.section}>Performance reviews</Text>
               <View style={s.card}>
                 {!d.reviews?.length ? <Text style={{ color: C.muted }}>No reviews yet.</Text> : d.reviews.map((r: any, i: number) => (
                   <View key={r.id} style={{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
@@ -533,7 +543,7 @@ export function HrStaffProfileScreen({ navigation, route }: any) {
             </>
           ) : null}
           {tab === 'history' ? (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {(d.timeline || []).map((t: any, i: number) => (
                 <View key={i} style={{ flexDirection: 'row', paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
                   <View style={{ width: 10, height: 10, borderRadius: 5, marginTop: 5, marginRight: 12, backgroundColor: tbg(({ green: '#22c55e', blue: '#3b82f6', amber: '#f59e0b', red: '#ef4444', violet: '#8b5cf6' } as any)[t.tone] || '#94a3b8') }} />
@@ -717,7 +727,7 @@ export function HrStaffFormScreen({ navigation, route }: any) {
       <>
         <Head title={edit ? 'Edit staff member' : 'Add a staff member'} sub="Only the names are required" />
         {banner}
-        <Text style={s.section}>PERSONAL</Text>
+        <Text style={s.section}>Personal</Text>
         <View style={s.card}>
           <F2 a={<Field label="First name" value={f.first_name} onChangeText={(v) => set('first_name', v)} />} b={<Field label="Surname" value={f.surname} onChangeText={(v) => set('surname', v)} />} />
           <Field label="Middle name" value={f.middle_name} onChangeText={(v) => set('middle_name', v)} />
@@ -727,7 +737,7 @@ export function HrStaffFormScreen({ navigation, route }: any) {
           <F2 a={<Field label="Phone" value={f.phone} onChangeText={(v) => set('phone', v)} keyboardType="phone-pad" />} b={<Field label="Email" value={f.email} onChangeText={(v) => set('email', v)} keyboardType="email-address" autoCapitalize="none" />} />
           <Field label="Home address" value={f.address} onChangeText={(v) => set('address', v)} multiline />
         </View>
-        <Text style={s.section}>JOB</Text>
+        <Text style={s.section}>Job</Text>
         <View style={s.card}>
           <F2 a={<Select label="Department" value={f.department_id} blank="—" options={opt(d.departments)} onChange={(v) => set('department_id', v)} />}
             b={<Field label="Job title" value={f.designation} onChangeText={(v) => set('designation', v)} placeholder="e.g. Physics Teacher" />} />
@@ -741,26 +751,26 @@ export function HrStaffFormScreen({ navigation, route }: any) {
           <DateParts label="Contract starts" value={f.contract_start} onChange={(v) => set('contract_start', v)} toYear={new Date().getFullYear() + 2} />
           <DateParts label="Contract ends" value={f.contract_end} onChange={(v) => set('contract_end', v)} toYear={new Date().getFullYear() + 10} />
         </View>
-        <Text style={s.section}>QUALIFICATIONS</Text>
+        <Text style={s.section}>Qualifications</Text>
         <View style={s.card}>
           <F2 a={<Field label="Highest qualification" value={f.qualification} onChangeText={(v) => set('qualification', v)} placeholder="e.g. B.Sc" />}
             b={<Field label="Years before joining" value={f.prior_experience_years} keyboardType="number-pad" onChangeText={(v) => set('prior_experience_years', v.replace(/\D/g, ''))} />} />
           <Field label="Certifications" value={f.certifications} onChangeText={(v) => set('certifications', v)} multiline placeholder="e.g. TRCN" />
         </View>
-        <Text style={s.section}>NEXT OF KIN AND EMERGENCY</Text>
+        <Text style={s.section}>Next of kin and emergency</Text>
         <View style={s.card}>
           <F2 a={<Field label="Next of kin" value={f.nok_name} onChangeText={(v) => set('nok_name', v)} />} b={<Field label="Relationship" value={f.nok_relationship} onChangeText={(v) => set('nok_relationship', v)} />} />
           <Field label="Next of kin phone" value={f.nok_phone} onChangeText={(v) => set('nok_phone', v)} keyboardType="phone-pad" />
           <F2 a={<Field label="Emergency contact" value={f.emergency_name} onChangeText={(v) => set('emergency_name', v)} />} b={<Field label="Emergency phone" value={f.emergency_phone} onChangeText={(v) => set('emergency_phone', v)} keyboardType="phone-pad" />} />
         </View>
-        <Text style={s.section}>BANK AND STATUTORY</Text>
+        <Text style={s.section}>Bank and statutory</Text>
         <View style={s.card}>
           <Field label="Bank" value={f.bank_name} onChangeText={(v) => set('bank_name', v)} />
           <F2 a={<Field label="Account number" value={f.account_number} onChangeText={(v) => set('account_number', v.replace(/\D/g, ''))} keyboardType="number-pad" />} b={<Field label="Account name" value={f.account_name} onChangeText={(v) => set('account_name', v)} />} />
           <Field label="Tax ID" value={f.tax_id} onChangeText={(v) => set('tax_id', v)} />
           <F2 a={<Field label="Pension provider" value={f.pension_provider} onChangeText={(v) => set('pension_provider', v)} />} b={<Field label="Pension PIN" value={f.pension_pin} onChangeText={(v) => set('pension_pin', v)} />} />
         </View>
-        <Text style={s.section}>HEALTH AND NOTES</Text>
+        <Text style={s.section}>Health and notes</Text>
         <View style={s.card}>
           <Select label="Blood group" value={f.blood_group} blank="—" options={opt(d.blood_groups)} onChange={(v) => set('blood_group', v)} />
           <Field label="Medical notes" value={f.medical_notes} onChangeText={(v) => set('medical_notes', v)} multiline />
@@ -833,7 +843,7 @@ export function HrAttendanceScreen({ navigation, route }: any) {
           <Tiles hero items={[{ label: 'Present', value: sm.present ?? 0, tone: 'good' }, { label: 'Late', value: sm.late ?? 0, tone: sm.late ? 'mid' : '' },
             { label: 'Absent', value: sm.absent ?? 0, tone: sm.absent ? 'bad' : '' }, { label: 'Deductions', value: naira(sm.deduction) }]} />
           {!d.rows?.length ? <Blank icon="people-outline" title="No staff to mark" text="Add staff in the directory first." /> : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {d.rows.map((r: any, i: number) => {
                 const v = rows[r.id] || { status: 'Present', clock: '' };
                 return (
@@ -851,7 +861,7 @@ export function HrAttendanceScreen({ navigation, route }: any) {
                         return (
                           <Pressable key={st} disabled={!w} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => setRows({ ...rows, [r.id]: { ...v, status: st } })}
                             style={{ flex: 1, paddingVertical: 7, borderRadius: 9, alignItems: 'center', backgroundColor: tbg(on ? ATT_COL[st] : '#fff'), borderWidth: 1, borderColor: tbd(on ? ATT_COL[st] : C.line) }}>
-                            <Text style={{ fontSize: 12, fontWeight: '700', color: tfg(on ? '#fff' : C.slate) }}>{st}</Text>
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: (on ? C.bg : C.slate) }}>{st}</Text>
                           </Pressable>
                         );
                       })}
@@ -923,7 +933,7 @@ export function HrLeaveScreen({ navigation, route }: any) {
             </Panel>
           ) : null}
           {!d.leaves?.length ? <Blank icon="airplane-outline" title="No leave here" text={d.status ? `Nothing ${d.status.toLowerCase()}.` : 'Leave you record or staff request shows here.'} /> : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {d.leaves.map((l: any, i: number) => <LeaveLine key={l.id} l={l} first={!i} d={d} run={run} del={del} onStaff={() => staffOpen(navigation, l.staff_url, l.staff_name)} />)}
             </View>
           )}
@@ -953,11 +963,11 @@ export function HrDepartmentsScreen({ navigation, route }: any) {
           right={canWrite(d, 'departments_create') ? <Button title="Add" icon="add" kind="soft" style={{ minHeight: 40 }} onPress={() => setF({ name: '', is_active: true })} /> : null} />
         <HrNav navigation={navigation} here="departments" nav={d.nav} />
         {banner}
-        <View style={s.card}>
+        <View style={LIST_CARD}>
           {(d.departments || []).map((x: any, i: number) => (
             <Line key={x.id} first={!i} lead={<IconDot name="business-outline" tint={x.is_active ? 'indigo' : 'slate'} />} title={x.name}
               sub={`${x.count} staff${x.is_active ? '' : ' · inactive'}`}
-              right={<ActionMenu title={x.name} items={[
+              right={<ActionMenu flat title={x.name} items={[
                 { icon: 'people-outline', label: 'See staff', onPress: () => navigation.navigate('HrStaff', { url: x.staff_url }) },
                 canWrite(d, 'departments_edit') && { icon: 'create-outline', label: 'Rename / deactivate', onPress: () => setF({ ...x }) },
                 canWrite(d, 'departments_delete') && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: async () => {
@@ -1018,7 +1028,7 @@ export function HrPayrollScreen({ navigation, route }: any) {
                 <HBars rows={[...d.rows].slice(0, 12)} max="auto" label={(r: any) => r.period_label.split(' · ')[0]} value={(r: any) => r.total} sub={(r: any) => naira(r.total)} />
               </Panel>
             ) : null}
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {d.rows.map((r: any, i: number) => (
                 <Line key={r.id} first={!i} lead={<IconDot name="cash-outline" tint={r.status === 'Paid' ? 'green' : r.status === 'Finalized' ? 'sky' : 'slate'} />}
                   title={r.period_label} sub={`${r.count} payslip${r.count === 1 ? '' : 's'} · ${naira(r.total)}`}
@@ -1076,7 +1086,7 @@ export function HrPayrollRunScreen({ navigation, route }: any) {
           <Tiles hero items={[{ label: 'Net pay', value: naira(d.total) }, { label: 'Basic', value: naira(tot.basic) },
             { label: 'Allowances', value: naira(tot.allow) }, { label: 'Deductions', value: naira(tot.ded), tone: tot.ded ? 'bad' : '' }]} />
           {draft ? <Text style={{ color: C.muted, marginBottom: 8 }}>Draft — tap a payslip to change its basic, allowances or other deductions.</Text> : null}
-          <View style={s.card}>
+          <View style={LIST_CARD}>
             {(d.slips || []).map((x: any, i: number) => (
               <Pressable key={x.id} onPress={() => (draft && canWrite(d, 'payroll_edit') ? setSlip({ ...x, basic: String(x.basic ?? ''), allowances: String(x.allowances ?? ''), deductions: String(x.deductions ?? '') }) : printPage(x.print_url, 'Payslip'))}
                 style={({ pressed }) => [{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
@@ -1163,7 +1173,7 @@ export function HrLoansScreen({ navigation, route }: any) {
           {!shown.length ? <Blank icon="wallet-outline" title="No loans here" text="Loans you record appear here with what's still owed.">
             {c.enabled && canWrite(d, 'loans_create') ? <Button title="New loan" icon="add" onPress={() => navigation.navigate('HrLoanNew', {})} /> : null}
           </Blank> : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {shown.map((l: any, i: number) => (
                 <Pressable key={l.id} onPress={() => navigation.navigate('HrLoan', { url: l.url })} style={({ pressed }) => [{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -1447,7 +1457,7 @@ export function HrVacancyScreen({ navigation, route }: any) {
                   <Text style={{ color: C.muted, fontSize: 12.5 }}>{[a.qualification, a.experience_years != null ? `${a.experience_years} yrs` : '', `applied ${a.applied}`].filter(Boolean).join(' · ')}</Text>
                 </View>
                 <Pill text={a.status} />
-                <ActionMenu title={a.name} items={[
+                <ActionMenu flat title={a.name} items={[
                   ed && { heading: 'Move to' },
                   ...(ed ? APP_FLOW.filter((x) => x !== a.status && x !== 'Hired').map((x) => ({ icon: (x === 'Rejected' ? 'close-circle-outline' : 'arrow-forward-circle-outline') as IconName, label: x, onPress: () => run(a.status_url, { status: x }) })) : []),
                   ed && { heading: 'More' },
@@ -1601,20 +1611,20 @@ export function HrSettingsScreen({ navigation, route }: any) {
         <Head title="HR settings" />
         <HrNav navigation={navigation} here="settings" nav={d.nav} />
         {banner}
-        <Text style={s.section}>LATENESS AND ABSENCE</Text>
+        <Text style={s.section}>Lateness and absence</Text>
         <View style={s.card}>
           <Field label="Resumption time (HH:MM)" value={f.late_time} editable={w} keyboardType="numbers-and-punctuation" onChangeText={(v) => set('late_time', v.replace(/[^\d:]/g, '').slice(0, 5))} />
           <F2 a={<Field label="Deduction per minute late (₦)" value={f.late_rate} editable={w} keyboardType="decimal-pad" onChangeText={(v) => set('late_rate', v.replace(/[^\d.]/g, ''))} />}
             b={<Field label="Deduction per day absent (₦)" value={f.absence_deduction} editable={w} keyboardType="decimal-pad" onChangeText={(v) => set('absence_deduction', v.replace(/[^\d.]/g, ''))} />} />
         </View>
-        <Text style={s.section}>GPS CHECK-IN</Text>
+        <Text style={s.section}>GPS check-in</Text>
         <View style={s.card}>
           <Text style={{ color: C.muted, marginBottom: 8 }}>Staff can clock in from their phone only within this distance of the school. Leave empty to turn it off.</Text>
           <F2 a={<Field label="Latitude" value={f.geo_lat} editable={w} keyboardType="numbers-and-punctuation" onChangeText={(v) => set('geo_lat', v.replace(/[^\d.-]/g, ''))} />}
             b={<Field label="Longitude" value={f.geo_lng} editable={w} keyboardType="numbers-and-punctuation" onChangeText={(v) => set('geo_lng', v.replace(/[^\d.-]/g, ''))} />} />
           <Field label="Radius (metres)" value={f.geo_radius} editable={w} keyboardType="number-pad" onChangeText={(v) => set('geo_radius', v.replace(/\D/g, ''))} />
         </View>
-        <Text style={s.section}>LEAVE DAYS A YEAR</Text>
+        <Text style={s.section}>Leave days a year</Text>
         <View style={s.card}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -4 }}>
             {(d.leave_types || []).map((t: string) => (
@@ -1624,12 +1634,12 @@ export function HrSettingsScreen({ navigation, route }: any) {
             ))}
           </View>
         </View>
-        <Text style={s.section}>RECURRING DEDUCTIONS</Text>
+        <Text style={s.section}>Recurring deductions</Text>
         <View style={s.card}>
           {!d.deductions?.length ? <Text style={{ color: C.muted }}>None yet — e.g. pension, cooperative, union dues.</Text> : d.deductions.map((x: any, i: number) => (
             <Line key={x.id} first={!i} lead={<IconDot name="remove-circle-outline" tint={x.is_active ? 'rose' : 'slate'} />} title={x.name}
               sub={`${x.kind === 'percent' ? `${x.value}% of basic` : `${naira(x.value)} a month`}${x.is_active ? '' : ' · paused'}`}
-              right={<ActionMenu title={x.name} items={[
+              right={<ActionMenu flat title={x.name} items={[
                 { icon: 'people-outline', label: 'Amounts per staff', onPress: () => navigation.navigate('HrDeductionAmounts', { url: x.amounts_url }) },
                 canWrite(d, 'deduction_types_edit') && { icon: x.is_active ? 'pause-circle-outline' : 'play-circle-outline', label: x.is_active ? 'Pause' : 'Resume', onPress: () => run(x.toggle_url, {}) },
                 canWrite(d, 'deduction_types_edit') && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: async () => { if (await confirm(`Delete ${x.name}?`, 'Past payslips keep their amounts.', 'Delete')) run(x.delete_url, {}); } },
@@ -1673,7 +1683,7 @@ export function HrDeductionAmountsScreen({ route }: any) {
       <>
         <Head title={d.t?.name || 'Deduction'} sub={`Each person's monthly amount. Leave empty for the default (${d.default_label}).`} />
         {banner}
-        <View style={s.card}>
+        <View style={LIST_CARD}>
           {(d.rows || []).map((r: any, i: number) => (
             <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
               <View style={{ flex: 1 }}>

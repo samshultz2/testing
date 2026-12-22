@@ -562,14 +562,14 @@ function BulkSheet({ open, onClose, d, ids, canBulk, canSss3, canDelete, navigat
       {err ? <Banner tone="error" text={err} /> : null}
       {kind === '' ? (
         <>
-          <Text style={[s.section, { marginBottom: 2 }]}>SHARE AND PRINT</Text>
+          <Text style={[s.section, { marginBottom: 2 }]}>Share and print</Text>
           {d.bulk_message_url ? <MenuRow icon="chatbubbles-outline" label="Message their parents" sub="Drafts an SMS, WhatsApp or email to review" onPress={() => setKind('message')} /> : null}
           {d.bulk_id_cards_url ? <MenuRow icon="card-outline" label="ID cards (PDF)" sub="Six cards to a page, fronts then backs" onPress={async () => {
             setBusy(true); const r = await downloadPost(d.bulk_id_cards_url, { student_ids: ids }, 'ID cards'); setBusy(false);
             if (!r.ok) setErr(r.error || 'Could not build the ID cards.'); else onClose();
           }} right={busy ? <ActivityIndicator color={C.brand} /> : null} /> : null}
           {d.export_url ? <MenuRow icon="download-outline" label="Export or print these" onPress={() => { onClose(); navigation.push('StudentsExport', { url: d.export_url, applied: query, total: d.total, ids, medical: d.can_medical }); }} /> : null}
-          {canBulk || canSss3 ? <Text style={[s.section, { marginTop: 14, marginBottom: 2 }]}>CHANGE FOR ALL SELECTED</Text> : null}
+          {canBulk || canSss3 ? <Text style={[s.section, { marginTop: 14, marginBottom: 2 }]}>Change for all selected</Text> : null}
           {canBulk ? (
             <>
               <MenuRow icon="male-female-outline" label="Gender" onPress={() => setKind('gender')} />
@@ -583,7 +583,7 @@ function BulkSheet({ open, onClose, d, ids, canBulk, canSss3, canDelete, navigat
           {canSss3 ? <MenuRow icon="book-outline" label="Add a WAEC subject (SSS3)" onPress={() => setKind('subject')} /> : null}
           {canDelete ? (
             <>
-              <Text style={[s.section, { marginTop: 14, marginBottom: 2 }]}>REMOVE</Text>
+              <Text style={[s.section, { marginTop: 14, marginBottom: 2 }]}>Remove</Text>
               <MenuRow icon="trash-outline" danger label={`Delete ${who}`} sub="They go to the trash and can be restored" onPress={async () => {
                 if (await confirm('Delete students', `Move ${who} to the trash?`, 'Delete')) go(d.bulk_delete_url, {}, 'Deleted the selected students.');
               }} />

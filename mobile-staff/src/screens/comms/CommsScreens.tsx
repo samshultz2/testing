@@ -6,7 +6,7 @@ import * as Clipboard from 'expo-clipboard';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../../api';
 import { act, download, openUrl, upload, useSite, withQuery } from '../../site';
-import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice } from '../../kit';
+import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, LIST_CARD } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, Pill, s, Text } from '../../ui';
 import { HBars, Panel, StackBar } from '../results/charts';
 import { AudienceChips, LIFT, NoticeCard } from './NoticeCard';
@@ -93,7 +93,7 @@ export function CommsHubScreen({ navigation, route }: any) {
               <StackBar legend={false} parts={[{ label: 'With a number', value: cov.with_contact || 0, color: C.good }, { label: 'Missing', value: cov.without_contact || 0, color: C.bad }]} />
             </Panel>
           ) : null}
-          <View style={s.card}>
+          <View style={LIST_CARD}>
             {links.map(([ic, t, sub, u], i) => (
               <Pressable key={u} onPress={() => open(u, t)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 11, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
                 <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: tbg('#eef2ff'), alignItems: 'center', justifyContent: 'center', marginRight: 12 }}><Icon name={ic} size={18} color={C.brand} /></View>
@@ -917,7 +917,7 @@ export function CommsSettingsScreen({ route }: any) {
             <Panel icon="flash" title="Automatic messages" sub="Sent by the system when something happens">
               {cats.map((c) => (
                 <View key={c}>
-                  <Text style={[s.section, { marginTop: 8 }]}>{c.toUpperCase()}</Text>
+                  <Text style={[s.section, { marginTop: 8 }]}>{c}</Text>
                   {d.automations.filter((a: any) => (a.category || 'Other') === c).map((a: any) => (
                     <Check key={a.key} label={a.label} sub={a.description} value={!!auto[a.key]} onChange={(v) => write && setAuto({ ...auto, [a.key]: v })} />
                   ))}

@@ -395,7 +395,7 @@ export const s = StyleSheet.create({
   h1: { fontSize: 24, fontFamily: F.head, color: C.ink, marginBottom: 6, letterSpacing: -0.2 },
   h2: { fontSize: 18, fontFamily: F.head, color: C.ink, marginBottom: 8 },
   p: { fontSize: 15, color: C.ink, lineHeight: 22 },
-  section: { fontSize: 12.5, fontFamily: F.bold, color: C.muted, letterSpacing: 1 },
+  section: { fontSize: 16, fontFamily: F.headSemi, color: C.ink, letterSpacing: -0.2 },
   btn: { minHeight: 52, borderRadius: 16, overflow: ANDROID ? 'hidden' : 'visible', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
   btnText: { fontSize: 16, fontWeight: '700' },
   label: { fontSize: 14, fontWeight: '600', color: C.ink, marginBottom: 7 },

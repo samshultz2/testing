@@ -134,9 +134,9 @@ export function ChoiceChips({ items, value, onChange, multi }:
               onChange(items.map((x) => x.value).filter((x) => n.has(x)).concat([...n].filter((x) => !items.some((i) => i.value === x))));
             }}
             style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99, marginRight: 6, marginBottom: 6,
-              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-            {on && multi ? <Icon name="checkmark" size={14} color={tfg('#fff')} style={{ marginRight: 4 }} /> : null}
-            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 13.5 }}>{o.label}</Text>
+              backgroundColor: on ? C.ink : C.card, borderWidth: 1, borderColor: on ? C.ink : C.line }}>
+            {on && multi ? <Icon name="checkmark" size={14} color={C.bg} style={{ marginRight: 4 }} /> : null}
+            <Text style={{ color: (on ? C.bg : C.slate), fontWeight: '700', fontSize: 13.5 }}>{o.label}</Text>
           </Pressable>
         );
       })}

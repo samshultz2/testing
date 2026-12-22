@@ -4,7 +4,7 @@ import { afterTouch } from '../../touch';
 import { confirm } from '../../confirm';
 import { api } from '../../api';
 import { act, canWrite, download, printPage, useSite, withQuery } from '../../site';
-import { ActionMenu, MenuItem, Blank, Check, Head, Meter, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero } from '../../kit';
+import { ActionMenu, MenuItem, Blank, Check, GroupHead, Head, ListCard, Meter, PageView, payIcon, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, LIST_CARD } from '../../kit';
 import { Avatar, Button, C, F, Field, Icon, IconName, naira, s, Text, TINT } from '../../ui';
 import { HBars, LineChart, Panel, StackBar, Table } from '../results/charts';
 import { ChoiceChips, DateParts } from '../students/common';
@@ -44,9 +44,9 @@ function FinNav({ navigation, here, nav }: { navigation: any; here: string; nav?
           <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: on }}
             onPress={() => { if (!on) navigation.navigate(screen, { url: nav?.[k] }); }}
             style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 99,
-              backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : C.line) }}>
-            <Icon name={icon} size={15} color={tfg(on ? '#fff' : C.slate)} style={{ marginRight: 5 }} />
-            <Text style={{ color: tfg(on ? '#fff' : C.slate), fontWeight: '700', fontSize: 13 }}>{label}</Text>
+              backgroundColor: on ? C.ink : C.card, borderWidth: 0, borderColor: 'transparent' }}>
+            <Icon name={icon} size={15} color={(on ? C.bg : C.slate)} style={{ marginRight: 5 }} />
+            <Text style={{ color: (on ? C.bg : C.slate), fontWeight: '700', fontSize: 13 }}>{label}</Text>
           </Pressable>
         );
       })}
@@ -183,25 +183,54 @@ export function FinPaymentsScreen({ navigation, route }: any) {
             <Select style={{ flex: 1 }} label="Class" value={d.class_id} blank="All" options={(d.classes || []).map((c: any) => ({ value: c.id, label: c.name }))} onChange={(v) => p.go({ class_id: v })} />
           </View>
           {!list.length ? <Blank icon="receipt-outline" title="No payments" text={d.q || d.class_id ? 'Nothing matches these filters.' : 'Payments recorded this term show here.'} /> : (
-            <View style={s.card}>
-              {list.map((x: any, i: number) => (
-                <Line key={x.id} first={!i} lead={<Avatar name={x.student} size={36} />} title={x.student}
-                  sub={`${x.date} · ${x.method} · ${x.receipt_no}${x.received_by && x.received_by !== '—' ? ` · by ${x.received_by}` : ''}`}
-                  right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <Text style={{ fontWeight: '700', color: C.ink, marginRight: 6 }}>{naira(x.amount)}</Text>
-                    <ActionMenu title={`${x.student} · ${x.receipt_no}`} items={[
-                      ...receiptMenu(x),
-                      { icon: 'document-text-outline', label: 'Statement', onPress: () => statement(navigation, x.statement_url, x.student) },
-                      canWrite(d, 'payments_edit') && { icon: 'create-outline', label: 'Edit', onPress: () => navigation.navigate('FinPaymentEdit', { url: x.edit_url }) },
-                      canWrite(d, 'payments_delete') && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: () => remove(x) },
-                    ]} />
-                  </View>} />
+            <>
+              <KeyHero kicker={d.q || d.class_id ? 'Matching payments' : 'Payments this term'} value={naira(d.total)} sub={`${list.length} payment${list.length === 1 ? '' : 's'}`}
+                chips={byMethod(list).slice(0, 3).map(([m, n]) => [naira(n), m] as [string, string])} />
+              {byDay(list).map(([day, rows]) => (
+                <View key={day}>
+                  <GroupHead title={day} right={naira(rows.reduce((t: number, x: any) => t + (Number(x.amount) || 0), 0))} />
+                  <ListCard>
+                    {rows.map((x: any, i: number) => (
+                      <Line key={x.id} first={!i} lead={<MethodDot method={x.method} />} title={x.student}
+                        sub={`${x.method} · ${x.receipt_no}${x.received_by && x.received_by !== '—' ? ` · by ${x.received_by}` : ''}`}
+                        right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                          <Text style={{ fontFamily: F.bold, color: C.ink, marginRight: 4 }}>{naira(x.amount)}</Text>
+                          <ActionMenu flat title={`${x.student} · ${x.receipt_no}`} buttonStyle={{ backgroundColor: 'transparent', shadowOpacity: 0, elevation: 0, width: 32, height: 32 }} items={[
+                            ...receiptMenu(x),
+                            { icon: 'document-text-outline', label: 'Statement', onPress: () => statement(navigation, x.statement_url, x.student) },
+                            canWrite(d, 'payments_edit') && { icon: 'create-outline', label: 'Edit', onPress: () => navigation.navigate('FinPaymentEdit', { url: x.edit_url }) },
+                            canWrite(d, 'payments_delete') && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: () => remove(x) },
+                          ]} />
+                        </View>} />
+                    ))}
+                  </ListCard>
+                </View>
               ))}
-            </View>
+            </>
           )}
         </>
       );
     }}</PageView>
+  );
+}
+
+/** Payments in date order, grouped under their day. */
+function byDay(list: any[]): [string, any[]][] {
+  const m = new Map<string, any[]>();
+  list.forEach((x) => { const k = x.date || '—'; if (!m.has(k)) m.set(k, []); m.get(k)!.push(x); });
+  return [...m.entries()];
+}
+/** Totals per payment method, largest first. */
+function byMethod(list: any[]): [string, number][] {
+  const m = new Map<string, number>();
+  list.forEach((x) => m.set(x.method || 'Other', (m.get(x.method || 'Other') || 0) + (Number(x.amount) || 0)));
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+}
+function MethodDot({ method }: { method: string }) {
+  return (
+    <View style={{ width: 40, height: 40, borderRadius: 14, backgroundColor: tbg('#dcfce7'), alignItems: 'center', justifyContent: 'center' }}>
+      <Icon name={payIcon(method)} size={19} color={tfg('#15803d')} />
+    </View>
   );
 }
 
@@ -297,7 +326,7 @@ export function FinRecordScreen({ navigation, route }: any) {
               <>
                 <Search value={q} onChange={search} placeholder="Type a student's name or ID" />
                 {hits.length ? (
-                  <View style={s.card}>
+                  <View style={LIST_CARD}>
                     {hits.map((h: any, i: number) => (
                       <Line key={h.id} first={!i} lead={<Avatar name={h.name} size={34} />} title={h.name} sub={[h.sid, h.cls].filter(Boolean).join(' · ')}
                         onPress={() => { setQ(''); setHits([]); p.go({ student_id: h.id, assignment_id: '' }); }} />
@@ -309,7 +338,7 @@ export function FinRecordScreen({ navigation, route }: any) {
                     <Select label="Class" value={d.assignment_id} blank="Choose a class" options={(d.assignments || []).map((a: any) => ({ value: a.id, label: `${a.display_name} (${a.students})` }))}
                       onChange={(v) => p.go({ assignment_id: v })} />
                     {(d.roster || []).length ? (
-                      <View style={s.card}>
+                      <View style={LIST_CARD}>
                         {d.roster.map((r: any, i: number) => (
                           <Line key={r.id} first={!i} lead={<Avatar name={r.full_name} size={34} />} title={r.full_name} sub={`${r.student_id} · paid ${n0(r.paid)}`}
                             onPress={() => p.goUrl(r.pick_url)}
@@ -344,7 +373,7 @@ export function FinRecordScreen({ navigation, route }: any) {
                     {d.bill.balance > 0 ? <Button title={`Pay the full ${naira(d.bill.balance)}`} kind="soft" style={{ marginTop: 10, minHeight: 38 }} onPress={() => { set('amount', String(d.bill.balance)); setSplit({}); }} /> : null}
                   </View>
                 ) : <View style={[s.card, { backgroundColor: tbg('#fffbeb'), borderColor: tbd('#fde68a') }]}><Text style={{ color: tfg('#92400e') }}>No fees are set for this student's class this term — the payment is recorded without a bill.</Text></View>}
-                <Text style={s.section}>PAYMENT</Text>
+                <Text style={s.section}>Payment</Text>
                 <View style={s.card}>
                   <Field label="Amount paid (₦)" value={f.amount} keyboardType="decimal-pad" onChangeText={(v) => set('amount', num(v))} />
                   <Text style={s.label}>Method</Text>
@@ -356,7 +385,7 @@ export function FinRecordScreen({ navigation, route }: any) {
                 </View>
                 {d.bill?.lines?.length ? (
                   <>
-                    <Text style={s.section}>FOR SPECIFIC FEE ITEMS (OPTIONAL)</Text>
+                    <Text style={s.section}>For specific fee items (optional)</Text>
                     <View style={s.card}>
                       <Text style={{ color: C.muted, marginBottom: 6 }}>Leave empty to pay toward the whole bill. Anything not given to an item goes to the bill.</Text>
                       {d.bill.lines.map((l: any) => (
@@ -405,7 +434,7 @@ export function FinRecordScreen({ navigation, route }: any) {
                     );
                   })}
                 </View>
-                <Text style={s.section}>WHAT EACH ONE PAID</Text>
+                <Text style={s.section}>What each one paid</Text>
                 <View style={s.card}>
                   <ChoiceChips items={[{ value: 'balance', label: 'Their full balance' }, { value: 'fixed', label: 'The same amount' }]} value={bulk.mode} onChange={(v) => setBulk({ ...bulk, mode: v || 'balance' })} />
                   {bulk.mode === 'fixed' ? (
@@ -436,12 +465,12 @@ export function FinBatchScreen({ route }: any) {
         <Head title="Payments recorded" sub={`${(d.payments || []).length} receipts · ${naira(d.total)} · ${d.term_name}`}
           right={<Button title="All (PDF)" icon="documents-outline" kind="soft" style={{ minHeight: 40 }}
             onPress={() => download(withQuery(d.pdf_all_url, { ids: (d.payments || []).map((x: any) => x.id).join(',') }), 'Receipts')} />} />
-        <View style={s.card}>
+        <View style={LIST_CARD}>
           {(d.payments || []).map((x: any, i: number) => (
             <Line key={x.id} first={!i} title={x.student} sub={`${x.receipt_no} · balance now ${naira(x.balance)}${x.item ? ` · ${x.item}` : ''}`}
               right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Text style={{ fontWeight: '700', color: C.ink, marginRight: 6 }}>{naira(x.amount)}</Text>
-                <ActionMenu title={x.receipt_no} items={receiptMenu(x)} />
+                <ActionMenu flat title={x.receipt_no} items={receiptMenu(x)} />
               </View>} />
           ))}
         </View>
@@ -528,34 +557,37 @@ export function FinStatementScreen({ navigation, route }: any) {
           ) : null}
           {!b ? <Blank icon="layers-outline" title="No bill this term" text="No fees are set for this student's class this term." /> : (
             <>
-              <View style={[s.card, { paddingVertical: 16 }]}>
-                <Text style={{ color: C.muted }}>Balance</Text>
-                <Text style={{ fontFamily: F.head, fontSize: 30, color: tfg(b.balance > 0 ? C.bad : C.good) }}>{naira(b.balance)}</Text>
-                <View style={{ marginTop: 10 }}><Meter value={b.paid} max={b.payable || 1} color={tfg('#22c55e')} /></View>
-                <Text style={{ color: C.muted, marginTop: 6 }}>Fees {naira(b.billed)}{extra(b) ? ` ${extra(b) > 0 ? '+' : '−'} ${naira(Math.abs(extra(b)))} extra charges` : ''}{b.discount ? ` − ${naira(b.discount)} discount` : ''} = {naira(b.payable)} · paid {naira(b.paid)}</Text>
-              </View>
-              <Panel icon="list-outline" title="Fee items">
-                {b.lines.map((l: any, i: number) => (
-                  <View key={l.id} style={{ paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
-                    <View style={{ flexDirection: 'row', marginBottom: 4 }}>
-                      <Text style={{ flex: 1, color: C.ink, fontWeight: '700' }}>{l.name}</Text>
-                      <Text style={{ color: C.ink }}>{naira(l.amount)}</Text>
+              <KeyHero kicker={b.balance > 0 ? 'Balance to pay' : 'Fully paid'} value={naira(b.balance)}
+                sub={`Paid ${naira(b.paid)} of ${naira(b.payable)}`} ring={b.payable ? (b.paid / b.payable) * 100 : 100} ringLabel="Paid"
+                chips={[[naira(b.billed), 'fees'], extra(b) ? [`${extra(b) > 0 ? '+' : '−'}${naira(Math.abs(extra(b)))}`, 'extra charges'] : null, b.discount ? [naira(b.discount), 'discount'] : null]} />
+              <GroupHead title="Fee items" right={`${b.lines.length}`} />
+              <ListCard>
+                {b.lines.map((l: any, i: number) => {
+                  const full = l.amount > 0 && l.paid >= l.amount;
+                  const part = !full && l.paid > 0;
+                  return (
+                    <View key={l.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
+                      <Icon name={full ? 'checkmark-circle' : part ? 'time' : 'ellipse-outline'} size={22} color={tfg(full ? '#16a34a' : part ? '#d97706' : '#94a3b8')} style={{ marginRight: 12 }} />
+                      <View style={{ flex: 1 }}>
+                        <Text style={{ color: C.ink, fontFamily: F.semi, fontSize: 15 }}>{l.name}</Text>
+                        <Text style={{ color: C.muted, fontSize: 12.5 }}>{full ? 'Paid' : part ? `${naira(l.paid)} paid · ${naira(l.left)} left` : 'Not paid yet'}</Text>
+                      </View>
+                      <Text style={{ fontFamily: F.bold, color: C.ink }}>{naira(l.amount)}</Text>
                     </View>
-                    {l.paid ? <Meter value={l.paid} max={l.amount || 1} color={tfg('#22c55e')} /> : null}
-                    {l.paid ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 2 }}>{naira(l.paid)} paid · {naira(l.left)} left</Text> : null}
-                  </View>
-                ))}
-                {b.general_paid ? <Text style={{ color: C.muted, marginTop: 6 }}>{naira(b.general_paid)} paid toward the bill as a whole</Text> : null}
-              </Panel>
+                  );
+                })}
+                {b.general_paid ? <Text style={{ color: C.muted, paddingVertical: 10, borderTopWidth: 1, borderTopColor: tbd('#f1f5f9') }}>{naira(b.general_paid)} paid toward the bill as a whole</Text> : null}
+              </ListCard>
             </>
           )}
-          <Panel icon="receipt-outline" title="Payments">
-            {!d.payments?.length ? <Text style={{ color: C.muted }}>No payments this term.</Text> : d.payments.map((x: any, i: number) => (
-              <Line key={x.id} first={!i} title={naira(x.amount)} sub={`${x.date} · ${x.method} · ${x.receipt_no}`}
-                right={<ActionMenu title={x.receipt_no} items={[...receiptMenu(x),
+          <GroupHead title="Payments" right={d.payments?.length ? `${d.payments.length}` : undefined} />
+          <ListCard>
+            {!d.payments?.length ? <Text style={{ color: C.muted, paddingVertical: 14 }}>No payments this term.</Text> : d.payments.map((x: any, i: number) => (
+              <Line key={x.id} first={!i} lead={<MethodDot method={x.method} />} title={naira(x.amount)} sub={`${x.date} · ${x.method} · ${x.receipt_no}`}
+                right={<ActionMenu flat title={x.receipt_no} buttonStyle={{ backgroundColor: 'transparent', shadowOpacity: 0, elevation: 0, width: 32, height: 32 }} items={[...receiptMenu(x),
                   canWrite(d, 'payments_edit') && { icon: 'create-outline', label: 'Edit', onPress: () => navigation.navigate('FinPaymentEdit', { url: x.edit_url }) }]} />} />
             ))}
-          </Panel>
+          </ListCard>
           {d.discounts?.length ? (
             <Panel icon="pricetag-outline" title="Discounts and waivers">
               {d.discounts.map((x: any, i: number) => (
@@ -634,13 +666,13 @@ export function FinDefaultersScreen({ navigation, route }: any) {
             { label: 'Collected', value: n0(t.all_paid ?? t.paid) }, t.no_fee ? { label: 'No fees set', value: t.no_fee, tone: 'mid' } : null]} />
           <Search value={q} onChange={setQ} placeholder="Find a student" />
           {!rows.length ? <Blank icon="happy-outline" title={q ? 'No match' : 'Nobody owes'} text={q ? undefined : 'Every student is paid up for this term.'} /> : (
-            <View style={s.card}>
+            <ListCard>
               {rows.map((r: any, i: number) => (
-                <Pressable key={r.student_id} onPress={() => statement(navigation, r.statement_url, r.student)} style={({ pressed }) => [{ paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
+                <Pressable key={r.student_id} onPress={() => statement(navigation, r.statement_url, r.student)} style={({ pressed }) => [{ paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }, pressed && { opacity: 0.6 }]}>
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Avatar name={r.student} size={36} />
                     <View style={{ flex: 1, marginLeft: 10 }}>
-                      <Text style={{ color: C.ink, fontWeight: '700' }}>{r.student}</Text>
+                      <Text style={{ color: C.ink, fontFamily: F.semi, fontSize: 15 }}>{r.student}</Text>
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{r.class_name} {r.arm_name} · paid {n0(r.paid)} of {n0(r.billed)}</Text>
                     </View>
                     <Text style={{ fontWeight: '700', color: C.bad, marginRight: 4 }}>{n0(r.balance)}</Text>
@@ -650,10 +682,10 @@ export function FinDefaultersScreen({ navigation, route }: any) {
                       </Pressable>
                     ) : null}
                   </View>
-                  <View style={{ marginTop: 6, marginLeft: 46 }}><Meter value={r.paid} max={r.billed || 1} color={tfg('#22c55e')} /></View>
+                  <View style={{ marginTop: 8, marginLeft: 48 }}><Meter value={r.paid} max={r.billed || 1} color={tfg('#22c55e')} /></View>
                 </Pressable>
               ))}
-            </View>
+            </ListCard>
           )}
           <Sheet open={!!remind} title={`Remind parents (${remind})`} onClose={() => setRemind(null)}>
             <Text style={{ color: C.ink, marginBottom: 12 }}>A reminder with each child's balance is drafted in Communication for every parent{d.class_id ? ' in this class' : ''} who still owes. Nothing is sent until you check it there.</Text>
@@ -683,7 +715,7 @@ export function FinItemsScreen({ navigation, route }: any) {
         <View style={s.card}>
           {!(d.items || []).length ? <Text style={{ color: C.muted }}>No fee items yet — e.g. Tuition, Books, Uniform.</Text> : d.items.map((x: any, i: number) => (
             <Line key={x.id} first={!i} title={x.name} sub={[x.description, x.is_active ? '' : 'Not in use'].filter(Boolean).join(' · ')}
-              right={<ActionMenu title={x.name} items={[
+              right={<ActionMenu flat title={x.name} items={[
                 canWrite(d, 'structure_edit') && { icon: 'create-outline', label: 'Edit', onPress: () => setF({ ...x }) },
                 canWrite(d, 'structure_delete') && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: async () => { if (await confirm(`Delete ${x.name}?`, 'It is removed from every fee structure.', 'Delete')) run(x.delete_url, {}); } },
               ]} />} />
@@ -805,6 +837,10 @@ export function FinExpensesScreen({ navigation, route }: any) {
             <View style={{ flex: 1.3 }}><TermPick d={d} go={p.go} /></View>
             <Select style={{ flex: 1 }} label="Category" value={d.category_id} blank="All" options={(d.categories || []).map((c: any) => ({ value: c.id, label: c.name }))} onChange={(v) => p.go({ category_id: v })} />
           </View>
+          {list.length ? (
+            <KeyHero kicker={d.category_id ? 'Spent in this category' : 'Spent this term'} value={naira(d.total)} sub={`${list.length} expense${list.length === 1 ? '' : 's'}`}
+              chips={(d.cat_summary || []).slice(0, 3).map((c: any) => [n0(c.amount), c.name] as [string, string])} />
+          ) : null}
           {d.cat_summary?.length > 0 ? (
             <Panel icon="pie-chart-outline" title="By category">
               <HBars rows={d.cat_summary} max="auto" label={(r: any) => r.name} value={(r: any) => r.amount} sub={(r: any) => n0(r.amount)}
@@ -812,12 +848,13 @@ export function FinExpensesScreen({ navigation, route }: any) {
             </Panel>
           ) : null}
           {!list.length ? <Blank icon="cart-outline" title="No expenses" text="Record what the school spends to see net income in reports." /> : (
-            <View style={s.card}>
+            <View style={LIST_CARD}>
               {list.map((x: any, i: number) => (
-                <Line key={x.id} first={!i} title={x.description} sub={[x.date, x.category, x.payee, x.method].filter(Boolean).join(' · ')}
+                <Line key={x.id} first={!i} lead={<View style={{ width: 40, height: 40, borderRadius: 14, backgroundColor: tbg('#fef3c7'), alignItems: 'center', justifyContent: 'center' }}><Icon name="cart-outline" size={19} color={tfg('#b45309')} /></View>}
+                  title={x.description} sub={[x.date, x.category, x.payee, x.method].filter(Boolean).join(' · ')}
                   right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text style={{ fontWeight: '700', color: C.ink, marginRight: 6 }}>{naira(x.amount)}</Text>
-                    <ActionMenu title={x.description} items={[
+                    <ActionMenu flat title={x.description} items={[
                       canWrite(d, 'expenses_edit') && { icon: 'create-outline', label: 'Edit', onPress: () => setF({ ...x, amount: String(x.amount), category_id: x.category_id || '', reference: x.reference || '', notes: x.notes || '' }) },
                       canWrite(d, 'expenses_delete') && { icon: 'trash-outline', label: 'Delete', danger: true, onPress: async () => { if (await confirm('Delete this expense?', `${x.description} · ${naira(x.amount)}`, 'Delete')) run(x.delete_url, {}); } },
                     ]} />
@@ -1143,7 +1180,7 @@ export function FinBillingScreen({ navigation, route }: any) {
           <TermPick d={d} go={p.go} />
           {w ? (
             <>
-              <Text style={s.section}>CHARGE OR CREDIT A WHOLE CLASS</Text>
+              <Text style={s.section}>Charge or credit a whole class</Text>
               <View style={s.card}>
                 <Seg value={ch.kind} onChange={(v) => setCh({ ...ch, kind: v })} options={[{ value: 'charge', label: 'Extra charge' }, { value: 'credit', label: 'Credit note' }]} />
                 <F2 a={<Select label="Class" value={ch.class_id} blank="Every class" options={(d.classes || []).map((c: any) => ({ value: c.id, label: c.name }))} onChange={(v) => setCh({ ...ch, class_id: v })} />}
@@ -1156,7 +1193,7 @@ export function FinBillingScreen({ navigation, route }: any) {
                   const r = await run(B + '/billing-tools/bulk-charge', { ...ch, term_id: d.term_id }); if (r) setCh({ ...ch, amount: '', description: '' });
                 }} />
               </View>
-              <Text style={s.section}>LATE PAYMENT PENALTY</Text>
+              <Text style={s.section}>Late payment penalty</Text>
               <View style={s.card}>
                 <Text style={{ color: C.muted, marginBottom: 8 }}>Added once per student who still owes this term — running it again never charges twice.</Text>
                 <ChoiceChips items={[{ value: 'fixed', label: 'Fixed amount' }, { value: 'percent', label: '% of balance' }, { value: 'installment', label: 'Behind on instalments' }]} value={pen.ptype} onChange={(v) => setPen({ ...pen, ptype: v || 'fixed' })} />
