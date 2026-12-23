@@ -154,7 +154,7 @@ export function AdmissionTargetScreen() {
       <H1>My admission target</H1>
       <Card>
         <Stepper label="Your JAMB score" value={jam ?? 200} step={5} min={0} max={400} onChange={setJ}
-          sub={data.jamb ? `${data.jamb.label}: ${data.jamb.score}. Change it to see "what if".` : 'No JAMB score yet: sit a Mock JAMB or practise more. Change it to try a score.'} />
+          sub={data.jamb ? `${data.jamb.label}: ${data.jamb.score}${data.jamb.detail ? ` (${data.jamb.detail})` : ''}. Change it to see "what if".` : 'No JAMB score yet: sit a Mock JAMB or practise more. Change it to try a score.'} />
         <Stepper label="PUTME you expect" value={p} unit="%" step={5} min={0} max={100} onChange={setPct}
           sub="Used where the institution sets a PUTME test." />
         <Text style={{ color: C.muted, fontSize: 12 }}>O'level grades: {({ actual: 'your WAEC results', mock: 'your latest Mock WAEC' } as any)[data.olevel_source] || 'none yet'}.</Text>

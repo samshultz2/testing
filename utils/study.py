@@ -712,18 +712,19 @@ def latest_mock(student):
     return {'name': ex.display_name, 'total': r.total_score, 'date': ex.exam_date, 'subjects': subs}
 
 
-def projection(student):
+def projection(student, with_mock=True):
     """Estimated JAMB score per subject (out of 100) and in total, with the topic
     that would add the most points. None until the student has answered enough
-    questions in their JAMB subjects."""
+    questions in their JAMB subjects. with_mock=False leaves the latest Mock
+    JAMB out (for a caller that weighs the mocks separately)."""
     from utils.coded_topics import NOT_CODED
     from models import db, StudyAnswer
     subs = daily_subjects(student)
     if not subs:
         return None
     rows, answered = [], 0
-    mock = latest_mock(student)
-    mock_counts = _mock_answer_counts(student, [x['id'] for x in subs])
+    mock = latest_mock(student) if with_mock else None
+    mock_counts = _mock_answer_counts(student, [x["id"] for x in subs]) if with_mock else {}
     for sub in subs:
         stats = {r['topic']: r for r in topic_stats(student, sub['id'])}
         weights = _topic_weights(sub['id'])

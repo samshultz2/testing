@@ -327,24 +327,113 @@ def save_formula(university_id, form):
 
 
 # ---- the student's scores -----------------------------------------------------
-def jamb_score(student, session_id=None):
-    """{'score', 'source', 'label'} or None. Real JAMB, else the Mock JAMB
-    prediction, else the study area's estimate."""
-    from utils import exam_insights as ei
+PRACTICE_DAYS = 28        # "recent" practice window for the trend
+PRACTICE_TREND_MIN = 20   # answers needed in each window before a trend counts
+PRACTICE_TREND_CAP = 25   # most a practice trend can move the score, in JAMB points
+
+
+def practice_trend(student, days=PRACTICE_DAYS):
+    """How practice accuracy in the JAMB subjects has moved: the last `days`
+    against everything before. {'recent', 'before', 'change' (percentage
+    points), 'points' (JAMB points it adds or takes off), 'days'} or None."""
+    from datetime import datetime, timedelta
+    from sqlalchemy import func
+    from models import db, StudyAnswer
+    from utils import study
     try:
-        j = ei.projected_jamb(student, session_id)
+        subs = [x['id'] for x in study.daily_subjects(student)]
     except Exception:
-        j = None
-    if j and j.get('score') is not None:
-        lab = 'Your JAMB result' if j['source'] == 'actual' else 'Predicted from your Mock JAMB'
-        return {'score': int(round(j['score'])), 'source': j['source'], 'label': lab}
+        subs = []
+    if not subs:
+        return None
+    since = datetime.now() - timedelta(days=days)
+    def acc(*cond):
+        n, c = (db.session.query(func.count(StudyAnswer.id), func.sum(func.cast(StudyAnswer.is_correct, db.Integer)))
+                .filter(StudyAnswer.student_id == student.id, StudyAnswer.subject_id.in_(subs), *cond).one())
+        return (n or 0), (100.0 * (c or 0) / n if n else None)
+    nr, ar = acc(StudyAnswer.created_at >= since)
+    nb, ab = acc(StudyAnswer.created_at < since)
+    if nr < PRACTICE_TREND_MIN or nb < PRACTICE_TREND_MIN:
+        return None
+    change = ar - ab
+    # 4 subjects × 100: a point of accuracy is worth 4 JAMB points; half of it
+    # counts, since the practice estimate already includes the recent answers.
+    pts = max(-PRACTICE_TREND_CAP, min(PRACTICE_TREND_CAP, round(change * 2)))
+    return {'recent': round(ar), 'before': round(ab), 'change': round(change, 1), 'points': pts, 'days': days}
+
+
+def _practice_weight(answered, mock_date):
+    """How much the practice estimate counts next to the Mock JAMB prediction:
+    more with more answers, and more again when the latest mock is old."""
+    from datetime import date
+    w = 0.2 if answered < 60 else (0.3 if answered < 200 else 0.4)
+    if mock_date and (date.today() - mock_date).days > 42:
+        w += 0.15
+    return w
+
+
+def _trend_text(t):
+    if not t or not t['points']:
+        return ''
+    return ' (accuracy %s from %d%% to %d%% in the last %d weeks, %+d)' % (
+        'up' if t['change'] > 0 else 'down', t['before'], t['recent'], t['days'] // 7, t['points'])
+
+
+def jamb_score(student, session_id=None, _mock=None):
+    """{'score', 'source', 'label', 'detail', 'parts'} or None.
+
+    Real JAMB as soon as one is recorded. Until then the Mock JAMB prediction
+    (recent mocks count more, a rising or falling trend moves it) blended with
+    the practice-test estimate, which is itself moved by how practice accuracy
+    has changed over the last four weeks. With no Mock JAMB prediction, the
+    practice estimate (with the one mock, if any) alone."""
+    from utils import exam_insights as ei
+    if _mock is None:
+        try:
+            _mock = ei.projected_jamb(student, session_id)
+        except Exception:
+            _mock = None
+    j = _mock
+    if j and j.get('score') is not None and j['source'] == 'actual':
+        return {'score': int(round(j['score'])), 'source': 'actual', 'label': 'Your JAMB result',
+                'detail': '', 'parts': None}
+    from utils import study
+    trend = None
     try:
-        from utils import study
+        trend = practice_trend(student)
+    except Exception:
+        trend = None
+    if j and j.get('score') is not None:
+        mock = int(round(j['score']))
+        try:
+            p = study.projection(student, with_mock=False)
+        except Exception:
+            p = None
+        if not (p and p.get('ready') and p.get('out_of') == 400):
+            if trend and trend['points']:      # no full practice estimate, but a clear practice trend
+                score = max(0, min(400, mock + round(trend['points'] / 2)))
+                return {'score': score, 'source': 'mock', 'label': 'Predicted from your Mock JAMB and practice',
+                        'detail': 'Mock JAMB %d%s' % (mock, _trend_text(trend)),
+                        'parts': {'mock': mock, 'practice': None, 'practice_weight': 0, 'trend': trend}}
+            return {'score': mock, 'source': 'mock', 'label': 'Predicted from your Mock JAMB',
+                    'detail': '', 'parts': {'mock': mock, 'practice': None, 'practice_weight': 0, 'trend': None}}
+        practice = max(0, min(400, int(p['total']) + (trend['points'] if trend else 0)))
+        last = study.latest_mock(student)
+        w = _practice_weight(p.get('answered') or 0, last.get('date') if last else None)
+        score = int(round((1 - w) * mock + w * practice))
+        return {'score': score, 'source': 'mock', 'label': 'Predicted from your Mock JAMB and practice',
+                'detail': 'Mock JAMB %d and practice tests %d%s; practice counts %d%%' % (
+                    mock, practice, _trend_text(trend), round(w * 100)),
+                'parts': {'mock': mock, 'practice': practice, 'practice_weight': round(w * 100), 'trend': trend}}
+    try:
         p = study.projection(student)
     except Exception:
         p = None
     if p and p.get('ready') and p.get('out_of') == 400:
-        return {'score': int(p['total']), 'source': 'study', 'label': 'Estimated from your practice'}
+        score = max(0, min(400, int(p['total']) + (trend['points'] if trend else 0)))
+        return {'score': score, 'source': 'study', 'label': 'Estimated from your practice',
+                'detail': ('Practice tests %d%s' % (int(p['total']), _trend_text(trend))) if trend and trend['points'] else '',
+                'parts': {'mock': None, 'practice': score, 'practice_weight': 100, 'trend': trend}}
     return None
 
 
@@ -613,16 +702,13 @@ def class_rows(students, session_id=None):
     for s in students:
         ch = choices(s)
         j = jb.get(s.id)
-        js = ({'score': int(round(j['score'])), 'source': j['source'],
-               'label': 'JAMB result' if j['source'] == 'actual' else 'Mock JAMB'} if j else None)
-        if js is None:
-            try:
-                from utils import study
-                p = study.projection(s)
-                if p and p.get('ready') and p.get('out_of') == 400:
-                    js = {'score': int(p['total']), 'source': 'study', 'label': 'Practice'}
-            except Exception:
-                pass
+        try:
+            js = jamb_score(s, session_id, _mock=j or {})
+        except Exception:
+            js = None
+        if js:
+            js = dict(js, label={'actual': 'JAMB result', 'mock': 'Mock JAMB + practice' if js['parts'] and js['parts'].get('practice_weight') else 'Mock JAMB',
+                                 'study': 'Practice'}[js['source']])
         row = {'id': s.id, 'name': s.full_name if hasattr(s, 'full_name') else str(s), 'jamb': js}
         if ch:
             u, c = ch[0]

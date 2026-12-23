@@ -302,3 +302,57 @@ def test_mock_results_until_real_ones_arrive_then_the_real_ones(app, aspirant, m
         assert src == 'actual' and g['Physics'][0] == 'A1'
         v = ac.student_view(st, {}, now.id)
         assert v['olevel_source'] == 'actual' and v['choices'][0]['aggregate'] > mock_agg
+
+
+def _practice(st, good_before, good_recent, n=40):
+    """n answers more than 4 weeks ago and n in the last 4 weeks, with the
+    given share right, in a JAMB subject of the student's."""
+    import datetime
+    from models import db, Subject, StudyAnswer
+    from models.mock_jamb import MockJAMBQuestion
+    s = Subject.query.filter_by(name='Biology').first() or Subject(name='Biology')
+    db.session.add(s); db.session.flush()
+    q = MockJAMBQuestion(mock_exam_id=None, subject_id=s.id, question_text='Q %s' % uuid.uuid4().hex[:5])
+    db.session.add(q); db.session.flush()
+    now = datetime.datetime.now()
+    for i in range(n):
+        db.session.add(StudyAnswer(student_id=st.id, question_id=q.id, subject_id=s.id, selected='A', mode='practice',
+                                   is_correct=i < n * good_before, created_at=now - datetime.timedelta(days=60, minutes=i)))
+        db.session.add(StudyAnswer(student_id=st.id, question_id=q.id, subject_id=s.id, selected='A', mode='practice',
+                                   is_correct=i < n * good_recent, created_at=now - datetime.timedelta(days=3, minutes=i)))
+    db.session.commit()
+    return s.id
+
+
+def test_mock_jamb_is_blended_with_practice_and_its_recent_change(app, aspirant, monkeypatch):
+    from models import db, Student, JAMBResult
+    from utils import admission_calc as ac, study
+    with app.app_context():
+        st = Student.query.get(aspirant['sid'])
+        JAMBResult.query.filter_by(student_id=st.id).delete(); db.session.commit()
+        sid = _practice(st, 0.5, 0.65)                # accuracy 50% → 65% in the last 4 weeks
+        monkeypatch.setattr(study, 'daily_subjects', lambda s: [{'id': sid, 'name': 'Biology'}])
+        t = ac.practice_trend(st)
+        assert t['before'] == 50 and t['recent'] == 65 and t['points'] == 25     # 15 points × 2, capped at 25
+
+        mock = {'source': 'mock', 'score': 240}
+        monkeypatch.setattr(study, 'latest_mock', lambda s: None)
+        monkeypatch.setattr(study, 'projection', lambda s, with_mock=True:
+                            {'ready': True, 'out_of': 400, 'total': 255, 'answered': 80})
+        j = ac.jamb_score(st, None, _mock=mock)
+        # practice 255 + 25 = 280, counting 30% (80 answers): 0.7×240 + 0.3×280 = 252
+        assert j['source'] == 'mock' and j['score'] == 252
+        assert j['parts'] == {'mock': 240, 'practice': 280, 'practice_weight': 30, 'trend': t}
+        assert 'Mock JAMB 240 and practice tests 280' in j['detail'] and 'up from 50% to 65%' in j['detail']
+
+        # slipping practice pulls it down
+        from models import StudyAnswer
+        StudyAnswer.query.filter_by(student_id=st.id).delete(); db.session.commit()
+        _practice(st, 0.6, 0.5)
+        j2 = ac.jamb_score(st, None, _mock=mock)
+        assert j2['parts']['trend']['points'] == -20 and j2['score'] == round(0.7 * 240 + 0.3 * 235)
+
+        # a real JAMB result replaces all of it
+        db.session.add(JAMBResult(student_id=st.id, exam_year=2026, total_score=290)); db.session.commit()
+        assert ac.jamb_score(st, None)['score'] == 290 and ac.jamb_score(st, None)['source'] == 'actual'
+        StudyAnswer.query.filter_by(student_id=st.id).delete(); db.session.commit()

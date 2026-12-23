@@ -439,7 +439,7 @@ const g = (x: number) => String(Math.round(x * 100) / 100);
  *  institution's own formula. */
 export function AdmissionAggregates({ at }: { at: any }) {
   if (!at || !at.choices?.length) return null;
-  const src = at.jamb ? `JAMB used: ${at.jamb.score} (${String(at.jamb.label).replace(/[Yy]our /g, '')})` : 'No JAMB score yet';
+  const src = at.jamb ? `JAMB used: ${at.jamb.score} (${String(at.jamb.label).replace(/[Yy]our /g, '')}${at.jamb.detail ? `: ${at.jamb.detail}` : ''})` : 'No JAMB score yet';
   const ol = ({ actual: 'WAEC results', mock: 'latest Mock WAEC' } as any)[at.olevel_source] || 'no grades yet';
   return (
     <>

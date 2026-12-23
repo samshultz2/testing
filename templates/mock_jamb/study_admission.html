@@ -41,7 +41,7 @@ details.at-how summary{cursor:pointer;font-weight:700;color:#4f46e5;min-height:3
   <div class="at-box at-in">
     <label for="atJ"><span class="v">Your JAMB score <b id="atJv">{{ d.jamb_used or '—' }}</b></span>
       <input type="range" id="atJ" min="0" max="400" step="1" value="{{ d.jamb_used or 200 }}">
-      <small>{% if d.jamb %}{{ d.jamb.label }}: {{ d.jamb.score }}. Move it to see “what if”.{% else %}No JAMB score yet: sit a Mock JAMB or answer more practice questions. Move it to try a score.{% endif %}</small></label>
+      <small>{% if d.jamb %}{{ d.jamb.label }}: {{ d.jamb.score }}{% if d.jamb.detail %} ({{ d.jamb.detail }}){% endif %}. Move it to see “what if”.{% else %}No JAMB score yet: sit a Mock JAMB or answer more practice questions. Move it to try a score.{% endif %}</small></label>
     <label for="atP"><span class="v">PUTME score you expect <b id="atPv">{{ d.putme_pct }}%</b></span>
       <input type="range" id="atP" min="0" max="100" step="1" value="{{ d.putme_pct }}">
       <small>Used where the institution sets a PUTME test.</small></label>

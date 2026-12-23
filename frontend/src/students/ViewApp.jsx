@@ -189,7 +189,7 @@ const g2 = (x) => String(Math.round(x * 100) / 100);
 // institution's own formula (utils/admission_calc.py).
 function AdmissionAggregates({ at }) {
   if (!at || !(at.choices || []).length) return null;
-  const jamb = at.jamb ? `${at.jamb.score} (${String(at.jamb.label).replace(/[Yy]our /g, '')})` : 'none yet';
+  const jamb = at.jamb ? `${at.jamb.score} (${String(at.jamb.label).replace(/[Yy]our /g, '')}${at.jamb.detail ? `: ${at.jamb.detail}` : ''})` : 'none yet';
   const ol = { actual: 'WAEC results', mock: 'latest Mock WAEC' }[at.olevel_source] || 'no grades yet';
   const putme = at.choices.some((t) => t.formula && t.formula.putme_mult);
   return (

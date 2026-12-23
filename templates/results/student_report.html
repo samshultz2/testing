@@ -397,7 +397,7 @@
     <h2><span class="ic"><i class="fas fa-bullseye"></i></span> University Aspiration <span class="muted" style="font-size:.75rem;font-weight:400;">(their chosen course)</span></h2>
     {% if admission_target and admission_target.choices %}
     <div class="er-agg">
-      <p class="muted" style="font-size:.8rem;margin:0 0 .45rem;">Admission aggregate, worked out with each institution’s own formula. JAMB used: {% if admission_target.jamb %}{{ admission_target.jamb.score }} ({{ admission_target.jamb.label|replace('Your ', '')|replace('your ', '') }}){% else %}none yet{% endif %} · O'level: {{ {'actual': 'WAEC results', 'mock': 'latest Mock WAEC'}.get(admission_target.olevel_source, 'no grades yet') }}{% if admission_target.choices|selectattr('formula.putme_mult')|list %} · PUTME: {{ admission_target.putme_pct }}% expected{% endif %}.</p>
+      <p class="muted" style="font-size:.8rem;margin:0 0 .45rem;">Admission aggregate, worked out with each institution’s own formula. JAMB used: {% if admission_target.jamb %}{{ admission_target.jamb.score }} ({{ admission_target.jamb.label|replace('Your ', '')|replace('your ', '') }}{% if admission_target.jamb.detail %}: {{ admission_target.jamb.detail }}{% endif %}){% else %}none yet{% endif %} · O'level: {{ {'actual': 'WAEC results', 'mock': 'latest Mock WAEC'}.get(admission_target.olevel_source, 'no grades yet') }}{% if admission_target.choices|selectattr('formula.putme_mult')|list %} · PUTME: {{ admission_target.putme_pct }}% expected{% endif %}.</p>
       {% for t in admission_target.choices %}{% set f = t.formula %}
       {% set _c = {'safe':'#137333','borderline':'#946200','risky':'#b3261e'}.get(t.label, '#5f6368') %}
       <div class="er-agg-c" style="border-left:4px solid {{ _c }};">
