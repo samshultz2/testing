@@ -6259,7 +6259,7 @@ def novel_reading_class():
 @mock_jamb_bp.route('/admission-targets')
 @login_required
 def admission_targets():
-    """SSS3 students against their 1st choice: aggregate, cut-off, the PUT ME
+    """SSS3 students against their 1st choice: aggregate, cut-off, the PUTME
     score they need and Safe / Borderline / Risky (JSON with ?json=1)."""
     from models import Student
     from utils import admission_calc as ac
@@ -6751,7 +6751,7 @@ def study_novel_define():
 
 @mock_jamb_portal_bp.route('/study/admission')
 def study_admission():
-    """My admission target: the aggregate for each choice, the PUT ME and JAMB
+    """My admission target: the aggregate for each choice, the PUTME and JAMB
     scores needed, and Safe / Borderline / Risky (JSON with ?json=1)."""
     from routes.cbt import cbt_login_required
 

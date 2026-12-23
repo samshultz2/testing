@@ -152,7 +152,7 @@ def effective_cutoff(university, course):
 
 
 class AdmissionFormula(db.Model):
-    """How one institution turns JAMB, PUT ME and O'level into its admission
+    """How one institution turns JAMB, PUTME and O'level into its admission
     aggregate (out of 100), set by the admin from the institution's notice.
     Each part is "score ÷ its maximum × its weight"; weights add up to 100.
     O'level: the points of the best ``olevel_count`` relevant subjects

@@ -365,7 +365,7 @@ def _import_cutoffs(text, create_missing=False):
 @settings_bp.route('/admission-formulas', methods=['GET', 'POST'])
 @central_admin_required
 def admission_formulas():
-    """How each institution calculates its admission aggregate (JAMB, PUT ME,
+    """How each institution calculates its admission aggregate (JAMB, PUTME,
     O'level), and each course's aggregate cut-off. Students see their target
     from these."""
     from models import db, University, Course, AdmissionFormula, AdmissionCutoff

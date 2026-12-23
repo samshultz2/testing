@@ -1,7 +1,7 @@
 // My admission target: the aggregate for each choice (institution + course),
-// the PUT ME and JAMB scores needed, and Safe / Borderline / Risky. The school's
+// the PUTME and JAMB scores needed, and Safe / Borderline / Risky. The school's
 // admin sets each institution's formula; this screen redoes the sums as the
-// student tries other JAMB and PUT ME scores.
+// student tries other JAMB and PUTME scores.
 import React, { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { api } from '../api';
@@ -70,12 +70,12 @@ function ChoiceCard({ t, head, j, pct, margin }: { t: Target; head: string; j: n
   const lines: string[] = [];
   if (s && s.cut != null && j != null) {
     if (s.np !== undefined) {
-      if (s.np === 0) lines.push('Your JAMB score already reaches the cut-off: just pass the PUT ME well.');
-      else if (s.np === null) lines.push(`With JAMB ${j}, even full marks in PUT ME won't reach the cut-off.`);
-      else lines.push(`You need about ${s.np}/${f.putme_max} in PUT ME to reach the cut-off${s.sp != null && s.sp > s.np ? `, ${s.sp} to be safe` : ''}.`);
+      if (s.np === 0) lines.push('Your JAMB score already reaches the cut-off: just pass the PUTME well.');
+      else if (s.np === null) lines.push(`With JAMB ${j}, even full marks in PUTME won't reach the cut-off.`);
+      else lines.push(`You need about ${s.np}/${f.putme_max} in PUTME to reach the cut-off${s.sp != null && s.sp > s.np ? `, ${s.sp} to be safe` : ''}.`);
     }
-    if (s.nj === null) lines.push(`Even 400 in JAMB won't reach it${f.putme_weight ? ` with ${pct}% in PUT ME` : ''}.`);
-    else lines.push(`Aim for JAMB ${s.nj}+${f.putme_weight ? ` (with ${pct}% in PUT ME)` : ''}${s.sj != null && s.sj > s.nj ? `, ${s.sj}+ to be safe` : ''}.`);
+    if (s.nj === null) lines.push(`Even 400 in JAMB won't reach it${f.putme_weight ? ` with ${pct}% in PUTME` : ''}.`);
+    else lines.push(`Aim for JAMB ${s.nj}+${f.putme_weight ? ` (with ${pct}% in PUTME)` : ''}${s.sj != null && s.sj > s.nj ? `, ${s.sj}+ to be safe` : ''}.`);
   }
   return (
     <Card>
@@ -112,11 +112,11 @@ function ChoiceCard({ t, head, j, pct, margin }: { t: Target; head: string; j: n
         <View>
           <Text style={{ color: C.slate }}>{f.summary}{f.min_jamb ? ` · JAMB ${f.min_jamb} and above` : ''}{f.session ? ` · ${f.session}` : ''}</Text>
           <Text style={{ color: C.slate, marginTop: 4 }}>JAMB (÷ 400 × {f.jamb_weight}): {s ? s.jp : '—'}</Text>
-          {f.putme_weight ? <Text style={{ color: C.slate }}>PUT ME (÷ {f.putme_max} × {f.putme_weight}): {s ? s.pp : '—'}</Text> : null}
+          {f.putme_weight ? <Text style={{ color: C.slate }}>PUTME (÷ {f.putme_max} × {f.putme_weight}): {s ? s.pp : '—'}</Text> : null}
           {f.olevel_weight ? <Text style={{ color: C.slate }}>O'level: {t.olevel.part} ({t.olevel.subjects.map((x: any) => `${x.subject.replace(' Language', '')} ${x.grade}`).join(', ') || 'no grades yet'}{f.sitting_bonus ? `, +${f.sitting_bonus} for one sitting` : ''})</Text> : null}
           {(t.tips || []).map((x: string) => <Text key={x} style={{ color: C.slate, marginTop: 4 }}>💡 {x}</Text>)}
           {f.note ? <Text style={{ color: C.slate, marginTop: 4 }}>{f.note}</Text> : null}
-          {!f.set ? <Text style={{ color: C.warn, marginTop: 4 }}>Your school hasn't set how this institution calculates its aggregate, so the common method (JAMB ÷ 8 + PUT ME ÷ 2) is used.</Text>
+          {!f.set ? <Text style={{ color: C.warn, marginTop: 4 }}>Your school hasn't set how this institution calculates its aggregate, so the common method (JAMB ÷ 8 + PUTME ÷ 2) is used.</Text>
             : !f.confirmed ? <Text style={{ color: C.warn, marginTop: 4 }}>This formula is not yet confirmed by your school. Check the institution's admission notice.</Text> : null}
           {t.cutoff?.estimated ? <Text style={{ color: C.warn, marginTop: 4 }}>The cut-off is estimated from the JAMB cut-off ({t.cutoff.jamb}). Your school can enter the real one.</Text> : null}
         </View>
@@ -167,8 +167,8 @@ export function AdmissionTargetScreen() {
       <Card>
         <Stepper label="Your JAMB score" value={jam ?? 200} step={5} min={0} max={400} onChange={setJ}
           sub={data.jamb ? `${data.jamb.label}: ${data.jamb.score}. Change it to see "what if".` : 'No JAMB score yet: sit a Mock JAMB or practise more. Change it to try a score.'} />
-        <Stepper label="PUT ME you expect" value={p} unit="%" step={5} min={0} max={100} onChange={setPct}
-          sub="Used where the institution sets a PUT ME test." />
+        <Stepper label="PUTME you expect" value={p} unit="%" step={5} min={0} max={100} onChange={setPct}
+          sub="Used where the institution sets a PUTME test." />
         <Text style={{ color: C.muted, fontSize: 12 }}>O'level grades: {({ actual: 'your WAEC results', mock: 'your latest Mock WAEC' } as any)[data.olevel_source] || 'none yet'}.</Text>
       </Card>
       {(data.choices || []).map((t: Target, i: number) => (

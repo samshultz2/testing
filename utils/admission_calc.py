@@ -1,4 +1,4 @@
-"""Admission aggregate targets: each institution's way of turning JAMB, PUT ME
+"""Admission aggregate targets: each institution's way of turning JAMB, PUTME
 and O'level grades into an aggregate out of 100, and what a student needs.
 
 The admin sets each institution's formula (Settings → Admission formulas) from
@@ -9,8 +9,8 @@ disagree and formulas change from year to year, so every preset starts as
 For a student and a choice (institution + course) this gives:
 - the aggregate now, from their JAMB score (real, else the Mock JAMB
   prediction, else the study-area estimate), their O'level grades (real
-  WAEC, else the latest Mock WAEC) and an expected PUT ME score;
-- the PUT ME score they need, and the JAMB score to aim for;
+  WAEC, else the latest Mock WAEC) and an expected PUTME score;
+- the PUTME score they need, and the JAMB score to aim for;
 - Safe / Borderline / Risky against the course's cut-off;
 - what would stop them being considered (minimum JAMB, subjects).
 """
@@ -23,7 +23,7 @@ GRADES = ('A1', 'B2', 'B3', 'C4', 'C5', 'C6', 'D7', 'E8', 'F9')
 CREDITS = GRADES[:6]
 CORE = ('English Language', 'Mathematics')
 MARGIN = 3            # aggregate points either side of the cut-off that count as borderline
-EXPECTED_PUTME = 0.6  # default expected PUT ME score, as a share of its maximum
+EXPECTED_PUTME = 0.6  # default expected PUTME score, as a share of its maximum
 LABELS = {'safe': 'Safe', 'borderline': 'Borderline', 'risky': 'Risky'}
 
 STD_POINTS = {'A1': 6, 'B2': 5, 'B3': 4, 'C4': 3, 'C5': 2, 'C6': 1}
@@ -34,27 +34,27 @@ UNIZIK_POINTS = {'A1': 18, 'B2': 16, 'B3': 14, 'C4': 12, 'C5': 10, 'C6': 8}
 # admission guides (which disagree); the admin confirms each from the notice.
 PRESETS = {
     'UNIBEN': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=200,
-                   note='JAMB ÷ 8 + PUT ME ÷ 2. O\'level is needed but not scored.'),
+                   note='JAMB ÷ 8 + PUTME ÷ 2. O\'level is needed but not scored.'),
     'DELSU': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=160,
-                  note='JAMB ÷ 8 + PUT ME ÷ 2 (some guides say 60/40).'),
+                  note='JAMB ÷ 8 + PUTME ÷ 2 (some guides say 60/40).'),
     'UNIDEL': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=150,
                    note='No published method found: the common 50/50 method. Check the screening notice.'),
     'AUCHIPOLY': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=100,
                       note='Polytechnic (ND): JAMB 50% + screening 50%.'),
     'UNN': dict(jamb_weight=60, putme_weight=40, putme_max=100, olevel_weight=0, min_jamb=180,
-                note='JAMB 60% + PUT ME 40% (older guides average the two).'),
+                note='JAMB 60% + PUTME 40% (older guides average the two).'),
     'UNIZIK': dict(jamb_weight=70, putme_weight=0, putme_max=100, olevel_weight=30, min_jamb=180,
                    olevel_points=UNIZIK_POINTS, sitting_bonus=10,
-                   note='JAMB 70% + O\'level 30%, +10 O\'level points for one sitting. No PUT ME test.'),
+                   note='JAMB 70% + O\'level 30%, +10 O\'level points for one sitting. No PUTME test.'),
     'UNILAG': dict(jamb_weight=50, putme_weight=30, putme_max=100, olevel_weight=20, min_jamb=200,
                    olevel_points=UNILAG_POINTS,
-                   note='JAMB 50% + PUT ME 30% + O\'level 20% (A1=4 … C6=2). Some guides say 50/50.'),
+                   note='JAMB 50% + PUTME 30% + O\'level 20% (A1=4 … C6=2). Some guides say 50/50.'),
     'UI': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=200,
-               note='JAMB ÷ 8 + PUT ME ÷ 2.'),
+               note='JAMB ÷ 8 + PUTME ÷ 2.'),
     'IUO': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=160,
                 note='Private: JAMB + the university\'s own screening. No published formula found.'),
     'BIU': dict(jamb_weight=100, putme_weight=0, putme_max=100, olevel_weight=0, min_jamb=140,
-                note='Its admissions page says it holds no PUT ME: admission by JAMB score.'),
+                note='Its admissions page says it holds no PUTME: admission by JAMB score.'),
 }
 
 FIELDS = ('jamb_weight', 'putme_weight', 'putme_max', 'olevel_weight', 'olevel_count',
@@ -123,7 +123,7 @@ def summary(d):
     if d['jamb_weight']:
         parts.append(f"JAMB {d['jamb_weight']:g}%")
     if d['putme_weight']:
-        parts.append(f"PUT ME {d['putme_weight']:g}%")
+        parts.append(f"PUTME {d['putme_weight']:g}%")
     if d['olevel_weight']:
         parts.append(f"O'level {d['olevel_weight']:g}%")
     return ' + '.join(parts) or '—'
@@ -278,7 +278,7 @@ def aggregate(d, jamb, putme, ol_part):
 
 
 def needed_putme(d, jamb, ol_part, goal):
-    """The PUT ME score that reaches ``goal``: 0 if already there, None if out of reach."""
+    """The PUTME score that reaches ``goal``: 0 if already there, None if out of reach."""
     if not d['putme_weight']:
         return None
     rest = goal - aggregate(d, jamb, 0, ol_part)[0]
@@ -289,7 +289,7 @@ def needed_putme(d, jamb, ol_part, goal):
 
 
 def needed_jamb(d, putme, ol_part, goal):
-    """The JAMB score that reaches ``goal`` with that PUT ME score (at least the
+    """The JAMB score that reaches ``goal`` with that PUTME score (at least the
     minimum), None if out of reach."""
     rest = goal - aggregate(d, 0, putme, ol_part)[0]
     need = max(math.ceil(rest / d['jamb_weight'] * 400 - 1e-9), d['min_jamb'] or 0, 0)
@@ -299,7 +299,7 @@ def needed_jamb(d, putme, ol_part, goal):
 def cutoff(d, university, course):
     """({'aggregate', 'estimated', 'session', 'jamb'}) for a course, or None.
     An admin-entered aggregate, else an estimate: the aggregate of a candidate
-    on the course's JAMB cut-off, the same share in PUT ME and five B3s."""
+    on the course's JAMB cut-off, the same share in PUTME and five B3s."""
     from models import AdmissionCutoff
     from models.models_university import effective_cutoff
     if course is None or university is None:
@@ -423,7 +423,7 @@ def page(student, args, session_id=None):
             return int(args.get(k)) if args.get(k) not in (None, '') else None
         except (TypeError, ValueError):
             return None
-    pct, jamb = num('putme'), num('jamb')           # PUT ME as a percentage, the same for every choice
+    pct, jamb = num('putme'), num('jamb')           # PUTME as a percentage, the same for every choice
     pct = round(EXPECTED_PUTME * 100) if pct is None else max(0, min(pct, 100))
     rows = [target(student, u, c, putme_pct=pct, jamb=jamb, _scores=scores) for u, c in choices(student)]
     tried = None
@@ -437,7 +437,7 @@ def page(student, args, session_id=None):
 
 
 def class_rows(students, session_id=None):
-    """The teacher's list: each student's 1st choice with the default PUT ME."""
+    """The teacher's list: each student's 1st choice with the default PUTME."""
     from utils import exam_insights as ei
     ids = [s.id for s in students]
     try:

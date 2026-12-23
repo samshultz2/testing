@@ -21,7 +21,7 @@ table.atc td{vertical-align:top}
 {% endblock %}
 {% block content %}
 <div class="rs bx">
-  {% call bx_head('fa-bullseye', 'Admission targets', 'SSS3 · 1st choice, with an expected PUT ME of 60%') %}
+  {% call bx_head('fa-bullseye', 'Admission targets', 'SSS3 · 1st choice, with an expected PUTME of 60%') %}
     <button type="button" class="rs-btn ghost" id="atcPrint"><i class="fas fa-print" aria-hidden="true"></i><span class="rs-hide-sm">Print</span></button>
   {% endcall %}
   <div class="no-print">{{ mj_nav('targets') }}</div>
@@ -34,7 +34,7 @@ table.atc td{vertical-align:top}
   <div class="atc-tools"><input type="search" id="atcQ" placeholder="Find a student" aria-label="Find a student"></div>
   <div class="rs-card" style="overflow:auto">
   <table class="rs-table atc" id="atcT">
-    <thead><tr><th>Student</th><th>Class</th><th>1st choice</th><th>JAMB</th><th>Aggregate</th><th>Cut-off</th><th>PUT ME needed</th><th></th></tr></thead>
+    <thead><tr><th>Student</th><th>Class</th><th>1st choice</th><th>JAMB</th><th>Aggregate</th><th>Cut-off</th><th>PUTME needed</th><th></th></tr></thead>
     <tbody>
     {% for r in rows %}
     <tr data-n="{{ r.name|lower }}" data-f="{{ r.label or ('none' if not r.choice else '') }}">
@@ -43,7 +43,7 @@ table.atc td{vertical-align:top}
       <td>{% if r.jamb %}{{ r.jamb.score }} <small class="rs-muted">{{ r.jamb.label }}</small>{% else %}—{% endif %}</td>
       <td>{{ r.aggregate if r.aggregate is not none else '—' }}</td>
       <td>{% if r.cutoff is not none %}{{ r.cutoff }}{% if r.estimated %} <small class="rs-muted">est.</small>{% endif %}{% else %}—{% endif %}</td>
-      <td>{% if r.choice and r.putme_weight %}{% if r.need_putme is none %}{% if r.aggregate is not none %}Out of reach{% else %}—{% endif %}{% elif r.need_putme == 0 %}Any pass{% else %}{{ r.need_putme }} / {{ r.putme_max }}{% endif %}{% elif r.choice %}No PUT ME{% else %}—{% endif %}</td>
+      <td>{% if r.choice and r.putme_weight %}{% if r.need_putme is none %}{% if r.aggregate is not none %}Out of reach{% else %}—{% endif %}{% elif r.need_putme == 0 %}Any pass{% else %}{{ r.need_putme }} / {{ r.putme_max }}{% endif %}{% elif r.choice %}No PUTME{% else %}—{% endif %}</td>
       <td>{% if r.label %}<span class="atc-pill p-{{ r.label }}">{{ r.label|capitalize }}</span>{% endif %}
         {% for w in r.reasons or [] %}<span class="atc-why">{{ w }}</span>{% endfor %}</td>
     </tr>

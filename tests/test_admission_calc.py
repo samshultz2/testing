@@ -1,5 +1,5 @@
-"""PUT ME / admission aggregate targets: each institution's formula (set by
-the admin), the aggregate from the student's JAMB and O'level, the PUT ME and
+"""PUTME / admission aggregate targets: each institution's formula (set by
+the admin), the aggregate from the student's JAMB and O'level, the PUTME and
 JAMB scores needed, and Safe / Borderline / Risky."""
 import re
 import uuid
@@ -55,9 +55,9 @@ def test_presets_and_the_maths(app, aspirant):
         lag = db.session.get(University, aspirant['unis']['UNILAG'])
         ben = db.session.get(University, aspirant['unis']['UNIBEN'])
         med = db.session.get(Course, aspirant['course'])
-        # UNILAG: JAMB 50 + PUT ME 30 + O'level 20 (A1=4 … C6=2), cut-off 75 from the admin
+        # UNILAG: JAMB 50 + PUTME 30 + O'level 20 (A1=4 … C6=2), cut-off 75 from the admin
         t = ac.target(st, lag, med, putme=70)
-        assert t['formula']['summary'] == "JAMB 50% + PUT ME 30% + O'level 20%" and not t['formula']['confirmed']
+        assert t['formula']['summary'] == "JAMB 50% + PUTME 30% + O'level 20%" and not t['formula']['confirmed']
         # English B2, Maths A1, then Biology B3, Chemistry C4, Physics B2 (the course's subjects, not Economics A1)
         assert [s['subject'] for s in t['olevel']['subjects']] == ['English Language', 'Mathematics', 'Biology', 'Chemistry', 'Physics']
         assert t['olevel']['points'] == pytest.approx(3.6 + 4 + 3.2 + 2.8 + 3.6)
@@ -66,9 +66,9 @@ def test_presets_and_the_maths(app, aspirant):
                                                                        'session': '2025/2026', 'jamb': t['cutoff']['jamb']}
         assert t['label'] == 'borderline' and t['eligible']
         assert t['need_putme'] == 76 and t['safe_putme'] == 86       # (75 - 35 - 17.2) / 30 × 100 = 76
-        assert t['need_jamb'] == 295                                  # with 70 in PUT ME
+        assert t['need_jamb'] == 295                                  # with 70 in PUTME
         assert any('Chemistry from C4 to C5' not in x and 'Chemistry' in x for x in t['tips'])
-        # UNIBEN: JAMB ÷ 8 + PUT ME ÷ 2, cut-off estimated from the JAMB cut-off
+        # UNIBEN: JAMB ÷ 8 + PUTME ÷ 2, cut-off estimated from the JAMB cut-off
         t2 = ac.target(st, ben, med, putme=70)
         assert t2['aggregate'] == 70.0 and t2['cutoff']['estimated']
         assert t2['olevel']['part'] == 0

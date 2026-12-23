@@ -2024,7 +2024,7 @@ export function MockNovelReadingScreen({ navigation }: any) {
   );
 }
 
-/** SSS3 students against their 1st choice: aggregate, cut-off, PUT ME needed. */
+/** SSS3 students against their 1st choice: aggregate, cut-off, PUTME needed. */
 export function MockAdmissionTargetsScreen({ navigation }: any) {
   const p = useSite(M + '/admission-targets');
   useRefocus(navigation, p.refresh);
@@ -2040,7 +2040,7 @@ export function MockAdmissionTargetsScreen({ navigation }: any) {
         && (!show || (show === 'none' ? !r.choice : r.label === show)));
       return (
         <>
-          <Head title="Admission targets" sub="SSS3 · 1st choice, with an expected PUT ME of 60%" />
+          <Head title="Admission targets" sub="SSS3 · 1st choice, with an expected PUTME of 60%" />
           <StatStrip items={[[c.risky || 0, 'Risky'], [c.borderline || 0, 'Borderline'], [c.safe || 0, 'Safe'], [c.none || 0, 'No choice']]} />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginVertical: 12 }}>
             {[['', 'Everyone'], ['risky', 'Risky'], ['borderline', 'Borderline'], ['safe', 'Safe'], ['none', 'No choice']].map(([k, label]) => (
@@ -2061,7 +2061,7 @@ export function MockAdmissionTargetsScreen({ navigation }: any) {
                 <Text style={{ color: C.ink, fontSize: 13, marginTop: 6 }}>
                   {r.jamb ? `JAMB ${r.jamb.score} (${r.jamb.label})` : 'No JAMB score yet'}
                   {r.aggregate != null ? ` · aggregate ${r.aggregate}` : ''}{r.cutoff != null ? ` of ${r.cutoff}${r.estimated ? ' (est.)' : ''}` : ''}
-                  {r.putme_weight ? (r.need_putme == null ? (r.aggregate != null ? ' · PUT ME: out of reach' : '') : r.need_putme === 0 ? ' · PUT ME: any pass' : ` · PUT ME needed ${r.need_putme}/${r.putme_max}`) : ' · no PUT ME'}
+                  {r.putme_weight ? (r.need_putme == null ? (r.aggregate != null ? ' · PUTME: out of reach' : '') : r.need_putme === 0 ? ' · PUTME: any pass' : ` · PUTME needed ${r.need_putme}/${r.putme_max}`) : ' · no PUTME'}
                 </Text>
               ) : null}
               {(r.reasons || []).map((w: string) => <Text key={w} style={{ color: C.bad, fontSize: 12.5, marginTop: 4 }}>{w}</Text>)}

@@ -44,9 +44,9 @@ details.at-how summary{cursor:pointer;font-weight:700;color:#4f46e5;min-height:3
     <label for="atJ"><span class="v">Your JAMB score <b id="atJv">{{ d.jamb_used or '—' }}</b></span>
       <input type="range" id="atJ" min="0" max="400" step="1" value="{{ d.jamb_used or 200 }}">
       <small>{% if d.jamb %}{{ d.jamb.label }}: {{ d.jamb.score }}. Move it to see “what if”.{% else %}No JAMB score yet: sit a Mock JAMB or answer more practice questions. Move it to try a score.{% endif %}</small></label>
-    <label for="atP"><span class="v">PUT ME score you expect <b id="atPv">{{ d.putme_pct }}%</b></span>
+    <label for="atP"><span class="v">PUTME score you expect <b id="atPv">{{ d.putme_pct }}%</b></span>
       <input type="range" id="atP" min="0" max="100" step="1" value="{{ d.putme_pct }}">
-      <small>Used where the institution sets a PUT ME test.</small></label>
+      <small>Used where the institution sets a PUTME test.</small></label>
     <small class="at-muted">O'level grades: {{ {'actual': 'your WAEC results', 'mock': 'your latest Mock WAEC'}.get(d.olevel_source, 'none yet') }}.</small>
   </div>
 
@@ -70,13 +70,13 @@ details.at-how summary{cursor:pointer;font-weight:700;color:#4f46e5;min-height:3
       <p style="margin:.3rem 0">{{ f.summary }}{% if f.min_jamb %} · JAMB {{ f.min_jamb }} and above{% endif %}{% if f.session %} · {{ f.session }}{% endif %}</p>
       <table>
         <tr><td>JAMB (score ÷ 400 × {{ f.jamb_weight|round(1) }})</td><td data-pj>{{ t.parts.jamb if t.parts else '—' }}</td></tr>
-        {% if f.putme_weight %}<tr><td>PUT ME (score ÷ {{ f.putme_max }} × {{ f.putme_weight|round(1) }})</td><td data-pp>{{ t.parts.putme if t.parts else '—' }}</td></tr>{% endif %}
+        {% if f.putme_weight %}<tr><td>PUTME (score ÷ {{ f.putme_max }} × {{ f.putme_weight|round(1) }})</td><td data-pp>{{ t.parts.putme if t.parts else '—' }}</td></tr>{% endif %}
         {% if f.olevel_weight %}<tr><td>O'level ({{ t.olevel.subjects|map(attribute='subject')|map('replace', ' Language', '')|join(', ') or 'no grades yet' }})</td><td>{{ t.olevel.part }}</td></tr>{% endif %}
       </table>
       {% if f.olevel_weight and t.olevel.subjects %}<p style="margin:.2rem 0">{% for s in t.olevel.subjects %}{{ s.subject }} {{ s.grade }} = {{ s.points|round(1) }}{{ ', ' if not loop.last }}{% endfor %}{% if f.sitting_bonus %} · +{{ f.sitting_bonus|round(1) }} for one sitting{% endif %}</p>{% endif %}
       {% for tip in t.tips %}<p style="margin:.2rem 0">💡 {{ tip }}</p>{% endfor %}
       {% if f.note %}<p style="margin:.2rem 0">{{ f.note }}</p>{% endif %}
-      {% if not f.set %}<p class="at-warn">Your school hasn’t set how this institution calculates its aggregate, so the common method (JAMB ÷ 8 + PUT ME ÷ 2) is used.</p>
+      {% if not f.set %}<p class="at-warn">Your school hasn’t set how this institution calculates its aggregate, so the common method (JAMB ÷ 8 + PUTME ÷ 2) is used.</p>
       {% elif not f.confirmed %}<p class="at-warn">This formula is not yet confirmed by your school. Check the institution’s admission notice.</p>{% endif %}
       {% if t.cutoff and t.cutoff.estimated %}<p class="at-warn">The cut-off is estimated from the JAMB cut-off ({{ t.cutoff.jamb }}). Your school can enter the real one.</p>{% endif %}
     </details>
@@ -130,12 +130,12 @@ details.at-how summary{cursor:pointer;font-weight:700;color:#4f46e5;min-height:3
       el.querySelector('[data-bar]').style.width=Math.min(100,a)+'%';
       var lines=[],np=needP(t,j,t.cut),sp=needP(t,j,t.cut+t.margin),nj=needJ(t,p,t.cut),sj=needJ(t,p,t.cut+t.margin);
       if(np!==undefined){
-        if(np===0)lines.push('Your JAMB '+(hasJ?'score':'')+' already reaches the cut-off: just pass the PUT ME well.');
-        else if(np===null)lines.push('With JAMB '+j+', even full marks in PUT ME won’t reach the cut-off.');
-        else lines.push('You need about <b>'+np+'/'+t.pm+'</b> in PUT ME to reach the cut-off'+(sp!=null&&sp>np?', <b>'+sp+'</b> to be safe':'')+'.');
+        if(np===0)lines.push('Your JAMB '+(hasJ?'score':'')+' already reaches the cut-off: just pass the PUTME well.');
+        else if(np===null)lines.push('With JAMB '+j+', even full marks in PUTME won’t reach the cut-off.');
+        else lines.push('You need about <b>'+np+'/'+t.pm+'</b> in PUTME to reach the cut-off'+(sp!=null&&sp>np?', <b>'+sp+'</b> to be safe':'')+'.');
       }
-      if(nj===null)lines.push('Even 400 in JAMB won’t reach it'+(t.pw?' with '+p+'% in PUT ME':'')+'.');
-      else lines.push('Aim for JAMB <b>'+nj+'+</b>'+(t.pw?' (with '+p+'% in PUT ME)':'')+(sj!=null&&sj>nj?', <b>'+sj+'+</b> to be safe':'')+'.');
+      if(nj===null)lines.push('Even 400 in JAMB won’t reach it'+(t.pw?' with '+p+'% in PUTME':'')+'.');
+      else lines.push('Aim for JAMB <b>'+nj+'+</b>'+(t.pw?' (with '+p+'% in PUTME)':'')+(sj!=null&&sj>nj?', <b>'+sj+'+</b> to be safe':'')+'.');
       el.querySelector('[data-need]').innerHTML=lines.map(function(x){return '<li>'+x+'</li>';}).join('');
     });
   }
