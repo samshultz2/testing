@@ -189,3 +189,36 @@ def test_server_update_replaces_stale_mappings_and_old_blueprint(app):
         finally:
             MockJAMBSyllabusNode.query.filter_by(syllabus_id=y.id).delete()
             db.session.delete(y); db.session.delete(s); db.session.commit()
+
+
+def test_an_old_default_english_plan_is_drawn_with_the_current_counts(app):
+    """Before anyone runs the update, a school still holding the previous
+    bundled English plan already gets the syllabus counts in papers; a plan
+    someone edited is used as it is."""
+    import json, uuid
+    from models import db, Subject, MockJAMBSyllabus
+    from utils.jamb_blueprint import blueprint_for
+    d = json.load(open('data/jamb_syllabi/english_language.json'))
+    old = [dict(x, count={'comprehension': 10, 'summary': 0, 'reading_text': 5}.get(x['section'], x['count']))
+           for x in d['blueprint']]
+    edited = [dict(x) for x in old]
+    edited[-1]['count'] += 1
+    with app.app_context():
+        others = MockJAMBSyllabus.query.filter(MockJAMBSyllabus.blueprint.isnot(None)).all()
+        saved = [(y.id, y.blueprint) for y in others]
+        for y in others:
+            y.blueprint = None
+        s = Subject(name='English Language', is_active=False); db.session.add(s); db.session.flush()
+        y = MockJAMBSyllabus(subject_id=s.id, subject_name='English Language', blueprint=json.dumps(old))
+        db.session.add(y); db.session.commit()
+        try:
+            counts = {x['section']: x['count'] for x in blueprint_for('English Language')['sections']}
+            assert counts['comprehension'] == 5 and counts['novel'] == 10 and counts['cloze'] == 10
+            y.blueprint = json.dumps(edited); db.session.commit()
+            counts = {x['section']: x['count'] for x in blueprint_for('English Language')['sections']}
+            assert counts['comprehension'] == 10                  # someone's own plan is kept
+        finally:
+            db.session.delete(y); db.session.delete(s)
+            for yid, bp in saved:
+                db.session.get(MockJAMBSyllabus, yid).blueprint = bp
+            db.session.commit()

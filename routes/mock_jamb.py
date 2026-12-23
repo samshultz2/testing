@@ -1780,6 +1780,12 @@ def bank_syllabus():
     subject_id = req_sid or _default_subject_id(subjects)
     subject = db.session.get(Subject, subject_id) if subject_id else None
     syll, tree = _syllabus_tree(subject_id) if subject_id else (None, None)
+    if syll and subject is not None:
+        try:            # an earlier bundled default left unchanged: save the current one
+            from utils.syllabus_sections import sync_blueprint
+            sync_blueprint(subject)
+        except Exception:
+            db.session.rollback()
     blueprint = []
     if syll and syll.blueprint:
         try:

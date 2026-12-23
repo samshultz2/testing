@@ -186,6 +186,11 @@ def imported_blueprint(subject_name):
         for s in row:
             if norm_subject(s.subject_name or (s.subject.name if s.subject else '')) == key:
                 secs = json.loads(s.blueprint)
+                try:        # still an earlier bundled default: use the current one
+                    from utils.syllabus_sections import upgraded
+                    secs = upgraded(subject_name, secs) or secs
+                except Exception:
+                    pass
                 if secs:
                     return [_sec(canon_section(x['section']), x.get('label', x['section']), int(x.get('count', 0)),
                                  bool(x.get('passage')), int(x.get('per_passage') or 5)) for x in secs]

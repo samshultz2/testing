@@ -136,6 +136,44 @@ _PREVIOUS_FULL = {
 }
 
 
+_BUNDLED = {}
+
+
+def bundled_blueprint(subject_name):
+    """The blueprint in the bundled syllabus file for this subject (cached)."""
+    from utils.myschool import norm_subject
+    key = norm_subject(subject_name)
+    if key not in _BUNDLED:
+        bp = None
+        path = _bundled_path(subject_name)
+        if path:
+            try:
+                with open(path, encoding='utf-8') as fh:
+                    bp = json.load(fh).get('blueprint') or None
+            except Exception:
+                bp = None
+        _BUNDLED[key] = bp
+    return _BUNDLED[key]
+
+
+def upgraded(subject_name, stored):
+    """The bundled blueprint when ``stored`` is an earlier bundled version left
+    unchanged (so a paper drawn before anyone runs the update uses the current
+    counts), else None. A blueprint someone edited is never replaced."""
+    from utils.myschool import norm_subject
+    bundled = bundled_blueprint(subject_name)
+    if not bundled or not stored:
+        return None
+    have = {x.get('section'): int(x.get('count', 0)) for x in stored}
+    new = {x.get('section'): int(x.get('count', 0)) for x in bundled}
+    if have == new:
+        return None
+    key = norm_subject(subject_name)
+    olds = [{**new, **diff} for diff in _PREVIOUS_BLUEPRINTS.get(key, [])]
+    olds += [m for k, ms in _PREVIOUS_FULL.items() if norm_subject(k) == key for m in ms]
+    return [dict(x) for x in bundled] if have in olds else None
+
+
 def sync_blueprint(subject, commit=True):
     """Bring the subject's stored (imported) blueprint up to the bundled one when
     it still holds an earlier bundled version unchanged. Returns a list of
