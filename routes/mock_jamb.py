@@ -9,6 +9,7 @@ from utils.helpers import get_active_term, get_active_session
 from utils.exam_results_doc import SCORE_COLS
 from datetime import datetime, timedelta
 from io import BytesIO
+import logging
 import os
 import re
 import secrets
@@ -1679,7 +1680,7 @@ def bank():
                            f_type=f_type, has_theory=_has_theory(subject_id),
                            f_ai=f_ai, ai_filters=AI_CHECK_FILTERS,
                            ai_batch=_ai_batch_state(subject_id), ai_batch_ok=_jobs_on(),
-                           calc=calc_info(subject_id),
+                           calc=calc_info(subject_id), theory=theory_info(subject_id),
                            has_passage_sections=any(s['passage'] for s in sections),
                            novel_section=any(s['section'] == 'novel' for s in sections),
                            novel_cards=(_novel_choices()[0] if section == 'novel' else []),
@@ -2462,6 +2463,16 @@ def bank_delete_passage(passage_id):
     return redirect(_bank_url(sid))
 
 
+def _theory_follow(questions):
+    """A theory question saved without a model answer gets one written in the
+    background (utils.theory_answer); never in the way of saving."""
+    try:
+        from utils.theory_answer import follow_up
+        follow_up(questions)
+    except Exception:
+        logging.getLogger(__name__).warning('theory answer follow-up failed', exc_info=True)
+
+
 def _read_bank_question(form, q, files, subject):
     """Populate a bank MockJAMBQuestion (section/exam_body/difficulty in addition
     to the shared fields). Returns an error string or None. A theory question
@@ -2471,7 +2482,13 @@ def _read_bank_question(form, q, files, subject):
         if not text:
             return 'Question text is required.'
         q.question_text = text
-        q.answer_text = (form.get('answer_text') or '').strip() or None
+        new = (form.get('answer_text') or '').strip() or None
+        if (new or '') != (q.answer_text or ''):
+            # a teacher's change makes it theirs (the AI's note goes with it)
+            from utils.theory_answer import NOTE
+            new = (new or '').replace(NOTE, '').strip() or None
+            q.answer_source = None
+        q.answer_text = new
         q.topic = (form.get('topic') or '').strip() or None
         q.subtopic = (form.get('subtopic') or '').strip() or None
         q.marks = form.get('marks', type=float) or q.marks or 1
@@ -2548,6 +2565,7 @@ def bank_add_question():
                        MockJAMBQuestion.subject_id == subject_id).scalar()) + 1
     db.session.add(q)
     db.session.commit()
+    _theory_follow([q])
     flash('Question added to the bank.', 'success')
     return redirect(_bank_url(subject_id, q.section))
 
@@ -2573,6 +2591,7 @@ def bank_edit_question(question_id):
             # the AI's verdict was about the old key
             q.ai_answer_check = q.ai_answer = q.ai_checked_at = None
         db.session.commit()
+        _theory_follow([q])
         msg = 'Question updated.'
         if (q.correct_option or '') != (old_key or ''):
             # answers already given in mock sittings are marked on the new key
@@ -3290,6 +3309,73 @@ def calc_info(subject_id):
     try:
         n = calc_explain.eligible_query(subject_id).count()
         st = calc_explain.state(subject_id)
+    except Exception:
+        db.session.rollback()
+        return {'ok': False}
+    return {'ok': True, 'pending': n, 'state': st, 'workers': _jobs_on()}
+
+
+@mock_jamb_bp.route('/bank/theory-answers', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_theory_answers():
+    """AI model answers for the subject's theory questions that have none, in
+    the background (utils.theory_answer). ``redo=1`` also redoes the AI's own;
+    a teacher's or an imported answer is never replaced."""
+    from utils import answer_ai, jobs, theory_answer
+    ok, cfg = answer_ai.config()
+    if not ok:
+        return jsonify(ok=False, error=cfg), 400
+    if not jobs.async_enabled():
+        return jsonify(ok=False, error='This needs the background worker (the edusyncra-jobs service, ASYNC_JOBS=1).'), 400
+    subject_id = request.form.get('subject_id', type=int)
+    subject = db.session.get(Subject, subject_id) if subject_id else None
+    if not subject:
+        return jsonify(ok=False, error='Pick a subject first.'), 400
+    if theory_answer.running(subject_id):
+        return jsonify(ok=False, error=f'Model answers for {subject.name} are already being written. Wait, or stop it first.'), 400
+    redo = request.form.get('redo') == '1'
+    picked = [int(x) for x in (request.form.get('question_ids') or '').split(',') if x.strip().isdigit()]
+    ids = theory_answer.eligible_ids(subject_id, redo=redo, only=picked or None)
+    if not ids:
+        return jsonify(ok=False, error=('None of those can be sent: they are not theory questions, already have a '
+                                        'model answer, are reported, or are novel questions.') if picked else
+                       'Every theory question here already has a model answer (or is reported).'), 400
+    st = theory_answer.start(subject, ids, created_by=session.get('username'), redo=redo)
+    from utils.audit import log_action
+    log_action('mock_jamb.bank_theory_answers', detail=f'questions={len(ids)}', target_type='subject', target_id=subject_id)
+    return jsonify(ok=True, state=st, message=f'Writing model answers for {len(ids)} {subject.name} theory question(s) '
+                                              'in the background. You can leave this page.')
+
+
+@mock_jamb_bp.route('/bank/theory-answers/status')
+@login_required
+def bank_theory_answers_status():
+    return jsonify(theory_info(request.args.get('subject_id', type=int)))
+
+
+@mock_jamb_bp.route('/bank/theory-answers/cancel', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_theory_answers_cancel():
+    from utils import theory_answer
+    subject_id = request.form.get('subject_id', type=int)
+    if not subject_id:
+        return jsonify(ok=False, error='Pick a subject first.'), 400
+    return jsonify(ok=True, state=theory_answer.cancel(subject_id), message='Stopped. Model answers already written stay.')
+
+
+def theory_info(subject_id):
+    """For the bank page and the app: whether the subject has theory questions,
+    how many lack a model answer, and the latest run."""
+    from utils import theory_answer
+    if not subject_id:
+        return {'ok': False}
+    try:
+        if not theory_answer.has_theory(subject_id):
+            return {'ok': False}
+        n = theory_answer.eligible_query(subject_id).count()
+        st = theory_answer.state(subject_id)
     except Exception:
         db.session.rollback()
         return {'ok': False}

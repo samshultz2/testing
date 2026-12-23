@@ -337,6 +337,20 @@ def _handle_calc_explain_follow(job, **params):
     return run_follow(job, **params)
 
 
+@register('bank_theory_answers')
+def _handle_bank_theory_answers(job, **params):
+    """Model answers for theory questions, a chunk at a time (utils.theory_answer)."""
+    from utils.theory_answer import run_job
+    return run_job(job, **params)
+
+
+@register('theory_answers_follow')
+def _handle_theory_answers_follow(job, **params):
+    """A model answer for theory questions just saved without one."""
+    from utils.theory_answer import run_follow
+    return run_follow(job, **params)
+
+
 @register('bank_harvest')
 def _handle_bank_harvest(job, **_):
     """Download questions from myschool.ng in the background (see

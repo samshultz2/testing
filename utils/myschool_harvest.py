@@ -333,15 +333,22 @@ def _save_theory(cell, qid, state, html):
     base = (db.session.query(func.coalesce(func.max(MockJAMBQuestion.order), 0))
             .filter(MockJAMBQuestion.mock_exam_id.is_(None),
                     MockJAMBQuestion.subject_id == sid).scalar())
-    db.session.add(MockJAMBQuestion(
+    q = MockJAMBQuestion(
         mock_exam_id=None, subject_id=sid, section=None, question_type='theory',
         exam_body=_exam_body(state.get('exam')),
         question_text=p['stem'], answer_text=_rehost_answer_images(p.get('answer')) or None,
         marks=1, topic=_cap(top, 100), subtopic=_cap(sub, 120),
         exam_year=_cap(str(cell['year']), 8),
         source='myschool', source_ref=_cap(str(qid), 40), image_url=_cap(image_url, 300),
-        needs_image=needs_image, order=base + 1))
+        needs_image=needs_image, order=base + 1)
+    db.session.add(q)
     db.session.commit()
+    if not q.answer_text:                 # no answer came with it: the AI writes one
+        try:
+            from utils.theory_answer import follow_up
+            follow_up([q])
+        except Exception:
+            pass
     state['added'] += 1
     state['theory'] = state.get('theory', 0) + 1
     state['per_subject'][cell['subject']] = state['per_subject'].get(cell['subject'], 0) + 1

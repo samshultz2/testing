@@ -482,6 +482,7 @@ class MockJAMBQuestion(db.Model):
     # Theory is never drawn into a JAMB CBT paper.
     question_type = db.Column(db.String(10), default='objective')
     answer_text = db.Column(db.Text)
+    answer_source = db.Column(db.String(10))         # theory model answer: None (staff / import) | 'ai'
     # Why the key is right, shown to students after they answer. Written by
     # staff, or generated once by AI on a student's request and then reused.
     explanation = db.Column(db.Text)

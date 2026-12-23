@@ -74,6 +74,7 @@ def ensure_mock_jamb_schema():
             'image_required': 'BOOLEAN DEFAULT 0',
             'option_e': 'VARCHAR(400)',
             'explanation_source': 'VARCHAR(10)',
+            'answer_source': 'VARCHAR(10)',
             'ai_answer_check': 'VARCHAR(8)',
             'ai_answer': 'VARCHAR(1)',
             'ai_checked_at': 'TIMESTAMP',

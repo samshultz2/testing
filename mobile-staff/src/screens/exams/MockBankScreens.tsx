@@ -492,6 +492,84 @@ function CalcCard({ d, notify, refresh, onPick }: { d: any; notify: (k: any, m: 
   );
 }
 
+const TH_STAGE: Record<string, string> = { queued: 'Waiting for the background worker', writing: 'Claude is writing model answers',
+  done: 'Finished', cancelled: 'Stopped', failed: 'Failed' };
+
+/** AI model answers for theory questions that have none (a teacher's is never replaced). */
+function TheoryCard({ d, notify }: { d: any; notify: (k: any, m: string) => void }) {
+  const c = d.theory || {};
+  const [st, setSt] = useState<any>(c.state || null);
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { setSt(c.state || null); }, [c.state?.updated_at, d.subject_id]);
+  const on = !!st && (st.stage === 'queued' || st.stage === 'writing');
+  useEffect(() => {
+    if (!on || !d.subject_id) return;
+    const t = setTimeout(() => {
+      api.site(withQuery(M + '/bank/theory-answers/status', { subject_id: d.subject_id }))
+        .then((r: any) => setSt(r?.state || null)).catch(() => setSt({ ...st }));
+    }, 10000);
+    return () => clearTimeout(t);
+  }, [st, d.subject_id]);
+  const start = async (redo: boolean) => {
+    if (!(await confirm(redo ? 'Write the AI\'s answers again?' : `Write ${c.pending} model answer${c.pending === 1 ? '' : 's'}?`,
+      redo ? 'Every model answer the AI wrote in this subject is written again. Teachers\' answers are not touched. This uses more AI credit.'
+        : 'Runs in the background. You can close the app and come back.', 'Start'))) return;
+    setBusy(true);
+    const r = await act(M + '/bank/theory-answers', { subject_id: d.subject_id || '', redo: redo ? '1' : '' });
+    setBusy(false);
+    if (!r.ok) return notify('error', r.error);
+    setSt(r.state); setOpen(true); notify('success', r.message);
+  };
+  const stop = async () => {
+    if (!(await confirm('Stop writing?', 'Model answers already written stay.', 'Stop'))) return;
+    const r = await act(M + '/bank/theory-answers/cancel', { subject_id: d.subject_id || '' });
+    if (r.ok) { setSt(r.state); notify('success', r.message); } else notify('error', r.error);
+  };
+  const tot = st?.total || 0, dn = st?.done || 0;
+  return (
+    <View style={s.card}>
+      <Pressable onPress={() => setOpen(!open)} style={{ flexDirection: 'row', alignItems: 'center' }} accessibilityRole="button">
+        <View style={{ marginRight: 12 }}><IconDot icon="create-outline" tone="violet" /></View>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.ink }}>Theory model answers</Text>
+          <Text style={{ color: C.muted, fontSize: 12.5 }}>{on ? `${TH_STAGE[st.stage]}${tot ? ` · ${dn} of ${tot}` : ''}…` : c.pending ? `${c.pending} without a model answer` : 'Every theory question has one'}</Text>
+        </View>
+        <Icon name={open || on ? 'chevron-up' : 'chevron-down'} size={18} color={C.faint} />
+      </Pressable>
+      {open || on ? (
+        <View style={{ marginTop: 10 }}>
+          {!on ? (
+            <>
+              <Text style={{ color: C.slate, lineHeight: 20 }}>
+                {'Writes the model answer for theory (written-paper) questions that have none: part by part, a point per mark, the working step by step for calculations, what a diagram must show, and an examiner\'s tip. Students see it after marking their own answer, with a note that the AI wrote it.\n\nA teacher\'s or an imported answer is never replaced. When a teacher changes an AI answer, it becomes theirs.'}
+              </Text>
+              {c.workers ? (
+                <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
+                  {c.pending ? <Button title={`Write ${c.pending}`} icon="create-outline" busy={busy} onPress={() => start(false)} style={{ flex: 1.4, minHeight: 44 }} /> : null}
+                  <Button title="Redo the AI's" icon="refresh" kind="ghost" disabled={busy} onPress={() => start(true)} style={{ flex: 1, minHeight: 44 }} />
+                </View>
+              ) : <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 8 }}>This needs the background worker turned on for this school.</Text>}
+            </>
+          ) : null}
+          {st ? (
+            <View style={{ marginTop: on ? 0 : 12, padding: 12, borderRadius: 14, backgroundColor: C.bg }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Text style={{ flex: 1, fontFamily: F.semi, color: C.ink }}>{TH_STAGE[st.stage] || st.stage}</Text>
+                {on ? <Button title="Stop" kind="ghost" onPress={stop} style={{ minHeight: 36 }} /> : null}
+              </View>
+              <View style={{ height: 6, borderRadius: 3, backgroundColor: C.line, marginTop: 8, overflow: 'hidden' }}>
+                <View style={{ width: `${on ? (tot ? Math.max(3, Math.round((dn / tot) * 100)) : 3) : 100}%`, height: 6, borderRadius: 3, backgroundColor: C.brand }} />
+              </View>
+              <Text style={{ color: C.slate, fontSize: 12.5, marginTop: 8, lineHeight: 18 }}>{st.message}</Text>
+            </View>
+          ) : null}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
 export function MockBankScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || M + '/bank');
   useRefocus(navigation, p.refresh);
@@ -870,6 +948,7 @@ export function MockBankScreen({ navigation, route }: any) {
                 </View>
               ) : null}
               {canEdit && d.calc?.ok ? <CalcCard d={d} notify={notify} refresh={p.refresh} onPick={() => { setSel([]); notify('info', 'Tick the questions to try, then press “AI explanation” at the bottom.'); }} /> : null}
+              {canEdit && d.theory?.ok ? <TheoryCard d={d} notify={notify} /> : null}
               {canEdit && all.length ? (
                 <View style={[s.card, { borderWidth: 1, borderColor: tbd('#c7d2fe') }]}>
                   <Pressable onPress={() => setAiOpen(!aiOpen)} style={{ flexDirection: 'row', alignItems: 'center' }}>
