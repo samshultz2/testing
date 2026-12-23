@@ -107,7 +107,17 @@ export default function StudentsListScreen({ navigation, route }: any) {
   useEffect(() => { load(query, 1); }, [query, load]);
   // Rows [from, to) in a few big requests (100 at a time, 4 at once) rather than
   // one 30-row page each: the A-Z jump and the quiet refresh can need hundreds.
-  const fetchRange = async (q: Q, from: number, to: number) => {
+  const fetchRange = async (q: Q, from: number, to: number, local = false) => {
+    // No connection (or the list on screen is the phone's copy): take them from the copy kept on the phone.
+    const fromPhone = async () => {
+      const r: any = await localStudents(q, 1, Math.max(to, 1));
+      if (!r) throw new Error('Not saved on this phone.');
+      return { students: (r.students || []).slice(from, to), hasNext: to < (r.total || 0) };
+    };
+    if (local) return fromPhone();
+    try { return await fromServer(q, from, to); } catch (e: any) { if (isOfflineErr(e)) return fromPhone(); throw e; }
+  };
+  const fromServer = async (q: Q, from: number, to: number) => {
     const starts: number[] = [];
     for (let o = from; o < to; o += 100) starts.push(o);
     const out: any[] = new Array(starts.length);
@@ -327,7 +337,7 @@ export default function StudentsListScreen({ navigation, route }: any) {
         setJumping(L);
         const q = query, from = rows.length;
         try {
-          const r = await fetchRange(q, from, need * PER_PAGE);
+          const r = await fetchRange(q, from, need * PER_PAGE, !!d?.offline);
           if (q !== qRef.current) return;                     // filters changed meanwhile
           let list: any[] = [];
           setRows((old) => {
