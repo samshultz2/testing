@@ -33,3 +33,14 @@ def test_latex_to_text_superscripts_and_symbols():
     assert latex_to_text('\\(\\sqrt{2}\\)') == '√(2)'
     assert latex_to_text('area = \\(\\pi r^2\\)') == 'area = π r²'
     assert latex_to_text('\\(101_{two}\\)') == '101_(two)'   # non-mappable subscript kept readable
+
+
+def test_maths_written_without_delimiters_still_draws():
+    """The AI (or a teacher) sometimes writes \\frac outside \\( \\): it is
+    wrapped, and the bank's marks are never pulled into the maths."""
+    from utils.mathtext import question_html, wrap_bare_marked
+    t = r"[b]Given:[/b][ul][*]\(o = 12\) (from tan x = 12/5, since 2\frac{2}{5} = \frac{12}{5})[/ul]"
+    assert r"since \(2\frac{2}{5} = \frac{12}{5}\))" in wrap_bare_marked(t)
+    assert wrap_bare_marked(r"\(h^2\)[br]x^2 + \sqrt{5}[br]done") == r"\(h^2\)[br]\(x^2 + \sqrt{5}\)[br]done"
+    assert r"<li>\(o = 12\) (from tan x = 12/5, since \(2\frac{2}{5}" in str(question_html(t))
+    assert wrap_bare_marked('No maths here.') == 'No maths here.'

@@ -40,6 +40,20 @@ _LISTS = re.compile(r"\[(ul|ol)(-plain)?\](.*?)\[/\1\]\n?", re.S)
 _LIST_STYLE = 'margin:.35rem 0 .35rem 1.3rem;padding:0;line-height:1.55'
 
 
+_BANK_MARK = re.compile(r"(\[/?(?:b|u|i|br|\*|(?:ul|ol)(?:-plain)?)\])")
+
+
+def wrap_bare_marked(text):
+    """LaTeX typed (or written by the AI) without \\( \\) becomes maths,
+    as in utils.latex_wrap.wrap_bare, but the bank's marks ([b], [br], [*] …)
+    are never pulled into the maths."""
+    from utils.latex_wrap import has_bare, wrap_bare
+    s = str(text or '')
+    if not has_bare(s):
+        return s
+    return ''.join(p if _BANK_MARK.fullmatch(p) else wrap_bare(p) for p in _BANK_MARK.split(s))
+
+
 def question_html(text):
     """Escape ``text`` for safe display, rendering any ``[table: …]`` marker as a
     real HTML table and leaving ``\\( … \\)`` maths for MathJax. LaTeX maths
@@ -59,6 +73,8 @@ def question_html(text):
     if '\\' in s:
         from utils.latex_wrap import line_breaks
         s = line_breaks(s)            # \\ / \newline outside maths: a line break
+    if '\\' in s and '[table:' not in s:
+        s = wrap_bare_marked(s)       # maths written without \( \) still draws
     if '[*]' in s and _LISTS.search(s):
         out, pos = [], 0
         for m in _LISTS.finditer(s):

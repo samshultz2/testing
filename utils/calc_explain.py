@@ -423,7 +423,8 @@ def render(r):
         if text and not text.endswith('[/ul]'):
             text += '[br]'
         text += piece
-    return text[:6000]
+    from utils.mathtext import wrap_bare_marked
+    return wrap_bare_marked(text)[:6000]
 
 
 def render_concept(r):
@@ -456,7 +457,8 @@ def render_concept(r):
         if text and not text.endswith('[/ul]'):
             text += '[br]'
         text += piece
-    return text[:6000]
+    from utils.mathtext import wrap_bare_marked
+    return wrap_bare_marked(text)[:6000]
 
 
 _LETTER = re.compile(r'\b[Oo]ptions?\s+\(?[A-E]\b|\b[Aa]nswer is\s+\(?[A-E]\)?(?:[.,;]|$)|\b[A-E]\s+is (?:the )?correct')

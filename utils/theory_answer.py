@@ -263,7 +263,8 @@ def render(r):
         if text and not text.endswith('[/ul]'):
             text += '[br]'
         text += piece
-    return text[:9000]
+    from utils.mathtext import wrap_bare_marked
+    return wrap_bare_marked(text)[:9000]
 
 
 def apply(q, reply, res, mode='missing'):
