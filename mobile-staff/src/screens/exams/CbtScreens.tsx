@@ -25,7 +25,9 @@ const SUP: Record<string, string> = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '�
 const SUB: Record<string, string> = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉' };
 const SYM: Record<string, string> = { times: '×', div: '÷', pm: '±', le: '≤', leq: '≤', ge: '≥', geq: '≥', neq: '≠', ne: '≠', approx: '≈', cdot: '·', pi: 'π',
   theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', lambda: 'λ', mu: 'μ', sigma: 'σ', Sigma: 'Σ', omega: 'ω', Omega: 'Ω', infty: '∞',
-  circ: '°', degree: '°', rightarrow: '→', to: '→', leftarrow: '←', therefore: '∴', angle: '∠', sqrt: '√', ldots: '…', cdots: '⋯', percent: '%' };
+  circ: '°', degree: '°', rightarrow: '→', to: '→', leftarrow: '←', therefore: '∴', angle: '∠', sqrt: '√', ldots: '…', cdots: '⋯', percent: '%',
+  cup: '∪', cap: '∩', in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆', supset: '⊃', emptyset: '∅', varnothing: '∅', phi: 'φ', varepsilon: 'ε', epsilon: 'ε',
+  rho: 'ρ', tau: 'τ', eta: 'η', propto: '∝', Rightarrow: '⇒', iff: '⇔', equiv: '≡', perp: '⊥', parallel: '∥', triangle: '△', prime: '′', neg: '¬', land: '∧', lor: '∨' };
 const mapAll = (s: string, m: Record<string, string>) => [...s].every((c) => m[c]) ? [...s].map((c) => m[c]).join('') : null;
 /** Question text as plain readable text: the maths markup (\( \), \frac,
  *  \sqrt, powers…) becomes ordinary symbols, e.g. \frac{x^2-9}{x-3} → (x²-9)/(x-3). */
@@ -43,8 +45,8 @@ export function plain(t?: string | null) {
       .replace(/\\(?:text|mathrm|mathbf|operatorname)\s*\{([^{}]*)\}/g, '$1');
   }
   return s.replace(/\^\s*\\circ/g, '°').replace(/\^([0-9n+-])/g, (_, c) => SUP[c]).replace(/_([0-9])/g, (_, c) => SUB[c])
-    .replace(/\\left|\\right/g, '').replace(/\\([A-Za-z]+)/g, (m, w) => SYM[w] ?? w).replace(/\\[,;: !]/g, ' ').replace(/\\%/g, '%')
-    .replace(/[{}]/g, '').replace(/[ \t]+/g, ' ').trim();
+    .replace(/\\left|\\right/g, '').replace(/\\\{/g, '\u0001').replace(/\\\}/g, '\u0002').replace(/\\([A-Za-z]+)/g, (m, w) => SYM[w] ?? w).replace(/\\[,;: !]/g, ' ').replace(/\\%/g, '%')
+    .replace(/[{}]/g, '').replace(/\u0001/g, '{').replace(/\u0002/g, '}').replace(/[ \t]+/g, ' ').trim();
 }
 
 function useRefocus(navigation: any, refresh: () => any) {
