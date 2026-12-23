@@ -117,6 +117,8 @@
     .report{max-width:100%}
     a[href]:after{content:""}
 }
+.er-agg{margin:.2rem 0 1rem}.er-agg-c{background:var(--bg-card,#fff);border:1px solid var(--border-color,#e5e7eb);border-radius:10px;padding:.6rem .8rem;margin-bottom:.55rem}
+.er-agg-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.4rem;margin:.45rem 0 .2rem}.er-agg-n b{display:block;font-size:1.25rem;line-height:1.2}.er-agg-n span{font-size:.72rem;color:var(--text-muted,#5f6368)}
 </style>
 {% endblock %}
 
@@ -393,6 +395,40 @@
   {% if aspiration and aspiration.status not in ('NO_TARGET', None) %}
   <section class="er-pane" data-pane="aspiration" hidden>
     <h2><span class="ic"><i class="fas fa-bullseye"></i></span> University Aspiration <span class="muted" style="font-size:.75rem;font-weight:400;">(their chosen course)</span></h2>
+    {% if admission_target and admission_target.choices %}
+    <div class="er-agg">
+      <p class="muted" style="font-size:.8rem;margin:0 0 .45rem;">Admission aggregate, worked out with each institution’s own formula. JAMB used: {% if admission_target.jamb %}{{ admission_target.jamb.score }} ({{ admission_target.jamb.label|replace('Your ', '')|replace('your ', '') }}){% else %}none yet{% endif %} · O'level: {{ {'actual': 'WAEC results', 'mock': 'latest Mock WAEC'}.get(admission_target.olevel_source, 'no grades yet') }}{% if admission_target.choices|selectattr('formula.putme_mult')|list %} · PUTME: {{ admission_target.putme_pct }}% expected{% endif %}.</p>
+      {% for t in admission_target.choices %}{% set f = t.formula %}
+      {% set _c = {'safe':'#137333','borderline':'#946200','risky':'#b3261e'}.get(t.label, '#5f6368') %}
+      <div class="er-agg-c" style="border-left:4px solid {{ _c }};">
+        <div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;">
+          <strong>{{ t.head }}: {{ t.course }} · {{ t.abbreviation or t.university }}</strong>
+          {% if t.label %}<span style="font-weight:700;color:{{ _c }};">{{ t.label_text }}</span>{% endif %}
+        </div>
+        {% if t.status == 'ok' %}
+        <div class="er-agg-n">
+          <div><b>{{ '%g'|format(t.aggregate) }}</b><span>Current aggregate</span></div>
+          <div><b>{{ '%g'|format(t.target) }}</b><span>Target (safe)</span></div>
+          <div><b style="color:{{ '#137333' if t.to_target >= 0 else '#b3261e' }}">{{ '+' if t.to_target >= 0 }}{{ '%g'|format(t.to_target) }}</b><span>{{ 'Above' if t.to_target >= 0 else 'Below' }} the target</span></div>
+          <div><b>{{ '%g'|format(t.cutoff.aggregate) }}</b><span>Cut-off{% if t.cutoff.estimated %} (est.){% endif %}{% if t.scale != 100 %} · of {{ '%g'|format(t.scale) }}{% endif %}</span></div>
+        </div>
+        <div style="height:8px;background:#e8eaed;border-radius:4px;overflow:hidden;margin:.35rem 0;" title="{{ t.progress }}% of the target">
+          <div style="height:100%;width:{{ t.progress }}%;background:{{ _c }};"></div></div>
+        <div style="font-size:.82rem;">
+          {% if t.to_target >= 0 %}At or above the target.
+          {% else %}To reach the target:
+            {% if f.putme_mult %}{% if t.safe_putme is none %}PUTME alone can’t close it;{% elif t.safe_putme %} PUTME {{ t.safe_putme }}/{{ f.putme_max }}, or{% endif %}{% endif %}
+            {% if t.safe_jamb is none %} JAMB alone can’t close it.{% else %} JAMB {{ t.safe_jamb }}{% if t.jamb_used is not none and t.safe_jamb > t.jamb_used %} (+{{ t.safe_jamb - t.jamb_used }}){% endif %}.{% endif %}
+          {% endif %}
+          <span class="muted">{{ f.text }}{% if not f.confirmed %} · formula not yet confirmed{% endif %}</span>
+        </div>
+        {% elif t.status == 'no_jamb' %}<div class="muted" style="font-size:.82rem;">No JAMB score yet (real, Mock JAMB or practice), so no current aggregate.</div>
+        {% else %}<div style="font-size:.82rem;">Current aggregate <b>{{ '%g'|format(t.aggregate) }}</b>. No cut-off for this course yet — add one under Settings → Admission formulas to set a target.</div>{% endif %}
+        {% for r in t.reasons %}<div style="font-size:.8rem;color:#b3261e;margin-top:.2rem;">⚠ {{ r }}</div>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
         {% set _es = {'ON_TRACK':('#137333','#e6f4ea','On track'),
                       'CLOSE':('#946200','#fef7e0','Close'),
                       'OFF_TRACK':('#b3261e','#fce8e6','Off track'),

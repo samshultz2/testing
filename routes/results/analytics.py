@@ -165,6 +165,7 @@ def _exam_report_json(student, ctx, can_add):
         'readiness': _er_plain(ctx['readiness']), 'jamb_combo': _er_plain(ctx['jamb_combo']),
         'standing': _er_plain(ctx['standing']), 'aspiration': _er_plain(ctx['aspiration']),
         'recommendations': _er_plain(ctx['recommendations']), 'subject_diag': _er_plain(ctx['subject_diag']),
+        'admission_target': _er_plain(ctx.get('admission_target')),
         'junior_sittings': sittings,
         'generated': _date.today().strftime('%d %b %Y'),
         'urls': {'print': url_for('results.student_report', student_id=student.id),
@@ -341,13 +342,20 @@ def student_report(student_id):
         subject_diag = course_subject_diagnosis(student, sid)
     except Exception:
         aspiration = recommendations = subject_diag = None
+    # The admission aggregate for each choice on the profile: target, current, gap.
+    try:
+        from utils import admission_calc
+        admission_target = admission_calc.student_view(student, {}, sid)
+    except Exception:
+        current_app.logger.exception('exam report: admission aggregate failed')
+        admission_target = None
 
     if _wants_json():
         return _exam_report_json(student, dict(
             waec_years=waec_years, neco_years=neco_years, jamb_list=jamb_list, mock_progress=mock_progress,
             prediction=prediction, admission=admission, readiness=readiness, jamb_combo=jamb_combo,
             standing=standing, aspiration=aspiration, recommendations=recommendations,
-            subject_diag=subject_diag, sss3_view=True, exam_level=exam_level,
+            subject_diag=subject_diag, admission_target=admission_target, sss3_view=True, exam_level=exam_level,
             junior_sittings=junior_sittings, missing=missing, exam_year=exam_year), _er_can_add)
     return render_template('results/student_report.html',
         student=student,
@@ -363,6 +371,7 @@ def student_report(student_id):
         aspiration=aspiration,
         recommendations=recommendations,
         subject_diag=subject_diag,
+        admission_target=admission_target,
         sss3_view=True, exam_level=exam_level, junior_sittings=junior_sittings,
         missing=missing, exam_year=exam_year,
         generated=_date.today()

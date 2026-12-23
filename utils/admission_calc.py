@@ -540,6 +540,10 @@ def target(student, university, course, putme=None, jamb=None, session_id=None, 
     out['label_text'] = LABELS[out['label']]
     out['status'] = 'ok'
     out['gap'] = round(agg - c, 2)
+    # the target: the cut-off plus the margin, where "Safe" starts
+    out['target'] = round(c + margin, 2)
+    out['to_target'] = round(agg - out['target'], 2)
+    out['progress'] = round(max(0.0, min(100.0, agg / out['target'] * 100)), 1) if out['target'] > 0 else None
     out['need_putme'] = needed_putme(d, j, op, c)
     out['safe_putme'] = needed_putme(d, j, op, c + margin)
     out['need_jamb'] = needed_jamb(d, pm, op, c)
@@ -620,8 +624,29 @@ def class_rows(students, session_id=None):
             t = target(s, u, c, _scores=(js, olevel_grades(s, session_id)), session_id=session_id)
             row.update(choice=f"{c.name}, {u.abbreviation or u.name}", aggregate=t.get('aggregate'),
                        cutoff=(t.get('cutoff') or {}).get('aggregate'), label=t.get('label'),
+                       target=t.get('target'), to_target=t.get('to_target'), progress=t.get('progress'),
                        need_putme=t.get('need_putme'), putme_max=t['formula']['putme_max'],
                        putme_weight=t['formula']['putme_mult'], reasons=t['reasons'], scale=t['scale'],
                        estimated=(t.get('cutoff') or {}).get('estimated'))
         out.append(row)
     return out
+
+
+def student_view(student, args=None, session_id=None):
+    """One student, for staff: each choice's target aggregate, the student's
+    current aggregate and how far apart they are, with the working."""
+    ensure_presets()
+    args = args or {}
+    scores = (jamb_score(student, session_id), olevel_grades(student, session_id))
+    try:
+        pct = int(args.get('putme')) if args.get('putme') not in (None, '') else None
+    except (TypeError, ValueError):
+        pct = None
+    pct = round(EXPECTED_PUTME * 100) if pct is None else max(0, min(pct, 100))
+    rows = [target(student, u, c, putme_pct=pct, _scores=scores) for u, c in choices(student)]
+    for t, head in zip(rows, ('1st choice', '2nd choice')):
+        t['head'] = head
+    return {'id': student.id, 'name': student.full_name if hasattr(student, 'full_name') else str(student),
+            'jamb': scores[0], 'olevel_source': scores[1][1], 'choices': rows, 'putme_pct': pct,
+            'margin_pct': MARGIN_PCT}
+

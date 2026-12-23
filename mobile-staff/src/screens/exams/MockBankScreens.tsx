@@ -2051,7 +2051,9 @@ export function MockAdmissionTargetsScreen({ navigation }: any) {
           </View>
           {rows.length > 8 ? <Field label="Find a student" icon="search" value={q} onChangeText={setQ} /> : null}
           {list.map((r) => (
-            <View key={r.id} style={[s.card, { paddingVertical: 12 }]}>
+            <Pressable key={r.id} accessibilityRole="button" accessibilityLabel={`${r.name}: open exam report`}
+              onPress={() => navigation.navigate('ExamReport', { id: r.id, tab: 'aspiration' })}
+              style={({ pressed }) => [s.card, { paddingVertical: 12 }, pressed && { opacity: 0.75 }]}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <Text style={{ flex: 1, fontFamily: F.headSemi, color: C.ink, fontSize: 15.5 }}>{r.name}</Text>
                 {r.label ? <Badge text={TINTS[r.label][0]} tint={TINTS[r.label][1]} /> : null}
@@ -2064,8 +2066,13 @@ export function MockAdmissionTargetsScreen({ navigation }: any) {
                   {r.putme_weight ? (r.need_putme == null ? (r.aggregate != null ? ' · PUTME: out of reach' : '') : r.need_putme === 0 ? ' · PUTME: any pass' : ` · PUTME needed ${r.need_putme}/${r.putme_max}`) : ' · no PUTME'}
                 </Text>
               ) : null}
+              {r.target != null && r.aggregate != null ? (
+                <Text style={{ color: r.to_target >= 0 ? C.good : C.bad, fontSize: 13, fontWeight: '700', marginTop: 4 }}>
+                  Target {r.target} · {r.to_target >= 0 ? `+${r.to_target} above` : `${Math.abs(r.to_target)} below`}
+                </Text>
+              ) : null}
               {(r.reasons || []).map((w: string) => <Text key={w} style={{ color: C.bad, fontSize: 12.5, marginTop: 4 }}>{w}</Text>)}
-            </View>
+            </Pressable>
           ))}
           {!list.length ? <Text style={{ color: C.muted }}>No students to show.</Text> : null}
         </>

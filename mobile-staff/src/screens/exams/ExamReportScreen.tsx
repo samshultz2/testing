@@ -111,7 +111,7 @@ function reportHtml(d: any) {
 export function ExamReportScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || `/results/student/${route.params?.id}/report`);
   const d = p.data;
-  const [tab, setTab] = useState('');
+  const [tab, setTab] = useState<string>(route.params?.tab || '');
   useEffect(() => { if (d?.student?.name) navigation.setOptions({ title: d.student.name }); }, [d?.student?.name]);
 
   const print = async () => {
@@ -330,6 +330,7 @@ export function ExamReportScreen({ navigation, route }: any) {
             const pct = asp.target && asp.projected != null ? Math.min(100, Math.round((asp.projected / asp.target) * 100)) : null;
             return (
               <>
+                <AdmissionAggregates at={d.admission_target} />
                 <View style={[s.card, { borderLeftWidth: 4, borderLeftColor: tbd(col) }]}>
                   <Text style={{ fontFamily: F.head, fontSize: 18, color: tfg(col) }}>{asp.status_label || lab}</Text>
                   <Text style={{ color: C.ink, marginTop: 2 }}>{[asp.course, asp.university, asp.department].filter(Boolean).join(' · ')}</Text>
@@ -429,3 +430,58 @@ export function ExamReportScreen({ navigation, route }: any) {
     }}</PageView>
   );
 }
+
+const AGG_COL: Record<string, string> = { safe: '#137333', borderline: '#946200', risky: '#b3261e' };
+const g = (x: number) => String(Math.round(x * 100) / 100);
+
+/** Each choice on the student's profile: current aggregate, the target
+ *  (cut-off + margin, where "Safe" starts) and the gap, with each
+ *  institution's own formula. */
+function AdmissionAggregates({ at }: { at: any }) {
+  if (!at || !at.choices?.length) return null;
+  const src = at.jamb ? `JAMB used: ${at.jamb.score} (${String(at.jamb.label).replace(/[Yy]our /g, '')})` : 'No JAMB score yet';
+  const ol = ({ actual: 'WAEC results', mock: 'latest Mock WAEC' } as any)[at.olevel_source] || 'no grades yet';
+  return (
+    <>
+      <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>
+        Admission aggregate, with each institution's own formula. {src} · O'level: {ol}{at.choices.some((t: any) => t.formula?.putme_mult) ? ` · PUTME: ${at.putme_pct}% expected` : ''}.
+      </Text>
+      {at.choices.map((t: any) => {
+        const col = AGG_COL[t.label] || '#5f6368';
+        const f = t.formula || {};
+        return (
+          <View key={`${t.university_id}-${t.course_id}`} style={[s.card, { borderLeftWidth: 4, borderLeftColor: tbd(col) }]}>
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <Text style={{ flex: 1, fontFamily: F.headSemi, color: C.ink }}>{t.head}: {t.course} · {t.abbreviation || t.university}</Text>
+              {t.label ? <Text style={{ color: tfg(col), fontWeight: '700' }}>{t.label_text}</Text> : null}
+            </View>
+            {t.status === 'ok' ? (
+              <>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8, gap: 16 }}>
+                  {[[g(t.aggregate), 'Current'], [g(t.target), 'Target (safe)'],
+                    [`${t.to_target >= 0 ? '+' : ''}${g(t.to_target)}`, t.to_target >= 0 ? 'Above target' : 'Below target'],
+                    [g(t.cutoff.aggregate), `Cut-off${t.cutoff.estimated ? ' (est.)' : ''}${t.scale !== 100 ? ` · of ${g(t.scale)}` : ''}`]].map(([v, l], i) => (
+                    <View key={l}>
+                      <Text style={{ fontFamily: F.head, fontSize: 20, color: i === 2 ? tfg(t.to_target >= 0 ? '#137333' : '#b3261e') : C.ink }}>{v}</Text>
+                      <Text style={{ color: C.muted, fontSize: 11.5 }}>{l}</Text>
+                    </View>
+                  ))}
+                </View>
+                <View style={{ height: 8, backgroundColor: tbg('#eef2f7'), borderRadius: 99, marginTop: 8, overflow: 'hidden' }}>
+                  <View style={{ width: `${t.progress || 0}%`, height: '100%', backgroundColor: tbg(col), borderRadius: 99 }} />
+                </View>
+                <Text style={{ color: C.ink, fontSize: 12.5, marginTop: 6 }}>
+                  {t.to_target >= 0 ? 'At or above the target.' : `To reach the target: ${f.putme_mult ? (t.safe_putme == null ? "PUTME alone can't close it; " : t.safe_putme ? `PUTME ${t.safe_putme}/${f.putme_max}, or ` : '') : ''}${t.safe_jamb == null ? "JAMB alone can't close it." : `JAMB ${t.safe_jamb}${t.jamb_used != null && t.safe_jamb > t.jamb_used ? ` (+${t.safe_jamb - t.jamb_used})` : ''}.`}`}
+                </Text>
+                <Text style={{ color: C.muted, fontSize: 11.5, marginTop: 2 }}>{f.text}{f.confirmed ? '' : ' · formula not yet confirmed'}</Text>
+              </>
+            ) : t.status === 'no_jamb' ? <Text style={{ color: C.muted, marginTop: 6 }}>No JAMB score yet, so no current aggregate.</Text>
+              : <Text style={{ color: C.ink, marginTop: 6 }}>Current aggregate {g(t.aggregate)}. No cut-off for this course yet, so no target.</Text>}
+            {(t.reasons || []).map((r: string) => <Text key={r} style={{ color: tfg('#b3261e'), fontSize: 12, marginTop: 4 }}>⚠ {r}</Text>)}
+          </View>
+        );
+      })}
+    </>
+  );
+}
+

@@ -233,3 +233,19 @@ def test_delsu_and_old_presets_move_but_admin_edits_stay(app, aspirant):
         assert g.jamb_mult is None and g.jamb_weight == 60
         t = ac.target(st, db.session.get(University, lag), med, putme=50)
         assert t['aggregate'] == 42 + 20 and t['formula']['summary'] == 'JAMB 60% + PUTME 40%'
+
+
+
+def test_exam_report_aspiration_shows_target_current_aggregate_and_gap(app, auth_client, aspirant):
+    sid = aspirant['sid']
+    page = auth_client.get('/results/student/%d/report' % sid).get_data(as_text=True)
+    assert 'Current aggregate' in page and 'Target (safe)' in page and 'Below the target' in page
+    assert '1st choice: Medicine' in page and '2nd choice: Medicine' in page
+
+
+def test_staff_app_exam_report_has_the_admission_aggregate(app, client, aspirant, school):
+    from tests.test_api_v1_staff_site import _hdr
+    r = client.get('/api/v1/staff/site/results/student/%d/report' % aspirant['sid'], headers=_hdr(client, 'sapp_admin'))
+    assert r.status_code == 200, r.get_data(as_text=True)[:300]
+    t = r.get_json()['admission_target']['choices'][0]     # UNILAG at 60% PUTME: 35 + 18 + 17.2 = 70.2; target 78
+    assert t['aggregate'] == pytest.approx(70.2) and t['target'] == 78.0 and t['to_target'] == pytest.approx(-7.8)
