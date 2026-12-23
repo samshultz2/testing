@@ -326,4 +326,13 @@
 </div>
 {% endblock %}
 
-{% block extra_js %}{% include "mock_jamb/_mathjax.html" %}{{ qfig_js() }}{{ subject_picker_assets() }}{% endblock %}
+{% block extra_js %}{% include "mock_jamb/_mathjax.html" %}{{ qfig_js() }}{{ subject_picker_assets() }}
+<script src="{{ url_for('static', filename='js/pic_marker.js') }}" nonce="{{ csp_nonce }}"></script>
+<script nonce="{{ csp_nonce }}">
+(function () {
+  // "Add a picture or diagram" under the question / explanation: put where the cursor is
+  var up = PicMarker.siteUpload({{ url_for('mock_jamb.bank_picture')|tojson }});
+  function go() { document.querySelectorAll('textarea[name=question_text], textarea[name=explanation], textarea[name=answer_text]').forEach(function (t) { PicMarker.attach(t, up); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>{% endblock %}

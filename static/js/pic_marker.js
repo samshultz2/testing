@@ -40,12 +40,30 @@
     field.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
-  /** Put the picture in part ``label`` ('a', 'b' …), or where the cursor was
-   *  (at the end when there was none). */
-  function put(field, url, label) {
+  // Where the cursor is in the visual editor, as a place in the saved text:
+  // drop a marker at the remembered cursor, read the text, take it out again.
+  function visualCaret(field) {
+    var ed = field.mrEditor, r = field._pmRange || ed._mrRange;
+    if (!ed || !window.MathRich || !r || !ed.contains(r.startContainer)) return -1;
+    var tok = '\uE000pm\uE000', t = document.createTextNode(tok), rr = r.cloneRange();
+    rr.collapse(true);
+    try { rr.insertNode(t); } catch (e) { return -1; }
+    var s = window.MathRich.serialize(field);
+    t.parentNode.removeChild(t);
+    return s.indexOf(tok);
+  }
+  // The cursor's place in the text (-1 when the box was never clicked).
+  function caretAt(field) {
+    if (field.mrEditor) return visualCaret(field);
+    return typeof field._pmCaret === 'number' ? field._pmCaret : -1;
+  }
+
+  /** Put the picture in part ``label`` ('a', 'b' …), else at ``at`` (where
+   *  the cursor was), else at the end. */
+  function put(field, url, label, at) {
     var mark = '[img: ' + url + ']', v = value(field);
     if (label) return setValue(field, inPart(v, label, mark));
-    var at = !field.mrEditor && typeof field._pmCaret === 'number' ? Math.min(field._pmCaret, v.length) : v.length;
+    at = typeof at === 'number' && at >= 0 ? Math.min(at, v.length) : v.length;
     var before = v.slice(0, at), after = v.slice(at);
     setValue(field, before + (before && !/\n$/.test(before) ? '\n' : '') + mark + (after && !/^\n/.test(after) ? '\n' : '') + after);
   }
@@ -65,13 +83,24 @@
     btn.textContent = '\uD83D\uDDBC\uFE0F Add a picture or diagram';
     var note = document.createElement('small');
     note.style.cssText = 'opacity:.75';
-    note.textContent = 'For answers in parts, you choose (a), (b)… It shows where its [img: …] line sits.';
+    note.textContent = 'Tap where the picture should go first, then add it. Its [img: …] line shows where it sits.';
     ['keyup', 'click', 'select', 'blur'].forEach(function (e) { field.addEventListener(e, function () { field._pmCaret = field.selectionStart; }); });
+    // the visual editor: remember the cursor whenever it moves inside the box
+    document.addEventListener('selectionchange', function () {
+      var ed = field.mrEditor, sel = window.getSelection();
+      if (!ed || !sel || !sel.rangeCount) return;
+      var r = sel.getRangeAt(0), n = r.startContainer;
+      if (!ed.contains(n) || (n.nodeType === 1 ? n : n.parentNode).closest('.mr-chip')) return;
+      field._pmRange = r.cloneRange();
+    });
+    var caret = -1;
     var choose = document.createElement('div');
     choose.style.cssText = 'display:none;width:100%;gap:6px;flex-wrap:wrap;align-items:center';
     function ask(url) {
+      // the cursor was placed in the box: the picture goes exactly there
+      if (caret >= 0) { put(field, url, '', caret); note.textContent = 'Picture added where the cursor was. Save to keep it.'; return; }
       var ps = parts(value(field));
-      if (!ps.length) { put(field, url); note.textContent = 'Picture added. Save to keep it.'; return; }
+      if (!ps.length) { put(field, url); note.textContent = 'Picture added at the end. Save to keep it.'; return; }
       choose.innerHTML = '';
       var lab = document.createElement('span'); lab.textContent = 'Put the picture in:'; lab.style.fontWeight = '600'; choose.appendChild(lab);
       ps.map(function (p) { return ['(' + p.label + ')', p.label]; }).concat([['At the end', '']]).forEach(function (x) {
@@ -86,7 +115,9 @@
       choose.style.display = 'flex';
       note.textContent = 'Which part is this picture for?';
     }
-    btn.addEventListener('click', function () { input.click(); });
+    // read the cursor now: choosing a file takes the focus away
+    btn.addEventListener('pointerdown', function () { caret = caretAt(field); });
+    btn.addEventListener('click', function () { if (caret < 0) caret = caretAt(field); input.click(); });
     input.addEventListener('change', function () {
       var f = input.files && input.files[0];
       input.value = '';

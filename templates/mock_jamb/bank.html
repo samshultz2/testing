@@ -1422,7 +1422,7 @@
 <script nonce="{{ csp_nonce }}">
 (function () {
   var up = PicMarker.siteUpload({{ url_for('mock_jamb.bank_picture')|tojson }});
-  function go() { document.querySelectorAll('textarea[name=explanation], textarea[name=answer_text]').forEach(function (t) { PicMarker.attach(t, up); }); }
+  function go() { document.querySelectorAll('textarea[name=question_text], textarea[name=explanation], textarea[name=answer_text]').forEach(function (t) { PicMarker.attach(t, up); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>{% endblock %}
