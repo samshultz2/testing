@@ -329,6 +329,14 @@ def _handle_bank_calc_explain(job, **params):
     return run_job(job, **params)
 
 
+@register('calc_explain_follow')
+def _handle_calc_explain_follow(job, **params):
+    """Put new explanations of calculation questions into the calculation
+    layout (see utils.calc_explain.follow_up)."""
+    from utils.calc_explain import run_follow
+    return run_follow(job, **params)
+
+
 @register('bank_harvest')
 def _handle_bank_harvest(job, **_):
     """Download questions from myschool.ng in the background (see

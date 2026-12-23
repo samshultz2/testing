@@ -5359,6 +5359,7 @@ def _accept_ai_answer(q):
     wrote, why = answer_ai.accept(q, pick, subject.name if subject else '', q.exam_body or 'JAMB')
     n = study_work.resolve_reports(q.id, 'fixed', by=_sess.get('user_id'))
     db.session.commit()
+    answer_ai._calc_follow([q])      # calculation questions: the calculation layout, in the background
     from utils.mock_running import remark
     remark(q)
     from utils.audit import log_action
@@ -5408,6 +5409,7 @@ def bank_reports_accept_ai():
             study_work.resolve_reports(q.id, 'fixed', by=_sess.get('user_id'))
             accepted.append({'id': q.id, 'answer': p, 'old': old, 'solution': wrote, 'why': why})
     db.session.commit()
+    answer_ai._calc_follow([q for items in by_subject.values() for q, _p, _o in items])
     from utils.mock_running import remark
     for sid, items in by_subject.items():
         for q, _p, _old in items:

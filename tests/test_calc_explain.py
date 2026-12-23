@@ -305,3 +305,60 @@ def test_lost_replies_are_retried_once_and_counted_by_reason(app, monkeypatch):
         assert st['stage'] == 'done' and st['failed'] == 1 and st['why'] == {'cut_off': 1}
         assert 'cut off: 1' in st['message'] and 'second try' in st['message']
         assert st['rewritten'] == 2            # unchecked, and teacher on its second go
+
+
+def test_new_explanations_of_calculations_follow_the_calculation_layout(app, monkeypatch):
+    """The normal answer check (when it agrees), accepting a key on a reported /
+    "AI unsure" question, and a student's "Why is that the answer?" queue the
+    calculation layout for calculation subjects; the follow-up rewrites only
+    calculations that are still unreported and not "AI unsure"."""
+    import anthropic
+    from models import db, MockJAMBQuestion, Subject
+    from utils import answer_ai, calc_explain, jobs, study_work
+    sid, rows = _seed(app)
+    queue = []
+    monkeypatch.setattr(jobs, 'enqueue', lambda kind, params=None, **kw: queue.append((kind, params)))
+    monkeypatch.setattr(jobs, 'async_enabled', lambda app=None: True)
+    monkeypatch.setattr(answer_ai, 'config', lambda: (True, {'key': 'k', 'model': 'm'}))
+    with app.app_context():
+        # 1. the answer check agrees with the key: queued (with solutions on only)
+        qs = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_([rows['calc'], rows['unchecked']])).all()
+        monkeypatch.setattr(answer_ai, 'ask', lambda questions, *a, **k: {
+            q.id: {'answer': q.correct_option, 'confident': True, 'solution': 'Step 1: v = u + at.'} for q in questions})
+        answer_ai.check(qs, 'Physics', solutions=False)
+        assert queue == []
+        answer_ai.check(qs, 'Physics', solutions=True)
+        db.session.commit()
+        assert queue and queue[-1][0] == 'calc_explain_follow'
+        assert set(queue[-1][1]['ids']) == {rows['calc'], rows['unchecked']}
+        queue.clear()
+        # not a calculation subject: nothing queued
+        other = Subject(name='Biology ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(other); db.session.flush()
+        bq = _q(other.id, 'Which organ pumps blood?'); db.session.add(bq); db.session.commit()
+        answer_ai.check([bq], 'Biology', solutions=True)
+        assert queue == []
+        # 2. a student's "Why is that the answer?"
+        q = db.session.get(MockJAMBQuestion, rows['teacher'])
+        q.explanation = None; db.session.commit()
+        monkeypatch.setattr(study_work, 'ai_on', lambda: True)
+        monkeypatch.setattr(study_work, '_ai_cfg', lambda: {'key': 'k', 'model': 'm'})
+        import utils.ai_tag_params as atp
+        monkeypatch.setattr(atp, 'create', lambda *a, **k: NS(content=[NS(text=json.dumps(
+            {'needs_text': False, 'key_ok': True, 'answer': q.correct_option, 'explanation': 'v = u + at gives 13 m/s.'}))]))
+        monkeypatch.setattr(anthropic, 'Anthropic', lambda **kw: NS())
+        assert study_work.explain(q).get('html')
+        assert queue == [('calc_explain_follow', {'ids': [rows['teacher']]})]
+        # 3. the follow-up job: calculations rewritten, reported ones left alone
+        kinds = {rows['calc']: 'calc', rows['notcalc']: 'notcalc', rows['reported']: 'calc'}
+        monkeypatch.setattr(calc_explain, '_ask_one', lambda cfg, params, why=None: {
+            'id': int(json.loads(params['messages'][0]['content'][-1]['text'].split('\n', 1)[1])['id']),
+            **_reply(kinds[int(json.loads(params['messages'][0]['content'][-1]['text'].split('\n', 1)[1])['id'])])})
+        out = calc_explain.run_follow(None, ids=[rows['calc'], rows['notcalc'], rows['reported']])
+        assert out['rewritten'] == 1 and out['not_calc'] == 1
+        assert calc_explain.MARK in db.session.get(MockJAMBQuestion, rows['calc']).explanation
+        assert calc_explain.MARK not in (db.session.get(MockJAMBQuestion, rows['reported']).explanation or '')
+        # already in the layout: not queued again
+        queue.clear()
+        calc_explain.follow_up([db.session.get(MockJAMBQuestion, rows['calc'])])
+        assert queue == []

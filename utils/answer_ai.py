@@ -210,6 +210,7 @@ def settle(questions, got, again, second, second_ran, solutions, replace_staff, 
     careful reply and ``second_ran`` the ids it ran for. Fills ``res``."""
     from models import db, local_now
     now = local_now()
+    agreed = []
     for q in questions:
         key = key_of(q)
         r = got.get(q.id)
@@ -247,6 +248,8 @@ def settle(questions, got, again, second, second_ran, solutions, replace_staff, 
                 wrote = True
                 res['solutions'] += 1
             res['agree'].append({'id': q.id, 'solution': wrote})
+            if solutions:
+                agreed.append(q)
         elif not r['confident']:
             # a different answer it isn't sure of: worth a look, flagged as unsure
             q.ai_answer_check = 'differ'
@@ -259,7 +262,21 @@ def settle(questions, got, again, second, second_ran, solutions, replace_staff, 
                     + (r.get('solution') or '')[:400])
             res['differ'].append({'id': q.id, 'ai': r['answer'], 'key': key, 'sure': True})
     db.session.flush()
+    _calc_follow(agreed)
     return res
+
+
+def _calc_follow(questions):
+    """Calculation questions get their explanation in the calculation layout
+    (utils.calc_explain), written in the background after this."""
+    if not questions:
+        return
+    try:
+        from utils import calc_explain
+        calc_explain.follow_up(questions)
+    except Exception as exc:
+        import logging
+        logging.getLogger(__name__).warning('calc follow-up not queued: %s', type(exc).__name__)
 
 
 def check(questions, subject, body='JAMB', solutions=False, replace_staff=False):
@@ -364,4 +381,4 @@ def accept_many(pairs, subject_name, body='JAMB'):
             out[q.id] = (True, '')
         else:
             out[q.id] = (False, "the AI didn't land on the same answer this time, so no solution was written")
-    return out
+    return out     # the caller closes the reports, commits, then calls _calc_follow

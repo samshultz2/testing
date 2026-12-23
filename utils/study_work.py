@@ -639,4 +639,6 @@ def explain(question, student=None, today=None):
     question.explanation = obj['explanation'].strip()[:3000]
     question.explanation_source = 'ai'
     db.session.commit()
+    from utils.answer_ai import _calc_follow
+    _calc_follow([question])        # calculation questions: rewritten in the calculation layout
     return {'html': str(question_html(question.explanation)), 'ai': True}

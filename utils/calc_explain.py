@@ -645,3 +645,91 @@ def summary(st):
         detail = ', '.join(f"{names.get(k, k)}: {v}" for k, v in sorted(why.items()) if v)
         bits.append(f"{st['failed']} didn't come back even after a second try{f' ({detail})' if detail else ''}")
     return 'Done: ' + ', '.join(bits) + '.'
+
+
+# ---- follow-up: new explanations in the calculation layout ---------------------
+# The normal answer check, accepting a key on a reported / "AI unsure" question,
+# and a student's "Why is that the answer?" still write a quick explanation
+# first; for questions in a calculation subject this then rewrites it in the
+# calculation layout in the background (one job, no run card, nothing on the
+# bank page's own rewrite run). Questions found not to be calculations keep the
+# quick explanation.
+FOLLOW_MAX = 200
+
+
+def follow_up(questions):
+    """Queue the calculation layout for these questions (needs the background worker)."""
+    from models import db, Subject
+    from utils import jobs
+    if not questions or not jobs.async_enabled():
+        return 0
+    subs = {s.id: s for s in Subject.query.filter(
+        Subject.id.in_({q.subject_id for q in questions} or {-1})).all()}
+    skip = {}
+    ids = []
+    for q in questions:
+        if not subject_ok(subs.get(q.subject_id)) or MARK in (q.explanation or ''):
+            continue
+        if q.question_type == 'theory' or (q.section or '') == 'novel' or not (q.correct_option or '').strip():
+            continue
+        if q.subject_id not in skip:
+            skip[q.subject_id] = not_calc_ids(q.subject_id) | unreached_ids(q.subject_id)
+        if q.id in skip[q.subject_id]:
+            continue
+        ids.append(q.id)
+    if not ids:
+        return 0
+    db.session.flush()
+    for k in range(0, len(ids), FOLLOW_MAX):
+        jobs.enqueue('calc_explain_follow', {'ids': ids[k:k + FOLLOW_MAX]})
+    return len(ids)
+
+
+def run_follow(job=None, ids=(), **_):
+    """The follow-up job: each question straight to Claude (a few at a time),
+    saved as it comes back; the ones lost get one more go."""
+    from concurrent.futures import ThreadPoolExecutor
+    from models import db, MockJAMBQuestion, Subject
+    from utils import answer_ai
+    from utils.answer_ai_batch import _body
+    ok, cfg = answer_ai.config()
+    if not ok:
+        return {'phase': 'done', 'rewritten': 0, 'message': cfg}
+    rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(list(ids) or [-1])).all()
+    res = {'rewritten': 0, 'not_calc': 0, 'unreached': 0, 'left': 0, 'failed': 0}
+    by_sub = {}
+    for q in rows:
+        by_sub.setdefault(q.subject_id, []).append(q)
+    for sid, qs in by_sub.items():
+        subject = db.session.get(Subject, sid)
+        allowed = set(eligible_ids(sid, only=[q.id for q in qs]))      # still not reported / "AI unsure"
+        send = [q for q in qs if q.id in allowed and MARK not in (q.explanation or '')]
+        if not send:
+            continue
+        reqs = {int(r['custom_id'][1:]): r['params'] for r in build_requests(send, subject.name, _body(send), cfg['model'])}
+        by_id = {q.id: q for q in send}
+        todo = list(reqs)
+        for rnd in (0, 1):
+            with ThreadPoolExecutor(max_workers=_QUICK_WORKERS) as pool:
+                replies = dict(zip(todo, pool.map(lambda i: _safe_ask(cfg, reqs[i]), todo)))
+            retry = []
+            for qid in todo:
+                lost = []
+                r = replies.get(qid)
+                apply([by_id[qid]], {qid: r} if r else {}, res, lost if rnd == 0 else None)
+                if lost:
+                    retry.append(qid)
+                    res['failed' if not r else 'left'] -= 1
+            db.session.commit()
+            if not retry:
+                break
+            todo = retry
+    return {'phase': 'done', **res}
+
+
+def _safe_ask(cfg, params):
+    try:
+        return _ask_one(cfg, params)
+    except Exception as exc:
+        logging.getLogger(__name__).warning('calc explanation follow-up failed: %s', type(exc).__name__)
+        return None
