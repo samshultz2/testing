@@ -143,6 +143,14 @@ function Why({ q }: { q: any }) {
   );
 }
 
+/** A theory question's model answer, drawn like the website and the student
+ *  app: bold labels, bullet lists and maths (the AI writes it that way). */
+function ModelAnswer({ text, flat }: { text: string; flat: string }) {
+  const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  if (!canDrawMaths()) return <Text style={{ color: C.slate, lineHeight: 20, marginTop: 4 }}>{plain(text)}</Text>;
+  return <MathList items={[{ id: 0, num: '', html: esc(String(text)).replace(/\r/g, '').replace(/\n/g, '<br>'), options: [] }]} flat={flat} />;
+}
+
 /** The AI answer check's verdict on a question, as a small badge. */
 function aiBadge(v?: { v: string; ai?: string }) {
   if (!v) return undefined;
@@ -162,7 +170,12 @@ function QSheet({ q, onClose, onEdit, onDelete, extra }: { q: any; onClose: () =
       {q ? (
         <>
           <Text style={{ color: C.ink, fontSize: 15, lineHeight: 21, marginBottom: 10 }}>{plain(q.question_text)}</Text>
-          {q.question_type === 'theory' ? <Text style={{ color: C.slate }}>Model answer: {plain(q.answer_text) || '—'}</Text> : opts(q).map((o) => (
+          {q.question_type === 'theory' ? (
+            <View style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 10, padding: 10 }}>
+              <Text style={{ color: C.brand, fontWeight: '800', marginBottom: 4 }}>Model answer{q.answer_source === 'ai' ? ' · by AI' : ''}</Text>
+              {q.answer_text ? <ModelAnswer text={q.answer_text} flat={tbg('#f8fafc')} /> : <Text style={{ color: C.muted }}>None saved yet.</Text>}
+            </View>
+          ) : opts(q).map((o) => (
             <View key={o.L} style={{ flexDirection: 'row', paddingVertical: 4 }}>
               <Text style={{ width: 22, fontWeight: '800', color: tfg(o.ok ? C.good : C.muted) }}>{o.L}</Text>
               <Text style={{ flex: 1, color: tfg(o.ok ? C.good : C.ink), fontWeight: o.ok ? '700' : '400' }}>{plain(o.html)}</Text>
@@ -837,10 +850,12 @@ export function MockBankScreen({ navigation, route }: any) {
             <QBody x={x} theory={theory} />
             {theory ? (
               x.answer_text ? (
-                <Pressable onPress={() => setOpenWhy({ ...openWhy, [x.id]: !openWhy[x.id] })} style={{ marginTop: 8 }}>
-                  <Text style={{ color: C.brand, fontWeight: '700' }}>{openWhy[x.id] ? '▾' : '▸'} Model answer</Text>
-                  {openWhy[x.id] ? <Text style={{ color: C.slate, lineHeight: 20, marginTop: 4 }}>{plain(x.answer_text)}</Text> : null}
-                </Pressable>
+                <View style={{ marginTop: 8 }}>
+                  <Pressable onPress={() => setOpenWhy({ ...openWhy, [x.id]: !openWhy[x.id] })} hitSlop={6}>
+                    <Text style={{ color: C.brand, fontWeight: '700' }}>{openWhy[x.id] ? '▾' : '▸'} Model answer{x.answer_source === 'ai' ? <Text style={{ color: C.muted, fontWeight: '400' }}> · by AI</Text> : null}</Text>
+                  </Pressable>
+                  {openWhy[x.id] ? <View style={{ backgroundColor: tbg('#f8fafc'), borderRadius: 10, padding: 10, marginTop: 6 }}><ModelAnswer text={x.answer_text} flat={tbg('#f8fafc')} /></View> : null}
+                </View>
               ) : <Text style={{ color: C.muted, marginTop: 8, fontStyle: 'italic' }}>No model answer saved.</Text>
             ) : x.explanation ? (
               openWhy[x.id] ? <Pressable onPress={() => setOpenWhy({ ...openWhy, [x.id]: false })}><Why q={x} /></Pressable> : (
