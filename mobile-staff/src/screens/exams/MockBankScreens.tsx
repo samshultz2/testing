@@ -561,7 +561,7 @@ function TheoryCard({ d, notify }: { d: any; notify: (k: any, m: string) => void
                   <Text style={{ fontFamily: F.semi, color: C.ink, marginBottom: 6 }}>Which questions?</Text>
                   {([['missing', 'Only those without a model answer'], ['ai', "Also redo the AI's answers"], ['all', "Replace all, teachers' and imported too"]] as const).map(([v, t]) => (
                     <Pressable key={v} onPress={() => setMode(v)} accessibilityRole="radio" accessibilityState={{ checked: mode === v }}
-                      style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, paddingHorizontal: 10, marginBottom: 6, borderRadius: 12, borderWidth: 1.5, borderColor: mode === v ? C.brand : C.line, backgroundColor: mode === v ? C.bg : '#fff' }}>
+                      style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, paddingHorizontal: 10, marginBottom: 6, borderRadius: 12, borderWidth: 1.5, borderColor: mode === v ? C.brand : C.line, backgroundColor: tbg(mode === v ? '#eef2ff' : '#fff') }}>
                       <Icon name={mode === v ? 'radio-button-on' : 'radio-button-off'} size={18} color={mode === v ? C.brand : C.faint} />
                       <Text style={{ flex: 1, marginLeft: 8, color: C.ink }}>{t}</Text>
                       <Text style={{ color: C.muted, fontSize: 12.5 }}>{counts[v] || 0}</Text>
