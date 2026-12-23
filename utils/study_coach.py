@@ -150,11 +150,40 @@ def _fact_cards(subject_id, topic, body):
         if not terms or len(text) > 400:
             continue
         term = terms[0]
+        if not _usable_fact(text, term):
+            continue
         front = text.replace('**' + term + '**', '[b]_____[/b]', 1).replace('**', '')
         back = re.sub(r"\*\*([^*]+)\*\*", r"[b]\1[/b]", text)
         key = hashlib.sha1(('%s|%s|%s' % (subject_id, topic, text)).encode('utf-8')).hexdigest()
         out.append({'key': key, 'front': front, 'back': back, 'answer': term})
     return out
+
+
+_LABEL = re.compile(r"^\s*(?:Q(?:uestion)?|Ans(?:wer)?|Examples?|E\.?g|Note|Tip|Hint|Step|Solution|Exercise|"
+                    r"Practice|Options?|Key|Remember|Rule)\b\s*\d*\s*[:.)\-]?", re.I)
+
+
+def _usable_fact(text, term):
+    """Only real facts make cards: not a note's practice questions ("Q18: ...
+    Options: ..."), their answer lines ("Answer: infallible (C)"), labels in
+    bold ("Q18:", "Example:"), or lines where the blank would be the whole thing."""
+    plain = re.sub(r"\*\*", '', text).strip()
+    t = term.strip()
+    if re.search(r"\bOptions?\s*:", plain, re.I) or '___' in plain or re.search(r"\([A-E]\)", plain):
+        return False                                   # a question, or an answer by its letter
+    if t.endswith(':') or _LABEL.match(t) or _LABEL.match(plain):
+        return False                                   # a label, or a Q / Answer / Example line
+    rest = plain.replace(t, ' ', 1)
+    return len(re.findall(r"[A-Za-z0-9]+", rest)) >= 2   # some sentence left to give a clue
+
+
+def _fact_ok(c):
+    """A saved fact card still passes (cards made before the check get dropped)."""
+    if c.kind != 'fact':
+        return True
+    text = re.sub(r"\[b\](.*?)\[/b\]", r"**\1**", c.back or '')
+    terms = re.findall(r"\*\*([^*]+)\*\*", text)
+    return not terms or _usable_fact(text, terms[0])
 
 
 def _shows_why(q):
@@ -265,7 +294,15 @@ def deck(student, subject_id=None, today=None, make_new=True):
     keep = _focus_ids(student)
     if keep is not None:                        # until JAMB is over: JAMB subjects only
         q = q.filter(StudyCard.subject_id.in_(keep or [-1]))
-    return q.order_by(StudyCard.box, StudyCard.due, StudyCard.id).limit(DECK_MAX).all()
+    cards = q.order_by(StudyCard.box, StudyCard.due, StudyCard.id).limit(DECK_MAX).all()
+    bad = [c for c in cards if not _fact_ok(c)]
+    if bad:                                     # practice-question / answer lines from notes: not facts
+        from models import db
+        for c in bad:
+            db.session.delete(c)
+        db.session.commit()
+        cards = [c for c in cards if c not in bad]
+    return cards
 
 
 def _focus_ids(student):

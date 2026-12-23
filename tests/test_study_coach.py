@@ -283,3 +283,35 @@ def test_notes_can_be_opened_again_while_answering(app, stu):
     assert 'sxNotesTg' not in quiz and 'monohybrid' not in quiz
     other = c.get('/exam/mock-jamb/study/%d/go?mode=practice&topic=Ecology&n=5' % sid).get_data(as_text=True)
     assert 'sxNotesTg' not in other
+
+
+def test_note_practice_questions_and_answers_are_not_flashcards(app):
+    """A note's worked examples ("Q18: ... Options: ...", "Answer: x (C)") made
+    cards that were all blank or blanked the label; only real facts make cards,
+    and cards already made from such lines are dropped from the deck."""
+    import uuid
+    from datetime import date
+    from models import db, Student, StudyCard
+    body = ('- **Q18:** "Nobody is ______." Options: incorrigible, imperfect, infallible.\n'
+            '- **Answer: infallible (C)**\n'
+            '- Answer: **obliterate** (C)\n'
+            '- **Example:** the cat sat on the mat\n'
+            '- **Infallible** means incapable of making mistakes.\n')
+    from utils import study_coach as sc
+    fronts = [f['front'] for f in sc._fact_cards(1, 'Cloze passage', body)]
+    assert fronts == ['[b]_____[/b] means incapable of making mistakes.']
+    with app.app_context():
+        st = Student(student_id='FC' + uuid.uuid4().hex[:6], first_name='Fay', surname='Card', gender='Female')
+        db.session.add(st); db.session.flush()
+        today = date.today()
+        old = StudyCard(student_id=st.id, kind='fact', source='note', fact_key=uuid.uuid4().hex, box=0, due=today,
+                        front='[b]_____[/b]', back='[b]Answer: infallible (C)[/b]')
+        good = StudyCard(student_id=st.id, kind='fact', source='note', fact_key=uuid.uuid4().hex, box=0, due=today,
+                         front='[b]_____[/b] means incapable of making mistakes.',
+                         back='[b]Infallible[/b] means incapable of making mistakes.')
+        db.session.add_all([old, good]); db.session.commit()
+        oid, gid = old.id, good.id
+        ids = [c.id for c in sc.deck(db.session.get(Student, st.id), today=today, make_new=False)]
+        assert gid in ids and oid not in ids and db.session.get(StudyCard, oid) is None
+        StudyCard.query.filter_by(student_id=st.id).delete()
+        db.session.delete(db.session.get(Student, st.id)); db.session.commit()
