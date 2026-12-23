@@ -1,0 +1,66 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Questions you reported · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.portal-wrap{max-width:860px}
+.rp{background:#fff;border-radius:18px;padding:1rem 1.05rem;margin-top:.8rem;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06)}
+.rp-meta{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.55rem;font-size:.74rem}
+.rp-meta .s{font-weight:800;border-radius:999px;padding:.18rem .6rem}
+.rp-meta .s.fixed{background:#dcfce7;color:#166534}.rp-meta .s.open{background:#fef3c7;color:#92400e}.rp-meta .s.dismissed{background:#e0e7ff;color:#3730a3}
+.rp-meta .new{font-weight:800;color:#fff;background:#16a34a;border-radius:999px;padding:.12rem .5rem}
+.rp-meta .m{color:#64748b;font-weight:600}
+.rp-q{font-size:.98rem;line-height:1.6;color:#0f172a;overflow-wrap:anywhere}
+.rp-q img,.rp img{display:block;max-width:100%;max-height:240px;border-radius:10px;margin-top:.4rem}
+.rp-psg{background:#f8fafc;border-radius:10px;padding:.5rem .7rem;font-size:.88rem;margin-bottom:.5rem;max-height:220px;overflow:auto}
+.rp-opts{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.35rem}
+.rp-opts li{display:flex;gap:.55rem;align-items:flex-start;border:1px solid #e2e8f0;border-radius:10px;padding:.45rem .6rem;font-size:.93rem}
+.rp-opts li b{flex:none;width:24px;height:24px;border-radius:50%;background:#f1f5f9;color:#475569;display:flex;align-items:center;justify-content:center;font-size:.78rem}
+.rp-opts li.ok{border-color:#86efac;background:#f0fdf4;color:#14532d}.rp-opts li.ok b{background:#16a34a;color:#fff}
+.rp-why{margin-top:.6rem;background:#f8fafc;border-radius:10px;padding:.55rem .7rem;font-size:.9rem;line-height:1.55}
+.rp-you{margin-top:.55rem;font-size:.82rem;color:#64748b}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to Study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>Questions you reported</h1><p>{{ n_fixed }} fixed · {{ n_open }} being checked</p></div>
+</header>
+
+{% if items %}
+{% if n_fixed %}
+<section class="sa-card" style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">
+  <p class="sa-muted" style="flex:1;min-width:220px;margin:0">Thanks for flagging these. Here they are as they are now, with the right answer.</p>
+</section>
+{% endif %}
+{% for x in items %}
+<article class="rp">
+  <div class="rp-meta">
+    <span class="s {{ x.status }}">{{ {'fixed': 'Fixed', 'open': 'Being checked', 'dismissed': 'Checked: no change needed'}[x.status] }}</span>
+    {% if x.new %}<span class="new">New</span>{% endif %}
+    <span class="m">You reported: {{ x.reason }} · {{ x.reported }}{% if x.resolved and x.status != 'open' %} · {{ 'fixed' if x.status == 'fixed' else 'checked' }} {{ x.resolved }}{% endif %}</span>
+  </div>
+  {% set q = x.q %}
+  {% if q.passage %}<div class="rp-psg"><b>{{ q.passage.title }}</b><br>{{ q.passage.html|safe }}</div>{% endif %}
+  <div class="rp-q">{{ q.html|safe }}</div>
+  {% if q.image %}<img src="{{ q.image }}" alt="Figure for this question" loading="lazy">{% endif %}
+  {% if x.status != 'open' %}
+    {% if q.theory %}
+      {% if q.answer %}<div class="rp-why"><b>Model answer:</b><br>{{ q.answer|safe }}</div>{% endif %}
+    {% else %}
+    <ul class="rp-opts">
+      {% for o in q.options %}<li class="{{ 'ok' if o[0] == q.correct }}"><b>{{ o[0] }}</b><span>{{ o[1]|safe }}</span></li>{% endfor %}
+    </ul>
+    {% if q.explain %}<div class="rp-why"><b>Why:</b> {{ q.explain|safe }}</div>{% endif %}
+    {% endif %}
+  {% else %}
+  <p class="rp-you">Your teacher hasn't looked at it yet. You'll get a notice when it's done.</p>
+  {% endif %}
+  {% if x.note %}<p class="rp-you"><i class="fas fa-comment" aria-hidden="true"></i> Your note: “{{ x.note }}”</p>{% endif %}
+</article>
+{% endfor %}
+{% else %}
+<section class="sa-card"><p class="sa-muted" style="margin:0">You haven't reported any questions lately. If a question looks wrong while you practise, tap <b>Report</b> on it.</p></section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% include "mock_jamb/_mathjax.html" %}
+{% include "mock_jamb/_study_sw.html" %}
+{% endblock %}

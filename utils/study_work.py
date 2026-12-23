@@ -260,7 +260,52 @@ def fixed_for(student, days=30, limit=5):
         text = ' '.join(_html.unescape(_re.sub(r'<[^>]+>', ' ', (r.question.question_text if r.question else '') or '')).split())
         items.append({'id': r.id, 'question': (text[:90] + '…') if len(text) > 90 else text,
                       'reason': r.reason_label, 'when': r.resolved_at.strftime('%d %b') if r.resolved_at else ''})
-    return {'count': len(items), 'items': items[:limit]}
+    try:            # any reports lately: the list stays reachable after the note is read
+        anyr = QuestionReport.query.filter(QuestionReport.student_id == student.id,
+                                           QuestionReport.created_at >= local_now() - timedelta(days=180)).count()
+    except Exception:
+        anyr = 0
+    return {'count': len(items), 'items': items[:limit], 'any': anyr}
+
+
+def my_reports(student, days=180, limit=60):
+    """The questions this student reported lately, newest first, one entry per
+    question: fixed and checked ones in full (the corrected question, options,
+    the right answer, the explanation), open ones as "being checked"."""
+    from models import QuestionReport, local_now
+    from utils.study import serialize
+    try:
+        rows = (QuestionReport.query.filter(QuestionReport.student_id == student.id,
+                                            QuestionReport.created_at >= local_now() - timedelta(days=days))
+                .order_by(QuestionReport.created_at.desc()).limit(500).all())
+    except Exception:
+        from models import db
+        db.session.rollback()
+        return []
+    first = {}
+    for r in rows:                      # newest report of each question
+        if r.question_id not in first and r.question is not None:
+            first[r.question_id] = r
+    picked = list(first.values())[:limit]
+    full = {x['id']: x for x in serialize([r.question for r in picked if r.status != 'open'], student,
+                                          shuffle_options=False)} if picked else {}
+    order = {'fixed': 0, 'open': 1, 'dismissed': 2}
+    out = []
+    for r in picked:
+        st = r.status if r.status in order else 'open'
+        out.append({'id': r.id, 'question_id': r.question_id, 'status': st, 'reason': r.reason_label,
+                    'note': r.note or '', 'new': st == 'fixed' and r.seen_at is None,
+                    'reported': r.created_at.strftime('%d %b') if r.created_at else '',
+                    'resolved': r.resolved_at.strftime('%d %b') if r.resolved_at else '',
+                    'q': full.get(r.question_id) if st != 'open' else
+                         {'html': str(_question_html(r.question.question_text)), 'subject': ''}})
+    out.sort(key=lambda x: (order[x['status']], not x['new']))
+    return out
+
+
+def _question_html(text):
+    from utils.mathtext import question_html
+    return question_html(text)
 
 
 def mark_fixed_seen(student):

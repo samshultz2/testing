@@ -101,6 +101,31 @@ def study_note():
     return jsonify(ok=True, note=text or '')
 
 
+@api_v1_bp.route('/study/reports')
+@student_required
+def study_my_reports():
+    """The questions I reported: fixed and checked ones in full, open ones as
+    "being checked". Opening the list counts as seeing the "fixed" note."""
+    from utils import study_work
+    items = study_work.my_reports(g.api_student)
+    _abs_items([x['q'] for x in items if x['q'] and 'options' in x['q']])
+    out = plain(items)
+    study_work.mark_fixed_seen(g.api_student)
+    return jsonify(items=out, fixed=sum(1 for x in items if x['status'] == 'fixed'))
+
+
+@api_v1_bp.route('/study/reports/practice')
+@student_required
+def study_reports_practice():
+    """Answer the fixed questions I reported, as a practice set."""
+    from utils import study_work
+    ids = [x['question_id'] for x in study_work.my_reports(g.api_student) if x['status'] == 'fixed']
+    qs = [q for q in _by_ids(ids[:40]) if q.question_type != 'theory']
+    if not qs:
+        return api_error('None of the questions you reported has been fixed yet.', 404, 'empty')
+    return _items_for(qs, title='Questions you reported')
+
+
 @api_v1_bp.route('/study/reports/seen', methods=['POST'])
 @student_required
 def study_reports_seen():

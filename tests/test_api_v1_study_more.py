@@ -236,3 +236,40 @@ def test_app_plan_reads_the_note_first(app, client):
             MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
             db.session.delete(db.session.get(Student, stid)); db.session.delete(db.session.get(Subject, sid))
             db.session.commit()
+
+
+def test_student_sees_the_questions_they_reported(app, client, four):
+    """Fixed questions open in full with the right answer and the explanation
+    (website and app); open ones show as being checked; opening the list
+    clears the "fixed" note but the list stays reachable; the fixed ones can
+    be answered as a practice set."""
+    from utils import study_work
+    c, sids, stid = four
+    with app.app_context():
+        qs = MockJAMBQuestion.query.filter_by(subject_id=sids[1]).order_by(MockJAMBQuestion.id).limit(3).all()
+        fixed, still, ok = qs
+        fixed.question_text, fixed.correct_option, fixed.explanation = 'Corrected: 2 + 2 = ?', 'C', 'Two and two make four.'
+        for q, reason in ((fixed, 'wrong_answer'), (still, 'typo'), (ok, 'wrong_answer')):
+            db.session.add(QuestionReport(question_id=q.id, student_id=stid, reason=reason, note='hmm' if q is fixed else None, status='open'))
+        db.session.commit()
+        study_work.resolve_reports(fixed.id, 'fixed', tell=False)
+        study_work.resolve_reports(ok.id, 'dismissed', tell=False)
+        db.session.commit()
+        fid, sid_, oid = fixed.id, still.id, ok.id
+    home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    assert '1 question you reported was fixed' in home and '/exam/mock-jamb/study/reports' in home
+    page = c.get('/exam/mock-jamb/study/reports').get_data(as_text=True)
+    assert 'Corrected: 2 + 2 = ?' in page and 'Two and two make four.' in page and 'class="ok"' in page
+    assert 'Being checked' in page and 'Checked: no change needed' in page and 'Your note: “hmm”' in page
+    home = c.get('/exam/mock-jamb/study').get_data(as_text=True)
+    assert 'you reported was fixed' not in home and 'Questions you reported' in home   # still reachable
+    # the app
+    h = {'Authorization': 'Bearer ' + _tok(app, client, stid)}
+    d = client.get('/api/v1/study/reports', headers=h).get_json()
+    by = {x['question_id']: x for x in d['items']}
+    assert d['fixed'] == 1 and [x['status'] for x in d['items']] == ['fixed', 'open', 'dismissed']
+    f = by[fid]['q']
+    assert f['correct'] == 'C' and 'Two and two' in f['explain'] and [o[0] for o in f['options']] == ['A', 'B', 'C', 'D']
+    assert 'options' not in by[sid_]['q'] and by[oid]['q']['correct'] == 'A'
+    p = client.get('/api/v1/study/reports/practice', headers=h).get_json()
+    assert [x['id'] for x in p['items']] == [fid]

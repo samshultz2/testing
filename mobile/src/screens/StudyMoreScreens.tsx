@@ -197,6 +197,42 @@ export function RepeatsScreen({ route }: any) {
   );
 }
 
+// ---- questions I reported --------------------------------------------------------
+const REP_STATUS: Record<string, string> = { fixed: 'Fixed', open: 'Being checked', dismissed: 'Checked: no change needed' };
+
+export function MyReportsScreen({ navigation }: any) {
+  const { baseUrl } = useAuth();
+  const { data, error, loading, reload } = useLoad(() => api.get<any>('/study/reports'), []);
+  if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
+  if (loading || !data) return <Loading page />;
+  if (!data.items.length) return <Screen><Card><P muted>You haven't reported any questions lately. If a question looks wrong while you practise, tap Report on it.</P></Card></Screen>;
+  const h = data.items.map((x: any) => {
+    const q = x.q || {};
+    let b = `<div class="review-item"><div class="qnum">${esc(REP_STATUS[x.status] || x.status)}${x.new ? ' · New' : ''}</div>`
+      + `<p style="color:#64748b;font-size:13px;margin:0 0 8px">You reported: ${esc(x.reason)} · ${esc(x.reported)}${x.resolved && x.status !== 'open' ? ` · ${x.status === 'fixed' ? 'fixed' : 'checked'} ${esc(x.resolved)}` : ''}</p>`;
+    if (q.passage) b += `<div class="passage"><b>${esc(q.passage.title || '')}</b><br>${q.passage.html}</div>`;
+    b += `<div class="q">${q.html || ''}</div>` + (q.image ? `<p><img src="${esc(q.image)}"></p>` : '');
+    if (x.status === 'open') b += '<p style="color:#64748b">Your teacher hasn\'t looked at it yet. You\'ll get a notice when it\'s done.</p>';
+    else if (q.theory) b += q.answer ? `<div class="extra"><b>Model answer:</b><br>${q.answer}</div>` : '';
+    else {
+      b += '<div class="locked">' + (q.options || []).map((o: any) => `<div class="opt${o[0] === q.correct ? ' right' : ''}"><span class="l">${esc(o[0])}</span><span class="t">${o[1]}</span></div>`).join('') + '</div>';
+      if (q.explain) b += `<div class="extra"><b>Why:</b> ${q.explain}</div>`;
+    }
+    if (x.note) b += `<p style="color:#64748b;font-size:13px">Your note: “${esc(x.note)}”</p>`;
+    return b + '</div>';
+  }).join('');
+  return (
+    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+      <WebDoc base={baseUrl} body={(data.fixed ? '<p style="color:#64748b">Thanks for flagging these. Here they are as they are now, with the right answer.</p>' : '') + h} />
+      {data.items.some((x: any) => x.status === 'fixed' && !(x.q && x.q.theory)) ? (
+        <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
+          <Button title="Answer the fixed ones" icon="play" onPress={() => navigation.navigate('Practice', { source: '/study/reports/practice', title: 'Questions you reported' })} />
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
 // ---- the weekly plan ------------------------------------------------------------
 const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 

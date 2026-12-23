@@ -135,8 +135,11 @@ export default function StudyScreen({ navigation }: any) {
           <Row icon="flag" tint="green"
             title={`${d.fixed.count} question${d.fixed.count === 1 ? '' : 's'} you reported ${d.fixed.count === 1 ? 'was' : 'were'} fixed`}
             sub={`Thanks for flagging ${d.fixed.count === 1 ? 'it' : 'them'}${d.fixed.items?.[0] ? ' · “' + d.fixed.items[0].question + '”' : ''}`}
-            right={<Pill text="Got it" tint="green" />}
-            onPress={() => { api.post('/study/reports/seen', {}).catch(() => {}).finally(reload); }} />
+            right={<Pill text={d.fixed.count === 1 ? 'See it' : 'See them'} tint="green" />}
+            onPress={() => go('MyReports')} />
+        ) : d.fixed?.any ? (
+          <Row icon="flag-outline" tint="slate" title="Questions you reported" sub="See what was fixed, with the right answers"
+            onPress={() => go('MyReports')} />
         ) : null}
       </Group>
 

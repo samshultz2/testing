@@ -4715,6 +4715,25 @@ def study_home():
     return _inner()
 
 
+@mock_jamb_portal_bp.route('/study/reports')
+def study_my_reports():
+    """The questions this student reported: fixed and checked ones in full
+    with the right answer, open ones as "being checked". Opening it counts as
+    seeing the "fixed" note."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_work
+        student = _study_student()
+        items = study_work.my_reports(student)
+        study_work.mark_fixed_seen(student)
+        return render_template('mock_jamb/study_reports.html', student=student, items=items,
+                               n_fixed=sum(1 for x in items if x['status'] == 'fixed'),
+                               n_open=sum(1 for x in items if x['status'] == 'open'))
+    return _inner()
+
+
 @mock_jamb_portal_bp.route('/study/reports/seen', methods=['POST'])
 @csrf_protect
 def study_reports_seen():
