@@ -1333,7 +1333,12 @@ def staff_cbt_question_editor():
                 'exam_year': mq.exam_year if mq else (a.get('exam_year') or ''),
                 'difficulty': (mq.difficulty if mq else a.get('difficulty')) or '',
                 'explanation': mq.explanation if mq else '',
-                'five': bool(mq and mq.option_e)}
+                'five': bool(mq and mq.option_e),
+                # theory (written paper): no options, a model answer instead. A new
+                # question can be either; a passage's questions are objective.
+                'theory': bool(mq and mq.question_type == 'theory'),
+                'can_switch': mq is None and not a.get('passage_id'),
+                'answer_text': (mq.answer_text or '') if mq else ''}
         e = SimpleNamespace(subject=subj, subject_id=sid)
         return render_template('cbt/app_question_form.html', e=e, q=mq, sat=0, bank=True, mock=mock,
                                math_editor=editor_config(subj.name if subj else ''),

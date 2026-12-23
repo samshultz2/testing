@@ -172,7 +172,7 @@ function QSheet({ q, onClose, onEdit, onDelete, extra }: { q: any; onClose: () =
           <Text style={{ color: C.muted, marginTop: 10 }}>{[q.subject_name, q.topic, q.subtopic, q.syllabus_item_code, q.exam_body, q.exam_year, q.difficulty, q.source && `from ${q.source}`].filter(Boolean).join(' · ')}</Text>
           {extra}
           <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>
-            {onEdit && q.question_type !== 'theory' ? <Button title="Edit" icon="create-outline" kind="soft" style={{ flex: 1 }} onPress={onEdit} /> : null}
+            {onEdit ? <Button title="Edit" icon="create-outline" kind="soft" style={{ flex: 1 }} onPress={onEdit} /> : null}
             {onDelete ? <Button title="Delete" icon="trash" kind="danger" style={{ flex: 1 }} onPress={onDelete} /> : null}
           </View>
         </>

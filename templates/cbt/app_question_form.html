@@ -46,6 +46,14 @@ textarea.form-control{min-height:7rem;resize:vertical}
 .msg{position:fixed;left:14px;right:14px;bottom:84px;border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;z-index:30;box-shadow:0 6px 20px rgba(15,23,42,.18)}
 .msg.ok{background:#dcfce7;color:#166534}.msg.bad{background:#fee2e2;color:#991b1b}.msg[hidden]{display:none}
 .mxp{margin-top:4px}
+.seg{display:flex;gap:6px;background:#f1f5f9;border-radius:12px;padding:4px}
+.seg label{flex:1;position:relative;text-align:center;border-radius:9px;padding:9px 6px;font-weight:700;color:#64748b}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
+.seg label.on{background:#fff;color:var(--primary);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.addopt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1.5px dashed var(--border-color);border-radius:12px;padding:10px;background:transparent;color:var(--primary);font:inherit;font-weight:700;margin-top:4px}
+.aq-x{flex:none;border:none;background:transparent;color:var(--text-muted);font-size:18px;padding:6px}
+[hidden]{display:none!important}
+html.dark .seg{background:#0f1828}html.dark .seg label.on{background:#1b2638;color:#a5b4fc}
 /* buttons inside the editor's formula sheet (the website's .btn look) */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border-color);background:#fff;color:#334155;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;min-height:42px}
 .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
@@ -89,6 +97,15 @@ html.dark a{color:#a5b4fc}
 <form id="qf" novalidate>
   {% if sat %}<div class="warn">{{ sat }} student{{ '' if sat == 1 else 's' }} already submitted this exam. Changing the <b>correct answer</b> or <b>marks</b> re-marks their scripts straight away.</div>{% endif %}
 
+  {% if mock and mock.can_switch %}
+  <div class="card">
+    <span class="form-label">Type of question</span>
+    <div class="seg" role="radiogroup">
+      <label><input type="radio" name="question_type" value="objective" {{ '' if mock.theory else 'checked' }}> Objective (options)</label>
+      <label><input type="radio" name="question_type" value="theory" {{ 'checked' if mock.theory }}> Theory (written)</label>
+    </div>
+  </div>
+  {% elif mock and mock.theory %}<input type="hidden" name="question_type" value="theory">{% endif %}
   <div class="card">
     <label class="form-label" for="qtext">Question <span class="required">*</span></label>
     {% with tid='qtext', mx=math_editor %}{% include 'cbt/_math_toolbar.html' %}{% endwith %}
@@ -108,16 +125,25 @@ html.dark a{color:#a5b4fc}
     <label class="pick" style="margin-top:8px"><input type="file" name="image" id="qimage" accept="image/png,image/jpeg,image/gif,image/webp"><span id="pickText">{{ 'Replace the figure' if q and q.image_url else 'Add a figure or diagram' }}</span></label>
   </div>
 
-  <div class="card">
+  <div class="card" id="optCard"{% if mock and mock.theory %} hidden{% endif %}>
     <span class="form-label">Options <span class="note">— tap the letter of the correct answer</span> <span class="required">*</span></span>
-    {% for L in (['A','B','C','D','E'] if mock and mock.five else ['A','B','C','D']) %}
+    {% for L in (['A','B','C','D','E'] if mock else ['A','B','C','D']) %}
     {% set text = (q['option_' ~ L|lower] if q else '') %}
-    <div class="aq-opt">
+    <div class="aq-opt"{% if L == 'E' %} id="optE"{% if not mock.five %} hidden{% endif %}{% endif %}>
       <label class="aq-correct"><input type="radio" name="correct_option" value="{{ L }}" {{ 'checked' if q and q.correct_option == L }}><span class="aq-letter">{{ L }}</span></label>
       <input type="text" name="option_{{ L|lower }}" class="form-control" value="{{ (text or '')|mathwrap }}" placeholder="Option {{ L }}" aria-label="Option {{ L }}" data-math-target="Option {{ L }}" data-letter="{{ L }}">
+      {% if L == 'E' %}<button type="button" class="aq-x" id="dropE" aria-label="Remove option E"><i class="fas fa-xmark"></i></button>{% endif %}
     </div>
     {% endfor %}
+    {% if mock %}<button type="button" class="addopt" id="addE"{% if mock.five %} hidden{% endif %}><i class="fas fa-plus"></i> Add option E</button>{% endif %}
   </div>
+
+  {% if mock %}
+  <div class="card" id="ansCard"{% if not mock.theory %} hidden{% endif %}>
+    <label class="form-label" for="qans">Model answer <span class="note">— students compare their own answer with it (optional; the AI can write it)</span></label>
+    <textarea name="answer_text" id="qans" class="form-control" rows="8" placeholder="The answer or marking points, part by part: (a) … (b) …">{{ mock.answer_text or '' }}</textarea>
+  </div>
+  {% endif %}
 
   <div class="card">
     <div class="row2">
@@ -151,7 +177,7 @@ html.dark a{color:#a5b4fc}
   </div>
 
   {% if mock %}
-  <div class="card">
+  <div class="card" id="explCard"{% if mock.theory %} hidden{% endif %}>
     <label class="form-label" for="qexpl">Explanation <span class="note">— shown to students after they answer</span></label>
     <textarea name="explanation" id="qexpl" class="form-control" rows="3" placeholder="Why the answer is right (optional)">{{ (mock.explanation or '')|mathwrap }}</textarea>
   </div>
@@ -191,6 +217,24 @@ html.dark a{color:#a5b4fc}
     r.readAsDataURL(x);
   });
 
+  // Theory / objective, and option E.
+  function isTheory() { var t = f.querySelector('[name=question_type]:checked') || f.querySelector('input[type=hidden][name=question_type]'); return !!t && t.value === 'theory'; }
+  function kind() {
+    var th = isTheory();
+    ['optCard', 'explCard'].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = th; });
+    var a = document.getElementById('ansCard'); if (a) a.hidden = !th;
+    Array.prototype.forEach.call(f.querySelectorAll('.seg input'), function (r) { r.parentNode.classList.toggle('on', r.checked); });
+  }
+  kind();
+  Array.prototype.forEach.call(f.querySelectorAll('[name=question_type]'), function (r) { r.addEventListener('change', kind); });
+  var optE = document.getElementById('optE'), addE = document.getElementById('addE'), dropE = document.getElementById('dropE');
+  if (addE) addE.addEventListener('click', function () { optE.hidden = false; addE.hidden = true; var i = optE.querySelector('input[type=text]'); if (i) i.focus(); });
+  if (dropE) dropE.addEventListener('click', function () {
+    var i = optE.querySelector('input[type=text]'); if (i) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); }
+    var r = optE.querySelector('input[type=radio]'); if (r && r.checked) r.checked = false;
+    optE.hidden = true; if (addE) addE.hidden = false;
+  });
+
   // Save: the editor's own submit listener (capture phase) copies the visual
   // formulas into the fields first; then the values go to the app.
   btn.addEventListener('click', function () {
@@ -199,11 +243,18 @@ html.dark a{color:#a5b4fc}
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var fd = new FormData(f), out = {};
-    ['question_text', 'option_a', 'option_b', 'option_c', 'option_d', 'correct_option', 'marks', 'topic', 'subtopic', 'remove_image', 'difficulty', 'option_e', 'exam_body', 'exam_year', 'section', 'explanation'].forEach(function (k) {
+    ['question_text', 'option_a', 'option_b', 'option_c', 'option_d', 'correct_option', 'marks', 'topic', 'subtopic', 'remove_image', 'difficulty', 'option_e', 'exam_body', 'exam_year', 'section', 'explanation', 'question_type', 'answer_text'].forEach(function (k) {
       var v = fd.get(k); if (v !== null) out[k] = String(v);
     });
     if (!String(out.question_text || '').trim()) { say('Type the question first.'); return; }
-    if (!out.correct_option) { say('Tap the letter of the correct answer.'); return; }
+    if (isTheory()) {   // written paper: the model answer instead of options
+      ['option_a', 'option_b', 'option_c', 'option_d', 'option_e', 'correct_option', 'explanation'].forEach(function (k) { delete out[k]; });
+    } else {
+      delete out.answer_text;
+      if (optE && optE.hidden) out.option_e = '';
+      if (!out.correct_option) { say('Tap the letter of the correct answer.'); return; }
+      if (out.correct_option === 'E' && !String(out.option_e || '').trim()) { say('Type option E, or pick another letter.'); return; }
+    }
     btn.disabled = true; btn.textContent = 'Saving…';
     var x = file.files && file.files[0];
     if (!x) { post({ type: 'save', fields: out }); return; }
@@ -221,6 +272,7 @@ html.dark a{color:#a5b4fc}
       var dd = document.getElementById('qdiff'); var keep = { topic: topic.value, sub: sub.value, marks: document.getElementById('qmarks').value, diff: dd ? dd.value : '' };
       f.reset(); topic.value = keep.topic; fill(false); sub.value = keep.sub; document.getElementById('qmarks').value = keep.marks; if (dd && keep.diff) dd.value = keep.diff;
       document.getElementById('figNow').hidden = true; document.getElementById('pickText').textContent = 'Add a figure or diagram';
+      kind(); if (optE && addE) { optE.hidden = true; addE.hidden = false; }
       window.scrollTo(0, 0);
     }
   };

@@ -2492,6 +2492,8 @@ def _read_bank_question(form, q, files, subject):
         q.topic = (form.get('topic') or '').strip() or None
         q.subtopic = (form.get('subtopic') or '').strip() or None
         q.marks = form.get('marks', type=float) or q.marks or 1
+        if form.get('remove_image'):
+            q.image_url = None
         img = _save_mock_image(files.get('image'))
         if img:
             q.image_url = img
@@ -2556,6 +2558,8 @@ def bank_add_question():
                          passage_id=(passage.id if passage else None))
     if passage:
         q.section = passage.section
+    elif request.form.get('question_type') == 'theory':
+        q.question_type = 'theory'           # a written-paper question: model answer, no options
     err = _read_bank_question(request.form, q, request.files, subject)
     if err:
         flash(err, 'error')
@@ -3722,6 +3726,8 @@ def _read_question(form, q, files):
     if 'option_e' in form or getattr(q, 'option_e', None):
         q.option_e = _tidy(opt_e) or None
     q.marks = form.get('marks', type=float) or 1
+    if form.get('remove_image'):
+        q.image_url = None
     img = _save_mock_image(files.get('image'))
     if img:
         q.image_url = img

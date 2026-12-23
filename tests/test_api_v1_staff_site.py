@@ -1791,3 +1791,58 @@ def test_students_list_letter_counts_for_the_a_to_z_rail(client, school):
     # only asked for on page one of a name sort
     assert client.get('/api/v1/staff/site/api/students?letters=1&sort=student_id', headers=h).get_json()['letters'] is None
     assert client.get('/api/v1/staff/site/api/students?sort=surname', headers=h).get_json()['letters'] is None
+
+
+def test_app_editor_theory_questions_and_option_e(client, school, app):
+    """The app's editor: a theory question is edited (and added) with a model
+    answer and no options; an objective one can get an option E, and lose it;
+    'Remove this figure' works."""
+    h = _hdr(client, 'sapp_admin')
+    with app.app_context():
+        from models import db, Subject
+        s = Subject.query.filter_by(name='Biology').first() or Subject(name='Biology')
+        db.session.add(s); db.session.commit()
+        sid = s.id
+    U = '/api/v1/staff/site/mock-jamb'
+    E = '/api/v1/staff/cbt/question-editor'
+    # a new question can be either kind
+    page = client.get(E + '?mock=1&subject_id=%d' % sid, headers=h).get_data(as_text=True)
+    assert 'value="theory"' in page and 'id="ansCard" hidden' in page and 'Add option E' in page
+    r = client.post(U + '/bank/question/add', headers=h, data={
+        'subject_id': sid, 'question_type': 'theory', 'question_text': '(a) Define osmosis. (b) State two examples.',
+        'answer_text': '(a) Movement of water across a membrane.', 'marks': '4', 'exam_body': 'WAEC'})
+    assert r.get_json()['ok'], r.get_json()
+    from models import db, MockJAMBQuestion
+    with app.app_context():
+        t = MockJAMBQuestion.query.filter_by(subject_id=sid, question_text='(a) Define osmosis. (b) State two examples.').one()
+        assert t.question_type == 'theory' and t.correct_option is None and t.answer_text.startswith('(a) Movement')
+        t.image_url = '/static/uploads/x.png'; db.session.commit()
+        tid = t.id
+    # editing it: model answer, no options, nothing asks for a correct option
+    page = client.get(E + '?mock_question_id=%d' % tid, headers=h).get_data(as_text=True)
+    assert 'id="optCard" hidden' in page and 'Movement of water' in page and 'name="question_type" value="theory"' in page
+    assert 'value="objective"' not in page                     # its kind isn't switched on edit
+    r = client.post(U + '/bank/question/%d/edit' % tid, headers=h, data={
+        'question_type': 'theory', 'question_text': '(a) Define osmosis.', 'answer_text': 'Water moving across a membrane.',
+        'marks': '2', 'remove_image': '1'})
+    assert r.get_json()['ok'], r.get_json()
+    with app.app_context():
+        t = db.session.get(MockJAMBQuestion, tid)
+        assert t.answer_text == 'Water moving across a membrane.' and t.image_url is None and t.marks == 2
+    # objective: add an option E and make it the answer, then take it away
+    r = client.post(U + '/bank/question/add', headers=h, data={
+        'subject_id': sid, 'question_text': 'Which is a mammal?', 'option_a': 'Frog', 'option_b': 'Lizard',
+        'option_c': 'Shark', 'option_d': 'Toad', 'option_e': 'Bat', 'correct_option': 'E'})
+    assert r.get_json()['ok'], r.get_json()
+    with app.app_context():
+        o = MockJAMBQuestion.query.filter_by(subject_id=sid, question_text='Which is a mammal?').one()
+        assert (o.option_e, o.correct_option) == ('Bat', 'E')
+        oid = o.id
+    assert 'id="optE" hidden' not in client.get(E + '?mock_question_id=%d' % oid, headers=h).get_data(as_text=True)
+    r = client.post(U + '/bank/question/%d/edit' % oid, headers=h, data={
+        'question_text': 'Which is a mammal?', 'option_a': 'Frog', 'option_b': 'Bat', 'option_c': 'Shark',
+        'option_d': 'Toad', 'option_e': '', 'correct_option': 'B'})
+    assert r.get_json()['ok']
+    with app.app_context():
+        o = db.session.get(MockJAMBQuestion, oid)
+        assert o.option_e is None and o.correct_option == 'B'

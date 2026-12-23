@@ -261,12 +261,16 @@
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="subject_id" value="{{ subject_id }}">
     {% if passage_id %}<input type="hidden" name="passage_id" value="{{ passage_id }}">{% endif %}
+    {% if not in_passage %}<div class="form-group"><label class="form-label">Type</label>
+        <select name="question_type" class="form-control addq-type" style="max-width:260px"><option value="objective">Objective (options)</option><option value="theory">Theory (written paper)</option></select></div>{% endif %}
     <div class="form-group"><label class="form-label">Question <span class="required">*</span></label>
         {% if not in_passage %}<div class="mx-wrap">{% with tid='qtext_bank_new', mx=math_editor %}{% include 'cbt/_math_toolbar.html' %}{% endwith %}</div>
         <textarea name="question_text" id="qtext_bank_new" class="form-control" rows="3" required></textarea>
         <small class="mx-help">Type words normally; tap a button to build a formula where your cursor is (question or the option you clicked last). <kbd>Ctrl</kbd>+<kbd>M</kbd> starts a blank formula; type <code>/</code> for a fraction, <code>^</code> for a power, <code>_</code> for a subscript. For a new line press <kbd>Enter</kbd>, or type <code>\\</code> or <code>\newline</code>.</small>
         {% else %}<textarea name="question_text" class="form-control" rows="2" required></textarea>{% endif %}</div>
-    <div class="opt-grid">
+    {% if not in_passage %}<div class="form-group addq-ans" hidden><label class="form-label">Model answer / marking guide <span class="text-muted" style="font-weight:400">(optional; the AI can write it)</span></label>
+        <textarea name="answer_text" class="form-control" rows="6" placeholder="The answer or marking points, part by part: (a) … (b) …"></textarea></div>{% endif %}
+    <div class="opt-grid addq-obj">
         <input type="text" name="option_a" class="form-control" placeholder="Option A" aria-label="Option A" data-math-target="Option A" data-letter="A">
         <input type="text" name="option_b" class="form-control" placeholder="Option B" aria-label="Option B" data-math-target="Option B" data-letter="B">
         <input type="text" name="option_c" class="form-control" placeholder="Option C" aria-label="Option C" data-math-target="Option C" data-letter="C">
@@ -275,7 +279,7 @@
     </div>
     {% if not in_passage %}<div class="form-group mx-wrap" style="margin-top:.7rem">{% with tid='qtext_bank_new' %}{% include 'cbt/_math_preview.html' %}{% endwith %}</div>{% endif %}
     <div class="form-row" style="margin-top:.5rem;">
-        <div class="form-group"><label class="form-label">Correct <span class="required">*</span></label>
+        <div class="form-group addq-obj"><label class="form-label">Correct <span class="required">*</span></label>
             <select name="correct_option" class="form-control" required><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
         {% if not in_passage %}
         <div class="form-group"><label class="form-label">Section <span class="required">*</span></label>
@@ -687,7 +691,17 @@
 </div>
 {% endblock %}
 
-{% block extra_js %}{{ qsel_assets() }}{% include "mock_jamb/_mathjax.html" %}{{ qfig_js() }}{{ subject_picker_assets() }}{{ novel_picker_assets() }}
+{% block extra_js %}<script nonce="{{ csp_nonce }}">
+  // Add-question form: Theory hides the options and asks for a model answer instead.
+  document.addEventListener('change', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('addq-type')) return;
+    var f = e.target.form, th = e.target.value === 'theory';
+    Array.prototype.forEach.call(f.querySelectorAll('.addq-obj'), function (el) { el.hidden = th; });
+    var a = f.querySelector('.addq-ans'); if (a) a.hidden = !th;
+    var c = f.querySelector('[name=correct_option]'); if (c) c.required = !th;
+    var sec = f.querySelector('[name=section]'); if (sec) sec.required = !th;
+  });
+</script>{{ qsel_assets() }}{% include "mock_jamb/_mathjax.html" %}{{ qfig_js() }}{{ subject_picker_assets() }}{{ novel_picker_assets() }}
 {% if subject and can_write_sub("external_exams", "mock_jamb_bank_scrape") %}
 <script nonce="{{ csp_nonce }}">
   (function(){
