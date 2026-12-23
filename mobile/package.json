@@ -35,6 +35,7 @@
     "expo-screen-orientation": "~8.1.7",
     "expo-secure-store": "~14.2.4",
     "expo-sharing": "~13.1.5",
+    "expo-speech": "~13.1.7",
     "expo-status-bar": "~2.2.3",
     "expo-task-manager": "~13.1.6",
     "expo-updates": "~0.28.18",

@@ -5965,8 +5965,9 @@ def study_novel():
                                    pdf=(row if row is not None and row.pdf_downloadable is not False
                                         and novels.pdf_path(row) else None),
                                    nice_size=novels.nice_size,
+                                   goals=novel_reading.GOALS,
                                    reading=(novel_reading.get(student.id, row.id)
-                                            if row is not None else {'chapters': {}, 'last': None}))
+                                            if row is not None else novel_reading.public(novel_reading._clean({}))))
         qs = study.novel_set(student, eng.id, title, n=max(1 if ch else 5, min(n, 60)), chapter=ch)
         if not qs:
             flash(('No questions on chapter %d yet.' % ch) if ch else
@@ -6227,6 +6228,32 @@ def novels_library():
         it['current'] = bool(cur) and same_novel(cur, it['value'])
     return render_template('mock_jamb/novels.html', items=items,
                            eng=eng, index_url=url_for('mock_jamb.index'))
+
+
+@mock_jamb_bp.route('/novels/reading')
+@login_required
+def novel_reading_class():
+    """How SSS3 students are reading the current novel: chapters finished,
+    minutes this week, streak, last read, words saved (JSON with ?json=1)."""
+    from models import Student, JambNovelChapter
+    from utils import novels, study, novel_reading
+    from utils.helpers import get_sss3_students
+    from routes.main import _viewer_student_scope, current_class_map
+    title = study.current_novel()
+    row = novels.get(title) if title else None
+    total = row.chapters.filter_by(published=True).count() if row is not None else 0
+    rows = []
+    if row is not None:
+        ids = [s.id for s in get_sss3_students()]
+        sts = _viewer_student_scope(Student.query.filter(Student.id.in_(ids or [-1]))).all() if ids else []
+        cls = current_class_map([s.id for s in sts])
+        rows = novel_reading.class_summary(row.id, [(s.id, s.full_name, cls.get(s.id, '')) for s in sts], total)
+        rows.sort(key=lambda r: (-r['finished'], -r['week_minutes'], r['name']))
+    started = sum(1 for r in rows if r['started'])
+    if request.args.get('json'):
+        return jsonify(title=title or '', total=total, students=rows, started=started)
+    return render_template('mock_jamb/novel_reading_class.html', title=title, total=total, rows=rows,
+                           started=started, index_url=url_for('mock_jamb.novels_library'))
 
 
 @mock_jamb_bp.route('/novels/<key>')
@@ -6591,6 +6618,7 @@ def study_novel_read(number):
         reading = novel_reading.get(student.id, row.id)
         return render_template('mock_jamb/study_novel_read.html', student=student, title=title,
                                spot=(reading['chapters'].get(str(ch.number)) if view == 'full' else None),
+                               bookmarks=reading['bookmarks'], stats=reading['stats'],
                                marks=novel_marks.marks_for(student.id, row.id, ch.number), mark_colors=novel_marks.COLORS,
                                nq=nq, view=view, summary=novels.summary_html(ch.summary or ''),
                                summary_minutes=novels.read_minutes(novels.word_count(ch.summary or '')),
@@ -6617,6 +6645,66 @@ def study_novel_reading():
         if request.method == 'POST':
             return jsonify(reading=novel_reading.merge(student.id, row.id, request.get_json(silent=True) or {}))
         return jsonify(reading=novel_reading.get(student.id, row.id))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/novel/define', methods=['POST'])
+def study_novel_define():
+    """The meaning of a selected word, as used in its sentence."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import novel_reading
+        title, row = _student_novel()
+        if row is None:
+            abort(404)
+        student = _study_student()
+        d = request.get_json(silent=True) or {}
+        meaning, err = novel_reading.define(student.id, row.id, title, d.get('word'), d.get('sentence'))
+        if err:
+            return jsonify(ok=False, error=err), 400
+        w = novel_reading.clean_word(d.get('word')).lower()
+        saved = any(x['word'].lower() == w for x in novel_reading.get(student.id, row.id)['words'])
+        return jsonify(ok=True, meaning=meaning, saved=saved)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/novel/people')
+def study_novel_people():
+    """Who's who: the characters from the chapter summaries (JSON with ?json=1)."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from models import JambNovelChapter
+        from utils import novel_reading
+        title, row = _student_novel()
+        if row is None:
+            abort(404)
+        chs = row.chapters.filter_by(published=True).order_by(JambNovelChapter.number).all()
+        people = novel_reading.characters(chs)
+        if request.args.get('json'):
+            return jsonify(characters=people)
+        return render_template('mock_jamb/study_novel_people.html', student=_study_student(), title=title,
+                               people=people)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/novel/words')
+def study_novel_words():
+    """The student's saved words, with their meanings."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import novel_reading
+        title, row = _student_novel()
+        if row is None:
+            abort(404)
+        student = _study_student()
+        return render_template('mock_jamb/study_novel_words.html', student=student, title=title,
+                               reading=novel_reading.get(student.id, row.id))
     return _inner()
 
 

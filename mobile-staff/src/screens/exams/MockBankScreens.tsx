@@ -1968,6 +1968,62 @@ export function MockReportsScreen({ navigation, route }: any) {
   );
 }
 
+/** How SSS3 students are reading the current novel: chapters finished,
+ *  minutes this week, streak, last read and words saved. */
+export function MockNovelReadingScreen({ navigation }: any) {
+  const p = useSite(M + '/novels/reading');
+  useRefocus(navigation, p.refresh);
+  const [show, setShow] = useState('');
+  const [q, setQ] = useState('');
+  const d = p.data;
+  return (
+    <PageView p={p}>{() => {
+      const rows: any[] = d.rows || [];
+      const list = rows.filter((r) => (!q || r.name.toLowerCase().includes(q.toLowerCase()))
+        && (show !== 'none' || !r.started) && (show !== 'idle' || !r.week_minutes));
+      return (
+        <>
+          <Head title="How students are reading" sub={d.title ? `${String(d.title).split(' — ')[0]} · SSS3` : 'No novel chosen yet'} />
+          {d.title ? (
+            <>
+              <StatStrip items={[[`${d.started}/${rows.length}`, 'Started'], [rows.filter((r) => d.total && r.finished >= d.total).length, 'Finished'],
+                [rows.filter((r) => r.week_minutes > 0).length, 'Read this week'], [rows.filter((r) => !r.started).length, 'Not started']]} />
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginVertical: 12 }}>
+                {[['', 'Everyone'], ['none', 'Not started'], ['idle', "Didn't read this week"]].map(([k, label]) => (
+                  <Pressable key={k} onPress={() => setShow(k)} style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: show === k ? C.brand : C.soft }}>
+                    <Text style={{ color: show === k ? '#fff' : C.ink, fontWeight: '600', fontSize: 13 }}>{label}</Text>
+                  </Pressable>
+                ))}
+              </View>
+              {rows.length > 8 ? <Field label="Find a student" icon="search" value={q} onChangeText={setQ} /> : null}
+              {list.map((r) => (
+                <View key={r.id} style={[s.card, { paddingVertical: 12 }]}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <Text style={{ flex: 1, fontFamily: F.headSemi, color: C.ink, fontSize: 15.5 }}>{r.name}</Text>
+                    {!r.started ? <Badge text="Not started" tint="amber" /> : r.streak ? <Badge text={`🔥 ${r.streak} day${r.streak === 1 ? '' : 's'}`} tint="green" /> : null}
+                  </View>
+                  <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>{r.class_name}</Text>
+                  {r.started ? (
+                    <>
+                      <View style={{ height: 7, borderRadius: 99, backgroundColor: C.line, overflow: 'hidden', marginTop: 8 }}>
+                        <View style={{ height: 7, width: `${d.total ? (r.finished / d.total) * 100 : 0}%`, backgroundColor: '#10b981' }} />
+                      </View>
+                      <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 6 }}>
+                        {r.finished} of {d.total} chapters · {r.week_minutes} min this week{r.last_read ? ` · last read ${r.last_read}${r.last_chapter ? ` (ch. ${r.last_chapter})` : ''}` : ''}{r.words ? ` · ${r.words} words saved` : ''}
+                      </Text>
+                    </>
+                  ) : null}
+                </View>
+              ))}
+              {!list.length ? <Text style={{ color: C.muted }}>No students to show.</Text> : null}
+            </>
+          ) : <Text style={{ color: C.muted }}>Choose the novel students study first.</Text>}
+        </>
+      );
+    }}</PageView>
+  );
+}
+
 /** JAMB's recommended novels. */
 export function MockNovelsScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || M + '/novels');
@@ -1977,6 +2033,7 @@ export function MockNovelsScreen({ navigation, route }: any) {
     <PageView p={p}>{() => (
       <>
         <Head title="Recommended novels" sub="Chapters, summaries and questions students study" />
+        <Button title="How students are reading" icon="reader-outline" kind="ghost" onPress={() => navigation.navigate('MockNovelReading')} style={{ marginBottom: 12 }} />
         {(d.items || []).map((n: any) => (
           <Pressable key={n.key} onPress={() => navigation.navigate('MockNovel', { url: `${M}/novels/${n.key}` })} style={({ pressed }) => [s.card, pressed && { opacity: 0.75 }, n.current && { borderWidth: 2, borderColor: C.brand }]}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>

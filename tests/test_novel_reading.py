@@ -6,6 +6,7 @@ import time
 from tests.test_novel_library import novel  # noqa: F401  (fixture)
 from tests.test_mock_jamb_sitting_save import _portal_login
 from tests.test_novel_marks import _chapter
+from tests.test_api_v1_staff import school  # noqa: F401  (fixture)
 
 
 def test_merge_keeps_the_newer_place_and_finished_chapters(app, novel):
@@ -65,8 +66,92 @@ def test_place_is_shared_between_website_and_app(app, client, novel):
         other.set_portal_password('pass123'); db.session.add(other); db.session.commit()
         oid = other.id
     t2 = client.post('/api/v1/auth/login', json={'student_id': novel['student'] + 'Y', 'password': 'pass123'}).get_json()['token']
-    assert client.get('/api/v1/study/novel/reading', headers={'Authorization': 'Bearer ' + t2}).get_json()['reading'] == {'chapters': {}, 'last': None}
+    o2 = client.get('/api/v1/study/novel/reading', headers={'Authorization': 'Bearer ' + t2}).get_json()['reading']
+    assert (o2['chapters'], o2['last'], o2['bookmarks'], o2['words'], o2['stats']['today_minutes']) == ({}, None, [], [], 0)
     assert client.get('/api/v1/study/novel/reading').status_code == 401
     with app.app_context():
         NovelReading.query.filter_by(novel_id=nid).delete()
         db.session.delete(db.session.get(Student, oid)); db.session.commit()
+
+
+def test_bookmarks_words_reading_time_goal_and_streak(app, novel):
+    from datetime import timedelta
+    from models import Student
+    from utils import novel_reading as nr, timeutil
+    nid = _chapter(app, novel)
+    with app.app_context():
+        sid = Student.query.filter_by(student_id=novel['student']).first().id
+        from models import db, NovelReading
+        NovelReading.query.filter_by(student_id=sid).delete(); db.session.commit()
+        now = int(time.time() * 1000)
+        r = nr.merge(sid, nid, {'bookmarks': [{'id': 'b1', 'chapter': 1, 'para': 2, 'text': 'The lamp was out.', 'at': now}],
+                                'words': [{'word': 'lamp', 'meaning': 'a light', 'chapter': 1, 'at': now}]})
+        assert r['bookmarks'][0]['id'] == 'b1' and r['words'][0]['word'] == 'lamp'
+        # removed on one device: a device that still has it doesn't bring it back
+        nr.merge(sid, nid, {'bookmarks_gone': {'b1': now + 5}, 'words_gone': {'lamp': now + 5}})
+        r = nr.merge(sid, nid, {'bookmarks': [{'id': 'b1', 'chapter': 1, 'para': 2, 'at': now}],
+                                'words': [{'word': 'Lamp', 'meaning': 'x', 'at': now}]})
+        assert r['bookmarks'] == [] and r['words'] == []
+        # reading time adds up; the streak counts days in a row with a minute or more
+        today = timeutil.today()
+        d = lambda n: (today - timedelta(days=n)).isoformat()
+        nr.merge(sid, nid, {'add_seconds': {d(1): 600, d(2): 120, d(4): 900}})
+        r = nr.merge(sid, nid, {'add_seconds': {d(0): 300}})
+        st = r['stats']
+        assert st['today_minutes'] == 5 and st['streak'] == 3 and st['goal'] == nr.DEFAULT_GOAL and not st['goal_met']
+        r = nr.merge(sid, nid, {'add_seconds': {d(0): 300}, 'goal': 10, 'goal_at': now})
+        assert r['stats']['goal_met'] and r['stats']['week_minutes'] == 10 + 10 + 2 + 15
+        assert nr.merge(sid, nid, {'add_seconds': {d(0): 99999}})['days'][d(0)] == 600 + 3600   # one post adds an hour at most
+
+
+def test_word_meanings_are_looked_up_once_and_characters_come_from_summaries(app, client, novel, monkeypatch):
+    from models import JambNovelChapter
+    from utils import novel_reading as nr
+    nid = _chapter(app, novel)
+    asked = []
+    monkeypatch.setattr(nr, '_ask_ai', lambda w, s, t: asked.append((w, s)) or 'turned off')
+    c = app.test_client()
+    _portal_login(c, novel['student'])
+    page = c.get('/exam/mock-jamb/study/novel/read/1').get_data(as_text=True)
+    assert 'id="nrSay"' in page and 'id="nrBm"' in page and "Who's who" in page
+    csrf = re.search(r'csrf-token" content="([^"]+)"', page).group(1)
+    h = {'X-CSRFToken': csrf}
+    j = c.post('/exam/mock-jamb/study/novel/define', headers=h, json={'word': 'out', 'sentence': 'The lamp was out.'}).get_json()
+    assert j['ok'] and j['meaning'] == 'turned off' and j['saved'] is False
+    c.post('/exam/mock-jamb/study/novel/define', headers=h, json={'word': 'Out', 'sentence': 'x'})
+    assert asked == [('out', 'The lamp was out.')]           # only the word and its sentence are sent, once
+    assert c.post('/exam/mock-jamb/study/novel/define', headers=h, json={'word': 'two words'}).status_code == 400
+    c.post('/exam/mock-jamb/study/novel/reading', headers=h, json={'words': [{'word': 'out', 'meaning': 'turned off', 'chapter': 1, 'at': int(time.time() * 1000)}]})
+    assert 'turned off' in c.get('/exam/mock-jamb/study/novel/words').get_data(as_text=True)
+    people = c.get('/exam/mock-jamb/study/novel/people').get_data(as_text=True)
+    assert 'Narrator (Ade)' in people and 'Reflective, principled' in people and 'Napoleon' not in people
+    # the app gets the same
+    tok = client.post('/api/v1/auth/login', json={'student_id': novel['student'], 'password': 'pass123'}).get_json()['token']
+    a = {'Authorization': 'Bearer ' + tok}
+    assert client.get('/api/v1/study/novel/characters', headers=a).get_json()['characters'][0]['name'] == 'Narrator (Ade)'
+    j = client.post('/api/v1/study/novel/define', headers=a, json={'word': 'out', 'sentence': 's'}).get_json()
+    assert j['meaning'] == 'turned off' and j['saved'] is True and len(asked) == 1
+
+
+def test_teachers_see_how_students_are_read(app, auth_client, novel):
+    from models import Student
+    from utils import novel_reading as nr
+    nid = _chapter(app, novel)
+    with app.app_context():
+        sid = Student.query.filter_by(student_id=novel['student']).first().id
+        nr.merge(sid, nid, {'chapters': {'1': {'para': 9, 'pct': 1, 'at': int(time.time() * 1000)}}})
+    r = auth_client.get('/mock-jamb/novels/reading')
+    assert r.status_code == 200 and 'How students are reading' in r.get_data(as_text=True)
+    j = auth_client.get('/mock-jamb/novels/reading?json=1').get_json()
+    assert 'students' in j and j['total'] >= 1
+
+
+
+def test_staff_app_opens_the_reading_page(app, client, novel, school):
+    from tests.test_api_v1_staff_site import _hdr
+    _chapter(app, novel)
+    h = _hdr(client, 'sapp_admin')
+    r = client.get('/api/v1/staff/site/mock-jamb/novels/reading', headers=h)
+    assert r.status_code == 200, r.get_data(as_text=True)[:300]
+    j = r.get_json()
+    assert 'rows' in j and 'total' in j

@@ -59,6 +59,15 @@
 .nr-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e1b4b;color:#fff;font-weight:700;font-size:.88rem;padding:.6rem .9rem .6rem 1rem;border-radius:999px;z-index:40;display:none;align-items:center;gap:.7rem;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);white-space:nowrap}
 .nr-toast button{background:rgba(255,255,255,.15);border:0;color:#fff;font:inherit;font-size:.8rem;padding:.3rem .65rem;border-radius:999px;cursor:pointer}
 .nr-left{max-width:42rem;margin:.6rem auto 0;text-align:center;color:#64748b;font-size:.82rem}
+.nr-aids{max-width:42rem;margin:0 auto .8rem;display:flex;gap:.4rem;flex-wrap:wrap}
+.nr-aids button,.nr-aids a{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:0 .8rem;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#334155;font:inherit;font-weight:700;font-size:.84rem;cursor:pointer;text-decoration:none}
+.nr-aids button[aria-pressed="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.nr-aids button:focus-visible,.nr-aids a:focus-visible{outline:2px solid var(--px);outline-offset:2px}
+.nr-text .nr-say{background:rgba(129,140,248,.22);box-shadow:-10px 0 0 rgba(129,140,248,.22),10px 0 0 rgba(129,140,248,.22)}
+.nr-text .nr-bm{position:relative}
+.nr-text .nr-bm::before{content:'\f02e';font-family:'Font Awesome 6 Free','Font Awesome 5 Free';font-weight:900;position:absolute;left:-1.15em;top:.2em;font-size:.8em;color:#e11d48;text-indent:0}
+.nr-goal{max-width:42rem;margin:.35rem auto 0;text-align:center;color:#64748b;font-size:.8rem}
+.nr-check{background:#ecfdf5!important;color:#065f46!important}
 @media (max-width:520px){.nr-page{padding:1.5rem 1.05rem 1.2rem;border-radius:14px}.nr-page h1{font-size:1.3rem}.nr-done{flex-wrap:wrap}.nr-done .p-btn{margin-left:0;width:100%}}
 </style>{% endblock %}
 {% block content %}
@@ -81,8 +90,16 @@
   <a href="{{ url_for('mock_jamb_portal.study_novel_read', number=ch.number, view='summary') }}" {% if view == 'summary' %}aria-current="page"{% endif %}><i class="fas fa-list-ul" aria-hidden="true"></i> Summary <small>{{ summary_minutes }} min</small></a>
 </nav>
 {% endif %}
+{% if view == 'full' %}
+<div class="nr-aids" role="toolbar" aria-label="Reading aids">
+  <button type="button" id="nrSay" aria-pressed="false" hidden><i class="fas fa-volume-high" aria-hidden="true"></i> <span>Read aloud</span></button>
+  <button type="button" id="nrBm"><i class="fas fa-bookmark" aria-hidden="true"></i> <span>Bookmark this place</span></button>
+  <a href="{{ url_for('mock_jamb_portal.study_novel_people') }}"><i class="fas fa-users" aria-hidden="true"></i> Who's who</a>
+  <a href="{{ url_for('mock_jamb_portal.study_novel_words') }}"><i class="fas fa-spell-check" aria-hidden="true"></i> My words</a>
+</div>
+{% endif %}
 <div class="nr-marks">
-  <span><i class="fas fa-highlighter" aria-hidden="true"></i> Select text to highlight it as a key point, quote, character or theme, and add a note for the exam.</span>
+  <span><i class="fas fa-highlighter" aria-hidden="true"></i> Select text to highlight it as a key point, quote, character or theme, and add a note for the exam. Select one word to see its meaning.</span>
   <button type="button" class="p-btn sm ghost" id="nrMine"><i class="fas fa-list-check" aria-hidden="true"></i> My highlights</button>
   <a class="p-btn sm ghost" href="{{ url_for('mock_jamb_portal.study_novel_marks') }}"><i class="fas fa-book-bookmark" aria-hidden="true"></i> All chapters</a>
 </div>
@@ -92,13 +109,13 @@
   <p class="meta">{% if view == 'summary' %}The short version · <a href="{{ url_for('mock_jamb_portal.study_novel_read', number=ch.number) }}">read the full chapter</a>{% else %}{{ '{:,}'.format(ch.words or 0) }} words{% endif %}</p>
   <div class="nr-text{{ ' sum' if view == 'summary' }}" id="nrText">{{ summary if view == 'summary' else body }}</div>
 </article>
-{% if view == 'full' %}<p class="nr-left" id="nrLeft" aria-live="polite"></p>{% endif %}
+{% if view == 'full' %}<p class="nr-left" id="nrLeft" aria-live="polite"></p><p class="nr-goal" id="nrGoal"></p>{% endif %}
 <div class="nr-toast" id="nrToast" role="status"><span>Continuing where you stopped</span><button type="button" id="nrTop">Start from the top</button></div>
 
 <div class="nr-end">
   {% if nq %}
-  <div class="nr-done" id="nrDone"><i class="fas fa-circle-question" aria-hidden="true"></i><span><b>{{ nq }} question{{ '' if nq == 1 else 's' }} on chapter {{ ch.number }}.</b> Answer {{ 'it' if nq == 1 else 'them' }} while it's fresh.</span>
-    <a class="p-btn sm" href="{{ url_for('mock_jamb_portal.study_novel', ch=ch.number, n=[nq, 60]|min) }}"><i class="fas fa-bolt" aria-hidden="true"></i> Answer chapter {{ ch.number }} questions</a></div>
+  <div class="nr-done nr-check" id="nrDone"><i class="fas fa-clipboard-check" aria-hidden="true"></i><span><b>Chapter check.</b> {{ [nq, 3]|min }} quick question{{ '' if nq == 1 else 's' }} on chapter {{ ch.number }}, while it's fresh{% if nq > 3 %} · <a href="{{ url_for('mock_jamb_portal.study_novel', ch=ch.number, n=[nq, 60]|min) }}">all {{ nq }}</a>{% endif %}.</span>
+    <a class="p-btn sm" href="{{ url_for('mock_jamb_portal.study_novel', ch=ch.number, n=[nq, 3]|min) }}"><i class="fas fa-bolt" aria-hidden="true"></i> Check what I remember</a></div>
   {% else %}
   <div class="nr-done" id="nrDone"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Finished the chapter? Test yourself on the novel while it's fresh.</span>
     <a class="p-btn sm" href="{{ url_for('mock_jamb_portal.study_novel', n=10) }}"><i class="fas fa-bolt" aria-hidden="true"></i> 10 quick questions</a></div>
@@ -113,7 +130,7 @@
 </div>
 {% endblock %}
 {% block scripts %}{% include "mock_jamb/_study_sw.html" %}
-<script src="{{ url_for('static', filename='js/novel_marks.js') }}?v=1" nonce="{{ csp_nonce }}"></script>
+<script src="{{ url_for('static', filename='js/novel_marks.js') }}?v=2" nonce="{{ csp_nonce }}"></script>
 <script nonce="{{ csp_nonce }}">
 (function(){
   var csrf=(document.querySelector('meta[name=csrf-token]')||{}).content||'';
@@ -125,7 +142,9 @@
   NovelMarks.init({root:document.getElementById('nrText'), marks:{{ marks|tojson }}, chapter:{{ ch.number }},
     view:{{ view|tojson }}, colors:{{ mark_colors|tojson }},
     save:function(m,done){post({{ url_for('mock_jamb_portal.study_novel_marks')|tojson }},m,function(j){done(j.ok?j.mark:null,j.error);});},
-    remove:function(id,done){post({{ url_for('mock_jamb_portal.study_novel_marks')|tojson }}.replace(/\/?$/,'/')+id+'/delete',{},function(j){done(!!j.ok);});}});
+    remove:function(id,done){post({{ url_for('mock_jamb_portal.study_novel_marks')|tojson }}.replace(/\/?$/,'/')+id+'/delete',{},function(j){done(!!j.ok);});},
+    define:function(q,done){post({{ url_for('mock_jamb_portal.study_novel_define')|tojson }},q,function(j){done(j.ok?{meaning:j.meaning,saved:j.saved}:null,j.error);});},
+    saveWord:function(w,done){w.at=Date.now();post({{ url_for('mock_jamb_portal.study_novel_reading')|tojson }},{words:[w]},function(j){done(!!j.reading,j.error);});}});
   document.getElementById('nrMine').addEventListener('click',function(){NovelMarks.list();});
 })();
 </script>
@@ -153,7 +172,22 @@
   var csrf=(document.querySelector('meta[name=csrf-token]')||{}).content||'';
   var blocks=[].slice.call(text.querySelectorAll('p,li,h3,h4,blockquote')).filter(function(e){return !e.querySelector('p,li');});
   blocks.forEach(function(b){b.classList.add('nr-b');});
-  var tick=false, t=null, cur=-1, sent='', done=!!(spot&&spot.done);
+  var tick=false, t=null, cur=-1, sent='', done=!!(spot&&spot.done), bms={{ (bookmarks or [])|tojson }}, stats={{ (stats or {})|tojson }};
+  // Reading time, for the daily goal and the streak: counted while the page is open and
+  // you have scrolled, tapped or listened in the last 90 seconds.
+  var secs=0, lastAct=Date.now(), speaking=false;
+  function act(){lastAct=Date.now();}
+  ['scroll','keydown','pointerdown','touchstart'].forEach(function(e){window.addEventListener(e,act,{passive:true});});
+  function day(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  setInterval(function(){if(full&&document.visibilityState==='visible'&&(speaking||Date.now()-lastAct<90000)){secs+=15;stats.today_minutes=Math.floor(((stats._s||0)+secs)/60);goal();}},15000);
+  if(stats.today_minutes)stats._s=stats.today_minutes*60;
+  function goal(){var g=document.getElementById('nrGoal');if(!g||!stats.goal)return;
+    var m=Math.floor(((stats._s||0)+secs)/60);
+    g.textContent=(m>=stats.goal?'\u2713 Daily goal reached: ':'Today: ')+m+' of '+stats.goal+' min'+(stats.streak?' \u00b7 \ud83d\udd25 '+stats.streak+'-day streak':'');}
+  goal();
+  function mark(){blocks.forEach(function(b){b.classList.remove('nr-bm');});
+    bms.forEach(function(b){if(b.chapter===me&&blocks[b.para])blocks[b.para].classList.add('nr-bm');});}
+  mark();
   function pct(){var r=text.getBoundingClientRect(), vh=window.innerHeight, span=r.height-vh*.5;
     return span>0?Math.min(1,Math.max(0,(vh*.5-r.top)/span)):1;}
   function at(y){for(var i=0;i<blocks.length;i++){if(blocks[i].getBoundingClientRect().bottom>y)return i;}return Math.max(0,blocks.length-1);}
@@ -163,11 +197,18 @@
     var top=text.getBoundingClientRect().top>60, para=top?0:at(70);
     var p=top?0:(blocks.length>1?para/(blocks.length-1):1);
     if(text.getBoundingClientRect().bottom<=window.innerHeight+40)p=1;
-    var k=para+':'+p.toFixed(3); if(k===sent)return; sent=k;
-    var now=Date.now(), c={}; c[String(me)]={para:para,pct:p,at:now};
+    var k=para+':'+p.toFixed(3); if(k===sent&&secs<60)return; sent=k;
+    var now=Date.now(), c={}, body; c[String(me)]={para:para,pct:p,at:now};
+    body={chapters:c,last:{chapter:me,para:para,pct:p,at:now}};
+    var give=secs; if(give){body.add_seconds={};body.add_seconds[day()]=give;stats._s=(stats._s||0)+give;secs=0;}
+    send(body,function(ok){if(!ok&&give){secs+=give;stats._s-=give;}});
+  }
+  function send(body,done){
     fetch(saveUrl,{method:'POST',credentials:'same-origin',keepalive:true,
       headers:{'Content-Type':'application/json','X-CSRFToken':csrf,'X-Requested-With':'fetch'},
-      body:JSON.stringify({chapters:c,last:{chapter:me,para:para,pct:p,at:now}})}).catch(function(){});
+      body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(j){
+        if(j&&j.reading){bms=j.reading.bookmarks||bms;if(j.reading.stats){stats.streak=j.reading.stats.streak;stats.goal=j.reading.stats.goal;}mark();goal();}
+        done&&done(!!(j&&j.reading));}).catch(function(){done&&done(false);});
   }
   function show(){
     tick=false;
@@ -179,12 +220,57 @@
   }
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(show);}clearTimeout(t);t=setTimeout(save,700);},{passive:true});
   window.addEventListener('pagehide',save);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')save();});
+  setInterval(function(){if(secs>=60)save();},60000);
+
+  // Bookmarks: pin this place (shown on the novel page; tap one to come back here)
+  var bmBtn=document.getElementById('nrBm');
+  if(bmBtn)bmBtn.addEventListener('click',function(){
+    var i=Math.max(0,at(window.innerHeight*0.33)), have=bms.filter(function(b){return b.chapter===me&&b.para===i;})[0], body;
+    if(have){body={bookmarks_gone:{}};body.bookmarks_gone[have.id]=Date.now();bms=bms.filter(function(b){return b!==have;});flash('Bookmark removed');}
+    else{var txt=(blocks[i]&&blocks[i].textContent||'').replace(/\s+/g,' ').trim().slice(0,140);
+      have={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),chapter:me,para:i,text:txt,at:Date.now()};
+      bms.push(have);body={bookmarks:[have]};flash('Bookmarked. Find it on the novel page.');}
+    mark();send(body);
+  });
+  function flash(msg){var f=document.createElement('div');f.className='nr-toast';f.style.display='flex';f.textContent=msg;f.setAttribute('role','status');
+    document.body.appendChild(f);setTimeout(function(){f.parentNode&&f.parentNode.removeChild(f);},2600);}
+
+  // Read aloud with the browser's own voice, a paragraph at a time, from where you are
+  var say=document.getElementById('nrSay'), synth=window.speechSynthesis, sayAt=-1;
+  if(say&&synth&&window.SpeechSynthesisUtterance){
+    say.hidden=false;
+    function voice(){var v=synth.getVoices()||[], pick=null;
+      ['en-NG','en-GB','en-US','en'].some(function(l){pick=v.filter(function(x){return (x.lang||'').replace('_','-').indexOf(l)===0;})[0];return !!pick;});return pick;}
+    function speak(i){
+      if(!speaking)return;
+      if(blocks[sayAt])blocks[sayAt].classList.remove('nr-say');
+      if(i>=blocks.length){stop();return;}
+      sayAt=i; var b=blocks[i]; b.classList.add('nr-say');
+      var r=b.getBoundingClientRect(); if(r.top<70||r.bottom>window.innerHeight-60)go(i,false);
+      var u=new SpeechSynthesisUtterance((b.textContent||'').replace(/\s+/g,' ').trim()||' ');
+      var v=voice(); if(v){u.voice=v;u.lang=v.lang;} else u.lang='en-GB';
+      u.rate=0.95; u.onend=function(){if(speaking)speak(i+1);}; u.onerror=function(){if(speaking)speak(i+1);};
+      synth.speak(u);
+    }
+    function stop(){speaking=false;synth.cancel();if(blocks[sayAt])blocks[sayAt].classList.remove('nr-say');
+      say.setAttribute('aria-pressed','false');say.querySelector('span').textContent='Read aloud';save();}
+    say.addEventListener('click',function(){
+      if(speaking){stop();return;}
+      speaking=true;act();say.setAttribute('aria-pressed','true');say.querySelector('span').textContent='Stop reading';
+      synth.cancel();speak(Math.max(0,at(window.innerHeight*0.33)));
+    });
+    window.addEventListener('pagehide',function(){if(speaking){speaking=false;synth.cancel();}});
+  }
   // keep your place when the text size changes
   ['nrSmaller','nrBigger'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){var i=at(70);setTimeout(function(){go(i,false);},30);},true);});
   function go(i,mark){var b=blocks[i];if(!b)return;window.scrollTo(0,Math.max(0,b.getBoundingClientRect().top+window.scrollY-70));
     if(mark){b.classList.add('nr-here');setTimeout(function(){b.classList.remove('nr-here');},4000);}}
+  // A bookmark from the novel page opens at its paragraph
+  var jump=parseInt((location.search.match(/[?&]p=(\d+)/)||[])[1],10);
+  if(full&&jump>=0&&blocks[jump]){setTimeout(function(){go(jump,true);show();},80);}
   // Back where you stopped (a finished chapter opens at the top)
-  if(full&&spot&&spot.para>0&&!(spot.pct>=0.97)){
+  else if(full&&spot&&spot.para>0&&!(spot.pct>=0.97)){
     setTimeout(function(){go(spot.para,true);show();
       var toast=document.getElementById('nrToast');toast.style.display='flex';
       var hide=setTimeout(function(){toast.style.display='none';},6000);

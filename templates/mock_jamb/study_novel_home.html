@@ -34,6 +34,20 @@
 .nv-track{height:8px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin-top:.8rem}
 .nv-track i{display:block;height:100%;background:#10b981}
 .nv-trackl{font-size:.78rem;color:#64748b;margin-top:.35rem}
+.nv-goal{display:flex;align-items:center;gap:.9rem}
+.nv-ring{--p:0;width:58px;height:58px;border-radius:50%;flex:none;background:conic-gradient(#10b981 calc(var(--p)*1%),#e2e8f0 0);display:flex;align-items:center;justify-content:center}
+.nv-ring span{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;color:#0f172a}
+.nv-goal .t{flex:1;min-width:0}.nv-goal b{display:block;color:#0f172a}.nv-goal small{color:#64748b;font-size:.8rem}
+.nv-week{display:flex;gap:4px;align-items:flex-end;height:34px;margin-top:.7rem}
+.nv-week i{flex:1;background:#c7d2fe;border-radius:4px 4px 2px 2px;min-height:3px}.nv-week i.met{background:#10b981}
+.nv-wkl{display:flex;gap:4px;font-size:.64rem;color:#94a3b8;margin-top:2px}.nv-wkl span{flex:1;text-align:center}
+.nv-gsel{display:flex;align-items:center;gap:.4rem;margin-top:.7rem;font-size:.8rem;color:#475569}
+.nv-gsel select{border:1px solid #e2e8f0;border-radius:10px;padding:.3rem .5rem;font:inherit;background:#fff;min-height:36px}
+.nv-aids{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.nv-aids a{display:flex;align-items:center;gap:.6rem;padding:.75rem .85rem;border-radius:14px;border:1px solid #e2e8f0;background:#fff;text-decoration:none;color:#0f172a;font-weight:700;font-size:.88rem;min-height:52px}
+.nv-aids a i{color:#4f46e5;width:1.2em;text-align:center}.nv-aids a small{display:block;color:#64748b;font-weight:600;font-size:.72rem}
+.nv-bm a{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0;border-top:1px solid #f1f5f9;text-decoration:none;color:#0f172a}
+.nv-bm a:first-child{border-top:0}.nv-bm i{color:#e11d48;margin-top:.2rem}.nv-bm b{display:block;font-size:.82rem}.nv-bm q{display:block;font-family:Georgia,serif;font-size:.86rem;color:#475569;font-style:italic;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .nv-ch .t{flex:1;min-width:0}
 .nv-ch b{display:block;font-size:.93rem;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nv-ch small{color:#64748b;font-size:.76rem}
@@ -79,6 +93,33 @@
     <div class="nv-trackl">{{ done_n }} of {{ chapters|length }} chapters finished</div>
     {% endif %}
   </section>
+  {% if chapters %}{% set st = reading.stats %}
+  <h2 class="sa-h">Daily reading</h2>
+  <section class="sa-card">
+    <div class="nv-goal">
+      <span class="nv-ring" style="--p:{{ [100, (st.today_minutes * 100 / st.goal)|round|int]|min }}"><span>{{ st.today_minutes }}m</span></span>
+      <span class="t"><b>{% if st.goal_met %}✓ Goal reached today{% else %}{{ st.today_minutes }} of {{ st.goal }} minutes today{% endif %}</b>
+        <small>{% if st.streak %}🔥 {{ st.streak }}-day reading streak{% if not st.goal_met and st.today_minutes == 0 %} · read today to keep it{% endif %}{% else %}Read a little every day to start a streak{% endif %} · {{ st.week_minutes }} min this week</small></span>
+    </div>
+    {% set wk = st.week %}{% set top = [1, wk|map(attribute='minutes')|max]|max %}
+    <div class="nv-week" aria-hidden="true">{% for d in wk %}<i class="{{ 'met' if d.minutes >= st.goal }}" style="height:{{ [8, (d.minutes * 100 / top)|round|int]|max }}%"></i>{% endfor %}</div>
+    <div class="nv-wkl" aria-hidden="true">{% for d in wk %}<span>{{ d.day }}</span>{% endfor %}</div>
+    <label class="nv-gsel">My daily goal
+      <select id="nvGoal">{% for g in goals %}<option value="{{ g }}" {{ 'selected' if g == st.goal }}>{{ g }} minutes</option>{% endfor %}</select></label>
+  </section>
+  <div class="nv-aids" style="margin-top:.7rem">
+    <a href="{{ url_for('mock_jamb_portal.study_novel_people') }}"><i class="fas fa-users" aria-hidden="true"></i><span>Who's who<small>The characters</small></span></a>
+    <a href="{{ url_for('mock_jamb_portal.study_novel_words') }}"><i class="fas fa-spell-check" aria-hidden="true"></i><span>My words<small>{{ reading.words|length }} saved</small></span></a>
+  </div>
+  {% if reading.bookmarks %}
+  <h2 class="sa-h">Bookmarks</h2>
+  <section class="sa-card nv-bm">
+    {% for b in reading.bookmarks if chapters|selectattr('number', 'equalto', b.chapter)|list %}
+    <a href="{{ url_for('mock_jamb_portal.study_novel_read', number=b.chapter, p=b.para) }}"><i class="fas fa-bookmark" aria-hidden="true"></i><span><b>Chapter {{ b.chapter }}</b><q>{{ b.text }}</q></span></a>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% endif %}
   {% if prog.questions %}
   <h2 class="sa-h">How many questions?</h2>
   <form method="get" action="{{ url_for('mock_jamb_portal.study_novel') }}" class="sa-card nv-pick">
@@ -154,6 +195,17 @@
       headers:{'Content-Type':'application/json','X-CSRFToken':csrf,'X-Requested-With':'fetch'},body:JSON.stringify({chapters:ch})})
       .then(function(r){if(r.ok){st.moved=1;try{localStorage.setItem(k,JSON.stringify(st));}catch(e){}if(Object.keys(ch).length)location.reload();}}).catch(function(){});
   }
+})();
+</script>
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var sel=document.getElementById('nvGoal'); if(!sel)return;
+  var csrf=(document.querySelector('meta[name=csrf-token]')||{}).content||'';
+  sel.addEventListener('change',function(){
+    fetch({{ url_for('mock_jamb_portal.study_novel_reading')|tojson }},{method:'POST',credentials:'same-origin',
+      headers:{'Content-Type':'application/json','X-CSRFToken':csrf,'X-Requested-With':'fetch'},
+      body:JSON.stringify({goal:+sel.value,goal_at:Date.now()})}).then(function(){location.reload();}).catch(function(){});
+  });
 })();
 </script>{% endif %}
 {% endblock %}

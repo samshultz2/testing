@@ -382,6 +382,36 @@ def study_novel_reading():
     return jsonify(reading=novel_reading.get(st.id, row.id), book=title)
 
 
+@api_v1_bp.route('/study/novel/define', methods=['POST'])
+@student_required
+def study_novel_define():
+    """The meaning of a word as used in its sentence (looked up once, then
+    shared); says whether it is already in the student's words."""
+    from utils import novel_reading
+    title, row = _novel()
+    if row is None:
+        return api_error('No novel to read yet.', 404, 'none')
+    d = request.get_json(silent=True) or {}
+    meaning, err = novel_reading.define(g.api_student.id, row.id, title, d.get('word'), d.get('sentence'))
+    if err:
+        return api_error(err, 400, 'invalid')
+    w = novel_reading.clean_word(d.get('word')).lower()
+    saved = any(x['word'].lower() == w for x in novel_reading.get(g.api_student.id, row.id)['words'])
+    return jsonify(word=novel_reading.clean_word(d.get('word')), meaning=meaning, saved=saved)
+
+
+@api_v1_bp.route('/study/novel/characters')
+@student_required
+def study_novel_characters():
+    from models import JambNovelChapter
+    from utils import novel_reading
+    title, row = _novel()
+    if row is None:
+        return api_error('No novel to read yet.', 404, 'none')
+    chs = row.chapters.filter_by(published=True).order_by(JambNovelChapter.number).all()
+    return jsonify(characters=novel_reading.characters(chs), book=title)
+
+
 @api_v1_bp.route('/study/novel/marks/<int:mid>/delete', methods=['POST'])
 @student_required
 def study_novel_mark_delete(mid):

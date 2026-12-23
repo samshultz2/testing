@@ -39,7 +39,7 @@ import ProgressScreen from './src/screens/ProgressScreen';
 import CalculatorScreen from './src/screens/CalculatorScreen';
 import { PaperHomeScreen, PaperResultScreen, PaperSitScreen } from './src/screens/PaperScreens';
 import {
-  LeaderboardScreen, MyReportsScreen, NovelChapterScreen, NovelMarksScreen, NovelScreen, PlanScreen, RepeatsScreen, SprintScreen,
+  LeaderboardScreen, MyReportsScreen, NovelChapterScreen, NovelMarksScreen, NovelPeopleScreen, NovelScreen, NovelWordsScreen, PlanScreen, RepeatsScreen, SprintScreen,
   TopicNotesScreen,
 } from './src/screens/StudyMoreScreens';
 import OfflineStudyScreen, { OfflineSubjectScreen, useReminderRefresh } from './src/screens/OfflineStudyScreen';
@@ -152,6 +152,8 @@ function Routes({ baseUrl, school, student }: { baseUrl: string; school: any; st
           <Stack.Screen name="Novel" component={NovelScreen} options={{ title: 'The JAMB novel' }} />
           <Stack.Screen name="NovelChapter" component={NovelChapterScreen} options={{ title: 'Chapter' }} />
           <Stack.Screen name="NovelMarks" component={NovelMarksScreen} options={{ title: 'My highlights' }} />
+          <Stack.Screen name="NovelPeople" component={NovelPeopleScreen} options={{ title: "Who's who" }} />
+          <Stack.Screen name="NovelWords" component={NovelWordsScreen} options={{ title: 'My words' }} />
           <Stack.Screen name="TopicNotes" component={TopicNotesScreen} options={({ route }: any) => ({ title: route.params?.topic || 'Notes' })} />
           <Stack.Screen name="MyReports" component={MyReportsScreen} options={{ title: 'Questions you reported' }} />
           <Stack.Screen name="Repeats" component={RepeatsScreen} options={({ route }: any) => ({ title: 'Repeated · ' + (route.params?.name || '') })} />

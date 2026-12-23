@@ -33,6 +33,7 @@
 {% block content %}
 <div class="rs bx">
   {% call bx_head('fa-book', 'Novels', 'JAMB recommended texts: the book to read, practice questions and which questions students get') %}
+    <a href="{{ url_for('mock_jamb.novel_reading_class') }}" class="rs-btn ghost"><i class="fas fa-book-open-reader" aria-hidden="true"></i><span class="rs-hide-sm">How students are reading</span></a>
     <a href="{{ url_for('mock_jamb.study_admin') }}#novels" class="rs-btn ghost"><i class="fas fa-plus" aria-hidden="true"></i><span class="rs-hide-sm">Add a new novel</span></a>
   {% endcall %}
   <div class="no-print">{{ mj_nav('novels') }}</div>

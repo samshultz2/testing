@@ -73,7 +73,7 @@ import { LibBooksScreen, LibBorrowerScreen, LibBorrowersScreen, LibHomeScreen, L
 import { SalesAnalyticsScreen, SalesAssetAuditScreen, SalesAssetScreen, SalesAssetsScreen, SalesCountScreen, SalesCountsScreen, SalesHistoryScreen, SalesHomeScreen, SalesMovementsScreen, SalesNewScreen, SalesProductsScreen, SalesPromosScreen, SalesPurchaseScreen, SalesPurchasesScreen, SalesReportsScreen, SalesSupplierScreen, SalesSuppliersScreen, SalesBatchesScreen, SalesAssetAnalyticsScreen } from './src/screens/admin/SalesScreens';
 import { FinAccountingScreen, FinBatchScreen, FinBillingScreen, FinCollectionsScreen, FinDefaultersScreen, FinExpensesScreen, FinHomeScreen, FinInstallmentsScreen, FinItemsScreen, FinLedgerScreen, FinPaymentEditScreen, FinPaymentsScreen, FinRecordScreen, FinReportsScreen, FinSearchScreen, FinStatementScreen, FinStructureScreen } from './src/screens/admin/FinanceScreens';
 import { AcArmsScreen, AcAssignmentScreen, AcAssignmentsScreen, AcClassesScreen, AcCopyScreen, AcSessionFormScreen, AcSessionsScreen, AcSetupScreen, AcTermFormScreen, AcTermScreen, AcTermsScreen } from './src/screens/admin/AcademicsScreens';
-import { MockBankAnalyticsScreen, MockBankScreen, MockBankSyllabusScreen, MockNeedsImagesScreen, MockNovelChapterScreen, MockNovelScreen, MockNovelsScreen, MockReportsScreen, MockUncodedScreen } from './src/screens/exams/MockBankScreens';
+import { MockBankAnalyticsScreen, MockBankScreen, MockBankSyllabusScreen, MockNeedsImagesScreen, MockNovelChapterScreen, MockNovelReadingScreen, MockNovelScreen, MockNovelsScreen, MockReportsScreen, MockUncodedScreen } from './src/screens/exams/MockBankScreens';
 import { BranchOverviewScreen, DashboardCustomizeScreen, ErrorLogScreen, GenTeacherImportScreen, ScanBatchScreen, ShareAppScreen, StudyAdminScreen, StudyNoteScreen, StudyNotesScreen, StudyWorkScreen, TasksScreen, TermAssessmentScreen, TermAssessmentsScreen } from './src/screens/Gap2Screens';
 import { AdmissionsDataScreen, CheckinQrScreen, CheckinScreen, DocTemplatesScreen, DuplicatesScreen, ExamSittingScreen, ExamSubjectsScreen, MoveRecordsScreen, PerformanceScreen, StudyGroupSetScreen, StudyGroupsScreen, SupportScreen, SupportThreadScreen, TimetableDesignerScreen, WaecNumbersScreen, WaecVerifyScreen } from './src/screens/GapScreens';
 import { CbtBankImportScreen, CbtBankScreen, CbtFillFromJambScreen, CbtLabSetupScreen, CbtSettingsScreen, CbtStudentActivityScreen, CbtSubjectTopicsScreen, CbtSyllabusScreen } from './src/screens/exams/CbtBankScreens';
@@ -480,6 +480,7 @@ function Root() {
           <Stack.Screen name="MockNeedsImages" component={MockNeedsImagesScreen} options={{ title: 'Need a picture' }} />
           <Stack.Screen name="MockReports" component={MockReportsScreen} options={{ title: 'Reported questions' }} />
           <Stack.Screen name="MockNovels" component={MockNovelsScreen} options={{ title: 'Recommended novels' }} />
+          <Stack.Screen name="MockNovelReading" component={MockNovelReadingScreen} options={{ title: 'How students are reading' }} />
           <Stack.Screen name="MockNovel" component={MockNovelScreen} options={{ title: 'Novel' }} />
           <Stack.Screen name="MockNovelChapter" component={MockNovelChapterScreen} options={{ title: 'Chapter' }} />
           <Stack.Screen name="StudyGroups" component={StudyGroupsScreen} options={{ title: 'Study groups' }} />

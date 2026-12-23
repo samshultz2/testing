@@ -1097,7 +1097,7 @@ _SUBSECTION_ENDPOINTS = {
         'mock_jamb_bank_view': {'mock_jamb.bank', 'mock_jamb.bank_uncoded', 'mock_jamb.bank_reports', 'mock_jamb.bank_ai_answers_batch_status'},
         'mock_jamb_study_view': {'mock_jamb.study_admin', 'mock_jamb.study_work_view',
                                  'mock_jamb.study_notes_admin', 'mock_jamb.novels_library',
-                                 'mock_jamb.novel_manage'},
+                                 'mock_jamb.novel_manage', 'mock_jamb.novel_reading_class'},
         'mock_jamb_study_edit': {'mock_jamb.study_repeats_find', 'mock_jamb.study_work_create', 'mock_jamb.study_work_delete',
                                  'mock_jamb.study_settings', 'mock_jamb.study_notes_write',
                                  'mock_jamb.study_note_edit', 'mock_jamb.study_novels',

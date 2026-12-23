@@ -16,6 +16,10 @@ export const NOVEL_READER_CSS = '<style>'
   + 'padding:10px 16px;border-radius:999px;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}'
   + '#nrEnd{margin:28px 0 8px;padding:14px;border-radius:12px;background:#ecfdf5;color:#065f46;font:600 15px/1.4 sans-serif;text-align:center;display:none}'
   + 'body.nr-dark #nrEnd{background:#064e3b;color:#d1fae5}'
+  + '#nrText .nr-say{background:rgba(129,140,248,.22);box-shadow:-10px 0 0 rgba(129,140,248,.22),10px 0 0 rgba(129,140,248,.22)}'
+  + '#nrText .nr-bm{position:relative}#nrText .nr-bm::before{content:"";position:absolute;left:-11px;top:.35em;width:6px;height:14px;background:#e11d48;border-radius:1px 1px 0 0;'
+  + '-webkit-clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}'
+  + '#nrEnd button{display:block;width:100%;margin-top:10px;min-height:46px;border:0;border-radius:10px;background:#059669;color:#fff;font:700 15px sans-serif}'
   + '</style>';
 
 export const NOVEL_READER_JS = `
@@ -32,22 +36,35 @@ window.NovelRead=(function(){
  function send(){var para=window.scrollY<40?0:at(70);var p=window.scrollY<40?0:(blocks.length>1?para/(blocks.length-1):1);
   if(max()<=1||window.scrollY>=max()-4)p=1;var k=para+':'+p.toFixed(3);if(k===lastSent)return;lastSent=k;
   post({type:'rd',para:para,pct:p});
-  var end=document.getElementById('nrEnd');if(end&&p>=0.97)end.style.display='block'}
+  var end=document.getElementById('nrEnd');if(end&&p>=0.97&&end.style.display!=='block'){end.style.display='block';post({type:'end'})}}
  function toast(s){var e=document.getElementById('nrToast');if(!e)return;e.textContent=s;e.style.opacity='1';setTimeout(function(){e.style.opacity='0'},2600)}
  function go(i,mark){var b=blocks[i];if(!b)return;window.scrollTo(0,Math.max(0,b.getBoundingClientRect().top+window.scrollY-70));
   if(mark){b.classList.add('nr-here');setTimeout(function(){b.classList.remove('nr-here')},4000)}bar();focus()}
+ function marks(list){blocks.forEach(function(b){b.classList.remove('nr-bm')});(list||[]).forEach(function(i){if(blocks[i])blocks[i].classList.add('nr-bm')})}
  function prefs(p){var c=document.body.classList;c.remove('nr-sepia','nr-dark');if(p.theme==='sepia')c.add('nr-sepia');if(p.theme==='dark')c.add('nr-dark');
   c.toggle('nr-guide',!!p.guide);document.documentElement.style.background=p.theme==='sepia'?'#f6efe0':p.theme==='dark'?'#111827':'#fff';root.style.fontSize=(p.size||18)+'px'}
  return{
   init:function(o){root=o.root;bl();
    document.body.insertAdjacentHTML('beforeend','<div id="nrBar"></div><div id="nrToast"></div>');
-   root.insertAdjacentHTML('afterend','<div id="nrEnd">\\u2713 You have finished this chapter</div>');
+   root.insertAdjacentHTML('afterend','<div id="nrEnd">\\u2713 You have finished this chapter'+(o.check?'<button type="button" id="nrCheck">Chapter check: '+o.check+' quick question'+(o.check===1?'':'s')+'</button>':'')+'</div>');
+   var ck=document.getElementById('nrCheck');if(ck)ck.addEventListener('click',function(){post({type:'check'})});
+   marks(o.bookmarks||[]);
+   if(o.jump!=null&&blocks[o.jump]){o.spot=null;setTimeout(function(){go(o.jump,true)},140)}
    prefs(o.prefs||{});
    window.addEventListener('scroll',function(){bar();focus();clearTimeout(t);t=setTimeout(send,500)},{passive:true});
    var start=function(){if(o.spot&&o.spot.para>0){go(o.spot.para,true);toast('Continuing where you stopped')}bar();focus()};
    setTimeout(start,120);
   },
   prefs:function(p){var i=at(70);prefs(p);setTimeout(function(){go(i,false);send()},60)},
-  top:function(){window.scrollTo(0,0);bar();focus();setTimeout(send,100)}
+  top:function(){window.scrollTo(0,0);bar();focus();setTimeout(send,100)},
+  // the paragraph being read now and its text (for a bookmark or reading aloud)
+  here:function(){var i=at(window.innerHeight*0.33);post({type:'here',para:i,text:(blocks[i]&&blocks[i].textContent||'').replace(/\\s+/g,' ').trim().slice(0,140)})},
+  texts:function(from){var out=[];for(var i=from;i<blocks.length&&i<from+400;i++)out.push((blocks[i].textContent||'').replace(/\\s+/g,' ').trim());post({type:'texts',from:from,texts:out})},
+  say:function(i){blocks.forEach(function(b){b.classList.remove('nr-say')});var b=blocks[i];if(!b)return;b.classList.add('nr-say');
+   var r=b.getBoundingClientRect();if(r.top<60||r.bottom>window.innerHeight-80)go(i,false)},
+  unsay:function(){blocks.forEach(function(b){b.classList.remove('nr-say')})},
+  marks:function(list){marks(list)},
+  cur:function(){return at(window.innerHeight*0.33)},
+  go:function(i){go(i,true)}
  }})();
 `;

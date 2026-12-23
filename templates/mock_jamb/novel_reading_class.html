@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_nav with context %}
+{% block title %}How students are reading — Novels - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Novels</a> / <span>How students are reading</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.nrc-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin-bottom:1rem}
+.nrc-sum div{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:.8rem .9rem}
+.nrc-sum b{display:block;font-size:1.4rem}.nrc-sum span{color:var(--text-muted);font-size:.8rem}
+.nrc-tools{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem}
+.nrc-tools input,.nrc-tools select{border:1px solid var(--border-color);border-radius:10px;padding:.45rem .65rem;font:inherit;background:var(--bg-card);color:inherit;min-height:40px}
+.nrc-bar{height:7px;border-radius:99px;background:var(--border-color);overflow:hidden;min-width:70px}
+.nrc-bar i{display:block;height:100%;background:#10b981}
+.nrc-none{color:#b45309;font-weight:700}
+table.nrc td,table.nrc th{white-space:nowrap}
+@media print{.nrc-tools{display:none}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="rs bx">
+  {% call bx_head('fa-book-open-reader', 'How students are reading', (title.split(' — ')[0] if title else 'No novel chosen yet') ~ ' · SSS3') %}
+    <button type="button" class="rs-btn ghost" id="nrcPrint"><i class="fas fa-print" aria-hidden="true"></i><span class="rs-hide-sm">Print</span></button>
+  {% endcall %}
+  <div class="no-print">{{ mj_nav('novels') }}</div>
+  {% if not title %}
+  <p class="rs-card" style="padding:1rem">Choose the novel students study first (Mock JAMB → Study → Novels).</p>
+  {% else %}
+  <div class="nrc-sum">
+    <div><b>{{ started }} / {{ rows|length }}</b><span>students have started reading</span></div>
+    <div><b>{{ rows|selectattr('finished', 'ge', total)|list|length if total else 0 }}</b><span>finished all {{ total }} chapters</span></div>
+    <div><b>{{ rows|selectattr('week_minutes', 'ge', 1)|list|length }}</b><span>read this week</span></div>
+    <div><b>{{ rows|rejectattr('started')|list|length }}</b><span>not started yet</span></div>
+  </div>
+  <div class="nrc-tools">
+    <input type="search" id="nrcQ" placeholder="Find a student" aria-label="Find a student">
+    <select id="nrcShow" aria-label="Show">
+      <option value="">Everyone</option><option value="none">Not started</option><option value="idle">Didn't read this week</option>
+    </select>
+  </div>
+  <div class="rs-card" style="overflow:auto">
+  <table class="rs-table nrc" id="nrcT">
+    <thead><tr><th>Student</th><th>Class</th><th>Chapters finished</th><th>This week</th><th>Streak</th><th>Last read</th><th>Words saved</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr data-n="{{ r.name|lower }}" data-started="{{ 1 if r.started else 0 }}" data-week="{{ r.week_minutes }}">
+      <td><b>{{ r.name }}</b></td><td>{{ r.class_name }}</td>
+      <td>{% if r.started %}<div style="display:flex;align-items:center;gap:.5rem"><span class="nrc-bar"><i style="width:{{ ((r.finished / total * 100) if total else 0)|round(1) }}%"></i></span>{{ r.finished }} / {{ total }}</div>{% else %}<span class="nrc-none">Not started</span>{% endif %}</td>
+      <td>{{ r.week_minutes }} min</td>
+      <td>{% if r.streak %}🔥 {{ r.streak }} day{{ '' if r.streak == 1 else 's' }}{% else %}—{% endif %}</td>
+      <td>{% if r.last_read %}{{ r.last_read }}{% if r.last_chapter %} · ch. {{ r.last_chapter }}{% endif %}{% else %}—{% endif %}</td>
+      <td>{{ r.words or '—' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No SSS3 students.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="rs-muted" style="font-size:.8rem;margin-top:.6rem">Reading time counts while a student has a chapter open and is scrolling or listening, on the website or in the student app.</p>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var pb=document.getElementById('nrcPrint'); if(pb)pb.addEventListener('click',function(){window.print();});
+  var q=document.getElementById('nrcQ'), s=document.getElementById('nrcShow'); if(!q)return;
+  function f(){var t=q.value.trim().toLowerCase(), m=s.value;
+    [].forEach.call(document.querySelectorAll('#nrcT tbody tr[data-n]'),function(r){
+      var ok=(!t||r.getAttribute('data-n').indexOf(t)>=0)&&(m!=='none'||r.getAttribute('data-started')==='0')&&(m!=='idle'||+r.getAttribute('data-week')===0);
+      r.style.display=ok?'':'none';});}
+  q.addEventListener('input',f); s.addEventListener('change',f);
+})();
+</script>
+{% endblock %}

@@ -2,8 +2,12 @@
 // the weekly plan, the class leaderboard, the English sprint and offline sets.
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { NOVEL_READER_CSS, NOVEL_READER_JS } from '../components/novelReader';
-import { DEFAULT_PREFS, getReading, ReadPrefs, Reading, restartChapter, savePrefs, saveSpot, syncReading } from '../offline/reading';
-import { Pressable, View } from 'react-native';
+import {
+  addSeconds, DEFAULT_PREFS, getReading, GOALS, ReadPrefs, Reading, removeBookmark, removeWord, restartChapter, savePrefs,
+  saveSpot, saveWord, setGoal, syncReading, todayMinutes, toggleBookmark,
+} from '../offline/reading';
+import { speech } from '../offline/speech';
+import { AppState, Pressable, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -15,7 +19,7 @@ import { flushMarks, marksWithPending, removeMark, saveMark } from '../offline/n
 import { useLoad } from '../useLoad';
 import { isKept, keepAll, keptGet } from '../offline/kept';
 import { notesFromPack, subjectList } from '../offline/study';
-import { Button, C, Card, ErrorBox, H1, H2, Icon, Loading, P, Pill, Row, Screen, Text } from '../ui';
+import { Button, C, Card, ErrorBox, Field, H1, H2, Icon, Loading, P, Pill, Row, Screen, Text } from '../ui';
 
 export function Chips({ items, value, onChange }: { items: [string, string][]; value: string; onChange: (v: string) => void }) {
   return (
@@ -48,7 +52,7 @@ export function NovelScreen({ navigation }: any) {
   const saveNovel = async () => {
     setErr(''); setSaving('Saving…');
     try {
-      await keepAll(['/study/novel', ...data.chapters.map((c: any) => `/study/novel/chapters/${c.number}`)],
+      await keepAll(['/study/novel', '/study/novel/characters', ...data.chapters.map((c: any) => `/study/novel/chapters/${c.number}`)],
         (d, t) => setSaving(`Saving ${d} of ${t}…`));
       setKept(true);
     } catch (e: any) { setErr(e.message); } finally { setSaving(''); }
@@ -108,7 +112,25 @@ export function NovelScreen({ navigation }: any) {
               </Card>
             );
           })()}
+          {rd ? <DailyReading rd={rd} onGoal={async (g) => setRd({ ...(await setGoal(data.title, g)) })} /> : null}
+          <View style={{ flexDirection: 'row', gap: 8, marginBottom: 8 }}>
+            <Button title="Who's who" kind="soft" icon="people-outline" onPress={() => navigation.navigate('NovelPeople')} style={{ flex: 1, marginBottom: 0 }} />
+            <Button title={`My words${rd?.words.length ? ` (${rd.words.length})` : ''}`} kind="soft" icon="book-outline" onPress={() => navigation.navigate('NovelWords')} style={{ flex: 1, marginBottom: 0 }} />
+          </View>
           <Button title="My highlights and notes" kind="soft" icon="color-wand-outline" onPress={() => navigation.navigate('NovelMarks')} style={{ marginBottom: 8 }} />
+          {rd?.bookmarks.length ? (
+            <>
+              <H2>Bookmarks</H2>
+              <Card style={{ paddingVertical: 4 }}>
+                {rd.bookmarks.filter((b) => data.chapters.some((c: any) => c.number === b.chapter)).map((b) => (
+                  <Row key={b.id} title={`Chapter ${b.chapter}`} sub={b.text}
+                    right={<Pressable accessibilityLabel="Remove bookmark" hitSlop={10} onPress={async () => { await removeBookmark(data.title, b.id); setRd({ ...(await getReading(data.title)) }); }}>
+                      <Icon name="close-circle-outline" size={20} color={C.faint} /></Pressable>}
+                    onPress={() => navigation.navigate('NovelChapter', { number: b.chapter, para: b.para })} />
+                ))}
+              </Card>
+            </>
+          ) : null}
           <Card style={{ paddingVertical: 4 }}>
             {data.chapters.map((c: any) => {
               const sp = rd?.chapters[String(c.number)];
@@ -135,6 +157,43 @@ export function NovelScreen({ navigation }: any) {
   );
 }
 
+// Today's reading against the daily goal, the streak and the last seven days.
+function DailyReading({ rd, onGoal }: { rd: Reading; onGoal: (g: number) => void }) {
+  const st = rd.stats;
+  const mins = todayMinutes(rd);
+  const goal = st?.goal || rd.goal || 10;
+  const week = (st?.week || []).map((d, i, a) => (i === a.length - 1 ? { ...d, minutes: Math.max(d.minutes, mins) } : d));
+  const top = Math.max(goal, ...week.map((d) => d.minutes), 1);
+  const streak = (st?.streak || 0) + (mins >= 1 && st && !(st.week.length && st.week[st.week.length - 1].minutes >= 1) ? 1 : 0);
+  return (
+    <Card>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <View style={{ width: 54, height: 54, borderRadius: 27, borderWidth: 5, borderColor: mins >= goal ? '#10b981' : C.line, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontWeight: '800', color: C.ink }}>{mins}m</Text>
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={{ color: C.ink, fontWeight: '700', fontSize: 16 }}>{mins >= goal ? '✓ Daily goal reached' : `${mins} of ${goal} minutes today`}</Text>
+          <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>
+            {streak ? `🔥 ${streak}-day reading streak${mins < 1 ? ' · read today to keep it' : ''}` : 'Read a little every day to start a streak'}
+          </Text>
+        </View>
+      </View>
+      {week.length ? (
+        <View style={{ flexDirection: 'row', gap: 5, alignItems: 'flex-end', height: 40, marginTop: 12 }}>
+          {week.map((d) => (
+            <View key={d.date} style={{ flex: 1, alignItems: 'center', gap: 3 }}>
+              <View style={{ width: '100%', height: Math.max(3, (d.minutes / top) * 28), borderRadius: 4, backgroundColor: d.minutes >= goal ? '#10b981' : '#c7d2fe' }} />
+              <Text style={{ fontSize: 10, color: C.faint }}>{d.day}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+      <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 10, marginBottom: 4 }}>My daily goal</Text>
+      <Chips items={GOALS.map((g) => [String(g), `${g} min`])} value={String(goal)} onChange={(v) => onGoal(Number(v))} />
+    </Card>
+  );
+}
+
 const MARK_COLORS: Record<string, string> = { key: 'Key point', quote: 'Quote to remember', char: 'Character', theme: 'Theme or lesson' };
 const READ_CSS = '<style>#nrText{font-family:Georgia,serif;font-size:17px;line-height:1.75}'
   + '#nrText h3.nr-h{font-family:inherit;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4338ca;margin:1.4em 0 .5em}'
@@ -155,10 +214,19 @@ export function NovelChapterScreen({ route, navigation }: any) {
   const [prefs, setPrefs] = useState<ReadPrefs>(DEFAULT_PREFS);
   const [aids, setAids] = useState(false);
   const [pct, setPct] = useState(0);
+  const [mins, setMins] = useState(0);
+  const [note, setNote] = useState('');
+  const [speaking, setSpeaking] = useState(false);
+  const jump = useRef<number | null>(route.params.para ?? null);
+  const lastAct = useRef(Date.now());
+  const say = useRef<{ on: boolean; i: number; texts: string[]; from: number }>({ on: false, i: 0, texts: [], from: 0 });
+  const voice = speech();
+  const flash = (t: string) => { setNote(t); setTimeout(() => setNote((x) => (x === t ? '' : x)), 2600); };
   const { data, error, loading, reload } = useLoad(async () => {
     await flushMarks().catch(() => {});                   // highlights made offline go up first
     return keptGet<any>(`/study/novel/chapters/${number}`);
   }, [number]);
+  const book = data?.title || 'novel';
   React.useEffect(() => { navigation.setOptions({ title: `Chapter ${number}` }); }, [navigation, number]);
   React.useEffect(() => {
     if (!data) return;
@@ -168,11 +236,41 @@ export function NovelChapterScreen({ route, navigation }: any) {
       if (!on) return;
       marks.current = m; reading.current = r; setPrefs(r.prefs);
       setPct(r.chapters[String(data.number)]?.pct || 0);
+      setMins(todayMinutes(r));
       setReady((x) => x + 1);
     });
     return () => { on = false; };
   }, [data]);
+  // Reading time for the daily goal: counted while this screen is open and the app is in
+  // front, and they scrolled in the last 90 seconds (or it is reading aloud).
+  useFocusEffect(useCallback(() => {
+    if (!data) return;
+    let active = AppState.currentState === 'active';
+    const sub = AppState.addEventListener('change', (st) => { active = st === 'active'; if (!active) stopSay(); });
+    const t = setInterval(() => {
+      if (!active || (!say.current.on && Date.now() - lastAct.current > 90000)) return;
+      addSeconds(book, 15).then((r) => setMins(todayMinutes(r)));
+    }, 15000);
+    return () => { clearInterval(t); sub.remove(); stopSay(); syncReading(book).catch(() => {}); };
+  }, [data?.title, data?.number]));
   const view = summary ? 'summary' : 'full';
+  // Read aloud with the phone's voice, a paragraph at a time from where they are
+  function stopSay() {
+    if (!say.current.on) return;
+    say.current.on = false; setSpeaking(false);
+    voice?.stop().catch(() => {});
+    doc.current?.run('NovelRead.unsay()');
+  }
+  function speakNext() {
+    const s2 = say.current;
+    if (!s2.on || !voice) return;
+    const k = s2.i - s2.from;
+    if (k >= s2.texts.length) { stopSay(); return; }
+    doc.current?.run(`NovelRead.say(${s2.i})`);
+    const text = s2.texts[k] || ' ';
+    const next = () => { if (say.current.on) { say.current.i += 1; lastAct.current = Date.now(); speakNext(); } };
+    voice.speak(text, { language: 'en-GB', rate: prefs.rate || 1, onDone: next, onError: next });
+  }
   // Rebuilt only on a new chapter or view, so a highlight doesn't reload the page.
   const body = useMemo(() => {
     if (!data || !ready) return '';
@@ -186,7 +284,9 @@ export function NovelChapterScreen({ route, navigation }: any) {
       + `\nNovelMarks.init({root:document.getElementById('nrText'),marks:${jsonInScript(marks.current)},chapter:${data.number},`
       + `view:${jsonInScript(view)},colors:${jsonInScript(MARK_COLORS)},bridge:true});`
       + NOVEL_READER_JS.replace(/<\/script/gi, '<\\/script')
-      + `\nNovelRead.init({root:document.getElementById('nrText'),prefs:${jsonInScript(reading.current?.prefs || DEFAULT_PREFS)},spot:${jsonInScript(resume)}});</script>`;
+      + `\nNovelRead.init({root:document.getElementById('nrText'),prefs:${jsonInScript(reading.current?.prefs || DEFAULT_PREFS)},spot:${jsonInScript(resume)},`
+      + `check:${summary ? 0 : Math.min(3, data.questions || 0)},jump:${summary ? 'null' : jsonInScript(jump.current)},`
+      + `bookmarks:${jsonInScript(summary ? [] : (reading.current?.bookmarks || []).filter((b) => b.chapter === data.number).map((b) => b.para))}});</script>`;
   }, [data, summary, ready]);
   const setPref = (p: Partial<ReadPrefs>) => {
     const next = { ...prefs, ...p };
@@ -196,7 +296,26 @@ export function NovelChapterScreen({ route, navigation }: any) {
     if (data) savePrefs(data.title || 'novel', next);
   };
   const onMessage = async (m: any) => {
+    if (m?.type === 'here') {                                // the paragraph they are on: bookmark it
+      if (!data) return;
+      const on = await toggleBookmark(book, data.number, m.para, m.text || '');
+      const r = await getReading(book); reading.current = r;
+      doc.current?.run(`NovelRead.marks(${jsonInScript(r.bookmarks.filter((b) => b.chapter === data.number).map((b) => b.para))})`);
+      flash(on ? 'Bookmarked · it is on the novel page' : 'Bookmark removed');
+      return;
+    }
+    if (m?.type === 'texts') {                               // the paragraphs to read aloud
+      say.current = { on: true, i: m.from, from: m.from, texts: m.texts || [] };
+      setSpeaking(true); speakNext();
+      return;
+    }
+    if (m?.type === 'check') {                               // the chapter check at the end
+      if (data) navigation.navigate('Practice', { source: `/study/novel/questions?ch=${data.number}&n=${Math.min(3, data.questions)}&shuffle=1`, title: `Chapter ${data.number} check` });
+      return;
+    }
+    if (m?.type === 'end') return;
     if (m?.type === 'rd') {                                  // where they are now (saved on the phone)
+      lastAct.current = Date.now();
       if (summary || !data) return;
       setPct(m.pct);
       saveSpot(data.title || 'novel', data.number, m.para, m.pct).then(() => getReading(data.title || 'novel')).then((r) => { reading.current = r; });
@@ -215,6 +334,20 @@ export function NovelChapterScreen({ route, navigation }: any) {
       const ok = await removeMark(m.data);
       if (ok) marks.current = marks.current.filter((x) => String(x.id) !== String(m.data));
       reply(ok);
+    } else if (m.op === 'define') {                         // a word's meaning in its sentence
+      const w = String(m.data?.word || '');
+      const mine = reading.current?.words.find((x) => x.word.toLowerCase() === w.toLowerCase());
+      if (mine) { reply({ meaning: mine.meaning, saved: true }); return; }
+      try {
+        const r: any = await api.post('/study/novel/define', { word: w, sentence: m.data?.sentence || '' });
+        reply({ meaning: r.meaning, saved: !!r.saved });
+      } catch (e: any) {
+        reply(null, e?.code === 'offline' ? 'Meanings need a connection. Words you saved work with no data.' : (e?.message || 'Could not find the meaning.'));
+      }
+    } else if (m.op === 'word') {
+      await saveWord(book, m.data.word, m.data.meaning, data?.number || 0);
+      reading.current = await getReading(book);
+      reply(true);
     }
   };
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
@@ -230,6 +363,17 @@ export function NovelChapterScreen({ route, navigation }: any) {
         <Button title="" label="Reading settings" icon="text-outline" kind={aids ? 'primary' : 'soft'} onPress={() => setAids(!aids)} style={{ width: 48, minHeight: 40, marginBottom: 6 }} />
         <Button title="My highlights" kind="soft" icon="color-wand-outline" onPress={() => doc.current?.run('NovelMarks.list()')} style={{ minHeight: 40, marginBottom: 6 }} />
       </View>
+      {!summary ? (
+        <View style={{ flexDirection: 'row', gap: 6, paddingHorizontal: 8, paddingBottom: 6 }}>
+          {voice ? (
+            <Button title={speaking ? 'Stop' : 'Listen'} label={speaking ? 'Stop reading aloud' : 'Read aloud'} icon={speaking ? 'stop-circle-outline' : 'volume-high-outline'} kind={speaking ? 'primary' : 'soft'}
+              onPress={() => { if (speaking) stopSay(); else { lastAct.current = Date.now(); doc.current?.run('NovelRead.texts(NovelRead.cur())'); } }}
+              style={{ flex: 1, minHeight: 38, marginBottom: 0 }} />
+          ) : null}
+          <Button title="Bookmark" icon="bookmark-outline" kind="soft" onPress={() => doc.current?.run('NovelRead.here()')} style={{ flex: 1, minHeight: 38, marginBottom: 0 }} />
+          <Button title="People" label="Who's who: the characters" icon="people-outline" kind="soft" onPress={() => { stopSay(); navigation.navigate('NovelPeople'); }} style={{ flex: 1, minHeight: 38, marginBottom: 0 }} />
+        </View>
+      ) : null}
       {aids ? (
         <View style={{ paddingHorizontal: 12, paddingBottom: 10, gap: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -254,6 +398,16 @@ export function NovelChapterScreen({ route, navigation }: any) {
               <Text style={{ color: C.muted, fontSize: 12.5 }}>Fades the other paragraphs so your eyes stay on the one you are reading</Text>
             </View>
           </Pressable>
+          {voice ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Text style={{ width: 92, color: C.muted, fontSize: 13 }}>Voice speed</Text>
+              {([[0.8, 'Slow'], [1, 'Normal'], [1.2, 'Fast']] as const).map(([r, label]) => (
+                <Pressable key={label} onPress={() => setPref({ rate: r })} style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 10, borderWidth: 2, borderColor: (prefs.rate || 1) === r ? C.brand : C.line }}>
+                  <Text style={{ color: C.ink, fontWeight: '700', fontSize: 13 }}>{label}</Text>
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
           {!summary && pct > 0.02 ? (
             <Pressable onPress={() => { doc.current?.run('NovelRead.top()'); restartChapter(data.title || 'novel', data.number); setPct(0); }}>
               <Text style={{ color: C.brand, fontWeight: '700' }}>Start this chapter again from the top</Text>
@@ -265,19 +419,110 @@ export function NovelChapterScreen({ route, navigation }: any) {
       {!summary ? (
         <View style={{ paddingHorizontal: 12, paddingTop: 8, borderTopWidth: 1, borderTopColor: C.line }}>
           <Text style={{ color: C.muted, fontSize: 12.5, textAlign: 'center' }}>
-            {pct >= 0.97 ? '✓ Chapter finished' : `${Math.round(pct * 100)}% read · about ${Math.max(1, Math.ceil((data.minutes || 1) * (1 - pct)))} min left`}
+            {note || ((pct >= 0.97 ? '✓ Chapter finished' : `${Math.round(pct * 100)}% read · about ${Math.max(1, Math.ceil((data.minutes || 1) * (1 - pct)))} min left`)
+              + ` · today ${mins} of ${reading.current?.stats?.goal || reading.current?.goal || 10} min`)}
           </Text>
         </View>
       ) : null}
       <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: summary ? 1 : 0, borderTopColor: C.line }}>
-        <Button title="" label="Back" icon="chevron-back" kind="ghost" disabled={!data.prev} onPress={() => { setSummary(false); setNumber(data.prev); }} style={{ width: 56 }} />
+        <Button title="" label="Back" icon="chevron-back" kind="ghost" disabled={!data.prev} onPress={() => { stopSay(); jump.current = null; setSummary(false); setNumber(data.prev); }} style={{ width: 56 }} />
         {data.questions
           ? <Button title={`${data.questions} question${data.questions === 1 ? '' : 's'} on this chapter`} style={{ flex: 1 }}
-              onPress={() => navigation.navigate('Practice', { source: `/study/novel/questions?ch=${data.number}&n=${Math.min(data.questions, 60)}&shuffle=1`, title: `Chapter ${data.number}` })} />
+              onPress={() => { stopSay(); navigation.navigate('Practice', { source: `/study/novel/questions?ch=${data.number}&n=${Math.min(data.questions, 60)}&shuffle=1`, title: `Chapter ${data.number}` }); }} />
           : <View style={{ flex: 1 }} />}
-        <Button title="" label="Next" icon="chevron-forward" kind="ghost" disabled={!data.next} onPress={() => { setSummary(false); setNumber(data.next); }} style={{ width: 56 }} />
+        <Button title="" label="Next" icon="chevron-forward" kind="ghost" disabled={!data.next} onPress={() => { stopSay(); jump.current = null; setSummary(false); setNumber(data.next); }} style={{ width: 56 }} />
       </View>
     </View>
+  );
+}
+
+// Who's who: the characters, from the chapter summaries.
+export function NovelPeopleScreen() {
+  const { data, error, loading, reload } = useLoad(() => keptGet<any>('/study/novel/characters'));
+  const [q, setQ] = useState('');
+  if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
+  if (loading || !data) return <Loading page />;
+  const all: any[] = data.characters || [];
+  const shown = all.filter((p) => !q || p.name.toLowerCase().includes(q.toLowerCase()));
+  const COL = ['#6366f1', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#14b8a6', '#ec4899'];
+  return (
+    <Screen refreshing={loading} onRefresh={reload}>
+      <H1>Who's who</H1>
+      <P muted>{String(data.book || '').split(' — ')[0]}</P>
+      {all.length > 6 ? <Field label="Find a character" icon="search" value={q} onChangeText={setQ} /> : null}
+      {!all.length ? <Card><P muted>No characters list yet. It comes from the chapter summaries your teachers write.</P></Card> : null}
+      {shown.map((p, i) => (
+        <Card key={p.name}>
+          <View style={{ flexDirection: 'row', gap: 12 }}>
+            <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: COL[all.indexOf(p) % COL.length], alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ color: '#fff', fontWeight: '800', fontSize: 16 }}>{p.name.slice(0, 1).toUpperCase()}</Text>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: C.ink, fontWeight: '700', fontSize: 16 }}>{p.name}</Text>
+              <Text style={{ color: C.ink, marginTop: 3, lineHeight: 21 }}>{p.about}</Text>
+              {(p.more || []).map((m: any) => (
+                <Text key={m.chapter + m.about} style={{ color: C.muted, marginTop: 4, lineHeight: 20 }}>Chapter {m.chapter}: {m.about}</Text>
+              ))}
+              <Text style={{ color: C.faint, fontSize: 12, marginTop: 6 }}>In chapter{p.chapters.length === 1 ? '' : 's'} {p.chapters.join(', ')}</Text>
+            </View>
+          </View>
+        </Card>
+      ))}
+    </Screen>
+  );
+}
+
+// The words they looked up and saved, with a test-yourself mode.
+export function NovelWordsScreen() {
+  const [rd, setRd] = useState<Reading | null>(null);
+  const [book, setBook] = useState('');
+  const [test, setTest] = useState(false);
+  const [i, setI] = useState(0);
+  const [shown, setShown] = useState(false);
+  const load = useCallback(async () => {
+    const n = await keptGet<any>('/study/novel').catch(() => null);
+    if (!n?.title) return;
+    setBook(n.title);
+    setRd(await getReading(n.title));
+    setRd({ ...(await syncReading(n.title)) });
+  }, []);
+  useFocusEffect(useCallback(() => { load(); }, [load]));
+  const words = rd?.words || [];
+  const order = useMemo(() => words.map((_, k) => k).sort((a, b) => ((a * 7919 + 13) % 101) - ((b * 7919 + 13) % 101)), [words.length]);
+  if (!rd) return <Loading page />;
+  return (
+    <Screen>
+      <H1>My words</H1>
+      <P muted>Words you looked up while reading. Select a word in a chapter and tap Meaning to add more.</P>
+      {words.length ? <Chips items={[['list', `List (${words.length})`], ['test', 'Test myself']]} value={test ? 'test' : 'list'} onChange={(v) => { setTest(v === 'test'); setI(0); setShown(false); }} /> : null}
+      {!words.length ? <Card><P muted>No words yet. While reading, press and hold a word you don't know, then tap Meaning and save it.</P></Card> : null}
+      {test && words.length ? (() => {
+        const w = words[order[i % order.length]] || words[0];
+        return (
+          <>
+            <Pressable onPress={() => setShown(!shown)} accessibilityRole="button" accessibilityLabel={shown ? w.meaning : `${w.word}. Tap to see the meaning`}>
+              <Card style={{ minHeight: 170, alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ color: C.ink, fontSize: 26, fontWeight: '800' }}>{w.word}</Text>
+                <Text style={{ color: C.ink, fontSize: 16, textAlign: 'center', marginTop: 10, lineHeight: 23 }}>{shown ? w.meaning : ''}</Text>
+                <Text style={{ color: C.faint, fontSize: 12, marginTop: 10 }}>{shown ? `Word ${(i % order.length) + 1} of ${order.length}` : 'Tap to see the meaning'}</Text>
+              </Card>
+            </Pressable>
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <Button title="Back" kind="ghost" onPress={() => { setI((i - 1 + order.length) % order.length); setShown(false); }} style={{ flex: 1 }} />
+              <Button title="Next" onPress={() => { setI((i + 1) % order.length); setShown(false); }} style={{ flex: 1 }} />
+            </View>
+          </>
+        );
+      })() : words.length ? (
+        <Card style={{ paddingVertical: 4 }}>
+          {words.map((w) => (
+            <Row key={w.word} title={w.word} sub={w.meaning + (w.chapter ? ` · chapter ${w.chapter}` : '')}
+              right={<Pressable accessibilityLabel={`Remove ${w.word}`} hitSlop={10} onPress={async () => { await removeWord(book, w.word); setRd({ ...(await getReading(book)) }); }}>
+                <Icon name="trash-outline" size={19} color={C.faint} /></Pressable>} />
+          ))}
+        </Card>
+      ) : null}
+    </Screen>
   );
 }
 

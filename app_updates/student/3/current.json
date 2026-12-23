@@ -1,12 +1,12 @@
 {
- "id": "b0be514f-f704-8641-5a3c-b4f6704d9834",
+ "id": "a5c39110-8f66-c824-e9c4-3b0cbe63b527",
  "runtimeVersion": "3",
- "createdAt": "2026-12-23T15:38:16.000Z",
- "appVersion": "1.5.0",
+ "createdAt": "2026-12-23T16:03:18.000Z",
+ "appVersion": "1.6.0",
  "launchAsset": {
-  "path": "_expo/static/js/android/index-ee49bb2983f8b68c64e1cbf69eb2c376.hbc",
-  "hash": "0e9y_HTOCRMiwW8xeqyJuDMxitn_wEiPX-O28AS2hmM",
-  "key": "42d87501f09a0bf6510a4776524ac1c3",
+  "path": "_expo/static/js/android/index-e2e867a809030644f2d2006b3c8f9448.hbc",
+  "hash": "Kf3anA57gfp7DHow2j55vHzxjYu-4s9Ikv5yfcVSuAM",
+  "key": "ed0e1f1eaf071ee7357eb9b7d37d233b",
   "contentType": "application/javascript",
   "fileExtension": ".hbc"
  },
@@ -205,7 +205,7 @@
   "expoClient": {
    "name": "EduSyncra",
    "slug": "edusyncra",
-   "version": "1.5.0",
+   "version": "1.6.0",
    "runtimeVersion": "3",
    "orientation": "portrait",
    "icon": "./assets/icon.png",
@@ -225,7 +225,7 @@
    },
    "android": {
     "package": "com.edusyncra.app",
-    "versionCode": 13,
+    "versionCode": 14,
     "adaptiveIcon": {
      "foregroundImage": "./assets/adaptive-icon.png",
      "backgroundColor": "#11433C"

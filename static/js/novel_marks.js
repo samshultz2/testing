@@ -2,9 +2,12 @@
    website reader and the student app (mobile/src/components/novelMarksJs.ts is
    generated from this file: run `python3 scripts/sync_novel_marks.py`).
 
-   NovelMarks.init({root, marks, chapter, view, colors, save, remove})
+   NovelMarks.init({root, marks, chapter, view, colors, save, remove, define, saveWord})
      save(mark, done)   -> done(savedMark) or done(null, 'error text')
      remove(id, done)   -> done(true / false)
+     define({word, sentence, chapter}, done) -> done({meaning}) or done(null, 'error text')   (optional)
+     saveWord({word, meaning, chapter}, done) -> done(true) or done(false, 'error text')     (optional)
+   Selecting a single word offers "Meaning" when define is given (or bridge).
    or {bridge: true} to talk to the app (postMessage; the app answers with
    NovelMarks.reply(req, result)).
 
@@ -39,7 +42,9 @@
     '.nm-list .nm-n{display:block;margin-top:3px;color:#334155}' +
     '.nm-empty{color:#64748b;margin:6px 0 10px}' +
     '.nm-tip{color:#64748b;font-size:13px;margin:0 0 8px}' +
-    '.nm-err{color:#b91c1c;font-size:13px;margin:6px 0 0}';
+    '.nm-err{color:#b91c1c;font-size:13px;margin:6px 0 0}' +
+    '.nm-mean{background:#eef2ff;color:#3730a3;font-weight:700;font-size:13px}' +
+    '.nm-word{font-size:20px;font-weight:800;margin:2px 0 6px}.nm-def{margin:0 0 10px;font-size:16px;line-height:1.5}';
 
   function el(tag, cls, text) {
     var e = d.createElement(tag);
@@ -140,15 +145,25 @@
     return null;
   }
 
+  // ---- talking to the app (phone WebView, or the frame in the web build) --------
+  function send(m) {
+    if (typeof w.post === 'function') { w.post(m); return; }
+    if (w.ReactNativeWebView) w.ReactNativeWebView.postMessage(JSON.stringify(m));
+    else if (w.parent !== w) w.parent.postMessage(JSON.stringify(m), '*');
+  }
+
   // ---- talking to the school ---------------------------------------------------
   function call(op, data, done) {
     if (S.cfg.bridge) {
       var req = ++S.seq;
       S.pend[req] = done;
-      w.ReactNativeWebView.postMessage(JSON.stringify({type: 'nm', op: op, req: req, data: data}));
+      send({type: 'nm', op: op, req: req, data: data});
       return;
     }
-    if (op === 'save') S.cfg.save(data, done); else S.cfg.remove(data, done);
+    if (op === 'save') S.cfg.save(data, done);
+    else if (op === 'remove') S.cfg.remove(data, done);
+    else if (op === 'define') S.cfg.define(data, done);
+    else if (op === 'word') S.cfg.saveWord(data, done);
   }
 
   // ---- the bar shown over a selection ---------------------------------------
@@ -174,6 +189,14 @@
     var bar = S.bar = el('div', 'nm-bar');
     bar.setAttribute('role', 'toolbar');
     bar.setAttribute('aria-label', 'Highlight');
+    var word = norm(r.toString());
+    if ((S.cfg.bridge || S.cfg.define) && /^[A-Za-z][A-Za-z'\u2019-]{1,29}$/.test(word)) {
+      var mb = el('button', 'nm-c nm-mean', '\ud83d\udcd6 Meaning');
+      mb.type = 'button';
+      mb.addEventListener('mousedown', keep);
+      mb.addEventListener('click', function () { define(word, r); });
+      bar.appendChild(mb);
+    }
     Object.keys(S.cfg.colors).forEach(function (c) {
       var b = el('button', 'nm-c');
       b.type = 'button';
@@ -213,6 +236,44 @@
       var at = find(normText(textNodes()), saved);
       if (at) { saved._found = true; wrap(at.a, at.b, saved); }
       if (withNote) openSheet(saved, true);
+    });
+  }
+
+  // ---- a word's meaning (in the sense used in this sentence) ---------------------
+  function define(word, r) {
+    var blk = r.startContainer;
+    while (blk && blk !== S.cfg.root && !/^(P|LI|BLOCKQUOTE|H3|H4)$/.test(blk.nodeName || '')) blk = blk.parentNode;
+    var sentence = norm(blk && blk !== S.cfg.root ? blk.textContent : '').slice(0, 400);
+    word = word.replace(/[\u2019']s$/, '');
+    try { w.getSelection().removeAllRanges(); } catch (e) {}
+    closeAll();
+    var sh = S.sheet = el('div', 'nm-sheet');
+    sh.setAttribute('role', 'dialog');
+    sh.setAttribute('aria-label', 'Meaning of ' + word);
+    sh.appendChild(el('div', 'nm-word', word));
+    var p = el('p', 'nm-def', 'Looking it up\u2026');
+    sh.appendChild(p);
+    var row = el('div', 'nm-row');
+    var close = el('button', 'nm-c', 'Close');
+    close.type = 'button';
+    close.addEventListener('click', closeAll);
+    row.appendChild(close);
+    sh.appendChild(row);
+    d.body.appendChild(sh);
+    call('define', {word: word, sentence: sentence, chapter: S.cfg.chapter}, function (res, err) {
+      if (S.sheet !== sh) return;
+      if (!res || !res.meaning) { p.textContent = err || 'Could not find the meaning. Try again.'; return; }
+      p.textContent = res.meaning;
+      if (res.saved) { row.insertBefore(el('span', 'nm-tip', '\u2713 In My words'), close); return; }
+      var save = el('button', 'nm-go', '+ Save to My words');
+      save.type = 'button';
+      save.addEventListener('click', function () {
+        save.disabled = true;
+        call('word', {word: word, meaning: res.meaning, chapter: S.cfg.chapter}, function (ok, e) {
+          if (ok) { save.textContent = '\u2713 Saved'; } else { save.disabled = false; toast(e || 'Could not save the word.'); }
+        });
+      });
+      row.insertBefore(save, close);
     });
   }
 
@@ -340,7 +401,7 @@
         if (m) openSheet(m, false);
       });
       d.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
-      if (cfg.bridge && w.ReactNativeWebView) w.ReactNativeWebView.postMessage(JSON.stringify({type: 'nm-ready'}));
+      if (cfg.bridge) send({type: 'nm-ready'});
     },
     list: openList,
     jump: jump,

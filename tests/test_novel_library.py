@@ -361,7 +361,7 @@ def test_chapter_summary_and_chapter_questions(app, auth_client, novel):
     home = c.get('/exam/mock-jamb/study/novel').get_data(as_text=True)
     assert 'ch=1' in home and 'Quiz' in home
     full = c.get('/exam/mock-jamb/study/novel/read/1').get_data(as_text=True)
-    assert 'Full text of chapter 1.' in full and 'view=summary' in full and 'Answer chapter 1 questions' in full
+    assert 'Full text of chapter 1.' in full and 'view=summary' in full and 'Check what I remember' in full and 'Chapter check' in full
     summ = c.get('/exam/mock-jamb/study/novel/read/1?view=summary').get_data(as_text=True)
     assert 'In short: Tola arrives.' in summ and 'Full text of chapter 1.' not in summ
     # chapter 2 has no summary: no switch, and ?view=summary falls back to the full text

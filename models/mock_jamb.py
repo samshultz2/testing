@@ -984,6 +984,20 @@ class NovelReading(db.Model):
     __table_args__ = (db.UniqueConstraint('student_id', 'novel_id', name='unique_novel_reading'),)
 
 
+class NovelWordMeaning(db.Model):
+    """A short meaning of a word as used in the novel, looked up once (by AI,
+    from the word and its sentence only) and shared by every student."""
+    __tablename__ = 'novel_word_meanings'
+
+    id = db.Column(db.Integer, primary_key=True)
+    novel_id = db.Column(db.Integer, db.ForeignKey('jamb_novels.id', ondelete='CASCADE'), nullable=False)
+    word = db.Column(db.String(40), nullable=False)
+    meaning = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+    __table_args__ = (db.UniqueConstraint('novel_id', 'word', name='unique_novel_word'),)
+
+
 class NovelMark(db.Model):
     """A student's highlight on a novel chapter (or its summary), with an
     optional note: what to remember for the exam. Found again on the page by
