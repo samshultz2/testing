@@ -548,9 +548,11 @@ function Birthdays({ data, navigation }: { data: { today: any[]; week: any[] }; 
                 <Text style={{ color: C.muted, fontSize: 12, marginTop: 2, textAlign: 'center' }} numberOfLines={1}>{s.class_name || 'No class'}</Text>
                 <View style={{ marginTop: 7, paddingHorizontal: 9, paddingVertical: 3, borderRadius: 99, backgroundColor: s.now ? tbg('#fce7f3') : C.card }}>
                   <Text style={{ color: s.now ? tfg('#db2777') : C.slate, fontSize: 11.5, fontFamily: F.bold }} numberOfLines={1}>
-                    {s.now ? 'Today' : `${dayOf(s.date_label)} ${s.date_label}`}{age ? ` · turns ${age}` : ''}
+                    {s.now ? 'Today' : `${dayOf(s.date_label)} ${s.date_label}`}
                   </Text>
                 </View>
+                {/* The age on its own line, so a long date never cuts it off */}
+                {age ? <Text style={{ color: s.now ? tfg('#db2777') : C.muted, fontSize: 12, fontFamily: F.semi, marginTop: 4 }} numberOfLines={1}>turns {age}</Text> : null}
               </Pressable>
             );
           })}
