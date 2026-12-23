@@ -17,7 +17,7 @@ export type Reading = {
 };
 
 const KEY = 'novel_reading';
-export const DEFAULT_PREFS: ReadPrefs = { size: 18, theme: 'light', guide: false };
+export const DEFAULT_PREFS: ReadPrefs = { size: 18, theme: 'light', guide: true };
 
 export async function getReading(book: string): Promise<Reading> {
   const r = await vault.get<Reading>(KEY).catch(() => null);

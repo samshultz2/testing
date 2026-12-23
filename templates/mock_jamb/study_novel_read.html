@@ -135,6 +135,7 @@
   function get(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(e){return d;}}
   function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   var pref=get(K,{fs:1.12,look:'paper'}), LOOKS=['paper','white','night'];
+  if(pref.guide===undefined)pref.guide=true;   // reading guide on unless they turned it off
   function apply(){root.style.setProperty('--fs',pref.fs+'rem');root.setAttribute('data-look',pref.look);}
   apply();
   document.getElementById('nrSmaller').addEventListener('click',function(){pref.fs=Math.max(.9,+(pref.fs-.08).toFixed(2));apply();put(K,pref);});
