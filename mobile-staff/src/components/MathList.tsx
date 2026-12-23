@@ -55,7 +55,7 @@ ${DARK ? DARK_CSS : ''}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)'],['$','$']],displayMath:[['\\\\[','\\\\]'],['$$','$$']],
- macros:{exponentialE:'{e}',imaginaryI:'{i}',imaginaryJ:'{j}',differentialD:'{\\\\mathrm{d}}',placeholder:['',1]}},
+ macros:{exponentialE:'{e}',imaginaryI:'{i}',imaginaryJ:'{j}',differentialD:'{\\\\mathrm{d}}',placeholder:['',1],href:['{#2}',2],url:['{\\\\texttt{#1}}',1],style:['{#2}',2],class:['{#2}',2],cssId:['{#2}',2],data:['{#2}',2],tooltip:['{#1}',2],toggle:['{#1}',1],mathtip:['{#1}',2]}},
  options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},
  chtml:{fontURL:'${base}/static/vendor/mathjax/output/chtml/fonts/woff-v2'},
  startup:{typeset:false,ready:function(){MathJax.startup.defaultReady();window.__mj=true;typeset();}}};

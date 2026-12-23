@@ -19,7 +19,9 @@
 
   if (!window.MathJax) {
     window.MathJax = {
-      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']],
+             // links / page styles from question text are never made: these just show their content
+             macros: { href: ['{#2}', 2], url: ['{\\texttt{#1}}', 1], style: ['{#2}', 2], class: ['{#2}', 2], cssId: ['{#2}', 2], data: ['{#2}', 2], tooltip: ['{#1}', 2], toggle: ['{#1}', 1], mathtip: ['{#1}', 2] } },
       options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
       // Self-hosted fonts (see /static/vendor/mathjax) so the exam never depends
       // on a CDN — works offline and on networks that block jsdelivr.

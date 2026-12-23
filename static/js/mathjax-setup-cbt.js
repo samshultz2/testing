@@ -23,7 +23,11 @@
         macros: {
           exponentialE: '{e}', imaginaryI: '{i}', imaginaryJ: '{j}',
           differentialD: '{\\mathrm{d}}', capitalDifferentialD: '{\\mathrm{D}}',
-          placeholder: ['', 1]
+          placeholder: ['', 1],
+          // links, page styles and element ids/classes from question text are
+          // never made: these commands just show their content
+          href: ['{#2}', 2], url: ['{\\texttt{#1}}', 1], style: ['{#2}', 2], class: ['{#2}', 2], cssId: ['{#2}', 2],
+          data: ['{#2}', 2], tooltip: ['{#1}', 2], toggle: ['{#1}', 1], mathtip: ['{#1}', 2]
         }
       },
       options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
