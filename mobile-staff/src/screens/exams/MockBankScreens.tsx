@@ -432,7 +432,7 @@ function CalcCard({ d, notify, refresh, onPick }: { d: any; notify: (k: any, m: 
   const start = async (redo: boolean, aside = false) => {
     if (!(await confirm(redo ? 'Redo every explanation?' : aside ? `Send the ${c.aside} set-aside question${c.aside === 1 ? '' : 's'} again?` : `Rewrite up to ${c.pending} explanation${c.pending === 1 ? '' : 's'}?`,
       redo ? 'Every unreported, not-unsure question in this subject is sent again, including ones already rewritten. This uses more AI credit.'
-        : aside ? 'These came back incomplete twice in an earlier run. They get one more go.'
+        : aside ? 'These failed in 3 runs in a row. They get one more go; if one keeps failing, open it: a missing figure or a wrong key is the usual cause.'
         : 'Half the AI price, usually done within the hour. You can close the app and come back.', 'Start'))) return;
     setBusy(true);
     const r = await act(M + '/bank/calc-explain', { subject_id: d.subject_id || '', redo: redo ? '1' : '', aside: aside ? '1' : '' });
@@ -474,7 +474,7 @@ function CalcCard({ d, notify, refresh, onPick }: { d: any; notify: (k: any, m: 
                 {c.aside ? <Button title={`Send the ${c.aside} set-aside again`} icon="reload" kind="soft" disabled={busy} onPress={() => start(false, true)} style={{ marginTop: 8, minHeight: 44 }} /> : null}
                 {c.picture || c.aside ? (
                   <Text style={{ color: C.muted, fontSize: 12, marginTop: 8, lineHeight: 17 }}>
-                    {`Not counted as waiting: ${[c.picture ? `${c.picture} waiting for a picture (sent once they have one)` : '', c.aside ? `${c.aside} set aside after coming back incomplete twice` : ''].filter(Boolean).join('; ')}.`}
+                    {`Not counted as waiting: ${[c.picture ? `${c.picture} waiting for a picture (sent once they have one)` : '', c.aside ? `${c.aside} set aside after failing in 3 runs in a row` : ''].filter(Boolean).join('; ')}.`}
                   </Text>
                 ) : null}
                 </>

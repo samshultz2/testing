@@ -440,7 +440,7 @@
         <button type="button" class="rs-btn ghost sm" data-calc-run="1"><i class="fas fa-rotate" aria-hidden="true"></i> Redo all</button>
       </div>
       {% if calc.picture or calc.aside %}<small class="rs-muted" style="display:block;margin-bottom:.3rem"><i class="fas fa-circle-info" aria-hidden="true"></i>
-        Not counted as waiting:{% if calc.picture %} {{ calc.picture }} waiting for a picture (they're sent once they have one){% endif %}{% if calc.picture and calc.aside %};{% endif %}{% if calc.aside %} {{ calc.aside }} set aside after coming back incomplete twice{% endif %}.</small>{% endif %}
+        Not counted as waiting:{% if calc.picture %} {{ calc.picture }} waiting for a picture (they're sent once they have one){% endif %}{% if calc.picture and calc.aside %};{% endif %}{% if calc.aside %} {{ calc.aside }} set aside after failing in 3 runs in a row{% endif %}.</small>{% endif %}
       <small class="rs-muted">To try it first, press <b>Select</b> above the questions and tick a few (or tick none to use this page's questions), then press “Try”. Then open their “Why the answer is correct”. A try of up to 20 questions goes straight to Claude and takes a few minutes; bigger runs use the half-price queue and usually finish within the hour. Either way you can leave this page meanwhile.</small>
       {% else %}
       <p class="rs-muted" style="margin:0;font-size:.8rem"><i class="fas fa-circle-info" aria-hidden="true"></i> This needs the background worker turned on for this school.</p>

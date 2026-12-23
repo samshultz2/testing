@@ -155,9 +155,8 @@ def test_unreported_not_unsure_questions_are_sent_with_their_answer(app, monkeyp
         # couldn't reach the answer: remembered, not counted as waiting
         assert calc_explain.unreached_ids(sid) == {rows['differ']}
         # a second run sends nothing already done (either layout) or reported; the one that came
-        # back bad twice is set aside (not waiting), with its own "send again"
-        assert calc_explain.eligible_ids(sid) == [] and calc_explain.aside_ids(sid) == {rows['letter']}
-        assert calc_explain.eligible_ids(sid, aside=True) == [rows['letter']]
+        # back bad still waits (an ordinary rerun sends it), it's only set aside after 3 runs
+        assert set(calc_explain.eligible_ids(sid)) == {rows['letter']} and calc_explain.aside_ids(sid) == set()
         assert set(calc_explain.eligible_ids(sid, redo=True)) == {rows[k] for k in ('calc', 'teacher', 'notcalc', 'differ', 'letter', 'unchecked')}
 
 
@@ -422,8 +421,15 @@ def test_waiting_count_reaches_zero_after_a_run(app, monkeypatch):
     c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, '_csrf_token': _csrf(c)})
     _drain(app, queue)
     after = c.get(f'/mock-jamb/bank/calc-explain/status?subject_id={sid}').get_json()
-    assert after['pending'] == 0 and after['aside'] == 1 and after['picture'] == 1     # 'letter' came back bad twice
-    assert 'set aside' in after['state']['message']
+    # 'letter' came back bad: it still waits, so an ordinary rerun sends it (not set aside after one run)
+    assert (after['pending'], after['aside'], after['picture']) == (1, 0, 1)
+    assert 'running it again sends them' in after['state']['message']
+    for n in (2, 3):                                                                   # the same in 2 more runs
+        j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, '_csrf_token': _csrf(c)}).get_json()
+        assert j['ok'] and j['state']['total'] == 1
+        _drain(app, queue)
+    after = c.get(f'/mock-jamb/bank/calc-explain/status?subject_id={sid}').get_json()
+    assert (after['pending'], after['aside']) == (0, 1)                                # now set aside
     page = c.get(f'/mock-jamb/bank?subject_id={sid}').get_data(as_text=True)
     assert 'Send the 1 set-aside one again' in page and 'Nothing waiting' in page
     kinds[rows['letter']] = 'calc'                                                     # this time it comes back fine
@@ -435,3 +441,17 @@ def test_waiting_count_reaches_zero_after_a_run(app, monkeypatch):
     with app.app_context():
         assert calc_explain.MARK in db.session.get(MockJAMBQuestion, rows['letter']).explanation
         db.session.delete(db.session.get(MockJAMBQuestion, pic_id)); db.session.commit()
+
+
+
+def test_a_question_that_comes_back_later_is_not_set_aside(app, monkeypatch):
+    """Lost in one run, written in the next: its count starts again."""
+    from models import db, MockJAMBQuestion
+    from utils import calc_explain as ce
+    sid, rows = _seed(app)
+    with app.app_context():
+        q = db.session.get(MockJAMBQuestion, rows['calc'])
+        ce._settle_lost([q], [q.id]); ce._settle_lost([q], [q.id])
+        assert ce._lost_counts(sid) == {q.id: 2} and ce.aside_ids(sid) == set()
+        ce.apply([q], {q.id: _reply('calc')}, {'rewritten': 0, 'concept': 0, 'unreached': 0, 'left': 0, 'failed': 0})
+        assert ce._lost_counts(sid) == {}

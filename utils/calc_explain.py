@@ -114,34 +114,49 @@ def _remember_unreached(subject_id, ids, drop=()):
                        "Bank questions whose marked answer the AI couldn't work out (explanation rewrite)")
 
 
+ASIDE_AFTER = 3     # runs in a row a question must come back lost before it is set aside
+
+
 def _aside_key(subject_id):
-    return f'mock_calc_explain_aside_{int(subject_id)}'
+    return f'mock_calc_explain_lost_{int(subject_id)}'
 
 
-def aside_ids(subject_id):
-    """Questions that came back incomplete or not at all twice in a run: not
-    counted as waiting (so the count can reach 0); "Send them again", Redo
-    all and Try still send them."""
+def _lost_counts(subject_id):
+    """{question id: runs in a row it came back lost (incomplete or not at
+    all, even after the in-run retry)}."""
     from models import SchoolSettings
     try:
         v = SchoolSettings.get(_aside_key(subject_id))
     except Exception:
-        return set()
-    return {int(x) for x in v} if isinstance(v, list) else set()
+        return {}
+    return {int(k): int(n) for k, n in v.items()} if isinstance(v, dict) else {}
+
+
+def aside_ids(subject_id):
+    """Questions lost in ASIDE_AFTER runs in a row: not counted as waiting,
+    so the count can reach 0 ("Send the set-aside ones again", Redo all and
+    Try still send them). Ones lost fewer times stay waiting, so an ordinary
+    rerun picks them up as before."""
+    return {i for i, n in _lost_counts(subject_id).items() if n >= ASIDE_AFTER}
 
 
 def _remember_aside(subject_id, ids, drop=()):
     from models import SchoolSettings
-    have = (aside_ids(subject_id) | {int(i) for i in ids}) - {int(i) for i in drop}
-    SchoolSettings.set(_aside_key(subject_id), sorted(have), 'json',
-                       'Bank questions whose AI explanation came back incomplete twice (explanation rewrite)')
+    have = _lost_counts(subject_id)
+    for i in ids:
+        have[int(i)] = have.get(int(i), 0) + 1
+    for i in drop:
+        have.pop(int(i), None)
+    SchoolSettings.set(_aside_key(subject_id), {str(k): v for k, v in sorted(have.items())}, 'json',
+                       'Bank questions whose AI explanation came back lost, runs in a row (explanation rewrite)')
 
 
 def _settle_lost(questions, lost_ids):
-    """After the last try: the lost ones are set aside, per subject."""
+    """After the last try in a run: count one more lost run for each."""
+    lost = {int(i) for i in lost_ids}
     by = {}
     for q in questions:
-        if q.id in set(lost_ids):
+        if q.id in lost:
             by.setdefault(q.subject_id, []).append(q.id)
     for sid, ids in by.items():
         _remember_aside(sid, ids)
@@ -483,7 +498,7 @@ def apply(questions, replies, res, retry=None):
         if unreached.get(sid) or (reached.get(sid) and set(reached[sid]) & unreached_ids(sid)):
             _remember_unreached(sid, unreached.get(sid, []), drop=reached.get(sid, []))
         settled = set(reached.get(sid, [])) | set(unreached.get(sid, []))
-        if settled & aside_ids(sid):
+        if settled & set(_lost_counts(sid)):
             _remember_aside(sid, [], drop=settled)
     db.session.flush()
     return res
@@ -772,16 +787,16 @@ def summary(st):
         bits.append(f"{st['unreached']} where the AI couldn't work its way to the marked answer (left as they were; "
                     "these aren't sent again unless you press Redo all, and may have a wrong key or a missing figure)")
     if st.get('left'):
-        bits.append(f"{st['left']} came back incomplete twice (left as they were and set aside)")
+        bits.append(f"{st['left']} came back incomplete twice (left as they were)")
     if st.get('failed'):
         why = st.get('why') or {}
         names = {'cut_off': 'cut off', 'unreadable': 'unreadable', 'refused': 'declined', 'error': 'errors', 'expired': 'expired'}
         detail = ', '.join(f"{names.get(k, k)}: {v}" for k, v in sorted(why.items()) if v)
-        bits.append(f"{st['failed']} didn't come back even after a second try{f' ({detail})' if detail else ''}; set aside")
+        bits.append(f"{st['failed']} didn't come back even after a second try{f' ({detail})' if detail else ''}")
     text = 'Done: ' + ', '.join(bits) + '.'
     if st.get('left') or st.get('failed'):
-        text += (' Set-aside questions are not counted as waiting; press "Send the set-aside ones again" to give '
-                 'them another go.')
+        text += (' These still count as waiting, so running it again sends them. One that fails in {} runs in a row '
+                 'is set aside (not counted as waiting) with its own "Send the set-aside ones again" button.'.format(ASIDE_AFTER))
     return text
 
 
