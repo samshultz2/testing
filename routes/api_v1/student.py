@@ -430,26 +430,49 @@ def result_mock_check():
     return jsonify(mock=mr.exam_dict(exam), result=res, uses_left=card.uses_left)
 
 
-@api_v1_bp.route('/results/mock/<int:exam_id>/pdf')
-@student_required
-def result_mock_pdf(exam_id):
-    """The printed competence result slip, as the school prints it (default look)."""
+def _mock_slip_pdf(st, exam):
+    """The printed competence result slip, as the school prints it (the print
+    page's default look), for this student only."""
     from utils.mock_waec_pdf import result_slips_pdf
     from utils.school import school_profile
     from models import MockWAECAnalytics
-    st = g.api_student
-    exam, res, err = _load_mock(st, exam_id)
-    if err is not None:
-        return err
+    from routes.mock_waec import _PDF_FLAGS, _PDF_FLAGS_OFF
     slip = {'student': st, 'summary': MockWAECAnalytics.get_student_exam_summary(st.id, exam.id)}
     try:
         from routes.mock_waec import _with_class
         slip = _with_class([slip])[0]
     except Exception:
         pass
-    from routes.mock_waec import _PDF_FLAGS, _PDF_FLAGS_OFF
-    opts = {f: f not in _PDF_FLAGS_OFF for f in _PDF_FLAGS}      # the print page's defaults
+    opts = {f: f not in _PDF_FLAGS_OFF for f in _PDF_FLAGS}
     opts['name_fmt'] = None
-    buf = result_slips_pdf([slip], exam, school_profile(), opts=opts, signers='both')
-    return send_file(buf, mimetype='application/pdf', as_attachment=True,
+    return result_slips_pdf([slip], exam, school_profile(), opts=opts, signers='both')
+
+
+@api_v1_bp.route('/results/mock/<int:exam_id>/pdf')
+@student_required
+def result_mock_pdf(exam_id):
+    st = g.api_student
+    exam, res, err = _load_mock(st, exam_id)
+    if err is not None:
+        return err
+    return send_file(_mock_slip_pdf(st, exam), mimetype='application/pdf', as_attachment=True,
                      download_name=f'{st.student_id}_{(exam.name or "mock").replace(" ", "_")}_result.pdf')
+
+
+@api_v1_bp.route('/results/mock/<int:exam_id>/slip.png')
+@student_required
+def result_mock_slip_png(exam_id):
+    """The slip's first page as a picture (about ?w pixels wide), for the preview on the result screen."""
+    import fitz
+    from flask import Response
+    st = g.api_student
+    exam, res, err = _load_mock(st, exam_id)
+    if err is not None:
+        return err
+    data = _mock_slip_pdf(st, exam).getvalue()
+    w = min(max(request.args.get('w', 1000, type=int), 300), 1600)
+    with fitz.open(stream=data, filetype='pdf') as doc:
+        page = doc[0]
+        zoom = w / page.rect.width
+        png = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False).tobytes('png')
+    return Response(png, mimetype='image/png', headers={'Cache-Control': 'private, no-store'})

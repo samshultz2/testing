@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { View } from 'react-native';
-import { api } from '../api';
+import { ActivityIndicator, Image, Pressable, View } from 'react-native';
+import { api, getBaseUrl, getToken } from '../api';
 import { openPdf } from '../pdf';
 import { useLoad } from '../useLoad';
 import { Button, C, Card, ErrorBox, H1, Loading, P, Pill, Screen, Text } from '../ui';
@@ -23,6 +23,7 @@ export default function MockWaecResultScreen({ route }: any) {
   const { data, error, loading, reload } = useLoad(async () => initial || api.get('/results/mock/' + examId), [examId]);
   const [busy, setBusy] = useState(false);
   const [pdfErr, setPdfErr] = useState('');
+  const [slipState, setSlipState] = useState<'loading' | 'ok' | 'error'>('loading');
 
   const download = async () => {
     setBusy(true); setPdfErr('');
@@ -39,6 +40,26 @@ export default function MockWaecResultScreen({ route }: any) {
       <H1>{m.title} Result</H1>
       <P muted>{[m.name !== m.title ? m.name : '', m.session, m.date].filter(Boolean).join(' · ')}</P>
       {data.uses_left !== undefined ? <P muted>Card checks left: {data.uses_left}</P> : null}
+      {/* The result slip as the school prints it (drawn by the server for this student only); tap for the PDF */}
+      {slipState !== 'error' ? (
+        <Card style={{ padding: 8 }}>
+          <Pressable onPress={download} accessibilityLabel="Open your result slip as a PDF"
+            style={({ pressed }) => [pressed && { opacity: 0.8 }]}>
+            <View style={{ width: '100%', aspectRatio: 210 / 297, borderRadius: 8, overflow: 'hidden', backgroundColor: '#fff' }}>
+              <Image source={{ uri: `${getBaseUrl()}/api/v1/results/mock/${examId}/slip.png?w=1000`, headers: { Authorization: 'Bearer ' + getToken() } }}
+                style={{ width: '100%', height: '100%' }} resizeMode="contain"
+                onLoad={() => setSlipState('ok')} onError={() => setSlipState('error')} />
+              {slipState === 'loading' ? (
+                <View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' }}>
+                  <ActivityIndicator color={C.brand} />
+                  <Text style={{ color: C.muted, marginTop: 8, fontSize: 13 }}>Drawing your result slip…</Text>
+                </View>
+              ) : null}
+            </View>
+          </Pressable>
+          <Text style={{ color: C.muted, fontSize: 12.5, textAlign: 'center', marginTop: 6 }}>Tap the slip to open it as a PDF</Text>
+        </Card>
+      ) : null}
       <Card>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
           <Stat label="Credits (A1–C6)" value={r.credits} />

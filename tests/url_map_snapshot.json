@@ -682,6 +682,13 @@
 ]
 ],
 [
+"api_v1.result_mock_slip_png",
+"/api/v1/results/mock/<int:exam_id>/slip.png",
+[
+"GET"
+]
+],
+[
 "api_v1.result_mock_view",
 "/api/v1/results/mock/<int:exam_id>",
 [
