@@ -52,28 +52,31 @@ details.at-how summary{cursor:pointer;font-weight:700;color:#4f46e5;min-height:3
 
   {% macro card(t, head) %}
   {% set f = t.formula %}
-  <div class="at-box at-c" data-t='{{ {"jw": f.jamb_weight, "pw": f.putme_weight, "pm": f.putme_max, "op": t.olevel.part, "min": f.min_jamb, "cut": (t.cutoff.aggregate if t.cutoff else None), "ok": t.eligible, "margin": d.margin}|tojson }}'>
+  <div class="at-box at-c" data-t='{{ {"jm": f.jamb_mult, "pmm": f.putme_mult, "pm": f.putme_max, "op": t.olevel.part, "min": f.min_jamb, "cut": (t.cutoff.aggregate if t.cutoff else None), "ok": t.eligible, "margin": t.margin, "sc": t.scale}|tojson }}'>
     <h2>{{ t.course }}</h2><div class="sub">{{ head }} · {{ t.university }}</div>
     {% if t.cutoff %}<span class="at-pill p-{{ t.label or 'risky' }}" data-pill>{{ t.label_text or '' }}</span>{% endif %}
     {% if t.cutoff %}
     <div class="at-num">
       <div><b data-agg>{{ t.aggregate if t.aggregate is not none else '—' }}</b><span>Your aggregate</span></div>
-      <div><b>{{ t.cutoff.aggregate }}</b><span>Cut-off{% if t.cutoff.estimated %} (estimated){% endif %}</span></div>
+      <div><b>{{ '%g'|format(t.cutoff.aggregate) }}</b><span>Cut-off{% if t.cutoff.estimated %} (estimated){% endif %}</span></div>
+      {% if t.scale != 100 %}<div><b>{{ t.scale|round(1)|string|replace('.0', '') }}</b><span>Highest possible</span></div>{% endif %}
     </div>
-    <div class="at-bar" aria-hidden="true"><span class="f" data-bar></span><span class="t" style="left:{{ t.cutoff.aggregate }}%"></span></div>
+    <div class="at-bar" aria-hidden="true"><span class="f" data-bar></span><span class="t" style="left:{{ [t.cutoff.aggregate / t.scale * 100, 100]|min }}%"></span></div>
     <ul class="at-need" data-need></ul>
     {% else %}
     <p class="at-muted">No cut-off for this course yet. Your aggregate: <b data-agg>{{ t.aggregate if t.aggregate is not none else '—' }}</b></p>
     {% endif %}
     {% if t.reasons %}<div class="at-bad">{% for r in t.reasons %}<p>⚠ {{ r }}</p>{% endfor %}</div>{% endif %}
     <details class="at-how"><summary>How this is worked out</summary>
+      <p style="margin:.3rem 0"><b>{{ f.text }}</b>{% if f.scale != 100 %} (out of {{ f.scale|round(1)|string|replace('.0', '') }}){% endif %}</p>
       <p style="margin:.3rem 0">{{ f.summary }}{% if f.min_jamb %} · JAMB {{ f.min_jamb }} and above{% endif %}{% if f.session %} · {{ f.session }}{% endif %}</p>
       <table>
-        <tr><td>JAMB (score ÷ 400 × {{ f.jamb_weight|round(1) }})</td><td data-pj>{{ t.parts.jamb if t.parts else '—' }}</td></tr>
-        {% if f.putme_weight %}<tr><td>PUTME (score ÷ {{ f.putme_max }} × {{ f.putme_weight|round(1) }})</td><td data-pp>{{ t.parts.putme if t.parts else '—' }}</td></tr>{% endif %}
-        {% if f.olevel_weight %}<tr><td>O'level ({{ t.olevel.subjects|map(attribute='subject')|map('replace', ' Language', '')|join(', ') or 'no grades yet' }})</td><td>{{ t.olevel.part }}</td></tr>{% endif %}
+        <tr><td>JAMB <span data-jv>{{ t.jamb_used if t.jamb_used is not none else '' }}</span> {{ f.jamb_text }}</td><td data-pj>{{ t.parts.jamb if t.parts else '—' }}</td></tr>
+        {% if f.putme_mult %}<tr><td>PUTME (out of {{ f.putme_max }}) <span data-pv>{{ t.putme_used }}</span> {{ f.putme_text }}</td><td data-pp>{{ t.parts.putme if t.parts else '—' }}</td></tr>{% endif %}
+        {% if f.olevel_mult %}<tr><td>O'level: {{ '%g'|format(t.olevel.points) }} points {{ f.olevel_text }}</td><td>{{ t.olevel.part }}</td></tr>{% endif %}
       </table>
-      {% if f.olevel_weight and t.olevel.subjects %}<p style="margin:.2rem 0">{% for s in t.olevel.subjects %}{{ s.subject }} {{ s.grade }} = {{ s.points|round(1) }}{{ ', ' if not loop.last }}{% endfor %}{% if f.sitting_bonus %} · +{{ f.sitting_bonus|round(1) }} for one sitting{% endif %}</p>{% endif %}
+      {% if f.olevel_mult %}<p style="margin:.2rem 0">O'level counts {{ f.olevel_count }} subjects: {{ t.olevel.rule_text }}.</p>{% endif %}
+      {% if f.olevel_mult and t.olevel.subjects %}<p style="margin:.2rem 0">{% for s in t.olevel.subjects %}{{ s.subject }} {{ s.grade }} = {{ '%g'|format(s.points) }}{{ ', ' if not loop.last }}{% endfor %}{% if f.sitting_bonus %} · +{{ f.sitting_bonus|round(1)|string|replace('.0', '') }} for one sitting{% endif %}</p>{% endif %}
       {% for tip in t.tips %}<p style="margin:.2rem 0">💡 {{ tip }}</p>{% endfor %}
       {% if f.note %}<p style="margin:.2rem 0">{{ f.note }}</p>{% endif %}
       {% if not f.set %}<p class="at-warn">Your school hasn’t set how this institution calculates its aggregate, so the common method (JAMB ÷ 8 + PUTME ÷ 2) is used.</p>
@@ -102,16 +105,17 @@ details.at-how summary{cursor:pointer;font-weight:700;color:#4f46e5;min-height:3
     </select>
     <button>See my target</button>
   </form>
-  <p class="at-muted" style="font-size:.8rem">Safe: {{ d.margin }} or more above the cut-off. Borderline: within {{ d.margin }}. Risky: further below, or something would stop you being considered. Cut-offs change every year, so aim above them.</p>
+  <p class="at-muted" style="font-size:.8rem">Safe: {{ d.margin_pct }}% of the highest possible aggregate or more above the cut-off (3 points out of 100). Borderline: within that. Risky: further below, or something would stop you being considered. Cut-offs change every year, so aim above them.</p>
 </div>
 <script nonce="{{ csp_nonce }}">
 (function(){
   var J=document.getElementById('atJ'), P=document.getElementById('atP');
   var hasJ={{ 'true' if d.jamb_used else 'false' }};
   function r2(x){return Math.round(x*100)/100;}
-  function agg(t,j,p){return j/400*t.jw+(t.pw?p/100*t.pw:0)+t.op;}
-  function needP(t,j,goal){if(!t.pw)return undefined;var rest=goal-(j/400*t.jw+t.op);if(rest<=0)return 0;var n=Math.ceil(rest/t.pw*t.pm-1e-9);return n<=t.pm?n:null;}
-  function needJ(t,p,goal){var rest=goal-((t.pw?p/100*t.pw:0)+t.op);var n=Math.max(Math.ceil(rest/t.jw*400-1e-9),t.min||0,0);return n<=400?n:null;}
+  function pm(t,p){return Math.round(p/100*t.pm);}
+  function agg(t,j,p){return j*t.jm+(t.pmm?pm(t,p)*t.pmm:0)+t.op;}
+  function needP(t,j,goal){if(!t.pmm)return undefined;var rest=goal-(j*t.jm+t.op);if(rest<=0)return 0;var n=Math.ceil(rest/t.pmm-1e-9);return n<=t.pm?n:null;}
+  function needJ(t,p,goal){var rest=goal-((t.pmm?pm(t,p)*t.pmm:0)+t.op);var n=Math.max(Math.ceil(rest/t.jm-1e-9),t.min||0,0);return n<=400?n:null;}
   var L={safe:'Safe',borderline:'Borderline',risky:'Risky'};
   function draw(){
     var j=+J.value,p=+P.value;
@@ -123,19 +127,21 @@ details.at-how summary{cursor:pointer;font-weight:700;color:#4f46e5;min-height:3
       var t=JSON.parse(el.getAttribute('data-t')),a=agg(t,j,p);
       el.querySelector('[data-agg]').textContent=r2(a);
       var pj=el.querySelector('[data-pj]'),pp=el.querySelector('[data-pp]');
-      if(pj)pj.textContent=r2(j/400*t.jw); if(pp)pp.textContent=r2(Math.round(p/100*t.pm)/t.pm*t.pw);
+      if(pj)pj.textContent=r2(j*t.jm); if(pp)pp.textContent=r2(pm(t,p)*t.pmm);
+      var pv=el.querySelector('[data-pv]'); if(pv)pv.textContent=pm(t,p);
+      var jv=el.querySelector('[data-jv]'); if(jv)jv.textContent=j;
       if(t.cut==null)return;
       var lab=!t.ok?'risky':a>=t.cut+t.margin?'safe':a>=t.cut-t.margin?'borderline':'risky';
       var pill=el.querySelector('[data-pill]');pill.className='at-pill p-'+lab;pill.textContent=L[lab];
-      el.querySelector('[data-bar]').style.width=Math.min(100,a)+'%';
+      el.querySelector('[data-bar]').style.width=Math.min(100,a/t.sc*100)+'%';
       var lines=[],np=needP(t,j,t.cut),sp=needP(t,j,t.cut+t.margin),nj=needJ(t,p,t.cut),sj=needJ(t,p,t.cut+t.margin);
       if(np!==undefined){
         if(np===0)lines.push('Your JAMB '+(hasJ?'score':'')+' already reaches the cut-off: just pass the PUTME well.');
         else if(np===null)lines.push('With JAMB '+j+', even full marks in PUTME won’t reach the cut-off.');
         else lines.push('You need about <b>'+np+'/'+t.pm+'</b> in PUTME to reach the cut-off'+(sp!=null&&sp>np?', <b>'+sp+'</b> to be safe':'')+'.');
       }
-      if(nj===null)lines.push('Even 400 in JAMB won’t reach it'+(t.pw?' with '+p+'% in PUTME':'')+'.');
-      else lines.push('Aim for JAMB <b>'+nj+'+</b>'+(t.pw?' (with '+p+'% in PUTME)':'')+(sj!=null&&sj>nj?', <b>'+sj+'+</b> to be safe':'')+'.');
+      if(nj===null)lines.push('Even 400 in JAMB won’t reach it'+(t.pmm?' with '+p+'% in PUTME':'')+'.');
+      else lines.push('Aim for JAMB <b>'+nj+'+</b>'+(t.pmm?' (with '+p+'% in PUTME)':'')+(sj!=null&&sj>nj?', <b>'+sj+'+</b> to be safe':'')+'.');
       el.querySelector('[data-need]').innerHTML=lines.map(function(x){return '<li>'+x+'</li>';}).join('');
     });
   }

@@ -36,8 +36,9 @@
     <div class="rs-head-t"><h1>Admission formulas</h1><p>How each institution works out its admission aggregate, so students see the score they need.</p></div>
   </header>
   <div class="af-note">
-    Each part is <b>score ÷ its maximum × its weight</b>, and the weights add up to 100. For example, JAMB 50 + PUTME 50 is “JAMB ÷ 8 + PUTME ÷ 2”.
-    The ten starting formulas come from published admission guides, which often disagree, and universities change them from year to year.
+    Each institution’s method is written the way it publishes it: <b>JAMB × a + PUTME × b + (O'level points + one-sitting bonus) × c</b>.
+    For example UNIBEN is “JAMB ÷ 8 + PUTME ÷ 2” (out of 100) and UNN is “JAMB × 0.9 + (O'level points + 40 for one sitting) × 0.1” with A1 = 90 (out of 400).
+    Cut-offs are entered on the institution’s own scale. The ten starting formulas come from published admission guides, which often disagree, and universities change them from year to year.
     <b>Check each one against the institution’s current admission notice, then tick “Checked”.</b>
     Students see “not confirmed” until you do.
   </div>
@@ -45,7 +46,7 @@
   <div class="af-grid">
     {% for d in formulas %}
     <a class="af-card {{ 'on' if cur and cur.id == d.university_id }}" href="{{ url_for('settings.admission_formulas', u=d.university_id) }}">
-      <b>{{ d.university }}</b><small>{{ d.summary }}{% if d.min_jamb %} · JAMB {{ d.min_jamb }}+{% endif %}{% if d.session %} · {{ d.session }}{% endif %}</small>
+      <b>{{ d.university }}</b><small>{{ d.text }}{% if d.scale != 100 %} · out of {{ '%g'|format(d.scale) }}{% endif %}{% if d.min_jamb %} · JAMB {{ d.min_jamb }}+{% endif %}{% if d.session %} · {{ d.session }}{% endif %}</small>
       <span class="af-pill {{ 'ok' if d.confirmed else 'no' }}">{{ 'Checked' if d.confirmed else 'Not confirmed' }}</span>
     </a>
     {% endfor %}
@@ -64,22 +65,26 @@
   <form method="post" class="af-form" id="afForm">{{ csrf() }}
     <input type="hidden" name="action" value="save"><input type="hidden" name="university_id" value="{{ cur.id }}"><input type="hidden" name="u" value="{{ cur.id }}">
     <h2>{{ cur.name }}{% if not edit.set %} <small class="rs-muted">(no formula yet)</small>{% endif %}</h2>
+    <p style="margin:.2rem 0 .4rem">Write it the way the institution publishes it:
+      <b>aggregate = JAMB × a + PUTME × b + (O'level points + one-sitting bonus) × c</b>.
+      Type a multiplier as a number (0.9), a fraction (1/8) or “÷ 8”. Use 0 for a part that doesn’t count.</p>
     <div class="af-row">
-      <label>JAMB weight (%)<input type="number" name="jamb_weight" step="0.5" min="0" max="100" value="{{ edit.jamb_weight|round(2) }}" required></label>
-      <label>PUTME weight (%)<input type="number" name="putme_weight" step="0.5" min="0" max="100" value="{{ edit.putme_weight|round(2) }}"></label>
+      <label>JAMB ×<input type="text" name="jamb_mult" inputmode="decimal" value="{{ mult_in(edit.jamb_mult) }}" required></label>
+      <label>PUTME ×<input type="text" name="putme_mult" inputmode="decimal" value="{{ mult_in(edit.putme_mult) }}"></label>
       <label>PUTME marked out of<input type="number" name="putme_max" min="1" max="1000" value="{{ edit.putme_max }}"></label>
-      <label>O'level weight (%)<input type="number" name="olevel_weight" step="0.5" min="0" max="100" value="{{ edit.olevel_weight|round(2) }}"></label>
+      <label>O'level points ×<input type="text" name="olevel_mult" inputmode="decimal" value="{{ mult_in(edit.olevel_mult) }}"></label>
       <label>Lowest JAMB considered<input type="number" name="min_jamb" min="0" max="400" value="{{ edit.min_jamb }}"></label>
     </div>
-    <p>Weights add up to <span class="af-sum" id="afSum"></span>. Set PUTME to 0 if there is no PUTME test, and O'level to 0 if grades aren’t scored.</p>
+    <p>Highest possible aggregate: <span class="af-sum" id="afSum"></span>. Enter course cut-offs on this same scale.</p>
     <fieldset style="border:0;padding:0;margin:.6rem 0" id="afOl">
       <legend style="font-weight:700;font-size:.9rem;margin-bottom:.4rem">O'level points per grade (D7 and below score 0)</legend>
-      <div class="af-pts">{% for g in grades %}<label>{{ g }}<input type="number" name="pt_{{ g }}" step="0.1" min="0" max="100" value="{{ edit.points[g]|round(2) }}"></label>{% endfor %}</div>
+      <div class="af-pts">{% for g in grades %}<label>{{ g }}<input type="number" name="pt_{{ g }}" step="0.1" min="0" max="1000" value="{{ '%g'|format(edit.points[g]) }}"></label>{% endfor %}</div>
       <div class="af-row">
         <label>Subjects counted<input type="number" name="olevel_count" min="1" max="9" value="{{ edit.olevel_count }}"></label>
-        <label>Bonus points for one sitting<input type="number" name="sitting_bonus" step="0.5" min="0" max="100" value="{{ edit.sitting_bonus|round(2) }}"></label>
+        <label>Bonus points for one sitting<input type="number" name="sitting_bonus" step="0.5" min="0" max="1000" value="{{ '%g'|format(edit.sitting_bonus) }}"></label>
+        <label>Which subjects<select name="olevel_rule">{% for k, t in rules.items() %}<option value="{{ k }}" {{ 'selected' if edit.olevel_rule == k }}>{{ t }}</option>{% endfor %}</select></label>
       </div>
-      <small class="rs-muted">English, Mathematics and the course’s required subjects are counted first, then the student’s best others.</small>
+      <small class="rs-muted">“English, Maths and the course’s subjects” fills the rest with the student’s best others. “The four UTME subjects” uses the subjects the student wrote in JAMB.</small>
     </fieldset>
     <div class="af-ex" id="afEx"></div>
     <div class="af-row">
@@ -96,9 +101,9 @@
   {% if edit.set %}<form method="post" id="afRemove" data-confirm="Remove the formula for {{ cur.name }}?">{{ csrf() }}<input type="hidden" name="action" value="remove"><input type="hidden" name="u" value="{{ cur.id }}"></form>{% endif %}
 
   <div class="af-form">
-    <h2>Course cut-offs at {{ cur.abbreviation or cur.name }} (aggregate out of 100)</h2>
+    <h2>Course cut-offs at {{ cur.abbreviation or cur.name }} (aggregate out of {{ edit.scale|round(1)|string|replace('.0', '') }})</h2>
     <p class="rs-muted" style="margin-top:0">Enter the aggregate each course needed on the institution’s last admission list. Courses without one use an estimate from the JAMB cut-off, which students see marked “estimated”.
-      Within {{ margin }} points of the cut-off is “Borderline”; {{ margin }} or more above is “Safe”.</p>
+      Within {{ edit.margin|round(1)|string|replace('.0', '') }} of the cut-off ({{ margin }}% of the highest aggregate) is “Borderline”; that much or more above is “Safe”.</p>
     {% for c in cutoffs %}
     <div class="af-cut"><b>{{ c.course.name }}</b><span>{{ c.aggregate|round(2) }}</span><span class="rs-muted">{{ c.session or '' }}</span>
       <form method="post">{{ csrf() }}<input type="hidden" name="action" value="cutoff_delete"><input type="hidden" name="u" value="{{ cur.id }}"><input type="hidden" name="id" value="{{ c.id }}"><button class="rs-btn sm ghost" aria-label="Remove the cut-off for {{ c.course.name }}">Remove</button></form></div>
@@ -107,7 +112,7 @@
       <select name="course_id" aria-label="Course" required style="height:38px;border:1.5px solid var(--border-color);border-radius:10px;padding:0 .5rem;min-width:0">
         <option value="">Course…</option>{% for c in courses %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
       </select>
-      <input type="number" name="aggregate" step="0.01" min="1" max="100" placeholder="e.g. 72.5" aria-label="Aggregate cut-off" required style="height:38px;border:1.5px solid var(--border-color);border-radius:10px;padding:0 .5rem;min-width:0">
+      <input type="number" name="aggregate" step="0.01" min="1" max="{{ edit.scale }}" placeholder="e.g. {{ '%g'|format((edit.scale * 0.72)|round(1)) }}" aria-label="Aggregate cut-off" required style="height:38px;border:1.5px solid var(--border-color);border-radius:10px;padding:0 .5rem;min-width:0">
       <input type="text" name="session" maxlength="20" placeholder="2025/2026" aria-label="Session" style="height:38px;border:1.5px solid var(--border-color);border-radius:10px;padding:0 .5rem;min-width:0">
       <button class="rs-btn sm">Save cut-off</button>
     </form>
@@ -118,14 +123,18 @@
 (function(){
   var f=document.getElementById('afForm'); if(!f)return;
   function v(n){return parseFloat(f.elements[n].value)||0;}
+  function m(n){var x=(f.elements[n].value||'').replace(/\s/g,'');if(!x)return 0;var inv=x.charAt(0)==='÷';if(inv)x=x.slice(1);
+    var q=x.split('/'),r=q.length===2?parseFloat(q[0])/parseFloat(q[1]):parseFloat(x);if(!isFinite(r))return 0;return inv?(r?1/r:0):r;}
+  function r2(x){return Math.round(x*100)/100;}
   function draw(){
-    var jw=v('jamb_weight'),pw=v('putme_weight'),ow=v('olevel_weight'),pm=v('putme_max')||100,sum=jw+pw+ow;
-    var s=document.getElementById('afSum'); s.textContent=(Math.round(sum*100)/100)+(Math.abs(sum-100)>0.01?' (must be 100)':''); s.className='af-sum'+(Math.abs(sum-100)>0.01?' bad':'');
-    document.getElementById('afOl').style.opacity=ow?1:.55;
-    var n=v('olevel_count')||5, pts=['A1','B2','B3','C4','C5','C6'].map(function(g){return v('pt_'+g);}), top=Math.max.apply(null,pts)*n, b=v('sitting_bonus');
-    var j=250/400*jw, p=pw?65/pm*pw:0, o=ow&&(top+b)>0?(pts[1]*n+b)/(top+b)*ow:0;
-    document.getElementById('afEx').innerHTML='Example: JAMB 250'+(pw?', PUTME '+Math.round(.65*pm)+'/'+pm:'')+(ow?', five B2s in one sitting':'')+
-      ' → <b>'+(Math.round((j+(pw?Math.round(.65*pm)/pm*pw:0)+o)*100)/100)+'</b> out of 100.';
+    var jm=m('jamb_mult'),pmm=m('putme_mult'),om=m('olevel_mult'),pm=v('putme_max')||100;
+    var n=v('olevel_count')||5, pts=['A1','B2','B3','C4','C5','C6'].map(function(g){return v('pt_'+g);}), b=v('sitting_bonus');
+    var top=(Math.max.apply(null,pts)*n+b)*om, sc=400*jm+pm*pmm+top;
+    var s=document.getElementById('afSum'); s.textContent=r2(sc); s.className='af-sum'+(jm>0?'':' bad');
+    document.getElementById('afOl').style.opacity=om?1:.55;
+    var p=Math.round(.65*pm), a=250*jm+(pmm?p*pmm:0)+(om?(pts[1]*n+b)*om:0);
+    document.getElementById('afEx').innerHTML='Example: JAMB 250'+(pmm?', PUTME '+p+'/'+pm:'')+(om?', B2 in all '+n+' subjects in one sitting':'')+
+      ' → <b>'+r2(a)+'</b> out of '+r2(sc)+'.';
   }
   f.addEventListener('input',draw); draw();
 })();

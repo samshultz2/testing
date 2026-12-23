@@ -393,10 +393,11 @@ def admission_formulas():
             try:
                 agg = float(request.form.get('aggregate') or '')
                 course = db.session.get(Course, request.form.get('course_id', type=int) or 0)
-                if course is None or not (0 < agg <= 100):
+                scale = ac.formula_dict(ac.formula_for(db.session.get(University, uid)))['scale'] or 100
+                if course is None or not (0 < agg <= scale):
                     raise ValueError
             except ValueError:
-                flash('Choose a course and an aggregate between 1 and 100.', 'warning')
+                flash('Choose a course and an aggregate between 1 and the institution’s highest aggregate.', 'warning')
             else:
                 row = AdmissionCutoff.query.filter_by(university_id=uid, course_id=course.id).first()
                 if row is None:
@@ -428,7 +429,8 @@ def admission_formulas():
                        .join(Course, Course.id == AdmissionCutoff.course_id).order_by(Course.name).all())
             courses = Course.query.filter_by(is_active=True).order_by(Course.name).all()
     return render_template('settings/admission_formulas.html', formulas=formulas, others=others, cur=cur,
-                           edit=edit, cutoffs=cutoffs, courses=courses, grades=ac.CREDITS, margin=ac.MARGIN)
+                           edit=edit, cutoffs=cutoffs, courses=courses, grades=ac.CREDITS, margin=ac.MARGIN_PCT,
+                           rules=ac.RULES, mult_in=ac.mult_input)
 
 
 @settings_bp.route('/admissions', methods=['GET', 'POST'])

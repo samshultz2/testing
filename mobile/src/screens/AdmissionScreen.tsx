@@ -14,28 +14,38 @@ const LABEL: Record<string, [string, string, string]> = {
 };
 const r2 = (x: number) => Math.round(x * 100) / 100;
 
-function sums(t: Target, j: number, pct: number, margin: number) {
+// The formula is "JAMB × a + PUTME × b + O'level part" on the institution's
+// own scale (UNN's is out of 400). An older server sends only weights out of 100.
+function mults(f: any) {
+  if (f.jamb_mult != null) return { jm: f.jamb_mult as number, pm: (f.putme_mult || 0) as number };
+  return { jm: f.jamb_weight / 400, pm: f.putme_weight ? f.putme_weight / f.putme_max : 0 };
+}
+
+function sums(t: Target, j: number, pct: number, defMargin: number) {
   const f = t.formula, op = t.olevel.part as number;
-  const jp = (j / 400) * f.jamb_weight;
-  const pp = f.putme_weight ? (Math.round((pct / 100) * f.putme_max) / f.putme_max) * f.putme_weight : 0;
+  const { jm, pm } = mults(f);
+  const margin: number = t.margin ?? defMargin;
+  const pScore = Math.round((pct / 100) * f.putme_max);
+  const jp = j * jm;
+  const pp = pm ? pScore * pm : 0;
   const agg = jp + pp + op;
   const cut: number | null = t.cutoff ? t.cutoff.aggregate : null;
   const needP = (goal: number) => {
-    if (!f.putme_weight) return undefined;
+    if (!pm) return undefined;
     const rest = goal - (jp + op);
     if (rest <= 0) return 0;
-    const n = Math.ceil((rest / f.putme_weight) * f.putme_max - 1e-9);
+    const n = Math.ceil(rest / pm - 1e-9);
     return n <= f.putme_max ? n : null;
   };
   const needJ = (goal: number) => {
     const rest = goal - (pp + op);
-    const n = Math.max(Math.ceil((rest / f.jamb_weight) * 400 - 1e-9), f.min_jamb || 0, 0);
+    const n = Math.max(Math.ceil(rest / jm - 1e-9), f.min_jamb || 0, 0);
     return n <= 400 ? n : null;
   };
   let label = '';
   if (cut != null) label = !t.eligible ? 'risky' : agg >= cut + margin ? 'safe' : agg >= cut - margin ? 'borderline' : 'risky';
   return {
-    agg: r2(agg), jp: r2(jp), pp: r2(pp), op: r2(op), cut, label,
+    agg: r2(agg), jp: r2(jp), pp: r2(pp), op: r2(op), cut, label, pScore, hasP: !!pm,
     np: cut != null ? needP(cut) : undefined, sp: cut != null ? needP(cut + margin) : undefined,
     nj: cut != null ? needJ(cut) : null, sj: cut != null ? needJ(cut + margin) : null,
   };
@@ -66,6 +76,7 @@ function ChoiceCard({ t, head, j, pct, margin }: { t: Target; head: string; j: n
   const [open, setOpen] = useState(false);
   const f = t.formula;
   const s = j != null ? sums(t, j, pct, margin) : null;
+  const scale: number = t.scale || 100;
   const L = s && s.label ? LABEL[s.label] : null;
   const lines: string[] = [];
   if (s && s.cut != null && j != null) {
@@ -74,8 +85,8 @@ function ChoiceCard({ t, head, j, pct, margin }: { t: Target; head: string; j: n
       else if (s.np === null) lines.push(`With JAMB ${j}, even full marks in PUTME won't reach the cut-off.`);
       else lines.push(`You need about ${s.np}/${f.putme_max} in PUTME to reach the cut-off${s.sp != null && s.sp > s.np ? `, ${s.sp} to be safe` : ''}.`);
     }
-    if (s.nj === null) lines.push(`Even 400 in JAMB won't reach it${f.putme_weight ? ` with ${pct}% in PUTME` : ''}.`);
-    else lines.push(`Aim for JAMB ${s.nj}+${f.putme_weight ? ` (with ${pct}% in PUTME)` : ''}${s.sj != null && s.sj > s.nj ? `, ${s.sj}+ to be safe` : ''}.`);
+    if (s.nj === null) lines.push(`Even 400 in JAMB won't reach it${s.hasP ? ` with ${pct}% in PUTME` : ''}.`);
+    else lines.push(`Aim for JAMB ${s.nj}+${s.hasP ? ` (with ${pct}% in PUTME)` : ''}${s.sj != null && s.sj > s.nj ? `, ${s.sj}+ to be safe` : ''}.`);
   }
   return (
     <Card>
@@ -92,10 +103,11 @@ function ChoiceCard({ t, head, j, pct, margin }: { t: Target; head: string; j: n
           <View style={{ flexDirection: 'row', gap: 24, marginTop: 10 }}>
             <View><Text style={{ fontSize: 26, fontWeight: '800', color: C.ink }}>{s ? s.agg : '—'}</Text><Text style={{ color: C.muted, fontSize: 12 }}>Your aggregate</Text></View>
             <View><Text style={{ fontSize: 26, fontWeight: '800', color: C.ink }}>{t.cutoff.aggregate}</Text><Text style={{ color: C.muted, fontSize: 12 }}>Cut-off{t.cutoff.estimated ? ' (estimated)' : ''}</Text></View>
+            {scale !== 100 ? <View><Text style={{ fontSize: 26, fontWeight: '800', color: C.ink }}>{r2(scale)}</Text><Text style={{ color: C.muted, fontSize: 12 }}>Highest possible</Text></View> : null}
           </View>
           <View style={{ height: 12, borderRadius: 999, backgroundColor: '#eef2ff', marginTop: 10 }}>
-            <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: 999, backgroundColor: '#6366f1', width: `${Math.min(100, s ? s.agg : 0)}%` }} />
-            <View style={{ position: 'absolute', top: -4, width: 3, height: 20, borderRadius: 2, backgroundColor: C.ink, left: `${Math.min(99, t.cutoff.aggregate)}%` }} />
+            <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: 999, backgroundColor: '#6366f1', width: `${Math.min(100, s ? (s.agg / scale) * 100 : 0)}%` }} />
+            <View style={{ position: 'absolute', top: -4, width: 3, height: 20, borderRadius: 2, backgroundColor: C.ink, left: `${Math.min(99, (t.cutoff.aggregate / scale) * 100)}%` }} />
           </View>
           {lines.map((x) => <Text key={x} style={{ color: C.ink, marginTop: 8, lineHeight: 21 }}>{x}</Text>)}
         </>
@@ -110,10 +122,12 @@ function ChoiceCard({ t, head, j, pct, margin }: { t: Target; head: string; j: n
       </Pressable>
       {open ? (
         <View>
+          {f.text ? <Text style={{ color: C.ink, fontWeight: '700' }}>{f.text}{scale !== 100 ? ` (out of ${r2(scale)})` : ''}</Text> : null}
           <Text style={{ color: C.slate }}>{f.summary}{f.min_jamb ? ` · JAMB ${f.min_jamb} and above` : ''}{f.session ? ` · ${f.session}` : ''}</Text>
-          <Text style={{ color: C.slate, marginTop: 4 }}>JAMB (÷ 400 × {f.jamb_weight}): {s ? s.jp : '—'}</Text>
-          {f.putme_weight ? <Text style={{ color: C.slate }}>PUTME (÷ {f.putme_max} × {f.putme_weight}): {s ? s.pp : '—'}</Text> : null}
-          {f.olevel_weight ? <Text style={{ color: C.slate }}>O'level: {t.olevel.part} ({t.olevel.subjects.map((x: any) => `${x.subject.replace(' Language', '')} ${x.grade}`).join(', ') || 'no grades yet'}{f.sitting_bonus ? `, +${f.sitting_bonus} for one sitting` : ''})</Text> : null}
+          <Text style={{ color: C.slate, marginTop: 4 }}>JAMB {j ?? ''} {f.jamb_text || ''}: {s ? s.jp : '—'}</Text>
+          {s?.hasP || f.putme_mult ? <Text style={{ color: C.slate }}>PUTME {s ? s.pScore : ''}/{f.putme_max} {f.putme_text || ''}: {s ? s.pp : '—'}</Text> : null}
+          {f.olevel_mult || f.olevel_weight ? <Text style={{ color: C.slate }}>O'level: {t.olevel.points} points{f.olevel_text ? ` ${f.olevel_text}` : ''} = {t.olevel.part} ({t.olevel.subjects.map((x: any) => `${x.subject.replace(' Language', '')} ${x.grade} = ${x.points}`).join(', ') || 'no grades yet'}{f.sitting_bonus ? `, +${f.sitting_bonus} for one sitting` : ''})</Text> : null}
+          {(f.olevel_mult || f.olevel_weight) && t.olevel.rule_text ? <Text style={{ color: C.slate }}>Counts {f.olevel_count} subjects: {t.olevel.rule_text}.</Text> : null}
           {(t.tips || []).map((x: string) => <Text key={x} style={{ color: C.slate, marginTop: 4 }}>💡 {x}</Text>)}
           {f.note ? <Text style={{ color: C.slate, marginTop: 4 }}>{f.note}</Text> : null}
           {!f.set ? <Text style={{ color: C.warn, marginTop: 4 }}>Your school hasn't set how this institution calculates its aggregate, so the common method (JAMB ÷ 8 + PUTME ÷ 2) is used.</Text>
@@ -179,7 +193,7 @@ export function AdmissionTargetScreen() {
       <H2>Try another</H2>
       <Button title={tryU && tryC ? `${tryC.name}, ${tryU.abbreviation || tryU.name}` : 'Choose an institution and course'} kind="soft" icon="school-outline"
         onPress={() => setPick('u')} />
-      <P muted>Safe: {data.margin} or more above the cut-off. Borderline: within {data.margin}. Risky: further below, or something would stop you being considered. Cut-offs change every year, so aim above them.</P>
+      <P muted>Safe: {data.margin}% of the highest possible aggregate (3 points out of 100) or more above the cut-off. Borderline: within that. Risky: further below, or something would stop you being considered. Cut-offs change every year, so aim above them.</P>
     </Screen>
   );
 }

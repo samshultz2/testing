@@ -153,11 +153,13 @@ def effective_cutoff(university, course):
 
 class AdmissionFormula(db.Model):
     """How one institution turns JAMB, PUTME and O'level into its admission
-    aggregate (out of 100), set by the admin from the institution's notice.
-    Each part is "score ÷ its maximum × its weight"; weights add up to 100.
-    O'level: the points of the best ``olevel_count`` relevant subjects
-    (English, Maths and the course's subjects first) ÷ the most possible × weight,
-    plus ``sitting_bonus`` points (before weighting) when all came from one sitting."""
+    aggregate, set by the admin from the institution's notice, written the way
+    institutions publish it:
+        JAMB × jamb_mult + PUTME × putme_mult + (O'level points + bonus) × olevel_mult
+    O'level points: ``olevel_count`` subjects (``olevel_rule`` 'course': English,
+    Maths and the course's subjects; 'jamb': the four UTME subjects), plus
+    ``sitting_bonus`` when all came from one sitting. The *_weight columns are
+    each part's share of the whole (kept for formulas saved before multipliers)."""
     __tablename__ = 'admission_formulas'
 
     id = db.Column(db.Integer, primary_key=True)
@@ -169,6 +171,10 @@ class AdmissionFormula(db.Model):
     olevel_points = db.Column(db.Text)              # JSON {"A1": 4, ...}
     olevel_count = db.Column(db.Integer, default=5)
     sitting_bonus = db.Column(db.Float, default=0)   # added to the O'level points total (one sitting)
+    jamb_mult = db.Column(db.Float)                  # None: a formula saved before multipliers
+    putme_mult = db.Column(db.Float)
+    olevel_mult = db.Column(db.Float)
+    olevel_rule = db.Column(db.String(10), default='course')
     min_jamb = db.Column(db.Integer, default=150)
     session = db.Column(db.String(20))               # e.g. 2025/2026, the notice it came from
     note = db.Column(db.Text)
@@ -179,7 +185,7 @@ class AdmissionFormula(db.Model):
 
 
 class AdmissionCutoff(db.Model):
-    """The aggregate (out of 100) a course needed at an institution, from its
+    """The aggregate (on the institution's own scale) a course needed at an institution, from its
     last admission list. Without one, an estimate from the JAMB cut-off is used."""
     __tablename__ = 'admission_cutoffs'
 

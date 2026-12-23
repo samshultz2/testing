@@ -1,76 +1,117 @@
 """Admission aggregate targets: each institution's way of turning JAMB, PUTME
-and O'level grades into an aggregate out of 100, and what a student needs.
+and O'level grades into its admission aggregate, and what a student needs.
+
+Every institution's method fits one shape, written the way they publish it:
+
+    aggregate = JAMB × a  +  PUTME × b  +  (O'level points + one-sitting bonus) × c
+
+e.g. UNIBEN "JAMB ÷ 8 + PUTME ÷ 2" (a = 1/8, b = 1/2, c = 0), UNN "0.9 × JAMB +
+0.1 × screening score" where the screening score is the O'level points of the
+four UTME subjects (A1 = 90 …) + 40 for one sitting, so UNN's aggregate is out
+of 400. The aggregate is shown on the institution's own scale, and cut-offs are
+entered on that scale.
 
 The admin sets each institution's formula (Settings → Admission formulas) from
-its admission notice; ten starting points are loaded once. Published guides
-disagree and formulas change from year to year, so every preset starts as
+its admission notice. Ten starting points come from published admission
+guides (which disagree, and formulas change from year to year), so each starts
 "not confirmed" until the admin checks it.
 
-For a student and a choice (institution + course) this gives:
-- the aggregate now, from their JAMB score (real, else the Mock JAMB
-  prediction, else the study-area estimate), their O'level grades (real
-  WAEC, else the latest Mock WAEC) and an expected PUTME score;
-- the PUTME score they need, and the JAMB score to aim for;
-- Safe / Borderline / Risky against the course's cut-off;
-- what would stop them being considered (minimum JAMB, subjects).
+For a student and a choice (institution + course) this gives the aggregate
+from their JAMB score (real, else the Mock JAMB prediction, else the study-area
+estimate), their O'level grades (real WAEC, else the latest Mock WAEC) and an
+expected PUTME score; the PUTME and JAMB scores needed; Safe / Borderline /
+Risky against the course's cut-off; and what would stop them being considered.
 """
 from __future__ import annotations
 
 import json
 import math
+from fractions import Fraction
 
 GRADES = ('A1', 'B2', 'B3', 'C4', 'C5', 'C6', 'D7', 'E8', 'F9')
 CREDITS = GRADES[:6]
 CORE = ('English Language', 'Mathematics')
-MARGIN = 3            # aggregate points either side of the cut-off that count as borderline
+MARGIN_PCT = 3        # within 3% of the institution's scale either side of the cut-off is borderline
+MARGIN = MARGIN_PCT   # on a scale of 100 that is 3 aggregate points
 EXPECTED_PUTME = 0.6  # default expected PUTME score, as a share of its maximum
 LABELS = {'safe': 'Safe', 'borderline': 'Borderline', 'risky': 'Risky'}
+RULES = {'course': "English, Maths and the course's subjects", 'jamb': 'the four UTME (JAMB) subjects'}
 
 STD_POINTS = {'A1': 6, 'B2': 5, 'B3': 4, 'C4': 3, 'C5': 2, 'C6': 1}
 UNILAG_POINTS = {'A1': 4, 'B2': 3.6, 'B3': 3.2, 'C4': 2.8, 'C5': 2.4, 'C6': 2}
-DELSU_POINTS = {'A1': 6, 'B2': 5, 'B3': 4, 'C4': 3, 'C5': 3, 'C6': 3}
-UNIZIK_POINTS = {'A1': 18, 'B2': 16, 'B3': 14, 'C4': 12, 'C5': 10, 'C6': 8}
+UNN_POINTS = {'A1': 90, 'B2': 80, 'B3': 70, 'C4': 60, 'C5': 50, 'C6': 40}
+UNIZIK_POINTS = {'A1': 90, 'B2': 80, 'B3': 70, 'C4': 60, 'C5': 55, 'C6': 50}
 
-# Starting points, by abbreviation in the institutions list. From published
-# admission guides (which disagree); the admin confirms each from the notice.
+_NO_OL = dict(olevel_mult=0, olevel_points=STD_POINTS, olevel_count=5, olevel_rule='course', sitting_bonus=0)
+_50_50 = dict(jamb_mult=1 / 8, putme_mult=1 / 2, putme_max=100, **_NO_OL)
+_JAMB_ONLY = dict(jamb_mult=1 / 4, putme_mult=0, putme_max=100, **_NO_OL)
+
+# Starting points, by abbreviation in the institutions list, from published
+# admission guides for 2025/2026 (none from the institutions themselves).
 PRESETS = {
-    'UNIBEN': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=200,
-                   note='JAMB ÷ 8 + PUTME ÷ 2. O\'level is needed but not scored.'),
-    'DELSU': dict(jamb_weight=70, putme_weight=0, putme_max=100, olevel_weight=30, min_jamb=160,
-                  olevel_points=DELSU_POINTS,
-                  note='JAMB 70% + O\'level 30% (WAEC/NECO). No PUTME test since 2025. '
-                       'O\'level points as reported: A1=6, B2=5, B3=4, any C=3.'),
-    'UNIDEL': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=150,
-                   note='No published method found: the common 50/50 method. Check the screening notice.'),
-    'AUCHIPOLY': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=100,
-                      note='Polytechnic (ND): JAMB 50% + screening 50%.'),
-    'UNN': dict(jamb_weight=60, putme_weight=40, putme_max=100, olevel_weight=0, min_jamb=180,
-                note='JAMB 60% + PUTME 40% (older guides average the two).'),
-    'UNIZIK': dict(jamb_weight=70, putme_weight=0, putme_max=100, olevel_weight=30, min_jamb=180,
-                   olevel_points=UNIZIK_POINTS, sitting_bonus=10,
-                   note='JAMB 70% + O\'level 30%, +10 O\'level points for one sitting. No PUTME test.'),
-    'UNILAG': dict(jamb_weight=50, putme_weight=30, putme_max=100, olevel_weight=20, min_jamb=200,
-                   olevel_points=UNILAG_POINTS,
-                   note='JAMB 50% + PUTME 30% + O\'level 20% (A1=4 … C6=2). Some guides say 50/50.'),
-    'UI': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=200,
-               note='JAMB ÷ 8 + PUTME ÷ 2.'),
-    'IUO': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=160,
-                note='Private: JAMB + the university\'s own screening. No published formula found.'),
-    'BIU': dict(jamb_weight=100, putme_weight=0, putme_max=100, olevel_weight=0, min_jamb=140,
-                note='Its admissions page says it holds no PUTME: admission by JAMB score.'),
+    'UNIBEN': dict(_50_50, min_jamb=200, session='2025/2026',
+                   note="JAMB ÷ 8 + PUTME ÷ 2, out of 100. O'level is required but not scored. "
+                        'Screening is for candidates with 200+ who chose UNIBEN first.'),
+    'DELSU': dict(jamb_mult=0.175, putme_mult=0, putme_max=100, olevel_mult=1, olevel_points=STD_POINTS,
+                  olevel_count=5, olevel_rule='course', sitting_bonus=0, min_jamb=160, session='2025/2026',
+                  note="No PUTME test since 2025: JAMB 70% + O'level 30%, out of 100. "
+                       "O'level: 5 subjects for the course, A1=6, B2=5, B3=4, C4=3, C5=2, C6=1 (out of 30)."),
+    'UNIDEL': dict(_50_50, min_jamb=140, session='2025/2026',
+                   note='Guides disagree (some say JAMB 50% + O\'level 50%); the common JAMB ÷ 8 + PUTME ÷ 2 is used. '
+                        'In 2025 candidates with 140+ who chose UNIDEL first could apply.'),
+    'AUCHIPOLY': dict(_50_50, min_jamb=120, session='2025/2026',
+                      note='ND screening: JAMB ÷ 8 + screening score ÷ 2, out of 100. Guides give 120–160 as the lowest JAMB.'),
+    'UNN': dict(jamb_mult=0.9, putme_mult=0, putme_max=100, olevel_mult=0.1, olevel_points=UNN_POINTS,
+                olevel_count=4, olevel_rule='jamb', sitting_bonus=40, min_jamb=150, session='2025/2026',
+                note='0.9 × JAMB + 0.1 × screening score, out of 400. The screening score is the O\'level points '
+                     'of your four UTME subjects (A1=90, B2=80, B3=70, C4=60, C5=50, C6=40) + 40 for one sitting. '
+                     'UNN plans a CBT screening for 2026/2027, which may change this.'),
+    'UNIZIK': dict(jamb_mult=0.7, putme_mult=0, putme_max=100, olevel_mult=0.3, olevel_points=UNIZIK_POINTS,
+                   olevel_count=4, olevel_rule='jamb', sitting_bonus=10, min_jamb=150, session='2025/2026',
+                   note='0.7 × JAMB + 0.3 × (O\'level points + bonus), out of 391. O\'level: your four UTME '
+                        'subjects, A1=90, B2=80, B3=70, C4=60, C5=55, C6=50, +10 for one sitting. No PUTME test.'),
+    'UNILAG': dict(jamb_mult=1 / 8, putme_mult=0.75, putme_max=40, olevel_mult=1, olevel_points=UNILAG_POINTS,
+                   olevel_count=5, olevel_rule='course', sitting_bonus=0, min_jamb=200, session='2025/2026',
+                   note='JAMB ÷ 8 (50) + PUTME correct answers × 0.75 (40 questions, 30) + O\'level points (20), '
+                        'out of 100. O\'level: 5 subjects for the course, A1=4, B2=3.6, B3=3.2, C4=2.8, C5=2.4, '
+                        'C6=2. Some guides say JAMB ÷ 8 + PUTME ÷ 2.'),
+    'UI': dict(_50_50, min_jamb=200, session='2025/2026',
+               note="JAMB ÷ 8 + PUTME ÷ 2, out of 100 (e.g. JAMB 287 + PUTME 75 = 73.375). O'level is required "
+                    'but not scored.'),
+    'IUO': dict(_JAMB_ONLY, min_jamb=160, session='2025/2026',
+                note="No published formula: screening reviews your uploaded JAMB and O'level results, so JAMB "
+                     '÷ 4 (out of 100) is used. Guides give 150–180 as the lowest JAMB; Medicine and Law ask 200.'),
+    'BIU': dict(_JAMB_ONLY, min_jamb=150, session='2025/2026',
+                note="No PUTME test: admission by JAMB score with BIU as first choice and the O'level "
+                     'requirements, so JAMB ÷ 4 (out of 100). Medicine, Law and Nursing ask 200.'),
 }
 
-# Earlier starting formulas: an unconfirmed formula still exactly like one of
-# these is moved to the current preset (one the admin edited or checked is kept).
+# Earlier starting formulas, as (JAMB, PUTME, O'level) weights. An unconfirmed
+# formula still exactly like one of these is moved to the current preset; one
+# the admin edited or checked is kept.
 OLD_PRESETS = {
-    'DELSU': [dict(jamb_weight=50, putme_weight=50, olevel_weight=0)],
+    'UNIBEN': [(50, 50, 0)], 'DELSU': [(50, 50, 0), (70, 0, 30)], 'UNIDEL': [(50, 50, 0)],
+    'AUCHIPOLY': [(50, 50, 0)], 'UNN': [(60, 40, 0)], 'UNIZIK': [(70, 0, 30)], 'UNILAG': [(50, 30, 20)],
+    'UI': [(50, 50, 0)], 'IUO': [(50, 50, 0)], 'BIU': [(100, 0, 0)],
 }
 
-FIELDS = ('jamb_weight', 'putme_weight', 'putme_max', 'olevel_weight', 'olevel_count',
-          'sitting_bonus', 'min_jamb', 'session', 'note')
+TEXT_FIELDS = ('session', 'note')
 
 
 # ---- formulas -----------------------------------------------------------------
+def _apply(f, p):
+    p = dict(p)
+    f.olevel_points = json.dumps(p.pop('olevel_points', STD_POINTS))
+    for k, v in p.items():
+        setattr(f, k, v)
+    # keep the old weight columns filled (shares of the scale), for older code
+    d = _mults(f)
+    sc = _scale(d) or 1
+    f.jamb_weight = round(400 * d['jamb_mult'] / sc * 100, 2)
+    f.putme_weight = round(d['putme_max'] * d['putme_mult'] / sc * 100, 2)
+    f.olevel_weight = round(_ol_top(d) * d['olevel_mult'] / sc * 100, 2)
+
+
 def ensure_presets():
     """Load the starting formulas once, for institutions that have none, and
     move untouched old starting formulas to the current ones. Never changes a
@@ -79,30 +120,27 @@ def ensure_presets():
     try:
         rows = AdmissionFormula.query.all()
         have = {f.university_id for f in rows}
-        added = 0
+        changed = 0
         for f in rows:
             u = f.university
             abbr = (u.abbreviation or '') if u else ''
-            if f.confirmed or abbr not in OLD_PRESETS or abbr not in PRESETS:
+            if f.confirmed or f.jamb_mult is not None or abbr not in PRESETS:
                 continue
-            if any(all(float(getattr(f, k) or 0) == v for k, v in old.items()) for old in OLD_PRESETS[abbr]):
-                p = dict(PRESETS[abbr])
-                f.olevel_points = json.dumps(p.pop('olevel_points', STD_POINTS))
-                for k, v in p.items():
-                    setattr(f, k, v)
-                added += 1
+            w = (float(f.jamb_weight or 0), float(f.putme_weight or 0), float(f.olevel_weight or 0))
+            if w in [tuple(map(float, o)) for o in OLD_PRESETS.get(abbr, [])]:
+                _apply(f, PRESETS[abbr])
+                changed += 1
         for abbr, p in PRESETS.items():
             u = University.query.filter_by(abbreviation=abbr).first()
             if u is None or u.id in have:
                 continue
-            p = dict(p)
-            pts = p.pop('olevel_points', STD_POINTS)
-            db.session.add(AdmissionFormula(university_id=u.id, olevel_points=json.dumps(pts),
-                                            olevel_count=5, confirmed=False, **p))
-            added += 1
-        if added:
+            f = AdmissionFormula(university_id=u.id, confirmed=False)
+            _apply(f, p)
+            db.session.add(f)
+            changed += 1
+        if changed:
             db.session.commit()
-        return added
+        return changed
     except Exception:
         db.session.rollback()
         return 0
@@ -117,38 +155,103 @@ def points_of(f):
     return {g: float(pts.get(g, 0) or 0) for g in GRADES}
 
 
+def _ol_top(d):
+    """The most O'level points possible, bonus included."""
+    pts = d['points'] if 'points' in d else None
+    top = max(pts.values()) if pts else 0
+    return top * d['olevel_count'] + d['sitting_bonus']
+
+
+def _scale(d):
+    return 400 * d['jamb_mult'] + d['putme_max'] * d['putme_mult'] + _ol_top(d) * d['olevel_mult']
+
+
+def _mults(f):
+    """The formula's numbers. A formula saved before multipliers existed is
+    read from its weights (each part's share of 100)."""
+    pts = points_of(f)
+    d = dict(putme_max=int(f.putme_max or 100), olevel_count=int(f.olevel_count or 5),
+             sitting_bonus=float(f.sitting_bonus or 0), points=pts,
+             olevel_rule=(getattr(f, 'olevel_rule', None) or 'course'))
+    if f.jamb_mult is not None:
+        d.update(jamb_mult=float(f.jamb_mult or 0), putme_mult=float(f.putme_mult or 0),
+                 olevel_mult=float(f.olevel_mult or 0))
+    else:
+        top = max(pts.values()) * d['olevel_count'] + d['sitting_bonus']
+        d.update(jamb_mult=float(f.jamb_weight or 0) / 400,
+                 putme_mult=float(f.putme_weight or 0) / d['putme_max'],
+                 olevel_mult=(float(f.olevel_weight or 0) / top) if top else 0.0)
+    return d
+
+
+def mult_text(m):
+    """1/8 → "÷ 8", 0.9 → "× 0.9"."""
+    if not m:
+        return ''
+    inv = 1 / m
+    if inv > 1 and abs(inv - round(inv)) < 1e-6 and round(inv) % 10:
+        return '÷ %d' % round(inv)
+    return '× %s' % ('%.4f' % m).rstrip('0').rstrip('.')
+
+
+def mult_input(m):
+    """A multiplier as the admin would type it: 1/8 → "÷ 8", 0.9 → "0.9"."""
+    t = mult_text(m)
+    return t if t.startswith('÷') else (t[2:] if t else '0')
+
+
 def formula_dict(f, university=None):
     """A plain dict for pages and the app; ``f`` None gives the common 50/50."""
     u = university or (f.university if f is not None else None)
     if f is None:
-        d = dict(jamb_weight=50.0, putme_weight=50.0, putme_max=100, olevel_weight=0.0,
-                 olevel_count=5, sitting_bonus=0.0, min_jamb=150, session='', note='', confirmed=False,
-                 set=False)
+        d = dict(jamb_mult=1 / 8, putme_mult=1 / 2, putme_max=100, olevel_mult=0.0, olevel_count=5,
+                 olevel_rule='course', sitting_bonus=0.0, points=points_of(None), min_jamb=150,
+                 session='', note='', confirmed=False, set=False)
     else:
-        d = {k: getattr(f, k) for k in FIELDS}
-        d.update(confirmed=bool(f.confirmed), set=True)
-        for k in ('jamb_weight', 'putme_weight', 'olevel_weight', 'sitting_bonus'):
-            d[k] = float(d[k] or 0)
-        d['putme_max'] = int(d['putme_max'] or 100)
-        d['olevel_count'] = int(d['olevel_count'] or 5)
-        d['min_jamb'] = int(d['min_jamb'] or 0)
-    d['points'] = points_of(f)
+        d = _mults(f)
+        d.update(min_jamb=int(f.min_jamb or 0), session=f.session or '', note=f.note or '',
+                 confirmed=bool(f.confirmed), set=True)
+    sc = _scale(d)
+    d['scale'] = round(sc, 2)
+    d['margin'] = round(sc * MARGIN_PCT / 100, 2)
+    d['olevel_top'] = _ol_top(d)
+    # each part's share of the whole, for a one-line summary
+    d['jamb_weight'] = round(400 * d['jamb_mult'] / sc * 100, 1) if sc else 0
+    d['putme_weight'] = round(d['putme_max'] * d['putme_mult'] / sc * 100, 1) if sc else 0
+    d['olevel_weight'] = round(d['olevel_top'] * d['olevel_mult'] / sc * 100, 1) if sc else 0
     d['university_id'] = u.id if u else None
     d['university'] = (u.name if u else '')
     d['abbreviation'] = (u.abbreviation or '') if u else ''
+    d['jamb_text'] = mult_text(d['jamb_mult'])
+    d['putme_text'] = mult_text(d['putme_mult'])
+    d['olevel_text'] = '' if abs(d['olevel_mult'] - 1) < 1e-9 else mult_text(d['olevel_mult'])
+    d['text'] = formula_text(d)
     d['summary'] = summary(d)
     return d
 
 
+def formula_text(d):
+    parts = ['JAMB ' + mult_text(d['jamb_mult'])]
+    if d['putme_mult']:
+        parts.append('PUTME ' + mult_text(d['putme_mult']) + (f" (out of {d['putme_max']})" if d['putme_max'] != 100 else ''))
+    if d['olevel_mult']:
+        ol = "O'level points" + (' + bonus' if d['sitting_bonus'] else '')
+        if abs(d['olevel_mult'] - 1) < 1e-9:
+            parts.append(ol)
+        else:
+            parts.append((f'({ol}) ' if d['sitting_bonus'] else ol + ' ') + mult_text(d['olevel_mult']))
+    return ' + '.join(parts)
+
+
 def summary(d):
     parts = []
-    if d['jamb_weight']:
-        parts.append(f"JAMB {d['jamb_weight']:g}%")
-    if d['putme_weight']:
-        parts.append(f"PUTME {d['putme_weight']:g}%")
-    if d['olevel_weight']:
-        parts.append(f"O'level {d['olevel_weight']:g}%")
-    return ' + '.join(parts) or '—'
+    for k, name in (('jamb_weight', 'JAMB'), ('putme_weight', 'PUTME'), ('olevel_weight', "O'level")):
+        if d[k]:
+            parts.append(f'{name} {d[k]:g}%')
+    out = ' + '.join(parts) or '—'
+    if abs(d['scale'] - 100) > 0.01:
+        out += f" · out of {d['scale']:g}"
+    return out
 
 
 def formula_for(university):
@@ -158,43 +261,55 @@ def formula_for(university):
     return AdmissionFormula.query.filter_by(university_id=university.id).first()
 
 
+def parse_num(raw):
+    """"1/8", "0.125", "÷8" or "8" after ÷ → a float; ValueError if not a number."""
+    s = str(raw or '').strip().replace(' ', '')
+    if not s:
+        return 0.0
+    if s.startswith('÷'):
+        return 1 / float(Fraction(s[1:]))
+    return float(Fraction(s))
+
+
 def save_formula(university_id, form):
     """Save the admin's form. Returns (formula, error)."""
     from models import db, University, AdmissionFormula
     u = db.session.get(University, int(university_id))
     if u is None:
         return None, 'Choose an institution.'
+    names = {'jamb_mult': 'JAMB multiplier', 'putme_mult': 'PUTME multiplier', 'olevel_mult': "O'level multiplier",
+             'putme_max': 'PUTME marked out of', 'olevel_count': 'subjects counted',
+             'sitting_bonus': 'one-sitting bonus', 'min_jamb': 'lowest JAMB'}
 
-    def num(k, lo, hi, default=0.0):
+    def num(k, lo, hi):
         try:
-            v = float(str(form.get(k, '')).strip() or default)
-        except ValueError:
+            v = parse_num(form.get(k))
+        except (ValueError, ZeroDivisionError):
             raise ValueError(k)
         if not (lo <= v <= hi):
             raise ValueError(k)
         return v
     try:
-        jw, pw, ow = num('jamb_weight', 0, 100), num('putme_weight', 0, 100), num('olevel_weight', 0, 100)
-        pm = int(num('putme_max', 1, 1000, 100))
-        cnt = int(num('olevel_count', 1, 9, 5))
-        bonus = num('sitting_bonus', 0, 100)
-        mj = int(num('min_jamb', 0, 400, 150))
-        pts = {g: num('pt_' + g, 0, 100) for g in CREDITS}
+        jm, pmm, om = num('jamb_mult', 0, 10), num('putme_mult', 0, 100), num('olevel_mult', 0, 100)
+        pmax = int(num('putme_max', 1, 1000) or 100)
+        cnt = int(num('olevel_count', 1, 9) or 5)
+        bonus = num('sitting_bonus', 0, 1000)
+        mj = int(num('min_jamb', 0, 400))
+        pts = {g: num('pt_' + g, 0, 1000) for g in CREDITS}
     except ValueError as e:
-        return None, f'Check the value for {str(e).replace("_", " ").replace("pt ", "grade ")}.'
-    if abs(jw + pw + ow - 100) > 0.01:
-        return None, f'The weights add up to {jw + pw + ow:g}; they must add up to 100.'
-    if jw <= 0:
+        k = str(e)
+        return None, f'Check the value for {names.get(k, k.replace("pt_", "grade "))}.'
+    if jm <= 0:
         return None, 'JAMB must count for something.'
-    if ow and not any(pts.values()):
+    if om and not any(pts.values()):
         return None, "Give O'level grades their points."
+    rule = form.get('olevel_rule') if form.get('olevel_rule') in RULES else 'course'
     f = AdmissionFormula.query.filter_by(university_id=u.id).first()
     if f is None:
         f = AdmissionFormula(university_id=u.id)
         db.session.add(f)
-    f.jamb_weight, f.putme_weight, f.olevel_weight, f.putme_max = jw, pw, ow, pm
-    f.olevel_count, f.sitting_bonus, f.min_jamb = cnt, bonus, mj
-    f.olevel_points = json.dumps(pts)
+    _apply(f, dict(jamb_mult=jm, putme_mult=pmm, olevel_mult=om, putme_max=pmax, olevel_count=cnt,
+                   olevel_rule=rule, sitting_bonus=bonus, min_jamb=mj, olevel_points=pts))
     f.session = (form.get('session') or '').strip()[:20] or None
     f.note = (form.get('note') or '').strip()[:600] or None
     f.confirmed = bool(form.get('confirmed'))
@@ -251,62 +366,82 @@ def olevel_grades(student, session_id=None):
     return out, ('mock' if out else None)
 
 
-def pick_olevel(grades, course, count=5):
-    """The subjects that count: English, Maths and the course's subjects first
-    (best of any alternatives), then the student's best others, up to ``count``.
-    Returns (picked [(subject, grade, sitting)], missing [slot text])."""
+def _course_slots(course):
     slots = [[s] for s in CORE]
     for g in (course.waec_requirement_groups if course is not None else []):
         if not any(set(g) <= set(s) for s in slots) and not any(x in CORE for x in g):
             slots.append(g)
-    picked, used, missing = [], set(), []
+    return slots
+
+
+def missing_credits(grades, course):
+    """The O'level credits the course needs that the student doesn't have."""
+    out = []
+    for alts in _course_slots(course):
+        if not any(grades.get(s, ('F9',))[0] in CREDITS for s in alts):
+            out.append(' or '.join(alts))
+    return out
+
+
+def pick_olevel(grades, course, count=5, rule='course', jamb_subjects=None):
+    """The subjects that score, [(subject, grade, sitting)].
+    'course': English, Maths and the course's subjects first (best of any
+    alternatives), then the student's best others, up to ``count``.
+    'jamb': the student's UTME subjects (English + their three), else the
+    course's UTME subjects."""
     rank = lambda s: GRADES.index(grades[s][0])
-    for alts in slots:
+    picked, used = [], set()
+    if rule == 'jamb':
+        subs = list(jamb_subjects or [])
+        if not subs and course is not None:
+            subs = ['English Language'] + [g[0] for g in course.jamb_requirement_groups if g and g[0] != 'English Language']
+        if 'English Language' not in subs:
+            subs = ['English Language'] + subs
+        for s in subs[:count]:
+            if s in grades:
+                picked.append((s, grades[s][0], grades[s][1]))
+            else:
+                picked.append((s, '—', None))
+        return picked
+    for alts in _course_slots(course):
         have = [s for s in alts if s in grades and s not in used]
-        best = min(have, key=rank) if have else None
-        if best is None or grades[best][0] not in CREDITS:
-            missing.append(' or '.join(alts))
-        if best is not None:
+        if have:
+            best = min(have, key=rank)
             used.add(best)
             picked.append((best, grades[best][0], grades[best][1]))
-    rest = sorted((s for s in grades if s not in used), key=rank)
-    for s in rest:
+    for s in sorted((s for s in grades if s not in used), key=rank):
         if len(picked) >= count:
             break
         picked.append((s, grades[s][0], grades[s][1]))
-    return picked[:count], missing
+    return picked[:count]
 
 
 def olevel_part(d, picked):
-    """The O'level share of the aggregate (0 … weight), and the points behind it."""
-    if not d['olevel_weight']:
+    """(the O'level part of the aggregate, the points behind it incl. bonus)."""
+    if not d['olevel_mult']:
         return 0.0, 0.0
     pts = d['points']
-    n = d['olevel_count']
-    top = max(pts.values()) * n
-    got = sum(pts.get(g, 0) for _, g, _ in picked[:n])
+    got = sum(pts.get(g, 0) for _, g, _ in picked[:d['olevel_count']])
     sittings = {s for _, g, s in picked if g in CREDITS}
-    bonus = d['sitting_bonus'] if (d['sitting_bonus'] and len(sittings) <= 1 and picked) else 0
-    full = top + d['sitting_bonus']
-    if full <= 0:
-        return 0.0, got
-    return min(got + bonus, full) / full * d['olevel_weight'], got + bonus
+    one = bool(picked) and len(sittings) <= 1 and all(g in GRADES for _, g, _ in picked)
+    bonus = d['sitting_bonus'] if (d['sitting_bonus'] and one) else 0
+    return (got + bonus) * d['olevel_mult'], got + bonus
 
 
 def aggregate(d, jamb, putme, ol_part):
-    j = max(0, min(jamb or 0, 400)) / 400 * d['jamb_weight']
-    p = (max(0, min(putme or 0, d['putme_max'])) / d['putme_max'] * d['putme_weight']) if d['putme_weight'] else 0
+    j = max(0, min(jamb or 0, 400)) * d['jamb_mult']
+    p = max(0, min(putme or 0, d['putme_max'])) * d['putme_mult'] if d['putme_mult'] else 0
     return round(j + p + ol_part, 2), round(j, 2), round(p, 2)
 
 
 def needed_putme(d, jamb, ol_part, goal):
     """The PUTME score that reaches ``goal``: 0 if already there, None if out of reach."""
-    if not d['putme_weight']:
+    if not d['putme_mult']:
         return None
     rest = goal - aggregate(d, jamb, 0, ol_part)[0]
     if rest <= 0:
         return 0
-    need = math.ceil(rest / d['putme_weight'] * d['putme_max'] - 1e-9)
+    need = math.ceil(rest / d['putme_mult'] - 1e-9)
     return need if need <= d['putme_max'] else None
 
 
@@ -314,14 +449,14 @@ def needed_jamb(d, putme, ol_part, goal):
     """The JAMB score that reaches ``goal`` with that PUTME score (at least the
     minimum), None if out of reach."""
     rest = goal - aggregate(d, 0, putme, ol_part)[0]
-    need = max(math.ceil(rest / d['jamb_weight'] * 400 - 1e-9), d['min_jamb'] or 0, 0)
+    need = max(math.ceil(rest / d['jamb_mult'] - 1e-9), d['min_jamb'] or 0, 0)
     return need if need <= 400 else None
 
 
 def cutoff(d, university, course):
-    """({'aggregate', 'estimated', 'session', 'jamb'}) for a course, or None.
+    """{'aggregate', 'estimated', 'session', 'jamb'} for a course, or None.
     An admin-entered aggregate, else an estimate: the aggregate of a candidate
-    on the course's JAMB cut-off, the same share in PUTME and five B3s."""
+    on the course's JAMB cut-off, the same share in PUTME, B3s in one sitting."""
     from models import AdmissionCutoff
     from models.models_university import effective_cutoff
     if course is None or university is None:
@@ -338,12 +473,16 @@ def cutoff(d, university, course):
     return {'aggregate': round(agg, 1), 'estimated': True, 'session': '', 'jamb': jc}
 
 
-def label(agg, cut):
-    if agg >= cut + MARGIN:
+def label(agg, cut, margin=MARGIN):
+    if agg >= cut + margin:
         return 'safe'
-    if agg >= cut - MARGIN:
+    if agg >= cut - margin:
         return 'borderline'
     return 'risky'
+
+
+def _fmt(x):
+    return ('%.2f' % x).rstrip('0').rstrip('.')
 
 
 def target(student, university, course, putme=None, jamb=None, session_id=None, _scores=None, putme_pct=None):
@@ -356,23 +495,25 @@ def target(student, university, course, putme=None, jamb=None, session_id=None, 
     if putme is None and putme_pct is not None:
         putme = round(max(0, min(putme_pct, 100)) / 100 * d['putme_max'])
     pm = max(0, min(int(putme), d['putme_max'])) if putme is not None else pm_default
-    picked, missing_ol = pick_olevel(grades, course, d['olevel_count'])
+    picked = pick_olevel(grades, course, d['olevel_count'], d['olevel_rule'], student.jamb_subject_list)
+    missing_ol = missing_credits(grades, course) if gsrc else []
     op, ol_points = olevel_part(d, picked)
     cut = cutoff(d, university, course)
+    margin = d['margin']
     out = {'university': d['university'], 'university_id': d['university_id'], 'abbreviation': d['abbreviation'],
            'course': course.name if course else '', 'course_id': course.id if course else None,
-           'formula': d, 'jamb': js, 'jamb_used': j, 'putme_used': pm if d['putme_weight'] else None,
-           'putme_default': pm_default, 'olevel': {'source': gsrc, 'subjects': [
-               {'subject': s, 'grade': g, 'points': d['points'].get(g, 0)} for s, g, _ in picked],
-               'part': round(op, 2), 'points': ol_points, 'missing': missing_ol},
+           'formula': d, 'jamb': js, 'jamb_used': j, 'putme_used': pm if d['putme_mult'] else None,
+           'putme_default': pm_default, 'margin': margin, 'scale': d['scale'],
+           'olevel': {'source': gsrc, 'rule': d['olevel_rule'], 'rule_text': RULES[d['olevel_rule']],
+                      'subjects': [{'subject': s, 'grade': g, 'points': d['points'].get(g, 0)} for s, g, _ in picked],
+                      'part': round(op, 2), 'points': ol_points},
            'cutoff': cut, 'reasons': [], 'tips': []}
-    # can they be considered at all?
     have_jamb = set(student.jamb_subject_list)
     missing_jamb = [' or '.join(g) for g in (course.jamb_requirement_groups if course else [])
                     if not any(x in have_jamb for x in g)]
     if missing_jamb and have_jamb:
         out['reasons'].append('Your JAMB subjects don’t include ' + ', '.join(missing_jamb) + ', which this course needs.')
-    if missing_ol and gsrc:
+    if missing_ol:
         out['reasons'].append('You need a credit (C6 or better) in ' + ', '.join(missing_ol) + '.')
     if j is not None and d['min_jamb'] and j < d['min_jamb']:
         out['reasons'].append(f"{d['university'] or 'This institution'} considers JAMB {d['min_jamb']} and above.")
@@ -386,29 +527,28 @@ def target(student, university, course, putme=None, jamb=None, session_id=None, 
         out['status'] = 'no_cutoff'
         return out
     c = cut['aggregate']
-    out['label'] = 'risky' if not out['eligible'] else label(agg, c)
+    out['label'] = 'risky' if not out['eligible'] else label(agg, c, margin)
     out['label_text'] = LABELS[out['label']]
     out['status'] = 'ok'
     out['gap'] = round(agg - c, 2)
     out['need_putme'] = needed_putme(d, j, op, c)
-    out['safe_putme'] = needed_putme(d, j, op, c + MARGIN)
+    out['safe_putme'] = needed_putme(d, j, op, c + margin)
     out['need_jamb'] = needed_jamb(d, pm, op, c)
-    out['safe_jamb'] = needed_jamb(d, pm, op, c + MARGIN)
-    # tips
-    if d['olevel_weight'] and picked:
+    out['safe_jamb'] = needed_jamb(d, pm, op, c + margin)
+    if d['olevel_mult'] and picked:
         step = []
         for s, g, _ in picked:
+            if g not in GRADES or g == 'A1':
+                continue
             i = GRADES.index(g)
-            if 0 < i < len(GRADES):
-                better = GRADES[i - 1] if i <= 6 else 'C6'
-                gain = (d['points'].get(better, 0) - d['points'].get(g, 0)) / (max(d['points'].values()) * d['olevel_count'] + d['sitting_bonus']) * d['olevel_weight']
-                if gain > 0:
-                    step.append((gain, s, g, better))
+            better = GRADES[i - 1] if i <= 6 else 'C6'
+            gain = (d['points'].get(better, 0) - d['points'].get(g, 0)) * d['olevel_mult']
+            if gain > 0:
+                step.append((gain, s, g, better))
         if step:
             gain, s, g, better = max(step)
-            out['tips'].append(f'Raising {s} from {g} to {better} adds {gain:.1f} to your aggregate.')
-    if d['jamb_weight']:
-        out['tips'].append(f"Every 10 more marks in JAMB adds {10 / 400 * d['jamb_weight']:.2f} to your aggregate.")
+            out['tips'].append(f'Raising {s} from {g} to {better} adds {_fmt(gain)} to your aggregate.')
+    out['tips'].append(f"Every 10 more marks in JAMB adds {_fmt(10 * d['jamb_mult'])} to your aggregate.")
     return out
 
 
@@ -426,7 +566,7 @@ def options():
     """Institutions with a formula (first) and every institution, plus courses."""
     from models import University, Course, AdmissionFormula
     ensure_presets()
-    set_ids = {f.university_id: f for f in AdmissionFormula.query.all()}
+    set_ids = {f.university_id for f in AdmissionFormula.query.all()}
     unis = [{'id': u.id, 'name': u.name, 'abbreviation': u.abbreviation or '', 'formula': u.id in set_ids}
             for u in University.query.filter_by(is_active=True).order_by(University.name).all()]
     unis.sort(key=lambda u: (not u['formula'], u['name']))
@@ -455,7 +595,8 @@ def page(student, args, session_id=None):
         if u is not None and c is not None:
             tried = target(student, u, c, putme_pct=pct, jamb=jamb, _scores=scores)
     return {'jamb': scores[0], 'olevel_source': scores[1][1], 'choices': rows, 'tried': tried,
-            'margin': MARGIN, 'putme_pct': pct, 'jamb_used': jamb if jamb is not None else (scores[0] or {}).get('score')}
+            'margin': MARGIN_PCT, 'margin_pct': MARGIN_PCT, 'putme_pct': pct,
+            'jamb_used': jamb if jamb is not None else (scores[0] or {}).get('score')}
 
 
 def class_rows(students, session_id=None):
@@ -487,7 +628,7 @@ def class_rows(students, session_id=None):
             row.update(choice=f"{c.name}, {u.abbreviation or u.name}", aggregate=t.get('aggregate'),
                        cutoff=(t.get('cutoff') or {}).get('aggregate'), label=t.get('label'),
                        need_putme=t.get('need_putme'), putme_max=t['formula']['putme_max'],
-                       putme_weight=t['formula']['putme_weight'], reasons=t['reasons'],
+                       putme_weight=t['formula']['putme_mult'], reasons=t['reasons'], scale=t['scale'],
                        estimated=(t.get('cutoff') or {}).get('estimated'))
         out.append(row)
     return out

@@ -6278,8 +6278,8 @@ def admission_targets():
     counts = {k: sum(1 for r in rows if r.get('label') == k) for k in ('safe', 'borderline', 'risky')}
     counts['none'] = sum(1 for r in rows if not r.get('choice'))
     if request.args.get('json'):
-        return jsonify(students=rows, counts=counts, margin=ac.MARGIN)
-    return render_template('mock_jamb/admission_targets.html', rows=rows, counts=counts, margin=ac.MARGIN)
+        return jsonify(students=rows, counts=counts, margin=ac.MARGIN_PCT)
+    return render_template('mock_jamb/admission_targets.html', rows=rows, counts=counts, margin=ac.MARGIN_PCT)
 
 
 @mock_jamb_bp.route('/novels/words/save', methods=['POST'])

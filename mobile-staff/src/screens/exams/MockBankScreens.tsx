@@ -2060,7 +2060,7 @@ export function MockAdmissionTargetsScreen({ navigation }: any) {
               {r.choice ? (
                 <Text style={{ color: C.ink, fontSize: 13, marginTop: 6 }}>
                   {r.jamb ? `JAMB ${r.jamb.score} (${r.jamb.label})` : 'No JAMB score yet'}
-                  {r.aggregate != null ? ` · aggregate ${r.aggregate}` : ''}{r.cutoff != null ? ` of ${r.cutoff}${r.estimated ? ' (est.)' : ''}` : ''}
+                  {r.aggregate != null ? ` · aggregate ${r.aggregate}` : ''}{r.cutoff != null ? ` of ${r.cutoff}${r.estimated ? ' (est.)' : ''}` : ''}{r.scale && r.scale !== 100 && r.aggregate != null ? ` (out of ${r.scale})` : ''}
                   {r.putme_weight ? (r.need_putme == null ? (r.aggregate != null ? ' · PUTME: out of reach' : '') : r.need_putme === 0 ? ' · PUTME: any pass' : ` · PUTME needed ${r.need_putme}/${r.putme_max}`) : ' · no PUTME'}
                 </Text>
               ) : null}

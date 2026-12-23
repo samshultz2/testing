@@ -233,6 +233,8 @@ _ADDED_COLUMNS = {
     # Cache of each candidate's drawn paper so the expensive pool draw runs once.
     'mock_jamb_attempts': {'paper': 'TEXT'},
     # Novel word meanings: where they came from, and the sentence for the AI later.
+    'admission_formulas': {'jamb_mult': 'FLOAT', 'putme_mult': 'FLOAT', 'olevel_mult': 'FLOAT',
+                           'olevel_rule': 'VARCHAR(10)'},
     'novel_word_meanings': {'source': 'VARCHAR(10)', 'sentence': 'TEXT', 'lookups': 'INTEGER'},
     # Graduate lifecycle status on the student.
     'students': {'graduate_status': 'VARCHAR(40)'},

@@ -41,7 +41,7 @@ table.atc td{vertical-align:top}
       <td><b>{{ r.name }}</b></td><td>{{ r.class }}</td>
       <td>{{ r.choice or '—' }}</td>
       <td>{% if r.jamb %}{{ r.jamb.score }} <small class="rs-muted">{{ r.jamb.label }}</small>{% else %}—{% endif %}</td>
-      <td>{{ r.aggregate if r.aggregate is not none else '—' }}</td>
+      <td>{{ r.aggregate if r.aggregate is not none else '—' }}{% if r.scale and r.scale != 100 %} <small class="rs-muted">/ {{ r.scale|round(1)|string|replace('.0', '') }}</small>{% endif %}</td>
       <td>{% if r.cutoff is not none %}{{ r.cutoff }}{% if r.estimated %} <small class="rs-muted">est.</small>{% endif %}{% else %}—{% endif %}</td>
       <td>{% if r.choice and r.putme_weight %}{% if r.need_putme is none %}{% if r.aggregate is not none %}Out of reach{% else %}—{% endif %}{% elif r.need_putme == 0 %}Any pass{% else %}{{ r.need_putme }} / {{ r.putme_max }}{% endif %}{% elif r.choice %}No PUTME{% else %}—{% endif %}</td>
       <td>{% if r.label %}<span class="atc-pill p-{{ r.label }}">{{ r.label|capitalize }}</span>{% endif %}
@@ -51,7 +51,7 @@ table.atc td{vertical-align:top}
     </tbody>
   </table>
   </div>
-  <p class="rs-muted" style="font-size:.85rem">Safe: {{ margin }} or more above the cut-off. Borderline: within {{ margin }}. Risky: further below, or below the institution’s lowest JAMB score or missing a required subject.
+  <p class="rs-muted" style="font-size:.85rem">Safe: {{ margin }}% of the institution’s highest aggregate (3 points out of 100) or more above the cut-off. Borderline: within that. Risky: further below, or below the institution’s lowest JAMB score or missing a required subject.
     Formulas and cut-offs are set by the admin under Settings → Admissions data → Admission formulas.</p>
 </div>
 <script nonce="{{ csp_nonce }}">

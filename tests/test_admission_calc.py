@@ -55,9 +55,11 @@ def test_presets_and_the_maths(app, aspirant):
         lag = db.session.get(University, aspirant['unis']['UNILAG'])
         ben = db.session.get(University, aspirant['unis']['UNIBEN'])
         med = db.session.get(Course, aspirant['course'])
-        # UNILAG: JAMB 50 + PUTME 30 + O'level 20 (A1=4 … C6=2), cut-off 75 from the admin
-        t = ac.target(st, lag, med, putme=70)
-        assert t['formula']['summary'] == "JAMB 50% + PUTME 30% + O'level 20%" and not t['formula']['confirmed']
+        # UNILAG: JAMB ÷ 8 + PUTME (40 questions) × 0.75 + O'level points (A1=4 … C6=2), out of 100
+        t = ac.target(st, lag, med, putme=28)
+        f = t['formula']
+        assert f['summary'] == "JAMB 50% + PUTME 30% + O'level 20%" and not f['confirmed'] and f['scale'] == 100
+        assert f['text'] == "JAMB ÷ 8 + PUTME × 0.75 (out of 40) + O'level points"
         # English B2, Maths A1, then Biology B3, Chemistry C4, Physics B2 (the course's subjects, not Economics A1)
         assert [s['subject'] for s in t['olevel']['subjects']] == ['English Language', 'Mathematics', 'Biology', 'Chemistry', 'Physics']
         assert t['olevel']['points'] == pytest.approx(3.6 + 4 + 3.2 + 2.8 + 3.6)
@@ -65,36 +67,71 @@ def test_presets_and_the_maths(app, aspirant):
         assert t['aggregate'] == pytest.approx(73.2) and t['cutoff'] == {'aggregate': 75.0, 'estimated': False,
                                                                        'session': '2025/2026', 'jamb': t['cutoff']['jamb']}
         assert t['label'] == 'borderline' and t['eligible']
-        assert t['need_putme'] == 76 and t['safe_putme'] == 86       # (75 - 35 - 17.2) / 30 × 100 = 76
-        assert t['need_jamb'] == 295                                  # with 70 in PUTME
-        assert any('Chemistry from C4 to C5' not in x and 'Chemistry' in x for x in t['tips'])
+        assert t['need_putme'] == 31 and t['safe_putme'] == 35       # (75 - 35 - 17.2) / 0.75 = 30.4 of 40
+        assert t['need_jamb'] == 295                                  # with 28 in PUTME
+        assert any('Chemistry' in x for x in t['tips'])
+        assert ac.target(st, lag, med, putme_pct=90)['putme_used'] == 36
         # UNIBEN: JAMB ÷ 8 + PUTME ÷ 2, cut-off estimated from the JAMB cut-off
         t2 = ac.target(st, ben, med, putme=70)
-        assert t2['aggregate'] == 70.0 and t2['cutoff']['estimated']
+        assert t2['aggregate'] == 70.0 and t2['cutoff']['estimated'] and t2['formula']['text'] == 'JAMB ÷ 8 + PUTME ÷ 2'
         assert t2['olevel']['part'] == 0
         # below the minimum JAMB or missing a subject: Risky with the reason
         t3 = ac.target(st, ben, med, putme=100, jamb=190)
         assert t3['label'] == 'risky' and 'JAMB 200 and above' in t3['reasons'][0]
         st.jamb_subjects = 'English Language,Biology,Chemistry,Mathematics'
-        t4 = ac.target(st, lag, med, putme=100)
+        t4 = ac.target(st, lag, med, putme=40)
         assert not t4['eligible'] and 'Physics' in t4['reasons'][0]
 
 
-def test_unizik_one_sitting_bonus_and_no_putme(app, aspirant):
-    from models import db, Student, University, Course, AdmissionFormula
+def _uni(abbr, name):
+    from models import db, University, AdmissionFormula
+    from utils import admission_calc as ac
+    u = University.query.filter_by(abbreviation=abbr).first()
+    if u is None:
+        u = University(name=name, abbreviation=abbr, is_active=True)
+        db.session.add(u); db.session.commit()
+    AdmissionFormula.query.filter_by(university_id=u.id).delete(); db.session.commit()
+    ac.ensure_presets()
+    return u
+
+
+def test_unn_and_unizik_score_the_four_utme_subjects_out_of_400(app, aspirant):
+    from models import db, Student, Course
     from utils import admission_calc as ac
     with app.app_context():
-        u = University.query.filter_by(abbreviation='UNIZIK').first()
-        if u is None:
-            u = University(name='Nnamdi Azikiwe University', abbreviation='UNIZIK', is_active=True)
-            db.session.add(u); db.session.commit()
-        AdmissionFormula.query.filter_by(university_id=u.id).delete(); db.session.commit()
-        ac.ensure_presets()
         st = db.session.get(Student, aspirant['sid'])
-        t = ac.target(st, u, db.session.get(Course, aspirant['course']))
-        # O'level (16+18+14+12+16 = 76) + 10 for one sitting = 86 of 100 → × 30
-        assert t['olevel']['points'] == 86 and t['parts']['olevel'] == pytest.approx(25.8)
-        assert t['parts']['jamb'] == 49.0 and t['putme_used'] is None and t['need_putme'] is None
+        med = db.session.get(Course, aspirant['course'])
+        # UNN: 0.9 × JAMB + 0.1 × (O'level points of the 4 UTME subjects + 40 for one sitting)
+        t = ac.target(st, _uni('UNN', 'University of Nigeria, Nsukka'), med)
+        assert [s['subject'] for s in t['olevel']['subjects']] == ['English Language', 'Biology', 'Chemistry', 'Physics']
+        assert t['olevel']['points'] == 80 + 70 + 60 + 80 + 40          # B2 B3 C4 B2, one sitting
+        assert t['parts'] == {'jamb': 252.0, 'putme': 0, 'olevel': 33.0} and t['aggregate'] == 285.0
+        assert t['scale'] == 400 and t['margin'] == 12 and t['putme_used'] is None and t['need_putme'] is None
+        assert t['formula']['text'] == "JAMB × 0.9 + (O'level points + bonus) × 0.1"
+        assert t['cutoff']['estimated']                                  # on the 400 scale, from the JAMB cut-off
+        assert any('adds 1' in x for x in t['tips'])                     # C4 → B3 is +10 points × 0.1
+        # UNIZIK: 0.7 × JAMB + 0.3 × (O'level points + 10 for one sitting), C5 = 55, C6 = 50
+        t = ac.target(st, _uni('UNIZIK', 'Nnamdi Azikiwe University'), med)
+        assert t['olevel']['points'] == 80 + 70 + 60 + 80 + 10 and t['parts']['olevel'] == pytest.approx(90)
+        assert t['parts']['jamb'] == 196.0 and t['aggregate'] == pytest.approx(286) and t['scale'] == 391
+        # a UTME subject without an O'level grade scores 0, and there's no one-sitting bonus
+        from models import WAECResult
+        WAECResult.query.filter_by(student_id=st.id, subject='Physics').delete(); db.session.commit()
+        t = ac.target(st, _uni('UNN', 'University of Nigeria, Nsukka'), med)
+        assert t['olevel']['points'] == 80 + 70 + 60 and t['olevel']['subjects'][-1]['grade'] == '—'
+
+
+def test_private_and_jamb_only_institutions(app, aspirant):
+    from models import db, Student, Course
+    from utils import admission_calc as ac
+    with app.app_context():
+        st = db.session.get(Student, aspirant['sid'])
+        med = db.session.get(Course, aspirant['course'])
+        for abbr, name in (('BIU', 'Benson Idahosa University'), ('IUO', 'Igbinedion University, Okada')):
+            t = ac.target(st, _uni(abbr, name), med)
+            assert t['formula']['text'] == 'JAMB ÷ 4' and t['aggregate'] == 70.0 and t['need_putme'] is None
+        assert ac.parse_num('÷ 8') == 0.125 and ac.parse_num('1/8') == 0.125 and ac.parse_num('0.9') == 0.9
+        assert ac.mult_input(0.125) == '÷ 8' and ac.mult_input(0.3) == '0.3' and ac.mult_input(0) == '0'
 
 
 def test_admin_sets_a_formula_and_cutoff(app, auth_client, aspirant):
@@ -102,20 +139,24 @@ def test_admin_sets_a_formula_and_cutoff(app, auth_client, aspirant):
     uid = aspirant['unis']['UNIBEN']
     page = auth_client.get('/settings/admission-formulas?u=%d' % uid).get_data(as_text=True)
     assert 'Admission formulas' in page and 'University of Benin' in page and 'Not confirmed' in page
+    assert 'value="÷ 8"' in page and 'value="÷ 2"' in page
     tok = re.search(r'name="_csrf_token" value="([^"]+)"', page).group(1)
-    form = {'_csrf_token': tok, 'action': 'save', 'university_id': uid, 'u': uid, 'jamb_weight': 60, 'putme_weight': 30,
-            'putme_max': 100, 'olevel_weight': 5, 'min_jamb': 180, 'olevel_count': 5, 'sitting_bonus': 0,
-            'pt_A1': 6, 'pt_B2': 5, 'pt_B3': 4, 'pt_C4': 3, 'pt_C5': 2, 'pt_C6': 1, 'session': '2026/2027', 'confirmed': '1'}
+    form = {'_csrf_token': tok, 'action': 'save', 'university_id': uid, 'u': uid, 'jamb_mult': 'abc', 'putme_mult': '0',
+            'putme_max': 100, 'olevel_mult': '0.1', 'min_jamb': 180, 'olevel_count': 4, 'sitting_bonus': 40,
+            'olevel_rule': 'jamb', 'pt_A1': 90, 'pt_B2': 80, 'pt_B3': 70, 'pt_C4': 60, 'pt_C5': 50, 'pt_C6': 40,
+            'session': '2026/2027', 'confirmed': '1'}
     r = auth_client.post('/settings/admission-formulas', data=form, follow_redirects=True).get_data(as_text=True)
-    assert 'add up to 95' in r
-    form['olevel_weight'] = 10
-    auth_client.post('/settings/admission-formulas', data=form)
+    assert 'Check the value for JAMB multiplier' in r
+    form['jamb_mult'] = '0.9'
+    r = auth_client.post('/settings/admission-formulas', data=form, follow_redirects=True).get_data(as_text=True)
+    assert 'out of 400' in r
     auth_client.post('/settings/admission-formulas', data={'_csrf_token': tok, 'action': 'cutoff', 'u': uid,
-                                                           'course_id': aspirant['course'], 'aggregate': '68.5'})
+                                                           'course_id': aspirant['course'], 'aggregate': '298.4'})
     with app.app_context():
         f = AdmissionFormula.query.filter_by(university_id=uid).first()
-        assert (f.jamb_weight, f.putme_weight, f.olevel_weight, f.min_jamb, f.confirmed) == (60, 30, 10, 180, True)
-        assert AdmissionCutoff.query.filter_by(university_id=uid, course_id=aspirant['course']).first().aggregate == 68.5
+        assert (f.jamb_mult, f.putme_mult, f.olevel_mult, f.olevel_rule, f.min_jamb, f.confirmed) == (0.9, 0, 0.1, 'jamb', 180, True)
+        assert (f.jamb_weight, f.olevel_weight) == (90, 10)
+        assert AdmissionCutoff.query.filter_by(university_id=uid, course_id=aspirant['course']).first().aggregate == 298.4
 
 
 def test_student_page_app_and_teacher_list(app, client, auth_client, aspirant):
@@ -150,7 +191,7 @@ def test_staff_app_opens_admission_targets(app, client, aspirant, school):
     assert 'rows' in r.get_json() and 'counts' in r.get_json()
 
 
-def test_delsu_is_jamb_and_olevel_and_old_preset_moves(app, aspirant):
+def test_delsu_and_old_presets_move_but_admin_edits_stay(app, aspirant):
     from models import db, Student, University, Course, AdmissionFormula
     from utils import admission_calc as ac
     with app.app_context():
@@ -158,22 +199,25 @@ def test_delsu_is_jamb_and_olevel_and_old_preset_moves(app, aspirant):
         if u is None:
             u = University(name='Delta State University, Abraka', abbreviation='DELSU', is_active=True)
             db.session.add(u); db.session.commit()
-        AdmissionFormula.query.filter_by(university_id=u.id).delete()
-        # the old 50/50 starting formula, untouched by the admin
+        lag = aspirant['unis']['UNILAG']
+        AdmissionFormula.query.filter(AdmissionFormula.university_id.in_([u.id, lag])).delete()
+        # the old 50/50 DELSU starting formula, untouched by the admin, and an edited UNILAG one
         db.session.add(AdmissionFormula(university_id=u.id, jamb_weight=50, putme_weight=50, putme_max=100,
                                         olevel_weight=0, min_jamb=160, confirmed=False))
+        db.session.add(AdmissionFormula(university_id=lag, jamb_weight=60, putme_weight=40, putme_max=100,
+                                        olevel_weight=0, min_jamb=200, confirmed=False))
         db.session.commit()
         ac.ensure_presets()
         f = AdmissionFormula.query.filter_by(university_id=u.id).first()
-        assert (f.jamb_weight, f.putme_weight, f.olevel_weight) == (70, 0, 30)
+        assert f.jamb_mult == 0.175 and f.olevel_mult == 1 and (f.jamb_weight, f.putme_weight, f.olevel_weight) == (70, 0, 30)
         st = db.session.get(Student, aspirant['sid'])
-        t = ac.target(st, u, db.session.get(Course, aspirant['course']))
-        # JAMB 280 → 49; O'level B2 5 + A1 6 + B3 4 + C4 3 + B2 5 = 23 of 30 → 23
+        med = db.session.get(Course, aspirant['course'])
+        t = ac.target(st, u, med)
+        # JAMB 280 × 70/400 = 49; O'level B2 5 + A1 6 + B3 4 + C4 3 + B2 5 = 23 of 30
         assert t['parts']['jamb'] == 49.0 and t['parts']['olevel'] == 23.0 and t['putme_used'] is None
-        assert t['aggregate'] == 72.0 and t['need_putme'] is None
-        # an admin's own change is never replaced
-        f.jamb_weight, f.olevel_weight, f.putme_weight = 50, 0, 50
-        f.confirmed = True
-        db.session.commit()
-        ac.ensure_presets()
-        assert AdmissionFormula.query.filter_by(university_id=u.id).first().putme_weight == 50
+        assert t['aggregate'] == 72.0 and t['need_putme'] is None and t['scale'] == 100
+        # the edited (60/40) formula is kept and still worked out from its weights
+        g = AdmissionFormula.query.filter_by(university_id=lag).first()
+        assert g.jamb_mult is None and g.jamb_weight == 60
+        t = ac.target(st, db.session.get(University, lag), med, putme=50)
+        assert t['aggregate'] == 42 + 20 and t['formula']['summary'] == 'JAMB 60% + PUTME 40%'
