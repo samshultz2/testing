@@ -54,6 +54,11 @@
             <div class="form-group">
                 <label class="d-flex align-center gap-2"><input type="checkbox" name="is_completed" {% if exam.is_completed %}checked{% endif %}> Mark as completed</label>
             </div>
+            <div class="form-group">
+                <input type="hidden" name="release_field" value="1">
+                <label class="d-flex align-center gap-2"><input type="checkbox" name="results_released" value="1" {% if results_released %}checked{% endif %}> Release results to students</label>
+                <small class="text-muted">SSS3 students can then open their competence result in the student app with a result-checker card (one check per mock).</small>
+            </div>
             {% endif %}
 
             <div class="d-flex gap-2">

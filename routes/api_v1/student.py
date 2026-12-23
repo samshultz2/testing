@@ -327,3 +327,129 @@ def result_pdf(term_id):
                           active_traits(), RATING_LABELS)
     return send_file(buf, mimetype='application/pdf', as_attachment=True,
                      download_name=f'{st.student_id}_{term.name.replace(" ", "_")}_report.pdf')
+
+
+# ---- Mock WAEC ("competence") results ---------------------------------------
+# Released mocks (staff switch on the mock's Edit form) that the student sat,
+# opened with a result-checker card like a term (utils.mock_waec_release).
+
+@api_v1_bp.route('/results/mocks')
+@student_required
+def result_mocks():
+    from utils import mock_waec_release as mr
+    st = g.api_student
+    out = []
+    for e in mr.student_exams(st.id):
+        d = mr.exam_dict(e)
+        d['unlocked'] = mr.unlocked(st.id, e.id)
+        out.append(d)
+    return jsonify(mocks=out)
+
+
+def _load_mock(st, exam_id):
+    from models import db, MockWAECExam
+    from utils import mock_waec_release as mr
+    exam = db.session.get(MockWAECExam, exam_id)
+    if exam is None or not mr.is_released(exam.id):
+        return None, None, api_error('Results for that mock have not been released.', 404, 'not_released')
+    if not mr.unlocked(st.id, exam.id):
+        return None, None, api_error('Use a result-checker card to open this result.', 403, 'needs_card')
+    res = mr.result_json(exam, st.id)
+    if not res:
+        return None, None, api_error('No result found for you in that mock.', 404, 'no_result')
+    return exam, res, None
+
+
+@api_v1_bp.route('/results/mock/<int:exam_id>')
+@student_required
+def result_mock_view(exam_id):
+    from utils import mock_waec_release as mr
+    exam, res, err = _load_mock(g.api_student, exam_id)
+    if err is not None:
+        return err
+    return jsonify(mock=mr.exam_dict(exam), result=res)
+
+
+@api_v1_bp.route('/results/mock/check', methods=['POST'])
+@student_required
+def result_mock_check():
+    """Open a released mock with a result-checker card: the term checker's
+    rules (limits, generic errors, card bound to its first student), one check."""
+    from models import db, ScratchCard, MockWAECExam, ResultCheckLog
+    from utils import mock_waec_release as mr
+    from utils.security import login_limiter
+    st = g.api_student
+    rkey = f"result_check:{request.remote_addr or 'unknown'}"
+    akey = f"result_check_acct:{st.id}"
+    if (login_limiter.is_rate_limited(rkey, max_attempts=20, window_minutes=15)
+            or login_limiter.is_rate_limited(akey, max_attempts=10, window_minutes=15)):
+        wait = login_limiter.get_remaining_time(akey, 15) // 60 + 1
+        return api_error(f'Too many attempts. Try again in about {wait} minute(s).', 429, 'locked')
+    login_limiter.record_attempt(rkey)
+    login_limiter.record_attempt(akey)
+    data = body()
+    pin = str(data.get('pin') or '').strip().replace(' ', '').replace('-', '').upper()
+    try:
+        exam_id = int(data.get('exam_id') or 0)
+    except (TypeError, ValueError):
+        exam_id = 0
+    exam = db.session.get(MockWAECExam, exam_id) if exam_id else None
+
+    def log(card, ok, detail):
+        try:
+            db.session.add(ResultCheckLog(card_id=card.id if card else None, student_id=st.id, term_id=None,
+                                          success=ok, detail=(mr.tag(exam_id) + ' ' + detail)[:200],
+                                          ip_address=request.remote_addr,
+                                          user_agent=(request.headers.get('User-Agent') or '')[:300]))
+            db.session.commit()
+        except Exception:
+            db.session.rollback()
+
+    bad = 'The card PIN is incorrect.'
+    card = ScratchCard.query.filter_by(pin=pin).first() if pin else None
+    if card is None:
+        log(None, False, 'invalid pin (app, mock)')
+        return api_error(bad, 400, 'bad_pin')
+    if not card.can_use():
+        log(card, False, 'card exhausted/disabled (app, mock)')
+        return api_error('This card has no checks left or has been disabled.', 400, 'card_used')
+    if card.student_id and card.student_id != st.id:
+        log(card, False, 'card bound to another student (app, mock)')
+        return api_error(bad, 400, 'bad_pin')
+    if exam is None or not mr.is_released(exam.id):
+        log(card, False, 'mock not released (app)')
+        return api_error('Results for that mock have not been released.', 400, 'not_released')
+    res = mr.result_json(exam, st.id)
+    if not res:
+        log(card, False, 'no result in mock (app)')
+        return api_error('No result found for you in that mock.', 404, 'no_result')
+    card.used_count = (card.used_count or 0) + 1
+    if card.student_id is None:
+        card.student_id = st.id
+    log(card, True, f'viewed in app; {card.uses_left} left')
+    return jsonify(mock=mr.exam_dict(exam), result=res, uses_left=card.uses_left)
+
+
+@api_v1_bp.route('/results/mock/<int:exam_id>/pdf')
+@student_required
+def result_mock_pdf(exam_id):
+    """The printed competence result slip, as the school prints it (default look)."""
+    from utils.mock_waec_pdf import result_slips_pdf
+    from utils.school import school_profile
+    from models import MockWAECAnalytics
+    st = g.api_student
+    exam, res, err = _load_mock(st, exam_id)
+    if err is not None:
+        return err
+    slip = {'student': st, 'summary': MockWAECAnalytics.get_student_exam_summary(st.id, exam.id)}
+    try:
+        from routes.mock_waec import _with_class
+        slip = _with_class([slip])[0]
+    except Exception:
+        pass
+    from routes.mock_waec import _PDF_FLAGS, _PDF_FLAGS_OFF
+    opts = {f: f not in _PDF_FLAGS_OFF for f in _PDF_FLAGS}      # the print page's defaults
+    opts['name_fmt'] = None
+    buf = result_slips_pdf([slip], exam, school_profile(), opts=opts, signers='both')
+    return send_file(buf, mimetype='application/pdf', as_attachment=True,
+                     download_name=f'{st.student_id}_{(exam.name or "mock").replace(" ", "_")}_result.pdf')

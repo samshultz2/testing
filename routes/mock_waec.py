@@ -68,7 +68,7 @@ def index():
     return render_template('mock_waec/index.html',
         sessions=sessions, selected_session_id=session_id,
         exams=exams, comparison=comparison,
-        derived_exam=derived, arm_counts=arm_counts)
+        derived_exam=derived, arm_counts=arm_counts, released_ids=_released_ids())
 
 
 # =============================================================================
@@ -173,6 +173,9 @@ def edit_exam(exam_id):
         exam.end_date = end_date
         exam.description = (request.form.get('description') or '').strip()
         exam.is_completed = bool(request.form.get('is_completed'))
+        if request.form.get('release_field'):        # forms that show the switch (older app copies don't send it)
+            from utils.mock_waec_release import set_released
+            set_released(exam.id, bool(request.form.get('results_released')))
         db.session.commit()
         flash('Mock WAEC exam updated.', 'success')
         return redirect(url_for('mock_waec.view_exam', exam_id=exam.id))
@@ -182,12 +185,23 @@ def edit_exam(exam_id):
             'exam_date': exam.exam_date.strftime('%Y-%m-%d') if exam.exam_date else '',
             'end_date': exam.end_date.strftime('%Y-%m-%d') if exam.end_date else '',
             'is_completed': bool(exam.is_completed), 'display_name': exam.display_name,
+            'results_released': _released(exam.id),
             'session_name': exam.session.name if exam.session else ''},
             'submit_url': url_for('mock_waec.edit_exam', exam_id=exam.id),
             'delete_url': url_for('mock_waec.delete_exam', exam_id=exam.id)})
-    return render_template('mock_waec/create_exam.html', exam=exam,
+    return render_template('mock_waec/create_exam.html', exam=exam, results_released=_released(exam.id),
         sessions=AcademicSession.query.order_by(AcademicSession.name.desc()).all(),
         existing_exams={})
+
+
+def _released_ids():
+    from utils.mock_waec_release import released_ids
+    return released_ids()
+
+
+def _released(exam_id):
+    from utils.mock_waec_release import is_released
+    return is_released(exam_id)
 
 
 @mock_waec_bp.route('/exam/<int:exam_id>/delete', methods=['POST'])

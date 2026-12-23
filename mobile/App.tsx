@@ -21,6 +21,7 @@ import { PinLockScreen, ReconnectScreen } from './src/screens/LockScreens';
 import HomeScreen from './src/screens/HomeScreen';
 import ResultsScreen from './src/screens/ResultsScreen';
 import ReportScreen from './src/screens/ReportScreen';
+import MockWaecResultScreen from './src/screens/MockWaecResultScreen';
 import TimetableScreen from './src/screens/TimetableScreen';
 import NoticesScreen from './src/screens/NoticesScreen';
 import MeScreen from './src/screens/MeScreen';
@@ -132,6 +133,7 @@ function Routes({ baseUrl, school, student }: { baseUrl: string; school: any; st
         <>
           <Stack.Screen name="Main" component={MainTabs} options={{ headerShown: false }} />
           <Stack.Screen name="Report" component={ReportScreen} options={{ title: 'Report card' }} />
+          <Stack.Screen name="MockWaecResult" component={MockWaecResultScreen} options={{ title: 'Competence result' }} />
           <Stack.Screen name="Timetable" component={TimetableScreen} />
           <Stack.Screen name="Notices" component={NoticesScreen} />
           <Stack.Screen name="CbtSit" component={CbtSitScreen} options={{ title: 'Test', gestureEnabled: false }} />

@@ -45,7 +45,7 @@
             <b>{{ e.display_name }}</b>
             <small>{{ e.name }} · {{ e.date_label() or 'no date' }} · {% if derived_exam %}{{ arm_counts.get(e.id, 0) }}{% else %}{{ e.student_count }}{% endif %} students</small>
           </a>
-          {% if e.is_completed %}<span class="sl-pill good">Completed</span>{% else %}<span class="sl-pill mid">In progress</span>{% endif %}
+          {% if e.is_completed %}<span class="sl-pill good">Completed</span>{% else %}<span class="sl-pill mid">In progress</span>{% endif %}{% if released_ids and e.id in released_ids %} <span class="sl-pill good" title="Students can open these results in the app">Released</span>{% endif %}
           <span class="a">
             {% if derived_exam %}
             <a href="{{ url_for('mock_waec.add_result', exam_id=e.id) }}" class="rs-btn primary sm"><i class="fas fa-pen-to-square" aria-hidden="true"></i> Enter results</a>

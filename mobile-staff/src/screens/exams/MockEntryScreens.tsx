@@ -64,7 +64,7 @@ export function MockExamFormScreen({ navigation, route }: any) {
     if (!d || f) return;
     if (editing) {
       const e = d.exam || {};
-      setF({ name: e.name || '', exam_date: e.exam_date || '', end_date: e.end_date || '', description: e.description || '', is_completed: !!e.is_completed });
+      setF({ name: e.name || '', exam_date: e.exam_date || '', end_date: e.end_date || '', description: e.description || '', is_completed: !!e.is_completed, results_released: !!e.results_released });
     } else {
       const sid = d.active_session_id || d.sessions?.find((x: any) => x)?.id || '';
       setF({ session_id: sid, exam_number: '', name: '', exam_date: new Date().toISOString().slice(0, 10), end_date: '', description: '' });
@@ -82,6 +82,7 @@ export function MockExamFormScreen({ navigation, route }: any) {
     const body: Record<string, any> = { ...f };
     if (kind === 'jamb') delete body.end_date;
     if (editing && !f.is_completed) delete body.is_completed;
+    if (editing && kind === 'waec') { body.release_field = '1'; if (!f.results_released) delete body.results_released; } else delete body.results_released;
     setBusy(true);
     const r = await act(d.submit_url, body);
     setBusy(false);
@@ -119,6 +120,7 @@ export function MockExamFormScreen({ navigation, route }: any) {
           ) : null}
           <Field label="Notes (optional)" value={f.description} onChangeText={(v) => set('description', v)} multiline />
           {editing ? <Check label="Completed" sub="Marks the mock as done on the list" value={f.is_completed} onChange={(v) => set('is_completed', v)} /> : null}
+          {editing && kind === 'waec' ? <Check label="Release results to students" sub="SSS3 students open their competence result in the student app with a result-checker card (one check per mock)" value={f.results_released} onChange={(v) => set('results_released', v)} /> : null}
         </View>
         <Button title={editing ? 'Save changes' : 'Create mock'} icon="save" busy={busy} onPress={save} style={{ marginBottom: 10 }} />
         {editing && d.delete_url ? <Button title="Delete this mock" icon="trash" kind="danger" onPress={remove} busy={busy} /> : null}
