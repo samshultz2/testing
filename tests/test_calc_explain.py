@@ -250,7 +250,7 @@ def test_small_run_goes_straight_to_claude(app, monkeypatch):
     monkeypatch.setattr(anthropic, 'Anthropic', lambda **kw: NS(messages=NS(batches=b, create=create)))
     c = _admin(app)
     j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, '_csrf_token': _csrf(c)}).get_json()
-    assert j['ok'] and 'the count moves' in j['message']
+    assert j['ok'] and 'a few minutes' in j['message']
     assert queue[0][1]['phase'] == 'quick'
     _drain(app, queue)
     assert not b.made                                   # no batch was made
@@ -388,41 +388,3 @@ def test_non_calculation_layout():
     assert g.startswith('[b]Rule:[/b] With neither') and '[b]Applying it:[/b][ul]' in g
     assert 'Why the others' not in g and g.endswith('[b]Watch out:[/b] Picking “was” because “teacher” comes first.')
     assert ce.render_concept({**r, 'reasons': []}) == '' and ce.render_concept({**r, 'answer_text': ''}) == ''
-
-
-
-def test_big_run_goes_straight_to_claude_in_chunks(app, monkeypatch):
-    """Any run (not only a small try) goes straight to Claude, CHUNK questions
-    per job, with the count and the totals carried across the jobs."""
-    import anthropic
-    from utils import calc_explain
-    sid, rows = _seed(app)
-    kinds = {v: k for k, v in rows.items()}
-    b, queue = _setup(monkeypatch, kinds)
-    monkeypatch.setattr(calc_explain, 'QUICK_MAX', calc_explain.MAX_QUESTIONS)
-    monkeypatch.setattr(calc_explain, 'CHUNK', 2)
-    seen = []
-
-    def create(**p):
-        item = json.loads(p['messages'][0]['content'][-1]['text'].split('\n', 1)[1])
-        text = json.dumps({'id': item['id'], **_reply(kinds[item['id']])})
-        return NS(stop_reason='end_turn', content=[NS(type='text', text=text)])
-    monkeypatch.setattr(anthropic, 'Anthropic', lambda **kw: NS(messages=NS(batches=b, create=create)))
-    c = _admin(app)
-    j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, '_csrf_token': _csrf(c)}).get_json()
-    assert j['ok'] and queue[0][1]['phase'] == 'quick'
-    from utils import calc_explain as ce
-    with app.app_context():
-        while queue:
-            kind, params = queue.pop(0)
-            if kind != 'bank_calc_explain':
-                continue
-            ce.run_job(NS(branch_id=None), **params)
-            st = ce.state(sid)
-            seen.append((st['stage'], st['done']))
-    assert not b.made
-    assert [d for _, d in seen] == sorted(d for _, d in seen) and len(seen) == 3      # 6 questions, 2 per job
-    assert seen[0] == ('writing', 2) and seen[-1] == ('done', 6)
-    with app.app_context():
-        st = ce.state(sid)
-        assert (st['rewritten'], st['concept'], st['unreached'], st['left']) == (4, 1, 1, 1)

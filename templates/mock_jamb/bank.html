@@ -438,7 +438,7 @@
         <button type="button" class="rs-btn sm" data-calc-run="pick"><i class="fas fa-flask" aria-hidden="true"></i> <span id="qbCalcPickTxt">Try on this page</span></button>
         <button type="button" class="rs-btn ghost sm" data-calc-run="1"><i class="fas fa-rotate" aria-hidden="true"></i> Redo all</button>
       </div>
-      <small class="rs-muted">To try it first, press <b>Select</b> above the questions and tick a few (or tick none to use this page's questions), then press “Try”. Then open their “Why the answer is correct”. Questions go straight to Claude, a few at a time, and the count moves as each one comes back (a try of 20 takes a few minutes). You can leave this page meanwhile.</small>
+      <small class="rs-muted">To try it first, press <b>Select</b> above the questions and tick a few (or tick none to use this page's questions), then press “Try”. Then open their “Why the answer is correct”. A try of up to 20 questions goes straight to Claude and takes a few minutes; bigger runs use the half-price queue and usually finish within the hour. Either way you can leave this page meanwhile.</small>
       {% else %}
       <p class="rs-muted" style="margin:0;font-size:.8rem"><i class="fas fa-circle-info" aria-hidden="true"></i> This needs the background worker turned on for this school.</p>
       {% endif %}
@@ -774,7 +774,7 @@
         return;
       }
       if (!confirm(redo ? 'Redo the explanations of every unreported, not-unsure question in this subject, including ones already rewritten? This uses more AI credit.'
-                        : 'Rewrite the explanations of up to ' + btn.getAttribute('data-n') + ' question(s) in the background? They go straight to Claude and the count moves as each comes back; you can leave this page.')) return;
+                        : 'Rewrite the explanations of up to ' + btn.getAttribute('data-n') + ' question(s) in the background? It costs half the live AI price and usually finishes within the hour.')) return;
       btn.disabled = true;
       post(box.getAttribute('data-start'), {subject_id: box.getAttribute('data-subject'), redo: redo ? '1' : ''}).then(function(d){
         btn.disabled = false;
