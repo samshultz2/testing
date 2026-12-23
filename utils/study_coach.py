@@ -138,10 +138,70 @@ def speed(student, days=LOOKBACK_DAYS):
 _FACT_LINE = re.compile(r"^\s*(?:[-*]|\d+\.)\s+(.*\*\*[^*]+\*\*.*)$")
 
 
+_BULLET = re.compile(r"^\s*(?:[-*]|\d+\.)\s+(.*)$")
+_OPTS = re.compile(r"\bOptions?\s*:\s*(.+?)\s*\.?\s*$", re.I)
+_ANS = re.compile(r"^\s*(?:\*\*)?\s*Ans(?:wer)?\s*[:.\-]\s*(.+?)\s*$", re.I)
+
+
+def _question_cards(subject_id, topic, lines):
+    """A note's worked examples as one card each: a question line with its
+    options ("Q18: ... ______. Options: a, b, c, d") and the answer line after
+    it ("Answer: c (C)"). Front: the question, with the options to pick from."""
+    out, used = [], set()
+    for k, line in enumerate(lines):
+        m = _BULLET.match(line)
+        if not m:
+            continue
+        text = m.group(1).replace('**', '').strip()
+        om = _OPTS.search(text)
+        if not om:
+            continue
+        opts = [o.strip(' .') for o in re.split(r",|;|\bor\b", om.group(1)) if o.strip(' .')]
+        stem = _LABEL.sub('', text[:om.start()], count=1).strip()
+        ans = None
+        for j in range(k + 1, min(k + 3, len(lines))):       # the answer line right after
+            am = _BULLET.match(lines[j]) or re.match(r"^(.*)$", lines[j])
+            a = _ANS.match(am.group(1).replace('**', '')) if am else None
+            if a:
+                ans, aline = a.group(1), j
+                break
+        if not ans or len(opts) < 2 or len(opts) > 6 or not stem:
+            continue
+        word = re.sub(r"\s*\([A-F]\)\s*\.?$", '', ans).strip(' .')
+        letter = re.search(r"\(([A-F])\)", ans) or re.fullmatch(r"\(?([A-F])\)?", word)
+        pick = next((o for o in opts if o.lower() == word.lower()), None)
+        if pick is None and letter and ord(letter.group(1)) - 65 < len(opts):
+            pick = opts[ord(letter.group(1)) - 65]
+        if pick is None:
+            continue
+        used.update((k, aline))
+        key = hashlib.sha1(('%s|%s|q|%s' % (subject_id, topic, stem)).encode('utf-8')).hexdigest()
+        out.append({'key': key, 'front': stem + '\nOptions: ' + ' | '.join(opts), 'back': '[b]' + pick + '[/b]',
+                    'answer': pick})
+    return out, used
+
+
+def _card_options(c):
+    """(question, options [[letter, text]], correct letter) for a note's worked-example card."""
+    front = c.front or ''
+    if '\nOptions: ' not in front:
+        return None
+    stem, rest = front.split('\nOptions: ', 1)
+    opts = [o.strip() for o in rest.split(' | ') if o.strip()]
+    ans = re.sub(r"\[/?b\]", '', c.back or '').strip()
+    rows = [['ABCDEF'[n], o] for n, o in enumerate(opts[:6])]
+    correct = next((L for L, o in rows if o.lower() == ans.lower()), '')
+    return stem, rows, correct
+
+
 def _fact_cards(subject_id, topic, body):
-    """Cloze cards from a note's bullet lines that have a **bold** term."""
-    out = []
-    for line in (body or '').splitlines():
+    """Cloze cards from a note's bullet lines that have a **bold** term, and one
+    card per worked example (question line + answer line)."""
+    lines = (body or '').splitlines()
+    out, used = _question_cards(subject_id, topic, lines)
+    for n, line in enumerate(lines):
+        if n in used:
+            continue
         m = _FACT_LINE.match(line)
         if not m:
             continue
@@ -160,7 +220,7 @@ def _fact_cards(subject_id, topic, body):
 
 
 _LABEL = re.compile(r"^\s*(?:Q(?:uestion)?|Ans(?:wer)?|Examples?|E\.?g|Note|Tip|Hint|Step|Solution|Exercise|"
-                    r"Practice|Options?|Key|Remember|Rule)\b\s*\d*\s*[:.)\-]?", re.I)
+                    r"Practice|Options?|Key|Remember|Rule)(?![a-z])\s*\d*\s*[:.)\-]?", re.I)
 
 
 def _usable_fact(text, term):
@@ -179,7 +239,7 @@ def _usable_fact(text, term):
 
 def _fact_ok(c):
     """A saved fact card still passes (cards made before the check get dropped)."""
-    if c.kind != 'fact':
+    if c.kind != 'fact' or _card_options(c):
         return True
     text = re.sub(r"\[b\](.*?)\[/b\]", r"**\1**", c.back or '')
     terms = re.findall(r"\*\*([^*]+)\*\*", text)
@@ -353,6 +413,13 @@ def card_view(c):
     out = {'id': c.id, 'kind': c.kind, 'source': c.source, 'topic': c.topic or '', 'box': c.box or 0,
            'front': str(render(normalize(c.front or ''))), 'back': str(render(normalize(c.back or ''))).replace('\n', '<br>'),
            'options': [], 'correct': '', 'why': ''}
+    qa = _card_options(c) if c.kind == 'fact' else None
+    if qa:                                      # a note's worked example: pick an option, then see the answer
+        stem, rows, correct = qa
+        out['front'] = str(render(normalize(stem)))
+        out['options'] = [[L, str(render(normalize(o)))] for L, o in rows]
+        out['correct'] = correct
+        out['back'] = str(render(normalize(c.back or '')))
     q = db.session.get(MockJAMBQuestion, c.question_id) if c.question_id else None
     if q is not None and q.question_type != 'theory':
         out['front'] = str(render(normalize(q.question_text or '')))

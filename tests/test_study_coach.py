@@ -298,8 +298,15 @@ def test_note_practice_questions_and_answers_are_not_flashcards(app):
             '- **Example:** the cat sat on the mat\n'
             '- **Infallible** means incapable of making mistakes.\n')
     from utils import study_coach as sc
-    fronts = [f['front'] for f in sc._fact_cards(1, 'Cloze passage', body)]
-    assert fronts == ['[b]_____[/b] means incapable of making mistakes.']
+    cards = sc._fact_cards(1, 'Cloze passage', body)
+    # the question line and its answer line are one card; the label isn't blanked
+    assert [c['front'] for c in cards] == ['"Nobody is ______."\nOptions: incorrigible | imperfect | infallible',
+                                          '[b]_____[/b] means incapable of making mistakes.']
+    assert cards[0]['back'] == '[b]infallible[/b]'
+    view = sc.card_view(type('C', (), {'id': 1, 'kind': 'fact', 'source': 'note', 'topic': '', 'box': 0,
+                                      'front': cards[0]['front'], 'back': cards[0]['back'], 'question_id': None})())
+    assert 'Nobody is ______.' in view['front'] and 'Options' not in view['front'] and view['correct'] == 'C'
+    assert [o[1] for o in view['options']] == ['incorrigible', 'imperfect', 'infallible']
     with app.app_context():
         st = Student(student_id='FC' + uuid.uuid4().hex[:6], first_name='Fay', surname='Card', gender='Female')
         db.session.add(st); db.session.flush()
