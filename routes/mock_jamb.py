@@ -230,7 +230,10 @@ def create_exam():
             from utils.myschool import current_novel
             yrs = re.findall(r'(?:19|20)\d{2}', (session_obj.name if session_obj else '') or '')
             utme = int(yrs[-1]) if yrs else (exam_date.year + (1 if exam_date.month >= 9 else 0))
-            exam.novel_title = current_novel(utme)
+            # The novel staff picked for the study page wins (a new text may not
+            # be in the built-in list of JAMB's books yet).
+            from utils import study as _study
+            exam.novel_title = (_study.setting(_study.SETTING_NOVEL, '') or '').strip() or current_novel(utme)
             
             db.session.add(exam)
             db.session.commit()

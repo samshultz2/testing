@@ -284,3 +284,41 @@ def test_novel_practice_current_text_and_staff_choice(app, cleanup, auth_client)
             for sid_ in clash:
                 db.session.get(Subject, sid_).name = 'English Language'
             db.session.commit()
+
+
+def test_practice_paper_reading_text_is_the_novel_students_are_studying(app):
+    """The practice paper names no novel, so it uses the one on the study page
+    (staff's choice): the school's own practice questions on a new novel are
+    drawn even though an older novel has real JAMB past questions with a more
+    recent exam year."""
+    from types import SimpleNamespace
+    from models import SchoolSettings
+    from utils import study, study_paper
+    from utils.mock_jamb_sitting import subject_items
+    tag = uuid.uuid4().hex[:5]
+    new, old = 'Fresh Book %s — A Writer' % tag, 'Old Book %s — B Writer' % tag
+    with app.app_context():
+        eng = Subject(name='English Language', is_active=False); db.session.add(eng); db.session.flush()
+        qs = []
+        for i in range(12):
+            qs.append(MockJAMBQuestion(mock_exam_id=None, subject_id=eng.id, section='novel', exam_body='JAMB',
+                                       topic=old, exam_year='2025', question_text='old %d' % i,
+                                       option_a='a', option_b='b', option_c='c', option_d='d', correct_option='A'))
+            qs.append(MockJAMBQuestion(mock_exam_id=None, subject_id=eng.id, section='novel', exam_body='JAMB',
+                                       source='practice', topic=new, question_text='new %d' % i,
+                                       option_a='a', option_b='b', option_c='c', option_d='d', correct_option='A'))
+        db.session.add_all(qs); db.session.commit()
+        before = SchoolSettings.get(study.SETTING_NOVEL, '')
+        try:
+            SchoolSettings.set(study.SETTING_NOVEL, new, 'string')
+            exam = study_paper._stand_in_exam()
+            assert exam.novel_title == new
+            items, served = subject_items(exam, eng.id, SimpleNamespace(id=900000 + len(tag), paper=None))
+            novel_qs = [it['q'] for it in items if it['kind'] == 'question' and it['q'].section == 'novel']
+            # 10 from the reading-text section (a thin test bank tops up with more of the same book)
+            assert len(novel_qs) >= 10 and {q.topic for q in novel_qs} == {new}
+        finally:
+            SchoolSettings.set(study.SETTING_NOVEL, before or '', 'string')
+            for q in qs:
+                db.session.delete(q)
+            db.session.delete(eng); db.session.commit()

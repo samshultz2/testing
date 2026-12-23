@@ -18,8 +18,17 @@ PAPER_SUBJECTS = 4
 
 def _stand_in_exam():
     """What the shared paper draw needs from an exam: the bank (no own
-    questions), JAMB questions only, JAMB's default section counts."""
-    return SimpleNamespace(id=0, blueprint=None, novel_title=None, extra_bodies=None,
+    questions), JAMB questions only, JAMB's default section counts, and the
+    novel students are studying now (the one on their study page: staff's
+    choice, else JAMB's text for the coming UTME), so the reading-text
+    questions come from that book, including the school's own practice
+    questions on it."""
+    try:
+        from utils import study
+        novel = study.current_novel() or None
+    except Exception:
+        novel = None
+    return SimpleNamespace(id=0, blueprint=None, novel_title=novel, extra_bodies=None,
                            questions_per_subject=None, _owns_questions_cache=False)
 
 
