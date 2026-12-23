@@ -350,7 +350,8 @@ def jamb_score(student, session_id=None):
 
 def olevel_grades(student, session_id=None):
     """({subject: (grade, sitting)}, source) — real WAEC (best grade per subject
-    across sittings) else the latest Mock WAEC grade per subject; ({}, None)."""
+    across sittings) as soon as any is recorded, else the latest Mock WAEC grade
+    per subject (this session's, else the most recent earlier one); ({}, None)."""
     rows = list(student.waec_results.all())
     if rows:
         out = {}
@@ -364,15 +365,19 @@ def olevel_grades(student, session_id=None):
         if out:
             return out, 'actual'
     from models.mock_waec import MockWAECExam, MockWAECResult
-    q = MockWAECResult.query.filter_by(student_id=student.id).join(MockWAECExam)
-    if session_id:
-        q = q.filter(MockWAECExam.session_id == session_id)
-    out = {}
-    for r in q.order_by(MockWAECExam.exam_number.desc(), MockWAECResult.id.desc()).all():
-        g = (r.grade or '').upper()
-        if r.subject not in out and g in GRADES:
-            out[r.subject] = (g, 'mock')
-    return out, ('mock' if out else None)
+    base = MockWAECResult.query.filter_by(student_id=student.id).join(MockWAECExam)
+    order = (MockWAECExam.session_id.desc(), MockWAECExam.exam_number.desc(), MockWAECResult.id.desc())
+    # This session's mocks first; with none yet, their most recent from an
+    # earlier session (e.g. SSS2's) rather than nothing.
+    for q in ((base.filter(MockWAECExam.session_id == session_id),) if session_id else ()) + (base,):
+        out = {}
+        for r in q.order_by(*order).all():
+            g = (r.grade or '').upper()
+            if r.subject not in out and g in GRADES:
+                out[r.subject] = (g, 'mock')
+        if out:
+            return out, 'mock'
+    return {}, None
 
 
 def _course_slots(course):

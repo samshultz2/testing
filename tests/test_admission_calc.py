@@ -258,3 +258,47 @@ def test_student_profile_has_the_admission_aggregate(app, auth_client, aspirant)
     assert j['admission_target']['report_url'].endswith('/report#aspiration')
     page = auth_client.get('/students/%d' % aspirant['sid']).get_data(as_text=True)
     assert '"admission_target"' in page
+
+
+def test_mock_results_until_real_ones_arrive_then_the_real_ones(app, aspirant, monkeypatch):
+    """No real JAMB/WAEC: the Mock JAMB prediction and the latest Mock WAEC
+    grades (from an earlier session if this one has none). Real results take
+    over as soon as they're recorded."""
+    import datetime
+    from models import db, Student, JAMBResult, WAECResult, AcademicSession
+    from models.mock_waec import MockWAECExam, MockWAECResult
+    from models.mock_jamb import MockJAMBAnalytics
+    from utils import admission_calc as ac
+    with app.app_context():
+        st = Student.query.get(aspirant['sid'])
+        JAMBResult.query.filter_by(student_id=st.id).delete()
+        WAECResult.query.filter_by(student_id=st.id).delete()
+        tag = uuid.uuid4().hex[:4]
+        old, now = AcademicSession(name='AT old %s' % tag), AcademicSession(name='AT now %s' % tag)
+        db.session.add_all([old, now]); db.session.flush()
+        for n, grade in ((1, 'C6'), (2, 'B2')):      # the later mock is the one used
+            e = MockWAECExam(name='AT mock %d %s' % (n, tag), exam_number=n, session_id=old.id,
+                             exam_date=datetime.date(2025, n, 1))
+            db.session.add(e); db.session.flush()
+            for subj in ('English Language', 'Mathematics', 'Biology', 'Chemistry', 'Physics'):
+                db.session.add(MockWAECResult(student_id=st.id, mock_exam_id=e.id, subject=subj, grade=grade))
+        db.session.commit()
+        monkeypatch.setattr(MockJAMBAnalytics, 'predict_real_jamb',
+                            staticmethod(lambda sid, ses: {'predicted_score': 250, 'confidence_level': 70}))
+
+        j = ac.jamb_score(st, now.id)
+        g, src = ac.olevel_grades(st, now.id)
+        assert j['source'] == 'mock' and j['score'] == 250 and 'Mock JAMB' in j['label']
+        assert src == 'mock' and g['Physics'][0] == 'B2'
+        mock_agg = ac.student_view(st, {}, now.id)['choices'][0]['aggregate']
+
+        db.session.add(JAMBResult(student_id=st.id, exam_year=2026, total_score=300))
+        for subj in ('English Language', 'Mathematics', 'Biology', 'Chemistry', 'Physics'):
+            db.session.add(WAECResult(student_id=st.id, exam_year=2026, subject=subj, grade='A1'))
+        db.session.commit()
+        j = ac.jamb_score(st, now.id)
+        g, src = ac.olevel_grades(st, now.id)
+        assert j['source'] == 'actual' and j['score'] == 300
+        assert src == 'actual' and g['Physics'][0] == 'A1'
+        v = ac.student_view(st, {}, now.id)
+        assert v['olevel_source'] == 'actual' and v['choices'][0]['aggregate'] > mock_agg
