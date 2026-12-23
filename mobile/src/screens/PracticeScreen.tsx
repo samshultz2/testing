@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { confirm } from '../confirm';
@@ -218,11 +218,15 @@ export default function PracticeScreen({ route, navigation }: any) {
     const wrong = doneN - score;
     const again = !daily && !workId && !packKey && !source;
     const mistakes = again && wrong > 0 && (local || query);
-    const goMistakes = () => navigation.replace('Practice', local ? { ...route.params, local: { ...local, set: 'mistakes' } }
-      : { ...route.params, mode: 'practice', query: setParam(setParam(query || '', 'pick', 'mistakes'), 'mode', 'practice') });
+    const goMistakes = () => { setShowRes(false); navigation.replace('Practice', local ? { ...route.params, local: { ...local, set: 'mistakes' } }
+      : { ...route.params, mode: 'practice', query: setParam(setParam(query || '', 'pick', 'mistakes'), 'mode', 'practice') }); };
     return (
-      <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: C.bg }}>
-        <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      // Its own window above the page: on Android the question page (a web view)
+      // could paint over a card layered on it. It closes only from its buttons
+      // (or the phone's back button, which goes to the review).
+      <Modal visible animationType="fade" onRequestClose={() => { setShowRes(false); goto(0); }}>
+      <View style={{ flex: 1, backgroundColor: C.bg }}>
+        <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 28, paddingBottom: 40 }}>
           <Card style={{ alignItems: 'stretch' }}>
             <Text style={{ textAlign: 'center', fontSize: 56, fontWeight: '800', color: tone(pct) }}>{pct}%</Text>
             <Text style={{ textAlign: 'center', color: C.slate, fontSize: 16 }}>{score} of {doneN} correct{doneN < items.length ? ` · ${items.length - doneN} skipped` : ''}</Text>
@@ -241,12 +245,13 @@ export default function PracticeScreen({ route, navigation }: any) {
             <View style={{ gap: 10, marginTop: 16 }}>
               <Button title="Review my answers" icon="list-outline" onPress={() => { setShowRes(false); goto(0); }} />
               {mistakes ? <Button title="Practise my mistakes" icon="refresh" kind="ghost" onPress={goMistakes} /> : null}
-              {again ? <Button title="Another set like this" icon="shuffle" kind="ghost" onPress={() => navigation.replace('Practice', { ...route.params })} /> : null}
-              <Button title={again ? 'Choose something else' : 'Done'} icon="options-outline" kind="ghost" onPress={done} />
+              {again ? <Button title="Another set like this" icon="shuffle" kind="ghost" onPress={() => { setShowRes(false); navigation.replace('Practice', { ...route.params }); }} /> : null}
+              <Button title={again ? 'Choose something else' : 'Done'} icon="options-outline" kind="ghost" onPress={() => { setShowRes(false); done(); }} />
             </View>
           </Card>
         </ScrollView>
       </View>
+      </Modal>
     );
   };
 
