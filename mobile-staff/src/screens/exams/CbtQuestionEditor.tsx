@@ -41,6 +41,12 @@ export function CbtQuestionEditorScreen({ navigation, route }: any) {
     added.current += 1;
     call('appSaved', `${r.message || 'Question added.'} (${added.current} added) Write the next one, or go back when done.`, true);
   };
+  // A picture for the explanation or model answer: uploaded here, its address
+  // handed back to the page, which puts [img: …] into the text.
+  const picture = async (m: any) => {
+    const r = await postForm('/mock-jamb/bank/picture', {}, m.image);
+    call('appPicture', m.req, r.ok ? r.url : null, r.ok ? '' : r.error);
+  };
   return (
     <View style={{ flex: 1, backgroundColor: tbg('#f1f5f9') }}>
       {failed ? (
@@ -60,7 +66,7 @@ export function CbtQuestionEditorScreen({ navigation, route }: any) {
           onShouldStartLoadWithRequest={(r: any) => r.url === uri || r.url.startsWith(base + '/static/') || r.url === 'about:blank' || r.url.startsWith('data:') || r.url.startsWith('blob:')}
           onHttpError={(e: any) => setFailed(e.nativeEvent.statusCode === 403 ? "You don't have permission to change this exam's questions." : `The school's website answered with an error (${e.nativeEvent.statusCode}).`)}
           onError={() => setFailed('Check your internet connection and try again.')}
-          onMessage={(e: any) => { let m: any; try { m = JSON.parse(e.nativeEvent.data); } catch { return; } if (m.type === 'save') save(m); }} />
+          onMessage={(e: any) => { let m: any; try { m = JSON.parse(e.nativeEvent.data); } catch { return; } if (m.type === 'save') save(m); else if (m.type === 'picture') picture(m); }} />
       )}
     </View>
   );

@@ -681,7 +681,8 @@ def explain(question, student=None, today=None):
                + (obj.get('explanation') or '')[:380])
         db.session.commit()
         return {'error': 'disputed'}
-    question.explanation = obj['explanation'].strip()[:3000]
+    from utils.mathtext import keep_pictures
+    question.explanation = keep_pictures(question.explanation, obj['explanation'].strip()[:3000])
     question.explanation_source = 'ai'
     db.session.commit()
     from utils.answer_ai import _calc_follow

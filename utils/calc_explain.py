@@ -489,7 +489,8 @@ def apply(questions, replies, res, retry=None):
             if retry is not None:
                 retry.append(q.id)
             continue
-        q.explanation, q.explanation_source = text, 'ai'     # the answer check's own fields are not touched
+        from utils.mathtext import keep_pictures
+        q.explanation, q.explanation_source = keep_pictures(q.explanation, text), 'ai'     # the answer check's own fields are not touched
         reached.setdefault(q.subject_id, []).append(q.id)
         res['rewritten'] += 1
         if not calc:

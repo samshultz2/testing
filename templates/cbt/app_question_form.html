@@ -187,6 +187,7 @@ html.dark a{color:#a5b4fc}
 <div class="msg" id="msg" hidden></div>
 <div class="bar"><button type="button" id="save">{{ 'Save changes' if q else 'Add question' }}</button></div>
 
+<script src="{{ url_for('static', filename='js/pic_marker.js') }}?v=1" nonce="{{ csp_nonce }}"></script>
 <script nonce="{{ csp_nonce }}">
 (function () {
   var f = document.getElementById('qf'), btn = document.getElementById('save'), msg = document.getElementById('msg');
@@ -278,6 +279,21 @@ html.dark a{color:#a5b4fc}
   };
   window.appFailed = function (text) { btn.disabled = false; btn.textContent = '{{ 'Save changes' if q else 'Add question' }}'; say(text || 'Could not save.', false); };
   post({ type: 'ready' });
+
+  // Pictures in the explanation or model answer: the app uploads them.
+  {% if mock %}
+  var picWait = {}, picN = 0;
+  window.appPicture = function (req, url, err) { var cb = picWait[req]; if (!cb) return; delete picWait[req]; cb(url || null, err); };
+  function appUpload(file, done) {
+    var req = ++picN, r = new FileReader();
+    picWait[req] = done;
+    setTimeout(function () { if (picWait[req]) { delete picWait[req]; done(null, 'No answer from the app. Update the EduSyncra Staff app and try again.'); } }, 45000);
+    r.onload = function () { post({ type: 'picture', req: req, image: { name: file.name, type: file.type || 'image/jpeg', data: String(r.result).split(',')[1] } }); };
+    r.onerror = function () { delete picWait[req]; done(null, 'Could not read that picture.'); };
+    r.readAsDataURL(file);
+  }
+  ['qexpl', 'qans'].forEach(function (id) { var t = document.getElementById(id); if (t && window.PicMarker) PicMarker.attach(t, appUpload); });
+  {% endif %}
 })();
 </script>
 {% include 'cbt/_mathjax.html' %}

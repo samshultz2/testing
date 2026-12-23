@@ -40,7 +40,16 @@ _LISTS = re.compile(r"\[(ul|ol)(-plain)?\](.*?)\[/\1\]\n?", re.S)
 _LIST_STYLE = 'margin:.35rem 0 .35rem 1.3rem;padding:0;line-height:1.55'
 
 
-_BANK_MARK = re.compile(r"(\[/?(?:b|u|i|br|\*|(?:ul|ol)(?:-plain)?)\])")
+_BANK_MARK = re.compile(r"(\[/?(?:b|u|i|br|\*|(?:ul|ol)(?:-plain)?)\]|\[img:[^\]]*\])")
+_PICTURE = re.compile(r"\[img:\s*[^\]\s]+\s*\]")
+
+
+def keep_pictures(old, new):
+    """``new`` with the pictures ([img: …]) of ``old`` that it lacks added at
+    the end, so an AI rewrite never drops a diagram a teacher put in."""
+    new = new or ''
+    extra = [p for p in _PICTURE.findall(old or '') if p not in new]
+    return new + ''.join('[br]' + p for p in extra) if extra else new
 
 
 def wrap_bare_marked(text):

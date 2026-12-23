@@ -282,7 +282,8 @@ def apply(q, reply, res, mode='missing'):
     if mode != 'all' and (q.answer_text or '').strip() and q.answer_source != 'ai':
         res['kept'] += 1                       # a teacher typed one meanwhile: theirs stays
         return True
-    q.answer_text, q.answer_source = text, 'ai'
+    from utils.mathtext import keep_pictures
+    q.answer_text, q.answer_source = keep_pictures(q.answer_text, text), 'ai'
     if q.id in unreached_ids(q.subject_id):
         _remember_unreached(q.subject_id, drop=[q.id])
     res['written'] += 1

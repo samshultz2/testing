@@ -94,7 +94,7 @@ function QList({ qs, start = 0, sel, onTap, meta, badge }: { qs: any[]; start?: 
 /** Text that needs the maths page: formulas, formatting, tables, HTML or entities.
  *  Plain words are drawn natively, which is far quicker than starting a web page
  *  (and its maths engine) for every question on the screen. */
-const RICH = /\\\(|\\\[|\$|<[a-z/!]|\[\/?(?:b|u|i|table|ul|ol)\b|&#?\w+;|\\[a-zA-Z]/i;
+const RICH = /\\\(|\\\[|\$|<[a-z/!]|\[\/?(?:b|u|i|table|ul|ol|img)\b|&#?\w+;|\\[a-zA-Z]/i;
 function needsMathPage(texts: (string | null | undefined)[], image?: string | null) {
   return texts.some((t) => RICH.test(t || '')) || /\.svg(?:[?#]|$)/i.test(image || '');
 }

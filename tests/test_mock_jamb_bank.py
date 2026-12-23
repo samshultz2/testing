@@ -460,3 +460,26 @@ def test_novel_count_and_draw_tolerate_spelling(app):
         assert {q.topic for q in left if q.question_text in ('Lekki spelling Q2', 'Lekki spelling Q3')} == \
             {'The Lekki Headmaster — Kabir Alabi Garba'}
         assert {q.topic for q in left if q.question_text == 'Lekki spelling Q0'} == {'The Lekki Head Master'}   # real tags kept
+
+
+def test_pictures_in_explanations(app):
+    """Staff upload a diagram for an explanation; [img: url] shows it to
+    students, survives the maths fixer, and an AI rewrite keeps it."""
+    import io, os
+    from PIL import Image
+    from utils.mathtext import question_html, keep_pictures
+    c = _admin(app); tok = _bank_csrf(c)
+    buf = io.BytesIO(); Image.new('RGB', (8, 8), 'red').save(buf, 'PNG'); buf.seek(0)
+    r = c.post('/mock-jamb/bank/picture', data={'image': (buf, 'tri.png')}, headers={'X-CSRFToken': tok},
+               content_type='multipart/form-data')
+    d = r.get_json()
+    assert d['ok'] and d['url'].startswith('/static/uploads/mock_jamb/') and d['marker'] == '[img: %s]' % d['url']
+    assert c.post('/mock-jamb/bank/picture', data={'image': (io.BytesIO(b'not a picture'), 'x.txt')},
+                  headers={'X-CSRFToken': tok}, content_type='multipart/form-data').status_code == 400
+    text = r'The angle is \frac{\pi}{2}.[br]' + d['marker'] + '[br]So the answer is B.'
+    h = str(question_html(text))
+    assert ('<img src="%s"' % d['url']) in h and r'\(\frac{\pi}{2}\)' in h
+    assert keep_pictures(text, 'New AI text.') == 'New AI text.[br]' + d['marker']
+    assert keep_pictures('No pictures', 'New') == 'New'
+    with app.app_context():
+        os.remove(os.path.join(app.root_path, d['url'].lstrip('/')))

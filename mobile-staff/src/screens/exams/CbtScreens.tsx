@@ -32,7 +32,7 @@ const mapAll = (s: string, m: Record<string, string>) => [...s].every((c) => m[c
 /** Question text as plain readable text: the maths markup (\( \), \frac,
  *  \sqrt, powers…) becomes ordinary symbols, e.g. \frac{x^2-9}{x-3} → (x²-9)/(x-3). */
 export function plain(t?: string | null) {
-  let s = (t || '').replace(/\[br\]/g, '\n')
+  let s = (t || '').replace(/\[img:[^\]]*\]/g, '[picture]').replace(/\[br\]/g, '\n')
     .replace(/\n?\[(ul|ol)(-plain)?\]([\s\S]*?)\[\/\1\]\n?/g, (_m, tag, pl, body) => '\n' + body.split('[*]').slice(1)
       .map((x: string, i: number) => `${pl ? '' : tag === 'ol' ? `${i + 1}. ` : '• '}${x.trim()}`).join('\n') + '\n')
     .replace(/<[^>]+>/g, '').replace(/\[\/?[bui]\]/g, '').replace(/\\\(|\\\)|\\\[|\\\]|\$\$?/g, '');

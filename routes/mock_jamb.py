@@ -2574,6 +2574,18 @@ def bank_add_question():
     return redirect(_bank_url(subject_id, q.section))
 
 
+@mock_jamb_bp.route('/bank/picture', methods=['POST'])
+@login_required
+@csrf_protect
+def bank_picture():
+    """A picture or diagram for an explanation or a model answer: saved like a
+    question's figure; the editor puts [img: url] into the text where it goes."""
+    url = _save_mock_image(request.files.get('image'))
+    if not url:
+        return jsonify({'ok': False, 'error': 'Choose a PNG, JPG, GIF or WEBP picture.'}), 400
+    return jsonify({'ok': True, 'url': url, 'marker': '[img: %s]' % url})
+
+
 @mock_jamb_bp.route('/bank/question/<int:question_id>/edit', methods=['GET', 'POST'])
 @login_required
 @csrf_protect

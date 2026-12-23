@@ -5829,6 +5829,13 @@
 ]
 ],
 [
+"mock_jamb.bank_picture",
+"/mock-jamb/bank/picture",
+[
+"POST"
+]
+],
+[
 "mock_jamb.bank_report_resolve",
 "/mock-jamb/bank/reports/<int:question_id>/resolve",
 [
