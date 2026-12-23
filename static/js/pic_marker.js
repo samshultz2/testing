@@ -58,12 +58,29 @@
     return typeof field._pmCaret === 'number' ? field._pmCaret : -1;
   }
 
+  // Never inside maths or a LaTeX block (\( … \), \[ … \], $…$, a table,
+  // align …): a picture there breaks the formula. Move ``at`` to just after it.
+  var LATEX_SPAN = /\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\begin\{([a-zA-Z*]+)\}[\s\S]*?\\end\{\1\}/g;
+  function outsideLatex(v, at) {
+    var m, moved = true;
+    while (moved) {
+      moved = false;
+      LATEX_SPAN.lastIndex = 0;
+      while ((m = LATEX_SPAN.exec(v))) {
+        var end = m.index + m[0].length;
+        if (at > m.index && at < end) { at = end; moved = true; break; }
+        if (m.index >= at) break;
+      }
+    }
+    return at;
+  }
+
   /** Put the picture in part ``label`` ('a', 'b' …), else at ``at`` (where
    *  the cursor was), else at the end. */
   function put(field, url, label, at) {
     var mark = '[img: ' + url + ']', v = value(field);
     if (label) return setValue(field, inPart(v, label, mark));
-    at = typeof at === 'number' && at >= 0 ? Math.min(at, v.length) : v.length;
+    at = typeof at === 'number' && at >= 0 ? outsideLatex(v, Math.min(at, v.length)) : v.length;
     var before = v.slice(0, at), after = v.slice(at);
     setValue(field, before + (before && !/\n$/.test(before) ? '\n' : '') + mark + (after && !/^\n/.test(after) ? '\n' : '') + after);
   }
