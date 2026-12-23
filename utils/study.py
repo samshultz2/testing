@@ -302,6 +302,7 @@ def serialize(qs, student, shuffle_options=True, rng=None):
     from models import StudyBookmark
     from utils.mathtext import question_html
     from utils.coded_topics import label_maps
+    from utils.jamb_blueprint import is_cloze
     maps, coded = label_maps({q.subject_id for q in qs})
     from models import Subject
     names = {sb.id: sb.name for sb in Subject.query.filter(Subject.id.in_({q.subject_id for q in qs} or {-1})).all()}
@@ -317,7 +318,7 @@ def serialize(qs, student, shuffle_options=True, rng=None):
             'id': q.id, 'theory': theory,
             'html': str(question_html(q.question_text)),
             'options': [] if theory else _ordered([[L, str(question_html(v))] for L, v in q.options if v],
-                                                   shuffle_options, rng),
+                                                   shuffle_options and not is_cloze(q), rng),
             'correct': None if theory else (q.correct_option or '').upper(),
             'answer': str(question_html(q.answer_text)) if (theory and q.answer_text) else '',
             'passage': ({'title': p.title or p.kind_label, 'html': str(question_html(p.body))} if p is not None else None),

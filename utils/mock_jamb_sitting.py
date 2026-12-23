@@ -615,7 +615,9 @@ def _shuffled_options(attempt, q):
     ``(original_letter, text)`` — the radio value stays the original letter so
     grading is unaffected by the display order."""
     opts = [(letter, text) for letter, text in q.options if text]
-    random.Random(_seed(attempt, q.id, 'opt')).shuffle(opts)
+    from utils.jamb_blueprint import is_cloze
+    if not is_cloze(q):                  # cloze options stay A, B, C, D as set
+        random.Random(_seed(attempt, q.id, 'opt')).shuffle(opts)
     return opts
 
 

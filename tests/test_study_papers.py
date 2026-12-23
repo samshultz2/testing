@@ -388,3 +388,23 @@ def test_android_students_on_the_website_get_a_gentle_app_nudge(app, cleanup, mo
     finally:
         with app.app_context():
             db.session.delete(db.session.get(ApiToken, tid)); db.session.commit()
+
+
+def test_practice_paper_keeps_cloze_options_in_order(app, monkeypatch):
+    """Practice papers shuffle options, except a cloze passage's (A-D as set)."""
+    from types import SimpleNamespace as NS
+    import utils.study_paper as sp
+    clz = NS(section='cloze', kind='cloze', body='p', title='Cloze', kind_label='Cloze', image_url='')
+    comp = NS(section='comprehension', kind='comprehension', body='p', title='Read', kind_label='Read', image_url='')
+
+    def q(i, p):
+        return NS(id=i, section=p.section, passage=p, passage_id=1, question_text=f'q{i}', image_url='',
+                  options=[('A', 'w'), ('B', 'x'), ('C', 'y'), ('D', 'z')])
+    items = [{'kind': 'passage', 'passage': clz, 'questions': [q(i, clz) for i in range(10)]},
+             {'kind': 'passage', 'passage': comp, 'questions': [q(100 + i, comp) for i in range(10)]}]
+    monkeypatch.setattr(sp, 'subject_id_list', lambda paper: [1])
+    monkeypatch.setattr(sp, '_items', lambda paper, sid: (items, set()))
+    with app.app_context():
+        groups = sp.payload(NS(id=7))[0]['groups']
+    assert all([o[0] for o in x['options']] == ['A', 'B', 'C', 'D'] for x in groups[0]['questions'])
+    assert any([o[0] for o in x['options']] != ['A', 'B', 'C', 'D'] for x in groups[1]['questions'])

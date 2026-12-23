@@ -327,6 +327,19 @@ def _draw_balanced(pool, want, rng, item_topic_map):
 _PASSAGE_ALTERNATES = {'summary': ('comprehension',), 'comprehension': ('summary',)}
 
 
+def is_cloze(obj):
+    """True for a cloze passage, or a question in one / filed under cloze. Cloze
+    blanks are numbered in the passage, so their order and options stay as set."""
+    if obj is None:
+        return False
+    if (getattr(obj, 'section', None) or '').strip().lower() == 'cloze':
+        return True
+    if (getattr(obj, 'kind', None) or '').strip().lower() == 'cloze' and hasattr(obj, 'body'):
+        return True
+    p = getattr(obj, 'passage', None) if hasattr(obj, 'passage_id') else None
+    return p is not None and p is not obj and is_cloze(p)
+
+
 def draw_paper(blueprint, passages_by_section, questions_by_section, rng, arrange=False,
                item_topic_map=None):
     """Draw a JAMB-shaped paper for one subject.
@@ -366,7 +379,10 @@ def draw_paper(blueprint, passages_by_section, questions_by_section, rng, arrang
             if taken >= want:
                 break
             qs = [q for q in g['questions'] if q.id not in used_q]
-            rng.shuffle(qs)
+            if is_cloze(g['passage']):      # blanks in passage order: 1, 2, 3 ...
+                qs.sort(key=lambda q: ((q.order or 0), q.id))
+            else:
+                rng.shuffle(qs)
             # keep the passage, but never overshoot the section target — trim the
             # last passage's questions to the remaining need (e.g. a scraped
             # 10-blank cloze passage under a 5-question cloze section serves 5).

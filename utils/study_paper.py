@@ -122,6 +122,7 @@ def payload(paper):
     """The paper as the sitting page needs it, per subject (no answer keys)."""
     from models import Subject
     from utils.mathtext import question_html
+    from utils.jamb_blueprint import is_cloze
     names = {s.id: s.name for s in Subject.query.filter(Subject.id.in_(subject_id_list(paper) or [-1])).all()}
     out = []
     for sid in subject_id_list(paper):
@@ -137,7 +138,8 @@ def payload(paper):
                                 'image': p.image_url or ''}
             for q in qs:
                 opts = [[L, str(question_html(v))] for L, v in q.options if v]
-                rng.shuffle(opts)
+                if not is_cloze(q):          # cloze options stay A, B, C, D as set
+                    rng.shuffle(opts)
                 g['questions'].append({'id': q.id, 'html': str(question_html(q.question_text)),
                                        'image': q.image_url or '', 'options': opts})
             groups.append(g)

@@ -484,3 +484,52 @@ def test_pictures_in_explanations(app):
     assert keep_pictures('No pictures', 'New') == 'New'
     with app.app_context():
         os.remove(os.path.join(app.root_path, d['url'].lstrip('/')))
+
+
+def test_cloze_blanks_keep_their_order_and_options_while_others_shuffle(app):
+    """Cloze blanks are numbered in the passage: every candidate gets them as
+    1, 2, 3 ... with options A-D as set. A comprehension passage's questions
+    and options are still shuffled."""
+    from utils.mock_jamb_sitting import sitting_payload
+    with app.app_context():
+        _SEQ[0] += 1
+        bid = Branch.get_default().id
+        eng = Subject.query.filter_by(name='English Language').first() or Subject(name='English Language', is_active=True)
+        db.session.add(eng); db.session.flush()
+        clz = MockJAMBPassage(mock_exam_id=None, subject_id=eng.id, section='cloze', kind='cloze',
+                              title='Cloze', body='text', order=0)
+        comp = MockJAMBPassage(mock_exam_id=None, subject_id=eng.id, section='comprehension',
+                               kind='comprehension', title='Read', body='text', order=1)
+        db.session.add_all([clz, comp]); db.session.flush()
+        for i in range(12):
+            db.session.add(MockJAMBQuestion(
+                mock_exam_id=None, subject_id=eng.id, section='cloze', passage_id=clz.id,
+                question_text=f'blank {i + 1}', option_a=f'a{i}', option_b=f'b{i}', option_c=f'c{i}',
+                option_d=f'd{i}', correct_option='A', marks=1, order=i))
+        for i in range(5):
+            db.session.add(MockJAMBQuestion(
+                mock_exam_id=None, subject_id=eng.id, section='comprehension', passage_id=comp.id,
+                question_text=f'comp {i}', option_a='a', option_b='b', option_c='c',
+                option_d='d', correct_option='A', marks=1, order=i))
+        s = AcademicSession(name=f'CLO-{_SEQ[0]}'); db.session.add(s); db.session.flush()
+        comp_orders, comp_opts = set(), set()
+        try:
+            for n in range(8):
+                ex = MockJAMBExam(name='Cloze order mock', exam_number=n + 1, session_id=s.id,
+                                  exam_date=date(2025, 3, 1), branch_id=bid, is_published=True)
+                db.session.add(ex); db.session.flush()
+                att = MockJAMBAttempt(mock_exam_id=ex.id, student_id=1); db.session.add(att); db.session.flush()
+                groups = sitting_payload(ex, [eng.id], att)[0]['groups']
+                cz = [g for g in groups if g['passage'].id == clz.id][0]['questions']
+                assert [x['q'].question_text for x in cz] == [f'blank {i + 1}' for i in range(10)]
+                for x in cz:
+                    assert [L for L, _ in x['options']] == ['A', 'B', 'C', 'D']
+                cp = [g for g in groups if g['passage'].id == comp.id][0]['questions']
+                comp_orders.add(tuple(x['q'].question_text for x in cp))
+                comp_opts.update(tuple(L for L, _ in x['options']) for x in cp)
+            assert len(comp_orders) > 1 and len(comp_opts) > 1          # others still shuffled
+        finally:
+            db.session.rollback()
+            MockJAMBQuestion.query.filter_by(subject_id=eng.id).delete()
+            MockJAMBPassage.query.filter_by(subject_id=eng.id).delete()
+            db.session.commit()
