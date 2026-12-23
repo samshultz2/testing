@@ -272,7 +272,7 @@ def study_sprint():
     qs = study.sprint_set(g.api_student, eng.id, section=section, n=n)
     if not qs:
         return api_error('No questions in that part yet — try another.', 404, 'empty')
-    return _items_for(qs, title='English sprint · ' + dict(study.SPRINT_SECTIONS).get(section, 'Mixed'))
+    return _items_for(qs, title='English sprint · ' + study.sprint_label(section))
 
 
 # ---- the JAMB novel ------------------------------------------------------------

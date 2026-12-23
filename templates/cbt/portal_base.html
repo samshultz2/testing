@@ -116,6 +116,7 @@
         {% block content %}{% endblock %}
     </div>
     {% block scripts %}{% endblock %}
+    {% block app_nudge %}{% include "mobile_app/_nudge.html" %}{% endblock %}
     <script nonce="{{ csp_nonce }}">
     (function(){
         var b=document.getElementById('pmenuBtn'), p=document.getElementById('pmenuPanel');

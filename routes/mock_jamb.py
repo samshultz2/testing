@@ -5760,7 +5760,7 @@ def study_sprint():
         if not qs:
             flash('No questions in that part yet — try another.', 'info')
             return redirect(url_for('mock_jamb_portal.study_sprint'))
-        label = dict(study.SPRINT_SECTIONS).get(section, 'Mixed')
+        label = study.sprint_label(section)
         return _study_session_page(student, study.serialize(qs, student), 'sprint', 'English sprint · ' + label,
                                    url_for('mock_jamb_portal.study_sprint'), request.full_path, subject=eng)
     return _inner()

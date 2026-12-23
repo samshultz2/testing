@@ -908,10 +908,24 @@ def progress_series(student, today=None):
 
 
 # ---- English sprint (lexis & structure) -------------------------------------
-SPRINT_SECTIONS = (('synonyms', 'Synonyms'), ('antonyms', 'Antonyms'),
+# Every stand-alone part of the Use of English paper, in the syllabus order.
+# With the English syllabus imported, grammar and the five oral forms have their
+# own sections; without it they sit in 'lexis_structure' and 'oral'.
+SPRINT_SECTIONS = (('sentence_interpretation', 'Sentence interpretation'), ('antonyms', 'Antonyms'),
+                   ('synonyms', 'Synonyms'), ('basic_grammar', 'Basic grammar'),
                    ('lexis_structure', 'Sentence completion'),
-                   ('sentence_interpretation', 'Sentence meaning'), ('oral', 'Orals'))
+                   ('vowels', 'Vowels'), ('consonants', 'Consonants'), ('rhymes', 'Rhymes'),
+                   ('word_stress', 'Word stress'), ('emphatic_stress', 'Emphatic stress'),
+                   ('oral', 'Oral forms'))
+ORAL_KEYS = ('vowels', 'consonants', 'rhymes', 'word_stress', 'emphatic_stress', 'oral')
+SPRINT_GROUPS = {'oral_all': ('All oral forms', ORAL_KEYS)}
 SPRINT_SIZE = 20
+
+
+def sprint_label(section):
+    if section in SPRINT_GROUPS:
+        return SPRINT_GROUPS[section][0]
+    return dict(SPRINT_SECTIONS).get(section, 'Mixed')
 
 
 def english_subject():
@@ -930,7 +944,12 @@ def sprint_sections(subject_id):
     counts = dict(usable(subject_id).filter(Q.section.in_(keys), Q.passage_id.is_(None),
                                             (Q.question_type.is_(None)) | (Q.question_type != 'theory'))
                   .with_entities(Q.section, func.count(Q.id)).group_by(Q.section).all())
-    return [{'key': k, 'label': l, 'count': counts.get(k, 0)} for k, l in SPRINT_SECTIONS if counts.get(k)]
+    out = [{'key': k, 'label': l, 'count': counts.get(k, 0)} for k, l in SPRINT_SECTIONS if counts.get(k)]
+    for g, (label, members) in SPRINT_GROUPS.items():
+        have = [k for k in members if counts.get(k)]
+        if len(have) > 1:                     # worth a "practise them all" choice
+            out.append({'key': g, 'label': label, 'count': sum(counts[k] for k in have)})
+    return out
 
 
 def sprint_set(student, subject_id, section=None, n=SPRINT_SIZE, rng=None):
@@ -940,7 +959,10 @@ def sprint_set(student, subject_id, section=None, n=SPRINT_SIZE, rng=None):
     keys = [k for k, _l in SPRINT_SECTIONS]
     base = usable(subject_id).filter(Q.passage_id.is_(None),
                                      (Q.question_type.is_(None)) | (Q.question_type != 'theory'))
-    base = base.filter(Q.section == section) if section in keys else base.filter(Q.section.in_(keys))
+    if section in SPRINT_GROUPS:
+        base = base.filter(Q.section.in_(SPRINT_GROUPS[section][1]))
+    else:
+        base = base.filter(Q.section == section) if section in keys else base.filter(Q.section.in_(keys))
     ids = [i for (i,) in base.with_entities(Q.id).all()]
     sched = review_schedule(student, subject_id)
     new = [i for i in ids if i not in sched]

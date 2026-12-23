@@ -25,7 +25,7 @@
     <button class="sa-row" name="section" value=""><span class="ic am"><i class="fas fa-bolt" aria-hidden="true"></i></span>
       <span class="tx"><b>Mixed</b><small>A bit of everything below</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></button>
     {% for s in sections %}
-    <button class="sa-row" name="section" value="{{ s.key }}"><span class="ic sl"><i class="fas {{ {'synonyms': 'fa-equals', 'antonyms': 'fa-not-equal', 'lexis_structure': 'fa-spell-check', 'sentence_interpretation': 'fa-quote-left', 'oral': 'fa-volume-high'}[s.key] }}" aria-hidden="true"></i></span>
+    <button class="sa-row" name="section" value="{{ s.key }}"><span class="ic sl"><i class="fas {{ {'synonyms': 'fa-equals', 'antonyms': 'fa-not-equal', 'lexis_structure': 'fa-spell-check', 'basic_grammar': 'fa-spell-check', 'sentence_interpretation': 'fa-quote-left', 'rhymes': 'fa-music', 'word_stress': 'fa-text-height', 'emphatic_stress': 'fa-bold'}.get(s.key, 'fa-volume-high') }}" aria-hidden="true"></i></span>
       <span class="tx"><b>{{ s.label }}</b><small>{{ '{:,}'.format(s.count) }} questions</small></span><span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></button>
     {% endfor %}
   </div>

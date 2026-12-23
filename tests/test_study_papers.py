@@ -241,6 +241,44 @@ def test_english_sprint_by_part(app, cleanup):
             db.session.commit()
 
 
+def test_english_sprint_includes_grammar_and_every_oral_form(app, cleanup):
+    """With the English syllabus imported, questions sit in basic_grammar and
+    the five oral sections: the sprint offers each, an "All oral forms" choice,
+    and a mixed sprint draws from all of them."""
+    c, sids, stid = cleanup
+    parts = ['synonyms', 'synonyms', 'basic_grammar', 'basic_grammar', 'vowels', 'consonants',
+             'rhymes', 'word_stress', 'emphatic_stress', 'emphatic_stress']
+    with app.app_context():
+        eng = db.session.get(Subject, sids[0])
+        orig = eng.name
+        eng.name = 'English Language'
+        clash = [s.id for s in Subject.query.filter(Subject.name == 'English Language', Subject.id != eng.id).all()]
+        for sid_ in clash:
+            db.session.get(Subject, sid_).name = 'English Language (x)'
+        qs = MockJAMBQuestion.query.filter_by(subject_id=sids[0], question_type='objective').order_by(MockJAMBQuestion.id).all()
+        for k, q in enumerate(qs):
+            q.section = parts[k % len(parts)]
+        db.session.commit()
+        oral = {q.id for q in qs if q.section in ('vowels', 'consonants', 'rhymes', 'word_stress', 'emphatic_stress')}
+        grammar = {q.id for q in qs if q.section == 'basic_grammar'}
+    try:
+        page = c.get('/exam/mock-jamb/study/sprint').get_data(as_text=True)
+        for label in ('Basic grammar', 'Vowels', 'Consonants', 'Rhymes', 'Word stress', 'Emphatic stress', 'All oral forms'):
+            assert label in page, label
+        got = {i['id'] for i in _items(c.get('/exam/mock-jamb/study/sprint?section=oral_all&n=60').get_data(as_text=True))}
+        assert got == oral
+        got = {i['id'] for i in _items(c.get('/exam/mock-jamb/study/sprint?section=basic_grammar&n=60').get_data(as_text=True))}
+        assert got == grammar
+        mixed = {i['id'] for i in _items(c.get('/exam/mock-jamb/study/sprint?section=&n=60').get_data(as_text=True))}
+        assert mixed == {q.id for q in qs}
+    finally:
+        with app.app_context():
+            db.session.get(Subject, sids[0]).name = orig
+            for sid_ in clash:
+                db.session.get(Subject, sid_).name = 'English Language'
+            db.session.commit()
+
+
 def test_novel_practice_current_text_and_staff_choice(app, cleanup, auth_client):
     from models import SchoolSettings
     from tests.conftest import auth_csrf
@@ -322,3 +360,31 @@ def test_practice_paper_reading_text_is_the_novel_students_are_studying(app):
             for q in qs:
                 db.session.delete(q)
             db.session.delete(eng); db.session.commit()
+
+
+def test_android_students_on_the_website_get_a_gentle_app_nudge(app, cleanup, monkeypatch):
+    """Signed-in students on an Android phone see the app invitation; not on a
+    desktop, not while sitting a paper, and not once they use the app."""
+    from datetime import timedelta
+    from models import ApiToken, local_now
+    import routes.mobile_app as ma
+    c, sids, stid = cleanup
+    monkeypatch.setattr(ma, 'app_info', lambda *a, **k: {'has_apk': True, 'size_mb': 9.5, 'play_url': ''})
+    android = {'User-Agent': 'Mozilla/5.0 (Linux; Android 13; SM-A145F) AppleWebKit/537.36 Chrome/120 Mobile'}
+    desktop = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120'}
+    page = c.get('/exam/mock-jamb/study', headers=android).get_data(as_text=True)
+    assert 'id="appNudge"' in page and 'href="/app"' in page and '9.5 MB' in page
+    assert 'id="appNudge"' not in c.get('/exam/mock-jamb/study', headers=desktop).get_data(as_text=True)
+    r = c.post('/exam/mock-jamb/study/paper/start', data={'_csrf_token': 'tok', 'subject_id': sids[:1]})
+    sit = c.get(r.headers['Location'], headers=android).get_data(as_text=True)
+    assert 'id="appNudge"' not in sit                                   # never while sitting a paper
+    with app.app_context():
+        t = ApiToken(kind='student', student_id=stid, token_hash=uuid.uuid4().hex * 2,
+                     last_used_at=local_now() - timedelta(days=3))
+        db.session.add(t); db.session.commit()
+        tid = t.id
+    try:
+        assert 'id="appNudge"' not in c.get('/exam/mock-jamb/study', headers=android).get_data(as_text=True)
+    finally:
+        with app.app_context():
+            db.session.delete(db.session.get(ApiToken, tid)); db.session.commit()

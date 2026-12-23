@@ -186,6 +186,41 @@ def app_info(staff=False, variant=''):
     return info
 
 
+APP_NUDGE_RECENT_DAYS = 30     # a student who used the app this recently isn't nudged
+
+
+def app_nudge():
+    """{'href', 'size_mb'} when a signed-in student browsing the website on an
+    Android phone should be invited to get the student app, else None: only
+    when the school has the app, and not for students who used it lately.
+    How often it shows is kept in the browser (templates/mobile_app/_nudge.html)."""
+    from datetime import timedelta
+    try:
+        sid = session.get('cbt_student_id')
+        ua = (request.headers.get('User-Agent') or '').lower()
+        if not sid or 'android' not in ua:
+            return None
+        info = app_info()
+        if not info['has_apk'] and not info.get('play_url'):
+            return None
+        from models import db, ApiToken, local_now
+        recent = (db.session.query(ApiToken.id)
+                  .filter(ApiToken.kind == 'student', ApiToken.student_id == int(sid),
+                          ApiToken.revoked_at.is_(None),
+                          ApiToken.last_used_at >= local_now() - timedelta(days=APP_NUDGE_RECENT_DAYS))
+                  .first())
+        if recent is not None:
+            return None
+        return {'href': url_for('mobile_app.get_app'), 'size_mb': info.get('size_mb') or 0}
+    except Exception:
+        return None
+
+
+@mobile_app_bp.app_context_processor
+def _nudge_ctx():
+    return {'app_nudge': app_nudge}
+
+
 def _warm(info):
     """Fetch the hosted APKs in the background so they are ready on the server."""
     for u in [info['hosted_url']] + [x['hosted_url'] for x in info.get('variants', {}).values()]:

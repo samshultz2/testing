@@ -1,0 +1,49 @@
+{# A gentle invitation to get the student app, for students using the website
+   on an Android phone who haven't used the app lately (routes/mobile_app.py
+   app_nudge). Shown at most once every 3 days; each "Not now" waits longer
+   (1, 2, then 4 weeks); after "Get the app" it stays away for 30 days. Never on
+   exam or practice screens (those pages empty the app_nudge block). #}
+{% set _n = app_nudge() if app_nudge is defined else None %}
+{% if _n %}
+<div id="appNudge" class="app-nudge" role="dialog" aria-label="Get the student app" hidden>
+  <span class="an-ic" aria-hidden="true"><i class="fas fa-mobile-screen"></i></span>
+  <span class="an-t"><b>Study faster in the app</b><small>Works offline, saves data and reminds you to study{% if _n.size_mb %} · {{ _n.size_mb }} MB{% endif %}</small></span>
+  <a class="an-go" id="appNudgeGo" href="{{ _n.href }}">Get the app</a>
+  <button type="button" class="an-x" id="appNudgeX" aria-label="Not now">&times;</button>
+</div>
+<style nonce="{{ csp_nonce }}">
+.app-nudge{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:.6rem;
+  max-width:520px;margin:0 auto;background:#fff;color:#1e293b;border-radius:16px;padding:.65rem .7rem;box-shadow:0 10px 30px rgba(15,23,42,.22);
+  transform:translateY(130%);transition:transform .35s ease}
+.app-nudge.on{transform:none}
+.app-nudge .an-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#eef2ff;color:#4f46e5;font-size:1.1rem}
+.app-nudge .an-t{flex:1;min-width:0;line-height:1.25}.app-nudge .an-t b{display:block;font-size:.92rem}.app-nudge .an-t small{color:#64748b;font-size:.76rem}
+.app-nudge .an-go{flex:none;background:#4f46e5;color:#fff;font-weight:700;font-size:.85rem;border-radius:10px;padding:.55rem .75rem;text-decoration:none}
+.app-nudge .an-x{flex:none;border:0;background:transparent;color:#64748b;font-size:1.4rem;line-height:1;min-width:36px;min-height:36px;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.app-nudge{transition:none}}
+</style>
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var K='appNudge', DAY=864e5, el=document.getElementById('appNudge');
+  if(!el) return;
+  var st; try{ st=JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ st={}; }
+  function save(){ try{ localStorage.setItem(K, JSON.stringify(st)); }catch(e){} }
+  var now=Date.now();
+  if(st.next && now < st.next) return;
+  setTimeout(function(){
+    if(document.hidden) return;
+    st.next=Date.now()+3*DAY; save();                 // seen: not again for 3 days, even if ignored
+    el.hidden=false; requestAnimationFrame(function(){ el.classList.add('on'); });
+  }, 6000);
+  function hide(){ el.classList.remove('on'); setTimeout(function(){ el.hidden=true; }, 400); }
+  document.getElementById('appNudgeX').addEventListener('click', function(){
+    st.n=(st.n||0)+1;
+    st.next=Date.now()+Math.min(28, 7*Math.pow(2, st.n-1))*DAY;   // 1, 2, then 4 weeks
+    save(); hide();
+  });
+  document.getElementById('appNudgeGo').addEventListener('click', function(){
+    st.next=Date.now()+30*DAY; save();
+  });
+})();
+</script>
+{% endif %}

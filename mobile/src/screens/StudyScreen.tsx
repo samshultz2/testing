@@ -148,7 +148,7 @@ export default function StudyScreen({ navigation }: any) {
         <Tile icon="document-text" tint="indigo" title={d.paper_open ? 'Paper — carry on' : 'Practice paper'}
           sub={d.past_papers?.length ? `Last: ${d.past_papers[0].total}/${d.past_papers[0].out_of}` : 'Full JAMB · 4 subjects · timed'}
           onPress={() => (d.paper_open ? go('PaperSit', { id: d.paper_open }) : go('PaperHome'))} />
-        {d.sprint ? <Tile icon="flash" tint="violet" title="English sprint" sub="Synonyms, antonyms, lexis — quick-fire" onPress={() => go('Sprint')} /> : null}
+        {d.sprint ? <Tile icon="flash" tint="violet" title="English sprint" sub="Lexis, grammar and oral forms — quick-fire" onPress={() => go('Sprint')} /> : null}
         {d.novel ? <Tile icon="book" tint="sky" title="Novel" sub={d.novel.split(' — ')[0]} onPress={() => go('Novel')} /> : null}
         <Tile icon="school" tint="cyan" title="Admission target" sub="PUTME & aggregate" onPress={() => go('AdmissionTarget')} />
         <Tile icon="layers" tint="green" title="Flashcards" sub={d.cards?.due ? `${d.cards.due} due today` : 'A few minutes a day'} onPress={() => go('Cards')} />
