@@ -322,3 +322,14 @@ def test_note_practice_questions_and_answers_are_not_flashcards(app):
         assert gid in ids and oid not in ids and db.session.get(StudyCard, oid) is None
         StudyCard.query.filter_by(student_id=st.id).delete()
         db.session.delete(db.session.get(Student, st.id)); db.session.commit()
+
+
+def test_exercises_in_notes_are_not_flashcards():
+    """'**Solve ...** (WAEC 2023, options 8, 6, 9, 7)' blanked the whole
+    question; exercises without an answer line make no card."""
+    from utils import study_coach as sc
+    body = ('- **Solve \\(\\log_2 x + \\log_2(x - 8) = 2\\)** (WAEC 2023, options 8, 6, 9, 7)\n'
+            '- **Which** organ pumps blood?\n'
+            '- The **logarithm** of a product is the sum of the logarithms.\n')
+    assert [c['front'] for c in sc._fact_cards(1, 'Logs', body)] == [
+        'The [b]_____[/b] of a product is the sum of the logarithms.']

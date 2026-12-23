@@ -223,14 +223,21 @@ _LABEL = re.compile(r"^\s*(?:Q(?:uestion)?|Ans(?:wer)?|Examples?|E\.?g|Note|Tip|
                     r"Practice|Options?|Key|Remember|Rule)(?![a-z])\s*\d*\s*[:.)\-]?", re.I)
 
 
+_ASK = re.compile(r"^\s*(?:Solve|Find|Calculate|Evaluate|Simplify|Determine|Factori[sz]e|Expand|Prove|Show|"
+                  r"Express|Convert|Work out|Compute|Differentiate|Integrate|Explain|Describe|State|List|Name|"
+                  r"Define|Give|Mention|Outline|Discuss|Which|What|Who|Whom|Whose|When|Where|Why|How)\b", re.I)
+
+
 def _usable_fact(text, term):
     """Only real facts make cards: not a note's practice questions ("Q18: ...
     Options: ..."), their answer lines ("Answer: infallible (C)"), labels in
     bold ("Q18:", "Example:"), or lines where the blank would be the whole thing."""
     plain = re.sub(r"\*\*", '', text).strip()
     t = term.strip()
-    if re.search(r"\bOptions?\s*:", plain, re.I) or '___' in plain or re.search(r"\([A-E]\)", plain):
+    if re.search(r"\boptions?\b", plain, re.I) or '___' in plain or re.search(r"\([A-E]\)", plain):
         return False                                   # a question, or an answer by its letter
+    if '?' in t or _ASK.match(t) or _ASK.match(plain):
+        return False                                   # an exercise ("Solve ...", "Find ...", "Which ...?")
     if t.endswith(':') or _LABEL.match(t) or _LABEL.match(plain):
         return False                                   # a label, or a Q / Answer / Example line
     rest = plain.replace(t, ' ', 1)
