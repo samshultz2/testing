@@ -542,7 +542,7 @@ function TheoryCard({ d, notify }: { d: any; notify: (k: any, m: string) => void
           {!on ? (
             <>
               <Text style={{ color: C.slate, lineHeight: 20 }}>
-                {'Writes the model answer for theory (written-paper) questions that have none: part by part, a point per mark, the working step by step for calculations, what a diagram must show, and an examiner\'s tip. Students see it after marking their own answer, with a note that the AI wrote it.\n\nA teacher\'s or an imported answer is never replaced. When a teacher changes an AI answer, it becomes theirs.'}
+                {'Writes the model answer for theory (written-paper) questions that have none: part by part with the marks for each, a point per mark, the key words markers look for, the working step by step for calculations, what a diagram must show, how to score full marks under WAEC marking, and the common mistakes that lose marks. Students see it after marking their own answer, with a note that the AI wrote it.\n\nA teacher\'s or an imported answer is never replaced. When a teacher changes an AI answer, it becomes theirs.'}
               </Text>
               {c.workers ? (
                 <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>

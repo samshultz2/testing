@@ -153,3 +153,24 @@ def test_imported_theory_question_without_an_answer_gets_one(app, monkeypatch):
     with app.app_context():
         q = db.session.get(MockJAMBQuestion, qid)
         assert q.answer_source == 'ai' and '[b](b)[/b]' in q.answer_text
+
+
+def test_model_answer_follows_waec_marking():
+    """Marks per part, key words a marker looks for, how to score full marks,
+    common mistakes to avoid; the request says what WAEC marking rewards."""
+    from utils import theory_answer as ta
+    t = ta.render({'answerable': True, 'parts': [
+        {'label': '(a)', 'marks': 2, 'points': ['Osmosis is the movement of water molecules ...'],
+         'keywords': ['water molecules', 'selectively permeable membrane'], 'working': [], 'diagram': ''},
+        {'label': '(b)', 'marks': 'x', 'points': ['It anchors plants.', 'Also accepted: it stores water.'],
+         'keywords': [], 'working': [], 'diagram': ''}],
+        'full_marks': ['1 mark for each correct difference, up to 2.'],
+        'pitfalls': ['Giving only one side of a difference.', 'Writing "semi-permeable" without "membrane".'],
+        'tip': ''})
+    assert t.startswith('[b](a)[/b] [2 marks][br][ul][*]Osmosis')
+    assert '[b]Key words:[/b] water molecules; selectively permeable membrane' in t
+    assert '[b](b)[/b][br]' in t and 'Also accepted: it stores water.' in t       # unreadable marks: none shown
+    assert '[b]How to score full marks:[/b][ul][*]1 mark for each correct difference, up to 2.[/ul]' in t
+    assert '[b]Common mistakes to avoid:[/b][ul][*]Giving only one side' in t and t.endswith(ta.NOTE)
+    ins = ta.instructions('Biology', 'WAEC')
+    assert 'Chief Examiners' in ins and '"full_marks"' in ins and '"pitfalls"' in ins and 'never claim it is the official' in ins

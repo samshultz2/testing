@@ -6,11 +6,13 @@ model answer and mark themselves. Until now the model answer existed only
 when a teacher typed it or an import brought one. This writes the missing
 ones, in a fixed layout:
 
-    (a)  • point                     one block per part of the question,
-         • point                     a point per mark where marks are known;
-    (b)  Formula / Given / Solution  a part that is a calculation shows its
-         ...                         working step by step
-    Examiner's tip: ...              how the marks are earned (optional)
+    (a) [2 marks]  • point           one block per part, with its marks and a
+                   • point           creditable point per mark (WAEC marking);
+                   Key words: ...    the terms a marker looks for
+    (b)  Formula / Given / Solution  a calculation part shows its working
+    How to score full marks: • ...   what each mark is given for
+    Common mistakes to avoid: • ...  what loses marks (Chief Examiners' reports)
+    Examiner's tip: ...              (optional)
 
 Which questions: bank theory questions with no model answer, no open report,
 not on a set novel (the AI hasn't read it). A teacher's or an imported answer
@@ -94,13 +96,26 @@ def instructions(subject, body):
         f"You are writing model answers for a {body} {subject} past-question bank used by Nigerian "
         "secondary-school students preparing for WAEC and NECO. You get ONE theory (written-paper) "
         "question. Students write their own answer, then compare it with yours and mark themselves, so "
-        "your answer must be correct, complete enough to earn full marks, and easy to compare against.",
+        "your answer must be correct, complete enough to earn FULL marks under WAEC / NECO marking, and "
+        "easy to compare against.",
+        "Mark it the way WAEC examiners do (their marking schemes and Chief Examiners' reports): marks "
+        "go to distinct, correct points in the expected terms; \"state\" earns a mark per point, "
+        "\"explain\" or \"describe\" needs the point AND its explanation, \"differentiate\" needs both "
+        "sides of each difference; in calculations marks go to the formula, the substitution, the "
+        "working and the final answer WITH its unit; diagrams earn marks for a title, correct labels and "
+        "neatness. You do not have the official marking scheme for this paper: write what such a "
+        "scheme would reward, never claim it is the official one.",
         "Split the answer into the question's own PARTS ((a), (b), (c)(i) ... exactly as the question "
         "labels them; one part with label \"\" if it isn't split). For each part give:\n"
         "- \"label\": the part's label as written, e.g. \"(a)\", \"(b)(ii)\", or \"\".\n"
-        "- \"points\": the answer as short points, ONE point per mark where the marks are shown (e.g. "
-        "\"state four ...\" gives four points; \"explain\" gives the point and a sentence explaining it). "
-        "Use the terms the examiner expects. Definitions are written in full.\n"
+        "- \"marks\": the marks for this part as printed in the question; if none are printed, the usual "
+        "WAEC allocation for such a part, or null if you can't tell.\n"
+        "- \"points\": the answer as short points, ONE creditable point per mark (\"state four ...\" "
+        "gives four points; \"explain\" gives the point and a sentence explaining it). Use the terms "
+        "the examiner expects; definitions written in full. Where the question asks for N points, you "
+        "may add ONE extra valid point at the end, starting with \"Also accepted:\".\n"
+        "- \"keywords\": the 1-5 key words or phrases a marker looks for in this part (e.g. "
+        "\"selectively permeable membrane\"), [] if none.\n"
         "- \"working\": ONLY for a part that is a calculation: the working, one step per line, nothing "
         "skipped. Start with the formula (a line of maths), then {\"say\": \"Substitute the values:\"} and "
         "the line with numbers, then each arithmetic step, ending with the result and its unit. Each line "
@@ -108,15 +123,22 @@ def instructions(subject, body):
         "empty or use it for a final statement.\n"
         "- \"diagram\": if the part asks for a drawing, one sentence on what the labelled diagram must "
         "show (you can't draw it), else \"\".",
-        "\"tip\": optionally ONE short sentence on how marks are earned or commonly lost on this question, "
-        "else \"\".",
+        "\"full_marks\": 2 to 4 short lines on how the marks on THIS question are earned (what each mark "
+        "is given for, how many points are needed, what wording is required), e.g. \"1 mark for each "
+        "correct function, up to 2\", \"1 mark for the formula, 1 for substitution, 1 for the answer with "
+        "its unit\".",
+        "\"pitfalls\": 1 to 3 short lines on the common mistakes that lose marks on THIS question (the "
+        "kind WAEC Chief Examiners report: giving one side of a difference, missing units, vague "
+        "wording, listing when asked to explain, wrong spelling of key terms, unlabelled diagrams).",
+        "\"tip\": optionally ONE short exam-technique sentence specific to this question, else \"\".",
         "In points and say lines, write maths inside \\\\( \\\\). Plain, simple sentences; no headings, no "
         "markdown, no option letters.",
         "If you cannot answer reliably (the question depends on a figure, table, passage or set text you "
         "were not given and can't recall with certainty, or it is too unclear to answer), set \"answerable\" "
         "to false and leave \"parts\" empty. Never guess.",
         'Reply with ONLY one JSON object: {"id": <id>, "answerable": true or false, "parts": [{"label": "", '
-        '"points": [""], "working": [{"say": ""}, "<maths>"], "diagram": ""}], "tip": ""}',
+        '"marks": null, "points": [""], "keywords": [""], "working": [{"say": ""}, "<maths>"], "diagram": ""}], '
+        '"full_marks": [""], "pitfalls": [""], "tip": ""}',
     ])
 
 
@@ -150,31 +172,59 @@ def build_request(q, subject, body, model):
 
 
 # ---- the layout -----------------------------------------------------------------
+def _marks(v):
+    """'2 marks' / '1 mark' from the reply's marks, or ''."""
+    try:
+        m = float(v)
+    except (TypeError, ValueError):
+        return ''
+    if m <= 0 or m > 100:
+        return ''
+    m = int(m) if m == int(m) else m
+    return f"{m} mark{'' if m == 1 else 's'}"
+
+
 def render(r):
-    """The model answer in the bank's marks, or '' when the reply can't fill it."""
+    """The model answer in the bank's marks, or '' when the reply can't fill it:
+    each part with its marks, the creditable points (or the working), the key
+    words a marker looks for; then how to score full marks, the mistakes that
+    lose marks, a tip, and the AI note."""
     from utils.calc_explain import _MARKS, _line, _tex
     def keep(t):
         return _MARKS.sub('', str(t or '')).replace('\n', ' ').strip()
+    def items(v, n):
+        return [keep(x) for x in (v or []) if isinstance(x, str) and keep(x)][:n]
     parts = [p for p in (r.get('parts') or []) if isinstance(p, dict)]
     out = []
     for p in parts[:12]:
         label = keep(p.get('label'))[:20]
-        points = [keep(x) for x in (p.get('points') or []) if keep(x)][:12]
+        marks = _marks(p.get('marks'))
+        points = items(p.get('points'), 12)
         work = [x for x in (_line(w) for w in (p.get('working') or [])
                             if isinstance(w, dict) or _tex(w)) if x][:40]
         diagram = keep(p.get('diagram'))
+        keys = items(p.get('keywords'), 5)
         if not points and not work and not diagram:
             continue
-        block = f'[b]{label}[/b][br]' if label else ''
+        head = ' '.join(x for x in (f'[b]{label}[/b]' if label else '', f'[{marks}]' if marks else '') if x)
+        block = head + '[br]' if head else ''
         if work:
             block += '[br]'.join(work)
         if points:
             block += '[ul]' + ''.join(f'[*]{x}' for x in points) + '[/ul]'
         if diagram:
             block += ('' if block.endswith('[/ul]') or not block else '[br]') + f'[b]Diagram:[/b] {diagram}'
+        if keys:
+            block += ('' if block.endswith('[/ul]') or not block else '[br]') + '[b]Key words:[/b] ' + '; '.join(keys)
         out.append(block)
     if not out:
         return ''
+    full = items(r.get('full_marks'), 4)
+    if full:
+        out.append('[b]How to score full marks:[/b][ul]' + ''.join(f'[*]{x}' for x in full) + '[/ul]')
+    pit = items(r.get('pitfalls'), 3)
+    if pit:
+        out.append('[b]Common mistakes to avoid:[/b][ul]' + ''.join(f'[*]{x}' for x in pit) + '[/ul]')
     tip = keep(r.get('tip'))
     if tip:
         out.append(f"[b]Examiner's tip:[/b] {tip}")
@@ -184,7 +234,7 @@ def render(r):
         if text and not text.endswith('[/ul]'):
             text += '[br]'
         text += piece
-    return text[:8000]
+    return text[:9000]
 
 
 def apply(q, reply, res):

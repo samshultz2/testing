@@ -456,7 +456,7 @@
            data-status="{{ url_for('mock_jamb.bank_theory_answers_status', subject_id=subject_id) }}" data-cancel="{{ url_for('mock_jamb.bank_theory_answers_cancel') }}"{% if theory.state and theory.state.stage in ('queued','writing') %} open{% endif %}>
     <summary><i class="fas fa-pen-nib" aria-hidden="true" style="color:var(--primary)"></i> Theory model answers <small>· {{ theory.pending }} without one</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
     <div class="qb-ai-b">
-      <p>Writes the <b>model answer</b> for this subject's <b>theory</b> (written-paper) questions that have none: part by part ((a), (b), …), a point per mark, the working step by step for calculations, what a diagram must show, and an examiner's tip. Students see it after they mark their own answer, with a note that the AI wrote it.</p>
+      <p>Writes the <b>model answer</b> for this subject's <b>theory</b> (written-paper) questions that have none: part by part ((a), (b), …) with the marks for each, a point per mark, the key words markers look for, the working step by step for calculations, what a diagram must show, <b>how to score full marks</b> under WAEC marking, and the <b>common mistakes</b> that lose marks. Students see it after they mark their own answer, with a note that the AI wrote it.</p>
       <p>A model answer a teacher typed or an import brought is <b>never replaced</b>. Reported and novel questions are left out; ones the AI can't answer reliably (a figure it can't see) stay empty. When a teacher changes an AI answer, it becomes theirs.</p>
       {% if theory.workers %}
       <div class="qb-ai-go" id="qbTheoryGo">
