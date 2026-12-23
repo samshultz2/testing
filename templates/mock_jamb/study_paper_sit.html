@@ -4,6 +4,7 @@
 {% block head_extra %}{% include "mock_jamb/_study_head.html" %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/study_session.css') }}">
 <style>
+.pq-k{font-weight:600;opacity:.75;font-size:.78em}@media (hover:none){.pq-k{display:none}}
 .portal-wrap{max-width:1120px}
 .portal-top{display:none}
 .pq-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.55rem;padding:.6rem 0;background:#eef2f7}
@@ -60,7 +61,7 @@
       <button type="button" class="p-btn ghost pq-only-phone" id="pqMap"><i class="fas fa-table-cells"></i> Questions</button>
       <button type="button" class="p-btn" id="pqNext">Next <i class="fas fa-arrow-right"></i></button>
     </div>
-    <p class="sx-keys">Keyboard: A–D to answer · ← → to move · F to flag</p>
+    <p class="sx-keys">Keyboard: A–D to answer · N next · P previous · S submit · F to flag</p>
   </div>
   <aside class="pq-side sa-card" aria-label="Question map">
     <div id="pqSideGrid"></div>
@@ -73,7 +74,8 @@
   <div class="pq-legend"><span><i class="d"></i>Answered</span><span><i class="f"></i>Flagged</span><span><i></i>Not yet</span></div></div>
 <div class="pq-sheet" id="pqSheetSubmit" role="dialog" aria-modal="true" aria-label="Submit paper"><div class="grab"></div><h3>Submit your paper?</h3>
   <p class="sa-muted" id="pqSubmitTx"></p>
-  <div class="sx-nav"><button type="button" class="p-btn ghost" data-close>Keep going</button><button type="button" class="p-btn" id="pqConfirm"><i class="fas fa-paper-plane"></i> Submit</button></div></div>
+  <div class="sx-nav"><button type="button" class="p-btn ghost" data-close>Keep going <small class="pq-k">(R)</small></button><button type="button" class="p-btn" id="pqConfirm"><i class="fas fa-paper-plane"></i> Submit <small class="pq-k">(Y)</small></button></div>
+  <p class="sx-keys">Press Y to submit and end the paper, or R to return and continue</p></div>
 <script type="application/json" id="pqData">{{ {'paper': data, 'answers': answers, 'seconds_left': seconds_left, 'id': paper.id,
   'save': url_for('mock_jamb_portal.study_paper_save', paper_id=paper.id),
   'submit': url_for('mock_jamb_portal.study_paper_submit', paper_id=paper.id)}|tojson }}</script>

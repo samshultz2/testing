@@ -132,13 +132,25 @@
       else if (t.id === 'pqSubmitTop' || t.id === 'pqSubmitSide') openSubmit();
       else if (t.id === 'pqConfirm') submit(false);
     });
+    // Keyboard, like the real JAMB CBT: A-D answer, N next, P previous, S submit,
+    // then Y to end the exam or R to return and continue. Also: arrows, F to flag.
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && document.body.classList.contains('pq-open')) { closeSheets(); return; }
-      if (ended || e.target.closest('input,textarea,select') || document.body.classList.contains('pq-open')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || !e.key) return;
       var key = e.key.toUpperCase();
-      if ('ABCDE'.indexOf(key) >= 0 && key.length === 1) { var b = card.querySelector('[data-key="' + key + '"]'); if (b) { e.preventDefault(); b.click(); } }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      if (document.body.classList.contains('pq-open')) {
+        var confirming = document.getElementById('pqSheetSubmit').classList.contains('on');
+        if (e.key === 'Escape' || (confirming && key === 'R')) { e.preventDefault(); closeSheets(); }
+        else if (confirming && key === 'Y' && !ended) { e.preventDefault(); submit(false); }
+        return;
+      }
+      if (ended || e.target.closest('input,textarea,select')) return;
+      if ('ABCDE'.indexOf(key) >= 0 && key.length === 1) {
+        var b = card.querySelector('[data-key="' + key + '"]');
+        if (b) { e.preventDefault(); if (!b.classList.contains('sel')) b.click(); }   // a key only selects, never clears
+      }
+      else if (key === 'N' || e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      else if (key === 'P' || e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      else if (key === 'S') { e.preventDefault(); openSubmit(); }
       else if (key === 'F') { var fb = card.querySelector('[data-flag]'); if (fb) fb.click(); }
     });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(true); });

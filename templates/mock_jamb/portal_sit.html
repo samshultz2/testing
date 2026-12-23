@@ -142,6 +142,8 @@ body{background:#eef2f7}
 .mj-modal-a{display:flex;gap:.6rem;margin-top:.8rem}
 .mj-modal-a button{flex:1;height:48px;border-radius:13px;font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#fff}
 .mj-modal-a .go{background:var(--ex);border-color:var(--ex);color:#fff}
+.mj-modal-a .mj-k{font-weight:600;opacity:.75;font-size:.78em}
+@media (hover:none){.mj-modal-a .mj-k{display:none}}
 /* discourage copying exam content (best-effort; screenshots can't be blocked) */
 .mj-wrap,.mj-bar{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* on-screen basic (JAMB-style) calculator: draggable, toggled, no sci functions */
@@ -282,9 +284,10 @@ body{background:#eef2f7}
         </div>
         <div id="revSubs"></div>
         <div class="mj-modal-a">
-            <button type="button" id="revBack">Keep working</button>
-            <button type="button" class="go" id="revGo"><i class="fas fa-paper-plane"></i> Submit</button>
+            <button type="button" id="revBack">Keep working <small class="mj-k">(R)</small></button>
+            <button type="button" class="go" id="revGo"><i class="fas fa-paper-plane"></i> Submit <small class="mj-k">(Y)</small></button>
         </div>
+        <div class="mj-keys" style="margin-top:.6rem">Press <kbd>Y</kbd> to submit and end the exam, or <kbd>R</kbd> to return and continue</div>
     </div>
 </div>
 
@@ -698,7 +701,11 @@ body{background:#eef2f7}
         if(e.ctrlKey || e.metaKey || e.altKey) return;
         var t = e.target; if(t && (t.tagName === 'INPUT' && t.type !== 'radio' || t.tagName === 'TEXTAREA')) return;
         var k = (e.key || '').toLowerCase();
-        if(modal.classList.contains('open')){ if(k === 'escape') closeReview(); return; }
+        if(modal.classList.contains('open')){
+            if(k === 'escape' || k === 'r'){ e.preventDefault(); closeReview(); }
+            else if(k === 'y' && !submitted){ e.preventDefault(); doSubmit(); }
+            return;
+        }
         if(k === 'escape'){ closeRail(); return; }
         if(k === 's'){ e.preventDefault(); openReview(); return; }
         if(k === 'n' || k === 'arrowright'){ e.preventDefault(); step(1); return; }
