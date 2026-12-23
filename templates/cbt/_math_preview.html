@@ -45,6 +45,39 @@
 
   // Text with the app's [b]…[/b] / [u]…[/u] marks and \textbf{…}, shown bold /
   // underlined (everything else stays text; maths is left for MathJax).
+  // Rich text as students see it: [ul]/[ol] lists of [*] items, [br] line
+  // breaks and [img: url] pictures (this server's /static/ or https only),
+  // with [b]/[u] inside. Built as DOM nodes, never as HTML.
+  var LIST = /\[(ul|ol)(-plain)?\]([\s\S]*?)\[\/\1\]/g, PIC = /\[img:\s*([^\]\s]+)\s*\]\n?/g;
+  function setRich(el, text) {
+    el.textContent = '';
+    text = text.replace(/\[br\]/g, '\n').replace(/\n*(\[\/?(?:ul|ol)(?:-plain)?\])\n*/g, '$1');
+    var pos = 0, m;
+    LIST.lastIndex = 0;
+    while ((m = LIST.exec(text))) {
+      if (m.index > pos) inline(el, text.slice(pos, m.index));
+      var list = document.createElement(m[1]);
+      list.style.cssText = 'margin:.3rem 0;padding-left:1.3rem;white-space:normal' + (m[2] ? ';list-style:none;padding-left:.2rem' : '');
+      m[3].split('[*]').slice(1).forEach(function (it) { var li = document.createElement('li'); li.style.whiteSpace = 'pre-wrap'; inline(li, it.trim()); list.appendChild(li); });
+      el.appendChild(list);
+      pos = LIST.lastIndex;
+    }
+    if (pos < text.length) inline(el, text.slice(pos));
+  }
+  function inline(el, text) {
+    var pos = 0, m;
+    PIC.lastIndex = 0;
+    while ((m = PIC.exec(text))) {
+      if (m.index > pos) { var sp = document.createElement('span'); setMarked(sp, text.slice(pos, m.index)); el.appendChild(sp); }
+      if (/^(\/static\/|https:\/\/)/.test(m[1])) {
+        var im = document.createElement('img'); im.src = m[1]; im.alt = 'Diagram';
+        im.style.cssText = 'display:block;max-width:100%;max-height:260px;border-radius:8px;margin:.4rem 0;background:#fff';
+        el.appendChild(im);
+      }
+      pos = PIC.lastIndex;
+    }
+    if (pos < text.length) { var sp2 = document.createElement('span'); setMarked(sp2, text.slice(pos)); el.appendChild(sp2); }
+  }
   function setMarked(el, text) {
     el.textContent = '';
     var s = text.replace(/\\textbf\s*\{([^{}]*)\}/g, '[b]$1[/b]').replace(/\\underline\s*\{([^{}]*)\}/g, '[u]$1[/u]')
@@ -130,9 +163,17 @@
   }
   function render() {
     var text = ta.value.trim();
-    var fields = Array.prototype.slice.call(form.querySelectorAll('[data-math-target]:not([data-math-explain])'));
-    var why = box.querySelector('.mxp-why'), whyF = form.querySelector('[data-math-explain]');
-    if (why) { var wt = whyF ? whyF.value.trim() : ''; why.hidden = !wt; setMarked(why.lastElementChild, wrapBare(envBlocks(wt))); }
+    // options whose box is hidden (a theory question has none) are left out
+    var fields = Array.prototype.filter.call(form.querySelectorAll('[data-math-target]:not([data-math-explain])'), function (f) { return !f.closest('[hidden]'); });
+    // The explanation ("Why"), or a theory question's model answer: whichever box is showing.
+    var why = box.querySelector('.mxp-why');
+    var whyF = Array.prototype.filter.call(form.querySelectorAll('[data-math-explain]'), function (f) { return !f.closest('[hidden]'); })[0];
+    if (why) {
+      var wt = whyF ? (window.MathRich && whyF.mrEditor ? MathRich.serialize(whyF) : whyF.value).trim() : '';
+      why.hidden = !wt;
+      why.firstElementChild.textContent = (whyF && whyF.getAttribute('data-math-explain')) || 'Why';
+      setRich(why.lastElementChild, wrapBare(envBlocks(wt)));
+    }
     var any = text || fields.some(function (f) { return f.value.trim(); });
     empty.hidden = !!(any || !img.hidden); q.hidden = !text; opts.hidden = !any;
     setMarked(q, envBlocks(text));

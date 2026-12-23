@@ -1418,7 +1418,7 @@
 })();
 </script>
 
-<script src="{{ url_for('static', filename='js/pic_marker.js') }}?v=2" nonce="{{ csp_nonce }}"></script>
+<script src="{{ url_for('static', filename='js/pic_marker.js') }}" nonce="{{ csp_nonce }}"></script>
 <script nonce="{{ csp_nonce }}">
 (function () {
   var up = PicMarker.siteUpload({{ url_for('mock_jamb.bank_picture')|tojson }});

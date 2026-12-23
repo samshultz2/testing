@@ -141,7 +141,7 @@ html.dark a{color:#a5b4fc}
   {% if mock %}
   <div class="card" id="ansCard"{% if not mock.theory %} hidden{% endif %}>
     <label class="form-label" for="qans">Model answer <span class="note">— students compare their own answer with it (optional; the AI can write it)</span></label>
-    <textarea name="answer_text" id="qans" class="form-control" rows="8" placeholder="The answer or marking points, part by part: (a) … (b) …">{{ mock.answer_text or '' }}</textarea>
+    <textarea name="answer_text" id="qans" class="form-control" rows="10" placeholder="The answer or marking points, part by part: (a) … (b) …" data-math-target="Model answer" data-math-explain="Model answer">{{ mock.answer_text or '' }}</textarea>
   </div>
   {% endif %}
 
@@ -179,7 +179,7 @@ html.dark a{color:#a5b4fc}
   {% if mock %}
   <div class="card" id="explCard"{% if mock.theory %} hidden{% endif %}>
     <label class="form-label" for="qexpl">Explanation <span class="note">— shown to students after they answer</span></label>
-    <textarea name="explanation" id="qexpl" class="form-control" rows="3" placeholder="Why the answer is right (optional)">{{ (mock.explanation or '')|mathwrap }}</textarea>
+    <textarea name="explanation" id="qexpl" class="form-control" rows="5" placeholder="Why the answer is right (optional)" data-math-target="Explanation" data-math-explain="Why">{{ (mock.explanation or '')|mathwrap }}</textarea>
   </div>
   {% endif %}
   {% with tid='qtext' %}{% include 'cbt/_math_preview.html' %}{% endwith %}
@@ -187,7 +187,7 @@ html.dark a{color:#a5b4fc}
 <div class="msg" id="msg" hidden></div>
 <div class="bar"><button type="button" id="save">{{ 'Save changes' if q else 'Add question' }}</button></div>
 
-<script src="{{ url_for('static', filename='js/pic_marker.js') }}?v=2" nonce="{{ csp_nonce }}"></script>
+<script src="{{ url_for('static', filename='js/pic_marker.js') }}" nonce="{{ csp_nonce }}"></script>
 <script nonce="{{ csp_nonce }}">
 (function () {
   var f = document.getElementById('qf'), btn = document.getElementById('save'), msg = document.getElementById('msg');
