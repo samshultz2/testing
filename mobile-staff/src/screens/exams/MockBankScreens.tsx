@@ -429,12 +429,13 @@ function CalcCard({ d, notify, refresh, onPick }: { d: any; notify: (k: any, m: 
     }, 15000);
     return () => clearTimeout(t);
   }, [st, d.subject_id]);
-  const start = async (redo: boolean) => {
-    if (!(await confirm(redo ? 'Redo every explanation?' : `Rewrite up to ${c.pending} explanation${c.pending === 1 ? '' : 's'}?`,
+  const start = async (redo: boolean, aside = false) => {
+    if (!(await confirm(redo ? 'Redo every explanation?' : aside ? `Send the ${c.aside} set-aside question${c.aside === 1 ? '' : 's'} again?` : `Rewrite up to ${c.pending} explanation${c.pending === 1 ? '' : 's'}?`,
       redo ? 'Every unreported, not-unsure question in this subject is sent again, including ones already rewritten. This uses more AI credit.'
+        : aside ? 'These came back incomplete twice in an earlier run. They get one more go.'
         : 'Half the AI price, usually done within the hour. You can close the app and come back.', 'Start'))) return;
     setBusy(true);
-    const r = await act(M + '/bank/calc-explain', { subject_id: d.subject_id || '', redo: redo ? '1' : '' });
+    const r = await act(M + '/bank/calc-explain', { subject_id: d.subject_id || '', redo: redo ? '1' : '', aside: aside ? '1' : '' });
     setBusy(false);
     if (!r.ok) return notify('error', r.error);
     setSt(r.state); setOpen(true); notify('success', r.message);
@@ -470,6 +471,12 @@ function CalcCard({ d, notify, refresh, onPick }: { d: any; notify: (k: any, m: 
                   {c.pending ? <Button title={`Rewrite ${c.pending}`} icon="calculator-outline" busy={busy} onPress={() => start(false)} style={{ flex: 1.4, minHeight: 44 }} /> : null}
                   <Button title="Redo all" icon="refresh" kind="ghost" disabled={busy} onPress={() => start(true)} style={{ flex: 1, minHeight: 44 }} />
                 </View>
+                {c.aside ? <Button title={`Send the ${c.aside} set-aside again`} icon="reload" kind="soft" disabled={busy} onPress={() => start(false, true)} style={{ marginTop: 8, minHeight: 44 }} /> : null}
+                {c.picture || c.aside ? (
+                  <Text style={{ color: C.muted, fontSize: 12, marginTop: 8, lineHeight: 17 }}>
+                    {`Not counted as waiting: ${[c.picture ? `${c.picture} waiting for a picture (sent once they have one)` : '', c.aside ? `${c.aside} set aside after coming back incomplete twice` : ''].filter(Boolean).join('; ')}.`}
+                  </Text>
+                ) : null}
                 </>
               ) : <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 8 }}>This needs the background worker turned on for this school.</Text>}
             </>

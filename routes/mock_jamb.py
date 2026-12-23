@@ -3262,7 +3262,10 @@ def bank_calc_explain():
     if calc_explain.running(subject_id) or answer_ai_batch_running(subject_id):
         return jsonify(ok=False, error=f'An AI run on {subject.name} is already going. Wait for it, or stop it first.'), 400
     picked = [int(x) for x in (request.form.get('question_ids') or '').split(',') if x.strip().isdigit()]
-    ids = calc_explain.eligible_ids(subject_id, redo=request.form.get('redo') == '1', only=picked or None)
+    aside = request.form.get('aside') == '1'
+    ids = calc_explain.eligible_ids(subject_id, redo=request.form.get('redo') == '1', only=picked or None, aside=aside)
+    if not ids and aside:
+        return jsonify(ok=False, error='Nothing is set aside.'), 400
     if not ids:
         return jsonify(ok=False, error=('None of those questions can be sent: they are reported, marked AI unsure, '
                                         'theory or novel questions, or waiting for a picture.') if picked else
@@ -3311,12 +3314,13 @@ def calc_info(subject_id):
     if not calc_explain.subject_ok(subject):
         return {'ok': False}
     try:
-        n = calc_explain.eligible_query(subject_id).count()
+        n = calc_explain.counts(subject_id)
         st = calc_explain.state(subject_id)
     except Exception:
         db.session.rollback()
         return {'ok': False}
-    return {'ok': True, 'pending': n, 'state': st, 'workers': _jobs_on()}
+    return {'ok': True, 'pending': n['pending'], 'picture': n['picture'], 'aside': n['aside'], 'state': st,
+            'workers': _jobs_on()}
 
 
 @mock_jamb_bp.route('/bank/theory-answers', methods=['POST'])

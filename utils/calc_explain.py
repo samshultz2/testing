@@ -114,6 +114,39 @@ def _remember_unreached(subject_id, ids, drop=()):
                        "Bank questions whose marked answer the AI couldn't work out (explanation rewrite)")
 
 
+def _aside_key(subject_id):
+    return f'mock_calc_explain_aside_{int(subject_id)}'
+
+
+def aside_ids(subject_id):
+    """Questions that came back incomplete or not at all twice in a run: not
+    counted as waiting (so the count can reach 0); "Send them again", Redo
+    all and Try still send them."""
+    from models import SchoolSettings
+    try:
+        v = SchoolSettings.get(_aside_key(subject_id))
+    except Exception:
+        return set()
+    return {int(x) for x in v} if isinstance(v, list) else set()
+
+
+def _remember_aside(subject_id, ids, drop=()):
+    from models import SchoolSettings
+    have = (aside_ids(subject_id) | {int(i) for i in ids}) - {int(i) for i in drop}
+    SchoolSettings.set(_aside_key(subject_id), sorted(have), 'json',
+                       'Bank questions whose AI explanation came back incomplete twice (explanation rewrite)')
+
+
+def _settle_lost(questions, lost_ids):
+    """After the last try: the lost ones are set aside, per subject."""
+    by = {}
+    for q in questions:
+        if q.id in set(lost_ids):
+            by.setdefault(q.subject_id, []).append(q.id)
+    for sid, ids in by.items():
+        _remember_aside(sid, ids)
+
+
 def eligible_query(subject_id, redo=False):
     """Bank questions of the subject the rewrite would send. ``redo`` also
     takes ones already in either layout."""
@@ -129,22 +162,37 @@ def eligible_query(subject_id, redo=False):
     if not redo:
         q = q.filter((MockJAMBQuestion.explanation.is_(None))
                      | db.and_(*[~MockJAMBQuestion.explanation.contains(m) for m in DONE]))
-        skip = unreached_ids(subject_id)
+        skip = unreached_ids(subject_id) | aside_ids(subject_id)
         if skip:
             q = q.filter(~MockJAMBQuestion.id.in_(list(skip)))
     return q
 
 
-def eligible_ids(subject_id, redo=False, only=None):
+def eligible_ids(subject_id, redo=False, only=None, aside=False):
     """``only``: just these question ids (a trial on picked questions; they go
-    even if done before, but never reported or "AI unsure" ones)."""
+    even if done before, but never reported or "AI unsure" ones). ``aside``:
+    the ones set aside after two lost tries."""
     from models import MockJAMBQuestion
     from utils.answer_ai import skip_reason
+    if aside:
+        only = list(aside_ids(subject_id)) if only is None else list(set(only) & aside_ids(subject_id))
     q = eligible_query(subject_id, redo or only is not None)
     if only is not None:
         q = q.filter(MockJAMBQuestion.id.in_(list(only) or [-1]))
     rows = q.order_by(MockJAMBQuestion.id).all()
     return [q.id for q in rows if not skip_reason(q)]
+
+
+def counts(subject_id):
+    """For the card: what a run would send ("waiting"), and what it can't
+    send or has set aside, so the waiting count can reach 0."""
+    from models import MockJAMBQuestion
+    from utils.answer_ai import skip_reason
+    rows = eligible_query(subject_id).with_entities(MockJAMBQuestion).all()
+    blocked = [q for q in rows if skip_reason(q)]
+    aside = [i for i in eligible_ids(subject_id, aside=True)]
+    return {'pending': len(rows) - len(blocked), 'picture': sum(1 for q in blocked if skip_reason(q) == 'needs a picture'),
+            'aside': len(aside)}
 
 
 # ---- asking -----------------------------------------------------------------
@@ -434,6 +482,9 @@ def apply(questions, replies, res, retry=None):
     for sid in set(unreached) | set(reached):
         if unreached.get(sid) or (reached.get(sid) and set(reached[sid]) & unreached_ids(sid)):
             _remember_unreached(sid, unreached.get(sid, []), drop=reached.get(sid, []))
+        settled = set(reached.get(sid, [])) | set(unreached.get(sid, []))
+        if settled & aside_ids(sid):
+            _remember_aside(sid, [], drop=settled)
     db.session.flush()
     return res
 
@@ -619,6 +670,9 @@ def run_job(job, subject_id=None, ids=(), phase='submit', batch_id=None, attempt
         _save(subject_id, st)
         jobs.enqueue('bank_calc_explain', {**params, 'ids': retry, 'phase': 'submit', 'round': 1}, branch_id=job.branch_id)
         return {'phase': 'retrying', 'retry': len(retry), **res}
+    if retry:                       # lost twice: set aside, not counted as waiting
+        _settle_lost(rows, retry)
+        db.session.commit()
     st['why'] = why
     st.update(stage='done', message=summary(st))
     _save(subject_id, st)
@@ -691,6 +745,7 @@ def _run_quick(subject, st, ids, cfg):
                 elif lost:
                     for k, v in w.items():
                         why[k] = why.get(k, 0) + v
+                    _settle_lost([by_id[qid]], [qid])
                 db.session.commit()
                 if not lost or last:
                     st['done'] = st.get('done', 0) + 1
@@ -717,13 +772,17 @@ def summary(st):
         bits.append(f"{st['unreached']} where the AI couldn't work its way to the marked answer (left as they were; "
                     "these aren't sent again unless you press Redo all, and may have a wrong key or a missing figure)")
     if st.get('left'):
-        bits.append(f"{st['left']} came back incomplete twice (left as they were)")
+        bits.append(f"{st['left']} came back incomplete twice (left as they were and set aside)")
     if st.get('failed'):
         why = st.get('why') or {}
         names = {'cut_off': 'cut off', 'unreadable': 'unreadable', 'refused': 'declined', 'error': 'errors', 'expired': 'expired'}
         detail = ', '.join(f"{names.get(k, k)}: {v}" for k, v in sorted(why.items()) if v)
-        bits.append(f"{st['failed']} didn't come back even after a second try{f' ({detail})' if detail else ''}")
-    return 'Done: ' + ', '.join(bits) + '.'
+        bits.append(f"{st['failed']} didn't come back even after a second try{f' ({detail})' if detail else ''}; set aside")
+    text = 'Done: ' + ', '.join(bits) + '.'
+    if st.get('left') or st.get('failed'):
+        text += (' Set-aside questions are not counted as waiting; press "Send the set-aside ones again" to give '
+                 'them another go.')
+    return text
 
 
 # ---- follow-up: new explanations in the calculation layout ---------------------

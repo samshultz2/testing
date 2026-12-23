@@ -154,8 +154,10 @@ def test_unreported_not_unsure_questions_are_sent_with_their_answer(app, monkeyp
         assert len(b.made) == 2 and [int(r['custom_id'][1:]) for r in b.made[1]] == [rows['letter']]
         # couldn't reach the answer: remembered, not counted as waiting
         assert calc_explain.unreached_ids(sid) == {rows['differ']}
-        # a second run sends nothing already done (either layout) or reported
-        assert set(calc_explain.eligible_ids(sid)) == {rows['letter']}
+        # a second run sends nothing already done (either layout) or reported; the one that came
+        # back bad twice is set aside (not waiting), with its own "send again"
+        assert calc_explain.eligible_ids(sid) == [] and calc_explain.aside_ids(sid) == {rows['letter']}
+        assert calc_explain.eligible_ids(sid, aside=True) == [rows['letter']]
         assert set(calc_explain.eligible_ids(sid, redo=True)) == {rows[k] for k in ('calc', 'teacher', 'notcalc', 'differ', 'letter', 'unchecked')}
 
 
@@ -388,3 +390,48 @@ def test_non_calculation_layout():
     assert g.startswith('[b]Rule:[/b] With neither') and '[b]Applying it:[/b][ul]' in g
     assert 'Why the others' not in g and g.endswith('[b]Watch out:[/b] Picking “was” because “teacher” comes first.')
     assert ce.render_concept({**r, 'reasons': []}) == '' and ce.render_concept({**r, 'answer_text': ''}) == ''
+
+
+
+def test_waiting_count_reaches_zero_after_a_run(app, monkeypatch):
+    """Questions a run can't finish are not counted as waiting: ones waiting
+    for a picture, and ones that came back incomplete twice (set aside, with
+    their own "send again"). So a run doesn't end with "N waiting" for good."""
+    import anthropic
+    from models import db, MockJAMBQuestion
+    from utils import calc_explain
+    sid, rows = _seed(app)
+    kinds = {v: k for k, v in rows.items()}
+    b, queue = _setup(monkeypatch, kinds)
+    monkeypatch.setattr(calc_explain, 'QUICK_MAX', 20)
+    with app.app_context():
+        pic = MockJAMBQuestion(subject_id=db.session.get(MockJAMBQuestion, rows['calc']).subject_id, mock_exam_id=None,
+                               question_text='Use the figure.', option_a='1', option_b='2', correct_option='A',
+                               needs_image=True, marks=1)
+        db.session.add(pic); db.session.commit()
+        pic_id = pic.id
+
+    def create(**p):
+        item = json.loads(p['messages'][0]['content'][-1]['text'].split('\n', 1)[1])
+        text = json.dumps({'id': item['id'], **_reply(kinds[item['id']])})
+        return NS(stop_reason='end_turn', content=[NS(type='text', text=text)])
+    monkeypatch.setattr(anthropic, 'Anthropic', lambda **kw: NS(messages=NS(batches=b, create=create)))
+    c = _admin(app)
+    before = c.get(f'/mock-jamb/bank/calc-explain/status?subject_id={sid}').get_json()
+    assert before['pending'] == 6 and before['picture'] == 1 and before['aside'] == 0
+    c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, '_csrf_token': _csrf(c)})
+    _drain(app, queue)
+    after = c.get(f'/mock-jamb/bank/calc-explain/status?subject_id={sid}').get_json()
+    assert after['pending'] == 0 and after['aside'] == 1 and after['picture'] == 1     # 'letter' came back bad twice
+    assert 'set aside' in after['state']['message']
+    page = c.get(f'/mock-jamb/bank?subject_id={sid}').get_data(as_text=True)
+    assert 'Send the 1 set-aside one again' in page and 'Nothing waiting' in page
+    kinds[rows['letter']] = 'calc'                                                     # this time it comes back fine
+    j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, 'aside': '1', '_csrf_token': _csrf(c)}).get_json()
+    assert j['ok'] and j['state']['total'] == 1
+    _drain(app, queue)
+    last = c.get(f'/mock-jamb/bank/calc-explain/status?subject_id={sid}').get_json()
+    assert (last['pending'], last['aside']) == (0, 0)
+    with app.app_context():
+        assert calc_explain.MARK in db.session.get(MockJAMBQuestion, rows['letter']).explanation
+        db.session.delete(db.session.get(MockJAMBQuestion, pic_id)); db.session.commit()

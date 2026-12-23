@@ -435,9 +435,12 @@
       <div class="qb-ai-go" id="qbCalcGo">
         {% if calc.pending %}<button type="button" class="rs-btn primary sm" data-calc-run="" data-n="{{ calc.pending }}"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Rewrite up to {{ calc.pending }} explanation{{ '' if calc.pending == 1 else 's' }}</button>
         {% else %}<span class="rs-muted" style="font-size:.85rem">Nothing waiting: every question is done.</span>{% endif %}
+        {% if calc.aside %}<button type="button" class="rs-btn sm" data-calc-run="aside" data-n="{{ calc.aside }}"><i class="fas fa-redo" aria-hidden="true"></i> Send the {{ calc.aside }} set-aside one{{ '' if calc.aside == 1 else 's' }} again</button>{% endif %}
         <button type="button" class="rs-btn sm" data-calc-run="pick"><i class="fas fa-flask" aria-hidden="true"></i> <span id="qbCalcPickTxt">Try on this page</span></button>
         <button type="button" class="rs-btn ghost sm" data-calc-run="1"><i class="fas fa-rotate" aria-hidden="true"></i> Redo all</button>
       </div>
+      {% if calc.picture or calc.aside %}<small class="rs-muted" style="display:block;margin-bottom:.3rem"><i class="fas fa-circle-info" aria-hidden="true"></i>
+        Not counted as waiting:{% if calc.picture %} {{ calc.picture }} waiting for a picture (they're sent once they have one){% endif %}{% if calc.picture and calc.aside %};{% endif %}{% if calc.aside %} {{ calc.aside }} set aside after coming back incomplete twice{% endif %}.</small>{% endif %}
       <small class="rs-muted">To try it first, press <b>Select</b> above the questions and tick a few (or tick none to use this page's questions), then press “Try”. Then open their “Why the answer is correct”. A try of up to 20 questions goes straight to Claude and takes a few minutes; bigger runs use the half-price queue and usually finish within the hour. Either way you can leave this page meanwhile.</small>
       {% else %}
       <p class="rs-muted" style="margin:0;font-size:.8rem"><i class="fas fa-circle-info" aria-hidden="true"></i> This needs the background worker turned on for this school.</p>
@@ -773,10 +776,12 @@
         });
         return;
       }
+      var aside = mode === 'aside';
       if (!confirm(redo ? 'Redo the explanations of every unreported, not-unsure question in this subject, including ones already rewritten? This uses more AI credit.'
+                 : aside ? 'Send the ' + btn.getAttribute('data-n') + ' set-aside question(s) to Claude once more?'
                         : 'Rewrite the explanations of up to ' + btn.getAttribute('data-n') + ' question(s) in the background? It costs half the live AI price and usually finishes within the hour.')) return;
       btn.disabled = true;
-      post(box.getAttribute('data-start'), {subject_id: box.getAttribute('data-subject'), redo: redo ? '1' : ''}).then(function(d){
+      post(box.getAttribute('data-start'), {subject_id: box.getAttribute('data-subject'), redo: redo ? '1' : '', aside: aside ? '1' : ''}).then(function(d){
         btn.disabled = false;
         if (!d.ok) return toast(d.error || 'Could not start.', 'error');
         box.open = true; show(d.state); toast(d.message, 'success');
