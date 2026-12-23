@@ -356,3 +356,37 @@ def test_mock_jamb_is_blended_with_practice_and_its_recent_change(app, aspirant,
         db.session.add(JAMBResult(student_id=st.id, exam_year=2026, total_score=290)); db.session.commit()
         assert ac.jamb_score(st, None)['score'] == 290 and ac.jamb_score(st, None)['source'] == 'actual'
         StudyAnswer.query.filter_by(student_id=st.id).delete(); db.session.commit()
+
+
+def test_aspiration_uses_the_blend_without_touching_real_or_mock_scores(app, aspirant, monkeypatch):
+    from models import db, Student, JAMBResult, StudyAnswer
+    from models.mock_jamb import MockJAMBAnalytics, MockJAMBResult
+    from utils import exam_insights as ei, study
+    from utils.aspiration import course_eligibility, recommend_courses
+    with app.app_context():
+        st = Student.query.get(aspirant['sid'])
+        JAMBResult.query.filter_by(student_id=st.id).delete(); db.session.commit()
+        sid = _practice(st, 0.5, 0.65)
+        monkeypatch.setattr(study, 'daily_subjects', lambda s: [{'id': sid, 'name': 'Biology'}])
+        monkeypatch.setattr(study, 'latest_mock', lambda s: None)
+        monkeypatch.setattr(study, 'projection', lambda s, with_mock=True:
+                            {'ready': True, 'out_of': 400, 'total': 255, 'answered': 80})
+        monkeypatch.setattr(MockJAMBAnalytics, 'predict_real_jamb',
+                            staticmethod(lambda s, ses: {'predicted_score': 240, 'confidence_level': 70}))
+        mock_rows = MockJAMBResult.query.filter_by(student_id=st.id).count()
+
+        e = course_eligibility(st, 1)
+        assert e['projected'] == 252 and e['projected_source'] == 'mock'          # 0.7×240 + 0.3×280
+        assert 'Mock JAMB 240 and practice tests 280' in e['projected_detail']
+        assert recommend_courses(st, 1) is not None
+        # the Mock JAMB prediction itself and the stored records are unchanged
+        assert ei.projected_jamb(st, 1)['score'] == 240
+        assert JAMBResult.query.filter_by(student_id=st.id).count() == 0
+        assert MockJAMBResult.query.filter_by(student_id=st.id).count() == mock_rows
+
+        # a real JAMB result is used exactly as recorded, with no blend
+        db.session.add(JAMBResult(student_id=st.id, exam_year=2026, total_score=290)); db.session.commit()
+        e = course_eligibility(st, 1)
+        assert e['projected'] == 290 and e['projected_source'] == 'actual' and e['projected_detail'] == ''
+        assert [r.total_score for r in JAMBResult.query.filter_by(student_id=st.id)] == [290]
+        StudyAnswer.query.filter_by(student_id=st.id).delete(); db.session.commit()

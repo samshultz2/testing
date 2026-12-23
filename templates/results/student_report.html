@@ -445,9 +445,10 @@
             {% set _pct = (aspiration.get('projected') / aspiration.get('target') * 100)|round|int %}
             <div style="margin-top:.5rem;">
                 <div class="muted" style="display:flex;justify-content:space-between;font-size:.78rem;">
-                    <span>Projected JAMB {{ aspiration.get('projected') }} of target {{ aspiration.get('target') }}</span>
+                    <span>Projected JAMB {{ aspiration.get('projected') }} of target {{ aspiration.get('target') }}{% if aspiration.get('projected_source') and aspiration.get('projected_source') != 'actual' %} <span title="{{ aspiration.get('projected_detail') }}">({{ {'mock': 'Mock JAMB + practice' if aspiration.get('projected_detail') else 'Mock JAMB', 'study': 'practice tests'}.get(aspiration.get('projected_source'), '') }})</span>{% endif %}</span>
                     <span>{% if aspiration.get('gap') and aspiration.get('gap') > 0 %}{{ aspiration.get('gap') }} to go{% else %}Target met{% endif %}</span>
                 </div>
+                {% if aspiration.get('projected_detail') %}<div class="muted" style="font-size:.74rem;margin-top:.1rem;">{{ aspiration.get('projected_detail') }}</div>{% endif %}
                 <div style="height:8px;border-radius:5px;background:#00000012;overflow:hidden;margin-top:.25rem;">
                     <div style="height:100%;width:{{ [_pct, 100]|min }}%;background:{{ _e[0] }};"></div>
                 </div>

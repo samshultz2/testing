@@ -531,6 +531,7 @@ function Aspiration({ st, asp, scholarships, agg }: { st: any; asp: any; scholar
             <Text style={{ flex: 1, color: C.muted, fontSize: 13 }}>Projected JAMB {proj} of {target}</Text>
             <Text style={{ fontFamily: F.bold, color: C.ink, fontSize: 13 }}>{asp.gap > 0 ? `${asp.gap} to go` : 'Target met'}</Text>
           </View>
+          {asp.projected_detail ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 2 }}>{asp.projected_detail}</Text> : null}
           <View style={{ height: 9, backgroundColor: tbg('#eef2f7'), borderRadius: 99, overflow: 'hidden', marginTop: 4 }}>
             <View style={{ width: `${pct}%`, height: '100%', backgroundColor: tbg(col) }} />
           </View>

@@ -340,6 +340,7 @@ export function ExamReportScreen({ navigation, route }: any) {
                         <Text style={{ flex: 1, color: C.muted, fontSize: 12.5 }}>Projected JAMB {asp.projected} of target {asp.target}</Text>
                         <Text style={{ color: C.muted, fontSize: 12.5 }}>{asp.gap > 0 ? `${asp.gap} to go` : 'Target met'}</Text>
                       </View>
+                      {asp.projected_detail ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 2 }}>{asp.projected_detail}</Text> : null}
                       <View style={{ height: 9, backgroundColor: tbg('#eef2f7'), borderRadius: 99, marginTop: 5, overflow: 'hidden' }}>
                         <View style={{ width: `${pct}%`, height: '100%', backgroundColor: tbg(col), borderRadius: 99 }} />
                       </View>

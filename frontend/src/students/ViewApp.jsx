@@ -274,6 +274,7 @@ function AspirationCard({ s, asp, scholarships, agg }) {
               <span className="text-muted">Projected JAMB {proj} of target {target}</span>
               <strong>{asp.gap != null && asp.gap > 0 ? `${asp.gap} to go` : 'Target met'}</strong>
             </div>
+            {asp.projected_detail ? <div className="text-muted" style={{ fontSize: '.78rem', marginBottom: '.3rem' }}>{asp.projected_detail}</div> : null}
             <div style={{ height: 10, borderRadius: 6, background: 'var(--gray-200, #e5e7eb)', overflow: 'hidden' }}>
               <div style={{ width: pct + '%', height: '100%', background: st.bar, transition: 'width .4s' }} />
             </div>

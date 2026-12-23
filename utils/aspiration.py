@@ -14,6 +14,33 @@ ELIGIBILITY_STATUSES = ('ON_TRACK', 'CLOSE', 'OFF_TRACK', 'NO_DATA', 'NO_TARGET'
 _CLOSE_MARGIN = 30   # within this many JAMB points of target counts as "close"
 
 
+def _active_session_id():
+    try:
+        from utils.helpers import get_active_session
+        sess = get_active_session()
+        return sess.id if sess else None
+    except Exception:
+        return None
+
+
+def blended_jamb(student, session_id, jamb):
+    """The projected JAMB for the aspiration verdict: a real JAMB result as it
+    is; otherwise the same blend as the admission aggregate (Mock JAMB
+    prediction + practice tests and how practice has changed lately; see
+    admission_calc.jamb_score). Only a projection: nothing is saved, and the
+    real JAMB and Mock JAMB scores are never changed."""
+    if jamb and jamb.get('source') == 'actual':
+        return jamb
+    try:
+        from utils import admission_calc as ac
+        b = ac.jamb_score(student, session_id, _mock=jamb or {})
+    except Exception:
+        return jamb
+    if not b:
+        return jamb
+    return dict(jamb or {}, score=b['score'], source=b['source'], label=b['label'], detail=b.get('detail') or '')
+
+
 def course_eligibility(student, session_id=None, readiness=None):
     """Verdict on the student's PRIMARY chosen course. Returns a dict with
     ``status`` plus the target/projection, the score gap, subject-combo and
@@ -23,9 +50,11 @@ def course_eligibility(student, session_id=None, readiness=None):
     if course is None:
         return {'status': 'NO_TARGET'}
     from utils import exam_insights as ei
+    if session_id is None and readiness is None:
+        session_id = _active_session_id()
     r = readiness if readiness is not None else ei.admission_readiness(student, session_id)
     target = r.get('jamb_threshold') or getattr(student, 'jamb_target', None)
-    jamb = r.get('jamb')
+    jamb = blended_jamb(student, session_id, r.get('jamb'))
     waec = r.get('waec')
     base = {'status': None, 'target': target, 'course': course.name,
             'university': getattr(student, 'target_university_name', None),
@@ -74,6 +103,7 @@ def course_eligibility(student, session_id=None, readiness=None):
         status = 'OFF_TRACK'
 
     return {**base, 'status': status, 'projected': proj, 'gap': gap,
+            'projected_source': (jamb or {}).get('source'), 'projected_detail': (jamb or {}).get('detail') or '',
             'subject_ok': subject_ok, 'credits_ok': credits_ok, 'score_ok': score_ok,
             'missing_jamb': missing_jamb, 'missing_waec': missing_waec, 'reasons': reasons}
 
@@ -138,8 +168,10 @@ def recommend_courses(student, session_id=None, university=None, limit=8):
     subject fit then margin. Empty when there's no JAMB signal to project from."""
     from utils import exam_insights as ei
     from models import Course, effective_cutoff
+    if session_id is None:
+        session_id = _active_session_id()
     r = ei.admission_readiness(student, session_id)
-    jamb = r.get('jamb')
+    jamb = blended_jamb(student, session_id, r.get('jamb'))
     proj = jamb['score'] if jamb else None
     if proj is None:
         return []
