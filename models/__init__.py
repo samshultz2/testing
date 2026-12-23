@@ -28,7 +28,8 @@ from .models_finance import (FeeItem, FeeStructure, FeePayment, FeePaymentItem, 
 from .models_comms import MessageTemplate, Message, MessageRecipient, Announcement, Notification, RecipientGroup, AnnouncementAck, CommAttachment, NotificationPreference, PushSubscription
 from .models_school_exams import SchoolExamConfig, SchoolExamResult, SchoolExamCandidate
 from .models_insights import AtRiskSnapshot, ExamYearSnapshot  # noqa: E402
-from .models_university import University, Course, UniversityCourse, StudentScholarship, effective_cutoff
+from .models_university import (University, Course, UniversityCourse, StudentScholarship, effective_cutoff,
+                                AdmissionFormula, AdmissionCutoff)
 from .models_chat import Conversation, ConversationMember, ChatMessage
 from .models_hr import (Department, StaffMember, StaffEvent, LeaveRecord, PayrollRun, Payslip,
                         SalaryHistory, StaffAttendance, PayrollDeductionType,
@@ -71,7 +72,7 @@ from .models_challenges import StudyChallenge, StudyChallengeEntry
 
 __all__ = [
     'db', 'local_now', 'init_db', 'BackgroundJob', 'NotificationPreference', 'PushSubscription',
-    'University', 'Course', 'UniversityCourse', 'StudentScholarship', 'effective_cutoff',
+    'University', 'Course', 'UniversityCourse', 'AdmissionFormula', 'AdmissionCutoff', 'StudentScholarship', 'effective_cutoff',
     'Branch', 'Product', 'Sale', 'SaleItem', 'StockMovement',
     'Supplier', 'PurchaseOrder', 'PurchaseOrderItem', 'SupplierPayment', 'PromoCode',
     'StockAudit', 'StockAuditItem', 'FixedAsset', 'StockBatch', 'AssetLog', 'AssetStatusCount',

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_nav with context %}
+{% block title %}Admission targets — SSS3 - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<span>Admission targets</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.atc-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin-bottom:1rem}
+.atc-sum button{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:.8rem .9rem;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.atc-sum button[aria-pressed=true]{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 25%,transparent)}
+.atc-sum b{display:block;font-size:1.4rem}.atc-sum span{color:var(--text-muted);font-size:.8rem}
+.atc-tools{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem}
+.atc-tools input{border:1px solid var(--border-color);border-radius:10px;padding:.45rem .65rem;font:inherit;background:var(--bg-card);color:inherit;min-height:40px}
+.atc-pill{font-weight:700;font-size:.75rem;padding:.15rem .55rem;border-radius:999px}
+.p-safe{background:#dcfce7;color:#166534}.p-borderline{background:#fef3c7;color:#92400e}.p-risky{background:#fee2e2;color:#991b1b}
+table.atc td{vertical-align:top}
+.atc-why{color:#991b1b;font-size:.8rem;display:block;max-width:22rem;white-space:normal}
+@media print{.atc-tools,.atc-sum{display:none}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="rs bx">
+  {% call bx_head('fa-bullseye', 'Admission targets', 'SSS3 · 1st choice, with an expected PUT ME of 60%') %}
+    <button type="button" class="rs-btn ghost" id="atcPrint"><i class="fas fa-print" aria-hidden="true"></i><span class="rs-hide-sm">Print</span></button>
+  {% endcall %}
+  <div class="no-print">{{ mj_nav('targets') }}</div>
+  <div class="atc-sum" role="group" aria-label="Show">
+    <button type="button" data-f="risky" aria-pressed="false"><b>{{ counts.risky }}</b><span>Risky</span></button>
+    <button type="button" data-f="borderline" aria-pressed="false"><b>{{ counts.borderline }}</b><span>Borderline</span></button>
+    <button type="button" data-f="safe" aria-pressed="false"><b>{{ counts.safe }}</b><span>Safe</span></button>
+    <button type="button" data-f="none" aria-pressed="false"><b>{{ counts.none }}</b><span>No 1st choice recorded</span></button>
+  </div>
+  <div class="atc-tools"><input type="search" id="atcQ" placeholder="Find a student" aria-label="Find a student"></div>
+  <div class="rs-card" style="overflow:auto">
+  <table class="rs-table atc" id="atcT">
+    <thead><tr><th>Student</th><th>Class</th><th>1st choice</th><th>JAMB</th><th>Aggregate</th><th>Cut-off</th><th>PUT ME needed</th><th></th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr data-n="{{ r.name|lower }}" data-f="{{ r.label or ('none' if not r.choice else '') }}">
+      <td><b>{{ r.name }}</b></td><td>{{ r.class }}</td>
+      <td>{{ r.choice or '—' }}</td>
+      <td>{% if r.jamb %}{{ r.jamb.score }} <small class="rs-muted">{{ r.jamb.label }}</small>{% else %}—{% endif %}</td>
+      <td>{{ r.aggregate if r.aggregate is not none else '—' }}</td>
+      <td>{% if r.cutoff is not none %}{{ r.cutoff }}{% if r.estimated %} <small class="rs-muted">est.</small>{% endif %}{% else %}—{% endif %}</td>
+      <td>{% if r.choice and r.putme_weight %}{% if r.need_putme is none %}{% if r.aggregate is not none %}Out of reach{% else %}—{% endif %}{% elif r.need_putme == 0 %}Any pass{% else %}{{ r.need_putme }} / {{ r.putme_max }}{% endif %}{% elif r.choice %}No PUT ME{% else %}—{% endif %}</td>
+      <td>{% if r.label %}<span class="atc-pill p-{{ r.label }}">{{ r.label|capitalize }}</span>{% endif %}
+        {% for w in r.reasons or [] %}<span class="atc-why">{{ w }}</span>{% endfor %}</td>
+    </tr>
+    {% else %}<tr><td colspan="8" class="rs-muted">No SSS3 students.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="rs-muted" style="font-size:.85rem">Safe: {{ margin }} or more above the cut-off. Borderline: within {{ margin }}. Risky: further below, or below the institution’s lowest JAMB score or missing a required subject.
+    Formulas and cut-offs are set by the admin under Settings → Admissions data → Admission formulas.</p>
+</div>
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var q=document.getElementById('atcQ'),f='',rows=document.querySelectorAll('#atcT tbody tr[data-n]');
+  function draw(){var t=q.value.trim().toLowerCase();rows.forEach(function(r){r.hidden=(t&&r.dataset.n.indexOf(t)<0)||(f&&r.dataset.f!==f);});}
+  document.querySelectorAll('.atc-sum button').forEach(function(b){b.addEventListener('click',function(){f=f===b.dataset.f?'':b.dataset.f;
+    document.querySelectorAll('.atc-sum button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f===f);});draw();});});
+  q.addEventListener('input',draw);
+  document.getElementById('atcPrint').addEventListener('click',function(){window.print();});
+})();
+</script>
+{% endblock %}

@@ -1,3 +1,4 @@
+import { AdmissionTargetScreen } from './src/screens/AdmissionScreen';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -153,6 +154,7 @@ function Routes({ baseUrl, school, student }: { baseUrl: string; school: any; st
           <Stack.Screen name="NovelChapter" component={NovelChapterScreen} options={{ title: 'Chapter' }} />
           <Stack.Screen name="NovelMarks" component={NovelMarksScreen} options={{ title: 'My highlights' }} />
           <Stack.Screen name="NovelPeople" component={NovelPeopleScreen} options={{ title: "Who's who" }} />
+          <Stack.Screen name="AdmissionTarget" component={AdmissionTargetScreen} options={{ title: 'Admission target' }} />
           <Stack.Screen name="NovelWords" component={NovelWordsScreen} options={{ title: 'My words' }} />
           <Stack.Screen name="TopicNotes" component={TopicNotesScreen} options={({ route }: any) => ({ title: route.params?.topic || 'Notes' })} />
           <Stack.Screen name="MyReports" component={MyReportsScreen} options={{ title: 'Questions you reported' }} />

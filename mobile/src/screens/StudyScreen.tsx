@@ -150,6 +150,7 @@ export default function StudyScreen({ navigation }: any) {
           onPress={() => (d.paper_open ? go('PaperSit', { id: d.paper_open }) : go('PaperHome'))} />
         {d.sprint ? <Tile icon="flash" tint="violet" title="English sprint" sub="Synonyms, antonyms, lexis — quick-fire" onPress={() => go('Sprint')} /> : null}
         {d.novel ? <Tile icon="book" tint="sky" title="Novel" sub={d.novel.split(' — ')[0]} onPress={() => go('Novel')} /> : null}
+        <Tile icon="school" tint="cyan" title="Admission target" sub="PUT ME & aggregate" onPress={() => go('AdmissionTarget')} />
         <Tile icon="layers" tint="green" title="Flashcards" sub={d.cards?.due ? `${d.cards.due} due today` : 'A few minutes a day'} onPress={() => go('Cards')} />
         {d.leaderboard ? <Tile icon="trophy" tint="amber" title="Leaderboard" sub={d.leaderboard.me ? `You: #${d.leaderboard.me.rank} of ${d.leaderboard.size}` : 'This week in your class'} onPress={() => go('Leaderboard')} /> : null}
         {d.challenges ? <Tile icon="flash" tint="rose" title="Challenge a friend" sub={d.challenges.waiting ? `${d.challenges.waiting} waiting for you` : 'Same 10 questions — who wins?'} onPress={() => go('Challenges')} /> : null}

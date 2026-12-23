@@ -1,16 +1,23 @@
 {
- "id": "d6eb39a4-e3c7-8a2f-2836-cc52c2bc4ab5",
+ "id": "9e17d169-718c-5489-e358-617b84904795",
  "runtimeVersion": "3",
- "createdAt": "2026-12-23T16:24:01.000Z",
+ "createdAt": "2026-12-23T16:45:03.000Z",
  "appVersion": "1.6.0",
  "launchAsset": {
-  "path": "_expo/static/js/android/index-f7083261dc48f3cd5efe7549b7bb8c14.hbc",
-  "hash": "R7YQXQF_wthojJ1Lj6obd5U2QHsZk5uq1PsCudBcJXs",
-  "key": "a60c19eaf737fab6a7921dfdd712c7cb",
+  "path": "_expo/static/js/android/index-c32704ce843c89a3c9687a9b07cfec26.hbc",
+  "hash": "GVAgsHYXQoL_6Lb5hZ1IZ8mFVRocwXH9Tqd98O-_9H0",
+  "key": "c90b9ef86787363388df0e61bb4b39ed",
   "contentType": "application/javascript",
   "fileExtension": ".hbc"
  },
  "assets": [
+  {
+   "path": "assets/6148e7019854f3bde85b633cb88f3c25",
+   "hash": "nH-5BxpsKFgsa4RGjL_yx6ceArF-OjtFSKFZk40ikWs",
+   "key": "6148e7019854f3bde85b633cb88f3c25",
+   "contentType": "font/ttf",
+   "fileExtension": ".ttf"
+  },
   {
    "path": "assets/778ffc9fe8773a878e9c30a6304784de",
    "hash": "i2Gkx-9w3JJ1PwSUl2SC9m_UFQ7CPfx3KrZeEDc6-lU",
@@ -143,13 +150,6 @@
    "key": "286d67d3f74808a60a78d3ebf1a5fb57",
    "contentType": "image/png",
    "fileExtension": ".png"
-  },
-  {
-   "path": "assets/6148e7019854f3bde85b633cb88f3c25",
-   "hash": "nH-5BxpsKFgsa4RGjL_yx6ceArF-OjtFSKFZk40ikWs",
-   "key": "6148e7019854f3bde85b633cb88f3c25",
-   "contentType": "font/ttf",
-   "fileExtension": ".ttf"
   },
   {
    "path": "assets/74f9bb7405caec741a24db735b2c5733",

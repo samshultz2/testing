@@ -1,0 +1,145 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}My admission target{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.at-wrap{max-width:46rem;margin:0 auto}
+.at-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}.at-top h1{font-size:1.2rem;margin:0;flex:1}
+.at-box{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:.9rem 1rem;margin:.7rem 0}
+.at-in{display:grid;gap:.8rem}
+.at-in label{display:grid;gap:.25rem;font-weight:600;color:#334155;font-size:.9rem}
+.at-in .v{display:flex;justify-content:space-between}.at-in .v b{color:#0f172a}
+.at-in input[type=range]{width:100%;accent-color:#4f46e5;min-height:32px}
+.at-in small{color:#64748b;font-weight:500}
+.at-c{position:relative}
+.at-c h2{font-size:1.02rem;margin:0 0 .15rem;padding-right:6.5rem;color:#0f172a}
+.at-c .sub{color:#64748b;font-size:.82rem}
+.at-pill{position:absolute;top:.9rem;right:1rem;font-weight:800;font-size:.8rem;padding:.25rem .7rem;border-radius:999px}
+.p-safe{background:#dcfce7;color:#166534}.p-borderline{background:#fef3c7;color:#92400e}.p-risky{background:#fee2e2;color:#991b1b}
+.at-num{display:flex;gap:1.2rem;margin:.7rem 0 .4rem;flex-wrap:wrap}
+.at-num div{display:flex;flex-direction:column}.at-num b{font-size:1.6rem;color:#0f172a;line-height:1.1}.at-num span{font-size:.75rem;color:#64748b;font-weight:600}
+.at-bar{position:relative;height:12px;border-radius:999px;background:#eef2ff;margin:.5rem 0 .2rem;overflow:visible}
+.at-bar .f{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#6366f1}
+.at-bar .t{position:absolute;top:-4px;width:3px;height:20px;background:#0f172a;border-radius:2px}
+.at-need{margin:.6rem 0 0;padding:0;list-style:none}
+.at-need li{padding:.35rem 0;border-top:1px solid #f1f5f9;color:#1e293b;font-size:.92rem}
+.at-need li:first-child{border-top:0}
+.at-bad{background:#fef2f2;color:#991b1b;border-radius:10px;padding:.55rem .7rem;margin:.6rem 0 0;font-size:.88rem}
+.at-bad p{margin:.15rem 0}
+details.at-how{margin-top:.6rem;font-size:.86rem;color:#334155}
+details.at-how summary{cursor:pointer;font-weight:700;color:#4f46e5;min-height:32px;display:flex;align-items:center}
+.at-how table{width:100%;border-collapse:collapse;margin:.3rem 0}.at-how td{padding:.25rem 0;border-bottom:1px solid #f1f5f9}.at-how td:last-child{text-align:right}
+.at-warn{color:#92400e;font-size:.8rem;margin-top:.4rem}
+.at-try select{width:100%;min-height:44px;border:1.5px solid #e2e8f0;border-radius:12px;padding:0 .6rem;font:inherit;background:#fff;margin:.25rem 0 .5rem}
+.at-try button{min-height:44px;border:0;border-radius:12px;background:#4f46e5;color:#fff;font-weight:700;padding:0 1.1rem;font:inherit;font-weight:700}
+.at-muted{color:#64748b}
+</style>{% endblock %}
+{% block content %}
+{% set d = data %}
+<div class="at-wrap">
+  <div class="at-top">
+    <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to Study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+    <h1>My admission target</h1>
+  </div>
+
+  <div class="at-box at-in">
+    <label for="atJ"><span class="v">Your JAMB score <b id="atJv">{{ d.jamb_used or '—' }}</b></span>
+      <input type="range" id="atJ" min="0" max="400" step="1" value="{{ d.jamb_used or 200 }}">
+      <small>{% if d.jamb %}{{ d.jamb.label }}: {{ d.jamb.score }}. Move it to see “what if”.{% else %}No JAMB score yet: sit a Mock JAMB or answer more practice questions. Move it to try a score.{% endif %}</small></label>
+    <label for="atP"><span class="v">PUT ME score you expect <b id="atPv">{{ d.putme_pct }}%</b></span>
+      <input type="range" id="atP" min="0" max="100" step="1" value="{{ d.putme_pct }}">
+      <small>Used where the institution sets a PUT ME test.</small></label>
+    <small class="at-muted">O'level grades: {{ {'actual': 'your WAEC results', 'mock': 'your latest Mock WAEC'}.get(d.olevel_source, 'none yet') }}.</small>
+  </div>
+
+  {% macro card(t, head) %}
+  {% set f = t.formula %}
+  <div class="at-box at-c" data-t='{{ {"jw": f.jamb_weight, "pw": f.putme_weight, "pm": f.putme_max, "op": t.olevel.part, "min": f.min_jamb, "cut": (t.cutoff.aggregate if t.cutoff else None), "ok": t.eligible, "margin": d.margin}|tojson }}'>
+    <h2>{{ t.course }}</h2><div class="sub">{{ head }} · {{ t.university }}</div>
+    {% if t.cutoff %}<span class="at-pill p-{{ t.label or 'risky' }}" data-pill>{{ t.label_text or '' }}</span>{% endif %}
+    {% if t.cutoff %}
+    <div class="at-num">
+      <div><b data-agg>{{ t.aggregate if t.aggregate is not none else '—' }}</b><span>Your aggregate</span></div>
+      <div><b>{{ t.cutoff.aggregate }}</b><span>Cut-off{% if t.cutoff.estimated %} (estimated){% endif %}</span></div>
+    </div>
+    <div class="at-bar" aria-hidden="true"><span class="f" data-bar></span><span class="t" style="left:{{ t.cutoff.aggregate }}%"></span></div>
+    <ul class="at-need" data-need></ul>
+    {% else %}
+    <p class="at-muted">No cut-off for this course yet. Your aggregate: <b data-agg>{{ t.aggregate if t.aggregate is not none else '—' }}</b></p>
+    {% endif %}
+    {% if t.reasons %}<div class="at-bad">{% for r in t.reasons %}<p>⚠ {{ r }}</p>{% endfor %}</div>{% endif %}
+    <details class="at-how"><summary>How this is worked out</summary>
+      <p style="margin:.3rem 0">{{ f.summary }}{% if f.min_jamb %} · JAMB {{ f.min_jamb }} and above{% endif %}{% if f.session %} · {{ f.session }}{% endif %}</p>
+      <table>
+        <tr><td>JAMB (score ÷ 400 × {{ f.jamb_weight|round(1) }})</td><td data-pj>{{ t.parts.jamb if t.parts else '—' }}</td></tr>
+        {% if f.putme_weight %}<tr><td>PUT ME (score ÷ {{ f.putme_max }} × {{ f.putme_weight|round(1) }})</td><td data-pp>{{ t.parts.putme if t.parts else '—' }}</td></tr>{% endif %}
+        {% if f.olevel_weight %}<tr><td>O'level ({{ t.olevel.subjects|map(attribute='subject')|map('replace', ' Language', '')|join(', ') or 'no grades yet' }})</td><td>{{ t.olevel.part }}</td></tr>{% endif %}
+      </table>
+      {% if f.olevel_weight and t.olevel.subjects %}<p style="margin:.2rem 0">{% for s in t.olevel.subjects %}{{ s.subject }} {{ s.grade }} = {{ s.points|round(1) }}{{ ', ' if not loop.last }}{% endfor %}{% if f.sitting_bonus %} · +{{ f.sitting_bonus|round(1) }} for one sitting{% endif %}</p>{% endif %}
+      {% for tip in t.tips %}<p style="margin:.2rem 0">💡 {{ tip }}</p>{% endfor %}
+      {% if f.note %}<p style="margin:.2rem 0">{{ f.note }}</p>{% endif %}
+      {% if not f.set %}<p class="at-warn">Your school hasn’t set how this institution calculates its aggregate, so the common method (JAMB ÷ 8 + PUT ME ÷ 2) is used.</p>
+      {% elif not f.confirmed %}<p class="at-warn">This formula is not yet confirmed by your school. Check the institution’s admission notice.</p>{% endif %}
+      {% if t.cutoff and t.cutoff.estimated %}<p class="at-warn">The cut-off is estimated from the JAMB cut-off ({{ t.cutoff.jamb }}). Your school can enter the real one.</p>{% endif %}
+    </details>
+  </div>
+  {% endmacro %}
+
+  {% for t in d.choices %}{{ card(t, ['1st choice', '2nd choice'][loop.index0]) }}{% endfor %}
+  {% if not d.choices %}<div class="at-box at-muted">Your school hasn’t recorded your 1st and 2nd choice yet. Try any institution and course below, or ask your teacher to add your choices.</div>{% endif %}
+  {% if d.tried %}{{ card(d.tried, 'Trying') }}{% endif %}
+
+  <form class="at-box at-try" method="get">
+    <b>Try another institution or course</b>
+    <input type="hidden" name="putme" value="{{ d.putme_pct }}" data-keep="p">
+    <label class="at-muted" for="atU" style="display:block;margin-top:.4rem">Institution</label>
+    <select name="university_id" id="atU" required>
+      <option value="">Choose…</option>
+      {% for u in unis %}<option value="{{ u.id }}" {{ 'selected' if sel_u == u.id }}>{{ u.name }}{% if not u.formula %} (common method){% endif %}</option>{% endfor %}
+    </select>
+    <label class="at-muted" for="atCo">Course</label>
+    <select name="course_id" id="atCo" required>
+      <option value="">Choose…</option>
+      {% for c in courses %}<option value="{{ c.id }}" {{ 'selected' if sel_c == c.id }}>{{ c.name }}</option>{% endfor %}
+    </select>
+    <button>See my target</button>
+  </form>
+  <p class="at-muted" style="font-size:.8rem">Safe: {{ d.margin }} or more above the cut-off. Borderline: within {{ d.margin }}. Risky: further below, or something would stop you being considered. Cut-offs change every year, so aim above them.</p>
+</div>
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var J=document.getElementById('atJ'), P=document.getElementById('atP');
+  var hasJ={{ 'true' if d.jamb_used else 'false' }};
+  function r2(x){return Math.round(x*100)/100;}
+  function agg(t,j,p){return j/400*t.jw+(t.pw?p/100*t.pw:0)+t.op;}
+  function needP(t,j,goal){if(!t.pw)return undefined;var rest=goal-(j/400*t.jw+t.op);if(rest<=0)return 0;var n=Math.ceil(rest/t.pw*t.pm-1e-9);return n<=t.pm?n:null;}
+  function needJ(t,p,goal){var rest=goal-((t.pw?p/100*t.pw:0)+t.op);var n=Math.max(Math.ceil(rest/t.jw*400-1e-9),t.min||0,0);return n<=400?n:null;}
+  var L={safe:'Safe',borderline:'Borderline',risky:'Risky'};
+  function draw(){
+    var j=+J.value,p=+P.value;
+    document.getElementById('atJv').textContent=hasJ||J.dataset.moved?j:'—';
+    document.getElementById('atPv').textContent=p+'%';
+    document.querySelectorAll('[data-keep=p]').forEach(function(i){i.value=p;});
+    if(!hasJ&&!J.dataset.moved)return;
+    document.querySelectorAll('[data-t]').forEach(function(el){
+      var t=JSON.parse(el.getAttribute('data-t')),a=agg(t,j,p);
+      el.querySelector('[data-agg]').textContent=r2(a);
+      var pj=el.querySelector('[data-pj]'),pp=el.querySelector('[data-pp]');
+      if(pj)pj.textContent=r2(j/400*t.jw); if(pp)pp.textContent=r2(Math.round(p/100*t.pm)/t.pm*t.pw);
+      if(t.cut==null)return;
+      var lab=!t.ok?'risky':a>=t.cut+t.margin?'safe':a>=t.cut-t.margin?'borderline':'risky';
+      var pill=el.querySelector('[data-pill]');pill.className='at-pill p-'+lab;pill.textContent=L[lab];
+      el.querySelector('[data-bar]').style.width=Math.min(100,a)+'%';
+      var lines=[],np=needP(t,j,t.cut),sp=needP(t,j,t.cut+t.margin),nj=needJ(t,p,t.cut),sj=needJ(t,p,t.cut+t.margin);
+      if(np!==undefined){
+        if(np===0)lines.push('Your JAMB '+(hasJ?'score':'')+' already reaches the cut-off: just pass the PUT ME well.');
+        else if(np===null)lines.push('With JAMB '+j+', even full marks in PUT ME won’t reach the cut-off.');
+        else lines.push('You need about <b>'+np+'/'+t.pm+'</b> in PUT ME to reach the cut-off'+(sp!=null&&sp>np?', <b>'+sp+'</b> to be safe':'')+'.');
+      }
+      if(nj===null)lines.push('Even 400 in JAMB won’t reach it'+(t.pw?' with '+p+'% in PUT ME':'')+'.');
+      else lines.push('Aim for JAMB <b>'+nj+'+</b>'+(t.pw?' (with '+p+'% in PUT ME)':'')+(sj!=null&&sj>nj?', <b>'+sj+'+</b> to be safe':'')+'.');
+      el.querySelector('[data-need]').innerHTML=lines.map(function(x){return '<li>'+x+'</li>';}).join('');
+    });
+  }
+  J.addEventListener('input',function(){J.dataset.moved=1;draw();}); P.addEventListener('input',draw); draw();
+})();
+</script>
+{% endblock %}

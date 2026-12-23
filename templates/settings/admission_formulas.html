@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Admission formulas — {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('settings.index') }}">Settings</a> / <a href="{{ url_for('settings.admissions_data') }}">Admissions data</a> / <span>Admission formulas</span>{% endblock %}
+{% macro csrf() %}<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.af{max-width:1100px}
+.af-note{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:.85rem 1rem;margin-bottom:1rem;font-size:.9rem;line-height:1.55}
+.af-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.7rem;margin-bottom:1rem}
+.af-card{display:block;background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:.8rem .95rem;text-decoration:none;color:inherit}
+.af-card:hover,.af-card.on{border-color:var(--primary)}
+.af-card b{display:block}.af-card small{color:var(--text-muted);display:block;margin-top:.2rem}
+.af-pill{display:inline-block;font-size:.7rem;font-weight:700;padding:.12rem .5rem;border-radius:999px;margin-top:.4rem}
+.af-pill.ok{background:#ecfdf5;color:#047857}.af-pill.no{background:#fffbeb;color:#b45309}
+.af-form{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:1rem;margin-bottom:1rem}
+.af-form h2{font-size:1.05rem;margin:0 0 .6rem}
+.af-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;margin:.6rem 0}
+.af-row label{display:flex;flex-direction:column;gap:.25rem;font-size:.82rem;font-weight:600;color:var(--text-secondary)}
+.af-row input,.af-row select,.af-form textarea{height:38px;border:1.5px solid var(--border-color);border-radius:10px;padding:0 .6rem;font:inherit;background:var(--bg-card);color:var(--text-primary)}
+.af-form textarea{height:auto;min-height:3.2rem;width:100%;box-sizing:border-box;padding:.5rem .6rem}
+.af-pts{display:grid;grid-template-columns:repeat(6,minmax(60px,1fr));gap:.5rem}
+.af-pts label{font-size:.78rem}
+.af-sum{font-weight:700}.af-sum.bad{color:var(--danger)}
+.af-ex{font-size:.88rem;color:var(--text-secondary);background:var(--gray-50,#f8fafc);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
+.af-cut{display:grid;grid-template-columns:minmax(0,1fr) 90px 110px auto;gap:.5rem;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--border-light,var(--border-color))}
+.af-cut:last-child{border-bottom:0}
+.af-acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+@media (max-width:640px){.af-pts{grid-template-columns:repeat(3,1fr)}.af-cut{grid-template-columns:1fr 1fr}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="rs af">
+  <header class="rs-head">
+    <span class="rs-head-ic"><i class="fas fa-calculator" aria-hidden="true"></i></span>
+    <div class="rs-head-t"><h1>Admission formulas</h1><p>How each institution works out its admission aggregate, so students see the score they need.</p></div>
+  </header>
+  <div class="af-note">
+    Each part is <b>score ÷ its maximum × its weight</b>, and the weights add up to 100. For example, JAMB 50 + PUT ME 50 is “JAMB ÷ 8 + PUT ME ÷ 2”.
+    The ten starting formulas come from published admission guides, which often disagree, and universities change them from year to year.
+    <b>Check each one against the institution’s current admission notice, then tick “Checked”.</b>
+    Students see “not confirmed” until you do.
+  </div>
+
+  <div class="af-grid">
+    {% for d in formulas %}
+    <a class="af-card {{ 'on' if cur and cur.id == d.university_id }}" href="{{ url_for('settings.admission_formulas', u=d.university_id) }}">
+      <b>{{ d.university }}</b><small>{{ d.summary }}{% if d.min_jamb %} · JAMB {{ d.min_jamb }}+{% endif %}{% if d.session %} · {{ d.session }}{% endif %}</small>
+      <span class="af-pill {{ 'ok' if d.confirmed else 'no' }}">{{ 'Checked' if d.confirmed else 'Not confirmed' }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% if others %}
+  <form method="get" class="af-acts" style="margin:0 0 1rem">
+    <select name="u" aria-label="Add another institution" style="height:38px;border:1.5px solid var(--border-color);border-radius:10px;padding:0 .6rem;max-width:100%">
+      <option value="">Add another institution…</option>
+      {% for u in others %}<option value="{{ u.id }}">{{ u.name }}{% if u.abbreviation %} ({{ u.abbreviation }}){% endif %}</option>{% endfor %}
+    </select>
+    <button class="rs-btn ghost">Set its formula</button>
+  </form>
+  {% endif %}
+
+  {% if cur and edit %}
+  <form method="post" class="af-form" id="afForm">{{ csrf() }}
+    <input type="hidden" name="action" value="save"><input type="hidden" name="university_id" value="{{ cur.id }}"><input type="hidden" name="u" value="{{ cur.id }}">
+    <h2>{{ cur.name }}{% if not edit.set %} <small class="rs-muted">(no formula yet)</small>{% endif %}</h2>
+    <div class="af-row">
+      <label>JAMB weight (%)<input type="number" name="jamb_weight" step="0.5" min="0" max="100" value="{{ edit.jamb_weight|round(2) }}" required></label>
+      <label>PUT ME weight (%)<input type="number" name="putme_weight" step="0.5" min="0" max="100" value="{{ edit.putme_weight|round(2) }}"></label>
+      <label>PUT ME marked out of<input type="number" name="putme_max" min="1" max="1000" value="{{ edit.putme_max }}"></label>
+      <label>O'level weight (%)<input type="number" name="olevel_weight" step="0.5" min="0" max="100" value="{{ edit.olevel_weight|round(2) }}"></label>
+      <label>Lowest JAMB considered<input type="number" name="min_jamb" min="0" max="400" value="{{ edit.min_jamb }}"></label>
+    </div>
+    <p>Weights add up to <span class="af-sum" id="afSum"></span>. Set PUT ME to 0 if there is no PUT ME test, and O'level to 0 if grades aren’t scored.</p>
+    <fieldset style="border:0;padding:0;margin:.6rem 0" id="afOl">
+      <legend style="font-weight:700;font-size:.9rem;margin-bottom:.4rem">O'level points per grade (D7 and below score 0)</legend>
+      <div class="af-pts">{% for g in grades %}<label>{{ g }}<input type="number" name="pt_{{ g }}" step="0.1" min="0" max="100" value="{{ edit.points[g]|round(2) }}"></label>{% endfor %}</div>
+      <div class="af-row">
+        <label>Subjects counted<input type="number" name="olevel_count" min="1" max="9" value="{{ edit.olevel_count }}"></label>
+        <label>Bonus points for one sitting<input type="number" name="sitting_bonus" step="0.5" min="0" max="100" value="{{ edit.sitting_bonus|round(2) }}"></label>
+      </div>
+      <small class="rs-muted">English, Mathematics and the course’s required subjects are counted first, then the student’s best others.</small>
+    </fieldset>
+    <div class="af-ex" id="afEx"></div>
+    <div class="af-row">
+      <label>Session of the notice<input type="text" name="session" maxlength="20" placeholder="2025/2026" value="{{ edit.session or '' }}"></label>
+    </div>
+    <label style="font-size:.82rem;font-weight:600;color:var(--text-secondary)">Note for students (where it comes from, anything special)
+      <textarea name="note" maxlength="600">{{ edit.note or '' }}</textarea></label>
+    <label style="display:flex;gap:.5rem;align-items:center;margin-top:.6rem"><input type="checkbox" name="confirmed" value="1" {{ 'checked' if edit.confirmed }}> Checked against the institution’s current admission notice</label>
+    <div class="af-acts">
+      <button class="rs-btn"><i class="fas fa-check" aria-hidden="true"></i> Save formula</button>
+      {% if edit.set %}<button class="rs-btn ghost" form="afRemove">Remove formula</button>{% endif %}
+    </div>
+  </form>
+  {% if edit.set %}<form method="post" id="afRemove" data-confirm="Remove the formula for {{ cur.name }}?">{{ csrf() }}<input type="hidden" name="action" value="remove"><input type="hidden" name="u" value="{{ cur.id }}"></form>{% endif %}
+
+  <div class="af-form">
+    <h2>Course cut-offs at {{ cur.abbreviation or cur.name }} (aggregate out of 100)</h2>
+    <p class="rs-muted" style="margin-top:0">Enter the aggregate each course needed on the institution’s last admission list. Courses without one use an estimate from the JAMB cut-off, which students see marked “estimated”.
+      Within {{ margin }} points of the cut-off is “Borderline”; {{ margin }} or more above is “Safe”.</p>
+    {% for c in cutoffs %}
+    <div class="af-cut"><b>{{ c.course.name }}</b><span>{{ c.aggregate|round(2) }}</span><span class="rs-muted">{{ c.session or '' }}</span>
+      <form method="post">{{ csrf() }}<input type="hidden" name="action" value="cutoff_delete"><input type="hidden" name="u" value="{{ cur.id }}"><input type="hidden" name="id" value="{{ c.id }}"><button class="rs-btn sm ghost" aria-label="Remove the cut-off for {{ c.course.name }}">Remove</button></form></div>
+    {% endfor %}
+    <form method="post" class="af-cut">{{ csrf() }}<input type="hidden" name="action" value="cutoff"><input type="hidden" name="u" value="{{ cur.id }}">
+      <select name="course_id" aria-label="Course" required style="height:38px;border:1.5px solid var(--border-color);border-radius:10px;padding:0 .5rem;min-width:0">
+        <option value="">Course…</option>{% for c in courses %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+      </select>
+      <input type="number" name="aggregate" step="0.01" min="1" max="100" placeholder="e.g. 72.5" aria-label="Aggregate cut-off" required style="height:38px;border:1.5px solid var(--border-color);border-radius:10px;padding:0 .5rem;min-width:0">
+      <input type="text" name="session" maxlength="20" placeholder="2025/2026" aria-label="Session" style="height:38px;border:1.5px solid var(--border-color);border-radius:10px;padding:0 .5rem;min-width:0">
+      <button class="rs-btn sm">Save cut-off</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var f=document.getElementById('afForm'); if(!f)return;
+  function v(n){return parseFloat(f.elements[n].value)||0;}
+  function draw(){
+    var jw=v('jamb_weight'),pw=v('putme_weight'),ow=v('olevel_weight'),pm=v('putme_max')||100,sum=jw+pw+ow;
+    var s=document.getElementById('afSum'); s.textContent=(Math.round(sum*100)/100)+(Math.abs(sum-100)>0.01?' (must be 100)':''); s.className='af-sum'+(Math.abs(sum-100)>0.01?' bad':'');
+    document.getElementById('afOl').style.opacity=ow?1:.55;
+    var n=v('olevel_count')||5, pts=['A1','B2','B3','C4','C5','C6'].map(function(g){return v('pt_'+g);}), top=Math.max.apply(null,pts)*n, b=v('sitting_bonus');
+    var j=250/400*jw, p=pw?65/pm*pw:0, o=ow&&(top+b)>0?(pts[1]*n+b)/(top+b)*ow:0;
+    document.getElementById('afEx').innerHTML='Example: JAMB 250'+(pw?', PUT ME '+Math.round(.65*pm)+'/'+pm:'')+(ow?', five B2s in one sitting':'')+
+      ' → <b>'+(Math.round((j+(pw?Math.round(.65*pm)/pm*pw:0)+o)*100)/100)+'</b> out of 100.';
+  }
+  f.addEventListener('input',draw); draw();
+})();
+</script>
+{% endblock %}

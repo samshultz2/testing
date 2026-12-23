@@ -64,6 +64,7 @@ export function MockHubScreen({ navigation, route }: any) {
               kind === 'jamb' && { icon: 'school-outline', label: 'Topic mastery', onPress: () => navigation.navigate('MockMastery', { url: '/mock-jamb/mastery' }) },
               kind === 'jamb' && { icon: 'library-outline', label: 'Question bank', onPress: () => navigation.navigate('MockBank', { url: '/mock-jamb/bank' }) },
               kind === 'jamb' && { icon: 'book-outline', label: 'Recommended novels', onPress: () => navigation.navigate('MockNovels', { url: '/mock-jamb/novels' }) },
+              kind === 'jamb' && { icon: 'flag-outline', label: 'Admission targets', onPress: () => navigation.navigate('MockAdmissionTargets') },
               { icon: 'sparkles-outline', label: 'Predictions', onPress: () => navigation.navigate('ExamPredictions', { url: '/results/predictions' }) },
             ]} />} />
           <KindSwitch kind={kind} navigation={navigation} />

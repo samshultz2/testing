@@ -362,6 +362,75 @@ def _import_cutoffs(text, create_missing=False):
     return msg
 
 
+@settings_bp.route('/admission-formulas', methods=['GET', 'POST'])
+@central_admin_required
+def admission_formulas():
+    """How each institution calculates its admission aggregate (JAMB, PUT ME,
+    O'level), and each course's aggregate cut-off. Students see their target
+    from these."""
+    from models import db, University, Course, AdmissionFormula, AdmissionCutoff
+    from utils import admission_calc as ac
+    ac.ensure_presets()
+    uid = request.values.get('u', type=int)
+    if request.method == 'POST':
+        action = request.form.get('action')
+        if action == 'save':
+            f, err = ac.save_formula(request.form.get('university_id') or 0, request.form)
+            if err:
+                flash(err, 'warning')
+            else:
+                uid = f.university_id
+                log_action('update', f'Admission formula for {f.university.name}', target_type='admission_formula', target_id=f.id)
+                flash(f'Saved the formula for {f.university.name}.', 'success')
+        elif action == 'remove' and uid:
+            f = AdmissionFormula.query.filter_by(university_id=uid).first()
+            if f is not None:
+                db.session.delete(f)
+                db.session.commit()
+                flash('Formula removed. Students choosing this institution see the common 50/50 method.', 'success')
+            uid = None
+        elif action == 'cutoff' and uid:
+            try:
+                agg = float(request.form.get('aggregate') or '')
+                course = db.session.get(Course, request.form.get('course_id', type=int) or 0)
+                if course is None or not (0 < agg <= 100):
+                    raise ValueError
+            except ValueError:
+                flash('Choose a course and an aggregate between 1 and 100.', 'warning')
+            else:
+                row = AdmissionCutoff.query.filter_by(university_id=uid, course_id=course.id).first()
+                if row is None:
+                    row = AdmissionCutoff(university_id=uid, course_id=course.id, aggregate=agg)
+                    db.session.add(row)
+                row.aggregate = agg
+                row.session = (request.form.get('session') or '').strip()[:20] or None
+                db.session.commit()
+                flash(f'Cut-off for {course.name} saved.', 'success')
+        elif action == 'cutoff_delete' and uid:
+            row = db.session.get(AdmissionCutoff, request.form.get('id', type=int) or 0)
+            if row is not None and row.university_id == uid:
+                db.session.delete(row)
+                db.session.commit()
+                flash('Cut-off removed; the estimate is used again.', 'success')
+        return redirect(url_for('settings.admission_formulas', u=uid) if uid else url_for('settings.admission_formulas'))
+
+    formulas = [ac.formula_dict(f) for f in AdmissionFormula.query.all()]
+    formulas.sort(key=lambda d: d['university'])
+    have = {d['university_id'] for d in formulas}
+    others = [u for u in University.query.filter_by(is_active=True).order_by(University.name).all() if u.id not in have]
+    cur = edit = None
+    cutoffs, courses = [], []
+    if uid:
+        cur = db.session.get(University, uid)
+        if cur is not None:
+            edit = ac.formula_dict(ac.formula_for(cur), cur)
+            cutoffs = (AdmissionCutoff.query.filter_by(university_id=uid)
+                       .join(Course, Course.id == AdmissionCutoff.course_id).order_by(Course.name).all())
+            courses = Course.query.filter_by(is_active=True).order_by(Course.name).all()
+    return render_template('settings/admission_formulas.html', formulas=formulas, others=others, cur=cur,
+                           edit=edit, cutoffs=cutoffs, courses=courses, grades=ac.CREDITS, margin=ac.MARGIN)
+
+
 @settings_bp.route('/admissions', methods=['GET', 'POST'])
 @central_admin_required
 def admissions_data():

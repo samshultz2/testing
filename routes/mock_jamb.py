@@ -6256,6 +6256,32 @@ def novel_reading_class():
                            started=started, index_url=url_for('mock_jamb.novels_library'))
 
 
+@mock_jamb_bp.route('/admission-targets')
+@login_required
+def admission_targets():
+    """SSS3 students against their 1st choice: aggregate, cut-off, the PUT ME
+    score they need and Safe / Borderline / Risky (JSON with ?json=1)."""
+    from models import Student
+    from utils import admission_calc as ac
+    from utils.helpers import get_sss3_students
+    from routes.main import _viewer_student_scope, current_class_map
+    ac.ensure_presets()
+    ids = [s.id for s in get_sss3_students()]
+    sts = _viewer_student_scope(Student.query.filter(Student.id.in_(ids or [-1]))).all() if ids else []
+    sess = get_active_session()
+    rows = ac.class_rows(sts, sess.id if sess else None)
+    cls = current_class_map([s.id for s in sts])
+    order = {'risky': 0, 'borderline': 1, 'safe': 2}
+    for r in rows:
+        r['class'] = cls.get(r['id'], '')
+    rows.sort(key=lambda r: (order.get(r.get('label'), 3), r['name']))
+    counts = {k: sum(1 for r in rows if r.get('label') == k) for k in ('safe', 'borderline', 'risky')}
+    counts['none'] = sum(1 for r in rows if not r.get('choice'))
+    if request.args.get('json'):
+        return jsonify(students=rows, counts=counts, margin=ac.MARGIN)
+    return render_template('mock_jamb/admission_targets.html', rows=rows, counts=counts, margin=ac.MARGIN)
+
+
 @mock_jamb_bp.route('/novels/words/save', methods=['POST'])
 @login_required
 @csrf_protect
@@ -6720,6 +6746,27 @@ def study_novel_define():
         saved = any(x['word'].lower() == w for x in novel_reading.get(student.id, row.id)['words'])
         return jsonify(ok=True, meaning=res['meaning'], source=res['source'], note=res['note'],
                        pending=res['source'] == 'pending', saved=saved)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/admission')
+def study_admission():
+    """My admission target: the aggregate for each choice, the PUT ME and JAMB
+    scores needed, and Safe / Borderline / Risky (JSON with ?json=1)."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import admission_calc as ac
+        student = _study_student()
+        sess = get_active_session()
+        data = ac.page(student, request.args, sess.id if sess else None)
+        if request.args.get('json'):
+            return jsonify(data)
+        unis, courses = ac.options()
+        return render_template('mock_jamb/study_admission.html', student=student, data=data, unis=unis,
+                               courses=courses, sel_u=request.args.get('university_id', type=int),
+                               sel_c=request.args.get('course_id', type=int))
     return _inner()
 
 

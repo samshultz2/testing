@@ -149,3 +149,47 @@ def effective_cutoff(university, course):
     if row and row.jamb_cutoff:
         return min(int(row.jamb_cutoff), 400)
     return min(base + (university.cutoff_bump or 0), 400)
+
+
+class AdmissionFormula(db.Model):
+    """How one institution turns JAMB, PUT ME and O'level into its admission
+    aggregate (out of 100), set by the admin from the institution's notice.
+    Each part is "score ÷ its maximum × its weight"; weights add up to 100.
+    O'level: the points of the best ``olevel_count`` relevant subjects
+    (English, Maths and the course's subjects first) ÷ the most possible × weight,
+    plus ``sitting_bonus`` points (before weighting) when all came from one sitting."""
+    __tablename__ = 'admission_formulas'
+
+    id = db.Column(db.Integer, primary_key=True)
+    university_id = db.Column(db.Integer, db.ForeignKey('universities.id'), nullable=False, unique=True)
+    jamb_weight = db.Column(db.Float, default=50)
+    putme_weight = db.Column(db.Float, default=50)
+    putme_max = db.Column(db.Integer, default=100)
+    olevel_weight = db.Column(db.Float, default=0)
+    olevel_points = db.Column(db.Text)              # JSON {"A1": 4, ...}
+    olevel_count = db.Column(db.Integer, default=5)
+    sitting_bonus = db.Column(db.Float, default=0)   # added to the O'level points total (one sitting)
+    min_jamb = db.Column(db.Integer, default=150)
+    session = db.Column(db.String(20))               # e.g. 2025/2026, the notice it came from
+    note = db.Column(db.Text)
+    confirmed = db.Column(db.Boolean, default=False)  # the admin checked it against the notice
+    updated_at = db.Column(db.DateTime, default=local_now, onupdate=local_now)
+
+    university = db.relationship('University')
+
+
+class AdmissionCutoff(db.Model):
+    """The aggregate (out of 100) a course needed at an institution, from its
+    last admission list. Without one, an estimate from the JAMB cut-off is used."""
+    __tablename__ = 'admission_cutoffs'
+
+    id = db.Column(db.Integer, primary_key=True)
+    university_id = db.Column(db.Integer, db.ForeignKey('universities.id'), nullable=False, index=True)
+    course_id = db.Column(db.Integer, db.ForeignKey('courses.id'), nullable=False)
+    aggregate = db.Column(db.Float, nullable=False)
+    session = db.Column(db.String(20))
+    created_at = db.Column(db.DateTime, default=local_now)
+
+    __table_args__ = (db.UniqueConstraint('university_id', 'course_id', name='uq_admission_cutoff'),)
+
+    course = db.relationship('Course')

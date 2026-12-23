@@ -2024,6 +2024,56 @@ export function MockNovelReadingScreen({ navigation }: any) {
   );
 }
 
+/** SSS3 students against their 1st choice: aggregate, cut-off, PUT ME needed. */
+export function MockAdmissionTargetsScreen({ navigation }: any) {
+  const p = useSite(M + '/admission-targets');
+  useRefocus(navigation, p.refresh);
+  const [show, setShow] = useState('');
+  const [q, setQ] = useState('');
+  const d = p.data;
+  const TINTS: Record<string, [string, any]> = { safe: ['Safe', 'green'], borderline: ['Borderline', 'amber'], risky: ['Risky', 'rose'] };
+  return (
+    <PageView p={p}>{() => {
+      const rows: any[] = d.rows || [];
+      const c = d.counts || {};
+      const list = rows.filter((r) => (!q || r.name.toLowerCase().includes(q.toLowerCase()))
+        && (!show || (show === 'none' ? !r.choice : r.label === show)));
+      return (
+        <>
+          <Head title="Admission targets" sub="SSS3 · 1st choice, with an expected PUT ME of 60%" />
+          <StatStrip items={[[c.risky || 0, 'Risky'], [c.borderline || 0, 'Borderline'], [c.safe || 0, 'Safe'], [c.none || 0, 'No choice']]} />
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginVertical: 12 }}>
+            {[['', 'Everyone'], ['risky', 'Risky'], ['borderline', 'Borderline'], ['safe', 'Safe'], ['none', 'No choice']].map(([k, label]) => (
+              <Pressable key={k} onPress={() => setShow(k)} style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: show === k ? C.brand : C.soft }}>
+                <Text style={{ color: show === k ? '#fff' : C.ink, fontWeight: '600', fontSize: 13 }}>{label}</Text>
+              </Pressable>
+            ))}
+          </View>
+          {rows.length > 8 ? <Field label="Find a student" icon="search" value={q} onChangeText={setQ} /> : null}
+          {list.map((r) => (
+            <View key={r.id} style={[s.card, { paddingVertical: 12 }]}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Text style={{ flex: 1, fontFamily: F.headSemi, color: C.ink, fontSize: 15.5 }}>{r.name}</Text>
+                {r.label ? <Badge text={TINTS[r.label][0]} tint={TINTS[r.label][1]} /> : null}
+              </View>
+              <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 2 }}>{r.class}{r.choice ? ` · ${r.choice}` : ' · no 1st choice recorded'}</Text>
+              {r.choice ? (
+                <Text style={{ color: C.ink, fontSize: 13, marginTop: 6 }}>
+                  {r.jamb ? `JAMB ${r.jamb.score} (${r.jamb.label})` : 'No JAMB score yet'}
+                  {r.aggregate != null ? ` · aggregate ${r.aggregate}` : ''}{r.cutoff != null ? ` of ${r.cutoff}${r.estimated ? ' (est.)' : ''}` : ''}
+                  {r.putme_weight ? (r.need_putme == null ? (r.aggregate != null ? ' · PUT ME: out of reach' : '') : r.need_putme === 0 ? ' · PUT ME: any pass' : ` · PUT ME needed ${r.need_putme}/${r.putme_max}`) : ' · no PUT ME'}
+                </Text>
+              ) : null}
+              {(r.reasons || []).map((w: string) => <Text key={w} style={{ color: C.bad, fontSize: 12.5, marginTop: 4 }}>{w}</Text>)}
+            </View>
+          ))}
+          {!list.length ? <Text style={{ color: C.muted }}>No students to show.</Text> : null}
+        </>
+      );
+    }}</PageView>
+  );
+}
+
 /** JAMB's recommended novels. */
 export function MockNovelsScreen({ navigation, route }: any) {
   const p = useSite(route.params?.url || M + '/novels');

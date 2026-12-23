@@ -462,7 +462,7 @@ TEMPLATE_DATA = {
     # the Mock JAMB question bank and its tools
     'mock_jamb.bank', 'mock_jamb.bank_syllabus', 'mock_jamb.bank_uncoded', 'mock_jamb.bank_analytics',
     'mock_jamb.bank_needs_images', 'mock_jamb.bank_reports', 'mock_jamb.bank_edit_question',
-    'mock_jamb.novels_library', 'mock_jamb.novel_manage', 'mock_jamb.novel_chapter_edit', 'mock_jamb.novel_reading_class',
+    'mock_jamb.novels_library', 'mock_jamb.novel_manage', 'mock_jamb.novel_chapter_edit', 'mock_jamb.admission_targets', 'mock_jamb.novel_reading_class',
     'mock_jamb.novel_chapter_new', 'mock_jamb.novel_questions_add',
     'mock_waec.index', 'mock_waec.view_exam', 'mock_waec.broadsheet', 'mock_waec.analytics',
     'mock_waec.subject_analysis', 'mock_waec.deep', 'mock_waec.trends', 'mock_waec.validation',
