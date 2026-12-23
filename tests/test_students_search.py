@@ -78,3 +78,25 @@ def test_applied_echoes_new_filters(app):
     j = c.get('/api/students?house=Falcon&boarding=Boarding').get_json()
     assert j['applied']['house'] == 'Falcon'
     assert j['applied']['boarding'] == 'Boarding'
+
+
+def test_rows_from_a_position_match_the_pages(app):
+    """offset= returns the same rows, in the same order, as the page-by-page
+    list (the staff app's A-Z jump fetches the stretch it needs this way)."""
+    c = _admin(app)
+    ids = [_mk(app, student_id='ZZ_OFF_%02d' % i, surname='ZzOffset%02d' % i) for i in range(12)]
+    try:
+        base = '/api/students?search=ZzOffset&sort=surname&order=asc'
+        paged = []
+        for p in (1, 2, 3):
+            paged += [x['id'] for x in c.get(base + '&per_page=5&page=%d' % p).get_json()['students']]
+        assert len(paged) == 12
+        j = c.get(base + '&offset=3&per_page=6').get_json()
+        assert [x['id'] for x in j['students']] == paged[3:9]
+        assert j['total'] == 12 and j['has_next'] and j['has_prev']
+        j = c.get(base + '&offset=9&per_page=6').get_json()
+        assert [x['id'] for x in j['students']] == paged[9:] and not j['has_next']
+    finally:
+        with app.app_context():
+            Student.query.filter(Student.id.in_(ids)).delete(synchronize_session=False)
+            db.session.commit()

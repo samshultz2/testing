@@ -1983,7 +1983,17 @@ def _students_payload():
     (embedded for instant render) and /api/students (filter/page changes)."""
     page = request.args.get('page', 1, type=int)
     per_page = min(request.args.get('per_page', 20, type=int) or 20, 100)
-    pg = _students_query().paginate(page=page, per_page=per_page, error_out=False)
+    offset = request.args.get('offset', type=int)
+    if offset is not None and offset >= 0:
+        # rows from a position (the app's A-Z jump fetches just the stretch it needs)
+        from types import SimpleNamespace
+        q = _students_query()
+        total = q.order_by(None).count()
+        items = q.offset(offset).limit(per_page).all()
+        pg = SimpleNamespace(items=items, total=total, page=0, pages=max(1, -(-total // per_page)),
+                             has_next=offset + len(items) < total, has_prev=offset > 0)
+    else:
+        pg = _students_query().paginate(page=page, per_page=per_page, error_out=False)
     class_map = _page_class_map(pg.items)
     # Batch the passport-photo lookup for this page (one query, not an N+1 of
     # has_photo() per row) so the list can show avatars.

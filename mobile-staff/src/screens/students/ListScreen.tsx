@@ -105,6 +105,19 @@ export default function StudentsListScreen({ navigation, route }: any) {
     }
   }, []);
   useEffect(() => { load(query, 1); }, [query, load]);
+  // Rows [from, to) in a few big requests (100 at a time, 4 at once) rather than
+  // one 30-row page each: the A-Z jump and the quiet refresh can need hundreds.
+  const fetchRange = async (q: Q, from: number, to: number) => {
+    const starts: number[] = [];
+    for (let o = from; o < to; o += 100) starts.push(o);
+    const out: any[] = new Array(starts.length);
+    for (let k = 0; k < starts.length; k += 4) {
+      const part = await Promise.all(starts.slice(k, k + 4).map((o) =>
+        api.site('/api/students', { ...params(q, 1), page: undefined, offset: o, per_page: Math.min(100, to - o) })));
+      part.forEach((r, j) => { out[k + j] = r; });
+    }
+    return { students: out.flatMap((r) => r.students || []), hasNext: out.length ? !!out[out.length - 1].has_next : undefined };
+  };
   // Typing settles for half a second before the list reloads.
   useEffect(() => {
     const t = setTimeout(() => afterTouch(() => setQuery((q) => (q.search === text.trim() ? q : { ...q, search: text.trim() }))), 450);
@@ -117,7 +130,9 @@ export default function StudentsListScreen({ navigation, route }: any) {
     const n = ++seq.current;
     const pages = Math.max(1, pageRef.current);
     try {
-      const rs: any[] = await Promise.all(Array.from({ length: pages }, (_, i) => api.site('/api/students', params(q, i + 1))));
+      const first: any = await api.site('/api/students', params(q, 1));
+      const rest = pages > 1 ? await fetchRange(q, PER_PAGE, pages * PER_PAGE) : null;
+      const rs: any[] = [first, ...(rest ? [{ students: rest.students, has_next: rest.hasNext }] : [])];
       if (n !== seq.current) return;
       if (touching()) await untilUntouched();
       if (n !== seq.current) return;
@@ -291,28 +306,43 @@ export default function StudentsListScreen({ navigation, route }: any) {
   // jump straight there (no animation): animating made the list crawl through every letter on the way
   const retries = useRef(0);
   const scrollTo = (i: number) => listRef.current?.scrollToIndex({ index: i, animated: false, viewPosition: 0 });
+  // Scroll only once the list has the rows (scrolling past its end throws and blanks the screen).
+  const pending = useRef<number | null>(null);
+  useEffect(() => {
+    const i = pending.current;
+    if (i == null || i >= rows.length) return;
+    pending.current = null; retries.current = 0;
+    requestAnimationFrame(() => { try { scrollTo(i); } catch { /* list not ready */ } });
+  }, [rows]); // eslint-disable-line react-hooks/exhaustive-deps
   const jump = async (L: string) => {
+    if (jumping) return;                       // one jump at a time
     haptic.tap();
-    let list = rows;
-    let i = list.findIndex((x) => letterOf(x) === L);
+    let i = rows.findIndex((x) => letterOf(x) === L);
     if (i < 0 && d?.has_next && letters) {
-      // load the pages up to where that letter starts (from the counts)
+      // fetch the rows up to where that letter starts (from the counts), plus a screenful
       let before = 0;
       for (const k of rail) { if (k === L) break; before += letters[k] || 0; }
-      const need = Math.min(Math.floor(before / PER_PAGE) + 1, page + 15);
+      const need = Math.floor(before / PER_PAGE) + 1;      // whole pages, so "load more" carries on from there
       if (need > page) {
         setJumping(L);
+        const q = query, from = rows.length;
         try {
-          const rs: any[] = await Promise.all(Array.from({ length: need - page }, (_, k) => api.site('/api/students', params(query, page + 1 + k))));
-          const seen = new Set(list.map((x) => x.id)); const add: any[] = [];
-          rs.forEach((r) => (r.students || []).forEach((x: any) => { if (!seen.has(x.id)) { seen.add(x.id); add.push(x); } }));
-          list = [...list, ...add];
-          setRows(list); setPage(need); setD((o: any) => ({ ...o, has_next: rs[rs.length - 1].has_next }));
+          const r = await fetchRange(q, from, need * PER_PAGE);
+          if (q !== qRef.current) return;                     // filters changed meanwhile
+          let list: any[] = [];
+          setRows((old) => {
+            const seen = new Set(old.map((x) => x.id));
+            list = [...old, ...r.students.filter((x: any) => !seen.has(x.id))];
+            i = list.findIndex((x) => letterOf(x) === L);
+            pending.current = i >= 0 ? i : null;
+            return list;
+          });
+          setPage(need); setD((o: any) => ({ ...o, has_next: r.hasNext ?? o?.has_next }));
         } catch { /* stay put */ } finally { setJumping(''); }
-        i = list.findIndex((x) => letterOf(x) === L);
+        return;
       }
     }
-    if (i >= 0) { retries.current = 0; setTimeout(() => scrollTo(i), list === rows ? 30 : 150); }
+    if (i >= 0) { retries.current = 0; try { scrollTo(i); } catch { /* list not ready */ } }
   };
 
   // Every row has a fixed height (from its data), so the list knows exactly where
@@ -419,11 +449,11 @@ export default function StudentsListScreen({ navigation, route }: any) {
         onScrollToIndexFailed={(info) => {
           // not laid out yet: land near it by the average row height, then settle exactly
           listRef.current?.scrollToOffset({ offset: headH.current + info.averageItemLength * info.index, animated: false });
-          if (retries.current++ < 4) setTimeout(() => scrollTo(info.index), 50);
+          if (retries.current++ < 4) setTimeout(() => { try { if (info.index < rows.length) scrollTo(info.index); } catch { /* gave up */ } }, 50);
         }}
         keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ paddingBottom: selecting ? 120 : 100 }}
         refreshControl={<RefreshControl refreshing={loading && !!d} onRefresh={() => load(query, 1)} colors={[C.brand]} tintColor={C.brand} />}
-        onEndReachedThreshold={0.4} onEndReached={() => { if (d?.has_next && !more && !loading) load(query, page + 1); }}
+        onEndReachedThreshold={0.4} onEndReached={() => { if (d?.has_next && !more && !loading && !jumping) load(query, page + 1); }}
         ListEmptyComponent={!loading ? (
           <View style={[s.card, { marginHorizontal: 16, alignItems: 'center', paddingVertical: 30 }]}>
             <Icon name={hasFilters ? 'search-outline' : 'people-outline'} size={34} color={C.faint} />

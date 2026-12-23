@@ -325,3 +325,20 @@ def test_ai_never_explains_the_set_novel_or_guesses_a_text(app, four, monkeypatc
     with app.app_context():
         assert db.session.get(MockJAMBQuestion, nov).explanation is None
         assert db.session.get(MockJAMBQuestion, other).explanation is None   # nothing saved
+
+
+def test_study_home_shows_a_fixed_report(app, four):
+    """The 'question you reported was fixed' note renders (it once crashed the page)."""
+    from utils import study_work
+    c, sids, stid = four
+    with app.app_context():
+        q = MockJAMBQuestion.query.filter_by(subject_id=sids[1]).first()
+        db.session.add(QuestionReport(question_id=q.id, student_id=stid, reason='wrong_answer', status='open'))
+        db.session.commit()
+        study_work.resolve_reports(q.id, 'fixed')
+        db.session.commit()
+        text = q.question_text
+    r = c.get('/exam/mock-jamb/study')
+    assert r.status_code == 200
+    page = r.get_data(as_text=True)
+    assert 'you reported was fixed' in page and text in page
