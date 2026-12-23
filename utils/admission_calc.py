@@ -12,7 +12,7 @@ of 400. The aggregate is shown on the institution's own scale, and cut-offs are
 entered on that scale.
 
 The admin sets each institution's formula (Settings → Admission formulas) from
-its admission notice. Ten starting points come from published admission
+its admission notice. Twelve starting points come from published admission
 guides (which disagree, and formulas change from year to year), so each starts
 "not confirmed" until the admin checks it.
 
@@ -41,6 +41,7 @@ STD_POINTS = {'A1': 6, 'B2': 5, 'B3': 4, 'C4': 3, 'C5': 2, 'C6': 1}
 UNILAG_POINTS = {'A1': 4, 'B2': 3.6, 'B3': 3.2, 'C4': 2.8, 'C5': 2.4, 'C6': 2}
 UNN_POINTS = {'A1': 90, 'B2': 80, 'B3': 70, 'C4': 60, 'C5': 50, 'C6': 40}
 UNIZIK_POINTS = {'A1': 90, 'B2': 80, 'B3': 70, 'C4': 60, 'C5': 55, 'C6': 50}
+LASU_POINTS = {'A1': 10, 'B2': 9, 'B3': 8, 'C4': 7, 'C5': 6, 'C6': 5}
 
 _NO_OL = dict(olevel_mult=0, olevel_points=STD_POINTS, olevel_count=5, olevel_rule='course', sitting_bonus=0)
 _50_50 = dict(jamb_mult=1 / 8, putme_mult=1 / 2, putme_max=100, **_NO_OL)
@@ -78,6 +79,14 @@ PRESETS = {
     'UI': dict(_50_50, min_jamb=200, session='2025/2026',
                note="JAMB ÷ 8 + PUTME ÷ 2, out of 100 (e.g. JAMB 287 + PUTME 75 = 73.375). O'level is required "
                     'but not scored.'),
+    'LASU': dict(jamb_mult=1 / 8, putme_mult=0, putme_max=100, olevel_mult=1, olevel_points=LASU_POINTS,
+                 olevel_count=5, olevel_rule='course', sitting_bonus=0, min_jamb=195, session='2025/2026',
+                 note="Screening by JAMB and O'level, no written PUTME: JAMB ÷ 8 (50) + O'level points (50), "
+                      "out of 100. O'level: 5 subjects for the course, A1=10, B2=9, B3=8, C4=7, C5=6, C6=5. "
+                      'Some guides use JAMB × 0.15 instead. Guides give 190–195 as the lowest JAMB.'),
+    'UNIABUJA': dict(_50_50, min_jamb=180, session='2025/2026',
+                     note='JAMB ÷ 8 + screening score ÷ 2, out of 100, the method most guides give. Guides disagree: '
+                          "some say 2025 screening was online with JAMB 70% + O'level 30% and no written test."),
     'IUO': dict(_JAMB_ONLY, min_jamb=160, session='2025/2026',
                 note="No published formula: screening reviews your uploaded JAMB and O'level results, so JAMB "
                      '÷ 4 (out of 100) is used. Guides give 150–180 as the lowest JAMB; Medicine and Law ask 200.'),

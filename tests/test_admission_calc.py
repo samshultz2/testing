@@ -130,6 +130,11 @@ def test_private_and_jamb_only_institutions(app, aspirant):
         for abbr, name in (('BIU', 'Benson Idahosa University'), ('IUO', 'Igbinedion University, Okada')):
             t = ac.target(st, _uni(abbr, name), med)
             assert t['formula']['text'] == 'JAMB ÷ 4' and t['aggregate'] == 70.0 and t['need_putme'] is None
+        # LASU: JAMB ÷ 8 + O'level points (5 subjects for the course, A1=10 … C6=5)
+        t = ac.target(st, _uni('LASU', 'Lagos State University'), med)
+        assert t['olevel']['points'] == 9 + 10 + 8 + 7 + 9 and t['aggregate'] == 35 + 43 and t['scale'] == 100
+        t = ac.target(st, _uni('UNIABUJA', 'University of Abuja'), med, putme=70)
+        assert t['formula']['text'] == 'JAMB ÷ 8 + PUTME ÷ 2' and t['aggregate'] == 70.0
         assert ac.parse_num('÷ 8') == 0.125 and ac.parse_num('1/8') == 0.125 and ac.parse_num('0.9') == 0.9
         assert ac.mult_input(0.125) == '÷ 8' and ac.mult_input(0.3) == '0.3' and ac.mult_input(0) == '0'
 
