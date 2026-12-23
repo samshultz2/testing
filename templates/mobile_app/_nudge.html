@@ -1,7 +1,8 @@
 {# A gentle invitation to get the student app, for students using the website
    on an Android phone who haven't used the app lately (routes/mobile_app.py
-   app_nudge). Shown at most once every 3 days; each "Not now" waits longer
-   (1, 2, then 4 weeks); after "Get the app" it stays away for 30 days. Never on
+   app_nudge). Shown at most once every 3 days; each "Not now" waits a little
+   longer (3 days, then 5, then a week at most); after "Get the app" it stays
+   away for 30 days. Never on
    exam or practice screens (those pages empty the app_nudge block). #}
 {% set _n = app_nudge() if app_nudge is defined else None %}
 {% if _n %}
@@ -38,7 +39,7 @@
   function hide(){ el.classList.remove('on'); setTimeout(function(){ el.hidden=true; }, 400); }
   document.getElementById('appNudgeX').addEventListener('click', function(){
     st.n=(st.n||0)+1;
-    st.next=Date.now()+Math.min(28, 7*Math.pow(2, st.n-1))*DAY;   // 1, 2, then 4 weeks
+    st.next=Date.now()+([3, 5][st.n-1] || 7)*DAY;     // 3 days, then 5, then a week
     save(); hide();
   });
   document.getElementById('appNudgeGo').addEventListener('click', function(){
