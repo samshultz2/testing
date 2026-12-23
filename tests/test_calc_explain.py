@@ -43,8 +43,12 @@ PART = {'name': 'Equation of motion', 'formula': 'v = u + at',
 
 
 def _reply(kind):
-    if kind == 'notcalc':
-        return {'calculation': False, 'reached': True, 'parts': []}
+    if kind == 'notcalc':          # not a calculation: the other layout
+        return {'calculation': False, 'reached': True, 'parts': [], 'kind': 'concept',
+                'idea': 'Speed is distance covered per unit time.',
+                'reasons': ['The question asks for a definition, not a working.'],
+                'others': [{'option': '8 m/s', 'why': 'is only the change in speed.'}],
+                'remember': '', 'answer_text': '13 m/s', 'mistake': ''}
     if kind == 'differ':          # can't reach the marked answer
         return {'calculation': True, 'reached': False, 'parts': []}
     r = {'calculation': True, 'reached': True, 'parts': [PART], 'answer_text': '13 m/s',
@@ -137,36 +141,35 @@ def test_unreported_not_unsure_questions_are_sent_with_their_answer(app, monkeyp
         get = lambda k: db.session.get(MockJAMBQuestion, rows[k])
         for k in ('calc', 'teacher', 'unchecked'):
             assert calc_explain.MARK in get(k).explanation and get(k).explanation_source == 'ai'
-        assert get('notcalc').explanation is None
-        assert rows['notcalc'] in calc_explain.not_calc_ids(sid)
+        nc = get('notcalc').explanation          # not a calculation: written in the other layout
+        assert nc.startswith('[b]Key idea:[/b] Speed is distance') and '[b]Why the others are wrong:[/b]' in nc
+        assert calc_explain.MARK not in nc
         d = get('differ')
         assert d.explanation is None and d.ai_answer_check == 'kept' and d.correct_option == 'A'
         assert QuestionReport.query.filter_by(question_id=rows['differ']).count() == 0
         assert get('letter').explanation is None          # named an option letter: not written
         st = calc_explain.state(sid)
-        assert st['stage'] == 'done' and (st['rewritten'], st['not_calc'], st['unreached'], st['left']) == (3, 1, 1, 1)
+        assert st['stage'] == 'done' and (st['rewritten'], st['concept'], st['unreached'], st['left']) == (4, 1, 1, 1)
         # the incomplete one (option letter in it) was sent once more, alone
         assert len(b.made) == 2 and [int(r['custom_id'][1:]) for r in b.made[1]] == [rows['letter']]
         # couldn't reach the answer: remembered, not counted as waiting
         assert calc_explain.unreached_ids(sid) == {rows['differ']}
-        # a second run sends nothing already done, reported or found not a calculation
+        # a second run sends nothing already done (either layout) or reported
         assert set(calc_explain.eligible_ids(sid)) == {rows['letter']}
         assert set(calc_explain.eligible_ids(sid, redo=True)) == {rows[k] for k in ('calc', 'teacher', 'notcalc', 'differ', 'letter', 'unchecked')}
 
 
 def test_non_calculation_subjects_and_bank_page(app, monkeypatch):
+    # every subject has it now: calculations get one layout, the rest the other
     sid, _ = _seed(app, name='Biology')
     psid, _ = _seed(app, name='Further Mathematics')
     _setup(monkeypatch, {})
     c = _admin(app)
-    j = c.post('/mock-jamb/bank/calc-explain', data={'subject_id': sid, '_csrf_token': _csrf(c)}).get_json()
-    assert not j['ok'] and 'Physics' in j['error']
-    assert c.get(f'/mock-jamb/bank/calc-explain/status?subject_id={sid}').get_json() == {'ok': False}
-    s = c.get(f'/mock-jamb/bank/calc-explain/status?subject_id={psid}').get_json()
-    assert s['ok'] and s['pending'] == 6
-    page = c.get(f'/mock-jamb/bank?subject_id={psid}').get_data(as_text=True)
-    assert 'Calculation explanations' in page and 'Rewrite up to 6 explanations' in page
-    assert 'Calculation explanations' not in c.get(f'/mock-jamb/bank?subject_id={sid}').get_data(as_text=True)
+    for x in (sid, psid):
+        s = c.get(f'/mock-jamb/bank/calc-explain/status?subject_id={x}').get_json()
+        assert s['ok'] and s['pending'] == 6
+        page = c.get(f'/mock-jamb/bank?subject_id={x}').get_data(as_text=True)
+        assert 'AI explanations' in page and 'Rewrite up to 6 explanations' in page
 
 
 def test_stop(app, monkeypatch):
@@ -255,7 +258,7 @@ def test_small_run_goes_straight_to_claude(app, monkeypatch):
     with app.app_context():
         st = calc_explain.state(sid)
         assert st['stage'] == 'done' and st['done'] == 6, st['message']
-        assert (st['rewritten'], st['not_calc'], st['unreached'], st['left']) == (3, 1, 1, 1)
+        assert (st['rewritten'], st['concept'], st['unreached'], st['left']) == (4, 1, 1, 1)
         assert asked.count(rows['letter']) == 2 and asked.count(rows['calc']) == 1
         assert calc_explain.MARK in db.session.get(MockJAMBQuestion, rows['teacher']).explanation
 
@@ -304,7 +307,7 @@ def test_lost_replies_are_retried_once_and_counted_by_reason(app, monkeypatch):
         st = calc_explain.state(sid)
         assert st['stage'] == 'done' and st['failed'] == 1 and st['why'] == {'cut_off': 1}
         assert 'cut off: 1' in st['message'] and 'second try' in st['message']
-        assert st['rewritten'] == 2            # unchecked, and teacher on its second go
+        assert st['rewritten'] == 3            # unchecked, notcalc (other layout), and teacher on its second go
 
 
 def test_new_explanations_of_calculations_follow_the_calculation_layout(app, monkeypatch):
@@ -332,12 +335,13 @@ def test_new_explanations_of_calculations_follow_the_calculation_layout(app, mon
         assert queue and queue[-1][0] == 'calc_explain_follow'
         assert set(queue[-1][1]['ids']) == {rows['calc'], rows['unchecked']}
         queue.clear()
-        # not a calculation subject: nothing queued
+        # any subject now: the other layout for non-calculations
         other = Subject(name='Biology ' + uuid.uuid4().hex[:4], is_active=True)
         db.session.add(other); db.session.flush()
         bq = _q(other.id, 'Which organ pumps blood?'); db.session.add(bq); db.session.commit()
         answer_ai.check([bq], 'Biology', solutions=True)
-        assert queue == []
+        assert queue == [('calc_explain_follow', {'ids': [bq.id]})]
+        queue.clear()
         # 2. a student's "Why is that the answer?"
         q = db.session.get(MockJAMBQuestion, rows['teacher'])
         q.explanation = None; db.session.commit()
@@ -355,10 +359,32 @@ def test_new_explanations_of_calculations_follow_the_calculation_layout(app, mon
             'id': int(json.loads(params['messages'][0]['content'][-1]['text'].split('\n', 1)[1])['id']),
             **_reply(kinds[int(json.loads(params['messages'][0]['content'][-1]['text'].split('\n', 1)[1])['id'])])})
         out = calc_explain.run_follow(None, ids=[rows['calc'], rows['notcalc'], rows['reported']])
-        assert out['rewritten'] == 1 and out['not_calc'] == 1
+        assert out['rewritten'] == 2 and out['concept'] == 1
         assert calc_explain.MARK in db.session.get(MockJAMBQuestion, rows['calc']).explanation
         assert calc_explain.MARK not in (db.session.get(MockJAMBQuestion, rows['reported']).explanation or '')
         # already in the layout: not queued again
         queue.clear()
         calc_explain.follow_up([db.session.get(MockJAMBQuestion, rows['calc'])])
         assert queue == []
+
+
+def test_non_calculation_layout():
+    """Key idea / why right / why others wrong / answer / remember; a rule
+    question gets Rule / Applying it; incomplete replies give ''."""
+    from utils import calc_explain as ce
+    r = {'calculation': False, 'kind': 'concept', 'idea': 'Aerobic respiration releases energy using oxygen.',
+         'reasons': ['The Krebs cycle runs in the [b]mitochondrion[/b].', 'Most ATP is made there.'],
+         'others': [{'option': 'Ribosome', 'why': 'makes proteins.'}, {'option': '', 'why': 'x'}],
+         'remember': 'Mighty mitochondria make energy.', 'answer_text': 'mitochondrion', 'mistake': ''}
+    t = ce.render_concept(r)
+    assert t == ('[b]Key idea:[/b] Aerobic respiration releases energy using oxygen.[br]'
+                 '[b]Why the answer is right:[/b][ul][*]The Krebs cycle runs in the mitochondrion.[*]Most ATP is made there.[/ul]'
+                 '[b]Why the others are wrong:[/b][ul][*]Ribosome: makes proteins.[/ul]'
+                 '[b]Answer:[/b] mitochondrion[br][b]Remember:[/b] Mighty mitochondria make energy.')
+    assert ce.done(t) and not ce.done('Old explanation')
+    g = ce.render_concept({**r, 'kind': 'rule', 'others': [], 'remember': '',
+                           'idea': 'With neither … nor, the verb agrees with the nearer noun.',
+                           'mistake': 'Picking “was” because “teacher” comes first.'})
+    assert g.startswith('[b]Rule:[/b] With neither') and '[b]Applying it:[/b][ul]' in g
+    assert 'Why the others' not in g and g.endswith('[b]Watch out:[/b] Picking “was” because “teacher” comes first.')
+    assert ce.render_concept({**r, 'reasons': []}) == '' and ce.render_concept({**r, 'answer_text': ''}) == ''

@@ -32,6 +32,7 @@ BATCH_SOLVE = 3              # questions per call when writing solutions
 BATCH_CHECK = 6              # questions per call for an answer-only check
 _TAGS = re.compile(r'<[^>]+>')
 CALC_MARK = '[b]Find:[/b]'      # utils.calc_explain.MARK
+DONE_MARKS = (CALC_MARK, '[b]Key idea:[/b]', '[b]Rule:[/b]')   # utils.calc_explain.DONE: either layout
 
 
 def config():
@@ -241,7 +242,7 @@ def settle(questions, got, again, second, second_ran, solutions, replace_staff, 
             sol = (r.get('solution') or '')[:3000]
             # a calculation explanation (utils.calc_explain) is kept: the answer
             # check's numbered steps never overwrite it, even with replace_staff
-            calc = CALC_MARK in (q.explanation or '')
+            calc = any(m in (q.explanation or '') for m in DONE_MARKS)
             if solutions and sol and not calc and (not (q.explanation or '').strip()
                                                    or q.explanation_source == 'ai' or replace_staff):
                 q.explanation, q.explanation_source = sol, 'ai'

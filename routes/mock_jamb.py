@@ -3219,10 +3219,10 @@ def bank_ai_answers_batch_cancel():
 @login_required
 @csrf_protect
 def bank_calc_explain():
-    """Rewrite "Why the answer is correct" for the subject's calculation
-    questions in the Formula / Where / Given / Find / Solution layout, in the
-    background (see utils.calc_explain). ``redo=1`` also redoes ones already
-    rewritten and ones found not to be calculations."""
+    """Rewrite "Why the answer is correct" for the subject's questions in the
+    background, calculations in the calculation layout and the rest in the
+    other one (see utils.calc_explain). ``redo=1`` also redoes ones already
+    rewritten."""
     from utils import answer_ai, calc_explain, jobs
     ok, cfg = answer_ai.config()
     if not ok:

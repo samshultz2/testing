@@ -56,6 +56,8 @@ def _drain(app, queue, limit=20):
             if not queue:
                 return
             kind, params = queue.pop(0)
+            if kind == 'calc_explain_follow':      # the layout rewrite that follows (tests/test_calc_explain.py)
+                continue
             assert kind == 'bank_ai_answers_batch'
             run_job(NS(branch_id=None), **params)
     raise AssertionError('the run never finished')

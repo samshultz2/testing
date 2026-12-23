@@ -1,5 +1,7 @@
-"""Rewrite "Why the answer is correct" for calculation questions in the Mock
-JAMB bank, in one fixed layout:
+"""Rewrite "Why the answer is correct" for the Mock JAMB bank in fixed layouts.
+The AI decides per question which one fits.
+
+Calculation questions:
 
     Formula:   v = u + at
     Where:     • v = final velocity (m/s) • u = initial velocity ...
@@ -12,13 +14,20 @@ JAMB bank, in one fixed layout:
 (a worked answer that needs two formulas gets one such block per formula,
 "Step 1", "Step 2", in order).
 
-Which questions: objective bank questions in a calculation subject (Physics,
-Mathematics, Chemistry, Economics, Accounting and their variants) with no
-open report and not marked "AI unsure" by the answer check. For those the
-marked answer is taken as correct: the AI is given it and writes the working
-that reaches it. The AI decides per question whether it is a calculation at
-all; ones that aren't are remembered and left alone. One rewritten in this
-layout already is not sent again.
+Every other question (a fact, a concept, a rule to apply):
+
+    Key idea:                  (or "Rule:" when a rule is applied, e.g. grammar)
+    Why the answer is right:   • ...   (or "Applying it:", step by step)
+    Why the others are wrong:  • wrong option: why   (only where it helps)
+    Answer:                    the answer itself
+    Remember:                  a memory aid (only when there's a useful one)
+    Watch out:                 the common mistake (optional)
+
+Which questions: objective bank questions (any subject; not novel ones)
+with no open report and not marked "AI unsure" by the answer check. For those
+the marked answer is taken as correct: the AI is given it and writes the
+explanation that reaches it. One rewritten in either layout already is not
+sent again.
 
 The explanation is replaced (whoever wrote the old one) only when the AI's
 working reaches the marked answer; if it can't, nothing changes. Option
@@ -40,11 +49,23 @@ _MAX_POLLS = 2000
 QUICK_MAX = 20        # up to this many go straight to Claude (normal price, minutes) instead of the batch queue
 _QUICK_WORKERS = 5
 _SUBJECTS = re.compile(r'physics|math|chemistry|economics|account', re.I)
-MARK = '[b]Find:[/b]'          # every rewritten explanation has it (see render)
+MARK = '[b]Find:[/b]'          # every calculation explanation has it (see render)
+CMARKS = ('[b]Key idea:[/b]', '[b]Rule:[/b]')     # every other one has one of these (see render_concept)
+DONE = (MARK,) + CMARKS
+
+
+def done(text):
+    """Already in one of the layouts."""
+    return any(m in (text or '') for m in DONE)
 
 
 # ---- which questions --------------------------------------------------------
 def subject_ok(subject):
+    """Every subject: calculations get the calculation layout, the rest the other one."""
+    return subject is not None
+
+
+def calc_subject(subject):
     return bool(subject is not None and _SUBJECTS.search(subject.name or ''))
 
 
@@ -95,7 +116,7 @@ def _remember_unreached(subject_id, ids, drop=()):
 
 def eligible_query(subject_id, redo=False):
     """Bank questions of the subject the rewrite would send. ``redo`` also
-    takes ones already in the new layout and ones found not to be calculations."""
+    takes ones already in either layout."""
     from models import db, MockJAMBQuestion, QuestionReport
     open_reported = db.session.query(QuestionReport.question_id).filter(QuestionReport.status == 'open')
     q = MockJAMBQuestion.query.filter(
@@ -107,8 +128,8 @@ def eligible_query(subject_id, redo=False):
         ~MockJAMBQuestion.id.in_(open_reported))
     if not redo:
         q = q.filter((MockJAMBQuestion.explanation.is_(None))
-                     | (~MockJAMBQuestion.explanation.contains(MARK)))
-        skip = not_calc_ids(subject_id) | unreached_ids(subject_id)
+                     | db.and_(*[~MockJAMBQuestion.explanation.contains(m) for m in DONE]))
+        skip = unreached_ids(subject_id)
         if skip:
             q = q.filter(~MockJAMBQuestion.id.in_(list(skip)))
     return q
@@ -177,11 +198,28 @@ def instructions(subject, body):
         "slip behind the most tempting wrong option, by its value, else \"\".",
         "Students see the options in a shuffled order, so NEVER mention an option letter (no \"A\", "
         "\"option C\", \"(b)\") anywhere.",
-        "For a question that is NOT a calculation, set \"calculation\" to false and leave \"parts\" empty.",
+        "For a question that is NOT a calculation, set \"calculation\" to false, leave \"parts\" empty "
+        "and fill these instead:\n"
+        "- \"kind\": \"rule\" when the answer comes from applying a rule to this case (a grammar or usage "
+        "rule, a law or principle applied), otherwise \"concept\".\n"
+        "- \"idea\": ONE sentence: the key idea behind the question, or the rule itself.\n"
+        "- \"reasons\": 1 to 4 short points showing why the correct answer is right. For a rule, apply it "
+        "to this question one step at a time, no step skipped (e.g. find the noun closest to the verb; it "
+        "is plural; so the verb is plural).\n"
+        "- \"others\": for each WRONG option worth explaining, {\"option\": its wording as shown, "
+        "\"why\": one short sentence on why it is wrong}. Leave out ones that are plainly wrong; [] if "
+        "none helps.\n"
+        "- \"remember\": a short memory aid ONLY if a genuinely useful one exists, else \"\".\n"
+        "- \"answer_text\" and \"mistake\" as above.\n"
+        "Plain, simple sentences a secondary-school student understands; about one phone screen in all. "
+        "Text marked [u]...[/u] in the question is underlined in the original. If the answer depends on a "
+        "text, passage or figure you were not given and can't recall with certainty, set \"reached\" to "
+        "false.",
         'Reply with ONLY one JSON object: {"id": <id>, "calculation": true or false, "reached": true or false, '
         '"parts": [{"name": "", "formula": "", "where": [], "given": [], "find": "", '
         '"working": [{"say": ""}, "<maths>", ...]}], '
-        '"answer_text": "", "mistake": ""}',
+        '"kind": "concept or rule", "idea": "", "reasons": [""], "others": [{"option": "", "why": ""}], '
+        '"remember": "", "answer_text": "", "mistake": ""}',
     ])
 
 
@@ -315,6 +353,39 @@ def render(r):
     return text[:6000]
 
 
+def render_concept(r):
+    """A non-calculation explanation in the bank's marks, or '' when the reply
+    can't fill the layout."""
+    def keep(t):                                 # words, with maths in \( \) kept
+        return _MARKS.sub('', str(t or '')).replace('\n', ' ').strip()
+    idea = keep(r.get('idea'))
+    reasons = [keep(x) for x in (r.get('reasons') or []) if keep(x)]
+    ans = keep(r.get('answer_text'))
+    if not idea or not reasons or not ans:
+        return ''
+    rule = str(r.get('kind') or '').lower() == 'rule'
+    out = [f"{CMARKS[1] if rule else CMARKS[0]} {idea}",
+           ('[b]Applying it:[/b]' if rule else '[b]Why the answer is right:[/b]')
+           + '[ul]' + ''.join(f'[*]{x}' for x in reasons[:6]) + '[/ul]']
+    others = []
+    for o in r.get('others') or []:
+        if isinstance(o, dict) and keep(o.get('option')) and keep(o.get('why')):
+            others.append(f"[*]{keep(o['option'])}: {keep(o['why'])}")
+    if others:
+        out.append('[b]Why the others are wrong:[/b][ul]' + ''.join(others[:5]) + '[/ul]')
+    out.append(f'[b]Answer:[/b] {ans}')
+    if keep(r.get('remember')):
+        out.append(f"[b]Remember:[/b] {keep(r['remember'])}")
+    if keep(r.get('mistake')):
+        out.append(f"[b]Watch out:[/b] {keep(r['mistake'])}")
+    text = ''
+    for piece in out:
+        if text and not text.endswith('[/ul]'):
+            text += '[br]'
+        text += piece
+    return text[:6000]
+
+
 _LETTER = re.compile(r'\b[Oo]ptions?\s+\(?[A-E]\b|\b[Aa]nswer is\s+\(?[A-E]\)?(?:[.,;]|$)|\b[A-E]\s+is (?:the )?correct')
 _MATH = re.compile(r'\\\(.*?\\\)', re.S)
 
@@ -332,15 +403,12 @@ def apply(questions, replies, res, retry=None):
             if retry is not None:
                 retry.append(q.id)
             continue
-        if r.get('calculation') is False:
-            not_calc.setdefault(q.subject_id, []).append(q.id)
-            res['not_calc'] += 1
-            continue
-        if r.get('calculation') is True and r.get('reached') is False:
+        if r.get('reached') is False:
             unreached.setdefault(q.subject_id, []).append(q.id)
             res['unreached'] = res.get('unreached', 0) + 1
             continue
-        text = render(r) if r.get('calculation') is True else ''
+        calc = r.get('calculation') is True
+        text = render(r) if calc else render_concept(r) if r.get('calculation') is False else ''
         if not text or _LETTER.search(_MATH.sub(' ', text)):
             res['left'] += 1
             if retry is not None:
@@ -349,6 +417,8 @@ def apply(questions, replies, res, retry=None):
         q.explanation, q.explanation_source = text, 'ai'     # the answer check's own fields are not touched
         reached.setdefault(q.subject_id, []).append(q.id)
         res['rewritten'] += 1
+        if not calc:
+            res['concept'] = res.get('concept', 0) + 1
     for sid, ids in not_calc.items():
         _remember_not_calc(sid, ids)
     for sid in set(unreached) | set(reached):
@@ -388,7 +458,7 @@ def start(subject, ids, created_by=None):
     from utils import jobs
     ids = list(ids)[:MAX_QUESTIONS]
     st = {'stage': 'queued', 'subject_id': subject.id, 'subject': subject.name, 'total': len(ids),
-          'done': 0, 'batch_total': 0, 'rewritten': 0, 'not_calc': 0, 'reported': 0, 'left': 0, 'failed': 0,
+          'done': 0, 'batch_total': 0, 'rewritten': 0, 'concept': 0, 'reported': 0, 'left': 0, 'failed': 0,
           'batch_id': None, 'message': 'Waiting for the background worker…',
           'started_at': local_now().isoformat(timespec='seconds'), 'by': created_by or ''}
     _save(subject.id, st)
@@ -525,7 +595,7 @@ def run_job(job, subject_id=None, ids=(), phase='submit', batch_id=None, attempt
     why = {}
     replies = read_results(client, batch_id, why)
     rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(list(ids) or [-1])).all()
-    res = {'rewritten': 0, 'not_calc': 0, 'unreached': 0, 'left': 0, 'failed': 0}
+    res = {'rewritten': 0, 'concept': 0, 'unreached': 0, 'left': 0, 'failed': 0}
     retry = []
     apply(rows, replies, res, retry)
     db.session.commit()
@@ -576,7 +646,7 @@ def _run_quick(subject, st, ids, cfg):
     st.update(stage='writing', done=0, batch_total=len(send),
               message=f'Claude is working through {len(send)} question(s) now; usually a few minutes.')
     _save(sid, st)
-    res = {'rewritten': 0, 'not_calc': 0, 'unreached': 0, 'left': 0, 'failed': 0}
+    res = {'rewritten': 0, 'concept': 0, 'unreached': 0, 'left': 0, 'failed': 0}
     errors, why = [], {}
     todo = list(reqs)
     for rnd in (0, 1):                       # the lost ones get one more go
@@ -631,9 +701,8 @@ def _run_quick(subject, st, ids, cfg):
 
 
 def summary(st):
-    bits = [f"{st.get('rewritten', 0)} explanation(s) rewritten"]
-    if st.get('not_calc'):
-        bits.append(f"{st['not_calc']} not calculations (left alone)")
+    n, c = st.get('rewritten', 0), st.get('concept', 0)
+    bits = [f"{n} explanation(s) rewritten" + (f" ({n - c} calculation{'' if n - c == 1 else 's'}, {c} other)" if c else '')]
     if st.get('unreached'):
         bits.append(f"{st['unreached']} where the AI couldn't work its way to the marked answer (left as they were; "
                     "these aren't sent again unless you press Redo all, and may have a wrong key or a missing figure)")
@@ -668,12 +737,12 @@ def follow_up(questions):
     skip = {}
     ids = []
     for q in questions:
-        if not subject_ok(subs.get(q.subject_id)) or MARK in (q.explanation or ''):
+        if not subject_ok(subs.get(q.subject_id)) or done(q.explanation):
             continue
         if q.question_type == 'theory' or (q.section or '') == 'novel' or not (q.correct_option or '').strip():
             continue
         if q.subject_id not in skip:
-            skip[q.subject_id] = not_calc_ids(q.subject_id) | unreached_ids(q.subject_id)
+            skip[q.subject_id] = unreached_ids(q.subject_id)
         if q.id in skip[q.subject_id]:
             continue
         ids.append(q.id)
@@ -696,14 +765,14 @@ def run_follow(job=None, ids=(), **_):
     if not ok:
         return {'phase': 'done', 'rewritten': 0, 'message': cfg}
     rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(list(ids) or [-1])).all()
-    res = {'rewritten': 0, 'not_calc': 0, 'unreached': 0, 'left': 0, 'failed': 0}
+    res = {'rewritten': 0, 'concept': 0, 'unreached': 0, 'left': 0, 'failed': 0}
     by_sub = {}
     for q in rows:
         by_sub.setdefault(q.subject_id, []).append(q)
     for sid, qs in by_sub.items():
         subject = db.session.get(Subject, sid)
         allowed = set(eligible_ids(sid, only=[q.id for q in qs]))      # still not reported / "AI unsure"
-        send = [q for q in qs if q.id in allowed and MARK not in (q.explanation or '')]
+        send = [q for q in qs if q.id in allowed and not done(q.explanation)]
         if not send:
             continue
         reqs = {int(r['custom_id'][1:]): r['params'] for r in build_requests(send, subject.name, _body(send), cfg['model'])}
