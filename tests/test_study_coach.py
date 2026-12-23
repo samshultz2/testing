@@ -333,3 +333,20 @@ def test_exercises_in_notes_are_not_flashcards():
             '- The **logarithm** of a product is the sum of the logarithms.\n')
     assert [c['front'] for c in sc._fact_cards(1, 'Logs', body)] == [
         'The [b]_____[/b] of a product is the sum of the logarithms.']
+
+
+def test_mistake_tips_and_question_references_make_no_flashcards():
+    from utils.study_coach import _usable_fact, _fact_cards
+    # a "common mistake" note about a practice question: no sense on its own
+    assert not _usable_fact("**Common mistake:** In Q58 (50 readers, 40 read Champion, 30 read Guardian), 10 is "
+                            "wrong because it subtracts groups without accounting for overlap.", "Common mistake:")
+    assert not _usable_fact("**Watch out** In Q58, 10 is wrong because it subtracts groups.", "Watch out")
+    assert not _usable_fact("**Trap** 10 is wrong because it ignores the overlap.", "Trap")
+    assert not _usable_fact("In question 12 the **overlap** is counted twice.", "overlap")
+    # real facts still do
+    assert _usable_fact("The **union** of A and B is the set of elements in A or B or both.", "union")
+    assert _usable_fact("**Photosynthesis**: the process by which green plants make food using light.", "Photosynthesis")
+    assert _usable_fact("Carbon has atomic No. 6 and is the basis of **organic** chemistry.", "organic")
+    body = ("- The **union** of A and B is the set of elements in A or B or both.\n"
+            "- **Common mistake:** In Q58, 10 is wrong because it subtracts groups.\n")
+    assert [c['answer'] for c in _fact_cards(1, 'Sets', body)] == ['union']

@@ -228,6 +228,14 @@ _ASK = re.compile(r"^\s*(?:Solve|Find|Calculate|Evaluate|Simplify|Determine|Fact
                   r"Define|Give|Mention|Outline|Discuss|Which|What|Who|Whom|Whose|When|Where|Why|How)\b", re.I)
 
 
+_QREF = re.compile(r"\bQ\d+\b|\bquestions?\s+\d+\b|\b(?:above|previous|this|that|the same)\s+(?:question|example|problem)\b", re.I)
+_TIP_TERM = re.compile(r"^\s*(?:common\s+)?(?:mistakes?|errors?|pitfalls?|traps?|misconceptions?|wrong|incorrect|"
+                       r"watch\s*out|warning|caution|careful|beware|tip|hint|note|nb|important|remember|why|why\s+not|"
+                       r"don'?t|do\s+not|avoid|never|key\s+(?:idea|point)|summary|in\s+short|trick|shortcut)\b", re.I)
+_MISTAKE = re.compile(r"\b(?:is|are)\s+(?:wrong|incorrect)\b|\bwrong\s+because\b|\bcommon\s+(?:mistake|error)\b|"
+                      r"\bstudents\s+(?:often|usually|sometimes|tend)\b", re.I)
+
+
 def _usable_fact(text, term):
     """Only real facts make cards: not a note's practice questions ("Q18: ...
     Options: ..."), their answer lines ("Answer: infallible (C)"), labels in
@@ -240,6 +248,10 @@ def _usable_fact(text, term):
         return False                                   # an exercise ("Solve ...", "Find ...", "Which ...?")
     if t.endswith(':') or _LABEL.match(t) or _LABEL.match(plain):
         return False                                   # a label, or a Q / Answer / Example line
+    if _QREF.search(plain):
+        return False                                   # about a particular question ("In Q58 ..."): no sense on its own
+    if _TIP_TERM.match(t) or _MISTAKE.search(plain):
+        return False                                   # a "common mistake" / "watch out" tip, not a fact to recall
     rest = plain.replace(t, ' ', 1)
     return len(re.findall(r"[A-Za-z0-9]+", rest)) >= 2   # some sentence left to give a clue
 
