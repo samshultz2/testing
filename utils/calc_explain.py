@@ -33,9 +33,10 @@ The explanation is replaced (whoever wrote the old one) only when the AI's
 working reaches the marked answer; if it can't, nothing changes. Option
 letters are never written: students see the options shuffled.
 
-Runs in the background through Anthropic's Message Batches API (half price,
-results usually within the hour), one run per subject at a time, driven by
-the jobs worker. Only question content is sent: no student or staff data.
+Runs in the background, straight to Claude a few questions at a time and
+CHUNK per job, so progress shows as replies come back (the Message Batches
+path is kept for runs over QUICK_MAX), one run per subject at a time, driven
+by the jobs worker. Only question content is sent: no student or staff data.
 """
 from __future__ import annotations
 
@@ -46,7 +47,9 @@ import re
 MAX_QUESTIONS = 5000
 _ACTIVE = ('queued', 'writing', 'saving')
 _MAX_POLLS = 2000
-QUICK_MAX = 20        # up to this many go straight to Claude (normal price, minutes) instead of the batch queue
+QUICK_MAX = MAX_QUESTIONS   # runs go straight to Claude, CHUNK at a time, so progress shows as replies come
+                            # back (the half-price batch path stays for runs bigger than this, and for tests)
+CHUNK = 20                  # questions per background job on the straight path
 _QUICK_WORKERS = 5
 _SUBJECTS = re.compile(r'physics|math|chemistry|economics|account', re.I)
 MARK = '[b]Find:[/b]'          # every calculation explanation has it (see render)
@@ -474,7 +477,7 @@ def start(subject, ids, created_by=None):
     _save(subject.id, st)
     quick = len(ids) <= QUICK_MAX
     if quick:
-        st['message'] = 'Waiting for the background worker… (a small run: straight to Claude, a few minutes)'
+        st['message'] = 'Waiting for the background worker… (straight to Claude; progress shows as they come back)'
         _save(subject.id, st)
     jobs.enqueue('bank_calc_explain', {'subject_id': subject.id, 'ids': ids, 'phase': 'quick' if quick else 'submit'})
     return state(subject.id)
@@ -558,7 +561,7 @@ def run_job(job, subject_id=None, ids=(), phase='submit', batch_id=None, attempt
     params = {'subject_id': subject_id, 'ids': list(ids), 'round': round}
 
     if phase == 'quick':
-        return _run_quick(subject, st, ids, cfg)
+        return _run_quick(subject, st, ids, cfg, job)
 
     if phase == 'submit':
         rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(list(ids) or [-1])).order_by(MockJAMBQuestion.id).all()
@@ -637,30 +640,35 @@ def _ask_one(cfg, params, why=None):
     return _reply_of(msg, why)
 
 
-def _run_quick(subject, st, ids, cfg):
-    """A small run: each question straight to Claude, a few at a time, saving
-    as they come back. Stop is honoured between questions."""
+def _run_quick(subject, st, ids, cfg, job=None):
+    """Straight to Claude: the first CHUNK questions, a few at a time, saving
+    and counting as each comes back (Stop is honoured between questions);
+    then the rest go to a new job, so a big run shows steady progress."""
     from concurrent.futures import ThreadPoolExecutor, as_completed
     from models import db, MockJAMBQuestion
-    from utils import answer_ai
+    from utils import answer_ai, jobs
     from utils.answer_ai_batch import _body
     sid = subject.id
-    rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(list(ids) or [-1])).order_by(MockJAMBQuestion.id).all()
+    ids = list(ids)
+    now_ids, rest = ids[:CHUNK], ids[CHUNK:]
+    keys = ('rewritten', 'concept', 'unreached', 'left', 'failed')
+    base = {k: st.get(k, 0) or 0 for k in keys}
+    rows = MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(now_ids or [-1])).order_by(MockJAMBQuestion.id).all()
     send = [q for q in rows if not answer_ai.skip_reason(q)]
-    if not send:
-        st.update(stage='done', message='Nothing to rewrite.')
-        _save(sid, st)
-        return {'phase': 'done'}
-    reqs = {int(r['custom_id'][1:]): r['params'] for r in build_requests(send, subject.name, _body(send), cfg['model'])}
-    by_id = {q.id: q for q in send}
-    st.update(stage='writing', done=0, batch_total=len(send),
-              message=f'Claude is working through {len(send)} question(s) now; usually a few minutes.')
+    total = st.get('total') or len(ids)
+    st['done'] = (st.get('done') or 0) + (len(now_ids) - len(send))      # skipped ones count as done
+    st.update(stage='writing', batch_total=total,
+              message=f'Claude is writing the explanations… ({st["done"]} of {total} done)')
     _save(sid, st)
-    res = {'rewritten': 0, 'concept': 0, 'unreached': 0, 'left': 0, 'failed': 0}
-    errors, why = [], {}
+    res = dict.fromkeys(keys, 0)
+    errors, why = [], dict(st.get('why') or {})
+    reqs = {int(r['custom_id'][1:]): r['params'] for r in build_requests(send, subject.name, _body(send), cfg['model'])} if send else {}
+    by_id = {q.id: q for q in send}
     todo = list(reqs)
     for rnd in (0, 1):                       # the lost ones get one more go
         retry = []
+        if not todo:
+            break
         with ThreadPoolExecutor(max_workers=_QUICK_WORKERS) as pool:
             futs = {}
             for qid in todo:
@@ -675,8 +683,8 @@ def _run_quick(subject, st, ids, cfg):
                     errors.append(exc)
                     w = {'error': 1}
                     logging.getLogger(__name__).warning('calc explanation request failed: %s', type(exc).__name__)
-                now = state(sid) or {}
-                if now.get('stage') == 'cancelled':
+                cur = state(sid) or {}
+                if cur.get('stage') == 'cancelled':
                     for f in futs:
                         f.cancel()
                     db.session.commit()
@@ -694,7 +702,8 @@ def _run_quick(subject, st, ids, cfg):
                 db.session.commit()
                 if not lost or last:
                     st['done'] = st.get('done', 0) + 1
-                st.update(**res)
+                st.update({k: base[k] + res[k] for k in keys})
+                st['message'] = f'Claude is writing the explanations… ({st["done"]} of {total} done)'
                 _save(sid, st)
         if not retry:
             break
@@ -702,10 +711,16 @@ def _run_quick(subject, st, ids, cfg):
         st['message'] = f"{len(retry)} didn't come back or came back incomplete; trying them once more…"
         _save(sid, st)
     st['why'] = why
-    if errors and len(errors) >= 2 * len(send) - st.get('rewritten', 0) and not st.get('rewritten'):
-        st.update(stage='failed', message=answer_ai._friendly(errors[0]))
-    else:
-        st.update(stage='done', message=summary(st))
+    if send and errors and len(errors) >= 2 * len(send) and not st.get('rewritten') and not st.get('concept'):
+        st.update(stage='failed', message=answer_ai._friendly(errors[0]))      # nothing works (key, credit…)
+        _save(sid, st)
+        return {'phase': 'failed', **res}
+    if rest:
+        _save(sid, st)
+        jobs.enqueue('bank_calc_explain', {'subject_id': sid, 'ids': rest, 'phase': 'quick'},
+                     branch_id=getattr(job, 'branch_id', None))
+        return {'phase': 'next', **res}
+    st.update(stage='done', done=total, message=summary(st))
     _save(sid, st)
     return {'phase': 'done', **res}
 

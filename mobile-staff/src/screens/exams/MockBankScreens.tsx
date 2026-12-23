@@ -432,7 +432,7 @@ function CalcCard({ d, notify, refresh, onPick }: { d: any; notify: (k: any, m: 
   const start = async (redo: boolean) => {
     if (!(await confirm(redo ? 'Redo every explanation?' : `Rewrite up to ${c.pending} explanation${c.pending === 1 ? '' : 's'}?`,
       redo ? 'Every unreported, not-unsure question in this subject is sent again, including ones already rewritten. This uses more AI credit.'
-        : 'Half the AI price, usually done within the hour. You can close the app and come back.', 'Start'))) return;
+        : 'They go straight to Claude and the count moves as each one comes back. You can close the app and come back.', 'Start'))) return;
     setBusy(true);
     const r = await act(M + '/bank/calc-explain', { subject_id: d.subject_id || '', redo: redo ? '1' : '' });
     setBusy(false);
