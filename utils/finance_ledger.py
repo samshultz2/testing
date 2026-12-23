@@ -394,6 +394,32 @@ def _ensure_columns(engine):
                     pass
 
 
+_MIGRATION_TABLES = None
+
+
+def _migration_tables():
+    """Table names an Alembic migration creates. Every other model table is
+    created here (checkfirst), so a new model can never be missing on a
+    production database (SKIP_CREATE_ALL=1) just because no one listed it.
+    Tables a migration owns are left to Alembic, so an unguarded
+    ``op.create_table`` never meets a table that already exists."""
+    global _MIGRATION_TABLES
+    if _MIGRATION_TABLES is None:
+        import glob
+        import os
+        import re
+        here = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'db_migrations', 'versions')
+        names = set()
+        for path in glob.glob(os.path.join(here, '*.py')):
+            try:
+                with open(path, encoding='utf-8') as fh:
+                    names |= set(re.findall(r"create_table\(\s*['\"](\w+)['\"]", fh.read()))
+            except OSError:
+                continue
+        _MIGRATION_TABLES = names
+    return _MIGRATION_TABLES
+
+
 def ensure_tables(bind=None):
     """Create newer tables that post-date the schema baseline (the finance ledger,
     additional charges, installment plans, and saved recipient groups) if they
@@ -447,6 +473,8 @@ def ensure_tables(bind=None):
               DocTemplatePref.__table__, DocumentVerification.__table__,
               StudentPhoto.__table__, WAECCertTemplate.__table__,
               WAECCertPreset.__table__, WAECCertIssue.__table__, ApiToken.__table__]
+    have = {t.name for t in tables}
+    tables += [t for t in db.metadata.tables.values() if t.name not in have and t.name not in _migration_tables()]
     engine = bind if bind is not None else db.engine
     # Never let a failure creating one newer TABLE stop the column/index self-heal
     # that follows — the added COLUMNS (e.g. students.graduate_status) sit on hot,
