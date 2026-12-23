@@ -1,13 +1,15 @@
 // The rest of the study area: the JAMB novel, topic notes, repeated questions,
 // the weekly plan, the class leaderboard, the English sprint and offline sets.
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { confirm } from '../confirm';
 import { openPdf } from '../pdf';
-import WebDoc from '../components/WebDoc';
+import WebDoc, { WebDocHandle } from '../components/WebDoc';
+import { NOVEL_MARKS_JS } from '../components/novelMarksJs';
+import { flushMarks, marksWithPending, removeMark, saveMark } from '../offline/novelMarks';
 import { useLoad } from '../useLoad';
 import { isKept, keepAll, keptGet } from '../offline/kept';
 import { notesFromPack, subjectList } from '../offline/study';
@@ -68,6 +70,7 @@ export function NovelScreen({ navigation }: any) {
             <Button title={saving || (kept ? 'Saved on this phone · save again' : 'Save the novel to read with no data')} kind="ghost"
               icon={kept ? 'checkmark-circle' : 'cloud-download-outline'} busy={!!saving} onPress={saveNovel} />
           ) : null}
+          <Button title="My highlights and notes" kind="soft" icon="color-wand-outline" onPress={() => navigation.navigate('NovelMarks')} style={{ marginBottom: 8 }} />
           <Card style={{ paddingVertical: 4 }}>
             {data.chapters.map((c: any) => (
               <Row key={c.number} title={`Chapter ${c.number}${c.title ? ' · ' + c.title : ''}`}
@@ -88,25 +91,73 @@ export function NovelScreen({ navigation }: any) {
   );
 }
 
+const MARK_COLORS: Record<string, string> = { key: 'Key point', quote: 'Quote to remember', char: 'Character', theme: 'Theme or lesson' };
+const READ_CSS = '<style>#nrText{font-family:Georgia,serif;font-size:17px;line-height:1.75}'
+  + '#nrText h3.nr-h{font-family:inherit;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4338ca;margin:1.4em 0 .5em}'
+  + '#nrText h3.nr-h:first-child{margin-top:0}#nrText ul,#nrText ol{margin:0 0 1em;padding-left:1.3em}#nrText li{margin:0 0 .45em}'
+  + '#nrText hr.nr-break{border:0;text-align:center;margin:1.4em 0}#nrText hr.nr-break::after{content:"* * *";color:#94a3b8;letter-spacing:.5em}'
+  + '.nm-tipline{color:#64748b;font-size:13px;margin:0 0 12px}</style>';
+const jsonInScript = (v: any) => JSON.stringify(v).replace(/</g, '\\u003c');
+
 export function NovelChapterScreen({ route, navigation }: any) {
   const { baseUrl } = useAuth();
   const [number, setNumber] = useState<number>(route.params.number);
   const [summary, setSummary] = useState(false);
-  const { data, error, loading, reload } = useLoad(() => keptGet<any>(`/study/novel/chapters/${number}`), [number]);
+  const [ready, setReady] = useState(0);                 // bumps when this chapter's marks are known
+  const marks = useRef<any[]>([]);
+  const doc = useRef<WebDocHandle>(null);
+  const { data, error, loading, reload } = useLoad(async () => {
+    await flushMarks().catch(() => {});                   // highlights made offline go up first
+    return keptGet<any>(`/study/novel/chapters/${number}`);
+  }, [number]);
   React.useEffect(() => { navigation.setOptions({ title: `Chapter ${number}` }); }, [navigation, number]);
+  React.useEffect(() => {
+    if (!data) return;
+    let on = true;
+    marksWithPending(data.number, data.marks || []).then((m) => { if (on) { marks.current = m; setReady((x) => x + 1); } });
+    return () => { on = false; };
+  }, [data]);
+  const view = summary ? 'summary' : 'full';
+  // Rebuilt only on a new chapter or view, so a highlight doesn't reload the page.
+  const body = useMemo(() => {
+    if (!data || !ready) return '';
+    return READ_CSS + `<h3 style="margin-top:0">${esc(data.chapter_title || 'Chapter ' + data.number)}</h3>`
+      + `<p style="color:#64748b;font-size:14px">${summary ? data.summary_minutes : data.minutes} min read${summary ? ' · summary' : ''}</p>`
+      + '<p class="nm-tipline">Press and hold to select text, then pick a colour to highlight it and add a note for the exam.</p>'
+      + `<div id="nrText" style="-webkit-user-select:text;user-select:text">${summary ? data.summary_html : data.html}</div>`
+      + '<script>window.__nmSelect=true;' + NOVEL_MARKS_JS.replace(/<\/script/gi, '<\\/script')
+      + `\nNovelMarks.init({root:document.getElementById('nrText'),marks:${jsonInScript(marks.current)},chapter:${data.number},`
+      + `view:${jsonInScript(view)},colors:${jsonInScript(MARK_COLORS)},bridge:true});</script>`;
+  }, [data, summary, ready]);
+  const onMessage = async (m: any) => {
+    if (m?.type !== 'nm') return;
+    const reply = (res: any, err = '') => doc.current?.run(`NovelMarks.reply(${m.req},${jsonInScript(res)},${jsonInScript(err)})`);
+    if (m.op === 'save') {
+      const r = await saveMark(m.data);
+      if (r.mark) {
+        const i = marks.current.findIndex((x) => String(x.id) === String(r.mark!.id));
+        marks.current = i >= 0 ? marks.current.map((x, k) => (k === i ? { ...x, ...r.mark } : x)) : [...marks.current, r.mark];
+      }
+      reply(r.mark || null, r.error || '');
+    } else if (m.op === 'remove') {
+      const ok = await removeMark(m.data);
+      if (ok) marks.current = marks.current.filter((x) => String(x.id) !== String(m.data));
+      reply(ok);
+    }
+  };
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  if (loading || !data) return <Loading page />;
-  const body = `<h3 style="margin-top:0">${esc(data.chapter_title || 'Chapter ' + data.number)}</h3>`
-    + `<p style="color:#64748b;font-size:14px">${summary ? data.summary_minutes : data.minutes} min read${summary ? ' · summary' : ''}</p>`
-    + `<div style="-webkit-user-select:text;user-select:text">${summary ? data.summary_html : data.html}</div>`;
+  if (loading || !data || !body) return <Loading page />;
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
-      {data.summary_html ? (
-        <View style={{ flexDirection: 'row', gap: 6, padding: 8 }}>
-          <Chips items={[['full', 'Full chapter'], ['summary', 'Summary']]} value={summary ? 'summary' : 'full'} onChange={(v) => setSummary(v === 'summary')} />
-        </View>
-      ) : null}
-      <WebDoc base={baseUrl} body={body} />
+      <View style={{ flexDirection: 'row', gap: 6, padding: 8, alignItems: 'center' }}>
+        {data.summary_html ? (
+          <View style={{ flex: 1 }}>
+            <Chips items={[['full', 'Full chapter'], ['summary', 'Summary']]} value={view} onChange={(v) => setSummary(v === 'summary')} />
+          </View>
+        ) : <View style={{ flex: 1 }} />}
+        <Button title="My highlights" kind="soft" icon="color-wand-outline" onPress={() => doc.current?.run('NovelMarks.list()')} style={{ minHeight: 40, marginBottom: 6 }} />
+      </View>
+      <WebDoc ref={doc} key={`${data.number}-${view}`} base={baseUrl} body={body} selectable onMessage={onMessage} />
       <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line }}>
         <Button title="" label="Back" icon="chevron-back" kind="ghost" disabled={!data.prev} onPress={() => { setSummary(false); setNumber(data.prev); }} style={{ width: 56 }} />
         {data.questions
@@ -115,6 +166,42 @@ export function NovelChapterScreen({ route, navigation }: any) {
           : <View style={{ flex: 1 }} />}
         <Button title="" label="Next" icon="chevron-forward" kind="ghost" disabled={!data.next} onPress={() => { setSummary(false); setNumber(data.next); }} style={{ width: 56 }} />
       </View>
+    </View>
+  );
+}
+
+// Every highlight and note on the novel, for revision.
+export function NovelMarksScreen({ navigation }: any) {
+  const { baseUrl } = useAuth();
+  const [color, setColor] = useState('');
+  const { data, error, loading, reload } = useLoad(async () => {
+    await flushMarks().catch(() => {});
+    const d = await keptGet<any>('/study/novel/marks');
+    return { ...d, marks: await marksWithPending(-1, d.marks || []) };
+  }, []);
+  useFocusEffect(useCallback(() => { reload(); }, []));
+  if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
+  if (loading || !data) return <Loading page />;
+  const all: any[] = data.marks || [];
+  const shown = all.filter((m) => !color || m.color === color);
+  const DOT: Record<string, string> = { key: '#facc15', quote: '#4ade80', char: '#60a5fa', theme: '#f472b6' };
+  let last = -1;
+  const h = shown.length ? shown.map((m) => {
+    let b = '';
+    if (m.chapter !== last) { last = m.chapter; b += `<h3 style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin:18px 0 6px">Chapter ${m.chapter}</h3>`; }
+    return b + `<div style="border:1px solid #e2e8f0;border-left:5px solid ${DOT[m.color] || '#facc15'};border-radius:12px;padding:10px 12px;margin:8px 0">`
+      + `<div style="color:#64748b;font-size:12px">${esc(MARK_COLORS[m.color] || '')}${m.view === 'summary' ? ' · in the summary' : ''}</div>`
+      + `<div style="font-family:Georgia,serif;font-style:italic;line-height:1.55">“${esc(m.quote)}”</div>`
+      + (m.note ? `<div style="margin-top:6px;color:#334155">${esc(m.note)}</div>` : '') + '</div>';
+  }).join('') : `<p style="color:#64748b">${all.length ? 'None in this colour yet.' : 'No highlights yet. Open a chapter, press and hold to select some text, then pick a colour: a key point, a quote to remember, a character, or a theme or lesson. Add a note to say why it matters for the exam. They all come together here for revision.'}</p>`;
+  const counts = (k: string) => all.filter((m) => m.color === k).length;
+  return (
+    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+      <View style={{ padding: 8 }}>
+        <Chips items={[['', `All (${all.length})`], ...Object.keys(MARK_COLORS).map((k) => [k, `${MARK_COLORS[k]} (${counts(k)})`] as [string, string])]} value={color} onChange={setColor} />
+      </View>
+      {data._kept_at ? <View style={{ paddingHorizontal: 12 }}><P muted>Offline — showing what was saved on this phone.</P></View> : null}
+      <WebDoc base={baseUrl} body={h} />
     </View>
   );
 }

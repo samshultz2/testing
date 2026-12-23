@@ -1,0 +1,53 @@
+{% extends "cbt/portal_base.html" %}
+{% set parts = title.split(' — ') %}
+{% block title %}My highlights · {{ parts[0] }}{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.nm-wrap{max-width:46rem;margin:0 auto}
+.nm-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.nm-top h1{font-size:1.2rem;margin:0;flex:1}
+.nm-chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 1rem}
+.nm-chips a{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .8rem;border-radius:999px;background:#f1f5f9;color:#0f172a;text-decoration:none;font-weight:600;font-size:.85rem;min-height:36px}
+.nm-chips a[aria-current]{background:#4f46e5;color:#fff}
+.nm-dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.nm-d-key{background:#facc15}.nm-d-quote{background:#4ade80}.nm-d-char{background:#60a5fa}.nm-d-theme{background:#f472b6}
+.nm-ch{margin:1.2rem 0 .4rem;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#64748b;display:flex;justify-content:space-between}
+.nm-ch a{text-transform:none;letter-spacing:0;font-weight:700;color:#4f46e5;text-decoration:none}
+.nm-item{background:#fff;border:1px solid #e2e8f0;border-left:5px solid #facc15;border-radius:12px;padding:.7rem .9rem;margin:.45rem 0}
+.nm-item.c-quote{border-left-color:#4ade80}.nm-item.c-char{border-left-color:#60a5fa}.nm-item.c-theme{border-left-color:#f472b6}
+.nm-item q{display:block;font-family:Georgia,serif;font-style:italic;line-height:1.55}
+.nm-item small{display:block;color:#64748b;font-size:.75rem;margin-bottom:.25rem}
+.nm-item p{margin:.4rem 0 0;color:#334155}
+.nm-none{color:#64748b;background:#f8fafc;border-radius:12px;padding:1rem}
+@media print{.nm-chips,.nm-top a,.p-btn{display:none!important}.nm-item{break-inside:avoid}}
+</style>{% endblock %}
+{% block content %}
+<div class="nm-wrap">
+  <div class="nm-top">
+    <a href="{{ url_for('mock_jamb_portal.study_novel') }}" class="ic-btn" aria-label="Back to the novel"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+    <h1>My highlights · {{ parts[0] }}</h1>
+    <button type="button" class="p-btn sm ghost" id="nmPrint"><i class="fas fa-print" aria-hidden="true"></i> Print</button>
+  </div>
+  <nav class="nm-chips" aria-label="Show">
+    <a href="{{ url_for('mock_jamb_portal.study_novel_marks') }}" {% if not color %}aria-current="page"{% endif %}>All ({{ all_marks|length }})</a>
+    {% for k, label in colors.items() %}{% set n = all_marks|selectattr('color', 'equalto', k)|list|length %}
+    <a href="{{ url_for('mock_jamb_portal.study_novel_marks', color=k) }}" {% if color == k %}aria-current="page"{% endif %}><span class="nm-dot nm-d-{{ k }}"></span> {{ label }} ({{ n }})</a>
+    {% endfor %}
+  </nav>
+  {% if not marks %}
+  <p class="nm-none">{% if all_marks %}None in this colour yet.{% else %}No highlights yet. Open a chapter, select some text and pick a colour: a key point, a quote to remember, a character, or a theme or lesson. Add a note to say why it matters for the exam. They all come together here for revision.{% endif %}</p>
+  {% endif %}
+  {% set ns = namespace(ch=None) %}
+  {% for m in marks %}
+    {% if m.chapter != ns.ch %}{% set ns.ch = m.chapter %}
+    <div class="nm-ch"><span>Chapter {{ m.chapter }}{% if chapters.get(m.chapter) %} · {{ chapters[m.chapter] }}{% endif %}</span>
+      {% if m.chapter in chapters %}<a href="{{ url_for('mock_jamb_portal.study_novel_read', number=m.chapter) }}">Open</a>{% endif %}</div>
+    {% endif %}
+    <div class="nm-item c-{{ m.color }}">
+      <small>{{ colors.get(m.color, '') }}{% if m.view == 'summary' %} · in the summary{% endif %}</small>
+      <q>{{ m.quote }}</q>
+      {% if m.note %}<p>{{ m.note }}</p>{% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script nonce="{{ csp_nonce }}">document.getElementById('nmPrint').addEventListener('click',function(){window.print();});</script>{% endblock %}

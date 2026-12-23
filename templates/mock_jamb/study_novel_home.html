@@ -71,7 +71,8 @@
   <section class="sa-card" style="margin-top:.7rem"><p class="sa-muted" style="margin:0">There are no questions on this novel yet — ask your teacher.</p></section>
   {% endif %}
   {% if chapters %}
-  <h2 class="sa-h">Read the novel</h2>
+  <h2 class="sa-h" style="display:flex;align-items:center;gap:.5rem">Read the novel
+    <a class="p-btn sm ghost" style="margin-left:auto" href="{{ url_for('mock_jamb_portal.study_novel_marks') }}"><i class="fas fa-highlighter" aria-hidden="true"></i> My highlights</a></h2>
   <section class="sa-card nv-ch" aria-label="Chapters">
     {% for c in chapters %}{% set q = ch_counts.get(c.number, 0) %}
     <div class="row" data-ch="{{ c.number }}">

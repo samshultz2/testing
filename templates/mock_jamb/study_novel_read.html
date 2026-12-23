@@ -37,7 +37,16 @@
 .nr-seg a[aria-current]{background:#fff;color:#0f172a;box-shadow:0 2px 6px rgba(15,23,42,.08)}
 .nr-seg a:focus-visible{outline:2px solid var(--px);outline-offset:2px}
 .nr-page .meta a{color:var(--accent)}
+.nr-text h3.nr-h{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:.78em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:1.5em 0 .5em;line-height:1.4}
+.nr-text h3.nr-h:first-child{margin-top:0}
+.nr-text ul,.nr-text ol{margin:0 0 1em;padding-left:1.3em}
+.nr-text li{margin:0 0 .45em;padding-left:.2em}
+.nr-text li strong{color:var(--ink)}
+.nr-text h3+p,.nr-text ul+p,.nr-text ol+p{text-indent:0}
 .nr-text.sum p{text-indent:0}
+.nr-marks{max-width:42rem;margin:0 auto .8rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-size:.85rem;color:#475569}
+.nr-marks .p-btn{flex:none}
+.nr-marks span{flex:1;min-width:12rem}
 .nr-text.sum p:first-child::first-letter{float:none;font-size:inherit;padding:0;color:inherit;font-weight:inherit}
 .nr-done{display:flex;align-items:center;gap:.7rem;background:#f5f3ff;border-radius:14px;padding:.8rem .9rem;color:#4c1d95;font-size:.88rem}
 .nr-done i{font-size:1.2rem}
@@ -63,6 +72,11 @@
   <a href="{{ url_for('mock_jamb_portal.study_novel_read', number=ch.number, view='summary') }}" {% if view == 'summary' %}aria-current="page"{% endif %}><i class="fas fa-list-ul" aria-hidden="true"></i> Summary <small>{{ summary_minutes }} min</small></a>
 </nav>
 {% endif %}
+<div class="nr-marks">
+  <span><i class="fas fa-highlighter" aria-hidden="true"></i> Select text to highlight it as a key point, quote, character or theme, and add a note for the exam.</span>
+  <button type="button" class="p-btn sm ghost" id="nrMine"><i class="fas fa-list-check" aria-hidden="true"></i> My highlights</button>
+  <a class="p-btn sm ghost" href="{{ url_for('mock_jamb_portal.study_novel_marks') }}"><i class="fas fa-book-bookmark" aria-hidden="true"></i> All chapters</a>
+</div>
 <article class="nr-page" aria-labelledby="nrH">
   <span class="kick">Chapter {{ ch.number }}{% if view == 'summary' %} · Summary{% endif %}</span>
   <h1 id="nrH">{{ ch.title or parts[0] }}</h1>
@@ -88,6 +102,22 @@
 </div>
 {% endblock %}
 {% block scripts %}{% include "mock_jamb/_study_sw.html" %}
+<script src="{{ url_for('static', filename='js/novel_marks.js') }}?v=1" nonce="{{ csp_nonce }}"></script>
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var csrf=(document.querySelector('meta[name=csrf-token]')||{}).content||'';
+  function post(url,body,done){
+    fetch(url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRFToken':csrf,'X-Requested-With':'fetch'},body:JSON.stringify(body||{})})
+      .then(function(r){return r.json().catch(function(){return {};});})
+      .then(function(j){done(j);}).catch(function(){done({error:'No connection. Try again.'});});
+  }
+  NovelMarks.init({root:document.getElementById('nrText'), marks:{{ marks|tojson }}, chapter:{{ ch.number }},
+    view:{{ view|tojson }}, colors:{{ mark_colors|tojson }},
+    save:function(m,done){post({{ url_for('mock_jamb_portal.study_novel_marks')|tojson }},m,function(j){done(j.ok?j.mark:null,j.error);});},
+    remove:function(id,done){post({{ url_for('mock_jamb_portal.study_novel_marks')|tojson }}.replace(/\/?$/,'/')+id+'/delete',{},function(j){done(!!j.ok);});}});
+  document.getElementById('nrMine').addEventListener('click',function(){NovelMarks.list();});
+})();
+</script>
 <script nonce="{{ csp_nonce }}">
 (function(){
   var root=document.getElementById('nr'), K='nv_reader', key={{ ('nv_read_' ~ nkey)|tojson }}, me={{ ch.number }};

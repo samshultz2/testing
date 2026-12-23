@@ -58,7 +58,7 @@ window.renderQ=function(q){var h='';
   post({type:'pick',key:q.selected})})});
  window.__typeset();};
 document.addEventListener('copy',function(e){e.preventDefault()});
-document.addEventListener('contextmenu',function(e){e.preventDefault()});
+document.addEventListener('contextmenu',function(e){if(!window.__nmSelect)e.preventDefault()});
 </script>
 ${localMath ? '<script>' + localMath.replace(/<\/script/gi, '<\\/script') + '</script>' : `<script src="${base}/static/vendor/mathjax/tex-mml-chtml.js" async></script>`}
 </head><body><div id="root">${body}</div>

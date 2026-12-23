@@ -296,12 +296,111 @@ def _inline(s):
 
 
 def chapter_html(text):
-    """Safe HTML for a chapter: paragraphs, scene breaks, **bold** and _italic_."""
+    """Safe HTML for a chapter: paragraphs, scene breaks, **bold**, _italic_,
+    '#' headings and lists (see ``summary_html``; in a chapter a heading needs
+    '#' or a list right after it, and a line starting with a dash used for
+    dialogue is not a list)."""
+    return summary_html(text, chapter=True)
+
+
+_BULLET = re.compile(r'^\s*(?:[*\-•–]|\d{1,2}[.)])\s+(.+)$')
+_BULLET_CH = re.compile(r'^\s*(?:[*•]|\d{1,2}[.)])\s+(.+)$')      # in a chapter: no dashes (dialogue)
+_HASH = re.compile(r'^\s*#{1,4}\s+(.+?)\s*#*\s*$')
+_LABEL = re.compile(r'^((?:\*\*)?[^:.!?]{2,60}?(?:\*\*)?):\s+(.+)$')
+
+
+def _heading_like(ln, nxt):
+    """A short line with no closing punctuation, followed by a list or a new
+    paragraph: a heading the writer typed without '#' (e.g. "Characters to
+    Note")."""
+    t = ln.strip().strip('*').strip()
+    if not t or len(t) > 70 or len(t.split()) > 9 or _BULLET.match(ln) or _BREAK.match(ln):
+        return False
+    if t[-1] in '.,;!?"”’\')' or t[-1] == ':' and nxt is None:
+        return False
+    return nxt is None or bool(_BULLET.match(nxt))
+
+
+def _li(t):
+    """A list item, with a leading "Label:" in bold (e.g. "Ade's father: …")."""
+    m = _LABEL.match(t)
+    if m and '**' not in m.group(2)[:0] and len(m.group(1).split()) <= 7:
+        label = m.group(1).strip('*').strip()
+        return '<strong>%s:</strong> %s' % (_inline(label), _inline(m.group(2)))
+    return _inline(t)
+
+
+def summary_html(text, chapter=False):
+    """Safe HTML for a summary or study notes: headings ('#' lines, or short
+    lines standing alone or before a list), bullet and numbered lists (with
+    lines that wrap joined into their item), paragraphs, **bold**, _italic_,
+    and ``***`` breaks."""
     from markupsafe import Markup
-    parts = []
-    for p in paragraphs(text):
-        parts.append('<hr class="nr-break">' if p is None else '<p>%s</p>' % _inline(p))
-    return Markup('\n'.join(parts))
+    t = clean_body(text)
+    if not t:
+        return Markup('')
+    each_line = '\n\n' not in t               # no blank lines at all: every line is its own paragraph
+    blocks = [t] if each_line else t.split('\n\n')
+    bullet = _BULLET_CH if chapter else _BULLET
+    out = []
+    for block in blocks:
+        lines = [ln.rstrip() for ln in block.split('\n') if ln.strip()]
+        para, items, kind = [], [], None
+
+        def flush_para():
+            if para:
+                joined = ''
+                for ln in para:
+                    if joined.endswith('-') and not joined.endswith(' -') and ln[:1].islower():
+                        joined = joined[:-1] + ln
+                    else:
+                        joined = (joined + ' ' + ln).strip()
+                out.append('<p>%s</p>' % _inline(joined))
+                para.clear()
+
+        def flush_list():
+            nonlocal kind
+            if items:
+                tag = 'ol' if kind == 'ol' else 'ul'
+                out.append('<%s>\n%s\n</%s>' % (tag, '\n'.join('<li>%s</li>' % _li(x) for x in items), tag))
+                items.clear()
+            kind = None
+
+        alone = len(lines) == 1
+        for k, ln in enumerate(lines):
+            nxt = lines[k + 1] if k + 1 < len(lines) else None
+            if _BREAK.match(ln):
+                flush_para(); flush_list(); out.append('<hr class="nr-break">')
+                continue
+            h = _HASH.match(ln)
+            heading = False
+            if not h and not para:
+                if chapter:              # only before a list, never a lone short line of the story
+                    heading = nxt is not None and bool(bullet.match(nxt)) and _heading_like(ln, nxt)
+                else:
+                    heading = _heading_like(ln, nxt if not alone else None)
+            if h or heading:
+                flush_para(); flush_list()
+                out.append('<h3 class="nr-h">%s</h3>' % _inline((h.group(1) if h else ln.strip()).strip('*').strip()))
+                continue
+            b = bullet.match(ln)
+            if b:
+                flush_para()
+                k2 = 'ol' if re.match(r'^\s*\d', ln) else 'ul'
+                if kind and kind != k2:
+                    flush_list()
+                kind = k2
+                items.append(b.group(1).strip())
+                continue
+            if items and not each_line:                # a wrapped line of the last item
+                items[-1] = (items[-1] + ' ' + ln.strip()).strip()
+                continue
+            flush_list()
+            para.append(ln.strip())
+            if each_line:
+                flush_para()
+        flush_para(); flush_list()
+    return Markup('\n'.join(out))
 
 
 _CH_HEAD = re.compile(r'^\s*(?:chapter|chap\.?)\s+([0-9]+|[ivxlcdm]+|[a-z-]+)\b[\s.:\-–—]*(.*)$', re.I)

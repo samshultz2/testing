@@ -967,6 +967,25 @@ class JambNovelChapter(db.Model):
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
 
 
+class NovelMark(db.Model):
+    """A student's highlight on a novel chapter (or its summary), with an
+    optional note: what to remember for the exam. Found again on the page by
+    its quote (and a few words before it when the quote appears twice)."""
+    __tablename__ = 'novel_marks'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), nullable=False, index=True)
+    novel_id = db.Column(db.Integer, db.ForeignKey('jamb_novels.id', ondelete='CASCADE'), nullable=False)
+    chapter = db.Column(db.Integer, nullable=False)
+    view = db.Column(db.String(10), nullable=False, default='full')     # 'full' or 'summary'
+    quote = db.Column(db.Text, nullable=False)
+    prefix = db.Column(db.String(80), default='')
+    color = db.Column(db.String(10), nullable=False, default='key')     # key, quote, char, theme
+    note = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+    updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
+
+
 class MockJAMBOfflinePackage(db.Model):
     """A Mock JAMB paper set exported for an offline sitting (Exam Kit on a
     teacher's phone). Keeps every student's drawn paper, so results uploaded

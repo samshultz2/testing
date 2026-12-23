@@ -6572,13 +6572,58 @@ def study_novel_read(number):
         eng = study.english_subject()
         nq = len(study.novel_ids(eng.id, title, ch.number)) if eng is not None else 0
         view = 'summary' if (request.args.get('view') == 'summary' and (ch.summary or '').strip()) else 'full'
-        return render_template('mock_jamb/study_novel_read.html', student=_study_student(), title=title,
-                               nq=nq, view=view, summary=novels.chapter_html(ch.summary or ''),
+        from utils import novel_marks
+        student = _study_student()
+        return render_template('mock_jamb/study_novel_read.html', student=student, title=title,
+                               marks=novel_marks.marks_for(student.id, row.id, ch.number), mark_colors=novel_marks.COLORS,
+                               nq=nq, view=view, summary=novels.summary_html(ch.summary or ''),
                                summary_minutes=novels.read_minutes(novels.word_count(ch.summary or '')),
                                ch=ch, body=novels.chapter_html(ch.body), chapters=chs,
                                prev=(chs[i - 1] if i else None), nxt=(chs[i + 1] if i + 1 < len(chs) else None),
                                minutes=novels.read_minutes(ch.words), nkey=novels.key_for(title),
                                has_pdf=bool(row.pdf_downloadable is not False and novels.pdf_path(row)))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/novel/marks', methods=['GET', 'POST'])
+def study_novel_marks():
+    """The student's highlights and notes on the novel: GET the page that
+    lists them all (or JSON with ?json=1), POST to add or change one."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import novel_marks, novels
+        title, row = _student_novel()
+        if row is None:
+            abort(404)
+        student = _study_student()
+        if request.method == 'POST':
+            m, err = novel_marks.save(student.id, row.id, request.get_json(silent=True) or request.form)
+            return (jsonify(ok=True, mark=m) if m else (jsonify(ok=False, error=err), 400))
+        marks = novel_marks.marks_for(student.id, row.id)
+        if request.args.get('json'):
+            return jsonify(marks=marks)
+        from models import JambNovelChapter
+        chs = {c.number: c.title for c in row.chapters.filter_by(published=True).order_by(JambNovelChapter.number)}
+        color = request.args.get('color') if request.args.get('color') in novel_marks.COLORS else ''
+        return render_template('mock_jamb/study_novel_marks.html', student=student, title=title, chapters=chs,
+                               marks=[m for m in marks if not color or m['color'] == color], all_marks=marks,
+                               color=color, colors=novel_marks.COLORS)
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/novel/marks/<int:mid>/delete', methods=['POST'])
+def study_novel_mark_delete(mid):
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import novel_marks
+        title, row = _student_novel()
+        if row is None:
+            abort(404)
+        return jsonify(ok=bool(novel_marks.remove(_study_student().id, row.id, mid)))
     return _inner()
 
 

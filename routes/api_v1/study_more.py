@@ -330,7 +330,7 @@ def study_novel_questions():
 @student_required
 def study_novel_chapter(number):
     from models import JambNovelChapter
-    from utils import novels, study
+    from utils import novel_marks, novels, study
     title, row = _novel()
     if row is None:
         return api_error('No novel to read yet.', 404, 'none')
@@ -343,10 +343,37 @@ def study_novel_chapter(number):
     summary = (ch.summary or '').strip()
     return jsonify(title=title, number=ch.number, chapter_title=ch.title or '',
                    html=str(novels.chapter_html(ch.body)), minutes=novels.read_minutes(ch.words),
-                   summary_html=str(novels.chapter_html(summary)) if summary else '',
+                   summary_html=str(novels.summary_html(summary)) if summary else '',
                    summary_minutes=novels.read_minutes(novels.word_count(summary)) if summary else 0,
                    prev=chs[i - 1].number if i else None, next=chs[i + 1].number if i + 1 < len(chs) else None,
-                   questions=len(study.novel_ids(eng.id, title, ch.number)) if eng is not None else 0)
+                   questions=len(study.novel_ids(eng.id, title, ch.number)) if eng is not None else 0,
+                   marks=novel_marks.marks_for(g.api_student.id, row.id, ch.number))
+
+
+@api_v1_bp.route('/study/novel/marks', methods=['GET', 'POST'])
+@student_required
+def study_novel_marks():
+    """The student's highlights and notes on the novel (all chapters), or
+    POST one to add or change it."""
+    from utils import novel_marks
+    title, row = _novel()
+    if row is None:
+        return api_error('No novel to read yet.', 404, 'none')
+    st = g.api_student
+    if request.method == 'POST':
+        m, err = novel_marks.save(st.id, row.id, request.get_json(silent=True) or {})
+        return jsonify(ok=True, mark=m) if m else api_error(err, 400, 'invalid')
+    return jsonify(marks=novel_marks.marks_for(st.id, row.id), colors=novel_marks.COLORS)
+
+
+@api_v1_bp.route('/study/novel/marks/<int:mid>/delete', methods=['POST'])
+@student_required
+def study_novel_mark_delete(mid):
+    from utils import novel_marks
+    title, row = _novel()
+    if row is None:
+        return api_error('No novel to read yet.', 404, 'none')
+    return jsonify(ok=bool(novel_marks.remove(g.api_student.id, row.id, mid)))
 
 
 @api_v1_bp.route('/study/novel/pdf')

@@ -121,7 +121,7 @@ def ensure_mock_jamb_schema():
         from models.mock_jamb import MockJAMBSyllabus, MockJAMBSyllabusNode, StudyAnswer, StudyBookmark, StudyDaily
         from models.mock_jamb import StudyNote, QuestionReport, StudyAssignment, StudyAssignmentResult
         from models.mock_jamb import StudyPaper, StudyProgress, StudyPrefs, StudentPushSubscription, TopicNote
-        from models.mock_jamb import StudyCard, StudyPlan, JambNovel, JambNovelChapter, MockJAMBOfflinePackage
+        from models.mock_jamb import StudyCard, StudyPlan, JambNovel, JambNovelChapter, MockJAMBOfflinePackage, NovelMark
         from models.models_cbt import StudentPresence
         db.metadata.create_all(
             bind=engine,
@@ -131,7 +131,8 @@ def ensure_mock_jamb_schema():
                     StudyAssignmentResult.__table__, StudyPaper.__table__, StudyProgress.__table__,
                     StudyPrefs.__table__, StudentPushSubscription.__table__, TopicNote.__table__,
                     StudyCard.__table__, StudyPlan.__table__, StudentPresence.__table__,
-                    JambNovel.__table__, JambNovelChapter.__table__, MockJAMBOfflinePackage.__table__],
+                    JambNovel.__table__, JambNovelChapter.__table__, MockJAMBOfflinePackage.__table__,
+                    NovelMark.__table__],
             checkfirst=True,
         )
     except Exception:
