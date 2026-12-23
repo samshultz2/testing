@@ -381,12 +381,45 @@ def _text_cmds(s):
     return re.sub(r'(?<=\S) {2,}(?=\S)', ' ', ''.join(out))
 
 
+# ---- LaTeX tables ------------------------------------------------------------
+# \begin{tabular}{|c|c|} … \end{tabular} (also tabular*, tabularx, longtable,
+# array outside maths), optionally inside \begin{table} … \end{table} with
+# \centering and \caption{…}. Shown as a real table (utils.mathtext).
+TABULAR_RE = re.compile(
+    r"(?:\\begin\{table\*?\}(?:\[[^\]]*\])?\s*)?(?:\\centering\s*)?(?:\\caption\{(?P<cap1>[^{}]*)\}\s*)?"
+    r"\\begin\{(?P<env>tabularx|tabular\*?|longtable|array)\}(?:\[[a-z]\])?(?:\{[^{}]*\})??"
+    r"\{(?P<spec>(?:[^{}]|\{[^{}]*\})*)\}(?P<body>.*?)\\end\{(?P=env)\}"
+    r"(?:\s*\\caption\{(?P<cap2>[^{}]*)\})?(?:\s*\\end\{table\*?\})?", re.S)
+
+
+def split_tabular(text):
+    """[text, table, text, table, …, text]: the LaTeX tables (odd places) and
+    the text around them. Tables already inside \\( \\) / \\[ \\] are maths
+    (MathJax draws an array there) and are left in the text."""
+    s = str(text or '')
+    out, pos = [], 0
+    for m in TABULAR_RE.finditer(s):
+        before = s[:m.start()]
+        if m.group('env') == 'array' and (before.count('\\(') > before.count('\\)') or
+                                          before.count('\\[') > before.count('\\]')):
+            continue
+        out.append(s[pos:m.start()])
+        out.append(m.group(0))
+        pos = m.end()
+    out.append(s[pos:])
+    return out
+
+
 def normalize(text):
     """CBT question / option text made displayable everywhere: text-mode LaTeX
     commands become the app's ``[b]`` / ``[u]`` marks, then bare maths is
     wrapped in ``\\( … \\)``. Idempotent."""
     if not text or ('\\' not in str(text) and '$' not in str(text)):
         return text
+    if '\\begin{' in str(text) and TABULAR_RE.search(str(text)):
+        # a LaTeX table is kept as typed: it is drawn as a table when shown
+        return ''.join(p if i % 2 else (normalize(p) if p.strip() else p)
+                       for i, p in enumerate(split_tabular(str(text))))
     s = latex_blocks(str(text))           # \begin{align*} / itemize … first
     s = dollars(s)                         # $…$ / $$…$$ → \( … \) / \[ … \]
     s = _text_cmds(s)                      # \textbf{… $x$ …}: braces matched across the maths

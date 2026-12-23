@@ -114,7 +114,119 @@ def wrap_bare_marked(text):
     return ''.join(p if _BANK_MARK.fullmatch(p) else wrap_bare(p) for p in _BANK_MARK.split(s))
 
 
+_ALIGN = {'l': 'left', 'c': 'center', 'r': 'right', 'p': 'left', 'm': 'left', 'b': 'left', 'X': 'left'}
+_RULES = re.compile(r"\\(?:hline|toprule|midrule|bottomrule|cline\{[^{}]*\}|cmidrule(?:\([^)]*\))?\{[^{}]*\}|hhline\{[^{}]*\}|endhead|endfirsthead|endfoot|endlastfoot)")
+_MULTI = re.compile(r"^\\multicolumn\{(\d+)\}\{([^{}]*)\}\{((?:[^{}]|\{[^{}]*\})*)\}$", re.S)
+_MULTIROW = re.compile(r"^\\multirow\{\d+\}\{[^{}]*\}\{((?:[^{}]|\{[^{}]*\})*)\}$", re.S)
+_TAB_TEXT = re.compile(r"\\(textbf|textit|emph|underline|textrm|text|textsf|texttt)\s*\{((?:[^{}]|\{[^{}]*\})*)\}")
+_CELL_CSS = 'border:1px solid #94a3b8;padding:.3rem .65rem;vertical-align:middle;text-align:%s'
+
+
+def _col_aligns(spec):
+    spec = re.sub(r"[@!>]\{(?:[^{}]|\{[^{}]*\})*\}|<\{(?:[^{}]|\{[^{}]*\})*\}", '', spec or '')
+    spec = re.sub(r"\*\{(\d+)\}\{([^{}]*)\}", lambda m: m.group(2) * min(int(m.group(1)), 30), spec)
+    spec = re.sub(r"([pmb])\{[^{}]*\}", r"\1", spec)
+    return [_ALIGN[c] for c in spec if c in _ALIGN]
+
+
+def tabular_parse(src):
+    """One LaTeX table (see utils.latex_wrap.TABULAR_RE) read into
+    ``{'caption', 'head', 'rows': [[(cell, span, align), …], …]}``, or None.
+    Rows split at \\\\, cells at &, alignment from the column spec, \\multicolumn
+    spans; rules (\\hline …) are dropped (every cell gets a border). The first
+    row is a heading when a rule is drawn under it. The editor saves each new
+    line as [br], and a % is a per cent sign here, not a comment."""
+    from utils.latex_wrap import TABULAR_RE
+    m = TABULAR_RE.fullmatch(str(src or '').strip())
+    if not m:
+        return None
+    aligns = _col_aligns(m.group('spec'))
+    raw = re.split(r"\\\\(?:[ \t]*\[[^\]]*\])?", m.group('body').replace('[br]', '\n'))
+    rows, ruled_after = [], []
+    for r in raw:
+        if rows and _RULES.match(r.strip()):
+            ruled_after[-1] = True
+        r = _RULES.sub('', r).strip()
+        if not r:
+            continue
+        cells, col = [], 0
+        for c in re.split(r"(?<!\\)&", r):
+            c = c.strip()
+            span, al = 1, (aligns[col] if col < len(aligns) else 'left')
+            mm = _MULTI.match(c)
+            if mm:
+                span = max(1, min(int(mm.group(1)), 30))
+                a = _col_aligns(mm.group(2))
+                al = a[0] if a else al
+                c = mm.group(3)
+            mr = _MULTIROW.match(c)
+            if mr:
+                c = mr.group(1)
+            cells.append((c, span, al))
+            col += span
+        rows.append(cells)
+        ruled_after.append(False)
+    if not rows:
+        return None
+    return {'caption': m.group('cap1') or m.group('cap2') or '', 'head': len(rows) > 1 and ruled_after[0], 'rows': rows}
+
+
+def tabular_cell_text(cell):
+    """A table cell's LaTeX as bank text: \\textbf → [b], $…$ → \\( … \\), \\& → &."""
+    from utils.latex_wrap import dollars
+    t = cell.strip()
+    for _ in range(3):
+        t = _TAB_TEXT.sub(lambda m: ('[b]%s[/b]' if m.group(1) == 'textbf' else
+                                     '[u]%s[/u]' if m.group(1) == 'underline' else '%s') % m.group(2), t)
+    t = t.replace('\\&', '&').replace('\\%', '%').replace('\\#', '#').replace('\\_', '_')
+    t = re.sub(r"\\(?:centering|raggedright|raggedleft|small|footnotesize|large|Large|bfseries)\b\s*", '', t)
+    return dollars(t)
+
+
+def tabular_html(src):
+    """One LaTeX table as an HTML table (see tabular_parse)."""
+    t = tabular_parse(src)
+    if t is None:
+        return str(escape(src))
+    out = ['<div class="mjq-tablewrap" style="overflow-x:auto;max-width:100%;margin:.5rem 0">'
+           '<table class="mjq-table" style="border-collapse:collapse;font-size:.95em">']
+    if t['caption']:
+        out.append('<caption style="caption-side:top;font-weight:600;padding:.2rem 0;text-align:left">%s</caption>'
+                   % _qhtml(tabular_cell_text(t['caption'])))
+    for i, row in enumerate(t['rows']):
+        tag = 'th' if t['head'] and i == 0 else 'td'
+        css_extra = ';background:rgba(127,127,127,.12);font-weight:700' if tag == 'th' else ''
+        out.append('<tr>' + ''.join('<%s%s style="%s">%s</%s>' % (
+            tag, ' colspan="%d"' % span if span > 1 else '', _CELL_CSS % al + css_extra,
+            _qhtml(tabular_cell_text(c)), tag) for c, span, al in row) + '</tr>')
+    out.append('</table></div>')
+    return ''.join(out)
+
+
 def question_html(text):
+    """See _qhtml; LaTeX tables (\\begin{tabular} …) are drawn as tables."""
+    if text and '\\begin{' in str(text):
+        from utils.latex_wrap import split_tabular
+        parts = split_tabular(str(text))
+        if len(parts) > 1:
+            tables = parts[1::2]
+            s = ''
+            for i, p in enumerate(parts):
+                if i % 2:
+                    s += '\x00T%d\x00' % (i // 2)
+                else:
+                    if i:
+                        p = re.sub(r'^[ \t]*(?:\n|\[br\])', '', p)   # a table is a block: its own line break goes with it
+                    if i < len(parts) - 1:
+                        p = re.sub(r'(?:\n|\[br\])[ \t]*$', '', p)
+                    s += p
+            html = str(_qhtml(s))
+            html = re.sub('\x00T(\\d+)\x00', lambda m: tabular_html(tables[int(m.group(1))]), html)
+            return Markup(html)
+    return _qhtml(text)
+
+
+def _qhtml(text):
     """Escape ``text`` for safe display, rendering any ``[table: …]`` marker as a
     real HTML table and leaving ``\\( … \\)`` maths for MathJax. LaTeX maths
     environments (align*, cases, matrices …) become display maths and
@@ -143,7 +255,7 @@ def question_html(text):
             tag, plain = m.group(1), m.group(2)
             style = _LIST_STYLE + (';list-style:none;margin-left:.2rem' if plain
                                    else ';list-style:%s outside' % ('decimal' if tag == 'ol' else 'disc'))
-            items = ''.join('<li>%s</li>' % question_html(it.strip()) for it in m.group(3).split('[*]')[1:])
+            items = ''.join('<li>%s</li>' % _qhtml(it.strip()) for it in m.group(3).split('[*]')[1:])
             out.append('<%s class="q-list" style="%s">%s</%s>' % (tag, style, items, tag))
             pos = m.end()
         out.append(str(_inline_html(s[pos:])))

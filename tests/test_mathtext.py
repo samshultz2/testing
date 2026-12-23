@@ -66,3 +66,29 @@ def test_pictures_go_in_their_part_of_a_theory_answer():
     assert 'better point' in kept and 'k[br][img: A][br][b](b)[/b]' in kept and '[*]q1[/ul][img: B][br]' in kept
     # no parts: at the end
     assert put_in_part('Just text', 'a', '[img: X]') == 'Just text\n[img: X]'
+
+
+def test_latex_tables_draw_as_tables():
+    import re
+    from utils.mathtext import question_html
+    from utils.latex_wrap import normalize
+    from utils.cbt_paper import rich
+    t = ("Study the table.\n\\begin{tabular}{|l|c|r|}\n\\hline\nScore & 1 & 2 \\\\\n\\hline\n"
+         "Frequency & $x$ & 50\\% \\\\\n\\hline\n\\multicolumn{2}{|l|}{\\textbf{Total}} & 10 \\\\\n\\hline\n\\end{tabular}\nFind \\(x\\).")
+    h = re.sub(r' style="[^"]*"', '', str(question_html(t)))
+    assert h == ('Study the table.<div class="mjq-tablewrap"><table class="mjq-table"><tr><th>Score</th><th>1</th><th>2</th></tr>'
+                 '<tr><td>Frequency</td><td>\\(x\\)</td><td>50%</td></tr><tr><td colspan="2"><b>Total</b></td><td>10</td></tr>'
+                 '</table></div>Find \\(x\\).')
+    assert 'text-align:right' in str(question_html(t))
+    # kept as typed when saved; maths around it is still tidied
+    assert normalize(t) == t
+    assert normalize('So \\frac{1}{2} ' + t).startswith('So \\(\\frac{1}{2}\\) Study')
+    # the visual editor saves new lines as [br] and \% as %
+    e = '\\begin{tabular}{lr}[br]\\hline[br]Mass & 2 kg \\\\[br]\\hline[br]Rise & 50% \\\\[br]\\end{tabular}[br]Next'
+    assert re.sub(r' style="[^"]*"', '', str(question_html(e))).endswith('<td>Rise</td><td>50%</td></tr></table></div>Next')
+    # cells are escaped; a maths array stays maths; \begin{table} + caption
+    assert '&lt;b&gt;' in str(question_html('\\begin{tabular}{c} <b>x</b> \\end{tabular}'))
+    assert '<table' not in str(question_html('\\[\\begin{array}{|c|}\\hline x\\\\ \\hline\\end{array}\\]'))
+    assert '<caption' in str(question_html('\\begin{table}[h]\\centering\\caption{Marks}\\begin{tabular}{cc} a & b \\end{tabular}\\end{table}'))
+    # the printed paper gets the same rows
+    assert [b[1] for b in rich(t, 11, 400) if b[0] == 'table'] == [[['Score', '1', '2'], ['Frequency', '\\(x\\)', '50%'], ['[b]Total[/b]', '', '10']]]

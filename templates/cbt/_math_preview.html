@@ -78,6 +78,71 @@
     }
     if (pos < text.length) { var sp2 = document.createElement('span'); setMarked(sp2, text.slice(pos)); el.appendChild(sp2); }
   }
+  // LaTeX tables (\begin{tabular}{|c|c|} … \hline … \end{tabular}), drawn as on the
+  // student side (utils.mathtext.tabular_html). Built as DOM nodes, never as HTML.
+  var TABULAR = /(?:\\begin\{table\*?\}(?:\[[^\]]*\])?\s*)?(?:\\centering\s*)?(?:\\caption\{([^{}]*)\}\s*)?\\begin\{(tabularx|tabular\*?|longtable|array)\}(?:\[[a-z]\])?(?:\{[^{}]*\})??\{((?:[^{}]|\{[^{}]*\})*)\}([\s\S]*?)\\end\{\2\}(?:\s*\\caption\{([^{}]*)\})?(?:\s*\\end\{table\*?\})?/g;
+  var RULES = /\\(?:hline|toprule|midrule|bottomrule|cline\{[^{}]*\}|cmidrule(?:\([^)]*\))?\{[^{}]*\}|hhline\{[^{}]*\}|endhead|endfirsthead|endfoot|endlastfoot)/g;
+  var ALIGN = {l: 'left', c: 'center', r: 'right', p: 'left', m: 'left', b: 'left', X: 'left'};
+  function aligns(spec) {
+    spec = (spec || '').replace(/[@!>]\{(?:[^{}]|\{[^{}]*\})*\}|<\{(?:[^{}]|\{[^{}]*\})*\}/g, '')
+      .replace(/\*\{(\d+)\}\{([^{}]*)\}/g, function (m, n, c) { return new Array(Math.min(+n, 30) + 1).join(c); })
+      .replace(/([pmb])\{[^{}]*\}/g, '$1');
+    return spec.split('').filter(function (c) { return ALIGN[c]; }).map(function (c) { return ALIGN[c]; });
+  }
+  function cellText(t) {
+    for (var k = 0; k < 3; k++) t = t.replace(/\\(textbf|textit|emph|underline|textrm|text|textsf|texttt)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g,
+      function (m, c, x) { return c === 'textbf' ? '[b]' + x + '[/b]' : c === 'underline' ? '[u]' + x + '[/u]' : x; });
+    return envBlocks(t.replace(/\\([&%#_])/g, '$1').replace(/\\(?:centering|raggedright|raggedleft|small|footnotesize|large|Large|bfseries)\b\s*/g, '').trim());
+  }
+  function buildTable(m) {
+    var al = aligns(m[3]), rows = [], ruled = [];
+    m[4].replace(/\[br\]/g, '\n').split(/\\\\(?:[ \t]*\[[^\]]*\])?/).forEach(function (r) {
+      RULES.lastIndex = 0;
+      if (rows.length && /^\s*\\(?:hline|toprule|midrule|bottomrule|cline|cmidrule|hhline)/.test(r)) ruled[ruled.length - 1] = true;
+      r = r.replace(RULES, '').trim();
+      if (r) { rows.push(r); ruled.push(false); }
+    });
+    var wrap = document.createElement('div'); wrap.style.cssText = 'overflow-x:auto;max-width:100%;margin:.5rem 0;white-space:normal';
+    var tb = document.createElement('table'); tb.style.cssText = 'border-collapse:collapse;font-size:.95em';
+    var cap = m[1] || m[5];
+    if (cap) { var c0 = document.createElement('caption'); c0.style.cssText = 'caption-side:top;font-weight:600;text-align:left;padding:.2rem 0'; setMarked(c0, cellText(cap)); tb.appendChild(c0); }
+    var head = rows.length > 1 && ruled[0];
+    rows.forEach(function (r, i) {
+      var tr = document.createElement('tr'), col = 0;
+      r.split(/(?<!\\)&/).forEach(function (c) {
+        c = c.trim();
+        var span = 1, a = al[col] || 'left', mm = c.match(/^\\multicolumn\{(\d+)\}\{([^{}]*)\}\{((?:[^{}]|\{[^{}]*\})*)\}$/);
+        if (mm) { span = Math.max(1, Math.min(+mm[1], 30)); a = aligns(mm[2])[0] || a; c = mm[3]; }
+        var mr = c.match(/^\\multirow\{\d+\}\{[^{}]*\}\{((?:[^{}]|\{[^{}]*\})*)\}$/); if (mr) c = mr[1];
+        var td = document.createElement(head && i === 0 ? 'th' : 'td');
+        if (span > 1) td.colSpan = span;
+        td.style.cssText = 'border:1px solid #94a3b8;padding:.3rem .65rem;vertical-align:middle;white-space:pre-wrap;text-align:' + a +
+          (head && i === 0 ? ';background:rgba(127,127,127,.12);font-weight:700' : ';font-weight:400');
+        setMarked(td, cellText(c)); tr.appendChild(td); col += span;
+      });
+      tb.appendChild(tr);
+    });
+    wrap.appendChild(tb);
+    return wrap;
+  }
+  // text with any LaTeX tables in it: tables drawn, the text between shown by fill(el, text)
+  function withTables(el, text, fill) {
+    TABULAR.lastIndex = 0;
+    if (text.indexOf('\\begin{') < 0 || !TABULAR.test(text)) { fill(el, text); return; }
+    el.textContent = '';
+    var pos = 0, m;
+    TABULAR.lastIndex = 0;
+    while ((m = TABULAR.exec(text))) {
+      var before = text.slice(0, m.index);
+      if (m[2] === 'array' && ((before.split('\\(').length > before.split('\\)').length) || (before.split('\\[').length > before.split('\\]').length))) continue;
+      var t = text.slice(pos, m.index).replace(/(?:\n|\[br\])[ \t]*$/, '');
+      if (t) { var sp = document.createElement('span'); fill(sp, t); el.appendChild(sp); }
+      el.appendChild(buildTable(m));
+      pos = TABULAR.lastIndex;
+      var after = text.slice(pos).match(/^[ \t]*(?:\n|\[br\])/); if (after) pos += after[0].length;
+    }
+    if (pos < text.length) { var sp2 = document.createElement('span'); fill(sp2, text.slice(pos)); el.appendChild(sp2); }
+  }
   function setMarked(el, text) {
     el.textContent = '';
     var s = text.replace(/\\textbf\s*\{([^{}]*)\}/g, '[b]$1[/b]').replace(/\\underline\s*\{([^{}]*)\}/g, '[u]$1[/u]')
@@ -172,11 +237,11 @@
       var wt = whyF ? (window.MathRich && whyF.mrEditor ? MathRich.serialize(whyF) : whyF.value).trim() : '';
       why.hidden = !wt;
       why.firstElementChild.textContent = (whyF && whyF.getAttribute('data-math-explain')) || 'Why';
-      setRich(why.lastElementChild, wrapBare(envBlocks(wt)));
+      withTables(why.lastElementChild, wt, function (e, t) { setRich(e, wrapBare(envBlocks(t))); });
     }
     var any = text || fields.some(function (f) { return f.value.trim(); });
     empty.hidden = !!(any || !img.hidden); q.hidden = !text; opts.hidden = !any;
-    setMarked(q, envBlocks(text));
+    withTables(q, text, function (e, t) { setMarked(e, envBlocks(t)); });
     var ok = correct();
     opts.innerHTML = '';
     fields.forEach(function (f) {
@@ -184,7 +249,7 @@
       var li = document.createElement('li');
       if (letter && letter === ok) li.className = 'ok';
       var l = document.createElement('span'); l.className = 'l'; l.textContent = letter;
-      var t = document.createElement('span'); setMarked(t, envBlocks(f.value.trim()) || '—');
+      var t = document.createElement('span'); withTables(t, f.value.trim() || '—', function (e, x) { setMarked(e, envBlocks(x)); });
       li.appendChild(l); li.appendChild(t);
       if (letter && letter === ok) { var tag = document.createElement('span'); tag.className = 'ok-tag'; tag.textContent = 'Correct'; li.appendChild(tag); }
       opts.appendChild(li);

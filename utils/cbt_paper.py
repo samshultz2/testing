@@ -147,6 +147,25 @@ def rich(text, size, max_w, style='R'):
             blocks.append(('p', cur))
         cur = []
 
+    if '\\begin{' in s:
+        # LaTeX tables (\begin{tabular} …) as the [table: …] rows below
+        from utils.latex_wrap import split_tabular
+        from utils.mathtext import tabular_parse, tabular_cell_text
+        parts = split_tabular(s)
+        if len(parts) > 1:
+            s = ''
+            for i, part in enumerate(parts):
+                t = tabular_parse(part) if i % 2 else None
+                if t is None:
+                    s += part
+                    continue
+                rows = []
+                for row in t['rows']:
+                    cells = []
+                    for c, span, _ in row:      # a spanning cell, then blanks under the columns it covers
+                        cells += [tabular_cell_text(c).replace('|', '/').replace(';', ',')] + [''] * (span - 1)
+                    rows.append(cells)
+                s += '\n[table: %s]\n' % ' ; '.join(' | '.join(r) for r in rows)
     pos = 0
     tokens = []
     for m in re.finditer(r"%s|%s" % (_TABLE.pattern, _IMG.pattern), s, re.S):
