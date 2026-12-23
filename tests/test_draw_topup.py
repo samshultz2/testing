@@ -57,8 +57,14 @@ def test_english_bundled_blueprint_and_previous():
     import json
     d = json.load(open('data/jamb_syllabi/english_language.json'))
     counts = {x['section']: x['count'] for x in d['blueprint']}
-    assert counts['comprehension'] == 10 and counts['summary'] == 0 and sum(counts.values()) == 60
-    assert _PREVIOUS_BLUEPRINTS['english language'] == [{'comprehension': 5, 'summary': 5}]
+    # the JAMB syllabus: comprehension 1 passage / 5, cloze 1 passage / 10, reading text 10,
+    # sentence interpretation, antonyms, synonyms 5 each, basic grammar 10, five oral forms 2 each
+    assert [(x['section'], x['count']) for x in d['blueprint'] if x['count']] == [
+        ('comprehension', 5), ('cloze', 10), ('reading_text', 10), ('sentence_interpretation', 5),
+        ('antonyms', 5), ('synonyms', 5), ('basic_grammar', 10), ('vowels', 2), ('consonants', 2),
+        ('rhymes', 2), ('word_stress', 2), ('emphatic_stress', 2)]
+    assert {x['section']: x['per_passage'] for x in d['blueprint'] if x.get('passage')}['cloze'] == 10
+    assert _PREVIOUS_BLUEPRINTS['english language'][0] == {'comprehension': 10, 'summary': 0, 'reading_text': 5}
 
 
 def test_sync_blueprint_updates_only_untouched(app):
@@ -67,9 +73,8 @@ def test_sync_blueprint_updates_only_untouched(app):
     from utils.syllabus_sections import sync_blueprint
     d = json.load(open('data/jamb_syllabi/english_language.json'))
     old = [dict(x) for x in d['blueprint']]
-    for x in old:
-        if x['section'] in ('comprehension', 'summary'):
-            x['count'] = 5
+    for x in old:                                             # the previous bundled file
+        x['count'] = {'comprehension': 10, 'summary': 0, 'reading_text': 5}.get(x['section'], x['count'])
     edited = [dict(x) for x in old]
     edited[-1]['count'] += 1                                  # someone changed it by hand
     with app.app_context():
@@ -82,8 +87,8 @@ def test_sync_blueprint_updates_only_untouched(app):
             out.append((s, y, sync_blueprint(s)))
         try:
             (s1, y1, ch1), (s2, y2, ch2) = out
-            assert sorted(ch1) == [('comprehension', 5, 10), ('summary', 5, 0)]
-            assert {x['section']: x['count'] for x in json.loads(y1.blueprint)}['comprehension'] == 10
+            assert sorted(ch1) == [('comprehension', 10, 5), ('reading_text', 5, 10)]
+            assert {x['section']: x['count'] for x in json.loads(y1.blueprint)}['comprehension'] == 5
             assert ch2 == [] and json.loads(y2.blueprint) == edited
         finally:
             for s, y, _ in out:

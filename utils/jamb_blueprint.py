@@ -61,28 +61,26 @@ def _sec(key, label, count, passage=False, per_passage=5):
 # per-subject blueprints (section → count), reflecting the real UTME paper
 # ---------------------------------------------------------------------------
 JAMB_BLUEPRINT = {
-    # Real UTME Use of English (60): Comprehension (3 passages) + Cloze
-    # (1 passage) + Sentence Interpretation + Antonyms + Synonyms + Lexis &
-    # Structure (sentence completion) + Test of Orals + questions on the
-    # recommended Novel/reading text. Counts vary slightly by year and are
-    # editable per mock; they sum to 60 here.
-    # Real UTME Use of English (60), in the order JAMB presents them:
-    # Section A — Comprehension & Summary (25): Comprehension (2 passages, 10) +
-    # Cloze (1 passage, 5) + the Prescribed Reading text / recommended Novel (10).
-    # Section B — Lexis & Structure (25): Sentence Interpretation (5), Synonyms (5),
-    # Antonyms (5), Sentence Completion (10, where register questions now live).
-    # Section C — Oral English / Test of Orals (10).
+    # Use of English (60), as the JAMB syllabus sets it out (section D, "The
+    # structure of the examination"), in that order:
+    # Section A, Comprehension and Summary (25): 1 comprehension passage (5),
+    #   1 cloze passage (10), the reading text (10).
+    # Section B, Lexis and Structure (25): sentence interpretation (5),
+    #   antonyms (5), synonyms (5), basic grammar (10).
+    # Section C, Oral Forms (10): vowels, consonants, rhymes, word stress and
+    #   emphatic stress, 2 each. (The bundled English syllabus splits these
+    #   five out; without it they share one Oral Forms section.)
     'english language': {
         'total': 60,
         'sections': [
-            _sec('comprehension', 'Comprehension', 10, passage=True, per_passage=5),
-            _sec('cloze', 'Cloze passage', 5, passage=True, per_passage=5),
-            _sec('novel', 'Recommended Novel / reading text', 10),
-            _sec('sentence_interpretation', 'Sentence Interpretation', 5),
-            _sec('synonyms', 'Synonyms', 5),
+            _sec('comprehension', 'Comprehension passage', 5, passage=True, per_passage=5),
+            _sec('cloze', 'Cloze passage', 10, passage=True, per_passage=10),
+            _sec('novel', 'Reading text', 10),
+            _sec('sentence_interpretation', 'Sentence interpretation', 5),
             _sec('antonyms', 'Antonyms', 5),
-            _sec('lexis_structure', 'Sentence Completion (Lexis & Structure)', 10),
-            _sec('oral', 'Test of Orals', 10),
+            _sec('synonyms', 'Synonyms', 5),
+            _sec('lexis_structure', 'Basic grammar', 10),
+            _sec('oral', 'Oral forms', 10),
         ],
     },
     'mathematics': {

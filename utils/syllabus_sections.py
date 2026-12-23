@@ -106,9 +106,12 @@ def resection(subject, apply=False, limit_samples=6):
 # A school's stored blueprint that still equals one of these exactly was never
 # edited by hand, so it is safe to bring up to date.
 _PREVIOUS_BLUEPRINTS = {
-    # Summary was its own 5-question passage section; JAMB sets those questions
-    # on the comprehension passages, so Comprehension is now 10 and Summary 0.
-    'english language': [{'comprehension': 5, 'summary': 5}],
+    # The JAMB Use of English syllabus (section D, structure of the exam):
+    # Comprehension 1 passage / 5, Cloze 1 passage / 10, Reading text 10.
+    # Earlier files had Comprehension 10 / Reading text 5, and before that a
+    # separate 5-question Summary passage.
+    'english language': [{'comprehension': 10, 'summary': 0, 'reading_text': 5},
+                         {'comprehension': 5, 'summary': 5, 'reading_text': 5}],
 }
 
 

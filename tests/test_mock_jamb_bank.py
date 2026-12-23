@@ -319,18 +319,19 @@ def test_novel_section_draws_only_approved_novel(app):
 
 def test_cloze_passage_trimmed_to_section_count(app):
     """A scraped cloze passage with more blanks than the blueprint's cloze count is
-    trimmed to the target (5) instead of overshooting the paper (regression: 65)."""
+    trimmed to the target (10, as the JAMB syllabus sets it) instead of
+    overshooting the paper (regression: 65)."""
     from utils.mock_jamb_sitting import subject_items
     with app.app_context():
         _SEQ[0] += 1
         bid = Branch.get_default().id
         eng = Subject.query.filter_by(name='English Language').first() or Subject(name='English Language', is_active=True)
         db.session.add(eng); db.session.flush()
-        # one cloze passage carrying TEN blanks (older scraped format)
+        # one cloze passage carrying FOURTEEN blanks
         pas = MockJAMBPassage(mock_exam_id=None, subject_id=eng.id, section='cloze',
                               kind='cloze', title='Cloze', body='text', order=0)
         db.session.add(pas); db.session.flush()
-        for i in range(10):
+        for i in range(14):
             db.session.add(MockJAMBQuestion(
                 mock_exam_id=None, subject_id=eng.id, section='cloze', passage_id=pas.id,
                 question_text=f'blank {i}', option_a='a', option_b='b', option_c='c',
@@ -341,8 +342,8 @@ def test_cloze_passage_trimmed_to_section_count(app):
         db.session.add(ex); db.session.flush()
         att = MockJAMBAttempt(mock_exam_id=ex.id, student_id=1); db.session.add(att); db.session.flush()
         items, served = subject_items(ex, eng.id, att)
-        # cloze section target is 5 -> only 5 of the 10 blanks are served
-        assert len(served) == 5
+        # cloze section target is 10 -> only 10 of the 14 blanks are served
+        assert len(served) == 10
         MockJAMBQuestion.query.filter_by(subject_id=eng.id).delete()
         MockJAMBPassage.query.filter_by(subject_id=eng.id).delete()
         db.session.commit()
