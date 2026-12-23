@@ -141,9 +141,9 @@ if (!web) {
         const uid = me?.user?.id;
         if (uid) {
           const att = await import('./offline/attendance');
-          await att.initAttendance(uid); await att.syncAttendance();
+          await att.initAttendance(uid); await att.syncAttendance({ sendOnly: true });
           const sc = await import('./offline/scores');
-          await sc.initScores(uid); await sc.syncScores();
+          await sc.initScores(uid); await sc.syncScores({ sendOnly: true });
         }
         const { flush } = await import('./outbox');
         await flush();

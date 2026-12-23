@@ -160,7 +160,7 @@ export function AttMarkScreen({ route, navigation }: any) {
     setMsg({ tone: res.copied ? 'success' : 'warn', text: res.copied ? `Copied ${res.copied} marks from ${niceDate(res.from)}.` : (res.note || 'Nothing to copy from the previous school day.') });
     roster.reload();
   };
-  const reload = () => { if (local) syncAttendance(); else roster.reload(); };
+  const reload = () => { if (local) syncAttendance({ now: true }); else roster.reload(); };
   const loadingRoster = local ? false : roster.loading;
 
   if (!d) return ctx.error ? <Screen><ErrorBox message={ctx.error} onRetry={ctx.refresh} /></Screen> : <Loading page />;

@@ -76,7 +76,7 @@ export async function setKept(id: number, on: boolean) {
     const p = await pending();
     if (!p.some((c) => c.assignment_id === id)) await vault.del(K.cls(id));
   }
-  if (on) await syncAttendance();
+  if (on) await syncAttendance({ now: true });
   else emit({ classes: next.length });
 }
 
@@ -109,17 +109,21 @@ export async function saveLocal(assignment_id: number, entries: { enrollment_id:
 // ---- talking to the school -------------------------------------------------------
 const offlineErr = (e: any) => e instanceof ApiError ? e.code === 'offline' : true;
 let running: Promise<boolean> | null = null;
+let lastPull = 0;
+const PULL_EVERY = 10 * 60 * 1000;   // fetching every register is work for the phone: not on every tick
 
 /** Send waiting edits, then bring every kept register up to date.
  *  Resolves true when the phone and the school agree. */
-export function syncAttendance(opts: { full?: boolean } = {}): Promise<boolean> {
+/** ``now``: someone asked (pull to refresh, Sync now), so fetch even if it was done lately. */
+export function syncAttendance(opts: { full?: boolean; now?: boolean; sendOnly?: boolean } = {}): Promise<boolean> {
   if (!userId) return Promise.resolve(false);
   if (running) return running;
   running = (async () => {
     emit({ syncing: true, error: '' });
     try {
+      const sent = (await pending()).length > 0;
       await push();
-      await pull(!!opts.full);
+      if (!opts.sendOnly && (opts.full || opts.now || sent || Date.now() - lastPull > PULL_EVERY)) { await pull(!!opts.full); lastPull = Date.now(); }
       const s = await syncDoc();
       s.last_ok = Date.now();
       await vault.set(K.sync, s);
@@ -227,7 +231,8 @@ async function pull(full: boolean) {
         if (waiting.has(`${id}|${eid}|${date}`)) marks[eid] = { ...(marks[eid] || {}), [date]: v };
       }));
     }
-    await vault.set(K.cls(id), { id: d.id, name: d.name, term_id: d.term_id, students: d.students, marks, server_time: d.server_time });
+    // (server_time lives in the sync doc only, so an unchanged register isn't rewritten)
+    await vault.set(K.cls(id), { id: d.id, name: d.name, term_id: d.term_id, students: d.students, marks });
     s.since[String(id)] = d.server_time;
   }
   // registers no longer kept or no longer allowed
@@ -252,6 +257,7 @@ export async function wipeAttendance() {
 
 /** Sync when the app comes back, when the connection returns and every 5 minutes. */
 export function startAttendanceSync(uid: number) {
+  lastPull = 0;
   initAttendance(uid).then(() => syncAttendance());
   const a = AppState.addEventListener('change', (st) => { if (st === 'active') syncAttendance(); });
   let n: { remove: () => void } | null = null;

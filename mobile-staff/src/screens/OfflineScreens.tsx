@@ -183,7 +183,7 @@ export function OfflineScreen({ navigation }: any) {
   const waiting = (doAtt ? st.pending : 0) + (doSc ? sc.pending : 0) + (ck?.pending || 0) + (doLib && lb ? lb.pending : 0);
   const syncAll = async () => {
     if (doStu) syncStudents(true).then(loadDir);
-    const r = await Promise.all([doAtt ? syncAttendance() : true, doSc ? syncScores({ full: true }) : true, syncClock(), doLib ? syncLibrary({ full: true }) : true]);
+    const r = await Promise.all([doAtt ? syncAttendance({ now: true }) : true, doSc ? syncScores({ full: true }) : true, syncClock(), doLib ? syncLibrary({ full: true }) : true]);
     if (r.every(Boolean)) haptic.success();
   };
   return (

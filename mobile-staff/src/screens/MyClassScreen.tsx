@@ -69,7 +69,7 @@ export default function MyClassScreen({ navigation }: any) {
   }, []);
   useEffect(() => { load(); }, [load]);
   useEffect(() => navigation.addListener('focus', load), [navigation, load]);
-  const refresh = async () => { setBusy(true); await Promise.all([syncAttendance(), syncStudents(true)]); await load(); setBusy(false); };
+  const refresh = async () => { setBusy(true); await Promise.all([syncAttendance({ now: true }), syncStudents(true)]); await load(); setBusy(false); };
 
   if (!mine) return <Loading page />;
   if (!mine.length) {

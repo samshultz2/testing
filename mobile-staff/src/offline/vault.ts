@@ -5,7 +5,7 @@
 // the phone, kept in the Android Keystore (SecureStore) and never leaves it;
 // the sealed files live in the app's private storage, which Android backups
 // skip (allowBackup is off). Everything is wiped on sign-out.
-import { Platform } from 'react-native';
+import { InteractionManager, Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import * as FileSystem from 'expo-file-system';
 import * as Crypto from 'expo-crypto';
@@ -72,9 +72,9 @@ async function delRaw(name: string) {
   await FileSystem.deleteAsync(DIR + safe(name), { idempotent: true }).catch(() => {});
 }
 
-function seal(k: Uint8Array, name: string, value: unknown) {
+function seal(k: Uint8Array, name: string, json: string) {
   const iv = Crypto.getRandomBytes(12);
-  const ct = gcm(k, iv, utf8ToBytes(name)).encrypt(utf8ToBytes(JSON.stringify(value)));
+  const ct = gcm(k, iv, utf8ToBytes(name)).encrypt(utf8ToBytes(json));
   const out = new Uint8Array(12 + ct.length); out.set(iv, 0); out.set(ct, 12);
   return b64(out);
 }
@@ -88,6 +88,17 @@ function open<T>(k: Uint8Array, name: string, raw: string): T | null {
 // ---- the store -----------------------------------------------------------------
 const cache = new Map<string, unknown>();
 const writes = new Map<string, Promise<void>>();
+// A fingerprint of what each record last held on disk, so saving the same
+// content again (most background syncs) skips the encryption and the write.
+const saved = new Map<string, string>();
+function print(json: string) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < json.length; i++) { h ^= json.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return json.length + ':' + (h >>> 0).toString(36);
+}
+// Encryption runs on the same thread as the screen: wait for scrolling and
+// animations to finish first, so the app doesn't stutter.
+const idle = () => new Promise<void>((r) => { InteractionManager.runAfterInteractions(() => r()); });
 
 export const vault = {
   async get<T>(name: string): Promise<T | null> {
@@ -95,21 +106,28 @@ export const vault = {
     const raw = await readRaw(name);
     if (!raw) return null;
     const v = open<T>(await keyGet(), name, raw);
-    if (v !== null) cache.set(name, v);
+    if (v !== null) { cache.set(name, v); saved.set(name, print(JSON.stringify(v))); }
     return v;
   },
   /** Saves in order per name; resolves once it is on disk. */
   async set(name: string, value: unknown) {
     cache.set(name, value);
     const prev = writes.get(name) || Promise.resolve();
-    const p = prev.then(async () => writeRaw(name, seal(await keyGet(), name, cache.get(name)))).catch(() => {});
+    const p = prev.then(async () => {
+      const json = JSON.stringify(cache.get(name));
+      const fp = print(json);
+      if (saved.get(name) === fp) return;                 // unchanged: nothing to do
+      if (!web) await idle();
+      await writeRaw(name, seal(await keyGet(), name, json));
+      saved.set(name, fp);
+    }).catch(() => {});
     writes.set(name, p);
     await p;
   },
-  async del(name: string) { cache.delete(name); await delRaw(name); },
+  async del(name: string) { cache.delete(name); saved.delete(name); await delRaw(name); },
   /** Every sealed record and the key itself. */
   async wipe() {
-    cache.clear();
+    cache.clear(); saved.clear();
     if (web) {
       Object.keys(globalThis.localStorage || {}).filter((k) => k.startsWith('ess_vault_')).forEach((k) => globalThis.localStorage?.removeItem(k));
       globalThis.localStorage?.removeItem(K_KEY);

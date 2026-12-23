@@ -108,14 +108,15 @@ const PULL_EVERY = 10 * 60 * 1000;   // sheets are fetched whole, so not on ever
 
 /** Send waiting scores, then refresh the kept sheets (always when asked or
  *  when something was sent; otherwise at most every 10 minutes). */
-export function syncScores(opts: { full?: boolean } = {}): Promise<boolean> {
+/** ``sendOnly``: in the background with the app closed, only send what waits. */
+export function syncScores(opts: { full?: boolean; sendOnly?: boolean } = {}): Promise<boolean> {
   if (!userId) return Promise.resolve(false);
   if (running) return running;
   running = (async () => {
     emit({ syncing: true, error: '' });
     try {
       const sent = await push();
-      if (opts.full || sent || Date.now() - lastPull > PULL_EVERY) { await pull(); lastPull = Date.now(); }
+      if (!opts.sendOnly && (opts.full || sent || Date.now() - lastPull > PULL_EVERY)) { await pull(); lastPull = Date.now(); }
       const s = await syncDoc();
       s.last_ok = Date.now();
       await vault.set(K.sync, s);
