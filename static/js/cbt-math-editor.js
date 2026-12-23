@@ -279,7 +279,33 @@
   var PANEL = true;
   if (TOUCH) document.documentElement.classList.add('mr-touch');
 
+  // A LaTeX table (array / tabular with \hline): MathLive can't edit one and
+  // rewrites it when read back, so it is kept exactly as typed in a fixed box
+  // (drawn in the preview; edited in the LaTeX code view).
+  var TABLE_TEX = /\\begin\{(?:array|tabular\*?|tabularx)\}|\\hline\b/;
+  function isTable(latex) { return TABLE_TEX.test(latex || ''); }
+  function makeRawChip(latex, display) {
+    var wrap = document.createElement('span');
+    wrap.className = 'mr-chip mr-raw';
+    wrap.contentEditable = 'false';
+    wrap.dataset.latex = latex || '';
+    if (display) wrap.dataset.display = '1';
+    var rows = (latex.match(/\\\\/g) || []).length;
+    var lab = document.createElement('span');
+    lab.className = 'mr-raw-l';
+    lab.textContent = '\u25A6 Table' + (rows ? ' \u00b7 ' + rows + ' rows' : '') + ' (kept as typed; edit it in LaTeX code)';
+    wrap.title = 'A table is kept exactly as typed. Switch to LaTeX code to change it.';
+    wrap.appendChild(lab);
+    var x = document.createElement('button');
+    x.type = 'button'; x.className = 'mr-chip-x'; x.tabIndex = -1;
+    x.setAttribute('aria-label', 'Remove this table'); x.title = 'Remove table';
+    x.textContent = '\u00d7';
+    wrap.appendChild(x);
+    return wrap;
+  }
+
   function makeChip(latex, display) {
+    if (isTable(latex)) return makeRawChip(latex, display);
     var wrap = document.createElement('span');
     wrap.className = 'mr-chip';
     wrap.contentEditable = 'false';
@@ -498,6 +524,15 @@
   }
 
   function initChip(ed, chip) {
+    if (chip.classList.contains('mr-raw')) {     // a table kept as typed: only the remove button
+      if (!chip.dataset.mrInit) {
+        chip.dataset.mrInit = '1';
+        chip.querySelector('.mr-chip-x').addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation(); removeChip(ed, chip, !TOUCH);
+        });
+      }
+      return null;
+    }
     var mf = chip.querySelector('math-field');
     if (!mf || mf.dataset.mrInit) return mf;
     mf.dataset.mrInit = '1';
@@ -712,6 +747,12 @@
   function insertParts(ed, text) {
     parse(text).forEach(function (p) {
       if (p.t === 'text') { insertMarked(ed, p.v); return; }
+      if (isTable(p.v)) {                        // kept as typed (see makeRawChip)
+        var r = rangeIn(ed); r.deleteContents();
+        var raw = makeRawChip(p.v, p.display);
+        r.insertNode(raw); tidy(ed); initChip(ed, raw); caretBeside(ed, raw, true);
+        return;
+      }
       var res = insertChipAt(ed, p.v);
       res.chip.dataset.latex = p.v;
       try { res.mf.value = p.v; } catch (e) { /* ignore */ }
@@ -815,6 +856,7 @@
         return;
       }
       if (ev.target.closest && ev.target.closest('.mr-chip-x')) return;
+      if (chip.classList.contains('mr-raw')) return;   // a table: nothing to edit here
       if (PANEL) return;                         // opens the Edit formula panel on click
       ed.contentEditable = 'false';
       var mf = chip.querySelector('math-field');

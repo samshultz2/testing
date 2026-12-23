@@ -416,10 +416,12 @@ def normalize(text):
     wrapped in ``\\( … \\)``. Idempotent."""
     if not text or ('\\' not in str(text) and '$' not in str(text)):
         return text
-    if '\\begin{' in str(text) and TABULAR_RE.search(str(text)):
-        # a LaTeX table is kept as typed: it is drawn as a table when shown
+    parts = split_tabular(str(text)) if '\\begin{' in str(text) and TABULAR_RE.search(str(text)) else [str(text)]
+    if len(parts) > 1:
+        # a LaTeX table is kept as typed: it is drawn as a table when shown.
+        # (An array inside \( \) is maths: no split, handled below.)
         return ''.join(p if i % 2 else (normalize(p) if p.strip() else p)
-                       for i, p in enumerate(split_tabular(str(text))))
+                       for i, p in enumerate(parts))
     s = latex_blocks(str(text))           # \begin{align*} / itemize … first
     s = dollars(s)                         # $…$ / $$…$$ → \( … \) / \[ … \]
     s = _text_cmds(s)                      # \textbf{… $x$ …}: braces matched across the maths

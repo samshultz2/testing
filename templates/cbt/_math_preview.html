@@ -145,8 +145,12 @@
   }
   function setMarked(el, text) {
     el.textContent = '';
-    var s = text.replace(/\\textbf\s*\{([^{}]*)\}/g, '[b]$1[/b]').replace(/\\underline\s*\{([^{}]*)\}/g, '[u]$1[/u]')
-                .replace(/\\(?:textit|emph|textrm|text)\s*\{([^{}]*)\}/g, '$1');
+    // \textbf{…} / \text{…} become marks only in the text: inside \( … \) / \[ … \] they are maths
+    var s = text.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/).map(function (part, i) {
+      if (i % 2) return part;
+      return part.replace(/\\textbf\s*\{([^{}]*)\}/g, '[b]$1[/b]').replace(/\\underline\s*\{([^{}]*)\}/g, '[u]$1[/u]')
+                 .replace(/\\(?:textit|emph|textrm|text)\s*\{([^{}]*)\}/g, '$1');
+    }).join('');
     var re = /\[(b|u)\]([\s\S]*?)\[\/\1\]/g, pos = 0, m;
     while ((m = re.exec(s))) {
       if (m.index > pos) el.appendChild(document.createTextNode(s.slice(pos, m.index)));
