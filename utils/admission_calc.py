@@ -28,6 +28,7 @@ LABELS = {'safe': 'Safe', 'borderline': 'Borderline', 'risky': 'Risky'}
 
 STD_POINTS = {'A1': 6, 'B2': 5, 'B3': 4, 'C4': 3, 'C5': 2, 'C6': 1}
 UNILAG_POINTS = {'A1': 4, 'B2': 3.6, 'B3': 3.2, 'C4': 2.8, 'C5': 2.4, 'C6': 2}
+DELSU_POINTS = {'A1': 6, 'B2': 5, 'B3': 4, 'C4': 3, 'C5': 3, 'C6': 3}
 UNIZIK_POINTS = {'A1': 18, 'B2': 16, 'B3': 14, 'C4': 12, 'C5': 10, 'C6': 8}
 
 # Starting points, by abbreviation in the institutions list. From published
@@ -35,8 +36,10 @@ UNIZIK_POINTS = {'A1': 18, 'B2': 16, 'B3': 14, 'C4': 12, 'C5': 10, 'C6': 8}
 PRESETS = {
     'UNIBEN': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=200,
                    note='JAMB ÷ 8 + PUTME ÷ 2. O\'level is needed but not scored.'),
-    'DELSU': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=160,
-                  note='JAMB ÷ 8 + PUTME ÷ 2 (some guides say 60/40).'),
+    'DELSU': dict(jamb_weight=70, putme_weight=0, putme_max=100, olevel_weight=30, min_jamb=160,
+                  olevel_points=DELSU_POINTS,
+                  note='JAMB 70% + O\'level 30% (WAEC/NECO). No PUTME test since 2025. '
+                       'O\'level points as reported: A1=6, B2=5, B3=4, any C=3.'),
     'UNIDEL': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=150,
                    note='No published method found: the common 50/50 method. Check the screening notice.'),
     'AUCHIPOLY': dict(jamb_weight=50, putme_weight=50, putme_max=100, olevel_weight=0, min_jamb=100,
@@ -57,18 +60,37 @@ PRESETS = {
                 note='Its admissions page says it holds no PUTME: admission by JAMB score.'),
 }
 
+# Earlier starting formulas: an unconfirmed formula still exactly like one of
+# these is moved to the current preset (one the admin edited or checked is kept).
+OLD_PRESETS = {
+    'DELSU': [dict(jamb_weight=50, putme_weight=50, olevel_weight=0)],
+}
+
 FIELDS = ('jamb_weight', 'putme_weight', 'putme_max', 'olevel_weight', 'olevel_count',
           'sitting_bonus', 'min_jamb', 'session', 'note')
 
 
 # ---- formulas -----------------------------------------------------------------
 def ensure_presets():
-    """Load the starting formulas once, for institutions that have none. Never
-    changes a formula that exists."""
+    """Load the starting formulas once, for institutions that have none, and
+    move untouched old starting formulas to the current ones. Never changes a
+    formula the admin edited or checked."""
     from models import db, University, AdmissionFormula
     try:
-        have = {f.university_id for f in AdmissionFormula.query.all()}
+        rows = AdmissionFormula.query.all()
+        have = {f.university_id for f in rows}
         added = 0
+        for f in rows:
+            u = f.university
+            abbr = (u.abbreviation or '') if u else ''
+            if f.confirmed or abbr not in OLD_PRESETS or abbr not in PRESETS:
+                continue
+            if any(all(float(getattr(f, k) or 0) == v for k, v in old.items()) for old in OLD_PRESETS[abbr]):
+                p = dict(PRESETS[abbr])
+                f.olevel_points = json.dumps(p.pop('olevel_points', STD_POINTS))
+                for k, v in p.items():
+                    setattr(f, k, v)
+                added += 1
         for abbr, p in PRESETS.items():
             u = University.query.filter_by(abbreviation=abbr).first()
             if u is None or u.id in have:

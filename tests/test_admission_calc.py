@@ -148,3 +148,32 @@ def test_staff_app_opens_admission_targets(app, client, aspirant, school):
     r = client.get('/api/v1/staff/site/mock-jamb/admission-targets', headers=h)
     assert r.status_code == 200, r.get_data(as_text=True)[:300]
     assert 'rows' in r.get_json() and 'counts' in r.get_json()
+
+
+def test_delsu_is_jamb_and_olevel_and_old_preset_moves(app, aspirant):
+    from models import db, Student, University, Course, AdmissionFormula
+    from utils import admission_calc as ac
+    with app.app_context():
+        u = University.query.filter_by(abbreviation='DELSU').first()
+        if u is None:
+            u = University(name='Delta State University, Abraka', abbreviation='DELSU', is_active=True)
+            db.session.add(u); db.session.commit()
+        AdmissionFormula.query.filter_by(university_id=u.id).delete()
+        # the old 50/50 starting formula, untouched by the admin
+        db.session.add(AdmissionFormula(university_id=u.id, jamb_weight=50, putme_weight=50, putme_max=100,
+                                        olevel_weight=0, min_jamb=160, confirmed=False))
+        db.session.commit()
+        ac.ensure_presets()
+        f = AdmissionFormula.query.filter_by(university_id=u.id).first()
+        assert (f.jamb_weight, f.putme_weight, f.olevel_weight) == (70, 0, 30)
+        st = db.session.get(Student, aspirant['sid'])
+        t = ac.target(st, u, db.session.get(Course, aspirant['course']))
+        # JAMB 280 → 49; O'level B2 5 + A1 6 + B3 4 + C4 3 + B2 5 = 23 of 30 → 23
+        assert t['parts']['jamb'] == 49.0 and t['parts']['olevel'] == 23.0 and t['putme_used'] is None
+        assert t['aggregate'] == 72.0 and t['need_putme'] is None
+        # an admin's own change is never replaced
+        f.jamb_weight, f.olevel_weight, f.putme_weight = 50, 0, 50
+        f.confirmed = True
+        db.session.commit()
+        ac.ensure_presets()
+        assert AdmissionFormula.query.filter_by(university_id=u.id).first().putme_weight == 50
