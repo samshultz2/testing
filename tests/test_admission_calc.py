@@ -249,3 +249,12 @@ def test_staff_app_exam_report_has_the_admission_aggregate(app, client, aspirant
     assert r.status_code == 200, r.get_data(as_text=True)[:300]
     t = r.get_json()['admission_target']['choices'][0]     # UNILAG at 60% PUTME: 35 + 18 + 17.2 = 70.2; target 78
     assert t['aggregate'] == pytest.approx(70.2) and t['target'] == 78.0 and t['to_target'] == pytest.approx(-7.8)
+
+
+def test_student_profile_has_the_admission_aggregate(app, auth_client, aspirant):
+    j = auth_client.get('/api/students/%d' % aspirant['sid']).get_json()
+    t = j['admission_target']['choices'][0]     # UNILAG at 60% PUTME: 70.2 against a target of 78
+    assert t['aggregate'] == pytest.approx(70.2) and t['target'] == 78.0 and t['to_target'] == pytest.approx(-7.8)
+    assert j['admission_target']['report_url'].endswith('/report#aspiration')
+    page = auth_client.get('/students/%d' % aspirant['sid']).get_data(as_text=True)
+    assert '"admission_target"' in page

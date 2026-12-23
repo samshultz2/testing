@@ -181,7 +181,66 @@ const ELIG_STYLE = {
 // The university-aspiration section of the profile: chosen-course verdict with a
 // gap-to-target progress bar, second choice, career goal, admission outcome and
 // any scholarships. Rendered whenever the student has any aspiration data.
-function AspirationCard({ s, asp, scholarships }) {
+const AGG_COL = { safe: '#137333', borderline: '#946200', risky: '#b3261e' };
+const g2 = (x) => String(Math.round(x * 100) / 100);
+
+// Each choice on the profile: current admission aggregate, the target (the
+// cut-off plus the margin, where "Safe" starts) and the gap, using each
+// institution's own formula (utils/admission_calc.py).
+function AdmissionAggregates({ at }) {
+  if (!at || !(at.choices || []).length) return null;
+  const jamb = at.jamb ? `${at.jamb.score} (${String(at.jamb.label).replace(/[Yy]our /g, '')})` : 'none yet';
+  const ol = { actual: 'WAEC results', mock: 'latest Mock WAEC' }[at.olevel_source] || 'no grades yet';
+  const putme = at.choices.some((t) => t.formula && t.formula.putme_mult);
+  return (
+    <div style={{ marginTop: '1rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '.5rem', flexWrap: 'wrap', alignItems: 'baseline' }}>
+        <strong style={{ fontSize: '.95rem' }}>Admission aggregate</strong>
+        {at.report_url && <a href={at.report_url} style={{ fontSize: '.82rem' }}>Full working on the exam report</a>}
+      </div>
+      <p className="text-muted" style={{ fontSize: '.8rem', margin: '.2rem 0 .5rem' }}>
+        JAMB used: {jamb} · O'level: {ol}{putme ? ` · PUTME: ${at.putme_pct}% expected` : ''}
+      </p>
+      {at.choices.map((t) => {
+        const col = AGG_COL[t.label] || '#5f6368';
+        const f = t.formula || {};
+        return (
+          <div key={`${t.university_id}-${t.course_id}`} style={{ border: '1px solid var(--border-color, #e5e7eb)', borderLeft: `4px solid ${col}`, borderRadius: 10, padding: '.6rem .8rem', marginBottom: '.55rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '.5rem', flexWrap: 'wrap' }}>
+              <strong>{t.head}: {t.course} · {t.abbreviation || t.university}</strong>
+              {t.label && <span style={{ fontWeight: 700, color: col }}>{t.label_text}</span>}
+            </div>
+            {t.status === 'ok' ? (
+              <>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(88px, 1fr))', gap: '.4rem', margin: '.45rem 0 .25rem' }}>
+                  {[[g2(t.aggregate), 'Current aggregate', null],
+                    [g2(t.target), 'Target (safe)', null],
+                    [`${t.to_target >= 0 ? '+' : ''}${g2(t.to_target)}`, t.to_target >= 0 ? 'Above the target' : 'Below the target', t.to_target >= 0 ? '#137333' : '#b3261e'],
+                    [g2(t.cutoff.aggregate), `Cut-off${t.cutoff.estimated ? ' (est.)' : ''}${t.scale !== 100 ? ` · of ${g2(t.scale)}` : ''}`, null]].map(([v, l, c]) => (
+                    <div key={l}><div style={{ fontSize: '1.25rem', fontWeight: 700, lineHeight: 1.2, color: c || undefined }}>{v}</div>
+                      <div className="text-muted" style={{ fontSize: '.72rem' }}>{l}</div></div>
+                  ))}
+                </div>
+                <div style={{ height: 8, borderRadius: 6, background: 'var(--gray-200, #e5e7eb)', overflow: 'hidden' }} title={`${t.progress}% of the target`}>
+                  <div style={{ width: (t.progress || 0) + '%', height: '100%', background: col }} />
+                </div>
+                <div style={{ fontSize: '.82rem', marginTop: '.35rem' }}>
+                  {t.to_target >= 0 ? 'At or above the target.' : <>To reach the target: {f.putme_mult ? (t.safe_putme == null ? "PUTME alone can't close it; " : t.safe_putme ? `PUTME ${t.safe_putme}/${f.putme_max}, or ` : '') : ''}{t.safe_jamb == null ? "JAMB alone can't close it." : `JAMB ${t.safe_jamb}${t.jamb_used != null && t.safe_jamb > t.jamb_used ? ` (+${t.safe_jamb - t.jamb_used})` : ''}.`}</>}
+                  {' '}<span className="text-muted">{f.text}{f.confirmed ? '' : ' · formula not yet confirmed'}</span>
+                </div>
+              </>
+            ) : t.status === 'no_jamb'
+              ? <div className="text-muted" style={{ fontSize: '.82rem', marginTop: '.3rem' }}>No JAMB score yet (real, Mock JAMB or practice), so no current aggregate.</div>
+              : <div style={{ fontSize: '.82rem', marginTop: '.3rem' }}>Current aggregate <strong>{g2(t.aggregate)}</strong>. No cut-off for this course yet, so no target.</div>}
+            {(t.reasons || []).map((r) => <div key={r} style={{ fontSize: '.8rem', color: '#b3261e', marginTop: '.2rem' }}>⚠ {r}</div>)}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function AspirationCard({ s, asp, scholarships, agg }) {
   const hasAny = s.target_university || s.target_course || s.jamb_target || s.career_goal ||
     s.admission_status || (scholarships && scholarships.length) ||
     (s.waec_subjects && s.waec_subjects.length) || (s.jamb_subjects && s.jamb_subjects.length);
@@ -208,6 +267,7 @@ function AspirationCard({ s, asp, scholarships }) {
           <Info label="JAMB Subjects">{(s.jamb_subjects || []).join(', ') || 'Not set'}</Info>
         </div>
 
+        <AdmissionAggregates at={agg} />
         {pct != null && (
           <div style={{ marginTop: '1rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '.85rem', marginBottom: '.3rem' }}>
@@ -523,7 +583,7 @@ export default function ViewApp({ initial }) {
                   <Info label="Stream" copy={s.stream}>{s.stream || 'Not set'}</Info>
                 </div>
               </Section>
-              <AspirationCard s={s} asp={asp} scholarships={d.scholarships || []} />
+              <AspirationCard s={s} asp={asp} scholarships={d.scholarships || []} agg={d.admission_target} />
               {((d.identity && d.identity.nin) || s.house || s.boarding_status) && (
                 <Section icon="fa-id-card" title="Identity & Pastoral">
                   <div className="info-grid">

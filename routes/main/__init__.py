@@ -3,7 +3,7 @@ Main routes for dashboard and general pages
 """
 import re
 from utils import timeutil
-from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify, session, abort
+from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify, session, abort, current_app
 from utils.helpers import get_active_term, get_active_session, safe_redirect
 from utils.web_exports import xlsx_response, pdf_response, formula_guard
 from datetime import date, timedelta
@@ -2436,6 +2436,24 @@ def _sibling_suggestions(student):
     return out
 
 
+def _view_admission_target(student):
+    """The admission aggregate for each choice on the profile (current,
+    target, gap), with each institution's own formula; None without a choice."""
+    if not (student.target_university_id and student.target_course_id) and \
+            not (student.target2_university_id and student.target2_course_id):
+        return None
+    try:
+        from utils import admission_calc
+        from utils.helpers import get_active_session
+        sess = get_active_session()
+        out = admission_calc.student_view(student, {}, sess.id if sess else None)
+        out['report_url'] = url_for('results.student_report', student_id=student.id) + '#aspiration'
+        return out
+    except Exception:
+        current_app.logger.exception('student profile: admission aggregate failed')
+        return None
+
+
 def _student_view_payload(student):
     """Everything the student detail page shows, JSON-serialisable."""
     # Latest term first and, within a term, the class they're in NOW (a student
@@ -2478,6 +2496,7 @@ def _student_view_payload(student):
             'graduated_on': (student.graduation_date.strftime('%d %b %Y') if student.graduation_date else ''),
         },
         'aspiration': _view_aspiration(student),
+        'admission_target': _view_admission_target(student),
         'scholarships': [sc.as_dict() for sc in student.scholarships.all()],
         'identity': ({'nin': student.nin, 'jamb_reg_number': student.jamb_reg_number,
                       'jamb_profile_code': student.jamb_profile_code,

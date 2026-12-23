@@ -11,6 +11,7 @@ import { ActionMenu, Banner, Search, Seg, Select, Sheet } from '../../kit';
 import { Button, C, ErrorBox, F, Field, Hero, Icon, IconName, Loading, s, Screen, Text } from '../../ui';
 import { DateParts, Block, Chip, InfoLine, StudentPhoto } from './common';
 import { tbg, tfg, tbd } from '../../theme';
+import { AdmissionAggregates } from '../exams/ExamReportScreen';
 import { isOfflineErr, keepProfile, offlineProfile } from '../../offline/students';
 import { Job, onOutbox, sendOrQueue } from '../../outbox';
 import { callsFor, CallLog, dismissFailed, localStamp, logCall, OUTCOMES, outcomeLabel, REASONS, reasonLabel } from '../../offline/calls';
@@ -207,7 +208,7 @@ export default function StudentProfileScreen({ route, navigation }: any) {
               <InfoLine label="Hobbies" value={st.hobbies} />
               <InfoLine label="Stream" value={st.stream} />
             </Block>
-            <Aspiration st={st} asp={asp} scholarships={d.scholarships || []} />
+            <Aspiration st={st} asp={asp} scholarships={d.scholarships || []} agg={d.admission_target} />
             {(d.identity?.nin || st.house || st.boarding_status) ? (
               <Block icon="id-card-outline" title="Identity and pastoral">
                 {d.identity?.nin ? <InfoLine label="NIN" value={d.identity.nin} /> : null}
@@ -508,7 +509,7 @@ function ExamCard({ name, icon, color, value, unit, onView, onAdd, target, score
     </View>
   );
 }
-function Aspiration({ st, asp, scholarships }: { st: any; asp: any; scholarships: any[] }) {
+function Aspiration({ st, asp, scholarships, agg }: { st: any; asp: any; scholarships: any[]; agg?: any }) {
   const has = st.target_university || st.target_course || st.jamb_target || st.career_goal || st.admission_status || scholarships.length
     || (st.waec_subjects || []).length || (st.jamb_subjects || []).length;
   if (!has) return null;
@@ -547,6 +548,12 @@ function Aspiration({ st, asp, scholarships }: { st: any; asp: any; scholarships
       <InfoLine label="JAMB subjects" value={(st.jamb_subjects || []).join(', ')} />
       {(asp?.missing_jamb || []).length ? <Text style={{ color: C.bad, fontSize: 13, marginTop: 8 }}>Missing required JAMB subject(s): {asp.missing_jamb.join(', ')}</Text> : null}
       {(asp?.missing_waec || []).length ? <Text style={{ color: C.warn, fontSize: 13, marginTop: 4 }}>Not yet projected to credit: {asp.missing_waec.join(', ')}</Text> : null}
+      {agg?.choices?.length ? (
+        <View style={{ marginTop: 12 }}>
+          <Text style={{ fontFamily: F.bold, color: C.ink, marginBottom: 4 }}>Admission aggregate</Text>
+          <AdmissionAggregates at={agg} />
+        </View>
+      ) : null}
       {scholarships.length ? (
         <View style={{ marginTop: 10 }}>
           <Text style={{ fontFamily: F.bold, color: C.ink, marginBottom: 4 }}>Scholarships</Text>
