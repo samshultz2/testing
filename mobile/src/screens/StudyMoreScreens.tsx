@@ -1,6 +1,8 @@
 // The rest of the study area: the JAMB novel, topic notes, repeated questions,
 // the weekly plan, the class leaderboard, the English sprint and offline sets.
 import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { NOVEL_READER_CSS, NOVEL_READER_JS } from '../components/novelReader';
+import { DEFAULT_PREFS, getReading, ReadPrefs, Reading, restartChapter, savePrefs, saveSpot, syncReading } from '../offline/reading';
 import { Pressable, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../api';
@@ -13,7 +15,7 @@ import { flushMarks, marksWithPending, removeMark, saveMark } from '../offline/n
 import { useLoad } from '../useLoad';
 import { isKept, keepAll, keptGet } from '../offline/kept';
 import { notesFromPack, subjectList } from '../offline/study';
-import { Button, C, Card, ErrorBox, H1, H2, Loading, P, Pill, Row, Screen, Text } from '../ui';
+import { Button, C, Card, ErrorBox, H1, H2, Icon, Loading, P, Pill, Row, Screen, Text } from '../ui';
 
 export function Chips({ items, value, onChange }: { items: [string, string][]; value: string; onChange: (v: string) => void }) {
   return (
@@ -35,6 +37,11 @@ export function NovelScreen({ navigation }: any) {
   const [err, setErr] = useState('');
   const [saving, setSaving] = useState('');
   const [kept, setKept] = useState(false);
+  const [rd, setRd] = useState<Reading | null>(null);
+  // Re-read where they stopped each time they come back to this page
+  useFocusEffect(useCallback(() => {
+    if (data?.title) { getReading(data.title).then(setRd); syncReading(data.title).then((r) => setRd({ ...r })); }
+  }, [data?.title]));
   React.useEffect(() => {
     if (data?.chapters?.length) isKept(`/study/novel/chapters/${data.chapters[data.chapters.length - 1].number}`).then(setKept);
   }, [data]);
@@ -70,13 +77,50 @@ export function NovelScreen({ navigation }: any) {
             <Button title={saving || (kept ? 'Saved on this phone · save again' : 'Save the novel to read with no data')} kind="ghost"
               icon={kept ? 'checkmark-circle' : 'cloud-download-outline'} busy={!!saving} onPress={saveNovel} />
           ) : null}
+          {(() => {
+            // Continue reading: the last place read, or the next chapter once that one is finished
+            const chs = data.chapters;
+            const done = chs.filter((c: any) => rd?.chapters[String(c.number)]?.done).length;
+            const last = rd?.last ? chs.find((c: any) => c.number === rd.last!.chapter) : null;
+            const lastSpot = last ? rd!.chapters[String(last.number)] : null;
+            let goTo: any = null, line = '';
+            if (last && lastSpot && lastSpot.pct < 0.97) { goTo = last; line = `${Math.round(lastSpot.pct * 100)}% read · about ${Math.max(1, Math.ceil(last.minutes * (1 - lastSpot.pct)))} min left`; }
+            else if (last) { goTo = chs[chs.indexOf(last) + 1] || null; line = goTo ? `You finished chapter ${last.number} · start the next one` : ''; }
+            return (
+              <Card>
+                {goTo ? (
+                  <>
+                    <Text style={{ color: C.muted, fontSize: 12, fontWeight: '800', letterSpacing: 0.6 }}>CONTINUE READING</Text>
+                    <Text style={{ color: C.ink, fontSize: 17, fontWeight: '700', marginTop: 4 }}>Chapter {goTo.number}{goTo.title ? ' · ' + goTo.title : ''}</Text>
+                    <Text style={{ color: C.muted, marginTop: 2, marginBottom: 10 }}>{line}</Text>
+                    <Button title={goTo === last ? 'Continue where I stopped' : 'Start the next chapter'} icon="book-outline"
+                      onPress={() => navigation.navigate('NovelChapter', { number: goTo.number })} style={{ marginBottom: 10 }} />
+                  </>
+                ) : !last ? (
+                  <Text style={{ color: C.muted, marginBottom: 10 }}>Your place is saved as you read, so you can always pick up where you stopped.</Text>
+                ) : (
+                  <Text style={{ color: '#059669', fontWeight: '700', marginBottom: 10 }}>🎉 You have read every chapter</Text>
+                )}
+                <View style={{ height: 8, borderRadius: 99, backgroundColor: C.line, overflow: 'hidden' }}>
+                  <View style={{ height: 8, width: `${chs.length ? (done / chs.length) * 100 : 0}%`, backgroundColor: '#10b981' }} />
+                </View>
+                <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 6 }}>{done} of {chs.length} chapters finished</Text>
+              </Card>
+            );
+          })()}
           <Button title="My highlights and notes" kind="soft" icon="color-wand-outline" onPress={() => navigation.navigate('NovelMarks')} style={{ marginBottom: 8 }} />
           <Card style={{ paddingVertical: 4 }}>
-            {data.chapters.map((c: any) => (
-              <Row key={c.number} title={`Chapter ${c.number}${c.title ? ' · ' + c.title : ''}`}
-                sub={`${c.minutes} min read${c.questions ? ` · ${c.questions} questions` : ''}`}
-                onPress={() => navigation.navigate('NovelChapter', { number: c.number })} />
-            ))}
+            {data.chapters.map((c: any) => {
+              const sp = rd?.chapters[String(c.number)];
+              const here = rd?.last?.chapter === c.number && !(sp && sp.pct >= 0.97);
+              const state = sp?.done ? '✓ Finished' : sp && sp.pct > 0.02 ? `${Math.round(sp.pct * 100)}% read` : '';
+              return (
+                <Row key={c.number} title={`Chapter ${c.number}${c.title ? ' · ' + c.title : ''}`}
+                  sub={[state, `${c.minutes} min read`, c.questions ? `${c.questions} questions` : ''].filter(Boolean).join(' · ')}
+                  right={here ? <Pill text="You stopped here" tint="amber" /> : sp?.done ? <Icon name="checkmark-circle" size={20} color="#10b981" /> : undefined}
+                  onPress={() => navigation.navigate('NovelChapter', { number: c.number })} />
+              );
+            })}
           </Card>
         </>
       ) : null}
@@ -106,6 +150,11 @@ export function NovelChapterScreen({ route, navigation }: any) {
   const [ready, setReady] = useState(0);                 // bumps when this chapter's marks are known
   const marks = useRef<any[]>([]);
   const doc = useRef<WebDocHandle>(null);
+  // Reading aids: where they stopped, progress through the chapter, settings
+  const reading = useRef<Reading | null>(null);
+  const [prefs, setPrefs] = useState<ReadPrefs>(DEFAULT_PREFS);
+  const [aids, setAids] = useState(false);
+  const [pct, setPct] = useState(0);
   const { data, error, loading, reload } = useLoad(async () => {
     await flushMarks().catch(() => {});                   // highlights made offline go up first
     return keptGet<any>(`/study/novel/chapters/${number}`);
@@ -114,22 +163,45 @@ export function NovelChapterScreen({ route, navigation }: any) {
   React.useEffect(() => {
     if (!data) return;
     let on = true;
-    marksWithPending(data.number, data.marks || []).then((m) => { if (on) { marks.current = m; setReady((x) => x + 1); } });
+    const sync = Promise.race([syncReading(data.title || 'novel'), new Promise<Reading>((ok) => setTimeout(() => getReading(data.title || 'novel').then(ok), 2500))]);
+    Promise.all([marksWithPending(data.number, data.marks || []), sync]).then(([m, r]) => {
+      if (!on) return;
+      marks.current = m; reading.current = r; setPrefs(r.prefs);
+      setPct(r.chapters[String(data.number)]?.pct || 0);
+      setReady((x) => x + 1);
+    });
     return () => { on = false; };
   }, [data]);
   const view = summary ? 'summary' : 'full';
   // Rebuilt only on a new chapter or view, so a highlight doesn't reload the page.
   const body = useMemo(() => {
     if (!data || !ready) return '';
-    return READ_CSS + `<h3 style="margin-top:0">${esc(data.chapter_title || 'Chapter ' + data.number)}</h3>`
+    const spot = !summary ? reading.current?.chapters[String(data.number)] : null;
+    const resume = spot && !(spot.pct >= 0.97) ? spot : null;   // a finished chapter opens at the top
+    return READ_CSS + NOVEL_READER_CSS + `<h3 style="margin-top:0">${esc(data.chapter_title || 'Chapter ' + data.number)}</h3>`
       + `<p style="color:#64748b;font-size:14px">${summary ? data.summary_minutes : data.minutes} min read${summary ? ' · summary' : ''}</p>`
       + '<p class="nm-tipline">Press and hold to select text, then pick a colour to highlight it and add a note for the exam.</p>'
       + `<div id="nrText" style="-webkit-user-select:text;user-select:text">${summary ? data.summary_html : data.html}</div>`
       + '<script>window.__nmSelect=true;' + NOVEL_MARKS_JS.replace(/<\/script/gi, '<\\/script')
       + `\nNovelMarks.init({root:document.getElementById('nrText'),marks:${jsonInScript(marks.current)},chapter:${data.number},`
-      + `view:${jsonInScript(view)},colors:${jsonInScript(MARK_COLORS)},bridge:true});</script>`;
+      + `view:${jsonInScript(view)},colors:${jsonInScript(MARK_COLORS)},bridge:true});`
+      + NOVEL_READER_JS.replace(/<\/script/gi, '<\\/script')
+      + `\nNovelRead.init({root:document.getElementById('nrText'),prefs:${jsonInScript(reading.current?.prefs || DEFAULT_PREFS)},spot:${jsonInScript(resume)}});</script>`;
   }, [data, summary, ready]);
+  const setPref = (p: Partial<ReadPrefs>) => {
+    const next = { ...prefs, ...p };
+    setPrefs(next);
+    if (reading.current) reading.current.prefs = next;
+    doc.current?.run(`NovelRead.prefs(${jsonInScript(next)})`);
+    if (data) savePrefs(data.title || 'novel', next);
+  };
   const onMessage = async (m: any) => {
+    if (m?.type === 'rd') {                                  // where they are now (saved on the phone)
+      if (summary || !data) return;
+      setPct(m.pct);
+      saveSpot(data.title || 'novel', data.number, m.para, m.pct).then(() => getReading(data.title || 'novel')).then((r) => { reading.current = r; });
+      return;
+    }
     if (m?.type !== 'nm') return;
     const reply = (res: any, err = '') => doc.current?.run(`NovelMarks.reply(${m.req},${jsonInScript(res)},${jsonInScript(err)})`);
     if (m.op === 'save') {
@@ -155,10 +227,49 @@ export function NovelChapterScreen({ route, navigation }: any) {
             <Chips items={[['full', 'Full chapter'], ['summary', 'Summary']]} value={view} onChange={(v) => setSummary(v === 'summary')} />
           </View>
         ) : <View style={{ flex: 1 }} />}
+        <Button title="" label="Reading settings" icon="text-outline" kind={aids ? 'primary' : 'soft'} onPress={() => setAids(!aids)} style={{ width: 48, minHeight: 40, marginBottom: 6 }} />
         <Button title="My highlights" kind="soft" icon="color-wand-outline" onPress={() => doc.current?.run('NovelMarks.list()')} style={{ minHeight: 40, marginBottom: 6 }} />
       </View>
+      {aids ? (
+        <View style={{ paddingHorizontal: 12, paddingBottom: 10, gap: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Text style={{ width: 92, color: C.muted, fontSize: 13 }}>Text size</Text>
+            <Button title="A−" kind="ghost" disabled={prefs.size <= 14} onPress={() => setPref({ size: prefs.size - 2 })} style={{ width: 56, minHeight: 38, marginBottom: 0 }} />
+            <Text style={{ width: 34, textAlign: 'center', color: C.ink, fontWeight: '700' }}>{prefs.size}</Text>
+            <Button title="A+" kind="ghost" disabled={prefs.size >= 28} onPress={() => setPref({ size: prefs.size + 2 })} style={{ width: 56, minHeight: 38, marginBottom: 0 }} />
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Text style={{ width: 92, color: C.muted, fontSize: 13 }}>Page colour</Text>
+            {([['light', 'White', '#ffffff', '#1e293b'], ['sepia', 'Sepia', '#f6efe0', '#433422'], ['dark', 'Night', '#111827', '#e5e7eb']] as const).map(([k, label, bg, fg]) => (
+              <Pressable key={k} onPress={() => setPref({ theme: k })} accessibilityLabel={label + ' page'}
+                style={{ paddingHorizontal: 12, paddingVertical: 7, borderRadius: 10, backgroundColor: bg, borderWidth: 2, borderColor: prefs.theme === k ? C.brand : C.line }}>
+                <Text style={{ color: fg, fontWeight: '700', fontSize: 13 }}>{label}</Text>
+              </Pressable>
+            ))}
+          </View>
+          <Pressable onPress={() => setPref({ guide: !prefs.guide })} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }} accessibilityRole="switch" accessibilityState={{ checked: prefs.guide }}>
+            <Icon name={prefs.guide ? 'checkbox' : 'square-outline'} size={22} color={prefs.guide ? C.brand : C.faint} />
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: C.ink, fontWeight: '700' }}>Reading guide</Text>
+              <Text style={{ color: C.muted, fontSize: 12.5 }}>Fades the other paragraphs so your eyes stay on the one you are reading</Text>
+            </View>
+          </Pressable>
+          {!summary && pct > 0.02 ? (
+            <Pressable onPress={() => { doc.current?.run('NovelRead.top()'); restartChapter(data.title || 'novel', data.number); setPct(0); }}>
+              <Text style={{ color: C.brand, fontWeight: '700' }}>Start this chapter again from the top</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : null}
       <WebDoc ref={doc} key={`${data.number}-${view}`} base={baseUrl} body={body} selectable onMessage={onMessage} />
-      <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: 1, borderTopColor: C.line }}>
+      {!summary ? (
+        <View style={{ paddingHorizontal: 12, paddingTop: 8, borderTopWidth: 1, borderTopColor: C.line }}>
+          <Text style={{ color: C.muted, fontSize: 12.5, textAlign: 'center' }}>
+            {pct >= 0.97 ? '✓ Chapter finished' : `${Math.round(pct * 100)}% read · about ${Math.max(1, Math.ceil((data.minutes || 1) * (1 - pct)))} min left`}
+          </Text>
+        </View>
+      ) : null}
+      <View style={{ flexDirection: 'row', padding: 10, gap: 8, borderTopWidth: summary ? 1 : 0, borderTopColor: C.line }}>
         <Button title="" label="Back" icon="chevron-back" kind="ghost" disabled={!data.prev} onPress={() => { setSummary(false); setNumber(data.prev); }} style={{ width: 56 }} />
         {data.questions
           ? <Button title={`${data.questions} question${data.questions === 1 ? '' : 's'} on this chapter`} style={{ flex: 1 }}

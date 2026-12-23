@@ -87,7 +87,10 @@ def test_release_switch_on_the_edit_form(app, auth_client, student):  # noqa: F8
     auth_client.post('/mock-waec/exam/%d/edit' % eid, data=dict(base, release_field='1', results_released='1'))
     with app.app_context():
         assert is_released(eid)
-    assert 'Released' in auth_client.get('/mock-waec/').get_data(as_text=True)
+    with app.app_context():
+        from models import db, MockWAECExam
+        sess = db.session.get(MockWAECExam, eid).session_id
+    assert 'Released' in auth_client.get('/mock-waec/?session_id=%d' % sess).get_data(as_text=True)
     auth_client.post('/mock-waec/exam/%d/edit' % eid, data=dict(base, _csrf_token=auth_csrf(auth_client)))
     with app.app_context():
         assert is_released(eid)                      # no switch on the form: unchanged

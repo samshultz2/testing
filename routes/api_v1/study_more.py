@@ -366,6 +366,22 @@ def study_novel_marks():
     return jsonify(marks=novel_marks.marks_for(st.id, row.id), colors=novel_marks.COLORS)
 
 
+@api_v1_bp.route('/study/novel/reading', methods=['GET', 'POST'])
+@student_required
+def study_novel_reading():
+    """Where the student is in the novel (shared with the website). POST what
+    this phone has ({chapters: {n: {para, pct, at, done}}, last: {...}}); the
+    newer entry wins. Both return the result."""
+    from utils import novel_reading
+    title, row = _novel()
+    if row is None:
+        return api_error('No novel to read yet.', 404, 'none')
+    st = g.api_student
+    if request.method == 'POST':
+        return jsonify(reading=novel_reading.merge(st.id, row.id, request.get_json(silent=True) or {}), book=title)
+    return jsonify(reading=novel_reading.get(st.id, row.id), book=title)
+
+
 @api_v1_bp.route('/study/novel/marks/<int:mid>/delete', methods=['POST'])
 @student_required
 def study_novel_mark_delete(mid):

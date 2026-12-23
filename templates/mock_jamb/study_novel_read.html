@@ -51,6 +51,14 @@
 .nr-done{display:flex;align-items:center;gap:.7rem;background:#f5f3ff;border-radius:14px;padding:.8rem .9rem;color:#4c1d95;font-size:.88rem}
 .nr-done i{font-size:1.2rem}
 .nr-done .p-btn{margin-left:auto;flex:none}
+/* reading aids: where you stopped, reading guide */
+.nr-text .nr-b{transition:opacity .25s,background-color .6s;border-radius:6px}
+.nr[data-guide="1"] .nr-text .nr-b{opacity:.42}.nr[data-guide="1"] .nr-text .nr-b.nr-now{opacity:1}
+.nr-text .nr-here{background:rgba(250,204,21,.3);box-shadow:-10px 0 0 rgba(250,204,21,.3),10px 0 0 rgba(250,204,21,.3)}
+.nr-tools button[aria-pressed="true"]{background:#eef2ff;border-color:#a5b4fc;color:#3730a3}
+.nr-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1e1b4b;color:#fff;font-weight:700;font-size:.88rem;padding:.6rem .9rem .6rem 1rem;border-radius:999px;z-index:40;display:none;align-items:center;gap:.7rem;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);white-space:nowrap}
+.nr-toast button{background:rgba(255,255,255,.15);border:0;color:#fff;font:inherit;font-size:.8rem;padding:.3rem .65rem;border-radius:999px;cursor:pointer}
+.nr-left{max-width:42rem;margin:.6rem auto 0;text-align:center;color:#64748b;font-size:.82rem}
 @media (max-width:520px){.nr-page{padding:1.5rem 1.05rem 1.2rem;border-radius:14px}.nr-page h1{font-size:1.3rem}.nr-done{flex-wrap:wrap}.nr-done .p-btn{margin-left:0;width:100%}}
 </style>{% endblock %}
 {% block content %}
@@ -63,6 +71,7 @@
     <button type="button" id="nrSmaller" aria-label="Smaller text">A−</button>
     <button type="button" id="nrBigger" aria-label="Bigger text">A+</button>
     <button type="button" id="nrLook" aria-label="Change page colour"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i></button>
+    <button type="button" id="nrGuide" aria-pressed="false" aria-label="Reading guide: fade the other paragraphs" title="Reading guide"><i class="fas fa-grip-lines" aria-hidden="true"></i></button>
   </div>
 </header>
 
@@ -83,6 +92,8 @@
   <p class="meta">{% if view == 'summary' %}The short version · <a href="{{ url_for('mock_jamb_portal.study_novel_read', number=ch.number) }}">read the full chapter</a>{% else %}{{ '{:,}'.format(ch.words or 0) }} words{% endif %}</p>
   <div class="nr-text{{ ' sum' if view == 'summary' }}" id="nrText">{{ summary if view == 'summary' else body }}</div>
 </article>
+{% if view == 'full' %}<p class="nr-left" id="nrLeft" aria-live="polite"></p>{% endif %}
+<div class="nr-toast" id="nrToast" role="status"><span>Continuing where you stopped</span><button type="button" id="nrTop">Start from the top</button></div>
 
 <div class="nr-end">
   {% if nq %}
@@ -129,17 +140,57 @@
   document.getElementById('nrSmaller').addEventListener('click',function(){pref.fs=Math.max(.9,+(pref.fs-.08).toFixed(2));apply();put(K,pref);});
   document.getElementById('nrBigger').addEventListener('click',function(){pref.fs=Math.min(1.6,+(pref.fs+.08).toFixed(2));apply();put(K,pref);});
   document.getElementById('nrLook').addEventListener('click',function(){pref.look=LOOKS[(LOOKS.indexOf(pref.look)+1)%LOOKS.length];apply();put(K,pref);});
-  var st=get(key,{}); st.done=st.done||[]; st.last=me; put(key,st);
-  var bar=document.getElementById('nrProg'), text=document.getElementById('nrText'), marked=st.done.indexOf(me)>=0, tick=false;
-  function onScroll(){
-    tick=false;
-    var r=text.getBoundingClientRect(), vh=window.innerHeight, span=r.height-vh*.5,
-        p=span>0?Math.min(1,Math.max(0,(vh*.5-r.top)/span)):1;
-    bar.style.width=(p*100)+'%';
-    if(!marked&&r.bottom<=vh+40){marked=true;st.done.push(me);put(key,st);}
+  // Reading guide: fades every paragraph but the one you are on (saved in this browser)
+  var gb=document.getElementById('nrGuide');
+  function guide(){root.setAttribute('data-guide',pref.guide?'1':'0');gb.setAttribute('aria-pressed',pref.guide?'true':'false');}
+  guide(); gb.addEventListener('click',function(){pref.guide=!pref.guide;guide();put(K,pref);});
+
+  // Where you are: saved on the school's server (the app shows the same place), by
+  // paragraph so it still matches after the text size changes.
+  var text=document.getElementById('nrText'), bar=document.getElementById('nrProg'), left=document.getElementById('nrLeft');
+  var full={{ (view == 'full')|tojson }}, spot={{ spot|tojson }}, minutes={{ minutes }}, saveUrl={{ url_for('mock_jamb_portal.study_novel_reading')|tojson }};
+  var csrf=(document.querySelector('meta[name=csrf-token]')||{}).content||'';
+  var blocks=[].slice.call(text.querySelectorAll('p,li,h3,h4,blockquote')).filter(function(e){return !e.querySelector('p,li');});
+  blocks.forEach(function(b){b.classList.add('nr-b');});
+  var tick=false, t=null, cur=-1, sent='', done=!!(spot&&spot.done);
+  function pct(){var r=text.getBoundingClientRect(), vh=window.innerHeight, span=r.height-vh*.5;
+    return span>0?Math.min(1,Math.max(0,(vh*.5-r.top)/span)):1;}
+  function at(y){for(var i=0;i<blocks.length;i++){if(blocks[i].getBoundingClientRect().bottom>y)return i;}return Math.max(0,blocks.length-1);}
+  function save(){
+    if(!full)return;
+    // % read counts paragraphs (the app counts the same way, so both agree); the end of the text is 100%
+    var top=text.getBoundingClientRect().top>60, para=top?0:at(70);
+    var p=top?0:(blocks.length>1?para/(blocks.length-1):1);
+    if(text.getBoundingClientRect().bottom<=window.innerHeight+40)p=1;
+    var k=para+':'+p.toFixed(3); if(k===sent)return; sent=k;
+    var now=Date.now(), c={}; c[String(me)]={para:para,pct:p,at:now};
+    fetch(saveUrl,{method:'POST',credentials:'same-origin',keepalive:true,
+      headers:{'Content-Type':'application/json','X-CSRFToken':csrf,'X-Requested-With':'fetch'},
+      body:JSON.stringify({chapters:c,last:{chapter:me,para:para,pct:p,at:now}})}).catch(function(){});
   }
-  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});
-  onScroll();
+  function show(){
+    tick=false;
+    var p=pct(); bar.style.width=(p*100)+'%';
+    var tp=text.getBoundingClientRect().top>60?0:(text.getBoundingClientRect().bottom<=window.innerHeight+40?1:(blocks.length>1?at(70)/(blocks.length-1):1));
+    p=tp; if(p>=0.97)done=true;
+    if(left)left.textContent=done&&p>=0.97?'\u2713 Chapter finished':Math.round(p*100)+'% read \u00b7 about '+Math.max(1,Math.ceil(minutes*(1-p)))+' min left';
+    var i=at(window.innerHeight*0.33); if(i!==cur){if(blocks[cur])blocks[cur].classList.remove('nr-now');cur=i;if(blocks[i])blocks[i].classList.add('nr-now');}
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(show);}clearTimeout(t);t=setTimeout(save,700);},{passive:true});
+  window.addEventListener('pagehide',save);
+  // keep your place when the text size changes
+  ['nrSmaller','nrBigger'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){var i=at(70);setTimeout(function(){go(i,false);},30);},true);});
+  function go(i,mark){var b=blocks[i];if(!b)return;window.scrollTo(0,Math.max(0,b.getBoundingClientRect().top+window.scrollY-70));
+    if(mark){b.classList.add('nr-here');setTimeout(function(){b.classList.remove('nr-here');},4000);}}
+  // Back where you stopped (a finished chapter opens at the top)
+  if(full&&spot&&spot.para>0&&!(spot.pct>=0.97)){
+    setTimeout(function(){go(spot.para,true);show();
+      var toast=document.getElementById('nrToast');toast.style.display='flex';
+      var hide=setTimeout(function(){toast.style.display='none';},6000);
+      document.getElementById('nrTop').addEventListener('click',function(){clearTimeout(hide);toast.style.display='none';window.scrollTo(0,0);setTimeout(save,300);});
+    },80);
+  }
+  show();
 })();
 </script>
 {% endblock %}

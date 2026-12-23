@@ -5941,7 +5941,7 @@ def study_novel():
     def _inner():
         from utils import study
         from models import JambNovelChapter
-        from utils import novels
+        from utils import novels, novel_reading
         student = _study_student()
         eng = study.english_subject()
         title = study.novel_for_students()
@@ -5964,7 +5964,9 @@ def study_novel():
                                    ch_counts=(study.novel_chapter_counts(eng.id, title) if eng is not None else {}),
                                    pdf=(row if row is not None and row.pdf_downloadable is not False
                                         and novels.pdf_path(row) else None),
-                                   nice_size=novels.nice_size)
+                                   nice_size=novels.nice_size,
+                                   reading=(novel_reading.get(student.id, row.id)
+                                            if row is not None else {'chapters': {}, 'last': None}))
         qs = study.novel_set(student, eng.id, title, n=max(1 if ch else 5, min(n, 60)), chapter=ch)
         if not qs:
             flash(('No questions on chapter %d yet.' % ch) if ch else
@@ -6584,9 +6586,11 @@ def study_novel_read(number):
         eng = study.english_subject()
         nq = len(study.novel_ids(eng.id, title, ch.number)) if eng is not None else 0
         view = 'summary' if (request.args.get('view') == 'summary' and (ch.summary or '').strip()) else 'full'
-        from utils import novel_marks
+        from utils import novel_marks, novel_reading
         student = _study_student()
+        reading = novel_reading.get(student.id, row.id)
         return render_template('mock_jamb/study_novel_read.html', student=student, title=title,
+                               spot=(reading['chapters'].get(str(ch.number)) if view == 'full' else None),
                                marks=novel_marks.marks_for(student.id, row.id, ch.number), mark_colors=novel_marks.COLORS,
                                nq=nq, view=view, summary=novels.summary_html(ch.summary or ''),
                                summary_minutes=novels.read_minutes(novels.word_count(ch.summary or '')),
@@ -6594,6 +6598,25 @@ def study_novel_read(number):
                                prev=(chs[i - 1] if i else None), nxt=(chs[i + 1] if i + 1 < len(chs) else None),
                                minutes=novels.read_minutes(ch.words), nkey=novels.key_for(title),
                                has_pdf=bool(row.pdf_downloadable is not False and novels.pdf_path(row)))
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/novel/reading', methods=['GET', 'POST'])
+def study_novel_reading():
+    """Where the student is in the novel, shared with the student app: GET it,
+    or POST this browser's progress to fold in (the newer entry wins)."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import novel_reading
+        title, row = _student_novel()
+        if row is None:
+            abort(404)
+        student = _study_student()
+        if request.method == 'POST':
+            return jsonify(reading=novel_reading.merge(student.id, row.id, request.get_json(silent=True) or {}))
+        return jsonify(reading=novel_reading.get(student.id, row.id))
     return _inner()
 
 

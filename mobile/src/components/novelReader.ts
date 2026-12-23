@@ -1,0 +1,53 @@
+// Runs inside the novel chapter page: remembers where the student is,
+// draws a progress bar, brings them back to where they stopped, and applies
+// the reading settings (text size, page colour, reading guide) without a reload.
+// Spots are block indexes (paragraph, list item, heading) so they still match
+// after the text size changes.
+export const NOVEL_READER_CSS = '<style>'
+  + 'body.nr-sepia{background:#f6efe0!important}body.nr-sepia #nrText{color:#433422}'
+  + 'body.nr-dark{background:#111827!important;color:#e5e7eb}body.nr-dark #nrText{color:#e5e7eb}body.nr-dark h3{color:#f3f4f6}'
+  + 'body.nr-dark #nrText h3.nr-h{color:#a5b4fc}body.nr-dark .nm-tipline,body.nr-dark p[style]{color:#9ca3af!important}'
+  + '#nrBar{position:fixed;top:0;left:0;height:4px;width:0;background:#4f46e5;z-index:50;border-radius:0 3px 3px 0;transition:width .15s}'
+  + 'body.nr-dark #nrBar{background:#818cf8}'
+  + '#nrText .nr-b{transition:opacity .25s, background-color .6s;border-radius:6px}'
+  + 'body.nr-guide #nrText .nr-b{opacity:.45}body.nr-guide #nrText .nr-b.nr-now{opacity:1}'
+  + '#nrText .nr-here{background:rgba(250,204,21,.28);box-shadow:-10px 0 0 rgba(250,204,21,.28),10px 0 0 rgba(250,204,21,.28)}'
+  + '#nrToast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1e1b4b;color:#fff;font:600 14px/1.3 sans-serif;'
+  + 'padding:10px 16px;border-radius:999px;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}'
+  + '#nrEnd{margin:28px 0 8px;padding:14px;border-radius:12px;background:#ecfdf5;color:#065f46;font:600 15px/1.4 sans-serif;text-align:center;display:none}'
+  + 'body.nr-dark #nrEnd{background:#064e3b;color:#d1fae5}'
+  + '</style>';
+
+export const NOVEL_READER_JS = `
+window.NovelRead=(function(){
+ var root,blocks=[],t=null,cur=-1,lastSent='';
+ function bl(){blocks=[].slice.call(root.querySelectorAll('p,li,h3,h4,blockquote')).filter(function(e){return !e.querySelector('p,li')});
+  blocks.forEach(function(b){b.classList.add('nr-b')})}
+ function max(){return Math.max(1,document.documentElement.scrollHeight-window.innerHeight)}
+ function pct(){return Math.min(1,Math.max(0,window.scrollY/max()))}
+ function at(y){for(var i=0;i<blocks.length;i++){var r=blocks[i].getBoundingClientRect();if(r.bottom>y)return i}return Math.max(0,blocks.length-1)}
+ function bar(){var b=document.getElementById('nrBar');if(b)b.style.width=(pct()*100).toFixed(1)+'%'}
+ function focus(){var i=at(window.innerHeight*0.33);if(i===cur)return;if(blocks[cur])blocks[cur].classList.remove('nr-now');cur=i;if(blocks[i])blocks[i].classList.add('nr-now')}
+ // % read counts paragraphs (the website counts the same way, so both agree); the bottom is 100%
+ function send(){var para=window.scrollY<40?0:at(70);var p=window.scrollY<40?0:(blocks.length>1?para/(blocks.length-1):1);
+  if(max()<=1||window.scrollY>=max()-4)p=1;var k=para+':'+p.toFixed(3);if(k===lastSent)return;lastSent=k;
+  post({type:'rd',para:para,pct:p});
+  var end=document.getElementById('nrEnd');if(end&&p>=0.97)end.style.display='block'}
+ function toast(s){var e=document.getElementById('nrToast');if(!e)return;e.textContent=s;e.style.opacity='1';setTimeout(function(){e.style.opacity='0'},2600)}
+ function go(i,mark){var b=blocks[i];if(!b)return;window.scrollTo(0,Math.max(0,b.getBoundingClientRect().top+window.scrollY-70));
+  if(mark){b.classList.add('nr-here');setTimeout(function(){b.classList.remove('nr-here')},4000)}bar();focus()}
+ function prefs(p){var c=document.body.classList;c.remove('nr-sepia','nr-dark');if(p.theme==='sepia')c.add('nr-sepia');if(p.theme==='dark')c.add('nr-dark');
+  c.toggle('nr-guide',!!p.guide);document.documentElement.style.background=p.theme==='sepia'?'#f6efe0':p.theme==='dark'?'#111827':'#fff';root.style.fontSize=(p.size||18)+'px'}
+ return{
+  init:function(o){root=o.root;bl();
+   document.body.insertAdjacentHTML('beforeend','<div id="nrBar"></div><div id="nrToast"></div>');
+   root.insertAdjacentHTML('afterend','<div id="nrEnd">\\u2713 You have finished this chapter</div>');
+   prefs(o.prefs||{});
+   window.addEventListener('scroll',function(){bar();focus();clearTimeout(t);t=setTimeout(send,500)},{passive:true});
+   var start=function(){if(o.spot&&o.spot.para>0){go(o.spot.para,true);toast('Continuing where you stopped')}bar();focus()};
+   setTimeout(start,120);
+  },
+  prefs:function(p){var i=at(70);prefs(p);setTimeout(function(){go(i,false);send()},60)},
+  top:function(){window.scrollTo(0,0);bar();focus();setTimeout(send,100)}
+ }})();
+`;

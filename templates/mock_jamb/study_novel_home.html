@@ -25,6 +25,15 @@
 .nv-ch a.quiz:focus-visible,.nv-ch a.go:focus-visible{outline:2px solid var(--px);outline-offset:2px}
 .nv-ch .n{flex:none;width:34px;height:34px;border-radius:10px;background:#f5f3ff;color:#6d28d9;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
 .nv-ch .row.done .n{background:#dcfce7;color:#15803d}
+.nv-ch .here{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 8px;font-size:.7rem;font-weight:800;margin-left:.35rem;vertical-align:middle}
+.nv-ch small .pc{color:#4338ca;font-weight:700}
+.nv-cont{margin-top:.9rem;padding:.85rem .9rem;border-radius:14px;background:#f5f3ff}
+.nv-cont small{display:block;color:#6d28d9;font-weight:800;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.nv-cont b{display:block;color:#0f172a;margin:.15rem 0 .1rem}
+.nv-cont span{color:#64748b;font-size:.85rem}
+.nv-track{height:8px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin-top:.8rem}
+.nv-track i{display:block;height:100%;background:#10b981}
+.nv-trackl{font-size:.78rem;color:#64748b;margin-top:.35rem}
 .nv-ch .t{flex:1;min-width:0}
 .nv-ch b{display:block;font-size:.93rem;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nv-ch small{color:#64748b;font-size:.76rem}
@@ -55,6 +64,20 @@
       {% if pdf %}<a class="p-btn ghost" href="{{ url_for('mock_jamb_portal.study_novel_pdf') }}" download><i class="fas fa-download" aria-hidden="true"></i> Download PDF</a>{% endif %}
     </div>
     {% endif %}
+    {% if chapters %}
+    {# Where they stopped (saved as they read, on the website or in the app) #}
+    {% set rc = reading.chapters %}{% set last = reading['last'] %}
+    {% set ns = namespace(d=0) %}{% for c in chapters %}{% if (rc.get(c.number|string) or {}).get('done') %}{% set ns.d = ns.d + 1 %}{% endif %}{% endfor %}{% set done_n = ns.d %}
+    {% set lastc = (chapters|selectattr('number', 'equalto', last.chapter)|first) if last else none %}
+    {% if lastc %}{% set ls = rc.get(lastc.number|string) %}
+      {% if ls and ls.pct < 0.97 %}
+      <div class="nv-cont"><small>Continue reading</small><b>Chapter {{ lastc.number }}{% if lastc.title %} · {{ lastc.title }}{% endif %}</b>
+        <span>{{ (ls.pct * 100)|round|int }}% read · about {{ [1, ((read_minutes(lastc.words) * (1 - ls.pct)) + 0.99)|int]|max }} min left</span></div>
+      {% endif %}
+    {% endif %}
+    <div class="nv-track" aria-hidden="true"><i style="width:{{ ((done_n / chapters|length) * 100)|round(1) }}%"></i></div>
+    <div class="nv-trackl">{{ done_n }} of {{ chapters|length }} chapters finished</div>
+    {% endif %}
   </section>
   {% if prog.questions %}
   <h2 class="sa-h">How many questions?</h2>
@@ -75,9 +98,10 @@
     <a class="p-btn sm ghost" style="margin-left:auto" href="{{ url_for('mock_jamb_portal.study_novel_marks') }}"><i class="fas fa-highlighter" aria-hidden="true"></i> My highlights</a></h2>
   <section class="sa-card nv-ch" aria-label="Chapters">
     {% for c in chapters %}{% set q = ch_counts.get(c.number, 0) %}
-    <div class="row" data-ch="{{ c.number }}">
-      <a class="go" href="{{ url_for('mock_jamb_portal.study_novel_read', number=c.number) }}"><span class="n">{{ c.number }}</span>
-        <span class="t"><b>{{ c.title or ('Chapter ' ~ c.number) }}</b><small>{{ read_minutes(c.words) }} min read{% if c.summary %} · summary{% endif %}{% if q %} · {{ q }} question{{ '' if q == 1 else 's' }}{% endif %}</small></span></a>
+    {% set sp = reading.chapters.get(c.number|string) %}
+    <div class="row{{ ' done' if sp and sp.done }}" data-ch="{{ c.number }}">
+      <a class="go" href="{{ url_for('mock_jamb_portal.study_novel_read', number=c.number) }}"><span class="n">{% if sp and sp.done %}<i class="fas fa-check" aria-label="Finished"></i>{% else %}{{ c.number }}{% endif %}</span>
+        <span class="t"><b>{{ c.title or ('Chapter ' ~ c.number) }}{% if reading['last'] and reading['last'].chapter == c.number and not (sp and sp.pct >= 0.97) %}<span class="here">You stopped here</span>{% endif %}</b><small>{% if sp and sp.done %}<span class="pc">Finished</span> · {% elif sp and sp.pct > 0.02 %}<span class="pc">{{ (sp.pct * 100)|round|int }}% read</span> · {% endif %}{{ read_minutes(c.words) }} min read{% if c.summary %} · summary{% endif %}{% if q %} · {{ q }} question{{ '' if q == 1 else 's' }}{% endif %}</small></span></a>
       {% if q %}<a class="quiz" href="{{ url_for('mock_jamb_portal.study_novel', ch=c.number, n=[q, 60]|min) }}" aria-label="Answer the {{ q }} questions on chapter {{ c.number }}"><i class="fas fa-bolt" aria-hidden="true"></i> Quiz</a>
       {% else %}<i class="fas fa-chevron-right" aria-hidden="true"></i>{% endif %}
     </div>
@@ -112,13 +136,24 @@
 {% block scripts %}{% include "mock_jamb/_study_sw.html" %}
 {% if chapters %}<script nonce="{{ csp_nonce }}">
 (function(){
-  // where the student got to (this phone only): mark chapters read, "Continue reading"
+  // "Continue reading": the last place read (saved on the school's server, so it follows the
+  // student between the website and the app), or the next chapter once that one is finished.
+  var reading={{ reading|tojson }}, nums={{ chapters|map(attribute='number')|list|tojson }}, b=document.getElementById('nvRead');
+  var last=reading.last, go=null, label='';
+  if(last&&nums.indexOf(last.chapter)>=0){var sp=reading.chapters[String(last.chapter)]||{};
+    if(!(sp.pct>=0.97)){go=last.chapter;label='Continue where I stopped';}
+    else{var i=nums.indexOf(last.chapter);if(i+1<nums.length){go=nums[i+1];label='Start chapter '+go;}}}
+  if(b&&go){b.href=b.href.replace(/\/read\/\d+/,'/read/'+go);b.querySelector('span').textContent=label;}
+  // Chapters marked read in this browser before progress was saved on the server: send them up once
   var k={{ ('nv_read_' ~ nkey)|tojson }}, st={};
   try{st=JSON.parse(localStorage.getItem(k)||'{}')||{};}catch(e){}
-  var done=st.done||[], last=st.last;
-  document.querySelectorAll('[data-ch]').forEach(function(a){if(done.indexOf(+a.getAttribute('data-ch'))>=0)a.classList.add('done');});
-  var b=document.getElementById('nvRead');
-  if(b&&last){b.href=b.href.replace(/\/read\/\d+/,'/read/'+last);b.querySelector('span').textContent='Continue: chapter '+last;}
+  if(st.done&&st.done.length&&!st.moved){
+    var ch={},now=Date.now();st.done.forEach(function(n){if(!reading.chapters[String(n)])ch[String(n)]={para:0,pct:1,done:true,at:now-86400000};});
+    var csrf=(document.querySelector('meta[name=csrf-token]')||{}).content||'';
+    fetch({{ url_for('mock_jamb_portal.study_novel_reading')|tojson }},{method:'POST',credentials:'same-origin',
+      headers:{'Content-Type':'application/json','X-CSRFToken':csrf,'X-Requested-With':'fetch'},body:JSON.stringify({chapters:ch})})
+      .then(function(r){if(r.ok){st.moved=1;try{localStorage.setItem(k,JSON.stringify(st));}catch(e){}if(Object.keys(ch).length)location.reload();}}).catch(function(){});
+  }
 })();
 </script>{% endif %}
 {% endblock %}

@@ -967,6 +967,23 @@ class JambNovelChapter(db.Model):
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
 
 
+class NovelReading(db.Model):
+    """Where a student is in the novel: the last place read, how far through
+    each chapter they are (by paragraph, so it survives a change of text
+    size) and which chapters they finished. One row per student and novel,
+    shared by the website and the student app. ``data`` is JSON kept by
+    utils/novel_reading.py."""
+    __tablename__ = 'novel_reading'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), nullable=False, index=True)
+    novel_id = db.Column(db.Integer, db.ForeignKey('jamb_novels.id', ondelete='CASCADE'), nullable=False)
+    data = db.Column(db.Text, nullable=False, default='{}')
+    updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
+
+    __table_args__ = (db.UniqueConstraint('student_id', 'novel_id', name='unique_novel_reading'),)
+
+
 class NovelMark(db.Model):
     """A student's highlight on a novel chapter (or its summary), with an
     optional note: what to remember for the exam. Found again on the page by
