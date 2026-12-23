@@ -280,7 +280,8 @@ html.dark a{color:#a5b4fc}
   window.appFailed = function (text) { btn.disabled = false; btn.textContent = '{{ 'Save changes' if q else 'Add question' }}'; say(text || 'Could not save.', false); };
   post({ type: 'ready' });
 
-  // Pictures in the explanation or model answer: the app uploads them.
+  // Pictures inside the question, the explanation or the model answer (put
+  // where the cursor is, e.g. in part (c)): the app uploads them.
   {% if mock %}
   var picWait = {}, picN = 0;
   window.appPicture = function (req, url, err) { var cb = picWait[req]; if (!cb) return; delete picWait[req]; cb(url || null, err); };
@@ -292,7 +293,7 @@ html.dark a{color:#a5b4fc}
     r.onerror = function () { delete picWait[req]; done(null, 'Could not read that picture.'); };
     r.readAsDataURL(file);
   }
-  ['qexpl', 'qans'].forEach(function (id) { var t = document.getElementById(id); if (t && window.PicMarker) PicMarker.attach(t, appUpload); });
+  ['qtext', 'qexpl', 'qans'].forEach(function (id) { var t = document.getElementById(id); if (t && window.PicMarker) PicMarker.attach(t, appUpload); });
   {% endif %}
 })();
 </script>

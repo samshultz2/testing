@@ -245,7 +245,8 @@
     }
     var any = text || fields.some(function (f) { return f.value.trim(); });
     empty.hidden = !!(any || !img.hidden); q.hidden = !text; opts.hidden = !any;
-    withTables(q, text, function (e, t) { setMarked(e, envBlocks(t)); });
+    // the question as students see it: lists, line breaks and [img: …] pictures too
+    withTables(q, text, function (e, t) { setRich(e, envBlocks(t)); });
     var ok = correct();
     opts.innerHTML = '';
     fields.forEach(function (f) {
