@@ -44,12 +44,63 @@ _BANK_MARK = re.compile(r"(\[/?(?:b|u|i|br|\*|(?:ul|ol)(?:-plain)?)\]|\[img:[^\]
 _PICTURE = re.compile(r"\[img:\s*[^\]\s]+\s*\]")
 
 
+# A part label: "(a)" at the start of a line or after [br], or bold "[b](a)[/b]".
+_PART = re.compile(r"(?:^|\n|\[br\]|\[b\])[ \t]*\(([a-h])\)", re.I)
+_TAIL = re.compile(r"\[b\](?:How to score full marks|Common mistakes to avoid|Examiner's tip)|\(Model answer written by AI")
+
+
+def part_spans(text):
+    """[(label, start, end)] for each part (a), (b) … of a theory answer: from
+    its label to the next part (or the closing sections)."""
+    marks = [(m.group(1).lower(), m.start()) for m in _PART.finditer(text or '')]
+    out = []
+    for k, (lab, st) in enumerate(marks):
+        end = marks[k + 1][1] if k + 1 < len(marks) else len(text)
+        t = _TAIL.search(text, st + 1, end)
+        out.append((lab, st, t.start() if t else end))
+    return out
+
+
+def put_in_part(text, label, piece):
+    """``piece`` (e.g. "[img: …]") at the end of part ``label``; at the end of
+    the text when there is no such part."""
+    text = text or ''
+    sep = '[br]' if ('[br]' in text and '\n' not in text) else '\n'
+    for lab, st, end in part_spans(text):
+        if lab == (label or '').lower():
+            before = text[:end]
+            trail = len(before) - len(before.rstrip())
+            before, rest = before.rstrip(), text[end - trail:] if trail else text[end:]
+            while before.endswith('[br]'):
+                before = before[:-4]
+            joint = '' if before.endswith(('[/ul]', '[/ol]')) else sep
+            after = rest if (not rest or rest.startswith(('[br]', '\n'))) else sep + rest.lstrip()
+            return before + joint + piece + after
+    if not text:
+        return piece
+    return text + ('' if text.endswith(('[/ul]', '[/ol]', '\n')) else sep) + piece
+
+
 def keep_pictures(old, new):
-    """``new`` with the pictures ([img: …]) of ``old`` that it lacks added at
-    the end, so an AI rewrite never drops a diagram a teacher put in."""
+    """``new`` with the pictures ([img: …]) of ``old`` that it lacks, each put
+    back in the same part ((a), (b) …) it was in, else at the end, so an AI
+    rewrite never drops or misplaces a diagram a teacher put in."""
     new = new or ''
-    extra = [p for p in _PICTURE.findall(old or '') if p not in new]
-    return new + ''.join('[br]' + p for p in extra) if extra else new
+    old = old or ''
+    spans = part_spans(old)
+    for m in _PICTURE.finditer(old):
+        p = m.group(0)
+        if p in new:
+            continue
+        lab = None                        # the last part that starts before the picture
+        for l, st, end in spans:
+            if st <= m.start():
+                lab = l
+        if lab and any(l == lab for l, _s, _e in part_spans(new)):
+            new = put_in_part(new, lab, p)
+        else:
+            new = new + ('' if new.endswith(('[/ul]', '[/ol]')) or not new else '[br]') + p
+    return new
 
 
 def wrap_bare_marked(text):
