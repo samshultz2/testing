@@ -501,8 +501,11 @@ function TheoryCard({ d, notify }: { d: any; notify: (k: any, m: string) => void
   const [st, setSt] = useState<any>(c.state || null);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [mode, setMode] = useState<'missing' | 'ai' | 'all'>('missing');
   useEffect(() => { setSt(c.state || null); }, [c.state?.updated_at, d.subject_id]);
   const on = !!st && (st.stage === 'queued' || st.stage === 'writing');
+  const counts = c.counts || { missing: c.pending || 0, ai: c.pending || 0, all: c.pending || 0 };
+  const n = counts[mode] || 0;
   useEffect(() => {
     if (!on || !d.subject_id) return;
     const t = setTimeout(() => {
@@ -511,12 +514,14 @@ function TheoryCard({ d, notify }: { d: any; notify: (k: any, m: string) => void
     }, 10000);
     return () => clearTimeout(t);
   }, [st, d.subject_id]);
-  const start = async (redo: boolean) => {
-    if (!(await confirm(redo ? 'Write the AI\'s answers again?' : `Write ${c.pending} model answer${c.pending === 1 ? '' : 's'}?`,
-      redo ? 'Every model answer the AI wrote in this subject is written again. Teachers\' answers are not touched. This uses more AI credit.'
-        : 'Runs in the background. You can close the app and come back.', 'Start'))) return;
+  const start = async () => {
+    const what = mode === 'all'
+      ? 'This REPLACES every model answer in this subject, including ones teachers typed and imported ones. It can\'t be undone. This uses more AI credit.'
+      : mode === 'ai' ? 'The AI\'s earlier answers are written again too. Teachers\' and imported answers are not touched. This uses more AI credit.'
+        : 'Only questions without a model answer. Runs in the background; you can close the app and come back.';
+    if (!(await confirm(`Write ${n} model answer${n === 1 ? '' : 's'}?`, what, mode === 'all' ? 'Replace all' : 'Start'))) return;
     setBusy(true);
-    const r = await act(M + '/bank/theory-answers', { subject_id: d.subject_id || '', redo: redo ? '1' : '' });
+    const r = await act(M + '/bank/theory-answers', { subject_id: d.subject_id || '', mode });
     setBusy(false);
     if (!r.ok) return notify('error', r.error);
     setSt(r.state); setOpen(true); notify('success', r.message);
@@ -542,12 +547,21 @@ function TheoryCard({ d, notify }: { d: any; notify: (k: any, m: string) => void
           {!on ? (
             <>
               <Text style={{ color: C.slate, lineHeight: 20 }}>
-                {'Writes the model answer for theory (written-paper) questions that have none: part by part with the marks for each, a point per mark, the key words markers look for, the working step by step for calculations, what a diagram must show, how to score full marks under WAEC marking, and the common mistakes that lose marks. Students see it after marking their own answer, with a note that the AI wrote it.\n\nA teacher\'s or an imported answer is never replaced. When a teacher changes an AI answer, it becomes theirs.'}
+                {'Writes the model answer for theory (written-paper) questions that have none: part by part with the marks for each, a point per mark, the key words markers look for, calculations laid out like the objective ones (Formula, Where, Given, Find, Solution step by step), what a diagram must show, how to score full marks under WAEC marking, and the common mistakes that lose marks. Students see it after marking their own answer, with a note that the AI wrote it.\n\nChoose which questions below. Only "Replace all" touches answers a teacher typed or an import brought. When a teacher changes an AI answer, it becomes theirs.'}
               </Text>
               {c.workers ? (
-                <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
-                  {c.pending ? <Button title={`Write ${c.pending}`} icon="create-outline" busy={busy} onPress={() => start(false)} style={{ flex: 1.4, minHeight: 44 }} /> : null}
-                  <Button title="Redo the AI's" icon="refresh" kind="ghost" disabled={busy} onPress={() => start(true)} style={{ flex: 1, minHeight: 44 }} />
+                <View style={{ marginTop: 12 }}>
+                  <Text style={{ fontFamily: F.semi, color: C.ink, marginBottom: 6 }}>Which questions?</Text>
+                  {([['missing', 'Only those without a model answer'], ['ai', "Also redo the AI's answers"], ['all', "Replace all, teachers' and imported too"]] as const).map(([v, t]) => (
+                    <Pressable key={v} onPress={() => setMode(v)} accessibilityRole="radio" accessibilityState={{ checked: mode === v }}
+                      style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, paddingHorizontal: 10, marginBottom: 6, borderRadius: 12, borderWidth: 1.5, borderColor: mode === v ? C.brand : C.line, backgroundColor: mode === v ? C.bg : '#fff' }}>
+                      <Icon name={mode === v ? 'radio-button-on' : 'radio-button-off'} size={18} color={mode === v ? C.brand : C.faint} />
+                      <Text style={{ flex: 1, marginLeft: 8, color: C.ink }}>{t}</Text>
+                      <Text style={{ color: C.muted, fontSize: 12.5 }}>{counts[v] || 0}</Text>
+                    </Pressable>
+                  ))}
+                  <Button title={n ? `Write ${n} model answer${n === 1 ? '' : 's'}` : 'Nothing to write'} icon="create-outline" busy={busy} disabled={!n}
+                    kind={mode === 'all' ? 'danger' : 'primary'} onPress={start} style={{ marginTop: 4, minHeight: 44 }} />
                 </View>
               ) : <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 8 }}>This needs the background worker turned on for this school.</Text>}
             </>

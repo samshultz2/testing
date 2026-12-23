@@ -456,14 +456,19 @@
            data-status="{{ url_for('mock_jamb.bank_theory_answers_status', subject_id=subject_id) }}" data-cancel="{{ url_for('mock_jamb.bank_theory_answers_cancel') }}"{% if theory.state and theory.state.stage in ('queued','writing') %} open{% endif %}>
     <summary><i class="fas fa-pen-nib" aria-hidden="true" style="color:var(--primary)"></i> Theory model answers <small>· {{ theory.pending }} without one</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
     <div class="qb-ai-b">
-      <p>Writes the <b>model answer</b> for this subject's <b>theory</b> (written-paper) questions that have none: part by part ((a), (b), …) with the marks for each, a point per mark, the key words markers look for, the working step by step for calculations, what a diagram must show, <b>how to score full marks</b> under WAEC marking, and the <b>common mistakes</b> that lose marks. Students see it after they mark their own answer, with a note that the AI wrote it.</p>
-      <p>A model answer a teacher typed or an import brought is <b>never replaced</b>. Reported and novel questions are left out; ones the AI can't answer reliably (a figure it can't see) stay empty. When a teacher changes an AI answer, it becomes theirs.</p>
+      <p>Writes the <b>model answer</b> for this subject's <b>theory</b> (written-paper) questions that have none: part by part ((a), (b), …) with the marks for each, a point per mark, the key words markers look for, calculations laid out like the objective ones (Formula, Where, Given, Find, Solution step by step), what a diagram must show, <b>how to score full marks</b> under WAEC marking, and the <b>common mistakes</b> that lose marks. Students see it after they mark their own answer, with a note that the AI wrote it.</p>
+      <p>Choose which questions: <b>Only those without one</b>; <b>Also redo the AI's</b> (its own earlier answers too); or <b>Replace all</b>, which also replaces model answers a teacher typed or an import brought. Reported and novel questions are always left out; ones the AI can't answer reliably (a figure it can't see) keep what they had. When a teacher changes an AI answer, it becomes theirs.</p>
       {% if theory.workers %}
+      {% set tc = theory.counts or {} %}
       <div class="qb-ai-go" id="qbTheoryGo">
-        {% if theory.pending %}<button type="button" class="rs-btn primary sm" data-th-run="" data-n="{{ theory.pending }}"><i class="fas fa-pen-nib" aria-hidden="true"></i> Write {{ theory.pending }} model answer{{ '' if theory.pending == 1 else 's' }}</button>
-        {% else %}<span class="rs-muted" style="font-size:.85rem">Every theory question has a model answer.</span>{% endif %}
+        <label class="form-group mb-0" style="flex:1 1 100%"><span class="form-label">Which questions?</span>
+          <select class="form-select" id="qbTheoryMode">
+            <option value="missing">Only those without a model answer ({{ tc.missing or 0 }})</option>
+            <option value="ai">Also redo the AI's answers ({{ tc.ai or 0 }})</option>
+            <option value="all">Replace all, teachers' and imported too ({{ tc.all or 0 }})</option>
+          </select></label>
+        <button type="button" class="rs-btn primary sm" data-th-run=""><i class="fas fa-pen-nib" aria-hidden="true"></i> Write model answers</button>
         <button type="button" class="rs-btn sm" data-th-run="pick"><i class="fas fa-flask" aria-hidden="true"></i> <span id="qbTheoryPickTxt">Try on this page</span></button>
-        <button type="button" class="rs-btn ghost sm" data-th-run="1"><i class="fas fa-rotate" aria-hidden="true"></i> Redo the AI's</button>
       </div>
       <small class="rs-muted">Filter to <b>Theory only</b>, tick a few with <b>Select</b> (or none for the page), then press “Try”. New theory questions saved without an answer get one automatically.</small>
       {% else %}
@@ -826,16 +831,20 @@
         return;
       }
       var btn = e.target.closest && e.target.closest('[data-th-run]'); if (!btn) return;
-      var mode = btn.getAttribute('data-th-run'), f = {subject_id: box.getAttribute('data-subject')};
-      if (mode === 'pick') {
+      var how = ($('qbTheoryMode') || {}).value || 'missing', sel = $('qbTheoryMode');
+      var f = {subject_id: box.getAttribute('data-subject'), mode: how};
+      var what = {missing: 'Ones that already have a model answer are left alone.',
+                  ai: 'The AI\'s earlier answers are written again; teachers\' and imported ones are left alone. This uses more AI credit.',
+                  all: 'This REPLACES every model answer, including ones teachers typed and imported ones. It can\'t be undone. This uses more AI credit.'}[how];
+      if (btn.getAttribute('data-th-run') === 'pick') {
         var ids = ticked(); if (!ids.length) ids = onPage();
         if (!ids.length) return toast('No theory questions on this page. Filter to “Theory only” first.', 'warning');
-        if (!confirm('Write model answers for ' + ids.length + ' theory question(s)? Ones that already have an answer are left alone.')) return;
+        if (!confirm('Write model answers for ' + ids.length + ' theory question(s)? ' + what)) return;
         f.question_ids = ids.join(',');
-      } else if (mode === '1') {
-        if (!confirm('Write again every model answer the AI wrote in this subject (and the empty ones)? Teachers\' answers are not touched. This uses more AI credit.')) return;
-        f.redo = '1';
-      } else if (!confirm('Write model answers for ' + btn.getAttribute('data-n') + ' theory question(s) in the background?')) return;
+      } else {
+        var n = sel ? (sel.options[sel.selectedIndex].text.match(/\((\d+)\)/) || [])[1] : '';
+        if (!confirm('Write model answers for ' + (n || 'the') + ' theory question(s) in the background? ' + what)) return;
+      }
       btn.disabled = true;
       post(box.getAttribute('data-start'), f).then(function(d){
         btn.disabled = false;

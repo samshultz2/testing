@@ -3324,8 +3324,10 @@ def calc_info(subject_id):
 @csrf_protect
 def bank_theory_answers():
     """AI model answers for the subject's theory questions that have none, in
-    the background (utils.theory_answer). ``redo=1`` also redoes the AI's own;
-    a teacher's or an imported answer is never replaced."""
+    the background (utils.theory_answer). ``mode``: 'missing' (default: only
+    those without one), 'ai' (also redo the AI's own; ``redo=1`` means this
+    too) or 'all' (replace every model answer, a teacher's or an imported one
+    included)."""
     from utils import answer_ai, jobs, theory_answer
     ok, cfg = answer_ai.config()
     if not ok:
@@ -3338,16 +3340,22 @@ def bank_theory_answers():
         return jsonify(ok=False, error='Pick a subject first.'), 400
     if theory_answer.running(subject_id):
         return jsonify(ok=False, error=f'Model answers for {subject.name} are already being written. Wait, or stop it first.'), 400
-    redo = request.form.get('redo') == '1'
+    mode = theory_answer._mode(request.form.get('mode'), request.form.get('redo') == '1')
     picked = [int(x) for x in (request.form.get('question_ids') or '').split(',') if x.strip().isdigit()]
-    ids = theory_answer.eligible_ids(subject_id, redo=redo, only=picked or None)
+    ids = theory_answer.eligible_ids(subject_id, mode, only=picked or None)
     if not ids:
-        return jsonify(ok=False, error=('None of those can be sent: they are not theory questions, already have a '
-                                        'model answer, are reported, or are novel questions.') if picked else
-                       'Every theory question here already has a model answer (or is reported).'), 400
-    st = theory_answer.start(subject, ids, created_by=session.get('username'), redo=redo)
+        why = {'missing': 'already have a model answer', 'ai': "already have one written by a teacher or imported",
+               'all': 'are not theory questions'}[mode]
+        return jsonify(ok=False, error=(f'None of those can be sent: they {why}, are reported, or are novel '
+                                        'questions.') if picked else
+                       {'missing': 'Every theory question here already has a model answer (or is reported). Choose '
+                                   '"Also redo the AI\'s" or "Replace all" to write them again.',
+                        'ai': "Every theory question here has a teacher's or an imported model answer (or is "
+                              'reported). Choose "Replace all" to replace those too.',
+                        'all': 'No theory questions can be sent (they are all reported or novel questions).'}[mode]), 400
+    st = theory_answer.start(subject, ids, created_by=session.get('username'), mode=mode)
     from utils.audit import log_action
-    log_action('mock_jamb.bank_theory_answers', detail=f'questions={len(ids)}', target_type='subject', target_id=subject_id)
+    log_action('mock_jamb.bank_theory_answers', detail=f'questions={len(ids)} mode={mode}', target_type='subject', target_id=subject_id)
     return jsonify(ok=True, state=st, message=f'Writing model answers for {len(ids)} {subject.name} theory question(s) '
                                               'in the background. You can leave this page.')
 
@@ -3378,12 +3386,12 @@ def theory_info(subject_id):
     try:
         if not theory_answer.has_theory(subject_id):
             return {'ok': False}
-        n = theory_answer.eligible_query(subject_id).count()
+        counts = theory_answer.counts(subject_id)
         st = theory_answer.state(subject_id)
     except Exception:
         db.session.rollback()
         return {'ok': False}
-    return {'ok': True, 'pending': n, 'state': st, 'workers': _jobs_on()}
+    return {'ok': True, 'pending': counts['missing'], 'counts': counts, 'state': st, 'workers': _jobs_on()}
 
 
 @mock_jamb_bp.route('/bank/ai-answers', methods=['POST'])

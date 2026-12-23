@@ -148,6 +148,48 @@ def eligible_ids(subject_id, redo=False, only=None):
 
 
 # ---- asking -----------------------------------------------------------------
+# How calculation working is laid out (shared with utils.theory_answer, whose
+# calculation parts use the same layout).
+STEP_RULES = (
+    "For a calculation, lay the working out as one or more PARTS, one per formula, in the order "
+    "they are used (most questions need one part; use two or more only when a first result feeds a "
+    "second formula, and then list that result under \"given\" of the later part). Each part has:\n"
+    "- \"name\": the formula's usual name in a few words (e.g. \"Equation of motion\", \"Ohm's law\"), "
+    "or \"\".\n"
+    "- \"formula\": the formula in symbols, BEFORE any numbers are put in (e.g. v = u + at). If no "
+    "standard formula applies (plain arithmetic), \"\".\n"
+    "- \"where\": EVERY symbol in the formula with what it stands for and its usual unit (\"\" if "
+    "none), e.g. {\"symbol\": \"v\", \"meaning\": \"final velocity\", \"unit\": \"m/s\"}. Empty when "
+    "there is no formula.\n"
+    "- \"given\": the value of each known quantity, from the question (or a standard constant, "
+    "saying so in \"note\", e.g. g = 10 m/s², \"standard value\"), with its unit, e.g. "
+    "{\"symbol\": \"u\", \"value\": \"5\\\\ \\\\text{m/s}\", \"note\": \"\"}. Convert units first "
+    "where needed and show the converted value.\n"
+    "- \"find\": the symbol of the quantity being worked out in this part (e.g. \"v\").\n"
+    "- \"working\": the full working, one step per line, with NO step skipped. Each line is EITHER a "
+    "line of maths (a LaTeX string) OR a sentence saying what is done next, written as "
+    "{\"say\": \"...\"} in plain words (symbols in it inside \\\\( \\\\)). The order:\n"
+    "  1. If the unknown is not already alone on one side, SAY so before rearranging, naming it, "
+    "e.g. {\"say\": \"Make \\\\(a\\\\) the subject of the formula.\"}. Then rearrange ONE operation at a "
+    "time, each with its own say line first (e.g. {\"say\": \"Subtract \\\\(u\\\\) from both sides:\"}, "
+    "\"v - u = at\", {\"say\": \"Divide both sides by \\\\(t\\\\):\"}, \"a = \\\\frac{v - u}{t}\"). Never jump "
+    "from the formula to the rearranged form in one line.\n"
+    "  2. SAY that the values are put in ({\"say\": \"Substitute the given values:\"}), then the line "
+    "with the numbers in place.\n"
+    "  3. Each arithmetic step on its own line (one operation at a time: multiply, then add, and so "
+    "on), with a say line wherever the step isn't obvious (e.g. squaring, taking a square root, "
+    "converting units, cancelling).\n"
+    "  4. End with the unknown = the result and its unit.\n"
+    "Write for a student seeing this for the first time: nothing should appear without the line "
+    "before it explaining how it came about."
+)
+LATEX_RULE = (
+    "Write formula, symbols, values and the maths lines of the working as LaTeX WITHOUT any delimiters (no \\( \\) "
+    "and no $): e.g. \"v = u + at\", \"\\\\frac{1}{2}mv^{2}\", \"9.8\\\\ \\\\text{m/s}^{2}\". Use "
+    "\\\\times for multiplication. Meanings, notes and say lines are plain words."
+)
+
+
 def instructions(subject, body):
     return '\n\n'.join([
         f"You are writing worked solutions for a {body} {subject} past-question bank used by Nigerian "
@@ -159,40 +201,8 @@ def instructions(subject, body):
         "as right and write the working that reaches it. If you genuinely cannot reach that answer from the "
         "question (something is missing, such as a figure you can't see), set \"reached\" to false and "
         "leave \"parts\" empty; otherwise \"reached\" is true.",
-        "For a calculation, lay the working out as one or more PARTS, one per formula, in the order "
-        "they are used (most questions need one part; use two or more only when a first result feeds a "
-        "second formula, and then list that result under \"given\" of the later part). Each part has:\n"
-        "- \"name\": the formula's usual name in a few words (e.g. \"Equation of motion\", \"Ohm's law\"), "
-        "or \"\".\n"
-        "- \"formula\": the formula in symbols, BEFORE any numbers are put in (e.g. v = u + at). If no "
-        "standard formula applies (plain arithmetic), \"\".\n"
-        "- \"where\": EVERY symbol in the formula with what it stands for and its usual unit (\"\" if "
-        "none), e.g. {\"symbol\": \"v\", \"meaning\": \"final velocity\", \"unit\": \"m/s\"}. Empty when "
-        "there is no formula.\n"
-        "- \"given\": the value of each known quantity, from the question (or a standard constant, "
-        "saying so in \"note\", e.g. g = 10 m/s², \"standard value\"), with its unit, e.g. "
-        "{\"symbol\": \"u\", \"value\": \"5\\\\ \\\\text{m/s}\", \"note\": \"\"}. Convert units first "
-        "where needed and show the converted value.\n"
-        "- \"find\": the symbol of the quantity being worked out in this part (e.g. \"v\").\n"
-        "- \"working\": the full working, one step per line, with NO step skipped. Each line is EITHER a "
-        "line of maths (a LaTeX string) OR a sentence saying what is done next, written as "
-        "{\"say\": \"...\"} in plain words (symbols in it inside \\\\( \\\\)). The order:\n"
-        "  1. If the unknown is not already alone on one side, SAY so before rearranging, naming it, "
-        "e.g. {\"say\": \"Make \\\\(a\\\\) the subject of the formula.\"}. Then rearrange ONE operation at a "
-        "time, each with its own say line first (e.g. {\"say\": \"Subtract \\\\(u\\\\) from both sides:\"}, "
-        "\"v - u = at\", {\"say\": \"Divide both sides by \\\\(t\\\\):\"}, \"a = \\\\frac{v - u}{t}\"). Never jump "
-        "from the formula to the rearranged form in one line.\n"
-        "  2. SAY that the values are put in ({\"say\": \"Substitute the given values:\"}), then the line "
-        "with the numbers in place.\n"
-        "  3. Each arithmetic step on its own line (one operation at a time: multiply, then add, and so "
-        "on), with a say line wherever the step isn't obvious (e.g. squaring, taking a square root, "
-        "converting units, cancelling).\n"
-        "  4. End with the unknown = the result and its unit.\n"
-        "Write for a student seeing this for the first time: nothing should appear without the line "
-        "before it explaining how it came about.",
-        "Write formula, symbols, values and the maths lines of the working as LaTeX WITHOUT any delimiters (no \\( \\) "
-        "and no $): e.g. \"v = u + at\", \"\\\\frac{1}{2}mv^{2}\", \"9.8\\\\ \\\\text{m/s}^{2}\". Use "
-        "\\\\times for multiplication. Meanings, notes and say lines are plain words.",
+        STEP_RULES,
+        LATEX_RULE,
         "\"answer_text\": the final answer itself as the student would see it among the options (e.g. "
         "\"13 m/s\"), LaTeX allowed inside \\\\( \\\\). \"mistake\": optionally one short sentence on the "
         "slip behind the most tempting wrong option, by its value, else \"\".",

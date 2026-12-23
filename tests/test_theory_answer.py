@@ -36,8 +36,13 @@ def _reply(kind):
         return {'answerable': False, 'parts': []}
     if kind == 'calc':
         return {'answerable': True, 'parts': [
-            {'label': '(a)', 'points': [], 'diagram': '',
-             'working': ['P = \\frac{W}{t}', {'say': 'Substitute the values:'}, 'P = \\frac{600}{20}', 'P = 30\\ \\text{W}']}],
+            {'label': '(a)', 'marks': 3, 'points': [], 'diagram': '', 'answer': '30 W',
+             'steps': [{'name': 'Power', 'formula': 'P = \\frac{W}{t}',
+                        'where': [{'symbol': 'P', 'meaning': 'power', 'unit': 'W'}, {'symbol': 'W', 'meaning': 'work done', 'unit': 'J'},
+                                  {'symbol': 't', 'meaning': 'time', 'unit': 's'}],
+                        'given': [{'symbol': 'W', 'value': '600\\ \\text{J}', 'note': ''}, {'symbol': 't', 'value': '20\\ \\text{s}', 'note': ''}],
+                        'find': 'P',
+                        'working': [{'say': 'Substitute the values:'}, 'P = \\frac{600}{20}', 'P = 30\\ \\text{W}']}]}],
             'tip': ''}
     return {'answerable': True, 'parts': [
         {'label': '(a)', 'points': ['Soil is the loose top layer of the earth\'s crust in which plants grow.'],
@@ -84,7 +89,8 @@ def test_model_answers_for_theory_questions(app, monkeypatch):
     s = c.get(f'/mock-jamb/bank/theory-answers/status?subject_id={sid}').get_json()
     assert s['ok'] and s['pending'] == 3                # empty, figure, calc
     page = c.get(f'/mock-jamb/bank?subject_id={sid}').get_data(as_text=True)
-    assert 'Theory model answers' in page and 'Write 3 model answers' in page
+    assert 'Theory model answers' in page and 'Only those without a model answer (3)' in page
+    assert 'Also redo the AI' in page and 'imported too (4)' in page
     j = c.post('/mock-jamb/bank/theory-answers', data={'subject_id': sid, '_csrf_token': _csrf(c)}).get_json()
     assert j['ok'], j
     _drain(app, queue)
@@ -98,7 +104,11 @@ def test_model_answers_for_theory_questions(app, monkeypatch):
             '[b](a)[/b][br][ul][*]Soil is the loose top layer of the earth\'s crust in which plants grow.[/ul]'
             '[b](b)[/b][br][ul][*]It anchors plants.[*]It supplies water and nutrients.[/ul]'
             "[b]Examiner's tip:[/b] Two functions means two separate points: one mark each.[br]" + ta.NOTE)
-        assert get('calc').answer_text.startswith('[b](a)[/b][br]\\(P = \\frac{W}{t}\\)[br]Substitute the values:[br]')
+        calc = get('calc').answer_text                   # the objective questions' calculation layout
+        from utils.calc_explain import render as calc_render
+        assert calc.startswith('[b](a)[/b] [3 marks][br]' + calc_render({'parts': _reply('calc')['parts'][0]['steps'],
+                                                                           'answer_text': '30 W', 'mistake': ''}))
+        assert '[b]Formula (Power):[/b]' in calc and '[b]Where:[/b]' in calc and '[b]Given:[/b]' in calc and '[b]Solution:[/b]' in calc
         assert get('teacher').answer_text == 'Teacher answer.' and get('teacher').answer_source is None
         assert get('figure').answer_text is None and ta.unreached_ids(sid) == {rows['figure']}
         assert get('reported').answer_text is None and get('novel').answer_text is None
@@ -174,3 +184,37 @@ def test_model_answer_follows_waec_marking():
     assert '[b]Common mistakes to avoid:[/b][ul][*]Giving only one side' in t and t.endswith(ta.NOTE)
     ins = ta.instructions('Biology', 'WAEC')
     assert 'Chief Examiners' in ins and '"full_marks"' in ins and '"pitfalls"' in ins and 'never claim it is the official' in ins
+
+
+
+def test_choose_which_theory_answers_to_write(app, monkeypatch):
+    """Only those without one (default); also the AI's own; or replace all,
+    a teacher's answer included."""
+    from models import db, MockJAMBQuestion
+    from utils import theory_answer as ta
+    sid, rows = _seed(app)
+    kinds = {v: k for k, v in rows.items()}
+    queue = _setup(monkeypatch, kinds, [])
+    c = _admin(app)
+    with app.app_context():
+        db.session.get(MockJAMBQuestion, rows['empty']).answer_text = 'Old AI answer.'
+        db.session.get(MockJAMBQuestion, rows['empty']).answer_source = 'ai'
+        db.session.commit()
+    s = c.get(f'/mock-jamb/bank/theory-answers/status?subject_id={sid}').get_json()
+    assert s['counts'] == {'missing': 2, 'ai': 3, 'all': 4}          # figure, calc / + empty / + teacher
+    j = c.post('/mock-jamb/bank/theory-answers', data={'subject_id': sid, 'mode': 'ai', '_csrf_token': _csrf(c)}).get_json()
+    assert j['ok'] and j['state']['total'] == 3
+    _drain(app, queue)
+    with app.app_context():
+        assert db.session.get(MockJAMBQuestion, rows['empty']).answer_text.startswith('[b](a)[/b]')
+        assert db.session.get(MockJAMBQuestion, rows['teacher']).answer_text == 'Teacher answer.'
+    j = c.post('/mock-jamb/bank/theory-answers', data={'subject_id': sid, 'mode': 'missing', '_csrf_token': _csrf(c)}).get_json()
+    assert not j['ok'] and 'Replace all' in j['error']                # nothing left without one (figure is skipped)
+    j = c.post('/mock-jamb/bank/theory-answers', data={'subject_id': sid, 'mode': 'all', '_csrf_token': _csrf(c)}).get_json()
+    assert j['ok'] and j['state']['total'] == 4 and j['state']['mode'] == 'all'
+    _drain(app, queue)
+    with app.app_context():
+        t = db.session.get(MockJAMBQuestion, rows['teacher'])
+        assert t.answer_source == 'ai' and 'It anchors plants.' in t.answer_text
+        assert db.session.get(MockJAMBQuestion, rows['figure']).answer_text is None   # couldn't answer: left as it was
+        assert db.session.get(MockJAMBQuestion, rows['reported']).answer_text is None

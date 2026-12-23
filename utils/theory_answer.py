@@ -16,7 +16,8 @@ ones, in a fixed layout:
 
 Which questions: bank theory questions with no model answer, no open report,
 not on a set novel (the AI hasn't read it). A teacher's or an imported answer
-is never replaced; "Redo" redoes only the AI's own. When the AI can't answer
+is replaced only when you choose "Replace all"; "Also redo the AI's" redoes
+the AI's own as well. When the AI can't answer
 reliably (a figure it can't see, a text it wasn't given) nothing is written
 and the question is remembered.
 
@@ -59,15 +60,30 @@ def _remember_unreached(subject_id, add=(), drop=()):
                        'Theory questions the AI could not answer reliably')
 
 
-def eligible_query(subject_id, redo=False):
-    """Bank theory questions of the subject that would be sent. ``redo`` also
-    takes ones whose model answer the AI wrote, and ones it couldn't answer."""
+MODES = ('missing', 'ai', 'all')
+MODE_LABEL = {'missing': 'only those without a model answer',
+              'ai': "those without one, and the AI's own again",
+              'all': "all of them, including teachers' and imported answers"}
+
+
+def _mode(mode=None, redo=False):
+    return mode if mode in MODES else ('ai' if redo else 'missing')
+
+
+def eligible_query(subject_id, mode=None, redo=False):
+    """Bank theory questions of the subject that would be sent. ``mode``:
+    'missing' (no model answer yet; ones the AI couldn't answer are skipped),
+    'ai' (also the AI's own answers, and the skipped ones), 'all' (every one,
+    a teacher's or an imported answer too)."""
     from models import db, MockJAMBQuestion as Q, QuestionReport
+    mode = _mode(mode, redo)
     open_reported = db.session.query(QuestionReport.question_id).filter(QuestionReport.status == 'open')
     q = Q.query.filter(Q.subject_id == subject_id, Q.mock_exam_id.is_(None), Q.question_type == 'theory',
                        (Q.section.is_(None)) | (Q.section != 'novel'), ~Q.id.in_(open_reported))
+    if mode == 'all':
+        return q
     empty = (Q.answer_text.is_(None)) | (db.func.trim(Q.answer_text) == '')
-    if redo:
+    if mode == 'ai':
         return q.filter(empty | (Q.answer_source == 'ai'))
     q = q.filter(empty)
     skip = unreached_ids(subject_id)
@@ -76,9 +92,14 @@ def eligible_query(subject_id, redo=False):
     return q
 
 
-def eligible_ids(subject_id, redo=False, only=None):
+def counts(subject_id):
+    """How many each choice would send."""
+    return {m: eligible_query(subject_id, m).count() for m in MODES}
+
+
+def eligible_ids(subject_id, mode=None, only=None, redo=False):
     from models import MockJAMBQuestion as Q
-    q = eligible_query(subject_id, redo)
+    q = eligible_query(subject_id, _mode(mode, redo))
     if only:
         q = q.filter(Q.id.in_(list(only)))
     return [i for (i,) in q.with_entities(Q.id).order_by(Q.id).limit(MAX_QUESTIONS).all()]
@@ -92,6 +113,7 @@ def has_theory(subject_id):
 
 # ---- the request ----------------------------------------------------------------
 def instructions(subject, body):
+    from utils.calc_explain import LATEX_RULE, STEP_RULES
     return '\n\n'.join([
         f"You are writing model answers for a {body} {subject} past-question bank used by Nigerian "
         "secondary-school students preparing for WAEC and NECO. You get ONE theory (written-paper) "
@@ -116,13 +138,13 @@ def instructions(subject, body):
         "may add ONE extra valid point at the end, starting with \"Also accepted:\".\n"
         "- \"keywords\": the 1-5 key words or phrases a marker looks for in this part (e.g. "
         "\"selectively permeable membrane\"), [] if none.\n"
-        "- \"working\": ONLY for a part that is a calculation: the working, one step per line, nothing "
-        "skipped. Start with the formula (a line of maths), then {\"say\": \"Substitute the values:\"} and "
-        "the line with numbers, then each arithmetic step, ending with the result and its unit. Each line "
-        "is EITHER a line of maths (LaTeX, no delimiters) OR {\"say\": \"plain words\"}. Leave \"points\" "
-        "empty or use it for a final statement.\n"
+        "- \"steps\" and \"answer\": ONLY for a part that is a calculation (see below); [] and \"\" "
+        "otherwise. For a calculation part leave \"points\" empty (or one final statement).\n"
         "- \"diagram\": if the part asks for a drawing, one sentence on what the labelled diagram must "
         "show (you can't draw it), else \"\".",
+        "A CALCULATION part puts its working in \"steps\", laid out exactly as below (each PART "
+        "described here is one entry of \"steps\"), and its final result with the unit in \"answer\" "
+        "(e.g. \"6 \\\\(\\\\Omega\\\\)\"):\n" + STEP_RULES + "\n" + LATEX_RULE,
         "\"full_marks\": 2 to 4 short lines on how the marks on THIS question are earned (what each mark "
         "is given for, how many points are needed, what wording is required), e.g. \"1 mark for each "
         "correct function, up to 2\", \"1 mark for the formula, 1 for substitution, 1 for the answer with "
@@ -137,7 +159,8 @@ def instructions(subject, body):
         "were not given and can't recall with certainty, or it is too unclear to answer), set \"answerable\" "
         "to false and leave \"parts\" empty. Never guess.",
         'Reply with ONLY one JSON object: {"id": <id>, "answerable": true or false, "parts": [{"label": "", '
-        '"marks": null, "points": [""], "keywords": [""], "working": [{"say": ""}, "<maths>"], "diagram": ""}], '
+        '"marks": null, "points": [""], "keywords": [""], "steps": [{"name": "", "formula": "", "where": [], "given": [], "find": "", '
+        '"working": [{"say": ""}, "<maths>"]}], "answer": "", "diagram": ""}], '
         '"full_marks": [""], "pitfalls": [""], "tip": ""}',
     ])
 
@@ -189,7 +212,7 @@ def render(r):
     each part with its marks, the creditable points (or the working), the key
     words a marker looks for; then how to score full marks, the mistakes that
     lose marks, a tip, and the AI note."""
-    from utils.calc_explain import _MARKS, _line, _tex
+    from utils.calc_explain import _MARKS, _line, _tex, render as calc_render
     def keep(t):
         return _MARKS.sub('', str(t or '')).replace('\n', ' ').strip()
     def items(v, n):
@@ -200,8 +223,14 @@ def render(r):
         label = keep(p.get('label'))[:20]
         marks = _marks(p.get('marks'))
         points = items(p.get('points'), 12)
-        work = [x for x in (_line(w) for w in (p.get('working') or [])
-                            if isinstance(w, dict) or _tex(w)) if x][:40]
+        steps = [x for x in (p.get('steps') or []) if isinstance(x, dict)]
+        work = []
+        if steps:                          # the calculation layout (utils.calc_explain)
+            calc = calc_render({'parts': steps[:4], 'answer_text': p.get('answer') or '', 'mistake': ''})
+            work = [calc] if calc else []
+        if not work:                       # older replies: plain working lines
+            work = [x for x in (_line(w) for w in (p.get('working') or [])
+                                if isinstance(w, dict) or _tex(w)) if x][:40]
         diagram = keep(p.get('diagram'))
         keys = items(p.get('keywords'), 5)
         if not points and not work and not diagram:
@@ -237,7 +266,7 @@ def render(r):
     return text[:9000]
 
 
-def apply(q, reply, res):
+def apply(q, reply, res, mode='missing'):
     """Save one question's answer from its reply. Returns True when settled
     (written or found unanswerable), False when worth another try."""
     if not reply:
@@ -249,7 +278,7 @@ def apply(q, reply, res):
     text = render(reply)
     if not text:
         return False
-    if (q.answer_text or '').strip() and q.answer_source != 'ai':
+    if mode != 'all' and (q.answer_text or '').strip() and q.answer_source != 'ai':
         res['kept'] += 1                       # a teacher typed one meanwhile: theirs stays
         return True
     q.answer_text, q.answer_source = text, 'ai'
@@ -284,16 +313,17 @@ def running(subject_id):
     return bool(st and st.get('stage') in _ACTIVE)
 
 
-def start(subject, ids, created_by=None, redo=False):
+def start(subject, ids, created_by=None, redo=False, mode=None):
     from models import local_now
     from utils import jobs
     ids = list(ids)[:MAX_QUESTIONS]
+    mode = _mode(mode, redo)
     st = {'stage': 'queued', 'subject_id': subject.id, 'subject': subject.name, 'total': len(ids), 'done': 0,
-          'written': 0, 'unreached': 0, 'kept': 0, 'failed': 0, 'redo': bool(redo),
+          'written': 0, 'unreached': 0, 'kept': 0, 'failed': 0, 'mode': mode, 'redo': mode != 'missing',
           'message': 'Waiting for the background worker…',
           'started_at': local_now().isoformat(timespec='seconds'), 'by': created_by or ''}
     _save(subject.id, st)
-    jobs.enqueue('bank_theory_answers', {'subject_id': subject.id, 'ids': ids, 'redo': bool(redo)})
+    jobs.enqueue('bank_theory_answers', {'subject_id': subject.id, 'ids': ids, 'mode': mode})
     return state(subject.id)
 
 
@@ -314,7 +344,7 @@ def _ask(cfg, params):
         return None
 
 
-def _write(questions, subject_name, cfg, res, stop=lambda: False):
+def _write(questions, subject_name, cfg, res, stop=lambda: False, mode='missing'):
     """Ask for each question (a few at a time, one more try for the lost ones)
     and save as they come back."""
     from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -328,7 +358,7 @@ def _write(questions, subject_name, cfg, res, stop=lambda: False):
             futs = {pool.submit(_ask, cfg, build_request(q, subject_name, body, cfg['model'])): q for q in todo}
             for fut in as_completed(futs):
                 q = futs[fut]
-                if not apply(q, fut.result(), res):
+                if not apply(q, fut.result(), res, mode):
                     if rnd == 0:
                         again.append(q)
                     else:
@@ -344,7 +374,7 @@ def _write(questions, subject_name, cfg, res, stop=lambda: False):
     return True
 
 
-def run_job(job=None, subject_id=None, ids=(), redo=False, **_):
+def run_job(job=None, subject_id=None, ids=(), redo=False, mode=None, **_):
     """One chunk of a run; re-enqueues itself for the rest."""
     from models import db, Subject, MockJAMBQuestion as Q
     from utils import answer_ai, jobs
@@ -357,16 +387,17 @@ def run_job(job=None, subject_id=None, ids=(), redo=False, **_):
         st.update(stage='failed', message=cfg if not ok else 'Subject not found.')
         _save(subject_id, st)
         return {'error': st['message']}
+    mode = _mode(mode, redo)
     ids = list(ids)
     now, rest = ids[:CHUNK], ids[CHUNK:]
-    allowed = set(eligible_ids(subject_id, redo=redo, only=now)) if now else set()
+    allowed = set(eligible_ids(subject_id, mode, only=now)) if now else set()
     qs = Q.query.filter(Q.id.in_(list(allowed) or [-1])).order_by(Q.id).all()
     qs = [q for q in qs if not (q.needs_image and not q.image_url)]
     st.update(stage='writing', message=f'Claude is writing model answers… ({st.get("done", 0)} of {st.get("total", 0)} done)')
     _save(subject_id, st)
     res = {'written': 0, 'unreached': 0, 'kept': 0, 'failed': 0}
     finished = _write(qs, subject.name, cfg, res,
-                      stop=lambda: (state(subject_id) or {}).get('stage') == 'cancelled') if qs else True
+                      stop=lambda: (state(subject_id) or {}).get('stage') == 'cancelled', mode=mode) if qs else True
     st = state(subject_id) or st
     for k, v in res.items():
         st[k] = st.get(k, 0) + v
@@ -378,7 +409,7 @@ def run_job(job=None, subject_id=None, ids=(), redo=False, **_):
     if rest:
         st.update(message=f'Claude is writing model answers… ({st["done"]} of {st["total"]} done)')
         _save(subject_id, st)
-        jobs.enqueue('bank_theory_answers', {'subject_id': subject_id, 'ids': rest, 'redo': bool(redo)},
+        jobs.enqueue('bank_theory_answers', {'subject_id': subject_id, 'ids': rest, 'mode': mode},
                      branch_id=getattr(job, 'branch_id', None))
         return {'phase': 'next', **res}
     st.update(stage='done', message=summary(st))
@@ -389,8 +420,8 @@ def run_job(job=None, subject_id=None, ids=(), redo=False, **_):
 def summary(st):
     bits = [f"{st.get('written', 0)} model answer(s) written"]
     if st.get('unreached'):
-        bits.append(f"{st['unreached']} the AI couldn't answer reliably (a missing figure or text; left empty, "
-                    "not sent again unless you press Redo)")
+        bits.append(f"{st['unreached']} the AI couldn't answer reliably (a missing figure or text; left as they "
+                    "were, not sent again unless you choose \"Also redo the AI's\" or \"Replace all\")")
     if st.get('kept'):
         bits.append(f"{st['kept']} kept because a teacher added an answer meanwhile")
     if st.get('failed'):
