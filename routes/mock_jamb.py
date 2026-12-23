@@ -6256,6 +6256,58 @@ def novel_reading_class():
                            started=started, index_url=url_for('mock_jamb.novels_library'))
 
 
+@mock_jamb_bp.route('/novels/words/save', methods=['POST'])
+@login_required
+@csrf_protect
+def novel_words_save():
+    """Write a word's meaning, or have the AI improve the dictionary ones."""
+    from utils import novels, study, novel_reading
+    title = study.current_novel()
+    row = novels.get(title) if title else None
+    if row is None:
+        abort(404)
+    if request.form.get('action') == 'improve':
+        if not novel_reading.ai_ready():
+            flash('The AI is not available yet (no key, or no credits). The dictionary meanings stay until it is.', 'warning')
+        else:
+            from utils import jobs
+            jobs.enqueue('novel_word_upgrade', {'novel_id': row.id})
+            flash('Improving the meanings with the AI in the background. Refresh in a minute.', 'success')
+    elif novel_reading.set_meaning(row.id, request.form.get('word'), request.form.get('meaning')):
+        flash('Meaning saved. Students see it from now on, also in their saved words.', 'success')
+    else:
+        flash('Write a meaning for the word.', 'warning')
+    return redirect(url_for('mock_jamb.novel_words', show=request.form.get('show', '')))
+
+
+@mock_jamb_bp.route('/novels/words')
+@login_required
+def novel_words():
+    """Words students looked up in the current novel, with where each meaning
+    came from (AI, teacher, dictionary, none yet)."""
+    from models import NovelWordMeaning as M
+    from utils import novels, study, novel_reading
+    title = study.current_novel()
+    row = novels.get(title) if title else None
+    show = request.args.get('show', '')
+    words = []
+    counts = {'all': 0, 'waiting': 0}
+    if row is not None:
+        try:
+            q = M.query.filter(M.novel_id == row.id)
+            counts['all'] = q.count()
+            counts['waiting'] = q.filter(M.source.in_(('dict', 'pending'))).count()
+            if show == 'waiting':
+                q = q.filter(M.source.in_(('dict', 'pending')))
+            words = [{'word': r.word, 'meaning': r.meaning, 'source': r.source or 'ai', 'sentence': r.sentence or '',
+                      'lookups': r.lookups or 1} for r in q.order_by(M.lookups.desc(), M.word).limit(500).all()]
+        except Exception:
+            from models import db
+            db.session.rollback()
+    return render_template('mock_jamb/novel_words.html', title=title, words=words, counts=counts, show=show,
+                           ai_ready=novel_reading.ai_ready(), index_url=url_for('mock_jamb.novels_library'))
+
+
 @mock_jamb_bp.route('/novels/<key>')
 @login_required
 def novel_manage(key):
@@ -6661,12 +6713,13 @@ def study_novel_define():
             abort(404)
         student = _study_student()
         d = request.get_json(silent=True) or {}
-        meaning, err = novel_reading.define(student.id, row.id, title, d.get('word'), d.get('sentence'))
+        res, err = novel_reading.define(student.id, row.id, title, d.get('word'), d.get('sentence'))
         if err:
             return jsonify(ok=False, error=err), 400
         w = novel_reading.clean_word(d.get('word')).lower()
         saved = any(x['word'].lower() == w for x in novel_reading.get(student.id, row.id)['words'])
-        return jsonify(ok=True, meaning=meaning, saved=saved)
+        return jsonify(ok=True, meaning=res['meaning'], source=res['source'], note=res['note'],
+                       pending=res['source'] == 'pending', saved=saved)
     return _inner()
 
 

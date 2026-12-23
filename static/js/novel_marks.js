@@ -5,7 +5,7 @@
    NovelMarks.init({root, marks, chapter, view, colors, save, remove, define, saveWord})
      save(mark, done)   -> done(savedMark) or done(null, 'error text')
      remove(id, done)   -> done(true / false)
-     define({word, sentence, chapter}, done) -> done({meaning}) or done(null, 'error text')   (optional)
+     define({word, sentence, chapter}, done) -> done({meaning, saved, note, pending}) or done(null, 'error text')   (optional)
      saveWord({word, meaning, chapter}, done) -> done(true) or done(false, 'error text')     (optional)
    Selecting a single word offers "Meaning" when define is given (or bridge).
    or {bridge: true} to talk to the app (postMessage; the app answers with
@@ -262,14 +262,15 @@
     d.body.appendChild(sh);
     call('define', {word: word, sentence: sentence, chapter: S.cfg.chapter}, function (res, err) {
       if (S.sheet !== sh) return;
-      if (!res || !res.meaning) { p.textContent = err || 'Could not find the meaning. Try again.'; return; }
-      p.textContent = res.meaning;
+      if (!res || (!res.meaning && !res.pending)) { p.textContent = err || 'Could not find the meaning. Try again.'; return; }
+      p.textContent = res.meaning || '';
+      if (res.note) sh.insertBefore(el('p', 'nm-tip', res.note), row);
       if (res.saved) { row.insertBefore(el('span', 'nm-tip', '\u2713 In My words'), close); return; }
-      var save = el('button', 'nm-go', '+ Save to My words');
+      var save = el('button', 'nm-go', res.meaning ? '+ Save to My words' : '+ Save, meaning to follow');
       save.type = 'button';
       save.addEventListener('click', function () {
         save.disabled = true;
-        call('word', {word: word, meaning: res.meaning, chapter: S.cfg.chapter}, function (ok, e) {
+        call('word', {word: word, meaning: res.meaning || '', chapter: S.cfg.chapter}, function (ok, e) {
           if (ok) { save.textContent = '\u2713 Saved'; } else { save.disabled = false; toast(e || 'Could not save the word.'); }
         });
       });

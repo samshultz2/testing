@@ -130,7 +130,7 @@
 </div>
 {% endblock %}
 {% block scripts %}{% include "mock_jamb/_study_sw.html" %}
-<script src="{{ url_for('static', filename='js/novel_marks.js') }}?v=2" nonce="{{ csp_nonce }}"></script>
+<script src="{{ url_for('static', filename='js/novel_marks.js') }}?v=3" nonce="{{ csp_nonce }}"></script>
 <script nonce="{{ csp_nonce }}">
 (function(){
   var csrf=(document.querySelector('meta[name=csrf-token]')||{}).content||'';
@@ -143,7 +143,7 @@
     view:{{ view|tojson }}, colors:{{ mark_colors|tojson }},
     save:function(m,done){post({{ url_for('mock_jamb_portal.study_novel_marks')|tojson }},m,function(j){done(j.ok?j.mark:null,j.error);});},
     remove:function(id,done){post({{ url_for('mock_jamb_portal.study_novel_marks')|tojson }}.replace(/\/?$/,'/')+id+'/delete',{},function(j){done(!!j.ok);});},
-    define:function(q,done){post({{ url_for('mock_jamb_portal.study_novel_define')|tojson }},q,function(j){done(j.ok?{meaning:j.meaning,saved:j.saved}:null,j.error);});},
+    define:function(q,done){post({{ url_for('mock_jamb_portal.study_novel_define')|tojson }},q,function(j){done(j.ok?{meaning:j.meaning,saved:j.saved,note:j.note,pending:j.pending}:null,j.error);});},
     saveWord:function(w,done){w.at=Date.now();post({{ url_for('mock_jamb_portal.study_novel_reading')|tojson }},{words:[w]},function(j){done(!!j.reading,j.error);});}});
   document.getElementById('nrMine').addEventListener('click',function(){NovelMarks.list();});
 })();

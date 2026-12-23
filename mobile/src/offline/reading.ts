@@ -11,7 +11,7 @@ import { vault } from './vault';
 export type Spot = { para: number; pct: number; at: number };
 export type ReadPrefs = { size: number; theme: 'light' | 'sepia' | 'dark'; guide: boolean; rate?: number };
 export type Bookmark = { id: string; chapter: number; para: number; text: string; at: number };
-export type Word = { word: string; meaning: string; chapter: number; at: number };
+export type Word = { word: string; meaning: string; chapter: number; at: number; source?: string };   // source: ai, teacher, dict, pending
 export type Stats = {
   today_minutes: number; goal: number; streak: number; goal_met: boolean;
   week: { date: string; day: string; minutes: number }[]; week_minutes: number;

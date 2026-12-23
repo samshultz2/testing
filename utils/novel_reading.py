@@ -166,7 +166,9 @@ def public(d):
 
 
 def get(student_id, novel_id):
-    return public(_load(student_id, novel_id))
+    out = public(_load(student_id, novel_id))
+    out['words'] = overlay(novel_id, out['words'])
+    return out
 
 
 def merge(student_id, novel_id, incoming):
@@ -217,12 +219,22 @@ def merge(student_id, novel_id, incoming):
     r = _row(student_id, novel_id, create=True)
     r.data = json.dumps(have, separators=(',', ':'))
     db.session.commit()
-    return public(have)
+    out = public(have)
+    out['words'] = overlay(novel_id, out['words'])
+    return out
 
 
 # ---- word meanings -------------------------------------------------------------
+# Best first: a teacher's meaning, the AI's meaning in context, then the offline
+# dictionary. With no AI (no key, or no credits yet) students still get the
+# dictionary meaning straight away; the word and its sentence are kept, and
+# when the AI works again they are improved in the background (or a teacher
+# writes them), and students' saved words pick up the better meaning.
 _lock = threading.Lock()
 _counts = {}
+_ai_down_until = 0          # after a credit/billing/key error, don't try again for a while
+AI_RETRY_SECONDS = 3600
+GOOD = ('ai', 'teacher')
 
 
 def _allowed(student_id):
@@ -241,6 +253,25 @@ def clean_word(w):
     w = _text(w, 40).strip(".,;:!?\"“”()[]").replace('\u2019', "'")
     w = re.sub(r"'s$", '', w)
     return w if re.match(r"^[A-Za-z][A-Za-z'-]{0,39}$", w) else ''
+
+
+def ai_ready():
+    """True when the AI can be asked now (a key is set and it hasn't just failed)."""
+    if time.time() < _ai_down_until:
+        return False
+    try:
+        from utils.answer_ai import config
+        return bool(config()[0])
+    except Exception:
+        return False
+
+
+def _ai_failed(exc):
+    """A key or credit problem: stop asking for an hour (other errors: try next time)."""
+    global _ai_down_until
+    low = (str(exc) or '').lower()
+    if any(k in low for k in ('credit', 'billing', 'api key', 'api_key', 'authentication', 'permission', '401', '403')):
+        _ai_down_until = time.time() + AI_RETRY_SECONDS
 
 
 def _ask_ai(word, sentence, title):
@@ -269,8 +300,22 @@ def _ask_ai(word, sentence, title):
     return _text(''.join(getattr(b, 'text', '') or '' for b in (resp.content or [])), 400).strip('"')
 
 
+def _try_ai(word, sentence, title):
+    if not ai_ready():
+        return ''
+    try:
+        return _ask_ai(word, _text(sentence, 400), title.split(' — ')[0])
+    except Exception as e:
+        _ai_failed(e)
+        return ''
+
+
+DICT_NOTE = 'Dictionary meaning: check which sense fits the sentence. A better one will follow.'
+PENDING_NOTE = "Not in the dictionary. Save it and the meaning will be added to My words later."
+
+
 def define(student_id, novel_id, title, word, sentence):
-    """(meaning, error). Cached per novel and word, so each word is looked up once."""
+    """{'meaning', 'source', 'note'} or (None, error). Cached per novel and word."""
     from models import db, NovelWordMeaning as M
     w = clean_word(word)
     if not w:
@@ -282,28 +327,133 @@ def define(student_id, novel_id, title, word, sentence):
         db.session.rollback()
         hit = None
     if hit is not None:
-        return hit.meaning, None
+        try:
+            hit.lookups = (hit.lookups or 0) + 1
+            if not hit.sentence and sentence:
+                hit.sentence = _text(sentence, 400)
+            db.session.commit()
+        except Exception:
+            db.session.rollback()
+    if hit is not None and (hit.source or 'ai') in GOOD:
+        return {'meaning': hit.meaning, 'source': hit.source or 'ai', 'note': ''}, None
     if not _allowed(student_id):
         return None, 'You have looked up a lot of words today. Try again tomorrow.'
+    meaning = _try_ai(w, sentence, title)
+    if meaning:
+        _store(novel_id, key, meaning, 'ai', sentence)
+        _queue_upgrade()                     # the AI works: improve the words waiting for it
+        return {'meaning': meaning, 'source': 'ai', 'note': ''}, None
+    if hit is not None and hit.meaning:
+        return {'meaning': hit.meaning, 'source': hit.source, 'note': DICT_NOTE}, None
+    from utils import dictionary
+    meaning = dictionary.meaning(w)
+    _store(novel_id, key, meaning, 'dict' if meaning else 'pending', sentence)
+    if meaning:
+        return {'meaning': meaning, 'source': 'dict', 'note': DICT_NOTE}, None
+    return {'meaning': '', 'source': 'pending', 'note': PENDING_NOTE}, None
+
+
+def _store(novel_id, key, meaning, source, sentence=None):
+    from models import db, NovelWordMeaning as M
     try:
-        meaning = _ask_ai(w, _text(sentence, 400), title.split(' — ')[0])
-    except Exception:
-        return None, 'Meanings are not available right now. Try again later.'
-    if not meaning:
-        return None, 'No meaning found for that word.'
-    try:
-        db.session.add(M(novel_id=novel_id, word=key, meaning=meaning))
+        row = M.query.filter_by(novel_id=novel_id, word=key).first()
+        if row is None:
+            row = M(novel_id=novel_id, word=key, meaning=meaning or '', source=source,
+                    sentence=_text(sentence, 400) or None, lookups=1)
+            db.session.add(row)
+        else:
+            row.meaning, row.source = meaning or row.meaning or '', source
+            if sentence and not row.sentence:
+                row.sentence = _text(sentence, 400)
         db.session.commit()
+        return row
     except Exception:
         db.session.rollback()
-    return meaning, None
+        return None
+
+
+def set_meaning(novel_id, word, meaning):
+    """A teacher's meaning: used from now on, also in students' saved words."""
+    w = clean_word(word)
+    if not w or not _text(meaning, 400):
+        return None
+    return _store(novel_id, w.lower(), _text(meaning, 400), 'teacher')
+
+
+def upgrade(novel_id=None, limit=60):
+    """Ask the AI for the words still on a dictionary meaning (or none), most
+    looked-up first. Returns (improved, left); stops at the first key/credit error."""
+    from models import db, JambNovel, NovelWordMeaning as M
+    q = M.query.filter(M.source.in_(('dict', 'pending')))
+    if novel_id:
+        q = q.filter(M.novel_id == novel_id)
+    rows = q.order_by(M.lookups.desc(), M.id).limit(limit).all()
+    titles = {}
+    done = 0
+    for r in rows:
+        if not ai_ready():
+            break
+        t = titles.get(r.novel_id)
+        if t is None:
+            n = db.session.get(JambNovel, r.novel_id)
+            t = titles[r.novel_id] = (n.title if n else '')
+        meaning = _try_ai(r.word, r.sentence or r.word, t)
+        if meaning:
+            r.meaning, r.source = meaning, 'ai'
+            db.session.commit()
+            done += 1
+    left = q.count() if rows else 0
+    return done, left
+
+
+_last_queue = 0
+
+
+def _queue_upgrade():
+    """Once the AI answers, improve the waiting words in the background (at most hourly)."""
+    global _last_queue
+    if time.time() - _last_queue < 3600:
+        return
+    _last_queue = time.time()
+    try:
+        from models import NovelWordMeaning as M
+        if M.query.filter(M.source.in_(('dict', 'pending'))).first() is None:
+            return
+        from utils import jobs
+        jobs.enqueue('novel_word_upgrade', {})
+    except Exception:
+        pass
+
+
+def overlay(novel_id, words):
+    """Students' saved words with the latest meaning (a teacher's or the AI's
+    replaces a dictionary one; a pending word gets its meaning once known)."""
+    if not words:
+        return words
+    try:
+        from models import NovelWordMeaning as M
+        keys = list({w['word'].lower() for w in words})[:1000]
+        rows = {r.word: r for r in M.query.filter(M.novel_id == novel_id, M.word.in_(keys)).all()}
+    except Exception:
+        from models import db
+        db.session.rollback()
+        return words
+    out = []
+    for w in words:
+        r = rows.get(w['word'].lower())
+        if r is not None and r.meaning and ((r.source or 'ai') in GOOD or not w.get('meaning')):
+            w = dict(w, meaning=r.meaning)
+        if r is not None:
+            w = dict(w, source=r.source or 'ai')
+        out.append(w)
+    return out
 
 
 def save_word(student_id, novel_id, word, meaning, chapter):
     w = clean_word(word)
-    if not w or not _text(meaning, 400):
+    if not w:
         return None
-    return merge(student_id, novel_id, {'words': [{'word': w, 'meaning': meaning, 'chapter': chapter, 'at': _now_ms()}]})
+    return merge(student_id, novel_id, {'words': [{'word': w, 'meaning': meaning or '', 'chapter': chapter, 'at': _now_ms()}]})
 
 
 # ---- characters, from the summaries ---------------------------------------------

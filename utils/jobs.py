@@ -165,6 +165,15 @@ def drain(app=None, limit=3):
 
 
 # --- built-in handlers ------------------------------------------------------
+@register('novel_word_upgrade')
+def _handle_novel_word_upgrade(job, novel_id=None, **_):
+    """Novel word meanings from the offline dictionary -> the AI's meaning in context."""
+    from utils import novel_reading
+    done, left = novel_reading.upgrade(novel_id, limit=200)
+    job.message = f'{done} word meanings improved' + (f', {left} still waiting for the AI' if left else '')
+    return job.message
+
+
 @register('topic_notes')
 def _handle_topic_notes(job, subject_id=None, topics=None, only_missing=True, by=None, **_):
     """Write lesson notes for a subject's topics with Claude (drafts for a

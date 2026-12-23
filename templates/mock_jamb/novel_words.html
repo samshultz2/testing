@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_nav with context %}
+{% block title %}Word meanings — Novels - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Novels</a> / <span>Word meanings</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.nw-note{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:.85rem 1rem;margin-bottom:1rem;font-size:.9rem;line-height:1.55}
+.nw-tabs{display:flex;gap:.4rem;margin-bottom:.8rem;flex-wrap:wrap;align-items:center}
+.nw-tabs a{padding:.45rem .85rem;border-radius:999px;border:1px solid var(--border-color);text-decoration:none;color:inherit;font-weight:600;font-size:.85rem}
+.nw-tabs a[aria-current]{background:var(--primary);border-color:var(--primary);color:#fff}
+.nw{background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:.8rem .95rem;margin:.5rem 0}
+.nw-h{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.nw-h b{font-size:1.05rem}
+.nw-src{font-size:.72rem;font-weight:700;padding:.15rem .5rem;border-radius:999px}
+.s-ai{background:#ecfdf5;color:#047857}.s-teacher{background:#eef2ff;color:#4338ca}.s-dict{background:#fffbeb;color:#b45309}.s-pending{background:#fef2f2;color:#b91c1c}
+.nw-sen{color:var(--text-muted);font-style:italic;font-size:.85rem;margin:.35rem 0}
+.nw form{display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap}
+.nw textarea{flex:1;min-width:14rem;min-height:2.6rem;border:1px solid var(--border-color);border-radius:10px;padding:.45rem .6rem;font:inherit;background:var(--bg-card);color:inherit}
+</style>
+{% endblock %}
+{% block content %}
+<div class="rs bx">
+  {% call bx_head('fa-spell-check', 'Word meanings', (title.split(' — ')[0] if title else 'No novel chosen yet') ~ ' · words students looked up') %}
+    {% if counts.waiting %}
+    <form method="post" action="{{ url_for('mock_jamb.novel_words_save') }}" style="display:inline">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="improve"><input type="hidden" name="show" value="{{ show }}">
+      <button class="rs-btn" {{ 'disabled' if not ai_ready }} title="{{ '' if ai_ready else 'Needs an AI key with credits (Settings → OCR)' }}"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span class="rs-hide-sm">Improve {{ counts.waiting }} with AI</span></button>
+    </form>
+    {% endif %}
+  {% endcall %}
+  <div class="no-print">{{ mj_nav('novels') }}</div>
+  <div class="nw-note">
+    When a student taps <b>Meaning</b> on a word, the AI gives its meaning in that sentence. With no AI key or no credits,
+    students get the <b>dictionary meaning</b> straight away (from a free dictionary on this server) and the word waits here.
+    When the AI works again, waiting words are improved automatically, or press <b>Improve with AI</b>.
+    You can also write a meaning yourself: it is used from then on, and students' saved words update.
+    {% if not ai_ready %}<br><b>The AI is not available now</b>, so new words use the dictionary.{% endif %}
+  </div>
+  <nav class="nw-tabs" aria-label="Show">
+    <a href="{{ url_for('mock_jamb.novel_words') }}" {% if not show %}aria-current="page"{% endif %}>All ({{ counts.all }})</a>
+    <a href="{{ url_for('mock_jamb.novel_words', show='waiting') }}" {% if show == 'waiting' %}aria-current="page"{% endif %}>Waiting for a better meaning ({{ counts.waiting }})</a>
+  </nav>
+  {% set labels = {'ai': 'AI, in context', 'teacher': 'Teacher', 'dict': 'Dictionary', 'pending': 'No meaning yet'} %}
+  {% for w in words %}
+  <div class="nw">
+    <div class="nw-h"><b>{{ w.word }}</b><span class="nw-src s-{{ w.source }}">{{ labels.get(w.source, w.source) }}</span>
+      <small class="rs-muted">looked up {{ w.lookups }} time{{ '' if w.lookups == 1 else 's' }}</small></div>
+    {% if w.sentence %}<p class="nw-sen">“{{ w.sentence }}”</p>{% endif %}
+    <p style="margin:.2rem 0">{{ w.meaning or '—' }}</p>
+    <form method="post" action="{{ url_for('mock_jamb.novel_words_save') }}">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="word" value="{{ w.word }}"><input type="hidden" name="show" value="{{ show }}">
+      <textarea name="meaning" maxlength="400" aria-label="Meaning of {{ w.word }}" placeholder="Write the meaning in this sentence">{{ w.meaning if w.source in ('teacher', 'ai') else '' }}</textarea>
+      <button class="rs-btn ghost">Save</button>
+    </form>
+  </div>
+  {% else %}
+  <p class="rs-muted">{{ 'No words waiting.' if show else 'No words looked up yet.' }}</p>
+  {% endfor %}
+</div>
+{% endblock %}

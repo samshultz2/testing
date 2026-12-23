@@ -337,11 +337,12 @@ export function NovelChapterScreen({ route, navigation }: any) {
     } else if (m.op === 'define') {                         // a word's meaning in its sentence
       const w = String(m.data?.word || '');
       const mine = reading.current?.words.find((x) => x.word.toLowerCase() === w.toLowerCase());
-      if (mine) { reply({ meaning: mine.meaning, saved: true }); return; }
+      if (mine && mine.meaning && mine.source !== 'dict') { reply({ meaning: mine.meaning, saved: true }); return; }
       try {
         const r: any = await api.post('/study/novel/define', { word: w, sentence: m.data?.sentence || '' });
-        reply({ meaning: r.meaning, saved: !!r.saved });
+        reply({ meaning: r.meaning, saved: !!r.saved, note: r.note || '', pending: !!r.pending });
       } catch (e: any) {
+        if (mine?.meaning) { reply({ meaning: mine.meaning, saved: true }); return; }
         reply(null, e?.code === 'offline' ? 'Meanings need a connection. Words you saved work with no data.' : (e?.message || 'Could not find the meaning.'));
       }
     } else if (m.op === 'word') {
@@ -487,15 +488,15 @@ export function NovelWordsScreen() {
     setRd({ ...(await syncReading(n.title)) });
   }, []);
   useFocusEffect(useCallback(() => { load(); }, [load]));
-  const words = rd?.words || [];
+  const words = (rd?.words || []).filter((w) => w.meaning);
   const order = useMemo(() => words.map((_, k) => k).sort((a, b) => ((a * 7919 + 13) % 101) - ((b * 7919 + 13) % 101)), [words.length]);
   if (!rd) return <Loading page />;
   return (
     <Screen>
       <H1>My words</H1>
       <P muted>Words you looked up while reading. Select a word in a chapter and tap Meaning to add more.</P>
-      {words.length ? <Chips items={[['list', `List (${words.length})`], ['test', 'Test myself']]} value={test ? 'test' : 'list'} onChange={(v) => { setTest(v === 'test'); setI(0); setShown(false); }} /> : null}
-      {!words.length ? <Card><P muted>No words yet. While reading, press and hold a word you don't know, then tap Meaning and save it.</P></Card> : null}
+      {rd.words.length && words.length ? <Chips items={[['list', `List (${rd.words.length})`], ['test', 'Test myself']]} value={test ? 'test' : 'list'} onChange={(v) => { setTest(v === 'test'); setI(0); setShown(false); }} /> : null}
+      {!rd.words.length ? <Card><P muted>No words yet. While reading, press and hold a word you don't know, then tap Meaning and save it.</P></Card> : null}
       {test && words.length ? (() => {
         const w = words[order[i % order.length]] || words[0];
         return (
@@ -513,10 +514,12 @@ export function NovelWordsScreen() {
             </View>
           </>
         );
-      })() : words.length ? (
+      })() : rd.words.length ? (
         <Card style={{ paddingVertical: 4 }}>
-          {words.map((w) => (
-            <Row key={w.word} title={w.word} sub={w.meaning + (w.chapter ? ` · chapter ${w.chapter}` : '')}
+          {rd.words.map((w) => (
+            <Row key={w.word} title={w.word}
+              sub={(w.meaning || 'Meaning coming soon: your teacher or the AI will add it')
+                + (w.source === 'dict' ? ' · dictionary meaning, a better one will follow' : '') + (w.chapter ? ` · chapter ${w.chapter}` : '')}
               right={<Pressable accessibilityLabel={`Remove ${w.word}`} hitSlop={10} onPress={async () => { await removeWord(book, w.word); setRd({ ...(await getReading(book)) }); }}>
                 <Icon name="trash-outline" size={19} color={C.faint} /></Pressable>} />
           ))}

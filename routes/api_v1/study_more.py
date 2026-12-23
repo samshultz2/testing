@@ -392,12 +392,13 @@ def study_novel_define():
     if row is None:
         return api_error('No novel to read yet.', 404, 'none')
     d = request.get_json(silent=True) or {}
-    meaning, err = novel_reading.define(g.api_student.id, row.id, title, d.get('word'), d.get('sentence'))
+    res, err = novel_reading.define(g.api_student.id, row.id, title, d.get('word'), d.get('sentence'))
     if err:
         return api_error(err, 400, 'invalid')
     w = novel_reading.clean_word(d.get('word')).lower()
     saved = any(x['word'].lower() == w for x in novel_reading.get(g.api_student.id, row.id)['words'])
-    return jsonify(word=novel_reading.clean_word(d.get('word')), meaning=meaning, saved=saved)
+    return jsonify(word=novel_reading.clean_word(d.get('word')), meaning=res['meaning'], source=res['source'],
+                   note=res['note'], pending=res['source'] == 'pending', saved=saved)
 
 
 @api_v1_bp.route('/study/novel/characters')

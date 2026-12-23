@@ -110,6 +110,7 @@ def test_word_meanings_are_looked_up_once_and_characters_come_from_summaries(app
     nid = _chapter(app, novel)
     asked = []
     monkeypatch.setattr(nr, '_ask_ai', lambda w, s, t: asked.append((w, s)) or 'turned off')
+    monkeypatch.setattr(nr, 'ai_ready', lambda: True)
     c = app.test_client()
     _portal_login(c, novel['student'])
     page = c.get('/exam/mock-jamb/study/novel/read/1').get_data(as_text=True)
@@ -155,3 +156,51 @@ def test_staff_app_opens_the_reading_page(app, client, novel, school):
     assert r.status_code == 200, r.get_data(as_text=True)[:300]
     j = r.get_json()
     assert 'rows' in j and 'total' in j
+
+
+
+def test_without_ai_credits_meanings_come_from_the_dictionary_and_improve_later(app, auth_client, novel, monkeypatch):
+    """No AI key or no credits: the offline dictionary answers at once, the word
+    waits, and the AI (when it works again) or a teacher replaces the meaning,
+    also in the words students saved."""
+    from models import db, NovelWordMeaning
+    from utils import novel_reading as nr
+    nid = _chapter(app, novel)
+    with app.app_context():
+        NovelWordMeaning.query.delete(); db.session.commit()
+
+    def broke(w, s, t):
+        raise RuntimeError('Your credit balance is too low to access the Anthropic API.')
+    monkeypatch.setattr(nr, '_ask_ai', broke)
+    monkeypatch.setattr(nr, '_ai_down_until', 0)
+    monkeypatch.setattr(nr, 'ai_ready', lambda: __import__('time').time() >= nr._ai_down_until)
+    c = app.test_client()
+    _portal_login(c, novel['student'])
+    page = c.get('/exam/mock-jamb/study/novel/read/1').get_data(as_text=True)
+    h = {'X-CSRFToken': re.search(r'csrf-token" content="([^"]+)"', page).group(1)}
+    j = c.post('/exam/mock-jamb/study/novel/define', headers=h, json={'word': 'groaned', 'sentence': 'The bus groaned into the park.'}).get_json()
+    assert j['ok'] and j['source'] == 'dict' and 'groan' in j['meaning'] and 'verb' in j['meaning'] and j['note']
+    assert nr._ai_down_until > 0              # a credit error: the AI isn't asked again for a while
+    j = c.post('/exam/mock-jamb/study/novel/define', headers=h, json={'word': 'Tola', 'sentence': 'Tola came home.'}).get_json()
+    assert j['ok'] and j['pending'] and j['meaning'] == ''
+    now = int(time.time() * 1000)
+    c.post('/exam/mock-jamb/study/novel/reading', headers=h, json={'words': [
+        {'word': 'groaned', 'meaning': j['meaning'] or 'x', 'chapter': 1, 'at': now}, {'word': 'Tola', 'meaning': '', 'chapter': 1, 'at': now}]})
+    words = c.get('/exam/mock-jamb/study/novel/words').get_data(as_text=True)
+    assert 'Meaning coming soon' in words
+
+    # a teacher writes a meaning; the student's saved word picks it up
+    t = auth_client.get('/mock-jamb/novels/words').get_data(as_text=True)
+    assert 'Word meanings' in t and 'tola' in t and 'No meaning yet' in t
+    tok = re.search(r'name="_csrf_token" value="([^"]+)"', t).group(1)
+    auth_client.post('/mock-jamb/novels/words/save', data={'_csrf_token': tok, 'word': 'Tola', 'meaning': 'The girl at the centre of the story.'})
+    got = c.get('/exam/mock-jamb/study/novel/reading').get_json()['reading']['words']
+    assert {w['word']: w['meaning'] for w in got}['Tola'] == 'The girl at the centre of the story.'
+
+    # credits again: the waiting dictionary meaning is improved in context
+    monkeypatch.setattr(nr, '_ai_down_until', 0)
+    monkeypatch.setattr(nr, '_ask_ai', lambda w, s, t: 'made a long low sound, like an old engine')
+    with app.app_context():
+        assert nr.upgrade() == (1, 0)
+    got = c.get('/exam/mock-jamb/study/novel/reading').get_json()['reading']['words']
+    assert {w['word']: w['meaning'] for w in got}['groaned'] == 'made a long low sound, like an old engine'

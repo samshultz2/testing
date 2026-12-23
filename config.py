@@ -285,8 +285,8 @@ class Config:
     # school's own Get-the-app page. Each address names its version, so a new
     # APK is a new address. A copy in static/downloads/ always wins.
     _APK_SOURCE = 'https://raw.githubusercontent.com/samshultz2/testing/app-downloads/'
-    MOBILE_APP_APK_URL = os.environ.get('MOBILE_APP_APK_URL', _APK_SOURCE + 'student/edusyncra-1.5.0.apk')
-    MOBILE_APP_APK_MB = os.environ.get('MOBILE_APP_APK_MB', '40.0,arm64:29.7,armv7:25.3')
+    MOBILE_APP_APK_URL = os.environ.get('MOBILE_APP_APK_URL', _APK_SOURCE + 'student/edusyncra-1.6.0.apk')
+    MOBILE_APP_APK_MB = os.environ.get('MOBILE_APP_APK_MB', '40.1,arm64:29.8,armv7:25.5')
     MOBILE_STAFF_APP_APK_URL = os.environ.get('MOBILE_STAFF_APP_APK_URL', _APK_SOURCE + 'staff/edusyncra-staff-1.7.0.apk')
     MOBILE_STAFF_APP_APK_MB = os.environ.get('MOBILE_STAFF_APP_APK_MB', '52.9,arm64:39.4,armv7:33.4')
     # Smaller builds published next to the full APK (same address with -arm64 /

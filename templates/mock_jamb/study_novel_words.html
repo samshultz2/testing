@@ -26,7 +26,7 @@
   <div class="mw-tabs" role="group" aria-label="Show"><button type="button" id="mwList" aria-pressed="true">List ({{ reading.words|length }})</button><button type="button" id="mwTest" aria-pressed="false">Test myself</button></div>
   <div id="mwL">
   {% for w in reading.words %}
-  <div class="mw" data-w="{{ w.word }}"><span class="t"><b>{{ w.word }}</b><p>{{ w.meaning }}</p>{% if w.chapter %}<small>From chapter {{ w.chapter }}</small>{% endif %}</span>
+  <div class="mw" data-w="{{ w.word }}"><span class="t"><b>{{ w.word }}</b><p>{{ w.meaning or 'Meaning coming soon: your teacher or the AI will add it.' }}</p>{% if w.source == 'dict' %}<small>Dictionary meaning · a better one will follow</small><br>{% endif %}{% if w.chapter %}<small>From chapter {{ w.chapter }}</small>{% endif %}</span>
     <button type="button" class="mwDel" aria-label="Remove {{ w.word }}">Remove</button></div>
   {% endfor %}
   </div>
@@ -42,7 +42,7 @@
 {% block scripts %}
 <script nonce="{{ csp_nonce }}">
 (function(){
-  var words={{ reading.words|tojson }}; if(!words.length)return;
+  var words={{ reading.words|tojson }}.filter(function(w){return w.meaning;}); var all={{ reading.words|length }}; if(!all)return;
   var csrf=(document.querySelector('meta[name=csrf-token]')||{}).content||'';
   [].forEach.call(document.querySelectorAll('.mwDel'),function(b){b.addEventListener('click',function(){
     var row=b.closest('.mw'), w=row.getAttribute('data-w'), g={}; g[w.toLowerCase()]=Date.now();
@@ -54,6 +54,7 @@
   function draw(){var w=order[i];card.innerHTML='';var b=document.createElement('b');b.textContent=w.word;card.appendChild(b);
     var p=document.createElement('p');p.textContent=shown?w.meaning:'';card.appendChild(p);
     var s=document.createElement('small');s.textContent=shown?('Word '+(i+1)+' of '+order.length):'Tap to see the meaning';card.appendChild(s);}
+  if(!order.length){bt.disabled=true;}
   card.addEventListener('click',function(){shown=!shown;draw();});
   card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();shown=!shown;draw();}});
   document.getElementById('mwNext').addEventListener('click',function(){i=(i+1)%order.length;shown=false;draw();});

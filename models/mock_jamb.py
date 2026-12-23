@@ -985,14 +985,20 @@ class NovelReading(db.Model):
 
 
 class NovelWordMeaning(db.Model):
-    """A short meaning of a word as used in the novel, looked up once (by AI,
-    from the word and its sentence only) and shared by every student."""
+    """A short meaning of a word as used in the novel, shared by every student.
+    ``source``: 'ai' (from the word and its sentence only), 'teacher' (typed by
+    staff), 'dict' (offline dictionary, waiting for the AI or a teacher) or
+    'pending' (not in the dictionary either). ``sentence`` is where a student
+    first met it, so the AI can give the meaning in context later."""
     __tablename__ = 'novel_word_meanings'
 
     id = db.Column(db.Integer, primary_key=True)
     novel_id = db.Column(db.Integer, db.ForeignKey('jamb_novels.id', ondelete='CASCADE'), nullable=False)
     word = db.Column(db.String(40), nullable=False)
     meaning = db.Column(db.Text, nullable=False)
+    source = db.Column(db.String(10), default='ai')
+    sentence = db.Column(db.Text)
+    lookups = db.Column(db.Integer, default=1)
     created_at = db.Column(db.DateTime, default=datetime.now)
 
     __table_args__ = (db.UniqueConstraint('novel_id', 'word', name='unique_novel_word'),)
