@@ -28,8 +28,6 @@ details.at-how{margin-top:.6rem;font-size:.86rem;color:#334155}
 details.at-how summary{cursor:pointer;font-weight:700;color:#4f46e5;min-height:32px;display:flex;align-items:center}
 .at-how table{width:100%;border-collapse:collapse;margin:.3rem 0}.at-how td{padding:.25rem 0;border-bottom:1px solid #f1f5f9}.at-how td:last-child{text-align:right}
 .at-warn{color:#92400e;font-size:.8rem;margin-top:.4rem}
-.at-try select{width:100%;min-height:44px;border:1.5px solid #e2e8f0;border-radius:12px;padding:0 .6rem;font:inherit;background:#fff;margin:.25rem 0 .5rem}
-.at-try button{min-height:44px;border:0;border-radius:12px;background:#4f46e5;color:#fff;font-weight:700;padding:0 1.1rem;font:inherit;font-weight:700}
 .at-muted{color:#64748b}
 </style>{% endblock %}
 {% block content %}
@@ -87,24 +85,8 @@ details.at-how summary{cursor:pointer;font-weight:700;color:#4f46e5;min-height:3
   {% endmacro %}
 
   {% for t in d.choices %}{{ card(t, ['1st choice', '2nd choice'][loop.index0]) }}{% endfor %}
-  {% if not d.choices %}<div class="at-box at-muted">Your school hasn’t recorded your 1st and 2nd choice yet. Try any institution and course below, or ask your teacher to add your choices.</div>{% endif %}
-  {% if d.tried %}{{ card(d.tried, 'Trying') }}{% endif %}
+  {% if not d.choices %}<div class="at-box at-muted">Your school hasn’t recorded your 1st and 2nd choice of institution and course yet. Ask your teacher to add them to your profile, then your target appears here.</div>{% endif %}
 
-  <form class="at-box at-try" method="get">
-    <b>Try another institution or course</b>
-    <input type="hidden" name="putme" value="{{ d.putme_pct }}" data-keep="p">
-    <label class="at-muted" for="atU" style="display:block;margin-top:.4rem">Institution</label>
-    <select name="university_id" id="atU" required>
-      <option value="">Choose…</option>
-      {% for u in unis %}<option value="{{ u.id }}" {{ 'selected' if sel_u == u.id }}>{{ u.name }}{% if not u.formula %} (common method){% endif %}</option>{% endfor %}
-    </select>
-    <label class="at-muted" for="atCo">Course</label>
-    <select name="course_id" id="atCo" required>
-      <option value="">Choose…</option>
-      {% for c in courses %}<option value="{{ c.id }}" {{ 'selected' if sel_c == c.id }}>{{ c.name }}</option>{% endfor %}
-    </select>
-    <button>See my target</button>
-  </form>
   <p class="at-muted" style="font-size:.8rem">Safe: {{ d.margin_pct }}% of the highest possible aggregate or more above the cut-off (3 points out of 100). Borderline: within that. Risky: further below, or something would stop you being considered. Cut-offs change every year, so aim above them.</p>
 </div>
 <script nonce="{{ csp_nonce }}">

@@ -2,11 +2,11 @@
 // the PUTME and JAMB scores needed, and Safe / Borderline / Risky. The school's
 // admin sets each institution's formula; this screen redoes the sums as the
 // student tries other JAMB and PUTME scores.
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
-import { Button, C, Card, ErrorBox, Field, H1, H2, Loading, P, Row, Screen, Text } from '../ui';
+import { C, Card, ErrorBox, H1, Loading, P, Screen, Text } from '../ui';
 
 type Target = any;
 const LABEL: Record<string, [string, string, string]> = {
@@ -140,40 +140,14 @@ function ChoiceCard({ t, head, j, pct, margin }: { t: Target; head: string; j: n
 }
 
 export function AdmissionTargetScreen() {
-  const [tryU, setTryU] = useState<any>(null);
-  const [tryC, setTryC] = useState<any>(null);
-  const q = tryU && tryC ? `&university_id=${tryU.id}&course_id=${tryC.id}` : '';
-  const { data, error, loading, reload } = useLoad(() => api.get<any>(`/study/admission?options=1${q}`), [q]);
+  // Only the 1st and 2nd choice on the student's profile: no other institutions or courses.
+  const { data, error, loading, reload } = useLoad(() => api.get<any>('/study/admission'), []);
   const [j, setJ] = useState<number | null>(null);
   const [pct, setPct] = useState<number | null>(null);
-  const [pick, setPick] = useState<'' | 'u' | 'c'>('');
-  const [find, setFind] = useState('');
-  const list = useMemo(() => {
-    const all: any[] = pick === 'u' ? data?.universities || [] : pick === 'c' ? data?.courses || [] : [];
-    const w = find.trim().toLowerCase();
-    return all.filter((x) => !w || x.name.toLowerCase().includes(w) || (x.abbreviation || '').toLowerCase() === w).slice(0, 60);
-  }, [pick, find, data]);
   if (error && !data) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (!data) return <Loading page />;
   const jam = j ?? data.jamb_used ?? null;
   const p = pct ?? data.putme_pct ?? 60;
-
-  if (pick) {
-    return (
-      <Screen>
-        <H1>{pick === 'u' ? 'Choose an institution' : 'Choose a course'}</H1>
-        <Field label="Search" icon="search" value={find} onChangeText={setFind} autoFocus />
-        <Card style={{ paddingVertical: 4 }}>
-          {list.map((x) => (
-            <Row key={x.id} title={x.name} sub={pick === 'u' && !x.formula ? 'Common method (not set by your school)' : undefined}
-              onPress={() => { if (pick === 'u') { setTryU(x); setPick('c'); } else { setTryC(x); setPick(''); } setFind(''); }} />
-          ))}
-          {!list.length ? <P muted>Nothing matches.</P> : null}
-        </Card>
-        <Button title="Cancel" kind="soft" onPress={() => { setPick(''); setFind(''); }} />
-      </Screen>
-    );
-  }
 
   return (
     <Screen refreshing={loading} onRefresh={reload}>
@@ -188,11 +162,7 @@ export function AdmissionTargetScreen() {
       {(data.choices || []).map((t: Target, i: number) => (
         <ChoiceCard key={`${t.university_id}-${t.course_id}`} t={t} head={i ? '2nd choice' : '1st choice'} j={j ?? (data.jamb ? jam : null)} pct={p} margin={data.margin} />
       ))}
-      {!data.choices?.length ? <Card><P muted>Your school hasn't recorded your 1st and 2nd choice yet. Try any institution and course below, or ask your teacher to add your choices.</P></Card> : null}
-      {data.tried ? <ChoiceCard t={data.tried} head="Trying" j={j ?? (data.jamb ? jam : null)} pct={p} margin={data.margin} /> : null}
-      <H2>Try another</H2>
-      <Button title={tryU && tryC ? `${tryC.name}, ${tryU.abbreviation || tryU.name}` : 'Choose an institution and course'} kind="soft" icon="school-outline"
-        onPress={() => setPick('u')} />
+      {!data.choices?.length ? <Card><P muted>Your school hasn't recorded your 1st and 2nd choice of institution and course yet. Ask your teacher to add them to your profile, then your target appears here.</P></Card> : null}
       <P muted>Safe: {data.margin}% of the highest possible aggregate (3 points out of 100) or more above the cut-off. Borderline: within that. Risky: further below, or something would stop you being considered. Cut-offs change every year, so aim above them.</P>
     </Screen>
   );

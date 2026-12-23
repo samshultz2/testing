@@ -696,12 +696,10 @@ def study_sync():
 @api_v1_bp.route("/study/admission")
 @student_required
 def study_admission():
-    """My admission target (see utils.admission_calc.page), plus the
-    institutions and courses to try."""
+    """My admission target (see utils.admission_calc.page): only the
+    choices on the student's profile."""
     from utils import admission_calc as ac
     from utils.helpers import get_active_session
     sess = get_active_session()
     data = ac.page(g.api_student, request.args, sess.id if sess else None)
-    if request.args.get('options'):
-        data['universities'], data['courses'] = ac.options()
     return jsonify(data)

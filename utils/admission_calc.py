@@ -562,21 +562,9 @@ def choices(student):
     return out
 
 
-def options():
-    """Institutions with a formula (first) and every institution, plus courses."""
-    from models import University, Course, AdmissionFormula
-    ensure_presets()
-    set_ids = {f.university_id for f in AdmissionFormula.query.all()}
-    unis = [{'id': u.id, 'name': u.name, 'abbreviation': u.abbreviation or '', 'formula': u.id in set_ids}
-            for u in University.query.filter_by(is_active=True).order_by(University.name).all()]
-    unis.sort(key=lambda u: (not u['formula'], u['name']))
-    courses = [{'id': c.id, 'name': c.name} for c in Course.query.filter_by(is_active=True).order_by(Course.name).all()]
-    return unis, courses
-
-
 def page(student, args, session_id=None):
-    """The student page: saved choices plus an optional "try another" choice."""
-    from models import db, University, Course
+    """The student page: only the choices on the student's profile (1st and
+    2nd), never other institutions or courses."""
     ensure_presets()
     scores = (jamb_score(student, session_id), olevel_grades(student, session_id))
 
@@ -587,14 +575,10 @@ def page(student, args, session_id=None):
             return None
     pct, jamb = num('putme'), num('jamb')           # PUTME as a percentage, the same for every choice
     pct = round(EXPECTED_PUTME * 100) if pct is None else max(0, min(pct, 100))
+    if jamb is not None:
+        jamb = max(0, min(jamb, 400))
     rows = [target(student, u, c, putme_pct=pct, jamb=jamb, _scores=scores) for u, c in choices(student)]
-    tried = None
-    uid, cid = num('university_id'), num('course_id')
-    if uid and cid:
-        u, c = db.session.get(University, uid), db.session.get(Course, cid)
-        if u is not None and c is not None:
-            tried = target(student, u, c, putme_pct=pct, jamb=jamb, _scores=scores)
-    return {'jamb': scores[0], 'olevel_source': scores[1][1], 'choices': rows, 'tried': tried,
+    return {'jamb': scores[0], 'olevel_source': scores[1][1], 'choices': rows, 'tried': None,
             'margin': MARGIN_PCT, 'margin_pct': MARGIN_PCT, 'putme_pct': pct,
             'jamb_used': jamb if jamb is not None else (scores[0] or {}).get('score')}
 

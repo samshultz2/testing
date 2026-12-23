@@ -167,15 +167,22 @@ def test_student_page_app_and_teacher_list(app, client, auth_client, aspirant):
     assert 'Your JAMB result: 280' in page and 'Borderline' in page and 'not yet confirmed' in page
     j = c.get('/exam/mock-jamb/study/admission?json=1&putme=90').get_json()
     assert j['putme_pct'] == 90 and j['choices'][0]['label'] == 'safe'     # 35 + 27 + 17.2 = 79.2
-    tried = c.get('/exam/mock-jamb/study/admission?json=1&university_id=%d&course_id=%d'
-                  % (aspirant['unis']['UNIBEN'], aspirant['course'])).get_json()['tried']
-    assert tried['university'] == 'University of Benin'
+    # only the choices on the student's profile: no other institutions or courses to try
+    assert 'Try another' not in page and 'name="university_id"' not in page
+    from models import University
+    with app.app_context():
+        other = University.query.filter(~University.id.in_(list(aspirant['unis'].values()))).first()
+    if other is not None:
+        assert other.name not in page
+        j2 = c.get('/exam/mock-jamb/study/admission?json=1&university_id=%d&course_id=%d'
+                   % (other.id, aspirant['course'])).get_json()
+        assert j2['tried'] is None and [x['university_id'] for x in j2['choices']] == [aspirant['unis']['UNILAG'], aspirant['unis']['UNIBEN']]
     assert 'Admission target' in c.get('/exam/mock-jamb/study').get_data(as_text=True)
 
     tok = client.post('/api/v1/auth/login', json={'student_id': aspirant['student'], 'password': 'pass123'}).get_json()['token']
     a = client.get('/api/v1/study/admission?options=1', headers={'Authorization': 'Bearer ' + tok}).get_json()
-    assert a['choices'][0]['aggregate'] == pytest.approx(70.2) and a['universities'][0]['formula']
-    assert any(x['id'] == aspirant['course'] for x in a['courses'])
+    assert a['choices'][0]['aggregate'] == pytest.approx(70.2) and len(a['choices']) == 2
+    assert 'universities' not in a and 'courses' not in a
 
     t = auth_client.get('/mock-jamb/admission-targets')
     assert t.status_code == 200 and 'Admission targets' in t.get_data(as_text=True)

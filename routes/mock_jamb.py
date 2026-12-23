@@ -6763,10 +6763,7 @@ def study_admission():
         data = ac.page(student, request.args, sess.id if sess else None)
         if request.args.get('json'):
             return jsonify(data)
-        unis, courses = ac.options()
-        return render_template('mock_jamb/study_admission.html', student=student, data=data, unis=unis,
-                               courses=courses, sel_u=request.args.get('university_id', type=int),
-                               sel_c=request.args.get('course_id', type=int))
+        return render_template('mock_jamb/study_admission.html', student=student, data=data)
     return _inner()
 
 
