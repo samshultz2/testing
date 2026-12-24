@@ -4,6 +4,7 @@ import { afterTouch } from '../../touch';
 import { Image, Linking, Pressable, ScrollView, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
+import ZoomPicture from '../../components/ZoomPicture';
 import MathList, { canDrawMaths, figure } from '../../components/MathList';
 import { hasWebView } from '../../webview';
 import { confirm } from '../../confirm';
@@ -2293,6 +2294,13 @@ export function MockNovelChapterScreen({ navigation, route }: any) {
 function FitFigure({ uri }: { uri: string }) {
   const [ratio, setRatio] = useState(1.6);
   useEffect(() => { Image.getSize(uri, (w, h) => { if (w && h) setRatio(Math.max(0.5, w / h)); }, () => {}); }, [uri]);
-  return <Image source={{ uri }} resizeMode="contain" accessibilityLabel="Question figure"
-    style={{ width: '100%', aspectRatio: ratio, marginTop: 8, borderRadius: 8, backgroundColor: '#fff' }} />;
+  const [zoom, setZoom] = useState(false);
+  return (
+    <>
+      <Pressable onPress={() => setZoom(true)} accessibilityRole="imagebutton" accessibilityLabel="Question figure, tap to enlarge">
+        <Image source={{ uri }} resizeMode="contain" style={{ width: '100%', aspectRatio: ratio, marginTop: 8, borderRadius: 8, backgroundColor: '#fff' }} />
+      </Pressable>
+      <ZoomPicture uri={zoom ? uri : null} onClose={() => setZoom(false)} />
+    </>
+  );
 }

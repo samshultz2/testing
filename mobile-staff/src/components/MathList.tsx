@@ -3,6 +3,7 @@ import { Platform, View } from 'react-native';
 import { getBaseUrl } from '../api';
 import { getWebView } from '../webview';
 import { C, DARK } from '../ui';
+import ZoomPicture from './ZoomPicture';
 
 export type MathItem = {
   id: number; num: string; html: string; image?: string | null;
@@ -39,7 +40,7 @@ function page(base: string) {
 .h{display:flex;gap:10px}.n{flex:none;min-width:28px;height:28px;padding:0 7px;border-radius:9px;background:#eef2ff;color:#4f46e5;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}.t{flex:1;min-width:0;overflow-wrap:anywhere}
 .box{width:20px;height:20px;border-radius:5px;border:2px solid #cbd5e1;flex:none;margin-top:2px}.picked .box{background:#4f46e5;border-color:#4f46e5}
 img{max-width:100%;max-height:220px;border-radius:8px;border:1px solid #e2e8f0;margin-top:8px;display:block}
-img.fit{width:100%;height:auto;max-height:none}
+img.fit{width:100%;height:auto;max-height:none;cursor:zoom-in}
 .o{display:flex;gap:10px;align-items:flex-start;padding:4px 0 4px 38px;color:#475569}
 .nn .o{padding-left:0}
 .ql{margin:6px 0;padding-left:22px}.ql li{margin:3px 0}.qp{list-style:none;padding-left:4px}
@@ -78,7 +79,8 @@ window.renderList=function(items,select){var h='';items.forEach(function(q){
  if(q.meta){h+='<div class="m">'+esc(q.meta)+'</div>'}h+='</div>'});
  var r=document.getElementById('root');r.innerHTML=h;
  r.querySelectorAll('.q').forEach(function(el){el.addEventListener('click',function(){post({type:'tap',id:+el.getAttribute('data-id')})})});
- r.querySelectorAll('img').forEach(function(i){i.addEventListener('load',function(){if(i.naturalWidth>=80&&i.naturalHeight>=40)i.classList.add('fit');size()})});typeset();};
+ r.querySelectorAll('img').forEach(function(i){i.addEventListener('load',function(){if(i.naturalWidth>=80&&i.naturalHeight>=40)i.classList.add('fit');size()});
+  i.addEventListener('click',function(e){if(i.classList.contains('fit')){e.stopPropagation();post({type:'zoom',src:i.src})}})});typeset();};
 window.addEventListener('resize',size);
 </script>
 <script src="${base}/static/vendor/mathjax/tex-mml-chtml.js" async></script>
@@ -97,6 +99,7 @@ export default function MathList({ items, select, onTap, flat }: { items: MathIt
   const wv = useRef<any>(null);
   const frame = useRef<any>(null);
   const tap = useRef(onTap); tap.current = onTap;
+  const [zoom, setZoom] = useState<string | null>(null);
   const js = `document.body.classList.toggle('flat',${flat ? 'true' : 'false'});document.documentElement.style.background=document.body.style.background=${JSON.stringify(flat || '')};window.renderList(${JSON.stringify(items)},${select ? 'true' : 'false'});true;`;
   const push = () => {
     if (!ready.current) return;
@@ -109,6 +112,7 @@ export default function MathList({ items, select, onTap, flat }: { items: MathIt
     if (m.type === 'ready') { ready.current = true; push(); }
     else if (m.type === 'h' && m.h > 0) setH(Math.ceil(m.h));
     else if (m.type === 'tap') tap.current?.(m.id);
+    else if (m.type === 'zoom' && typeof m.src === 'string' && /^(https?:|data:image\/)/.test(m.src)) setZoom(m.src);
   };
   useEffect(() => {
     if (Platform.OS !== 'web') return;
@@ -117,7 +121,8 @@ export default function MathList({ items, select, onTap, flat }: { items: MathIt
     return () => window.removeEventListener('message', f);
   }, []); // eslint-disable-line
   if (Platform.OS === 'web') {
-    return <View style={{ height: h }}>{React.createElement('iframe', { ref: frame, srcDoc: html, style: { border: 0, width: '100%', height: h, background: 'transparent' } })}</View>;
+    return <View style={{ height: h }}>{React.createElement('iframe', { ref: frame, srcDoc: html, style: { border: 0, width: '100%', height: h, background: 'transparent' } })}
+      <ZoomPicture uri={zoom} onClose={() => setZoom(null)} /></View>;
   }
   const WebView = getWebView();
   if (!WebView) return null;
@@ -127,6 +132,7 @@ export default function MathList({ items, select, onTap, flat }: { items: MathIt
         scrollEnabled={false} javaScriptEnabled setSupportMultipleWindows={false} allowsLinkPreview={false}
         onShouldStartLoadWithRequest={(r: any) => r.url === 'about:blank' || r.url.startsWith(base) || r.url.startsWith('data:')}
         onMessage={(e: any) => onMsg(e.nativeEvent.data)} />
+      <ZoomPicture uri={zoom} onClose={() => setZoom(null)} />
     </View>
   );
 }
