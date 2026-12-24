@@ -9,6 +9,9 @@
 .tn-tabs input:checked+span{background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .tn-tabs input:focus-visible+span{outline:2px solid var(--px);outline-offset:2px}
 .tn-pane[hidden]{display:none}
+.tn-tabs.three span{font-size:.8rem;height:auto;min-height:40px;padding:.3rem .35rem;text-align:center;line-height:1.15}
+.tn-pane[data-pane=tricks]{border-top:4px solid #a855f7}
+.tn-tip{display:flex;gap:.5rem;align-items:center;background:#faf5ff;color:#6b21a8;border-radius:12px;padding:.55rem .7rem;font-size:.85rem;font-weight:600;margin:0 0 .9rem}
 .tn-lesson{font-size:1rem;line-height:1.7;color:#1e293b}
 .tn-lesson h3{font-family:'Space Grotesk',sans-serif;font-size:1.12rem;margin:1.3rem 0 .45rem;color:#0f172a;padding-bottom:.3rem;border-bottom:2px solid #eef2ff}
 .tn-lesson h3:first-child{margin-top:0}
@@ -35,8 +38,9 @@
 </header>
 
 {% if lesson %}
-<div class="tn-tabs" role="tablist" aria-label="Notes">
-  <label><input type="radio" name="tnTab" value="lesson" checked><span><i class="fas fa-book-open" aria-hidden="true"></i> Lesson</span></label>
+<div class="tn-tabs{{ ' three' if tricks }}" role="tablist" aria-label="Notes">
+  <label><input type="radio" name="tnTab" value="lesson" checked><span><i class="fas fa-book-open" aria-hidden="true"></i> {{ 'Full notes' if tricks else 'Lesson' }}</span></label>
+  {% if tricks %}<label><input type="radio" name="tnTab" value="tricks"><span><i class="fas fa-lightbulb" aria-hidden="true"></i> Easy to remember</span></label>{% endif %}
   <label><input type="radio" name="tnTab" value="past" {{ 'checked' if not lesson }}><span><i class="fas fa-list-check" aria-hidden="true"></i> Past questions</span></label>
 </div>
 {% endif %}
@@ -47,6 +51,13 @@
   {% if note.source != 'ai' %}<p class="tn-by"><i class="fas fa-circle-check" style="color:#16a34a" aria-hidden="true"></i> From your teachers</p>{% endif %}
   {% endif %}
 </section>
+
+{% if tricks %}
+<section class="sa-card tn-pane" data-pane="tricks" hidden>
+  <p class="tn-tip"><i class="fas fa-lightbulb" aria-hidden="true"></i> Easy ways to remember {{ topic }}: short rules and memory tricks.</p>
+  <div class="tn-lesson">{{ tricks }}</div>
+</section>
+{% endif %}
 
 <section class="sa-card tn-pane" data-pane="past" {{ 'hidden' if lesson }}>
   {% if not lesson %}<p class="sa-muted" style="margin:0 0 .7rem;font-size:.85rem"><i class="fas fa-circle-info" aria-hidden="true"></i> Lesson notes for this topic are coming. Meanwhile, here is what past papers asked — and the right answers.</p>{% endif %}

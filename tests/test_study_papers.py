@@ -461,6 +461,9 @@ def test_ready_made_english_notes(app, cleanup):
         assert [i['id'] for i in _items(prac)] == [qids[0]]
         note = c.get('/exam/mock-jamb/study/%d/notes?topic=Concord' % sids[0]).get_data(as_text=True)
         assert 'Nearest neighbour wins' in note
+        assert 'Neither the teacher nor the students' in note          # the full notes are kept too
+        assert 'Full notes' in note and 'Easy to remember' in note and 'data-pane="tricks"' in note
+        assert '=== Easy ways' not in note
         with app.app_context():
             assert TopicNote.query.filter_by(subject_id=sids[0], topic='Rhymes').first() is None
     finally:
@@ -509,3 +512,16 @@ def test_english_notes_upgrade_keeps_teacher_edits(app, cleanup, monkeypatch):
                 db.session.get(Subject, sid_).name = 'English Language'
             db.session.commit()
             english_notes._done.clear()
+
+
+def test_note_tricks_split():
+    from utils import topic_notes as tn
+    from utils.english_notes import NOTES
+    a, b = tn.split(NOTES['Concord'])
+    assert 'Neither the teacher nor the students' in a and 'The S see-saw' in b and 'See-saw' not in a
+    full, tricks = tn.render_parts(NOTES['Word Stress'])
+    assert '<h3>' in full and 'Nouns in front' in str(tricks) and 'Easy ways' not in str(full)
+    one = str(tn.render(NOTES['Vowels']))             # pages without tabs: both, under a heading
+    assert tn.TRICKS_HTML in one and 'Easy ways to remember</h3>' in one
+    plain = 'A teacher note\n\n- one point'
+    assert tn.split(plain) == (plain, '') and tn.TRICKS_HTML not in str(tn.render(plain))

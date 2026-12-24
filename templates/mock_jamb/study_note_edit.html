@@ -38,6 +38,7 @@
       <h2>Notes</h2>
       <textarea name="body" aria-label="Notes" {{ 'readonly' if not can_edit }}>{{ note.body or '' }}</textarea>
       <p class="ne-help"><code>## Heading</code>, <code>### Sub-heading</code>, <code>- bullet</code>, <code>1. step</code>, <code>**bold**</code>; maths as <code>\( x^2 \)</code>. Check each fact against the answer key — the AI can slip.</p>
+      <p class="ne-help">For a second tab called <b>Easy to remember</b> (memory tricks), put this line on its own and write the tricks below it: <code>=== Easy ways to remember ===</code></p>
       {% if can_edit %}
       <div class="ne-acts">
         <button class="rs-btn" name="action" value="save"><i class="fas fa-floppy-disk" aria-hidden="true"></i> Save</button>

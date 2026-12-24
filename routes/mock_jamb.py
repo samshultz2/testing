@@ -6124,8 +6124,9 @@ def study_topic_notes(subject_id):
             except Exception:
                 db.session.rollback()
         plan_n = request.args.get('plan', type=int)
+        lesson, tricks = tn.render_parts(note.body) if note else (None, None)
         return render_template('mock_jamb/study_topic_notes.html', student=student, subject=subject, topic=topic,
-                               note=note, lesson=tn.render(note.body) if note else None, items=items,
+                               note=note, lesson=lesson, tricks=tricks, items=items,
                                total=len(tn.topic_questions(subject_id, topic)),
                                plan_n=plan_n if plan_n and 0 < plan_n <= 100 else None)
     return _inner()

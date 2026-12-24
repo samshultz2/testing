@@ -102,6 +102,26 @@ def is_outdated(note, count):
 
 
 # ---- a small, safe Markdown renderer ---------------------------------------
+# A note may hold a second part after this line on its own: "Easy ways to
+# remember" (memory tricks). Pages with tabs show it as its own tab; anywhere
+# else it follows the notes under its own heading. TRICKS_HTML marks the join
+# in rendered HTML so the app can split it too.
+TRICKS = '=== Easy ways to remember ==='
+TRICKS_HTML = '<!--tn-tricks-->'
+TRICKS_TITLE = 'Easy ways to remember'
+_TRICKS_LINE = re.compile(r"^[ \t]*=+[ \t]*easy ways to remember[ \t]*=+[ \t]*$", re.I | re.M)
+
+
+def split(body):
+    """(notes, memory tricks) of a note body; tricks '' when there are none."""
+    parts = _TRICKS_LINE.split(str(body or ''), maxsplit=1)
+    return parts[0].strip(), (parts[1].strip() if len(parts) > 1 else '')
+
+
+def render_parts(body):
+    """(notes HTML, tricks HTML) for pages that show them as tabs."""
+    a, b = split(body)
+    return _render(a), _render(b)
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
 _ITAL = re.compile(r"(?<![\*\w])\*(?!\s)(.+?)(?<!\s)\*(?![\*\w])")
 
@@ -115,7 +135,15 @@ def _inline(text):
 def render(body):
     """Notes Markdown → HTML: ## / ### headings, - and 1. lists, **bold**,
     *italic*, paragraphs. Everything is escaped first; \\( maths \\) is left for
-    MathJax."""
+    MathJax. Memory tricks (after the TRICKS line) follow under their own
+    heading, after TRICKS_HTML."""
+    a, b = split(body)
+    if not b:
+        return _render(a)
+    return Markup('%s\n%s\n<h3 class="tn-tricks-h">🧠 %s</h3>\n%s' % (_render(a), TRICKS_HTML, TRICKS_TITLE, _render(b)))
+
+
+def _render(body):
     if not body:
         return Markup('')
     out, para, lst = [], [], None
