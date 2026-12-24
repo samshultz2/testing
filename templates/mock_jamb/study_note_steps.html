@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "results/_board_shell.html" import bx_head with context %}
+{% from "mock_jamb/_shell.html" import mj_nav with context %}
+{% block title %}{{ note.topic }} in steps — Mock JAMB - {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ index_url }}">Mock JAMB</a> / <a href="{{ url_for('mock_jamb.study_notes_admin', subject_id=note.subject_id) }}">Topic notes</a> / <a href="{{ url_for('mock_jamb.study_note_edit', note_id=note.id) }}">{{ note.topic }}</a> / <span>Steps</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.sp-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:1rem 1.1rem;margin-bottom:1rem}
+.sp-card h2{font-size:1rem;margin:0 0 .6rem;display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.sp-card h2 small{font-size:.78rem;color:var(--text-muted);font-weight:600}
+.sp-q{display:flex;gap:.7rem;align-items:center;padding:.55rem 0;border-top:1px solid var(--border-color)}
+.sp-q:first-of-type{border-top:0}
+.sp-q .tx{flex:1;min-width:0;font-size:.88rem;line-height:1.45}
+.sp-q .tx small{display:block;color:var(--text-muted);font-size:.74rem;margin-top:.1rem}
+.sp-q select{max-width:220px;font-size:.82rem;padding:.3rem .4rem;border-radius:8px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-primary)}
+.sp-help{font-size:.85rem;color:var(--text-muted);line-height:1.55;margin:0 0 1rem}
+.sp-tag{display:inline-block;font-size:.68rem;font-weight:800;border-radius:999px;padding:.05rem .45rem;margin-left:.3rem;background:color-mix(in srgb,var(--text-muted) 15%,transparent)}
+</style>
+{% endblock %}
+{% block content %}
+{% set can_edit = can_write_sub('external_exams', 'mock_jamb_study_edit') %}
+<div class="rs bx">
+  {% call bx_head('fa-stairs', note.topic ~ ' — Learn in steps', (subject.name if subject else '')) %}
+    <a href="{{ url_for('mock_jamb.study_note_edit', note_id=note.id) }}" class="rs-btn ghost"><i class="fas fa-arrow-left" aria-hidden="true"></i><span class="rs-hide-sm">The notes</span></a>
+  {% endcall %}
+  <div class="no-print">{{ mj_nav('study') }}</div>
+  {% if not parsed %}
+  <div class="sp-card"><p class="sp-help" style="margin:0">These notes can't be split into steps yet. Add lines like <code>=== Step: Rules 1 and 2 ===</code> before each small part, or give the notes at least two <code>##</code> sections.</p></div>
+  {% else %}
+  <p class="sp-help">Students read one step, then answer the past questions in that step; getting {{ 4 }} of the last 5 right opens the next step. Check that each question tests its step, and move any that don't. <b>Rule</b> = matched by word patterns, <b>AI</b> = matched by Claude, <b>Teacher</b> = set by a teacher (never changed automatically).</p>
+  {% if can_edit %}
+  <form method="post" style="margin:0 0 1rem">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <button class="rs-btn primary" name="action" value="ai" {{ 'disabled' if not ai or not left }}><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Match {{ left }} question{{ '' if left == 1 else 's' }} with Claude</button>
+    {% if not ai %}<span class="sp-help" style="margin-left:.5rem">Add the Anthropic API key in Settings to use Claude.</span>{% endif %}
+  </form>
+  {% endif %}
+  {% for g in groups %}
+  <section class="sp-card">
+    <h2>{{ g.title }} <small>{{ g.rows|length }} question{{ '' if g.rows|length == 1 else 's' }}</small></h2>
+    {% for r in g.rows %}
+    <div class="sp-q" id="q{{ r.id }}">
+      <div class="tx">{{ r.text }}<small>{{ r.paper }}{% if r.how %}<span class="sp-tag">{{ {'rule': 'Rule', 'ai': 'AI', 'staff': 'Teacher'}.get(r.how, r.how) }}</span>{% endif %}</small></div>
+      {% if can_edit %}
+      <form method="post">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="question_id" value="{{ r.id }}">
+        <select name="step" aria-label="Move to step" data-autosubmit>
+          {% for o in groups %}<option value="{{ o.key }}" {{ 'selected' if o.key == g.key }}>{{ o.title if o.key else 'No single step' }}</option>{% endfor %}
+        </select>
+        <noscript><button class="rs-btn ghost">Move</button></noscript>
+      </form>
+      {% endif %}
+    </div>
+    {% else %}
+    <p class="sp-help" style="margin:0">No questions in this step yet.</p>
+    {% endfor %}
+  </section>
+  {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}
+<script nonce="{{ csp_nonce }}">
+document.querySelectorAll('select[data-autosubmit]').forEach(function (s) {
+  s.addEventListener('change', function () { s.form.submit(); });
+});
+</script>
+{% endblock %}

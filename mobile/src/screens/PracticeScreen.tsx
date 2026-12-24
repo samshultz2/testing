@@ -228,7 +228,9 @@ export default function PracticeScreen({ route, navigation }: any) {
     const allT = Object.values(byT);
     const weakT = allT.filter((t) => t.ok / t.n < 0.65).sort((a, b) =>
       (+b.notes - +a.notes) || (+(b.n >= 2) - +(a.n >= 2)) || (a.ok / a.n - b.ok / b.n) || (b.n - a.n));
-    const focus = weakT[0] || null;
+    const step = data?.step;            // Learn in steps: did this round open the next step?
+    const passed = !!step && score >= step.want && doneN >= step.need;
+    const focus = step ? null : weakT[0] || null;
     const wrong = doneN - score;
     const again = !daily && !workId && !packKey && !source;
     const mistakes = again && wrong > 0 && (local || query);
@@ -278,12 +280,31 @@ export default function PracticeScreen({ route, navigation }: any) {
                 </LinearGradient>
               </Pressable>
             ) : null}
+            {step ? (
+              <View style={{ marginTop: 16, borderRadius: 16, padding: 14, borderWidth: 1,
+                backgroundColor: passed ? '#ecfdf5' : '#fff7ed', borderColor: passed ? '#a7f3d0' : '#fed7aa' }}>
+                <Text style={{ fontWeight: '800', fontSize: 16, color: passed ? '#065f46' : '#9a3412' }}>
+                  {passed ? (step.last ? '🎉 Topic mastered!' : '🎉 Step mastered! The next step is open.') : `Almost there: you need ${step.want} of ${step.need} right.`}</Text>
+                <Text style={{ marginTop: 4, fontSize: 13.5, lineHeight: 19, color: passed ? '#065f46' : '#9a3412' }}>
+                  {passed ? (step.last ? 'You can answer every kind of question on this topic. Come back in a few days to keep it fresh.' : 'Well done. Go back to your steps for the next small piece.')
+                    : 'Read the step again (check the ones you missed), then try a new round. Questions you missed come back.'}</Text>
+              </View>
+            ) : null}
+            {step ? (
+              <View style={{ gap: 10, marginTop: 16 }}>
+                <Button title={passed ? 'Back to my steps' : 'Read the step again'} icon="footsteps-outline" onPress={() => { setShowRes(false);
+                  if (passed && route.params.stepBack) navigation.navigate('TopicSteps', route.params.stepBack); else navigation.goBack(); }} />
+                {!passed ? <Button title="Try a new round" icon="refresh" kind="ghost" onPress={() => { setShowRes(false); navigation.replace('Practice', { ...route.params }); }} /> : null}
+                <Button title="Review my answers" icon="list-outline" kind="ghost" onPress={() => { setShowRes(false); goto(0); }} />
+              </View>
+            ) : (
             <View style={{ gap: 10, marginTop: 16 }}>
               <Button title="Review my answers" icon="list-outline" onPress={() => { setShowRes(false); goto(0); }} />
               {mistakes ? <Button title="Practise my mistakes" icon="refresh" kind="ghost" onPress={goMistakes} /> : null}
               {again ? <Button title="Another set like this" icon="shuffle" kind="ghost" onPress={() => { setShowRes(false); navigation.replace('Practice', { ...route.params }); }} /> : null}
               <Button title={again ? 'Choose something else' : 'Done'} icon="options-outline" kind="ghost" onPress={() => { setShowRes(false); done(); }} />
             </View>
+            )}
           </Card>
         </ScrollView>
       </View>
@@ -300,6 +321,8 @@ export default function PracticeScreen({ route, navigation }: any) {
           : <Pressable onPress={() => finishedAll && setShowRes(true)} hitSlop={8} accessibilityRole={finishedAll ? 'button' : undefined}>
               <Text style={{ color: C.brandDark, fontWeight: '700' }}>{score} right{finishedAll ? ' ›' : ''}</Text></Pressable>}
       </View>
+      {data?.step ? <Text style={{ backgroundColor: '#f5f3ff', color: '#4c1d95', paddingVertical: 7, paddingHorizontal: 10, fontSize: 12.5 }}>
+        <Text style={{ fontWeight: '800', color: '#4c1d95' }}>{data.step.label}</Text> · get {data.step.want} of {data.step.need} right to {data.step.last ? 'finish the topic' : 'open the next step'}</Text> : null}
       {offline ? <Text style={{ backgroundColor: C.soft, color: C.brandDark, padding: 6, fontSize: 12, textAlign: 'center' }}>Kept on this phone — marked here, sent to your school when you are online</Text> : null}
       {err ? <Text style={{ backgroundColor: '#fff6f5', color: C.bad, padding: 8 }} onPress={() => setErr('')}>{err}</Text> : null}
       <QuestionView base={baseUrl} onPick={answer} local={offline}

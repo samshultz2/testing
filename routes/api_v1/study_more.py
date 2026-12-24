@@ -460,8 +460,33 @@ def study_topic_notes(subject_id):
             db.session.rollback()
     for it in items:
         it['image'] = _abs(it.get('image'))
+    steps = None
+    if note is not None:
+        from utils import topic_steps as ts
+        pr = ts.progress(g.api_student, subject_id, topic, note=note)
+        if pr:
+            steps = {'done': pr['done'], 'total': pr['total'], 'mastered': pr['mastered']}
     return jsonify(subject=subject.name, topic=topic, lesson=str(tn.render(note.body)) if note else '',
-                   facts=plain(items), total=len(tn.topic_questions(subject_id, topic)))
+                   facts=plain(items), total=len(tn.topic_questions(subject_id, topic)), steps=steps)
+
+
+@api_v1_bp.route('/study/subjects/<int:subject_id>/steps')
+@student_required
+def study_topic_steps(subject_id):
+    """Learn in steps: the topic's steps, each with its lesson and state
+    (done / open / read / locked), from the student's own answers."""
+    _off = jamb_only(subject_id)
+    if _off is not None:
+        return _off
+    from utils import topic_steps as ts
+    topic = (request.args.get('topic') or '').strip()
+    pr = ts.progress(g.api_student, subject_id, topic) if topic else None
+    if pr is None:
+        return api_error('These notes have no steps.', 404, 'none')
+    if pr['untagged']:
+        ts.maybe_queue_ai(subject_id, topic)
+    pr.pop('untagged', None)
+    return jsonify(dict(pr, final_key=ts.FINAL_KEY, master_of=ts.MASTER_OF, master_right=ts.MASTER_RIGHT))
 
 
 @api_v1_bp.route('/study/subjects/<int:subject_id>/repeats')

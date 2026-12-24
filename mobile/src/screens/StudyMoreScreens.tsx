@@ -608,6 +608,22 @@ export function TopicNotesScreen({ route, navigation }: any) {
     + (data.facts.length ? '' : '<p style="color:#64748b">No past questions on this topic yet.</p>');
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
+      {data.steps ? (
+        <Pressable onPress={() => navigation.navigate('TopicSteps', { subjectId, topic })} accessibilityRole="button"
+          accessibilityLabel={`Learn ${topic} in small steps`}
+          style={({ pressed }) => [{ margin: 10, marginBottom: 0, borderRadius: 16, padding: 12, backgroundColor: '#6d28d9', flexDirection: 'row', alignItems: 'center' }, pressed && { opacity: 0.85 }]}>
+          <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="footsteps" size={20} color="#fff" />
+          </View>
+          <View style={{ flex: 1, marginLeft: 10 }}>
+            <Text style={{ color: '#fff', fontWeight: '800', fontSize: 14.5 }}>
+              {data.steps.mastered ? 'Mastered! Practise again in steps' : data.steps.done ? 'Carry on learning in steps' : 'Too much at once? Learn it in small steps'}</Text>
+            <Text style={{ color: 'rgba(255,255,255,0.9)', fontSize: 12, marginTop: 2 }}>
+              Each step, then real JAMB/WAEC questions on just that step · {data.steps.done} of {data.steps.total} done</Text>
+          </View>
+          <Icon name="arrow-forward" size={18} color="#fff" />
+        </Pressable>
+      ) : null}
       {tabs.length ? (
         <View style={{ flexDirection: 'row', gap: 4, margin: 10, marginBottom: 2, padding: 4, borderRadius: 14, backgroundColor: '#e2e8f0' }}>
           {tabs.map(([k, label, icon]) => (
@@ -632,6 +648,103 @@ export function TopicNotesScreen({ route, navigation }: any) {
             subjectId, title: topic, mode: 'practice', query: `mode=practice&pick=all&n=${n || 20}&topic=${encodeURIComponent(topic)}`,
           });
         }} />
+      </View>
+    </View>
+  );
+}
+
+// ---- Learn in steps ----------------------------------------------------------
+// A topic's notes one small step at a time; after each step, real past
+// questions on just that step. Getting most of a round right opens the next.
+export function TopicStepsScreen({ route, navigation }: any) {
+  const { subjectId, topic } = route.params;
+  const { data, error, loading, reload } = useLoad<any>(
+    () => api.get(`/study/subjects/${subjectId}/steps?topic=${encodeURIComponent(topic)}`), [subjectId, topic]);
+  const first = useRef(true);
+  useFocusEffect(useCallback(() => { if (first.current) { first.current = false; return; } reload(); }, [reload]));
+  if (error && !data) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
+  if (!data) return <Loading page />;
+  const pct = Math.round((100 * data.done) / data.total);
+  const open = (s: any) => navigation.navigate('TopicStep', { subjectId, topic, step: s, finalKey: data.final_key });
+  const test = (s: any) => navigation.navigate('Practice', stepPractice(subjectId, topic, s, data.final_key));
+  return (
+    <Screen>
+      {data.mastered ? (
+        <Card style={{ backgroundColor: '#059669' }}>
+          <Text style={{ color: '#fff', fontWeight: '800', fontSize: 17 }}>🎉 You've mastered {topic}!</Text>
+          <Text style={{ color: '#ecfdf5', marginTop: 4 }}>Come back in a few days and do the last step again to keep it fresh.</Text>
+        </Card>
+      ) : null}
+      <Card>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
+          <Text style={{ fontWeight: '800', color: C.ink, fontSize: 16 }}>{data.done} of {data.total} steps mastered</Text>
+          <Text style={{ color: C.muted, fontSize: 12.5 }}>{data.questions} real questions</Text>
+        </View>
+        <View style={{ height: 10, borderRadius: 999, backgroundColor: '#ede9fe', marginTop: 10, overflow: 'hidden' }}>
+          <View style={{ width: `${pct}%`, height: '100%', borderRadius: 999, backgroundColor: '#7c3aed' }} />
+        </View>
+        <P muted style={{ marginTop: 10, fontSize: 13.5 }}>
+          Read one small step, then answer real JAMB/WAEC questions on just that step. Get {data.master_right} of {data.master_of} right and the next step opens. Missed ones come back until you get them.</P>
+      </Card>
+      {data.steps.map((s: any) => {
+        const fin = s.key === data.final_key;
+        const cur = s.key === data.current;
+        const locked = s.state === 'locked';
+        const sub = s.state === 'done' ? `Mastered · ${s.right} of your last ${s.of} right`
+          : locked ? 'Opens when you master the step above'
+          : !s.n ? 'No past questions on this step yet'
+          : s.tried && s.of ? `Last round: ${s.right} of ${s.of}. You need ${s.want}.`
+          : fin ? `${Math.min(10, s.n)} mixed questions from every step` : `${s.n} real past question${s.n === 1 ? '' : 's'} on this step`;
+        return (
+          <Pressable key={s.key} accessibilityRole="button" accessibilityLabel={`${fin ? '' : `Step ${s.num}: `}${s.title}. ${sub}`}
+            onPress={() => locked ? (s.n ? confirm('Test out of this step?', 'Answer its questions now. Get most of them right and it counts as mastered.', 'Test me').then((ok) => ok && test(s)) : null) : open(s)}
+            style={({ pressed }) => [{ backgroundColor: '#fff', borderRadius: 18, padding: 14, marginBottom: 10, flexDirection: 'row', alignItems: 'center',
+              borderWidth: 2, borderColor: cur ? '#a78bfa' : 'transparent', opacity: locked ? 0.7 : 1 }, pressed && { opacity: 0.85 }]}>
+            <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center',
+              backgroundColor: s.state === 'done' ? '#10b981' : cur || s.state === 'read' ? '#7c3aed' : '#f1f5f9' }}>
+              {s.state === 'done' ? <Icon name="checkmark" size={22} color="#fff" />
+                : locked ? <Icon name="lock-closed" size={17} color="#64748b" />
+                : fin ? <Icon name="flag" size={18} color={cur ? '#fff' : '#64748b'} />
+                : <Text style={{ fontWeight: '800', color: cur || s.state === 'read' ? '#fff' : '#475569' }}>{s.num}</Text>}
+            </View>
+            <View style={{ flex: 1, marginLeft: 12 }}>
+              <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15, lineHeight: 20 }}>{fin ? '' : `Step ${s.num}: `}{s.title}</Text>
+              <Text style={{ color: s.tried && s.state === 'open' ? '#b45309' : C.muted, fontSize: 12.5, marginTop: 2 }}>{sub}</Text>
+            </View>
+            <Icon name={locked ? 'lock-closed-outline' : 'chevron-forward'} size={18} color="#94a3b8" />
+          </Pressable>
+        );
+      })}
+      {loading ? <P muted style={{ textAlign: 'center' }}>Updating…</P> : null}
+    </Screen>
+  );
+}
+
+function stepPractice(subjectId: number, topic: string, s: any, finalKey: string) {
+  const fin = s.key === finalKey;
+  return {
+    subjectId, mode: 'practice', title: fin ? `${topic} · ${s.title}` : `${topic} · Step ${s.num}`,
+    query: `mode=practice&topic=${encodeURIComponent(topic)}&step=${encodeURIComponent(s.key)}`,
+    stepBack: { subjectId, topic },
+  };
+}
+
+export function TopicStepScreen({ route, navigation }: any) {
+  const { baseUrl } = useAuth();
+  const { subjectId, topic, step: s, finalKey } = route.params;
+  const fin = s.key === finalKey;
+  let h = s.html || (fin ? '<p>Questions from every step, mixed up, like in the real exam.</p>' : '');
+  if (!s.n) h += '<p style="background:#f8fafc;color:#475569;border-radius:10px;padding:8px 12px">No past questions match this step yet. Read it, then go on to the next step.</p>';
+  if (s.n && s.tried && s.of && s.state !== 'done')
+    h = `<p style="background:#fff7ed;color:#9a3412;border-radius:10px;padding:8px 12px">Last round: ${s.right} of ${s.of} right. You need ${s.want}. Read the step again, then try again.</p>` + h;
+  const count = Math.min(fin ? 10 : 5, s.n);
+  return (
+    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+      <WebDoc base={baseUrl} body={`<div class="passage" style="font-size:16px">${h}</div>`} />
+      <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
+        {s.n ? <Button title={s.state === 'done' ? 'Practise this step again' : `Answer ${count} real question${count === 1 ? '' : 's'} on ${fin ? 'everything' : 'this step'}`}
+          icon={s.state === 'done' ? 'refresh' : 'play'} onPress={() => navigation.navigate('Practice', stepPractice(subjectId, topic, s, finalKey))} />
+          : <Button title="Back to my steps" icon="footsteps-outline" kind="ghost" onPress={() => navigation.goBack()} />}
       </View>
     </View>
   );

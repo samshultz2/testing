@@ -1,0 +1,408 @@
+"""Learn in steps: one topic's notes taken a small piece at a time.
+
+A note is cut into steps (a rule or two each). After reading a step the
+student answers real past questions on just that step; once they get most of
+them right (MASTER_RIGHT of the last MASTER_OF tries), the next step opens.
+The last step, "Put it all together", mixes every question on the topic.
+
+Where the steps come from:
+- lines like ``=== Step: Rules 1 and 2 ===`` in the note (in its "Easy ways
+  to remember" part, or else in the notes themselves); teachers can add, move
+  or rename them;
+- otherwise the note's own ``##`` sections (or the ``###`` sub-topics of a
+  single "Key ideas" section, as AI-written notes have).
+
+Which questions go with which step: a teacher's choice, else Claude's match
+(run once per question, see ``ai_match``), else, for the ready-made English
+notes, the word patterns in ``english_notes.STEP_RULES``. Questions that fit
+no step only come up in the final step. Progress is worked out from the
+student's saved answers, so practising anywhere counts.
+"""
+from __future__ import annotations
+
+import json
+import random
+import re
+
+MASTER_OF = 5          # look at the last 5 tries on a step's questions...
+MASTER_RIGHT = 4       # ...and want 4 of them right
+ROUND = 5              # questions in one round
+FINAL_OF, FINAL_RIGHT = 10, 8
+FINAL_KEY = 'all'
+FINAL_TITLE = 'Put it all together'
+
+STEP_LINE = re.compile(r"^[ \t]*=+[ \t]*step[ \t]*:[ \t]*(.+?)[ \t]*=+[ \t]*$", re.I | re.M)
+_H2 = re.compile(r"(?m)^##(?!#)[ \t]+(.+?)[ \t]*$")
+_H3 = re.compile(r"(?m)^###(?!#)[ \t]+(.+?)[ \t]*$")
+_INTRO = ('in one minute', 'what ', 'introduction', 'overview')
+_REVIEW = ('try these', 'answers', 'quick summary', 'summary', 'quick revision', 'worked examples',
+           'practice', 'how jamb asks')
+_SUMMARY = ('quick summary', 'summary', 'quick revision')
+
+
+def slug(title):
+    s = re.sub(r"[^a-z0-9]+", '-', re.sub(r"[*_`]", '', str(title or '')).lower()).strip('-')
+    return s[:60] or 'step'
+
+
+def _clean_title(t):
+    return re.sub(r"\s+", ' ', re.sub(r"[*_`#]|🧠", '', t or '')).strip(' :-')
+
+
+def _sections(md, rx=_H2):
+    """[(heading or None, text)] — text includes its own heading line."""
+    out, last, head = [], 0, None
+    for m in rx.finditer(md):
+        if m.start() > last or head is not None:
+            out.append((head, md[last:m.start()]))
+        head, last = m.group(1), m.start()
+    out.append((head, md[last:]))
+    return [(h, t) for h, t in out if t.strip()]
+
+
+def _is(head, words):
+    h = _clean_title(head).lower()
+    return any(h.startswith(w) for w in words)
+
+
+def parse(body):
+    """The note as {'intro': md, 'steps': [{'key','title','md'}], 'review': md},
+    or None when it can't be cut into at least two steps."""
+    from utils.topic_notes import split
+    full, tricks = split(body)
+    src = next((x for x in (tricks, full) if x and STEP_LINE.search(x)), None)
+    intro, steps, review = '', [], []
+    if src:
+        parts = STEP_LINE.split(src)
+        intro = parts[0].strip()
+        for i in range(1, len(parts) - 1, 2):
+            steps.append({'title': _clean_title(parts[i]), 'md': parts[i + 1].strip()})
+        if steps:                         # self-check / summary sections at the end go to the last step
+            keep = []
+            for head, text in _sections(steps[-1]['md']):
+                if head and _is(head, _REVIEW):
+                    if _is(head, _SUMMARY):
+                        review.append(text)
+                else:
+                    keep.append(text)
+            steps[-1]['md'] = ''.join(keep).strip()
+    else:
+        text = tricks or full
+        teach = []
+        for head, sec in _sections(text):
+            if head is None or _is(head, _INTRO):
+                intro += sec
+            elif _is(head, _REVIEW) or _is(head, ('common traps',)):
+                if _is(head, _SUMMARY + ('common traps',)):
+                    review.append(sec)
+            else:
+                teach.append((head, sec))
+        if len(teach) == 1:               # AI layout: one "Key ideas" with ### sub-topics
+            subs = [(h, t) for h, t in _sections(teach[0][1], _H3) if h]
+            if len(subs) >= 2:
+                teach = subs
+        if len(teach) > 6:                # too many small sections: two at a time
+            teach = [(teach[i][0] + (' and ' + teach[i + 1][0] if i + 1 < len(teach) else ''),
+                      teach[i][1] + (teach[i + 1][1] if i + 1 < len(teach) else ''))
+                     for i in range(0, len(teach), 2)]
+        steps = [{'title': _clean_title(h), 'md': t.strip()} for h, t in teach]
+    steps = [s for s in steps if s['title'] and s['md']]
+    if len(steps) < 2:
+        return None
+    seen = set()
+    for s in steps:
+        k = slug(s['title'])
+        while k in seen or k == FINAL_KEY:
+            k += '-2'
+        seen.add(k)
+        s['key'] = k
+    return {'intro': intro.strip(), 'steps': steps, 'review': ''.join(review).strip()}
+
+
+# ---- which questions go with which step ------------------------------------
+def pool(subject_id, topic):
+    """The topic's objective past questions (same set as its notes page)."""
+    from utils.topic_notes import topic_questions
+    return [q for q in topic_questions(subject_id, topic) if q.correct_option]
+
+
+def _plain(q):
+    """Question || option | option ... in lower case, underline marks kept."""
+    opts = ' | '.join((getattr(q, 'option_%s' % c) or '') for c in 'abcde' if getattr(q, 'option_%s' % c))
+    return ('%s || %s' % (q.question_text or '', opts)).lower()
+
+
+def _rules(topic, keys):
+    """The built-in word patterns, when the note still has the built-in steps."""
+    from utils import english_notes
+    rules = english_notes.STEP_RULES.get(topic)
+    want = english_notes.STEP_KEYS.get(topic)
+    if not rules or not want or list(keys) != list(want):
+        return None
+    return rules
+
+
+def step_map(subject_id, topic, parsed, qs=None):
+    """{question_id: step_key or ''} for the topic's questions."""
+    from models import TopicStepTag
+    keys = [s['key'] for s in parsed['steps']]
+    qs = pool(subject_id, topic) if qs is None else qs
+    tags = {}
+    for t in TopicStepTag.query.filter_by(subject_id=subject_id, topic=topic).all():
+        if t.step_key == '' or t.step_key in keys:
+            if t.question_id not in tags or t.source == 'staff':
+                tags[t.question_id] = t.step_key
+    rules = _rules(topic, keys)
+    out = {}
+    for q in qs:
+        if q.id in tags:
+            out[q.id] = tags[q.id]
+            continue
+        k = ''
+        if rules:
+            text = _plain(q)
+            for n, rx in rules:
+                if (rx(text) if callable(rx) else rx.search(text)):
+                    k = keys[n - 1]
+                    break
+        out[q.id] = k
+    return out
+
+
+def untagged(subject_id, topic, parsed, qs=None):
+    """Questions Claude hasn't matched to these steps yet."""
+    from models import TopicStepTag
+    keys = set(s['key'] for s in parsed['steps'])
+    done = {t.question_id for t in TopicStepTag.query.filter_by(subject_id=subject_id, topic=topic).all()
+            if t.step_key == '' or t.step_key in keys}
+    return [q for q in (pool(subject_id, topic) if qs is None else qs) if q.id not in done]
+
+
+# ---- progress ---------------------------------------------------------------
+def _latest(student, qids):
+    """Every try on these questions, newest first: [(question_id, right)]."""
+    from models import StudyAnswer
+    if not qids:
+        return []
+    rows = (StudyAnswer.query.with_entities(StudyAnswer.question_id, StudyAnswer.is_correct)
+            .filter(StudyAnswer.student_id == student.id, StudyAnswer.question_id.in_(list(qids)),
+                    StudyAnswer.mode != 'theory')
+            .order_by(StudyAnswer.id.desc()).limit(200).all())
+    return [(a, bool(b)) for a, b in rows]
+
+
+def _verdict(tries, size, of, right):
+    need = min(of, size)
+    if size == 0:
+        return {'done': True, 'right': 0, 'of': 0, 'tried': 0}
+    last = tries[:need]
+    got = sum(1 for _q, ok in last if ok)
+    want = need if need < of else right
+    return {'done': len(last) >= need and got >= want, 'right': got, 'of': len(last), 'tried': len(tries),
+            'need': need, 'want': want}
+
+
+def progress(student, subject_id, topic, note=None):
+    """The steps with each one's state, for the student pages. None when the
+    note can't be taught in steps."""
+    from utils import topic_notes as tn
+    note = note or tn.note_for(subject_id, topic, published_only=True)
+    parsed = parse(note.body) if note is not None else None
+    if not parsed:
+        return None
+    qs = pool(subject_id, topic)
+    smap = step_map(subject_id, topic, parsed, qs)
+    out, open_seen = [], False
+    for i, s in enumerate(parsed['steps']):
+        ids = [q for q, k in smap.items() if k == s['key']]
+        v = _verdict(_latest(student, ids), len(ids), MASTER_OF, MASTER_RIGHT)
+        state = 'done' if v['done'] and ids else ('open' if not open_seen else 'locked')
+        if not ids and not open_seen:
+            state = 'read'                # nothing to answer: read it and go on
+        if state in ('open',):
+            open_seen = True
+        md = (parsed['intro'] + '\n\n' + s['md']) if i == 0 and parsed['intro'] else s['md']
+        out.append({'key': s['key'], 'title': s['title'], 'n': len(ids), 'state': state, 'html': str(tn.render(md)),
+                    'right': v['right'], 'of': v['of'], 'tried': v['tried'], 'need': v.get('need', 0),
+                    'want': v.get('want', 0), 'num': i + 1})
+    all_ids = list(smap)
+    v = _verdict(_latest(student, all_ids), len(all_ids), FINAL_OF, FINAL_RIGHT)
+    final = {'key': FINAL_KEY, 'title': FINAL_TITLE, 'n': len(all_ids), 'num': len(out) + 1,
+             'state': ('done' if v['done'] and all_ids else 'open' if not open_seen else 'locked'),
+             'html': str(tn.render(parsed['review'])) if parsed['review'] else '',
+             'right': v['right'], 'of': v['of'], 'tried': v['tried'], 'need': v.get('need', 0),
+             'want': v.get('want', 0)}
+    if not all_ids:
+        final['state'] = 'read' if not open_seen else 'locked'
+    out.append(final)
+    done = sum(1 for s in out if s['state'] in ('done',))
+    current = next((s['key'] for s in out if s['state'] in ('open', 'read')), None)
+    return {'topic': topic, 'steps': out, 'current': current, 'done': done, 'total': len(out),
+            'mastered': all(s['state'] == 'done' or (s['n'] == 0 and s['state'] != 'locked') for s in out),
+            'untagged': len(untagged(subject_id, topic, parsed, qs)), 'questions': len(qs)}
+
+
+def round_set(student, subject_id, topic, key, n=ROUND, rng=None):
+    """Questions for one round of a step: ones they got wrong last time first,
+    then ones never tried, then the longest ago."""
+    from utils import topic_notes as tn
+    rng = rng or random.Random()
+    note = tn.note_for(subject_id, topic, published_only=True)
+    parsed = parse(note.body) if note is not None else None
+    if not parsed:
+        return []
+    qs = pool(subject_id, topic)
+    smap = step_map(subject_id, topic, parsed, qs)
+    ids = list(smap) if key == FINAL_KEY else [q for q, k in smap.items() if k == key]
+    if not ids:
+        return []
+    last = {}
+    for qid, ok in _latest(student, ids):     # newest first: keep the newest try per question
+        last.setdefault(qid, ok)
+    order = {qid: i for i, (qid, _ok) in enumerate(_latest(student, ids))}
+    wrong = [q for q in ids if last.get(q) is False]
+    fresh = [q for q in ids if q not in last]
+    old = sorted([q for q in ids if last.get(q) is True], key=lambda q: -order.get(q, 0))
+    rng.shuffle(wrong)
+    rng.shuffle(fresh)
+    size = (FINAL_OF if key == FINAL_KEY else n)
+    pick = (wrong + fresh + old)[:size]
+    rng.shuffle(pick)
+    by = {q.id: q for q in qs}
+    return [by[i] for i in pick if i in by]
+
+
+def step_info(student, subject_id, topic, key):
+    """One step as the question round needs it: label, lesson HTML and how many
+    of the round must be right. None when there's no such step."""
+    pr = progress(student, subject_id, topic)
+    for s in (pr or {}).get('steps', []):
+        if s['key'] == key:
+            need = min(FINAL_OF if key == FINAL_KEY else MASTER_OF, s['n'])
+            want = need if need < (FINAL_OF if key == FINAL_KEY else MASTER_OF) else (
+                FINAL_RIGHT if key == FINAL_KEY else MASTER_RIGHT)
+            label = s['title'] if key == FINAL_KEY else 'Step %d: %s' % (s['num'], s['title'])
+            return {'key': key, 'label': label, 'title': s['title'], 'num': s['num'], 'html': s['html'],
+                    'need': need, 'want': want, 'last': key == pr['steps'][-1]['key'],
+                    'total': pr['total']}
+    return None
+
+
+def step_title(subject_id, topic, key):
+    from utils import topic_notes as tn
+    if key == FINAL_KEY:
+        return FINAL_TITLE
+    note = tn.note_for(subject_id, topic, published_only=True)
+    parsed = parse(note.body) if note is not None else None
+    for i, s in enumerate((parsed or {}).get('steps', [])):
+        if s['key'] == key:
+            return 'Step %d: %s' % (i + 1, s['title'])
+    return ''
+
+
+# ---- matching questions to steps with Claude -------------------------------
+BATCH = 25
+
+
+def _ai_prompt(subject_name, topic, parsed, qs):
+    from utils.mathtext import strip_underline
+    steps = []
+    for i, s in enumerate(parsed['steps'], 1):
+        gist = re.sub(r"\s+", ' ', strip_underline(re.sub(r"[#*`]", '', s['md'])))[:450]
+        steps.append('Step %d: %s\n   What it teaches: %s' % (i, s['title'], gist))
+    lines = []
+    for k, q in enumerate(qs, 1):
+        opts = ' | '.join('%s. %s' % (c.upper(), strip_underline(getattr(q, 'option_%s' % c) or ''))
+                          for c in 'abcde' if getattr(q, 'option_%s' % c))
+        lines.append('Q%d: %s\n   Options: %s\n   Answer: %s' % (
+            k, strip_underline(q.question_text or '')[:500], opts[:400], (q.correct_option or '').upper()))
+    return (
+        "A %(subject)s topic, \"%(topic)s\", is taught to students in small steps:\n\n%(steps)s\n\n"
+        "For each past exam question below, decide which ONE step a student needs to answer it. "
+        "Use 0 when it needs none of them or needs several.\n"
+        "Reply with only JSON, like {\"Q1\": 2, \"Q2\": 0}.\n\nQuestions:\n%(qs)s" % {
+            'subject': subject_name, 'topic': topic, 'steps': '\n'.join(steps), 'qs': '\n'.join(lines)})
+
+
+def ai_match(subject_id, topic, client=None, limit=200):
+    """Ask Claude which step each not-yet-matched question tests and save it.
+    Only the questions and the notes go to Claude. Returns (matched, error)."""
+    from models import db, Subject, TopicStepTag
+    from utils import topic_notes as tn
+    from utils.study_work import _ai_cfg
+    note = tn.note_for(subject_id, topic)
+    parsed = parse(note.body) if note is not None else None
+    if not parsed:
+        return 0, 'These notes have no steps.'
+    todo = untagged(subject_id, topic, parsed)[:limit]
+    if not todo:
+        return 0, None
+    cfg = _ai_cfg()
+    if client is None:
+        if not (cfg['installed'] and cfg['has_key']):
+            return 0, 'No Anthropic API key — add it in Settings first.'
+        import anthropic
+        client = anthropic.Anthropic(api_key=cfg['key'])
+    subject = db.session.get(Subject, subject_id)
+    keys = [s['key'] for s in parsed['steps']]
+    done = 0
+    from utils.ai_tag_params import create
+    for i in range(0, len(todo), BATCH):
+        part = todo[i:i + BATCH]
+        try:
+            resp = create(client, cfg['model'], 1500, messages=[{
+                'role': 'user', 'content': _ai_prompt(subject.name if subject else '', topic, parsed, part)}])
+            text = ''.join(getattr(b, 'text', '') for b in (resp.content or []))
+            m = re.search(r"\{.*\}", text, re.S)
+            got = json.loads(m.group(0)) if m else {}
+        except Exception as e:  # noqa: BLE001
+            db.session.rollback()
+            return done, ("Couldn't match the questions: %s" % e)[:300]
+        for k, q in enumerate(part, 1):
+            try:
+                n = int(got.get('Q%d' % k, 0) or 0)
+            except (TypeError, ValueError):
+                n = 0
+            key = keys[n - 1] if 1 <= n <= len(keys) else ''
+            row = TopicStepTag.query.filter_by(subject_id=subject_id, topic=topic, question_id=q.id).first()
+            if row is None:
+                db.session.add(TopicStepTag(subject_id=subject_id, topic=topic, question_id=q.id,
+                                            step_key=key, source='ai'))
+            elif row.source != 'staff':
+                row.step_key, row.source = key, 'ai'
+            done += 1
+        db.session.commit()
+    return done, None
+
+
+def set_step(subject_id, topic, question_id, key):
+    """A teacher puts a question in a step ('' = none of them)."""
+    from models import db, TopicStepTag
+    row = TopicStepTag.query.filter_by(subject_id=subject_id, topic=topic, question_id=question_id).first()
+    if row is None:
+        row = TopicStepTag(subject_id=subject_id, topic=topic, question_id=question_id)
+        db.session.add(row)
+    row.step_key, row.source = key or '', 'staff'
+    db.session.commit()
+
+
+def maybe_queue_ai(subject_id, topic, parsed=None):
+    """When there's a background worker and an API key, match new questions
+    to the steps in the background (at most one job per topic at a time)."""
+    try:
+        from utils.jobs import async_enabled, enqueue
+        from utils import topic_notes as tn
+        if not (async_enabled() and tn.ai_ready()):
+            return False
+        from models import BackgroundJob
+        for j in (BackgroundJob.query.filter(BackgroundJob.kind == 'topic_steps',
+                                             BackgroundJob.status.in_(('queued', 'running'))).all()):
+            p = json.loads(j.params or '{}')
+            if p.get('subject_id') == subject_id and p.get('topic') == topic:
+                return False
+        enqueue('topic_steps', {'subject_id': subject_id, 'topic': topic}, created_by='study')
+        return True
+    except Exception:  # noqa: BLE001
+        from models import db
+        db.session.rollback()
+        return False

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '3'
+VERSION = '4'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -87,8 +87,17 @@ _V2 = {   # the memory-tricks-only version
     'Basic Grammar': '6ec1ba20aa1009d0cc8dcd8e893eb4433b336f3f',
     'Concord': '6601ffaadd8288579ab631f75f3f8394819eddbe',
 }
-for _t, _h in _V2.items():
-    OLD_BODIES[_t] = OLD_BODIES[_t] + (_h,)
+_V3 = {   # full notes + memory tricks, before the "Learn in steps" step lines
+    'Vowels': 'f02272c5b38a297013de8881498bc5bd8df0f182',
+    'Consonants': '44c2ae7f7349edccc37e9ffce21c57ec383aea95',
+    'Rhymes': '1ea1447473c11cd4697dee64d6518837d952cad1',
+    'Word Stress': '718ba56f4079ed36e965538a547a52dd0606cb56',
+    'Emphatic Stress': '5e6cf2e41a4ae789e38a9a40d8bf8ba8b26e9417',
+    'Basic Grammar': 'bf9fcd844eaf8d4730a156739aa66bb584106d5a',
+    'Concord': 'a163a372be64a918bf3910f1a35f8e14fe65592f',
+}
+for _t in _V2:
+    OLD_BODIES[_t] = OLD_BODIES[_t] + (_V2[_t], _V3[_t])
 
 
 def _sha(text):
@@ -765,20 +774,36 @@ EASY['Vowels'] = r"""
 - **"A dozen pure and eight that glide."** 12 pure vowels + 8 gliding vowels (diphthongs) = 20.
 - **Two dots = take your time.** /iː/ in "sheep" is long; /ɪ/ in "ship" is short.
 
-## The 12 pure vowels, each with a memory sentence
-Every word in each sentence has the **same vowel sound**. Say the sentence; you will hear it.
+## How to answer a JAMB vowel question (3 steps)
+1. Say the given word and **hear** the underlined sound.
+2. Say each option out loud in your head.
+3. Pick the one with the **same** sound (or the different one, if they ask for that). Ignore the spelling.
+
+
+=== Step: Short vowels ===
+
+## Short vowels (quick sounds)
+Every word in each sentence has the **same vowel sound**. Say the sentence out loud; you will hear it.
 - **/ɪ/ short "i"**: "**Big Jim is busy in the village with women.**" (busy says "bizzy", women says "wimmin")
-- **/iː/ long "ee"**: "**Pete sees people eat beans with a key.**"
 - **/e/ short "e"**: "**Ten friends said any bread is ready.**" (said, any, friend, bread all say "e")
 - **/æ/ short "a"**: "**A fat cat sat on a black mat.**"
 - **/ʌ/ short "u"**: "**My mother's son loves honey and money.**" (the letter o often makes this sound: son, love, come, some, Monday, blood, flood)
-- **/ɑː/ long "ah"**: "**Father's heart is calm in the dark car park.**" (the l in calm and half is silent)
 - **/ɒ/ short "o"**: "**What a hot pot of coffee! Want a lot?**"
-- **/ɔː/ long "aw"**: "**Four tall daughters bought chalk and walked to the door.**"
 - **/ʊ/ short "oo"**: "**A good cook took a look at the book and stood on one foot.**"
+- **/ə/ the lazy "uh"**: the weak sound in **a**bout, teach**er**, doct**or**, sof**a**. It is the commonest sound in English and is never stressed.
+
+=== Step: Long vowels ===
+
+## Long vowels (two dots = hold it longer)
+Say each sentence slowly and stretch the vowel.
+- **/iː/ long "ee"**: "**Pete sees people eat beans with a key.**"
+- **/ɑː/ long "ah"**: "**Father's heart is calm in the dark car park.**" (the l in calm and half is silent)
+- **/ɔː/ long "aw"**: "**Four tall daughters bought chalk and walked to the door.**"
 - **/uː/ long "oo"**: "**Two blue shoes threw food through the school.**"
 - **/ɜː/ "er"**: "**The early bird heard the first word at work.**"
-- **/ə/ the lazy "uh"**: the weak sound in **a**bout, teach**er**, doct**or**, sof**a**. It is the commonest sound in English and is never stressed.
+
+
+=== Step: Gliding vowels ===
 
 ## The 8 gliding vowels (diphthongs)
 A diphthong slides from one sound to another in one beat. "Di" means two.
@@ -796,6 +821,9 @@ A diphthong slides from one sound to another in one beat. "Di" means two.
 
 **Triphthongs** ("tri" means three) are a diphthong plus "uh": f**ire**, p**ower**, pl**ayer**, empl**oyer**, l**ower**.
 
+
+=== Step: Spelling traps and mix-ups ===
+
 ## Spelling traps (the same letters, different sounds)
 - **oo**: f**oo**d (long oo) · b**oo**k (short oo) · bl**oo**d ("u" as in cup) · d**oo**r ("aw")
 - **ea**: s**ea**t (ee) · h**ea**d (e) · gr**ea**t (ay) · h**ea**rt (ah) · b**ea**r (air) · l**ea**rn (er)
@@ -811,11 +839,6 @@ A diphthong slides from one sound to another in one beat. "Di" means two.
 ## Sounds we often mix up in Nigeria
 - ship / sheep · live / leave · full / fool · cot / caught · cat / cart / cut
 - "bird", "work" and "girl" have /ɜː/: not "bed" or "bad".
-
-## How to answer a JAMB vowel question (3 steps)
-1. Say the given word and **hear** the underlined sound.
-2. Say each option out loud in your head.
-3. Pick the one with the **same** sound (or the different one, if they ask for that). Ignore the spelling.
 
 ## Try these
 1. Same vowel as b**oo**k: (A) food (B) put (C) boot (D) cool
@@ -851,34 +874,45 @@ EASY['Consonants'] = r"""
 ### 🧠 Remember it
 - **Hand-on-throat test**: say "zzzz" then "ssss". You feel a buzz for **z** (voiced) and nothing for **s** (voiceless). Pairs that differ only by this buzz: p/b, t/d, k/g, f/v, s/z, "th" in thin/this, sh/zh, ch/j.
 
-## The tricky letters
-### th has 2 sounds
+
+=== Step: th and the buzz test ===
+
+## th has 2 sounds
 - Whisper "th" (no buzz): **th**in, **th**ink, **th**ree, bo**th**, me**th**od.
 - Buzzing "th": **th**is, **th**at, **th**e, **th**ey, mo**th**er, brea**th**e.
 - 🧠 **"The little pointing words buzz"**: the, this, that, these, those, they, them, there, then all have the buzzing th.
 - 🧠 **"Breath is a noun and whispers; breathe is a verb and buzzes."**
 
-### ch has 3 sounds
+
+=== Step: ch, c and g ===
+
+## ch has 3 sounds
 - "ch" as in **ch**urch, **ch**air, wat**ch** (normal English words).
 - "k" in science-type words from Greek: **ch**emistry, **ch**oir, **ch**aracter, **ch**aos, s**ch**ool, stoma**ch**, a**ch**e, e**ch**o.
 - "sh" in French words: **ch**ef, ma**ch**ine, **ch**ampagne, **ch**alet, mousta**ch**e.
 - 🧠 **"The chemistry choir had chaos and a stomach ache"** (all k).
 - 🧠 **"The chef in the chalet drank champagne"** (all sh).
 
-### c and g go soft before e, i, y
+## c and g go soft before e, i, y
 - **c**: "k" in **c**at, **c**ot, **c**ut · "s" in **c**ell, **c**ity, **c**ycle.
 - **g**: "g" in **g**ame, **g**o · "j" in **g**em, **g**iant, **g**ym.
 - 🧠 **"E, I, Y make C and G go soft."** Exceptions to learn: **g**et, **g**ive, **g**irl, ti**g**er.
 
-### s can sound like 4 things
+
+=== Step: s, x, ph and gh ===
+
+## s can sound like 4 things
 - "s" in bu**s** · "z" in i**s**, ha**s**, ro**s**e, bu**s**y, mu**s**ic · "sh" in **s**ure, **s**ugar · "zh" in mea**s**ure, plea**s**ure, vi**s**ion, u**s**ual.
 - 🧠 **"Treasure, measure, pleasure: the zh treasure box."** Words ending -sure after a vowel and -sion after a vowel have the "zh" sound: vision, decision, occasion.
 - "-tion" and "-cian" say "shun": na**tion**, musi**cian**, spe**cial**, o**cean**.
 
-### x, ph, gh
+## x, ph, gh
 - x: "ks" in bo**x** · "gz" in e**x**am, e**x**act, e**x**ist · "z" in **x**ylophone.
 - ph: "f" in **ph**one (but "v" in Ste**ph**en).
 - gh: "f" in lau**gh**, rou**gh**, enou**gh**, cou**gh** · silent in ni**gh**t, dau**gh**ter, thou**gh** · "g" in **gh**ost.
+
+
+=== Step: The -ed and -s endings ===
 
 ## The -ed ending (past tense): 3 sounds
 - **"id"** after t or d: want**ed**, need**ed**, start**ed**.
@@ -892,6 +926,9 @@ EASY['Consonants'] = r"""
 - **"s"** after other whispered sounds: cat**s**, book**s**, cup**s**.
 - **"z"** after everything else: dog**s**, bag**s**, boy**s**, pen**s**.
 - 🧠 **"Hissers and buzzers get an extra beat"** (bus-es).
+
+
+=== Step: Silent letters and clusters ===
 
 ## Silent letters
 - 🧠 **K before N sleeps**: **k**nife, **k**now, **k**nee, **k**nock.
@@ -943,6 +980,14 @@ EASY['Rhymes'] = r"""
 - **"Eyes lie, ears don't."**
 - **"Same tail, different head."** Rhyming words share the tail (ending sound); only the head (first sound) changes: **c**ow – **n**ow – **b**ough.
 
+## How to answer
+1. Say the given word and cut off its **tail** (the sound from the strong vowel to the end).
+2. Say each option and cut off its tail.
+3. Pick the matching tail.
+
+
+=== Step: The -ough family ===
+
 ## The famous "-ough" family
 Same letters, six different sounds. Learn each with an easy partner:
 - thr**ough** rhymes with **too**
@@ -952,6 +997,9 @@ Same letters, six different sounds. Learn each with an easy partner:
 - b**ough** and pl**ough** rhyme with **cow**
 - th**ought** and b**ought** rhyme with **taught**
 🧠 Silly sentence to remember them: "**Though** the **tough** man had a **cough**, he walked **through** the farm, under the **bough**, and **thought**."
+
+
+=== Step: Other tricky families ===
 
 ## Other families that trick students
 - **-ear**: b**ear**, w**ear** go with **hair** · h**ear**, f**ear** go with **here** · h**ear**d, l**ear**n go with **bird** · h**ear**t goes with **art**
@@ -968,6 +1016,9 @@ Same letters, six different sounds. Learn each with an easy partner:
 - shoe – through – true – do · stuff – rough – enough · eight – great – weight – straight
 - said – bed – head · one – sun – son – won · word – bird – heard · four – door – saw – more
 
+
+=== Step: Homophones ===
+
 ## Homophones (sound the same, spelt differently)
 right / write · their / there / they're · sea / see · knight / night · hour / our · flour / flower · pair / pear · sole / soul · steal / steel · peace / piece · whole / hole · weather / whether · waist / waste · plain / plane · by / buy · bare / bear · threw / through · story / storey · break / brake · meat / meet · aloud / allowed · course / coarse
 
@@ -981,13 +1032,11 @@ right / write · their / there / they're · sea / see · knight / night · hour 
 - **Meat** you **eat** (meat has "eat") · **meet** a friend.
 - **Coarse** is rough · **course** is a road or a lesson ("our course").
 
+
+=== Step: Homographs ===
+
 ## Homographs (spelt the same, sound different)
 lead (metal) / lead (to guide) · wind (air) / wind (to turn) · tear (from crying) / tear (to rip) · bow (to bend) / bow (a ribbon) · live (I live here) / live (a live show). Read the sentence to know which sound is meant.
-
-## How to answer
-1. Say the given word and cut off its **tail** (the sound from the strong vowel to the end).
-2. Say each option and cut off its tail.
-3. Pick the matching tail.
 
 ## Try these
 1. Rhymes with **cough**: (A) tough (B) off (C) through (D) bough
@@ -1024,6 +1073,9 @@ EASY['Word Stress'] = r"""
 - **Call a friend test**: say the word as if calling someone across the road. The part you **shout** is the stressed one: "TA-ble!", "ho-TEL!"
 - **Hum it**: "da-DA" (hoTEL) or "DA-da" (TAble).
 
+
+=== Step: Rules 1 and 2: things in front, actions at the back ===
+
 ## Rule 1: two-part THINGS and DESCRIBING words: stress the FRONT
 TAble, DOCtor, MOther, WAter, HAPpy, CLEver, PENcil, GARden.
 
@@ -1035,12 +1087,18 @@ beGIN, reLAX, deCIDE, forGET, preFER, alLOW.
 
 Words that break the rule (learn them): hoTEL, poLICE, maCHINE, guiTAR, aBROAD, adVICE, deSIGN (stressed at the back) and ANswer, VISit, OFfer, ENter, LISten, HAPpen, TRAvel, PROmise (stressed at the front).
 
+
+=== Step: Rule 3: one word, two jobs ===
+
 ## Rule 3: same word, two jobs: the stress moves
 - a **RE**cord / to re**CORD** · a **PRE**sent / to pre**SENT** · an **OB**ject / to ob**JECT**
 - an **IN**crease / to in**CREASE** · an **EX**port / to ex**PORT** · a **PRO**test / to pro**TEST**
 - a **SUS**pect / to sus**PECT** · a **RE**bel / to re**BEL** · **CON**duct / con**DUCT** · **PER**mit / per**MIT**
 🧠 **"I will preSENT you with a PREsent."** The action (preSENT) is stressed at the back; the thing (PREsent) at the front.
 These do NOT move: reGRET, conTROL, rePORT, reSPECT, surPRISE (always back) · PROmise, VISit, TRAvel, ANswer (always front).
+
+
+=== Step: Rules 4 and 5: endings that pull the stress ===
 
 ## Rule 4: "show-off" endings take the stress themselves
 -ee, -eer, -ese, -ique, -oon, -ade, -ette
@@ -1053,6 +1111,9 @@ These do NOT move: reGRET, conTROL, rePORT, reSPECT, surPRISE (always back) · P
 🧠 **"-tion, -ic and -ity point back one step."** The part right before them gets the stress.
 (Exceptions: ARabic, POlitics, LUnatic, CAtholic.)
 
+
+=== Step: Rules 6 and 7: count back, quiet endings ===
+
 ## Rule 6: long words ending in -ate, -ise, -ify: count 3 back
 CONcentrate, comMUnicate, EDucate, CRIticise, REcognise, iDENtify.
 🧠 **"-ate: count 3, 2, 1, and stress."** Start from the end and count back 3 parts.
@@ -1061,6 +1122,9 @@ CONcentrate, comMUnicate, EDucate, CRIticise, REcognise, iDENtify.
 -ment, -ness, -ful, -less, -ly, -er, -ing, -able
 deVELop → deVELopment · HAPpy → HAPpiness · BEAUty → BEAUtiful · COMfort → COMfortable
 🧠 **"Quiet guests don't move the furniture."**
+
+
+=== Step: Rule 8: joined words and word families ===
 
 ## Rule 8: joined words (compounds)
 - Compound **nouns**: stress the first part: BLACKboard, CLASSroom, AIRport, TOOTHpaste.
@@ -1114,6 +1178,9 @@ EASY['Emphatic Stress'] = r"""
   - "My sister bought the **CAR**." → **What** did your sister buy?
 - **The wrong-guess swap**: the sentence can also correct a wrong guess. Swap the CAPITAL word for a **different** one: "Did your **brother** buy the car?" (No, my SISTER did.)
 
+
+=== Step: Find the loud word, then swap it ===
+
 ## Which question word goes with which word?
 - a person doing it → **Who …?** (or "Did [someone else] …?")
 - the action (verb) → "Did she **sell / borrow / rent** it?" (a different action)
@@ -1138,6 +1205,9 @@ EASY['Emphatic Stress'] = r"""
 2. Ask: is it a person, action, thing, owner, time, place, number or description?
 3. Choose the option that asks about **exactly that**, or that changes **only that word** to something else.
 4. Check: the rest of the option must match the sentence.
+
+
+=== Step: Traps and the reverse question ===
 
 ## Traps
 - An option that asks about a **different** word (e.g. "When?" when the person is in capitals).
@@ -1172,6 +1242,9 @@ EASY['Basic Grammar'] = r"""
 - Grammar is the set of rules for putting words together correctly.
 - JAMB keeps testing the same patterns. Learn the short sayings below and you will get most of them right.
 
+
+=== Step: Parts of speech ===
+
 ## The 8 parts of speech
 - **Noun**: a name (Ada, Lagos, book, love)
 - **Pronoun**: stands in for a noun (he, they, it, who)
@@ -1187,6 +1260,9 @@ EASY['Basic Grammar'] = r"""
 (Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction, Interjection)
 🧠 **"The job decides the name."** "a **fast** car" (adjective) · "he runs **fast**" (adverb) · "a three-day **fast**" (noun).
 
+
+=== Step: Tenses ===
+
 ## Tenses made simple
 - **Simple present**: habits and facts. "She **goes** to church every Sunday." "Water **boils** at 100°C."
 - **Present perfect** (have/has + done): something done, time not said, still matters now. "I **have eaten**."
@@ -1195,7 +1271,10 @@ EASY['Basic Grammar'] = r"""
 🧠 **"Yesterday has no have."** Never use have/has with yesterday, ago, last week, in 2010. ("I have seen him yesterday" is wrong; "I saw him yesterday" is right.)
 🧠 **"Had = the first of two."**
 
-## The patterns JAMB loves
+
+=== Step: It's time, if I were, and if-sentences ===
+
+## Patterns JAMB loves (part 1)
 - **It's time + past**: "It's time you **went** home." 🧠 **"Time is up, so use the past."**
 - **If I were**: "If I **were** you, …", "I wish I **were** rich." 🧠 **"In wishes and ifs, I WERE."**
 - **The 3 if-sentences** 🧠 **"Real, Dream, Regret"**
@@ -1203,10 +1282,17 @@ EASY['Basic Grammar'] = r"""
   - Dream (unlikely): If I **won**, I **would** buy a car.
   - Regret (too late): If he **had worked**, he **would have passed**.
   - 🧠 **"No 'would' after 'if'."**
+
+=== Step: used to, look forward to and bossy verbs ===
+
+## Patterns JAMB loves (part 2)
 - **used to / be used to**: "He **used to smoke**" (a past habit) · "He **is used to waking** early" (he's accustomed). 🧠 **"Be used to + -ing."**
 - **look forward to, object to, with a view to + -ing**: "I look forward to **hearing** from you." 🧠 **"Here 'to' is a preposition, so add -ing."**
 - **insist / demand / suggest / it is important that + plain verb**: "The doctor insisted that he **rest**." "It is vital that she **be** there." 🧠 **"Bossy verbs take the bare verb."**
 - **Reported speech goes one step back**: "I am tired" → she said she **was** tired · will → would · can → could · today → that day.
+
+
+=== Step: Question tags ===
 
 ## Question tags 🧠 "Ping-pong"
 - Positive sentence → negative tag; negative sentence → positive tag. "She is here, **isn't she**?" "He can't swim, **can he**?"
@@ -1214,12 +1300,18 @@ EASY['Basic Grammar'] = r"""
 - Special ones: **I am → aren't I?** · **Let's → shall we?** · orders → **will you?** · **There is → isn't there?** · everybody/nobody → **they**.
 - 🧠 **"Hidden 'nots'"**: never, hardly, scarcely, seldom, nobody, nothing, few, little already make the sentence negative, so the tag is **positive**: "He hardly eats, **does he**?"
 
+
+=== Step: Comparing ===
+
 ## Comparing
 - Short words: -er, -est (tall, taller, tallest). Long words: more, most (more careful).
 - 🧠 **"Never both."** "more better" and "most tallest" are wrong.
 - good → better → best · bad → worse → worst · little → less → least · many/much → more → most.
 - 🧠 **"Perfect can't get more perfect."** Don't compare unique, perfect, complete, round, dead.
 - 🧠 **"-IOR words take TO"**: senior, junior, superior, inferior, prior (and preferable) are followed by **to**, not than. "He is senior **to** me."
+
+
+=== Step: Pronouns, and a or an ===
 
 ## Pronouns
 - 🧠 **"Cover-up test"**: in "between you and ___" or "for Ada and ___", cover the other person: "for **me**" sounds right, so it's "for Ada and **me**". After a preposition always use me, him, her, us, them.
@@ -1230,6 +1322,9 @@ EASY['Basic Grammar'] = r"""
 ## a or an? 🧠 "Listen to the first SOUND, not the first letter."
 - **an** hour, **an** honest man, **an** MBA (all start with a vowel sound)
 - **a** university, **a** European, **a** one-way road (they start with a "y" or "w" sound)
+
+
+=== Step: Nouns with no -s, verbs with no preposition ===
 
 ## Nouns that never take -s
 information, advice, furniture, equipment, luggage, news, evidence, research, knowledge, jewellery.
@@ -1282,11 +1377,17 @@ EASY['Concord'] = r"""
 ### 🧠 The S see-saw
 **"Only one S."** If the noun has the -s (boy**s**), the verb doesn't (run). If the noun has no -s (boy), the verb takes it (run**s**). The S sits on one side of the see-saw, never both.
 
+
+=== Step: Rule 1: find the real subject ===
+
 ## Rule 1: find the real subject 🧠 "Cut the 'of'"
 Put the "of …" part in brackets and read the sentence without it.
 - "The box (of pencils) **is** on the table." (the box is)
 - "One (of the boys) **has** a car." (one has)
 - "The quality (of the mangoes) **was** poor."
+
+
+=== Step: Rules 2 and 3: AND, and tag-alongs ===
 
 ## Rule 2: AND makes it plural 🧠 "One plus one is two"
 - "Ada **and** Uche **are** here."
@@ -1298,6 +1399,9 @@ as well as, together with, along with, including, accompanied by, in addition to
 - "The principal, as well as the teachers, **is** here." (the principal is)
 - "The minister, together with his aides, **has** arrived."
 Think of the tag-along part as being inside brackets.
+
+
+=== Step: Rules 4 and 5: nearest neighbour and everyone ===
 
 ## Rule 4: either/or, neither/nor 🧠 "Nearest neighbour wins"
 The verb agrees with the subject **closest** to it.
@@ -1315,6 +1419,9 @@ everyone, everybody, everything, someone, somebody, no one, nobody, nothing, eac
   - "Some of the **books are** torn." (books = many)
   - For **none**, the singular is the safest exam choice: "None of them **is** ready."
 
+
+=== Step: Rules 6 and 7: group words and a number ===
+
 ## Rule 6: group words (collective nouns) 🧠 "Together = is, arguing = are"
 - The group acts as **one**: "The committee **has** made its decision."
 - The members act **separately**: "The committee **are** divided in their opinions."
@@ -1326,6 +1433,9 @@ everyone, everybody, everything, someone, somebody, no one, nobody, nothing, eac
 - "**A** number of students **are** absent." (= many students)
 - "**The** number of students **is** rising." (= the figure)
 
+
+=== Step: Rules 8 to 10: amounts, titles and there is ===
+
 ## Rule 8: amounts are one parcel 🧠 "Money, time and distance come in one parcel"
 - "Ten years **is** a long time." "Five thousand naira **is** too much." "Two kilometres **is** not far."
 
@@ -1335,6 +1445,9 @@ everyone, everybody, everything, someone, somebody, no one, nobody, nothing, eac
 ## Rule 10: "There is / there are": look AFTER the verb
 - "There **are** many reasons." "There **is** a pen and two books." (the first thing, a pen, decides)
 - "Here **come** the boys."
+
+
+=== Step: Rules 11 to 13: who, many a and pronouns ===
 
 ## Rule 11: who/which point back
 - "He is one of the **students who have** passed." (who = the students)
@@ -1402,3 +1515,109 @@ everyone, everybody, everything, someone, somebody, no one, nobody, nothing, eac
 from utils.topic_notes import TRICKS  # noqa: E402
 
 NOTES = {t: FULL[t].strip() + '\n\n' + TRICKS + '\n\n' + EASY[t].strip() for t in FULL}
+
+
+# ---- Learn in steps: matching past questions to the built-in steps ----------
+# Used only while a note still has exactly these steps (a teacher may change
+# them) and only for questions neither a teacher nor Claude has matched. Each
+# entry: (step number, pattern) tried in order on the question and its options
+# (lower case, [u]underline[/u] marks kept). No match: the final mixed step.
+def _keys(title):
+    from utils.topic_steps import parse
+    return [s['key'] for s in (parse(NOTES[title]) or {}).get('steps', [])]
+
+
+STEP_KEYS = {t: _keys(t) for t in NOTES}
+
+_U = r"(?:\[u\]|<u>)\s*"
+_E = r"\s*(?:\[/u\]|</u>)"
+
+
+def _r(x):
+    return re.compile(x, re.I)
+
+
+def _count(rx, n=2):
+    """At least n of the OPTIONS match (the question's own words don't count)."""
+    rx = re.compile(rx, re.I)
+    return lambda text: sum(1 for o in text.split('||', 1)[-1].split('|') if rx.search(o)) >= n
+
+
+def _short_words(text):
+    """Every option is one plain word of at most two vowel groups (Rules 1-2)."""
+    opts = [o.strip() for o in text.split('||', 1)[-1].split('|') if o.strip()]
+    if len(opts) < 3:
+        return False
+    for o in opts:
+        w = re.sub(r"\[/?[ub]\]|<[^>]+>", '', o)
+        if not re.fullmatch(r"[a-z-]+", w) or len(re.findall(r"[aeiouy]+", w.rstrip('e'))) > 2:
+            return False
+    return True
+
+
+_PAIRS = (r"\b(record|present|object|increase|decrease|export|import|protest|suspect|rebel|conduct|permit|"
+          r"contract|produce|progress|project|refuse|desert|insult|convict|conflict|contest|subject|transport|"
+          r"survey|upset|extract|digest|discount|address|escort|torment|combat|compound|convert|exploit)\b")
+_COLLECTIVE = (r"\b(committee|team|jury|family|government|audience|crew|board|congregation|club|police|cattle|"
+               r"people|clergy|vermin|mathematics|physics|economics|politics|statistics|news|measles|trousers|"
+               r"scissors|spectacles|pliers|shorts|a number of|the number of)\b")
+
+STEP_RULES = {
+    'Word Stress': [
+        (2, _r(_PAIRS + r"|\bas a (noun|verb)\b")),
+        (3, _count(r"[a-z]{3,}(tion|sion|ic|ical|ity|ian|ial|ious|logy|graphy|ee|eer|ese|ique|oon|ade|ette)\b")),
+        (4, _count(r"[a-z]{3,}(ate|ise|ize|ify|ment|ness|ful|less|able)\b")),
+        (1, _short_words),
+    ],
+    'Concord': [
+        (6, _r(r"\bone of the \w+ (who|which|that)\b|\bmany an?\b|\bmore than one\b|"
+               r"\bthe (rich|poor|young|old|wounded|sick)\b|\bthe only one\b")),
+        (3, _r(r"\b(neither|either)\b")),
+        (2, _r(r"as well as|together with|along with|accompanied by|in addition to|\bincluding\b|"
+               r"\b(every|each) \w+ and \w+|^\s*(the )?\w+ and (the )?\w+\s*(_|\.\.)")),
+        (4, _r(_COLLECTIVE)),
+        (5, _r(r"\b(\d[\d,]*|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|hundred|thousand|million)"
+               r"\s+(\w+\s+)?(years?|naira|kobo|kilometres?|miles?|metres?|hours?|dollars?|minutes?|kilograms?|"
+               r"days?|weeks?|months?)\b|\bthere\s+(is|are|was|were|_|\.\.)|\bhere (comes?)\b")),
+        (3, _r(r"\b(every(one|body|thing)|some(one|body|thing)|any(one|body|thing)|no ?one|nobody|nothing|"
+               r"each|none|some of|all of|most of)\b")),
+        (1, _r(r"\bof\b")),
+    ],
+    'Basic Grammar': [
+        (1, _r(r"\b(noun|verb|adjective|adverb|preposition|conjunction|interjection|pronoun|part of speech)\b")),
+        (5, _r(r",\s*(_{2,}|\.{3,}|…)\s*\?|question tag")),
+        (4, _r(r"\bused to\b|look(ing)? forward to|\bobject(ed)? to\b|with a view to|"
+               r"\b(insist|insisted|demand|demanded|suggest|suggested|recommend|important|vital|essential|"
+               r"necessary) that\b|\b(said|told|asked) (that|me|him|her|us|them)\b")),
+        (3, _r(r"\b(high )?time (you|we|he|she|they|i)\b|\bif (i|he|she|it) (were|was)\b|\bwish\b|"
+               r"\bif\b.*\b(would|will|had)\b")),
+        (2, _r(r"\b(yesterday|ago|last (week|year|night|month)|by the time|already|since|so far|tomorrow)\b")),
+        (8, _r(r"\b(information|advices?|furnitures?|equipments?|luggages?|evidence|researches|knowledge|"
+               r"jewel?lery)\b|\b(discuss|enter|request|emphasi[sz]e|comprise|borrow|lend|lent)\w*")),
+        (6, _r(r"\bthan\b|\b(senior|junior|superior|inferior|prior|preferable)\b|"
+               r"\b(better|best|worse|worst|more|most)\b")),
+        (7, _r(r"\bbetween you and\b|\b(whom|who)\b|\b(it's|its)\b|\|\s*an\s*(\||$)")),
+    ],
+    'Emphatic Stress': [
+        (2, _r(r"answers? the question|appropriate (response|answer) to|best answers")),
+        (1, _r(r".")),
+    ],
+    'Vowels': [
+        (3, _r(r"/\s*(eɪ|aɪ|ɔɪ|əʊ|aʊ|ɪə|eə|ʊə)\s*/|diphthong|triphthong")),
+        (2, _r(r"/\s*(iː|ɑː|ɔː|uː|ɜː|i:|a:|o:|u:|3:)\s*/")),
+        (1, _r(r"/\s*(ɪ|e|æ|ʌ|ɒ|ʊ|ə)\s*/")),
+    ],
+    'Consonants': [
+        (5, _r(r"silent|not pronounced|cluster")),
+        (4, _r(_U + r"(ed|d|s|es)" + _E + r"(?![a-z])")),
+        (1, _r(_U + r"th" + _E + r"|/\s*(θ|ð)\s*/")),
+        (2, _r(_U + r"(ch|c|g|gg|k|ck)" + _E + r"|/\s*(tʃ|dʒ|k|g)\s*/")),
+        (3, _r(_U + r"(s|ss|x|ph|gh|ti|si|ci|ce|sh|su|z)" + _E + r"|/\s*(ʃ|ʒ|s|z|f)\s*/")),
+    ],
+    'Rhymes': [
+        (1, _r(r"ough")),
+        (4, _r(r"homograph")),
+        (3, _r(r"homophone|same sound as|sounds? the same|spelt differently|pronounced the same")),
+        (2, _r(r"rhym")),
+    ],
+}

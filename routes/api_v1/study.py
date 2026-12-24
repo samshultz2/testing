@@ -179,9 +179,18 @@ def study_questions(subject_id):
     pick = a.get('pick') if a.get('pick') in study.PICKS else 'all'
     n = min(a.get('n', type=int) or (10 if mode == 'drill' else 20), 60)
     qtype = a.get('qtype') if a.get('qtype') in ('objective', 'theory') else None
-    qs = study.build_set(st, subject_id, mode='quiz' if mode == 'drill' else mode, n=n,
-                         year=(a.get('year') or None), body=(a.get('exam_body') or None),
-                         topic=(a.get('topic') or None), qtype=qtype, pick=pick)
+    step = None
+    if a.get('step') and a.get('topic'):          # Learn in steps: one round on one step
+        from utils import topic_steps as ts
+        step = ts.step_info(st, subject_id, a.get('topic'), a.get('step'))
+        if step is None:
+            return api_error('That step is gone — open the steps again.', 404, 'none')
+        mode = 'practice'
+        qs = ts.round_set(st, subject_id, a.get('topic'), a.get('step'))
+    else:
+        qs = study.build_set(st, subject_id, mode='quiz' if mode == 'drill' else mode, n=n,
+                             year=(a.get('year') or None), body=(a.get('exam_body') or None),
+                             topic=(a.get('topic') or None), qtype=qtype, pick=pick)
     if not qs:
         return api_error('No questions match that choice — try fewer filters.', 404, 'empty')
     items = study.serialize(qs, st)
@@ -195,9 +204,12 @@ def study_questions(subject_id):
         from utils import topic_notes as tn
         note = tn.note_for(subject_id, a.get('topic'), published_only=True)
         lesson = str(tn.render(note.body)) if note else ''
+    if step:
+        lesson = step['html'] or ''
+        step = {k: step[k] for k in ('key', 'label', 'want', 'need', 'last')}
     return jsonify(items=plain(_abs_items(items)), mode=mode, minutes=minutes,
                    calculator=is_calculation_subject(subject.name), lesson=lesson,
-                   lesson_topic=a.get('topic') if lesson else '')
+                   lesson_topic=(step['label'] if step else a.get('topic')) if lesson else '', step=step)
 
 
 def _bank_question(qid):

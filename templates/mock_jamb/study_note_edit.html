@@ -27,6 +27,7 @@
 {% set can_edit = can_write_sub('external_exams', 'mock_jamb_study_edit') %}
 <div class="rs bx">
   {% call bx_head('fa-book-open', note.topic, (subject.name if subject else '') ~ ' · ' ~ count ~ ' past questions') %}
+    <a href="{{ url_for('mock_jamb.study_note_steps', note_id=note.id) }}" class="rs-btn ghost"><i class="fas fa-stairs" aria-hidden="true"></i><span class="rs-hide-sm">Steps &amp; questions</span></a>
     <a href="{{ url_for('mock_jamb.study_notes_admin', subject_id=note.subject_id) }}" class="rs-btn ghost"><i class="fas fa-arrow-left" aria-hidden="true"></i><span class="rs-hide-sm">All topics</span></a>
   {% endcall %}
   <div class="no-print">{{ mj_nav('study') }}</div>
@@ -38,7 +39,7 @@
       <h2>Notes</h2>
       <textarea name="body" aria-label="Notes" {{ 'readonly' if not can_edit }}>{{ note.body or '' }}</textarea>
       <p class="ne-help"><code>## Heading</code>, <code>### Sub-heading</code>, <code>- bullet</code>, <code>1. step</code>, <code>**bold**</code>; maths as <code>\( x^2 \)</code>. Check each fact against the answer key — the AI can slip.</p>
-      <p class="ne-help">For a second tab called <b>Easy to remember</b> (memory tricks), put this line on its own and write the tricks below it: <code>=== Easy ways to remember ===</code></p>
+      <p class="ne-help">For a second tab called <b>Easy to remember</b> (memory tricks), put this line on its own and write the tricks below it: <code>=== Easy ways to remember ===</code>. For <b>Learn in steps</b>, start each small part with a line like <code>=== Step: Rules 1 and 2 ===</code>.</p>
       {% if can_edit %}
       <div class="ne-acts">
         <button class="rs-btn" name="action" value="save"><i class="fas fa-floppy-disk" aria-hidden="true"></i> Save</button>

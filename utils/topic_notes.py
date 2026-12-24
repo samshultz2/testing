@@ -109,6 +109,7 @@ def is_outdated(note, count):
 TRICKS = '=== Easy ways to remember ==='
 TRICKS_HTML = '<!--tn-tricks-->'
 TRICKS_TITLE = 'Easy ways to remember'
+_STEP_LINE = re.compile(r"^=+[ \t]*step[ \t]*:[ \t]*(.+?)[ \t]*=+$", re.I)
 _TRICKS_LINE = re.compile(r"^[ \t]*=+[ \t]*easy ways to remember[ \t]*=+[ \t]*$", re.I | re.M)
 
 
@@ -159,11 +160,20 @@ def _render(body):
             out.append('</%s>' % lst)
             lst = None
 
+    step = 0
     for raw in str(body).replace('\r', '').split('\n'):
         line = raw.rstrip()
         s = line.strip()
         if not s:
             flush_para(); close_list()
+            continue
+        st = _STEP_LINE.match(s)
+        if st:                                   # "=== Step: … ===" (Learn in steps) → a small divider
+            flush_para(); close_list()
+            step += 1
+            out.append('<div class="tn-step-h" style="margin:1.4rem 0 .5rem;padding:.35rem .7rem;border-radius:999px;'
+                       'background:#ede9fe;color:#5b21b6;font-weight:800;font-size:.82rem;display:inline-block">'
+                       'Step %d · %s</div>' % (step, _inline(st.group(1))))
             continue
         m = re.match(r"^(#{1,4})\s+(.*)$", s)
         if m:

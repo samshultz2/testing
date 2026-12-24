@@ -1,0 +1,92 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}{{ topic }} in steps · {{ subject.name }} · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.portal-wrap{max-width:760px}
+.st-prog{background:#fff;border-radius:18px;padding:.9rem 1rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.st-prog .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;color:#0f172a}
+.st-prog .row small{font-weight:600;color:#64748b}
+.st-bar{height:10px;border-radius:999px;background:#ede9fe;margin-top:.55rem;overflow:hidden}
+.st-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#6366f1)}
+.st-how{font-size:.85rem;color:#475569;margin:.55rem 0 0;line-height:1.5}
+.st-win{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-radius:18px;padding:1rem 1.1rem;margin-bottom:1rem}
+.st-win b{display:block;font-size:1.1rem}
+.st-list{display:flex;flex-direction:column;gap:.7rem;position:relative}
+.st{background:#fff;border-radius:18px;box-shadow:0 1px 3px rgba(15,23,42,.06);overflow:hidden;border:2px solid transparent}
+.st.open,.st.read{border-color:#a78bfa;box-shadow:0 6px 18px rgba(99,102,241,.15)}
+.st.locked{opacity:.75}
+.st summary{list-style:none;display:flex;gap:.75rem;align-items:center;padding:.85rem 1rem;cursor:pointer}
+.st summary::-webkit-details-marker{display:none}
+.st .num{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;background:#f1f5f9;color:#475569}
+.st.open .num,.st.read .num{background:#7c3aed;color:#fff}
+.st.done .num{background:#10b981;color:#fff}
+.st .tt{flex:1;min-width:0}
+.st .tt b{display:block;color:#0f172a;font-size:.98rem;line-height:1.3}
+.st .tt small{color:#64748b;font-size:.8rem}
+.st .chev{color:#94a3b8;transition:transform .15s}
+.st[open] .chev{transform:rotate(180deg)}
+.st .bd{padding:0 1rem 1rem}
+.st .lesson{font-size:1rem;line-height:1.7;color:#1e293b;border-top:1px solid #f1f5f9;padding-top:.7rem}
+.st .lesson h3{font-family:'Space Grotesk',sans-serif;font-size:1.08rem;margin:1rem 0 .4rem;color:#0f172a}
+.st .lesson h3:first-child{margin-top:0}
+.st .lesson h4{font-size:.96rem;margin:.8rem 0 .25rem;color:#3730a3}
+.st .lesson ul,.st .lesson ol{padding-left:1.2rem;margin:.3rem 0 .6rem}
+.st .lesson li{margin:.25rem 0}
+.st .go{margin-top:.9rem;display:flex;flex-direction:column;gap:.45rem}
+.st .last{font-size:.85rem;background:#fff7ed;color:#9a3412;border-radius:10px;padding:.45rem .65rem}
+.st .note{font-size:.85rem;background:#f8fafc;color:#475569;border-radius:10px;padding:.45rem .65rem}
+.st .skip{font-size:.82rem;color:#6d28d9;text-align:center;font-weight:700}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_topic_notes', subject_id=subject.id, topic=topic) }}" class="ic-btn" aria-label="Back to the notes"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>{{ topic }}</h1><p>{{ subject.name }} · Learn in steps</p></div>
+</header>
+
+{% if pr.mastered %}
+<div class="st-win" role="status"><b>🎉 You've mastered {{ topic }}!</b>Come back in a few days and do the last step again to keep it fresh.</div>
+{% endif %}
+
+<section class="st-prog">
+  <div class="row"><span>{{ pr.done }} of {{ pr.total }} steps mastered</span><small>{{ pr.questions }} real past questions</small></div>
+  <div class="st-bar" aria-hidden="true"><i style="width:{{ (100 * pr.done / pr.total)|round|int }}%"></i></div>
+  <p class="st-how">Read one small step, then answer real JAMB/WAEC questions on just that step. Get {{ master_right }} of {{ master_of }} right and the next step opens. Missed ones come back until you get them.</p>
+</section>
+
+<div class="st-list">
+{% for s in pr.steps %}
+  {% set is_final = s.key == final_key %}
+  <details class="st {{ s.state }}" {{ 'open' if s.key == pr.current }}>
+    <summary>
+      <span class="num">{% if s.state == 'done' %}<i class="fas fa-check" aria-hidden="true"></i>{% elif s.state == 'locked' %}<i class="fas fa-lock" aria-hidden="true"></i>{% elif is_final %}<i class="fas fa-flag-checkered" aria-hidden="true"></i>{% else %}{{ s.num }}{% endif %}</span>
+      <span class="tt"><b>{% if not is_final %}Step {{ s.num }}: {% endif %}{{ s.title }}</b>
+        <small>{% if s.state == 'done' %}Mastered · {{ s.right }} of your last {{ s.of }} right
+          {% elif s.state == 'locked' %}Opens when you master the step above
+          {% elif s.n == 0 %}No past questions on this step yet
+          {% elif is_final %}{{ [10, s.n]|min }} mixed questions from every step
+          {% else %}{{ s.n }} real past question{{ '' if s.n == 1 else 's' }} on this step{% endif %}</small></span>
+      <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
+    </summary>
+    <div class="bd">
+      {% if s.html %}<div class="lesson">{{ s.html|safe }}</div>{% elif is_final %}<p class="note">Questions from every step, mixed up, like in the real exam.</p>{% endif %}
+      <div class="go">
+        {% if s.n %}
+          {% if s.state in ('open', 'read') and s.tried and s.of %}<p class="last">Last round: {{ s.right }} of {{ s.of }} right. You need {{ s.want }}. Read the step again, then try again.</p>{% endif %}
+          {% if s.state == 'locked' %}
+          <a class="skip" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', topic=topic, step=s.key) }}">Already know this? Test me</a>
+          {% else %}
+          <a class="p-btn wide {{ 'ghost' if s.state == 'done' }}" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', topic=topic, step=s.key) }}"><i class="fas fa-{{ 'rotate' if s.state == 'done' else 'play' }}" aria-hidden="true"></i>
+            {% if s.state == 'done' %}Practise this step again{% else %}Answer {{ [10 if is_final else 5, s.n]|min }} real question{{ '' if s.n == 1 else 's' }} on {{ 'everything' if is_final else 'this step' }}{% endif %}</a>
+          {% endif %}
+        {% elif s.state != 'locked' %}
+          <p class="note">Read it, then go on to the next step.</p>
+        {% endif %}
+      </div>
+    </div>
+  </details>
+{% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+{% include "mock_jamb/_mathjax.html" %}
+{% include "mock_jamb/_study_sw.html" %}
+{% endblock %}

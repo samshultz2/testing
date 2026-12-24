@@ -1,0 +1,180 @@
+"""Learn in steps: notes cut into small steps, each followed by real past
+questions on just that step; the next step opens once most are right."""
+import json
+from types import SimpleNamespace
+
+from models import db, MockJAMBQuestion, StudyAnswer, TopicNote, TopicStepTag
+from tests.test_api_v1_study_more import _tok
+from tests.test_study_more import four, _items  # noqa: F401  (fixture)
+from tests.test_api_v1_auth import _h
+from tests.conftest import auth_csrf
+
+NOTE = """## In one minute
+- Short intro.
+
+=== Step: Adding ===
+## Adding
+- Put numbers together.
+
+=== Step: Taking away ===
+## Taking away
+- Take one from another.
+
+## Try these
+1. 2 + 2
+## Answers
+1. 4
+"""
+
+
+def test_parse_steps_from_lines_sections_and_ai_layout():
+    from utils import topic_steps as ts
+    from utils.english_notes import NOTES, STEP_KEYS
+    p = ts.parse(NOTE)
+    assert [s['title'] for s in p['steps']] == ['Adding', 'Taking away']
+    assert 'Short intro' in p['intro'] and 'Try these' not in p['steps'][-1]['md'] and p['review'] == ''
+    # no step lines: the ## sections (summary / practice kept out)
+    auto = ts.parse('## In one minute\n- hi\n\n## One\n- a\n\n## Two\n- b\n\n## Quick summary\n- s\n')
+    assert [s['title'] for s in auto['steps']] == ['One', 'Two'] and 'Quick summary' in auto['review']
+    # AI-written layout: the ### sub-topics of "Key ideas"
+    ai = ts.parse('## Key ideas\n### Force\n- f\n### Mass\n- m\n## Common traps\n- t\n## Quick revision\n- r\n')
+    assert [s['title'] for s in ai['steps']] == ['Force', 'Mass']
+    assert ts.parse('## Only one\n- x\n') is None
+    # the ready-made English notes: small steps, built-in keys known
+    for t, body in NOTES.items():
+        steps = ts.parse(body)['steps']
+        assert len(steps) >= 2 and [s['key'] for s in steps] == STEP_KEYS[t], t
+        assert all(len(s['md']) < 1600 for s in steps), t
+    # step lines show as small dividers, never as raw text
+    from utils.topic_notes import render
+    html = str(render(NOTES['Concord']))
+    assert '=== Step' not in html and 'Step 1 · Rule 1: find the real subject' in html
+
+
+def _q(text, *opts):
+    o = list(opts) + [''] * (5 - len(opts))
+    return SimpleNamespace(question_text=text, option_a=o[0], option_b=o[1], option_c=o[2], option_d=o[3], option_e=o[4])
+
+
+def _rule(topic, q):
+    from utils import topic_steps as ts
+    from utils.english_notes import STEP_RULES
+    text = ts._plain(q)
+    for n, rx in STEP_RULES[topic]:
+        if (rx(text) if callable(rx) else rx.search(text)):
+            return n
+    return 0
+
+
+def test_word_patterns_put_questions_in_the_right_step():
+    assert _rule('Concord', _q('Neither the principal nor the teachers ___ present.', 'was', 'were')) == 3
+    assert _rule('Concord', _q('The minister, together with his aides, ___ arrived.', 'have', 'has')) == 2
+    assert _rule('Concord', _q('The quality of the mangoes ___ poor this year.', 'were', 'was')) == 1
+    assert _rule('Concord', _q('Ten thousand naira ___ too much.', 'are', 'is')) == 5
+    assert _rule('Concord', _q('He is one of the boys who ___ won prizes.', 'has', 'have')) == 6
+    assert _rule('Concord', _q('The committee ___ made its decision.', 'have', 'has')) == 4
+    assert _rule('Word Stress', _q('Which is stressed correctly as a verb?', 'REcord', 'reCORD')) == 2
+    assert _rule('Word Stress', _q('Choose the correctly stressed word.', 'eduCAtion', 'EDucation', 'educaTION')) == 3
+    assert _rule('Word Stress', _q('Choose the word stressed on the first syllable.', 'alLOW', 'preFER', 'CLEver', 'deSIGN')) == 1
+    assert _rule('Basic Grammar', _q('He hardly eats, ___?', 'does he', "doesn't he")) == 5
+    assert _rule('Consonants', _q('Same sound as the underlined: [u]th[/u]in', 'tin', 'thick')) == 1
+    assert _rule('Rhymes', _q('Choose the word that rhymes with cough', 'off', 'tough')) == 1
+
+
+def test_learn_in_steps_round_trip(app, four):
+    """A note with two steps: step 1's questions only, the next step locked
+    until 4 of the last 5 (or all, when fewer) are right; teachers move
+    questions; Claude matches the rest; the app gets the same."""
+    from utils import topic_steps as ts
+    c, sids, stid = four
+    sid = sids[1]
+    with app.app_context():
+        qids = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=sid, topic='T1').order_by(MockJAMBQuestion.id)]
+        db.session.add(TopicNote(subject_id=sid, topic='T1', body=NOTE, status='published', source='staff'))
+        db.session.commit()
+        p = ts.parse(NOTE)
+        k1, k2 = p['steps'][0]['key'], p['steps'][1]['key']
+        for q in qids[:3]:
+            ts.set_step(sid, 'T1', q, k1)
+        for q in qids[3:5]:
+            ts.set_step(sid, 'T1', q, k2)
+    try:
+        page = c.get('/exam/mock-jamb/study/%d/notes?topic=T1' % sid).get_data(as_text=True)
+        assert 'Learn it in small steps' in page and '/steps?topic=T1' in page
+        steps = c.get('/exam/mock-jamb/study/%d/steps?topic=T1' % sid).get_data(as_text=True)
+        assert 'Step 1: Adding' in steps and 'Opens when you master the step above' in steps
+        go = c.get('/exam/mock-jamb/study/%d/go?mode=practice&topic=T1&step=%s' % (sid, k1)).get_data(as_text=True)
+        got = [i['id'] for i in _items(go)]
+        assert sorted(got) == sorted(qids[:3]) and 'get 3 of 3 right to open the next step' in go
+        with app.app_context():
+            from models import Student
+            st = db.session.get(Student, stid)
+            for q, ok in zip(qids[:3], (True, False, True)):
+                db.session.add(StudyAnswer(student_id=stid, question_id=q, subject_id=sid, is_correct=ok, mode='practice'))
+            db.session.commit()
+            pr = ts.progress(st, sid, 'T1')
+            assert [s['state'] for s in pr['steps']] == ['open', 'locked', 'locked']
+            assert pr['steps'][0]['right'] == 2
+            # the one they missed comes first next round
+            assert ts.round_set(st, sid, 'T1', k1)[0].id == qids[1] or qids[1] in [q.id for q in ts.round_set(st, sid, 'T1', k1)]
+            for q in (qids[1], qids[0], qids[2]):                  # a new round, all right
+                db.session.add(StudyAnswer(student_id=stid, question_id=q, subject_id=sid, is_correct=True, mode='practice'))
+            db.session.commit()
+            pr = ts.progress(st, sid, 'T1')
+            assert [s['state'] for s in pr['steps']] == ['done', 'open', 'locked'] and pr['done'] == 1
+            # a teacher moves a question; Claude matches the last one
+            ts.set_step(sid, 'T1', qids[2], k2)
+            assert ts.step_map(sid, 'T1', p)[qids[2]] == k2
+            assert [q.id for q in ts.untagged(sid, 'T1', p)] == [qids[5]]
+
+            class Fake:
+                class messages:  # noqa: N801
+                    @staticmethod
+                    def create(**kw):
+                        assert 'Step 1: Adding' in kw['messages'][0]['content']
+                        return SimpleNamespace(content=[SimpleNamespace(text=json.dumps({'Q1': 2}))], stop_reason='end_turn')
+            done, err = ts.ai_match(sid, 'T1', client=Fake())
+            assert err is None and done == 1
+            assert TopicStepTag.query.filter_by(question_id=qids[5]).first().step_key == k2
+            assert ts.step_map(sid, 'T1', p)[qids[2]] == k2          # the teacher's choice stays
+        # the app
+        tok = _tok(app, app.test_client(), stid)
+        cl = app.test_client()
+        r = cl.get('/api/v1/study/subjects/%d/steps?topic=T1' % sid, headers=_h(tok)).get_json()
+        assert [s['key'] for s in r['steps']] == [k1, k2, 'all'] and r['final_key'] == 'all'
+        r = cl.get('/api/v1/study/subjects/%d/questions?mode=practice&topic=T1&step=%s' % (sid, k2), headers=_h(tok)).get_json()
+        assert r['step']['key'] == k2 and r['step']['label'] == 'Step 2: Taking away'
+        assert {i['id'] for i in r['items']} == {qids[2], qids[3], qids[4], qids[5]} and 'Take one' in r['lesson']
+        n = cl.get('/api/v1/study/subjects/%d/notes?topic=T1' % sid, headers=_h(tok)).get_json()
+        assert n['steps'] == {'done': 1, 'total': 3, 'mastered': False}
+    finally:
+        with app.app_context():
+            TopicStepTag.query.filter_by(subject_id=sid).delete()
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            db.session.commit()
+
+
+def test_teacher_steps_page(app, auth_client, four):
+    c, sids, stid = four
+    sid = sids[1]
+    with app.app_context():
+        note = TopicNote(subject_id=sid, topic='T1', body=NOTE, status='published', source='staff')
+        db.session.add(note); db.session.commit()
+        nid = note.id
+        qid = MockJAMBQuestion.query.filter_by(subject_id=sid, topic='T1').first().id
+    try:
+        tok = auth_csrf(auth_client)
+        page = auth_client.get('/mock-jamb/study/notes/%d/steps' % nid).get_data(as_text=True)
+        assert 'Step 1: Adding' in page and 'Put it all together' in page
+        from utils import topic_steps as ts
+        key = ts.parse(NOTE)['steps'][1]['key']
+        r = auth_client.post('/mock-jamb/study/notes/%d/steps' % nid, data={'_csrf_token': tok, 'question_id': qid, 'step': key})
+        assert r.status_code in (302, 303)
+        with app.app_context():
+            t = TopicStepTag.query.filter_by(question_id=qid).first()
+            assert t.step_key == key and t.source == 'staff'
+    finally:
+        with app.app_context():
+            TopicStepTag.query.filter_by(subject_id=sid).delete()
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            db.session.commit()

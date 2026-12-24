@@ -115,3 +115,9 @@
 @media (max-width:420px){.sx-boost{flex-wrap:wrap}.sx-boost .go{width:100%;text-align:center}}
 @keyframes sxPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
 @media (prefers-reduced-motion:reduce){.sx-boost{animation:none}}
+/* Learn in steps: the round's verdict */
+.sx-stepres{margin:1rem 0 .4rem;padding:.9rem 1rem;border-radius:16px;display:flex;flex-direction:column;gap:.25rem}
+.sx-stepres.good{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.sx-stepres.bad{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
+.sx-stepres b{font-size:1.02rem}
+.sx-stepres small{font-size:.86rem;line-height:1.45}

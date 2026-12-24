@@ -9,6 +9,14 @@
 .tn-tabs input:checked+span{background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .tn-tabs input:focus-visible+span{outline:2px solid var(--px);outline-offset:2px}
 .tn-pane[hidden]{display:none}
+.tn-steps{display:flex;align-items:center;gap:.8rem;margin:0 0 .9rem;padding:.9rem 1rem;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#7c3aed,#4f46e5);box-shadow:0 8px 22px rgba(79,70,229,.28)}
+.tn-steps:hover{color:#fff;filter:brightness(1.05)}
+.tn-steps .ic{flex:none;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.tn-steps .tx{flex:1;min-width:0}
+.tn-steps b{display:block;font-size:1rem}
+.tn-steps small{display:block;opacity:.9;font-size:.82rem;line-height:1.4}
+.tn-steps .bar{height:6px;border-radius:999px;background:rgba(255,255,255,.25);margin-top:.4rem;overflow:hidden}
+.tn-steps .bar i{display:block;height:100%;background:#fff;border-radius:999px}
 .tn-tabs.three span{font-size:.8rem;height:auto;min-height:40px;padding:.3rem .35rem;text-align:center;line-height:1.15}
 .tn-pane[data-pane=tricks]{border-top:4px solid #a855f7}
 .tn-tip{display:flex;gap:.5rem;align-items:center;background:#faf5ff;color:#6b21a8;border-radius:12px;padding:.55rem .7rem;font-size:.85rem;font-weight:600;margin:0 0 .9rem}
@@ -37,6 +45,15 @@
   <div class="t"><h1>{{ topic }}</h1><p>{{ subject.name }} · {{ total }} past question{{ '' if total == 1 else 's' }}</p></div>
 </header>
 
+{% if steps %}
+<a class="tn-steps" href="{{ url_for('mock_jamb_portal.study_steps', subject_id=subject.id, topic=topic) }}">
+  <span class="ic"><i class="fas fa-stairs" aria-hidden="true"></i></span>
+  <span class="tx"><b>{% if steps.mastered %}Mastered! Practise again in steps{% elif steps.done %}Carry on learning in steps{% else %}Too much at once? Learn it in small steps{% endif %}</b>
+    <small>{{ steps.total }} small steps, each followed by real JAMB/WAEC questions on just that step · {{ steps.done }} of {{ steps.total }} done</small>
+    <span class="bar" aria-hidden="true"><i style="width:{{ (100 * steps.done / steps.total)|round|int }}%"></i></span></span>
+  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+</a>
+{% endif %}
 {% if lesson %}
 <div class="tn-tabs{{ ' three' if tricks }}" role="tablist" aria-label="Notes">
   <label><input type="radio" name="tnTab" value="lesson" checked><span><i class="fas fa-book-open" aria-hidden="true"></i> {{ 'Full notes' if tricks else 'Lesson' }}</span></label>

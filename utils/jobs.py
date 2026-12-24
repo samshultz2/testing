@@ -182,6 +182,15 @@ def _handle_topic_notes(job, subject_id=None, topics=None, only_missing=True, by
     return run_notes_job(job, subject_id=subject_id, topics=topics, only_missing=only_missing, by=by)
 
 
+@register('topic_steps')
+def _handle_topic_steps(job, subject_id=None, topic=None, **_):
+    """Learn in steps: ask Claude which step each new past question tests."""
+    from utils.topic_steps import ai_match
+    done, err = ai_match(subject_id, topic)
+    job.message = err or '%d questions matched to the steps of %s.' % (done, topic)
+    return job.message
+
+
 @register('question_repeats')
 def _handle_question_repeats(job, subject_ids=None, **_):
     """Find past questions asked more than once (reworded or not) and group them."""

@@ -1100,7 +1100,7 @@ _SUBSECTION_ENDPOINTS = {
                                  'mock_jamb.novel_manage', 'mock_jamb.novel_reading_class', 'mock_jamb.novel_words', 'mock_jamb.admission_targets'},
         'mock_jamb_study_edit': {'mock_jamb.novel_words_save', 'mock_jamb.study_repeats_find', 'mock_jamb.study_work_create', 'mock_jamb.study_work_delete',
                                  'mock_jamb.study_settings', 'mock_jamb.study_notes_write',
-                                 'mock_jamb.study_note_edit', 'mock_jamb.study_novels',
+                                 'mock_jamb.study_note_edit', 'mock_jamb.study_note_steps', 'mock_jamb.study_novels',
                                  'mock_jamb.novel_source', 'mock_jamb.novel_pdf', 'mock_jamb.novel_pdf_remove',
                                  'mock_jamb.novel_chapter_new', 'mock_jamb.novel_chapter_edit',
                                  'mock_jamb.novel_chapter_delete', 'mock_jamb.novel_chapters_split'},

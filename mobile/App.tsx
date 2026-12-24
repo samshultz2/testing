@@ -42,6 +42,8 @@ import { PaperHomeScreen, PaperResultScreen, PaperSitScreen } from './src/screen
 import {
   LeaderboardScreen, MyReportsScreen, NovelChapterScreen, NovelMarksScreen, NovelPeopleScreen, NovelScreen, NovelWordsScreen, PlanScreen, RepeatsScreen, SprintScreen,
   TopicNotesScreen,
+  TopicStepsScreen,
+  TopicStepScreen,
 } from './src/screens/StudyMoreScreens';
 import OfflineStudyScreen, { OfflineSubjectScreen, useReminderRefresh } from './src/screens/OfflineStudyScreen';
 import { api } from './src/api';
@@ -157,6 +159,8 @@ function Routes({ baseUrl, school, student }: { baseUrl: string; school: any; st
           <Stack.Screen name="AdmissionTarget" component={AdmissionTargetScreen} options={{ title: 'Admission target' }} />
           <Stack.Screen name="NovelWords" component={NovelWordsScreen} options={{ title: 'My words' }} />
           <Stack.Screen name="TopicNotes" component={TopicNotesScreen} options={({ route }: any) => ({ title: route.params?.topic || 'Notes' })} />
+          <Stack.Screen name="TopicSteps" component={TopicStepsScreen} options={({ route }: any) => ({ title: `${route.params?.topic || 'Topic'} in steps` })} />
+          <Stack.Screen name="TopicStep" component={TopicStepScreen} options={({ route }: any) => ({ title: route.params?.step?.key === route.params?.finalKey ? (route.params?.step?.title || 'Step') : `Step ${route.params?.step?.num || ''}` })} />
           <Stack.Screen name="MyReports" component={MyReportsScreen} options={{ title: 'Questions you reported' }} />
           <Stack.Screen name="Repeats" component={RepeatsScreen} options={({ route }: any) => ({ title: 'Repeated · ' + (route.params?.name || '') })} />
           <Stack.Screen name="Plan" component={PlanScreen} options={{ title: 'Study plan' }} />

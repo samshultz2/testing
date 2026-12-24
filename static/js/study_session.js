@@ -276,7 +276,19 @@
         + (offline || MODE === 'offline' ? '<p class="mid" style="font-size:.85rem">' + (online() && MODE !== 'offline' ? 'Your answers couldn\'t be saved just now' : 'You\'re studying offline') + ' — they\'re kept on this phone and sent when you\'re back online.</p>' : '') + '</div>';
       if (tk.length) h += '<div class="sx-tops">' + tk.map(function (t) { var a = tops[t], p = Math.round(100 * a[0] / a[1]);
         return '<div><span>' + esc(t) + '</span><b class="' + (p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad') + '">' + a[0] + '/' + a[1] + '</b></div>'; }).join('') + '</div>';
-      if (focus && U.notes && MODE !== 'offline') {
+      var STEP = cfg.step;
+      if (STEP) {
+        // Learn in steps: did this round open the next step?
+        var passed = ok >= STEP.want && done >= STEP.need;
+        h += '<div class="sx-stepres ' + (passed ? 'good' : 'bad') + '"><b>' + (passed
+            ? (STEP.last ? '🎉 Topic mastered!' : '🎉 Step mastered! The next step is open.')
+            : 'Almost there: you need ' + STEP.want + ' of ' + STEP.need + ' right.') + '</b><small>' + (passed
+            ? (STEP.last ? 'You can answer every kind of question on this topic. Come back in a few days to keep it fresh.' : 'Well done. Go back to your steps for the next small piece.')
+            : 'Read the step again (look at the ones you missed below), then try a new round. Questions you missed come back.') + '</small></div>'
+          + '<div class="sx-acts"><a class="p-btn" href="' + esc(STEP.url) + '"><i class="fas fa-stairs"></i> ' + (passed ? 'Back to my steps' : 'Read the step again') + '</a>'
+          + (passed ? '' : '<a class="p-btn ghost" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Try a new round</a>') + '</div>';
+      }
+      if (focus && U.notes && MODE !== 'offline' && !STEP) {
         // under 65% in a topic: a big, friendly push to that topic's notes
         h += '<a class="sx-boost" href="' + esc(U.notes.replace('987654321', focus.sid) + '?topic=' + encodeURIComponent(focus.topic)) + '">'
           + '<span class="ic"><i class="fas fa-book-open-reader"></i></span><span class="tx"><b>'
@@ -284,7 +296,7 @@
           + '<small>You got ' + focus.pct + '% in ' + (focus.single ? 'this topic' : 'it') + '. Read the notes, then try again, and watch your score climb!</small></span>'
           + '<span class="go">Study notes <i class="fas fa-arrow-right"></i></span></a>';
       }
-      if (MODE === 'daily' || MODE === 'work') {
+      if (STEP) { /* buttons above */ } else if (MODE === 'daily' || MODE === 'work') {
         h += '<p class="sx-streak" id="sxStreak"></p><div class="sx-acts"><a class="p-btn" href="' + esc(U.home) + '"><i class="fas fa-house"></i> Back to study</a>'
           + (MODE === 'work' ? '<a class="p-btn ghost" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Try it again</a>' : '') + '</div>'
           + '<p class="p-muted" style="font-size:.85rem;text-align:center;margin:.7rem 0 0">' + (MODE === 'work' ? 'Your teacher sees your best score.' : 'Questions you missed come back tomorrow; the ones you got right return later, to make them stick.') + '</p>';

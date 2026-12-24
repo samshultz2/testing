@@ -757,6 +757,24 @@ class TopicNote(db.Model):
     __table_args__ = (db.UniqueConstraint('subject_id', 'topic', name='unique_topic_note'),)
 
 
+class TopicStepTag(db.Model):
+    """Which step of a topic's "Learn in steps" path a past question tests,
+    matched by Claude or set by a teacher (step_key '' = none of the steps; it
+    still comes up in the final "Put it all together" step)."""
+    __tablename__ = 'topic_step_tags'
+
+    id = db.Column(db.Integer, primary_key=True)
+    subject_id = db.Column(db.Integer, nullable=False, index=True)
+    topic = db.Column(db.String(150), nullable=False)
+    question_id = db.Column(db.Integer, db.ForeignKey('mock_jamb_questions.id', ondelete='CASCADE'),
+                            nullable=False, index=True)
+    step_key = db.Column(db.String(80), nullable=False, default='')
+    source = db.Column(db.String(8), default='ai')            # ai | staff
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+    __table_args__ = (db.UniqueConstraint('subject_id', 'topic', 'question_id', name='unique_topic_step_tag'),)
+
+
 class StudyNote(db.Model):
     """A student's own short note on a past question, shown when it comes back."""
     __tablename__ = 'study_notes'

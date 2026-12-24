@@ -4889,11 +4889,23 @@ def study_session(subject_id):
         pick = a.get('pick') if a.get('pick') in study.PICKS else 'all'
         n = a.get('n', type=int) or (10 if mode == 'drill' else 20)
         qtype = a.get('qtype') if a.get('qtype') in ('objective', 'theory') else None
-        qs = study.build_set(student, subject_id, mode='quiz' if mode == 'drill' else mode, n=n,
-                             year=(a.get('year') or None),
-                             body=(a.get('exam_body') or None), topic=(a.get('topic') or None),
-                             qtype=qtype, pick=pick)
+        step = None
+        if a.get('step') and a.get('topic'):          # Learn in steps: one round on one step
+            from utils import topic_steps as ts
+            step = ts.step_info(student, subject_id, a.get('topic'), a.get('step'))
+            if step is None:
+                return redirect(url_for('mock_jamb_portal.study_steps', subject_id=subject_id, topic=a.get('topic')))
+            mode = 'practice'
+            qs = ts.round_set(student, subject_id, a.get('topic'), a.get('step'))
+        else:
+            qs = study.build_set(student, subject_id, mode='quiz' if mode == 'drill' else mode, n=n,
+                                 year=(a.get('year') or None),
+                                 body=(a.get('exam_body') or None), topic=(a.get('topic') or None),
+                                 qtype=qtype, pick=pick)
         if not qs:
+            if step:
+                flash('No past questions on this step yet.', 'info')
+                return redirect(url_for('mock_jamb_portal.study_steps', subject_id=subject_id, topic=a.get('topic')))
             flash('No questions match that choice — try fewer filters.', 'info')
             return redirect(url_for('mock_jamb_portal.study_subject', subject_id=subject_id))
         minutes = max(5, round(len(qs) * 0.9)) if mode == 'quiz' else None   # JAMB pace: ~54s a question
@@ -4904,9 +4916,15 @@ def study_session(subject_id):
             from utils import topic_notes as tn
             note = tn.note_for(subject_id, a.get('topic'), published_only=True)
             lesson = tn.render(note.body) if note else None
+        steps_url = url_for('mock_jamb_portal.study_steps', subject_id=subject_id, topic=a.get('topic')) if step else None
+        if step:
+            from markupsafe import Markup
+            lesson = Markup(step['html']) if step['html'] else None    # just this step's lesson
+            step = dict(step, url=steps_url, html=None)
         return render_template('mock_jamb/study_session.html', student=student, subject=subject, mode=mode,
-                               title=subject.name, lesson=lesson, lesson_topic=a.get('topic'),
-                               back_url=url_for('mock_jamb_portal.study_subject', subject_id=subject_id),
+                               title=('%s · %s' % (a.get('topic'), step['label'])) if step else subject.name,
+                               lesson=lesson, lesson_topic=(step['label'] if step else a.get('topic')), step=step,
+                               back_url=steps_url or url_for('mock_jamb_portal.study_subject', subject_id=subject_id),
                                items=items, minutes=minutes, pick=pick,
                                show_math=any(('\\(' in i['html'] or '\\[' in i['html'] or '\\(' in i['answer'])
                                              for i in items),
@@ -6097,6 +6115,83 @@ def study_note_edit(note_id):
                            index_url=url_for('mock_jamb.index'))
 
 
+@mock_jamb_bp.route('/study/notes/<int:note_id>/steps', methods=['GET', 'POST'])
+@login_required
+@csrf_protect
+def study_note_steps(note_id):
+    """Learn in steps, for teachers: the questions in each step of a note, to
+    check and move, and Claude matching the ones not yet matched."""
+    from models import TopicNote
+    from utils import topic_steps as ts, topic_notes as tn
+    from utils.mathtext import strip_underline
+    note = db.get_or_404(TopicNote, note_id)
+    parsed = ts.parse(note.body)
+    back = url_for('mock_jamb.study_note_steps', note_id=note.id)
+    if request.method == 'POST' and parsed:
+        if request.form.get('action') == 'ai':
+            if not tn.ai_ready():
+                flash('Add the Anthropic API key in Settings first.', 'error')
+                return redirect(back)
+            from utils.jobs import async_enabled, enqueue
+            if async_enabled():
+                enqueue('topic_steps', {'subject_id': note.subject_id, 'topic': note.topic})
+                flash('Claude is matching the questions to the steps in the background. Come back in a minute.', 'success')
+            else:
+                done, err = ts.ai_match(note.subject_id, note.topic)
+                flash(err or '%d questions matched to the steps.' % done, 'error' if err else 'success')
+            return redirect(back)
+        qid = request.form.get('question_id', type=int)
+        key = (request.form.get('step') or '').strip()
+        if qid and (key == '' or key in [x['key'] for x in parsed['steps']]):
+            ts.set_step(note.subject_id, note.topic, qid, key)
+            flash('Moved.', 'success')
+        return redirect(back + '#q%d' % (qid or 0))
+    groups, left = [], 0
+    if parsed:
+        qs = ts.pool(note.subject_id, note.topic)
+        smap = ts.step_map(note.subject_id, note.topic, parsed, qs)
+        from models import TopicStepTag
+        how = {t.question_id: t.source for t in TopicStepTag.query.filter_by(subject_id=note.subject_id, topic=note.topic).all()}
+        rows = [{'id': q.id, 'text': strip_underline(q.question_text or '')[:220], 'paper': ' '.join(
+                    x for x in (q.exam_body, q.exam_year) if x), 'key': smap.get(q.id, ''),
+                 'how': how.get(q.id) or ('rule' if smap.get(q.id) else '')} for q in qs]
+        for i, st in enumerate(parsed['steps'], 1):
+            groups.append({'key': st['key'], 'title': 'Step %d: %s' % (i, st['title']),
+                           'rows': [r for r in rows if r['key'] == st['key']]})
+        groups.append({'key': '', 'title': 'Only in "Put it all together" (fits no single step)',
+                       'rows': [r for r in rows if not r['key']]})
+        left = len(ts.untagged(note.subject_id, note.topic, parsed, qs))
+    return render_template('mock_jamb/study_note_steps.html', note=note, subject=db.session.get(Subject, note.subject_id),
+                           parsed=parsed, groups=groups, left=left, ai=tn.ai_ready(), index_url=url_for('mock_jamb.index'))
+
+
+@mock_jamb_portal_bp.route('/study/<int:subject_id>/steps')
+def study_steps(subject_id):
+    """Learn in steps: a topic's notes one small step at a time, each step
+    followed by real past questions on just that step."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import topic_steps as ts
+        student = _study_student()
+        subject = db.get_or_404(Subject, subject_id)
+        from utils.study import subject_allowed as _sub_ok
+        if not _sub_ok(student, subject_id):
+            flash('Until JAMB is over, the study area keeps to your four JAMB subjects.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        topic = (request.args.get('topic') or '').strip()
+        pr = ts.progress(student, subject_id, topic) if topic else None
+        if pr is None:
+            return redirect(url_for('mock_jamb_portal.study_topic_notes', subject_id=subject_id, topic=topic)
+                            if topic else url_for('mock_jamb_portal.study_subject', subject_id=subject_id))
+        if pr['untagged']:
+            ts.maybe_queue_ai(subject_id, topic)
+        return render_template('mock_jamb/study_steps.html', student=student, subject=subject, topic=topic,
+                               pr=pr, final_key=ts.FINAL_KEY, master_of=ts.MASTER_OF, master_right=ts.MASTER_RIGHT)
+    return _inner()
+
+
 @mock_jamb_portal_bp.route('/study/<int:subject_id>/notes')
 def study_topic_notes(subject_id):
     """A topic's lesson notes (when published) and its past questions with
@@ -6125,8 +6220,12 @@ def study_topic_notes(subject_id):
                 db.session.rollback()
         plan_n = request.args.get('plan', type=int)
         lesson, tricks = tn.render_parts(note.body) if note else (None, None)
+        steps = None
+        if note is not None:
+            from utils import topic_steps as ts
+            steps = ts.progress(student, subject_id, topic, note=note)
         return render_template('mock_jamb/study_topic_notes.html', student=student, subject=subject, topic=topic,
-                               note=note, lesson=lesson, tricks=tricks, items=items,
+                               note=note, lesson=lesson, tricks=tricks, items=items, steps=steps,
                                total=len(tn.topic_questions(subject_id, topic)),
                                plan_n=plan_n if plan_n and 0 < plan_n <= 100 else None)
     return _inner()
