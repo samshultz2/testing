@@ -390,3 +390,27 @@ def test_aspiration_uses_the_blend_without_touching_real_or_mock_scores(app, asp
         assert e['projected'] == 290 and e['projected_source'] == 'actual' and e['projected_detail'] == ''
         assert [r.total_score for r in JAMBResult.query.filter_by(student_id=st.id)] == [290]
         StudyAnswer.query.filter_by(student_id=st.id).delete(); db.session.commit()
+
+
+def test_app_home_has_the_admission_target_card(app, client, aspirant):
+    tok = client.post('/api/v1/auth/login', json={'student_id': aspirant['student'], 'password': 'pass123'}).get_json()['token']
+    h = client.get('/api/v1/home', headers={'Authorization': 'Bearer ' + tok}).get_json()
+    adm = h['admission']
+    assert [c['head'] for c in adm['choices']] == ['1st choice', '2nd choice']
+    first = adm['choices'][0]
+    assert first['abbreviation'] == 'UNILAG' and first['aggregate'] == pytest.approx(70.2)
+    assert first['target'] > 75 and first['to_target'] == pytest.approx(first['aggregate'] - first['target'])
+    assert first['label'] in ('safe', 'borderline', 'risky') and first['label_text']
+    assert adm['jamb']['score'] == 280
+    # only the summary: no formula working or grades on Home
+    assert 'formula' not in first and 'olevel' not in first
+
+
+def test_app_home_has_no_admission_card_without_choices(app, client, aspirant):
+    from models import db, Student
+    with app.app_context():
+        st = db.session.get(Student, aspirant['sid'])
+        st.target_university_id = st.target_course_id = st.target2_university_id = st.target2_course_id = None
+        db.session.commit()
+    tok = client.post('/api/v1/auth/login', json={'student_id': aspirant['student'], 'password': 'pass123'}).get_json()['token']
+    assert client.get('/api/v1/home', headers={'Authorization': 'Bearer ' + tok}).get_json()['admission'] is None

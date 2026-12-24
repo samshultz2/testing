@@ -97,6 +97,7 @@ export default function HomeScreen({ navigation }: any) {
       </View>
 
       <NowCard data={data} lessons={lessons} local={local} online={online} go={go} />
+      {data?.admission ? <AdmissionCard adm={data.admission} go={go} /> : null}
 
       <AppUpdateBar school={sch} />
       {error && !data ? <ErrorBox message={error} onRetry={reload} /> : null}
@@ -157,6 +158,89 @@ export default function HomeScreen({ navigation }: any) {
       ) : null}
       {data?.term ? <Text style={{ color: C.faint, textAlign: 'center', fontSize: 12.5, marginTop: 6 }}>{data.term.full_name}</Text> : null}
     </Screen>
+  );
+}
+
+// My admission target, at a glance: each choice's aggregate against its target
+// (the cut-off plus a safety margin). The phone remembers the last aggregate it
+// showed, so a change since then (a new mock, practice) shows as up / down.
+const ADM_SEEN = 'adm_seen';
+const LABEL_TINT: Record<string, [string, string]> = { safe: ['#dcfce7', '#166534'], borderline: ['#fef3c7', '#92400e'], risky: ['#fee2e2', '#991b1b'] };
+const fmt = (x: number) => (Math.round(x * 10) / 10).toFixed(1);
+
+function AdmissionCard({ adm, go }: { adm: any; go: (s: string, p?: any) => void }) {
+  const [moved, setMoved] = useState<Record<string, { d: number; since: number }>>({});
+  const rows: any[] = adm.choices || [];
+  useEffect(() => {
+    (async () => {
+      const seen = (await vault.get<any>(ADM_SEEN)) || {};
+      const out: Record<string, { d: number; since: number }> = {};
+      for (const t of rows) {
+        if (t.aggregate == null) continue;
+        const k = `${t.abbreviation || t.university}|${t.course}`, was = seen[k];
+        if (!was) { seen[k] = { agg: t.aggregate }; continue; }
+        if (Math.abs(was.agg - t.aggregate) >= 0.05) { seen[k] = { agg: t.aggregate, prev: was.agg, since: Date.now() }; }
+        const s = seen[k];
+        if (s.prev != null && Date.now() - s.since < 14 * 864e5) out[k] = { d: s.agg - s.prev, since: s.since };
+      }
+      vault.set(ADM_SEEN, seen).catch(() => {});
+      setMoved(out);
+    })().catch(() => {});
+  }, [adm]);  // eslint-disable-line react-hooks/exhaustive-deps
+  if (!rows.length) return null;
+  const j = adm.jamb;
+  return (
+    <Pressable onPress={() => go('AdmissionTarget')} accessibilityRole="button" accessibilityLabel="My admission target"
+      style={({ pressed }) => [pressed && { opacity: 0.85 }]}>
+      <Card>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
+          <IconBox name="school" tint="indigo" size={34} />
+          <Text style={{ flex: 1, marginLeft: 10, fontFamily: F.bold, fontSize: 15, color: C.ink }}>My admission target</Text>
+          <Icon name="chevron-forward" size={18} color={C.faint} />
+        </View>
+        {rows.map((t, i) => {
+          const k = `${t.abbreviation || t.university}|${t.course}`, mv = moved[k];
+          const tint = LABEL_TINT[t.label] || null;
+          const above = t.to_target != null && t.to_target >= 0;
+          return (
+            <View key={k} style={{ paddingTop: 10, marginTop: i ? 8 : 0, borderTopWidth: i ? 1 : 0, borderTopColor: '#f1f5f9' }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Text style={{ flex: 1, color: C.muted, fontSize: 12.5 }} numberOfLines={1}>{t.head} · {t.abbreviation || t.university} {t.course}</Text>
+                {tint ? <View style={{ backgroundColor: tint[0], borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 }}>
+                  <Text style={{ color: tint[1], fontSize: 11.5, fontFamily: F.bold }}>{t.label_text}</Text></View> : null}
+              </View>
+              {t.status === 'no_jamb' ? (
+                <Text style={{ color: C.muted, marginTop: 4 }}>Sit a Mock JAMB or practise past questions to see your aggregate.</Text>
+              ) : (
+                <>
+                  <View style={{ flexDirection: 'row', alignItems: 'flex-end', marginTop: 4 }}>
+                    <Text style={{ fontFamily: F.head, fontSize: 26, color: C.ink }}>{fmt(t.aggregate)}</Text>
+                    <Text style={{ color: C.muted, marginLeft: 6, marginBottom: 4 }}>
+                      {t.target != null ? `of ${fmt(t.target)} target` : 'aggregate · no cut-off set yet'}
+                    </Text>
+                    {mv ? <Text style={{ marginLeft: 'auto', marginBottom: 4, fontFamily: F.bold, color: mv.d >= 0 ? C.good : C.bad }}>
+                      {mv.d >= 0 ? '▲' : '▼'} {fmt(Math.abs(mv.d))}</Text> : null}
+                  </View>
+                  {t.progress != null ? (
+                    <View style={{ height: 8, borderRadius: 4, backgroundColor: '#eef2f7', marginTop: 6, overflow: 'hidden' }}>
+                      <View style={{ width: `${Math.min(100, t.progress)}%`, height: 8, borderRadius: 4, backgroundColor: above ? C.good : C.brand }} />
+                    </View>
+                  ) : null}
+                  {t.to_target != null ? (
+                    <Text style={{ color: above ? C.good : C.ink, fontSize: 13, marginTop: 5, fontFamily: F.semi }}>
+                      {above ? `${fmt(t.to_target)} above your target. Keep it there.` : `${fmt(-t.to_target)} to go to reach your target.`}
+                      {mv ? <Text style={{ color: C.muted, fontFamily: F.regular }}>{`  ${mv.d >= 0 ? 'Up' : 'Down'} since ${new Date(mv.since).getDate()} ${MONTHS[new Date(mv.since).getMonth()].slice(0, 3)}.`}</Text> : null}
+                    </Text>
+                  ) : null}
+                  {!t.eligible && t.reason ? <Text style={{ color: C.warn, fontSize: 12.5, marginTop: 4 }}>{t.reason}</Text> : null}
+                </>
+              )}
+            </View>
+          );
+        })}
+        {j ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 10 }}>JAMB used: {j.score} ({j.label}{j.detail ? `: ${j.detail}` : ''})</Text> : null}
+      </Card>
+    </Pressable>
   );
 }
 

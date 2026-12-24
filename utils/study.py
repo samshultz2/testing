@@ -330,6 +330,8 @@ def serialize(qs, student, shuffle_options=True, rng=None):
                         if (not theory and q.explanation and not (novel and q.explanation_source == 'ai')) else ''),
             'explain_ai': q.explanation_source == 'ai', 'novel': novel,
             'repeat': q.repeat_count or 0,
+            # oral forms: the app offers "Listen" (the phone's own voice)
+            'oral': (q.section or '') if (q.section or '') in ORAL_KEYS else '',
         })
     return out
 

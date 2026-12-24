@@ -15,12 +15,13 @@ import { useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
 import { Button, C, CalcButton, Card, ErrorBox, Loading, P, Screen, fmtClock, Text } from '../ui';
 import { isCalcSubject } from '../calc';
+import OralListen from '../components/OralListen';
 
 type Item = {
   id: number; theory: boolean; html: string; options: [string, string][]; correct: string | null;
   answer: string; passage: { title: string; html: string } | null; image: string | null;
   explain: string; topic: string; year: string; body: string; bookmarked: boolean; subject: string;
-  note?: string; novel?: boolean; why?: string; calc?: boolean;
+  note?: string; novel?: boolean; why?: string; calc?: boolean; oral?: string;
 };
 type Mark = { picked: string | null; correct: boolean | null; key?: string; explain?: string };
 
@@ -274,6 +275,8 @@ export default function PracticeScreen({ route, navigation }: any) {
             state: reveal && !q.theory ? (L === key ? 'right' : L === mk?.picked ? 'wrong' : null) : null })),
           extra: parts.join('<br><br>'),
         }} />
+      {q.oral && !q.theory ? <OralListen kind={q.oral} html={q.html}
+        options={q.options.map(([, h], n) => ({ label: 'ABCDEFGH'.charAt(n), html: h }))} /> : null}
       {q.theory && !reveal ? (
         <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
           <P muted style={{ marginBottom: 8 }}>Work it out, then mark yourself:</P>

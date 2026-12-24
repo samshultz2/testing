@@ -265,8 +265,12 @@ def test_english_sprint_includes_grammar_and_every_oral_form(app, cleanup):
         page = c.get('/exam/mock-jamb/study/sprint').get_data(as_text=True)
         for label in ('Basic grammar', 'Vowels', 'Consonants', 'Rhymes', 'Word stress', 'Emphatic stress', 'All oral forms'):
             assert label in page, label
-        got = {i['id'] for i in _items(c.get('/exam/mock-jamb/study/sprint?section=oral_all&n=60').get_data(as_text=True))}
+        items = _items(c.get('/exam/mock-jamb/study/sprint?section=oral_all&n=60').get_data(as_text=True))
+        got = {i['id'] for i in items}
         assert got == oral
+        # each oral question says which kind it is (the app's "Listen" row); others say nothing
+        assert {i['oral'] for i in items} == {'vowels', 'consonants', 'rhymes', 'word_stress', 'emphatic_stress'}
+        assert all(not i['oral'] for i in _items(c.get('/exam/mock-jamb/study/sprint?section=basic_grammar&n=60').get_data(as_text=True)))
         got = {i['id'] for i in _items(c.get('/exam/mock-jamb/study/sprint?section=basic_grammar&n=60').get_data(as_text=True))}
         assert got == grammar
         mixed = {i['id'] for i in _items(c.get('/exam/mock-jamb/study/sprint?section=&n=60').get_data(as_text=True))}

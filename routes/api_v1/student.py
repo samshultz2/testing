@@ -153,7 +153,34 @@ def home():
         today = tt['days'][wd]
     return jsonify(student=student_payload(st), school=school_payload(),
                    term=_term_dict(term) if term else None,
-                   notices=_notices(5), today=today, now=_right_now(st))
+                   notices=_notices(5), today=today, now=_right_now(st), admission=_admission_card(st))
+
+
+def _admission_card(st):
+    """The Home "My admission target" card: for each choice on the student's
+    profile, the current aggregate, the target (cut-off + safety margin) and
+    how far apart they are, and where the JAMB score comes from. None when the
+    profile has no choice. Read-only: nothing is saved."""
+    from models import db
+    try:
+        from utils import admission_calc as ac
+        if not ac.choices(st):
+            return None
+        from utils.helpers import get_active_session
+        sess = get_active_session()
+        v = ac.student_view(st, {}, sess.id if sess else None)
+        js = v.get('jamb') or None
+        rows = []
+        for t in v['choices']:
+            rows.append({k: t.get(k) for k in ('head', 'university', 'abbreviation', 'course', 'status', 'aggregate',
+                                              'target', 'to_target', 'progress', 'label', 'label_text', 'scale',
+                                              'eligible')})
+            rows[-1]['reason'] = (t.get('reasons') or [None])[0]
+        return {'choices': rows, 'olevel_source': v.get('olevel_source'),
+                'jamb': {k: js.get(k) for k in ('score', 'source', 'label', 'detail')} if js else None}
+    except Exception:
+        db.session.rollback()
+        return None
 
 
 def _right_now(st):
