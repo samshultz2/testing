@@ -288,12 +288,19 @@ def grouped_reports(status='open', subject_id=None):
     if subject_id:
         q = q.filter(Q.subject_id == subject_id)
     groups = {}
-    for r in q.order_by(QuestionReport.created_at.desc()).limit(2000).all():
-        g = groups.setdefault(r.question_id, {'question': r.question, 'reports': [], 'reasons': {}, 'latest': r.created_at})
+    done = status != 'open'
+    order = (QuestionReport.resolved_at.desc(), QuestionReport.created_at.desc()) if done else (QuestionReport.created_at.desc(),)
+    for r in q.order_by(*order).limit(2000).all():
+        g = groups.setdefault(r.question_id, {'question': r.question, 'reports': [], 'reasons': {}, 'latest': r.created_at,
+                                              'resolved': r.resolved_at})
         g['reports'].append(r)
         g['reasons'][r.reason_label] = g['reasons'].get(r.reason_label, 0) + 1
-    return sorted(groups.values(), key=lambda g: (-len(g['reports']),
-                                                  -(g['latest'].timestamp() if g['latest'] else 0)))
+        if r.resolved_at and (g['resolved'] is None or r.resolved_at > g['resolved']):
+            g['resolved'] = r.resolved_at
+    ts = lambda t: t.timestamp() if t else 0
+    if done:     # fixed / dismissed: the most recently closed first
+        return sorted(groups.values(), key=lambda g: (-ts(g['resolved']), -ts(g['latest'])))
+    return sorted(groups.values(), key=lambda g: (-len(g['reports']), -ts(g['latest'])))
 
 
 def resolve_reports(question_id, status, by=None, tell=True):

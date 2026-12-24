@@ -1839,7 +1839,7 @@ export function MockReportsScreen({ navigation, route }: any) {
           {banner}
           <Seg value={d.status} onChange={(v) => p.go({ status: v === 'open' ? '' : v, subject_id: '', page: '' })}
             options={[{ value: 'open', label: 'Waiting', count: nopen }, { value: 'fixed', label: 'Fixed', count: d.counts?.fixed || 0 }, { value: 'dismissed', label: 'Dismissed', count: d.counts?.dismissed || 0 }]} />
-          {(d.subject_counts || []).length > 1 ? <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v, page: '' })} items={[{ value: '', label: 'All subjects' }, ...d.subject_counts.map(([id, name, n]: any) => ({ value: id, label: name, count: n }))]} /> : null}
+          {(d.subject_counts || []).length > 0 ? <Chips value={d.subject_id ?? ''} onChange={(v) => p.go({ subject_id: v, page: '' })} items={[{ value: '', label: 'All subjects' }, ...d.subject_counts.map(([id, name, n]: any) => ({ value: id, label: name, count: n }))]} /> : null}
           {(() => {
             const pickIds: number[] = d.ai_pick_ids || Object.keys(d.ai_picks || {}).map(Number);
             if (!(edit && open && (pickIds.length || bulk))) return null;
@@ -1911,6 +1911,11 @@ export function MockReportsScreen({ navigation, route }: any) {
                     <Icon name="sparkles" size={16} color={tfg(C.brand)} style={{ marginRight: 8 }} />
                     <Text style={{ flex: 1, color: C.ink }}>The AI's answer is <Text style={{ fontWeight: '800' }}>{pick}</Text>{opts(q).find((o) => o.L === pick) ? <Text style={{ color: C.slate }}>{` (${plain(opts(q).find((o) => o.L === pick)!.html).slice(0, 60)})`}</Text> : null}; the key says <Text style={{ fontWeight: '800' }}>{(q.correct_option || '?').toUpperCase()}</Text>.</Text>
                   </View>
+                ) : null}
+                {!open && (g.resolved || g.reports?.[0]?.resolved_at) ? (
+                  <Text style={{ color: d.status === 'fixed' ? C.good : C.muted, fontWeight: '700', fontSize: 12.5, marginTop: 8 }}>
+                    {d.status === 'fixed' ? 'Fixed' : 'Dismissed'} {when(g.resolved || g.reports[0].resolved_at)}
+                  </Text>
                 ) : null}
                 {(g.reports || []).map((r: any) => (
                   <View key={r.id} style={{ flexDirection: 'row', marginTop: 10 }}>

@@ -63,7 +63,7 @@
       <a class="qr-chip {{ 'on' if status == k }}" href="{{ url_for('mock_jamb.bank_reports', status=(k if k != 'open' else none)) }}">{{ label }} <em>{{ counts.get(k, 0) }}</em></a>
       {% endfor %}
     </div>
-    {% if subject_counts|length > 1 %}
+    {% if subject_counts %}
     <div class="qr-chips" role="navigation" aria-label="Subject">
       <a class="qr-chip {{ 'on' if not subject_id }}" href="{{ url_for('mock_jamb.bank_reports', status=(status if status != 'open' else none)) }}">All subjects</a>
       {% for sid, name, n in subject_counts %}<a class="qr-chip {{ 'on' if sid == subject_id }}" href="{{ url_for('mock_jamb.bank_reports', status=(status if status != 'open' else none), subject_id=sid) }}">{{ name }} <em>{{ n }}</em></a>{% endfor %}
@@ -92,6 +92,7 @@
       <div>
         <div class="qr-meta"><span>{{ subject_names.get(q.subject_id, '') }}</span>{% if q.exam_body %}<span>{{ q.exam_body }}{% if q.exam_year %} {{ q.exam_year }}{% endif %}</span>{% endif %}{% if q.topic %}<span>{{ q.topic }}</span>{% endif %}<span>#{{ q.id }}</span></div>
         {% if q.passage %}<details><summary style="cursor:pointer;font-weight:650;font-size:.85rem">{{ q.passage.title or 'Passage' }}</summary><div class="qr-q" style="margin:.4rem 0">{{ q.passage.body | question_html }}</div></details>{% endif %}
+        {% if status != 'open' and g.resolved %}<div class="qr-done" style="font-size:.8rem;font-weight:650;color:{{ 'var(--success,#059669)' if status == 'fixed' else 'var(--text-secondary,#64748b)' }};margin:.15rem 0 .35rem"><i class="fas {{ 'fa-circle-check' if status == 'fixed' else 'fa-ban' }}" aria-hidden="true"></i> {{ 'Fixed' if status == 'fixed' else 'Dismissed' }} {{ g.resolved.strftime('%d %b %Y, %H:%M') }}</div>{% endif %}
         <div class="qr-q">{{ q.question_text | question_html }}</div>
         {% if q.image_url %}<img class="qr-img" src="{{ q.image_url }}" alt="Question figure" loading="lazy" referrerpolicy="no-referrer">{% endif %}
         {% if q.question_type != 'theory' %}<div class="qr-opts">{% for opt, val in q.options %}{% if val %}<div class="{{ 'key' if (q.correct_option or '')|upper == opt }}{{ ' aipick' if ai_picks.get(q.id) == opt }}"{% if ai_picks.get(q.id) == opt %} title="The AI's answer"{% endif %}><b>{{ opt }}</b><span>{{ val | question_html }}</span></div>{% endif %}{% endfor %}</div>{% endif %}
