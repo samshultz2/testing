@@ -156,8 +156,8 @@ SEEN_DAYS = 60
 def student_messages(token, items, tok_id=None):
     """Expo messages for these new items (at most two, then "N more")."""
     show = items if len(items) <= 3 else items[:2] + [
-        {'title': '%d more updates from school' % (len(items) - 2), 'body': 'Open the app to see them.',
-         'screen': 'Home', 'params': {}, '_keys': [x.get('key') for x in items[2:]]}]
+        {'title': '%d more updates from school' % (len(items) - 2), 'body': 'Tap to see them all.',
+         'screen': 'Updates', 'params': {}, '_keys': [x.get('key') for x in items[2:]]}]
     out = []
     for x in show:
         params = x.get('params') or {}

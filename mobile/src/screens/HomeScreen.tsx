@@ -9,6 +9,7 @@ import AppUpdateBar from '../components/AppUpdateBar';
 import { vault } from '../offline/vault';
 import { aheadDays, doneToday, streak } from '../offline/study';
 import { useOnline, useStudyStatus } from './OfflineStudyScreen';
+import { unreadUpdates } from './UpdatesScreen';
 import {
   Avatar, C, Card, Empty, ErrorBox, F, Group, Icon, IconBox, IconName, Loading, Row, Screen, Section, Text, TINT, Tint,
 } from '../ui';
@@ -50,7 +51,8 @@ export default function HomeScreen({ navigation }: any) {
   const loadLocal = React.useCallback(async () => {
     setLocal({ streak: await streak(), done: await doneToday(), ahead: await aheadDays() });
   }, []);
-  useFocusEffect(React.useCallback(() => { loadLocal(); }, [loadLocal]));
+  const [unread, setUnread] = useState(0);
+  useFocusEffect(React.useCallback(() => { loadLocal(); if (online) unreadUpdates().then(setUnread); }, [loadLocal, online]));
   useEffect(() => { loadLocal(); }, [ost?.last_ok, ost?.pending, loadLocal]);
 
   const st = data?.student || student;
@@ -78,6 +80,17 @@ export default function HomeScreen({ navigation }: any) {
           <Image source={{ uri: sch.logo_url }} style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: '#fff', marginRight: 10 }} resizeMode="contain" />
         ) : <View style={{ marginRight: 10 }}><IconBox name="school" tint="slate" size={42} /></View>}
         <Text style={{ flex: 1, fontFamily: F.head, fontSize: 17, color: C.ink }} numberOfLines={1}>{sch?.name || 'My school'}</Text>
+        <Pressable onPress={() => go('Updates')} accessibilityRole="button" hitSlop={6}
+          accessibilityLabel={unread ? `Updates, ${unread} new` : 'Updates'}
+          style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', marginRight: 8, backgroundColor: TINT.amber[0] }}>
+          <Icon name={unread ? 'notifications' : 'notifications-outline'} size={21} color={TINT.amber[1]} />
+          {unread ? (
+            <View style={{ position: 'absolute', top: -2, right: -2, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4,
+              backgroundColor: '#e11d48', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' }}>
+              <Text style={{ color: '#fff', fontSize: 10.5, fontWeight: '800' }}>{unread > 9 ? '9+' : unread}</Text>
+            </View>
+          ) : null}
+        </Pressable>
         <Pressable onPress={() => go('Me')} accessibilityLabel="Me" hitSlop={6}>
           {st?.has_photo && online ? (
             <Image source={{ uri: getBaseUrl() + '/api/v1/me/photo', headers: { Authorization: 'Bearer ' + getToken() } }}

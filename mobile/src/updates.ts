@@ -29,7 +29,7 @@ const SEEN = 'upd_seen';
 const PREF = 'upd_on';
 const PUSH = 'upd_push';
 const TABS = new Set(['Home', 'Exams', 'Study', 'Results', 'Me']);
-const STACK = new Set(['Notices', 'Offline', 'Timetable', 'Progress', 'Challenge', 'Challenges', 'Plan', 'TopicNotes', 'TopicSteps', 'PaperHome']);
+const STACK = new Set(['Notices', 'Offline', 'Timetable', 'Progress', 'Challenge', 'Challenges', 'Plan', 'TopicNotes', 'TopicSteps', 'PaperHome', 'Updates']);
 
 type Item = { key: string; kind: string; title: string; body: string; screen: string; params?: any };
 
@@ -92,7 +92,7 @@ export async function checkUpdates(background = false) {
     if (!show.length) return;
     if (web || !(await updatesOn()) || !(await allowed(!background))) return;
     const list = show.length > 3
-      ? [...show.slice(0, 2), { key: 'more', kind: 'more', title: `${show.length - 2} more updates from school`, body: 'Open the app to see them.', screen: 'Home' }]
+      ? [...show.slice(0, 2), { key: 'more', kind: 'more', title: `${show.length - 2} more updates from school`, body: 'Tap to see them all.', screen: 'Updates' }]
       : show;
     for (const x of list) {
       await Notifications.scheduleNotificationAsync({
