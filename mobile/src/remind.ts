@@ -1,4 +1,9 @@
 // Study reminders made on the phone itself (no internet needed to show them).
+// On by default; the student can turn them off (Me → Study reminders), and the
+// switch is shared with the school so its study nudges stop too.
+//
+// Days take turns (the school works out the next 7): the Daily mix, the notes
+// on the student's weakest topic, and carrying on with Learn in steps.
 //
 // Once turned on, the phone sets one reminder a day for the next 7 days at the
 // time this student usually starts studying (worked out by the school from
@@ -8,11 +13,13 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { vault } from './offline/vault';
+import { api } from './api';
 import { doneToday, streak, todayIso, usualTime } from './offline/study';
 
 const web = Platform.OS === 'web';
 const PREF = 'rm_prefs';
-type Prefs = { on: boolean; chosen: string | null; size: number };
+type PlanDay = { day: string; kind: string; title: string; body: string; screen: string; params?: any };
+type Prefs = { on: boolean; chosen: string | null; size: number; plan?: PlanDay[]; fetched?: number };
 const DEFAULT_TIME = '18:00';
 
 if (!web) {
@@ -21,7 +28,7 @@ if (!web) {
   });
 }
 
-async function prefs(): Promise<Prefs> { return (await vault.get<Prefs>(PREF)) || { on: false, chosen: null, size: 0 }; }
+async function prefs(): Promise<Prefs> { return (await vault.get<Prefs>(PREF).catch(() => null)) || { on: true, chosen: null, size: 0 }; }
 
 export async function remindersOn() { return (await prefs()).on; }
 
@@ -49,8 +56,23 @@ export async function setReminders(on: boolean) {
   const p = await prefs();
   if (on && !(await allowed(true))) return false;
   await vault.set(PREF, { ...p, on });
+  api.post('/study/reminders', { on }).catch(() => {});   // the school's nudges follow this switch
   await schedule();
   return true;
+}
+
+/** Get the next 7 days' reminders and the switch from the school, then set
+ *  them on the phone. At most every 3 hours unless forced (after studying). */
+export async function refreshReminders(force = false) {
+  if (web) return;
+  const p = await prefs();
+  if (!force && p.fetched && Date.now() - p.fetched < 3 * 3600000) { await schedule(); return; }
+  try {
+    const r: any = await api.get('/study/rhythm');
+    await vault.set(PREF, { ...p, on: r?.reminders !== false,
+      chosen: r?.chosen ?? null, plan: Array.isArray(r?.plan) ? r.plan.slice(0, 7) : p.plan, fetched: Date.now() });
+  } catch { /* offline: keep what we have */ }
+  await schedule();
 }
 
 /** What the school says (time chosen on the website, Daily mix size). */
@@ -81,11 +103,16 @@ export async function schedule() {
       const at = new Date(); at.setDate(at.getDate() + k); at.setHours(h, m, 0, 0);
       if (at.getTime() <= Date.now() + 60000) continue;
       if (k === 0 && skipToday) continue;
-      const body = (p.size ? `${p.size} questions, about ${Math.max(1, Math.round(p.size * 0.75))} minutes.` : 'A few questions picked for you.')
-        + (run && k <= 1 ? ` Keep your ${run}-day streak going.` : '') + ' Works with no data.';
+      const plan = (p.plan || []).find((x) => x.day === todayIso(at));
+      const mix = !plan || plan.kind === 'mix';
+      const body = mix
+        ? (plan?.body || (p.size ? `${p.size} questions, about ${Math.max(1, Math.round(p.size * 0.75))} minutes.` : 'A few questions picked for you.'))
+          + (run && k <= 1 ? ` Keep your ${run}-day streak going.` : '') + ' Works with no data.'
+        : plan!.body;
       await Notifications.scheduleNotificationAsync({
         identifier: 'study-' + todayIso(at),
-        content: { title: 'Your Daily mix is ready', body, data: { path: '/study' } },
+        content: { title: mix ? 'Your Daily mix is ready' : plan!.title, body,
+          data: mix ? { path: '/study' } : { screen: plan!.screen, params: plan!.params || {} } },
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, channelId: 'study' } as any,
       });
     }
@@ -93,7 +120,7 @@ export async function schedule() {
 }
 
 /** After studying: today's reminder is no longer needed once the mix is done. */
-export function remindAfterStudy(_done: boolean) { schedule(); }
+export function remindAfterStudy(_done: boolean) { refreshReminders(true); }
 
 export async function clearReminders() {
   if (web) return;

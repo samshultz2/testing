@@ -169,7 +169,8 @@ export default function OfflineStudyScreen({ navigation }: any) {
       <Card>
         <Check on={info.remind} onPress={toggleRemind}
           label={`Remind me at ${prettyTime(info.time)} — ${info.time === '18:00' ? 'until we learn when you usually study' : 'when you usually study'}`} />
-        <P muted style={{ marginTop: 4 }}>No reminder on days you’ve already done your Daily mix. Works with no data.</P>
+        <P muted style={{ marginTop: 4 }}>Days take turns: your Daily mix, the notes on your weakest topic, and carrying on with Learn in steps. No reminder on days you’ve already done your Daily mix. Works with no data.</P>
+        <P muted style={{ marginTop: 4 }}>With this on, the school may also send one nudge a day at most: a practice paper left running, a streak about to break, or a “come back” after a few days away. Never after 9 pm or before 7 am.</P>
         <Button title="Send a test reminder in 1 minute" kind="ghost" icon="notifications-outline" onPress={tryReminder} style={{ marginTop: 10 }} />
       </Card>
 

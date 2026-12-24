@@ -172,4 +172,12 @@ def items_for(st):
             _add(out, 'notice-%d' % n['id'], 'notice', n['title'] or 'New notice', n['body'][:200], 'Notices')
     except Exception:
         pass
+    # At most one study nudge a day: a running paper, a streak to save, or "come back".
+    try:
+        from utils.study_nudge import nudge
+        nd = nudge(st)
+        if nd:
+            _add(out, nd['key'], 'nudge', nd['title'], nd['body'], nd['screen'])
+    except Exception:
+        pass
     return out

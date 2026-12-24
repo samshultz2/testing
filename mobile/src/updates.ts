@@ -29,7 +29,7 @@ const SEEN = 'upd_seen';
 const PREF = 'upd_on';
 const PUSH = 'upd_push';
 const TABS = new Set(['Home', 'Exams', 'Study', 'Results', 'Me']);
-const STACK = new Set(['Notices', 'Offline', 'Timetable', 'Progress', 'Challenge', 'Challenges', 'Plan']);
+const STACK = new Set(['Notices', 'Offline', 'Timetable', 'Progress', 'Challenge', 'Challenges', 'Plan', 'TopicNotes', 'TopicSteps', 'PaperHome']);
 
 type Item = { key: string; kind: string; title: string; body: string; screen: string; params?: any };
 
@@ -96,7 +96,7 @@ export async function checkUpdates(background = false) {
       : show;
     for (const x of list) {
       await Notifications.scheduleNotificationAsync({
-        content: { title: x.title, body: x.body, data: { screen: x.screen } },
+        content: { title: x.title, body: x.body, data: { screen: x.screen, params: x.params || {} } },
         trigger: Platform.OS === 'android' ? ({ channelId: 'school' } as any) : null,
       }).catch(() => {});
     }
@@ -117,9 +117,11 @@ export function startUpdates() {
       if (resp) setTimeout(() => onTap(resp.notification.request.content.data), 700);
     }).catch(() => {});
   }
-  registerPush().finally(() => checkUpdates());
+  registerPush().finally(() => { checkUpdates(); import('./remind').then((m) => m.refreshReminders()).catch(() => {}); });
   startBackground();
-  const a = AppState.addEventListener('change', (s) => { if (s === 'active') checkUpdates(); });
+  const a = AppState.addEventListener('change', (s) => {
+    if (s === 'active') { checkUpdates(); import('./remind').then((m) => m.refreshReminders()).catch(() => {}); }
+  });
   const t = setInterval(() => { if (AppState.currentState === 'active') checkUpdates(); }, 5 * 60000);
   return () => { subs.forEach((s) => s.remove()); a.remove(); clearInterval(t); };
 }
@@ -133,8 +135,8 @@ if (!web) {
         const s = await loadSaved();
         if (s.baseUrl && s.token) {
           await checkUpdates(true);
-          const { schedule } = await import('./remind');
-          await schedule();                    // keep the next week of study reminders set
+          const { refreshReminders } = await import('./remind');
+          await refreshReminders();            // keep the next week of study reminders set
         }
       } catch { /* try again next time */ }
       return BackgroundTask.BackgroundTaskResult.Success;

@@ -348,11 +348,20 @@ def study_offline_sync():
 def study_rhythm():
     """When this student usually studies, and whether today's mix is done —
     the phone sets its own reminder from this."""
-    from utils import study, study_remind
+    from utils import study, study_remind, study_nudge
     st = g.api_student
     row = study.daily(st, create=False)
     prefs = study_remind.prefs_for(st)
     return jsonify(usual=study_remind.usual_time(st), done=bool(row and row.completed_at),
                    studied_today=study_remind.studied_today(st),
                    chosen=(prefs.remind_at if prefs is not None and prefs.remind and prefs.remind_at != 'auto' else None),
-                   streak=study.daily_streak(st))
+                   streak=study.daily_streak(st), reminders=study_nudge.enabled(st),
+                   plan=study_nudge.daily_plan(st))
+
+
+@api_v1_bp.route('/study/reminders', methods=['POST'])
+@student_required
+def study_reminders_switch():
+    """The app's study reminders and nudges on or off ({on})."""
+    from utils import study_nudge
+    return jsonify(ok=True, on=study_nudge.set_enabled(g.api_student, bool(body().get('on'))))

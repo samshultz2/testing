@@ -62,7 +62,7 @@ export default function MeScreen({ navigation }: any) {
           sub="Results released, new tests, study work and notices. Tap to turn them off or on." onPress={flipNews} />
         <Row icon="paper-plane-outline" tint="green" title={testing ? 'Testing…' : 'Test notifications'}
           sub="Sends one from the school to this phone and says what went wrong, if anything" onPress={runTest} />
-        <Row icon="alarm-outline" tint="indigo" title="Study reminders" sub="Daily mix reminder and a test reminder" onPress={() => navigation.navigate('Offline')} />
+        <Row icon="alarm-outline" tint="indigo" title="Study reminders" sub="Daily mix, weak-topic notes, Learn in steps and streak nudges" onPress={() => navigation.navigate('Offline')} />
       </Group>
       <Section title="Privacy" />
       <PinSettingsCard on={pinOn} onChange={setPinOn} />

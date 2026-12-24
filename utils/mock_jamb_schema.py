@@ -105,6 +105,10 @@ def ensure_mock_jamb_schema():
     if mp is not None and 'section' not in mp:
         stmts.append('ALTER TABLE mock_jamb_passages ADD COLUMN section VARCHAR(40)')
 
+    sp = _cols(insp, 'study_prefs')
+    if sp is not None and 'nudges' not in sp:
+        stmts.append('ALTER TABLE study_prefs ADD COLUMN nudges BOOLEAN DEFAULT TRUE')
+
     if stmts:
         try:
             with engine.begin() as conn:

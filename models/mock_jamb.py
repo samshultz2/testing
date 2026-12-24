@@ -720,6 +720,7 @@ class StudyPrefs(db.Model):
     remind = db.Column(db.Boolean, default=False)
     remind_at = db.Column(db.String(5), default='18:00')    # HH:MM, school time
     last_reminded_on = db.Column(db.Date)
+    nudges = db.Column(db.Boolean, default=True)              # app study reminders and nudges
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
 
 

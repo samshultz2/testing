@@ -10,6 +10,10 @@ from tests.test_study_more import four  # noqa: F401  (fixture)
 def test_study_friends_end_to_end(app, client, four, pair):
     c, _sids, _stid = four
     sids, stid, mid, oid = pair
+    from models import SchoolSettings
+    from utils.study import SETTING_CHALLENGES
+    with app.app_context():       # an earlier test may have saved the settings with challenges off
+        SchoolSettings.set(SETTING_CHALLENGES, True, 'boolean')
     try:
         t_me, t_mate = _tok(app, client, stid), _tok(app, client, mid)
         r = client.get('/api/v1/study/friends', headers=_h(t_me)).get_json()
