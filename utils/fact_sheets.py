@@ -91,7 +91,8 @@ SHEETS['physics'] = r"""
 - \( v = f\lambda \) · \( T = \dfrac1f \) · string \( f = \dfrac{1}{2l}\sqrt{\dfrac{T}{m}} \) · echo: \( v = \dfrac{2d}{t} \)
 - Closed pipe fundamental \( \lambda = 4l \) · open pipe \( \lambda = 2l \)
 - Mirrors and lenses (real is positive): \( \dfrac1f = \dfrac1u + \dfrac1v \) · magnification \( m = \dfrac{v}{u} \) · mirror \( f = \dfrac{r}{2} \) · power of a lens \( = \dfrac1f \) (f in metres, dioptres)
-- Refractive index \( n = \dfrac{\sin i}{\sin r} = \dfrac{\text{real depth}}{\text{apparent depth}} = \dfrac{1}{\sin C} = \dfrac{c_{\text{air}}}{c_{\text{medium}}} \)
+- Refractive index \( n = \dfrac{\sin i}{\sin r} = \dfrac{1}{\sin C} \) (C = critical angle)
+- Also \( n = \dfrac{\text{real depth}}{\text{apparent depth}} = \dfrac{\text{speed in air}}{\text{speed in the medium}} \)
 
 ## Electricity and magnetism
 - \( Q = It \) · \( V = IR \) · \( P = IV = I^2R = \dfrac{V^2}{R} \) · energy \( E = Pt \) (1 kWh = 3.6 × 10⁶ J)
@@ -111,7 +112,9 @@ SHEETS['physics'] = r"""
 
 SHEETS['chemistry'] = r"""
 ## The mole
-- \( n = \dfrac{\text{mass}}{\text{molar mass}} = \dfrac{\text{volume of gas (dm}^3\text{)}}{22.4} = \dfrac{\text{particles}}{6.02 \times 10^{23}} \) (gas volume at s.t.p.)
+- Moles \( n = \dfrac{\text{mass}}{\text{molar mass}} \)
+- Moles of gas at s.t.p. \( = \dfrac{\text{volume in dm}^3}{22.4} \)
+- Moles \( = \dfrac{\text{particles}}{6.02 \times 10^{23}} \) (Avogadro's number)
 - Concentration (mol dm⁻³) \( = \dfrac{n}{V\ (\text{dm}^3)} \) · g dm⁻³ = mol dm⁻³ × molar mass · dilution \( C_1V_1 = C_2V_2 \)
 - Titration \( \dfrac{C_AV_A}{C_BV_B} = \dfrac{n_A}{n_B} \) (mole ratio from the equation)
 - % of an element \( = \dfrac{\text{mass of element in formula}}{\text{molar mass}} \times 100 \) · % yield \( = \dfrac{\text{actual}}{\text{theoretical}} \times 100 \)

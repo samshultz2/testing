@@ -971,7 +971,7 @@ export function BadgesScreen() {
             <Text style={{ flex: 1, fontWeight: '800', fontSize: 16, color: C.ink }}>{f.title}</Text>
             <Text style={{ color: C.slate }}>{f.earned}/{f.tiers.length}</Text>
           </View>
-          <Text style={{ color: C.slate, marginBottom: 8 }}>{f.count} {f.what}</Text>
+          <Text style={{ color: C.slate, marginBottom: 8 }}>{f.what.charAt(0).toUpperCase() + f.what.slice(1)}: {f.count}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
             {f.tiers.map((t: any) => (
               <View key={t.key} accessibilityLabel={`${t.name}: ${t.tier}${t.earned ? ', earned' : ', not yet'}`}
@@ -1037,7 +1037,7 @@ export function FriendsScreen() {
               act(f.id, () => api.post(`/study/friends/${f.id}/remove`, {}));
           }} />
         ))}
-        {!data.friends.length ? <P>No study friends yet — ask a classmate below.</P> : null}
+        {!data.friends.length ? <P>{data.classmates.length ? 'No study friends yet — ask a classmate below.' : 'No study friends yet.'}</P> : null}
       </Card>
       {data.outgoing.length ? (
         <>

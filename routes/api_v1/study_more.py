@@ -579,6 +579,9 @@ def study_badges():
 @student_required
 def study_sheet(subject_id):
     """A subject's formula / fact sheet (HTML for the app's WebView)."""
+    _off = jamb_only(subject_id)
+    if _off is not None:
+        return _off
     from models import db, Subject
     from utils import fact_sheets
     subject = db.session.get(Subject, subject_id)

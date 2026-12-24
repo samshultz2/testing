@@ -37,7 +37,9 @@ UTILITY = {'fa-spin', 'fa-pulse', 'fa-fw', 'fa-lg', 'fa-xs', 'fa-sm', 'fa-xl', '
            'fa-inverse', 'fa-ul', 'fa-li', 'fa-border', 'fa-portal', 'fa-pull-left', 'fa-pull-right', 'fa-2xs', 'fa-2xl'}
 
 # Icon names the pages build at render time (flash messages: "fa-{{ icon }}").
-EXTRA = {'fa-circle-exclamation', 'fa-circle-check', 'fa-triangle-exclamation', 'fa-circle-info'}
+EXTRA = {'fa-circle-exclamation', 'fa-circle-check', 'fa-triangle-exclamation', 'fa-circle-info',
+         # study badges (utils/badges.py FAMILIES: "fa-{{ f.icon }}")
+         'fa-pen', 'fa-fire', 'fa-bolt', 'fa-file-lines', 'fa-trophy', 'fa-star', 'fa-handshake'}
 # Python modules whose data feeds icon names into these pages.
 PY_SOURCES = ('routes/cbt.py', 'routes/mock_jamb.py', 'utils/study.py', 'utils/study_coach.py',
               'utils/student_activity.py', 'utils/student_presence.py', 'utils/mock_jamb_sitting.py')

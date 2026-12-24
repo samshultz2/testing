@@ -5657,6 +5657,10 @@ def study_sheet(subject_id):
         from utils import fact_sheets
         student = _study_student()
         subject = db.get_or_404(Subject, subject_id)
+        from utils.study import subject_allowed as _sub_ok
+        if not _sub_ok(student, subject_id):
+            flash('Until JAMB is over, the study area keeps to your four JAMB subjects.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
         html = fact_sheets.sheet_html(subject_id)
         if not html:
             flash('There is no formula sheet for %s yet.' % subject.name, 'info')

@@ -28,7 +28,7 @@
 {% for f in b.families %}
 <section class="sa-card bg-fam">
   <h2><i class="fas {{ f.icon }}" aria-hidden="true"></i> {{ f.title }} <span class="p-muted" style="font-weight:500;font-size:.8rem;margin-left:auto">{{ f.earned }}/{{ f.tiers|length }}</span></h2>
-  <p class="w">{{ f.count }} {{ f.what }}</p>
+  <p class="w">{{ f.what[:1]|upper }}{{ f.what[1:] }}: <b>{{ f.count }}</b></p>
   <div class="bg-row">
     {% for t in f.tiers %}
     <div class="bg{{ ' on' if t.earned }}" title="{{ t.name }}: {{ t.tier }} {{ f.what }}{% if t.on %} · earned {{ t.on }}{% endif %}">

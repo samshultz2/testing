@@ -44,7 +44,7 @@
   {% endmacro %}
   {{ card(v.me, true) }}
   {% for f in v.friends %}{{ card(f) }}{% endfor %}
-  {% if not v.friends %}<p class="p-muted" style="margin:.6rem 0 0">No study friends yet — ask a classmate below.</p>{% endif %}
+  {% if not v.friends %}<p class="p-muted" style="margin:.6rem 0 0">No study friends yet{% if v.classmates %} — ask a classmate below{% elif not v.outgoing %} — none of your classmates are on here yet{% endif %}.</p>{% endif %}
 </section>
 
 {% if v.outgoing %}
