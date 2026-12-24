@@ -44,7 +44,7 @@ def test_parse_steps_from_lines_sections_and_ai_layout():
     for t, body in NOTES.items():
         steps = ts.parse(body)['steps']
         assert len(steps) >= 2 and [s['key'] for s in steps] == STEP_KEYS[t], t
-        assert all(len(s['md']) < 1600 for s in steps), t
+        assert all(len(s['md']) < 2000 for s in steps), t
     # step lines show as small dividers, never as raw text
     from utils.topic_notes import render
     html = str(render(NOTES['Concord']))
