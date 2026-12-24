@@ -5,6 +5,7 @@ Full management of mock JAMB exams with analytics and insights
 from flask import (Blueprint, request, redirect, url_for, flash, jsonify, Response, abort,
                    render_template, current_app, make_response, session)
 from sqlalchemy.exc import IntegrityError
+from markupsafe import Markup
 from utils.helpers import get_active_term, get_active_session
 from utils.exam_results_doc import SCORE_COLS
 from datetime import datetime, timedelta
@@ -4799,7 +4800,9 @@ def study_subject(subject_id):
         if not study.usable(subject_id).first():
             flash('There are no past questions for this subject yet.', 'info')
             return redirect(url_for('mock_jamb_portal.study_home'))
+        from utils import fact_sheets as _fs
         return render_template('mock_jamb/study_subject.html', student=student, subject=subject,
+                               has_sheet=_fs.has_sheet(subject_id),
                                due=len(study.due_ids(student, subject_id)),
                                topics=study.topic_stats(student, subject_id),
                                opts=study.filter_options(subject_id),
@@ -5610,6 +5613,37 @@ def _is_calc_subject(name):
     return bool(name) and is_calculation_subject(name)
 
 
+@mock_jamb_portal_bp.app_template_global('study_sheet_for')
+def _study_sheet_for(items):
+    """Templates: the formula / fact sheet for a session whose questions are
+    all from one subject, as {'subject_id', 'html'}; else None."""
+    sids = {it.get('subject_id') for it in (items or []) if isinstance(it, dict)}
+    if len(sids) != 1 or None in sids:
+        return None
+    from utils import fact_sheets
+    sid = sids.pop()
+    html = fact_sheets.sheet_html(sid)
+    return {'subject_id': sid, 'html': Markup(html)} if html else None
+
+
+@mock_jamb_portal_bp.route('/study/<int:subject_id>/sheet')
+def study_sheet(subject_id):
+    """A subject's formula / fact sheet."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import fact_sheets
+        student = _study_student()
+        subject = db.get_or_404(Subject, subject_id)
+        html = fact_sheets.sheet_html(subject_id)
+        if not html:
+            flash('There is no formula sheet for %s yet.' % subject.name, 'info')
+            return redirect(url_for('mock_jamb_portal.study_subject', subject_id=subject_id))
+        return render_template('mock_jamb/study_sheet.html', student=student, subject=subject, html=Markup(html))
+    return _inner()
+
+
 def _study_session_page(student, items, mode, title, back_url, again_url, subject=None):
     return render_template('mock_jamb/study_session.html', student=student, subject=subject, mode=mode,
                            title=title, back_url=back_url, items=items, minutes=None, pick=mode,
@@ -6166,6 +6200,46 @@ def study_note_steps(note_id):
         left = len(ts.untagged(note.subject_id, note.topic, parsed, qs))
     return render_template('mock_jamb/study_note_steps.html', note=note, subject=db.session.get(Subject, note.subject_id),
                            parsed=parsed, groups=groups, left=left, ai=tn.ai_ready(), index_url=url_for('mock_jamb.index'))
+
+
+@mock_jamb_bp.route('/study/sheet/<int:subject_id>', methods=['GET', 'POST'])
+@login_required
+@csrf_protect
+def study_sheet_edit(subject_id):
+    """A subject's formula / fact sheet for teachers: start from the
+    ready-made one, rewrite it, hide it or go back to the ready-made one."""
+    from models import SubjectSheet
+    from utils import fact_sheets
+    from utils import topic_notes as tn
+    from flask import session as _sess
+    subject = db.get_or_404(Subject, subject_id)
+    row = SubjectSheet.query.filter_by(subject_id=subject_id).first()
+    if request.method == 'POST':
+        action = request.form.get('action', 'save')
+        if action == 'reset':
+            if row is not None:
+                db.session.delete(row)
+            flash('Back to the ready-made sheet.' if fact_sheets.ready_body(subject) else 'Sheet removed.', 'success')
+        else:
+            if row is None:
+                row = SubjectSheet(subject_id=subject_id)
+                db.session.add(row)
+            if action == 'hide':
+                row.status = 'hidden'
+                flash('Hidden — students no longer see a sheet for %s.' % subject.name, 'success')
+            else:
+                row.body = (request.form.get('body') or '').strip()
+                row.status = 'published' if row.body else 'hidden'
+                flash('Saved — students see this sheet now.' if row.body else 'Empty sheet: hidden from students.', 'success')
+            row.updated_by = _sess.get('user_id')
+        db.session.commit()
+        return redirect(url_for('mock_jamb.study_sheet_edit', subject_id=subject_id))
+    ready = fact_sheets.ready_body(subject)
+    body = (row.body if row is not None and row.body else ready) or ''
+    status = 'hidden' if (row is not None and row.status == 'hidden') or not (row.body if row is not None else ready) \
+        else ('teacher' if row is not None else 'ready')
+    return render_template('mock_jamb/study_sheet_edit.html', subject=subject, body=body, ready=bool(ready),
+                           status=status, html=tn.render(body) if body else '', index_url=url_for('mock_jamb.index'))
 
 
 @mock_jamb_portal_bp.route('/study/<int:subject_id>/steps')

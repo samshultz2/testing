@@ -146,7 +146,9 @@ def study_subject(subject_id):
         return api_error('There are no past questions for this subject yet.', 404, 'empty')
     from routes.mock_jamb import _published_note_topics, _study_bookmark_count
     from utils.question_repeats import counts_by_subject
+    from utils import fact_sheets
     return jsonify(plain({'subject': {'id': subject.id, 'name': subject.name},
+                          'sheet': fact_sheets.has_sheet(subject_id),
                           'bookmarks': _study_bookmark_count(st, subject_id),
                           'noted': sorted(_published_note_topics(subject_id)),
                           'repeats': counts_by_subject([subject_id]).get(subject_id, 0),
@@ -207,7 +209,10 @@ def study_questions(subject_id):
     if step:
         lesson = step['html'] or ''
         step = {k: step[k] for k in ('key', 'label', 'want', 'need', 'last')}
-    return jsonify(items=plain(_abs_items(items)), mode=mode, minutes=minutes,
+    from utils import fact_sheets
+    sids_ = {q.subject_id for q in qs}
+    sheet = len(sids_) == 1 and mode not in ('quiz', 'drill') and fact_sheets.has_sheet(subject_id)
+    return jsonify(items=plain(_abs_items(items)), mode=mode, minutes=minutes, sheet=bool(sheet),
                    calculator=is_calculation_subject(subject.name), lesson=lesson,
                    lesson_topic=(step['label'] if step else a.get('topic')) if lesson else '', step=step)
 

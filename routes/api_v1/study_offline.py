@@ -65,8 +65,13 @@ def _subject_meta(subject_id, base):
     from utils import topic_notes as tn
     topics = tn.topic_counts(subject_id)
     notes = tn.notes_by_topic(subject_id)
+    from utils import fact_sheets
+    lessons = {t: str(tn.render(n.body)) for t, n in notes.items() if n.status == 'published' and n.body}
+    sheet = fact_sheets.sheet_html(subject_id)
+    if sheet:
+        lessons[fact_sheets.OFFLINE_KEY] = sheet          # the formula sheet rides along with the lessons
     return {'topics': [t for t, _n in topics],
-            'lessons': {t: str(tn.render(n.body)) for t, n in notes.items() if n.status == 'published' and n.body},
+            'lessons': lessons,
             'years': sorted({y for (y,) in base.with_entities(Q.exam_year).distinct().all() if y}, reverse=True)}
 
 

@@ -52,7 +52,8 @@ export default function PracticeScreen({ route, navigation }: any) {
       const list = await buildSet(local.sid, local.set, local);
       if (!list.length) throw new Error(local.set === 'mistakes' ? 'No mistakes to go over — well done.' : 'No questions on this phone for that choice.');
       const lesson = local.topic ? await lessonFor(local.sid, local.topic) : '';
-      return { items: list, local: true, minutes: local.minutes, lesson, lesson_topic: local.topic };
+      const sheet_html = local.quiz ? '' : await lessonFor(local.sid, '__sheet__');
+      return { items: list, local: true, minutes: local.minutes, lesson, lesson_topic: local.topic, sheet_html };
     }
     if (daily) {
       const saved = async () => {
@@ -83,6 +84,12 @@ export default function PracticeScreen({ route, navigation }: any) {
   const [pal, setPal] = useState(false);
   const [tools, setTools] = useState(false);
   const [lessonOpen, setLessonOpen] = useState(false);
+  const [sheetHtml, setSheetHtml] = useState('');
+  const openSheet = async () => {
+    if (sheetHtml || data?.sheet_html) { setSheetHtml(sheetHtml || data.sheet_html); return; }
+    try { setSheetHtml((await api.get(`/study/subjects/${subjectId}/sheet`)).html); }
+    catch { const saved = subjectId ? await lessonFor(subjectId, '__sheet__') : ''; if (saved) setSheetHtml(saved); }
+  };
   const [marked, setMarked] = useState<Record<number, boolean>>({});
   const [notes, setNotes] = useState<Record<number, string>>({});
   const [why, setWhy] = useState<Record<number, string>>({});
@@ -355,6 +362,7 @@ export default function PracticeScreen({ route, navigation }: any) {
         {!offline ? <Button title="" label={isBookmarked ? 'Remove bookmark' : 'Bookmark'} icon={isBookmarked ? 'star' : 'star-outline'} kind="ghost" onPress={bookmark} style={{ width: 52 }} /> : null}
         {!legacy ? <Button title="" label={offline ? 'Report a problem' : 'Note or report'} icon={offline ? 'flag-outline' : 'create-outline'} kind="ghost" onPress={() => setTools(true)} style={{ width: 52 }} /> : null}
         {data?.lesson ? <Button title="" label={`Notes on ${data.lesson_topic}`} icon="book-outline" kind="ghost" onPress={() => setLessonOpen(true)} style={{ width: 52 }} /> : null}
+        {(data?.sheet || data?.sheet_html) && !quiz ? <Button title="" label="Formula sheet" icon="calculator-outline" kind="ghost" onPress={openSheet} style={{ width: 52 }} /> : null}
         {quiz && !handedIn ? <Button title="…" kind="ghost" onPress={() => setPal(true)} style={{ width: 52 }} /> : null}
         {i < items.length - 1
           ? <Button title="Next" iconRight="chevron-forward" onPress={() => goto(i + 1)} style={{ flex: 1 }} />
@@ -375,6 +383,7 @@ export default function PracticeScreen({ route, navigation }: any) {
         answered={(k) => !!picks[items[k].id]} />
       {data?.lesson ? <LessonSheet visible={lessonOpen} onClose={() => setLessonOpen(false)} topic={data.lesson_topic}
         html={data.lesson} base={baseUrl} local={offline} /> : null}
+      <LessonSheet visible={!!sheetHtml} onClose={() => setSheetHtml('')} topic="Formula sheet" html={sheetHtml} base={baseUrl} local={offline} />
       <QuestionTools visible={tools} onClose={() => setTools(false)} qid={q.id} note={note} reasons={reasons} local={offline}
         onNote={(t) => setNotes((n) => ({ ...n, [q.id]: t }))} />
     </View>

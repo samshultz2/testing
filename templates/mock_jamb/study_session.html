@@ -8,6 +8,8 @@
   <a class="back" href="{{ back_url }}" aria-label="Back"><i class="fas fa-xmark"></i></a>
   <div class="ttl"><b>{{ title }}</b><small>{{ {'quiz': 'Timed quiz', 'daily': daily_row.day.strftime('%a %d %b') if daily_row else 'Today', 'fix': 'Put it right', 'sprint': 'Quick-fire', 'drill': 'Timed drill · JAMB pace', 'work': 'Set by your teacher' ~ ((' · due ' ~ work.due_date.strftime('%a %d %b')) if work and work.due_date else '')}.get(mode, 'Practice') }} · <span id="sxCount"></span></small></div>
   {% if lesson %}<button type="button" class="jc-tg sx-notes-tg" id="sxNotesTg" aria-label="Notes on {{ lesson_topic }}" aria-controls="sxNotes" aria-expanded="false" title="Notes"><i class="fas fa-book-open" aria-hidden="true"></i></button>{% endif %}
+  {% set fsheet = study_sheet_for(items) if mode not in ('quiz', 'drill') else None %}
+  {% if fsheet %}<button type="button" class="jc-tg sx-notes-tg" id="sxSheetTg" aria-label="Formula sheet" aria-controls="sxSheet" aria-expanded="false" title="Formula sheet"><i class="fas fa-square-root-variable" aria-hidden="true"></i></button>{% endif %}
   {% if ns.calc %}{{ calc_toggle() }}{% endif %}
   {% if mode == 'quiz' %}<span class="sx-pill" id="sxTimer" aria-live="off"><i class="fas fa-clock" aria-hidden="true"></i> <span>--:--</span></span>
   {% elif mode == 'drill' %}<span class="sx-pill" id="sxPace" aria-live="off" title="Time on this question"><i class="fas fa-stopwatch" aria-hidden="true"></i> <span>0s / 40s</span></span>
@@ -57,6 +59,39 @@
   x.addEventListener('click',function(){show(false);});
   box.addEventListener('click',function(e){if(e.target===box)show(false);});
   // capture phase: Escape closes the notes and never reaches the question keys
+  document.addEventListener('keydown',function(e){if(!box.hidden){if(e.key==='Escape')show(false);e.stopPropagation();}},true);
+})();
+</script>
+{% endif %}
+{% if fsheet %}
+<style>
+.sx-notes-tg{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;color:#334155;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;margin-right:.4rem}
+.sx-notes-tg[aria-expanded=true]{background:#eef2ff;border-color:#a5b4fc;color:#3730a3}
+.sx-sheet{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center}
+.sx-sheet[hidden]{display:none}
+.sx-sheet .pn{background:#fff;width:100%;max-width:680px;max-height:85vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 30px rgba(15,23,42,.18)}
+.sx-sheet .hd{display:flex;align-items:center;gap:.5rem;padding:.85rem 1rem;border-bottom:1px solid #eef2f7}
+.sx-sheet .hd b{flex:1}.sx-sheet .hd button{border:0;background:#f1f5f9;border-radius:10px;width:36px;height:36px;cursor:pointer}
+.sx-sheet .bd{overflow:auto;padding:1rem 1.1rem 1.4rem;font-size:.95rem;line-height:1.65}
+.sx-sheet .bd h3{font-size:1rem;margin:1rem 0 .35rem;border-bottom:2px solid #eef2ff;padding-bottom:.25rem}.sx-sheet .bd h3:first-child{margin-top:0}
+.sx-sheet .bd ul{padding-left:1.2rem;margin:.3rem 0}.sx-sheet .bd li{margin:.3rem 0}
+.sx-sheet mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
+<div class="sx-sheet" id="sxSheet" role="dialog" aria-modal="true" aria-labelledby="sxSheetH" hidden>
+  <div class="pn">
+    <div class="hd"><i class="fas fa-square-root-variable" style="color:#4f46e5" aria-hidden="true"></i><b id="sxSheetH">Formula sheet</b>
+      <button type="button" id="sxSheetX" aria-label="Close formula sheet"><i class="fas fa-xmark" aria-hidden="true"></i></button></div>
+    <div class="bd">{{ fsheet.html }}</div>
+  </div>
+</div>
+<script nonce="{{ csp_nonce }}">
+(function(){
+  var tg=document.getElementById('sxSheetTg'),box=document.getElementById('sxSheet'),x=document.getElementById('sxSheetX'),done=false;
+  function show(on){box.hidden=!on;tg.setAttribute('aria-expanded',on?'true':'false');
+    if(on){x.focus();if(!done&&window.MathJax&&MathJax.typesetPromise){done=true;try{MathJax.typesetPromise([box]);}catch(e){}}}else tg.focus();}
+  tg.addEventListener('click',function(){show(box.hidden);});
+  x.addEventListener('click',function(){show(false);});
+  box.addEventListener('click',function(e){if(e.target===box)show(false);});
   document.addEventListener('keydown',function(e){if(!box.hidden){if(e.key==='Escape')show(false);e.stopPropagation();}},true);
 })();
 </script>

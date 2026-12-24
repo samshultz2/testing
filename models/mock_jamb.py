@@ -644,6 +644,19 @@ class StudyPaper(db.Model):
     scores = db.Column(db.Text)                   # JSON [{subject_id, name, score, correct, total}]
 
 
+class SubjectSheet(db.Model):
+    """A teacher's formula / fact sheet for a subject (replaces the ready-made
+    one in utils/fact_sheets.py). status 'hidden' = no sheet for students."""
+    __tablename__ = 'subject_sheets'
+
+    id = db.Column(db.Integer, primary_key=True)
+    subject_id = db.Column(db.Integer, db.ForeignKey('subjects.id', ondelete='CASCADE'), nullable=False, unique=True)
+    body = db.Column(db.Text, nullable=False, default='')
+    status = db.Column(db.String(12), nullable=False, default='published')    # published / hidden
+    updated_by = db.Column(db.Integer)
+    updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
+
+
 class StudyPaperTime(db.Model):
     """Seconds a student spent on each question of a practice paper, for the
     "where your time went" report. One row per paper; ``data`` is JSON

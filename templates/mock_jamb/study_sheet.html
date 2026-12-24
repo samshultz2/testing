@@ -1,0 +1,25 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}{{ subject.name }} formula sheet · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.portal-wrap{max-width:860px}
+.fs{font-size:1rem;line-height:1.7;color:#1e293b}
+.fs h3{font-family:'Space Grotesk',sans-serif;font-size:1.08rem;margin:1.2rem 0 .4rem;color:#0f172a;padding-bottom:.3rem;border-bottom:2px solid #eef2ff}
+.fs h3:first-child{margin-top:0}
+.fs ul{padding-left:1.2rem;margin:.3rem 0 .6rem}.fs li{margin:.35rem 0}
+.fs mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media print{.sa-bar a,.fs-acts{display:none}}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_subject', subject_id=subject.id) }}" class="ic-btn" aria-label="Back to {{ subject.name }}"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>{{ subject.name }} formula sheet</h1><p>The formulas and facts JAMB questions keep using</p></div>
+</header>
+<section class="sa-card fs">{{ html }}</section>
+<div class="fs-acts" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+  <a class="p-btn" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice') }}"><i class="fas fa-play" aria-hidden="true"></i> Practise {{ subject.name }}</a>
+  <button type="button" class="p-btn ghost" data-print><i class="fas fa-print" aria-hidden="true"></i> Print</button>
+</div>
+{% endblock %}
+{% block scripts %}{% include "mock_jamb/_mathjax.html" %}{% include "mock_jamb/_study_sw.html" %}
+<script nonce="{{ csp_nonce }}">document.querySelector('[data-print]').addEventListener('click', function () { window.print(); });</script>
+{% endblock %}

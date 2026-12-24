@@ -63,6 +63,13 @@
   </div>
 </div>
 
+{% if has_sheet %}
+<a class="ss-rep" href="{{ url_for('mock_jamb_portal.study_sheet', subject_id=subject.id) }}">
+  <span class="ic" aria-hidden="true" style="background:#e0e7ff;color:#4338ca"><i class="fas fa-square-root-variable"></i></span>
+  <span class="tx"><b>Formula sheet</b><small>The formulas and facts {{ subject.name }} questions keep using, on one page</small></span>
+  <i class="fas fa-chevron-right" aria-hidden="true"></i>
+</a>
+{% endif %}
 {% if repeats %}
 <a class="ss-rep" href="{{ url_for('mock_jamb_portal.study_repeats', subject_id=subject.id) }}">
   <span class="ic" aria-hidden="true"><i class="fas fa-repeat"></i></span>

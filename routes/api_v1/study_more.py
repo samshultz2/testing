@@ -558,6 +558,21 @@ def study_plan_rebuild():
     return jsonify(_plan_json(g.api_student))
 
 
+@api_v1_bp.route('/study/subjects/<int:subject_id>/sheet')
+@student_required
+def study_sheet(subject_id):
+    """A subject's formula / fact sheet (HTML for the app's WebView)."""
+    from models import db, Subject
+    from utils import fact_sheets
+    subject = db.session.get(Subject, subject_id)
+    if subject is None:
+        return api_error('Subject not found.', 404, 'none')
+    html = fact_sheets.sheet_html(subject_id)
+    if not html:
+        return api_error('There is no formula sheet for this subject yet.', 404, 'none')
+    return jsonify(subject={'id': subject.id, 'name': subject.name}, html=html)
+
+
 # ---- practice papers (a full timed JAMB-style paper on your own) ---------------
 def _own_paper(paper_id):
     from models import db, StudyPaper

@@ -18,7 +18,7 @@ import { NOVEL_MARKS_JS } from '../components/novelMarksJs';
 import { flushMarks, marksWithPending, removeMark, saveMark } from '../offline/novelMarks';
 import { useLoad } from '../useLoad';
 import { isKept, keepAll, keptGet } from '../offline/kept';
-import { notesFromPack, subjectList } from '../offline/study';
+import { lessonFor, notesFromPack, subjectList } from '../offline/study';
 import { Button, C, Card, ErrorBox, Field, H1, H2, Icon, Loading, P, Pill, Row, Screen, Text } from '../ui';
 
 export function Chips({ items, value, onChange }: { items: [string, string][]; value: string; onChange: (v: string) => void }) {
@@ -929,4 +929,23 @@ export function SprintScreen({ navigation }: any) {
 
 function esc(t: any) {
   return String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[c]);
+}
+
+/** A subject's formula / fact sheet: from the school, else the copy saved on the phone. */
+export function SheetScreen({ route }: any) {
+  const { baseUrl } = useAuth();
+  const { subjectId } = route.params;
+  const { data, error, loading, reload } = useLoad(async () => {
+    try {
+      const r = await api.get(`/study/subjects/${subjectId}/sheet`);
+      return { html: r.html as string, local: false };
+    } catch (e: any) {
+      const saved = await lessonFor(subjectId, '__sheet__');
+      if (saved) return { html: saved, local: true };
+      throw e;
+    }
+  }, [subjectId]);
+  if (loading && !data) return <Loading page />;
+  if (error || !data) return <Screen><ErrorBox message={error || 'No formula sheet.'} onRetry={reload} /></Screen>;
+  return <WebDoc base={baseUrl} local={data.local} body={`<div class="passage" style="font-size:16px">${data.html}</div>`} />;
 }

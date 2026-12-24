@@ -10,7 +10,7 @@ import { deletePack, listPacks, Pack, pendingCount, syncAnswers } from '../offli
 import { isOnline, onNet } from '../offline/net';
 import {
   aheadDays, doneToday, downloadSubject, onStudyStatus, removeSubject, updateSubject, spaceUsed, stats, streak, StudyStatus,
-  subjectList, SubjectStats, syncStudy,
+  lessonFor, subjectList, SubjectStats, syncStudy,
 } from '../offline/study';
 import { prettyTime, remindersOn, remindTime, schedule, setReminders, testReminder } from '../remind';
 import {
@@ -223,7 +223,9 @@ export function OfflineSubjectScreen({ route, navigation }: any) {
       await load();
     } catch (e: any) { setNote(e?.message || 'Could not update.'); } finally { setBusy(''); }
   };
+  const [hasSheet, setHasSheet] = useState(false);
   const load = useCallback(async () => {
+    setHasSheet(!!(await lessonFor(sid, '__sheet__')));
     setS(await stats(sid));
     setMeta((await subjectList()).find((x) => x.id === sid) || null);
   }, [sid]);
@@ -244,6 +246,7 @@ export function OfflineSubjectScreen({ route, navigation }: any) {
         <Tile icon="timer" tint="rose" title="Timed paper" sub="40 questions in 30 minutes" onPress={() => go('mixed', { n: 40, minutes: 30, quiz: true }, name + ' · timed')} />
         <Tile icon="refresh" tint="amber" title="My mistakes" sub="Ones you got wrong here" onPress={() => go('mistakes', {}, name + ' · mistakes')} />
         <Tile icon="albums" tint="violet" title="Flash cards" sub="Missed ones first" onPress={() => navigation.navigate('Cards', { local: sid, title: name })} />
+        {hasSheet ? <Tile icon="calculator" tint="cyan" title="Formula sheet" sub="Formulas and facts on one page" onPress={() => navigation.navigate('Sheet', { subjectId: sid, name })} /> : null}
       </Grid>
 
       {s.weak.length ? (

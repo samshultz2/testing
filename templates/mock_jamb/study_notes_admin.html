@@ -37,6 +37,7 @@
       {% for s in subjects %}<option value="{{ s.id }}" {{ 'selected' if subject and s.id == subject.id }}>{{ s.name }}</option>{% endfor %}
     </select>
     <noscript><button class="rs-btn">Show</button></noscript>
+    {% if subject %}<a class="rs-btn ghost" href="{{ url_for('mock_jamb.study_sheet_edit', subject_id=subject.id) }}"><i class="fas fa-square-root-variable" aria-hidden="true"></i> Formula sheet</a>{% endif %}
   </form>
   {% if subject %}
   <div class="rs-tiles bx-tiles">

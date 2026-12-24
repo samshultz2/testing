@@ -59,6 +59,12 @@ export default function StudySubjectScreen({ route, navigation }: any) {
           query: `mode=${mode}&pick=${pick}&n=${n}${topic ? '&topic=' + encodeURIComponent(topic) : ''}`,
         })} />
       </Card>
+      {data.sheet ? (
+        <Card style={{ paddingVertical: 4 }}>
+          <Row title="Formula sheet" sub={`The formulas and facts ${name} questions keep using`}
+            onPress={() => navigation.navigate('Sheet', { subjectId, name })} />
+        </Card>
+      ) : null}
       {data.repeats ? (
         <Card style={{ paddingVertical: 4 }}>
           <Row title="Often repeated questions" sub={`${data.repeats} questions JAMB asked more than once`}
