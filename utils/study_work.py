@@ -188,7 +188,88 @@ def report(student, question, reason, note=''):
         db.session.add(row)
     row.reason = reason
     row.note = (note or '').strip()[:500] or None
+    if student is not None and row.id is None:       # a new report: the staff hear about it
+        try:
+            db.session.flush()
+            tell_staff_about_report(row)
+        except Exception:
+            pass
     return row
+
+
+def staff_for_reports(subject_id):
+    """User ids who should hear about a report on a question in this subject:
+    admins, staff explicitly given the Mock JAMB question bank, and teachers
+    who teach the subject. (By default every teacher may open the bank, so
+    teachers are narrowed to their own subjects to keep the noise down.)"""
+    from models import db, User
+    from models.models.users import Teacher, TeacherSubjectAssignment
+    from utils.access_control import subsection_for_endpoint
+    mod, view_sub = subsection_for_endpoint('mock_jamb.bank_reports') or ('external_exams', 'mock_jamb_bank_view')
+    _m, edit_sub = subsection_for_endpoint('mock_jamb.bank_report_resolve') or (mod, 'mock_jamb_bank_edit')
+    out = set()
+    try:
+        teaches = {uid for (uid,) in db.session.query(Teacher.user_id)
+                   .join(TeacherSubjectAssignment, TeacherSubjectAssignment.teacher_id == Teacher.id)
+                   .filter(TeacherSubjectAssignment.subject_id == subject_id,
+                           TeacherSubjectAssignment.is_active.isnot(False)).all()}
+        for u in User.query.filter(User.is_active.is_(True)).all():
+            role = (u.role or '').lower()
+            if role in ('admin', 'super_admin'):
+                out.add(u.id)
+                continue
+            pm = {}
+            try:
+                pm = u.permission_map or {}
+            except Exception:
+                pm = {}
+            if pm:
+                # granular staff: an explicit bank grant, or the whole module and they teach it
+                if pm.get('%s.%s' % (mod, edit_sub)) or pm.get('%s.%s' % (mod, view_sub)):
+                    out.add(u.id)
+                elif pm.get(mod) and u.id in teaches:
+                    out.add(u.id)
+            elif u.id in teaches:
+                out.add(u.id)
+    except Exception:
+        db.session.rollback()
+    return sorted(out)
+
+
+def tell_staff_about_report(row):
+    """A student reported a question that had no open report yet: tell the
+    staff who look after it (bell, website push and the staff app). One
+    notification per question until it is closed, however many students
+    report it after."""
+    from models import db, QuestionReport, Subject
+    import html as _html
+    import re as _re
+    if row is None or not row.student_id or row.question is None:
+        return 0
+    try:
+        others = (QuestionReport.query.filter(QuestionReport.question_id == row.question_id,
+                                              QuestionReport.status == 'open',
+                                              QuestionReport.student_id.isnot(None),
+                                              QuestionReport.id != row.id).count()) if row.id else \
+                 (QuestionReport.query.filter(QuestionReport.question_id == row.question_id,
+                                              QuestionReport.status == 'open',
+                                              QuestionReport.student_id.isnot(None)).count())
+    except Exception:
+        return 0
+    if others:
+        return 0
+    q = row.question
+    subj = db.session.get(Subject, q.subject_id)
+    text = ' '.join(_html.unescape(_re.sub(r'<[^>]+>', ' ', q.question_text or '')).split())
+    text = (text[:80] + '…') if len(text) > 80 else text
+    title = 'Question reported%s: %s' % (' (%s)' % subj.name if subj else '', row.reason_label)
+    body = text + ((' — "%s"' % row.note[:120]) if row.note else '')
+    from utils.notify import notify
+    n = 0
+    for uid in staff_for_reports(q.subject_id):
+        if notify(title, body, '/mock-jamb/bank/reports', user_id=uid, category='question') is not None:
+            n += 1
+    return n
 
 
 def open_report_count():

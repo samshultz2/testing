@@ -23,15 +23,15 @@ def default_for(channel):
 # Push topics: raw notification categories are bucketed into this short list so a
 # user gets a meaningful set of per-category push toggles rather than one per
 # freeform category string. Each topic is opt-out (pushes unless turned off).
-PUSH_TOPICS = ('attendance', 'student', 'finance', 'admissions', 'alerts', 'general')
+PUSH_TOPICS = ('attendance', 'student', 'finance', 'admissions', 'questions', 'alerts', 'general')
 PUSH_TOPIC_LABELS = {
     'attendance': 'Attendance', 'student': 'Student records',
-    'finance': 'Finance & fees', 'admissions': 'Admissions',
+    'finance': 'Finance & fees', 'admissions': 'Admissions', 'questions': 'Question reports',
     'alerts': 'Alerts & warnings', 'general': 'General',
 }
 _CATEGORY_TO_TOPIC = {
     'attendance': 'attendance', 'student': 'student', 'finance': 'finance',
-    'admissions': 'admissions', 'warning': 'alerts', 'error': 'alerts',
+    'admissions': 'admissions', 'question': 'questions', 'warning': 'alerts', 'error': 'alerts',
 }
 
 
