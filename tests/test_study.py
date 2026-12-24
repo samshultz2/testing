@@ -288,3 +288,22 @@ def test_only_an_admin_changes_the_question_types(app, auth_client):
     with app.app_context():
         assert study.question_types() == 'both'
         study.set_question_types('auto'); db.session.commit()
+
+
+def test_any_mixes_every_kind_of_question(app, setup):
+    """"Any" draws from mistakes, bookmarks and new questions alike, and the
+    sizes now include 15 and 50."""
+    import random
+    from utils import study
+    c, sid, stid, ids = setup
+    assert study.SIZES == (10, 15, 20, 40, 50)
+    c.post('/exam/mock-jamb/study/answer', json={'qid': ids['CHQ0'], 'selected': 'B'}, headers=H)     # a mistake
+    c.post('/exam/mock-jamb/study/answer', json={'qid': ids['CHQ1'], 'selected': 'a'}, headers=H)     # done right
+    c.post('/exam/mock-jamb/study/bookmark', json={'qid': ids['CHQ7']}, headers=H)
+    with app.app_context():
+        st = db.session.get(Student, stid)
+        for seed in range(5):            # a small set still holds the mistake and the bookmark
+            got = {q.id for q in study.build_set(st, sid, n=4, pick='all', rng=random.Random(seed))}
+            assert len(got) == 4 and ids['CHQ0'] in got and ids['CHQ7'] in got
+            assert ids['HELDQ'] not in got
+        assert len(study.build_set(st, sid, n=50, pick='all')) == 13     # everything it can show, no repeats

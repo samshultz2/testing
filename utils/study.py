@@ -13,7 +13,7 @@ from sqlalchemy import func
 
 PICKS = ('all', 'new', 'due', 'mistakes', 'bookmarks', 'weak', 'repeats')
 MODES = ('practice', 'quiz', 'drill')
-SIZES = (10, 20, 40)
+SIZES = (10, 15, 20, 40, 50)
 
 
 def _norm(name):
@@ -263,6 +263,11 @@ def build_set(student, subject_id, mode='practice', n=20, year=None, body=None, 
     own = english_notes.questions_query(subject_id, topic, usable(subject_id)) if topic else None
     base = (_bank_query_filter(subject_id, year=year, body=body, qtype=qtype)(own) if own is not None   # a ready-made English note's section
             else _bank_query_filter(subject_id, year=year, body=body, topic=topic, qtype=qtype)(usable(subject_id)))
+    size = max(1, min(int(n or 20), 60))
+    if pick == 'all' and not topic:             # Any: a mix of every kind of question
+        ids = _mixed_ids(student, subject_id, base, size, rng)
+        rows = {q.id: q for q in Q.query.filter(Q.id.in_(ids or [-1])).all()}
+        return [rows[i] for i in ids if i in rows]
     if pick == 'new':
         done = StudyAnswer.query.with_entities(StudyAnswer.question_id).filter_by(student_id=student.id)
         base = base.filter(~Q.id.in_(done))
@@ -298,6 +303,63 @@ def build_set(student, subject_id, mode='practice', n=20, year=None, body=None, 
     ids = ids[:max(1, min(int(n or 20), 60))]
     rows = {q.id: q for q in Q.query.filter(Q.id.in_(ids or [-1])).all()}
     return [rows[i] for i in ids if i in rows]
+
+
+# "Any": the share of a set each kind gets (of what it can give), in this
+# order; whatever is left over is new questions, then any, topic by topic.
+MIX = (('due', .2), ('mistakes', .2), ('weak', .15), ('bookmarks', .1), ('repeats', .1), ('new', .25))
+
+
+def _mixed_ids(student, subject_id, base, n, rng):
+    """n question ids drawn from every "Which questions" kind: due for review,
+    my mistakes, weak topics, bookmarked, often repeated and new to me, then
+    topped up from all questions (every topic in turn). Shuffled."""
+    from models import StudyAnswer, StudyBookmark, MockJAMBQuestion as Q
+    from routes.mock_jamb import _bank_query_filter
+    allowed = None
+    def pool(kind):
+        nonlocal allowed
+        if kind == 'due':
+            q = base.filter(Q.id.in_(due_ids(student, subject_id) or [-1]))
+        elif kind == 'mistakes':
+            q = base.filter(Q.id.in_(list(mistake_ids(student, subject_id)) or [-1]))
+        elif kind == 'bookmarks':
+            q = base.filter(Q.id.in_(StudyBookmark.query.with_entities(StudyBookmark.question_id).filter_by(student_id=student.id)))
+        elif kind == 'repeats':
+            rows = base.filter(Q.repeat_group.isnot(None)).with_entities(Q.id, Q.repeat_group).all()
+            rng.shuffle(rows)
+            seen, out = set(), []
+            for qid, gid in rows:
+                if gid not in seen:
+                    seen.add(gid); out.append(qid)
+            return out
+        elif kind == 'new':
+            done = StudyAnswer.query.with_entities(StudyAnswer.question_id).filter_by(student_id=student.id)
+            return _take_turns(subject_id, base.filter(~Q.id.in_(done)), n, rng)
+        else:                                   # weak topics (only once some are known)
+            ids = set()
+            for t in [r['topic'] for r in topic_stats(student, subject_id) if r['weak']]:
+                ids |= {i for (i,) in _bank_query_filter(subject_id, topic=t)(base).with_entities(Q.id).all()}
+            return list(ids)
+        return [i for (i,) in q.with_entities(Q.id).all()]
+    out, seen = [], set()
+    def add(ids, k):
+        ids = [i for i in ids if i not in seen]
+        rng.shuffle(ids)
+        for i in ids[:k]:
+            seen.add(i); out.append(i)
+    for kind, share in MIX:
+        if len(out) >= n:
+            break
+        want = n - len(out) if kind == 'new' else max(1, round(n * share))
+        try:
+            add(pool(kind), min(want, n - len(out)))
+        except Exception:
+            continue
+    if len(out) < n:                            # top up from every question, topic by topic
+        add(_take_turns(subject_id, base.filter(~Q.id.in_(list(seen) or [-1])), n - len(out), rng), n - len(out))
+    rng.shuffle(out)
+    return out[:n]
 
 
 def _take_turns(subject_id, base, n, rng):
