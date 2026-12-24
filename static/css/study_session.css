@@ -103,3 +103,15 @@
 .sx-fb small{display:block;font-weight:600;font-size:.82rem;margin-top:.3rem;opacity:.9}
 .sx-pill.warn{background:#fee2e2;color:#b91c1c}
 .sx-meta .rp{background:#fef3c7;color:#92400e}
+/* "Study the notes" push on the summary (a topic under 65%) */
+.sx-boost{display:flex;align-items:center;gap:.8rem;margin:1rem 0 .3rem;padding:.95rem 1rem;border-radius:18px;text-decoration:none;color:#fff;
+  background:linear-gradient(120deg,#f97316,#ec4899 55%,#8b5cf6);box-shadow:0 10px 24px -10px rgba(236,72,153,.6);animation:sxPulse 2.4s ease-in-out 3}
+.sx-boost:hover{color:#fff;filter:brightness(1.05)}
+.sx-boost .ic{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:1.35rem}
+.sx-boost .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem;text-align:left}
+.sx-boost .tx b{font-size:1rem;line-height:1.3}
+.sx-boost .tx small{font-size:.82rem;opacity:.92;line-height:1.35}
+.sx-boost .go{flex:none;background:#fff;color:#be185d;font-weight:800;font-size:.85rem;padding:.5rem .75rem;border-radius:999px;white-space:nowrap}
+@media (max-width:420px){.sx-boost{flex-wrap:wrap}.sx-boost .go{width:100%;text-align:center}}
+@keyframes sxPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){.sx-boost{animation:none}}

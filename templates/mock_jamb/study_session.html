@@ -69,7 +69,8 @@
     'bookmark': url_for('mock_jamb_portal.study_bookmark'), 'note': url_for('mock_jamb_portal.study_note'),
     'report': url_for('mock_jamb_portal.study_report'), 'explain': url_for('mock_jamb_portal.study_explain'),
     'sync': url_for('mock_jamb_portal.study_sync'), 'fresh': url_for('mock_jamb_portal.study_offline'),
-    'again': again_url, 'subject': back_url, 'home': url_for('mock_jamb_portal.study_home'),
+    'again': again_url, 'subject': back_url,
+    'notes': url_for('mock_jamb_portal.study_topic_notes', subject_id=987654321), 'home': url_for('mock_jamb_portal.study_home'),
     'progress': url_for('mock_jamb_portal.study_progress') ~ '#speed',
     'done': (url_for('mock_jamb_portal.study_daily_done') if mode == 'daily' else (url_for('mock_jamb_portal.study_work_done', work_id=work.id) if mode == 'work' and work else '')),
     'mistakes': (url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', pick='mistakes', n=20) if subject and mode in ('practice', 'quiz') else '')}

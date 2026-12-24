@@ -154,6 +154,10 @@ def test_plan_notes_and_repeats(app, client, four):
         assert n['facts'] and n['facts'][0]['letter'] == 'A'
         info = client.get('/api/v1/study/subjects/%d' % sids[1], headers=_h(tok)).get_json()
         assert info['noted'] == ['T1']
+        # each question carries its subject and whether its topic has notes (the
+        # summary's "Study the notes" button)
+        qs = client.get('/api/v1/study/subjects/%d/questions?topic=T1&mode=practice' % sids[1], headers=_h(tok)).get_json()
+        assert qs['items'] and all(i['subject_id'] == sids[1] and i['has_notes'] for i in qs['items'])
         rep = client.get('/api/v1/study/subjects/%d/repeats' % sids[1], headers=_h(tok)).get_json()
         assert rep['groups'] == [] and rep['total'] == 0
     finally:

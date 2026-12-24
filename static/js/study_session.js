@@ -252,16 +252,38 @@
     function results(offline) {
       finished = true;
       var done = state.filter(function (s) { return s.done; }).length, ok = score(), pct = done ? Math.round(100 * ok / done) : 0;
+      function notesPick() {
+        // topics by subject: one topic under 65% → that one; mixed → the weakest under
+        // 65%, preferring topics with published notes and at least two questions
+        var by = {};
+        ITEMS.forEach(function (q, k) { if (!state[k].done || q.theory || !q.topic || !q.subject_id) return;
+          var key = q.subject_id + '|' + q.topic, t = by[key] = by[key] || {sid: q.subject_id, topic: q.topic, ok: 0, n: 0, notes: !!q.has_notes};
+          t.n++; if (state[k].ok) t.ok++; });
+        var all = Object.keys(by).map(function (k) { var t = by[k]; t.pct = Math.round(100 * t.ok / t.n); return t; });
+        var weak = all.filter(function (t) { return t.pct < 65; });
+        if (!weak.length) return null;
+        weak.sort(function (a, b) { return (b.notes - a.notes) || ((b.n >= 2) - (a.n >= 2)) || (a.pct - b.pct) || (b.n - a.n); });
+        var f = weak[0]; f.single = all.length === 1; return f;
+      }
       var tops = {};
       ITEMS.forEach(function (q, k) { if (!state[k].done || !q.topic) return; var t = tops[q.topic] = tops[q.topic] || [0, 0]; t[1]++; if (state[k].ok) t[0]++; });
       var tk = Object.keys(tops).sort(function (a, b) { return tops[a][0] / tops[a][1] - tops[b][0] / tops[b][1]; });
       var cls = pct >= 70 ? 'good' : pct >= 50 ? 'mid' : 'bad', wrong = done - ok;
+      var focus = notesPick();
       var h = '<div class="sx-res"><div class="big ' + cls + '">' + pct + '%</div><p>' + ok + ' of ' + done + ' correct'
         + (done < ITEMS.length ? ' · ' + (ITEMS.length - done) + ' skipped' : '') + '</p>'
         + '<p style="font-weight:700">' + (pct >= 70 ? 'Great work — keep it up!' : pct >= 50 ? 'Good effort — review the ones you missed.' : 'Keep going — practise the topics below.') + '</p>'
         + (offline || MODE === 'offline' ? '<p class="mid" style="font-size:.85rem">' + (online() && MODE !== 'offline' ? 'Your answers couldn\'t be saved just now' : 'You\'re studying offline') + ' — they\'re kept on this phone and sent when you\'re back online.</p>' : '') + '</div>';
       if (tk.length) h += '<div class="sx-tops">' + tk.map(function (t) { var a = tops[t], p = Math.round(100 * a[0] / a[1]);
         return '<div><span>' + esc(t) + '</span><b class="' + (p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad') + '">' + a[0] + '/' + a[1] + '</b></div>'; }).join('') + '</div>';
+      if (focus && U.notes && MODE !== 'offline') {
+        // under 65% in a topic: a big, friendly push to that topic's notes
+        h += '<a class="sx-boost" href="' + esc(U.notes.replace('987654321', focus.sid) + '?topic=' + encodeURIComponent(focus.topic)) + '">'
+          + '<span class="ic"><i class="fas fa-book-open-reader"></i></span><span class="tx"><b>'
+          + (focus.single ? 'Boost your score: study the notes on ' : 'Your next step: study the notes on ') + esc(focus.topic) + '</b>'
+          + '<small>You got ' + focus.pct + '% in ' + (focus.single ? 'this topic' : 'it') + '. Read the notes, then try again, and watch your score climb!</small></span>'
+          + '<span class="go">Study notes <i class="fas fa-arrow-right"></i></span></a>';
+      }
       if (MODE === 'daily' || MODE === 'work') {
         h += '<p class="sx-streak" id="sxStreak"></p><div class="sx-acts"><a class="p-btn" href="' + esc(U.home) + '"><i class="fas fa-house"></i> Back to study</a>'
           + (MODE === 'work' ? '<a class="p-btn ghost" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Try it again</a>' : '') + '</div>'

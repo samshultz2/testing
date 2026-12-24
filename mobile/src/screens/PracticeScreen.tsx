@@ -13,7 +13,8 @@ import QuestionTools from '../components/QuestionTools';
 import QuestionView from '../components/QuestionView';
 import { useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
-import { Button, C, CalcButton, Card, ErrorBox, Loading, P, Screen, fmtClock, Text } from '../ui';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Button, C, CalcButton, Card, ErrorBox, Icon, Loading, P, Screen, fmtClock, Text } from '../ui';
 import { isCalcSubject } from '../calc';
 import OralListen from '../components/OralListen';
 
@@ -21,7 +22,7 @@ type Item = {
   id: number; theory: boolean; html: string; options: [string, string][]; correct: string | null;
   answer: string; passage: { title: string; html: string } | null; image: string | null;
   explain: string; topic: string; year: string; body: string; bookmarked: boolean; subject: string;
-  note?: string; novel?: boolean; why?: string; calc?: boolean; oral?: string;
+  note?: string; novel?: boolean; why?: string; calc?: boolean; oral?: string; subject_id?: number; has_notes?: boolean;
 };
 type Mark = { picked: string | null; correct: boolean | null; key?: string; explain?: string };
 
@@ -216,6 +217,17 @@ export default function PracticeScreen({ route, navigation }: any) {
     const tops: Record<string, [number, number]> = {};
     items.forEach((x: any) => { const mk2 = marks[x.id]; if (!mk2 || !x.topic) return; const t = tops[x.topic] = tops[x.topic] || [0, 0]; t[1]++; if (mk2.correct) t[0]++; });
     const tk = Object.keys(tops).sort((a, b) => tops[a][0] / tops[a][1] - tops[b][0] / tops[b][1]);
+    // under 65% in a topic: push to that topic's notes (mixed: the weakest, preferring
+    // topics with published notes and at least two questions)
+    const byT: Record<string, { sid: number; topic: string; ok: number; n: number; notes: boolean }> = {};
+    items.forEach((x) => { const mk2 = marks[x.id]; const sid = x.subject_id || data?.subject_id;
+      if (!mk2 || x.theory || !x.topic || !sid) return;
+      const t = byT[sid + '|' + x.topic] = byT[sid + '|' + x.topic] || { sid, topic: x.topic, ok: 0, n: 0, notes: !!x.has_notes };
+      t.n++; if (mk2.correct) t.ok++; });
+    const allT = Object.values(byT);
+    const weakT = allT.filter((t) => t.ok / t.n < 0.65).sort((a, b) =>
+      (+b.notes - +a.notes) || (+(b.n >= 2) - +(a.n >= 2)) || (a.ok / a.n - b.ok / b.n) || (b.n - a.n));
+    const focus = weakT[0] || null;
     const wrong = doneN - score;
     const again = !daily && !workId && !packKey && !source;
     const mistakes = again && wrong > 0 && (local || query);
@@ -242,6 +254,28 @@ export default function PracticeScreen({ route, navigation }: any) {
                     <Text style={{ fontWeight: '800', color: tone(Math.round((100 * a) / n)) }}>{a}/{n}</Text>
                   </View>); })}
               </View>
+            ) : null}
+            {focus ? (
+              <Pressable onPress={() => { setShowRes(false); navigation.navigate('TopicNotes', { subjectId: focus.sid, topic: focus.topic }); }}
+                accessibilityRole="button" accessibilityLabel={`Study the notes on ${focus.topic}`}
+                style={({ pressed }) => [{ marginTop: 16, borderRadius: 18, overflow: 'hidden' }, pressed && { opacity: 0.85 }]}>
+                <LinearGradient colors={['#f97316', '#ec4899', '#8b5cf6']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+                  style={{ padding: 14, flexDirection: 'row', alignItems: 'center' }}>
+                  <View style={{ width: 46, height: 46, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.22)', alignItems: 'center', justifyContent: 'center' }}>
+                    <Icon name="book" size={24} color="#fff" />
+                  </View>
+                  <View style={{ flex: 1, marginLeft: 12 }}>
+                    <Text style={{ color: '#fff', fontWeight: '800', fontSize: 15.5, lineHeight: 20 }}>
+                      {allT.length === 1 ? 'Boost your score: study the notes on ' : 'Your next step: study the notes on '}{focus.topic}</Text>
+                    <Text style={{ color: 'rgba(255,255,255,0.92)', fontSize: 12.5, marginTop: 3, lineHeight: 17 }}>
+                      You got {Math.round((100 * focus.ok) / focus.n)}% {allT.length === 1 ? 'in this topic' : 'in it'}. Read the notes, then try again, and watch your score climb!</Text>
+                    <View style={{ alignSelf: 'flex-start', backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, marginTop: 8, flexDirection: 'row', alignItems: 'center' }}>
+                      <Text style={{ color: '#be185d', fontWeight: '800', fontSize: 13 }}>Study notes</Text>
+                      <Icon name="arrow-forward" size={14} color="#be185d" style={{ marginLeft: 4 }} />
+                    </View>
+                  </View>
+                </LinearGradient>
+              </Pressable>
             ) : null}
             <View style={{ gap: 10, marginTop: 16 }}>
               <Button title="Review my answers" icon="list-outline" onPress={() => { setShowRes(false); goto(0); }} />

@@ -309,6 +309,10 @@ def serialize(qs, student, shuffle_options=True, rng=None):
     marked = {b for (b,) in StudyBookmark.query.with_entities(StudyBookmark.question_id).filter(
         StudyBookmark.student_id == student.id, StudyBookmark.question_id.in_([q.id for q in qs] or [-1])).all()}
     notes = notes_for(student, {q.id for q in qs})
+    # topics with published lesson notes: the summary's "Study the notes" button prefers them
+    from models import TopicNote
+    noted = set(TopicNote.query.with_entities(TopicNote.subject_id, TopicNote.topic).filter(
+        TopicNote.subject_id.in_({q.subject_id for q in qs} or {-1}), TopicNote.status == 'published').all())
     out = []
     for q in qs:
         theory = q.question_type == 'theory'
@@ -323,7 +327,8 @@ def serialize(qs, student, shuffle_options=True, rng=None):
             'answer': str(question_html(q.answer_text)) if (theory and q.answer_text) else '',
             'passage': ({'title': p.title or p.kind_label, 'html': str(question_html(p.body))} if p is not None else None),
             'image': q.image_url or (p.image_url if p is not None else None),
-            'topic': _topic_of(q, maps, coded) or '', 'year': q.exam_year or '',
+            'topic': (tp := _topic_of(q, maps, coded) or ''), 'year': q.exam_year or '',
+            'subject_id': q.subject_id, 'has_notes': (q.subject_id, tp) in noted,
             'body': ('Practice' if (q.source or '') == 'practice' else (q.exam_body or '')), 'bookmarked': q.id in marked, 'subject': names.get(q.subject_id, ''),
             'note': notes.get(q.id, ''),
             'explain': (str(question_html(q.explanation))
