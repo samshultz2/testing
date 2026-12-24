@@ -1035,6 +1035,6 @@
     get ready() { return load(); },
     enhance: enhance, setVisual: setVisual, isVisual: isVisual,
     insert: insert, refresh: refresh, parse: parse,
-    serialize: function (field) { return field.mrEditor ? serialize(field.mrEditor) : field.value; }
+    serialize: function (field) { var ed = field.mrEditor; return ed ? serialize(ed, ed._mrMulti).replace(/\n+$/, "") : field.value; }
   };
 })();
