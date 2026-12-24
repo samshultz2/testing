@@ -259,7 +259,7 @@ def test_automatic_question_types_follow_the_jamb_date(app):
         try:
             SchoolSettings.set(study.SETTING_EXAM_DATE, '', 'string')
             study.set_question_types('auto'); db.session.commit()
-            assert study.question_types(date(2027, 1, 10)) == 'objective'          # no JAMB date: objective
+            assert study.question_types(date(2027, 1, 10)) == 'both'               # no JAMB date: both
             SchoolSettings.set(study.SETTING_EXAM_DATE, '2027-04-20', 'string'); db.session.commit()
             assert study.question_types(date(2027, 1, 19)) == 'both'               # more than 3 months away
             assert study.question_types(date(2027, 1, 20)) == 'objective'          # 3 months before

@@ -645,12 +645,12 @@ def _three_months_before(d):
 
 def auto_question_types(today=None):
     """Objective only in the 3 months before JAMB; both when JAMB is further
-    off or has passed. With no JAMB date set: objective only."""
+    off, has passed, or no JAMB date is set."""
     from models import local_now
     today = today or local_now().date()
     d = exam_date()
     if d is None:
-        return 'objective'
+        return 'both'
     if today > d:
         return 'both'
     return 'objective' if today >= _three_months_before(d) else 'both'
@@ -699,7 +699,7 @@ def question_types_note(today=None):
     if v != 'auto':
         return 'Now: %s. Your earlier choice ended when JAMB passed, so it is automatic again.' % now
     if d is None:
-        return 'Now: %s. Set the JAMB date and it will show both until 3 months before JAMB.' % now
+        return 'Now: %s. Set the JAMB date and it will switch to objective only for the last 3 months before JAMB.' % now
     return 'Now: %s (automatic; objective only from %s, both again after JAMB on %s).' % (
         now, _three_months_before(d).strftime('%d %b'), d.strftime('%d %b %Y'))
 
