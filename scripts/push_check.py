@@ -57,11 +57,16 @@ def run(app, a):
     log = recent_log()
     if log:
         print('Last student pushes sent (newest last):')
-        for e in log[-8:]:
+        for e in log[-10:]:
+            if 'receipts' in e:
+                ans = ', '.join('%s x%s' % (k, v) for k, v in e['receipts'].items())
+                print("  %s  Google's answer: %s" % (e.get('at'), ans))
+                continue
             ans = ', '.join('%s x%s' % (k, v) for k, v in (e.get('answers') or {}).items()) or 'no answer recorded'
-            print('  %s  %s message(s) to %s phone(s)  Expo: %s' % (e.get('at'), e.get('messages'), e.get('phones'), ans))
-        print('  (ok = delivered to Google for the phone; InvalidCredentials = the Firebase key is not on expo.dev'
-              ' for that app; DeviceNotRegistered = app removed or signed out)')
+            print('  %s  %s message(s) to %s phone(s)  Expo took them: %s' % (e.get('at'), e.get('messages'), e.get('phones'), ans))
+        print("  (Expo 'ok' only means Expo took it; Google's answer decides delivery. InvalidCredentials = the"
+              " Firebase key on expo.dev is wrong for the app; MismatchSenderId = a key from another Firebase"
+              " project; DeviceNotRegistered = app removed or signed out)")
     else:
         print('Last student pushes sent: none yet. Post a notice for Students, wait a minute, run this again.')
     if a.staff:
@@ -95,13 +100,34 @@ def run(app, a):
         data = r.json()
     except ValueError:
         print(r.text[:300]); return
+    ids = {}
     for t, tk in zip(toks, data.get('data') or []):
         if tk.get('status') == 'ok':
-            print(' ', short(t), 'ok: accepted (it should appear on the phone now)')
+            print(' ', short(t), 'Expo took it; asking Google…')
+            ids[tk.get('id')] = t
         else:
             print(' ', short(t), 'error:', (tk.get('details') or {}).get('error') or '', '-', tk.get('message', '')[:200])
     if data.get('errors'):
         print('Errors:', json.dumps(data['errors'])[:400])
+    if ids:
+        import time
+        from utils.app_push import get_receipts, EXPLAIN
+        got = {}
+        for _ in range(6):
+            time.sleep(3)
+            try:
+                got = get_receipts(list(ids))
+            except Exception as e:
+                print('Could not read receipts:', e.__class__.__name__); return
+            if len(got) == len(ids):
+                break
+        for tid, t in ids.items():
+            rc = got.get(tid)
+            if rc is None:
+                print(' ', short(t), "Google's answer isn't back yet — run again in a minute.")
+            else:
+                code = 'ok' if rc.get('status') == 'ok' else ((rc.get('details') or {}).get('error') or 'error')
+                print(' ', short(t), code + ':', EXPLAIN.get(code, rc.get('message') or ''))
 
 
 if __name__ == '__main__':

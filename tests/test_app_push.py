@@ -36,7 +36,7 @@ def test_bell_notification_reaches_the_phone(client, school, app, monkeypatch):
     client.post('/api/v1/staff/push', json={'token': TOK}, headers=_h(t))
     sent = []
     monkeypatch.setattr(app_push, '_enabled', lambda app=None: True)
-    monkeypatch.setattr(app_push, '_post', lambda batch, timeout=10, tally=None: (sent.extend(batch), [batch[0]['to']])[1])
+    monkeypatch.setattr(app_push, '_post', lambda batch, timeout=10, tally=None, **kw: (sent.extend(batch), [batch[0]['to']])[1])
 
     class Now:
         def __init__(self, target, args, **kw): self.f, self.a = target, args

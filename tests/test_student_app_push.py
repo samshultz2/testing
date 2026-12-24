@@ -39,7 +39,7 @@ def test_new_news_is_pushed_once_and_old_news_never(app, client, scored, monkeyp
         assert m['to'] == TOKEN and m['data'] == {'screen': 'Notices', 'params': {}}
         assert m['channelId'] == 'school'
         # only the title, a short line and the screen travel: no sign-in token, no marks
-        assert set(m) == {'to', 'title', 'body', 'sound', 'channelId', 'priority', 'data'}
+        assert {k for k in m if not k.startswith('_')} == {'to', 'title', 'body', 'sound', 'channelId', 'priority', 'data'}  # _keys/_tok never go out
         assert ap.run_student_push(app, send=False) == []          # never twice
     # signed out: no more pushes, and what the job kept for that phone goes
     client.post('/api/v1/auth/logout', headers=_h(tok))
@@ -85,7 +85,7 @@ def test_posting_a_student_notice_pushes_straight_away(app, client, scored, monk
     tok = _login(client, scored).get_json()['token']
     client.post('/api/v1/push', headers=_h(tok), json={'token': TOKEN})
     sent = []
-    monkeypatch.setattr(ap, '_post', lambda batch, timeout=10, tally=None: (sent.extend(batch), [])[1])
+    monkeypatch.setattr(ap, '_post', lambda batch, timeout=10, tally=None, **kw: (sent.extend(batch), [])[1])
 
     class Now:
         def __init__(self, target, **kw): self.f = target

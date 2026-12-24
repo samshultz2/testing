@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, Platform, View } from 'react-native';
+import { Alert, Linking, Platform, View } from 'react-native';
 import { useAuth } from '../auth';
 import { hasPin } from '../offline/lock';
-import { registerPush, setPushOff, setUpdatesOn, updatesOn } from '../updates';
+import { registerPush, setPushOff, setUpdatesOn, testNotifications, updatesOn } from '../updates';
 import { PinSettingsCard } from './LockScreens';
 import { APP_VERSION } from '../config';
 import { Avatar, C, Group, Hero, HeroChips, HeroText, HeroTitle, PageHead, Row, Screen, Section, Text } from '../ui';
@@ -19,6 +19,18 @@ export default function MeScreen({ navigation }: any) {
   const flipNews = async () => {
     await setUpdatesOn(!news); setNews(!news);
     if (news) setPushOff(); else registerPush();     // the school's pushes follow this switch
+  };
+  const [testing, setTesting] = useState(false);
+  const runTest = async () => {
+    if (testing) return;
+    setTesting(true);
+    try {
+      const r = await testNotifications();
+      setNews(true);
+      Alert.alert(r.title, r.message, r.settings
+        ? [{ text: 'Open app settings', onPress: () => Linking.openSettings().catch(() => {}) }, { text: 'OK' }]
+        : [{ text: 'OK' }]);
+    } finally { setTesting(false); }
   };
   const name = `${student?.first_name || ''} ${student?.surname || ''}`.trim();
   return (
@@ -48,6 +60,8 @@ export default function MeScreen({ navigation }: any) {
       <Group>
         <Row icon={news ? 'notifications' : 'notifications-off-outline'} tint="amber" title={`School updates: ${news ? 'on' : 'off'}`}
           sub="Results released, new tests, study work and notices. Tap to turn them off or on." onPress={flipNews} />
+        <Row icon="paper-plane-outline" tint="green" title={testing ? 'Testing…' : 'Test notifications'}
+          sub="Sends one from the school to this phone and says what went wrong, if anything" onPress={runTest} />
         <Row icon="alarm-outline" tint="indigo" title="Study reminders" sub="Daily mix reminder and a test reminder" onPress={() => navigation.navigate('Offline')} />
       </Group>
       <Section title="Privacy" />

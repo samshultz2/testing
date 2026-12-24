@@ -2,7 +2,7 @@
 hide one, students see it on the subject page, in practice and offline."""
 from types import SimpleNamespace
 
-from models import db, SubjectSheet
+from models import db, SubjectSheet, StudyPaper
 from tests.test_api_v1_study_more import _tok
 from tests.test_study_more import four, _items  # noqa: F401  (fixture)
 from tests.test_api_v1_auth import _h
@@ -39,6 +39,10 @@ def test_teacher_sheet_reaches_students_everywhere(app, client, auth_client, fou
         assert 'id="sxSheet"' in sess and 'v = u + at' in sess
         quiz = c.get('/exam/mock-jamb/study/%d/go?mode=quiz&n=5' % sid).get_data(as_text=True)
         assert 'id="sxSheet"' not in quiz
+        # never in a practice paper (it is timed like the real exam)
+        r = c.post('/exam/mock-jamb/study/paper/start', data={'_csrf_token': 'tok', 'subject_id': [sid]})
+        paper = c.get(r.headers['Location']).get_data(as_text=True)
+        assert 'sxSheet' not in paper and 'v = u + at' not in paper and 'sxNotes' not in paper
         # app
         t = _tok(app, client, stid)
         assert client.get('/api/v1/study/subjects/%d' % sid, headers=_h(t)).get_json()['sheet'] is True
@@ -57,4 +61,5 @@ def test_teacher_sheet_reaches_students_everywhere(app, client, auth_client, fou
     finally:
         with app.app_context():
             SubjectSheet.query.filter_by(subject_id=sid).delete()
+            StudyPaper.query.filter_by(student_id=stid).delete()
             db.session.commit()

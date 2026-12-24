@@ -19,7 +19,22 @@ def _add(out, key, kind, title, body, screen, params=None):
 @api_v1_bp.route('/updates')
 @student_required
 def updates():
-    return jsonify(items=items_for(g.api_student))
+    """``pushed``: keys Google confirmed it took for this phone, so the app can
+    show anything else itself (a push that failed still reaches the student)."""
+    pushed = []
+    if g.api_token.push_token:
+        from utils.app_push import confirmed
+        pushed = confirmed(g.api_token.id)
+    return jsonify(items=items_for(g.api_student), pushed=pushed)
+
+
+@api_v1_bp.route('/push/test', methods=['POST'])
+@student_required
+def student_push_test():
+    """Send one test notification to this phone and say, in plain words, how
+    far it got (phone sign-up, the school server, Expo, Google)."""
+    from utils.app_push import test_push
+    return jsonify(test_push(g.api_token))
 
 
 @api_v1_bp.route('/push', methods=['POST'])

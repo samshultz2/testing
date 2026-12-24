@@ -55,13 +55,16 @@ def messages(tokens, title, body='', url=None):
              'channelId': 'default', 'priority': 'high', 'data': {'url': path[:300]}} for t in tokens]
 
 
-def _post(batch, timeout=10, tally=None):
+def _post(batch, timeout=10, tally=None, accepted=None):
     """Send one batch (<=100); returns the tokens Expo says are gone. When
-    ``tally`` is a dict, counts each answer ('ok' or Expo's error code)."""
+    ``tally`` is a dict, counts each answer ('ok' or Expo's error code). When
+    ``accepted`` is a list, each accepted message's ticket is added to it as
+    {'id', 'to', 'tok', 'keys'} so its receipt (Google's answer) can be read."""
     import requests
     gone = []
+    wire = [{k: v for k, v in m.items() if not k.startswith('_')} for m in batch]
     try:
-        r = requests.post(EXPO_URL, data=json.dumps(batch), timeout=timeout,
+        r = requests.post(EXPO_URL, data=json.dumps(wire), timeout=timeout,
                           headers={'Content-Type': 'application/json', 'Accept': 'application/json'})
         body = r.json() or {}
         tickets = body.get('data') or []
@@ -78,6 +81,8 @@ def _post(batch, timeout=10, tally=None):
             if tk.get('status') == 'error' and \
                     ((tk.get('details') or {}).get('error') == 'DeviceNotRegistered'):
                 gone.append(msg['to'])
+            if accepted is not None and tk.get('status') == 'ok' and tk.get('id'):
+                accepted.append({'id': tk['id'], 'to': msg['to'], 'tok': msg.get('_tok'), 'keys': msg.get('_keys') or []})
     except Exception as e:
         if tally is not None:
             k = 'could not reach Expo (%s)' % e.__class__.__name__
@@ -85,10 +90,10 @@ def _post(batch, timeout=10, tally=None):
     return gone
 
 
-def _send_all(msgs, on_gone=None, tally=None):
+def _send_all(msgs, on_gone=None, tally=None, accepted=None):
     gone = []
     for i in range(0, len(msgs), 100):
-        gone += _post(msgs[i:i + 100], tally=tally)
+        gone += _post(msgs[i:i + 100], tally=tally, accepted=accepted)
     if gone and on_gone:
         try:
             on_gone(gone)
@@ -148,18 +153,19 @@ SEEN_PREFIX = 'apppush-'
 SEEN_DAYS = 60
 
 
-def student_messages(token, items):
+def student_messages(token, items, tok_id=None):
     """Expo messages for these new items (at most two, then "N more")."""
     show = items if len(items) <= 3 else items[:2] + [
         {'title': '%d more updates from school' % (len(items) - 2), 'body': 'Open the app to see them.',
-         'screen': 'Home', 'params': {}}]
+         'screen': 'Home', 'params': {}, '_keys': [x.get('key') for x in items[2:]]}]
     out = []
     for x in show:
         params = x.get('params') or {}
         out.append({'to': token, 'title': (x.get('title') or '')[:150], 'body': (x.get('body') or '')[:400],
                     'sound': None, 'channelId': 'school', 'priority': 'high',
                     'data': {'screen': str(x.get('screen') or 'Home')[:40],
-                             'params': {k: v for k, v in params.items() if isinstance(v, (int, str))}}})
+                             'params': {k: v for k, v in params.items() if isinstance(v, (int, str))}},
+                    '_tok': tok_id, '_keys': x.get('_keys') or ([x['key']] if x.get('key') else [])})
     return out
 
 
@@ -225,6 +231,10 @@ def run_student_push(app, send=True):
     """One pass for the current school; returns the messages sent."""
     if not _enabled(app):
         return []
+    try:
+        check_receipts()
+    except Exception:
+        pass
     import json as _json
     from datetime import timedelta
     from flask import g, has_request_context
@@ -273,7 +283,7 @@ def run_student_push(app, send=True):
                     had = set(seen)
                     fresh = [x for x in items if x['key'] not in had]
                     if fresh:
-                        msgs.extend(student_messages(t.push_token, fresh))
+                        msgs.extend(student_messages(t.push_token, fresh, t.id))
                         row.cache_value = _json.dumps((seen + [x['key'] for x in fresh])[-300:])
                 row.expires_at = local_now() + timedelta(days=SEEN_DAYS)
         finally:
@@ -290,10 +300,195 @@ def run_student_push(app, send=True):
         db.session.rollback()
         return []
     if msgs and send:
-        tally = {}
-        _send_all(msgs, on_gone=_prune, tally=tally)
+        tally, accepted = {}, []
+        _send_all(msgs, on_gone=_prune, tally=tally, accepted=accepted)
         _log({'phones': len({m['to'] for m in msgs}), 'messages': len(msgs), 'answers': tally})
+        _keep_pending(accepted)
     return msgs
+
+
+# ---- receipts: Google's answer ---------------------------------------------------
+# Expo's first answer ("ok") only means Expo took the message. Whether Google's
+# Firebase took it for the phone comes a few seconds later as a receipt; a wrong
+# Firebase key or app shows up only there (InvalidCredentials, MismatchSenderId).
+# Accepted tickets wait in "apppush-pending"; each minute their receipts are read,
+# the log gets Google's answers, and the news a phone really got is remembered in
+# "apppush-ok-<sign-in id>" so the app can show anything else itself.
+
+RECEIPTS_URL = 'https://exp.host/--/api/v2/push/getReceipts'
+PENDING_KEY = 'apppush-pending'
+OK_PREFIX = 'apppush-ok-'
+
+EXPLAIN = {
+    'ok': 'Delivered to Google for the phone — it should show now.',
+    'InvalidCredentials': "Google refused it: the Firebase key on expo.dev isn't right for this app. Upload the "
+                          "service account key (FCM V1) under the student app's credentials for Android, "
+                          "package com.edusyncra.app.",
+    'MismatchSenderId': "Google refused it: the Firebase project on expo.dev doesn't match the one built into "
+                        "the app (google-services.json). Use the key from the same Firebase project.",
+    'DeviceNotRegistered': 'This phone no longer accepts pushes (app removed, data cleared or signed out). Open the '
+                           'app again and it signs up afresh.',
+    'MessageTooBig': 'The message was too big.',
+    'MessageRateExceeded': 'Too many messages to this phone at once; it slows down for a while.',
+    'ExpoError': 'Expo had a problem on its side; it usually clears by itself.',
+    'pending': "Expo took it; Google's answer isn't back yet. Wait a minute and see if it arrived.",
+}
+
+
+def _cache_rw(key, default):
+    import json as _json
+    from models import db
+    from models.analytics_models import AnalyticsCache
+    row = AnalyticsCache.query.filter_by(cache_key=key).first()
+    if row is None:
+        row = AnalyticsCache(cache_key=key, cache_value=_json.dumps(default))
+        db.session.add(row)
+    try:
+        val = _json.loads(row.cache_value)
+    except ValueError:
+        val = default
+    return row, val
+
+
+def _keep_pending(accepted):
+    import json as _json
+    from datetime import timedelta
+    from models import db, local_now
+    if not accepted:
+        return
+    try:
+        row, rows = _cache_rw(PENDING_KEY, [])
+        now = local_now().strftime('%Y-%m-%d %H:%M:%S')
+        rows = (rows or []) + [dict(a, to=None, at=now) for a in accepted]     # no push addresses kept
+        row.cache_value = _json.dumps(rows[-2000:])
+        row.expires_at = local_now() + timedelta(days=2)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+
+
+def get_receipts(ids, timeout=10):
+    """{ticket id: receipt} for the receipts Expo has ready."""
+    import requests
+    out = {}
+    for i in range(0, len(ids), 300):
+        r = requests.post(RECEIPTS_URL, data=json.dumps({'ids': ids[i:i + 300]}), timeout=timeout,
+                          headers={'Content-Type': 'application/json', 'Accept': 'application/json'})
+        out.update((r.json() or {}).get('data') or {})
+    return out
+
+
+def confirmed(api_token_id):
+    """Keys of news this sign-in's phone is known to have been sent (Google said ok)."""
+    import json as _json
+    from models.analytics_models import AnalyticsCache
+    try:
+        row = AnalyticsCache.query.filter_by(cache_key=OK_PREFIX + str(api_token_id)).first()
+        return _json.loads(row.cache_value) if row else []
+    except Exception:
+        return []
+
+
+def check_receipts(min_age_seconds=15, give_up_minutes=60):
+    """Read the receipts of accepted student pushes; returns the tally."""
+    import json as _json
+    from datetime import datetime, timedelta
+    from models import db, local_now
+    from models.models_api import ApiToken
+    row, rows = _cache_rw(PENDING_KEY, [])
+    if not rows:
+        db.session.rollback()
+        return {}
+    now = local_now()
+
+    def age(x):
+        try:
+            return (now - datetime.strptime(x.get('at'), '%Y-%m-%d %H:%M:%S')).total_seconds()
+        except (TypeError, ValueError):
+            return 10 ** 9
+    ready = [x for x in rows if age(x) >= min_age_seconds]
+    if not ready:
+        db.session.rollback()
+        return {}
+    try:
+        got = get_receipts([x['id'] for x in ready])
+    except Exception as e:
+        _log({'receipts': {'could not reach Expo for receipts (%s)' % e.__class__.__name__: len(ready)}})
+        return {}
+    tally, keep, oks, gone_toks = {}, [], {}, set()
+    for x in rows:
+        rc = got.get(x['id'])
+        if rc is None:
+            if age(x) < give_up_minutes * 60:
+                keep.append(x)
+            else:
+                tally['no answer from Google'] = tally.get('no answer from Google', 0) + 1
+            continue
+        if rc.get('status') == 'ok':
+            tally['ok'] = tally.get('ok', 0) + 1
+            if x.get('tok'):
+                oks.setdefault(x['tok'], []).extend(x.get('keys') or [])
+        else:
+            code = (rc.get('details') or {}).get('error') or 'error'
+            tally[code] = tally.get(code, 0) + 1
+            if code == 'DeviceNotRegistered' and x.get('tok'):
+                gone_toks.add(x['tok'])
+    row.cache_value = _json.dumps(keep)
+    for tok, keys in oks.items():
+        r2, have = _cache_rw(OK_PREFIX + str(tok), [])
+        have = list(have or [])
+        r2.cache_value = _json.dumps((have + [k for k in keys if k not in set(have)])[-300:])
+        r2.expires_at = now + timedelta(days=SEEN_DAYS)
+    if gone_toks:
+        ApiToken.query.filter(ApiToken.id.in_(list(gone_toks))).update({ApiToken.push_token: None},
+                                                                        synchronize_session=False)
+    db.session.commit()
+    if tally:
+        _log({'receipts': tally})
+    return tally
+
+
+def test_push(api_token, wait_seconds=8):
+    """Send one test push to this sign-in's phone now and wait briefly for
+    Google's answer. Returns {'step', 'code', 'message'}; no push address."""
+    import time
+    import requests
+    if not _enabled():
+        return {'step': 'server', 'code': 'off', 'message': 'Push sending is switched off on the school server '
+                '(APP_PUSH_ENABLED).'}
+    if not valid_token(api_token.push_token):
+        return {'step': 'phone', 'code': 'not_registered', 'message': "This phone hasn't signed up for pushes. "
+                'Allow notifications for the app, then try again. If it still fails, this copy of the app may be '
+                'too old for push — install the latest app from the school website.'}
+    msg = {'to': api_token.push_token, 'title': 'Test from your school ✅', 'body': 'Notifications reach this phone.',
+           'sound': 'default', 'channelId': 'school', 'priority': 'high', 'data': {'screen': 'Home'}}
+    try:
+        r = requests.post(EXPO_URL, data=json.dumps([msg]), timeout=10,
+                          headers={'Content-Type': 'application/json', 'Accept': 'application/json'})
+        body = r.json() or {}
+    except Exception as e:
+        return {'step': 'server', 'code': 'unreachable', 'message': 'The school server could not reach Expo (%s). '
+                'Check that it can make HTTPS calls to exp.host.' % e.__class__.__name__}
+    tk = ((body.get('data') or [None])[0]) or {}
+    if tk.get('status') != 'ok':
+        code = (tk.get('details') or {}).get('error') or ((body.get('errors') or [{}])[0].get('code')) or 'error'
+        if code == 'DeviceNotRegistered':
+            _prune([api_token.push_token])
+        return {'step': 'expo', 'code': code, 'message': EXPLAIN.get(code, tk.get('message') or 'Expo refused it.')}
+    waited = 0.0
+    while waited <= wait_seconds:
+        time.sleep(2)
+        waited += 2
+        try:
+            rc = get_receipts([tk['id']]).get(tk['id'])
+        except Exception:
+            rc = None
+        if rc:
+            code = 'ok' if rc.get('status') == 'ok' else ((rc.get('details') or {}).get('error') or 'error')
+            if code == 'DeviceNotRegistered':
+                _prune([api_token.push_token])
+            return {'step': 'google', 'code': code, 'message': EXPLAIN.get(code, rc.get('message') or code)}
+    return {'step': 'google', 'code': 'pending', 'message': EXPLAIN['pending']}
 
 
 def student_push_now(app):

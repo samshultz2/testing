@@ -57,6 +57,9 @@ async function allowed(ask = true) {
 }
 
 let checking = false;
+const PENDING = 'upd_pending';
+const WAIT_MS = 10 * 60000;      // news the school's push hasn't confirmed by then is shown by the phone itself
+
 export async function checkUpdates(background = false) {
   if (checking || (!background && !isOnline())) return;
   checking = true;
@@ -68,14 +71,30 @@ export async function checkUpdates(background = false) {
     if (!seen) { await vault.set(SEEN, keys); return; }        // first run on this phone: just remember
     const had = new Set(seen);
     const fresh = items.filter((x) => !had.has(x.key));
-    if (!fresh.length) return;
-    await vault.set(SEEN, [...seen, ...fresh.map((x) => x.key)].slice(-500));
+    if (fresh.length) await vault.set(SEEN, [...seen, ...fresh.map((x) => x.key)].slice(-500));
+    let show: Item[] = fresh;
+    if (await vault.get<boolean>(PUSH).catch(() => false)) {
+      // The school pushes these. Only what Google confirmed for this phone counts as
+      // sent; anything else waits a few minutes, then the phone shows it itself, so a
+      // push that failed still reaches the student.
+      const pushed = new Set<string>(r?.pushed || []);
+      const byKey = new Map(items.map((x) => [x.key, x] as [string, Item]));
+      const pend = (await vault.get<Record<string, number>>(PENDING).catch(() => null)) || {};
+      const now = Date.now();
+      for (const x of fresh) if (!pushed.has(x.key)) pend[x.key] = pend[x.key] || now;
+      show = [];
+      for (const [k, t] of Object.entries(pend)) {
+        if (pushed.has(k) || !byKey.has(k) || now - t > 7 * 86400000) { delete pend[k]; continue; }
+        if (now - t >= WAIT_MS) { show.push(byKey.get(k)!); delete pend[k]; }
+      }
+      await vault.set(PENDING, pend);
+    }
+    if (!show.length) return;
     if (web || !(await updatesOn()) || !(await allowed(!background))) return;
-    if (await vault.get<boolean>(PUSH).catch(() => false)) return;   // the school sends these itself
-    const show = fresh.length > 3
-      ? [...fresh.slice(0, 2), { key: 'more', kind: 'more', title: `${fresh.length - 2} more updates from school`, body: 'Open the app to see them.', screen: 'Home' }]
-      : fresh;
-    for (const x of show) {
+    const list = show.length > 3
+      ? [...show.slice(0, 2), { key: 'more', kind: 'more', title: `${show.length - 2} more updates from school`, body: 'Open the app to see them.', screen: 'Home' }]
+      : show;
+    for (const x of list) {
       await Notifications.scheduleNotificationAsync({
         content: { title: x.title, body: x.body, data: { screen: x.screen } },
         trigger: Platform.OS === 'android' ? ({ channelId: 'school' } as any) : null,
@@ -139,19 +158,64 @@ export async function stopBackground() {
 /** Give the school this phone's push address, where push is set up (the app
  *  build has an Expo project and the school's server accepts it). Any failure
  *  leaves the phone checking for news itself, as before. */
+let pushProblem = '';
 export async function registerPush() {
-  if (web || !Device.isDevice) return false;
+  if (web || !Device.isDevice) { pushProblem = 'not_device'; return false; }
   try {
-    if (!(await updatesOn()) || !(await allowed(true))) { await vault.set(PUSH, false); return false; }
+    if (!(await updatesOn())) { pushProblem = 'off'; await vault.set(PUSH, false); return false; }
+    if (!(await allowed(true))) { pushProblem = 'blocked'; await vault.set(PUSH, false); return false; }
     const projectId = (Constants.expoConfig as any)?.extra?.eas?.projectId || (Constants as any).easConfig?.projectId;
-    if (!projectId) { await vault.set(PUSH, false); return false; }
-    const token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
+    if (!projectId) { pushProblem = 'no_project'; await vault.set(PUSH, false); return false; }
+    let token = '';
+    try { token = (await Notifications.getExpoPushTokenAsync({ projectId })).data; }
+    catch (e: any) { pushProblem = 'token:' + String(e?.message || e).slice(0, 160); throw e; }
+    pushProblem = '';
     const r: any = await api.post('/push', { token });
     await vault.set(PUSH, !!r?.push);
     return !!r?.push;
-  } catch {
+  } catch (e: any) {
+    if (!pushProblem) pushProblem = 'server:' + String(e?.message || e).slice(0, 160);
     await vault.set(PUSH, false).catch(() => {});
     return false;
+  }
+}
+
+/** "Test notifications": shows one from the phone itself, then asks the school
+ *  to push one, and says in plain words how far it got. */
+export async function testNotifications(): Promise<{ title: string; message: string; settings?: boolean }> {
+  if (web) return { title: 'Not on the web', message: 'Notifications work in the phone app.' };
+  if (!(await allowed(true))) {
+    return { title: 'Notifications are blocked', settings: true,
+      message: 'Allow notifications for this app in your phone settings (Apps → EduSyncra → Notifications), then try again.' };
+  }
+  await Notifications.scheduleNotificationAsync({
+    content: { title: 'This phone can show notifications ✅', body: 'Now checking the school can reach it too…', data: {} },
+    trigger: Platform.OS === 'android' ? ({ channelId: 'school' } as any) : null,
+  }).catch(() => {});
+  if (!(await updatesOn())) await setUpdatesOn(true);
+  const ok = await registerPush();
+  if (!ok) {
+    const p = pushProblem;
+    if (p.startsWith('token:') && /firebase/i.test(p)) {
+      return { title: 'This copy of the app is too old for instant news',
+        message: 'Install the latest app from the school website (it keeps your sign-in). Until then the app still checks for news itself when it can.' };
+    }
+    if (p.startsWith('token:')) {
+      return { title: "Couldn't sign this phone up for instant news",
+        message: `Google Play services said: ${p.slice(6)}. Check the phone has Google Play services and the date and time are right, then try again.` };
+    }
+    if (p.startsWith('server:')) return { title: "Couldn't reach your school", message: 'Check your data or Wi-Fi and try again.' };
+    if (p === 'no_project') return { title: 'Instant news is not set up in this app', message: 'Install the latest app from the school website.' };
+    return { title: "Instant news isn't on", message: 'The app still checks for news itself when it can.' };
+  }
+  try {
+    const r: any = await api.post('/push/test', {});
+    const good = r?.code === 'ok';
+    return { title: good ? 'Sent ✅' : r?.code === 'pending' ? 'Sent — waiting for Google' : 'The school could not reach this phone',
+      message: (r?.message || '') + (good ? '\n\nIf nothing shows within a minute, turn off battery saving for this app (Settings → Battery → app launch / background) and try again.' : ''),
+      settings: good };
+  } catch (e: any) {
+    return { title: "Couldn't reach your school", message: String(e?.message || 'Check your data or Wi-Fi and try again.') };
   }
 }
 
