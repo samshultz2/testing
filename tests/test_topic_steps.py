@@ -178,3 +178,28 @@ def test_teacher_steps_page(app, auth_client, four):
             TopicStepTag.query.filter_by(subject_id=sid).delete()
             TopicNote.query.filter_by(subject_id=sid).delete()
             db.session.commit()
+
+
+def test_mixed_sprint_takes_turns_across_parts(app, four):
+    """Mixed: every part comes up, however few questions it has."""
+    from collections import Counter
+    import random
+    from utils import study
+    from models import Student
+    c, sids, stid = four
+    sid = sids[0]
+    with app.app_context():
+        for i in range(40):
+            db.session.add(MockJAMBQuestion(subject_id=sid, question_text='G%d' % i, option_a='a', option_b='b',
+                                            correct_option='A', marks=1, section='basic_grammar'))
+        for sec in ('rhymes', 'word_stress', 'vowels'):
+            for i in range(2):
+                db.session.add(MockJAMBQuestion(subject_id=sid, question_text='%s%d' % (sec, i), option_a='a',
+                                                option_b='b', correct_option='A', marks=1, section=sec))
+        db.session.commit()
+        st = db.session.get(Student, stid)
+        got = Counter(q.section for q in study.sprint_set(st, sid, None, n=10, rng=random.Random(1)))
+        assert got['rhymes'] == got['word_stress'] == got['vowels'] == 2 and got['basic_grammar'] == 4
+        assert sum(study.sprint_set(st, sid, 'basic_grammar', n=10)[i].section == 'basic_grammar' for i in range(10)) == 10
+        oral = Counter(q.section for q in study.sprint_set(st, sid, 'oral_all', n=6))
+        assert oral == {'rhymes': 2, 'word_stress': 2, 'vowels': 2}

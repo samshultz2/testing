@@ -975,7 +975,9 @@ def sprint_sections(subject_id):
 
 
 def sprint_set(student, subject_id, section=None, n=SPRINT_SIZE, rng=None):
-    """Quick stand-alone English questions, new and missed ones first."""
+    """Quick stand-alone English questions, new and missed ones first. Mixed
+    and "All oral forms" take turns across their parts, so a small part
+    (rhymes) comes up as often as a big one (grammar)."""
     from models import MockJAMBQuestion as Q
     rng = rng or random.Random()
     keys = [k for k, _l in SPRINT_SECTIONS]
@@ -985,15 +987,29 @@ def sprint_set(student, subject_id, section=None, n=SPRINT_SIZE, rng=None):
         base = base.filter(Q.section.in_(SPRINT_GROUPS[section][1]))
     else:
         base = base.filter(Q.section == section) if section in keys else base.filter(Q.section.in_(keys))
-    ids = [i for (i,) in base.with_entities(Q.id).all()]
+    by_sec = {}
+    for i, sec in base.with_entities(Q.id, Q.section).all():
+        by_sec.setdefault(sec, []).append(i)
     sched = review_schedule(student, subject_id)
-    new = [i for i in ids if i not in sched]
-    missed = [i for i in ids if i in sched and sched[i][1] == 0]
-    rest = [i for i in ids if i in sched and sched[i][1] > 0]
-    for lst in (new, missed, rest):
-        rng.shuffle(lst)
-    pick = (missed[:n // 3] + new)[:n]
-    pick += [i for i in rest + missed if i not in pick][:n - len(pick)]
+    share = -(-n // max(1, len(by_sec)))          # each part's fair share, rounded up
+
+    def order(ids):
+        """One part's questions, best first: some missed ones, then new, then the rest."""
+        new = [i for i in ids if i not in sched]
+        missed = [i for i in ids if i in sched and sched[i][1] == 0]
+        rest = [i for i in ids if i in sched and sched[i][1] > 0]
+        for lst in (new, missed, rest):
+            rng.shuffle(lst)
+        first = missed[:max(1, share // 3)] + new
+        return first + [i for i in rest + missed if i not in first]
+
+    queues = [order(ids) for ids in by_sec.values()]
+    rng.shuffle(queues)
+    pick = []
+    while len(pick) < n and any(queues):
+        for qu in queues:                          # one from each part in turn
+            if qu and len(pick) < n:
+                pick.append(qu.pop(0))
     rng.shuffle(pick)
     rows = {q.id: q for q in Q.query.filter(Q.id.in_(pick or [-1])).all()}
     return [rows[i] for i in pick if i in rows]
