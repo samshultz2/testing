@@ -1,6 +1,8 @@
 {% extends "cbt/portal_base.html" %}
 {% block title %}Practice paper result · Study{% endblock %}
 {% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.pr-h3{font-size:.85rem;margin:1rem 0 .4rem}.pr-list{margin:0;padding-left:1.1rem;font-size:.86rem;line-height:1.55}
+.pr-time .ok{color:#15803d}.pr-time .no{color:#b91c1c}
 .pr-hero{text-align:center;padding:1.3rem 1rem 1.1rem}
 .pr-hero .big{font-family:'Space Grotesk',sans-serif;font-size:3.2rem;font-weight:700;line-height:1;color:#0f172a}
 .pr-hero .big small{font-size:1.1rem;color:#64748b;font-weight:600;margin-left:.3rem}
@@ -44,6 +46,26 @@
       <div class="bar" aria-hidden="true"><i style="width:{{ p.score }}%;background:{{ {'good': '#16a34a', 'mid': '#f59e0b', 'bad': '#ef4444'}[c] }}"></i></div></div>
     {% endfor %}
   </section>
+  {% if timing %}{% set pace = timing.pace %}
+  <h2 class="sa-h">Where your time went</h2>
+  <section class="sa-card pr-time">
+    <p class="sa-muted" style="margin:0 0 .7rem">JAMB gives you about <b>{{ pace }} seconds a question</b> (180 in 2 hours). You averaged <b class="{{ 'no' if timing.average > pace else 'ok' }}">{{ timing.average }} s</b>.</p>
+    {% for t in timing.subjects %}{% set slow = t.average > pace %}
+    <div class="pr-sub"><b>{{ t.name }}</b><span class="sc {{ 'bad' if t.average > 1.5 * pace else ('mid' if slow else 'good') }}">{{ t.average }} s</span>
+      <small>{{ (t.seconds / 60)|round|int }} min on {{ t.questions }} question{{ '' if t.questions == 1 else 's' }}{% if slow %} · slower than JAMB pace{% endif %}</small>
+      <div class="bar" aria-hidden="true"><i style="width:{{ [100, (100 * t.average / (2 * pace))|round|int]|min }}%;background:{{ '#ef4444' if t.average > 1.5 * pace else ('#f59e0b' if slow else '#16a34a') }}"></i></div></div>
+    {% endfor %}
+    {% if timing.slow_topics %}
+    <h3 class="pr-h3">Topics that slowed you down</h3>
+    <ul class="pr-list">{% for t in timing.slow_topics %}<li><b>{{ t.topic }}</b> <span class="sa-muted">({{ t.subject }})</span> · {{ t.average }} s a question · {{ t.right }} of {{ t.questions }} right</li>{% endfor %}</ul>
+    <p class="sa-muted" style="margin:.4rem 0 0;font-size:.82rem">Practise these with short timed quizzes, so the steps become quick.</p>
+    {% endif %}
+    {% if timing.slow_questions %}
+    <h3 class="pr-h3">Your 5 longest questions</h3>
+    <ul class="pr-list">{% for q in timing.slow_questions %}<li>{{ (q.seconds / 60)|round(1) if q.seconds >= 90 else q.seconds }}{{ ' min' if q.seconds >= 90 else ' s' }} · <span class="sa-muted">{{ q.subject }}</span> · {{ q.text }}{% if not q.ok %} <b class="no">✗</b>{% endif %}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+  {% endif %}
   <h2 class="sa-h">Your answers</h2>
   <div class="sa-list">
     {% for sub in review %}

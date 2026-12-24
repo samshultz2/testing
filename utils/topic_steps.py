@@ -142,6 +142,66 @@ def _rules(topic, keys):
     return rules
 
 
+# ---- matching by shared words (any subject, no AI) ---------------------------
+_STOP = set("""about above after again against also among answer because been before being below between both
+called cannot could does doing down during each either every following from further given have having here
+into itself just less made make many more most much must never only other over same should since some such
+than that their them then there these they this those through under until upon very want were what when where
+which while whose will with within without would your yours correct option options question questions true
+false following statement statements best which shown figure value values find calculate number given used
+use using unit units""".split())
+
+
+def _stem(w):
+    for end in ('ations', 'ation', 'ings', 'ing', 'ies', 'ied', 'es', 'ed', 'ly', 's'):
+        if len(w) - len(end) >= 4 and w.endswith(end):
+            return w[:-len(end)] + ('y' if end in ('ies', 'ied') else '')
+    return w
+
+
+def _words(text):
+    return {_stem(w) for w in re.findall(r"[a-z][a-z\-]{3,}", (text or '').lower()) if w not in _STOP}
+
+
+def _step_terms(parsed):
+    """Per step {term: weight}: words used in that step, rarer across steps =
+    heavier; words in its title or in bold count double."""
+    import math
+    raw = []
+    for st in parsed['steps']:
+        md = st['md'] or ''
+        marked = re.findall(r"\*\*(.+?)\*\*", md) + re.findall(r"^#+\s*(.+)$", md, re.M)
+        strong = _words(st['title']) | _words(' '.join(marked))
+        raw.append((_words(md) | strong, strong))
+    n = len(raw)
+    df = {}
+    for terms, _st in raw:
+        for t in terms:
+            df[t] = df.get(t, 0) + 1
+    out = []
+    for terms, strong in raw:
+        out.append({t: math.log(1 + n / df[t]) * (2 if t in strong else 1) for t in terms if df[t] < n or n == 1})
+    return out
+
+
+def word_match(parsed, qs, min_score=1.6, margin=1.3):
+    """{question_id: step_key} for questions whose words clearly point to one
+    step (best score at least ``min_score`` and ``margin`` times the next)."""
+    weights = _step_terms(parsed)
+    keys = [st['key'] for st in parsed['steps']]
+    out = {}
+    for q in qs:
+        words = _words(_plain(q) + ' ' + (getattr(q, 'explanation', '') or ''))
+        scores = sorted(((sum(w.get(t, 0) for t in words), i) for i, w in enumerate(weights)), reverse=True)
+        if not scores:
+            continue
+        best, i = scores[0]
+        nxt = scores[1][0] if len(scores) > 1 else 0
+        if best >= min_score and best >= margin * nxt:
+            out[q.id] = keys[i]
+    return out
+
+
 def step_map(subject_id, topic, parsed, qs=None):
     """{question_id: step_key or ''} for the topic's questions."""
     from models import TopicStepTag
@@ -153,7 +213,7 @@ def step_map(subject_id, topic, parsed, qs=None):
             if t.question_id not in tags or t.source == 'staff':
                 tags[t.question_id] = t.step_key
     rules = _rules(topic, keys)
-    out = {}
+    out, rest = {}, []
     for q in qs:
         if q.id in tags:
             out[q.id] = tags[q.id]
@@ -166,6 +226,10 @@ def step_map(subject_id, topic, parsed, qs=None):
                     k = keys[n - 1]
                     break
         out[q.id] = k
+        if not k and not rules:
+            rest.append(q)
+    if rest:                                     # no teacher, Claude or built-in rule: shared words
+        out.update(word_match(parsed, rest))
     return out
 
 

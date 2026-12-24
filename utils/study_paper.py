@@ -12,8 +12,26 @@ import json
 import random
 from types import SimpleNamespace
 
-MINUTES_PER_SUBJECT = 30          # the UTME: 4 subjects in 2 hours
-PAPER_SUBJECTS = 4
+MINUTES_PER_SUBJECT = 30          # a short paper (fewer than four subjects): 30 minutes each
+PAPER_SUBJECTS = 4                # the UTME: Use of English plus three subjects ...
+FULL_MINUTES = 120                # ... in 2 hours, all on one clock
+PACE_SECONDS = 40                 # 180 questions in 2 hours: 40 seconds a question
+SLOW_SECONDS = 60                 # a topic averaging this long is "slow"
+
+
+def minutes_for(n_subjects):
+    """The UTME's timing: four subjects share 2 hours; a shorter practice
+    paper keeps the same pace (30 minutes a subject)."""
+    return FULL_MINUTES if n_subjects >= PAPER_SUBJECTS else MINUTES_PER_SUBJECT * n_subjects
+
+
+def english_id(subjects):
+    """The Use of English subject among ``subjects`` (dicts with id and name), or None."""
+    from utils.jamb_blueprint import norm_subject
+    for s in subjects:
+        if norm_subject(s.get('name') or '') == 'english language':
+            return s['id']
+    return None
 
 
 def _stand_in_exam():
@@ -40,7 +58,15 @@ def choosable_subjects(student):
 
 def default_subject_ids(student):
     from utils import study
-    return [s['id'] for s in study.daily_subjects(student)][:PAPER_SUBJECTS]
+    ids = [s['id'] for s in study.daily_subjects(student)]
+    return _english_first(ids, english_id(choosable_subjects(student)))[:PAPER_SUBJECTS]
+
+
+def _english_first(ids, eng):
+    """Use of English is compulsory in the UTME: always in, always first."""
+    if not eng:
+        return list(ids)
+    return [eng] + [i for i in ids if i != eng]
 
 
 def in_progress(student):
@@ -71,11 +97,14 @@ def start(student, subject_ids):
     for sid in subject_ids:
         if sid in ok and sid not in sids:
             sids.append(sid)
+    eng = english_id(choosable_subjects(student))
+    if eng and eng in ok:
+        sids = _english_first(sids, eng)
     sids = sids[:PAPER_SUBJECTS]
     if not sids:
         return None
     paper = StudyPaper(student_id=student.id, subject_ids=','.join(map(str, sids)),
-                       duration_minutes=MINUTES_PER_SUBJECT * len(sids), status='In progress', answers='{}',
+                       duration_minutes=minutes_for(len(sids)), status='In progress', answers='{}',
                        started_at=local_now())
     db.session.add(paper)
     db.session.flush()                       # an id to seed the draw
@@ -168,6 +197,82 @@ def save_answers(paper, given):
             cur.pop(qid, None)
     paper.answers = json.dumps({str(k): v for k, v in cur.items()})
     return cur
+
+
+def times_of(paper):
+    from models import db, StudyPaperTime
+    row = db.session.get(StudyPaperTime, paper.id)
+    try:
+        d = json.loads(row.data) if row is not None else {}
+        return {int(k): int(v) for k, v in d.items()} if isinstance(d, dict) else {}
+    except (ValueError, TypeError):
+        return {}
+
+
+def save_times(paper, given):
+    """Merge seconds-per-question from the sitting page. The page sends its
+    running totals, so the larger figure wins (a resend never adds twice)."""
+    from models import db, StudyPaperTime
+    if paper.status != 'In progress' or not isinstance(given, dict) or not given:
+        return
+    served = served_ids(paper)
+    cur = times_of(paper)
+    for k, v in given.items():
+        try:
+            qid, sec = int(k), int(float(v))
+        except (TypeError, ValueError):
+            continue
+        if qid in served and 0 < sec <= 3 * 3600:
+            cur[qid] = max(cur.get(qid, 0), sec)
+    row = db.session.get(StudyPaperTime, paper.id)
+    if row is None:
+        row = StudyPaperTime(paper_id=paper.id)
+        db.session.add(row)
+    row.data = json.dumps({str(k): v for k, v in cur.items()})
+
+
+def timing(paper):
+    """Where the time went: per subject and per topic, seconds a question
+    against JAMB's pace (40 s), the slowest topics and the slowest
+    questions. None when no times were recorded (an older paper)."""
+    from models import Subject, MockJAMBQuestion as Q
+    from utils.coded_topics import label_maps, label, NOT_CODED
+    from utils.mathtext import strip_underline
+    secs = times_of(paper)
+    if not secs:
+        return None
+    ans = answers_of(paper)
+    sids = subject_id_list(paper)
+    names = {s.id: s.name for s in Subject.query.filter(Subject.id.in_(sids or [-1])).all()}
+    maps, coded = label_maps(set(sids))
+    qs = Q.query.filter(Q.id.in_(list(secs) or [-1])).all()
+    subj, topics, slow_q = {}, {}, []
+    for q in qs:
+        t = secs.get(q.id, 0)
+        ok = ans.get(q.id) == (q.correct_option or '').upper()
+        a = subj.setdefault(q.subject_id, [0, 0])
+        a[0] += t; a[1] += 1
+        top, _s = label(q.subject_id, q.syllabus_item_code, q.topic, q.subtopic, maps, coded)
+        if not top or top == NOT_CODED:
+            top = (q.section or '').replace('_', ' ').capitalize() or 'Other'
+        b = topics.setdefault((q.subject_id, top), [0, 0, 0])
+        b[0] += t; b[1] += 1; b[2] += 1 if ok else 0
+        slow_q.append({'id': q.id, 'subject': names.get(q.subject_id, ''), 'seconds': t, 'ok': ok,
+                       'text': strip_underline(q.question_text or '')[:140]})
+    per = []
+    for sid in sids:
+        if sid in subj:
+            tot, n = subj[sid]
+            per.append({'subject_id': sid, 'name': names.get(sid, ''), 'seconds': tot, 'questions': n,
+                        'average': round(tot / n) if n else 0})
+    tops = [{'subject': names.get(sid, ''), 'topic': top, 'average': round(t / n), 'questions': n, 'right': r}
+            for (sid, top), (t, n, r) in topics.items() if n >= 2]
+    slow = sorted([x for x in tops if x['average'] >= SLOW_SECONDS], key=lambda x: -x['average'])[:6]
+    total = sum(x['seconds'] for x in per)
+    n_all = sum(x['questions'] for x in per)
+    return {'subjects': per, 'slow_topics': slow, 'pace': PACE_SECONDS,
+            'average': round(total / n_all) if n_all else 0, 'seconds': total,
+            'slow_questions': sorted(slow_q, key=lambda x: -x['seconds'])[:5]}
 
 
 def submit(paper):

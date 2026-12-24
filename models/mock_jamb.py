@@ -644,6 +644,16 @@ class StudyPaper(db.Model):
     scores = db.Column(db.Text)                   # JSON [{subject_id, name, score, correct, total}]
 
 
+class StudyPaperTime(db.Model):
+    """Seconds a student spent on each question of a practice paper, for the
+    "where your time went" report. One row per paper; ``data`` is JSON
+    {question_id: seconds}."""
+    __tablename__ = 'study_paper_times'
+
+    paper_id = db.Column(db.Integer, db.ForeignKey('study_papers.id', ondelete='CASCADE'), primary_key=True)
+    data = db.Column(db.Text, nullable=False, default='{}')
+
+
 class StudyProgress(db.Model):
     """One point a week on a student's progress chart (projected score and
     accuracy that week)."""

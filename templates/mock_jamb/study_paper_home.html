@@ -31,11 +31,16 @@
   {% else %}
   <form method="post" action="{{ url_for('mock_jamb_portal.study_paper_start') }}" id="ppForm">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-    <h2 class="sa-h">Choose up to {{ max_subjects }} subjects</h2>
+    <h2 class="sa-h">Your {{ max_subjects }} UTME subjects</h2>
     <div class="sa-list pp-pick" role="group" aria-label="Subjects">
       {% for s in subjects %}
+      {% if s.id == english_id %}
+      <label class="pp-must"><input type="checkbox" checked disabled data-must><input type="hidden" name="subject_id" value="{{ s.id }}">
+        <span class="tx"><b>{{ s.name }}</b><small>Compulsory in JAMB · 60 questions</small></span></label>
+      {% else %}
       <label><input type="checkbox" name="subject_id" value="{{ s.id }}" {{ 'checked' if s.id in chosen }}>
         <span class="tx"><b>{{ s.name }}</b><small>{{ '{:,}'.format(s.questions) }} questions{% if s.mine %} · your subject{% endif %}</small></span></label>
+      {% endif %}
       {% endfor %}
     </div>
     <div class="pp-go">
@@ -47,7 +52,7 @@
 </main>
 <aside class="sa-side">
   <h2 class="sa-h">How it works</h2>
-  <section class="sa-card"><p class="sa-muted" style="margin:0">Like the real UTME: Use of English has 60 questions, other subjects 40, drawn by JAMB's own sections. You get {{ per_subject }} minutes a subject, a timer, and you can move between subjects freely. Your answers save as you go, so you can close it and carry on later — but the clock keeps running. At the end you see your score out of 100 per subject and every answer.</p></section>
+  <section class="sa-card"><p class="sa-muted" style="margin:0">Like the real UTME: Use of English (compulsory) plus three subjects, 180 questions in <b>2 hours on one clock</b>. Use of English has 60 questions, the others 40, drawn by JAMB's own sections. Move between subjects whenever you like, as in the CBT centre: A–D to answer, N next, P previous, S submit. Fewer than four subjects makes a short paper at the same pace ({{ per_subject }} minutes a subject). Your answers save as you go, so you can close it and carry on later — but the clock keeps running. At the end you see your score out of 100 per subject and every answer.</p></section>
   {% if past %}
   <h2 class="sa-h">Past papers</h2>
   <div class="sa-list">
@@ -68,12 +73,14 @@
 <script nonce="{{ csp_nonce }}">
 (function(){
   var form = document.getElementById('ppForm'); if (!form) return;
-  var MAX = {{ max_subjects }}, PER = {{ per_subject }}, facts = document.getElementById('ppFacts'), go = document.getElementById('ppStart');
+  var MAX = {{ max_subjects }}, PER = {{ per_subject }}, FULL = {{ full_minutes }}, facts = document.getElementById('ppFacts'), go = document.getElementById('ppStart');
   function sync(){
-    var boxes = [].slice.call(form.querySelectorAll('input[name=subject_id]')), on = boxes.filter(function(b){ return b.checked; }).length;
+    var boxes = [].slice.call(form.querySelectorAll('input[type=checkbox][name=subject_id]')),
+        must = form.querySelectorAll('input[data-must]').length,
+        on = must + boxes.filter(function(b){ return b.checked; }).length;
     boxes.forEach(function(b){ b.disabled = !b.checked && on >= MAX; b.closest('label').classList.toggle('off', b.disabled); });
-    var mins = on * PER;
-    facts.innerHTML = '<span>' + on + ' subject' + (on === 1 ? '' : 's') + '</span><span>' + (mins >= 60 ? Math.floor(mins / 60) + ' h ' + (mins % 60 ? mins % 60 + ' min' : '') : mins + ' min') + '</span><span>Out of ' + (100 * on) + '</span>';
+    var mins = on >= MAX ? FULL : on * PER;
+    facts.innerHTML = '<span>' + on + ' subject' + (on === 1 ? '' : 's') + '</span><span>' + (mins >= 60 ? Math.floor(mins / 60) + ' h ' + (mins % 60 ? mins % 60 + ' min' : '') : mins + ' min') + '</span><span>Out of ' + (100 * on) + '</span>' + (on >= MAX ? '<span>Full UTME</span>' : '<span>Short paper</span>');
     go.disabled = !on;
   }
   form.addEventListener('change', sync); sync();

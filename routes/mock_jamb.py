@@ -5630,7 +5630,8 @@ def study_paper_home():
         return render_template('mock_jamb/study_paper_home.html', student=student, subjects=subs,
                                chosen=sp.default_subject_ids(student), current=sp.in_progress(student),
                                past=sp.history(student), per_subject=sp.MINUTES_PER_SUBJECT,
-                               max_subjects=sp.PAPER_SUBJECTS, scores_of=sp.scores_of)
+                               max_subjects=sp.PAPER_SUBJECTS, scores_of=sp.scores_of,
+                               full_minutes=sp.FULL_MINUTES, english_id=sp.english_id(subs))
     return _inner()
 
 
@@ -5645,7 +5646,7 @@ def study_paper_start():
         sids = [int(x) for x in request.form.getlist('subject_id') if str(x).isdigit()]
         paper = sp.start(student, sids)
         if paper is None:
-            flash('Choose up to four subjects that have questions.', 'info')
+            flash('Choose up to four subjects that have questions (Use of English is always in).', 'info')
             return redirect(url_for('mock_jamb_portal.study_paper_home'))
         return redirect(url_for('mock_jamb_portal.study_paper_sit', paper_id=paper.id))
     return _inner()
@@ -5675,7 +5676,7 @@ def study_paper_sit(paper_id):
             per = sp.scores_of(paper)
             return render_template('mock_jamb/study_paper_result.html', student=student, paper=paper,
                                    per=per, out_of=100 * len(per), review=sp.review(paper),
-                                   wrong=len(sp.wrong_ids(paper)))
+                                   wrong=len(sp.wrong_ids(paper)), timing=sp.timing(paper))
         data = sp.payload(paper)
         db.session.commit()                        # a re-drawn subject is kept
         return render_template('mock_jamb/study_paper_sit.html', student=student, paper=paper, data=data,
@@ -5697,6 +5698,7 @@ def study_paper_save(paper_id):
             return jsonify({'ok': False, 'submitted': True})
         d = request.get_json(silent=True) or {}
         got = sp.save_answers(paper, d.get('answers') or {})
+        sp.save_times(paper, d.get('times') or {})
         db.session.commit()
         return jsonify({'ok': True, 'saved': len(got), 'seconds_left': sp.seconds_left(paper)})
     return _inner()
@@ -5714,6 +5716,7 @@ def study_paper_submit(paper_id):
         d = request.get_json(silent=True) or {}
         if paper.status == 'In progress':
             sp.save_answers(paper, d.get('answers') or {})
+            sp.save_times(paper, d.get('times') or {})
             sp.submit(paper)
         return jsonify({'ok': True, 'url': url_for('mock_jamb_portal.study_paper_sit', paper_id=paper.id)})
     return _inner()

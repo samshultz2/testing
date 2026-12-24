@@ -28,7 +28,7 @@
   {% if not parsed %}
   <div class="sp-card"><p class="sp-help" style="margin:0">These notes can't be split into steps yet. Add lines like <code>=== Step: Rules 1 and 2 ===</code> before each small part, or give the notes at least two <code>##</code> sections.</p></div>
   {% else %}
-  <p class="sp-help">Students read one step, then answer the past questions in that step; getting {{ 4 }} of the last 5 right opens the next step. Check that each question tests its step, and move any that don't. <b>Rule</b> = matched by word patterns, <b>AI</b> = matched by Claude, <b>Teacher</b> = set by a teacher (never changed automatically).</p>
+  <p class="sp-help">Students read one step, then answer the past questions in that step; getting 4 of the last 5 right opens the next step. Check that each question tests its step, and move any that don't. <b>Auto</b> = matched by the app (word patterns, or words shared with the step), <b>AI</b> = matched by Claude, <b>Teacher</b> = set by a teacher (never changed automatically).</p>
   {% if can_edit %}
   <form method="post" style="margin:0 0 1rem">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
@@ -41,7 +41,7 @@
     <h2>{{ g.title }} <small>{{ g.rows|length }} question{{ '' if g.rows|length == 1 else 's' }}</small></h2>
     {% for r in g.rows %}
     <div class="sp-q" id="q{{ r.id }}">
-      <div class="tx">{{ r.text }}<small>{{ r.paper }}{% if r.how %}<span class="sp-tag">{{ {'rule': 'Rule', 'ai': 'AI', 'staff': 'Teacher'}.get(r.how, r.how) }}</span>{% endif %}</small></div>
+      <div class="tx">{{ r.text }}<small>{{ r.paper }}{% if r.how %}<span class="sp-tag">{{ {'rule': 'Auto', 'ai': 'AI', 'staff': 'Teacher'}.get(r.how, r.how) }}</span>{% endif %}</small></div>
       {% if can_edit %}
       <form method="post">
         <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">

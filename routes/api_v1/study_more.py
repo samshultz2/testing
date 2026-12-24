@@ -574,7 +574,8 @@ def study_papers():
     return jsonify(plain({'subjects': sp.choosable_subjects(st), 'chosen': sp.default_subject_ids(st),
                           'current': cur.id if cur is not None else None,
                           'past': [_paper_row(p) for p in sp.history(st)],
-                          'minutes_per_subject': sp.MINUTES_PER_SUBJECT, 'max_subjects': sp.PAPER_SUBJECTS}))
+                          'minutes_per_subject': sp.MINUTES_PER_SUBJECT, 'max_subjects': sp.PAPER_SUBJECTS,
+                          'full_minutes': sp.FULL_MINUTES, 'english_id': sp.english_id(sp.choosable_subjects(st))}))
 
 
 @api_v1_bp.route('/study/papers', methods=['POST'])
@@ -585,7 +586,7 @@ def study_paper_start():
     sids = [int(x) for x in raw if str(x).isdigit()] if isinstance(raw, list) else []
     paper = sp.start(g.api_student, sids)
     if paper is None:
-        return api_error('Choose up to four subjects that have questions.', 400, 'subjects')
+        return api_error('Choose up to four subjects that have questions (Use of English is always in).', 400, 'subjects')
     return jsonify(ok=True, id=paper.id)
 
 
@@ -607,7 +608,7 @@ def study_paper(paper_id):
                 r['image'] = _abs(r.get('image'))
         return jsonify(plain({'status': 'submitted', 'id': paper.id, 'total': paper.total_score,
                               'out_of': 100 * len(per), 'subjects': per, 'review': review,
-                              'wrong': len(sp.wrong_ids(paper))}))
+                              'wrong': len(sp.wrong_ids(paper)), 'timing': sp.timing(paper)}))
     data = sp.payload(paper)
     db.session.commit()                           # a re-drawn subject is kept
     for s in data:
@@ -632,6 +633,7 @@ def study_paper_save(paper_id):
     if paper.status != 'In progress':
         return api_error('This paper has been marked.', 409, 'submitted')
     got = sp.save_answers(paper, body().get('answers') or {})
+    sp.save_times(paper, body().get('times') or {})
     db.session.commit()
     return jsonify(ok=True, saved=len(got), remaining=sp.seconds_left(paper))
 
@@ -645,6 +647,7 @@ def study_paper_submit(paper_id):
         return api_error('Paper not found.', 404, 'none')
     if paper.status == 'In progress':
         sp.save_answers(paper, body().get('answers') or {})
+        sp.save_times(paper, body().get('times') or {})
         sp.submit(paper)
     return jsonify(ok=True, id=paper.id)
 

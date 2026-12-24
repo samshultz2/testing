@@ -1,7 +1,9 @@
 // Practice papers: a full JAMB-style paper the student sits on their own
-// (30 minutes a subject, up to four subjects). Never counts as a school mock.
+// timed like the UTME: Use of English plus three subjects, 180 questions in
+// 2 hours on one clock (a shorter paper keeps the pace: 30 minutes a subject).
+// Never counts as a school mock.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { AppState, Pressable, ScrollView, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useKeepAwake } from 'expo-keep-awake';
 import { api } from '../api';
@@ -24,9 +26,13 @@ export function PaperHomeScreen({ navigation }: any) {
   const [err, setErr] = useState('');
   if (loading && !data) return <Loading page />;
   if (error && !data) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
-  const pick = chosen ?? data.chosen;
-  const toggle = (id: number) => setChosen(pick.includes(id) ? pick.filter((x: number) => x !== id)
+  const eng = data.english_id;
+  const base: number[] = chosen ?? data.chosen;
+  const pick: number[] = eng && !base.includes(eng) ? [eng, ...base].slice(0, data.max_subjects) : base;
+  const toggle = (id: number) => id === eng ? undefined : setChosen(pick.includes(id) ? pick.filter((x: number) => x !== id)
     : pick.length >= data.max_subjects ? pick : [...pick, id]);
+  const full = pick.length >= data.max_subjects;
+  const mins = full ? data.full_minutes : pick.length * data.minutes_per_subject;
   const start = async () => {
     setBusy(true); setErr('');
     try {
@@ -36,7 +42,7 @@ export function PaperHomeScreen({ navigation }: any) {
   };
   return (
     <Screen refreshing={loading} onRefresh={reload}>
-      <P muted style={{ marginBottom: 10 }}>A full paper on your own, timed like JAMB ({data.minutes_per_subject} minutes a subject). It doesn't count towards school mocks.</P>
+      <P muted style={{ marginBottom: 10 }}>Timed like the real UTME: Use of English plus three subjects, 180 questions in 2 hours on one clock. Move between subjects whenever you like. It doesn't count towards school mocks.</P>
       {data.current ? (
         <Card style={{ borderColor: C.brand }}>
           <H2>You have a paper in progress</H2>
@@ -44,18 +50,18 @@ export function PaperHomeScreen({ navigation }: any) {
         </Card>
       ) : (
         <Card>
-          <H2>Choose up to {data.max_subjects} subjects</H2>
+          <H2>Your {data.max_subjects} UTME subjects</H2>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
             {data.subjects.map((s: any) => {
               const on = pick.includes(s.id);
               return (
                 <Pressable key={s.id} onPress={() => toggle(s.id)} style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: on ? C.brand : C.soft }}>
-                  <Text style={{ color: on ? '#fff' : C.brandDark, fontWeight: '600' }}>{s.name}</Text>
+                  <Text style={{ color: on ? '#fff' : C.brandDark, fontWeight: '600' }}>{s.name}{s.id === eng ? ' · compulsory' : ''}</Text>
                 </Pressable>
               );
             })}
           </View>
-          <P muted style={{ marginBottom: 10 }}>{pick.length} chosen · {pick.length * data.minutes_per_subject} minutes</P>
+          <P muted style={{ marginBottom: 10 }}>{pick.length} chosen · {mins >= 60 ? `${Math.floor(mins / 60)} h${mins % 60 ? ` ${mins % 60} min` : ''}` : `${mins} min`} · {full ? 'full UTME' : 'short paper'}</P>
           <Button title="Start paper" busy={busy} disabled={!pick.length} onPress={start} />
           {err ? <Text style={{ color: C.bad, marginTop: 8 }}>{err}</Text> : null}
         </Card>
@@ -89,6 +95,20 @@ export function PaperSitScreen({ route, navigation }: any) {
   const [pal, setPal] = useState(false);
   const sync = useAnswers(`/study/papers/${id}/answers`);
   const submitted = useRef(false);
+  // seconds on each question, for the "where your time went" report
+  const times = useRef<Record<string, number>>({});
+  const onQ = useRef<{ q: number | null; since: number | null }>({ q: null, since: null });
+  const clock = useCallback((next?: number | null, away = false) => {
+    const now = Date.now(), c = onQ.current;
+    if (c.q != null && c.since != null) times.current[c.q] = (times.current[c.q] || 0) + Math.min(now - c.since, 600000) / 1000;
+    onQ.current = { q: next === undefined ? c.q : next, since: away ? null : now };
+  }, []);
+  const timesOut = () => Object.fromEntries(Object.entries(times.current).filter(([, v]) => v >= 1).map(([k, v]) => [k, Math.round(v)]));
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (st) => clock(undefined, st !== 'active'));
+    const t = setInterval(() => { if (submitted.current) return; clock(); api.post(`/study/papers/${id}/answers`, { answers: {}, times: timesOut() }).catch(() => {}); }, 30000);
+    return () => { sub.remove(); clearInterval(t); };
+  }, [clock, id]);
 
   const subjects: { id: number; name: string; qs: Flat[] }[] = useMemo(() => (paper?.subjects || []).map((s: any) => ({
     id: s.id, name: s.name,
@@ -110,7 +130,8 @@ export function PaperSitScreen({ route, navigation }: any) {
     submitted.current = true; setBusy(true);
     try {
       try { await sync.flush(); } catch { /* sent with the submit */ }
-      await api.post(`/study/papers/${id}/submit`, { answers: sync.answers });
+      clock(undefined, true);
+      await api.post(`/study/papers/${id}/submit`, { answers: sync.answers, times: timesOut() });
       navigation.replace('PaperResult', { id });
     } catch (e: any) {
       submitted.current = false; setBusy(false);
@@ -135,6 +156,11 @@ export function PaperSitScreen({ route, navigation }: any) {
   const answered = subjects.reduce((n, s) => n + s.qs.filter((x) => sync.answers[String(x.id)]).length, 0);
   const go = (k: number) => setPos(pos.map((p, j) => (j === sub ? k : p)));
   const lastOfAll = sub === subjects.length - 1 && i === S.qs.length - 1;
+  if (q && onQ.current.q !== q.id) clock(q.id);
+  const askSubmit = async () => {
+    const missing = total - answered;
+    if (await confirm('Submit your paper?', missing ? `You have ${missing} unanswered question(s) — they count as wrong.` : 'Mark your paper now?', 'Submit')) finish();
+  };
   if (!q) return <Screen><P muted>No questions in {S.name}.</P></Screen>;
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
@@ -142,6 +168,10 @@ export function PaperSitScreen({ route, navigation }: any) {
         <Text style={{ flex: 1, color: C.muted }}>{answered}/{total} answered</Text>
         {isCalcSubject(S.name) ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
         <Text style={{ fontWeight: '700', fontSize: 17, color: left < 300 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
+        <Pressable onPress={askSubmit} disabled={busy} accessibilityRole="button" accessibilityLabel="Submit paper"
+          style={{ marginLeft: 10, backgroundColor: C.brand, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7 }}>
+          <Text style={{ color: '#fff', fontWeight: '700' }}>Submit</Text>
+        </Pressable>
       </View>
       <View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ padding: 8, gap: 6 }}>
@@ -165,10 +195,7 @@ export function PaperSitScreen({ route, navigation }: any) {
         <Button title={`${i + 1}/${S.qs.length}`} kind="ghost" style={{ flex: 1 }} onPress={() => setPal(true)} />
         {!lastOfAll
           ? <Button title="Next" iconRight="chevron-forward" style={{ flex: 1 }} onPress={() => (i < S.qs.length - 1 ? go(i + 1) : setSub(sub + 1))} />
-          : <Button title="Submit" busy={busy} style={{ flex: 1 }} onPress={async () => {
-              const missing = total - answered;
-              if (await confirm('Submit your paper?', missing ? `You have ${missing} unanswered question(s) — they count as wrong.` : 'Mark your paper now?', 'Submit')) finish();
-            }} />}
+          : <Button title="Submit" busy={busy} style={{ flex: 1 }} onPress={askSubmit} />}
       </View>
       <Palette visible={pal} title={S.name} count={S.qs.length} current={i} onClose={() => setPal(false)} onPick={go}
         answered={(k) => !!sync.answers[String(S.qs[k].id)]} />
@@ -230,6 +257,7 @@ export function PaperResultScreen({ route, navigation }: any) {
           </View>
         ))}
       </Card>
+      {data.timing ? <TimeCard t={data.timing} /> : null}
       <Button title="See the answers" onPress={() => setShow('review')} />
       {data.wrong ? (
         <Button title={`Practise the ${data.wrong} you missed`} kind="ghost" style={{ marginTop: 10 }}
@@ -237,5 +265,33 @@ export function PaperResultScreen({ route, navigation }: any) {
       ) : null}
       <Button title="Back to practice papers" kind="ghost" style={{ marginTop: 10 }} onPress={() => navigation.navigate('PaperHome')} />
     </Screen>
+  );
+}
+
+function TimeCard({ t }: { t: any }) {
+  const tone = (a: number) => (a > 1.5 * t.pace ? C.bad : a > t.pace ? '#b45309' : C.good);
+  return (
+    <Card>
+      <H2>Where your time went</H2>
+      <P muted>JAMB gives you about {t.pace} seconds a question (180 in 2 hours). You averaged <Text style={{ fontWeight: '700', color: tone(t.average) }}>{t.average} s</Text>.</P>
+      {t.subjects.map((s: any) => (
+        <View key={s.subject_id} style={{ paddingVertical: 6 }}>
+          <View style={{ flexDirection: 'row' }}>
+            <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>{s.name}</Text>
+            <Text style={{ fontWeight: '700', color: tone(s.average) }}>{s.average} s</Text>
+          </View>
+          <Text style={{ color: C.muted, fontSize: 12 }}>{Math.round(s.seconds / 60)} min on {s.questions} questions{s.average > t.pace ? ' · slower than JAMB pace' : ''}</Text>
+        </View>
+      ))}
+      {t.slow_topics.length ? (
+        <View style={{ marginTop: 8 }}>
+          <Text style={{ fontWeight: '700', color: C.ink, marginBottom: 4 }}>Topics that slowed you down</Text>
+          {t.slow_topics.map((x: any, k: number) => (
+            <Text key={k} style={{ color: C.ink, fontSize: 13, marginBottom: 3 }}>• {x.topic} <Text style={{ color: C.muted }}>({x.subject})</Text> · {x.average} s a question · {x.right} of {x.questions} right</Text>
+          ))}
+          <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>Practise these with short timed quizzes, so the steps become quick.</Text>
+        </View>
+      ) : null}
+    </Card>
   );
 }

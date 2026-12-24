@@ -226,3 +226,25 @@ def test_mixed_practice_takes_turns_across_topics(app, four):
         got = Counter(q.topic for q in study.build_set(st, sid, 'practice', n=20))
         assert got['Small'] == 2 and sum(got.values()) == 20             # a small topic runs out; the rest fill in
         assert {q.topic for q in study.build_set(st, sid, 'practice', n=10, topic='Big')} == {'Big'}
+
+
+def test_any_subject_matches_questions_by_shared_words():
+    """No teacher, Claude or built-in rule: a question goes to the step whose
+    key words it shares; a question that fits none stays in the final step."""
+    from utils import topic_steps as ts
+    note = ("## Key ideas\n### Cell structure\n- The **nucleus** controls the cell; **mitochondria** release energy.\n"
+            "### Mendelian genetics\n- A **dominant** allele hides a **recessive** one; a monohybrid cross gives **3:1**.\n"
+            "- **Genotype** is the genes; **phenotype** is what you see.\n"
+            "### Osmosis and diffusion\n- **Osmosis** is water moving through a selectively permeable membrane.\n")
+    p = ts.parse(note)
+
+    def q(i, t, *o, ex=''):
+        o = list(o) + [''] * (5 - len(o))
+        return SimpleNamespace(id=i, question_text=t, option_a=o[0], option_b=o[1], option_c=o[2], option_d=o[3],
+                               option_e=o[4], explanation=ex)
+    got = ts.word_match(p, [q(1, 'Which organelle releases energy?', 'Nucleus', 'Mitochondria'),
+                            q(2, 'Two heterozygous tall plants are crossed. The ratio is', '1:1', '3:1', ex='Dominant over recessive.'),
+                            q(3, 'Water enters a cell in distilled water by', 'diffusion', 'osmosis'),
+                            q(4, 'Which of these is a vertebrate?', 'frog', 'snail')])
+    keys = [s['key'] for s in p['steps']]
+    assert got == {1: keys[0], 2: keys[1], 3: keys[2]}

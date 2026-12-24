@@ -7,9 +7,10 @@
   function start(cfg, csrf) {
     var SUBJ = cfg.paper, ans = cfg.answers || {}, flags = {}, LKEY = 'sx-paper-' + cfg.id;
     var s = 0, k = 0, dirty = false, saving = false, ended = false, saveT = null;
+    var times = {}, curQ = null, since = Date.now();      // seconds spent on each question
     var card = document.getElementById('pqCard'), tabs = document.getElementById('pqTabs');
     var savedEl = document.getElementById('pqSaved'), countEl = document.getElementById('pqCount');
-    try { var local = JSON.parse(localStorage.getItem(LKEY) || 'null'); if (local) { Object.assign(ans, local.answers || {}); flags = local.flags || {}; if (local.answers && Object.keys(local.answers).length) dirty = true; } } catch (e) {}
+    try { var local = JSON.parse(localStorage.getItem(LKEY) || 'null'); if (local) { Object.assign(ans, local.answers || {}); flags = local.flags || {}; times = local.times || {}; if (local.answers && Object.keys(local.answers).length) dirty = true; } } catch (e) {}
     SUBJ.forEach(function (sub) {
       sub.flat = [];
       sub.groups.forEach(function (g) { g.questions.forEach(function (q) { sub.flat.push({q: q, passage: g.passage || null}); }); });
@@ -17,7 +18,13 @@
 
     function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
     function saver() { try { return localStorage.getItem('sx-saver') === '1'; } catch (e) { return false; } }
-    function keep() { try { localStorage.setItem(LKEY, JSON.stringify({answers: ans, flags: flags})); } catch (e) {} }
+    function keep() { try { localStorage.setItem(LKEY, JSON.stringify({answers: ans, flags: flags, times: times})); } catch (e) {} }
+    function clock() {                                    // add the time since the last look to the question on screen
+      var now = Date.now();
+      if (curQ && since) times[curQ] = (times[curQ] || 0) + Math.min(now - since, 600000) / 1000;
+      since = document.visibilityState === 'hidden' ? null : now;
+    }
+    function timesOut() { var o = {}; Object.keys(times).forEach(function (q) { if (times[q] >= 1) o[q] = Math.round(times[q]); }); return o; }
     function answeredIn(sub) { return sub.flat.filter(function (x) { return ans[x.q.id]; }).length; }
     function totalAnswered() { return SUBJ.reduce(function (n, sub) { return n + answeredIn(sub); }, 0); }
     function totalQs() { return SUBJ.reduce(function (n, sub) { return n + sub.flat.length; }, 0); }
@@ -30,7 +37,8 @@
     function save(keepalive) {
       if (!dirty || saving || ended) return;
       saving = true; dirty = false; setSaved('Saving…');
-      post(cfg.save, {answers: ans}, keepalive).then(function (r) {
+      clock();
+      post(cfg.save, {answers: ans, times: timesOut()}, keepalive).then(function (r) {
         saving = false; setSaved('Saved');
         if (r.submitted) location.reload();
       }).catch(function () { saving = false; dirty = true; setSaved(navigator.onLine === false ? 'Kept on this phone' : 'Not saved yet'); });
@@ -70,7 +78,7 @@
       renderTabs(); grid(document.getElementById('pqSideGrid'));
       if (window.renderMath) window.renderMath(card);
     }
-    function go(si, ki) { s = si; k = ki; render(); window.scrollTo({top: 0}); }
+    function go(si, ki) { clock(); s = si; k = ki; curQ = SUBJ[s].flat[k] ? SUBJ[s].flat[k].q.id : null; render(); window.scrollTo({top: 0}); }
     function next() {
       var sub = SUBJ[s];
       if (k + 1 < sub.flat.length) go(s, k + 1);
@@ -92,10 +100,10 @@
       openSheet('pqSheetSubmit');
     }
     function submit(auto) {
-      if (ended) return; ended = true; clearInterval(timer); closeSheets();
+      if (ended) return; clock(); ended = true; clearInterval(timer); closeSheets();
       card.innerHTML = '<p class="sa-muted" style="text-align:center;margin:1.5rem 0"><i class="fas fa-circle-notch fa-spin"></i> ' + (auto ? 'Time\'s up — marking your paper…' : 'Marking your paper…') + '</p>';
       (function attempt(n) {
-        post(cfg.submit, {answers: ans}).then(function (r) {
+        post(cfg.submit, {answers: ans, times: timesOut()}).then(function (r) {
           try { localStorage.removeItem(LKEY); } catch (e) {}
           location.href = r.url;
         }).catch(function () {
@@ -153,10 +161,15 @@
       else if (key === 'S') { e.preventDefault(); openSubmit(); }
       else if (key === 'F') { var fb = card.querySelector('[data-flag]'); if (fb) fb.click(); }
     });
-    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(true); });
+    document.addEventListener('visibilitychange', function () {
+      clock();                                            // time away from the page isn't counted
+      if (document.visibilityState === 'hidden') { dirty = true; keep(); save(true); }
+    });
+    setInterval(function () { if (!ended && document.visibilityState !== 'hidden') { clock(); keep(); dirty = true; save(); } }, 30000);
     window.addEventListener('online', function () { document.getElementById('sxOff').classList.remove('on'); save(); });
     window.addEventListener('offline', function () { document.getElementById('sxOff').classList.add('on'); });
     if (navigator.onLine === false) document.getElementById('sxOff').classList.add('on');
+    curQ = SUBJ[s].flat[k] ? SUBJ[s].flat[k].q.id : null; since = Date.now();
     render();
     if (dirty) save();
   }
