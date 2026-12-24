@@ -644,6 +644,20 @@ class StudyPaper(db.Model):
     scores = db.Column(db.Text)                   # JSON [{subject_id, name, score, correct, total}]
 
 
+class StudyBuddy(db.Model):
+    """Two classmates studying together (utils/study_buddy.py): from_id asked,
+    to_id said yes (status 'accepted') or hasn't yet ('pending')."""
+    __tablename__ = 'study_buddies'
+    __table_args__ = (db.UniqueConstraint('from_id', 'to_id', name='uq_study_buddy'),)
+
+    id = db.Column(db.Integer, primary_key=True)
+    from_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), nullable=False, index=True)
+    to_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), nullable=False, index=True)
+    status = db.Column(db.String(10), nullable=False, default='pending')
+    created_at = db.Column(db.DateTime, default=datetime.now)
+    accepted_at = db.Column(db.DateTime)
+
+
 class StudyBadge(db.Model):
     """A badge a student earned while studying (utils/badges.py), kept once
     with the day it was earned; seen = the student has looked at it."""

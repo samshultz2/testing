@@ -996,3 +996,71 @@ export function BadgesScreen() {
     </Screen>
   );
 }
+
+/** Study with a friend: classmates see each other's effort (never scores). */
+export function FriendsScreen() {
+  const { data, error, loading, reload } = useLoad(() => api.get('/study/friends'), []);
+  const [busy, setBusy] = useState<number | null>(null);
+  const act = async (key: number, fn: () => Promise<any>) => {
+    setBusy(key);
+    try { await fn(); await reload(); } catch (e: any) { await confirm('Study friends', e?.message || 'That did not work.', 'OK'); }
+    finally { setBusy(null); }
+  };
+  if (loading && !data) return <Loading page />;
+  if (error || !data) return <Screen><ErrorBox message={error || 'Could not load study friends.'} onRetry={reload} /></Screen>;
+  const line = (f: any) => `🔥 ${f.streak} day${f.streak === 1 ? '' : 's'} in a row · ${f.week} question${f.week === 1 ? '' : 's'} this week`
+    + (f.goal ? ` · goal ${f.goal.pct}%${f.goal.met ? ' ✅' : ''}` : '') + (f.today ? ' · studied today' : ' · not yet today');
+  return (
+    <Screen refreshing={loading} onRefresh={reload}>
+      <H1>Study friends</H1>
+      <P>Keep each other going — up to {data.max} classmates.</P>
+      {data.incoming.length ? (
+        <>
+          <H2>Asking you</H2>
+          <Card>
+            {data.incoming.map((r: any) => (
+              <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6, gap: 8 }}>
+                <Text style={{ flex: 1, fontWeight: '700', color: C.ink }}>{r.name}</Text>
+                <Button title="Yes" busy={busy === r.id} onPress={() => act(r.id, () => api.post(`/study/friends/${r.id}/accept`, {}))} />
+                <Button title="No" kind="ghost" onPress={() => act(r.id, () => api.post(`/study/friends/${r.id}/remove`, {}))} />
+              </View>
+            ))}
+          </Card>
+        </>
+      ) : null}
+      <H2>This week</H2>
+      <Card style={{ paddingVertical: 4 }}>
+        <Row title="You" sub={line(data.me)} />
+        {data.friends.map((f: any) => (
+          <Row key={f.id} title={f.name} sub={line(f)} onPress={async () => {
+            if (await confirm('Stop being study friends?', `${f.name} will no longer see your streak, and you won't see theirs.`, 'Stop'))
+              act(f.id, () => api.post(`/study/friends/${f.id}/remove`, {}));
+          }} />
+        ))}
+        {!data.friends.length ? <P>No study friends yet — ask a classmate below.</P> : null}
+      </Card>
+      {data.outgoing.length ? (
+        <>
+          <H2>Waiting for a yes</H2>
+          <Card style={{ paddingVertical: 4 }}>
+            {data.outgoing.map((r: any) => (
+              <Row key={r.id} title={r.name} sub="Asked · tap to take back" onPress={() => act(r.id, () => api.post(`/study/friends/${r.id}/remove`, {}))} />
+            ))}
+          </Card>
+        </>
+      ) : null}
+      {data.classmates.length ? (
+        <>
+          <H2>Ask a classmate</H2>
+          <Card style={{ paddingVertical: 4 }}>
+            {data.classmates.map((m: any) => (
+              <Row key={m.id} title={m.name} sub={busy === -m.id ? 'Asking…' : 'Tap to ask'}
+                onPress={() => act(-m.id, () => api.post('/study/friends', { friend_id: m.id }))} />
+            ))}
+          </Card>
+        </>
+      ) : null}
+      <P>Study friends see only your streak, how many questions you did this week, whether you studied today and your weekly goal — never your scores or answers.</P>
+    </Screen>
+  );
+}

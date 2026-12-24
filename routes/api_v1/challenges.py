@@ -89,3 +89,55 @@ def challenges_decline(cid):
     except sc.ChallengeError as e:
         return _err(e)
     return jsonify(ok=True)
+
+
+# ---- study friends (see utils.study_buddy) ----------------------------------
+def _buddy_err(e):
+    return api_error(str(e), 404 if e.code in ('off', 'none') else 409 if e.code in ('exists', 'too_many') else 400, e.code)
+
+
+@api_v1_bp.route('/study/friends')
+@student_required
+def friends_list():
+    from utils import study_buddy as sb
+    sb.ensure_table()
+    if not sb.enabled():
+        return api_error('Your school has turned this off.', 404, 'off')
+    return jsonify(plain(sb.view(g.api_student)))
+
+
+@api_v1_bp.route('/study/friends', methods=['POST'])
+@student_required
+def friends_ask():
+    from utils import study_buddy as sb
+    sb.ensure_table()
+    d = request.get_json(silent=True) or request.form
+    try:
+        row = sb.ask(g.api_student, int(d.get('friend_id') or 0))
+    except (TypeError, ValueError):
+        return api_error('Choose a classmate.', 400, 'bad')
+    except sb.BuddyError as e:
+        return _buddy_err(e)
+    return jsonify({'ok': True, 'status': row.status}), 201
+
+
+@api_v1_bp.route('/study/friends/<int:rid>/accept', methods=['POST'])
+@student_required
+def friends_accept(rid):
+    from utils import study_buddy as sb
+    try:
+        sb.accept(g.api_student, rid)
+    except sb.BuddyError as e:
+        return _buddy_err(e)
+    return jsonify({'ok': True})
+
+
+@api_v1_bp.route('/study/friends/<int:rid>/remove', methods=['POST'])
+@student_required
+def friends_remove(rid):
+    from utils import study_buddy as sb
+    try:
+        sb.remove(g.api_student, rid)
+    except sb.BuddyError as e:
+        return _buddy_err(e)
+    return jsonify({'ok': True})

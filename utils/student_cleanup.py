@@ -19,10 +19,10 @@ from sqlalchemy import event
 def _tables():
     from models import (StudyAnswer, StudyBookmark, StudyDaily, StudyNote, StudyPaper, StudyProgress, StudyPrefs,
                         StudentPushSubscription, StudyCard, StudyPlan, StudyAssignmentResult, StudentPresence,
-                        CBTLoginEvent, CBTDeviceSession)
+                        CBTLoginEvent, CBTDeviceSession, StudyBadge)
     return [StudyAnswer, StudyBookmark, StudyDaily, StudyNote, StudyPaper, StudyProgress, StudyPrefs,
             StudentPushSubscription, StudyCard, StudyPlan, StudyAssignmentResult, StudentPresence,
-            CBTLoginEvent, CBTDeviceSession]
+            CBTLoginEvent, CBTDeviceSession, StudyBadge]
 
 
 def _before_delete(mapper, connection, target):
@@ -35,6 +35,13 @@ def _before_delete(mapper, connection, target):
                 connection.execute(t.delete().where(t.c.student_id == sid))
         except Exception:
             pass                                # e.g. a table an old tenant DB doesn't have
+    from models import StudyBuddy
+    t = StudyBuddy.__table__
+    try:
+        with connection.begin_nested():         # study friends: either side
+            connection.execute(t.delete().where((t.c.from_id == sid) | (t.c.to_id == sid)))
+    except Exception:
+        pass
     t = QuestionReport.__table__
     try:
         with connection.begin_nested():

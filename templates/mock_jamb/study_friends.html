@@ -1,0 +1,71 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Study friends · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.portal-wrap{max-width:860px}
+.fr{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:.75rem 0;border-bottom:1px solid #eef2f7}
+.fr:last-child{border-bottom:0}
+.fr .av{width:44px;height:44px;border-radius:14px;background:#e0e7ff;color:#3730a3;display:flex;align-items:center;justify-content:center;font-weight:800}
+.fr .av.me{background:#dcfce7;color:#15803d}
+.fr b{display:block;color:#0f172a}.fr small{display:block;color:#64748b;font-size:.84rem}
+.fr .pill{display:inline-block;font-size:.72rem;font-weight:800;border-radius:999px;padding:.1rem .5rem;margin-left:.3rem;vertical-align:middle}
+.pill.on{background:#dcfce7;color:#15803d}.pill.off{background:#f1f5f9;color:#64748b}
+.fr form{margin:0}
+.fr-ask{display:flex;gap:.5rem;flex-wrap:wrap}
+.fr-ask select{flex:1;min-width:180px;height:42px;border-radius:12px;border:1px solid #cbd5e1;padding:0 .6rem;background:#fff}
+.ghost-x{border:0;background:none;color:#94a3b8;cursor:pointer;font-size:.85rem}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to Study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>Study friends</h1><p>Keep each other going — up to {{ v.max }} classmates</p></div>
+</header>
+
+{% if v.incoming %}
+<section class="sa-card">
+  <h2 class="sa-h" style="margin-top:0">Asking you</h2>
+  {% for r in v.incoming %}
+  <div class="fr"><span class="av">{{ r.name[:1] }}</span><span><b>{{ r.name }}</b><small>wants to be study friends</small></span>
+    <span style="display:flex;gap:.4rem">
+      <form method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ r.id }}"><button class="p-btn sm" name="action" value="accept">Yes</button></form>
+      <form method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ r.id }}"><button class="p-btn sm ghost" name="action" value="remove">No</button></form>
+    </span></div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="sa-card">
+  <h2 class="sa-h" style="margin-top:0">This week</h2>
+  {% macro card(f, me=false) %}
+  <div class="fr"><span class="av{{ ' me' if me }}">{{ f.name[:1] }}</span>
+    <span><b>{{ 'You' if me else f.name }}<span class="pill {{ 'on' if f.today else 'off' }}">{{ 'studied today' if f.today else 'not yet today' }}</span></b>
+      <small>🔥 {{ f.streak }} day{{ '' if f.streak == 1 else 's' }} in a row · {{ f.week }} question{{ '' if f.week == 1 else 's' }} this week{% if f.goal %} · goal {{ f.goal.pct }}%{% if f.goal.met %} ✅{% endif %}{% endif %}</small></span>
+    {% if not me %}<form method="post" data-confirm="Stop being study friends with {{ f.name }}?"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ f.id }}"><button class="ghost-x" name="action" value="remove" aria-label="Stop being study friends with {{ f.name }}"><i class="fas fa-xmark" aria-hidden="true"></i></button></form>{% else %}<span></span>{% endif %}
+  </div>
+  {% endmacro %}
+  {{ card(v.me, true) }}
+  {% for f in v.friends %}{{ card(f) }}{% endfor %}
+  {% if not v.friends %}<p class="p-muted" style="margin:.6rem 0 0">No study friends yet — ask a classmate below.</p>{% endif %}
+</section>
+
+{% if v.outgoing %}
+<section class="sa-card">
+  <h2 class="sa-h" style="margin-top:0">Waiting for a yes</h2>
+  {% for r in v.outgoing %}
+  <div class="fr"><span class="av">{{ r.name[:1] }}</span><span><b>{{ r.name }}</b><small>asked</small></span>
+    <form method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ r.id }}"><button class="ghost-x" name="action" value="remove">Take back</button></form></div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if v.classmates %}
+<section class="sa-card">
+  <h2 class="sa-h" style="margin-top:0">Ask a classmate</h2>
+  <form method="post" class="fr-ask">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <select name="friend_id" aria-label="Classmate" required>{% for m in v.classmates %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}</select>
+    <button class="p-btn" name="action" value="ask"><i class="fas fa-user-plus" aria-hidden="true"></i> Ask</button>
+  </form>
+</section>
+{% endif %}
+<p class="p-muted" style="font-size:.84rem">Study friends see only your streak, how many questions you did this week, whether you studied today and your weekly goal — never your scores or answers.</p>
+{% endblock %}

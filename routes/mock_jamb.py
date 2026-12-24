@@ -4743,7 +4743,11 @@ def study_home():
         except Exception:
             db.session.rollback()
             badge_sum = None
+        from utils import study_buddy as _sbd
+        _sbd.ensure_table()
+        friends_waiting = _sbd.waiting(student) if _sbd.enabled() else None
         return render_template('mock_jamb/study_home.html', student=student, word=word, badge_sum=badge_sum,
+                               friends_waiting=friends_waiting,
                                plan_today=plan_today, cards=sc.deck_counts(student),
                                fix=sp.mock_fix(student), paper_open=sp.in_progress(student) is not None,
                                past_papers=sp.history(student, 3), target=study.target_info(student),
@@ -5941,6 +5945,39 @@ def study_card_grade(card_id):
         db.session.commit()
         return jsonify({'ok': True, 'box': card.box, 'due': card.due.isoformat() if card.due else None,
                         'mastered': card.box >= sc.MASTERED_BOX})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/friends', methods=['GET', 'POST'])
+def study_friends():
+    """Study with a friend: ask a classmate, say yes, see each other's effort."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study_buddy as sb
+        student = _study_student()
+        sb.ensure_table()
+        if not sb.enabled():
+            flash('Your school has turned this off.', 'info')
+            return redirect(url_for('mock_jamb_portal.study_home'))
+        if request.method == 'POST':
+            action = request.form.get('action')
+            try:
+                if action == 'ask':
+                    row = sb.ask(student, request.form.get('friend_id', type=int) or 0)
+                    flash('You are study friends now.' if row.status == 'accepted' else
+                          'Asked — you will see each other once they say yes.', 'success')
+                elif action == 'accept':
+                    sb.accept(student, request.form.get('id', type=int) or 0)
+                    flash('You are study friends now.', 'success')
+                elif action == 'remove':
+                    sb.remove(student, request.form.get('id', type=int) or 0)
+                    flash('Done.', 'success')
+            except sb.BuddyError as e:
+                flash(str(e), 'info')
+            return redirect(url_for('mock_jamb_portal.study_friends'))
+        return render_template('mock_jamb/study_friends.html', student=student, v=sb.view(student))
     return _inner()
 
 

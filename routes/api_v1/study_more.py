@@ -67,6 +67,15 @@ def home_extras(st):
             out['challenges'] = {'waiting': len(sc.waiting_for(st))}
     except Exception:
         pass
+    out['friends'] = None
+    try:
+        from utils import study_buddy as sb
+        if sb.enabled():
+            sb.ensure_table()
+            out['friends'] = {'waiting': sb.waiting(st)}
+    except Exception:
+        from models import db
+        db.session.rollback()
     return out
 
 
