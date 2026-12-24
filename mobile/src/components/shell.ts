@@ -63,13 +63,15 @@ window.renderQ=function(q){var h='';
   post({type:'pick',key:q.selected})})});
  window.__fitImgs(r);window.__typeset();};
 // Pictures: scanned diagrams are often small, so any real picture (not a tiny
-// inline symbol) fills the width; tapping one outside an option opens it large.
+// inline symbol) fills the width; tapping one outside an option opens it large
+// (in the app: full screen with pinch to zoom; on the web: in the page).
 window.__fitImgs=function(r){(r||document).querySelectorAll('img').forEach(function(im){
  if(im.getAttribute('width')||im.getAttribute('height')||im.style.width||im.style.height)return;
  var f=function(){if(im.naturalWidth>=80&&im.naturalHeight>=40)im.classList.add('fit')};
  if(im.complete&&im.naturalWidth)f();else im.addEventListener('load',f)})};
 document.addEventListener('click',function(e){var im=e.target;
  if(!im||im.tagName!=='IMG'||!im.classList.contains('fit')||im.closest('.opt')||im.closest('#zoom'))return;
+ if(window.ReactNativeWebView){post({type:'zoom',src:im.src});return}
  var z=document.getElementById('zoom');if(!z){z=document.createElement('div');z.id='zoom';
   z.innerHTML='<span class="x">Close ✕</span><img><div class="hint">Tap the picture to zoom in or out</div>';document.body.appendChild(z);
   z.addEventListener('click',function(ev){if(ev.target.tagName==='IMG'){z.classList.toggle('big')}else{z.style.display='none'}})}

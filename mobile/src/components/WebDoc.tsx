@@ -1,7 +1,8 @@
-import React, { forwardRef, useImperativeHandle, useMemo, useRef } from 'react';
+import React, { forwardRef, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { shellHtml } from './shell';
+import ZoomPicture from './ZoomPicture';
 import { isOnline } from '../offline/net';
 import { localMath } from '../offline/maths';
 
@@ -11,6 +12,7 @@ type Props = { base: string; dollars?: boolean; body?: string; local?: boolean; 
 /** A sandboxed page for question/answer HTML and maths. */
 const WebDoc = forwardRef<WebDocHandle, Props>(({ base, dollars = false, body = '', local = false, selectable = false, onMessage }, ref) => {
   const wv = useRef<WebView>(null);
+  const [zoom, setZoom] = useState<string | null>(null);
   // Offline (or an offline set): draw maths with the copy kept on the phone.
   const lm = local || !isOnline() ? localMath() : null;
   const html = useMemo(() => shellHtml(base, dollars, body, lm), [base, dollars, body, lm]);
@@ -21,7 +23,13 @@ const WebDoc = forwardRef<WebDocHandle, Props>(({ base, dollars = false, body = 
         javaScriptEnabled domStorageEnabled={false} setSupportMultipleWindows={false}
         allowsLinkPreview={false} textInteractionEnabled={selectable}
         onShouldStartLoadWithRequest={(r) => r.url === 'about:blank' || r.url.startsWith(base) || r.url.startsWith('data:')}
-        onMessage={(e) => { try { onMessage && onMessage(JSON.parse(e.nativeEvent.data)); } catch { /* ignore */ } }} />
+        onMessage={(e) => {
+          let m: any; try { m = JSON.parse(e.nativeEvent.data); } catch { return; }
+          // a tapped picture: full screen, pinch to zoom
+          if (m && m.type === 'zoom') { if (typeof m.src === 'string' && /^(https?:|data:image\/)/.test(m.src)) setZoom(m.src); return; }
+          onMessage && onMessage(m);
+        }} />
+      <ZoomPicture uri={zoom} onClose={() => setZoom(null)} />
     </View>
   );
 });
