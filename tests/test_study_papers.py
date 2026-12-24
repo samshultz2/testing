@@ -446,7 +446,7 @@ def test_ready_made_english_notes(app, cleanup):
             rows = TopicNote.query.filter_by(subject_id=sids[0]).all()
             assert {r.topic for r in rows} == set(english_notes.NOTES) and all(r.status == 'published' for r in rows)
             ws = next(r for r in rows if r.topic == 'Word Stress')
-            assert 'noun – verb pairs' in ws.body and '## Answers' in ws.body
+            assert 'Nouns in front, verbs at the back' in ws.body and '🧠' in ws.body and '## Answers' in ws.body
             assert [f['id'] for f in tn.facts(sids[0], 'Word Stress')] == [qids[0]]
             assert [f['id'] for f in tn.facts(sids[0], 'Concord')] == [qids[1]]
             items = {i['id']: i for i in study.serialize([db.session.get(MockJAMBQuestion, i) for i in qids[:3]],
@@ -460,7 +460,7 @@ def test_ready_made_english_notes(app, cleanup):
         prac = c.get('/exam/mock-jamb/study/%d/go?mode=practice&topic=Word%%20Stress&n=10' % sids[0]).get_data(as_text=True)
         assert [i['id'] for i in _items(prac)] == [qids[0]]
         note = c.get('/exam/mock-jamb/study/%d/notes?topic=Concord' % sids[0]).get_data(as_text=True)
-        assert 'Neither the teacher nor the students' in note
+        assert 'Nearest neighbour wins' in note
         with app.app_context():
             assert TopicNote.query.filter_by(subject_id=sids[0], topic='Rhymes').first() is None
     finally:
@@ -473,3 +473,39 @@ def test_ready_made_english_notes(app, cleanup):
                 db.session.get(Subject, sid_).name = 'English Language'
             db.session.commit()
         english_notes._done.clear()
+
+
+def test_english_notes_upgrade_keeps_teacher_edits(app, cleanup, monkeypatch):
+    from models import TopicNote, SchoolSettings
+    from utils import english_notes
+    c, sids, stid = cleanup
+    with app.app_context():
+        eng = db.session.get(Subject, sids[0])
+        orig = eng.name
+        eng.name = 'English Language'
+        clash = [s.id for s in Subject.query.filter(Subject.name == 'English Language', Subject.id != eng.id).all()]
+        for sid_ in clash:
+            db.session.get(Subject, sid_).name = 'English Language (x)'
+        TopicNote.query.filter_by(subject_id=eng.id).delete()
+        for t in english_notes.NOTES:
+            if t != 'Concord':                       # Concord: deleted by a teacher
+                db.session.add(TopicNote(subject_id=eng.id, topic=t, status='published', source='staff',
+                                         body='old text\n' if t != 'Rhymes' else 'teacher edited\n'))
+        SchoolSettings.set(english_notes.SETTING, '1:%d' % eng.id, 'string', '')
+        db.session.commit()
+        monkeypatch.setattr(english_notes, 'OLD_BODIES', {t: (english_notes._sha('old text\n'),) for t in english_notes.NOTES})
+        english_notes._done.clear()
+        try:
+            english_notes.ensure(eng.id)
+            rows = {r.topic: r for r in TopicNote.query.filter_by(subject_id=eng.id).all()}
+            assert '🧠' in rows['Vowels'].body and 'Say, my boy, go now' in rows['Vowels'].body
+            assert rows['Rhymes'].body == 'teacher edited\n'
+            assert 'Concord' not in rows
+        finally:
+            TopicNote.query.filter_by(subject_id=eng.id).delete()
+            SchoolSettings.set(english_notes.SETTING, '', 'string', '')
+            db.session.get(Subject, sids[0]).name = orig
+            for sid_ in clash:
+                db.session.get(Subject, sid_).name = 'English Language'
+            db.session.commit()
+            english_notes._done.clear()
