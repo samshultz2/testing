@@ -29,7 +29,7 @@ const SEEN = 'upd_seen';
 const PREF = 'upd_on';
 const PUSH = 'upd_push';
 const TABS = new Set(['Home', 'Exams', 'Study', 'Results', 'Me']);
-const STACK = new Set(['Notices', 'Offline', 'Timetable', 'Progress', 'Challenge', 'Challenges', 'Plan', 'TopicNotes', 'TopicSteps', 'PaperHome', 'Updates']);
+const STACK = new Set(['Notices', 'Offline', 'Timetable', 'Progress', 'Challenge', 'Challenges', 'Plan', 'TopicNotes', 'TopicSteps', 'PaperHome', 'Updates', 'MyReports']);
 
 type Item = { key: string; kind: string; title: string; body: string; screen: string; params?: any };
 

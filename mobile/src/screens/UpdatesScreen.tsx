@@ -14,7 +14,7 @@ import type { IconName, Tint } from '../ui';
 const READ = 'upd_inbox_read';
 const LOOK: Record<string, [IconName, Tint]> = {
   result: ['ribbon', 'green'], test: ['create', 'rose'], work: ['book', 'indigo'], challenge: ['flash', 'orange'],
-  week: ['stats-chart', 'cyan'], plan: ['map', 'violet'], notice: ['megaphone', 'amber'], nudge: ['alarm', 'indigo'],
+  week: ['stats-chart', 'cyan'], plan: ['map', 'violet'], notice: ['megaphone', 'amber'], nudge: ['alarm', 'indigo'], fixed: ['checkmark-circle', 'green'],
 };
 
 async function readKeys(): Promise<string[]> { return (await vault.get<string[]>(READ).catch(() => null)) || []; }

@@ -235,6 +235,17 @@ def resolve_reports(question_id, status, by=None, tell=True):
                           'Thanks for flagging it. It is back in your practice.', url='/exam/mock-jamb/study')
         except Exception:
             pass
+        # The student app: once this is saved, run the app push straight away
+        # (it would otherwise go with the next minute's pass).
+        try:
+            from flask import current_app
+            from sqlalchemy import event
+            from models import db
+            from utils.app_push import student_push_now
+            app = current_app._get_current_object()
+            event.listen(db.session(), 'after_commit', lambda _s: student_push_now(app), once=True)
+        except Exception:
+            pass
     return n
 
 

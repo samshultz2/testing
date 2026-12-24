@@ -172,6 +172,13 @@ def items_for(st):
             _add(out, 'notice-%d' % n['id'], 'notice', n['title'] or 'New notice', n['body'][:200], 'Notices')
     except Exception:
         pass
+    # Questions the student reported that a teacher has now fixed.
+    try:
+        for r in study_work.fixed_for(st).get('items', []):
+            _add(out, 'fixed-%d' % r['id'], 'fixed', 'A question you reported was fixed ✅',
+                 ('Thanks for flagging it. ' + (r['question'] or '')).strip(), 'MyReports')
+    except Exception:
+        pass
     # At most one study nudge a day: a running paper, a streak to save, or "come back".
     try:
         from utils.study_nudge import nudge
