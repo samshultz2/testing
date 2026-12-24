@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '7'
+VERSION = '8'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -100,7 +100,8 @@ for _t in _V2:
     OLD_BODIES[_t] = OLD_BODIES[_t] + (_V2[_t], _V3[_t])
 # with step lines, before the rule-breaker memory tricks
 OLD_BODIES['Word Stress'] += ('9fb31fe6392ee42b587753a1ceeab1483fd6c032',   # with step lines
-                              '900baa1f29df1a28151dd2d91ce11a12ce423ddc')   # first try at the rule-breaker tricks
+                              '900baa1f29df1a28151dd2d91ce11a12ce423ddc',   # first try at the rule-breaker tricks
+                              'b60756e61f27127750429f29c00125bc0fef112b')   # before "Endings beat Rule 1"
 
 
 def _sha(text):
@@ -425,7 +426,7 @@ Noun or adjective on the FIRST syllable, verb on the SECOND:
 Words that do NOT shift: reGRET, conTROL, rePORT, reSPECT, surPRISE, reQUEST (second in both); PROmise, VISit, TRAvel, ANswer (first in both).
 
 ## Rule 4: suffixes that are stressed themselves
--ee (employEE, refuGEE, trainEE, absenTEE) · -eer (engiNEER, volunTEER, pioNEER, careER) · -ese (ChiNESE, JapaNESE, journaLESE) · -ette (cigaRETTE, kitchenETTE) · -ique (unIQUE, techNIQUE, antIQUE) · -oon (balLOON, carTOON) · -ade (lemoNADE, blockADE).
+-ee (employEE, refuGEE, trainEE, absenTEE) · -eer (engiNEER, volunTEER, pioNEER, caREER) · -ese (ChiNESE, JapaNESE, journaLESE) · -ette (cigaRETTE, kitchenETTE) · -ique (unIQUE, techNIQUE, antIQUE) · -oon (balLOON, carTOON) · -ade (lemoNADE, blockADE).
 Careful: comMITtee and COFfee are exceptions.
 
 ## Rule 5: suffixes that stress the syllable JUST BEFORE them
@@ -1127,6 +1128,7 @@ These do NOT move: reGRET, conTROL, rePORT, reSPECT, surPRISE (always back) · P
 -ee, -eer, -ese, -ique, -oon, -ade, -ette
 🧠 **"The ChiNESE engiNEER gave his employEE lemoNADE, a balLOON and a uNIQUE cigaRETTE."**
 (Careful: comMITtee and COFfee are exceptions.)
+**Endings beat Rule 1.** A two-syllable noun with a show-off ending is stressed on the ending: caREER, balLOON, carTOON, cigaRETTE. Always check the ending first; use "nouns in front, verbs at the back" only when there is no special ending.
 
 ## Rule 5: "pointing" endings stress the part JUST BEFORE them
 -tion, -sion, -ic, -ical, -ity, -ian, -ial, -ious, -logy, -graphy
