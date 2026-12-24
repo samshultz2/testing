@@ -5,6 +5,7 @@ import MathList, { canDrawMaths, figure } from '../../components/MathList';
 import { hasWebView } from '../../webview';
 import { confirm } from '../../confirm';
 import * as DocumentPicker from 'expo-document-picker';
+import * as Clipboard from 'expo-clipboard';
 import { act, actJson, download, downloadPost, upload, useSite, withQuery } from '../../site';
 import { api, getBaseUrl } from '../../api';
 import { ActionMenu, Badge, Banner, Blank, Check, Head, PageView, SaveBar, Search, Seg, Select, Sheet, Tiles, useNotice, KeyHero, StatStrip, LetterTile, ResultCard } from '../../kit';
@@ -722,13 +723,40 @@ export function CbtPasswordsScreen({ route }: any) {
           <Panel icon="key" title="New passwords" sub="Write them down or download now: they are not shown again">
             {gen.map((g: any, i: number) => {
               const st = Array.isArray(g) ? g[0] : g.student || g; const pw = Array.isArray(g) ? g[1] : g.password;
+              const sid = st?.student_id || '';
+              const cp = async (text: string, what: string) => { await Clipboard.setStringAsync(text); notify('success', `${what} copied.`); };
               return (
-                <View key={i} style={{ flexDirection: 'row', paddingVertical: 7, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
-                  <Text style={{ flex: 1, color: C.ink }}>{st?.name || st?.full_name}</Text>
-                  <Text style={{ fontFamily: F.head, color: C.brand, letterSpacing: 1 }} selectable>{pw}</Text>
+                <View key={i} style={{ paddingVertical: 9, borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9') }}>
+                  <Text style={{ color: C.ink, fontFamily: F.head, marginBottom: 5 }}>{i + 1}. {st?.name || st?.full_name}</Text>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ fontSize: 11.5, color: C.muted }}>Student ID</Text>
+                      <Text selectable style={{ color: C.ink, fontFamily: F.head }}>{sid}</Text>
+                    </View>
+                    <Pressable onPress={() => cp(sid, 'Student ID')} hitSlop={8} accessibilityLabel={`Copy Student ID ${sid}`} style={{ padding: 6 }}>
+                      <Icon name="copy-outline" size={18} color={C.brand} />
+                    </Pressable>
+                    <View style={{ flex: 1, marginLeft: 6 }}>
+                      <Text style={{ fontSize: 11.5, color: C.muted }}>Password</Text>
+                      <Text selectable style={{ fontFamily: F.head, color: C.brand, letterSpacing: 1 }}>{pw}</Text>
+                    </View>
+                    <Pressable onPress={() => cp(pw, 'Password')} hitSlop={8} accessibilityLabel={`Copy password for ${st?.name || ''}`} style={{ padding: 6 }}>
+                      <Icon name="copy-outline" size={18} color={C.brand} />
+                    </Pressable>
+                  </View>
+                  <Button title="Copy both" icon="clipboard-outline" kind="soft"
+                    onPress={() => cp(`Student ID: ${sid}\nPassword: ${pw}`, 'Student ID and password')} style={{ marginTop: 6, alignSelf: 'flex-start' }} />
                 </View>
               );
             })}
+            {gen.length > 1 ? (
+              <Button title="Copy all" icon="copy-outline" kind="soft" style={{ marginTop: 6 }}
+                onPress={async () => {
+                  const lines = gen.map((g: any) => { const st = Array.isArray(g) ? g[0] : g.student || g; const pw = Array.isArray(g) ? g[1] : g.password;
+                    return `${st?.name || st?.full_name}\nStudent ID: ${st?.student_id || ''}\nPassword: ${pw}`; });
+                  await Clipboard.setStringAsync(lines.join('\n\n')); notify('success', `${gen.length} sign-ins copied.`);
+                }} />
+            ) : null}
             <Button title="Done" kind="ghost" onPress={() => setGen(null)} style={{ marginTop: 8 }} />
           </Panel>
         ) : null}

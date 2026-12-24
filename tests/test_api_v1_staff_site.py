@@ -286,6 +286,15 @@ def test_site_cbt_pages_answer_json(client, school, app):
     assert client.get('/api/v1/staff/site/cbt/exams/%d/results' % eid, headers=h).get_json()['attempts'] == []
     pw = client.get('/api/v1/staff/site/cbt/passwords', headers=h).get_json()
     assert 'roster' in pw and 'classes' in pw
+    assert pw['roster']
+    if pw['roster']:
+        # generating hands back each student's ID with the new password, so the
+        # app can copy both, as the website does
+        one = pw['roster'][0]
+        g = client.post('/api/v1/staff/site/cbt/passwords', headers=h,
+                        data={'action': 'generate_one', 'one_student_id': one['id']}).get_json()
+        st, newpw = g['generated'][0][0], g['generated'][0][1]
+        assert st['student_id'] == one['student_id'] and newpw
     act = client.get('/api/v1/staff/site/cbt/activity', headers=h).get_json()
     assert 'stats' in act and act['show'] == 'online'
     menu = client.get('/api/v1/staff/menu', headers=h).get_json()
