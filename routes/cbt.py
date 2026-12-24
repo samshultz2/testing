@@ -2110,13 +2110,17 @@ def login():
             wait = login_limiter.get_remaining_time(rkey, 15) // 60 + 1
             flash(f'Too many attempts. Try again in about {wait} minute(s).', 'error')
             return render_template('cbt/portal_login.html')
-        student = Student.query.filter_by(student_id=student_id, is_active=True).first()
+        from utils.test_student import everywhere
+        student = everywhere(Student.query.filter_by(student_id=student_id, is_active=True)).first()   # the test student can sign in
         if student and student.check_portal_password(password):
             # Clear only this account's failures. Clearing the IP's too would let
             # anyone with one valid login reset the counter between guesses.
             login_limiter.clear_attempts(akey)
             session.clear()           # prevent session fixation
             session[PORTAL_KEY] = student.id
+            if student.is_test:
+                from utils.test_student import ensure_enrolled
+                ensure_enrolled(student)   # its class, this term
             from utils.csrf import rotate_csrf_token
             rotate_csrf_token()
             ev_id = _record_login_event(student, event='login')

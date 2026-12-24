@@ -117,6 +117,7 @@ export function SettingsScreen({ navigation, route }: any) {
           admin && [u.branches, 'git-branch-outline', 'Branches', h.branches != null ? plural(h.branches, 'active branch', 'active branches') : 'Campuses and ID prefixes'],
           u.notifications && [u.notifications, 'notifications-outline', 'My notifications', 'Which alerts you get, and where'],
           u.staff_alerts && [u.staff_alerts, 'megaphone-outline', 'Staff alerts', 'Lessons soon, birthdays, deadlines, quiet hours'],
+          u.test_student && [u.test_student, 'school-outline', 'Test student', 'Your own student account for trying the student app'],
         ] },
         { key: 'money', title: 'Money', tint: '#059669', items: [
           u.payments && [u.payments, 'card-outline', 'Online fee payments', h.payments_on ? 'Connected — parents can pay online' : 'Not set up yet', h.payments_on ? 'good' : 'warn'],
@@ -1190,6 +1191,78 @@ export function SetStaffAlertsScreen({ route }: any) {
               </View>
             ) : null}
           </Panel>
+        </>
+      );
+    }}</PageView>
+  );
+}
+
+/* ───────────────────────── Test student ───────────────────────── */
+
+export function SetTestStudentScreen({ route }: any) {
+  const p = useSite(route.params?.url || '/settings/test-student');
+  const { notify, banner } = useNotice();
+  const d = p.data;
+  const dr = useDraft(d, (x) => ({
+    first_name: x.first_name || '', middle_name: x.middle_name || '', surname: x.surname || '',
+    gender: x.gender || '', login_id: x.login_id || 'TEST-STUDENT', class_key: x.class_key || '', password: '',
+  }));
+  const [busy, setBusy] = useState(false);
+  const f = dr.f;
+  const set = (k: string, v: string) => dr.setF({ ...f!, [k]: v });
+  const save = async () => {
+    if (!f!.first_name.trim() || !f!.surname.trim()) return notify('error', 'Enter a first name and a surname.');
+    if (!f!.gender) return notify('error', 'Choose a gender.');
+    if (!d.exists && f!.password.length < 4) return notify('error', 'Choose a password of at least 4 characters.');
+    setBusy(true); const r = await act(d.submit_url, { action: 'save', ...f! }); setBusy(false);
+    notify(r.ok ? 'success' : 'error', r.ok ? r.message : r.error);
+    if (r.ok) { p.refresh(); }
+  };
+  const other = async (action: 'fresh' | 'remove') => {
+    const ok = action === 'fresh'
+      ? await confirm('Start fresh?', 'Its answers, streaks, badges and papers are cleared. The details and password stay.', 'Start fresh')
+      : await confirm('Remove the test student?', 'It will be signed out and can no longer sign in.', 'Remove');
+    if (!ok) return;
+    setBusy(true); const r = await act(d.submit_url, { action }); setBusy(false);
+    notify(r.ok ? 'success' : 'error', r.ok ? r.message : r.error);
+    if (r.ok) p.refresh();
+  };
+  return (
+    <PageView p={p} footer={() => <SaveFooter dirty={dr.dirty} busy={busy} onSave={save} onUndo={() => dr.setF(dr.base)} />}>{() => {
+      if (!f) return null;
+      return (
+        <>
+          <Head title="Test student" sub="Your own student account for trying the student app exactly as a student would" />
+          {banner}
+          <Panel icon="person-outline" title={d.exists ? 'Its details' : 'Make the test student'}>
+            <Field label="First name" icon="person-outline" value={f.first_name} onChangeText={(t) => set('first_name', t)} maxLength={50} />
+            <Field label="Middle name (optional)" icon="person-outline" value={f.middle_name} onChangeText={(t) => set('middle_name', t)} maxLength={50} />
+            <Field label="Surname" icon="person-outline" value={f.surname} onChangeText={(t) => set('surname', t)} maxLength={50} />
+            <Text style={{ color: C.muted, fontSize: 12, fontWeight: '700', marginTop: 4, marginBottom: 6 }}>GENDER</Text>
+            <ChoiceChips value={f.gender} items={[{ value: 'Male', label: 'Male' }, { value: 'Female', label: 'Female' }]} onChange={(v: any) => set('gender', v)} />
+            <View style={{ height: 10 }} />
+            <Select label="Class (what it sees: timetable, class exams, the JAMB countdown in SS3…)" value={f.class_key} blank="No class"
+              options={(d.classes || []).map((c: any) => ({ value: c.key, label: c.name }))} onChange={(v) => set('class_key', v)} />
+            <Field label="Student ID (what it signs in with)" icon="id-card-outline" value={f.login_id} onChangeText={(t) => set('login_id', t.trim())} autoCapitalize="characters" maxLength={20} />
+            <Field label={d.exists ? 'New password (blank keeps the current one)' : 'Password (at least 4 characters)'} icon="lock-closed-outline" value={f.password}
+              onChangeText={(t) => set('password', t)} secureTextEntry autoCapitalize="none" />
+            {!dr.dirty && !d.exists ? <Button title="Make the test student" icon="person-add-outline" onPress={save} busy={busy} style={{ marginTop: 8 }} /> : null}
+          </Panel>
+          <Panel icon="shield-checkmark-outline" title="Kept apart from the school">
+            {['Studies every subject.',
+              'Not on class lists, attendance, score sheets, broadsheets, report cards or promotion.',
+              'Not in CBT or mock results, leaderboards, analytics, counts or reports — even the ones it takes.',
+              "Can't add study friends or challenge real students; nothing goes to parents.",
+              "Gets the student app's notifications on the phone it's signed in on."].map((t) => (
+              <Text key={t} style={{ color: C.ink, fontSize: 13.5, lineHeight: 20, marginBottom: 4 }}>•  {t}</Text>
+            ))}
+          </Panel>
+          {d.exists ? (
+            <Panel icon="refresh-outline" title="Start again">
+              <Button title="Start fresh" icon="refresh-outline" kind="ghost" onPress={() => other('fresh')} disabled={busy} />
+              <Button title="Remove the test student" icon="trash-outline" kind="ghost" onPress={() => other('remove')} disabled={busy} style={{ marginTop: 8 }} />
+            </Panel>
+          ) : null}
         </>
       );
     }}</PageView>

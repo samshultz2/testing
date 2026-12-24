@@ -346,7 +346,8 @@ def practice_trend(student, days=PRACTICE_DAYS):
         subs = []
     if not subs:
         return None
-    since = datetime.now() - timedelta(days=days)
+    from utils import timeutil
+    since = timeutil.now() - timedelta(days=days)
     def acc(*cond):
         n, c = (db.session.query(func.count(StudyAnswer.id), func.sum(func.cast(StudyAnswer.is_correct, db.Integer)))
                 .filter(StudyAnswer.student_id == student.id, StudyAnswer.subject_id.in_(subs), *cond).one())
@@ -367,7 +368,8 @@ def _practice_weight(answered, mock_date):
     more with more answers, and more again when the latest mock is old."""
     from datetime import date
     w = 0.2 if answered < 60 else (0.3 if answered < 200 else 0.4)
-    if mock_date and (date.today() - mock_date).days > 42:
+    from utils import timeutil
+    if mock_date and (timeutil.today() - mock_date).days > 42:
         w += 0.15
     return w
 

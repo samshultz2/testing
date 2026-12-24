@@ -199,3 +199,16 @@ def no_active_session(app):
             AcademicSession.query.filter(AcademicSession.id.in_(prev_s)).update(
                 {AcademicSession.is_active: True}, synchronize_session=False)
         db.session.commit()
+
+
+@pytest.fixture(autouse=True)
+def _daytime_for_quiet_hours(request, monkeypatch):
+    """Staff quiet hours (21:00–06:00 by default) hold phone pushes until the
+    morning, read from the real clock — so push tests failed whenever the suite
+    ran at night. Outside the staff-alerts tests (which test quiet hours on
+    purpose), 'now' is never inside quiet hours; an explicit time still is."""
+    if request.module.__name__.endswith('test_staff_alerts'):
+        return
+    from utils import staff_alerts
+    real = staff_alerts.in_quiet_hours
+    monkeypatch.setattr(staff_alerts, 'in_quiet_hours', lambda now=None: False if now is None else real(now))

@@ -332,6 +332,7 @@ registerRoutes([
   [/^\/settings\/payments\/?(\?|$)/, 'SetPayments'],
   [/^\/settings\/notifications\/?(\?|$)/, 'SetNotifications'],
   [/^\/settings\/staff-alerts\/?(\?|$)/, 'SetStaffAlerts'],
+  [/^\/settings\/test-student\/?(\?|$)/, 'SetTestStudent'],
   [/^\/\?bell=1$/, 'Notifications'],
   [/^\/timetable\/mine(\?|$)/, 'Timetable'],
   [/^\/timetable\/edit\/\d+\/?(\?|$)/, 'TtEdit'],

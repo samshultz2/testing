@@ -64,7 +64,7 @@ import { AdmApplicantScreen, AdmApplicantsScreen, AdmDashboardScreen, AdmFormScr
 import { AlumniAnalyticsScreen, AlumniScreen, DocChecksScreen, GraduateCompareScreen, GraduateProfileScreen, GraduatesScreen, GraduateSss3Screen, PromoHistoryScreen, PromoHomeScreen, PromoProcessScreen, PromoRuleFormScreen, PromoRulesScreen } from './src/screens/admin/PromotionScreens';
 import { HrAttendanceScreen, HrDeductionAmountsScreen, HrDepartmentsScreen, HrHomeScreen, HrLeaveScreen, HrLoanNewScreen, HrLoanScreen, HrLoansScreen, HrPayrollRunScreen, HrPayrollScreen, HrRecruitmentScreen, HrReportsScreen, HrSettingsScreen, HrStaffFormScreen, HrStaffProfileScreen, HrStaffScreen, HrVacancyScreen } from './src/screens/admin/HrScreens';
 import { EvAgendaScreen, EvCalendarScreen, EvImportScreen } from './src/screens/admin/EventsScreens';
-import { SetAcademicScreen, SetAssessmentsScreen, SetAuditScreen, SetBackupScreen, SetBranchesScreen, SetGradesScreen, SetNotificationsScreen, SetOcrScreen, SetStaffAlertsScreen, SetPaymentsScreen, SetSchoolScreen, SetSlotsScreen, SetTraitsScreen, SettingsScreen } from './src/screens/admin/SettingsScreens';
+import { SetAcademicScreen, SetAssessmentsScreen, SetAuditScreen, SetBackupScreen, SetBranchesScreen, SetGradesScreen, SetNotificationsScreen, SetOcrScreen, SetStaffAlertsScreen, SetTestStudentScreen, SetPaymentsScreen, SetSchoolScreen, SetSlotsScreen, SetTraitsScreen, SettingsScreen } from './src/screens/admin/SettingsScreens';
 import { TtBackupsScreen, TtClassScreen, TtEditScreen } from './src/screens/admin/ClassTimetableScreens';
 import { GenBatchScreen, GenEditScreen, GenGenerateScreen, GenHomeScreen, GenMasterScreen, GenReportsScreen, GenResultsScreen, GenTeacherTtScreen } from './src/screens/admin/GeneratorScreens';
 import { GenAssignmentsScreen, GenClashRulesScreen, GenClassScreen, GenClassesScreen, GenClassSubjectsScreen, GenRoomsScreen, GenRulesScreen, GenSettingsScreen, GenStreamScreen, GenStreamsScreen, GenStreamSubjectsScreen, GenSubjectsScreen, GenTeacherScreen, GenTeachersScreen } from './src/screens/admin/GenSetupScreens';
@@ -219,6 +219,7 @@ function Root() {
           <Stack.Screen name="SetPayments" component={SetPaymentsScreen} options={{ title: 'Online payments' }} />
           <Stack.Screen name="SetNotifications" component={SetNotificationsScreen} options={{ title: 'My notifications' }} />
           <Stack.Screen name="SetStaffAlerts" component={SetStaffAlertsScreen} options={{ title: 'Staff alerts' }} />
+          <Stack.Screen name="SetTestStudent" component={SetTestStudentScreen} options={{ title: 'Test student' }} />
           <Stack.Screen name="TtBackups" component={TtBackupsScreen} options={{ title: 'Timetable backups' }} />
           <Stack.Screen name="GenHome" component={GenHomeScreen} options={{ title: 'Timetable generator' }} />
           <Stack.Screen name="GenGenerate" component={GenGenerateScreen} options={{ title: 'Generate' }} />

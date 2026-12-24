@@ -72,6 +72,7 @@ def student_payload(st):
         'class': cls,
         'stream': st.stream or '',
         'has_photo': _has_photo(st),
+        'is_test': bool(st.is_test),      # the school's test student (the app shows a banner)
     }
 
 
@@ -136,12 +137,17 @@ def login():
             or login_limiter.is_rate_limited(akey, max_attempts=10, window_minutes=15)):
         wait = login_limiter.get_remaining_time(akey, 15) // 60 + 1
         return api_error(f'Too many attempts. Try again in about {wait} minute(s).', 429, 'locked')
-    st = Student.query.filter_by(student_id=student_id, is_active=True).first()
+    from utils.test_student import everywhere
+    st = everywhere(Student.query.filter_by(student_id=student_id, is_active=True)).first()   # the test student can sign in
     if st is None or not st.check_portal_password(password):
         login_limiter.record_attempt(rkey)
         login_limiter.record_attempt(akey)
         return api_error('Invalid Student ID or password.', 401, 'bad_login')
     login_limiter.clear_attempts(akey)
+    if st.is_test:
+        from utils.test_student import ensure_enrolled, allow
+        allow(st.id)
+        ensure_enrolled(st)               # its class, this term
     raw = issue_token(st, device=str(data.get('device') or ''),
                       platform=str(data.get('platform') or ''),
                       app_version=str(data.get('app_version') or ''))
@@ -169,6 +175,9 @@ def logout():
 @api_v1_bp.route('/me')
 @student_required
 def me():
+    if g.api_student.is_test:
+        from utils.test_student import ensure_enrolled
+        ensure_enrolled(g.api_student)
     return jsonify(student=student_payload(g.api_student), school=school_payload())
 
 

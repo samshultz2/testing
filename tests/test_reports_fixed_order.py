@@ -19,8 +19,9 @@ def test_fixed_reports_newest_first(app, four):  # noqa: F811
                                               created_at=now - timedelta(days=2), resolved_at=now - timedelta(minutes=ago)))
         db.session.commit()
         try:
-            got = [g['question'].id for g in study_work.grouped_reports('fixed')][:3]
-            assert got == [qs[1].id, qs[2].id, qs[0].id]
-            assert study_work.grouped_reports('fixed')[0]['resolved'] is not None
+            mine = {q.id for q in qs}                  # other tests leave fixed reports too
+            rows = [g for g in study_work.grouped_reports('fixed') if g['question'].id in mine]
+            assert [g['question'].id for g in rows] == [qs[1].id, qs[2].id, qs[0].id]
+            assert rows[0]['resolved'] is not None
         finally:
             QuestionReport.query.filter_by(student_id=stid).delete(); db.session.commit()

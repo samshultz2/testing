@@ -76,6 +76,7 @@ def index():
             'ocr': url_for('settings.ocr_settings'),
             'notifications': url_for('settings.notification_prefs'),
             'staff_alerts': url_for('settings.staff_alerts') if is_admin() else None,
+            'test_student': url_for('settings.test_student') if is_admin() else None,
             'performance': url_for('settings.performance'),
             'admissions': url_for('settings.admissions_data'),
             'exam_subjects': url_for('settings.exam_subjects'),
@@ -2455,3 +2456,41 @@ def _channel_readiness(uid):
     except Exception:
         out['push'] = {'server': False, 'target': False, 'devices': 0, 'to': None}
     return out
+
+
+# ============================================================================
+# TEST STUDENT — an admin's own student account for trying the student app
+# ============================================================================
+
+@settings_bp.route('/test-student', methods=['GET', 'POST'])
+def test_student():
+    """One student account the admins use to try the student app and student
+    pages. It studies every subject and never appears in the school's data
+    (utils.test_student)."""
+    from utils import test_student as ts
+    if not is_admin():
+        return _err('Only admins can manage the test student.', url_for('settings.index'), 403)
+    here = url_for('settings.test_student')
+    if request.method == 'POST':
+        action = request.form.get('action') or 'save'
+        try:
+            if action == 'fresh':
+                ts.start_fresh()
+                log_action('test_student.fresh', target_type='student', target_label='test student')
+                return _ok('Started fresh: the test student has no answers, streaks or papers now.', here)
+            if action == 'remove':
+                ts.remove()
+                log_action('test_student.remove', target_type='student', target_label='test student')
+                return _ok('Test student removed. It can no longer sign in.', here)
+            had = ts.current() is not None
+            ts.save(request.form.get('first_name'), request.form.get('surname'), request.form.get('gender'),
+                    request.form.get('login_id'), request.form.get('password') or '',
+                    request.form.get('class_key') or '', request.form.get('middle_name'))
+            log_action('test_student.save', target_type='student', target_label='test student')
+            return _ok('Test student saved.' if had else 'Test student made — sign in to the student app with its Student ID and password.', here)
+        except ts.TestStudentError as e:
+            return _err(str(e), here)
+    view = ts.summary()
+    if _wants_json():   # the staff app
+        return _render(dict(view, page='test_student', submit_url=here, back_url=url_for('settings.index')))
+    return render_template('settings/test_student.html', v=view)

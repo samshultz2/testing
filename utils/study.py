@@ -113,6 +113,8 @@ def subject_allowed(student, subject_id, today=None):
 def jamb_focus(student, today=None):
     """True while the study area should stay on the student's JAMB subjects:
     they have JAMB subjects recorded and the JAMB date (if set) hasn't passed."""
+    if getattr(student, 'is_test', False):
+        return False                     # the school's test student studies every subject
     if not [n for n in (getattr(student, 'jamb_subject_list', None) or []) if (n or '').strip()]:
         return False
     left = days_to_exam(today)

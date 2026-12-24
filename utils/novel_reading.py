@@ -527,7 +527,20 @@ def class_summary(novel_id, students, total_chapters):
         out.append({'id': sid, 'name': name, 'class_name': cls,
                     'finished': sum(1 for c in d['chapters'].values() if c.get('done')),
                     'total': total_chapters, 'week_minutes': st['week_minutes'], 'streak': st['streak'],
-                    'last_read': (time.strftime('%Y-%m-%d', time.localtime(last['at'] / 1000)) if last and last['at'] else ''),
+                    'last_read': (_ms_day(last['at']) if last and last['at'] else ''),
                     'last_chapter': last['chapter'] if last else None, 'words': len(d['words']),
                     'started': bool(d['chapters'])})
     return out
+
+
+def _ms_day(ms):
+    """A phone's millisecond timestamp as a date in the school's time zone."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    from utils.timeutil import get_timezone
+    t = datetime.fromtimestamp(ms / 1000, tz=timezone.utc)
+    try:
+        t = t.astimezone(ZoneInfo(get_timezone() or 'UTC'))
+    except Exception:
+        pass
+    return t.strftime('%Y-%m-%d')

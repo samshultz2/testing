@@ -130,4 +130,5 @@ export type School = {
 export type Student = {
   id: number; student_id: string; first_name: string; surname: string; name: string;
   gender: string; class: string; stream: string; has_photo: boolean;
+  is_test?: boolean;            // the school's test student (an admin trying the app)
 };

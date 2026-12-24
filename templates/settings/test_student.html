@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Test student — {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('settings.index') }}">Settings</a> / <span>Test student</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.ts{max-width:760px}
+.ts-card{padding:1rem 1.1rem;margin:0 0 1rem}
+.ts-card h3{margin:0 0 .7rem;font-size:.98rem}
+.ts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}
+.ts-grid label{display:flex;flex-direction:column;gap:.3rem;font-weight:600;font-size:.86rem}
+.ts-grid small{font-weight:400;color:var(--text-muted);font-size:.76rem}
+.ts-ul{margin:.2rem 0 0;padding-left:1.1rem;color:var(--text-secondary);font-size:.88rem;line-height:1.6}
+.ts-act{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+</style>
+{% endblock %}
+{% block content %}
+<div class="ts">
+  <div class="rs-head"><div><h1>Test student</h1>
+    <p class="rs-muted">Your own student account for trying the student app and the student pages exactly as a student would. It studies every subject, and it never appears in the school's data.</p></div></div>
+
+  <form method="post" class="rs-card ts-card" autocomplete="off">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="save">
+    <h3>{{ 'Its details' if v.exists else 'Make the test student' }}</h3>
+    <div class="ts-grid">
+      <label>First name<input class="form-control" name="first_name" value="{{ v.first_name }}" maxlength="50" required></label>
+      <label>Middle name <small>(optional)</small><input class="form-control" name="middle_name" value="{{ v.middle_name }}" maxlength="50"></label>
+      <label>Surname<input class="form-control" name="surname" value="{{ v.surname }}" maxlength="50" required></label>
+      <label>Gender<select class="form-control" name="gender" required>
+        <option value="">Choose…</option>
+        {% for g in ['Male', 'Female'] %}<option {% if v.gender == g %}selected{% endif %}>{{ g }}</option>{% endfor %}</select></label>
+      <label>Class <small>What it sees: timetable, class exams, the JAMB countdown in SS3 …</small><select class="form-control" name="class_key">
+        <option value="">No class</option>
+        {% for c in v.classes %}<option value="{{ c.key }}" {% if v.class_key == c.key %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+      <label>Student ID <small>What it signs in with</small><input class="form-control" name="login_id" value="{{ v.login_id or 'TEST-STUDENT' }}" maxlength="20" required></label>
+      <label>Password <small>{{ 'Leave blank to keep the current one' if v.exists else 'At least 4 characters' }}</small><input class="form-control" type="password" name="password" minlength="4" autocomplete="new-password" {% if not v.exists %}required{% endif %}></label>
+    </div>
+    <div class="ts-act" style="margin-top:1rem"><button class="btn btn-primary" type="submit"><i class="fas fa-save"></i> {{ 'Save' if v.exists else 'Make the test student' }}</button></div>
+  </form>
+
+  <div class="rs-card ts-card">
+    <h3>Kept apart from the school</h3>
+    <ul class="ts-ul">
+      <li>Not on class lists, attendance, score sheets, broadsheets, report cards or promotion.</li>
+      <li>Not in CBT or mock results, leaderboards, analytics, counts or reports — even the ones it takes.</li>
+      <li>It can't add study friends or challenge real students, and nothing goes to parents.</li>
+      <li>It gets the student app's notifications on the phone it's signed in on.</li>
+    </ul>
+  </div>
+
+  {% if v.exists %}
+  <div class="rs-card ts-card">
+    <h3>Start again</h3>
+    <div class="ts-act">
+      <form method="post" onsubmit="return confirm('Start fresh? Its answers, streaks, badges and papers are cleared. The details and password stay.')">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="fresh">
+        <button class="btn btn-outline-primary" type="submit"><i class="fas fa-rotate-left"></i> Start fresh</button></form>
+      <form method="post" onsubmit="return confirm('Remove the test student? It will be signed out and can no longer sign in.')">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="remove">
+        <button class="btn btn-outline-danger" type="submit"><i class="fas fa-trash"></i> Remove</button></form>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

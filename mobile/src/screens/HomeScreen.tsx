@@ -75,6 +75,13 @@ export default function HomeScreen({ navigation }: any) {
 
   return (
     <Screen top refreshing={loading && !!data} onRefresh={() => { reload(); loadLocal(); }}>
+      {student?.is_test ? (
+        <View accessibilityRole="text" style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: TINT.amber[0], borderRadius: 12,
+          paddingHorizontal: 12, paddingVertical: 8, marginBottom: 12 }}>
+          <Icon name="flask-outline" size={17} color={TINT.amber[1]} />
+          <Text style={{ flex: 1, color: TINT.amber[1], fontSize: 12.5, fontWeight: '700' }}>Test student: everything works, but nothing here shows up in the school's data.</Text>
+        </View>
+      ) : null}
       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
         {sch?.logo_url && online ? (
           <Image source={{ uri: sch.logo_url }} style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: '#fff', marginRight: 10 }} resizeMode="contain" />

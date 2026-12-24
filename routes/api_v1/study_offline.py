@@ -275,7 +275,10 @@ def study_offline_sync():
         if at is None:
             continue
         at = at.replace(microsecond=0)
-        if StudyAnswer.query.filter_by(student_id=st.id, question_id=q.id, created_at=at).first():
+        # the phone's clock is re-read on every send, so a resend can land a
+        # second either side: the same answer within 2 seconds is the same answer
+        if StudyAnswer.query.filter(StudyAnswer.student_id == st.id, StudyAnswer.question_id == q.id,
+                                    StudyAnswer.created_at.between(at - timedelta(seconds=2), at + timedelta(seconds=2))).first():
             dup += 1
             continue
         mode = row.get('mode') if row.get('mode') in ('daily', 'quiz', 'drill', 'practice') else 'offline'

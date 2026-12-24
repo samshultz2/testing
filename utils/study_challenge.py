@@ -41,6 +41,8 @@ def short_name(s):
 
 def classmates(student):
     """Other active students in the student's class this term (every arm)."""
+    if getattr(student, 'is_test', False):
+        return []                        # the test student never reaches real students
     from utils import study_work
     cid, _aid = study_work.placement(student)
     if not cid:

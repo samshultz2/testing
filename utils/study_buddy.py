@@ -68,7 +68,8 @@ def accept(student, rid):
     if sum(1 for r in _rows(student) if r.status == 'accepted') >= MAX_FRIENDS:
         raise BuddyError('You can have up to %d study friends.' % MAX_FRIENDS, 'too_many')
     row.status = 'accepted'
-    row.accepted_at = datetime.now()
+    from utils import timeutil
+    row.accepted_at = timeutil.now()
     db.session.commit()
     return row
 

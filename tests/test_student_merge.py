@@ -134,8 +134,10 @@ def test_namesakes_in_different_classes_are_flagged_not_auto_selected(app):
         db.session.add_all([c1, c2]); db.session.flush()
         ids = []
         for cls, first in ((c1, 'Twinrp'), (c2, 'TWINRP')):
-            caa = ClassArmAssignment(class_id=cls.id, arm_id=arm.id, term_id=term.id, branch_id=bid)
-            db.session.add(caa); db.session.flush()
+            caa = ClassArmAssignment.query.filter_by(class_id=cls.id, arm_id=arm.id, term_id=term.id, branch_id=bid).first()
+            if caa is None:                   # an earlier test may have made it
+                caa = ClassArmAssignment(class_id=cls.id, arm_id=arm.id, term_id=term.id, branch_id=bid)
+                db.session.add(caa); db.session.flush()
             st = Student(student_id='NS' + uuid.uuid4().hex[:6], first_name=first,
                          surname='Namesakerp' if first == 'Twinrp' else 'NAMESAKERP', gender='Male', branch_id=bid)
             db.session.add(st); db.session.flush()

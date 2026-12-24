@@ -64,9 +64,11 @@ def resolve_token(raw):
     from utils import timeutil
     if not raw or not raw.startswith(TOKEN_PREFIX) or len(raw) > 200:
         return None
-    tok = ApiToken.query.filter_by(token_hash=hash_token(raw)).first()
+    from utils.test_student import everywhere, allow
+    tok = everywhere(ApiToken.query.filter_by(token_hash=hash_token(raw))).first()
     if tok is None or tok.revoked_at is not None:
         return None
+    allow(tok.student_id)                 # the test student's own requests see it
     now = timeutil.now()
     if tok.last_used_at and now - tok.last_used_at > timedelta(days=IDLE_DAYS):
         return None

@@ -242,8 +242,9 @@ def run_student_push(app, send=True):
     from models.analytics_models import AnalyticsCache
     from models.models_api import ApiToken
     try:
-        toks = ApiToken.query.filter(ApiToken.kind == 'student', ApiToken.revoked_at.is_(None),
-                                     ApiToken.push_token.isnot(None)).all()
+        from utils.test_student import everywhere
+        toks = everywhere(ApiToken.query.filter(ApiToken.kind == 'student', ApiToken.revoked_at.is_(None),
+                                                ApiToken.push_token.isnot(None))).all()   # the test student's phone too
         kept = {c.cache_key: c for c in AnalyticsCache.query.filter(
             AnalyticsCache.cache_key.like(SEEN_PREFIX + '%')).all()}
     except Exception:
@@ -257,9 +258,10 @@ def run_student_push(app, send=True):
     from routes.api_v1.updates import items_for
 
     def one_pass():
-        prev_student = g.get('api_student')
+        prev_student, prev_ok = g.get('api_student'), g.get('test_student_ok')
         try:
             for t in toks:
+                g.test_student_ok = t.student_id          # each phone's student sees its own rows
                 st = t.student
                 if st is None or not valid_token(t.push_token) or not getattr(st, 'is_active', True):
                     continue
@@ -287,7 +289,7 @@ def run_student_push(app, send=True):
                         row.cache_value = _json.dumps((seen + [x['key'] for x in fresh])[-300:])
                 row.expires_at = local_now() + timedelta(days=SEEN_DAYS)
         finally:
-            g.api_student = prev_student
+            g.api_student, g.test_student_ok = prev_student, prev_ok
 
     if has_request_context():
         one_pass()

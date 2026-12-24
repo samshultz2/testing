@@ -13,6 +13,11 @@ import random
 import re
 from datetime import date
 
+
+def _today():
+    from utils import timeutil
+    return timeutil.today()
+
 SECTIONS = ('synonyms', 'antonyms')
 
 _TAGGED = re.compile(r'<(u|b|strong|i|em)\b[^>]*>(.*?)</\1>', re.I | re.S)
@@ -89,7 +94,7 @@ def build(q, day=None):
     if not w or not kind or not ans or ans.lower() == w[0].lower():
         return None
     word, sentence = w
-    return {'date': (day or date.today()).isoformat(), 'word': word, 'kind': kind, 'answer': ans,
+    return {'date': (day or _today()).isoformat(), 'word': word, 'kind': kind, 'answer': ans,
             'link': 'means about the same as' if kind == 'synonym' else 'is the opposite of',
             'sentence': sentence, 'explanation': _plain(q.explanation)[:400] if q.explanation else '',
             'question_id': q.id, 'subject_id': q.subject_id}
@@ -106,7 +111,7 @@ def today(day=None):
     ids = _candidates(eng.id)
     if not ids:
         return None
-    day = day or date.today()
+    day = day or _today()
     start = day.toordinal() % len(ids)
     for k in range(min(len(ids), 25)):          # skip questions the word can't be read from
         q = db.session.get(Q, ids[(start + k) % len(ids)])

@@ -361,6 +361,8 @@ def create_app(config_class=None):
 
     from routes.impersonation import impersonation_bp
     app.register_blueprint(impersonation_bp)
+    from utils import test_student
+    test_student.init()          # the test student stays out of school data
 
     from routes.support import support_bp
     app.register_blueprint(support_bp)
