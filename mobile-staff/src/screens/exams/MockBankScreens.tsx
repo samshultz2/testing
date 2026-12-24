@@ -109,8 +109,7 @@ function QBody({ x, theory }: { x: any; theory: boolean }) {
     <>
       <Text style={{ color: C.ink, lineHeight: 21 }}>{plain(x.question_text)}</Text>
       {x.image_url ? (
-        <Image source={{ uri: figure(x.image_url)! }} resizeMode="contain" accessibilityLabel="Question figure"
-          style={{ width: '100%', height: 200, marginTop: 8, borderRadius: 8, backgroundColor: '#fff' }} />
+        <FitFigure uri={figure(x.image_url)!} />
       ) : null}
       {os.map((o) => (
         <View key={o.L} style={{ flexDirection: 'row', paddingVertical: 4, paddingHorizontal: 6, borderRadius: 8, marginTop: 2, backgroundColor: o.ok ? tbg('#dcfce7') : 'transparent' }}>
@@ -2287,4 +2286,13 @@ export function MockNovelChapterScreen({ navigation, route }: any) {
       </>
     ) : null}</PageView>
   );
+}
+
+/** A question picture at the full width, as tall as its shape needs (small
+ *  scanned diagrams used to sit tiny in a fixed 200-high box). */
+function FitFigure({ uri }: { uri: string }) {
+  const [ratio, setRatio] = useState(1.6);
+  useEffect(() => { Image.getSize(uri, (w, h) => { if (w && h) setRatio(Math.max(0.5, w / h)); }, () => {}); }, [uri]);
+  return <Image source={{ uri }} resizeMode="contain" accessibilityLabel="Question figure"
+    style={{ width: '100%', aspectRatio: ratio, marginTop: 8, borderRadius: 8, backgroundColor: '#fff' }} />;
 }

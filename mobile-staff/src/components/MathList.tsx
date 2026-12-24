@@ -39,6 +39,7 @@ function page(base: string) {
 .h{display:flex;gap:10px}.n{flex:none;min-width:28px;height:28px;padding:0 7px;border-radius:9px;background:#eef2ff;color:#4f46e5;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}.t{flex:1;min-width:0;overflow-wrap:anywhere}
 .box{width:20px;height:20px;border-radius:5px;border:2px solid #cbd5e1;flex:none;margin-top:2px}.picked .box{background:#4f46e5;border-color:#4f46e5}
 img{max-width:100%;max-height:220px;border-radius:8px;border:1px solid #e2e8f0;margin-top:8px;display:block}
+img.fit{width:100%;height:auto;max-height:none}
 .o{display:flex;gap:10px;align-items:flex-start;padding:4px 0 4px 38px;color:#475569}
 .nn .o{padding-left:0}
 .ql{margin:6px 0;padding-left:22px}.ql li{margin:3px 0}.qp{list-style:none;padding-left:4px}
@@ -77,7 +78,7 @@ window.renderList=function(items,select){var h='';items.forEach(function(q){
  if(q.meta){h+='<div class="m">'+esc(q.meta)+'</div>'}h+='</div>'});
  var r=document.getElementById('root');r.innerHTML=h;
  r.querySelectorAll('.q').forEach(function(el){el.addEventListener('click',function(){post({type:'tap',id:+el.getAttribute('data-id')})})});
- r.querySelectorAll('img').forEach(function(i){i.addEventListener('load',size)});typeset();};
+ r.querySelectorAll('img').forEach(function(i){i.addEventListener('load',function(){if(i.naturalWidth>=80&&i.naturalHeight>=40)i.classList.add('fit');size()})});typeset();};
 window.addEventListener('resize',size);
 </script>
 <script src="${base}/static/vendor/mathjax/tex-mml-chtml.js" async></script>

@@ -84,10 +84,10 @@
         {% if r.q.topic %}<span class="rv-topic">{{ r.q.topic }}</span>{% endif %}</div>
       {% if r.passage %}
       <details class="rv-psg"><summary><i class="fas fa-book-open"></i> {{ r.passage.title or 'Read the passage' }}</summary>
-        <div class="pb">{% if r.passage.image_url %}<img src="{{ r.passage.image_url }}" alt="passage figure" loading="lazy" referrerpolicy="no-referrer">{% endif %}{{ r.passage.body | question_html }}</div></details>
+        <div class="pb">{% if r.passage.image_url %}<img src="{{ r.passage.image_url }}" alt="passage figure" loading="lazy" data-qpic referrerpolicy="no-referrer">{% endif %}{{ r.passage.body | question_html }}</div></details>
       {% endif %}
       <div class="rv-text">{{ r.q.question_text | question_html }}</div>
-      {% if r.q.image_url %}<img src="{{ r.q.image_url }}" alt="figure" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+      {% if r.q.image_url %}<img src="{{ r.q.image_url }}" alt="figure" loading="lazy" data-qpic referrerpolicy="no-referrer">{% endif %}
       <div class="rv-opts">
         {% for o in r.options %}
         <div class="rv-opt{{ ' right' if o.right }}{{ ' pick' if o.pick }}{{ ' bad' if o.pick and not o.right }}">

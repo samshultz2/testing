@@ -1480,6 +1480,7 @@
          Content-Security-Policy can drop 'unsafe-inline'. Data-attribute driven,
          event-delegated, so it also covers dynamically-inserted elements. -->
     <script nonce="{{ csp_nonce }}" src="{{ bundle_url('js/csp-behaviors.js') }}"></script>
+    <script nonce="{{ csp_nonce }}" src="{{ bundle_url('js/qpic.js') }}" defer></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>
