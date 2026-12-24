@@ -80,7 +80,7 @@ export function StudyAdminScreen({ navigation, route }: any) {
   const [nov, setNov] = useState<any>(null);
   const [set, setSet] = useState<any>(null);
   useEffect(() => {
-    if (d) setSet({ exam_date: d.exam_date || '', novel: d.novel_chosen || '', leaderboard: !!d.leaderboard, ai: !!d.ai_enabled,
+    if (d) setSet({ exam_date: d.exam_date || '', novel: d.novel_chosen || '', leaderboard: !!d.leaderboard, challenges: d.challenges !== false, qtypes: d.qtypes || 'objective', ai: !!d.ai_enabled,
       ai_model: d.ai_model || '', parent_weekly: !!d.parent_weekly });
   }, [d]);
   const edit = canWrite(d, 'mock_jamb_study_edit');
@@ -92,7 +92,8 @@ export function StudyAdminScreen({ navigation, route }: any) {
   const saveWork = async () => { if (await run('/mock-jamb/study/work/new', w)) setW(null); };
   const saveSettings = () => run('/mock-jamb/study/settings', {
     exam_date: set.exam_date, novel: set.novel, ai_model: set.ai_model,
-    leaderboard: set.leaderboard ? '1' : '', ai: set.ai ? '1' : '', parent_weekly: set.parent_weekly ? '1' : '' });
+    leaderboard: set.leaderboard ? '1' : '', challenges: set.challenges ? '1' : '', ...(d.can_set_qtypes ? { qtypes: set.qtypes } : {}),
+    ai: set.ai ? '1' : '', parent_weekly: set.parent_weekly ? '1' : '' });
   return (
     <PageView p={p}>{() => {
       const works: any[] = d.works || [];
@@ -171,6 +172,13 @@ export function StudyAdminScreen({ navigation, route }: any) {
                   <Select label="" value={set.novel} blank="Automatic"
                     options={(d.novel_titles || []).map(([t, n]: any) => ({ value: t, label: `${String(t).split(' — ')[0]} (${n})` }))} onChange={(v) => setSet({ ...set, novel: v })} />
                 </SetRow>
+                <SetRow title="Questions students study" sub={`Which bank questions appear in the study area on the website and in the student app. Objective only by default.${d.can_set_qtypes ? '' : ' Only an admin can change this.'}`}>
+                  {d.can_set_qtypes ? <Seg options={(d.qtype_choices || []).map(([k, l]: any) => ({ value: k, label: k === 'both' ? 'Both' : l.replace(' only', '') }))} value={set.qtypes} onChange={(v) => setSet({ ...set, qtypes: v })} />
+                    : <Text style={{ color: C.ink, marginTop: 6 }}>{(d.qtype_choices || []).find(([k]: any) => k === set.qtypes)?.[1] || 'Objective only'}</Text>}
+                </SetRow>
+                <View style={{ borderTopWidth: 1, borderTopColor: C.line, paddingTop: 4 }}>
+                  <Check label="Challenge a friend (app)" sub="A student can challenge a classmate: both answer the same 10 past questions and compare scores. On by default." value={set.challenges} onChange={(v) => setSet({ ...set, challenges: v })} />
+                </View>
                 <View style={{ borderTopWidth: 1, borderTopColor: C.line, paddingTop: 4 }}>
                   <Check label="Weekly class leaderboard" sub="Ranks each class by effort this week (1 point a question, 5 a finished Daily mix), not by marks, so weaker students aren't put off. Names show as first name and initial. Off by default." value={set.leaderboard} onChange={(v) => setSet({ ...set, leaderboard: v })} />
                 </View>

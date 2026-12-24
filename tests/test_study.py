@@ -26,7 +26,11 @@ def setup(app):
                                    answer_text='Because X', exam_body='WAEC', exam_year='2019', topic='Acids', marks=1))
         qs.append(MockJAMBQuestion(subject_id=s.id, question_text='HELDQ see the diagram', option_a='a', option_b='b',
                                    correct_option='A', marks=1, needs_image=True))
-        db.session.add_all(qs); db.session.commit()
+        db.session.add_all(qs)
+        from models import SchoolSettings
+        from utils import study as _study
+        SchoolSettings.set(_study.SETTING_QTYPES, 'both', 'string')   # these tests cover theory too
+        db.session.commit()
         ids = {q.question_text.split()[0]: q.id for q in qs}
         sid, stid = s.id, st.id
     c = app.test_client()
@@ -39,6 +43,8 @@ def setup(app):
         StudyBookmark.query.filter_by(student_id=stid).delete()
         MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
         db.session.delete(db.session.get(Student, stid)); db.session.delete(db.session.get(Subject, sid))
+        from models import SchoolSettings
+        SchoolSettings.set('study_question_types', 'objective', 'string')
         db.session.commit()
 
 
@@ -220,3 +226,35 @@ def test_spaced_review_brings_missed_questions_back(app, four):
     assert 'Due for review <em>2</em>' in page
     due_set = _items(c.get('/exam/mock-jamb/study/%d/go?pick=due' % sids[1]).get_data(as_text=True))
     assert {x['id'] for x in due_set} == {q0, q2}
+
+
+def test_objective_only_unless_an_admin_chooses(app, setup):
+    """By default the study area shows objective questions only; an admin can
+    switch to theory only, or both."""
+    from models import SchoolSettings
+    from utils import study
+    c, sid, stid, ids = setup
+    with app.app_context():
+        def shown():
+            return {q.question_text.split()[0] for q in study.usable(sid).all()}
+        SchoolSettings.set(study.SETTING_QTYPES, 'objective', 'string'); db.session.commit()
+        assert 'THEORYQ' not in shown() and 'CHQ0' in shown()
+        assert study.filter_options(sid)['has_theory'] is False
+        SchoolSettings.set(study.SETTING_QTYPES, 'theory', 'string'); db.session.commit()
+        assert shown() == {'THEORYQ'}
+        SchoolSettings.set(study.SETTING_QTYPES, 'both', 'string'); db.session.commit()
+        assert {'THEORYQ', 'CHQ0'} <= shown()
+        SchoolSettings.set(study.SETTING_QTYPES, 'nonsense', 'string'); db.session.commit()
+        assert study.question_types() == 'objective'
+
+
+def test_only_an_admin_changes_the_question_types(app, auth_client):
+    from models import SchoolSettings
+    from tests.conftest import page_token
+    from utils import study
+    tok = page_token(auth_client)
+    r = auth_client.post('/mock-jamb/study/settings', data={'_csrf_token': tok, 'qtypes': 'both', 'challenges': '1'})
+    assert r.status_code in (200, 302)
+    with app.app_context():
+        assert study.question_types() == 'both'
+        SchoolSettings.set(study.SETTING_QTYPES, 'objective', 'string'); db.session.commit()

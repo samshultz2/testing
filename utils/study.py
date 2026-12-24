@@ -67,6 +67,10 @@ def usable(subject_id=None):
         q = q.filter(held)
     if subject_id:
         q = q.filter(Q.subject_id == subject_id)
+    # objective only unless an admin chose theory only, or both
+    kind = type_clause(Q)
+    if kind is not None:
+        q = q.filter(kind)
     # a novel set to "real JAMB only" / "practice only" hides the other kind
     from utils.novels import hidden_clause
     hide = hidden_clause(Q)
@@ -619,6 +623,25 @@ SETTING_AI_MODEL = 'study_ai_model'
 AI_MODELS = (('claude-opus-5-5', 'Claude Opus 5.5 — best explanations'),
              ('claude-sonnet-5-5', 'Claude Sonnet 5.5 — good, cheaper'),
              ('claude-haiku-5-5', 'Claude Haiku 5.5 — cheapest'))
+
+
+SETTING_QTYPES = 'study_question_types'       # objective (default) | theory | both
+QTYPES = (('objective', 'Objective only'), ('theory', 'Theory only'), ('both', 'Objective and theory'))
+
+
+def question_types():
+    v = (setting(SETTING_QTYPES, 'objective') or 'objective').strip().lower()
+    return v if v in dict(QTYPES) else 'objective'
+
+
+def type_clause(Q):
+    """The filter for the question types students may study, or None for both."""
+    mode = question_types()
+    if mode == 'both':
+        return None
+    if mode == 'theory':
+        return Q.question_type == 'theory'
+    return (Q.question_type.is_(None)) | (Q.question_type != 'theory')
 
 
 def setting(key, default=None):

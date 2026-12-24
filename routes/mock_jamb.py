@@ -24,6 +24,7 @@ from models.mock_jamb import MockJAMBExam, MockJAMBResult, MockJAMBAnalytics
 from utils.helpers import login_required, WAEC_SUBJECTS, get_sss3_students, student_subject_map
 from utils.branch_scope import require_branch_access, branch_for_new, scope_query
 from utils.csrf import csrf_protect
+from utils.access_control import is_admin  # noqa: E402
 from utils.security import rate_limited
 from utils.jamb_config import (
     convert_correct_to_100, question_count_map, COMPULSORY_SUBJECT,
@@ -5313,6 +5314,7 @@ def study_admin():
                            subjects=_study_subject_topics(), work_sizes=study_work.WORK_SIZES,
                            exam_date=study.exam_date(), leaderboard=bool(study.setting(study.SETTING_LEADERBOARD, False)),
                            challenges=bool(study.setting(study.SETTING_CHALLENGES, True)),
+                           qtypes=study.question_types(), qtype_choices=study.QTYPES, can_set_qtypes=is_admin(),
                            ai_enabled=bool(study.setting(study.SETTING_AI, False)), ai_model=cfg['model'],
                            ai_models=study.AI_MODELS, ai_ready=(cfg['installed'] and cfg['has_key']),
                            ai_installed=cfg['installed'],
@@ -5398,6 +5400,8 @@ def study_settings():
     SchoolSettings.set(study.SETTING_EXAM_DATE, raw, 'string', 'JAMB exam date for the study countdown')
     SchoolSettings.set(study.SETTING_LEADERBOARD, bool(f.get('leaderboard')), 'bool', 'Weekly study leaderboard')
     SchoolSettings.set(study.SETTING_CHALLENGES, bool(f.get('challenges')), 'bool', 'Students can challenge classmates in the app')
+    if f.get('qtypes') in dict(study.QTYPES) and is_admin():
+        SchoolSettings.set(study.SETTING_QTYPES, f.get('qtypes'), 'string', 'Question types students study')
     if 'novel' in f:
         SchoolSettings.set(study.SETTING_NOVEL, (f.get('novel') or '').strip()[:150], 'string',
                            'Novel students study (empty = automatic)')
