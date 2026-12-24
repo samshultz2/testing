@@ -1,12 +1,12 @@
 {
- "id": "fcb6cc00-f4ca-31f8-44be-a199d865c8a4",
+ "id": "cf2acf05-79f8-ffe1-67a9-6427bce1a1ef",
  "runtimeVersion": "3",
- "createdAt": "2026-12-24T09:55:26.000Z",
+ "createdAt": "2026-12-24T10:36:22.000Z",
  "appVersion": "1.6.0",
  "launchAsset": {
   "path": "_expo/static/js/android/index-26a02c80c932a58aeb00390463ee098c.hbc",
-  "hash": "LG5aZlTCI0iqytV32hMh4v6KTKyeC2OV8pyfafGkVxE",
-  "key": "6190a6bf1e004c51cd8aaa09a84743a6",
+  "hash": "MOpidfqBiUSrrzWKTsLH04De9c_ORcX-mPpfZBEvQYI",
+  "key": "eb2d7de01f6d518e2ea06bfc751590e2",
   "contentType": "application/javascript",
   "fileExtension": ".hbc"
  },
@@ -270,7 +270,7 @@
    "owner": "edusyncra-team",
    "extra": {
     "eas": {
-     "projectId": "45328b51-e8ff-47f6-ac4c-f0d35dca26a0"
+     "projectId": "ec0889cb-e946-4df7-a7a6-259992db65c1"
     }
    },
    "sdkVersion": "53.0.0",

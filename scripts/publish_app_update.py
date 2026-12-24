@@ -38,7 +38,9 @@ def main(src, app='student'):
     runtime = cfg.get('runtimeVersion')
     if not isinstance(runtime, str) or not runtime:
         sys.exit('runtimeVersion in mobile/app.json must be a plain string')
-    uid = str(uuid.UUID(hashlib.sha256(meta_raw + runtime.encode()).hexdigest()[:32]))
+    # the app's settings count too (e.g. the push project id), not only the code
+    cfg_raw = json.dumps(cfg, sort_keys=True).encode()
+    uid = str(uuid.UUID(hashlib.sha256(meta_raw + runtime.encode() + cfg_raw).hexdigest()[:32]))
 
     rt_dir = os.path.join(ROOT, 'app_updates', app, runtime)
     current = os.path.join(rt_dir, 'current.json')
