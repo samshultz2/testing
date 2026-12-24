@@ -23,15 +23,20 @@ def default_for(channel):
 # Push topics: raw notification categories are bucketed into this short list so a
 # user gets a meaningful set of per-category push toggles rather than one per
 # freeform category string. Each topic is opt-out (pushes unless turned off).
-PUSH_TOPICS = ('attendance', 'student', 'finance', 'admissions', 'questions', 'alerts', 'general')
+PUSH_TOPICS = ('classes', 'my_students', 'tasks', 'exams', 'birthdays', 'summary', 'attendance', 'student',
+               'finance', 'admissions', 'questions', 'alerts', 'general')
 PUSH_TOPIC_LABELS = {
     'attendance': 'Attendance', 'student': 'Student records',
     'finance': 'Finance & fees', 'admissions': 'Admissions', 'questions': 'Question reports',
+    'classes': 'My lessons and free periods', 'my_students': 'My students (absences, scores, study)',
+    'tasks': 'Deadlines, approvals and messages waiting', 'exams': 'CBT and Mock JAMB on the day',
+    'birthdays': 'Birthdays', 'summary': 'Weekly summary',
     'alerts': 'Alerts & warnings', 'general': 'General',
 }
 _CATEGORY_TO_TOPIC = {
     'attendance': 'attendance', 'student': 'student', 'finance': 'finance',
-    'admissions': 'admissions', 'question': 'questions', 'warning': 'alerts', 'error': 'alerts',
+    'admissions': 'admissions', 'question': 'questions', 'lesson': 'classes',
+    'pupil': 'my_students', 'deadline': 'tasks', 'exam': 'exams', 'birthday': 'birthdays', 'digest': 'summary', 'warning': 'alerts', 'error': 'alerts',
 }
 
 

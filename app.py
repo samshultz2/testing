@@ -113,6 +113,14 @@ def _tick_one(app):
             run_register_reminders(app)
         except Exception:
             app.logger.exception('register reminders failed')
+        # Staff alerts: lessons soon, free periods, birthdays, my students,
+        # deadlines, exams on the day, approvals, weekly summary; and pushes
+        # held over quiet hours go out in the morning.
+        try:
+            from utils.staff_alerts import run_staff_alerts
+            run_staff_alerts(app)
+        except Exception:
+            app.logger.exception('staff alerts failed')
         # School news to the student app (results out, new tests, notices...).
         try:
             from utils.app_push import run_student_push

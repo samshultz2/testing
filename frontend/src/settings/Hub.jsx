@@ -35,6 +35,7 @@ export function Index({ d }) {
       admin && u.invites && [u.invites, 'fa-user-plus', 'Staff invites', h.pending_signups ? `${plural(h.pending_signups, 'sign-up')} waiting for approval` : 'Self sign-up links for new staff', true, h.pending_signups ? 'warn' : null],
       admin && [u.branches, 'fa-code-branch', 'Branches', h.branches != null ? plural(h.branches, 'active branch', 'active branches') : 'Campuses and student-ID prefixes'],
       u.notifications && [u.notifications, 'fa-bell', 'My notifications', 'Which alerts you get, and where', true],
+      admin && u.staff_alerts && [u.staff_alerts, 'fa-bell-concierge', 'Staff alerts', 'Lessons soon, birthdays, deadlines, quiet hours…', true],
     ] },
     { key: 'money', title: 'Money', tone: 'green', items: [
       u.payments && [u.payments, 'fa-credit-card', 'Online fee payments', h.payments_on ? 'Connected — parents can pay online' : 'Not set up — parents can’t pay online yet', true, h.payments_on ? 'good' : 'warn'],

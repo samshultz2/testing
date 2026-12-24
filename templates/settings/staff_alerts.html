@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Staff alerts — {{ app_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('settings.index') }}">Settings</a> / <span>Staff alerts</span>{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ bundle_url('css/results-kit.css') }}">
+<style>
+.sa{max-width:860px}
+.sa-card{padding:0;overflow:hidden;margin:0 0 1rem}
+.sa-card h3{margin:0;font-size:.98rem;padding:.85rem 1rem;border-bottom:1px solid var(--border-light,var(--border-color))}
+.sa-row{display:flex;align-items:center;gap:.85rem;padding:.75rem 1rem;border-bottom:1px solid var(--border-light,var(--border-color))}
+.sa-row:last-child{border-bottom:0}
+.sa-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.sa-t small{color:var(--text-muted);font-size:.8rem;line-height:1.35}
+.sa-row input[type=time],.sa-row input[type=date],.sa-row input[type=number]{width:auto}
+</style>
+{% endblock %}
+{% block content %}
+<div class="sa">
+  <div class="rs-head"><div><h1>Staff alerts</h1><p class="rs-muted">Notifications that reach teachers and admins in the bell, on the website and in the staff app. Each person can still mute topics under <a href="{{ url_for('settings.notification_prefs') }}">My notifications</a>.</p></div></div>
+  <form method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="rs-card sa-card">
+      <h3>What staff hear about</h3>
+      {% for k in v.kinds %}
+      <label class="sa-row">
+        <input type="checkbox" name="on_{{ k.id }}" {% if k.on %}checked{% endif %}>
+        <span class="sa-t"><b>{{ k.label }}</b><small>{{ k.about }}</small></span>
+        {% if k.at %}<input type="time" name="at_{{ k.id }}" value="{{ k.at }}" aria-label="Time for {{ k.label }}">{% endif %}
+        {% if k.id == 'lesson' %}<span><input type="number" min="1" max="30" name="lesson_minutes" value="{{ v.lesson_minutes }}" style="width:4.5rem" aria-label="Minutes before the lesson"> min before</span>{% endif %}
+      </label>
+      {% endfor %}
+    </div>
+    <div class="rs-card sa-card">
+      <h3>Score deadline</h3>
+      <div class="sa-row"><span class="sa-t"><b>Scores for this term are due on</b><small>Subject teachers are reminded 3 days before, the day before and on the day. Leave blank for no reminders.</small></span>
+        <input type="date" name="score_deadline" value="{{ v.score_deadline }}"></div>
+    </div>
+    <div class="rs-card sa-card">
+      <h3>Quiet hours</h3>
+      <label class="sa-row"><input type="checkbox" name="quiet_on" {% if v.quiet_on %}checked{% endif %}>
+        <span class="sa-t"><b>Hold staff phone alerts overnight</b><small>They still go in the bell straight away; the push comes in the morning. Security alerts (new sign-ins, failed logins) are never held.</small></span></label>
+      <div class="sa-row"><span class="sa-t"><b>From</b></span><input type="time" name="quiet_from" value="{{ v.quiet_from }}">
+        <span class="sa-t" style="flex:0"><b>to</b></span><input type="time" name="quiet_to" value="{{ v.quiet_to }}"></div>
+    </div>
+    <button type="submit" class="rs-btn primary"><i class="fas fa-check" aria-hidden="true"></i> Save</button>
+  </form>
+</div>
+{% endblock %}

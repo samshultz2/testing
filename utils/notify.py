@@ -86,6 +86,15 @@ def _push_fanout(title, body, url, user_id, role, category='info'):
                if _push_allowed(uid, category)]
     if not targets:
         return
+    # Staff quiet hours (default 21:00-06:00): the bell entry is saved now, the
+    # push waits for the morning. Security alerts are never held.
+    try:
+        from utils import staff_alerts
+        if (category or '') not in staff_alerts.URGENT and staff_alerts.in_quiet_hours():
+            if staff_alerts.hold(targets, title, body, url):
+                return
+    except Exception:
+        pass
     if web_on:
         webpush.push_to_users(targets, title or '', body or '', url)
     if app_on:

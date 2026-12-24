@@ -75,6 +75,7 @@ def index():
             'audit': url_for('settings.audit_log'),
             'ocr': url_for('settings.ocr_settings'),
             'notifications': url_for('settings.notification_prefs'),
+            'staff_alerts': url_for('settings.staff_alerts') if is_admin() else None,
             'performance': url_for('settings.performance'),
             'admissions': url_for('settings.admissions_data'),
             'exam_subjects': url_for('settings.exam_subjects'),
@@ -2409,6 +2410,23 @@ def notification_prefs():
                            push_topics=PUSH_TOPICS, push_topic_labels=PUSH_TOPIC_LABELS,
                            push_topic_prefs=get_push_topics(uid) if uid else {},
                            ready=_channel_readiness(uid), account_url=_safe_url('auth.account'))
+
+
+@settings_bp.route('/staff-alerts', methods=['GET', 'POST'])
+@central_admin_required
+def staff_alerts():
+    """School-wide staff alerts: which kinds are on, their times, how many
+    minutes before a lesson, the score deadline and quiet hours."""
+    from utils import staff_alerts as sa
+    if request.method == 'POST':
+        sa.save_settings(request.form)
+        log_action('settings.staff_alerts', target_type='settings', target_label='staff alerts')
+        return _ok('Staff alerts saved.', url_for('settings.staff_alerts'))
+    view = sa.settings_view()
+    if _wants_json():   # the staff app
+        return _render(dict(view, page='staff_alerts', submit_url=url_for('settings.staff_alerts'),
+                            back_url=url_for('settings.index')))
+    return render_template('settings/staff_alerts.html', v=view)
 
 
 def _channel_readiness(uid):

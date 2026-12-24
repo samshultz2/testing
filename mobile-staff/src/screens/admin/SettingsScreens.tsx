@@ -116,6 +116,7 @@ export function SettingsScreen({ navigation, route }: any) {
           admin && u.invites && [u.invites, 'person-add-outline', 'Staff invites', h.pending_signups ? `${plural(h.pending_signups, 'sign-up')} waiting` : 'Self sign-up links for new staff', h.pending_signups ? 'warn' : undefined],
           admin && [u.branches, 'git-branch-outline', 'Branches', h.branches != null ? plural(h.branches, 'active branch', 'active branches') : 'Campuses and ID prefixes'],
           u.notifications && [u.notifications, 'notifications-outline', 'My notifications', 'Which alerts you get, and where'],
+          u.staff_alerts && [u.staff_alerts, 'megaphone-outline', 'Staff alerts', 'Lessons soon, birthdays, deadlines, quiet hours'],
         ] },
         { key: 'money', title: 'Money', tint: '#059669', items: [
           u.payments && [u.payments, 'card-outline', 'Online fee payments', h.payments_on ? 'Connected — parents can pay online' : 'Not set up yet', h.payments_on ? 'good' : 'warn'],
@@ -1129,6 +1130,66 @@ export function SetNotificationsScreen({ navigation, route }: any) {
             </Panel>
           ) : null}
           {!d.flag_on ? <Note tone="info" icon="information-circle-outline">Your choices are saved; today only the in-app bell follows them.</Note> : null}
+        </>
+      );
+    }}</PageView>
+  );
+}
+
+/* ───────────────────────── Staff alerts (school-wide) ───────────────────────── */
+export function SetStaffAlertsScreen({ route }: any) {
+  const p = useSite(route.params?.url || '/settings/staff-alerts');
+  const { notify, banner } = useNotice();
+  const d = p.data;
+  const dr = useDraft(d, (x) => ({
+    on: Object.fromEntries((x.kinds || []).map((k: any) => [k.id, !!k.on])) as Record<string, boolean>,
+    at: Object.fromEntries((x.kinds || []).filter((k: any) => k.at).map((k: any) => [k.id, k.at])) as Record<string, string>,
+    lesson_minutes: String(x.lesson_minutes || 5), score_deadline: x.score_deadline || '',
+    quiet_on: !!x.quiet_on, quiet_from: x.quiet_from || '21:00', quiet_to: x.quiet_to || '06:00',
+  }));
+  const [busy, setBusy] = useState(false);
+  const f = dr.f;
+  const hm = (t: string) => /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+  const save = async () => {
+    const bad = [...Object.values(f!.at), f!.quiet_from, f!.quiet_to].find((t) => !hm(t));
+    if (bad !== undefined) return notify('error', `“${bad}” isn't a time. Use 24-hour HH:MM, like 07:30.`);
+    if (f!.score_deadline && !/^\d{4}-\d{2}-\d{2}$/.test(f!.score_deadline)) return notify('error', 'Write the deadline as YYYY-MM-DD, or leave it blank.');
+    const fields: any = { lesson_minutes: f!.lesson_minutes, score_deadline: f!.score_deadline, quiet_from: f!.quiet_from, quiet_to: f!.quiet_to };
+    Object.entries(f!.on).forEach(([k, v]) => { if (v) fields['on_' + k] = 'on'; });
+    Object.entries(f!.at).forEach(([k, v]) => { fields['at_' + k] = v; });
+    if (f!.quiet_on) fields.quiet_on = 'on';
+    setBusy(true); const r = await act(d.submit_url, fields); setBusy(false);
+    notify(r.ok ? 'success' : 'error', r.ok ? r.message : r.error);
+    if (r.ok) dr.setBase(f);
+  };
+  return (
+    <PageView p={p} footer={() => <SaveFooter dirty={dr.dirty} busy={busy} onSave={save} onUndo={() => dr.setF(dr.base)} />}>{() => {
+      if (!f) return null;
+      return (
+        <>
+          <Head title="Staff alerts" sub="What teachers and admins hear about, for the whole school" />
+          {banner}
+          <Panel icon="notifications-outline" title="What staff hear about">
+            {(d.kinds || []).map((k: any, i: number) => (
+              <View key={k.id} style={{ borderTopWidth: i ? 1 : 0, borderTopColor: tbd('#f1f5f9'), paddingVertical: 2 }}>
+                <Check label={k.label} sub={k.about} value={!!f.on[k.id]} onChange={(v) => dr.setF({ ...f, on: { ...f.on, [k.id]: v } })} />
+                {f.on[k.id] && k.at ? <Field label="At (HH:MM)" icon="time-outline" value={f.at[k.id] || ''} onChangeText={(t) => dr.setF({ ...f, at: { ...f.at, [k.id]: t.trim() } })} keyboardType="numbers-and-punctuation" maxLength={5} /> : null}
+                {f.on[k.id] && k.id === 'lesson' ? <Field label="Minutes before the lesson" icon="hourglass-outline" value={f.lesson_minutes} onChangeText={(t) => dr.setF({ ...f, lesson_minutes: t.replace(/\D/g, '') })} keyboardType="number-pad" maxLength={2} /> : null}
+              </View>
+            ))}
+          </Panel>
+          <Panel icon="calendar-outline" title="Score deadline">
+            <Field label="Scores due on (YYYY-MM-DD, blank for none)" icon="calendar-outline" value={f.score_deadline} onChangeText={(t) => dr.setF({ ...f, score_deadline: t.trim() })} keyboardType="numbers-and-punctuation" maxLength={10} />
+          </Panel>
+          <Panel icon="moon-outline" title="Quiet hours">
+            <Check label="Hold staff phone alerts overnight" sub="They still go in the bell; the push comes in the morning. Security alerts are never held." value={f.quiet_on} onChange={(v) => dr.setF({ ...f, quiet_on: v })} />
+            {f.quiet_on ? (
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                <View style={{ flex: 1 }}><Field label="From" icon="moon-outline" value={f.quiet_from} onChangeText={(t) => dr.setF({ ...f, quiet_from: t.trim() })} maxLength={5} keyboardType="numbers-and-punctuation" /></View>
+                <View style={{ flex: 1 }}><Field label="To" icon="sunny-outline" value={f.quiet_to} onChangeText={(t) => dr.setF({ ...f, quiet_to: t.trim() })} maxLength={5} keyboardType="numbers-and-punctuation" /></View>
+              </View>
+            ) : null}
+          </Panel>
         </>
       );
     }}</PageView>
