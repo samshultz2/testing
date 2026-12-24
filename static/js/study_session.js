@@ -248,6 +248,24 @@
       tick(); timer = setInterval(tick, 1000);
     }
 
+    // one answered question in the results review
+    function revItem(q, k) {
+      var s = state[k];
+      if (q.theory) return '<article id="sxRv' + k + '"><div class="rq">' + (k + 1) + '. ' + q.html + '</div><div class="ro">'
+        + '<b class="' + (s.ok ? 'ok' : 'no') + '">' + (s.ok ? 'You marked it right.' : (s.partly ? 'You marked it partly right.' : 'You marked it wrong.')) + '</b></div>'
+        + (q.answer ? '<div class="sx-why"><h4><i class="fas fa-pen-nib"></i> Model answer</h4>' + q.answer + '</div>' : '') + '</article>';
+      var mine = s.sel ? (q.options.filter(function (o) { return o[0] === s.sel; })[0] || [s.sel, ''])[1] : '';
+      var key = (q.options.filter(function (o) { return o[0] === q.correct; })[0] || [q.correct, ''])[1];
+      var why = q.explain ? '<div class="sx-why"><h4><i class="fas fa-lightbulb"></i> Why</h4>' + q.explain + '</div>'
+        : s.whyLoading ? '<p class="sx-msg"><i class="fas fa-circle-notch fa-spin"></i> Getting an explanation…</p>'
+        : (s.whyMsg ? '<p class="sx-msg ' + (s.whyCls || '') + '">' + s.whyMsg + '</p>' : '')
+          + (U.explain && !s.whyMsg ? '<button type="button" class="sx-tool" data-rev-why="' + k + '"><i class="fas fa-lightbulb"></i> Why is that the answer?</button>' : '');
+      return '<article id="sxRv' + k + '"><div class="rq">' + (k + 1) + '. ' + q.html + '</div><div class="ro">'
+        + (s.ok ? '<b class="ok"><i class="fas fa-check"></i> ' + esc(lab(q, q.correct)) + '.</b> ' + key
+                : (s.sel ? '<b class="no"><i class="fas fa-xmark"></i> You chose ' + esc(lab(q, s.sel)) + '.</b> ' + mine + '<br>' : '<b class="no">Not answered.</b><br>')
+                  + '<b class="ok">Answer ' + esc(lab(q, q.correct)) + '.</b> ' + key) + '</div>' + why + '</article>';
+    }
+
     // ---- results ----------------------------------------------------------
     function results(offline) {
       finished = true;
@@ -256,7 +274,7 @@
         // topics by subject: one topic under 65% → that one; mixed → the weakest under
         // 65%, preferring topics with published notes and at least two questions
         var by = {};
-        ITEMS.forEach(function (q, k) { if (!state[k].done || q.theory || !q.topic || !q.subject_id) return;
+        ITEMS.forEach(function (q, k) { if (!state[k].done || !q.topic || !q.subject_id) return;
           var nt = q.notes_topic || q.topic, key = q.subject_id + '|' + nt, t = by[key] = by[key] || {sid: q.subject_id, topic: nt, ok: 0, n: 0, notes: !!q.has_notes};
           t.n++; if (state[k].ok) t.ok++; });
         var all = Object.keys(by).map(function (k) { var t = by[k]; t.pct = Math.round(100 * t.ok / t.n); return t; });
@@ -273,6 +291,7 @@
       var h = '<div class="sx-res"><div class="big ' + cls + '">' + pct + '%</div><p>' + ok + ' of ' + done + ' correct'
         + (done < ITEMS.length ? ' · ' + (ITEMS.length - done) + ' skipped' : '') + '</p>'
         + '<p style="font-weight:700">' + (pct >= 70 ? 'Great work — keep it up!' : pct >= 50 ? 'Good effort — review the ones you missed.' : 'Keep going — practise the topics below.') + '</p>'
+        + (done ? '<p><a href="#sxReview" class="sx-jump"><i class="fas fa-list-check"></i> ' + (wrong ? 'See the ' + wrong + ' you got wrong, with explanations' : 'Go through your answers') + ' <i class="fas fa-arrow-down"></i></a></p>' : '')
         + (offline || MODE === 'offline' ? '<p class="mid" style="font-size:.85rem">' + (online() && MODE !== 'offline' ? 'Your answers couldn\'t be saved just now' : 'You\'re studying offline') + ' — they\'re kept on this phone and sent when you\'re back online.</p>' : '') + '</div>';
       if (tk.length) h += '<div class="sx-tops">' + tk.map(function (t) { var a = tops[t], p = Math.round(100 * a[0] / a[1]);
         return '<div><span>' + esc(t) + '</span><b class="' + (p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad') + '">' + a[0] + '/' + a[1] + '</b></div>'; }).join('') + '</div>';
@@ -328,15 +347,14 @@
           + '<a class="p-btn ghost" href="' + esc(U.again) + '"><i class="fas fa-shuffle"></i> Another set like this</a>'
           + '<a class="p-btn ghost" href="' + esc(U.subject) + '"><i class="fas fa-sliders"></i> Choose something else</a></div>';
       }
-      var rev = ITEMS.map(function (q, k) { var s = state[k]; if (!s.done || q.theory) return '';
-        var mine = s.sel ? (q.options.filter(function (o) { return o[0] === s.sel; })[0] || [s.sel, ''])[1] : '';
-        var key = (q.options.filter(function (o) { return o[0] === q.correct; })[0] || [q.correct, ''])[1];
-        return '<article><div class="rq">' + (k + 1) + '. ' + q.html + '</div><div class="ro">'
-          + (s.ok ? '<b class="ok"><i class="fas fa-check"></i> ' + esc(lab(q, q.correct)) + '.</b> ' + key
-                  : (s.sel ? '<b class="no"><i class="fas fa-xmark"></i> You chose ' + esc(lab(q, s.sel)) + '.</b> ' + mine + '<br>' : '<b class="no">Not answered.</b><br>')
-                    + '<b class="ok">Answer ' + esc(lab(q, q.correct)) + '.</b> ' + key) + '</div>'
-          + (q.explain ? '<div class="sx-why"><h4><i class="fas fa-lightbulb"></i> Why</h4>' + q.explain + '</div>' : '') + '</article>'; }).join('');
-      if (rev) h += '<div class="sx-rev"><h3>Review</h3>' + rev + '</div>';
+      var bad = [], good = [];
+      ITEMS.forEach(function (q, k) { if (state[k].done) (state[k].ok ? good : bad).push(revItem(q, k)); });
+      if (bad.length || good.length) {
+        h += '<div class="sx-rev" id="sxReview">'
+          + (bad.length ? '<h3><i class="fas fa-xmark" style="color:#b91c1c"></i> What you got wrong (' + bad.length + ')</h3>' + bad.join('') : '<h3>Every answer right 🎉</h3>')
+          + (good.length ? '<details class="sx-revok"' + (bad.length ? '' : ' open') + '><summary>What you got right (' + good.length + ')</summary>' + good.join('') + '</details>' : '')
+          + '</div>';
+      }
       app.innerHTML = h; header(); math(app);
       window.scrollTo({top: 0, behavior: 'smooth'});
     }
@@ -377,6 +395,24 @@
         send(U.note, {qid: q.id, text: ta2 ? ta2.value : ''}).then(function (r) {
           q.note = r.note || ''; s.panel = null; s.msg = q.note ? '<i class="fas fa-circle-check"></i> Note saved — you\'ll see it when this question comes back.' : 'Note removed.'; s.msgCls = 'ok'; render();
         }).catch(function () { t.disabled = false; needNet(s); });
+      }
+      else if (t.hasAttribute('data-rev-why')) {
+        var rk = +t.getAttribute('data-rev-why'), rq = ITEMS[rk], rs = state[rk];
+        var redraw = function () {
+          var el = document.getElementById('sxRv' + rk); if (!el) return;
+          var tmp = document.createElement('div'); tmp.innerHTML = revItem(rq, rk); el.replaceWith(tmp.firstChild); math(document.getElementById('sxRv' + rk));
+        };
+        if (!online()) { rs.whyMsg = 'Explanations need a connection.'; rs.whyCls = 'bad'; return redraw(); }
+        rs.whyLoading = true; redraw();
+        send(U.explain, {qid: rq.id}).then(function (r) {
+          rs.whyLoading = false;
+          if (r.html) { rq.explain = r.html; rq.explain_ai = !!r.ai; }
+          else if (r.error === 'disputed') { rs.whyMsg = '<i class="fas fa-triangle-exclamation"></i> The marked answer to this question may be wrong — your teachers have been asked to check it.'; rs.whyCls = 'bad'; }
+          else if (r.error === 'novel' || r.error === 'needs_text') { rs.whyMsg = 'This one depends on the set text, so it can\'t be explained automatically — ask your teacher.'; }
+          else if (r.error === 'limit') { rs.whyMsg = 'You\'ve asked for a lot of explanations today — try again tomorrow, or ask your teacher.'; }
+          else { rs.whyMsg = 'Couldn\'t get an explanation just now — try again later.'; }
+          redraw();
+        }).catch(function () { rs.whyLoading = false; rs.whyMsg = 'Couldn\'t get an explanation just now — try again later.'; redraw(); });
       }
       else if (t.hasAttribute('data-why')) {
         if (!online()) { s.whyMsg = 'Explanations need a connection.'; s.whyCls = 'bad'; return render(); }

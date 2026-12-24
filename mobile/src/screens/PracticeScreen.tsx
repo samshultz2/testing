@@ -95,6 +95,7 @@ export default function PracticeScreen({ route, navigation }: any) {
   const [why, setWhy] = useState<Record<number, string>>({});
   const [whyBusy, setWhyBusy] = useState(false);
   const [showRes, setShowRes] = useState(false);   // the results card, as on the website
+  const [onlyWrong, setOnlyWrong] = useState(false); // going through the mistakes only
   const resShown = useRef(false);
   const shown = useRef(Date.now());
   const reported = useRef(false);
@@ -228,7 +229,7 @@ export default function PracticeScreen({ route, navigation }: any) {
     // topics with published notes and at least two questions)
     const byT: Record<string, { sid: number; topic: string; ok: number; n: number; notes: boolean }> = {};
     items.forEach((x) => { const mk2 = marks[x.id]; const sid = x.subject_id || data?.subject_id;
-      if (!mk2 || x.theory || !x.topic || !sid) return;
+      if (!mk2 || !x.topic || !sid) return;
       const nt = x.notes_topic || x.topic;
       const t = byT[sid + '|' + nt] = byT[sid + '|' + nt] || { sid, topic: nt, ok: 0, n: 0, notes: !!x.has_notes };
       t.n++; if (mk2.correct) t.ok++; });
@@ -239,6 +240,9 @@ export default function PracticeScreen({ route, navigation }: any) {
     const passed = !!step && score >= step.want && doneN >= step.need;
     const focus = step ? null : weakT[0] || null;
     const wrong = doneN - score;
+    const wrongIdx = items.map((x, k) => (marks[x.id] && marks[x.id].correct === false ? k : -1)).filter((k) => k >= 0);
+    const peek = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().slice(0, 70);
+    const reviewWrong = (k?: number) => { setShowRes(false); setOnlyWrong(true); goto(k ?? wrongIdx[0]); };
     const again = !daily && !workId && !packKey && !source;
     const mistakes = again && wrong > 0 && (local || query);
     const goMistakes = () => { setShowRes(false); navigation.replace('Practice', local ? { ...route.params, local: { ...local, set: 'mistakes' } }
@@ -247,7 +251,7 @@ export default function PracticeScreen({ route, navigation }: any) {
       // Its own window above the page: on Android the question page (a web view)
       // could paint over a card layered on it. It closes only from its buttons
       // (or the phone's back button, which goes to the review).
-      <Modal visible animationType="fade" onRequestClose={() => { setShowRes(false); goto(0); }}>
+      <Modal visible animationType="fade" onRequestClose={() => { setShowRes(false); setOnlyWrong(false); goto(0); }}>
       <View style={{ flex: 1, backgroundColor: C.bg }}>
         <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 28, paddingBottom: 40 }}>
           <Card style={{ alignItems: 'stretch' }}>
@@ -263,6 +267,21 @@ export default function PracticeScreen({ route, navigation }: any) {
                     <Text style={{ flex: 1, color: C.ink }}>{t}</Text>
                     <Text style={{ fontWeight: '800', color: tone(Math.round((100 * a) / n)) }}>{a}/{n}</Text>
                   </View>); })}
+              </View>
+            ) : null}
+            {wrongIdx.length ? (
+              <View style={{ marginTop: 16 }}>
+                <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15, marginBottom: 6 }}>What you got wrong ({wrongIdx.length})</Text>
+                {wrongIdx.map((k) => (
+                  <Pressable key={k} onPress={() => reviewWrong(k)} accessibilityRole="button" accessibilityLabel={`See question ${k + 1}, its answer and why`}
+                    style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9, paddingHorizontal: 10, borderRadius: 12, backgroundColor: '#fef2f2', marginBottom: 6 }, pressed && { opacity: 0.7 }]}>
+                    <Text style={{ fontWeight: '800', color: C.bad, width: 30 }}>{k + 1}.</Text>
+                    <Text style={{ flex: 1, color: C.ink, fontSize: 13.5 }} numberOfLines={2}>{peek(items[k].html)}</Text>
+                    <Icon name="chevron-forward" size={16} color={C.muted} />
+                  </Pressable>
+                ))}
+                <Button title={`Go through my ${wrongIdx.length === 1 ? 'mistake' : `${wrongIdx.length} mistakes`}`} icon="eye-outline" onPress={() => reviewWrong()} style={{ marginTop: 4 }} />
+                <P muted style={{ marginTop: 6, fontSize: 12.5 }}>See what you picked, the right answer and why. Tap "Why is that the answer?" on any that has no explanation.</P>
               </View>
             ) : null}
             {focus ? (
@@ -306,7 +325,7 @@ export default function PracticeScreen({ route, navigation }: any) {
               </View>
             ) : (
             <View style={{ gap: 10, marginTop: 16 }}>
-              <Button title="Review my answers" icon="list-outline" onPress={() => { setShowRes(false); goto(0); }} />
+              <Button title="Go through all my answers" icon="list-outline" kind={wrongIdx.length ? 'ghost' : undefined} onPress={() => { setShowRes(false); setOnlyWrong(false); goto(0); }} />
               {mistakes ? <Button title="Practise my mistakes" icon="refresh" kind="ghost" onPress={goMistakes} /> : null}
               {again ? <Button title="Another set like this" icon="shuffle" kind="ghost" onPress={() => { setShowRes(false); navigation.replace('Practice', { ...route.params }); }} /> : null}
               <Button title={again ? 'Choose something else' : 'Done'} icon="options-outline" kind="ghost" onPress={() => { setShowRes(false); done(); }} />
@@ -364,7 +383,11 @@ export default function PracticeScreen({ route, navigation }: any) {
         {data?.lesson ? <Button title="" label={`Notes on ${data.lesson_topic}`} icon="book-outline" kind="ghost" onPress={() => setLessonOpen(true)} style={{ width: 52 }} /> : null}
         {(data?.sheet || data?.sheet_html) && !quiz ? <Button title="" label="Formula sheet" icon="calculator-outline" kind="ghost" onPress={openSheet} style={{ width: 52 }} /> : null}
         {quiz && !handedIn ? <Button title="…" kind="ghost" onPress={() => setPal(true)} style={{ width: 52 }} /> : null}
-        {i < items.length - 1
+        {onlyWrong && finishedAll
+          ? (() => { const nx = items.findIndex((x, k) => k > i && marks[x.id]?.correct === false);
+              return nx >= 0 ? <Button title="Next mistake" iconRight="chevron-forward" onPress={() => goto(nx)} style={{ flex: 1 }} />
+                : <Button title="Back to my results" icon="stats-chart-outline" onPress={() => { setOnlyWrong(false); setShowRes(true); }} style={{ flex: 1 }} />; })()
+          : i < items.length - 1
           ? <Button title="Next" iconRight="chevron-forward" onPress={() => goto(i + 1)} style={{ flex: 1 }} />
           : quiz && !handedIn
             ? <Button title="Hand in" busy={busy} style={{ flex: 1 }} onPress={async () => {

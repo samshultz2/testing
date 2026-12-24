@@ -121,3 +121,7 @@
 .sx-stepres.bad{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
 .sx-stepres b{font-size:1.02rem}
 .sx-stepres small{font-size:.86rem;line-height:1.45}
+
+.sx-jump{display:inline-flex;gap:.45rem;align-items:center;font-weight:700;font-size:.9rem;color:#4338ca;text-decoration:none;background:#eef2ff;border-radius:999px;padding:.45rem .9rem;margin-top:.3rem}
+.sx-revok{margin-top:1rem}.sx-revok summary{cursor:pointer;font-weight:700;font-size:.95rem;color:#15803d;padding:.5rem 0}
+.sx-rev .sx-tool{margin-top:.6rem}
