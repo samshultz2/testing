@@ -183,6 +183,18 @@ export async function withPictures(list: Item[]) { return Promise.all(list.map(w
 
 function shuffle<T>(a: T[]) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
+/** n items, one topic at a time in turn, so a small topic comes up as often as a big one. */
+function takeTurns(pool: Item[], n: number, order: (l: Item[]) => Item[]) {
+  const by = new Map<string, Item[]>();
+  for (const x of pool) { const k = x.topic || ''; if (!by.has(k)) by.set(k, []); by.get(k)!.push(x); }
+  const queues = shuffle([...by.values()].map(order));
+  const out: Item[] = [];
+  while (out.length < n && queues.some((q) => q.length)) {
+    for (const q of queues) if (q.length && out.length < n) out.push(q.shift()!);
+  }
+  return shuffle(out);
+}
+
 export type SetKind = 'topic' | 'year' | 'mixed' | 'mistakes' | 'weak' | 'new';
 /** A practice set from the subject on the phone. */
 export async function buildSet(sid: number, kind: SetKind, opt: { topic?: string; year?: string; n?: number } = {}) {
@@ -201,8 +213,10 @@ export async function buildSet(sid: number, kind: SetKind, opt: { topic?: string
     pool = all.filter((x) => weak.has(x.topic));
   }
   // a past paper keeps the paper's order; everything else is shuffled, new questions first
+  const fresh = (list: Item[]) => shuffle([...list]).sort((a, b) => Number(last.has(a.id)) - Number(last.has(b.id)));
   const picked = kind === 'year' ? pool.slice(0, Math.max(n, 60))
-    : shuffle([...pool]).sort((a, b) => Number(last.has(a.id)) - Number(last.has(b.id))).slice(0, n);
+    : kind === 'mixed' || kind === 'weak' ? takeTurns(pool, n, fresh)
+    : fresh(pool).slice(0, n);
   return withPictures(picked.map((x) => ({ ...x, subject_id: sid })));
 }
 

@@ -203,3 +203,26 @@ def test_mixed_sprint_takes_turns_across_parts(app, four):
         assert sum(study.sprint_set(st, sid, 'basic_grammar', n=10)[i].section == 'basic_grammar' for i in range(10)) == 10
         oral = Counter(q.section for q in study.sprint_set(st, sid, 'oral_all', n=6))
         assert oral == {'rhymes': 2, 'word_stress': 2, 'vowels': 2}
+
+
+def test_mixed_practice_takes_turns_across_topics(app, four):
+    """JAMB practice with no topic chosen: small topics get a fair turn."""
+    from collections import Counter
+    from utils import study
+    from models import Student
+    c, sids, stid = four
+    sid = sids[2]
+    with app.app_context():
+        for i in range(40):
+            db.session.add(MockJAMBQuestion(subject_id=sid, question_text='Big%d' % i, option_a='a', option_b='b',
+                                            correct_option='A', marks=1, topic='Big', exam_body='JAMB'))
+        for i in range(2):
+            db.session.add(MockJAMBQuestion(subject_id=sid, question_text='Small%d' % i, option_a='a', option_b='b',
+                                            correct_option='A', marks=1, topic='Small', exam_body='JAMB'))
+        db.session.commit()
+        st = db.session.get(Student, stid)
+        got = Counter(q.topic for q in study.build_set(st, sid, 'practice', n=8))
+        assert got['Small'] == 2 and got['T1'] == 2 and got['T2'] == 2 and got['Big'] == 2
+        got = Counter(q.topic for q in study.build_set(st, sid, 'practice', n=20))
+        assert got['Small'] == 2 and sum(got.values()) == 20             # a small topic runs out; the rest fill in
+        assert {q.topic for q in study.build_set(st, sid, 'practice', n=10, topic='Big')} == {'Big'}

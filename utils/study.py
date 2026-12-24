@@ -286,12 +286,40 @@ def build_set(student, subject_id, mode='practice', n=20, year=None, body=None, 
             if gid not in seen:
                 seen.add(gid)
                 ids.append(qid)
+    elif not topic:                             # Mixed: every topic gets a fair turn
+        ids = _take_turns(subject_id, base, max(1, min(int(n or 20), 60)), rng)
     else:
         ids = [i for (i,) in base.with_entities(Q.id).all()]
     rng.shuffle(ids)
     ids = ids[:max(1, min(int(n or 20), 60))]
     rows = {q.id: q for q in Q.query.filter(Q.id.in_(ids or [-1])).all()}
     return [rows[i] for i in ids if i in rows]
+
+
+def _take_turns(subject_id, base, n, rng):
+    """n question ids from ``base``, one topic at a time in turn, so a small
+    topic comes up as often as a big one (until it runs out). Topics are the
+    syllabus topics; questions not yet coded go by their section, else
+    together."""
+    from models import MockJAMBQuestion as Q
+    from utils.coded_topics import label_maps, label, NOT_CODED
+    maps, coded = label_maps({subject_id})
+    groups = {}
+    for qid, code, top, sub, sec in base.with_entities(Q.id, Q.syllabus_item_code, Q.topic, Q.subtopic,
+                                                         Q.section).all():
+        t, _s = label(subject_id, code, top, sub, maps, coded)
+        key = t if t and t != NOT_CODED else ('s', sec or '')
+        groups.setdefault(key, []).append(qid)
+    queues = list(groups.values())
+    for qu in queues:
+        rng.shuffle(qu)
+    rng.shuffle(queues)
+    out = []
+    while len(out) < n and any(queues):
+        for qu in queues:
+            if qu and len(out) < n:
+                out.append(qu.pop())
+    return out
 
 
 def _en_note(q):
