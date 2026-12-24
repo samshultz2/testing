@@ -12,7 +12,7 @@ import { confirm } from '../confirm';
 import Palette from '../components/Palette';
 import QuestionView from '../components/QuestionView';
 import WebDoc from '../components/WebDoc';
-import { reviewHtml } from '../components/review';
+import { reviewHtml, whyButton } from '../components/review';
 import { useAnswers, useCountdown } from '../useAnswers';
 import { useLoad } from '../useLoad';
 import { Button, C, CalcButton, Card, ErrorBox, H1, H2, Loading, P, Row, Screen, fmtClock, Text } from '../ui';
@@ -209,6 +209,21 @@ export function PaperResultScreen({ route, navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => api.get(`/study/papers/${id}`), [id]);
   const [sub, setSub] = useState(0);
   const [show, setShow] = useState<'score' | 'review'>('score');
+  const [onlyWrong, setOnlyWrong] = useState(true);
+  const doc = useRef<any>(null);
+  const askWhy = async (qid: number) => {
+    const put = (html: string) => doc.current?.run(`(function(){var b=document.querySelector('#rv${qid} .whyb');if(b){b.outerHTML=${JSON.stringify(html)};window.__typeset&&window.__typeset();}})()`);
+    try {
+      const r = await api.post('/study/explain', { qid });
+      if (r.html) {
+        data.review.forEach((S: any) => S.rows.forEach((x: any) => { if (x.id === qid) x.explain = r.html; }));   // kept when switching subjects
+        put(`<div class="extra"><b>Why:</b> ${r.html}</div>`);
+      } else put(`<p class="extra">${r.error === 'disputed' ? 'The marked answer to this question may be wrong — your teachers have been asked to check it.'
+        : r.error === 'limit' ? "You've asked for a lot of explanations today — try again tomorrow, or ask your teacher."
+        : r.error === 'novel' || r.error === 'needs_text' ? "This one depends on the set text, so it can't be explained automatically — ask your teacher."
+        : "Couldn't get an explanation just now — try again later."}</p>`);
+    } catch { put(`<p class="extra">Explanations need a connection — try again when you're online.</p>${whyButton(qid)}`); }
+  };
   if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (data.status !== 'submitted') return <Screen><P>This paper is still in progress.</P></Screen>;
@@ -219,8 +234,11 @@ export function PaperResultScreen({ route, navigation }: any) {
   );
   if (show === 'review') {
     const S = data.review[sub];
-    const rows = (S?.rows || []).map((r: any, k: number) => ({
-      n: k + 1, html: r.html, image: r.image || null, passage: r.passage ? { title: r.passage, html: '' } : null,
+    const all = (S?.rows || []).map((r: any, k: number) => ({ ...r, n: k + 1 }));
+    const nBad = all.filter((r: any) => !r.ok).length;
+    const shown = onlyWrong && nBad ? all.filter((r: any) => !r.ok) : all;
+    const rows = shown.map((r: any) => ({
+      n: r.n, html: r.html, image: r.image || null, why: r.id, passage: r.passage ? { title: r.passage, html: '' } : null,
       state: r.ok ? 'correct' : r.mine ? 'wrong' : 'skipped',
       options: [
         ...(r.mine && !r.ok ? [{ label: r.mine, html: r.mine_text, pick: true, right: false }] : []),
@@ -233,10 +251,18 @@ export function PaperResultScreen({ route, navigation }: any) {
         <View>
           <ScrollView horizontal contentContainerStyle={{ padding: 8, gap: 6 }} showsHorizontalScrollIndicator={false}>
             {chip('‹ Scores', false, () => setShow('score'))}
-            {data.review.map((s: any, j: number) => chip(s.name, j === sub, () => setSub(j), s.id))}
+            {data.review.map((s: any, j: number) => { const b = s.rows.filter((r: any) => !r.ok).length;
+              return chip(b ? `${s.name} · ${b} wrong` : `${s.name} ✓`, j === sub, () => setSub(j), s.id); })}
           </ScrollView>
+          {nBad ? (
+            <View style={{ flexDirection: 'row', gap: 6, paddingHorizontal: 8, paddingBottom: 8 }}>
+              {chip(`What I got wrong (${nBad})`, onlyWrong, () => setOnlyWrong(true))}
+              {chip(`All ${all.length}`, !onlyWrong, () => setOnlyWrong(false))}
+            </View>
+          ) : <Text style={{ paddingHorizontal: 14, paddingBottom: 8, color: C.good, fontWeight: '700' }}>Every answer right in {S?.name} 🎉</Text>}
         </View>
-        <WebDoc base={baseUrl} body={reviewHtml(rows.map((r: any) => ({ ...r, passage: null })))} />
+        <WebDoc ref={doc} key={`${sub}-${onlyWrong}`} base={baseUrl} body={reviewHtml(rows.map((r: any) => ({ ...r, passage: null })))}
+          onMessage={(m: any) => { if (m?.type === 'why' && m.qid) askWhy(Number(m.qid)); }} />
       </View>
     );
   }
@@ -258,7 +284,10 @@ export function PaperResultScreen({ route, navigation }: any) {
         ))}
       </Card>
       {data.timing ? <TimeCard t={data.timing} /> : null}
-      <Button title="See the answers" onPress={() => setShow('review')} />
+      {(() => { const bad = data.review.reduce((n: number, S: any) => n + S.rows.filter((r: any) => !r.ok).length, 0);
+        const first = data.review.findIndex((S: any) => S.rows.some((r: any) => !r.ok));
+        return <Button title={bad ? `See the ${bad} you got wrong, with explanations` : 'See the answers'} icon="eye-outline"
+          onPress={() => { setSub(Math.max(0, first)); setOnlyWrong(true); setShow('review'); }} />; })()}
       {data.wrong ? (
         <Button title={`Practise the ${data.wrong} you missed`} kind="ghost" style={{ marginTop: 10 }}
           onPress={() => navigation.navigate('Practice', { source: `/study/papers/${id}/mistakes`, title: 'Paper mistakes' })} />
