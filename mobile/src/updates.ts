@@ -208,11 +208,12 @@ export async function testNotifications(): Promise<{ title: string; message: str
     if (p === 'no_project') return { title: 'Instant news is not set up in this app', message: 'Install the latest app from the school website.' };
     return { title: "Instant news isn't on", message: 'The app still checks for news itself when it can.' };
   }
+  const pid = String((Constants.expoConfig as any)?.extra?.eas?.projectId || (Constants as any).easConfig?.projectId || '').slice(0, 8);
   try {
     const r: any = await api.post('/push/test', {});
     const good = r?.code === 'ok';
     return { title: good ? 'Sent ✅' : r?.code === 'pending' ? 'Sent — waiting for Google' : 'The school could not reach this phone',
-      message: (r?.message || '') + (good ? '\n\nIf nothing shows within a minute, turn off battery saving for this app (Settings → Battery → app launch / background) and try again.' : ''),
+      message: (r?.message || '') + (good ? '' : `\n\n(App project: ${pid || 'none'})`) + (good ? '\n\nIf nothing shows within a minute, turn off battery saving for this app (Settings → Battery → app launch / background) and try again.' : ''),
       settings: good };
   } catch (e: any) {
     return { title: "Couldn't reach your school", message: String(e?.message || 'Check your data or Wi-Fi and try again.') };
