@@ -29,8 +29,8 @@ def test_question_html_blank():
 
 def test_latex_to_text_superscripts_and_symbols():
     assert latex_to_text('3x\\(^2\\) + 2x - 5') == '3x² + 2x - 5'
-    assert latex_to_text('\\(\\frac{3}{5}\\)') == '(3)/(5)'
-    assert latex_to_text('\\(\\sqrt{2}\\)') == '√(2)'
+    assert latex_to_text('\\(\\frac{3}{5}\\)') == '3/5'
+    assert latex_to_text('\\(\\sqrt{2}\\)') == '√2'
     assert latex_to_text('area = \\(\\pi r^2\\)') == 'area = π r²'
     assert latex_to_text('\\(101_{two}\\)') == '101_(two)'   # non-mappable subscript kept readable
 

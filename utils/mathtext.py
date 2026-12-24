@@ -359,12 +359,21 @@ def latex_to_text(text):
     if not text:
         return text
     t = strip_underline(str(text))
-    for d in ("\\(", "\\)", "\\[", "\\]", "\\left", "\\right", "\\,", "\\!", "\\;"):
-        t = t.replace(d, "")
-    t = re.sub(r"\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}", r"(\1)/(\2)", t)
-    t = re.sub(r"\\sqrt\s*\{([^{}]*)\}", r"√(\1)", t).replace("\\sqrt", "√")
-    for tex, sym in _SYMBOLS:
-        t = t.replace(tex, sym)
+    # \text{Na}, \mathrm{CO} … keep just the words
+    t = re.sub(r"\\(?:text|mathrm|mathbf|mathit|textbf|textit|operatorname|ce)\s*\{([^{}]*)\}", r"\1", t)
+    # symbols first, longest names first, so \rightarrow isn't eaten by \right
+    for tex, sym in sorted(_SYMBOLS, key=lambda x: -len(x[0])):
+        t = re.sub(re.escape(tex) + r"(?![a-zA-Z])", sym, t)
+    for d in ("\\(", "\\)", "\\[", "\\]", "\\left", "\\right", "\\,", "\\!", "\\;", "\\ "):
+        t = t.replace(d, " " if d in ("\\ ", "\\,", "\\;") else "")
+
+    def _frac(m):
+        a, b = m.group(1).strip(), m.group(2).strip()
+        wrap = lambda x: x if re.fullmatch(r"[\w.^²³⁰¹⁴-⁹√]+", x) else "(" + x + ")"
+        return wrap(a) + "/" + wrap(b)
+    for _ in range(3):                                # nested fractions
+        t = re.sub(r"\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}", _frac, t)
+    t = re.sub(r"\\sqrt\s*\{([^{}]*)\}", lambda m: "√" + (m.group(1) if re.fullmatch(r"\w+", m.group(1)) else "(" + m.group(1) + ")"), t).replace("\\sqrt", "√")
 
     def _sup(m):
         body = m.group(1)
@@ -381,3 +390,15 @@ def latex_to_text(text):
     t = t.replace("{", "").replace("}", "")
     t = re.sub(r"\\([a-zA-Z]+)", r"\1", t)          # drop unknown \commands, keep the name
     return re.sub(r"[ \t]+", " ", t).strip()
+
+
+def plain_preview(text, limit=90):
+    """A question as one short line of readable text (no HTML, LaTeX shown as
+    Unicode: Na₂CO₃ → …), for notifications, cards and lists that can't
+    render maths. Converted before it's cut so a formula isn't split."""
+    import html as _html
+    if not text:
+        return ''
+    t = _html.unescape(re.sub(r'<[^>]+>', ' ', str(text)))
+    t = ' '.join((latex_to_text(t) or '').split())
+    return (t[:limit].rstrip() + '…') if len(t) > limit else t

@@ -166,7 +166,7 @@ export default function StudyScreen({ navigation }: any) {
             title={`${d.fixed.count} question${d.fixed.count === 1 ? '' : 's'} you reported ${d.fixed.count === 1 ? 'was' : 'were'} fixed`}
             sub={`Thanks for flagging ${d.fixed.count === 1 ? 'it' : 'them'}${d.fixed.items?.[0] ? ' · “' + d.fixed.items[0].question + '”' : ''}`}
             right={<Pill text={d.fixed.count === 1 ? 'See it' : 'See them'} tint="green" />}
-            onPress={() => go('MyReports')} />
+            onPress={() => go('MyReports', d.fixed.count === 1 && d.fixed.items?.[0]?.question_id ? { qid: d.fixed.items[0].question_id } : {})} />
         ) : d.fixed?.any ? (
           <Row icon="flag-outline" tint="slate" title="Questions you reported" sub="See what was fixed, with the right answers"
             onPress={() => go('MyReports')} />

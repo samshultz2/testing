@@ -782,15 +782,20 @@ export function RepeatsScreen({ route }: any) {
 // ---- questions I reported --------------------------------------------------------
 const REP_STATUS: Record<string, string> = { fixed: 'Fixed', open: 'Being checked', dismissed: 'Checked: no change needed' };
 
-export function MyReportsScreen({ navigation }: any) {
+export function MyReportsScreen({ navigation, route }: any) {
+  const qid = Number(route?.params?.qid) || 0;     // from a "your question was fixed" notification
   const { baseUrl } = useAuth();
   const { data, error, loading, reload } = useLoad(() => api.get<any>('/study/reports'), []);
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (loading || !data) return <Loading page />;
   if (!data.items.length) return <Screen><Card><P muted>You haven't reported any questions lately. If a question looks wrong while you practise, tap Report on it.</P></Card></Screen>;
-  const h = data.items.map((x: any) => {
+  const items = qid ? [...data.items].sort((a: any, b: any) => (b.question_id === qid ? 1 : 0) - (a.question_id === qid ? 1 : 0)) : data.items;
+  const mine = qid ? items.find((x: any) => x.question_id === qid) : null;
+  const h = items.map((x: any, i: number) => {
     const q = x.q || {};
-    let b = `<div class="review-item"><div class="qnum">${esc(REP_STATUS[x.status] || x.status)}${x.new ? ' · New' : ''}</div>`
+    let b = (mine && i === 0 ? '<h3 style="margin:4px 0 8px">The question you reported</h3>' : '')
+      + (mine && i === 1 ? '<h3 style="margin:18px 0 8px">Your other reported questions</h3>' : '')
+      + `<div class="review-item"${mine && i === 0 ? ' style="border:2px solid #16a34a"' : ''}><div class="qnum">${esc(REP_STATUS[x.status] || x.status)}${x.new ? ' · New' : ''}</div>`
       + `<p style="color:#64748b;font-size:13px;margin:0 0 8px">You reported: ${esc(x.reason)} · ${esc(x.reported)}${x.resolved && x.status !== 'open' ? ` · ${x.status === 'fixed' ? 'fixed' : 'checked'} ${esc(x.resolved)}` : ''}</p>`;
     if (q.passage) b += `<div class="passage"><b>${esc(q.passage.title || '')}</b><br>${q.passage.html}</div>`;
     b += `<div class="q">${q.html || ''}</div>` + (q.image ? `<p><img src="${esc(q.image)}"></p>` : '');
@@ -806,7 +811,11 @@ export function MyReportsScreen({ navigation }: any) {
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <WebDoc base={baseUrl} body={(data.fixed ? '<p style="color:#64748b">Thanks for flagging these. Here they are as they are now, with the right answer.</p>' : '') + h} />
-      {data.items.some((x: any) => x.status === 'fixed' && !(x.q && x.q.theory)) ? (
+      {mine && mine.status === 'fixed' && !(mine.q && mine.q.theory) ? (
+        <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
+          <Button title="Answer this question" icon="play" onPress={() => navigation.navigate('Practice', { source: '/study/reports/practice?qid=' + qid, title: 'The question you reported' })} />
+        </View>
+      ) : data.items.some((x: any) => x.status === 'fixed' && !(x.q && x.q.theory)) ? (
         <View style={{ padding: 10, borderTopWidth: 1, borderTopColor: C.line }}>
           <Button title="Answer the fixed ones" icon="play" onPress={() => navigation.navigate('Practice', { source: '/study/reports/practice', title: 'Questions you reported' })} />
         </View>

@@ -34,10 +34,28 @@ const STACK = new Set(['Notices', 'Offline', 'Timetable', 'Progress', 'Challenge
 type Item = { key: string; kind: string; title: string; body: string; screen: string; params?: any };
 
 /** Open a screen named in a notification (only screens of this app). */
+/** Open a screen from a notification tap. When the app is still starting, signed
+ *  out or locked, the tap waits (up to 2 minutes) until that screen can open,
+ *  instead of being lost. */
+let waiting: ReturnType<typeof setInterval> | null = null;
+function canOpen(screen: string) {
+  if (!navRef.isReady()) return false;
+  const names: string[] = (navRef.getRootState() as any)?.routeNames || [];
+  return names.includes(TABS.has(screen) ? 'Main' : screen);
+}
 export function openScreen(screen: string, params?: any) {
-  if (!navRef.isReady()) return;
-  if (TABS.has(screen)) navRef.navigate('Main', { screen });
-  else if (STACK.has(screen)) navRef.navigate(screen, params || {});
+  if (!TABS.has(screen) && !STACK.has(screen)) return;
+  const go = () => {
+    if (TABS.has(screen)) navRef.navigate('Main', { screen });
+    else navRef.navigate(screen, params || {});
+  };
+  if (waiting) { clearInterval(waiting); waiting = null; }
+  if (canOpen(screen)) return go();
+  const until = Date.now() + 120000;
+  waiting = setInterval(() => {
+    if (canOpen(screen)) { clearInterval(waiting!); waiting = null; setTimeout(go, 300); }
+    else if (Date.now() > until) { clearInterval(waiting!); waiting = null; }
+  }, 400);
 }
 
 export async function updatesOn() { return (await vault.get<boolean>(PREF).catch(() => null)) !== false; }

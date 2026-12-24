@@ -129,6 +129,9 @@ def study_reports_practice():
     """Answer the fixed questions I reported, as a practice set."""
     from utils import study_work
     ids = [x['question_id'] for x in study_work.my_reports(g.api_student) if x['status'] == 'fixed']
+    one = request.args.get('qid', type=int)
+    if one:                             # just the one question a notification was about
+        ids = [i for i in ids if i == one]
     qs = [q for q in _by_ids(ids[:40]) if q.question_type != 'theory']
     if not qs:
         return api_error('None of the questions you reported has been fixed yet.', 404, 'empty')

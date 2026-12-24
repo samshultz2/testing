@@ -176,7 +176,8 @@ def items_for(st):
     try:
         for r in study_work.fixed_for(st).get('items', []):
             _add(out, 'fixed-%d' % r['id'], 'fixed', 'A question you reported was fixed ✅',
-                 ('Thanks for flagging it. ' + (r['question'] or '')).strip(), 'MyReports')
+                 ('Thanks for flagging it. ' + (r['question'] or '')).strip(), 'MyReports',
+                 {'qid': r['question_id']})
     except Exception:
         pass
     # At most one study nudge a day: a running paper, a streak to save, or "come back".

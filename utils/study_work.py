@@ -260,8 +260,8 @@ def tell_staff_about_report(row):
         return 0
     q = row.question
     subj = db.session.get(Subject, q.subject_id)
-    text = ' '.join(_html.unescape(_re.sub(r'<[^>]+>', ' ', q.question_text or '')).split())
-    text = (text[:80] + '…') if len(text) > 80 else text
+    from utils.mathtext import plain_preview
+    text = plain_preview(q.question_text, 80)
     title = 'Question reported%s: %s' % (' (%s)' % subj.name if subj else '', row.reason_label)
     body = text + ((' — "%s"' % row.note[:120]) if row.note else '')
     from utils.notify import notify
@@ -349,8 +349,9 @@ def fixed_for(student, days=30, limit=5):
         if r.question_id in seen:
             continue
         seen.add(r.question_id)
-        text = ' '.join(_html.unescape(_re.sub(r'<[^>]+>', ' ', (r.question.question_text if r.question else '') or '')).split())
-        items.append({'id': r.id, 'question': (text[:90] + '…') if len(text) > 90 else text,
+        from utils.mathtext import plain_preview
+        text = plain_preview(r.question.question_text if r.question else '', 90)
+        items.append({'id': r.id, 'question_id': r.question_id, 'question': text,
                       'reason': r.reason_label, 'when': r.resolved_at.strftime('%d %b') if r.resolved_at else ''})
     try:            # any reports lately: the list stays reachable after the note is read
         anyr = QuestionReport.query.filter(QuestionReport.student_id == student.id,
