@@ -4737,7 +4737,13 @@ def study_home():
         except Exception:
             db.session.rollback()
             word = None
-        return render_template('mock_jamb/study_home.html', student=student, word=word,
+        from utils import badges as _bd
+        try:
+            badge_sum = _bd.summary(student)
+        except Exception:
+            db.session.rollback()
+            badge_sum = None
+        return render_template('mock_jamb/study_home.html', student=student, word=word, badge_sum=badge_sum,
                                plan_today=plan_today, cards=sc.deck_counts(student),
                                fix=sp.mock_fix(student), paper_open=sp.in_progress(student) is not None,
                                past_papers=sp.history(student, 3), target=study.target_info(student),
@@ -5935,6 +5941,19 @@ def study_card_grade(card_id):
         db.session.commit()
         return jsonify({'ok': True, 'box': card.box, 'due': card.due.isoformat() if card.due else None,
                         'mastered': card.box >= sc.MASTERED_BOX})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/badges')
+def study_badges():
+    """Badges and milestones earned from studying."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import badges
+        student = _study_student()
+        return render_template('mock_jamb/study_badges.html', student=student, b=badges.view(student, mark_seen=True))
     return _inner()
 
 

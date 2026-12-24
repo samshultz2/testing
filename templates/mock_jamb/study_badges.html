@@ -1,0 +1,44 @@
+{% extends "cbt/portal_base.html" %}
+{% block title %}Badges · Study{% endblock %}
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+.portal-wrap{max-width:860px}
+.bg-new{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-radius:18px;padding:.9rem 1rem;margin-bottom:.9rem}
+.bg-new b{display:block;font-size:1.05rem}.bg-new ul{margin:.35rem 0 0;padding-left:1.1rem}
+.bg-fam{margin-bottom:.8rem}
+.bg-fam h2{display:flex;align-items:center;gap:.5rem;font-size:1rem;margin:0 0 .15rem}
+.bg-fam h2 i{color:#7c3aed}
+.bg-fam .w{color:#64748b;font-size:.85rem;margin:0 0 .55rem}
+.bg-row{display:flex;flex-wrap:wrap;gap:.45rem}
+.bg{display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;border-radius:18px;background:#f1f5f9;color:#94a3b8;font-size:.7rem;font-weight:800;text-align:center;line-height:1.15}
+.bg .n{font-size:1.05rem;font-family:'Space Grotesk',sans-serif}
+.bg.on{background:linear-gradient(135deg,#ede9fe,#e0e7ff);color:#3730a3;box-shadow:inset 0 0 0 2px #a5b4fc}
+.bg small{font-weight:600;font-size:.62rem;opacity:.8}
+.bg-bar{height:6px;border-radius:99px;background:#eef2f7;overflow:hidden;margin-top:.55rem}.bg-bar i{display:block;height:100%;background:#7c3aed;border-radius:99px}
+.bg-next{font-size:.8rem;color:#475569;margin-top:.3rem}
+</style>{% endblock %}
+{% block content %}
+<header class="sa-bar">
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" aria-label="Back to Study"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <div class="t"><h1>Badges</h1><p>{{ b.earned }} of {{ b.of }} earned — from the studying you've done</p></div>
+</header>
+{% if b.new %}
+<div class="bg-new" role="status"><b><i class="fas fa-medal" aria-hidden="true"></i> New since you last looked</b>
+  <ul>{% for n in b.new %}<li>{{ n.title }} — {{ n.line }}</li>{% endfor %}</ul></div>
+{% endif %}
+{% for f in b.families %}
+<section class="sa-card bg-fam">
+  <h2><i class="fas {{ f.icon }}" aria-hidden="true"></i> {{ f.title }} <span class="p-muted" style="font-weight:500;font-size:.8rem;margin-left:auto">{{ f.earned }}/{{ f.tiers|length }}</span></h2>
+  <p class="w">{{ f.count }} {{ f.what }}</p>
+  <div class="bg-row">
+    {% for t in f.tiers %}
+    <div class="bg{{ ' on' if t.earned }}" title="{{ t.name }}: {{ t.tier }} {{ f.what }}{% if t.on %} · earned {{ t.on }}{% endif %}">
+      {% if t.earned %}<i class="fas {{ f.icon }}" aria-hidden="true"></i>{% else %}<i class="fas fa-lock" aria-hidden="true"></i>{% endif %}
+      <span class="n">{{ t.tier }}</span>{{ t.name }}{% if t.on %}<small>{{ t.on }}</small>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% if f.next %}<div class="bg-bar" aria-hidden="true"><i style="width:{{ f.pct }}%"></i></div>
+  <p class="bg-next">Next: {{ f.next }} — {{ f.next - f.count }} to go</p>{% else %}<p class="bg-next">All earned. 🏆</p>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}

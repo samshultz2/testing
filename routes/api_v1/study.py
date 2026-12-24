@@ -73,8 +73,14 @@ def study_home():
     except Exception:
         db.session.rollback()
         word = None
+    from utils import badges as _bd
+    try:
+        badge_sum = _bd.summary(st)
+    except Exception:
+        db.session.rollback()
+        badge_sum = None
     return jsonify(plain({
-        **home_extras(st), 'word': word,
+        **home_extras(st), 'word': word, 'badges': badge_sum,
         'subjects': study.subjects_for(st), 'overview': study.overview(st),
         'daily': {'done': bool(row and row.completed_at), 'correct': row.correct if row else None,
                   'size': row.total if row else study.daily_per_subject() * len(dsubs),

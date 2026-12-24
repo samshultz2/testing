@@ -558,6 +558,14 @@ def study_plan_rebuild():
     return jsonify(_plan_json(g.api_student))
 
 
+@api_v1_bp.route('/study/badges')
+@student_required
+def study_badges():
+    """Badges and milestones; looking marks the new ones as seen."""
+    from utils import badges
+    return jsonify(plain(badges.view(g.api_student, mark_seen=True)))
+
+
 @api_v1_bp.route('/study/subjects/<int:subject_id>/sheet')
 @student_required
 def study_sheet(subject_id):

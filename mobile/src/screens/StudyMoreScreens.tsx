@@ -949,3 +949,50 @@ export function SheetScreen({ route }: any) {
   if (error || !data) return <Screen><ErrorBox message={error || 'No formula sheet.'} onRetry={reload} /></Screen>;
   return <WebDoc base={baseUrl} local={data.local} body={`<div class="passage" style="font-size:16px">${data.html}</div>`} />;
 }
+
+/** Badges and milestones, earned from studying. */
+export function BadgesScreen() {
+  const { data, error, loading, reload } = useLoad(() => api.get('/study/badges'), []);
+  if (loading && !data) return <Loading page />;
+  if (error || !data) return <Screen><ErrorBox message={error || 'Could not load badges.'} onRetry={reload} /></Screen>;
+  return (
+    <Screen refreshing={loading} onRefresh={reload}>
+      <H1>Badges</H1>
+      <P>{data.earned} of {data.of} earned — from the studying you've done.</P>
+      {data.new.length ? (
+        <Card style={{ backgroundColor: '#fff7ed' }}>
+          <Text style={{ fontWeight: '800', color: '#c2410c', marginBottom: 4 }}>New since you last looked 🎉</Text>
+          {data.new.map((n: any) => <Text key={n.key} style={{ color: '#9a3412' }}>• {n.title} — {n.line}</Text>)}
+        </Card>
+      ) : null}
+      {data.families.map((f: any) => (
+        <Card key={f.family}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Text style={{ flex: 1, fontWeight: '800', fontSize: 16, color: C.ink }}>{f.title}</Text>
+            <Text style={{ color: C.slate }}>{f.earned}/{f.tiers.length}</Text>
+          </View>
+          <Text style={{ color: C.slate, marginBottom: 8 }}>{f.count} {f.what}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+            {f.tiers.map((t: any) => (
+              <View key={t.key} accessibilityLabel={`${t.name}: ${t.tier}${t.earned ? ', earned' : ', not yet'}`}
+                style={{ width: 70, height: 70, borderRadius: 16, alignItems: 'center', justifyContent: 'center',
+                  backgroundColor: t.earned ? '#ede9fe' : '#f1f5f9', borderWidth: t.earned ? 2 : 0, borderColor: '#a5b4fc' }}>
+                <Icon name={t.earned ? 'medal' : 'lock-closed'} size={16} color={t.earned ? '#4338ca' : '#94a3b8'} />
+                <Text style={{ fontWeight: '800', color: t.earned ? '#3730a3' : '#94a3b8' }}>{t.tier}</Text>
+                <Text style={{ fontSize: 10, color: t.earned ? '#3730a3' : '#94a3b8' }}>{t.name}</Text>
+              </View>
+            ))}
+          </View>
+          {f.next ? (
+            <>
+              <View style={{ height: 6, borderRadius: 3, backgroundColor: '#eef2f7', marginTop: 10, overflow: 'hidden' }}>
+                <View style={{ width: `${f.pct}%`, height: 6, backgroundColor: '#7c3aed' }} />
+              </View>
+              <Text style={{ color: C.slate, fontSize: 13, marginTop: 4 }}>Next: {f.next} — {f.next - f.count} to go</Text>
+            </>
+          ) : <Text style={{ color: C.slate, marginTop: 6 }}>All earned. 🏆</Text>}
+        </Card>
+      ))}
+    </Screen>
+  );
+}

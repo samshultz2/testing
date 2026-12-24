@@ -53,6 +53,13 @@
       <span class="end"><button type="button" class="p-btn sm" id="shInstallBtn">Install</button><button type="button" class="ic-btn" id="shInstallX" aria-label="Not now" style="border:0;background:none;color:#94a3b8;cursor:pointer;width:34px;height:34px"><i class="fas fa-xmark"></i></button></span></div>
   </div>
 
+  {% if badge_sum and badge_sum.new %}
+  <a class="sa-list" href="{{ url_for('mock_jamb_portal.study_badges') }}" style="display:block;text-decoration:none;margin-bottom:.7rem">
+    <div class="sa-row"><span class="ic am"><i class="fas fa-medal" aria-hidden="true"></i></span>
+      <span class="tx"><b>New badge{{ 's' if badge_sum.new > 1 }}! 🎉</b><small>{{ badge_sum.names|join(' · ') }}{% if badge_sum.new > 3 %} and more{% endif %}</small></span>
+      <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span></div>
+  </a>
+  {% endif %}
   {% if week_goal %}
   {% set wg = week_goal %}
   <a class="sa-list" href="{{ url_for('mock_jamb_portal.study_session', subject_id=wg.subject_id, mode='practice') }}" style="display:block;text-decoration:none;margin-bottom:.7rem" aria-label="This week's goal: {{ wg.line }}">
@@ -159,6 +166,7 @@
     {% if novel %}<a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_novel') }}"><span class="ic gr"><i class="fas fa-book" aria-hidden="true"></i></span><b>Novel</b><small>{{ novel.split(' — ')[0] }}</small></a>{% endif %}
     <a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_cards') }}"><span class="ic in"><i class="fas fa-layer-group" aria-hidden="true"></i></span><b>Flashcards</b><small>{% if cards.due %}{{ cards.due }} due today{% elif cards.total %}All done today · {{ cards.mastered }} mastered{% else %}A few minutes a day{% endif %}</small></a>
     <a class="sa-tile" href="#subjects"><span class="ic cy"><i class="fas fa-rotate" aria-hidden="true"></i></span><b>Review</b><small>{{ ov.due }} due · {{ ov.mistakes }} to retry · {{ ov.bookmarks }} saved</small></a>
+    <a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_badges') }}"><span class="ic am"><i class="fas fa-medal" aria-hidden="true"></i></span><b>Badges</b><small>{{ badge_sum.earned if badge_sum else 0 }} earned</small></a>
     <a class="sa-tile" href="{{ url_for('mock_jamb_portal.study_offline') }}"><span class="ic sl"><i class="fas fa-box-archive" aria-hidden="true"></i></span><b>Offline sets</b><small>Study with no data</small></a>
   </div>
 

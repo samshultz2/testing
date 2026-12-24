@@ -644,6 +644,19 @@ class StudyPaper(db.Model):
     scores = db.Column(db.Text)                   # JSON [{subject_id, name, score, correct, total}]
 
 
+class StudyBadge(db.Model):
+    """A badge a student earned while studying (utils/badges.py), kept once
+    with the day it was earned; seen = the student has looked at it."""
+    __tablename__ = 'study_badges'
+    __table_args__ = (db.UniqueConstraint('student_id', 'key', name='uq_study_badge'),)
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), nullable=False, index=True)
+    key = db.Column(db.String(40), nullable=False)
+    earned_at = db.Column(db.DateTime, default=datetime.now)
+    seen = db.Column(db.Boolean, default=False, nullable=False)
+
+
 class SubjectSheet(db.Model):
     """A teacher's formula / fact sheet for a subject (replaces the ready-made
     one in utils/fact_sheets.py). status 'hidden' = no sheet for students."""
