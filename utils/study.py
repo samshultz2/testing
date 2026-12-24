@@ -255,7 +255,10 @@ def build_set(student, subject_id, mode='practice', n=20, year=None, body=None, 
     rng = rng or random.Random()
     if mode == 'quiz':
         qtype = 'objective'                     # a timed quiz is marked automatically
-    base = _bank_query_filter(subject_id, year=year, body=body, topic=topic, qtype=qtype)(usable(subject_id))
+    from utils import english_notes
+    own = english_notes.questions_query(subject_id, topic, usable(subject_id)) if topic else None
+    base = (_bank_query_filter(subject_id, year=year, body=body, qtype=qtype)(own) if own is not None   # a ready-made English note's section
+            else _bank_query_filter(subject_id, year=year, body=body, topic=topic, qtype=qtype)(usable(subject_id)))
     if pick == 'new':
         done = StudyAnswer.query.with_entities(StudyAnswer.question_id).filter_by(student_id=student.id)
         base = base.filter(~Q.id.in_(done))
@@ -291,6 +294,11 @@ def build_set(student, subject_id, mode='practice', n=20, year=None, body=None, 
     return [rows[i] for i in ids if i in rows]
 
 
+def _en_note(q):
+    from utils.english_notes import note_topic
+    return note_topic(q)
+
+
 def serialize(qs, student, shuffle_options=True, rng=None):
     """Questions as the study page needs them (text already made safe HTML).
 
@@ -311,6 +319,9 @@ def serialize(qs, student, shuffle_options=True, rng=None):
     notes = notes_for(student, {q.id for q in qs})
     # topics with published lesson notes: the summary's "Study the notes" button prefers them
     from models import TopicNote
+    from utils import english_notes
+    for sid_ in {q.subject_id for q in qs}:
+        english_notes.ensure(sid_)
     noted = set(TopicNote.query.with_entities(TopicNote.subject_id, TopicNote.topic).filter(
         TopicNote.subject_id.in_({q.subject_id for q in qs} or {-1}), TopicNote.status == 'published').all())
     out = []
@@ -328,7 +339,10 @@ def serialize(qs, student, shuffle_options=True, rng=None):
             'passage': ({'title': p.title or p.kind_label, 'html': str(question_html(p.body))} if p is not None else None),
             'image': q.image_url or (p.image_url if p is not None else None),
             'topic': (tp := _topic_of(q, maps, coded) or ''), 'year': q.exam_year or '',
-            'subject_id': q.subject_id, 'has_notes': (q.subject_id, tp) in noted,
+            'subject_id': q.subject_id,
+            # an English oral-form / grammar / concord question points at its ready-made note
+            'notes_topic': (nt := (_en_note(q) if (q.subject_id, _en_note(q)) in noted else tp)),
+            'has_notes': (q.subject_id, nt) in noted,
             'body': ('Practice' if (q.source or '') == 'practice' else (q.exam_body or '')), 'bookmarked': q.id in marked, 'subject': names.get(q.subject_id, ''),
             'note': notes.get(q.id, ''),
             'explain': (str(question_html(q.explanation))

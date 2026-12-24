@@ -6133,6 +6133,8 @@ def study_topic_notes(subject_id):
 
 def _published_note_topics(subject_id):
     from models import TopicNote
+    from utils import english_notes
+    english_notes.ensure(subject_id)          # the ready-made English notes, once
     try:
         return {t for (t,) in TopicNote.query.with_entities(TopicNote.topic).filter_by(
             subject_id=subject_id, status='published').all()}

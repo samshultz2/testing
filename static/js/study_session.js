@@ -257,7 +257,7 @@
         // 65%, preferring topics with published notes and at least two questions
         var by = {};
         ITEMS.forEach(function (q, k) { if (!state[k].done || q.theory || !q.topic || !q.subject_id) return;
-          var key = q.subject_id + '|' + q.topic, t = by[key] = by[key] || {sid: q.subject_id, topic: q.topic, ok: 0, n: 0, notes: !!q.has_notes};
+          var nt = q.notes_topic || q.topic, key = q.subject_id + '|' + nt, t = by[key] = by[key] || {sid: q.subject_id, topic: nt, ok: 0, n: 0, notes: !!q.has_notes};
           t.n++; if (state[k].ok) t.ok++; });
         var all = Object.keys(by).map(function (k) { var t = by[k]; t.pct = Math.round(100 * t.ok / t.n); return t; });
         var weak = all.filter(function (t) { return t.pct < 65; });

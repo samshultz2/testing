@@ -44,7 +44,10 @@ def topic_questions(subject_id, topic, limit=None):
     from models import MockJAMBQuestion as Q
     from routes.mock_jamb import _bank_query_filter
     from utils.study import usable
-    base = _bank_query_filter(subject_id, topic=topic, qtype='objective')(usable(subject_id))
+    from utils import english_notes
+    own = english_notes.questions_query(subject_id, topic, usable(subject_id).filter(
+        (Q.question_type.is_(None)) | (Q.question_type != 'theory')))
+    base = own if own is not None else _bank_query_filter(subject_id, topic=topic, qtype='objective')(usable(subject_id))
     base = base.filter((Q.section.is_(None)) | (Q.section != 'novel'))
     rows = base.order_by(Q.exam_year.desc(), Q.id.desc())
     return rows.limit(limit).all() if limit else rows.all()
@@ -75,6 +78,8 @@ def facts(subject_id, topic, limit=FACTS_LIMIT):
 # ---- notes ------------------------------------------------------------------
 def note_for(subject_id, topic, published_only=False):
     from models import TopicNote
+    from utils import english_notes
+    english_notes.ensure(subject_id)
     q = TopicNote.query.filter_by(subject_id=subject_id, topic=topic)
     if published_only:
         q = q.filter_by(status='published')
@@ -83,6 +88,8 @@ def note_for(subject_id, topic, published_only=False):
 
 def notes_by_topic(subject_id):
     from models import TopicNote
+    from utils import english_notes
+    english_notes.ensure(subject_id)
     return {n.topic: n for n in TopicNote.query.filter_by(subject_id=subject_id).all()}
 
 

@@ -27,6 +27,12 @@
 .ss-notes{flex:none;display:flex;flex-direction:column;align-items:center;gap:.1rem;width:52px;padding:.4rem 0;border-radius:12px;background:#f5f7ff;color:var(--px);text-decoration:none;font-size:.68rem;font-weight:800}
 .ss-notes i{font-size:.95rem}
 .ss-notes:hover{background:#eef2ff}
+.ss-nlist{display:flex;flex-direction:column}
+.ss-nlist a{display:flex;align-items:center;gap:.7rem;padding:.7rem .2rem;border-top:1px solid #eef2f7;color:#0f172a;text-decoration:none;font-weight:700}
+.ss-nlist a:first-child{border-top:0}
+.ss-nlist a span{flex:1}
+.ss-nlist a i:first-child{color:var(--px);width:1.2rem;text-align:center}
+.ss-nlist a i:last-child{color:#94a3b8;font-size:.8rem}
 .ss-nb{display:inline-block;margin-left:.35rem;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#dcfce7;color:#166534;border-radius:6px;padding:.05rem .35rem;vertical-align:middle}
 .ss-t b{font-size:.9rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ss-t small{grid-column:1;color:#64748b;font-size:.76rem}
@@ -118,6 +124,18 @@
     {% endfor %}
   </div>
   {% if (topics|rejectattr('uncoded')|list|length) > 8 %}<button type="button" class="p-btn sm ghost ss-more" id="ssMore">Show all topics</button>{% endif %}
+</section>
+{% endif %}
+{% set topic_names = (topics or [])|map(attribute='topic')|list %}
+{% set extra_notes = (noted or [])|reject('in', topic_names)|sort %}
+{% if extra_notes %}
+<section class="ss-card">
+  <h2>Topic notes <span class="p-muted" style="font-weight:500;font-size:.8rem">— rules, examples and practice questions</span></h2>
+  <div class="ss-nlist">
+    {% for t in extra_notes %}
+    <a href="{{ url_for('mock_jamb_portal.study_topic_notes', subject_id=subject.id, topic=t) }}"><i class="fas fa-book-open" aria-hidden="true"></i><span>{{ t }}</span><i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+    {% endfor %}
+  </div>
 </section>
 {% endif %}
 {% endblock %}

@@ -412,3 +412,64 @@ def test_practice_paper_keeps_cloze_options_in_order(app, monkeypatch):
         groups = sp.payload(NS(id=7))[0]['groups']
     assert all([o[0] for o in x['options']] == ['A', 'B', 'C', 'D'] for x in groups[0]['questions'])
     assert any([o[0] for o in x['options']] != ['A', 'B', 'C', 'D'] for x in groups[1]['questions'])
+
+
+def test_ready_made_english_notes(app, cleanup):
+    """English gets seven published notes (rules + practice questions) once;
+    each lists its section's past questions; a question in an oral section
+    points the summary at its note; a note a teacher deletes stays deleted."""
+    from models import TopicNote, SchoolSettings
+    from utils import english_notes, topic_notes as tn, study
+    c, sids, stid = cleanup
+    with app.app_context():
+        eng = db.session.get(Subject, sids[0])
+        orig = eng.name
+        eng.name = 'English Language'
+        clash = [s.id for s in Subject.query.filter(Subject.name == 'English Language', Subject.id != eng.id).all()]
+        for sid_ in clash:
+            db.session.get(Subject, sid_).name = 'English Language (x)'
+        qs = MockJAMBQuestion.query.filter_by(subject_id=sids[0], question_type='objective').order_by(MockJAMBQuestion.id).all()
+        old = [(q.section, q.explanation) for q in qs]
+        qids = [q.id for q in qs]
+        qs[0].section = 'word_stress'
+        qs[1].section = 'basic_grammar'; qs[1].explanation = 'The subject is singular, so it takes a singular verb: concord.'
+        qs[2].section = 'basic_grammar'; qs[2].explanation = 'Tense.'
+        TopicNote.query.filter_by(subject_id=eng.id).delete()
+        SchoolSettings.set(english_notes.SETTING, '', 'string', '')
+        db.session.commit()
+        english_notes._done.clear()
+    try:
+        page = c.get('/exam/mock-jamb/study/%d' % sids[0]).get_data(as_text=True)
+        for t in english_notes.NOTES:
+            assert t in page, t
+        with app.app_context():
+            rows = TopicNote.query.filter_by(subject_id=sids[0]).all()
+            assert {r.topic for r in rows} == set(english_notes.NOTES) and all(r.status == 'published' for r in rows)
+            ws = next(r for r in rows if r.topic == 'Word Stress')
+            assert 'noun – verb pairs' in ws.body and '## Answers' in ws.body
+            assert [f['id'] for f in tn.facts(sids[0], 'Word Stress')] == [qids[0]]
+            assert [f['id'] for f in tn.facts(sids[0], 'Concord')] == [qids[1]]
+            items = {i['id']: i for i in study.serialize([db.session.get(MockJAMBQuestion, i) for i in qids[:3]],
+                                                        db.session.get(Student, stid))}
+            assert items[qids[0]]['notes_topic'] == 'Word Stress' and items[qids[0]]['has_notes']
+            assert items[qids[1]]['notes_topic'] == 'Concord' and items[qids[2]]['notes_topic'] == 'Basic Grammar'
+            # a teacher deletes one: it is not put back
+            TopicNote.query.filter_by(subject_id=sids[0], topic='Rhymes').delete(); db.session.commit()
+        english_notes._done.clear()
+        # "Practise Word Stress" on the note page draws from the section
+        prac = c.get('/exam/mock-jamb/study/%d/go?mode=practice&topic=Word%%20Stress&n=10' % sids[0]).get_data(as_text=True)
+        assert [i['id'] for i in _items(prac)] == [qids[0]]
+        note = c.get('/exam/mock-jamb/study/%d/notes?topic=Concord' % sids[0]).get_data(as_text=True)
+        assert 'Neither the teacher nor the students' in note
+        with app.app_context():
+            assert TopicNote.query.filter_by(subject_id=sids[0], topic='Rhymes').first() is None
+    finally:
+        with app.app_context():
+            for q, (sec, ex) in zip(MockJAMBQuestion.query.filter(MockJAMBQuestion.id.in_(qids)).order_by(MockJAMBQuestion.id).all(), old):
+                q.section, q.explanation = sec, ex
+            TopicNote.query.filter_by(subject_id=sids[0]).delete()
+            db.session.get(Subject, sids[0]).name = orig
+            for sid_ in clash:
+                db.session.get(Subject, sid_).name = 'English Language'
+            db.session.commit()
+        english_notes._done.clear()

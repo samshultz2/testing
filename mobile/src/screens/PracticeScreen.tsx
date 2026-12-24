@@ -22,7 +22,7 @@ type Item = {
   id: number; theory: boolean; html: string; options: [string, string][]; correct: string | null;
   answer: string; passage: { title: string; html: string } | null; image: string | null;
   explain: string; topic: string; year: string; body: string; bookmarked: boolean; subject: string;
-  note?: string; novel?: boolean; why?: string; calc?: boolean; oral?: string; subject_id?: number; has_notes?: boolean;
+  note?: string; novel?: boolean; why?: string; calc?: boolean; oral?: string; subject_id?: number; has_notes?: boolean; notes_topic?: string;
 };
 type Mark = { picked: string | null; correct: boolean | null; key?: string; explain?: string };
 
@@ -222,7 +222,8 @@ export default function PracticeScreen({ route, navigation }: any) {
     const byT: Record<string, { sid: number; topic: string; ok: number; n: number; notes: boolean }> = {};
     items.forEach((x) => { const mk2 = marks[x.id]; const sid = x.subject_id || data?.subject_id;
       if (!mk2 || x.theory || !x.topic || !sid) return;
-      const t = byT[sid + '|' + x.topic] = byT[sid + '|' + x.topic] || { sid, topic: x.topic, ok: 0, n: 0, notes: !!x.has_notes };
+      const nt = x.notes_topic || x.topic;
+      const t = byT[sid + '|' + nt] = byT[sid + '|' + nt] || { sid, topic: nt, ok: 0, n: 0, notes: !!x.has_notes };
       t.n++; if (mk2.correct) t.ok++; });
     const allT = Object.values(byT);
     const weakT = allT.filter((t) => t.ok / t.n < 0.65).sort((a, b) =>
