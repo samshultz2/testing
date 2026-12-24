@@ -49,6 +49,29 @@ function GoalCard({ g, onPress }: { g: any; onPress: () => void }) {
   );
 }
 
+/** Word of the day: the word and its sentence first; the meaning after a tap. */
+function WordCard({ w, onTry }: { w: any; onTry: () => void }) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <Card style={{ marginBottom: 12 }}>
+      <Text style={{ fontSize: 11, fontWeight: '800', letterSpacing: 0.8, color: '#7c3aed' }}>
+        WORD OF THE DAY · {w.kind === 'antonym' ? 'OPPOSITE' : 'SAME MEANING'}</Text>
+      <Text style={{ fontSize: 26, fontWeight: '800', color: C.ink, marginTop: 2 }}>{w.word}</Text>
+      {w.sentence ? <Text style={{ color: C.slate, fontStyle: 'italic', marginTop: 4 }}>“{w.sentence}”</Text> : null}
+      {open ? (
+        <View style={{ marginTop: 8 }}>
+          <Text style={{ fontSize: 16, color: C.ink }}><Text style={{ fontWeight: '800' }}>{w.word}</Text> {w.link} <Text style={{ fontWeight: '800' }}>{w.answer}</Text>.</Text>
+          {w.explanation ? <Text style={{ color: C.slate, marginTop: 4 }}>{w.explanation}</Text> : null}
+        </View>
+      ) : (
+        <Button title={w.kind === 'antonym' ? 'Think of its opposite, then check' : 'Think of a word like it, then check'}
+          kind="ghost" style={{ marginTop: 10 }} onPress={() => setOpen(true)} />
+      )}
+      <Button title="Answer the real JAMB question" icon="play" style={{ marginTop: 8 }} onPress={onTry} />
+    </Card>
+  );
+}
+
 export default function StudyScreen({ navigation }: any) {
   const { data, error, code, loading, reload } = useLoad(() => api.get('/study'));
   useFocusEffect(React.useCallback(() => { reload(); }, [reload]));
@@ -96,6 +119,8 @@ export default function StudyScreen({ navigation }: any) {
           onPress={() => go('Practice', { daily: true, title: 'Daily mix' })} style={{ marginTop: 16 }} /> : null}
       </Hero>
 
+      {d.word ? <WordCard w={d.word} onTry={() => go('Practice', { subjectId: d.word.subject_id, title: 'Word of the day', mode: 'practice',
+        query: `mode=practice&word=${d.word.question_id}` })} /> : null}
       {d.week_goal ? <GoalCard g={d.week_goal} onPress={() => go('StudySubject', { subjectId: d.week_goal.subject_id, name: d.week_goal.subject })} /> : null}
 
       <Section title="Today" action="My week" onAction={() => go('Plan')} />

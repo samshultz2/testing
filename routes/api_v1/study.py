@@ -67,8 +67,14 @@ def study_home():
         db.session.rollback()
         plan_today = []
     from routes.api_v1.study_more import home_extras
+    from utils import word_of_day as wd
+    try:
+        word = wd.today()
+    except Exception:
+        db.session.rollback()
+        word = None
     return jsonify(plain({
-        **home_extras(st),
+        **home_extras(st), 'word': word,
         'subjects': study.subjects_for(st), 'overview': study.overview(st),
         'daily': {'done': bool(row and row.completed_at), 'correct': row.correct if row else None,
                   'size': row.total if row else study.daily_per_subject() * len(dsubs),
@@ -189,6 +195,12 @@ def study_questions(subject_id):
             return api_error('That step is gone — open the steps again.', 404, 'none')
         mode = 'practice'
         qs = ts.round_set(st, subject_id, a.get('topic'), a.get('step'))
+    elif a.get('word', type=int):                 # Word of the day: its question, then a few like it
+        from models import MockJAMBQuestion
+        from utils import word_of_day as wd
+        wq = db.session.get(MockJAMBQuestion, a.get('word', type=int))
+        mode = 'practice'
+        qs = wd.more_like(st, wq) if wq is not None and wq.mock_exam_id is None and wq.subject_id == subject_id else []
     else:
         qs = study.build_set(st, subject_id, mode='quiz' if mode == 'drill' else mode, n=n,
                              year=(a.get('year') or None), body=(a.get('exam_body') or None),

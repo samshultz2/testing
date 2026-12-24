@@ -70,6 +70,30 @@
   </a>
   {% endif %}
 
+  {% if word %}
+  <section class="sa-card wd" aria-label="Word of the day">
+    <style>
+    .wd{margin-bottom:.7rem}
+    .wd .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7c3aed}
+    .wd .w{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:800;color:#0f172a;margin:.1rem 0 .2rem}
+    .wd .s{color:#475569;font-style:italic;margin:.1rem 0 .5rem}
+    .wd details summary{cursor:pointer;font-weight:700;color:#4f46e5;list-style:none}
+    .wd details summary::-webkit-details-marker{display:none}
+    .wd .m{margin:.45rem 0 .3rem;font-size:1.02rem}
+    .wd .x{color:#64748b;font-size:.88rem;margin:.2rem 0 .5rem}
+    </style>
+    <div class="k"><i class="fas fa-spell-check" aria-hidden="true"></i> Word of the day · {{ 'opposite' if word.kind == 'antonym' else 'same meaning' }}</div>
+    <div class="w">{{ word.word }}</div>
+    {% if word.sentence %}<p class="s">“{{ word.sentence }}”</p>{% endif %}
+    <details>
+      <summary>Think of {{ 'its opposite' if word.kind == 'antonym' else 'a word that means the same' }}, then tap to check</summary>
+      <p class="m"><b>{{ word.word }}</b> {{ word.link }} <b>{{ word.answer }}</b>.</p>
+      {% if word.explanation %}<p class="x">{{ word.explanation }}</p>{% endif %}
+    </details>
+    <a class="p-btn sm" style="margin-top:.55rem" href="{{ url_for('mock_jamb_portal.study_session', subject_id=word.subject_id, mode='practice', word=word.question_id) }}"><i class="fas fa-play" aria-hidden="true"></i> Answer the real JAMB question</a>
+  </section>
+  {% endif %}
+
   <h2 class="sa-h">Today <a href="{{ url_for('mock_jamb_portal.study_plan') }}">My week</a></h2>
   <div class="sa-list">
     {% for it in plan_today %}

@@ -4731,7 +4731,13 @@ def study_home():
         except Exception:
             db.session.rollback()
             plan_today = []
-        return render_template('mock_jamb/study_home.html', student=student,
+        from utils import word_of_day as wd
+        try:
+            word = wd.today()
+        except Exception:
+            db.session.rollback()
+            word = None
+        return render_template('mock_jamb/study_home.html', student=student, word=word,
                                plan_today=plan_today, cards=sc.deck_counts(student),
                                fix=sp.mock_fix(student), paper_open=sp.in_progress(student) is not None,
                                past_papers=sp.history(student, 3), target=study.target_info(student),
@@ -4900,6 +4906,11 @@ def study_session(subject_id):
                 return redirect(url_for('mock_jamb_portal.study_steps', subject_id=subject_id, topic=a.get('topic')))
             mode = 'practice'
             qs = ts.round_set(student, subject_id, a.get('topic'), a.get('step'))
+        elif a.get('word', type=int):                 # Word of the day: its question, then a few like it
+            from utils import word_of_day as wd
+            wq = _study_question(a.get('word', type=int))
+            mode = 'practice'
+            qs = wd.more_like(student, wq) if wq is not None and wq.subject_id == subject_id else []
         else:
             qs = study.build_set(student, subject_id, mode='quiz' if mode == 'drill' else mode, n=n,
                                  year=(a.get('year') or None),
