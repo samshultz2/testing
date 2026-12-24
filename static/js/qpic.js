@@ -9,10 +9,11 @@
   var css = document.createElement('style');
   css.textContent =
     '.qpic-fit{display:block!important;width:100%!important;max-width:640px!important;height:auto!important;max-height:none!important;cursor:zoom-in}' +
-    '.qpic-zoom{position:fixed;inset:0;z-index:4000;background:rgba(15,23,42,.94);overflow:auto;display:flex;flex-direction:column;cursor:zoom-out}' +
-    '.qpic-zoom img{display:block;margin:auto;width:min(100%,1100px);background:#fff;cursor:zoom-in}.qpic-zoom.big img{width:250%;max-width:none;cursor:zoom-out}' +
-    '.qpic-zoom .x{position:fixed;top:12px;right:14px;color:#fff;background:#0f172a;border:1px solid #475569;border-radius:999px;padding:7px 14px;font:700 14px system-ui,sans-serif}' +
-    '.qpic-zoom .hint{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#cbd5e1;font:13px system-ui,sans-serif}';
+    '.qpic-zoom{position:fixed;inset:0;z-index:4000;background:rgba(15,23,42,.94);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}' +
+    '.qpic-zoom img{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;max-width:none;max-height:none;will-change:transform;cursor:zoom-in}' +
+    '.qpic-zoom.zoomed img{cursor:grab}' +
+    '.qpic-zoom .x{position:fixed;top:12px;right:14px;z-index:2;color:#fff;background:#0f172a;border:1px solid #475569;border-radius:999px;padding:7px 14px;font:700 14px system-ui,sans-serif;cursor:pointer}' +
+    '.qpic-zoom .hint{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#cbd5e1;font:13px system-ui,sans-serif;pointer-events:none}';
   document.head.appendChild(css);
   function fit(im) {
     if (im.__qpic || im.closest('form,.qpic-zoom')) return;
@@ -33,12 +34,84 @@
     if (im.classList.contains('fc-img') || im.closest('a,button,label,.opt,.option,[data-pick]')) return;   // flash cards flip on tap
       // a picture that is itself an answer choice
     e.preventDefault(); e.stopPropagation();
+    open(im.currentSrc || im.src);
+  }, true);
+
+  /* Full-screen viewer: pinch (two fingers) or the mouse wheel to zoom,
+     drag to move around, tap or click to zoom in and out, Close / Esc /
+     a tap outside the picture to leave. */
+  function open(src) {
     var z = document.createElement('div');
     z.className = 'qpic-zoom';
-    z.innerHTML = '<span class="x">Close \u2715</span><img alt="Picture, enlarged"><div class="hint">Tap the picture to zoom in or out</div>';
-    z.querySelector('img').src = im.currentSrc || im.src;
-    z.addEventListener('click', function (ev) { if (ev.target.tagName === 'IMG') z.classList.toggle('big'); else z.remove(); });
-    document.addEventListener('keydown', function esc(k) { if (k.key === 'Escape') { z.remove(); document.removeEventListener('keydown', esc); } });
+    z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', 'Picture, enlarged');
+    z.innerHTML = '<button type="button" class="x">Close \u2715</button><img alt="Picture, enlarged" draggable="false">' +
+      '<div class="hint">' + (('ontouchstart' in window) ? 'Pinch to zoom, drag to move, tap to zoom in or out' : 'Scroll to zoom, drag to move, click to zoom in or out') + '</div>';
+    var img = z.querySelector('img');
+    var base = 1, s = 1, x = 0, y = 0, MAX = 8;
+    var W = function () { return z.clientWidth; }, H = function () { return z.clientHeight; };
+    function clamp() {
+      var w = img.naturalWidth * base * s, h = img.naturalHeight * base * s;
+      x = w <= W() ? (W() - w) / 2 : Math.min(0, Math.max(W() - w, x));
+      y = h <= H() ? (H() - h) / 2 : Math.min(0, Math.max(H() - h, y));
+    }
+    function draw() { clamp(); img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + base * s + ')'; z.classList.toggle('zoomed', s > 1.01); }
+    function zoomAt(ns, cx, cy) {         // keep the point under the fingers / pointer still
+      ns = Math.max(1, Math.min(MAX, ns));
+      x = cx - (cx - x) * ns / s; y = cy - (cy - y) * ns / s; s = ns; draw();
+    }
+    function fit() {
+      base = Math.min(W() / img.naturalWidth, (H() - 40) / img.naturalHeight);
+      if (img.naturalWidth * base < W() * .9 && img.naturalHeight * base < H() * .9) base = Math.min(W() * .95 / img.naturalWidth, (H() - 40) / img.naturalHeight);
+      s = 1; draw();
+    }
+    img.addEventListener('load', fit);
+    img.src = src;
+    // touch: pinch with two fingers, drag with one, tap to toggle
+    var pts = {}, start = null, moved = false;
+    function list() { return Object.keys(pts).map(function (k) { return pts[k]; }); }
+    z.addEventListener('pointerdown', function (ev) {
+      if (ev.target.classList.contains('x')) return;
+      pts[ev.pointerId] = { x: ev.clientX, y: ev.clientY }; moved = false;
+      z.setPointerCapture && z.setPointerCapture(ev.pointerId);
+      var p = list();
+      start = p.length === 2
+        ? { d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y), s: s, cx: (p[0].x + p[1].x) / 2, cy: (p[0].y + p[1].y) / 2, x: x, y: y }
+        : { px: ev.clientX, py: ev.clientY, x: x, y: y, onImg: ev.target === img };
+    });
+    z.addEventListener('pointermove', function (ev) {
+      if (!pts[ev.pointerId] || !start) return;
+      pts[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+      var p = list();
+      if (p.length === 2 && start.d) {
+        moved = true;
+        var d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+        var cx = (p[0].x + p[1].x) / 2, cy = (p[0].y + p[1].y) / 2;
+        var ns = Math.max(1, Math.min(MAX, start.s * d / start.d));
+        x = cx - (start.cx - start.x) * ns / start.s; y = cy - (start.cy - start.y) * ns / start.s; s = ns; draw();
+      } else if (p.length === 1 && start.px != null) {
+        var dx = ev.clientX - start.px, dy = ev.clientY - start.py;
+        if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+        if (moved && s > 1.01) { x = start.x + dx; y = start.y + dy; draw(); }
+      }
+    });
+    function up(ev) {
+      var was = start; delete pts[ev.pointerId];
+      var left = list();
+      if (left.length === 1) { start = { px: left[0].x, py: left[0].y, x: x, y: y }; moved = true; return; }
+      start = null;
+      if (left.length || moved || !was || was.d) return;
+      if (ev.type === 'pointercancel') return;
+      if (was.onImg) zoomAt(s > 1.01 ? 1 : 2.5, ev.clientX, ev.clientY);   // tap the picture: zoom in / out
+      else close();                                                        // tap outside it: leave
+    }
+    z.addEventListener('pointerup', up);
+    z.addEventListener('pointercancel', up);
+    z.addEventListener('wheel', function (ev) { ev.preventDefault(); zoomAt(s * Math.exp(-ev.deltaY * .0025), ev.clientX, ev.clientY); }, { passive: false });
+    function close() { z.remove(); document.removeEventListener('keydown', key); window.removeEventListener('resize', fit); }
+    function key(k) { if (k.key === 'Escape') close(); }
+    z.querySelector('.x').addEventListener('click', close);
+    document.addEventListener('keydown', key);
+    window.addEventListener('resize', fit);
     document.body.appendChild(z);
-  }, true);
+  }
 })();
