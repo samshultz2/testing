@@ -1182,6 +1182,15 @@ def staff_push():
     return jsonify(ok=True, push=bool(tok))
 
 
+@api_v1_bp.route('/staff/push/test', methods=['POST'])
+@staff_required
+@password_change_ok
+def staff_push_test():
+    """Send one test push to this phone and say, in plain words, how far it got."""
+    from utils.app_push import test_push
+    return jsonify(ok=True, **test_push(g.api_token, staff=True))
+
+
 @api_v1_bp.route('/staff/password', methods=['POST'])
 @staff_required
 @password_change_ok

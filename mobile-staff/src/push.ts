@@ -77,6 +77,41 @@ export async function registerPush(): Promise<{ allowed: boolean; push: boolean 
   } catch { return { allowed, push: false }; }
 }
 
+/** "Test notifications": one from the phone itself, then one pushed by the
+ *  school, and a plain-words answer on how far it got. */
+export async function testNotifications(): Promise<{ title: string; message: string; settings?: boolean }> {
+  if (web) return { title: 'Not on the web', message: 'Notifications work in the phone app.' };
+  const allowed = await askPermission();
+  if (!allowed) return { title: 'Notifications are blocked', settings: true,
+    message: 'Allow notifications for this app in your phone settings (Apps → EduSyncra Staff → Notifications), then try again.' };
+  await Notifications.scheduleNotificationAsync({
+    content: { title: 'This phone can show notifications ✅', body: 'Now checking the school can reach it too…', data: {} }, trigger: null,
+  }).catch(() => {});
+  const projectId = (Constants.expoConfig as any)?.extra?.eas?.projectId || (Constants as any).easConfig?.projectId;
+  if (!Device.isDevice) return { title: 'Not a real phone', message: 'Push works on a real phone only.' };
+  if (!projectId) return { title: 'Instant news is not set up in this app', message: 'Install the latest staff app from the school website.' };
+  let t = '';
+  try { t = (await Notifications.getExpoPushTokenAsync({ projectId })).data; }
+  catch (e: any) {
+    const m = String(e?.message || e).slice(0, 160);
+    return /firebase/i.test(m)
+      ? { title: 'This copy of the app is too old for instant news', message: 'Install the latest staff app from the school website (it keeps your sign-in).' }
+      : { title: "Couldn't sign this phone up for instant news", message: `Google Play services said: ${m}. Check the phone has Google Play services and the date and time are right.` };
+  }
+  try { await api.post('/staff/push', { token: t }); pushToken = t; }
+  catch { return { title: "Couldn't reach your school", message: 'Check your data or Wi-Fi and try again.' }; }
+  try {
+    const r: any = await api.post('/staff/push/test', {});
+    const good = r?.code === 'ok';
+    return { title: good ? 'Sent ✅' : r?.code === 'pending' ? 'Sent — waiting for Google' : 'The school could not reach this phone',
+      message: (r?.message || '') + (good ? '\n\nIf nothing shows within a minute, turn off battery saving for this app (Settings → Battery → app launch / background) and try again.'
+        : `\n\n(App project: ${String(projectId).slice(0, 8)})`),
+      settings: good };
+  } catch (e: any) {
+    return { title: "Couldn't reach your school", message: String(e?.message || 'Check your data or Wi-Fi and try again.') };
+  }
+}
+
 export async function forgetPush() {
   await stopBackground();
   try { if (pushToken) await api.post('/staff/push', { token: '' }); } catch { /* signed out anyway */ }

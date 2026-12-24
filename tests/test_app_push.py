@@ -61,3 +61,28 @@ def test_push_messages_carry_only_a_site_path():
     assert m['data'] == {'url': ''}
     assert messages([TOK], 'T', 'B', '//evil')[0]['data'] == {'url': ''}
     assert valid_token(TOK) and valid_token('ExpoPushToken[abcdefghijk_-12]') and not valid_token('x')
+
+
+def test_staff_test_button_explains_googles_answer(client, school, app, monkeypatch):
+    import json as _j, requests, time
+    from utils import app_push
+    t = _sign_in(client, 'sapp_admin')
+    assert client.post('/api/v1/staff/push/test', headers=_h(t)).get_json()['code'] in ('off', 'not_registered')
+    client.post('/api/v1/staff/push', json={'token': TOK}, headers=_h(t))
+    monkeypatch.setattr(app_push, '_enabled', lambda *a: True)
+    monkeypatch.setattr(time, 'sleep', lambda s: None)
+    sent = []
+
+    class R:
+        def __init__(self, d): self.d = d
+        def json(self): return self.d
+
+    def fake(url, data=None, **kw):
+        if url == app_push.EXPO_URL:
+            sent.extend(_j.loads(data))
+            return R({'data': [{'status': 'ok', 'id': 'z1'}]})
+        return R({'data': {'z1': {'status': 'error', 'details': {'error': 'InvalidCredentials'}}}})
+    monkeypatch.setattr(requests, 'post', fake)
+    r = client.post('/api/v1/staff/push/test', headers=_h(t)).get_json()
+    assert r['code'] == 'InvalidCredentials' and 'com.edusyncra.staff' in r['message'] and 'com.edusyncra.app' not in r['message']
+    assert sent[0]['channelId'] == 'default' and sent[0]['data'] == {'url': '/'}

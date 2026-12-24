@@ -448,7 +448,15 @@ def check_receipts(min_age_seconds=15, give_up_minutes=60):
     return tally
 
 
-def test_push(api_token, wait_seconds=8):
+def _explain(code, staff=False, fallback=''):
+    msg = EXPLAIN.get(code, fallback or code)
+    if staff and code == 'InvalidCredentials':
+        msg = msg.replace("the student app's credentials", "the staff app's credentials (project Edusyncra Staff)") \
+                 .replace('com.edusyncra.app', 'com.edusyncra.staff')
+    return msg
+
+
+def test_push(api_token, wait_seconds=8, staff=False):
     """Send one test push to this sign-in's phone now and wait briefly for
     Google's answer. Returns {'step', 'code', 'message'}; no push address."""
     import time
@@ -461,7 +469,8 @@ def test_push(api_token, wait_seconds=8):
                 'Allow notifications for the app, then try again. If it still fails, this copy of the app may be '
                 'too old for push — install the latest app from the school website.'}
     msg = {'to': api_token.push_token, 'title': 'Test from your school ✅', 'body': 'Notifications reach this phone.',
-           'sound': 'default', 'channelId': 'school', 'priority': 'high', 'data': {'screen': 'Home'}}
+           'sound': 'default', 'channelId': 'default' if staff else 'school', 'priority': 'high',
+           'data': {'url': '/'} if staff else {'screen': 'Home'}}
     try:
         r = requests.post(EXPO_URL, data=json.dumps([msg]), timeout=10,
                           headers={'Content-Type': 'application/json', 'Accept': 'application/json'})
@@ -474,7 +483,7 @@ def test_push(api_token, wait_seconds=8):
         code = (tk.get('details') or {}).get('error') or ((body.get('errors') or [{}])[0].get('code')) or 'error'
         if code == 'DeviceNotRegistered':
             _prune([api_token.push_token])
-        return {'step': 'expo', 'code': code, 'message': EXPLAIN.get(code, tk.get('message') or 'Expo refused it.')}
+        return {'step': 'expo', 'code': code, 'message': _explain(code, staff, tk.get('message') or 'Expo refused it.')}
     waited = 0.0
     while waited <= wait_seconds:
         time.sleep(2)
@@ -487,7 +496,7 @@ def test_push(api_token, wait_seconds=8):
             code = 'ok' if rc.get('status') == 'ok' else ((rc.get('details') or {}).get('error') or 'error')
             if code == 'DeviceNotRegistered':
                 _prune([api_token.push_token])
-            return {'step': 'google', 'code': code, 'message': EXPLAIN.get(code, rc.get('message') or code)}
+            return {'step': 'google', 'code': code, 'message': _explain(code, staff, rc.get('message') or code)}
     return {'step': 'google', 'code': 'pending', 'message': EXPLAIN['pending']}
 
 
