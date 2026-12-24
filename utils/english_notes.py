@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '5'
+VERSION = '7'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -99,12 +99,19 @@ _V3 = {   # full notes + memory tricks, before the "Learn in steps" step lines
 for _t in _V2:
     OLD_BODIES[_t] = OLD_BODIES[_t] + (_V2[_t], _V3[_t])
 # with step lines, before the rule-breaker memory tricks
-OLD_BODIES['Word Stress'] += ('acf72113a2c9aeebdf19b15c146ed08a86968af1',)
+OLD_BODIES['Word Stress'] += ('9fb31fe6392ee42b587753a1ceeab1483fd6c032',   # with step lines
+                              '900baa1f29df1a28151dd2d91ce11a12ce423ddc')   # first try at the rule-breaker tricks
 
 
 def _sha(text):
     import hashlib
     return hashlib.sha1((text or '').encode()).hexdigest()
+
+
+def fingerprint(body):
+    """The fingerprint kept in OLD_BODIES: of the note as saved (trimmed, one
+    newline at the end). Use this, not _sha of the raw NOTES text."""
+    return _sha((body or '').strip() + '\n')
 
 
 def ensure(subject_id):
@@ -128,7 +135,7 @@ def ensure(subject_id):
                 if not had_old:            # missing after an earlier install = a teacher deleted it: leave it
                     db.session.add(TopicNote(subject_id=subject_id, topic=title, body=body.strip() + '\n',
                                              status='published', source='staff', question_count=0))
-            elif _sha(row.body) in OLD_BODIES.get(title, ()):   # still exactly our earlier text: update it
+            elif fingerprint(row.body) in OLD_BODIES.get(title, ()):   # still exactly our earlier text: update it
                 row.body = body.strip() + '\n'
         done = [x for x in before if x] + [key]
         SchoolSettings.set(SETTING, ','.join(done), 'string', 'Ready-made English notes installed')
@@ -1091,12 +1098,14 @@ Words that break the rule (learn them): hoTEL, poLICE, maCHINE, guiTAR, aBROAD, 
 
 ### 🧠 Remember the rule-breakers
 **Things stressed at the BACK (da-DA): one silly story.**
-> "The poLICE at the hoTEL found a maCHINE and a guiTAR from aBROAD. Their adVICE? deSIGN a better hiding place."
+
+📖 **"The poLICE at the hoTEL found a maCHINE and a guiTAR from aBROAD. Their adVICE? deSIGN a better hiding place."**
 
 Why they break the rule: hotel, police, machine, guitar and advice came to English from French, and French puts the punch at the END. Say them like a proud French waiter: "hoTEL! poLICE!" And words starting with a weak **a-** or **de-** (aBROAD, deSIGN) push the stress to the back, like aLONE and deCIDE.
 
 **Actions stressed at the FRONT (DA-da): one polite host.**
-> "When you ENter, LISten. ANswer the door, OFfer tea, and PROmise to VISit when you TRAvel, whatever HAPpens."
+
+📖 **"When you ENter, LISten. ANswer the door, OFfer tea, and PROmise to VISit when you TRAvel, whatever HAPpens."**
 
 Why they break the rule: the back half is a **lazy ending** you can hardly hear, "uh": -er (ANswer, OFfer, ENter), -en (LISten, HAPpen), -el (TRAvel), -it (VISit), -ise said "-miss" (PROmise). A lazy ending can't carry the stress, so it jumps to the front. The same test works for OPen, FOLlow, BORrow, WONder, GAther.
 Careful: if the ending is loud, not lazy, the rule is back: preFER ("FUR"), surPRISE ("PRIZE").
