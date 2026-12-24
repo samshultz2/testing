@@ -5314,7 +5314,8 @@ def study_admin():
                            subjects=_study_subject_topics(), work_sizes=study_work.WORK_SIZES,
                            exam_date=study.exam_date(), leaderboard=bool(study.setting(study.SETTING_LEADERBOARD, False)),
                            challenges=bool(study.setting(study.SETTING_CHALLENGES, True)),
-                           qtypes=study.question_types(), qtype_choices=study.QTYPES, can_set_qtypes=is_admin(),
+                           qtypes=study.question_type_choice()[0] if study.question_type_choice()[1] else 'auto', qtype_choices=study.QTYPES,
+                           qtypes_note=study.question_types_note(), can_set_qtypes=is_admin(),
                            ai_enabled=bool(study.setting(study.SETTING_AI, False)), ai_model=cfg['model'],
                            ai_models=study.AI_MODELS, ai_ready=(cfg['installed'] and cfg['has_key']),
                            ai_installed=cfg['installed'],
@@ -5401,7 +5402,7 @@ def study_settings():
     SchoolSettings.set(study.SETTING_LEADERBOARD, bool(f.get('leaderboard')), 'bool', 'Weekly study leaderboard')
     SchoolSettings.set(study.SETTING_CHALLENGES, bool(f.get('challenges')), 'bool', 'Students can challenge classmates in the app')
     if f.get('qtypes') in dict(study.QTYPES) and is_admin():
-        SchoolSettings.set(study.SETTING_QTYPES, f.get('qtypes'), 'string', 'Question types students study')
+        study.set_question_types(f.get('qtypes'))
     if 'novel' in f:
         SchoolSettings.set(study.SETTING_NOVEL, (f.get('novel') or '').strip()[:150], 'string',
                            'Novel students study (empty = automatic)')

@@ -20,9 +20,10 @@ def _tables():
     from models import (StudyAnswer, StudyBookmark, StudyDaily, StudyNote, StudyPaper, StudyProgress, StudyPrefs,
                         StudentPushSubscription, StudyCard, StudyPlan, StudyAssignmentResult, StudentPresence,
                         CBTLoginEvent, CBTDeviceSession, StudyBadge)
+    from models.models_api import ApiToken      # app sign-ins (the database cascades too)
     return [StudyAnswer, StudyBookmark, StudyDaily, StudyNote, StudyPaper, StudyProgress, StudyPrefs,
             StudentPushSubscription, StudyCard, StudyPlan, StudyAssignmentResult, StudentPresence,
-            CBTLoginEvent, CBTDeviceSession, StudyBadge]
+            CBTLoginEvent, CBTDeviceSession, StudyBadge, ApiToken]
 
 
 def _before_delete(mapper, connection, target):

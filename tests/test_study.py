@@ -44,7 +44,7 @@ def setup(app):
         MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
         db.session.delete(db.session.get(Student, stid)); db.session.delete(db.session.get(Subject, sid))
         from models import SchoolSettings
-        SchoolSettings.set('study_question_types', 'objective', 'string')
+        SchoolSettings.set('study_question_types', 'auto', 'string')
         db.session.commit()
 
 
@@ -245,7 +245,37 @@ def test_objective_only_unless_an_admin_chooses(app, setup):
         SchoolSettings.set(study.SETTING_QTYPES, 'both', 'string'); db.session.commit()
         assert {'THEORYQ', 'CHQ0'} <= shown()
         SchoolSettings.set(study.SETTING_QTYPES, 'nonsense', 'string'); db.session.commit()
-        assert study.question_types() == 'objective'
+        assert study.question_type_choice()[0] == 'auto'
+
+
+def test_automatic_question_types_follow_the_jamb_date(app):
+    """Both while JAMB is over 3 months away, objective only in the last 3
+    months, both again after JAMB; an admin's choice lasts until that JAMB."""
+    from datetime import date
+    from models import SchoolSettings
+    from utils import study
+    with app.app_context():
+        before = study.setting(study.SETTING_EXAM_DATE, '')
+        try:
+            SchoolSettings.set(study.SETTING_EXAM_DATE, '', 'string')
+            study.set_question_types('auto'); db.session.commit()
+            assert study.question_types(date(2027, 1, 10)) == 'objective'          # no JAMB date: objective
+            SchoolSettings.set(study.SETTING_EXAM_DATE, '2027-04-20', 'string'); db.session.commit()
+            assert study.question_types(date(2027, 1, 19)) == 'both'               # more than 3 months away
+            assert study.question_types(date(2027, 1, 20)) == 'objective'          # 3 months before
+            assert study.question_types(date(2027, 4, 20)) == 'objective'          # JAMB day
+            assert study.question_types(date(2027, 4, 21)) == 'both'               # after JAMB
+            # an admin's choice holds until that JAMB, then it's automatic again
+            study.set_question_types('objective'); db.session.commit()
+            assert study.question_types(date(2026, 12, 1)) == 'objective'
+            assert study.question_types(date(2027, 4, 21)) == 'both'
+            assert 'automatic again' in study.question_types_note(date(2027, 4, 21))
+            study.set_question_types('both'); db.session.commit()
+            assert study.question_types(date(2027, 3, 1)) == 'both'                # admin chose both in the last 3 months
+            assert study._three_months_before(date(2027, 5, 31)) == date(2027, 2, 28)
+        finally:
+            SchoolSettings.set(study.SETTING_EXAM_DATE, before or '', 'string')
+            study.set_question_types('auto'); db.session.commit()
 
 
 def test_only_an_admin_changes_the_question_types(app, auth_client):
@@ -257,4 +287,4 @@ def test_only_an_admin_changes_the_question_types(app, auth_client):
     assert r.status_code in (200, 302)
     with app.app_context():
         assert study.question_types() == 'both'
-        SchoolSettings.set(study.SETTING_QTYPES, 'objective', 'string'); db.session.commit()
+        study.set_question_types('auto'); db.session.commit()

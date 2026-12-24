@@ -373,6 +373,8 @@ def test_android_students_on_the_website_get_a_gentle_app_nudge(app, cleanup, mo
     from models import ApiToken, local_now
     import routes.mobile_app as ma
     c, sids, stid = cleanup
+    with app.app_context():      # a sign-in left by an earlier test's student with this id
+        ApiToken.query.filter_by(student_id=stid).delete(); db.session.commit()
     monkeypatch.setattr(ma, 'app_info', lambda *a, **k: {'has_apk': True, 'size_mb': 9.5, 'play_url': ''})
     android = {'User-Agent': 'Mozilla/5.0 (Linux; Android 13; SM-A145F) AppleWebKit/537.36 Chrome/120 Mobile'}
     desktop = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120'}

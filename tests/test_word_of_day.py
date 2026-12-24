@@ -22,15 +22,19 @@ def test_word_of_the_day(app, client, four, monkeypatch):
         db.session.add(MockJAMBQuestion(subject_id=eng, section='antonyms', correct_option='B', marks=1,
                                         question_text='Choose the word opposite in meaning to <b>generous</b>.',
                                         option_a='kind', option_b='stingy', option_c='rich', option_d='open'))
+        # a second antonym, so whichever word today falls on has others like it to practise
+        db.session.add(MockJAMBQuestion(subject_id=eng, section='antonyms', correct_option='C', marks=1,
+                                        question_text='Choose the word opposite in meaning to <b>ancient</b>.',
+                                        option_a='old', option_b='grey', option_c='modern', option_d='slow'))
         db.session.commit()
     monkeypatch.setattr(study, 'english_subject', lambda: db.session.get(Subject, eng))
     with app.app_context():
         d0 = date(2027, 1, 5)
         w0 = wd.today(d0)
         assert w0 and w0 == wd.today(d0)                       # the same all day
-        seen = {wd.today(d0 + timedelta(days=k))['word'] for k in range(5)}
-        assert seen == {'candid', 'timid', 'frugal', 'lucid', 'generous'}   # each once before any comes back
-        anto = [wd.today(d0 + timedelta(days=k)) for k in range(5)]
+        seen = {wd.today(d0 + timedelta(days=k))['word'] for k in range(6)}
+        assert seen == {'candid', 'timid', 'frugal', 'lucid', 'generous', 'ancient'}   # each once before any comes back
+        anto = [wd.today(d0 + timedelta(days=k)) for k in range(6)]
         g = next(x for x in anto if x['word'] == 'generous')
         assert g['kind'] == 'antonym' and g['answer'] == 'stingy' and g['link'] == 'is the opposite of'
         s = next(x for x in anto if x['word'] == 'candid')

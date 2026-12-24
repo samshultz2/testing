@@ -625,13 +625,83 @@ AI_MODELS = (('claude-opus-5-5', 'Claude Opus 5.5 — best explanations'),
              ('claude-haiku-5-5', 'Claude Haiku 5.5 — cheapest'))
 
 
-SETTING_QTYPES = 'study_question_types'       # objective (default) | theory | both
-QTYPES = (('objective', 'Objective only'), ('theory', 'Theory only'), ('both', 'Objective and theory'))
+SETTING_QTYPES = 'study_question_types'       # auto (default) | objective | theory | both
+SETTING_QTYPES_UNTIL = 'study_question_types_until'   # the JAMB date an admin's choice was made for
+QTYPES = (('auto', 'Automatic: both, then objective only in the last 3 months before JAMB'),
+          ('objective', 'Objective only'), ('theory', 'Theory only'), ('both', 'Objective and theory'))
 
 
-def question_types():
-    v = (setting(SETTING_QTYPES, 'objective') or 'objective').strip().lower()
-    return v if v in dict(QTYPES) else 'objective'
+def _three_months_before(d):
+    from datetime import date
+    m, y = d.month - 3, d.year
+    if m < 1:
+        m, y = m + 12, y - 1
+    for day in (d.day, 30, 29, 28):
+        try:
+            return date(y, m, day)
+        except ValueError:
+            continue
+
+
+def auto_question_types(today=None):
+    """Objective only in the 3 months before JAMB; both when JAMB is further
+    off or has passed. With no JAMB date set: objective only."""
+    from models import local_now
+    today = today or local_now().date()
+    d = exam_date()
+    if d is None:
+        return 'objective'
+    if today > d:
+        return 'both'
+    return 'objective' if today >= _three_months_before(d) else 'both'
+
+
+def question_type_choice(today=None):
+    """(what the admin chose, whether it still applies). A choice is kept
+    until the JAMB date it was made for has passed, then it's back to auto."""
+    from datetime import date
+    from models import local_now
+    v = (setting(SETTING_QTYPES, 'auto') or 'auto').strip().lower()
+    if v not in dict(QTYPES) or v == 'auto':
+        return 'auto', True
+    until = (setting(SETTING_QTYPES_UNTIL, '') or '').strip()
+    try:
+        if until and (today or local_now().date()) > date.fromisoformat(until):
+            return v, False
+    except ValueError:
+        pass
+    return v, True
+
+
+def question_types(today=None):
+    """objective | theory | both: what students are shown now."""
+    v, live = question_type_choice(today)
+    return v if (live and v != 'auto') else auto_question_types(today)
+
+
+def set_question_types(value):
+    from models import SchoolSettings
+    if value not in dict(QTYPES):
+        return
+    d = exam_date()
+    SchoolSettings.set(SETTING_QTYPES, value, 'string', 'Question types students study')
+    SchoolSettings.set(SETTING_QTYPES_UNTIL, d.isoformat() if (d and value != 'auto') else '', 'string',
+                       'The JAMB date the question-type choice holds until')
+
+
+def question_types_note(today=None):
+    """One line for the settings page: what students see now, and why."""
+    v, live = question_type_choice(today)
+    now = dict(QTYPES)[question_types(today)].split(':')[0]
+    d = exam_date()
+    if v != 'auto' and live:
+        return 'Now: %s (your choice%s).' % (now, ', until JAMB on %s' % d.strftime('%d %b %Y') if d else '')
+    if v != 'auto':
+        return 'Now: %s. Your earlier choice ended when JAMB passed, so it is automatic again.' % now
+    if d is None:
+        return 'Now: %s. Set the JAMB date and it will show both until 3 months before JAMB.' % now
+    return 'Now: %s (automatic; objective only from %s, both again after JAMB on %s).' % (
+        now, _three_months_before(d).strftime('%d %b'), d.strftime('%d %b %Y'))
 
 
 def type_clause(Q):
