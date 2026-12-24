@@ -422,3 +422,15 @@
 
   window.StudySession = {start: start, flush: flush, queued: function () { return readQueue().length; }};
 })();
+
+// Tap a question picture to see it large; tap the picture again to zoom in, anywhere else to close.
+document.addEventListener('click', function (e) {
+  var im = e.target;
+  if (!im || !im.classList || !im.classList.contains('sx-img')) return;
+  var z = document.createElement('div');
+  z.className = 'sx-zoom';
+  z.innerHTML = '<span class="x">Close \u2715</span><img alt="Figure, enlarged">';
+  z.querySelector('img').src = im.src;
+  z.addEventListener('click', function (ev) { if (ev.target.tagName === 'IMG') z.classList.toggle('big'); else z.remove(); });
+  document.body.appendChild(z);
+});

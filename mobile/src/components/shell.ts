@@ -16,6 +16,11 @@ html,body{margin:0;padding:0;background:#fff;color:var(--ink);font:17px/1.6 'DM 
  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #root{padding:16px 16px 28px}
 img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+img.fit{display:block;width:100%;margin:6px 0}
+#zoom{position:fixed;inset:0;background:rgba(15,23,42,.94);z-index:99;overflow:auto;display:none;flex-direction:column}
+#zoom img{display:block;width:100%;border:0;border-radius:0;margin:auto;transition:width .15s}#zoom.big img{width:250%;max-width:none}
+#zoom .x{position:fixed;top:10px;right:12px;color:#fff;font:700 15px sans-serif;background:#0f172a;border:1px solid #475569;border-radius:999px;padding:8px 14px;z-index:100}
+#zoom .hint{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#cbd5e1;font-size:13px}
 .passage{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px;font-size:16px}
 .passage h4{margin:0 0 6px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .q{margin-bottom:16px;font-weight:500}.qnum{display:table;color:var(--brand);background:var(--soft);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;margin-bottom:8px}
@@ -56,12 +61,24 @@ window.renderQ=function(q){var h='';
  r.querySelectorAll('.opt').forEach(function(el){el.addEventListener('click',function(){if(q.locked)return;
   r.querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel')});el.classList.add('sel');q.selected=el.getAttribute('data-k');
   post({type:'pick',key:q.selected})})});
- window.__typeset();};
+ window.__fitImgs(r);window.__typeset();};
+// Pictures: scanned diagrams are often small, so any real picture (not a tiny
+// inline symbol) fills the width; tapping one outside an option opens it large.
+window.__fitImgs=function(r){(r||document).querySelectorAll('img').forEach(function(im){
+ if(im.getAttribute('width')||im.getAttribute('height')||im.style.width||im.style.height)return;
+ var f=function(){if(im.naturalWidth>=80&&im.naturalHeight>=40)im.classList.add('fit')};
+ if(im.complete&&im.naturalWidth)f();else im.addEventListener('load',f)})};
+document.addEventListener('click',function(e){var im=e.target;
+ if(!im||im.tagName!=='IMG'||!im.classList.contains('fit')||im.closest('.opt')||im.closest('#zoom'))return;
+ var z=document.getElementById('zoom');if(!z){z=document.createElement('div');z.id='zoom';
+  z.innerHTML='<span class="x">Close ✕</span><img><div class="hint">Tap the picture to zoom in or out</div>';document.body.appendChild(z);
+  z.addEventListener('click',function(ev){if(ev.target.tagName==='IMG'){z.classList.toggle('big')}else{z.style.display='none'}})}
+ z.classList.remove('big');z.querySelector('img').src=im.src;z.style.display='flex';z.scrollTo(0,0)});
 document.addEventListener('copy',function(e){e.preventDefault()});
 document.addEventListener('contextmenu',function(e){if(!window.__nmSelect)e.preventDefault()});
 </script>
 ${localMath ? '<script>' + localMath.replace(/<\/script/gi, '<\\/script') + '</script>' : `<script src="${base}/static/vendor/mathjax/tex-mml-chtml.js" async></script>`}
 </head><body><div id="root">${body}</div>
-<script>post({type:'ready'});if(document.getElementById('root').innerHTML){window.__typeset()}</script>
+<script>post({type:'ready'});if(document.getElementById('root').innerHTML){window.__fitImgs(document.getElementById('root'));window.__typeset()}</script>
 </body></html>`;
 }

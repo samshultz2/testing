@@ -1,12 +1,12 @@
 {
- "id": "62f5f239-24b8-e181-e946-445a71f7d6ef",
+ "id": "1f1435a9-e25f-bb28-ec27-6d7d99b687e7",
  "runtimeVersion": "3",
- "createdAt": "2026-12-24T14:13:59.000Z",
+ "createdAt": "2026-12-24T15:10:27.000Z",
  "appVersion": "1.6.0",
  "launchAsset": {
-  "path": "_expo/static/js/android/index-e48b7ecc0969986fd37f9f0ad7a6a079.hbc",
-  "hash": "tN_3UtCQPYZ9gcBCCtTlA0qRtC2yJdwDnuAo0Hk6J0I",
-  "key": "26c7d679d8e436d6557b6129c20fbea5",
+  "path": "_expo/static/js/android/index-da7b1b2723d3df853970c99d93043424.hbc",
+  "hash": "9O2ZU4QLP0BVxXLPlNQ4faHZ55IGHl99oGp5HZu0iYs",
+  "key": "f53bee2efe4cd1e0e261e0aad8dc4552",
   "contentType": "application/javascript",
   "fileExtension": ".hbc"
  },
