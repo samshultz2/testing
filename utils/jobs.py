@@ -182,6 +182,13 @@ def _handle_topic_notes(job, subject_id=None, topics=None, only_missing=True, by
     return run_notes_job(job, subject_id=subject_id, topics=topics, only_missing=only_missing, by=by)
 
 
+@register('topic_notes_full')
+def _handle_topic_notes_full(job, subject_ids=None, publish=False, by=None, **_):
+    """Full notes with 'Easy ways to remember' and steps for every subject."""
+    from utils.topic_notes import run_full_notes_job
+    return run_full_notes_job(job, subject_ids=subject_ids, publish=publish, by=by)
+
+
 @register('topic_steps')
 def _handle_topic_steps(job, subject_id=None, topic=None, **_):
     """Learn in steps: ask Claude which step each new past question tests."""

@@ -315,11 +315,13 @@ export function StudyNotesScreen({ navigation, route }: any) {
   const [q, setQ] = useState('');
   const [f, setF] = useState<'all' | 'none' | 'draft' | 'published'>('all');
   const busy = d?.job && ['queued', 'running'].includes(d.job.status);
+  const allBusy = d?.all_job && ['queued', 'running'].includes(d.all_job.status);
+  const [pub, setPub] = useState<'0' | '1'>('0');
   useEffect(() => {
-    if (!busy) return;
+    if (!busy && !allBusy) return;
     const t = setTimeout(() => p.refresh(), 6000);
     return () => clearTimeout(t);
-  }, [busy, d]);
+  }, [busy, allBusy, d]);
   return (
     <PageView p={p}>{() => {
       const rows = (d.rows || []).filter((r: any) => {
@@ -339,6 +341,23 @@ export function StudyNotesScreen({ navigation, route }: any) {
           <Head title="Topic notes" sub="Lesson notes students read before practising — written from each topic's past questions"
             right={<ActionMenu items={[{ icon: 'book-outline', label: 'Study area', onPress: () => navigation.push('StudyAdmin', { url: '/mock-jamb/study' }) }]} />} />
           {banner}
+          {edit ? (
+            <View style={[s.card, { marginBottom: 12, backgroundColor: '#f5f3ff', borderColor: '#ddd6fe' }]}>
+              <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15 }}>Full notes for every subject</Text>
+              <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19, marginTop: 4 }}>Like the English notes: full notes with every key point and important detail, from the syllabus and the topic's real past questions, then Easy ways to remember in small steps with memory tricks. Notes a teacher wrote or edited are left alone; short AI notes are rewritten.</Text>
+              {allBusy ? <Banner tone="info" text={`Writing: ${d.all_job.message || 'starting…'} This page updates by itself.`} />
+                : !d.ai_ready ? <Text style={{ fontWeight: '800', color: tfg(C.bad), marginTop: 8 }}>Add the Anthropic API key in Settings first.</Text>
+                : d.all_plan ? (
+                  <>
+                    {d.all_job?.status === 'failed' ? <Banner tone="warn" text={`The last run stopped: ${d.all_job.message || ''}`} />
+                      : d.all_job?.status === 'done' ? <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 6 }}>Last run: {d.all_job.message}</Text> : null}
+                    <Seg value={pub} onChange={(v: any) => setPub(v)} options={[{ value: '0', label: `Drafts (${d.all_plan.draft})` }, { value: '1', label: `Publish (${d.all_plan.publish})` }]} />
+                    <Text style={{ color: C.muted, fontSize: 12.5 }}>{pub === '1' ? 'Each topic goes live as soon as it is written, and live short AI notes are replaced.' : 'Each topic is saved as a draft for you to check and publish.'} About ${'$'}{(pub === '1' ? d.all_plan.cost_publish : d.all_plan.cost_draft).toFixed(2)} on {d.all_plan.model}.</Text>
+                    <Button title="Write full notes for every subject" icon="sparkles" style={{ marginTop: 10 }}
+                      disabled={!(pub === '1' ? d.all_plan.publish : d.all_plan.draft)}
+                      onPress={async () => { if (await confirm('Write full notes for every subject?', 'This runs in the background for a few hours and uses your Anthropic key.', 'Write')) run(d.all_url || '/mock-jamb/study/notes/write-all', { publish: pub, subject_id: sid ?? '' }); }} />
+                  </>) : null}
+            </View>) : null}
           <Select label="Subject" value={sid ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v })} />
           {sid ? (
             <>
@@ -351,7 +370,7 @@ export function StudyNotesScreen({ navigation, route }: any) {
               {busy ? <Banner tone="info" text={`Writing notes: ${d.job.message || 'starting…'} This page updates by itself.`} />
                 : d.job?.status === 'failed' ? <Banner tone="warn" text={`The last run stopped: ${d.job.message || 'unknown error'}`} /> : null}
               <View style={[s.card, { marginBottom: 12 }]}>
-                <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19 }}>Claude writes each topic's notes from its past questions and answer keys: the key ideas, a few worked examples and the common traps. Notes start as <Text style={{ fontWeight: '800', color: C.ink }}>drafts</Text> — read them, fix anything, then <Text style={{ fontWeight: '800', color: C.ink }}>publish</Text>. Students only see published notes; for every other topic they see the past questions with their answers. Each topic costs one AI call (the same Anthropic key as the “Why?” explanations).{!d.ai_ready ? <Text style={{ fontWeight: '800', color: tfg(C.bad) }}> Add the Anthropic API key in Settings to write notes.</Text> : null}</Text>
+                <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19 }}>Claude writes each topic's full notes from the syllabus and its past questions: every key point, worked examples from real questions, the common traps, and Easy ways to remember in small steps. Notes start as <Text style={{ fontWeight: '800', color: C.ink }}>drafts</Text> — read them, fix anything, then <Text style={{ fontWeight: '800', color: C.ink }}>publish</Text>. Students only see published notes; for every other topic they see the past questions with their answers. Each topic costs one AI call (the same Anthropic key as the “Why?” explanations).{!d.ai_ready ? <Text style={{ fontWeight: '800', color: tfg(C.bad) }}> Add the Anthropic API key in Settings to write notes.</Text> : null}</Text>
                 {d.ai_ready && all.length && edit ? (
                   <Button title={missing ? `Write notes for every topic without them (${missing})` : 'Every topic has notes'} icon="sparkles" disabled={busy || !missing} style={{ marginTop: 10 }}
                     onPress={async () => { if (await confirm('Write the missing notes?', 'Claude writes a draft for each topic without notes, in the background. Come back in a few minutes; each topic appears as a draft for you to check.', 'Write')) run('/mock-jamb/study/notes/write', { subject_id: sid }); }} />

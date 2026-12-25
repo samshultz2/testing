@@ -15,6 +15,11 @@
 .tn-row small{grid-column:1;color:var(--text-muted);font-size:.8rem}
 .tn-row .acts{grid-row:1 / span 2;grid-column:2;display:flex;gap:.4rem;align-items:center}
 .tn-row .acts form{margin:0}
+.tn-all{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:14px;padding:.9rem 1rem;margin:0 0 1rem}
+.tn-all p{margin:.35rem 0 .5rem;font-size:.88rem;color:#4b5563}
+.tn-all-f{display:flex;flex-direction:column;gap:.4rem;font-size:.88rem}
+.tn-all-f small{color:#6b7280}
+.tn-all-f .rs-btn{align-self:flex-start;margin-top:.3rem}
 .tn-pill{display:inline-block;font-size:.7rem;font-weight:800;border-radius:999px;padding:.1rem .5rem;margin-left:.35rem;vertical-align:middle}
 .tn-pill.pub{background:color-mix(in srgb,var(--success,#16a34a) 15%,transparent);color:var(--success,#15803d)}
 .tn-pill.draft{background:color-mix(in srgb,var(--warning,#d97706) 18%,transparent);color:var(--warning,#b45309)}
@@ -31,6 +36,29 @@
     <a href="{{ url_for('mock_jamb.study_admin') }}" class="rs-btn ghost"><i class="fas fa-arrow-left" aria-hidden="true"></i><span class="rs-hide-sm">Study area</span></a>
   {% endcall %}
   <div class="no-print">{{ mj_nav('study') }}</div>
+
+  {% if can_edit %}
+  <div class="tn-all">
+    <b><i class="fas fa-layer-group" aria-hidden="true"></i> Full notes for every subject</b>
+    <p>Like the English notes: for each topic, full notes with every key point and important detail (from the JAMB syllabus and the topic's real past questions, with worked examples from them), then <b>Easy ways to remember</b> in small steps with memory tricks. Learn in steps then uses the topic's real questions for each step. Notes a teacher wrote or edited, and the ready-made English notes, are left alone; short AI notes are rewritten.</p>
+    {% if all_job and all_job.status in ('queued', 'running') %}
+    <p class="rs-note" style="margin:.4rem 0 0"><i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> Writing: {{ all_job.message or 'starting…' }} — refresh to see progress.</p>
+    {% else %}
+    {% if all_job and all_job.status == 'failed' %}<p class="rs-warn" style="margin:.4rem 0">The last run stopped: {{ all_job.message }}</p>
+    {% elif all_job and all_job.status == 'done' %}<p class="rs-note" style="margin:.4rem 0">Last run: {{ all_job.message }}</p>{% endif %}
+    {% if not ai_ready %}<p><b>Add the Anthropic API key in Settings first.</b></p>
+    {% elif all_plan %}
+    <form method="post" action="{{ all_url }}" class="tn-all-f" data-confirm="Write full notes for every subject? This runs in the background for a few hours and uses your Anthropic key.">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">{% if subject %}<input type="hidden" name="subject_id" value="{{ subject.id }}">{% endif %}
+      <label><input type="radio" name="publish" value="0" checked> Save as drafts to check first — {{ all_plan.draft }} topics, about ${{ '%.0f'|format(all_plan.cost_draft) if all_plan.cost_draft >= 1 else '%.2f'|format(all_plan.cost_draft) }}</label>
+      <label><input type="radio" name="publish" value="1"> Publish each topic straight away (also replaces live short AI notes) — {{ all_plan.publish }} topics, about ${{ '%.0f'|format(all_plan.cost_publish) if all_plan.cost_publish >= 1 else '%.2f'|format(all_plan.cost_publish) }}</label>
+      <small>Estimate for {{ all_plan.model }} at about ${{ all_plan.each }} a topic; the model is set in the study area settings.</small>
+      <button class="rs-btn primary" {{ 'disabled' if not (all_plan.draft or all_plan.publish) }}><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Write full notes for every subject</button>
+    </form>
+    {% endif %}
+    {% endif %}
+  </div>
+  {% endif %}
 
   <form method="get" class="tn-bar">
     <select name="subject_id" aria-label="Subject" id="tnSubject">
@@ -53,7 +81,7 @@
   <p class="rs-warn" style="margin:0 0 1rem">The last run stopped: {{ job.message }}</p>
   {% endif %}
 
-  <p class="tn-note">Claude writes each topic's notes from its past questions and answer keys: the key ideas, a few worked examples and the common traps. Notes start as <b>drafts</b> — read them, fix anything, then <b>publish</b>. Students only see published notes; for every other topic they see the past questions with their answers. Each topic costs one AI call (the same Anthropic key as the "Why?" explanations).{% if not ai_ready %} <b>Add the Anthropic API key in Settings to write notes.</b>{% endif %}</p>
+  <p class="tn-note">Claude writes each topic's full notes from the syllabus and its past questions: every key point, worked examples from real questions, the common traps, and Easy ways to remember in small steps. Notes start as <b>drafts</b> — read them, fix anything, then <b>publish</b>. Students only see published notes; for every other topic they see the past questions with their answers. Each topic costs one AI call (the same Anthropic key as the "Why?" explanations).{% if not ai_ready %} <b>Add the Anthropic API key in Settings to write notes.</b>{% endif %}</p>
 
   {% if can_edit and ai_ready and rows %}
   <form method="post" action="{{ url_for('mock_jamb.study_notes_write') }}" style="margin:0 0 1rem">

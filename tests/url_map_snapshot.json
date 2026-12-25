@@ -6528,6 +6528,13 @@
 ]
 ],
 [
+"mock_jamb.study_notes_write_all",
+"/mock-jamb/study/notes/write-all",
+[
+"POST"
+]
+],
+[
 "mock_jamb.study_novels",
 "/mock-jamb/study/novels",
 [

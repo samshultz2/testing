@@ -240,6 +240,213 @@ def _prompt(subject_name, topic, qs):
             'subject': subject_name, 'topic': topic, 'n': len(qs), 'qs': '\n'.join(lines)})
 
 
+FULL = 'ai-full'            # source of notes written by the full writer below
+FULL_QUESTIONS = 80         # past questions sent for one topic's full notes
+FULL_TOKENS = 16000         # room for the notes (thinking models get extra on top)
+
+
+def syllabus_for(subject_name, topic):
+    """(section, item) of the JAMB syllabus entry this topic matches, or (None, None)."""
+    from utils.syllabus_data import FULL_SYLLABUS
+    from utils.jamb_blueprint import norm_subject
+    secs = FULL_SYLLABUS.get(norm_subject(subject_name or ''), [])
+    t = (topic or '').strip().lower()
+    best = (None, None)
+    for sec, items in secs:
+        for it in items:
+            il = it.lower()
+            if il == t:
+                return sec, it
+            if t and (t in il or il.split(':')[0].strip() == t or sec.lower() == t) and best == (None, None):
+                best = (sec, it)
+    return best
+
+
+def _full_prompt(subject_name, topic, qs):
+    from utils.mathtext import strip_underline
+    sec, item = syllabus_for(subject_name, topic)
+    lines = []
+    for k, q in enumerate(qs, 1):
+        opts = ' | '.join('%s. %s' % (L, strip_underline(v)) for L, v in q.options if v)
+        key = (q.correct_option or '').upper()
+        item_q = 'Q%d (%s %s): %s\n   Options: %s\n   Answer: %s. %s' % (
+            k, q.exam_body or 'JAMB', q.exam_year or '', strip_underline(q.question_text or '')[:600],
+            opts[:500], key, strip_underline(dict(q.options).get(key, '') or ''))
+        if q.explanation:
+            item_q += '\n   Why: ' + strip_underline(q.explanation)[:400]
+        lines.append(item_q)
+    where = ('It is in the JAMB syllabus section "%s", item: "%s".' % (sec, item)) if sec else ''
+    return (
+        "You are writing the complete revision notes for one topic for Nigerian secondary-school students "
+        "preparing for JAMB (UTME), WAEC and NECO %(subject)s. The topic is \"%(topic)s\". %(where)s\n\n"
+        "Goal: a student who reads ONLY these notes can answer any exam question on this topic. So cover the "
+        "whole topic as the syllabus and standard Nigerian SS1-SS3 textbooks teach it, not only what the past "
+        "questions below ask; and make sure every idea, fact, rule, formula, definition, unit, name, date or "
+        "process those questions test is clearly taught.\n\n"
+        "Rules:\n"
+        "- Key points and important details: definitions, rules, formulas (with what each letter means and "
+        "its unit), laws, stages of processes, classifications, examples, exceptions, differences between "
+        "things students mix up. Short paragraphs and bullet points.\n"
+        "- Only standard textbook knowledge. Do not invent figures, dates, names or examples.\n"
+        "- If a marked answer below looks wrong to you, don't teach it and don't use that question.\n"
+        "- Plain English for 16-year-olds. Maths, formulas and chemical equations in \\( ... \\) LaTeX. "
+        "No tables; describe diagrams in words.\n"
+        "- Worked examples must be real questions from the list below, with their exam and year, e.g. "
+        "\"(JAMB 2019)\". Restate the question and options briefly, solve it step by step, end with the answer.\n\n"
+        "Use exactly this Markdown layout:\n\n"
+        "## <first part of the topic>\n<key points, as bullets and short paragraphs; ### sub-headings as needed>\n"
+        "## <next part> ... (as many ## parts as the topic needs, in teaching order)\n"
+        "## Worked examples\n1. <4-8 of the real questions below, solved step by step>\n"
+        "## Common traps\n- <5-10 mistakes students make and the wrong options that catch them>\n"
+        "## Quick revision\n- <10-20 one-line facts to memorise>\n\n"
+        "=== Easy ways to remember ===\n"
+        "## In one minute\n- <the whole topic in 4-6 very plain bullets>\n"
+        "=== Step: <short name of step 1> ===\n"
+        "## <step heading> 🧠 \"<a catchy memory trick>\"\n<the same ideas again in very simple words, "
+        "with a memory trick: a mnemonic, rhyme, picture or everyday Nigerian example>\n"
+        "=== Step: <short name of step 2> ===\n... (3-6 steps that together cover the whole topic in "
+        "teaching order, each small enough to learn in one sitting)\n"
+        "## Quick summary\n- <6-10 lines>\n\n"
+        "Write the full notes part (before \"=== Easy ways to remember ===\") in 1800-3500 words, and the easy part "
+        "in 600-1500 words. Start your answer with the first ## heading, nothing before it.\n\n"
+        "Past questions on this topic, each with its correct answer:\n%(qs)s" % {
+            'subject': subject_name, 'topic': topic, 'where': where, 'qs': '\n'.join(lines)})
+
+
+def _ask_long(client, model, max_tokens, prompt):
+    """One long answer from Claude, streamed (a long reply can outlast a plain
+    request). Effort ``medium`` on models that think: notes need some care."""
+    from utils.ai_tag_params import tag_params
+    mt, extra = tag_params(model, max_tokens)
+    if extra.get('output_config'):
+        extra = {**extra, 'output_config': {**extra['output_config'], 'effort': 'medium'}}
+    kw = {'model': model, 'max_tokens': mt, 'messages': [{'role': 'user', 'content': prompt}]}
+    if extra:
+        kw['extra_body'] = extra
+    stream = getattr(client.messages, 'stream', None)
+    if callable(stream):
+        with stream(**kw) as st:
+            return st.get_final_message()
+    return client.messages.create(**kw)
+
+
+def full_ok(text):
+    """The reply has both parts and at least two steps."""
+    from utils import topic_steps as ts
+    a, b = split(text)
+    return bool(a.strip().startswith('## ') and b.strip() and len(ts.STEP_LINE.findall(text)) >= 2
+                and '## Worked examples' in a)
+
+
+def write_full_note(subject_id, topic, by=None, client=None, publish=False):
+    """Full notes plus 'Easy ways to remember' in steps, like the English notes,
+    from the syllabus and the topic's real past questions. Saved as a draft, or
+    published when ``publish``. Returns the TopicNote (``error`` set on failure)."""
+    from models import db, Subject, TopicNote
+    from utils.study_work import _ai_cfg
+    subject = db.session.get(Subject, subject_id)
+    note = note_for(subject_id, topic)
+    if note is None:
+        note = TopicNote(subject_id=subject_id, topic=topic[:150], status='draft', source=FULL)
+        db.session.add(note)
+    qs = topic_questions(subject_id, topic, limit=FULL_QUESTIONS)
+    count = len(topic_questions(subject_id, topic))
+    if not qs:
+        note.error = 'No past questions on this topic.'
+        db.session.commit()
+        return note
+    cfg = _ai_cfg()
+    if not (cfg['installed'] and cfg['has_key']):
+        note.error = 'No Anthropic API key — add it in Settings first.'
+        db.session.commit()
+        return note
+    try:
+        if client is None:
+            import anthropic
+            client = anthropic.Anthropic(api_key=cfg['key'])
+        resp = _ask_long(client, cfg['model'], FULL_TOKENS, _full_prompt(subject.name if subject else '', topic, qs))
+        text = ''.join(getattr(b, 'text', '') for b in (resp.content or [])).strip()
+        if getattr(resp, 'stop_reason', None) == 'max_tokens':
+            raise ValueError('the notes came back cut off')
+        if '## ' in text:
+            text = text[text.index('## '):]
+        if not full_ok(text):
+            raise ValueError('the notes came back without both parts')
+    except Exception as e:  # noqa: BLE001
+        note.error = ("Couldn't write the notes: %s" % e)[:300]
+        db.session.commit()
+        return note
+    note.body, note.source, note.error = text, FULL, None
+    note.status = 'published' if publish else 'draft'
+    note.question_count = count
+    note.updated_by = by
+    db.session.commit()
+    return note
+
+
+# Rough cost of one topic's full notes on each model, in US dollars: about 13k
+# tokens in (the questions) and 9k out (notes and thinking) at list prices.
+TOPIC_COST = {'claude-opus-5-5': 0.23, 'claude-sonnet-5-5': 0.12, 'claude-haiku-5-5': 0.01}
+
+
+def all_plan():
+    """What 'every subject' would write: {'draft': n, 'publish': n, 'cost_draft', 'cost_publish', 'model'}."""
+    from utils import study
+    from utils.study_work import _ai_cfg
+    model = _ai_cfg()['model']
+    each = TOPIC_COST.get(model, 0.23)
+    d = p = 0
+    for sub in study.subjects_for_staff():
+        d += len(full_todo(sub.id, False))
+        p += len(full_todo(sub.id, True))
+    return {'draft': d, 'publish': p, 'model': model, 'each': each,
+            'cost_draft': round(d * each, 2), 'cost_publish': round(p * each, 2)}
+
+
+def full_todo(subject_id, publish=False):
+    """Topics the full writer should do for a subject: no notes yet, or short AI
+    notes. Notes a teacher wrote or edited, the ready-made English notes and
+    full notes already written are left alone. Without ``publish``, published
+    notes are left too (rewriting would hide them until checked)."""
+    notes = notes_by_topic(subject_id)
+    out = []
+    for t, _n in topic_counts(subject_id):
+        n = notes.get(t)
+        if n is None or not (n.body or '').strip():
+            out.append(t)
+        elif n.source == 'ai' and (publish or n.status != 'published'):
+            out.append(t)
+    return out
+
+
+def run_full_notes_job(job, subject_ids=None, publish=False, by=None):
+    """Background job: full notes for every topic of every subject (or the ones
+    listed), then match each topic's questions to its new steps."""
+    from models import db
+    from utils import study
+    sids = list(subject_ids or [s.id for s in study.subjects_for_staff()])
+    plan = [(sid, t) for sid in sids for t in full_todo(sid, publish)]
+    job.total, job.progress = len(plan), 0
+    db.session.commit()
+    written = failed = 0
+    for sid, t in plan:
+        n = write_full_note(sid, t, by=by, publish=publish)
+        if n.error:
+            failed += 1
+        else:
+            written += 1
+            try:
+                from utils.topic_steps import ai_match
+                ai_match(sid, t)                     # the steps' real questions
+            except Exception:  # noqa: BLE001
+                pass
+        job.progress += 1
+        job.message = '%d of %d topics · %d written%s' % (job.progress, job.total, written,
+                                                          (' · %d failed' % failed) if failed else '')
+        db.session.commit()
+    return {'written': written, 'failed': failed}
+
+
 def write_note(subject_id, topic, by=None, client=None):
     """Ask Claude for this topic's notes and save them as a draft (a published
     note goes back to draft so a teacher checks the new version). Returns the
@@ -296,7 +503,7 @@ def run_notes_job(job, subject_id=None, topics=None, only_missing=True, by=None)
     db.session.commit()
     written = failed = 0
     for t in pending:
-        n = write_note(subject_id, t, by=by)
+        n = write_full_note(subject_id, t, by=by)
         written, failed = (written + 1, failed) if not n.error else (written, failed + 1)
         job.progress += 1
         job.message = '%d of %d topics · %d written%s' % (job.progress, job.total, written,

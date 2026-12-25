@@ -6155,7 +6155,14 @@ def study_notes_admin():
             note = notes.get(t)
             rows.append({'topic': t, 'count': n, 'note': note, 'outdated': tn.is_outdated(note, n)})
     job = _notes_job(sid) if sid else None
+    from models import BackgroundJob
+    all_job = BackgroundJob.query.filter_by(kind='topic_notes_full').order_by(BackgroundJob.id.desc()).first()
+    try:
+        plan = tn.all_plan()
+    except Exception:  # noqa: BLE001
+        plan = None
     return render_template('mock_jamb/study_notes_admin.html', subjects=subs, subject=subject, rows=rows,
+                           all_job=all_job, all_plan=plan, all_url=url_for('mock_jamb.study_notes_write_all'),
                            job=job, ai_ready=tn.ai_ready(), index_url=url_for('mock_jamb.index'),
                            published=sum(1 for r in rows if r['note'] and r['note'].status == 'published'),
                            drafts=sum(1 for r in rows if r['note'] and r['note'].status == 'draft' and r['note'].body))
@@ -6177,7 +6184,7 @@ def study_notes_write():
         flash('Add the Anthropic API key in Settings first — the notes are written by Claude.', 'error')
         return redirect(back)
     if topic:
-        n = tn.write_note(sid, topic, by=_sess.get('user_id'))
+        n = tn.write_full_note(sid, topic, by=_sess.get('user_id'))
         flash(n.error or 'Notes written for %s — read them, then publish.' % topic, 'error' if n.error else 'success')
         return redirect(url_for('mock_jamb.study_note_edit', note_id=n.id) if not n.error else back)
     job = _notes_job(sid)
@@ -6192,6 +6199,32 @@ def study_notes_write():
     flash('Writing notes for every topic without them. This runs in the background — come back in a few '
           'minutes; each topic appears as a draft for you to check.', 'success')
     return redirect(back)
+
+
+@mock_jamb_bp.route('/study/notes/write-all', methods=['POST'])
+@login_required
+@csrf_protect
+def study_notes_write_all():
+    """Full notes (with 'Easy ways to remember' in steps) for every topic of
+    every subject, in the background."""
+    from models import BackgroundJob
+    from utils import topic_notes as tn
+    from utils.jobs import async_enabled, enqueue
+    from flask import session as _sess
+    back = url_for('mock_jamb.study_notes_admin', subject_id=request.form.get('subject_id', type=int))
+    if not tn.ai_ready():
+        return _err('Add the Anthropic API key in Settings first — the notes are written by Claude.', back)
+    last = BackgroundJob.query.filter_by(kind='topic_notes_full').order_by(BackgroundJob.id.desc()).first()
+    if last and last.status in ('queued', 'running'):
+        return _err('Notes are already being written for every subject.', back)
+    publish = request.form.get('publish') in ('1', 'on', 'true')
+    job = enqueue('topic_notes_full', {'publish': publish, 'by': _sess.get('user_id')})
+    if not async_enabled():
+        from utils.jobs import run_job
+        run_job(job.id)
+    return _ok('Writing full notes for every subject in the background. It takes a few hours; you can leave '
+               'this page. ' + ('Each topic goes live as soon as it is written.' if publish
+                                else 'Each topic appears as a draft for you to check and publish.'), back)
 
 
 @mock_jamb_bp.route('/study/notes/<int:note_id>', methods=['GET', 'POST'])
