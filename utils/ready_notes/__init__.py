@@ -27,7 +27,7 @@ STATUS = 'ready_notes_status'               # {subject_id: last install result}
 SETTING = 'ready_notes_installed'          # {subject_id: {'v': version, 'fp': {topic: sha}}}
 SUBJECTS = {'biology': 'biology', 'chemistry': 'chemistry', 'physics': 'physics',
             'mathematics': 'mathematics', 'general mathematics': 'mathematics', 'economics': 'economics',
-            'government': 'government', 'commerce': 'commerce'}          # normalised subject name -> module
+            'government': 'government', 'commerce': 'commerce', 'history': 'history'}          # normalised subject name -> module
 # how a syllabus code/label must start to be the subject (default: its first 3
 # letters); 'COMP' (Computer Studies) is not 'COMM' (Commerce)
 _CODE = {'commerce': 'comm'}

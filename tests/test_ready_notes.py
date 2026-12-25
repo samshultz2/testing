@@ -458,19 +458,19 @@ def test_export_questions_of_subjects_without_notes(app):
     spec = importlib.util.spec_from_file_location('exq', 'scripts/export_note_questions.py')
     exq = importlib.util.module_from_spec(spec); spec.loader.exec_module(exq)
     with app.app_context():
-        s = Subject(name='History', is_active=True)
+        s = Subject(name='Islamic Studies', is_active=True)
         db.session.add(s); db.session.flush()
         tag = uuid.uuid4().hex[:6]
-        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='Who founded the Sokoto Caliphate? ' + tag,
-                                        option_a='Usman dan Fodio', option_b='Ahmadu Bello', correct_option='A',
-                                        marks=1, topic='The Sokoto Jihad'))
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='What is the first pillar of Islam? ' + tag,
+                                        option_a='Shahada', option_b='Zakat', correct_option='A',
+                                        marks=1, topic='Pillars of Islam'))
         db.session.commit()
         sid = s.id
         try:
-            assert 'history' not in exq.export(None)           # default: only subjects with notes
-            rows = exq.export({'history'})['history']['The Sokoto Jihad']
+            assert 'islamic studies' not in exq.export(None)           # default: only subjects with notes
+            rows = exq.export({'islamic studies'})['islamic studies']['Pillars of Islam']
             row = next(r for r in rows if r['q'].endswith(tag))
-            assert row['ans'] == 'A' and row['opts']['A'] == 'Usman dan Fodio'
+            assert row['ans'] == 'A' and row['opts']['A'] == 'Shahada'
         finally:
             MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
             db.session.delete(db.session.get(Subject, sid))
@@ -708,5 +708,60 @@ def test_commerce_notes_install_but_not_in_computer_studies(app):
             MockJAMBSyllabus.query.filter_by(subject_id=cid).delete()
             db.session.delete(db.session.get(Subject, sid))
             db.session.delete(db.session.get(Subject, cid))
+            db.session.commit()
+            ready_notes.reset()
+
+
+def test_every_history_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import history as hist, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = [t['name'] for s in _j.load(open('data/jamb_syllabi/history.json'))['sections'] for t in s['topics']]
+    notes = hist.topics()
+    assert len(coded) == 42 and set(notes) == set(coded) == set(hist.KEYWORDS)
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith('## ') and easy, name
+        assert len(full.split()) > 600, name
+        assert 'Common traps' in full and 'Quick revision' in full, name
+        assert '$' not in body, name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        assert '<script' not in str(tn.render(body)), name
+    assert 'Nwanyeruwa' in notes['Colonial Administration After the Amalgamation']
+    assert 'Palaeography' in notes['Early Centres of Civilization'] or 'palaeography' in notes['Early Centres of Civilization']
+    assert match('History', 'The Sokoto Jihad') == 'The Sokoto Caliphate'
+    assert match('History', 'Indirect Rule') == 'Colonial Administration After the Amalgamation'
+    assert match('History', 'Part II - West and North Africa') == 'Islamic Reform Movements and State Building in West Africa'
+    assert match('History', 'Apartheid') == 'Apartheid in South Africa'
+    assert match('History', 'Scramble for Africa') == 'The New Imperialism and European Occupation of Africa'
+    assert match('History', 'Writing skills') is None
+
+
+def test_history_notes_install_and_hist_syllabus_is_history(app):
+    from models import MockJAMBSyllabus
+    from utils import ready_notes, topic_notes as tn
+    with app.app_context():
+        s = Subject(name='History ' + uuid.uuid4().hex[:4], is_active=True)
+        c = Subject(name='Hst ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add_all([s, c]); db.session.flush()
+        db.session.add(MockJAMBSyllabus(subject_id=c.id, subject_name='HIST'))
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN Q ' + uuid.uuid4().hex[:6], option_a='a',
+                                        option_b='b', correct_option='A', marks=1, topic='The Gowon Era'))
+        db.session.commit()
+        sid, cid = s.id, c.id
+        try:
+            assert ready_notes.module_for_subject(c).__name__.endswith('.history')
+            ready_notes.reset()
+            n = tn.note_for(sid, 'The Gowon Regime')
+            assert n and n.source == 'ready' and n.status == 'published'
+            assert tn.note_for(sid, 'The Gowon Era').body == n.body
+        finally:
+            for x in (sid, cid):
+                TopicNote.query.filter_by(subject_id=x).delete()
+                MockJAMBQuestion.query.filter_by(subject_id=x).delete()
+                MockJAMBSyllabus.query.filter_by(subject_id=x).delete()
+                db.session.delete(db.session.get(Subject, x))
             db.session.commit()
             ready_notes.reset()
