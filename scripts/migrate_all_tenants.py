@@ -46,6 +46,15 @@ def main(argv=None):
         except Exception as e:            # keep going; one bad DB shouldn't stop the rest
             failures += 1
             print(f'✗ {t.subdomain}: {e}')
+            continue
+        try:                              # the ready-made notes (English, Biology, ...)
+            res = tenant_admin.install_ready_notes(t.database_url)
+            bad = {k: v for k, v in res.items() if v != 'ok'}
+            print(f'  notes: {len(res) - len(bad)}/{len(res)} subjects ready' if res else '  notes: no matching subjects')
+            for k, v in bad.items():
+                print(f'  ✗ notes for {k}: {v}')
+        except Exception as e:
+            print(f'  ✗ notes: {e}')
     print(f'\nDone: {len(targets) - failures}/{len(targets)} migrated.')
     return 1 if failures else 0
 

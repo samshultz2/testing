@@ -36,7 +36,9 @@ NOTES = """## Mendel's laws
 
 
 @pytest.fixture
-def bio(app):
+def bio(app, monkeypatch):
+    from utils import ready_notes
+    monkeypatch.setattr(ready_notes, 'SUBJECTS', {})    # these tests are about AI and teacher notes
     with app.app_context():
         s = Subject(name='Biology ' + uuid.uuid4().hex[:4], is_active=True)
         db.session.add(s); db.session.flush()

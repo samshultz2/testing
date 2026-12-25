@@ -439,7 +439,7 @@ def test_ready_made_english_notes(app, cleanup):
         TopicNote.query.filter_by(subject_id=eng.id).delete()
         SchoolSettings.set(english_notes.SETTING, '', 'string', '')
         db.session.commit()
-        english_notes._done.clear()
+        __import__('utils.ready_notes', fromlist=['x']).reset()
     try:
         page = c.get('/exam/mock-jamb/study/%d' % sids[0]).get_data(as_text=True)
         for t in english_notes.NOTES:
@@ -457,7 +457,7 @@ def test_ready_made_english_notes(app, cleanup):
             assert items[qids[1]]['notes_topic'] == 'Concord' and items[qids[2]]['notes_topic'] == 'Basic Grammar'
             # a teacher deletes one: it is not put back
             TopicNote.query.filter_by(subject_id=sids[0], topic='Rhymes').delete(); db.session.commit()
-        english_notes._done.clear()
+        __import__('utils.ready_notes', fromlist=['x']).reset()
         # "Practise Word Stress" on the note page draws from the section
         prac = c.get('/exam/mock-jamb/study/%d/go?mode=practice&topic=Word%%20Stress&n=10' % sids[0]).get_data(as_text=True)
         assert [i['id'] for i in _items(prac)] == [qids[0]]
@@ -477,7 +477,7 @@ def test_ready_made_english_notes(app, cleanup):
             for sid_ in clash:
                 db.session.get(Subject, sid_).name = 'English Language'
             db.session.commit()
-        english_notes._done.clear()
+        __import__('utils.ready_notes', fromlist=['x']).reset()
 
 
 def test_english_notes_upgrade_keeps_teacher_edits(app, cleanup, monkeypatch):
@@ -499,7 +499,7 @@ def test_english_notes_upgrade_keeps_teacher_edits(app, cleanup, monkeypatch):
         SchoolSettings.set(english_notes.SETTING, '1:%d' % eng.id, 'string', '')
         db.session.commit()
         monkeypatch.setattr(english_notes, 'OLD_BODIES', {t: (english_notes._sha('old text\n'),) for t in english_notes.NOTES})
-        english_notes._done.clear()
+        __import__('utils.ready_notes', fromlist=['x']).reset()
         try:
             english_notes.ensure(eng.id)
             rows = {r.topic: r for r in TopicNote.query.filter_by(subject_id=eng.id).all()}
@@ -513,7 +513,7 @@ def test_english_notes_upgrade_keeps_teacher_edits(app, cleanup, monkeypatch):
             for sid_ in clash:
                 db.session.get(Subject, sid_).name = 'English Language'
             db.session.commit()
-            english_notes._done.clear()
+            __import__('utils.ready_notes', fromlist=['x']).reset()
 
 
 def test_note_tricks_split():

@@ -25,19 +25,35 @@ import json
 SOURCE = 'ready'
 SETTING = 'ready_notes_installed'          # {subject_id: {'v': version, 'fp': {topic: sha}}}
 SUBJECTS = {'biology': 'biology'}          # normalised subject name -> module
-_done = set()          # (school, subject id) pairs already checked by this process
 
 
-def done_key(subject_id):
-    """One server process serves many schools whose subject ids overlap, so
-    what's been checked is remembered per school."""
-    try:
-        from utils.tenant_runtime import current_tenant
-        t = current_tenant()
-        sub = getattr(t, 'subdomain', None) if t is not None else None
-    except Exception:  # noqa: BLE001  (outside a request)
-        sub = None
-    return (sub or '', subject_id)
+# What has been checked is remembered only for the current request (or app
+# context), never by the server process: one process serves many schools, and a
+# fresh request always looks at the school's own database again.
+def seen(kind, subject_id):
+    """True if this request already checked it; marks it checked otherwise."""
+    from flask import g, has_app_context
+    if not has_app_context():
+        return False
+    done = g.setdefault('_ready_notes_seen', set())
+    k = (kind, subject_id)
+    if k in done:
+        return True
+    done.add(k)
+    return False
+
+
+def forget(kind, subject_id):
+    from flask import g, has_app_context
+    if has_app_context():
+        g.setdefault('_ready_notes_seen', set()).discard((kind, subject_id))
+
+
+def reset():
+    """Forget everything checked in this request (tests)."""
+    from flask import g, has_app_context
+    if has_app_context():
+        g.pop('_ready_notes_seen', None)
 
 
 def _sha(text):
@@ -97,10 +113,8 @@ def _targets(subject_id, subject_name, notes):
 
 def ensure(subject_id):
     """Install (or update) this subject's ready-made notes, once per version."""
-    key = done_key(subject_id)
-    if not subject_id or key in _done:
+    if not subject_id or seen(SOURCE, subject_id):
         return
-    _done.add(key)
     from models import db, Subject, TopicNote, SchoolSettings
     try:
         subject = db.session.get(Subject, subject_id)
@@ -139,4 +153,30 @@ def ensure(subject_id):
     except Exception:
         import logging, traceback; logging.getLogger(__name__).warning('ready notes: %s', traceback.format_exc())
         db.session.rollback()
-        _done.discard(key)
+        forget(SOURCE, subject_id)
+
+
+def install_all():
+    """Install or update every subject's ready-made notes (English included) in
+    the current school's database. Run at deploy time for each school, so the
+    notes are there before anyone opens a subject. Returns {subject: result}."""
+    from models import db, Subject
+    from utils import english_notes
+    out = {}
+    for sub in Subject.query.order_by(Subject.id).all():
+        if module_for(sub.name) is None and not english_notes.is_english(sub):
+            continue
+        reset()
+        try:
+            english_notes.ensure(sub.id)          # installs both kinds
+            m = module_for(sub.name)
+            if m is not None:
+                from models import SchoolSettings
+                st = json.loads(SchoolSettings.get(SETTING, '') or '{}').get(str(sub.id)) or {}
+                out[sub.name] = 'ok' if st.get('v') == m.VERSION else 'failed (see the server log)'
+            else:
+                out[sub.name] = 'ok'
+        except Exception as e:  # noqa: BLE001
+            db.session.rollback()
+            out[sub.name] = 'failed: %s' % e
+    return out

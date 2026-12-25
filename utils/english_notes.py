@@ -65,7 +65,6 @@ def questions_query(subject_id, topic, base):
     return base
 
 
-_done: set = set()
 
 # fingerprints of earlier versions of each note: a note still holding one of
 # these (not edited by a teacher) is replaced by the new text
@@ -123,11 +122,9 @@ def ensure(subject_id):
         ready_notes.ensure(subject_id)
     except Exception:  # noqa: BLE001
         pass
-    from utils.ready_notes import done_key
-    dkey = done_key(subject_id)            # per school: subject ids overlap between schools
-    if not subject_id or dkey in _done:
+    from utils.ready_notes import seen, forget
+    if not subject_id or seen('english', subject_id):   # checked already in this request
         return
-    _done.add(dkey)
     from models import db, Subject, TopicNote, SchoolSettings
     try:
         if not is_english(db.session.get(Subject, subject_id)):
@@ -153,7 +150,7 @@ def ensure(subject_id):
         db.session.commit()
     except Exception:
         db.session.rollback()
-        _done.discard(dkey)
+        forget('english', subject_id)
 
 
 # ---------------------------------------------------------------------------

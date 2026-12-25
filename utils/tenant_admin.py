@@ -46,6 +46,15 @@ def migrate_tenant(database_url):
         upgrade()
 
 
+def install_ready_notes(database_url):
+    """Install or update the ready-made subject notes in one school's database.
+    Returns {subject name: 'ok' | 'failed …'}."""
+    from utils import ready_notes
+    app = tenant_app(database_url)
+    with app.app_context():
+        return ready_notes.install_all()
+
+
 def backup_tenant(database_url):
     """Create a daily backup for one tenant database. Returns the path or None."""
     from utils.backup import auto_backup

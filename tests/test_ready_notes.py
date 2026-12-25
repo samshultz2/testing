@@ -24,7 +24,7 @@ def biology(app):
         TopicNote.query.filter_by(subject_id=s.id).delete()
         db.session.commit()
         sid = s.id
-    ready_notes._done.clear()
+    ready_notes.reset()
     yield sid
     with app.app_context():
         TopicNote.query.filter_by(subject_id=sid).delete()
@@ -35,12 +35,12 @@ def biology(app):
             db.session.delete(st)
         db.session.delete(db.session.get(Subject, sid))
         db.session.commit()
-    ready_notes._done.clear()
+    ready_notes.reset()
 
 
 def _again(sid):
     from utils import ready_notes
-    ready_notes._done.clear()
+    ready_notes.reset()
     ready_notes.ensure(sid)
 
 
@@ -116,7 +116,7 @@ def test_english_notes_replace_ai_and_earlier_notes(app):
         SchoolSettings.set(en.SETTING, '', 'string', '')
         db.session.add(TopicNote(subject_id=sid, topic='Vowels', body='old', status='draft', source='staff'))
         db.session.commit()
-        en._done.clear(); en.ensure(sid)
+        __import__('utils.ready_notes', fromlist=['x']).reset(); en.ensure(sid)
         v = TopicNote.query.filter_by(subject_id=sid, topic='Vowels').first()
         assert v.body == en.NOTES['Vowels'].strip() + '\n' and v.status == 'published'   # first install replaces
         # after install: a teacher's own edit stays, AI notes are replaced
@@ -125,7 +125,7 @@ def test_english_notes_replace_ai_and_earlier_notes(app):
         c.body, c.source = 'ai text', 'ai'
         SchoolSettings.set(en.SETTING, '1:%d' % sid, 'string', '')
         db.session.commit()
-        en._done.clear(); en.ensure(sid)
+        __import__('utils.ready_notes', fromlist=['x']).reset(); en.ensure(sid)
         assert TopicNote.query.filter_by(subject_id=sid, topic='Vowels').first().body == 'teacher'
         assert TopicNote.query.filter_by(subject_id=sid, topic='Rhymes').first().body == en.NOTES['Rhymes'].strip() + '\n'
         TopicNote.query.filter_by(subject_id=sid).delete()
@@ -133,12 +133,38 @@ def test_english_notes_replace_ai_and_earlier_notes(app):
         db.session.commit()
 
 
-def test_checked_subjects_are_remembered_per_school(monkeypatch):
-    from types import SimpleNamespace
-    from utils import ready_notes, tenant_runtime
-    monkeypatch.setattr(tenant_runtime, 'current_tenant', lambda: SimpleNamespace(subdomain='alpha'))
-    a = ready_notes.done_key(7)
-    monkeypatch.setattr(tenant_runtime, 'current_tenant', lambda: SimpleNamespace(subdomain='beta'))
-    assert ready_notes.done_key(7) != a          # same subject id, another school: checked separately
-    monkeypatch.setattr(tenant_runtime, 'current_tenant', lambda: None)
-    assert ready_notes.done_key(7) == ('', 7)
+def test_checked_only_within_one_request(app):
+    from utils import ready_notes
+    with app.app_context():
+        assert ready_notes.seen('ready', 7) is False
+        assert ready_notes.seen('ready', 7) is True        # same request: not checked twice
+    with app.app_context():
+        assert ready_notes.seen('ready', 7) is False       # a new request looks at the database again
+
+
+def test_install_at_deploy_for_a_school_database(tmp_path):
+    """The deploy step installs the notes in a school's database with nobody
+    opening a subject."""
+    from utils import tenant_admin
+    url = 'sqlite:///' + str(tmp_path / 'school.db')
+    app = tenant_admin.tenant_app(url)
+    with app.app_context():
+        db.create_all()
+        b = Subject(name='Biology', is_active=True); e = Subject(name='English Language', is_active=True)
+        m = Subject(name='Mathematics', is_active=True)
+        db.session.add_all([b, e, m]); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=b.id, question_text='Which organelle?', option_a='a', option_b='b',
+                                        option_c='c', option_d='d', correct_option='A', marks=1, topic='Cell Biology'))
+        db.session.add(TopicNote(subject_id=b.id, topic='Nutrition', body='old', status='draft', source='staff'))
+        db.session.commit()
+    res = tenant_admin.install_ready_notes(url)
+    assert res == {'Biology': 'ok', 'English Language': 'ok'}
+    with app.app_context():
+        bid = Subject.query.filter_by(name='Biology').first().id
+        n = TopicNote.query.filter_by(subject_id=bid, topic='Nutrition').first()
+        assert n.source == 'ready' and n.status == 'published'
+        assert TopicNote.query.filter_by(subject_id=bid, status='published').count() >= 24
+        assert TopicNote.query.filter_by(subject_id=bid, topic='Cell Biology').first() is not None
+        eid = Subject.query.filter_by(name='English Language').first().id
+        assert TopicNote.query.filter_by(subject_id=eid, topic='Vowels').first().status == 'published'
+    assert tenant_admin.install_ready_notes(url) == {'Biology': 'ok', 'English Language': 'ok'}   # again: harmless
