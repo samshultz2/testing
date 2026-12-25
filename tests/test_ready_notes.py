@@ -774,8 +774,7 @@ def test_every_crs_note_is_well_formed():
     coded = [t['name'] for s in _j.load(open('data/jamb_syllabi/christian_religious_studies.json'))['sections']
              for t in s['topics']]
     notes = crs.topics()
-    assert len(coded) == 52 and set(notes) == set(crs.KEYWORDS) and set(notes) <= set(coded)
-    assert set(coded) - set(notes) == {'Corruption', 'Sexual Immorality'}
+    assert len(coded) == 52 and set(notes) == set(crs.KEYWORDS) == set(coded)
     for name, body in notes.items():
         full, easy = tn.split(body)
         assert full.startswith('## ') and easy, name

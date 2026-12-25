@@ -1,9 +1,8 @@
 """Ready-made CRS (Christian Religious Studies) notes, by the coded JAMB
 syllabus's topics (data/jamb_syllabi/christian_religious_studies.json). Each
 topic's notes are written in the crs_*.py modules (N = {topic: body}), checked
-against the question bank's real past questions. Corruption and Sexual
-Immorality have no ready notes yet."""
-from utils.ready_notes import (crs_epistles, crs_epistles2, crs_epistles3, crs_epistles4, crs_gospels,
+against the question bank's real past questions."""
+from utils.ready_notes import (crs_epistles, crs_epistles2, crs_epistles3, crs_epistles4, crs_epistles5, crs_gospels,
                                crs_gospels2, crs_ot1, crs_ot2)
 from utils.ready_notes.compose import compose
 
@@ -11,7 +10,7 @@ VERSION = '1'
 
 _PARTS = {}
 for _m in (crs_ot1, crs_ot2, crs_gospels, crs_gospels2, crs_epistles, crs_epistles2, crs_epistles3,
-           crs_epistles4):
+           crs_epistles4, crs_epistles5):
     _PARTS.update(_m.N)
 
 from utils.ready_notes.compose import add_facts as _add  # noqa: E402
@@ -101,6 +100,8 @@ KEYWORDS = {
     'The Second Coming of Christ': ['second coming of christ', 'second coming', 'parousia', 'end time', 'end times'],
     'Impartiality': ['impartiality', 'partiality', 'favouritism'],
     'Effective Prayer': ['effective prayer', 'prayer'],
+    'Corruption': ['corruption', 'love of money', 'bribery', 'greed and corruption'],
+    'Sexual Immorality': ['sexual immorality', 'immorality', 'fornication', 'adultery', 'chastity'],
     'Christian Living in the Community': ['christian living in the community', 'christian living',
                                           'themes from selected epistles', 'selected epistles', 'epistles'],
 }
