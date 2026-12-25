@@ -453,6 +453,62 @@ def test_economics_notes_and_shortcuts_but_not_for_home_economics(app):
             ready_notes.reset()
 
 
+def test_every_government_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import government as gov, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = [t['name'] for s in _j.load(open('data/jamb_syllabi/government.json'))['sections'] for t in s['topics']]
+    notes = gov.topics()
+    assert len(coded) == 33 and set(notes) == set(coded) == set(gov.KEYWORDS)
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith('## ') and easy, name
+        assert len(full.split()) > 600, name
+        assert 'Common traps' in full and 'Quick revision' in full, name
+        assert '$' not in body, name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        assert '<script' not in str(tn.render(body)), name
+    assert 'Lyttleton' in notes['Constitutional Development in Nigeria']
+    assert match('Government', 'Rule of law') == 'Principles of Democratic Government'
+    assert match('Govt', 'Indirect rule') == 'Imperialist Penetration'
+    assert match('Government', 'Creation of states') == 'The Structure and Workings of Nigerian Federalism'
+    assert match('Government', 'ECOWAS') == 'International Organizations'
+    assert match('Government', 'NEPAD') == "Nigeria's Relations with African Countries"
+    assert match('Government', 'Football') is None
+
+
+def test_government_notes_and_shortcuts(app):
+    from utils import ready_notes, topic_notes as tn
+    from utils.ready_notes import government, shortcuts_for
+    for part, md in government.SHORTCUTS.items():
+        assert part in government._PARTS and md.strip().startswith('## ⚡') and len(md.split()) > 40, part
+        assert '$' not in md, part
+    for name, body in government.topics().items():
+        assert '## ⚡' not in body, name
+    assert 'Lusaka' in shortcuts_for(Subject(name='Government'), "Nigeria's Relations with African Countries")
+    with app.app_context():
+        s = Subject(name='Government ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN Q ' + uuid.uuid4().hex[:6], option_a='a',
+                                        option_b='b', correct_option='A', marks=1, topic='Military rule'))
+        db.session.commit()
+        sid = s.id
+        try:
+            ready_notes.reset()
+            n = tn.note_for(sid, 'The Military in Nigerian Politics')
+            assert n and n.source == 'ready' and n.status == 'published'
+            assert tn.note_for(sid, 'Military rule').body == n.body
+            assert TopicNote.query.filter_by(subject_id=sid, source='ready').count() >= 33
+        finally:
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()
+            ready_notes.reset()
+
+
 def test_a_syllabus_label_must_start_with_the_subject(app):
     """'phy' inside 'Geography' or 'mat' inside 'Information Technology' is not
     Physics or Maths; notes an earlier version put there wrongly come out

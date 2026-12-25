@@ -26,7 +26,8 @@ SOURCE = 'ready'
 STATUS = 'ready_notes_status'               # {subject_id: last install result}
 SETTING = 'ready_notes_installed'          # {subject_id: {'v': version, 'fp': {topic: sha}}}
 SUBJECTS = {'biology': 'biology', 'chemistry': 'chemistry', 'physics': 'physics',
-            'mathematics': 'mathematics', 'general mathematics': 'mathematics', 'economics': 'economics'}          # normalised subject name -> module
+            'mathematics': 'mathematics', 'general mathematics': 'mathematics', 'economics': 'economics',
+            'government': 'government'}          # normalised subject name -> module
 
 
 # What has been checked is remembered only for the current request (or app
