@@ -7,7 +7,7 @@ import importlib
 
 from utils.ready_notes.compose import compose
 
-VERSION = '4'
+VERSION = '5'
 
 _MODULES = ('phy_measure', 'phy_motion', 'phy_mech', 'phy_energy', 'phy_fluids', 'phy_heat', 'phy_heat2',
             'phy_waves', 'phy_light', 'phy_elec', 'phy_magnet', 'phy_modern')
@@ -29,6 +29,14 @@ try:
             _PARTS[_part] = _add(_PARTS[_part], _adds, _TRICKS)
 except ImportError:
     pass
+
+# exam shortcuts: the last step of every part's "Easy ways to remember"
+from utils.ready_notes.compose import add_step as _step
+from utils.ready_notes.phy_shortcuts import S as _SHORT
+from utils.topic_notes import TRICKS as _T
+for _part, _md in _SHORT.items():
+    if _part in _PARTS:
+        _PARTS[_part] = _step(_PARTS[_part], 'Exam shortcuts', _md, _T)
 
 _TOPICS = [
     'Units', 'Measuring instruments', 'Physical quantities', 'Dimensions and limitations', 'Scalars and vectors',

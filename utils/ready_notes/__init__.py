@@ -25,7 +25,8 @@ import json
 SOURCE = 'ready'
 STATUS = 'ready_notes_status'               # {subject_id: last install result}
 SETTING = 'ready_notes_installed'          # {subject_id: {'v': version, 'fp': {topic: sha}}}
-SUBJECTS = {'biology': 'biology', 'chemistry': 'chemistry', 'physics': 'physics'}          # normalised subject name -> module
+SUBJECTS = {'biology': 'biology', 'chemistry': 'chemistry', 'physics': 'physics',
+            'mathematics': 'mathematics', 'general mathematics': 'mathematics'}          # normalised subject name -> module
 
 
 # What has been checked is remembered only for the current request (or app
@@ -68,6 +69,12 @@ def module_for(subject_name):
     return importlib.import_module('utils.ready_notes.' + mod) if mod else None
 
 
+def _other_subject(compact):
+    """Names that look like a notes subject but are not one: Further Maths
+    is its own subject, and Physical (and Health) Education is not Physics."""
+    return 'further' in compact or compact.startswith(('physical', 'phe', 'phed'))
+
+
 def module_for_subject(subject):
     """The notes module for a Subject row: by its name ('Biology', 'Bio',
     'Biological Science', ...), else by the JAMB syllabus attached to it."""
@@ -78,8 +85,10 @@ def module_for_subject(subject):
         return m
     import re
     n = re.sub(r'[^a-z]', '', (subject.name or '').lower())
+    if _other_subject(n):
+        return None
     for key, mod in SUBJECTS.items():
-        if n.startswith(key[:6]):
+        if ' ' not in key and n.startswith(key[:6]):
             return importlib.import_module('utils.ready_notes.' + mod)
     try:
         from models import MockJAMBSyllabus
@@ -88,8 +97,9 @@ def module_for_subject(subject):
                 m = module_for(label) or module_for(re.sub(r'^(jamb|waec|neco)[-_ ]*', '', (label or ''), flags=re.I))
                 if m is None and label:
                     low = re.sub(r'[^a-z]', '', label.lower())
-                    m = next((importlib.import_module('utils.ready_notes.' + v) for k, v in SUBJECTS.items()
-                              if low.startswith(k[:3]) or k[:3] in low), None)
+                    m = None if _other_subject(low) else next(
+                        (importlib.import_module('utils.ready_notes.' + v) for k, v in SUBJECTS.items()
+                         if ' ' not in k and (low.startswith(k[:3]) or k[:3] in low)), None)
                 if m is not None:
                     return m
     except Exception:  # noqa: BLE001

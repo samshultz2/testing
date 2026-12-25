@@ -65,3 +65,16 @@ def add_facts(body, adds, tricks_line):
             at = t.start() if t else len(full)
             full = full[:at].rstrip('\n') + '\n\n## %s\n%s\n\n' % (head, md) + full[at:]
     return full.rstrip('\n') + '\n\n' + sep + easy if sep else full
+
+
+def add_step(body, title, md, tricks_line):
+    """Put one more "=== Step: title ===" block at the end of a part's steps,
+    before its "## Quick summary" (or at the end of the easy section)."""
+    full, sep, easy = body.partition(tricks_line)
+    if not sep or not md.strip():
+        return body
+    block = '=== Step: %s ===\n%s\n' % (title, md.strip('\n'))
+    m = re.search(r"(?m)^## Quick summary[ \t]*$", easy)
+    easy = (easy[:m.start()].rstrip('\n') + '\n\n' + block + '\n' + easy[m.start():]) if m \
+        else easy.rstrip('\n') + '\n\n' + block
+    return full + sep + easy

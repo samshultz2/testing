@@ -158,7 +158,7 @@ def test_install_at_deploy_for_a_school_database(tmp_path):
         db.session.add(TopicNote(subject_id=b.id, topic='Nutrition', body='old', status='draft', source='staff'))
         db.session.commit()
     res = tenant_admin.install_ready_notes(url)
-    assert res == {'Biology': 'ok', 'English Language': 'ok'}
+    assert res == {'Biology': 'ok', 'English Language': 'ok', 'Mathematics': 'ok'}
     with app.app_context():
         bid = Subject.query.filter_by(name='Biology').first().id
         n = TopicNote.query.filter_by(subject_id=bid, topic='Nutrition').first()
@@ -167,7 +167,7 @@ def test_install_at_deploy_for_a_school_database(tmp_path):
         assert TopicNote.query.filter_by(subject_id=bid, topic='Cell Biology').first() is not None
         eid = Subject.query.filter_by(name='English Language').first().id
         assert TopicNote.query.filter_by(subject_id=eid, topic='Vowels').first().status == 'published'
-    assert tenant_admin.install_ready_notes(url) == {'Biology': 'ok', 'English Language': 'ok'}   # again: harmless
+    assert tenant_admin.install_ready_notes(url) == {'Biology': 'ok', 'English Language': 'ok', 'Mathematics': 'ok'}   # again: harmless
 
 
 def test_subject_known_by_its_syllabus_and_the_install_is_reported(app, auth_client, monkeypatch):
@@ -321,6 +321,63 @@ def test_physics_notes_install_for_a_physics_subject(app):
             TopicNote.query.filter_by(subject_id=sid).delete()
             MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
             db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()
+            ready_notes.reset()
+
+
+def test_every_mathematics_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import mathematics as mth, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = [t['name'] for s in _j.load(open('data/jamb_syllabi/mathematics.json'))['sections'] for t in s['topics']]
+    notes = mth.topics()
+    assert set(notes) == set(coded) == set(mth.KEYWORDS)        # every coded topic has notes
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith(('## ', '# ')) and easy, name
+        assert len(full.split()) > 700, name
+        assert '\\(' in full and '**Example:**' in full, name   # Maths format: LaTeX and worked examples
+        assert '$' not in body, name                              # the CBT MathJax reads $ as maths
+        assert body.count('\\(') == body.count('\\)'), name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        html = str(tn.render(body))
+        assert '<script' not in html and '| ---' not in html and '|---|' not in html, name
+    from utils.ready_notes import maths_shortcuts, phy_shortcuts, physics as phy
+    assert set(maths_shortcuts.S) == set(mth._PARTS) and set(phy_shortcuts.S) == set(phy._PARTS)
+    for name, body in list(notes.items()) + list(phy.topics().items()):   # every topic ends with its shortcuts
+        assert '=== Step: Exam shortcuts ===' in body.partition(tn.TRICKS)[2], name
+        assert body.rstrip().endswith(body[body.rindex('## Quick summary'):].rstrip()), name
+    assert 'b^2 - 4ac' in notes['Polynomials'] and 'ad - bc' in notes['Matrices and Determinants']
+    assert match('Mathematics', 'Quadratic equations') == 'Polynomials'
+    assert match('Maths', 'Standard deviation') == 'Measures of Dispersion'
+    assert match('General Mathematics', 'Latitudes and longitudes') == 'Mensuration'
+    assert match('Mathematics', 'Football') is None
+
+
+def test_mathematics_notes_install_but_not_for_further_maths(app):
+    from utils import ready_notes, topic_notes as tn
+    with app.app_context():
+        s = Subject(name='Mathematics ' + uuid.uuid4().hex[:4], is_active=True)
+        f = Subject(name='Further Mathematics ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add_all([s, f]); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN Q ' + uuid.uuid4().hex[:6], option_a='a',
+                                        option_b='b', correct_option='A', marks=1, topic='Sequence and series'))
+        db.session.commit()
+        sid, fid = s.id, f.id
+        try:
+            ready_notes.reset()
+            n = tn.note_for(sid, 'Progression')
+            assert n and n.source == 'ready' and n.status == 'published'
+            assert tn.note_for(sid, 'Sequence and series').body == n.body
+            assert TopicNote.query.filter_by(subject_id=sid, source='ready').count() >= 23
+            assert ready_notes.module_for_subject(db.session.get(Subject, fid)) is None
+            assert ready_notes.module_for_subject(Subject(name='Physical and Health Education')) is None
+        finally:
+            TopicNote.query.filter(TopicNote.subject_id.in_([sid, fid])).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid)); db.session.delete(db.session.get(Subject, fid))
             db.session.commit()
             ready_notes.reset()
 
