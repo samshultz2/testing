@@ -4827,6 +4827,7 @@ def study_subject(subject_id):
                                mistakes=len(study.mistake_ids(student, subject_id)),
                                bookmarks=_study_bookmark_count(student, subject_id),
                                sizes=study.SIZES, noted=_published_note_topics(subject_id),
+                               rounds=study.recent_rounds(student, subject_id, limit=8),
                                repeats=__import__('utils.question_repeats', fromlist=['x']).counts_by_subject([subject_id]).get(subject_id, 0))
     return _inner()
 
@@ -4982,6 +4983,29 @@ def study_answer():
                           confident=d.get('sure'), seconds=d.get('seconds'))
         db.session.commit()
         return jsonify({'ok': True, 'correct': ok, 'key': (q.correct_option or '').upper()})
+    return _inner()
+
+
+@mock_jamb_portal_bp.route('/study/round', methods=['POST'])
+def study_round():
+    """The score for a finished practice set, timed quiz, quick drill or Learn
+    in steps round, so it shows under "Your recent scores"."""
+    from routes.cbt import cbt_login_required
+
+    @cbt_login_required
+    def _inner():
+        from utils import study
+        student = _study_student()
+        d = request.get_json(silent=True) or {}
+        sid = d.get('subject_id')
+        if sid and not study.subject_allowed(student, int(sid) if str(sid).isdigit() else 0):
+            return jsonify({'error': 'subject'}), 403
+        row = study.record_round(student, sid, d.get('mode'), d.get('correct'), d.get('answered'), d.get('asked'),
+                                 topic=d.get('topic'), step=d.get('step'))
+        if row is None:
+            return jsonify({'ok': False})
+        db.session.commit()
+        return jsonify({'ok': True, 'id': row.id})
     return _inner()
 
 

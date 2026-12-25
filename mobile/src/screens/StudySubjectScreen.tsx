@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
@@ -27,6 +27,9 @@ export default function StudySubjectScreen({ route, navigation }: any) {
   const [n, setN] = useState(20);
   const [topic, setTopic] = useState('');
   const [allTopics, setAllTopics] = useState(false);
+  // back from a set: load again so its score shows under "Your recent scores"
+  const first = useRef(true);
+  useEffect(() => navigation.addListener('focus', () => { if (first.current) { first.current = false; return; } reload(); }), [navigation, reload]);
   if (loading && !data) return <Loading page />;
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   // every topic with questions to practise (not the "not coded yet" bucket), A–Z
@@ -59,6 +62,23 @@ export default function StudySubjectScreen({ route, navigation }: any) {
           query: `mode=${mode}&pick=${pick}&n=${n}${topic ? '&topic=' + encodeURIComponent(topic) : ''}`,
         })} />
       </Card>
+      {(data.rounds || []).length ? (
+        <>
+          <H2>Your recent scores</H2>
+          <Card style={{ paddingVertical: 4 }}>
+            {data.rounds.map((r: any) => (
+              <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
+                <Text style={{ width: 58, fontWeight: '800', fontSize: 17, color: r.pct >= 70 ? C.good : r.pct >= 50 ? '#b45309' : C.bad }}>{r.pct}%</Text>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontWeight: '700', color: C.ink }}>{r.correct} of {r.answered} right{r.answered < r.asked ? ` · ${r.asked - r.answered} skipped` : ''}</Text>
+                  <Text style={{ color: C.slate, fontSize: 12.5 }}>{[r.label, r.topic, r.step].filter(Boolean).join(' · ')}</Text>
+                </View>
+                <Text style={{ color: C.slate, fontSize: 12 }}>{String(r.at || '').replace('T', ' ')}</Text>
+              </View>
+            ))}
+          </Card>
+        </>
+      ) : null}
       {data.sheet ? (
         <Card style={{ paddingVertical: 4 }}>
           <Row title="Formula sheet" sub={`The formulas and facts ${name} questions keep using`}

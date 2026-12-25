@@ -926,6 +926,24 @@ class StudyWeekGoal(db.Model):
     __table_args__ = (db.UniqueConstraint('student_id', 'week_start', name='unique_study_week_goal'),)
 
 
+class StudyRound(db.Model):
+    """One finished study set: a practice set, timed quiz, quick drill or a
+    Learn-in-steps round. Single answers live in StudyAnswer; this is the
+    score for the whole set, so a student can see how each round went."""
+    __tablename__ = 'study_rounds'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id'), nullable=False, index=True)
+    subject_id = db.Column(db.Integer, index=True)
+    mode = db.Column(db.String(10), nullable=False)     # practice | quiz | drill | steps
+    topic = db.Column(db.String(200))
+    step = db.Column(db.String(120))                    # the step's label, for Learn in steps
+    correct = db.Column(db.Integer, nullable=False, default=0)
+    answered = db.Column(db.Integer, nullable=False, default=0)
+    asked = db.Column(db.Integer, nullable=False, default=0)
+    created_at = db.Column(db.DateTime, default=datetime.now, index=True)
+
+
 class MockJAMBSyllabus(db.Model):
     """A subject's imported JAMB syllabus (one canonical row per subject).
 

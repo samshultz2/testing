@@ -359,8 +359,40 @@
           + '</div>';
       }
       app.innerHTML = h; header(); math(app);
+      saveRound(done, ok, offline);
       window.scrollTo({top: 0, behavior: 'smooth'});
     }
+
+    // The score for the whole set, saved once so it shows under "Your recent scores".
+    // Kept on the phone and sent later when there's no connection.
+    var roundSent = false, RKEY = 'sx-rounds';
+    function sendRounds() {
+      var list; try { list = JSON.parse(localStorage.getItem(RKEY) || '[]') || []; } catch (e) { list = []; }
+      if (!list.length || !U.round || !online()) return;
+      var row = list[0];
+      send(U.round, row).then(function () {
+        try { var l = JSON.parse(localStorage.getItem(RKEY) || '[]') || []; l.shift(); localStorage.setItem(RKEY, JSON.stringify(l)); } catch (e) { /* blocked */ }
+        sendRounds();
+      }).catch(function () {});
+    }
+    function saveRound(done, ok, offline) {
+      if (roundSent || !U.round || !done) return;
+      roundSent = true;
+      var row = {subject_id: cfg.subject_id, mode: cfg.step ? 'steps' : MODE, correct: ok, answered: done, asked: ITEMS.length,
+                 topic: cfg.topic || '', step: cfg.step ? (cfg.step.label || '') : ''};
+      var note = function (t) { var el = app.querySelector('.sx-res'); if (el) { var p = document.createElement('p'); p.className = 'p-muted sx-saved'; p.style.fontSize = '.85rem'; p.innerHTML = t; el.appendChild(p); } };
+      if (offline || !online()) {
+        try { var l = JSON.parse(localStorage.getItem(RKEY) || '[]') || []; l.push(row); localStorage.setItem(RKEY, JSON.stringify(l.slice(-50))); } catch (e) { /* blocked */ }
+        return;
+      }
+      send(U.round, row).then(function (r) {
+        if (r && r.ok) note('<i class="fas fa-circle-check"></i> Score saved to your recent scores.');
+      }).catch(function () {
+        try { var l = JSON.parse(localStorage.getItem(RKEY) || '[]') || []; l.push(row); localStorage.setItem(RKEY, JSON.stringify(l.slice(-50))); } catch (e) { /* blocked */ }
+      });
+    }
+    window.addEventListener('online', sendRounds);
+    sendRounds();
 
     function render() { if (finished) return results(); (MODE === 'quiz' ? renderQuiz : renderPractice)(); }
     function go(k) { i = Math.max(0, Math.min(ITEMS.length - 1, k)); render(); app.scrollIntoView({block: 'nearest'}); }

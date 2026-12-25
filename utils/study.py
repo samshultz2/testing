@@ -1340,3 +1340,56 @@ def subjects_for_staff():
     from models import Subject, MockJAMBQuestion as Q
     ids = [i for (i,) in usable().with_entities(Q.subject_id).distinct().all()]
     return Subject.query.filter(Subject.id.in_(ids or [-1])).all()
+
+
+# ---- finished sets (practice, timed quiz, quick drill, Learn in steps) ----
+ROUND_MODES = ('practice', 'quiz', 'drill', 'steps')
+
+
+def _count(v, top=200):
+    try:
+        return max(0, min(int(v or 0), top))
+    except (TypeError, ValueError):
+        return 0
+
+
+def record_round(student, subject_id, mode, correct, answered, asked, topic=None, step=None):
+    """Save the score for one finished set, or None when it doesn't make sense
+    (nothing answered, an unknown kind of set). The page or app sends it once
+    per set; numbers are kept within what's possible."""
+    from models import db, StudyRound
+    if mode not in ROUND_MODES:
+        return None
+    asked = _count(asked)
+    answered = min(_count(answered), asked) if asked else _count(answered)
+    correct = min(_count(correct), answered)
+    if not answered:
+        return None
+    try:
+        subject_id = int(subject_id) if subject_id else None
+    except (TypeError, ValueError):
+        subject_id = None
+    row = StudyRound(student_id=student.id, subject_id=subject_id, mode=mode,
+                     topic=(str(topic).strip()[:200] or None) if topic else None,
+                     step=(str(step).strip()[:120] or None) if step else None,
+                     correct=correct, answered=answered, asked=max(asked, answered))
+    db.session.add(row)
+    return row
+
+
+ROUND_LABEL = {'practice': 'Practice', 'quiz': 'Timed quiz', 'drill': 'Quick drill', 'steps': 'Learn in steps'}
+
+
+def recent_rounds(student, subject_id=None, limit=10):
+    """The student's latest finished sets, newest first, ready to show."""
+    from models import StudyRound
+    q = StudyRound.query.filter(StudyRound.student_id == student.id)
+    if subject_id:
+        q = q.filter(StudyRound.subject_id == subject_id)
+    out = []
+    for r in q.order_by(StudyRound.created_at.desc(), StudyRound.id.desc()).limit(limit).all():
+        out.append({'id': r.id, 'subject_id': r.subject_id, 'mode': r.mode, 'label': ROUND_LABEL.get(r.mode, r.mode),
+                    'topic': r.topic, 'step': r.step, 'correct': r.correct, 'answered': r.answered,
+                    'asked': r.asked, 'pct': round(100 * r.correct / r.answered) if r.answered else 0,
+                    'at': r.created_at.isoformat(timespec='minutes') if r.created_at else None})
+    return out

@@ -164,7 +164,28 @@ export default function PracticeScreen({ route, navigation }: any) {
     if (finishedAll && !resShown.current) { resShown.current = true; const t = setTimeout(() => setShowRes(true), 900); return () => clearTimeout(t); }
   }, [finishedAll]);
 
+  // The score for the whole set (practice, timed quiz, quick drill, Learn in
+  // steps), saved once when the results card first shows, for "Your recent scores".
+  const roundSaved = useRef(false);
+  const [roundMsg, setRoundMsg] = useState('');
+  const answeredN = items.filter((x) => marks[x.id]).length;
+  const resSeen = useRef(false);
+  useEffect(() => {
+    if (showRes) resSeen.current = true;
+    if (!showRes || roundSaved.current || daily || workId || legacy || !answeredN) return;
+    roundSaved.current = true;
+    const sid = subjectId || data?.subject_id || local?.sid || items[0]?.subject_id;
+    if (!sid) return;
+    api.post('/study/round', { subject_id: sid, mode: data?.step ? 'steps' : mode, correct: score, answered: answeredN,
+      asked: items.length, topic: data?.topic || local?.topic || '', step: data?.step?.label || '' })
+      .then((r: any) => { if (r?.ok) setRoundMsg('Score saved to your recent scores.'); })
+      .catch(() => setRoundMsg(''));
+  }, [showRes]);
+
   const done = async () => {
+    // Finishing shows the score first (also when some questions were skipped);
+    // the results card's own button then leaves.
+    if (!showRes && answeredN > 0 && !resSeen.current) { resShown.current = true; setShowRes(true); return; }
     if (!reported.current && finishedAll) {
       reported.current = true;
       const day = todayIso();
@@ -259,6 +280,7 @@ export default function PracticeScreen({ route, navigation }: any) {
             <Text style={{ textAlign: 'center', color: C.slate, fontSize: 16 }}>{score} of {doneN} correct{doneN < items.length ? ` · ${items.length - doneN} skipped` : ''}</Text>
             <Text style={{ textAlign: 'center', color: C.ink, fontWeight: '700', marginTop: 10, fontSize: 16 }}>
               {pct >= 70 ? 'Great work — keep it up!' : pct >= 50 ? 'Good effort — review the ones you missed.' : 'Keep going — practise the topics below.'}</Text>
+            {roundMsg ? <P muted style={{ textAlign: 'center', marginTop: 6 }}>✓ {roundMsg}</P> : null}
             {offline ? <P muted style={{ textAlign: 'center', marginTop: 6 }}>Kept on this phone and sent to your school when you're back online.</P> : null}
             {tk.length ? (
               <View style={{ marginTop: 14, borderTopWidth: 1, borderTopColor: C.line }}>

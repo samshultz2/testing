@@ -101,6 +101,7 @@
 {% include "mock_jamb/_mathjax.html" %}
 <script type="application/json" id="sxConfig">{{ {
   'mode': mode, 'minutes': minutes or 0, 'ai': ai_on, 'reasons': report_reasons, 'step': step or None,
+  'subject_id': subject.id if subject else None, 'topic': request.args.get('topic') or '',
   'urls': {
     'answer': url_for('mock_jamb_portal.study_answer'), 'submit': url_for('mock_jamb_portal.study_submit'),
     'bookmark': url_for('mock_jamb_portal.study_bookmark'), 'note': url_for('mock_jamb_portal.study_note'),
@@ -109,6 +110,7 @@
     'again': again_url, 'subject': back_url,
     'notes': url_for('mock_jamb_portal.study_topic_notes', subject_id=987654321), 'home': url_for('mock_jamb_portal.study_home'),
     'progress': url_for('mock_jamb_portal.study_progress') ~ '#speed',
+    'round': (url_for('mock_jamb_portal.study_round') if subject and mode in ('practice', 'quiz', 'drill') else ''),
     'done': (url_for('mock_jamb_portal.study_daily_done') if mode == 'daily' else (url_for('mock_jamb_portal.study_work_done', work_id=work.id) if mode == 'work' and work else '')),
     'mistakes': (url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', pick='mistakes', n=20) if subject and mode in ('practice', 'quiz') else '')}
 }|tojson }}</script>

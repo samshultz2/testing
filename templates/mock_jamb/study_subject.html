@@ -51,6 +51,13 @@
 .ss-rep .tx{flex:1;min-width:0}.ss-rep .tx b{display:block;font-size:.98rem;color:#0f172a}.ss-rep .tx small{display:block;color:#64748b;font-size:.82rem;line-height:1.35}
 .ss-rep>.fa-chevron-right{color:#94a3b8}
 @media (max-width:600px){.ss-modes{grid-template-columns:1fr}.ss-grid{grid-template-columns:1fr 1fr}}
+.ss-rounds{display:grid;gap:.45rem}
+.ss-round{display:flex;align-items:center;gap:.7rem;padding:.55rem .7rem;border:1px solid #e5e7eb;border-radius:12px}
+.ss-round .pc{font-weight:800;min-width:3.2rem;text-align:center}
+.ss-round .pc.good{color:#15803d}.ss-round .pc.mid{color:#b45309}.ss-round .pc.bad{color:#b91c1c}
+.ss-round .tx{flex:1;display:flex;flex-direction:column;min-width:0}
+.ss-round .tx small{color:#64748b;font-size:.8rem}
+.ss-round time{font-size:.75rem;white-space:nowrap}
 </style>{% endblock %}
 {% block content %}
 <div class="p-hero">
@@ -113,6 +120,22 @@
       <p class="p-muted" id="ssSaveMsg" style="font-size:.84rem;margin:.45rem 0 0;text-align:center" hidden></p></div>
   </section>
 </form>
+
+{% if rounds %}
+<section class="ss-card" id="scores">
+  <h2>Your recent scores</h2>
+  <div class="ss-rounds">
+    {% for r in rounds %}
+    <div class="ss-round">
+      <span class="pc {{ 'good' if r.pct >= 70 else ('mid' if r.pct >= 50 else 'bad') }}">{{ r.pct }}%</span>
+      <span class="tx"><b>{{ r.correct }} of {{ r.answered }} right</b>{% if r.answered < r.asked %} <small>({{ r.asked - r.answered }} skipped)</small>{% endif %}
+        <small>{{ r.label }}{% if r.topic %} · {{ r.topic }}{% endif %}{% if r.step %} · {{ r.step }}{% endif %}</small></span>
+      <time class="p-muted" datetime="{{ r.at }}">{{ r.at|replace('T', ' ') }}</time>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
 {% if topics %}
 <section class="ss-card">

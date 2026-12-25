@@ -170,7 +170,8 @@ def study_subject(subject_id):
                           'topics': study.topic_stats(st, subject_id),
                           'filters': study.filter_options(subject_id),
                           'modes': list(study.MODES), 'picks': list(study.PICKS),
-                          'sizes': list(study.SIZES)}))
+                          'sizes': list(study.SIZES),
+                          'rounds': study.recent_rounds(st, subject_id, limit=8)}))
 
 
 @api_v1_bp.route('/study/subjects/<int:subject_id>/questions')
@@ -232,7 +233,8 @@ def study_questions(subject_id):
     sheet = len(sids_) == 1 and mode not in ('quiz', 'drill') and fact_sheets.has_sheet(subject_id)
     return jsonify(items=plain(_abs_items(items)), mode=mode, minutes=minutes, sheet=bool(sheet),
                    calculator=is_calculation_subject(subject.name), lesson=lesson,
-                   lesson_topic=(step['label'] if step else a.get('topic')) if lesson else '', step=step)
+                   lesson_topic=(step['label'] if step else a.get('topic')) if lesson else '', step=step,
+                   subject_id=subject_id, topic=a.get('topic') or '')
 
 
 def _bank_question(qid):
@@ -260,6 +262,27 @@ def study_answer():
                       confident=d.get('sure'), seconds=d.get('seconds'))
     db.session.commit()
     return jsonify(ok=True, correct=ok, key=(q.correct_option or '').upper())
+
+
+@api_v1_bp.route('/study/round', methods=['POST'])
+@student_required
+def study_round():
+    """The score for a finished practice set, timed quiz, quick drill or Learn
+    in steps round."""
+    from models import db
+    from utils import study
+    d = body()
+    sid = d.get('subject_id')
+    if sid:
+        _off = jamb_only(int(sid) if str(sid).isdigit() else 0)
+        if _off is not None:
+            return _off
+    row = study.record_round(g.api_student, sid, d.get('mode'), d.get('correct'), d.get('answered'), d.get('asked'),
+                             topic=d.get('topic'), step=d.get('step'))
+    if row is None:
+        return jsonify(ok=False)
+    db.session.commit()
+    return jsonify(ok=True, id=row.id, rounds=study.recent_rounds(g.api_student, row.subject_id, limit=8))
 
 
 @api_v1_bp.route('/study/submit', methods=['POST'])

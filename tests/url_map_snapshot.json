@@ -1330,6 +1330,13 @@
 ]
 ],
 [
+"api_v1.study_round",
+"/api/v1/study/round",
+[
+"POST"
+]
+],
+[
 "api_v1.study_sheet",
 "/api/v1/study/subjects/<int:subject_id>/sheet",
 [
@@ -6955,6 +6962,13 @@
 [
 "mock_jamb_portal.study_reports_seen",
 "/exam/mock-jamb/study/reports/seen",
+[
+"POST"
+]
+],
+[
+"mock_jamb_portal.study_round",
+"/exam/mock-jamb/study/round",
 [
 "POST"
 ]
