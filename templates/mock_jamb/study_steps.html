@@ -49,7 +49,7 @@
 <section class="st-prog">
   <div class="row"><span>{{ pr.done }} of {{ pr.total }} steps mastered</span><small>{{ pr.questions }} real past questions</small></div>
   <div class="st-bar" aria-hidden="true"><i style="width:{{ (100 * pr.done / pr.total)|round|int }}%"></i></div>
-  <p class="st-how">Read one small step, then answer real JAMB/WAEC questions on just that step. Get {{ master_right }} of {{ master_of }} right and the next step opens. Missed ones come back until you get them.</p>
+  <p class="st-how">Read one small step, then answer real JAMB/WAEC questions on just that step. Each round is {{ master_of }} questions (all of them when a step has fewer). Get {{ master_right }} of {{ master_of }} right and the next step opens. Missed ones come back until you get them.</p>
 </section>
 
 <div class="st-list">
@@ -70,12 +70,12 @@
       {% if s.html %}<div class="lesson">{{ s.html|safe }}</div>{% elif is_final %}<p class="note">Questions from every step, mixed up, like in the real exam.</p>{% endif %}
       <div class="go">
         {% if s.n %}
-          {% if s.state in ('open', 'read') and s.tried and s.of %}<p class="last">Last round: {{ s.right }} of {{ s.of }} right. You need {{ s.want }}. Read the step again, then try again.</p>{% endif %}
+          {% if s.state in ('open', 'read') and s.tried and s.of %}<p class="last">{% if s.of < s.need %}You answered {{ s.of }} of {{ s.need }}, {{ s.right }} right. You need {{ s.want }} of {{ s.need }}.{% else %}Last round: {{ s.right }} of {{ s.of }} right. You need {{ s.want }}.{% endif %} Read the step again, then try again.</p>{% endif %}
           {% if s.state == 'locked' %}
           <a class="skip" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', topic=topic, step=s.key) }}">Already know this? Test me</a>
           {% else %}
           <a class="p-btn wide {{ 'ghost' if s.state == 'done' }}" href="{{ url_for('mock_jamb_portal.study_session', subject_id=subject.id, mode='practice', topic=topic, step=s.key) }}"><i class="fas fa-{{ 'rotate' if s.state == 'done' else 'play' }}" aria-hidden="true"></i>
-            {% if s.state == 'done' %}Practise this step again{% else %}Answer {{ [10 if is_final else 5, s.n]|min }} real question{{ '' if s.n == 1 else 's' }} on {{ 'everything' if is_final else 'this step' }}{% endif %}</a>
+            {% if s.state == 'done' %}Practise this step again{% else %}Answer {{ s.need or [10, s.n]|min }} real question{{ '' if s.n == 1 else 's' }} on {{ 'everything' if is_final else 'this step' }}{% endif %}</a>
           {% endif %}
         {% elif s.state != 'locked' %}
           <p class="note">Read it, then go on to the next step.</p>

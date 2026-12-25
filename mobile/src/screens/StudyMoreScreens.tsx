@@ -684,7 +684,7 @@ export function TopicStepsScreen({ route, navigation }: any) {
           <View style={{ width: `${pct}%`, height: '100%', borderRadius: 999, backgroundColor: '#7c3aed' }} />
         </View>
         <P muted style={{ marginTop: 10, fontSize: 13.5 }}>
-          Read one small step, then answer real JAMB/WAEC questions on just that step. Get {data.master_right} of {data.master_of} right and the next step opens. Missed ones come back until you get them.</P>
+          Read one small step, then answer real JAMB/WAEC questions on just that step. Each round is {data.master_of} questions (all of them when a step has fewer). Get {data.master_right} of {data.master_of} right and the next step opens. Missed ones come back until you get them.</P>
       </Card>
       {data.steps.map((s: any) => {
         const fin = s.key === data.final_key;
@@ -693,7 +693,7 @@ export function TopicStepsScreen({ route, navigation }: any) {
         const sub = s.state === 'done' ? `Mastered · ${s.right} of your last ${s.of} right`
           : locked ? 'Opens when you master the step above'
           : !s.n ? 'No past questions on this step yet'
-          : s.tried && s.of ? `Last round: ${s.right} of ${s.of}. You need ${s.want}.`
+          : s.tried && s.of ? (s.of < s.need ? `You answered ${s.of} of ${s.need}, ${s.right} right. Finish a round: you need ${s.want} of ${s.need}.` : `Last round: ${s.right} of ${s.of} right. You need ${s.want}.`)
           : fin ? `${Math.min(10, s.n)} mixed questions from every step` : `${s.n} real past question${s.n === 1 ? '' : 's'} on this step`;
         return (
           <Pressable key={s.key} accessibilityRole="button" accessibilityLabel={`${fin ? '' : `Step ${s.num}: `}${s.title}. ${sub}`}
@@ -736,8 +736,8 @@ export function TopicStepScreen({ route, navigation }: any) {
   let h = s.html || (fin ? '<p>Questions from every step, mixed up, like in the real exam.</p>' : '');
   if (!s.n) h += '<p style="background:#f8fafc;color:#475569;border-radius:10px;padding:8px 12px">No past questions match this step yet. Read it, then go on to the next step.</p>';
   if (s.n && s.tried && s.of && s.state !== 'done')
-    h = `<p style="background:#fff7ed;color:#9a3412;border-radius:10px;padding:8px 12px">Last round: ${s.right} of ${s.of} right. You need ${s.want}. Read the step again, then try again.</p>` + h;
-  const count = Math.min(fin ? 10 : 5, s.n);
+    h = `<p style="background:#fff7ed;color:#9a3412;border-radius:10px;padding:8px 12px">${s.of < s.need ? `You answered ${s.of} of ${s.need}, ${s.right} right. You need ${s.want} of ${s.need}.` : `Last round: ${s.right} of ${s.of} right. You need ${s.want}.`} Read the step again, then try again.</p>` + h;
+  const count = s.need || Math.min(10, s.n);
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <WebDoc base={baseUrl} body={`<div class="passage" style="font-size:16px">${h}</div>`} />

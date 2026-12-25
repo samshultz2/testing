@@ -248,3 +248,56 @@ def test_any_subject_matches_questions_by_shared_words():
                             q(4, 'Which of these is a vertebrate?', 'frog', 'snail')])
     keys = [s['key'] for s in p['steps']]
     assert got == {1: keys[0], 2: keys[1], 3: keys[2]}
+
+
+def test_rounds_are_ten_questions_and_8_of_10_opens_the_next(app, four):
+    """A step with enough questions gets rounds of 10 and needs 8 of the last
+    10; a step with fewer gets all of them and needs 80% (rounded up). A step
+    mastered under the old 4-of-5 rule stays mastered."""
+    from models import SchoolSettings, Student
+    from utils import topic_steps as ts
+    assert (ts._want(10, 10, 8), ts._want(7, 10, 8), ts._want(5, 10, 8), ts._want(2, 10, 8), ts._want(1, 10, 8)) == (8, 6, 4, 2, 1)
+    c, sids, stid = four
+    sid = sids[2]
+    with app.app_context():
+        for i in range(10):
+            db.session.add(MockJAMBQuestion(subject_id=sid, question_text='Extra Q%d' % i, option_a='a', option_b='b',
+                                            option_c='c', option_d='d', correct_option='A', marks=1, exam_body='JAMB',
+                                            topic='T1', exam_year='2022'))
+        db.session.add(TopicNote(subject_id=sid, topic='T1', body=NOTE, status='published', source='staff'))
+        db.session.commit()
+        qids = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=sid, topic='T1').order_by(MockJAMBQuestion.id)]
+        assert len(qids) == 16
+        p = ts.parse(NOTE)
+        k1, k2 = p['steps'][0]['key'], p['steps'][1]['key']
+        for q in qids[:12]:
+            ts.set_step(sid, 'T1', q, k1)
+        for q in qids[12:]:
+            ts.set_step(sid, 'T1', q, k2)
+        st = db.session.get(Student, stid)
+        SchoolSettings.set(ts.SINCE_KEY, '0'); db.session.commit()       # every answer is under the new rule
+        assert len(ts.round_set(st, sid, 'T1', k1)) == 10
+        assert len(ts.round_set(st, sid, 'T1', k2)) == 4
+        i1, i2 = ts.step_info(st, sid, 'T1', k1), ts.step_info(st, sid, 'T1', k2)
+        assert (i1['need'], i1['want'], i2['need'], i2['want']) == (10, 8, 4, 4)
+
+        def answer(ids, right):
+            for n, q in enumerate(ids):
+                db.session.add(StudyAnswer(student_id=stid, question_id=q, subject_id=sid, is_correct=n < right, mode='practice'))
+            db.session.commit()
+
+        answer(qids[:5], 5)                                   # 5 of 5 isn't a full round any more
+        s1 = ts.progress(st, sid, 'T1')['steps'][0]
+        assert s1['state'] == 'open' and (s1['of'], s1['need'], s1['want']) == (5, 10, 8)
+        # ...but the same answers given before the change still count
+        from models import StudyAnswer as A
+        SchoolSettings.set(ts.SINCE_KEY, str(db.session.query(db.func.max(A.id)).scalar())); db.session.commit()
+        assert ts.progress(st, sid, 'T1')['steps'][0]['state'] == 'done'
+        SchoolSettings.set(ts.SINCE_KEY, '0'); db.session.commit()
+        answer(qids[5:12], 3)                                 # last 10: 3 of the new 7 + 3 of the old → 6 right
+        assert ts.progress(st, sid, 'T1')['steps'][0]['state'] == 'open'
+        answer(qids[:10], 8)                                  # a round of 10, 8 right
+        pr = ts.progress(st, sid, 'T1')
+        assert [s['state'] for s in pr['steps']] == ['done', 'open', 'locked']
+    steps = c.get('/exam/mock-jamb/study/%d/steps?topic=T1' % sid).get_data(as_text=True)
+    assert 'Get 8 of 10 right' in steps and 'Answer 4 real questions' in steps

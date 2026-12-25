@@ -24,9 +24,12 @@ import json
 import random
 import re
 
-MASTER_OF = 5          # look at the last 5 tries on a step's questions...
-MASTER_RIGHT = 4       # ...and want 4 of them right
-ROUND = 5              # questions in one round
+MASTER_OF = 10         # look at the last 10 tries on a step's questions...
+MASTER_RIGHT = 8       # ...and want 8 of them right (a step with fewer: 80%, rounded up)
+ROUND = 10             # questions in one round (all of them when a step has fewer)
+# Steps were 4 of the last 5 before; a step mastered that way stays mastered.
+OLD_OF, OLD_RIGHT = 5, 4
+SINCE_KEY = 'topic_steps_round10_after_answer'
 FINAL_OF, FINAL_RIGHT = 10, 8
 FINAL_KEY = 'all'
 FINAL_TITLE = 'Put it all together'
@@ -255,13 +258,47 @@ def _latest(student, qids):
     return [(a, bool(b)) for a, b in rows]
 
 
+def _latest_ids(student, qids):
+    """As _latest, with each answer's id: [(question_id, right, answer_id)]."""
+    from models import StudyAnswer
+    if not qids:
+        return []
+    rows = (StudyAnswer.query.with_entities(StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.id)
+            .filter(StudyAnswer.student_id == student.id, StudyAnswer.question_id.in_(list(qids)),
+                    StudyAnswer.mode != 'theory')
+            .order_by(StudyAnswer.id.desc()).limit(200).all())
+    return [(a, bool(b), c) for a, b, c in rows]
+
+
+def _changed_after():
+    """The last answer saved under the old 4-of-5 rule (fixed the first time
+    the new rule runs). Answers up to it can still have mastered a step."""
+    from models import db, SchoolSettings, StudyAnswer
+    try:
+        v = SchoolSettings.get(SINCE_KEY)
+        if v not in (None, ''):
+            return int(v)
+        top = db.session.query(db.func.max(StudyAnswer.id)).scalar() or 0
+        SchoolSettings.set(SINCE_KEY, str(top), 'string', 'Learn in steps moved to 8 of 10 after this answer')
+        db.session.commit()
+        return top
+    except Exception:
+        return 0
+
+
+def _want(need, of, right):
+    """How many of ``need`` must be right: ``right`` of a full round, else 80%."""
+    import math
+    return right if need >= of else max(1, math.ceil(need * right / of))
+
+
 def _verdict(tries, size, of, right):
     need = min(of, size)
     if size == 0:
         return {'done': True, 'right': 0, 'of': 0, 'tried': 0}
     last = tries[:need]
-    got = sum(1 for _q, ok in last if ok)
-    want = need if need < of else right
+    got = sum(1 for t in last if t[1])
+    want = _want(need, of, right)
     return {'done': len(last) >= need and got >= want, 'right': got, 'of': len(last), 'tried': len(tries),
             'need': need, 'want': want}
 
@@ -276,10 +313,14 @@ def progress(student, subject_id, topic, note=None):
         return None
     qs = pool(subject_id, topic)
     smap = step_map(subject_id, topic, parsed, qs)
-    out, open_seen = [], False
+    out, open_seen, cut = [], False, None
     for i, s in enumerate(parsed['steps']):
         ids = [q for q, k in smap.items() if k == s['key']]
-        v = _verdict(_latest(student, ids), len(ids), MASTER_OF, MASTER_RIGHT)
+        tries = _latest_ids(student, ids)
+        v = _verdict(tries, len(ids), MASTER_OF, MASTER_RIGHT)
+        if not v['done'] and ids and tries and tries[-1][2] <= (cut if cut is not None else (cut := _changed_after())):
+            if _verdict([t for t in tries if t[2] <= cut], len(ids), OLD_OF, OLD_RIGHT)['done']:
+                v['done'] = True                          # mastered under the old rule
         state = 'done' if v['done'] and ids else ('open' if not open_seen else 'locked')
         if not ids and not open_seen:
             state = 'read'                # nothing to answer: read it and go on
@@ -292,7 +333,7 @@ def progress(student, subject_id, topic, note=None):
     all_ids = list(smap)
     v = _verdict(_latest(student, all_ids), len(all_ids), FINAL_OF, FINAL_RIGHT)
     final = {'key': FINAL_KEY, 'title': FINAL_TITLE, 'n': len(all_ids), 'num': len(out) + 1,
-             'state': ('done' if v['done'] and all_ids else 'open' if not open_seen else 'locked'),
+             'state': ('locked' if open_seen else 'done' if v['done'] and all_ids else 'open'),
              'html': str(tn.render(parsed['review'])) if parsed['review'] else '',
              'right': v['right'], 'of': v['of'], 'tried': v['tried'], 'need': v.get('need', 0),
              'want': v.get('want', 0)}
@@ -342,9 +383,9 @@ def step_info(student, subject_id, topic, key):
     pr = progress(student, subject_id, topic)
     for s in (pr or {}).get('steps', []):
         if s['key'] == key:
-            need = min(FINAL_OF if key == FINAL_KEY else MASTER_OF, s['n'])
-            want = need if need < (FINAL_OF if key == FINAL_KEY else MASTER_OF) else (
-                FINAL_RIGHT if key == FINAL_KEY else MASTER_RIGHT)
+            of, right = (FINAL_OF, FINAL_RIGHT) if key == FINAL_KEY else (MASTER_OF, MASTER_RIGHT)
+            need = min(of, s['n'])
+            want = _want(need, of, right)
             label = s['title'] if key == FINAL_KEY else 'Step %d: %s' % (s['num'], s['title'])
             return {'key': key, 'label': label, 'title': s['title'], 'num': s['num'], 'html': s['html'],
                     'need': need, 'want': want, 'last': key == pr['steps'][-1]['key'],
