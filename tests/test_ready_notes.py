@@ -765,3 +765,52 @@ def test_history_notes_install_and_hist_syllabus_is_history(app):
                 db.session.delete(db.session.get(Subject, x))
             db.session.commit()
             ready_notes.reset()
+
+
+def test_every_crs_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import crs, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = [t['name'] for s in _j.load(open('data/jamb_syllabi/christian_religious_studies.json'))['sections']
+             for t in s['topics']]
+    notes = crs.topics()
+    assert len(coded) == 52 and set(notes) == set(crs.KEYWORDS) and set(notes) <= set(coded)
+    assert set(coded) - set(notes) == {'Corruption', 'Sexual Immorality'}
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith('## ') and easy, name
+        assert len(full.split()) > 600, name
+        assert 'Common traps' in full and 'Quick revision' in full, name
+        assert '$' not in body, name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        assert '<script' not in str(tn.render(body)), name
+    assert 'Huldah' in notes['Religious Reforms in Judah']
+    assert match('CRS', 'The Prophets') == 'Concern for Judah'
+    assert match('CRS', 'Pentecost') == 'The Holy Spirit and the Mission of the Church'
+    assert match('CRS', 'Writing skills') is None
+
+
+def test_crs_notes_install_for_crs_and_crk(app):
+    from utils import ready_notes, topic_notes as tn
+    with app.app_context():
+        s = Subject(name='CRK ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN Q ' + uuid.uuid4().hex[:6], option_a='a',
+                                        option_b='b', correct_option='A', marks=1, topic='The Prophets'))
+        db.session.commit()
+        sid = s.id
+        try:
+            assert ready_notes.module_for_subject(s).__name__.endswith('.crs')
+            assert ready_notes.module_for('Islamic Studies') is None
+            ready_notes.reset()
+            n = tn.note_for(sid, 'Concern for Judah')
+            assert n and n.source == 'ready' and n.status == 'published'
+            assert tn.note_for(sid, 'The Prophets').body == n.body
+        finally:
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()
+            ready_notes.reset()
