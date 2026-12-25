@@ -6506,5 +6506,298 @@
 "old": "multiplied by variable costs",
 "new": "multiplied by the output",
 "exact": true
+},
+{
+"fp": "a795b07b724ecd1c",
+"field": "question_text",
+"old": "of the tribe of Benjamin in Judah",
+"new": "of the tribe of Judah",
+"exact": true
+},
+{
+"fp": "4cc2cab2dbd6c3fc",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "0c9044626151e84d",
+"field": "option_b",
+"old": "untited",
+"new": "united",
+"exact": true
+},
+{
+"fp": "e1c251fe2024d0e7",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "837f95590b8675eb",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "e4469dc5696bed1f",
+"field": "option_c",
+"old": "be seen good things",
+"new": "see your good deeds and glorify God",
+"exact": true
+},
+{
+"fp": "ac3eb7acbe6906d8",
+"field": "option_b",
+"old": "warm others",
+"new": "warn others",
+"exact": true
+},
+{
+"fp": "03b076f6531bdea5",
+"field": "option_d",
+"old": "Noah",
+"new": "Jesus Christ",
+"exact": true
+},
+{
+"fp": "03b076f6531bdea5",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "2f5a24cd85ff67ee",
+"field": "question_text",
+"old": "According to the Galatians",
+"new": "According to James",
+"exact": true
+},
+{
+"fp": "8930f958f9bdf1ae",
+"field": "option_a",
+"old": "hid to pray to God",
+"new": "kept praying to God openly",
+"exact": true
+},
+{
+"fp": "97042cd76dc72613",
+"field": "option_c",
+"old": "born",
+"new": "horn",
+"exact": true
+},
+{
+"fp": "76f21658c18c8e07",
+"field": "question_text",
+"old": "for three days",
+"new": "for thirty days",
+"exact": true
+},
+{
+"fp": "2394d92b5553d58c",
+"field": "question_text",
+"old": "Shadrach were Meshach and Abednego",
+"new": "Shadrach, Meshach and Abednego",
+"exact": true
+},
+{
+"fp": "1415172a9ef271db",
+"field": "question_text",
+"old": "which group of people did Jesus specifically mention that we should love with all our hearts?",
+"new": "whom did Jesus say we should love with all our hearts?",
+"exact": true
+},
+{
+"fp": "1415172a9ef271db",
+"field": "option_c",
+"old": "Our enemies",
+"new": "God",
+"exact": true
+},
+{
+"fp": "088ce7031b6f7fae",
+"field": "question_text",
+"old": "Who gave this riddle?",
+"new": "This was the answer to the riddle set by",
+"exact": true
+},
+{
+"fp": "6d77c0262c37f660",
+"field": "question_text",
+"old": "Jesus condemns",
+"new": "James condemns",
+"exact": true
+},
+{
+"fp": "08dfb436ae66f5d9",
+"field": "option_c",
+"old": "Rehab",
+"new": "Rahab",
+"exact": true
+},
+{
+"fp": "6bcf50fd7fbe5880",
+"field": "correct_option",
+"old": "C",
+"new": "E"
+},
+{
+"fp": "590b76a37fd1e411",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "fe2222e83aba3bd0",
+"field": "question_text",
+"old": "This teachings of Paul",
+"new": "This teaching of Peter",
+"exact": true
+},
+{
+"fp": "0d9a5e51dbd8b53e",
+"field": "option_d",
+"old": "Bethsheba",
+"new": "Bethesda",
+"exact": true
+},
+{
+"fp": "8dbf9e092aa816ea",
+"field": "option_c",
+"old": "ohn 2",
+"new": "John 2",
+"exact": true
+},
+{
+"fp": "3ef60fdaf155b5e6",
+"field": "option_c",
+"old": "write",
+"new": "wine",
+"exact": true
+},
+{
+"fp": "e64926a59eddd279",
+"field": "option_d",
+"old": "Heard the voice but no one saw me",
+"new": "Heard the voice but saw no one",
+"exact": true
+},
+{
+"fp": "67b0612f3c022539",
+"field": "option_c",
+"old": "Peter in Joppa",
+"new": "Peter in Jerusalem",
+"exact": true
+},
+{
+"fp": "821273239fb8ed26",
+"field": "option_b",
+"old": "All the tribes of Judah would be taken away from him",
+"new": "All the tribes except Judah would be taken away from his son",
+"exact": true
+},
+{
+"fp": "ae8b66f8cb3440bf",
+"field": "option_c",
+"old": "She stole",
+"new": "He stole",
+"exact": true
+},
+{
+"fp": "ae8b66f8cb3440bf",
+"field": "option_d",
+"old": "She healed",
+"new": "He healed",
+"exact": true
+},
+{
+"fp": "e716d6a70c6a573a",
+"field": "option_c",
+"old": "conference",
+"new": "favour",
+"exact": true
+},
+{
+"fp": "2bb1d3a534282f9e",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "e159cf923543e187",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "4c8b56bf36284e6a",
+"field": "option_a",
+"old": "Passover day",
+"new": "first day of the week (Sunday)",
+"exact": true
+},
+{
+"fp": "5d0e032c049e0fad",
+"field": "question_text",
+"old": "I desire mercy, and sacrifice!",
+"new": "I desire mercy, and not sacrifice!",
+"exact": true
+},
+{
+"fp": "e3de0fea2f587745",
+"field": "question_text",
+"old": "According to Amos",
+"new": "According to Hosea",
+"exact": true
+},
+{
+"fp": "dcef64ce91ebf6c2",
+"field": "option_a",
+"old": "Near the Sea of Galilee",
+"new": "At Caesarea Philippi",
+"exact": true
+},
+{
+"fp": "30026133d6bd2906",
+"field": "question_text",
+"old": "According to Colossians",
+"new": "According to Peter",
+"exact": true
+},
+{
+"fp": "ef9f4b9d54d80d9f",
+"field": "question_text",
+"old": "Nathaniel",
+"new": "Nehemiah",
+"exact": true
+},
+{
+"fp": "a5eed28ce87e538b",
+"field": "option_d",
+"old": "Camel",
+"new": "Carmel",
+"exact": true
+},
+{
+"fp": "d30d9a72945f6aa5",
+"field": "question_text",
+"old": "mount camel",
+"new": "Mount Carmel",
+"exact": true
+},
+{
+"fp": "96cd915c301c8ea0",
+"field": "question_text",
+"old": "Mount Camel",
+"new": "Mount Carmel",
+"exact": true
+},
+{
+"fp": "7cb26732a877ecca",
+"field": "question_text",
+"old": "\"Father forgive them for they know not what they do\" was prayer said by",
+"new": "\"Lord, do not hold this sin against them\" was a prayer said at his death by",
+"exact": true
 }
 ]
