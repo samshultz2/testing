@@ -7072,5 +7072,1143 @@
 "field": "correct_option",
 "old": "C",
 "new": "B"
+},
+{
+"fp": "02c81e854b90bd7a",
+"field": "option_c",
+"old": "Jos Plateau",
+"new": "Kainji Dam",
+"exact": true
+},
+{
+"fp": "f1707b83889bde04",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "f1707b83889bde04",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "8b2b110f1612144c",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "8b2b110f1612144c",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "17e13cbaf8202f9a",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "e82fb178ef6bc53e",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "750ea3f32abed70f",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "fa985b78f11ad329",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "2b2bd70b51e22a2f",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "2b2bd70b51e22a2f",
+"field": "question_text",
+"old": "Zara town",
+"new": "Zaria town",
+"exact": true
+},
+{
+"fp": "2986bece26840941",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "f4dc19d6b20971d6",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "a78cd3e984d20ea0",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "ede4fe6d567ba288",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "55c91f23d516a49c",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "1ee3ac7e96a9befb",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "98c3a7116ebfa604",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "2316284991e8864e",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "334249e8ff3dc723",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "916fe987b173c990",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "714339a392bad0f1",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "f1e695bc901c5fd2",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "fc923db39262a717",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "487e2d993a658374",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "762f9fafa8f6cb4a",
+"field": "correct_option",
+"old": "C",
+"new": "E"
+},
+{
+"fp": "a24ed80ee0a94ed8",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "aa3f9c5184c0d976",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "e206bd45c59d0040",
+"field": "option_b",
+"old": "The Niger Basin",
+"new": "colonial ties",
+"exact": true
+},
+{
+"fp": "e206bd45c59d0040",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "4fe684ce155f762b",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "5b06e0ac1a11fbef",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "a1e16c7f7be519ca",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "5f9426e24111e12e",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "00541143a830ccbc",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "ffcad98c95ca37b4",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "3f8e592435db0b94",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "debf6b585e611318",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "907e840fdfb85f1c",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "7c8e87d8b748cd4f",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "0a80c1283144880f",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "94ab49d475e30413",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "380bb64e2ba1ebb5",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "7e4930860960d2c6",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "3c8a84d336a56be7",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "60b0e72cee1e72c3",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "f685818488fca43c",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "817c292b4a69ee55",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "592426f8ef2a0b29",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "d2509978dc60fabf",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "532e72c8ca3566b7",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "21e1474fe89c92b5",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "550a39a3933fcfcc",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "7f5caff1d17f4a72",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "59d457cd729d7fd8",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "284533ee1930ebd1",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "b2ca533f3309b82d",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "9002c77542fd5a5b",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "8dc1b493b6bcd83d",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "a677be24be6c22d5",
+"field": "option_a",
+"old": "725km",
+"new": "725m",
+"exact": true
+},
+{
+"fp": "a677be24be6c22d5",
+"field": "option_b",
+"old": "715km",
+"new": "715m",
+"exact": true
+},
+{
+"fp": "a677be24be6c22d5",
+"field": "option_c",
+"old": "710km",
+"new": "710m",
+"exact": true
+},
+{
+"fp": "a677be24be6c22d5",
+"field": "option_d",
+"old": "695km",
+"new": "695m",
+"exact": true
+},
+{
+"fp": "8cb292ed8d846019",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "e354bad777d6dd47",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "a4c6fcf2ea265502",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "e4d26550675e925d",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "49753d63f1cd826e",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "57e88637f40b4485",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "693a9ce2921ce457",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "ec1cbed69f116279",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "4bbfb6f3f8c90daa",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "aaeb30bdfeb07474",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "4a63b133ffbebb35",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "231cbe306de34435",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "7650ab492c800718",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "f097e6ba6e535e74",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "9c74c8e7866c4794",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "86fdb09782e5e2cd",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "a317204fc80d774b",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "29c76044a83c633a",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "4293c7494722cb40",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "6845ed09b90b2095",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "316626b025c8db41",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "bdb3b1ec56bcfde6",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "d900fb987c6aec74",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "c961e2ebb58195c5",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "650a2e8c49e52eb7",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "24f95260fe8ece8d",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "16af68a1e20d65f0",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "8dc2c036aa47b25d",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "847304f98c93fe3e",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "ce4c09a245b3889c",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "8aa31c6ee850930e",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "87042d2c0bfbafff",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "23efed0e40e7af3d",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "3bd87bca8c64a8d0",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "2fe2464f20a2af7f",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "51cd09f9ce0d0fbf",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "59b1f18c61917da8",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "b46b04f340dfd50e",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "60a4eec21daafcef",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "f86b4f2e133842fc",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "f2f68efa7c42bece",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "3556e1b6ac90eee5",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "25403cc7e5891649",
+"field": "correct_option",
+"old": "A",
+"new": "E"
+},
+{
+"fp": "e936eb2ec40a43c5",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "e1dfa5aa36e7b6d8",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "3e1574c2d4771431",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "4e79df554d7374f8",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "1a62e4c456184418",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "00267c3cb4cea7c7",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "513c2161a93ca1d4",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "f61c1e51fd6ba21f",
+"field": "correct_option",
+"old": "B",
+"new": "E"
+},
+{
+"fp": "d36d564812b31f11",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "efb48932fe2672ae",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "842acd3cd02709b0",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "68d365f8800d80f8",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "3eb08f9b32be2088",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "bc9d935d7d80ef15",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "45b9ff35ca506a33",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "f60ce6bf4f2b7615",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "61b3552190878853",
+"field": "option_b",
+"old": "6.760km",
+"new": "12,760km",
+"exact": true
+},
+{
+"fp": "09398a3d5d22dcab",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "9ad10a2e21208136",
+"field": "option_a",
+"old": "Gerald",
+"new": "geoid",
+"exact": true
+},
+{
+"fp": "9ad10a2e21208136",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "496e78b560f2e40e",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "be367a1a2e0ea7b3",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "a91a79c5eb35f2fa",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "9c5ea95bba3caeec",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "64dd6dc43ec0af98",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "fc33be1bed2c0fcb",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "c76d84ef46d88945",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "793261bb5d420c5d",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "7abb6b04b7c6c7e9",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "9a20990b7fd1b713",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "b2e02be9b7ac1716",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "9286857098a2679f",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "476ff6e18e3f78cd",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "0c3e8ed4dedc73fa",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "c78d36649ed9536f",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "deb9f6954cfb4936",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "c55f8d57f55eb225",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "0b3d6b38f4faada5",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "e236abfb920e2c95",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "c0f97be1d367acfa",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "1dcc1a572cafedec",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "87426c6f48f90360",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "211ed719d2efbc83",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "57a0d5108ebddb15",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "09175673f58d2a28",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "92b55256de96df42",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "7dc02d7ff69f1f59",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "94fe1c6d6f8758e9",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "5c32a82cd8c03310",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "d811ba3ea54d522c",
+"field": "option_c",
+"old": "badama",
+"new": "Bandama",
+"exact": true
+},
+{
+"fp": "2d0c209fbd6c55de",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "d8f3354d4bea60cb",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "d791feb6b638925e",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "e187397eb03af6c3",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "43a0c6ac7f6e5f8e",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "759fcfbf969a9654",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "d864d8f873002b70",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "19b3394e67f0022f",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "2e8cb6fd55f7dccd",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "2aa79808683bd41c",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "6e7560df7445ae18",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "4cfe85bcd639bb56",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "321ec934966a7daa",
+"field": "correct_option",
+"old": "A",
+"new": "E"
+},
+{
+"fp": "644a21fb196ddc5c",
+"field": "correct_option",
+"old": "D",
+"new": "E"
+},
+{
+"fp": "531a6187ab4929f5",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "7a4ee3e72752f6c9",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "aed139b9979b9ecb",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "b5c8e2688c293db6",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "7d6b91a06b792ba2",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "ab8691ed416efcb3",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "1f0b644bdd1bf64b",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "df73a0b7afba56fe",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "7071ad6dc14c6618",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "567973fa4418cd22",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "725716a725c34959",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "5a7348e9efba226c",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "71cee45d1960409b",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "12dae82bb5ee2777",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "921ab634ea7768bf",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "7c692529d5b51e99",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "1e293e3333b9fe9a",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "2811e764776fc096",
+"field": "correct_option",
+"old": "A",
+"new": "D"
 }
 ]
