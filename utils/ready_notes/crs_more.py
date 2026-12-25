@@ -294,3 +294,214 @@ MORE['Concern for Judah']['More facts from past questions'] += r"""
 - **Nehemiah's work**: he was **cupbearer** to King **Artaxerxes**, who favoured him after Nehemiah's **prayer**. He first **inspected the damaged walls by night**. **Sanballat** mocked "**What are these feeble Jews doing?**" and **Tobiah** said a **fox** going up would break the wall — to **ridicule** them; the plot against the work was by **Sanballat, Tobiah and the Arabs**.
 - **Revelation** was written by **John on the island of Patmos**; **144,000** from the tribes of Israel were sealed. A **centurion** commanded **100 soldiers**.
 """
+
+MORE['Obedience and Disobedience'] = {
+    'More facts from past questions': r"""
+- **Eden**: Adam named his wife **Eve** because she was **the mother of all living**.
+- **Abraham**, "**father of the faithful**", was tested to sacrifice Isaac on **Mount Moriah**; **an angel** stopped him.
+- **Egypt**: the midwives **Shiphrah and Puah** feared God and were rewarded with **families**. Pharaoh said "**Who is the LORD?**", then made Israel **gather their own straw**; he kept them for their **cheap labour**. After the **hail** he said "**I have sinned this time; the LORD is in the right**".
+- **Wilderness**: God sent **manna** to test whether they would **walk in His law**; manna kept till morning **bred worms and stank**. At **Massah and Meribah** they **found fault with God**; their murmuring showed **lack of faith**. In the **wilderness of Zin** God told Moses to **speak to the rock**, but Moses said "**Hear now, you rebels**" and **struck it twice**; so he would **not bring Israel into the land** (he did not honour God as holy).
+- **Golden calf**: the people thought **Moses had delayed** on the mountain; Aaron made it from their **gold earrings**; Joshua heard noise and Moses said it was **the sound of singing** — Israel's **apostasy**. God called them **stiff-necked**, sent a **plague**, and later Moses cut **two new tablets** at the **renewal of the covenant**. Worship of the calf showed **lack of faith**. **Jeroboam** later said of his calves "**Behold your gods, O Israel**".
+- **Spies' bad report**: the people cried "our wives and little ones will become a prey" — **unfaithfulness** — and wanted to **stone Joshua and Caleb**.
+- **Achan** took devoted things, so Israel lost at **Ai**. In the days of the judges Israel **served the Baals**, and God raised **Jabin** against them. Offering children to **Molech** is an **abomination**.
+- **Saul**: at Gibeah he met a band of **ecstatic prophets**. He swore "**Cursed be the man who eats before evening**" in the war with the **Philistines**. In the holy war against **Amalek** (God ordered **total destruction**) he told the **Kenites** to leave because they had **shown kindness to Israel**, but he **did not destroy everything** and **set up a monument for himself**. Samuel: "**Though you are little in your own eyes, are you not head of the tribes?**" The story teaches the **consequences of disobedience**. The LORD's spirit left him and an **evil spirit** troubled him. On **Mount Gilboa** his sons **Jonathan, Abinadab and Malchishua** died; Saul **fell on his own sword** to avoid **Philistine mockery**, and his armour-bearer died with him (**loyalty**). The men of **Jabesh-gilead** gave him a **proper burial**. **Ishbosheth** reigned after him.
+- **David**: **Uzzah** touched the ark and died. He told Uriah to **go home and wash his feet** to **hide his adultery**; Uriah refused because **the ark and the army were in the field** (it would be disloyal). When Uriah died, David sent **encouraging words to Joab**. God's first punishment: **Bathsheba's child died**. At Ziklag, seeking God, he won **victory and spoils**.
+- **Solomon** followed **other gods**, so God promised to **tear away part of the kingdom**.
+- **Naaman's** anger at Elisha's instruction showed **pride**.
+- **Proverbs**: a son who listens to his father gains **insight**. The only commandment with a promise is to **honour parents**.
+- Israel was punished mainly for **persistent idolatry and covenant unfaithfulness**.
+""",
+}
+
+MORE['Opposition to the Gospel Message'] = {
+    'More facts from past questions': r"""
+- **Jerusalem**: Peter and John's miracle and preaching led to arrest, yet about **5,000** believed. **Stephen** said "the Most High does not dwell in houses made with hands" — God is **everywhere**. Persecution after Stephen **scattered the believers, who preached everywhere**; **Philip** took the gospel to **Samaria**.
+- **Herod Agrippa** killed **James** and arrested **Peter** to **please the Jews**. The angel said "**Dress yourself and put on your sandals**", and Peter was freed; when **Rhoda** said Peter was at the door, they said "**You are mad**".
+- **Paul before conversion** was zealous for his fathers' traditions and persecuted the church **to destroy it**; so he felt **unfit to be called an apostle**. In **Damascus** the disciples let him down **in a basket through the wall**.
+- **First journey**: Paul struck **Bar-Jesus (Elymas)** blind for trying to turn the **proconsul** from the faith. At **Lystra** Jews from **Antioch and Iconium** stoned him.
+- **Philippi**: Paul and Silas were **beaten with rods** and jailed after Paul **freed the slave girl**; later Paul protested, "they have beaten us publicly, uncondemned, **men who are Roman citizens**".
+- **Thessalonica**: "**These men who have turned the world upside down have come here also, and Jason has received them**".
+- **Ephesus**: **Demetrius** the silversmith stirred the riot; when **Alexander**, a Jew, tried to speak, they shouted "**Great is Artemis of the Ephesians**" for two hours; **Gaius and Aristarchus**, Macedonians, were seized.
+- **Last journey**: Paul said he was ready **to die at Jerusalem**; he lodged with **Mnason**. The tribune was about to **scourge** him but stopped on learning he was a **Roman citizen**. Before the council Paul raised **the resurrection**, dividing **Pharisees** (who then supported him) and **Sadducees**. **Festus**: "**You have appealed to Caesar; to Caesar you shall go**". At **Myra** the centurion found a ship for Italy; at the shipwreck the centurion stopped the soldiers killing the prisoners **to save Paul**.
+- The **Pharisees** were especially hostile to Jesus in Matthew.
+""",
+}
+
+MORE['Parental Responsibility'] = {
+    'More facts from past questions': r"""
+- **Hannah**: Elkanah went to **Shiloh yearly** and gave Hannah a **double portion** because **he loved her**; **Peninnah provoked her**. She vowed that **no razor would touch** her son's head; she became the **mother of Samuel**.
+- **Eli's sons Hophni and Phinehas** were **sons of Belial (worthless)**: they **treated the LORD's offering with contempt** (demanding raw meat), lay with the women at the tent, and **ignored their father**. They were **blasphemous and unrestrained**; Eli **did not restrain them**, so God judged his house. Eli **fell and died** when he heard **the ark was captured**; his grandson was named **Ichabod** ("the glory has departed").
+- In those days **the word of the LORD was rare**; at his first call Samuel was **inexperienced** and ran to Eli. Samuel judged Israel on a **yearly circuit**. His sons **took bribes and perverted justice**, leading to **Israel's demand for a king**, and Samuel did nothing to stop them.
+- **David**: he did nothing when **Amnon** wronged **Tamar** (lack of control), which began **the struggles for the throne**. When Absalom rebelled, David **fled** and feared the counsel of **Ahithophel**; "**Deal gently for my sake with the young man Absalom**" showed his **indulgent love**. Dying, he charged Solomon to keep God's laws **so he would prosper and the dynasty last**.
+- **Asa**: a godly king who **removed idols and the male cult prostitutes** and deposed his grandmother **Maacah**; but **the high places were not removed**.
+""",
+}
+
+MORE['Punishment and Hope'] = {
+    'More facts from past questions': r"""
+- **Joel** stressed **the day of the LORD**; **Amos** is called a **prophet of doom**.
+- Israel (north) fell for **rejecting the law of Moses**; the exile came because of **disobedience and social injustice**.
+- **Jeremiah**: the **boiling pot** facing from the north meant **invasion from the north**; Israel went into exile for **faithlessness**. God promised **shepherds after His heart who would feed them with knowledge and understanding**; nations would bless themselves in God **if Israel swore in truth, justice and uprightness**; His word in Jeremiah's mouth would be a **fire** to consume the people; Nebuchadnezzar's rule over nations was **part of God's purpose**.
+- **Ezekiel**: "**Son of man, can these bones live?**" — showing God's **power** to restore; the wicked must **turn from his sins** to live.
+- **Isaiah**: cities would **lie waste without inhabitants** before healing; "**Come now, let us reason together… though your sins are like scarlet, they shall be as white as snow**" — **no sinner is beyond redemption**. **Hezekiah** sent to Isaiah when **Assyria** threatened.
+""",
+}
+
+MORE['Religious Reforms in Judah'] = {
+    'More facts from past questions': r"""
+- **Josiah** became king at **eight** and reigned **thirty-one years**. The temple workers were **not asked to account for the money because they dealt honestly**. When he heard the book of the law he **tore his clothes** (grief and repentance). He first removed the **Baal and Asherah** worship, **broke down Jeroboam's altar at Bethel**, carried the ashes of Baal's vessels **to Bethel to defile it**, and **revived the Passover**.
+- **Jehoshaphat** followed his father Asa's ways.
+- **After the exile**: **Ezra**, a scribe skilled in **the law of Moses**, came to **study and teach God's statutes**. Zerubbabel told the people of the land "**You have nothing to do with us in building a house to our God**", which led to opposition and **delay** in building the temple. At its dedication they offered **twelve he-goats, one for each tribe**, as a sin offering.
+""",
+}
+
+MORE['Resurrection, Appearances and Ascension of Jesus'] = {
+    'More facts from past questions': r"""
+- The chief priests **bribed the soldiers** to say "**His disciples came by night and stole him while we were asleep**" — to **deny the resurrection**.
+- Mary Magdalene: "**They have taken away my Lord**" — her **deep love** for Jesus.
+- The resurrection shows Christ's **victory over death**, that He is **alive today**, and gives **assurance of eternal life**; Paul lists appearances to Peter, the twelve, 500 brethren, James, all the apostles and himself (not Pilate); our **hope of salvation rests on it**.
+- Before ascending He told them to **wait in Jerusalem** for the Spirit, to be **prepared**; they asked "**Will you now restore the kingdom to Israel?**" — still expecting a **political messiah**. Afterwards they devoted themselves to **prayer**, and **Matthias** replaced Judas.
+- **Luke** wrote the Gospel and **Acts**, both for **Theophilus**. The **synoptic gospels** are **Matthew, Mark and Luke**.
+""",
+}
+
+MORE['Sermon on the Mount'] = {
+    'More facts from past questions': r"""
+- Those who **hunger and thirst for righteousness shall be filled (satisfied)**. "**Poor in spirit**" means humble people who depend on God (often poor in goods but rich in faith).
+- **Salt of the earth**: let the gospel **show in your life**.
+- "**Judge not**" is a warning against **hypocrisy**; the Pharisees were condemned for **hypocrisy** — they **did not practise what they preached**.
+- **Make friends quickly with your accuser**. The Lord's Prayer includes **forgiveness**.
+- Luke's **Sermon on the Plain** ends with the **two builders** — **hear and obey** the word.
+""",
+}
+
+MORE['Social Justice, True Religion and Divine Love'] = {
+    'More facts from past questions': r"""
+- **Amos** was a **herdsman and dresser of sycamore trees (farmer)** from Tekoa. In his day the rich **bought any verdict** they wanted and **sold the needy for a pair of shoes** (dishonouring the poor). After **blight and mildew** Israel **still did not return**. He mockingly invited them to **Bethel and Gilgal to transgress**. God hated their feasts and songs because they were **unjust**; "**Let justice roll down like waters, and righteousness like an ever-flowing stream**" — the society was **oppressive**. The **day of the LORD** would be **darkness, doom and punishment**. God would send a **famine of hearing the word of the LORD**. **Amaziah**, priest of Bethel, accused Amos of **conspiracy**. True religion: **justice and righteousness**. (Pursuing a brother with the sword was **Edom's** sin.)
+- **Hosea** prophesied under **Uzziah, Jotham, Ahaz and Hezekiah**. His son **Jezreel** meant **punishment on Jehu's house**; God would not pity the children because **their mother played the harlot** — harlotry = **idolatry**. Israel's love is "**like a morning cloud, like the dew that goes away early**". They would **play the harlot but not multiply**, and dwell many days **without king, sacrifice, pillar, ephod or teraphim**. "**Take away all iniquity**" (idolatry). Returning, they would **dwell beneath His shadow**; God would **abolish the bow and sword**. His marriage shows God's will to **redeem unfaithful Israel**.
+- **Isaiah**: true religion is **defending the oppressed and helping the needy**. **James**: pure religion is **care for the needy and a pure life**.
+""",
+}
+
+MORE['Spiritual Gifts'] = {
+    'More facts from past questions': r"""
+- **Romans 12**: he who contributes, **in liberality**; he who does acts of mercy, **with cheerfulness**.
+- **2 Corinthians 5**: God reconciled us through Christ and gave us the **ministry of reconciliation**.
+- **1 Peter 4**: "**As each has received a gift, employ it for one another, as good stewards**" — with **hospitality** without grumbling.
+""",
+}
+
+MORE['The Baptism and Temptation of Jesus'] = {
+    'More facts from past questions': r"""
+- Jesus came from **Nazareth** to be baptised (Mark). In Matthew, John at first refused: "**I need to be baptised by you**".
+- In the temptation where Satan offered **all the kingdoms of the world**, the aim was to turn Him to **worldly power and possessions**.
+""",
+}
+
+MORE['The Birth and Early Life of Jesus'] = {
+    'More facts from past questions': r"""
+- **Zechariah** doubted Gabriel and was struck **mute**; the angel said **his prayer had been heard**, and many would rejoice at John's birth.
+- **Joseph** obeyed the angel; in the **second dream** he was told to **flee to Egypt**. The gift of **gold** showed Jesus' **kingship**.
+- **Corban** ("**given to God**"): Jesus condemned it because it let people **avoid their duty to their parents**. The **Sadducees** denied the resurrection; Paul said without it **our faith is in vain**.
+""",
+}
+
+MORE['The Covenant'] = {
+    'More facts from past questions': r"""
+- **Noah** was **600 years old** when the flood came.
+- **Abram** built an **altar at Shechem**; God promised the land to his **descendants (the Hebrews)**. **Rebekah** was told "**two nations are in your womb**" (**Israel and Edom**).
+- The **Passover**: anything left until morning was to be **burned**.
+- **Solomon** at the temple dedication recalled God's promise that **David's line would always sit on the throne**.
+- **Jeremiah's new covenant**: no one will need to **teach his neighbour to know the LORD**, for all will know Him.
+- **Hebrews 11**: the heroes of faith did not receive the promise — **Christ** — in their lifetime.
+""",
+}
+
+MORE['The Holy Spirit and the Mission of the Church'] = {
+    'More facts from past questions': r"""
+- At **Pentecost**, when Peter said God had made the crucified Jesus **Lord and Christ**, the Jews were **cut to the heart** and asked "**What shall we do?**"; the **3,000** converts devoted themselves to the apostles' teaching, fellowship, **the breaking of bread and the prayers**, and **shared their possessions**.
+- The Spirit told **Philip** "**Go up and join this chariot**". Peter at **Lydda** healed Aeneas, and **all of Lydda and Sharon turned to the Lord**. **Acts** does not contain the story of Jesus' birth.
+""",
+}
+
+MORE['The Law and Grace'] = {
+    'More facts from past questions': r"""
+- Paul: **keeping the law alone does not guarantee salvation**; it is by grace through faith.
+- **Galatians 4**: an heir who is a child is **under guardians and trustees** until the time set — so we were under the law until Christ.
+""",
+}
+
+MORE['The Parables'] = {
+    'More facts from past questions': r"""
+- **Good Samaritan**: the priest and Levite passed by, fearing the man would **defile them**; the lesson is **love and help to anyone in need** — neighbourliness is **love and concern**.
+- **Unmerciful servant** was **jailed** until he paid.
+- **Mustard seed**: the **smallest** seed becomes the greatest shrub.
+- **Lost sheep**: the shepherd's **love**. **Rich man and Lazarus**: the ungodly face **torment**, not happiness. **Friend at midnight**: we must **ask** to receive.
+""",
+}
+
+MORE['The Second Coming of Christ'] = {
+    'More facts from past questions': r"""
+- Wait for the Lord's coming in **vigilance (watchfulness)**, wearing the **breastplate of faith and love**.
+""",
+}
+
+MORE['The Sovereignty of God'] = {
+    'More facts from past questions': r"""
+- God created by His **command, "Let there be"**; His sovereignty is seen in **creating and controlling the universe**, and in salvation by **grace and mercy**. Isaiah likens Him to a **potter** with clay; Amos says the land will **rise and sink like the Nile**. At Athens Paul called the "Unknown God" **Creator of all**.
+- The Philistines found **Dagon fallen and broken** before the ark.
+- At the temple dedication Solomon said the LORD would **dwell in thick darkness**.
+- **Pentateuch facts**: **Balaam's donkey** spoke; **Melchizedek** has no recorded parents, beginning or end; the **first four commandments** concern **duties to God**; Ruth's mother-in-law was **Naomi**.
+""",
+}
+
+MORE['The Supremacy of God'] = {
+    'More facts from past questions': r"""
+- Tension in Ahab's day came from **Jezebel bringing in Baal worship**. Elijah said Ahab troubled Israel by **forsaking the LORD**. **Obadiah** **hid a hundred prophets in caves and fed them**. On **Mount Carmel** Elijah asked "**How long will you go limping between two opinions?**" — the people **said nothing**; the contest showed **God's power over Baal**; **fire fell** on his sacrifice; afterwards he prayed and **rain** came.
+- **Micaiah** was the prophet whose word Ahab and Jehoshaphat ignored.
+- **Naaman** confessed Israel's God and took **two mules' load of earth**, believing God was worshipped on **Israel's soil**. Elisha wept before **Hazael** because he would be **cruel to Israel**.
+- **Hezekiah** prayed "**Incline your ear, O LORD… hear the words of Sennacherib, who mocks the living God**".
+""",
+}
+
+MORE['The Transfiguration'] = {
+    'More facts from past questions': r"""
+- In Luke, Moses and Elijah spoke of His **departure (exodus)** at Jerusalem. Peter said "**It is well that we are here; let us make three booths**".
+""",
+}
+
+MORE['The Trials and Death of Jesus'] = {
+    'More facts from past questions': r"""
+- At the arrest Jesus gave Himself up so that **the scriptures would be fulfilled**.
+- When bystanders said Peter's accent was **Galilean**, he **cursed and swore**; after the cock crowed he **wept bitterly in shame**.
+- The high priest **tore his robes**, saying Jesus had **blasphemed**. **Pilate's wife** warned him to have **nothing to do with that righteous man** after a dream. **Herod** was glad to see Jesus, hoping to **see a sign**.
+- The soldiers shared His clothes, which by **custom belonged to the executioners**.
+- On the cross Jesus prayed "**Father, forgive them, for they know not what they do**". At His death the veil tore, the earth shook and tombs opened — **no voice from heaven** spoke.
+""",
+}
+
+MORE['The Triumphal Entry and the Cleansing of the Temple'] = {
+    'More facts from past questions': r"""
+- "**Hosanna to the Son of David! … Hosanna in the highest!**" is **Matthew's** account.
+""",
+}
+
+MORE['Christian Living in the Community']['More facts from past questions'] += r"""
+- **Philemon** is the epistle written to **an individual**. "**Death is swallowed up in victory**" is in **1 Corinthians 15**. Peter calls himself **a witness of Christ's sufferings** when addressing elders.
+- **James 1**: when trials come, meet them with **joy and steadfastness**.
+"""
+
+MORE['Concern for Judah']['More facts from past questions'] += r"""
+- **Divided kingdom**: **Jeroboam** was the first king of the north; **Omri** built **Samaria**; **Pekahiah** was killed by his successor (Pekah) without having killed his predecessor; **Shalmaneser** of Assyria besieged Samaria. **Jehoshaphat** of Judah made **peace with Israel**. **Cyrus** of Persia let the Jews return to rebuild the temple.
+- Nehemiah prayed for **mercy in the sight of the king**; when the enemies mocked, he asked God to **turn their taunts back on them**; the Jews said "**Let us rise up and build**".
+"""
+
+MORE['The Sovereignty of God']['More facts from past questions'] += r"""
+- Genesis 36 lists **eleven chiefs (dukes) of Edom**. In "**Behold**, I am coming soon" (Revelation), "behold" means **pay attention**.
+"""
+MORE['The Birth and Early Life of Jesus']['More facts from past questions'] += r"""
+- The wise men's **gold** pointed to His **royal status**, **frankincense** to His divinity and **myrrh** to His death. Joseph **knew her not** until the birth because he **obeyed the angel's instruction**.
+"""
+MORE['The Parables']['More facts from past questions'] += r"""
+- The mustard seed is the **least** of all seeds.
+"""

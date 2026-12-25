@@ -6,7 +6,7 @@ from utils.ready_notes import (crs_epistles, crs_epistles2, crs_epistles3, crs_e
                                crs_gospels2, crs_ot1, crs_ot2)
 from utils.ready_notes.compose import compose
 
-VERSION = '1'
+VERSION = '2'
 
 _PARTS = {}
 for _m in (crs_ot1, crs_ot2, crs_gospels, crs_gospels2, crs_epistles, crs_epistles2, crs_epistles3,

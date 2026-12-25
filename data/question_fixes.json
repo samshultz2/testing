@@ -6799,5 +6799,89 @@
 "old": "\"Father forgive them for they know not what they do\" was prayer said by",
 "new": "\"Lord, do not hold this sin against them\" was a prayer said at his death by",
 "exact": true
+},
+{
+"fp": "6bcf50fd7fbe5880",
+"field": "option_c",
+"old": "observing one's face in the mirror in readiness for good works",
+"new": "being doers of the word and not hearers only",
+"exact": true
+},
+{
+"fp": "5c25dccc29837532",
+"field": "option_c",
+"old": "Hanai, a captive in Babylon",
+"new": "Hanani, while Nehemiah was in Susa",
+"exact": true
+},
+{
+"fp": "ebc3304f139d7954",
+"field": "option_c",
+"old": "Greek who favoured Jewish religion",
+"new": "Gentile (Roman) who favoured the Jewish religion",
+"exact": true
+},
+{
+"fp": "ae8b66f8cb3440bf",
+"field": "option_d",
+"old": "She healed a possessed girl",
+"new": "He healed a possessed girl",
+"exact": true
+},
+{
+"fp": "ae8b66f8cb3440bf",
+"field": "option_c",
+"old": "She stole from the temple",
+"new": "He stole from the temple",
+"exact": true
+},
+{
+"fp": "029dec039f3d9ca5",
+"field": "option_c",
+"old": "Generously",
+"new": "Cheerfulness",
+"exact": true
+},
+{
+"fp": "cdcab47124f83d69",
+"field": "question_text",
+"old": "Which was NOT a complaint of the people when Nehemiah was rebuilding Jerusalem?",
+"new": "Which was NOT one of the complaints about debt and hunger that the people brought to Nehemiah (Nehemiah 5)?",
+"exact": true
+},
+{
+"fp": "ff2bc43af8dba85c",
+"field": "question_text",
+"old": "the rebuilding of the temple by Nehemiah",
+"new": "the rebuilding of the walls of Jerusalem by Nehemiah",
+"exact": true
+},
+{
+"fp": "e716d6a70c6a573a",
+"field": "option_c",
+"old": "win the conference of the Jews",
+"new": "win the confidence of the Jews",
+"exact": true
+},
+{
+"fp": "8670db88b9b93664",
+"field": "question_text",
+"old": "The miracles of James and peter",
+"new": "The miracles of Peter and John",
+"exact": true
+},
+{
+"fp": "e6f62b9c8099e9c0",
+"field": "question_text",
+"old": "Who was the prophet responsible for the re-building of the Temple during the exile",
+"new": "Which of these men helped restore worship at the Temple in Jerusalem after the exile",
+"exact": true
+},
+{
+"fp": "638a3c63f2eabea2",
+"field": "option_b",
+"old": "one of the act apostles was written",
+"new": "the man for whom the Acts of the Apostles was written",
+"exact": true
 }
 ]
