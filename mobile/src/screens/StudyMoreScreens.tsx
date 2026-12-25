@@ -694,7 +694,7 @@ export function TopicStepsScreen({ route, navigation }: any) {
           : locked ? 'Opens when you master the step above'
           : !s.n ? 'No past questions on this step yet'
           : s.tried && s.of ? (s.of < s.need ? `You answered ${s.of} of ${s.need}, ${s.right} right. Finish a round: you need ${s.want} of ${s.need}.` : `Last round: ${s.right} of ${s.of} right. You need ${s.want}.`)
-          : fin ? `${Math.min(10, s.n)} mixed questions from every step` : `${s.n} real past question${s.n === 1 ? '' : 's'} on this step`;
+          : fin ? `${s.need || Math.min(20, s.n)} mixed questions from every step` : `${s.n} real past question${s.n === 1 ? '' : 's'} on this step`;
         return (
           <Pressable key={s.key} accessibilityRole="button" accessibilityLabel={`${fin ? '' : `Step ${s.num}: `}${s.title}. ${sub}`}
             onPress={() => locked ? (s.n ? confirm('Test out of this step?', 'Answer its questions now. Get most of them right and it counts as mastered.', 'Test me').then((ok) => ok && test(s)) : null) : open(s)}

@@ -301,3 +301,40 @@ def test_rounds_are_ten_questions_and_8_of_10_opens_the_next(app, four):
         assert [s['state'] for s in pr['steps']] == ['done', 'open', 'locked']
     steps = c.get('/exam/mock-jamb/study/%d/steps?topic=T1' % sid).get_data(as_text=True)
     assert 'Get 8 of 10 right' in steps and 'Answer 4 real questions' in steps
+
+
+def test_put_it_all_together_is_20_questions(app, four):
+    from models import SchoolSettings, Student, StudyAnswer as A
+    from utils import topic_steps as ts
+    c, sids, stid = four
+    sid = sids[3]
+    with app.app_context():
+        for i in range(20):
+            db.session.add(MockJAMBQuestion(subject_id=sid, question_text='Mix Q%d' % i, option_a='a', option_b='b',
+                                            option_c='c', option_d='d', correct_option='A', marks=1, exam_body='JAMB',
+                                            topic='T1', exam_year='2023'))
+        db.session.add(TopicNote(subject_id=sid, topic='T1', body=NOTE, status='published', source='staff'))
+        db.session.commit()
+        qids = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=sid, topic='T1').order_by(MockJAMBQuestion.id)]
+        p = ts.parse(NOTE)
+        k1, k2 = p['steps'][0]['key'], p['steps'][1]['key']
+        for n, q in enumerate(qids):
+            ts.set_step(sid, 'T1', q, k1 if n % 2 else k2)
+        st = db.session.get(Student, stid)
+        SchoolSettings.set(ts.SINCE_KEY, '0'); db.session.commit()
+        assert len(ts.round_set(st, sid, 'T1', ts.FINAL_KEY)) == 20
+        info = ts.step_info(st, sid, 'T1', ts.FINAL_KEY)
+        assert (info['need'], info['want']) == (20, 16)
+
+        def answer(ids, right):
+            for n, q in enumerate(ids):
+                db.session.add(A(student_id=stid, question_id=q, subject_id=sid, is_correct=n < right, mode='practice'))
+            db.session.commit()
+
+        ok = lambda right: ts._verdict([(q, n < right, n) for n, q in enumerate(qids)], len(qids), ts.FINAL_OF, ts.FINAL_RIGHT)['done']
+        assert ok(16) and not ok(15)                                  # 16 of the last 20
+        assert not ts._verdict([(q, True, 0) for q in qids[:10]], len(qids), ts.FINAL_OF, ts.FINAL_RIGHT)['done']
+        answer(qids[1::2][:10], 10); answer(qids[0::2][:10], 10)      # both steps mastered, 20 right
+        assert ts.progress(st, sid, 'T1')['steps'][-1]['state'] == 'done'
+    page = c.get('/exam/mock-jamb/study/%d/steps?topic=T1' % sid).get_data(as_text=True)
+    assert '20 of your last 20 right' in page

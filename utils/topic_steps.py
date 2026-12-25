@@ -29,8 +29,9 @@ MASTER_RIGHT = 8       # ...and want 8 of them right (a step with fewer: 80%, ro
 ROUND = 10             # questions in one round (all of them when a step has fewer)
 # Steps were 4 of the last 5 before; a step mastered that way stays mastered.
 OLD_OF, OLD_RIGHT = 5, 4
+OLD_FINAL_OF, OLD_FINAL_RIGHT = 10, 8
 SINCE_KEY = 'topic_steps_round10_after_answer'
-FINAL_OF, FINAL_RIGHT = 10, 8
+FINAL_OF, FINAL_RIGHT = 20, 16     # 'Put it all together': 16 of the last 20
 FINAL_KEY = 'all'
 FINAL_TITLE = 'Put it all together'
 
@@ -331,7 +332,11 @@ def progress(student, subject_id, topic, note=None):
                     'right': v['right'], 'of': v['of'], 'tried': v['tried'], 'need': v.get('need', 0),
                     'want': v.get('want', 0), 'num': i + 1})
     all_ids = list(smap)
-    v = _verdict(_latest(student, all_ids), len(all_ids), FINAL_OF, FINAL_RIGHT)
+    tries = _latest_ids(student, all_ids)
+    v = _verdict(tries, len(all_ids), FINAL_OF, FINAL_RIGHT)
+    if not v['done'] and all_ids and tries and tries[-1][2] <= (cut if cut is not None else (cut := _changed_after())):
+        if _verdict([t for t in tries if t[2] <= cut], len(all_ids), OLD_FINAL_OF, OLD_FINAL_RIGHT)['done']:
+            v['done'] = True                              # mastered under the old 8-of-10 rule
     final = {'key': FINAL_KEY, 'title': FINAL_TITLE, 'n': len(all_ids), 'num': len(out) + 1,
              'state': ('locked' if open_seen else 'done' if v['done'] and all_ids else 'open'),
              'html': str(tn.render(parsed['review'])) if parsed['review'] else '',

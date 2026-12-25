@@ -62,7 +62,7 @@
         <small>{% if s.state == 'done' %}Mastered · {{ s.right }} of your last {{ s.of }} right
           {% elif s.state == 'locked' %}Opens when you master the step above
           {% elif s.n == 0 %}No past questions on this step yet
-          {% elif is_final %}{{ [10, s.n]|min }} mixed questions from every step
+          {% elif is_final %}{{ s.need or [20, s.n]|min }} mixed questions from every step
           {% else %}{{ s.n }} real past question{{ '' if s.n == 1 else 's' }} on this step{% endif %}</small></span>
       <i class="fas fa-chevron-down chev" aria-hidden="true"></i>
     </summary>
