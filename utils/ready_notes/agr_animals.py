@@ -135,6 +135,18 @@ N['General Terminologies in Animal Production'] = r"""
 - **Lactation**: milk production after parturition; **dry period**: when a cow is not milked before the next calving.
 - **Oestrus (heat)**: the period when a female accepts the male. **Gestation**: pregnancy. **Parturition**: birth.
 
+## Production systems
+- **Extensive system**: animals roam freely to find food (free range, nomadic herding); cheap but low output, high losses to theft, disease and predators.
+- **Semi-intensive system**: animals are housed part of the time and graze in fenced paddocks part of the time.
+- **Intensive system**: animals are **confined and fed** (battery cages, deep litter, feedlots, zero grazing); high output per animal, high capital and management.
+
+## Measures of performance
+- **Feed conversion ratio (FCR)** = feed eaten ÷ weight gained; a low FCR means efficient feed use (60 kg feed for 20 kg gain gives 3:1).
+- **Laying percentage** = eggs laid ÷ birds × 100.
+- **Mortality rate** = deaths ÷ number of animals × 100.
+- **Litter size**: number of young born at one birth (pigs and rabbits have large litters).
+- **Calving interval**: time between two calvings.
+
 ## Animal husbandry
 - **Animal husbandry** is the **breeding, feeding and management of farm animals**.
 
