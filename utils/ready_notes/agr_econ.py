@@ -33,6 +33,17 @@ N['Factors of Agricultural Production'] = r"""
 ## Rural–urban migration
 - Young people leave villages for towns, reducing farm labour. It can be checked by **establishing agro-based industries** and providing amenities in villages.
 
+## Problems of land fragmentation
+- Small, scattered plots **waste time** moving between them, **hinder mechanisation** and irrigation, cause boundary disputes and make supervision hard.
+- Fragmented land does **not** make cheap simple tools a disadvantage — rather it forces farmers to keep using them.
+- Remedies: **land consolidation**, **co-operative farming**, land reform and the Land Use Act.
+
+## Improving the factors of production
+- Land: soil conservation, fertilizers, irrigation, land reform.
+- Labour: training, health care, good wages, labour-saving machines.
+- Capital: credit, savings, subsidies, co-operatives.
+- Management: farmer education and extension services.
+
 ## Common traps
 - **Land: free gift, limited, immobile; reward rent.**
 - **Labour → wages; capital → interest; entrepreneur → profit.**
@@ -197,6 +208,10 @@ N['Labour Management'] = r"""
 - Training; supervision; **records of labour** (attendance, wages, work done).
 - Planning farm operations to avoid peak-period shortages.
 
+## Labour-saving devices
+- **Hand tools** improved by ergonomic design, **animal traction**, and **machines** (tractors, planters, sprayers, threshers) reduce the human labour needed.
+- **Herbicides** reduce weeding labour, and **co-operative labour** pools workers at peak times.
+
 ## Problems of farm labour in West Africa
 - **Rural–urban migration** of young people leaves the old to farm.
 - **Seasonal shortage** at peak periods (planting, weeding, harvesting).
@@ -217,6 +232,10 @@ N['Labour Management'] = r"""
 ## Mechanisation and labour
 - Machines **reduce drudgery** and the number of workers needed, make large-scale farming possible and **save time** at peak periods.
 - They may cause **unemployment** of unskilled labour in rural areas, so workers need retraining as operators and mechanics.
+
+## Wages and incentives
+- **Time rate**: pay by the hour, day or month. **Piece rate**: pay by the amount of work done (e.g. per heap made or per basket picked), which encourages speed.
+- Incentives: bonuses, free meals, housing, transport and promotion improve morale and output.
 
 ## Common traps
 - **Peasant farmers use family labour.**
@@ -406,6 +425,20 @@ N['Marketing of Agricultural Produce'] = r"""
 ## Commodity boards
 - **Marketing (commodity) boards** bought export crops (cocoa, groundnut, cotton, palm produce) from farmers at fixed prices and sold them abroad. They **stabilised prices** and gave funds for research and development, but often paid farmers **low prices**; they were abolished in Nigeria in 1986.
 
+## Storage and marketing
+- Good storage lets farmers **sell later at better prices** instead of selling at harvest during a glut.
+- Processing turns perishable produce into stable products (cassava into garri, fresh fish into smoked fish), which **adds value** and lengthens shelf life.
+- **Contract farming** links farmers to processors at agreed prices.
+
+## Pricing of farm produce
+- Prices of farm produce **fluctuate** because supply depends on the season and weather while demand is fairly steady.
+- Prices are **lowest at harvest** (glut) and **highest before the next harvest** (scarcity).
+- **Price support** by government (minimum guaranteed prices, buffer stocks) protects farmers' income.
+
+## Export marketing
+- Cocoa, rubber, cashew, sesame, ginger and cotton are exported; export produce must meet **quality standards** set by importing countries.
+- Export earns **foreign exchange**, but world prices are unstable and set abroad.
+
 ## Common traps
 - **Production and planting are not marketing functions.**
 - **Grading facilitates pricing.**
@@ -475,6 +508,14 @@ N['Agricultural Extension'] = r"""
 
 ## Problems of agricultural extension
 - **Too few extension agents** for many farmers; poor transport and funding; **illiteracy** of farmers (a high literacy level is not a problem); language barriers; lack of demonstration materials; poor linkage with research; inadequate inputs and credit.
+
+## Extension aids
+- **Audio aids**: radio, recordings. **Visual aids**: posters, charts, photographs, flannel boards, leaflets. **Audio-visual aids**: television, films, video.
+- Real objects and **demonstration plots** are the most convincing aids for rural farmers.
+
+## Extension agencies in Nigeria
+- **Agricultural Development Projects (ADPs)** with village extension agents, universities and research institutes, ministries of agriculture, NGOs and private companies.
+- The **training and visit (T and V) system** sends agents to contact groups of farmers regularly.
 
 ## Agricultural education
 - Teaches agriculture in schools, colleges and universities; programmes for rural youth reduce their **dependence on parents** and unemployment.
