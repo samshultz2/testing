@@ -108,7 +108,7 @@ N['Stock Valuation'] = r"""
 - **LIFO (last in, first out)** — the **latest** goods are issued first; closing stock is at the **oldest** prices, and **cost of goods sold is at current prices**.
 - **Simple average (SAP)** — the average of the purchase prices, ignoring quantities.
 - **Weighted average (WAP / AVCO)** — total value of stock in hand ÷ units in hand, recalculated after each receipt. **Average methods** work satisfactorily whether prices are **rising or falling**.
-- Others: **standard cost**, **base stock**, **NIFO** (next in first out), **HIFO**. "LILA" is not a method.
+- Others tested: **base stock**, **NIFO** (next in first out), **HIFO**. "LILA" is not a method.
 
 ## Effect of rising and falling prices
 - **Rising prices (inflation)**:
