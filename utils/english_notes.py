@@ -116,7 +116,13 @@ def fingerprint(body):
 
 
 def ensure(subject_id):
-    """Install the notes for the English subject once (per school, per VERSION)."""
+    """Install the notes for the English subject once (per school, per VERSION).
+    Other subjects' ready-made notes (utils.ready_notes) are installed here too."""
+    try:
+        from utils import ready_notes
+        ready_notes.ensure(subject_id)
+    except Exception:  # noqa: BLE001
+        pass
     if not subject_id or subject_id in _done:
         return
     _done.add(subject_id)

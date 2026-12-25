@@ -1,0 +1,103 @@
+"""Ready-made subject notes (utils.ready_notes): installed once per version as
+published notes under the coded topic names and matching bank topics; teacher
+notes and teacher deletions are respected; AI notes are replaced."""
+import json
+import uuid
+
+import pytest
+
+from models import db, Subject, MockJAMBQuestion, TopicNote, SchoolSettings
+
+
+@pytest.fixture
+def biology(app):
+    from utils import ready_notes
+    with app.app_context():
+        s = Subject(name='Biology ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        for i, t in enumerate(['Photosynthesis', 'Photosynthesis', 'Cell Biology', 'Football']):
+            db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN %s Q%d %s' % (t, i, uuid.uuid4().hex[:4]),
+                                            option_a='a', option_b='b', correct_option='A', marks=1, topic=t))
+        st = SchoolSettings.query.filter_by(key='ready_notes_installed').first()
+        if st:
+            db.session.delete(st)
+        TopicNote.query.filter_by(subject_id=s.id).delete()
+        db.session.commit()
+        sid = s.id
+    ready_notes._done.discard(sid)
+    yield sid
+    with app.app_context():
+        TopicNote.query.filter_by(subject_id=sid).delete()
+        MockJAMBQuestion.query.filter(MockJAMBQuestion.subject_id == sid,
+                                      MockJAMBQuestion.question_text.like('RN %')).delete(synchronize_session=False)
+        st = SchoolSettings.query.filter_by(key='ready_notes_installed').first()
+        if st:
+            db.session.delete(st)
+        db.session.delete(db.session.get(Subject, sid))
+        db.session.commit()
+    ready_notes._done.discard(sid)
+
+
+def _again(sid):
+    from utils import ready_notes
+    ready_notes._done.discard(sid)
+    ready_notes.ensure(sid)
+
+
+def test_install_update_and_respect_teachers(app, biology):
+    from utils import ready_notes, topic_notes as tn, topic_steps as ts
+    from utils.ready_notes import biology as bio
+    sid = biology
+    with app.app_context():
+        db.session.add(TopicNote(subject_id=sid, topic='Cell Biology', body='## Mine\n- x', status='published', source='staff'))
+        db.session.add(TopicNote(subject_id=sid, topic='Living organisms', body='## AI\n- y', status='draft', source='ai'))
+        db.session.commit()
+        n = tn.note_for(sid, 'Nutrition')                      # note_for installs them
+        assert n and n.status == 'published' and n.source == 'ready'
+        assert tn.note_for(sid, 'Photosynthesis').body == n.body   # the bank's own topic name gets it too
+        assert tn.note_for(sid, 'Cell Biology').body == '## Mine\n- x'   # a teacher's notes stay
+        assert tn.note_for(sid, 'Football') is None
+        lo = tn.note_for(sid, 'Living organisms')
+        assert lo.source == 'ready' and lo.status == 'published'      # AI notes replaced
+        p = ts.parse(n.body)
+        assert len(p['steps']) >= 10 and p['review']
+        html = str(tn.render(n.body))
+        assert 'tn-part' in html and 'Digestion in mammals' in html and 'Easy ways to remember' in html
+        # a teacher edits one and deletes another; a new version leaves both alone
+        n.body, n.source = n.body + '\n- teacher line', 'staff'
+        db.session.delete(tn.note_for(sid, 'Living organisms'))
+        db.session.commit()
+        state = json.loads(SchoolSettings.get('ready_notes_installed'))
+        state[str(sid)]['v'] = 'old'
+        SchoolSettings.set('ready_notes_installed', json.dumps(state), 'string', '')
+        db.session.commit()
+        _again(sid)
+        assert tn.note_for(sid, 'Nutrition').body.endswith('teacher line')
+        assert tn.note_for(sid, 'Living organisms') is None
+        # our unchanged earlier text is updated by a new version
+        ph = tn.note_for(sid, 'Photosynthesis')
+        ph.body = 'old ready text'
+        state = json.loads(SchoolSettings.get('ready_notes_installed'))
+        state[str(sid)]['fp']['Photosynthesis'] = ready_notes._sha('old ready text')
+        state[str(sid)]['v'] = 'old'
+        SchoolSettings.set('ready_notes_installed', json.dumps(state), 'string', '')
+        db.session.commit()
+        _again(sid)
+        assert tn.note_for(sid, 'Photosynthesis').body.strip() == bio.topics()['Nutrition'].strip()
+
+
+def test_every_biology_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import biology as bio, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = {t['name'] for s in _j.load(open('data/jamb_syllabi/biology.json'))['sections'] for t in s['topics']}
+    assert set(bio.PLAN) <= coded and set(bio.KEYWORDS) <= coded
+    for name, body in bio.topics().items():
+        full, easy = tn.split(body)
+        assert full.startswith(('## ', '# ')) and easy, name
+        assert len(full.split()) > 700, name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        assert '<script' not in str(tn.render(body))
+    assert match('Biology', 'Digestion') == 'Nutrition' and match('Biology', 'Football') is None

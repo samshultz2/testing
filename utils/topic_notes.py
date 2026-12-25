@@ -176,6 +176,12 @@ def _render(body):
                        'Step %d · %s</div>' % (step, _inline(st.group(1))))
             continue
         m = re.match(r"^(#{1,4})\s+(.*)$", s)
+        if m and len(m.group(1)) == 1:          # "# Part" of a topic made of several parts
+            flush_para(); close_list()
+            out.append('<h2 class="tn-part" style="margin:1.8rem 0 .6rem;padding:.55rem .8rem;border-radius:12px;'
+                       'background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:1.05rem;'
+                       'font-weight:800;line-height:1.3">%s</h2>' % _inline(m.group(2)))
+            continue
         if m:
             flush_para(); close_list()
             level = 3 if len(m.group(1)) <= 2 else 4
