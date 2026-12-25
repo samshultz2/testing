@@ -39,6 +39,15 @@ def test_wrong_answer_key_is_corrected_once():
     assert fq.fix_row({'question_text': 'Pan-African Congress 1945?', 'correct_option': 'B'}, fixes, rules=False) == {}
 
 
+def test_exact_fix_runs_twice_changes_once():
+    grow = {'field': 'option_d', 'old': 'redeemable bond', 'new': 'irredeemable bond', 'exact': True}
+    once = fq.apply_one('a redeemable bond', grow)
+    assert once == 'a irredeemable bond' and fq.apply_one(once, grow) == once
+    shrink = {'field': 'option_a', 'old': 'Governor-General', 'new': 'Governor', 'exact': True}
+    once = fq.apply_one('Governor-General', shrink)
+    assert once == 'Governor' and fq.apply_one(once, shrink) == 'Governor'
+
+
 def test_single_fixes():
     row = {'question_text': 'Charles Dawin said', 'option_a': 'Larmarck', 'option_b': 'C.01 T'}
     fixes = [{'field': 'option_a', 'old': 'larmarck', 'new': 'lamarck'},

@@ -64,7 +64,12 @@ def swap_word(text, old, new):
 
 def apply_one(text, fx):
     if fx.get('exact'):
-        return (text or '').replace(fx['old'], fx['new'])
+        text = text or ''
+        # Run twice, change once: when the new text holds the old one
+        # ("redeemable" -> "irredeemable"), a second replace would grow it.
+        if fx['old'] in fx['new'] and fx['new'] in text:
+            return text
+        return text.replace(fx['old'], fx['new'])
     return swap_word(text, fx['old'], fx['new'])
 
 

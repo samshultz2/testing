@@ -6019,5 +6019,492 @@
 "field": "correct_option",
 "old": "A",
 "new": "B"
+},
+{
+"fp": "6413105b0275ef5f",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "0fea3159e37d5ce3",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "191516b30e4c2118",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "f133b0ff4e68deeb",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "b13e15757edfd0c9",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "232880a61dfa7bb4",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "b9c0ce3b8a58b5fd",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "d6c1b4def95a49e8",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "53c77ded95b4f737",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "1381b468cc6d0105",
+"field": "option_c",
+"old": "#15,000.00",
+"new": "#5,000.00",
+"exact": true
+},
+{
+"fp": "1381b468cc6d0105",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "4d667d36c03a32dd",
+"field": "option_c",
+"old": "#15,000.00",
+"new": "#5,000.00",
+"exact": true
+},
+{
+"fp": "4d667d36c03a32dd",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "2163ed0e615fbc13",
+"field": "option_b",
+"old": "errors and omissions expected",
+"new": "errors and omissions excepted",
+"exact": true
+},
+{
+"fp": "7e6412188286fcee",
+"field": "option_d",
+"old": "Export Promotion Council",
+"new": "Clearing and forwarding agents",
+"exact": true
+},
+{
+"fp": "11c43afd262f6b0c",
+"field": "option_b",
+"old": "excise draw back",
+"new": "customs drawback",
+"exact": true
+},
+{
+"fp": "cf9f9b2e156daab1",
+"field": "option_b",
+"old": "Recorded delivery",
+"new": "Department stores",
+"exact": true
+},
+{
+"fp": "9f6608b568df53db",
+"field": "option_d",
+"old": "redeemable bond",
+"new": "irredeemable bond",
+"exact": true
+},
+{
+"fp": "97f890358f5398d7",
+"field": "option_a",
+"old": "demurrage",
+"new": "public limited company",
+"exact": true
+},
+{
+"fp": "8cd794fbe8bae218",
+"field": "option_d",
+"old": "memory unit",
+"new": "central processing unit",
+"exact": true
+},
+{
+"fp": "5df716cd233adf3e",
+"field": "option_b",
+"old": "Tourism",
+"new": "a tourist",
+"exact": true
+},
+{
+"fp": "749aa2e7e4fe2595",
+"field": "option_d",
+"old": "employers liability insurance",
+"new": "public liability insurance",
+"exact": true
+},
+{
+"fp": "e06afbcbb8c4662d",
+"field": "question_text",
+"old": "Which of the following conditions may lead to",
+"new": "Which of the following conditions may NOT lead to",
+"exact": true
+},
+{
+"fp": "d1032dfd394b383f",
+"field": "question_text",
+"old": "An advantage of commercialization",
+"new": "A disadvantage of commercialization",
+"exact": true
+},
+{
+"fp": "ea68f24dc32a24b4",
+"field": "option_d",
+"old": "construction industry",
+"new": "manufacturing industry",
+"exact": true
+},
+{
+"fp": "96fcf6515a126c95",
+"field": "option_d",
+"old": "Caveat venditor",
+"new": "Caveat emptor",
+"exact": true
+},
+{
+"fp": "cc79461ea898fadf",
+"field": "option_d",
+"old": "a collateral society",
+"new": "a collateral security",
+"exact": true
+},
+{
+"fp": "ae540d9d29aff307",
+"field": "option_d",
+"old": "utmost good and favour ''?",
+"new": "utmost good faith",
+"exact": true
+},
+{
+"fp": "16de39f7a15ce232",
+"field": "option_a",
+"old": "make rules",
+"new": "changing from one party to another",
+"exact": true
+},
+{
+"fp": "16de39f7a15ce232",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "bc5b0af82459218b",
+"field": "option_a",
+"old": "Governor-General",
+"new": "Governor",
+"exact": true
+},
+{
+"fp": "80c3206b20555290",
+"field": "option_b",
+"old": "democratic",
+"new": "direct rule",
+"exact": true
+},
+{
+"fp": "80c3206b20555290",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "ed149e287b3e55e0",
+"field": "question_text",
+"old": "in 1941",
+"new": "in 1914",
+"exact": true
+},
+{
+"fp": "ee817e0e162eabd7",
+"field": "option_d",
+"old": "1946",
+"new": "1954",
+"exact": true
+},
+{
+"fp": "a2d818817d5a5bba",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "1ed53816cd8a1f2e",
+"field": "option_d",
+"old": "None",
+"new": "Senate and the House of Representatives",
+"exact": true
+},
+{
+"fp": "110fcea4f730a2de",
+"field": "option_c",
+"old": "8th July 2002",
+"new": "9th July 2002",
+"exact": true
+},
+{
+"fp": "d173316b308cccca",
+"field": "option_c",
+"old": "27 members",
+"new": "54 members",
+"exact": true
+},
+{
+"fp": "8a9d0a234f5a5407",
+"field": "option_d",
+"old": "Lagos",
+"new": "Abuja",
+"exact": true
+},
+{
+"fp": "fdf55f04ce2f1c58",
+"field": "question_text",
+"old": "Angola -Nigeria",
+"new": "Anglo-Nigerian",
+"exact": true
+},
+{
+"fp": "2d258ced696b1d0d",
+"field": "question_text",
+"old": "in 1963",
+"new": "in 1961",
+"exact": true
+},
+{
+"fp": "5f2d96640898b3f2",
+"field": "option_b",
+"old": "materialism",
+"new": "capitalism",
+"exact": true
+},
+{
+"fp": "6d5a02e397dc87f4",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "cef9aaf324cda6c7",
+"field": "option_d",
+"old": "Confederation",
+"new": "Federation",
+"exact": true
+},
+{
+"fp": "fbd90b617ddffa9f",
+"field": "option_d",
+"old": "federal system of government",
+"new": "unitary system of government",
+"exact": true
+},
+{
+"fp": "fb4a9c17a571ca44",
+"field": "option_d",
+"old": "marked inequalities among the component units",
+"new": "diverse ethnic and cultural groups",
+"exact": true
+},
+{
+"fp": "55c05f87670b746f",
+"field": "correct_option",
+"old": "B",
+"new": "E"
+},
+{
+"fp": "25dcf572f101ee59",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "383155cdbd5e71be",
+"field": "option_d",
+"old": "non-technocrats",
+"new": "technocrats",
+"exact": true
+},
+{
+"fp": "9d97148969ea98d5",
+"field": "option_b",
+"old": "moral restraint abolished",
+"new": "moral restraint is adopted",
+"exact": true
+},
+{
+"fp": "9d97148969ea98d5",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "b78c34302a22667f",
+"field": "option_d",
+"old": "more restraint",
+"new": "moral restraint",
+"exact": true
+},
+{
+"fp": "9dc583946b552aa1",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "39eafe4169bcdd76",
+"field": "question_text",
+"old": "1992-1968",
+"new": "1962-1968",
+"exact": true
+},
+{
+"fp": "22da0e57b53fc922",
+"field": "option_a",
+"old": "wearing firm",
+"new": "weaving firm",
+"exact": true
+},
+{
+"fp": "19cbd619e2a1649e",
+"field": "option_d",
+"old": "new shares",
+"new": "second-hand shares",
+"exact": true
+},
+{
+"fp": "ebf90951d3661b07",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "df6ecb8ff257502c",
+"field": "option_a",
+"old": "visible exports",
+"new": "invisible exports",
+"exact": true
+},
+{
+"fp": "f300410fe5c7cfd6",
+"field": "option_d",
+"old": "90 days 100 days",
+"new": "90 days",
+"exact": true
+},
+{
+"fp": "42a7f400f724679a",
+"field": "option_b",
+"old": "frictional unemployment",
+"new": "structural unemployment",
+"exact": true
+},
+{
+"fp": "672a9dcfbc97056b",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "5fe655290f69d0df",
+"field": "option_c",
+"old": "foreign goods",
+"new": "foreign exchange",
+"exact": true
+},
+{
+"fp": "2e648c116d0c8772",
+"field": "option_b",
+"old": "government and borowers",
+"new": "savers and borrowers",
+"exact": true
+},
+{
+"fp": "bc7bcf02ec351f69",
+"field": "option_d",
+"old": "all factors are fully utilized",
+"new": "other things remain equal",
+"exact": true
+},
+{
+"fp": "bd2aaccc83b50933",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "609ac9aa06dcde51",
+"field": "option_c",
+"old": "MC < MR",
+"new": "MC = MR",
+"exact": true
+},
+{
+"fp": "67aad06435c1584d",
+"field": "option_b",
+"old": "short-run marginal cost",
+"new": "short-run average cost",
+"exact": true
+},
+{
+"fp": "deaad0c0c82396d5",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "c705af2fbb203bfd",
+"field": "question_text",
+"old": "its sales revenue will increase by",
+"new": "the quantity it sells will increase by",
+"exact": true
+},
+{
+"fp": "a6805b5bbee740d6",
+"field": "question_text",
+"old": "equilibrium price",
+"new": "equilibrium quantity",
+"exact": true
+},
+{
+"fp": "66741c74123a505a",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "82f64180b40efec2",
+"field": "option_c",
+"old": "multiplied by variable costs",
+"new": "multiplied by the output",
+"exact": true
 }
 ]
