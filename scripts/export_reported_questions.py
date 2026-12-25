@@ -57,24 +57,24 @@ def _kind(sub):
 
 
 def export(subject):
-    from models import Subject, MockJAMBQuestion as Q
+    from models import db, Subject, MockJAMBQuestion as Q
     from utils.jamb_blueprint import norm_subject
     want = {subject.lower(), norm_subject(subject)}
     rows = []
     for sid, by_q in open_reports().items():
-        sub = Subject.query.get(sid)
+        sub = db.session.get(Subject, sid)
         if sub is None or not ({_kind(sub), (sub.name or '').lower(), norm_subject(sub.name)} & want):
             continue
         for qid, reps in by_q.items():
-            rows.append(dict(_row(Q.query.get(qid), reps), subject=sub.name))
+            rows.append(dict(_row(db.session.get(Q, qid), reps), subject=sub.name))
     return rows
 
 
 def summary():
-    from models import Subject
+    from models import db, Subject
     out = []
     for sid, by_q in open_reports().items():
-        sub = Subject.query.get(sid)
+        sub = db.session.get(Subject, sid)
         out.append((sub.name if sub else '?', _kind(sub) if sub else '?', len(by_q)))
     return sorted(out)
 
@@ -82,7 +82,7 @@ def summary():
 def main(argv=None):
     ap = argparse.ArgumentParser(description='Export reported questions for one subject.')
     ap.add_argument('--subdomain', help='The school to read (default: the first active one).')
-    ap.add_argument('--subject', help='e.g. chemistry, physics, government (omit to list the subjects).')
+    ap.add_argument('--subject', nargs='+', help='e.g. chemistry, physics, government (omit to list the subjects).')
     ap.add_argument('--out', help='File to write (default: static/rq-<random>.json.gz).')
     args = ap.parse_args(argv)
 
@@ -103,8 +103,10 @@ def main(argv=None):
             if not rows:
                 print('No open reports.')
             for name, kind, n in rows:
-                print('%-40s --subject %-22s %d question%s' % (name, kind, n, '' if n == 1 else 's'))
+                arg = '"%s"' % kind if ' ' in kind else kind
+                print('%-40s --subject %-22s %d question%s' % (name, arg, n, '' if n == 1 else 's'))
             return 0
+        args.subject = ' '.join(args.subject) if args.subject else None
         data = export(args.subject)
     if not data:
         print('No open reports for %s.' % args.subject)
