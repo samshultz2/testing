@@ -453,6 +453,30 @@ def test_economics_notes_and_shortcuts_but_not_for_home_economics(app):
             ready_notes.reset()
 
 
+def test_export_questions_of_subjects_without_notes(app):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('exq', 'scripts/export_note_questions.py')
+    exq = importlib.util.module_from_spec(spec); spec.loader.exec_module(exq)
+    with app.app_context():
+        s = Subject(name='History', is_active=True)
+        db.session.add(s); db.session.flush()
+        tag = uuid.uuid4().hex[:6]
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='Who founded the Sokoto Caliphate? ' + tag,
+                                        option_a='Usman dan Fodio', option_b='Ahmadu Bello', correct_option='A',
+                                        marks=1, topic='The Sokoto Jihad'))
+        db.session.commit()
+        sid = s.id
+        try:
+            assert 'history' not in exq.export(None)           # default: only subjects with notes
+            rows = exq.export({'history'})['history']['The Sokoto Jihad']
+            row = next(r for r in rows if r['q'].endswith(tag))
+            assert row['ans'] == 'A' and row['opts']['A'] == 'Usman dan Fodio'
+        finally:
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()
+
+
 def test_every_government_note_is_well_formed():
     import json as _j
     from utils.ready_notes import government as gov, match
