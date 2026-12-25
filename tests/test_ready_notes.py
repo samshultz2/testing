@@ -895,6 +895,57 @@ def test_every_geography_note_is_well_formed():
     assert match('Geography', 'Regional Geography of Nigeria') == 'Broad Outline of Nigeria'
 
 
+def test_every_agricultural_science_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import agricultural_science as agr, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = {t['name'] for s in _j.load(open('data/jamb_syllabi/agricultural_science.json'))['sections']
+             for t in s['topics']}
+    notes = agr.topics()
+    assert len(coded) == 45 and set(notes) == set(agr.KEYWORDS) == coded
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith('## ') and easy, name
+        assert len(full.split()) > 600, name
+        assert 'Common traps' in full and 'Quick revision' in full, name
+        assert '$' not in body, name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        assert '<script' not in str(tn.render(body)), name
+    assert '114 days' in notes['Reproduction in Farm Animals']
+    assert '37,037' in notes['Cropping Systems, Planting Patterns and Plant Densities']
+    assert match('Agricultural Science', 'Agronomy') == 'Crop Husbandry'
+    assert match('Agriculture', 'Animal Production') == 'Forms and Classification of Major Farm Animals in West Africa'
+    assert match('Agric', 'Agricultural Ecology & Soil') == 'Agricultural Ecology'
+    assert match('Agricultural Science', 'Land Tenure System') == 'Factors of Agricultural Production'
+
+
+def test_agricultural_science_notes_install_for_an_agric_subject(app):
+    from utils import ready_notes, topic_notes as tn
+    for name in ('Agricultural Science', 'Agriculture', 'Agric', 'Agric Science', 'Agric. Science'):
+        assert ready_notes.module_for(name).__name__.endswith('.agricultural_science'), name
+    with app.app_context():
+        s = Subject(name='Agric ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN Q ' + uuid.uuid4().hex[:6], option_a='a',
+                                        option_b='b', correct_option='A', marks=1, topic='Soil profile'))
+        db.session.commit()
+        sid = s.id
+        try:
+            assert ready_notes.module_for_subject(s).__name__.endswith('.agricultural_science')
+            ready_notes.reset()
+            n = tn.note_for(sid, 'Rocks and Soil Formation')
+            assert n and n.source == 'ready' and n.status == 'published'
+            assert tn.note_for(sid, 'Soil profile').body == n.body
+        finally:
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()
+            ready_notes.reset()
+
+
 def test_geography_notes_install_for_a_geography_subject(app):
     from utils import ready_notes, topic_notes as tn
     assert ready_notes.module_for('Geography').__name__.endswith('.geography')

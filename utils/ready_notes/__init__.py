@@ -31,7 +31,9 @@ SUBJECTS = {'biology': 'biology', 'chemistry': 'chemistry', 'physics': 'physics'
             'christian religious studies': 'crs', 'christian religious knowledge': 'crs', 'bible knowledge': 'crs',
             'crs': 'crs', 'crk': 'crs', 'literature in english': 'literature', 'lit in english': 'literature',
             'lit in eng': 'literature', 'literature': 'literature', 'english literature': 'literature',
-            'geography': 'geography'}          # normalised subject name -> module
+            'geography': 'geography', 'agricultural science': 'agricultural_science',
+            'agric science': 'agricultural_science', 'agriculture': 'agricultural_science',
+            'agric': 'agricultural_science'}          # normalised subject name -> module
 # how a syllabus code/label must start to be the subject (default: its first 3
 # letters); 'COMP' (Computer Studies) is not 'COMM' (Commerce)
 _CODE = {'commerce': 'comm'}
