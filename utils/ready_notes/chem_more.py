@@ -506,7 +506,7 @@ MORE['Nitrogen'] = {
 }
 
 MORE['Alkaline-earth metals and aluminium'] = {
-    'Calcium': """- **Flame test: calcium gives brick-red** (looks light green through blue glass in some texts; exam answer: "brick-red when viewed through blue glass"), sodium golden yellow, potassium lilac, copper blue-green, barium apple-green.
+    'Calcium': """- **Flame test: calcium gives a brick-red flame**, sodium golden yellow, potassium lilac, copper blue-green, barium apple-green.
 - **CaO heated with carbon** (electric furnace) is **converted to calcium carbide** (CaC₂).""",
 
     'Calcium compounds': """- **Adding water to quicklime (CaO) is a chemical change** (slaking: CaO + H₂O → Ca(OH)₂, much heat).
