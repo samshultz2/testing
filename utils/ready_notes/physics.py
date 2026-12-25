@@ -148,7 +148,7 @@ KEYWORDS = {
     'Capacitors': ['capacitor', 'capacitors', 'capacitance', 'parallel plate capacitor'],
     'Electric cells': ['electric cells', 'cells', 'cell', 'batteries', 'battery', 'accumulator',
                        'accumulators', 'primary cells', 'secondary cells', 'leclanche cell', 'daniel cell'],
-    'Current electricity': ['current electricity', 'electric current', 'ohms law', 'resistance', 'resistivity',
+    'Current electricity': ['current electricity', 'electric current', 'ohms law', "ohm's law", 'ohm law', 'resistance', 'resistivity',
                             'resistors', 'potentiometer', 'wheatstone bridge', 'metre bridge', 'emf',
                             'internal resistance', 'electric circuits', 'circuits', 'kirchhoff'],
     'Electrical energy and power': ['electrical energy', 'electric power', 'electrical power',

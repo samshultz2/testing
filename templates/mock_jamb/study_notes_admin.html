@@ -58,7 +58,7 @@
   {% if can_edit %}
   <div class="tn-all">
     <b><i class="fas fa-layer-group" aria-hidden="true"></i> Full notes for every subject</b>
-    <p>Like the English notes: for each topic, full notes with every key point and important detail (from the JAMB syllabus and the topic's real past questions, with worked examples from them), then <b>Easy ways to remember</b> in small steps with memory tricks. Learn in steps then uses the topic's real questions for each step. Notes a teacher wrote or edited, and the ready-made notes (English, Biology, Chemistry), are left alone; short AI notes are rewritten.</p>
+    <p>Like the English notes: for each topic, full notes with every key point and important detail (from the JAMB syllabus and the topic's real past questions, with worked examples from them), then <b>Easy ways to remember</b> in small steps with memory tricks. Learn in steps then uses the topic's real questions for each step. Notes a teacher wrote or edited, and the ready-made notes (English, Biology, Chemistry, Physics), are left alone; short AI notes are rewritten.</p>
     {% if all_job and all_job.status in ('queued', 'running') %}
     <p class="rs-note" style="margin:.4rem 0 0"><i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> Writing: {{ all_job.message or 'starting…' }} — refresh to see progress.</p>
     {% else %}

@@ -25,7 +25,7 @@ import json
 SOURCE = 'ready'
 STATUS = 'ready_notes_status'               # {subject_id: last install result}
 SETTING = 'ready_notes_installed'          # {subject_id: {'v': version, 'fp': {topic: sha}}}
-SUBJECTS = {'biology': 'biology', 'chemistry': 'chemistry'}          # normalised subject name -> module
+SUBJECTS = {'biology': 'biology', 'chemistry': 'chemistry', 'physics': 'physics'}          # normalised subject name -> module
 
 
 # What has been checked is remembered only for the current request (or app
@@ -176,7 +176,10 @@ def ensure(subject_id):
             return
         state = json.loads(SchoolSettings.get(SETTING, '') or '{}')
         mine = state.get(str(subject_id)) or {}
-        if mine.get('v') == m.VERSION:
+        kind = m.__name__.rsplit('.', 1)[-1]
+        if mine.get('m', kind) != kind:          # the record is for another subject's notes (id reused)
+            mine = {}
+        if mine.get('v') == m.VERSION and mine:
             return
         fps = dict(mine.get('fp') or {})
         rows = {r.topic: r for r in TopicNote.query.filter_by(subject_id=subject_id).all()}
@@ -210,7 +213,7 @@ def ensure(subject_id):
                 done += 1
             except Exception as e:  # noqa: BLE001
                 errors.append('%s: %s' % (topic, str(e).splitlines()[0][:150]))
-        state[str(subject_id)] = {'v': m.VERSION, 'fp': fps}
+        state[str(subject_id)] = {'v': m.VERSION, 'm': kind, 'fp': fps}
         SchoolSettings.set(SETTING, json.dumps(state), 'string', 'Ready-made subject notes installed')
         db.session.commit()
         _set_status(subject_id, ok=not errors, topics=done, error='; '.join(errors[:3]))
@@ -239,7 +242,8 @@ def install_all():
                 from models import SchoolSettings
                 st = json.loads(SchoolSettings.get(SETTING, '') or '{}').get(str(sub.id)) or {}
                 last = status(sub.id) or {}
-                out[sub.name] = ('ok' if st.get('v') == m.VERSION and last.get('ok', True)
+                out[sub.name] = ('ok' if st.get('v') == m.VERSION and st.get('m', m.__name__.rsplit('.', 1)[-1])
+                                 == m.__name__.rsplit('.', 1)[-1] and last.get('ok', True)
                                  else 'failed: %s' % (last.get('error') or 'see the server log'))
             else:
                 out[sub.name] = 'ok'

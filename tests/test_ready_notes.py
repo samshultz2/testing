@@ -275,6 +275,56 @@ def test_chemistry_notes_install_for_a_chemistry_subject(app):
             ready_notes.reset()
 
 
+def test_every_physics_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import physics as phy, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = [t['name'] for s in _j.load(open('data/jamb_syllabi/physics.json'))['sections'] for t in s['topics']]
+    notes = phy.topics()
+    assert set(notes) == set(coded) == set(phy.KEYWORDS)        # every coded topic has notes
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith(('## ', '# ')) and easy, name
+        assert len(full.split()) > 700, name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        html = str(tn.render(body))
+        assert '<script' not in html and '| ---' not in html and '|---|' not in html, name
+    assert 'v = fλ' in notes['Production and propagation'] and 'F = ma' in notes["Newton's laws of motion"]
+    assert 'PV = nRT' in notes['Gas laws'] and 'V = IR' in notes['Current electricity']
+    assert 'm = zIt' in notes['Liquids'] and 'Expansion of liquids' in notes['Liquids']   # both "Liquids" topics
+    assert match('Physics', 'Electrolysis') == 'Liquids'
+    assert match('Physics', 'Cathode rays') == 'Gases'
+    assert match('Physics', 'Photoelectric effect') == 'Elementary modern physics'
+    assert match('Physics', "Ohm's law") == 'Current electricity'
+    assert match('Physics', 'Football') is None
+
+
+def test_physics_notes_install_for_a_physics_subject(app):
+    from utils import ready_notes, topic_notes as tn
+    with app.app_context():
+        s = Subject(name='Physics ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN Q ' + uuid.uuid4().hex[:6], option_a='a',
+                                        option_b='b', correct_option='A', marks=1, topic='Transformers'))
+        db.session.commit()
+        sid = s.id
+        try:
+            ready_notes.reset()
+            n = tn.note_for(sid, 'Gas laws')
+            assert n and n.source == 'ready' and n.status == 'published'
+            assert tn.note_for(sid, 'Transformers').body == tn.note_for(sid, 'Electromagnetic induction').body
+            assert TopicNote.query.filter_by(subject_id=sid, source='ready').count() >= 64
+            assert ready_notes.status(sid)['ok']
+        finally:
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()
+            ready_notes.reset()
+
+
 def test_tables_in_notes():
     from utils.topic_notes import render
     html = str(render('Before\n| A | B |\n|---|---|\n| <b>x</b> | **y** |\nAfter'))
