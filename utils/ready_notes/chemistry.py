@@ -5,7 +5,7 @@ import importlib
 
 from utils.ready_notes.compose import compose
 
-VERSION = '2'
+VERSION = '3'
 
 _MODULES = ('chem_matter', 'chem_atoms', 'chem_solutions', 'chem_change', 'chem_nonmetals', 'chem_metals',
             'chem_organic')
@@ -16,6 +16,17 @@ for _name in _MODULES:
         _PARTS.update(importlib.import_module('utils.ready_notes.' + _name).N)
     except ImportError:
         pass
+
+# facts the real past questions test that the notes above didn't have (from the
+# question bank), each put into its section: {part: {heading: markdown}}
+try:
+    from utils.ready_notes.compose import add_facts as _add
+    from utils.topic_notes import TRICKS as _TRICKS
+    for _part, _adds in importlib.import_module('utils.ready_notes.chem_more').MORE.items():
+        if _part in _PARTS:
+            _PARTS[_part] = _add(_PARTS[_part], _adds, _TRICKS)
+except ImportError:
+    pass
 
 # every coded topic, in syllabus order (only topics whose notes are written are offered)
 PLAN = {t: [t] for t in [

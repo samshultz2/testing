@@ -44,3 +44,24 @@ def compose(parts, tricks_line):
     if summary:
         out += '## Quick summary\n' + '\n'.join(summary) + '\n'
     return out
+
+
+def add_facts(body, adds, tricks_line):
+    """Put extra full-notes facts into a part's body: {heading: markdown}. Under
+    an existing "## heading" they go at the end of that section; otherwise they
+    become a new "## heading" section before "## Common traps"."""
+    if not adds:
+        return body
+    full, sep, easy = body.partition(tricks_line)
+    for head, md in adds.items():
+        md = md.strip('\n')
+        m = re.search(r"(?m)^## %s[ \t]*$" % re.escape(head), full)
+        if m:
+            nxt = re.search(r"(?m)^#{1,2} ", full[m.end():])
+            at = m.end() + nxt.start() if nxt else len(full)
+            full = full[:at].rstrip('\n') + '\n' + md + '\n\n' + full[at:].lstrip('\n')
+        else:
+            t = re.search(r"(?m)^## Common traps[ \t]*$", full)
+            at = t.start() if t else len(full)
+            full = full[:at].rstrip('\n') + '\n\n## %s\n%s\n\n' % (head, md) + full[at:]
+    return full.rstrip('\n') + '\n\n' + sep + easy if sep else full

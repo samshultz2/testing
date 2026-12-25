@@ -381,3 +381,27 @@ def test_export_note_questions(app):
             db.session.delete(db.session.get(Subject, sid))
             db.session.commit()
             ready_notes.reset()
+
+
+def test_more_facts_from_past_questions_land_in_the_notes():
+    """Facts added from the question-bank audit (chem_more, bio_more, phy_more) must reach the notes."""
+    import importlib, re
+    from utils.ready_notes import chemistry, biology, physics
+    checked = 0
+    for subj, extra in ((chemistry, 'chem_more'), (biology, 'bio_more'), (physics, 'phy_more')):
+        try:
+            more = importlib.import_module('utils.ready_notes.' + extra).MORE
+        except ImportError:
+            continue
+        notes = subj.topics()
+        for part, adds in more.items():
+            assert part in subj._PARTS, (extra, part)
+            body = subj._PARTS[part]
+            full = body.split('=== Easy ways')[0]
+            for head, md in adds.items():
+                assert re.search(r'(?m)^## %s[ \t]*$' % re.escape(head), full), (extra, part, head)
+                first = md.strip().splitlines()[0][:60]
+                assert first in full, (extra, part, head)
+                assert any(first in n for n in notes.values()), (extra, part, head)
+                checked += 1
+    assert checked > 50

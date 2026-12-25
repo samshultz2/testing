@@ -13,6 +13,18 @@ _PARTS = {}
 for _m in (bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure, bio_ecology, bio_ecology2, bio_heredity):
     _PARTS.update(_m.N)
 
+# facts the real past questions test that the notes above didn't have (from the
+# question bank), each put into its section: {part: {heading: markdown}}
+try:
+    import importlib as _il
+    from utils.ready_notes.compose import add_facts as _add
+    from utils.topic_notes import TRICKS as _TRICKS
+    for _part, _adds in _il.import_module('utils.ready_notes.bio_more').MORE.items():
+        if _part in _PARTS:
+            _PARTS[_part] = _add(_PARTS[_part], _adds, _TRICKS)
+except ImportError:
+    pass
+
 # coded topic -> its parts, in order (only topics whose parts are all written are offered)
 PLAN = {
     'Living organisms': ['Characteristics of living things', 'Cell structure & functions',

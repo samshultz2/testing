@@ -19,6 +19,17 @@ for _name in _MODULES:
     except ImportError:
         pass
 
+# facts the real past questions test that the notes above didn't have (from the
+# question bank), each put into its section: {part: {heading: markdown}}
+try:
+    from utils.ready_notes.compose import add_facts as _add
+    from utils.topic_notes import TRICKS as _TRICKS
+    for _part, _adds in importlib.import_module('utils.ready_notes.phy_more').MORE.items():
+        if _part in _PARTS:
+            _PARTS[_part] = _add(_PARTS[_part], _adds, _TRICKS)
+except ImportError:
+    pass
+
 _TOPICS = [
     'Units', 'Measuring instruments', 'Physical quantities', 'Dimensions and limitations', 'Scalars and vectors',
     'Position, distance and displacement', "Newton's laws of motion", 'Types and causes of motion', 'Linear motion',

@@ -141,6 +141,9 @@ def _english_builtin(steps):
     return keys in list(known.values())
 
 
+_HEAD_STOP = {'and', 'of', 'the', 'in', 'to', 'its', 'their', 'a', 'on', 'for', 'with', 'by'}
+
+
 def _attach_full(steps, full):
     """Steps written as memory tricks get the full notes they stand for: each
     ``##`` section of the notes goes, in order, to the step whose words it
@@ -162,6 +165,14 @@ def _attach_full(steps, full):
     weights = _step_terms({'steps': steps})
     words = [_words(t) for t in secs]
     score = [[sum(w.get(t, 0) for t in ws) for w in weights] for ws in words]
+    # a section whose heading shares a word with a step's title (even short ones like "pH") belongs there
+    tok = lambda t: {_stem(w) for w in re.findall(r"[a-z0-9]{2,}", (t or '').lower())} - _HEAD_STOP
+    titles = [tok(st['title']) | tok((re.match(r"\s*##\s*([^\n🧠]*)", st['trick']) or [None, ''])[1])
+              for st in steps]
+    for i, sec in enumerate(secs):
+        head = tok((re.match(r"\s*##\s*(.*)", sec) or [None, ''])[1])
+        for j, tt in enumerate(titles):
+            score[i][j] += 6 * len(head & tt)
     n = len(secs)
     if n < k:                     # fewer sections than steps: each step gets its best section
         groups = [[max(range(n), key=lambda i: score[i][j])] for j in range(k)]
