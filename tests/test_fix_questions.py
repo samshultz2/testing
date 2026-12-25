@@ -63,8 +63,15 @@ def test_fix_file_is_valid():
     fixes = fq.load()
     assert len(fixes) > 500
     for fx in fixes:
-        assert set(fx) <= {'fp', 'field', 'old', 'new', 'exact'} and len(fx['fp']) == 16
-        assert fx['field'] in fq.FIELDS + (fq.ANSWER,) and fx['old'] and fx['old'] != fx['new']
+        assert set(fx) <= {'fp', 'field', 'old', 'new', 'exact', 'set'} and len(fx['fp']) == 16
+        assert fx['field'] in fq.FIELDS + (fq.ANSWER, fq.REPORT)
+        if fx['field'] == fq.REPORT:
+            assert fx['new'] in ('fixed', 'dismissed')
+            continue
+        if fx.get('set'):
+            assert fx['field'] == 'explanation' and len(fx['new']) > 20
+            continue
+        assert fx['old'] and fx['old'] != fx['new']
         if fx['field'] == fq.ANSWER:
             assert fx['old'] in 'ABCDE' and fx['new'] in 'ABCDE'
 
@@ -100,3 +107,41 @@ def test_apply_to_bank(app, chem):
         assert b.question_text == 'FQ Which salt is NaCl? Ask Darwin'
         assert (b.option_a, b.option_b) == ('Al₂O₃', 'KCl')
         assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0   # second run: nothing
+
+
+def test_new_explanation_never_replaces_a_staff_one():
+    fx = [{'field': 'explanation', 'set': True, 'new': 'Because the gas law says so, step by step.'}]
+    row = {'question_text': 'Q', 'explanation': 'old AI words', 'explanation_source': 'ai'}
+    assert fq.fix_row(row, fx, rules=False) == {'explanation': fx[0]['new']}
+    assert fq.fix_row(dict(row, explanation=None, explanation_source=None), fx, rules=False) == \
+        {'explanation': fx[0]['new']}
+    assert fq.fix_row(dict(row, explanation_source='staff'), fx, rules=False) == {}
+    assert fq.fix_row(dict(row, explanation=fx[0]['new'], explanation_source='staff'), fx, rules=False) == {}
+
+
+def test_reported_question_is_corrected_and_its_reports_closed(app, chem):
+    from models import QuestionReport
+    from scripts import export_reported_questions as ex
+    sid, (q1, q2) = chem
+    with app.app_context():
+        text = db.session.get(MockJAMBQuestion, q2).question_text
+        db.session.add_all([QuestionReport(question_id=q2, reason='wrong_answer', note='should be A'),
+                            QuestionReport(question_id=q1, reason='typo')])
+        db.session.commit()
+        rows = [r for r in ex.export(db.session.get(Subject, sid).name) if r['id'] in (q1, q2)]
+        assert {r['id'] for r in rows} == {q1, q2}
+        r2 = next(r for r in rows if r['id'] == q2)
+        assert r2['ans'] == 'B' and r2['reports'] == [{'reason': 'wrong_answer', 'note': 'should be A', 'by': 'ai'}]
+        fp = fq.fingerprint(text)
+        why = 'Common salt is sodium chloride, NaCl, so option A is the salt asked for.'
+        fixes = [{'fp': fp, 'field': 'correct_option', 'old': 'B', 'new': 'A'},
+                 {'fp': fp, 'field': 'explanation', 'set': True, 'new': why},
+                 {'fp': fp, 'field': 'report', 'new': 'fixed'}]
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 2
+        b = db.session.get(MockJAMBQuestion, q2)
+        assert (b.correct_option, b.explanation, b.explanation_source) == ('A', why, 'staff')
+        assert {r.status for r in QuestionReport.query.filter_by(question_id=q2)} == {'fixed'}
+        assert {r.status for r in QuestionReport.query.filter_by(question_id=q1)} == {'open'}   # not in the list
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0
+        QuestionReport.query.filter(QuestionReport.question_id.in_([q1, q2])).delete(synchronize_session=False)
+        db.session.commit()

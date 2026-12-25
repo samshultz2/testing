@@ -10,7 +10,11 @@ Two kinds of correction:
   ("4:01" for 4:1).
 * A list of single corrections in data/question_fixes.json: a misspelt word
   or a broken formula in one question, or a wrong answer key (field
-  "correct_option": the letter it is now and the right letter). Each names its question by a
+  "correct_option": the letter it is now and the right letter), a new
+  "Why the answer is correct" (field "explanation" with "set": the whole
+  text; it replaces an empty, imported or AI one, never one staff wrote), or
+  closing the question's open reports (field "report": "fixed" or
+  "dismissed"). Each names its question by a
   fingerprint of the question's wording (a hash, so the file holds no
   questions) and the text it replaces, so a correction is made only where
   that text is still there.
@@ -36,6 +40,7 @@ FIXES = os.path.join(ROOT, 'data', 'question_fixes.json')
 OPTION_FIELDS = ('option_a', 'option_b', 'option_c', 'option_d', 'option_e')
 FIELDS = ('question_text',) + OPTION_FIELDS + ('explanation',)
 ANSWER = 'correct_option'          # a wrong key: changed only while it is still the old letter
+REPORT = 'report'                  # close the question's open reports: 'fixed' | 'dismissed'
 
 
 def fingerprint(text):
@@ -153,6 +158,14 @@ def fix_row(row, fixes_for=(), chemistry=False, rules=True):
             if (new.get(f) or '').strip().upper() == fx['old'].upper():
                 new[f] = fx['new'].upper()
             continue
+        if f == REPORT:
+            continue
+        if fx.get('set'):
+            # a whole new text: only over an empty, imported or AI one (or the
+            # text it was written to replace), never over what staff wrote
+            if not new.get(f) or row.get('explanation_source') != 'staff' or new.get(f) == fx.get('old'):
+                new[f] = fx['new']
+            continue
         if new.get(f):
             new[f] = apply_one(new[f], fx)
     if rules:
@@ -160,35 +173,69 @@ def fix_row(row, fixes_for=(), chemistry=False, rules=True):
             if new.get(f):
                 new[f] = rule_fix(new[f], chemistry=chemistry)
         new.update(ratio_fix({f: new.get(f) for f in OPTION_FIELDS}))
-    return {f: v for f, v in new.items() if v != row.get(f)}
+    return {f: v for f, v in new.items() if v != row.get(f) and f != 'explanation_source'}
 
 
 def apply_fixes(fixes, write=False, log=print, subject_ids=None):
-    """Correct the current school's bank (or just these subjects). Returns the
-    number of questions changed."""
-    from models import db, Subject, MockJAMBQuestion as Q
+    """Correct the current school's bank (or just these subjects), and close
+    the open reports the list settles. Returns the number of questions changed."""
+    from models import db, Subject, MockJAMBQuestion as Q, QuestionReport
     by_print = {}
     for fx in fixes:
         by_print.setdefault(fx['fp'], []).append(fx)
     names = {s.id: (s.name or '').lower() for s in Subject.query.all()}
     science = {i for i, n in names.items() if any(k in n for k in ('biol', 'chem', 'phys'))}
     chem = {i for i in science if 'chem' in names[i]}
-    changed = 0
+    reported = {r.question_id for r in QuestionReport.query.filter_by(status='open').all()}
+    changed, rekey, settle = 0, [], []
     query = Q.query if subject_ids is None else Q.query.filter(Q.subject_id.in_(subject_ids))
     for q in query.order_by(Q.id).all():
+        mine = by_print.get(fingerprint(q.question_text), ())
         row = {f: getattr(q, f) for f in FIELDS + (ANSWER,)}
-        diff = fix_row(row, by_print.get(fingerprint(q.question_text), ()), chemistry=q.subject_id in chem,
-                       rules=q.subject_id in science)
-        if not diff:
+        row['explanation_source'] = q.explanation_source
+        diff = fix_row(row, mine, chemistry=q.subject_id in chem, rules=q.subject_id in science)
+        close = next((fx['new'] for fx in mine if fx['field'] == REPORT), None) if q.id in reported else None
+        if not diff and not close:
             continue
         changed += 1
         for f, v in diff.items():
             if f != 'explanation':
                 log('  #%d %s: %s  ->  %s' % (q.id, f.replace('_', ' '), _short(row[f]), _short(v)))
+            else:
+                log('  #%d why the answer is correct: %s' % (q.id, _short(v)))
             if write:
                 setattr(q, f, v)
+        if close:
+            log('  #%d reports: marked %s' % (q.id, close))
+        if not write:
+            continue
+        if 'explanation' in diff:
+            q.explanation_source = 'staff'
+        if ANSWER in diff:
+            q.ai_answer_check = q.ai_answer = q.ai_checked_at = None    # a new key: check it afresh
+            rekey.append(q)
+        if close:
+            if q.ai_answer_check == 'differ':
+                if close == 'dismissed':
+                    q.ai_answer_check = 'kept'      # the key stays: don't report it again
+                else:
+                    q.ai_answer_check = q.ai_answer = q.ai_checked_at = None
+            settle.append((q.id, close))
     if write and changed:
         db.session.commit()
+        from utils import study_work
+        for qid, status in settle:
+            study_work.resolve_reports(qid, status)
+        db.session.commit()
+        if rekey:
+            # saved answers to a question whose key changed are marked again
+            from utils import mock_running
+            for q in rekey:
+                try:
+                    mock_running.remark(q)
+                except Exception as e:  # noqa: BLE001
+                    db.session.rollback()
+                    log('  #%d could not re-mark saved answers: %s' % (q.id, e))
     return changed
 
 
