@@ -656,3 +656,57 @@ def test_more_facts_from_past_questions_land_in_the_notes():
                 assert any(first in n for n in notes.values()), (extra, part, head)
                 checked += 1
     assert checked > 50
+
+
+def test_every_commerce_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import commerce as com, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = [t['name'] for s in _j.load(open('data/jamb_syllabi/commerce.json'))['sections'] for t in s['topics']]
+    notes = com.topics()
+    assert len(coded) == 16 and set(notes) == set(coded) == set(com.KEYWORDS)
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith('## ') and easy, name
+        assert len(full.split()) > 600, name
+        assert 'Common traps' in full and 'Quick revision' in full, name
+        assert '$' not in body, name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        assert '<script' not in str(tn.render(body)), name
+    assert 'uberrimae fidei' in notes['Aids-to-Trade'] and 'N43,750' in notes['Purchase and Sale of Goods']
+    assert match('Commerce', 'Aids to Trade') == 'Aids-to-Trade'
+    assert match('Commerce', 'Introduction to Commerce') == 'Commerce'
+    assert match('Commerce', 'Business Finance & Institutions') == 'Financing Business'
+    assert match('Commerce', 'Business Environment') == 'Business Environment and Social Responsibility'
+    assert match('Commerce', 'Sole proprietorship') == 'Business Units'
+    assert match('Commerce', 'Football') is None
+
+
+def test_commerce_notes_install_but_not_in_computer_studies(app):
+    from models import MockJAMBSyllabus
+    from utils import ready_notes, topic_notes as tn
+    with app.app_context():
+        s = Subject(name='Commerce ' + uuid.uuid4().hex[:4], is_active=True)
+        c = Subject(name='Comp ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add_all([s, c]); db.session.flush()
+        db.session.add(MockJAMBSyllabus(subject_id=c.id, subject_name='COMP'))
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN Q ' + uuid.uuid4().hex[:6], option_a='a',
+                                        option_b='b', correct_option='A', marks=1, topic='Insurance'))
+        db.session.commit()
+        sid, cid = s.id, c.id
+        try:
+            assert ready_notes.module_for_subject(c) is None
+            ready_notes.reset()
+            n = tn.note_for(sid, 'Aids-to-Trade')
+            assert n and n.source == 'ready' and n.status == 'published'
+            assert tn.note_for(sid, 'Insurance').body == n.body
+        finally:
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            MockJAMBSyllabus.query.filter_by(subject_id=cid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+            db.session.delete(db.session.get(Subject, cid))
+            db.session.commit()
+            ready_notes.reset()

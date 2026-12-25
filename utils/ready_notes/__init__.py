@@ -27,7 +27,10 @@ STATUS = 'ready_notes_status'               # {subject_id: last install result}
 SETTING = 'ready_notes_installed'          # {subject_id: {'v': version, 'fp': {topic: sha}}}
 SUBJECTS = {'biology': 'biology', 'chemistry': 'chemistry', 'physics': 'physics',
             'mathematics': 'mathematics', 'general mathematics': 'mathematics', 'economics': 'economics',
-            'government': 'government'}          # normalised subject name -> module
+            'government': 'government', 'commerce': 'commerce'}          # normalised subject name -> module
+# how a syllabus code/label must start to be the subject (default: its first 3
+# letters); 'COMP' (Computer Studies) is not 'COMM' (Commerce)
+_CODE = {'commerce': 'comm'}
 
 
 # What has been checked is remembered only for the current request (or app
@@ -104,7 +107,7 @@ def module_for_subject(subject):
                     low = re.sub(r'^(utme|ssce|wassce|ssc)', '', low)
                     m = None if _other_subject(low) else next(
                         (importlib.import_module('utils.ready_notes.' + v) for k, v in SUBJECTS.items()
-                         if ' ' not in k and low.startswith(k[:3])), None)
+                         if ' ' not in k and low.startswith(_CODE.get(k, k[:3]))), None)
                 if m is not None:
                     return m
     except Exception:  # noqa: BLE001
