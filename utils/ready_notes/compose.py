@@ -78,3 +78,15 @@ def add_step(body, title, md, tricks_line):
     easy = (easy[:m.start()].rstrip('\n') + '\n\n' + block + '\n' + easy[m.start():]) if m \
         else easy.rstrip('\n') + '\n\n' + block
     return full + sep + easy
+
+
+def add_shortcuts(body, md, tricks_line):
+    """Exam shortcuts in both places a student looks: an "## Exam shortcuts"
+    section in the full notes (before Common traps) and the last step of
+    Easy ways to remember."""
+    lines = md.strip('\n').split('\n')
+    head = re.match(r'## [^🧠]*🧠\s*(.*)$', lines[0]) if lines else None
+    section = ('🧠 **%s**\n' % head.group(1).strip() if head and head.group(1).strip() else '') + \
+        '\n'.join(lines[1:] if lines and lines[0].startswith('## ') else lines)
+    body = add_facts(body, {'Exam shortcuts': section}, tricks_line)
+    return add_step(body, 'Exam shortcuts', md, tricks_line)

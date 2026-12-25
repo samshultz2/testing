@@ -347,7 +347,9 @@ def test_every_mathematics_note_is_well_formed():
     from utils.ready_notes import maths_shortcuts, phy_shortcuts, physics as phy
     assert set(maths_shortcuts.S) == set(mth._PARTS) and set(phy_shortcuts.S) == set(phy._PARTS)
     for name, body in list(notes.items()) + list(phy.topics().items()):   # every topic ends with its shortcuts
-        assert '=== Step: Exam shortcuts ===' in body.partition(tn.TRICKS)[2], name
+        full_part, _s, easy_part = body.partition(tn.TRICKS)
+        assert '=== Step: Exam shortcuts ===' in easy_part, name
+        assert '## Exam shortcuts' in full_part and full_part.index('## Exam shortcuts') < full_part.rindex('## Common traps'), name
         assert body.rstrip().endswith(body[body.rindex('## Quick summary'):].rstrip()), name
     assert 'b^2 - 4ac' in notes['Polynomials'] and 'ad - bc' in notes['Matrices and Determinants']
     assert match('Mathematics', 'Quadratic equations') == 'Polynomials'

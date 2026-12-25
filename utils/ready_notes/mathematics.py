@@ -7,7 +7,7 @@ and does not get these notes.
 from utils.ready_notes import maths_number, maths_algebra, maths_geometry, maths_calcstat
 from utils.ready_notes.compose import compose
 
-VERSION = '1'
+VERSION = '2'
 
 _PARTS = {}
 for _m in (maths_number, maths_algebra, maths_geometry, maths_calcstat):
@@ -25,12 +25,12 @@ except ImportError:
     pass
 
 # exam shortcuts: the last step of every topic's "Easy ways to remember"
-from utils.ready_notes.compose import add_step as _step
+from utils.ready_notes.compose import add_shortcuts as _shortcuts
 from utils.ready_notes.maths_shortcuts import S as _SHORT
 from utils.topic_notes import TRICKS as _T
 for _part, _md in _SHORT.items():
     if _part in _PARTS:
-        _PARTS[_part] = _step(_PARTS[_part], 'Exam shortcuts', _md, _T)
+        _PARTS[_part] = _shortcuts(_PARTS[_part], _md, _T)
 
 _TOPICS = ['Number bases / Modular Arithmetic', 'Fractions, Decimals, Approximations and Percentages',
            'Indices, Logarithms and Surds', 'Sets', 'Polynomials', 'Variation', 'Inequalities', 'Progression',
