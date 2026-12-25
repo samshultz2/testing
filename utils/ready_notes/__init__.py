@@ -25,7 +25,7 @@ import json
 SOURCE = 'ready'
 STATUS = 'ready_notes_status'               # {subject_id: last install result}
 SETTING = 'ready_notes_installed'          # {subject_id: {'v': version, 'fp': {topic: sha}}}
-SUBJECTS = {'biology': 'biology'}          # normalised subject name -> module
+SUBJECTS = {'biology': 'biology', 'chemistry': 'chemistry'}          # normalised subject name -> module
 
 
 # What has been checked is remembered only for the current request (or app

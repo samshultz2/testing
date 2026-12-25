@@ -160,10 +160,36 @@ def _render(body):
             out.append('</%s>' % lst)
             lst = None
 
+    table = []
+
+    def flush_table():
+        # "| a | b |" lines; a "|---|---|" line marks the row above as the header
+        if not table:
+            return
+        rows = [[c.strip() for c in r.strip().strip('|').split('|')] for r in table]
+        head = None
+        if len(rows) > 1 and all(re.match(r'^:?-{2,}:?$', c) for c in rows[1] if c):
+            head, rows = rows[0], rows[2:]
+        cell = 'border:1px solid #cbd5e1;padding:.4rem .55rem;vertical-align:top;text-align:left'
+        h = ['<div class="tn-table" style="overflow-x:auto;margin:.6rem 0"><table style="border-collapse:collapse;'
+             'width:100%;font-size:.9em">']
+        if head:
+            h.append('<tr>%s</tr>' % ''.join('<th style="%s;background:#eef2ff;color:#1e1b4b">%s</th>' % (cell, _inline(c)) for c in head))
+        for r in rows:
+            h.append('<tr>%s</tr>' % ''.join('<td style="%s">%s</td>' % (cell, _inline(c)) for c in r))
+        h.append('</table></div>')
+        out.append(''.join(h))
+        table.clear()
+
     step = 0
     for raw in str(body).replace('\r', '').split('\n'):
         line = raw.rstrip()
         s = line.strip()
+        if s.startswith('|') and s.endswith('|') and len(s) > 2:
+            flush_para(); close_list()
+            table.append(s)
+            continue
+        flush_table()
         if not s:
             flush_para(); close_list()
             continue
@@ -200,7 +226,7 @@ def _render(body):
             continue
         close_list()
         para.append(s)
-    flush_para(); close_list()
+    flush_table(); flush_para(); close_list()
     return Markup('\n'.join(out))
 
 
