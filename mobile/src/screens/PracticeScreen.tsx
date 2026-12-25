@@ -341,14 +341,30 @@ export default function PracticeScreen({ route, navigation }: any) {
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 10, borderBottomWidth: 1, borderBottomColor: C.line }}>
-        <Text style={{ flex: 1, fontWeight: '700', color: C.ink }} numberOfLines={1}>{data?.title || title} · {i + 1}/{items.length}</Text>
+        <Text style={{ flex: 1, fontWeight: '700', color: C.ink }} numberOfLines={1}>{data?.title || title}</Text>
+        <Text style={{ fontWeight: '700', color: C.ink, marginLeft: 6, marginRight: 8 }}>{i + 1}/{items.length}</Text>
         {q.calc || data?.calculator || isCalcSubject(q.subject) ? <CalcButton onPress={() => navigation.navigate('Calculator')} /> : null}
         {quiz && !handedIn ? <Text style={{ fontWeight: '700', fontSize: 17, color: left < 60 ? C.bad : C.brandDark }}>{fmtClock(left)}</Text>
           : <Pressable onPress={() => finishedAll && setShowRes(true)} hitSlop={8} accessibilityRole={finishedAll ? 'button' : undefined}>
               <Text style={{ color: C.brandDark, fontWeight: '700' }}>{score} right{finishedAll ? ' ›' : ''}</Text></Pressable>}
       </View>
-      {data?.step ? <Text style={{ backgroundColor: '#f5f3ff', color: '#4c1d95', paddingVertical: 7, paddingHorizontal: 10, fontSize: 12.5 }}>
-        <Text style={{ fontWeight: '800', color: '#4c1d95' }}>{data.step.label}</Text> · get {data.step.want} of {data.step.need} right to {data.step.last ? 'finish the topic' : 'open the next step'}</Text> : null}
+      {data?.step ? (
+        <View style={{ backgroundColor: '#f5f3ff', paddingVertical: 8, paddingHorizontal: 10 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Text style={{ fontWeight: '800', color: '#4c1d95', fontSize: 13 }}>
+              {finishedAll ? `All ${items.length} answered` : `Question ${i + 1} of ${items.length} · ${items.length - items.filter((x) => marks[x.id]).length} left`}</Text>
+            <Text style={{ color: '#047857', fontWeight: '700', fontSize: 12.5 }}>{score} right · need {data.step.want}</Text>
+          </View>
+          <View style={{ flexDirection: 'row', gap: 3, marginTop: 6 }}>
+            {items.map((x, n) => {
+              const m = marks[x.id];
+              return <View key={x.id} style={{ flex: 1, height: 6, borderRadius: 3,
+                backgroundColor: m ? (m.correct ? '#10b981' : '#ef4444') : n === i ? '#7c3aed' : '#ddd6fe' }} />;
+            })}
+          </View>
+          <Text style={{ color: '#4c1d95', fontSize: 12, marginTop: 6 }} numberOfLines={2}>
+            <Text style={{ fontWeight: '800', color: '#4c1d95' }}>{data.step.label}</Text> · get {data.step.want} of {data.step.need} right to {data.step.last ? 'finish the topic' : 'open the next step'}</Text>
+        </View>) : null}
       {offline ? <Text style={{ backgroundColor: C.soft, color: C.brandDark, padding: 6, fontSize: 12, textAlign: 'center' }}>Kept on this phone — marked here, sent to your school when you are online</Text> : null}
       {err ? <Text style={{ backgroundColor: '#fff6f5', color: C.bad, padding: 8 }} onPress={() => setErr('')}>{err}</Text> : null}
       <QuestionView base={baseUrl} onPick={answer} local={offline}

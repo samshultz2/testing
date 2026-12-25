@@ -75,7 +75,10 @@
     function score() { return state.filter(function (s) { return s.ok === true; }).length; }
     function answered() { return state.filter(function (s) { return MODE === 'quiz' ? s.sel : s.done; }).length; }
     function header() {
-      count.textContent = finished ? 'Finished' : ('Question ' + (i + 1) + ' of ' + ITEMS.length);
+      count.textContent = finished ? 'Finished' : ('Question ' + (i + 1) + ' of ' + ITEMS.length
+        + (cfg.step ? ' · ' + (ITEMS.length - answered()) + '\u00a0left' : ''));
+      var live = document.getElementById('sxStepLive');
+      if (live && cfg.step) live.textContent = score() + ' right so far · need ' + cfg.step.want + ' of ' + cfg.step.need;
       bar.style.width = (100 * (finished ? ITEMS.length : answered()) / ITEMS.length) + '%';
       var sc = document.querySelector('#sxScore span');
       if (sc) sc.textContent = score() + ' / ' + state.filter(function (s) { return s.done; }).length;
