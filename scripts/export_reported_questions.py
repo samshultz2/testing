@@ -56,7 +56,13 @@ def _kind(sub):
     return m.__name__.rsplit('.', 1)[-1] if m is not None else norm_subject(sub.name)
 
 
-def export(subject):
+def _has_picture(q):
+    return bool(q.image_url or q.needs_image or q.image_required)
+
+
+def export(subject, pictures=False):
+    """Questions with a picture are left out (they are checked by hand on the
+    Reported questions page) unless ``pictures``."""
     from models import db, Subject, MockJAMBQuestion as Q
     from utils.jamb_blueprint import norm_subject
     want = {subject.lower(), norm_subject(subject)}
@@ -66,7 +72,9 @@ def export(subject):
         if sub is None or not ({_kind(sub), (sub.name or '').lower(), norm_subject(sub.name)} & want):
             continue
         for qid, reps in by_q.items():
-            rows.append(dict(_row(db.session.get(Q, qid), reps), subject=sub.name))
+            q = db.session.get(Q, qid)
+            if pictures or not _has_picture(q):
+                rows.append(dict(_row(q, reps), subject=sub.name))
     return rows
 
 
@@ -83,6 +91,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='Export reported questions for one subject.')
     ap.add_argument('--subdomain', help='The school to read (default: the first active one).')
     ap.add_argument('--subject', nargs='+', help='e.g. chemistry, physics, government (omit to list the subjects).')
+    ap.add_argument('--with-pictures', action='store_true',
+                    help='Include questions with a picture (left out by default: they are done by hand).')
     ap.add_argument('--out', help='File to write (default: static/rq-<random>.json.gz).')
     args = ap.parse_args(argv)
 
@@ -107,7 +117,7 @@ def main(argv=None):
                 print('%-40s --subject %-22s %d question%s' % (name, arg, n, '' if n == 1 else 's'))
             return 0
         args.subject = ' '.join(args.subject) if args.subject else None
-        data = export(args.subject)
+        data = export(args.subject, pictures=args.with_pictures)
     if not data:
         print('No open reports for %s.' % args.subject)
         return 0

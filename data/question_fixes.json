@@ -10236,11 +10236,6 @@
 "new": "Dicotyledoneae and Dicotyledoneae"
 },
 {
-"fp": "b2cce6aad3f5decc",
-"field": "report",
-"new": "dismissed"
-},
-{
 "fp": "1ff867f2e09d2c9c",
 "field": "option_b",
 "set": true,
@@ -10404,17 +10399,6 @@
 "field": "question_text",
 "set": true,
 "new": "The diagram above is an illustration of organisms in an air-tight aquarium. The most important factor needed by the organisms is"
-},
-{
-"fp": "821ae1e2b120e1dc",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] In a sealed aquarium nothing new gets in except light.[br][b]Why the answer is right:[/b][ul][*]The plants use light to photosynthesise.[*]Photosynthesis gives the animals oxygen and food, so everything depends on light energy.[/ul][b]Answer:[/b] Light energy"
-},
-{
-"fp": "821ae1e2b120e1dc",
-"field": "report",
-"new": "dismissed"
 },
 {
 "fp": "e788cc564de9ae4b",
@@ -10604,22 +10588,6 @@
 "field": "option_b",
 "set": true,
 "new": "Centromere"
-},
-{
-"fp": "6edbfd7230b7ddb0",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "2f31f09a82e23c9d",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] In humans a female is XX and a male is XY.[br][b]Why the answer is right:[/b][ul][*]A normal male comes from an egg (X) fertilised by a sperm carrying Y, giving XY.[/ul][b]Why the others are wrong:[/b][ul][*]XX: Female.[*]YY: Not possible: an egg always carries an X.[/ul][b]Answer:[/b] XY"
-},
-{
-"fp": "2f31f09a82e23c9d",
-"field": "report",
-"new": "dismissed"
 },
 {
 "fp": "da225872bdee1fd0",
@@ -10883,71 +10851,6 @@
 "field": "option_a",
 "set": true,
 "new": "upper epidermis"
-},
-{
-"fp": "8027fb6fda4afc9f",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "81ca5207516d98fc",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "a6e4e26161ff86a5",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "493068a8bdb7b895",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "6c7bd1d588b82d00",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "5411986fbbfcb372",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "e24743bc85bcef03",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "afbe3d477bf5efa5",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "f4f6253801bb9c3b",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "896d0ed1d07493d7",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "1698a3fbf304107f",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "f5f4efa54788e686",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "475ad943d91261ec",
-"field": "report",
-"new": "dismissed"
 },
 {
 "fp": "61e236734e08aa54",
@@ -11400,55 +11303,10 @@
 "new": "fixed"
 },
 {
-"fp": "3e93084aab3de37e",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "0a2441b546e9a660",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "c47e42cbc3069d30",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "1a319dc8dbcc7568",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "19c752973559a4ad",
-"field": "report",
-"new": "dismissed"
-},
-{
 "fp": "a16786bbef767688",
 "field": "option_b",
 "set": true,
 "new": "parietal"
-},
-{
-"fp": "a16786bbef767688",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "1e47dac3019cc383",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "257eabc9f9302e06",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "45f54c0c64669c19",
-"field": "report",
-"new": "dismissed"
 },
 {
 "fp": "5578d454a6f9799d",
@@ -11457,31 +11315,16 @@
 "new": "IV"
 },
 {
-"fp": "5578d454a6f9799d",
-"field": "report",
-"new": "dismissed"
-},
-{
 "fp": "931d5f6d4f7d4855",
 "field": "option_b",
 "set": true,
 "new": "Inferior"
 },
 {
-"fp": "931d5f6d4f7d4855",
-"field": "report",
-"new": "dismissed"
-},
-{
 "fp": "a64eac936f425cbc",
 "field": "question_text",
 "set": true,
 "new": "The diagram above shows the sequence of events in early cell division. Study the diagram and answer the question. In which of the following cells is this division likely to take place?"
-},
-{
-"fp": "a64eac936f425cbc",
-"field": "report",
-"new": "dismissed"
 },
 {
 "fp": "6fc3109b3c2e0889",
@@ -11736,31 +11579,6 @@
 "fp": "b65d1f1f47dfd5f4",
 "field": "report",
 "new": "fixed"
-},
-{
-"fp": "8b9ebb8908f4f788",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "8fb22859b012a125",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "afef6de966c215da",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "2e407f84fe52d72c",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "f8345f280aaa9c8d",
-"field": "report",
-"new": "dismissed"
 },
 {
 "fp": "9c014a3cd65a24e9",
@@ -12075,41 +11893,6 @@
 "new": "fixed"
 },
 {
-"fp": "57c726da3e0cf99d",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "98c1146bc58f7514",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "bb1185091f166056",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "1fc0743f656930ae",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "069366f4c11c96b1",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "622814204636944f",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "e43bfadef980aae9",
-"field": "report",
-"new": "dismissed"
-},
-{
 "fp": "ccebec3ace034829",
 "field": "question_text",
 "set": true,
@@ -12144,11 +11927,6 @@
 "field": "option_e",
 "set": true,
 "new": "\\(3.5 \\times 10^{4}\\) kcal obtained at level II would increase"
-},
-{
-"fp": "ccebec3ace034829",
-"field": "report",
-"new": "dismissed"
 },
 {
 "fp": "f09108bcff0ad7a5",
@@ -12575,332 +12353,15 @@
 "new": "dismissed"
 },
 {
-"fp": "7ac5851d8e265a91",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "3d81544cb0d5d279",
-"field": "report",
-"new": "dismissed"
-},
-{
 "fp": "c7d901c65be134e9",
 "field": "question_text",
 "set": true,
 "new": "The diagram above is an illustration of a stage in a biological process. Study it and answer this question. What stage of cell division is illustrated in the diagram?"
 },
 {
-"fp": "c7d901c65be134e9",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "55686a78dce82041",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "8ea5b661f6e6f119",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "bbf730b88c87d171",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "59e6b1eb85204b01",
-"field": "report",
-"new": "dismissed"
-},
-{
-"fp": "b2cce6aad3f5decc",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Monocots have a fibrous root system; dicots have a tap root system.[br][b]Why the answer is right:[/b][ul][*]A fibrous system is a bunch of thin roots of about the same size growing from the base of the stem: monocot (diagram I).[*]A tap root system has one main root with smaller side roots: dicot (diagram II).[/ul][b]Answer:[/b] Monocotyledoneae and Dicotyledoneae[br][b]Remember:[/b] Fibrous = grasses and maize (monocots); tap root = beans and mango (dicots)."
-},
-{
-"fp": "6edbfd7230b7ddb0",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The centromere is the point where the two chromatids of a chromosome are held together.[br][b]Why the answer is right:[/b][ul][*]During division it is the constriction near the middle of the X-shaped chromosome.[*]The spindle fibres attach to the chromosome there.[/ul][b]Why the others are wrong:[/b][ul][*]Chromatid: Each of the two arms (copies) joined at the centromere.[*]Chromatin: The loose, uncoiled form of DNA seen before division.[/ul][b]Answer:[/b] Centrtomere"
-},
-{
-"fp": "8027fb6fda4afc9f",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Each stoma is bordered by two bean-shaped guard cells.[br][b]Why the answer is right:[/b][ul][*]Guard cells contain chloroplasts and change shape to open and close the stoma.[/ul][b]Why the others are wrong:[/b][ul][*]stoma: The pore itself, the gap between the guard cells.[*]cuticle: The waxy layer on top of the epidermis.[/ul][b]Answer:[/b] Guard cell"
-},
-{
-"fp": "81ca5207516d98fc",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The outer layer of a root (the epidermis or piliferous layer) surrounds and covers all the tissues inside it.[br][b]Why the answer is right:[/b][ul][*]Its main job is to enclose and protect the inner tissues; some of its cells grow out as root hairs.[/ul][b]Why the others are wrong:[/b][ul][*]produce lateral roots: Lateral roots grow from the pericycle, deep inside.[*]produce cork: Cork comes from the cork cambium in older roots.[/ul][b]Answer:[/b] Surround inner tissues"
-},
-{
-"fp": "a6e4e26161ff86a5",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Melanin (the skin pigment) and keratin are made in the Malpighian layer.[br][b]Why the answer is right:[/b][ul][*]This is the deepest, living layer of the epidermis, just above the dermis.[*]Its cells divide constantly to replace the outer layers.[/ul][b]Why the others are wrong:[/b][ul][*]the cornified layer: The outer layer of dead, keratin-filled cells; it does not make anything.[/ul][b]Answer:[/b] 2[br][b]Remember:[/b] Malpighian layer = Making layer (new cells, melanin, keratin)."
-},
-{
-"fp": "493068a8bdb7b895",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Lymph vessels drain tissue fluid and carry it back towards the blood.[br][b]Why the answer is right:[/b][ul][*]They are thin-walled tubes with valves.[*]In a diagram they are usually drawn beside the blood vessels, or ending blindly in the tissue.[/ul][b]Answer:[/b] Lymph vessel"
-},
-{
-"fp": "6c7bd1d588b82d00",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Blood vessels run through the parts of an organ that carry its living, working tissues.[br][b]Why the answer is right:[/b][ul][*]In the skin they lie in the dermis, below the epidermis, which has no blood vessels.[*]The structure marked as the answer is the layer that holds these vessels.[/ul][b]Answer:[/b] V[br][b]Watch out:[/b] The epidermis has no blood vessels; that is why a shallow scratch does not bleed."
-},
-{
-"fp": "5411986fbbfcb372",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The pericycle is the outermost layer of the stele (the vascular cylinder), just inside the endodermis.[br][b]Why the answer is right:[/b][ul][*]In a root diagram it is the thin ring between the endodermis and the xylem and phloem.[*]Lateral roots grow from it.[/ul][b]Answer:[/b] Pericycle"
-},
-{
-"fp": "e24743bc85bcef03",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Root hairs absorb water from the soil.[br][b]Why the answer is right:[/b][ul][*]They are long, thin outgrowths of the root's outer cells, just behind the tip.[*]Their huge surface area takes in water by osmosis.[/ul][b]Answer:[/b] III[br][b]Watch out:[/b] The root cap protects the tip; it does not absorb water."
-},
-{
-"fp": "afbe3d477bf5efa5",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A Biology drawing is marked on its labels and label lines as well as on its shape.[br][b]Why the answer is right:[/b][ul][*]Every label must be correct.[*]Each guideline must be a straight line that touches the structure it names; a line that stops short earns no mark.[/ul][b]Answer:[/b] Labels were wrong and the guidelines were not touching the structures"
-},
-{
-"fp": "f4f6253801bb9c3b",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Spirogyra (and some other algae) has a slimy mucilage layer outside its cellulose wall.[br][b]Why the answer is right:[/b][ul][*]The mucilage makes the filament slippery and protects it.[*]In a diagram it is the outermost layer, around the cell wall.[/ul][b]Answer:[/b] Mucilage wall"
-},
-{
-"fp": "896d0ed1d07493d7",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Chloroplasts are the organelles that carry out photosynthesis.[br][b]Why the answer is right:[/b][ul][*]In a plant cell diagram they are the small green, oval bodies in the cytoplasm (in Spirogyra, a spiral band).[/ul][b]Why the others are wrong:[/b][ul][*]chlorophyll: The green pigment inside the chloroplast, not a part you can label.[/ul][b]Answer:[/b] Chloroplast"
-},
-{
-"fp": "1698a3fbf304107f",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Chloroplasts are found only in cells that carry out photosynthesis.[br][b]Why the answer is right:[/b][ul][*]In a leaf these are the palisade and spongy mesophyll cells, and the guard cells of the stomata.[*]The epidermis, xylem and phloem have no chloroplasts.[/ul][b]Answer:[/b] III, VIII and XI"
-},
-{
-"fp": "f5f4efa54788e686",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Canine teeth are long, pointed and curved.[br][b]Why the answer is right:[/b][ul][*]They are used to seize (catch) and tear prey.[*]They are large in carnivores such as the dog.[/ul][b]Why the others are wrong:[/b][ul][*]cutting of large piece of food: Done by the incisors.[*]Grinding of food: Done by the premolars and molars.[/ul][b]Answer:[/b] Seizure and tearing of prey"
-},
-{
-"fp": "475ad943d91261ec",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A cell placed in water takes in water by osmosis.[br][b]Why the answer is right:[/b][ul][*]It swells and becomes turgid.[*]The condition shown comes from the excess water in that structure.[/ul][b]Answer:[/b] Excess water in structure labelled I"
-},
-{
-"fp": "3e93084aab3de37e",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The testa is the seed coat, the protective outer covering of a seed.[br][b]Why the answer is right:[/b][ul][*]In a bean seed it lies over the cotyledons as a thin skin.[*]It is included in the outer part shown in the diagram.[/ul][b]Answer:[/b] Is included in the part numbered (1)"
-},
-{
-"fp": "0a2441b546e9a660",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Pollination is the transfer of pollen grains from an anther to a stigma.[br][b]Why the answer is right:[/b][ul][*]The answer names the anther (where pollen is made) and then the stigma (where it lands).[/ul][b]Answer:[/b] II to III[br][b]Remember:[/b] Pollination: anther → stigma. Fertilisation: male nucleus → ovule."
-},
-{
-"fp": "c47e42cbc3069d30",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The placenta is the organ through which the embryo gets food, water and oxygen from the mother's blood.[br][b]Why the answer is right:[/b][ul][*]It is joined to the embryo by the umbilical cord.[*]The placenta also takes away the embryo's waste.[/ul][b]Answer:[/b] II"
-},
-{
-"fp": "1a319dc8dbcc7568",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The oviduct (Fallopian tube) carries the egg from the ovary to the uterus.[br][b]Why the answer is right:[/b][ul][*]In a diagram of the female system it is the narrow tube on each side, with a funnel near the ovary.[*]Fertilisation happens in the oviduct.[/ul][b]Answer:[/b] Oviduct"
-},
-{
-"fp": "19c752973559a4ad",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The acrosome at the tip of the sperm head contains enzymes.[br][b]Why the answer is right:[/b][ul][*]These enzymes digest the membrane around the egg, so the sperm can get in.[/ul][b]Why the others are wrong:[/b][ul][*]the middle piece: It has mitochondria that release energy for swimming.[*]the tail: It moves the sperm.[/ul][b]Answer:[/b] I"
-},
-{
-"fp": "a16786bbef767688",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Placentation is the way ovules are attached inside the ovary.[br][b]Why the answer is right:[/b][ul][*]In basal placentation one ovule (or a few) is attached at the base (floor) of the ovary, as in sunflower.[/ul][b]Why the others are wrong:[/b][ul][*]marginal: Ovules along one edge, as in beans.[*]axile: Ovules on a central axis, in compartments, as in orange.[*]parietal: Ovules on the ovary wall, as in pawpaw.[/ul][b]Answer:[/b] Basal"
-},
-{
-"fp": "1e47dac3019cc383",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] In many flowers the carpels are joined (fused) together.[br][b]Why the answer is right:[/b][ul][*]The ovaries at their base are then fused into one ovary.[*]The part pointed to is the joined ovaries at the bottom of the carpels.[/ul][b]Answer:[/b] Fused ovaries"
-},
-{
-"fp": "257eabc9f9302e06",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Many simple organisms (for example Spirogyra and Rhizopus) can reproduce in two ways.[br][b]Why the answer is right:[/b][ul][*]They reproduce asexually (by fragmentation or spores) when conditions are good.[*]They reproduce sexually (by conjugation) when conditions are poor.[/ul][b]Answer:[/b] Sexual and asexual means"
-},
-{
-"fp": "45f54c0c64669c19",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A frog's life cycle passes through tadpole stages before the adult.[br][b]Why the answer is right:[/b][ul][*]The young tadpole breathes with external gills, then internal gills.[*]The adult frog breathes with lungs, through its moist skin, and through the lining of its mouth.[*]The stage marked 3 in this cycle breathes through its skin.[/ul][b]Answer:[/b] Through the skin"
-},
-{
-"fp": "5578d454a6f9799d",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The female gamete is the egg cell (ovum, or the egg cell inside the ovule of a plant).[br][b]Why the answer is right:[/b][ul][*]It is the large, non-moving cell, compared with the small, moving male gametes.[/ul][b]Answer:[/b] III"
-},
-{
-"fp": "931d5f6d4f7d4855",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] An ovary is superior when it sits above the point where the sepals, petals and stamens are attached on the receptacle.[br][b]Why the answer is right:[/b][ul][*]The other floral parts grow from below it, as in hibiscus.[*]An inferior ovary sits below them, inside the receptacle, as in guava.[/ul][b]Why the others are wrong:[/b][ul][*]Gamosepalous: This describes joined sepals, not the ovary's position.[/ul][b]Answer:[/b] Superior"
-},
-{
-"fp": "a64eac936f425cbc",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The sequence shown is mitosis, which happens in ordinary body (somatic) cells.[br][b]Why the answer is right:[/b][ul][*]A muscle cell is a body cell, made by mitosis.[/ul][b]Why the others are wrong:[/b][ul][*]Sperm cell: Sperm cells are made by meiosis.[/ul][b]Answer:[/b] Muscle cell"
-},
-{
-"fp": "8b9ebb8908f4f788",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] In epigeal germination (as in the bean) the cotyledons are carried above the ground.[br][b]Why the answer is right:[/b][ul][*]They turn green and carry out photosynthesis for the young seedling until its first leaves take over.[/ul][b]Answer:[/b] Carry out initial photosynthesis for the seedlings"
-},
-{
-"fp": "8fb22859b012a125",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Disruptive colouration is bold patches or stripes that break up an animal's outline.[br][b]Why the answer is right:[/b][ul][*]The larva's pattern makes its shape hard for a predator to pick out against its background.[/ul][b]Why the others are wrong:[/b][ul][*]countershading: Dark above and pale below.[*]mimicry: Looking like another organism.[/ul][b]Answer:[/b] Disruptive colouration"
-},
-{
-"fp": "afef6de966c215da",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The maxillary palps are small, jointed feelers on the maxillae, beside an insect's mouth.[br][b]Why the answer is right:[/b][ul][*]They taste and feel food.[*]They are shorter than the antennae, which are on the head above.[/ul][b]Answer:[/b] Iv"
-},
-{
 "fp": "2e407f84fe52d72c",
 "field": "question_text",
 "set": true,
 "new": "In explaining the term camouflage to a class, the diagram above shows four varieties, P, Q, R and S, of the same species of fish living amongst water plants in a river. Which of the varieties is most likely to outlive the others?"
-},
-{
-"fp": "2e407f84fe52d72c",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Camouflage is colouring that matches the background.[br][b]Why the answer is right:[/b][ul][*]The fish whose markings best match the water plants is hardest for predators to see.[*]That fish is the most likely to survive.[/ul][b]Answer:[/b] Q"
-},
-{
-"fp": "f8345f280aaa9c8d",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A vertebra (or bone) is identified by its distinctive processes.[br][b]Why the answer is right:[/b][ul][*]The answer names the two features that are found only on this type of bone, which is how it is recognised.[/ul][b]Answer:[/b] 1 and 4"
-},
-{
-"fp": "57c726da3e0cf99d",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A pyramid or chain drawn from the sun through producers and consumers shows energy flow.[br][b]Why the answer is right:[/b][ul][*]Energy passes from the sun to producers and then to each consumer level.[*]Less energy is passed on at each level.[/ul][b]Answer:[/b] The flow of energy in a habitat"
-},
-{
-"fp": "98c1146bc58f7514",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Count food chains by following every separate path from a producer to a top consumer.[br][b]Why the answer is right:[/b][ul][*]Start at each producer and trace every arrow route to an animal that is not eaten by anything.[*]Each complete route is one food chain; the diagram has five.[/ul][b]Answer:[/b] Five[br][b]Watch out:[/b] Count whole routes, not arrows."
-},
-{
-"fp": "bb1185091f166056",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Unrestricted growth has no limits from food, space or enemies.[br][b]Why the answer is right:[/b][ul][*]The population keeps rising faster and faster: a J-shaped (exponential) curve.[*]Restricted growth levels off into an S-shaped curve.[/ul][b]Answer:[/b] II"
-},
-{
-"fp": "1fc0743f656930ae",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] In population curves, a line that falls to zero shows a species that has died out.[br][b]Why the answer is right:[/b][ul][*]The curve for species I drops to zero, so it has become extinct, probably through competition or predation by the others.[/ul][b]Answer:[/b] The population of species I has become extinct"
-},
-{
-"fp": "069366f4c11c96b1",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Water moves by osmosis from a weaker (more dilute) solution to a stronger (more concentrated) one across a living membrane.[br][b]Why the answer is right:[/b][ul][*]The yam tissue acts as the membrane.[*]Water passes through it towards the side with the more concentrated solution.[/ul][b]Answer:[/b] Movement of water from the salt solution into the yam"
-},
-{
-"fp": "622814204636944f",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] In this set-up a leafy shoot is sealed into water.[br][b]Why the answer is right:[/b][ul][*]The water level falls as the leaves give off water vapour, so the set-up follows the transpiration of water by the shoot.[/ul][b]Answer:[/b] Transpiration of water by the shoot[br][b]Watch out:[/b] Strictly, a potometer measures uptake, which is nearly equal to transpiration."
-},
-{
-"fp": "e43bfadef980aae9",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Kingdom Monera holds the bacteria and blue-green algae.[br][b]Why the answer is right:[/b][ul][*]Their cells have no true nucleus: they are prokaryotes.[*]The organism drawn is a bacterium.[/ul][b]Answer:[/b] Monera"
-},
-{
-"fp": "ccebec3ace034829",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Desertification kills plants, the producers at the base of the food chain.[br][b]Why the answer is right:[/b][ul][*]With fewer plants, less of the sun's energy is captured, so the energy at the producer level changes.[*]Every level after it is affected in turn.[/ul][b]Answer:[/b] 6 x 10⁴k cal obtained at level I would increase"
-},
-{
-"fp": "7ac5851d8e265a91",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A spider spins silk threads from spinnerets at the end of its abdomen.[br][b]Why the answer is right:[/b][ul][*]The silk is used for webs, for lines that hold it, and for wrapping eggs and prey.[/ul][b]Answer:[/b] Silk thread"
-},
-{
-"fp": "3d81544cb0d5d279",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The contractile vacuole removes extra water from a freshwater single-celled organism (osmoregulation).[br][b]Why the answer is right:[/b][ul][*]It is a clear, round vacuole that fills and then empties.[*]In Euglena it lies near the reservoir at the front of the cell.[/ul][b]Answer:[/b] Contractile vacuole"
-},
-{
-"fp": "c7d901c65be134e9",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] In metaphase the chromosomes line up across the middle (equator) of the cell.[br][b]Why the answer is right:[/b][ul][*]They are attached to the spindle fibres by their centromeres.[/ul][b]Why the others are wrong:[/b][ul][*]Anaphase: The chromatids are pulled apart to the poles.[*]Prophase: The chromosomes coil up and become visible.[*]Telophase: New nuclei form.[/ul][b]Answer:[/b] Metaphase"
-},
-{
-"fp": "55686a78dce82041",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A tapeworm grows new segments (proglottids) just behind its head (scolex).[br][b]Why the answer is right:[/b][ul][*]The youngest proglottids are the small ones nearest the neck.[*]The oldest, ripe ones are at the far end.[/ul][b]Answer:[/b] IV"
-},
-{
-"fp": "8ea5b661f6e6f119",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Urea is most concentrated in the urine, because water is taken back as the filtrate passes along the tubule.[br][b]Why the answer is right:[/b][ul][*]The blood leaving the kidney has had urea removed, so it has the lowest urea concentration.[*]The part marked as the answer is that blood.[/ul][b]Answer:[/b] III"
-},
-{
-"fp": "bbf730b88c87d171",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Urea is the main waste the kidney removes from the blood.[br][b]Why the answer is right:[/b][ul][*]Glucose is taken back into the blood.[*]Urea stays in the tubule and passes out in the urine.[/ul][b]Answer:[/b] Urea"
-},
-{
-"fp": "59e6b1eb85204b01",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Each stage of cell division shows certain features.[br][b]Why the answer is right:[/b][ul][*]Of the processes listed, chromatids held together by a centromere is the one this drawing does not show.[/ul][b]Answer:[/b] Chromatids held by centromere"
 }
 ]
