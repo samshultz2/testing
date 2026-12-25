@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = '8'
+VERSION = '9'
 SETTING = 'english_notes_installed'
 
 # note title -> the English sections whose questions it covers
@@ -142,6 +142,8 @@ def ensure(subject_id):
                 if not had_old:            # missing after an earlier install = a teacher deleted it: leave it
                     db.session.add(TopicNote(subject_id=subject_id, topic=title, body=body.strip() + '\n',
                                              status='published', source='staff', question_count=0))
+            elif not had_old or row.source != 'staff':   # first install, or AI notes: ours replace them
+                row.body, row.source, row.error, row.status = body.strip() + '\n', 'staff', None, 'published'
             elif fingerprint(row.body) in OLD_BODIES.get(title, ()):   # still exactly our earlier text: update it
                 row.body = body.strip() + '\n'
         done = [x for x in before if x] + [key]

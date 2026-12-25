@@ -108,8 +108,10 @@ def ensure(subject_id):
                     continue
                 db.session.add(TopicNote(subject_id=subject_id, topic=topic[:150], body=text, status='published',
                                          source=SOURCE, question_count=0))
+            elif topic not in fps:             # first install: ours replace whatever was there
+                row.body, row.source, row.error, row.status = text, SOURCE, None, 'published'
             elif row.source == 'staff':
-                continue                       # a teacher's notes
+                continue                       # a teacher rewrote ours after we installed it
             elif row.source == SOURCE and topic in fps and _sha(row.body) != fps[topic]:
                 continue                       # changed since we installed it
             else:                              # AI notes, or our unchanged earlier text

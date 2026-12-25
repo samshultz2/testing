@@ -55,7 +55,8 @@ def test_install_update_and_respect_teachers(app, biology):
         n = tn.note_for(sid, 'Nutrition')                      # note_for installs them
         assert n and n.status == 'published' and n.source == 'ready'
         assert tn.note_for(sid, 'Photosynthesis').body == n.body   # the bank's own topic name gets it too
-        assert tn.note_for(sid, 'Cell Biology').body == '## Mine\n- x'   # a teacher's notes stay
+        cb = tn.note_for(sid, 'Cell Biology')                    # earlier notes, a teacher's too, are replaced
+        assert cb.source == 'ready' and cb.body == tn.note_for(sid, 'Living organisms').body
         assert tn.note_for(sid, 'Football') is None
         lo = tn.note_for(sid, 'Living organisms')
         assert lo.source == 'ready' and lo.status == 'published'      # AI notes replaced
@@ -101,3 +102,32 @@ def test_every_biology_note_is_well_formed():
         assert all(len(s['md'].split()) > 40 for s in p['steps']), name
         assert '<script' not in str(tn.render(body))
     assert match('Biology', 'Digestion') == 'Nutrition' and match('Biology', 'Football') is None
+
+
+def test_english_notes_replace_ai_and_earlier_notes(app):
+    from models import Subject
+    from utils import english_notes as en
+    with app.app_context():
+        s = Subject.query.filter_by(name='English Language').first()
+        if s is None:
+            s = Subject(name='English Language', is_active=True); db.session.add(s); db.session.flush()
+        sid = s.id
+        TopicNote.query.filter_by(subject_id=sid).delete()
+        SchoolSettings.set(en.SETTING, '', 'string', '')
+        db.session.add(TopicNote(subject_id=sid, topic='Vowels', body='old', status='draft', source='staff'))
+        db.session.commit()
+        en._done.discard(sid); en.ensure(sid)
+        v = TopicNote.query.filter_by(subject_id=sid, topic='Vowels').first()
+        assert v.body == en.NOTES['Vowels'].strip() + '\n' and v.status == 'published'   # first install replaces
+        # after install: a teacher's own edit stays, AI notes are replaced
+        v.body = 'teacher'
+        c = TopicNote.query.filter_by(subject_id=sid, topic='Rhymes').first()
+        c.body, c.source = 'ai text', 'ai'
+        SchoolSettings.set(en.SETTING, '1:%d' % sid, 'string', '')
+        db.session.commit()
+        en._done.discard(sid); en.ensure(sid)
+        assert TopicNote.query.filter_by(subject_id=sid, topic='Vowels').first().body == 'teacher'
+        assert TopicNote.query.filter_by(subject_id=sid, topic='Rhymes').first().body == en.NOTES['Rhymes'].strip() + '\n'
+        TopicNote.query.filter_by(subject_id=sid).delete()
+        SchoolSettings.set(en.SETTING, '', 'string', '')
+        db.session.commit()

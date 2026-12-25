@@ -4,13 +4,13 @@
 Part notes are written in the bio_*.py modules (N = {part title: body}); a topic
 made of several parts is put together by compose.compose.
 """
-from utils.ready_notes import bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure
+from utils.ready_notes import bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure, bio_ecology
 from utils.ready_notes.compose import compose
 
 VERSION = '1'
 
 _PARTS = {}
-for _m in (bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure):
+for _m in (bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure, bio_ecology):
     _PARTS.update(_m.N)
 
 # coded topic -> its parts, in order (only topics whose parts are all written are offered)
@@ -29,6 +29,10 @@ PLAN = {
     'Co-ordination and control': ['Co-ordination and control'],
     'Internal structure of plant and mammal': ['Internal structure of plant and mammal'],
     'Structural, functional and behavioural adaptations': ['Structural, functional and behavioural adaptations'],
+    'Factors affecting distribution of organisms': ['Factors affecting distribution of organisms'],
+    'Symbiotic interactions of plants and animals': ['Symbiotic interactions of plants and animals'],
+    'Natural habitats': ['Natural habitats'],
+    'Local (Nigerian) biomes': ['Local (Nigerian) biomes'],
 }
 
 # words in a school's own (uncoded) topic names that point to each topic
@@ -64,6 +68,19 @@ KEYWORDS = {
     'Structural, functional and behavioural adaptations': ['adaptation', 'adaptations', 'adaptive colouration',
                                                            'camouflage', 'mimicry', 'social insects', 'termites',
                                                            'bees', 'behaviour', 'behavioural adaptation'],
+    'Factors affecting distribution of organisms': ['ecology', 'ecological factors', 'abiotic', 'biotic',
+                                                    'ecosystem', 'ecological instruments', 'quadrat', 'transect',
+                                                    'distribution of organisms', 'ecological terms', 'sampling'],
+    'Symbiotic interactions of plants and animals': ['symbiosis', 'symbiotic', 'food chain', 'food chains',
+                                                     'food web', 'food webs', 'energy flow', 'trophic levels',
+                                                     'nutrient cycling', 'carbon cycle', 'nitrogen cycle',
+                                                     'water cycle', 'ecological pyramids', 'pyramid of numbers',
+                                                     'feeding relationships', 'parasitism', 'commensalism',
+                                                     'mutualism', 'associations'],
+    'Natural habitats': ['habitat', 'habitats', 'aquatic habitat', 'terrestrial habitat', 'arboreal',
+                         'mangrove', 'marine habitat', 'freshwater habitat', 'pond', 'seashore', 'plankton'],
+    'Local (Nigerian) biomes': ['biome', 'biomes', 'rainforest', 'rain forest', 'savanna', 'savannah',
+                                'desert', 'montane', 'vegetation zones', 'nigerian vegetation', 'sahel'],
 }
 
 
