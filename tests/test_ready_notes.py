@@ -397,6 +397,105 @@ def test_shortcuts_tab_for_maths_physics_chemistry():
     assert shortcuts_for(Subject(name='Mathematics'), 'Football') == ''
 
 
+def test_every_economics_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import economics as eco, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = [t['name'] for s in _j.load(open('data/jamb_syllabi/economics.json'))['sections'] for t in s['topics']]
+    notes = eco.topics()
+    assert set(notes) == set(coded) == set(eco.KEYWORDS)        # every coded topic has notes
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith('## ') and easy, name
+        assert len(full.split()) > 600, name
+        assert 'Common traps' in full and 'Quick revision' in full, name
+        assert '$' not in body and body.count('\\(') == body.count('\\)'), name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        assert '<script' not in str(tn.render(body)), name
+    assert '1 - MPC' in notes['National Income'] and 'MV = PT' in notes['Money and Inflation']
+    assert match('Economics', 'Elasticity of demand') == 'The Theory of Demand'
+    assert match('Econs', 'Balance of payments') == 'International Trade'
+    assert match('Economics', 'Sole proprietorship') == 'Business Organizations'
+    assert match('Economics', 'Football') is None
+
+
+def test_economics_notes_and_shortcuts_but_not_for_home_economics(app):
+    from utils import ready_notes, topic_notes as tn
+    from utils.ready_notes import economics, shortcuts_for
+    for part, md in economics.SHORTCUTS.items():
+        assert part in economics._PARTS and md.strip().startswith('## ⚡') and len(md.split()) > 40, part
+        assert '$' not in md, part
+    for name, body in economics.topics().items():
+        assert '## ⚡' not in body, name
+    assert 'k = 1 ÷ MPS' in shortcuts_for(Subject(name='Economics'), 'Multiplier')
+    assert shortcuts_for(Subject(name='Home Economics'), 'Food and nutrition') == ''
+    assert ready_notes.module_for_subject(Subject(name='Home Economics')) is None
+    with app.app_context():
+        s = Subject(name='Economics ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN Q ' + uuid.uuid4().hex[:6], option_a='a',
+                                        option_b='b', correct_option='A', marks=1, topic='Elasticity'))
+        db.session.commit()
+        sid = s.id
+        try:
+            ready_notes.reset()
+            n = tn.note_for(sid, 'The Theory of Demand')
+            assert n and n.source == 'ready' and n.status == 'published'
+            assert tn.note_for(sid, 'Elasticity').body == n.body
+            assert TopicNote.query.filter_by(subject_id=sid, source='ready').count() >= 23
+        finally:
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()
+            ready_notes.reset()
+
+
+def test_a_syllabus_label_must_start_with_the_subject(app):
+    """'phy' inside 'Geography' or 'mat' inside 'Information Technology' is not
+    Physics or Maths; notes an earlier version put there wrongly come out
+    again, but a teacher's edit of one stays."""
+    from models import MockJAMBSyllabus
+    from utils import ready_notes
+    with app.app_context():
+        g = Subject(name='Geog ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(g); db.session.flush()
+        syl = MockJAMBSyllabus(subject_id=g.id, subject_name='Geography')
+        db.session.add(syl); db.session.flush()
+        gid = g.id
+        try:
+            assert ready_notes.module_for_subject(g) is None
+            syl.subject_name = 'PHY'
+            db.session.flush()
+            assert ready_notes.module_for_subject(g).__name__.endswith('physics')
+            syl.subject_name = 'Geography'
+            db.session.flush()
+            # as an earlier version left it: Physics notes installed in Geography
+            body = 'Physics note\n'
+            mine = TopicNote(subject_id=gid, topic='Waves', body=body, status='published', source='ready')
+            edited = TopicNote(subject_id=gid, topic='Light', body='a teacher changed this\n', status='published',
+                               source='ready')
+            db.session.add_all([mine, edited])
+            st = json.loads(SchoolSettings.get('ready_notes_installed', '') or '{}')
+            st[str(gid)] = {'v': '7', 'm': 'physics', 'fp': {'Waves': ready_notes._sha(body),
+                                                             'Light': ready_notes._sha('old')}}
+            SchoolSettings.set('ready_notes_installed', json.dumps(st), 'string', 'x')
+            db.session.commit()
+            res = ready_notes.install_all()
+            assert 'failed' not in str(res)
+            assert TopicNote.query.filter_by(subject_id=gid, topic='Waves').first() is None
+            assert TopicNote.query.filter_by(subject_id=gid, topic='Light').first() is not None
+            assert str(gid) not in json.loads(SchoolSettings.get('ready_notes_installed', '') or '{}')
+        finally:
+            TopicNote.query.filter_by(subject_id=gid).delete()
+            MockJAMBSyllabus.query.filter_by(subject_id=gid).delete()
+            db.session.delete(db.session.get(Subject, gid))
+            db.session.commit()
+            ready_notes.reset()
+
+
 def test_tables_in_notes():
     from utils.topic_notes import render
     html = str(render('Before\n| A | B |\n|---|---|\n| <b>x</b> | **y** |\nAfter'))

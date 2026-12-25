@@ -26,7 +26,7 @@ SOURCE = 'ready'
 STATUS = 'ready_notes_status'               # {subject_id: last install result}
 SETTING = 'ready_notes_installed'          # {subject_id: {'v': version, 'fp': {topic: sha}}}
 SUBJECTS = {'biology': 'biology', 'chemistry': 'chemistry', 'physics': 'physics',
-            'mathematics': 'mathematics', 'general mathematics': 'mathematics'}          # normalised subject name -> module
+            'mathematics': 'mathematics', 'general mathematics': 'mathematics', 'economics': 'economics'}          # normalised subject name -> module
 
 
 # What has been checked is remembered only for the current request (or app
@@ -71,8 +71,9 @@ def module_for(subject_name):
 
 def _other_subject(compact):
     """Names that look like a notes subject but are not one: Further Maths
-    is its own subject, and Physical (and Health) Education is not Physics."""
-    return 'further' in compact or compact.startswith(('physical', 'phe', 'phed'))
+    is its own subject, Physical (and Health) Education is not Physics, and
+    Home Economics is not Economics."""
+    return 'further' in compact or 'home' in compact or compact.startswith(('physical', 'phe', 'phed'))
 
 
 def module_for_subject(subject):
@@ -97,9 +98,12 @@ def module_for_subject(subject):
                 m = module_for(label) or module_for(re.sub(r'^(jamb|waec|neco)[-_ ]*', '', (label or ''), flags=re.I))
                 if m is None and label:
                     low = re.sub(r'[^a-z]', '', label.lower())
+                    # the label must start with the subject (a code like 'PHY' or 'ECO'): 'phy'
+                    # inside 'Geography' or 'mat' inside 'Information' is another subject
+                    low = re.sub(r'^(utme|ssce|wassce|ssc)', '', low)
                     m = None if _other_subject(low) else next(
                         (importlib.import_module('utils.ready_notes.' + v) for k, v in SUBJECTS.items()
-                         if ' ' not in k and (low.startswith(k[:3]) or k[:3] in low)), None)
+                         if ' ' not in k and low.startswith(k[:3])), None)
                 if m is not None:
                     return m
     except Exception:  # noqa: BLE001
@@ -182,13 +186,19 @@ def ensure(subject_id):
     try:
         subject = db.session.get(Subject, subject_id)
         m = module_for_subject(subject)
-        if m is None:
-            return
         state = json.loads(SchoolSettings.get(SETTING, '') or '{}')
         mine = state.get(str(subject_id)) or {}
-        kind = m.__name__.rsplit('.', 1)[-1]
-        if mine.get('m', kind) != kind:          # the record is for another subject's notes (id reused)
+        kind = m.__name__.rsplit('.', 1)[-1] if m is not None else None
+        if mine and (m is None or mine.get('m', kind) != kind):
+            # notes of another subject are here (the id was reused, or an earlier
+            # version matched this subject wrongly): take ours back out
+            _remove_ours(subject_id, mine)
+            state.pop(str(subject_id), None)
+            SchoolSettings.set(SETTING, json.dumps(state), 'string', 'Ready-made subject notes installed')
+            db.session.commit()
             mine = {}
+        if m is None:
+            return
         if mine.get('v') == m.VERSION and mine:
             return
         fps = dict(mine.get('fp') or {})
@@ -234,22 +244,34 @@ def ensure(subject_id):
         _set_status(subject_id, ok=False, topics=0, error=str(e).splitlines()[0][:300] if str(e) else type(e).__name__)
 
 
+def _remove_ours(subject_id, record):
+    """Delete the notes we installed for this subject that nobody has changed
+    since (a teacher's own or edited notes stay)."""
+    from models import TopicNote
+    fps = record.get('fp') or {}
+    for row in TopicNote.query.filter_by(subject_id=subject_id, source=SOURCE).all():
+        if row.topic in fps and _sha(row.body) == fps[row.topic]:
+            TopicNote.query.filter_by(id=row.id).delete()
+
+
 def install_all():
     """Install or update every subject's ready-made notes (English included) in
     the current school's database. Run at deploy time for each school, so the
     notes are there before anyone opens a subject. Returns {subject: result}."""
-    from models import db, Subject
+    from models import db, Subject, SchoolSettings
     from utils import english_notes
     out = {}
     for sub in Subject.query.order_by(Subject.id).all():
         if module_for_subject(sub) is None and not english_notes.is_english(sub):
+            if str(sub.id) in json.loads(SchoolSettings.get(SETTING, '') or '{}'):
+                reset()
+                ensure(sub.id)                    # notes it should never have had come out
             continue
         reset()
         try:
             english_notes.ensure(sub.id)          # installs both kinds
             m = module_for_subject(sub)
             if m is not None:
-                from models import SchoolSettings
                 st = json.loads(SchoolSettings.get(SETTING, '') or '{}').get(str(sub.id)) or {}
                 last = status(sub.id) or {}
                 out[sub.name] = ('ok' if st.get('v') == m.VERSION and st.get('m', m.__name__.rsplit('.', 1)[-1])
