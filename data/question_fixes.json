@@ -16463,5 +16463,4287 @@
 "fp": "2327cdc98ffcab29",
 "field": "report",
 "new": "fixed"
+},
+{
+"fp": "1e407d2195197218",
+"field": "question_text",
+"set": true,
+"new": "In a democracy, a major setback in the judicial process is"
+},
+{
+"fp": "1e407d2195197218",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Justice depends on judges and lawyers who are well trained, honest and impartial.[br][b]Why the answer is right:[/b][ul][*]Lack of professionalism (poor training, corruption, delays) weakens the whole judicial process.[/ul][b]Answer:[/b] Lack of professionalism"
+},
+{
+"fp": "1e407d2195197218",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "d40054fd6850b963",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "d40054fd6850b963",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Laws often leave details to be filled in.[br][b]Why the answer is right:[/b][ul][*]The executive makes regulations, orders and bye-laws to carry them out (delegated legislation).[*]Making rules is a legislative function.[/ul][b]Answer:[/b] Legislative function"
+},
+{
+"fp": "d40054fd6850b963",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3e5e37a6354699e9",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "3e5e37a6354699e9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a federation the upper house usually gives each federating unit equal seats, whatever its size.[br][b]Why the answer is right:[/b][ul][*]In Nigeria each state has three senators; in the USA each state has two.[*]This protects the smaller units.[/ul][b]Answer:[/b] Ensure equality of federating units"
+},
+{
+"fp": "3e5e37a6354699e9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "414446216a64084f",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "414446216a64084f",
+"field": "option_a",
+"set": true,
+"new": "uphold the supremacy of the Constitution"
+},
+{
+"fp": "414446216a64084f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Judicial review is the courts' power to declare laws and executive acts void if they go against the constitution.[br][b]Why the answer is right:[/b][ul][*]Its purpose is to keep the constitution supreme over every organ of government.[/ul][b]Answer:[/b] Uphold the supremacy of the Constitution"
+},
+{
+"fp": "414446216a64084f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "af0c57e20807e81f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under separation of powers, the judiciary depends on the other arms in key ways.[br][b]Why the answer is right:[/b][ul][*]The executive and legislature appoint and remove judges and control the judiciary's money, which threatens its independence.[*]Poor legal infrastructure is a general problem, not one created by separation of powers.[/ul][b]Answer:[/b] Poor legal infrastructure"
+},
+{
+"fp": "af0c57e20807e81f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "d07d2ecbc26ebad2",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "d07d2ecbc26ebad2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sovereignty is supreme legal and political authority.[br][b]Why the answer is right:[/b][ul][*]Legal sovereignty is the power to make binding laws.[*]Political sovereignty is the power, usually of the people, behind those laws.[/ul][b]Answer:[/b] Political and legal aspects"
+},
+{
+"fp": "d07d2ecbc26ebad2",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "090a063c792ee423",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "090a063c792ee423",
+"field": "option_a",
+"set": true,
+"new": "electorate"
+},
+{
+"fp": "090a063c792ee423",
+"field": "option_b",
+"set": true,
+"new": "people"
+},
+{
+"fp": "090a063c792ee423",
+"field": "option_c",
+"set": true,
+"new": "head of state"
+},
+{
+"fp": "090a063c792ee423",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Democracy is government of the people, by the people, for the people.[br][b]Why the answer is right:[/b][ul][*]Ultimate (political) sovereignty lies with the whole people.[/ul][b]Why the others are wrong:[/b][ul][*]electorate: Only those qualified to vote, a part of the people.[/ul][b]Answer:[/b] People"
+},
+{
+"fp": "090a063c792ee423",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "51299e209f86445a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Legitimacy is the general acceptance by the people of a government's right to rule.[br][b]Why the answer is right:[/b][ul][*]When rule is based on accepted rules and procedures, the people see it as rightful, so the authority is legitimate.[/ul][b]Answer:[/b] Legitimate authority"
+},
+{
+"fp": "51299e209f86445a",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a271e53ad9da951b",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "a271e53ad9da951b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Max Weber defined the state as the body that claims the monopoly of the legitimate use of physical force (violence) in a territory.[br][b]Why the answer is right:[/b][ul][*]No other group in the state may lawfully use force.[/ul][b]Answer:[/b] Violence"
+},
+{
+"fp": "a271e53ad9da951b",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "5e693db0db70c357",
+"field": "option_d",
+"set": true,
+"new": "kingdom"
+},
+{
+"fp": "5e693db0db70c357",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A nation is a group of people bound by common descent, language, culture and history.[br][b]Why the answer is right:[/b][ul][*]It is usually cohesive and homogeneous.[*]A state is a political unit and may contain many nations.[/ul][b]Answer:[/b] Nation"
+},
+{
+"fp": "5e693db0db70c357",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "d4c0f7ee8430e6f8",
+"field": "option_a",
+"set": true,
+"new": "there is no legal limitation to the authority of parliament"
+},
+{
+"fp": "d4c0f7ee8430e6f8",
+"field": "option_d",
+"set": true,
+"new": "only parliament can legislate on public funds"
+},
+{
+"fp": "d4c0f7ee8430e6f8",
+"field": "option_e",
+"set": true,
+"new": "the power of parliament is over and above all other powers, even that of the people"
+},
+{
+"fp": "d4c0f7ee8430e6f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Parliamentary supremacy is legal sovereignty.[br][b]Why the answer is right:[/b][ul][*]Parliament can make or unmake any law and even extend its own life.[*]Political sovereignty still rests with the people, who elect parliament, so parliament is not above the people.[/ul][b]Answer:[/b] The power of parliament is over and above all other powers, even that of the people"
+},
+{
+"fp": "d4c0f7ee8430e6f8",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ac35ac451fbcd0b0",
+"field": "correct_option",
+"old": "D",
+"new": "E"
+},
+{
+"fp": "ac35ac451fbcd0b0",
+"field": "question_text",
+"set": true,
+"new": "Which of the following actions is not a form of political participation?"
+},
+{
+"fp": "ac35ac451fbcd0b0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Political participation means activities by which citizens try to take part in or influence government.[br][b]Why the answer is right:[/b][ul][*]Examples are voting, contesting elections and joining parties.[*]Paying income tax is a civic duty enforced by law, not participation.[/ul][b]Answer:[/b] Payment of income tax"
+},
+{
+"fp": "ac35ac451fbcd0b0",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "81213f08bc300205",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "81213f08bc300205",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Political culture is a society's pattern of political beliefs, values and attitudes: its political way of life.[br][b]Why the answer is right:[/b][ul][*]It is developed over time by the society.[/ul][b]Why the others are wrong:[/b][ul][*]political socialization: The process by which political culture is passed on.[/ul][b]Answer:[/b] Political culture"
+},
+{
+"fp": "81213f08bc300205",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d9d440c5894cc58c",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "d9d440c5894cc58c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Power is the ability to make others obey, even against their will.[br][b]Why the answer is right:[/b][ul][*]When the people accept that power as rightful, it becomes authority.[/ul][b]Answer:[/b] Power"
+},
+{
+"fp": "d9d440c5894cc58c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f7fa89e2b7b4d8d9",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "f7fa89e2b7b4d8d9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Every state has a defined territory with boundaries.[br][b]Why the answer is right:[/b][ul][*]This is the most visible feature: it can be seen on a map.[/ul][b]Why the others are wrong:[/b][ul][*]sovereign power: Essential, but not visible.[/ul][b]Answer:[/b] Defined geographical territory"
+},
+{
+"fp": "f7fa89e2b7b4d8d9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "0d635cfe71d27a5b",
+"field": "option_d",
+"set": true,
+"new": "association, property and social security"
+},
+{
+"fp": "0d635cfe71d27a5b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The fundamental rights in Nigeria's constitution include the rights to life and to freedom of expression (speech) and association.[br][b]Why the answer is right:[/b][ul][*]Free education, employment and social security are only state policy objectives, not enforceable rights.[/ul][b]Answer:[/b] Life, speech and association"
+},
+{
+"fp": "0d635cfe71d27a5b",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e79c8fbaf8243ddc",
+"field": "option_b",
+"set": true,
+"new": "exercising their rights as citizens"
+},
+{
+"fp": "e79c8fbaf8243ddc",
+"field": "option_c",
+"set": true,
+"new": "practising to be leaders of tomorrow"
+},
+{
+"fp": "e79c8fbaf8243ddc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Showing loyalty to the country by singing the anthem and saluting the flag is a duty (obligation) of every citizen.[/ul][b]Answer:[/b] Performing their obligations as citizens"
+},
+{
+"fp": "e79c8fbaf8243ddc",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "6248d22fe2db2534",
+"field": "question_text",
+"set": true,
+"new": "The right of a citizen to seek redress means the right to"
+},
+{
+"fp": "6248d22fe2db2534",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Redress is a remedy for a wrong done to a person.[br][b]Why the answer is right:[/b][ul][*]A citizen who feels wronged by a judgement can go to a higher court for a remedy, which is the right of appeal.[/ul][b]Answer:[/b] Seek an appeal under another judgement"
+},
+{
+"fp": "6248d22fe2db2534",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "2aea74053bbd4881",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A good citizen obeys the law and helps keep law and order.[br][b]Why the answer is right:[/b][ul][*]Assisting law enforcement agents, for example by reporting crime, is a mark of good citizenship.[*]Education and wealth are not required to be a good citizen.[/ul][b]Answer:[/b] Ready to assist law enforcement agents"
+},
+{
+"fp": "2aea74053bbd4881",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "cb6fadd80278ad70",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Natural rights belong to every person simply as a human being.[br][b]Why the answer is right:[/b][ul][*]They exist before any law grants them; respect for the dignity of one's person is one of them.[/ul][b]Answer:[/b] Natural right"
+},
+{
+"fp": "cb6fadd80278ad70",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "0a7cf0779b3a3c25",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An unwritten constitution is not contained in one single document.[br][b]Why the answer is right:[/b][ul][*]Parts of it are written in statutes and court decisions; the rest is conventions and customs.[*]So it is partly written, as in Britain.[/ul][b]Answer:[/b] Is only partially written"
+},
+{
+"fp": "0a7cf0779b3a3c25",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "daf360aa83812015",
+"field": "option_c",
+"set": true,
+"new": "which spells out how the president is to be elected"
+},
+{
+"fp": "daf360aa83812015",
+"field": "option_d",
+"set": true,
+"new": "which forms the basis upon which a government rules a given state"
+},
+{
+"fp": "daf360aa83812015",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A constitution is the body of basic rules on which a state is governed.[br][b]Why the answer is right:[/b][ul][*]It covers how government is organised, what powers it has and the rights of citizens.[/ul][b]Why the others are wrong:[/b][ul][*]which states in written form the basic laws governing a country: Not all constitutions are written, for example Britain's.[/ul][b]Answer:[/b] Which forms the basis upon which a government rules a given state"
+},
+{
+"fp": "daf360aa83812015",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e4f41d79d913c84f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An 'unwritten' constitution is only partly written.[br][b]Why the answer is right:[/b][ul][*]Some parts are in statutes and judgements; much rests on conventions.[/ul][b]Answer:[/b] Partially written and based on convention"
+},
+{
+"fp": "e4f41d79d913c84f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "b31cdd371bc47b49",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "b31cdd371bc47b49",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A written constitution is codified: collected into one formal document.[br][b]Why the answer is right:[/b][ul][*]Codification is what distinguishes it.[*]Not every written constitution is hard to amend.[/ul][b]Answer:[/b] Codification process"
+},
+{
+"fp": "b31cdd371bc47b49",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "b4fd0469ffaa1042",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A constitution imposed without the people's participation is made by decree.[br][b]Why the answer is right:[/b][ul][*]For example, the military promulgated Nigeria's 1999 Constitution by decree.[/ul][b]Answer:[/b] Decree"
+},
+{
+"fp": "b4fd0469ffaa1042",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a2dcc32930211066",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "a2dcc32930211066",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An unwritten constitution is flexible and not codified.[br][b]Why the answer is right:[/b][ul][*]Its limits on power are unclear and easy to change.[*]A government can stretch it and abuse power or victimise opponents.[/ul][b]Answer:[/b] Can lead to abuse and victimization"
+},
+{
+"fp": "a2dcc32930211066",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f99a2f07943e15eb",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "f99a2f07943e15eb",
+"field": "question_text",
+"set": true,
+"new": "Colonial constitutions were always"
+},
+{
+"fp": "f99a2f07943e15eb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Colonial constitutions were made by the British government as Orders-in-Council.[br][b]Why the answer is right:[/b][ul][*]They were issued as formal written documents, such as the Clifford, Richards, Macpherson and Lyttelton Constitutions.[/ul][b]Answer:[/b] Written"
+},
+{
+"fp": "f99a2f07943e15eb",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e4e13a9f09d0b93a",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "e4e13a9f09d0b93a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A constitution sets out the rules governing those in power.[br][b]Why the answer is right:[/b][ul][*]It defines how they are chosen, what they may do and what limits they must respect.[/ul][b]Answer:[/b] Prescribes rules for those who govern"
+},
+{
+"fp": "e4e13a9f09d0b93a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "55fae2547900b29c",
+"field": "option_d",
+"set": true,
+"new": "the late Major General Aguiyi-Ironsi"
+},
+{
+"fp": "55fae2547900b29c",
+"field": "option_e",
+"set": true,
+"new": "the Ooni of Ife"
+},
+{
+"fp": "55fae2547900b29c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lord Lugard amalgamated Northern and Southern Nigeria in 1914.[br][b]Why the answer is right:[/b][ul][*]He became the first Governor-General of Nigeria (1914-1919).[/ul][b]Why the others are wrong:[/b][ul][*]Dr Nnamdi Azikiwe: The first Nigerian Governor-General (1960).[/ul][b]Answer:[/b] Lord Lugard"
+},
+{
+"fp": "55fae2547900b29c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "5badf6693090d5b3",
+"field": "option_b",
+"set": true,
+"new": "weakened the authority of natural rulers"
+},
+{
+"fp": "5badf6693090d5b3",
+"field": "option_e",
+"set": true,
+"new": "made no provision for unofficial members in the Legislative Council"
+},
+{
+"fp": "5badf6693090d5b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Guggisberg Constitution created Provincial Councils of Chiefs.[br][b]Why the answer is right:[/b][ul][*]These chiefs elected members to the Legislative Council, which strengthened the authority of the natural rulers.[/ul][b]Answer:[/b] Strengthened the authority of natural rulers"
+},
+{
+"fp": "5badf6693090d5b3",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8ac1959bde4b8773",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "8ac1959bde4b8773",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Legislative Council made laws for the colony, with the Governor's assent.[br][b]Why the answer is right:[/b][ul][*]The Executive Council advised the Governor on policy.[/ul][b]Answer:[/b] Make the law"
+},
+{
+"fp": "8ac1959bde4b8773",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "49969ccaedd512e2",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "49969ccaedd512e2",
+"field": "option_a",
+"set": true,
+"new": "Clifford Constitution 1922"
+},
+{
+"fp": "49969ccaedd512e2",
+"field": "option_b",
+"set": true,
+"new": "Richards Constitution 1946"
+},
+{
+"fp": "49969ccaedd512e2",
+"field": "option_d",
+"set": true,
+"new": "Lyttelton Constitution 1954"
+},
+{
+"fp": "49969ccaedd512e2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under the Macpherson Constitution (1951), Lagos was merged with the Western Region.[br][b]Why the answer is right:[/b][ul][*]In 1954 it was separated again as federal territory.[/ul][b]Answer:[/b] Macpherson Constitution 1951"
+},
+{
+"fp": "49969ccaedd512e2",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9d7e984b081608fc",
+"field": "option_b",
+"set": true,
+"new": "bicameral legislature for the central government"
+},
+{
+"fp": "9d7e984b081608fc",
+"field": "option_e",
+"set": true,
+"new": "unicameral legislature for Northern Nigeria"
+},
+{
+"fp": "9d7e984b081608fc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Macpherson Constitution (1951) gave the Western and Northern Regions two houses (a House of Assembly and a House of Chiefs).[br][b]Why the answer is right:[/b][ul][*]The Eastern Region had one house.[/ul][b]Answer:[/b] Bicameral legislature for western Nigeria"
+},
+{
+"fp": "9d7e984b081608fc",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "c26eb5225af3b968",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "c26eb5225af3b968",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under the Richards Constitution (1946), Native Authorities chose members of the Regional Houses of Assembly.[br][b]Why the answer is right:[/b][ul][*]Those houses in turn chose members for the central Legislative Council: indirect election.[/ul][b]Why the others are wrong:[/b][ul][*]Clifford Constitution: It introduced direct elections (the elective principle) for Lagos and Calabar.[/ul][b]Answer:[/b] Richards Constitution"
+},
+{
+"fp": "c26eb5225af3b968",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d4366d30fa7b7ef9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Richards Constitution of 1946 gave the Legislative Council an unofficial majority.[br][b]Why the answer is right:[/b][ul][*]It had 28 unofficial and 16 official members, for the first time.[/ul][b]Answer:[/b] Non-official majority in the legislative council"
+},
+{
+"fp": "d4366d30fa7b7ef9",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "0d403512d248b8ef",
+"field": "option_a",
+"set": true,
+"new": "regional premiers"
+},
+{
+"fp": "0d403512d248b8ef",
+"field": "option_b",
+"set": true,
+"new": "the office of the speaker"
+},
+{
+"fp": "0d403512d248b8ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1951 Macpherson Constitution introduced Regional Executive Councils.[br][b]Why the answer is right:[/b][ul][*]Nigerian ministers sat on them, giving the regions their own executives for the first time.[*]Premiers came in 1954.[/ul][b]Answer:[/b] Regional executives"
+},
+{
+"fp": "0d403512d248b8ef",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "1175189f3d0b12b0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria's central legislature got a second chamber, the Senate, under the Independence Constitution.[br][b]Why the answer is right:[/b][ul][*]In 1960 Parliament had a Senate and a House of Representatives.[/ul][b]Answer:[/b] 1960"
+},
+{
+"fp": "1175189f3d0b12b0",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "cd2aea1ca51e67d7",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "cd2aea1ca51e67d7",
+"field": "option_b",
+"set": true,
+"new": "Clifford Constitution"
+},
+{
+"fp": "cd2aea1ca51e67d7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1950 Ibadan General Conference reviewed the Richards Constitution, which Nigerians had rejected.[br][b]Why the answer is right:[/b][ul][*]Its decisions produced the Macpherson Constitution of 1951.[/ul][b]Answer:[/b] Richards Constitution"
+},
+{
+"fp": "cd2aea1ca51e67d7",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "401e1249ac144430",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Richards Constitution was meant to last nine years, reviewed every three.[br][b]Why the answer is right:[/b][ul][*]Opposition forced an early review, and it was replaced after five years (1951).[/ul][b]Answer:[/b] Nine years"
+},
+{
+"fp": "401e1249ac144430",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "0328bb370f6e6cef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Before 1946 the Legislative Council made laws for the South only.[br][b]Why the answer is right:[/b][ul][*]The Richards Constitution created a Legislative Council for the whole of Nigeria, bringing in the North.[/ul][b]Answer:[/b] A Legislative Council for the whole of Nigeria"
+},
+{
+"fp": "0328bb370f6e6cef",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e67d5a3ad88e3a16",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Lyttelton Constitution (1954) created regional premiers.[br][b]Why the answer is right:[/b][ul][*]It had no Prime Minister at the centre: the Governor-General chaired the Council of Ministers.[/ul][b]Answer:[/b] No provision was made for the office of the prime minister"
+},
+{
+"fp": "e67d5a3ad88e3a16",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "aa8e0c35f35fea01",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] After the 1914 amalgamation Lugard set up the Nigerian Council.[br][b]Why the answer is right:[/b][ul][*]It was the first law-related body for the whole country, though it was mainly advisory.[/ul][b]Answer:[/b] Nigeria Council"
+},
+{
+"fp": "aa8e0c35f35fea01",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "29ef48ba460ca10b",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "29ef48ba460ca10b",
+"field": "option_a",
+"set": true,
+"new": "Lyttelton Constitution"
+},
+{
+"fp": "29ef48ba460ca10b",
+"field": "option_b",
+"set": true,
+"new": "Richards Constitution"
+},
+{
+"fp": "29ef48ba460ca10b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Lyttelton Constitution (1954) made Nigeria a true federation.[br][b]Why the answer is right:[/b][ul][*]It shared powers between the centre and the regions, giving the regions full internal authority over their own matters.[/ul][b]Answer:[/b] Lyttelton Constitution"
+},
+{
+"fp": "29ef48ba460ca10b",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "56a806a73a8ac15e",
+"field": "question_text",
+"set": true,
+"new": "At the all-Nigerian constitutional conference of 1950,"
+},
+{
+"fp": "56a806a73a8ac15e",
+"field": "option_b",
+"set": true,
+"new": "it was resolved that the Nigerian federation be organized on an ethnic basis"
+},
+{
+"fp": "56a806a73a8ac15e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1950 conference recommended regions with their own legislatures and executives under a central government.[br][b]Why the answer is right:[/b][ul][*]This was a quasi-federal structure, put in place in 1951.[/ul][b]Answer:[/b] It was concluded that a quasi-federal structure should be developed for colonial Nigeria"
+},
+{
+"fp": "56a806a73a8ac15e",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "1a39c5c7829e7ef4",
+"field": "option_a",
+"set": true,
+"new": "Lyttelton Constitution"
+},
+{
+"fp": "1a39c5c7829e7ef4",
+"field": "option_d",
+"set": true,
+"new": "Clifford Constitution"
+},
+{
+"fp": "1a39c5c7829e7ef4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Clifford Constitution (1922) introduced the elective principle.[br][b]Why the answer is right:[/b][ul][*]This led to the first political party, Herbert Macaulay's NNDP (1923), formed to contest the Lagos seats.[/ul][b]Answer:[/b] Clifford Constitution"
+},
+{
+"fp": "1a39c5c7829e7ef4",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3a2d913119cda67e",
+"field": "option_b",
+"set": true,
+"new": "1957/58 constitutional conferences"
+},
+{
+"fp": "3a2d913119cda67e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] At the 1957 London Conference the minorities' fears were formally raised.[br][b]Why the answer is right:[/b][ul][*]The Willink Commission was set up to look into them.[/ul][b]Answer:[/b] 1957/58 constitutional conferences"
+},
+{
+"fp": "3a2d913119cda67e",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f2e7b28316fc754f",
+"field": "option_b",
+"set": true,
+"new": "created a Council of Ministers at the centre"
+},
+{
+"fp": "f2e7b28316fc754f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Federalism is the constitutional division of powers between the centre and the units.[br][b]Why the answer is right:[/b][ul][*]The Lyttelton Constitution set out exclusive, concurrent and residual lists, which made it the start of formal federalism.[/ul][b]Answer:[/b] Outlined the division of powers between the centre and regions"
+},
+{
+"fp": "f2e7b28316fc754f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "888b0462758382d1",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "888b0462758382d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] At the 1953 London Constitutional Conference it was decided to separate Lagos from the Western Region.[br][b]Why the answer is right:[/b][ul][*]Lagos was made a neutral federal territory, which took effect under the 1954 Lyttelton Constitution.[/ul][b]Answer:[/b] 1953 constitutional conference"
+},
+{
+"fp": "888b0462758382d1",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "201273152630f352",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "201273152630f352",
+"field": "question_text",
+"set": true,
+"new": "Regionalism was fully operated in Nigeria by the"
+},
+{
+"fp": "201273152630f352",
+"field": "option_c",
+"set": true,
+"new": "Richards Constitution"
+},
+{
+"fp": "201273152630f352",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Richards Constitution only created regions with advisory houses.[br][b]Why the answer is right:[/b][ul][*]The Macpherson Constitution gave each region its own legislature with law-making powers and its own executive, so regionalism worked fully.[/ul][b]Answer:[/b] Macpherson Constitution"
+},
+{
+"fp": "201273152630f352",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "6b128a465167c4fc",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "6b128a465167c4fc",
+"field": "option_d",
+"set": true,
+"new": "non-alignment in world affairs"
+},
+{
+"fp": "6b128a465167c4fc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Determinants are the factors that shape a foreign policy.[br][b]Why the answer is right:[/b][ul][*]External influences, such as world powers and the international system, are one of them.[/ul][b]Why the others are wrong:[/b][ul][*]commitment to world peace: A principle or objective of Nigeria's policy, not a determinant.[/ul][b]Answer:[/b] External influences"
+},
+{
+"fp": "6b128a465167c4fc",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "cce88a69ad93ab68",
+"field": "option_c",
+"set": true,
+"new": "a stable polity, buoyant economy and visionary leadership"
+},
+{
+"fp": "cce88a69ad93ab68",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A virile (strong, active) foreign policy needs a solid base at home.[br][b]Why the answer is right:[/b][ul][*]That means a stable political system, a strong economy and leaders with vision.[/ul][b]Answer:[/b] A stable polity, buoyant economy and visionary leadership"
+},
+{
+"fp": "cce88a69ad93ab68",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ff2459054578e9fe",
+"field": "option_c",
+"set": true,
+"new": "Non-military use of force"
+},
+{
+"fp": "ff2459054578e9fe",
+"field": "option_d",
+"set": true,
+"new": "Military force (war)"
+},
+{
+"fp": "ff2459054578e9fe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nuclear war would destroy all sides.[br][b]Why the answer is right:[/b][ul][*]It is never an accepted way to settle conflict.[*]Diplomacy, propaganda, sanctions and even conventional war are recognised instruments.[/ul][b]Answer:[/b] Nuclear war"
+},
+{
+"fp": "ff2459054578e9fe",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "b6d1329d855c2719",
+"field": "correct_option",
+"old": "E",
+"new": "B"
+},
+{
+"fp": "b6d1329d855c2719",
+"field": "option_e",
+"set": true,
+"new": "Preservation of the state's beliefs and values"
+},
+{
+"fp": "b6d1329d855c2719",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Foreign policy objectives are goals a state pursues, such as survival, territorial integrity, prestige and its values.[br][b]Why the answer is right:[/b][ul][*]A large population is a resource or determinant, not an objective.[/ul][b]Answer:[/b] Large population"
+},
+{
+"fp": "b6d1329d855c2719",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "aae846d2b43717d9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A colony's foreign affairs are run by the colonial power.[br][b]Why the answer is right:[/b][ul][*]Only at independence does a state become sovereign and proclaim its own foreign policy principles.[/ul][b]Answer:[/b] Only at independence do states proclaim their foreign policy principles"
+},
+{
+"fp": "aae846d2b43717d9",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "93a15cf6a4042264",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "93a15cf6a4042264",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Liberal democracy guarantees political rights such as voting and free speech.[br][b]Why the answer is right:[/b][ul][*]Critics say it neglects economic rights such as work, food and housing.[/ul][b]Answer:[/b] Its emphasis on political rights over economic rights"
+},
+{
+"fp": "93a15cf6a4042264",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f7d215bc850bf91f",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "f7d215bc850bf91f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A military junta is a government run by a council (committee) of military officers.[br][b]Why the answer is right:[/b][ul][*]An example is the Supreme Military Council.[/ul][b]Why the others are wrong:[/b][ul][*]Stratocracy: Rule by the military as an institution in general, not specifically by a council.[*]Mobocracy: Rule by a mob.[/ul][b]Answer:[/b] Military Junta"
+},
+{
+"fp": "f7d215bc850bf91f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9dfba525facb7e28",
+"field": "option_a",
+"set": true,
+"new": "election by all adults"
+},
+{
+"fp": "9dfba525facb7e28",
+"field": "option_b",
+"set": true,
+"new": "government by a few wealthy men"
+},
+{
+"fp": "9dfba525facb7e28",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Decisions in a democracy are made by the will of the majority, while minority rights are protected.[br][b]Why the answer is right:[/b][ul][*]Majority rule is an essential feature.[/ul][b]Answer:[/b] Majority rule"
+},
+{
+"fp": "9dfba525facb7e28",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e85d88a6f8d53ab6",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "e85d88a6f8d53ab6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Classical (direct) democracy, as in ancient Athens, was government by all the citizens meeting together.[br][b]Why the answer is right:[/b][ul][*]Modern democracy works through representatives.[/ul][b]Answer:[/b] By all citizens"
+},
+{
+"fp": "e85d88a6f8d53ab6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "b455acc9c125fa4a",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "b455acc9c125fa4a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a republic the head of state is elected for a fixed term.[br][b]Why the answer is right:[/b][ul][*]In a monarchy the head of state inherits the throne for life.[/ul][b]Why the others are wrong:[/b][ul][*]federal: Describes how power is shared between levels, not how the head of state is chosen.[/ul][b]Answer:[/b] Republican"
+},
+{
+"fp": "b455acc9c125fa4a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "230197573fb0a17b",
+"field": "correct_option",
+"old": "D",
+"new": "E"
+},
+{
+"fp": "230197573fb0a17b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Britain annexed Lagos in 1861.[br][b]Why the answer is right:[/b][ul][*]It was formally made a Crown Colony in 1862.[/ul][b]Answer:[/b] 1862[br][b]Watch out:[/b] 1861 is the annexation; 1862 is the Crown Colony."
+},
+{
+"fp": "230197573fb0a17b",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "2295cedaef06982b",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "2295cedaef06982b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Colonial taxes had to be paid in money.[br][b]Why the answer is right:[/b][ul][*]To get cash, people grew export crops such as cocoa, groundnuts and palm produce.[*]Taxation drove cash-crop production.[/ul][b]Answer:[/b] Taxation"
+},
+{
+"fp": "2295cedaef06982b",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c55e0e5e47427618",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "c55e0e5e47427618",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lord Lugard first introduced indirect rule as a formal colonial policy in Northern Nigeria.[br][b]Why the answer is right:[/b][ul][*]He ruled through the emirs from 1900.[*]It was later extended to Southern Nigeria and other British colonies.[/ul][b]Answer:[/b] Nigeria"
+},
+{
+"fp": "c55e0e5e47427618",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "fd2d1ec6649be885",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "fd2d1ec6649be885",
+"field": "option_a",
+"set": true,
+"new": "stagnation in social formations"
+},
+{
+"fp": "fd2d1ec6649be885",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Colonial rule brought a money economy, cash crops, wage labour and taxation.[br][b]Why the answer is right:[/b][ul][*]This replaced the old subsistence economy: a change in the mode of production.[/ul][b]Answer:[/b] A change in the mode of production"
+},
+{
+"fp": "fd2d1ec6649be885",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "7e4498ccf8549e28",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Indirect rule ruled through chiefs and shut the educated elite out of power.[br][b]Why the answer is right:[/b][ul][*]The angry educated elite organised and demanded self-rule, so indirect rule encouraged the rise of nationalism.[/ul][b]Answer:[/b] The rise of nationalism"
+},
+{
+"fp": "7e4498ccf8549e28",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a1502021892a6ca5",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "a1502021892a6ca5",
+"field": "option_d",
+"set": true,
+"new": "indigenous policy"
+},
+{
+"fp": "a1502021892a6ca5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under the French policy of association, Africans kept their own institutions.[br][b]Why the answer is right:[/b][ul][*]They were kept apart from the French administration and not made French citizens, so they were excluded.[/ul][b]Why the others are wrong:[/b][ul][*]policy of assimilation: It aimed to turn Africans into Frenchmen and let assimilated Africans hold office.[/ul][b]Answer:[/b] Policy of association"
+},
+{
+"fp": "a1502021892a6ca5",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "bf2104ef4ce14fbe",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "bf2104ef4ce14fbe",
+"field": "option_a",
+"set": true,
+"new": "introduction of Christianity"
+},
+{
+"fp": "bf2104ef4ce14fbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Europeans came to Nigeria mainly for trade: slaves, then palm oil and raw materials.[br][b]Why the answer is right:[/b][ul][*]Economic adventurism led to the annexation of Lagos and later conquest.[/ul][b]Answer:[/b] Emergence of economic adventurism"
+},
+{
+"fp": "bf2104ef4ce14fbe",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "fdc8ae235549e894",
+"field": "option_b",
+"set": true,
+"new": "increased nationalist activities in French West Africa"
+},
+{
+"fp": "fdc8ae235549e894",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Assimilation made educated Africans see themselves as Frenchmen.[br][b]Why the answer is right:[/b][ul][*]It gave them seats in the French parliament.[*]They did not push early for independence, so nationalism was delayed.[/ul][b]Answer:[/b] Delayed nationalism in French West Africa"
+},
+{
+"fp": "fdc8ae235549e894",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8245f372ec56cf0c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Indirect rule worked through traditional chiefs.[br][b]Why the answer is right:[/b][ul][*]The educated elite were kept out of the colonial administration.[/ul][b]Answer:[/b] Exclusion of the educated elite from the colonial administration"
+},
+{
+"fp": "8245f372ec56cf0c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "c8a49cee9c37d82d",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "c8a49cee9c37d82d",
+"field": "option_c",
+"set": true,
+"new": "the use of traditional rulers as agents"
+},
+{
+"fp": "c8a49cee9c37d82d",
+"field": "option_d",
+"set": true,
+"new": "exclusion of the educated elites"
+},
+{
+"fp": "c8a49cee9c37d82d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Indirect rule shut the educated elite out of government.[br][b]Why the answer is right:[/b][ul][*]They formed movements and parties to fight colonial rule, so their exclusion contributed immensely to nationalism.[/ul][b]Answer:[/b] Exclusion of the educated elites"
+},
+{
+"fp": "c8a49cee9c37d82d",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "24cf5594349d90a4",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "24cf5594349d90a4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Association kept African institutions and ruled through them.[br][b]Why the answer is right:[/b][ul][*]It raised the position of the chiefs as agents of the French.[/ul][b]Why the others are wrong:[/b][ul][*]French citizenship to subjects: A feature of assimilation.[/ul][b]Answer:[/b] Elevation of the position of the chiefs"
+},
+{
+"fp": "24cf5594349d90a4",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3287afaa7840ab69",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "3287afaa7840ab69",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under indirect rule the chiefs carried out the colonial government's unpopular orders.[br][b]Why the answer is right:[/b][ul][*]These included tax collection, forced labour and recruiting men for the army (military conscription).[/ul][b]Answer:[/b] Military conscription"
+},
+{
+"fp": "3287afaa7840ab69",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "2bc40e74f3feeeec",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Constitutional matters begin in the High Courts, which have original jurisdiction over them.[br][b]Why the answer is right:[/b][ul][*]Appeals then go to the Court of Appeal and the Supreme Court.[/ul][b]Answer:[/b] The High Courts"
+},
+{
+"fp": "2bc40e74f3feeeec",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3053b63b8871cd75",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "3053b63b8871cd75",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In the First Republic the federal legislature was Parliament.[br][b]Why the answer is right:[/b][ul][*]It was made up of the Senate and the House of Representatives.[*]The name 'National Assembly' came with the 1979 Constitution.[/ul][b]Answer:[/b] Parliament"
+},
+{
+"fp": "3053b63b8871cd75",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3a5d41d4e312caf2",
+"field": "question_text",
+"set": true,
+"new": "Under the 1963 Republican Constitution, the President exercised"
+},
+{
+"fp": "3a5d41d4e312caf2",
+"field": "option_d",
+"set": true,
+"new": "executive powers"
+},
+{
+"fp": "3a5d41d4e312caf2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1963 Constitution kept the parliamentary system.[br][b]Why the answer is right:[/b][ul][*]The President was a ceremonial head of state with nominal powers.[*]Real executive power was with the Prime Minister.[/ul][b]Answer:[/b] Nominal powers"
+},
+{
+"fp": "3a5d41d4e312caf2",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "1ed80e364f138fa6",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "1ed80e364f138fa6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under the OAU Charter, the Council of Ministers approved the organisation's budget.[br][b]Why the answer is right:[/b][ul][*]It also prepared the Assembly's meetings.[/ul][b]Answer:[/b] Council of Ministers"
+},
+{
+"fp": "1ed80e364f138fa6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c3deb31c0d9eec9c",
+"field": "question_text",
+"set": true,
+"new": "Which of these groups of African leaders is closely associated with the formation of the OAU?"
+},
+{
+"fp": "c3deb31c0d9eec9c",
+"field": "option_a",
+"set": true,
+"new": "Haile Selassie, Abubakar Tafawa Balewa, William Tubman"
+},
+{
+"fp": "c3deb31c0d9eec9c",
+"field": "option_b",
+"set": true,
+"new": "Abubakar Tafawa Balewa, Jean Bokassa, Kwame Nkrumah"
+},
+{
+"fp": "c3deb31c0d9eec9c",
+"field": "option_c",
+"set": true,
+"new": "Kwame Nkrumah, Nnamdi Azikiwe, Jomo Kenyatta"
+},
+{
+"fp": "c3deb31c0d9eec9c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The OAU was formed in Addis Ababa in 1963, hosted by Emperor Haile Selassie.[br][b]Why the answer is right:[/b][ul][*]Kwame Nkrumah was its leading champion, and Julius Nyerere was a key founder.[/ul][b]Answer:[/b] Julius Nyerere, Kwame Nkrumah, Haile Selassie"
+},
+{
+"fp": "c3deb31c0d9eec9c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8c6b7e531cd1d68f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The ECOWAS trade liberalisation scheme freed trade in unprocessed goods, traditional crafts and approved industrial products.[br][b]Why the answer is right:[/b][ul][*]Crude oil was left out.[/ul][b]Answer:[/b] Crude oil"
+},
+{
+"fp": "8c6b7e531cd1d68f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "167f7aa264bc7e55",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "167f7aa264bc7e55",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]The OAU Liberation Committee, which supported freedom fighters in Southern Africa, had its headquarters in Dar es Salaam, Tanzania.[/ul][b]Answer:[/b] Dar es Salaam"
+},
+{
+"fp": "167f7aa264bc7e55",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "739e286b3df08f85",
+"field": "option_a",
+"set": true,
+"new": "determining the quantity of oil to be produced at any given period"
+},
+{
+"fp": "739e286b3df08f85",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] OPEC sets production quotas for its members.[br][b]Why the answer is right:[/b][ul][*]Cutting or raising the quantity of oil supplied pushes world prices up or down.[/ul][b]Answer:[/b] Determining the quantity of oil to be produced at any given period"
+},
+{
+"fp": "739e286b3df08f85",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "4f373df16548f34f",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "4f373df16548f34f",
+"field": "option_c",
+"set": true,
+"new": "settlement of Liberian refugees"
+},
+{
+"fp": "4f373df16548f34f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] One of ECOWAS' practical achievements is the Brown Card scheme.[br][b]Why the answer is right:[/b][ul][*]It is a common motor vehicle insurance that covers vehicles across member states.[/ul][b]Answer:[/b] Adoption of vehicle insurance scheme"
+},
+{
+"fp": "4f373df16548f34f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "6556c4ad6c583d46",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "6556c4ad6c583d46",
+"field": "option_c",
+"set": true,
+"new": "political integration of the region"
+},
+{
+"fp": "6556c4ad6c583d46",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ECOWAS' clearest success is the protocol on free movement of persons and the right of residence.[br][b]Why the answer is right:[/b][ul][*]Citizens can travel visa-free within the region.[/ul][b]Answer:[/b] Free movement of persons and right of residence"
+},
+{
+"fp": "6556c4ad6c583d46",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "a9aed707e7281743",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "a9aed707e7281743",
+"field": "option_a",
+"set": true,
+"new": "accommodate the interest of France"
+},
+{
+"fp": "a9aed707e7281743",
+"field": "option_c",
+"set": true,
+"new": "accommodate extra sub-regional interests"
+},
+{
+"fp": "a9aed707e7281743",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The ECOWAS Treaty was revised in the early 1990s (signed in 1993).[br][b]Why the answer is right:[/b][ul][*]It gave the community new aims and powers, including peace and security, to make it responsive to new challenges.[/ul][b]Answer:[/b] Make it responsive to new challenges"
+},
+{
+"fp": "a9aed707e7281743",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "93639fe020eced11",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "93639fe020eced11",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ECOWAS' main recent achievement is in security.[br][b]Why the answer is right:[/b][ul][*]Through ECOMOG it restored peace in Liberia, Sierra Leone and Guinea-Bissau.[/ul][b]Answer:[/b] Security and defence"
+},
+{
+"fp": "93639fe020eced11",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "a32e1d5e681c3335",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "a32e1d5e681c3335",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A supranational body has authority above its member states.[br][b]Why the answer is right:[/b][ul][*]The AU's right to intervene in a member state in grave crisis (Article 4(h)) shows that it can act above national sovereignty.[/ul][b]Answer:[/b] A supranational organization"
+},
+{
+"fp": "a32e1d5e681c3335",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "719a65f7a9b84779",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Economic and Social Council (ECOSOC) promotes voluntary co-operation among members.[br][b]Why the answer is right:[/b][ul][*]It covers economic, social, cultural, health and human rights matters.[/ul][b]Answer:[/b] Economic and Social Council"
+},
+{
+"fp": "719a65f7a9b84779",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ddcbd446217caf52",
+"field": "question_text",
+"set": true,
+"new": "Which of these is not an organ of the OAU?"
+},
+{
+"fp": "ddcbd446217caf52",
+"field": "option_b",
+"set": true,
+"new": "The Administrative Secretary-General"
+},
+{
+"fp": "ddcbd446217caf52",
+"field": "option_c",
+"set": true,
+"new": "The Assembly of Heads of State and Government"
+},
+{
+"fp": "ddcbd446217caf52",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The OAU's organs were the Assembly of Heads of State and Government, the Council of Ministers and the General Secretariat (headed by the Administrative Secretary-General).[br][b]Why the answer is right:[/b][ul][*]Appointment of staff is a task, not an organ.[/ul][b]Answer:[/b] Appointment of staff"
+},
+{
+"fp": "ddcbd446217caf52",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "83bfd90482190024",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "83bfd90482190024",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ECOWAS' clearest success is the protocol on free movement of persons and the right of residence.[br][b]Why the answer is right:[/b][ul][*]Citizens can travel visa-free within the region.[/ul][b]Answer:[/b] Free movement of persons and right of residence"
+},
+{
+"fp": "83bfd90482190024",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "a7ed76dd5cac5e56",
+"field": "option_a",
+"set": true,
+"new": "Diallo Telli"
+},
+{
+"fp": "a7ed76dd5cac5e56",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Aboubakar Diaby Ouattara of Côte d'Ivoire was the first Executive Secretary of ECOWAS (1977).[br][b]Why the answer is right:[/b][ul][*]Diallo Telli and Nzo Ekangaki were OAU Secretaries-General.[/ul][b]Answer:[/b] Abubakar Ouattara"
+},
+{
+"fp": "a7ed76dd5cac5e56",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "6d40c97c206a24a1",
+"field": "question_text",
+"set": true,
+"new": "The veto power in the United Nations Organization (UNO) is exercised by"
+},
+{
+"fp": "6d40c97c206a24a1",
+"field": "option_e",
+"set": true,
+"new": "the permanent members of the Security Council"
+},
+{
+"fp": "6d40c97c206a24a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Only the five permanent members of the Security Council have the veto: the USA, Russia, China, Britain and France.[br][b]Why the answer is right:[/b][ul][*]Any one of them can block a substantive decision.[/ul][b]Answer:[/b] The permanent members of the Security Council"
+},
+{
+"fp": "6d40c97c206a24a1",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "aeaa40615771abe2",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "aeaa40615771abe2",
+"field": "option_a",
+"set": true,
+"new": "financial weakness"
+},
+{
+"fp": "aeaa40615771abe2",
+"field": "option_c",
+"set": true,
+"new": "differences in culture"
+},
+{
+"fp": "aeaa40615771abe2",
+"field": "option_d",
+"set": true,
+"new": "language barrier and race"
+},
+{
+"fp": "aeaa40615771abe2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Many members do not pay their dues, so the AU lacks money for peacekeeping and mediation.[br][b]Why the answer is right:[/b][ul][*]It depends on foreign donors, which limits its ability to resolve conflicts.[/ul][b]Answer:[/b] Financial weakness"
+},
+{
+"fp": "aeaa40615771abe2",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "990be2ee54945c86",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Namibia (South West Africa) was placed under international supervision after the First World War.[br][b]Why the answer is right:[/b][ul][*]The UN ended South Africa's mandate in 1966 and took responsibility for the territory.[*]South Africa refused to leave until independence in 1990.[/ul][b]Answer:[/b] United Nations trusteeship"
+},
+{
+"fp": "990be2ee54945c86",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "27d71b2e5c25b034",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "27d71b2e5c25b034",
+"field": "option_c",
+"set": true,
+"new": "limited powers"
+},
+{
+"fp": "27d71b2e5c25b034",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1976 Local Government Reform made elected councils the local authority.[br][b]Why the answer is right:[/b][ul][*]Traditional rulers sat in traditional councils with only limited, advisory powers.[/ul][b]Answer:[/b] Limited powers"
+},
+{
+"fp": "27d71b2e5c25b034",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "527c03b1cce21c2a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In 1988 the Babangida government abolished the state Ministries of Local Government.[br][b]Why the answer is right:[/b][ul][*]It gave councils their federal allocations directly, increasing their autonomy.[/ul][b]Answer:[/b] Abolition of state ministries of local government"
+},
+{
+"fp": "527c03b1cce21c2a",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3552211c95a4eeb2",
+"field": "question_text",
+"set": true,
+"new": "The fees collected by local governments at motor parks represent"
+},
+{
+"fp": "3552211c95a4eeb2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Motor park fees are levies.[br][b]Why the answer is right:[/b][ul][*]They are charges a local government imposes on users of the park, and they are an internal source of its revenue.[/ul][b]Answer:[/b] Levies"
+},
+{
+"fp": "3552211c95a4eeb2",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3ad0a052f3fff167",
+"field": "question_text",
+"set": true,
+"new": "The fees collected by local governments at motor parks represent"
+},
+{
+"fp": "3ad0a052f3fff167",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Motor park fees are levies.[br][b]Why the answer is right:[/b][ul][*]They are charges a local government imposes on users of the park, and they are an internal source of its revenue.[/ul][b]Answer:[/b] Levies"
+},
+{
+"fp": "3ad0a052f3fff167",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "4fd4dc992dc6b38b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The legislative arm of a Nigerian local government is the council of elected councillors.[br][b]Why the answer is right:[/b][ul][*]It is headed by the Leader of the Legislative Council (called the Speaker in some states).[/ul][b]Answer:[/b] Leader"
+},
+{
+"fp": "4fd4dc992dc6b38b",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "5a1d2c366df86092",
+"field": "correct_option",
+"old": "E",
+"new": "B"
+},
+{
+"fp": "5a1d2c366df86092",
+"field": "question_text",
+"set": true,
+"new": "One of the problems facing local government in Nigeria is the"
+},
+{
+"fp": "5a1d2c366df86092",
+"field": "option_a",
+"set": true,
+"new": "withdrawal of grants by the central government"
+},
+{
+"fp": "5a1d2c366df86092",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Local governments suffer from constant interference by higher governments.[br][b]Why the answer is right:[/b][ul][*]Funds are held back, councils are dissolved and caretaker committees imposed, leaving little real autonomy.[/ul][b]Answer:[/b] Interference from the central government"
+},
+{
+"fp": "5a1d2c366df86092",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "98975c565c1bc700",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "98975c565c1bc700",
+"field": "option_c",
+"set": true,
+"new": "lack of support for the ruling government"
+},
+{
+"fp": "98975c565c1bc700",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When projects are planned at the top and pushed down without consulting the people (a top-down approach), the people feel no ownership.[br][b]Why the answer is right:[/b][ul][*]They do not co-operate.[/ul][b]Answer:[/b] Top bottom approach to development"
+},
+{
+"fp": "98975c565c1bc700",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "dd5e72ea00a39570",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "dd5e72ea00a39570",
+"field": "option_a",
+"set": true,
+"new": "staff retention"
+},
+{
+"fp": "dd5e72ea00a39570",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Local governments in West Africa often have weak institutions.[br][b]Why the answer is right:[/b][ul][*]They lack skilled staff, funds, records and autonomy, so they cannot deliver services well.[/ul][b]Answer:[/b] Weak institution"
+},
+{
+"fp": "dd5e72ea00a39570",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "7a2463bfe8983dbb",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "7a2463bfe8983dbb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under Article 4 of the UN Charter, a state is admitted by the General Assembly on the recommendation of the Security Council.[br][b]Why the answer is right:[/b][ul][*]Both organs must agree.[/ul][b]Answer:[/b] Concurrent vote of the security council and the general assembly"
+},
+{
+"fp": "7a2463bfe8983dbb",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "32e170e4da351172",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is a function of the Council of Ministers of the OAU?"
+},
+{
+"fp": "32e170e4da351172",
+"field": "option_a",
+"set": true,
+"new": "Co-ordinating the general policy of the organization"
+},
+{
+"fp": "32e170e4da351172",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under the OAU Charter the Council of Ministers prepared the conferences of the Assembly of Heads of State.[br][b]Why the answer is right:[/b][ul][*]This included setting the agenda of its meetings.[/ul][b]Answer:[/b] Preparing the agenda of the organization's meetings"
+},
+{
+"fp": "32e170e4da351172",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "fc6f8088ca85b36d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Commonwealth's biggest impact is in economic co-operation.[br][b]Why the answer is right:[/b][ul][*]It works through technical assistance, trade links and development funds.[/ul][b]Answer:[/b] Economic cooperation"
+},
+{
+"fp": "fc6f8088ca85b36d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "19bd096df45c0cf1",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "19bd096df45c0cf1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ECOWAS' biggest problem is the members' lack of commitment.[br][b]Why the answer is right:[/b][ul][*]They fail to pay dues, ignore protocols and put national interests first.[/ul][b]Answer:[/b] Commitment by members"
+},
+{
+"fp": "19bd096df45c0cf1",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "ffdb7d2b9d113bbb",
+"field": "option_a",
+"set": true,
+"new": "Head of the Commonwealth"
+},
+{
+"fp": "ffdb7d2b9d113bbb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When Asian and African republics joined, they did not accept the Queen as their head of state.[br][b]Why the answer is right:[/b][ul][*]She became the symbolic Head of the Commonwealth instead.[/ul][b]Answer:[/b] Chairperson of the Commonwealth"
+},
+{
+"fp": "ffdb7d2b9d113bbb",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "321c2a24f44eca90",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The OAU was divided by ideological differences.[br][b]Why the answer is right:[/b][ul][*]Radical and moderate blocs (Casablanca and Monrovia) and East-West Cold War loyalties pulled it apart.[/ul][b]Answer:[/b] Ideological differences"
+},
+{
+"fp": "321c2a24f44eca90",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "656332c71e579c85",
+"field": "option_b",
+"set": true,
+"new": "Council of Ministers"
+},
+{
+"fp": "656332c71e579c85",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Authority of Heads of State and Government is the supreme organ of ECOWAS.[br][b]Why the answer is right:[/b][ul][*]It approves treaties, agreements and major decisions.[/ul][b]Answer:[/b] Assembly of Heads of State and Government"
+},
+{
+"fp": "656332c71e579c85",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "29bfce7baffd99ed",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "29bfce7baffd99ed",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Commonwealth Scholarship and Fellowship Plan is a long-standing programme.[br][b]Why the answer is right:[/b][ul][*]Members offer scholarships to one another's students.[/ul][b]Answer:[/b] Scholarship scheme"
+},
+{
+"fp": "29bfce7baffd99ed",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "2b3a2422d318e58a",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "2b3a2422d318e58a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Early in the Liberian war, ECOMOG fought Charles Taylor's forces.[br][b]Why the answer is right:[/b][ul][*]It was seen as siding with the Doe government, so it was perceived as partisan.[/ul][b]Answer:[/b] Partisan"
+},
+{
+"fp": "2b3a2422d318e58a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "1f03d6e48347095d",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "1f03d6e48347095d",
+"field": "question_text",
+"set": true,
+"new": "The reason behind Nigeria's suspension from the Commonwealth in 1995 was"
+},
+{
+"fp": "1f03d6e48347095d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria was suspended in 1995 after the Abacha regime executed Ken Saro-Wiwa and other Ogoni activists.[br][b]Why the answer is right:[/b][ul][*]The reasons were military rule and human rights abuses: political.[/ul][b]Answer:[/b] Political"
+},
+{
+"fp": "1f03d6e48347095d",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9a723fd96b4d8cab",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "9a723fd96b4d8cab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Constitutive Act of the African Union was adopted and signed in Lomé, Togo, in July 2000.[br][b]Why the answer is right:[/b][ul][*]The AU was launched in Durban in 2002.[/ul][b]Answer:[/b] Togo"
+},
+{
+"fp": "9a723fd96b4d8cab",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "1a976fa8236460c1",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "1a976fa8236460c1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ECOWAS' biggest problem is the members' lack of commitment.[br][b]Why the answer is right:[/b][ul][*]They fail to pay dues, ignore protocols and put national interests first.[/ul][b]Answer:[/b] Commitment by members"
+},
+{
+"fp": "1a976fa8236460c1",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "789d60afdbff700c",
+"field": "option_b",
+"set": true,
+"new": "Commission of Mediation, Conciliation and Arbitration"
+},
+{
+"fp": "789d60afdbff700c",
+"field": "option_e",
+"set": true,
+"new": "Head of Government of each member state"
+},
+{
+"fp": "789d60afdbff700c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Under the OAU Charter the Council of Ministers implemented the decisions of the Assembly of Heads of State and Government.[/ul][b]Answer:[/b] Council of Ministers"
+},
+{
+"fp": "789d60afdbff700c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "7aa728fe4a6cd9a6",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "7aa728fe4a6cd9a6",
+"field": "question_text",
+"set": true,
+"new": "Which of the following states was not a member of the Organization of African Unity (OAU) before 1994?"
+},
+{
+"fp": "7aa728fe4a6cd9a6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] South Africa was kept out of the OAU because of apartheid.[br][b]Why the answer is right:[/b][ul][*]It joined only in 1994 after majority rule.[/ul][b]Answer:[/b] South Africa"
+},
+{
+"fp": "7aa728fe4a6cd9a6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "45ffefc6b1cb058b",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "45ffefc6b1cb058b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under Article 25 of the UN Charter, members agree to accept and carry out the decisions of the Security Council.[br][b]Why the answer is right:[/b][ul][*]Its decisions are binding on all members.[/ul][b]Why the others are wrong:[/b][ul][*]International Court Of Justice: Its judgements bind only the parties to a case.[/ul][b]Answer:[/b] Security Council"
+},
+{
+"fp": "45ffefc6b1cb058b",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d6b5d02e794a4f45",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "d6b5d02e794a4f45",
+"field": "option_a",
+"set": true,
+"new": "financial insecurity"
+},
+{
+"fp": "d6b5d02e794a4f45",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A larger market is a benefit of ECOWAS, not a problem.[br][b]Why the answer is right:[/b][ul][*]Its problems include lack of funds, political instability and colonial ties (English and French blocs).[/ul][b]Answer:[/b] Larger market"
+},
+{
+"fp": "d6b5d02e794a4f45",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c41551c75634a7e1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Every member state has an equal chance to have its nationals appointed to UN posts.[br][b]Why the answer is right:[/b][ul][*]The top office of Secretary-General has gone to Africans: Boutros Boutros-Ghali and Kofi Annan.[/ul][b]Answer:[/b] Equal opportunities of appointments to its highest office"
+},
+{
+"fp": "c41551c75634a7e1",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "24b334f7ee62ec28",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "24b334f7ee62ec28",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The AU aims at peace and security, good governance and democracy, and social and economic development.[br][b]Why the answer is right:[/b][ul][*]Equal distribution of wealth is not one of its aims.[/ul][b]Answer:[/b] Equal distribution of wealth"
+},
+{
+"fp": "24b334f7ee62ec28",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "a6e760f0d899e2b0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Technical Aid Corps (1987) sends Nigerian professionals to African, Caribbean and Pacific countries.[br][b]Why the answer is right:[/b][ul][*]It was mainly meant to strengthen ties with fellow African countries.[/ul][b]Answer:[/b] African countries"
+},
+{
+"fp": "a6e760f0d899e2b0",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "827a27734d12c551",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "827a27734d12c551",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Balewa's government was pro-Western.[br][b]Why the answer is right:[/b][ul][*]It was reluctant to deal with the communist Soviet Union, and only opened an embassy late.[/ul][b]Answer:[/b] The Soviet Union"
+},
+{
+"fp": "827a27734d12c551",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "34b1192926e75184",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Nigeria was far from Southern Africa, but it gave so much support to the liberation struggles that it was treated as a frontline state.[/ul][b]Answer:[/b] The status of a frontline state"
+},
+{
+"fp": "34b1192926e75184",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "40e72750874cfd7b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Bakassi dispute turned on the Anglo-German treaty of 1913.[br][b]Why the answer is right:[/b][ul][*]It also turned on the Maroua Accord of 1975, signed by Gowon and Ahidjo, which Nigeria later rejected.[/ul][b]Answer:[/b] Maroua Accord"
+},
+{
+"fp": "40e72750874cfd7b",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "9e36f67b1a746774",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "9e36f67b1a746774",
+"field": "option_c",
+"set": true,
+"new": "Ministry of Foreign Affairs"
+},
+{
+"fp": "9e36f67b1a746774",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Creating a separate Ministry of Integration and Co-operation in Africa showed that Africa was still the centrepiece of Nigeria's foreign policy.[/ul][b]Answer:[/b] Ministry of Integration and Cooperation in Africa"
+},
+{
+"fp": "9e36f67b1a746774",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f7b8e96027e1a90c",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "f7b8e96027e1a90c",
+"field": "option_b",
+"set": true,
+"new": "Her colonization by a foreign power"
+},
+{
+"fp": "f7b8e96027e1a90c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria's large size, huge population (the largest black nation) and rich resources give it the means and the duty to lead in Africa.[br][b]Why the answer is right:[/b][ul][*]This justifies its Afro-centric policy.[/ul][b]Answer:[/b] Her physical size, population and resource endowments"
+},
+{
+"fp": "f7b8e96027e1a90c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "4a2419f1eeb97bbf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria's claim to lead Africa rests mainly on its economic strength, chiefly oil wealth.[br][b]Why the answer is right:[/b][ul][*]This lets it fund liberation movements, peacekeeping and aid.[/ul][b]Answer:[/b] Economic strength"
+},
+{
+"fp": "4a2419f1eeb97bbf",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3842b92a90fa45d6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] From independence Nigeria declared Africa the centrepiece of its foreign policy.[br][b]Why the answer is right:[/b][ul][*]Its thrust was Afro-centric.[/ul][b]Answer:[/b] Afrocentric"
+},
+{
+"fp": "3842b92a90fa45d6",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "7721b4ac6c1db103",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In practice, the Balewa government (1960-66) was pro-Western.[br][b]Why the answer is right:[/b][ul][*]It signed the Anglo-Nigerian Defence Pact and kept close ties with Britain.[/ul][b]Answer:[/b] Pro-Western"
+},
+{
+"fp": "7721b4ac6c1db103",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "d2994a64604fe90e",
+"field": "option_a",
+"set": true,
+"new": "the speaker's bill"
+},
+{
+"fp": "d2994a64604fe90e",
+"field": "option_d",
+"set": true,
+"new": "a private bill"
+},
+{
+"fp": "d2994a64604fe90e",
+"field": "option_e",
+"set": true,
+"new": "an executive order"
+},
+{
+"fp": "d2994a64604fe90e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A tax law affects the whole public.[br][b]Why the answer is right:[/b][ul][*]It comes in as a public bill: a bill about general public policy, usually introduced by the government.[/ul][b]Why the others are wrong:[/b][ul][*]a private bill: Concerns a particular person or body.[/ul][b]Answer:[/b] A public bill"
+},
+{
+"fp": "d2994a64604fe90e",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3bbfea365ab235f5",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "3bbfea365ab235f5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ghana (Gold Coast) won independence from Britain on 6 March 1957.[br][b]Why the answer is right:[/b][ul][*]It was the first black African colony south of the Sahara to do so.[/ul][b]Why the others are wrong:[/b][ul][*]Liberia: Founded as an independent republic in 1847, never a colony in the usual sense.[*]Ethiopia: Never colonised.[/ul][b]Answer:[/b] Ghana"
+},
+{
+"fp": "3bbfea365ab235f5",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "ba850571b5c5047e",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "ba850571b5c5047e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigerian federalism gives most of the powers and revenue to the federal government.[br][b]Why the answer is right:[/b][ul][*]The Exclusive List is long and the states depend on federal allocations, so the centre is strong.[/ul][b]Why the others are wrong:[/b][ul][*]Autonomy of local government: In practice local governments are controlled by the states.[/ul][b]Answer:[/b] Strong central government"
+},
+{
+"fp": "ba850571b5c5047e",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "404b24dffae22e7f",
+"field": "option_c",
+"set": true,
+"new": "the rise of the peasants"
+},
+{
+"fp": "404b24dffae22e7f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Industrialisation created new wealth from factories and trade.[br][b]Why the answer is right:[/b][ul][*]It drew serfs off the land into towns, ending the land-and-service relationships that feudalism rested on.[/ul][b]Answer:[/b] Industrialization"
+},
+{
+"fp": "404b24dffae22e7f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "b07d5e1a960fd2ad",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "b07d5e1a960fd2ad",
+"field": "option_a",
+"set": true,
+"new": "state ownership of the means of production"
+},
+{
+"fp": "b07d5e1a960fd2ad",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Socialism is based on collective (social) ownership of the means of production.[br][b]Why the answer is right:[/b][ul][*]Production is meant to serve the needs of all rather than private profit.[/ul][b]Answer:[/b] Collective ownership of the means of production"
+},
+{
+"fp": "b07d5e1a960fd2ad",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "8a3c3894e6163d27",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] After the 1979 elections the NPN formed an accord with Azikiwe's Nigeria People's Party (NPP).[br][b]Why the answer is right:[/b][ul][*]The aim was a working majority in the National Assembly.[*]The accord broke down in 1981.[/ul][b]Answer:[/b] Nigeria People's Party"
+},
+{
+"fp": "8a3c3894e6163d27",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ceb45e19f009fd7c",
+"field": "option_c",
+"set": true,
+"new": "bicameral legislature and multi-party system"
+},
+{
+"fp": "ceb45e19f009fd7c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Political Bureau (1987) recommended a two-party system and a single-chamber legislature at the federal level.[br][b]Why the answer is right:[/b][ul][*]The government accepted the two parties but kept a two-chamber National Assembly.[/ul][b]Answer:[/b] Unicameral legislature and two -party system"
+},
+{
+"fp": "ceb45e19f009fd7c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "29d255600353bd40",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When the ban on politics was lifted on 21 September 1978, Obafemi Awolowo's Unity Party of Nigeria (UPN) was launched almost at once.[br][b]Why the answer is right:[/b][ul][*]It was the first party formed.[/ul][b]Answer:[/b] UPN"
+},
+{
+"fp": "29d255600353bd40",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "d514f6a741a00455",
+"field": "option_a",
+"set": true,
+"new": "the Western Region"
+},
+{
+"fp": "d514f6a741a00455",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In the 1964 federal election the UPGA alliance called a boycott.[br][b]Why the answer is right:[/b][ul][*]It was total only in the Eastern Region, where the NCNC was in power, so no voting took place there.[/ul][b]Answer:[/b] The Eastern Region"
+},
+{
+"fp": "d514f6a741a00455",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a38d39e4d1d26d82",
+"field": "correct_option",
+"old": "C",
+"new": "E"
+},
+{
+"fp": "a38d39e4d1d26d82",
+"field": "question_text",
+"set": true,
+"new": "Which of the following was not an election issue in Nigeria during the Second Republic?"
+},
+{
+"fp": "a38d39e4d1d26d82",
+"field": "option_e",
+"set": true,
+"new": "Change of the colour of the naira"
+},
+{
+"fp": "a38d39e4d1d26d82",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Second Republic campaigns (1979-83) were fought on free education, housing and the creation of more states and local governments.[br][b]Why the answer is right:[/b][ul][*]Changing the naira's colour was done by the Buhari military regime in 1984.[*]It was never an election issue.[/ul][b]Answer:[/b] Change of the colour of the naira"
+},
+{
+"fp": "a38d39e4d1d26d82",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "0f35f1fd5fa2ca4d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Chief Obafemi Awolowo founded and led the UPN.[br][b]Why the answer is right:[/b][ul][*]He was its national chairman and presidential candidate in 1979 and 1983.[/ul][b]Why the others are wrong:[/b][ul][*]Aminu Kano: Led the PRP.[/ul][b]Answer:[/b] Obafemi Awolowo"
+},
+{
+"fp": "0f35f1fd5fa2ca4d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "5345ccffea37a517",
+"field": "option_b",
+"set": true,
+"new": "encouragement of too many divergent opinions and opposition"
+},
+{
+"fp": "5345ccffea37a517",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Critics say multi-party systems breed too many rival opinions and parties.[br][b]Why the answer is right:[/b][ul][*]This leads to division, instability and weak coalition governments.[/ul][b]Answer:[/b] Encouragement of too many divergent opinions and opposition"
+},
+{
+"fp": "5345ccffea37a517",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8c5f08a49a2fe663",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "8c5f08a49a2fe663",
+"field": "option_a",
+"set": true,
+"new": "one party which embraces all the citizens"
+},
+{
+"fp": "8c5f08a49a2fe663",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a dominant one-party system many parties are legal and contest elections.[br][b]Why the answer is right:[/b][ul][*]One party always wins, for example the ANC in South Africa.[/ul][b]Why the others are wrong:[/b][ul][*]only one political party recognized by law: That is a one-party state.[/ul][b]Answer:[/b] One among many parties that always wins elections"
+},
+{
+"fp": "8c5f08a49a2fe663",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e557ab64bd2470a9",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "e557ab64bd2470a9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Interest aggregation is a key function of political parties.[br][b]Why the answer is right:[/b][ul][*]Parties combine many different demands into a few manageable programmes and policy proposals.[/ul][b]Answer:[/b] Political party"
+},
+{
+"fp": "e557ab64bd2470a9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "4965e231cc345a7d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Public opinion is the collective view of citizens on public issues.[br][b]Why the answer is right:[/b][ul][*]It is expressed through the media, polls, protests and letters, and tells the government what the people need and want.[/ul][b]Answer:[/b] Public opinion"
+},
+{
+"fp": "4965e231cc345a7d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a94e1dde58ffb07a",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "a94e1dde58ffb07a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]The usual argument against a multi-party system is that too many parties breed opposition, division and political instability.[/ul][b]Answer:[/b] Encouragement of opposition and instability"
+},
+{
+"fp": "a94e1dde58ffb07a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e3eda64f64757ed7",
+"field": "correct_option",
+"old": "A",
+"new": "E"
+},
+{
+"fp": "e3eda64f64757ed7",
+"field": "option_c",
+"set": true,
+"new": "can form a coalition"
+},
+{
+"fp": "e3eda64f64757ed7",
+"field": "option_e",
+"set": true,
+"new": "are capable of capturing power"
+},
+{
+"fp": "e3eda64f64757ed7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a two-party system other parties may exist and contest.[br][b]Why the answer is right:[/b][ul][*]Only two major parties have a realistic chance of winning power, as in the USA and Britain.[/ul][b]Answer:[/b] Are capable of capturing power"
+},
+{
+"fp": "e3eda64f64757ed7",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "7f8ef5c25c721664",
+"field": "option_d",
+"set": true,
+"new": "disseminating information to members"
+},
+{
+"fp": "7f8ef5c25c721664",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Parties seek to win power and form the government themselves.[br][b]Why the answer is right:[/b][ul][*]Merely influencing the policies of government from outside is the work of pressure groups.[/ul][b]Answer:[/b] Influencing policies of the government"
+},
+{
+"fp": "7f8ef5c25c721664",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a282b48cdb15bf5d",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "a282b48cdb15bf5d",
+"field": "option_d",
+"set": true,
+"new": "Selection of persons for government"
+},
+{
+"fp": "a282b48cdb15bf5d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Parties educate the electorate, not the government.[br][b]Why the answer is right:[/b][ul][*]They also articulate and aggregate interests and recruit people for office.[/ul][b]Answer:[/b] Educating the government"
+},
+{
+"fp": "a282b48cdb15bf5d",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f3364b44982494a5",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "f3364b44982494a5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In West Africa most parties grew along ethnic, regional or religious lines.[br][b]Why the answer is right:[/b][ul][*]Many parties therefore tended to promote sectionalism and factionalism rather than national unity.[/ul][b]Answer:[/b] Sectionalism and factionalism"
+},
+{
+"fp": "f3364b44982494a5",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "2670cf977e4a9b05",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under the 1979 Constitution a presidential candidate had to be a citizen of Nigeria by birth.[br][b]Why the answer is right:[/b][ul][*]He had to be at least 35 years old and sponsored by a party.[/ul][b]Why the others are wrong:[/b][ul][*]be at least 40 years of age: The age was 35.[/ul][b]Answer:[/b] Be a Nigerian by birth[br][b]Watch out:[/b] The quarter of votes in two-thirds of the states was the rule for winning, not for qualifying."
+},
+{
+"fp": "2670cf977e4a9b05",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "89dd2e9ec9f14432",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under the 1963 Republican Constitution the President was head of state.[br][b]Why the answer is right:[/b][ul][*]The Prime Minister was head of government: the two offices were separate.[/ul][b]Answer:[/b] Head of government and the head of state"
+},
+{
+"fp": "89dd2e9ec9f14432",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "53f823cd1f6f924a",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "53f823cd1f6f924a",
+"field": "option_b",
+"set": true,
+"new": "both had provisions for the office of a constitutional president"
+},
+{
+"fp": "53f823cd1f6f924a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Both constitutions had an office of President.[br][b]Why the answer is right:[/b][ul][*]In 1963 the President was ceremonial; in 1979 he was executive.[/ul][b]Answer:[/b] Both had provisions for the office of the president"
+},
+{
+"fp": "53f823cd1f6f924a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "760949e78a460b3a",
+"field": "question_text",
+"set": true,
+"new": "The chairman of the 1975/76 Constitution Drafting Committee was"
+},
+{
+"fp": "760949e78a460b3a",
+"field": "option_a",
+"set": true,
+"new": "Udo Udoma"
+},
+{
+"fp": "760949e78a460b3a",
+"field": "option_b",
+"set": true,
+"new": "Ademola Adetokunbo"
+},
+{
+"fp": "760949e78a460b3a",
+"field": "option_c",
+"set": true,
+"new": "Rotimi Williams"
+},
+{
+"fp": "760949e78a460b3a",
+"field": "option_d",
+"set": true,
+"new": "Niki Tobi"
+},
+{
+"fp": "760949e78a460b3a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Chief F.R.A. Williams (Rotimi Williams) chaired the 49-member Constitution Drafting Committee set up by the Murtala/Obasanjo regime.[br][b]Why the answer is right:[/b][ul][*]Udo Udoma chaired the Constituent Assembly (1977-78).[/ul][b]Answer:[/b] Rotimi Williams"
+},
+{
+"fp": "760949e78a460b3a",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ee7dda24f1436acf",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "ee7dda24f1436acf",
+"field": "option_c",
+"set": true,
+"new": "it is expensive to operate"
+},
+{
+"fp": "ee7dda24f1436acf",
+"field": "option_d",
+"set": true,
+"new": "it did not create additional states"
+},
+{
+"fp": "ee7dda24f1436acf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1999 Constitution was drafted and promulgated by the Abubakar military regime (Decree 24).[br][b]Why the answer is right:[/b][ul][*]It was not adopted by the people.[*]Its opening words 'We the people' are therefore criticised.[/ul][b]Answer:[/b] It was imposed by the military"
+},
+{
+"fp": "ee7dda24f1436acf",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f53366107add3b58",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "f53366107add3b58",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Yoruba government was organised town by town.[br][b]Why the answer is right:[/b][ul][*]Each town (ilu) had its Oba or Baale and council of chiefs as the basic political unit.[/ul][b]Answer:[/b] Town"
+},
+{
+"fp": "f53366107add3b58",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "0fb82421cea8f66f",
+"field": "option_b",
+"set": true,
+"new": "ruler's fear of dethronement"
+},
+{
+"fp": "0fb82421cea8f66f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Igbo society was acephalous: it had no centralised authority.[br][b]Why the answer is right:[/b][ul][*]Power was spread among elders, age grades and assemblies, so no single ruler could be autocratic.[/ul][b]Answer:[/b] Absence of a system of centralized authority"
+},
+{
+"fp": "0fb82421cea8f66f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "72ffd42281d627a5",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "72ffd42281d627a5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Hausa/Fulani emirate system was feudal.[br][b]Why the answer is right:[/b][ul][*]The emir owned the land, held it through fief-holders and collected taxes and tribute from the peasants.[/ul][b]Answer:[/b] Feudalism"
+},
+{
+"fp": "72ffd42281d627a5",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9425c7cb4ec4762c",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "9425c7cb4ec4762c",
+"field": "option_d",
+"set": true,
+"new": "levy, collect and spend taxes"
+},
+{
+"fp": "9425c7cb4ec4762c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The emir was the political head of the emirate.[br][b]Why the answer is right:[/b][ul][*]He appointed officials and controlled revenue: taxes such as jangali, zakat and kharaj were levied, collected and spent under him.[*]Law was interpreted by the alkali courts.[/ul][b]Answer:[/b] Levy, collect and spend taxes"
+},
+{
+"fp": "9425c7cb4ec4762c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c595a5d171113170",
+"field": "option_a",
+"set": true,
+"new": "socialism"
+},
+{
+"fp": "c595a5d171113170",
+"field": "option_c",
+"set": true,
+"new": "communalism"
+},
+{
+"fp": "c595a5d171113170",
+"field": "option_d",
+"set": true,
+"new": "capitalism"
+},
+{
+"fp": "c595a5d171113170",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Most pre-colonial Nigerian societies were communal.[br][b]Why the answer is right:[/b][ul][*]Land and resources belonged to the community, and decisions involved families, elders and age grades.[/ul][b]Why the others are wrong:[/b][ul][*]feudalism: Mainly the Hausa/Fulani North.[/ul][b]Answer:[/b] Communalism"
+},
+{
+"fp": "c595a5d171113170",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "80c4d61c37a9c8f5",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "80c4d61c37a9c8f5",
+"field": "option_b",
+"set": true,
+"new": "women"
+},
+{
+"fp": "80c4d61c37a9c8f5",
+"field": "option_d",
+"set": true,
+"new": "special people"
+},
+{
+"fp": "80c4d61c37a9c8f5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In most pre-colonial African states, the council of elders or chiefs chose new rulers.[br][b]Why the answer is right:[/b][ul][*]The Oyo Mesi in Oyo is one example.[/ul][b]Answer:[/b] Council of elders"
+},
+{
+"fp": "80c4d61c37a9c8f5",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "fa01c15904c4d692",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pre-colonial states such as Oyo had checks and balances.[br][b]Why the answer is right:[/b][ul][*]The Oyo Mesi could force a bad Alaafin to commit suicide.[*]The Ogboni checked the Oyo Mesi, which prevented absolute rule.[/ul][b]Answer:[/b] Checks and balances"
+},
+{
+"fp": "fa01c15904c4d692",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "04417a404949f468",
+"field": "option_d",
+"set": true,
+"new": "lead to his destoolment"
+},
+{
+"fp": "04417a404949f468",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A chief swore an oath to rule well and obey custom.[br][b]Why the answer is right:[/b][ul][*]Breaking it was a serious offence that could lead to his removal (destoolment).[/ul][b]Answer:[/b] Lead to his destoolment"
+},
+{
+"fp": "04417a404949f468",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ca79283e7982ad15",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Elders on the council were heads of lineages and wards.[br][b]Why the answer is right:[/b][ul][*]They represented their people (the commoners) and spoke for them before the ruler.[/ul][b]Answer:[/b] Representative of the commoners"
+},
+{
+"fp": "ca79283e7982ad15",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ba1aa71d45a7e662",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "ba1aa71d45a7e662",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Political parties are provided for and regulated by the constitution.[br][b]Why the answer is right:[/b][ul][*]Pressure groups are not.[*]Both faced proscription, detention and harassment, and both select leaders.[/ul][b]Answer:[/b] Constitutional provisions"
+},
+{
+"fp": "ba1aa71d45a7e662",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "2d68850aa3f1ae23",
+"field": "option_c",
+"set": true,
+"new": "a member of the executive cannot publicly criticise decisions collectively made without first resigning"
+},
+{
+"fp": "2d68850aa3f1ae23",
+"field": "option_d",
+"set": true,
+"new": "responsibility within the executive is not unilateral"
+},
+{
+"fp": "2d68850aa3f1ae23",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under collective responsibility, cabinet decisions bind every minister.[br][b]Why the answer is right:[/b][ul][*]A minister who disagrees publicly must resign first.[/ul][b]Answer:[/b] A member of the executive cannot publicly criticise decisions collectively made without first resigning"
+},
+{
+"fp": "2d68850aa3f1ae23",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ab043a240ce355ee",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under collective responsibility, cabinet decisions bind every minister.[br][b]Why the answer is right:[/b][ul][*]A minister who disagrees publicly must resign first.[/ul][b]Answer:[/b] No minister may publicly criticise decisions made collectively in cabinet without first resigning"
+},
+{
+"fp": "ab043a240ce355ee",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ff6c4d00527b6f66",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Representation means voters choose people to act for them.[br][b]Why the answer is right:[/b][ul][*]That requires properly drawn constituencies and a real choice among candidates.[/ul][b]Answer:[/b] Properly delineated constituencies and a real choice of candidates"
+},
+{
+"fp": "ff6c4d00527b6f66",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "51509b84afd29087",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The rule of law rests on the supremacy of the law, which in a constitutional state means the constitution.[br][b]Why the answer is right:[/b][ul][*]Everyone, rulers included, is subject to it.[/ul][b]Answer:[/b] Supremacy of the constitution"
+},
+{
+"fp": "51509b84afd29087",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "baaf648b9ae487f3",
+"field": "correct_option",
+"old": "C",
+"new": "E"
+},
+{
+"fp": "baaf648b9ae487f3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Decentralisation is the spreading of powers to authorities distinct from the central government, such as regions or local councils.[/ul][b]Answer:[/b] Decentralization"
+},
+{
+"fp": "baaf648b9ae487f3",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d21948b3744479b2",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "d21948b3744479b2",
+"field": "option_c",
+"set": true,
+"new": "A.V. Dicey"
+},
+{
+"fp": "d21948b3744479b2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A.V. Dicey popularised the doctrine of the rule of law in 'Introduction to the Study of the Law of the Constitution' (1885).[br][b]Why the answer is right:[/b][ul][*]He set out supremacy of law, equality before the law and rights based on court decisions.[/ul][b]Answer:[/b] A.V. Dicey"
+},
+{
+"fp": "d21948b3744479b2",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "bca625bb72e7b096",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "bca625bb72e7b096",
+"field": "option_b",
+"set": true,
+"new": "recognizes universal franchise"
+},
+{
+"fp": "bca625bb72e7b096",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A government is truly representative when all qualified adults may vote to choose their representatives.[br][b]Why the answer is right:[/b][ul][*]This is universal (unrestricted) franchise.[/ul][b]Answer:[/b] Recognizes universal franchise"
+},
+{
+"fp": "bca625bb72e7b096",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c4fd61a10b364ebf",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "c4fd61a10b364ebf",
+"field": "option_a",
+"set": true,
+"new": "ruling government"
+},
+{
+"fp": "c4fd61a10b364ebf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Devolution gives powers to smaller units.[br][b]Why the answer is right:[/b][ul][*]Minority groups can govern their own affairs and are protected from domination by the majority.[/ul][b]Answer:[/b] Minority"
+},
+{
+"fp": "c4fd61a10b364ebf",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "87971d8269be877e",
+"field": "option_a",
+"set": true,
+"new": "Ahmadu Bello and Abubakar Tafawa Balewa"
+},
+{
+"fp": "87971d8269be877e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In 1946 the NCNC led a nationwide tour to raise money and protest the Richards Constitution.[br][b]Why the answer is right:[/b][ul][*]It was led by Herbert Macaulay, who fell ill and died in Kano, and Nnamdi Azikiwe.[/ul][b]Answer:[/b] Herbert Macaulay and Nnamdi Azikiwe"
+},
+{
+"fp": "87971d8269be877e",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f7e7945e8751afe4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] African soldiers who fought in the Second World War saw that Europeans were not invincible.[br][b]Why the answer is right:[/b][ul][*]The war's message of freedom boosted the nationalists' morale and confidence to demand independence.[/ul][b]Answer:[/b] The Second World War boosted their morale"
+},
+{
+"fp": "f7e7945e8751afe4",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f0c9ac480fceff6f",
+"field": "question_text",
+"set": true,
+"new": "The Kano riots of 1953 were significant because"
+},
+{
+"fp": "f0c9ac480fceff6f",
+"field": "option_e",
+"set": true,
+"new": "the police could not arrest the rioters, so nobody was charged to court"
+},
+{
+"fp": "f0c9ac480fceff6f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1953 Kano riots followed the self-government motion and the Action Group's tour of Kano.[br][b]Why the answer is right:[/b][ul][*]It was the first major violence linked to rivalry between the major parties.[/ul][b]Answer:[/b] It was the first outbreak of violence between the major political parties"
+},
+{
+"fp": "f0c9ac480fceff6f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3fc7c60996e81841",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is true of the nationalists during the colonial days? They"
+},
+{
+"fp": "3fc7c60996e81841",
+"field": "option_a",
+"set": true,
+"new": "used propaganda and blackmail to achieve their aim"
+},
+{
+"fp": "3fc7c60996e81841",
+"field": "option_c",
+"set": true,
+"new": "established universities in Ghana and Sierra Leone"
+},
+{
+"fp": "3fc7c60996e81841",
+"field": "option_d",
+"set": true,
+"new": "took the Governor to court to press for the review of obnoxious policies"
+},
+{
+"fp": "3fc7c60996e81841",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nationalists such as the NCBWA often went over the Governor's head.[br][b]Why the answer is right:[/b][ul][*]They sent delegations and petitions directly to the Secretary of State for the Colonies in London.[/ul][b]Answer:[/b] Preferred dealing with the Secretary of State to dealing with the Governor"
+},
+{
+"fp": "3fc7c60996e81841",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "df3baff6c91df95b",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "df3baff6c91df95b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The National Congress of British West Africa (1920) demanded that chiefs be appointed and deposed by their own people, not by the Governor.[br][b]Why the answer is right:[/b][ul][*]Its other demands included elected representation and a West African university.[/ul][b]Answer:[/b] National Congress of British West Africa"
+},
+{
+"fp": "df3baff6c91df95b",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "0d798fba181e091c",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "0d798fba181e091c",
+"field": "question_text",
+"set": true,
+"new": "The first inter-territorial association organised by some educated African elites in the Gold Coast was the"
+},
+{
+"fp": "0d798fba181e091c",
+"field": "option_a",
+"set": true,
+"new": "Aborigines' Rights Protection Society (ARPS)"
+},
+{
+"fp": "0d798fba181e091c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The NCBWA (1920), started by J.E. Casely Hayford of the Gold Coast, linked Nigeria, Gold Coast, Sierra Leone and the Gambia.[br][b]Why the answer is right:[/b][ul][*]It was the first inter-territorial body.[/ul][b]Why the others are wrong:[/b][ul][*]Aborigines' Rights Protection Society (ARPS): Earlier (1897), but confined to the Gold Coast.[/ul][b]Answer:[/b] National Congress of British West Africa (NCBWA)"
+},
+{
+"fp": "0d798fba181e091c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "4d7759e2ab6a54f6",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "4d7759e2ab6a54f6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Proto-nationalism did not demand independence.[br][b]Why the answer is right:[/b][ul][*]It asked for reforms within colonial rule: more social amenities and a share in political participation.[/ul][b]Answer:[/b] Social amenities and political participation"
+},
+{
+"fp": "4d7759e2ab6a54f6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f02c1bb0717a6e1c",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "f02c1bb0717a6e1c",
+"field": "option_a",
+"set": true,
+"new": "bye-laws"
+},
+{
+"fp": "f02c1bb0717a6e1c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under military rule, laws made by state governments were called edicts.[br][b]Why the answer is right:[/b][ul][*]Federal military laws were decrees, Acts are federal laws, and bye-laws are local government laws.[/ul][b]Answer:[/b] Edicts"
+},
+{
+"fp": "f02c1bb0717a6e1c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "926ec9bce44fbad3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Delegated legislation lets experts in ministries make detailed rules quickly.[br][b]Why the answer is right:[/b][ul][*]Parliament is freed for major matters, which makes law-making more efficient.[/ul][b]Answer:[/b] Efficiency"
+},
+{
+"fp": "926ec9bce44fbad3",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "174567a3262f0931",
+"field": "question_text",
+"set": true,
+"new": "Bills passed by the legislature usually require the approval of the following except"
+},
+{
+"fp": "174567a3262f0931",
+"field": "option_b",
+"set": true,
+"new": "a member of the House of Representatives"
+},
+{
+"fp": "174567a3262f0931",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A bill becomes law when the executive head assents to it: the President, Governor or Monarch.[br][b]Why the answer is right:[/b][ul][*]A single member of the House has no power of approval.[/ul][b]Answer:[/b] A member of the House of Representatives"
+},
+{
+"fp": "174567a3262f0931",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "4f3b8f625b03c11c",
+"field": "question_text",
+"set": true,
+"new": "Bye-laws are made by the"
+},
+{
+"fp": "4f3b8f625b03c11c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bye-laws are delegated legislation made by subordinate executive bodies.[br][b]Why the answer is right:[/b][ul][*]Local government councils and public corporations make them under powers given by the legislature.[/ul][b]Answer:[/b] Executive"
+},
+{
+"fp": "4f3b8f625b03c11c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "19718c7f51d18387",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under the 1979 Constitution FEDECO conducted federal and state elections.[br][b]Why the answer is right:[/b][ul][*]Each State Electoral Commission conducted local government elections.[/ul][b]Answer:[/b] Local government elections"
+},
+{
+"fp": "19718c7f51d18387",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a0ab603f21b7f949",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "a0ab603f21b7f949",
+"field": "question_text",
+"set": true,
+"new": "Public commissions established under the 1979 Constitution were expected to be"
+},
+{
+"fp": "a0ab603f21b7f949",
+"field": "option_a",
+"set": true,
+"new": "independent of the executive"
+},
+{
+"fp": "a0ab603f21b7f949",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Commissions such as FEDECO and the Civil Service and Judicial Service Commissions were set up as independent bodies.[br][b]Why the answer is right:[/b][ul][*]They were not to be subject to the direction or control of any person or authority.[/ul][b]Answer:[/b] Independent of the executive"
+},
+{
+"fp": "a0ab603f21b7f949",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "dbfbc8cc2b0da9e0",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "dbfbc8cc2b0da9e0",
+"field": "option_a",
+"set": true,
+"new": "Public Complaints Commission"
+},
+{
+"fp": "dbfbc8cc2b0da9e0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Code of Conduct Bureau receives asset declarations.[br][b]Why the answer is right:[/b][ul][*]It refers breaches to the Code of Conduct Tribunal, which tries them: the judicial part.[/ul][b]Answer:[/b] Code of Conduct Tribunal"
+},
+{
+"fp": "dbfbc8cc2b0da9e0",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "a03481a8246bf654",
+"field": "option_a",
+"set": true,
+"new": "Ensure a minimum standard of morality"
+},
+{
+"fp": "a03481a8246bf654",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Code of Conduct Bureau was set up to establish and maintain a high standard of morality in the conduct of government business.[br][b]Why the answer is right:[/b][ul][*]Receiving and keeping asset declarations are its tools for doing so.[/ul][b]Answer:[/b] Ensure a minimum standard of morality"
+},
+{
+"fp": "a03481a8246bf654",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e20bb97fb868c11e",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "e20bb97fb868c11e",
+"field": "option_c",
+"set": true,
+"new": "require highly professional staff"
+},
+{
+"fp": "e20bb97fb868c11e",
+"field": "option_d",
+"set": true,
+"new": "are organized as business enterprises"
+},
+{
+"fp": "e20bb97fb868c11e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Public corporations are run like businesses.[br][b]Why the answer is right:[/b][ul][*]They have boards, charge for services and aim to be self-financing, unlike ministries.[/ul][b]Answer:[/b] Are organized as business enterprises"
+},
+{
+"fp": "e20bb97fb868c11e",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3d62db9239e48dff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Private owners aim at profit and remove subsidies, so the prices of goods and services usually rise after privatisation.[/ul][b]Answer:[/b] Higher cost of goods and services"
+},
+{
+"fp": "3d62db9239e48dff",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "23b603c695e46f88",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Most Nigerian public corporations depend mainly on government budget allocations and subventions.[br][b]Why the answer is right:[/b][ul][*]Their own revenues are usually too small.[/ul][b]Answer:[/b] Government budget allocations"
+},
+{
+"fp": "23b603c695e46f88",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "9def55bec01bf5b1",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is not a public corporation?"
+},
+{
+"fp": "9def55bec01bf5b1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Ports Authority, NEPA, NNSL and the Steel Development Authority were commercial public corporations.[br][b]Why the answer is right:[/b][ul][*]The National Teachers' Institute is an educational training institution (a parastatal), not a commercial corporation.[/ul][b]Answer:[/b] Nigeria Teachers Institute"
+},
+{
+"fp": "9def55bec01bf5b1",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "016cecc361340178",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "016cecc361340178",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Public corporations in West Africa are burdened by political interference, over-staffing and subsidised prices.[br][b]Why the answer is right:[/b][ul][*]These heavy social and political costs keep them struggling.[/ul][b]Answer:[/b] Heavy social and political cost"
+},
+{
+"fp": "016cecc361340178",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "766ccffd68e11b16",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "766ccffd68e11b16",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dimensions of public opinion describe the opinion itself: direction or orientation, intensity, substance and stability.[br][b]Why the answer is right:[/b][ul][*]Polling is a method of measuring it.[/ul][b]Answer:[/b] Polling"
+},
+{
+"fp": "766ccffd68e11b16",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e7519ba56c5f9f2a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Public opinion is the combined view of the citizens on key issues that affect them.[/ul][b]Answer:[/b] Key issues that affect them"
+},
+{
+"fp": "e7519ba56c5f9f2a",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3c3eaa9cda3248ea",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "3c3eaa9cda3248ea",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A referendum is conducted like a general election across the whole country.[br][b]Why the answer is right:[/b][ul][*]It needs polling stations, officials and materials, so it is very expensive.[/ul][b]Answer:[/b] A referendum is held"
+},
+{
+"fp": "3c3eaa9cda3248ea",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "188c6758bfc7e551",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "188c6758bfc7e551",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] At a general election the whole electorate judges the government.[br][b]Why the answer is right:[/b][ul][*]Voters keep it or vote it out, which is the best measure of opinion on its performance.[/ul][b]Answer:[/b] General elections"
+},
+{
+"fp": "188c6758bfc7e551",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "19fea0268d37c518",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "19fea0268d37c518",
+"field": "option_b",
+"set": true,
+"new": "advertisement"
+},
+{
+"fp": "19fea0268d37c518",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Newspapers and broadcasters express their own views on national issues through editorials and commentaries.[/ul][b]Answer:[/b] Editorial commentary"
+},
+{
+"fp": "19fea0268d37c518",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "2ed2a3901c467dde",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is the closest example of a confederal arrangement?"
+},
+{
+"fp": "2ed2a3901c467dde",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a confederation, sovereign states join together and keep their sovereignty, with a weak centre.[br][b]Why the answer is right:[/b][ul][*]ECOWAS is a union of sovereign states, so it fits.[/ul][b]Why the others are wrong:[/b][ul][*]Switzerland: Called a confederation, but federal since 1848.[/ul][b]Answer:[/b] ECOWAS"
+},
+{
+"fp": "2ed2a3901c467dde",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3ca209c006a25898",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is the closest example of a confederal arrangement?"
+},
+{
+"fp": "3ca209c006a25898",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a confederation, sovereign states join together and keep their sovereignty, with a weak centre.[br][b]Why the answer is right:[/b][ul][*]ECOWAS is a union of sovereign states, so it fits.[/ul][b]Why the others are wrong:[/b][ul][*]Switzerland: Called a confederation, but federal since 1848.[/ul][b]Answer:[/b] ECOWAS"
+},
+{
+"fp": "3ca209c006a25898",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3027b371a251ba4a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A federation is made up of units (states) with their own governments.[br][b]Why the answer is right:[/b][ul][*]The units are semi-autonomous within their constitutional spheres.[/ul][b]Answer:[/b] A federation"
+},
+{
+"fp": "3027b371a251ba4a",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "5b578541a9c64fe1",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "5b578541a9c64fe1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In K.C. Wheare's definition, the central and regional governments in a federation are coordinate and independent.[br][b]Why the answer is right:[/b][ul][*]Each is supreme in its own sphere, so the centre is not superior to the units.[/ul][b]Answer:[/b] Equal to the other components"
+},
+{
+"fp": "5b578541a9c64fe1",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "46aca3d8b34fe238",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "46aca3d8b34fe238",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A unitary system concentrates political power in a single central government.[br][b]Why the answer is right:[/b][ul][*]Policies and loyalty are directed to one centre, which promotes cohesion.[/ul][b]Answer:[/b] Concentrates political power in single level of governmnet"
+},
+{
+"fp": "46aca3d8b34fe238",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "cc2dba8eb8ad5bc7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a confederation the units keep their sovereignty and can withdraw.[br][b]Why the answer is right:[/b][ul][*]The centre is weak and unstable, which makes the system unpopular.[/ul][b]Answer:[/b] All the component units are sovereign"
+},
+{
+"fp": "cc2dba8eb8ad5bc7",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "33b04e4f6760eed7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'The Queen can do no wrong' means she acts on the advice of her ministers.[br][b]Why the answer is right:[/b][ul][*]The ministers, not the monarch, are responsible for policy.[/ul][b]Answer:[/b] The Queen acts on the advice of her minister on matters of policy"
+},
+{
+"fp": "33b04e4f6760eed7",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "fc52de33d5b22ca8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a parliamentary system the executive stays in office only while it has the confidence of the legislature.[br][b]Why the answer is right:[/b][ul][*]After a vote of no confidence it must resign, or call an election.[/ul][b]Answer:[/b] Executive is required to resign"
+},
+{
+"fp": "fc52de33d5b22ca8",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "7bee48e02c6712f9",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "7bee48e02c6712f9",
+"field": "option_d",
+"set": true,
+"new": "sharing of governmental powers"
+},
+{
+"fp": "7bee48e02c6712f9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Separation of powers means that legislative, executive and judicial powers are distinct and held by different organs and people.[/ul][b]Answer:[/b] Distinction of governmental powers"
+},
+{
+"fp": "7bee48e02c6712f9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "46395080148a1faf",
+"field": "option_b",
+"set": true,
+"new": "ratification of treaties"
+},
+{
+"fp": "46395080148a1faf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Civil servants are appointed by the civil service commission under service rules.[br][b]Why the answer is right:[/b][ul][*]The legislature does not approve them.[*]Judges, treaties and ministers need legislative approval.[/ul][b]Answer:[/b] Appointments of civil servants"
+},
+{
+"fp": "46395080148a1faf",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "2c77924a69184086",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "2c77924a69184086",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a cabinet system the government can fall whenever it loses a vote of confidence.[br][b]Why the answer is right:[/b][ul][*]This leads to frequent changes of government and instability.[/ul][b]Answer:[/b] Frequent change of government"
+},
+{
+"fp": "2c77924a69184086",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "1a35e2eb1f7f3a10",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "1a35e2eb1f7f3a10",
+"field": "option_a",
+"set": true,
+"new": "Communalism"
+},
+{
+"fp": "1a35e2eb1f7f3a10",
+"field": "option_b",
+"set": true,
+"new": "Non-centralised system"
+},
+{
+"fp": "1a35e2eb1f7f3a10",
+"field": "option_c",
+"set": true,
+"new": "Executive presidential system"
+},
+{
+"fp": "1a35e2eb1f7f3a10",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Collective responsibility belongs to the cabinet (parliamentary) system.[br][b]Why the answer is right:[/b][ul][*]In an executive presidential system, ministers are personally responsible to the President.[/ul][b]Answer:[/b] Executive presidential system"
+},
+{
+"fp": "1a35e2eb1f7f3a10",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "1a35e2eb1f7f3a10",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "a08048de45f824d8",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "a08048de45f824d8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Corruption (bribery, ghost workers, fraud) is the major problem of the Nigerian civil service.[br][b]Why the answer is right:[/b][ul][*]It is overstaffed rather than short of personnel.[/ul][b]Answer:[/b] Corruption"
+},
+{
+"fp": "a08048de45f824d8",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9d790e0e6bf26b3a",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "9d790e0e6bf26b3a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Clerk of the House is a career official of the legislature's bureaucracy, so a public servant.[br][b]Why the answer is right:[/b][ul][*]The others are politicians.[/ul][b]Answer:[/b] Clerk of the House"
+},
+{
+"fp": "9d790e0e6bf26b3a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3c57be4a2b878496",
+"field": "option_a",
+"set": true,
+"new": "the election of the Pope"
+},
+{
+"fp": "3c57be4a2b878496",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An electoral system is the set of rules that governs the conduct of elections.[br][b]Why the answer is right:[/b][ul][*]It covers who votes, how votes are cast and counted, and how winners are decided.[/ul][b]Answer:[/b] The conduct of elections"
+},
+{
+"fp": "3c57be4a2b878496",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "18b7e273efbd4f55",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "18b7e273efbd4f55",
+"field": "option_c",
+"set": true,
+"new": "leads to liberal democracy"
+},
+{
+"fp": "18b7e273efbd4f55",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under proportional representation, parties win seats in proportion to their votes.[br][b]Why the answer is right:[/b][ul][*]Small parties and minorities get fair representation.[/ul][b]Answer:[/b] Favours small parties"
+},
+{
+"fp": "18b7e273efbd4f55",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "349a40584f432da3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under the second ballot, a candidate must win an absolute majority (over 50%).[br][b]Why the answer is right:[/b][ul][*]If no one does, a run-off is held.[/ul][b]Answer:[/b] Absolute majority"
+},
+{
+"fp": "349a40584f432da3",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "7d1527dee5e5e696",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]When only adult men may vote, the franchise is called male suffrage.[/ul][b]Answer:[/b] Male suffrage"
+},
+{
+"fp": "7d1527dee5e5e696",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "aa0d7c3ea7cb2a00",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Nigeria the electoral commission (INEC) divides the country into constituencies.[br][b]Why the answer is right:[/b][ul][*]It reviews them under the constitution.[/ul][b]Answer:[/b] Electoral commission"
+},
+{
+"fp": "aa0d7c3ea7cb2a00",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "6593a40ba1121139",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Option A4, open queuing behind candidates' pictures, was used in the Babangida transition to the Third Republic.[br][b]Why the answer is right:[/b][ul][*]Its high point was the 12 June 1993 election.[/ul][b]Answer:[/b] Third Republic"
+},
+{
+"fp": "6593a40ba1121139",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "1eec096e9f2291c4",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "1eec096e9f2291c4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Franchise (suffrage) is the right to vote at elections.[br][b]Why the answer is right:[/b][ul][*]The right to be voted for is a separate right to contest.[/ul][b]Answer:[/b] Vote at elections"
+},
+{
+"fp": "1eec096e9f2291c4",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d0e1c34c65003b51",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "d0e1c34c65003b51",
+"field": "option_d",
+"set": true,
+"new": "vote and be voted for"
+},
+{
+"fp": "d0e1c34c65003b51",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Franchise (suffrage) is the right to vote at elections.[br][b]Why the answer is right:[/b][ul][*]The right to be voted for is a separate right to contest.[/ul][b]Answer:[/b] Vote during elections"
+},
+{
+"fp": "d0e1c34c65003b51",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9efbd518a2e8fa02",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "9efbd518a2e8fa02",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under simple plurality (first past the post), the candidate with the most votes wins even with less than half.[br][b]Why the answer is right:[/b][ul][*]The winner may not have an absolute majority.[/ul][b]Answer:[/b] The winner may not poll an absolute majority"
+},
+{
+"fp": "9efbd518a2e8fa02",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "8ce0814e57526293",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Universal adult suffrage gives every qualified adult citizen the right to vote, whatever their sex, wealth or education.[/ul][b]Answer:[/b] A universal adult suffrage"
+},
+{
+"fp": "8ce0814e57526293",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "db8bd986a423f9ab",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "db8bd986a423f9ab",
+"field": "option_c",
+"set": true,
+"new": "Inadequate funds"
+},
+{
+"fp": "db8bd986a423f9ab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Registration of voters is a duty (function) of an electoral commission, not a problem.[br][b]Why the answer is right:[/b][ul][*]Malpractice, poor funding and too few staff are its problems.[/ul][b]Answer:[/b] Registration of voters"
+},
+{
+"fp": "db8bd986a423f9ab",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "8a88b603c7a7155f",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "8a88b603c7a7155f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A citizen may refuse to vote on grounds of religious belief (conscience).[br][b]Why the answer is right:[/b][ul][*]Some sects forbid taking part in politics.[/ul][b]Answer:[/b] Religion"
+},
+{
+"fp": "8a88b603c7a7155f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "5e11e8c2a4823e68",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Military regimes rule by decree, suspend parts of the constitution and oust the courts.[br][b]Why the answer is right:[/b][ul][*]This shows absence of the rule of law.[/ul][b]Answer:[/b] Absence of the rule of law"
+},
+{
+"fp": "5e11e8c2a4823e68",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a872b3d262b3b336",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "a872b3d262b3b336",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Supreme Court is the highest court.[br][b]Why the answer is right:[/b][ul][*]Even under military rule no other court could review its decisions; decrees could only oust its jurisdiction.[/ul][b]Answer:[/b] No other court of law"
+},
+{
+"fp": "a872b3d262b3b336",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "ff5b1fc5c1a8a127",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Military regimes fuse the executive and legislative powers in one ruling council, such as the SMC or AFRC.[br][b]Why the answer is right:[/b][ul][*]The judiciary is kept separate.[/ul][b]Answer:[/b] Executive and the legislature"
+},
+{
+"fp": "ff5b1fc5c1a8a127",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f9d958392a840c1d",
+"field": "question_text",
+"set": true,
+"new": "After the botched coup of January 1966, power was handed over to General Johnson Aguiyi-Ironsi by the"
+},
+{
+"fp": "f9d958392a840c1d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]After the January 1966 coup, the remaining members of the federal cabinet (Council of Ministers) handed power over to Major-General Aguiyi-Ironsi.[/ul][b]Answer:[/b] Council of ministers"
+},
+{
+"fp": "f9d958392a840c1d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "095b4e19f32120b4",
+"field": "option_d",
+"set": true,
+"new": "Abdulsalami Abubakar's"
+},
+{
+"fp": "095b4e19f32120b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]The Armed Forces Ruling Council was the highest ruling body of the Babangida regime (1985-93).[/ul][b]Answer:[/b] Ibrahim Babangida's"
+},
+{
+"fp": "095b4e19f32120b4",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "6b827ec4d99568aa",
+"field": "option_e",
+"set": true,
+"new": "General Yakubu Gowon"
+},
+{
+"fp": "6b827ec4d99568aa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ibrahim Babangida was the first military ruler to take the title of President (1985).[br][b]Why the answer is right:[/b][ul][*]Earlier rulers were Head of State.[/ul][b]Answer:[/b] Major General Ibrahim Babangida"
+},
+{
+"fp": "6b827ec4d99568aa",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "364977161eafd8dc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under military rule, executive and legislative powers were fused in the ruling council.[br][b]Why the answer is right:[/b][ul][*]The judiciary stayed separate, though weakened, so power was more fused than separated.[/ul][b]Answer:[/b] More fused than separated"
+},
+{
+"fp": "364977161eafd8dc",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "354992b0ea4231fa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The military usually justifies coups by corruption and bad government.[br][b]Why the answer is right:[/b][ul][*]Good governance removes those excuses.[/ul][b]Answer:[/b] Good governance"
+},
+{
+"fp": "354992b0ea4231fa",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a196312660d9a936",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "a196312660d9a936",
+"field": "option_b",
+"set": true,
+"new": "politicization of the military"
+},
+{
+"fp": "a196312660d9a936",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In the First Republic the Northern Region was bigger in size and population than the other regions put together.[br][b]Why the answer is right:[/b][ul][*]It could dominate the federation.[/ul][b]Answer:[/b] Lopsided size of the component units"
+},
+{
+"fp": "a196312660d9a936",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "ec29dbc966136d87",
+"field": "option_a",
+"set": true,
+"new": "creation of the Mid-West Region in 1963"
+},
+{
+"fp": "ec29dbc966136d87",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]The first change to Nigeria's federal units was the creation of the Mid-Western Region from the Western Region in 1963.[/ul][b]Answer:[/b] Creation of the Mid-West Region in 1963"
+},
+{
+"fp": "ec29dbc966136d87",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a6798a2739c87c1c",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "a6798a2739c87c1c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In 2002 the Supreme Court decided the case between the federal government and the littoral states over offshore oil.[br][b]Why the answer is right:[/b][ul][*]The question was who controls revenue from resources offshore; it is popularly called the resource control case.[/ul][b]Answer:[/b] Control"
+},
+{
+"fp": "a6798a2739c87c1c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "faa7d2dfa89c762d",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "faa7d2dfa89c762d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Under the 1979 Constitution, residual powers (matters on neither list) belonged to the state governments.[/ul][b]Answer:[/b] State government"
+},
+{
+"fp": "faa7d2dfa89c762d",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3259011dd9f5da5d",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "3259011dd9f5da5d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Census figures decide revenue allocation and seats.[br][b]Why the answer is right:[/b][ul][*]Politicians inflate and manipulate them, so manipulation by the elite is the main cause of census problems.[/ul][b]Answer:[/b] Political manipulation by the elite"
+},
+{
+"fp": "3259011dd9f5da5d",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "481c32842325bbb6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The quota system and federal character principle spread appointments and amenities among the states and groups.[br][b]Why the answer is right:[/b][ul][*]They were meant to ensure equity (fairness).[/ul][b]Answer:[/b] Equity"
+},
+{
+"fp": "481c32842325bbb6",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "01420afbbec80b7b",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "01420afbbec80b7b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Each new state was smaller and more dependent on federal allocations.[br][b]Why the answer is right:[/b][ul][*]Creating more states strengthened the federal government.[/ul][b]Answer:[/b] Increased the powers of the federal government"
+},
+{
+"fp": "01420afbbec80b7b",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "cafa1c4335276966",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "cafa1c4335276966",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The constitution makes local government a state matter.[br][b]Why the answer is right:[/b][ul][*]State Houses of Assembly pass the laws that set up, fund and oversee local governments, so the legislature controls them.[/ul][b]Why the others are wrong:[/b][ul][*]enforcing court judgments: An executive task.[*]appointing all civil servants: Done by the civil service commissions.[/ul][b]Answer:[/b] Controlling the local government"
+},
+{
+"fp": "cafa1c4335276966",
+"field": "report",
+"new": "fixed"
 }
 ]
