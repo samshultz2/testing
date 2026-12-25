@@ -12363,5 +12363,4105 @@
 "field": "question_text",
 "set": true,
 "new": "In explaining the term camouflage to a class, the diagram above shows four varieties, P, Q, R and S, of the same species of fish living amongst water plants in a river. Which of the varieties is most likely to outlive the others?"
+},
+{
+"fp": "23ec9e35e19402f7",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "23ec9e35e19402f7",
+"field": "question_text",
+"set": true,
+"new": "God registered His displeasure with David for bearing a child with Uriah's wife by striking the child with"
+},
+{
+"fp": "23ec9e35e19402f7",
+"field": "option_d",
+"set": true,
+"new": "death"
+},
+{
+"fp": "23ec9e35e19402f7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In 2 Samuel 12:15 the LORD struck the child that Uriah's wife bore to David, and it became sick.[br][b]Why the answer is right:[/b][ul][*]David fasted and prayed while the child was sick.[*]The child died on the seventh day, but what God struck it with was sickness.[/ul][b]Answer:[/b] Sickness[br][b]Watch out:[/b] The death came after the sickness; the question asks what God struck the child with."
+},
+{
+"fp": "23ec9e35e19402f7",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "798922b737c95ace",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Peter says the genuineness of faith is tested by various trials (1 Peter 1:6-7).[br][b]Why the answer is right:[/b][ul][*]Christians may suffer various trials so that the genuineness of their faith may be proved.[*]Faith is more precious than gold, which is tested by fire.[/ul][b]Why the others are wrong:[/b][ul][*]fire: Fire is what tests gold in Peter's comparison, not faith.[/ul][b]Answer:[/b] Trials"
+},
+{
+"fp": "798922b737c95ace",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3754f1e605fb4b5f",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "3754f1e605fb4b5f",
+"field": "option_d",
+"set": true,
+"new": "think of others first"
+},
+{
+"fp": "3754f1e605fb4b5f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Romans 12:3 Paul tells each believer not to think of himself more highly than he ought.[br][b]Why the answer is right:[/b][ul][*]Instead, each should think with sober judgement, according to the measure of faith God has given.[/ul][b]Answer:[/b] Think with sober judgement"
+},
+{
+"fp": "3754f1e605fb4b5f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "697b8ff5ed915f47",
+"field": "question_text",
+"set": true,
+"new": "\"Do not blaspheme that worthy name by which ye are called.\" What is that worthy name?"
+},
+{
+"fp": "697b8ff5ed915f47",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] James 2:7 speaks of the honourable name by which believers are called.[br][b]Why the answer is right:[/b][ul][*]Christians are called by the name of Jesus Christ, whom they follow.[*]The rich who oppress the poor dishonour that name.[/ul][b]Answer:[/b] Jesus"
+},
+{
+"fp": "697b8ff5ed915f47",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8eb739a4142df2ff",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "8eb739a4142df2ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] James 1:2 says: count it all joy when you meet various trials.[br][b]Why the answer is right:[/b][ul][*]Trials test faith and produce steadfastness, so believers should regard them with joy.[/ul][b]Why the others are wrong:[/b][ul][*]Testing: This is what trials do; James says to consider them joy.[/ul][b]Answer:[/b] Joy"
+},
+{
+"fp": "8eb739a4142df2ff",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "cb11185727ea9c31",
+"field": "option_d",
+"set": true,
+"new": "a way of rejoicing with Christ when the glory is revealed"
+},
+{
+"fp": "cb11185727ea9c31",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Peter tells believers not to be surprised at the fiery ordeal that comes to prove them (1 Peter 4:12).[br][b]Why the answer is right:[/b][ul][*]Persecution is a test that shows whether their faith in Christ is genuine.[/ul][b]Answer:[/b] A true test of their faith in Jesus Christ"
+},
+{
+"fp": "cb11185727ea9c31",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a3975ea51c77736b",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "a3975ea51c77736b",
+"field": "option_d",
+"set": true,
+"new": "Christians should court persecution to win glory"
+},
+{
+"fp": "a3975ea51c77736b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In 1 Peter 4:17-18 Peter says judgement begins with the household of God.[br][b]Why the answer is right:[/b][ul][*]He asks: if it begins with us, what will be the end of those who do not obey the gospel?[*]Escaping persecution by unbelief leads to a worse end.[/ul][b]Answer:[/b] Avoidance of persecution through unbelief leads one nowhere"
+},
+{
+"fp": "a3975ea51c77736b",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "71c65521e6844847",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "71c65521e6844847",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Paul asked Philemon to receive Onesimus back as a beloved brother, to charge any debt to Paul, and to prepare a guest room for him.[br][b]Why the answer is right:[/b][ul][*]Paul hinted that Philemon would do even more than he asked.[*]He never specifically asked him to set Onesimus free.[/ul][b]Answer:[/b] Grant freedom to his slave Onesimus"
+},
+{
+"fp": "71c65521e6844847",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9c233bb67b59b001",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "9c233bb67b59b001",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Peter 5:2: tend the flock of God that is in your charge, not by constraint but willingly.[br][b]Why the answer is right:[/b][ul][*]Peter goes on: not for shameful gain but eagerly, not domineering but being examples.[/ul][b]Why the others are wrong:[/b][ul][*]domineeringly: Peter forbids this.[/ul][b]Answer:[/b] Willingly[br][b]Watch out:[/b] 'By example' also comes in the passage, but the word joined directly to tending the flock is 'willingly'."
+},
+{
+"fp": "9c233bb67b59b001",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d04f89e645a0e0fb",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "d04f89e645a0e0fb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]1 Peter 4:16: if one suffers as a Christian, let him not be ashamed, but under that name let him glorify God.[/ul][b]Answer:[/b] Glorify God"
+},
+{
+"fp": "d04f89e645a0e0fb",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "8c42e0317fd6d337",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "8c42e0317fd6d337",
+"field": "option_a",
+"set": true,
+"new": "vengeance belongs to God"
+},
+{
+"fp": "8c42e0317fd6d337",
+"field": "option_b",
+"set": true,
+"new": "God fights for the innocent"
+},
+{
+"fp": "8c42e0317fd6d337",
+"field": "option_c",
+"set": true,
+"new": "God made light of Jesus' persecution"
+},
+{
+"fp": "8c42e0317fd6d337",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In 1 Peter 2:21-23 Peter points to the example of Christ.[br][b]Why the answer is right:[/b][ul][*]When Christ was reviled, he did not revile in return; when he suffered, he did not threaten.[*]Christians should follow his steps and bear persecution patiently.[/ul][b]Why the others are wrong:[/b][ul][*]vengeance belongs to God: This is Paul's teaching in Romans 12:19, not Peter's reason here.[/ul][b]Answer:[/b] Jesus patiently bore his persecutions"
+},
+{
+"fp": "8c42e0317fd6d337",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "667b684b4bbcf889",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "667b684b4bbcf889",
+"field": "option_b",
+"set": true,
+"new": "abstain from social vices"
+},
+{
+"fp": "667b684b4bbcf889",
+"field": "option_d",
+"set": true,
+"new": "be merciful and kind"
+},
+{
+"fp": "667b684b4bbcf889",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Peter 2:11: abstain from the passions of the flesh that wage war against your soul.[br][b]Why the answer is right:[/b][ul][*]Christians should keep their conduct good among the Gentiles.[/ul][b]Answer:[/b] Abstain from social vices"
+},
+{
+"fp": "667b684b4bbcf889",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "93792aa9b97fb676",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "93792aa9b97fb676",
+"field": "question_text",
+"set": true,
+"new": "Peter called on Christians not to retaliate because"
+},
+{
+"fp": "93792aa9b97fb676",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In 1 Peter 2:21-23 Peter points to the example of Christ.[br][b]Why the answer is right:[/b][ul][*]When Christ was reviled, he did not revile in return; when he suffered, he did not threaten.[*]Christians should follow his steps and bear persecution patiently.[/ul][b]Why the others are wrong:[/b][ul][*]vengeance belongs to God: This is Paul's teaching in Romans 12:19, not Peter's reason here.[/ul][b]Answer:[/b] Jesus patiently bore his persecutions"
+},
+{
+"fp": "93792aa9b97fb676",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "a3da89b781478d73",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "a3da89b781478d73",
+"field": "question_text",
+"set": true,
+"new": "\"Hear the word of the LORD, you rulers of Sodom! Give ear to the teaching of our God, you people of Gomorrah!\" The nation referred to as Sodom and Gomorrah in the statement above is"
+},
+{
+"fp": "a3da89b781478d73",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Isaiah's vision was about Judah and Jerusalem (Isaiah 1:1).[br][b]Why the answer is right:[/b][ul][*]In Isaiah 1:10 he calls Judah's rulers and people 'Sodom' and 'Gomorrah' because their sin was as great as those cities'.[/ul][b]Answer:[/b] Judah"
+},
+{
+"fp": "a3da89b781478d73",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "8bbeb7200d403c26",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "8bbeb7200d403c26",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 2 Kings 24:20 says Zedekiah rebelled against the king of Babylon.[br][b]Why the answer is right:[/b][ul][*]Nebuchadnezzar came and besieged Jerusalem.[*]In 586 BC the city and the temple were burnt and the people taken into exile.[/ul][b]Answer:[/b] Zedekiah's rebellion against Babylon"
+},
+{
+"fp": "8bbeb7200d403c26",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9673b565842ce36f",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "9673b565842ce36f",
+"field": "question_text",
+"set": true,
+"new": "Nebuchadnezzar king of Babylon invaded Jerusalem and carried away all the treasures of the temple during the reign of"
+},
+{
+"fp": "9673b565842ce36f",
+"field": "option_d",
+"set": true,
+"new": "Manasseh"
+},
+{
+"fp": "9673b565842ce36f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jehoiachin surrendered to Nebuchadnezzar in 597 BC (2 Kings 24:12-13).[br][b]Why the answer is right:[/b][ul][*]Nebuchadnezzar carried off all the treasures of the house of the LORD and the king's house.[*]He took Jehoiachin to Babylon and made Mattaniah (Zedekiah) king.[/ul][b]Answer:[/b] Jehoiachin"
+},
+{
+"fp": "9673b565842ce36f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e37cf6204a56826f",
+"field": "option_d",
+"set": true,
+"new": "Jehoiakim"
+},
+{
+"fp": "e37cf6204a56826f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The first deportation was in 597 BC under Jehoiachin.[br][b]Why the answer is right:[/b][ul][*]The second deportation was in 586 BC under Zedekiah.[*]Zedekiah saw Jerusalem fall: his sons were killed before his eyes, then he was blinded and taken to Babylon.[/ul][b]Answer:[/b] Zedekiah"
+},
+{
+"fp": "e37cf6204a56826f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "7b0a5f98b78dd3b1",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "7b0a5f98b78dd3b1",
+"field": "option_a",
+"set": true,
+"new": "received the co-operation of non-Jewish leaders"
+},
+{
+"fp": "7b0a5f98b78dd3b1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sanballat, Tobiah and Geshem mocked and threatened the builders.[br][b]Why the answer is right:[/b][ul][*]Nehemiah prayed, set guards, and the people worked with a tool in one hand and a weapon in the other.[*]When the wall was finished, even their enemies saw it was done with the help of God (Nehemiah 6:16).[/ul][b]Why the others are wrong:[/b][ul][*]received the co-operation of non-Jewish leaders: The neighbouring non-Jewish leaders opposed the work.[/ul][b]Answer:[/b] Stood firm and trusted God in the face of all odds"
+},
+{
+"fp": "7b0a5f98b78dd3b1",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9e57e5281e3101d7",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "9e57e5281e3101d7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ezra 1:5 says the heads of the fathers' houses of Judah and Benjamin rose up, with the priests and Levites, to go and rebuild the house of the LORD.[br][b]Why the answer is right:[/b][ul][*]These two tribes made up the southern kingdom that went into exile in Babylon.[/ul][b]Answer:[/b] Judah and Benjamin"
+},
+{
+"fp": "9e57e5281e3101d7",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3b3692d0c5aa9af5",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "3b3692d0c5aa9af5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 2 Kings 24:3-4 says Judah was punished for the sins of Manasseh, especially the innocent blood that he shed.[br][b]Why the answer is right:[/b][ul][*]He filled Jerusalem with innocent blood, which the LORD would not pardon.[*]Shedding innocent blood is murder.[/ul][b]Answer:[/b] Murder"
+},
+{
+"fp": "3b3692d0c5aa9af5",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "6b1c770e819ba901",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "6b1c770e819ba901",
+"field": "option_d",
+"set": true,
+"new": "was called up from the dead"
+},
+{
+"fp": "6b1c770e819ba901",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] This is 1 Samuel 28:20.[br][b]Why the answer is right:[/b][ul][*]Saul consulted the medium of Endor, who brought up Samuel.[*]Samuel told him the LORD had torn the kingdom from him and that he and his sons would die the next day.[*]Saul fell full length on the ground in fear.[/ul][b]Answer:[/b] Was called up from the dead"
+},
+{
+"fp": "6b1c770e819ba901",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "cd656335913ff472",
+"field": "question_text",
+"set": true,
+"new": "\"For who is able to govern this thy great people?\" In the statement above, Solomon declared his"
+},
+{
+"fp": "cd656335913ff472",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Solomon asked God for an understanding mind to govern the people (1 Kings 3:9).[br][b]Why the answer is right:[/b][ul][*]By asking 'who is able to govern this great people?', he admitted he could not do it alone and relied totally on God.[/ul][b]Answer:[/b] Total dependence on God"
+},
+{
+"fp": "cd656335913ff472",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "71cc8b5354483815",
+"field": "question_text",
+"set": true,
+"new": "Saul learnt from Samuel's spirit that the LORD would"
+},
+{
+"fp": "71cc8b5354483815",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]1 Samuel 28:16: Samuel asked why Saul consulted him, since the LORD had turned from him and become his enemy.[/ul][b]Answer:[/b] Become his enemy"
+},
+{
+"fp": "71cc8b5354483815",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f7b5779d38cb3b11",
+"field": "question_text",
+"set": true,
+"new": "The reason the building of the temple was fulfilled in the time of Solomon, and not David, was that"
+},
+{
+"fp": "f7b5779d38cb3b11",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In 1 Chronicles 22:8 God told David he would not build the house, because he had shed much blood and waged great wars.[br][b]Why the answer is right:[/b][ul][*]His son Solomon, a man of peace, would build it.[/ul][b]Answer:[/b] David was guilty for shedding blood"
+},
+{
+"fp": "f7b5779d38cb3b11",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "4f7b74842f479e91",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "4f7b74842f479e91",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jesus' conditions for discipleship (Mark 8:34; Matthew 10:32) are to deny oneself, take up the cross daily, follow him, and confess him before people.[br][b]Why the answer is right:[/b][ul][*]Knowledge of the scriptures was never one of his conditions; even fishermen were called.[/ul][b]Answer:[/b] Having a good knowledge of the scriptures"
+},
+{
+"fp": "4f7b74842f479e91",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d9d46f692b2b768b",
+"field": "question_text",
+"set": true,
+"new": "The cost of being a disciple of Jesus is that"
+},
+{
+"fp": "d9d46f692b2b768b",
+"field": "option_a",
+"set": true,
+"new": "we have to be fighting the devil always"
+},
+{
+"fp": "d9d46f692b2b768b",
+"field": "option_b",
+"set": true,
+"new": "we do not follow our own will but the will of Jesus our master"
+},
+{
+"fp": "d9d46f692b2b768b",
+"field": "option_c",
+"set": true,
+"new": "we will not have a place to lay our heads like Jesus"
+},
+{
+"fp": "d9d46f692b2b768b",
+"field": "option_d",
+"set": true,
+"new": "the foxes will hate us"
+},
+{
+"fp": "d9d46f692b2b768b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jesus said: if any man would come after me, let him deny himself (Mark 8:34).[br][b]Why the answer is right:[/b][ul][*]To follow him a disciple gives up his own will and does the will of his master.[/ul][b]Answer:[/b] We do not follow our own will but the will of Jesus our master"
+},
+{
+"fp": "d9d46f692b2b768b",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "1f27a492654cfc10",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "1f27a492654cfc10",
+"field": "question_text",
+"set": true,
+"new": "\"Foxes have holes and birds of the air have nests; but the Son of man has nowhere to lay His head.\" By this statement, Jesus meant that His disciples"
+},
+{
+"fp": "1f27a492654cfc10",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jesus said this to a man who offered to follow him wherever he went (Matthew 8:19-20).[br][b]Why the answer is right:[/b][ul][*]Following him meant a wandering life without the comfort of a settled home.[/ul][b]Answer:[/b] Would not enjoy good houses"
+},
+{
+"fp": "1f27a492654cfc10",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e0762b0ed827462d",
+"field": "option_a",
+"set": true,
+"new": "The drought caused by Elijah's word"
+},
+{
+"fp": "e0762b0ed827462d",
+"field": "option_c",
+"set": true,
+"new": "The ravens ceased to feed Elijah"
+},
+{
+"fp": "e0762b0ed827462d",
+"field": "option_d",
+"set": true,
+"new": "Elijah's flight from Ahab"
+},
+{
+"fp": "e0762b0ed827462d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Elijah declared that there would be no dew or rain except by his word (1 Kings 17:1).[br][b]Why the answer is right:[/b][ul][*]The drought dried up the brook Cherith where he was hiding (17:7).[*]God then sent him to the widow at Zarephath.[/ul][b]Answer:[/b] The drought caused by Elijah's word"
+},
+{
+"fp": "e0762b0ed827462d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8ca0a0f64dc866ca",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "8ca0a0f64dc866ca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Daniel 6:3-4: Daniel did so well that King Darius planned to set him over the whole kingdom.[br][b]Why the answer is right:[/b][ul][*]The other presidents and satraps were jealous and looked for a charge against him.[/ul][b]Why the others are wrong:[/b][ul][*]Daniel refused to worship the King's image: That was Shadrach, Meshach and Abednego under Nebuchadnezzar (Daniel 3).[/ul][b]Answer:[/b] King Darius had set Daniel over his entire kingdom"
+},
+{
+"fp": "8ca0a0f64dc866ca",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "36238879da583496",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "36238879da583496",
+"field": "option_b",
+"set": true,
+"new": "Jews are never subject to sin and crime"
+},
+{
+"fp": "36238879da583496",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Daniel served the heathen kings of Babylon and Persia.[br][b]Why the answer is right:[/b][ul][*]His enemies could find no error or fault in him (Daniel 6:4).[*]His story shows that a faithful Jew could serve a foreign king without fault.[/ul][b]Answer:[/b] A Jew can serve a heathen king faultlessly"
+},
+{
+"fp": "36238879da583496",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f9fa341392c69643",
+"field": "option_b",
+"set": true,
+"new": "interpretation of mysteries"
+},
+{
+"fp": "f9fa341392c69643",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Daniel stayed fearless: he went on praying three times a day, knowing the decree.[br][b]Why the answer is right:[/b][ul][*]He faced the lions' den rather than stop.[*]When God shut the lions' mouths, Darius praised the living God (Daniel 6:26).[/ul][b]Answer:[/b] Fearlessness in the face of difficulties"
+},
+{
+"fp": "f9fa341392c69643",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "d140fdee15e4ca75",
+"field": "question_text",
+"set": true,
+"new": "Which of the following distinctly demonstrates the episode of Shadrach, Meshach and Abednego?"
+},
+{
+"fp": "d140fdee15e4ca75",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The three young men told Nebuchadnezzar that their God was able to deliver them, 'but if not', they would still not worship his image (Daniel 3:17-18).[br][b]Why the answer is right:[/b][ul][*]They trusted God completely, whatever happened.[/ul][b]Why the others are wrong:[/b][ul][*]God's ability to save his servants: God did save them, but the episode stands out for their trust before they knew the outcome.[/ul][b]Answer:[/b] Complete trust in God"
+},
+{
+"fp": "d140fdee15e4ca75",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8da713f9b8bae494",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "8da713f9b8bae494",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Acts 6:2-4 the apostles said it was not right to give up preaching the word to serve tables.[br][b]Why the answer is right:[/b][ul][*]They asked for seven men to be chosen for the daily distribution.[*]This let the apostles devote themselves to prayer and the ministry of the word.[/ul][b]Answer:[/b] Devote themselves to prayer and teaching the word[br][b]Watch out:[/b] The Hellenists' complaint was what started it, but the apostles gave this reason for choosing the seven."
+},
+{
+"fp": "8da713f9b8bae494",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "09cd9a4bbf836551",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "09cd9a4bbf836551",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] After Ananias and Sapphira died, great fear came upon the whole church (Acts 5:11).[br][b]Why the answer is right:[/b][ul][*]More than ever, believers were added to the Lord, multitudes of both men and women (Acts 5:14).[/ul][b]Answer:[/b] More souls were won for Christ"
+},
+{
+"fp": "09cd9a4bbf836551",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "28ce7e920a0ddefb",
+"field": "option_a",
+"set": true,
+"new": "sharing of possessions among themselves"
+},
+{
+"fp": "28ce7e920a0ddefb",
+"field": "option_d",
+"set": true,
+"new": "facing persecution boldly after Stephen's death"
+},
+{
+"fp": "28ce7e920a0ddefb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The marks of the early church were sharing possessions, baptism of new believers, and bold witness under persecution.[br][b]Why the answer is right:[/b][ul][*]The Hellenists' complaint about food (Acts 6:1) was a problem the church solved, not one of its characteristics.[/ul][b]Answer:[/b] Complaints about unfair distribution of food"
+},
+{
+"fp": "28ce7e920a0ddefb",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "619af4637350e01e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] God gave Jonah a plant for shade, then let it wither.[br][b]Why the answer is right:[/b][ul][*]Jonah pitied the plant he had not made.[*]God showed that he had far more right to pity Nineveh's 120,000 people (Jonah 4:10-11): he is merciful.[/ul][b]Answer:[/b] God is merciful"
+},
+{
+"fp": "619af4637350e01e",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "d02c25f8faf29ce0",
+"field": "question_text",
+"set": true,
+"new": "When God saw how the Ninevites turned from their evil ways, God repented of the evil he had planned for them. \"God repented\" means that He"
+},
+{
+"fp": "d02c25f8faf29ce0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] God did not bring the evil he had threatened because the Ninevites repented (Jonah 3:10).[br][b]Why the answer is right:[/b][ul][*]'God repented' means he showed mercy and forgave them.[*]It does not mean that God's nature changed or that he regretted a wrong.[/ul][b]Answer:[/b] Forgave them"
+},
+{
+"fp": "d02c25f8faf29ce0",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "03aa76c2b1b6472e",
+"field": "question_text",
+"set": true,
+"new": "One lesson from the story of Gehazi's greed is that"
+},
+{
+"fp": "03aa76c2b1b6472e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Elisha said Naaman's leprosy would cling to Gehazi and to his descendants for ever (2 Kings 5:27).[br][b]Why the answer is right:[/b][ul][*]Gehazi's greed brought a curse on generations not yet born.[/ul][b]Answer:[/b] We can by ourselves, through materialism, cause the destruction of generations yet unborn"
+},
+{
+"fp": "03aa76c2b1b6472e",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "b1a54225b27f2cb8",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "b1a54225b27f2cb8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Naaman, healed, wanted to show his gratitude with gifts.[br][b]Why the answer is right:[/b][ul][*]Elisha refused them, but Gehazi ran after Naaman and lied to get silver and clothing.[*]He took advantage of Naaman's sense of being indebted.[/ul][b]Answer:[/b] Benefit from Naaman's sense of indebtedness"
+},
+{
+"fp": "b1a54225b27f2cb8",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "62550795a9d0e9c5",
+"field": "question_text",
+"set": true,
+"new": "When the prophet Isaiah saw the Lord of hosts in the temple, he"
+},
+{
+"fp": "62550795a9d0e9c5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Isaiah cried: woe is me, for I am a man of unclean lips, and I dwell among a people of unclean lips (Isaiah 6:5).[br][b]Why the answer is right:[/b][ul][*]He condemned both himself and his people.[/ul][b]Answer:[/b] Condemned himself and his people"
+},
+{
+"fp": "62550795a9d0e9c5",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "b289c3783440d7c6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] At his call Jeremiah saw two visions (Jeremiah 1:11-14).[br][b]Why the answer is right:[/b][ul][*]The first was a rod of almond, showing that God watches over his word.[*]The second was a boiling pot facing away from the north, showing disaster coming from the north.[/ul][b]Answer:[/b] 2"
+},
+{
+"fp": "b289c3783440d7c6",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "22ba10818fdb71a6",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "22ba10818fdb71a6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ezekiel 2:2 reads: the Spirit entered into me and set me upon my feet; and I heard him speaking to me.[br][b]Why the answer is right:[/b][ul][*]Being set on his feet made Ezekiel ready to listen to God's message.[/ul][b]Answer:[/b] Was ready to listen to God"
+},
+{
+"fp": "22ba10818fdb71a6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3b773039a6c7759a",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "3b773039a6c7759a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ezekiel's call vision ends: such was the appearance of the likeness of the glory of the LORD (Ezekiel 1:28).[br][b]Why the answer is right:[/b][ul][*]He saw the throne, the living creatures and the brightness: God's glory.[/ul][b]Answer:[/b] God's glory"
+},
+{
+"fp": "3b773039a6c7759a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "63c277f827b00aa5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Isaiah 1:11-15 God rejects Judah's many sacrifices as vain offerings.[br][b]Why the answer is right:[/b][ul][*]Their hands are full of blood, so when they spread out their hands, God hides his eyes.[/ul][b]Answer:[/b] Offering vain sacrifices"
+},
+{
+"fp": "63c277f827b00aa5",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e8412de8a38c2cdc",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "e8412de8a38c2cdc",
+"field": "option_c",
+"set": true,
+"new": "the Holy Spirit"
+},
+{
+"fp": "e8412de8a38c2cdc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jesus offered the woman water that becomes a spring welling up to eternal life (John 4:14).[br][b]Why the answer is right:[/b][ul][*]John 7:38-39 explains that the living water Jesus spoke of was the Spirit, whom believers would receive.[/ul][b]Answer:[/b] The Holy Spirit"
+},
+{
+"fp": "e8412de8a38c2cdc",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "6fa5f4462f19fd0b",
+"field": "question_text",
+"set": true,
+"new": "According to Jesus in John's gospel, believers become his friends if they imbibe his teaching on"
+},
+{
+"fp": "6fa5f4462f19fd0b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] John 15:12-14: this is my commandment, that you love one another; you are my friends if you do what I command you.[br][b]Why the answer is right:[/b][ul][*]The command they must keep to be his friends is love.[/ul][b]Answer:[/b] Love"
+},
+{
+"fp": "6fa5f4462f19fd0b",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "c95bf8efd544c176",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "c95bf8efd544c176",
+"field": "question_text",
+"set": true,
+"new": "Ishbosheth denounced Abner's relationship with Rizpah because"
+},
+{
+"fp": "c95bf8efd544c176",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rizpah had been Saul's concubine (2 Samuel 3:7).[br][b]Why the answer is right:[/b][ul][*]Taking a king's concubine was a claim to his throne.[*]Ishbosheth saw it as Abner taking his right as heir.[/ul][b]Answer:[/b] He saw in Abner's action a usurpation of his right as heir to the throne"
+},
+{
+"fp": "c95bf8efd544c176",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3ddee14c0d47a9a8",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "3ddee14c0d47a9a8",
+"field": "question_text",
+"set": true,
+"new": "Which of the following was not part of the honour done to Joseph when Pharaoh made him ruler in Egypt?"
+},
+{
+"fp": "3ddee14c0d47a9a8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Genesis 41:42-43: Pharaoh gave Joseph his ring, garments of fine linen and a gold chain.[br][b]Why the answer is right:[/b][ul][*]He made Joseph ride in the second chariot while men cried 'Bow the knee'.[*]Goshen was given later to Joseph's family, not to Joseph as an honour.[/ul][b]Answer:[/b] The land of Goshen was given to Joseph"
+},
+{
+"fp": "3ddee14c0d47a9a8",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3556834eb0cf9e61",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Exodus 1:7-12: the people of Israel multiplied and grew exceedingly strong.[br][b]Why the answer is right:[/b][ul][*]Pharaoh feared their numbers, enslaved them and ordered their baby boys killed.[*]Moses was born at this time, when the Hebrews were increasing.[/ul][b]Answer:[/b] Increasing"
+},
+{
+"fp": "3556834eb0cf9e61",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e0fcf10029d6a757",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "e0fcf10029d6a757",
+"field": "option_b",
+"set": true,
+"new": "God had rejected Moses"
+},
+{
+"fp": "e0fcf10029d6a757",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When Moses asked God for a successor, God said: take Joshua, a man in whom is the spirit (Numbers 27:18).[br][b]Why the answer is right:[/b][ul][*]God's spirit in Joshua was the reason he was chosen.[/ul][b]Answer:[/b] God's spirit was with Joshua"
+},
+{
+"fp": "e0fcf10029d6a757",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "08ce08484f616bb7",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "08ce08484f616bb7",
+"field": "question_text",
+"set": true,
+"new": "The period of the judges was characterized by"
+},
+{
+"fp": "08ce08484f616bb7",
+"field": "option_a",
+"set": true,
+"new": "obedience, blessings and success"
+},
+{
+"fp": "08ce08484f616bb7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The book of Judges repeats a cycle (Judges 2:11-19).[br][b]Why the answer is right:[/b][ul][*]Israel disobeyed and served Baal.[*]God punished them by handing them to enemies.[*]When they cried out, God raised a judge to deliver them.[/ul][b]Answer:[/b] Disobedience, punishment and deliverance"
+},
+{
+"fp": "08ce08484f616bb7",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "8d071b6b75e09dd5",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "8d071b6b75e09dd5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] God gave Moses signs so that the people of Israel would believe the LORD had appeared to him (Exodus 4:1-9).[br][b]Why the answer is right:[/b][ul][*]When Aaron did the signs before the people, they believed (Exodus 4:30-31).[/ul][b]Answer:[/b] Convince Israel of Yahweh's mission"
+},
+{
+"fp": "8d071b6b75e09dd5",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "98759ca62eeb7bf4",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "98759ca62eeb7bf4",
+"field": "question_text",
+"set": true,
+"new": "Joseph earned his brothers' hatred because"
+},
+{
+"fp": "98759ca62eeb7bf4",
+"field": "option_a",
+"set": true,
+"new": "he carried ill report of them to Jacob"
+},
+{
+"fp": "98759ca62eeb7bf4",
+"field": "option_b",
+"set": true,
+"new": "he was a dreamer"
+},
+{
+"fp": "98759ca62eeb7bf4",
+"field": "option_c",
+"set": true,
+"new": "Jacob had more love for Joseph"
+},
+{
+"fp": "98759ca62eeb7bf4",
+"field": "option_d",
+"set": true,
+"new": "he did not join them to shepherd the flock"
+},
+{
+"fp": "98759ca62eeb7bf4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Genesis 37:3-4: Israel loved Joseph more than all his sons and made him a long robe.[br][b]Why the answer is right:[/b][ul][*]When his brothers saw that their father loved him more, they hated him.[*]His dreams later made them hate him even more.[/ul][b]Answer:[/b] Jacob had more love for Joseph"
+},
+{
+"fp": "98759ca62eeb7bf4",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "85cdc5fce60b5d42",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "85cdc5fce60b5d42",
+"field": "question_text",
+"set": true,
+"new": "Before Joshua's appointment as successor to Moses, he was a"
+},
+{
+"fp": "85cdc5fce60b5d42",
+"field": "option_a",
+"set": true,
+"new": "commander of the army"
+},
+{
+"fp": "85cdc5fce60b5d42",
+"field": "option_b",
+"set": true,
+"new": "servant in the temple"
+},
+{
+"fp": "85cdc5fce60b5d42",
+"field": "option_c",
+"set": true,
+"new": "minister to Moses"
+},
+{
+"fp": "85cdc5fce60b5d42",
+"field": "option_d",
+"set": true,
+"new": "counsellor to the Israelites"
+},
+{
+"fp": "85cdc5fce60b5d42",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Joshua is called 'the minister of Moses' and Moses' assistant from his youth (Exodus 24:13; Numbers 11:28).[br][b]Why the answer is right:[/b][ul][*]He served Moses closely for years before taking over.[/ul][b]Why the others are wrong:[/b][ul][*]commander of the army: He led one battle against Amalek, but his lasting role was Moses' minister.[*]servant in the temple: There was no temple then.[/ul][b]Answer:[/b] Minister to Moses"
+},
+{
+"fp": "85cdc5fce60b5d42",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "b81a37449e09cb73",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "b81a37449e09cb73",
+"field": "question_text",
+"set": true,
+"new": "The main reason for which Joseph's brothers sold him was"
+},
+{
+"fp": "b81a37449e09cb73",
+"field": "option_a",
+"set": true,
+"new": "love for money"
+},
+{
+"fp": "b81a37449e09cb73",
+"field": "option_b",
+"set": true,
+"new": "jealousy"
+},
+{
+"fp": "b81a37449e09cb73",
+"field": "option_c",
+"set": true,
+"new": "desire to eliminate others"
+},
+{
+"fp": "b81a37449e09cb73",
+"field": "option_d",
+"set": true,
+"new": "hatred"
+},
+{
+"fp": "b81a37449e09cb73",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Genesis 37:11 says his brothers were jealous of him.[br][b]Why the answer is right:[/b][ul][*]Acts 7:9 sums it up: the patriarchs, jealous of Joseph, sold him into Egypt.[/ul][b]Answer:[/b] Jealousy"
+},
+{
+"fp": "b81a37449e09cb73",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "716c9ec93cb1d1a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When the brothers saw Joseph coming they said: come, let us kill him, and we shall see what will become of his dreams (Genesis 37:19-20).[br][b]Why the answer is right:[/b][ul][*]His dreams of ruling over them were the deciding reason.[/ul][b]Answer:[/b] The meaning of his dreams"
+},
+{
+"fp": "716c9ec93cb1d1a1",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "960e90da164955e9",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "960e90da164955e9",
+"field": "question_text",
+"set": true,
+"new": "Who is being referred to here? \"But he went out and began to talk freely about it, and to spread the news, so that Jesus could no longer openly enter a town, but was out in the country; and people came to him from every quarter.\""
+},
+{
+"fp": "960e90da164955e9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] This is Mark 1:45.[br][b]Why the answer is right:[/b][ul][*]Jesus healed a leper in Galilee and told him to say nothing to anyone.[*]The man spread the news everywhere.[/ul][b]Answer:[/b] The leper from Galilee"
+},
+{
+"fp": "960e90da164955e9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "0cbc1048ef210f14",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "0cbc1048ef210f14",
+"field": "question_text",
+"set": true,
+"new": "When John sent his disciples to ask Jesus, \"Are you the one who is to come?\", Jesus' immediate reaction was to"
+},
+{
+"fp": "0cbc1048ef210f14",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Luke 7:21 says that in that hour Jesus cured many of diseases and plagues, and gave sight to many who were blind.[br][b]Why the answer is right:[/b][ul][*]Only then did he tell John's disciples to report what they had seen and heard.[/ul][b]Answer:[/b] Cure many diseases"
+},
+{
+"fp": "0cbc1048ef210f14",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3aab6df7cbeae733",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "3aab6df7cbeae733",
+"field": "question_text",
+"set": true,
+"new": "\"Go your way; your faith has made you well.\" This statement was addressed to"
+},
+{
+"fp": "3aab6df7cbeae733",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] These are Jesus' words to blind Bartimaeus at Jericho (Mark 10:52).[br][b]Why the answer is right:[/b][ul][*]Bartimaeus received his sight at once and followed Jesus.[/ul][b]Why the others are wrong:[/b][ul][*]the woman with the issue of blood: Jesus told her: Daughter, your faith has made you well; go in peace.[/ul][b]Answer:[/b] Bartimaeus"
+},
+{
+"fp": "3aab6df7cbeae733",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "66f298b1df8cf383",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "66f298b1df8cf383",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When the paralytic was let down through the roof, Jesus said: your sins are forgiven.[br][b]Why the answer is right:[/b][ul][*]The scribes objected that only God can forgive sins.[*]Jesus healed the man so that they would know that the Son of man has authority on earth to forgive sins (Mark 2:10).[/ul][b]Answer:[/b] That Jesus has power to forgive sin"
+},
+{
+"fp": "66f298b1df8cf383",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "97f93ac0995b6b70",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "97f93ac0995b6b70",
+"field": "option_b",
+"set": true,
+"new": "spoke to Jesus as a man under authority"
+},
+{
+"fp": "97f93ac0995b6b70",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The centurion sent word: Lord, I am not worthy to have you come under my roof; but say the word, and my servant will be healed (Luke 7:6-7).[br][b]Why the answer is right:[/b][ul][*]So Jesus did not go in; he healed the servant from a distance.[/ul][b]Answer:[/b] Was not worthy for Jesus to come under his roof"
+},
+{
+"fp": "97f93ac0995b6b70",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "7df7ea40d0ae1d49",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "7df7ea40d0ae1d49",
+"field": "question_text",
+"set": true,
+"new": "The prayer of Jesus at Lazarus' tomb was so that"
+},
+{
+"fp": "7df7ea40d0ae1d49",
+"field": "option_a",
+"set": true,
+"new": "Lazarus would believe that God sent Him"
+},
+{
+"fp": "7df7ea40d0ae1d49",
+"field": "option_d",
+"set": true,
+"new": "the name of God might be glorified"
+},
+{
+"fp": "7df7ea40d0ae1d49",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]John 11:42: Jesus prayed aloud on account of the people standing by, that they may believe that you sent me.[/ul][b]Answer:[/b] The people standing by would believe that God sent Him"
+},
+{
+"fp": "7df7ea40d0ae1d49",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c03c63e1f3eeccf6",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "c03c63e1f3eeccf6",
+"field": "option_a",
+"set": true,
+"new": "They pleaded for Jesus to send them into the herd of pigs"
+},
+{
+"fp": "c03c63e1f3eeccf6",
+"field": "option_b",
+"set": true,
+"new": "They requested to follow him as a disciple"
+},
+{
+"fp": "c03c63e1f3eeccf6",
+"field": "option_c",
+"set": true,
+"new": "They acknowledged him as the Son of the Most High God"
+},
+{
+"fp": "c03c63e1f3eeccf6",
+"field": "option_d",
+"set": true,
+"new": "They pleaded that a miracle be performed to cleanse him"
+},
+{
+"fp": "c03c63e1f3eeccf6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When the demoniac saw Jesus from afar, he ran and cried: what have you to do with me, Jesus, Son of the Most High God? (Mark 5:6-7).[br][b]Why the answer is right:[/b][ul][*]The plea to be sent into the pigs came later.[/ul][b]Answer:[/b] They acknowledged him as the Son of the Most High God"
+},
+{
+"fp": "c03c63e1f3eeccf6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f7e8c0a13ccbe0a1",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "f7e8c0a13ccbe0a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Shunammite woman's son died on her lap (2 Kings 4).[br][b]Why the answer is right:[/b][ul][*]Elisha went in, prayed, and lay upon the child.[*]The boy sneezed seven times and opened his eyes: he was raised from the dead.[/ul][b]Answer:[/b] Raised him from the dead"
+},
+{
+"fp": "f7e8c0a13ccbe0a1",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c6426a10b32b33dc",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "c6426a10b32b33dc",
+"field": "question_text",
+"set": true,
+"new": "The Jews sought to kill Jesus after He had healed the man at the pool of Bethzatha because he"
+},
+{
+"fp": "c6426a10b32b33dc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]John 5:18: the Jews sought all the more to kill him, because he broke the sabbath and also called God his Father, making himself equal with God.[/ul][b]Answer:[/b] Called God his Father"
+},
+{
+"fp": "c6426a10b32b33dc",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "6edb635a911466e3",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "6edb635a911466e3",
+"field": "question_text",
+"set": true,
+"new": "Jesus allowed His disciples to take certain things and not others on their missionary journey. What is the significance of this for the evangelist?"
+},
+{
+"fp": "6edb635a911466e3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jesus told the twelve to take nothing for the journey except a staff: no bread, no bag, no money (Mark 6:8-9).[br][b]Why the answer is right:[/b][ul][*]They had to rely fully on God to provide for them.[/ul][b]Answer:[/b] He should have absolute confidence in the sufficiency of God"
+},
+{
+"fp": "6edb635a911466e3",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "0a7c7739922421a9",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "0a7c7739922421a9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Paul was converted on the road to Damascus.[br][b]Why the answer is right:[/b][ul][*]He was led by the hand into Damascus, where Ananias laid hands on him (Acts 9:8-17).[*]He preached there first, and only later went to Jerusalem.[/ul][b]Answer:[/b] Damascus"
+},
+{
+"fp": "0a7c7739922421a9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "b70d1cfdb31e8d2a",
+"field": "option_d",
+"set": true,
+"new": "Paul and Barnabas were here confirmed Christians and the first apostles"
+},
+{
+"fp": "b70d1cfdb31e8d2a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Holy Spirit said: set apart for me Barnabas and Saul for the work to which I have called them (Acts 13:2).[br][b]Why the answer is right:[/b][ul][*]The church at Antioch fasted, prayed and laid hands on them.[*]This sent them out on their first missionary journey.[/ul][b]Answer:[/b] The church under the guidance of the Holy spirit initiated the missionary works of Paul and Barnabas"
+},
+{
+"fp": "b70d1cfdb31e8d2a",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "fb45f93d8f54a115",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "fb45f93d8f54a115",
+"field": "question_text",
+"set": true,
+"new": "\"Your blood be upon your heads! I am innocent. From now on I will go to the Gentiles.\" This was Paul's utterance at"
+},
+{
+"fp": "fb45f93d8f54a115",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] This is Acts 18:6.[br][b]Why the answer is right:[/b][ul][*]In Corinth the Jews opposed and reviled Paul.[*]He shook out his garments, said these words, and moved to the house of Titius Justus.[/ul][b]Answer:[/b] Corinth"
+},
+{
+"fp": "fb45f93d8f54a115",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d4627def53125316",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "d4627def53125316",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Paul's first journey (Acts 13-14) went from Antioch in Syria to Cyprus (Salamis, Paphos), then Perga, Antioch in Pisidia, Iconium, Lystra and Derbe, and back.[br][b]Why the answer is right:[/b][ul][*]Athens was visited on his second journey (Acts 17).[/ul][b]Answer:[/b] Athens"
+},
+{
+"fp": "d4627def53125316",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9a7033b3c3746a8d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Saul was chosen by lot at Mizpah (1 Samuel 10:17-24).[br][b]Why the answer is right:[/b][ul][*]After he defeated the Ammonites, the people went to Gilgal and made Saul king before the LORD (1 Samuel 11:15).[/ul][b]Answer:[/b] Gilgal"
+},
+{
+"fp": "9a7033b3c3746a8d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "710ca0530a976f3d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Saul was chosen by lot at Mizpah (1 Samuel 10:17-24).[br][b]Why the answer is right:[/b][ul][*]After he defeated the Ammonites, the people went to Gilgal and made Saul king before the LORD (1 Samuel 11:15).[/ul][b]Answer:[/b] Gilgal"
+},
+{
+"fp": "710ca0530a976f3d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "5ba0a51e95b4faca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Saul's disobedience cost him God's favour and the kingdom.[br][b]Why the answer is right:[/b][ul][*]Badly wounded on Mount Gilboa, he fell on his own sword (1 Samuel 31:4).[*]1 Chronicles 10:13 says Saul died for his unfaithfulness.[/ul][b]Answer:[/b] He killed himself"
+},
+{
+"fp": "5ba0a51e95b4faca",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "018a13dde469dd5e",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "018a13dde469dd5e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] God gave man every tree of the garden except one (Genesis 2:16-17).[br][b]Why the answer is right:[/b][ul][*]The command showed that God is Lord over man.[*]Man was free, but under God's authority, and he must obey.[/ul][b]Answer:[/b] Lordship and authority over man"
+},
+{
+"fp": "018a13dde469dd5e",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "628b41481dbce61f",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "628b41481dbce61f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] After eating the fruit, Adam and Eve hid from the LORD among the trees (Genesis 3:8).[br][b]Why the answer is right:[/b][ul][*]They were driven out of the garden, away from God's presence.[*]Their close fellowship with God was broken.[/ul][b]Why the others are wrong:[/b][ul][*]died physically: Adam lived on for many years.[*]were cursed: God cursed the serpent and the ground, not Adam and Eve themselves.[/ul][b]Answer:[/b] Lost contact with God"
+},
+{
+"fp": "628b41481dbce61f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "de82e63e407aa20c",
+"field": "option_d",
+"set": true,
+"new": "believed God"
+},
+{
+"fp": "de82e63e407aa20c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] James 2:23: Abraham believed God, and it was reckoned to him as righteousness; and he was called the friend of God.[br][b]Why the answer is right:[/b][ul][*]His faith and obedience, even to offering Isaac, made him God's friend.[/ul][b]Answer:[/b] Believed God"
+},
+{
+"fp": "de82e63e407aa20c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e0e45e2306b359cd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Philistines found Saul's body on Mount Gilboa, cut off his head and stripped his armour (1 Samuel 31:8-10).[br][b]Why the answer is right:[/b][ul][*]They put his armour in the temple of Ashtaroth.[*]They fastened his body to the wall of Beth-shan for all to see.[/ul][b]Answer:[/b] Made a sport of him at Bethshan"
+},
+{
+"fp": "e0e45e2306b359cd",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "03aa73e495634644",
+"field": "question_text",
+"set": true,
+"new": "According to Samuel the prophet, rebellion is as sinful as"
+},
+{
+"fp": "03aa73e495634644",
+"field": "option_d",
+"set": true,
+"new": "murder"
+},
+{
+"fp": "03aa73e495634644",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Samuel told Saul: rebellion is as the sin of divination, and stubbornness is as iniquity and idolatry (1 Samuel 15:23).[br][b]Why the answer is right:[/b][ul][*]Disobeying God is as serious as consulting spirits.[/ul][b]Answer:[/b] Divination[br][b]Watch out:[/b] Some Bibles translate it 'witchcraft'; both mean consulting spirits."
+},
+{
+"fp": "03aa73e495634644",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d339d9d60f7d9edf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Stephen, one of the seven, was stoned after his speech to the council (Acts 7:54-60).[br][b]Why the answer is right:[/b][ul][*]He was the first Christian to die for his faith.[/ul][b]Why the others are wrong:[/b][ul][*]James: The brother of John, killed later by Herod (Acts 12:2).[/ul][b]Answer:[/b] Stephen"
+},
+{
+"fp": "d339d9d60f7d9edf",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "4658f0f71ed52e29",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "4658f0f71ed52e29",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Acts 5:34 calls Gamaliel a Pharisee and teacher of the law, held in honour by all the people.[br][b]Why the answer is right:[/b][ul][*]He advised the council to leave the apostles alone.[/ul][b]Answer:[/b] Pharisees"
+},
+{
+"fp": "4658f0f71ed52e29",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "1b1481d6b89eb180",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "1b1481d6b89eb180",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] At the second trial (Acts 5:29-32) Peter said: we must obey God rather than men.[br][b]Why the answer is right:[/b][ul][*]He said God raised Jesus, whom they killed by hanging on a tree, and exalted him as Leader and Saviour.[*]'We cannot but speak of what we have seen and heard' was said at the first trial (Acts 4:20).[/ul][b]Answer:[/b] We cannot but speak of what we have seen and heard"
+},
+{
+"fp": "1b1481d6b89eb180",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "6859eaa935c0ccdf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When David heard that Absalom was dead, he wept: O my son Absalom, would I had died instead of you (2 Samuel 18:33).[br][b]Why the answer is right:[/b][ul][*]He mourned so deeply that the army's victory was turned into mourning.[/ul][b]Answer:[/b] Murder of Absalom by Joab"
+},
+{
+"fp": "6859eaa935c0ccdf",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e7ea212381668bb4",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "e7ea212381668bb4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Eli's sons treated the LORD's offering with contempt, taking the meat before the fat was burnt (1 Samuel 2:12-17).[br][b]Why the answer is right:[/b][ul][*]God judged Eli because he knew his sons were blaspheming God and did not restrain them (1 Samuel 3:13).[/ul][b]Answer:[/b] Allowed his children to deprive God of his share of sacrifice"
+},
+{
+"fp": "e7ea212381668bb4",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "14f740095c5efb19",
+"field": "option_d",
+"set": true,
+"new": "their descendants would be known among the nations"
+},
+{
+"fp": "14f740095c5efb19",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Isaiah promised a shoot from the stem of Jesse (Isaiah 11).[br][b]Why the answer is right:[/b][ul][*]David's line would rise again and the kingdom would flourish in peace and justice, as in the days of David.[/ul][b]Answer:[/b] The Kingdom would flourish like the days of David"
+},
+{
+"fp": "14f740095c5efb19",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "c56f74091cdf275e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jeremiah warned of the coming exile but also promised that the people would return after seventy years (Jeremiah 29:10).[br][b]Why the answer is right:[/b][ul][*]God would make a new covenant with them (Jeremiah 31:31).[/ul][b]Answer:[/b] Jeremiah"
+},
+{
+"fp": "c56f74091cdf275e",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "89951e7bf4922c80",
+"field": "question_text",
+"set": true,
+"new": "\"Though you wash yourself with lye and use much soap, the stain of your guilt is still before me,\" says the Lord God. Jeremiah concluded the above statement by saying that"
+},
+{
+"fp": "89951e7bf4922c80",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] After condemning Israel's guilt, God calls: return, faithless Israel, only acknowledge your guilt (Jeremiah 3:12-14).[br][b]Why the answer is right:[/b][ul][*]He promises: I will take you and bring you to Zion.[/ul][b]Answer:[/b] Should Israel acknowledge their guilt, God will restore all of them to Zion"
+},
+{
+"fp": "89951e7bf4922c80",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "530133f8e50a2dc1",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "530133f8e50a2dc1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 2 Kings 24:2: the LORD sent bands of Chaldeans, Syrians, Moabites and Ammonites against Judah to destroy it.[br][b]Why the answer is right:[/b][ul][*]This fulfilled the word he had spoken through his prophets.[/ul][b]Answer:[/b] Be destroyed"
+},
+{
+"fp": "530133f8e50a2dc1",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d9db2c0ccac4100f",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "d9db2c0ccac4100f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 2 Kings 23:5: Josiah deposed the idolatrous priests whom the kings of Judah had ordained to burn incense on the high places.[br][b]Why the answer is right:[/b][ul][*]He removed them from office.[*]He killed the priests of the high places in Samaria, not in Judah (2 Kings 23:20).[/ul][b]Answer:[/b] He deposed all of them"
+},
+{
+"fp": "d9db2c0ccac4100f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "469364ea3e45441c",
+"field": "option_b",
+"set": true,
+"new": "payment of the salary arrears to temple workers"
+},
+{
+"fp": "469364ea3e45441c",
+"field": "option_c",
+"set": true,
+"new": "restoration of his allegiance to the covenant"
+},
+{
+"fp": "469364ea3e45441c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When Huldah's message came back, Josiah gathered all the elders and people (2 Kings 23:1-2).[br][b]Why the answer is right:[/b][ul][*]He read in their hearing all the words of the book of the covenant found in the temple.[*]Only after that did they renew the covenant.[/ul][b]Answer:[/b] Reading of the book of the law"
+},
+{
+"fp": "469364ea3e45441c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8b3d5f4806fe2cee",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "8b3d5f4806fe2cee",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amos' message centres on the righteousness of God.[br][b]Why the answer is right:[/b][ul][*]God demands justice and righteousness: let justice roll down like waters (Amos 5:24).[*]Israel's punishment follows from breaking that standard.[/ul][b]Answer:[/b] Righteousness of God"
+},
+{
+"fp": "8b3d5f4806fe2cee",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "0f2d2f90a6cc5ced",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "0f2d2f90a6cc5ced",
+"field": "question_text",
+"set": true,
+"new": "\"Selling the needy for a pair of shoes\" in Amos means"
+},
+{
+"fp": "0f2d2f90a6cc5ced",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amos 2:6 condemns Israel for selling the righteous for silver and the needy for a pair of shoes.[br][b]Why the answer is right:[/b][ul][*]Poor people were sold into slavery for tiny debts.[*]Human beings were treated as worth no more than material things.[/ul][b]Answer:[/b] Equating human beings with material things"
+},
+{
+"fp": "0f2d2f90a6cc5ced",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "de41cbf92a621578",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "de41cbf92a621578",
+"field": "question_text",
+"set": true,
+"new": "\"Thus says the LORD: For three transgressions of Israel and for four, I will not revoke the punishment...\" In the latter part of this prophecy, Amos condemned Israel for"
+},
+{
+"fp": "de41cbf92a621578",
+"field": "option_b",
+"set": true,
+"new": "fighting and destroying Gilead"
+},
+{
+"fp": "de41cbf92a621578",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Amos 2:6-8 Israel is condemned for selling the righteous and the needy, trampling the poor and denying justice to the afflicted.[br][b]Why the answer is right:[/b][ul][*]Israel had completely neglected social justice.[/ul][b]Why the others are wrong:[/b][ul][*]rejecting the laws and statutes of the LORD: This was Amos' charge against Judah (Amos 2:4).[/ul][b]Answer:[/b] Completely neglecting social justice"
+},
+{
+"fp": "de41cbf92a621578",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d146ceac1821104a",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "d146ceac1821104a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amos is known as the prophet of social justice.[br][b]Why the answer is right:[/b][ul][*]He condemned the rich for oppressing the poor and cheating in trade.[*]He demanded that justice roll down like waters (Amos 5:24).[/ul][b]Answer:[/b] Justice[br][b]Remember:[/b] Amos = justice; Hosea = love; Isaiah = holiness."
+},
+{
+"fp": "d146ceac1821104a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3ae112915c86cf3e",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "3ae112915c86cf3e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Amos' message is best summed up in Amos 5:24: let justice roll down like waters, and righteousness like an ever-flowing stream.[/ul][b]Answer:[/b] Justice and righteousness"
+},
+{
+"fp": "3ae112915c86cf3e",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "88a4fb39d44bf11c",
+"field": "option_b",
+"set": true,
+"new": "oppressing the faithful and the diligent"
+},
+{
+"fp": "88a4fb39d44bf11c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Amos 5:12 the 'righteous' are honest, faithful people.[br][b]Why the answer is right:[/b][ul][*]The powerful oppressed them, took bribes and turned aside the needy in the gate.[/ul][b]Answer:[/b] Oppressing the faithful and the diligent"
+},
+{
+"fp": "88a4fb39d44bf11c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f525c886188591d9",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "f525c886188591d9",
+"field": "question_text",
+"set": true,
+"new": "Which of the following prophets taught that Yahweh was merciful?"
+},
+{
+"fp": "f525c886188591d9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hosea is the prophet of God's love and mercy.[br][b]Why the answer is right:[/b][ul][*]He took back his unfaithful wife Gomer, just as God would take back unfaithful Israel: I will heal their faithlessness, I will love them freely (Hosea 14:4).[/ul][b]Answer:[/b] Hosea"
+},
+{
+"fp": "f525c886188591d9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "11e616c2e82fbbb4",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "11e616c2e82fbbb4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Moses is regarded as the founder of the Israelite religion.[br][b]Why the answer is right:[/b][ul][*]Through him God revealed his name YHWH and made the covenant at Sinai.[*]He gave Israel the law, the tabernacle and the priesthood.[/ul][b]Why the others are wrong:[/b][ul][*]Abraham: The father of the nation and of faith, but the religion of Israel took shape under Moses.[/ul][b]Answer:[/b] Moses"
+},
+{
+"fp": "11e616c2e82fbbb4",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "932db60c12fa7a71",
+"field": "question_text",
+"set": true,
+"new": "Which of the following BEST describes Abraham's reaction to God's promise of a son by Sarah?"
+},
+{
+"fp": "932db60c12fa7a71",
+"field": "option_b",
+"set": true,
+"new": "Optimism"
+},
+{
+"fp": "932db60c12fa7a71",
+"field": "option_c",
+"set": true,
+"new": "Generosity"
+},
+{
+"fp": "932db60c12fa7a71",
+"field": "option_d",
+"set": true,
+"new": "Faithfulness"
+},
+{
+"fp": "932db60c12fa7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Abraham believed the LORD, and he reckoned it to him as righteousness (Genesis 15:6).[br][b]Why the answer is right:[/b][ul][*]He kept faith in God's promise for many years until Isaac was born.[/ul][b]Answer:[/b] Faithfulness"
+},
+{
+"fp": "932db60c12fa7a71",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "7727ac01e8b72247",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Abraham trusted that God would give him a son, even though he and Sarah were old.[br][b]Why the answer is right:[/b][ul][*]He looked forward hopefully to the promise (Romans 4:18-21).[/ul][b]Answer:[/b] Optimism"
+},
+{
+"fp": "7727ac01e8b72247",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e6198d835eb42627",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "e6198d835eb42627",
+"field": "question_text",
+"set": true,
+"new": "Before God met with Israel at Mount Sinai, Moses charged his people not to"
+},
+{
+"fp": "e6198d835eb42627",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Exodus 19:14-15: Moses consecrated the people and said: be ready by the third day; do not go near a woman.[br][b]Why the answer is right:[/b][ul][*]The people had to be ritually clean to meet God.[/ul][b]Why the others are wrong:[/b][ul][*]go near the mountain: God told Moses to set bounds round the mountain (19:12); the charge Moses himself gave the people was this one.[/ul][b]Answer:[/b] Go near a woman"
+},
+{
+"fp": "e6198d835eb42627",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "6fdee3788ca1a0ac",
+"field": "question_text",
+"set": true,
+"new": "\"Whoever sheds the blood of man, by man shall his blood be shed; for God made man in his own image.\" This statement explains the"
+},
+{
+"fp": "6fdee3788ca1a0ac",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Genesis 9:6 God forbids killing.[br][b]Why the answer is right:[/b][ul][*]Human life is sacred because man is made in God's image.[*]Violence against a person is condemned.[/ul][b]Answer:[/b] Disapproval of violence"
+},
+{
+"fp": "6fdee3788ca1a0ac",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "fa18ab6fab1d9ff1",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "fa18ab6fab1d9ff1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Moses took the blood of the offerings and threw half on the altar and half on the people.[br][b]Why the answer is right:[/b][ul][*]He said: behold the blood of the covenant which the LORD has made with you (Exodus 24:6-8).[*]That sealed the covenant.[/ul][b]Answer:[/b] The blood was sprinkled on the people"
+},
+{
+"fp": "fa18ab6fab1d9ff1",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c178e68e89e7934a",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "c178e68e89e7934a",
+"field": "option_d",
+"set": true,
+"new": "distinguish them from other nations"
+},
+{
+"fp": "c178e68e89e7934a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Exodus 19:5-6: you shall be my own possession among all peoples, a kingdom of priests and a holy nation.[br][b]Why the answer is right:[/b][ul][*]The covenant set Israel apart from other nations as God's special people.[/ul][b]Answer:[/b] Distinguish them from other nations"
+},
+{
+"fp": "c178e68e89e7934a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "ba90742614875d83",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "ba90742614875d83",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Abraham and Sarah learned that God blesses the righteous.[br][b]Why the answer is right:[/b][ul][*]They learned that he keeps his promises and that nothing is too hard for the LORD (Genesis 18:14).[*]Waiting for Isaac was a test of faith, not a lesson that God delays.[/ul][b]Answer:[/b] Not in a hurry to carry out his promises"
+},
+{
+"fp": "ba90742614875d83",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e536f6eb47642573",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "e536f6eb47642573",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jeremiah 2:2: I remember the devotion of your youth, your love as a bride, how you followed me in the wilderness.[br][b]Why the answer is right:[/b][ul][*]Israel's youth with God was marked by loyalty, love and faithfulness.[/ul][b]Answer:[/b] Loyalty, love and faithfulness"
+},
+{
+"fp": "e536f6eb47642573",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "01573eb2fe2bad23",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "01573eb2fe2bad23",
+"field": "question_text",
+"set": true,
+"new": "The outpouring of the Holy Spirit was associated with the symbols of"
+},
+{
+"fp": "01573eb2fe2bad23",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] At Pentecost there came a sound like a mighty wind (Acts 2:2-3).[br][b]Why the answer is right:[/b][ul][*]Tongues as of fire rested on each of them.[/ul][b]Why the others are wrong:[/b][ul][*]flames and dove: The dove came at Jesus' baptism, not at Pentecost.[/ul][b]Answer:[/b] Wind and fire"
+},
+{
+"fp": "01573eb2fe2bad23",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "97a36dfd5e18c629",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "97a36dfd5e18c629",
+"field": "option_b",
+"set": true,
+"new": "were sleeping when the bridegroom came"
+},
+{
+"fp": "97a36dfd5e18c629",
+"field": "option_c",
+"set": true,
+"new": "had not bought enough oil beforehand"
+},
+{
+"fp": "97a36dfd5e18c629",
+"field": "option_d",
+"set": true,
+"new": "had not bought any oil beforehand"
+},
+{
+"fp": "97a36dfd5e18c629",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Matthew 25:3: the foolish took their lamps but took no oil with them.[br][b]Why the answer is right:[/b][ul][*]The wise took flasks of oil with their lamps.[/ul][b]Why the others are wrong:[/b][ul][*]were sleeping when the bridegroom came: All ten slept.[/ul][b]Answer:[/b] Had not bought any oil beforehand"
+},
+{
+"fp": "97a36dfd5e18c629",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "5cfa56239181a5fa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The parable of the sower explains how people receive the word of the kingdom (Matthew 13:19).[br][b]Why the answer is right:[/b][ul][*]It is one of the kingdom parables, with the mustard seed, the leaven and the weeds.[/ul][b]Answer:[/b] The kingdom"
+},
+{
+"fp": "5cfa56239181a5fa",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "4c5de22fc7417470",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "4c5de22fc7417470",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Abraham told the rich man he had received good things in life while Lazarus received evil.[br][b]Why the answer is right:[/b][ul][*]The rich man ignored the poor man at his gate and did not listen to Moses and the prophets.[*]Asking for his brothers to be warned was not a reason he was condemned.[/ul][b]Answer:[/b] Wanted his brothers to be preached unto"
+},
+{
+"fp": "4c5de22fc7417470",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "dddf43561f6444d2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Though she was a captive, the maid wished her master well: would that my lord were with the prophet in Samaria (2 Kings 5:3).[br][b]Why the answer is right:[/b][ul][*]She trusted that God's prophet could heal him.[*]She showed love to her captor.[/ul][b]Answer:[/b] Trust and love"
+},
+{
+"fp": "dddf43561f6444d2",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "25f88baee3d14f66",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "25f88baee3d14f66",
+"field": "option_c",
+"set": true,
+"new": "rebellion of the Antichrist"
+},
+{
+"fp": "25f88baee3d14f66",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]2 Thessalonians 2:3: that day will not come unless the rebellion comes first, and the man of lawlessness is revealed.[/ul][b]Answer:[/b] Rebellion of the Antichrist"
+},
+{
+"fp": "25f88baee3d14f66",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "33d8661e88bb6da0",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "33d8661e88bb6da0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Genesis 1:24-31: on the sixth day God said, let the earth bring forth living creatures according to their kinds.[br][b]Why the answer is right:[/b][ul][*]Man was also made on the sixth day.[/ul][b]Why the others are wrong:[/b][ul][*]5th day: Birds and sea creatures.[/ul][b]Answer:[/b] 6th day"
+},
+{
+"fp": "33d8661e88bb6da0",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "2a6237f56e7da724",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "2a6237f56e7da724",
+"field": "option_b",
+"set": true,
+"new": "To help Him look after the garden"
+},
+{
+"fp": "2a6237f56e7da724",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Genesis 1:26: let us make man in our image, and let them have dominion over the fish, the birds, the cattle and all the earth.[br][b]Why the answer is right:[/b][ul][*]Man was made to rule over creation as God's steward.[/ul][b]Answer:[/b] To be master of all creation"
+},
+{
+"fp": "2a6237f56e7da724",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "17d54065562d0f78",
+"field": "option_c",
+"set": true,
+"new": "Tend"
+},
+{
+"fp": "17d54065562d0f78",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Genesis 1:28: be fruitful and multiply, and fill the earth and subdue it.[br][b]Why the answer is right:[/b][ul][*]The King James Version says 'replenish', which has the same meaning.[/ul][b]Answer:[/b] Fill"
+},
+{
+"fp": "17d54065562d0f78",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "156566e5355c8e8a",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "156566e5355c8e8a",
+"field": "option_c",
+"set": true,
+"new": "give light to the throne of God"
+},
+{
+"fp": "156566e5355c8e8a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Genesis 1:14: let there be lights in the firmament of the heavens to separate the day from the night.[br][b]Why the answer is right:[/b][ul][*]They also mark signs, seasons, days and years.[/ul][b]Answer:[/b] Separate the day from the night"
+},
+{
+"fp": "156566e5355c8e8a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "5c85ceb50297abc6",
+"field": "option_c",
+"set": true,
+"new": "omnipotence"
+},
+{
+"fp": "5c85ceb50297abc6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] God spoke and light came at once.[br][b]Why the answer is right:[/b][ul][*]His word is supreme over all; nothing can resist him.[*]This shows his sovereignty.[/ul][b]Answer:[/b] Sovereignty"
+},
+{
+"fp": "5c85ceb50297abc6",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3856a347bf2e9b4a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Genesis 1:28: have dominion over the fish, the birds and every living thing.[br][b]Why the answer is right:[/b][ul][*]Man was given responsibility to rule over and care for other creatures.[/ul][b]Answer:[/b] Have dominion over them"
+},
+{
+"fp": "3856a347bf2e9b4a",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "73a48fbca0ba84b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The prophets of Baal called from morning till noon.[br][b]Why the answer is right:[/b][ul][*]There was no voice, and no one answered (1 Kings 18:26).[*]Baal was no god and could not hear.[/ul][b]Why the others are wrong:[/b][ul][*]was asleep: Elijah only mocked that Baal might be asleep.[/ul][b]Answer:[/b] Did not hear"
+},
+{
+"fp": "73a48fbca0ba84b4",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "4412b14e02776db0",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "4412b14e02776db0",
+"field": "question_text",
+"set": true,
+"new": "Elijah ran from Mount Carmel to the city of Jezreel because he was"
+},
+{
+"fp": "4412b14e02776db0",
+"field": "option_b",
+"set": true,
+"new": "overjoyed by his journey"
+},
+{
+"fp": "4412b14e02776db0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Kings 18:46: the hand of the LORD was on Elijah, and he ran before Ahab to the entrance of Jezreel.[br][b]Why the answer is right:[/b][ul][*]God's power gave him the strength.[/ul][b]Answer:[/b] Possessed by the spirit of God"
+},
+{
+"fp": "4412b14e02776db0",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e4c3c09900b97b70",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mark 15:4-5: Pilate asked Jesus, 'Have you no answer to make?'[br][b]Why the answer is right:[/b][ul][*]Jesus made no further answer, so that Pilate wondered.[/ul][b]Answer:[/b] Jesus gave no answer to the charges"
+},
+{
+"fp": "e4c3c09900b97b70",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "090131d3fe6e906e",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "090131d3fe6e906e",
+"field": "option_b",
+"set": true,
+"new": "lots casting for His dress, mockery, scoffing and crucifixion"
+},
+{
+"fp": "090131d3fe6e906e",
+"field": "option_d",
+"set": true,
+"new": "crucifixion, lots casting for His dress, scoffing and mockery"
+},
+{
+"fp": "090131d3fe6e906e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Luke 23:33-37 gives this order.[br][b]Why the answer is right:[/b][ul][*]They crucified him.[*]They cast lots for his garments.[*]The rulers scoffed: he saved others, let him save himself.[*]The soldiers mocked him.[/ul][b]Answer:[/b] Crucifixion, lots casting for His dress, scoffing and mockery"
+},
+{
+"fp": "090131d3fe6e906e",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "2433de5769285780",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "2433de5769285780",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]In John 18:30 the Jews answered Pilate: if this man were not an evildoer, we would not have handed him over.[/ul][b]Answer:[/b] An evil doer"
+},
+{
+"fp": "2433de5769285780",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9da020c75a25a8f9",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "9da020c75a25a8f9",
+"field": "question_text",
+"set": true,
+"new": "Which of the following false charges was levelled against Jesus before Caiaphas the high priest? That he"
+},
+{
+"fp": "9da020c75a25a8f9",
+"field": "option_b",
+"set": true,
+"new": "forbade the people from paying taxes to Caesar"
+},
+{
+"fp": "9da020c75a25a8f9",
+"field": "option_c",
+"set": true,
+"new": "forbade the authorities from exchanging money in the temple"
+},
+{
+"fp": "9da020c75a25a8f9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Matthew 26:60-61: two false witnesses came forward.[br][b]Why the answer is right:[/b][ul][*]They said: this fellow said, I am able to destroy the temple of God, and to build it in three days.[/ul][b]Why the others are wrong:[/b][ul][*]forbade the people from paying taxes to Caesar: Charged before Pilate (Luke 23:2), not Caiaphas.[/ul][b]Answer:[/b] Said 'I am able to destroy the temple of God and to build it in three days'"
+},
+{
+"fp": "9da020c75a25a8f9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "801e0d0e6ca48c93",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The curtain hid the holy of holies, where only the high priest could enter once a year.[br][b]Why the answer is right:[/b][ul][*]When it was torn from top to bottom at Jesus' death, what was hidden was laid open.[*]Through Christ, the way into God's presence is open to all (Hebrews 10:19-20).[/ul][b]Answer:[/b] Nothing could be hidden from other worshippers"
+},
+{
+"fp": "801e0d0e6ca48c93",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "9fe42aab5d0505c3",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "9fe42aab5d0505c3",
+"field": "question_text",
+"set": true,
+"new": "\"He saved others; he cannot save himself.\" This was said by the"
+},
+{
+"fp": "9fe42aab5d0505c3",
+"field": "option_c",
+"set": true,
+"new": "crowd of people"
+},
+{
+"fp": "9fe42aab5d0505c3",
+"field": "option_d",
+"set": true,
+"new": "crucified thieves"
+},
+{
+"fp": "9fe42aab5d0505c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Matthew 27:41-42: the chief priests, with the scribes and elders, mocked him.[br][b]Why the answer is right:[/b][ul][*]They said: he saved others; he cannot save himself.[/ul][b]Answer:[/b] Scribes and elders"
+},
+{
+"fp": "9fe42aab5d0505c3",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "132c0834b9b66e28",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "132c0834b9b66e28",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jesus was taken to Caiaphas the high priest, where the scribes and elders had gathered (Matthew 26:57).[br][b]Why the answer is right:[/b][ul][*]Caiaphas presided over the Jewish trial and asked him: are you the Christ?[/ul][b]Why the others are wrong:[/b][ul][*]Pilate: He held the Roman trial.[/ul][b]Answer:[/b] Caiaphas"
+},
+{
+"fp": "132c0834b9b66e28",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "00974c742deb3fd5",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "00974c742deb3fd5",
+"field": "question_text",
+"set": true,
+"new": "The prophecy of Peter denying his Master was fulfilled"
+},
+{
+"fp": "00974c742deb3fd5",
+"field": "option_a",
+"set": true,
+"new": "during Christ's arrest"
+},
+{
+"fp": "00974c742deb3fd5",
+"field": "option_b",
+"set": true,
+"new": "during Christ's trial"
+},
+{
+"fp": "00974c742deb3fd5",
+"field": "option_c",
+"set": true,
+"new": "on the day of the crucifixion"
+},
+{
+"fp": "00974c742deb3fd5",
+"field": "option_d",
+"set": true,
+"new": "on the resurrection day"
+},
+{
+"fp": "00974c742deb3fd5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Peter denied Jesus three times in the courtyard of the high priest.[br][b]Why the answer is right:[/b][ul][*]This happened while Jesus was being tried inside, before the cock crowed (Mark 14:66-72).[/ul][b]Answer:[/b] During Christ's trial"
+},
+{
+"fp": "00974c742deb3fd5",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "147b75608358563e",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "147b75608358563e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Romans 8:3: sending his own Son in the likeness of sinful flesh and for sin, God condemned sin in the flesh.[/ul][b]Answer:[/b] He sent His own Son in the likeness of man"
+},
+{
+"fp": "147b75608358563e",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "888061a203d6aa8c",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "888061a203d6aa8c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] James 2:8-9: if you fulfil the royal law, 'You shall love your neighbour as yourself', you do well.[br][b]Why the answer is right:[/b][ul][*]If you show partiality, you commit sin.[/ul][b]Answer:[/b] Loving their neighbours as themselves"
+},
+{
+"fp": "888061a203d6aa8c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "53bf6efa41536bcd",
+"field": "option_a",
+"set": true,
+"new": "righteousness of faith"
+},
+{
+"fp": "53bf6efa41536bcd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Romans 4:16: it depends on faith, in order that the promise may rest on grace and be guaranteed to all his descendants.[br][b]Why the answer is right:[/b][ul][*]The promise comes by God's grace, not by the law or by descent.[/ul][b]Answer:[/b] The grace of God"
+},
+{
+"fp": "53bf6efa41536bcd",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "2637d2f2c70d10ab",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "2637d2f2c70d10ab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]James 2:5: has not God chosen those who are poor in the world to be rich in faith and heirs of the kingdom which he has promised to those who love him?[/ul][b]Answer:[/b] Heirs of the kingdom"
+},
+{
+"fp": "2637d2f2c70d10ab",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d43124b10dab0cb2",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "d43124b10dab0cb2",
+"field": "question_text",
+"set": true,
+"new": "\"And let steadfastness have its full effect...\" What does James say would be the outcome of this effect?"
+},
+{
+"fp": "d43124b10dab0cb2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]James 1:4: let steadfastness have its full effect, that you may be perfect and complete, lacking in nothing.[/ul][b]Answer:[/b] Perfection and completion"
+},
+{
+"fp": "d43124b10dab0cb2",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "a0934d209667b536",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Romans 12:3: by the grace given to me I bid everyone not to think of himself more highly than he ought.[br][b]Why the answer is right:[/b][ul][*]Each must use his gift humbly, according to the measure of faith God has given.[/ul][b]Answer:[/b] Show humility"
+},
+{
+"fp": "a0934d209667b536",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "26e96aea9752e08a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]1 Corinthians 12:8-10 lists wisdom, knowledge, faith, healing, miracles, prophecy, discerning spirits, various kinds of tongues, and last, the interpretation of tongues.[/ul][b]Answer:[/b] Interpretation of tongues"
+},
+{
+"fp": "26e96aea9752e08a",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "9a2e379f340902db",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "9a2e379f340902db",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Galatians 3:28: there is neither Jew nor Greek, slave nor free, male nor female; for you are all one in Christ Jesus.[/ul][b]Answer:[/b] Differences"
+},
+{
+"fp": "9a2e379f340902db",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "163c8001ad3fc79b",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "163c8001ad3fc79b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]1 Peter 5:5-7: clothe yourselves with humility, and cast all your anxieties on God, for he cares about you.[/ul][b]Answer:[/b] Avoid life's anxiety"
+},
+{
+"fp": "163c8001ad3fc79b",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c620eb102c6938bd",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "c620eb102c6938bd",
+"field": "option_d",
+"set": true,
+"new": "God may forgive them"
+},
+{
+"fp": "c620eb102c6938bd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]In 2 Corinthians 2:10-11 Paul forgives the offender so that Satan may not gain advantage over us.[/ul][b]Answer:[/b] Satan may not gain advantage over them"
+},
+{
+"fp": "c620eb102c6938bd",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "772b1fdd9450b9f8",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "772b1fdd9450b9f8",
+"field": "option_a",
+"set": true,
+"new": "individual members of the congregation"
+},
+{
+"fp": "772b1fdd9450b9f8",
+"field": "option_d",
+"set": true,
+"new": "corporate life of the body of Christ"
+},
+{
+"fp": "772b1fdd9450b9f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Corinthians 12:7: to each is given the manifestation of the Spirit for the common good.[br][b]Why the answer is right:[/b][ul][*]Gifts are given to build up the whole church, the body of Christ.[/ul][b]Answer:[/b] Corporate life of the body of Christ"
+},
+{
+"fp": "772b1fdd9450b9f8",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "12923e0face2cf87",
+"field": "question_text",
+"set": true,
+"new": "The core of St Paul's advice on the dignity of labour is that"
+},
+{
+"fp": "12923e0face2cf87",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Paul told believers to work quietly and earn their own living (2 Thessalonians 3:10-12).[br][b]Why the answer is right:[/b][ul][*]They were not to be idle or a burden to others.[/ul][b]Answer:[/b] Christians must be productive"
+},
+{
+"fp": "12923e0face2cf87",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e90893b8a3db1294",
+"field": "question_text",
+"set": true,
+"new": "St James' teaching on impartiality centres on"
+},
+{
+"fp": "e90893b8a3db1294",
+"field": "option_a",
+"set": true,
+"new": "giving the place of the rich to the poor in the church"
+},
+{
+"fp": "e90893b8a3db1294",
+"field": "option_b",
+"set": true,
+"new": "loving our neighbours as ourselves in all situations"
+},
+{
+"fp": "e90893b8a3db1294",
+"field": "option_c",
+"set": true,
+"new": "the rich spending their wealth on the poor for social equity"
+},
+{
+"fp": "e90893b8a3db1294",
+"field": "option_d",
+"set": true,
+"new": "Christians not being partial to idle people"
+},
+{
+"fp": "e90893b8a3db1294",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] James 2:8-9 sets the royal law against partiality: love your neighbour as yourself.[br][b]Why the answer is right:[/b][ul][*]Favouring the rich breaks that law.[/ul][b]Answer:[/b] Loving our neighbours as ourselves in all situations"
+},
+{
+"fp": "e90893b8a3db1294",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ee577473f15c945a",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "ee577473f15c945a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Peter 1:15-16: as he who called you is holy, be holy yourselves in all your conduct.[br][b]Why the answer is right:[/b][ul][*]Peter calls believers to abstain from the passions of the flesh (2:11).[/ul][b]Answer:[/b] 1 Peter"
+},
+{
+"fp": "ee577473f15c945a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c3016eb8333cbec7",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "c3016eb8333cbec7",
+"field": "question_text",
+"set": true,
+"new": "Paul, in his epistle to the Corinthians, illustrated the unity of the church despite members' individual differences by"
+},
+{
+"fp": "c3016eb8333cbec7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Corinthians 12:12-27: the body is one and has many members.[br][b]Why the answer is right:[/b][ul][*]The eye cannot say to the hand, I have no need of you.[*]You are the body of Christ and individually members of it.[/ul][b]Answer:[/b] Comparing the church with human body"
+},
+{
+"fp": "c3016eb8333cbec7",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "5322d9fa01c6a3ca",
+"field": "correct_option",
+"old": "A",
+"new": "E"
+},
+{
+"fp": "5322d9fa01c6a3ca",
+"field": "question_text",
+"set": true,
+"new": "Paul taught that, in consequence of his humility and death on the cross, Jesus gained"
+},
+{
+"fp": "5322d9fa01c6a3ca",
+"field": "option_e",
+"set": true,
+"new": "exaltation as Lord"
+},
+{
+"fp": "5322d9fa01c6a3ca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Philippians 2:8-11: Jesus humbled himself unto death on a cross.[br][b]Why the answer is right:[/b][ul][*]Therefore God highly exalted him, so that every tongue should confess that Jesus Christ is Lord.[/ul][b]Answer:[/b] Exaltation as Lord"
+},
+{
+"fp": "5322d9fa01c6a3ca",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "562c801b9059ade5",
+"field": "correct_option",
+"old": "A",
+"new": "E"
+},
+{
+"fp": "562c801b9059ade5",
+"field": "option_d",
+"set": true,
+"new": "judgement for all their deeds on earth"
+},
+{
+"fp": "562c801b9059ade5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Peter 1:13: set your hope fully upon the grace that is coming to you at the revelation of Jesus Christ.[br][b]Why the answer is right:[/b][ul][*]Peter urges believers to hold firm until Christ returns.[/ul][b]Answer:[/b] The revelation of Jesus Christ at his Second Coming"
+},
+{
+"fp": "562c801b9059ade5",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "5ab04b6f55fe24c6",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "5ab04b6f55fe24c6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Romans 3:22-23: there is no distinction; all have sinned and fall short of the glory of God.[br][b]Why the answer is right:[/b][ul][*]Jews and Gentiles alike are unfaithful to God and need his grace.[/ul][b]Answer:[/b] Everyone who has been unfaithful to God"
+},
+{
+"fp": "5ab04b6f55fe24c6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "6b10814187a163a2",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "6b10814187a163a2",
+"field": "question_text",
+"set": true,
+"new": "Paul considers that spiritual gifts are for the benefit of the"
+},
+{
+"fp": "6b10814187a163a2",
+"field": "option_c",
+"set": true,
+"new": "corporate life of the body of Christ"
+},
+{
+"fp": "6b10814187a163a2",
+"field": "option_d",
+"set": true,
+"new": "infrastructure of the church"
+},
+{
+"fp": "6b10814187a163a2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Corinthians 12:7: to each is given the manifestation of the Spirit for the common good.[br][b]Why the answer is right:[/b][ul][*]Gifts are given to build up the whole church, the body of Christ.[/ul][b]Answer:[/b] Corporate life of the body of Christ"
+},
+{
+"fp": "6b10814187a163a2",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d2cb316548a024ae",
+"field": "option_d",
+"set": true,
+"new": "demonstrate their concern for the poor"
+},
+{
+"fp": "d2cb316548a024ae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Paul calls the Philippians' gifts a fragrant offering, a sacrifice acceptable and pleasing to God (Philippians 4:18).[br][b]Why the answer is right:[/b][ul][*]Their giving was an offering of love to God.[/ul][b]Answer:[/b] Make a sacrifice of the love of God"
+},
+{
+"fp": "d2cb316548a024ae",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "6e5051e9a0347c4e",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "6e5051e9a0347c4e",
+"field": "question_text",
+"set": true,
+"new": "On the effectiveness of prayer for the sick, James recommends anointing with oil by the elders because it"
+},
+{
+"fp": "6e5051e9a0347c4e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] James 5:14-15: the elders should pray over the sick, anointing him with oil.[br][b]Why the answer is right:[/b][ul][*]The prayer of faith will save the sick man, and the Lord will raise him up.[/ul][b]Answer:[/b] Promotes physical recovery"
+},
+{
+"fp": "6e5051e9a0347c4e",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "a076f9761420f834",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "a076f9761420f834",
+"field": "question_text",
+"set": true,
+"new": "James recommends anointing with oil by the elders because such anointing"
+},
+{
+"fp": "a076f9761420f834",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] James 5:14-15: the prayer of faith will save the sick man, and the Lord will raise him up.[br][b]Why the answer is right:[/b][ul][*]The first purpose is the sick person's recovery.[*]James adds that any sins he has committed will be forgiven.[/ul][b]Answer:[/b] Promotes physical recovery"
+},
+{
+"fp": "a076f9761420f834",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "74674d5c685f3c88",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "74674d5c685f3c88",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Corinthians 14:22-25: if an outsider hears prophecy, he is convicted.[br][b]Why the answer is right:[/b][ul][*]The secrets of his heart are disclosed, and he worships God.[*]Tongues without interpretation only make outsiders think believers are mad.[/ul][b]Answer:[/b] Prophecy appeals to unbelievers"
+},
+{
+"fp": "74674d5c685f3c88",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "07c31a4450defc9f",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "07c31a4450defc9f",
+"field": "option_c",
+"set": true,
+"new": "qualify for the pleasures of this world"
+},
+{
+"fp": "07c31a4450defc9f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Christian giving is a response to God's own gift: thanks be to God for his inexpressible gift (2 Corinthians 9:15).[br][b]Why the answer is right:[/b][ul][*]Believers give cheerfully because God first gave to them.[/ul][b]Answer:[/b] Respond to God's gift to Christians"
+},
+{
+"fp": "07c31a4450defc9f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "68f99de180809f03",
+"field": "question_text",
+"set": true,
+"new": "\"If anyone will not work, let him not eat.\" By this statement, Paul implies that"
+},
+{
+"fp": "68f99de180809f03",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In 2 Thessalonians 3:10-12 Paul tells idle believers to work and earn their own living.[br][b]Why the answer is right:[/b][ul][*]Work is honourable, and each must work for his bread: there is dignity in labour.[/ul][b]Answer:[/b] There is dignity in labour"
+},
+{
+"fp": "68f99de180809f03",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "cfa589c600205b8c",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "cfa589c600205b8c",
+"field": "option_d",
+"set": true,
+"new": "have long life"
+},
+{
+"fp": "cfa589c600205b8c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]1 Peter 5:5: God opposes the proud, but gives grace to the humble.[/ul][b]Answer:[/b] Receive God's grace"
+},
+{
+"fp": "cfa589c600205b8c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "eaceaeeda86d3b44",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "eaceaeeda86d3b44",
+"field": "question_text",
+"set": true,
+"new": "Justification by faith can only be achieved through"
+},
+{
+"fp": "eaceaeeda86d3b44",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Romans 3:24: believers are justified by his grace as a gift, through the redemption which is in Christ Jesus.[br][b]Why the answer is right:[/b][ul][*]Christ's redeeming death makes justification possible.[/ul][b]Answer:[/b] Redemptive power of Jesus"
+},
+{
+"fp": "eaceaeeda86d3b44",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9542238bc3f861a7",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "9542238bc3f861a7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Romans 12:6: having gifts that differ according to the grace given to us, let us use them in proportion to our faith.[br][b]Why the answer is right:[/b][ul][*]Gifts are linked to one's faith, so saying they have nothing to do with it is not true.[/ul][b]Answer:[/b] Gifts have nothing to do with the level of one's faith"
+},
+{
+"fp": "9542238bc3f861a7",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3bb1fc31fbb8ade6",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "3bb1fc31fbb8ade6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Peter 2:15-16: by doing right you should silence the ignorance of foolish men.[br][b]Why the answer is right:[/b][ul][*]Live as free men, yet without using your freedom as a cover for evil.[*]Doing right is how Christians use their freedom.[/ul][b]Answer:[/b] Our freedom"
+},
+{
+"fp": "3bb1fc31fbb8ade6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "7e0e46978e059cba",
+"field": "question_text",
+"set": true,
+"new": "Partiality, according to James, is practised in the church by"
+},
+{
+"fp": "7e0e46978e059cba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In James 2:2-6 a rich man is given a good seat and a poor man told to stand.[br][b]Why the answer is right:[/b][ul][*]That dishonours the poor; partiality means neglecting the poor.[/ul][b]Answer:[/b] Neglecting the poor"
+},
+{
+"fp": "7e0e46978e059cba",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "c2b42d7a5a481697",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "c2b42d7a5a481697",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] James 2:21: was not Abraham our father justified by works, when he offered his son Isaac upon the altar?[br][b]Why the answer is right:[/b][ul][*]James teaches that faith is completed by works.[/ul][b]Why the others are wrong:[/b][ul][*]faith: This is Paul's emphasis (Romans 4); the question asks what James said.[/ul][b]Answer:[/b] Work"
+},
+{
+"fp": "c2b42d7a5a481697",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d3e4a4bf75b68354",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "d3e4a4bf75b68354",
+"field": "question_text",
+"set": true,
+"new": "Peter describes Christians as a chosen race so that they"
+},
+{
+"fp": "d3e4a4bf75b68354",
+"field": "option_a",
+"set": true,
+"new": "declare God's wonderful deeds"
+},
+{
+"fp": "d3e4a4bf75b68354",
+"field": "option_b",
+"set": true,
+"new": "have all been anointed"
+},
+{
+"fp": "d3e4a4bf75b68354",
+"field": "option_c",
+"set": true,
+"new": "have become born again"
+},
+{
+"fp": "d3e4a4bf75b68354",
+"field": "option_d",
+"set": true,
+"new": "will be honoured in heaven"
+},
+{
+"fp": "d3e4a4bf75b68354",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Peter 2:9: you are a chosen race, a royal priesthood, a holy nation, God's own people.[br][b]Why the answer is right:[/b][ul][*]This is so that you may declare the wonderful deeds of him who called you out of darkness into his marvellous light.[/ul][b]Answer:[/b] Declare God's wonderful deeds"
+},
+{
+"fp": "d3e4a4bf75b68354",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f408ef681d2b94f4",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "f408ef681d2b94f4",
+"field": "question_text",
+"set": true,
+"new": "James advised that Christians should sing praises when they are"
+},
+{
+"fp": "f408ef681d2b94f4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] James 5:13: is any one among you suffering? Let him pray.[br][b]Why the answer is right:[/b][ul][*]Is any cheerful? Let him sing praise.[/ul][b]Why the others are wrong:[/b][ul][*]suffering: James says the suffering should pray.[/ul][b]Answer:[/b] Happy"
+},
+{
+"fp": "f408ef681d2b94f4",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "4cf43e76f6044dfd",
+"field": "option_d",
+"set": true,
+"new": "grievances breed disunity"
+},
+{
+"fp": "4cf43e76f6044dfd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Peter commands believers to put away all malice (1 Peter 2:1).[br][b]Why the answer is right:[/b][ul][*]Letting go of malice means forgiving, and this is God's command, not a personal choice.[/ul][b]Answer:[/b] It is a divine command to forgive"
+},
+{
+"fp": "4cf43e76f6044dfd",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "aa6ab7363ef979a7",
+"field": "question_text",
+"set": true,
+"new": "Which of the following virtues enhances forgiveness?"
+},
+{
+"fp": "aa6ab7363ef979a7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A humble person does not think himself better than the one who wronged him.[br][b]Why the answer is right:[/b][ul][*]Humility makes it easier to forgive (Colossians 3:12-13; Ephesians 4:2, 32).[/ul][b]Answer:[/b] Humility"
+},
+{
+"fp": "aa6ab7363ef979a7",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "7e6bb7610da5d5ac",
+"field": "option_d",
+"set": true,
+"new": "Rezin's attack on Judah"
+},
+{
+"fp": "7e6bb7610da5d5ac",
+"field": "option_e",
+"set": true,
+"new": "Ahaz's conspiracy with Rezin"
+},
+{
+"fp": "7e6bb7610da5d5ac",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] After Jeroboam II died, Israel fell into disorder.[br][b]Why the answer is right:[/b][ul][*]Kings were murdered one after another: Zechariah, Shallum, Menahem, Pekahiah, Pekah.[*]This weakened the kingdom until Assyria took Samaria in 722 BC.[/ul][b]Answer:[/b] Disorder in Israel after the death of Jeroboam II"
+},
+{
+"fp": "7e6bb7610da5d5ac",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "6a290546c101c0e8",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "6a290546c101c0e8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Syria and Israel attacked Jerusalem to force Judah into their alliance against Assyria (the Syro-Ephraimite war, 2 Kings 16:5-9).[br][b]Why the answer is right:[/b][ul][*]Ahaz called on Assyria for help.[*]Assyria crushed Damascus and later destroyed the Northern Kingdom.[/ul][b]Answer:[/b] Jerusalem by Syria and Israel"
+},
+{
+"fp": "6a290546c101c0e8",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d7055d2ecce534d6",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "d7055d2ecce534d6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Micah spoke of the restoration of Zion, where nations would come to learn God's ways (Micah 4).[br][b]Why the answer is right:[/b][ul][*]He spoke of the ruler who would come from Bethlehem (Micah 5:2), the Messiah.[/ul][b]Answer:[/b] Micah"
+},
+{
+"fp": "d7055d2ecce534d6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "18fa99f53c763cef",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "18fa99f53c763cef",
+"field": "option_a",
+"set": true,
+"new": "his opposition to Pharaoh Neco of Egypt"
+},
+{
+"fp": "18fa99f53c763cef",
+"field": "option_e",
+"set": true,
+"new": "deposing all the priests of Baal and Asherah"
+},
+{
+"fp": "18fa99f53c763cef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Josiah is remembered for his great reform after the book of the law was found (2 Kings 23).[br][b]Why the answer is right:[/b][ul][*]He destroyed the shrines of Baal and Asherah and the high places throughout the land.[/ul][b]Why the others are wrong:[/b][ul][*]Repairing the temple of God: This is how the book was found, but not what he is best remembered for.[/ul][b]Answer:[/b] Destroying all the shrines of Baal and Asherah in the country"
+},
+{
+"fp": "18fa99f53c763cef",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f1a4d04e1a8e27b6",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "f1a4d04e1a8e27b6",
+"field": "question_text",
+"set": true,
+"new": "Which of the following was not a feature of the return of the exiles during the reign of Cyrus?"
+},
+{
+"fp": "f1a4d04e1a8e27b6",
+"field": "option_c",
+"set": true,
+"new": "Cyrus' action fulfilled Jeremiah's prophecy"
+},
+{
+"fp": "f1a4d04e1a8e27b6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The first return under Cyrus (538 BC) was led by Sheshbazzar and Zerubbabel (Ezra 1-2).[br][b]Why the answer is right:[/b][ul][*]Nehemiah came almost a century later, under Artaxerxes.[/ul][b]Answer:[/b] The return was initiated by Nehemiah"
+},
+{
+"fp": "f1a4d04e1a8e27b6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "2a6a7c20289d64de",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "2a6a7c20289d64de",
+"field": "question_text",
+"set": true,
+"new": "What was the reason the rebuilding of the temple was opposed by Rehum and his associates?"
+},
+{
+"fp": "2a6a7c20289d64de",
+"field": "option_d",
+"set": true,
+"new": "They were obedient to constituted authority"
+},
+{
+"fp": "2a6a7c20289d64de",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The people of the land offered to help build, and Zerubbabel refused (Ezra 4:1-3).[br][b]Why the answer is right:[/b][ul][*]They then discouraged the builders.[*]Rehum and others wrote to the king to stop the work (Ezra 4:8-24).[/ul][b]Answer:[/b] Their offer to help was rejected"
+},
+{
+"fp": "2a6a7c20289d64de",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c3d0bc7e0a7aaf7f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Luke presents Jesus as fully human.[br][b]Why the answer is right:[/b][ul][*]He tells of Jesus' birth and boyhood, his compassion and his prayer life.[*]He also shows Jesus' authority over disease, demons and sin.[/ul][b]Answer:[/b] Luke"
+},
+{
+"fp": "c3d0bc7e0a7aaf7f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "cd157e08ffdf22c1",
+"field": "option_c",
+"set": true,
+"new": "the universality of the gospel"
+},
+{
+"fp": "cd157e08ffdf22c1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Luke shows that the gospel is for everyone.[br][b]Why the answer is right:[/b][ul][*]Jesus is traced back to Adam, the father of all, not just Abraham.[*]Luke tells of Samaritans, Gentiles, women, the poor and sinners receiving salvation.[/ul][b]Answer:[/b] The universality of the gospel"
+},
+{
+"fp": "cd157e08ffdf22c1",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "85cd23cb575cd440",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "85cd23cb575cd440",
+"field": "question_text",
+"set": true,
+"new": "\"Give me also this power, that any one on whom I lay my hands may receive the Holy Spirit.\" Peter rebuked the speaker for being"
+},
+{
+"fp": "85cd23cb575cd440",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Simon the magician offered the apostles money for this power (Acts 8:18-20).[br][b]Why the answer is right:[/b][ul][*]Peter said: your silver perish with you, because you thought you could obtain the gift of God with money.[/ul][b]Answer:[/b] Money conscious"
+},
+{
+"fp": "85cd23cb575cd440",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "4224154a686e0708",
+"field": "question_text",
+"set": true,
+"new": "According to Mark, after Jesus had triumphantly entered Jerusalem, He"
+},
+{
+"fp": "4224154a686e0708",
+"field": "option_c",
+"set": true,
+"new": "wept over the city and prophesied its destruction"
+},
+{
+"fp": "4224154a686e0708",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mark 11:11: he entered Jerusalem and went into the temple.[br][b]Why the answer is right:[/b][ul][*]When he had looked round at everything, as it was late, he went out to Bethany with the twelve.[/ul][b]Why the others are wrong:[/b][ul][*]went to Bethany with the twelve: That came after he had first gone into the temple.[/ul][b]Answer:[/b] Went first into the temple"
+},
+{
+"fp": "4224154a686e0708",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3aaad12d14c963c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mark 11:11: he entered Jerusalem and went into the temple.[br][b]Why the answer is right:[/b][ul][*]When he had looked round at everything, as it was late, he went out to Bethany with the twelve.[/ul][b]Why the others are wrong:[/b][ul][*]Went to Bethany with the twelve: That came after he had first gone into the temple.[/ul][b]Answer:[/b] Went first into the Temple"
+},
+{
+"fp": "3aaad12d14c963c3",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8b63210dbc82edcf",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "8b63210dbc82edcf",
+"field": "option_b",
+"set": true,
+"new": "apostles' teaching and fellowship"
+},
+{
+"fp": "8b63210dbc82edcf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Acts 2:42: they devoted themselves to the apostles' teaching and fellowship, to the breaking of bread and the prayers.[/ul][b]Answer:[/b] Apostles' teaching and fellowship"
+},
+{
+"fp": "8b63210dbc82edcf",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e56957156fe8a990",
+"field": "question_text",
+"set": true,
+"new": "Who among the disciples of Jesus (the twelve) was a doctor (physician)?"
+},
+{
+"fp": "e56957156fe8a990",
+"field": "option_b",
+"set": true,
+"new": "Judas"
+},
+{
+"fp": "e56957156fe8a990",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] None of the twelve disciples was a physician.[br][b]Why the answer is right:[/b][ul][*]Luke was a physician (Colossians 4:14), but he was a companion of Paul, not one of Jesus' twelve disciples.[/ul][b]Answer:[/b] None"
+},
+{
+"fp": "e56957156fe8a990",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a1c9a269cd5fa511",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "a1c9a269cd5fa511",
+"field": "question_text",
+"set": true,
+"new": "If asked to examine Jesus' action in cleansing the temple, what emotion do you think it evoked?"
+},
+{
+"fp": "a1c9a269cd5fa511",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Mark 11:18: the chief priests and scribes feared him, because all the multitude was astonished at his teaching.[/ul][b]Answer:[/b] Fear"
+},
+{
+"fp": "a1c9a269cd5fa511",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f9c655dc324db4fe",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "f9c655dc324db4fe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Matthew 28:1-5, Mary Magdalene and the other Mary went to see the tomb.[br][b]Why the answer is right:[/b][ul][*]The angel said to the women: do not be afraid; I know that you seek Jesus who was crucified.[/ul][b]Answer:[/b] To Mary Magdalene and Mary the mother of James"
+},
+{
+"fp": "f9c655dc324db4fe",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c9986e349ea9bdb5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In 1 Corinthians 15:35-36 Paul answers those who ask how the dead are raised.[br][b]Why the answer is right:[/b][ul][*]What you sow does not come to life unless it dies.[*]Like a seed, the dead body is raised in a new form.[/ul][b]Answer:[/b] The response St. Paul instructed Christians to give to those who doubt the resurrection of Christ"
+},
+{
+"fp": "c9986e349ea9bdb5",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "d0c17b4aa5e81324",
+"field": "question_text",
+"set": true,
+"new": "The Last Supper refers to the last meal Jesus had with His disciples immediately before His"
+},
+{
+"fp": "d0c17b4aa5e81324",
+"field": "option_a",
+"set": true,
+"new": "arrest and crucifixion"
+},
+{
+"fp": "d0c17b4aa5e81324",
+"field": "option_b",
+"set": true,
+"new": "crucifixion and death"
+},
+{
+"fp": "d0c17b4aa5e81324",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] During the supper Jesus said one of them would betray him.[br][b]Why the answer is right:[/b][ul][*]Judas went out, and that same night Jesus was betrayed and arrested in Gethsemane.[/ul][b]Answer:[/b] Betrayal and arrest"
+},
+{
+"fp": "d0c17b4aa5e81324",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "2fb5c91fe6201e6a",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "2fb5c91fe6201e6a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Gospels, Acts and 1 Corinthians 15 record ten appearances of the risen Jesus before his ascension.[br][b]Why the answer is right:[/b][ul][*]They include Mary Magdalene, the women, Peter, the two on the Emmaus road, the disciples twice, the seven at the lake, the eleven in Galilee, the five hundred, James, and the apostles at the ascension.[/ul][b]Answer:[/b] 10[br][b]Watch out:[/b] Forty is the number of days, not of appearances."
+},
+{
+"fp": "2fb5c91fe6201e6a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f7a5084348bf4965",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "f7a5084348bf4965",
+"field": "question_text",
+"set": true,
+"new": "The statement \"When you give alms, do not let your left hand know what your right hand is doing\" warns against"
+},
+{
+"fp": "f7a5084348bf4965",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Matthew 6:1-4: beware of practising your piety before men in order to be seen by them.[br][b]Why the answer is right:[/b][ul][*]Give in secret, and your Father who sees in secret will reward you.[/ul][b]Answer:[/b] Letting people see us when giving alms"
+},
+{
+"fp": "f7a5084348bf4965",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "396f75cfe48c522b",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "396f75cfe48c522b",
+"field": "option_d",
+"set": true,
+"new": "the same Spirit which fell on Jesus at Baptism also tempted him in the wilderness"
+},
+{
+"fp": "396f75cfe48c522b",
+"field": "option_e",
+"set": true,
+"new": "the Spirit of God which fell on Jesus at Baptism left Him for a while, allowing the devil to tempt him"
+},
+{
+"fp": "396f75cfe48c522b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] At the baptism God's voice said: you are my beloved Son.[br][b]Why the answer is right:[/b][ul][*]In the temptation the devil began: if you are the Son of God.[*]He tried to make Jesus prove what was revealed at the baptism.[/ul][b]Answer:[/b] The Devil used the Temptation to make Christ prove His divinity as revealed in the Baptism"
+},
+{
+"fp": "396f75cfe48c522b",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9cb6c4c6fd2de9f7",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "9cb6c4c6fd2de9f7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Matthew 6:7-8: do not heap up empty phrases as the Gentiles do.[br][b]Why the answer is right:[/b][ul][*]Your Father knows what you need before you ask him.[/ul][b]Answer:[/b] God has foreknowledge of all our needs"
+},
+{
+"fp": "9cb6c4c6fd2de9f7",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "da860270e2a6720c",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "da860270e2a6720c",
+"field": "option_a",
+"set": true,
+"new": "occupied a privileged position among the twelve"
+},
+{
+"fp": "da860270e2a6720c",
+"field": "option_d",
+"set": true,
+"new": "all came from Capernaum in Galilee"
+},
+{
+"fp": "da860270e2a6720c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Peter, James and John formed Jesus' inner circle.[br][b]Why the answer is right:[/b][ul][*]He took only them to the raising of Jairus' daughter, the Transfiguration and Gethsemane.[/ul][b]Why the others are wrong:[/b][ul][*]were brothers and the first to be called: Only James and John were brothers; Peter's brother was Andrew.[/ul][b]Answer:[/b] Occupied a privileged position among the twelve"
+},
+{
+"fp": "da860270e2a6720c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "37f9345c15363434",
+"field": "option_a",
+"set": true,
+"new": "Jesus had risen from the dead"
+},
+{
+"fp": "37f9345c15363434",
+"field": "option_c",
+"set": true,
+"new": "Jesus would first show himself to outsiders"
+},
+{
+"fp": "37f9345c15363434",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] On the road to Emmaus the risen Jesus walked with two disciples (Luke 24:13-35).[br][b]Why the answer is right:[/b][ul][*]He explained the scriptures to them, and was known to them in the breaking of bread.[*]They hurried back to say: the Lord has risen indeed.[/ul][b]Answer:[/b] Jesus had risen from the dead"
+},
+{
+"fp": "37f9345c15363434",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "61ddf10ed56bd049",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "61ddf10ed56bd049",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Corinthians 15:14: if Christ has not been raised, then our preaching is in vain and your faith is in vain.[br][b]Why the answer is right:[/b][ul][*]The resurrection is the foundation of the gospel.[/ul][b]Answer:[/b] Resurrection"
+},
+{
+"fp": "61ddf10ed56bd049",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "bbb588e20b87a0e9",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "bbb588e20b87a0e9",
+"field": "question_text",
+"set": true,
+"new": "\"No one can serve two masters...\" This means that one should not"
+},
+{
+"fp": "bbb588e20b87a0e9",
+"field": "option_b",
+"set": true,
+"new": "belong to two religions"
+},
+{
+"fp": "bbb588e20b87a0e9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Matthew 6:24 ends: you cannot serve God and mammon.[br][b]Why the answer is right:[/b][ul][*]Mammon is money and wealth; one must not make money one's god.[/ul][b]Answer:[/b] Worship money"
+},
+{
+"fp": "bbb588e20b87a0e9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "2cf9ef7cdf57c103",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mark 4:11-12: to you has been given the secret of the kingdom of God, but for those outside everything is in parables.[br][b]Why the answer is right:[/b][ul][*]The parables hid the secrets of the kingdom from outsiders, while the disciples were given the meaning.[/ul][b]Answer:[/b] Hide the secrets of life from the public"
+},
+{
+"fp": "2cf9ef7cdf57c103",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "2ceef47cf1a8f8a8",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "2ceef47cf1a8f8a8",
+"field": "option_a",
+"set": true,
+"new": "Matthew"
+},
+{
+"fp": "2ceef47cf1a8f8a8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Luke gives the Holy Spirit a special place.[br][b]Why the answer is right:[/b][ul][*]Jesus is conceived by the Spirit, is full of the Spirit and led by the Spirit into the wilderness, and returns in the power of the Spirit (Luke 1:35; 4:1, 14).[*]He reads 'The Spirit of the Lord is upon me' (4:18).[/ul][b]Answer:[/b] Luke"
+},
+{
+"fp": "2ceef47cf1a8f8a8",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "8c177f078c048638",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "8c177f078c048638",
+"field": "question_text",
+"set": true,
+"new": "\"If you are the Son of God, throw yourself down from here.\" This temptation implies that Jesus should"
+},
+{
+"fp": "8c177f078c048638",
+"field": "option_b",
+"set": true,
+"new": "win converts through the supply of basic needs"
+},
+{
+"fp": "8c177f078c048638",
+"field": "option_d",
+"set": true,
+"new": "use scriptures to overcome the devil"
+},
+{
+"fp": "8c177f078c048638",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Throwing himself from the temple and being caught by angels in front of the crowds would be a spectacular show.[br][b]Why the answer is right:[/b][ul][*]The devil was tempting Jesus to win followers by spectacular miracles instead of by the way of the cross.[/ul][b]Why the others are wrong:[/b][ul][*]win converts through the supply of basic needs: That was the temptation to turn stones into bread.[/ul][b]Answer:[/b] Win followers through the use of spectacular miracles"
+},
+{
+"fp": "8c177f078c048638",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "0614b300645c5331",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "0614b300645c5331",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Turning stones into bread would make Jesus a messiah who wins people by feeding them.[br][b]Why the answer is right:[/b][ul][*]He replied: man shall not live by bread alone (Matthew 4:3-4).[/ul][b]Answer:[/b] Change stones into bread and eat"
+},
+{
+"fp": "0614b300645c5331",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "7c362cbef567528c",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "7c362cbef567528c",
+"field": "question_text",
+"set": true,
+"new": "\"And when he came up out of the water, immediately he saw the heavens opened and the Spirit descending upon him like a dove.\" What was the significance of the descent of the dove? To"
+},
+{
+"fp": "7c362cbef567528c",
+"field": "option_a",
+"set": true,
+"new": "show that he was the Messiah"
+},
+{
+"fp": "7c362cbef567528c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Spirit came upon Jesus at his baptism to equip him for his work.[br][b]Why the answer is right:[/b][ul][*]He then went out full of the Spirit, and began his ministry in the power of the Spirit (Luke 4:1, 14, 18).[/ul][b]Answer:[/b] Empower him for his ministry"
+},
+{
+"fp": "7c362cbef567528c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "17e680ca3ac6cba3",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "17e680ca3ac6cba3",
+"field": "option_c",
+"set": true,
+"new": "feeling defeated and embarrassed"
+},
+{
+"fp": "17e680ca3ac6cba3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Luke 4:13: when the devil had ended every temptation, he departed from him until an opportune time.[br][b]Why the answer is right:[/b][ul][*]He would return to try again later.[/ul][b]Answer:[/b] To work out a better strategy"
+},
+{
+"fp": "17e680ca3ac6cba3",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "73a71d3ccf3a2afa",
+"field": "question_text",
+"set": true,
+"new": "The women who visited the tomb of Jesus on the first day, according to Luke's gospel, were"
+},
+{
+"fp": "73a71d3ccf3a2afa",
+"field": "option_a",
+"set": true,
+"new": "Mary Magdalene, Joanna and Mary the mother of James"
+},
+{
+"fp": "73a71d3ccf3a2afa",
+"field": "option_b",
+"set": true,
+"new": "Joanna, Salome and Mary the mother of Jesus"
+},
+{
+"fp": "73a71d3ccf3a2afa",
+"field": "option_d",
+"set": true,
+"new": "Mary the mother of James, Salome and Joanna"
+},
+{
+"fp": "73a71d3ccf3a2afa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Luke 24:10: it was Mary Magdalene and Joanna and Mary the mother of James and the other women.[br][b]Why the answer is right:[/b][ul][*]Salome is named only in Mark's account.[/ul][b]Answer:[/b] Mary Magdalene, Joanna and Mary the mother of James"
+},
+{
+"fp": "73a71d3ccf3a2afa",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "11e97444007e772a",
+"field": "option_a",
+"set": true,
+"new": "His humble nature"
+},
+{
+"fp": "11e97444007e772a",
+"field": "option_b",
+"set": true,
+"new": "Special relation with God"
+},
+{
+"fp": "11e97444007e772a",
+"field": "option_c",
+"set": true,
+"new": "Reliance on the Holy Spirit in him"
+},
+{
+"fp": "11e97444007e772a",
+"field": "option_d",
+"set": true,
+"new": "Abundant knowledge of the scriptures"
+},
+{
+"fp": "11e97444007e772a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Luke 4:1: Jesus, full of the Holy Spirit, was led by the Spirit in the wilderness.[br][b]Why the answer is right:[/b][ul][*]He faced the devil in the strength of the Spirit and returned in the power of the Spirit (4:14).[/ul][b]Answer:[/b] Reliance on the Holy Spirit in him"
+},
+{
+"fp": "11e97444007e772a",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "2327cdc98ffcab29",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "2327cdc98ffcab29",
+"field": "question_text",
+"set": true,
+"new": "\"Mary Magdalene and the other Mary went to see the sepulchre.\" \"The other Mary\", according to St Mark, was the mother of"
+},
+{
+"fp": "2327cdc98ffcab29",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mark 15:40 and 15:47 name her as Mary the mother of James the younger and of Joses.[br][b]Why the answer is right:[/b][ul][*]She was with Mary Magdalene at the cross, at the burial and at the empty tomb.[/ul][b]Why the others are wrong:[/b][ul][*]James and John: They were the sons of Zebedee; their mother is not called 'the other Mary'.[/ul][b]Answer:[/b] James and Joses"
+},
+{
+"fp": "2327cdc98ffcab29",
+"field": "report",
+"new": "fixed"
 }
 ]
