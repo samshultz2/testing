@@ -946,6 +946,59 @@ def test_agricultural_science_notes_install_for_an_agric_subject(app):
             ready_notes.reset()
 
 
+def test_every_accounting_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import accounting as acc, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = {t['name'] for s in _j.load(open('data/jamb_syllabi/principles_of_accounts.json'))['sections']
+             for t in s['topics']}
+    notes = acc.topics()
+    assert len(coded) == 18 and set(notes) == set(acc.KEYWORDS) == coded
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith('## ') and easy, name
+        assert len(full.split()) > 600, name
+        assert 'Common traps' in full and 'Quick revision' in full, name
+        assert '$' not in body, name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        assert '<script' not in str(tn.render(body)), name
+    assert '₦744,800' in notes['Final Accounts of a Sole Trader/Proprietor']
+    assert '₦12,530' in notes['Control Accounts']
+    assert match('Accounting', 'Final Accounts') == 'Final Accounts of a Sole Trader/Proprietor'
+    assert match('Principles of Accounts', 'Double Entry & Books of Account') == 'Principles of Double Entry'
+    assert match('Accounting', 'Interpretation & Public Sector') == 'Public Sector Accounting'
+    assert match('Accounting', 'Specialised Accounts') == 'Joint Venture Accounts'
+    assert match('Accounting', 'No topic') is None
+
+
+def test_accounting_notes_install_for_an_accounting_subject(app):
+    from utils import ready_notes, topic_notes as tn
+    for name in ('Accounting', 'Principles of Accounts', 'Financial Accounting', 'Book Keeping', 'Bookkeeping',
+                 'Accountancy', 'Accounts', 'POA'):
+        assert ready_notes.module_for(name).__name__.endswith('.accounting'), name
+    with app.app_context():
+        s = Subject(name='Accounting ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN Q ' + uuid.uuid4().hex[:6], option_a='a',
+                                        option_b='b', correct_option='A', marks=1, topic='Final Accounts'))
+        db.session.commit()
+        sid = s.id
+        try:
+            assert ready_notes.module_for_subject(s).__name__.endswith('.accounting')
+            ready_notes.reset()
+            n = tn.note_for(sid, 'Final Accounts of a Sole Trader/Proprietor')
+            assert n and n.source == 'ready' and n.status == 'published'
+            assert tn.note_for(sid, 'Final Accounts').body == n.body
+        finally:
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()
+            ready_notes.reset()
+
+
 def test_geography_notes_install_for_a_geography_subject(app):
     from utils import ready_notes, topic_notes as tn
     assert ready_notes.module_for('Geography').__name__.endswith('.geography')
