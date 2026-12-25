@@ -9735,5 +9735,2884 @@
 "field": "correct_option",
 "old": "D",
 "new": "B"
+},
+{
+"fp": "5222dbab1a955771",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Anti-diuretic hormone (ADH) makes the kidney tubules take water back into the blood.[br][b]Why the answer is right:[/b][ul][*]With no ADH, the kidneys cannot hold water back.[*]Large amounts of dilute urine are passed (diabetes insipidus).[*]The body keeps losing water, so dehydration gets worse and worse.[/ul][b]Answer:[/b] Increasing dehydration[br][b]Remember:[/b] ADH = Anti-Diuresis Hormone: it stops too much urine.[br][b]Watch out:[/b] No ADH means more urine, not less."
+},
+{
+"fp": "5222dbab1a955771",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "c245bb18167c6810",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Blinking is a reflex. Reflexes of the head are handled by the hind brain.[br][b]Why the answer is right:[/b][ul][*]The hind brain (medulla and pons) controls head reflexes such as blinking, sneezing and coughing.[*]These happen automatically, without thinking.[/ul][b]Why the others are wrong:[/b][ul][*]cerebrum: It controls thinking and voluntary actions, not reflexes.[*]spinal cord: It handles reflexes of the body and limbs, not of the eye.[*]olfactory lobe: It deals with smell.[/ul][b]Answer:[/b] Hind brain"
+},
+{
+"fp": "c245bb18167c6810",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8489ef23cd3f27f6",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "8489ef23cd3f27f6",
+"field": "option_b",
+"set": true,
+"new": "Hormones are carried by the blood plasma to the target organs"
+},
+{
+"fp": "8489ef23cd3f27f6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hormones are chemical messengers carried in the blood. Their action is slow and long-lasting.[br][b]Why the answer is right:[/b][ul][*]Responses that are instant and electrical come from nerves, not hormones.[*]So the statement that hormonal responses are instant and electrical is the false one.[/ul][b]Why the others are wrong:[/b][ul][*]Made in ductless glands and poured into the blood: This is true (endocrine glands have no ducts), so it is not the answer.[*]Carried by the plasma to target organs: This is true, so it is not the answer.[*]Inactivated and excreted once their effect is over: This is true (the liver breaks them down), so it is not the answer.[/ul][b]Answer:[/b] Hormonal responses are usually instant and electrical[br][b]Watch out:[/b] Nerve = fast and electrical; hormone = slow and chemical."
+},
+{
+"fp": "8489ef23cd3f27f6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "1fea778f1f21f427",
+"field": "option_b",
+"set": true,
+"new": "cochlea and the brain"
+},
+{
+"fp": "1fea778f1f21f427",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The retina is a sense organ that receives light and sends impulses to the brain.[br][b]Why the answer is right:[/b][ul][*]The cochlea is the sense organ that receives sound and sends impulses to the brain.[*]So retina : brain is the same relationship as cochlea : brain (receptor to brain).[/ul][b]Why the others are wrong:[/b][ul][*]cochlea and the auditory nerve: The auditory nerve only carries the impulses; it does not interpret them as the brain does.[/ul][b]Answer:[/b] Cochlea and the brain"
+},
+{
+"fp": "1fea778f1f21f427",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "43d965a64103e157",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "43d965a64103e157",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Adrenaline prepares the body for 'fight or flight'.[br][b]Why the answer is right:[/b][ul][*]It sends more blood to the heart, skeletal muscles, lungs and brain.[*]It sends less blood to the gut and to digestive organs such as the liver.[*]Of the organs listed, only the liver gets less blood.[/ul][b]Answer:[/b] Liver[br][b]Watch out:[/b] Adrenaline speeds up the heart and sends more blood through it, not less."
+},
+{
+"fp": "43d965a64103e157",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "ab175c04aab9d7a1",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "ab175c04aab9d7a1",
+"field": "question_text",
+"set": true,
+"new": "What happens to a plant if the shoot tip is cut off and replaced by an agar block containing auxin? It will"
+},
+{
+"fp": "ab175c04aab9d7a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The shoot tip makes auxin, the hormone that makes the cells below it grow longer.[br][b]Why the answer is right:[/b][ul][*]An agar block containing auxin replaces what the tip supplied.[*]So the shoot keeps growing as normal.[*]This is the classic experiment showing that auxin from the tip controls growth.[/ul][b]Answer:[/b] Continue to grow normally[br][b]Watch out:[/b] Without auxin, growth stops. With an auxin block, growth carries on as normal; it does not speed up."
+},
+{
+"fp": "ab175c04aab9d7a1",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "92b96bfa169ad8ca",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "92b96bfa169ad8ca",
+"field": "option_a",
+"set": true,
+"new": "impulses from receptors in the legs cannot travel to the brain"
+},
+{
+"fp": "92b96bfa169ad8ca",
+"field": "option_d",
+"set": true,
+"new": "reflex actions cannot take place in the legs"
+},
+{
+"fp": "92b96bfa169ad8ca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Raising the legs is a voluntary movement ordered by the brain.[br][b]Why the answer is right:[/b][ul][*]Motor impulses must travel from the brain down the spinal cord to the leg muscles.[*]An injured spinal cord blocks that path, so the commands never reach the legs.[/ul][b]Why the others are wrong:[/b][ul][*]impulses from receptors in the legs cannot travel to the brain: That would stop feeling in the legs, not moving them.[/ul][b]Answer:[/b] Impulses from the brain cannot travel to the legs"
+},
+{
+"fp": "92b96bfa169ad8ca",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "609dfa606357ecfe",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "609dfa606357ecfe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Homeostasis means keeping the internal conditions of the body steady.[br][b]Why the answer is right:[/b][ul][*]When sweat evaporates from the skin it cools the body.[*]This keeps body temperature constant, which is homeostasis.[/ul][b]Why the others are wrong:[/b][ul][*]roots growing towards light: That is a tropism (a growth response).[*]a chameleon changing colour: That is camouflage.[/ul][b]Answer:[/b] Cooling effect resulting from evaporation of water from the body surface"
+},
+{
+"fp": "609dfa606357ecfe",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "60b4233c38a18b21",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "60b4233c38a18b21",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The lens changes shape to focus (accommodation).[br][b]Why the answer is right:[/b][ul][*]For a distant object the ciliary muscles relax.[*]The suspensory ligaments become tight and pull the lens thin, which lowers its focusing power.[/ul][b]Answer:[/b] Relaxes and the eye lens gets thinner[br][b]Remember:[/b] Far = relax and thin; near = contract and thick."
+},
+{
+"fp": "60b4233c38a18b21",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d3072e96756316b6",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "d3072e96756316b6",
+"field": "option_a",
+"set": true,
+"new": "number of plants and animals in a habitat"
+},
+{
+"fp": "d3072e96756316b6",
+"field": "option_b",
+"set": true,
+"new": "population of a particular plant species"
+},
+{
+"fp": "d3072e96756316b6",
+"field": "option_c",
+"set": true,
+"new": "distribution of organisms along a line"
+},
+{
+"fp": "d3072e96756316b6",
+"field": "option_d",
+"set": true,
+"new": "heights of trees in a section of a forest"
+},
+{
+"fp": "d3072e96756316b6",
+"field": "option_e",
+"set": true,
+"new": "number of young plants across a forest"
+},
+{
+"fp": "d3072e96756316b6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A transect is a line (rope or tape) laid across a habitat.[br][b]Why the answer is right:[/b][ul][*]The organisms found along the line are recorded at intervals.[*]This shows how they are spread out (distributed) from one end of the habitat to the other, for example from a pond's edge to dry land.[/ul][b]Why the others are wrong:[/b][ul][*]population of a particular plant species: That is counted with quadrats.[/ul][b]Answer:[/b] Distribution of organisms along a line[br][b]Remember:[/b] Transect = line = distribution; quadrat = square = number or density."
+},
+{
+"fp": "d3072e96756316b6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "27fd7b5e813d08c5",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "27fd7b5e813d08c5",
+"field": "option_a",
+"set": true,
+"new": "the physical and biotic environment"
+},
+{
+"fp": "27fd7b5e813d08c5",
+"field": "option_b",
+"set": true,
+"new": "food and water availability"
+},
+{
+"fp": "27fd7b5e813d08c5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An organism's way of life is shaped by its whole environment.[br][b]Why the answer is right:[/b][ul][*]Physical (abiotic) factors such as temperature, water, light and soil all count.[*]So do biotic factors such as food, predators and competitors.[*]The other options each name only part of this.[/ul][b]Answer:[/b] The physical and biotic environment"
+},
+{
+"fp": "27fd7b5e813d08c5",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f9bc817f599b417c",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "f9bc817f599b417c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In commensalism, two different species live closely together without depending on each other.[br][b]Why the answer is right:[/b][ul][*]One partner (the commensal) benefits and the other is neither helped nor harmed.[/ul][b]Why the others are wrong:[/b][ul][*]symbionts: Symbionts depend on each other and both benefit.[*]parasites: A parasite depends on its host and harms it.[*]autotrophs: Autotrophs make their own food; the word is not about living together.[/ul][b]Answer:[/b] Commensals"
+},
+{
+"fp": "f9bc817f599b417c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "07efda192b37bd39",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A community is all the populations of different organisms living and interacting in one area.[br][b]Why the answer is right:[/b][ul][*]The question asks for a group of interacting organisms, which is a community.[/ul][b]Why the others are wrong:[/b][ul][*]habitat: The place where the organisms live.[*]ecosystem: The community together with its non-living surroundings.[*]population: Members of one species only.[/ul][b]Answer:[/b] Community"
+},
+{
+"fp": "07efda192b37bd39",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e70bce722e69dc75",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "e70bce722e69dc75",
+"field": "option_a",
+"set": true,
+"new": "behavioural modification"
+},
+{
+"fp": "e70bce722e69dc75",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Adaptive radiation is when one ancestral group gives rise to many forms, each suited to a different way of life.[br][b]Why the answer is right:[/b][ul][*]The many kinds of insects all came from a common ancestor.[*]This spread of related forms from one ancestor is evidence of evolution.[/ul][b]Answer:[/b] An evidence of evolution"
+},
+{
+"fp": "e70bce722e69dc75",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "a7175941e68c6322",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is not true of Mucor or Rhizopus? It"
+},
+{
+"fp": "a7175941e68c6322",
+"field": "option_a",
+"set": true,
+"new": "grows on moist dead organic matter"
+},
+{
+"fp": "a7175941e68c6322",
+"field": "option_b",
+"set": true,
+"new": "is a plant"
+},
+{
+"fp": "a7175941e68c6322",
+"field": "option_c",
+"set": true,
+"new": "has a cellulose cell wall"
+},
+{
+"fp": "a7175941e68c6322",
+"field": "option_d",
+"set": true,
+"new": "reproduces asexually by producing spores"
+},
+{
+"fp": "a7175941e68c6322",
+"field": "option_e",
+"set": true,
+"new": "has no chlorophyll"
+},
+{
+"fp": "a7175941e68c6322",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mucor and Rhizopus are moulds (fungi). Fungal cell walls are made of chitin, not cellulose.[br][b]Why the answer is right:[/b][ul][*]So 'has a cellulose cell wall' is not true.[*]They do grow on moist dead matter, have no chlorophyll and reproduce asexually by spores.[/ul][b]Answer:[/b] Has a cellulose cell wall[br][b]Watch out:[/b] Older syllabuses grouped fungi with plants, so 'is a plant' was accepted then."
+},
+{
+"fp": "a7175941e68c6322",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "dd611d2f456db8de",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "dd611d2f456db8de",
+"field": "option_a",
+"set": true,
+"new": "Ascospores and ascocarp"
+},
+{
+"fp": "dd611d2f456db8de",
+"field": "option_b",
+"set": true,
+"new": "Antherozoids and rhizoids"
+},
+{
+"fp": "dd611d2f456db8de",
+"field": "option_c",
+"set": true,
+"new": "Sorus and indusium"
+},
+{
+"fp": "dd611d2f456db8de",
+"field": "option_d",
+"set": true,
+"new": "Strobili and inflorescence"
+},
+{
+"fp": "dd611d2f456db8de",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Strobili (cones) and an inflorescence (a group of flowers) are both reproductive structures.[br][b]Why the answer is right:[/b][ul][*]Both bear the parts that produce spores or seeds, so they do the same job.[/ul][b]Why the others are wrong:[/b][ul][*]Sorus and indusium: A sorus is a cluster of sporangia; the indusium is the flap that covers it.[*]Ascospores and ascocarp: The ascocarp is the body that holds the ascospores.[*]Antherozoids and rhizoids: Male gametes and anchoring threads.[/ul][b]Answer:[/b] Strobili and inflorescence"
+},
+{
+"fp": "dd611d2f456db8de",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "28510ccea3b9376d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Every fungal hypha has a rigid wall made of chitin.[br][b]Why the answer is right:[/b][ul][*]Rigid chitin walls are found in all fungi, so this is their most common feature.[/ul][b]Why the others are wrong:[/b][ul][*]cell-like partitions formed by cross-walls: Not all hyphae have cross-walls: those of Mucor and Rhizopus have none (they are coenocytic).[*]a multicellular mycelium in the substrate: A mycelium is many hyphae together, not a feature of one hypha.[/ul][b]Answer:[/b] Cell walls that are both rigid and chitinous"
+},
+{
+"fp": "28510ccea3b9376d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ce50e79a2797158c",
+"field": "option_c",
+"set": true,
+"new": "the body is not divided into a number of segments"
+},
+{
+"fp": "ce50e79a2797158c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Arthropods have a hard outer covering (exoskeleton) made of chitin.[br][b]Why the answer is right:[/b][ul][*]Every arthropod (insects, spiders, crustaceans, millipedes) is covered by chitin.[*]Their bodies are segmented and they have many pairs of jointed limbs.[/ul][b]Why the others are wrong:[/b][ul][*]the body is not divided into a number of segments: Arthropods are segmented.[*]the organism finds it easy to grow freely: The hard exoskeleton stops free growth; arthropods must moult.[/ul][b]Answer:[/b] The body is covered by chitin[br][b]Watch out:[/b] 'A pair of jointed appendages' is too few: arthropods have many pairs."
+},
+{
+"fp": "ce50e79a2797158c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "fdcc33ae71ef645b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Plant cells contain chloroplasts, which hold the chlorophyll used in photosynthesis.[br][b]Why the answer is right:[/b][ul][*]Chloroplasts are the structure found in plant cells, and they are what make photosynthesis possible.[/ul][b]Why the others are wrong:[/b][ul][*]Lack of cell walls: Plants have cellulose cell walls.[*]Heterotrophic mode of nutrition: Plants make their own food (autotrophic).[/ul][b]Answer:[/b] Presence of chloroplasts"
+},
+{
+"fp": "fdcc33ae71ef645b",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "9cd77a53ed78c1f9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Liverworts and mosses both anchor themselves with rhizoids, but the rhizoids differ.[br][b]Why the answer is right:[/b][ul][*]The rhizoids of a liverwort (such as Marchantia) are single cells (unicellular).[*]They are not branched.[/ul][b]Answer:[/b] Unicellular and unbranched[br][b]Remember:[/b] Liverwort = single, simple rhizoids; moss = multicellular, branched rhizoids."
+},
+{
+"fp": "9cd77a53ed78c1f9",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "84b5405f6878a6da",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "84b5405f6878a6da",
+"field": "option_e",
+"set": true,
+"new": "it is an alga containing large vacuoles"
+},
+{
+"fp": "84b5405f6878a6da",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Spirogyra is a filament of many cylindrical cells joined end to end.[br][b]Why the answer is right:[/b][ul][*]Being made of many cells makes it multicellular.[/ul][b]Why the others are wrong:[/b][ul][*]its cells are joined to form organs: Spirogyra has no tissues or organs.[*]its cells are linked together by cytoplasmic strands: That describes Volvox, not Spirogyra.[*]the filaments consist of one cell only: Each filament has many cells.[/ul][b]Answer:[/b] The cylindrical cells are linked end to end"
+},
+{
+"fp": "84b5405f6878a6da",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "5e6874694b6ac938",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "5e6874694b6ac938",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A Volvox colony is a hollow ball of many cells held together by strands of cytoplasm.[br][b]Why the answer is right:[/b][ul][*]The cells depend on each other: they beat their flagella together to move the colony.[*]Some cells are set aside for reproduction.[/ul][b]Why the others are wrong:[/b][ul][*]independent of each other: Volvox cells co-operate and depend on one another.[/ul][b]Answer:[/b] Several units of cells, held together by cytoplasmic strands and dependent on each other"
+},
+{
+"fp": "5e6874694b6ac938",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e8065c7bf3acbcbb",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "e8065c7bf3acbcbb",
+"field": "option_c",
+"set": true,
+"new": "Presence of a macronucleus and a micronucleus"
+},
+{
+"fp": "e8065c7bf3acbcbb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A feature shows a higher level of organisation only if Amoeba lacks it.[br][b]Why the answer is right:[/b][ul][*]Amoeba also has more than one food vacuole.[*]So having several food vacuoles does not place Paramecium higher.[/ul][b]Why the others are wrong:[/b][ul][*]Presence of cilia: Amoeba has no cilia, so this does show more advanced organisation.[*]Presence of a macronucleus and a micronucleus: Amoeba has one nucleus only.[/ul][b]Answer:[/b] Presence of more than one food vacuole"
+},
+{
+"fp": "e8065c7bf3acbcbb",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "b2cce6aad3f5decc",
+"field": "option_c",
+"set": true,
+"new": "Dicotyledoneae and Dicotyledoneae"
+},
+{
+"fp": "b2cce6aad3f5decc",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "1ff867f2e09d2c9c",
+"field": "option_b",
+"set": true,
+"new": "water, alkaloids and carbon dioxide"
+},
+{
+"fp": "1ff867f2e09d2c9c",
+"field": "option_c",
+"set": true,
+"new": "oxygen, carbon dioxide and alkaloids"
+},
+{
+"fp": "1ff867f2e09d2c9c",
+"field": "option_d",
+"set": true,
+"new": "water, carbon dioxide and oxygen"
+},
+{
+"fp": "1ff867f2e09d2c9c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Plants produce mainly water and carbon dioxide (from respiration) and oxygen (from photosynthesis).[br][b]Why the answer is right:[/b][ul][*]These three are made in the largest amounts, so they are the main waste products.[/ul][b]Why the others are wrong:[/b][ul][*]alkaloids, tannins and resins: These are plant waste too, but in much smaller amounts.[/ul][b]Answer:[/b] Water, carbon dioxide and oxygen"
+},
+{
+"fp": "1ff867f2e09d2c9c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "eb9102b9d73a6e24",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The urinary tubule (nephron) is where urine is made.[br][b]Why the answer is right:[/b][ul][*]Blood is filtered at its start, useful substances are taken back along it, and what is left flows on as urine.[/ul][b]Why the others are wrong:[/b][ul][*]The urinary tubule connects the kidneys to the bladder: That is the ureter.[*]The urinary tubule is the site of filtration of blood: Filtration happens only in the Bowman's capsule at the start of the tubule.[/ul][b]Answer:[/b] The urinary tubule is responsible for the production of urine"
+},
+{
+"fp": "eb9102b9d73a6e24",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "0341152ded7f3d9d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An earthworm lives on land and gets rid of its nitrogen waste mainly as urea through its nephridia.[br][b]Why the answer is right:[/b][ul][*]Land animals change toxic ammonia into urea, which needs less water to remove.[/ul][b]Why the others are wrong:[/b][ul][*]ammonia: The main waste of animals that live in water.[*]uric acid: The main waste of birds, reptiles and insects.[/ul][b]Answer:[/b] Urea"
+},
+{
+"fp": "0341152ded7f3d9d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "4f7199134068727f",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "4f7199134068727f",
+"field": "question_text",
+"set": true,
+"new": "Excretory products in plants responsible for the colours of flowers are called"
+},
+{
+"fp": "4f7199134068727f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Anthocyanins are pigments stored in the cell sap.[br][b]Why the answer is right:[/b][ul][*]They give flowers and fruits their red, purple and blue colours.[*]They are counted among the waste products of plants.[/ul][b]Why the others are wrong:[/b][ul][*]tannins: They are in bark and leaves and give a bitter taste.[*]alkaloids: For example caffeine and quinine; they are not pigments.[*]resins: Sticky products that seal wounds.[/ul][b]Answer:[/b] Anthocyanins"
+},
+{
+"fp": "4f7199134068727f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c0ba401af5b0f132",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "c0ba401af5b0f132",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a rain forest, plants are arranged in layers (strata) according to the light they get.[br][b]Why the answer is right:[/b][ul][*]Rainfall is high all over the forest, so it is not what separates the plants.[*]What changes from the tree tops down to the forest floor is how much sunlight gets through.[/ul][b]Answer:[/b] Amount of sunlight"
+},
+{
+"fp": "c0ba401af5b0f132",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "ad11394013a35072",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "ad11394013a35072",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Climate and other physical factors decide first what kind of vegetation grows: forest, savanna or desert.[br][b]Why the answer is right:[/b][ul][*]The animals, and with them the rest of the community, then depend on those plants.[/ul][b]Answer:[/b] Types of plants found in the area[br][b]Remember:[/b] Climate → plants → animals."
+},
+{
+"fp": "ad11394013a35072",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9b3c65ae03e4a66a",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "9b3c65ae03e4a66a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] On land, water is the factor in shortest supply, and rainfall decides how much there is.[br][b]Why the answer is right:[/b][ul][*]Rainfall divides Nigeria into rain forest, Guinea savanna, Sudan savanna and Sahel.[*]Soil, humidity and wind all matter less.[/ul][b]Answer:[/b] Rainfall"
+},
+{
+"fp": "9b3c65ae03e4a66a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d576548fc2fb5eb0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Alkaline soils are often heavy and badly drained.[br][b]Why the answer is right:[/b][ul][*]Waterlogging drives the air out of the soil.[*]The roots cannot respire, so the plant grows poorly.[/ul][b]Answer:[/b] Poor drainage"
+},
+{
+"fp": "d576548fc2fb5eb0",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "7864bc85d98d7ef4",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "7864bc85d98d7ef4",
+"field": "option_c",
+"set": true,
+"new": "Breeding of plants"
+},
+{
+"fp": "7864bc85d98d7ef4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rill erosion is caused by running water cutting small channels in the soil, not by wind.[br][b]Why the answer is right:[/b][ul][*]So rill erosion is the one that high wind speed does not promote.[/ul][b]Why the others are wrong:[/b][ul][*]Weathering of parent rock: Wind-blown sand wears rock away.[*]Breeding of plants: Wind carries pollen and seeds.[/ul][b]Answer:[/b] Rill erosion[br][b]Watch out:[/b] Rill and gully erosion are water erosion; sheet erosion can be either."
+},
+{
+"fp": "7864bc85d98d7ef4",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "821ae1e2b120e1dc",
+"field": "question_text",
+"set": true,
+"new": "The diagram above is an illustration of organisms in an air-tight aquarium. The most important factor needed by the organisms is"
+},
+{
+"fp": "821ae1e2b120e1dc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a sealed aquarium nothing new gets in except light.[br][b]Why the answer is right:[/b][ul][*]The plants use light to photosynthesise.[*]Photosynthesis gives the animals oxygen and food, so everything depends on light energy.[/ul][b]Answer:[/b] Light energy"
+},
+{
+"fp": "821ae1e2b120e1dc",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e788cc564de9ae4b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Spirogyra grows as long, unbranched filaments, and its cells divide only to add length.[br][b]Why the answer is right:[/b][ul][*]Measuring the total length of the filaments is therefore a simple and direct way to follow its growth.[/ul][b]Answer:[/b] Total length of the filament"
+},
+{
+"fp": "e788cc564de9ae4b",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "d52b26dfc96f6144",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "d52b26dfc96f6144",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A root grows fastest in the zone of elongation, just behind the tip.[br][b]Why the answer is right:[/b][ul][*]In a root growing downward, this zone is just above the root tip.[*]Cells made at the tip stretch out here and push the tip deeper into the soil.[/ul][b]Answer:[/b] Just above the root tip[br][b]Watch out:[/b] 'Below' the tip of a downward-growing root is outside the root."
+},
+{
+"fp": "d52b26dfc96f6144",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c9dc0531febda348",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "c9dc0531febda348",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cell growth is an increase in the size of a cell.[br][b]Why the answer is right:[/b][ul][*]As a cell grows it makes more cytoplasm, membranes and organelles.[/ul][b]Why the others are wrong:[/b][ul][*]Cell growth occurs by cell division: Division makes more cells, not a bigger cell.[*]Cell growth is a continuous process throughout the life of a cell: A cell stops growing when it matures.[*]Cell growth is solely influenced by external factors: Genes and hormones control it too.[/ul][b]Answer:[/b] Cell growth involves an increase in the number of organelles within a cell"
+},
+{
+"fp": "c9dc0531febda348",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "4557b82f8d8f2d4b",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "4557b82f8d8f2d4b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Haemophilia is the 'bleeder's disease': the blood does not clot properly.[br][b]Why the answer is right:[/b][ul][*]It is caused by a faulty gene for a clotting factor.[*]That gene sits on the X chromosome, which is why haemophilia is sex-linked, but what the mutation affects is the clotting mechanism.[/ul][b]Why the others are wrong:[/b][ul][*]which control the formation of haemoglobin: A haemoglobin fault gives sickle cell anaemia.[/ul][b]Answer:[/b] Which control the mechanism for blood-clotting"
+},
+{
+"fp": "4557b82f8d8f2d4b",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "a2788651ad49d939",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "a2788651ad49d939",
+"field": "question_text",
+"set": true,
+"new": "A mammal with red fur and long ears was crossed with another having white fur and short ears. If the offspring had red fur and short ears, the"
+},
+{
+"fp": "a2788651ad49d939",
+"field": "option_a",
+"set": true,
+"new": "characters are linked"
+},
+{
+"fp": "a2788651ad49d939",
+"field": "option_b",
+"set": true,
+"new": "characters are not linked"
+},
+{
+"fp": "a2788651ad49d939",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Linked characters are passed on together, as they were in the parent.[br][b]Why the answer is right:[/b][ul][*]Each offspring got red fur from one parent and short ears from the other.[*]The two characters were passed on separately, so they behave as characters that are not linked.[/ul][b]Answer:[/b] Characters are not linked"
+},
+{
+"fp": "a2788651ad49d939",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "da73b0d3d22565dc",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "da73b0d3d22565dc",
+"field": "option_b",
+"set": true,
+"new": "after every mitotic division"
+},
+{
+"fp": "da73b0d3d22565dc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In animals, meiosis makes the gametes (sperm and eggs), each with half the chromosome number.[br][b]Why the answer is right:[/b][ul][*]This must happen before fertilisation.[*]When the gametes fuse, the zygote gets back the full number.[/ul][b]Answer:[/b] Before fertilization"
+},
+{
+"fp": "da73b0d3d22565dc",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "b6d7f643f2a10b8a",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "b6d7f643f2a10b8a",
+"field": "question_text",
+"set": true,
+"new": "All the sons of a colour-blind woman will be colour-blind regardless of the state of the father because"
+},
+{
+"fp": "b6d7f643f2a10b8a",
+"field": "option_b",
+"set": true,
+"new": "sons inherit their X chromosome from their mothers"
+},
+{
+"fp": "b6d7f643f2a10b8a",
+"field": "option_c",
+"set": true,
+"new": "the father's sex chromosomes are weaker in sons"
+},
+{
+"fp": "b6d7f643f2a10b8a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Colour blindness is carried on the X chromosome.[br][b]Why the answer is right:[/b][ul][*]A son gets his only X from his mother and a Y from his father.[*]A colour-blind woman has the gene on both her X chromosomes, so every son gets it.[*]With no second X to hide it, the son is colour-blind.[/ul][b]Answer:[/b] Sons inherit their X chromosome from their mothers"
+},
+{
+"fp": "b6d7f643f2a10b8a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "24efaf5b167b1a19",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Phenotype is what an organism looks like: the characters you can see, such as height, colour and shape.[br][b]Why the answer is right:[/b][ul][*]It is set by the genotype working together with the environment.[/ul][b]Why the others are wrong:[/b][ul][*]individual's entire genetical make-up: That is the genotype.[/ul][b]Answer:[/b] Individual's physical appearance"
+},
+{
+"fp": "24efaf5b167b1a19",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "d4420dcfb46e4070",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "d4420dcfb46e4070",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hereditary characters pass from parents to offspring in the gametes.[br][b]Why the answer is right:[/b][ul][*]In meiosis the homologous chromosomes separate.[*]Four daughter cells (gametes) form, each with one chromosome from every pair, so chromosomes carry characters to the next generation.[/ul][b]Why the others are wrong:[/b][ul][*]Dictating the formation of a protein by a gene in a chromosome: That is how a gene works inside a cell, not how it is passed on.[/ul][b]Answer:[/b] Separation of homologous chromosomes into four daughter cells"
+},
+{
+"fp": "d4420dcfb46e4070",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "6edbfd7230b7ddb0",
+"field": "option_b",
+"set": true,
+"new": "Centromere"
+},
+{
+"fp": "6edbfd7230b7ddb0",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "2f31f09a82e23c9d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In humans a female is XX and a male is XY.[br][b]Why the answer is right:[/b][ul][*]A normal male comes from an egg (X) fertilised by a sperm carrying Y, giving XY.[/ul][b]Why the others are wrong:[/b][ul][*]XX: Female.[*]YY: Not possible: an egg always carries an X.[/ul][b]Answer:[/b] XY"
+},
+{
+"fp": "2f31f09a82e23c9d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "da225872bdee1fd0",
+"field": "correct_option",
+"old": "D",
+"new": "E"
+},
+{
+"fp": "da225872bdee1fd0",
+"field": "option_a",
+"set": true,
+"new": "Random reorganisation of chromosomes during gamete formation"
+},
+{
+"fp": "da225872bdee1fd0",
+"field": "option_c",
+"set": true,
+"new": "Formation of chiasmata between chromatids during meiosis"
+},
+{
+"fp": "da225872bdee1fd0",
+"field": "option_d",
+"set": true,
+"new": "Mutation, which gives rise to new combinations of genes"
+},
+{
+"fp": "da225872bdee1fd0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mitosis makes exact copies of chromosomes, so it produces no new combinations.[br][b]Why the answer is right:[/b][ul][*]Offspring differ from their parents because of meiosis (random assortment, and crossing over at chiasmata), multiple alleles and mutation.[*]Mitosis of the zygote is therefore not a reason.[/ul][b]Answer:[/b] Mitosis of the zygote produces new combination of chromosomes"
+},
+{
+"fp": "da225872bdee1fd0",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "a7c62acd86bd32b4",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "a7c62acd86bd32b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In incomplete dominance the heterozygote is in between the two homozygotes.[br][b]Why the answer is right:[/b][ul][*]In sickle cell anaemia the heterozygote (HbAS, sickle cell trait) is in between: some of its red cells can sickle when oxygen is low, but it is mostly healthy.[/ul][b]Why the others are wrong:[/b][ul][*]Haemophilia: Sex-linked recessive.[*]Tongue rolling ability: Simple (complete) dominance.[*]Baldness: Sex-influenced.[/ul][b]Answer:[/b] Sickle cell anaemia"
+},
+{
+"fp": "a7c62acd86bd32b4",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "48086e28ee8968cf",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "48086e28ee8968cf",
+"field": "option_a",
+"set": true,
+"new": "to determine the genotype of an individual whose phenotype is known"
+},
+{
+"fp": "48086e28ee8968cf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A test cross finds the genotype of an individual that shows the dominant character.[br][b]Why the answer is right:[/b][ul][*]The individual is crossed with a homozygous recessive one.[*]If any offspring show the recessive character, the parent is heterozygous; if all show the dominant one, it is homozygous.[/ul][b]Answer:[/b] To determine the genotype of an individual whose phenotype is known[br][b]Remember:[/b] Test cross = unknown dominant × homozygous recessive."
+},
+{
+"fp": "48086e28ee8968cf",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "ffbff3f2cab23018",
+"field": "correct_option",
+"old": "D",
+"new": "E"
+},
+{
+"fp": "ffbff3f2cab23018",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The dog is always the primary (final) host of its tapeworm (Echinococcus).[br][b]Why the answer is right:[/b][ul][*]The adult worm lives in the dog's gut, and the dog never carries the larval stage.[/ul][b]Why the others are wrong:[/b][ul][*]Cow and pig: Secondary hosts of beef and pork tapeworms.[*]Fish: Secondary host of the fish tapeworm.[*]Man: Usually the primary host, but he can be a secondary host (cysticercosis, hydatid cysts).[/ul][b]Answer:[/b] Dog"
+},
+{
+"fp": "ffbff3f2cab23018",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f9c3fcfd0e9272a2",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "f9c3fcfd0e9272a2",
+"field": "option_b",
+"set": true,
+"new": "the multiplication of the malaria sporozoites in the liver"
+},
+{
+"fp": "f9c3fcfd0e9272a2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The fever and chills of malaria come in attacks every 48 to 72 hours.[br][b]Why the answer is right:[/b][ul][*]The attacks happen when many red blood cells burst at the same time.[*]The bursting cells release the parasites' toxins and waste into the blood.[/ul][b]Why the others are wrong:[/b][ul][*]the multiplication of the malaria sporozoites in the liver: The liver stage causes no symptoms.[/ul][b]Answer:[/b] Toxins released into the blood as a result of the destruction of red blood cell"
+},
+{
+"fp": "f9c3fcfd0e9272a2",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "fdaca640e38aa2f1",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "fdaca640e38aa2f1",
+"field": "question_text",
+"set": true,
+"new": "The hosts of the liver fluke are"
+},
+{
+"fp": "fdaca640e38aa2f1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The liver fluke (Fasciola) has two hosts.[br][b]Why the answer is right:[/b][ul][*]The adult lives in the liver of a sheep (or cow), its primary host.[*]Its larvae develop inside a water snail, the secondary host.[/ul][b]Answer:[/b] Sheep and snail"
+},
+{
+"fp": "fdaca640e38aa2f1",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "9ab639a7e37d251c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The ozone layer is in the stratosphere.[br][b]Why the answer is right:[/b][ul][*]The 'ozone hole' is not a real hole: it is an area where the layer has become much thinner, mainly because of CFCs.[*]A thinner layer lets more ultraviolet light reach the Earth.[/ul][b]Answer:[/b] Decrease in thickness of ozone layer in stratosphere"
+},
+{
+"fp": "9ab639a7e37d251c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "49e34d3224ae0e1a",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "49e34d3224ae0e1a",
+"field": "option_b",
+"set": true,
+"new": "Introduction of a natural enemy of a pest to control it"
+},
+{
+"fp": "49e34d3224ae0e1a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Biological control uses one organism to control another, a biological association.[br][b]Why the answer is right:[/b][ul][*]A predator or parasite is released to keep a pest down without chemicals.[/ul][b]Why the others are wrong:[/b][ul][*]Establishment of marine protected areas: Conservation, but not by a biological association.[/ul][b]Answer:[/b] Introduction of a natural enemy of a pest to control it"
+},
+{
+"fp": "49e34d3224ae0e1a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f01f8710397ac836",
+"field": "option_e",
+"set": true,
+"new": "ensure that everybody benefits from the natural resources"
+},
+{
+"fp": "f01f8710397ac836",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Conservation means using natural resources wisely so that they last. It does not mean not using them at all.[br][b]Why the answer is right:[/b][ul][*]Keeping resources for future generations, for science and recreation, and for everyone's benefit are all aims of conservation.[*]Making sure resources are never used is not an aim.[/ul][b]Answer:[/b] Make sure the natural resources are not used"
+},
+{
+"fp": "f01f8710397ac836",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "0306f2146ae5ce2f",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is a renewable natural resource?"
+},
+{
+"fp": "0306f2146ae5ce2f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A renewable resource is replaced naturally as it is used.[br][b]Why the answer is right:[/b][ul][*]Air is constantly renewed by natural cycles: plants put oxygen back and take carbon dioxide out.[/ul][b]Why the others are wrong:[/b][ul][*]Mineral: Non-renewable.[*]Soil: It forms far too slowly to be replaced.[*]Timber: Renewable only if trees are replanted.[/ul][b]Answer:[/b] Air"
+},
+{
+"fp": "0306f2146ae5ce2f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8f141342bf45371c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Measles spreads by droplets when an infected person coughs or sneezes, so no insect is involved.[br][b]Why the answer is right:[/b][ul][*]Each of the other diseases can be spread by an insect.[/ul][b]Why the others are wrong:[/b][ul][*]Malaria: Spread by the female Anopheles mosquito.[*]Trypanosomiasis: Spread by the tsetse fly.[*]Cholera: Houseflies can carry it onto food.[/ul][b]Answer:[/b] Measles"
+},
+{
+"fp": "8f141342bf45371c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a78595e81b96b20e",
+"field": "option_c",
+"set": true,
+"new": "using lead-free petrol in cars"
+},
+{
+"fp": "a78595e81b96b20e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recycling tins, cans and bottles reduces waste and land pollution, not air pollution.[br][b]Why the answer is right:[/b][ul][*]Each of the other methods cuts what goes into the air, or keeps it away from people.[/ul][b]Why the others are wrong:[/b][ul][*]passing waste gases through filters and absorbers: This removes pollutants.[*]using lead-free petrol in cars: This removes lead from exhaust fumes.[*]building tall factory chimneys: This releases smoke high up, away from people.[/ul][b]Answer:[/b] Recycling tins, cans and bottles"
+},
+{
+"fp": "a78595e81b96b20e",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "c968fe73116ce9e7",
+"field": "option_c",
+"set": true,
+"new": "prevent hunters from being cruel to animals"
+},
+{
+"fp": "c968fe73116ce9e7",
+"field": "option_d",
+"set": true,
+"new": "save some species from extinction"
+},
+{
+"fp": "c968fe73116ce9e7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The main aim of wildlife conservation is to stop species from dying out (becoming extinct).[br][b]Why the answer is right:[/b][ul][*]Hunting and loss of habitat are wiping out many species, and once a species is gone it cannot be brought back.[/ul][b]Why the others are wrong:[/b][ul][*]create national parks for recreation: A benefit that follows, not the main reason.[/ul][b]Answer:[/b] Save some species from extinction"
+},
+{
+"fp": "c968fe73116ce9e7",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8027fb6fda4afc9f",
+"field": "option_a",
+"set": true,
+"new": "upper epidermis"
+},
+{
+"fp": "8027fb6fda4afc9f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "81ca5207516d98fc",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a6e4e26161ff86a5",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "493068a8bdb7b895",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "6c7bd1d588b82d00",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "5411986fbbfcb372",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e24743bc85bcef03",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "afbe3d477bf5efa5",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f4f6253801bb9c3b",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "896d0ed1d07493d7",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "1698a3fbf304107f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f5f4efa54788e686",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "475ad943d91261ec",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "61e236734e08aa54",
+"field": "option_a",
+"set": true,
+"new": "has a very thin cuticle"
+},
+{
+"fp": "61e236734e08aa54",
+"field": "option_b",
+"set": true,
+"new": "is the outermost layer of the cortex"
+},
+{
+"fp": "61e236734e08aa54",
+"field": "option_c",
+"set": true,
+"new": "may bear root hairs"
+},
+{
+"fp": "61e236734e08aa54",
+"field": "option_d",
+"set": true,
+"new": "breaks down as the root ages"
+},
+{
+"fp": "61e236734e08aa54",
+"field": "option_e",
+"set": true,
+"new": "is replaced by cork in old roots"
+},
+{
+"fp": "61e236734e08aa54",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The piliferous layer is the outer layer (epidermis) of a young root, the layer that bears root hairs.[br][b]Why the answer is right:[/b][ul][*]It has no cuticle, so that water can pass freely into the root hairs.[*]The statement that it has a thin cuticle is therefore not true.[/ul][b]Why the others are wrong:[/b][ul][*]may bear root hairs: True: 'piliferous' means 'hair-bearing'.[*]breaks down as the root ages: True: cork replaces it in old roots.[/ul][b]Answer:[/b] Has a very thin cuticle"
+},
+{
+"fp": "61e236734e08aa54",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "9600c2afdbb91020",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "9600c2afdbb91020",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bark is everything outside the vascular cambium of a woody stem or root.[br][b]Why the answer is right:[/b][ul][*]It includes the phloem, the cortex and the cork.[/ul][b]Why the others are wrong:[/b][ul][*]Cork-like tissue found only in stems: Roots have bark too, and bark is more than cork.[*]Cork-like tissues of old trees: Again only part of the bark.[/ul][b]Answer:[/b] Tissue outside the vascular cambium"
+},
+{
+"fp": "9600c2afdbb91020",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3e68cb388ed22f96",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a root, the stele (the central vascular cylinder) is enclosed by a single ring of cells, the endodermis.[br][b]Why the answer is right:[/b][ul][*]The endodermis lies between the cortex and the stele, so it directly surrounds the stele.[/ul][b]Why the others are wrong:[/b][ul][*]pericycle: The pericycle is the outermost layer of the stele itself, inside the endodermis.[*]cortex: The cortex lies outside the endodermis.[/ul][b]Answer:[/b] Endodermis"
+},
+{
+"fp": "3e68cb388ed22f96",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "58b667629f94763a",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "58b667629f94763a",
+"field": "option_c",
+"set": true,
+"new": "Intra-fascicular cambium"
+},
+{
+"fp": "58b667629f94763a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a dicot stem the cambium inside each vascular bundle is the intra-fascicular (fascicular) cambium.[br][b]Why the answer is right:[/b][ul][*]The inter-fascicular cambium forms between the bundles, in the medullary rays.[*]So it is not inside a vascular bundle.[/ul][b]Answer:[/b] Inter-fascicular cambium[br][b]Remember:[/b] Intra = inside a bundle; inter = between bundles."
+},
+{
+"fp": "58b667629f94763a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "926b2e60edecf0d4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lumbar vertebrae have large, long transverse processes, which end in branches.[br][b]Why the answer is right:[/b][ul][*]These give a big surface for the strong back muscles that support the abdomen.[/ul][b]Why the others are wrong:[/b][ul][*]cervical: They have a vertebrarterial canal in each transverse process.[*]thoracic: They have short transverse processes with facets for the ribs.[*]sacral: They are fused into the sacrum.[/ul][b]Answer:[/b] Lumbar"
+},
+{
+"fp": "926b2e60edecf0d4",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "fefccf59e1e8092f",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "fefccf59e1e8092f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A tissue is a group of similar cells working together to perform the same function.[br][b]Why the answer is right:[/b][ul][*]Both parts are needed: the cells are similar, and they share one function.[/ul][b]Why the others are wrong:[/b][ul][*]an aggregate of similar cells: It leaves out the shared function.[*]a mixture of different cells types performing the same function: Different types of cell working together form an organ.[/ul][b]Answer:[/b] An aggregate of similar cells performing the same function"
+},
+{
+"fp": "fefccf59e1e8092f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "b7c5cbacb5ed8b8c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The nucleus is the control centre of the cell.[br][b]Why the answer is right:[/b][ul][*]It holds the DNA (on the chromosomes) and sends out the instructions for making proteins and enzymes in the cytoplasm.[/ul][b]Why the others are wrong:[/b][ul][*]Mitochondria: They release energy in respiration.[/ul][b]Answer:[/b] Nucleus"
+},
+{
+"fp": "b7c5cbacb5ed8b8c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "dfbc43459804a9f9",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "dfbc43459804a9f9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a hypotonic solution, water enters a cell by osmosis.[br][b]Why the answer is right:[/b][ul][*]A red blood cell has no cell wall to stop it swelling, so it bursts (haemolysis).[*]A plant cell would only become turgid, because its wall holds it.[/ul][b]Answer:[/b] The cell lacks a wall"
+},
+{
+"fp": "dfbc43459804a9f9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "698b1ea4b52a03fa",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "698b1ea4b52a03fa",
+"field": "question_text",
+"set": true,
+"new": "Which of the following structures are visible in the cell of a plant during mitosis?"
+},
+{
+"fp": "698b1ea4b52a03fa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Plant cells have no centrioles.[br][b]Why the answer is right:[/b][ul][*]Chromosomes, the nuclear membrane (early in prophase) and centromeres can all be seen in a dividing plant cell.[/ul][b]Why the others are wrong:[/b][ul][*]Centrioles, chromatids and nucleolus: Plant cells have no centrioles.[*]Homologous chromosomes, nuclear membrane and spindle fibres: Homologous chromosomes pair up in meiosis, not mitosis.[/ul][b]Answer:[/b] Chromosomes, nuclear membrane and centromere"
+},
+{
+"fp": "698b1ea4b52a03fa",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "30c5734073131c89",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] At the organ level of organisation, different tissues work together as organs.[br][b]Why the answer is right:[/b][ul][*]Ginger is a flowering plant with organs: roots, a rhizome and leaves.[/ul][b]Why the others are wrong:[/b][ul][*]Euglena: A single cell.[*]Spirogyra: A filament of similar cells.[/ul][b]Answer:[/b] Ginger"
+},
+{
+"fp": "30c5734073131c89",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3fcba169100b6a6f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Montane (mountain) vegetation grows on high plateaus and mountains.[br][b]Why the answer is right:[/b][ul][*]The Mambilla Plateau in Taraba State is Nigeria's highest land and carries montane vegetation.[/ul][b]Answer:[/b] Taraba[br][b]Watch out:[/b] The Jos Plateau also has montane features; JAMB's answer is the Mambilla Plateau in Taraba."
+},
+{
+"fp": "3fcba169100b6a6f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e41f7ab6119dd48e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Desert animals avoid the heat of the day.[br][b]Why the answer is right:[/b][ul][*]They come out at night (nocturnal habit).[*]They burrow into the cooler soil.[/ul][b]Why the others are wrong:[/b][ul][*]Possession of many sweat pores: Sweating would waste water, which desert animals must keep.[/ul][b]Answer:[/b] I and II only"
+},
+{
+"fp": "e41f7ab6119dd48e",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "2adb73758256f8dc",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "2adb73758256f8dc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Temperate plants need a cool climate.[br][b]Why the answer is right:[/b][ul][*]High land is cool, so montane forest areas such as the Jos, Mambilla and Obudu plateaus can grow temperate crops such as Irish potato and strawberry.[/ul][b]Answer:[/b] Montane forest"
+},
+{
+"fp": "2adb73758256f8dc",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "7b0889eabcb01465",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "7b0889eabcb01465",
+"field": "question_text",
+"set": true,
+"new": "Which of the following features is characteristic of aquatic plants?"
+},
+{
+"fp": "7b0889eabcb01465",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Many submerged water plants have finely divided leaves.[br][b]Why the answer is right:[/b][ul][*]Thin, divided leaves are not torn by moving water.[*]They also give a large surface for taking in gases and light from the water.[/ul][b]Why the others are wrong:[/b][ul][*]heavily lignified tissue: Water supports the plant, so little woody tissue is needed.[*]succulent stem: A feature of desert plants, which store water.[/ul][b]Answer:[/b] Finely divided leaves"
+},
+{
+"fp": "7b0889eabcb01465",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "52b15c1297ba25c6",
+"field": "question_text",
+"set": true,
+"new": "The mode of nutrition of sundew and bladderwort can be described as"
+},
+{
+"fp": "52b15c1297ba25c6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sundew and bladderwort are insect-eating plants.[br][b]Why the answer is right:[/b][ul][*]They trap insects and digest them, which is holozoic feeding, to get extra nitrogen.[*]They still make most of their food by photosynthesis.[/ul][b]Answer:[/b] Holozoic"
+},
+{
+"fp": "52b15c1297ba25c6",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ccaf88fead838d40",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "ccaf88fead838d40",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A fern takes in water and mineral salts through its adventitious roots, which grow from the rhizome.[br][b]Why the answer is right:[/b][ul][*]The rhizome is an underground stem that stores food and bears the roots; it does not absorb nutrients.[/ul][b]Why the others are wrong:[/b][ul][*]rhizoid: Rhizoids absorb in mosses and liverworts, and in the fern prothallus, not in the fern plant itself.[*]hyphae: Hyphae belong to fungi.[/ul][b]Answer:[/b] Roots"
+},
+{
+"fp": "ccaf88fead838d40",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "1d864f8479f73390",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "1d864f8479f73390",
+"field": "question_text",
+"set": true,
+"new": "A few drops of Fehling's solution were added to juice extracted from fresh maize grain and boiled. A red precipitate was formed, indicating the presence of"
+},
+{
+"fp": "1d864f8479f73390",
+"field": "option_c",
+"set": true,
+"new": "reducing sugar"
+},
+{
+"fp": "1d864f8479f73390",
+"field": "option_e",
+"set": true,
+"new": "fat"
+},
+{
+"fp": "1d864f8479f73390",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fehling's solution (like Benedict's) tests for reducing sugars such as glucose.[br][b]Why the answer is right:[/b][ul][*]When it is boiled with a reducing sugar, the blue solution gives a brick-red precipitate.[*]Fresh maize grain is sweet with reducing sugar.[/ul][b]Why the others are wrong:[/b][ul][*]starch: Tested with iodine (blue-black).[*]protein: Tested with Millon's reagent or the biuret test.[/ul][b]Answer:[/b] Reducing sugar[br][b]Watch out:[/b] A non-reducing sugar gives no red precipitate until it is first boiled with dilute acid."
+},
+{
+"fp": "1d864f8479f73390",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "92f3f43904a2884c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Potassium is needed for healthy growth and for chlorophyll to work properly.[br][b]Why the answer is right:[/b][ul][*]When it is lacking, plants grow poorly and their leaves become discoloured, yellow then brown at the edges and tips.[/ul][b]Answer:[/b] Potassium"
+},
+{
+"fp": "92f3f43904a2884c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "0fd16a2de74831a4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Phosphorus is a major part of bones and teeth and of ATP and nucleic acids.[br][b]Why the answer is right:[/b][ul][*]It takes part in many chemical reactions in the body, including the energy reactions of food metabolism.[*]It is not mainly what keeps the acid-base balance; that is done by the kidneys, the lungs and the bicarbonate buffer.[/ul][b]Answer:[/b] Helps to regulate the acid-base balance of the body"
+},
+{
+"fp": "0fd16a2de74831a4",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3601cc838ca2da09",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "3601cc838ca2da09",
+"field": "option_d",
+"set": true,
+"new": "formation of red blood cells"
+},
+{
+"fp": "3601cc838ca2da09",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Vitamin E is the 'anti-sterility' vitamin.[br][b]Why the answer is right:[/b][ul][*]A lack of it causes sterility in animals, so it is concerned with reproduction.[/ul][b]Why the others are wrong:[/b][ul][*]bone formation: Vitamin D.[*]formation of red blood cells: Vitamin B12 and folic acid.[/ul][b]Answer:[/b] Reproduction"
+},
+{
+"fp": "3601cc838ca2da09",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "ec25b087481a37a6",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "ec25b087481a37a6",
+"field": "question_text",
+"set": true,
+"new": "Study the following deficiency symptoms in animals: I. loss of appetite and weight; II. delayed healing of wounds; III. rickets; IV. sterility; V. failure of blood to clot; VI. night blindness. Which combination of foods would correct deficiency II?"
+},
+{
+"fp": "ec25b087481a37a6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Delayed healing of wounds is a sign of vitamin C deficiency (scurvy).[br][b]Why the answer is right:[/b][ul][*]Tomatoes, oranges and mangoes are rich in vitamin C.[/ul][b]Why the others are wrong:[/b][ul][*]Red palm oil, carrot and egg yolk: Rich in vitamin A, which corrects night blindness.[*]Yeast, liver and rice: Rich in vitamin B.[/ul][b]Answer:[/b] Tomatoes, oranges and mangoes"
+},
+{
+"fp": "ec25b087481a37a6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "452d5ad780780be9",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "452d5ad780780be9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Glucose dissolves in cell sap; starch does not.[br][b]Why the answer is right:[/b][ul][*]Large amounts of glucose would make the cell sap very concentrated and upset osmosis in the leaf.[*]Turning it into insoluble starch stores the food without changing the water balance.[/ul][b]Answer:[/b] Prevents osmotic problems"
+},
+{
+"fp": "452d5ad780780be9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "d52668f9839d9982",
+"field": "option_a",
+"set": true,
+"new": "food for plants and animals"
+},
+{
+"fp": "d52668f9839d9982",
+"field": "option_b",
+"set": true,
+"new": "water for plants"
+},
+{
+"fp": "d52668f9839d9982",
+"field": "option_c",
+"set": true,
+"new": "water for animals"
+},
+{
+"fp": "d52668f9839d9982",
+"field": "option_d",
+"set": true,
+"new": "food for plants only"
+},
+{
+"fp": "d52668f9839d9982",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Green plants are producers: they make food by photosynthesis.[br][b]Why the answer is right:[/b][ul][*]Animals cannot make their own food, so they get it by eating plants or other animals that ate plants.[*]Plants therefore make food for both plants and animals.[/ul][b]Answer:[/b] Food for plants and animals"
+},
+{
+"fp": "d52668f9839d9982",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "12c56e63e77cb736",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "12c56e63e77cb736",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nitrogen is needed to make proteins and chlorophyll.[br][b]Why the answer is right:[/b][ul][*]Without it, plants are stunted and their leaves are small and yellow (chlorosis), starting with the older leaves.[/ul][b]Why the others are wrong:[/b][ul][*]iron: Iron deficiency yellows the young leaves, but it does not stunt the plant this way.[/ul][b]Answer:[/b] Nitrogen"
+},
+{
+"fp": "12c56e63e77cb736",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "3e93084aab3de37e",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "0a2441b546e9a660",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "c47e42cbc3069d30",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "1a319dc8dbcc7568",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "19c752973559a4ad",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a16786bbef767688",
+"field": "option_b",
+"set": true,
+"new": "parietal"
+},
+{
+"fp": "a16786bbef767688",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "1e47dac3019cc383",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "257eabc9f9302e06",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "45f54c0c64669c19",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "5578d454a6f9799d",
+"field": "option_d",
+"set": true,
+"new": "IV"
+},
+{
+"fp": "5578d454a6f9799d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "931d5f6d4f7d4855",
+"field": "option_b",
+"set": true,
+"new": "Inferior"
+},
+{
+"fp": "931d5f6d4f7d4855",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a64eac936f425cbc",
+"field": "question_text",
+"set": true,
+"new": "The diagram above shows the sequence of events in early cell division. Study the diagram and answer the question. In which of the following cells is this division likely to take place?"
+},
+{
+"fp": "a64eac936f425cbc",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "6fc3109b3c2e0889",
+"field": "option_b",
+"set": true,
+"new": "bulbils"
+},
+{
+"fp": "6fc3109b3c2e0889",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Elephant grass spreads by stems that grow along the ground and root at their nodes.[br][b]Why the answer is right:[/b][ul][*]Farmers plant pieces of these stems to grow new plants.[/ul][b]Why the others are wrong:[/b][ul][*]corms: Found in cocoyam.[*]suckers: Found in banana and plantain.[*]bulbils: Found in sisal and some yams.[/ul][b]Answer:[/b] Stolons"
+},
+{
+"fp": "6fc3109b3c2e0889",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f1ad444fccb51a72",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "f1ad444fccb51a72",
+"field": "question_text",
+"set": true,
+"new": "Which part of the reproductive system in mammals secretes part of the seminal fluid, which raises the pH of the fluid in the female reproductive system?"
+},
+{
+"fp": "f1ad444fccb51a72",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The prostate gland adds an alkaline fluid to the semen.[br][b]Why the answer is right:[/b][ul][*]This fluid neutralises the acid in the vagina, so that the sperm survive and stay active.[/ul][b]Why the others are wrong:[/b][ul][*]Vas deferens: A tube that carries sperm; it does not secrete the fluid.[*]Cowper's gland: It makes a small amount of lubricating mucus.[/ul][b]Answer:[/b] Prostate gland"
+},
+{
+"fp": "f1ad444fccb51a72",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "1044022c3922c93c",
+"field": "correct_option",
+"old": "A",
+"new": "E"
+},
+{
+"fp": "1044022c3922c93c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The chorion is the outer membrane of the embryo.[br][b]Why the answer is right:[/b][ul][*]It grows finger-like villi that make contact with, and push into, the uterine wall.[*]Together with the uterine wall, the chorion forms the placenta.[/ul][b]Why the others are wrong:[/b][ul][*]umbilical cord: It joins the embryo to the placenta, not to the uterine wall.[*]amnion: It encloses the embryo in amniotic fluid.[/ul][b]Answer:[/b] Chorion"
+},
+{
+"fp": "1044022c3922c93c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "0e563f9d55edc87f",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "0e563f9d55edc87f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Endosperm is triploid (3n): it forms from two polar nuclei and one male nucleus.[br][b]Why the answer is right:[/b][ul][*]So \\(3n = 36\\), which gives \\(n = 12\\).[*]Any ordinary (body) cell of the plant, including a hybrid of two varieties, is diploid: \\(2n = 24\\).[/ul][b]Answer:[/b] 24[br][b]Watch out:[/b] Endosperm is 3n, not 2n: divide by 3 first."
+},
+{
+"fp": "0e563f9d55edc87f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "202cffa1602c461d",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "202cffa1602c461d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Food, oxygen and antibodies pass from the mother to the foetus, while waste such as carbon dioxide passes the other way.[br][b]Why the answer is right:[/b][ul][*]Carbon dioxide goes from the foetus's blood into the mother's blood, not from the mother to the foetus.[/ul][b]Why the others are wrong:[/b][ul][*]viruses: Some viruses (such as HIV and rubella) can cross the placenta.[/ul][b]Answer:[/b] Carbon dioxide[br][b]Watch out:[/b] Read the direction: the question asks about the mother's blood into the foetus's."
+},
+{
+"fp": "202cffa1602c461d",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "48a1a780b2946f09",
+"field": "correct_option",
+"old": "A",
+"new": "E"
+},
+{
+"fp": "48a1a780b2946f09",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Respiration releases energy from food for the cell's work.[br][b]Why the answer is right:[/b][ul][*]Plants do not use body heat the way warm-blooded animals do.[*]The heat released by respiration in plants is lost, so it is a waste form of energy.[/ul][b]Answer:[/b] A waste form of energy"
+},
+{
+"fp": "48a1a780b2946f09",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "33581ece5346a7b5",
+"field": "question_text",
+"set": true,
+"new": "The lungs of the lungfish are an adaptation for respiration"
+},
+{
+"fp": "33581ece5346a7b5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The lungfish lives in swamps that dry up in the dry season.[br][b]Why the answer is right:[/b][ul][*]It burrows into the mud and breathes air with its lungs, so the lungs help the gills when it is out of water.[/ul][b]Answer:[/b] To complement gills while on land"
+},
+{
+"fp": "33581ece5346a7b5",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e0c179cd5581467e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Glycolysis makes 4 ATP molecules for each glucose molecule, but uses 2 ATP to start.[br][b]Why the answer is right:[/b][ul][*]The total (gross) made is 4 molecules.[*]The net gain is 2 molecules.[/ul][b]Answer:[/b] 4 molecules[br][b]Watch out:[/b] 'Total' means 4; 'net' means 2."
+},
+{
+"fp": "e0c179cd5581467e",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a8f682bc3ce365e3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fermentation of glucose by yeast gives alcohol (ethanol), carbon dioxide and energy.[br][b]Why the answer is right:[/b][ul][*]Lactic acid is made by anaerobic respiration in muscles (and by some bacteria), not by this fermentation.[/ul][b]Answer:[/b] Lactic acid"
+},
+{
+"fp": "a8f682bc3ce365e3",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "bcc8f528211449bb",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "bcc8f528211449bb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Heating to a constant weight drives off water. Heating red hot burns off the humus (organic matter).[br][b]Why the answer is right:[/b][ul][*]Dry soil: \\(24\\ \\text{g}\\).[*]Humus burnt off: \\(24 - 18 = 6\\ \\text{g}\\).[*]Percentage of humus in the dry soil: \\(\\frac{6}{24} \\times 100 = 25\\%\\).[/ul][b]Answer:[/b] 25.0[br][b]Watch out:[/b] Use the dry weight (24 g), not the wet weight (28 g), as the base."
+},
+{
+"fp": "bcc8f528211449bb",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "8c16f3717bbb2b3f",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "8c16f3717bbb2b3f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Irrigation water carries dissolved salts.[br][b]Why the answer is right:[/b][ul][*]When the water evaporates in a hot climate, the salts stay in the soil and build up year after year (salinisation).[*]The salty soil becomes unproductive.[/ul][b]Answer:[/b] Increase in salinity"
+},
+{
+"fp": "8c16f3717bbb2b3f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "37062c2a60fc008d",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "37062c2a60fc008d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lime makes the tiny clay particles clump together into crumbs (flocculation).[br][b]Why the answer is right:[/b][ul][*]Bigger crumbs leave bigger pore spaces.[*]Water drains away better, so the clay does not get waterlogged.[/ul][b]Answer:[/b] Prevent water logging"
+},
+{
+"fp": "37062c2a60fc008d",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "264449193a12ada5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clay soil holds too much water and has little air.[br][b]Why the answer is right:[/b][ul][*]It is sticky when wet and hard when dry, so roots struggle to grow, and only scanty vegetation survives.[/ul][b]Answer:[/b] Supports scanty vegetation"
+},
+{
+"fp": "264449193a12ada5",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "5d46c4f52c8e84a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Loam is a mixture of sand, silt and clay, rich in humus.[br][b]Why the answer is right:[/b][ul][*]Its pore spaces are neither too big nor too small, so its porosity is moderate: it drains well and also holds water.[/ul][b]Answer:[/b] High humus and moderate porosity"
+},
+{
+"fp": "5d46c4f52c8e84a1",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8ebb1b31bad3b39e",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "8ebb1b31bad3b39e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An oven at about 100 °C only evaporates water.[br][b]Why the answer is right:[/b][ul][*]Drying to a constant weight removes all the water.[*]Organic matter is burnt off only when the soil is heated red hot.[/ul][b]Answer:[/b] Water only"
+},
+{
+"fp": "8ebb1b31bad3b39e",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "b65d1f1f47dfd5f4",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "b65d1f1f47dfd5f4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Loam has the balance crops need.[br][b]Why the answer is right:[/b][ul][*]It is porous enough for air and drainage.[*]It holds enough water for the roots.[/ul][b]Why the others are wrong:[/b][ul][*]it has a high percentage of clay which prevents leaching: Loam is not mainly clay.[*]it has high humus content: True, but the humus is part of why it has good porosity and water retention; the full reason is the balance.[/ul][b]Answer:[/b] It is porous and has good water retention capacity"
+},
+{
+"fp": "b65d1f1f47dfd5f4",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "8b9ebb8908f4f788",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8fb22859b012a125",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "afef6de966c215da",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "2e407f84fe52d72c",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f8345f280aaa9c8d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "9c014a3cd65a24e9",
+"field": "correct_option",
+"old": "C",
+"new": "E"
+},
+{
+"fp": "9c014a3cd65a24e9",
+"field": "question_text",
+"set": true,
+"new": "Insects show considerable powers of water conservation. This is due to the fact that"
+},
+{
+"fp": "9c014a3cd65a24e9",
+"field": "option_e",
+"set": true,
+"new": "the cuticle is covered with wax"
+},
+{
+"fp": "9c014a3cd65a24e9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An insect's cuticle has a thin layer of wax on its outside.[br][b]Why the answer is right:[/b][ul][*]The wax is waterproof, so very little water evaporates through the body surface.[/ul][b]Why the others are wrong:[/b][ul][*]Chitin is impermeable to water: Chitin alone lets water through; the wax layer does the waterproofing.[*]Nitrogenous waste is eliminated as urea: Insects excrete uric acid, which saves water.[/ul][b]Answer:[/b] The cuticle is covered with wax"
+},
+{
+"fp": "9c014a3cd65a24e9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "8d7e3a03f936b0fc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A feather's vane is made of barbs, and each barb carries tiny barbules.[br][b]Why the answer is right:[/b][ul][*]Hooks on the barbules of one barb catch onto the ridges of the barbules of the next barb.[*]This zips the vane into a smooth, firm surface for flight.[/ul][b]Answer:[/b] Barbules"
+},
+{
+"fp": "8d7e3a03f936b0fc",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "40ec9f6a80d60aed",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pedipalps are the pair of appendages beside a spider's mouth.[br][b]Why the answer is right:[/b][ul][*]They are used to grasp and hold prey while it is eaten.[*]In males they are also used to pass sperm.[/ul][b]Answer:[/b] Grasping"
+},
+{
+"fp": "40ec9f6a80d60aed",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "2d7c83ffb3eb9d39",
+"field": "option_a",
+"set": true,
+"new": "mark its territory"
+},
+{
+"fp": "2d7c83ffb3eb9d39",
+"field": "option_b",
+"set": true,
+"new": "camouflage in the environment"
+},
+{
+"fp": "2d7c83ffb3eb9d39",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bright colours on a male lizard are a courtship signal.[br][b]Why the answer is right:[/b][ul][*]The red head shows females that he is a fit, mature male, so it helps him to win a mate.[/ul][b]Answer:[/b] Secure its mate"
+},
+{
+"fp": "2d7c83ffb3eb9d39",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "c7b83ec42460196a",
+"field": "question_text",
+"set": true,
+"new": "The least adaptive feature for arboreal life is the"
+},
+{
+"fp": "c7b83ec42460196a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Arboreal animals live in trees, and their special features help them climb, grip and hide.[br][b]Why the answer is right:[/b][ul][*]Claws grip the bark, a long tail helps balance and grasp, and coat colour hides them among leaves.[*]Most land vertebrates have four limbs, so four limbs are not a special adaptation for tree life.[/ul][b]Answer:[/b] Possession of four limbs"
+},
+{
+"fp": "c7b83ec42460196a",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "240fe06d8d8f14b4",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "240fe06d8d8f14b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The most complex social organisation is found in the social insects: termites, ants, bees and wasps.[br][b]Why the answer is right:[/b][ul][*]They live in colonies with castes (queen, workers, soldiers), each doing a fixed job.[/ul][b]Answer:[/b] Insects"
+},
+{
+"fp": "240fe06d8d8f14b4",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "eaf10b36029e2489",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "eaf10b36029e2489",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Feathers are mainly for flight and for keeping the body warm (insulation).[br][b]Why the answer is right:[/b][ul][*]Each of the other features helps to save water.[/ul][b]Why the others are wrong:[/b][ul][*]Succulent stems: They store water.[*]Spines in plants: Leaves reduced to spines lose less water.[*]Scales in animals: They cut water loss through the skin, as in reptiles.[/ul][b]Answer:[/b] Feathers in birds"
+},
+{
+"fp": "eaf10b36029e2489",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e8bbc6303aed2647",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A male lizard lowers its gular (throat) fold to display it.[br][b]Why the answer is right:[/b][ul][*]The display attracts females during courtship.[/ul][b]Answer:[/b] Attract mates"
+},
+{
+"fp": "e8bbc6303aed2647",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e0224521910cc2d4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The dorsal fin stands up from the back like a keel.[br][b]Why the answer is right:[/b][ul][*]It keeps the fish upright and stops it rolling, so it is used mainly for balance.[/ul][b]Why the others are wrong:[/b][ul][*]the caudal fin: It drives the fish forward and steers.[*]the pectoral fin: It is for steering, braking and moving up and down.[/ul][b]Answer:[/b] The dorsal fin"
+},
+{
+"fp": "e0224521910cc2d4",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "139cbba9cb30ee40",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Eye spots on a moth's wings look like the eyes of a large animal.[br][b]Why the answer is right:[/b][ul][*]When the moth flashes them, a predator mistakes it for something dangerous and backs off.[*]Copying the look of another animal is mimicry.[/ul][b]Answer:[/b] Mimicry"
+},
+{
+"fp": "139cbba9cb30ee40",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "988f3b789f14721c",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "988f3b789f14721c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] During nuptial swarming, birds, lizards and frogs eat huge numbers of termites.[br][b]Why the answer is right:[/b][ul][*]Releasing very large numbers means enough survive to pair up and start new colonies.[*]This keeps the species going despite heavy predation.[/ul][b]Answer:[/b] Ensure their perpetuation despite predatory pressure"
+},
+{
+"fp": "988f3b789f14721c",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "bb7546500f216224",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The pelican has a long beak with fine saw-like (serrated) edges and a throat pouch.[br][b]Why the answer is right:[/b][ul][*]The edges grip slippery fish, and the pouch scoops them out of the water.[/ul][b]Answer:[/b] Pelican"
+},
+{
+"fp": "bb7546500f216224",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e5359cc2d9f419e4",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "e5359cc2d9f419e4",
+"field": "option_a",
+"set": true,
+"new": "A butterfly which has red colouration on the wing"
+},
+{
+"fp": "e5359cc2d9f419e4",
+"field": "option_e",
+"set": true,
+"new": "A flower whose petals and sepals are of the same colour"
+},
+{
+"fp": "e5359cc2d9f419e4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Camouflage is colouring that matches the background, so the organism is hard to see.[br][b]Why the answer is right:[/b][ul][*]A green snake in green grass blends in with its surroundings.[/ul][b]Why the others are wrong:[/b][ul][*]Certain tree frogs with bright colour patterns: Bright colours are a warning, the opposite of hiding.[*]zebra with vertical stripes on the body: That is disruptive colouration, which breaks up the outline.[/ul][b]Answer:[/b] A green snake in a green grass"
+},
+{
+"fp": "e5359cc2d9f419e4",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "06b0d83eee2a6a7f",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "06b0d83eee2a6a7f",
+"field": "question_text",
+"set": true,
+"new": "The concave shape of a bird's wing during flight ensures that the greater air pressure under the wings will"
+},
+{
+"fp": "06b0d83eee2a6a7f",
+"field": "option_c",
+"set": true,
+"new": "enable the pectoral muscles to contract easily"
+},
+{
+"fp": "06b0d83eee2a6a7f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The curved wing makes air pressure higher underneath than on top.[br][b]Why the answer is right:[/b][ul][*]The pressure difference pushes the wing upward (lift).[*]Lift keeps the bird in the air.[/ul][b]Answer:[/b] Lift the bird so that it can remain airborne"
+},
+{
+"fp": "06b0d83eee2a6a7f",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "2c05d28059319d76",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "2c05d28059319d76",
+"field": "option_d",
+"set": true,
+"new": "resist bush fires"
+},
+{
+"fp": "2c05d28059319d76",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bush fires sweep through the savanna in the dry season every year.[br][b]Why the answer is right:[/b][ul][*]Thick, corky bark protects the living tissues inside the trunk from the heat, so the trees survive the fires.[/ul][b]Answer:[/b] Resist bush fires"
+},
+{
+"fp": "2c05d28059319d76",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "b5a39ba9abc5506a",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "b5a39ba9abc5506a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Stomata open when the guard cells become turgid.[br][b]Why the answer is right:[/b][ul][*]When sugar builds up in the guard cells, their sap becomes more concentrated.[*]Water enters them by osmosis, they swell and curve apart, and the pore opens.[/ul][b]Answer:[/b] An increase in the sugar content of guard cells"
+},
+{
+"fp": "b5a39ba9abc5506a",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "4cc345a401725194",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The skeleton gives support, protection, movement and blood cell production, and the ribs help in breathing.[br][b]Why the answer is right:[/b][ul][*]Transport of materials is done by the blood and the circulatory system, not by the skeleton.[/ul][b]Answer:[/b] Transportation"
+},
+{
+"fp": "4cc345a401725194",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "191ca37a5c04fd85",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "191ca37a5c04fd85",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A pseudopodium is a 'false foot' that Amoeba pushes out to move and to feed.[br][b]Why the answer is right:[/b][ul][*]It does not support the body, so it is the non-supporting structure.[/ul][b]Why the others are wrong:[/b][ul][*]Pellicle, chitin and bone: All three support or protect the body.[/ul][b]Answer:[/b] Cartilage, bone and pseudopodia"
+},
+{
+"fp": "191ca37a5c04fd85",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "57c726da3e0cf99d",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "98c1146bc58f7514",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "bb1185091f166056",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "1fc0743f656930ae",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "069366f4c11c96b1",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "622814204636944f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "e43bfadef980aae9",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ccebec3ace034829",
+"field": "question_text",
+"set": true,
+"new": "Which of the following effects would desertification have on the ecological balance represented in the diagram above? The calorific value of the energy"
+},
+{
+"fp": "ccebec3ace034829",
+"field": "option_a",
+"set": true,
+"new": "\\(10 \\times 10^{4}\\) kcal obtained from the sun would decrease"
+},
+{
+"fp": "ccebec3ace034829",
+"field": "option_b",
+"set": true,
+"new": "\\(10 \\times 10^{4}\\) kcal obtained from the sun would increase"
+},
+{
+"fp": "ccebec3ace034829",
+"field": "option_c",
+"set": true,
+"new": "\\(6 \\times 10^{4}\\) kcal obtained at level I would increase"
+},
+{
+"fp": "ccebec3ace034829",
+"field": "option_d",
+"set": true,
+"new": "\\(1 \\times 10^{4}\\) kcal obtained at level V would increase"
+},
+{
+"fp": "ccebec3ace034829",
+"field": "option_e",
+"set": true,
+"new": "\\(3.5 \\times 10^{4}\\) kcal obtained at level II would increase"
+},
+{
+"fp": "ccebec3ace034829",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f09108bcff0ad7a5",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "f09108bcff0ad7a5",
+"field": "question_text",
+"set": true,
+"new": "The carbon(IV) oxide content of the atmosphere is least affected by"
+},
+{
+"fp": "f09108bcff0ad7a5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Respiration and photosynthesis are balanced in nature.[br][b]Why the answer is right:[/b][ul][*]The carbon dioxide that plants and animals breathe out is taken back in by photosynthesis, so the overall level hardly changes.[/ul][b]Why the others are wrong:[/b][ul][*]burning of fossil fuels: This adds carbon that was locked away for millions of years.[*]cutting down and clearing of forests: This removes the plants that take carbon dioxide in.[/ul][b]Answer:[/b] Plant and animal respiration"
+},
+{
+"fp": "f09108bcff0ad7a5",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "4421b2a1b18d1409",
+"field": "question_text",
+"set": true,
+"new": "The feeding relationship among a set of members of a community is referred to as"
+},
+{
+"fp": "4421b2a1b18d1409",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A food chain shows who eats whom in a single line, from a producer through the consumers.[br][b]Why the answer is right:[/b][ul][*]The question describes one set of feeding relationships, which is a food chain.[/ul][b]Why the others are wrong:[/b][ul][*]a food web: Many food chains linked together.[*]pyramid of number: It shows the numbers at each level, not the feeding links.[/ul][b]Answer:[/b] A food chain"
+},
+{
+"fp": "4421b2a1b18d1409",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "6084f6de09a152b9",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "6084f6de09a152b9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Condensation is water vapour turning into liquid water, a purely physical change.[br][b]Why the answer is right:[/b][ul][*]It happens without any living thing, so no interaction between the biotic and abiotic parts is involved.[/ul][b]Why the others are wrong:[/b][ul][*]Photosynthesis: Plants use light, water and carbon dioxide.[*]Decomposition: Microbes break down dead matter and release minerals into the soil.[/ul][b]Answer:[/b] Condensation"
+},
+{
+"fp": "6084f6de09a152b9",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "b5836d649d8deee2",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "b5836d649d8deee2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Not all the energy at one trophic level reaches the next.[br][b]Why the answer is right:[/b][ul][*]Some parts of organisms (bones, roots, bark, faeces) are not eaten or digested.[*]Much energy is also lost as heat in respiration, so only about 10% is passed on.[/ul][b]Answer:[/b] Parts of the organisms remain unutilised at each trophic level"
+},
+{
+"fp": "b5836d649d8deee2",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "976a8db4a7a72f63",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "976a8db4a7a72f63",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A food web is many food chains joined together.[br][b]Why the answer is right:[/b][ul][*]It becomes complex because one animal often eats, or is eaten by, several kinds of organisms, so it appears in several food chains.[/ul][b]Answer:[/b] Some animals form part of several food chains"
+},
+{
+"fp": "976a8db4a7a72f63",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "c324f062cf9cbdcb",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "c324f062cf9cbdcb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Succession in a new pond starts with tiny, simple organisms and ends with land plants.[br][b]Why the answer is right:[/b][ul][*]Free-floating microscopic Euglena comes first, then filamentous algae such as Spirogyra.[*]Rooted floating plants such as water lily follow.[*]As the pond fills with silt, grass takes over.[/ul][b]Answer:[/b] Euglena → Spirogyra → water lily → grass"
+},
+{
+"fp": "c324f062cf9cbdcb",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "60a7dca9047c1b59",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Carrying capacity is the largest population a habitat can support.[br][b]Why the answer is right:[/b][ul][*]When it is reached, births equal deaths, so the population stops growing and remains steady.[/ul][b]Answer:[/b] Remain steady"
+},
+{
+"fp": "60a7dca9047c1b59",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ab873524e13756d0",
+"field": "option_c",
+"set": true,
+"new": "Population size"
+},
+{
+"fp": "ab873524e13756d0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Frequency is how often a species occurs in sample areas (such as quadrats) of a habitat.[br][b]Why the answer is right:[/b][ul][*]The number of times an organism occurs within given areas of a habitat is its frequency.[/ul][b]Why the others are wrong:[/b][ul][*]Population density: The number of individuals per unit area.[/ul][b]Answer:[/b] Population frequency"
+},
+{
+"fp": "ab873524e13756d0",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3c5242253af0b8c2",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "3c5242253af0b8c2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An adaptation is an inherited feature that helps an organism survive and reproduce in its environment.[br][b]Why the answer is right:[/b][ul][*]It is passed on from parents and spreads through natural selection.[/ul][b]Why the others are wrong:[/b][ul][*]acquire new characteristics during their lifetime: Features gained in a lifetime are not inherited.[/ul][b]Answer:[/b] Adaptation is the inherited trait that increases an organism's chances of survival and reproduction in its environment"
+},
+{
+"fp": "3c5242253af0b8c2",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "bd697fc1d293899f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under competition, individuals with better-suited features survive and reproduce more.[br][b]Why the answer is right:[/b][ul][*]Over time they replace the others, which is natural selection.[/ul][b]Answer:[/b] Natural selection"
+},
+{
+"fp": "bd697fc1d293899f",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "27ebdcc4b2b8984b",
+"field": "option_c",
+"set": true,
+"new": "climax community has the greatest number of species"
+},
+{
+"fp": "27ebdcc4b2b8984b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Species diversity is highest in the middle stages of succession.[br][b]Why the answer is right:[/b][ul][*]At the climax, a few dominant species take over and some others are lost.[*]So it is not true that the climax community has the greatest number of species.[/ul][b]Answer:[/b] Climax community has the greatest number of species"
+},
+{
+"fp": "27ebdcc4b2b8984b",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "ca913040f5811095",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Predators keep a population in check by eating some of its members.[br][b]Why the answer is right:[/b][ul][*]With no predators, the population keeps growing until it is overcrowded.[/ul][b]Why the others are wrong:[/b][ul][*]Emigration: It reduces the population.[*]Food shortage: It limits the population.[/ul][b]Answer:[/b] Absence of predators"
+},
+{
+"fp": "ca913040f5811095",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "7226b1e271bd72bc",
+"field": "option_a",
+"set": true,
+"new": "shade the eggs from the direct rays of the sun"
+},
+{
+"fp": "7226b1e271bd72bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Laying eggs on the underside of a leaf hides and shelters them.[br][b]Why the answer is right:[/b][ul][*]The leaf shades the eggs from the sun, keeps them out of sight of predators and keeps off the rain.[*]Camouflage means the eggs' colour matches their background, which laying under the leaf does not provide.[/ul][b]Answer:[/b] Camouflage the eggs"
+},
+{
+"fp": "7226b1e271bd72bc",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "d7bd121dc1ea1de6",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "d7bd121dc1ea1de6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Carrying capacity is the largest number of individuals an environment can support over a long period.[br][b]Why the answer is right:[/b][ul][*]It is set by limited food, water, space and shelter.[/ul][b]Answer:[/b] Carrying capacity"
+},
+{
+"fp": "d7bd121dc1ea1de6",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "525dd8a15914859d",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "525dd8a15914859d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Darwin noticed that the Galapagos finches had differently shaped beaks.[br][b]Why the answer is right:[/b][ul][*]Each beak shape suited a different food.[*]Comparing their structure (anatomy) led him to his theory.[/ul][b]Answer:[/b] Comparative anatomy"
+},
+{
+"fp": "525dd8a15914859d",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "cd543b575bc3594d",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "cd543b575bc3594d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Industrial melanism and insecticide resistance have both been seen happening in recent times.[br][b]Why the answer is right:[/b][ul][*]Longer necks in giraffes were never observed. The idea came from Lamarck's theory, as an example of something that happened long ago.[/ul][b]Why the others are wrong:[/b][ul][*]Selective breeding in cattle: This is artificial selection, which is also not natural selection, but it is directly observed.[/ul][b]Answer:[/b] Development of long necks in giraffes"
+},
+{
+"fp": "cd543b575bc3594d",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "baef864133f5aa00",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "baef864133f5aa00",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Natural selection can only act where individuals differ.[br][b]Why the answer is right:[/b][ul][*]Variation means some individuals are better suited to their environment.[*]These survive and pass on their features, so natural selection is a consequence of variation.[/ul][b]Answer:[/b] Variation in organisms"
+},
+{
+"fp": "baef864133f5aa00",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "a25933aeec1732d1",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "a25933aeec1732d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Most veins carry blood from capillaries back to the heart.[br][b]Why the answer is right:[/b][ul][*]The hepatic portal vein starts in the capillaries of the gut and ends in the capillaries of the liver.[*]Beginning and ending in capillaries is what makes it unique.[/ul][b]Why the others are wrong:[/b][ul][*]carries digested food: True, but it does not make the vein unique.[/ul][b]Answer:[/b] Begins and ends with capillaries"
+},
+{
+"fp": "a25933aeec1732d1",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "e473d55e07dd7139",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Plasma holds the blood's main buffers: bicarbonate ions and plasma proteins.[br][b]Why the answer is right:[/b][ul][*]These buffers keep the pH of the blood steady at about 7.4.[/ul][b]Answer:[/b] Plasma"
+},
+{
+"fp": "e473d55e07dd7139",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "32fc99975ec22ea2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Veins have valves to stop blood flowing backwards, because the pressure in them is low.[br][b]Why the answer is right:[/b][ul][*]Arteries carry blood at high pressure and have no valves (except at the base of the aorta and pulmonary artery).[/ul][b]Why the others are wrong:[/b][ul][*]There are more smooth muscles in a vein than in an artery: Arteries have the thicker muscle layer.[/ul][b]Answer:[/b] There are valves in veins but not in arteries"
+},
+{
+"fp": "32fc99975ec22ea2",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "dbd2d508e09c8827",
+"field": "option_b",
+"set": true,
+"new": "vacuolar pathway"
+},
+{
+"fp": "dbd2d508e09c8827",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Water moves through the endodermis passively.[br][b]Why the answer is right:[/b][ul][*]It moves by osmosis, by diffusion and along the vacuolar pathway.[*]Active transport needs energy and moves mineral ions, not water.[/ul][b]Answer:[/b] Active transport"
+},
+{
+"fp": "dbd2d508e09c8827",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f5f85c38ce5d6696",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "f5f85c38ce5d6696",
+"field": "option_b",
+"set": true,
+"new": "movement (translocation) of the ribosome along the mRNA exposes a new codon for pairing with the anticodon of a tRNA"
+},
+{
+"fp": "f5f85c38ce5d6696",
+"field": "option_c",
+"set": true,
+"new": "each tRNA with a particular anticodon always carries a different protein"
+},
+{
+"fp": "f5f85c38ce5d6696",
+"field": "option_d",
+"set": true,
+"new": "one amino acid is always carried by more than one tRNA at a time"
+},
+{
+"fp": "f5f85c38ce5d6696",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In translation the ribosome moves along the mRNA one codon at a time.[br][b]Why the answer is right:[/b][ul][*]Each move exposes the next codon.[*]A tRNA with the matching anticodon pairs with it and brings its amino acid.[/ul][b]Why the others are wrong:[/b][ul][*]DNA is directly involved in translation: DNA works in transcription; translation uses mRNA, tRNA and ribosomes.[/ul][b]Answer:[/b] Movement (translocation) of the ribosome along the mRNA exposes a new codon for pairing with the anticodon of a tRNA"
+},
+{
+"fp": "f5f85c38ce5d6696",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "fd795cbece3d87ad",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Active transport moves substances against their concentration gradient, from low to high concentration.[br][b]Why the answer is right:[/b][ul][*]It happens across a living cell membrane and uses energy (ATP).[/ul][b]Why the others are wrong:[/b][ul][*]substances from a region of high concentration to a region of low concentration: That is diffusion.[/ul][b]Answer:[/b] Substances from a region of low concentration to a region of high concentration across a living cell membrane"
+},
+{
+"fp": "fd795cbece3d87ad",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "a1878805a0ee8331",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "a1878805a0ee8331",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Red ink (or eosin) travels up with the water.[br][b]Why the answer is right:[/b][ul][*]A section of the stem then shows the xylem stained red.[*]This proves that water rises through the xylem.[/ul][b]Answer:[/b] Ascent of water through the xylem"
+},
+{
+"fp": "a1878805a0ee8331",
+"field": "report",
+"new": "fixed"
+},
+{
+"fp": "f8fba678ff59b310",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Living things share features because they come from common ancestors.[br][b]Why the answer is right:[/b][ul][*]They differ because they changed over time to suit different environments.[*]Both the similarities and the differences are explained by evolution.[/ul][b]Answer:[/b] Evolution"
+},
+{
+"fp": "f8fba678ff59b310",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "f3f9ba9459ae0cc8",
+"field": "question_text",
+"set": true,
+"new": "Which of the following organisms is the most specialised?"
+},
+{
+"fp": "f3f9ba9459ae0cc8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rhizopus is many-celled, with different hyphae doing different jobs.[br][b]Why the answer is right:[/b][ul][*]Stolons spread it, rhizoids anchor it and feed, and sporangiophores carry spores, so it shows division of labour.[*]Amoeba and Paramecium are single cells, and Spirogyra's cells are all alike.[/ul][b]Answer:[/b] Rhizopus"
+},
+{
+"fp": "f3f9ba9459ae0cc8",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "7ac5851d8e265a91",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "3d81544cb0d5d279",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "c7d901c65be134e9",
+"field": "question_text",
+"set": true,
+"new": "The diagram above is an illustration of a stage in a biological process. Study it and answer this question. What stage of cell division is illustrated in the diagram?"
+},
+{
+"fp": "c7d901c65be134e9",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "55686a78dce82041",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "8ea5b661f6e6f119",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "bbf730b88c87d171",
+"field": "report",
+"new": "dismissed"
+},
+{
+"fp": "59e6b1eb85204b01",
+"field": "report",
+"new": "dismissed"
 }
 ]
