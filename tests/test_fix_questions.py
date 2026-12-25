@@ -109,13 +109,13 @@ def test_apply_to_bank(app, chem):
         assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0   # second run: nothing
 
 
-def test_new_explanation_never_replaces_a_staff_one():
+def test_new_explanation_replaces_the_old_one():
     fx = [{'field': 'explanation', 'set': True, 'new': 'Because the gas law says so, step by step.'}]
     row = {'question_text': 'Q', 'explanation': 'old AI words', 'explanation_source': 'ai'}
     assert fq.fix_row(row, fx, rules=False) == {'explanation': fx[0]['new']}
     assert fq.fix_row(dict(row, explanation=None, explanation_source=None), fx, rules=False) == \
         {'explanation': fx[0]['new']}
-    assert fq.fix_row(dict(row, explanation_source='staff'), fx, rules=False) == {}
+    assert fq.fix_row(dict(row, explanation_source='staff'), fx, rules=False) == {'explanation': fx[0]['new']}
     assert fq.fix_row(dict(row, explanation=fx[0]['new'], explanation_source='staff'), fx, rules=False) == {}
 
 

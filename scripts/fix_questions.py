@@ -12,7 +12,7 @@ Two kinds of correction:
   or a broken formula in one question, or a wrong answer key (field
   "correct_option": the letter it is now and the right letter), a new
   "Why the answer is correct" (field "explanation" with "set": the whole
-  text; it replaces an empty, imported or AI one, never one staff wrote), or
+  text, replacing whatever explanation the question had), or
   closing the question's open reports (field "report": "fixed" or
   "dismissed"). Each names its question by a
   fingerprint of the question's wording (a hash, so the file holds no
@@ -161,10 +161,7 @@ def fix_row(row, fixes_for=(), chemistry=False, rules=True):
         if f == REPORT:
             continue
         if fx.get('set'):
-            # a whole new text: only over an empty, imported or AI one (or the
-            # text it was written to replace), never over what staff wrote
-            if not new.get(f) or row.get('explanation_source') != 'staff' or new.get(f) == fx.get('old'):
-                new[f] = fx['new']
+            new[f] = fx['new']            # a whole new text, whatever was there
             continue
         if new.get(f):
             new[f] = apply_one(new[f], fx)
