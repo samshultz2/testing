@@ -252,6 +252,11 @@ N['Floriculture'] = r"""
 - It needs little land but **skilled care** — watering, pruning and pest control — and good access to urban markets.
 - **Cut flowers** must be harvested in the cool hours, kept in water and sold quickly because they are **highly perishable**.
 
+## Problems of floriculture
+- **Pests** (aphids, mealybugs, scale insects, caterpillars) and **diseases** (leaf spots, mildew, root rot).
+- **Water shortage** in the dry season; weeds in flower beds.
+- High cost of improved planting materials; **perishability** of cut flowers; limited market in rural areas.
+
 ## Common traps
 - **Floriculture = flowers and ornamentals (horticulture).**
 - **Hibiscus and croton = hedge plants.**
