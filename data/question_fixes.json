@@ -8216,5 +8216,804 @@
 "field": "correct_option",
 "old": "C",
 "new": "A"
+},
+{
+"fp": "2c738ab5a1b7daaf",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "57d4fd51bc5dde32",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "6d301805e924bcde",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "f2408321bb41a7b1",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "3a3b1a95d7476d5d",
+"field": "correct_option",
+"old": "C",
+"new": "E"
+},
+{
+"fp": "323f8d13b485cbe2",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "3d299f3f1d3b0bea",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "e5aedb2a17897b68",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "efeb0c820a50c7a4",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "9739ed66d7821cdb",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "4229971a9bbcb315",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "b80093ff12a7db61",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "a3b835cae9d8501c",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "7f378b34bfc67f34",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "afdd14a28946357d",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "5f6aafefa96faa2a",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "8de66f17a05715d8",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "7c91f3f56c900cb3",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "d7675d40b526cf2d",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "fc25ad9d287dc9a1",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "66bb31dc72c156f5",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "e86da9e0ec878fac",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "d1d810448f9bff33",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "d9728eaa0b439bce",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "799ca7bba83ee407",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "258f3d7dd0aa04c9",
+"field": "option_a",
+"old": "0.25kg/day",
+"new": "0.125kg/day",
+"exact": true
+},
+{
+"fp": "74ae49d4c538eb0b",
+"field": "option_d",
+"old": "ratio",
+"new": "ration",
+"exact": true
+},
+{
+"fp": "d293cb9a68237fb5",
+"field": "question_text",
+"old": "The symptoms of vitamin deficiency diseases in livestock includes the following",
+"new": "The symptoms of vitamin deficiency diseases in livestock include the following except",
+"exact": true
+},
+{
+"fp": "ef8913fc710e019f",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "e7ef1012ce2a3111",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "2fa2737e08f06a49",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "97215662457deb34",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "9de55df2f21dc95c",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "65006775e4ae707e",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "64333b09f3754c55",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "799c18cdf0a62c53",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "923fd5137a5f0d2c",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "b4655f8dd08ddd9e",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "a0da15d2a2069f46",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "99ef30991668477e",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "03da9d915798a49f",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "f6cf7368234afe87",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "3d70cd41287e2c92",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "b041b4ec71447601",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "164d26306b15ccdc",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "3d93e5025b76fa54",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "b98a109d0fcb5d06",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "459ff30316a0bfdb",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "dc3a0f47db0259c6",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "622fcd9d276c141c",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "e1630f7ae5b6d7a3",
+"field": "option_a",
+"old": "using lady bird beetles to feed on cytoplasm",
+"new": "using lady bird beetles to feed on aphids",
+"exact": true
+},
+{
+"fp": "0a16e795d2a49c6c",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "6028f045a2726c1e",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "f64355219b20d57b",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "102ac922d5802162",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "024c36f189f7a04a",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "b99e683e2911a9e3",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "28c4c5306e2370a2",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "1c7483b785263f5e",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "20aaefa604d3eb73",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "bf4a8898735ae0d2",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "c2b6cfe8b57f8385",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "85e7f38d5ce97e02",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "016400ba20c08c68",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "cbb6618131a24076",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "d038c3536d159668",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "0302617617dac94e",
+"field": "option_d",
+"old": "lions, elephants and donkeys",
+"new": "lions, elephants and leopards",
+"exact": true
+},
+{
+"fp": "97792d969047b676",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "ed3433e68901fdd8",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "b074981f2d895418",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "c94f1702b6fac7cd",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "77d431028f0c4fa7",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "4c09ee414f4729d1",
+"field": "option_a",
+"old": "0.250",
+"new": "0.260",
+"exact": true
+},
+{
+"fp": "a7b9c02079086db8",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "06d95d167f34403c",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "f621ee7146052155",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "0ee8ef247162a0a2",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "dc43edb249717453",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "5477e3430b95ce0d",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "663f947347fc1547",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "0baf200be791258f",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "78784b980eab324b",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "e8e11129ff6cc552",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "3a16ceb9effa3cef",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "706e06675db14f91",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "55ac69a0f2bb4cbe",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "0810c6b88c5ba59a",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "73fe0cdf732c6619",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "f877508df725f78c",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "50c9e5567fe5f6e6",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "858ecb31d5882349",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "37578aaeb3c6d2d8",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "156d8e011d62dca7",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "3fe549e041fb48ea",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "b4b8115280de8d38",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "e0b0ad6c9641c3fb",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "9bc504f951e009d5",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "5acdee16f372d42c",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "0be01251147f3d2c",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "b18466a2e52b6d8d",
+"field": "correct_option",
+"old": "D",
+"new": "E"
+},
+{
+"fp": "5214aebba491333f",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "7cb738580e445279",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "cea66799cfa125b7",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "23b93bca87f99bf7",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "a9f83d74b61af58b",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "e893da84c6d5dff5",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "bb0f0a354bed1a47",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "b6fa373f7fb002a8",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "776892af24497353",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "ddac45c87bba2cb9",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "ad0ee8a5a57f0e59",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "6bc94a97ac2ee606",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "7b977de1c73065e7",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "2b09e5ff3b1a0a8d",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "ffed6ca23a4bea69",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "8b95c4940dc05965",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "f9bf3928f200828f",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "5cb9959b122740be",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "06d548dfdb2421d4",
+"field": "question_text",
+"old": "Which of the following nutrient element is a micro-nutrient",
+"new": "Which of the following nutrient elements is not a micro-nutrient",
+"exact": true
+},
+{
+"fp": "1460623a12c08e51",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "6046512d3a6993ff",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "a3b9ad00a39e3726",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "63a97f64648f218e",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "0c79d1a7174e5c1f",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "63c9800efcbaad89",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "9cebe178f1b4a019",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "e37d4c1e0c1aae59",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "37c6d67f56ca1922",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "09dbc970f4341264",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "a60d809bcd4c62df",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "5769892619f7be40",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "2b367d436a9d8725",
+"field": "correct_option",
+"old": "B",
+"new": "C"
 }
 ]
