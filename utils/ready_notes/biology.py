@@ -4,13 +4,13 @@
 Part notes are written in the bio_*.py modules (N = {part title: body}); a topic
 made of several parts is put together by compose.compose.
 """
-from utils.ready_notes import bio_cells, bio_nutrition
+from utils.ready_notes import bio_cells, bio_nutrition, bio_form, bio_form2
 from utils.ready_notes.compose import compose
 
 VERSION = '1'
 
 _PARTS = {}
-for _m in (bio_cells, bio_nutrition):
+for _m in (bio_cells, bio_nutrition, bio_form, bio_form2):
     _PARTS.update(_m.N)
 
 # coded topic -> its parts, in order (only topics whose parts are all written are offered)
@@ -20,6 +20,13 @@ PLAN = {
     'Evolution among groups of organisms': ['Classification of living organisms'],
     'Nutrition': ['Autotrophic nutrition & photosynthesis', 'Heterotrophic nutrition',
                   'Mineral requirements & deficiencies', 'Digestion in mammals', 'Food tests'],
+    'Transport': ['Cell reactions & the internal environment', 'Transport in plants and animals'],
+    'Respiration': ['Respiration'],
+    'Excretion': ['Excretion'],
+    'Support and movement': ['Support and movement'],
+    'Reproduction': ['Reproduction'],
+    'Growth': ['Growth'],
+    'Co-ordination and control': ['Co-ordination and control'],
 }
 
 # words in a school's own (uncoded) topic names that point to each topic
@@ -33,6 +40,23 @@ KEYWORDS = {
     'Nutrition': ['nutrition', 'photosynthesis', 'autotrophic', 'heterotrophic', 'digestion', 'food tests',
                   'food test', 'teeth', 'dentition', 'alimentary canal', 'enzymes', 'mineral requirements',
                   'vitamins', 'balanced diet', 'food classes', 'classes of food', 'mineral salts', 'chemosynthesis'],
+    'Transport': ['transport', 'circulation', 'circulatory system', 'blood', 'heart', 'blood vessels', 'lymph',
+                  'blood groups', 'transpiration', 'xylem', 'phloem', 'osmosis', 'diffusion', 'active transport',
+                  'plasmolysis', 'cell reactions', 'internal environment', 'translocation'],
+    'Respiration': ['respiration', 'gaseous exchange', 'breathing', 'respiratory system', 'respiratory organs',
+                    'aerobic', 'anaerobic', 'fermentation', 'lungs', 'gills'],
+    'Excretion': ['excretion', 'excretory', 'kidney', 'kidneys', 'urinary system', 'nephron'],
+    'Support and movement': ['support', 'movement', 'skeleton', 'skeletal system', 'joints', 'bones', 'muscles',
+                             'locomotion', 'tropism', 'tropisms', 'tropic', 'nastic', 'tactic', 'supporting tissues',
+                             'vertebrae', 'skeletal'],
+    'Reproduction': ['reproduction', 'reproductive', 'asexual', 'sexual reproduction', 'flower', 'flowers',
+                     'pollination', 'fertilisation', 'fertilization', 'fruits', 'seed dispersal', 'dispersal',
+                     'vegetative propagation', 'menstrual cycle', 'pregnancy', 'placenta'],
+    'Growth': ['growth', 'germination', 'seed germination', 'seeds', 'growth curve', 'dormancy'],
+    'Co-ordination and control': ['coordination', 'co ordination', 'nervous system', 'nervous coordination',
+                                  'hormones', 'hormonal', 'endocrine', 'sense organs', 'the eye', 'eye', 'ear',
+                                  'reflex', 'reflex action', 'brain', 'homeostasis', 'temperature regulation',
+                                  'osmoregulation', 'control'],
 }
 
 
