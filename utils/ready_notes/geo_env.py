@@ -276,6 +276,15 @@ N['Environmental Conservation'] = r"""
 ## Benefits of conservation
 - Prevents **soil erosion and desertification**, preserves **biodiversity**, ensures supplies of timber, water and food, keeps the **environmental balance**, reduces pollution and global warming, supports tourism, and **conserves the environment** for future generations (afforestation's main benefit).
 
+## Problems of conservation in West Africa
+- **Poverty** (people depend on fuelwood, bush meat and farming of marginal land), **rapid population growth**, **weak enforcement of laws**, corruption, **lack of funds and trained staff**, **illiteracy and poor public awareness**, land-tenure problems, **political instability**, and the **demand for timber exports** and minerals.
+
+## Traditional conservation practices
+- **Sacred groves and shrines** (e.g. the Osun-Osogbo grove), **taboos on killing certain animals or cutting certain trees**, **bush fallowing** (letting land rest), **mixed cropping and intercropping**, seasonal hunting and fishing bans, and community control of grazing land.
+
+## Desert encroachment control
+- **Afforestation and shelter belts** are the best way to control desert encroachment; also **controlled grazing**, **irrigation**, **sand-dune fixing** with grasses, **alternative fuels** to fuelwood, and regional programmes such as the **Great Green Wall** across the Sahel.
+
 ## Common traps
 - **Contour ploughing/ridging controls erosion on gentle humid slopes; terracing on steep slopes.**
 - **Shelter belts / wind breaks check wind erosion.**
