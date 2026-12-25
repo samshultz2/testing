@@ -5,11 +5,20 @@ and does not get these notes."""
 from utils.ready_notes import econ_basics, econ_firm, econ_macro, econ_nigeria
 from utils.ready_notes.compose import compose
 
-VERSION = '1'
+VERSION = '2'
 
 _PARTS = {}
 for _m in (econ_basics, econ_firm, econ_macro, econ_nigeria):
     _PARTS.update(_m.N)
+
+# facts the real past questions test that the notes above didn't have (from the
+# question bank), each put into its section: {part: {heading: markdown}}
+from utils.ready_notes.compose import add_facts as _add  # noqa: E402
+from utils.ready_notes.econ_more import MORE as _MORE  # noqa: E402
+from utils.topic_notes import TRICKS as _TRICKS  # noqa: E402
+for _part, _adds in _MORE.items():
+    if _part in _PARTS:
+        _PARTS[_part] = _add(_PARTS[_part], _adds, _TRICKS)
 
 _TOPICS = ['Economics as a Science', 'Economic Systems', 'Methods and Tools of Economic Analysis',
            'The Theory of Demand', 'The Theory of Consumer Behaviour', 'The Theory of Supply',
