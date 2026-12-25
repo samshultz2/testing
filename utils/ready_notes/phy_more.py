@@ -535,3 +535,44 @@ MORE['Principle of moments'] = {
 MORE['Fibre optics and lasers'] = {
     'Optical fibres': """- **Fibre optics is a practical application of total internal reflection.** In a fibre-optic connector, the **ferrule** holds and aligns the fibre (the provision for the fibre's entry).""",
 }
+
+
+def _add(part, head, text):
+    """Second-pass facts: append to a section already given above, or start it."""
+    d = MORE.setdefault(part, {})
+    d[head] = (d[head].rstrip() + '\n' + text) if head in d else text
+
+
+_add('Units', 'Derived units', """- **Derived units in base units:** force N = kg m s⁻²; **pressure N m⁻² (Pa) = kg m⁻¹ s⁻²**; work/energy J = kg m² s⁻²; **power W = J s⁻¹ = kg m² s⁻³**; momentum kg m s⁻¹.""")
+_add('Gravitational field', "Newton's law of universal gravitation", """- **G = Fr²/(m₁m₂)** has units N m² kg⁻² and **dimensions M⁻¹L³T⁻²**.""")
+_add('Gravitational field', "Variation of g on the earth's surface", """- Because **g varies with location** (it is larger at the poles, due to the earth's elliptical shape), **a pendulum swings faster at the poles than at the equator** (T = 2π√(l/g)). Far out in space, or at the earth's centre, g is **approximately zero**.""")
+_add('Linear motion', 'Motion graphs', """- **Velocity–time graph:** slope = acceleration; **area under the graph (e.g. under PQR) = distance travelled**. **Distance–time graph: slope = speed.** From rest with uniform acceleration, distance ∝ t² — and a body with **twice the acceleration goes twice as far** in the same time.""")
+_add('Linear motion', 'Motion under gravity', """- **Two blocks dropped together hit the ground simultaneously because they have the same acceleration (g)**, whatever their mass.""")
+_add('Heat transfer', 'Effect of the nature of the surface on radiation', """- **A kettle covered with soot (dull black) cools faster** than a polished one because black surfaces **radiate heat better**.""")
+_add('Heat transfer', 'Convection', """- In liquids, heat is carried by **convection currents** — the **translatory (bulk) motion of the liquid's molecules** — set up by density differences.""")
+_add('Electrostatics', 'Electric field and field intensity', """- **The field between two parallel charged plates is uniform** (same strength everywhere between them); **E = V/d** (units V m⁻¹, i.e. V d⁻¹). The field of a point charge is **E = Q/(4πε₀r²)**.""")
+_add('Capacitors', 'Capacitors in series and in parallel', """- **Series connection decreases the overall capacitance** (smaller than the smallest).""")
+_add('Kinetic theory', 'Assumptions of the kinetic theory of gases', """- In a gas, molecules are **very far apart and occupy all the space available**; in solids, molecules **exhibit vibratory motion** about fixed positions. **Temperature is a physical property proportional to the average kinetic energy** of the molecules.""")
+_add('Kinetic theory', 'Explaining gas pressure', """- **Pressure equals the rate of change of momentum imparted to (by) the walls per second per unit area.**""")
+_add('Molecular nature of matter', 'The molecular theory of matter', """- **Crystalline solids have a regularly repeating pattern of particles; amorphous solids have no regular pattern.** Ice, water and steam differ in their **intermolecular distances** (largest in steam).""")
+_add('Propagation of sound waves', 'Speed of sound in solids, liquids and gases', """- **v ∝ √T: the speed of sound is proportional to the square root of the temperature on the absolute (kelvin) scale.**""")
+_add('Characteristics of sound waves', 'Vibrating strings: harmonics and overtones', """- **Increasing the cross-sectional area (thickness) of a string lowers its frequency** (larger mass per unit length); the **loudness depends on amplitude, not frequency**.""")
+_add('Characteristics of sound waves', 'Acoustic resonance and the resonance tube', """- **Sound waves in an air column are stationary and longitudinal.**""")
+_add('Optical instruments', 'The eye compared with the camera', """- **The insides of both the eye and the camera are blackened to absorb unwanted (stray) light.**""")
+_add('Optical instruments', 'Sight defects and their corrections', """- **Long-sighted people need converging (convex) spectacle lenses**; short-sighted people diverging ones.""")
+_add('Electric cells', 'Maintenance of cells and batteries', """- **Cost and danger are not qualities of a good cell**: a good cell has steady e.m.f., low internal resistance, long life, portability. For an accumulator, **keep the specific gravity of the electrolyte within the specified range**.""")
+_add('Current electricity', 'Resistors in series and parallel', """- **Lamps in series share the voltage** (each gets less), so homes use parallel wiring; in parallel, removing one lamp leaves the **brightness of the others constant**.""")
+_add('Electrical energy and power', 'Electric power transmission', """- **High-voltage transmission reduces heat dissipation (I²Rt losses) in the cables.**""")
+_add('Electrical energy and power', 'Use of fuses', """- **Fuses and switches go on the live side of the supply.**""")
+_add('Change of state', 'Melting, evaporation and boiling', """- **During melting, all the heat supplied is used to break the bonds holding the particles together** (so temperature stays constant).""")
+_add('Change of state', 'Effects of pressure and impurities on melting and boiling points', """- **On a mountain, water boils below 100 °C because the pressure is lower than at sea level.**""")
+_add('Solids', 'Effects and applications of expansion', """- A **thick glass cup cracks** because of **unequal expansion of its interior and exterior walls**.""")
+_add('Atmospheric pressure', 'Variation of pressure with height; the altimeter', """- **Atmospheric pressure falls with height because there is less air (fewer molecules) above**, so molecular collisions and interactions decrease.""")
+_add('Friction', 'Viscosity and terminal velocity', """- A ball falling through a viscous liquid: **its acceleration decreases until terminal velocity is attained**, after which the **velocity is uniform**.""")
+_add('Simple machines', 'Mechanical advantage, velocity ratio and efficiency', """- **Efficiency = useful work done by the machine ÷ total work put in.** Because of friction, the **velocity ratio is always greater than the mechanical advantage**.""")
+_add('Simple machines', 'The machines and their velocity ratios', """- **First-order (class) levers** have the fulcrum between load and effort; the **wheelbarrow** is second order.""")
+_add('Work, energy and power', 'Work', """- **Work = force × distance moved parallel to the line of action of the force** (from a reference point).""")
+_add('Energy production', 'Nuclear energy', """- **Moderators (graphite) slow down the neutrons** so they cause further fission; **control rods** reduce the **number of neutrons**, slowing the nuclear process.""")
+_add('Electromagnetic spectrum', 'The electromagnetic spectrum', """- **Increasing wavelength: gamma rays, X-rays, (ultraviolet, visible), infra-red, (microwaves), radio waves.**""")
+_add('Glass prism and lenses', 'The lens formula and magnification', """- **Graph of 1/u against 1/v:** a straight line whose intercepts both equal **1/f** (the reciprocal of either intercept OP or OQ gives f).""")
+_add('Simple harmonic motion (S.H.M)', 'Energy in S.H.M.', """- Damping happens because **friction dissipates the energy of motion**.""")
