@@ -224,3 +224,73 @@ MORE['Leadership Qualities']['More facts from past questions'] += r"""
 - **Elisha** healed Jericho's water with **salt**. **Jabez** was more honourable than his brothers. **Moses** is traditionally the author of **Genesis**.
 - **Rebuilding the temple**: **Cyrus** and **Darius** issued decrees; **Judah and Benjamin** led; **Zerubbabel** refused help from the **people of the land (Samaria)**, who became the main opponents.
 """
+
+MORE['Leadership Qualities']['More facts from past questions'] += r"""
+- **More on Moses**: he was hidden **three months** because Pharaoh had ordered Hebrew baby boys killed, and was **nursed by his own mother**. He fled to Midian, fearing the king would hear of the **murder** he had committed. At the burning bush he **removed his sandals** (reverence), God revealed Himself as the God of **deliverance**, and "**Who am I that I should go?**" showed his sense of **unworthiness**. Pharaoh said "**Who is the LORD?**" and **increased the burden** (no straw for bricks); Israel built **store-cities**. The plague from **ashes of the kiln** was **boils**. Moses' chief gift was as a **mediator**: after the **golden calf** he **offered his own life** for the people and reminded God of His promise to **Abraham, Isaac and Israel**, so God relented. Told to view the land from afar, he **prayed for a successor**. The spies were to see whether the land was **good or bad** (not to count grapes).
+- **More on Joseph**: his **special robe** marked him as **heir**; Jacob rebuked the second dream because it meant his **parents would bow** to him. Pharaoh saw he was **full of the spirit of God**. He tested his brothers roughly **to prove their repentance**, then **kissed them all and wept**, seeing his rise as God's way **to preserve their lives** — God's plan cannot be stopped. His dreams came true when he became **second to Pharaoh**.
+- **More on Joshua**: chosen as "**a man in whom is the spirit**"; full of wisdom because **Moses laid hands on him**. **Reuben, Gad and half-Manasseh** pledged to obey him as they obeyed Moses. After the defeat at **Ai** he **tore his clothes**. Jericho fell because **God had given it** to Israel; the Amorites were routed by **panic, hailstones and the sword**. The ark was set up at **Shiloh**. His farewell at **Shechem**: "**Choose this day whom you will serve**".
+- **Judges**: leaders raised by God to lead in battle. **Jephthah** made a rash **vow** and grieved over his daughter. **Samson**, a **Nazirite** (no wine, nothing unclean, no razor), carried off the **gates of Gaza**. Deborah's husband was **Lappidoth** (that is not a leadership quality).
+"""
+
+MORE['Love'] = {
+    'More facts from past questions': r"""
+- God's love is shown in **grace and mercy**; its greatest proof is that He **gave His only Son** for our salvation, and Christ **died for us while we were still sinners**.
+- "**I desire mercy, and not sacrifice**" — said when the Pharisees complained that Jesus **ate with sinners**.
+- **Zacchaeus**, a **chief tax collector**, **climbed a sycamore tree** to see Jesus; Jesus said "**Today salvation has come to this house**, since he also is a **son of Abraham**".
+- "If anyone does not love the Lord, let him be **anathema**" — **cursed**. The **royal law** is love your neighbour as yourself.
+""",
+}
+
+MORE['Miracles'] = {
+    'More facts from past questions': r"""
+- **John's "signs"**: John calls the miracles **signs** because they **reveal Jesus as the Messiah** and lead to faith (not to demand more wonders). At **Cana** Jesus was **invited** to the wedding; the **six stone jars** were for **Jewish purification rites**; Mary showed **deep insight into her son's power**.
+- **Pool of Bethesda**: Jesus healed a man **ill for thirty-eight years**.
+- **Leper**: "go, **show yourself to the priest** and offer the gift Moses commanded" — **as proof to the people**; Jesus **respected the Jewish law**.
+- **Centurion's servant**: God's salvation is **universal** (a Gentile's great faith).
+- **Paralytic**: "your sins are forgiven" made the scribes accuse Him of **blasphemy**. "A kingdom divided against itself is **laid waste**."
+- **Demoniac**: "**I adjure you by God, do not torment me**" — demons **recognise Jesus' authority**.
+- **Feeding the 5,000**: Jesus did not send the people away; He used what was there **for others**; the **twelve baskets** of leftovers show **nothing should be wasted**.
+- **Walking on the sea**: the disciples thought He was **a ghost**; He showed He is **in control** of nature (nature miracles were not for fame).
+- **Bartimaeus** received sight and **followed Jesus**. **Lazarus**: Martha thought he would rise **at the last day**; raising him proved Jesus is **the resurrection and the life**.
+- **Apostles' miracles**: Peter at the **Beautiful Gate** healed a **lame man** ("**I have no silver and gold…**"); at **Joppa** he raised **Tabitha (Dorcas)**. At **Lystra** Paul healed a man **lame from birth**; the **Lycaonians** cried "**The gods have come down**", called Barnabas **Zeus** and Paul **Hermes**, and tried to **sacrifice** to them. At **Philippi** Paul freed a **slave girl with a spirit of divination**. On **Malta** he healed Publius' father of **fever and dysentery**.
+""",
+}
+
+MORE['Mission of the Disciples'] = {
+    'More facts from past questions': r"""
+- In **Matthew**, Jesus sent the twelve **only to the lost sheep of Israel (the Jews)**, to **train them** for His ministry; they were not to take payment, because "**you received without pay, give without pay**". They were told to preach, heal, cast out demons — **not to judge** the people.
+- **Shaking off the dust** from a town that rejected them was a sign of **condemnation**.
+- The **seventy** were sent "as **lambs among wolves**" — they would face **difficulties**. Jesus condemned **Chorazin and Bethsaida** because they **did not repent** despite His mighty works.
+- **Replacing Judas**: "**His office let another take**"; two men were put forward, **Joseph Barsabbas (Justus) and Matthias**, and **Matthias** was chosen. **Agrippa** was a king, not an apostle.
+""",
+}
+
+MORE['Mission to the Gentiles'] = {
+    'More facts from past questions': r"""
+- **Saul's conversion**: he learned that Jesus is Lord and that he must do **God's will, not his own**; **Ananias** was **afraid** to meet him because of the evil he had done. Afterwards the church **had peace and grew**. Paul's life shows God's **sovereignty**: a **persecutor turned preacher**.
+- **Cornelius** was a devout **Gentile (Roman) centurion** who favoured the Jewish faith; he sent **two servants and a devout soldier** to Joppa. Peter's vision taught that there is **no racial discrimination** in Christianity.
+- **Philip** on the **Gaza** road baptised the **Ethiopian minister of Candace**.
+- **Antioch**: the laying on of hands on Barnabas and Saul meant they were **commissioned**.
+- **Council of Jerusalem**: men from **Judea** taught that Gentiles must be **circumcised** to be saved. The council decided Gentiles were **free to join** without circumcision; they need only avoid **food offered to idols, blood, what is strangled, and unchastity** — no rule about praying in the temple.
+- **Athens**: Paul was thought to preach foreign gods because he preached **Jesus and the resurrection**; at the **Areopagus** he said the "**Unknown God**" is the **Creator of all**.
+- **Corinth**: the proconsul was **Gallio**.
+- **Jerusalem**: the elders told Paul to **purify himself with four men under a vow**.
+- **Malta**: a **viper** bit Paul; the people first thought he was a **murderer**, then a **god** when he was unharmed.
+""",
+}
+
+MORE['New Life in Christ'] = {
+    'More facts from past questions': r"""
+- **Romans 13**: **cast off the works of darkness and put on the armour of light**; **put on the Lord Jesus Christ** and **make no provision for the flesh**.
+- **Colossians 3**: since our life is hidden with Christ, **when He appears we will appear with Him in glory**; new life has **no racial or other discrimination** (no circumcision or uncircumcision).
+- **1 Peter 2**: Christians are a **chosen race, a royal priesthood, a holy nation, God's own people**, called to **declare His wonderful deeds**. "**Abstain from the passions of the flesh**" means immoral, carnal behaviour; "**do not be conformed to the passions of your former ignorance**" — be **holy**.
+- **Galatians 5** fruit of the Spirit: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control (cheerfulness is not on the list).
+- **1 Corinthians 15**: flesh and blood cannot inherit the kingdom; **the mortal must put on immortality**.
+- **James 1**: be **doers of the word** — show faith in your lifestyle.
+""",
+}
+
+MORE['Concern for Judah']['More facts from past questions'] += r"""
+- **Nehemiah's work**: he was **cupbearer** to King **Artaxerxes**, who favoured him after Nehemiah's **prayer**. He first **inspected the damaged walls by night**. **Sanballat** mocked "**What are these feeble Jews doing?**" and **Tobiah** said a **fox** going up would break the wall — to **ridicule** them; the plot against the work was by **Sanballat, Tobiah and the Arabs**.
+- **Revelation** was written by **John on the island of Patmos**; **144,000** from the tribes of Israel were sealed. A **centurion** commanded **100 soldiers**.
+"""
