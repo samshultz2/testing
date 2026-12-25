@@ -588,7 +588,7 @@ export function TopicNotesScreen({ route, navigation }: any) {
       throw e;
     }
   }, [subjectId, topic]);
-  const [tab, setTab] = useState<'notes' | 'tricks' | 'past'>('notes');
+  const [tab, setTab] = useState<'notes' | 'tricks' | 'fast' | 'past'>('notes');
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (loading || !data) return <Loading page />;
   // a note may carry "Easy ways to remember" after the marker: its own tab
@@ -597,11 +597,15 @@ export function TopicNotesScreen({ route, navigation }: any) {
   const tabs: [typeof tab, string, string][] = [];
   if (full) tabs.push(['notes', tricks ? 'Full notes' : 'Lesson', 'book-outline']);
   if (tricks) tabs.push(['tricks', 'Easy to remember', 'bulb-outline']);
-  if (tabs.length) tabs.push(['past', 'Past questions', 'list-outline']);
+  // Maths, Physics, Chemistry: competition-style shortcuts in their own tab
+  const fast = String(data.shortcuts || '');
+  if (fast && tabs.length) tabs.push(['fast', 'Shortcuts', 'flash-outline']);
+  if (tabs.length) tabs.push(['past', tabs.length > 2 ? 'Past Qs' : 'Past questions', 'list-outline']);
   const cur = tabs.some((t) => t[0] === tab) ? tab : tabs.length ? tabs[0][0] : 'past';
   let h = '';
   if (cur === 'notes') h = `<div class="passage" style="font-size:16px">${full}</div>`;
   if (cur === 'tricks') h = `<p style="background:#faf5ff;color:#6b21a8;border-radius:12px;padding:9px 12px;font-weight:600">🧠 Easy ways to remember ${esc(topic)}: short rules and memory tricks.</p><div class="passage" style="font-size:16px">${tricks}</div>`;
+  if (cur === 'fast') h = `<p style="background:#fff7ed;color:#9a3412;border-radius:12px;padding:9px 12px;font-weight:600">⚡ Exam shortcuts for ${esc(topic)}: the fastest way to each answer, as if you were in a competition.</p><div class="passage" style="font-size:16px">${fast}</div>`;
   if (cur === 'past') h += `<h3>What JAMB asked (${data.total} past question${data.total === 1 ? '' : 's'})</h3>` + data.facts.map((f: any) => `<div class="review-item"><div class="qnum">${esc([f.body, f.year].filter(Boolean).join(' '))}</div>${f.html}`
     + (f.image ? `<p><img src="${esc(f.image)}"></p>` : '')
     + `<div class="extra"><b>Answer (${esc(f.letter)}):</b> ${f.answer}${f.why ? '<br>' + f.why : ''}</div></div>`).join('')
@@ -630,8 +634,8 @@ export function TopicNotesScreen({ route, navigation }: any) {
             <Pressable key={k} onPress={() => setTab(k)} accessibilityRole="tab" accessibilityState={{ selected: cur === k }}
               style={{ flex: 1, minHeight: 40, borderRadius: 11, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 4, paddingHorizontal: 4,
                 backgroundColor: cur === k ? '#fff' : 'transparent' }}>
-              <Icon name={icon as any} size={15} color={cur === k ? (k === 'tricks' ? '#9333ea' : C.brand) : C.muted} />
-              <Text numberOfLines={2} style={{ fontSize: 12.5, fontWeight: '800', textAlign: 'center', color: cur === k ? '#0f172a' : C.muted, flexShrink: 1 }}>{label}</Text>
+              <Icon name={icon as any} size={15} color={cur === k ? (k === 'tricks' ? '#9333ea' : k === 'fast' ? '#ea580c' : C.brand) : C.muted} />
+              <Text numberOfLines={2} style={{ fontSize: tabs.length > 3 ? 11.5 : 12.5, fontWeight: '800', textAlign: 'center', color: cur === k ? '#0f172a' : C.muted, flexShrink: 1 }}>{label}</Text>
             </Pressable>
           ))}
         </View>

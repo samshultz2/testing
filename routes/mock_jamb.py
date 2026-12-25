@@ -6440,12 +6440,15 @@ def study_topic_notes(subject_id):
                 db.session.rollback()
         plan_n = request.args.get('plan', type=int)
         lesson, tricks = tn.render_parts(note.body) if note else (None, None)
+        from utils import ready_notes as _rn
+        fast = _rn.shortcuts_for(subject, topic)
+        shortcuts = tn.render(fast) if fast else None
         steps = None
         if note is not None:
             from utils import topic_steps as ts
             steps = ts.progress(student, subject_id, topic, note=note)
         return render_template('mock_jamb/study_topic_notes.html', student=student, subject=subject, topic=topic,
-                               note=note, lesson=lesson, tricks=tricks, items=items, steps=steps,
+                               note=note, lesson=lesson, tricks=tricks, shortcuts=shortcuts, items=items, steps=steps,
                                total=len(tn.topic_questions(subject_id, topic)),
                                plan_n=plan_n if plan_n and 0 < plan_n <= 100 else None)
     return _inner()

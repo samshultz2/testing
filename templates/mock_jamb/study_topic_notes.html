@@ -9,6 +9,8 @@
 .tn-tabs input:checked+span{background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .tn-tabs input:focus-visible+span{outline:2px solid var(--px);outline-offset:2px}
 .tn-pane[hidden]{display:none}
+.tn-tabs.many span{font-size:.78rem;gap:.25rem;padding:0 .2rem;text-align:center;line-height:1.1}
+.tn-tip.tn-fast-tip{background:#fff7ed;color:#9a3412}
 .tn-steps{display:flex;align-items:center;gap:.8rem;margin:0 0 .9rem;padding:.9rem 1rem;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#7c3aed,#4f46e5);box-shadow:0 8px 22px rgba(79,70,229,.28)}
 .tn-steps:hover{color:#fff;filter:brightness(1.05)}
 .tn-steps .ic{flex:none;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
@@ -55,9 +57,10 @@
 </a>
 {% endif %}
 {% if lesson %}
-<div class="tn-tabs{{ ' three' if tricks }}" role="tablist" aria-label="Notes">
+<div class="tn-tabs{{ ' three' if tricks }}{{ ' many' if tricks and shortcuts }}" role="tablist" aria-label="Notes">
   <label><input type="radio" name="tnTab" value="lesson" checked><span><i class="fas fa-book-open" aria-hidden="true"></i> {{ 'Full notes' if tricks else 'Lesson' }}</span></label>
   {% if tricks %}<label><input type="radio" name="tnTab" value="tricks"><span><i class="fas fa-lightbulb" aria-hidden="true"></i> Easy to remember</span></label>{% endif %}
+  {% if shortcuts %}<label><input type="radio" name="tnTab" value="fast"><span><i class="fas fa-bolt" aria-hidden="true"></i> Shortcuts</span></label>{% endif %}
   <label><input type="radio" name="tnTab" value="past" {{ 'checked' if not lesson }}><span><i class="fas fa-list-check" aria-hidden="true"></i> Past questions</span></label>
 </div>
 {% endif %}
@@ -73,6 +76,13 @@
 <section class="sa-card tn-pane" data-pane="tricks" hidden>
   <p class="tn-tip"><i class="fas fa-lightbulb" aria-hidden="true"></i> Easy ways to remember {{ topic }}: short rules and memory tricks.</p>
   <div class="tn-lesson">{{ tricks }}</div>
+</section>
+{% endif %}
+
+{% if shortcuts %}
+<section class="sa-card tn-pane" data-pane="fast" hidden>
+  <p class="tn-tip tn-fast-tip"><i class="fas fa-bolt" aria-hidden="true"></i> Exam shortcuts for {{ topic }}: the fastest way to each answer, as if you were in a competition.</p>
+  <div class="tn-lesson">{{ shortcuts }}</div>
 </section>
 {% endif %}
 

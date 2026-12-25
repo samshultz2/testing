@@ -344,13 +344,6 @@ def test_every_mathematics_note_is_well_formed():
         assert all(len(s['md'].split()) > 40 for s in p['steps']), name
         html = str(tn.render(body))
         assert '<script' not in html and '| ---' not in html and '|---|' not in html, name
-    from utils.ready_notes import maths_shortcuts, phy_shortcuts, physics as phy
-    assert set(maths_shortcuts.S) == set(mth._PARTS) and set(phy_shortcuts.S) == set(phy._PARTS)
-    for name, body in list(notes.items()) + list(phy.topics().items()):   # every topic ends with its shortcuts
-        full_part, _s, easy_part = body.partition(tn.TRICKS)
-        assert '=== Step: Exam shortcuts ===' in easy_part, name
-        assert '## Exam shortcuts' in full_part and full_part.index('## Exam shortcuts') < full_part.rindex('## Common traps'), name
-        assert body.rstrip().endswith(body[body.rindex('## Quick summary'):].rstrip()), name
     assert 'b^2 - 4ac' in notes['Polynomials'] and 'ad - bc' in notes['Matrices and Determinants']
     assert match('Mathematics', 'Quadratic equations') == 'Polynomials'
     assert match('Maths', 'Standard deviation') == 'Measures of Dispersion'
@@ -382,6 +375,26 @@ def test_mathematics_notes_install_but_not_for_further_maths(app):
             db.session.delete(db.session.get(Subject, sid)); db.session.delete(db.session.get(Subject, fid))
             db.session.commit()
             ready_notes.reset()
+
+
+def test_shortcuts_tab_for_maths_physics_chemistry():
+    from utils.ready_notes import shortcuts_for, mathematics, physics, chemistry
+    from utils import topic_notes as tn
+    for m in (mathematics, physics, chemistry):
+        assert set(m.SHORTCUTS) == set(m._PARTS)                     # every topic has shortcuts
+        for part, md in m.SHORTCUTS.items():
+            assert md.strip().startswith('## ⚡') and len(md.split()) > 40, part
+            assert '$' not in md and md.count('\\(') == md.count('\\)'), part
+            assert '<script' not in str(tn.render(md)), part
+        for name in m.topics():                                       # shortcuts are not inside the notes
+            assert '## ⚡' not in m.topics()[name] and 'Exam shortcuts' not in m.topics()[name], name
+    fast = shortcuts_for(Subject(name='Mathematics'), 'Sequence and series')
+    assert 'Common difference' in fast and 'Sum to infinity' in fast
+    assert 'Le Chatelier' in shortcuts_for(Subject(name='Chemistry'), 'Chemical equilibria')
+    assert '# Expansion of liquids' in shortcuts_for(Subject(name='Physics'), 'Liquids')     # two parts
+    assert shortcuts_for(Subject(name='Biology'), 'Genetics') == ''
+    assert shortcuts_for(Subject(name='Further Mathematics'), 'Matrices') == ''
+    assert shortcuts_for(Subject(name='Mathematics'), 'Football') == ''
 
 
 def test_tables_in_notes():

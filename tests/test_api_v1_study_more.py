@@ -225,6 +225,7 @@ def test_app_plan_reads_the_note_first(app, client):
         assert b['read_first'] and b['note'] and not b['note_read']
         r = client.get('/api/v1/study/subjects/%d/notes?topic=Waves' % sid, headers=_h(tok)).get_json()
         assert 'Frequency' in r['lesson']
+        assert '⚡' in r['shortcuts']             # Physics: competition shortcuts in their own tab
         b = client.get('/api/v1/study', headers=_h(tok)).get_json()['plan_today'][0]
         assert b['note_read'] and not b['read_first']
         # practising the topic: the lesson comes with the questions, to open again

@@ -261,3 +261,21 @@ def install_all():
             db.session.rollback()
             out[sub.name] = 'failed: %s' % e
     return out
+
+
+def shortcuts_for(subject, topic):
+    """Competition-style exam shortcuts for a topic (markdown), shown in their
+    own "Shortcuts" tab; '' for subjects or topics that have none. They live in
+    the code (the module's SHORTCUTS, by part), not in the school's note, so
+    teachers' own notes still get them and they never go out of date."""
+    m = module_for_subject(subject) if subject is not None else None
+    table = getattr(m, 'SHORTCUTS', None) if m else None
+    if not table or not topic:
+        return ''
+    name = match(subject.name, topic, module=m)
+    if name is None:
+        return ''
+    parts = [p for p in m.PLAN.get(name, [name]) if table.get(p)]
+    if len(parts) == 1:
+        return table[parts[0]].strip()
+    return '\n\n'.join('# %s\n%s' % (p, table[p].strip()) for p in parts)

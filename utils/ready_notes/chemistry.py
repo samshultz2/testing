@@ -104,6 +104,10 @@ KEYWORDS = {
 }
 
 
+# competition-style shortcuts, shown in their own tab (not saved in the note)
+from utils.ready_notes.chem_shortcuts import S as SHORTCUTS  # noqa: E402
+
+
 def topics():
     from utils.topic_notes import TRICKS
     out = {}
