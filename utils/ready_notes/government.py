@@ -4,11 +4,20 @@ gov_*.py modules (N = {topic: body})."""
 from utils.ready_notes import gov_basics, gov_basics2, gov_nigeria, gov_nigeria2, gov_foreign
 from utils.ready_notes.compose import compose
 
-VERSION = '1'
+VERSION = '2'
 
 _PARTS = {}
 for _m in (gov_basics, gov_basics2, gov_nigeria, gov_nigeria2, gov_foreign):
     _PARTS.update(_m.N)
+
+# facts the real past questions test that the notes above didn't have (from the
+# question bank), each put into its section: {part: {heading: markdown}}
+from utils.ready_notes.compose import add_facts as _add  # noqa: E402
+from utils.ready_notes.gov_more import MORE as _MORE  # noqa: E402
+from utils.topic_notes import TRICKS as _TRICKS  # noqa: E402
+for _part, _adds in _MORE.items():
+    if _part in _PARTS:
+        _PARTS[_part] = _add(_PARTS[_part], _adds, _TRICKS)
 
 _TOPICS = [
     'Definition and Scope of Government', 'Basic Concepts of Government', 'Forms of Government',

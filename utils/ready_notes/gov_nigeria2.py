@@ -391,7 +391,7 @@ N['Local Government'] = r"""
 - **Problems before 1976:** **no uniformity** across regions; **domination by traditional rulers** (North); lack of funds; interference by regional governments; corruption; councils frequently dissolved and replaced by **sole administrators** or management committees (especially under military rule after 1966); poor staffing.
 
 ## The 1976 local government reform
-- Introduced by the **Murtala/Obasanjo** regime (the **Dasuki** Committee report and the **1976 Guidelines for Local Government Reform**).
+- Introduced by the **Murtala/Obasanjo** regime through the **1976 Guidelines for Local Government Reform**, issued under the Chief of Staff, Supreme Headquarters, **Shehu Musa Yar'Adua**. (The **Dasuki Committee** was a later review of local government, set up in **1984** under **Buhari** and chaired by **Ibrahim Dasuki**.)
 - **Features:**
   - **Uniform, single-tier** local government system throughout the country.
   - Local government as the **third tier of government** (later entrenched in the **1979 constitution**).
