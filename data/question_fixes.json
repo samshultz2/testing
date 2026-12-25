@@ -6883,5 +6883,188 @@
 "old": "one of the act apostles was written",
 "new": "the man for whom the Acts of the Apostles was written",
 "exact": true
+},
+{
+"fp": "808eff2808ce32fc",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "15f2a412cc0af661",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "b02644c0aef74aa0",
+"field": "option_a",
+"old": "Caribel",
+"new": "Claribel",
+"exact": true
+},
+{
+"fp": "9c7d725ebfe504bb",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "25adcf3b888e6c17",
+"field": "option_d",
+"old": "Elizabethan England",
+"new": "post-war (1950s) England",
+"exact": true
+},
+{
+"fp": "bd38712b2b5de298",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "68cf07942087c1fb",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "68cf07942087c1fb",
+"field": "question_text",
+"old": "wee\\dding",
+"new": "wedding",
+"exact": true
+},
+{
+"fp": "bf73f63bce5f0adb",
+"field": "question_text",
+"old": "banished from Mantua",
+"new": "banished from Verona",
+"exact": true
+},
+{
+"fp": "291b814c6c402e74",
+"field": "option_c",
+"old": "The king and the question",
+"new": "The king and the queen",
+"exact": true
+},
+{
+"fp": "4f01b863309284a7",
+"field": "question_text",
+"old": "Olivia hated Orlando",
+"new": "Oliver hated Orlando",
+"exact": true
+},
+{
+"fp": "f206043cb3d01a0c",
+"field": "option_d",
+"old": "the defect of evil by good",
+"new": "the defeat of evil by good",
+"exact": true
+},
+{
+"fp": "708e931bc7beb229",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "c4d61f454aa14776",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "978e56ec7ebb1e76",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "2a256ece7bf9834f",
+"field": "option_b",
+"old": "lilotes",
+"new": "litotes",
+"exact": true
+},
+{
+"fp": "d08ca2b942e64a7a",
+"field": "option_c",
+"old": "an eptgram",
+"new": "an epigram",
+"exact": true
+},
+{
+"fp": "03e58e7ec8c70867",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "b931431794cf1f88",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "5d309aab1485b05d",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "94faf457a1f73c63",
+"field": "option_a",
+"old": "parallelism",
+"new": "anaphora (a form of parallelism)",
+"exact": true
+},
+{
+"fp": "923ddd24bc5a8716",
+"field": "option_d",
+"old": "parallelism",
+"new": "anaphora (a form of parallelism)",
+"exact": true
+},
+{
+"fp": "39a74e7e4a6c8dec",
+"field": "question_text",
+"old": "groaming as the guns born far",
+"new": "groaning as the guns boom far",
+"exact": true
+},
+{
+"fp": "3b49a7fce7b4e715",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "3219c089c171a7ba",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "cca3709546c65d5e",
+"field": "option_b",
+"old": "casual arrangement of events",
+"new": "causal arrangement of events",
+"exact": true
+},
+{
+"fp": "c8a2685e4363582f",
+"field": "option_a",
+"old": "showing casual connection of incidents",
+"new": "showing causal connection of incidents",
+"exact": true
+},
+{
+"fp": "8659f9b43ac01ed4",
+"field": "option_d",
+"old": "life is long, art is longer",
+"new": "life is short, art lasts for ever",
+"exact": true
 }
 ]
