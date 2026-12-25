@@ -413,6 +413,12 @@ N['Bee-keeping (Apiculture)'] = r"""
 - **Control of pests**: grease or water traps on hive stands against ants; keep the apiary clean; remove wax-moth-infested combs.
 - **Prevent absconding** by avoiding disturbance, providing water and keeping pests away.
 
+## Problems of bee-keeping
+- **Stings** and fear of bees; aggressive African bees.
+- **Absconding and swarming** of colonies; pests and diseases.
+- **Bush burning** and **pesticide spraying** that kill bees.
+- Theft of hives and honey; lack of equipment and training; poor markets and adulterated honey.
+
 ## Common traps
 - **Apiculture = bee-keeping; apiary = place of hives.**
 - **Queen lays eggs; drones mate; workers do the work.**
