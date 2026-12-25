@@ -146,6 +146,7 @@ def test_plan_notes_and_repeats(app, client, four):
     assert len(p['days']) == 7 and 'blocks' in p['days'][0]
     assert client.post('/api/v1/study/plan/rebuild', headers=_h(tok)).status_code == 200
     with app.app_context():
+        TopicNote.query.filter_by(subject_id=sids[1]).delete()  # e.g. ready-made notes an earlier test installed
         db.session.add(TopicNote(subject_id=sids[1], topic='T1', body='## Key idea\n- **one** thing', status='published'))
         db.session.commit()
     try:
