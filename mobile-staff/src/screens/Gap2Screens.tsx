@@ -342,9 +342,9 @@ export function StudyNotesScreen({ navigation, route }: any) {
             right={<ActionMenu items={[{ icon: 'book-outline', label: 'Study area', onPress: () => navigation.push('StudyAdmin', { url: '/mock-jamb/study' }) }]} />} />
           {banner}
           {edit ? (
-            <View style={[s.card, { marginBottom: 12, backgroundColor: '#f5f3ff', borderColor: '#ddd6fe' }]}>
+            <View style={[s.card, { marginBottom: 12, backgroundColor: C.soft, borderColor: C.line }]}>
               <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15 }}>Full notes for every subject</Text>
-              <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19, marginTop: 4 }}>Like the English notes: full notes with every key point and important detail, from the syllabus and the topic's real past questions, then Easy ways to remember in small steps with memory tricks. Notes a teacher wrote or edited are left alone; short AI notes are rewritten.</Text>
+              <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19, marginTop: 4 }}>Like the English notes: full notes with every key point and important detail, from the syllabus and the topic's real past questions, then Easy ways to remember in small steps with memory tricks. Notes a teacher wrote or edited and the ready-made notes (English, Biology) are left alone; short AI notes are rewritten.</Text>
               {allBusy ? <Banner tone="info" text={`Writing: ${d.all_job.message || 'starting…'} This page updates by itself.`} />
                 : !d.ai_ready ? <Text style={{ fontWeight: '800', color: tfg(C.bad), marginTop: 8 }}>Add the Anthropic API key in Settings first.</Text>
                 : d.all_plan ? (
@@ -352,7 +352,7 @@ export function StudyNotesScreen({ navigation, route }: any) {
                     {d.all_job?.status === 'failed' ? <Banner tone="warn" text={`The last run stopped: ${d.all_job.message || ''}`} />
                       : d.all_job?.status === 'done' ? <Text style={{ color: C.muted, fontSize: 12.5, marginTop: 6 }}>Last run: {d.all_job.message}</Text> : null}
                     <Seg value={pub} onChange={(v: any) => setPub(v)} options={[{ value: '0', label: `Drafts (${d.all_plan.draft})` }, { value: '1', label: `Publish (${d.all_plan.publish})` }]} />
-                    <Text style={{ color: C.muted, fontSize: 12.5 }}>{pub === '1' ? 'Each topic goes live as soon as it is written, and live short AI notes are replaced.' : 'Each topic is saved as a draft for you to check and publish.'} About ${'$'}{(pub === '1' ? d.all_plan.cost_publish : d.all_plan.cost_draft).toFixed(2)} on {d.all_plan.model}.</Text>
+                    <Text style={{ color: C.muted, fontSize: 12.5 }}>{pub === '1' ? 'Each topic goes live as soon as it is written, and live short AI notes are replaced.' : 'Each topic is saved as a draft for you to check and publish.'} About ${(pub === '1' ? d.all_plan.cost_publish : d.all_plan.cost_draft).toFixed(2)} in AI costs.</Text>
                     <Button title="Write full notes for every subject" icon="sparkles" style={{ marginTop: 10 }}
                       disabled={!(pub === '1' ? d.all_plan.publish : d.all_plan.draft)}
                       onPress={async () => { if (await confirm('Write full notes for every subject?', 'This runs in the background for a few hours and uses your Anthropic key.', 'Write')) run(d.all_url || '/mock-jamb/study/notes/write-all', { publish: pub, subject_id: sid ?? '' }); }} />
