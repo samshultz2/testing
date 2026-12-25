@@ -813,3 +813,55 @@ def test_crs_notes_install_for_crs_and_crk(app):
             db.session.delete(db.session.get(Subject, sid))
             db.session.commit()
             ready_notes.reset()
+
+
+def test_every_literature_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import literature, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = {t['name'] for s in _j.load(open('data/jamb_syllabi/literature_in_english.json'))['sections']
+             for t in s['topics']}
+    notes = literature.topics()
+    assert len(coded) == 9 and set(notes) == set(literature.KEYWORDS) == coded
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith('## ') and easy, name
+        assert len(full.split()) > 600, name
+        assert 'Common traps' in full and 'Quick revision' in full, name
+        assert '$' not in body, name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        assert '<script' not in str(tn.render(body)), name
+    assert 'Bluntschli' in notes['Interpretation of the Prescribed Texts']
+    assert 'Sabonville' in notes['Textual Analysis']
+    assert match('Literature in English', 'Hamlet') == 'Interpretation of the Prescribed Texts'
+    assert match('Literature in English', 'Kossoh Town Boy') == 'Textual Analysis'
+    assert match('Literature in English', 'General Literary Terms and Principles') == 'Literary Terms'
+    assert match('Literature in English', 'Writing skills') is None
+
+
+def test_literature_notes_install_and_leave_english_alone(app):
+    from utils import ready_notes, topic_notes as tn
+    assert ready_notes.module_for('English Language') is None
+    assert ready_notes.module_for('Use of English') is None
+    assert ready_notes.module_for('Lit. in English').__name__.endswith('.literature')
+    with app.app_context():
+        s = Subject(name='Literature ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN Q ' + uuid.uuid4().hex[:6], option_a='a',
+                                        option_b='b', correct_option='A', marks=1, topic='Othello'))
+        db.session.commit()
+        sid = s.id
+        try:
+            assert ready_notes.module_for_subject(s).__name__.endswith('.literature')
+            ready_notes.reset()
+            n = tn.note_for(sid, 'Interpretation of the Prescribed Texts')
+            assert n and n.source == 'ready' and n.status == 'published'
+            assert tn.note_for(sid, 'Othello').body == n.body
+        finally:
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()
+            ready_notes.reset()
