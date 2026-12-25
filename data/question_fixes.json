@@ -1,0 +1,5870 @@
+[
+{
+"fp": "6fa7e5970e66104b",
+"field": "question_text",
+"old": "venier",
+"new": "vernier"
+},
+{
+"fp": "84056abc90e1e8f7",
+"field": "option_c",
+"old": "guage",
+"new": "gauge"
+},
+{
+"fp": "84056abc90e1e8f7",
+"field": "option_c",
+"old": "micometer",
+"new": "micrometer"
+},
+{
+"fp": "c0a7fd68718252dc",
+"field": "option_a",
+"old": "guage",
+"new": "gauge"
+},
+{
+"fp": "ebedcb4087d6aae6",
+"field": "option_c",
+"old": "lenght",
+"new": "length"
+},
+{
+"fp": "25a433c8990dfd57",
+"field": "option_d",
+"old": "accelaration",
+"new": "acceleration"
+},
+{
+"fp": "187b337056fcba86",
+"field": "option_c",
+"old": "dislacement",
+"new": "displacement"
+},
+{
+"fp": "469246ec3115b8f3",
+"field": "option_d",
+"old": "accelaration",
+"new": "acceleration"
+},
+{
+"fp": "38d25ecc8f21116e",
+"field": "question_text",
+"old": "convering",
+"new": "converting"
+},
+{
+"fp": "81623b4265cc8f0a",
+"field": "option_c",
+"old": "mometum",
+"new": "momentum"
+},
+{
+"fp": "c3c184b4c011c7f6",
+"field": "option_a",
+"old": "equillibrium",
+"new": "equilibrium"
+},
+{
+"fp": "cf99316d87fd1e25",
+"field": "question_text",
+"old": "movimg",
+"new": "moving"
+},
+{
+"fp": "9d7395cab6fbb8dd",
+"field": "option_b",
+"old": "momentim",
+"new": "momentum"
+},
+{
+"fp": "628de27638bcdb17",
+"field": "option_e",
+"old": "excerted",
+"new": "exerted"
+},
+{
+"fp": "19f3fc622d73a557",
+"field": "option_d",
+"old": "gound",
+"new": "ground"
+},
+{
+"fp": "86844286609c9f24",
+"field": "option_a",
+"old": "wieght",
+"new": "weight"
+},
+{
+"fp": "ff6ddabb201b7ea5",
+"field": "option_a",
+"old": "maximium",
+"new": "maximum"
+},
+{
+"fp": "2b271c186194ee66",
+"field": "option_b",
+"old": "mauntains",
+"new": "mountains"
+},
+{
+"fp": "c26d8a527417458b",
+"field": "question_text",
+"old": "decceleration",
+"new": "deceleration"
+},
+{
+"fp": "feae08df7b50574c",
+"field": "option_a",
+"old": "accelation",
+"new": "acceleration"
+},
+{
+"fp": "feae08df7b50574c",
+"field": "option_b",
+"old": "instateneous",
+"new": "instantaneous"
+},
+{
+"fp": "be184b29238f7a03",
+"field": "question_text",
+"old": "striaght",
+"new": "straight"
+},
+{
+"fp": "3c8372cf0f5af17d",
+"field": "option_e",
+"old": "beyound",
+"new": "beyond"
+},
+{
+"fp": "9f44098817eefd60",
+"field": "question_text",
+"old": "horizonatlly",
+"new": "horizontally"
+},
+{
+"fp": "974715b440016ae6",
+"field": "option_a",
+"old": "costant",
+"new": "constant"
+},
+{
+"fp": "974715b440016ae6",
+"field": "option_b",
+"old": "conatant",
+"new": "constant"
+},
+{
+"fp": "f09eb4c44b3791de",
+"field": "option_e",
+"old": "varrying",
+"new": "varying"
+},
+{
+"fp": "9fa44ce9e9bd7be0",
+"field": "option_d",
+"old": "lt swings",
+"new": "it swings"
+},
+{
+"fp": "ad29f4557a07ac41",
+"field": "option_d",
+"old": "ponit",
+"new": "point"
+},
+{
+"fp": "ed8251c94d788b8e",
+"field": "question_text",
+"old": "tunning",
+"new": "tuning"
+},
+{
+"fp": "bcb111a9d501f8d6",
+"field": "option_c",
+"old": "frquency",
+"new": "frequency"
+},
+{
+"fp": "9cb9134b7067a7f7",
+"field": "option_b",
+"old": "obsorb",
+"new": "absorb"
+},
+{
+"fp": "cfcbda8e5d8bacc3",
+"field": "option_b",
+"old": "striaght",
+"new": "straight"
+},
+{
+"fp": "a0524474b3adbaac",
+"field": "option_d",
+"old": "equatior",
+"new": "equator"
+},
+{
+"fp": "a5bc6c9144dcce31",
+"field": "question_text",
+"old": "ewuations",
+"new": "equations"
+},
+{
+"fp": "b960016e0b5c831f",
+"field": "option_b",
+"old": "diretion",
+"new": "direction"
+},
+{
+"fp": "f9fe0e2931f0abc8",
+"field": "option_a",
+"old": "adirection",
+"new": "a direction"
+},
+{
+"fp": "f9fe0e2931f0abc8",
+"field": "option_b",
+"old": "adirection",
+"new": "a direction"
+},
+{
+"fp": "f9fe0e2931f0abc8",
+"field": "option_c",
+"old": "adirection",
+"new": "a direction"
+},
+{
+"fp": "f9fe0e2931f0abc8",
+"field": "option_d",
+"old": "adirection",
+"new": "a direction"
+},
+{
+"fp": "f9fe0e2931f0abc8",
+"field": "option_e",
+"old": "adirection",
+"new": "a direction"
+},
+{
+"fp": "c43db3937e8ca3a6",
+"field": "option_c",
+"old": "addding",
+"new": "adding"
+},
+{
+"fp": "4d41397bb15217c0",
+"field": "option_c",
+"old": "oposite",
+"new": "opposite"
+},
+{
+"fp": "4d41397bb15217c0",
+"field": "option_d",
+"old": "coplaner",
+"new": "coplanar"
+},
+{
+"fp": "6adb8a7714f5babb",
+"field": "option_d",
+"old": "nemispherical",
+"new": "hemispherical"
+},
+{
+"fp": "9f9ea35768b5d2ea",
+"field": "option_e",
+"old": "indeterninate",
+"new": "indeterminate"
+},
+{
+"fp": "24459da91882d99f",
+"field": "option_b",
+"old": "viscocity",
+"new": "viscosity"
+},
+{
+"fp": "97a7664e836fab69",
+"field": "option_d",
+"old": "cohension",
+"new": "cohesion"
+},
+{
+"fp": "fb4863765a2926f1",
+"field": "question_text",
+"old": "bulding",
+"new": "building"
+},
+{
+"fp": "c69d85ab1b272709",
+"field": "option_e",
+"old": "kninetic",
+"new": "kinetic"
+},
+{
+"fp": "955908b2ea3f18ed",
+"field": "question_text",
+"old": "exhausible",
+"new": "exhaustible"
+},
+{
+"fp": "8cfdae3a53facf4c",
+"field": "option_c",
+"old": "slowdown the",
+"new": "slow down the"
+},
+{
+"fp": "761ae235959896cf",
+"field": "option_a",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "78b051e917bb8d40",
+"field": "option_a",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "14e29d408d0c188d",
+"field": "question_text",
+"old": "fiqure",
+"new": "figure"
+},
+{
+"fp": "c86847f5f926d423",
+"field": "option_b",
+"old": "elsatic",
+"new": "elastic"
+},
+{
+"fp": "c86847f5f926d423",
+"field": "option_d",
+"old": "elsatic",
+"new": "elastic"
+},
+{
+"fp": "be878d85aed0b272",
+"field": "option_a",
+"old": "prtion",
+"new": "portion"
+},
+{
+"fp": "a0363dc2ef751e6d",
+"field": "question_text",
+"old": "lenth",
+"new": "length"
+},
+{
+"fp": "679705d34ae3bd58",
+"field": "question_text",
+"old": "id transmitted",
+"new": "is transmitted"
+},
+{
+"fp": "679705d34ae3bd58",
+"field": "option_a",
+"old": "archimede's principle",
+"new": "Archimedes' principle"
+},
+{
+"fp": "679705d34ae3bd58",
+"field": "option_c",
+"old": "pascal's principle heisenberg's",
+"new": "Pascal's principle"
+},
+{
+"fp": "a36acffd9c29cf70",
+"field": "question_text",
+"old": "priston",
+"new": "piston"
+},
+{
+"fp": "dedc4fe9a2cd7e95",
+"field": "option_c",
+"old": "botton",
+"new": "bottom"
+},
+{
+"fp": "b3b1dd2b80d1a355",
+"field": "option_a",
+"old": "archimede's principle",
+"new": "Archimedes' principle"
+},
+{
+"fp": "d8ca7c9611645afb",
+"field": "option_d",
+"old": "tempersture",
+"new": "temperature"
+},
+{
+"fp": "c32fb3ba5db1cd80",
+"field": "option_b",
+"old": "foats",
+"new": "floats"
+},
+{
+"fp": "c32fb3ba5db1cd80",
+"field": "option_c",
+"old": "foats",
+"new": "floats"
+},
+{
+"fp": "c32fb3ba5db1cd80",
+"field": "option_d",
+"old": "foats",
+"new": "floats"
+},
+{
+"fp": "732138de1360d403",
+"field": "option_d",
+"old": "viscousity",
+"new": "viscosity"
+},
+{
+"fp": "732138de1360d403",
+"field": "option_e",
+"old": "viscousity",
+"new": "viscosity"
+},
+{
+"fp": "a2e0c3435355591e",
+"field": "option_c",
+"old": "dendity",
+"new": "density"
+},
+{
+"fp": "a4313c38095cf3a5",
+"field": "option_a",
+"old": "liqud",
+"new": "liquid"
+},
+{
+"fp": "d5af3b0373cf4353",
+"field": "question_text",
+"old": "thermomemetric",
+"new": "thermometric"
+},
+{
+"fp": "d5af3b0373cf4353",
+"field": "question_text",
+"old": "propeties",
+"new": "properties"
+},
+{
+"fp": "4b0b56dd5327c4a6",
+"field": "option_c",
+"old": "platinium",
+"new": "platinum"
+},
+{
+"fp": "9ff5747f3c93f2ee",
+"field": "option_b",
+"old": "expanssion",
+"new": "expansion"
+},
+{
+"fp": "7871ffe6868d321e",
+"field": "option_b",
+"old": "capacty",
+"new": "capacity"
+},
+{
+"fp": "82e1e27b9df89d1f",
+"field": "option_a",
+"old": "temprature",
+"new": "temperature"
+},
+{
+"fp": "16c64e85cbe05991",
+"field": "option_e",
+"old": "specitic",
+"new": "specific"
+},
+{
+"fp": "9f12a0d360b4ccba",
+"field": "option_c",
+"old": "highter",
+"new": "higher"
+},
+{
+"fp": "517537395031e3f6",
+"field": "option_a",
+"old": "breeae",
+"new": "breeze"
+},
+{
+"fp": "517537395031e3f6",
+"field": "option_d",
+"old": "impurites",
+"new": "impurities"
+},
+{
+"fp": "6c0619fd7891925a",
+"field": "option_a",
+"old": "veporization",
+"new": "vaporization"
+},
+{
+"fp": "6c0619fd7891925a",
+"field": "option_c",
+"old": "viscious",
+"new": "viscous"
+},
+{
+"fp": "68d19dfebf282f94",
+"field": "option_b",
+"old": "posses greater",
+"new": "possesses greater"
+},
+{
+"fp": "68d19dfebf282f94",
+"field": "option_d",
+"old": "panetrates",
+"new": "penetrates"
+},
+{
+"fp": "f600080f7383c250",
+"field": "option_a",
+"old": "exoands",
+"new": "expands"
+},
+{
+"fp": "ceb5df23dba44309",
+"field": "question_text",
+"old": "lenght",
+"new": "length"
+},
+{
+"fp": "99aaa39261f2c9ba",
+"field": "option_a",
+"old": "emmision",
+"new": "emission"
+},
+{
+"fp": "185a8f91f6c2e746",
+"field": "question_text",
+"old": "expansitivity",
+"new": "expansivity"
+},
+{
+"fp": "302f11a818b4295e",
+"field": "question_text",
+"old": "expansitivity",
+"new": "expansivity"
+},
+{
+"fp": "df5bc97e21ece08b",
+"field": "option_b",
+"old": "beter",
+"new": "better"
+},
+{
+"fp": "333ce52338e51ab7",
+"field": "option_b",
+"old": "uniformily",
+"new": "uniformly"
+},
+{
+"fp": "20d0d2643bda0317",
+"field": "question_text",
+"old": "followng",
+"new": "following"
+},
+{
+"fp": "1d6d5ab4b891d698",
+"field": "option_c",
+"old": "moleculees",
+"new": "molecules"
+},
+{
+"fp": "1d6d5ab4b891d698",
+"field": "option_d",
+"old": "decreses",
+"new": "decreases"
+},
+{
+"fp": "ef775592fc5da9b1",
+"field": "option_a",
+"old": "proprotional",
+"new": "proportional"
+},
+{
+"fp": "9f04a1abef6f514e",
+"field": "option_d",
+"old": "amosphere",
+"new": "atmosphere"
+},
+{
+"fp": "d840cba1432d20cb",
+"field": "option_d",
+"old": "tripple",
+"new": "triple"
+},
+{
+"fp": "bef6e744f0235f0b",
+"field": "option_c",
+"old": "presssure",
+"new": "pressure"
+},
+{
+"fp": "ed6cae055c4ad37a",
+"field": "option_c",
+"old": "thier",
+"new": "their"
+},
+{
+"fp": "ed6cae055c4ad37a",
+"field": "option_d",
+"old": "massess",
+"new": "masses"
+},
+{
+"fp": "f2fac5a27fc89dfe",
+"field": "option_a",
+"old": "sponteneously",
+"new": "spontaneously"
+},
+{
+"fp": "78f8c0e10cd6cdd5",
+"field": "option_a",
+"old": "adhension",
+"new": "adhesion"
+},
+{
+"fp": "78f8c0e10cd6cdd5",
+"field": "option_b",
+"old": "adhension",
+"new": "adhesion"
+},
+{
+"fp": "78f8c0e10cd6cdd5",
+"field": "option_b",
+"old": "cohension",
+"new": "cohesion"
+},
+{
+"fp": "5e33776bf9be8137",
+"field": "option_d",
+"old": "cohensive",
+"new": "cohesive"
+},
+{
+"fp": "29ad6d79a16e4951",
+"field": "option_a",
+"old": "capilarity",
+"new": "capillarity"
+},
+{
+"fp": "749624e5f0b9c76c",
+"field": "option_c",
+"old": "baloon",
+"new": "balloon"
+},
+{
+"fp": "316847b3a211d748",
+"field": "option_d",
+"old": "inceases",
+"new": "increases"
+},
+{
+"fp": "c4e2d2bbf3e4cc94",
+"field": "option_a",
+"old": "incease",
+"new": "increase"
+},
+{
+"fp": "7625f5f4b6643721",
+"field": "option_e",
+"old": "celcius",
+"new": "celsius"
+},
+{
+"fp": "8c5230be43d2e524",
+"field": "option_a",
+"old": "covection",
+"new": "convection"
+},
+{
+"fp": "84e8b4d5511845d7",
+"field": "option_b",
+"old": "diplacement",
+"new": "displacement"
+},
+{
+"fp": "112e3a1b83dff7b4",
+"field": "option_d",
+"old": "lenght",
+"new": "length"
+},
+{
+"fp": "4fd8c8bc48482433",
+"field": "option_b",
+"old": "relection",
+"new": "reflection"
+},
+{
+"fp": "cae445045c3fc60f",
+"field": "question_text",
+"old": "resultimg",
+"new": "resulting"
+},
+{
+"fp": "aaf1bf2c0c34e983",
+"field": "option_a",
+"old": "lonitudinal",
+"new": "longitudinal"
+},
+{
+"fp": "aaf1bf2c0c34e983",
+"field": "option_d",
+"old": "progessive",
+"new": "progressive"
+},
+{
+"fp": "9ec1f54e03b52449",
+"field": "option_c",
+"old": "wavelenght",
+"new": "wavelength"
+},
+{
+"fp": "a36fb813dfe8d60e",
+"field": "option_d",
+"old": "one-quater",
+"new": "one-quarter"
+},
+{
+"fp": "421ce51047aefca5",
+"field": "question_text",
+"old": "tunning",
+"new": "tuning"
+},
+{
+"fp": "b4a14046b553fc7e",
+"field": "option_b",
+"old": "inteference",
+"new": "interference"
+},
+{
+"fp": "0131f89546872300",
+"field": "option_b",
+"old": "reflecte sound",
+"new": "reflected sound"
+},
+{
+"fp": "0131f89546872300",
+"field": "option_b",
+"old": "reverbration",
+"new": "reverberation"
+},
+{
+"fp": "b9a70defe07237cf",
+"field": "option_d",
+"old": "reveraberation",
+"new": "reverberation"
+},
+{
+"fp": "54fe485aa30b4273",
+"field": "option_d",
+"old": "doulbed",
+"new": "doubled"
+},
+{
+"fp": "b76e01236e36b5b1",
+"field": "option_c",
+"old": "revibration",
+"new": "reverberation"
+},
+{
+"fp": "3c3c2342eb685ce6",
+"field": "question_text",
+"old": "air is is directly",
+"new": "air is directly"
+},
+{
+"fp": "3c3c2342eb685ce6",
+"field": "option_c",
+"old": "celcius",
+"new": "celsius"
+},
+{
+"fp": "3c3c2342eb685ce6",
+"field": "option_d",
+"old": "square roor",
+"new": "square root"
+},
+{
+"fp": "d0bcd027a816f539",
+"field": "option_d",
+"old": "lron",
+"new": "iron"
+},
+{
+"fp": "d49950fe50630899",
+"field": "option_a",
+"old": "pressue",
+"new": "pressure"
+},
+{
+"fp": "6cf6e55c72759872",
+"field": "question_text",
+"old": "sationary",
+"new": "stationary"
+},
+{
+"fp": "ff81ec1a0c56ef37",
+"field": "option_d",
+"old": "reverbration",
+"new": "reverberation"
+},
+{
+"fp": "d0c9ebc84675c49c",
+"field": "option_c",
+"old": "tunning",
+"new": "tuning"
+},
+{
+"fp": "be6eae30cd515551",
+"field": "option_d",
+"old": "sqare",
+"new": "square"
+},
+{
+"fp": "0954460eb39c3d13",
+"field": "option_a",
+"old": "flourescent",
+"new": "fluorescent"
+},
+{
+"fp": "0954460eb39c3d13",
+"field": "option_a",
+"old": "incadescent",
+"new": "incandescent"
+},
+{
+"fp": "0954460eb39c3d13",
+"field": "option_d",
+"old": "incadescent",
+"new": "incandescent"
+},
+{
+"fp": "013ff3297478c984",
+"field": "option_b",
+"old": "magnifiation",
+"new": "magnification"
+},
+{
+"fp": "bf5d48cb6a79b896",
+"field": "option_d",
+"old": "beyound",
+"new": "beyond"
+},
+{
+"fp": "1c478d3b71e043b1",
+"field": "question_text",
+"old": "raduis",
+"new": "radius"
+},
+{
+"fp": "a30c2e3a54ffe119",
+"field": "option_a",
+"old": "convature",
+"new": "curvature"
+},
+{
+"fp": "0b64dd4c9e28452e",
+"field": "option_c",
+"old": "curveture",
+"new": "curvature"
+},
+{
+"fp": "4658b5f9c269d0c9",
+"field": "question_text",
+"old": "refeactive",
+"new": "refractive"
+},
+{
+"fp": "da892dc40174527a",
+"field": "question_text",
+"old": "thicher",
+"new": "thicker"
+},
+{
+"fp": "b799ab5ad2946044",
+"field": "option_a",
+"old": "legth",
+"new": "length"
+},
+{
+"fp": "6d097caf7405eb20",
+"field": "option_d",
+"old": "magnidied",
+"new": "magnified"
+},
+{
+"fp": "179a9b818b23f99d",
+"field": "option_b",
+"old": "hypermatropia",
+"new": "hypermetropia"
+},
+{
+"fp": "dc7edca922707eb5",
+"field": "option_b",
+"old": "terrestial",
+"new": "terrestrial"
+},
+{
+"fp": "d5095cf28dd7d383",
+"field": "option_d",
+"old": "wih that",
+"new": "with that"
+},
+{
+"fp": "a142cd9b329df8a7",
+"field": "question_text",
+"old": "accomodation",
+"new": "accommodation"
+},
+{
+"fp": "dab2e3ffb9682c5d",
+"field": "option_c",
+"old": "accomodation",
+"new": "accommodation"
+},
+{
+"fp": "c7ee7ed1a948fa8e",
+"field": "option_a",
+"old": "binoculas",
+"new": "binoculars"
+},
+{
+"fp": "39f7df6914c33968",
+"field": "option_b",
+"old": "virteous",
+"new": "vitreous"
+},
+{
+"fp": "bab8287ecab25ac6",
+"field": "option_d",
+"old": "diaphram",
+"new": "diaphragm"
+},
+{
+"fp": "d43bb031db2e4d52",
+"field": "option_a",
+"old": "grester",
+"new": "greater"
+},
+{
+"fp": "a2f772a3565314f7",
+"field": "question_text",
+"old": "disperson",
+"new": "dispersion"
+},
+{
+"fp": "a6db3cd6dc688fe8",
+"field": "option_c",
+"old": "traingular",
+"new": "triangular"
+},
+{
+"fp": "8800f25f1ab69e18",
+"field": "option_e",
+"old": "ligth",
+"new": "light"
+},
+{
+"fp": "61c3913af3cdcecc",
+"field": "question_text",
+"old": "increaasing",
+"new": "increasing"
+},
+{
+"fp": "f221e1f4366d79ba",
+"field": "option_b",
+"old": "flourescence",
+"new": "fluorescence"
+},
+{
+"fp": "f221e1f4366d79ba",
+"field": "option_d",
+"old": "wavelenghts",
+"new": "wavelengths"
+},
+{
+"fp": "99c32a6a3e3e63e7",
+"field": "question_text",
+"old": "seperated",
+"new": "separated"
+},
+{
+"fp": "7fbfec08488ebfb8",
+"field": "option_a",
+"old": "chargeed",
+"new": "charged"
+},
+{
+"fp": "d7bc42faa3388e6f",
+"field": "option_b",
+"old": "equibrium",
+"new": "equilibrium"
+},
+{
+"fp": "d7bc42faa3388e6f",
+"field": "option_c",
+"old": "protrons",
+"new": "protons"
+},
+{
+"fp": "3d3ab36d32d230b8",
+"field": "question_text",
+"old": "couloumb",
+"new": "coulomb"
+},
+{
+"fp": "663f1dc0000cc04e",
+"field": "option_a",
+"old": "electrophorous",
+"new": "electrophorus"
+},
+{
+"fp": "4c6695de4113f15e",
+"field": "option_b",
+"old": "eletric",
+"new": "electric"
+},
+{
+"fp": "9ddc51954317cf40",
+"field": "question_text",
+"old": "seperated",
+"new": "separated"
+},
+{
+"fp": "c96b2d9e5d409d96",
+"field": "option_b",
+"old": "optential",
+"new": "potential"
+},
+{
+"fp": "20cd6e240a15086f",
+"field": "option_a",
+"old": "nickle",
+"new": "nickel"
+},
+{
+"fp": "6686fb80f214a930",
+"field": "option_a",
+"old": "perioxide",
+"new": "peroxide"
+},
+{
+"fp": "c63c7ce01bba2a25",
+"field": "option_b",
+"old": "1,5V",
+"new": "1.5V",
+"exact": true
+},
+{
+"fp": "6c7df0903e01ae05",
+"field": "question_text",
+"old": "nickei",
+"new": "nickel"
+},
+{
+"fp": "cfc04deb9f516ca5",
+"field": "question_text",
+"old": "lenclanche",
+"new": "leclanche"
+},
+{
+"fp": "9cf59948e62d10bf",
+"field": "option_b",
+"old": "continously",
+"new": "continuously"
+},
+{
+"fp": "02a77ad76a7b7a27",
+"field": "question_text",
+"old": "laclanche",
+"new": "leclanche"
+},
+{
+"fp": "43834ccbc1c9f743",
+"field": "question_text",
+"old": "magnanese",
+"new": "manganese"
+},
+{
+"fp": "720ca2d77dadaefa",
+"field": "question_text",
+"old": "restivity",
+"new": "resistivity"
+},
+{
+"fp": "a9626c6b0c954c96",
+"field": "option_b",
+"old": "conneceted",
+"new": "connected"
+},
+{
+"fp": "c96317e3bef4df60",
+"field": "option_a",
+"old": "electroytes",
+"new": "electrolytes"
+},
+{
+"fp": "01455d54b8a18d0d",
+"field": "question_text",
+"old": "siilar",
+"new": "similar"
+},
+{
+"fp": "917dbc386b993198",
+"field": "option_a",
+"old": "trasformers",
+"new": "transformers"
+},
+{
+"fp": "d785fe9f2ca09e5a",
+"field": "question_text",
+"old": "a Current, l passes",
+"new": "a current, I passes",
+"exact": true
+},
+{
+"fp": "d785fe9f2ca09e5a",
+"field": "option_a",
+"old": "V²lt",
+"new": "V²It",
+"exact": true
+},
+{
+"fp": "d785fe9f2ca09e5a",
+"field": "option_c",
+"old": "l²Rt",
+"new": "I²Rt",
+"exact": true
+},
+{
+"fp": "d785fe9f2ca09e5a",
+"field": "option_d",
+"old": "lR²tR",
+"new": "IR²t",
+"exact": true
+},
+{
+"fp": "2580a8b5a37b4a23",
+"field": "option_d",
+"old": "strangth",
+"new": "strength"
+},
+{
+"fp": "8ac27c6dc9059e3b",
+"field": "question_text",
+"old": "curent",
+"new": "current"
+},
+{
+"fp": "a036a295da5a820c",
+"field": "option_a",
+"old": "iron fillings",
+"new": "iron filings"
+},
+{
+"fp": "fbc77c1408d3fe64",
+"field": "option_a",
+"old": "magnnetic",
+"new": "magnetic"
+},
+{
+"fp": "15e04414d7e312a9",
+"field": "question_text",
+"old": "influnce",
+"new": "influence"
+},
+{
+"fp": "36eaba127fe17761",
+"field": "option_a",
+"old": "magnetic held",
+"new": "magnetic field"
+},
+{
+"fp": "36eaba127fe17761",
+"field": "option_d",
+"old": "magnetic held",
+"new": "magnetic field"
+},
+{
+"fp": "aa837465c5a0a38a",
+"field": "option_a",
+"old": "iron fillings",
+"new": "iron filings"
+},
+{
+"fp": "240629955df7ceb4",
+"field": "option_d",
+"old": "recievers",
+"new": "receivers"
+},
+{
+"fp": "e16fb8136e05efe0",
+"field": "option_b",
+"old": "ammenter",
+"new": "ammeter"
+},
+{
+"fp": "18270b13a756b1a1",
+"field": "option_b",
+"old": "mechanival",
+"new": "mechanical"
+},
+{
+"fp": "3403901377c8a808",
+"field": "option_c",
+"old": "stength",
+"new": "strength"
+},
+{
+"fp": "91381dc1872007fb",
+"field": "question_text",
+"old": "magnetic held",
+"new": "magnetic field"
+},
+{
+"fp": "91381dc1872007fb",
+"field": "question_text",
+"old": "magnitude C.01 T",
+"new": "magnitude 0.01 T",
+"exact": true
+},
+{
+"fp": "91381dc1872007fb",
+"field": "question_text",
+"old": "1.5ms'2",
+"new": "1.5 ms⁻¹",
+"exact": true
+},
+{
+"fp": "64afeafd5b3de386",
+"field": "option_c",
+"old": "towargs",
+"new": "towards"
+},
+{
+"fp": "b59bf91c28395062",
+"field": "question_text",
+"old": "milliameter",
+"new": "milliammeter"
+},
+{
+"fp": "e641dfc7727c7cfc",
+"field": "question_text",
+"old": "milliameter",
+"new": "milliammeter"
+},
+{
+"fp": "adb14301540cfa1a",
+"field": "question_text",
+"old": "arespectively",
+"new": "respectively"
+},
+{
+"fp": "f946b98d4186d7f8",
+"field": "option_d",
+"old": "magnetic held",
+"new": "magnetic field"
+},
+{
+"fp": "19fbe1265955cedd",
+"field": "option_b",
+"old": "amphere",
+"new": "ampere"
+},
+{
+"fp": "13a170128d843bf5",
+"field": "option_d",
+"old": "stonger",
+"new": "stronger"
+},
+{
+"fp": "2fb10a9ece5431bc",
+"field": "option_d",
+"old": "posible",
+"new": "possible"
+},
+{
+"fp": "b06052778e264b17",
+"field": "option_a",
+"old": "voltge",
+"new": "voltage"
+},
+{
+"fp": "f1f810648ef07c14",
+"field": "question_text",
+"old": "reasonance",
+"new": "resonance"
+},
+{
+"fp": "9fbbbcc2f4c0e6e5",
+"field": "option_d",
+"old": "volatge",
+"new": "voltage"
+},
+{
+"fp": "b9affa054ffc5b0f",
+"field": "option_a",
+"old": "presssure",
+"new": "pressure"
+},
+{
+"fp": "d0a9b89dcc10cd52",
+"field": "option_b",
+"old": "charwick",
+"new": "chadwick"
+},
+{
+"fp": "bc52a3c62e7d6e90",
+"field": "question_text",
+"old": "expressess",
+"new": "expresses"
+},
+{
+"fp": "bc52a3c62e7d6e90",
+"field": "question_text",
+"old": "heinsberg",
+"new": "heisenberg"
+},
+{
+"fp": "170878e49b0cdb13",
+"field": "option_c",
+"old": "estmate",
+"new": "estimate"
+},
+{
+"fp": "07be5764d8240464",
+"field": "option_b",
+"old": "miving",
+"new": "moving"
+},
+{
+"fp": "07be5764d8240464",
+"field": "option_c",
+"old": "therefoer",
+"new": "therefore"
+},
+{
+"fp": "289385393ac42417",
+"field": "question_text",
+"old": "enegy",
+"new": "energy"
+},
+{
+"fp": "4adc315a764ddc2e",
+"field": "option_a",
+"old": "elecrons",
+"new": "electrons"
+},
+{
+"fp": "4adc315a764ddc2e",
+"field": "option_b",
+"old": "fraquency",
+"new": "frequency"
+},
+{
+"fp": "4adc315a764ddc2e",
+"field": "option_b",
+"old": "elecrons",
+"new": "electrons"
+},
+{
+"fp": "4adc315a764ddc2e",
+"field": "option_d",
+"old": "fraquency",
+"new": "frequency"
+},
+{
+"fp": "6b27e66e38256d43",
+"field": "option_b",
+"old": "particules",
+"new": "particles"
+},
+{
+"fp": "6a24e70ddaf243df",
+"field": "question_text",
+"old": "preffered",
+"new": "preferred"
+},
+{
+"fp": "8c13cec3d5460e2a",
+"field": "option_b",
+"old": "radioactve",
+"new": "radioactive"
+},
+{
+"fp": "8c13cec3d5460e2a",
+"field": "option_b",
+"old": "bye product",
+"new": "by-product"
+},
+{
+"fp": "57d3ea82533675a2",
+"field": "option_a",
+"old": "movimg",
+"new": "moving"
+},
+{
+"fp": "bee95c1a8d8efe13",
+"field": "option_d",
+"old": "frank-hertz",
+"new": "Franck-Hertz"
+},
+{
+"fp": "72f66882ed7201f6",
+"field": "option_e",
+"old": "thermonic",
+"new": "thermionic"
+},
+{
+"fp": "a9c5b11de73cb161",
+"field": "option_d",
+"old": "maximium",
+"new": "maximum"
+},
+{
+"fp": "5d87b8c55e81817b",
+"field": "question_text",
+"old": "flourescent",
+"new": "fluorescent"
+},
+{
+"fp": "f79b37caa31b4b03",
+"field": "option_b",
+"old": "prton",
+"new": "proton"
+},
+{
+"fp": "97c6a51069304045",
+"field": "option_c",
+"old": "alminium",
+"new": "aluminium"
+},
+{
+"fp": "de9b1a7acad56bc7",
+"field": "option_a",
+"old": "marie curve",
+"new": "Marie Curie"
+},
+{
+"fp": "de9b1a7acad56bc7",
+"field": "option_c",
+"old": "henn becquerel",
+"new": "Henri Becquerel"
+},
+{
+"fp": "668994c1ae36babe",
+"field": "option_b",
+"old": "frquency",
+"new": "frequency"
+},
+{
+"fp": "df9c70e9970624c3",
+"field": "option_b",
+"old": "emision",
+"new": "emission"
+},
+{
+"fp": "df9c70e9970624c3",
+"field": "option_c",
+"old": "emision",
+"new": "emission"
+},
+{
+"fp": "3e6f128fe044754e",
+"field": "option_e",
+"old": "poperties",
+"new": "properties"
+},
+{
+"fp": "19544a1e94028dc3",
+"field": "option_a",
+"old": "nuetrons",
+"new": "neutrons"
+},
+{
+"fp": "931a79ccf4f5cf47",
+"field": "option_d",
+"old": "incuident",
+"new": "incident"
+},
+{
+"fp": "621cead7963152ca",
+"field": "option_d",
+"old": "particule",
+"new": "particle"
+},
+{
+"fp": "de49f3eba610babd",
+"field": "option_a",
+"old": "differnt",
+"new": "different"
+},
+{
+"fp": "de49f3eba610babd",
+"field": "option_b",
+"old": "num,ber",
+"new": "number"
+},
+{
+"fp": "cca6946e00304016",
+"field": "option_c",
+"old": "anplifier",
+"new": "amplifier"
+},
+{
+"fp": "be3985e017183e20",
+"field": "question_text",
+"old": "meltig",
+"new": "melting"
+},
+{
+"fp": "84cc58342d7565bc",
+"field": "question_text",
+"old": "seperate",
+"new": "separate"
+},
+{
+"fp": "e386a40158c71bb1",
+"field": "option_a",
+"old": "netralization",
+"new": "neutralization"
+},
+{
+"fp": "5b6fe147d58317d2",
+"field": "option_a",
+"old": "evapouration",
+"new": "evaporation"
+},
+{
+"fp": "a66bcd086d8baef8",
+"field": "option_c",
+"old": "oocurs",
+"new": "occurs"
+},
+{
+"fp": "b0e59fc4ed717972",
+"field": "option_b",
+"old": "distilation",
+"new": "distillation"
+},
+{
+"fp": "6c2f9e287f5e931e",
+"field": "option_a",
+"old": "dissoultion",
+"new": "dissolution"
+},
+{
+"fp": "11b2938fdd710487",
+"field": "option_d",
+"old": "sedimentaion",
+"new": "sedimentation"
+},
+{
+"fp": "e78d31c4557b4a06",
+"field": "option_a",
+"old": "filteration",
+"new": "filtration"
+},
+{
+"fp": "332b1c86d7e7abf8",
+"field": "option_c",
+"old": "iondine",
+"new": "iodine"
+},
+{
+"fp": "d6f748dc6907ea30",
+"field": "option_b",
+"old": "contanining",
+"new": "containing"
+},
+{
+"fp": "f23eac5b5b1f6fe4",
+"field": "option_a",
+"old": "liqiud",
+"new": "liquid"
+},
+{
+"fp": "7fcf8a621c604506",
+"field": "option_d",
+"old": "pasrticles",
+"new": "particles"
+},
+{
+"fp": "fdeaf6af0289f54e",
+"field": "option_d",
+"old": "iron fillings",
+"new": "iron filings"
+},
+{
+"fp": "6a842d8afa7b5284",
+"field": "option_a",
+"old": "strirring",
+"new": "stirring"
+},
+{
+"fp": "b2d1387b662e377d",
+"field": "option_c",
+"old": "phosphurous",
+"new": "phosphorus"
+},
+{
+"fp": "b2d1387b662e377d",
+"field": "option_e",
+"old": "iodie",
+"new": "iodine"
+},
+{
+"fp": "235b26f0bf6df056",
+"field": "question_text",
+"old": "tetraoxosuphate",
+"new": "tetraoxosulphate"
+},
+{
+"fp": "ff0b5f8c5fc3453f",
+"field": "question_text",
+"old": "exibit",
+"new": "exhibit"
+},
+{
+"fp": "8ab6d2c15ec6e9ff",
+"field": "option_d",
+"old": "tynadal",
+"new": "tyndall"
+},
+{
+"fp": "611f4abd12be9340",
+"field": "option_b",
+"old": "boling",
+"new": "boiling"
+},
+{
+"fp": "a3d1605128f5d63c",
+"field": "question_text",
+"old": "phenomenna",
+"new": "phenomena"
+},
+{
+"fp": "431f12fd345f27b4",
+"field": "option_b",
+"old": "liqiud",
+"new": "liquid"
+},
+{
+"fp": "bb8d291daf272282",
+"field": "option_a",
+"old": "tyndal",
+"new": "tyndall"
+},
+{
+"fp": "7083aee70f51206f",
+"field": "question_text",
+"old": "hydroden",
+"new": "hydrogen"
+},
+{
+"fp": "6aa64c66bd9dcb07",
+"field": "question_text",
+"old": "lowerst",
+"new": "lowest"
+},
+{
+"fp": "c0d2a686c294df83",
+"field": "option_b",
+"old": "negligble",
+"new": "negligible"
+},
+{
+"fp": "78b71d8322e62813",
+"field": "option_a",
+"old": "samll",
+"new": "small"
+},
+{
+"fp": "762b6f81b39164f5",
+"field": "option_b",
+"old": "reversiblility",
+"new": "reversibility"
+},
+{
+"fp": "762b6f81b39164f5",
+"field": "option_b",
+"old": "equlibrium",
+"new": "equilibrium"
+},
+{
+"fp": "3d0ddeb6a5f1edd8",
+"field": "option_b",
+"old": "positvely",
+"new": "positively"
+},
+{
+"fp": "1965fe35a72ec733",
+"field": "option_d",
+"old": "elemets",
+"new": "elements"
+},
+{
+"fp": "de6286bea94338fb",
+"field": "option_b",
+"old": "cathoda",
+"new": "cathode"
+},
+{
+"fp": "b4d2677232a58c21",
+"field": "option_a",
+"old": "monoatmic",
+"new": "monoatomic"
+},
+{
+"fp": "1fa5ca96eb7272e1",
+"field": "option_c",
+"old": "numbeer",
+"new": "number"
+},
+{
+"fp": "c0fa2b30bb6fe5b1",
+"field": "option_b",
+"old": "lron",
+"new": "iron"
+},
+{
+"fp": "37004151d38daac2",
+"field": "option_d",
+"old": "acrosss",
+"new": "across"
+},
+{
+"fp": "b4c81e59e968ee40",
+"field": "option_d",
+"old": "lonization",
+"new": "ionization"
+},
+{
+"fp": "e255cea7bc2d82ab",
+"field": "option_a",
+"old": "electronegativy",
+"new": "electronegativity"
+},
+{
+"fp": "e255cea7bc2d82ab",
+"field": "option_c",
+"old": "radluc",
+"new": "radius"
+},
+{
+"fp": "e255cea7bc2d82ab",
+"field": "option_d",
+"old": "lonlzation",
+"new": "ionization"
+},
+{
+"fp": "7a29e3d290e57df4",
+"field": "option_b",
+"old": "enegy",
+"new": "energy"
+},
+{
+"fp": "3ec6677e9d7917e7",
+"field": "option_c",
+"old": "electon",
+"new": "electron"
+},
+{
+"fp": "b3868d2a852290da",
+"field": "question_text",
+"old": "explaqins",
+"new": "explains"
+},
+{
+"fp": "add8a61fcd2fefdb",
+"field": "option_a",
+"old": "potenial",
+"new": "potential"
+},
+{
+"fp": "5f78dd84ca070aaa",
+"field": "option_b",
+"old": "viscocity",
+"new": "viscosity"
+},
+{
+"fp": "cda0462bc07d92e2",
+"field": "option_d",
+"old": "vander waals",
+"new": "van der Waals"
+},
+{
+"fp": "3ab460f81e8480f3",
+"field": "option_c",
+"old": "hybirdized",
+"new": "hybridized"
+},
+{
+"fp": "03c42cca0a92b771",
+"field": "option_e",
+"old": "lron",
+"new": "iron"
+},
+{
+"fp": "e7b4fd58827d0172",
+"field": "option_b",
+"old": "repaidly",
+"new": "rapidly"
+},
+{
+"fp": "14021a6968b6f015",
+"field": "option_d",
+"old": "metalllic",
+"new": "metallic"
+},
+{
+"fp": "ae51c0fcde8c3ca4",
+"field": "option_e",
+"old": "tarnsferred",
+"new": "transferred"
+},
+{
+"fp": "03bee85e62b65746",
+"field": "option_b",
+"old": "lavoiser",
+"new": "lavoisier"
+},
+{
+"fp": "baa8ae59d4f5f55c",
+"field": "option_b",
+"old": "ieeadiation",
+"new": "irradiation"
+},
+{
+"fp": "f23221e531ac3067",
+"field": "option_b",
+"old": "nuclar",
+"new": "nuclear"
+},
+{
+"fp": "31d93f30c01f5af0",
+"field": "option_b",
+"old": "\\frac{8238}{92}",
+"new": "\\frac{238}{92}",
+"exact": true
+},
+{
+"fp": "31d93f30c01f5af0",
+"field": "option_c",
+"old": "\\frac{8238}{92}",
+"new": "\\frac{238}{92}",
+"exact": true
+},
+{
+"fp": "7a6e2373296395a9",
+"field": "option_c",
+"old": "litgium",
+"new": "lithium"
+},
+{
+"fp": "90eb256707aabf12",
+"field": "option_a",
+"old": "efforescence",
+"new": "efflorescence"
+},
+{
+"fp": "9ac2bc45f650e351",
+"field": "option_a",
+"old": "separete",
+"new": "separate"
+},
+{
+"fp": "1bdea0173c6dcb58",
+"field": "question_text",
+"old": "soluility",
+"new": "solubility"
+},
+{
+"fp": "f962c5bd4851b8bc",
+"field": "option_b",
+"old": "powerdered",
+"new": "powdered"
+},
+{
+"fp": "be44e1f702ac4494",
+"field": "option_d",
+"old": "despersed",
+"new": "dispersed"
+},
+{
+"fp": "886f55a46acdeba9",
+"field": "option_d",
+"old": "dichlorometane",
+"new": "dichloromethane"
+},
+{
+"fp": "cf4899912218d777",
+"field": "question_text",
+"old": "colloides",
+"new": "colloids"
+},
+{
+"fp": "2887c685df62d1e0",
+"field": "option_a",
+"old": "liguid",
+"new": "liquid"
+},
+{
+"fp": "30696dacec7b98e6",
+"field": "option_a",
+"old": "maufacture",
+"new": "manufacture"
+},
+{
+"fp": "24ffc22ba2eafc09",
+"field": "option_d",
+"old": "surphur",
+"new": "sulphur"
+},
+{
+"fp": "9d2cff85d8464d0e",
+"field": "question_text",
+"old": "pyrogalol",
+"new": "pyrogallol"
+},
+{
+"fp": "72b5e4570071ee9e",
+"field": "question_text",
+"old": "ballons",
+"new": "balloons"
+},
+{
+"fp": "dc8b8d79c1460818",
+"field": "question_text",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "dc8b8d79c1460818",
+"field": "option_a",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "e58850148eda6af1",
+"field": "option_d",
+"old": "arygen",
+"new": "oxygen"
+},
+{
+"fp": "b7d46459c62edb5b",
+"field": "option_b",
+"old": "oxgyen",
+"new": "oxygen"
+},
+{
+"fp": "ee7e45076139f89b",
+"field": "option_a",
+"old": "fillaments",
+"new": "filaments"
+},
+{
+"fp": "ee7e45076139f89b",
+"field": "option_b",
+"old": "fillaments",
+"new": "filaments"
+},
+{
+"fp": "ee7e45076139f89b",
+"field": "option_c",
+"old": "fillament",
+"new": "filament"
+},
+{
+"fp": "8e949139e9a0f727",
+"field": "option_a",
+"old": "carbondoxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "8e949139e9a0f727",
+"field": "option_e",
+"old": "carbonioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "417e59da28d0f713",
+"field": "option_a",
+"old": "phosporus",
+"new": "phosphorus"
+},
+{
+"fp": "417e59da28d0f713",
+"field": "option_e",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "af01f46d6f80dee4",
+"field": "option_a",
+"old": "toatl",
+"new": "total"
+},
+{
+"fp": "af01f46d6f80dee4",
+"field": "option_d",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "cd4e57414c8ef416",
+"field": "question_text",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "cd4e57414c8ef416",
+"field": "option_a",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "cd4e57414c8ef416",
+"field": "option_e",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "6e33745e354abf10",
+"field": "option_a",
+"old": "oxgyen",
+"new": "oxygen"
+},
+{
+"fp": "bb4f850980e81fe2",
+"field": "option_d",
+"old": "sulphus",
+"new": "sulphur"
+},
+{
+"fp": "4a3cdb3863bb681f",
+"field": "option_d",
+"old": "chlrofluorocarbons",
+"new": "chlorofluorocarbons"
+},
+{
+"fp": "c62f229882697af4",
+"field": "option_b",
+"old": "ethanedioc",
+"new": "ethanedioic"
+},
+{
+"fp": "15d1eb5fb12b13aa",
+"field": "option_b",
+"old": "barim",
+"new": "barium"
+},
+{
+"fp": "dbc1086123a108e7",
+"field": "option_d",
+"old": "saponiflication",
+"new": "saponification"
+},
+{
+"fp": "fb0af948d545ece0",
+"field": "question_text",
+"old": "hydeochloric",
+"new": "hydrochloric"
+},
+{
+"fp": "fb0af948d545ece0",
+"field": "question_text",
+"old": "subtances",
+"new": "substances"
+},
+{
+"fp": "ab84fd6a8c791816",
+"field": "option_c",
+"old": "trioxocarbnate",
+"new": "trioxocarbonate"
+},
+{
+"fp": "871efe071f640bb5",
+"field": "option_b",
+"old": "hyrogen",
+"new": "hydrogen"
+},
+{
+"fp": "391bec151c0afb65",
+"field": "option_d",
+"old": "ethanedioc",
+"new": "ethanedioic"
+},
+{
+"fp": "ff16b90362f20078",
+"field": "option_c",
+"old": "insolube",
+"new": "insoluble"
+},
+{
+"fp": "c96fc9a50868c22a",
+"field": "option_b",
+"old": "efforescent",
+"new": "efflorescent"
+},
+{
+"fp": "4507e9f1c220b543",
+"field": "option_c",
+"old": "complately",
+"new": "completely"
+},
+{
+"fp": "4507e9f1c220b543",
+"field": "option_d",
+"old": "tetraxosulphate",
+"new": "tetraoxosulphate"
+},
+{
+"fp": "a90448b3be12a7b3",
+"field": "option_e",
+"old": "lron",
+"new": "iron"
+},
+{
+"fp": "7b4ae9cd7cb541c1",
+"field": "option_b",
+"old": "allanoic",
+"new": "alkanoic"
+},
+{
+"fp": "cb4f2b5e991ded26",
+"field": "option_b",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "650fc6fda631dc76",
+"field": "question_text",
+"old": "_((I))",
+"new": "_((l))",
+"exact": true
+},
+{
+"fp": "9dfa44f2dcb24c2f",
+"field": "question_text",
+"old": "manganes",
+"new": "manganese"
+},
+{
+"fp": "cf3b467c99672f4a",
+"field": "question_text",
+"old": "_((I))",
+"new": "_((l))",
+"exact": true
+},
+{
+"fp": "ec425625dd443a7f",
+"field": "option_d",
+"old": "nutralization",
+"new": "neutralization"
+},
+{
+"fp": "9c0d05844e92744a",
+"field": "option_a",
+"old": "strach",
+"new": "starch"
+},
+{
+"fp": "2cf73f7a984c3c0b",
+"field": "question_text",
+"old": "MnO₂ + 4HCI₂ + CI₂ + 2H₂O",
+"new": "MnO₂ + 4HCl → MnCl₂ + Cl₂ + 2H₂O",
+"exact": true
+},
+{
+"fp": "a1eaba782352367e",
+"field": "question_text",
+"old": "maganese",
+"new": "manganese"
+},
+{
+"fp": "041f5c776c0051b9",
+"field": "question_text",
+"old": "gunpower",
+"new": "gunpowder"
+},
+{
+"fp": "c40be199de808310",
+"field": "question_text",
+"old": "electricty",
+"new": "electricity"
+},
+{
+"fp": "eab39b65a41e54f1",
+"field": "question_text",
+"old": "deniell",
+"new": "daniell"
+},
+{
+"fp": "65dc478342e2e60a",
+"field": "option_c",
+"old": "tetaoxsulphate",
+"new": "tetraoxosulphate"
+},
+{
+"fp": "b3dffab1551549c0",
+"field": "option_c",
+"old": "electonegative",
+"new": "electronegative"
+},
+{
+"fp": "35b38b2ed3e05ec6",
+"field": "question_text",
+"old": "sacrifical",
+"new": "sacrificial"
+},
+{
+"fp": "974834bf658b7c8a",
+"field": "option_a",
+"old": "electroposive",
+"new": "electropositive"
+},
+{
+"fp": "437b2fb13faca49e",
+"field": "option_c",
+"old": "electons",
+"new": "electrons"
+},
+{
+"fp": "682ca1f11e3f5d8d",
+"field": "option_b",
+"old": "manesium",
+"new": "magnesium"
+},
+{
+"fp": "a007c2cf532b0650",
+"field": "option_c",
+"old": "4e₋",
+"new": "4e⁻",
+"exact": true
+},
+{
+"fp": "a007c2cf532b0650",
+"field": "option_d",
+"old": "2CI₋",
+"new": "2Cl⁻",
+"exact": true
+},
+{
+"fp": "e39ccb77c1232de2",
+"field": "option_a",
+"old": "CI,sub>2(g)",
+"new": "Cl₂(g)",
+"exact": true
+},
+{
+"fp": "e39ccb77c1232de2",
+"field": "option_b",
+"old": "40H⁻",
+"new": "4OH⁻",
+"exact": true
+},
+{
+"fp": "e39ccb77c1232de2",
+"field": "option_b",
+"old": "_((I))",
+"new": "_((l))",
+"exact": true
+},
+{
+"fp": "ac4d5578bf51293e",
+"field": "option_d",
+"old": "soduim",
+"new": "sodium"
+},
+{
+"fp": "596ba67f3383ce2e",
+"field": "option_c",
+"old": "ethananoic",
+"new": "ethanoic"
+},
+{
+"fp": "5fdc0cc1ec677d23",
+"field": "question_text",
+"old": "occuring",
+"new": "occurring"
+},
+{
+"fp": "b21098be4ac34667",
+"field": "question_text",
+"old": "tetraoxosulpohate",
+"new": "tetraoxosulphate"
+},
+{
+"fp": "17f361a73f38995e",
+"field": "option_d",
+"old": "grahite",
+"new": "graphite"
+},
+{
+"fp": "4d72fcf6cd6d5970",
+"field": "option_c",
+"old": "prperties",
+"new": "properties"
+},
+{
+"fp": "8ec94d5dc460f388",
+"field": "option_b",
+"old": "CIsup>- - e → CI",
+"new": "Cl⁻ − e⁻ → Cl",
+"exact": true
+},
+{
+"fp": "8ec94d5dc460f388",
+"field": "option_c",
+"old": "OHsup>- + CIsup>- HCI + O 2",
+"new": "OH⁻ + Cl⁻ → HCl + O₂",
+"exact": true
+},
+{
+"fp": "df6729a05f482275",
+"field": "option_c",
+"old": "elrctrons",
+"new": "electrons"
+},
+{
+"fp": "66e1b68f31743479",
+"field": "option_c",
+"old": "fluride",
+"new": "fluoride"
+},
+{
+"fp": "66e1b68f31743479",
+"field": "option_d",
+"old": "fluride",
+"new": "fluoride"
+},
+{
+"fp": "66e1b68f31743479",
+"field": "option_e",
+"old": "fluride",
+"new": "fluoride"
+},
+{
+"fp": "19d2e3cacad7dfe6",
+"field": "option_b",
+"old": "susceptitible",
+"new": "susceptible"
+},
+{
+"fp": "88e6dc64d3d16b2f",
+"field": "question_text",
+"old": "commmercially",
+"new": "commercially"
+},
+{
+"fp": "6751e7ce50ef7736",
+"field": "option_b",
+"old": "electropostive",
+"new": "electropositive"
+},
+{
+"fp": "c530868633fa0e9b",
+"field": "option_d",
+"old": "electroiysis",
+"new": "electrolysis"
+},
+{
+"fp": "79d158d30dc20ef1",
+"field": "question_text",
+"old": "electolysed",
+"new": "electrolysed"
+},
+{
+"fp": "e2cd30c50e0c6203",
+"field": "option_b",
+"old": "dicharged",
+"new": "discharged"
+},
+{
+"fp": "e2cd30c50e0c6203",
+"field": "option_b",
+"old": "suficient",
+"new": "sufficient"
+},
+{
+"fp": "2ae49a7cd656d865",
+"field": "option_c",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "2ae49a7cd656d865",
+"field": "option_e",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "2a464001a6003766",
+"field": "option_b",
+"old": "spontenous",
+"new": "spontaneous"
+},
+{
+"fp": "35e1e5231fbc181b",
+"field": "question_text",
+"old": "lnitial",
+"new": "initial"
+},
+{
+"fp": "74509f07bc4936f9",
+"field": "option_a",
+"old": "lonization",
+"new": "ionization"
+},
+{
+"fp": "78ac255e376ac83e",
+"field": "option_a",
+"old": "disorderlinesss",
+"new": "disorderliness"
+},
+{
+"fp": "81a4d1f82b7917f6",
+"field": "option_b",
+"old": "evoltion",
+"new": "evolution"
+},
+{
+"fp": "81a4d1f82b7917f6",
+"field": "option_c",
+"old": "hihger",
+"new": "higher"
+},
+{
+"fp": "60f2ac7e6128612c",
+"field": "option_d",
+"old": "entrophy",
+"new": "entropy"
+},
+{
+"fp": "c550d0ac8ed8b2db",
+"field": "option_b",
+"old": "ocurred",
+"new": "occurred"
+},
+{
+"fp": "d2f3adf566d0d98c",
+"field": "option_a",
+"old": "C₆H₃_((l)) → C₆H ₆ _((g))",
+"new": "C₆H₆_((l)) → C₆H₆_((g))",
+"exact": true
+},
+{
+"fp": "755690876c1e6360",
+"field": "option_d",
+"old": "endthermic",
+"new": "endothermic"
+},
+{
+"fp": "7ef68047902df2cf",
+"field": "option_d",
+"old": "occuring",
+"new": "occurring"
+},
+{
+"fp": "1649d880acfa547c",
+"field": "option_a",
+"old": "enthalphy",
+"new": "enthalpy"
+},
+{
+"fp": "1649d880acfa547c",
+"field": "option_d",
+"old": "enthalphy",
+"new": "enthalpy"
+},
+{
+"fp": "5ccebbebd588ee3a",
+"field": "question_text",
+"old": "_((I))",
+"new": "_((l))",
+"exact": true
+},
+{
+"fp": "265d5254b5e4831c",
+"field": "option_a",
+"old": "activiation",
+"new": "activation"
+},
+{
+"fp": "d5b6d64194ef7414",
+"field": "option_c",
+"old": "incease",
+"new": "increase"
+},
+{
+"fp": "986881696e35bcae",
+"field": "option_a",
+"old": "evoluton",
+"new": "evolution"
+},
+{
+"fp": "768462c1889c71bf",
+"field": "question_text",
+"old": "oxgyen",
+"new": "oxygen"
+},
+{
+"fp": "3749050a12bd376f",
+"field": "option_d",
+"old": "lnitial",
+"new": "initial"
+},
+{
+"fp": "44d299d16d34e66d",
+"field": "option_d",
+"old": "diferent",
+"new": "different"
+},
+{
+"fp": "5555237ee7328111",
+"field": "option_d",
+"old": "intoduced",
+"new": "introduced"
+},
+{
+"fp": "5555237ee7328111",
+"field": "option_d",
+"old": "catalysty",
+"new": "catalyst"
+},
+{
+"fp": "b7edc66189c395aa",
+"field": "option_b",
+"old": "concntration",
+"new": "concentration"
+},
+{
+"fp": "196337558c61d99d",
+"field": "option_a",
+"old": "enthalphy",
+"new": "enthalpy"
+},
+{
+"fp": "255a14f178347021",
+"field": "option_b",
+"old": "cocentration",
+"new": "concentration"
+},
+{
+"fp": "be8f339fd439e967",
+"field": "option_c",
+"old": "disapearance",
+"new": "disappearance"
+},
+{
+"fp": "cf2b100fcd93a736",
+"field": "question_text",
+"old": "correet",
+"new": "correct"
+},
+{
+"fp": "b9f62df84188abb9",
+"field": "option_a",
+"old": "equailibrium",
+"new": "equilibrium"
+},
+{
+"fp": "b9f62df84188abb9",
+"field": "option_d",
+"old": "temperatur",
+"new": "temperature"
+},
+{
+"fp": "7bb4ddf5f2dcca67",
+"field": "option_d",
+"old": "raection",
+"new": "reaction"
+},
+{
+"fp": "8dd86f2a31012987",
+"field": "option_b",
+"old": "dcrease",
+"new": "decrease"
+},
+{
+"fp": "f14f5ac8e957f0cf",
+"field": "option_c",
+"old": "lncreasing",
+"new": "increasing"
+},
+{
+"fp": "21e8d6ccaa1dd5b0",
+"field": "option_a",
+"old": "forword",
+"new": "forward"
+},
+{
+"fp": "0df98dea5ea92b16",
+"field": "option_b",
+"old": "neutraliization",
+"new": "neutralization"
+},
+{
+"fp": "abc8ad89bcce99da",
+"field": "option_d",
+"old": "phoshorus",
+"new": "phosphorus"
+},
+{
+"fp": "81edf8caccaad549",
+"field": "question_text",
+"old": "potassuim",
+"new": "potassium"
+},
+{
+"fp": "41123b0ef9cf9afd",
+"field": "option_b",
+"old": "preciptate",
+"new": "precipitate"
+},
+{
+"fp": "c8b13e6166a00afb",
+"field": "option_a",
+"old": "poisionous",
+"new": "poisonous"
+},
+{
+"fp": "5058152335307dc0",
+"field": "option_b",
+"old": "golitre",
+"new": "goitre"
+},
+{
+"fp": "4412b4f58ba354f1",
+"field": "option_b",
+"old": "precipiate",
+"new": "precipitate"
+},
+{
+"fp": "9a366e9f914b0f39",
+"field": "question_text",
+"old": "flurine",
+"new": "fluorine"
+},
+{
+"fp": "e005db0fdc92ae21",
+"field": "option_b",
+"old": "calcum",
+"new": "calcium"
+},
+{
+"fp": "e005db0fdc92ae21",
+"field": "option_d",
+"old": "brmide",
+"new": "bromide"
+},
+{
+"fp": "e005db0fdc92ae21",
+"field": "option_e",
+"old": "fluroide",
+"new": "fluoride"
+},
+{
+"fp": "0db867bd36095893",
+"field": "option_c",
+"old": "displaceschlorine",
+"new": "displaces chlorine"
+},
+{
+"fp": "56b7aeacafa03ed0",
+"field": "question_text",
+"old": "precipiate",
+"new": "precipitate"
+},
+{
+"fp": "5b28ccbca6e11165",
+"field": "option_b",
+"old": "precipiate",
+"new": "precipitate"
+},
+{
+"fp": "68213c7ced308841",
+"field": "option_c",
+"old": "phosporus",
+"new": "phosphorus"
+},
+{
+"fp": "0761403cf152ac71",
+"field": "option_b",
+"old": "sulpgur",
+"new": "sulphur"
+},
+{
+"fp": "0761403cf152ac71",
+"field": "option_c",
+"old": "sulhide",
+"new": "sulphide"
+},
+{
+"fp": "5c9dc0c9c5f24172",
+"field": "option_a",
+"old": "magesium",
+"new": "magnesium"
+},
+{
+"fp": "5c9dc0c9c5f24172",
+"field": "option_b",
+"old": "solube",
+"new": "soluble"
+},
+{
+"fp": "5c9dc0c9c5f24172",
+"field": "option_b",
+"old": "soudium",
+"new": "sodium"
+},
+{
+"fp": "5c9dc0c9c5f24172",
+"field": "option_c",
+"old": "solube",
+"new": "soluble"
+},
+{
+"fp": "d3f2813a7d9a4184",
+"field": "option_c",
+"old": "troxosulphate",
+"new": "trioxosulphate"
+},
+{
+"fp": "609baeff15784adc",
+"field": "option_a",
+"old": "hyrogen",
+"new": "hydrogen"
+},
+{
+"fp": "26e561691838b6b2",
+"field": "option_a",
+"old": "trioxoncarbonate",
+"new": "trioxocarbonate"
+},
+{
+"fp": "785364007a146804",
+"field": "option_c",
+"old": "eaily",
+"new": "easily"
+},
+{
+"fp": "244a17d869890ec6",
+"field": "option_d",
+"old": "trioxocaronate",
+"new": "trioxocarbonate"
+},
+{
+"fp": "95d783a11ae604a3",
+"field": "option_a",
+"old": "disolving",
+"new": "dissolving"
+},
+{
+"fp": "aeb5b42711d65764",
+"field": "option_d",
+"old": "monoclinc",
+"new": "monoclinic"
+},
+{
+"fp": "c61769856316c7ac",
+"field": "option_d",
+"old": "monoclinc",
+"new": "monoclinic"
+},
+{
+"fp": "0be84c74be211828",
+"field": "option_a",
+"old": "manganes",
+"new": "manganese"
+},
+{
+"fp": "a1b402f005433f34",
+"field": "option_d",
+"old": "permuitit",
+"new": "permutit"
+},
+{
+"fp": "c0d1cf7b4659a284",
+"field": "question_text",
+"old": "sulphric",
+"new": "sulphuric"
+},
+{
+"fp": "9391515d3799346c",
+"field": "option_b",
+"old": "evapoartion",
+"new": "evaporation"
+},
+{
+"fp": "be1a56420bda35d8",
+"field": "option_b",
+"old": "calcuim",
+"new": "calcium"
+},
+{
+"fp": "be1a56420bda35d8",
+"field": "option_c",
+"old": "ammonuim",
+"new": "ammonium"
+},
+{
+"fp": "be1a56420bda35d8",
+"field": "option_d",
+"old": "ammouium",
+"new": "ammonium"
+},
+{
+"fp": "9e21a973c624c316",
+"field": "option_d",
+"old": "trrioxonitrate",
+"new": "trioxonitrate"
+},
+{
+"fp": "1e34c038781d28a7",
+"field": "option_b",
+"old": "trioxnitrate",
+"new": "trioxonitrate"
+},
+{
+"fp": "7345bce72a512510",
+"field": "question_text",
+"old": "surphur",
+"new": "sulphur"
+},
+{
+"fp": "b98bf2badf56a635",
+"field": "option_a",
+"old": "zinx",
+"new": "zinc"
+},
+{
+"fp": "d7407bd50c2d7690",
+"field": "option_e",
+"old": "choride",
+"new": "chloride"
+},
+{
+"fp": "89455425e824da5f",
+"field": "option_d",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "1eb21c9b9d698a12",
+"field": "option_c",
+"old": "liquefication",
+"new": "liquefaction"
+},
+{
+"fp": "8bb512e7a2bc2a08",
+"field": "option_b",
+"old": "oixide",
+"new": "oxide"
+},
+{
+"fp": "c88214d1656d4d7a",
+"field": "option_c",
+"old": "tetroxosulphate",
+"new": "tetraoxosulphate"
+},
+{
+"fp": "4a401fad1cb40fdd",
+"field": "question_text",
+"old": "existance",
+"new": "existence"
+},
+{
+"fp": "0a22a738c1dc02b9",
+"field": "option_d",
+"old": "buring",
+"new": "burning"
+},
+{
+"fp": "680b9a940e1853c2",
+"field": "option_c",
+"old": "acumulation",
+"new": "accumulation"
+},
+{
+"fp": "36eaba127fe17761",
+"field": "option_c",
+"old": "allotopy",
+"new": "allotropy"
+},
+{
+"fp": "c0b7fc95d1f5ae18",
+"field": "question_text",
+"old": "trioxocabonate",
+"new": "trioxocarbonate"
+},
+{
+"fp": "128b3eeafdd33bc0",
+"field": "option_c",
+"old": "mettallurgy",
+"new": "metallurgy"
+},
+{
+"fp": "066b50b27b69acde",
+"field": "option_d",
+"old": "pottassium",
+"new": "potassium"
+},
+{
+"fp": "9a0c7f10c311e3f2",
+"field": "option_d",
+"old": "effervesecence",
+"new": "effervescence"
+},
+{
+"fp": "d2dc02232529d043",
+"field": "option_b",
+"old": "vallence",
+"new": "valence"
+},
+{
+"fp": "9abe5354a3a08b51",
+"field": "option_a",
+"old": "alulinium",
+"new": "aluminium"
+},
+{
+"fp": "d81e6b121399e3ea",
+"field": "option_a",
+"old": "deliquescene",
+"new": "deliquescence"
+},
+{
+"fp": "ae308b0d41e1c8ad",
+"field": "option_d",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "c0d22a25500f7a35",
+"field": "option_d",
+"old": "efforescence",
+"new": "efflorescence"
+},
+{
+"fp": "253221004aae5afe",
+"field": "option_a",
+"old": "furnance",
+"new": "furnace"
+},
+{
+"fp": "af8b73e61558af70",
+"field": "question_text",
+"old": "formaton",
+"new": "formation"
+},
+{
+"fp": "77942f53197dbac9",
+"field": "option_a",
+"old": "hdroxide",
+"new": "hydroxide"
+},
+{
+"fp": "0d8ac74d4bd6f56d",
+"field": "option_c",
+"old": "znic",
+"new": "zinc"
+},
+{
+"fp": "0b9ec0800264c19e",
+"field": "option_a",
+"old": "lose of water",
+"new": "loss of water"
+},
+{
+"fp": "0b9ec0800264c19e",
+"field": "option_b",
+"old": "doe not depend",
+"new": "does not depend"
+},
+{
+"fp": "d29757b91b23b4fb",
+"field": "option_c",
+"old": "prressure",
+"new": "pressure"
+},
+{
+"fp": "04b83704a4fd4189",
+"field": "option_d",
+"old": "electroysis",
+"new": "electrolysis"
+},
+{
+"fp": "f6c61bbb811cb3c0",
+"field": "question_text",
+"old": "calcuium",
+"new": "calcium"
+},
+{
+"fp": "79a027617844c3ed",
+"field": "option_c",
+"old": "alluminium",
+"new": "aluminium"
+},
+{
+"fp": "6b19e2effa965361",
+"field": "question_text",
+"old": "agueous",
+"new": "aqueous"
+},
+{
+"fp": "6b19e2effa965361",
+"field": "option_a",
+"old": "calcuim",
+"new": "calcium"
+},
+{
+"fp": "6b19e2effa965361",
+"field": "option_c",
+"old": "magnesuim",
+"new": "magnesium"
+},
+{
+"fp": "87b5596f9eaf9bbe",
+"field": "option_b",
+"old": "lron",
+"new": "iron"
+},
+{
+"fp": "214b0b48700b8243",
+"field": "option_a",
+"old": "strenght",
+"new": "strength"
+},
+{
+"fp": "2c71725cbd58f64d",
+"field": "question_text",
+"old": "furnance",
+"new": "furnace"
+},
+{
+"fp": "1b4d4935a25db01f",
+"field": "option_a",
+"old": "lron",
+"new": "iron"
+},
+{
+"fp": "80e9827f73958fdf",
+"field": "question_text",
+"old": "cassitertite",
+"new": "cassiterite"
+},
+{
+"fp": "80e9827f73958fdf",
+"field": "option_a",
+"old": "cacium",
+"new": "calcium"
+},
+{
+"fp": "ffbfb6511ef95338",
+"field": "option_c",
+"old": "strenght",
+"new": "strength"
+},
+{
+"fp": "0f76e77afb31d9ad",
+"field": "option_b",
+"old": "maganese",
+"new": "manganese"
+},
+{
+"fp": "0f76e77afb31d9ad",
+"field": "option_c",
+"old": "nickle",
+"new": "nickel"
+},
+{
+"fp": "a628893f0300ef24",
+"field": "option_b",
+"old": "duralumn",
+"new": "duralumin"
+},
+{
+"fp": "13104a22cf57e023",
+"field": "option_a",
+"old": "pottasium",
+"new": "potassium"
+},
+{
+"fp": "8981990ccf9cca7f",
+"field": "option_a",
+"old": "weilding",
+"new": "welding"
+},
+{
+"fp": "6054deb46fb4af87",
+"field": "option_c",
+"old": "FeO_{4(s)}",
+"new": "Fe_3O_{4(s)}",
+"exact": true
+},
+{
+"fp": "6054deb46fb4af87",
+"field": "option_c",
+"old": "3\\(Fe{(s)}",
+"new": "\\(3Fe_{(s)}",
+"exact": true
+},
+{
+"fp": "a857f7664277d107",
+"field": "option_c",
+"old": "dirnethylhexane",
+"new": "dimethylhexane"
+},
+{
+"fp": "99c32272558ccd7b",
+"field": "option_c",
+"old": "butandiene",
+"new": "butadiene"
+},
+{
+"fp": "60141bfa76feac19",
+"field": "option_b",
+"old": "bakeelite",
+"new": "bakelite"
+},
+{
+"fp": "67510714078a8eaa",
+"field": "question_text",
+"old": "hydrocarbones",
+"new": "hydrocarbons"
+},
+{
+"fp": "cf6d5989b6515571",
+"field": "option_a",
+"old": "trimethlpentane",
+"new": "trimethylpentane"
+},
+{
+"fp": "a92f8c1268dedb2d",
+"field": "option_a",
+"old": "tricloromethane",
+"new": "trichloromethane"
+},
+{
+"fp": "76078e0869b91616",
+"field": "option_a",
+"old": "C ₂H_(10(g))",
+"new": "C₄H_(10(g))",
+"exact": true
+},
+{
+"fp": "76078e0869b91616",
+"field": "option_a",
+"old": "C₄H₉ CI",
+"new": "C₄H₉CI",
+"exact": true
+},
+{
+"fp": "76078e0869b91616",
+"field": "option_b",
+"old": "C ₂H₅ CI",
+"new": "C₂H₅CI",
+"exact": true
+},
+{
+"fp": "76078e0869b91616",
+"field": "option_d",
+"old": "+ 40_(2(g))",
+"new": "+ 4O_(2(g))",
+"exact": true
+},
+{
+"fp": "32ae3a9c9cea244a",
+"field": "question_text",
+"old": "durng",
+"new": "during"
+},
+{
+"fp": "2d581ab61e3fd646",
+"field": "option_d",
+"old": "alktanols",
+"new": "alkanols"
+},
+{
+"fp": "16db10c2b66d7355",
+"field": "option_b",
+"old": "dmethyl",
+"new": "dimethyl"
+},
+{
+"fp": "19bfd59bf5b3be4e",
+"field": "option_a",
+"old": "dimethlhexane",
+"new": "dimethylhexane"
+},
+{
+"fp": "19bfd59bf5b3be4e",
+"field": "option_c",
+"old": "dmethyl",
+"new": "dimethyl"
+},
+{
+"fp": "742253c31fec5a3c",
+"field": "option_d",
+"old": "hardnes",
+"new": "hardness"
+},
+{
+"fp": "7a9d6683211b9aa4",
+"field": "question_text",
+"old": "trimethly",
+"new": "trimethyl"
+},
+{
+"fp": "b89744dac9403b84",
+"field": "option_a",
+"old": "carbonxylic",
+"new": "carboxylic"
+},
+{
+"fp": "b89744dac9403b84",
+"field": "option_e",
+"old": "akanone",
+"new": "alkanone"
+},
+{
+"fp": "50a74348583d3ea7",
+"field": "question_text",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "b0fdaf5ef413f861",
+"field": "question_text",
+"old": "serires",
+"new": "series"
+},
+{
+"fp": "08dcf6535f3e1879",
+"field": "option_a",
+"old": "methlpentane",
+"new": "methylpentane"
+},
+{
+"fp": "db8f85121d9bd884",
+"field": "option_d",
+"old": "dichromatic-sulphuric",
+"new": "dichromate-sulphuric"
+},
+{
+"fp": "bdf52d788bac2c57",
+"field": "option_c",
+"old": "diatase",
+"new": "diastase"
+},
+{
+"fp": "591c4f2b149850c2",
+"field": "option_d",
+"old": "akanol",
+"new": "alkanol"
+},
+{
+"fp": "d1f66a9cc422d7d1",
+"field": "option_d",
+"old": "quartenary",
+"new": "quaternary"
+},
+{
+"fp": "3aa8b1887e62bf06",
+"field": "option_a",
+"old": "ethyethanoate",
+"new": "ethyl ethanoate"
+},
+{
+"fp": "3aa8b1887e62bf06",
+"field": "option_b",
+"old": "ethylproanoate",
+"new": "ethyl propanoate"
+},
+{
+"fp": "3aa8b1887e62bf06",
+"field": "question_text",
+"old": "C₂H₆COOC_(2,/sub>H6is)",
+"new": "C₂H₅COOC₂H₅ is",
+"exact": true
+},
+{
+"fp": "25a8d6585346d51d",
+"field": "option_c",
+"old": "esteriffication",
+"new": "esterification"
+},
+{
+"fp": "1f58db9e21a9226f",
+"field": "option_a",
+"old": "methlbutan",
+"new": "methylbutane"
+},
+{
+"fp": "05094bcb9308e1b3",
+"field": "option_b",
+"old": "propanaote",
+"new": "propanoate"
+},
+{
+"fp": "203b21703518b44e",
+"field": "option_d",
+"old": "alanoate",
+"new": "alkanoate"
+},
+{
+"fp": "91e3e816659b7572",
+"field": "option_a",
+"old": "polyhdric",
+"new": "polyhydric"
+},
+{
+"fp": "11765e25de8d4984",
+"field": "option_d",
+"old": "saponfication",
+"new": "saponification"
+},
+{
+"fp": "0b2698fa302b6916",
+"field": "option_b",
+"old": "methybenzene",
+"new": "methylbenzene"
+},
+{
+"fp": "9c70fa5767d53594",
+"field": "option_c",
+"old": "methly",
+"new": "methyl"
+},
+{
+"fp": "fd8e97097095e4c0",
+"field": "question_text",
+"old": "hygroxide",
+"new": "hydroxide"
+},
+{
+"fp": "5ed1c2d53dd8b624",
+"field": "question_text",
+"old": "alkaonic",
+"new": "alkanoic"
+},
+{
+"fp": "5ed1c2d53dd8b624",
+"field": "option_a",
+"old": "alkaonls",
+"new": "alkanols"
+},
+{
+"fp": "dd1ffa5ed907c0f3",
+"field": "option_b",
+"old": "alkaene",
+"new": "alkene"
+},
+{
+"fp": "ff15a60e845bfd3d",
+"field": "option_b",
+"old": "triodomethane",
+"new": "triiodomethane"
+},
+{
+"fp": "0c8deb27ce8e1c73",
+"field": "question_text",
+"old": "ethanonate",
+"new": "ethanoate"
+},
+{
+"fp": "87d0f39cd535bb05",
+"field": "option_b",
+"old": "fattyy",
+"new": "fatty"
+},
+{
+"fp": "761749617608950b",
+"field": "option_a",
+"old": "mithchondria",
+"new": "mitochondria"
+},
+{
+"fp": "f736026a2ed87e9a",
+"field": "option_b",
+"old": "linneus",
+"new": "linnaeus"
+},
+{
+"fp": "4a65ad8d467d291e",
+"field": "option_a",
+"old": "memberane",
+"new": "membrane"
+},
+{
+"fp": "45aca25cb0b3af09",
+"field": "option_d",
+"old": "mitrochondria",
+"new": "mitochondria"
+},
+{
+"fp": "cc0319f4686e5827",
+"field": "option_c",
+"old": "recticulum",
+"new": "reticulum"
+},
+{
+"fp": "6627441be3828f06",
+"field": "option_d",
+"old": "dieseases",
+"new": "diseases"
+},
+{
+"fp": "bbe5a4aea59d2c02",
+"field": "option_b",
+"old": "anddna",
+"new": "and DNA"
+},
+{
+"fp": "012e7740f420e697",
+"field": "option_a",
+"old": "anial",
+"new": "animal"
+},
+{
+"fp": "102f2198eacda427",
+"field": "question_text",
+"old": "procaryotic",
+"new": "prokaryotic"
+},
+{
+"fp": "2b37c618ef36393f",
+"field": "option_c",
+"old": "gycogen",
+"new": "glycogen"
+},
+{
+"fp": "d1c06d1333add8b9",
+"field": "option_b",
+"old": "nucleolous",
+"new": "nucleolus"
+},
+{
+"fp": "69507839e8ce5eee",
+"field": "option_e",
+"old": "multicelullar",
+"new": "multicellular"
+},
+{
+"fp": "25d1fae831bcb68c",
+"field": "option_b",
+"old": "lysosomers",
+"new": "lysosomes"
+},
+{
+"fp": "e1cb0f812db910e0",
+"field": "option_d",
+"old": "schowann",
+"new": "schwann"
+},
+{
+"fp": "bc87c1ba75f41f81",
+"field": "option_a",
+"old": "neucleolus",
+"new": "nucleolus"
+},
+{
+"fp": "e957641abb621aa5",
+"field": "option_a",
+"old": "niether",
+"new": "neither"
+},
+{
+"fp": "e957641abb621aa5",
+"field": "option_b",
+"old": "enviroments",
+"new": "environments"
+},
+{
+"fp": "3caaa0b8b0ed7f60",
+"field": "option_a",
+"old": "mitrochondrion",
+"new": "mitochondrion"
+},
+{
+"fp": "1d4f279e13650f73",
+"field": "option_b",
+"old": "hyposome",
+"new": "hypostome"
+},
+{
+"fp": "af30f406a45a4852",
+"field": "question_text",
+"old": "arachinda",
+"new": "arachnida"
+},
+{
+"fp": "a4406cedc08aea07",
+"field": "question_text",
+"old": "arachinda",
+"new": "arachnida"
+},
+{
+"fp": "280d3c231d105d72",
+"field": "option_a",
+"old": "chloropyll",
+"new": "chlorophyll"
+},
+{
+"fp": "02bbf3c56aef0c38",
+"field": "question_text",
+"old": "parameciumn",
+"new": "paramecium"
+},
+{
+"fp": "cd722b5fa42cc522",
+"field": "option_c",
+"old": "platyheminthes",
+"new": "platyhelminthes"
+},
+{
+"fp": "55739172c4664b6d",
+"field": "option_c",
+"old": "repitles",
+"new": "reptiles"
+},
+{
+"fp": "6876dfe86d4360c9",
+"field": "option_a",
+"old": "gamates",
+"new": "gametes"
+},
+{
+"fp": "95918b10ead0980e",
+"field": "option_c",
+"old": "eughlena",
+"new": "euglena"
+},
+{
+"fp": "cf38fccdcbb651e4",
+"field": "option_c",
+"old": "drinkng",
+"new": "drinking"
+},
+{
+"fp": "074c8df1b754b45d",
+"field": "option_b",
+"old": "gymonsperms",
+"new": "gymnosperms"
+},
+{
+"fp": "e5e91324b11e5c8c",
+"field": "option_d",
+"old": "achegonia",
+"new": "archegonia"
+},
+{
+"fp": "697646ff9fef5bbe",
+"field": "option_a",
+"old": "pteridoiphyta",
+"new": "pteridophyta"
+},
+{
+"fp": "697646ff9fef5bbe",
+"field": "option_b",
+"old": "pteridoiphyta",
+"new": "pteridophyta"
+},
+{
+"fp": "77d040c04c54adbf",
+"field": "question_text",
+"old": "tilipia",
+"new": "tilapia"
+},
+{
+"fp": "f3ae852ee2e2b84c",
+"field": "option_d",
+"old": "sabaceous",
+"new": "sebaceous"
+},
+{
+"fp": "38554aa56a1f6732",
+"field": "question_text",
+"old": "hermophroditic",
+"new": "hermaphroditic"
+},
+{
+"fp": "1fb99c510d286736",
+"field": "option_b",
+"old": "planeria",
+"new": "planaria"
+},
+{
+"fp": "1fb99c510d286736",
+"field": "option_d",
+"old": "planeria",
+"new": "planaria"
+},
+{
+"fp": "e5aa7b676b23d5d8",
+"field": "option_d",
+"old": "spermatphyta",
+"new": "spermatophyta"
+},
+{
+"fp": "fdc21f0124aa569e",
+"field": "option_a",
+"old": "symmetary",
+"new": "symmetry"
+},
+{
+"fp": "0e73862b409786ea",
+"field": "option_b",
+"old": "coelenlerata",
+"new": "coelenterata"
+},
+{
+"fp": "a93a40e85a015cb2",
+"field": "option_c",
+"old": "euglene",
+"new": "euglena"
+},
+{
+"fp": "8d966e1e59bc5b77",
+"field": "question_text",
+"old": "annelides",
+"new": "annelids"
+},
+{
+"fp": "8d966e1e59bc5b77",
+"field": "option_a",
+"old": "symmentry",
+"new": "symmetry"
+},
+{
+"fp": "84d9686cf9477e20",
+"field": "question_text",
+"old": "heterotropic",
+"new": "heterotrophic"
+},
+{
+"fp": "5595bb7ff2950792",
+"field": "option_b",
+"old": "triplobastic",
+"new": "triploblastic"
+},
+{
+"fp": "3c7e141dd9a30877",
+"field": "question_text",
+"old": "platyhelminthees",
+"new": "platyhelminthes"
+},
+{
+"fp": "cd92dc3dbd60363e",
+"field": "option_b",
+"old": "gamentangia",
+"new": "gametangia"
+},
+{
+"fp": "af91bf140f2c8b6b",
+"field": "option_d",
+"old": "citellum",
+"new": "clitellum"
+},
+{
+"fp": "f3d0968dc15d29bf",
+"field": "option_a",
+"old": "gamotrophyte",
+"new": "gametophyte"
+},
+{
+"fp": "f3d0968dc15d29bf",
+"field": "option_d",
+"old": "sporopyte",
+"new": "sporophyte"
+},
+{
+"fp": "277d24d990ccd550",
+"field": "option_d",
+"old": "cockcroach",
+"new": "cockroach"
+},
+{
+"fp": "1a7337a0cfa1df3b",
+"field": "option_b",
+"old": "trchocyst",
+"new": "trichocyst"
+},
+{
+"fp": "4bd79c9508a71986",
+"field": "option_c",
+"old": "mollusces",
+"new": "molluscs"
+},
+{
+"fp": "79ea8c920df4f588",
+"field": "option_d",
+"old": "earth worm",
+"new": "earthworm"
+},
+{
+"fp": "621c85da713be757",
+"field": "question_text",
+"old": "thyllophyta",
+"new": "thallophyta"
+},
+{
+"fp": "a90d247ca1a07279",
+"field": "option_b",
+"old": "cannnot",
+"new": "cannot"
+},
+{
+"fp": "a90d247ca1a07279",
+"field": "option_c",
+"old": "ganetes",
+"new": "gametes"
+},
+{
+"fp": "f84c86070cadb5ec",
+"field": "option_a",
+"old": "ameoba",
+"new": "amoeba"
+},
+{
+"fp": "3c3eda990a87f75f",
+"field": "option_c",
+"old": "tisssues",
+"new": "tissues"
+},
+{
+"fp": "cbb5e4fb9538d353",
+"field": "option_c",
+"old": "hypae",
+"new": "hyphae"
+},
+{
+"fp": "6fa9d84c67652aaf",
+"field": "option_a",
+"old": "chlorophll",
+"new": "chlorophyll"
+},
+{
+"fp": "6fa9d84c67652aaf",
+"field": "option_d",
+"old": "hypae",
+"new": "hyphae"
+},
+{
+"fp": "87d51176af258c71",
+"field": "question_text",
+"old": "anthropod",
+"new": "arthropod"
+},
+{
+"fp": "87d51176af258c71",
+"field": "option_d",
+"old": "milipede",
+"new": "millipede"
+},
+{
+"fp": "5affd5e9db5318d5",
+"field": "option_e",
+"old": "rizoids",
+"new": "rhizoids"
+},
+{
+"fp": "2c6ea12f41003c1b",
+"field": "option_a",
+"old": "anthropods",
+"new": "arthropods"
+},
+{
+"fp": "412da266a6ab606a",
+"field": "option_e",
+"old": "fragmentaion",
+"new": "fragmentation"
+},
+{
+"fp": "5edbdc3b926df449",
+"field": "option_c",
+"old": "autotropic",
+"new": "autotrophic"
+},
+{
+"fp": "16b98133a2708152",
+"field": "option_d",
+"old": "imbition",
+"new": "imbibition"
+},
+{
+"fp": "841d64137ba1983c",
+"field": "question_text",
+"old": "autotropic",
+"new": "autotrophic"
+},
+{
+"fp": "6b43b426e89f3ca5",
+"field": "option_c",
+"old": "canivores",
+"new": "carnivores"
+},
+{
+"fp": "6b43b426e89f3ca5",
+"field": "option_d",
+"old": "canivore",
+"new": "carnivore"
+},
+{
+"fp": "01a79e1c8ea76dc9",
+"field": "option_c",
+"old": "saprohytic",
+"new": "saprophytic"
+},
+{
+"fp": "80f69048006224f5",
+"field": "question_text",
+"old": "disgestive",
+"new": "digestive"
+},
+{
+"fp": "1c6ed2087fcdbba6",
+"field": "option_a",
+"old": "chlorophyii",
+"new": "chlorophyll"
+},
+{
+"fp": "5ec44c0e13948a7b",
+"field": "question_text",
+"old": "hetotrophs",
+"new": "heterotrophs"
+},
+{
+"fp": "954830b5217a2145",
+"field": "option_c",
+"old": "photophorylation",
+"new": "photophosphorylation"
+},
+{
+"fp": "954830b5217a2145",
+"field": "option_d",
+"old": "photophorylatlion",
+"new": "photophosphorylation"
+},
+{
+"fp": "eee76b2ff7d48a83",
+"field": "option_d",
+"old": "cellulos",
+"new": "cellulose"
+},
+{
+"fp": "21add6358cc2942e",
+"field": "option_a",
+"old": "sulpur",
+"new": "sulphur"
+},
+{
+"fp": "6fa38ff42d3ad93d",
+"field": "option_c",
+"old": "kwashiokor",
+"new": "kwashiorkor"
+},
+{
+"fp": "0bd28461e538c069",
+"field": "question_text",
+"old": "mamal",
+"new": "mammal"
+},
+{
+"fp": "01ac7bad1428c9e9",
+"field": "option_c",
+"old": "illeum",
+"new": "ileum"
+},
+{
+"fp": "95523c10397712ba",
+"field": "option_c",
+"old": "homtones",
+"new": "hormones"
+},
+{
+"fp": "651e716f2ace36ab",
+"field": "option_b",
+"old": "spincter",
+"new": "sphincter"
+},
+{
+"fp": "581ba7419fd63eb1",
+"field": "option_d",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "b694b88b1886451f",
+"field": "option_b",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "b694b88b1886451f",
+"field": "option_c",
+"old": "cholorphyll",
+"new": "chlorophyll"
+},
+{
+"fp": "d2fd8e6ecb6a64c8",
+"field": "question_text",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "be6f0919df3ea8ac",
+"field": "option_a",
+"old": "ptayalin",
+"new": "ptyalin"
+},
+{
+"fp": "26698d63600ee4b2",
+"field": "option_c",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "e01cea2401486325",
+"field": "option_a",
+"old": "trpsinogen",
+"new": "trypsinogen"
+},
+{
+"fp": "f54bf0496b2f268b",
+"field": "option_b",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "f66d6802febcda13",
+"field": "question_text",
+"old": "autotropic",
+"new": "autotrophic"
+},
+{
+"fp": "0bed43485af093f3",
+"field": "option_c",
+"old": "xanthrophyll",
+"new": "xanthophyll"
+},
+{
+"fp": "2a635fb767290b3f",
+"field": "option_b",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "908aa09d9f44e647",
+"field": "option_a",
+"old": "incissors",
+"new": "incisors"
+},
+{
+"fp": "908aa09d9f44e647",
+"field": "option_b",
+"old": "cannines",
+"new": "canines"
+},
+{
+"fp": "019d5a41d3900eec",
+"field": "option_a",
+"old": "herbivorious",
+"new": "herbivorous"
+},
+{
+"fp": "019d5a41d3900eec",
+"field": "option_b",
+"old": "carnivororus",
+"new": "carnivorous"
+},
+{
+"fp": "68c09dcbe6f84cd0",
+"field": "option_c",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "64905451bae78463",
+"field": "option_d",
+"old": "enarmel",
+"new": "enamel"
+},
+{
+"fp": "7df67c8ab164fd14",
+"field": "option_a",
+"old": "kwashiokor",
+"new": "kwashiorkor"
+},
+{
+"fp": "3725aab1adf50094",
+"field": "option_a",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "75b6454db936b113",
+"field": "question_text",
+"old": "euglene",
+"new": "euglena"
+},
+{
+"fp": "cb81e62564e5af66",
+"field": "option_d",
+"old": "nitrgen",
+"new": "nitrogen"
+},
+{
+"fp": "1e19928780399afa",
+"field": "option_b",
+"old": "cabohydrate",
+"new": "carbohydrate"
+},
+{
+"fp": "d73c9a1830963b8c",
+"field": "question_text",
+"old": "amlyase",
+"new": "amylase"
+},
+{
+"fp": "746c4eb68e10ca62",
+"field": "option_a",
+"old": "potassuim",
+"new": "potassium"
+},
+{
+"fp": "301fa75d593e1cb6",
+"field": "question_text",
+"old": "polypetides",
+"new": "polypeptides"
+},
+{
+"fp": "3cec23b727925209",
+"field": "option_b",
+"old": "carbonhydrate",
+"new": "carbohydrate"
+},
+{
+"fp": "9f8c88448b79087e",
+"field": "question_text",
+"old": "solutuon",
+"new": "solution"
+},
+{
+"fp": "1787cb23ec48cf64",
+"field": "question_text",
+"old": "realease",
+"new": "release"
+},
+{
+"fp": "c75e56ac61af2f69",
+"field": "question_text",
+"old": "amoeloid",
+"new": "amoeboid"
+},
+{
+"fp": "c75e56ac61af2f69",
+"field": "question_text",
+"old": "corpusles",
+"new": "corpuscles"
+},
+{
+"fp": "b156e36118085dfe",
+"field": "option_d",
+"old": "exibits",
+"new": "exhibits"
+},
+{
+"fp": "97aafe9363c3a370",
+"field": "option_a",
+"old": "phagoecytes",
+"new": "phagocytes"
+},
+{
+"fp": "7032782d6a2d0b28",
+"field": "option_a",
+"old": "ventrictle",
+"new": "ventricle"
+},
+{
+"fp": "5afd79837e2793d2",
+"field": "question_text",
+"old": "pericadium",
+"new": "pericardium"
+},
+{
+"fp": "4dfe1b9ea07352c1",
+"field": "option_b",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "90338c5e52d9d6fe",
+"field": "option_e",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "2963db12fe28906f",
+"field": "question_text",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "a96b0a5fb2b95f43",
+"field": "option_c",
+"old": "throuh",
+"new": "through"
+},
+{
+"fp": "a96b0a5fb2b95f43",
+"field": "option_d",
+"old": "buble",
+"new": "bubble"
+},
+{
+"fp": "df3aa23e12cb8184",
+"field": "option_b",
+"old": "tricupid",
+"new": "tricuspid"
+},
+{
+"fp": "4c6ab9f1ab06bcc5",
+"field": "option_d",
+"old": "arteerioles",
+"new": "arterioles"
+},
+{
+"fp": "eac20a787b4f4cf0",
+"field": "option_a",
+"old": "pulimonary",
+"new": "pulmonary"
+},
+{
+"fp": "6bd5705e404d9f6c",
+"field": "option_c",
+"old": "gils",
+"new": "gills"
+},
+{
+"fp": "ab99d2b4dd2357b4",
+"field": "option_b",
+"old": "photosysnthesis",
+"new": "photosynthesis"
+},
+{
+"fp": "0fe357c1121119b4",
+"field": "option_c",
+"old": "gils",
+"new": "gills"
+},
+{
+"fp": "922fe0b645dc3ff7",
+"field": "option_d",
+"old": "musles",
+"new": "muscles"
+},
+{
+"fp": "c54ee3f66d0eba62",
+"field": "option_c",
+"old": "homoithermic",
+"new": "homoiothermic"
+},
+{
+"fp": "d51d8eb4788cc0db",
+"field": "question_text",
+"old": "diaphram",
+"new": "diaphragm"
+},
+{
+"fp": "18ac9b0af79e3e6b",
+"field": "question_text",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "3bf5d1c397ce933d",
+"field": "option_a",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "3bf5d1c397ce933d",
+"field": "option_b",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "3bf5d1c397ce933d",
+"field": "option_d",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "3bf5d1c397ce933d",
+"field": "option_e",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "98b9c1c24f279855",
+"field": "question_text",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "1eeaab98d776e7be",
+"field": "question_text",
+"old": "anearobic",
+"new": "anaerobic"
+},
+{
+"fp": "429ccfac8273199d",
+"field": "option_c",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "ca35991f2d2f7de1",
+"field": "question_text",
+"old": "hyrophytes",
+"new": "hydrophytes"
+},
+{
+"fp": "ca35991f2d2f7de1",
+"field": "option_a",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "b6a8bc9e0d5f92d0",
+"field": "option_c",
+"old": "enegy",
+"new": "energy"
+},
+{
+"fp": "df0ca26bb2f25b9e",
+"field": "option_a",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "df0ca26bb2f25b9e",
+"field": "option_b",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "df0ca26bb2f25b9e",
+"field": "option_c",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "df0ca26bb2f25b9e",
+"field": "option_d",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "f5eb304fa7acddab",
+"field": "option_a",
+"old": "malphighian",
+"new": "malpighian"
+},
+{
+"fp": "5d8070dcf60f1be6",
+"field": "question_text",
+"old": "lenticles",
+"new": "lenticels"
+},
+{
+"fp": "5d8070dcf60f1be6",
+"field": "option_d",
+"old": "anthoocyanins",
+"new": "anthocyanins"
+},
+{
+"fp": "ac268271b3232c5e",
+"field": "option_a",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "97736000ca57c62f",
+"field": "option_d",
+"old": "tanins",
+"new": "tannins"
+},
+{
+"fp": "21c991b8b7791c49",
+"field": "option_a",
+"old": "nephridrium",
+"new": "nephridium"
+},
+{
+"fp": "e62f51dfe28fdaf8",
+"field": "question_text",
+"old": "malplghian",
+"new": "malpighian"
+},
+{
+"fp": "6d393553a41e24b1",
+"field": "option_e",
+"old": "denitritication",
+"new": "denitrification"
+},
+{
+"fp": "fcebba1310eeb4e7",
+"field": "option_a",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "fd60e9243becbce5",
+"field": "option_c",
+"old": "syustem",
+"new": "system"
+},
+{
+"fp": "4062eb673cdcefb0",
+"field": "option_d",
+"old": "malpighiam",
+"new": "malpighian"
+},
+{
+"fp": "97736000ca57c62f",
+"field": "option_c",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "ac62dd26fd416a0e",
+"field": "option_e",
+"old": "glomerulusis",
+"new": "glomerulus"
+},
+{
+"fp": "bdb6487e4751b7ac",
+"field": "option_d",
+"old": "postive",
+"new": "positive"
+},
+{
+"fp": "89b1e38494d03665",
+"field": "question_text",
+"old": "lebelled",
+"new": "labelled"
+},
+{
+"fp": "b845ba8248d34950",
+"field": "option_d",
+"old": "thoraeic",
+"new": "thoracic"
+},
+{
+"fp": "3383e4e4fb488abc",
+"field": "option_b",
+"old": "cartillage",
+"new": "cartilage"
+},
+{
+"fp": "6e1ddf1fc3ee4b91",
+"field": "question_text",
+"old": "seddlings",
+"new": "seedlings"
+},
+{
+"fp": "914064983d8b87f1",
+"field": "option_c",
+"old": "earth worm",
+"new": "earthworm"
+},
+{
+"fp": "305e30d68cfc7c96",
+"field": "option_a",
+"old": "cartiligae",
+"new": "cartilage"
+},
+{
+"fp": "b71007d44024a424",
+"field": "option_a",
+"old": "vesacle",
+"new": "vesicle"
+},
+{
+"fp": "d44c6839fab2d09d",
+"field": "option_b",
+"old": "bryophylum",
+"new": "bryophyllum"
+},
+{
+"fp": "4965adb067905b0a",
+"field": "question_text",
+"old": "nutrieent",
+"new": "nutrient"
+},
+{
+"fp": "fc523a283657e590",
+"field": "option_b",
+"old": "lntegument",
+"new": "integument"
+},
+{
+"fp": "81804833b6a514da",
+"field": "option_b",
+"old": "urter",
+"new": "ureter"
+},
+{
+"fp": "911a137525c3dc46",
+"field": "option_a",
+"old": "crotolaria",
+"new": "crotalaria"
+},
+{
+"fp": "d1b7c60f279001c9",
+"field": "option_d",
+"old": "crayopsis",
+"new": "caryopsis"
+},
+{
+"fp": "894c1aed8cd1d266",
+"field": "option_d",
+"old": "stickyjuice",
+"new": "sticky juice"
+},
+{
+"fp": "0a7d426513e9a135",
+"field": "option_c",
+"old": "pallisade",
+"new": "palisade"
+},
+{
+"fp": "cda7ee40eb4b7b8d",
+"field": "question_text",
+"old": "placentaion",
+"new": "placentation"
+},
+{
+"fp": "58aaccdd5cf3d0ce",
+"field": "option_c",
+"old": "enviroment",
+"new": "environment"
+},
+{
+"fp": "58aaccdd5cf3d0ce",
+"field": "option_d",
+"old": "polllinates",
+"new": "pollinates"
+},
+{
+"fp": "4af1767da034edf9",
+"field": "option_c",
+"old": "developement",
+"new": "development"
+},
+{
+"fp": "4af1767da034edf9",
+"field": "option_d",
+"old": "developement",
+"new": "development"
+},
+{
+"fp": "4ed3d5ad0c7ae50b",
+"field": "option_b",
+"old": "vessicles",
+"new": "vesicles"
+},
+{
+"fp": "767fdd01d91669e5",
+"field": "option_c",
+"old": "shizocarp",
+"new": "schizocarp"
+},
+{
+"fp": "6d171d345cc86220",
+"field": "option_b",
+"old": "pathencorpic",
+"new": "parthenocarpic"
+},
+{
+"fp": "5e4295b6d086a1cb",
+"field": "option_b",
+"old": "annelides",
+"new": "annelids"
+},
+{
+"fp": "5e4295b6d086a1cb",
+"field": "option_c",
+"old": "mollusces",
+"new": "molluscs"
+},
+{
+"fp": "a8671160e4f073ad",
+"field": "option_d",
+"old": "spyrogyra",
+"new": "spirogyra"
+},
+{
+"fp": "2a61ff45aa3c8bb5",
+"field": "option_a",
+"old": "multipe",
+"new": "multiple"
+},
+{
+"fp": "e5d6800e58894b1e",
+"field": "question_text",
+"old": "fuit",
+"new": "fruit"
+},
+{
+"fp": "3c03317ad78219b6",
+"field": "option_b",
+"old": "ferilized",
+"new": "fertilized"
+},
+{
+"fp": "ed34fb7c2dd08bde",
+"field": "question_text",
+"old": "ameoba",
+"new": "amoeba"
+},
+{
+"fp": "38b8dc2eaea1e467",
+"field": "option_b",
+"old": "outrside",
+"new": "outside"
+},
+{
+"fp": "38b8dc2eaea1e467",
+"field": "option_d",
+"old": "loosley",
+"new": "loosely"
+},
+{
+"fp": "17102d9825300775",
+"field": "option_a",
+"old": "carbonhydrate",
+"new": "carbohydrate"
+},
+{
+"fp": "17102d9825300775",
+"field": "option_c",
+"old": "carbonhydrate",
+"new": "carbohydrate"
+},
+{
+"fp": "95bb83ce1d4f5685",
+"field": "option_d",
+"old": "parathormore",
+"new": "parathormone"
+},
+{
+"fp": "f2560813b218424e",
+"field": "option_c",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "8d2a6c57721bf173",
+"field": "option_b",
+"old": "euastachian",
+"new": "eustachian"
+},
+{
+"fp": "a0ad9311043ef4a2",
+"field": "option_c",
+"old": "hypothallamus",
+"new": "hypothalamus"
+},
+{
+"fp": "65638ad0a10630cb",
+"field": "option_c",
+"old": "astigmaism",
+"new": "astigmatism"
+},
+{
+"fp": "eda046594788bc21",
+"field": "question_text",
+"old": "homostatic",
+"new": "homeostatic"
+},
+{
+"fp": "42daa2ec08077239",
+"field": "option_a",
+"old": "transmision",
+"new": "transmission"
+},
+{
+"fp": "dd9346e0c700d2e2",
+"field": "option_d",
+"old": "chaemical",
+"new": "chemical"
+},
+{
+"fp": "106e0a6d7c7858ce",
+"field": "option_c",
+"old": "gibberallin",
+"new": "gibberellin"
+},
+{
+"fp": "f71b9f61a2beed0c",
+"field": "option_a",
+"old": "carnals",
+"new": "canals"
+},
+{
+"fp": "7cf8c630a190d5fc",
+"field": "option_a",
+"old": "oestroqen",
+"new": "oestrogen"
+},
+{
+"fp": "fdef519770d0288a",
+"field": "option_b",
+"old": "thyriod",
+"new": "thyroid"
+},
+{
+"fp": "60de5bbd6818d7c8",
+"field": "option_c",
+"old": "auditrory",
+"new": "auditory"
+},
+{
+"fp": "28825fd9a3bbd5dd",
+"field": "option_b",
+"old": "iluem",
+"new": "ileum"
+},
+{
+"fp": "7887e49ca530b1da",
+"field": "option_e",
+"old": "conjuctivitis",
+"new": "conjunctivitis"
+},
+{
+"fp": "e55234ca3f3a2e7c",
+"field": "question_text",
+"old": "pituary",
+"new": "pituitary"
+},
+{
+"fp": "e55234ca3f3a2e7c",
+"field": "option_a",
+"old": "ceasation",
+"new": "cessation"
+},
+{
+"fp": "4211c720023bb4f7",
+"field": "option_d",
+"old": "accomodation",
+"new": "accommodation"
+},
+{
+"fp": "993609927482d70d",
+"field": "option_b",
+"old": "conjuctiva",
+"new": "conjunctiva"
+},
+{
+"fp": "682943abfc43a662",
+"field": "option_a",
+"old": "locatd",
+"new": "located"
+},
+{
+"fp": "0ad0449fe90b28a0",
+"field": "option_c",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "e194c7776113276b",
+"field": "question_text",
+"old": "neutrones",
+"new": "neutrons"
+},
+{
+"fp": "9f182ba82baba156",
+"field": "question_text",
+"old": "pilaferous",
+"new": "piliferous"
+},
+{
+"fp": "c59f063159fcb5c6",
+"field": "question_text",
+"old": "lslets",
+"new": "islets"
+},
+{
+"fp": "7bd9d32aa61b0211",
+"field": "option_a",
+"old": "pheripheral",
+"new": "peripheral"
+},
+{
+"fp": "6d906bceac7753ba",
+"field": "option_a",
+"old": "locatd",
+"new": "located"
+},
+{
+"fp": "4597200b290ea7e6",
+"field": "option_d",
+"old": "malleuls",
+"new": "malleus"
+},
+{
+"fp": "d4b098a41df6e92b",
+"field": "option_b",
+"old": "blindnes",
+"new": "blindness"
+},
+{
+"fp": "03e68571891a8376",
+"field": "question_text",
+"old": "schlerenchyma",
+"new": "sclerenchyma"
+},
+{
+"fp": "0765b424da94785a",
+"field": "option_c",
+"old": "bundies",
+"new": "bundles"
+},
+{
+"fp": "f1f6ae6e9d10e7d7",
+"field": "option_a",
+"old": "epidemis",
+"new": "epidermis"
+},
+{
+"fp": "cc0319f4686e5827",
+"field": "option_b",
+"old": "phleom",
+"new": "phloem"
+},
+{
+"fp": "56cbf92339efa0a5",
+"field": "option_a",
+"old": "pilmonary",
+"new": "pulmonary"
+},
+{
+"fp": "1d911cd40a31d8c6",
+"field": "option_c",
+"old": "cmbium",
+"new": "cambium"
+},
+{
+"fp": "684883f740a15c04",
+"field": "option_c",
+"old": "memberane",
+"new": "membrane"
+},
+{
+"fp": "6c1bb0bf8c54b3bc",
+"field": "option_d",
+"old": "epidemis",
+"new": "epidermis"
+},
+{
+"fp": "28c752e7c0886164",
+"field": "option_b",
+"old": "epidemis",
+"new": "epidermis"
+},
+{
+"fp": "d11a014e002eb4f8",
+"field": "option_d",
+"old": "ploem",
+"new": "phloem"
+},
+{
+"fp": "4ecaf6e6f2360dda",
+"field": "option_d",
+"old": "phloems",
+"new": "phloem"
+},
+{
+"fp": "120d6d82e2e3076a",
+"field": "option_c",
+"old": "zgapophysis",
+"new": "zygapophysis"
+},
+{
+"fp": "120d6d82e2e3076a",
+"field": "option_d",
+"old": "vertebrartarial",
+"new": "vertebrarterial"
+},
+{
+"fp": "ad508b6897aa966c",
+"field": "question_text",
+"old": "pallisade",
+"new": "palisade"
+},
+{
+"fp": "37aa08c391b9c577",
+"field": "option_c",
+"old": "ienticel",
+"new": "lenticel"
+},
+{
+"fp": "2d98ecdb7535e291",
+"field": "option_c",
+"old": "adventitous",
+"new": "adventitious"
+},
+{
+"fp": "0bd1171fa43cace5",
+"field": "option_c",
+"old": "auxillary",
+"new": "axillary"
+},
+{
+"fp": "9f0b2e5a98a9c7c5",
+"field": "option_d",
+"old": "phhloem",
+"new": "phloem"
+},
+{
+"fp": "98e2f283bffadece",
+"field": "option_c",
+"old": "subcubaneous",
+"new": "subcutaneous"
+},
+{
+"fp": "03fab23c29ed7b2c",
+"field": "option_b",
+"old": "choride",
+"new": "chloride"
+},
+{
+"fp": "9f47215224bcc0bc",
+"field": "option_e",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "11525e31684182b1",
+"field": "option_c",
+"old": "varigated",
+"new": "variegated"
+},
+{
+"fp": "3cdee150e4b4146a",
+"field": "option_b",
+"old": "posteroir",
+"new": "posterior"
+},
+{
+"fp": "df4462c4b3a286ec",
+"field": "option_c",
+"old": "adventitous",
+"new": "adventitious"
+},
+{
+"fp": "92a3f7271284d2e2",
+"field": "option_c",
+"old": "boyancy",
+"new": "buoyancy"
+},
+{
+"fp": "577336ce46acfd24",
+"field": "question_text",
+"old": "concical",
+"new": "conical"
+},
+{
+"fp": "ea6f98ded6334ca4",
+"field": "option_d",
+"old": "molluses",
+"new": "molluscs"
+},
+{
+"fp": "3ffdd7c6587ccf9b",
+"field": "option_d",
+"old": "enogh",
+"new": "enough"
+},
+{
+"fp": "12ae9e14a47c781b",
+"field": "option_c",
+"old": "lung fish",
+"new": "lungfish"
+},
+{
+"fp": "19caebe4a5868392",
+"field": "option_d",
+"old": "veriegated",
+"new": "variegated"
+},
+{
+"fp": "558576ed2760326c",
+"field": "option_a",
+"old": "camouglage",
+"new": "camouflage"
+},
+{
+"fp": "f8cb9408aef79b08",
+"field": "option_a",
+"old": "shadding",
+"new": "shading"
+},
+{
+"fp": "da36beb11e66dfbf",
+"field": "option_a",
+"old": "camouflag",
+"new": "camouflage"
+},
+{
+"fp": "5be92e9aa4957268",
+"field": "option_a",
+"old": "differenciation",
+"new": "differentiation"
+},
+{
+"fp": "d87f5fcfdc021824",
+"field": "option_a",
+"old": "chanages",
+"new": "changes"
+},
+{
+"fp": "d87f5fcfdc021824",
+"field": "option_d",
+"old": "muscies",
+"new": "muscles"
+},
+{
+"fp": "d4787359b7bbe1e9",
+"field": "option_a",
+"old": "smoth",
+"new": "smooth"
+},
+{
+"fp": "6bbd8b3c4c01a994",
+"field": "option_c",
+"old": "umblilicus",
+"new": "umbilicus"
+},
+{
+"fp": "b2e03f6bb65cbeb9",
+"field": "question_text",
+"old": "terrestial",
+"new": "terrestrial"
+},
+{
+"fp": "de2e216f747235f2",
+"field": "option_d",
+"old": "senescense",
+"new": "senescence"
+},
+{
+"fp": "caae5714d506444a",
+"field": "option_b",
+"old": "inreases",
+"new": "increases"
+},
+{
+"fp": "d4593d756b6d4992",
+"field": "question_text",
+"old": "terrestial",
+"new": "terrestrial"
+},
+{
+"fp": "0de0b787b1554af2",
+"field": "option_a",
+"old": "epiphitism",
+"new": "epiphytism"
+},
+{
+"fp": "609fa6f44a7c0a6e",
+"field": "option_a",
+"old": "humudity",
+"new": "humidity"
+},
+{
+"fp": "2b6aa9adc3084280",
+"field": "option_b",
+"old": "humididty",
+"new": "humidity"
+},
+{
+"fp": "b6087f93c3cabb81",
+"field": "option_b",
+"old": "temperaure",
+"new": "temperature"
+},
+{
+"fp": "f5e5444b59caf647",
+"field": "question_text",
+"old": "follwing",
+"new": "following"
+},
+{
+"fp": "f5e5444b59caf647",
+"field": "option_d",
+"old": "orgsnisms",
+"new": "organisms"
+},
+{
+"fp": "658ca6152add4695",
+"field": "option_b",
+"old": "nictrobacter",
+"new": "nitrobacter"
+},
+{
+"fp": "374da7dfb47f250d",
+"field": "option_b",
+"old": "saprophitism",
+"new": "saprophytism"
+},
+{
+"fp": "cafc5573458fb502",
+"field": "option_d",
+"old": "spirogvra",
+"new": "spirogyra"
+},
+{
+"fp": "4e21b15d83f6c702",
+"field": "option_b",
+"old": "saproplytism",
+"new": "saprophytism"
+},
+{
+"fp": "be041bd1b1bf3637",
+"field": "option_a",
+"old": "puterfying",
+"new": "putrefying"
+},
+{
+"fp": "741425ea10007397",
+"field": "option_a",
+"old": "grass hopper",
+"new": "grasshopper"
+},
+{
+"fp": "af679377a99bf89f",
+"field": "option_d",
+"old": "transpiratin",
+"new": "transpiration"
+},
+{
+"fp": "57b8d3da285370fb",
+"field": "option_b",
+"old": "abondoned",
+"new": "abandoned"
+},
+{
+"fp": "898378dacb6c08db",
+"field": "question_text",
+"old": "mycorriza",
+"new": "mycorrhiza"
+},
+{
+"fp": "3f14ba0566e2936c",
+"field": "option_c",
+"old": "onsumer",
+"new": "consumer"
+},
+{
+"fp": "ee580929ac6ea53d",
+"field": "option_a",
+"old": "commmensalism",
+"new": "commensalism"
+},
+{
+"fp": "ee580929ac6ea53d",
+"field": "option_c",
+"old": "parastism",
+"new": "parasitism"
+},
+{
+"fp": "4c6762f5c7ade7cf",
+"field": "option_b",
+"old": "bactenum",
+"new": "bacterium"
+},
+{
+"fp": "e7758fc556fac60c",
+"field": "option_d",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "3d045d6a8a5f23a1",
+"field": "option_d",
+"old": "thunderstrom",
+"new": "thunderstorm"
+},
+{
+"fp": "0b70a25a28bc05bd",
+"field": "option_e",
+"old": "waterfiea",
+"new": "waterflea"
+},
+{
+"fp": "c6cbd69d504d3cfa",
+"field": "question_text",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "2be72e6c34ead88a",
+"field": "option_a",
+"old": "poducer",
+"new": "producer"
+},
+{
+"fp": "0f452b8685159d77",
+"field": "option_a",
+"old": "nitirites",
+"new": "nitrites"
+},
+{
+"fp": "0f452b8685159d77",
+"field": "option_c",
+"old": "niitrates",
+"new": "nitrates"
+},
+{
+"fp": "982ea45cc36508b2",
+"field": "option_d",
+"old": "clostribium",
+"new": "clostridium"
+},
+{
+"fp": "c63f89855c5ed3e8",
+"field": "option_c",
+"old": "carbonhydrates",
+"new": "carbohydrates"
+},
+{
+"fp": "17b84b12a2b87183",
+"field": "question_text",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "cd4461602f15cf38",
+"field": "option_c",
+"old": "nitrgen",
+"new": "nitrogen"
+},
+{
+"fp": "cd4461602f15cf38",
+"field": "option_d",
+"old": "ammmonium",
+"new": "ammonium"
+},
+{
+"fp": "dca46f2b6f8ae4b2",
+"field": "option_b",
+"old": "saprophtism",
+"new": "saprophytism"
+},
+{
+"fp": "052133b5e985eaf8",
+"field": "option_d",
+"old": "nitrities",
+"new": "nitrites"
+},
+{
+"fp": "1a1f78783eb6d958",
+"field": "question_text",
+"old": "aboreal",
+"new": "arboreal"
+},
+{
+"fp": "5617b4259c9f9462",
+"field": "option_c",
+"old": "gressland",
+"new": "grassland"
+},
+{
+"fp": "d2a0997c0e06e7a9",
+"field": "option_c",
+"old": "aboreal",
+"new": "arboreal"
+},
+{
+"fp": "6ca00d64661885de",
+"field": "option_c",
+"old": "dog fish",
+"new": "dogfish"
+},
+{
+"fp": "bdd92d871f2eb332",
+"field": "option_a",
+"old": "savana",
+"new": "savanna"
+},
+{
+"fp": "abb2e0a1d09c9f0a",
+"field": "option_b",
+"old": "estaurine",
+"new": "estuarine"
+},
+{
+"fp": "ade354b0a8f1b64c",
+"field": "option_a",
+"old": "dog fish",
+"new": "dogfish"
+},
+{
+"fp": "298f44515b4976a4",
+"field": "question_text",
+"old": "enviroment",
+"new": "environment"
+},
+{
+"fp": "aab4077cebce4831",
+"field": "option_c",
+"old": "scropion",
+"new": "scorpion"
+},
+{
+"fp": "0042c224ce57205a",
+"field": "option_a",
+"old": "anaemometer",
+"new": "anemometer"
+},
+{
+"fp": "a43c63e1690dabcb",
+"field": "option_a",
+"old": "kastina",
+"new": "katsina"
+},
+{
+"fp": "985b28f4ab2880c2",
+"field": "option_b",
+"old": "sounthern",
+"new": "southern"
+},
+{
+"fp": "6ba1a78128afdc50",
+"field": "option_c",
+"old": "benealth",
+"new": "beneath"
+},
+{
+"fp": "7468f8d672bf24f9",
+"field": "option_e",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "fa7de76d96893fa9",
+"field": "option_d",
+"old": "commensialism",
+"new": "commensalism"
+},
+{
+"fp": "55367fc3b1076fa6",
+"field": "option_b",
+"old": "secies",
+"new": "species"
+},
+{
+"fp": "4e9fea7404a9b8df",
+"field": "option_a",
+"old": "matabolites",
+"new": "metabolites"
+},
+{
+"fp": "e163f0452a87237a",
+"field": "question_text",
+"old": "iichens",
+"new": "lichens"
+},
+{
+"fp": "49e6db13bdb1760c",
+"field": "option_c",
+"old": "mortalility",
+"new": "mortality"
+},
+{
+"fp": "598488a864d6b421",
+"field": "option_b",
+"old": "competetion",
+"new": "competition"
+},
+{
+"fp": "f76f4087812177ce",
+"field": "question_text",
+"old": "succcession",
+"new": "succession"
+},
+{
+"fp": "dab12c379daee75b",
+"field": "option_a",
+"old": "enviroment",
+"new": "environment"
+},
+{
+"fp": "e8e1922b957fd112",
+"field": "option_b",
+"old": "enviroment",
+"new": "environment"
+},
+{
+"fp": "a4e4328cd449aba6",
+"field": "option_a",
+"old": "dinitrification",
+"new": "denitrification"
+},
+{
+"fp": "270e3a0152473bf2",
+"field": "question_text",
+"old": "ahould",
+"new": "should"
+},
+{
+"fp": "3e89855f0bfd7b8c",
+"field": "option_c",
+"old": "tendency of becoming waterlogged",
+"new": "bush burning",
+"exact": true
+},
+{
+"fp": "3e89855f0bfd7b8c",
+"field": "option_d",
+"old": "porosity and low water retention ability",
+"new": "crop rotation",
+"exact": true
+},
+{
+"fp": "e8359bd7927ba78a",
+"field": "option_d",
+"old": "continous",
+"new": "continuous"
+},
+{
+"fp": "8d95507c52456e73",
+"field": "question_text",
+"old": "amouunts",
+"new": "amounts"
+},
+{
+"fp": "6f185631b0edc346",
+"field": "question_text",
+"old": "tulgren",
+"new": "tullgren"
+},
+{
+"fp": "c4d5ca0893a88f53",
+"field": "option_b",
+"old": "slopping ground",
+"new": "sloping ground"
+},
+{
+"fp": "d66f79f1ccd65d9e",
+"field": "option_b",
+"old": "capilarity",
+"new": "capillarity"
+},
+{
+"fp": "4aceffdc08ada088",
+"field": "option_a",
+"old": "phoshates",
+"new": "phosphates"
+},
+{
+"fp": "c8e50601f38ec6fd",
+"field": "option_c",
+"old": "capilarity",
+"new": "capillarity"
+},
+{
+"fp": "a757f50f0d1fd042",
+"field": "option_b",
+"old": "schisotomiasis",
+"new": "schistosomiasis"
+},
+{
+"fp": "dd7f7b06173f8a52",
+"field": "option_c",
+"old": "small pox",
+"new": "smallpox"
+},
+{
+"fp": "5c8148c424bc83e0",
+"field": "option_b",
+"old": "poliomyelitus",
+"new": "poliomyelitis"
+},
+{
+"fp": "0f9c1b2093c1aeb5",
+"field": "option_a",
+"old": "presrevation",
+"new": "preservation"
+},
+{
+"fp": "12ea39f99f68f199",
+"field": "option_c",
+"old": "rossette",
+"new": "rosette"
+},
+{
+"fp": "d1537e6bfd8eac0f",
+"field": "question_text",
+"old": "small pox",
+"new": "smallpox"
+},
+{
+"fp": "c614a4acb00be209",
+"field": "question_text",
+"old": "drancunculiasis",
+"new": "dracunculiasis"
+},
+{
+"fp": "f00d99cd1312ba55",
+"field": "option_b",
+"old": "pertusis",
+"new": "pertussis"
+},
+{
+"fp": "f00d99cd1312ba55",
+"field": "option_c",
+"old": "pallidlum",
+"new": "pallidum"
+},
+{
+"fp": "f91c8ec208f41183",
+"field": "question_text",
+"old": "transmiting",
+"new": "transmitting"
+},
+{
+"fp": "1e866cc4d13d411b",
+"field": "option_a",
+"old": "cockcroach",
+"new": "cockroach"
+},
+{
+"fp": "a435e63c9a79d02d",
+"field": "option_c",
+"old": "developmnet",
+"new": "development"
+},
+{
+"fp": "92343400a20fe989",
+"field": "question_text",
+"old": "microoganisms",
+"new": "microorganisms"
+},
+{
+"fp": "302b0a30f181d3bd",
+"field": "question_text",
+"old": "innoculation",
+"new": "inoculation"
+},
+{
+"fp": "8f4881fd776b3595",
+"field": "option_b",
+"old": "dysentry",
+"new": "dysentery"
+},
+{
+"fp": "08da92d4a62147c3",
+"field": "option_b",
+"old": "carbondioxide",
+"new": "carbon dioxide"
+},
+{
+"fp": "9339b05e1142ac2a",
+"field": "option_d",
+"old": "onchoceriasis",
+"new": "onchocerciasis"
+},
+{
+"fp": "3d12d13c21536543",
+"field": "option_e",
+"old": "dysentry",
+"new": "dysentery"
+},
+{
+"fp": "cc199965f39edd94",
+"field": "option_d",
+"old": "onchoceriasis",
+"new": "onchocerciasis"
+},
+{
+"fp": "dfbc2b7177854493",
+"field": "option_d",
+"old": "small pox",
+"new": "smallpox"
+},
+{
+"fp": "cc8a510297b73705",
+"field": "option_c",
+"old": "guage",
+"new": "gauge"
+},
+{
+"fp": "f9ba112a1722a79a",
+"field": "option_e",
+"old": "shistosoma",
+"new": "schistosoma"
+},
+{
+"fp": "f7548e6c5cba322a",
+"field": "option_b",
+"old": "recepient",
+"new": "recipient"
+},
+{
+"fp": "bd00e0478b7f159d",
+"field": "option_c",
+"old": "finger prints",
+"new": "fingerprints"
+},
+{
+"fp": "f73312ca00f5352f",
+"field": "option_a",
+"old": "thier",
+"new": "their"
+},
+{
+"fp": "f73312ca00f5352f",
+"field": "option_c",
+"old": "thier",
+"new": "their"
+},
+{
+"fp": "f73312ca00f5352f",
+"field": "option_d",
+"old": "thier",
+"new": "their"
+},
+{
+"fp": "9bb5f9e351ed77ac",
+"field": "question_text",
+"old": "followig",
+"new": "following"
+},
+{
+"fp": "326db2e9118a47dd",
+"field": "question_text",
+"old": "continous",
+"new": "continuous"
+},
+{
+"fp": "a49e583d39bb9735",
+"field": "option_c",
+"old": "hybird",
+"new": "hybrid"
+},
+{
+"fp": "dc953bae1a8b6556",
+"field": "option_b",
+"old": "finger prints",
+"new": "fingerprints"
+},
+{
+"fp": "e8ec307e47574bfd",
+"field": "option_a",
+"old": "bhg the taste",
+"new": "find the taste"
+},
+{
+"fp": "e8ec307e47574bfd",
+"field": "option_d",
+"old": "hot inheritable",
+"new": "not inheritable"
+},
+{
+"fp": "8dee54b1c3ba14ca",
+"field": "option_d",
+"old": "finger prints",
+"new": "fingerprints"
+},
+{
+"fp": "945f4b4b81fba219",
+"field": "option_c",
+"old": "finger prints",
+"new": "fingerprints"
+},
+{
+"fp": "f19c4292c37e298d",
+"field": "question_text",
+"old": "finger prints",
+"new": "fingerprints"
+},
+{
+"fp": "9433a4d1cea068f9",
+"field": "option_d",
+"old": "phenotipic",
+"new": "phenotypic"
+},
+{
+"fp": "b298a5ad9f6dcf5a",
+"field": "question_text",
+"old": "finger prints",
+"new": "fingerprints"
+},
+{
+"fp": "4febbb758e1be13f",
+"field": "option_d",
+"old": "recesive",
+"new": "recessive"
+},
+{
+"fp": "76598e67618c3659",
+"field": "question_text",
+"old": "occuring",
+"new": "occurring"
+},
+{
+"fp": "a2cb2a1805d3cf7c",
+"field": "option_a",
+"old": "thier",
+"new": "their"
+},
+{
+"fp": "a2cb2a1805d3cf7c",
+"field": "option_c",
+"old": "beacuse",
+"new": "because"
+},
+{
+"fp": "a2cb2a1805d3cf7c",
+"field": "option_d",
+"old": "recieve",
+"new": "receive"
+},
+{
+"fp": "7e6d5d8f9771a447",
+"field": "option_b",
+"old": "metasphase",
+"new": "metaphase"
+},
+{
+"fp": "6a676d2eaf90df15",
+"field": "question_text",
+"old": "recesssive",
+"new": "recessive"
+},
+{
+"fp": "6a676d2eaf90df15",
+"field": "option_b",
+"old": "logus",
+"new": "locus"
+},
+{
+"fp": "ceb4551b1ad5174c",
+"field": "option_c",
+"old": "haemophilla",
+"new": "haemophilia"
+},
+{
+"fp": "cfe64d68c934b793",
+"field": "option_b",
+"old": "durjadin",
+"new": "dujardin"
+},
+{
+"fp": "6fd0e2d340cafb11",
+"field": "option_b",
+"old": "mucleus",
+"new": "nucleus"
+},
+{
+"fp": "008f3b851d7556fb",
+"field": "option_d",
+"old": "rool",
+"new": "roll"
+},
+{
+"fp": "4c9362103a0f5ee5",
+"field": "option_c",
+"old": "eytoplasm",
+"new": "cytoplasm"
+},
+{
+"fp": "3a8c4cb47278effd",
+"field": "question_text",
+"old": "choromosome",
+"new": "chromosome"
+},
+{
+"fp": "a44b686a93021df7",
+"field": "question_text",
+"old": "croos",
+"new": "cross"
+},
+{
+"fp": "c46cb35627320544",
+"field": "question_text",
+"old": "monohybird",
+"new": "monohybrid"
+},
+{
+"fp": "b4a718b49efc9af7",
+"field": "option_c",
+"old": "seperate",
+"new": "separate"
+},
+{
+"fp": "03cbc3befabce699",
+"field": "option_b",
+"old": "posesses",
+"new": "possesses"
+},
+{
+"fp": "705f77aff4025c3d",
+"field": "question_text",
+"old": "heterozyous",
+"new": "heterozygous"
+},
+{
+"fp": "dd0df505bd8480ab",
+"field": "question_text",
+"old": "blindess",
+"new": "blindness"
+},
+{
+"fp": "63b61ab5356ea3e6",
+"field": "option_a",
+"old": "equitorial",
+"new": "equatorial"
+},
+{
+"fp": "f6147e9a341732ff",
+"field": "option_e",
+"old": "tranverse",
+"new": "transverse"
+},
+{
+"fp": "c2da54271fdd8254",
+"field": "option_a",
+"old": "anaesmia",
+"new": "anaemia"
+},
+{
+"fp": "1edf665c7275b4d3",
+"field": "question_text",
+"old": "heamophilic",
+"new": "haemophilic"
+},
+{
+"fp": "1edf665c7275b4d3",
+"field": "option_a",
+"old": "haemophlic",
+"new": "haemophilic"
+},
+{
+"fp": "1b9e0cc52399b475",
+"field": "question_text",
+"old": "drosophilia",
+"new": "drosophila"
+},
+{
+"fp": "c89b4241e72ceed9",
+"field": "option_b",
+"old": "rollling",
+"new": "rolling"
+},
+{
+"fp": "56258664a32055a5",
+"field": "question_text",
+"old": "monohybride",
+"new": "monohybrid"
+},
+{
+"fp": "ccdd94424e9f9136",
+"field": "option_a",
+"old": "firbrinogen",
+"new": "fibrinogen"
+},
+{
+"fp": "980455edd11eb811",
+"field": "option_b",
+"old": "larmackism",
+"new": "lamarckism"
+},
+{
+"fp": "f9919704f33bda6c",
+"field": "option_d",
+"old": "larmark",
+"new": "lamarck"
+},
+{
+"fp": "c9d2094c585e9af4",
+"field": "option_b",
+"old": "lamark",
+"new": "lamarck"
+},
+{
+"fp": "55a039b0e58e62c6",
+"field": "question_text",
+"old": "dawin",
+"new": "darwin"
+},
+{
+"fp": "995bcfaa2e6400ba",
+"field": "option_b",
+"old": "fitest",
+"new": "fittest"
+},
+{
+"fp": "74954c051c0682ef",
+"field": "question_text",
+"old": "larmark",
+"new": "lamarck"
+},
+{
+"fp": "95e6bcde4e0b3b90",
+"field": "option_b",
+"old": "acquried",
+"new": "acquired"
+},
+{
+"fp": "1b87bfb4f5780f5b",
+"field": "option_b",
+"old": "larmarck",
+"new": "lamarck"
+},
+{
+"fp": "8e726aadb01b318d",
+"field": "option_b",
+"old": "larmarck",
+"new": "lamarck"
+},
+{
+"fp": "6837ded4d5de7697",
+"field": "option_d",
+"old": "larmack",
+"new": "lamarck"
+},
+{
+"fp": "5341a20b7617b67e",
+"field": "option_c",
+"old": "continous",
+"new": "continuous"
+},
+{
+"fp": "05d8e246c70d1136",
+"field": "option_d",
+"old": "gill-silts",
+"new": "gill slits"
+},
+{
+"fp": "1e45cdf6f6d117cf",
+"field": "option_b",
+"old": "orgganisms",
+"new": "organisms"
+}
+]

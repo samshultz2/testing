@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Correct typing mistakes in the past-question bank.
+
+Two kinds of correction:
+
+* Rules, for Biology, Chemistry and Physics, for mistakes that repeat across
+  many questions: chlorine typed as "CI" (capital i) in formulas such as NaCI
+  or HCI, aluminium typed as "AI", Roman numerals typed with a small L ("lV", "lll"), a space before a
+  subscript ("C ₆H ₁₂"), and ratios a spreadsheet turned into times
+  ("4:01" for 4:1).
+* A list of single corrections in data/question_fixes.json: a misspelt word
+  or a broken formula in one question. Each names its question by a
+  fingerprint of the question's wording (a hash, so the file holds no
+  questions) and the text it replaces, so a correction is made only where
+  that text is still there.
+
+Running it twice changes nothing the second time. Without --apply it only
+shows what it would change.
+
+    python scripts/fix_questions.py                  # every school: show the changes
+    python scripts/fix_questions.py --apply          # make them
+    python scripts/fix_questions.py --subdomain pioneer --apply
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+FIXES = os.path.join(ROOT, 'data', 'question_fixes.json')
+OPTION_FIELDS = ('option_a', 'option_b', 'option_c', 'option_d', 'option_e')
+FIELDS = ('question_text',) + OPTION_FIELDS + ('explanation',)
+
+
+def fingerprint(text):
+    return hashlib.sha1((text or '').strip().encode('utf-8')).hexdigest()[:16]
+
+
+def load():
+    with open(FIXES, encoding='utf-8') as f:
+        return json.load(f)
+
+
+# --- single corrections -----------------------------------------------------
+
+def swap_word(text, old, new):
+    """Replace old by new where it stands as a whole word or phrase, ignoring
+    case; a capitalised old keeps a capital first letter."""
+    pat = re.compile(r'(?<![A-Za-z])%s(?![A-Za-z])' % re.escape(old), re.I)
+
+    def rep(m):
+        w = m.group(0)
+        if w[:1].isupper() and not new[:1].isupper():
+            return new[:1].upper() + new[1:]
+        return new
+    return pat.sub(rep, text or '')
+
+
+def apply_one(text, fx):
+    if fx.get('exact'):
+        return (text or '').replace(fx['old'], fx['new'])
+    return swap_word(text, fx['old'], fx['new'])
+
+
+# --- rules ------------------------------------------------------------------
+
+# English words in capitals that hold "CI" or "AI"; the element rules skip them.
+_WORDS = {
+    'air', 'aid', 'aim', 'aids', 'aims', 'acid', 'acidic', 'cite', 'city', 'civil', 'specific', 'circle',
+    'circuit', 'decide', 'decimal', 'principle', 'precise', 'science', 'efficient', 'sufficient',
+    'deficient', 'special', 'social', 'facial', 'official', 'cinema', 'artificial', 'electricity',
+    'conscious', 'cilia', 'ciliary', 'ciliate', 'mail', 'main', 'pain', 'rain', 'gain', 'chain', 'drain',
+    'grain', 'train', 'brain', 'again', 'said', 'paid', 'laid', 'fair', 'hair', 'pair', 'chair', 'stair',
+    'repair', 'contain', 'maintain', 'obtain', 'remain', 'calcium', 'specimen', 'species', 'precipitate',
+}
+
+
+def _symbol_ok(text, start, end):
+    """text[start:end] is an element symbol, not part of an English word."""
+    a, b = start, end
+    while a > 0 and text[a - 1].isalpha():
+        a -= 1
+    while b < len(text) and text[b].isalpha():
+        b += 1
+    run = text[a:b]
+    if run.lower() in _WORDS:
+        return False
+    # A long run of capitals with no lower-case letter is a word in capitals.
+    return not (len(run) >= 5 and run.isupper())
+
+
+_ROMAN = {'II', 'III', 'IV', 'VI', 'VII', 'VIII', 'IX', 'XI', 'XII'}
+
+
+def rule_fix(text, chemistry=False):
+    """The repeating mistakes, fixed by rule. Returns the corrected text."""
+    if not text:
+        return text
+    out = text
+
+    # Chlorine: "CI" as an element symbol (NaCI, HCI, CI₂, CCI₄, NaCIO₃) -> Cl.
+    out = re.sub(r'CI(?![a-z])', lambda m: 'Cl' if _symbol_ok(m.string, m.start(), m.end()) else m.group(0), out)
+    if chemistry:
+        # Aluminium: "AI" as an element symbol (AI₂O₃, 2AI, AICl₃) -> Al.
+        out = re.sub(r'(?<![A-Za-z])AI(?![a-z])',
+                     lambda m: 'Al' if _symbol_ok(m.string, m.start(), m.end()) else m.group(0), out)
+        out = re.sub(r'(?<![A-Za-z])Agl(?![A-Za-z])', 'AgI', out)
+
+    # Roman numerals typed with a small L: "lV", "ll", "lll", "Vl" -> IV, II, III, VI.
+    def roman(m):
+        fixed = m.group(0).replace('l', 'I')
+        return fixed if fixed in _ROMAN else m.group(0)
+    out = re.sub(r"(?<![A-Za-z'’])(?=[IVX]*l)[IVXl]{2,4}(?![A-Za-z'’])", roman, out)
+    # ... and a lone "l" for I, but only in an option that is just a list of
+    # numerals ("l and III only", "l, II and IV"), where it cannot be a length.
+    if re.fullmatch(r'[\sIVXl,&]*(?:(?:and|only|&|,)[\sIVXl,&]*)*', out) and re.search(r'(?<![A-Za-z])[IVX]{1,4}(?![A-Za-z])', out):
+        out = re.sub(r'(?<![A-Za-z])l(?![A-Za-z])', 'I', out)
+
+    # A space before a subscript: "C ₆H ₁₂", "Z ₂O ₃" -> C₆H₁₂, Z₂O₃.
+    out = re.sub(r'(?<=[A-Za-z)\]]) +(?=[₀-₉])', '', out)
+    return out
+
+
+def ratio_fix(options):
+    """Options a spreadsheet turned into times ("4:01", "1:04") -> 4:1, 1:4,
+    only when every option has that shape."""
+    vals = [v for v in options.values() if v]
+    if len(vals) < 2 or not all(re.fullmatch(r'\s*\d{1,2}:0\d\s*', v) for v in vals):
+        return options
+    return {k: (re.sub(r':0(\d)', r':\1', v.strip()) if v else v) for k, v in options.items()}
+
+
+# --- running ----------------------------------------------------------------
+
+def fix_row(row, fixes_for=(), chemistry=False, rules=True):
+    """Correct one question given as {field: text}. Returns {field: new text}
+    for just the fields that change. The rules run only for the sciences."""
+    new = dict(row)
+    for fx in fixes_for:
+        f = fx['field']
+        if new.get(f):
+            new[f] = apply_one(new[f], fx)
+    if rules:
+        for f in FIELDS:
+            if new.get(f):
+                new[f] = rule_fix(new[f], chemistry=chemistry)
+        new.update(ratio_fix({f: new.get(f) for f in OPTION_FIELDS}))
+    return {f: v for f, v in new.items() if v != row.get(f)}
+
+
+def apply_fixes(fixes, write=False, log=print, subject_ids=None):
+    """Correct the current school's bank (or just these subjects). Returns the
+    number of questions changed."""
+    from models import db, Subject, MockJAMBQuestion as Q
+    by_print = {}
+    for fx in fixes:
+        by_print.setdefault(fx['fp'], []).append(fx)
+    names = {s.id: (s.name or '').lower() for s in Subject.query.all()}
+    science = {i for i, n in names.items() if any(k in n for k in ('biol', 'chem', 'phys'))}
+    chem = {i for i in science if 'chem' in names[i]}
+    changed = 0
+    query = Q.query if subject_ids is None else Q.query.filter(Q.subject_id.in_(subject_ids))
+    for q in query.order_by(Q.id).all():
+        row = {f: getattr(q, f) for f in FIELDS}
+        diff = fix_row(row, by_print.get(fingerprint(q.question_text), ()), chemistry=q.subject_id in chem,
+                       rules=q.subject_id in science)
+        if not diff:
+            continue
+        changed += 1
+        for f, v in diff.items():
+            if f != 'explanation':
+                log('  #%d %s: %s  ->  %s' % (q.id, f.replace('_', ' '), _short(row[f]), _short(v)))
+            if write:
+                setattr(q, f, v)
+    if write and changed:
+        db.session.commit()
+    return changed
+
+
+def _short(s, n=90):
+    s = (s or '').replace('\n', ' ')
+    return s if len(s) <= n else s[:n - 1] + '…'
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Correct typing mistakes in the past-question bank.')
+    ap.add_argument('--subdomain', help='Only this school.')
+    ap.add_argument('--apply', action='store_true', help='Make the changes (default: only show them).')
+    ap.add_argument('--quiet', action='store_true', help='Print totals only.')
+    args = ap.parse_args(argv)
+    fixes = load()
+    from utils import tenancy, tenant_admin
+    tenancy.init_control_plane()
+    if args.subdomain:
+        t = tenancy.get_tenant(args.subdomain)
+        targets = [t] if t and t.status == 'active' and t.database_url else []
+    else:
+        targets = tenant_admin.active_tenants()
+    if not targets:
+        print('No active school found.')
+        return 1
+    for t in targets:
+        app = tenant_admin.tenant_app(t.database_url)
+        with app.app_context():
+            n = apply_fixes(fixes, write=args.apply, log=(lambda *_: None) if args.quiet else print)
+        print('%s %s: %d question%s %s' % ('✓' if args.apply else '·', t.subdomain, n, '' if n == 1 else 's',
+                                          'corrected' if args.apply else 'to correct'))
+    if not args.apply:
+        print('\nNothing was changed yet. Run again with --apply to make these corrections.')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
