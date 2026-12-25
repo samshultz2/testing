@@ -4,13 +4,13 @@
 Part notes are written in the bio_*.py modules (N = {part title: body}); a topic
 made of several parts is put together by compose.compose.
 """
-from utils.ready_notes import bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure, bio_ecology
+from utils.ready_notes import bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure, bio_ecology, bio_ecology2, bio_heredity
 from utils.ready_notes.compose import compose
 
 VERSION = '1'
 
 _PARTS = {}
-for _m in (bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure, bio_ecology):
+for _m in (bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure, bio_ecology, bio_ecology2, bio_heredity):
     _PARTS.update(_m.N)
 
 # coded topic -> its parts, in order (only topics whose parts are all written are offered)
@@ -33,6 +33,14 @@ PLAN = {
     'Symbiotic interactions of plants and animals': ['Symbiotic interactions of plants and animals'],
     'Natural habitats': ['Natural habitats'],
     'Local (Nigerian) biomes': ['Local (Nigerian) biomes'],
+    'The ecology of populations': ['The ecology of populations'],
+    'Soil': ['Soil'],
+    'Humans and environment': ['Humans and environment'],
+    'Variation in population': ['Variation in population'],
+    'Heredity': ['Heredity'],
+    'Biotechnology': ['Biotechnology'],
+    'Theories of evolution': ['Theories of evolution'],
+    'Evidence of evolution': ['Evidence of evolution'],
 }
 
 # words in a school's own (uncoded) topic names that point to each topic
@@ -81,6 +89,14 @@ KEYWORDS = {
                          'mangrove', 'marine habitat', 'freshwater habitat', 'pond', 'seashore', 'plankton'],
     'Local (Nigerian) biomes': ['biome', 'biomes', 'rainforest', 'rain forest', 'savanna', 'savannah',
                                 'desert', 'montane', 'vegetation zones', 'nigerian vegetation', 'sahel'],
+    'The ecology of populations': ['population', 'populations', 'population density', 'overcrowding', 'succession', 'ecological succession', 'growth curve', 'carrying capacity', 'competition'],
+    'Soil': ['soil', 'soils', 'soil fertility', 'soil erosion', 'loam', 'sandy soil', 'clay soil', 'humus', 'weathering'],
+    'Humans and environment': ['diseases', 'disease', 'drug abuse', 'drugs', 'pollution', 'conservation', 'game reserves', 'national parks', 'sanitation', 'sewage', 'immunity', 'vaccination', 'environment'],
+    'Variation in population': ['variation', 'variations', 'continuous variation', 'discontinuous variation', 'fingerprints', 'tongue rolling', 'blood groups'],
+    'Heredity': ['heredity', 'genetics', 'inheritance', 'mendel', 'chromosomes', 'genes', 'sex determination', 'sex linked', 'sex-linked', 'genotype', 'monohybrid', 'dna'],
+    'Biotechnology': ['biotechnology', 'genetic engineering', 'cloning', 'tissue culture', 'gmo', 'fermentation'],
+    'Theories of evolution': ['evolution', 'lamarck', 'darwin', 'natural selection', 'origin of life', 'theories of evolution'],
+    'Evidence of evolution': ['evidence of evolution', 'fossils', 'fossil', 'homologous', 'analogous', 'vestigial'],
 }
 
 
