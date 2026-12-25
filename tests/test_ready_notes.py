@@ -227,3 +227,56 @@ def test_one_bad_topic_does_not_stop_the_rest(app, biology, monkeypatch):
         ready_notes.reset(); ready_notes.ensure(biology)
         assert TopicNote.query.filter_by(subject_id=biology, source='ready').count() >= 24
         assert ready_notes.status(biology)['ok']
+
+
+def test_every_chemistry_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import chemistry as chem, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = [t['name'] for s in _j.load(open('data/jamb_syllabi/chemistry.json'))['sections'] for t in s['topics']]
+    notes = chem.topics()
+    assert set(notes) == set(coded) == set(chem.KEYWORDS)       # every coded topic has notes
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith(('## ', '# ')) and easy, name
+        assert len(full.split()) > 700, name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        html = str(tn.render(body))
+        assert '<script' not in html and '| ---' not in html and '|---|' not in html, name
+    assert 'PV = nRT' in notes['Gas laws'] and '96 500' in notes['Electrolysis']
+    assert match('Chemistry', 'Mole concept') == 'Chemical combination'
+    assert match('Chemistry', 'Electrochemistry') == 'Electrolysis'
+    assert match('Chemistry', 'Football') is None
+
+
+def test_chemistry_notes_install_for_a_chemistry_subject(app):
+    from utils import ready_notes, topic_notes as tn
+    with app.app_context():
+        s = Subject(name='Chemistry ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN Q ' + uuid.uuid4().hex[:6], option_a='a',
+                                        option_b='b', correct_option='A', marks=1, topic='Titration'))
+        db.session.commit()
+        sid = s.id
+        try:
+            ready_notes.reset()
+            n = tn.note_for(sid, 'Gas laws')
+            assert n and n.source == 'ready' and n.status == 'published'
+            assert tn.note_for(sid, 'Titration').body == tn.note_for(sid, 'Acids, bases and salts').body
+            assert TopicNote.query.filter_by(subject_id=sid, source='ready').count() >= 28
+            assert ready_notes.status(sid)['ok']
+        finally:
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()
+            ready_notes.reset()
+
+
+def test_tables_in_notes():
+    from utils.topic_notes import render
+    html = str(render('Before\n| A | B |\n|---|---|\n| <b>x</b> | **y** |\nAfter'))
+    assert '<table' in html and '<th' in html and '&lt;b&gt;x' in html and '<b>y</b>' in html
+    assert html.index('Before') < html.index('<table') < html.index('After')

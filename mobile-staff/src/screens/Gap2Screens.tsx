@@ -359,7 +359,7 @@ export function StudyNotesScreen({ navigation, route }: any) {
           {edit ? (
             <View style={[s.card, { marginBottom: 12, backgroundColor: C.soft, borderColor: C.line }]}>
               <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15 }}>Full notes for every subject</Text>
-              <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19, marginTop: 4 }}>Like the English notes: full notes with every key point and important detail, from the syllabus and the topic's real past questions, then Easy ways to remember in small steps with memory tricks. Notes a teacher wrote or edited and the ready-made notes (English, Biology) are left alone; short AI notes are rewritten.</Text>
+              <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19, marginTop: 4 }}>Like the English notes: full notes with every key point and important detail, from the syllabus and the topic's real past questions, then Easy ways to remember in small steps with memory tricks. Notes a teacher wrote or edited and the ready-made notes (English, Biology, Chemistry) are left alone; short AI notes are rewritten.</Text>
               {allBusy ? <Banner tone="info" text={`Writing: ${d.all_job.message || 'starting…'} This page updates by itself.`} />
                 : !d.ai_ready ? <Text style={{ fontWeight: '800', color: tfg(C.bad), marginTop: 8 }}>Add the Anthropic API key in Settings first.</Text>
                 : d.all_plan ? (
