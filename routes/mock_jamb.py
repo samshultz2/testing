@@ -6161,7 +6161,14 @@ def study_notes_admin():
         plan = tn.all_plan()
     except Exception:  # noqa: BLE001
         plan = None
-    return render_template('mock_jamb/study_notes_admin.html', subjects=subs, subject=subject, rows=rows,
+    ready = None
+    if subject:
+        from utils import ready_notes
+        mod = ready_notes.module_for_subject(subject)
+        if mod is not None:
+            ready = {'status': ready_notes.status(sid), 'topics': len(mod.topics()),
+                     'url': url_for('mock_jamb.study_notes_ready_install')}
+    return render_template('mock_jamb/study_notes_admin.html', subjects=subs, subject=subject, rows=rows, ready=ready,
                            all_job=all_job, all_plan=plan, all_url=url_for('mock_jamb.study_notes_write_all'),
                            job=job, ai_ready=tn.ai_ready(), index_url=url_for('mock_jamb.index'),
                            published=sum(1 for r in rows if r['note'] and r['note'].status == 'published'),
@@ -6199,6 +6206,33 @@ def study_notes_write():
     flash('Writing notes for every topic without them. This runs in the background — come back in a few '
           'minutes; each topic appears as a draft for you to check.', 'success')
     return redirect(back)
+
+
+@mock_jamb_bp.route('/study/notes/ready-install', methods=['POST'])
+@login_required
+@csrf_protect
+def study_notes_ready_install():
+    """Install the subject's ready-made notes again now, and say what happened."""
+    import json as _json
+    from models import SchoolSettings
+    from utils import ready_notes
+    sid = request.form.get('subject_id', type=int)
+    back = url_for('mock_jamb.study_notes_admin', subject_id=sid)
+    subject = db.session.get(Subject, sid) if sid else None
+    mod = ready_notes.module_for_subject(subject)
+    if mod is None:
+        return _err('There are no ready-made notes for this subject yet.', back)
+    state = _json.loads(SchoolSettings.get(ready_notes.SETTING, '') or '{}')
+    if str(sid) in state:
+        state[str(sid)]['v'] = 'again'          # keep what teachers changed; check every topic again
+        SchoolSettings.set(ready_notes.SETTING, _json.dumps(state), 'string', 'Ready-made subject notes installed')
+        db.session.commit()
+    ready_notes.reset()
+    ready_notes.ensure(sid)
+    st = ready_notes.status(sid) or {}
+    if st.get('ok'):
+        return _ok('Ready-made notes installed: %d topics are live for students.' % (st.get('topics') or 0), back)
+    return _err('The ready-made notes could not be installed: %s' % (st.get('error') or 'unknown error'), back)
 
 
 @mock_jamb_bp.route('/study/notes/write-all', methods=['POST'])

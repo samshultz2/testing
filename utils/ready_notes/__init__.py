@@ -23,6 +23,7 @@ import importlib
 import json
 
 SOURCE = 'ready'
+STATUS = 'ready_notes_status'               # {subject_id: last install result}
 SETTING = 'ready_notes_installed'          # {subject_id: {'v': version, 'fp': {topic: sha}}}
 SUBJECTS = {'biology': 'biology'}          # normalised subject name -> module
 
@@ -67,6 +68,57 @@ def module_for(subject_name):
     return importlib.import_module('utils.ready_notes.' + mod) if mod else None
 
 
+def module_for_subject(subject):
+    """The notes module for a Subject row: by its name ('Biology', 'Bio',
+    'Biological Science', ...), else by the JAMB syllabus attached to it."""
+    if subject is None:
+        return None
+    m = module_for(subject.name)
+    if m is not None:
+        return m
+    import re
+    n = re.sub(r'[^a-z]', '', (subject.name or '').lower())
+    for key, mod in SUBJECTS.items():
+        if n.startswith(key[:6]):
+            return importlib.import_module('utils.ready_notes.' + mod)
+    try:
+        from models import MockJAMBSyllabus
+        for syl in MockJAMBSyllabus.query.filter_by(subject_id=subject.id).all():
+            for label in (syl.subject_name, syl.code, syl.prefix):
+                m = module_for(label) or module_for(re.sub(r'^(jamb|waec|neco)[-_ ]*', '', (label or ''), flags=re.I))
+                if m is None and label:
+                    low = re.sub(r'[^a-z]', '', label.lower())
+                    m = next((importlib.import_module('utils.ready_notes.' + v) for k, v in SUBJECTS.items()
+                              if low.startswith(k[:3]) or k[:3] in low), None)
+                if m is not None:
+                    return m
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def status(subject_id):
+    """What happened the last time this subject's notes were installed:
+    {'ok': bool, 'at': iso time, 'topics': n, 'error': str} or None."""
+    from models import SchoolSettings
+    try:
+        return (json.loads(SchoolSettings.get(STATUS, '') or '{}')).get(str(subject_id))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _set_status(subject_id, **kw):
+    from models import db, SchoolSettings
+    from datetime import datetime
+    try:
+        st = json.loads(SchoolSettings.get(STATUS, '') or '{}')
+        st[str(subject_id)] = dict(kw, at=datetime.now().isoformat(timespec='minutes'))
+        SchoolSettings.set(STATUS, json.dumps(st), 'string', 'Ready-made notes: last install result')
+        db.session.commit()
+    except Exception:  # noqa: BLE001
+        db.session.rollback()
+
+
 def notes_for(subject_name):
     """{topic: body} for a subject (the coded syllabus's topic names), or {}."""
     m = module_for(subject_name)
@@ -78,10 +130,10 @@ def _norm(t):
     return re.sub(r'[^a-z0-9]+', ' ', (t or '').lower()).strip()
 
 
-def match(subject_name, topic):
+def match(subject_name, topic, module=None):
     """The ready-made topic a bank topic name belongs to, or None: the same
     name, else the topic whose key words it contains (longest key word wins)."""
-    m = module_for(subject_name)
+    m = module or module_for(subject_name)
     if not m:
         return None
     t = _norm(topic)
@@ -99,13 +151,13 @@ def match(subject_name, topic):
     return best
 
 
-def _targets(subject_id, subject_name, notes):
+def _targets(subject_id, subject_name, notes, module=None):
     """{topic to save under: body}: every ready-made topic under its own name,
     and each bank topic that matches one under the bank's name."""
     from utils import topic_notes as tn
     out = dict(notes)
     for t, _n in tn.topic_counts(subject_id):
-        k = match(subject_name, t)
+        k = match(subject_name, t, module)
         if k and t not in out:
             out[t] = notes[k]
     return out
@@ -116,9 +168,10 @@ def ensure(subject_id):
     if not subject_id or seen(SOURCE, subject_id):
         return
     from models import db, Subject, TopicNote, SchoolSettings
+    subject = None
     try:
         subject = db.session.get(Subject, subject_id)
-        m = module_for(subject.name if subject else '')
+        m = module_for_subject(subject)
         if m is None:
             return
         state = json.loads(SchoolSettings.get(SETTING, '') or '{}')
@@ -127,33 +180,45 @@ def ensure(subject_id):
             return
         fps = dict(mine.get('fp') or {})
         rows = {r.topic: r for r in TopicNote.query.filter_by(subject_id=subject_id).all()}
-        for topic, body in _targets(subject_id, subject.name, m.topics()).items():
+        done, errors = 0, []
+        for topic, body in _targets(subject_id, subject.name, m.topics(), m).items():
             text = body.strip() + '\n'
-            row = rows.get(topic)
-            if row is None:
-                if topic in fps:               # we installed it before and a teacher deleted it
-                    continue
-                db.session.add(TopicNote(subject_id=subject_id, topic=topic[:150], body=text, status='published',
-                                         source=SOURCE, question_count=0))
-            elif topic not in fps:             # first install: ours replace whatever was there
-                row.body, row.source, row.error, row.status = text, SOURCE, None, 'published'
-            elif row.source == 'staff':
-                continue                       # a teacher rewrote ours after we installed it
-            elif row.source == SOURCE and topic in fps and _sha(row.body) != fps[topic]:
-                continue                       # changed since we installed it
-            else:                              # AI notes, or our unchanged earlier text
-                ours = row.source == SOURCE
-                row.body, row.source, row.error = text, SOURCE, None
-                if not (ours and row.status == 'draft'):   # a teacher unpublished ours: keep it so
-                    row.status = 'published'
-            fps[topic] = _sha(text)
+            if len(topic) > 150:
+                continue                       # too long to save as a topic name
+            try:
+                with db.session.begin_nested():    # one bad topic can't undo the rest
+                    row = rows.get(topic)
+                    if row is None:
+                        if topic in fps:           # we installed it before and a teacher deleted it
+                            continue
+                        row = TopicNote(subject_id=subject_id, topic=topic, body=text, status='published',
+                                        source=SOURCE, question_count=0)
+                        db.session.add(row)
+                        rows[topic] = row
+                    elif topic not in fps:         # first install: ours replace whatever was there
+                        row.body, row.source, row.error, row.status = text, SOURCE, None, 'published'
+                    elif row.source == 'staff':
+                        continue                   # a teacher rewrote ours after we installed it
+                    elif row.source == SOURCE and _sha(row.body) != fps[topic]:
+                        continue                   # changed since we installed it
+                    else:                          # AI notes, or our unchanged earlier text
+                        ours = row.source == SOURCE
+                        row.body, row.source, row.error = text, SOURCE, None
+                        if not (ours and row.status == 'draft'):   # a teacher unpublished ours: keep it so
+                            row.status = 'published'
+                fps[topic] = _sha(text)
+                done += 1
+            except Exception as e:  # noqa: BLE001
+                errors.append('%s: %s' % (topic, str(e).splitlines()[0][:150]))
         state[str(subject_id)] = {'v': m.VERSION, 'fp': fps}
         SchoolSettings.set(SETTING, json.dumps(state), 'string', 'Ready-made subject notes installed')
         db.session.commit()
-    except Exception:
+        _set_status(subject_id, ok=not errors, topics=done, error='; '.join(errors[:3]))
+    except Exception as e:  # noqa: BLE001
         import logging, traceback; logging.getLogger(__name__).warning('ready notes: %s', traceback.format_exc())
         db.session.rollback()
         forget(SOURCE, subject_id)
+        _set_status(subject_id, ok=False, topics=0, error=str(e).splitlines()[0][:300] if str(e) else type(e).__name__)
 
 
 def install_all():
@@ -164,16 +229,18 @@ def install_all():
     from utils import english_notes
     out = {}
     for sub in Subject.query.order_by(Subject.id).all():
-        if module_for(sub.name) is None and not english_notes.is_english(sub):
+        if module_for_subject(sub) is None and not english_notes.is_english(sub):
             continue
         reset()
         try:
             english_notes.ensure(sub.id)          # installs both kinds
-            m = module_for(sub.name)
+            m = module_for_subject(sub)
             if m is not None:
                 from models import SchoolSettings
                 st = json.loads(SchoolSettings.get(SETTING, '') or '{}').get(str(sub.id)) or {}
-                out[sub.name] = 'ok' if st.get('v') == m.VERSION else 'failed (see the server log)'
+                last = status(sub.id) or {}
+                out[sub.name] = ('ok' if st.get('v') == m.VERSION and last.get('ok', True)
+                                 else 'failed: %s' % (last.get('error') or 'see the server log'))
             else:
                 out[sub.name] = 'ok'
         except Exception as e:  # noqa: BLE001

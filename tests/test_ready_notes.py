@@ -168,3 +168,62 @@ def test_install_at_deploy_for_a_school_database(tmp_path):
         eid = Subject.query.filter_by(name='English Language').first().id
         assert TopicNote.query.filter_by(subject_id=eid, topic='Vowels').first().status == 'published'
     assert tenant_admin.install_ready_notes(url) == {'Biology': 'ok', 'English Language': 'ok'}   # again: harmless
+
+
+def test_subject_known_by_its_syllabus_and_the_install_is_reported(app, auth_client, monkeypatch):
+    """A Biology subject with an unusual name is still found (by name or by the
+    JAMB syllabus attached to it), the result is recorded, a teacher sees it on
+    the Topic notes page and can install again."""
+    from models import MockJAMBSyllabus
+    from utils import ready_notes, study
+    from tests.conftest import auth_csrf
+    with app.app_context():
+        odd = Subject(name='Biological Science ' + uuid.uuid4().hex[:4], is_active=True)
+        coded = Subject(name='Life Sci ' + uuid.uuid4().hex[:4], is_active=True)
+        maths = Subject(name='Further Maths ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add_all([odd, coded, maths]); db.session.flush()
+        db.session.add(MockJAMBSyllabus(subject_id=coded.id, subject_name='Biology', code='JAMB-BIO', prefix='BIO'))
+        db.session.add(TopicNote(subject_id=coded.id, topic='Living organisms', body='## Key ideas\n- ai', status='published', source='ai'))
+        db.session.commit()
+        ids = odd.id, coded.id, maths.id
+        assert ready_notes.module_for_subject(odd) is not None
+        assert ready_notes.module_for_subject(coded) is not None
+        assert ready_notes.module_for_subject(maths) is None
+        ready_notes.reset(); ready_notes.ensure(coded.id)
+        lo = TopicNote.query.filter_by(subject_id=coded.id, topic='Living organisms').first()
+        assert lo.source == 'ready' and 'Key ideas' not in lo.body
+        st = ready_notes.status(coded.id)
+        assert st['ok'] and st['topics'] >= 24 and st['at']
+        sub = db.session.get(Subject, coded.id)
+    monkeypatch.setattr(study, 'subjects_for_staff', lambda: [db.session.get(Subject, ids[1])])
+    page = auth_client.get('/mock-jamb/study/notes?subject_id=%d' % ids[1]).get_data(as_text=True)
+    assert 'Ready-made notes for' in page and 'topics live for students' in page
+    with app.app_context():                         # a teacher's AI rewrite later; install again puts ours back
+        n = TopicNote.query.filter_by(subject_id=ids[1], topic='Nutrition').first()
+        n.body, n.source = 'ai again', 'ai'
+        db.session.commit()
+    tok = auth_csrf(auth_client)
+    r = auth_client.post('/mock-jamb/study/notes/ready-install', data={'_csrf_token': tok, 'subject_id': ids[1]})
+    assert r.status_code in (200, 302, 303)
+    with app.app_context():
+        assert TopicNote.query.filter_by(subject_id=ids[1], topic='Nutrition').first().source == 'ready'
+        for sid in ids:
+            TopicNote.query.filter_by(subject_id=sid).delete()
+        MockJAMBSyllabus.query.filter_by(subject_id=ids[1]).delete()
+        for sid in ids:
+            db.session.delete(db.session.get(Subject, sid))
+        db.session.commit()
+
+
+def test_one_bad_topic_does_not_stop_the_rest(app, biology, monkeypatch):
+    from utils import ready_notes
+    real = ready_notes._targets
+    def bad_targets(*a, **k):
+        out = dict(real(*a, **k))
+        out['X' * 200] = 'too long'             # skipped (topic name too long), never fatal
+        return out
+    monkeypatch.setattr(ready_notes, '_targets', bad_targets)
+    with app.app_context():
+        ready_notes.reset(); ready_notes.ensure(biology)
+        assert TopicNote.query.filter_by(subject_id=biology, source='ready').count() >= 24
+        assert ready_notes.status(biology)['ok']

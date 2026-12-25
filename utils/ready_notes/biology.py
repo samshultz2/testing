@@ -7,7 +7,7 @@ made of several parts is put together by compose.compose.
 from utils.ready_notes import bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure, bio_ecology, bio_ecology2, bio_heredity
 from utils.ready_notes.compose import compose
 
-VERSION = '1'
+VERSION = '2'
 
 _PARTS = {}
 for _m in (bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure, bio_ecology, bio_ecology2, bio_heredity):

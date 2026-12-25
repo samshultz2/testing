@@ -341,6 +341,21 @@ export function StudyNotesScreen({ navigation, route }: any) {
           <Head title="Topic notes" sub="Lesson notes students read before practising — written from each topic's past questions"
             right={<ActionMenu items={[{ icon: 'book-outline', label: 'Study area', onPress: () => navigation.push('StudyAdmin', { url: '/mock-jamb/study' }) }]} />} />
           {banner}
+          {d.ready ? (() => {
+            const rs = d.ready.status;
+            const bad = rs && !rs.ok;
+            return (
+              <View style={[s.card, { marginBottom: 12, borderColor: bad ? C.bad : C.good, borderWidth: 1 }]}>
+                <Text style={{ fontWeight: '800', color: bad ? tfg(C.bad) : C.ink, fontSize: 15 }}>
+                  {bad ? 'Ready-made notes did not install' : `Ready-made notes for ${d.subject?.name || 'this subject'}`}</Text>
+                <Text style={{ color: C.slate, fontSize: 13, lineHeight: 19, marginTop: 4 }}>
+                  {!rs ? `${d.ready.topics} topics of hand-written notes come with this subject. They install the first time it is opened.`
+                    : rs.ok ? `Installed ${String(rs.at || '').replace('T', ' ')}: ${rs.topics} topics live for students.`
+                    : `Last try ${String(rs.at || '').replace('T', ' ')}: ${rs.error}`}</Text>
+                {edit ? <Button title="Install them again now" icon="refresh" kind="soft" style={{ marginTop: 10 }}
+                  onPress={() => run(d.ready.url || '/mock-jamb/study/notes/ready-install', { subject_id: sid })} /> : null}
+              </View>);
+          })() : null}
           {edit ? (
             <View style={[s.card, { marginBottom: 12, backgroundColor: C.soft, borderColor: C.line }]}>
               <Text style={{ fontWeight: '800', color: C.ink, fontSize: 15 }}>Full notes for every subject</Text>

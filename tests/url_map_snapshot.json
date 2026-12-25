@@ -6521,6 +6521,13 @@
 ]
 ],
 [
+"mock_jamb.study_notes_ready_install",
+"/mock-jamb/study/notes/ready-install",
+[
+"POST"
+]
+],
+[
 "mock_jamb.study_notes_write",
 "/mock-jamb/study/notes/write",
 [
