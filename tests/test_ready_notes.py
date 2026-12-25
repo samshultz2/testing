@@ -540,19 +540,22 @@ def test_a_syllabus_label_must_start_with_the_subject(app):
     from models import MockJAMBSyllabus
     from utils import ready_notes
     with app.app_context():
-        g = Subject(name='Geog ' + uuid.uuid4().hex[:4], is_active=True)
+        g = Subject(name='Infotech ' + uuid.uuid4().hex[:4], is_active=True)
         db.session.add(g); db.session.flush()
-        syl = MockJAMBSyllabus(subject_id=g.id, subject_name='Geography')
+        syl = MockJAMBSyllabus(subject_id=g.id, subject_name='Information Technology')
         db.session.add(syl); db.session.flush()
         gid = g.id
         try:
             assert ready_notes.module_for_subject(g) is None
+            syl.subject_name = 'Geography'
+            db.session.flush()
+            assert ready_notes.module_for_subject(g).__name__.endswith('geography')
             syl.subject_name = 'PHY'
             db.session.flush()
             assert ready_notes.module_for_subject(g).__name__.endswith('physics')
-            syl.subject_name = 'Geography'
+            syl.subject_name = 'Information Technology'
             db.session.flush()
-            # as an earlier version left it: Physics notes installed in Geography
+            # as an earlier version left it: Physics notes installed in another subject
             body = 'Physics note\n'
             mine = TopicNote(subject_id=gid, topic='Waves', body=body, status='published', source='ready')
             edited = TopicNote(subject_id=gid, topic='Light', body='a teacher changed this\n', status='published',
@@ -859,6 +862,55 @@ def test_literature_notes_install_and_leave_english_alone(app):
             n = tn.note_for(sid, 'Interpretation of the Prescribed Texts')
             assert n and n.source == 'ready' and n.status == 'published'
             assert tn.note_for(sid, 'Othello').body == n.body
+        finally:
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()
+            ready_notes.reset()
+
+
+def test_every_geography_note_is_well_formed():
+    import json as _j
+    from utils.ready_notes import geography, match
+    from utils import topic_notes as tn, topic_steps as ts
+    coded = {t['name'] for s in _j.load(open('data/jamb_syllabi/geography.json'))['sections']
+             for t in s['topics']}
+    notes = geography.topics()
+    assert len(coded) == 24 and set(notes) == set(geography.KEYWORDS) == coded
+    for name, body in notes.items():
+        full, easy = tn.split(body)
+        assert full.startswith('## ') and easy, name
+        assert len(full.split()) > 600, name
+        assert 'Common traps' in full and 'Quick revision' in full, name
+        assert '$' not in body, name
+        p = ts.parse(body)
+        assert len(p['steps']) >= 3, name
+        assert all(len(s['md'].split()) > 40 for s in p['steps']), name
+        assert '<script' not in str(tn.render(body)), name
+    assert 'Benguela' in notes['Water Bodies']
+    assert 'Ajaokuta' in notes['Economic and Human Geography of Nigeria']
+    assert match('Geography', 'Ocean currents') == 'Water Bodies'
+    assert match('Geography', 'Practical Geography') == 'Maps'
+    assert match('Geography', 'Regional Geography of Nigeria') == 'Broad Outline of Nigeria'
+
+
+def test_geography_notes_install_for_a_geography_subject(app):
+    from utils import ready_notes, topic_notes as tn
+    assert ready_notes.module_for('Geography').__name__.endswith('.geography')
+    with app.app_context():
+        s = Subject(name='Geography ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='RN Q ' + uuid.uuid4().hex[:6], option_a='a',
+                                        option_b='b', correct_option='A', marks=1, topic='Soil profile'))
+        db.session.commit()
+        sid = s.id
+        try:
+            assert ready_notes.module_for_subject(s).__name__.endswith('.geography')
+            ready_notes.reset()
+            n = tn.note_for(sid, 'Soils')
+            assert n and n.source == 'ready' and n.status == 'published'
+            assert tn.note_for(sid, 'Soil profile').body == n.body
         finally:
             TopicNote.query.filter_by(subject_id=sid).delete()
             MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
