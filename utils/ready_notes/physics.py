@@ -7,7 +7,7 @@ import importlib
 
 from utils.ready_notes.compose import compose
 
-VERSION = '2'
+VERSION = '3'
 
 _MODULES = ('phy_measure', 'phy_motion', 'phy_mech', 'phy_energy', 'phy_fluids', 'phy_heat', 'phy_heat2',
             'phy_waves', 'phy_light', 'phy_elec', 'phy_magnet', 'phy_modern')
