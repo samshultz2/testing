@@ -12,7 +12,9 @@ Two kinds of correction:
   or a broken formula in one question, or a wrong answer key (field
   "correct_option": the letter it is now and the right letter), a new
   "Why the answer is correct" (field "explanation" with "set": the whole
-  text, replacing whatever explanation the question had), or
+  text, replacing whatever explanation the question had), a cleaned-up
+  question or option written out in full ("set" on question_text or an
+  option: tidied wording, and maths in LaTeX between \\( \\) or \\[ \\]), or
   closing the question's open reports (field "report": "fixed" or
   "dismissed"). Each names its question by a
   fingerprint of the question's wording (a hash, so the file holds no
@@ -161,7 +163,7 @@ def fix_row(row, fixes_for=(), chemistry=False, rules=True):
         if f == REPORT:
             continue
         if fx.get('set'):
-            new[f] = fx['new']            # a whole new text, whatever was there
+            new[f] = fx['new']            # a whole new text (the question is matched by its old wording)
             continue
         if new.get(f):
             new[f] = apply_one(new[f], fx)

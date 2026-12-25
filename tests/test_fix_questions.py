@@ -69,7 +69,13 @@ def test_fix_file_is_valid():
             assert fx['new'] in ('fixed', 'dismissed')
             continue
         if fx.get('set'):
-            assert fx['field'] == 'explanation' and len(fx['new']) > 20
+            new = fx['new']
+            assert new.strip() == new and new, fx['fp']
+            assert fx['field'] != 'explanation' or len(new) > 20
+            assert not fx['field'].startswith('option_') or len(new) <= 400      # the column's size
+            # maths is LaTeX between \( \) or \[ \]: balanced, and never $ (read as money)
+            assert new.count('\\(') == new.count('\\)') and new.count('\\[') == new.count('\\]'), fx['fp']
+            assert '$' not in new, fx['fp']
             continue
         assert fx['old'] and fx['old'] != fx['new']
         if fx['field'] == fq.ANSWER:
@@ -107,6 +113,13 @@ def test_apply_to_bank(app, chem):
         assert b.question_text == 'FQ Which salt is NaCl? Ask Darwin'
         assert (b.option_a, b.option_b) == ('Al₂O₃', 'KCl')
         assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0   # second run: nothing
+
+
+def test_cleaned_up_question_and_options_are_written_in_full():
+    fx = [{'field': 'question_text', 'set': True, 'new': r'Evaluate \(\frac{2}{3} + \frac{1}{6}\).'},
+          {'field': 'option_a', 'set': True, 'new': r'\(\frac{5}{6}\)'}]
+    row = {'question_text': 'Evaluate 2/3 +  1/6 .', 'option_a': '5/6 '}
+    assert fq.fix_row(row, fx, rules=False) == {'question_text': fx[0]['new'], 'option_a': fx[1]['new']}
 
 
 def test_new_explanation_replaces_the_old_one():
