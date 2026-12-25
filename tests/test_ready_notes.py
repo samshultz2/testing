@@ -24,7 +24,7 @@ def biology(app):
         TopicNote.query.filter_by(subject_id=s.id).delete()
         db.session.commit()
         sid = s.id
-    ready_notes._done.discard(sid)
+    ready_notes._done.clear()
     yield sid
     with app.app_context():
         TopicNote.query.filter_by(subject_id=sid).delete()
@@ -35,12 +35,12 @@ def biology(app):
             db.session.delete(st)
         db.session.delete(db.session.get(Subject, sid))
         db.session.commit()
-    ready_notes._done.discard(sid)
+    ready_notes._done.clear()
 
 
 def _again(sid):
     from utils import ready_notes
-    ready_notes._done.discard(sid)
+    ready_notes._done.clear()
     ready_notes.ensure(sid)
 
 
@@ -116,7 +116,7 @@ def test_english_notes_replace_ai_and_earlier_notes(app):
         SchoolSettings.set(en.SETTING, '', 'string', '')
         db.session.add(TopicNote(subject_id=sid, topic='Vowels', body='old', status='draft', source='staff'))
         db.session.commit()
-        en._done.discard(sid); en.ensure(sid)
+        en._done.clear(); en.ensure(sid)
         v = TopicNote.query.filter_by(subject_id=sid, topic='Vowels').first()
         assert v.body == en.NOTES['Vowels'].strip() + '\n' and v.status == 'published'   # first install replaces
         # after install: a teacher's own edit stays, AI notes are replaced
@@ -125,9 +125,20 @@ def test_english_notes_replace_ai_and_earlier_notes(app):
         c.body, c.source = 'ai text', 'ai'
         SchoolSettings.set(en.SETTING, '1:%d' % sid, 'string', '')
         db.session.commit()
-        en._done.discard(sid); en.ensure(sid)
+        en._done.clear(); en.ensure(sid)
         assert TopicNote.query.filter_by(subject_id=sid, topic='Vowels').first().body == 'teacher'
         assert TopicNote.query.filter_by(subject_id=sid, topic='Rhymes').first().body == en.NOTES['Rhymes'].strip() + '\n'
         TopicNote.query.filter_by(subject_id=sid).delete()
         SchoolSettings.set(en.SETTING, '', 'string', '')
         db.session.commit()
+
+
+def test_checked_subjects_are_remembered_per_school(monkeypatch):
+    from types import SimpleNamespace
+    from utils import ready_notes, tenant_runtime
+    monkeypatch.setattr(tenant_runtime, 'current_tenant', lambda: SimpleNamespace(subdomain='alpha'))
+    a = ready_notes.done_key(7)
+    monkeypatch.setattr(tenant_runtime, 'current_tenant', lambda: SimpleNamespace(subdomain='beta'))
+    assert ready_notes.done_key(7) != a          # same subject id, another school: checked separately
+    monkeypatch.setattr(tenant_runtime, 'current_tenant', lambda: None)
+    assert ready_notes.done_key(7) == ('', 7)

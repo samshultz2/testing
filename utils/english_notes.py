@@ -123,9 +123,11 @@ def ensure(subject_id):
         ready_notes.ensure(subject_id)
     except Exception:  # noqa: BLE001
         pass
-    if not subject_id or subject_id in _done:
+    from utils.ready_notes import done_key
+    dkey = done_key(subject_id)            # per school: subject ids overlap between schools
+    if not subject_id or dkey in _done:
         return
-    _done.add(subject_id)
+    _done.add(dkey)
     from models import db, Subject, TopicNote, SchoolSettings
     try:
         if not is_english(db.session.get(Subject, subject_id)):
@@ -151,7 +153,7 @@ def ensure(subject_id):
         db.session.commit()
     except Exception:
         db.session.rollback()
-        _done.discard(subject_id)
+        _done.discard(dkey)
 
 
 # ---------------------------------------------------------------------------

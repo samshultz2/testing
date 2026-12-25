@@ -25,7 +25,19 @@ import json
 SOURCE = 'ready'
 SETTING = 'ready_notes_installed'          # {subject_id: {'v': version, 'fp': {topic: sha}}}
 SUBJECTS = {'biology': 'biology'}          # normalised subject name -> module
-_done = set()
+_done = set()          # (school, subject id) pairs already checked by this process
+
+
+def done_key(subject_id):
+    """One server process serves many schools whose subject ids overlap, so
+    what's been checked is remembered per school."""
+    try:
+        from utils.tenant_runtime import current_tenant
+        t = current_tenant()
+        sub = getattr(t, 'subdomain', None) if t is not None else None
+    except Exception:  # noqa: BLE001  (outside a request)
+        sub = None
+    return (sub or '', subject_id)
 
 
 def _sha(text):
@@ -85,9 +97,10 @@ def _targets(subject_id, subject_name, notes):
 
 def ensure(subject_id):
     """Install (or update) this subject's ready-made notes, once per version."""
-    if not subject_id or subject_id in _done:
+    key = done_key(subject_id)
+    if not subject_id or key in _done:
         return
-    _done.add(subject_id)
+    _done.add(key)
     from models import db, Subject, TopicNote, SchoolSettings
     try:
         subject = db.session.get(Subject, subject_id)
@@ -126,4 +139,4 @@ def ensure(subject_id):
     except Exception:
         import logging, traceback; logging.getLogger(__name__).warning('ready notes: %s', traceback.format_exc())
         db.session.rollback()
-        _done.discard(subject_id)
+        _done.discard(key)
