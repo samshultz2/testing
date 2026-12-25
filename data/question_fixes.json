@@ -5866,5 +5866,158 @@
 "field": "option_b",
 "old": "orgganisms",
 "new": "organisms"
+},
+{
+"fp": "39768890a7671066",
+"field": "option_d",
+"old": "1885",
+"new": "1881",
+"exact": true
+},
+{
+"fp": "9cfcda3cc2a3fad5",
+"field": "question_text",
+"old": "In 1991, Nigeria hosted",
+"new": "In 1977, Nigeria hosted",
+"exact": true
+},
+{
+"fp": "65ea95037647f8b5",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "7896ceb1ba272337",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "648b3880b9b393c7",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "fc0c332d618c1871",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "68cf899c0e01b6e1",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "b78f6e4df37d3387",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "64fb71d4dbf162f3",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "50e3fa7a714dd660",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "aa5e82b8ff2eb291",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "c7be280e026e66c5",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "4e1531b232b7ec8f",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "031aa9115690926f",
+"field": "option_c",
+"old": "David Livingstone",
+"new": "Mungo Park",
+"exact": true
+},
+{
+"fp": "dffaad9c0f93fafe",
+"field": "option_c",
+"old": "Goldjiers",
+"new": "Goldie's",
+"exact": true
+},
+{
+"fp": "ac02827f91d33c7b",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "08828bea7cd4ebef",
+"field": "option_a",
+"old": "Funmilayo Ransome-Kuti",
+"new": "Nwanyeruwa (with the market women)",
+"exact": true
+},
+{
+"fp": "94bd9843554f6915",
+"field": "option_a",
+"old": "Busophone",
+"new": "Lusophone",
+"exact": true
+},
+{
+"fp": "c965590a24060683",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "3efb5061d460d5bc",
+"field": "option_a",
+"old": "EFCC (Economic and Financial Crimes Commission)",
+"new": "War Against Indiscipline (WAI)",
+"exact": true
+},
+{
+"fp": "f8e3bd6c627bb4d8",
+"field": "question_text",
+"old": "several indigenous Liberian languages",
+"new": "the Yoruba language",
+"exact": true
+},
+{
+"fp": "bdae2ada76567cf0",
+"field": "option_b",
+"old": "1807",
+"new": "1822",
+"exact": true
+},
+{
+"fp": "995dfbacb17f37b5",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "526905eee6f2fc82",
+"field": "correct_option",
+"old": "A",
+"new": "B"
 }
 ]

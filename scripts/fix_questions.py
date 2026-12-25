@@ -9,7 +9,8 @@ Two kinds of correction:
   subscript ("C ₆H ₁₂"), and ratios a spreadsheet turned into times
   ("4:01" for 4:1).
 * A list of single corrections in data/question_fixes.json: a misspelt word
-  or a broken formula in one question. Each names its question by a
+  or a broken formula in one question, or a wrong answer key (field
+  "correct_option": the letter it is now and the right letter). Each names its question by a
   fingerprint of the question's wording (a hash, so the file holds no
   questions) and the text it replaces, so a correction is made only where
   that text is still there.
@@ -34,6 +35,7 @@ sys.path.insert(0, ROOT)
 FIXES = os.path.join(ROOT, 'data', 'question_fixes.json')
 OPTION_FIELDS = ('option_a', 'option_b', 'option_c', 'option_d', 'option_e')
 FIELDS = ('question_text',) + OPTION_FIELDS + ('explanation',)
+ANSWER = 'correct_option'          # a wrong key: changed only while it is still the old letter
 
 
 def fingerprint(text):
@@ -142,6 +144,10 @@ def fix_row(row, fixes_for=(), chemistry=False, rules=True):
     new = dict(row)
     for fx in fixes_for:
         f = fx['field']
+        if f == ANSWER:
+            if (new.get(f) or '').strip().upper() == fx['old'].upper():
+                new[f] = fx['new'].upper()
+            continue
         if new.get(f):
             new[f] = apply_one(new[f], fx)
     if rules:
@@ -165,7 +171,7 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None):
     changed = 0
     query = Q.query if subject_ids is None else Q.query.filter(Q.subject_id.in_(subject_ids))
     for q in query.order_by(Q.id).all():
-        row = {f: getattr(q, f) for f in FIELDS}
+        row = {f: getattr(q, f) for f in FIELDS + (ANSWER,)}
         diff = fix_row(row, by_print.get(fingerprint(q.question_text), ()), chemistry=q.subject_id in chem,
                        rules=q.subject_id in science)
         if not diff:

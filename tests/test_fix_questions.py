@@ -31,6 +31,14 @@ def test_rules():
     assert fq.ratio_fix({'option_a': '4:01', 'option_b': 'four'})['option_a'] == '4:01'
 
 
+def test_wrong_answer_key_is_corrected_once():
+    fixes = [{'field': 'correct_option', 'old': 'C', 'new': 'D'}]
+    assert fq.fix_row({'question_text': 'Pan-African Congress 1945?', 'correct_option': 'C'}, fixes, rules=False) == \
+        {'correct_option': 'D'}
+    # a teacher already changed it to something else: left alone
+    assert fq.fix_row({'question_text': 'Pan-African Congress 1945?', 'correct_option': 'B'}, fixes, rules=False) == {}
+
+
 def test_single_fixes():
     row = {'question_text': 'Charles Dawin said', 'option_a': 'Larmarck', 'option_b': 'C.01 T'}
     fixes = [{'field': 'option_a', 'old': 'larmarck', 'new': 'lamarck'},
@@ -47,7 +55,9 @@ def test_fix_file_is_valid():
     assert len(fixes) > 500
     for fx in fixes:
         assert set(fx) <= {'fp', 'field', 'old', 'new', 'exact'} and len(fx['fp']) == 16
-        assert fx['field'] in fq.FIELDS and fx['old'] and fx['old'] != fx['new']
+        assert fx['field'] in fq.FIELDS + (fq.ANSWER,) and fx['old'] and fx['old'] != fx['new']
+        if fx['field'] == fq.ANSWER:
+            assert fx['old'] in 'ABCDE' and fx['new'] in 'ABCDE'
 
 
 @pytest.fixture
