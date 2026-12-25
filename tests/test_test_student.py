@@ -132,3 +132,40 @@ def test_website_student_portal_works_for_it(app, made):
     r = c.post('/exam/login', data={'_csrf_token': tok, 'student_id': 'TST-KID', 'password': 'pass123'})
     assert r.status_code in (302, 303) and '/login' not in r.headers['Location']
     assert c.get('/exam/mock-jamb/study').status_code == 200
+
+
+def test_admin_gives_it_jamb_subjects_for_the_daily_mix(app, made, client, auth_client):
+    from tests.conftest import page_token
+    from utils import test_student as ts
+    with app.app_context():
+        opts = ts.jamb_options()
+    assert len(opts) >= 5
+    base = {'action': 'save', 'first_name': 'Tess', 'surname': 'Tester', 'gender': 'Female',
+            'login_id': 'TST-KID', 'class_key': made['key'], 'jamb_subjects_sent': '1'}
+    r = auth_client.post('/settings/test-student', headers=JSON,
+                         data={**base, '_csrf_token': page_token(auth_client), 'jamb_subjects[]': opts[:5]})
+    assert not r.get_json()['ok'] and 'at most 4' in r.get_json()['error']
+    r = auth_client.post('/settings/test-student', headers=JSON,
+                         data={**base, '_csrf_token': page_token(auth_client), 'jamb_subjects[]': opts[:4]})
+    assert r.get_json()['ok'], r.get_json()
+    with app.app_context():
+        assert ts.current().jamb_subject_list == opts[:4]
+        assert ts.summary()['jamb_subjects'] == opts[:4]
+    page = auth_client.get('/settings/test-student').get_data(as_text=True)
+    assert 'name="jamb_subjects[]"' in page and 'checked' in page
+    # saving without touching the subjects keeps them
+    auth_client.post('/settings/test-student', headers=JSON,
+                     data={k: v for k, v in base.items() if k != 'jamb_subjects_sent'} | {'_csrf_token': page_token(auth_client)})
+    with app.app_context():
+        assert ts.current().jamb_subject_list == opts[:4]
+    tok = _sign_in(client).get_json()['token']
+    me = client.get('/api/v1/me', headers={'Authorization': 'Bearer ' + tok}).get_json()
+    assert me['student']['is_test'] is True
+    r = client.get('/api/v1/study/daily', headers={'Authorization': 'Bearer ' + tok})
+    assert r.status_code in (200, 404)              # 404 only when the bank has no questions
+    if r.status_code == 404:
+        assert r.get_json()['code'] == 'empty'
+    # start fresh keeps the subjects
+    auth_client.post('/settings/test-student', headers=JSON, data={'_csrf_token': page_token(auth_client), 'action': 'fresh'})
+    with app.app_context():
+        assert ts.current().jamb_subject_list == opts[:4]

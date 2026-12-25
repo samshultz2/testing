@@ -1206,15 +1206,17 @@ export function SetTestStudentScreen({ route }: any) {
   const dr = useDraft(d, (x) => ({
     first_name: x.first_name || '', middle_name: x.middle_name || '', surname: x.surname || '',
     gender: x.gender || '', login_id: x.login_id || 'TEST-STUDENT', class_key: x.class_key || '', password: '',
+    jamb: (x.jamb_subjects || []) as string[],
   }));
   const [busy, setBusy] = useState(false);
   const f = dr.f;
-  const set = (k: string, v: string) => dr.setF({ ...f!, [k]: v });
+  const set = (k: string, v: any) => dr.setF({ ...f!, [k]: v });
   const save = async () => {
     if (!f!.first_name.trim() || !f!.surname.trim()) return notify('error', 'Enter a first name and a surname.');
     if (!f!.gender) return notify('error', 'Choose a gender.');
     if (!d.exists && f!.password.length < 4) return notify('error', 'Choose a password of at least 4 characters.');
-    setBusy(true); const r = await act(d.submit_url, { action: 'save', ...f! }); setBusy(false);
+    const { jamb, ...rest } = f!;
+    setBusy(true); const r = await act(d.submit_url, { action: 'save', ...rest, jamb_subjects_sent: '1', 'jamb_subjects[]': jamb }); setBusy(false);
     notify(r.ok ? 'success' : 'error', r.ok ? r.message : r.error);
     if (r.ok) { p.refresh(); }
   };
@@ -1246,6 +1248,11 @@ export function SetTestStudentScreen({ route }: any) {
             <Field label="Student ID (what it signs in with)" icon="id-card-outline" value={f.login_id} onChangeText={(t) => set('login_id', t.trim())} autoCapitalize="characters" maxLength={20} />
             <Field label={d.exists ? 'New password (blank keeps the current one)' : 'Password (at least 4 characters)'} icon="lock-closed-outline" value={f.password}
               onChangeText={(t) => set('password', t)} secureTextEntry autoCapitalize="none" />
+            <Text style={{ color: C.muted, fontSize: 12, fontWeight: '700', marginTop: 4 }}>JAMB SUBJECTS · UP TO {d.jamb_max || 4}</Text>
+            <Text style={{ color: C.muted, fontSize: 12, marginBottom: 6 }}>They give it the daily mix, the countdown plan, practice papers and the projected score. It still studies every subject.</Text>
+            <ChoiceChips multi value={f.jamb} items={(d.jamb_options || []).map((j: string) => ({ value: j, label: j }))}
+              onChange={(v: any) => { const list = Array.isArray(v) ? v : []; if (list.length > (d.jamb_max || 4)) return notify('error', `Choose at most ${d.jamb_max || 4} JAMB subjects.`); set('jamb', list); }} />
+            <View style={{ height: 8 }} />
             {!dr.dirty && !d.exists ? <Button title="Make the test student" icon="person-add-outline" onPress={save} busy={busy} style={{ marginTop: 8 }} /> : null}
           </Panel>
           <Panel icon="shield-checkmark-outline" title="Kept apart from the school">

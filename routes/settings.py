@@ -2485,7 +2485,8 @@ def test_student():
             had = ts.current() is not None
             ts.save(request.form.get('first_name'), request.form.get('surname'), request.form.get('gender'),
                     request.form.get('login_id'), request.form.get('password') or '',
-                    request.form.get('class_key') or '', request.form.get('middle_name'))
+                    request.form.get('class_key') or '', request.form.get('middle_name'),
+                    request.form.getlist('jamb_subjects[]') if 'jamb_subjects_sent' in request.form else None)
             log_action('test_student.save', target_type='student', target_label='test student')
             return _ok('Test student saved.' if had else 'Test student made — sign in to the student app with its Student ID and password.', here)
         except ts.TestStudentError as e:

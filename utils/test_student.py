@@ -190,7 +190,19 @@ def ensure_enrolled(st, commit=True):
         db.session.commit()
 
 
-def save(first_name, surname, gender, login_id, password='', class_key='', middle_name=''):
+def jamb_options():
+    """The JAMB subjects a student can be given (the student form's list)."""
+    from utils.exam_subject_config import get_config, offered, current_exam_year
+    from utils.helpers import WAEC_SUBJECTS
+    y = current_exam_year()
+    got = offered('jamb', y) if y else None
+    return list(got or get_config()['jamb']['catalog'] or WAEC_SUBJECTS)
+
+
+JAMB_MAX = 4
+
+
+def save(first_name, surname, gender, login_id, password='', class_key='', middle_name='', jamb_subjects=None):
     """Make or update the test student. Returns it."""
     from models import db, Student, SchoolSettings
     first_name, surname = (first_name or '').strip()[:50], (surname or '').strip()[:50]
@@ -202,6 +214,13 @@ def save(first_name, surname, gender, login_id, password='', class_key='', middl
         raise TestStudentError('Choose a gender.')
     if not login_id:
         raise TestStudentError('Enter the Student ID it signs in with.')
+    if jamb_subjects is not None:
+        allowed = set(jamb_options())
+        jamb_subjects = [x for x in dict.fromkeys(j.strip() for j in jamb_subjects if j and j.strip())]
+        if allowed and any(x not in allowed for x in jamb_subjects):
+            raise TestStudentError('Choose JAMB subjects from the list.')
+        if len(jamb_subjects) > JAMB_MAX:
+            raise TestStudentError('Choose at most %d JAMB subjects.' % JAMB_MAX)
     if class_key and class_key not in dict(class_options()):
         raise TestStudentError('Choose one of this term\'s classes.')
     st = current()
@@ -218,6 +237,8 @@ def save(first_name, surname, gender, login_id, password='', class_key='', middl
     st.first_name, st.middle_name, st.surname, st.gender, st.student_id = first_name, middle_name or None, surname, gender, login_id
     if password:
         st.set_portal_password(password)
+    if jamb_subjects is not None:
+        st.jamb_subjects = ', '.join(jamb_subjects) or None
     if class_key:
         SchoolSettings.set(CLASS_SETTING, class_key, 'string', "The test student's class")
     db.session.commit()
@@ -247,7 +268,8 @@ def start_fresh():
     if old is None:
         raise TestStudentError('There is no test student yet.')
     keep = dict(first_name=old.first_name, middle_name=old.middle_name, surname=old.surname, gender=old.gender,
-                student_id=old.student_id, portal_password_hash=old.portal_password_hash, branch_id=old.branch_id)
+                student_id=old.student_id, portal_password_hash=old.portal_password_hash, branch_id=old.branch_id,
+                jamb_subjects=old.jamb_subjects)
     _retire(old)
     db.session.flush()
     new = Student(is_test=True, is_active=True, is_graduated=False, **keep)
@@ -277,4 +299,6 @@ def summary(st=None):
             'first_name': st.first_name if st else '', 'middle_name': (st.middle_name or '') if st else '',
             'surname': st.surname if st else '', 'gender': st.gender if st else '',
             'login_id': st.student_id if st else '', 'class_key': key if key in opts else '',
+            'jamb_subjects': list(st.jamb_subject_list or []) if st else [],
+            'jamb_options': jamb_options(), 'jamb_max': JAMB_MAX,
             'class_name': opts.get(key, ''), 'classes': [{'key': k, 'name': n} for k, n in opts.items()]}
