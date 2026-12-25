@@ -16,8 +16,9 @@ def _wipe(app):
     with app.app_context():
         ids = [r[0] for r in db.session.execute(ts.everywhere(db.select(Student.id).where(Student.is_test.is_(True))))]
         if ids:
-            for cls in ts._ref_classes().values():
-                db.session.execute(delete(cls.__table__).where(cls.__table__.c.student_id.in_(ids)))
+            from models import QuestionReport
+            for t in [c.__table__ for c in ts._ref_classes().values()] + [QuestionReport.__table__]:
+                db.session.execute(delete(t).where(t.c.student_id.in_(ids)))
             db.session.execute(delete(Student.__table__).where(Student.__table__.c.id.in_(ids)))
             db.session.commit()
         ts.forget()
@@ -169,3 +170,89 @@ def test_admin_gives_it_jamb_subjects_for_the_daily_mix(app, made, client, auth_
     auth_client.post('/settings/test-student', headers=JSON, data={'_csrf_token': page_token(auth_client), 'action': 'fresh'})
     with app.app_context():
         assert ts.current().jamb_subject_list == opts[:4]
+
+
+def test_admin_sets_first_and_second_choice(app, made, client, auth_client):
+    from tests.conftest import page_token
+    from models import db, University, Course, effective_cutoff
+    from utils import test_student as ts
+    with app.app_context():
+        u1 = University(name='Tess University', abbreviation='TSU', is_active=True)
+        u2 = University(name='Second Tess University', is_active=True)
+        c1 = Course(name='Tess Medicine', base_cutoff=250, is_active=True)
+        c2 = Course(name='Tess Nursing', base_cutoff=200, is_active=True)
+        db.session.add_all([u1, u2, c1, c2]); db.session.commit()
+        ids = dict(u1=u1.id, u2=u2.id, c1=c1.id, c2=c2.id)
+        want = effective_cutoff(u1, c1)
+    base = {'action': 'save', 'first_name': 'Tess', 'surname': 'Tester', 'gender': 'Female',
+            'login_id': 'TST-KID', 'class_key': made['key'], 'choices_sent': '1'}
+    try:
+        r = auth_client.post('/settings/test-student', headers=JSON, data={**base, '_csrf_token': page_token(auth_client),
+                             'target_university_id': '999999', 'target_course_id': str(ids['c1'])})
+        assert not r.get_json()['ok']
+        r = auth_client.post('/settings/test-student', headers=JSON, data={**base, '_csrf_token': page_token(auth_client),
+                             'target_university_id': ids['u1'], 'target_course_id': ids['c1'],
+                             'target2_university_id': ids['u2'], 'target2_course_id': ids['c2']})
+        assert r.get_json()['ok'], r.get_json()
+        with app.app_context():
+            st = ts.current()
+            assert (st.target_university_id, st.target_course_id) == (ids['u1'], ids['c1'])
+            assert (st.target2_university_id, st.target2_course_id) == (ids['u2'], ids['c2'])
+            assert st.jamb_target == want
+            sm = ts.summary()
+            assert sm['choices']['target_course_id'] == ids['c1'] and sm['jamb_target'] == want
+            assert any(u['name'] == 'Tess University (TSU)' for u in sm['universities'])
+        page = auth_client.get('/settings/test-student').get_data(as_text=True)
+        assert 'name="target2_course_id"' in page and 'Tess Nursing' in page
+        # saving without the section keeps the choices; start fresh keeps them too
+        auth_client.post('/settings/test-student', headers=JSON,
+                         data={k: v for k, v in base.items() if k != 'choices_sent'} | {'_csrf_token': page_token(auth_client)})
+        auth_client.post('/settings/test-student', headers=JSON, data={'_csrf_token': page_token(auth_client), 'action': 'fresh'})
+        with app.app_context():
+            st = ts.current()
+            assert (st.target_course_id, st.target2_course_id, st.jamb_target) == (ids['c1'], ids['c2'], want)
+        tok = _sign_in(client).get_json()['token']
+        assert client.get('/api/v1/me', headers={'Authorization': 'Bearer ' + tok}).status_code == 200
+    finally:
+        with app.app_context():
+            from models import Student
+            for s in ts.everywhere(Student.query.filter_by(is_test=True)):
+                for k in ts.CHOICE_FIELDS:
+                    setattr(s, k, None)
+            db.session.commit()
+            for m, k in ((University, 'u1'), (University, 'u2'), (Course, 'c1'), (Course, 'c2')):
+                db.session.delete(db.session.get(m, ids[k]))
+            db.session.commit()
+
+
+def test_its_question_reports_reach_the_staff(app, made, client):
+    from models import db, QuestionReport, MockJAMBQuestion, Subject
+    from utils import study_work, test_student as ts
+    with app.app_context():
+        subj = Subject.query.first()
+        if subj is None:
+            subj = Subject(name='Tess Subject'); db.session.add(subj); db.session.flush()
+        q = MockJAMBQuestion(subject_id=subj.id, question_text='Tess report question?', option_a='1', option_b='2',
+                             option_c='3', option_d='4', correct_option='A')
+        db.session.add(q); db.session.commit()
+        qid = q.id
+    try:
+        tok = _sign_in(client).get_json()['token']
+        r = client.post('/api/v1/study/report', json={'qid': qid, 'reason': 'wrong_answer', 'note': 'B is right'},
+                        headers={'Authorization': 'Bearer ' + tok})
+        assert r.status_code == 200 and r.get_json()['ok'], r.get_json()
+        with app.app_context():
+            st = ts.current()
+            rows = [g for g in study_work.grouped_reports('open') if g['question'].id == qid]
+            assert rows, 'the staff see the report'
+            assert QuestionReport.query.filter_by(question_id=qid, student_id=st.id).count() == 1
+            assert Student_hidden(st.id)
+    finally:
+        with app.app_context():
+            QuestionReport.query.filter_by(question_id=qid).delete()
+            db.session.delete(db.session.get(MockJAMBQuestion, qid)); db.session.commit()
+
+
+def Student_hidden(sid):
+    from models import Student
+    return Student.query.filter_by(id=sid).first() is None      # still out of every student list

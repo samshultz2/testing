@@ -68,6 +68,12 @@ def _allowed():
         return None
 
 
+# Rows the test student makes that the staff should still see: a report on a
+# wrong question is about the question, not the student (staff pages group
+# reports by question and never name who sent them).
+SHOWN_TABLES = {'question_reports'}
+
+
 def _ref_classes():
     """Mapped classes with a ``student_id`` column pointing at students.id."""
     global _refs
@@ -77,6 +83,8 @@ def _ref_classes():
         for m in db.Model.registry.mappers:
             col = m.local_table.c.get('student_id') if hasattr(m.local_table, 'c') else None
             if col is None or not hasattr(m.class_, 'student_id'):
+                continue
+            if m.local_table.name in SHOWN_TABLES:
                 continue
             if any(fk.column.table.name == 'students' for fk in col.foreign_keys):
                 out[m] = m.class_
@@ -201,8 +209,50 @@ def jamb_options():
 
 JAMB_MAX = 4
 
+# 1st and 2nd choice, as on a real student's record.
+CHOICE_FIELDS = ('target_university_id', 'target_course_id', 'target2_university_id', 'target2_course_id')
 
-def save(first_name, surname, gender, login_id, password='', class_key='', middle_name='', jamb_subjects=None):
+
+def choice_options():
+    """Active universities and courses to choose from (the student form's lists)."""
+    try:
+        from models import University, Course
+        return {'universities': [{'id': u.id, 'name': u.as_dict()['label']} for u in
+                                 University.query.filter_by(is_active=True).order_by(University.name)],
+                'courses': [{'id': c.id, 'name': c.name} for c in
+                            Course.query.filter_by(is_active=True).order_by(Course.name)]}
+    except Exception:
+        return {'universities': [], 'courses': []}
+
+
+def _check_choices(raw):
+    from models import db, University, Course
+    out = {}
+    for k in CHOICE_FIELDS:
+        v = str((raw or {}).get(k) or '').strip()
+        if not v:
+            out[k] = None
+            continue
+        model = University if 'university' in k else Course
+        row = db.session.get(model, int(v)) if v.isdigit() else None
+        if row is None or not row.is_active:
+            raise TestStudentError('Choose the university and course from the lists.')
+        out[k] = row.id
+    return out
+
+
+def _cutoff(st):
+    if not st.target_course_id:
+        return None
+    try:
+        from models import db, University, Course, effective_cutoff
+        return effective_cutoff(db.session.get(University, st.target_university_id) if st.target_university_id else None,
+                                db.session.get(Course, st.target_course_id))
+    except Exception:
+        return st.jamb_target
+
+
+def save(first_name, surname, gender, login_id, password='', class_key='', middle_name='', jamb_subjects=None, choices=None):
     """Make or update the test student. Returns it."""
     from models import db, Student, SchoolSettings
     first_name, surname = (first_name or '').strip()[:50], (surname or '').strip()[:50]
@@ -214,6 +264,7 @@ def save(first_name, surname, gender, login_id, password='', class_key='', middl
         raise TestStudentError('Choose a gender.')
     if not login_id:
         raise TestStudentError('Enter the Student ID it signs in with.')
+    choices = _check_choices(choices) if choices is not None else None
     if jamb_subjects is not None:
         allowed = set(jamb_options())
         jamb_subjects = [x for x in dict.fromkeys(j.strip() for j in jamb_subjects if j and j.strip())]
@@ -239,6 +290,12 @@ def save(first_name, surname, gender, login_id, password='', class_key='', middl
         st.set_portal_password(password)
     if jamb_subjects is not None:
         st.jamb_subjects = ', '.join(jamb_subjects) or None
+    if choices is not None:
+        first = (st.target_university_id, st.target_course_id)
+        for k, v in choices.items():
+            setattr(st, k, v)
+        if (st.target_university_id, st.target_course_id) != first:
+            st.jamb_target = _cutoff(st)          # as a real student's form fills it in
     if class_key:
         SchoolSettings.set(CLASS_SETTING, class_key, 'string', "The test student's class")
     db.session.commit()
@@ -269,7 +326,8 @@ def start_fresh():
         raise TestStudentError('There is no test student yet.')
     keep = dict(first_name=old.first_name, middle_name=old.middle_name, surname=old.surname, gender=old.gender,
                 student_id=old.student_id, portal_password_hash=old.portal_password_hash, branch_id=old.branch_id,
-                jamb_subjects=old.jamb_subjects)
+                jamb_subjects=old.jamb_subjects, jamb_target=old.jamb_target,
+                **{k: getattr(old, k) for k in CHOICE_FIELDS})
     _retire(old)
     db.session.flush()
     new = Student(is_test=True, is_active=True, is_graduated=False, **keep)
@@ -301,4 +359,7 @@ def summary(st=None):
             'login_id': st.student_id if st else '', 'class_key': key if key in opts else '',
             'jamb_subjects': list(st.jamb_subject_list or []) if st else [],
             'jamb_options': jamb_options(), 'jamb_max': JAMB_MAX,
+            'choices': {k: (getattr(st, k) or '') if st else '' for k in CHOICE_FIELDS},
+            'jamb_target': (st.jamb_target if st else None),
+            **choice_options(),
             'class_name': opts.get(key, ''), 'classes': [{'key': k, 'name': n} for k, n in opts.items()]}

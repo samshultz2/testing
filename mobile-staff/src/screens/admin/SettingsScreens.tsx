@@ -1207,8 +1207,11 @@ export function SetTestStudentScreen({ route }: any) {
     first_name: x.first_name || '', middle_name: x.middle_name || '', surname: x.surname || '',
     gender: x.gender || '', login_id: x.login_id || 'TEST-STUDENT', class_key: x.class_key || '', password: '',
     jamb: (x.jamb_subjects || []) as string[],
+    ...Object.fromEntries(Object.entries(x.choices || {}).map(([k, v]) => [k, v ? String(v) : ''])),
   }));
   const [busy, setBusy] = useState(false);
+  const uniOpts = useMemo(() => (d?.universities || []).map((u: any) => ({ value: String(u.id), label: u.name })), [d]);
+  const courseOpts = useMemo(() => (d?.courses || []).map((c: any) => ({ value: String(c.id), label: c.name })), [d]);
   const f = dr.f;
   const set = (k: string, v: any) => dr.setF({ ...f!, [k]: v });
   const save = async () => {
@@ -1216,7 +1219,7 @@ export function SetTestStudentScreen({ route }: any) {
     if (!f!.gender) return notify('error', 'Choose a gender.');
     if (!d.exists && f!.password.length < 4) return notify('error', 'Choose a password of at least 4 characters.');
     const { jamb, ...rest } = f!;
-    setBusy(true); const r = await act(d.submit_url, { action: 'save', ...rest, jamb_subjects_sent: '1', 'jamb_subjects[]': jamb }); setBusy(false);
+    setBusy(true); const r = await act(d.submit_url, { action: 'save', ...rest, jamb_subjects_sent: '1', 'jamb_subjects[]': jamb, choices_sent: '1' }); setBusy(false);
     notify(r.ok ? 'success' : 'error', r.ok ? r.message : r.error);
     if (r.ok) { p.refresh(); }
   };
@@ -1252,6 +1255,17 @@ export function SetTestStudentScreen({ route }: any) {
             <Text style={{ color: C.muted, fontSize: 12, marginBottom: 6 }}>They give it the daily mix, the countdown plan, practice papers and the projected score. It still studies every subject.</Text>
             <ChoiceChips multi value={f.jamb} items={(d.jamb_options || []).map((j: string) => ({ value: j, label: j }))}
               onChange={(v: any) => { const list = Array.isArray(v) ? v : []; if (list.length > (d.jamb_max || 4)) return notify('error', `Choose at most ${d.jamb_max || 4} JAMB subjects.`); set('jamb', list); }} />
+            <View style={{ height: 8 }} />
+            <Text style={{ color: C.muted, fontSize: 12, fontWeight: '700', marginTop: 4 }}>UNIVERSITY AND COURSE</Text>
+            <Text style={{ color: C.muted, fontSize: 12, marginBottom: 6 }}>1st and 2nd choice, as on a student's record. They give it the admission chances, the JAMB target and the PUTME pages.{d.jamb_target ? ` JAMB target now: ${d.jamb_target}.` : ''}</Text>
+            {([['1st', 'target_university_id', 'target_course_id'], ['2nd', 'target2_university_id', 'target2_course_id']] as const).map(([n, uk, ck]) => (
+              <View key={n}>
+                <Select label={`${n} choice university`} value={(f as any)[uk] || ''} blank="None"
+                  options={uniOpts} onChange={(v) => set(uk, v ? String(v) : '')} />
+                <Select label={`${n} choice course`} value={(f as any)[ck] || ''} blank="None"
+                  options={courseOpts} onChange={(v) => set(ck, v ? String(v) : '')} />
+              </View>
+            ))}
             <View style={{ height: 8 }} />
             {!dr.dirty && !d.exists ? <Button title="Make the test student" icon="person-add-outline" onPress={save} busy={busy} style={{ marginTop: 8 }} /> : null}
           </Panel>

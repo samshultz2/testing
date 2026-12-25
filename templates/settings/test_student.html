@@ -43,6 +43,18 @@
       <input type="hidden" name="jamb_subjects_sent" value="1">
       <div class="ts-jamb">{% for j in v.jamb_options %}<label><input type="checkbox" name="jamb_subjects[]" value="{{ j }}" {% if j in v.jamb_subjects %}checked{% endif %}> {{ j }}</label>{% endfor %}</div>
     </div>
+    <div style="margin-top:1rem"><b style="font-size:.86rem">University and course</b>
+      <small style="color:var(--text-muted);font-size:.76rem;display:block;margin-bottom:.4rem">1st and 2nd choice, as on a student's record. They give it the admission chances, the JAMB target and the PUTME pages.{% if v.jamb_target %} JAMB target now: <b>{{ v.jamb_target }}</b>.{% endif %}</small>
+      <input type="hidden" name="choices_sent" value="1">
+      <div class="ts-grid">
+      {% for n, uk, ck in [('1st', 'target_university_id', 'target_course_id'), ('2nd', 'target2_university_id', 'target2_course_id')] %}
+        <label>{{ n }} choice university
+          <select name="{{ uk }}"><option value="">— None —</option>{% for u in v.universities %}<option value="{{ u.id }}" {% if v.choices[uk] == u.id %}selected{% endif %}>{{ u.name }}</option>{% endfor %}</select></label>
+        <label>{{ n }} choice course
+          <select name="{{ ck }}"><option value="">— None —</option>{% for c in v.courses %}<option value="{{ c.id }}" {% if v.choices[ck] == c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+      {% endfor %}
+      </div>
+    </div>
     <div class="ts-act" style="margin-top:1rem"><button class="btn btn-primary" type="submit"><i class="fas fa-save"></i> {{ 'Save' if v.exists else 'Make the test student' }}</button></div>
   </form>
 <script nonce="{{ csp_nonce }}">document.querySelectorAll('.ts-jamb input').forEach(function (b) { b.addEventListener('change', function () {
