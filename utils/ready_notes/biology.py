@@ -4,13 +4,13 @@
 Part notes are written in the bio_*.py modules (N = {part title: body}); a topic
 made of several parts is put together by compose.compose.
 """
-from utils.ready_notes import bio_cells, bio_nutrition, bio_form, bio_form2
+from utils.ready_notes import bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure
 from utils.ready_notes.compose import compose
 
 VERSION = '1'
 
 _PARTS = {}
-for _m in (bio_cells, bio_nutrition, bio_form, bio_form2):
+for _m in (bio_cells, bio_nutrition, bio_form, bio_form2, bio_structure):
     _PARTS.update(_m.N)
 
 # coded topic -> its parts, in order (only topics whose parts are all written are offered)
@@ -27,6 +27,8 @@ PLAN = {
     'Reproduction': ['Reproduction'],
     'Growth': ['Growth'],
     'Co-ordination and control': ['Co-ordination and control'],
+    'Internal structure of plant and mammal': ['Internal structure of plant and mammal'],
+    'Structural, functional and behavioural adaptations': ['Structural, functional and behavioural adaptations'],
 }
 
 # words in a school's own (uncoded) topic names that point to each topic
@@ -57,6 +59,11 @@ KEYWORDS = {
                                   'hormones', 'hormonal', 'endocrine', 'sense organs', 'the eye', 'eye', 'ear',
                                   'reflex', 'reflex action', 'brain', 'homeostasis', 'temperature regulation',
                                   'osmoregulation', 'control'],
+    'Internal structure of plant and mammal': ['internal structure', 'anatomy', 'root structure', 'stem structure',
+                                               'leaf structure', 'monocot', 'dicot', 'internal organs'],
+    'Structural, functional and behavioural adaptations': ['adaptation', 'adaptations', 'adaptive colouration',
+                                                           'camouflage', 'mimicry', 'social insects', 'termites',
+                                                           'bees', 'behaviour', 'behavioural adaptation'],
 }
 
 
