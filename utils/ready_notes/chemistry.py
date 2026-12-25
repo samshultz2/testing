@@ -5,7 +5,7 @@ import importlib
 
 from utils.ready_notes.compose import compose
 
-VERSION = '1'
+VERSION = '2'
 
 _MODULES = ('chem_matter', 'chem_atoms', 'chem_solutions', 'chem_change', 'chem_nonmetals', 'chem_metals',
             'chem_organic')

@@ -286,16 +286,20 @@ def _inline_html(text):
 # couldn't write in Unicode (there is no subscript "o"), outside any \( … \)
 # maths (MathJax handles that) and picture links. Shown as real <sub>/<sup>.
 _PROTECT = re.compile(r"(\\\(.*?\\\)|\\\[.*?\\\]|\[img:[^\]]*\])", re.S)
-_SCRIPT_BRACKET = re.compile(r"(?<=[A-Za-z0-9\)\]])([_^])\(([^()\s]{1,12})\)")
+# One level of brackets inside is allowed (chemistry state symbols: ``NaOH _((aq))``,
+# ``H₂SO _(4(aq))``), and one space before the mark is dropped.
+_SCRIPT_BRACKET = re.compile(r"(?<=[A-Za-z0-9\)\]₀-₉]) ?([_^])\(((?:[^()\s]|\([^()\s]{1,6}\)){1,14})\)")
+_SPACED_SUB = re.compile(r"(?<=[A-Za-z]) (?=[₀-₉])")       # "H ₂SO₄": a stray space before a subscript digit
 _SCRIPT_BARE = re.compile(r"(?<=[A-Za-z0-9\)])([_^])([A-Za-z0-9]{1,2})(?![A-Za-z0-9_])")
 
 
 def _scripts(html):
     if "_" not in html and "^" not in html:
-        return html
+        return _SPACED_SUB.sub('', html) if ' ' in html else html
     tag = {"_": "sub", "^": "sup"}
 
     def conv(piece):
+        piece = _SPACED_SUB.sub('', piece)
         piece = _SCRIPT_BRACKET.sub(lambda m: "<%s>%s</%s>" % (tag[m.group(1)], m.group(2), tag[m.group(1)]), piece)
         return _SCRIPT_BARE.sub(lambda m: "<%s>%s</%s>" % (tag[m.group(1)], m.group(2), tag[m.group(1)]), piece)
 

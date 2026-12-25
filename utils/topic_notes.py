@@ -127,8 +127,22 @@ _BOLD = re.compile(r"\*\*(.+?)\*\*")
 _ITAL = re.compile(r"(?<![\*\w])\*(?!\s)(.+?)(?<!\s)\*(?![\*\w])")
 
 
+# ``X_L``, ``I_rms``, ``C_(b)``: a subscript Unicode has no letter for, shown as
+# <sub>; \( maths \) is left alone for MathJax.
+_NSUB = re.compile(r"(?<![A-Za-z])([A-Za-z][0-9₀-₉ₐ-ₜ]?)_(?:\(([^()\s]{1,10})\)|([a-z0-9]{1,5}|[A-Z]{1,2})(?![A-Za-z0-9(]))")
+_MATHS = re.compile(r"(\\\(.*?\\\)|\\\[.*?\\\])", re.S)
+
+
+def _subs(t):
+    if '_' not in t:
+        return t
+    parts = _MATHS.split(t)
+    return ''.join(p if i % 2 else _NSUB.sub(lambda m: '%s<sub>%s</sub>' % (m.group(1), m.group(2) or m.group(3)), p)
+                   for i, p in enumerate(parts))
+
+
 def _inline(text):
-    t = str(escape(text))
+    t = _subs(str(escape(text)))
     t = _BOLD.sub(r"<b>\1</b>", t)
     return _ITAL.sub(r"<i>\1</i>", t)
 

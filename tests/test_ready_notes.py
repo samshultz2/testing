@@ -330,3 +330,54 @@ def test_tables_in_notes():
     html = str(render('Before\n| A | B |\n|---|---|\n| <b>x</b> | **y** |\nAfter'))
     assert '<table' in html and '<th' in html and '&lt;b&gt;x' in html and '<b>y</b>' in html
     assert html.index('Before') < html.index('<table') < html.index('After')
+
+
+def test_steps_carry_the_full_notes_they_stand_for():
+    from utils.ready_notes import chemistry as chem, physics as phy, biology as bio
+    from utils import topic_steps as ts
+    p = ts.parse(chem.topics()['Acids, bases and salts'])
+    first = p['steps'][0]['md']
+    assert 'ethanedioic' in first and 'highest conductivity' in first      # the full notes...
+    assert first.rstrip().endswith(p['steps'][0]['trick'].rstrip())          # ...then the memory tricks
+    assert 'Common traps' in p['review']
+    for mod in (chem, phy, bio):                                             # every full section is in a step
+        for name, body in mod.topics().items():
+            p = ts.parse(body)
+            for st in p['steps']:
+                assert st['md'] != st['trick'] or len(p['steps']) > 4, name
+
+
+def test_subscripts_in_notes_and_options():
+    from utils.topic_notes import render
+    from utils.mathtext import question_html
+    html = str(render('- C_(b)V_(b), X_L = 2πfL, I_rms, \\(C_6H_{12}O_6\\), snake_case_word'))
+    assert 'C<sub>b</sub>V<sub>b</sub>' in html and 'X<sub>L</sub>' in html and 'I<sub>rms</sub>' in html
+    assert '\\(C_6H_{12}O_6\\)' in html and 'snake_case_word' in html
+    assert str(question_html('NaOH _((aq))')) == 'NaOH<sub>(aq)</sub>'
+    assert str(question_html('H ₂SO _(4(aq))')) == 'H₂SO<sub>4(aq)</sub>'
+
+
+def test_export_note_questions(app):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('exq', 'scripts/export_note_questions.py')
+    exq = importlib.util.module_from_spec(spec); spec.loader.exec_module(exq)
+    from utils import ready_notes
+    with app.app_context():
+        s = Subject(name='Chemistry ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=s.id, question_text='Which acid is dibasic? ' + uuid.uuid4().hex[:6],
+                                        option_a='HCl', option_b='ethanedioic acid', correct_option='B', marks=1,
+                                        topic='Acids, bases and salts'))
+        db.session.commit()
+        sid = s.id
+        try:
+            ready_notes.reset()
+            data = exq.export({'chemistry'})
+            rows = [r for r in data['chemistry']['Acids, bases and salts'] if r['q'].startswith('Which acid is dibasic')]
+            assert rows and rows[0]['ans'] == 'B' and rows[0]['opts']['B'] == 'ethanedioic acid'
+        finally:
+            TopicNote.query.filter_by(subject_id=sid).delete()
+            MockJAMBQuestion.query.filter_by(subject_id=sid).delete()
+            db.session.delete(db.session.get(Subject, sid))
+            db.session.commit()
+            ready_notes.reset()

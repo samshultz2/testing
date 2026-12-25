@@ -90,6 +90,8 @@ def parse(body):
                 else:
                     keep.append(text)
             steps[-1]['md'] = ''.join(keep).strip()
+            if src is tricks and full and not _english_builtin(steps):
+                review.extend(_attach_full(steps, full))
     else:
         text = tricks or full
         teach = []
@@ -121,6 +123,75 @@ def parse(body):
         seen.add(k)
         s['key'] = k
     return {'intro': intro.strip(), 'steps': steps, 'review': ''.join(review).strip()}
+
+
+def _english_builtin(steps):
+    """The ready-made English notes' own steps: each already teaches its rule in
+    full, and they are kept small."""
+    from utils import english_notes
+    known = getattr(english_notes, 'STEP_KEYS', None)
+    if known is None:             # the English notes are being loaded: these are theirs
+        return True
+    keys = []
+    for st in steps:
+        k = slug(_clean_title(st['title']))
+        while k in keys:
+            k += '-2'
+        keys.append(k)
+    return keys in list(known.values())
+
+
+def _attach_full(steps, full):
+    """Steps written as memory tricks get the full notes they stand for: each
+    ``##`` section of the notes goes, in order, to the step whose words it
+    shares most, so a step teaches everything its questions ask before its
+    tricks. Returns the notes' "Common traps" sections for the final step."""
+    secs, traps = [], []
+    for head, text in _sections(full):
+        if head is None or _is(head, _INTRO):
+            continue
+        if _is(head, ('common traps',)):
+            traps.append(text)
+        elif not _is(head, _REVIEW):
+            secs.append(text)
+    k = len(steps)
+    if not secs or k < 1:
+        return traps
+    for st in steps:
+        st['trick'] = st['md']
+    weights = _step_terms({'steps': steps})
+    words = [_words(t) for t in secs]
+    score = [[sum(w.get(t, 0) for t in ws) for w in weights] for ws in words]
+    n = len(secs)
+    if n < k:                     # fewer sections than steps: each step gets its best section
+        groups = [[max(range(n), key=lambda i: score[i][j])] for j in range(k)]
+        for i in range(n):        # and every section is in some step
+            if not any(i in g for g in groups):
+                j = max(range(k), key=lambda j: score[i][j])
+                groups[j] = sorted(groups[j] + [i])
+    else:                         # n >= k: split in order, every step gets at least one
+        NEG = float('-inf')
+        best = [[NEG] * (k + 1) for _ in range(n + 1)]
+        back = [[0] * (k + 1) for _ in range(n + 1)]
+        best[0][0] = 0.0
+        for i in range(1, n + 1):
+            for j in range(1, min(i, k) + 1):
+                for c in ((j - 1, j) if i > 1 else (j - 1,)):     # section i-1 starts step j-1, or continues it
+                    if c == j and best[i - 1][j] == NEG or c == j - 1 and best[i - 1][j - 1] == NEG:
+                        continue
+                    v = best[i - 1][c] + score[i - 1][j - 1]
+                    if v > best[i][j]:
+                        best[i][j], back[i][j] = v, c
+        groups = [[] for _ in range(k)]
+        i, j = n, k
+        while i > 0:
+            groups[j - 1].insert(0, i - 1)
+            j = back[i][j]
+            i -= 1
+    for st, g in zip(steps, groups):
+        if g:
+            st['md'] = (''.join(secs[i] for i in g).strip() + '\n\n' + st['trick']).strip()
+    return traps
 
 
 # ---- which questions go with which step ------------------------------------
@@ -418,7 +489,7 @@ def _ai_prompt(subject_name, topic, parsed, qs):
     from utils.mathtext import strip_underline
     steps = []
     for i, s in enumerate(parsed['steps'], 1):
-        gist = re.sub(r"\s+", ' ', strip_underline(re.sub(r"[#*`]", '', s['md'])))[:450]
+        gist = re.sub(r"\s+", ' ', strip_underline(re.sub(r"[#*`]", '', s.get('trick', '') + ' ' + s['md'])))[:900]
         steps.append('Step %d: %s\n   What it teaches: %s' % (i, s['title'], gist))
     lines = []
     for k, q in enumerate(qs, 1):

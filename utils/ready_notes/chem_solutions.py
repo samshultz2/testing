@@ -313,8 +313,13 @@ N['Acids, bases and salts'] = r"""
 - **Lewis:** an acid is an **electron-pair acceptor** (BF₃, H⁺, AlCl₃); a base is an electron-pair donor (NH₃, H₂O, OH⁻).
 - **Mineral (inorganic) acids:** hydrochloric (HCl), **tetraoxosulphate(VI) (H₂SO₄)**, **trioxonitrate(V) (HNO₃)**, tetraoxophosphate(V) (H₃PO₄), trioxocarbonate(IV) (H₂CO₃). **Organic acids:** ethanoic (vinegar), citric (lemons, oranges), lactic (sour milk), tartaric (grapes), ascorbic (vitamin C), methanoic (ant stings), oxalic, amino acids.
 - **Properties of acids:** **sour taste**; turn **blue litmus red**; pH below 7; **react with reactive metals** (Mg, Zn, Fe, Al, not Cu, Ag, Au) to give a **salt and hydrogen** (Zn + H₂SO₄ → ZnSO₄ + H₂); **react with trioxocarbonates(IV) and hydrogentrioxocarbonates(IV)** to give a **salt, water and CO₂** (effervescence) (CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂); **neutralise bases** to give a **salt and water only**; conduct electricity (electrolytes). (HNO₃ is an oxidising acid and does not usually give hydrogen with metals.)
-- **Basicity of an acid:** the **number of replaceable hydrogen ions per molecule** of the acid: **monobasic** (HCl, HNO₃, CH₃COOH: only the H in COOH is replaceable), **dibasic** (H₂SO₄, H₂CO₃, H₂SO₃), **tribasic** (H₃PO₄).
+- **Basicity of an acid:** the **number of replaceable (ionisable) hydrogen ions per molecule** of the acid, not the total number of H atoms:
+  - **monobasic (1):** **HCl** (hydrochloric), **HBr** (hydrobromic), **HI**, **HNO₃** (trioxonitrate(V)), **HNO₂** (dioxonitrate(III)), **HOCl** (oxochlorate(I), hypochlorous), **HClO₃**, **HCOOH** (methanoic), **CH₃COOH** (ethanoic: 4 H atoms but only the H of –COOH is replaceable);
+  - **dibasic (2):** **H₂SO₄** (tetraoxosulphate(VI)), **H₂SO₃** (trioxosulphate(IV)), **H₂CO₃** (trioxocarbonate(IV)), **H₂S**, **(COOH)₂ / H₂C₂O₄** (**ethanedioic acid**, oxalic acid: two –COOH groups);
+  - **tribasic (3):** **H₃PO₄** (tetraoxophosphate(V)), citric acid.
+  - So, among hydrobromic, dioxonitrate(III), oxochlorate(I), methanoic and ethanedioic acids, the one that is **not monobasic is ethanedioic acid**.
 - **Strong acids** **ionise (dissociate) completely** in water (HCl, H₂SO₄, HNO₃); **weak acids** ionise **partially** (ethanoic acid, carbonic acid, citric acid, H₂S). **Concentrated** and **dilute** refer to the amount of acid per volume, not strength.
+- **Electrical conductivity of equimolar solutions** depends on **how many ions** are present: a **strong** electrolyte (fully ionised) conducts better than a weak one, and one that gives **more ions per formula** conducts better still. H₂SO₄ → 2H⁺ + SO₄²⁻ (**3 ions**, and H⁺ moves fastest), NaOH → Na⁺ + OH⁻ (2 ions), while weak CH₃COOH and H₂CO₃ give very few ions. So, of equimolar **NaOH, H₂SO₄, CH₃COOH and H₂CO₃**, **H₂SO₄ has the highest conductivity** and the weak acids the lowest.
 - **Uses:** H₂SO₄ in car batteries, fertilisers, detergents, drying agent; HCl in cleaning metals (pickling) and the stomach; HNO₃ in fertilisers and explosives; ethanoic acid (vinegar) as food preservative; citric acid in drinks.
 
 ## Bases and alkalis
@@ -382,7 +387,7 @@ N['Acids, bases and salts'] = r"""
 
 ## Acid–base titrations
 - **Titration** (volumetric analysis): finding the concentration of a solution by reacting it with a **standard solution** (one of known concentration) using an indicator to show the **end point**. Apparatus: **burette** (acid), **pipette** (25.0 cm³ of base into a conical flask), indicator, white tile.
-- **Key formula: (CₐVₐ) ÷ (C_bV_b) = nₐ ÷ n_b**, where C = concentration (mol/dm³), V = volume, and nₐ, n_b are the mole ratio from the balanced equation.
+- **Key formula: (CₐVₐ) ÷ (C_(b)V_(b)) = nₐ ÷ n_b**, where C = concentration (mol/dm³), V = volume, and nₐ, n_b are the mole ratio from the balanced equation.
 - **Example 1:** 25.0 cm³ of NaOH needed 20.0 cm³ of 0.10 mol/dm³ HCl. NaOH + HCl → NaCl + H₂O (1 : 1). C_b = (0.10 × 20.0) ÷ 25.0 = **0.080 mol/dm³** (= 0.080 × 40 = 3.2 g/dm³).
 - **Example 2:** 25.0 cm³ of 0.05 mol/dm³ Na₂CO₃ needed 25.0 cm³ of HCl. Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂. Cₐ × 25 ÷ (0.05 × 25) = 2 → **Cₐ = 0.10 mol/dm³**.
 - **Example 3:** 20.0 cm³ of 0.1 mol/dm³ H₂SO₄ neutralises 25.0 cm³ of KOH. H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O. 0.1 × 20 ÷ (C_b × 25) = 1/2 → **C_b = 0.16 mol/dm³**.
@@ -403,7 +408,7 @@ N['Acids, bases and salts'] = r"""
 - **Strong/weak = degree of ionisation**; concentrated/dilute = amount per volume.
 - **Methyl orange: red in acid, yellow in alkali; phenolphthalein: colourless in acid, pink in alkali.** Strong acid–weak base → methyl orange; weak acid–strong base → phenolphthalein.
 - **pH = −log[H⁺]; pH + pOH = 14.** 0.01 M HCl → pH 2; 0.001 M NaOH → pH 11.
-- **CₐVₐ/C_bV_b = nₐ/n_b.**
+- **CₐVₐ/C_(b)V_(b) = nₐ/n_b.**
 - **Insoluble salts by precipitation** (AgCl, BaSO₄, PbI₂, PbSO₄, CaCO₃).
 - **NH₄Cl solution is acidic; Na₂CO₃ solution is alkaline; NaCl neutral.**
 - **Deliquescent dissolves (NaOH, CaCl₂); efflorescent loses water (washing soda); hygroscopic absorbs without dissolving (conc. H₂SO₄).**
@@ -416,19 +421,20 @@ N['Acids, bases and salts'] = r"""
 - pH = −log[H⁺]; pH + pOH = 14; buffers.
 - Conductance: strong electrolytes conduct well.
 - Salts: normal, acid, basic, double, complex; solubility rules; preparation; water of crystallisation; deliquescence, efflorescence, hygroscopy.
-- Titration: CₐVₐ/C_bV_b = nₐ/n_b.
+- Titration: CₐVₐ/C_(b)V_(b) = nₐ/n_b.
 - Hydrolysis: strong acid–weak base salts acidic; weak acid–strong base salts alkaline.
 
 === Easy ways to remember ===
 ## In one minute
 - **Acids give H⁺, alkalis give OH⁻**; together they make **salt + water**.
 - **pH below 7 acid, 7 neutral, above 7 alkaline**; pH = −log[H⁺].
-- Titration formula: **CₐVₐ ÷ C_bV_b = nₐ ÷ n_b**.
+- Titration formula: **CₐVₐ ÷ C_(b)V_(b) = nₐ ÷ n_b**.
 
 === Step: Acids and bases ===
 ## Acids and bases 🧠 "Acid: H⁺ giver; Base: H⁺ taker; Alkali: base that dissolves"
 - Acids: sour, **blue litmus → red**, + metal → salt + H₂, + carbonate → salt + water + CO₂, + base → salt + water.
-- **Basicity:** HCl 1, H₂SO₄ 2, H₃PO₄ 3 (CH₃COOH only 1).
+- **Basicity = replaceable H, not all H:** monobasic HCl, HBr, HNO₃, HNO₂, HOCl, HCOOH, CH₃COOH; dibasic H₂SO₄, H₂CO₃, **ethanedioic (COOH)₂**; tribasic H₃PO₄.
+- **Conductivity (equimolar):** strong + more ions wins: **H₂SO₄ (3 ions) > NaOH (2) > weak acids** (CH₃COOH, H₂CO₃).
 - **Strong** = fully ionised (HCl, H₂SO₄, HNO₃, NaOH); **weak** = partly (ethanoic acid, ammonia).
 - **Amphoteric:** ZnO, Al₂O₃, PbO react with both acids and alkalis.
 
@@ -448,7 +454,7 @@ N['Acids, bases and salts'] = r"""
 
 === Step: Titration calculations ===
 ## Titration 🧠 "CAVA over CBVB equals the ratio"
-- **CₐVₐ ÷ C_bV_b = nₐ ÷ n_b** (from the balanced equation).
+- **CₐVₐ ÷ C_(b)V_(b) = nₐ ÷ n_b** (from the balanced equation).
 - NaOH + HCl (1 : 1): 0.10 × 20.0 = C_b × 25.0 → **C_b = 0.080 mol/dm³**.
 - Na₂CO₃ + 2HCl (1 : 2): C(acid) = 2 × C(carbonate) when volumes are equal.
 - **g/dm³ = mol/dm³ × M**; water of crystallisation: M = (g/dm³ ÷ mol/dm³), then solve 106 + 18x.
@@ -464,6 +470,6 @@ N['Acids, bases and salts'] = r"""
 - Acids, bases, alkalis; strong vs weak; basicity; amphoteric oxides.
 - Indicators; pH and pOH; buffers.
 - Salts, solubility rules, preparation, hydrates.
-- Titration: CₐVₐ/C_bV_b = nₐ/n_b.
+- Titration: CₐVₐ/C_(b)V_(b) = nₐ/n_b.
 - Salt hydrolysis.
 """
