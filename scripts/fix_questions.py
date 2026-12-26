@@ -23,7 +23,10 @@ Two kinds of correction:
   Each names its question by a
   fingerprint of the question's wording (a hash, so the file holds no
   questions) and the text it replaces, so a correction is made only where
-  that text is still there.
+  that text is still there. The same question can be in the bank more than
+  once with different options (and so a different answer); an entry with
+  "ofp", a fingerprint of the options it was written for, is made only on
+  the copies that have those options, so it never reaches the others.
 
 Running it twice changes nothing the second time. Without --apply it only
 shows what it would change.
@@ -52,6 +55,33 @@ PICTURE = 'picture'                # 'needed': send it to the Needs images list
 
 def fingerprint(text):
     return hashlib.sha1((text or '').strip().encode('utf-8')).hexdigest()[:16]
+
+
+def option_print(options):
+    """Fingerprint of a question's options, {letter: text}, in order: case and
+    spacing don't count. Copies of one question with different options get
+    different prints. The typing rules are run first, so a copy still to be
+    tidied by them ("NaCI") and one already tidied ("NaCl") print the same."""
+    tidy = ratio_fix({k: rule_fix(options.get(k) or '', chemistry=True) for k in 'ABCDE'})
+    return fingerprint('\n'.join(' '.join((tidy.get(k) or '').split()).lower() for k in 'ABCDE'))
+
+
+def row_option_print(row):
+    return option_print({f[-1].upper(): row.get(f) for f in OPTION_FIELDS})
+
+
+def for_copy(fixes, row):
+    """The entries meant for this copy: those without "ofp", and those whose
+    "ofp" is this copy's options."""
+    ofp = None
+    out = []
+    for fx in fixes:
+        if fx.get('ofp'):
+            ofp = ofp or row_option_print(row)
+            if fx['ofp'] != ofp:
+                continue
+        out.append(fx)
+    return out
 
 
 def load():
@@ -208,10 +238,19 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None):
     changed, rekey, settle = 0, [], []
     query = Q.query if subject_ids is None else Q.query.filter(Q.subject_id.in_(subject_ids))
     for q in query.order_by(Q.id).all():
-        mine = by_print.get(fingerprint(q.question_text), ())
         row = {f: getattr(q, f) for f in FIELDS + (ANSWER,)}
+        every = by_print.get(fingerprint(q.question_text), ())
+        mine = for_copy(every, row)
         row['explanation_source'] = q.explanation_source
         diff = fix_row(row, mine, chemistry=q.subject_id in chem, rules=q.subject_id in science)
+        for _ in range(3):
+            # an early fix that rewrote an option makes the copy match a later
+            # fix written for the new options: make those in the same run
+            more = [fx for fx in for_copy(every, dict(row, **diff)) if fx not in mine]
+            if not more:
+                break
+            mine = mine + more
+            diff = fix_row(row, mine, chemistry=q.subject_id in chem, rules=q.subject_id in science)
         rep = next((fx for fx in mine if fx['field'] == REPORT), None) if q.id in reported else None
         cut = report_cutoff(rep) if rep else None
         # a report made after the entry was written is a new problem: leave it open

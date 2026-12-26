@@ -59,11 +59,34 @@ def test_single_fixes():
     assert fq.fix_row({'question_text': 'NaCI', 'option_a': '4:01', 'option_b': '1:02'}, rules=False) == {}   # not a science
 
 
+def test_fix_reaches_only_the_copy_with_its_options():
+    """Same wording, different options: the fix written for one copy (its key
+    and explanation) must not be given to the other."""
+    one = {'question_text': 'An essential feature of democracy is', 'option_a': 'one party', 'option_b': 'periodic elections',
+           'option_c': 'a life president', 'option_d': 'military rule', 'correct_option': 'A'}
+    two = dict(one, option_a='free press', option_b='a single party', correct_option='A')
+    ofp = fq.row_option_print(one)
+    assert ofp != fq.row_option_print(two)
+    assert fq.row_option_print(dict(one, option_b='  Periodic   Elections ')) == ofp    # case and spacing don't count
+    assert fq.option_print({'A': 'NaCI', 'B': 'KCI'}) == fq.option_print({'A': 'NaCl', 'B': 'KCl'})   # nor the typing rules
+    assert fq.option_print({'A': '4:01', 'B': '1:02'}) == fq.option_print({'A': '4:1', 'B': '1:2'})
+    fixes = [{'fp': fq.fingerprint(one['question_text']), 'ofp': ofp, 'field': 'correct_option', 'old': 'A', 'new': 'B'},
+             {'fp': fq.fingerprint(one['question_text']), 'ofp': ofp, 'field': 'explanation', 'set': True,
+              'new': 'Democracy needs regular elections so people can change their leaders.'}]
+    assert fq.fix_row(one, fq.for_copy(fixes, one), rules=False)['correct_option'] == 'B'
+    assert fq.fix_row(two, fq.for_copy(fixes, two), rules=False) == {}
+    untagged = [dict(f) for f in fixes]
+    for f in untagged:
+        f.pop('ofp')
+    assert len(fq.for_copy(untagged, two)) == 2       # an old entry without "ofp" still reaches every copy
+
+
 def test_fix_file_is_valid():
     fixes = fq.load()
     assert len(fixes) > 500
     for fx in fixes:
-        assert set(fx) <= {'fp', 'field', 'old', 'new', 'exact', 'set', 'on'} and len(fx['fp']) == 16
+        assert set(fx) <= {'fp', 'field', 'old', 'new', 'exact', 'set', 'on', 'ofp'} and len(fx['fp']) == 16
+        assert 'ofp' not in fx or len(fx['ofp']) == 16
         assert fx['field'] in fq.FIELDS + (fq.ANSWER, fq.REPORT, fq.PICTURE)
         if fx['field'] == fq.PICTURE:
             assert fx['new'] == 'needed'
@@ -271,3 +294,45 @@ def test_recent_reports_lists_and_reopens(app, chem, capsys):
         assert rr.reopen(r.id) and db.session.get(QuestionReport, r.id).status == 'open'
         assert db.session.get(QuestionReport, r.id).resolved_at is None
         QuestionReport.query.filter_by(question_id=q1).delete(); db.session.commit()
+
+
+def test_repeated_question_copies_kept_apart(app):
+    """Two copies, same wording, different options and answers: a fix for one
+    leaves the other alone, and the repeated-questions export lists both."""
+    from scripts import export_repeated_questions as rp
+    text = 'RP An essential feature of democracy is %s' % uuid.uuid4().hex[:4]
+    with app.app_context():
+        s = Subject(name='Government ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        a = MockJAMBQuestion(subject_id=s.id, question_text=text, option_a='one party', option_b='periodic elections',
+                             correct_option='A', marks=1)
+        b = MockJAMBQuestion(subject_id=s.id, question_text=text, option_a='free press', option_b='a life president',
+                             correct_option='A', explanation='A free press lets citizens judge their rulers.',
+                             explanation_source='staff', marks=1)
+        db.session.add_all([a, b]); db.session.commit()
+        ofp = fq.row_option_print({'option_a': 'one party', 'option_b': 'periodic elections'})
+        why = 'Democracy needs regular elections so people can change their leaders.'
+        fixes = [{'fp': fq.fingerprint(text), 'ofp': ofp, 'field': 'correct_option', 'old': 'A', 'new': 'B'},
+                 {'fp': fq.fingerprint(text), 'ofp': ofp, 'field': 'explanation', 'set': True, 'new': why}]
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[s.id]) == 1
+        a, b = db.session.get(MockJAMBQuestion, a.id), db.session.get(MockJAMBQuestion, b.id)
+        assert (a.correct_option, a.explanation) == ('B', why)
+        assert (b.correct_option, b.explanation) == ('A', 'A free press lets citizens judge their rulers.')
+        # a later fix written for the options an earlier fix gave lands in the same run
+        later = [{'fp': fq.fingerprint(text), 'ofp': ofp, 'field': 'option_b', 'set': True, 'new': 'regular elections'},
+                 {'fp': fq.fingerprint(text), 'field': 'explanation', 'set': True, 'new': why + ' Voters choose freely.',
+                  'ofp': fq.row_option_print({'option_a': 'one party', 'option_b': 'regular elections'})}]
+        c = MockJAMBQuestion(subject_id=s.id, question_text=text, option_a='one party', option_b='periodic elections',
+                             correct_option='B', marks=1)
+        db.session.add(c); db.session.commit()
+        fq.apply_fixes(later, write=True, log=lambda *_: None, subject_ids=[s.id])
+        c = db.session.get(MockJAMBQuestion, c.id)
+        assert (c.option_b, c.explanation) == ('regular elections', why + ' Voters choose freely.')
+        db.session.delete(c); db.session.commit()
+        found = [g for g in rp.groups(touched_only=False) if g[0].id in (a.id, b.id)]
+        assert len(found) == 1 and {q.id for q in found[0]} == {a.id, b.id}
+        rows, total, parts = rp.export(size=100000, touched_only=False)
+        mine = [r for r in rows if r['id'] in (a.id, b.id)]
+        assert len(mine) == 2 and len({r['group'] for r in mine}) == 1 and len({r['ofp'] for r in mine}) == 2
+        assert all('reports' not in r for r in mine)
+        MockJAMBQuestion.query.filter_by(subject_id=s.id).delete(); db.session.delete(s); db.session.commit()
