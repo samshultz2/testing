@@ -303,13 +303,16 @@ def grouped_reports(status='open', subject_id=None):
     return sorted(groups.values(), key=lambda g: (-len(g['reports']), -ts(g['latest'])))
 
 
-def resolve_reports(question_id, status, by=None, tell=True):
-    """Close a question's open reports. When it was fixed, the students who
-    reported it get a phone notice (a site path only) and a note on their
-    study page."""
+def resolve_reports(question_id, status, by=None, tell=True, before=None):
+    """Close a question's open reports (only those made up to ``before``, when
+    given). When it was fixed, the students who reported it get a phone notice
+    (a site path only) and a note on their study page."""
     from models import QuestionReport, local_now
     n, who = 0, set()
-    for r in QuestionReport.query.filter_by(question_id=question_id, status='open').all():
+    rows = QuestionReport.query.filter_by(question_id=question_id, status='open')
+    if before is not None:
+        rows = rows.filter(QuestionReport.created_at <= before)
+    for r in rows.all():
         r.status = status
         r.resolved_at = local_now()
         r.resolved_by = by

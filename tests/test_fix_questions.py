@@ -63,13 +63,14 @@ def test_fix_file_is_valid():
     fixes = fq.load()
     assert len(fixes) > 500
     for fx in fixes:
-        assert set(fx) <= {'fp', 'field', 'old', 'new', 'exact', 'set'} and len(fx['fp']) == 16
+        assert set(fx) <= {'fp', 'field', 'old', 'new', 'exact', 'set', 'on'} and len(fx['fp']) == 16
         assert fx['field'] in fq.FIELDS + (fq.ANSWER, fq.REPORT, fq.PICTURE)
         if fx['field'] == fq.PICTURE:
             assert fx['new'] == 'needed'
             continue
         if fx['field'] == fq.REPORT:
             assert fx['new'] in ('fixed', 'dismissed')
+            assert fq.report_cutoff(fx) is not None, fx['fp']     # dated, so later reports stay open
             continue
         if fx.get('set'):
             new = fx['new']
@@ -177,6 +178,27 @@ def test_reported_question_is_corrected_and_its_reports_closed(app, chem):
         assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0
         QuestionReport.query.filter(QuestionReport.question_id.in_([q1, q2])).delete(synchronize_session=False)
         db.session.commit()
+
+
+def test_a_report_made_after_the_fix_stays_open(app, chem):
+    """The fix file closes only the reports it was written for: a student
+    who reports the same question later has found something new."""
+    from datetime import datetime, timedelta
+    from models import QuestionReport
+    sid, (q1, _q2) = chem
+    with app.app_context():
+        text = db.session.get(MockJAMBQuestion, q1).question_text
+        cut = datetime(2026, 1, 1, 12, 0)
+        old = QuestionReport(question_id=q1, reason='typo', created_at=cut - timedelta(days=1))
+        db.session.add(old); db.session.commit()
+        fixes = [{'fp': fq.fingerprint(text), 'field': 'report', 'new': 'fixed', 'on': cut.isoformat()}]
+        fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid])
+        assert db.session.get(QuestionReport, old.id).status == 'fixed'
+        new = QuestionReport(question_id=q1, reason='wrong_answer', created_at=cut + timedelta(days=30))
+        db.session.add(new); db.session.commit()
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0
+        assert db.session.get(QuestionReport, new.id).status == 'open'
+        QuestionReport.query.filter_by(question_id=q1).delete(); db.session.commit()
 
 
 def test_model_answer_for_a_theory_question(app):

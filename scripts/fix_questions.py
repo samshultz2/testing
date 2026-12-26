@@ -17,7 +17,8 @@ Two kinds of correction:
   question or option written out in full ("set" on question_text or an
   option: tidied wording, and maths in LaTeX between \\( \\) or \\[ \\]), or
   closing the question's open reports (field "report": "fixed" or
-  "dismissed"), or sending a question that cannot be answered without its
+  "dismissed", with "on": when the entry was written; only reports made
+  by then are closed, so a later report on the same question stays open), or sending a question that cannot be answered without its
   missing picture to the Needs images list (field "picture": "needed").
   Each names its question by a
   fingerprint of the question's wording (a hash, so the file holds no
@@ -179,6 +180,16 @@ def fix_row(row, fixes_for=(), chemistry=False, rules=True):
     return {f: v for f, v in new.items() if v != row.get(f) and f != 'explanation_source'}
 
 
+def report_cutoff(fx):
+    """When a "report" entry was written (its "on", e.g. "2026-12-25T21:20"),
+    or None for an entry without one."""
+    from datetime import datetime
+    try:
+        return datetime.fromisoformat(fx['on']) if fx.get('on') else None
+    except ValueError:
+        return None
+
+
 def apply_fixes(fixes, write=False, log=print, subject_ids=None):
     """Correct the current school's bank (or just these subjects), and close
     the open reports the list settles. Returns the number of questions changed."""
@@ -189,7 +200,11 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None):
     names = {s.id: (s.name or '').lower() for s in Subject.query.all()}
     science = {i for i, n in names.items() if any(k in n for k in ('biol', 'chem', 'phys'))}
     chem = {i for i in science if 'chem' in names[i]}
-    reported = {r.question_id for r in QuestionReport.query.filter_by(status='open').all()}
+    # open reports, with the time each question was first reported
+    reported = {}
+    for r in QuestionReport.query.filter_by(status='open').all():
+        if r.question_id not in reported or (r.created_at and r.created_at < reported[r.question_id]):
+            reported[r.question_id] = r.created_at
     changed, rekey, settle = 0, [], []
     query = Q.query if subject_ids is None else Q.query.filter(Q.subject_id.in_(subject_ids))
     for q in query.order_by(Q.id).all():
@@ -197,7 +212,10 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None):
         row = {f: getattr(q, f) for f in FIELDS + (ANSWER,)}
         row['explanation_source'] = q.explanation_source
         diff = fix_row(row, mine, chemistry=q.subject_id in chem, rules=q.subject_id in science)
-        close = next((fx['new'] for fx in mine if fx['field'] == REPORT), None) if q.id in reported else None
+        rep = next((fx for fx in mine if fx['field'] == REPORT), None) if q.id in reported else None
+        cut = report_cutoff(rep) if rep else None
+        # a report made after the entry was written is a new problem: leave it open
+        close = rep['new'] if rep and (cut is None or reported[q.id] is None or reported[q.id] <= cut) else None
         picture = (any(fx['field'] == PICTURE for fx in mine) and not (q.image_url or '').strip()
                    and not (q.needs_image and q.image_required and not q.image_not_needed))
         if not diff and not close and not picture:
@@ -234,12 +252,12 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None):
                     q.ai_answer_check = 'kept'      # the key stays: don't report it again
                 else:
                     q.ai_answer_check = q.ai_answer = q.ai_checked_at = None
-            settle.append((q.id, close))
+            settle.append((q.id, close, cut))
     if write and changed:
         db.session.commit()
         from utils import study_work
-        for qid, status in settle:
-            study_work.resolve_reports(qid, status)
+        for qid, status, cut in settle:
+            study_work.resolve_reports(qid, status, before=cut)
         db.session.commit()
         if rekey:
             # saved answers to a question whose key changed are marked again
