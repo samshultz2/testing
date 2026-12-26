@@ -177960,5 +177960,396 @@
 "set": true,
 "new": "[b](a)[/b] Number of dots = production ÷ 20,000:[br]\\begin{tabular}{|c|c|c|c|}\n\\hline\nRegion & Production (t) & Working & Dots \\\\ \\hline\nA & 100,000 & \\(100{,}000 \\div 20{,}000\\) & 5 \\\\ \\hline\nB & 260,000 & \\(260{,}000 \\div 20{,}000\\) & 13 \\\\ \\hline\nC & 200,000 & \\(200{,}000 \\div 20{,}000\\) & 10 \\\\ \\hline\nD & 80,000 & \\(80{,}000 \\div 20{,}000\\) & 4 \\\\ \\hline\n\\end{tabular}[br]Draw dots of equal size, spread evenly inside each region, and give the map a title, a key (one dot = 20,000 metric tonnes) and a north arrow:[br][img: /static/uploads/mock_jamb/fig-04df2b76f9c9bc95.png][br][b](b)[/b] Disadvantages of dot maps:[ul][*]Counting the dots to get exact values is slow and tiresome.[*]Where values are large, dots run into each other and cannot be counted.[*]Choosing a suitable dot value is difficult: too small gives crowding, too large leaves areas with few or no dots.[*]Dots are spread evenly over a region, so they may suggest production in places where there is none.[*]Drawing dots of equal size takes much time.[/ul]",
 "ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "d86a26107ac7862f",
+"field": "question_text",
+"set": true,
+"new": "The diagram above shows an electrochemical cell made from metals A and B dipping into solutions of their ions, joined by a salt bridge. Electrons flow in the external circuit from A to B.\nWhich of the following cell notations represents the cell?",
+"ofp": "f5b28031d8e8f768"
+},
+{
+"fp": "d86a26107ac7862f",
+"field": "option_a",
+"set": true,
+"new": "B\\(^{2+}\\) | B || A | A\\(^{3+}\\)",
+"ofp": "f5b28031d8e8f768"
+},
+{
+"fp": "d86a26107ac7862f",
+"field": "option_b",
+"set": true,
+"new": "A\\(^{3+}\\) | A || B | B\\(^{2+}\\)",
+"ofp": "f5b28031d8e8f768"
+},
+{
+"fp": "d86a26107ac7862f",
+"field": "option_c",
+"set": true,
+"new": "B | B\\(^{2+}\\) || A\\(^{3+}\\) | A",
+"ofp": "f5b28031d8e8f768"
+},
+{
+"fp": "d86a26107ac7862f",
+"field": "option_d",
+"set": true,
+"new": "A | A\\(^{3+}\\) || B\\(^{2+}\\) | B",
+"ofp": "f5b28031d8e8f768"
+},
+{
+"fp": "d86a26107ac7862f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In cell notation the anode (where oxidation happens) is written on the left and the cathode on the right: anode | anode ion || cathode ion | cathode. The double line stands for the salt bridge.[br][b]Why the answer is right:[/b][ul][*]Electrons leave A and flow to B, so A is losing electrons: A is oxidised, \\(\\text{A} \\rightarrow \\text{A}^{3+} + 3e^{-}\\). A is the anode.[*]B\\(^{2+}\\) ions gain the electrons at B: \\(\\text{B}^{2+} + 2e^{-} \\rightarrow \\text{B}\\). B is the cathode.[*]So the notation is A | A\\(^{3+}\\) || B\\(^{2+}\\) | B.[/ul][b]Why the others are wrong:[/b][ul][*]This writes the ion before the metal on the left and puts B as the anode; both are wrong.[*]This puts the ions on the outside; the metals (electrodes) are always at the two ends.[*]This makes B the anode, but electrons flow away from A, so A is the anode.[/ul][b]Answer:[/b] A | A\\(^{3+}\\) || B\\(^{2+}\\) | B[br][b]Remember:[/b] Left = anode (oxidation), right = cathode (reduction): 'LOAN' — Left Oxidation, Anode.",
+"ofp": "f5b28031d8e8f768"
+},
+{
+"fp": "6a16d17cbc9aeffb",
+"field": "correct_option",
+"old": "A",
+"new": "B",
+"ofp": "46b850a01daf1208"
+},
+{
+"fp": "6a16d17cbc9aeffb",
+"field": "question_text",
+"set": true,
+"new": "The diagram above shows an electrochemical cell made from metals A and B dipping into solutions of their ions, joined by a salt bridge. Electrons flow in the external circuit from A to B.\nWhich of the following half-equations represents the reaction at the cathode?",
+"ofp": "46b850a01daf1208"
+},
+{
+"fp": "6a16d17cbc9aeffb",
+"field": "option_a",
+"set": true,
+"new": "A\\(^{3+}\\)(aq) + 3e\\(^{-}\\) \\(\\rightarrow\\) A(s)",
+"ofp": "46b850a01daf1208"
+},
+{
+"fp": "6a16d17cbc9aeffb",
+"field": "option_b",
+"set": true,
+"new": "B\\(^{2+}\\)(aq) + 2e\\(^{-}\\) \\(\\rightarrow\\) B(s)",
+"ofp": "46b850a01daf1208"
+},
+{
+"fp": "6a16d17cbc9aeffb",
+"field": "option_c",
+"set": true,
+"new": "A(s) \\(\\rightarrow\\) A\\(^{3+}\\)(aq) + 3e\\(^{-}\\)",
+"ofp": "46b850a01daf1208"
+},
+{
+"fp": "6a16d17cbc9aeffb",
+"field": "option_d",
+"set": true,
+"new": "B(s) \\(\\rightarrow\\) B\\(^{2+}\\)(aq) + 2e\\(^{-}\\)",
+"ofp": "46b850a01daf1208"
+},
+{
+"fp": "6a16d17cbc9aeffb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Reduction (gain of electrons) always takes place at the cathode. In a cell, electrons flow through the wire towards the cathode.[br][b]Why the answer is right:[/b][ul][*]The electrons flow from A to B, so B is the cathode.[*]At B, the B\\(^{2+}\\) ions in solution take up the electrons and are deposited as metal: \\(\\text{B}^{2+}(\\text{aq}) + 2e^{-} \\rightarrow \\text{B}(\\text{s})\\).[/ul][b]Why the others are wrong:[/b][ul][*]A is the anode (electrons leave it), so A\\(^{3+}\\) ions are not reduced there.[*]This is the oxidation that happens at the anode, A.[*]B is gaining mass, not dissolving; this oxidation does not happen in this cell.[/ul][b]Answer:[/b] B\\(^{2+}\\)(aq) + 2e\\(^{-}\\) \\(\\rightarrow\\) B(s)[br][b]Remember:[/b] Cathode: reduction, gains electrons. Anode: oxidation, loses electrons.",
+"ofp": "46b850a01daf1208"
+},
+{
+"fp": "a3618be2f3a32e9d",
+"field": "question_text",
+"set": true,
+"new": "The feature shown in the diagram above is one of the landforms associated with",
+"ofp": "de7ce9979ffb30bd"
+},
+{
+"fp": "a3618be2f3a32e9d",
+"field": "option_a",
+"set": true,
+"new": "river erosion",
+"ofp": "de7ce9979ffb30bd"
+},
+{
+"fp": "a3618be2f3a32e9d",
+"field": "option_b",
+"set": true,
+"new": "wind deposition",
+"ofp": "de7ce9979ffb30bd"
+},
+{
+"fp": "a3618be2f3a32e9d",
+"field": "option_c",
+"set": true,
+"new": "wave erosion",
+"ofp": "de7ce9979ffb30bd"
+},
+{
+"fp": "a3618be2f3a32e9d",
+"field": "option_d",
+"set": true,
+"new": "river deposition",
+"ofp": "de7ce9979ffb30bd"
+},
+{
+"fp": "a3618be2f3a32e9d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A waterfall forms where a river flows over a band of hard rock lying on top of softer rock.[br][b]Why the answer is right:[/b][ul][*]The river wears away (erodes) the soft rock below the hard cap faster, undercutting it.[*]The overhanging hard rock collapses, and the falling water scours a plunge pool at the base. The waterfall slowly retreats upstream, cutting a gorge.[*]So the waterfall is a landform of river erosion, found mostly in the upper (youthful) course.[/ul][b]Why the others are wrong:[/b][ul][*]Wind deposition forms sand dunes and loess.[*]Wave erosion forms cliffs, caves, arches and stacks at the coast.[*]River deposition forms floodplains, levees, deltas and ox-bow lakes in the lower course.[/ul][b]Answer:[/b] River erosion[br][b]Remember:[/b] Upper course (erosion): V-shaped valleys, waterfalls, gorges, potholes. Lower course (deposition): floodplains, levees, deltas.",
+"ofp": "de7ce9979ffb30bd"
+},
+{
+"fp": "f2fbfc475d46f876",
+"field": "question_text",
+"set": true,
+"new": "Study the climate graph of station X above. What type of climate does the station have?",
+"ofp": "e71617ad985d70c2"
+},
+{
+"fp": "f2fbfc475d46f876",
+"field": "option_a",
+"set": true,
+"new": "Cool temperate (western margin)",
+"ofp": "e71617ad985d70c2"
+},
+{
+"fp": "f2fbfc475d46f876",
+"field": "option_b",
+"set": true,
+"new": "Warm temperate",
+"ofp": "e71617ad985d70c2"
+},
+{
+"fp": "f2fbfc475d46f876",
+"field": "option_c",
+"set": true,
+"new": "Mediterranean",
+"ofp": "e71617ad985d70c2"
+},
+{
+"fp": "f2fbfc475d46f876",
+"field": "option_d",
+"set": true,
+"new": "Cold temperate",
+"ofp": "e71617ad985d70c2"
+},
+{
+"fp": "f2fbfc475d46f876",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Identify a climate from its temperature range and how the rain is spread through the year.[br][b]Why the answer is right:[/b][ul][*]Temperatures are mild: about 4 °C in winter and 16 °C in summer, never below freezing.[*]Rain falls in every month, with a little more in autumn and winter (from the westerly winds).[*]Mild winters, cool summers and rain all year are the features of the cool temperate western margin (British type) climate.[/ul][b]Why the others are wrong:[/b][ul][*]Warm temperate climates have hot summers (above 20 °C).[*]A Mediterranean climate has hot, dry summers and rain mainly in winter.[*]Cold temperate (Siberian type) climates have winters far below 0 °C.[/ul][b]Answer:[/b] Cool temperate (western margin)[br][b]Remember:[/b] Cool temperate western margin: mild winters, cool summers, rain all year.",
+"ofp": "e71617ad985d70c2"
+},
+{
+"fp": "df8c5566cb597a2a",
+"field": "question_text",
+"set": true,
+"new": "The table below shows the amount of cocoa bought in five towns in one year.\n\\begin{tabular}{|c|c|}\n\\hline\nTown & Cocoa bought (tonnes) \\\\ \\hline\nOndo & 48,000 \\\\ \\hline\nIfe & 31,000 \\\\ \\hline\nIbadan & 12,500 \\\\ \\hline\nOyo & 4,200 \\\\ \\hline\nOgbomoso & 1,200 \\\\ \\hline\n\\end{tabular}\nWhich of the following is the best way to show the data on a map?",
+"ofp": "485d1e46a59a9baf"
+},
+{
+"fp": "df8c5566cb597a2a",
+"field": "option_a",
+"set": true,
+"new": "Simple bar graph",
+"ofp": "485d1e46a59a9baf"
+},
+{
+"fp": "df8c5566cb597a2a",
+"field": "option_b",
+"set": true,
+"new": "Proportional circles",
+"ofp": "485d1e46a59a9baf"
+},
+{
+"fp": "df8c5566cb597a2a",
+"field": "option_c",
+"set": true,
+"new": "Dot map",
+"ofp": "485d1e46a59a9baf"
+},
+{
+"fp": "df8c5566cb597a2a",
+"field": "option_d",
+"set": true,
+"new": "Choropleth map",
+"ofp": "485d1e46a59a9baf"
+},
+{
+"fp": "df8c5566cb597a2a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Choose a map method that suits the kind of data: values for particular places (points) with a wide range.[br][b]Why the answer is right:[/b][ul][*]The data are totals for single towns, and they range widely (1,200 to 48,000 tonnes).[*]Proportional circles are drawn at each town, with the area of each circle in proportion to its value, so large and small values can both be shown clearly.[/ul][b]Why the others are wrong:[/b][ul][*]A simple bar graph is a diagram, not a map method; it does not show where the towns are.[*]A dot map shows how something is spread over an area, not totals for single towns.[*]A choropleth map shades whole areas by density (such as people per km²), not values at towns.[/ul][b]Answer:[/b] Proportional circles[br][b]Remember:[/b] Point data with a wide range → proportional circles; spread over an area → dots; density by area → choropleth.",
+"ofp": "485d1e46a59a9baf"
+},
+{
+"fp": "df8c5566cb597a2a",
+"field": "picture",
+"new": "not_needed",
+"ofp": "485d1e46a59a9baf"
+},
+{
+"fp": "2c1649a7521c6d34",
+"field": "question_text",
+"set": true,
+"new": "Study the sketch map of Nigeria above. The highland area shaded R is the",
+"ofp": "35b0965c3a254535"
+},
+{
+"fp": "2c1649a7521c6d34",
+"field": "option_a",
+"set": true,
+"new": "Shebshi Mountains",
+"ofp": "35b0965c3a254535"
+},
+{
+"fp": "2c1649a7521c6d34",
+"field": "option_b",
+"set": true,
+"new": "Biu Plateau",
+"ofp": "35b0965c3a254535"
+},
+{
+"fp": "2c1649a7521c6d34",
+"field": "option_c",
+"set": true,
+"new": "Adamawa Plateau",
+"ofp": "35b0965c3a254535"
+},
+{
+"fp": "2c1649a7521c6d34",
+"field": "option_d",
+"set": true,
+"new": "Atlantika Mountains",
+"ofp": "35b0965c3a254535"
+},
+{
+"fp": "2c1649a7521c6d34",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Locate the highlands of eastern Nigeria along the border with Cameroon.[br][b]Why the answer is right:[/b][ul][*]R lies right on the eastern border, just south of where the River Benue enters Nigeria.[*]This is the position of the Atlantika Mountains, on the Nigeria–Cameroon border in Adamawa State.[/ul][b]Why the others are wrong:[/b][ul][*]The Shebshi Mountains lie further inland to the south-west, west of the border.[*]The Biu Plateau is in the north-east, in southern Borno, well north of the Benue.[*]The Adamawa Plateau lies further south along the border, south of the Atlantika area, and stretches mostly into Cameroon.[/ul][b]Answer:[/b] Atlantika Mountains[br][b]Remember:[/b] Eastern highlands from north to south: Mandara, Atlantika, Shebshi, Adamawa, Mambilla, Obudu.",
+"ofp": "35b0965c3a254535"
+},
+{
+"fp": "5a72058e2536f109",
+"field": "question_text",
+"set": true,
+"new": "Study the sketch map of Nigeria above. The area marked O is a",
+"ofp": "53010e94b92c9192"
+},
+{
+"fp": "5a72058e2536f109",
+"field": "option_a",
+"set": true,
+"new": "iron ore mining area",
+"ofp": "53010e94b92c9192"
+},
+{
+"fp": "5a72058e2536f109",
+"field": "option_b",
+"set": true,
+"new": "salt spring",
+"ofp": "53010e94b92c9192"
+},
+{
+"fp": "5a72058e2536f109",
+"field": "option_c",
+"set": true,
+"new": "coal mining area",
+"ofp": "53010e94b92c9192"
+},
+{
+"fp": "5a72058e2536f109",
+"field": "option_d",
+"set": true,
+"new": "limestone area",
+"ofp": "53010e94b92c9192"
+},
+{
+"fp": "5a72058e2536f109",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Match the place with the minerals mined there.[br][b]Why the answer is right:[/b][ul][*]O is east of the lower River Niger, at Enugu.[*]Enugu is Nigeria's main coal mining centre (the coal is sub-bituminous, found in the Udi escarpment).[/ul][b]Why the others are wrong:[/b][ul][*]Iron ore is mined at Itakpe (Kogi State), near the Niger–Benue confluence.[*]Salt springs are found at Awe and Keana in the Benue valley.[*]Limestone is quarried at places such as Ewekoro, Nkalagu, Ashaka and Sokoto, not at Enugu.[/ul][b]Answer:[/b] Coal mining area[br][b]Remember:[/b] Coal: Enugu. Tin: Jos. Iron ore: Itakpe. Limestone: Ewekoro, Nkalagu.",
+"ofp": "53010e94b92c9192"
+},
+{
+"fp": "761038cdd3ba7245",
+"field": "question_text",
+"set": true,
+"new": "Study the sketch map of Nigeria above. The most extensive vegetation type in the area marked Z is",
+"ofp": "8f9c2fb95e91efda"
+},
+{
+"fp": "761038cdd3ba7245",
+"field": "option_a",
+"set": true,
+"new": "mangrove swamp",
+"ofp": "8f9c2fb95e91efda"
+},
+{
+"fp": "761038cdd3ba7245",
+"field": "option_b",
+"set": true,
+"new": "coastal thicket",
+"ofp": "8f9c2fb95e91efda"
+},
+{
+"fp": "761038cdd3ba7245",
+"field": "option_c",
+"set": true,
+"new": "fresh water swamp",
+"ofp": "8f9c2fb95e91efda"
+},
+{
+"fp": "761038cdd3ba7245",
+"field": "option_d",
+"set": true,
+"new": "Guinea savannah",
+"ofp": "8f9c2fb95e91efda"
+},
+{
+"fp": "761038cdd3ba7245",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Niger Delta has two swamp belts: salty mangrove swamp along the coast, and fresh water swamp further inland.[br][b]Why the answer is right:[/b][ul][*]Z lies inland in the Niger Delta, away from the coast where the river water is fresh.[*]So the main vegetation there is fresh water swamp forest.[/ul][b]Why the others are wrong:[/b][ul][*]Mangrove swamp needs salty (brackish) water, so it is found along the coast, south of Z.[*]Coastal thicket grows on sandy ridges right along the shore.[*]Guinea savannah is found far to the north, in the middle belt.[/ul][b]Answer:[/b] Fresh water swamp[br][b]Remember:[/b] Delta: mangrove at the salty coast, fresh water swamp inland.",
+"ofp": "8f9c2fb95e91efda"
+},
+{
+"fp": "2e3e0e0fc98b4536",
+"field": "question_text",
+"set": true,
+"new": "Study the sketch map of Nigeria above. The major environmental problem associated with the area marked Y is",
+"ofp": "20368d83e14134dd"
+},
+{
+"fp": "2e3e0e0fc98b4536",
+"field": "option_a",
+"set": true,
+"new": "insect pests",
+"ofp": "20368d83e14134dd"
+},
+{
+"fp": "2e3e0e0fc98b4536",
+"field": "option_b",
+"set": true,
+"new": "gully erosion",
+"ofp": "20368d83e14134dd"
+},
+{
+"fp": "2e3e0e0fc98b4536",
+"field": "option_c",
+"set": true,
+"new": "oil pollution",
+"ofp": "20368d83e14134dd"
+},
+{
+"fp": "2e3e0e0fc98b4536",
+"field": "option_d",
+"set": true,
+"new": "drought",
+"ofp": "20368d83e14134dd"
+},
+{
+"fp": "2e3e0e0fc98b4536",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Each part of Nigeria has its own main environmental problem.[br][b]Why the answer is right:[/b][ul][*]Y is in the south-east, around Anambra and Imo States.[*]This area has heavy rainfall, loose sandy soils, steep slopes and dense population, so gully erosion is very severe there (for example at Agulu and Nanka).[/ul][b]Why the others are wrong:[/b][ul][*]Insect pests are not the major environmental problem of this area.[*]Oil pollution is the main problem of the Niger Delta to the south.[*]Drought and desertification affect the far north.[/ul][b]Answer:[/b] Gully erosion[br][b]Remember:[/b] South-east: gully erosion. Niger Delta: oil pollution. Far north: drought and desertification.",
+"ofp": "20368d83e14134dd"
 }
 ]
