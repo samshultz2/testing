@@ -178351,5 +178351,157 @@
 "set": true,
 "new": "[b]Key idea:[/b] Each part of Nigeria has its own main environmental problem.[br][b]Why the answer is right:[/b][ul][*]Y is in the south-east, around Anambra and Imo States.[*]This area has heavy rainfall, loose sandy soils, steep slopes and dense population, so gully erosion is very severe there (for example at Agulu and Nanka).[/ul][b]Why the others are wrong:[/b][ul][*]Insect pests are not the major environmental problem of this area.[*]Oil pollution is the main problem of the Niger Delta to the south.[*]Drought and desertification affect the far north.[/ul][b]Answer:[/b] Gully erosion[br][b]Remember:[/b] South-east: gully erosion. Niger Delta: oil pollution. Far north: drought and desertification.",
 "ofp": "20368d83e14134dd"
+},
+{
+"fp": "b706d5ea017cda1c",
+"field": "question_text",
+"set": true,
+"new": "Study the fishing tool shown in the diagram above.\n(a) Identify the fishing tool.\n(b) Name the parts labelled A to D.\n(c) List five other fishing tools or gears.\n(d) State five methods of fish preservation.\n(e) State two by-products of fish processing.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b706d5ea017cda1c",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] Hook and line (a fishing rod with line).[br][b](b)[/b] A: line (twine); B: float; C: hook (baited); D: rod (pole).[br][b](c)[/b] Any five of: cast net, gill net, seine (drag) net, trawl net, lift net, fish traps (basket traps), spear (harpoon), long line, fishing basket.[br][b](d)[/b] Sun-drying, smoking, salting (brining), freezing (refrigeration), canning, frying, oven-drying.[br][b](e)[/b] Any two of: fish meal (for livestock feed), fish oil (such as cod liver oil), fish manure, fish glue, isinglass, fish skin (leather).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4099a85b9e5691c0",
+"field": "question_text",
+"set": true,
+"new": "The diagrams above show two items of equipment used in modern commercial animal production.\n(a) Identify the equipment labelled C and D.\n(b) Name the parts labelled I to VII.\n(c) State three precautions to be observed when using each of the two items of equipment.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4099a85b9e5691c0",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] C: incubator (for hatching eggs). D: milking machine.[br][b](b)[/b] I: thermometer; II: egg; III: egg tray; IV: water tray (for humidity); V: source of heat (lamp or heater); VI: teat cups; VII: vacuum pump (power unit).[br][b](c)[/b] Incubator:[ul][*]Set only clean, fresh, fertile eggs of uniform size, not more than about a week old.[*]Keep the temperature at about 37.5–38 °C and check the thermometer regularly.[*]Keep the water tray filled to maintain the humidity (about 60%).[*]Turn the eggs at least three times a day (until day 18 for chicken eggs).[*]Ensure good ventilation; place it away from walls and direct sunlight.[/ul]Milking machine:[ul][*]Wash and dry the udder and teats before attaching the teat cups.[*]Test the fore-milk (strip a little from each teat) to detect mastitis.[*]Do not leave the teat cups on after milk flow stops (over-milking injures the teats).[*]Wash and sterilise the teat cups, tubes and milk can after each milking.[*]Handle the animal gently and milk at the same times each day in a quiet place.[/ul]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a4303b436f3e51d4",
+"field": "question_text",
+"set": true,
+"new": "Study the diagrams above and use them to answer the questions.\n(a) Identify the equipment shown as D, E, F and G.\n(b) For what farm operation are all four items used?\n(c) State two specific uses of each of the items shown as F and G.\n(d) State six general ways of maintaining the items shown as F and G.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a4303b436f3e51d4",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] D: Gunter's chain (measuring chain); E: cross staff; F: prismatic compass; G: theodolite.[br][b](b)[/b] Farm surveying (land measurement and mapping).[br][b](c)[/b] Prismatic compass: measuring the bearing (direction) of a line from magnetic north; locating stations and running traverses.[br]Theodolite: measuring horizontal and vertical angles; setting out right angles and straight lines; finding heights by triangulation.[br][b](d)[/b][ul][*]Clean and dry them after use.[*]Keep them in their cases when not in use.[*]Protect them from rain, dust and knocks.[*]Keep the compass away from iron objects and magnets.[*]Do not touch the lenses with fingers; clean them with soft lens tissue.[*]Store them in a cool, dry place and have them checked (calibrated) regularly.[*]Tighten screws gently and lubricate moving parts as the manufacturer directs.[/ul]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "64096b8354c5bbeb",
+"field": "question_text",
+"set": true,
+"new": "Study the diagram above and use it to answer the questions.\n(a) Identify the farm implement shown.\n(b) Describe briefly how the implement works.\n(c) Name the parts labelled A to D and state one function of each.\n(d) State three ways of maintaining the implement.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "64096b8354c5bbeb",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] Planter (seed drill or precision planter).[br][b](b)[/b] It is pulled by a tractor (or animal). As it moves, the furrow opener cuts a furrow in the soil; the seed metering mechanism in the hopper releases seeds at a set rate; the seeds drop down the seed tube into the furrow; the press wheel covers the seeds and firms the soil over them.[br][b](c)[/b] A: seed hopper (seed box), which holds the seeds; B: furrow opener, which opens the furrow into which the seeds drop; C: seed tube, which carries the seeds from the hopper to the furrow; D: press wheel (roller), which covers the seeds and presses the soil firmly over them.[br][b](d)[/b][ul][*]Clean off soil, mud and plant remains after use.[*]Oil or grease moving parts and bearings regularly.[*]Tighten loose nuts and bolts before use.[*]Replace worn or broken parts promptly.[*]Paint or oil metal parts to prevent rusting.[/ul]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5f43167b78a0cd2f",
+"field": "question_text",
+"set": true,
+"new": "Study the diagrams D and E above.\n(a)(i) Identify the farm implements D and E.\n(ii) Name the parts labelled I to VI.\n(b) Describe briefly each of the implements D and E.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5f43167b78a0cd2f",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)(i)[/b] D: disc ridger. E: planter (seed drill).[br][b](ii)[/b] I: point of attachment (hitch) to the tractor; II: disc; III: press wheel (roller); IV: seed hopper; V: furrow opener; VI: seed tube.[br][b](b)[/b] Disc ridger:[ul][*]It has concave discs arranged in pairs facing each other on a strong steel beam (tool bar).[*]Each disc throws soil sideways, so two facing discs heap the soil into a ridge.[*]It is attached to the tractor by a three-point linkage and is used after harrowing to make ridges for crops such as yam and cassava.[/ul]Planter:[ul][*]It has a seed hopper with a metering device that releases seeds at a fixed rate.[*]Furrow openers in front cut furrows; seed tubes carry the seeds into them.[*]A press wheel behind covers and firms the soil over the seeds.[*]It plants seeds at uniform depth and spacing, saving labour and seed.[/ul]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e877f5a0e71ca7e9",
+"field": "question_text",
+"set": true,
+"new": "Study the diagrams I and II above.\n(a) Identify the implements shown as I and II.\n(b) List three important parts of each implement.\n(c) State one function of each of the parts listed in (b).\n(d) State: (i) one major advantage of the implement shown as II; (ii) one major disadvantage of the implement shown as I.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "e877f5a0e71ca7e9",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] I: mouldboard plough. II: disc plough.[br][b](b) and (c)[/b][br]\\begin{tabular}{|c|c|c|}\n\\hline\nImplement & Part & Function \\\\ \\hline\nMouldboard plough & Coulter & Cuts the soil vertically ahead of the share \\\\ \\hline\n & Share & Cuts the furrow slice horizontally \\\\ \\hline\n & Mouldboard & Lifts, turns over (inverts) and breaks the furrow slice \\\\ \\hline\n & Beam / frame & Holds the parts together and joins them to the tractor \\\\ \\hline\nDisc plough & Concave discs & Rotate, cut and turn over the soil \\\\ \\hline\n & Scraper & Removes soil sticking to the disc \\\\ \\hline\n & Furrow (rear) wheel & Balances the plough against the side thrust of the discs \\\\ \\hline\n & Frame and hitch & Carries the discs and attaches the plough to the tractor \\\\ \\hline\n\\end{tabular}[br][b](d)(i)[/b] The disc plough rolls over stones, roots and stumps instead of breaking, so it works well in hard, stony, sticky or newly cleared land.[br][b](ii)[/b] The mouldboard plough breaks or loses its share when it hits stones or stumps, so it is unsuitable for stony or newly cleared land (it also tends to form a plough pan).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "8bb40bf37203fcf3",
+"field": "question_text",
+"set": true,
+"new": "The diagram above shows a spring-tine cultivator (harrow).\n(a) For what farm operation is the implement used?\n(b) Name the implement used: (i) before the spring-tine harrow; (ii) after it.\n(c) Explain how the spring of each tine helps it to overcome obstructions.\n(d) State five ways of maintaining the implement.\n(e) After the implement has worked on the soil, what changes will occur in: (i) soil structure; (ii) soil texture?",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "8bb40bf37203fcf3",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] Harrowing (secondary tillage): breaking up clods left by the plough into a fine tilth, levelling the soil and pulling out weeds.[br][b](b)(i)[/b] Plough (disc or mouldboard plough). [b](ii)[/b] Ridger (or planter).[br][b](c)[/b] Each tine is joined to the frame by a coiled spring. When the tine hits a stone, root or stump, the spring bends and lets the tine move backwards and upwards over it; it then springs back to its working position. This prevents the tine from breaking and gives a vibrating action that shatters clods.[br][b](d)[/b][ul][*]Clean off soil, mud and plant remains after use.[*]Oil or grease moving parts and bearings regularly.[*]Tighten loose nuts and bolts before use.[*]Replace worn or broken parts promptly.[*]Paint or oil metal parts to prevent rusting.[*]Store it under a shed in a cool, dry place.[/ul][b](e)(i)[/b] Soil structure: the clods are broken into smaller crumbs, giving a fine tilth that is better aerated; repeated harrowing, especially of wet soil, can destroy the crumbs and cause compaction.[br][b](ii)[/b] Soil texture does not change: texture is the proportion of sand, silt and clay particles, which tillage cannot alter.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6498c7a4e5972fdc",
+"field": "question_text",
+"set": true,
+"new": "The diagram above shows the reproductive system of a cow.\n(a) Name the parts labelled A to J.\n(b) Give the gestation period (in days) of: (i) cow; (ii) sow; (iii) ewe; (iv) rabbit (doe).\n(c) Describe briefly three management practices that help a newborn calf to survive.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6498c7a4e5972fdc",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] A: funnel (infundibulum); B: ovary; C: egg (ovum); D: oviduct (Fallopian tube); E: sperm (spermatozoa); F: uterus (body and horns); G: vestibule; H: vagina; I: cervix; J: vulva.[br][b](b)[/b][br]\\begin{tabular}{|c|c|}\n\\hline\nAnimal & Gestation period (days) \\\\ \\hline\nCow & about 283 (280–285) \\\\ \\hline\nSow & about 114 (3 months, 3 weeks, 3 days) \\\\ \\hline\nEwe & about 147 (145–150) \\\\ \\hline\nRabbit (doe) & about 31 (28–32) \\\\ \\hline\n\\end{tabular}[br][b](c)[/b][ul][*]Clear mucus from the calf's nose and mouth immediately after birth so that it can breathe.[*]Cut the navel cord and dip it in iodine solution to prevent navel infection.[*]Make sure the calf sucks colostrum within the first few hours; it contains antibodies and is laxative.[*]Let the dam lick the calf dry, or rub it dry with clean straw, and keep it warm in a clean, dry pen.[*]Vaccinate and deworm the calf at the right ages.[/ul]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6ed3372f0cd05911",
+"field": "question_text",
+"set": true,
+"new": "You are provided with specimens A (a soil sample), C\\(_{1}\\), C\\(_{2}\\) (red and blue litmus paper), D, E and F (laboratory items for the test).\n(a) Using the specimens, carry out a test of a chemical property of specimen A and present your report under the headings: (i) aim; (ii) procedure; (iii) observation; (iv) conclusion.\n(b) State two probable causes of the soil condition observed in specimen A.\n(c) State four reasons why the experiment is important in agriculture.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6ed3372f0cd05911",
+"field": "picture",
+"new": "not_needed",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "6ed3372f0cd05911",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)(i)[/b] Aim: to determine the soil reaction (whether specimen A is acidic or alkaline).[br][b](ii)[/b] Procedure: put some of specimen A in a clean beaker; add distilled water and stir well; allow the soil to settle for a few minutes; dip red and blue litmus paper into the clear liquid in turn and note any colour change.[br][b](iii)[/b] Observation: red litmus paper turned blue; blue litmus paper remained blue.[br][b](iv)[/b] Conclusion: specimen A is alkaline (basic).[br][b](b)[/b] Any two of: parent rock rich in calcium or sodium (such as limestone); low rainfall, so basic salts are not leached; over-liming; heavy use of basic fertilisers; irrigation with salty water.[br][b](c)[/b][ul][*]It shows whether the soil needs liming (acidic) or acidifying (alkaline).[*]It helps the farmer choose crops suited to the soil pH.[*]It helps in choosing the right type of fertiliser.[*]Soil pH controls the availability of plant nutrients and the activity of soil micro-organisms.[*]It is used to manage the water of fish ponds.[/ul]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4d24a0ec4ada4845",
+"field": "question_text",
+"set": true,
+"new": "Specimen A is an organic manure and specimen B is an inorganic fertiliser.\n(a)(i) Give two examples of each of specimens A and B.\n(ii) State three advantages of applying specimen A in crop production.\n(iii) Mention two methods of applying specimen B in crop production.\n(b) An experiment was carried out to determine the percentage of water in soil samples C and D. The results are shown in the table below.\n\\begin{tabular}{|c|c|c|}\n\\hline\nData recorded & Soil sample C & Soil sample D \\\\ \\hline\nMass of crucible & 80 g & 80 g \\\\ \\hline\nMass of crucible and fresh soil & 100 g & 140 g \\\\ \\hline\nMass of crucible and soil after heating & 95 g & 100 g \\\\ \\hline\n\\end{tabular}\n(i) Determine the mass of fresh soil in each of samples C and D.\n(ii) Determine the mass of water in each of samples C and D.\n(iii) Calculate the percentage of water in each of samples C and D.\n(c) What relationship exists between the amount of water and the amount of air in soils?",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4d24a0ec4ada4845",
+"field": "picture",
+"new": "not_needed",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "4d24a0ec4ada4845",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)(i)[/b] A (organic manure): farmyard manure, compost, green manure, poultry droppings, guano. B (inorganic fertiliser): NPK 15:15:15, urea, sulphate of ammonia, single superphosphate, muriate of potash.[br][b](ii)[/b][ul][*]It improves soil structure and aeration.[*]It increases the water-holding capacity of the soil.[*]It releases nutrients slowly, so they are not easily leached.[*]It increases the activity of soil micro-organisms.[*]It improves the buffering capacity of the soil.[/ul][b](iii)[/b] Any two of: broadcasting, band (row) placement, ring application, side dressing, top dressing, foliar spraying, fertigation.[br][b](b)(i)[/b] Mass of fresh soil = (crucible + fresh soil) − crucible.[br]C: \\(100 - 80 = 20\\ \\text{g}\\); D: \\(140 - 80 = 60\\ \\text{g}\\)[br][b](ii)[/b] Mass of water = (crucible + fresh soil) − (crucible + soil after heating).[br]C: \\(100 - 95 = 5\\ \\text{g}\\); D: \\(140 - 100 = 40\\ \\text{g}\\)[br][b](iii)[/b] \\(\\%\\ \\text{water} = \\frac{\\text{mass of water}}{\\text{mass of fresh soil}} \\times 100\\)[br]C: \\(\\frac{5}{20} \\times 100 = 25\\%\\)[br]D: \\(\\frac{40}{60} \\times 100 = 66.7\\%\\)[br][b](c)[/b] They are inversely related: water and air share the same pore spaces, so as the amount of water in the soil increases, the amount of air decreases, and the reverse.",
+"ofp": "da39a3ee5e6b4b0d"
 }
 ]
