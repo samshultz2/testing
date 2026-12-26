@@ -53192,5 +53192,533 @@
 "fp": "4101661fbfb19f1f",
 "field": "report",
 "new": "fixed"
+},
+{
+"fp": "842278593f555424",
+"field": "question_text",
+"set": true,
+"new": "A potometer was used to compare how long a plant took to lose the same volume of water under different conditions: under a fan, at the seashore, in the sun, in an airy laboratory and in a cupboard. Which time was most likely obtained in the cupboard?"
+},
+{
+"fp": "842278593f555424",
+"field": "option_a",
+"set": true,
+"new": "15 s"
+},
+{
+"fp": "842278593f555424",
+"field": "option_b",
+"set": true,
+"new": "30 s"
+},
+{
+"fp": "842278593f555424",
+"field": "option_c",
+"set": true,
+"new": "25 s"
+},
+{
+"fp": "842278593f555424",
+"field": "option_d",
+"set": true,
+"new": "20 s"
+},
+{
+"fp": "842278593f555424",
+"field": "option_e",
+"set": true,
+"new": "28 s"
+},
+{
+"fp": "842278593f555424",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Transpiration is slowest where it is dark, still and humid.[br][b]Why the answer is right:[/b][ul][*]A cupboard is dark (stomata close), the air is still and it becomes humid, so transpiration there is the slowest.[*]The slowest rate means the longest time to lose the same volume of water: 30 s.[/ul][b]Why the others are wrong:[/b][ul][*]15 s is the fastest time, as under a fan or in the sun.[*]20 s, 25 s and 28 s are times for conditions that favour more transpiration than a closed cupboard.[/ul][b]Answer:[/b] 30 s[br][b]Remember:[/b] Fan, sun, wind and dry air speed transpiration; darkness, still air and humidity slow it."
+},
+{
+"fp": "a6d19a0bd3debdb9",
+"field": "question_text",
+"set": true,
+"new": "The correct route for a piece of bread eaten by a mammal is"
+},
+{
+"fp": "a6d19a0bd3debdb9",
+"field": "option_b",
+"set": true,
+"new": "oral cavity - stomach - oesophagus - duodenum - ileum - rectum"
+},
+{
+"fp": "a6d19a0bd3debdb9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Food passes mouth, oesophagus, stomach, duodenum, ileum, colon, rectum.[br][b]Why the answer is right:[/b][ul][*]This is the only route with the organs in the right order: oral cavity, then oesophagus, then stomach, then the small intestine (ileum), then the rectum.[*]It leaves out the duodenum and colon, but nothing is out of order.[/ul][b]Why the others are wrong:[/b][ul][*]The stomach cannot come before the oesophagus.[*]Food does not skip the stomach and go straight to the duodenum.[*]The ileum does not come before the stomach.[*]The duodenum comes before the ileum, not after it.[/ul][b]Answer:[/b] Oral cavity - oesophagus - stomach - ileum - rectum[br][b]Remember:[/b] Mouth → oesophagus → stomach → duodenum → ileum → colon → rectum."
+},
+{
+"fp": "a8671160e4f073ad",
+"field": "correct_option",
+"old": "A",
+"new": "E"
+},
+{
+"fp": "a8671160e4f073ad",
+"field": "question_text",
+"set": true,
+"new": "Which of the following groups does NOT reproduce asexually?"
+},
+{
+"fp": "a8671160e4f073ad",
+"field": "option_c",
+"set": true,
+"new": "Mucor, Rhizopus and Penicillium"
+},
+{
+"fp": "a8671160e4f073ad",
+"field": "option_e",
+"set": true,
+"new": "Rhizopus, Ascaris and Amoeba"
+},
+{
+"fp": "a8671160e4f073ad",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Look for an organism that reproduces only sexually.[br][b]Why the answer is right:[/b][ul][*]Ascaris (the roundworm) has separate male and female worms and reproduces only sexually.[*]So this group, which includes Ascaris, is not a group of organisms that reproduce asexually.[/ul][b]Why the others are wrong:[/b][ul][*]Mucor (spores), Spirogyra (fragmentation) and Paramecium (binary fission) all reproduce asexually.[*]Penicillium (spores), Paramecium and Amoeba (binary fission) all reproduce asexually.[*]Mucor, Rhizopus and Penicillium all form spores.[*]Amoeba, Spirogyra and Mucor all reproduce asexually.[/ul][b]Answer:[/b] Rhizopus, Ascaris and Amoeba[br][b]Watch out:[/b] Every organism in the group must reproduce asexually; one exception spoils the group."
+},
+{
+"fp": "cc6d848c9db739ec",
+"field": "question_text",
+"set": true,
+"new": "Which of the following has chaetae but lacks tentacles and antennae?"
+},
+{
+"fp": "cc6d848c9db739ec",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Chaetae are the bristles of annelids.[br][b]Why the answer is right:[/b][ul][*]The earthworm moves with the help of chaetae on its segments.[*]It has no tentacles and no antennae.[/ul][b]Why the others are wrong:[/b][ul][*]A snail has tentacles and no chaetae.[*]A crab has antennae.[*]A millipede has antennae.[/ul][b]Answer:[/b] Earthworm"
+},
+{
+"fp": "0fe0d0aa2c1edeac",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "0fe0d0aa2c1edeac",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Euglena has both plant-like and animal-like features.[br][b]Why the answer is right:[/b][ul][*]Euglena has no cellulose cell wall. Its body is covered by a flexible pellicle, as in animal-like protists, so it can change shape.[*]The pellicle is its animal-like feature.[/ul][b]Why the others are wrong:[/b][ul][*]Paramylum is a starch-like food store, a plant-like feature.[*]Flagella are also found in plant-like algae such as Chlamydomonas.[*]The pyrenoid is linked to the chloroplast and stores starch, a plant-like feature.[/ul][b]Answer:[/b] Pellicle[br][b]Remember:[/b] Plant-like: chloroplasts, pyrenoid, paramylum. Animal-like: pellicle, gullet, changing shape."
+},
+{
+"fp": "b70a1eecfa7615b8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Acidic soil is treated by liming.[br][b]Why the answer is right:[/b][ul][*]Adding lime neutralises the acid and makes the fine clay particles clump together (flocculate).[*]Flocculation improves the soil's crumb structure, drainage and aeration.[/ul][b]Why the others are wrong:[/b][ul][*]Sedimentation is settling of particles in water; it does not treat acidity.[*]Leaching washes out bases and makes soil more acidic.[*]Watering does not neutralise acidity.[/ul][b]Answer:[/b] Flocculation"
+},
+{
+"fp": "fb2b6dfdd2ab89fc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Which factor changes ecosystems the most?[br][b]Why the answer is right:[/b][ul][*]Man clears forests, farms, builds, hunts and pollutes, changing whole ecosystems faster and more than any other factor.[*]He therefore has the greatest influence on the balance of an ecosystem.[/ul][b]Why the others are wrong:[/b][ul][*]Pollution is one of man's activities.[*]Other animals affect only their own food chains.[*]Rainfall shapes the type of ecosystem, but man can upset its balance most.[/ul][b]Answer:[/b] Man[br][b]Watch out:[/b] If the question stresses climate, rainfall is the key factor; here the greatest influence is man."
+},
+{
+"fp": "1a45b77991b1c916",
+"field": "question_text",
+"set": true,
+"new": "Examples of competitors are"
+},
+{
+"fp": "1a45b77991b1c916",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Competitors use the same limited resource.[br][b]Why the answer is right:[/b][ul][*]Snakes and lizards are both predators of small animals such as insects and other small creatures in the same habitat.[*]They compete for the same food.[/ul][b]Why the others are wrong:[/b][ul][*]The lizard eats insects and the mouse eats grain: different food.[*]The grasshopper is eaten by other animals and does not compete with the mouse for the same food here.[*]The snake eats the rabbit: predator and prey, not competitors.[/ul][b]Answer:[/b] Snake and lizard"
+},
+{
+"fp": "b15b6c0895e52e30",
+"field": "question_text",
+"set": true,
+"new": "Soil fertility can best be conserved by the activities of"
+},
+{
+"fp": "b15b6c0895e52e30",
+"field": "option_a",
+"set": true,
+"new": "earthworms"
+},
+{
+"fp": "b15b6c0895e52e30",
+"field": "option_b",
+"set": true,
+"new": "man"
+},
+{
+"fp": "b15b6c0895e52e30",
+"field": "option_c",
+"set": true,
+"new": "rodents"
+},
+{
+"fp": "b15b6c0895e52e30",
+"field": "option_d",
+"set": true,
+"new": "microbes"
+},
+{
+"fp": "b15b6c0895e52e30",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soil fertility depends on nutrients being returned.[br][b]Why the answer is right:[/b][ul][*]Soil microbes decompose dead plants and animals, returning minerals to the soil.[*]Nitrogen-fixing and nitrifying bacteria add nitrates. These activities keep the soil fertile.[/ul][b]Why the others are wrong:[/b][ul][*]Earthworms improve aeration and mix the soil, but microbes recycle the nutrients.[*]Man often reduces fertility by bush burning and over-cropping.[*]Rodents burrow but do not recycle nutrients.[/ul][b]Answer:[/b] Microbes"
+},
+{
+"fp": "42c701787b7b2e96",
+"field": "question_text",
+"set": true,
+"new": "The following exist as free-living single cells except"
+},
+{
+"fp": "42c701787b7b2e96",
+"field": "option_d",
+"set": true,
+"new": "Spirogyra"
+},
+{
+"fp": "42c701787b7b2e96",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Count the cells.[br][b]Why the answer is right:[/b][ul][*]Spirogyra is a filamentous alga: a long chain of many cells joined end to end.[*]It does not live as a single free-living cell.[/ul][b]Why the others are wrong:[/b][ul][*]Amoeba is a single free-living cell.[*]Chlamydomonas is a single free-living cell.[*]Euglena is a single free-living cell.[/ul][b]Answer:[/b] Spirogyra"
+},
+{
+"fp": "11b2142591495e64",
+"field": "question_text",
+"set": true,
+"new": "Atmospheric nitrogen is fixed into the soil as nitrates when"
+},
+{
+"fp": "11b2142591495e64",
+"field": "option_a",
+"set": true,
+"new": "plants absorb mineral salts"
+},
+{
+"fp": "11b2142591495e64",
+"field": "option_d",
+"set": true,
+"new": "lightning strikes"
+},
+{
+"fp": "11b2142591495e64",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nitrogen can be fixed by lightning.[br][b]Why the answer is right:[/b][ul][*]The energy of lightning makes nitrogen and oxygen combine to form oxides of nitrogen.[*]These dissolve in rain and reach the soil as nitrates.[/ul][b]Why the others are wrong:[/b][ul][*]Absorbing mineral salts takes nitrates out of the soil.[*]Breaking down sugar releases carbon dioxide and water.[*]Plant uptake removes nitrogen from the soil.[/ul][b]Answer:[/b] Lightning strikes[br][b]Remember:[/b] Nitrogen is fixed by lightning and by nitrogen-fixing bacteria; it is returned to the air by denitrifying bacteria."
+},
+{
+"fp": "1d39c144dec5f858",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Haemophilia is a sex-linked recessive trait on the X chromosome.[br][b]Why the answer is right:[/b][ul][*]Mother \\(X^HX^h\\) × father \\(X^hY\\) gives \\(X^HX^h\\), \\(X^hX^h\\), \\(X^HY\\) and \\(X^hY\\).[*]Two of the four (\\(X^hX^h\\) and \\(X^hY\\)) are haemophilic: 50%.[/ul][b]Why the others are wrong:[/b][ul][*]0% ignores the father's \\(X^h\\).[*]25% counts only the son.[*]75% counts the carrier daughter as diseased.[/ul][b]Answer:[/b] 50%"
+},
+{
+"fp": "0e7bfb6136709ac2",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "0e7bfb6136709ac2",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is NOT true about bacterial colonies growing on an agar plate?"
+},
+{
+"fp": "0e7bfb6136709ac2",
+"field": "option_c",
+"set": true,
+"new": "Colonies of different species may differ in colour"
+},
+{
+"fp": "0e7bfb6136709ac2",
+"field": "option_e",
+"set": true,
+"new": "Colonies can be told apart by their shape, size and colour"
+},
+{
+"fp": "0e7bfb6136709ac2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An agar plate can grow a mixed culture.[br][b]Why the answer is right:[/b][ul][*]Many different species can grow as separate colonies on the same plate at the same time.[*]So saying that only one species can grow there is false.[/ul][b]Why the others are wrong:[/b][ul][*]Colonies contain millions of cells and can be seen with the naked eye.[*]Each colony usually grows from one cell, so it is one species.[*]Pigments differ between species.[*]Shape, size and colour are used to tell colonies apart.[/ul][b]Answer:[/b] Only one species of bacterial colony can grow on a culture at any time"
+},
+{
+"fp": "0a0dde70801c4ede",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "0a0dde70801c4ede",
+"field": "question_text",
+"set": true,
+"new": "In man, haemophilia is recessive and sex-linked. The probability of a carrier mother and a normal father having a haemophilic son is"
+},
+{
+"fp": "0a0dde70801c4ede",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cross \\(X^HX^h\\) × \\(X^HY\\).[br][b]Why the answer is right:[/b][ul][*]The children are \\(X^HX^H\\), \\(X^HX^h\\), \\(X^HY\\) and \\(X^hY\\).[*]Only \\(X^hY\\), one in four, is a haemophilic male: \\(\\frac{1}{4}\\).[/ul][b]Why the others are wrong:[/b][ul][*]\\(\\frac{1}{8}\\) has no basis in this cross.[*]\\(\\frac{2}{3}\\) has no basis in this cross.[*]\\(\\frac{1}{2}\\) is the chance among sons only, not among all children.[*]1 would mean every child is a haemophilic male.[/ul][b]Answer:[/b] 1/4[br][b]Watch out:[/b] Read whether the question means all children or only sons."
+},
+{
+"fp": "2033a56a9e34f406",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "2033a56a9e34f406",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is NOT found in the glomerular filtrate?"
+},
+{
+"fp": "2033a56a9e34f406",
+"field": "option_a",
+"set": true,
+"new": "Glucose"
+},
+{
+"fp": "2033a56a9e34f406",
+"field": "option_b",
+"set": true,
+"new": "Amino acids"
+},
+{
+"fp": "2033a56a9e34f406",
+"field": "option_c",
+"set": true,
+"new": "Plasma proteins"
+},
+{
+"fp": "2033a56a9e34f406",
+"field": "option_d",
+"set": true,
+"new": "Urea"
+},
+{
+"fp": "2033a56a9e34f406",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ultrafiltration lets small molecules through.[br][b]Why the answer is right:[/b][ul][*]Plasma proteins are too large to pass through the walls of the glomerulus and Bowman's capsule.[*]They stay in the blood, so they are not in the filtrate.[/ul][b]Why the others are wrong:[/b][ul][*]Glucose is small and is filtered; it is reabsorbed later.[*]Amino acids are filtered and reabsorbed later.[*]Urea is filtered and passes out in urine.[/ul][b]Answer:[/b] Plasma proteins"
+},
+{
+"fp": "0cb20935ddeffb40",
+"field": "question_text",
+"set": true,
+"new": "The factors required for the dark (light-independent) stage of photosynthesis are"
+},
+{
+"fp": "0cb20935ddeffb40",
+"field": "option_a",
+"set": true,
+"new": "II and III only"
+},
+{
+"fp": "0cb20935ddeffb40",
+"field": "option_b",
+"set": true,
+"new": "III and V only"
+},
+{
+"fp": "0cb20935ddeffb40",
+"field": "option_c",
+"set": true,
+"new": "I, IV and V only"
+},
+{
+"fp": "0cb20935ddeffb40",
+"field": "option_d",
+"set": true,
+"new": "II, IV and V only"
+},
+{
+"fp": "0cb20935ddeffb40",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The dark stage fixes carbon dioxide into sugar.[br][b]Why the answer is right:[/b][ul][*]It uses carbon dioxide (I) together with ATP (IV) and NADPH (V) made in the light stage.[/ul][b]Why the others are wrong:[/b][ul][*]Chlorophyll and water are used in the light stage.[*]Water is used in the light stage.[*]Chlorophyll is needed only in the light stage, and carbon dioxide is missing.[/ul][b]Answer:[/b] I, IV and V only[br][b]Remember:[/b] Light stage: light, chlorophyll, water → ATP, NADPH, \\(O_2\\). Dark stage: \\(CO_2\\) + ATP + NADPH → sugar."
+},
+{
+"fp": "b70cb8c127304c12",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "b70cb8c127304c12",
+"field": "question_text",
+"set": true,
+"new": "A population which exceeds its carrying capacity and then collapses is represented graphically by a"
+},
+{
+"fp": "b70cb8c127304c12",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Picture the numbers rising, then falling.[br][b]Why the answer is right:[/b][ul][*]The population grows fast, overshoots the carrying capacity and then crashes.[*]The rise and fall form a bell-shaped curve.[/ul][b]Why the others are wrong:[/b][ul][*]A skewed curve is not the usual shape for this.[*]An S-shaped curve levels off at the carrying capacity without collapsing.[*]A linear curve is a straight line.[/ul][b]Answer:[/b] Bell shaped curve"
+},
+{
+"fp": "066ceab0bbd638ef",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "066ceab0bbd638ef",
+"field": "question_text",
+"set": true,
+"new": "What is the probability of a woman of blood group O and a man of blood group A, whose father was of blood group O, producing a child of blood group O?"
+},
+{
+"fp": "066ceab0bbd638ef",
+"field": "option_b",
+"set": true,
+"new": "50%"
+},
+{
+"fp": "066ceab0bbd638ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Work out the man's genotype first.[br][b]Why the answer is right:[/b][ul][*]His father was OO, so the man must carry one O allele: he is AO.[*]AO × OO gives AO, AO, OO, OO: half the children are group O, 50%.[/ul][b]Why the others are wrong:[/b][ul][*]25% would be the chance if his genotype were not known.[*]75% is too high.[*]100% would need both parents to be OO.[/ul][b]Answer:[/b] 50%"
+},
+{
+"fp": "f523c6aee5c32e24",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "f523c6aee5c32e24",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is NOT a function of adrenaline? It increases"
+},
+{
+"fp": "f523c6aee5c32e24",
+"field": "option_c",
+"set": true,
+"new": "the rate of digestion"
+},
+{
+"fp": "f523c6aee5c32e24",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Adrenaline prepares the body for 'fight or flight'.[br][b]Why the answer is right:[/b][ul][*]It diverts blood away from the gut to the muscles, so digestion slows down.[*]Increasing the rate of digestion is not one of its functions.[/ul][b]Why the others are wrong:[/b][ul][*]It does raise blood sugar by changing liver glycogen into glucose.[*]It does increase muscular power and resistance to fatigue.[*]It does dilate the pupils.[/ul][b]Answer:[/b] The rate of digestion"
+},
+{
+"fp": "a9053d664b15a373",
+"field": "question_text",
+"set": true,
+"new": "The following characteristics are associated with the mammalian lungs except"
+},
+{
+"fp": "a9053d664b15a373",
+"field": "option_b",
+"set": true,
+"new": "thick-walled alveoli"
+},
+{
+"fp": "a9053d664b15a373",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A good gas exchange surface is thin.[br][b]Why the answer is right:[/b][ul][*]Alveoli walls are only one cell thick, so gases diffuse across quickly.[*]Thick walls are not a feature of the lungs.[/ul][b]Why the others are wrong:[/b][ul][*]Millions of alveoli give a large surface area.[*]The surface is moist so gases can dissolve.[*]A dense network of capillaries surrounds the alveoli.[/ul][b]Answer:[/b] Thick-walled alveoli"
+},
+{
+"fp": "c337a41074e42b97",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "c337a41074e42b97",
+"field": "question_text",
+"set": true,
+"new": "Which of the following conditions would result in a decrease in the production of antidiuretic hormone?"
+},
+{
+"fp": "c337a41074e42b97",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ADH makes the kidneys keep water.[br][b]Why the answer is right:[/b][ul][*]Drinking a lot of water dilutes the blood (its osmotic pressure falls).[*]Less ADH is released, so plenty of dilute urine is passed.[/ul][b]Why the others are wrong:[/b][ul][*]High blood sugar raises the blood's osmotic pressure, so more ADH is made.[*]A rise in osmotic pressure makes more ADH.[*]Exercise causes water loss by sweating, so more ADH is made.[/ul][b]Answer:[/b] Drinking large quantities of water"
+},
+{
+"fp": "c05219c1c8c06688",
+"field": "question_text",
+"set": true,
+"new": "The main difference between a seed and a fruit is that a fruit"
+},
+{
+"fp": "c05219c1c8c06688",
+"field": "option_b",
+"set": true,
+"new": "has two scars while a seed has one"
+},
+{
+"fp": "c05219c1c8c06688",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A fruit develops from the ovary, a seed from an ovule.[br][b]Why the answer is right:[/b][ul][*]A fruit has two scars: where it was joined to the stalk and where the style was.[*]A seed has one scar, the hilum, where it was joined to the fruit wall.[/ul][b]Why the others are wrong:[/b][ul][*]Size does not tell them apart.[*]Both may or may not be coloured.[*]Both can be dispersed by animals.[/ul][b]Answer:[/b] Has two scars while a seed has one"
+},
+{
+"fp": "cb635b41f12b3582",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Exhalation is the reverse of inhalation.[br][b]Why the answer is right:[/b][ul][*]When we breathe out, the diaphragm relaxes and becomes dome-shaped.[*]The diaphragm flattens only when we breathe in.[/ul][b]Why the others are wrong:[/b][ul][*]The thoracic cavity does get smaller during exhalation.[*]The ribs do move down and in.[*]The pressure in the thorax rises, pushing air out.[/ul][b]Answer:[/b] Diaphragm flattens"
+},
+{
+"fp": "92a3f7271284d2e2",
+"field": "question_text",
+"set": true,
+"new": "Which of the following features is NOT an adaptation of aquatic plants (hydrophytes)?"
+},
+{
+"fp": "92a3f7271284d2e2",
+"field": "option_a",
+"set": true,
+"new": "breathing roots for the entry of air"
+},
+{
+"fp": "92a3f7271284d2e2",
+"field": "option_b",
+"set": true,
+"new": "flowers raised above the water to attract pollinators"
+},
+{
+"fp": "92a3f7271284d2e2",
+"field": "option_c",
+"set": true,
+"new": "spongy tissues containing air for buoyancy"
+},
+{
+"fp": "92a3f7271284d2e2",
+"field": "option_d",
+"set": true,
+"new": "hairy leaves that reduce water loss"
+},
+{
+"fp": "92a3f7271284d2e2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Water plants have plenty of water; they need air and buoyancy.[br][b]Why the answer is right:[/b][ul][*]Hairy leaves that cut down water loss are an adaptation of desert plants (xerophytes).[*]A water plant has no need to save water.[/ul][b]Why the others are wrong:[/b][ul][*]Breathing roots let air reach the roots in waterlogged mud.[*]Raised flowers allow pollination in the air.[*]Air-filled tissue keeps the plant afloat.[/ul][b]Answer:[/b] Hairy leaves that reduce water loss"
+},
+{
+"fp": "db1f2dd9d3840128",
+"field": "question_text",
+"set": true,
+"new": "Which of the following statements is correct about the dental formula of an adult human?"
+},
+{
+"fp": "db1f2dd9d3840128",
+"field": "option_b",
+"set": true,
+"new": "Two pairs of incisors are on the upper jaw and three pairs of premolars are on the lower jaw"
+},
+{
+"fp": "db1f2dd9d3840128",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The human dental formula: \\(i\\frac{2}{2}\\,c\\frac{1}{1}\\,pm\\frac{2}{2}\\,m\\frac{3}{3}\\) on each side.[br][b]Why the answer is right:[/b][ul][*]Each jaw has 2 pairs of incisors, 1 pair of canines, 2 pairs of premolars and 3 pairs of molars.[*]So two pairs of incisors above and three pairs of molars below is correct.[/ul][b]Why the others are wrong:[/b][ul][*]There are 2 pairs of premolars, not 3, on the lower jaw.[*]There are 2 pairs of premolars, not 3.[*]There are 3 pairs of molars, not 4.[/ul][b]Answer:[/b] Two pairs of incisors are on the upper jaw and three pairs of molars are on the lower jaw[br][b]Remember:[/b] 32 teeth: 8 incisors, 4 canines, 8 premolars, 12 molars."
 }
 ]
