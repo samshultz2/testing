@@ -61622,5 +61622,3491 @@
 "field": "explanation",
 "set": true,
 "new": "[b]Key idea:[/b] 'Everyone' is singular, so in formal English the pronoun can be 'his or her'.[br][b]Why the answer is right:[/b][ul][*]'It's not everyone that brings his or her car' keeps the pronoun singular.[/ul][b]Why the others are wrong:[/b][ul][*]'Those', 'there' and 'that' do not work as possessive pronouns here.[/ul][b]Answer:[/b] His or her"
+},
+{
+"fp": "ca98f24de9dae33d",
+"field": "question_text",
+"set": true,
+"new": "Without using tables, solve the equation \\(8x^{-2} = \\frac{2}{25}\\)."
+},
+{
+"fp": "ca98f24de9dae33d",
+"field": "option_a",
+"set": true,
+"new": "4"
+},
+{
+"fp": "ca98f24de9dae33d",
+"field": "option_b",
+"set": true,
+"new": "6"
+},
+{
+"fp": "ca98f24de9dae33d",
+"field": "option_c",
+"set": true,
+"new": "8"
+},
+{
+"fp": "ca98f24de9dae33d",
+"field": "option_d",
+"set": true,
+"new": "10"
+},
+{
+"fp": "ca98f24de9dae33d",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Negative indices):[/b] \\(a^{-n} = \\frac{1}{a^n}\\)[br][b]Where:[/b][ul][*]\\(a\\) = the base[*]\\(n\\) = the power[/ul][b]Given:[/b][ul][*]\\(8x^{-2} = \\frac{2}{25}\\)[/ul][b]Find:[/b] \\(x\\)[br][b]Solution:[/b][br]Write the negative power as a fraction:[br]\\(8x^{-2} = \\frac{8}{x^2}\\)[br]So the equation becomes:[br]\\(\\frac{8}{x^2} = \\frac{2}{25}\\)[br]Cross-multiply:[br]\\(2x^2 = 8 \\times 25\\)[br]\\(2x^2 = 200\\)[br]Divide both sides by 2:[br]\\(x^2 = 100\\)[br]Take the square root of both sides:[br]\\(x = \\sqrt{100} = 10\\)[br]Check: \\(8 \\times 10^{-2} = \\frac{8}{100} = \\frac{2}{25}\\). Correct.[br][b]Answer:[/b] 10[br][b]Watch out:[/b] \\(x^{-2}\\) means \\(\\frac{1}{x^2}\\), not \\(-2x\\) or \\(-x^2\\)."
+},
+{
+"fp": "365591422b2683a2",
+"field": "question_text",
+"set": true,
+"new": "Without using tables, solve the equation \\(8x^{-2} = \\frac{2}{25}\\)."
+},
+{
+"fp": "365591422b2683a2",
+"field": "option_a",
+"set": true,
+"new": "4"
+},
+{
+"fp": "365591422b2683a2",
+"field": "option_b",
+"set": true,
+"new": "6"
+},
+{
+"fp": "365591422b2683a2",
+"field": "option_c",
+"set": true,
+"new": "8"
+},
+{
+"fp": "365591422b2683a2",
+"field": "option_d",
+"set": true,
+"new": "10"
+},
+{
+"fp": "365591422b2683a2",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Negative indices):[/b] \\(a^{-n} = \\frac{1}{a^n}\\)[br][b]Where:[/b][ul][*]\\(a\\) = the base[*]\\(n\\) = the power[/ul][b]Given:[/b][ul][*]\\(8x^{-2} = \\frac{2}{25}\\)[/ul][b]Find:[/b] \\(x\\)[br][b]Solution:[/b][br]Write the negative power as a fraction:[br]\\(8x^{-2} = \\frac{8}{x^2}\\)[br]So the equation becomes:[br]\\(\\frac{8}{x^2} = \\frac{2}{25}\\)[br]Cross-multiply:[br]\\(2x^2 = 8 \\times 25\\)[br]\\(2x^2 = 200\\)[br]Divide both sides by 2:[br]\\(x^2 = 100\\)[br]Take the square root of both sides:[br]\\(x = \\sqrt{100} = 10\\)[br]Check: \\(8 \\times 10^{-2} = \\frac{8}{100} = \\frac{2}{25}\\). Correct.[br][b]Answer:[/b] 10[br][b]Watch out:[/b] \\(x^{-2}\\) means \\(\\frac{1}{x^2}\\), not \\(-2x\\) or \\(-x^2\\)."
+},
+{
+"fp": "4798c12b54659ccf",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what is Ummi's occupation?"
+},
+{
+"fp": "4798c12b54659ccf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ummi is a teacher.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Teacher"
+},
+{
+"fp": "07ddf09b608777f4",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who can be described as meddlesome?"
+},
+{
+"fp": "07ddf09b608777f4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Mallam Salihu, Bint's teacher, is meddlesome: he pries into the family's affairs.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Mallam Salihu"
+},
+{
+"fp": "65f07990418e4581",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who says 'Just call yourself Omar Esquire'?"
+},
+{
+"fp": "65f07990418e4581",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Teemah says it to tease Omar.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Teemah"
+},
+{
+"fp": "fcebc64ff9f4aec8",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what position is Bint in the family?"
+},
+{
+"fp": "fcebc64ff9f4aec8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Bint is the last born.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Last born"
+},
+{
+"fp": "0f68eba3a3e16ff8",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what was Ummi's reason for barging into her children's room without warning?"
+},
+{
+"fp": "0f68eba3a3e16ff8",
+"field": "option_c",
+"set": true,
+"new": "To keep them on their feet"
+},
+{
+"fp": "0f68eba3a3e16ff8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]She wanted to make sure the children kept their room clean.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To ensure they maintain cleanliness"
+},
+{
+"fp": "e49b620c42be34d2",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, Omar's admission signals"
+},
+{
+"fp": "e49b620c42be34d2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Omar's admission marks the start of a life-changing experience, which leads to Ummi's stories.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A life-changing experience"
+},
+{
+"fp": "929ac21caad4cbd0",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who says 'Money moves mountains'?"
+},
+{
+"fp": "929ac21caad4cbd0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salma says that money moves mountains.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Salma"
+},
+{
+"fp": "42115405425d944c",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what caused the delay at the faculty registration office?"
+},
+{
+"fp": "42115405425d944c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]John was late in cleaning the office.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] John's delay in cleaning the office"
+},
+{
+"fp": "8b75f6dcd39be0b2",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, Salma compared lecturers with"
+},
+{
+"fp": "8b75f6dcd39be0b2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salma compared lecturers to policemen.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Policemen"
+},
+{
+"fp": "a8b0ce48358fb2ef",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, at what age did Talle lose his father and stepmother?"
+},
+{
+"fp": "a8b0ce48358fb2ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Talle was 20 when he lost them.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] 20"
+},
+{
+"fp": "ac6c51e6b07ebfe5",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, Talle was imprisoned for"
+},
+{
+"fp": "ac6c51e6b07ebfe5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Talle was jailed for kidnapping and extortion.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Kidnapping and extortion"
+},
+{
+"fp": "02fa14e1c40e4e23",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, the novel is written in the"
+},
+{
+"fp": "02fa14e1c40e4e23",
+"field": "option_b",
+"set": true,
+"new": "third-person omniscient point of view"
+},
+{
+"fp": "02fa14e1c40e4e23",
+"field": "option_d",
+"set": true,
+"new": "limited omniscient point of view"
+},
+{
+"fp": "02fa14e1c40e4e23",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ummi narrates in the first person, and the stories she tells are in the third person.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] First-person and Third person point of view"
+},
+{
+"fp": "813e1a0b4441a6e5",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what brand of phone did Salim buy?"
+},
+{
+"fp": "813e1a0b4441a6e5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salim bought a Samsung phone.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Samsung"
+},
+{
+"fp": "ff479ec137a9b525",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, 'Omar's achievement was by no means a small feat.' This means that"
+},
+{
+"fp": "ff479ec137a9b525",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]'By no means a small feat' means it was hard to achieve.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Omar's achievement was difficult"
+},
+{
+"fp": "51166da96348da73",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, Habib gives Tomiwa a bundle of"
+},
+{
+"fp": "51166da96348da73",
+"field": "option_a",
+"set": true,
+"new": "one thousand naira notes"
+},
+{
+"fp": "51166da96348da73",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Habib gives Tomiwa a bundle of five hundred naira notes.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Five hundred naira notes"
+},
+{
+"fp": "6b85a152354af97f",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, Salma and her roommates were"
+},
+{
+"fp": "6b85a152354af97f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salma and her roommates were B students.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] B students"
+},
+{
+"fp": "6cab797229e2dcf8",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how old is Bint?"
+},
+{
+"fp": "6cab797229e2dcf8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Bint is five years old.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] 5"
+},
+{
+"fp": "9e30b15be2c6e889",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how did Omar check his admission status?"
+},
+{
+"fp": "9e30b15be2c6e889",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Omar checked his admission at a cyber café.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Visiting a cyber cafe"
+},
+{
+"fp": "f338da2445de82a8",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what subject is optional in Bint's school?"
+},
+{
+"fp": "f338da2445de82a8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]French is optional in Bint's school.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] French"
+},
+{
+"fp": "da09350541050fa4",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how many credits did Omar have in the WAEC examination?"
+},
+{
+"fp": "da09350541050fa4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Omar had seven credits.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] 7"
+},
+{
+"fp": "d509d792204301f8",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who often says that what you teach a child is like writing on a rock, which is hard to erase once dry?"
+},
+{
+"fp": "d509d792204301f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ummi's grandmother often said this.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Ummi's Grandmother"
+},
+{
+"fp": "814e11b0c847f22c",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who is Jamila?"
+},
+{
+"fp": "814e11b0c847f22c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Jamila is Bint's immediate elder sister.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Bint's immediate elder sister"
+},
+{
+"fp": "f37ec74332fabeae",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what does 'Ummi' mean in Arabic?"
+},
+{
+"fp": "f37ec74332fabeae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ummi means 'my mother'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] My mother"
+},
+{
+"fp": "8e4777e1f445e2f1",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, Teemah is the first ___ of the family."
+},
+{
+"fp": "8e4777e1f445e2f1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Teemah is the first daughter.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Daughter"
+},
+{
+"fp": "3187629fca795508",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what did Ummi's husband always want to study?"
+},
+{
+"fp": "3187629fca795508",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]He always wanted to study law.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Law"
+},
+{
+"fp": "f62f323f2cac8114",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what reward was Omar expecting for his achievement?"
+},
+{
+"fp": "f62f323f2cac8114",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Omar was expecting a phone.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A phone"
+},
+{
+"fp": "b8b68587bca0442a",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what was Omar's JAMB score?"
+},
+{
+"fp": "b8b68587bca0442a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Omar scored 230 in JAMB.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] 230"
+},
+{
+"fp": "750a7caad5b7d716",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what was the double celebration in Lafayette?"
+},
+{
+"fp": "750a7caad5b7d716",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ummi's admission and her marriage were celebrated together.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Ummi's admission and marriage"
+},
+{
+"fp": "9d41cbd2fbd3eca9",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, according to Ummi, what is the first thing you notice in the university?"
+},
+{
+"fp": "9d41cbd2fbd3eca9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ummi says the first noticeable thing is the freedom of dressing.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Freedom of dressing"
+},
+{
+"fp": "7f0a28058881950e",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how is Salma described?"
+},
+{
+"fp": "7f0a28058881950e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salma is fair-complexioned, tall and slim.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Fair complexioned skin, tall and slim"
+},
+{
+"fp": "e699f00abfe4ed2a",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, where did Salma and Ummi first meet?"
+},
+{
+"fp": "e699f00abfe4ed2a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]They met at faculty registration.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Faculty registration"
+},
+{
+"fp": "7a03ec1d00c93e36",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what is Salma's surname?"
+},
+{
+"fp": "7a03ec1d00c93e36",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Her surname is Mohammed.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Mohammed"
+},
+{
+"fp": "137ae7955dda1387",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, which character can be described as a person of few words?"
+},
+{
+"fp": "137ae7955dda1387",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]The secretary to the HOD speaks very little.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Secretary to the HOD"
+},
+{
+"fp": "36918edf175d8eb5",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what incident led to Ummi feeling claustrophobic?"
+},
+{
+"fp": "36918edf175d8eb5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]The HOD asked if she wanted something to drink, and she felt trapped.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The HOD had asked if she wanted something to drink"
+},
+{
+"fp": "872efcb0ef38fb25",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what is Ummi's matriculation number?"
+},
+{
+"fp": "872efcb0ef38fb25",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Her matriculation number is UG0001.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] UG0001"
+},
+{
+"fp": "4c5625a914f1b30f",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who helped Ummi's husband with Ummi's admission?"
+},
+{
+"fp": "4c5625a914f1b30f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Samuel (Dr Samuel Johnson) helped with the admission.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Samuel"
+},
+{
+"fp": "10e33869262de02c",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, why did Ummi leave the HOD's office angrily?"
+},
+{
+"fp": "10e33869262de02c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ummi assumed he was trying to make a pass at her.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Ummi assumed he was trying to make a pass at her"
+},
+{
+"fp": "2097085daab5e31b",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how is Dr Samuel Johnson described?"
+},
+{
+"fp": "2097085daab5e31b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]He has a tribal mark and looks like an Igala man.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He has a tribal mark and he looks like an igala man"
+},
+{
+"fp": "5588e2b0469ddfc8",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who apologised to the HOD on Ummi's behalf?"
+},
+{
+"fp": "5588e2b0469ddfc8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ummi's husband apologised.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Ummi's husband"
+},
+{
+"fp": "b487973028fb6007",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who told Ummi the story of 'the quiet one'?"
+},
+{
+"fp": "b487973028fb6007",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ummi's husband told her the story.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Ummi's husband"
+},
+{
+"fp": "0774eae87ea37e2d",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, all of the following lessons come from the story of 'the quiet one' EXCEPT"
+},
+{
+"fp": "0774eae87ea37e2d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]'Justice is not fair' is not a lesson of the story; Talle is caught and punished.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Justice is not fair"
+},
+{
+"fp": "fc44ff83d1ad0ef1",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what tradition was established in Lafayette?"
+},
+{
+"fp": "fc44ff83d1ad0ef1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]No stranger could be hosted without the Hakimi's knowledge.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] No stranger should be hosted without the knowledge of the Hakimi"
+},
+{
+"fp": "4b04d24097913b59",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who is Boka?"
+},
+{
+"fp": "4b04d24097913b59",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Boka is the traditional medicine man.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Traditional medicine man"
+},
+{
+"fp": "3625a45cef83c55b",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, which character dies while giving birth to her son?"
+},
+{
+"fp": "3625a45cef83c55b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Talle's mother dies giving birth to him.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Talle's mother"
+},
+{
+"fp": "9a0d66b0a8b97776",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, which character has a reticent nature?"
+},
+{
+"fp": "9a0d66b0a8b97776",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Talle is reticent: 'the quiet one'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Talle"
+},
+{
+"fp": "44bcdd9d727668c8",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what does Talle work as?"
+},
+{
+"fp": "44bcdd9d727668c8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Talle works as a driver.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Driver"
+},
+{
+"fp": "ab28e30957a06bf7",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, when did Talle stop seeming quiet to the community?"
+},
+{
+"fp": "ab28e30957a06bf7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]When his usual purchases of food items doubled, people noticed.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] When his usual demand for food items doubled"
+},
+{
+"fp": "29573b115627314f",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what was Talle guilty of?"
+},
+{
+"fp": "29573b115627314f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Talle was guilty of kidnapping and extortion.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Kidnap and Extortion"
+},
+{
+"fp": "bfb609dacb12b442",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, which character did not respect the Hakimi?"
+},
+{
+"fp": "bfb609dacb12b442",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]The IPO (investigating police officer) did not respect the Hakimi.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The IPO"
+},
+{
+"fp": "1a15921d848d26c9",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who suggested the abduction of a boy?"
+},
+{
+"fp": "1a15921d848d26c9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Zaki suggested the abduction.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Zaki"
+},
+{
+"fp": "c9cbeb6fc84b728f",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what does EMAL mean?"
+},
+{
+"fp": "c9cbeb6fc84b728f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]EMAL means examination malpractice.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Examination malpractice"
+},
+{
+"fp": "248c7d678b0ebe5c",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how long has Mr Dabo been in the university?"
+},
+{
+"fp": "248c7d678b0ebe5c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Mr Dabo has been there for more than a decade.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] More than a decade"
+},
+{
+"fp": "d5c63ad6006e7003",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, whose principle was 'Don't come in after me...'?"
+},
+{
+"fp": "d5c63ad6006e7003",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]It was Dr Dabo's principle.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Dr Dabo"
+},
+{
+"fp": "65715b84288b5b9e",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who says 'I want to know you intimately...'?"
+},
+{
+"fp": "65715b84288b5b9e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Dr Dabo says it.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Dr Dabo"
+},
+{
+"fp": "631c876b1966403b",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, to whom does Dr Dabo say 'I want to know you intimately...'?"
+},
+{
+"fp": "631c876b1966403b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]He says it to Salma.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Salma"
+},
+{
+"fp": "aadc1ab4f1241bb1",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how did Salma respond to 'I want to know you intimately'?"
+},
+{
+"fp": "aadc1ab4f1241bb1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]She responded with rejection, dismissal and contempt.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Rejection, dismissal and contempt"
+},
+{
+"fp": "a9193e7ba26f6c98",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how many girls were put in a room in the hostel?"
+},
+{
+"fp": "a9193e7ba26f6c98",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Four girls shared a room.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Four"
+},
+{
+"fp": "9ed1fc7f8d748d5e",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, where does Ada come from?"
+},
+{
+"fp": "9ed1fc7f8d748d5e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ada comes from the North Central (Benue State).[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] North central"
+},
+{
+"fp": "6effad53fb2bd3d1",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what is the name of the hostel?"
+},
+{
+"fp": "6effad53fb2bd3d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]The hostel is Queen Amina Hall.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Queen Amina"
+},
+{
+"fp": "414af85ff151fbc2",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, which dish is said to be the students' favourite?"
+},
+{
+"fp": "414af85ff151fbc2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Indomie jollof is the students' favourite.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Indomie jollof"
+},
+{
+"fp": "6cede82ebf8442eb",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what is Ada's hometown delicacy?"
+},
+{
+"fp": "6cede82ebf8442eb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ada's hometown delicacy is rat.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Rat"
+},
+{
+"fp": "26097965b9272800",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, which character is the least talkative?"
+},
+{
+"fp": "26097965b9272800",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Habib is the least voluble.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Habib"
+},
+{
+"fp": "8792271f2591c8f0",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, which character is overconfident?"
+},
+{
+"fp": "8792271f2591c8f0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Tomiwa is overconfident.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Tomiwa"
+},
+{
+"fp": "5001ce37556c6529",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who says 'I made a space for you in the front seat so you can sit near your heartthrob'?"
+},
+{
+"fp": "5001ce37556c6529",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Labaran says it.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Labaran"
+},
+{
+"fp": "9074b724f92d3c9f",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, to whom does Labaran say 'I made a space for you in the front seat so you can sit near your heartthrob'?"
+},
+{
+"fp": "9074b724f92d3c9f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]He says it to Tomiwa.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Tomiwa"
+},
+{
+"fp": "495ca270f2879f2f",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how much money did Habib hand over to Tomiwa?"
+},
+{
+"fp": "495ca270f2879f2f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Habib handed over fifty thousand naira.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Fifty thousand naira"
+},
+{
+"fp": "ef5f88667f51d7ba",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what was the last general paper in Salma's final year?"
+},
+{
+"fp": "ef5f88667f51d7ba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]The last general paper was Moral Philosophy.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Moral Philosophy"
+},
+{
+"fp": "8d8459b61b2da098",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, which course does Salma find very difficult?"
+},
+{
+"fp": "8d8459b61b2da098",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salma finds Moral Philosophy very difficult.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Moral Philosophy"
+},
+{
+"fp": "0aa50af09c983b06",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who sat next to Salma during her final examination?"
+},
+{
+"fp": "0aa50af09c983b06",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Kola (Kolawole) sat next to her.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Kola"
+},
+{
+"fp": "b11400be1b0b7a75",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, why does Dr Amina dislike Salma?"
+},
+{
+"fp": "b11400be1b0b7a75",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Dr Amina is intimidated by Salma's appearance.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] She is intimidated by Salma's appearance"
+},
+{
+"fp": "bfd54ac948375870",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, why did Salma seek Habib's help?"
+},
+{
+"fp": "bfd54ac948375870",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Habib was influential.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He was influential"
+},
+{
+"fp": "821727cf43f0885d",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what is Habib's political title?"
+},
+{
+"fp": "821727cf43f0885d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Habib is the Speaker of the House.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Speaker of the house"
+},
+{
+"fp": "f11139571650bccd",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how much did Salma give Dr Kabir?"
+},
+{
+"fp": "f11139571650bccd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salma gave him one hundred thousand naira.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] One hundred thousand naira"
+},
+{
+"fp": "ace67cc618b86d06",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, according to Salma, no man was worthy to be called a man except"
+},
+{
+"fp": "ace67cc618b86d06",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salma says only her father is worthy to be called a man.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Her father"
+},
+{
+"fp": "12314dc3b94695a4",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what is Dr Kabir's weakness?"
+},
+{
+"fp": "12314dc3b94695a4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Dr Kabir's weakness is easy money.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Easy money"
+},
+{
+"fp": "89ea70b6ce3ba81b",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who wrote The Life Changer?"
+},
+{
+"fp": "89ea70b6ce3ba81b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]The author is Khadija Abubakar Jalli.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Khadija Abubakar Jalli"
+},
+{
+"fp": "24f45a99668bbe94",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, to whom does the author dedicate the novel?"
+},
+{
+"fp": "24f45a99668bbe94",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]She dedicates it to her children.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Her children"
+},
+{
+"fp": "ddff24d8f9b91314",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what degree does the author hold?"
+},
+{
+"fp": "ddff24d8f9b91314",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]The author holds a BSc (Ed) in Mathematics.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] BSc (Ed) Mathematics"
+},
+{
+"fp": "5f00015c398ae488",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what did the author of the book study?"
+},
+{
+"fp": "5f00015c398ae488",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]The author studied for a BSc (Ed) in Mathematics.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] B.Sc (Ed) Mathematics"
+},
+{
+"fp": "56f791f5028f05ff",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how is Talle described?"
+},
+{
+"fp": "56f791f5028f05ff",
+"field": "option_a",
+"set": true,
+"new": "the precious child"
+},
+{
+"fp": "56f791f5028f05ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Talle is called 'the quiet one'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The quiet one"
+},
+{
+"fp": "fadfaa9db93e774e",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who is Omar's immediate sister?"
+},
+{
+"fp": "fadfaa9db93e774e",
+"field": "option_b",
+"set": true,
+"new": "Jamila"
+},
+{
+"fp": "fadfaa9db93e774e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Teemah is Omar's immediate sister.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Teemah"
+},
+{
+"fp": "19269cd4564dc29c",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, Ummi's husband wanted to study law, but providence chose that he study"
+},
+{
+"fp": "19269cd4564dc29c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]He ended up studying accounting.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Accounting"
+},
+{
+"fp": "b5acb7c7015cfce0",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what does IPO stand for?"
+},
+{
+"fp": "b5acb7c7015cfce0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]IPO stands for Investigating Police Officer.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Investigating Police Officer"
+},
+{
+"fp": "5777fcbf5654b8fb",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what is Ummi's matriculation number?"
+},
+{
+"fp": "5777fcbf5654b8fb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Her matriculation number is UG0001.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] UG0001"
+},
+{
+"fp": "423d918125fa982c",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what does EMEC stand for?"
+},
+{
+"fp": "423d918125fa982c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]EMEC stands for Examination Malpractice and Ethics Committee.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Examination Malpractice and Ethics Committee"
+},
+{
+"fp": "c9fb925758826b3e",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what is Salma's full name?"
+},
+{
+"fp": "c9fb925758826b3e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Her full name is Salma Mohammed.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Salma Mohammed"
+},
+{
+"fp": "8dae266ea63f10a8",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who is the narrator?"
+},
+{
+"fp": "8dae266ea63f10a8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ummi narrates the novel.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Ummi"
+},
+{
+"fp": "e1b6c566cd7190c4",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how old is Bint?"
+},
+{
+"fp": "e1b6c566cd7190c4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Bint is five years old.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] 5 years old"
+},
+{
+"fp": "d3ad2c40238db0bb",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what did Bint ask her teacher?"
+},
+{
+"fp": "d3ad2c40238db0bb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Bint asked how to say 'that's very good'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] How to say that's very good"
+},
+{
+"fp": "e6b21a2775a4fb04",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who were the people in the car?"
+},
+{
+"fp": "e6b21a2775a4fb04",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Habib and Labaran were in the car.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Habib and Labaran"
+},
+{
+"fp": "16fd3770860c613d",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how much did Habib give Tomiwa personally?"
+},
+{
+"fp": "16fd3770860c613d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]He gave Tomiwa twenty thousand naira personally.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Twenty Thousand naira"
+},
+{
+"fp": "989588b48ea1796e",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how much did Tomiwa give her roommates?"
+},
+{
+"fp": "989588b48ea1796e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Tomiwa gave her roommates ten thousand naira.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Ten thousand Naira"
+},
+{
+"fp": "9ed52f2a0e31eb3b",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what was Omar's JAMB score?"
+},
+{
+"fp": "9ed52f2a0e31eb3b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Omar scored 230.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] 230"
+},
+{
+"fp": "3572526925841536",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what does EMAL stand for?"
+},
+{
+"fp": "3572526925841536",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]EMAL stands for examination malpractice.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Examination Malpractice"
+},
+{
+"fp": "5405ee050e79ecbe",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who introduced the snail delicacy?"
+},
+{
+"fp": "5405ee050e79ecbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Tomiwa introduced the snail delicacy.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Tomiwa"
+},
+{
+"fp": "7b0aec2438eed7d0",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, 'Nothing happened. My friend didn't feel like giving you her number, so she gave you mine instead.' Who is the friend?"
+},
+{
+"fp": "7b0aec2438eed7d0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]The friend is Salma; Tomiwa is speaking.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Salma"
+},
+{
+"fp": "e97a865712dfa36f",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, there is some sibling rivalry between"
+},
+{
+"fp": "e97a865712dfa36f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Teemah and Omar tease and compete with each other.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Teemah and Omar"
+},
+{
+"fp": "cb1ef7c7eaeb4845",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, one reason the narrator entered her children's room unannounced was"
+},
+{
+"fp": "cb1ef7c7eaeb4845",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]She wanted to monitor their hygiene and tidiness.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To monitor their hygiene and tidiness"
+},
+{
+"fp": "f4d82e10b6983f3e",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, which of the following is true?"
+},
+{
+"fp": "f4d82e10b6983f3e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salma and Tomiwa are roommates.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Salma and Tomiwa are roommates"
+},
+{
+"fp": "22f0e3be3b1760f3",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, Dr Samuel Johnson is also known as"
+},
+{
+"fp": "22f0e3be3b1760f3",
+"field": "option_c",
+"set": true,
+"new": "Dr Sam"
+},
+{
+"fp": "22f0e3be3b1760f3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]He is known as Samjohn.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Samjohn"
+},
+{
+"fp": "adc982c150b0eff2",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what euphemism is used for cheat notes?"
+},
+{
+"fp": "adc982c150b0eff2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Cheat notes are called 'notes of salvation'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Notes of salvation"
+},
+{
+"fp": "a7853ceb156031c9",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, why did Omar say passing his SSCE was by no means a small feat?"
+},
+{
+"fp": "a7853ceb156031c9",
+"field": "option_a",
+"set": true,
+"new": "because his parents paid for extra lessons"
+},
+{
+"fp": "a7853ceb156031c9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]He passed excellently at his first attempt.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Because he passed excellently on his first attempt"
+},
+{
+"fp": "599d8578539c7ed7",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, which of Salma's roommates was reserved and withdrawn, yet generous to a fault?"
+},
+{
+"fp": "599d8578539c7ed7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ngozi was reserved but very generous.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Ngozi"
+},
+{
+"fp": "f67cb1682b694e58",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, 'Ummi' is an Arabic word that directly translates as"
+},
+{
+"fp": "f67cb1682b694e58",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Ummi means 'my mother'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] My mother"
+},
+{
+"fp": "017a225be5c0e5b0",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, in Lafayette, before a stranger is hosted, permission must be granted by"
+},
+{
+"fp": "017a225be5c0e5b0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]The Hakimi must grant permission.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The Hakimi"
+},
+{
+"fp": "3c315b47b3033f7c",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, why did Salma look more stunning on the last day of her exams?"
+},
+{
+"fp": "3c315b47b3033f7c",
+"field": "option_c",
+"set": true,
+"new": "her mother was coming to visit"
+},
+{
+"fp": "3c315b47b3033f7c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Her classmates had planned a photo shoot with some lecturers.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Her classmates had planned a photo shoot with some lecturers"
+},
+{
+"fp": "6a7f82d1a8bab72c",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, why was Ummi's university admission a double celebration?"
+},
+{
+"fp": "6a7f82d1a8bab72c",
+"field": "option_a",
+"set": true,
+"new": "she was the best student in her secondary school"
+},
+{
+"fp": "6a7f82d1a8bab72c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Her husband married her before she went for registration, so admission and marriage were celebrated together.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Her husband agreed to marry her before she went for university registration"
+},
+{
+"fp": "d021dfcf49bfd42b",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, which character had a nasty experience because of social media?"
+},
+{
+"fp": "d021dfcf49bfd42b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salim had a nasty experience on social media.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Salim"
+},
+{
+"fp": "b3126f0e83642f86",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, why was Bint encouraged to take French at primary level?"
+},
+{
+"fp": "b3126f0e83642f86",
+"field": "option_c",
+"set": true,
+"new": "her teacher insisted on it"
+},
+{
+"fp": "b3126f0e83642f86",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Her parents believed a language is learnt easily at an early age.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Her parents believed that language acquisition at an early age is relatively easy"
+},
+{
+"fp": "a119e0f53a9297ac",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what name was given to Talle because of his personality?"
+},
+{
+"fp": "a119e0f53a9297ac",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Talle was called 'the quiet one'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The quiet one"
+},
+{
+"fp": "e4edd116b66ec6c8",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, whose reticent nature while growing up earned him the title 'the quiet one'?"
+},
+{
+"fp": "e4edd116b66ec6c8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Talle earned the title.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Talle"
+},
+{
+"fp": "01c6d2738d44d1dc",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, Salma stayed in the famous ___ hostel."
+},
+{
+"fp": "01c6d2738d44d1dc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salma stayed in Queen Amina Hall.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Queen Amina"
+},
+{
+"fp": "51a1286895950fba",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who alerted the district head that Talle bought more than he could eat?"
+},
+{
+"fp": "51a1286895950fba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]The grocers noticed and told the district head.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The grocers"
+},
+{
+"fp": "0b4411aae59d274a",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how old is Bint?"
+},
+{
+"fp": "0b4411aae59d274a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Bint is five years old.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] 5years old"
+},
+{
+"fp": "417e215039b4049b",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what were Ummi's children waiting for when Bint told of her encounter with Mr Salihu?"
+},
+{
+"fp": "417e215039b4049b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]They were waiting for their father.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Their father"
+},
+{
+"fp": "b28f78045f722eaf",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, where did the police arrest Talle?"
+},
+{
+"fp": "b28f78045f722eaf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Talle was arrested at the Hakimi's palace.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] At the palace of Hakimi"
+},
+{
+"fp": "7c5c94e65f39436c",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who was always on the first row during prayer at his office?"
+},
+{
+"fp": "7c5c94e65f39436c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Talle was always on the first row.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Talle"
+},
+{
+"fp": "04e0e0f097a5719e",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, why did Habib call Tomiwa instead of Salma, whom he had given a ride?"
+},
+{
+"fp": "04e0e0f097a5719e",
+"field": "option_c",
+"set": true,
+"new": "Because Tomiwa had asked him to call"
+},
+{
+"fp": "04e0e0f097a5719e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salma had given him Tomiwa's number instead of hers.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Because Salma gave him Tomiwa's number instead of hers"
+},
+{
+"fp": "f6a35aa7342dc906",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, Ada and Ngozi were from Imo and Benue States, while Salma and Tomiwa were from"
+},
+{
+"fp": "f6a35aa7342dc906",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Salma is from the North and Tomiwa from the West.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] North and West"
+},
+{
+"fp": "7474f2ca5cbf6e4b",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what exactly is the 'note of salvation' in Ummi's narration?"
+},
+{
+"fp": "7474f2ca5cbf6e4b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]It is the cheat note Kolawole Abdul passed to Salma.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The cheat notes that Kolawole Abdul passed to Salma"
+},
+{
+"fp": "7fe67cf757a4f7b1",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, where did the narrator and her children sit because the room was stuffy?"
+},
+{
+"fp": "7fe67cf757a4f7b1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]They sat under the mango tree.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Under the mango tree"
+},
+{
+"fp": "cc82b6bcb4a03b70",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, who is 'the quiet one'?"
+},
+{
+"fp": "cc82b6bcb4a03b70",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Talle is 'the quiet one'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Talle"
+},
+{
+"fp": "19f1b8feea0802d8",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, why was 'the quiet one' named Talle?"
+},
+{
+"fp": "19f1b8feea0802d8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]His mother died shortly after he was born.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] His mother died shortly after he was born"
+},
+{
+"fp": "3c2ec018f06bf470",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what is Habib Lawal's position in the House of Assembly?"
+},
+{
+"fp": "3c2ec018f06bf470",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Habib Lawal is the Speaker.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Speaker"
+},
+{
+"fp": "40fae5e7bf495ee3",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, at first, Salma did not like the"
+},
+{
+"fp": "40fae5e7bf495ee3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]She did not like the mix of her roommates.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Composition of her roommates in the hostel"
+},
+{
+"fp": "7879613e1021c4db",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, the expression 'notes of salvation' is"
+},
+{
+"fp": "7879613e1021c4db",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]It is a euphemism: a pleasant name for cheat notes.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Euphemistic"
+},
+{
+"fp": "9c4560a23c6e1ca4",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, what does 'EMEC' stand for?"
+},
+{
+"fp": "9c4560a23c6e1ca4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]EMEC stands for Examination Malpractice and Ethics Committee.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Examination Malpractice and Ethics Committee"
+},
+{
+"fp": "9ffa8c64613b5c84",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how much did Dr Kabir Mohammed collect from Salma to cover up her EMAL offence?"
+},
+{
+"fp": "9ffa8c64613b5c84",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]He collected one hundred thousand naira.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] One hundred thousand naira"
+},
+{
+"fp": "cbc87ed29c70bbe9",
+"field": "question_text",
+"set": true,
+"new": "In Khadija Abubakar Jalli's The Life Changer, how is Bint's Social Studies teacher described?"
+},
+{
+"fp": "cbc87ed29c70bbe9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Khadija Abubakar Jalli's The Life Changer.[br][b]Why the answer is right:[/b][ul][*]Bint's Social Studies teacher, Mallam Salihu, is meddlesome.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Meddlesome"
+},
+{
+"fp": "722ec01edbcf8c4a",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, 'The Gandhi Test' shows how"
+},
+{
+"fp": "722ec01edbcf8c4a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]The Gandhi test shows how to make a morally right decision.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A person can make morally right decisions"
+},
+{
+"fp": "64b8e6bd5f6cc266",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, Bobo proved Mr Bello's advice on infatuation right when he"
+},
+{
+"fp": "64b8e6bd5f6cc266",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]Bobo left for Ireland without a word to Aliya.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Eventually left for Ireland without saying a word to Aliya"
+},
+{
+"fp": "07689ddfea553bac",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, how does the writer point out religious intolerance?"
+},
+{
+"fp": "07689ddfea553bac",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]One of Aliya's classmates condemns her religion.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Using one of Aliya's classmates to condemn her religion"
+},
+{
+"fp": "3d3c4a729e373db6",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, who is quick to anger and does not hide it?"
+},
+{
+"fp": "3d3c4a729e373db6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]Mrs Bello, Aliya's mother, is quick to anger.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Mrs Bello"
+},
+{
+"fp": "1e6443aa3d64c19a",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, Aliya's wish to study medicine"
+},
+{
+"fp": "1e6443aa3d64c19a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]Her wish shows her love for humanity.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Indicates her affection for humanity"
+},
+{
+"fp": "7748b8c1cca3b43e",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, Mr Bello's best advice to Aliya on dating is that"
+},
+{
+"fp": "7748b8c1cca3b43e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]She should wait for the right time.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] She should wait for the right time"
+},
+{
+"fp": "0a5d45a8772c8612",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, the stereotyping in the book centres on"
+},
+{
+"fp": "0a5d45a8772c8612",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]The stereotyping is about religious intolerance.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Religious intolerance"
+},
+{
+"fp": "bbd4ca13cc6a821d",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, the novel places emphasis on the"
+},
+{
+"fp": "bbd4ca13cc6a821d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]The novel stresses bridging the communication gap between parents and children.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Relevance of bridging the communication gap between children and their parents"
+},
+{
+"fp": "50da448d4517428e",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, Aliya was advised to ignore popular opinion"
+},
+{
+"fp": "50da448d4517428e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]She should ignore popular opinion when it comes to her self-esteem.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] When it comes to her self esteem"
+},
+{
+"fp": "5a8982be931a4361",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, we learn that"
+},
+{
+"fp": "5a8982be931a4361",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]Beauty without character is nothing.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Beauty without character is nothing"
+},
+{
+"fp": "80cfe497434dae7f",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, Aliya's sixteenth birthday is special because of"
+},
+{
+"fp": "80cfe497434dae7f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]Her father's sixteen-page letter about her life so far makes it special.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Of her father's sixteen-page letter detailing her life journey thus far"
+},
+{
+"fp": "b62b89290c098755",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, on sex education, Aliya's father advises that"
+},
+{
+"fp": "b62b89290c098755",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]She should mind her friends and the media's influence on sex.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] She should be mindful of her company of friends and the media's influence on sexual affairs"
+},
+{
+"fp": "0795d8d622ecfaf1",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, which of the following is the novel's main subject of concern?"
+},
+{
+"fp": "0795d8d622ecfaf1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]The novel is about socialization: how a girl is raised and taught values.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Socialization"
+},
+{
+"fp": "6bebcef696a9d8ae",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, a child's choice of career is a matter of"
+},
+{
+"fp": "6bebcef696a9d8ae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]A career should follow passion.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Passion"
+},
+{
+"fp": "53b8aba2df12bc7f",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, the novelist notes that people who stereotype others should be"
+},
+{
+"fp": "53b8aba2df12bc7f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]They should be corrected of their bad thinking.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Corrected of their bad thinking"
+},
+{
+"fp": "1e7b0b9741d7bfb5",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, all in all, Aliya has"
+},
+{
+"fp": "1e7b0b9741d7bfb5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]She must pass her father's lessons on to her own children, like the hunter's story.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The responsibility to pass on the lessons of her father to her own children"
+},
+{
+"fp": "b88b72eb63bc757e",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, who almost fainted on hearing that students were caught having sex on the school's basketball court at night?"
+},
+{
+"fp": "b88b72eb63bc757e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]Mr Bello almost fainted.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Mr Bello"
+},
+{
+"fp": "9298f911d96c18a3",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, Aliya is fondly called"
+},
+{
+"fp": "9298f911d96c18a3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]Aliya is fondly called 'First Lady'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] First lady"
+},
+{
+"fp": "20f0bc86193aa00f",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, what does KOTL mean?"
+},
+{
+"fp": "20f0bc86193aa00f",
+"field": "option_c",
+"set": true,
+"new": "Kiss on the leg"
+},
+{
+"fp": "20f0bc86193aa00f",
+"field": "option_d",
+"set": true,
+"new": "Kiss on the lap"
+},
+{
+"fp": "20f0bc86193aa00f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]KOTL means 'kiss on the lips'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Kiss on the lips"
+},
+{
+"fp": "795f8333a7846951",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, how old is Aliya?"
+},
+{
+"fp": "795f8333a7846951",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]Aliya is sixteen.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] 16"
+},
+{
+"fp": "8fa281be9e221e4e",
+"field": "question_text",
+"set": true,
+"new": "In Bolaji Abdullahi's Sweet Sixteen, what is Mr Bello's profession?"
+},
+{
+"fp": "8fa281be9e221e4e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Bolaji Abdullahi's Sweet Sixteen.[br][b]Why the answer is right:[/b][ul][*]Mr Bello is a journalist.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Journalist"
+},
+{
+"fp": "0b4209f76271ed3f",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was the usual ritual at Stardom's morning assembly on Tuesdays and Thursdays?"
+},
+{
+"fp": "0b4209f76271ed3f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]On those days the second stanza of the national anthem was sung.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The second stanza of the national anthem"
+},
+{
+"fp": "9d5014c4412f4a57",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, how much was the boarding fee per session at Stardom before it was reduced?"
+},
+{
+"fp": "9d5014c4412f4a57",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The fee was two hundred and fifty thousand naira before it was reduced.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Two hundred and fifty thousand naira"
+},
+{
+"fp": "c5104fac27cc86a2",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, who told the Chemistry teacher to end the assembly after Mr Bepo burst into tears?"
+},
+{
+"fp": "c5104fac27cc86a2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The Vice Principal gave the instruction.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The Vice Principal"
+},
+{
+"fp": "a59a6a5cb0ce6f29",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did the Vice Principal contact the MD after Mr Bepo's crying incident?"
+},
+{
+"fp": "a59a6a5cb0ce6f29",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Parents were calling with concerns.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Because parents were calling with concerns"
+},
+{
+"fp": "d989c397a5a78f4b",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why was the principal nicknamed 'The Lekki Headmaster'?"
+},
+{
+"fp": "d989c397a5a78f4b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He humorously imitated characters from the TV series The Village Headmaster.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He humorously imitated characters from the Village Headmaster"
+},
+{
+"fp": "55c347467922b636",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which teachers were reprimanded because two of their candidates had D grades?"
+},
+{
+"fp": "55c347467922b636",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Mr Obong Ukake and Miss Taye Kareem were reprimanded.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Mr. Obong Ukake and Miss Taye Kareem"
+},
+{
+"fp": "95b3097e895aae0c",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which member of staff is also a pastor?"
+},
+{
+"fp": "95b3097e895aae0c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Mr Ope Wande is also a pastor.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Mr. Ope Wande"
+},
+{
+"fp": "20eef01bcb8f88c2",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what reward was given to teachers whose students scored distinctions?"
+},
+{
+"fp": "20eef01bcb8f88c2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]They received ₦30,000 each.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] ₦30,000 each"
+},
+{
+"fp": "f96bf0adcac4920b",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did the MD send the principal home after the crying incident?"
+},
+{
+"fp": "f96bf0adcac4920b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]She wanted to protect the school's reputation.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To protect the school’s reputation"
+},
+{
+"fp": "4374e76227c45119",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, who went home with the principal on the day of the crying incident?"
+},
+{
+"fp": "4374e76227c45119",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The guidance counsellor accompanied him.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The guidance counsellor"
+},
+{
+"fp": "b29006bde4c01267",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was the student Ikenna Egbu's speech about?"
+},
+{
+"fp": "b29006bde4c01267",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Ikenna spoke about a recent excursion to Jos.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A recent excursion to Jos"
+},
+{
+"fp": "c3f930434e666f16",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why is Mr Bepo reluctant to relocate to the United Kingdom?"
+},
+{
+"fp": "c3f930434e666f16",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He does not want to leave his students.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He does not want to leave his students"
+},
+{
+"fp": "148c0f8bdbbcf924",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what trait earned Mr Bepo the nickname 'The Lekki Headmaster'?"
+},
+{
+"fp": "148c0f8bdbbcf924",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]His ability to settle conflicts amicably earned him the name.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] His ability to resolve conflicts amicably"
+},
+{
+"fp": "6b843b23bb3a2498",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, who coined the nickname 'The Lekki Headmaster'?"
+},
+{
+"fp": "6b843b23bb3a2498",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Mr Audu coined it.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Mr. Audu"
+},
+{
+"fp": "cbd974d481adfe19",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, how much does Seri earn monthly as a nurse in the United Kingdom?"
+},
+{
+"fp": "cbd974d481adfe19",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Seri earns £10,000 a month, according to the novel.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] £10,000"
+},
+{
+"fp": "4c8f0bc6549715fb",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was Mr Bepo's monthly salary at Stardom Schools?"
+},
+{
+"fp": "4c8f0bc6549715fb",
+"field": "option_a",
+"set": true,
+"new": "₦400,000"
+},
+{
+"fp": "4c8f0bc6549715fb",
+"field": "option_b",
+"set": true,
+"new": "₦200,000"
+},
+{
+"fp": "4c8f0bc6549715fb",
+"field": "option_c",
+"set": true,
+"new": "₦600,000"
+},
+{
+"fp": "4c8f0bc6549715fb",
+"field": "option_d",
+"set": true,
+"new": "₦1,000,000"
+},
+{
+"fp": "4c8f0bc6549715fb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He earned ₦400,000 a month.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] ₦400,000"
+},
+{
+"fp": "d5da1ec89df322ce",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why do Mr Bepo's colleagues find his reluctance to relocate amusing?"
+},
+{
+"fp": "d5da1ec89df322ce",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]They think he should jump at the chance to earn more abroad.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] They believe he should jump at the opportunity to earn more abroad"
+},
+{
+"fp": "c9e20e3588745470",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did the Fruitful Future school fail?"
+},
+{
+"fp": "c9e20e3588745470",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Its location lacked basic infrastructure.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The location lacked basic infrastructure"
+},
+{
+"fp": "3abd7e56e0d78c9a",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what makes Mr Bepo cautious about going into commercial transport?"
+},
+{
+"fp": "3abd7e56e0d78c9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He distrusts commercial drivers.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Untrustworthy commercial drivers"
+},
+{
+"fp": "661320ff593ae956",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what does the term 'roforofos', used by Mr Audu when talking about Mr Bepo, most likely refer to?"
+},
+{
+"fp": "661320ff593ae956",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Roforofo refers to petty quarrels and conflicts.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Petty disagreements and conflicts"
+},
+{
+"fp": "55e135173e490da7",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what does Mr Bepo's reluctance to relocate reveal about his values?"
+},
+{
+"fp": "55e135173e490da7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He puts his students and working relationships first.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He prioritises his students and professional relationships"
+},
+{
+"fp": "218c85968264f99d",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, according to Bepo, why is the hourly payment system beneficial?"
+},
+{
+"fp": "218c85968264f99d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]It lets employees change jobs easily.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] It enables employees to change jobs easily"
+},
+{
+"fp": "48de0598f62d3b32",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what is the approximate yearly migration rate of Nigerian doctors?"
+},
+{
+"fp": "48de0598f62d3b32",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]About 1,000 out of 3,000 doctors leave each year.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] 1,000 out of 3,000"
+},
+{
+"fp": "c14bc0daebd15519",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what unethical act did Mr Nku commit before relocating abroad?"
+},
+{
+"fp": "c14bc0daebd15519",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He borrowed ₦2 million from the school's cooperative and left.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He borrowed N2 million from the school’s cooperative"
+},
+{
+"fp": "71f357db99e357b1",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did one of the school drivers try to sell the school bus?"
+},
+{
+"fp": "71f357db99e357b1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He wanted to pay his son's school fees abroad.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To pay his son’s tuition fees abroad"
+},
+{
+"fp": "92bba22279208ada",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why do most Nigerians prefer relocating to the UK?"
+},
+{
+"fp": "92bba22279208ada",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Their children get free education and healthcare.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Free education and healthcare for their children"
+},
+{
+"fp": "0b2fc6e67b35d038",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what proverb does Bepo recall from his Idoma co-tenant?"
+},
+{
+"fp": "0b2fc6e67b35d038",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]'The sugarcane and the bitter leaf get different tastes from the same rain.'[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] “The sugarcane and the bitter leaf get different tastes from the same rain.”"
+},
+{
+"fp": "162590a1910ab36d",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what lesson does Hope's story about relocating to the UK teach?"
+},
+{
+"fp": "162590a1910ab36d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Financial independence is critical when relocating.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Financial independence is critical when relocating"
+},
+{
+"fp": "a401fe41d51c6a61",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, how much did Sola and her husband borrow to fund their relocation?"
+},
+{
+"fp": "a401fe41d51c6a61",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]They borrowed ₦4 million.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] N4 million"
+},
+{
+"fp": "97d9624f2b6ee909",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, where does Bepo live?"
+},
+{
+"fp": "97d9624f2b6ee909",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo lives at Adeniyi Jones, Ikeja, Lagos.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Adeniyi Jones, Ikeja, Lagos"
+},
+{
+"fp": "3ec9e27c795e6ac0",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why does Mr Ignatius want to relocate with his family?"
+},
+{
+"fp": "3ec9e27c795e6ac0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He wants a better future for his children.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To secure a better future for his children"
+},
+{
+"fp": "67b0c1e0fcad5110",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what skills did Mrs Ignatius start learning to support her family abroad?"
+},
+{
+"fp": "67b0c1e0fcad5110",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]She learnt tailoring and hairdressing.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Tailoring and hairdressing"
+},
+{
+"fp": "d93c6cb673792e35",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what disrupted the Ignatius family's relocation plans?"
+},
+{
+"fp": "d93c6cb673792e35",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]A DNA test showed that Mr Ignatius was not Favour's biological father.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A DNA test revealed Mr Ignatius was not Favour's biological father"
+},
+{
+"fp": "edd3ea9a4b529fe7",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why was Mr Ayesoro moved from his teaching role?"
+},
+{
+"fp": "edd3ea9a4b529fe7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]A student kept having nightmares about him.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A student had recurring nightmares about him"
+},
+{
+"fp": "032137a39f093319",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what nickname did students give Mr Ayesoro because of his tribal marks?"
+},
+{
+"fp": "032137a39f093319",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]They called him Mr Owala.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Mr Owala"
+},
+{
+"fp": "7a11709e5ec1be2d",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did the school transfer Mr Ayesoro to Stardom Hub?"
+},
+{
+"fp": "7a11709e5ec1be2d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The school wanted to keep Mrs Ladele's children.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To retain Mrs Ladele’s children in the school"
+},
+{
+"fp": "436a8b0e267d8657",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what does the MD discover about the land Stardom bought two years ago?"
+},
+{
+"fp": "436a8b0e267d8657",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Teachers and staff are using it as a car park.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Teachers and staff are using it as a car park"
+},
+{
+"fp": "bdf9b8d695fa1b88",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, how are the teachers and staff able to afford cars?"
+},
+{
+"fp": "bdf9b8d695fa1b88",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]They took loans from the school's cooperative society.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] They have taken loans from the school’s cooperative society"
+},
+{
+"fp": "a6c7f5fe9289c812",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, how much money does the board find in the Stardom Cooperative Society's account?"
+},
+{
+"fp": "a6c7f5fe9289c812",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The account holds ₦95 million.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] N95 million"
+},
+{
+"fp": "546540dcc30afc61",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what simile does the Chairman use about the risk of the cooperative funds?"
+},
+{
+"fp": "546540dcc30afc61",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]'It's like hanging a snake in the roof and going to bed.'[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] It’s like hanging a snake in the roof and going to bed"
+},
+{
+"fp": "1c7d5b89130e048d",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what does the board decide about loans from the cooperative?"
+},
+{
+"fp": "1c7d5b89130e048d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Staff loans cannot exceed ₦250,000.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Staff loans cannot exceed N250,000"
+},
+{
+"fp": "b2a01728505477c2",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why do some teachers dread Open Day?"
+},
+{
+"fp": "b2a01728505477c2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Parents often come with complaints.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Parents often come with complaints"
+},
+{
+"fp": "1df1c30ec1dc1a34",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what did Mr Guta demand in the MD's office regarding Mr Fafore?"
+},
+{
+"fp": "1df1c30ec1dc1a34",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He demanded Mr Fafore's immediate dismissal.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The immediate dismissal of Mr Fafore"
+},
+{
+"fp": "c11bab9296014b4e",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why does the school no longer let students copy notes from the class prefect?"
+},
+{
+"fp": "c11bab9296014b4e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]A parent sued the school over the practice.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A parent sued the school for this practice"
+},
+{
+"fp": "a0e2bd0078cc3eab",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why was Mr Guta angry with Mr Fafore?"
+},
+{
+"fp": "a0e2bd0078cc3eab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He found a grammatical error in his son's note.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He found a grammatical error in his son's note"
+},
+{
+"fp": "b5a0c540daa406b4",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what grammar rule caused the disagreement between the MD and the principal?"
+},
+{
+"fp": "b5a0c540daa406b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Subject-verb agreement with phrases like 'as well as'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The subject-verb agreement with phrases like (as well as)"
+},
+{
+"fp": "f2be4e0605c07930",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what did Mr Audu do after the MD felt deflated at wrongly sacking Mr Fafore?"
+},
+{
+"fp": "f2be4e0605c07930",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He cracked a joke to lighten the mood.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He cracked a joke to lighten the mood"
+},
+{
+"fp": "700d3fea03f2657f",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what did the teachers conclude from Mr Fafore's sacking?"
+},
+{
+"fp": "700d3fea03f2657f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]There is no job security in the establishment.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] There is no job security in the establishment"
+},
+{
+"fp": "c0c800ced601726e",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did Bepo leave Beesway Group of Schools?"
+},
+{
+"fp": "c0c800ced601726e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He witnessed an event he considered ungodly: a ritual.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He witnessed an event that he considered ungodly"
+},
+{
+"fp": "1c8f804bee49cdb9",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what grammatical issue did Bepo raise about the name 'Beesway Group of School'?"
+},
+{
+"fp": "1c8f804bee49cdb9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]'Group of School' should be plural: 'Group of Schools'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The use of singular instead of plural in (Group of School)"
+},
+{
+"fp": "c9f7c97a0fdb795d",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did the director of Beesway say the ritual with the cow was necessary?"
+},
+{
+"fp": "c9f7c97a0fdb795d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]It was to pray for his late father, who gave him the land.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To pray for his late father who gave him the land"
+},
+{
+"fp": "5dd8de1f721dc42d",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what led to the closure of the school Bepo started?"
+},
+{
+"fp": "5dd8de1f721dc42d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Poor road conditions in the neighbourhood.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Poor road conditions in the neighbourhood"
+},
+{
+"fp": "0189bcea159e0b22",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what did the form for Head Boy or Head Girl cost in Stardom's school election?"
+},
+{
+"fp": "0189bcea159e0b22",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The form cost ₦50,000.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] N50,000"
+},
+{
+"fp": "077331ef8d88ee02",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what inappropriate remark did Banky make on Speech Day?"
+},
+{
+"fp": "077331ef8d88ee02",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Banky said Tosh was the son of an ex-convict.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Tosh was the son of an ex-convict"
+},
+{
+"fp": "01c4653751620d42",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why was Tosh's father, Chief Ogba, detained for 36 months?"
+},
+{
+"fp": "01c4653751620d42",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He faced trial for alleged misappropriation.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He faced trial for alleged misappropriation"
+},
+{
+"fp": "5beb20e32ded1592",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which waterfall is the highest in West Africa, according to the novel?"
+},
+{
+"fp": "5beb20e32ded1592",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The novel names Owu Waterfalls as the highest in West Africa.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Owu Waterfalls"
+},
+{
+"fp": "d7384175e1617656",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what is the main reason Mr Bepo organises excursions?"
+},
+{
+"fp": "d7384175e1617656",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He wants students to know their country well before they go abroad.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To give them a good grasp of their country before they all go abroad"
+},
+{
+"fp": "78a9258e41e34199",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which festivals have the students attended? i. Calabar Carnival ii. Osun Osogbo Festival iii. Argungu Festival iv. Abuja Carnival"
+},
+{
+"fp": "78a9258e41e34199",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]They attended the Calabar Carnival, Osun Osogbo and Argungu festivals (i, ii and iii).[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] I, ii, iii only"
+},
+{
+"fp": "13506d4c0aa7e7b8",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, how did Mr Bepo inspire students after visits to areas like Mushin and Ajegunle?"
+},
+{
+"fp": "13506d4c0aa7e7b8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He told stories of successful people who rose from the slums.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] By sharing stories of successful individuals who rose from slums"
+},
+{
+"fp": "b00e46c355ae1960",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, where does the name 'Badagry' come from, according to the novel?"
+},
+{
+"fp": "b00e46c355ae1960",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]It comes from 'Agbadarigi'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] It was derived from Agbadarigi"
+},
+{
+"fp": "4914ee7c793c9851",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what does Mr Bepo mean by 'new slavery'?"
+},
+{
+"fp": "4914ee7c793c9851",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Africans now move abroad willingly to work for others.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Africans willingly move abroad for better opportunities"
+},
+{
+"fp": "bcedf43efd5a1e84",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why was Mr Bepo moved at the Black Heritage Museum?"
+},
+{
+"fp": "bcedf43efd5a1e84",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He felt for the suffering of slaves in the past.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He empathised with the suffering of slaves in the past"
+},
+{
+"fp": "aa51417366581d72",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what does 'japa' mean in the novel?"
+},
+{
+"fp": "aa51417366581d72",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Japa means travelling abroad in search of better opportunities.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To travel abroad in search of better opportunities"
+},
+{
+"fp": "62a1ed811f90b497",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why was Mr Bepo at first reluctant to renew his passport?"
+},
+{
+"fp": "62a1ed811f90b497",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He did not plan to travel abroad soon.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He did not plan to travel abroad anytime soon"
+},
+{
+"fp": "8e8bc297a66716e7",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was the official fee for a 10-year, 64-page passport?"
+},
+{
+"fp": "8e8bc297a66716e7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The novel gives the official fee as ₦70,000.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] N70,000"
+},
+{
+"fp": "ddc3906d940e97d2",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did Bepo choose Ibadan for his passport renewal?"
+},
+{
+"fp": "ddc3906d940e97d2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He was told the process would be easier there.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He was advised that the process would be easier there"
+},
+{
+"fp": "8b516120dbf72dce",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what can be inferred about Tai's role in the passport renewal?"
+},
+{
+"fp": "8b516120dbf72dce",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Tai is a middleman exploiting applicants.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He is a middleman exploiting applicants"
+},
+{
+"fp": "45223ba98a0d5226",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what does 'in cahoots' mean in the context of Tai and the immigration staff?"
+},
+{
+"fp": "45223ba98a0d5226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]In cahoots means secretly working together.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Secretly collaborating with"
+},
+{
+"fp": "2b9beee36b1ca7b4",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why does Mr Bepo delay his flight to the UK?"
+},
+{
+"fp": "2b9beee36b1ca7b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He has to attend a farewell celebration.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He is required to attend a farewell celebration"
+},
+{
+"fp": "496e5716757fccf1",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what Yoruba adage does Mr Bepo recall after the debate at his farewell?"
+},
+{
+"fp": "496e5716757fccf1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]'Even if the master carver retires, his carvings remain.'[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Even if the master carver retires, his carvings remain"
+},
+{
+"fp": "f9141f361dcd179e",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why does Mr Bepo cry 'Noooo!' during the drama club performance?"
+},
+{
+"fp": "f9141f361dcd179e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The play brings back memories of the slave museum.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He is overwhelmed by memories of the Heritage Slave Museum"
+},
+{
+"fp": "042383b8d9160081",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what farewell gift was presented to Mr Bepo?"
+},
+{
+"fp": "042383b8d9160081",
+"field": "option_c",
+"set": true,
+"new": "A cheque for USD 10,000"
+},
+{
+"fp": "042383b8d9160081",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He was given a cheque for 10,000 US dollars.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A cheque for USD 10,000"
+},
+{
+"fp": "f43104d388d3a740",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, at what time is Mr Bepo's flight to the UK scheduled?"
+},
+{
+"fp": "f43104d388d3a740",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]His flight is at 10:00 pm.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] 10:00 pm"
+},
+{
+"fp": "05b0f38809f89a64",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, who offers to drive Mr Bepo to the airport?"
+},
+{
+"fp": "05b0f38809f89a64",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Mr Ogunwale offers to drive him.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Mr Ogunwale"
+},
+{
+"fp": "1dbfc4f568af9362",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what did Mr Bepo's wife insist he should pack for the UK?"
+},
+{
+"fp": "1dbfc4f568af9362",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Locust beans, egusi, ground crayfish and dried snail.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Locust beans, egusi, ground crayfish and dry snail"
+},
+{
+"fp": "a8808a7060347e20",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what is the main setting of the novel?"
+},
+{
+"fp": "a8808a7060347e20",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Most of the story takes place at Stardom Schools.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Stardom Schools"
+},
+{
+"fp": "3f70fff1f23bb1f3",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, who is the protagonist?"
+},
+{
+"fp": "3f70fff1f23bb1f3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Mr Adewale Adebepo (Bepo) is the protagonist.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Mr Adewale Adebepo"
+},
+{
+"fp": "9d3879dd1980ca41",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what is Mr Bepo's profession?"
+},
+{
+"fp": "9d3879dd1980ca41",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo is a principal.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A principal"
+},
+{
+"fp": "c81272d0f860d1b2",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what is the main challenge Mr Bepo faces?"
+},
+{
+"fp": "c81272d0f860d1b2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He must balance his career against the pressure to migrate.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Balancing his career with pressure to migrate"
+},
+{
+"fp": "4fd891242e466ea7",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which theme is mainly explored?"
+},
+{
+"fp": "4fd891242e466ea7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Migration and identity.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Migration and identity"
+},
+{
+"fp": "fe351ebd86207627",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which teacher is known for witty remarks?"
+},
+{
+"fp": "fe351ebd86207627",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Mr Audu is known for his wit.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Mr Audu"
+},
+{
+"fp": "eaa4e5f51245250a",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which two students have a rivalry dating back to JSS 3?"
+},
+{
+"fp": "eaa4e5f51245250a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Banky and Tosh.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Banky and Tosh"
+},
+{
+"fp": "ec361311dccf9de0",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, under what term does the novel explore the effects of migration?"
+},
+{
+"fp": "ec361311dccf9de0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The 'Japa syndrome'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Japa Syndrome"
+},
+{
+"fp": "0971364d57b8dd0c",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what led to the conflict during the prefect election speech?"
+},
+{
+"fp": "0971364d57b8dd0c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Banky insulted Tosh's father.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Banky insulted Tosh's father"
+},
+{
+"fp": "e2ad7ae707fc3e48",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what project was the Invention Club working on?"
+},
+{
+"fp": "e2ad7ae707fc3e48",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]A phone-making project.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A phone-making project"
+},
+{
+"fp": "ebf0d46c602f9e6e",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which historical places did the students visit in Badagry?"
+},
+{
+"fp": "ebf0d46c602f9e6e",
+"field": "option_a",
+"set": true,
+"new": "The First Storey Building only"
+},
+{
+"fp": "ebf0d46c602f9e6e",
+"field": "option_d",
+"set": true,
+"new": "The First Storey Building, the slave market and the Point of No Return"
+},
+{
+"fp": "ebf0d46c602f9e6e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]They visited the First Storey Building, the slave market and the Point of No Return.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The First Storey Building, the slave market and the Point of No Return"
+},
+{
+"fp": "d4310d0ce716381e",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which tourist attraction in Bauchi did the students visit?"
+},
+{
+"fp": "d4310d0ce716381e",
+"field": "option_d",
+"set": true,
+"new": "Yankari Game Reserve"
+},
+{
+"fp": "d4310d0ce716381e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]They visited Yankari Game Reserve.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Yankari Game Reserve"
+},
+{
+"fp": "4c96e5134727e6e6",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was Bepo's main problem during his NIN validation?"
+},
+{
+"fp": "4c96e5134727e6e6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Poor network.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Poor networks"
+},
+{
+"fp": "d5fe4b25b882a387",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which performance at the send-off made Bepo deeply emotional?"
+},
+{
+"fp": "d5fe4b25b882a387",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The canoe dance.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The Canoe dance"
+},
+{
+"fp": "31357cbc4aba645c",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, in what year were the Ikogosi Warm Springs discovered, according to the novel?"
+},
+{
+"fp": "31357cbc4aba645c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The novel gives 1852.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] 1852"
+},
+{
+"fp": "af541fc073ee7bd6",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what lesson does the novel teach about migration?"
+},
+{
+"fp": "af541fc073ee7bd6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Migration brings mixed blessings and challenges.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Migration brings mixed blessings and challenges"
+},
+{
+"fp": "01a78b1288b7039e",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was Bepo's relationship with Mrs Ibidun Gloss?"
+},
+{
+"fp": "01a78b1288b7039e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]She was his supervisor: the MD of Stardom.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] She was his supervisor"
+},
+{
+"fp": "a08550938a88ad95",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what caused Mr Bepo's emotional breakdown at the school assembly?"
+},
+{
+"fp": "a08550938a88ad95",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]His coming relocation to the UK.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] His upcoming relocation to the UK"
+},
+{
+"fp": "1d4c7e9d6ae31b89",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what is the boarding fee per session at Stardom Schools after the reduction?"
+},
+{
+"fp": "1d4c7e9d6ae31b89",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The reduced fee is ₦165,000.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] ₦165,000"
+},
+{
+"fp": "d96ce921d73df8b1",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why was the boarding fee reduced?"
+},
+{
+"fp": "d96ce921d73df8b1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]To reduce lateness: more students would board.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To reduce student lateness"
+},
+{
+"fp": "10679494afbd59b1",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the central theme of the novel is"
+},
+{
+"fp": "10679494afbd59b1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The challenges of migration and identity.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The challenges of migration and identity"
+},
+{
+"fp": "88f8838ae350065f",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, how does the novel portray 'japa'?"
+},
+{
+"fp": "88f8838ae350065f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]As a personal and moral dilemma.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] As a personal and moral dilemma"
+},
+{
+"fp": "5ff9b114541758c9",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what is the central physical setting?"
+},
+{
+"fp": "5ff9b114541758c9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Stardom Schools, Lagos.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Stardom Schools, Lagos"
+},
+{
+"fp": "7c1b2f95c05284b2",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which setting is a point of psychological conflict for Bepo?"
+},
+{
+"fp": "7c1b2f95c05284b2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The Black Heritage Museum in Badagry.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Black Heritage Museum, Badagry"
+},
+{
+"fp": "751783c729350556",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which narrative technique is commonly used?"
+},
+{
+"fp": "751783c729350556",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Flashback: Bepo's past is recalled.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Flashback"
+},
+{
+"fp": "1f6faf5121c27c3b",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was Mr Bepo's long-term goal before he considered migrating?"
+},
+{
+"fp": "1f6faf5121c27c3b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]To start his own school.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Starting his own school"
+},
+{
+"fp": "8fd28f64708f3deb",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what does Chief Ogba demand after his son Tosh is publicly insulted?"
+},
+{
+"fp": "8fd28f64708f3deb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]A formal apology, published in the school magazine.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A formal apology and publication in the school magazine"
+},
+{
+"fp": "03de4abb3ccc02ea",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, how does the novel use irony to criticise migration?"
+},
+{
+"fp": "03de4abb3ccc02ea",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]It contrasts the excitement of moving abroad with the struggles people face there.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] It contrasts the excitement of moving abroad with the struggles people face when they get there"
+},
+{
+"fp": "9ea03219c03f3c4f",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why does the MD call an emergency meeting after seeing the cars on the school's land?"
+},
+{
+"fp": "9ea03219c03f3c4f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]She is worried that the teachers are becoming financially independent.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] She is concerned about the teachers becoming financially independent"
+},
+{
+"fp": "c9446f002890c19c",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, who makes up the board of Stardom Schools?"
+},
+{
+"fp": "c9446f002890c19c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The MD's family members.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The MD's family members"
+},
+{
+"fp": "8d90eca357f64785",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what did Bepo do before meeting the director of Beesway the morning after he saw the ritual?"
+},
+{
+"fp": "8d90eca357f64785",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He moved his belongings out of the school.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He moved his belongings out of the school"
+},
+{
+"fp": "31c20b45f5766002",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, how did Mr Fafore make sure he came to school early although he lives far away?"
+},
+{
+"fp": "31c20b45f5766002",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He woke up very early.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He woke up very early"
+},
+{
+"fp": "cc4544e8d9d6cc35",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which of the following is NOT one of Bepo's ideas about teaching?"
+},
+{
+"fp": "cc4544e8d9d6cc35",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo does not believe in a strict, authoritarian approach.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Teachers should maintain a strict authoritarian approach"
+},
+{
+"fp": "dd6f33e79988289d",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did Bepo choose to renew his passport in Ibadan?"
+},
+{
+"fp": "dd6f33e79988289d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]To avoid the long queues in Lagos.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He wanted to avoid the long queues in Lagos"
+},
+{
+"fp": "5fc37d81e16276e2",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did Stardom stop the usual democratic election of prefects?"
+},
+{
+"fp": "5fc37d81e16276e2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Some students were campaigning negatively.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Some students were engaging in negative campaigning"
+},
+{
+"fp": "1061d6c89b0fafd8",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did Bepo spend the electricity money he had collected from his tenants?"
+},
+{
+"fp": "1061d6c89b0fafd8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He was out of a job and had no savings.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He was out of a job and had no savings"
+},
+{
+"fp": "e6f5c0b17b2bb47e",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which of these is NOT a hairstyle Mrs Ignatius learnt before migrating?"
+},
+{
+"fp": "e6f5c0b17b2bb47e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Agbadarigi is the old name of Badagry, not a hairstyle.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Agbadarigi"
+},
+{
+"fp": "a4f35fc01f6f77ac",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what did Iya Matthew pour on Bepo's head after he spent the electricity money?"
+},
+{
+"fp": "a4f35fc01f6f77ac",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]She poured a bowl of elubo (yam flour) on his head.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A bowl of elubo"
+},
+{
+"fp": "443a49afef5a03b4",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was the topic of the debate at Bepo's send-off?"
+},
+{
+"fp": "443a49afef5a03b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]'The arts have contributed more to national development than the sciences.'[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The arts have contributed more to national development than the science"
+},
+{
+"fp": "91967da713e445b4",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what eventually happened to Mr Ogo?"
+},
+{
+"fp": "91967da713e445b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He was arrested for murder.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He was arrested for murder"
+},
+{
+"fp": "0287ae791f2e9502",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, in what year was the Gurara Waterfall discovered, according to the novel?"
+},
+{
+"fp": "0287ae791f2e9502",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The novel gives 1745.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] 1745"
+},
+{
+"fp": "250175e8ded25381",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, who built the first storey building in Nigeria, according to the novel?"
+},
+{
+"fp": "250175e8ded25381",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Henry Townsend built it.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Henry Townsend"
+},
+{
+"fp": "0e97c053947180c0",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what does Bepo mean by 'new slavery'?"
+},
+{
+"fp": "0e97c053947180c0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Voluntary migration to join foreign workforces.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The voluntary migration to foreign countries to join their workforce"
+},
+{
+"fp": "6a7aa567f101ebfa",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which passport office does Bepo plan to visit?"
+},
+{
+"fp": "6a7aa567f101ebfa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The Agodi-Gate Passport Office in Ibadan.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Agodi-Gate Passport Office"
+},
+{
+"fp": "494164f7e5b5e074",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was written on the banner at Bepo's send-off?"
+},
+{
+"fp": "494164f7e5b5e074",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]'For He Gave Stardom His Very Best'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] For He Gave Stardom His Very Best"
+},
+{
+"fp": "245b12488be7354c",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what position did Bepo apply for when he first came to Stardom?"
+},
+{
+"fp": "245b12488be7354c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He applied to be an English teacher.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] English Teacher"
+},
+{
+"fp": "9c8d015ce127bc86",
+"field": "question_text",
+"set": true,
+"new": "Choose the word with the same vowel sound as the underlined letter. cacoph[u]o[/u]ny"
+},
+{
+"fp": "9c8d015ce127bc86",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The second o in cacophony is unstressed: /kəˈkɒfəni/, so it is the weak vowel /ə/.[br][b]Why the answer is right:[/b][ul][*]The second vowel of scissors /ˈsɪzəz/ is also /ə/.[/ul][b]Why the others are wrong:[/b][ul][*]Sole and comb have /əʊ/; sun has /ʌ/.[/ul][b]Answer:[/b] Scissors"
+},
+{
+"fp": "c85fdfe3fafb7911",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Where does an aircraft stop after landing?[br][b]Why the answer is right:[/b][ul][*]It comes to a stop on the tarmac: the paved area of the airport.[/ul][b]Why the others are wrong:[/b][ul][*]Planes do not stop on a park or a field.[*]The runway is for take-off and landing, not for parking.[/ul][b]Answer:[/b] Tarmac"
+},
+{
+"fp": "af3e7a4291e0d3f8",
+"field": "question_text",
+"set": true,
+"new": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the appropriate answer. His reign was noted for PEACE."
+},
+{
+"fp": "af3e7a4291e0d3f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Emphatic stress corrects the word the question got wrong.[br][b]Why the answer is right:[/b][ul][*]Stressing PEACE answers 'Was his reign noted for wealth?'[/ul][b]Why the others are wrong:[/b][ul][*]The other questions ask about the person, the house or the verb.[/ul][b]Answer:[/b] Was his reign noted for wealth?"
 }
 ]
