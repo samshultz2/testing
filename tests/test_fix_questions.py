@@ -253,3 +253,21 @@ def test_export_questions_with_no_explanation(app):
         for x in (s, s2):
             MockJAMBQuestion.query.filter_by(subject_id=x.id).delete(); db.session.delete(x)
         db.session.commit()
+
+
+def test_recent_reports_lists_and_reopens(app, chem, capsys):
+    """scripts/recent_reports.py: where a report went, and putting it back."""
+    from datetime import datetime
+    from models import QuestionReport
+    from scripts import recent_reports as rr
+    _sid, (q1, _q2) = chem
+    with app.app_context():
+        r = QuestionReport(question_id=q1, reason='typo', status='dismissed',
+                           created_at=datetime(2026, 1, 1), resolved_at=datetime(2026, 1, 2))
+        db.session.add(r); db.session.commit()
+        rr.show(5, None)
+        out = capsys.readouterr().out
+        assert ('report %-6d' % r.id) in out and 'dismissed' in out
+        assert rr.reopen(r.id) and db.session.get(QuestionReport, r.id).status == 'open'
+        assert db.session.get(QuestionReport, r.id).resolved_at is None
+        QuestionReport.query.filter_by(question_id=q1).delete(); db.session.commit()
