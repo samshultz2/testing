@@ -66980,5 +66980,1925 @@
 "field": "explanation",
 "set": true,
 "new": "[b]Key idea:[/b] Subsistence means survival.[br][b]Why the answer is right:[/b][ul][*]Subsistence agriculture is farming for self-sufficiency.[/ul][b]Why the others are wrong:[/b][ul][*]Export, intensive and large-scale farming are commercial.[/ul][b]Answer:[/b] Farming for self-sufficiency and survival"
+},
+{
+"fp": "c52e0a9c9685823b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Conservation means protecting and using wisely.[br][b]Why the answer is right:[/b][ul][*]Soil conservation is preserving and managing soil sustainably.[/ul][b]Why the others are wrong:[/b][ul][*]Removing topsoil and intensive farming damage soil; fertilizer alone is not conservation.[/ul][b]Answer:[/b] Soil conservation refers to the preservation and sustainable management of soil resources"
+},
+{
+"fp": "c3e7e712126b17e9",
+"field": "option_c",
+"set": true,
+"new": "Monocots have parallel veins, flower parts in threes and fibrous roots; dicots have net veins, parts in fours or fives and taproots"
+},
+{
+"fp": "c3e7e712126b17e9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Monocots and dicots differ in veins, flower parts and roots.[br][b]Why the answer is right:[/b][ul][*]Monocots: parallel veins, parts in threes, fibrous roots; dicots: net veins, parts in fours or fives, taproots.[/ul][b]Why the others are wrong:[/b][ul][*]Each other option gives only one difference.[/ul][b]Answer:[/b] Monocots have parallel veins, flower parts in threes and fibrous roots; dicots have net veins, parts in fours or fives and taproots"
+},
+{
+"fp": "7814cc775c22532b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ecology studies living things and their surroundings.[br][b]Why the answer is right:[/b][ul][*]Agricultural ecology studies ecological processes in farm systems.[/ul][b]Why the others are wrong:[/b][ul][*]Genetics, climate change and economics are other fields.[/ul][b]Answer:[/b] The study of ecological processes in agricultural systems and their interactions"
+},
+{
+"fp": "6160094e3d874487",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Farmstead planning arranges buildings and facilities.[br][b]Why the answer is right:[/b][ul][*]Its main purpose is to use the available space efficiently.[/ul][b]Why the others are wrong:[/b][ul][*]Yields, livestock and water use benefit, but space is the main aim.[/ul][b]Answer:[/b] Efficient utilization of available space"
+},
+{
+"fp": "8fe648252523c93a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Animal production is rearing livestock.[br][b]Why the answer is right:[/b][ul][*]It is the management and care of livestock for various purposes.[/ul][b]Why the others are wrong:[/b][ul][*]Breeding and products are parts of it; growing feed is crop production.[/ul][b]Answer:[/b] The management and care of livestock for various purposes"
+},
+{
+"fp": "923ddc08859a237e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pollination moves pollen.[br][b]Why the answer is right:[/b][ul][*]It is the transfer of pollen from anther to stigma.[/ul][b]Why the others are wrong:[/b][ul][*]Seed dispersal, seed formation and flowering are other stages.[/ul][b]Answer:[/b] The transfer of pollen from the anther to the stigma of a flower"
+},
+{
+"fp": "a731d417fd185ea1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Commercial farming is for sale.[br][b]Why the answer is right:[/b][ul][*]It is large-scale, market-oriented farming for profit.[/ul][b]Why the others are wrong:[/b][ul][*]Self-sufficiency is subsistence; intensive farming can be either.[/ul][b]Answer:[/b] Large-scale farming for profit and market-oriented production"
+},
+{
+"fp": "ed28fa24c01ed2e8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Extension methods spread information.[br][b]Why the answer is right:[/b][ul][*]Farmer field schools teach farmers in groups.[/ul][b]Why the others are wrong:[/b][ul][*]Crop rotation, irrigation and soil testing are farm practices.[/ul][b]Answer:[/b] Farmer field schools"
+},
+{
+"fp": "fda2d6bf1c28e9af",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Branches of agriculture deal with farming itself.[br][b]Why the answer is right:[/b][ul][*]Agronomy and horticulture are branches of agriculture.[/ul][b]Why the others are wrong:[/b][ul][*]Economics, maths, biology, chemistry, botany and zoology are separate sciences.[/ul][b]Answer:[/b] Agronomy and Horticulture"
+},
+{
+"fp": "3beecd158d67a2c5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Extension in agricultural economics links farmers to markets.[br][b]Why the answer is right:[/b][ul][*]Enhancing market access is its main economic goal.[/ul][b]Why the others are wrong:[/b][ul][*]Sustainability, yields and profits follow from it.[/ul][b]Answer:[/b] Enhancing market access for farmers"
+},
+{
+"fp": "850ea79b4995e6c9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A weed is an unwanted plant.[br][b]Why the answer is right:[/b][ul][*]Weeds compete with crops for water, light and nutrients.[/ul][b]Why the others are wrong:[/b][ul][*]Weeds are not beneficial, not planted on purpose, and must be managed.[/ul][b]Answer:[/b] They compete with crops for resources"
+},
+{
+"fp": "3f9fc9a025757bfc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A disadvantage is a problem.[br][b]Why the answer is right:[/b][ul][*]Remote areas often lack extension services.[/ul][b]Why the others are wrong:[/b][ul][*]More knowledge, better relationships and adoption are benefits.[/ul][b]Answer:[/b] Lack of access to extension services in remote areas"
+},
+{
+"fp": "46b45dab91179b04",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Growing several crops spreads risk.[br][b]Why the answer is right:[/b][ul][*]Mixed cropping reduces the risk of total crop failure.[/ul][b]Why the others are wrong:[/b][ul][*]It does not aim at one crop's yield or simple management; rotation is a different system.[/ul][b]Answer:[/b] Reducing the risk of crop failure"
+},
+{
+"fp": "8d5d0558077a0e5d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Freehold is full ownership.[br][b]Why the answer is right:[/b][ul][*]A freeholder owns and controls the land completely.[/ul][b]Why the others are wrong:[/b][ul][*]Tenancy and leasehold are rentals; commonhold is shared.[/ul][b]Answer:[/b] Freehold"
+},
+{
+"fp": "93a4e8891966cb46",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pastures feed grazing animals.[br][b]Why the answer is right:[/b][ul][*]A pasture is for grazing animals on forage.[/ul][b]Why the others are wrong:[/b][ul][*]Shade, cash crops and wildlife are not its main use.[/ul][b]Answer:[/b] Grazing animals for forage"
+},
+{
+"fp": "74682197eaff5e28",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Animals are grouped as herbivores, carnivores or omnivores.[br][b]Why the answer is right:[/b][ul][*]This grouping is by feeding preferences.[/ul][b]Why the others are wrong:[/b][ul][*]Reproduction, geography and size are other groupings.[/ul][b]Answer:[/b] By their feeding preferences"
+},
+{
+"fp": "bcfd38667b0a089a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hortus is Latin for garden.[br][b]Why the answer is right:[/b][ul][*]Horticulture grows fruits, vegetables and ornamentals.[/ul][b]Why the others are wrong:[/b][ul][*]Apiculture is bees, aquaculture fish, and sericulture silkworms.[/ul][b]Answer:[/b] Horticulture"
+},
+{
+"fp": "dfe4d05198c8fcb6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A seed drill sows seeds in rows.[br][b]Why the answer is right:[/b][ul][*]The seed drill is used for planting.[/ul][b]Why the others are wrong:[/b][ul][*]Combines harvest, harrows break clods, and tractors pull.[/ul][b]Answer:[/b] Seed drill"
+},
+{
+"fp": "b4d5265f25e64b6a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A scale of preference lists wants in order.[br][b]Why the answer is right:[/b][ul][*]It ranks choices by preference.[/ul][b]Why the others are wrong:[/b][ul][*]Resources, costs and market demand are not rankings.[/ul][b]Answer:[/b] The ranking of available choices based on personal preference"
+},
+{
+"fp": "14d7469081b71d01",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The digestive system breaks down and absorbs food.[br][b]Why the answer is right:[/b][ul][*]Absorbing nutrients is its main function.[/ul][b]Why the others are wrong:[/b][ul][*]Temperature, oxygen transport and hormones belong to other systems.[/ul][b]Answer:[/b] Absorption of nutrients"
+},
+{
+"fp": "0a5589ca151367c4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Crop improvement aims at better crops.[br][b]Why the answer is right:[/b][ul][*]Its goal is higher yield and quality.[/ul][b]Why the others are wrong:[/b][ul][*]Reducing resistance is the opposite; area and diversity are not the main goal.[/ul][b]Answer:[/b] Enhancing crop yield and quality"
+},
+{
+"fp": "05ce670f2fc09f6d",
+"field": "option_a",
+"set": true,
+"new": "Radio broadcasts, field demonstrations and social media"
+},
+{
+"fp": "05ce670f2fc09f6d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Extension uses many channels.[br][b]Why the answer is right:[/b][ul][*]Radio, field demonstrations and social media are all used.[/ul][b]Why the others are wrong:[/b][ul][*]Each other option is only one channel.[/ul][b]Answer:[/b] Radio broadcasts, field demonstrations and social media"
+},
+{
+"fp": "5d2f17a78a4bb740",
+"field": "option_a",
+"set": true,
+"new": "Neolithic Age (New Stone Age)"
+},
+{
+"fp": "5d2f17a78a4bb740",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Farming began when people settled in the New Stone Age.[br][b]Why the answer is right:[/b][ul][*]Agriculture began in the Neolithic Age.[/ul][b]Why the others are wrong:[/b][ul][*]The Renaissance, Industrial Revolution and Information Age came much later.[/ul][b]Answer:[/b] Neolithic Age (New Stone Age)"
+},
+{
+"fp": "9c9c2fa059163097",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Extension officers teach farmers.[br][b]Why the answer is right:[/b][ul][*]They deliver agricultural education and training.[/ul][b]Why the others are wrong:[/b][ul][*]Finance, marketing and research are done by others.[/ul][b]Answer:[/b] Delivering agricultural education and training to farmers"
+},
+{
+"fp": "794e10090a59f14a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The reproductive system produces young.[br][b]Why the answer is right:[/b][ul][*]Its main function is reproduction.[/ul][b]Why the others are wrong:[/b][ul][*]Digestion and temperature are other systems; milk is only one part of rearing young.[/ul][b]Answer:[/b] Reproduction and propagation of the species"
+},
+{
+"fp": "1d9a15a6dde9dc22",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Demand comes from buyers; supply from sellers.[br][b]Why the answer is right:[/b][ul][*]Demand and supply describe how buyers and sellers interact in markets.[/ul][b]Why the others are wrong:[/b][ul][*]Government control and distribution are other topics.[/ul][b]Answer:[/b] The interaction between buyers and sellers in agricultural markets"
+},
+{
+"fp": "9c13175eab0cbc22",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Genetic engineering changes genes directly.[br][b]Why the answer is right:[/b][ul][*]Its goal is to create GMOs with desirable traits.[/ul][b]Why the others are wrong:[/b][ul][*]Traditional breeding and old practices are not genetic engineering.[/ul][b]Answer:[/b] Creating genetically modified organisms (GMOs) with desirable traits"
+},
+{
+"fp": "2812b7d61c9f1820",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Farm animals are grouped by use.[br][b]Why the answer is right:[/b][ul][*]Aquatic animals is a habitat group, not a purpose group.[/ul][b]Why the others are wrong:[/b][ul][*]Livestock, poultry and companion animals are the purpose groups.[/ul][b]Answer:[/b] Aquatic animals"
+},
+{
+"fp": "57e4caadfe3b46a0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Engineering means deliberate design.[br][b]Why the answer is right:[/b][ul][*]Deliberately changing genes is genetic engineering.[/ul][b]Why the others are wrong:[/b][ul][*]Mutation is natural, cloning copies, and hybridization crosses.[/ul][b]Answer:[/b] Genetic engineering"
+},
+{
+"fp": "cd437f4021d3bf6c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Agronomy is about field crops and soil.[br][b]Why the answer is right:[/b][ul][*]Its focus is soil and crop management.[/ul][b]Why the others are wrong:[/b][ul][*]Breeding, climate and marketing are other fields.[/ul][b]Answer:[/b] Management of soil and crops"
+},
+{
+"fp": "a105f9643813b46d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Scarcity pushes price up.[br][b]Why the answer is right:[/b][ul][*]When demand exceeds supply, price increases.[/ul][b]Why the others are wrong:[/b][ul][*]Price does not fall or stay the same.[/ul][b]Answer:[/b] The price increases"
+},
+{
+"fp": "dd80664c0086854c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recombinant means recombined.[br][b]Why the answer is right:[/b][ul][*]Recombinant DNA combines genes from different organisms.[/ul][b]Why the others are wrong:[/b][ul][*]Synthesis, PCR copies and fossil DNA are not recombinant.[/ul][b]Answer:[/b] DNA modified to contain genes from different organisms"
+},
+{
+"fp": "ada8eb607ae3cb80",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Transformation adds foreign DNA.[br][b]Why the answer is right:[/b][ul][*]Introducing foreign genes is transformation.[/ul][b]Why the others are wrong:[/b][ul][*]Transcription and translation make RNA and protein; translocation moves chromosome parts.[/ul][b]Answer:[/b] Transformation"
+},
+{
+"fp": "7259e498d2df3482",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Husbandry is raising animals.[br][b]Why the answer is right:[/b][ul][*]Animal husbandry is breeding and managing farm animals.[/ul][b]Why the others are wrong:[/b][ul][*]Pets, wildlife and feed crops are not its focus.[/ul][b]Answer:[/b] Breeding and management of farm animals"
+},
+{
+"fp": "b09e7ad0399dcfa1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Livestock management cares for animals.[br][b]Why the answer is right:[/b][ul][*]Animal health and welfare is a key part.[/ul][b]Why the others are wrong:[/b][ul][*]Irrigation, fertilizer and rotation are crop practices.[/ul][b]Answer:[/b] Animal health and welfare"
+},
+{
+"fp": "f661fe3aa61bec31",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Research finds better ways to farm.[br][b]Why the answer is right:[/b][ul][*]Its objective is higher productivity and sustainability.[/ul][b]Why the others are wrong:[/b][ul][*]New technology and diversity are ways to reach that.[/ul][b]Answer:[/b] Enhancing agricultural productivity and sustainability"
+},
+{
+"fp": "c2a0b328bed56911",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Stores keep produce safe.[br][b]Why the answer is right:[/b][ul][*]Storage facilities store and preserve harvested crops.[/ul][b]Why the others are wrong:[/b][ul][*]Workspaces, animal housing and sheds are other buildings.[/ul][b]Answer:[/b] Storing and preserving harvested crops"
+},
+{
+"fp": "3e2df86702f25f57",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A scale of preference ranks wants.[br][b]Why the answer is right:[/b][ul][*]It helps allocate resources among activities.[/ul][b]Why the others are wrong:[/b][ul][*]It is not for environmental impact, profit alone or urgency.[/ul][b]Answer:[/b] To allocate resources effectively among different activities"
+},
+{
+"fp": "c3bd4dae74a38193",
+"field": "option_a",
+"set": true,
+"new": "Wool, milk and manure (fertilizer)"
+},
+{
+"fp": "c3bd4dae74a38193",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Animals give many products.[br][b]Why the answer is right:[/b][ul][*]Wool, milk and manure all come from farm animals.[/ul][b]Why the others are wrong:[/b][ul][*]Each other option is only one product.[/ul][b]Answer:[/b] Wool, milk and manure (fertilizer)"
+},
+{
+"fp": "79836ef9c977f44c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tractors lift and work implements with hydraulics.[br][b]Why the answer is right:[/b][ul][*]The hydraulic system lifts and powers attached implements.[/ul][b]Why the others are wrong:[/b][ul][*]The engine makes power; transmission drives wheels; steering turns.[/ul][b]Answer:[/b] Hydraulic system"
+},
+{
+"fp": "f60d1174f6d62204",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Machines replace hand labour.[br][b]Why the answer is right:[/b][ul][*]Mechanization reduces labour needs.[/ul][b]Why the others are wrong:[/b][ul][*]Irrigation, diversity and organic farming are not its main aim.[/ul][b]Answer:[/b] Reducing labor requirements in agriculture"
+},
+{
+"fp": "9e4bd29c1055c40c",
+"field": "option_a",
+"set": true,
+"new": "Better access to technology, higher productivity and more skilled farmers"
+},
+{
+"fp": "9e4bd29c1055c40c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Extension has many benefits.[br][b]Why the answer is right:[/b][ul][*]It gives access to technology, higher productivity and better skills.[/ul][b]Why the others are wrong:[/b][ul][*]Each other option is only one benefit.[/ul][b]Answer:[/b] Better access to technology, higher productivity and more skilled farmers"
+},
+{
+"fp": "989eecf0deec4925",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Extension officers advise.[br][b]Why the answer is right:[/b][ul][*]They offer technical advice and help.[/ul][b]Why the others are wrong:[/b][ul][*]They do not fund, sell or regulate.[/ul][b]Answer:[/b] To offer technical advice and assistance to farmers"
+},
+{
+"fp": "aab8e8485f00b98a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Demand and supply affect each other.[br][b]Why the answer is right:[/b][ul][*]They are interdependent.[/ul][b]Why the others are wrong:[/b][ul][*]They are not independent or unrelated.[/ul][b]Answer:[/b] Demand and supply in agriculture are interdependent"
+},
+{
+"fp": "7afa92784fe37461",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Extension trains farmers.[br][b]Why the answer is right:[/b][ul][*]Its purpose is training and advice.[/ul][b]Why the others are wrong:[/b][ul][*]Finance, research and marketing are others' jobs.[/ul][b]Answer:[/b] Offering training and advisory services to farmers"
+},
+{
+"fp": "d5efd19244344674",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mass media need radios, TV or reading.[br][b]Why the answer is right:[/b][ul][*]Many farmers have limited access to them.[/ul][b]Why the others are wrong:[/b][ul][*]Credibility, coverage and input costs are not the main problem.[/ul][b]Answer:[/b] Limited access to information"
+},
+{
+"fp": "3e1728eae0fdf1c4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A pasture is grazing land.[br][b]Why the answer is right:[/b][ul][*]A cattle pasture is an example.[/ul][b]Why the others are wrong:[/b][ul][*]Corn, orange and wheat are crop fields.[/ul][b]Answer:[/b] Cattle pasture"
+},
+{
+"fp": "c9bba9fb6e6b3ee9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soil is minerals, organic matter, water and air.[br][b]Why the answer is right:[/b][ul][*]Rubber is not a soil component.[/ul][b]Why the others are wrong:[/b][ul][*]Organic matter, water and minerals are.[/ul][b]Answer:[/b] Rubber"
+},
+{
+"fp": "f787739cfb2432b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Extension educates farmers.[br][b]Why the answer is right:[/b][ul][*]Its main benefit is better knowledge and skills.[/ul][b]Why the others are wrong:[/b][ul][*]Diversity, yield and markets follow from it.[/ul][b]Answer:[/b] Enhanced knowledge and skills of farmers"
+},
+{
+"fp": "55dc26fb017d6a4f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Processing adds value.[br][b]Why the answer is right:[/b][ul][*]Processing turns raw materials into value-added products.[/ul][b]Why the others are wrong:[/b][ul][*]Housing, packaging and storage are other facilities.[/ul][b]Answer:[/b] To process raw agricultural materials into value-added products"
+},
+{
+"fp": "c36a1008915041e1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Produce rots when it cannot be stored or processed.[br][b]Why the answer is right:[/b][ul][*]Inadequate storage and processing cause wastage at harvest.[/ul][b]Why the others are wrong:[/b][ul][*]Policy, education and transport matter less at harvest.[/ul][b]Answer:[/b] Storage and processing facilities"
+},
+{
+"fp": "3e7b9dc61119f302",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gneiss forms when granite is changed by heat and pressure.[br][b]Why the answer is right:[/b][ul][*]Gneiss is formed from granite.[/ul][b]Why the others are wrong:[/b][ul][*]Slate comes from shale; sandstone gives quartzite.[/ul][b]Answer:[/b] Granite"
+},
+{
+"fp": "ce39faf1443bc3c0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A lease is a rental.[br][b]Why the answer is right:[/b][ul][*]Leased land is allocated on a rental basis.[/ul][b]Why the others are wrong:[/b][ul][*]Purchase, subsidy and gifts are other forms.[/ul][b]Answer:[/b] Allocated on a rental basis"
+},
+{
+"fp": "8c289713db585bae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Agricultural land uses produce crops, animals or forests.[br][b]Why the answer is right:[/b][ul][*]Mining is not an agricultural use.[/ul][b]Why the others are wrong:[/b][ul][*]Crop and animal production and forestry are.[/ul][b]Answer:[/b] Mining"
+},
+{
+"fp": "1d2aced331514301",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rural farmers need basic amenities.[br][b]Why the answer is right:[/b][ul][*]Water, electricity and health care are most needed.[/ul][b]Why the others are wrong:[/b][ul][*]Airports, guest houses and recreation centres are not basic needs.[/ul][b]Answer:[/b] Water, electricity and health care centres"
+},
+{
+"fp": "957fcec682d7fd4a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Government paying part of input cost is a subsidy.[br][b]Why the answer is right:[/b][ul][*]Providing farm inputs is a subsidy.[/ul][b]Why the others are wrong:[/b][ul][*]Credit and loans must be repaid; capital is a factor.[/ul][b]Answer:[/b] Subsidy"
+},
+{
+"fp": "5022f0e8a04f9f82",
+"field": "question_text",
+"set": true,
+"new": "The replacement of traditional farming methods with modern methods is a step in agricultural"
+},
+{
+"fp": "5022f0e8a04f9f82",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Modernising farming is development.[br][b]Why the answer is right:[/b][ul][*]Replacing traditional with modern methods is a step in agricultural development.[/ul][b]Why the others are wrong:[/b][ul][*]Diversification, education and expansion are other processes.[/ul][b]Answer:[/b] Development"
+},
+{
+"fp": "ad52a71c62cabda4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Land Use Act lets government control land.[br][b]Why the answer is right:[/b][ul][*]It is false that land cannot be used for any purpose.[/ul][b]Why the others are wrong:[/b][ul][*]Government control, re-allocation and less fragmentation are aims of the Act.[/ul][b]Answer:[/b] Land cannot be used for any purpose"
+},
+{
+"fp": "b4ee4f7805ba99bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Agriculture is a science and an art.[br][b]Why the answer is right:[/b][ul][*]Agriculture is the science and art of farming to satisfy human needs.[/ul][b]Why the others are wrong:[/b][ul][*]Each other option covers only part.[/ul][b]Answer:[/b] The science and art of farming to satisfy human needs"
+},
+{
+"fp": "36ffa7639db6311e",
+"field": "option_a",
+"set": true,
+"new": "building of research centres"
+},
+{
+"fp": "36ffa7639db6311e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Food comes from farms and forests.[br][b]Why the answer is right:[/b][ul][*]Agriculture and forestry should get more attention.[/ul][b]Why the others are wrong:[/b][ul][*]Research centres, wildlife and roads support but do not produce food.[/ul][b]Answer:[/b] Establishment of agriculture and forestry"
+},
+{
+"fp": "516012b2a4b0d83b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Microbes need air and organic matter.[br][b]Why the answer is right:[/b][ul][*]The A horizon (topsoil) has the most microbial activity.[/ul][b]Why the others are wrong:[/b][ul][*]Lower horizons have less air and organic matter.[/ul][b]Answer:[/b] A-horizon"
+},
+{
+"fp": "3c5d2b663b190836",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Government supports farmers directly.[br][b]Why the answer is right:[/b][ul][*]Recommending loans is done by banks and advisers, not a government role.[/ul][b]Why the others are wrong:[/b][ul][*]Subsidies, farm settlements and training are government roles.[/ul][b]Answer:[/b] Recommending loans"
+},
+{
+"fp": "a54ea0ea261ff29a",
+"field": "option_d",
+"set": true,
+"new": "quartzite"
+},
+{
+"fp": "a54ea0ea261ff29a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Plutonic rocks cool deep underground.[br][b]Why the answer is right:[/b][ul][*]Igneous rocks formed within the crust are plutonic.[/ul][b]Why the others are wrong:[/b][ul][*]Volcanic rocks form at the surface; stratified are sedimentary; quartzite is metamorphic.[/ul][b]Answer:[/b] Plutonic"
+},
+{
+"fp": "211c2f97aa0d43b6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Physical weathering breaks existing rock.[br][b]Why the answer is right:[/b][ul][*]Cooling and solidification forms rock rather than breaking it.[/ul][b]Why the others are wrong:[/b][ul][*]Expansion, cracks and heating cycles break rock.[/ul][b]Answer:[/b] Rapid cooling and solidification of rocks"
+},
+{
+"fp": "b179b9f7bc02af7c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hygroscopic water clings to particles.[br][b]Why the answer is right:[/b][ul][*]Hygroscopic water is held tightly on particle surfaces.[/ul][b]Why the others are wrong:[/b][ul][*]Capillary water is in pores; gravitational and superfluous water drain away.[/ul][b]Answer:[/b] Hygroscopic water"
+},
+{
+"fp": "7de104bce4ee9ad9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nutrients are lost by washing or removal.[br][b]Why the answer is right:[/b][ul][*]Mulching adds organic matter and does not lose nutrients.[/ul][b]Why the others are wrong:[/b][ul][*]Leaching, harvesting and erosion remove nutrients.[/ul][b]Answer:[/b] Mulching"
+},
+{
+"fp": "3c36d7744f4f4d88",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nitrogen is lost by burning, removal and leaching.[br][b]Why the answer is right:[/b][ul][*]Lodging (crops falling over) does not remove nitrogen.[/ul][b]Why the others are wrong:[/b][ul][*]Burning, crop removal and leaching lose nitrogen.[/ul][b]Answer:[/b] Lodging"
+},
+{
+"fp": "0801736e43cd737a",
+"field": "option_b",
+"set": true,
+"new": "topography"
+},
+{
+"fp": "0801736e43cd737a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Microbes depend on soil conditions.[br][b]Why the answer is right:[/b][ul][*]Topography does not directly affect microbes.[/ul][b]Why the others are wrong:[/b][ul][*]Moisture, acidity and aeration do.[/ul][b]Answer:[/b] Topography"
+},
+{
+"fp": "4f0623f29cfd9684",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Development depends on adoption.[br][b]Why the answer is right:[/b][ul][*]Farmers' readiness to adopt research results matters most.[/ul][b]Why the others are wrong:[/b][ul][*]Machinery, herbicides and raw materials depend on adoption.[/ul][b]Answer:[/b] Readiness of farmers to adopt viable agricultural research results"
+},
+{
+"fp": "2d514887da9e5951",
+"field": "question_text",
+"set": true,
+"new": "Although clay soils are rich in nutrients, they are not good for most crop production because they"
+},
+{
+"fp": "2d514887da9e5951",
+"field": "option_c",
+"set": true,
+"new": "contain too much iron, aluminium and boron"
+},
+{
+"fp": "2d514887da9e5951",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clay particles are tiny and pack closely.[br][b]Why the answer is right:[/b][ul][*]Clay soils are too compact and poorly aerated for most crops.[/ul][b]Why the others are wrong:[/b][ul][*]Clay holds nutrients well and does not lose them readily.[/ul][b]Answer:[/b] Are too compact or poorly aerated"
+},
+{
+"fp": "54b701281bb79973",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Government assistance gives money.[br][b]Why the answer is right:[/b][ul][*]A tax takes money from farmers.[/ul][b]Why the others are wrong:[/b][ul][*]Loans, credit and subsidies help farmers.[/ul][b]Answer:[/b] Tax"
+},
+{
+"fp": "42ad77acc7a2c332",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Modernising farming is development.[br][b]Why the answer is right:[/b][ul][*]This is a step in agricultural development.[/ul][b]Why the others are wrong:[/b][ul][*]Expansion, education and diversification are other processes.[/ul][b]Answer:[/b] Development"
+},
+{
+"fp": "cf8482c66bac72d3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nitrosomonas makes nitrite; Nitrobacter makes nitrate.[br][b]Why the answer is right:[/b][ul][*]Nitrobacter oxidizes nitrite to nitrate.[/ul][b]Why the others are wrong:[/b][ul][*]Azotobacter and Rhizobium fix nitrogen.[/ul][b]Answer:[/b] Nitrobacter"
+},
+{
+"fp": "200ff7616e83d9ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Subsistence farms use family labour.[br][b]Why the answer is right:[/b][ul][*]Family labour is a key feature.[/ul][b]Why the others are wrong:[/b][ul][*]Disease control, wholesale and bought seed belong to commercial farming.[/ul][b]Answer:[/b] Supply of labour by farm families"
+},
+{
+"fp": "72564eadb7d2a753",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Nigeria, crude oil earns most foreign exchange.[br][b]Why the answer is right:[/b][ul][*]Agriculture is not the main source of foreign exchange.[/ul][b]Why the others are wrong:[/b][ul][*]Raw materials, food and jobs are true roles.[/ul][b]Answer:[/b] Serving as main source of foreign exchange"
+},
+{
+"fp": "1a147542911a13ca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Heating expands rock; cooling contracts it.[br][b]Why the answer is right:[/b][ul][*]This breaks rock into fragments.[/ul][b]Why the others are wrong:[/b][ul][*]Sublimation, solidification and magma do not result.[/ul][b]Answer:[/b] Fragmentation"
+},
+{
+"fp": "6ed4e469e2f73686",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wildlife management protects species.[br][b]Why the answer is right:[/b][ul][*]Its main aim is to prevent extinction.[/ul][b]Why the others are wrong:[/b][ul][*]Protein, parasite control and export are side benefits.[/ul][b]Answer:[/b] Prevent extinction of species"
+},
+{
+"fp": "8e9b451982b7919d",
+"field": "option_d",
+"set": true,
+"new": "encouraging importation of agricultural produce"
+},
+{
+"fp": "8e9b451982b7919d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Agricultural laws aim to boost farming.[br][b]Why the answer is right:[/b][ul][*]They aim to increase production.[/ul][b]Why the others are wrong:[/b][ul][*]They do not discourage investment or encourage imports.[/ul][b]Answer:[/b] Increasing agriculture production"
+},
+{
+"fp": "a63c2cce22970ed4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Epiphytes grow on plants without feeding on them.[br][b]Why the answer is right:[/b][ul][*]These are epiphytes.[/ul][b]Why the others are wrong:[/b][ul][*]Saprophytes feed on dead matter; sedges are grass-like weeds.[/ul][b]Answer:[/b] Epiphytes"
+},
+{
+"fp": "bb668ebe50074566",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gummosis oozes gum from stems.[br][b]Why the answer is right:[/b][ul][*]Gummosis (as in citrus) is caused by a fungus.[/ul][b]Why the others are wrong:[/b][ul][*]Nematodes, viruses and bacteria are not the usual cause.[/ul][b]Answer:[/b] Fungus"
+},
+{
+"fp": "5f9ca21a5cbb13e8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Colostrum is the first milk.[br][b]Why the answer is right:[/b][ul][*]It contains antibodies that protect the newborn.[/ul][b]Why the others are wrong:[/b][ul][*]Its immunity is temporary, and it is produced after birth.[/ul][b]Answer:[/b] Contains antibodies protecting them against diseases"
+},
+{
+"fp": "e251bdb6d0519c49",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Birds have one opening for waste and eggs.[br][b]Why the answer is right:[/b][ul][*]The fowl has a cloaca.[/ul][b]Why the others are wrong:[/b][ul][*]Oesophageal grooves belong to ruminants; all animals have intestines and stomachs.[/ul][b]Answer:[/b] Cloaca"
+},
+{
+"fp": "d8a63bb38f0cf9a5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Smut attacks cereals.[br][b]Why the answer is right:[/b][ul][*]Rice, maize and guinea corn are cereals attacked by smut.[/ul][b]Why the others are wrong:[/b][ul][*]Banana, rubber and yam are not cereals.[/ul][b]Answer:[/b] Rice, maize and guinea corn"
+},
+{
+"fp": "2b09feed2bdda9a6",
+"field": "option_a",
+"set": true,
+"new": "bone meal"
+},
+{
+"fp": "2b09feed2bdda9a6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Phosphorus comes from bone and animal products.[br][b]Why the answer is right:[/b][ul][*]Oyster shell is calcium carbonate with no phosphorus.[/ul][b]Why the others are wrong:[/b][ul][*]Bone meal, fish meal and blood meal contain phosphorus.[/ul][b]Answer:[/b] Oyster shell"
+},
+{
+"fp": "d02ab69283bd6cf6",
+"field": "option_b",
+"set": true,
+"new": "prostate gland"
+},
+{
+"fp": "d02ab69283bd6cf6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Accessory glands add fluid to semen.[br][b]Why the answer is right:[/b][ul][*]The prostate gland is an accessory sex gland.[/ul][b]Why the others are wrong:[/b][ul][*]Thyroid, pancreas and pituitary are not sex glands.[/ul][b]Answer:[/b] Prostate gland"
+},
+{
+"fp": "cc9be93f4dd0a692",
+"field": "question_text",
+"set": true,
+"new": "Which of the following livestock endoparasites is a hermaphrodite?"
+},
+{
+"fp": "cc9be93f4dd0a692",
+"field": "option_c",
+"set": true,
+"new": "hookworm"
+},
+{
+"fp": "cc9be93f4dd0a692",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A hermaphrodite has both sexes.[br][b]Why the answer is right:[/b][ul][*]The tapeworm has male and female organs in each segment.[/ul][b]Why the others are wrong:[/b][ul][*]Trypanosomes, roundworms and hookworms have separate sexes.[/ul][b]Answer:[/b] Tapeworm"
+},
+{
+"fp": "737673fec92b88ec",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Liver fluke larvae develop in snails.[br][b]Why the answer is right:[/b][ul][*]The water snail is the intermediate host of the liver fluke.[/ul][b]Why the others are wrong:[/b][ul][*]Coccidia, tapeworms and roundworms do not use snails.[/ul][b]Answer:[/b] Liver fluke"
+},
+{
+"fp": "4009f5d09b4f8290",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wet feed spoils.[br][b]Why the answer is right:[/b][ul][*]Excess water does not improve feed quality.[/ul][b]Why the others are wrong:[/b][ul][*]It lowers nutritive value, encourages mould and forms toxins.[/ul][b]Answer:[/b] Improving quality of such feeds"
+},
+{
+"fp": "65ca3bb8220648e5",
+"field": "option_a",
+"set": true,
+"new": "rumen - reticulum - abomasum - omasum"
+},
+{
+"fp": "65ca3bb8220648e5",
+"field": "option_b",
+"set": true,
+"new": "rumen - reticulum - omasum - abomasum"
+},
+{
+"fp": "65ca3bb8220648e5",
+"field": "option_c",
+"set": true,
+"new": "reticulum - rumen - omasum - abomasum"
+},
+{
+"fp": "65ca3bb8220648e5",
+"field": "option_d",
+"set": true,
+"new": "reticulum - omasum - abomasum - rumen"
+},
+{
+"fp": "65ca3bb8220648e5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Food passes rumen, reticulum, omasum, abomasum.[br][b]Why the answer is right:[/b][ul][*]This is the correct order.[/ul][b]Why the others are wrong:[/b][ul][*]The other orders are wrong.[/ul][b]Answer:[/b] Rumen - reticulum - omasum - abomasum"
+},
+{
+"fp": "55e2d6d479ac1901",
+"field": "option_c",
+"set": true,
+"new": "tectona (teak)"
+},
+{
+"fp": "55e2d6d479ac1901",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pulpwood needs fast-growing trees.[br][b]Why the answer is right:[/b][ul][*]Gmelina is planted for pulpwood.[/ul][b]Why the others are wrong:[/b][ul][*]Albizia, teak and cassia are used for other purposes.[/ul][b]Answer:[/b] Gmelina"
+},
+{
+"fp": "747a5640746c59e4",
+"field": "question_text",
+"set": true,
+"new": "A major symptom of onion twister disease is"
+},
+{
+"fp": "747a5640746c59e4",
+"field": "option_a",
+"set": true,
+"new": "mottling of leaves"
+},
+{
+"fp": "747a5640746c59e4",
+"field": "option_c",
+"set": true,
+"new": "rotting of buds"
+},
+{
+"fp": "747a5640746c59e4",
+"field": "option_d",
+"set": true,
+"new": "rotting of roots"
+},
+{
+"fp": "747a5640746c59e4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Onion twister is a fungal disease.[br][b]Why the answer is right:[/b][ul][*]Dark brown spots on the leaves are a major symptom.[/ul][b]Why the others are wrong:[/b][ul][*]Mottling, rotting buds and roots are not the main signs.[/ul][b]Answer:[/b] Appearance of dark brown spots on leaves"
+},
+{
+"fp": "7f378b34bfc67f34",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Birds have air sacs.[br][b]Why the answer is right:[/b][ul][*]Air sacs are present in poultry.[/ul][b]Why the others are wrong:[/b][ul][*]Rabbits, goats and cattle have lungs only.[/ul][b]Answer:[/b] Poultry"
+},
+{
+"fp": "f3bd160117c335f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] FMD spreads very fast.[br][b]Why the answer is right:[/b][ul][*]Foot and mouth disease is caused by a virus.[/ul][b]Why the others are wrong:[/b][ul][*]Fungi, nematodes and bacteria do not cause it.[/ul][b]Answer:[/b] Virus"
+},
+{
+"fp": "16b4fdbb72e99740",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nitrification makes nitrates.[br][b]Why the answer is right:[/b][ul][*]It is the conversion of nitrites to nitrates.[/ul][b]Why the others are wrong:[/b][ul][*]Nitrates to gas is denitrification.[/ul][b]Answer:[/b] Nitrites, nitrates"
+},
+{
+"fp": "b219916dc20ddfa0",
+"field": "question_text",
+"set": true,
+"new": "A crop improvement practice in which varieties with desirable qualities are brought into a new area is"
+},
+{
+"fp": "b219916dc20ddfa0",
+"field": "option_b",
+"set": true,
+"new": "Quarantine"
+},
+{
+"fp": "b219916dc20ddfa0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Introduction brings in crops.[br][b]Why the answer is right:[/b][ul][*]Bringing in varieties from elsewhere is introduction.[/ul][b]Why the others are wrong:[/b][ul][*]Selection and hybridization use existing material; quarantine screens imports.[/ul][b]Answer:[/b] Introduction"
+},
+{
+"fp": "9b7dd39825045679",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Free range means freedom.[br][b]Why the answer is right:[/b][ul][*]Birds roam freely.[/ul][b]Why the others are wrong:[/b][ul][*]Low egg production and freedom from disease are not defining features.[/ul][b]Answer:[/b] It allow birds to roam freely"
+},
+{
+"fp": "d674c55115a419b5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Man spreads plants he grows.[br][b]Why the answer is right:[/b][ul][*]Bougainvillea is spread by man as an ornamental.[/ul][b]Why the others are wrong:[/b][ul][*]Emilia, Boerhavia and Aspilia spread by wind or animals.[/ul][b]Answer:[/b] Bougainvilla spp"
+},
+{
+"fp": "f1526bdaf7f724de",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ornamentals decorate.[br][b]Why the answer is right:[/b][ul][*]Plants grown for decoration are ornamentals.[/ul][b]Why the others are wrong:[/b][ul][*]Hedges and flowers are types; 'beautifiers' is not a term.[/ul][b]Answer:[/b] Ornamentals"
+},
+{
+"fp": "4621e11a873c0fe2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A profile shows soil layers.[br][b]Why the answer is right:[/b][ul][*]It shows the arrangement of soil into layers (horizons).[/ul][b]Why the others are wrong:[/b][ul][*]Physical, chemical or colour differences describe the layers.[/ul][b]Answer:[/b] Arrangement of different soil particles into different layers"
+},
+{
+"fp": "3c0bfcdb5185a19a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maize streak is spread by leafhoppers.[br][b]Why the answer is right:[/b][ul][*]It is caused by a virus.[/ul][b]Why the others are wrong:[/b][ul][*]Fungi, bacteria and nematodes do not cause it.[/ul][b]Answer:[/b] Virus"
+},
+{
+"fp": "0567ed017a03cacc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Small beetles bore into grain.[br][b]Why the answer is right:[/b][ul][*]They are called borers (weevils).[/ul][b]Why the others are wrong:[/b][ul][*]Nymphs, caterpillars and grubs are young stages.[/ul][b]Answer:[/b] Borers"
+},
+{
+"fp": "f129b20522219f8d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sucking insects carry viruses.[br][b]Why the answer is right:[/b][ul][*]Their worst effect is spreading diseases.[/ul][b]Why the others are wrong:[/b][ul][*]Biting insects eat tissues; dehydration is rarely complete.[/ul][b]Answer:[/b] Transmission of plant diseases"
+},
+{
+"fp": "071b7790981fe52b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Layering is vegetative.[br][b]Why the answer is right:[/b][ul][*]It avoids failure of fertilization.[/ul][b]Why the others are wrong:[/b][ul][*]Vegetative offspring do not vary or outperform parents, and need no pollination.[/ul][b]Answer:[/b] Possible failure of fertilization is avoided"
+},
+{
+"fp": "08bc77a43ba5552c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Growth needs protein.[br][b]Why the answer is right:[/b][ul][*]Fish meal supplements protein for faster growth.[/ul][b]Why the others are wrong:[/b][ul][*]Bone meal and oyster shell supply minerals; cereals give energy.[/ul][b]Answer:[/b] By feeding them on fish meal as a supplement to the normal feed"
+},
+{
+"fp": "9a9d5eac9490b934",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cereals are grasses.[br][b]Why the answer is right:[/b][ul][*]Cowpea is a legume.[/ul][b]Why the others are wrong:[/b][ul][*]Rice, maize and millet are cereals.[/ul][b]Answer:[/b] Cowpea"
+},
+{
+"fp": "0735c4c7fc9196fa",
+"field": "option_b",
+"set": true,
+"new": "Damping off"
+},
+{
+"fp": "0735c4c7fc9196fa",
+"field": "option_d",
+"set": true,
+"new": "Coccidiosis"
+},
+{
+"fp": "0735c4c7fc9196fa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Damping off attacks seedlings.[br][b]Why the answer is right:[/b][ul][*]Damping off is a plant disease.[/ul][b]Why the others are wrong:[/b][ul][*]Newcastle, rinderpest and coccidiosis are animal diseases.[/ul][b]Answer:[/b] Damping off"
+},
+{
+"fp": "f5b95403cadf1eed",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nematodes damage roots.[br][b]Why the answer is right:[/b][ul][*]Damaged roots cannot take up water, so the plant wilts.[/ul][b]Why the others are wrong:[/b][ul][*]Mosaic is viral; faster roots and flowering are not effects.[/ul][b]Answer:[/b] The plant wilts"
+},
+{
+"fp": "1615a8f98319d5f5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cattle, sheep and goats share a stomach type.[br][b]Why the answer is right:[/b][ul][*]They are ruminants.[/ul][b]Why the others are wrong:[/b][ul][*]Many animals eat grass or bear live young.[/ul][b]Answer:[/b] Are ruminants"
+},
+{
+"fp": "d84b4c83518dd882",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Vectors carry disease organisms.[br][b]Why the answer is right:[/b][ul][*]They are vectors.[/ul][b]Why the others are wrong:[/b][ul][*]Bacteria cause disease; hosts suffer it; parasites feed on hosts.[/ul][b]Answer:[/b] Vectors"
+},
+{
+"fp": "da27c9077159b9d0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Magnesium is in chlorophyll.[br][b]Why the answer is right:[/b][ul][*]Magnesium deficiency causes chlorosis linked to the veins.[/ul][b]Why the others are wrong:[/b][ul][*]Potassium affects leaf margins; nitrogen and sulphur cause general yellowing.[/ul][b]Answer:[/b] Magnesium"
+},
+{
+"fp": "511d789ddbed1b3d",
+"field": "question_text",
+"set": true,
+"new": "Which of the following mineral elements is essential for chlorophyll formation?"
+},
+{
+"fp": "511d789ddbed1b3d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Manganese helps form chlorophyll.[br][b]Why the answer is right:[/b][ul][*]Among these, manganese is needed for chlorophyll formation.[/ul][b]Why the others are wrong:[/b][ul][*]Sodium, molybdenum and boron have other roles.[/ul][b]Answer:[/b] Manganese"
+},
+{
+"fp": "5214aebba491333f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Structure is arrangement; texture is particle size.[br][b]Why the answer is right:[/b][ul][*]Arrangement of particles is structure.[/ul][b]Why the others are wrong:[/b][ul][*]Texture is particle size; capillarity is water movement.[/ul][b]Answer:[/b] Structure"
+},
+{
+"fp": "569178eaa23e88a2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Incubators hatch eggs.[br][b]Why the answer is right:[/b][ul][*]They are used to hatch eggs.[/ul][b]Why the others are wrong:[/b][ul][*]Brooders heat chicks; eggs are stored elsewhere.[/ul][b]Answer:[/b] Hatch eggs"
+},
+{
+"fp": "8a54207a25444bd9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Biotic means living.[br][b]Why the answer is right:[/b][ul][*]The sun is non-living.[/ul][b]Why the others are wrong:[/b][ul][*]Disease organisms, predators and pests are biotic.[/ul][b]Answer:[/b] Sun"
+},
+{
+"fp": "eb7949e2f2d604eb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Breed improvement uses genetics.[br][b]Why the answer is right:[/b][ul][*]Introduction, selection and breeding improve cattle.[/ul][b]Why the others are wrong:[/b][ul][*]Flushing, creep feeding and branding are management practices.[/ul][b]Answer:[/b] Introduction, selection and breeding"
+},
+{
+"fp": "2cb2be7f67935a28",
+"field": "question_text",
+"set": true,
+"new": "The common name for Pennisetum purpureum is __________ grass"
+},
+{
+"fp": "2cb2be7f67935a28",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pennisetum purpureum is very tall.[br][b]Why the answer is right:[/b][ul][*]It is elephant grass.[/ul][b]Why the others are wrong:[/b][ul][*]Bahama, guinea and carpet grasses are other species.[/ul][b]Answer:[/b] Elephant"
+},
+{
+"fp": "60fb190483b6d510",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In- means within the family.[br][b]Why the answer is right:[/b][ul][*]Mating close relatives is inbreeding.[/ul][b]Why the others are wrong:[/b][ul][*]Line breeding is a milder form; hybridization and crossbreeding mate unrelated stock.[/ul][b]Answer:[/b] Inbreeding"
+},
+{
+"fp": "029c642691a646d9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oil palm is raised from seed or cloned.[br][b]Why the answer is right:[/b][ul][*]Oil palm can be propagated by seed and by tissue culture.[/ul][b]Why the others are wrong:[/b][ul][*]Millet, maize and groundnut are grown from seed only.[/ul][b]Answer:[/b] Oil palm"
+},
+{
+"fp": "8aaed0f95e87ce78",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oestrogen is the main female hormone.[br][b]Why the answer is right:[/b][ul][*]Oestrogen controls female secondary sex characteristics.[/ul][b]Why the others are wrong:[/b][ul][*]Progesterone keeps pregnancy; testosterone is male; relaxin aids birth.[/ul][b]Answer:[/b] Oestrogen"
+},
+{
+"fp": "61adc7f408b8aa40",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Roughage is bulky.[br][b]Why the answer is right:[/b][ul][*]Roughage is very high in fibre.[/ul][b]Why the others are wrong:[/b][ul][*]Concentrates are high in protein, carbohydrate or fat.[/ul][b]Answer:[/b] Fibre"
+},
+{
+"fp": "b57fc09cac64a20c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Culling removes poor animals.[br][b]Why the answer is right:[/b][ul][*]Removing an unproductive cow is culling.[/ul][b]Why the others are wrong:[/b][ul][*]Castration, isolation and dubbing are other practices.[/ul][b]Answer:[/b] Culling"
+},
+{
+"fp": "5cda6add5b1107a0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Taungya plants crops among young trees.[br][b]Why the answer is right:[/b][ul][*]It integrates crop husbandry and forestry.[/ul][b]Why the others are wrong:[/b][ul][*]Animals, flowers and fish are not part of it.[/ul][b]Answer:[/b] Crop husbandry and forestry"
+},
+{
+"fp": "6b491c990ae1ae07",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Side effects are harms.[br][b]Why the answer is right:[/b][ul][*]Improved produce quality is not a side effect.[/ul][b]Why the others are wrong:[/b][ul][*]Poisoning, destruction and pollution are.[/ul][b]Answer:[/b] Improved quality of farm produce"
+},
+{
+"fp": "bc86783558773b87",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Genes carry traits.[br][b]Why the answer is right:[/b][ul][*]Traits are passed through genes.[/ul][b]Why the others are wrong:[/b][ul][*]Chromosomes carry genes; the zygote forms afterward; the centromere is part of a chromosome.[/ul][b]Answer:[/b] Gene"
+},
+{
+"fp": "004ee0db78c60d7a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Self-fertilization keeps a line pure.[br][b]Why the answer is right:[/b][ul][*]A self-fertilized crop is a pure line.[/ul][b]Why the others are wrong:[/b][ul][*]Mutants, hybrids and recessives are other terms.[/ul][b]Answer:[/b] Pure-line"
+},
+{
+"fp": "95386f7d0a30a0d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nagana is trypanosomiasis.[br][b]Why the answer is right:[/b][ul][*]It is spread by the tsetse fly.[/ul][b]Why the others are wrong:[/b][ul][*]Ticks, roundworms and lice do not transmit it.[/ul][b]Answer:[/b] The tsetse fly"
+},
+{
+"fp": "35e31f98bea83f93",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hot, wet rainforests speed chemical change.[br][b]Why the answer is right:[/b][ul][*]Chemical weathering dominates in the rainforest.[/ul][b]Why the others are wrong:[/b][ul][*]Animals, water flow and plants play smaller roles.[/ul][b]Answer:[/b] Chemical"
+},
+{
+"fp": "fd9c263a2369daf4",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is the most abundant rock-forming mineral in the earth's crust?"
+},
+{
+"fp": "fd9c263a2369daf4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Feldspar is the most common mineral in the crust.[br][b]Why the answer is right:[/b][ul][*]Feldspar is the most abundant rock-forming mineral.[/ul][b]Why the others are wrong:[/b][ul][*]Quartz and mica are less abundant; basalt is a rock.[/ul][b]Answer:[/b] Feldspar"
+},
+{
+"fp": "6b31420ac01a2c9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nomads move with their herds.[br][b]Why the answer is right:[/b][ul][*]Nomadic agriculture is unsettled animal husbandry.[/ul][b]Why the others are wrong:[/b][ul][*]Bush fallowing and mixed farming are settled.[/ul][b]Answer:[/b] The unsettled husbandry of animals"
+},
+{
+"fp": "cf4dbe1db3eaf1bb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A trowel lifts small plants.[br][b]Why the answer is right:[/b][ul][*]The hand trowel is best for transplanting.[/ul][b]Why the others are wrong:[/b][ul][*]Shovels, forks and go-to-hell are for other jobs.[/ul][b]Answer:[/b] Hand trowel"
+},
+{
+"fp": "bd00dc7bf7ec0c55",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Drainage removes water.[br][b]Why the answer is right:[/b][ul][*]Removing excess water is drainage.[/ul][b]Why the others are wrong:[/b][ul][*]Percolation and infiltration are water entering soil; dredging deepens channels.[/ul][b]Answer:[/b] Drainage"
+},
+{
+"fp": "3dbc87b22af09ee0",
+"field": "option_c",
+"set": true,
+"new": "Tying"
+},
+{
+"fp": "3dbc87b22af09ee0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tethering ties animals.[br][b]Why the answer is right:[/b][ul][*]Tying an animal to a peg is tethering.[/ul][b]Why the others are wrong:[/b][ul][*]Tagging and tattooing identify animals.[/ul][b]Answer:[/b] Tethering"
+},
+{
+"fp": "bc53be668d975a96",
+"field": "option_b",
+"set": true,
+"new": "fodder"
+},
+{
+"fp": "bc53be668d975a96",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soilage is cut-and-carry feeding.[br][b]Why the answer is right:[/b][ul][*]Cutting fresh forage and carrying it to animals is soilage.[/ul][b]Why the others are wrong:[/b][ul][*]Hay is dried, silage fermented, and fodder general.[/ul][b]Answer:[/b] Soilage"
+},
+{
+"fp": "a61bdc838570dff1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Climate drives weathering.[br][b]Why the answer is right:[/b][ul][*]Climate is a major soil-forming factor.[/ul][b]Why the others are wrong:[/b][ul][*]Fertilizer, irrigation and rotation are farm practices.[/ul][b]Answer:[/b] Climate"
+},
+{
+"fp": "bfea43825bfc0ef7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cropping means harvesting in fish farming.[br][b]Why the answer is right:[/b][ul][*]Cropping is harvesting fish.[/ul][b]Why the others are wrong:[/b][ul][*]Stocking, feeding and storage are other operations.[/ul][b]Answer:[/b] Harvesting fish"
+},
+{
+"fp": "e9cf90ca129378c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nitrogen builds leaves.[br][b]Why the answer is right:[/b][ul][*]Nitrogen promotes leaf and stem growth.[/ul][b]Why the others are wrong:[/b][ul][*]Phosphorus aids roots and seeds; potassium aids fruits.[/ul][b]Answer:[/b] Leaf and stem development"
+},
+{
+"fp": "674b7f59d3e05d4c",
+"field": "option_a",
+"set": true,
+"new": "Producing crops for export"
+},
+{
+"fp": "674b7f59d3e05d4c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Livestock give food, fibre, manure and power.[br][b]Why the answer is right:[/b][ul][*]Producing export crops is not a livestock function.[/ul][b]Why the others are wrong:[/b][ul][*]Meat, milk, fibre and manure are functions.[/ul][b]Answer:[/b] Producing crops for export"
+},
+{
+"fp": "33b2259c216e8cf4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Seasoning dries timber.[br][b]Why the answer is right:[/b][ul][*]Freshly cut timber is seasoned first.[/ul][b]Why the others are wrong:[/b][ul][*]Spraying, dipping and charring are treatments.[/ul][b]Answer:[/b] Seasoning"
+},
+{
+"fp": "0159324036d86659",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Culling removes stock.[br][b]Why the answer is right:[/b][ul][*]A removed unproductive animal is culled.[/ul][b]Why the others are wrong:[/b][ul][*]Isolation and quarantine are temporary; confinement keeps it.[/ul][b]Answer:[/b] Culled"
+},
+{
+"fp": "ace601266e3a8ea1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Magnesium sits at the centre of chlorophyll.[br][b]Why the answer is right:[/b][ul][*]Magnesium is essential for chlorophyll.[/ul][b]Why the others are wrong:[/b][ul][*]Molybdenum, sodium and boron are not part of chlorophyll.[/ul][b]Answer:[/b] Magnesium"
+},
+{
+"fp": "af11b84104d70d5c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Conservation protects soil.[br][b]Why the answer is right:[/b][ul][*]Terracing conserves soil.[/ul][b]Why the others are wrong:[/b][ul][*]Monoculture, deforestation and overgrazing degrade soil.[/ul][b]Answer:[/b] Terracing"
+},
+{
+"fp": "9b50f6423098fd47",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Organic comes from living things.[br][b]Why the answer is right:[/b][ul][*]Organic fertilizers are natural; inorganic ones are made chemically.[/ul][b]Why the others are wrong:[/b][ul][*]The other claims are false.[/ul][b]Answer:[/b] Organic fertilizers are made from natural sources, while inorganic fertilizers are synthesized chemically"
+},
+{
+"fp": "3ad34b6b73115f3d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Insects visit for food.[br][b]Why the answer is right:[/b][ul][*]They come to suck nectar.[/ul][b]Why the others are wrong:[/b][ul][*]Pollination is a side effect, not their reason.[/ul][b]Answer:[/b] To suck the nectar of the flower"
+},
+{
+"fp": "2889a01f94ea2652",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Field capacity is water held after drainage.[br][b]Why the answer is right:[/b][ul][*]This is field capacity.[/ul][b]Why the others are wrong:[/b][ul][*]Gravitational water drains; hygroscopic water is unavailable.[/ul][b]Answer:[/b] Field capacity"
+},
+{
+"fp": "cbb6618131a24076",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Roads help fire crews reach fires.[br][b]Why the answer is right:[/b][ul][*]Access roads aid fire fighting.[/ul][b]Why the others are wrong:[/b][ul][*]Erosion, weeding and fertilizer are lesser reasons.[/ul][b]Answer:[/b] Fire fighting"
+},
+{
+"fp": "dd28aff1e0fc0c9f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A sow is pregnant for about 3 months, 3 weeks and 3 days.[br][b]Why the answer is right:[/b][ul][*]Gestation is about 114 days.[/ul][b]Why the others are wrong:[/b][ul][*]283 days is cattle; about 150 days is sheep or goats.[/ul][b]Answer:[/b] 114 days"
+},
+{
+"fp": "aeb91a65a032b3ea",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Biotic means living.[br][b]Why the answer is right:[/b][ul][*]Pests and diseases are biotic.[/ul][b]Why the others are wrong:[/b][ul][*]Temperature, rainfall and pH are abiotic.[/ul][b]Answer:[/b] Pest and diseases"
+},
+{
+"fp": "2cde65949dc00a52",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Harvesting wildlife means catching or killing.[br][b]Why the answer is right:[/b][ul][*]Grooming is not a harvesting method.[/ul][b]Why the others are wrong:[/b][ul][*]Baiting, trapping and shooting are.[/ul][b]Answer:[/b] Grooming"
+},
+{
+"fp": "073d1e8bbede1687",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rotation breaks pest cycles.[br][b]Why the answer is right:[/b][ul][*]It manages pests and improves fertility.[/ul][b]Why the others are wrong:[/b][ul][*]It does not increase erosion or chemical use.[/ul][b]Answer:[/b] It helps to manage pests and diseases and improve soil fertility"
+},
+{
+"fp": "765049343575f2cb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sleeping sickness is trypanosomiasis.[br][b]Why the answer is right:[/b][ul][*]It is caused by a trypanosome.[/ul][b]Why the others are wrong:[/b][ul][*]Trypanosomiasis is the disease; brucellosis and coccidiosis are other diseases.[/ul][b]Answer:[/b] Caused by a trypanosome"
+},
+{
+"fp": "5fff4bbc5cbe786c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] AI should limit disease.[br][b]Why the answer is right:[/b][ul][*]Spreading infectious disease is not an advantage.[/ul][b]Why the others are wrong:[/b][ul][*]Cheap exotic genes, one bull for many cows and wider use of males are advantages.[/ul][b]Answer:[/b] Infectious diseases are widely transmitted"
+},
+{
+"fp": "0c6ab0afec0cf727",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Spot tillage disturbs little soil.[br][b]Why the answer is right:[/b][ul][*]It is minimum tillage.[/ul][b]Why the others are wrong:[/b][ul][*]Maximum tillage works the whole field; the others are not terms.[/ul][b]Answer:[/b] Minimum tillage"
+},
+{
+"fp": "342f2bd3ba938d07",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Irrigation is artificial watering.[br][b]Why the answer is right:[/b][ul][*]This is irrigation.[/ul][b]Why the others are wrong:[/b][ul][*]Flooding is one method; drainage removes water; rain is natural.[/ul][b]Answer:[/b] Irrigation"
+},
+{
+"fp": "f9cf1722e9a3a08e",
+"field": "option_d",
+"set": true,
+"new": "reclaim sodic (alkaline) soils"
+},
+{
+"fp": "f9cf1722e9a3a08e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gypsum (calcium sulphate) replaces sodium.[br][b]Why the answer is right:[/b][ul][*]Gypsum is used to reclaim sodic (alkaline) soils.[/ul][b]Why the others are wrong:[/b][ul][*]It does not reduce leaching or raise acidity directly.[/ul][b]Answer:[/b] Reclaim sodic (alkaline) soils"
+},
+{
+"fp": "3c34a3f3da60b673",
+"field": "question_text",
+"set": true,
+"new": "Litter is often used in poultry keeping to"
+},
+{
+"fp": "3c34a3f3da60b673",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Litter absorbs droppings.[br][b]Why the answer is right:[/b][ul][*]Litter gives an absorbent layer.[/ul][b]Why the others are wrong:[/b][ul][*]It does not control disease, provide roosts or protect.[/ul][b]Answer:[/b] Provide absorbent layers for the bird's droppings"
+},
+{
+"fp": "e4558d59ad963eee",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Taungya mixes crops and trees.[br][b]Why the answer is right:[/b][ul][*]It combines crop husbandry and forestry.[/ul][b]Why the others are wrong:[/b][ul][*]Hunting and animals are not part.[/ul][b]Answer:[/b] Crop husbandry and forestry"
+},
+{
+"fp": "bd57d69e2c3942cc",
+"field": "question_text",
+"set": true,
+"new": "__________ may be defined as the availability of plant nutrients in a soil to the plants growing on it."
+},
+{
+"fp": "bd57d69e2c3942cc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fertility is nutrient supply.[br][b]Why the answer is right:[/b][ul][*]Soil fertility is nutrient availability to plants.[/ul][b]Why the others are wrong:[/b][ul][*]The other terms are not correct.[/ul][b]Answer:[/b] Soil fertility"
+},
+{
+"fp": "f4750b35d3e7af65",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Parasites harm their host.[br][b]Why the answer is right:[/b][ul][*]This organism is a parasite.[/ul][b]Why the others are wrong:[/b][ul][*]Predators kill prey; pests and diseases are broader terms.[/ul][b]Answer:[/b] Parasite"
+},
+{
+"fp": "49f243e49a2dc60a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Anthrax spores survive long.[br][b]Why the answer is right:[/b][ul][*]Burn or bury the carcass deeply.[/ul][b]Why the others are wrong:[/b][ul][*]Opening or dumping it spreads spores; culling all is not needed.[/ul][b]Answer:[/b] Cremate the carcass or bury it deeply"
+},
+{
+"fp": "580c60c8e95b69e1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] IPM combines methods.[br][b]Why the answer is right:[/b][ul][*]It reduces chemical use and promotes biological control.[/ul][b]Why the others are wrong:[/b][ul][*]It does not aim at total eradication or chemicals only.[/ul][b]Answer:[/b] To minimize the use of chemical pesticides and promote biological control methods"
+},
+{
+"fp": "32f8dcfe2bf885ee",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Extension trains farmers.[br][b]Why the answer is right:[/b][ul][*]It provides information and training.[/ul][b]Why the others are wrong:[/b][ul][*]It does not control prices or limit technology.[/ul][b]Answer:[/b] To provide farmers with information and training on improved farming practices"
+},
+{
+"fp": "8284410d5960c416",
+"field": "question_text",
+"set": true,
+"new": "Which term describes the female reproductive organs of a flower?"
+},
+{
+"fp": "8284410d5960c416",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gynoecium is female.[br][b]Why the answer is right:[/b][ul][*]The gynoecium is the female organ.[/ul][b]Why the others are wrong:[/b][ul][*]The androecium is male; mono- and polycarpous describe carpel number.[/ul][b]Answer:[/b] Gynoecium"
+},
+{
+"fp": "7a7e4b62b88230ea",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Protein concentrates are high in protein.[br][b]Why the answer is right:[/b][ul][*]Fish meal is a protein concentrate.[/ul][b]Why the others are wrong:[/b][ul][*]Cassava, maize and wheat give energy.[/ul][b]Answer:[/b] Fish meal"
+},
+{
+"fp": "694c6707515050ac",
+"field": "option_b",
+"set": true,
+"new": "Barbels"
+},
+{
+"fp": "694c6707515050ac",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fins steer fish.[br][b]Why the answer is right:[/b][ul][*]Fish use fins to manoeuvre.[/ul][b]Why the others are wrong:[/b][ul][*]Lateral lines sense; barbels feel; the spine supports.[/ul][b]Answer:[/b] Fins"
+},
+{
+"fp": "e78f3343c605af59",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] AI must meet the ovum.[br][b]Why the answer is right:[/b][ul][*]Timing ensures fertilization.[/ul][b]Why the others are wrong:[/b][ul][*]Resistance, virility and survival are not the reason.[/ul][b]Answer:[/b] Fertilization will take place"
+},
+{
+"fp": "ad98d0ce7e458a12",
+"field": "question_text",
+"set": true,
+"new": "__________ is a protective covering of the soil surface intended to minimize evaporation losses."
+},
+{
+"fp": "ad98d0ce7e458a12",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mulch covers soil.[br][b]Why the answer is right:[/b][ul][*]Mulch reduces evaporation.[/ul][b]Why the others are wrong:[/b][ul][*]Contours, drainage and profiles do not cover the soil.[/ul][b]Answer:[/b] Mulch"
+},
+{
+"fp": "4eeb08016dede907",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A seedbed supports germination.[br][b]Why the answer is right:[/b][ul][*]It gives a good environment for germination and growth.[/ul][b]Why the others are wrong:[/b][ul][*]Weeds, compaction and poor roots are bad.[/ul][b]Answer:[/b] To provide a suitable environment for seed germination and early seedling growth"
+},
+{
+"fp": "a463f82b4c6711e1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Non-productive animals need only maintenance.[br][b]Why the answer is right:[/b][ul][*]They get a maintenance ration.[/ul][b]Why the others are wrong:[/b][ul][*]Production rations are for output; supplementary rations add to feed.[/ul][b]Answer:[/b] Maintenance ration"
+},
+{
+"fp": "5e2e2f86dcbf5472",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The foetus breathes through the placenta.[br][b]Why the answer is right:[/b][ul][*]The placenta supplies oxygen before birth.[/ul][b]Why the others are wrong:[/b][ul][*]Lungs work after birth; womb and tubes do not exchange gases.[/ul][b]Answer:[/b] Placenta"
+},
+{
+"fp": "65ba96dfccb68111",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Structure is aggregation.[br][b]Why the answer is right:[/b][ul][*]Particles forming aggregates is soil structure.[/ul][b]Why the others are wrong:[/b][ul][*]Texture is particle size; consistency is feel; colloids are fine particles.[/ul][b]Answer:[/b] Soil structure"
+},
+{
+"fp": "a15d5ba029ca7d4e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A site must be cleared first.[br][b]Why the answer is right:[/b][ul][*]Clearing and stumping comes first.[/ul][b]Why the others are wrong:[/b][ul][*]Dams, spillways and fingerlings come later.[/ul][b]Answer:[/b] Clearing and stumping of site"
+},
+{
+"fp": "bd4f345f567c0896",
+"field": "question_text",
+"set": true,
+"new": "The common name for Pennisetum purpureum is __________ grass"
+},
+{
+"fp": "bd4f345f567c0896",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pennisetum purpureum is very tall.[br][b]Why the answer is right:[/b][ul][*]It is elephant grass.[/ul][b]Why the others are wrong:[/b][ul][*]Bahama, guinea and carpet are other grasses.[/ul][b]Answer:[/b] Elephant"
+},
+{
+"fp": "cbfd2f5aa34e963c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lime helps settle and seal pond bottoms.[br][b]Why the answer is right:[/b][ul][*]Calcium carbonate is used.[/ul][b]Why the others are wrong:[/b][ul][*]The others are fertilizers, alkalis or acid gases.[/ul][b]Answer:[/b] Calcium carbonate"
+},
+{
+"fp": "778da05bc628c377",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Customary land is shared among heirs.[br][b]Why the answer is right:[/b][ul][*]It encourages fragmentation.[/ul][b]Why the others are wrong:[/b][ul][*]Large farms and commercial farming need secure titles.[/ul][b]Answer:[/b] Fragmentation of lands"
+},
+{
+"fp": "eefa0618fb0ef929",
+"field": "question_text",
+"set": true,
+"new": "Which of the following crop and critical growth stage pairs is not correctly matched?"
+},
+{
+"fp": "eefa0618fb0ef929",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Each crop has a stage most sensitive to water shortage.[br][b]Why the answer is right:[/b][ul][*]Bolls belong to cotton, not cowpea.[/ul][b]Why the others are wrong:[/b][ul][*]Pepper at flowering, maize at germination, and rice at panicle initiation are correct.[/ul][b]Answer:[/b] Cowpea: Boll development"
+},
+{
+"fp": "9d2bfb8e31ab17e5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fuel burns in a combustion chamber.[br][b]Why the answer is right:[/b][ul][*]Burning occurs in the combustion chamber.[/ul][b]Why the others are wrong:[/b][ul][*]The other chambers are not where burning happens.[/ul][b]Answer:[/b] Combustion chamber"
+},
+{
+"fp": "2affc8fd0b6f7df9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nitrification makes nitrates.[br][b]Why the answer is right:[/b][ul][*]It converts nitrites to nitrates.[/ul][b]Why the others are wrong:[/b][ul][*]Nitrates to gas is denitrification.[/ul][b]Answer:[/b] Nitrites, nitrates"
+},
+{
+"fp": "b9755aa74516a42f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Birds have two caeca.[br][b]Why the answer is right:[/b][ul][*]The fowl has a pair of caeca.[/ul][b]Why the others are wrong:[/b][ul][*]Cattle, sheep and pigs have one caecum.[/ul][b]Answer:[/b] Fowl"
+},
+{
+"fp": "12eb813b93639613",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is not a property of clay soil?"
+},
+{
+"fp": "12eb813b93639613",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clay has tiny pores.[br][b]Why the answer is right:[/b][ul][*]Clay has high capillarity, so low capillarity is not its property.[/ul][b]Why the others are wrong:[/b][ul][*]Clay hardens when dry, has few large pores, and is heavy.[/ul][b]Answer:[/b] Has low capillarity"
+},
+{
+"fp": "dc4581f5396d40a4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Genes carry traits.[br][b]Why the answer is right:[/b][ul][*]Traits pass through genes.[/ul][b]Why the others are wrong:[/b][ul][*]Chromosomes carry genes; centromeres and zygotes are not carriers of traits.[/ul][b]Answer:[/b] Gene"
+},
+{
+"fp": "20b47d8873e097f9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Forage is fresh; fodder is cut and dried or stored.[br][b]Why the answer is right:[/b][ul][*]Forage crops are fresh while fodder is dry.[/ul][b]Why the others are wrong:[/b][ul][*]The other options confuse the terms.[/ul][b]Answer:[/b] Fresh while fodder crops are dry"
+},
+{
+"fp": "4fe8a1049d18be02",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Diversification spreads risk.[br][b]Why the answer is right:[/b][ul][*]Risk is managed by diversification.[/ul][b]Why the others are wrong:[/b][ul][*]Levies, taxes and repayments do not reduce risk.[/ul][b]Answer:[/b] Diversification"
+},
+{
+"fp": "2e17901375a1445c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mass media reach many.[br][b]Why the answer is right:[/b][ul][*]The mass method reaches many farmers at once.[/ul][b]Why the others are wrong:[/b][ul][*]Interpersonal, group and contact methods reach fewer.[/ul][b]Answer:[/b] Mass method"
+},
+{
+"fp": "c671b5718a2f76a8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Side effects are harms.[br][b]Why the answer is right:[/b][ul][*]Improved quality is not a side effect.[/ul][b]Why the others are wrong:[/b][ul][*]Pollution and harm to non-target organisms are.[/ul][b]Answer:[/b] Improved quality of farm produce"
+},
+{
+"fp": "242eb39c6453845f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Opportunity cost is the alternative forgone.[br][b]Why the answer is right:[/b][ul][*]This is opportunity cost.[/ul][b]Why the others are wrong:[/b][ul][*]Real cost, scale of preference and choice are related terms.[/ul][b]Answer:[/b] Opportunity cost"
+},
+{
+"fp": "ee64826d3d1a1ecc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Layering and cuttings need the plant part to root.[br][b]Why the answer is right:[/b][ul][*]They suit plants that root easily.[/ul][b]Why the others are wrong:[/b][ul][*]Grafting and budding join plants and do not need rooting.[/ul][b]Answer:[/b] Layering and cutting"
+},
+{
+"fp": "577cb51e07347268",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Broody hens can leave the nest.[br][b]Why the answer is right:[/b][ul][*]Hens sometimes abandon eggs.[/ul][b]Why the others are wrong:[/b][ul][*]Eggs can be candled; chicks are healthy; time is the same 21 days.[/ul][b]Answer:[/b] The brooding hens sometimes abandon eggs"
+},
+{
+"fp": "4cfeeb0cc977e169",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Non-productive animals need maintenance only.[br][b]Why the answer is right:[/b][ul][*]They get a maintenance ration.[/ul][b]Why the others are wrong:[/b][ul][*]Production and supplementary rations are for output.[/ul][b]Answer:[/b] Maintenance ration"
+},
+{
+"fp": "4d80b8e355c87479",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wildlife includes undomesticated plants and animals.[br][b]Why the answer is right:[/b][ul][*]It is all plants and animals in the wild.[/ul][b]Why the others are wrong:[/b][ul][*]Each other option is incomplete.[/ul][b]Answer:[/b] All plants and animals in the wild state"
+},
+{
+"fp": "6d2743849a10ecc6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Trees absorb carbon dioxide.[br][b]Why the answer is right:[/b][ul][*]This depletes atmospheric carbon dioxide.[/ul][b]Why the others are wrong:[/b][ul][*]It reduces warming rather than increasing it.[/ul][b]Answer:[/b] Depletion of carbon dioxide in the atmosphere"
+},
+{
+"fp": "ebf26782e866c784",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maintenance keeps plants growing well.[br][b]Why the answer is right:[/b][ul][*]Harvesting is not maintenance of ornamentals.[/ul][b]Why the others are wrong:[/b][ul][*]Pruning, weeding and watering are.[/ul][b]Answer:[/b] Harvesting"
+},
+{
+"fp": "8fc356b0018ea25e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Biological control uses living enemies.[br][b]Why the answer is right:[/b][ul][*]This is biological control.[/ul][b]Why the others are wrong:[/b][ul][*]Chemicals, cultural practices and machines are other methods.[/ul][b]Answer:[/b] Biological control"
+},
+{
+"fp": "eb9b31c9bc60ca50",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clarias eats small fish.[br][b]Why the answer is right:[/b][ul][*]It regulates the Tilapia population.[/ul][b]Why the others are wrong:[/b][ul][*]It does not control pests or turbidity or compete for feed.[/ul][b]Answer:[/b] Regulate the population of Tilapia"
+},
+{
+"fp": "623550acd8a54c5e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The testis makes sperm and testosterone.[br][b]Why the answer is right:[/b][ul][*]The testis produces both.[/ul][b]Why the others are wrong:[/b][ul][*]The vas deferens and epididymis carry sperm; seminal vesicles add fluid.[/ul][b]Answer:[/b] Testis"
+},
+{
+"fp": "f786fcfe60cea1e6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Some bacteria fix nitrogen.[br][b]Why the answer is right:[/b][ul][*]Bacteria such as Rhizobium benefit crops.[/ul][b]Why the others are wrong:[/b][ul][*]Coccidiosis is an animal disease; viruses and nematodes harm crops.[/ul][b]Answer:[/b] Bacteria"
+},
+{
+"fp": "53739120b03d9de0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Marketing agents buy and sell.[br][b]Why the answer is right:[/b][ul][*]Money lenders give credit, not marketing.[/ul][b]Why the others are wrong:[/b][ul][*]Middlemen, retailers and commodity boards are marketing agents.[/ul][b]Answer:[/b] Money lenders"
+},
+{
+"fp": "f9e279abd5e2fa11",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Organic manure comes from living things.[br][b]Why the answer is right:[/b][ul][*]Compost is organic.[/ul][b]Why the others are wrong:[/b][ul][*]Ammonium nitrate, superphosphate and basic slag are inorganic.[/ul][b]Answer:[/b] Compost"
+},
+{
+"fp": "1602af503b7c7cdb",
+"field": "option_a",
+"set": true,
+"new": "Butyrospermum parkii"
+},
+{
+"fp": "1602af503b7c7cdb",
+"field": "option_b",
+"set": true,
+"new": "Milicia excelsa"
+},
+{
+"fp": "1602af503b7c7cdb",
+"field": "option_c",
+"set": true,
+"new": "Khaya grandifoliola"
+},
+{
+"fp": "1602af503b7c7cdb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Shea grows in the savanna.[br][b]Why the answer is right:[/b][ul][*]Butyrospermum parkii (shea) is not a rainforest tree.[/ul][b]Why the others are wrong:[/b][ul][*]Milicia, Khaya and Triplochiton are rainforest trees.[/ul][b]Answer:[/b] Butyrospermum parkii"
+},
+{
+"fp": "d856c85aef768cba",
+"field": "option_b",
+"set": true,
+"new": "continued adoption of the communal land holding system"
+},
+{
+"fp": "d856c85aef768cba",
+"field": "option_d",
+"set": true,
+"new": "ability of farmers to purchase modern farm implements"
+},
+{
+"fp": "d856c85aef768cba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Communal holding blocks investment.[br][b]Why the answer is right:[/b][ul][*]Continued communal holding does not improve production.[/ul][b]Why the others are wrong:[/b][ul][*]Research adoption, irrigation and modern tools do.[/ul][b]Answer:[/b] Continued adoption of the communal land holding system"
+},
+{
+"fp": "ddb99e741ded7791",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rice grows in full sun.[br][b]Why the answer is right:[/b][ul][*]Oryza sativa (rice) needs no shade.[/ul][b]Why the others are wrong:[/b][ul][*]Oil palm, cocoa and coffee seedlings need shade.[/ul][b]Answer:[/b] Oryza sativa"
+},
+{
+"fp": "121c27707085dc65",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Combines cut and thresh grain.[br][b]Why the answer is right:[/b][ul][*]Combines harvest rice.[/ul][b]Why the others are wrong:[/b][ul][*]Rubber, pepper and tomato are not harvested by combine.[/ul][b]Answer:[/b] Rice"
+},
+{
+"fp": "48a565985697ab93",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Electric equipment plugs into power.[br][b]Why the answer is right:[/b][ul][*]Milking machines, incubators and refrigerators use electricity.[/ul][b]Why the others are wrong:[/b][ul][*]Planters, sprayers and harvesters use fuel or hand power.[/ul][b]Answer:[/b] Milking machine, incubator and refrigerator"
+},
+{
+"fp": "f0a4be89577397d2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Malnutrition diseases come from diet.[br][b]Why the answer is right:[/b][ul][*]Aspergillosis is a fungal infection.[/ul][b]Why the others are wrong:[/b][ul][*]Acidosis, milk fever and rickets are nutritional.[/ul][b]Answer:[/b] Aspergillosis"
+},
+{
+"fp": "a7b9c02079086db8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ponds fill and drain easily on gentle slopes.[br][b]Why the answer is right:[/b][ul][*]A gently sloping valley is best.[/ul][b]Why the others are wrong:[/b][ul][*]Steep slopes erode; flat land drains poorly.[/ul][b]Answer:[/b] A gently sloping valley"
+},
+{
+"fp": "c964f8470fc148bf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Zero grazing keeps animals in pens.[br][b]Why the answer is right:[/b][ul][*]Cut-and-carry is zero grazing.[/ul][b]Why the others are wrong:[/b][ul][*]Continuous, rotational and deferred are field grazing.[/ul][b]Answer:[/b] Zero grazing"
+},
+{
+"fp": "24db3eda460fac6d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ovaries make eggs.[br][b]Why the answer is right:[/b][ul][*]The ovary is the primary female organ.[/ul][b]Why the others are wrong:[/b][ul][*]The vulva, infundibulum and tubes are secondary.[/ul][b]Answer:[/b] Ovary"
+},
+{
+"fp": "905cd296eb9127b2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Alleles are gene forms.[br][b]Why the answer is right:[/b][ul][*]Alternative gene forms are alleles.[/ul][b]Why the others are wrong:[/b][ul][*]Epistasis is interaction; recessive is a type; chromosomes carry genes.[/ul][b]Answer:[/b] Alleles"
+},
+{
+"fp": "fb3c75f3040d1c29",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maize serves many purposes.[br][b]Why the answer is right:[/b][ul][*]It has multiple uses.[/ul][b]Why the others are wrong:[/b][ul][*]Many crops are cereals; maize came from the Americas.[/ul][b]Answer:[/b] Has multiple uses"
+},
+{
+"fp": "d634e3185bd5f004",
+"field": "question_text",
+"set": true,
+"new": "Which of the following weeds is NOT dispersed by wind?"
+},
+{
+"fp": "d634e3185bd5f004",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sticky fruits cling to animals.[br][b]Why the answer is right:[/b][ul][*]Boerhavia diffusa is spread by animals, not wind.[/ul][b]Why the others are wrong:[/b][ul][*]Ageratum, Pennisetum and Tridax are wind dispersed.[/ul][b]Answer:[/b] Boerhavia diffusa"
+},
+{
+"fp": "c2a7e0c21ea9b69d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Quarantine stops imported diseases.[br][b]Why the answer is right:[/b][ul][*]It prevents foreign diseases entering.[/ul][b]Why the others are wrong:[/b][ul][*]The other options would spread disease.[/ul][b]Answer:[/b] Prevent the introduction of foreign diseases into the country"
+},
+{
+"fp": "b3eeee5b6a92c94b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Agroforestry combines trees and crops.[br][b]Why the answer is right:[/b][ul][*]It emphasises perennial, multi-purpose crops.[/ul][b]Why the others are wrong:[/b][ul][*]Wildlife, agriculture and forestry are separate.[/ul][b]Answer:[/b] Agroforestry"
+},
+{
+"fp": "5e82bdc69e9da64d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ammonia volatilises in alkaline soils.[br][b]Why the answer is right:[/b][ul][*]Loss rises with calcium carbonate content.[/ul][b]Why the others are wrong:[/b][ul][*]Clay, CEC and moisture reduce loss.[/ul][b]Answer:[/b] Calcium carbonate content of the soil"
+},
+{
+"fp": "37e755122bfefc0a",
+"field": "question_text",
+"set": true,
+"new": "Which of the following ornamental plants can be propagated by its leaves?"
+},
+{
+"fp": "37e755122bfefc0a",
+"field": "option_a",
+"set": true,
+"new": "Casuarina equisetifolia"
+},
+{
+"fp": "37e755122bfefc0a",
+"field": "option_b",
+"set": true,
+"new": "Hibiscus surattensis"
+},
+{
+"fp": "37e755122bfefc0a",
+"field": "option_d",
+"set": true,
+"new": "Canna lily"
+},
+{
+"fp": "37e755122bfefc0a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bryophyllum grows from leaves.[br][b]Why the answer is right:[/b][ul][*]Bryophyllum pinnatum is propagated by leaves.[/ul][b]Why the others are wrong:[/b][ul][*]Casuarina, hibiscus and canna use seeds, cuttings or rhizomes.[/ul][b]Answer:[/b] Bryophyllum pinnatum"
+},
+{
+"fp": "106c6a83ac3d153a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Desertification strips land.[br][b]Why the answer is right:[/b][ul][*]Overgrazing causes desertification.[/ul][b]Why the others are wrong:[/b][ul][*]Afforestation and sustainable farming prevent it.[/ul][b]Answer:[/b] Overgrazing"
+},
+{
+"fp": "9e04ae6838819175",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Forests are conserved for their benefits.[br][b]Why the answer is right:[/b][ul][*]Breeding pests is not a reason.[/ul][b]Why the others are wrong:[/b][ul][*]Protection, habitat and herbs are reasons.[/ul][b]Answer:[/b] Breeding ground for pests and diseases"
+},
+{
+"fp": "323cc94afca03933",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Phosphorus builds roots.[br][b]Why the answer is right:[/b][ul][*]Phosphorus aids root development.[/ul][b]Why the others are wrong:[/b][ul][*]Nitrogen aids leaves and stems.[/ul][b]Answer:[/b] Root development"
+},
+{
+"fp": "a615bba224c73fd6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pruning shapes perennial trees.[br][b]Why the answer is right:[/b][ul][*]Okra (Abelmoschus esculentus) is an annual and is not pruned.[/ul][b]Why the others are wrong:[/b][ul][*]Oil palm, mango and cocoa are pruned.[/ul][b]Answer:[/b] Abelmoschus esculentus"
+},
+{
+"fp": "83b7253ff25d4c36",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hydraulics lift implements.[br][b]Why the answer is right:[/b][ul][*]The hydraulic system lifts mounted implements.[/ul][b]Why the others are wrong:[/b][ul][*]Electrical, mechanical and magnetic systems do not.[/ul][b]Answer:[/b] Hydraulic control system"
+},
+{
+"fp": "2859f27d3f3c21e8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A typical soil is 45% minerals, 25% water, 25% air and 5% organic matter.[br][b]Why the answer is right:[/b][ul][*]Organic matter is about 5%.[/ul][b]Why the others are wrong:[/b][ul][*]30%, 35% and 45% are too high.[/ul][b]Answer:[/b] 5%"
+},
+{
+"fp": "395364b88eed7fc8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A sheller removes shells.[br][b]Why the answer is right:[/b][ul][*]The sheller removes hard coverings.[/ul][b]Why the others are wrong:[/b][ul][*]Drills plant, tractors pull; 'processing machine' is general.[/ul][b]Answer:[/b] Sheller"
+},
+{
+"fp": "1b6c523ffe8b4c9f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Chicken eggs hatch in 21 days.[br][b]Why the answer is right:[/b][ul][*]Incubation is 21 days.[/ul][b]Why the others are wrong:[/b][ul][*]15, 30 and 35 days are wrong.[/ul][b]Answer:[/b] 21 days"
+},
+{
+"fp": "caf97df2236adc88",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Non-infectious means not caused by germs.[br][b]Why the answer is right:[/b][ul][*]Poor management and nutrition cause it.[/ul][b]Why the others are wrong:[/b][ul][*]Fungi and bacteria are infectious; proper care prevents infertility.[/ul][b]Answer:[/b] Poor management and Nutrition"
+},
+{
+"fp": "0b02be2816fcb1b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Transpiration loses water vapour.[br][b]Why the answer is right:[/b][ul][*]This is transpiration.[/ul][b]Why the others are wrong:[/b][ul][*]Condensation, respiration and oxidation are other processes.[/ul][b]Answer:[/b] Transpiration"
+},
+{
+"fp": "8a218fa9b38e0a54",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Capsids suck sap.[br][b]Why the answer is right:[/b][ul][*]Capsids are sucking insects.[/ul][b]Why the others are wrong:[/b][ul][*]Leafworms, locusts and mantids bite and chew.[/ul][b]Answer:[/b] Capsids"
+},
+{
+"fp": "c2b706be48f184f2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Irrigation choice depends on crop, slope and water.[br][b]Why the answer is right:[/b][ul][*]Rock composition does not decide it.[/ul][b]Why the others are wrong:[/b][ul][*]Crops, slope and water supply do.[/ul][b]Answer:[/b] Rock composition"
+},
+{
+"fp": "0f8b76bee0d9449b",
+"field": "question_text",
+"set": true,
+"new": "A system whereby seeds brought into Nigeria from another country are screened to get rid of diseases is termed"
+},
+{
+"fp": "0f8b76bee0d9449b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Quarantine screens imports.[br][b]Why the answer is right:[/b][ul][*]This is quarantine.[/ul][b]Why the others are wrong:[/b][ul][*]Vaccination, immunization and inoculation protect animals.[/ul][b]Answer:[/b] Quarantine"
+},
+{
+"fp": "aa8d6bccf8e2da15",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Water is needed for all body processes.[br][b]Why the answer is right:[/b][ul][*]Water is used most for metabolism.[/ul][b]Why the others are wrong:[/b][ul][*]Protein, energy and feed are needed in smaller amounts.[/ul][b]Answer:[/b] Water"
+},
+{
+"fp": "8d221f7a82605bab",
+"field": "option_d",
+"set": true,
+"new": "Cuttings"
+},
+{
+"fp": "8d221f7a82605bab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Suckers grow from the base.[br][b]Why the answer is right:[/b][ul][*]Shoots from the base are suckers.[/ul][b]Why the others are wrong:[/b][ul][*]Grafting, layering and cuttings are other methods.[/ul][b]Answer:[/b] Suckers"
+},
+{
+"fp": "d4800bf135b1f144",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Conservation protects forests.[br][b]Why the answer is right:[/b][ul][*]Poaching destroys wildlife.[/ul][b]Why the others are wrong:[/b][ul][*]Taungya, reforestation and regeneration conserve.[/ul][b]Answer:[/b] Poaching"
+},
+{
+"fp": "eea1438429f821ad",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pasteurization heats at a set temperature and time.[br][b]Why the answer is right:[/b][ul][*]This is pasteurization.[/ul][b]Why the others are wrong:[/b][ul][*]Steaming, boiling and warming are not controlled.[/ul][b]Answer:[/b] Pasteurization"
+},
+{
+"fp": "e3106314e46c0ea6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clean energy cuts emissions.[br][b]Why the answer is right:[/b][ul][*]Cleaner energy mitigates climate change.[/ul][b]Why the others are wrong:[/b][ul][*]Industry, deforestation and eruptions add to it.[/ul][b]Answer:[/b] Use of cleaner sources of energy"
+},
+{
+"fp": "10a5a875f8df26df",
+"field": "question_text",
+"set": true,
+"new": "Which of the following soils is most suitable for the cultivation of Arachis hypogaea?"
+},
+{
+"fp": "10a5a875f8df26df",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Groundnut pods form underground.[br][b]Why the answer is right:[/b][ul][*]Sandy and sandy-loam soils suit Arachis hypogaea.[/ul][b]Why the others are wrong:[/b][ul][*]Clay and silt are too heavy for pods.[/ul][b]Answer:[/b] Sandy and sandy-loam soil"
+},
+{
+"fp": "51a821dbfc614524",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Parasites harm their hosts.[br][b]Why the answer is right:[/b][ul][*]They are parasites.[/ul][b]Why the others are wrong:[/b][ul][*]Prey are eaten; predators kill; pets are kept.[/ul][b]Answer:[/b] Parasites"
+},
+{
+"fp": "39c507703a8f141e",
+"field": "option_b",
+"set": true,
+"new": "Nucleolus"
+},
+{
+"fp": "39c507703a8f141e",
+"field": "option_d",
+"set": true,
+"new": "Nucleus"
+},
+{
+"fp": "39c507703a8f141e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nucleic acids are chains of nucleotides.[br][b]Why the answer is right:[/b][ul][*]The nucleotide is the simplest unit.[/ul][b]Why the others are wrong:[/b][ul][*]A nucleoside lacks phosphate; the other words are not terms.[/ul][b]Answer:[/b] Nucleotides"
+},
+{
+"fp": "9d66ad6149a50812",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fish live in water.[br][b]Why the answer is right:[/b][ul][*]Water supply is critical.[/ul][b]Why the others are wrong:[/b][ul][*]Markets, staff and feed matter less.[/ul][b]Answer:[/b] Water"
+},
+{
+"fp": "67c9e3662d92f0a8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Humus fractions are humic acid, fulvic acid and humin.[br][b]Why the answer is right:[/b][ul][*]Lignin is a plant compound, not a humus fraction.[/ul][b]Why the others are wrong:[/b][ul][*]Fulvic acid, humic acid and humin are fractions.[/ul][b]Answer:[/b] Lignin"
+},
+{
+"fp": "4933042f64a15888",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Agroforestry types are agrisilvicultural, silvopastoral and agrosilvopastoral.[br][b]Why the answer is right:[/b][ul][*]'Silvoagricultural' is not a main type.[/ul][b]Why the others are wrong:[/b][ul][*]The other three are main types.[/ul][b]Answer:[/b] Silvoagricultural"
+},
+{
+"fp": "7d5f17382ad2bb14",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Absorption takes ions into cells.[br][b]Why the answer is right:[/b][ul][*]Transfer into plant cells is absorption.[/ul][b]Why the others are wrong:[/b][ul][*]Adsorption holds ions on surfaces; diffusion and mass flow move them to roots.[/ul][b]Answer:[/b] Absorption of nutrients"
+},
+{
+"fp": "d3e1003290f59374",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hydration adds water.[br][b]Why the answer is right:[/b][ul][*]Hematite becomes limonite by hydration.[/ul][b]Why the others are wrong:[/b][ul][*]Hydrolysis splits; oxidation adds oxygen; solution dissolves.[/ul][b]Answer:[/b] Hydration"
+},
+{
+"fp": "036b91b759ecc14f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Epistasis is gene interaction.[br][b]Why the answer is right:[/b][ul][*]Interaction across loci is epistasis.[/ul][b]Why the others are wrong:[/b][ul][*]Dominance is within a locus.[/ul][b]Answer:[/b] Epistasis"
+},
+{
+"fp": "806a68f072d0f4d9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ecotourism protects nature.[br][b]Why the answer is right:[/b][ul][*]It is also called sustainable tourism.[/ul][b]Why the others are wrong:[/b][ul][*]Wildlife, research and leisure tourism are narrower.[/ul][b]Answer:[/b] Sustainable tourism"
+},
+{
+"fp": "7ebeab2767fb8701",
+"field": "question_text",
+"set": true,
+"new": "Mating two heterozygotes (Aa × Aa) for one gene with complete dominance gives a phenotypic ratio of"
+},
+{
+"fp": "7ebeab2767fb8701",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Aa × Aa gives AA : 2Aa : aa.[br][b]Why the answer is right:[/b][ul][*]The phenotypic ratio is 3 : 1.[/ul][b]Why the others are wrong:[/b][ul][*]1:2:1 is the genotypic ratio.[/ul][b]Answer:[/b] 3:1"
+},
+{
+"fp": "b9295ffd7ce81bdc",
+"field": "question_text",
+"set": true,
+"new": "Which agent of chemical weathering is shown in the equation below? \\(\\text{Fe}_2\\text{O}_3 + 3\\text{H}_2\\text{O} \\rightarrow \\text{Fe}_2\\text{O}_3 \\cdot 3\\text{H}_2\\text{O}\\)"
+},
+{
+"fp": "b9295ffd7ce81bdc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hydration adds water to a mineral.[br][b]Why the answer is right:[/b][ul][*]Adding water to iron oxide is hydration.[/ul][b]Why the others are wrong:[/b][ul][*]Oxidation adds oxygen; hydrolysis splits; carbonation adds carbon dioxide.[/ul][b]Answer:[/b] Hydration"
+},
+{
+"fp": "0a60ebd82d4522df",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Iron deficiency yellows young leaves between veins.[br][b]Why the answer is right:[/b][ul][*]It causes interveinal chlorosis.[/ul][b]Why the others are wrong:[/b][ul][*]Leaf edge chlorosis is potassium.[/ul][b]Answer:[/b] Interveinal chlorosis"
+},
+{
+"fp": "4dafd32672708301",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Humans burn fuels.[br][b]Why the answer is right:[/b][ul][*]Burning fossil fuels causes climate change.[/ul][b]Why the others are wrong:[/b][ul][*]Plate tectonics and solar variation are natural.[/ul][b]Answer:[/b] Burning of fossil fuels"
+},
+{
+"fp": "4e100fb228b716cf",
+"field": "option_e",
+"set": true,
+"new": "colour of the soil"
+},
+{
+"fp": "4e100fb228b716cf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Texture is particle size.[br][b]Why the answer is right:[/b][ul][*]It is the distribution of particle sizes.[/ul][b]Why the others are wrong:[/b][ul][*]Arrangement is structure; water movement is permeability.[/ul][b]Answer:[/b] Distribution of the different sizes of soil particles"
+},
+{
+"fp": "c84089045f272e51",
+"field": "option_b",
+"set": true,
+"new": "a weathered rock"
+},
+{
+"fp": "c84089045f272e51",
+"field": "option_c",
+"set": true,
+"new": "a metamorphic rock"
+},
+{
+"fp": "c84089045f272e51",
+"field": "option_e",
+"set": true,
+"new": "a rock formed from shale"
+},
+{
+"fp": "c84089045f272e51",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Granite forms from magma.[br][b]Why the answer is right:[/b][ul][*]Granite is igneous.[/ul][b]Why the others are wrong:[/b][ul][*]It is not sedimentary or metamorphic.[/ul][b]Answer:[/b] An igneous rock"
+},
+{
+"fp": "eb7dbf390a8901c5",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "eb7dbf390a8901c5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nitrogen moves from old leaves to new leaves.[br][b]Why the answer is right:[/b][ul][*]Yellowing that begins at the leaf tip and runs back along the midrib shows nitrogen deficiency.[/ul][b]Why the others are wrong:[/b][ul][*]Magnesium is between veins; zinc is small leaves; copper is tip dieback.[/ul][b]Answer:[/b] Nitrogen"
+},
+{
+"fp": "37688d46c056383f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mulch covers soil.[br][b]Why the answer is right:[/b][ul][*]Mulching reduces evaporation.[/ul][b]Why the others are wrong:[/b][ul][*]Liming, weeding, harrowing and ploughing do not.[/ul][b]Answer:[/b] Mulching"
+},
+{
+"fp": "a5c4ad1ec414b2b0",
+"field": "option_c",
+"set": true,
+"new": "furrow irrigation"
+},
+{
+"fp": "a5c4ad1ec414b2b0",
+"field": "option_e",
+"set": true,
+"new": "basin irrigation"
+},
+{
+"fp": "a5c4ad1ec414b2b0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Surface irrigation spreads water over the ground.[br][b]Why the answer is right:[/b][ul][*]Mole drains are for drainage.[/ul][b]Why the others are wrong:[/b][ul][*]Flooding, check flooding, furrow and basin irrigation are surface methods.[/ul][b]Answer:[/b] Mole drains"
+},
+{
+"fp": "19b66bf9b14f6a34",
+"field": "question_text",
+"set": true,
+"new": "Which of the following types of soil contains particles of diameter between 0.02 mm and 2.0 mm?"
+},
+{
+"fp": "19b66bf9b14f6a34",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sand particles are 0.02–2.0 mm.[br][b]Why the answer is right:[/b][ul][*]This is sand.[/ul][b]Why the others are wrong:[/b][ul][*]Silt and clay are finer; gravel and stones coarser.[/ul][b]Answer:[/b] Sand"
 }
 ]
