@@ -334,5 +334,5 @@ def test_repeated_question_copies_kept_apart(app):
         rows, total, parts = rp.export(size=100000, touched_only=False)
         mine = [r for r in rows if r['id'] in (a.id, b.id)]
         assert len(mine) == 2 and len({r['group'] for r in mine}) == 1 and len({r['ofp'] for r in mine}) == 2
-        assert all('reports' not in r for r in mine)
+        assert all('reports' not in r and r['fixed_for'] is False for r in mine)
         MockJAMBQuestion.query.filter_by(subject_id=s.id).delete(); db.session.delete(s); db.session.commit()

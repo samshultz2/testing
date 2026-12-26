@@ -81,11 +81,20 @@ def export(part=1, size=PART_SIZE, touched_only=True):
     if part > len(parts):
         return [], total, len(parts)
     group_of = {q.id: n for n, g in enumerate(found, 1) for q in g}
+    from scripts.fix_questions import load, fingerprint
+    meant = {}          # wording -> the options its tagged fixes were written for
+    for fx in load():
+        if fx.get('ofp'):
+            meant.setdefault(fx['fp'], set()).add(fx['ofp'])
     rows = []
     for q in parts[part - 1]:
         r = _row(q, [])
         r.pop('reports', None)
-        r.update(subject=names.get(q.subject_id, ''), group=group_of[q.id], ofp=row_option_print(_opts(q)))
+        if q.passage is not None:       # whole, so a gap far down a long passage can be read
+            r['passage'] = {'title': q.passage.title or '', 'body': q.passage.body or ''}
+        ofp = row_option_print(_opts(q))
+        r.update(subject=names.get(q.subject_id, ''), group=group_of[q.id], ofp=ofp,
+                 fixed_for=ofp in meant.get(fingerprint(q.question_text), ()))   # the copy the fixes were written for
         rows.append(r)
     return rows, total, len(parts)
 
