@@ -64,7 +64,10 @@ def test_fix_file_is_valid():
     assert len(fixes) > 500
     for fx in fixes:
         assert set(fx) <= {'fp', 'field', 'old', 'new', 'exact', 'set'} and len(fx['fp']) == 16
-        assert fx['field'] in fq.FIELDS + (fq.ANSWER, fq.REPORT)
+        assert fx['field'] in fq.FIELDS + (fq.ANSWER, fq.REPORT, fq.PICTURE)
+        if fx['field'] == fq.PICTURE:
+            assert fx['new'] == 'needed'
+            continue
         if fx['field'] == fq.REPORT:
             assert fx['new'] in ('fixed', 'dismissed')
             continue
@@ -112,6 +115,20 @@ def test_apply_to_bank(app, chem):
         assert (a.option_a, a.option_b) == ('4:1', '1:4')
         assert b.question_text == 'FQ Which salt is NaCl? Ask Darwin'
         assert (b.option_a, b.option_b) == ('Al₂O₃', 'KCl')
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0   # second run: nothing
+
+
+def test_question_sent_to_needs_images(app, chem):
+    sid, (q1, q2) = chem
+    with app.app_context():
+        text = db.session.get(MockJAMBQuestion, q1).question_text
+    fixes = [{'fp': fq.fingerprint(text), 'field': 'picture', 'new': 'needed'}]
+    with app.app_context():
+        assert fq.apply_fixes(fixes, write=False, log=lambda *_: None, subject_ids=[sid]) == 2
+        assert not db.session.get(MockJAMBQuestion, q1).needs_image                 # a dry run changes nothing
+        fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid])
+        a = db.session.get(MockJAMBQuestion, q1)
+        assert a.needs_image and a.image_required and not a.image_not_needed
         assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0   # second run: nothing
 
 

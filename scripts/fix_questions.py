@@ -17,7 +17,9 @@ Two kinds of correction:
   question or option written out in full ("set" on question_text or an
   option: tidied wording, and maths in LaTeX between \\( \\) or \\[ \\]), or
   closing the question's open reports (field "report": "fixed" or
-  "dismissed"). Each names its question by a
+  "dismissed"), or sending a question that cannot be answered without its
+  missing picture to the Needs images list (field "picture": "needed").
+  Each names its question by a
   fingerprint of the question's wording (a hash, so the file holds no
   questions) and the text it replaces, so a correction is made only where
   that text is still there.
@@ -44,6 +46,7 @@ OPTION_FIELDS = ('option_a', 'option_b', 'option_c', 'option_d', 'option_e')
 FIELDS = ('question_text',) + OPTION_FIELDS + ('explanation', 'answer_text')   # answer_text: a theory model answer
 ANSWER = 'correct_option'          # a wrong key: changed only while it is still the old letter
 REPORT = 'report'                  # close the question's open reports: 'fixed' | 'dismissed'
+PICTURE = 'picture'                # 'needed': send it to the Needs images list
 
 
 def fingerprint(text):
@@ -161,7 +164,7 @@ def fix_row(row, fixes_for=(), chemistry=False, rules=True):
             if (new.get(f) or '').strip().upper() == fx['old'].upper():
                 new[f] = fx['new'].upper()
             continue
-        if f == REPORT:
+        if f in (REPORT, PICTURE):
             continue
         if fx.get('set'):
             new[f] = fx['new']            # a whole new text (the question is matched by its old wording)
@@ -195,9 +198,16 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None):
         row['explanation_source'] = q.explanation_source
         diff = fix_row(row, mine, chemistry=q.subject_id in chem, rules=q.subject_id in science)
         close = next((fx['new'] for fx in mine if fx['field'] == REPORT), None) if q.id in reported else None
-        if not diff and not close:
+        picture = (any(fx['field'] == PICTURE for fx in mine) and not (q.image_url or '').strip()
+                   and not (q.needs_image and q.image_required and not q.image_not_needed))
+        if not diff and not close and not picture:
             continue
         changed += 1
+        if picture:
+            log('  #%d sent to the Needs images list' % q.id)
+            if write:
+                q.needs_image = q.image_required = True     # as the report page's "Needs picture" button
+                q.image_not_needed = False
         for f, v in diff.items():
             if f == 'answer_text':
                 log('  #%d model answer: %s' % (q.id, _short(v)))
