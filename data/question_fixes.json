@@ -146384,5 +146384,1594 @@
 "set": true,
 "new": "[b]Key idea:[/b] Amadioha is portrayed as jealous.[br][b]Why the answer is right:[/b][ul][*]Jealous.[/ul][b]Why the others are wrong:[/b][ul][*]Not merciless.[/ul][b]Answer:[/b] Jealous",
 "ofp": "601ecf4a103b2deb"
+},
+{
+"fp": "88120f133ee811a0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The passage is about women who ruled or held power in the past, such as Amina and Efunsetan.[br][b]Why the answer is right:[/b][ul][*]Great women of yesteryears.[/ul][b]Why the others are wrong:[/b][ul][*]Electioneering is said not to exist then; the passage is not about liberation movements.[/ul][b]Answer:[/b] Great women of yesteryears",
+"ofp": "5a5632c9003d53b1"
+},
+{
+"fp": "88120f133ee811a0",
+"field": "correct_option",
+"old": "D",
+"new": "A",
+"ofp": "31343a70daf06f21"
+},
+{
+"fp": "88120f133ee811a0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The passage describes the biocell, a power source made from living things, and what it may do.[br][b]Why the answer is right:[/b][ul][*]Energy from Living Things.[/ul][b]Why the others are wrong:[/b][ul][*]The future is one part only; the rest covers electricity from living creatures.[/ul][b]Answer:[/b] Energy from Living Things",
+"ofp": "31343a70daf06f21"
+},
+{
+"fp": "bed2254704aeb8b2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Injections given after an accident to prevent tetanus are anti-tetanus injections.[br][b]Why the answer is right:[/b][ul][*]Anti-tetanus.[/ul][b]Why the others are wrong:[/b][ul][*]Anti-malaria and the others don't suit a road-accident wound.[/ul][b]Answer:[/b] Anti-tetanus",
+"ofp": "ecea1bdbd01ad033"
+},
+{
+"fp": "9c1c367299221d4d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The small, delicate brain is kept safe, housed, inside the skull.[br][b]Why the answer is right:[/b][ul][*]Housed.[/ul][b]Why the others are wrong:[/b][ul][*]Captured, imprisoned and locked suggest force or confinement.[/ul][b]Answer:[/b] Housed",
+"ofp": "02e59646bacb3bc9"
+},
+{
+"fp": "cf15b1bccbb06158",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Messages sent to the brain are signals.[br][b]Why the answer is right:[/b][ul][*]Signals.[/ul][b]Why the others are wrong:[/b][ul][*]Symbols, sounds and signs are not what nerves carry.[/ul][b]Answer:[/b] Signals",
+"ofp": "58a66e741392e162"
+},
+{
+"fp": "cc1e0b25e471e5a2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] To look through pages quickly is to flip through them.[br][b]Why the answer is right:[/b][ul][*]Flipped.[/ul][b]Why the others are wrong:[/b][ul][*]Perused and studied mean reading closely; stared is looking fixedly.[/ul][b]Answer:[/b] Flipped",
+"ofp": "afe3f9ace317b38d"
+},
+{
+"fp": "183fdd223b566a26",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A cartoon by an artist is meant to amuse readers.[br][b]Why the answer is right:[/b][ul][*]Amuse.[/ul][b]Why the others are wrong:[/b][ul][*]Abuse and annoy are not a cartoonist's aim; stimulate is too general.[/ul][b]Answer:[/b] Amuse",
+"ofp": "f0403eecdda66d7b"
+},
+{
+"fp": "36eaba127fe17761",
+"field": "correct_option",
+"old": "E",
+"new": "C",
+"ofp": "0e19de74d7106723"
+},
+{
+"fp": "36eaba127fe17761",
+"field": "option_b",
+"set": true,
+"new": "magma is erupted from the interior of the earth",
+"ofp": "0e19de74d7106723"
+},
+{
+"fp": "36eaba127fe17761",
+"field": "option_d",
+"set": true,
+"new": "magma contains no fossils",
+"ofp": "0e19de74d7106723"
+},
+{
+"fp": "36eaba127fe17761",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Magma that solidifies on the surface forms extrusive rock, not intrusive rock.[br][b]Why the answer is right:[/b][ul][*]When magma solidifies on the surface it is called intrusive rock.[/ul][b]Why the others are wrong:[/b][ul][*]The other statements are true.[/ul][b]Answer:[/b] When magma solidifies on the surface of the earth it is called intrusive rock",
+"ofp": "0e19de74d7106723"
+},
+{
+"fp": "36eaba127fe17761",
+"field": "option_a",
+"set": true,
+"new": "Igneous rocks do not contain fossils",
+"ofp": "aeccc8dff8053113"
+},
+{
+"fp": "36eaba127fe17761",
+"field": "option_d",
+"set": true,
+"new": "Marble and gneiss are examples of metamorphic rocks",
+"ofp": "aeccc8dff8053113"
+},
+{
+"fp": "36eaba127fe17761",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rocks changed by great heat and pressure are metamorphic, not sedimentary.[br][b]Why the answer is right:[/b][ul][*]Rocks changed by heat and pressure are called sedimentary rocks.[/ul][b]Why the others are wrong:[/b][ul][*]The other statements are true.[/ul][b]Answer:[/b] Rocks that are changed by great heat and pressure are called sedimentary rocks",
+"ofp": "aeccc8dff8053113"
+},
+{
+"fp": "90a19f033565fa54",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Beach, ski and seat all have the long /iː/ sound.[br][b]Why the answer is right:[/b][ul][*]Bit.[/ul][b]Why the others are wrong:[/b][ul][*]Bit has the short /ɪ/ sound; the others are long.[/ul][b]Answer:[/b] Bit",
+"ofp": "48afeb156d9ed05a"
+},
+{
+"fp": "07833653d2897169",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hydro-electricity uses flowing water, which keeps being renewed.[br][b]Why the answer is right:[/b][ul][*]Hydro-electricity.[/ul][b]Why the others are wrong:[/b][ul][*]Petroleum, coal, peat and natural gas are used up.[/ul][b]Answer:[/b] Hydro-electricity",
+"ofp": "70dd1a8b368ac4f0"
+},
+{
+"fp": "f1de023cd7f014a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Granite forms when magma cools slowly, so it is igneous.[br][b]Why the answer is right:[/b][ul][*]Granite.[/ul][b]Why the others are wrong:[/b][ul][*]Limestone, sandstone and coal are sedimentary; gneiss and quartzite are metamorphic.[/ul][b]Answer:[/b] Granite",
+"ofp": "b9a3b5f78172622c"
+},
+{
+"fp": "c7ba563204a3c01b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Granite forms when magma cools slowly, so it is igneous.[br][b]Why the answer is right:[/b][ul][*]Granite.[/ul][b]Why the others are wrong:[/b][ul][*]Limestone, sandstone and coal are sedimentary; gneiss and quartzite are metamorphic.[/ul][b]Answer:[/b] Granite",
+"ofp": "b91ed72703145fb2"
+},
+{
+"fp": "c7ba563204a3c01b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Granite forms when magma cools slowly, so it is igneous.[br][b]Why the answer is right:[/b][ul][*]Granite.[/ul][b]Why the others are wrong:[/b][ul][*]Limestone, sandstone and coal are sedimentary; gneiss and quartzite are metamorphic.[/ul][b]Answer:[/b] Granite",
+"ofp": "f517df6560c550a2"
+},
+{
+"fp": "c7ba563204a3c01b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Basalt forms when lava cools quickly, so it is igneous.[br][b]Why the answer is right:[/b][ul][*]Basalt.[/ul][b]Why the others are wrong:[/b][ul][*]Dolomite and limestone are sedimentary; marble is metamorphic.[/ul][b]Answer:[/b] Basalt",
+"ofp": "04d3c8ed091594b0"
+},
+{
+"fp": "fd71323fb67438d8",
+"field": "option_b",
+"set": true,
+"new": "inducing rooting from stems",
+"ofp": "e54fc27a929387c6"
+},
+{
+"fp": "fd71323fb67438d8",
+"field": "option_c",
+"set": true,
+"new": "the transfer of a bud from one crop to another",
+"ofp": "e54fc27a929387c6"
+},
+{
+"fp": "fd71323fb67438d8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Grafting joins a scion from one plant to the rootstock of a related plant.[br][b]Why the answer is right:[/b][ul][*]Joining two parts from related crops.[/ul][b]Why the others are wrong:[/b][ul][*]Moving a bud is budding; fusing gametes is sexual reproduction.[/ul][b]Answer:[/b] The joining of two parts from related crops",
+"ofp": "e54fc27a929387c6"
+},
+{
+"fp": "d089477dd4233a6c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Quarantine laws stop diseased plants entering a country, a regulatory control.[br][b]Why the answer is right:[/b][ul][*]Quarantine.[/ul][b]Why the others are wrong:[/b][ul][*]Rouging, rotation and tillage are cultural methods.[/ul][b]Answer:[/b] Quarantine",
+"ofp": "368b5da74ba587ad"
+},
+{
+"fp": "6046512d3a6993ff",
+"field": "option_a",
+"set": true,
+"new": "soil pH will affect the population of soil organisms",
+"ofp": "a472d29c4affb7d6"
+},
+{
+"fp": "6046512d3a6993ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soil with good texture and structure supports many microbes, so the statement is false.[br][b]Why the answer is right:[/b][ul][*]Good soils cannot harbour microbes.[/ul][b]Why the others are wrong:[/b][ul][*]pH, organic matter and temperature do affect soil organisms.[/ul][b]Answer:[/b] Soil with good texture and structure cannot harbour soil microbes",
+"ofp": "a472d29c4affb7d6"
+},
+{
+"fp": "e086c4d39207e0ca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Communal land is not owned by one person, so it cannot be offered as collateral.[br][b]Why the answer is right:[/b][ul][*]Land holdings cannot be used as security.[/ul][b]Why the others are wrong:[/b][ul][*]Small plots and poverty are not the main reason.[/ul][b]Answer:[/b] Land holdings cannot be used as security",
+"ofp": "5f266fa4596bb453"
+},
+{
+"fp": "cc670b4e84c00e84",
+"field": "option_a",
+"set": true,
+"new": "plough, harrow and ridger",
+"ofp": "847df51372804618"
+},
+{
+"fp": "cc670b4e84c00e84",
+"field": "option_b",
+"set": true,
+"new": "harrow, ridger and plough",
+"ofp": "847df51372804618"
+},
+{
+"fp": "cc670b4e84c00e84",
+"field": "option_c",
+"set": true,
+"new": "plough, ridger and harrow",
+"ofp": "847df51372804618"
+},
+{
+"fp": "cc670b4e84c00e84",
+"field": "option_d",
+"set": true,
+"new": "harrow, plough and ridger",
+"ofp": "847df51372804618"
+},
+{
+"fp": "cc670b4e84c00e84",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The soil is ploughed first, then harrowed to break clods, then ridged.[br][b]Why the answer is right:[/b][ul][*]Plough, harrow and ridger.[/ul][b]Why the others are wrong:[/b][ul][*]Harrowing or ridging before ploughing is the wrong order.[/ul][b]Answer:[/b] Plough, harrow and ridger",
+"ofp": "847df51372804618"
+},
+{
+"fp": "66bb31dc72c156f5",
+"field": "option_c",
+"set": true,
+"new": "ingestion-digestion-absorption-assimilation",
+"ofp": "d9927f02a9d3331a"
+},
+{
+"fp": "66bb31dc72c156f5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Food is taken in, broken down, absorbed into the blood and then used by the cells.[br][b]Why the answer is right:[/b][ul][*]Ingestion, digestion, absorption, assimilation.[/ul][b]Why the others are wrong:[/b][ul][*]Food must be eaten before it can be digested, and absorbed before it is assimilated.[/ul][b]Answer:[/b] Ingestion-digestion-absorption-assimilation",
+"ofp": "d9927f02a9d3331a"
+},
+{
+"fp": "2b370d08b9b09abb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mealybugs carry the swollen shoot virus of cocoa.[br][b]Why the answer is right:[/b][ul][*]Mealybug.[/ul][b]Why the others are wrong:[/b][ul][*]Stem borers, whiteflies and scale insects don't spread it in cocoa.[/ul][b]Answer:[/b] Mealybug",
+"ofp": "752c44d0b2541ef7"
+},
+{
+"fp": "0d88343fc18b4698",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] At field capacity, the water held in small soil pores is capillary water, which roots can take up.[br][b]Why the answer is right:[/b][ul][*]Capillary water.[/ul][b]Why the others are wrong:[/b][ul][*]Hygroscopic water is held too tightly; gravitational water drains away.[/ul][b]Answer:[/b] Capillary water",
+"ofp": "c0d2657032846f50"
+},
+{
+"fp": "1201b377e2d17f33",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Micro-nutrients are needed by plants in very small amounts.[br][b]Why the answer is right:[/b][ul][*]Required in very small quantities.[/ul][b]Why the others are wrong:[/b][ul][*]They do not only form nodules or fight pests.[/ul][b]Answer:[/b] Are required by plants in very small quantities",
+"ofp": "29887a7783ead68a"
+},
+{
+"fp": "eff0568d3e4e9fae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Legume cover crops add nitrates; the one that is not a legume does not.[br][b]Why the answer is right:[/b][ul][*]Exoriepus.[/ul][b]Why the others are wrong:[/b][ul][*]Calopogonium, pueraria and centrosema are legumes.[/ul][b]Answer:[/b] Exoriepus",
+"ofp": "083e77dff853dc10"
+},
+{
+"fp": "95926bfacfc2da58",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ginger is grown from pieces of its underground stem, the rhizome.[br][b]Why the answer is right:[/b][ul][*]Rhizome.[/ul][b]Why the others are wrong:[/b][ul][*]It is not grown from seed, bulb or corm.[/ul][b]Answer:[/b] Rhizome",
+"ofp": "c0fc84f29c14cd19"
+},
+{
+"fp": "3ed603805fba0e50",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Changing crops each season breaks the life cycles of pests that feed on one crop.[br][b]Why the answer is right:[/b][ul][*]Breaking life cycles of pests.[/ul][b]Why the others are wrong:[/b][ul][*]Rotation does not sterilise soil or attract predators.[/ul][b]Answer:[/b] Breaking life cycles of pests",
+"ofp": "ac7cda98af8cbe85"
+},
+{
+"fp": "c12a555d3c4e4401",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Illegal hunting is banned in game reserves to protect the animals.[br][b]Why the answer is right:[/b][ul][*]Conserve wildlife.[/ul][b]Why the others are wrong:[/b][ul][*]The aim is not to reduce wildlife or starve hunters.[/ul][b]Answer:[/b] Conserve wildlife",
+"ofp": "c18b3020244d6ae8"
+},
+{
+"fp": "4293b16e2d25cdbc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Corms, rhizomes and tubers are stems that grow underground and store food.[br][b]Why the answer is right:[/b][ul][*]Underground stems.[/ul][b]Why the others are wrong:[/b][ul][*]They have nodes and buds, so they are not roots or leaves.[/ul][b]Answer:[/b] Underground stems",
+"ofp": "f2113593d4ec6aed"
+},
+{
+"fp": "4293b16e2d25cdbc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Corms, rhizomes and tubers are stems that grow underground and store food.[br][b]Why the answer is right:[/b][ul][*]Underground stems.[/ul][b]Why the others are wrong:[/b][ul][*]They have nodes and buds, so they are not roots or leaves.[/ul][b]Answer:[/b] Underground stems",
+"ofp": "74eef0a8b4162f6b"
+},
+{
+"fp": "14f388ffb06c97e7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oxytocin causes milk let-down, so it helps a sow that is not giving milk.[br][b]Why the answer is right:[/b][ul][*]Oxytocin.[/ul][b]Why the others are wrong:[/b][ul][*]Antibiotics, dewormers and coccidiostats don't release milk.[/ul][b]Answer:[/b] Oxytocin",
+"ofp": "5267c4adb8f4cf94"
+},
+{
+"fp": "663f947347fc1547",
+"field": "correct_option",
+"old": "A",
+"new": "C",
+"ofp": "da7dc3e6f3b679e3"
+},
+{
+"fp": "663f947347fc1547",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lack of spare parts limits mechanisation; their availability is not a limitation.[br][b]Why the answer is right:[/b][ul][*]Availability of spare parts.[/ul][b]Why the others are wrong:[/b][ul][*]Fragmented land, high cost and lack of skills are real limits.[/ul][b]Answer:[/b] Availability of spare parts",
+"ofp": "da7dc3e6f3b679e3"
+},
+{
+"fp": "5477e3430b95ce0d",
+"field": "option_b",
+"set": true,
+"new": "presence of tsetse flies",
+"ofp": "fc51cfd278c874d8"
+},
+{
+"fp": "5477e3430b95ce0d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tsetse flies in the forest spread sleeping sickness, which kills draught animals.[br][b]Why the answer is right:[/b][ul][*]Presence of tsetse flies.[/ul][b]Why the others are wrong:[/b][ul][*]Topography and rainfall are smaller problems.[/ul][b]Answer:[/b] Presence of tsetse flies",
+"ofp": "fc51cfd278c874d8"
+},
+{
+"fp": "164d26306b15ccdc",
+"field": "option_a",
+"set": true,
+"new": "7 °C",
+"ofp": "5f1d55c033730381"
+},
+{
+"fp": "164d26306b15ccdc",
+"field": "option_b",
+"set": true,
+"new": "9 °C",
+"ofp": "5f1d55c033730381"
+},
+{
+"fp": "164d26306b15ccdc",
+"field": "option_c",
+"set": true,
+"new": "13 °C",
+"ofp": "5f1d55c033730381"
+},
+{
+"fp": "164d26306b15ccdc",
+"field": "option_d",
+"set": true,
+"new": "15 °C",
+"ofp": "5f1d55c033730381"
+},
+{
+"fp": "164d26306b15ccdc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Yams store best at about 13 °C in cold storage.[br][b]Why the answer is right:[/b][ul][*]13 °C.[/ul][b]Why the others are wrong:[/b][ul][*]Lower temperatures cause chilling injury.[/ul][b]Answer:[/b] 13 °C",
+"ofp": "5f1d55c033730381"
+},
+{
+"fp": "b3edbd5657dc4457",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tenera is a variety of oil palm.[br][b]Why the answer is right:[/b][ul][*]Tenera.[/ul][b]Why the others are wrong:[/b][ul][*]Trinitario, criollo and amelonado are cocoa varieties.[/ul][b]Answer:[/b] Tenera",
+"ofp": "6599c081246feeb9"
+},
+{
+"fp": "14ccac8dd3f4ca02",
+"field": "option_a",
+"set": true,
+"new": "thyroxine",
+"ofp": "63957bf1cb1191ba"
+},
+{
+"fp": "14ccac8dd3f4ca02",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The thyroid gland needs iodine to make thyroxine.[br][b]Why the answer is right:[/b][ul][*]Thyroxine.[/ul][b]Why the others are wrong:[/b][ul][*]Oxytocin, insulin and progesterone don't contain iodine.[/ul][b]Answer:[/b] Thyroxine",
+"ofp": "63957bf1cb1191ba"
+},
+{
+"fp": "4a4587ef197680c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Zoology is a branch of biology, not of agriculture.[br][b]Why the answer is right:[/b][ul][*]Zoology.[/ul][b]Why the others are wrong:[/b][ul][*]Horticulture, forestry and agronomy are branches of agriculture.[/ul][b]Answer:[/b] Zoology",
+"ofp": "4dbd221e578035ca"
+},
+{
+"fp": "64333b09f3754c55",
+"field": "option_c",
+"set": true,
+"new": "unitary",
+"ofp": "e604ebb6743ab0ce"
+},
+{
+"fp": "64333b09f3754c55",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] People buy roughly the same amount of food whatever its price, so demand is inelastic.[br][b]Why the answer is right:[/b][ul][*]Inelastic.[/ul][b]Why the others are wrong:[/b][ul][*]Food is a necessity, so demand is not elastic.[/ul][b]Answer:[/b] Inelastic",
+"ofp": "e604ebb6743ab0ce"
+},
+{
+"fp": "64333b09f3754c55",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] People buy roughly the same amount of food whatever its price, so demand is inelastic.[br][b]Why the answer is right:[/b][ul][*]Inelastic.[/ul][b]Why the others are wrong:[/b][ul][*]Food is a necessity, so demand is not elastic.[/ul][b]Answer:[/b] Inelastic",
+"ofp": "17b7efda1d96d08d"
+},
+{
+"fp": "3f11a4837ea96ca2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Viruses can't be cured by spraying, so resistant varieties are the best control.[br][b]Why the answer is right:[/b][ul][*]Planting resistant varieties.[/ul][b]Why the others are wrong:[/b][ul][*]Spraying and seed treatment don't kill viruses.[/ul][b]Answer:[/b] Planting resistant varieties",
+"ofp": "ebfa4fb054c14c8b"
+},
+{
+"fp": "aed2a802d7817d64",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Crops grown mainly to feed animals are forage crops.[br][b]Why the answer is right:[/b][ul][*]Forage.[/ul][b]Why the others are wrong:[/b][ul][*]Vegetables and cereals are mainly for people.[/ul][b]Answer:[/b] Forage",
+"ofp": "15a3a79bf6c6a6b0"
+},
+{
+"fp": "22a7467eab847db3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Most land in Nigeria passes from parents to children.[br][b]Why the answer is right:[/b][ul][*]Inheritance.[/ul][b]Why the others are wrong:[/b][ul][*]Lease, purchase and pledge are less common.[/ul][b]Answer:[/b] Inheritance",
+"ofp": "641f77442ad358eb"
+},
+{
+"fp": "98bff137eb60ea8e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soil parent material comes from the breakdown of rock.[br][b]Why the answer is right:[/b][ul][*]Rock.[/ul][b]Why the others are wrong:[/b][ul][*]Sand, gravel and silt are already products of weathering.[/ul][b]Answer:[/b] Rock",
+"ofp": "36033f52d872e958"
+},
+{
+"fp": "6aa65e76c4c0f6be",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soil type depends on climate, vegetation, topography and parent material.[br][b]Why the answer is right:[/b][ul][*]Farming systems.[/ul][b]Why the others are wrong:[/b][ul][*]The other four are the natural soil-forming factors.[/ul][b]Answer:[/b] Farming systems",
+"ofp": "f917922a39a7053f"
+},
+{
+"fp": "c9eb181fd3cbf37f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maize grows best on well-drained, fertile loamy soil.[br][b]Why the answer is right:[/b][ul][*]Loamy soil.[/ul][b]Why the others are wrong:[/b][ul][*]Sandy soil is too dry; clayey soil drains poorly.[/ul][b]Answer:[/b] Loamy soil",
+"ofp": "3d0e31cc45207dde"
+},
+{
+"fp": "ce811ee65830aaf5",
+"field": "option_a",
+"set": true,
+"new": "foreign exchange earnings",
+"ofp": "ea4338bbd421a079"
+},
+{
+"fp": "ce811ee65830aaf5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Agriculture's first role is to feed people and their animals.[br][b]Why the answer is right:[/b][ul][*]Food for man and his animals.[/ul][b]Why the others are wrong:[/b][ul][*]Raw materials, jobs and foreign exchange come after food.[/ul][b]Answer:[/b] Food for man and his animals",
+"ofp": "ea4338bbd421a079"
+},
+{
+"fp": "967142b081f350bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gestation runs from conception to giving birth (parturition).[br][b]Why the answer is right:[/b][ul][*]Between conception and parturition.[/ul][b]Why the others are wrong:[/b][ul][*]Ovulation, fertilisation and birth are single events, not the whole period.[/ul][b]Answer:[/b] Between conception and parturition",
+"ofp": "a8cacdbd04a5198f"
+},
+{
+"fp": "967142b081f350bc",
+"field": "option_b",
+"set": true,
+"new": "between conception and parturition",
+"ofp": "5c54dc06badc26e7"
+},
+{
+"fp": "967142b081f350bc",
+"field": "option_c",
+"set": true,
+"new": "of release of ovum from the ovary",
+"ofp": "5c54dc06badc26e7"
+},
+{
+"fp": "967142b081f350bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gestation runs from conception to giving birth (parturition).[br][b]Why the answer is right:[/b][ul][*]Between conception and parturition.[/ul][b]Why the others are wrong:[/b][ul][*]Ovulation, fertilisation and birth are single events, not the whole period.[/ul][b]Answer:[/b] Between conception and parturition",
+"ofp": "5c54dc06badc26e7"
+},
+{
+"fp": "b352d08eeb066f90",
+"field": "option_b",
+"set": true,
+"new": "follicle stimulating hormone",
+"ofp": "930bd1f523384565"
+},
+{
+"fp": "b352d08eeb066f90",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oxytocin causes milk let-down.[br][b]Why the answer is right:[/b][ul][*]Oxytocin.[/ul][b]Why the others are wrong:[/b][ul][*]Testosterone, FSH and androgen are reproductive hormones.[/ul][b]Answer:[/b] Oxytocin",
+"ofp": "930bd1f523384565"
+},
+{
+"fp": "3f9f60d7cd0fb14e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An adult male cattle is a bull.[br][b]Why the answer is right:[/b][ul][*]Bull.[/ul][b]Why the others are wrong:[/b][ul][*]A ram is a sheep, a boar is a pig, a buck is a goat or rabbit.[/ul][b]Answer:[/b] Bull",
+"ofp": "40c44ec1c2d764bb"
+},
+{
+"fp": "76cb24455cd87e30",
+"field": "option_a",
+"set": true,
+"new": "practising continuous grazing",
+"ofp": "19a70c9b9f4af12c"
+},
+{
+"fp": "76cb24455cd87e30",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Continuous grazing wears out rangeland; it does not improve it.[br][b]Why the answer is right:[/b][ul][*]Practising continuous grazing.[/ul][b]Why the others are wrong:[/b][ul][*]Weeding, reseeding and fertilising improve rangeland.[/ul][b]Answer:[/b] Practising continuous grazing",
+"ofp": "19a70c9b9f4af12c"
+},
+{
+"fp": "d1cfdfd09883b5cf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The miracidium is the larva of the liver fluke that enters the water snail.[br][b]Why the answer is right:[/b][ul][*]Liver fluke.[/ul][b]Why the others are wrong:[/b][ul][*]Roundworm, tapeworm and tick have no miracidium stage.[/ul][b]Answer:[/b] Liver fluke",
+"ofp": "f068693d884e3485"
+},
+{
+"fp": "33584cdaab4db8da",
+"field": "option_b",
+"set": true,
+"new": "sores on feet and tongue",
+"ofp": "654f3da273cdc0ab"
+},
+{
+"fp": "33584cdaab4db8da",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Foot and mouth disease causes drooling, sores and lameness, but not bloody diarrhoea.[br][b]Why the answer is right:[/b][ul][*]Blood-stained diarrhoea.[/ul][b]Why the others are wrong:[/b][ul][*]The other three are its signs.[/ul][b]Answer:[/b] Blood stained diarrhoea",
+"ofp": "654f3da273cdc0ab"
+},
+{
+"fp": "63ad49f5e9c18dba",
+"field": "correct_option",
+"old": "D",
+"new": "A",
+"ofp": "447486f41043b35b"
+},
+{
+"fp": "63ad49f5e9c18dba",
+"field": "option_a",
+"set": true,
+"new": "blocking bile ducts, thus preventing flow of bile",
+"ofp": "447486f41043b35b"
+},
+{
+"fp": "63ad49f5e9c18dba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Liver flukes block the bile ducts, so bile can't reach the gut to help absorb fat.[br][b]Why the answer is right:[/b][ul][*]Blocking bile ducts.[/ul][b]Why the others are wrong:[/b][ul][*]Flukes do not destroy enzymes directly.[/ul][b]Answer:[/b] Blocking bile ducts, thus preventing flow of bile",
+"ofp": "447486f41043b35b"
+},
+{
+"fp": "6657532e78b6255c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soaking adds water and makes fish spoil; it does not preserve.[br][b]Why the answer is right:[/b][ul][*]Soaking.[/ul][b]Why the others are wrong:[/b][ul][*]Drying, smoking and salting preserve fish.[/ul][b]Answer:[/b] Soaking",
+"ofp": "d6945d9c261ac2ba"
+},
+{
+"fp": "c4072020046037c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mating closely related animals is inbreeding.[br][b]Why the answer is right:[/b][ul][*]In-breeding.[/ul][b]Why the others are wrong:[/b][ul][*]Crossbreeding and outbreeding use unrelated animals.[/ul][b]Answer:[/b] In-breeding",
+"ofp": "ff93c32f1cf81c9d"
+},
+{
+"fp": "f6370a9aba823dcb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A subsidy lowers a farmer's cost, such as cheap fertiliser.[br][b]Why the answer is right:[/b][ul][*]Fertiliser at reduced price.[/ul][b]Why the others are wrong:[/b][ul][*]Loans must be repaid; they are not subsidies.[/ul][b]Answer:[/b] Supply of fertilizer to farmers at reduced price",
+"ofp": "92153a42180d26d5"
+},
+{
+"fp": "7dec257438e83ddd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A datum is a reference point, not a piece of surveying equipment.[br][b]Why the answer is right:[/b][ul][*]Datum.[/ul][b]Why the others are wrong:[/b][ul][*]Cross staff, Abney level and chain are surveying tools.[/ul][b]Answer:[/b] Datum",
+"ofp": "3cb4f1643656accc"
+},
+{
+"fp": "7dec257438e83ddd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A spade is a digging tool, not a surveying instrument.[br][b]Why the answer is right:[/b][ul][*]Spade.[/ul][b]Why the others are wrong:[/b][ul][*]Abney level, compass and Gunter's chain are used in surveying.[/ul][b]Answer:[/b] Spade",
+"ofp": "d8e5145487cc1ccf"
+},
+{
+"fp": "b3143109348e699a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Free use of inherited land is an advantage, not a problem.[br][b]Why the answer is right:[/b][ul][*]Right to free use of inherited land.[/ul][b]Why the others are wrong:[/b][ul][*]Small holdings, quarrels and restrictions are problems.[/ul][b]Answer:[/b] Right of individuals to free use and control of inherited land",
+"ofp": "bea847579b6d9390"
+},
+{
+"fp": "ea11e2f8014c8d02",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Heating and cooling make rocks expand and contract until they break into pieces.[br][b]Why the answer is right:[/b][ul][*]Fragmentation.[/ul][b]Why the others are wrong:[/b][ul][*]Sublimation and volatilisation are not rock processes.[/ul][b]Answer:[/b] Fragmentation",
+"ofp": "6005e7c668090025"
+},
+{
+"fp": "3f901ce1312527f7",
+"field": "question_text",
+"set": true,
+"new": "Which of the following factors influencing agricultural production is a biotic factor?",
+"ofp": "51e61ca3eab890e3"
+},
+{
+"fp": "3f901ce1312527f7",
+"field": "option_b",
+"set": true,
+"new": "soil pH",
+"ofp": "51e61ca3eab890e3"
+},
+{
+"fp": "3f901ce1312527f7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Parasites are living things, so they are a biotic factor.[br][b]Why the answer is right:[/b][ul][*]Parasite.[/ul][b]Why the others are wrong:[/b][ul][*]Soil pH, topography, texture and temperature are abiotic.[/ul][b]Answer:[/b] Parasite",
+"ofp": "51e61ca3eab890e3"
+},
+{
+"fp": "c950b673aa2daa44",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Good pest control saves crops and so reduces food shortage.[br][b]Why the answer is right:[/b][ul][*]Efficient pest control services.[/ul][b]Why the others are wrong:[/b][ul][*]Hoarding and illegal export make shortage worse.[/ul][b]Answer:[/b] Efficient pest control services",
+"ofp": "752ec7c871504f1f"
+},
+{
+"fp": "15af5502392a7a65",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Subsistence farming is done by smallholders for their families.[br][b]Why the answer is right:[/b][ul][*]Small farm holders.[/ul][b]Why the others are wrong:[/b][ul][*]Machines and large scale belong to commercial farming.[/ul][b]Answer:[/b] Small farm holders",
+"ofp": "fbd130e8ddacb780"
+},
+{
+"fp": "afc4aba12053878a",
+"field": "question_text",
+"set": true,
+"new": "An agricultural extension programme would fail to spread new ideas to farmers if the programme",
+"ofp": "6b20e63209ecf4e0"
+},
+{
+"fp": "afc4aba12053878a",
+"field": "option_c",
+"set": true,
+"new": "involves only highly trained extension specialists",
+"ofp": "6b20e63209ecf4e0"
+},
+{
+"fp": "afc4aba12053878a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Extension succeeds when it is flexible; a rigid programme fails.[br][b]Why the answer is right:[/b][ul][*]It is not kept flexible.[/ul][b]Why the others are wrong:[/b][ul][*]Research-based, people-centred, planned programmes succeed.[/ul][b]Answer:[/b] Is not kept flexible to contemporary technology",
+"ofp": "6b20e63209ecf4e0"
+},
+{
+"fp": "dcad8eb201e2d2b7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Feed consumption alone does not show an animal's worth.[br][b]Why the answer is right:[/b][ul][*]Feed consumption.[/ul][b]Why the others are wrong:[/b][ul][*]Egg output, mortality, weight and litter size are used in selection.[/ul][b]Answer:[/b] Feed consumption",
+"ofp": "28d667b129dfa69c"
+},
+{
+"fp": "87cce6503b92b6bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Consumer sovereignty means buyers decide what is produced.[br][b]Why the answer is right:[/b][ul][*]The consumer decides what to produce.[/ul][b]Why the others are wrong:[/b][ul][*]The farmer follows demand.[/ul][b]Answer:[/b] The consumer and not the farmer determines what to produce",
+"ofp": "b864171f42e275e4"
+},
+{
+"fp": "31ee0e201700c685",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is a correct description of the work of an agricultural extension agent?",
+"ofp": "7e4f58d2350fb44c"
+},
+{
+"fp": "31ee0e201700c685",
+"field": "option_e",
+"set": true,
+"new": "understudying researchers and recording their findings",
+"ofp": "7e4f58d2350fb44c"
+},
+{
+"fp": "31ee0e201700c685",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Extension agents teach farmers to use improved inputs and methods.[br][b]Why the answer is right:[/b][ul][*]Educating farmers on improved inputs.[/ul][b]Why the others are wrong:[/b][ul][*]Training school leavers is not their main job.[/ul][b]Answer:[/b] Educating farmers on the use of improved inputs and techniques in agriculture",
+"ofp": "7e4f58d2350fb44c"
+},
+{
+"fp": "6c431025686b21fe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sokoto Red is a breed of goat, not cattle.[br][b]Why the answer is right:[/b][ul][*]Sokoto red.[/ul][b]Why the others are wrong:[/b][ul][*]N'dama, Sokoto Gudali, White Fulani and Muturu are cattle.[/ul][b]Answer:[/b] Sokoto red",
+"ofp": "bcce4396552799c7"
+},
+{
+"fp": "1b67a743376bd232",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Poor management (dirty water, overcrowding, bad feeding) brings disease to a pond.[br][b]Why the answer is right:[/b][ul][*]Poor management practices.[/ul][b]Why the others are wrong:[/b][ul][*]Liming and fertilisation improve the pond.[/ul][b]Answer:[/b] Poor management practices",
+"ofp": "b1e11722180d2b55"
+},
+{
+"fp": "76a7613ed25e2b06",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A goat's oestrus cycle lasts about 18 to 21 days.[br][b]Why the answer is right:[/b][ul][*]18 - 21.[/ul][b]Why the others are wrong:[/b][ul][*]The other ranges are off.[/ul][b]Answer:[/b] 18 - 21",
+"ofp": "1c6464794aa1cbca"
+},
+{
+"fp": "b88dd6b80c00a5a6",
+"field": "option_c",
+"set": true,
+"new": "the system operates on a much lower line pressure than a sprinkler system",
+"ofp": "4bec8cb84bd07437"
+},
+{
+"fp": "b88dd6b80c00a5a6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Poor water distribution on steep slopes is a drawback, not an advantage.[br][b]Why the answer is right:[/b][ul][*]Poor efficiency on steep slopes.[/ul][b]Why the others are wrong:[/b][ul][*]The others are advantages of drip irrigation.[/ul][b]Answer:[/b] Its efficiency on water distribution in steep slopes is poor",
+"ofp": "4bec8cb84bd07437"
+},
+{
+"fp": "9b47f839317f0a30",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Windmills are used to pump water from wells.[br][b]Why the answer is right:[/b][ul][*]Pumping well water.[/ul][b]Why the others are wrong:[/b][ul][*]Ridging and broadcasting are not done by windmills.[/ul][b]Answer:[/b] Pumping well water",
+"ofp": "41af284e14662acb"
+},
+{
+"fp": "f8b4935d3836bfc5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The plough is the implement that breaks the soil first.[br][b]Why the answer is right:[/b][ul][*]Plough.[/ul][b]Why the others are wrong:[/b][ul][*]A harrow breaks clods; a tractor only pulls implements.[/ul][b]Answer:[/b] Plough",
+"ofp": "03c6751cd7e30429"
+},
+{
+"fp": "d8e1617eebd48fc3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Changes in temperature make rocks expand and contract, opening the first cracks.[br][b]Why the answer is right:[/b][ul][*]Temperature.[/ul][b]Why the others are wrong:[/b][ul][*]Ice works only after cracks exist.[/ul][b]Answer:[/b] Temperature",
+"ofp": "2b8309a902575301"
+},
+{
+"fp": "c869a128a85dcf00",
+"field": "question_text",
+"set": true,
+"new": "A soil with a pH range of 6.1 to 6.9 can be described as",
+"ofp": "d9791a6baa4bc9cd"
+},
+{
+"fp": "c869a128a85dcf00",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] pH 6.1 to 6.9 is just below neutral, so slightly acidic.[br][b]Why the answer is right:[/b][ul][*]Slightly acidic.[/ul][b]Why the others are wrong:[/b][ul][*]Neutral is 7; alkaline is above 7.[/ul][b]Answer:[/b] Slightly acidic",
+"ofp": "d9791a6baa4bc9cd"
+},
+{
+"fp": "b63c15513148abd1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Legumes in pastures supply protein.[br][b]Why the answer is right:[/b][ul][*]Proteins.[/ul][b]Why the others are wrong:[/b][ul][*]Grasses supply most carbohydrates.[/ul][b]Answer:[/b] Proteins",
+"ofp": "789ef098de87abd5"
+},
+{
+"fp": "8e068011449c1437",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mucuna is a cover crop, not normally grazed.[br][b]Why the answer is right:[/b][ul][*]Mucuna.[/ul][b]Why the others are wrong:[/b][ul][*]Centrosema, stylo and the grasses are pasture crops.[/ul][b]Answer:[/b] Mucuna",
+"ofp": "c7adf3105dfacfea"
+},
+{
+"fp": "87a5324000e3ca61",
+"field": "option_a",
+"set": true,
+"new": "rodents",
+"ofp": "8f6ae7c729189f6c"
+},
+{
+"fp": "87a5324000e3ca61",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Stem borer larvae tunnel inside maize stems, which then fall over.[br][b]Why the answer is right:[/b][ul][*]Stem borers.[/ul][b]Why the others are wrong:[/b][ul][*]Weevils attack stored grain.[/ul][b]Answer:[/b] Stem borers",
+"ofp": "8f6ae7c729189f6c"
+},
+{
+"fp": "3bdff8c09b3dd24c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Heavy rain washes nutrients out of the root zone.[br][b]Why the answer is right:[/b][ul][*]Leaching.[/ul][b]Why the others are wrong:[/b][ul][*]Low pH and erosion are less direct.[/ul][b]Answer:[/b] Leaching of soil nutrients",
+"ofp": "e2dc10b442e7f590"
+},
+{
+"fp": "d973d16038ddec9b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A biotic factor is a living thing; a predator is alive.[br][b]Why the answer is right:[/b][ul][*]Predator.[/ul][b]Why the others are wrong:[/b][ul][*]Rainfall, wind and soil structure are non-living (abiotic).[/ul][b]Answer:[/b] Predator",
+"ofp": "2163c9cf796589df"
+},
+{
+"fp": "d973d16038ddec9b",
+"field": "option_e",
+"set": true,
+"new": "temperature",
+"ofp": "cfda8d55d9d31043"
+},
+{
+"fp": "d973d16038ddec9b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A biotic factor is a living thing; a predator is alive.[br][b]Why the answer is right:[/b][ul][*]Predator.[/ul][b]Why the others are wrong:[/b][ul][*]Rainfall, wind and soil structure are non-living (abiotic).[/ul][b]Answer:[/b] Predator",
+"ofp": "cfda8d55d9d31043"
+},
+{
+"fp": "c9255ba1c032e466",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Phosphorus is needed in large amounts, a macro-nutrient.[br][b]Why the answer is right:[/b][ul][*]Phosphorus.[/ul][b]Why the others are wrong:[/b][ul][*]Zinc, iron, manganese and boron are micro-nutrients.[/ul][b]Answer:[/b] Phosphorus",
+"ofp": "7fa9a3a895c2b348"
+},
+{
+"fp": "042ec29e8f8e9658",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Marketing boards bought and sold farmers' crops.[br][b]Why the answer is right:[/b][ul][*]Marketing boards.[/ul][b]Why the others are wrong:[/b][ul][*]Schools and universities don't market crops.[/ul][b]Answer:[/b] Marketing boards",
+"ofp": "3cbcafbc740a8b5c"
+},
+{
+"fp": "73fe0cdf732c6619",
+"field": "option_a",
+"set": true,
+"new": "cotton, sorghum and tomato",
+"ofp": "703f6d7cf6da5576"
+},
+{
+"fp": "73fe0cdf732c6619",
+"field": "option_b",
+"set": true,
+"new": "oil palm, cocoa and tomato",
+"ofp": "703f6d7cf6da5576"
+},
+{
+"fp": "73fe0cdf732c6619",
+"field": "option_c",
+"set": true,
+"new": "cocoa, maize and rice",
+"ofp": "703f6d7cf6da5576"
+},
+{
+"fp": "73fe0cdf732c6619",
+"field": "option_d",
+"set": true,
+"new": "banana, coffee and tomato",
+"ofp": "703f6d7cf6da5576"
+},
+{
+"fp": "73fe0cdf732c6619",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oil palm, cocoa and tomato are raised in a nursery first.[br][b]Why the answer is right:[/b][ul][*]Oil palm, cocoa and tomato.[/ul][b]Why the others are wrong:[/b][ul][*]Sorghum, maize and rice are sown directly.[/ul][b]Answer:[/b] Oil palm, cocoa and tomato",
+"ofp": "703f6d7cf6da5576"
+},
+{
+"fp": "5acdee16f372d42c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Most West African herders let animals graze one area continuously.[br][b]Why the answer is right:[/b][ul][*]Continuous grazing.[/ul][b]Why the others are wrong:[/b][ul][*]Strip and zero grazing need more management.[/ul][b]Answer:[/b] Continuous grazing",
+"ofp": "f37dce7a8f7e8324"
+},
+{
+"fp": "b63d49f673117b2a",
+"field": "option_b",
+"set": true,
+"new": "increase the nitrogen content of soils",
+"ofp": "65f91523c33cc589"
+},
+{
+"fp": "b63d49f673117b2a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Legume cover crops increase soil microbes; they do not reduce them.[br][b]Why the answer is right:[/b][ul][*]Reduce soil microbes.[/ul][b]Why the others are wrong:[/b][ul][*]Binding soil, adding nitrogen and organic matter are their effects.[/ul][b]Answer:[/b] Reduce the soil microbial population",
+"ofp": "65f91523c33cc589"
+},
+{
+"fp": "48b115e2f3ae283c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Andropogon gayanus is gamba grass.[br][b]Why the answer is right:[/b][ul][*]Gamba grass.[/ul][b]Why the others are wrong:[/b][ul][*]Guinea grass is Panicum; elephant grass is Pennisetum.[/ul][b]Answer:[/b] Gamba grass",
+"ofp": "a2293382fdbe99f0"
+},
+{
+"fp": "e0b0ad6c9641c3fb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A good pasture is leafy; a high stem-to-leaf ratio is a poor feature.[br][b]Why the answer is right:[/b][ul][*]Too much stem compared with leaf.[/ul][b]Why the others are wrong:[/b][ul][*]Balanced nutrients, quality and resistance to trampling are good features.[/ul][b]Answer:[/b] High stem to leaf ratio",
+"ofp": "41a6d8aabc24a258"
+},
+{
+"fp": "e0b0ad6c9641c3fb",
+"field": "option_d",
+"set": true,
+"new": "low leaf to stem ratio",
+"ofp": "e8087cda5b440125"
+},
+{
+"fp": "e0b0ad6c9641c3fb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A good pasture is leafy; a high stem-to-leaf ratio is a poor feature.[br][b]Why the answer is right:[/b][ul][*]Too much stem compared with leaf.[/ul][b]Why the others are wrong:[/b][ul][*]Balanced nutrients, quality and resistance to trampling are good features.[/ul][b]Answer:[/b] Low leaf to stem ratio",
+"ofp": "e8087cda5b440125"
+},
+{
+"fp": "c27fb6e4f2055eb0",
+"field": "option_d",
+"set": true,
+"new": "resistance to pests",
+"ofp": "adea5303e5a42227"
+},
+{
+"fp": "c27fb6e4f2055eb0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Breeders aim at tolerance, uniform maturity and resistance, not at pollination.[br][b]Why the answer is right:[/b][ul][*]Adaptation to pollination.[/ul][b]Why the others are wrong:[/b][ul][*]The others are breeding aims.[/ul][b]Answer:[/b] Adaptation to pollination",
+"ofp": "adea5303e5a42227"
+},
+{
+"fp": "67068beca3b44821",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sperm cells are made in the testes (testicles).[br][b]Why the answer is right:[/b][ul][*]Testicles.[/ul][b]Why the others are wrong:[/b][ul][*]The penis, prostate and Cowper's glands carry or add fluid; they don't make sperm.[/ul][b]Answer:[/b] Testicles",
+"ofp": "a107c65934afca0e"
+},
+{
+"fp": "67068beca3b44821",
+"field": "option_e",
+"set": true,
+"new": "prostate gland",
+"ofp": "771a2c6c7f20c502"
+},
+{
+"fp": "67068beca3b44821",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sperm cells are made in the testes (testicles).[br][b]Why the answer is right:[/b][ul][*]Testicles.[/ul][b]Why the others are wrong:[/b][ul][*]The penis, prostate and Cowper's glands carry or add fluid; they don't make sperm.[/ul][b]Answer:[/b] Testicles",
+"ofp": "771a2c6c7f20c502"
+},
+{
+"fp": "8b95c4940dc05965",
+"field": "correct_option",
+"old": "A",
+"new": "B",
+"ofp": "33a20f18764d3504"
+},
+{
+"fp": "8b95c4940dc05965",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tax is paid by farmers; it is not help from government.[br][b]Why the answer is right:[/b][ul][*]Tax.[/ul][b]Why the others are wrong:[/b][ul][*]Loans, credit and subsidies are forms of assistance.[/ul][b]Answer:[/b] Tax",
+"ofp": "33a20f18764d3504"
+},
+{
+"fp": "0302617617dac94e",
+"field": "option_b",
+"set": true,
+"new": "camels, donkeys and horses",
+"ofp": "2edd07e0b1abdd17"
+},
+{
+"fp": "0302617617dac94e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Game reserves protect wild animals like lions, elephants and leopards.[br][b]Why the answer is right:[/b][ul][*]Lions, elephants and leopards.[/ul][b]Why the others are wrong:[/b][ul][*]Cattle and poultry are farm animals.[/ul][b]Answer:[/b] Lions,elephants and leopards",
+"ofp": "2edd07e0b1abdd17"
+},
+{
+"fp": "ce39faf1443bc3c0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Leased land is rented for a period.[br][b]Why the answer is right:[/b][ul][*]Allocated on a rental basis.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a gift or inheritance.[/ul][b]Answer:[/b] Allocated on a rental basis",
+"ofp": "e7bcdf783b12b518"
+},
+{
+"fp": "42ad77acc7a2c332",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Replacing old methods with modern ones is agricultural development.[br][b]Why the answer is right:[/b][ul][*]Development.[/ul][b]Why the others are wrong:[/b][ul][*]Diversification means adding new enterprises.[/ul][b]Answer:[/b] Development",
+"ofp": "ea83093d18e368bf"
+},
+{
+"fp": "a54ea0ea261ff29a",
+"field": "option_a",
+"set": true,
+"new": "quartzite",
+"ofp": "af0ed00e120a3f90"
+},
+{
+"fp": "a54ea0ea261ff29a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Igneous rocks formed deep in the crust are plutonic.[br][b]Why the answer is right:[/b][ul][*]Plutonic.[/ul][b]Why the others are wrong:[/b][ul][*]Volcanic rocks form at the surface.[/ul][b]Answer:[/b] Plutonic",
+"ofp": "af0ed00e120a3f90"
+},
+{
+"fp": "7de104bce4ee9ad9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mulching covers and protects the soil, so it does not remove nutrients.[br][b]Why the answer is right:[/b][ul][*]Mulching.[/ul][b]Why the others are wrong:[/b][ul][*]Erosion, harvesting, burning and leaching all take nutrients away.[/ul][b]Answer:[/b] Mulching",
+"ofp": "cac7efa55bb015e7"
+},
+{
+"fp": "7de104bce4ee9ad9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mulching covers and protects the soil, so it does not remove nutrients.[br][b]Why the answer is right:[/b][ul][*]Mulching.[/ul][b]Why the others are wrong:[/b][ul][*]Erosion, harvesting, burning and leaching all take nutrients away.[/ul][b]Answer:[/b] Mulching",
+"ofp": "be1c0acb9be008d6"
+},
+{
+"fp": "200ff7616e83d9ff",
+"field": "option_d",
+"set": true,
+"new": "disease control",
+"ofp": "52fd9217ea1b2970"
+},
+{
+"fp": "200ff7616e83d9ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Subsistence farms use the family's own labour.[br][b]Why the answer is right:[/b][ul][*]Labour from farm families.[/ul][b]Why the others are wrong:[/b][ul][*]Wholesale and bought seed belong to commercial farming.[/ul][b]Answer:[/b] Supply of labour by farm families",
+"ofp": "52fd9217ea1b2970"
+},
+{
+"fp": "72564eadb7d2a753",
+"field": "option_d",
+"set": true,
+"new": "serving as main source of foreign exchange",
+"ofp": "f17ce08448659482"
+},
+{
+"fp": "72564eadb7d2a753",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Nigeria the main foreign exchange earner is oil, not agriculture.[br][b]Why the answer is right:[/b][ul][*]Main source of foreign exchange.[/ul][b]Why the others are wrong:[/b][ul][*]Food, jobs, raw materials and income are true roles.[/ul][b]Answer:[/b] Serving as main source of foreign exchange",
+"ofp": "f17ce08448659482"
+},
+{
+"fp": "6ed4e469e2f73686",
+"field": "option_b",
+"set": true,
+"new": "provide lots of cheap protein",
+"ofp": "748eeebfc4029ef4"
+},
+{
+"fp": "6ed4e469e2f73686",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wildlife management mainly prevents species from dying out.[br][b]Why the answer is right:[/b][ul][*]Prevent extinction.[/ul][b]Why the others are wrong:[/b][ul][*]Cheap meat and exports are not its aim.[/ul][b]Answer:[/b] Prevent extinction of species",
+"ofp": "748eeebfc4029ef4"
+},
+{
+"fp": "a63c2cce22970ed4",
+"field": "option_a",
+"set": true,
+"new": "sedges",
+"ofp": "80ac54c0f3619d1d"
+},
+{
+"fp": "a63c2cce22970ed4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Epiphytes grow on other plants for support only.[br][b]Why the answer is right:[/b][ul][*]Epiphytes.[/ul][b]Why the others are wrong:[/b][ul][*]Saprophytes feed on dead matter.[/ul][b]Answer:[/b] Epiphytes",
+"ofp": "80ac54c0f3619d1d"
+},
+{
+"fp": "bb668ebe50074566",
+"field": "option_d",
+"set": true,
+"new": "nematode",
+"ofp": "51c1f1615bdd4af5"
+},
+{
+"fp": "bb668ebe50074566",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gummosis of citrus is caused by a fungus.[br][b]Why the answer is right:[/b][ul][*]Fungus.[/ul][b]Why the others are wrong:[/b][ul][*]It is not viral or bacterial.[/ul][b]Answer:[/b] Fungus",
+"ofp": "51c1f1615bdd4af5"
+},
+{
+"fp": "5f9ca21a5cbb13e8",
+"field": "option_b",
+"set": true,
+"new": "contains antibodies protecting them against diseases",
+"ofp": "696455a3330cad13"
+},
+{
+"fp": "5f9ca21a5cbb13e8",
+"field": "option_c",
+"set": true,
+"new": "provides them permanent immunity against diseases",
+"ofp": "696455a3330cad13"
+},
+{
+"fp": "5f9ca21a5cbb13e8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Colostrum carries antibodies that protect newborns.[br][b]Why the answer is right:[/b][ul][*]Antibodies.[/ul][b]Why the others are wrong:[/b][ul][*]Immunity from colostrum is temporary.[/ul][b]Answer:[/b] Contains antibodies protecting them against diseases",
+"ofp": "696455a3330cad13"
+},
+{
+"fp": "e251bdb6d0519c49",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A fowl's gut ends in a cloaca.[br][b]Why the answer is right:[/b][ul][*]Cloaca.[/ul][b]Why the others are wrong:[/b][ul][*]Cattle have an oesophageal groove.[/ul][b]Answer:[/b] Cloaca",
+"ofp": "16f5b0fdbe12ba14"
+},
+{
+"fp": "d8a63bb38f0cf9a5",
+"field": "option_a",
+"set": true,
+"new": "sugarcane, maize and banana",
+"ofp": "3b0e4943cacb49f0"
+},
+{
+"fp": "d8a63bb38f0cf9a5",
+"field": "option_c",
+"set": true,
+"new": "guinea corn, sugarcane and rubber",
+"ofp": "3b0e4943cacb49f0"
+},
+{
+"fp": "d8a63bb38f0cf9a5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Smut attacks cereals like rice, maize and guinea corn.[br][b]Why the answer is right:[/b][ul][*]Rice, maize and guinea corn.[/ul][b]Why the others are wrong:[/b][ul][*]Banana, rubber and yam aren't attacked.[/ul][b]Answer:[/b] Rice, maize and guinea corn",
+"ofp": "3b0e4943cacb49f0"
+},
+{
+"fp": "8686ae3b6c5b15a0",
+"field": "option_c",
+"set": true,
+"new": "hookworm",
+"ofp": "907b4285ddf546aa"
+},
+{
+"fp": "8686ae3b6c5b15a0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A tapeworm has both male and female organs.[br][b]Why the answer is right:[/b][ul][*]Tapeworm.[/ul][b]Why the others are wrong:[/b][ul][*]Trypanosomes, roundworms and hookworms have separate sexes.[/ul][b]Answer:[/b] Tapeworm",
+"ofp": "907b4285ddf546aa"
+},
+{
+"fp": "65ca3bb8220648e5",
+"field": "option_c",
+"set": true,
+"new": "rumen-reticulum-omasum-abomasum",
+"ofp": "3552a2b37ea94761"
+},
+{
+"fp": "65ca3bb8220648e5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Food passes rumen, reticulum, omasum, abomasum.[br][b]Why the answer is right:[/b][ul][*]Rumen-reticulum-omasum-abomasum.[/ul][b]Why the others are wrong:[/b][ul][*]The abomasum is last.[/ul][b]Answer:[/b] Rumen-reticulum-omasum-abomasum",
+"ofp": "3552a2b37ea94761"
+},
+{
+"fp": "55e2d6d479ac1901",
+"field": "option_d",
+"set": true,
+"new": "tectona",
+"ofp": "c62cf1fbe3b50d66"
+},
+{
+"fp": "55e2d6d479ac1901",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gmelina is the main pulpwood tree.[br][b]Why the answer is right:[/b][ul][*]Gmelina.[/ul][b]Why the others are wrong:[/b][ul][*]Teak is timber.[/ul][b]Answer:[/b] Gmelina",
+"ofp": "c62cf1fbe3b50d66"
+},
+{
+"fp": "7f378b34bfc67f34",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Birds such as poultry have air sacs.[br][b]Why the answer is right:[/b][ul][*]Poultry.[/ul][b]Why the others are wrong:[/b][ul][*]Mammals have none.[/ul][b]Answer:[/b] Poultry",
+"ofp": "5fd58a879a998d60"
+},
+{
+"fp": "f3bd160117c335f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Foot and mouth disease is caused by a virus.[br][b]Why the answer is right:[/b][ul][*]Virus.[/ul][b]Why the others are wrong:[/b][ul][*]Not bacterial.[/ul][b]Answer:[/b] Virus",
+"ofp": "66bd5a21f2307299"
+},
+{
+"fp": "3c0bfcdb5185a19a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maize streak is a virus spread by leafhoppers.[br][b]Why the answer is right:[/b][ul][*]Virus.[/ul][b]Why the others are wrong:[/b][ul][*]Not fungal.[/ul][b]Answer:[/b] Virus",
+"ofp": "f14509437d24a530"
+},
+{
+"fp": "998d579aa6aa797c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Manganese helps the plant form chlorophyll.[br][b]Why the answer is right:[/b][ul][*]Manganese.[/ul][b]Why the others are wrong:[/b][ul][*]Sodium and boron don't.[/ul][b]Answer:[/b] Manganese",
+"ofp": "e02401e5e56ebf0c"
+},
+{
+"fp": "998d579aa6aa797c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Magnesium is at the centre of chlorophyll.[br][b]Why the answer is right:[/b][ul][*]Magnesium.[/ul][b]Why the others are wrong:[/b][ul][*]Calcium builds cell walls.[/ul][b]Answer:[/b] Magnesium",
+"ofp": "f6410e90c84c1574"
+},
+{
+"fp": "0159324036d86659",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Removing an unproductive animal is culling.[br][b]Why the answer is right:[/b][ul][*]Culled.[/ul][b]Why the others are wrong:[/b][ul][*]Quarantine is for disease.[/ul][b]Answer:[/b] Culled",
+"ofp": "981542526c7eaa7a"
+},
+{
+"fp": "f9cf1722e9a3a08e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gypsum reduces soil alkalinity.[br][b]Why the answer is right:[/b][ul][*]Decrease soil alkalinity.[/ul][b]Why the others are wrong:[/b][ul][*]Lime lowers acidity.[/ul][b]Answer:[/b] Decrease soil alkalinity",
+"ofp": "2a167dcc82e6db54"
+},
+{
+"fp": "778da05bc628c377",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Customary tenure divides land among heirs, causing fragmentation.[br][b]Why the answer is right:[/b][ul][*]Fragmentation of lands.[/ul][b]Why the others are wrong:[/b][ul][*]It discourages large holdings.[/ul][b]Answer:[/b] Fragmentation of lands",
+"ofp": "2cd308fac555f3bf"
+},
+{
+"fp": "b9755aa74516a42f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fowls have a pair of caeca.[br][b]Why the answer is right:[/b][ul][*]Fowl.[/ul][b]Why the others are wrong:[/b][ul][*]Mammals have one caecum.[/ul][b]Answer:[/b] Fowl",
+"ofp": "9d67c9aebb0a283c"
+},
+{
+"fp": "577cb51e07347268",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Brooding hens sometimes abandon their eggs.[br][b]Why the answer is right:[/b][ul][*]Hens abandon eggs.[/ul][b]Why the others are wrong:[/b][ul][*]Hatching time is the same.[/ul][b]Answer:[/b] The brooding hens sometimes abandon the eggs",
+"ofp": "de80a71df4e946c9"
+},
+{
+"fp": "ebf26782e866c784",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Harvesting is not maintenance of ornamentals.[br][b]Why the answer is right:[/b][ul][*]Harvesting.[/ul][b]Why the others are wrong:[/b][ul][*]Pruning, weeding and watering maintain them.[/ul][b]Answer:[/b] Harvesting",
+"ofp": "b8b999637d2956f5"
+},
+{
+"fp": "8fc356b0018ea25e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Using living enemies is biological control.[br][b]Why the answer is right:[/b][ul][*]Biological control.[/ul][b]Why the others are wrong:[/b][ul][*]Chemical uses sprays.[/ul][b]Answer:[/b] Biological control",
+"ofp": "303f1593b26b0dd1"
+},
+{
+"fp": "f786fcfe60cea1e6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rhizobium and decay bacteria benefit crops.[br][b]Why the answer is right:[/b][ul][*]Bacteria.[/ul][b]Why the others are wrong:[/b][ul][*]Nematodes and viruses harm crops.[/ul][b]Answer:[/b] Bacteria",
+"ofp": "1ecb579c7c845fe5"
+},
+{
+"fp": "53739120b03d9de0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Money lenders give loans; they don't market produce.[br][b]Why the answer is right:[/b][ul][*]Money lenders.[/ul][b]Why the others are wrong:[/b][ul][*]Boards, retailers and middlemen market.[/ul][b]Answer:[/b] Money lenders",
+"ofp": "6e139b5fe944677c"
+},
+{
+"fp": "d856c85aef768cba",
+"field": "option_a",
+"set": true,
+"new": "ability of farmers to purchase modern farm implements",
+"ofp": "b46db0c5abd28b3f"
+},
+{
+"fp": "d856c85aef768cba",
+"field": "option_d",
+"set": true,
+"new": "continued adoption of the communal land holding system",
+"ofp": "b46db0c5abd28b3f"
+},
+{
+"fp": "d856c85aef768cba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Communal land holding hinders improvement.[br][b]Why the answer is right:[/b][ul][*]Continued communal land holding.[/ul][b]Why the others are wrong:[/b][ul][*]The others help.[/ul][b]Answer:[/b] Continued adoption of the communal land holding system",
+"ofp": "b46db0c5abd28b3f"
+},
+{
+"fp": "121c27707085dc65",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Combine harvesters harvest grain like rice.[br][b]Why the answer is right:[/b][ul][*]Rice.[/ul][b]Why the others are wrong:[/b][ul][*]Tomato and pepper are hand-picked.[/ul][b]Answer:[/b] Rice",
+"ofp": "5b81bbb757c56e6f"
+},
+{
+"fp": "48a565985697ab93",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Milking machines, incubators and refrigerators run on electricity.[br][b]Why the answer is right:[/b][ul][*]Milking machine, incubator and refrigerator.[/ul][b]Why the others are wrong:[/b][ul][*]Planters and harvesters use engines.[/ul][b]Answer:[/b] Milking machine, incubator and refrigerator",
+"ofp": "611efff9ef95aeec"
+},
+{
+"fp": "a7b9c02079086db8",
+"field": "correct_option",
+"old": "B",
+"new": "D",
+"ofp": "4320a5291309e4bd"
+},
+{
+"fp": "a7b9c02079086db8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A fish pond is best in a gently sloping valley where water collects and drains.[br][b]Why the answer is right:[/b][ul][*]A gently sloping valley.[/ul][b]Why the others are wrong:[/b][ul][*]Hilltops and steep slopes can't hold water.[/ul][b]Answer:[/b] A gently sloping valley",
+"ofp": "4320a5291309e4bd"
+},
+{
+"fp": "c964f8470fc148bf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cutting grass to feed housed animals is zero grazing.[br][b]Why the answer is right:[/b][ul][*]Zero grazing.[/ul][b]Why the others are wrong:[/b][ul][*]Rotational grazing moves animals.[/ul][b]Answer:[/b] Zero grazing",
+"ofp": "ba9290b22c70382b"
+},
+{
+"fp": "c2a7e0c21ea9b69d",
+"field": "option_b",
+"set": true,
+"new": "prevent the introduction of foreign diseases into a country",
+"ofp": "7a755d21d3191de9"
+},
+{
+"fp": "c2a7e0c21ea9b69d",
+"field": "option_d",
+"set": true,
+"new": "facilitate the rapid spread of foreign diseases",
+"ofp": "7a755d21d3191de9"
+},
+{
+"fp": "c2a7e0c21ea9b69d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Quarantine keeps foreign diseases out.[br][b]Why the answer is right:[/b][ul][*]Prevent foreign diseases.[/ul][b]Why the others are wrong:[/b][ul][*]It doesn't allow diseased imports.[/ul][b]Answer:[/b] Prevent the introduction of foreign diseases into a country",
+"ofp": "7a755d21d3191de9"
+},
+{
+"fp": "4dbfa81c560e98b9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Earthworm burrows improve soil structure.[br][b]Why the answer is right:[/b][ul][*]Improves soil structure.[/ul][b]Why the others are wrong:[/b][ul][*]Texture can't be changed.[/ul][b]Answer:[/b] Improves soil structure",
+"ofp": "258a9c8cb71150bc"
+},
+{
+"fp": "c3ba42b5e1313e01",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rhizobium fixes atmospheric nitrogen.[br][b]Why the answer is right:[/b][ul][*]Fixing nitrogen.[/ul][b]Why the others are wrong:[/b][ul][*]It doesn't make urea.[/ul][b]Answer:[/b] Fixing atmospheric nitrogen into the soil",
+"ofp": "dfa2e93593f8a3c6"
+},
+{
+"fp": "823c14bb459a94a2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Climate and soil set pasture distribution.[br][b]Why the answer is right:[/b][ul][*]Pests.[/ul][b]Why the others are wrong:[/b][ul][*]Wind, temperature and soil matter.[/ul][b]Answer:[/b] Pests",
+"ofp": "2c40cd3a994f6c82"
+},
+{
+"fp": "03ebbc09b548ded4",
+"field": "option_b",
+"set": true,
+"new": "fungal attack",
+"ofp": "edead30c51afb4f8"
+},
+{
+"fp": "03ebbc09b548ded4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bacteria spoil fresh fish fastest.[br][b]Why the answer is right:[/b][ul][*]Bacterial attack.[/ul][b]Why the others are wrong:[/b][ul][*]Low moisture slows spoilage.[/ul][b]Answer:[/b] Bacterial attack",
+"ofp": "edead30c51afb4f8"
+},
+{
+"fp": "e58921459607c92b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] West Africa's natural grasslands are the Guinea savanna.[br][b]Why the answer is right:[/b][ul][*]Guinea savanna.[/ul][b]Why the others are wrong:[/b][ul][*]Rain forest is forest.[/ul][b]Answer:[/b] Guinea savanna",
+"ofp": "70ef6d8afd64f5bf"
+},
+{
+"fp": "3a8011b836f4c013",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Better produce is a benefit, not a side effect.[br][b]Why the answer is right:[/b][ul][*]Improved quality.[/ul][b]Why the others are wrong:[/b][ul][*]Pollution and poisoning are side effects.[/ul][b]Answer:[/b] Improved quality of farm produce",
+"ofp": "c91e849045623bb7"
+},
+{
+"fp": "1d718b0cb39fd8f3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Banks need collateral, which farmers lack.[br][b]Why the answer is right:[/b][ul][*]No collateral security.[/ul][b]Why the others are wrong:[/b][ul][*]Tax papers matter less.[/ul][b]Answer:[/b] Have no collateral security",
+"ofp": "10628fabae300bb1"
+},
+{
+"fp": "a07a3125f06d8f91",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Paper is made from wood pulp.[br][b]Why the answer is right:[/b][ul][*]Pulp.[/ul][b]Why the others are wrong:[/b][ul][*]Latex makes rubber.[/ul][b]Answer:[/b] Pulp",
+"ofp": "9b45d88a6f7528e9"
+},
+{
+"fp": "69323dae24f991fe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rubbing soil between fingers shows its texture quickly.[br][b]Why the answer is right:[/b][ul][*]Feeling.[/ul][b]Why the others are wrong:[/b][ul][*]Sieving needs equipment.[/ul][b]Answer:[/b] Feeling",
+"ofp": "1facd78a01d01f04"
+},
+{
+"fp": "e21d75440603d5ff",
+"field": "option_a",
+"set": true,
+"new": "is easily drained",
+"ofp": "f5c089966d75888e"
+},
+{
+"fp": "e21d75440603d5ff",
+"field": "option_d",
+"set": true,
+"new": "contains all essential plant nutrients in suitable proportion",
+"ofp": "f5c089966d75888e"
+},
+{
+"fp": "e21d75440603d5ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A fertile soil holds all essential nutrients in the right proportion.[br][b]Why the answer is right:[/b][ul][*]All essential nutrients.[/ul][b]Why the others are wrong:[/b][ul][*]Drainage alone is not fertility.[/ul][b]Answer:[/b] Contains all essential plant nutrients in suitable proportion",
+"ofp": "f5c089966d75888e"
+},
+{
+"fp": "f87d6c6646d255a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Crop rotation does not itself add humus.[br][b]Why the answer is right:[/b][ul][*]Adding humus.[/ul][b]Why the others are wrong:[/b][ul][*]It keeps fertility and cuts pests.[/ul][b]Answer:[/b] Adding humus to the soil",
+"ofp": "b04e2b18e096e5cf"
+},
+{
+"fp": "6d89c0df260363da",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ginning separates cotton lint from seed.[br][b]Why the answer is right:[/b][ul][*]Cotton.[/ul][b]Why the others are wrong:[/b][ul][*]Cocoa is fermented.[/ul][b]Answer:[/b] Cotton",
+"ofp": "627b83e4f4910bfb"
+},
+{
+"fp": "d1aa447e0ae9b261",
+"field": "option_d",
+"set": true,
+"new": "tubers",
+"ofp": "3d4a71d8b367e016"
+},
+{
+"fp": "d1aa447e0ae9b261",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ginger is grown from rhizomes.[br][b]Why the answer is right:[/b][ul][*]Rhizomes.[/ul][b]Why the others are wrong:[/b][ul][*]Not suckers or seed.[/ul][b]Answer:[/b] Rhizomes",
+"ofp": "3d4a71d8b367e016"
+},
+{
+"fp": "a46323dffc5a36a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Planting varieties of timber is good management.[br][b]Why the answer is right:[/b][ul][*]Planting different varieties.[/ul][b]Why the others are wrong:[/b][ul][*]The others are problems.[/ul][b]Answer:[/b] Planting different varieties of timber",
+"ofp": "2ae917cdf05fa81b"
+},
+{
+"fp": "551985b5be004891",
+"field": "option_c",
+"set": true,
+"new": "Maize",
+"ofp": "147b826d7f07db62"
+},
+{
+"fp": "551985b5be004891",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Callosobruchus is the cowpea weevil.[br][b]Why the answer is right:[/b][ul][*]Cowpea.[/ul][b]Why the others are wrong:[/b][ul][*]It doesn't attack cereals.[/ul][b]Answer:[/b] Cowpea",
+"ofp": "147b826d7f07db62"
+},
+{
+"fp": "35e60dc34ad17a36",
+"field": "option_c",
+"set": true,
+"new": "it is subject to depreciation",
+"ofp": "a73f207b1ec546d4"
+},
+{
+"fp": "35e60dc34ad17a36",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Land can't be moved.[br][b]Why the answer is right:[/b][ul][*]It can be relocated.[/ul][b]Why the others are wrong:[/b][ul][*]Land is limited and used for farming.[/ul][b]Answer:[/b] It can be relocated",
+"ofp": "a73f207b1ec546d4"
+},
+{
+"fp": "86c6ecb239245ade",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sexual propagation uses seeds.[br][b]Why the answer is right:[/b][ul][*]Seeds.[/ul][b]Why the others are wrong:[/b][ul][*]Bulbs and cuttings are vegetative.[/ul][b]Answer:[/b] Seeds",
+"ofp": "ca57a458b841aa36"
+},
+{
+"fp": "da612692e059f1eb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Machines replace workers, so mechanisation does not promote employment.[br][b]Why the answer is right:[/b][ul][*]Promote employment.[/ul][b]Why the others are wrong:[/b][ul][*]It needs capital and machinery.[/ul][b]Answer:[/b] Promote employment",
+"ofp": "009975b7ce0eced0"
+},
+{
+"fp": "a5193a9c6e1e8e47",
+"field": "option_a",
+"set": true,
+"new": "uncoordinated gait",
+"ofp": "547b5312f5f27a61"
+},
+{
+"fp": "a5193a9c6e1e8e47",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Increased appetite is not a sign of illness.[br][b]Why the answer is right:[/b][ul][*]Increased appetite.[/ul][b]Why the others are wrong:[/b][ul][*]Dull eyes and fever are signs.[/ul][b]Answer:[/b] Increased appetite",
+"ofp": "547b5312f5f27a61"
+},
+{
+"fp": "10016ac9510b311a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Marble is metamorphosed limestone.[br][b]Why the answer is right:[/b][ul][*]Limestone.[/ul][b]Why the others are wrong:[/b][ul][*]Clay forms slate.[/ul][b]Answer:[/b] Limestone",
+"ofp": "66c883465031cd57"
+},
+{
+"fp": "9b92540d167cfa3e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Limestone is sedimentary.[br][b]Why the answer is right:[/b][ul][*]Limestone.[/ul][b]Why the others are wrong:[/b][ul][*]Gabbro and granite are igneous.[/ul][b]Answer:[/b] Limestone",
+"ofp": "2f2c138c4a4c8472"
 }
 ]
