@@ -177234,5 +177234,117 @@
 "set": true,
 "new": "[b](a)(i)[/b] When the lamp is placed at the principal focus of a parabolic mirror, all the rays striking the mirror are reflected as a strong parallel beam. The beam does not spread out, so it lights the road far ahead.[br][b](ii)[/b][br][img: /static/uploads/mock_jamb/c6d03de4737b07fc.png][br][b](b)(i)[/b] Any two of: measuring the depth of the sea (echo sounding, sonar); locating shoals of fish or submarines; ultrasound scanning in medicine; prospecting for oil and minerals; measuring the speed of sound.[br][b](ii)[/b] Let PH = x and v be the speed of sound. The sound travels to the tower and back.[br]At P: \\(2x = 1.20v\\) ... (1)[br]At Q: \\(2(x + 40) = 1.45v\\) ... (2)[br](2) − (1): \\(80 = 0.25v\\), so \\(v = 320\\ \\text{m s}^{-1}\\)[br](I) From (1): \\(x = \\frac{1.20 \\times 320}{2} = 192\\ \\text{m}\\)[br](II) Speed of sound = 320 m s\\(^{-1}\\)[br][b](c)(i)[/b] The absolute refractive index of a medium is the ratio of the speed of light in a vacuum to the speed of light in the medium: \\(n = \\frac{c}{v}\\).[br][b](ii)[/b] Apparent depth \\(= \\frac{\\text{real depth}}{n}\\) for each layer:[br]Liquid A: \\(\\frac{13}{1.3} = 10.0\\ \\text{cm}\\); liquid B: \\(\\frac{14}{1.4} = 10.0\\ \\text{cm}\\)[br]Total apparent depth = 20.0 cm; real depth = 13 + 14 = 27 cm.[br]Displacement of the coin = 27 − 20 = 7.0 cm (it appears raised by 7.0 cm).",
 "ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5e8801ccd1b04651",
+"field": "question_text",
+"set": true,
+"new": "The diagram above shows a pH scale with a pointer indicating the pH of a soil sample.\n(a) Comment on the pH status of the soil sample as indicated by the pointer.\n(b) State three factors responsible for alkalinity in soil.\n(c) State three factors responsible for acidity in soil.\n(d) State two ways of correcting alkalinity in soil.\n(e) List five liming materials.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5e8801ccd1b04651",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] The pointer reads pH 5.0. The soil is acidic (moderately acidic), since a pH below 7 is acidic. Most crops grow best at pH 6.0–7.0, so this soil may need liming.[br][b](b)[/b] Factors responsible for soil alkalinity:[ul][*]Low rainfall (arid and semi-arid areas), so basic salts are not leached away.[*]High evaporation, which draws salts up to the surface.[*]Parent rock rich in calcium, magnesium or sodium (such as limestone).[*]Over-liming or heavy use of basic fertilisers.[*]Irrigation with water containing dissolved salts.[/ul][b](c)[/b] Factors responsible for soil acidity:[ul][*]Leaching of basic cations (calcium, magnesium, potassium) by heavy rainfall.[*]Use of acid-forming fertilisers such as ammonium sulphate.[*]Acidic parent material (such as granite).[*]Removal of basic nutrients by crops at harvest.[*]Decomposition of organic matter, which releases organic acids and carbon(IV) oxide.[/ul][b](d)[/b] Correcting alkalinity:[ul][*]Adding sulphur or gypsum to the soil.[*]Using acid-forming fertilisers such as ammonium sulphate.[*]Adding organic matter (manure, compost).[*]Flooding and good drainage to leach out excess salts.[/ul][b](e)[/b] Liming materials:[ul][*]Ground limestone (calcium trioxocarbonate(IV), CaCO\\(_{3}\\))[*]Quicklime (calcium oxide, CaO)[*]Slaked (hydrated) lime (calcium hydroxide, Ca(OH)\\(_{2}\\))[*]Dolomite (calcium magnesium carbonate)[*]Wood ash[*]Marl and basic slag[/ul]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a9b85a080b5d9080",
+"field": "question_text",
+"set": true,
+"new": "Study the experimental set-ups I and II shown above and use them to answer the questions that follow.\n(a) State the major difference between set-ups I and II.\n(b) State the aim of the experiment.\n(c)(i) What will happen to the lime water in I and in II at the end of the experiment?\n(ii) Give a reason for your answer in (c)(i).\n(d) What conclusion can be drawn from the experiment?\n(e) Explain three ways in which your conclusion in (d) is important to the soil.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a9b85a080b5d9080",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] Set-up I contains fresh (moist, unheated) soil, while set-up II contains soil that has been heated strongly (sterilised). Set-up II is the control.[br][b](b)[/b] To show that soil contains living organisms (micro-organisms).[br][b](c)(i)[/b] The lime water in I turns milky; the lime water in II stays clear.[br][b](ii)[/b] The living organisms in the fresh soil respire and give out carbon(IV) oxide, which turns lime water milky. Heating killed the organisms in the soil in II, so no carbon(IV) oxide is produced there.[br][b](d)[/b] Soil contains living organisms which respire.[br][b](e)[/b][ul][*]Decomposition: micro-organisms break down plant and animal remains into humus, releasing nutrients for crops.[*]Nitrogen fixation: bacteria such as Rhizobium and Azotobacter fix atmospheric nitrogen into forms plants can use.[*]Soil structure and aeration: earthworms and other organisms burrow, mix the soil, improve drainage and aeration, and their secretions bind particles into crumbs.[/ul]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b93f37ba2e1dc2ef",
+"field": "question_text",
+"set": true,
+"new": "The diagram above shows the cross-section of a citrus fruit. Study it and answer the questions that follow.\n(a) Identify the fruit.\n(b) What type of fruit is it?\n(c) Name the parts labelled A to D.\n(d) State three varieties (cultivars) of citrus.\n(e) State: (i) the usual method of propagation; (ii) the period from planting to first fruiting.\n(f) List: (i) two diseases; (ii) two pests of citrus.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b93f37ba2e1dc2ef",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] Orange (sweet orange, a citrus fruit).[br][b](b)[/b] A succulent fruit called a hesperidium (a special type of berry).[br][b](c)[/b] A: epicarp (the coloured rind with oil glands); B: mesocarp (the white, spongy layer, albedo); C: endocarp (the segment walls containing the juice sacs); D: seed.[br][b](d)[/b] Any three of: sweet orange (such as Valencia and Washington navel), grapefruit, lemon, lime, tangerine (mandarin), tangelo, bitter (sour) orange.[br][b](e)(i)[/b] Budding (a vegetative method) of the chosen variety onto a hardy rootstock such as rough lemon or sour orange; it can also be raised from seed.[br][b](ii)[/b] Budded trees begin to fruit about 3 to 5 years after transplanting (seedlings take longer, about 6 to 8 years).[br][b](f)(i)[/b] Diseases: gummosis (foot rot), tristeza (quick decline), citrus scab, citrus canker, greening.[br][b](ii)[/b] Pests: aphids, scale insects, citrus red mites, fruit flies, thrips, leaf miners.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "670352bfb2687871",
+"field": "question_text",
+"set": true,
+"new": "(a) Identify the fruit shown in the diagram above (a longitudinal section).\n(b) Name the parts labelled A to D.\n(c) Outline the stages involved in the cultivation of the crop that bears the fruit.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "670352bfb2687871",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] Coconut (a fibrous drupe).[br][b](b)[/b] A: epicarp (exocarp), the smooth outer skin; B: mesocarp (the fibrous husk); C: endocarp (the hard shell); D: kernel (the white endosperm or 'meat').[br][b](c)[/b] Stages in growing coconut:[ul][*]Selection of seed nuts: choose mature, heavy nuts from high-yielding parent palms.[*]Nursery: plant the nuts in a nursery about 30–60 cm apart; water, shade, weed and control pests until the seedlings are 9–12 months old.[*]Land preparation: clear the land, remove stumps and mark out the field.[*]Transplanting: dig holes and plant the seedlings at about 8 m × 8 m (triangular or square pattern) at the start of the rains.[*]Cultural practices: apply manure or fertiliser, weed regularly or grow a cover crop, and mulch.[*]Pest and disease control: control rhinoceros beetles, red palm weevils and diseases such as lethal yellowing.[*]Harvesting: palms begin to bear from about 5–7 years; mature nuts are harvested by climbing or with a long pole.[*]Processing: husk the nuts, split them, and dry the kernel to make copra for oil extraction.[/ul]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "30c3ebf138d2d70e",
+"field": "question_text",
+"set": true,
+"new": "The diagram above shows the result of an experiment to determine soil texture: a soil sample was shaken with water in a measuring cylinder and left to settle.\n(a) Name the parts labelled A to F.\n(b) List four major constituents of soil.\n(c) State three other methods that can be used to determine soil texture.\n(d) Explain two ways in which soil texture is important to the farmer.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "30c3ebf138d2d70e",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] A: floating organic matter; B: water; C: clay; D: silt; E: sand; F: gravel (small stones). The largest, heaviest particles settle first at the bottom; the finest (clay) settle last.[br][b](b)[/b] Mineral matter (sand, silt and clay particles), organic matter (humus), soil water, soil air, and living organisms.[br][b](c)[/b] Any three of: the feel method (rubbing moist soil between the fingers); the moulding (ball and ribbon) method; the sieve (mechanical) analysis method; the pipette method; the hydrometer method.[br][b](d)[/b][ul][*]Texture decides how much water the soil holds and how well it drains: clay soils hold much water but drain poorly; sandy soils drain quickly and dry out.[*]It affects aeration, nutrient holding and leaching, so it helps the farmer choose suitable crops, fertilisers and irrigation.[*]It decides how easy the soil is to till: sandy soils are light and easy to work, clay soils are heavy and sticky.[/ul]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "1ee4ba63609305e9",
+"field": "question_text",
+"set": true,
+"new": "Study the experimental set-up labelled A above and use it to answer the following questions.\n(a) State the aim of the experiment.\n(b) Describe briefly the procedure for carrying out the experiment.\n(c) Describe your observation in the set-up.\n(d) Outline how the proportions of the different soil particles can be estimated.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "1ee4ba63609305e9",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] To determine the texture of a soil, that is, the proportions of the different particle sizes (sand, silt and clay) in it.[br][b](b)[/b][ul][*]Put a known quantity of soil (about one-quarter of the cylinder) into a measuring cylinder.[*]Add water until the cylinder is about three-quarters full, with a pinch of sodium carbonate or a little detergent to separate the particles.[*]Cover the cylinder and shake it vigorously for a few minutes.[*]Leave it to stand undisturbed for several hours (or overnight) for the particles to settle.[/ul][b](c)[/b] The soil settles in layers according to particle size and weight: gravel at the bottom, then sand, silt and clay on top; the water above is cloudy at first and clears slowly; organic matter floats on the surface.[br][b](d)[/b] Measure the total height of the settled soil (T) and the height of each layer, then work out each layer as a percentage of the total:[br]\\(\\%\\ \\text{sand} = \\frac{\\text{height of sand}}{T} \\times 100\\), \\(\\%\\ \\text{silt} = \\frac{\\text{height of silt}}{T} \\times 100\\), \\(\\%\\ \\text{clay} = \\frac{\\text{height of clay}}{T} \\times 100\\).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "779e1841c16db590",
+"field": "question_text",
+"set": true,
+"new": "Study the experimental set-ups labelled A, B and C above.\n(a) What is the aim of the experiment?\n(b) List the set-ups in the order in which water has risen through the soil samples, starting with the highest.\n(c) List six items of apparatus used in the experiment.\n(d) Describe briefly the procedure for setting up the experiment.\n(e) Why is there a difference in the water levels of the soil samples in set-ups B and C?",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "779e1841c16db590",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] To compare the capillary rise of water (capillarity) in different soil types: clay, loam and sand.[br][b](b)[/b] A (clay) – highest; B (loam); C (sand) – lowest.[br][b](c)[/b] Any six of: three glass tubes of equal length and width; cotton wool; dry clay, loam and sandy soil samples; a trough (or large beaker) of water; retort stands and clamps; a metre rule; a stopwatch or clock.[br][b](d)[/b][ul][*]Plug one end of each glass tube with cotton wool.[*]Dry the soil samples and break up the lumps.[*]Fill each tube with an equal amount of one soil, tapping gently to pack it evenly.[*]Clamp the tubes upright with their plugged ends dipping in the water in the trough.[*]Leave them to stand and measure the height to which water rises in each tube at regular intervals.[/ul][b](e)[/b] Loam (B) has smaller pores (micropores) than sand (C). Water rises higher in narrower pores because the capillary attraction between the water and the particles is stronger. Sand has large pores, so its capillary rise is small (although water may move faster in it at first).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a9471f736f906d01",
+"field": "question_text",
+"set": true,
+"new": "Study the experimental set-ups labelled A, B and C above.\n(a) What is the aim of the experiment?\n(b) List the set-ups in the order in which water has risen through the soil samples, starting with the highest.\n(c) List six items of apparatus used in the experiment.\n(d) Describe briefly the procedure for setting up the experiment.\n(e) Why is there a difference in the water levels of the soil samples in set-ups B and C?",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "a9471f736f906d01",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] To compare the capillary rise of water (capillarity) in different soil types: clay, loam and sand.[br][b](b)[/b] A (clay) – highest; B (loam); C (sand) – lowest.[br][b](c)[/b] Any six of: three glass tubes of equal length and width; cotton wool; dry clay, loam and sandy soil samples; a trough (or large beaker) of water; retort stands and clamps; a metre rule; a stopwatch or clock.[br][b](d)[/b][ul][*]Plug one end of each glass tube with cotton wool.[*]Dry the soil samples and break up the lumps.[*]Fill each tube with an equal amount of one soil, tapping gently to pack it evenly.[*]Clamp the tubes upright with their plugged ends dipping in the water in the trough.[*]Leave them to stand and measure the height to which water rises in each tube at regular intervals.[/ul][b](e)[/b] Loam (B) has smaller pores (micropores) than sand (C). Water rises higher in narrower pores because the capillary attraction between the water and the particles is stronger. Sand has large pores, so its capillary rise is small (although water may move faster in it at first).",
+"ofp": "da39a3ee5e6b4b0d"
 }
 ]
