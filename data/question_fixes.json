@@ -53720,5 +53720,521 @@
 "field": "explanation",
 "set": true,
 "new": "[b]Key idea:[/b] The human dental formula: \\(i\\frac{2}{2}\\,c\\frac{1}{1}\\,pm\\frac{2}{2}\\,m\\frac{3}{3}\\) on each side.[br][b]Why the answer is right:[/b][ul][*]Each jaw has 2 pairs of incisors, 1 pair of canines, 2 pairs of premolars and 3 pairs of molars.[*]So two pairs of incisors above and three pairs of molars below is correct.[/ul][b]Why the others are wrong:[/b][ul][*]There are 2 pairs of premolars, not 3, on the lower jaw.[*]There are 2 pairs of premolars, not 3.[*]There are 3 pairs of molars, not 4.[/ul][b]Answer:[/b] Two pairs of incisors are on the upper jaw and three pairs of molars are on the lower jaw[br][b]Remember:[/b] 32 teeth: 8 incisors, 4 canines, 8 premolars, 12 molars."
+},
+{
+"fp": "08dcf6535f3e1879",
+"field": "question_text",
+"set": true,
+"new": "The IUPAC name for \\(CH_2{=}CH{-}CH(CH_3){-}CH_3\\) is"
+},
+{
+"fp": "08dcf6535f3e1879",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Number the longest chain so the double bond gets the lowest number.[br][b]Why the answer is right:[/b][ul][*]The chain has four carbons, so the parent is butene. Numbering from the \\(CH_2{=}\\) end puts the double bond at carbon 1 and the methyl group at carbon 3.[*]The name is 3-methylbut-1-ene.[/ul][b]Why the others are wrong:[/b][ul][*]Numbering from the wrong end gives the double bond the higher number 3.[*]There is no double bond at carbon 4 of a four-carbon chain.[*]The double bond is between carbons 1 and 2, not 2 and 3.[*]The main chain has four carbons, not five.[/ul][b]Answer:[/b] 3-methylbut-1-ene[br][b]Remember:[/b] The double bond (the functional group) gets the lowest possible number."
+},
+{
+"fp": "cf61867affa54046",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "cf61867affa54046",
+"field": "question_text",
+"set": true,
+"new": "A current of 10.0 A was passed for 1 hour through copper(II) tetraoxosulphate(VI) solution between copper electrodes. Which of the following observations would be correct? (1 Faraday = 96 500 C) (i) 0.186 mole of copper dissolves from the anode. (ii) 0.372 mole of copper is deposited on the cathode. (iii) The concentration of \\(Cu^{2+}\\) ions in the solution remains unchanged. (iv) The concentration of \\(Cu^{2+}\\) ions in the solution decreases."
+},
+{
+"fp": "cf61867affa54046",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] With copper electrodes, copper moves from the anode to the cathode.[br][b]Why the answer is right:[/b][ul][*]Charge \\(= It = 10.0 \\times 3600 = 36\\,000\\ \\text{C}\\), which is \\(\\frac{36\\,000}{96\\,500} = 0.373\\ \\text{F}\\).[*]\\(Cu^{2+} + 2e^- \\rightarrow Cu\\) needs 2 F per mole, so \\(\\frac{0.373}{2} = 0.186\\) mol dissolves from the anode, and the same amount is deposited.[*]Every \\(Cu^{2+}\\) ion removed at the cathode is replaced from the anode, so the concentration does not change. (i) and (iii) are correct.[/ul][b]Why the others are wrong:[/b][ul][*](ii) is wrong: 0.372 is the number of faradays, not moles of copper.[*](iv) is wrong: the anode replaces the copper ions.[/ul][b]Answer:[/b] I and iii[br][b]Watch out:[/b] Divide the faradays by the charge on the ion (2 for copper)."
+},
+{
+"fp": "018fb158b52cfed1",
+"field": "question_text",
+"set": true,
+"new": "How many structural isomers are there of the cycloalkane with molecular formula \\(C_5H_{10}\\)?"
+},
+{
+"fp": "018fb158b52cfed1",
+"field": "option_d",
+"set": true,
+"new": "five isomers"
+},
+{
+"fp": "018fb158b52cfed1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Draw every ring size with the leftover carbons as branches.[br][b]Why the answer is right:[/b][ul][*]5-carbon ring: cyclopentane.[*]4-carbon ring: methylcyclobutane.[*]3-carbon ring: ethylcyclopropane, 1,1-dimethylcyclopropane and 1,2-dimethylcyclopropane.[*]That is five structural isomers.[/ul][b]Why the others are wrong:[/b][ul][*]One isomer counts only cyclopentane.[*]Two isomers stops at the four-carbon ring.[*]Three isomers leaves out the branched cyclopropanes.[/ul][b]Answer:[/b] Five isomers"
+},
+{
+"fp": "13122213503ec91f",
+"field": "question_text",
+"set": true,
+"new": "What volume of 1.0 M hydrochloric acid must be diluted to obtain \\(1\\ \\text{dm}^3\\) of 0.05 M acid?"
+},
+{
+"fp": "13122213503ec91f",
+"field": "option_a",
+"set": true,
+"new": "\\(0.05\\ \\text{dm}^3\\)"
+},
+{
+"fp": "13122213503ec91f",
+"field": "option_b",
+"set": true,
+"new": "\\(0.10\\ \\text{dm}^3\\)"
+},
+{
+"fp": "13122213503ec91f",
+"field": "option_c",
+"set": true,
+"new": "\\(0.55\\ \\text{dm}^3\\)"
+},
+{
+"fp": "13122213503ec91f",
+"field": "option_d",
+"set": true,
+"new": "\\(11.0\\ \\text{dm}^3\\)"
+},
+{
+"fp": "13122213503ec91f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] On dilution the moles of acid stay the same: \\(C_1V_1 = C_2V_2\\).[br][b]Why the answer is right:[/b][ul][*]\\(1.0 \\times V_1 = 0.05 \\times 1\\)[*]\\(V_1 = 0.05\\ \\text{dm}^3\\)[/ul][b]Why the others are wrong:[/b][ul][*]0.10 dm³ would give 0.10 M.[*]0.55 dm³ would give 0.55 M.[*]11.0 dm³ is more than the final volume.[/ul][b]Answer:[/b] \\(0.05\\ \\text{dm}^3\\)"
+},
+{
+"fp": "e06c7b5d05adb6d1",
+"field": "question_text",
+"set": true,
+"new": "What volume of \\(CO_2\\) at s.t.p. would be obtained by reacting 0.10 g of calcium trioxocarbonate(IV) with excess acid? (Ca = 40, C = 12, O = 16; molar volume at s.t.p. = \\(22.4\\ \\text{dm}^3\\))"
+},
+{
+"fp": "e06c7b5d05adb6d1",
+"field": "option_a",
+"set": true,
+"new": "\\(2.24\\ \\text{cm}^3\\)"
+},
+{
+"fp": "e06c7b5d05adb6d1",
+"field": "option_b",
+"set": true,
+"new": "\\(22.4\\ \\text{cm}^3\\)"
+},
+{
+"fp": "e06c7b5d05adb6d1",
+"field": "option_c",
+"set": true,
+"new": "\\(224\\ \\text{cm}^3\\)"
+},
+{
+"fp": "e06c7b5d05adb6d1",
+"field": "option_d",
+"set": true,
+"new": "\\(2240\\ \\text{cm}^3\\)"
+},
+{
+"fp": "e06c7b5d05adb6d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] \\(CaCO_3 + 2HCl \\rightarrow CaCl_2 + H_2O + CO_2\\): 1 mol gives 1 mol of gas.[br][b]Why the answer is right:[/b][ul][*]Molar mass of \\(CaCO_3 = 40 + 12 + 48 = 100\\ \\text{g mol}^{-1}\\), so 0.10 g is 0.001 mol.[*]Volume \\(= 0.001 \\times 22\\,400\\ \\text{cm}^3 = 22.4\\ \\text{cm}^3\\).[/ul][b]Why the others are wrong:[/b][ul][*]2.24 cm³ is ten times too small.[*]224 cm³ would come from 1.0 g.[*]2240 cm³ would come from 10 g.[/ul][b]Answer:[/b] \\(22.4\\ \\text{cm}^3\\)"
+},
+{
+"fp": "8530843d375dd6bf",
+"field": "question_text",
+"set": true,
+"new": "\\(CO(g) + \\frac{1}{2}O_2(g) \\rightarrow CO_2(g)\\). Given that the heat of formation of CO is \\(-110.4\\ \\text{kJ mol}^{-1}\\) and that of \\(CO_2\\) is \\(-393.0\\ \\text{kJ mol}^{-1}\\), the energy change for the reaction is"
+},
+{
+"fp": "8530843d375dd6bf",
+"field": "option_a",
+"set": true,
+"new": "\\(-503.4\\ \\text{kJ}\\)"
+},
+{
+"fp": "8530843d375dd6bf",
+"field": "option_b",
+"set": true,
+"new": "\\(-282.6\\ \\text{kJ}\\)"
+},
+{
+"fp": "8530843d375dd6bf",
+"field": "option_c",
+"set": true,
+"new": "\\(+282.6\\ \\text{kJ}\\)"
+},
+{
+"fp": "8530843d375dd6bf",
+"field": "option_d",
+"set": true,
+"new": "\\(+503.4\\ \\text{kJ}\\)"
+},
+{
+"fp": "8530843d375dd6bf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] \\(\\Delta H = \\sum \\Delta H_f(\\text{products}) - \\sum \\Delta H_f(\\text{reactants})\\); \\(\\Delta H_f\\) of \\(O_2\\) is 0.[br][b]Why the answer is right:[/b][ul][*]\\(\\Delta H = -393.0 - (-110.4) = -282.6\\ \\text{kJ}\\)[/ul][b]Why the others are wrong:[/b][ul][*]−503.4 kJ adds the two values instead of subtracting.[*]+282.6 kJ has the wrong sign: burning CO gives out heat.[*]+503.4 kJ is wrong in both size and sign.[/ul][b]Answer:[/b] \\(-282.6\\ \\text{kJ}\\)[br][b]Watch out:[/b] For 2CO + O₂ → 2CO₂ the answer would double to −565.2 kJ."
+},
+{
+"fp": "809edb69dd13f545",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pollution comes from what people do.[br][b]Why the answer is right:[/b][ul][*]Teaching people the causes and effects of pollution changes their behaviour at the source, in homes, farms and factories.[*]Laws and machines work only when people understand and accept them, so education is the most effective way.[/ul][b]Why the others are wrong:[/b][ul][*]Better machinery helps, but only where it is used.[*]Laws are hard to enforce if people do not see the reason for them.[*]Treating waste deals with one source, not pollution in general.[/ul][b]Answer:[/b] Educate people on the causes and effects of pollution"
+},
+{
+"fp": "1d3482b1c802f866",
+"field": "question_text",
+"set": true,
+"new": "If the change in free energy of a system is \\(-899\\ \\text{J mol}^{-1}\\) and the entropy change is \\(10\\ \\text{J mol}^{-1}\\text{K}^{-1}\\) at \\(25^\\circ\\text{C}\\), calculate the enthalpy change."
+},
+{
+"fp": "1d3482b1c802f866",
+"field": "option_a",
+"set": true,
+"new": "\\(+2081\\ \\text{J mol}^{-1}\\)"
+},
+{
+"fp": "1d3482b1c802f866",
+"field": "option_b",
+"set": true,
+"new": "\\(-2081\\ \\text{J mol}^{-1}\\)"
+},
+{
+"fp": "1d3482b1c802f866",
+"field": "option_c",
+"set": true,
+"new": "\\(-649\\ \\text{J mol}^{-1}\\)"
+},
+{
+"fp": "1d3482b1c802f866",
+"field": "option_d",
+"set": true,
+"new": "\\(+649\\ \\text{J mol}^{-1}\\)"
+},
+{
+"fp": "1d3482b1c802f866",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] \\(\\Delta G = \\Delta H - T\\Delta S\\), so \\(\\Delta H = \\Delta G + T\\Delta S\\).[br][b]Why the answer is right:[/b][ul][*]\\(T = 25 + 273 = 298\\ \\text{K}\\)[*]\\(\\Delta H = -899 + 298 \\times 10 = -899 + 2980 = +2081\\ \\text{J mol}^{-1}\\)[/ul][b]Why the others are wrong:[/b][ul][*]−2081 has the wrong sign.[*]−649 and +649 come from using 25 instead of 298 K.[/ul][b]Answer:[/b] \\(+2081\\ \\text{J mol}^{-1}\\)[br][b]Watch out:[/b] Always change °C to kelvin."
+},
+{
+"fp": "71691ddc1f22ab93",
+"field": "question_text",
+"set": true,
+"new": "What volume of \\(0.5\\ \\text{mol dm}^{-3}\\ H_2SO_4\\) will exactly neutralise \\(20\\ \\text{cm}^3\\) of \\(0.1\\ \\text{mol dm}^{-3}\\) NaOH solution?"
+},
+{
+"fp": "71691ddc1f22ab93",
+"field": "option_a",
+"set": true,
+"new": "\\(2.0\\ \\text{cm}^3\\)"
+},
+{
+"fp": "71691ddc1f22ab93",
+"field": "option_b",
+"set": true,
+"new": "\\(5.0\\ \\text{cm}^3\\)"
+},
+{
+"fp": "71691ddc1f22ab93",
+"field": "option_c",
+"set": true,
+"new": "\\(6.8\\ \\text{cm}^3\\)"
+},
+{
+"fp": "71691ddc1f22ab93",
+"field": "option_d",
+"set": true,
+"new": "\\(8.3\\ \\text{cm}^3\\)"
+},
+{
+"fp": "71691ddc1f22ab93",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] \\(H_2SO_4 + 2NaOH \\rightarrow Na_2SO_4 + 2H_2O\\): 1 mol of acid neutralises 2 mol of alkali.[br][b]Why the answer is right:[/b][ul][*]Moles of NaOH \\(= \\frac{20}{1000} \\times 0.1 = 0.002\\) mol, so moles of acid \\(= 0.001\\) mol.[*]Volume of acid \\(= \\frac{0.001}{0.5} = 0.002\\ \\text{dm}^3 = 2.0\\ \\text{cm}^3\\).[/ul][b]Why the others are wrong:[/b][ul][*]5.0, 6.8 and 8.3 cm³ do not follow from the mole ratio.[/ul][b]Answer:[/b] \\(2.0\\ \\text{cm}^3\\)[br][b]Watch out:[/b] Use the 1 : 2 mole ratio; forgetting it gives 4.0 cm³."
+},
+{
+"fp": "a53d808c038d75c3",
+"field": "question_text",
+"set": true,
+"new": "What volume of \\(0.5\\ \\text{mol dm}^{-3}\\ H_2SO_4\\) is required to neutralise \\(20\\ \\text{cm}^3\\) of \\(0.1\\ \\text{mol dm}^{-3}\\) NaOH?"
+},
+{
+"fp": "a53d808c038d75c3",
+"field": "option_a",
+"set": true,
+"new": "\\(10.0\\ \\text{cm}^3\\)"
+},
+{
+"fp": "a53d808c038d75c3",
+"field": "option_b",
+"set": true,
+"new": "\\(20.0\\ \\text{cm}^3\\)"
+},
+{
+"fp": "a53d808c038d75c3",
+"field": "option_c",
+"set": true,
+"new": "\\(4.0\\ \\text{cm}^3\\)"
+},
+{
+"fp": "a53d808c038d75c3",
+"field": "option_d",
+"set": true,
+"new": "\\(2.0\\ \\text{cm}^3\\)"
+},
+{
+"fp": "a53d808c038d75c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] \\(H_2SO_4 + 2NaOH \\rightarrow Na_2SO_4 + 2H_2O\\): 1 mol of acid neutralises 2 mol of alkali.[br][b]Why the answer is right:[/b][ul][*]Moles of NaOH \\(= \\frac{20}{1000} \\times 0.1 = 0.002\\) mol, so moles of acid \\(= 0.001\\) mol.[*]Volume of acid \\(= \\frac{0.001}{0.5} = 0.002\\ \\text{dm}^3 = 2.0\\ \\text{cm}^3\\).[/ul][b]Why the others are wrong:[/b][ul][*]10.0 and 20.0 cm³ ignore the different concentrations.[*]4.0 cm³ ignores the 1 : 2 ratio.[/ul][b]Answer:[/b] \\(2.0\\ \\text{cm}^3\\)[br][b]Watch out:[/b] Use the 1 : 2 mole ratio; forgetting it gives 4.0 cm³."
+},
+{
+"fp": "2811fffb03d03a63",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "2811fffb03d03a63",
+"field": "question_text",
+"set": true,
+"new": "Methanoic acid mixes with water in all proportions and has about the same boiling point as water. Which of the following methods would you use to obtain pure water from a mixture of sand, water and methanoic acid?"
+},
+{
+"fp": "2811fffb03d03a63",
+"field": "option_a",
+"set": true,
+"new": "Extractive distillation"
+},
+{
+"fp": "2811fffb03d03a63",
+"field": "option_c",
+"set": true,
+"new": "Neutralisation with sodium hydroxide followed by distillation"
+},
+{
+"fp": "2811fffb03d03a63",
+"field": "option_d",
+"set": true,
+"new": "Neutralisation with sodium hydroxide followed by filtration"
+},
+{
+"fp": "2811fffb03d03a63",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Two liquids with the same boiling point cannot be separated by distillation alone.[br][b]Why the answer is right:[/b][ul][*]Sodium hydroxide turns the acid into sodium methanoate, a salt that does not boil off.[*]Distilling then gives pure water, and the salt and sand stay behind in the flask.[/ul][b]Why the others are wrong:[/b][ul][*]Extractive distillation is not the simple method expected here.[*]Filtration removes the sand, but the acid would still distil over with the water.[*]Filtration cannot remove the dissolved salt.[/ul][b]Answer:[/b] Neutralisation with sodium hydroxide followed by distillation"
+},
+{
+"fp": "0358d09c552aed41",
+"field": "question_text",
+"set": true,
+"new": "8 g of \\(CH_4\\) occupies \\(11.2\\ \\text{dm}^3\\) at s.t.p. What volume would 22 g of \\(CH_3CH_2CH_3\\) occupy under the same conditions? (C = 12, H = 1)"
+},
+{
+"fp": "0358d09c552aed41",
+"field": "option_a",
+"set": true,
+"new": "\\(3.7\\ \\text{dm}^3\\)"
+},
+{
+"fp": "0358d09c552aed41",
+"field": "option_b",
+"set": true,
+"new": "\\(11.2\\ \\text{dm}^3\\)"
+},
+{
+"fp": "0358d09c552aed41",
+"field": "option_c",
+"set": true,
+"new": "\\(22.4\\ \\text{dm}^3\\)"
+},
+{
+"fp": "0358d09c552aed41",
+"field": "option_d",
+"set": true,
+"new": "\\(33\\ \\text{dm}^3\\)"
+},
+{
+"fp": "0358d09c552aed41",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Equal moles of gases occupy equal volumes under the same conditions (Avogadro's law).[br][b]Why the answer is right:[/b][ul][*]8 g of \\(CH_4\\) (\\(M = 16\\)) is 0.5 mol, which occupies \\(11.2\\ \\text{dm}^3\\).[*]22 g of propane (\\(M = 44\\)) is also 0.5 mol, so it occupies \\(11.2\\ \\text{dm}^3\\).[/ul][b]Why the others are wrong:[/b][ul][*]3.7 dm³ wrongly scales by the masses.[*]22.4 dm³ is the volume of one whole mole.[*]33 dm³ wrongly scales by 22/8.[/ul][b]Answer:[/b] \\(11.2\\ \\text{dm}^3\\)"
+},
+{
+"fp": "d0ac5433bb785d84",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "d0ac5433bb785d84",
+"field": "question_text",
+"set": true,
+"new": "How many valence electrons are there in an atom of \\(^{31}_{15}P\\)?"
+},
+{
+"fp": "d0ac5433bb785d84",
+"field": "option_b",
+"set": true,
+"new": "5"
+},
+{
+"fp": "d0ac5433bb785d84",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Valence electrons are the electrons in the outermost shell.[br][b]Why the answer is right:[/b][ul][*]Phosphorus has 15 electrons, arranged 2, 8, 5.[*]There are 5 electrons in the outer shell.[/ul][b]Why the others are wrong:[/b][ul][*]3 is the usual valency (it gains 3 electrons), not the number of valence electrons.[*]15 is the total number of electrons.[*]31 is the mass number.[/ul][b]Answer:[/b] 5"
+},
+{
+"fp": "353579d5e22d6922",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "353579d5e22d6922",
+"field": "question_text",
+"set": true,
+"new": "The table shows the composition of the atmosphere of planet X: \\(CO_2\\) 4%, \\(N_2\\) 72%, \\(O_2\\) 24% by volume. Which of these gases are present in lower percentages on Earth than on planet X?"
+},
+{
+"fp": "353579d5e22d6922",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Earth's air: about 78% \\(N_2\\), 21% \\(O_2\\) and 0.03–0.04% \\(CO_2\\).[br][b]Why the answer is right:[/b][ul][*]\\(CO_2\\): 0.04% on Earth is less than 4%.[*]\\(O_2\\): 21% on Earth is less than 24%.[*]Only \\(N_2\\) (78% against 72%) is higher on Earth.[/ul][b]Why the others are wrong:[/b][ul][*]\\(N_2\\) is higher on Earth.[*]Not all three are lower.[*]\\(N_2\\) is higher on Earth.[/ul][b]Answer:[/b] CO\\(_2\\) and O\\(_2\\)"
+},
+{
+"fp": "df31017deae5d545",
+"field": "question_text",
+"set": true,
+"new": "If gas A has a molar mass of \\(32\\ \\text{g mol}^{-1}\\) and gas B has a molar mass of \\(64\\ \\text{g mol}^{-1}\\), what is the ratio of their rates of diffusion (A : B)?"
+},
+{
+"fp": "df31017deae5d545",
+"field": "option_a",
+"set": true,
+"new": "\\(\\sqrt{2} : 1\\)"
+},
+{
+"fp": "df31017deae5d545",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Graham's law: \\(\\frac{r_A}{r_B} = \\sqrt{\\frac{M_B}{M_A}}\\).[br][b]Why the answer is right:[/b][ul][*]\\(\\frac{r_A}{r_B} = \\sqrt{\\frac{64}{32}} = \\sqrt{2}\\), so the ratio is \\(\\sqrt{2} : 1\\) (about 1.41 : 1).[/ul][b]Why the others are wrong:[/b][ul][*]1 : 2 compares the masses upside down, without the square root.[*]1 : 1 would need equal molar masses.[*]1 : 4 has no basis here.[/ul][b]Answer:[/b] \\(\\sqrt{2} : 1\\)[br][b]Watch out:[/b] The rate depends on the square root of the molar mass, not on the mass itself."
+},
+{
+"fp": "2adc15a152dd8cc6",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "2adc15a152dd8cc6",
+"field": "question_text",
+"set": true,
+"new": "Nitrogen obtained from air is not absolutely pure because it contains"
+},
+{
+"fp": "2adc15a152dd8cc6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When nitrogen is made from air, the other gases are removed one by one.[br][b]Why the answer is right:[/b][ul][*]Water vapour and \\(CO_2\\) are absorbed, and oxygen is removed with heated copper.[*]The rare (inert) gases cannot be removed chemically, so they stay in the nitrogen.[/ul][b]Why the others are wrong:[/b][ul][*]Oxygen is removed with heated copper.[*]\\(CO_2\\) is absorbed by caustic soda.[*]Water vapour is absorbed by a drying agent.[/ul][b]Answer:[/b] Inert gases"
+},
+{
+"fp": "36574bdc95adff03",
+"field": "question_text",
+"set": true,
+"new": "The IUPAC name of \\(CH_3CH_2C(CH_3){=}C(CH_3)_2\\) is"
+},
+{
+"fp": "36574bdc95adff03",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The main chain must contain the double bond, which gets the lowest number.[br][b]Why the answer is right:[/b][ul][*]The longest chain is \\(CH_3{-}C(CH_3){=}C(CH_3){-}CH_2{-}CH_3\\): five carbons.[*]Numbered from the left, the double bond is at carbon 2 and the methyl groups at carbons 2 and 3: 2,3-dimethylpent-2-ene.[/ul][b]Why the others are wrong:[/b][ul][*]The position of the double bond is missing.[*]Numbering from the other end gives higher numbers.[*]The numbers are too high and the double bond's position is missing.[/ul][b]Answer:[/b] 2,3-dimethylpent-2-ene"
+},
+{
+"fp": "972d6b5501c6a3d5",
+"field": "question_text",
+"set": true,
+"new": "The atom of an element X, with electron configuration 2, 8, 6, combines with aluminium (\\(_{13}Al\\)). What is the formula of the compound formed?"
+},
+{
+"fp": "972d6b5501c6a3d5",
+"field": "option_a",
+"set": true,
+"new": "\\(AlX_2\\)"
+},
+{
+"fp": "972d6b5501c6a3d5",
+"field": "option_b",
+"set": true,
+"new": "\\(Al_2X\\)"
+},
+{
+"fp": "972d6b5501c6a3d5",
+"field": "option_c",
+"set": true,
+"new": "\\(Al_2X_2\\)"
+},
+{
+"fp": "972d6b5501c6a3d5",
+"field": "option_d",
+"set": true,
+"new": "\\(Al_2X_3\\)"
+},
+{
+"fp": "972d6b5501c6a3d5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Use valencies and cross them over.[br][b]Why the answer is right:[/b][ul][*]Aluminium (2, 8, 3) loses 3 electrons: \\(Al^{3+}\\). X (2, 8, 6) gains 2 electrons: \\(X^{2-}\\).[*]Balancing the charges: \\(2 \\times (+3) = 3 \\times (-2)\\), so the formula is \\(Al_2X_3\\).[/ul][b]Why the others are wrong:[/b][ul][*]AlX₂ would need Al to have valency 4.[*]Al₂X would need X to have valency 6.[*]Al₂X₂ reduces to AlX, which does not balance.[/ul][b]Answer:[/b] \\(Al_2X_3\\)"
+},
+{
+"fp": "06a8072e17ed1527",
+"field": "question_text",
+"set": true,
+"new": "Which of the following statements about the rare gases explains why they are unreactive?"
+},
+{
+"fp": "06a8072e17ed1527",
+"field": "option_d",
+"set": true,
+"new": "They have lone pairs of electrons to donate"
+},
+{
+"fp": "06a8072e17ed1527",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Stability comes from a full outer shell.[br][b]Why the answer is right:[/b][ul][*]The rare gases have a complete outermost shell (a duplet for helium, an octet for the others).[*]They have no need to gain, lose or share electrons, so they are unreactive.[/ul][b]Why the others are wrong:[/b][ul][*]Being unreactive is the effect, not the reason.[*]Their outer shells are full, not partly filled.[*]They do not form bonds by donating electrons.[/ul][b]Answer:[/b] Their outermost shells are fully filled"
+},
+{
+"fp": "a1918e76604feab8",
+"field": "question_text",
+"set": true,
+"new": "When chlorine is passed into ethene at room temperature, the product formed is"
+},
+{
+"fp": "a1918e76604feab8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Alkenes undergo addition reactions.[br][b]Why the answer is right:[/b][ul][*]Chlorine adds across the double bond: \\(CH_2{=}CH_2 + Cl_2 \\rightarrow CH_2Cl{-}CH_2Cl\\).[*]One Cl goes on each carbon: 1,2-dichloroethane.[/ul][b]Why the others are wrong:[/b][ul][*]The double bond is used up, so the product is not an 'ethene'.[*]Both chlorines are not on the same carbon.[*]The double bond is used up, and both chlorines are not on the same carbon.[/ul][b]Answer:[/b] 1,2-dichloroethane"
+},
+{
+"fp": "4cf66682aafa7923",
+"field": "question_text",
+"set": true,
+"new": "Going down group II in the periodic table,"
+},
+{
+"fp": "4cf66682aafa7923",
+"field": "option_b",
+"set": true,
+"new": "atomic radius increases"
+},
+{
+"fp": "4cf66682aafa7923",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Each element down the group has one more shell of electrons.[br][b]Why the answer is right:[/b][ul][*]Adding a shell puts the outer electrons further from the nucleus, so the atomic radius increases.[/ul][b]Why the others are wrong:[/b][ul][*]Ionisation energy decreases: the outer electrons are further away and better shielded.[*]Shielding increases with more inner shells.[*]Electronegativity decreases down the group.[/ul][b]Answer:[/b] Atomic radius increases"
 }
 ]
