@@ -66,7 +66,7 @@ def rows_from_sql(text):
             break
         vals = [_unescape(v) for v in line.split('\t')]
         r = dict(zip(cols, vals))
-        out[int(r['id'])] = {f: r[f] for f in FIELDS if f in r}
+        out[int(r['id'])] = dict({f: r[f] for f in FIELDS if f in r}, text=r.get('question_text'))
     return out
 
 
@@ -74,8 +74,9 @@ def rows_from_sqlite(path):
     con = sqlite3.connect(path)
     try:
         have = [r[1] for r in con.execute('PRAGMA table_info(%s)' % TABLE)]
-        cols = ['id'] + [f for f in FIELDS if f in have]
-        return {r[0]: dict(zip(cols[1:], r[1:])) for r in con.execute('SELECT %s FROM %s' % (', '.join(cols), TABLE))}
+        cols = ['id', 'question_text'] + [f for f in FIELDS if f in have]
+        return {r[0]: dict(zip(cols[2:], r[2:]), text=r[1])
+                for r in con.execute('SELECT %s FROM %s' % (', '.join(cols), TABLE))}
     finally:
         con.close()
 
@@ -93,6 +94,13 @@ def read_backup(path):
     return rows_from_sql(raw.decode('utf-8', 'replace'))
 
 
+def _same_question(a, b):
+    """The backup's wording and today's are one question (tidied wording counts)."""
+    from difflib import SequenceMatcher
+    a, b = (' '.join((x or '').lower().split()) for x in (a, b))
+    return a == b or SequenceMatcher(None, a, b).ratio() >= 0.6
+
+
 def restore(old, write=False, log=print, touched_only=True):
     """Give the damaged copies their backed-up values. ``old``: {id: {field: value}}.
     Returns {subject name: copies changed}."""
@@ -105,6 +113,7 @@ def restore(old, write=False, log=print, touched_only=True):
             meant.setdefault(fx['fp'], set()).add(fx['ofp'])
     names = {s.id: s.name for s in Subject.query.all()}
     done, rekey = Counter(), []
+    plan, same, other = [], 0, 0
     for group in rp.groups(touched_only):
         for q in group:
             if fq.row_option_print(rp._opts(q)) in meant.get(fq.fingerprint(q.question_text), ()):
@@ -112,19 +121,31 @@ def restore(old, write=False, log=print, touched_only=True):
             was = old.get(q.id)
             if not was:
                 continue                    # added since the backup
-            diff = {f: was.get(f) for f in FIELDS if f in was and (getattr(q, f) or None) != (was.get(f) or None)}
-            if not diff:
+            if was.get('text') is not None and not _same_question(was['text'], q.question_text):
+                other += 1                  # not this question in the backup: leave it
                 continue
-            done[names.get(q.subject_id, '')] += 1
+            same += 1
+            diff = {f: was.get(f) for f in FIELDS if f in was and (getattr(q, f) or None) != (was.get(f) or None)}
+            if diff:
+                plan.append((q, diff))
+    if other > (same + other) // 10:
+        # most ids hold other questions: the backup is of another school's database
+        log('The backup does not match this school: %d of %d questions have other wording there. '
+            'Nothing was changed.' % (other, same + other))
+        return None
+    for q, diff in plan:
+        done[names.get(q.subject_id, '')] += 1
+        for f, v in diff.items():
+            if f != 'explanation_source':
+                log('  #%d %s: %s  ->  %s' % (q.id, f.replace('_', ' '), fq._short(getattr(q, f)), fq._short(v)))
+        if write:
             for f, v in diff.items():
-                if f != 'explanation_source':
-                    log('  #%d %s: %s  ->  %s' % (q.id, f.replace('_', ' '), fq._short(getattr(q, f)), fq._short(v)))
-            if write:
-                for f, v in diff.items():
-                    setattr(q, f, v)
-                if 'correct_option' in diff:
-                    q.ai_answer_check = q.ai_answer = q.ai_checked_at = None
-                    rekey.append(q)
+                setattr(q, f, v)
+            if 'correct_option' in diff:
+                q.ai_answer_check = q.ai_answer = q.ai_checked_at = None
+                rekey.append(q)
+    if other:
+        log('  %d cop%s left alone: the wording in the backup is different' % (other, 'y' if other == 1 else 'ies'))
     if write and done:
         db.session.commit()
         from utils import mock_running
@@ -144,12 +165,12 @@ def main(argv=None):
     ap.add_argument('--apply', action='store_true', help='Make the changes (default: only show them).')
     ap.add_argument('--quiet', action='store_true', help='Print totals only.')
     args = ap.parse_args(argv)
+    from utils import tenancy, tenant_admin      # loads the settings (and the backup key) first
+    tenancy.init_control_plane()
     old = read_backup(args.backup)
     if not old:
         print('No questions found in %s.' % args.backup)
         return 1
-    from utils import tenancy, tenant_admin
-    tenancy.init_control_plane()
     if args.subdomain:
         t = tenancy.get_tenant(args.subdomain)
         targets = [t] if t and t.status == 'active' and t.database_url else []
@@ -161,6 +182,8 @@ def main(argv=None):
     app = tenant_admin.tenant_app(targets[0].database_url)
     with app.app_context():
         done = restore(old, write=args.apply, log=(lambda *_: None) if args.quiet else print)
+    if done is None:
+        return 1
     print('%d questions in the backup; %d cop%s %s: %s' % (
         len(old), sum(done.values()), 'y' if sum(done.values()) == 1 else 'ies',
         'put back' if args.apply else 'to put back', ', '.join('%s %d' % kv for kv in sorted(done.items())) or 'none'))
