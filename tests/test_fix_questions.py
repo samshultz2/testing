@@ -96,7 +96,7 @@ def test_fix_file_is_valid():
         assert 'ofp' not in fx or len(fx['ofp']) == 16
         assert fx['field'] in fq.FIELDS + (fq.ANSWER, fq.REPORT, fq.PICTURE)
         if fx['field'] == fq.PICTURE:
-            assert fx['new'] == 'needed'
+            assert fx['new'] in ('needed', 'not_needed')
             continue
         if fx['field'] == fq.REPORT:
             assert fx['new'] in ('fixed', 'dismissed')
@@ -205,6 +205,26 @@ def test_drawn_figure_is_attached(app, chem, tmp_path):
     with app.app_context():
         fq.apply_fixes(extra, write=True, log=lambda *_: None, subject_ids=[sid], figure_dir=str(tmp_path))
     assert (tmp_path / fq.figure_name(data)).exists() and not (tmp_path / 'fig-wrongname.png').exists()
+
+
+def test_picture_not_needed_takes_it_off_the_list(app, chem, tmp_path):
+    sid, (q1, q2) = chem
+    with app.app_context():
+        a = db.session.get(MockJAMBQuestion, q1); a.needs_image = a.image_required = True
+        b = db.session.get(MockJAMBQuestion, q2); b.image_url = '/static/uploads/mock_jamb/fig-0123456789abcdef.png'
+        texts = (a.question_text, b.question_text); db.session.commit()
+    fixes = [{'fp': fq.fingerprint(t), 'field': 'picture', 'new': 'not_needed'} for t in texts]
+    fixes.append({'fp': fq.fingerprint(texts[0]), 'field': 'picture', 'new': 'needed'})       # not_needed wins
+    fixes.append({'fp': fq.fingerprint(texts[0]), 'field': fq.FIGURE, 'png': _png()})
+    with app.app_context():
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid], figure_dir=str(tmp_path)) == 2
+        a, b = db.session.get(MockJAMBQuestion, q1), db.session.get(MockJAMBQuestion, q2)
+        assert not a.needs_image and not a.image_required and a.image_not_needed and not a.image_url
+        assert not b.image_url and b.image_not_needed            # our table picture is taken away
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid], figure_dir=str(tmp_path)) == 0
+        b.image_url = 'https://example.org/theirs.png'; db.session.commit()
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid], figure_dir=str(tmp_path)) == 0
+        assert db.session.get(MockJAMBQuestion, q2).image_url == 'https://example.org/theirs.png'   # theirs stays
 
 
 def test_export_questions_waiting_for_a_picture(app):

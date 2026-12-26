@@ -175528,13 +175528,6 @@
 },
 {
 "fp": "2a257997999aa42d",
-"field": "question_text",
-"set": true,
-"new": "The table above shows a firm's total revenue at different levels of output. At an output of 3 units, the average revenue is",
-"ofp": "fd79b12c72be28e9"
-},
-{
-"fp": "2a257997999aa42d",
 "field": "option_c",
 "set": true,
 "new": "N20.00",
@@ -175553,13 +175546,6 @@
 "set": true,
 "new": "[b]Formula (Average revenue):[/b] \\(\\text{AR} = \\frac{\\text{TR}}{Q}\\)[br][b]Where:[/b][ul][*]\\(AR\\) = average revenue (in N)[*]\\(TR\\) = total revenue (in N)[*]\\(Q\\) = output (in units)[/ul][b]Find:[/b] \\(\\text{Average revenue}\\)[br][b]Solution:[/b][br]\\(\\text{TR at 3 units} = \\text{N}54.00\\)[br]\\(\\text{AR} = \\frac{\\text{TR}}{Q} = \\frac{54}{3} = \\text{N}18.00\\)[br][b]Answer:[/b] N18.00[br][b]Watch out:[/b] Taking the change in revenue (54 − 38 = 16): that is the marginal revenue, not the average.",
 "ofp": "fd79b12c72be28e9"
-},
-{
-"fp": "ef8ecc7d9c6dd2a8",
-"field": "question_text",
-"set": true,
-"new": "Using the table above, what is the marginal revenue when total revenue is N80.00?",
-"ofp": "ef4a55368d7105e9"
 },
 {
 "fp": "ef8ecc7d9c6dd2a8",
@@ -175598,24 +175584,10 @@
 },
 {
 "fp": "480ae3f7838a794e",
-"field": "question_text",
-"set": true,
-"new": "The table above shows the wage distribution of workers. Calculate the mean wage.",
-"ofp": "dff7ce646f5407f2"
-},
-{
-"fp": "480ae3f7838a794e",
 "field": "explanation",
 "set": true,
 "new": "[b]Formula (Mean wage):[/b] \\(\\bar{x} = \\frac{\\sum fx}{\\sum f}\\)[br][b]Where:[/b][ul][*]\\(\\bar{x}\\) = mean wage (in N)[*]\\(x\\) = wage (in N)[*]\\(f\\) = number of workers[/ul][b]Find:[/b] \\(\\text{Mean wage}\\)[br][b]Solution:[/b][br]Multiply each wage by the number of workers earning it.[br]\\(\\sum fx = (4\\times3)+(5\\times2)+(6\\times5)+(7\\times4)+(10\\times2)+(12\\times4)\\)[br]\\(\\sum fx = 12+10+30+28+20+48 = 148\\)[br]\\(\\sum f = 3+2+5+4+2+4 = 20\\)[br]\\(\\bar{x} = \\frac{148}{20} = \\text{N}7.40\\)[br][b]Answer:[/b] N7.40[br][b]Watch out:[/b] Adding the six wages and dividing by 6: each wage must be weighted by how many workers earn it.",
 "ofp": "dff7ce646f5407f2"
-},
-{
-"fp": "7a258ea2690c15cb",
-"field": "question_text",
-"set": true,
-"new": "Using the table above, what is the median wage?",
-"ofp": "59412a37a3e5d75a"
 },
 {
 "fp": "7a258ea2690c15cb",
@@ -175689,13 +175661,6 @@
 },
 {
 "fp": "aec058d11d300f3f",
-"field": "question_text",
-"set": true,
-"new": "Using the table above, what is the average total cost when 20 units are produced?",
-"ofp": "87f76382b746d8d0"
-},
-{
-"fp": "aec058d11d300f3f",
 "field": "explanation",
 "set": true,
 "new": "[b]Formula (Average total cost):[/b] \\(\\text{ATC} = \\frac{\\text{TC}}{Q}\\)[br][b]Where:[/b][ul][*]\\(ATC\\) = average total cost (in N)[*]\\(TC\\) = total cost (in N)[*]\\(Q\\) = output (in units)[/ul][b]Find:[/b] \\(\\text{Average total cost}\\)[br][b]Solution:[/b][br]\\(\\text{TC} = \\text{TFC} + \\text{TVC} = 100 + 200 = \\text{N}300\\)[br]\\(\\text{ATC} = \\frac{300}{20} = \\text{N}15.00\\)[br][b]Answer:[/b] N15.00[br][b]Watch out:[/b] Dividing only the variable cost (200 ÷ 20 = 10): that is average variable cost.",
@@ -175703,24 +175668,10 @@
 },
 {
 "fp": "c9ab2983397a0146",
-"field": "question_text",
-"set": true,
-"new": "Using the table above, what is the total cost (TC) when 20 units are produced?",
-"ofp": "481d3f017a9b6d82"
-},
-{
-"fp": "c9ab2983397a0146",
 "field": "explanation",
 "set": true,
 "new": "[b]Formula (Total cost):[/b] \\(\\text{TC} = \\text{TFC} + \\text{TVC}\\)[br][b]Find:[/b] \\(\\text{Total cost}\\)[br][b]Solution:[/b][br]\\(\\text{TFC} = \\text{N}100, \\quad \\text{TVC} = \\text{N}200\\)[br]\\(\\text{TC} = 100 + 200 = \\text{N}300\\)[br][b]Answer:[/b] N300[br][b]Watch out:[/b] Giving only the variable cost (N200): fixed cost must be added.",
 "ofp": "481d3f017a9b6d82"
-},
-{
-"fp": "51470e92da9ce488",
-"field": "question_text",
-"set": true,
-"new": "From the table above, calculate the price elasticity of supply.",
-"ofp": "861c5ed370b326e8"
 },
 {
 "fp": "51470e92da9ce488",
@@ -175794,24 +175745,10 @@
 },
 {
 "fp": "da39119e05d3e983",
-"field": "question_text",
-"set": true,
-"new": "The table above shows the temperature and rainfall of station Z. Which month has the highest temperature?",
-"ofp": "314350bf232a5d06"
-},
-{
-"fp": "da39119e05d3e983",
 "field": "explanation",
 "set": true,
 "new": "[b]Key idea:[/b] Find the largest figure in the temperature column.[br][b]Why the answer is right:[/b][ul][*]April has 31 °C, higher than every other month.[/ul][b]Why the others are wrong:[/b][ul][*]May has 29 °C.[*]June has 27 °C.[*]August has 25 °C, the coolest month.[/ul][b]Answer:[/b] April[br][b]Remember:[/b] Highest temperature: look down the temperature column, not rainfall.",
 "ofp": "314350bf232a5d06"
-},
-{
-"fp": "0c9113b1e4748a18",
-"field": "question_text",
-"set": true,
-"new": "The table above shows the temperature and rainfall of station Z. Which is the wettest month of the year?",
-"ofp": "d5c590a67e5825bd"
 },
 {
 "fp": "0c9113b1e4748a18",
@@ -175875,5 +175812,178 @@
 "set": true,
 "new": "[b]Find:[/b] \\(\\text{Difference between T and U}\\)[br][b]Solution:[/b][br]\\(T = 9 \\text{ dots} \\times 20{,}000 = 180{,}000 \\text{ t}\\)[br]\\(U = 5 \\text{ dots} \\times 20{,}000 = 100{,}000 \\text{ t}\\)[br]\\(\\text{difference} = 180{,}000 - 100{,}000 = 80{,}000 \\text{ t}\\)[br][b]Answer:[/b] 80,000 tonnes[br][b]Watch out:[/b] Giving the difference in dots (4) without multiplying by 20,000.",
 "ofp": "d1bcf5ddf4a60c8f"
+},
+{
+"fp": "2a257997999aa42d",
+"field": "question_text",
+"set": true,
+"new": "The table below shows a firm's total revenue at different levels of output.\n\\begin{tabular}{|c|c|}\n\\hline\nOutput (units) & Total revenue (N) \\\\ \\hline\n1 & 20.00 \\\\ \\hline\n2 & 38.00 \\\\ \\hline\n3 & 54.00 \\\\ \\hline\n4 & 68.00 \\\\ \\hline\n5 & 80.00 \\\\ \\hline\n\\end{tabular}\nAt an output of 3 units, the average revenue is",
+"ofp": "fd79b12c72be28e9"
+},
+{
+"fp": "ef8ecc7d9c6dd2a8",
+"field": "question_text",
+"set": true,
+"new": "The table below shows a firm's total revenue at different levels of output.\n\\begin{tabular}{|c|c|}\n\\hline\nOutput (units) & Total revenue (N) \\\\ \\hline\n1 & 20.00 \\\\ \\hline\n2 & 38.00 \\\\ \\hline\n3 & 54.00 \\\\ \\hline\n4 & 68.00 \\\\ \\hline\n5 & 80.00 \\\\ \\hline\n\\end{tabular}\nWhat is the marginal revenue when total revenue is N80.00?",
+"ofp": "ef4a55368d7105e9"
+},
+{
+"fp": "480ae3f7838a794e",
+"field": "question_text",
+"set": true,
+"new": "The table below shows the wage distribution of workers.\n\\begin{tabular}{|c|c|}\n\\hline\nWage (N) & Number of workers \\\\ \\hline\n4 & 3 \\\\ \\hline\n5 & 2 \\\\ \\hline\n6 & 5 \\\\ \\hline\n7 & 4 \\\\ \\hline\n10 & 2 \\\\ \\hline\n12 & 4 \\\\ \\hline\n\\end{tabular}\nCalculate the mean wage.",
+"ofp": "dff7ce646f5407f2"
+},
+{
+"fp": "7a258ea2690c15cb",
+"field": "question_text",
+"set": true,
+"new": "The table below shows the wage distribution of workers.\n\\begin{tabular}{|c|c|}\n\\hline\nWage (N) & Number of workers \\\\ \\hline\n4 & 3 \\\\ \\hline\n5 & 2 \\\\ \\hline\n6 & 5 \\\\ \\hline\n7 & 4 \\\\ \\hline\n10 & 2 \\\\ \\hline\n12 & 4 \\\\ \\hline\n\\end{tabular}\nWhat is the median wage?",
+"ofp": "59412a37a3e5d75a"
+},
+{
+"fp": "aec058d11d300f3f",
+"field": "question_text",
+"set": true,
+"new": "The table below shows a firm's costs at different levels of output.\n\\begin{tabular}{|c|c|c|}\n\\hline\nOutput (units) & Total fixed cost (N) & Total variable cost (N) \\\\ \\hline\n0 & 100 & 0 \\\\ \\hline\n10 & 100 & 120 \\\\ \\hline\n20 & 100 & 200 \\\\ \\hline\n30 & 100 & 330 \\\\ \\hline\n\\end{tabular}\nWhat is the average total cost when 20 units are produced?",
+"ofp": "87f76382b746d8d0"
+},
+{
+"fp": "c9ab2983397a0146",
+"field": "question_text",
+"set": true,
+"new": "The table below shows a firm's costs at different levels of output.\n\\begin{tabular}{|c|c|c|}\n\\hline\nOutput (units) & Total fixed cost (N) & Total variable cost (N) \\\\ \\hline\n0 & 100 & 0 \\\\ \\hline\n10 & 100 & 120 \\\\ \\hline\n20 & 100 & 200 \\\\ \\hline\n30 & 100 & 330 \\\\ \\hline\n\\end{tabular}\nWhat is the total cost (TC) when 20 units are produced?",
+"ofp": "481d3f017a9b6d82"
+},
+{
+"fp": "51470e92da9ce488",
+"field": "question_text",
+"set": true,
+"new": "The table below shows the quantity of a good supplied at two prices.\n\\begin{tabular}{|c|c|}\n\\hline\nPrice (N) & Quantity supplied (units) \\\\ \\hline\n10 & 50 \\\\ \\hline\n12 & 58 \\\\ \\hline\n\\end{tabular}\nCalculate the price elasticity of supply.",
+"ofp": "861c5ed370b326e8"
+},
+{
+"fp": "da39119e05d3e983",
+"field": "question_text",
+"set": true,
+"new": "The table below shows the temperature and rainfall of station Z.\n\\begin{tabular}{|c|c|c|}\n\\hline\nMonth & Temperature (°C) & Rainfall (mm) \\\\ \\hline\nJan & 27 & 10 \\\\ \\hline\nFeb & 28 & 25 \\\\ \\hline\nMar & 29 & 70 \\\\ \\hline\nApr & 31 & 120 \\\\ \\hline\nMay & 29 & 160 \\\\ \\hline\nJun & 27 & 190 \\\\ \\hline\nJul & 26 & 210 \\\\ \\hline\nAug & 25 & 180 \\\\ \\hline\nSep & 26 & 200 \\\\ \\hline\nOct & 27 & 140 \\\\ \\hline\nNov & 28 & 30 \\\\ \\hline\nDec & 27 & 8 \\\\ \\hline\n\\end{tabular}\nWhich month has the highest temperature?",
+"ofp": "314350bf232a5d06"
+},
+{
+"fp": "0c9113b1e4748a18",
+"field": "question_text",
+"set": true,
+"new": "The table below shows the temperature and rainfall of station Z.\n\\begin{tabular}{|c|c|c|}\n\\hline\nMonth & Temperature (°C) & Rainfall (mm) \\\\ \\hline\nJan & 25 & 0 \\\\ \\hline\nFeb & 27 & 3 \\\\ \\hline\nMar & 29 & 15 \\\\ \\hline\nApr & 30 & 60 \\\\ \\hline\nMay & 28 & 120 \\\\ \\hline\nJun & 26 & 170 \\\\ \\hline\nJul & 25 & 230 \\\\ \\hline\nAug & 24 & 290 \\\\ \\hline\nSep & 25 & 210 \\\\ \\hline\nOct & 26 & 60 \\\\ \\hline\nNov & 26 & 5 \\\\ \\hline\nDec & 25 & 0 \\\\ \\hline\n\\end{tabular}\nWhich is the wettest month of the year?",
+"ofp": "d5c590a67e5825bd"
+},
+{
+"fp": "2a257997999aa42d",
+"field": "picture",
+"new": "not_needed",
+"ofp": "fd79b12c72be28e9"
+},
+{
+"fp": "ef8ecc7d9c6dd2a8",
+"field": "picture",
+"new": "not_needed",
+"ofp": "ef4a55368d7105e9"
+},
+{
+"fp": "480ae3f7838a794e",
+"field": "picture",
+"new": "not_needed",
+"ofp": "dff7ce646f5407f2"
+},
+{
+"fp": "7a258ea2690c15cb",
+"field": "picture",
+"new": "not_needed",
+"ofp": "59412a37a3e5d75a"
+},
+{
+"fp": "aec058d11d300f3f",
+"field": "picture",
+"new": "not_needed",
+"ofp": "87f76382b746d8d0"
+},
+{
+"fp": "c9ab2983397a0146",
+"field": "picture",
+"new": "not_needed",
+"ofp": "481d3f017a9b6d82"
+},
+{
+"fp": "51470e92da9ce488",
+"field": "picture",
+"new": "not_needed",
+"ofp": "861c5ed370b326e8"
+},
+{
+"fp": "da39119e05d3e983",
+"field": "picture",
+"new": "not_needed",
+"ofp": "314350bf232a5d06"
+},
+{
+"fp": "0c9113b1e4748a18",
+"field": "picture",
+"new": "not_needed",
+"ofp": "d5c590a67e5825bd"
+},
+{
+"fp": "ebbdba8295a472e7",
+"field": "question_text",
+"set": true,
+"new": "You are provided with a metre rule, a clamp and a set of masses.\n(a) Clamp the metre rule to the edge of the bench so that 90 cm of the rule projects from the edge, as shown in the diagram above. Make sure the rule can oscillate freely.\nFix a mass M = 50 g at the free end of the rule.\nDeflect the rule slightly so that it oscillates vertically.\nDetermine the time t for 10 complete oscillations.\nCalculate the period T of the oscillations and evaluate T\\(^{2}\\).\nRepeat the procedure for four other values of M = 100, 150, 200 and 250 g. In each case, determine and record the corresponding values of t, T and T\\(^{2}\\). Tabulate your readings.\nPlot a graph of T\\(^{2}\\) on the vertical axis against M on the horizontal axis, starting both axes from the origin (0, 0).\nDetermine the slope, s, of the graph and its intercept, c, on the vertical axis.\nEvaluate \\(k = \\frac{4\\pi}{s}\\). [Take \\(\\pi = \\frac{22}{7}\\)]\nFrom your graph, determine the period T when M = 180 g.\nState two precautions taken to ensure accurate results.\n(b)(i) Explain simple harmonic motion.\n(ii) Define period and frequency with respect to simple harmonic motion.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ebbdba8295a472e7",
+"field": "answer_text",
+"set": true,
+"new": "[b](a) Observations[/b][br]Specimen readings (your own readings will differ slightly, but should follow the same pattern):[br]\\begin{tabular}{|c|c|c|c|}\n\\hline\nM (g) & t for 10 oscillations (s) & T = t/10 (s) & T\\(^{2}\\) (s\\(^{2}\\)) \\\\ \\hline\n50 & 4.00 & 0.400 & 0.16 \\\\ \\hline\n100 & 4.69 & 0.469 & 0.22 \\\\ \\hline\n150 & 5.29 & 0.529 & 0.28 \\\\ \\hline\n200 & 5.83 & 0.583 & 0.34 \\\\ \\hline\n250 & 6.32 & 0.632 & 0.40 \\\\ \\hline\n\\end{tabular}[br][b]Graph[/b] of T\\(^{2}\\) against M (both axes from the origin; a straight line that does not pass through the origin):[br][img: /static/uploads/mock_jamb/fig-05afcc36814e8585.png][br][b]Slope[/b][br]\\(s = \\frac{\\Delta T^{2}}{\\Delta M} = \\frac{0.40 - 0.16}{250 - 50} = \\frac{0.24}{200} = 0.0012\\ \\text{s}^{2}\\,\\text{g}^{-1}\\)[br][b]Intercept[/b] on the T\\(^{2}\\) axis: \\(c = 0.10\\ \\text{s}^{2}\\)[br][b]Evaluation[/b][br]\\(k = \\frac{4\\pi}{s} = \\frac{4 \\times \\frac{22}{7}}{0.0012} = \\frac{12.571}{0.0012} \\approx 1.05 \\times 10^{4}\\ \\text{g}\\,\\text{s}^{-2}\\)[br][b]Period when M = 180 g[/b] (read from the graph):[br]\\(T^{2} = 0.0012 \\times 180 + 0.10 = 0.316\\ \\text{s}^{2}\\)[br]\\(T = \\sqrt{0.316} = 0.56\\ \\text{s}\\)[br][b]Precautions[/b][ul][*]I made sure the metre rule was firmly clamped so that 90 cm projected each time.[*]I made sure the mass was tightly fixed to the free end of the rule.[*]I kept the deflection small.[*]I repeated the timings and took the average.[*]I avoided parallax error when reading the stopwatch and the metre rule.[*]I noted and corrected the zero error of the stopwatch.[/ul][b](b)(i)[/b] Simple harmonic motion is a periodic motion in which the acceleration of the body is directly proportional to its displacement from a fixed point (the equilibrium position) and is always directed towards that point.[br][b](ii)[/b] [b]Period[/b] is the time taken by the body to make one complete oscillation. [b]Frequency[/b] is the number of complete oscillations the body makes in one second (\\(f = \\frac{1}{T}\\)).",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ee1247e2d2147b58",
+"field": "question_text",
+"set": true,
+"new": "You are provided with a retort stand, a clamp and boss, a pendulum bob, a piece of thread and other necessary apparatus.\n(a) Set up the apparatus as shown in the diagram above.\nMeasure and record the length l = 130 cm from the centre of the bob to the point of suspension of the pendulum.\nDisplace the pendulum through a small angle and release it. Allow it to oscillate freely.\nDetermine the time t for 20 complete oscillations.\nDetermine the period T of the oscillations, and evaluate T\\(^{2}\\) and L = l − 30.\nRepeat the procedure for four other values of l = 110, 90, 70 and 50 cm. In each case, determine t and evaluate T, T\\(^{2}\\) and L. Tabulate your readings.\nPlot a graph of T\\(^{2}\\) on the vertical axis against L on the horizontal axis, starting both axes from the origin (0, 0).\nDetermine the slope, s, of the graph and its intercept, c, on the T\\(^{2}\\) axis.\nEvaluate: (i) \\(k_{1} = \\frac{4\\pi^{2}}{s}\\); (ii) \\(k_{2} = \\frac{c}{s}\\). [Take \\(\\pi = \\frac{22}{7}\\)]\nState two precautions taken to ensure accurate results.\n(b)(i) What is meant by the period of an oscillating body?\n(ii) Explain the term acceleration of free fall due to gravity.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "ee1247e2d2147b58",
+"field": "answer_text",
+"set": true,
+"new": "[b](a) Observations[/b][br]Specimen readings (your own readings will differ slightly, but should follow the same pattern):[br]\\begin{tabular}{|c|c|c|c|c|}\n\\hline\nl (cm) & t for 20 oscillations (s) & T = t/20 (s) & T\\(^{2}\\) (s\\(^{2}\\)) & L = l − 30 (cm) \\\\ \\hline\n130 & 45.76 & 2.288 & 5.24 & 100 \\\\ \\hline\n110 & 42.10 & 2.105 & 4.43 & 80 \\\\ \\hline\n90 & 38.08 & 1.904 & 3.62 & 60 \\\\ \\hline\n70 & 33.58 & 1.679 & 2.82 & 40 \\\\ \\hline\n50 & 28.38 & 1.419 & 2.01 & 20 \\\\ \\hline\n\\end{tabular}[br][b]Graph[/b] of T\\(^{2}\\) against L: a straight line with a positive intercept on the T\\(^{2}\\) axis.[br][img: /static/uploads/mock_jamb/fig-58d942471f99c059.png][br][b]Slope[/b][br]\\(s = \\frac{\\Delta T^{2}}{\\Delta L} = \\frac{5.24 - 2.01}{100 - 20} = \\frac{3.23}{80} = 0.0403\\ \\text{s}^{2}\\,\\text{cm}^{-1}\\)[br][b]Intercept[/b] on the T\\(^{2}\\) axis: \\(c = 1.21\\ \\text{s}^{2}\\)[br][b]Evaluation[/b][br](i) \\(k_{1} = \\frac{4\\pi^{2}}{s} = \\frac{4 \\times (\\frac{22}{7})^{2}}{0.0403} = \\frac{39.51}{0.0403} \\approx 980\\ \\text{cm}\\,\\text{s}^{-2}\\) (about \\(9.8\\ \\text{m}\\,\\text{s}^{-2}\\): this is \\(g\\), the acceleration of free fall)[br](ii) \\(k_{2} = \\frac{c}{s} = \\frac{1.21}{0.0403} \\approx 30\\ \\text{cm}\\) (the 30 cm subtracted from l to give L)[br][b]Why the graph works:[/b] \\(T = 2\\pi\\sqrt{\\frac{l}{g}}\\), so \\(T^{2} = \\frac{4\\pi^{2}}{g}(L + 30)\\). The slope is \\(\\frac{4\\pi^{2}}{g}\\) and the intercept is \\(\\frac{4\\pi^{2}}{g} \\times 30\\).[br][b]Precautions[/b][ul][*]I kept the angle of displacement small (less than 10°).[*]I avoided conical (circular) oscillations.[*]I clamped the thread firmly between the two halves of the split cork.[*]I started and stopped the stopwatch as the bob passed its rest position.[*]I repeated the timings and took the average.[*]I avoided draught and parallax error when reading the metre rule.[/ul][b](b)(i)[/b] The period of an oscillating body is the time it takes to make one complete oscillation (one complete to-and-fro movement).[br][b](ii)[/b] The acceleration of free fall (g) is the rate at which the velocity of a body falling freely under gravity alone increases. It is caused by the earth's gravitational pull, is directed towards the centre of the earth, and has the same value (about 9.8 m s\\(^{-2}\\)) for all bodies at the same place, if air resistance is ignored.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5c322fca731fa532",
+"field": "question_text",
+"set": true,
+"new": "You are provided with a uniform metre rule, a knife edge, masses and other necessary apparatus.\n(a) Balance the metre rule horizontally on the knife edge. Read and record the point of balance G of the metre rule. Keep the knife edge at this point throughout the experiment.\nUsing the thread provided, suspend the object labelled W at the 15 cm mark of the metre rule.\nSuspend a mass M = 20 g on the other side of G. Adjust the position of the mass until the metre rule balances horizontally again, as shown in the diagram above.\nRead and record the position Y of the mass M on the metre rule.\nDetermine and record the distance L between the mass and G. Also determine and record the distance D between W and G.\nRepeat the procedure for four other values of M = 30, 40, 50 and 60 g. In each case, keep W at the 15 cm mark and the knife edge at G.\nEvaluate L\\(^{-1}\\) in each case. Tabulate your readings.\nPlot a graph of M on the vertical axis against L\\(^{-1}\\) on the horizontal axis.\nDetermine the slope, S, of the graph.\nEvaluate \\(\\frac{S}{D}\\).\nState two precautions taken to obtain accurate results.\n(b)(i) State the principle of moments.\n(ii) Define centre of gravity.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "5c322fca731fa532",
+"field": "answer_text",
+"set": true,
+"new": "[b](a) Observations[/b][br]Specimen readings (your own readings will differ slightly, but should follow the same pattern):[br]G = 50.0 cm; D = 50.0 − 15.0 = 35.0 cm[br]\\begin{tabular}{|c|c|c|c|c|}\n\\hline\nM (g) & Y (cm) & L = Y − G (cm) & D (cm) & L\\(^{-1}\\) (cm\\(^{-1}\\)) \\\\ \\hline\n20 & 93.75 & 43.75 & 35.00 & 0.0229 \\\\ \\hline\n30 & 79.17 & 29.17 & 35.00 & 0.0343 \\\\ \\hline\n40 & 71.88 & 21.88 & 35.00 & 0.0457 \\\\ \\hline\n50 & 67.50 & 17.50 & 35.00 & 0.0571 \\\\ \\hline\n60 & 64.58 & 14.58 & 35.00 & 0.0686 \\\\ \\hline\n\\end{tabular}[br][b]Graph[/b] of M against L\\(^{-1}\\): a straight line through the origin.[br][img: /static/uploads/mock_jamb/fig-7a1b44c031835443.png][br][b]Slope[/b][br]\\(S = \\frac{\\Delta M}{\\Delta L^{-1}} = \\frac{60 - 20}{0.0686 - 0.0229} = \\frac{40}{0.0457} \\approx 875\\ \\text{g}\\,\\text{cm}\\)[br][b]Evaluation[/b][br]\\(\\frac{S}{D} = \\frac{875}{35.0} = 25\\ \\text{g}\\)[br][b]What this means:[/b] taking moments about G, \\(W \\times D = M \\times L\\), so \\(M = WD \\times \\frac{1}{L}\\). The slope S equals \\(WD\\), so \\(\\frac{S}{D}\\) is the mass of the object W (25 g).[br][b]Precautions[/b][ul][*]I kept the knife edge at G throughout.[*]I made sure the metre rule was horizontal (balanced) before each reading.[*]I made sure the suspended masses hung freely and did not touch the bench.[*]I avoided draught.[*]I avoided parallax error when reading the metre rule.[*]I repeated the readings.[/ul][b](b)(i)[/b] The principle of moments states that when a body is in equilibrium, the sum of the clockwise moments about any point equals the sum of the anticlockwise moments about the same point.[br][b](ii)[/b] The centre of gravity of a body is the point through which the whole weight of the body appears to act.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b922ce2e8c50b8ef",
+"field": "question_text",
+"set": true,
+"new": "Using the diagram above as a guide, carry out the following instructions.\n(a) Fix a metre rule on the bench with its graduated side facing up.\nPlace the illuminated object at the 0 cm end and the screen at the 100 cm end of the rule, so that the distance d between the illuminated object and the screen is 100 cm.\nRecord the distance d. Also evaluate and record d\\(^{2}\\).\nPlace the converging lens between the illuminated object and the screen and move it until a sharp, diminished image of the object is formed on the screen.\nRead and record the position l\\(_{1}\\) of the lens.\nNow move the lens towards the object until another sharp image of the object is formed on the screen.\nRead and record the new position l\\(_{2}\\) of the lens.\nEvaluate and record L = l\\(_{1}\\) − l\\(_{2}\\). Also evaluate L\\(^{2}\\) and D = d\\(^{2}\\) − L\\(^{2}\\).\nRepeat the procedure for four other values of d = 85, 75, 65 and 55 cm. Tabulate your readings.\nPlot a graph of D on the vertical axis against d on the horizontal axis.\nDetermine the slope, s, of the graph.\nEvaluate \\(k = \\frac{s}{4}\\).\nState two precautions taken to obtain accurate results.\n(b)(i) Explain the statement: the focal length of a converging lens is 15 cm.\n(ii) Distinguish between a real image and a virtual image.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "b922ce2e8c50b8ef",
+"field": "answer_text",
+"set": true,
+"new": "[b](a) Observations[/b][br]Specimen readings (your own readings will differ slightly, but should follow the same pattern):[br]\\begin{tabular}{|c|c|c|c|c|c|c|}\n\\hline\nd (cm) & d\\(^{2}\\) (cm\\(^{2}\\)) & l\\(_{1}\\) (cm) & l\\(_{2}\\) (cm) & L = l\\(_{1}\\) − l\\(_{2}\\) (cm) & L\\(^{2}\\) (cm\\(^{2}\\)) & D = d\\(^{2}\\) − L\\(^{2}\\) (cm\\(^{2}\\)) \\\\ \\hline\n100 & 10000 & 86.06 & 13.94 & 72.11 & 5200 & 4800 \\\\ \\hline\n85 & 7225 & 70.54 & 14.46 & 56.08 & 3145 & 4080 \\\\ \\hline\n75 & 5625 & 60.00 & 15.00 & 45.00 & 2025 & 3600 \\\\ \\hline\n65 & 4225 & 49.12 & 15.88 & 33.24 & 1105 & 3120 \\\\ \\hline\n55 & 3025 & 37.31 & 17.69 & 19.62 & 385 & 2640 \\\\ \\hline\n\\end{tabular}[br][b]Graph[/b] of D against d: a straight line through the origin.[br][img: /static/uploads/mock_jamb/fig-5ebca8d72be1c892.png][br][b]Slope[/b][br]\\(s = \\frac{\\Delta D}{\\Delta d} = \\frac{4800 - 2640}{100 - 55} = \\frac{2160}{45} = 48.0\\ \\text{cm}\\)[br][b]Evaluation[/b][br]\\(k = \\frac{s}{4} = \\frac{48.0}{4} = 12.0\\ \\text{cm}\\)[br][b]What this means:[/b] for the two sharp-image positions, \\(d^{2} - L^{2} = 4fd\\), so the slope of D against d is \\(4f\\) and k is the focal length of the lens (12.0 cm for this lens).[br][b]Precautions[/b][ul][*]I made sure the object, the lens and the screen were in a straight line and at the same height (coaxial).[*]I kept the lens upright in its holder.[*]I made sure the image was sharp before each reading.[*]I avoided parallax error when reading the metre rule.[*]I repeated the readings.[/ul][b](b)(i)[/b] It means that rays of light parallel and close to the principal axis converge to a point (the principal focus) 15 cm from the optical centre of the lens after passing through it. The distance between the optical centre and the principal focus is 15 cm.[br][b](ii)[/b][br]\\begin{tabular}{|c|c|}\n\\hline\nReal image & Virtual image \\\\ \\hline\nFormed where rays of light actually meet & Formed where rays only appear to meet (when produced backwards) \\\\ \\hline\nCan be received (formed) on a screen & Cannot be received on a screen \\\\ \\hline\nUsually inverted & Usually upright \\\\ \\hline\n\\end{tabular}",
+"ofp": "da39a3ee5e6b4b0d"
 }
 ]

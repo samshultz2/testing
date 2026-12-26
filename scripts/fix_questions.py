@@ -19,7 +19,10 @@ Two kinds of correction:
   closing the question's open reports (field "report": "fixed" or
   "dismissed", with "on": when the entry was written; only reports made
   by then are closed, so a later report on the same question stays open), or sending a question that cannot be answered without its
-  missing picture to the Needs images list (field "picture": "needed").
+  missing picture to the Needs images list (field "picture": "needed"), or
+  taking it off that list because its table or figure is now written in the
+  question ("picture": "not_needed"; a drawing this script attached earlier
+  is removed).
   Drawn figures for questions that need a picture are in
   data/question_figures.json (field "figure", "png": the PNG file in
   base64); one is attached only to a question that has no picture yet,
@@ -56,7 +59,7 @@ OPTION_FIELDS = ('option_a', 'option_b', 'option_c', 'option_d', 'option_e')
 FIELDS = ('question_text',) + OPTION_FIELDS + ('explanation', 'answer_text')   # answer_text: a theory model answer
 ANSWER = 'correct_option'          # a wrong key: changed only while it is still the old letter
 REPORT = 'report'                  # close the question's open reports: 'fixed' | 'dismissed'
-PICTURE = 'picture'                # 'needed': send it to the Needs images list
+PICTURE = 'picture'                # 'needed': send it to the Needs images list; 'not_needed': take it off
 FIGURE = 'figure'                  # a drawn figure ("png": base64) for a question with no picture
 FILE = 'file'                      # a drawing shown in an explanation or model answer: just saved
 FIGURES = os.path.join(ROOT, 'data', 'question_figures.json')
@@ -327,13 +330,25 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None, figure_dir=None
         cut = report_cutoff(rep) if rep else None
         # a report made after the entry was written is a new problem: leave it open
         close = rep['new'] if rep and (cut is None or reported[q.id] is None or reported[q.id] <= cut) else None
-        fig = next((fx for fx in mine if fx['field'] == FIGURE), None)
+        ours = (q.image_url or '').startswith('/static/uploads/mock_jamb/fig-')
+        unneeded = any(fx['field'] == PICTURE and fx['new'] == 'not_needed' for fx in mine)
+        drop = unneeded and (ours or ((q.needs_image or q.image_required) and not (q.image_url or '').strip())
+                             or (not q.image_not_needed and not (q.image_url or '').strip()))
+        fig = next((fx for fx in mine if fx['field'] == FIGURE), None) if not unneeded else None
         fig = figure_bytes(fig) if fig and _no_picture(q, figure_dir) else None
-        picture = (not fig and any(fx['field'] == PICTURE for fx in mine) and not (q.image_url or '').strip()
+        picture = (not fig and not unneeded and any(fx['field'] == PICTURE and fx['new'] == 'needed' for fx in mine)
+                   and not (q.image_url or '').strip()
                    and not (q.needs_image and q.image_required and not q.image_not_needed))
-        if not diff and not close and not picture and not fig:
+        if not diff and not close and not picture and not fig and not drop:
             continue
         changed += 1
+        if drop:
+            log('  #%d no picture needed: taken off the Needs images list' % q.id)
+            if write:
+                if ours:
+                    q.image_url = None          # the drawing this script attached (a table now written out)
+                q.needs_image = q.image_required = False     # as "not needed" on the Needs images page
+                q.image_not_needed = True
         if fig:
             log('  #%d drawn figure attached' % q.id)
             if write:
