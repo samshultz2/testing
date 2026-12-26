@@ -124695,5 +124695,3749 @@
 "fp": "0c9113b1e4748a18",
 "field": "picture",
 "new": "needed"
+},
+{
+"fp": "b7b878c048faec6f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under the constitution, a registered or naturalised citizen loses citizenship only after conviction by a court for serious crimes or disloyalty.[br][b]Why the answer is right:[/b][ul][*]Convicted by a court of law.[/ul][b]Why the others are wrong:[/b][ul][*]Marriage or dual citizenship alone does not remove citizenship.[/ul][b]Answer:[/b] Convicted by a court of law"
+},
+{
+"fp": "9e3d11d542297d4a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The emir's advisory council was made up of title holders such as the Waziri, Madawaki, Galadima and Sarkin Fada.[br][b]Why the answer is right:[/b][ul][*]Ciroma.[/ul][b]Why the others are wrong:[/b][ul][*]The others were core council officials.[/ul][b]Answer:[/b] Ciroma"
+},
+{
+"fp": "8055b7076206bf9f",
+"field": "option_b",
+"set": true,
+"new": "judicial and legislative functions"
+},
+{
+"fp": "8055b7076206bf9f",
+"field": "option_d",
+"set": true,
+"new": "judicial and political functions"
+},
+{
+"fp": "8055b7076206bf9f",
+"field": "option_e",
+"set": true,
+"new": "executive and judicial functions"
+},
+{
+"fp": "8055b7076206bf9f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oracles and deities settled disputes and guided community decisions.[br][b]Why the answer is right:[/b][ul][*]Judicial and political functions.[/ul][b]Why the others are wrong:[/b][ul][*]They did not make laws or run the executive.[/ul][b]Answer:[/b] Judicial and political functions"
+},
+{
+"fp": "c0c104c163d6ed15",
+"field": "option_b",
+"set": true,
+"new": "power drunkenness of leaders"
+},
+{
+"fp": "c0c104c163d6ed15",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1966 coup plotters said they acted against corrupt politicians.[br][b]Why the answer is right:[/b][ul][*]Bribery and corruption.[/ul][b]Why the others are wrong:[/b][ul][*]Public opinion and depression were not the stated reason.[/ul][b]Answer:[/b] Bribery and corruption"
+},
+{
+"fp": "008424ef33a54ff7",
+"field": "option_d",
+"set": true,
+"new": "Development in education"
+},
+{
+"fp": "008424ef33a54ff7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nationalism produced parties, constitutional change and independence; education spread for other reasons.[br][b]Why the answer is right:[/b][ul][*]Development in education.[/ul][b]Why the others are wrong:[/b][ul][*]The others came directly from nationalist pressure.[/ul][b]Answer:[/b] Development in education"
+},
+{
+"fp": "8d0a9994fbad0bf4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under the 1979 constitution, the State High Court was the highest court in a state's judiciary.[br][b]Why the answer is right:[/b][ul][*]High Court.[/ul][b]Why the others are wrong:[/b][ul][*]The Supreme Court is federal.[/ul][b]Answer:[/b] High Court"
+},
+{
+"fp": "e82cb10137d7d3f7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Parliamentary systems split the roles: a ceremonial head of state and a prime minister.[br][b]Why the answer is right:[/b][ul][*]A ceremonial Head of State.[/ul][b]Why the others are wrong:[/b][ul][*]Presidential systems join both roles in one person.[/ul][b]Answer:[/b] Of the existence of a ceremonial Head of State"
+},
+{
+"fp": "7b3ab9d908bc1a01",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "7b3ab9d908bc1a01",
+"field": "option_c",
+"set": true,
+"new": "Jaja Wachuku"
+},
+{
+"fp": "7b3ab9d908bc1a01",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria's Jaja Wachuku chaired the UN Conciliation Commission on the Congo.[br][b]Why the answer is right:[/b][ul][*]Jaja Wachuku.[/ul][b]Why the others are wrong:[/b][ul][*]Hammarskjold was UN Secretary-General.[/ul][b]Answer:[/b] Jaja Wachuku"
+},
+{
+"fp": "30bc355d09f242b8",
+"field": "option_a",
+"set": true,
+"new": "all citizens are subject to the same laws"
+},
+{
+"fp": "30bc355d09f242b8",
+"field": "option_b",
+"set": true,
+"new": "only the rich can go to court"
+},
+{
+"fp": "30bc355d09f242b8",
+"field": "option_c",
+"set": true,
+"new": "no citizen can sue another"
+},
+{
+"fp": "30bc355d09f242b8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Equality before the law means the same laws apply to everyone, whatever their status.[br][b]Why the answer is right:[/b][ul][*]The same laws apply to all citizens.[/ul][b]Why the others are wrong:[/b][ul][*]The other statements describe unequal or unrelated ideas.[/ul][b]Answer:[/b] All citizens are subject to the same laws"
+},
+{
+"fp": "6d5a02e397dc87f4",
+"field": "question_text",
+"set": true,
+"new": "The number of elected members of the 1988 Constituent Assembly was"
+},
+{
+"fp": "6d5a02e397dc87f4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1988 Constituent Assembly had 450 elected members plus nominated ones.[br][b]Why the answer is right:[/b][ul][*]450.[/ul][b]Why the others are wrong:[/b][ul][*]The other figures are wrong.[/ul][b]Answer:[/b] 450"
+},
+{
+"fp": "49bf6fba5147c9d0",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is a main function of civil servants?"
+},
+{
+"fp": "49bf6fba5147c9d0",
+"field": "option_a",
+"set": true,
+"new": "loyalty to the government"
+},
+{
+"fp": "49bf6fba5147c9d0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Civil servants advise ministers on policy and then carry it out.[br][b]Why the answer is right:[/b][ul][*]Advising on policy formulation.[/ul][b]Why the others are wrong:[/b][ul][*]They must not support a party publicly.[/ul][b]Answer:[/b] Advising on policy formulation"
+},
+{
+"fp": "bf6e4bc1cba01524",
+"field": "question_text",
+"set": true,
+"new": "The Chick Commission in Nigeria was set up to look into the issue of"
+},
+{
+"fp": "bf6e4bc1cba01524",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1953 Chick Commission dealt with revenue allocation.[br][b]Why the answer is right:[/b][ul][*]Revenue allocation.[/ul][b]Why the others are wrong:[/b][ul][*]State creation was the Willink Commission's area.[/ul][b]Answer:[/b] Revenue allocation"
+},
+{
+"fp": "b71feb998efff822",
+"field": "correct_option",
+"old": "E",
+"new": "D"
+},
+{
+"fp": "b71feb998efff822",
+"field": "option_a",
+"set": true,
+"new": "Lord Frederick Lugard"
+},
+{
+"fp": "b71feb998efff822",
+"field": "option_b",
+"set": true,
+"new": "Alhaji Abubakar Tafawa Balewa"
+},
+{
+"fp": "b71feb998efff822",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Aguiyi-Ironsi was the first to hold both offices together, as military head in 1966.[br][b]Why the answer is right:[/b][ul][*]Gen. J.T.U. Aguiyi-Ironsi.[/ul][b]Why the others are wrong:[/b][ul][*]Balewa was only Head of Government.[/ul][b]Answer:[/b] Gen. J.T.U. Aguiyi-Ironsi"
+},
+{
+"fp": "ef7640314259b1e5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The NPC held four ministerial seats in the 1957 national government.[br][b]Why the answer is right:[/b][ul][*]NPC.[/ul][b]Why the others are wrong:[/b][ul][*]NEPU and UMBC were opposition parties.[/ul][b]Answer:[/b] NPC"
+},
+{
+"fp": "62c2b6c149bc6e56",
+"field": "option_b",
+"set": true,
+"new": "Action Group tour of Northern Nigeria led by Chief S.L. Akintola"
+},
+{
+"fp": "62c2b6c149bc6e56",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Akintola's Action Group tour of the North sparked the 1953 Kano riot.[br][b]Why the answer is right:[/b][ul][*]The Action Group tour led by Akintola.[/ul][b]Why the others are wrong:[/b][ul][*]The self-government motion was the earlier background.[/ul][b]Answer:[/b] Action Group tour of Northern Nigeria led by Chief S.L. Akintola"
+},
+{
+"fp": "b3a358de776ebada",
+"field": "question_text",
+"set": true,
+"new": "In a feudal system, the hierarchy of citizens below the king is"
+},
+{
+"fp": "b3a358de776ebada",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Feudal society ran from the king down through lords to serfs.[br][b]Why the answer is right:[/b][ul][*]Lords and serfs.[/ul][b]Why the others are wrong:[/b][ul][*]Queens and knights were not the main layers.[/ul][b]Answer:[/b] Lords and serfs"
+},
+{
+"fp": "7fe7a3a2bfa1c49b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Lyttleton Constitution regionalised the civil service in 1954.[br][b]Why the answer is right:[/b][ul][*]Lyttleton Constitution of 1954.[/ul][b]Why the others are wrong:[/b][ul][*]Earlier constitutions kept one central service.[/ul][b]Answer:[/b] Lyttleton Constitution of 1954"
+},
+{
+"fp": "05ad880ee0ef72ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Okpara, the eldest man of the lineage, presided over meetings.[br][b]Why the answer is right:[/b][ul][*]Okpara.[/ul][b]Why the others are wrong:[/b][ul][*]Ozo titles brought status, not the chair.[/ul][b]Answer:[/b] Okpara"
+},
+{
+"fp": "f48503129a84a38e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] UPGA's 1964 boycott was complete in the Eastern Region.[br][b]Why the answer is right:[/b][ul][*]The Eastern Region.[/ul][b]Why the others are wrong:[/b][ul][*]Voting went on elsewhere.[/ul][b]Answer:[/b] The Eastern Region"
+},
+{
+"fp": "32d33b1f025a1407",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] South Africa was among the original dominions of the Commonwealth.[br][b]Why the answer is right:[/b][ul][*]South Africa.[/ul][b]Why the others are wrong:[/b][ul][*]India, Ghana and Zimbabwe joined after independence.[/ul][b]Answer:[/b] South Africa"
+},
+{
+"fp": "7ffd9d722e1eec8f",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "7ffd9d722e1eec8f",
+"field": "option_a",
+"set": true,
+"new": "the policy of assimilation"
+},
+{
+"fp": "7ffd9d722e1eec8f",
+"field": "option_b",
+"set": true,
+"new": "the absence of Western education"
+},
+{
+"fp": "7ffd9d722e1eec8f",
+"field": "option_c",
+"set": true,
+"new": "the lack of newspapers"
+},
+{
+"fp": "7ffd9d722e1eec8f",
+"field": "option_d",
+"set": true,
+"new": "the early grant of independence"
+},
+{
+"fp": "7ffd9d722e1eec8f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Assimilation made the French-educated elite see themselves as French, which delayed nationalism.[br][b]Why the answer is right:[/b][ul][*]The policy of assimilation.[/ul][b]Why the others are wrong:[/b][ul][*]French West Africa did have educated people and newspapers.[/ul][b]Answer:[/b] The policy of assimilation"
+},
+{
+"fp": "16de39f7a15ce232",
+"field": "question_text",
+"set": true,
+"new": "In the legislature, carpet-crossing means"
+},
+{
+"fp": "16de39f7a15ce232",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Carpet-crossing is moving from one party to another in the legislature.[br][b]Why the answer is right:[/b][ul][*]Changing parties.[/ul][b]Why the others are wrong:[/b][ul][*]The others are other branches' duties.[/ul][b]Answer:[/b] Changing from one party to another"
+},
+{
+"fp": "55d2a1abde361725",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The AU aims at a wider African unity and identity.[br][b]Why the answer is right:[/b][ul][*]African identity.[/ul][b]Why the others are wrong:[/b][ul][*]It does not seek one continental government.[/ul][b]Answer:[/b] African identity"
+},
+{
+"fp": "d1b166c68d4bfb17",
+"field": "option_c",
+"set": true,
+"new": "the United States"
+},
+{
+"fp": "d1b166c68d4bfb17",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Egypt is a unitary state with one central government.[br][b]Why the answer is right:[/b][ul][*]Egypt.[/ul][b]Why the others are wrong:[/b][ul][*]Nigeria, Canada and the US are federal.[/ul][b]Answer:[/b] Egypt"
+},
+{
+"fp": "1d70577881705389",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Better communication did not drive party formation as strongly as the others.[br][b]Why the answer is right:[/b][ul][*]Improvement in communication network.[/ul][b]Why the others are wrong:[/b][ul][*]Newspapers, external ideas and council seats spurred parties.[/ul][b]Answer:[/b] Improvement in communication network"
+},
+{
+"fp": "64a38242d3377997",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] These names belong to the account of the Kon-Tiki expedition.[br][b]Why the answer is right:[/b][ul][*]Kon-Tiki Expedition.[/ul][b]Why the others are wrong:[/b][ul][*]They are not characters in the African novels listed.[/ul][b]Answer:[/b] Kontiki Expedition"
+},
+{
+"fp": "9b1dcc701503579d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Diop's 'Africa' mourns a continent exploited and laid waste.[br][b]Why the answer is right:[/b][ul][*]Sadness at Africa's long exploitation.[/ul][b]Why the others are wrong:[/b][ul][*]Africa is not a colonial power in the poem.[/ul][b]Answer:[/b] That the poet is sad because Africa has been exploited and laid waste for too long"
+},
+{
+"fp": "4d34d4bec1772fba",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "4d34d4bec1772fba",
+"field": "question_text",
+"set": true,
+"new": "In Thomas Hardy's 'The Choirmaster's Burial', the old choirmaster could not be buried in the manner he wished because he died"
+},
+{
+"fp": "4d34d4bec1772fba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Hardy's poem, the vicar refused the music because it was a cold winter day.[br][b]Why the answer is right:[/b][ul][*]In winter.[/ul][b]Why the others are wrong:[/b][ul][*]Summer, spring and night are wrong.[/ul][b]Answer:[/b] In winter"
+},
+{
+"fp": "4cb1f5f31990f719",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "4cb1f5f31990f719",
+"field": "option_a",
+"set": true,
+"new": "Mr Johnson, the chief character, is a typical African"
+},
+{
+"fp": "4cb1f5f31990f719",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Johnson's lively, dramatic, song-filled character carries the novel.[br][b]Why the answer is right:[/b][ul][*]He is active, dramatic and full of song.[/ul][b]Why the others are wrong:[/b][ul][*]The marriage is not a great love story.[/ul][b]Answer:[/b] Mr Johnson is an active character full of drama,song and poetry"
+},
+{
+"fp": "8fa64ea973f450a7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Azezabife shapes the action more than the other minor characters.[br][b]Why the answer is right:[/b][ul][*]Azezabife.[/ul][b]Why the others are wrong:[/b][ul][*]The others play smaller parts.[/ul][b]Answer:[/b] Azezabife"
+},
+{
+"fp": "cb668db886b6a8af",
+"field": "option_b",
+"set": true,
+"new": "he loves to see beautiful things on her"
+},
+{
+"fp": "cb668db886b6a8af",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Johnson copies what other clerks do for their wives, to look civilised.[br][b]Why the answer is right:[/b][ul][*]His friends buy such things for their wives.[/ul][b]Why the others are wrong:[/b][ul][*]He is never well off.[/ul][b]Answer:[/b] His friends buy such things for their wives"
+},
+{
+"fp": "e19ef7410c34e039",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kariuki's poem is about love across racial lines.[br][b]Why the answer is right:[/b][ul][*]Love between people of different races.[/ul][b]Why the others are wrong:[/b][ul][*]The window and piano are only images.[/ul][b]Answer:[/b] Love between people of different races"
+},
+{
+"fp": "9c0e214066c545e9",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "9c0e214066c545e9",
+"field": "question_text",
+"set": true,
+"new": "In 'The Call of the River Nun', 'O incomprehensible God!' expresses the poet's"
+},
+{
+"fp": "9c0e214066c545e9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The line shows the poet accepting God's will.[br][b]Why the answer is right:[/b][ul][*]Acceptance of God.[/ul][b]Why the others are wrong:[/b][ul][*]There is awe, not rejection or anger.[/ul][b]Answer:[/b] Acceptance of God"
+},
+{
+"fp": "b7959ee7cffab623",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Uka's 'Earth to Earth' is about death.[br][b]Why the answer is right:[/b][ul][*]Death.[/ul][b]Why the others are wrong:[/b][ul][*]Flowers and love are not the subject.[/ul][b]Answer:[/b] Death"
+},
+{
+"fp": "44a87fd03988e27b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The story closes on how fate is complex.[br][b]Why the answer is right:[/b][ul][*]Fate.[/ul][b]Why the others are wrong:[/b][ul][*]Revenge and ambition are not the closing note.[/ul][b]Answer:[/b] Fate"
+},
+{
+"fp": "74e200e256609feb",
+"field": "question_text",
+"set": true,
+"new": "'The Choirmaster's Burial' shows man's"
+},
+{
+"fp": "74e200e256609feb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem shows people failing to honour the choirmaster's request.[br][b]Why the answer is right:[/b][ul][*]Ingratitude.[/ul][b]Why the others are wrong:[/b][ul][*]No devotion is shown to his wish.[/ul][b]Answer:[/b] Ingratitude"
+},
+{
+"fp": "eeeffa377f54e006",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The tree incident begins a new chapter of her life, a second birth.[br][b]Why the answer is right:[/b][ul][*]A new chapter in her life.[/ul][b]Why the others are wrong:[/b][ul][*]There is no reincarnation or false age.[/ul][b]Answer:[/b] The incident of the poem begins a new chapter in her life"
+},
+{
+"fp": "4891bb408a7f06b5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An executioner dreaming of a pretty eye is ironic.[br][b]Why the answer is right:[/b][ul][*]Ironical.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a question or praise.[/ul][b]Answer:[/b] Ironical"
+},
+{
+"fp": "ea9348ca4af73a8c",
+"field": "correct_option",
+"old": "B",
+"new": "E"
+},
+{
+"fp": "ea9348ca4af73a8c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soyinka's night both shields the speaker and threatens him.[br][b]Why the answer is right:[/b][ul][*]Both protective and terrifying.[/ul][b]Why the others are wrong:[/b][ul][*]One quality alone misses the double view.[/ul][b]Answer:[/b] Both protective and terrifying"
+},
+{
+"fp": "a29294934b10d78d",
+"field": "question_text",
+"set": true,
+"new": "In Alex la Guma's 'A Matter of Taste', it is a matter of taste to eat exactly what you want because"
+},
+{
+"fp": "a29294934b10d78d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In La Guma's story, eating exactly what you want depends on being able to afford it.[br][b]Why the answer is right:[/b][ul][*]You can afford it.[/ul][b]Why the others are wrong:[/b][ul][*]Taste alone is not the point.[/ul][b]Answer:[/b] You can afford it"
+},
+{
+"fp": "dd17502f681a773b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The hero shows his father as strict.[br][b]Why the answer is right:[/b][ul][*]Strict.[/ul][b]Why the others are wrong:[/b][ul][*]He is not a tyrant or weak.[/ul][b]Answer:[/b] Strict"
+},
+{
+"fp": "7e6a71d80878c7b6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hardship taught Kaunda self-help.[br][b]Why the answer is right:[/b][ul][*]Self help.[/ul][b]Why the others are wrong:[/b][ul][*]He did not learn selfishness.[/ul][b]Answer:[/b] Self help"
+},
+{
+"fp": "72b04fc03febe473",
+"field": "option_a",
+"set": true,
+"new": "his mother lived in Keta"
+},
+{
+"fp": "72b04fc03febe473",
+"field": "option_b",
+"set": true,
+"new": "his father was transferred to Abor"
+},
+{
+"fp": "72b04fc03febe473",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] His father's school ended at junior level, so Kofi went to Keta.[br][b]Why the answer is right:[/b][ul][*]His father's school was a junior school.[/ul][b]Why the others are wrong:[/b][ul][*]Gambling and punishment are not why.[/ul][b]Answer:[/b] His father's school was a junior school"
+},
+{
+"fp": "29ec64bd70014f99",
+"field": "question_text",
+"set": true,
+"new": "In The Narrow Path, because Kofi's father was a headmaster, Kofi"
+},
+{
+"fp": "29ec64bd70014f99",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] As the headmaster's son, Kofi wore shoes to school.[br][b]Why the answer is right:[/b][ul][*]Wore shoes to school.[/ul][b]Why the others are wrong:[/b][ul][*]He was not rude or free to skip school.[/ul][b]Answer:[/b] Wore shoe to school"
+},
+{
+"fp": "04b16bed5651f051",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "04b16bed5651f051",
+"field": "option_b",
+"set": true,
+"new": "Old Plop"
+},
+{
+"fp": "04b16bed5651f051",
+"field": "option_c",
+"set": true,
+"new": "Alecko"
+},
+{
+"fp": "04b16bed5651f051",
+"field": "option_d",
+"set": true,
+"new": "Geronimo"
+},
+{
+"fp": "04b16bed5651f051",
+"field": "option_e",
+"set": true,
+"new": "Achilles"
+},
+{
+"fp": "04b16bed5651f051",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Old Plop, the huge terrapin, kept escaping Gerald.[br][b]Why the answer is right:[/b][ul][*]Old Plop.[/ul][b]Why the others are wrong:[/b][ul][*]Alecko was bought; Achilles and Geronimo were easy.[/ul][b]Answer:[/b] Old Plop"
+},
+{
+"fp": "978ee974d9602463",
+"field": "option_c",
+"set": true,
+"new": "filled his children with fear and pain"
+},
+{
+"fp": "978ee974d9602463",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nani's sternness kept his wife obedient.[br][b]Why the answer is right:[/b][ul][*]Exacted obedience from his wife.[/ul][b]Why the others are wrong:[/b][ul][*]It did not earn him a good name.[/ul][b]Answer:[/b] Exacted obedience from his wife"
+},
+{
+"fp": "182429083fa06ebb",
+"field": "question_text",
+"set": true,
+"new": "In 'Procession I - Hanging Day', Soyinka writes about"
+},
+{
+"fp": "182429083fa06ebb",
+"field": "option_c",
+"set": true,
+"new": "what he read about in the papers"
+},
+{
+"fp": "182429083fa06ebb",
+"field": "option_d",
+"set": true,
+"new": "what the prison warder told him"
+},
+{
+"fp": "182429083fa06ebb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soyinka wrote from prison about what he saw and heard.[br][b]Why the answer is right:[/b][ul][*]What he actually witnessed.[/ul][b]Why the others are wrong:[/b][ul][*]It is not imagined or read.[/ul][b]Answer:[/b] What he actually witnessed"
+},
+{
+"fp": "96543a3c882bd647",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem is full of fear and hatred of violence.[br][b]Why the answer is right:[/b][ul][*]Hate.[/ul][b]Why the others are wrong:[/b][ul][*]There is no joy or safety.[/ul][b]Answer:[/b] Hate"
+},
+{
+"fp": "15f2a412cc0af661",
+"field": "option_a",
+"set": true,
+"new": "virtues of love"
+},
+{
+"fp": "15f2a412cc0af661",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Peters shows love that charms but harms.[br][b]Why the answer is right:[/b][ul][*]Danger of false love.[/ul][b]Why the others are wrong:[/b][ul][*]There is no snake or leopard story.[/ul][b]Answer:[/b] Danger of false love"
+},
+{
+"fp": "5d309aab1485b05d",
+"field": "option_d",
+"set": true,
+"new": "sacrifice"
+},
+{
+"fp": "5d309aab1485b05d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The sea stands for the floods that destroy the land.[br][b]Why the answer is right:[/b][ul][*]Flood.[/ul][b]Why the others are wrong:[/b][ul][*]It is not an ancestor or girl.[/ul][b]Answer:[/b] Flood"
+},
+{
+"fp": "68f1bb2ecd081f15",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem is about suffering and oppression.[br][b]Why the answer is right:[/b][ul][*]Suffering and oppression.[/ul][b]Why the others are wrong:[/b][ul][*]It is not about merrymaking.[/ul][b]Answer:[/b] Suffering and oppression"
+},
+{
+"fp": "1435c132f8442fb9",
+"field": "question_text",
+"set": true,
+"new": "The images describing where the poet always stops in Lenrie Peters' 'The Fence' suggest the speaker's"
+},
+{
+"fp": "1435c132f8442fb9",
+"field": "option_d",
+"set": true,
+"new": "romantic disposition"
+},
+{
+"fp": "1435c132f8442fb9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The images show the speaker's romantic, wavering nature.[br][b]Why the answer is right:[/b][ul][*]Romantic disposition.[/ul][b]Why the others are wrong:[/b][ul][*]He is not clever or evil.[/ul][b]Answer:[/b] Romantic disposition"
+},
+{
+"fp": "76c1030e4f96e6ac",
+"field": "option_c",
+"set": true,
+"new": "bribed Property Man"
+},
+{
+"fp": "76c1030e4f96e6ac",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Chief-Who-Is-Chief proved the greatest love when Anansewa 'died'.[br][b]Why the answer is right:[/b][ul][*]He showed the greatest love for her.[/ul][b]Why the others are wrong:[/b][ul][*]Money and bribes were not the test.[/ul][b]Answer:[/b] Showed the greatest love for her"
+},
+{
+"fp": "e71f48710b08b09b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Naipaul's book is a personal travel account.[br][b]Why the answer is right:[/b][ul][*]An autobiography.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a novel or a play.[/ul][b]Answer:[/b] An autobiography"
+},
+{
+"fp": "f926179452e0f16d",
+"field": "question_text",
+"set": true,
+"new": "The main idea suggested in Kalu Uka's poem 'Earth to Earth' is"
+},
+{
+"fp": "f926179452e0f16d",
+"field": "option_e",
+"set": true,
+"new": "the falling of dew-drops"
+},
+{
+"fp": "f926179452e0f16d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Uka's poem centres on man's mortality.[br][b]Why the answer is right:[/b][ul][*]Man's mortality.[/ul][b]Why the others are wrong:[/b][ul][*]Seasons and dew are images.[/ul][b]Answer:[/b] Man's mortality"
+},
+{
+"fp": "709b203e5632f7f4",
+"field": "option_e",
+"set": true,
+"new": "night brings a lot of enjoyment"
+},
+{
+"fp": "709b203e5632f7f4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Soweto, black people are attacked even in their homes at night.[br][b]Why the answer is right:[/b][ul][*]Persecution at home at night.[/ul][b]Why the others are wrong:[/b][ul][*]Night brings no rest or fun.[/ul][b]Answer:[/b] Black people are persecuted even in their own homes at night"
+},
+{
+"fp": "fa328baf2da0791c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The fence stands for moral indecision.[br][b]Why the answer is right:[/b][ul][*]Moral indecision.[/ul][b]Why the others are wrong:[/b][ul][*]It is not race or class.[/ul][b]Answer:[/b] Moral indecision"
+},
+{
+"fp": "de4aabe5de49767b",
+"field": "question_text",
+"set": true,
+"new": "When Xuma talked to Di about Eliza, she"
+},
+{
+"fp": "de4aabe5de49767b",
+"field": "option_a",
+"set": true,
+"new": "thought Eliza was like her inside"
+},
+{
+"fp": "de4aabe5de49767b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Di agreed that Eliza was unreasonable.[br][b]Why the answer is right:[/b][ul][*]Agreed Eliza was unreasonable.[/ul][b]Why the others are wrong:[/b][ul][*]She was not amused or offended.[/ul][b]Answer:[/b] Agreed that Eliza was unreasonable"
+},
+{
+"fp": "c2850afa73cc07a7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mine workers were overworked and badly treated.[br][b]Why the answer is right:[/b][ul][*]Overworked.[/ul][b]Why the others are wrong:[/b][ul][*]They were not respected or content.[/ul][b]Answer:[/b] Overworked"
+},
+{
+"fp": "2034c054deb0b894",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Leah was caught when the Fox outwitted her.[br][b]Why the answer is right:[/b][ul][*]Outwitted by the Fox.[/ul][b]Why the others are wrong:[/b][ul][*]Bribes are not why.[/ul][b]Answer:[/b] Was outwitted by the Fox"
+},
+{
+"fp": "6de8f73bb510e504",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kofi's grandparents did not approve of Nani's choice.[br][b]Why the answer is right:[/b][ul][*]Did not approve.[/ul][b]Why the others are wrong:[/b][ul][*]They did not welcome Edzi.[/ul][b]Answer:[/b] Did not approve"
+},
+{
+"fp": "d69515ebe2d367e6",
+"field": "question_text",
+"set": true,
+"new": "The grave procession in Soyinka's 'Procession I - Hanging Day' is meant to suggest that"
+},
+{
+"fp": "d69515ebe2d367e6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The procession is solemn and on its way to the grave.[br][b]Why the answer is right:[/b][ul][*]Solemn and going to the grave.[/ul][b]Why the others are wrong:[/b][ul][*]Each other choice gives only part.[/ul][b]Answer:[/b] The people in the procession are solemn and are going to the grave"
+},
+{
+"fp": "2663b571c0cf6c7d",
+"field": "option_b",
+"set": true,
+"new": "blacks should get adjusted to the image the whites have created for them"
+},
+{
+"fp": "2663b571c0cf6c7d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mtshali wants whites to know blacks truly.[br][b]Why the answer is right:[/b][ul][*]Whites should know blacks well.[/ul][b]Why the others are wrong:[/b][ul][*]He does not ask blacks to accept the image.[/ul][b]Answer:[/b] Whites should know the blacks very well"
+},
+{
+"fp": "781932478442fc63",
+"field": "option_e",
+"set": true,
+"new": "Property Man"
+},
+{
+"fp": "781932478442fc63",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] These praise names are for the Chief of Sapa.[br][b]Why the answer is right:[/b][ul][*]Chief of Sapa.[/ul][b]Why the others are wrong:[/b][ul][*]They do not suit Property Man.[/ul][b]Answer:[/b] Chief of Sapa"
+},
+{
+"fp": "08c4cb61c661c9d9",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "08c4cb61c661c9d9",
+"field": "option_e",
+"set": true,
+"new": "does not teach us how to contemplate"
+},
+{
+"fp": "08c4cb61c661c9d9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem says science knows how things came to be but not why they exist.[br][b]Why the answer is right:[/b][ul][*]Causes of natural phenomena.[/ul][b]Why the others are wrong:[/b][ul][*]It does not teach everything about life.[/ul][b]Answer:[/b] Deals with the causes of natural phenomena"
+},
+{
+"fp": "1f160c8799484630",
+"field": "question_text",
+"set": true,
+"new": "In Zambia Shall Be Free, Kaunda's 'wandering days' resulted from his"
+},
+{
+"fp": "1f160c8799484630",
+"field": "option_e",
+"set": true,
+"new": "disagreement with his employers"
+},
+{
+"fp": "1f160c8799484630",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kaunda wandered to assert himself.[br][b]Why the answer is right:[/b][ul][*]Need to assert himself.[/ul][b]Why the others are wrong:[/b][ul][*]It was not a family quarrel.[/ul][b]Answer:[/b] Need to assert himself by being on his own"
+},
+{
+"fp": "708e931bc7beb229",
+"field": "option_b",
+"set": true,
+"new": "a mixture of love and hatred of his playmates"
+},
+{
+"fp": "708e931bc7beb229",
+"field": "option_d",
+"set": true,
+"new": "a mixture of sad and happy experiences"
+},
+{
+"fp": "708e931bc7beb229",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] His boyhood memories mixed sad and happy times.[br][b]Why the answer is right:[/b][ul][*]Sad and happy experiences.[/ul][b]Why the others are wrong:[/b][ul][*]They were not all pain or joy.[/ul][b]Answer:[/b] A mixture of sad and happy experiences"
+},
+{
+"fp": "1c0f6cb223c308b6",
+"field": "option_e",
+"set": true,
+"new": "Eliza is suffering from an undiagnosed disease"
+},
+{
+"fp": "1c0f6cb223c308b6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Eliza is torn between two cultures.[br][b]Why the answer is right:[/b][ul][*]Victim of culture conflict.[/ul][b]Why the others are wrong:[/b][ul][*]She is not ill.[/ul][b]Answer:[/b] Eliza is a pathetic victim of culture conflict"
+},
+{
+"fp": "7304c9768074ec81",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nani's devotion made him useful in many schools.[br][b]Why the answer is right:[/b][ul][*]A devoted, hardworking teacher.[/ul][b]Why the others are wrong:[/b][ul][*]He was not lazy.[/ul][b]Answer:[/b] A devoted and hardworking teacher"
+},
+{
+"fp": "7f5e541b6f688027",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "7f5e541b6f688027",
+"field": "question_text",
+"set": true,
+"new": "Amope was introduced as a character into The Trials of Brother Jero mainly to dramatise the"
+},
+{
+"fp": "7f5e541b6f688027",
+"field": "option_b",
+"set": true,
+"new": "near fulfilment of the curse hanging on Brother Jero"
+},
+{
+"fp": "7f5e541b6f688027",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amope nearly fulfils the curse that a woman will bring Jero down.[br][b]Why the answer is right:[/b][ul][*]Near fulfilment of the curse on Jero.[/ul][b]Why the others are wrong:[/b][ul][*]The play is not about uneducated wives.[/ul][b]Answer:[/b] Near fulfilment of the curse hanging on Brother Jero"
+},
+{
+"fp": "945eb99d0636d238",
+"field": "question_text",
+"set": true,
+"new": "In Wole Soyinka's The Trials of Brother Jero, Brother Jero himself names one of the following as his main weakness"
+},
+{
+"fp": "945eb99d0636d238",
+"field": "option_e",
+"set": true,
+"new": "Pride"
+},
+{
+"fp": "945eb99d0636d238",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jero admits his weakness is women.[br][b]Why the answer is right:[/b][ul][*]Lustfulness.[/ul][b]Why the others are wrong:[/b][ul][*]Avarice is not what he names.[/ul][b]Answer:[/b] Lustfulness"
+},
+{
+"fp": "13452916b651a648",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem 'Owusu' admires its subject.[br][b]Why the answer is right:[/b][ul][*]Admiration.[/ul][b]Why the others are wrong:[/b][ul][*]It is not fearful.[/ul][b]Answer:[/b] Admiration"
+},
+{
+"fp": "6e2d5797becd866c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Yoruba poem is a chant to make things happen.[br][b]Why the answer is right:[/b][ul][*]An incantation.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a lullaby or dirge.[/ul][b]Answer:[/b] An incantation"
+},
+{
+"fp": "6439945426c190ef",
+"field": "option_a",
+"set": true,
+"new": "escape capture"
+},
+{
+"fp": "6439945426c190ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] It is chanted to escape punishment.[br][b]Why the answer is right:[/b][ul][*]Escape retribution.[/ul][b]Why the others are wrong:[/b][ul][*]It is not about sales or harvests.[/ul][b]Answer:[/b] Escape retribution"
+},
+{
+"fp": "48f3a7ec6cca4ce4",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "48f3a7ec6cca4ce4",
+"field": "option_a",
+"set": true,
+"new": "his belief that cattle are meant to be slaughtered by men"
+},
+{
+"fp": "48f3a7ec6cca4ce4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clark feels for the patient cattle walking south to slaughter.[br][b]Why the answer is right:[/b][ul][*]Sympathy for the cattle.[/ul][b]Why the others are wrong:[/b][ul][*]He does not praise the knife.[/ul][b]Answer:[/b] Sympathy for the cattle that are driven from the north to the south of Nigeria to be slaughtered"
+},
+{
+"fp": "c12a4791a78ef03c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Awoonor dislikes the cathedral replacing the old ways.[br][b]Why the answer is right:[/b][ul][*]Disapproval of the change from Africa's past.[/ul][b]Why the others are wrong:[/b][ul][*]He does not approve the cathedral.[/ul][b]Answer:[/b] Disapproval of the change from Africa's past life to the present modern"
+},
+{
+"fp": "6513b4652ec13285",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soyinka's 'Night' is restless and agitated.[br][b]Why the answer is right:[/b][ul][*]Agitated.[/ul][b]Why the others are wrong:[/b][ul][*]It is not calm or cheerful.[/ul][b]Answer:[/b] Agitated"
+},
+{
+"fp": "6ea5cb9c4485422c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Snowball said this after the Battle of the Cowshed.[br][b]Why the answer is right:[/b][ul][*]Snowball.[/ul][b]Why the others are wrong:[/b][ul][*]Boxer regretted the killing.[/ul][b]Answer:[/b] Snowball"
+},
+{
+"fp": "15ef6e1f332cf7e3",
+"field": "question_text",
+"set": true,
+"new": "The dominant mood in Senghor's poem 'In Memoriam' is one of"
+},
+{
+"fp": "15ef6e1f332cf7e3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Senghor's poem longs for home.[br][b]Why the answer is right:[/b][ul][*]Nostalgia.[/ul][b]Why the others are wrong:[/b][ul][*]It is not joy.[/ul][b]Answer:[/b] Nostalgia"
+},
+{
+"fp": "58713fc5cc963a6f",
+"field": "question_text",
+"set": true,
+"new": "What feeling dominates J.P. Clark's 'Song'?"
+},
+{
+"fp": "58713fc5cc963a6f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clark's 'Song' keeps a hopeful note.[br][b]Why the answer is right:[/b][ul][*]Optimism.[/ul][b]Why the others are wrong:[/b][ul][*]It is not grief.[/ul][b]Answer:[/b] Optimism"
+},
+{
+"fp": "a661f1ec427fbc5a",
+"field": "question_text",
+"set": true,
+"new": "In the poem 'Night', Soyinka considers nightfall as"
+},
+{
+"fp": "a661f1ec427fbc5a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Night draws the speaker in yet threatens him.[br][b]Why the answer is right:[/b][ul][*]Seductive and threatening.[/ul][b]Why the others are wrong:[/b][ul][*]Wholly pleasant or wholly bad is too simple.[/ul][b]Answer:[/b] Seductive and threatening"
+},
+{
+"fp": "49b5614ebee47fc1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Odewale's fiery temper earned the name Scorpion.[br][b]Why the answer is right:[/b][ul][*]Scorpion.[/ul][b]Why the others are wrong:[/b][ul][*]Son of Odediran is a lineage name.[/ul][b]Answer:[/b] Scorpion"
+},
+{
+"fp": "56049989fcd9dd14",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Odewale wrongly feels persecuted for his tribe.[br][b]Why the answer is right:[/b][ul][*]Persecution complex.[/ul][b]Why the others are wrong:[/b][ul][*]It is not patriotism.[/ul][b]Answer:[/b] Persecution complex"
+},
+{
+"fp": "3ad416289d9b57e9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The passage describes Zambo's father.[br][b]Why the answer is right:[/b][ul][*]Zambo.[/ul][b]Why the others are wrong:[/b][ul][*]Medza's father is a different man.[/ul][b]Answer:[/b] Zambo"
+},
+{
+"fp": "b7423424d260d8b9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A gentleman here means an educated man of means.[br][b]Why the answer is right:[/b][ul][*]Educated man of some means.[/ul][b]Why the others are wrong:[/b][ul][*]Inheritance alone is not it.[/ul][b]Answer:[/b] An educated man of some means"
+},
+{
+"fp": "296d199da80d6e93",
+"field": "question_text",
+"set": true,
+"new": "As Medza nears his village on his way from Kala, he drinks at the palm-wine bar because"
+},
+{
+"fp": "296d199da80d6e93",
+"field": "option_a",
+"set": true,
+"new": "he wants to patronise the local drink"
+},
+{
+"fp": "296d199da80d6e93",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Medza drinks to find courage to face his father.[br][b]Why the answer is right:[/b][ul][*]To pick up courage.[/ul][b]Why the others are wrong:[/b][ul][*]Thirst is not why.[/ul][b]Answer:[/b] He wants to pick up courage to face his father"
+},
+{
+"fp": "2e44df7dc5088482",
+"field": "option_d",
+"set": true,
+"new": "cautious optimism"
+},
+{
+"fp": "2e44df7dc5088482",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Peters' returnees feel tension about past and future.[br][b]Why the answer is right:[/b][ul][*]Tension and uncertainty.[/ul][b]Why the others are wrong:[/b][ul][*]There is no jubilation.[/ul][b]Answer:[/b] Tension over the past and uncertainty of the future"
+},
+{
+"fp": "a613168bc6907434",
+"field": "question_text",
+"set": true,
+"new": "'Get up, you shameless hussy,' she bellowed... Later events in Mission to Kala show that the speaker is"
+},
+{
+"fp": "a613168bc6907434",
+"field": "option_a",
+"set": true,
+"new": "mildly offended by the daughter's behaviour"
+},
+{
+"fp": "a613168bc6907434",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Later events show the mother only pretended outrage.[br][b]Why the answer is right:[/b][ul][*]Pretending outrage.[/ul][b]Why the others are wrong:[/b][ul][*]She was not truly offended.[/ul][b]Answer:[/b] Merely pretending to be outraged by the daughter's behaviour"
+},
+{
+"fp": "6d2709982cbcd638",
+"field": "question_text",
+"set": true,
+"new": "'...the toad likes water but not when the water is boiling.' King Odewale in The Gods Are Not To Blame uses this proverb to explain why he"
+},
+{
+"fp": "6d2709982cbcd638",
+"field": "option_a",
+"set": true,
+"new": "exiled himself from the home of his supposed parents"
+},
+{
+"fp": "6d2709982cbcd638",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Odewale fled the home of his supposed parents.[br][b]Why the answer is right:[/b][ul][*]He exiled himself.[/ul][b]Why the others are wrong:[/b][ul][*]Aderopo's exile came later.[/ul][b]Answer:[/b] Exiled himself from the home of his supposed parents"
+},
+{
+"fp": "ddf3f49dcc6392b1",
+"field": "option_a",
+"set": true,
+"new": "wanted to spite the King by taking only one cowrie"
+},
+{
+"fp": "ddf3f49dcc6392b1",
+"field": "option_c",
+"set": true,
+"new": "did not want to touch money given with bloody hands"
+},
+{
+"fp": "ddf3f49dcc6392b1",
+"field": "option_d",
+"set": true,
+"new": "wanted to emphasise that the messenger of Olodumare takes only one cowrie"
+},
+{
+"fp": "ddf3f49dcc6392b1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Baba Fakunle says Olodumare's messenger takes only one cowrie.[br][b]Why the answer is right:[/b][ul][*]To stress he takes one cowrie.[/ul][b]Why the others are wrong:[/b][ul][*]He was not insulted.[/ul][b]Answer:[/b] Wanted to emphasise that the messenger of Olodumare takes only one cowrie"
+},
+{
+"fp": "bd5f7f10cf5786ce",
+"field": "question_text",
+"set": true,
+"new": "'When the frog in front falls in a pit, others behind take caution...' The person who made this statement in The Gods Are Not To Blame is alleging that King Adetusa"
+},
+{
+"fp": "bd5f7f10cf5786ce",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The speaker suggests Kutuje's own people killed the king.[br][b]Why the answer is right:[/b][ul][*]Killed by the people of Kutuje.[/ul][b]Why the others are wrong:[/b][ul][*]No pit or crocodile was involved.[/ul][b]Answer:[/b] Was killed by the people of Kutuje"
+},
+{
+"fp": "4ef33b8b0582e11b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kala's young men look down on their chief.[br][b]Why the answer is right:[/b][ul][*]Disdainful.[/ul][b]Why the others are wrong:[/b][ul][*]They are not courteous.[/ul][b]Answer:[/b] Disdainful"
+},
+{
+"fp": "87221f3e2800be84",
+"field": "question_text",
+"set": true,
+"new": "'Why the hell can't some of you catch him for me? Are you going to let a boy make a public laughing stock of his own father?' The speaker is the father of"
+},
+{
+"fp": "87221f3e2800be84",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Medza's father says this about his son.[br][b]Why the answer is right:[/b][ul][*]Medza.[/ul][b]Why the others are wrong:[/b][ul][*]The others are other characters.[/ul][b]Answer:[/b] Medza"
+},
+{
+"fp": "f4f46332d42398c3",
+"field": "question_text",
+"set": true,
+"new": "From Medza's behaviour after his return from Kala, the most important lesson he learned is that"
+},
+{
+"fp": "f4f46332d42398c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Medza learns each man must chart his own course.[br][b]Why the answer is right:[/b][ul][*]Free to set his own goals.[/ul][b]Why the others are wrong:[/b][ul][*]He does not praise schooling.[/ul][b]Answer:[/b] Every man is free to set his own goals and chart his own course in life"
+},
+{
+"fp": "5365c9f5d9785c5f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Joe's simple goodness contrasts with Pip.[br][b]Why the answer is right:[/b][ul][*]A foil to Pip.[/ul][b]Why the others are wrong:[/b][ul][*]Comedy is a side role.[/ul][b]Answer:[/b] Is used as a foil to Pip"
+},
+{
+"fp": "68277d96ef4798e7",
+"field": "question_text",
+"set": true,
+"new": "In Great Expectations, Pip's reaction to the news that his fortune came from Magwitch was"
+},
+{
+"fp": "68277d96ef4798e7",
+"field": "option_c",
+"set": true,
+"new": "anger and disgust"
+},
+{
+"fp": "68277d96ef4798e7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pip's dreams of Miss Havisham collapse.[br][b]Why the answer is right:[/b][ul][*]Disillusionment.[/ul][b]Why the others are wrong:[/b][ul][*]He is not excited.[/ul][b]Answer:[/b] A sense of disillusionment"
+},
+{
+"fp": "5a0085136e2223ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The child in 'Night Rain' feels safe and content.[br][b]Why the answer is right:[/b][ul][*]Joy.[/ul][b]Why the others are wrong:[/b][ul][*]There is no sorrow.[/ul][b]Answer:[/b] Joy"
+},
+{
+"fp": "fe3e4addd52f4f7d",
+"field": "question_text",
+"set": true,
+"new": "The tone of Wole Soyinka's 'Abiku' is"
+},
+{
+"fp": "fe3e4addd52f4f7d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soyinka's Abiku speaks with mocking arrogance.[br][b]Why the answer is right:[/b][ul][*]Arrogant and cynical.[/ul][b]Why the others are wrong:[/b][ul][*]He is not kind.[/ul][b]Answer:[/b] Arrogant and cynical"
+},
+{
+"fp": "c01bc665f719e36e",
+"field": "option_d",
+"set": true,
+"new": "flowery language"
+},
+{
+"fp": "c01bc665f719e36e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Repeated symbols give 'Viaticum' its effect.[br][b]Why the answer is right:[/b][ul][*]Repetition of symbolic references.[/ul][b]Why the others are wrong:[/b][ul][*]It has no rhetorical questions.[/ul][b]Answer:[/b] Repetition of symbolic references"
+},
+{
+"fp": "49e319be0c660458",
+"field": "question_text",
+"set": true,
+"new": "'Then let these eyes around me close... the mountain always sleeps.' In The Gods Are Not To Blame these lines were chanted by"
+},
+{
+"fp": "49e319be0c660458",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Odewale chanted this charm to stun his attackers.[br][b]Why the answer is right:[/b][ul][*]Odewale.[/ul][b]Why the others are wrong:[/b][ul][*]Baba Fakunle did not.[/ul][b]Answer:[/b] Odewale to mesmerise his assailants"
+},
+{
+"fp": "91e3efb6a83debfe",
+"field": "question_text",
+"set": true,
+"new": "'But Obatala, god of creation, has a way of consoling the distressed.' The consolation referred to in The Gods Are Not To Blame is the"
+},
+{
+"fp": "91e3efb6a83debfe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ojuola bore Aderopo, which consoled the land.[br][b]Why the answer is right:[/b][ul][*]Birth of Aderopo.[/ul][b]Why the others are wrong:[/b][ul][*]Ikolu's defeat came later.[/ul][b]Answer:[/b] Birth of Aderopo by Ojuola"
+},
+{
+"fp": "6bd8f47f32be099d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The bodyguard answers that the man is not of their tribe.[br][b]Why the answer is right:[/b][ul][*]Not a man of our tribe.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not his reply.[/ul][b]Answer:[/b] He is not a man of our tribe, your highness"
+},
+{
+"fp": "7259cb20ef384704",
+"field": "question_text",
+"set": true,
+"new": "At the end of the poem 'Piano and Drums', the protagonist is best described as"
+},
+{
+"fp": "7259cb20ef384704",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The protagonist is torn between two cultures.[br][b]Why the answer is right:[/b][ul][*]A cultural mulatto.[/ul][b]Why the others are wrong:[/b][ul][*]He is not purely African.[/ul][b]Answer:[/b] A cultural mulatto"
+},
+{
+"fp": "86d8daed67b98846",
+"field": "option_a",
+"set": true,
+"new": "unrequited love"
+},
+{
+"fp": "86d8daed67b98846",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The line suggests love shared both ways.[br][b]Why the answer is right:[/b][ul][*]Mutual love.[/ul][b]Why the others are wrong:[/b][ul][*]It is not unrequited.[/ul][b]Answer:[/b] Mutual love"
+},
+{
+"fp": "f8cbe505f915114f",
+"field": "question_text",
+"set": true,
+"new": "In J.P. Clark's 'Olokun', the line 'So drunken like ancient walls' means that the worshippers are drunken with"
+},
+{
+"fp": "f8cbe505f915114f",
+"field": "option_c",
+"set": true,
+"new": "bounties to be bestowed by Olokun"
+},
+{
+"fp": "f8cbe505f915114f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The worshippers are drunk with awe of Olokun.[br][b]Why the answer is right:[/b][ul][*]Intense awe.[/ul][b]Why the others are wrong:[/b][ul][*]Not actual wine.[/ul][b]Answer:[/b] Intense awe of Olokun"
+},
+{
+"fp": "ad10c09b61578f67",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "ad10c09b61578f67",
+"field": "question_text",
+"set": true,
+"new": "Which of the following best describes the speaker's attitude to Mother Idoto in Okigbo's poem 'Idoto'?"
+},
+{
+"fp": "ad10c09b61578f67",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The speaker stands humbly before Idoto as a suppliant.[br][b]Why the answer is right:[/b][ul][*]Submissive.[/ul][b]Why the others are wrong:[/b][ul][*]He is not defiant or arrogant.[/ul][b]Answer:[/b] Submissive"
+},
+{
+"fp": "bb7bd1a69ee82cc3",
+"field": "question_text",
+"set": true,
+"new": "The sufferings of the people in Birago Diop's 'Vanity' are"
+},
+{
+"fp": "bb7bd1a69ee82cc3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ignoring the dead brought the suffering on themselves.[br][b]Why the answer is right:[/b][ul][*]Self-inflicted.[/ul][b]Why the others are wrong:[/b][ul][*]Enemies did not impose it.[/ul][b]Answer:[/b] Self-inflicted"
+},
+{
+"fp": "98397788de135fc6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The two old women comment like a chorus.[br][b]Why the answer is right:[/b][ul][*]Chorus.[/ul][b]Why the others are wrong:[/b][ul][*]They are not witches.[/ul][b]Answer:[/b] Chorus"
+},
+{
+"fp": "b68c989211057328",
+"field": "option_a",
+"set": true,
+"new": "An industrious woman plagued by bad luck"
+},
+{
+"fp": "b68c989211057328",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nwabunor is shrewd and calculating.[br][b]Why the answer is right:[/b][ul][*]Shrewd, calculating woman.[/ul][b]Why the others are wrong:[/b][ul][*]Bad luck is not her trait.[/ul][b]Answer:[/b] A shrewd calculating woman"
+},
+{
+"fp": "db12cbaf9d3c6be9",
+"field": "question_text",
+"set": true,
+"new": "A close reading of The Victims reveals that Ogugua's pre-marital and extra-marital affairs reflect her"
+},
+{
+"fp": "db12cbaf9d3c6be9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ogugua's affairs show defiance of social norms.[br][b]Why the answer is right:[/b][ul][*]Defiance of social norms.[/ul][b]Why the others are wrong:[/b][ul][*]Not self-hate.[/ul][b]Answer:[/b] Defiance of social norms"
+},
+{
+"fp": "a25b8c099729a32a",
+"field": "option_b",
+"set": true,
+"new": "Nwabunor's jealousy"
+},
+{
+"fp": "a25b8c099729a32a",
+"field": "option_d",
+"set": true,
+"new": "Obanua's irresponsibility"
+},
+{
+"fp": "a25b8c099729a32a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Obanua's irresponsibility drives the tragedy.[br][b]Why the answer is right:[/b][ul][*]Obanua's irresponsibility.[/ul][b]Why the others are wrong:[/b][ul][*]Jealousy is a result.[/ul][b]Answer:[/b] Obanua's irresponsibility"
+},
+{
+"fp": "992987114eabfd8f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The boys' affection contrasts with family hatred.[br][b]Why the answer is right:[/b][ul][*]Contrasts with hatred.[/ul][b]Why the others are wrong:[/b][ul][*]It brings no reconciliation.[/ul][b]Answer:[/b] Contrasts with the general hatred in their family"
+},
+{
+"fp": "2a46fd3d8f32c5c9",
+"field": "question_text",
+"set": true,
+"new": "In 'Vanity', Birago Diop portrays the African predicament as arising from"
+},
+{
+"fp": "2a46fd3d8f32c5c9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Diop blames not listening to the dead.[br][b]Why the answer is right:[/b][ul][*]Not listening to the dead.[/ul][b]Why the others are wrong:[/b][ul][*]The others are images.[/ul][b]Answer:[/b] Not listening to the dead"
+},
+{
+"fp": "41a0f61c9efb449a",
+"field": "question_text",
+"set": true,
+"new": "In the prologue of Ola Rotimi's The Gods Are Not To Blame, the narrator's role is to"
+},
+{
+"fp": "41a0f61c9efb449a",
+"field": "option_c",
+"set": true,
+"new": "remind the principal characters of their functions"
+},
+{
+"fp": "41a0f61c9efb449a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The narrator explains the mimed action.[br][b]Why the answer is right:[/b][ul][*]Explains the mime.[/ul][b]Why the others are wrong:[/b][ul][*]He does not blame gods.[/ul][b]Answer:[/b] Explains to the audience the mimed action on the stage"
+},
+{
+"fp": "4a1b2c43c52c6ac5",
+"field": "question_text",
+"set": true,
+"new": "In Ola Rotimi's The Gods Are Not To Blame, the lack of precise knowledge about the king's fate arose because"
+},
+{
+"fp": "4a1b2c43c52c6ac5",
+"field": "option_b",
+"set": true,
+"new": "of the seven bodyguards, only one came back"
+},
+{
+"fp": "4a1b2c43c52c6ac5",
+"field": "option_d",
+"set": true,
+"new": "of the five bodyguards, only one came back"
+},
+{
+"fp": "4a1b2c43c52c6ac5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Only one of the five bodyguards came back.[br][b]Why the answer is right:[/b][ul][*]Of five, one returned.[/ul][b]Why the others are wrong:[/b][ul][*]Other figures are wrong.[/ul][b]Answer:[/b] Of the five bodyguards, only one came back"
+},
+{
+"fp": "2ac27e2f07673768",
+"field": "question_text",
+"set": true,
+"new": "A dominant device which Ola Rotimi uses to suggest an authentic background in The Gods Are Not To Blame is"
+},
+{
+"fp": "2ac27e2f07673768",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rotimi's proverbs root the play in Yoruba life.[br][b]Why the answer is right:[/b][ul][*]Proverbs.[/ul][b]Why the others are wrong:[/b][ul][*]Songs are secondary.[/ul][b]Answer:[/b] Proverbs"
+},
+{
+"fp": "46b337f96a5db968",
+"field": "question_text",
+"set": true,
+"new": "In Soyinka's 'Abiku', 'Night, and Abiku sucks the oil from lamps' means"
+},
+{
+"fp": "46b337f96a5db968",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The lamp burns all night because of Abiku.[br][b]Why the answer is right:[/b][ul][*]Lamp kept burning for Abiku.[/ul][b]Why the others are wrong:[/b][ul][*]He does not drink oil.[/ul][b]Answer:[/b] The lamp is kept burning all night on account of Abiku"
+},
+{
+"fp": "125e27da84e66ee1",
+"field": "question_text",
+"set": true,
+"new": "In Leopold Senghor's 'Long, long you have held between your hands', the poet addresses"
+},
+{
+"fp": "125e27da84e66ee1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Senghor addresses a lover blended with his longing for home.[br][b]Why the answer is right:[/b][ul][*]Love mixed with yearning for country.[/ul][b]Why the others are wrong:[/b][ul][*]Not one alone.[/ul][b]Answer:[/b] His love interfused with yearning for his country"
+},
+{
+"fp": "1daba408ce79e205",
+"field": "question_text",
+"set": true,
+"new": "The title of Birago Diop's 'Vanity' is apt because the people described in the poem are"
+},
+{
+"fp": "1daba408ce79e205",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The title fits because the people are wretched.[br][b]Why the answer is right:[/b][ul][*]Wretches.[/ul][b]Why the others are wrong:[/b][ul][*]They are not glorious.[/ul][b]Answer:[/b] Wretches"
+},
+{
+"fp": "49bc66fb10964e80",
+"field": "question_text",
+"set": true,
+"new": "In Isidore Okpewho's The Victims, the real victims are"
+},
+{
+"fp": "49bc66fb10964e80",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The children Ubaka and Bomboy are the real victims.[br][b]Why the answer is right:[/b][ul][*]Ubaka and Bomboy.[/ul][b]Why the others are wrong:[/b][ul][*]The adults cause the harm.[/ul][b]Answer:[/b] Ubaka and Bomboy"
+},
+{
+"fp": "d1a4930166f33398",
+"field": "question_text",
+"set": true,
+"new": "In Okpewho's The Victims, the Catholic priest's fear that the white-robed figures are spirits confirms that"
+},
+{
+"fp": "d1a4930166f33398",
+"field": "option_b",
+"set": true,
+"new": "superstition reigns supreme in Ozala"
+},
+{
+"fp": "d1a4930166f33398",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Even the priest fears spirits, showing superstition rules Ozala.[br][b]Why the answer is right:[/b][ul][*]Superstition reigns.[/ul][b]Why the others are wrong:[/b][ul][*]He is not an impostor.[/ul][b]Answer:[/b] Superstition reigns supreme in Ozala"
+},
+{
+"fp": "f2a439f0a75ae59d",
+"field": "question_text",
+"set": true,
+"new": "In Okpewho's The Victims, one thing Obanua finds in the bar that he is unlikely to get at home is"
+},
+{
+"fp": "f2a439f0a75ae59d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Obanua finds security in the bar he lacks at home.[br][b]Why the answer is right:[/b][ul][*]Security.[/ul][b]Why the others are wrong:[/b][ul][*]Food and jobs are not it.[/ul][b]Answer:[/b] Security"
+},
+{
+"fp": "1bab722e4e1f6c48",
+"field": "question_text",
+"set": true,
+"new": "In Okpewho's The Victims, a speech written with 'sh' for 's' sounds shows that the speaker"
+},
+{
+"fp": "1bab722e4e1f6c48",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The spelling copies how the speaker talks.[br][b]Why the answer is right:[/b][ul][*]Cannot speak English correctly.[/ul][b]Why the others are wrong:[/b][ul][*]It is not about spelling.[/ul][b]Answer:[/b] Cannot speak English correctly"
+},
+{
+"fp": "84cdb228dfd0b7fa",
+"field": "question_text",
+"set": true,
+"new": "In Dickens' Great Expectations, Joe sums up his wife's behaviour as 'On the Rampage, Pip, and off the Rampage, Pip' after Mrs Joe's quarrel with"
+},
+{
+"fp": "84cdb228dfd0b7fa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Joe says this after Mrs Joe's row with Orlick.[br][b]Why the answer is right:[/b][ul][*]Orlick.[/ul][b]Why the others are wrong:[/b][ul][*]Joe himself fought Orlick.[/ul][b]Answer:[/b] Orlick"
+},
+{
+"fp": "b67f4ce94bc878eb",
+"field": "question_text",
+"set": true,
+"new": "In Great Expectations, Pip is made most conscious of his ingratitude to Joe Gargery through"
+},
+{
+"fp": "b67f4ce94bc878eb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Biddy's complaints make Pip feel his ingratitude.[br][b]Why the answer is right:[/b][ul][*]Biddy's complaints.[/ul][b]Why the others are wrong:[/b][ul][*]Estella's rejection is another matter.[/ul][b]Answer:[/b] The complaints of Biddy"
+},
+{
+"fp": "31ff5b3469377eb4",
+"field": "question_text",
+"set": true,
+"new": "'And I lost in the morning mist of an age at a riverside...' In these lines, the speaker expresses"
+},
+{
+"fp": "31ff5b3469377eb4",
+"field": "option_a",
+"set": true,
+"new": "that he cannot master the clash of Europe and Africa"
+},
+{
+"fp": "31ff5b3469377eb4",
+"field": "option_b",
+"set": true,
+"new": "that he is in a world where the two must co-exist despite their incongruity"
+},
+{
+"fp": "31ff5b3469377eb4",
+"field": "option_c",
+"set": true,
+"new": "that both worlds are real parts of the present African way of life"
+},
+{
+"fp": "31ff5b3469377eb4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The speaker sees both worlds as parts of modern African life.[br][b]Why the answer is right:[/b][ul][*]Both are realities of African life.[/ul][b]Why the others are wrong:[/b][ul][*]He is not defeated.[/ul][b]Answer:[/b] That both worlds are real parts of the present African way of life"
+},
+{
+"fp": "5e61d8c54a232261",
+"field": "question_text",
+"set": true,
+"new": "In Wole Soyinka's The Lion and the Jewel, the immediate effect of the publication of Sidi's pictures is to make her"
+},
+{
+"fp": "5e61d8c54a232261",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sidi's pictures make her feel above Baroka.[br][b]Why the answer is right:[/b][ul][*]More important than Baroka.[/ul][b]Why the others are wrong:[/b][ul][*]She does not wish to marry the photographer.[/ul][b]Answer:[/b] Feel more important than Baroka"
+},
+{
+"fp": "94758087b1afa3bc",
+"field": "question_text",
+"set": true,
+"new": "In The Lion and the Jewel, what would Lakunle rather achieve before child bearing?"
+},
+{
+"fp": "94758087b1afa3bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lakunle wants a modern church wedding first.[br][b]Why the answer is right:[/b][ul][*]Church wedding.[/ul][b]Why the others are wrong:[/b][ul][*]He mocks traditional duties.[/ul][b]Answer:[/b] Church wedding"
+},
+{
+"fp": "81675ddf99de6449",
+"field": "question_text",
+"set": true,
+"new": "'And since we did not understand our dead...' The mood expressed in Birago Diop's 'Vanity' is"
+},
+{
+"fp": "81675ddf99de6449",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Vanity' expresses regret and disappointment at ignoring the dead.[br][b]Why the answer is right:[/b][ul][*]Regret and disappointment.[/ul][b]Why the others are wrong:[/b][ul][*]There is no satisfaction.[/ul][b]Answer:[/b] Regret and disappointment"
+},
+{
+"fp": "c4e124533193aff3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ofeimun's returnees are despondent.[br][b]Why the answer is right:[/b][ul][*]Despondent.[/ul][b]Why the others are wrong:[/b][ul][*]They are not hopeful.[/ul][b]Answer:[/b] Despondent"
+},
+{
+"fp": "56194044ae038b74",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Doondari cannot tolerate pride.[br][b]Why the answer is right:[/b][ul][*]Pride.[/ul][b]Why the others are wrong:[/b][ul][*]Blindness and sleep are steps in the tale.[/ul][b]Answer:[/b] Pride"
+},
+{
+"fp": "8ce3d8bcd894aacd",
+"field": "question_text",
+"set": true,
+"new": "J.P. Clark's 'Streamside Exchange' depicts an interplay of"
+},
+{
+"fp": "8ce3d8bcd894aacd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clark's poem plays anxiety against ignorance.[br][b]Why the answer is right:[/b][ul][*]Anxiety and ignorance.[/ul][b]Why the others are wrong:[/b][ul][*]There is no passion.[/ul][b]Answer:[/b] Anxiety and ignorance"
+},
+{
+"fp": "5d9ec44ab7dc442c",
+"field": "option_d",
+"set": true,
+"new": "birds are the sole destructive force"
+},
+{
+"fp": "5d9ec44ab7dc442c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Brew presents nature as the destroyer.[br][b]Why the answer is right:[/b][ul][*]Nature is the sole destructive force.[/ul][b]Why the others are wrong:[/b][ul][*]Animals and birds are not.[/ul][b]Answer:[/b] Nature is the sole destructive force"
+},
+{
+"fp": "6af05631d3cef742",
+"field": "question_text",
+"set": true,
+"new": "In Chinua Achebe's Arrow of God, Nwaka's hostility to Ezeulu is due to"
+},
+{
+"fp": "6af05631d3cef742",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ezidemili incites Nwaka against Ezeulu.[br][b]Why the answer is right:[/b][ul][*]Ezidemili's instigation.[/ul][b]Why the others are wrong:[/b][ul][*]Wealth is not the cause.[/ul][b]Answer:[/b] The instigation of Ezidemili"
+},
+{
+"fp": "478713fc8b6b9726",
+"field": "question_text",
+"set": true,
+"new": "In Mariama Ba's So Long a Letter, Ramatoulaye finds the answer to why Modou married Binetou in"
+},
+{
+"fp": "478713fc8b6b9726",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ramatoulaye blames man's inherent weakness.[br][b]Why the answer is right:[/b][ul][*]Inherent weakness of man.[/ul][b]Why the others are wrong:[/b][ul][*]Islamic tradition is not the answer she finds.[/ul][b]Answer:[/b] The inherent weakness of man"
+},
+{
+"fp": "58a952b817332cbb",
+"field": "option_d",
+"set": true,
+"new": "birds are the sole destructive force"
+},
+{
+"fp": "58a952b817332cbb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Brew presents nature as the destroyer.[br][b]Why the answer is right:[/b][ul][*]Nature is the sole destructive force.[/ul][b]Why the others are wrong:[/b][ul][*]Animals and birds are not.[/ul][b]Answer:[/b] Nature is the sole destructive force"
+},
+{
+"fp": "430e981f784e636c",
+"field": "question_text",
+"set": true,
+"new": "In Shaw's Arms and the Man, how did Raina show she had fallen in love with Bluntschli by the end of their first meeting?"
+},
+{
+"fp": "430e981f784e636c",
+"field": "option_b",
+"set": true,
+"new": "By introducing him to her mother"
+},
+{
+"fp": "430e981f784e636c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Raina leaves her signed portrait in his coat.[br][b]Why the answer is right:[/b][ul][*]Her inscribed portrait.[/ul][b]Why the others are wrong:[/b][ul][*]Chocolate was kindness only.[/ul][b]Answer:[/b] By giving him her portrait with an inscription"
+},
+{
+"fp": "cfe99bc88005d7de",
+"field": "question_text",
+"set": true,
+"new": "In Arms and the Man, the way Louka carries out her duties as a maid can best be described as"
+},
+{
+"fp": "cfe99bc88005d7de",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Louka is bold and self-assured.[br][b]Why the answer is right:[/b][ul][*]Bold and self-assured.[/ul][b]Why the others are wrong:[/b][ul][*]She is not merely haughty.[/ul][b]Answer:[/b] Bold and self-assured"
+},
+{
+"fp": "e563334b5a7251db",
+"field": "question_text",
+"set": true,
+"new": "In Gabriel Okara's 'The Fisherman's Invocation', the child is presented as a source of"
+},
+{
+"fp": "e563334b5a7251db",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Okara presents the child as inspiration.[br][b]Why the answer is right:[/b][ul][*]Inspiration.[/ul][b]Why the others are wrong:[/b][ul][*]Not destruction.[/ul][b]Answer:[/b] Inspiration"
+},
+{
+"fp": "e84e4a2099901ead",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The lines show we cannot understand our ancestors.[br][b]Why the answer is right:[/b][ul][*]Inability to understand ancestors.[/ul][b]Why the others are wrong:[/b][ul][*]Not a culture clash.[/ul][b]Answer:[/b] Our inability to understand our ancestors"
+},
+{
+"fp": "dc0e07f456aeba0e",
+"field": "question_text",
+"set": true,
+"new": "The words 'naked' and 'barefoot' in Christopher Okigbo's 'The Passage' suggest"
+},
+{
+"fp": "dc0e07f456aeba0e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Naked and barefoot show reverence.[br][b]Why the answer is right:[/b][ul][*]Reverence.[/ul][b]Why the others are wrong:[/b][ul][*]Not poverty.[/ul][b]Answer:[/b] Reverence"
+},
+{
+"fp": "948e07c03cda5305",
+"field": "question_text",
+"set": true,
+"new": "Theo Luzuka's 'The Motoka' is cast in the mould of"
+},
+{
+"fp": "948e07c03cda5305",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Luzuka's poem reads like gossip.[br][b]Why the answer is right:[/b][ul][*]A gossip.[/ul][b]Why the others are wrong:[/b][ul][*]Not a dirge.[/ul][b]Answer:[/b] A gossip"
+},
+{
+"fp": "e6c6950c7c206b9b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Death came when man rivalled God.[br][b]Why the answer is right:[/b][ul][*]Death came through man's pride.[/ul][b]Why the others are wrong:[/b][ul][*]Not chance or three days.[/ul][b]Answer:[/b] Death came into the world when man set himself up as God's rival"
+},
+{
+"fp": "b931431794cf1f88",
+"field": "question_text",
+"set": true,
+"new": "In Mariama Ba's So Long a Letter, what is the source of Aissatou's success in life?"
+},
+{
+"fp": "b931431794cf1f88",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Aissatou succeeds through feminine courage.[br][b]Why the answer is right:[/b][ul][*]Feminine courage.[/ul][b]Why the others are wrong:[/b][ul][*]Not revenge or luck.[/ul][b]Answer:[/b] Feminine courage"
+},
+{
+"fp": "c0780173673adee6",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "c0780173673adee6",
+"field": "question_text",
+"set": true,
+"new": "In So Long a Letter, Aunty Nabou's subtle influence over young Nabou was achieved through"
+},
+{
+"fp": "c0780173673adee6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Aunty Nabou trained young Nabou through oral tales.[br][b]Why the answer is right:[/b][ul][*]Oral education.[/ul][b]Why the others are wrong:[/b][ul][*]Formal schooling was not the channel.[/ul][b]Answer:[/b] Oral education"
+},
+{
+"fp": "6e32cd1abbf18887",
+"field": "question_text",
+"set": true,
+"new": "In So Long a Letter, '...you preferred obscure work, less well paid but constructive for your country...' describes"
+},
+{
+"fp": "6e32cd1abbf18887",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The description is of Modou Fall.[br][b]Why the answer is right:[/b][ul][*]Modou Fall.[/ul][b]Why the others are wrong:[/b][ul][*]Not Daouda or Mawdo.[/ul][b]Answer:[/b] Modou Fall"
+},
+{
+"fp": "82b3a84c6fb5cf16",
+"field": "question_text",
+"set": true,
+"new": "In Soyinka's The Lion and the Jewel, 'This is the work of women... We are supreme.' These words were spoken by"
+},
+{
+"fp": "82b3a84c6fb5cf16",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sadiku speaks of women's triumph.[br][b]Why the answer is right:[/b][ul][*]Sadiku.[/ul][b]Why the others are wrong:[/b][ul][*]Sidi does not say this.[/ul][b]Answer:[/b] Sadiku"
+},
+{
+"fp": "75d962d9dc446ab0",
+"field": "question_text",
+"set": true,
+"new": "In The Lion and the Jewel, which divisions denote the symbolic significance of events?"
+},
+{
+"fp": "75d962d9dc446ab0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Morning, noon and night mark the play's stages.[br][b]Why the answer is right:[/b][ul][*]Morning, noon and night.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not the divisions.[/ul][b]Answer:[/b] Morning, noon and night"
+},
+{
+"fp": "a2b527f1a7fc2d1d",
+"field": "question_text",
+"set": true,
+"new": "In Arms and the Man, 'You know how to hurt with your tongue as well as with your hands...' What action of the speaker led to the reaction she comments on?"
+},
+{
+"fp": "a2b527f1a7fc2d1d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Louka's eavesdropping provokes the reaction.[br][b]Why the answer is right:[/b][ul][*]Eavesdropping.[/ul][b]Why the others are wrong:[/b][ul][*]Not errands.[/ul][b]Answer:[/b] Eavesdropping"
+},
+{
+"fp": "6ffffa6bd7bb540c",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "6ffffa6bd7bb540c",
+"field": "question_text",
+"set": true,
+"new": "In Arms and the Man, Catherine's natural looks portray her as a"
+},
+{
+"fp": "6ffffa6bd7bb540c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Shaw says Catherine looks like a mountain farmer's wife, though she wants to be a lady.[br][b]Why the answer is right:[/b][ul][*]Mountain farmer's wife.[/ul][b]Why the others are wrong:[/b][ul][*]Sophistication is her pose.[/ul][b]Answer:[/b] Mountain farmer's wife"
+},
+{
+"fp": "6d5aa8af4825337b",
+"field": "question_text",
+"set": true,
+"new": "In J.P. Clark's 'Streamside Exchange', the bird's reply concerns"
+},
+{
+"fp": "6d5aa8af4825337b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The bird's reply is about an uncertain future.[br][b]Why the answer is right:[/b][ul][*]Uncertainty of the future.[/ul][b]Why the others are wrong:[/b][ul][*]Not market days.[/ul][b]Answer:[/b] The uncertainty of the future"
+},
+{
+"fp": "10cf0acd3162a7e8",
+"field": "question_text",
+"set": true,
+"new": "The atmosphere of Birago Diop's 'Vanity' is dominated by"
+},
+{
+"fp": "10cf0acd3162a7e8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sadness dominates 'Vanity'.[br][b]Why the answer is right:[/b][ul][*]Sadness.[/ul][b]Why the others are wrong:[/b][ul][*]Not joy.[/ul][b]Answer:[/b] Sadness"
+},
+{
+"fp": "ac92eaee38a24ae4",
+"field": "question_text",
+"set": true,
+"new": "In the poem 'Night', Neto suggests that the oppressed"
+},
+{
+"fp": "ac92eaee38a24ae4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Neto shows the oppressed determined to give meaning to life.[br][b]Why the answer is right:[/b][ul][*]Determined to give meaning to life.[/ul][b]Why the others are wrong:[/b][ul][*]They are not resigned.[/ul][b]Answer:[/b] Are determined to give meaning to their life"
+},
+{
+"fp": "e4e355b04e208ec6",
+"field": "question_text",
+"set": true,
+"new": "In So Long a Letter, '...The sugar-daddy of the boutique dresses wants to marry Binetou.' What is ironical about this statement?"
+},
+{
+"fp": "e4e355b04e208ec6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Daba says it, and the sugar-daddy is her own father.[br][b]Why the answer is right:[/b][ul][*]The sugar-daddy is her father.[/ul][b]Why the others are wrong:[/b][ul][*]She is not Binetou's rival.[/ul][b]Answer:[/b] The sugar-daddy is the speaker's father"
+},
+{
+"fp": "222036a8dcf7686c",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "222036a8dcf7686c",
+"field": "question_text",
+"set": true,
+"new": "'The Fulani Creation Story' suggests that the basic problem of man is"
+},
+{
+"fp": "222036a8dcf7686c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The tale shows pride as man's basic problem.[br][b]Why the answer is right:[/b][ul][*]Pride.[/ul][b]Why the others are wrong:[/b][ul][*]Blindness is one step.[/ul][b]Answer:[/b] Pride"
+},
+{
+"fp": "c41abb2622690bd6",
+"field": "question_text",
+"set": true,
+"new": "In Ayi Kwei Armah's The Beautyful Ones Are Not Yet Born, which character is likened to the chichidodo bird?"
+},
+{
+"fp": "c41abb2622690bd6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The man is like the chichidodo.[br][b]Why the answer is right:[/b][ul][*]The man.[/ul][b]Why the others are wrong:[/b][ul][*]Koomson is corrupt openly.[/ul][b]Answer:[/b] The man"
+},
+{
+"fp": "6b1a51631bc4623c",
+"field": "question_text",
+"set": true,
+"new": "In his reaction to his friend's death, the mood of the poet in 'For Christopher Okigbo' is that of"
+},
+{
+"fp": "6b1a51631bc4623c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem grieves for Okigbo.[br][b]Why the answer is right:[/b][ul][*]Grief.[/ul][b]Why the others are wrong:[/b][ul][*]Not acceptance.[/ul][b]Answer:[/b] Grief"
+},
+{
+"fp": "15a465a2c105d6ca",
+"field": "question_text",
+"set": true,
+"new": "The persona in Mazisi Kunene's 'To the Soldier Hero' is portrayed as being"
+},
+{
+"fp": "15a465a2c105d6ca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kunene portrays the soldier as bloodthirsty.[br][b]Why the answer is right:[/b][ul][*]Blood thirsty.[/ul][b]Why the others are wrong:[/b][ul][*]Not humane.[/ul][b]Answer:[/b] Blood thirsty"
+},
+{
+"fp": "924dac67831dcce4",
+"field": "question_text",
+"set": true,
+"new": "'And when He looks at the grimy coating, Caking off your emaciated skin...' These lines from Richard Ntiru's 'The Pauper' describe"
+},
+{
+"fp": "924dac67831dcce4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The lines describe poverty and dirt.[br][b]Why the answer is right:[/b][ul][*]Poverty and dirt.[/ul][b]Why the others are wrong:[/b][ul][*]Not a coat.[/ul][b]Answer:[/b] Poverty and dirt"
+},
+{
+"fp": "275de867373ae53b",
+"field": "question_text",
+"set": true,
+"new": "The poet in 'Sunset Sonata' proposes"
+},
+{
+"fp": "275de867373ae53b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Sunset Sonata' proposes defiance and protest.[br][b]Why the answer is right:[/b][ul][*]Defiance and protest.[/ul][b]Why the others are wrong:[/b][ul][*]Not complacency.[/ul][b]Answer:[/b] Defiance and protest"
+},
+{
+"fp": "cf378f19ac0db5d5",
+"field": "question_text",
+"set": true,
+"new": "Kofi Awoonor's poem 'Songs of Sorrow' suggests that"
+},
+{
+"fp": "cf378f19ac0db5d5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Awoonor's 'Songs of Sorrow' sees death as final.[br][b]Why the answer is right:[/b][ul][*]Death is final.[/ul][b]Why the others are wrong:[/b][ul][*]Not continuous life.[/ul][b]Answer:[/b] Death is final"
+},
+{
+"fp": "4aea6f14625cc4e7",
+"field": "question_text",
+"set": true,
+"new": "In The Beautyful Ones Are Not Yet Born, '...no difference at all between the whitemen and their apes... our Party men...' refers to"
+},
+{
+"fp": "4aea6f14625cc4e7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The statement condemns the politics of betrayal.[br][b]Why the answer is right:[/b][ul][*]Politics of betrayal.[/ul][b]Why the others are wrong:[/b][ul][*]Not the poor's plight.[/ul][b]Answer:[/b] Reaction to the politics of betrayal"
+},
+{
+"fp": "2c95e4f9c8fbe89f",
+"field": "question_text",
+"set": true,
+"new": "'So children, if perchance you see a hyena that roars...' (David Diop) This excerpt exemplifies"
+},
+{
+"fp": "2c95e4f9c8fbe89f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The lines use rhetoric to address children.[br][b]Why the answer is right:[/b][ul][*]Rhetoric.[/ul][b]Why the others are wrong:[/b][ul][*]No paradox.[/ul][b]Answer:[/b] Rhetoric"
+},
+{
+"fp": "e1c6b0ade2a34bf2",
+"field": "question_text",
+"set": true,
+"new": "In Ola Rotimi's Ovonramwen Nogbaisi, 'Forget self! Forget status!...' Iyase's plea comes when"
+},
+{
+"fp": "e1c6b0ade2a34bf2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Iyase pleads when the Oba is asked to pay homage to the white man.[br][b]Why the answer is right:[/b][ul][*]Asked to pay homage.[/ul][b]Why the others are wrong:[/b][ul][*]Not during hiding.[/ul][b]Answer:[/b] Ovonramwen is asked to pay homage to the Whiteman"
+},
+{
+"fp": "3172aeef1d7d70da",
+"field": "question_text",
+"set": true,
+"new": "In Ovonramwen Nogbaisi, 'mother hen and her children' refers to"
+},
+{
+"fp": "3172aeef1d7d70da",
+"field": "option_a",
+"set": true,
+"new": "Princess Evbakhavbokun and her children"
+},
+{
+"fp": "3172aeef1d7d70da",
+"field": "option_b",
+"set": true,
+"new": "Ologbosere and the other Benin chiefs"
+},
+{
+"fp": "3172aeef1d7d70da",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mother hen and children are Queen Victoria and her officials.[br][b]Why the answer is right:[/b][ul][*]Queen Victoria and the British.[/ul][b]Why the others are wrong:[/b][ul][*]Not the Benin chiefs.[/ul][b]Answer:[/b] Queen Victoria and the British official"
+},
+{
+"fp": "64f3efe5c30e6dbe",
+"field": "question_text",
+"set": true,
+"new": "In Ovonramwen Nogbaisi, what is in the parcel which Gallway unties?"
+},
+{
+"fp": "64f3efe5c30e6dbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gallway's parcel holds a framed portrait of Queen Victoria.[br][b]Why the answer is right:[/b][ul][*]A framed portrait.[/ul][b]Why the others are wrong:[/b][ul][*]Not gin.[/ul][b]Answer:[/b] A framed portrait of Queen Victoria"
+},
+{
+"fp": "c579c6ef3e0e12ed",
+"field": "question_text",
+"set": true,
+"new": "The effect of the repetition of 'There where' in Lenrie Peters' 'The Fence' is that"
+},
+{
+"fp": "c579c6ef3e0e12ed",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Repeating 'There where' creates bitterness.[br][b]Why the answer is right:[/b][ul][*]Bitterness.[/ul][b]Why the others are wrong:[/b][ul][*]Not fulfilment.[/ul][b]Answer:[/b] A mood of bitterness is created"
+},
+{
+"fp": "1c3c6ce2aac9d487",
+"field": "question_text",
+"set": true,
+"new": "In Ovonramwen Nogbaisi, the Oba's poetic language reveals his"
+},
+{
+"fp": "1c3c6ce2aac9d487",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Oba's language shows haughtiness.[br][b]Why the answer is right:[/b][ul][*]Haughtiness.[/ul][b]Why the others are wrong:[/b][ul][*]Not humility.[/ul][b]Answer:[/b] Haughtiness"
+},
+{
+"fp": "d7b21e7b0453e307",
+"field": "question_text",
+"set": true,
+"new": "In Ovonramwen Nogbaisi, who is referred to as the palm tree in 'The python... measures his length with the palm tree'?"
+},
+{
+"fp": "d7b21e7b0453e307",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The palm tree stands for the chiefs.[br][b]Why the answer is right:[/b][ul][*]The chiefs.[/ul][b]Why the others are wrong:[/b][ul][*]Not wives or soldiers.[/ul][b]Answer:[/b] The chiefs"
+},
+{
+"fp": "51045c44f4187260",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "51045c44f4187260",
+"field": "question_text",
+"set": true,
+"new": "In Shakespeare's Macbeth, '...had I power, I should pour the sweet milk of concord into hell...' The true intention of the speaker is to"
+},
+{
+"fp": "51045c44f4187260",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Malcolm pretends wickedness to test Macduff's loyalty.[br][b]Why the answer is right:[/b][ul][*]To test the listener's integrity.[/ul][b]Why the others are wrong:[/b][ul][*]He does not seek power.[/ul][b]Answer:[/b] Assess the integrity of the addressee"
+},
+{
+"fp": "672618a684326dbd",
+"field": "question_text",
+"set": true,
+"new": "'There where the need for good and the doing good conflict.' In these lines from Lenrie Peters' 'The Fence', the speaker says that"
+},
+{
+"fp": "672618a684326dbd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The speaker sits on the fence between good and evil.[br][b]Why the answer is right:[/b][ul][*]On the fence.[/ul][b]Why the others are wrong:[/b][ul][*]He can do good.[/ul][b]Answer:[/b] He lies on the fence between good and evil"
+},
+{
+"fp": "72abc2050567e8f3",
+"field": "question_text",
+"set": true,
+"new": "In Odia Ofeimun's 'For Christopher Okigbo', the misfortune was"
+},
+{
+"fp": "72abc2050567e8f3",
+"field": "option_a",
+"set": true,
+"new": "foreseen"
+},
+{
+"fp": "72abc2050567e8f3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The misfortune came unexpectedly.[br][b]Why the answer is right:[/b][ul][*]Unexpected.[/ul][b]Why the others are wrong:[/b][ul][*]Not foreseen.[/ul][b]Answer:[/b] Unexpected"
+},
+{
+"fp": "06e8540f5033fbd9",
+"field": "question_text",
+"set": true,
+"new": "In 'Sunset Sonata', 'To stones that strangle the dawn' is used"
+},
+{
+"fp": "06e8540f5033fbd9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Stones that strangle the dawn' is metaphorical.[br][b]Why the answer is right:[/b][ul][*]Metaphorically.[/ul][b]Why the others are wrong:[/b][ul][*]Not literal.[/ul][b]Answer:[/b] Metaphorically"
+},
+{
+"fp": "f19714e7b7729b67",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "f19714e7b7729b67",
+"field": "question_text",
+"set": true,
+"new": "The impression of life created in Kofi Awoonor's 'Songs of Sorrow' is that of"
+},
+{
+"fp": "f19714e7b7729b67",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Life in 'Songs of Sorrow' is a hard journey with no way back.[br][b]Why the answer is right:[/b][ul][*]A difficult journey.[/ul][b]Why the others are wrong:[/b][ul][*]It is not pleasant or uneventful.[/ul][b]Answer:[/b] A difficult journey"
+},
+{
+"fp": "75a92512be306361",
+"field": "question_text",
+"set": true,
+"new": "In The Beautyful Ones Are Not Yet Born, 'The old man himself does not believe in it...' What is being referred to?"
+},
+{
+"fp": "75a92512be306361",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The slogans are about socialism.[br][b]Why the answer is right:[/b][ul][*]Socialism.[/ul][b]Why the others are wrong:[/b][ul][*]Not Christianity.[/ul][b]Answer:[/b] Socialism"
+},
+{
+"fp": "0c8144182fed8194",
+"field": "question_text",
+"set": true,
+"new": "In William Golding's Lord of the Flies, the main significance of the fire is to"
+},
+{
+"fp": "0c8144182fed8194",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The fire is mainly a rescue signal.[br][b]Why the answer is right:[/b][ul][*]Signal.[/ul][b]Why the others are wrong:[/b][ul][*]Warmth and cooking are side uses.[/ul][b]Answer:[/b] Provide signal"
+},
+{
+"fp": "d8b6ceeb2566190e",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "d8b6ceeb2566190e",
+"field": "question_text",
+"set": true,
+"new": "In Lord of the Flies, the image of Beelzebub captures the character of"
+},
+{
+"fp": "d8b6ceeb2566190e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Beelzebub, the Lord of the Flies, mirrors Jack's savagery.[br][b]Why the answer is right:[/b][ul][*]Jack.[/ul][b]Why the others are wrong:[/b][ul][*]Ralph stands for order.[/ul][b]Answer:[/b] Jack"
+},
+{
+"fp": "c7ae97e3990c6475",
+"field": "question_text",
+"set": true,
+"new": "In Lord of the Flies, 'I could swim when I was five. Daddy taught me...' 'My dad's dead,' he said quickly. This dialogue is between"
+},
+{
+"fp": "c7ae97e3990c6475",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ralph speaks of his father; Piggy says his dad is dead.[br][b]Why the answer is right:[/b][ul][*]Piggy and Ralph.[/ul][b]Why the others are wrong:[/b][ul][*]Jack is not in this talk.[/ul][b]Answer:[/b] Piggy and Ralph"
+},
+{
+"fp": "58789dd3c1b5920d",
+"field": "question_text",
+"set": true,
+"new": "In Ovonramwen Nogbaisi, in his judgement over the elders, Ovonramwen reveals his preference for"
+},
+{
+"fp": "58789dd3c1b5920d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ovonramwen judges the elders through intimidation.[br][b]Why the answer is right:[/b][ul][*]Intimidation.[/ul][b]Why the others are wrong:[/b][ul][*]Not consensus.[/ul][b]Answer:[/b] Intimidation"
+},
+{
+"fp": "8d997b3697f908e4",
+"field": "question_text",
+"set": true,
+"new": "In Ovonramwen Nogbaisi, the tone of Uzazakpo's statement about the way the Oba talked to the chiefs is"
+},
+{
+"fp": "8d997b3697f908e4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Uzazakpo's words are satiric.[br][b]Why the answer is right:[/b][ul][*]Satiric.[/ul][b]Why the others are wrong:[/b][ul][*]Not parabolic.[/ul][b]Answer:[/b] Satiric"
+},
+{
+"fp": "abd5b6895cf750bc",
+"field": "question_text",
+"set": true,
+"new": "Ola Rotimi's Ovonramwen Nogbaisi is basically a"
+},
+{
+"fp": "abd5b6895cf750bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The play is a historical tragedy.[br][b]Why the answer is right:[/b][ul][*]Historical tragedy.[/ul][b]Why the others are wrong:[/b][ul][*]Not a documentary.[/ul][b]Answer:[/b] Historical tragedy"
+},
+{
+"fp": "26e8ecc73d8499d0",
+"field": "question_text",
+"set": true,
+"new": "In Ovonramwen Nogbaisi, Obaruduagbon uses 'If a provoked houseboy... maims the master's favourite goat' to explain why"
+},
+{
+"fp": "26e8ecc73d8499d0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The proverb explains Uwangue Egiebo's murder.[br][b]Why the answer is right:[/b][ul][*]Egiebo was murdered.[/ul][b]Why the others are wrong:[/b][ul][*]Not rudeness.[/ul][b]Answer:[/b] Uwangue Egiebo was murdered"
+},
+{
+"fp": "f416b05c48fccc2e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The speaker of 'The Fence' is inert.[br][b]Why the answer is right:[/b][ul][*]Inertia.[/ul][b]Why the others are wrong:[/b][ul][*]Not action.[/ul][b]Answer:[/b] Inertia"
+},
+{
+"fp": "a85eeebc752e2e9c",
+"field": "question_text",
+"set": true,
+"new": "'...He who sharpened the edge of hearts...' In Kunene's 'To the Soldier Hero', the hero is"
+},
+{
+"fp": "a85eeebc752e2e9c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The hero is an artist who sharpened hearts.[br][b]Why the answer is right:[/b][ul][*]An artist.[/ul][b]Why the others are wrong:[/b][ul][*]Not a smith.[/ul][b]Answer:[/b] An artist"
+},
+{
+"fp": "2dcd0b760bb026ba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ntiru's pauper is hungry, lonely and diseased.[br][b]Why the answer is right:[/b][ul][*]Hungry, lonely and diseased.[/ul][b]Why the others are wrong:[/b][ul][*]He is not happy.[/ul][b]Answer:[/b] Hungry,lonely and diseased"
+},
+{
+"fp": "5486b6d2a630356c",
+"field": "question_text",
+"set": true,
+"new": "In The Beautyful Ones Are Not Yet Born, 'In Oyo's eyes there was now real gratitude...' Why is Oyo now grateful to her husband?"
+},
+{
+"fp": "5486b6d2a630356c",
+"field": "option_a",
+"set": true,
+"new": "The man's moral uprightness was vindicated at the end"
+},
+{
+"fp": "5486b6d2a630356c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oyo finally sees her husband's honesty proved right.[br][b]Why the answer is right:[/b][ul][*]His uprightness was vindicated.[/ul][b]Why the others are wrong:[/b][ul][*]He did not get rich.[/ul][b]Answer:[/b] The man's moral uprightness was vindicated at the end"
+},
+{
+"fp": "df52b8cc23c7f373",
+"field": "question_text",
+"set": true,
+"new": "In Lord of the Flies, Piggy's 'rope' and 'doctor's prescription' refer to the"
+},
+{
+"fp": "df52b8cc23c7f373",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Piggy means the smoke signal for rescue.[br][b]Why the answer is right:[/b][ul][*]Smoke signal.[/ul][b]Why the others are wrong:[/b][ul][*]Not the conch.[/ul][b]Answer:[/b] Smoke signal"
+},
+{
+"fp": "e10388b9eb070abd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jero is suave.[br][b]Why the answer is right:[/b][ul][*]Suave.[/ul][b]Why the others are wrong:[/b][ul][*]Not lofty.[/ul][b]Answer:[/b] Suave"
+},
+{
+"fp": "8d9454f066ba722a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jero plans to use the Member to have Chume arrested.[br][b]Why the answer is right:[/b][ul][*]Arrest Chume.[/ul][b]Why the others are wrong:[/b][ul][*]Not a church building.[/ul][b]Answer:[/b] Use him to arrest Chume"
+},
+{
+"fp": "a229167b85055043",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Marlow dreads formal courtship.[br][b]Why the answer is right:[/b][ul][*]Rigours of formal courtship.[/ul][b]Why the others are wrong:[/b][ul][*]Not in-laws.[/ul][b]Answer:[/b] Rigours of formal courtship"
+},
+{
+"fp": "f26f119e81931720",
+"field": "option_a",
+"set": true,
+"new": "Hastings"
+},
+{
+"fp": "f26f119e81931720",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The satire bites hardest on Mrs Hardcastle.[br][b]Why the answer is right:[/b][ul][*]Mrs Hardcastle.[/ul][b]Why the others are wrong:[/b][ul][*]Not Hastings.[/ul][b]Answer:[/b] Mrs. Hardcastle"
+},
+{
+"fp": "a431b2275ba88df3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The play deals with class and manners.[br][b]Why the answer is right:[/b][ul][*]Class and manners.[/ul][b]Why the others are wrong:[/b][ul][*]It has morals.[/ul][b]Answer:[/b] Presenting the problems of social class and British mannerism"
+},
+{
+"fp": "21342d2bfbf7b662",
+"field": "question_text",
+"set": true,
+"new": "In 'Hurrah for Thunder', Christopher Okigbo celebrates"
+},
+{
+"fp": "21342d2bfbf7b662",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Okigbo's poem celebrates the hunters.[br][b]Why the answer is right:[/b][ul][*]Hunters.[/ul][b]Why the others are wrong:[/b][ul][*]Not thunder itself.[/ul][b]Answer:[/b] Hunters"
+},
+{
+"fp": "2525284748ae4947",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The refrain makes us aware of the earth.[br][b]Why the answer is right:[/b][ul][*]More conscious of the earth.[/ul][b]Why the others are wrong:[/b][ul][*]It does not beautify.[/ul][b]Answer:[/b] Making us more conscious of the earth"
+},
+{
+"fp": "8bedee61e0c6a335",
+"field": "option_d",
+"set": true,
+"new": "awareness of the reluctance of the landlady"
+},
+{
+"fp": "8bedee61e0c6a335",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Location indifferent' shows he doesn't mind where.[br][b]Why the answer is right:[/b][ul][*]Non-concern for space.[/ul][b]Why the others are wrong:[/b][ul][*]Not urgency.[/ul][b]Answer:[/b] Non-concern for space"
+},
+{
+"fp": "a9b30f16a0fb6459",
+"field": "question_text",
+"set": true,
+"new": "'Returning is not possible and going forward is a great difficulty.' These lines from 'Songs of Sorrow' depict"
+},
+{
+"fp": "a9b30f16a0fb6459",
+"field": "option_a",
+"set": true,
+"new": "inevitability of fate"
+},
+{
+"fp": "a9b30f16a0fb6459",
+"field": "option_b",
+"set": true,
+"new": "collective failure"
+},
+{
+"fp": "a9b30f16a0fb6459",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The lines show fate cannot be escaped.[br][b]Why the answer is right:[/b][ul][*]Inevitability of fate.[/ul][b]Why the others are wrong:[/b][ul][*]Not stubbornness.[/ul][b]Answer:[/b] Inevitability of fate"
+},
+{
+"fp": "1e89c155c2744c53",
+"field": "question_text",
+"set": true,
+"new": "In Zaynab Alkali's The Stillborn, Li got more used to her home because she"
+},
+{
+"fp": "1e89c155c2744c53",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Li grew closer to tradition.[br][b]Why the answer is right:[/b][ul][*]Closer to tradition.[/ul][b]Why the others are wrong:[/b][ul][*]Not religion.[/ul][b]Answer:[/b] Became closer to tradition"
+},
+{
+"fp": "e04a68fa0163873c",
+"field": "question_text",
+"set": true,
+"new": "In The Stillborn, 'My blood is hot, but my flesh is famished...' reflects the"
+},
+{
+"fp": "e04a68fa0163873c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The lines voice wasted fertility.[br][b]Why the answer is right:[/b][ul][*]Wasted fertility.[/ul][b]Why the others are wrong:[/b][ul][*]Not laziness.[/ul][b]Answer:[/b] Agony of a wasted fertility"
+},
+{
+"fp": "4c5827d8539686a4",
+"field": "question_text",
+"set": true,
+"new": "In The Stillborn, Grandma tells Li her salt-pot is empty because"
+},
+{
+"fp": "4c5827d8539686a4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Grandfather never spends on salt.[br][b]Why the answer is right:[/b][ul][*]Grandfather won't part with money.[/ul][b]Why the others are wrong:[/b][ul][*]Not Li's money.[/ul][b]Answer:[/b] Grandfather will never part with his money for salt"
+},
+{
+"fp": "7468db9b338d9cab",
+"field": "question_text",
+"set": true,
+"new": "The dominant tone of Zaynab Alkali's The Stillborn is one of"
+},
+{
+"fp": "7468db9b338d9cab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The novel's tone carries anger.[br][b]Why the answer is right:[/b][ul][*]Anger.[/ul][b]Why the others are wrong:[/b][ul][*]Not detachment.[/ul][b]Answer:[/b] Anger"
+},
+{
+"fp": "61c2c2c551b85898",
+"field": "question_text",
+"set": true,
+"new": "In Thomas Hardy's The Mayor of Casterbridge, Hardy uses Henchard to show the idea of"
+},
+{
+"fp": "61c2c2c551b85898",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Henchard shows confessing weakness.[br][b]Why the answer is right:[/b][ul][*]Confessing weaknesses.[/ul][b]Why the others are wrong:[/b][ul][*]Not accepting defeat.[/ul][b]Answer:[/b] Confessing our weaknesses"
+},
+{
+"fp": "34cb76ba2bed09aa",
+"field": "question_text",
+"set": true,
+"new": "'I cannot blind myself to putrefying carcasses...' (Odia Ofeimun, 'How Can I Sing?') The tone is"
+},
+{
+"fp": "34cb76ba2bed09aa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ofeimun's lines are defiant.[br][b]Why the answer is right:[/b][ul][*]Defiance.[/ul][b]Why the others are wrong:[/b][ul][*]Not mourning.[/ul][b]Answer:[/b] Defiance"
+},
+{
+"fp": "0362da4f6399c5c6",
+"field": "question_text",
+"set": true,
+"new": "In The Trials of Brother Jero, Chume's 'So...so...so...' in this exchange reflects"
+},
+{
+"fp": "0362da4f6399c5c6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Chume becomes aware of who the prophet is.[br][b]Why the answer is right:[/b][ul][*]Awareness.[/ul][b]Why the others are wrong:[/b][ul][*]Not disappointment.[/ul][b]Answer:[/b] Awareness"
+},
+{
+"fp": "f4f99066974765ff",
+"field": "question_text",
+"set": true,
+"new": "In The Trials of Brother Jero, Jero's opening speech is a"
+},
+{
+"fp": "f4f99066974765ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jero's opening is a monologue.[br][b]Why the answer is right:[/b][ul][*]Monologue.[/ul][b]Why the others are wrong:[/b][ul][*]Not confession.[/ul][b]Answer:[/b] Monologue"
+},
+{
+"fp": "da24d0b2497b5f86",
+"field": "question_text",
+"set": true,
+"new": "In The Trials of Brother Jero, the most sensitive of Jero's disciples is"
+},
+{
+"fp": "da24d0b2497b5f86",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Penitent is most sensitive.[br][b]Why the answer is right:[/b][ul][*]The Faithful Penitent.[/ul][b]Why the others are wrong:[/b][ul][*]Not Chume.[/ul][b]Answer:[/b] The Faithful Penitent"
+},
+{
+"fp": "706341478d89bde1",
+"field": "option_b",
+"set": true,
+"new": "Young Marlow is more demanding than Hastings"
+},
+{
+"fp": "706341478d89bde1",
+"field": "option_c",
+"set": true,
+"new": "he is fed up with Marlow's annoying behaviour"
+},
+{
+"fp": "706341478d89bde1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hardcastle is fed up with Marlow's rudeness.[br][b]Why the answer is right:[/b][ul][*]Fed up with his behaviour.[/ul][b]Why the others are wrong:[/b][ul][*]Not Kate's objection.[/ul][b]Answer:[/b] He is fed up with Marlow's annoying behaviour"
+},
+{
+"fp": "5a2e24c8827f95eb",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "5a2e24c8827f95eb",
+"field": "question_text",
+"set": true,
+"new": "In Goldsmith's She Stoops to Conquer, what happens immediately after the exchange in which Mrs Hardcastle says Tony looks consumptive?"
+},
+{
+"fp": "5a2e24c8827f95eb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hardcastle's line ends as Tony halloos and crosses the stage.[br][b]Why the answer is right:[/b][ul][*]Tony walks across the stage.[/ul][b]Why the others are wrong:[/b][ul][*]They do not exit yet.[/ul][b]Answer:[/b] Tony walks across the stage"
+},
+{
+"fp": "6cea1b9e4d78e407",
+"field": "question_text",
+"set": true,
+"new": "The dominant device in Christopher Okigbo's 'Hurrah for Thunder' is"
+},
+{
+"fp": "6cea1b9e4d78e407",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Okigbo uses symbols.[br][b]Why the answer is right:[/b][ul][*]Symbolism.[/ul][b]Why the others are wrong:[/b][ul][*]Not rhythm alone.[/ul][b]Answer:[/b] Symbolism"
+},
+{
+"fp": "be0965d1b8bc9b45",
+"field": "question_text",
+"set": true,
+"new": "The tone of Niyi Osundare's 'They Too Are the Earth' is"
+},
+{
+"fp": "be0965d1b8bc9b45",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Osundare's tone is harsh.[br][b]Why the answer is right:[/b][ul][*]Harsh.[/ul][b]Why the others are wrong:[/b][ul][*]Not hilarious.[/ul][b]Answer:[/b] Harsh"
+},
+{
+"fp": "ab7043e189ea226d",
+"field": "question_text",
+"set": true,
+"new": "The disenchantment in Kofi Awoonor's 'Songs of Sorrow' is best explained by the"
+},
+{
+"fp": "ab7043e189ea226d",
+"field": "option_d",
+"set": true,
+"new": "loneliness of the person in the wilderness"
+},
+{
+"fp": "ab7043e189ea226d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The disenchantment comes from lamenting loss.[br][b]Why the answer is right:[/b][ul][*]Lamenting a death.[/ul][b]Why the others are wrong:[/b][ul][*]Not alienation.[/ul][b]Answer:[/b] Lamentation of the death of a friend"
+},
+{
+"fp": "1e640ea45ff55b2b",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "1e640ea45ff55b2b",
+"field": "question_text",
+"set": true,
+"new": "The phrase 'pressurized good-breeding' in Wole Soyinka's 'Telephone Conversation' refers to the"
+},
+{
+"fp": "1e640ea45ff55b2b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Pressurized good-breeding' describes the landlady's manner.[br][b]Why the answer is right:[/b][ul][*]The lady's personality.[/ul][b]Why the others are wrong:[/b][ul][*]It is not the speaker.[/ul][b]Answer:[/b] Lady's personality"
+},
+{
+"fp": "1e3d0719472539cd",
+"field": "question_text",
+"set": true,
+"new": "In The Stillborn, the dialogue at the end of the novel reveals"
+},
+{
+"fp": "1e3d0719472539cd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The final dialogue shows Li's tragic end.[br][b]Why the answer is right:[/b][ul][*]Li's tragic end.[/ul][b]Why the others are wrong:[/b][ul][*]Not Awa.[/ul][b]Answer:[/b] Li's tragic end"
+},
+{
+"fp": "ffaac1b994126ffd",
+"field": "question_text",
+"set": true,
+"new": "What is Zaynab Alkali's final message in The Stillborn?"
+},
+{
+"fp": "ffaac1b994126ffd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Alkali's message is to confront one's fate.[br][b]Why the answer is right:[/b][ul][*]Confront fate.[/ul][b]Why the others are wrong:[/b][ul][*]Not city wickedness.[/ul][b]Answer:[/b] Man must confront his fate"
+},
+{
+"fp": "858ec0c98ea48522",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "858ec0c98ea48522",
+"field": "question_text",
+"set": true,
+"new": "In The Stillborn, Habu Adams ends up as a"
+},
+{
+"fp": "858ec0c98ea48522",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An accident leaves Habu lame and Li returns to support him.[br][b]Why the answer is right:[/b][ul][*]Lame lover.[/ul][b]Why the others are wrong:[/b][ul][*]Not success.[/ul][b]Answer:[/b] Lame lover"
+},
+{
+"fp": "b3359e74a7b661a2",
+"field": "question_text",
+"set": true,
+"new": "In the opening of Mariama Ba's So Long a Letter, using a first-person narrator achieves"
+},
+{
+"fp": "b3359e74a7b661a2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A first-person diary feels confidential.[br][b]Why the answer is right:[/b][ul][*]Confidentiality.[/ul][b]Why the others are wrong:[/b][ul][*]Not irony.[/ul][b]Answer:[/b] Confidentiality"
+},
+{
+"fp": "247f805042f3b133",
+"field": "question_text",
+"set": true,
+"new": "'In the arena they began to sing my song...' (Okot p'Bitek, 'Song of Lawino') The figure of speech is"
+},
+{
+"fp": "247f805042f3b133",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The song passing through air is personified.[br][b]Why the answer is right:[/b][ul][*]Personification.[/ul][b]Why the others are wrong:[/b][ul][*]Not simile.[/ul][b]Answer:[/b] Personification"
+},
+{
+"fp": "6f7f076c1b1f3b07",
+"field": "question_text",
+"set": true,
+"new": "In 'Hurrah for Thunder', Christopher Okigbo recommends"
+},
+{
+"fp": "6f7f076c1b1f3b07",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Okigbo calls for quick action and fairness.[br][b]Why the answer is right:[/b][ul][*]Immediate action and fairplay.[/ul][b]Why the others are wrong:[/b][ul][*]Not tolerance.[/ul][b]Answer:[/b] Immediate action and fairplay"
+},
+{
+"fp": "edf40a205a8b63ea",
+"field": "question_text",
+"set": true,
+"new": "In The Trials of Brother Jero, Jero shows ingratitude to his master by"
+},
+{
+"fp": "edf40a205a8b63ea",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jero took his master's land.[br][b]Why the answer is right:[/b][ul][*]Dispossessing him of land.[/ul][b]Why the others are wrong:[/b][ul][*]Not dancing.[/ul][b]Answer:[/b] Dispossessing him of his piece of land"
+},
+{
+"fp": "8041aa29ea3c6524",
+"field": "question_text",
+"set": true,
+"new": "In She Stoops to Conquer, the epilogue deals with the"
+},
+{
+"fp": "8041aa29ea3c6524",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The epilogue deals with nature's impermanence.[br][b]Why the answer is right:[/b][ul][*]Impermanence of nature.[/ul][b]Why the others are wrong:[/b][ul][*]Not love alone.[/ul][b]Answer:[/b] Impermanence of nature"
+},
+{
+"fp": "9231ba7bf93d8c1d",
+"field": "question_text",
+"set": true,
+"new": "In 'Hurrah for Thunder', the poet uses the jungle image to comment on his country's lack of"
+},
+{
+"fp": "9231ba7bf93d8c1d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The jungle image shows a lack of leadership.[br][b]Why the answer is right:[/b][ul][*]Leadership.[/ul][b]Why the others are wrong:[/b][ul][*]Not cleanliness.[/ul][b]Answer:[/b] Leadership"
+},
+{
+"fp": "1e62873c9b90e1f8",
+"field": "question_text",
+"set": true,
+"new": "Who are they that 'live that the earth may die' in Niyi Osundare's 'They Too Are the Earth'?"
+},
+{
+"fp": "1e62873c9b90e1f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Those who waste forest and hills live so the earth may die.[br][b]Why the answer is right:[/b][ul][*]Those who fritter the forest.[/ul][b]Why the others are wrong:[/b][ul][*]Not the poor.[/ul][b]Answer:[/b] People who fritter the forest and harry the hills"
+},
+{
+"fp": "dfce137ea4a54e45",
+"field": "question_text",
+"set": true,
+"new": "Kofi Awoonor's 'Songs of Sorrow' is concerned with devastation because"
+},
+{
+"fp": "dfce137ea4a54e45",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem mourns the destruction of ancestral shrines.[br][b]Why the answer is right:[/b][ul][*]Destruction of shrines.[/ul][b]Why the others are wrong:[/b][ul][*]Not weather.[/ul][b]Answer:[/b] Of the destruction of the shrines of the ancestors"
+},
+{
+"fp": "515c02d53aefdf37",
+"field": "question_text",
+"set": true,
+"new": "Dzogbese Lisa in Kofi Awoonor's 'Songs of Sorrow' can be equated to"
+},
+{
+"fp": "515c02d53aefdf37",
+"field": "option_b",
+"set": true,
+"new": "despondency"
+},
+{
+"fp": "515c02d53aefdf37",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dzogbese Lisa stands for fate.[br][b]Why the answer is right:[/b][ul][*]Fate.[/ul][b]Why the others are wrong:[/b][ul][*]Not poverty.[/ul][b]Answer:[/b] Fate"
+},
+{
+"fp": "68a0897de2bde564",
+"field": "question_text",
+"set": true,
+"new": "'O incomprehensible God! Shall my pilot be...' These lines in Okara's 'The Call of the River Nun' also express the"
+},
+{
+"fp": "68a0897de2bde564",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The lines point to inevitable death.[br][b]Why the answer is right:[/b][ul][*]Inevitability of death.[/ul][b]Why the others are wrong:[/b][ul][*]Not duality.[/ul][b]Answer:[/b] Inevitability of death"
+},
+{
+"fp": "c7da859221984a34",
+"field": "question_text",
+"set": true,
+"new": "In Mtshali's 'The Washerwoman's Prayer', the condition of the woman is portrayed through"
+},
+{
+"fp": "c7da859221984a34",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The woman's state is shown through metaphor.[br][b]Why the answer is right:[/b][ul][*]Metaphor.[/ul][b]Why the others are wrong:[/b][ul][*]Not irony.[/ul][b]Answer:[/b] Metaphor"
+},
+{
+"fp": "6a08e8d04355a950",
+"field": "question_text",
+"set": true,
+"new": "In The Stillborn, Li is able to make progress through her"
+},
+{
+"fp": "6a08e8d04355a950",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Li progresses through optimism.[br][b]Why the answer is right:[/b][ul][*]Optimistic attitude.[/ul][b]Why the others are wrong:[/b][ul][*]Not prayer.[/ul][b]Answer:[/b] Optimistic attitude"
+},
+{
+"fp": "5bbea0f17e51caa0",
+"field": "question_text",
+"set": true,
+"new": "In The Stillborn, Faku deserts Garba for"
+},
+{
+"fp": "5bbea0f17e51caa0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Faku leaves Garba for vengeance.[br][b]Why the answer is right:[/b][ul][*]Vengeance.[/ul][b]Why the others are wrong:[/b][ul][*]Not city life.[/ul][b]Answer:[/b] Vengeance"
+},
+{
+"fp": "48c4d6643e96aff2",
+"field": "question_text",
+"set": true,
+"new": "In The Stillborn, the tell-tale sign of Li's going to the dance is a"
+},
+{
+"fp": "48c4d6643e96aff2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A broken promise gave away Li's dance trip.[br][b]Why the answer is right:[/b][ul][*]Broken promise.[/ul][b]Why the others are wrong:[/b][ul][*]Not a torn dress.[/ul][b]Answer:[/b] Broken promise"
+},
+{
+"fp": "0fb75bdf0993523d",
+"field": "question_text",
+"set": true,
+"new": "In The Trials of Brother Jero, Amope is dissatisfied with her husband's status as a"
+},
+{
+"fp": "0fb75bdf0993523d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amope scorns Chume as chief messenger.[br][b]Why the answer is right:[/b][ul][*]Chief messenger.[/ul][b]Why the others are wrong:[/b][ul][*]Not a clerk.[/ul][b]Answer:[/b] Chief messenger"
+},
+{
+"fp": "1f6630fdd0a2b78c",
+"field": "question_text",
+"set": true,
+"new": "In Camara Laye's The African Child, Laye learns early that his society respects"
+},
+{
+"fp": "1f6630fdd0a2b78c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Laye's society respects spirits and ghosts.[br][b]Why the answer is right:[/b][ul][*]Spirits and ghosts.[/ul][b]Why the others are wrong:[/b][ul][*]Not gold.[/ul][b]Answer:[/b] Spirits and ghosts"
+},
+{
+"fp": "ef6f2bd094fa308e",
+"field": "question_text",
+"set": true,
+"new": "In Rubadiri's 'Stanley Meets Mutesa', the king receives the explorer with"
+},
+{
+"fp": "ef6f2bd094fa308e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mutesa receives Stanley with suspicion.[br][b]Why the answer is right:[/b][ul][*]Suspicion.[/ul][b]Why the others are wrong:[/b][ul][*]Not relief.[/ul][b]Answer:[/b] Suspicion"
+},
+{
+"fp": "578525452423a515",
+"field": "question_text",
+"set": true,
+"new": "The dominant pair of poetic devices in Mtshali's 'Nightfall in Soweto' is"
+},
+{
+"fp": "578525452423a515",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Repetition and personification dominate.[br][b]Why the answer is right:[/b][ul][*]Repetition and personification.[/ul][b]Why the others are wrong:[/b][ul][*]Not rhythm.[/ul][b]Answer:[/b] Repetition and personification"
+},
+{
+"fp": "485f8eab874e709d",
+"field": "question_text",
+"set": true,
+"new": "The villains in Niyi Osundare's 'They Too Are the Earth' are"
+},
+{
+"fp": "485f8eab874e709d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The villains are those who die in abandon.[br][b]Why the answer is right:[/b][ul][*]The people who die in abandon.[/ul][b]Why the others are wrong:[/b][ul][*]Not beggars.[/ul][b]Answer:[/b] The people who die in abandon"
+},
+{
+"fp": "c69ebfea9d9eeb03",
+"field": "question_text",
+"set": true,
+"new": "The recurrent nightmares in Tanure Ojaide's 'The Owl Wakes Us' suggest"
+},
+{
+"fp": "c69ebfea9d9eeb03",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The nightmares point to broken promises.[br][b]Why the answer is right:[/b][ul][*]Broken promises.[/ul][b]Why the others are wrong:[/b][ul][*]Not dreams.[/ul][b]Answer:[/b] Broken promises"
+},
+{
+"fp": "7be5246cd2aa1b47",
+"field": "question_text",
+"set": true,
+"new": "In 'The Owl Wakes Us', Ojaide uses the owl as a"
+},
+{
+"fp": "7be5246cd2aa1b47",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The owl is a symbol.[br][b]Why the answer is right:[/b][ul][*]Symbol.[/ul][b]Why the others are wrong:[/b][ul][*]Not simile.[/ul][b]Answer:[/b] Symbol"
+},
+{
+"fp": "245cc4428c41df18",
+"field": "question_text",
+"set": true,
+"new": "In drama, a foil is usually a"
+},
+{
+"fp": "245cc4428c41df18",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A foil is a minor flat character set against another.[br][b]Why the answer is right:[/b][ul][*]Flat character.[/ul][b]Why the others are wrong:[/b][ul][*]Not protagonist.[/ul][b]Answer:[/b] Flat character"
+},
+{
+"fp": "235226990e29566e",
+"field": "question_text",
+"set": true,
+"new": "'You amble on... we must deliver you with force' (Amelia House, 'Our Sun Rises') The mood is"
+},
+{
+"fp": "235226990e29566e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The lines show indignation.[br][b]Why the answer is right:[/b][ul][*]Indignation.[/ul][b]Why the others are wrong:[/b][ul][*]Not joy.[/ul][b]Answer:[/b] Indignation"
+},
+{
+"fp": "ddeb4900ac974e5f",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "ddeb4900ac974e5f",
+"field": "question_text",
+"set": true,
+"new": "In Femi Osofisan's Morountodun, Titubi joins the farmers' revolt"
+},
+{
+"fp": "ddeb4900ac974e5f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Titubi joins the rebels as a spy for the authorities.[br][b]Why the answer is right:[/b][ul][*]As a spy.[/ul][b]Why the others are wrong:[/b][ul][*]Love for Marshal comes later.[/ul][b]Answer:[/b] As a spy for the establishment"
+},
+{
+"fp": "e21cd4c12b41cd7f",
+"field": "question_text",
+"set": true,
+"new": "In Morountodun, the re-enactment of the Moremi legend can be described as"
+},
+{
+"fp": "e21cd4c12b41cd7f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Moremi scenes are flashbacks.[br][b]Why the answer is right:[/b][ul][*]Flashback.[/ul][b]Why the others are wrong:[/b][ul][*]Not monologue.[/ul][b]Answer:[/b] Flashback"
+},
+{
+"fp": "164160218249dc7e",
+"field": "question_text",
+"set": true,
+"new": "In Morountodun, the stage direction at the end of the play reveals"
+},
+{
+"fp": "164160218249dc7e",
+"field": "option_d",
+"set": true,
+"new": "the Director making a farewell speech"
+},
+{
+"fp": "164160218249dc7e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Director makes a farewell speech.[br][b]Why the answer is right:[/b][ul][*]Director's farewell.[/ul][b]Why the others are wrong:[/b][ul][*]Not a dressing room.[/ul][b]Answer:[/b] The Director making a farewell speech"
+},
+{
+"fp": "4f1326f6ce61c7f5",
+"field": "question_text",
+"set": true,
+"new": "In Morountodun, Titubi's experience at the peasants' camp is narrated through"
+},
+{
+"fp": "4f1326f6ce61c7f5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Titubi's camp story is a flashback.[br][b]Why the answer is right:[/b][ul][*]Flashback.[/ul][b]Why the others are wrong:[/b][ul][*]Not irony.[/ul][b]Answer:[/b] Flashback"
+},
+{
+"fp": "f9b9bbeb2eaf9972",
+"field": "question_text",
+"set": true,
+"new": "The language of Femi Osofisan's Morountodun is"
+},
+{
+"fp": "f9b9bbeb2eaf9972",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The play's language is metaphoric.[br][b]Why the answer is right:[/b][ul][*]Metaphoric.[/ul][b]Why the others are wrong:[/b][ul][*]Not apolitical.[/ul][b]Answer:[/b] Metaphoric"
+},
+{
+"fp": "7f02b957ca49511e",
+"field": "question_text",
+"set": true,
+"new": "In Morountodun, the speech beginning 'We have no electric...' is made by"
+},
+{
+"fp": "7f02b957ca49511e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mama Kayode speaks in Baba's role.[br][b]Why the answer is right:[/b][ul][*]Mama Kayode as Baba.[/ul][b]Why the others are wrong:[/b][ul][*]Not Titubi.[/ul][b]Answer:[/b] Mama Kayode role-playing Baba"
+},
+{
+"fp": "f6b592e443cd8886",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The message comes through a comedy of errors.[br][b]Why the answer is right:[/b][ul][*]Comedy of errors.[/ul][b]Why the others are wrong:[/b][ul][*]Not monologue.[/ul][b]Answer:[/b] Comedy of errors"
+},
+{
+"fp": "5153f8f8ea2ed939",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The play is about commitment and marriage.[br][b]Why the answer is right:[/b][ul][*]Commitment and marriage.[/ul][b]Why the others are wrong:[/b][ul][*]Not hatred.[/ul][b]Answer:[/b] Commitment and marriage"
+},
+{
+"fp": "da27382ffba5f853",
+"field": "question_text",
+"set": true,
+"new": "In Camara Laye's The African Child, the most important objects in the hut are the"
+},
+{
+"fp": "da27382ffba5f853",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The pots of magic charms matter most.[br][b]Why the answer is right:[/b][ul][*]Pots with charms.[/ul][b]Why the others are wrong:[/b][ul][*]Not rugs.[/ul][b]Answer:[/b] Pots containing the magic charms"
+},
+{
+"fp": "6d8b46aeb01677ae",
+"field": "question_text",
+"set": true,
+"new": "In The African Child, the friendship between Laye and Marie lasted because"
+},
+{
+"fp": "6d8b46aeb01677ae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mutual respect kept Laye and Marie friends.[br][b]Why the answer is right:[/b][ul][*]Mutual respect.[/ul][b]Why the others are wrong:[/b][ul][*]Not beauty.[/ul][b]Answer:[/b] They had mutual respect for each other"
+},
+{
+"fp": "fd1df42b86738265",
+"field": "option_a",
+"set": true,
+"new": "pre-eminent position of boys in Igboland"
+},
+{
+"fp": "fd1df42b86738265",
+"field": "option_d",
+"set": true,
+"new": "marriage customs of the Igbo"
+},
+{
+"fp": "fd1df42b86738265",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The novel exposes the girl-child's hardships.[br][b]Why the answer is right:[/b][ul][*]Travails of the girl-child.[/ul][b]Why the others are wrong:[/b][ul][*]Not police cells.[/ul][b]Answer:[/b] Travails of the girl-child"
+},
+{
+"fp": "fc97ea92843a0dfa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Police forced her to drink garri.[br][b]Why the answer is right:[/b][ul][*]Drink garri.[/ul][b]Why the others are wrong:[/b][ul][*]Not a fine.[/ul][b]Answer:[/b] Drink a bowl of garri"
+},
+{
+"fp": "3d77d93f5ed3a164",
+"field": "question_text",
+"set": true,
+"new": "In Hemingway's The Old Man and the Sea, the old man's experience is a lesson in"
+},
+{
+"fp": "3d77d93f5ed3a164",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The old man shows endurance.[br][b]Why the answer is right:[/b][ul][*]Endurance and hard work.[/ul][b]Why the others are wrong:[/b][ul][*]Not indolence.[/ul][b]Answer:[/b] Endurance and hardwork"
+},
+{
+"fp": "594faf4e94d96126",
+"field": "question_text",
+"set": true,
+"new": "Hemingway's The Old Man and the Sea is set on the"
+},
+{
+"fp": "594faf4e94d96126",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] It is set on the fishing coast near Havana.[br][b]Why the answer is right:[/b][ul][*]Havana.[/ul][b]Why the others are wrong:[/b][ul][*]Not Casablanca.[/ul][b]Answer:[/b] Fishing coast of Havana"
+},
+{
+"fp": "158ab81142d51409",
+"field": "question_text",
+"set": true,
+"new": "Hemingway's main concern in The Old Man and the Sea is"
+},
+{
+"fp": "158ab81142d51409",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The theme is rising above defeat.[br][b]Why the answer is right:[/b][ul][*]Rising above defeat.[/ul][b]Why the others are wrong:[/b][ul][*]Not the boy's help.[/ul][b]Answer:[/b] The ability to rise above defeat"
+},
+{
+"fp": "a47db6c0774426bd",
+"field": "question_text",
+"set": true,
+"new": "In The Old Man and the Sea, the skeleton of the fish is brought to the shore to"
+},
+{
+"fp": "a47db6c0774426bd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The skeleton wins sympathy.[br][b]Why the answer is right:[/b][ul][*]Draw sympathy.[/ul][b]Why the others are wrong:[/b][ul][*]Not mockery.[/ul][b]Answer:[/b] Draw sympathy for the old man"
+},
+{
+"fp": "c572bb1b0fc52342",
+"field": "option_b",
+"set": true,
+"new": "onomatopoeia"
+},
+{
+"fp": "c572bb1b0fc52342",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Alliteration runs through the poem.[br][b]Why the answer is right:[/b][ul][*]Alliteration.[/ul][b]Why the others are wrong:[/b][ul][*]Not simile.[/ul][b]Answer:[/b] Alliteration"
+},
+{
+"fp": "b7997dd56abf5937",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mapanje's poem is in free verse.[br][b]Why the answer is right:[/b][ul][*]Free verse.[/ul][b]Why the others are wrong:[/b][ul][*]Not a sonnet.[/ul][b]Answer:[/b] A free verse"
+},
+{
+"fp": "e5f839fdb516b497",
+"field": "question_text",
+"set": true,
+"new": "In The Old Man and the Sea, the boy is used alongside the old man to demonstrate"
+},
+{
+"fp": "e5f839fdb516b497",
+"field": "option_b",
+"set": true,
+"new": "man's refusal to grow old"
+},
+{
+"fp": "e5f839fdb516b497",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The boy shows the old man's falling output.[br][b]Why the answer is right:[/b][ul][*]Failing productivity in old age.[/ul][b]Why the others are wrong:[/b][ul][*]Not humiliation.[/ul][b]Answer:[/b] The failing productivity that accompanies old age"
+},
+{
+"fp": "9a9baddd82281fc5",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "9a9baddd82281fc5",
+"field": "question_text",
+"set": true,
+"new": "The setting of Camara Laye's The African Child is a society with"
+},
+{
+"fp": "9a9baddd82281fc5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Laye's Muslim family keeps older traditional beliefs too.[br][b]Why the answer is right:[/b][ul][*]Pre-Islamic and Islamic.[/ul][b]Why the others are wrong:[/b][ul][*]Modern ways are minor.[/ul][b]Answer:[/b] Pre-Islamic and Islamic traditions"
+},
+{
+"fp": "e567257b9ba73e9e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pa Noble's legend grew from many stories.[br][b]Why the answer is right:[/b][ul][*]Conflicting stories.[/ul][b]Why the others are wrong:[/b][ul][*]Not wealth.[/ul][b]Answer:[/b] Several conflicting stories were woven around him"
+},
+{
+"fp": "65f8bbffaf54bf21",
+"field": "question_text",
+"set": true,
+"new": "In Morountodun, the character of Marshal shows that"
+},
+{
+"fp": "65f8bbffaf54bf21",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Marshal shows love of power.[br][b]Why the answer is right:[/b][ul][*]Love power.[/ul][b]Why the others are wrong:[/b][ul][*]Not selflessness.[/ul][b]Answer:[/b] Human beings love power"
+},
+{
+"fp": "144049ef83871896",
+"field": "question_text",
+"set": true,
+"new": "In Morountodun, the subplots are united by"
+},
+{
+"fp": "144049ef83871896",
+"field": "option_b",
+"set": true,
+"new": "audience participation"
+},
+{
+"fp": "144049ef83871896",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The heroine unites the subplots.[br][b]Why the answer is right:[/b][ul][*]Concern for the heroine.[/ul][b]Why the others are wrong:[/b][ul][*]Not lack of focus.[/ul][b]Answer:[/b] A common concern for the heroine"
+},
+{
+"fp": "2d8000fbc56c0462",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Director's interruptions keep it informal.[br][b]Why the answer is right:[/b][ul][*]Informal.[/ul][b]Why the others are wrong:[/b][ul][*]Not boring.[/ul][b]Answer:[/b] Informal"
+},
+{
+"fp": "37ae4945c1ce0056",
+"field": "option_d",
+"set": true,
+"new": "traditionality of the play"
+},
+{
+"fp": "37ae4945c1ce0056",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Verse marks impressive characters.[br][b]Why the answer is right:[/b][ul][*]Impressiveness of the character.[/ul][b]Why the others are wrong:[/b][ul][*]Not tradition.[/ul][b]Answer:[/b] Impressiveness of the character"
+},
+{
+"fp": "dadf092919e7c488",
+"field": "question_text",
+"set": true,
+"new": "In Niyi Osundare's 'They Too Are the Earth', the musical effect is achieved by"
+},
+{
+"fp": "dadf092919e7c488",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Osundare uses repetition.[br][b]Why the answer is right:[/b][ul][*]Repetition.[/ul][b]Why the others are wrong:[/b][ul][*]Not end rhyme.[/ul][b]Answer:[/b] Repetition"
+},
+{
+"fp": "e7a1dca7458ce16c",
+"field": "question_text",
+"set": true,
+"new": "The rhyme pattern in the last stanza of Okigbo's 'Hurrah for Thunder' makes it"
+},
+{
+"fp": "e7a1dca7458ce16c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The last stanza rhymes as a couplet.[br][b]Why the answer is right:[/b][ul][*]A couplet.[/ul][b]Why the others are wrong:[/b][ul][*]Not an octave.[/ul][b]Answer:[/b] A couplet"
+},
+{
+"fp": "9d03b998f219d16b",
+"field": "question_text",
+"set": true,
+"new": "In Keats' 'Ode on a Grecian Urn', the recurrent rhetorical questions suggest"
+},
+{
+"fp": "9d03b998f219d16b",
+"field": "option_c",
+"set": true,
+"new": "shock and surprise"
+},
+{
+"fp": "9d03b998f219d16b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Keats' questions show admiration.[br][b]Why the answer is right:[/b][ul][*]Admiration and amazement.[/ul][b]Why the others are wrong:[/b][ul][*]Not fear.[/ul][b]Answer:[/b] Admiration and amazement"
+},
+{
+"fp": "645d0366e12d40cc",
+"field": "question_text",
+"set": true,
+"new": "Tanure Ojaide's 'The Owl Wakes Us' portrays a society that is"
+},
+{
+"fp": "645d0366e12d40cc",
+"field": "option_b",
+"set": true,
+"new": "haunted by the owl"
+},
+{
+"fp": "645d0366e12d40cc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ojaide's society is unstable.[br][b]Why the answer is right:[/b][ul][*]Unstable.[/ul][b]Why the others are wrong:[/b][ul][*]Not peaceful.[/ul][b]Answer:[/b] Unstable"
+},
+{
+"fp": "8b25b9fe9e2bea8f",
+"field": "question_text",
+"set": true,
+"new": "The major theme of Thomas Gray's 'Elegy Written in a Country Churchyard' is that death renders life"
+},
+{
+"fp": "8b25b9fe9e2bea8f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gray shows death equalising all.[br][b]Why the answer is right:[/b][ul][*]Meaningless for all.[/ul][b]Why the others are wrong:[/b][ul][*]Not just the rich.[/ul][b]Answer:[/b] Meaningless for all"
+},
+{
+"fp": "b6cc981e3037e9e6",
+"field": "question_text",
+"set": true,
+"new": "In Rubadiri's 'Stanley Meets Mutesa', the hardship of the explorer's party is shown through"
+},
+{
+"fp": "b6cc981e3037e9e6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rubadiri uses visual and verbal images.[br][b]Why the answer is right:[/b][ul][*]Visual and verbal.[/ul][b]Why the others are wrong:[/b][ul][*]Not smell.[/ul][b]Answer:[/b] Visual and verbal images"
+},
+{
+"fp": "73f0da48c9b36473",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Night aids man's enemy.[br][b]Why the answer is right:[/b][ul][*]Aids the enemy.[/ul][b]Why the others are wrong:[/b][ul][*]Not hides.[/ul][b]Answer:[/b] Aids man's enemy"
+},
+{
+"fp": "cc72b95631fd02fd",
+"field": "question_text",
+"set": true,
+"new": "Lenrie Peters' 'She Came in Silken Drapes' reflects"
+},
+{
+"fp": "cc72b95631fd02fd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem shows the paradox of childbirth.[br][b]Why the answer is right:[/b][ul][*]Paradox of childbirth.[/ul][b]Why the others are wrong:[/b][ul][*]Not joy.[/ul][b]Answer:[/b] The paradox of childbirth"
+},
+{
+"fp": "430a679eb93b8bae",
+"field": "question_text",
+"set": true,
+"new": "The mood of the narrator in Mohan Singh's 'A Village Girl' is one of"
+},
+{
+"fp": "430a679eb93b8bae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The narrator admires the girl.[br][b]Why the answer is right:[/b][ul][*]Admiration.[/ul][b]Why the others are wrong:[/b][ul][*]Not hatred.[/ul][b]Answer:[/b] Admiration"
+},
+{
+"fp": "e379ac9ff5a112bf",
+"field": "question_text",
+"set": true,
+"new": "The dominant imagery in Kofi Awoonor's 'The Cathedral' is"
+},
+{
+"fp": "e379ac9ff5a112bf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The imagery is visual.[br][b]Why the answer is right:[/b][ul][*]Visual.[/ul][b]Why the others are wrong:[/b][ul][*]Not smell.[/ul][b]Answer:[/b] Visual"
+},
+{
+"fp": "fa74b56e728f1f8f",
+"field": "question_text",
+"set": true,
+"new": "'I said I had the tree. It wasn't true...' These lines from Robert Frost's 'Wild Grapes' are about"
+},
+{
+"fp": "fa74b56e728f1f8f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The lines show a child hanging from a tree.[br][b]Why the answer is right:[/b][ul][*]Suspension on a tree.[/ul][b]Why the others are wrong:[/b][ul][*]Not a climb.[/ul][b]Answer:[/b] The dramatic suspension of a child on a tree"
+},
+{
+"fp": "6a2e52012fa288d7",
+"field": "question_text",
+"set": true,
+"new": "Arthur Nortje's 'Nightfall' depicts"
+},
+{
+"fp": "6a2e52012fa288d7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nortje's 'Nightfall' depicts its horrors.[br][b]Why the answer is right:[/b][ul][*]Horrors of nightfall.[/ul][b]Why the others are wrong:[/b][ul][*]Not love.[/ul][b]Answer:[/b] The horrors of nightfall"
+},
+{
+"fp": "6172e5d6889c0031",
+"field": "question_text",
+"set": true,
+"new": "In Abubakar Gimba's Witnesses to Tears, Al-Amin's first doubts about his daughter's engagement to Lahab come from"
+},
+{
+"fp": "6172e5d6889c0031",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Al-Amin doubts Lahab's morals.[br][b]Why the answer is right:[/b][ul][*]Lahab's morality.[/ul][b]Why the others are wrong:[/b][ul][*]Not loneliness.[/ul][b]Answer:[/b] Lahab's doubtful morality"
+},
+{
+"fp": "bc2fc29999dcb3ab",
+"field": "question_text",
+"set": true,
+"new": "Abubakar Gimba's Witnesses to Tears is largely set in"
+},
+{
+"fp": "bc2fc29999dcb3ab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] It is set in Sabonville city.[br][b]Why the answer is right:[/b][ul][*]Sabonville city.[/ul][b]Why the others are wrong:[/b][ul][*]Not Futa Toro.[/ul][b]Answer:[/b] Sabonville city"
+},
+{
+"fp": "00f15b22e7113837",
+"field": "question_text",
+"set": true,
+"new": "In Witnesses to Tears, the witnesses to the tears are"
+},
+{
+"fp": "00f15b22e7113837",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lahab and Hussaina witness the tears.[br][b]Why the answer is right:[/b][ul][*]Lahab and Hussaina.[/ul][b]Why the others are wrong:[/b][ul][*]Not Saahir.[/ul][b]Answer:[/b] Lahab and Hussaina"
+},
+{
+"fp": "e19fbdf428f55425",
+"field": "question_text",
+"set": true,
+"new": "In S.I. Osammor's The Triumph of the Water Lily, the persona sees death as welcome provided one"
+},
+{
+"fp": "e19fbdf428f55425",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Death is welcome once destiny is fulfilled.[br][b]Why the answer is right:[/b][ul][*]Fulfilled destiny.[/ul][b]Why the others are wrong:[/b][ul][*]Not haunting.[/ul][b]Answer:[/b] Has fulfilled one's destiny on earth"
+},
+{
+"fp": "74b19351504e8181",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "74b19351504e8181",
+"field": "question_text",
+"set": true,
+"new": "A plot device that hints at the future through anticipation and recalls the past through memory is"
+},
+{
+"fp": "74b19351504e8181",
+"field": "option_a",
+"set": true,
+"new": "foreshadowing and flashback"
+},
+{
+"fp": "74b19351504e8181",
+"field": "option_b",
+"set": true,
+"new": "deus ex machina"
+},
+{
+"fp": "74b19351504e8181",
+"field": "option_c",
+"set": true,
+"new": "comic relief"
+},
+{
+"fp": "74b19351504e8181",
+"field": "option_d",
+"set": true,
+"new": "catharsis"
+},
+{
+"fp": "74b19351504e8181",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Foreshadowing looks ahead; flashback recalls the past.[br][b]Why the answer is right:[/b][ul][*]Foreshadowing and flashback.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not plot devices of time.[/ul][b]Answer:[/b] Foreshadowing and flashback"
+},
+{
+"fp": "db5187cbffa5ac38",
+"field": "question_text",
+"set": true,
+"new": "The general picture in Goldsmith's She Stoops to Conquer is that of"
+},
+{
+"fp": "db5187cbffa5ac38",
+"field": "option_b",
+"set": true,
+"new": "successfully arranged marriages"
+},
+{
+"fp": "db5187cbffa5ac38",
+"field": "option_d",
+"set": true,
+"new": "clearly focused personalities"
+},
+{
+"fp": "db5187cbffa5ac38",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The play shows chaotic values.[br][b]Why the answer is right:[/b][ul][*]Chaotic value systems.[/ul][b]Why the others are wrong:[/b][ul][*]Not focused people.[/ul][b]Answer:[/b] Chaotic value systems"
+},
+{
+"fp": "7dd4b8cd688f055c",
+"field": "question_text",
+"set": true,
+"new": "Characterisation in J.P. Clark's The Wives' Revolt is"
+},
+{
+"fp": "7dd4b8cd688f055c",
+"field": "option_b",
+"set": true,
+"new": "economical and effective"
+},
+{
+"fp": "7dd4b8cd688f055c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clark's characters are few but effective.[br][b]Why the answer is right:[/b][ul][*]Economical and effective.[/ul][b]Why the others are wrong:[/b][ul][*]Not elaborate.[/ul][b]Answer:[/b] Economical and effective"
+},
+{
+"fp": "164114a225c64b26",
+"field": "question_text",
+"set": true,
+"new": "In The Wives' Revolt, the scene where Idama pushes Koko to safety from Okoro happens in"
+},
+{
+"fp": "164114a225c64b26",
+"field": "option_a",
+"set": true,
+"new": "Iyara when Okoro discovers Koko's infidelity"
+},
+{
+"fp": "164114a225c64b26",
+"field": "option_b",
+"set": true,
+"new": "Erhuwaren when Koko suspects and accuses her husband"
+},
+{
+"fp": "164114a225c64b26",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Okoro suspects Koko at Erhuwaren.[br][b]Why the answer is right:[/b][ul][*]Okoro suspects infidelity.[/ul][b]Why the others are wrong:[/b][ul][*]Not at Iyara.[/ul][b]Answer:[/b] Erhuwaren when Okoro suspects Koko of infidelity"
+},
+{
+"fp": "0ced52d42457f4ee",
+"field": "question_text",
+"set": true,
+"new": "In The Wives' Revolt, the mutual exchange of abuse is reminiscent of"
+},
+{
+"fp": "0ced52d42457f4ee",
+"field": "option_a",
+"set": true,
+"new": "Ikaki"
+},
+{
+"fp": "0ced52d42457f4ee",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The abuse recalls Udje satire.[br][b]Why the answer is right:[/b][ul][*]Udje.[/ul][b]Why the others are wrong:[/b][ul][*]Not Ekpe.[/ul][b]Answer:[/b] Udje"
+},
+{
+"fp": "2a70e1f736f22c2d",
+"field": "question_text",
+"set": true,
+"new": "In The Wives' Revolt, the central idea is that gender equality is"
+},
+{
+"fp": "2a70e1f736f22c2d",
+"field": "option_a",
+"set": true,
+"new": "both undesirable and unattainable"
+},
+{
+"fp": "2a70e1f736f22c2d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gender equality is desirable but hard to reach.[br][b]Why the answer is right:[/b][ul][*]Desirable but unattainable.[/ul][b]Why the others are wrong:[/b][ul][*]Not obnoxious.[/ul][b]Answer:[/b] Desirable but unattainable"
+},
+{
+"fp": "eb9f98f4f5872c1a",
+"field": "question_text",
+"set": true,
+"new": "In The Wives' Revolt, the character addressed in '...Those with breasts have walked out...' is in"
+},
+{
+"fp": "eb9f98f4f5872c1a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The addressee is offstage towards the kitchen.[br][b]Why the answer is right:[/b][ul][*]Offstage, by the kitchen.[/ul][b]Why the others are wrong:[/b][ul][*]Not the yard.[/ul][b]Answer:[/b] The direction of the kitchen, offstage"
+},
+{
+"fp": "1ab0078e52a9abfc",
+"field": "question_text",
+"set": true,
+"new": "In The Wives' Revolt, the women settle at Iyara in order to"
+},
+{
+"fp": "1ab0078e52a9abfc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The women settle at Iyara to hurt their husbands.[br][b]Why the answer is right:[/b][ul][*]Hurt husbands.[/ul][b]Why the others are wrong:[/b][ul][*]Not peace.[/ul][b]Answer:[/b] Hurt their husbands"
+},
+{
+"fp": "da5420843aaa49dd",
+"field": "question_text",
+"set": true,
+"new": "The success of She Stoops to Conquer as a comedy relies on"
+},
+{
+"fp": "da5420843aaa49dd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dramatic irony drives the comedy.[br][b]Why the answer is right:[/b][ul][*]Dramatic irony.[/ul][b]Why the others are wrong:[/b][ul][*]Not stock characters.[/ul][b]Answer:[/b] Dramatic irony"
+},
+{
+"fp": "e099c4995cdbe7fb",
+"field": "question_text",
+"set": true,
+"new": "The events in Gimba's Witnesses to Tears span"
+},
+{
+"fp": "e099c4995cdbe7fb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The events span forty days.[br][b]Why the answer is right:[/b][ul][*]Forty days.[/ul][b]Why the others are wrong:[/b][ul][*]Not a week.[/ul][b]Answer:[/b] Forty days"
+},
+{
+"fp": "5f24541599fb0fd3",
+"field": "question_text",
+"set": true,
+"new": "The subject matter of Gimba's Witnesses to Tears is"
+},
+{
+"fp": "5f24541599fb0fd3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The novel is about materialism's evils.[br][b]Why the answer is right:[/b][ul][*]Evils of materialism.[/ul][b]Why the others are wrong:[/b][ul][*]Not child abuse.[/ul][b]Answer:[/b] The evils of materialism"
+},
+{
+"fp": "b3a088dc3a2389d0",
+"field": "question_text",
+"set": true,
+"new": "In Witnesses to Tears, the messenger's theft of three thousand naira and how it is presented can be seen as Gimba's"
+},
+{
+"fp": "b3a088dc3a2389d0",
+"field": "option_c",
+"set": true,
+"new": "condemnation of social injustice"
+},
+{
+"fp": "b3a088dc3a2389d0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The theft shows social injustice.[br][b]Why the answer is right:[/b][ul][*]Condemnation of injustice.[/ul][b]Why the others are wrong:[/b][ul][*]Not approval.[/ul][b]Answer:[/b] Condemnation of social injustice"
+},
+{
+"fp": "a5c04ffb94f9d0fc",
+"field": "question_text",
+"set": true,
+"new": "In Osammor's The Triumph of the Water Lily, the narrator's attitude to religion is"
+},
+{
+"fp": "a5c04ffb94f9d0fc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The narrator's attitude to religion is ambiguous.[br][b]Why the answer is right:[/b][ul][*]Ambiguous.[/ul][b]Why the others are wrong:[/b][ul][*]Not fanatical.[/ul][b]Answer:[/b] Ambiguous"
+},
+{
+"fp": "481c562a4849c2cb",
+"field": "question_text",
+"set": true,
+"new": "The plot of The Triumph of the Water Lily is"
+},
+{
+"fp": "481c562a4849c2cb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The plot is not in time order.[br][b]Why the answer is right:[/b][ul][*]Achronological.[/ul][b]Why the others are wrong:[/b][ul][*]Not linear.[/ul][b]Answer:[/b] Achronological"
+},
+{
+"fp": "b3ec44873eb22703",
+"field": "question_text",
+"set": true,
+"new": "The language of The Triumph of the Water Lily is generally"
+},
+{
+"fp": "b3ec44873eb22703",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The language is educative.[br][b]Why the answer is right:[/b][ul][*]Educative.[/ul][b]Why the others are wrong:[/b][ul][*]Not romantic.[/ul][b]Answer:[/b] Educative"
+},
+{
+"fp": "6882d7496259e283",
+"field": "option_d",
+"set": true,
+"new": "allow himself to have some fun"
+},
+{
+"fp": "6882d7496259e283",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] He throws grapes so he has time to eat.[br][b]Why the answer is right:[/b][ul][*]Time to eat.[/ul][b]Why the others are wrong:[/b][ul][*]Not fun.[/ul][b]Answer:[/b] Allow himself time-in-between to eat"
+},
+{
+"fp": "c7ac5e6524468f1b",
+"field": "question_text",
+"set": true,
+"new": "'On the sand hill her footprints gleam like a prisoner's chain.' These lines from Mohan Singh's 'A Village Girl' suggest the girl's"
+},
+{
+"fp": "c7ac5e6524468f1b",
+"field": "option_c",
+"set": true,
+"new": "difficulty in walking"
+},
+{
+"fp": "c7ac5e6524468f1b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The chain image shows difficult walking.[br][b]Why the answer is right:[/b][ul][*]Difficulty in walking.[/ul][b]Why the others are wrong:[/b][ul][*]Not firmness.[/ul][b]Answer:[/b] Difficulty in walking"
+},
+{
+"fp": "94d4f47eeec0804f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Two stanzas set up contrast.[br][b]Why the answer is right:[/b][ul][*]Contrast.[/ul][b]Why the others are wrong:[/b][ul][*]Not enjambment.[/ul][b]Answer:[/b] Contrast"
+},
+{
+"fp": "7a567d9267c732c6",
+"field": "question_text",
+"set": true,
+"new": "The subject matter of Kassam's 'Maji Maji' is"
+},
+{
+"fp": "7a567d9267c732c6",
+"field": "option_a",
+"set": true,
+"new": "socio-economic crises"
+},
+{
+"fp": "7a567d9267c732c6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kassam's poem is about colonialism.[br][b]Why the answer is right:[/b][ul][*]Colonialism.[/ul][b]Why the others are wrong:[/b][ul][*]Not politics alone.[/ul][b]Answer:[/b] Colonialism"
+},
+{
+"fp": "3038f5ff13f67bce",
+"field": "question_text",
+"set": true,
+"new": "The mood of the persona in Nortje's 'Nightfall' is one of"
+},
+{
+"fp": "3038f5ff13f67bce",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The mood is sad and hopeless.[br][b]Why the answer is right:[/b][ul][*]Sadness and hopelessness.[/ul][b]Why the others are wrong:[/b][ul][*]Not joy.[/ul][b]Answer:[/b] Sadness and hopelessness"
+},
+{
+"fp": "8dbd73775d6b2718",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amadioha is portrayed as jealous.[br][b]Why the answer is right:[/b][ul][*]Jealous.[/ul][b]Why the others are wrong:[/b][ul][*]Not merciless.[/ul][b]Answer:[/b] Jealous"
 }
 ]
