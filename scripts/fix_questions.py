@@ -37,6 +37,12 @@ Two kinds of correction:
   once with different options (and so a different answer); an entry with
   "ofp", a fingerprint of the options it was written for, is made only on
   the copies that have those options, so it never reaches the others.
+  An entry with "was", a fingerprint of the whole text of its field as it
+  was written for, is made only while the field is still exactly that text,
+  so it never overwrites a question or option that has changed since. An
+  entry with "format_only" only tidies how the text is written (LaTeX,
+  units, tables): an explanation or model answer it touches keeps its
+  source (the AI's stays marked as the AI's).
 
 Running it twice changes nothing the second time. Without --apply it only
 shows what it would change.
@@ -253,6 +259,8 @@ def fix_row(row, fixes_for=(), chemistry=False, rules=True):
             continue
         if f in (REPORT, PICTURE, FIGURE):
             continue
+        if fx.get('was') and fingerprint(new.get(f)) != fx['was']:
+            continue                      # the field has changed since the entry was written
         if fx.get('set'):
             new[f] = fx['new']            # a whole new text (the question is matched by its old wording)
             continue
@@ -380,9 +388,13 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None, figure_dir=None
             log('  #%d reports: marked %s' % (q.id, close))
         if not write:
             continue
-        if 'explanation' in diff:
+        # a fix that only tidies the writing leaves the text's source as it was
+        tidy_only = {f for f in ('explanation', 'answer_text')
+                     if any(fx['field'] == f and fx.get('format_only') for fx in mine)
+                     and not any(fx['field'] == f and not fx.get('format_only') for fx in mine)}
+        if 'explanation' in diff and 'explanation' not in tidy_only:
             q.explanation_source = 'staff'
-        if 'answer_text' in diff:
+        if 'answer_text' in diff and 'answer_text' not in tidy_only:
             q.answer_source = None          # a checked model answer, no longer the AI's
         if ANSWER in diff:
             q.ai_answer_check = q.ai_answer = q.ai_checked_at = None    # a new key: check it afresh

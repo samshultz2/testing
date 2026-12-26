@@ -92,7 +92,8 @@ def test_fix_file_is_valid():
             assert set(fx) <= {'fp', 'field', 'ofp', 'png'} and len(fx['fp']) == 16
             assert fq.figure_bytes(fx) and len(fx['png']) < 200_000, fx['fp']
             continue
-        assert set(fx) <= {'fp', 'field', 'old', 'new', 'exact', 'set', 'on', 'ofp'} and len(fx['fp']) == 16
+        assert set(fx) <= {'fp', 'field', 'old', 'new', 'exact', 'set', 'on', 'ofp', 'was', 'format_only'} and len(fx['fp']) == 16
+        assert 'was' not in fx or len(fx['was']) == 16
         assert 'ofp' not in fx or len(fx['ofp']) == 16
         assert fx['field'] in fq.FIELDS + (fq.ANSWER, fq.REPORT, fq.PICTURE)
         if fx['field'] == fq.PICTURE:
@@ -486,3 +487,29 @@ def test_text_fix_never_drops_a_picture():
     assert out['question_text'] == 'A ray at \\(30^{\\circ}\\)'
     assert '[img: /static/a.png]' in out['explanation'] and '\\(30^{\\circ}\\)' in out['explanation']
     assert '[img: /static/b.png]' in out['answer_text']
+
+
+def test_tidy_applies_only_to_the_text_it_was_written_for(app):
+    """A "was" entry changes a field only while it is still exactly the text
+    it was written for; a "format_only" one keeps an AI explanation the AI's."""
+    with app.app_context():
+        s = Subject(name='Physics ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        text = 'FQ A car moves at 20 ms-1 for 5 s %s' % uuid.uuid4().hex[:4]
+        why = 'Distance = speed x time = 20 ms^-1 x 5 s = 100 m.'
+        a = MockJAMBQuestion(subject_id=s.id, question_text=text, option_a='100 m', option_b='4 m',
+                             correct_option='A', explanation=why, explanation_source='ai', marks=1)
+        b = MockJAMBQuestion(subject_id=s.id, question_text=text, option_a='100 m', option_b='25 m',
+                             correct_option='A', explanation='Edited by a teacher since.', explanation_source='staff', marks=1)
+        db.session.add_all([a, b]); db.session.commit()
+        fp = fq.fingerprint(text)
+        new_why = 'Distance = speed × time = \\(20\\ \\mathrm{m\\ s^{-1}} \\times 5\\ \\mathrm{s} = 100\\ \\mathrm{m}\\).'
+        fixes = [{'fp': fp, 'field': 'explanation', 'set': True, 'format_only': True, 'was': fq.fingerprint(why), 'new': new_why},
+                 {'fp': fp, 'field': 'option_b', 'set': True, 'format_only': True, 'was': fq.fingerprint('4 m'),
+                  'new': '\\(4\\ \\mathrm{m}\\)'}]
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[s.id]) == 1
+        a, b = db.session.get(MockJAMBQuestion, a.id), db.session.get(MockJAMBQuestion, b.id)
+        assert a.explanation == new_why and a.explanation_source == 'ai' and a.option_b == '\\(4\\ \\mathrm{m}\\)'
+        assert b.explanation == 'Edited by a teacher since.' and b.option_b == '25 m'    # not the text it was for
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[s.id]) == 0
+        db.session.delete(a); db.session.delete(b); db.session.delete(s); db.session.commit()
