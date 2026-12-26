@@ -58934,5 +58934,2693 @@
 "field": "explanation",
 "set": true,
 "new": "[b]Key idea:[/b] Recall the Gandhi story in the novel.[br][b]Why the answer is right:[/b][ul][*]Gandhi was never a president; he led India's non-violent struggle for independence.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] No, he led India's struggle for independence"
+},
+{
+"fp": "e145eb1271530343",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] More people need more food, fibre and jobs.[br][b]Why the answer is right:[/b][ul][*]A rising population is the main reason agriculture must expand.[/ul][b]Why the others are wrong:[/b][ul][*]Rainfall, manpower and animal power are resources, not the pressure that calls for expansion.[/ul][b]Answer:[/b] Population"
+},
+{
+"fp": "053e616f16f927a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The rainforest zone is wet and humid, suiting root crops and maize.[br][b]Why the answer is right:[/b][ul][*]Maize, cocoyam and cassava are widely grown in the rainforest zone.[/ul][b]Why the others are wrong:[/b][ul][*]Millet, sorghum, dates and wheat are crops of the drier savanna and Sahel zones.[/ul][b]Answer:[/b] Maize, cocoyam and cassava"
+},
+{
+"fp": "770eeaa3d94143bf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gonads are the sex organs: testes in males and ovaries in females.[br][b]Why the answer is right:[/b][ul][*]They produce sperm and eggs, so they belong to reproduction.[/ul][b]Why the others are wrong:[/b][ul][*]Circulation, excretion and respiration use other organs (heart, kidneys, lungs).[/ul][b]Answer:[/b] Reproduction"
+},
+{
+"fp": "0db81ef1899fe7cc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Crops grow well when they get enough water and nutrients.[br][b]Why the answer is right:[/b][ul][*]Irrigation supplies water and fertilizer supplies nutrients.[/ul][b]Why the others are wrong:[/b][ul][*]Tractors, cash, work bulls, cutlasses and sacks help the farmer work, but do not feed the crop directly.[/ul][b]Answer:[/b] Irrigation and fertilizer"
+},
+{
+"fp": "a6b9ffd06c2c5353",
+"field": "question_text",
+"set": true,
+"new": "When a farmer engages in both plant and animal husbandry, he is practising"
+},
+{
+"fp": "a6b9ffd06c2c5353",
+"field": "option_a",
+"set": true,
+"new": "ley farming"
+},
+{
+"fp": "a6b9ffd06c2c5353",
+"field": "option_b",
+"set": true,
+"new": "mixed farming"
+},
+{
+"fp": "a6b9ffd06c2c5353",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mixed farming means keeping animals and growing crops on the same farm.[br][b]Why the answer is right:[/b][ul][*]A farmer who practises both plant and animal husbandry is practising mixed farming.[/ul][b]Why the others are wrong:[/b][ul][*]Ley farming alternates crops with grass.[*]Mixed cropping and crop rotation involve crops only.[/ul][b]Answer:[/b] Mixed farming"
+},
+{
+"fp": "e7f21ef5141ad5db",
+"field": "question_text",
+"set": true,
+"new": "The classification of soils into sand, loam and clay is largely determined by the percentage of"
+},
+{
+"fp": "e7f21ef5141ad5db",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soil texture classes come from the proportions of sand, silt and clay particles.[br][b]Why the answer is right:[/b][ul][*]These particles are mineral matter, so the classes depend on the percentage of mineral matter.[/ul][b]Why the others are wrong:[/b][ul][*]Organic matter, water and air change a soil's condition, not its texture class.[/ul][b]Answer:[/b] Mineral matter"
+},
+{
+"fp": "f1de023cd7f014a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Igneous rocks form when molten magma cools.[br][b]Why the answer is right:[/b][ul][*]Basalt forms from cooled lava, so it is igneous.[/ul][b]Why the others are wrong:[/b][ul][*]Marble and slate are metamorphic rocks; dolomite is sedimentary.[/ul][b]Answer:[/b] Basalt"
+},
+{
+"fp": "a38b0d7fd70207ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Running water carries away the most soil in the tropics.[br][b]Why the answer is right:[/b][ul][*]Run-off water is the most devastating agent of erosion.[/ul][b]Why the others are wrong:[/b][ul][*]Wind erodes mainly in dry areas; slope only speeds up run-off; rodents move little soil.[/ul][b]Answer:[/b] Run-off water"
+},
+{
+"fp": "75a7211bff57f220",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Growing crops on the same land year after year removes nutrients without rest.[br][b]Why the answer is right:[/b][ul][*]Continuous cropping depletes soil fertility.[/ul][b]Why the others are wrong:[/b][ul][*]Cover crops, crop rotation and manual weeding help to keep the soil fertile.[/ul][b]Answer:[/b] Continuous cropping"
+},
+{
+"fp": "127ce908ec4055e3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maize needs a loose seedbed but not deep, repeated tillage.[br][b]Why the answer is right:[/b][ul][*]Minimum tillage suits maize: it prepares the seedbed while protecting the soil.[/ul][b]Why the others are wrong:[/b][ul][*]Zero tillage leaves the soil too firm; maximum tillage encourages erosion; contour ridges are a conservation method.[/ul][b]Answer:[/b] Minimum tillage"
+},
+{
+"fp": "afce62c67f561599",
+"field": "question_text",
+"set": true,
+"new": "Self-pollination takes place when pollen grains are transferred from the"
+},
+{
+"fp": "afce62c67f561599",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Self-pollination happens within one plant.[br][b]Why the answer is right:[/b][ul][*]Pollen grains move from the anther to the stigma of the same plant.[/ul][b]Why the others are wrong:[/b][ul][*]Moving to another plant is cross-pollination; pollen never moves from stigma to anther.[/ul][b]Answer:[/b] Anther to the stigma of same plant"
+},
+{
+"fp": "bc9bc25a89e08f99",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Vegetative propagation uses non-reproductive organs.[br][b]Why the answer is right:[/b][ul][*]Stems, roots and leaves are used, for example cassava stems, sweet potato vines and bryophyllum leaves.[/ul][b]Why the others are wrong:[/b][ul][*]Fruits and flowers are reproductive parts that give seeds.[/ul][b]Answer:[/b] Stem, root and leaf"
+},
+{
+"fp": "168212e7f0fc337f",
+"field": "question_text",
+"set": true,
+"new": "The most suitable planting method for a mechanised farm under monocropping is"
+},
+{
+"fp": "168212e7f0fc337f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A sole crop on a mechanised farm is sown in straight rows by machine.[br][b]Why the answer is right:[/b][ul][*]Drilling (sowing in rows) suits mechanised monocropping.[/ul][b]Why the others are wrong:[/b][ul][*]Band placement, top dressing and side dressing are ways of applying fertilizer, not planting patterns.[/ul][b]Answer:[/b] Drilling"
+},
+{
+"fp": "5e93d69d4c80377d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fibre crops like jute and kenaf need a well-drained soil that still holds moisture.[br][b]Why the answer is right:[/b][ul][*]Sandy loam suits jute and kenaf.[/ul][b]Why the others are wrong:[/b][ul][*]Clay and clay loam drain poorly; humus is organic matter, not a soil type.[/ul][b]Answer:[/b] Sandy loam"
+},
+{
+"fp": "13809ea8f46ac407",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fresh green forage cut and carried to animals is called soilage (green chop).[br][b]Why the answer is right:[/b][ul][*]Chopped green forage fed directly to livestock is soilage.[/ul][b]Why the others are wrong:[/b][ul][*]Hay is dried forage, silage is fermented forage, and fodder is a general word for feed.[/ul][b]Answer:[/b] Soilage"
+},
+{
+"fp": "1186162a8939aacb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Floriculture comes from 'flora' (flowers).[br][b]Why the answer is right:[/b][ul][*]Floriculture is the growing of flowers and ornamental plants.[/ul][b]Why the others are wrong:[/b][ul][*]Fossils, weeds and insects are studied in other fields.[/ul][b]Answer:[/b] Flowers"
+},
+{
+"fp": "aa40a91c37fee85a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Weeds cover and bind the soil.[br][b]Why the answer is right:[/b][ul][*]Their roots and cover help to check erosion.[/ul][b]Why the others are wrong:[/b][ul][*]Weeds harbour pests and diseases rather than controlling them, and animals graze them.[/ul][b]Answer:[/b] Check erosion"
+},
+{
+"fp": "6f154538e278dbf1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cassava mosaic virus is spread by an insect vector.[br][b]Why the answer is right:[/b][ul][*]The whitefly, Bemisia, transmits cassava mosaic disease.[/ul][b]Why the others are wrong:[/b][ul][*]Heteroligus is the yam beetle, Maruca the cowpea pod borer, and Sesamia the maize stem borer.[/ul][b]Answer:[/b] Bemisia nigerensis"
+},
+{
+"fp": "204911e1db042de3",
+"field": "option_b",
+"set": true,
+"new": "weevils"
+},
+{
+"fp": "204911e1db042de3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Leaf miner larvae tunnel inside the leaves and destroy the foliage.[br][b]Why the answer is right:[/b][ul][*]Leaf miners are the sweet potato pest that destroys foliage.[/ul][b]Why the others are wrong:[/b][ul][*]Sweet potato weevils mainly damage the tubers; mealy bugs and aphids suck sap.[/ul][b]Answer:[/b] Leaf miners"
+},
+{
+"fp": "fa7b3e3bccbde6a9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a forest, fallen leaves and dead matter rot and return nutrients to the soil.[br][b]Why the answer is right:[/b][ul][*]Nutrient recycling sustains the fertility of forest soils.[/ul][b]Why the others are wrong:[/b][ul][*]Shade and protection from raindrops reduce erosion, but do not add nutrients; rodents play little part.[/ul][b]Answer:[/b] Nutrient recycling"
+},
+{
+"fp": "969c9633b389c521",
+"field": "question_text",
+"set": true,
+"new": "The Mendelian law of segregation shows that the character hidden in the F₁ reappears in the F₂ generation in the ratio (recessive : dominant)"
+},
+{
+"fp": "969c9633b389c521",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In a monohybrid cross the F₂ ratio is 3 dominant : 1 recessive.[br][b]Why the answer is right:[/b][ul][*]The character hidden in F₁ (recessive) reappears in 1 out of 4 F₂ offspring: a ratio of 1 : 3.[/ul][b]Why the others are wrong:[/b][ul][*]1 : 2, 2 : 2 and 3 : 2 are not Mendelian ratios for this cross.[/ul][b]Answer:[/b] 1 : 3"
+},
+{
+"fp": "e6ec7a69b41c604a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Yankasa is the most widespread Nigerian sheep breed.[br][b]Why the answer is right:[/b][ul][*]Yankasa is found throughout Nigeria.[/ul][b]Why the others are wrong:[/b][ul][*]Uda and Balami are mostly northern breeds; West African Dwarf sheep are mainly in the south.[/ul][b]Answer:[/b] Yankasa"
+},
+{
+"fp": "cf234d179fdb5221",
+"field": "option_c",
+"set": true,
+"new": "yearling"
+},
+{
+"fp": "cf234d179fdb5221",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A heifer is a young female cattle that has not yet calved.[br][b]Why the answer is right:[/b][ul][*]A female cattle that has not had a calf is a heifer.[/ul][b]Why the others are wrong:[/b][ul][*]A stag is a male castrated late.[*]Vealers are calves raised for veal.[*]A yearling is any animal about one year old.[/ul][b]Answer:[/b] Heifer"
+},
+{
+"fp": "416971b7551557eb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Monogastric animals have a single, simple stomach.[br][b]Why the answer is right:[/b][ul][*]The pig has one simple stomach.[/ul][b]Why the others are wrong:[/b][ul][*]Goats, cows and sheep are ruminants with four-chambered stomachs.[/ul][b]Answer:[/b] Pig"
+},
+{
+"fp": "2dc4dc74c58b9643",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Each farm animal has its own word for mating.[br][b]Why the answer is right:[/b][ul][*]Mating in poultry is called treading.[/ul][b]Why the others are wrong:[/b][ul][*]Servicing is used for cattle, kidding is giving birth in goats, and tupping is mating in sheep.[/ul][b]Answer:[/b] Treading"
+},
+{
+"fp": "c0ab4caf175633d3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A female on heat shows behaviour and body signs of readiness to mate.[br][b]Why the answer is right:[/b][ul][*]A mucus discharge from the swollen vulva is a sign of heat.[/ul][b]Why the others are wrong:[/b][ul][*]Salivation, difficult breathing and frequent urination are not normal heat signs.[/ul][b]Answer:[/b] Secretions from the vulva"
+},
+{
+"fp": "1464bb500736ae60",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Eggs need moderate humidity during incubation.[br][b]Why the answer is right:[/b][ul][*]Relative humidity in an incubator is kept at about 40% – 60% (raised near hatching).[/ul][b]Why the others are wrong:[/b][ul][*]Too low dries the eggs; too high drowns the chicks.[/ul][b]Answer:[/b] 40% - 60%"
+},
+{
+"fp": "a51df11e27e27128",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Influenza diseases are caused by viruses.[br][b]Why the answer is right:[/b][ul][*]Avian influenza (bird flu) is caused by a virus.[/ul][b]Why the others are wrong:[/b][ul][*]Bacteria, fungi and protozoa cause other poultry diseases.[/ul][b]Answer:[/b] Virus"
+},
+{
+"fp": "e522bc2a66be272e",
+"field": "option_b",
+"set": true,
+"new": "inoculation"
+},
+{
+"fp": "e522bc2a66be272e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Inoculating a pond means introducing living organisms into it.[br][b]Why the answer is right:[/b][ul][*]Introducing suitable plankton species into a pond is inoculation.[/ul][b]Why the others are wrong:[/b][ul][*]Fertilization adds nutrients, stocking adds fish, and liming corrects acidity.[/ul][b]Answer:[/b] Inoculation"
+},
+{
+"fp": "d6877634a04e066e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A pedigree is a record of an animal's ancestors.[br][b]Why the answer is right:[/b][ul][*]Selection based on the performance of ancestors is pedigree selection.[/ul][b]Why the others are wrong:[/b][ul][*]Progeny selection uses offspring; family selection uses relatives; line selection uses a line of descent.[/ul][b]Answer:[/b] Pedigree selection"
+},
+{
+"fp": "c6bff66ebd34f62d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Crops cannot be grown without land.[br][b]Why the answer is right:[/b][ul][*]Land is the most important factor of production in crop farming.[/ul][b]Why the others are wrong:[/b][ul][*]Labour, capital and management are needed, but all depend on having land.[/ul][b]Answer:[/b] Land"
+},
+{
+"fp": "16bdc3fa140e9ba9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Demand is elastic when quantity demanded responds strongly to price.[br][b]Why the answer is right:[/b][ul][*]A change in price brings about a greater change in quantity demanded.[/ul][b]Why the others are wrong:[/b][ul][*]Little or no change is inelastic demand; an equal change is unitary elasticity.[/ul][b]Answer:[/b] Brings about greater change in quantity of goods demanded"
+},
+{
+"fp": "704133f32df4b683",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Labour is measured by the work put in.[br][b]Why the answer is right:[/b][ul][*]Farm labour is measured in man-hours or man-days.[/ul][b]Why the others are wrong:[/b][ul][*]Wages, education and type of work describe labour but do not measure its amount.[/ul][b]Answer:[/b] Hours or days of work by labour"
+},
+{
+"fp": "5164f4ea89091e19",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A payroll record lists workers and their pay.[br][b]Why the answer is right:[/b][ul][*]It contains details such as the date of employment.[/ul][b]Why the others are wrong:[/b][ul][*]Equity, income generated and total credit belong to financial records.[/ul][b]Answer:[/b] Date of employment"
+},
+{
+"fp": "a40c8414434f214c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hoarding means keeping goods off the market.[br][b]Why the answer is right:[/b][ul][*]Retailers create artificial scarcity by hoarding.[/ul][b]Why the others are wrong:[/b][ul][*]Price hiking is a result of scarcity; under-producing and processing are done by producers.[/ul][b]Answer:[/b] Hoarding"
+},
+{
+"fp": "3f9cc516f227445c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A theodolite measures angles.[br][b]Why the answer is right:[/b][ul][*]The theodolite measures horizontal and vertical angles.[/ul][b]Why the others are wrong:[/b][ul][*]Gunter's chain measures length, the prismatic compass measures bearings, and ranging poles mark points.[/ul][b]Answer:[/b] Theodolite"
+},
+{
+"fp": "6f4eec43917765ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Some checks are done every day before starting the tractor.[br][b]Why the answer is right:[/b][ul][*]Checking the engine oil level is a daily routine.[/ul][b]Why the others are wrong:[/b][ul][*]Draining gearbox oil, cleaning the air filter and replacing the fuel filter are periodic jobs.[/ul][b]Answer:[/b] Checking of the oil level in the engine"
+},
+{
+"fp": "78b8e0ca523158c6",
+"field": "question_text",
+"set": true,
+"new": "The type of energy obtained from the sun is"
+},
+{
+"fp": "78b8e0ca523158c6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Energy from the sun is solar energy.[br][b]Why the answer is right:[/b][ul][*]The sun supplies solar energy.[/ul][b]Why the others are wrong:[/b][ul][*]Hydro energy comes from water and wind energy from moving air; thermal energy is heat from any source.[/ul][b]Answer:[/b] Solar energy"
+},
+{
+"fp": "d16cd06b63e42583",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Biotechnology multiplies plants in the laboratory.[br][b]Why the answer is right:[/b][ul][*]Propagation in biotechnology is mainly by cell (tissue) culture.[/ul][b]Why the others are wrong:[/b][ul][*]Grafting and aerial layering are traditional methods; binary fission is how bacteria divide.[/ul][b]Answer:[/b] Cell culture"
+},
+{
+"fp": "06dc9d86ae46423f",
+"field": "option_c",
+"set": true,
+"new": "a digital microcomputer"
+},
+{
+"fp": "06dc9d86ae46423f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Desktop computers are digital microcomputers.[br][b]Why the answer is right:[/b][ul][*]A desktop used for data management in agribusiness is a digital microcomputer.[/ul][b]Why the others are wrong:[/b][ul][*]Analog, super and mainframe computers are not desktop machines.[/ul][b]Answer:[/b] A digital microcomputer"
+},
+{
+"fp": "c2cb99d3990c53ac",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A hypothesis is a testable prediction.[br][b]Why the answer is right:[/b][ul][*]It is a predictive statement relating the experimental variables.[/ul][b]Why the others are wrong:[/b][ul][*]A generally accepted postulate is a theory; the others describe results, not predictions.[/ul][b]Answer:[/b] Predictive statement relating to experimental variables"
+},
+{
+"fp": "fd71323fb67438d8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Grafting joins a scion to a rootstock.[br][b]Why the answer is right:[/b][ul][*]Grafting is the joining of two parts from related plants so they grow as one.[/ul][b]Why the others are wrong:[/b][ul][*]Fusion of gametes is sexual reproduction; rooting stems is cutting; transferring a bud is budding.[/ul][b]Answer:[/b] The joining of two parts from related crops"
+},
+{
+"fp": "a22761567282d703",
+"field": "question_text",
+"set": true,
+"new": "If the recommended spacing for a tree crop is 2.5 m by 4.0 m, determine the number of seedlings required to plant a 2-hectare farmland."
+},
+{
+"fp": "a22761567282d703",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Plant population):[/b] \\(N = \\frac{\\text{area of land}}{\\text{area per plant}}\\)[br][b]Where:[/b][ul][*]\\(N\\) = number of seedlings[/ul][b]Given:[/b][ul][*]\\(\\text{spacing} = 2.5\\ \\text{m} \\times 4.0\\ \\text{m}\\)[*]\\(\\text{land} = 2\\ \\text{ha}\\)[/ul][b]Find:[/b] \\(N\\)[br][b]Solution:[/b][br]Change the area to square metres: 1 hectare = 10 000 m².[br]\\(\\text{area} = 2 \\times 10\\,000 = 20\\,000\\ \\text{m}^2\\)[br]\\(\\text{area per plant} = 2.5 \\times 4.0 = 10\\ \\text{m}^2\\)[br]Substitute the given values:[br]\\(N = \\frac{20\\,000}{10} = 2000\\)[br][b]Answer:[/b] 2,000"
+},
+{
+"fp": "d089477dd4233a6c",
+"field": "option_a",
+"set": true,
+"new": "roguing"
+},
+{
+"fp": "d089477dd4233a6c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Regulatory control uses laws.[br][b]Why the answer is right:[/b][ul][*]Quarantine is a legal control that stops diseased plants from entering an area.[/ul][b]Why the others are wrong:[/b][ul][*]Roguing, crop rotation and tillage are cultural methods.[/ul][b]Answer:[/b] Quarantine"
+},
+{
+"fp": "6046512d3a6993ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soil organisms thrive in soils with good texture, structure and organic matter.[br][b]Why the answer is right:[/b][ul][*]The false statement is that such soils cannot harbour microbes.[/ul][b]Why the others are wrong:[/b][ul][*]pH, organic matter and temperature do affect soil organisms.[/ul][b]Answer:[/b] Soil with good texture and structure cannot harbour soil microbes"
+},
+{
+"fp": "5de7b1112afe0955",
+"field": "question_text",
+"set": true,
+"new": "The feed consumed and weight gained by four farm animals P, Q, R and S are: P 50 kg feed, 20 kg gain; Q 90 kg feed, 30 kg gain; R 100 kg feed, 25 kg gain; S 150 kg feed, 30 kg gain. Which is the most efficient feed converter?"
+},
+{
+"fp": "5de7b1112afe0955",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Feed conversion ratio):[/b] \\(\\text{FCR} = \\frac{\\text{feed consumed}}{\\text{weight gained}}\\)[br][b]Find:[/b] \\(\\text{FCR}\\)[br][b]Solution:[/b][br]Substitute the given values for each animal:[br]\\(P = \\frac{50}{20} = 2.5\\)[br]\\(Q = \\frac{90}{30} = 3.0\\)[br]\\(R = \\frac{100}{25} = 4.0\\)[br]\\(S = \\frac{150}{30} = 5.0\\)[br]The lowest ratio needs the least feed for each kilogram gained, so P is the most efficient.[br][b]Answer:[/b] P[br][b]Watch out:[/b] The biggest weight gain is not the test: compare feed per kilogram gained."
+},
+{
+"fp": "cba8fbed23b3ba66",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Newborn piglets lose body heat quickly.[br][b]Why the answer is right:[/b][ul][*]Warmth prevents chilling of the young piglets.[/ul][b]Why the others are wrong:[/b][ul][*]Warmth does not grow hair, make piglets suckle, or prevent anaemia (iron does).[/ul][b]Answer:[/b] Prevent chilling of the young"
+},
+{
+"fp": "19bc63e74e9579b6",
+"field": "option_d",
+"set": true,
+"new": "II, III and IV only"
+},
+{
+"fp": "19bc63e74e9579b6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Agricultural development modernises farming.[br][b]Why the answer is right:[/b][ul][*]It increases processing, food production and productivity (I, II and III).[/ul][b]Why the others are wrong:[/b][ul][*]It reduces, not increases, the labour force needed on farms (IV).[/ul][b]Answer:[/b] I, II and III only"
+},
+{
+"fp": "e086c4d39207e0ca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Banks want security they can sell if a loan is not repaid.[br][b]Why the answer is right:[/b][ul][*]Communal land belongs to the community, so a farmer cannot use it as security.[/ul][b]Why the others are wrong:[/b][ul][*]Small holdings, poverty and illiteracy matter, but the main barrier is the lack of collateral.[/ul][b]Answer:[/b] Land holdings cannot be used as security"
+},
+{
+"fp": "2ace244e78a68952",
+"field": "option_b",
+"set": true,
+"new": "suckers"
+},
+{
+"fp": "2ace244e78a68952",
+"field": "option_c",
+"set": true,
+"new": "slips"
+},
+{
+"fp": "2ace244e78a68952",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pineapple is grown from vegetative parts.[br][b]Why the answer is right:[/b][ul][*]Suckers are the most widely used planting material for pineapple.[/ul][b]Why the others are wrong:[/b][ul][*]Pineapple seeds are rarely viable; slips and crowns are also used, but less widely; it is not grown from cuttings.[/ul][b]Answer:[/b] Suckers"
+},
+{
+"fp": "cc670b4e84c00e84",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Land preparation goes from rough to fine.[br][b]Why the answer is right:[/b][ul][*]Plough first, then harrow, then ridge.[/ul][b]Why the others are wrong:[/b][ul][*]Ridging or harrowing before ploughing would be undone by the plough.[/ul][b]Answer:[/b] Plough, harrow and ridger"
+},
+{
+"fp": "66bb31dc72c156f5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Food must be taken in, broken down, absorbed, then used.[br][b]Why the answer is right:[/b][ul][*]The order is ingestion, digestion, absorption, assimilation.[/ul][b]Why the others are wrong:[/b][ul][*]The other orders put a step before the one it depends on.[/ul][b]Answer:[/b] Ingestion-digestion-absorption-assimilation"
+},
+{
+"fp": "8eb19d3e53acbae1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A person can do only a little work at a time.[br][b]Why the answer is right:[/b][ul][*]Human power has a low output.[/ul][b]Why the others are wrong:[/b][ul][*]Controlling other sources, causing little damage and being easily available are advantages.[/ul][b]Answer:[/b] Has low output"
+},
+{
+"fp": "4ea0e0892815fce5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Deforestation is caused by clearing forests for people's needs.[br][b]Why the answer is right:[/b][ul][*]Expansion of farmland, population growth and urban growth (I, II and IV) cause deforestation.[/ul][b]Why the others are wrong:[/b][ul][*]Game reserves conserve forests, so III is not a cause.[/ul][b]Answer:[/b] I, II and IV only"
+},
+{
+"fp": "59e19650643794e7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Water is held in the pore spaces between soil particles.[br][b]Why the answer is right:[/b][ul][*]Texture and structure (I and IV) decide the pore spaces, so they determine water-holding capacity.[/ul][b]Why the others are wrong:[/b][ul][*]pH and colour do not decide how much water the soil holds.[/ul][b]Answer:[/b] I and IV only"
+},
+{
+"fp": "e7ef1012ce2a3111",
+"field": "option_d",
+"set": true,
+"new": "I, II, III and IV"
+},
+{
+"fp": "e7ef1012ce2a3111",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Brooding is the first few weeks of a chick's life.[br][b]Why the answer is right:[/b][ul][*]Yolk sac infection, coccidiosis and pullorum (I, II and IV) are brooding diseases.[/ul][b]Why the others are wrong:[/b][ul][*]Fowl pox affects older birds.[/ul][b]Answer:[/b] I, II and IV only"
+},
+{
+"fp": "823c37155d087e04",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fire burns the plant remains on the soil surface.[br][b]Why the answer is right:[/b][ul][*]Bush burning destroys soil organic matter.[/ul][b]Why the others are wrong:[/b][ul][*]Destroying weed seeds and adding potash are seen as gains; 'sterilizing the soil' is not the main harm.[/ul][b]Answer:[/b] Destroys soil organic matter"
+},
+{
+"fp": "59bb47bc40508cbc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Government helps agriculture through policies and programmes for all farmers.[br][b]Why the answer is right:[/b][ul][*]Training farmers' children specially is not one of the usual means.[/ul][b]Why the others are wrong:[/b][ul][*]Subsidies, development programmes and farm settlements are government means.[/ul][b]Answer:[/b] Training of farmer's children"
+},
+{
+"fp": "9d58d0234ea859d5",
+"field": "option_d",
+"set": true,
+"new": "weaning age"
+},
+{
+"fp": "9d58d0234ea859d5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sexual maturity depends on an animal's genes and growth.[br][b]Why the answer is right:[/b][ul][*]Weaning age does not influence sexual maturity.[/ul][b]Why the others are wrong:[/b][ul][*]Breed, sex and nutrition do influence it.[/ul][b]Answer:[/b] Weaning age"
+},
+{
+"fp": "37d40fdec4aab0f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cattle distribution depends on feed, water and disease.[br][b]Why the answer is right:[/b][ul][*]Light does not influence where cattle are found.[/ul][b]Why the others are wrong:[/b][ul][*]Pasture, diseases (such as trypanosomiasis) and rainfall do.[/ul][b]Answer:[/b] Light"
+},
+{
+"fp": "b98a109d0fcb5d06",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dry, sunny weather at harvest keeps cotton bolls dry.[br][b]Why the answer is right:[/b][ul][*]Sunshine ensures bolls that are not mouldy.[/ul][b]Why the others are wrong:[/b][ul][*]Boll size is set earlier; bolls should open at harvest; brightness is not the aim.[/ul][b]Answer:[/b] Not mouldy"
+},
+{
+"fp": "d9540a3a258cd409",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Agriculture provides food, jobs, foreign exchange and raw materials.[br][b]Why the answer is right:[/b][ul][*]It does not supply armament for defence.[/ul][b]Why the others are wrong:[/b][ul][*]Job creation, foreign exchange and raw materials are contributions of agriculture.[/ul][b]Answer:[/b] Supply of armament for territorial defence"
+},
+{
+"fp": "5cf25cbbf8b6d6e3",
+"field": "option_c",
+"set": true,
+"new": "Poults"
+},
+{
+"fp": "5cf25cbbf8b6d6e3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Young rabbits are called kits or bunnies.[br][b]Why the answer is right:[/b][ul][*]Newborn rabbits are bunnies (kits).[/ul][b]Why the others are wrong:[/b][ul][*]Kids are young goats, poults young turkeys, and lambs young sheep.[/ul][b]Answer:[/b] Bunnies"
+},
+{
+"fp": "3300ffc9ca90bda4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Grasses have fibrous roots.[br][b]Why the answer is right:[/b][ul][*]Sugarcane is a grass with a fibrous root system.[/ul][b]Why the others are wrong:[/b][ul][*]Cotton, coffee and cowpea are dicots with tap roots.[/ul][b]Answer:[/b] Sugarcane"
+},
+{
+"fp": "2b370d08b9b09abb",
+"field": "option_a",
+"set": true,
+"new": "stem borer"
+},
+{
+"fp": "2b370d08b9b09abb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cocoa swollen shoot virus is spread by mealybugs.[br][b]Why the answer is right:[/b][ul][*]Mealybugs transmit swollen shoot disease.[/ul][b]Why the others are wrong:[/b][ul][*]Stem borers, whiteflies and scale insects are not its vectors.[/ul][b]Answer:[/b] Mealybug"
+},
+{
+"fp": "0d88343fc18b4698",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] At field capacity, gravitational water has drained away.[br][b]Why the answer is right:[/b][ul][*]Capillary water remains and is available to roots.[/ul][b]Why the others are wrong:[/b][ul][*]Hygroscopic water is held too tightly; gravitational and superfluous water drain away.[/ul][b]Answer:[/b] Capillary water"
+},
+{
+"fp": "1a73577783b585a2",
+"field": "question_text",
+"set": true,
+"new": "The weight of a sheep increased from 25 kg to 45 kg in two months. If the total feed consumed during the period was 60 kg, determine the feed conversion ratio."
+},
+{
+"fp": "1a73577783b585a2",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Feed conversion ratio):[/b] \\(\\text{FCR} = \\frac{\\text{feed consumed}}{\\text{weight gained}}\\)[br][b]Given:[/b][ul][*]\\(\\text{feed} = 60\\ \\text{kg}\\)[*]\\(\\text{initial weight} = 25\\ \\text{kg}\\)[*]\\(\\text{final weight} = 45\\ \\text{kg}\\)[/ul][b]Find:[/b] \\(\\text{FCR}\\)[br][b]Solution:[/b][br]\\(\\text{weight gained} = 45 - 25 = 20\\ \\text{kg}\\)[br]Substitute the given values:[br]\\(\\text{FCR} = \\frac{60}{20} = 3\\)[br]\\(\\text{FCR} = 3 : 1\\)[br][b]Answer:[/b] 3 : 1[br][b]Watch out:[/b] Use the weight gained (20 kg), not the final weight."
+},
+{
+"fp": "1201b377e2d17f33",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Micronutrients are needed by plants in trace amounts.[br][b]Why the answer is right:[/b][ul][*]They are required in very small quantities.[/ul][b]Why the others are wrong:[/b][ul][*]Root nodules, microbial fixation and pest tolerance are not what defines them.[/ul][b]Answer:[/b] Are required by plants in very small quantities"
+},
+{
+"fp": "1460623a12c08e51",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nitrogen is mobile: plants move it from old to new leaves.[br][b]Why the answer is right:[/b][ul][*]Yellowing of the lower (older) leaves of maize shows nitrogen deficiency.[/ul][b]Why the others are wrong:[/b][ul][*]Potassium shows as leaf-edge scorch, phosphorus as purpling, and zinc as white stripes on young leaves.[/ul][b]Answer:[/b] Nitrogen"
+},
+{
+"fp": "eff0568d3e4e9fae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Legumes fix nitrogen through root nodules.[br][b]Why the answer is right:[/b][ul][*]Axonopus (carpet grass) is a grass, so it does not enrich the soil with nitrates.[/ul][b]Why the others are wrong:[/b][ul][*]Calopogonium, Pueraria and Centrosema are legumes.[/ul][b]Answer:[/b] Axonopus"
+},
+{
+"fp": "9160fcb2b10ba86e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Direction is found with a compass.[br][b]Why the answer is right:[/b][ul][*]The magnetic compass gives the direction (bearing) of a base line.[/ul][b]Why the others are wrong:[/b][ul][*]The Abney level measures slope, ranging poles mark lines, and the plumb bob finds the vertical.[/ul][b]Answer:[/b] Magnetic compass"
+},
+{
+"fp": "95926bfacfc2da58",
+"field": "option_d",
+"set": true,
+"new": "corms"
+},
+{
+"fp": "95926bfacfc2da58",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ginger is an underground stem.[br][b]Why the answer is right:[/b][ul][*]Ginger is propagated by rhizomes.[/ul][b]Why the others are wrong:[/b][ul][*]Ginger does not produce seeds for planting, and it has no bulbs or corms.[/ul][b]Answer:[/b] Rhizome"
+},
+{
+"fp": "3d93e5025b76fa54",
+"field": "option_d",
+"set": true,
+"new": "prevent rotting of fruits"
+},
+{
+"fp": "3d93e5025b76fa54",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Staking keeps the plant upright.[br][b]Why the answer is right:[/b][ul][*]Staking keeps tomato fruits off the soil and prevents rotting.[/ul][b]Why the others are wrong:[/b][ul][*]It does not speed growth, flowering or ripening.[/ul][b]Answer:[/b] Prevent rotting of fruits"
+},
+{
+"fp": "3ed603805fba0e50",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Many pests attack only one kind of crop.[br][b]Why the answer is right:[/b][ul][*]Rotation breaks the life cycles of pests by removing their host.[/ul][b]Why the others are wrong:[/b][ul][*]Rotation does not attract predators or sterilize the soil; it maintains fertility, but that is not how it cuts pests.[/ul][b]Answer:[/b] Breaking life cycles of pests"
+},
+{
+"fp": "c12a555d3c4e4401",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Poaching is illegal hunting.[br][b]Why the answer is right:[/b][ul][*]It is prohibited to conserve wildlife.[/ul][b]Why the others are wrong:[/b][ul][*]The ban does not aim to reduce wildlife, starve hunters or protect hunters.[/ul][b]Answer:[/b] Conserve wildlife"
+},
+{
+"fp": "6d301805e924bcde",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Crossing two F₁ hybrids (Tt × Tt) gives TT, Tt, Tt, tt.[br][b]Why the answer is right:[/b][ul][*]The F₂ genotypic ratio is 1 : 2 : 1.[/ul][b]Why the others are wrong:[/b][ul][*]3 : 1 is the phenotypic ratio; 2 : 2 and 4 : 0 do not come from this cross.[/ul][b]Answer:[/b] 1 : 2 : 1[br][b]Watch out:[/b] Genotype ratio 1 : 2 : 1; phenotype ratio 3 : 1."
+},
+{
+"fp": "5623c6a1228e7dd9",
+"field": "option_c",
+"set": true,
+"new": "Clear felling"
+},
+{
+"fp": "5623c6a1228e7dd9",
+"field": "option_d",
+"set": true,
+"new": "Shelterbelt"
+},
+{
+"fp": "5623c6a1228e7dd9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Taungya combines farming and forestry.[br][b]Why the answer is right:[/b][ul][*]Growing food crops with young forest trees on the same land is the taungya system.[/ul][b]Why the others are wrong:[/b][ul][*]Selective exploitation is a way of harvesting; clear felling removes all trees; a shelterbelt is a windbreak.[/ul][b]Answer:[/b] Taungya"
+},
+{
+"fp": "1db2dc6d1510d6fe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tallness (T) is dominant over dwarfness (t).[br][b]Why the answer is right:[/b][ul][*]TT × tt gives only Tt, so all offspring are tall: 100% tall.[/ul][b]Why the others are wrong:[/b][ul][*]Dwarfs appear only in the F₂ generation.[/ul][b]Answer:[/b] 100% tall"
+},
+{
+"fp": "15f41a828d39f19a",
+"field": "question_text",
+"set": true,
+"new": "Corms, rhizomes and tubers are examples of"
+},
+{
+"fp": "15f41a828d39f19a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] These organs store food underground but have buds and nodes.[br][b]Why the answer is right:[/b][ul][*]Corms, rhizomes and tubers are underground stems.[/ul][b]Why the others are wrong:[/b][ul][*]They are not roots or leaves, and they grow below the ground.[/ul][b]Answer:[/b] Underground stems"
+},
+{
+"fp": "14f388ffb06c97e7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oxytocin is the hormone that releases milk.[br][b]Why the answer is right:[/b][ul][*]A sow that is not letting down milk after farrowing is given oxytocin.[/ul][b]Why the others are wrong:[/b][ul][*]Antibiotics treat infection, anthelmintics treat worms, and sulphaquinoxaline treats coccidiosis.[/ul][b]Answer:[/b] Oxytocin"
+},
+{
+"fp": "25ed5c45ae811724",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Trees hold the soil and break the wind.[br][b]Why the answer is right:[/b][ul][*]Forests in arid regions check desert encroachment.[/ul][b]Why the others are wrong:[/b][ul][*]Firewood, bush-meat and beauty are side benefits.[/ul][b]Answer:[/b] Check desert encroachment"
+},
+{
+"fp": "469c7afe02e46c82",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "469c7afe02e46c82",
+"field": "question_text",
+"set": true,
+"new": "The feed consumed and weight gained by four farm animals P, Q, R and S are: P 50 kg feed, 20 kg gain; Q 90 kg feed, 30 kg gain; R 100 kg feed, 25 kg gain; S 150 kg feed, 30 kg gain. The feed conversion efficiency of the poorest weight gainer is"
+},
+{
+"fp": "469c7afe02e46c82",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Feed conversion efficiency):[/b] \\(\\text{FCE} = \\frac{\\text{weight gained}}{\\text{feed consumed}}\\)[br][b]Given:[/b][ul][*]\\(\\text{weight gained} = 25\\ \\text{kg}\\)[*]\\(\\text{feed consumed} = 100\\ \\text{kg}\\)[/ul][b]Find:[/b] \\(\\text{FCE}\\)[br][b]Solution:[/b][br]The poorest weight gainer is R, which gained only 25 kg.[br]Substitute the given values:[br]\\(\\text{FCE} = \\frac{25}{100} = 0.25\\)[br][b]Answer:[/b] 0.25[br][b]Watch out:[/b] 0.4 belongs to P, the best converter; the question asks for the animal with the smallest gain."
+},
+{
+"fp": "057f73419c158ef0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Piglets are born with little iron and sow's milk is low in iron.[br][b]Why the answer is right:[/b][ul][*]Iron injections or iron drugs control piglet anaemia.[/ul][b]Why the others are wrong:[/b][ul][*]Sulphur drugs, anthelmintics and antibiotics do not supply iron.[/ul][b]Answer:[/b] Iron drugs"
+},
+{
+"fp": "663f947347fc1547",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mechanization is limited by costs and shortages.[br][b]Why the answer is right:[/b][ul][*]The availability of spare parts is not a limitation; their scarcity would be.[/ul][b]Why the others are wrong:[/b][ul][*]Fragmented land, high capital and the cost of buying machines limit mechanization.[/ul][b]Answer:[/b] Availability of spare parts"
+},
+{
+"fp": "5b65b840a3be2496",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A thermostat switches the heater on and off to keep temperature steady.[br][b]Why the answer is right:[/b][ul][*]The thermostat stabilizes heat in an incubator.[/ul][b]Why the others are wrong:[/b][ul][*]A thermometer only measures temperature; a hygrometer measures humidity; a barometer measures pressure.[/ul][b]Answer:[/b] Thermostat"
+},
+{
+"fp": "5477e3430b95ce0d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tsetse flies spread trypanosomiasis, which kills work animals.[br][b]Why the answer is right:[/b][ul][*]Animal traction is limited in forest zones by tsetse flies.[/ul][b]Why the others are wrong:[/b][ul][*]Topography, rainfall and culture matter less than the disease.[/ul][b]Answer:[/b] Presence of tsetse flies"
+},
+{
+"fp": "6cbd67b8618fb953",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rice is raised in a nursery and transplanted.[br][b]Why the answer is right:[/b][ul][*]Rice most requires nursery practices.[/ul][b]Why the others are wrong:[/b][ul][*]Maize, millet and guinea corn are sown directly in the field.[/ul][b]Answer:[/b] Rice"
+},
+{
+"fp": "dd7508c0259b7a68",
+"field": "question_text",
+"set": true,
+"new": "The maturity period of groundnut in months is"
+},
+{
+"fp": "dd7508c0259b7a68",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Groundnut matures in about 4 to 5 months.[br][b]Why the answer is right:[/b][ul][*]Its maturity period is 4 – 5 months.[/ul][b]Why the others are wrong:[/b][ul][*]1 – 3 months is too short; 6 – 7 months is too long.[/ul][b]Answer:[/b] 4 - 5"
+},
+{
+"fp": "35c6eaf051e0829a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oil palm prefers slightly acid soils.[br][b]Why the answer is right:[/b][ul][*]A soil pH of 5.5 – 6.5 suits oil palm.[/ul][b]Why the others are wrong:[/b][ul][*]pH 2.5 – 4.5 is too acid; pH above 7 is too alkaline for it.[/ul][b]Answer:[/b] 5.5 - 6.5"
+},
+{
+"fp": "164d26306b15ccdc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Yam tubers are damaged below about 12 °C.[br][b]Why the answer is right:[/b][ul][*]About 13 °C is the optimum temperature for cold storage of yam.[/ul][b]Why the others are wrong:[/b][ul][*]7 °C and 9 °C cause chilling injury; 15 °C allows more sprouting.[/ul][b]Answer:[/b] 13°C"
+},
+{
+"fp": "5a51f43666b45bc2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dura, Tenera and Pisifera are named by shell thickness.[br][b]Why the answer is right:[/b][ul][*]They are varieties of oil palm.[/ul][b]Why the others are wrong:[/b][ul][*]Coconut, rubber and banana have other varieties.[/ul][b]Answer:[/b] Oil palm"
+},
+{
+"fp": "f89725fd686ea0c6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oil crops have seeds or fruits rich in oil.[br][b]Why the answer is right:[/b][ul][*]Cowpea is a protein (pulse) crop, not an oil crop.[/ul][b]Why the others are wrong:[/b][ul][*]Coconut, beniseed and melon are oil crops.[/ul][b]Answer:[/b] Cowpea"
+},
+{
+"fp": "b3edbd5657dc4457",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tenera is the oil palm hybrid of Dura and Pisifera.[br][b]Why the answer is right:[/b][ul][*]Tenera is a variety of oil palm.[/ul][b]Why the others are wrong:[/b][ul][*]Amelonado and Trinitario are cocoa varieties; Acuminata is banana.[/ul][b]Answer:[/b] Tenera"
+},
+{
+"fp": "bfb9764d2dc85c2b",
+"field": "option_c",
+"set": true,
+"new": "Ripening"
+},
+{
+"fp": "bfb9764d2dc85c2b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maize takes up most nutrients before flowering.[br][b]Why the answer is right:[/b][ul][*]Fertilizer should be applied by the knee-high stage.[/ul][b]Why the others are wrong:[/b][ul][*]Tasseling, silking and ripening come later, when fertilizer is too late.[/ul][b]Answer:[/b] Knee high stage"
+},
+{
+"fp": "23b93bca87f99bf7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Coffee prefers a slightly acid soil.[br][b]Why the answer is right:[/b][ul][*]pH 6.0 – 6.5 is ideal for coffee.[/ul][b]Why the others are wrong:[/b][ul][*]pH 4.0 – 5.5 is too acid; 6.5 – 7.5 is neutral to slightly alkaline.[/ul][b]Answer:[/b] 6.0 - 6.5"
+},
+{
+"fp": "e930c453e8ec59fd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rice blast is caused by the fungus Magnaporthe (Pyricularia) oryzae.[br][b]Why the answer is right:[/b][ul][*]Blast of rice is a fungal disease.[/ul][b]Why the others are wrong:[/b][ul][*]It is not viral, bacterial or a zinc deficiency.[/ul][b]Answer:[/b] Fungal disease"
+},
+{
+"fp": "0dd6ee9c322c4178",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] pH 7 is neutral.[br][b]Why the answer is right:[/b][ul][*]A soil is alkaline when its pH is above 7.0.[/ul][b]Why the others are wrong:[/b][ul][*]pH 5.0 – 6.5 is acid.[/ul][b]Answer:[/b] 7.0"
+},
+{
+"fp": "68761ea6de8d46f1",
+"field": "option_d",
+"set": true,
+"new": "Green gram"
+},
+{
+"fp": "68761ea6de8d46f1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rice takes up large amounts of silicon, which strengthens its stems.[br][b]Why the answer is right:[/b][ul][*]Rice requires silicon for growth.[/ul][b]Why the others are wrong:[/b][ul][*]Maize, groundnut and green gram do not depend on silicon in this way.[/ul][b]Answer:[/b] Rice"
+},
+{
+"fp": "d80b03bd1dbd4f17",
+"field": "question_text",
+"set": true,
+"new": "Phalaris minor is a weed associated with which crop?"
+},
+{
+"fp": "d80b03bd1dbd4f17",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Phalaris minor (little seed canary grass) grows with wheat.[br][b]Why the answer is right:[/b][ul][*]It is the main weed associated with wheat.[/ul][b]Why the others are wrong:[/b][ul][*]It is not the typical weed of maize, rice or cotton.[/ul][b]Answer:[/b] Wheat"
+},
+{
+"fp": "3f7431eadcf58f9d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rotation is about the order of crops over seasons.[br][b]Why the answer is right:[/b][ul][*]Crop rotation is growing crops one after another in a planned sequence.[/ul][b]Why the others are wrong:[/b][ul][*]Growing crops together is mixed cropping, intercropping or strip cropping.[/ul][b]Answer:[/b] Growing of crops one after the other in a particular sequence"
+},
+{
+"fp": "d691dea761362a3f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rinderpest virus spreads in droplets breathed out by sick cattle.[br][b]Why the answer is right:[/b][ul][*]Inhalation is the main mode of infection.[/ul][b]Why the others are wrong:[/b][ul][*]Grazing, drinking and contact can spread it, but droplet inhalation is the main route.[/ul][b]Answer:[/b] Inhalation"
+},
+{
+"fp": "6dbb69db14fed51f",
+"field": "question_text",
+"set": true,
+"new": "Pox diseases in livestock are caused by"
+},
+{
+"fp": "6dbb69db14fed51f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pox diseases are caused by poxviruses.[br][b]Why the answer is right:[/b][ul][*]Livestock pox diseases are caused by viruses.[/ul][b]Why the others are wrong:[/b][ul][*]Bacteria, protozoa and fungi cause other diseases.[/ul][b]Answer:[/b] Viruses"
+},
+{
+"fp": "0f23a88f8c3e1cc1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Eggshells are made mainly of calcium carbonate, and phosphorus is needed with calcium.[br][b]Why the answer is right:[/b][ul][*]Calcium and phosphorus prevent thin-shelled eggs.[/ul][b]Why the others are wrong:[/b][ul][*]Sodium and sulphur do not build eggshells.[/ul][b]Answer:[/b] Calcium and phosphorus"
+},
+{
+"fp": "14ccac8dd3f4ca02",
+"field": "option_b",
+"set": true,
+"new": "thyroxine"
+},
+{
+"fp": "14ccac8dd3f4ca02",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Iodine is part of the thyroid hormone.[br][b]Why the answer is right:[/b][ul][*]Iodine is needed to make thyroxine.[/ul][b]Why the others are wrong:[/b][ul][*]Oxygen is not produced in this way; insulin and progesterone contain no iodine.[/ul][b]Answer:[/b] Thyroxine"
+},
+{
+"fp": "61f394a9791e26c5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Each farm animal has its own word for mating.[br][b]Why the answer is right:[/b][ul][*]Mating in sheep is tupping.[/ul][b]Why the others are wrong:[/b][ul][*]Treading is used for poultry, and servicing for cattle; courting is not the term.[/ul][b]Answer:[/b] Tupping"
+},
+{
+"fp": "f98f8aae07bc36e1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pond fertilizers feed the tiny plants and animals that fish eat.[br][b]Why the answer is right:[/b][ul][*]Fertilizers supply nutrients for plankton.[/ul][b]Why the others are wrong:[/b][ul][*]They are not bait, direct fish food or a water purifier.[/ul][b]Answer:[/b] Nutrients for plankton"
+},
+{
+"fp": "4240162b77834ee0",
+"field": "option_b",
+"set": true,
+"new": "Landrace"
+},
+{
+"fp": "4240162b77834ee0",
+"field": "option_c",
+"set": true,
+"new": "Chinchilla"
+},
+{
+"fp": "4240162b77834ee0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Landrace is a breed of pig.[br][b]Why the answer is right:[/b][ul][*]Landrace is not a breed of rabbit.[/ul][b]Why the others are wrong:[/b][ul][*]New Zealand White, Chinchilla and Californian are rabbit breeds.[/ul][b]Answer:[/b] Landrace"
+},
+{
+"fp": "9fb001a5b7a1b68d",
+"field": "option_b",
+"set": true,
+"new": "isthmus"
+},
+{
+"fp": "9fb001a5b7a1b68d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The ureter carries urine; it is part of the excretory system.[br][b]Why the answer is right:[/b][ul][*]The ureter is not part of the hen's reproductive system.[/ul][b]Why the others are wrong:[/b][ul][*]The funnel (infundibulum), isthmus and ovary are reproductive parts.[/ul][b]Answer:[/b] Ureter"
+},
+{
+"fp": "02c38536cc3bcac1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mould shows that silage has spoiled.[br][b]Why the answer is right:[/b][ul][*]Good silage should be free of moulds.[/ul][b]Why the others are wrong:[/b][ul][*]It keeps nutrients and moisture; fibre is a normal part of forage.[/ul][b]Answer:[/b] Moulds"
+},
+{
+"fp": "e2c877388b84348c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wind blows irregularly.[br][b]Why the answer is right:[/b][ul][*]Wind is the most unreliable source of farm power.[/ul][b]Why the others are wrong:[/b][ul][*]Engines, electricity and animals can be used when needed.[/ul][b]Answer:[/b] Wind"
+},
+{
+"fp": "00f1e7ba55cfd242",
+"field": "question_text",
+"set": true,
+"new": "The farm machine used to sow seeds and apply fertilizer at the same time is the"
+},
+{
+"fp": "00f1e7ba55cfd242",
+"field": "option_a",
+"set": true,
+"new": "plough"
+},
+{
+"fp": "00f1e7ba55cfd242",
+"field": "option_b",
+"set": true,
+"new": "thresher"
+},
+{
+"fp": "00f1e7ba55cfd242",
+"field": "option_c",
+"set": true,
+"new": "seed-and-fertilizer drill (planter)"
+},
+{
+"fp": "00f1e7ba55cfd242",
+"field": "option_d",
+"set": true,
+"new": "harrow"
+},
+{
+"fp": "00f1e7ba55cfd242",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A planter with a fertilizer attachment sows and fertilizes together.[br][b]Why the answer is right:[/b][ul][*]A seed-and-fertilizer drill (planter) does both jobs at once.[/ul][b]Why the others are wrong:[/b][ul][*]Ploughs, threshers and harrows do other jobs.[/ul][b]Answer:[/b] Seed-and-fertilizer drill (planter)"
+},
+{
+"fp": "cb9506caac3e16ae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A source of power supplies energy.[br][b]Why the answer is right:[/b][ul][*]A plough is an implement that needs power, not a source of power.[/ul][b]Why the others are wrong:[/b][ul][*]Wind, bulls and tractors supply power.[/ul][b]Answer:[/b] Plough"
+},
+{
+"fp": "692437b347c16781",
+"field": "option_c",
+"set": true,
+"new": "datum"
+},
+{
+"fp": "692437b347c16781",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A datum is a reference level, not a piece of equipment.[br][b]Why the answer is right:[/b][ul][*]The datum is the exception.[/ul][b]Why the others are wrong:[/b][ul][*]The cross staff, Abney level and chain are survey equipment.[/ul][b]Answer:[/b] Datum"
+},
+{
+"fp": "2945396ad8f06bca",
+"field": "question_text",
+"set": true,
+"new": "Which of the following requires daily checking in a tractor?"
+},
+{
+"fp": "2945396ad8f06bca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Engine oil must be checked before each day's work.[br][b]Why the answer is right:[/b][ul][*]Engine oil needs daily checking.[/ul][b]Why the others are wrong:[/b][ul][*]Spark plugs, the air cleaner and the battery are checked at longer intervals.[/ul][b]Answer:[/b] Engine oil"
+},
+{
+"fp": "48090b04c877c22f",
+"field": "question_text",
+"set": true,
+"new": "In order to eliminate food shortage, farmers should"
+},
+{
+"fp": "48090b04c877c22f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Growing many varieties spreads risk and raises output.[br][b]Why the answer is right:[/b][ul][*]Farmers should cultivate more varieties of crops.[/ul][b]Why the others are wrong:[/b][ul][*]Inheritance, shifting to animals or building farm structures will not end food shortage.[/ul][b]Answer:[/b] Cultivate more varieties of crops"
+},
+{
+"fp": "8f2bafe262388d43",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Agriculture provides food, jobs and markets.[br][b]Why the answer is right:[/b][ul][*]'Lack of good food' is not an importance of agriculture.[/ul][b]Why the others are wrong:[/b][ul][*]Food, employment and a market for industrial goods are importances.[/ul][b]Answer:[/b] Lack of good food"
+},
+{
+"fp": "dc71cff33224fee1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Subsistence farming is small-scale family farming.[br][b]Why the answer is right:[/b][ul][*]It does not require skilled labour.[/ul][b]Why the others are wrong:[/b][ul][*]It is practised by peasants, uses family labour, and controls pests poorly.[/ul][b]Answer:[/b] It requires the use of both skilled and unskilled labour"
+},
+{
+"fp": "7e1f74d175b2049a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Land tenure systems decide how land is held.[br][b]Why the answer is right:[/b][ul][*]The freehold system is a land tenure system.[/ul][b]Why the others are wrong:[/b][ul][*]'Keyhold', 'international' and 'by theft' are not tenure systems.[/ul][b]Answer:[/b] Freehold system"
+},
+{
+"fp": "4a4587ef197680c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Branches of agriculture include forestry, fisheries and agricultural economics.[br][b]Why the answer is right:[/b][ul][*]Kidding (a goat giving birth) is not a branch of agriculture.[/ul][b]Why the others are wrong:[/b][ul][*]Forestry, fishery and agricultural economics are branches.[/ul][b]Answer:[/b] Kidding"
+},
+{
+"fp": "64333b09f3754c55",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] People buy about the same amount of food whatever the price.[br][b]Why the answer is right:[/b][ul][*]The demand for farm produce is generally inelastic.[/ul][b]Why the others are wrong:[/b][ul][*]Elastic demand changes greatly with price; unitary and static do not describe food demand.[/ul][b]Answer:[/b] Inelastic"
+},
+{
+"fp": "f13f9fc4fab6545b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rural farmers lack collateral for banks.[br][b]Why the answer is right:[/b][ul][*]They mostly borrow from money lenders.[/ul][b]Why the others are wrong:[/b][ul][*]Government, the IMF and merchant banks rarely lend to small rural farmers directly.[/ul][b]Answer:[/b] Money Lenders"
+},
+{
+"fp": "62b498277c6ac1f1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Peasant farmers rely on their households.[br][b]Why the answer is right:[/b][ul][*]Family labour is the main type available to them.[/ul][b]Why the others are wrong:[/b][ul][*]Paid, skilled and migrant labour cost money they seldom have.[/ul][b]Answer:[/b] Family labour"
+},
+{
+"fp": "8344ddd8e13856be",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Each factor of production earns a reward.[br][b]Why the answer is right:[/b][ul][*]The entrepreneur's reward is profit.[/ul][b]Why the others are wrong:[/b][ul][*]Land earns rent, labour wages, and capital interest.[/ul][b]Answer:[/b] Entrepreneurship"
+},
+{
+"fp": "208566c2b5b53a94",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Assets lose value through use and age.[br][b]Why the answer is right:[/b][ul][*]Wear and tear over time is depreciation.[/ul][b]Why the others are wrong:[/b][ul][*]Appreciation is a rise in value; salvage value is what is left at the end.[/ul][b]Answer:[/b] Depreciation"
+},
+{
+"fp": "5ffc3e538082e42b",
+"field": "question_text",
+"set": true,
+"new": "Which one of the following is not a target group of an agricultural extension agent?"
+},
+{
+"fp": "5ffc3e538082e42b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Extension agents serve farmers and farming groups.[br][b]Why the answer is right:[/b][ul][*]Political parties are not a target group.[/ul][b]Why the others are wrong:[/b][ul][*]NGOs, commercial farmers and beekeepers are target groups.[/ul][b]Answer:[/b] Political parties"
+},
+{
+"fp": "b7a40656be1d0bd6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An extension worker must be neutral and trusted.[br][b]Why the answer is right:[/b][ul][*]Involvement in local politics is not a quality of a good extension worker.[/ul][b]Why the others are wrong:[/b][ul][*]Organisational ability, clear judgement and initiative are.[/ul][b]Answer:[/b] Involvement in local politics"
+},
+{
+"fp": "372c58b08a0707b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A disc plough has discs, a frame, wheels and scrapers.[br][b]Why the answer is right:[/b][ul][*]A planter is a separate machine, not part of a disc plough.[/ul][b]Why the others are wrong:[/b][ul][*]The furrow wheel, coulter and disc scraper are parts of a plough.[/ul][b]Answer:[/b] Planter"
+},
+{
+"fp": "6f435ea4b44a493f",
+"field": "option_a",
+"set": true,
+"new": "Broiler"
+},
+{
+"fp": "6f435ea4b44a493f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A capon is a castrated cockerel.[br][b]Why the answer is right:[/b][ul][*]A castrated cockerel is a capon.[/ul][b]Why the others are wrong:[/b][ul][*]A broiler is a meat chicken, a pullet is a young hen, and a hen is an adult female.[/ul][b]Answer:[/b] Capon"
+},
+{
+"fp": "459c1597479e38eb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] New Zealand White is a meat rabbit breed.[br][b]Why the answer is right:[/b][ul][*]New Zealand is a breed of rabbit.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a goat, cattle or rat breed.[/ul][b]Answer:[/b] Rabbit"
+},
+{
+"fp": "f4df01994e02d397",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Newcastle disease is a viral disease of birds.[br][b]Why the answer is right:[/b][ul][*]It affects poultry.[/ul][b]Why the others are wrong:[/b][ul][*]Cattle, goats and fish are not affected by it.[/ul][b]Answer:[/b] Poultry birds"
+},
+{
+"fp": "a8892d8ea0ff56bb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A farmstead is sited for good access, drainage and soil.[br][b]Why the answer is right:[/b][ul][*]Irrigation is not one of the factors for siting a farmstead.[/ul][b]Why the others are wrong:[/b][ul][*]Accessibility, topography and soil type are.[/ul][b]Answer:[/b] Irrigation"
+},
+{
+"fp": "af08ecb42dabdc14",
+"field": "option_b",
+"set": true,
+"new": "They form a symbiotic relationship with Rhizobium bacteria in the nodules of their roots"
+},
+{
+"fp": "af08ecb42dabdc14",
+"field": "option_c",
+"set": true,
+"new": "They are monocot plants"
+},
+{
+"fp": "af08ecb42dabdc14",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Legume roots carry nodules with Rhizobium bacteria that fix nitrogen.[br][b]Why the answer is right:[/b][ul][*]Legumes form a symbiotic relationship with Rhizobium in their root nodules.[/ul][b]Why the others are wrong:[/b][ul][*]Legumes have more protein than grasses, are dicots, and do bear seeds.[/ul][b]Answer:[/b] They form a symbiotic relationship with Rhizobium bacteria in the nodules of their roots"
+},
+{
+"fp": "bcdb71cf5d5b3437",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The topsoil holds most organic matter, air and roots.[br][b]Why the answer is right:[/b][ul][*]Most biological activity occurs in the A-horizon.[/ul][b]Why the others are wrong:[/b][ul][*]The B and C horizons are subsoil and weathered rock, with little life.[/ul][b]Answer:[/b] A - horizon"
+},
+{
+"fp": "c7882054d22a5a2b",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "c7882054d22a5a2b",
+"field": "question_text",
+"set": true,
+"new": "All but one are methods of surface irrigation. Which is the exception?"
+},
+{
+"fp": "c7882054d22a5a2b",
+"field": "option_c",
+"set": true,
+"new": "Furrow irrigation"
+},
+{
+"fp": "c7882054d22a5a2b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Surface irrigation spreads water over the soil surface.[br][b]Why the answer is right:[/b][ul][*]Mole drainage removes water from the soil; it is drainage, not surface irrigation.[/ul][b]Why the others are wrong:[/b][ul][*]Natural flooding, furrow irrigation and check flooding are surface methods.[/ul][b]Answer:[/b] Mole drainage"
+},
+{
+"fp": "3f11a4837ea96ca2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Viral diseases have no chemical cure.[br][b]Why the answer is right:[/b][ul][*]Planting resistant varieties is the most effective control.[/ul][b]Why the others are wrong:[/b][ul][*]Spraying does not kill viruses; rotation and burning help only a little.[/ul][b]Answer:[/b] Planting resistant varieties"
+},
+{
+"fp": "b1c527a0054ed3b8",
+"field": "question_text",
+"set": true,
+"new": "Reducing the number of maize seedlings to two per stand is referred to as"
+},
+{
+"fp": "b1c527a0054ed3b8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Removing extra seedlings to leave the right number per stand is thinning.[br][b]Why the answer is right:[/b][ul][*]Reducing the seedlings per stand to two is thinning.[/ul][b]Why the others are wrong:[/b][ul][*]Spacing is set at planting; weeding removes weeds; pruning cuts branches.[/ul][b]Answer:[/b] Thinning"
+},
+{
+"fp": "35557a38acdb1791",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rust diseases are caused by fungi (Puccinia).[br][b]Why the answer is right:[/b][ul][*]Maize rust is caused by a fungus.[/ul][b]Why the others are wrong:[/b][ul][*]Nematodes, insects and bacteria cause other diseases.[/ul][b]Answer:[/b] Fungus"
+},
+{
+"fp": "ab0124008899944e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A capsule is a dry fruit that splits open along several lines.[br][b]Why the answer is right:[/b][ul][*]Okra is a capsule.[/ul][b]Why the others are wrong:[/b][ul][*]Apple is a pome, mango a drupe, and coconut a fibrous drupe.[/ul][b]Answer:[/b] Okra"
+},
+{
+"fp": "dd59949c478089ee",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The tapeworm's head carries suckers and hooks.[br][b]Why the answer is right:[/b][ul][*]The head is called the scolex.[/ul][b]Why the others are wrong:[/b][ul][*]The sucker, rostellum and hooks are parts of the scolex.[/ul][b]Answer:[/b] Scolex"
+},
+{
+"fp": "6026a6eae8b4f58e",
+"field": "question_text",
+"set": true,
+"new": "In physics, temperature and heat are often confused. Which of the following correctly defines temperature?"
+},
+{
+"fp": "6026a6eae8b4f58e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Temperature tells how hot a body is; heat is energy that flows because of a temperature difference.[br][b]Why the answer is right:[/b][ul][*]Temperature is a measure of the average kinetic energy of the molecules of a substance.[/ul][b]Why the others are wrong:[/b][ul][*]The total kinetic energy of the molecules is internal energy, not heat.[*]Different heat needs for the same temperature change describe specific heat capacity, not a definition.[*]So 'all of the above' and 'A and B only' are wrong.[/ul][b]Answer:[/b] Temperature is a measure of the average kinetic energy of the molecules of a substance"
+},
+{
+"fp": "4e415661452a448a",
+"field": "question_text",
+"set": true,
+"new": "A given quantity of heat raises the temperature of 150 g of water from \\(9^\\circ\\text{C}\\) to \\(15^\\circ\\text{C}\\) and raises the temperature of 100 g of oil from \\(9^\\circ\\text{C}\\) to \\(25^\\circ\\text{C}\\). The ratio of the specific heat capacity of oil to that of water is"
+},
+{
+"fp": "4e415661452a448a",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Equal heat supplied):[/b] \\(Q = mc\\Delta\\theta\\)[br][b]Where:[/b][ul][*]\\(Q\\) = quantity of heat (in J)[*]\\(m\\) = mass (in kg)[*]\\(c\\) = specific heat capacity (in J kg⁻¹ K⁻¹)[*]\\(\\Delta\\theta\\) = temperature change (in K)[/ul][b]Given:[/b][ul][*]\\(m_w = 150\\ \\text{g}\\)[*]\\(\\Delta\\theta_w = 15 - 9 = 6^\\circ\\text{C}\\)[*]\\(m_o = 100\\ \\text{g}\\)[*]\\(\\Delta\\theta_o = 25 - 9 = 16^\\circ\\text{C}\\)[/ul][b]Find:[/b] \\(\\frac{c_o}{c_w}\\)[br][b]Solution:[/b][br]The same heat goes into each, so set the two expressions equal:[br]\\(m_w c_w \\Delta\\theta_w = m_o c_o \\Delta\\theta_o\\)[br]Make \\(\\frac{c_o}{c_w}\\) the subject: divide both sides by \\(c_w m_o \\Delta\\theta_o\\).[br]\\(\\frac{c_o}{c_w} = \\frac{m_w \\Delta\\theta_w}{m_o \\Delta\\theta_o}\\)[br]Substitute the given values:[br]\\(\\frac{c_o}{c_w} = \\frac{150 \\times 6}{100 \\times 16}\\)[br]\\(\\frac{c_o}{c_w} = \\frac{900}{1600} = 0.56\\)[br][b]Answer:[/b] 0.56[br][b]Watch out:[/b] The masses cancel as a ratio, so grams need not be changed to kilograms."
+},
+{
+"fp": "ecdf865653142978",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "ecdf865653142978",
+"field": "question_text",
+"set": true,
+"new": "Which of the following statements are NOT correct? (i) The pitch of a note depends on the frequency of vibration. (ii) The intensity of a note is proportional to the amplitude of vibration. (iii) Beats are produced because one wave travels faster than the other. (iv) Two sources of 500 Hz and 502 Hz sounded together give a beat frequency of 2 Hz. (v) The second harmonic of a note has double the frequency of the fundamental."
+},
+{
+"fp": "ecdf865653142978",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Check each statement.[br][b]Why the answer is right:[/b][ul][*](ii) is wrong: intensity is proportional to the square of the amplitude.[*](iii) is wrong: beats come from two waves of slightly different frequencies, not different speeds; sound waves in the same air travel at the same speed.[*](i), (iv) and (v) are correct: 502 − 500 = 2 Hz.[/ul][b]Why the others are wrong:[/b][ul][*]Any choice that includes (i), (iv) or (v) picks a correct statement.[/ul][b]Answer:[/b] Ii and iii"
+},
+{
+"fp": "601d7060b7e9ad5a",
+"field": "question_text",
+"set": true,
+"new": "How much heat is absorbed when a block of copper of mass 0.05 kg and specific heat capacity \\(390\\ \\text{J kg}^{-1}\\text{K}^{-1}\\) is heated from \\(20^\\circ\\text{C}\\) to \\(70^\\circ\\text{C}\\)?"
+},
+{
+"fp": "601d7060b7e9ad5a",
+"field": "option_a",
+"set": true,
+"new": "\\(3.9 \\times 10^{1}\\ \\text{J}\\)"
+},
+{
+"fp": "601d7060b7e9ad5a",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula:[/b] \\(Q = mc\\Delta\\theta\\)[br][b]Where:[/b][ul][*]\\(Q\\) = quantity of heat (in J)[*]\\(m\\) = mass (in kg)[*]\\(c\\) = specific heat capacity (in J kg⁻¹ K⁻¹)[*]\\(\\Delta\\theta\\) = temperature change (in K)[/ul][b]Given:[/b][ul][*]\\(m = 0.05\\ \\text{kg}\\)[*]\\(c = 390\\ \\text{J kg}^{-1}\\text{K}^{-1}\\)[*]\\(\\Delta\\theta = 50\\ \\text{K}\\)[/ul][b]Find:[/b] \\(Q\\)[br][b]Solution:[/b][br]\\(\\Delta\\theta = 70 - 20 = 50\\ \\text{K}\\)[br]Substitute the given values:[br]\\(Q = 0.05 \\times 390 \\times 50\\)[br]\\(Q = 975\\ \\text{J} = 9.75 \\times 10^2\\ \\text{J}\\)[br][b]Answer:[/b] \\(9.75\\times10^2\\text{ J}\\)"
+},
+{
+"fp": "d211bf64246c0523",
+"field": "question_text",
+"set": true,
+"new": "A real object is placed \\(u\\) cm in front of a curved mirror of focal length \\(f\\) cm. If the image is upright and magnified, the mirror is"
+},
+{
+"fp": "d211bf64246c0523",
+"field": "option_a",
+"set": true,
+"new": "convex and \\(u = 2f\\)"
+},
+{
+"fp": "d211bf64246c0523",
+"field": "option_b",
+"set": true,
+"new": "concave and \\(u = 2f\\)"
+},
+{
+"fp": "d211bf64246c0523",
+"field": "option_c",
+"set": true,
+"new": "convex and \\(u < f\\)"
+},
+{
+"fp": "d211bf64246c0523",
+"field": "option_d",
+"set": true,
+"new": "concave and \\(u < f\\)"
+},
+{
+"fp": "d211bf64246c0523",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Only a concave mirror can magnify, and only when the object is inside the focal length.[br][b]Why the answer is right:[/b][ul][*]With the object between the focus and the pole (\\(u < f\\)), a concave mirror forms a virtual, upright, magnified image.[/ul][b]Why the others are wrong:[/b][ul][*]A convex mirror always gives a diminished image.[*]At \\(u = 2f\\) a concave mirror gives a real, inverted image of the same size.[/ul][b]Answer:[/b] Concave and \\(u < f\\)"
+},
+{
+"fp": "a379f432f6a25a5f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Shadows have a sharp edge only when the light comes from a point.[br][b]Why the answer is right:[/b][ul][*]A small source gives a sharp shadow; a large source gives a blurred edge (penumbra), so the size of the source decides the sharpness.[/ul][b]Why the others are wrong:[/b][ul][*]Intensity changes how dark the shadow is, not how sharp it is.[*]Light does not pass through an opaque object; opacity decides whether there is a shadow at all.[/ul][b]Answer:[/b] Size of the source of light"
+},
+{
+"fp": "edf2212b4fe52405",
+"field": "question_text",
+"set": true,
+"new": "Water is not suitable as a thermometric liquid because: I. it wets glass. II. it needs to be coloured. III. it has a low density."
+},
+{
+"fp": "edf2212b4fe52405",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A good thermometric liquid must not stick to glass and must be easy to see.[br][b]Why the answer is right:[/b][ul][*]Water wets glass and is colourless, so I and II are reasons.[/ul][b]Why the others are wrong:[/b][ul][*]Water's density is not a reason; its real extra drawbacks are its irregular expansion and narrow range.[/ul][b]Answer:[/b] I and II only"
+},
+{
+"fp": "e5ed87817531c577",
+"field": "question_text",
+"set": true,
+"new": "Which of the following happens to the image when the hole of a pinhole camera is made smaller? I. clear II. sharp III. poor IV. dark"
+},
+{
+"fp": "e5ed87817531c577",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A smaller hole lets through a narrower beam from each point of the object.[br][b]Why the answer is right:[/b][ul][*]The overlapping patches of light get smaller, so the image becomes clearer and sharper (I and II).[/ul][b]Why the others are wrong:[/b][ul][*]The image does get dimmer, but it is not 'poor'; the main change is that it is sharper.[/ul][b]Answer:[/b] I and II only[br][b]Watch out:[/b] A smaller hole makes the image sharper but less bright."
+},
+{
+"fp": "cd8d6836564fcac3",
+"field": "question_text",
+"set": true,
+"new": "Which of the following reduce(s) the effect of the back e.m.f. generated in the primary coil of an induction coil? I. The capacitor in the circuit II. The make-and-break contact in the circuit III. The ratio of turns in the secondary to that in the primary"
+},
+{
+"fp": "cd8d6836564fcac3",
+"field": "option_a",
+"set": true,
+"new": "I only"
+},
+{
+"fp": "cd8d6836564fcac3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When the make-and-break opens, the collapsing field induces a back e.m.f. that causes sparking.[br][b]Why the answer is right:[/b][ul][*]The capacitor across the contact absorbs this surge, stops sparking and makes the current fall quickly: I only.[/ul][b]Why the others are wrong:[/b][ul][*]The make-and-break contact is what interrupts the current, so it causes the back e.m.f.[*]The turns ratio sets the output voltage, not the back e.m.f.[/ul][b]Answer:[/b] I only"
+},
+{
+"fp": "e1d8cbdd571d9748",
+"field": "option_a",
+"set": true,
+"new": "\\(4.50 \\times 10^3\\ \\text{J}\\)"
+},
+{
+"fp": "e1d8cbdd571d9748",
+"field": "option_b",
+"set": true,
+"new": "\\(2.25 \\times 10^3\\ \\text{J}\\)"
+},
+{
+"fp": "e1d8cbdd571d9748",
+"field": "option_c",
+"set": true,
+"new": "\\(1.80 \\times 10^3\\ \\text{J}\\)"
+},
+{
+"fp": "e1d8cbdd571d9748",
+"field": "option_d",
+"set": true,
+"new": "\\(1.35 \\times 10^3\\ \\text{J}\\)"
+},
+{
+"fp": "e1d8cbdd571d9748",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula:[/b] \\(Q = mc\\Delta\\theta\\)[br][b]Where:[/b][ul][*]\\(Q\\) = quantity of heat (in J)[*]\\(m\\) = mass (in kg)[*]\\(c\\) = specific heat capacity (in J kg⁻¹ K⁻¹)[*]\\(\\Delta\\theta\\) = temperature change (in K)[/ul][b]Given:[/b][ul][*]\\(m = 0.05\\ \\text{kg}\\)[*]\\(c = 450\\ \\text{J kg}^{-1}\\text{K}^{-1}\\)[*]\\(\\Delta\\theta = 60\\ \\text{K}\\)[/ul][b]Find:[/b] \\(Q\\)[br][b]Solution:[/b][br]Change the mass to kilograms: 50 g = 0.05 kg.[br]\\(\\Delta\\theta = 80 - 20 = 60\\ \\text{K}\\)[br]Substitute the given values:[br]\\(Q = 0.05 \\times 450 \\times 60\\)[br]\\(Q = 1350\\ \\text{J} = 1.35 \\times 10^3\\ \\text{J}\\)[br][b]Answer:[/b] \\(1.35 \\times 10^3\\ \\text{J}\\)[br][b]Watch out:[/b] Using 50 instead of 0.05 kg gives an answer 1000 times too big."
+},
+{
+"fp": "0227d6ed36027ef1",
+"field": "question_text",
+"set": true,
+"new": "The direction of the induced current in a straight wire moving across a magnetic field, given the directions of its motion and the field, is found using"
+},
+{
+"fp": "0227d6ed36027ef1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fleming's right-hand rule is for generators (induced current).[br][b]Why the answer is right:[/b][ul][*]Thumb = motion, first finger = field, second finger = induced current.[/ul][b]Why the others are wrong:[/b][ul][*]Maxwell's screw rule gives the field around a current.[*]Faraday's law gives the size of the induced e.m.f.[*]Lenz's law says the current opposes the change, but the right-hand rule gives the direction in a moving straight wire.[/ul][b]Answer:[/b] Fleming's right hand rule"
+},
+{
+"fp": "1e435927d34b7e02",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "1e435927d34b7e02",
+"field": "option_a",
+"set": true,
+"new": "\\(N_pE_p = N_sE_s\\)"
+},
+{
+"fp": "1e435927d34b7e02",
+"field": "option_b",
+"set": true,
+"new": "\\(N_sI_p = N_pI_s\\)"
+},
+{
+"fp": "1e435927d34b7e02",
+"field": "option_c",
+"set": true,
+"new": "\\(N_sI_s = N_pI_p\\)"
+},
+{
+"fp": "1e435927d34b7e02",
+"field": "option_d",
+"set": true,
+"new": "\\(I_pE_s = I_sE_p\\)"
+},
+{
+"fp": "1e435927d34b7e02",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Ideal transformer):[/b] \\(E_pI_p = E_sI_s\\)[br][b]Where:[/b][ul][*]\\(E\\) = voltage[*]\\(I\\) = current[*]\\(N\\) = number of turns[*]\\(p, s\\) = primary and secondary[/ul][b]Find:[/b] \\(\\text{the relation}\\)[br][b]Solution:[/b][br]For 100% efficiency, power in equals power out:[br]\\(E_pI_p = E_sI_s\\)[br]The voltages are in the ratio of the turns:[br]\\(\\frac{E_s}{E_p} = \\frac{N_s}{N_p}\\)[br]So the currents are in the inverse ratio:[br]\\(\\frac{I_p}{I_s} = \\frac{E_s}{E_p} = \\frac{N_s}{N_p}\\)[br]\\(N_pI_p = N_sI_s\\)[br][b]Answer:[/b] \\(N_sI_s = N_pI_p\\)[br][b]Watch out:[/b] \\(I_pE_s = I_sE_p\\) mixes the coils up; the correct power balance is \\(I_pE_p = I_sE_s\\)."
+},
+{
+"fp": "770f6bbb7015f377",
+"field": "question_text",
+"set": true,
+"new": "Choose the option opposite in meaning to the underlined word. The [u]natives[/u] were allowed to stay."
+},
+{
+"fp": "770f6bbb7015f377",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Natives are people born in a place.[br][b]Why the answer is right:[/b][ul][*]The opposite is foreigners: people from another country.[/ul][b]Why the others are wrong:[/b][ul][*]Indigenes means the same as natives.[*]Immigrants and visitors are narrower ideas than foreigners.[/ul][b]Answer:[/b] Foreigners"
+},
+{
+"fp": "88e50762db87861a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Emphatic stress answers a question that put a different word in that place.[br][b]Why the answer is right:[/b][ul][*]Stressing SOON corrects someone who asked about another time: 'Will I be at the meeting now?'[/ul][b]Why the others are wrong:[/b][ul][*]The other questions change the place (shop) or the verb (come, in), not the time.[/ul][b]Answer:[/b] Will I be at the meeting now?"
+},
+{
+"fp": "9ad2889f43619100",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Supplement' means add to; 'replace' means take the place of.[br][b]Why the answer is right:[/b][ul][*]Technology should work alongside conventional teaching, adding to it rather than taking its place.[/ul][b]Why the others are wrong:[/b][ul][*]Eliminating classroom teaching would be replacing it.[*]Discouraging attendance and using it only in exams do not fit 'supplement'.[/ul][b]Answer:[/b] Function alongside conventional teaching methods"
+},
+{
+"fp": "30ca8ae52cbe86a3",
+"field": "question_text",
+"set": true,
+"new": "Choose the option that best completes the sentence. The National Essay Competition came ___ on the 23rd of July, 1986."
+},
+{
+"fp": "30ca8ae52cbe86a3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Come up' means to take place or be held.[br][b]Why the answer is right:[/b][ul][*]The competition came up (was held) on that date.[/ul][b]Why the others are wrong:[/b][ul][*]'Came out' means appeared or was published.[*]'Came in' means arrived.[*]'Came by' means obtained or visited.[/ul][b]Answer:[/b] Up"
+},
+{
+"fp": "6973f3d504e9a465",
+"field": "question_text",
+"set": true,
+"new": "Choose the option that best completes the sentence. We will leave ___ you are ready."
+},
+{
+"fp": "6973f3d504e9a465",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] We leave at the time you are ready.[br][b]Why the answer is right:[/b][ul][*]'Whenever' means at whatever time, so 'We will leave whenever you are ready' is correct.[/ul][b]Why the others are wrong:[/b][ul][*]'As' and 'while' mean during the time.[*]'Until' would mean we keep leaving up to that time, which makes no sense.[/ul][b]Answer:[/b] Whenever"
+},
+{
+"fp": "1efcfab7c896216e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Insurance covers risks such as accidents at work and debts that may not be repaid.[br][b]Why the answer is right:[/b][ul][*]Unsecured business debts are debts with no security, so they may be lost: the kind of risk insured against.[/ul][b]Why the others are wrong:[/b][ul][*]Overdrawn, overdue, illegal and careless do not describe an insurable risk on debts.[/ul][b]Answer:[/b] Unsecured"
+},
+{
+"fp": "5f90ce898e73bdb5",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "5f90ce898e73bdb5",
+"field": "question_text",
+"set": true,
+"new": "Choose the option that best completes the sentence. Mr Smith had worked here before leaving for the U.K., ___?"
+},
+{
+"fp": "5f90ce898e73bdb5",
+"field": "option_a",
+"set": true,
+"new": "hadn't he"
+},
+{
+"fp": "5f90ce898e73bdb5",
+"field": "option_b",
+"set": true,
+"new": "didn't he"
+},
+{
+"fp": "5f90ce898e73bdb5",
+"field": "option_c",
+"set": true,
+"new": "wasn't he"
+},
+{
+"fp": "5f90ce898e73bdb5",
+"field": "option_d",
+"set": true,
+"new": "hasn't he"
+},
+{
+"fp": "5f90ce898e73bdb5",
+"field": "explanation",
+"set": true,
+"new": "[b]Rule:[/b] A question tag repeats the auxiliary verb and uses a pronoun for the subject.[br][b]Applying it:[/b][ul][*]The auxiliary is 'had' and the subject is Mr Smith (he), so the tag is 'hadn't he'.[/ul][b]Why the others are wrong:[/b][ul][*]'Didn't', 'wasn't' and 'hasn't' do not match the auxiliary 'had'.[/ul][b]Answer:[/b] Hadn't he"
+},
+{
+"fp": "72ee8c671cb353be",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Words rhyme when their last stressed vowel and the sounds after it match.[br][b]Why the answer is right:[/b][ul][*]quicken /ˈkwɪkən/ and chicken /ˈtʃɪkɪn/ both end in /-ɪkən/.[/ul][b]Why the others are wrong:[/b][ul][*]Queen has a different vowel.[*]Kitten ends in /-ɪtn/ and kitchen in /-ɪtʃɪn/.[/ul][b]Answer:[/b] Chicken"
+},
+{
+"fp": "e491ee57ba229670",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The sentence is about studying how Nigerians travel.[br][b]Why the answer is right:[/b][ul][*]If Nigerians are closely studied, their frequent movement will be clear.[/ul][b]Why the others are wrong:[/b][ul][*]Really, nicely and quickly do not fit 'studied' here.[*]Scientifically is possible, but 'closely' fits observation of everyday travel.[/ul][b]Answer:[/b] Closely"
+},
+{
+"fp": "179d29968bc1944e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] What is inherited from one generation to the next?[br][b]Why the answer is right:[/b][ul][*]Farmlands are inherited and passed down.[/ul][b]Why the others are wrong:[/b][ul][*]Plots and gardens are smaller; yields are harvests; orchards are only fruit farms.[/ul][b]Answer:[/b] Farmlands"
+},
+{
+"fp": "9bc80bc16a616fec",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The advantages are described as strong and beyond doubt.[br][b]Why the answer is right:[/b][ul][*]'Irrefutable' (impossible to disprove) goes with 'strong ... as economists assert'.[/ul][b]Why the others are wrong:[/b][ul][*]Detestable and honourable are value words; invincible is used of people or forces; plausible is weaker than strong.[/ul][b]Answer:[/b] Irrefutable"
+},
+{
+"fp": "b6244aa6a46801bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] How is a peeled yam tuber cut for cooking?[br][b]Why the answer is right:[/b][ul][*]A yam is cut into neat slices.[/ul][b]Why the others are wrong:[/b][ul][*]Cubes, morsels, portions and fragments do not fit 'neat' cuts of a tuber as well.[/ul][b]Answer:[/b] Slices"
+},
+{
+"fp": "6f9faba3c204392c",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "6f9faba3c204392c",
+"field": "question_text",
+"set": true,
+"new": "Choose the option that best completes the sentence. His visit has become an ___ affair."
+},
+{
+"fp": "6f9faba3c204392c",
+"field": "explanation",
+"set": true,
+"new": "[b]Rule:[/b] Before a noun we need the adjective 'everyday' (one word), meaning ordinary or daily.[br][b]Applying it:[/b][ul][*]'An everyday affair' is correct.[/ul][b]Why the others are wrong:[/b][ul][*]'Every day' (two words) is an adverb phrase: 'He visits every day'.[*]'Everyday's' and 'every day's' are not used.[/ul][b]Answer:[/b] Everyday"
+},
+{
+"fp": "423939f23c04a23f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] What adjective fits the brain as an organ?[br][b]Why the answer is right:[/b][ul][*]The brain is the most complicated organ in the body.[/ul][b]Why the others are wrong:[/b][ul][*]Conspicuous means easy to see; constructive and compound do not fit.[/ul][b]Answer:[/b] Complicated"
+},
+{
+"fp": "b980ccb3f10e7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] What does the brain control along with emotions and body functions?[br][b]Why the answer is right:[/b][ul][*]The brain controls the nerves.[/ul][b]Why the others are wrong:[/b][ul][*]Cells, corpuscles and intestines are not controlled in this sense.[/ul][b]Answer:[/b] Nerves"
+},
+{
+"fp": "ae52a5b10bc8401d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] What can no computer match in the brain?[br][b]Why the answer is right:[/b][ul][*]Its versatility: it can do many different things.[/ul][b]Why the others are wrong:[/b][ul][*]Invincibility, strength and responsibility do not describe a brain's abilities.[/ul][b]Answer:[/b] Versatility"
+},
+{
+"fp": "4a215a0662859394",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] What does the brain do with vast amounts of information?[br][b]Why the answer is right:[/b][ul][*]It stores them.[/ul][b]Why the others are wrong:[/b][ul][*]Keeps is weaker; filters and produces do not fit 'vast amounts'.[/ul][b]Answer:[/b] Stores"
+},
+{
+"fp": "f2e0755ae06fb98f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Who writes about a boxer's previous fights in a newspaper?[br][b]Why the answer is right:[/b][ul][*]The sports correspondent wrote the report.[/ul][b]Why the others are wrong:[/b][ul][*]Writer is too general; the editor and publisher do not write the report.[/ul][b]Answer:[/b] Correspondent"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Writers forecast the result of a coming fight.[br][b]Why the answer is right:[/b][ul][*]The correspondent predicted an easy victory.[/ul][b]Why the others are wrong:[/b][ul][*]Prophesied is too religious; imagined and expressed do not mean forecast.[/ul][b]Answer:[/b] Predicted"
+},
+{
+"fp": "d7c9b22e81cd29be",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A boxer fights against an opponent.[br][b]Why the answer is right:[/b][ul][*]Hagler's opponent is the person he will fight.[/ul][b]Why the others are wrong:[/b][ul][*]Antagonist and attacker are not the sports words; protagonist is the main character.[/ul][b]Answer:[/b] Opponent"
+},
+{
+"fp": "e178b1e79ce14b7a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A notice in a newspaper announcing a death is an obituary.[br][b]Why the answer is right:[/b][ul][*]A full-page obituary announced the death of the chief.[/ul][b]Why the others are wrong:[/b][ul][*]'In memoriam' marks an anniversary; a requiem is a mass; a funeral is the ceremony.[/ul][b]Answer:[/b] Obituary"
+},
+{
+"fp": "308d6a8c0eadd66d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] What will a man stop doing for a badly behaved stepson?[br][b]Why the answer is right:[/b][ul][*]He will no longer accommodate him: give him a place to live.[/ul][b]Why the others are wrong:[/b][ul][*]We condone behaviour, not a person.[*]Concede means admit.[*]Bear would need 'him' to be tolerated, but accommodate fits a stepson living with him.[/ul][b]Answer:[/b] Accommodate"
+},
+{
+"fp": "21cdd53c0e776a93",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "21cdd53c0e776a93",
+"field": "question_text",
+"set": true,
+"new": "Choose the option that best completes the sentence. Ada had only ___ time to spend with her family before the plane took off."
+},
+{
+"fp": "21cdd53c0e776a93",
+"field": "explanation",
+"set": true,
+"new": "[b]Rule:[/b] 'A little' means some (a small amount); 'little' alone means hardly any.[br][b]Applying it:[/b][ul][*]With 'only', we use 'a little': 'only a little time'.[/ul][b]Why the others are wrong:[/b][ul][*]'Only little' is not idiomatic.[*]'Some' does not go with 'only'.[*]Time is not 'small'.[/ul][b]Answer:[/b] A little"
+},
+{
+"fp": "c275d673448e1f57",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Escalate means to grow worse or more intense.[br][b]Why the answer is right:[/b][ul][*]The demonstration developed into a riot.[/ul][b]Why the others are wrong:[/b][ul][*]Rose and elevated refer to height.[*]Expanded refers to size, not to becoming worse.[/ul][b]Answer:[/b] Developed"
+},
+{
+"fp": "48d8636f6f139018",
+"field": "question_text",
+"set": true,
+"new": "Choose the option that best completes the sentence. They told her that we would solve the problem ___"
+},
+{
+"fp": "48d8636f6f139018",
+"field": "explanation",
+"set": true,
+"new": "[b]Rule:[/b] A reflexive pronoun matches the subject of its clause.[br][b]Applying it:[/b][ul][*]The subject of 'would solve' is 'we', so 'ourselves'.[/ul][b]Why the others are wrong:[/b][ul][*]Herself, himself and themselves refer to other people.[/ul][b]Answer:[/b] Ourselves"
+},
+{
+"fp": "8caf99409e9fbe84",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fundamental means basic.[br][b]Why the answer is right:[/b][ul][*]The opposite is advanced.[/ul][b]Why the others are wrong:[/b][ul][*]Academic is not the opposite.[*]Subsidiary and secondary mean less important, not more complex.[/ul][b]Answer:[/b] Advanced"
+},
+{
+"fp": "b4210edbbd533419",
+"field": "question_text",
+"set": true,
+"new": "Choose the option nearest in meaning to the underlined word. He was such a [u]brilliant[/u] footballer!"
+},
+{
+"fp": "b4210edbbd533419",
+"field": "option_a",
+"set": true,
+"new": "an inspired"
+},
+{
+"fp": "b4210edbbd533419",
+"field": "option_b",
+"set": true,
+"new": "an intelligent"
+},
+{
+"fp": "b4210edbbd533419",
+"field": "option_c",
+"set": true,
+"new": "a dazzling"
+},
+{
+"fp": "b4210edbbd533419",
+"field": "option_d",
+"set": true,
+"new": "a skilful"
+},
+{
+"fp": "b4210edbbd533419",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A brilliant footballer is very good at the game.[br][b]Why the answer is right:[/b][ul][*]Brilliant here means skilful.[/ul][b]Why the others are wrong:[/b][ul][*]Inspired and intelligent refer to the mind.[*]Dazzling refers to the effect on onlookers.[/ul][b]Answer:[/b] A skilful"
+},
+{
+"fp": "169bd61d08f70585",
+"field": "question_text",
+"set": true,
+"new": "Choose the word that contains the sound represented by the phonetic symbols /bɔː/."
+},
+{
+"fp": "169bd61d08f70585",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] /bɔː/ is the sound of 'bore'.[br][b]Why the answer is right:[/b][ul][*]Bore is pronounced /bɔː/.[/ul][b]Why the others are wrong:[/b][ul][*]Warp is /wɔːp/; wander and wonder begin with /w/.[/ul][b]Answer:[/b] Bore"
+},
+{
+"fp": "cf287c7d762e69e8",
+"field": "question_text",
+"set": true,
+"new": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the appropriate answer. The THIRD-YEAR girls were commended by the principal."
+},
+{
+"fp": "cf287c7d762e69e8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Emphatic stress corrects the word the question got wrong.[br][b]Why the answer is right:[/b][ul][*]Stressing THIRD-YEAR answers 'Were the first-year girls commended by the principal?'[/ul][b]Why the others are wrong:[/b][ul][*]The other questions change 'commended', 'principal' or 'girls'.[/ul][b]Answer:[/b] Were the first-year girls commended by the principal?"
+},
+{
+"fp": "76cfc275018533dc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Spot has the short vowel /ɒ/.[br][b]Why the answer is right:[/b][ul][*]Slot also has /ɒ/.[/ul][b]Why the others are wrong:[/b][ul][*]Sport has /ɔː/, hurt /ɜː/ and glut /ʌ/.[/ul][b]Answer:[/b] Slot"
+},
+{
+"fp": "ab706c616df7b439",
+"field": "question_text",
+"set": true,
+"new": "The word in capital letters has the emphatic stress. Choose the question to which the sentence is the appropriate answer. The United States will host the next FIFA football competition."
+},
+{
+"fp": "ab706c616df7b439",
+"field": "option_c",
+"set": true,
+"new": "Will the United States fund the next FIFA football competition?"
+},
+{
+"fp": "ab706c616df7b439",
+"field": "option_d",
+"set": true,
+"new": "Will the United States host the next FIFA basketball competition?"
+},
+{
+"fp": "ab706c616df7b439",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Emphatic stress corrects the word the question got wrong.[br][b]Why the answer is right:[/b][ul][*]The stressed word is FIFA, which answers 'Will the United States host the next CAF football competition?'[/ul][b]Why the others are wrong:[/b][ul][*]Stressing FIFA does not answer questions about the country, the verb or the sport.[/ul][b]Answer:[/b] Will the United States host the next CAF football competition?"
+},
+{
+"fp": "6ed2e1470bf6e8a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Posh means smart and expensive.[br][b]Why the answer is right:[/b][ul][*]Modest cars are plain and inexpensive: the opposite of posh.[/ul][b]Why the others are wrong:[/b][ul][*]Rickety and dented describe poor condition.[*]Rugged means tough.[/ul][b]Answer:[/b] Modest"
+},
+{
+"fp": "85bc5b774cb0225f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A boxer guards his face with his hands closed.[br][b]Why the answer is right:[/b][ul][*]He holds his fists in front of his face.[/ul][b]Why the others are wrong:[/b][ul][*]Hands and palms are less exact; an elbow cannot be held in front of the face to block punches.[/ul][b]Answer:[/b] Fists"
+},
+{
+"fp": "1820c4632c5ef7bf",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, who did Bepo sell his car to as he planned to relocate?"
+},
+{
+"fp": "1820c4632c5ef7bf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo sold his car to the school's accountant.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The school's accountant"
+},
+{
+"fp": "79cd0037470ec8f9",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, how much did Bepo give his landlord's children as he left for the airport?"
+},
+{
+"fp": "79cd0037470ec8f9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He gave the landlord's children ₦5,000.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] ₦5000"
+},
+{
+"fp": "d31e20431a1f095f",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what course did Bepo study at the University of Benin?"
+},
+{
+"fp": "d31e20431a1f095f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo studied English/History Education at the University of Benin.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] English/ History Education"
+},
+{
+"fp": "a1afdc077dc1b8c0",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what subject was Sola teaching at Stardom Schools before she relocated to the UK?"
+},
+{
+"fp": "a1afdc077dc1b8c0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Sola taught Home Economics at Stardom Schools.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Home Economics"
+},
+{
+"fp": "731de73a1948b334",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which historical figure, according to the novel, translated the Bible into Yoruba?"
+},
+{
+"fp": "731de73a1948b334",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bishop Ajayi Crowther translated the Bible into Yoruba.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Bishop Ajayi Crowther"
+},
+{
+"fp": "f7a542e292bb6061",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what literary device is used in the expression \"under the world of tears\"?"
+},
+{
+"fp": "f7a542e292bb6061",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A metaphor says one thing is another, without 'like' or 'as'.[br][b]Why the answer is right:[/b][ul][*]'The world of tears' describes grief as a place: a metaphor.[/ul][b]Why the others are wrong:[/b][ul][*]The other figures of speech do not fit the expression.[/ul][b]Answer:[/b] Metaphor"
+},
+{
+"fp": "40a859357097e6b6",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was the mood at the beginning of the story when the principal walks to the podium?"
+},
+{
+"fp": "40a859357097e6b6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The mood is tense and uncertain as the principal walks to the podium.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Tense and uncertain"
+},
+{
+"fp": "9f2f3ba7c8e60907",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, when Mr Audu says, \"the MD is a witch and wizard rolled into one!\", what figure of speech is this?"
+},
+{
+"fp": "9f2f3ba7c8e60907",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A metaphor says one thing is another, without 'like' or 'as'.[br][b]Why the answer is right:[/b][ul][*]The MD is called a witch and wizard, not compared using 'like': a metaphor.[/ul][b]Why the others are wrong:[/b][ul][*]The other figures of speech do not fit the expression.[/ul][b]Answer:[/b] Metaphor"
+},
+{
+"fp": "87d76e2be36617ea",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster: \"You could see a rock carrying three other rocks on its head.\" What literary technique is being used?"
+},
+{
+"fp": "87d76e2be36617ea",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Personification gives human qualities or actions to things that are not human.[br][b]Why the answer is right:[/b][ul][*]Rocks are said to carry other rocks on their heads, like people: personification.[/ul][b]Why the others are wrong:[/b][ul][*]The other figures of speech do not fit the expression.[/ul][b]Answer:[/b] Personification"
+},
+{
+"fp": "9a39d6fd52eac603",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what attitude do most teachers display towards Bepo's reluctance to relocate?"
+},
+{
+"fp": "9a39d6fd52eac603",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Most teachers criticise and dismiss Bepo's reluctance to relocate.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Criticism and dismissiveness"
+},
+{
+"fp": "36690ec800a3d6ca",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did the students expect comments from the principal after Ikenna's speech?"
+},
+{
+"fp": "36690ec800a3d6ca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The principal always praised students after such good speeches.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The principal always appreciated students after such good speeches"
+},
+{
+"fp": "7b81c64f605c3e46",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why is Jos described as \"acrobatic\" in Ikenna's speech?"
+},
+{
+"fp": "7b81c64f605c3e46",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Jos is 'acrobatic' because of its terrain and balancing rock formations.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Beacause of its terrain and rock formations"
+},
+{
+"fp": "15d67cb056091124",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what figure of speech is used in “...the microphone dropped on the floor, sending a vexatious clatter out of the twin sound boxes”?"
+},
+{
+"fp": "15d67cb056091124",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Onomatopoeia uses words whose sound suggests their meaning.[br][b]Why the answer is right:[/b][ul][*]'Clatter' imitates the sound of the falling microphone: onomatopoeia.[/ul][b]Why the others are wrong:[/b][ul][*]The other figures of speech do not fit the expression.[/ul][b]Answer:[/b] Onomatopoeia"
+},
+{
+"fp": "9b96d45001a404ba",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the overall tone of the story can be described as"
+},
+{
+"fp": "9b96d45001a404ba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Looking back on Bepo's career, the story's tone is reflective.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Reflective"
+},
+{
+"fp": "19b5bdd22b39dd62",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did Mr Bepo finally decide to leave Nigeria?"
+},
+{
+"fp": "19b5bdd22b39dd62",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo left to reunite with his family and save his marriage.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To reunite with his family and avoid marital collapse"
+},
+{
+"fp": "363d79caad9d77fe",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was unique about Bepo’s initial job interview at Stardom?"
+},
+{
+"fp": "363d79caad9d77fe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He was interviewed by the founder himself.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He was interviewed by the founder"
+},
+{
+"fp": "8787e11871b48548",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what is the name of the director of Beesway Group of Schools?"
+},
+{
+"fp": "8787e11871b48548",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Mr Meko is the director of Beesway Group of Schools.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Mr Meko"
+},
+{
+"fp": "45b9b1280ce0a8ee",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what shocking behaviour did a UK student allegedly exhibit toward a Nigerian teacher, according to the novel?"
+},
+{
+"fp": "45b9b1280ce0a8ee",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]A UK student allegedly asked a Nigerian teacher, 'Are you an idiot?'[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Insulting him with 'Are you an idiot?'"
+},
+{
+"fp": "5a1b5b726de93aaa",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what gesture impressed Sola when her daughter Betty was hospitalised in the UK?"
+},
+{
+"fp": "5a1b5b726de93aaa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Emergency care arrived in under five minutes when Betty was ill.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Emergency care arrived in under 5 minutes"
+},
+{
+"fp": "281286ea454f52e8",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what kind of job did Akindele, the older Nigerian migrant, do when he first arrived in the US?"
+},
+{
+"fp": "281286ea454f52e8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Akindele first worked loading freight in the US.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Freight loading"
+},
+{
+"fp": "65577fc95d1efaaa",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what figure of speech is used in the expression \"...wouldn't have to clean 'dishes', as folks uncharitably say about washing corpses.\""
+},
+{
+"fp": "65577fc95d1efaaa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A euphemism is a mild word used in place of an unpleasant one.[br][b]Why the answer is right:[/b][ul][*]'Cleaning dishes' is a mild way of saying washing corpses: a euphemism.[/ul][b]Why the others are wrong:[/b][ul][*]The other figures of speech do not fit the expression.[/ul][b]Answer:[/b] Euphemism"
+},
+{
+"fp": "c745c5d80ec09466",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what city did Sola and her husband settle in within the UK?"
+},
+{
+"fp": "c745c5d80ec09466",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Sola and her husband settled in Manchester.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Manchester"
+},
+{
+"fp": "6e4df398bf4f674a",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what career did Bepo's wife Seri practice abroad?"
+},
+{
+"fp": "6e4df398bf4f674a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo's wife Seri worked abroad as a nurse.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Nurse"
+},
+{
+"fp": "0f8f5cf28f969eee",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster: “Tears trickled out of his eyes… More tears streamed from both eyes, competitively…” is an example of—"
+},
+{
+"fp": "0f8f5cf28f969eee",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Personification gives human qualities or actions to things that are not human.[br][b]Why the answer is right:[/b][ul][*]The tears are said to stream 'competitively', as if racing like people: personification.[/ul][b]Why the others are wrong:[/b][ul][*]The other figures of speech do not fit the expression.[/ul][b]Answer:[/b] Personification"
+},
+{
+"fp": "52d17bc08516c9e4",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster: “He brought his palms together like a supplicant” is an example of—"
+},
+{
+"fp": "52d17bc08516c9e4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A simile compares two things using 'like' or 'as'.[br][b]Why the answer is right:[/b][ul][*]'Like a supplicant' compares with 'like': a simile.[/ul][b]Why the others are wrong:[/b][ul][*]The other figures of speech do not fit the expression.[/ul][b]Answer:[/b] Simile"
+},
+{
+"fp": "d67d2b38d6b2ea44",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the Yoruba proverb \"The Oyingbo market never finds out a certain person did not even turn up\" means"
+},
+{
+"fp": "d67d2b38d6b2ea44",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]If one person stays away, the busy market does not notice: one absence makes no difference.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The market is always busy"
+},
+{
+"fp": "2050c020417c1d1d",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster: \"If you beat my height, you can’t beat my eyes.” What was Bepo trying to communicate here?"
+},
+{
+"fp": "2050c020417c1d1d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo means that no act of cheating will escape his eyes.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] No act of cheating will go uncaught"
+},
+{
+"fp": "4ee74e266ff79800",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why does the narrator employ a conversational tone in the narration of Bepo's story?"
+},
+{
+"fp": "4ee74e266ff79800",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The conversational tone makes the story easy to relate to.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To enhance relatability"
+},
+{
+"fp": "5ab54cefdd95304a",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, when the director of Beesway references the Yoruba proverb about vegetables plucked from a dumpsite, what was he trying to communicate to Bepo?"
+},
+{
+"fp": "5ab54cefdd95304a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The proverb means that a guilty person defends what no one questioned.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] People who feel guilty defend what wasn't questioned"
+},
+{
+"fp": "cd7a10c296042a79",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what figure of speech is used in \" He would look at the ceiling and at the faces before him, as though he had just returned from a dreamy wonderland”?"
+},
+{
+"fp": "cd7a10c296042a79",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A simile compares two things using 'like' or 'as'.[br][b]Why the answer is right:[/b][ul][*]'As though he had just returned' makes a comparison: a simile.[/ul][b]Why the others are wrong:[/b][ul][*]The other figures of speech do not fit the expression.[/ul][b]Answer:[/b] Simile"
+},
+{
+"fp": "c39d4893a89364a4",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster: “Mr Audu, the Fine Arts teacher, who was a bunch of biting humour…” What does this description of Mr Audu mean?"
+},
+{
+"fp": "c39d4893a89364a4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]'A bunch of biting humour' means a sharp, sarcastic wit.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He is sarcastic and has sharp, critical wit"
+},
+{
+"fp": "591cfbfa821a12cc",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster: “...his foot-dragging over the matter had pushed his marriage to the brink.” What does \"foot-dragging\" mean as used in the novel?"
+},
+{
+"fp": "591cfbfa821a12cc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Foot-dragging means reluctance to act promptly.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Reluctance to act promptly"
+},
+{
+"fp": "9eebfb4a440c949b",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Mrs Ibidun Gloss expressed deep appreciation to Bepo for contributing what she called an \"unrivalled quota\" to the growth of Stardom. What does \"unrivalled quota\" as used in the novel mean?"
+},
+{
+"fp": "9eebfb4a440c949b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]An 'unrivalled quota' is an exceptional contribution no one else matched.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Bepo's incomparable and exceptional contribution to the growth of the school"
+},
+{
+"fp": "144a89c3c60687a8",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which of the following is not a figure of speech used in J.P. Clark's poem \"Ibadan\" as referenced in the novel?"
+},
+{
+"fp": "144a89c3c60687a8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Clark's 'Ibadan' uses metaphor, simile and imagery, but not onomatopoeia.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Onomatopoeia"
+},
+{
+"fp": "c67bc81ff7a91ecb",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the following are current socio-economic realities depicted in the novel except"
+},
+{
+"fp": "c67bc81ff7a91ecb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The novel shows the Japa trend, bureaucracy and middle-class struggles, but not the decline of universities.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The declining condition of Nigerian universities"
+},
+{
+"fp": "4c4fa16f5ec10ac1",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the school nurse, Mrs Titi, fetched a handkerchief and offered it to him because"
+},
+{
+"fp": "4c4fa16f5ec10ac1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Mrs Titi offered the handkerchief because it was all she could do at that moment.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] It was all she could do at the moment"
+},
+{
+"fp": "7941bb387c11956b",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster: \"Red-tapism is found everywhere\" means"
+},
+{
+"fp": "7941bb387c11956b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Red-tapism means excessive official formality.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Excessive official formality is everywhere"
+},
+{
+"fp": "4358fec640622fc6",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster: 'If you beat my height, you can't beat my eyes' is a statement by"
+},
+{
+"fp": "4358fec640622fc6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo says 'If you beat my height, you can't beat my eyes'.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Bepo"
+},
+{
+"fp": "9ef06e9fa8f58969",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, how did Sola and her husband travel to London from Manchester every day?"
+},
+{
+"fp": "9ef06e9fa8f58969",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]They travelled between Manchester and London by rail.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] By rail"
+},
+{
+"fp": "52d3a4a39f7fd436",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster: \"Yes....That is what you paid the extra amount for. If you had followed the normal channel, you would still be there with them.\" To whom was this said?"
+},
+{
+"fp": "52d3a4a39f7fd436",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The statement was made to Bepo.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Bepo"
+},
+{
+"fp": "b07ab14a589d5768",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster: \"So, you have taken your madness to this level?\" Where was the statement made?"
+},
+{
+"fp": "b07ab14a589d5768",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]It was said at Beesway School.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] At Beesway School"
+},
+{
+"fp": "b1ba2343a52a53bf",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Bepo considered establishing a school because"
+},
+{
+"fp": "b1ba2343a52a53bf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo considered starting a school out of passion for education.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Of his passion for education"
+},
+{
+"fp": "959e6c27c890a7c6",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Bibi's scream diverted Mrs Ladele's attention from a movie on"
+},
+{
+"fp": "959e6c27c890a7c6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Mrs Ladele was watching a film about infidelity in marriage.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Infidelity in marriage"
+},
+{
+"fp": "0f211faf418b1c3d",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Bepo's retirement plan suggests that he was"
+},
+{
+"fp": "0f211faf418b1c3d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]His retirement plan shows a thoughtful man.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] A thoughtful man"
+},
+{
+"fp": "cc28bbbfcc870719",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what did Bepo believe was crucial for success in the transportation business?"
+},
+{
+"fp": "cc28bbbfcc870719",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo believed trustworthy drivers were crucial in transport business.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Finding trustworthy drivers"
+},
+{
+"fp": "2a8a7c3632a98d23",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was the essence of open days at Stardom Schools?"
+},
+{
+"fp": "2a8a7c3632a98d23",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Open days updated parents on academic activities.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] To update parents on academic activities"
+},
+{
+"fp": "dd5ef0c229a700a1",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, one of the challenges faced in General Hospitals cited in the novel is"
+},
+{
+"fp": "dd5ef0c229a700a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The novel cites large crowds at General Hospitals.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Large crowds"
+},
+{
+"fp": "2ff237c2fb017e20",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the contestant for the position of a prefect must have spent ... in the school."
+},
+{
+"fp": "2ff237c2fb017e20",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]A prefect candidate must have spent two sessions in the school.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Two sessions"
+},
+{
+"fp": "c33b6fcc33e7f621",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Bibi is always scared of Mr Ayesoro because of his"
+},
+{
+"fp": "c33b6fcc33e7f621",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bibi fears Mr Ayesoro because of his tribal marks.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Tribal marks"
+},
+{
+"fp": "6253683c03765c8e",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the stories of Nigerian migrants such as Sola, Hope, Riike and Akindele showed that, for those who have 'ja pa'"
+},
+{
+"fp": "6253683c03765c8e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The migrants' stories show that life abroad is not a bed of roses.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Life is not a bed of roses"
+},
+{
+"fp": "30deba9a76580791",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why was the Government teacher named 'Owala'?"
+},
+{
+"fp": "30deba9a76580791",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The Government teacher was called 'Owala' because of his wild face marks.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He had wild face marks"
+},
+{
+"fp": "2952f8d241fe5132",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, how did Stardom Schools curb late-coming?"
+},
+{
+"fp": "2952f8d241fe5132",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Stardom curbed late-coming by reducing boarding fees, so more students boarded.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] By reducing boarding fees"
+},
+{
+"fp": "8c054d640453b0ae",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Bepo worked in Stardom for over"
+},
+{
+"fp": "8c054d640453b0ae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo worked at Stardom for over two decades.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Two decades"
+},
+{
+"fp": "27583caab25858d9",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what joke did Bepo tell his students concerning his big eyes?"
+},
+{
+"fp": "27583caab25858d9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]His joke was that his big eyes would always catch whoever was cheating.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] His big eyes will always catch whoever was cheating"
+},
+{
+"fp": "28dcabe815e79e5e",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster: \"It's like hanging a snake in the roof and going to bed\". Who made this statement in The Lekki Headmaster ?"
+},
+{
+"fp": "28dcabe815e79e5e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The chairman made the statement about the snake in the roof.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] The chairman"
+},
+{
+"fp": "9134793c9adea73a",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster: 'You again...Mr Bepo? What business brings you out at this hour? Is this the students' hostel you are supposed to be minding?' What figure of speech is used in the clauses?"
+},
+{
+"fp": "9134793c9adea73a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A rhetorical question is asked for effect, not for an answer.[br][b]Why the answer is right:[/b][ul][*]The questions are asked to scold Bepo, not to get answers: rhetorical questions.[/ul][b]Why the others are wrong:[/b][ul][*]The other figures of speech do not fit the expression.[/ul][b]Answer:[/b] Rhetorical question"
+},
+{
+"fp": "b266bb72a1af4fe6",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what subject did Mr Justus Anabel handle at Stardom Schools?"
+},
+{
+"fp": "b266bb72a1af4fe6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Mr Justus Anabel taught Chemistry.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Chemistry"
+},
+{
+"fp": "1d65250839ef1e80",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what was Bepo's answer when Mrs Apeh asked him, 'What is the matter, principal?'"
+},
+{
+"fp": "1d65250839ef1e80",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo said nothing.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He said nothing"
+},
+{
+"fp": "d89aa155b79a1d66",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, what had happened to the parcel of land Stardom had in the school's neighbourhood?"
+},
+{
+"fp": "d89aa155b79a1d66",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Staff were using part of the land as a hidden car park.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Staff used part of it as a hidden car park"
+},
+{
+"fp": "54c97d4ba4006b14",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Bepo's experience during passport renewal exposes weaknesses in Nigeria's"
+},
+{
+"fp": "54c97d4ba4006b14",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The passport renewal shows weak public administrative services.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Public administrative services"
+},
+{
+"fp": "5b4e0a52267c2598",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did Bepo avoid processing his passport in Lagos?"
+},
+{
+"fp": "5b4e0a52267c2598",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He expected huge crowds and long delays in Lagos.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] He expected excessive crowds and long delays"
+},
+{
+"fp": "a026e05ddf8cca03",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Bepo's reflections on the \"Japa\" trend suggest that migration may"
+},
+{
+"fp": "a026e05ddf8cca03",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo's reflections suggest that migration may weaken attachment to cultural heritage.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Weaken attachment to cultural heritage"
+},
+{
+"fp": "10929fcbbaf0105a",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, during Bepo's farewell, the management's financial gift mainly symbolised"
+},
+{
+"fp": "10929fcbbaf0105a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The gift showed appreciation for outstanding service.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Appreciation for outstanding service"
+},
+{
+"fp": "31387d0f3db700dc",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the audience's silence during Bepo's emotional farewell speech demonstrated"
+},
+{
+"fp": "31387d0f3db700dc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The silence showed respect and empathy.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Respect and empathy"
+},
+{
+"fp": "72c09b9cdffbbe66",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the drama presentation during Bepo's farewell helped him realise that"
+},
+{
+"fp": "72c09b9cdffbbe66",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The drama showed him that humour was part of his leadership.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Humour was a defining aspect of his leadership"
+},
+{
+"fp": "7f3d43e3ce97b2a1",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Bepo's dream shortly before travelling mainly reflects his"
+},
+{
+"fp": "7f3d43e3ce97b2a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The dream reflects his psychological and emotional anxiety.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Psychological and emotional anxiety"
+},
+{
+"fp": "9b8456109c0a28ce",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the students' celebration when Bepo unexpectedly returned illustrates"
+},
+{
+"fp": "9b8456109c0a28ce",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The celebration shows genuine admiration and loyalty.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Genuine admiration and loyalty"
+},
+{
+"fp": "a3819c2b4bb9db22",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, throughout the novel, Bepo's leadership is best characterised by"
+},
+{
+"fp": "a3819c2b4bb9db22",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo leads with integrity, empathy and professionalism.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Integrity, empathy, and professionalism"
+},
+{
+"fp": "cd6523ead8c5ecd1",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the dominant message conveyed by The Lekki Headmaster is that"
+},
+{
+"fp": "cd6523ead8c5ecd1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The novel shows that good leadership rests on moral character and dedication.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Effective leadership depends on moral character and dedication"
+},
+{
+"fp": "c72877a1067011f4",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, which quality best explains why Chief David Aje entrusted the leadership of Stardom Schools to Bepo?"
+},
+{
+"fp": "c72877a1067011f4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Chief David Aje chose Bepo for his professional competence and qualifications.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] His professional competence and qualifications"
+},
+{
+"fp": "bbb9847156076228",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Bepo's emotional collapse during the assembly mainly serves to"
+},
+{
+"fp": "bbb9847156076228",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The collapse reveals the emotional burden he had been carrying.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Reveal the emotional burden he had been carrying"
+},
+{
+"fp": "6b400ca7ed5dc919",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Mrs Grace Apeh's immediate response to the principal's condition demonstrates her"
+},
+{
+"fp": "6b400ca7ed5dc919",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Mrs Grace Apeh's quick response shows administrative efficiency.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Administrative efficiency"
+},
+{
+"fp": "23a997e64f39c27f",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did Mrs Gloss become suspicious after seeing numerous cars parked on the school's land?"
+},
+{
+"fp": "23a997e64f39c27f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]She feared school funds had been misappropriated.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] She feared school funds might have been misappropriated"
+},
+{
+"fp": "456096c2bc4a737a",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the explanation provided by Jeremi Amos regarding the vehicles illustrates the importance of"
+},
+{
+"fp": "456096c2bc4a737a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Jeremi Amos explains that the staff cooperative society bought the vehicles: cooperatives support staff welfare.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Cooperative societies in staff welfare"
+},
+{
+"fp": "1389d90612ee2db2",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Chief Mrs Solape Bayo's concern over the cooperative funds reflects her fear that employees might"
+},
+{
+"fp": "1389d90612ee2db2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]She feared the staff might use the cooperative funds to set up a competing school.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Establish a competing educational institution"
+},
+{
+"fp": "a0368a4ef47bd16a",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Bepo's approach to excursions reflects his belief that education should combine"
+},
+{
+"fp": "a0368a4ef47bd16a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]Bepo's excursions combine classroom theory with practical national exposure.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Theory with practical national exposure"
+},
+{
+"fp": "6f1aee2b2c72feab",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, why did Bepo prefer exposing students to Nigerian historical sites before foreign trips?"
+},
+{
+"fp": "6f1aee2b2c72feab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]He wanted students to appreciate their national heritage first.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Students should first appreciate their national heritage"
+},
+{
+"fp": "bf1f4da7095ab70c",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, Bepo's reaction at the Black Heritage Museum reveals his"
+},
+{
+"fp": "bf1f4da7095ab70c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]At the museum Bepo is moved by historical injustice.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Emotional sensitivity to historical injustice"
+},
+{
+"fp": "4d9f287c8168ab05",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, the visit to Ajegunle was primarily intended to teach students that"
+},
+{
+"fp": "4d9f287c8168ab05",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recall Kabir Alabi Garba's The Lekki Headmaster.[br][b]Why the answer is right:[/b][ul][*]The Ajegunle visit taught that education can transform lives.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not match what happens in the novel.[/ul][b]Answer:[/b] Education can transform lives"
+},
+{
+"fp": "b55eb3e8611530bd",
+"field": "question_text",
+"set": true,
+"new": "In Kabir Alabi Garba's The Lekki Headmaster, a speaker says, 'Ma, it's not everyone that brings their cars into the school.' What other term could he have used in place of 'their'?"
+},
+{
+"fp": "b55eb3e8611530bd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Everyone' is singular, so in formal English the pronoun can be 'his or her'.[br][b]Why the answer is right:[/b][ul][*]'It's not everyone that brings his or her car' keeps the pronoun singular.[/ul][b]Why the others are wrong:[/b][ul][*]'Those', 'there' and 'that' do not work as possessive pronouns here.[/ul][b]Answer:[/b] His or her"
 }
 ]
