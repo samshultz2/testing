@@ -158165,5 +158165,838 @@
 "set": true,
 "new": "[b]Key idea:[/b] In The Tempest, Alonso's ship was returning from his daughter Claribel's wedding.[br][b]Why the answer is right:[/b][ul][*]The wedding took place in Tunis.[/ul][b]Why the others are wrong:[/b][ul][*]Milan and Naples are the lords' homes; Algiers is Sycorax's home.[/ul][b]Answer:[/b] Tunis",
 "ofp": "c039214cd5e8b835"
+},
+{
+"fp": "5de10e5e1b23098e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Let me speak like yourself, and lay a sentence' — the Duke offers a wise saying to help.[br][b]Why the answer is right:[/b][ul][*]To lay a sentence is to give advice.[/ul][b]Why the others are wrong:[/b][ul][*]He is not judging guilt or criticising.[/ul][b]Answer:[/b] Give advice",
+"ofp": "1a8e84397e9d9141"
+},
+{
+"fp": "5cb26330f2d16d7e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Remove your thought; it doth abuse your bosom' tells the listener the suspicion wrongs them.[br][b]Why the answer is right:[/b][ul][*]You demean yourself by thinking so.[/ul][b]Why the others are wrong:[/b][ul][*]It is not about wisdom, suicide or gratitude.[/ul][b]Answer:[/b] You demean yourself by thinking so",
+"ofp": "91f959670b436c62"
+},
+{
+"fp": "622691dad9120009",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Words making kingdoms rise is a huge exaggeration of a writer's power.[br][b]Why the answer is right:[/b][ul][*]Hyperbole.[/ul][b]Why the others are wrong:[/b][ul][*]It is not irony, metonymy or paradox.[/ul][b]Answer:[/b] Hyperbole",
+"ofp": "213afbc8f823d032"
+},
+{
+"fp": "320a1ed30e5a7a5c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Julius Caesar' names the play after its title character.[br][b]Why the answer is right:[/b][ul][*]An eponym is a name that gives a work its title.[/ul][b]Why the others are wrong:[/b][ul][*]There is no pause, contradiction or zeugma.[/ul][b]Answer:[/b] Eponym",
+"ofp": "29c9c96396fe740b"
+},
+{
+"fp": "b472c642ac2c71e7",
+"field": "option_d",
+"set": true,
+"new": "The Blood of a Stranger",
+"ofp": "409a05713c0a067b"
+},
+{
+"fp": "b472c642ac2c71e7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Blood of a Stranger is by Dele Charley of Sierra Leone.[br][b]Why the answer is right:[/b][ul][*]It is the play by an African playwright.[/ul][b]Why the others are wrong:[/b][ul][*]Goldsmith is British, Hansberry is American, and Lonely Days is a novel.[/ul][b]Answer:[/b] The Blood of a Stranger",
+"ofp": "409a05713c0a067b"
+},
+{
+"fp": "dfb0ebe1555b487e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gratiano says 'Did he live now' of Desdemona's dead father.[br][b]Why the answer is right:[/b][ul][*]Brabantio.[/ul][b]Why the others are wrong:[/b][ul][*]Montano and Lodovico are alive and present.[/ul][b]Answer:[/b] Brabantio",
+"ofp": "50d887a5b4464863"
+},
+{
+"fp": "1d485f4ca535df3a",
+"field": "correct_option",
+"old": "C",
+"new": "A",
+"ofp": "6217b46aed728da9"
+},
+{
+"fp": "1d485f4ca535df3a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Brabantio would 'curse his better angel' and 'fall to reprobation': he would take his own life.[br][b]Why the answer is right:[/b][ul][*]Do a desperate turn means commit suicide.[/ul][b]Why the others are wrong:[/b][ul][*]He could not disown or confront anyone after her death.[/ul][b]Answer:[/b] Commit suicide",
+"ofp": "6217b46aed728da9"
+},
+{
+"fp": "54323b519e0c4a89",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When Othello says Iago told him of Cassio, Emilia sees her husband's lies.[br][b]Why the answer is right:[/b][ul][*]Emilia realises her culpability.[/ul][b]Why the others are wrong:[/b][ul][*]Cassio is not killed here; Roderigo is already dead.[/ul][b]Answer:[/b] Emilia realises her culpability",
+"ofp": "bc2cecf802929fcc"
+},
+{
+"fp": "25e8c6ef1637d513",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nationalisation means the state takes over full ownership.[br][b]Why the answer is right:[/b][ul][*]The state becomes the only shareholder.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a major or equal shareholder.[/ul][b]Answer:[/b] The only shareholder",
+"ofp": "1f0852cbe9048c03"
+},
+{
+"fp": "b9c0ce3b8a58b5fd",
+"field": "question_text",
+"set": true,
+"new": "The mode of transportation noted for on-time dependability and low cost per unit of goods carried is",
+"ofp": "5ec5d0aa5ede1acc"
+},
+{
+"fp": "b9c0ce3b8a58b5fd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pipelines run all the time at very low cost per unit for liquids and gas.[br][b]Why the answer is right:[/b][ul][*]Pipeline.[/ul][b]Why the others are wrong:[/b][ul][*]Air is costly; road and rail are less dependable.[/ul][b]Answer:[/b] Pipe line",
+"ofp": "5ec5d0aa5ede1acc"
+},
+{
+"fp": "4ee5b6e93fa66a4b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Members of a thrift and credit society borrow on the strength of their standing in the group.[br][b]Why the answer is right:[/b][ul][*]Thrift society.[/ul][b]Why the others are wrong:[/b][ul][*]Banks lend against collateral.[/ul][b]Answer:[/b] Thrift society",
+"ofp": "dfb04dde00d38b47"
+},
+{
+"fp": "84467ef1bbf8c0d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Sale of Goods Act (1893) was the first law protecting buyers.[br][b]Why the answer is right:[/b][ul][*]Sale of Goods Act.[/ul][b]Why the others are wrong:[/b][ul][*]The other laws came later.[/ul][b]Answer:[/b] Sales of Goods Act",
+"ofp": "bcf3b682c38d4eb5"
+},
+{
+"fp": "f14c988c327a216c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Sale of Goods Act (1893) was the first law protecting buyers.[br][b]Why the answer is right:[/b][ul][*]Sale of Goods Act.[/ul][b]Why the others are wrong:[/b][ul][*]The other laws came later.[/ul][b]Answer:[/b] Sale of goods act",
+"ofp": "ec3073b5059557c3"
+},
+{
+"fp": "9c44e32777f656e9",
+"field": "correct_option",
+"old": "C",
+"new": "D",
+"ofp": "c7f35a942312dc0d"
+},
+{
+"fp": "9c44e32777f656e9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When a court takes over a company to pay its debts and close it, that is liquidation (winding up).[br][b]Why the answer is right:[/b][ul][*]Liquidation.[/ul][b]Why the others are wrong:[/b][ul][*]Bankruptcy applies to individuals; closure and distress are not court processes.[/ul][b]Answer:[/b] Liquidation",
+"ofp": "c7f35a942312dc0d"
+},
+{
+"fp": "411567bdafb10c38",
+"field": "correct_option",
+"old": "D",
+"new": "A",
+"ofp": "e04f2258bb1de49e"
+},
+{
+"fp": "411567bdafb10c38",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A documentary bill is a bill of exchange with the shipping documents attached.[br][b]Why the answer is right:[/b][ul][*]Sales invoice, bill of lading and insurance certificate.[/ul][b]Why the others are wrong:[/b][ul][*]There is no 'clean bill' or 'FOB certificate' among the documents.[/ul][b]Answer:[/b] . sales invoice, bill of lading and insurance certificate",
+"ofp": "e04f2258bb1de49e"
+},
+{
+"fp": "0fea3159e37d5ce3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A floating policy covers many shipments under one sum insured.[br][b]Why the answer is right:[/b][ul][*]Marine insurance.[/ul][b]Why the others are wrong:[/b][ul][*]It is not used for motor or fire cover.[/ul][b]Answer:[/b] Marine insurance",
+"ofp": "75ef9752c95da1bb"
+},
+{
+"fp": "0e7843da9a17c740",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A government engineer serves the public through the state, not a person directly.[br][b]Why the answer is right:[/b][ul][*]Indirect service.[/ul][b]Why the others are wrong:[/b][ul][*]Direct services are personal, like doctors.[/ul][b]Answer:[/b] Indirect service",
+"ofp": "1b8a7e2163086d5d"
+},
+{
+"fp": "725c418b4470ce80",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Trade and its aids widen the range of economic activities.[br][b]Why the answer is right:[/b][ul][*]Trading and aids to trade.[/ul][b]Why the others are wrong:[/b][ul][*]Each pair alone is narrower.[/ul][b]Answer:[/b] Trading and aids to trade",
+"ofp": "fe1bdd3752be0cbe"
+},
+{
+"fp": "7780636e351cf753",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The rate the Central Bank charges banks for loans is the bank rate.[br][b]Why the answer is right:[/b][ul][*]Bank rates.[/ul][b]Why the others are wrong:[/b][ul][*]Interest and charges are general terms.[/ul][b]Answer:[/b] Bank rates",
+"ofp": "850784d875d5efd3"
+},
+{
+"fp": "62b5a356471e062e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Chambers of Commerce organise trade fairs, e.g. the Lagos International Trade Fair.[br][b]Why the answer is right:[/b][ul][*]Chambers of Commerce.[/ul][b]Why the others are wrong:[/b][ul][*]MAN and ministries support them.[/ul][b]Answer:[/b] Chambers of Commerce",
+"ofp": "397fbb7262b2cf87"
+},
+{
+"fp": "ac3cb61a8a343d09",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The capital account records investment and long-term lending.[br][b]Why the answer is right:[/b][ul][*]I and II only.[/ul][b]Why the others are wrong:[/b][ul][*]Reserves and short-term flows are separate items.[/ul][b]Answer:[/b] I & II only",
+"ofp": "0369a5a61338e515"
+},
+{
+"fp": "96fcf6515a126c95",
+"field": "question_text",
+"set": true,
+"new": "Which of the following enjoins buyers to examine goods thoroughly before making a purchase?",
+"ofp": "8df763591892299d"
+},
+{
+"fp": "96fcf6515a126c95",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Let the buyer beware': the buyer must inspect goods.[br][b]Why the answer is right:[/b][ul][*]Caveat emptor.[/ul][b]Why the others are wrong:[/b][ul][*]Uberrimae fidei is utmost good faith.[/ul][b]Answer:[/b] Caveat emptor",
+"ofp": "8df763591892299d"
+},
+{
+"fp": "cf9f9b2e156daab1",
+"field": "question_text",
+"set": true,
+"new": "UTC, Kingsway Stores and Leventis Stores are typical examples of",
+"ofp": "e4a05d3b0b1ee4d5"
+},
+{
+"fp": "cf9f9b2e156daab1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] UTC, Kingsway and Leventis had many departments under one roof.[br][b]Why the answer is right:[/b][ul][*]Department stores.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not shops.[/ul][b]Answer:[/b] Department stores",
+"ofp": "e4a05d3b0b1ee4d5"
+},
+{
+"fp": "a5352a89c425ddcd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A partner becoming dormant does not end a partnership.[br][b]Why the answer is right:[/b][ul][*]One partner becomes dormant.[/ul][b]Why the others are wrong:[/b][ul][*]Expiry, end of venture, consent and bankruptcy can dissolve it.[/ul][b]Answer:[/b] One partner becomes dormant",
+"ofp": "dd2dbd6bccc8c62d"
+},
+{
+"fp": "749aa2e7e4fe2595",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Public liability insurance covers injury to members of the public on the premises.[br][b]Why the answer is right:[/b][ul][*]Public liability insurance.[/ul][b]Why the others are wrong:[/b][ul][*]Fidelity covers staff theft.[/ul][b]Answer:[/b] Public liability insurance",
+"ofp": "3a161a912efba75d"
+},
+{
+"fp": "8043fee7fa15b253",
+"field": "correct_option",
+"old": "A",
+"new": "C",
+"ofp": "a68455963ab172d9"
+},
+{
+"fp": "8043fee7fa15b253",
+"field": "option_a",
+"set": true,
+"new": "Takes any available route",
+"ofp": "a68455963ab172d9"
+},
+{
+"fp": "8043fee7fa15b253",
+"field": "option_b",
+"set": true,
+"new": "Fast over short distances",
+"ofp": "a68455963ab172d9"
+},
+{
+"fp": "8043fee7fa15b253",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Road transport needs goods to be loaded and unloaded often.[br][b]Why the answer is right:[/b][ul][*]Increased handling of goods.[/ul][b]Why the others are wrong:[/b][ul][*]The others are advantages.[/ul][b]Answer:[/b] Increased handling of goods",
+"ofp": "a68455963ab172d9"
+},
+{
+"fp": "aca19c340e1661fe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In deferred payment, ownership passes at once; in hire purchase it passes at the end.[br][b]Why the answer is right:[/b][ul][*]Deferred payment.[/ul][b]Why the others are wrong:[/b][ul][*]Cash with order and cash on delivery are single payments.[/ul][b]Answer:[/b] Deferred payment",
+"ofp": "964565d6e3437973"
+},
+{
+"fp": "ee7e71534994cca8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A brand name like 'Three Crown' marks a product.[br][b]Why the answer is right:[/b][ul][*]Branding.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a patent or copyright.[/ul][b]Answer:[/b] Branding",
+"ofp": "0c234d4a0554aa86"
+},
+{
+"fp": "e18943ebd75ce0d0",
+"field": "question_text",
+"set": true,
+"new": "Quantity discount is offered to persuade the buyer to",
+"ofp": "3405e8d5570a4a73"
+},
+{
+"fp": "e18943ebd75ce0d0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A quantity discount rewards buying in bulk.[br][b]Why the answer is right:[/b][ul][*]Buy more.[/ul][b]Why the others are wrong:[/b][ul][*]Cash discount rewards prompt payment.[/ul][b]Answer:[/b] Buy more",
+"ofp": "3405e8d5570a4a73"
+},
+{
+"fp": "b5c1220ceaa20512",
+"field": "correct_option",
+"old": "C",
+"new": "B",
+"ofp": "b04dd6cbe3640b41"
+},
+{
+"fp": "b5c1220ceaa20512",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Ports Authority runs docks, storage and water traffic.[br][b]Why the answer is right:[/b][ul][*]Providing parking space for vehicles is not its job.[/ul][b]Why the others are wrong:[/b][ul][*]The others are its functions.[/ul][b]Answer:[/b] Providing parking space for vehicles",
+"ofp": "b04dd6cbe3640b41"
+},
+{
+"fp": "a1e8023bc37af88a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Indigenisation puts business in citizens' hands.[br][b]Why the answer is right:[/b][ul][*]Fosters self-reliance.[/ul][b]Why the others are wrong:[/b][ul][*]It does not share risk or check citizens.[/ul][b]Answer:[/b] Fosters self-reliance",
+"ofp": "a98094e7900292d9"
+},
+{
+"fp": "191516b30e4c2118",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Indigenisation puts business in citizens' hands.[br][b]Why the answer is right:[/b][ul][*]Fosters self-reliance.[/ul][b]Why the others are wrong:[/b][ul][*]It does not share risk or check citizens.[/ul][b]Answer:[/b] Fosters self-reliance",
+"ofp": "2cef882b060bd4ca"
+},
+{
+"fp": "2544e1dc66833410",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is not suitable for hire purchase?",
+"ofp": "4c4c59c766db15b6"
+},
+{
+"fp": "2544e1dc66833410",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hire purchase suits durable goods that keep value.[br][b]Why the answer is right:[/b][ul][*]Textiles.[/ul][b]Why the others are wrong:[/b][ul][*]Furniture, fridges and machines are durable.[/ul][b]Answer:[/b] Textiles",
+"ofp": "4c4c59c766db15b6"
+},
+{
+"fp": "7e6412188286fcee",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clearing and forwarding agents arrange shipping of goods.[br][b]Why the answer is right:[/b][ul][*]Clearing and forwarding agents.[/ul][b]Why the others are wrong:[/b][ul][*]Port, customs and airport bodies do not book cargo.[/ul][b]Answer:[/b] Clearing and forwarding agents",
+"ofp": "680af212f1fc8e25"
+},
+{
+"fp": "93cd0aa288d3c3f7",
+"field": "correct_option",
+"old": "C",
+"new": "D",
+"ofp": "7f4261a98d662370"
+},
+{
+"fp": "93cd0aa288d3c3f7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tope hid the cooking, a material fact, from the insurer.[br][b]Why the answer is right:[/b][ul][*]Utmost good faith.[/ul][b]Why the others are wrong:[/b][ul][*]Indemnity and proximate cause do not stop the claim.[/ul][b]Answer:[/b] Utmost good faith",
+"ofp": "7f4261a98d662370"
+},
+{
+"fp": "e52944168469871b",
+"field": "correct_option",
+"old": "A",
+"new": "D",
+"ofp": "4fd1527e6eeed793"
+},
+{
+"fp": "e52944168469871b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lake Chad Basin Commission, ECOWAS and the EU group countries in a region.[br][b]Why the answer is right:[/b][ul][*]The IMF is a world financial body, not a grouping.[/ul][b]Why the others are wrong:[/b][ul][*]The other three are groupings.[/ul][b]Answer:[/b] International Monetary Fund",
+"ofp": "4fd1527e6eeed793"
+},
+{
+"fp": "fe3c9371ac73156c",
+"field": "correct_option",
+"old": "B",
+"new": "C",
+"ofp": "5c215311a95faa21"
+},
+{
+"fp": "fe3c9371ac73156c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Warehousing stores goods, keeps them safe and steadies prices.[br][b]Why the answer is right:[/b][ul][*]Production ahead of demand is done by producers.[/ul][b]Why the others are wrong:[/b][ul][*]The other three are warehousing functions.[/ul][b]Answer:[/b] Production ahead of demand",
+"ofp": "5c215311a95faa21"
+},
+{
+"fp": "97f890358f5398d7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A public limited company sells shares to the public.[br][b]Why the answer is right:[/b][ul][*]Public limited company.[/ul][b]Why the others are wrong:[/b][ul][*]Freight, charge and dock due are not businesses.[/ul][b]Answer:[/b] Public limited company",
+"ofp": "b048afea72e3d976"
+},
+{
+"fp": "152892be9214cd49",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Commercialised firms charge full prices.[br][b]Why the answer is right:[/b][ul][*]Prices of the product increase.[/ul][b]Why the others are wrong:[/b][ul][*]Efficiency usually improves.[/ul][b]Answer:[/b] Prices of the product increase",
+"ofp": "cfd5c4f2927dfc24"
+},
+{
+"fp": "268968f8174d9cbb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An accounting period is the time covered by financial statements.[br][b]Why the answer is right:[/b][ul][*]Usually one year.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a tax or credit period.[/ul][b]Answer:[/b] Time span, usually one year, covered by financial statement",
+"ofp": "945947bfdf23edee"
+},
+{
+"fp": "42ebc5f9d1a1b3ac",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The matching concept sets revenue against the costs of earning it.[br][b]Why the answer is right:[/b][ul][*]Matching concept.[/ul][b]Why the others are wrong:[/b][ul][*]Consistency means the same methods each year.[/ul][b]Answer:[/b] Matching concept",
+"ofp": "05504b4d23c2d4f4"
+},
+{
+"fp": "0ca9ec0766f3e11b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Prudence: count profit when made, provide for all losses.[br][b]Why the answer is right:[/b][ul][*]Conservatism.[/ul][b]Why the others are wrong:[/b][ul][*]Materiality and objectivity differ.[/ul][b]Answer:[/b] Conservatism",
+"ofp": "6da79c6505898a32"
+},
+{
+"fp": "899075c16d6c4c11",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Investors and lenders use accounts to judge future cash flows.[br][b]Why the answer is right:[/b][ul][*]Future cash flows.[/ul][b]Why the others are wrong:[/b][ul][*]Taxes and pay are not their aim.[/ul][b]Answer:[/b] Future cash flows of the company",
+"ofp": "e735aa55cc2cf97e"
+},
+{
+"fp": "5431e103e1eb641b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An electronics dealer buys generators to sell.[br][b]Why the answer is right:[/b][ul][*]Debit purchases and credit cash.[/ul][b]Why the others are wrong:[/b][ul][*]They are stock, not fixed assets.[/ul][b]Answer:[/b] Debit purchases account and credit cash account",
+"ofp": "37fdcfb6846a89c4"
+},
+{
+"fp": "79f633d89187c046",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Installation costs are part of a fixed asset's cost.[br][b]Why the answer is right:[/b][ul][*]Added to the asset.[/ul][b]Why the others are wrong:[/b][ul][*]It is not ordinary wages.[/ul][b]Answer:[/b] Additional cost to the asset",
+"ofp": "16b8e51984ff2472"
+},
+{
+"fp": "94b0977db9dff95f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Double entry: debit the receiver, credit the giver.[br][b]Why the answer is right:[/b][ul][*]Debit receiving, credit giving.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not the rule.[/ul][b]Answer:[/b] Debit the receiving account and credit the giving account",
+"ofp": "c7e563b214189203"
+},
+{
+"fp": "8af397f954737e30",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A freezer is a fixed asset posted to an expense account.[br][b]Why the answer is right:[/b][ul][*]Error of principle.[/ul][b]Why the others are wrong:[/b][ul][*]No figures are reversed.[/ul][b]Answer:[/b] Error of principle",
+"ofp": "da4fc7904ee5b53d"
+},
+{
+"fp": "4e3d096e360d8c99",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Folio numbers cross-reference entries.[br][b]Why the answer is right:[/b][ul][*]Referencing.[/ul][b]Why the others are wrong:[/b][ul][*]They are not details.[/ul][b]Answer:[/b] Referencing purposes",
+"ofp": "364c8275d19a8eb6"
+},
+{
+"fp": "0413bb23744a3d31",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A suspense account holds a difference until the error is found.[br][b]Why the answer is right:[/b][ul][*]Item involved is unknown.[/ul][b]Why the others are wrong:[/b][ul][*]Errors not affecting agreement need no suspense.[/ul][b]Answer:[/b] Item involved is unknown",
+"ofp": "ed3cb358858bbb76"
+},
+{
+"fp": "6a643a009055ee61",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Discount columns are memorandum totals posted to discount accounts.[br][b]Why the answer is right:[/b][ul][*]They are not part of double entry.[/ul][b]Why the others are wrong:[/b][ul][*]Discounts are not cash items.[/ul][b]Answer:[/b] Do not form part of double entry",
+"ofp": "3e62c86ff2c0d900"
+},
+{
+"fp": "0d3ecc93823ca48e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Petty cash is debited when the float is set up and refilled.[br][b]Why the answer is right:[/b][ul][*]Established and replenished.[/ul][b]Why the others are wrong:[/b][ul][*]Spending is a credit.[/ul][b]Answer:[/b] When the fund is established and every time it is replenished",
+"ofp": "3f0dcfb25e108578"
+},
+{
+"fp": "04ea262c65a5cd7c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Unpresented cheques are deducted from the bank statement balance.[br][b]Why the answer is right:[/b][ul][*]Unpresented cheques.[/ul][b]Why the others are wrong:[/b][ul][*]Charges affect the cash book.[/ul][b]Answer:[/b] Unpresented cheques",
+"ofp": "1975afe3c54a0c40"
+},
+{
+"fp": "7f88f79a27dcc1f0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A balance sheet shows position at one date.[br][b]Why the answer is right:[/b][ul][*]Balance sheet.[/ul][b]Why the others are wrong:[/b][ul][*]P&L covers a period.[/ul][b]Answer:[/b] Balance sheet",
+"ofp": "97b2dc09478f4b3a"
+},
+{
+"fp": "635d634924ecac1d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Net profit is gross profit less expenses plus other income.[br][b]Why the answer is right:[/b][ul][*]Eliminate expenses and add other income.[/ul][b]Why the others are wrong:[/b][ul][*]Purchases are not deducted directly.[/ul][b]Answer:[/b] Eliminating all expenses from gross profit and adding any other income",
+"ofp": "4a9b374f0f4e430e"
+},
+{
+"fp": "2ab5dbabe069e09d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bad debts recovered are income.[br][b]Why the answer is right:[/b][ul][*]Income in the profit and loss account.[/ul][b]Why the others are wrong:[/b][ul][*]They are not an expense.[/ul][b]Answer:[/b] Income in the profit and loss account",
+"ofp": "96d43aa0017ea10d"
+},
+{
+"fp": "f3a3b483cd4d9686",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Purchases journal totals go to the creditors control account.[br][b]Why the answer is right:[/b][ul][*]Purchases journal.[/ul][b]Why the others are wrong:[/b][ul][*]Debtors ledger is for sales.[/ul][b]Answer:[/b] Purchases journal",
+"ofp": "35334e673b97e6d8"
+},
+{
+"fp": "9cef98308be6fdc1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wages of factory workers who make goods are direct labour.[br][b]Why the answer is right:[/b][ul][*]Factory workers' salary.[/ul][b]Why the others are wrong:[/b][ul][*]The others are overheads.[/ul][b]Answer:[/b] Factory workers' salary",
+"ofp": "a02a2c5d32b7c11d"
+},
+{
+"fp": "2567788126876e87",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Receipts and payments includes all cash of the year.[br][b]Why the answer is right:[/b][ul][*]All receipts and payments regardless of period.[/ul][b]Why the others are wrong:[/b][ul][*]Income and expenditure uses accruals.[/ul][b]Answer:[/b] Deals with all receipts and payments in the year regardless of the time it relates to, the latter is for just that year",
+"ofp": "e2d82b53e2bd9753"
+},
+{
+"fp": "a4fba751e3b8d32a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Profit from a club's trading account goes to income and expenditure.[br][b]Why the answer is right:[/b][ul][*]Income and expenditure account.[/ul][b]Why the others are wrong:[/b][ul][*]Receipts account is cash only.[/ul][b]Answer:[/b] Income and expenditure account",
+"ofp": "638689852653afec"
+},
+{
+"fp": "5499406f90fa93ad",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Partnership accounts have an appropriation account.[br][b]Why the answer is right:[/b][ul][*]Appropriation account.[/ul][b]Why the others are wrong:[/b][ul][*]Sole traders also have capital and drawings.[/ul][b]Answer:[/b] Appropriation account",
+"ofp": "aef84a2af52ac441"
+},
+{
+"fp": "beb82587bd5d7d46",
+"field": "correct_option",
+"old": "B",
+"new": "A",
+"ofp": "eb5ad20e794c2062"
+},
+{
+"fp": "beb82587bd5d7d46",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Goodwill is recorded only when bought.[br][b]Why the answer is right:[/b][ul][*]Purchased at a price.[/ul][b]Why the others are wrong:[/b][ul][*]Other goodwill is written off.[/ul][b]Answer:[/b] Purchased at a certain price",
+"ofp": "eb5ad20e794c2062"
+},
+{
+"fp": "c55b4c023833e28e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Admitting a partner technically ends the old partnership.[br][b]Why the answer is right:[/b][ul][*]Admission of a new partner.[/ul][b]Why the others are wrong:[/b][ul][*]Moving office or buying assets does not.[/ul][b]Answer:[/b] Admission of a new partner",
+"ofp": "605347b58d2760d9"
+},
+{
+"fp": "28fc9660951cc96b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Money for shares: debit bank, credit share capital.[br][b]Why the answer is right:[/b][ul][*]Debit bank, credit share capital.[/ul][b]Why the others are wrong:[/b][ul][*]The reverse is wrong.[/ul][b]Answer:[/b] Debit bank or cash account and credit share capital and/or premium account",
+"ofp": "d25b29aaec9bdcc0"
+},
+{
+"fp": "50672fe7221470b4",
+"field": "option_b",
+"set": true,
+"new": "articles of association",
+"ofp": "7d39df6c3e4b4680"
+},
+{
+"fp": "50672fe7221470b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Articles of Association set internal rules.[br][b]Why the answer is right:[/b][ul][*]Articles of association.[/ul][b]Why the others are wrong:[/b][ul][*]The memorandum covers external matters.[/ul][b]Answer:[/b] Articles of association",
+"ofp": "7d39df6c3e4b4680"
+},
+{
+"fp": "b175a02635bca3a8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ratios help decision making.[br][b]Why the answer is right:[/b][ul][*]Facilitate decision making.[/ul][b]Why the others are wrong:[/b][ul][*]They do not detect fraud.[/ul][b]Answer:[/b] Facilitate decision making",
+"ofp": "347d143c2bbb7547"
+},
+{
+"fp": "f50846032bc28db7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Spending used up within the period is recurrent.[br][b]Why the answer is right:[/b][ul][*]Recurrent expenditure.[/ul][b]Why the others are wrong:[/b][ul][*]Capital spending lasts.[/ul][b]Answer:[/b] Recurrent expenditure",
+"ofp": "20b9d93648167990"
+},
+{
+"fp": "ebe129d224d7ace4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A debt service fund pays interest on borrowing.[br][b]Why the answer is right:[/b][ul][*]Debt Service Fund.[/ul][b]Why the others are wrong:[/b][ul][*]Special revenue funds are other purposes.[/ul][b]Answer:[/b] Debt Service Fund",
+"ofp": "667a470e171045b0"
+},
+{
+"fp": "e86d1771a004405e",
+"field": "question_text",
+"set": true,
+"new": "The cash basis of accounting requires the recognition of revenue only when it is",
+"ofp": "7d93924a775b6775"
+},
+{
+"fp": "e86d1771a004405e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cash basis: revenue when money is received.[br][b]Why the answer is right:[/b][ul][*]Received.[/ul][b]Why the others are wrong:[/b][ul][*]Not when due or earned.[/ul][b]Answer:[/b] Received",
+"ofp": "7d93924a775b6775"
+},
+{
+"fp": "3cba1d2686df572b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Each item in a budget is a vote.[br][b]Why the answer is right:[/b][ul][*]Vote.[/ul][b]Why the others are wrong:[/b][ul][*]Not a grant or loan.[/ul][b]Answer:[/b] Vote",
+"ofp": "a1d7c0dde10e1f98"
+},
+{
+"fp": "8ddff266d5d25462",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bigger firms separated owners from managers, needing accounts.[br][b]Why the answer is right:[/b][ul][*]Growth in size of businesses.[/ul][b]Why the others are wrong:[/b][ul][*]Minerals did not.[/ul][b]Answer:[/b] The growth in size of businesses and separation of ownership and management",
+"ofp": "554418a8bc5e6f91"
+},
+{
+"fp": "5fc368848d23b1bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The accrual concept: profit is revenue less expenses incurred.[br][b]Why the answer is right:[/b][ul][*]Accrual concept.[/ul][b]Why the others are wrong:[/b][ul][*]Prudence is caution.[/ul][b]Answer:[/b] Accrual concept",
+"ofp": "f98b8950e48a2aeb"
+},
+{
+"fp": "ce69f678ac3c8e40",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A good system serves internal and external users.[br][b]Why the answer is right:[/b][ul][*]Internal and external reporting.[/ul][b]Why the others are wrong:[/b][ul][*]The others are narrow.[/ul][b]Answer:[/b] On internal and external reporting for managers and third parties",
+"ofp": "6962d5c2b7216a19"
+},
+{
+"fp": "e63795854ee284a4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Invoices and debit notes are source documents.[br][b]Why the answer is right:[/b][ul][*]Sales invoice and debit note.[/ul][b]Why the others are wrong:[/b][ul][*]Books of entry are not sources.[/ul][b]Answer:[/b] Sales invoice and debit note",
+"ofp": "82fb91f5d946479f"
+},
+{
+"fp": "d9fc1728dbaca3d6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Credit purchase of an asset goes through the general journal.[br][b]Why the answer is right:[/b][ul][*]Purchase of an asset on credit.[/ul][b]Why the others are wrong:[/b][ul][*]Cash items go in the cash book.[/ul][b]Answer:[/b] Purchase of an asset on credit terms",
+"ofp": "a226ecf9d6f6eb6d"
+},
+{
+"fp": "d6c1b4def95a49e8",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Average clause):[/b] \\(\\text{Claim} = \\frac{\\text{sum insured}}{\\text{value}} \\times \\text{loss}\\)[br][b]Find:[/b] \\(Average clause\\)[br][b]Solution:[/b][br]Goods worth N200,000 were insured for half: N100,000.[br]\\(\\text{Claim} = \\frac{100\\,000}{200\\,000} \\times 80\\,000\\)[br]\\(= 0.5 \\times 80\\,000 = 40\\,000\\)[br][b]Answer:[/b] N40,000",
+"ofp": "cb1fb57d1d7980bb"
+},
+{
+"fp": "6fc2194daa3b74ab",
+"field": "correct_option",
+"old": "A",
+"new": "C",
+"ofp": "30a38ac5e117e30c"
+},
+{
+"fp": "6fc2194daa3b74ab",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Net cost of each quote):[/b] \\(\\text{Net} = \\text{price} \\times (1-\\text{trade}) \\times (1-\\text{cash})\\)[br][b]Find:[/b] \\(Net cost of each quote\\)[br][b]Solution:[/b][br]Ade:[br]\\(100 \\times 0.80 \\times 0.80 = 64\\)[br]Benson:[br]\\(100 \\times 0.70 \\times 0.90 = 63\\)[br]Benson's price is lower by N1.[br][b]Answer:[/b] the material should be supplied by Benson",
+"ofp": "30a38ac5e117e30c"
+},
+{
+"fp": "43fa135df5b2fa26",
+"field": "question_text",
+"set": true,
+"new": "Use the information below to answer questions 7 and 8. Ojo purchased the following items from Sani at the specified prices on credit: 200 cartons of milk at N1,000 per carton; 50 bags of rice at N4,500 per bag. Sani allowed 10% trade discount and 5% cash discount if payment is made within the agreed period. Ojo paid within the agreed period. What was the amount paid by Ojo?",
+"ofp": "1d408511be57eb5c"
+},
+{
+"fp": "43fa135df5b2fa26",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Amount paid):[/b] \\(\\text{Paid} = \\text{gross} - \\text{trade discount} - \\text{cash discount}\\)[br][b]Find:[/b] \\(Amount paid\\)[br][b]Solution:[/b][br]\\(\\text{Gross} = 200 \\times 1000 + 50 \\times 4500 = 425\\,000\\)[br]\\(\\text{Trade discount} = 10\\% \\times 425\\,000 = 42\\,500\\)[br]\\(425\\,000 - 42\\,500 = 382\\,500\\)[br]\\(\\text{Cash discount} = 5\\% \\times 382\\,500 = 19\\,125\\)[br]\\(382\\,500 - 19\\,125 = 363\\,375\\)[br][b]Answer:[/b] N363,375",
+"ofp": "1d408511be57eb5c"
+},
+{
+"fp": "aa529c92b891c4ae",
+"field": "question_text",
+"set": true,
+"new": "Ojo purchased the following items from Sani at the specified prices on credit: 200 cartons of milk at N1,000 per carton; 50 bags of rice at N4,500 per bag. Sani allowed 10% trade discount and 5% cash discount if payment is made within the agreed period. Ojo paid within the agreed period. How much was the trade discount?",
+"ofp": "9527ef126284c070"
+},
+{
+"fp": "aa529c92b891c4ae",
+"field": "option_a",
+"set": true,
+"new": "N42,500",
+"ofp": "9527ef126284c070"
+},
+{
+"fp": "aa529c92b891c4ae",
+"field": "option_d",
+"set": true,
+"new": "N20,000",
+"ofp": "9527ef126284c070"
+},
+{
+"fp": "aa529c92b891c4ae",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Trade discount):[/b] \\(\\text{Trade discount} = 10\\% \\times \\text{gross}\\)[br][b]Find:[/b] \\(Trade discount\\)[br][b]Solution:[/b][br]\\(\\text{Gross} = 200 \\times 1000 + 50 \\times 4500 = 425\\,000\\)[br]\\(10\\% \\times 425\\,000 = 42\\,500\\)[br][b]Answer:[/b] N42,500",
+"ofp": "9527ef126284c070"
+},
+{
+"fp": "d00ae0b6797f13c9",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Cost of goods sold):[/b] \\(\\text{COGS} = \\text{opening stock} + \\text{purchases} + \\text{carriage inwards} - \\text{closing stock}\\)[br][b]Find:[/b] \\(Cost of goods sold\\)[br][b]Solution:[/b][br]\\(= 10\\,000 + 20\\,000 + 5\\,000 - 5\\,000\\)[br]\\(= 30\\,000\\)[br]Carriage outwards is a selling expense, so it is left out.[br][b]Answer:[/b] N30,000",
+"ofp": "fbdb7839b3bc8d7d"
+},
+{
+"fp": "69f91874530d39a4",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Credit sales):[/b] \\(\\text{Sales} = \\text{collections} + \\text{closing debtors} - \\text{opening debtors}\\)[br][b]Find:[/b] \\(Credit sales\\)[br][b]Solution:[/b][br]\\(= 36\\,000 + 15\\,000 - 8\\,000\\)[br]\\(= 43\\,000\\)[br][b]Answer:[/b] N43,000",
+"ofp": "6f29b278b1a7d386"
+},
+{
+"fp": "4959295bba1ad0d3",
+"field": "correct_option",
+"old": "D",
+"new": "C",
+"ofp": "6bd71f42bce122f6"
+},
+{
+"fp": "4959295bba1ad0d3",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Wamo's equity):[/b] \\(\\text{Equity} = \\tfrac15 \\times \\text{new total capital}\\)[br][b]Find:[/b] \\(Wamo's equity\\)[br][b]Solution:[/b][br]\\(\\text{Old capital} = 40\\,000 + 50\\,000 + 70\\,000 = 160\\,000\\)[br]\\(\\text{New total} = 160\\,000 + 50\\,000 = 210\\,000\\)[br]\\(\\tfrac15 \\times 210\\,000 = 42\\,000\\)[br][b]Answer:[/b] N42,000",
+"ofp": "6bd71f42bce122f6"
+},
+{
+"fp": "58dbc98decfea8ec",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Nominal value per share):[/b] \\(\\text{Nominal value} = \\frac{\\text{authorised capital}}{\\text{number of shares}}\\)[br][b]Find:[/b] \\(Nominal value per share\\)[br][b]Solution:[/b][br]\\(= \\frac{50\\,000\\,000}{100\\,000\\,000}\\)[br]\\(= 0.50\\)[br][b]Answer:[/b] N0.50",
+"ofp": "c19251ff0fb16425"
+},
+{
+"fp": "3957e6afba2ca453",
+"field": "option_a",
+"set": true,
+"new": "N40 million",
+"ofp": "5c15205a2a79f51f"
+},
+{
+"fp": "3957e6afba2ca453",
+"field": "option_b",
+"set": true,
+"new": "N48 million",
+"ofp": "5c15205a2a79f51f"
+},
+{
+"fp": "3957e6afba2ca453",
+"field": "option_c",
+"set": true,
+"new": "N50 million",
+"ofp": "5c15205a2a79f51f"
+},
+{
+"fp": "3957e6afba2ca453",
+"field": "option_d",
+"set": true,
+"new": "N80 million",
+"ofp": "5c15205a2a79f51f"
+},
+{
+"fp": "3957e6afba2ca453",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Issued share capital):[/b] \\(\\text{Issued capital} = \\text{shares issued} \\times \\text{nominal value}\\)[br][b]Find:[/b] \\(Issued share capital\\)[br][b]Solution:[/b][br]Nominal value = N50m ÷ 100m shares = N0.50.[br]\\(80\\,000\\,000 \\times 0.50 = 40\\,000\\,000\\)[br][b]Answer:[/b] N40 million",
+"ofp": "5c15205a2a79f51f"
+},
+{
+"fp": "9dbe5e20fb8851b3",
+"field": "option_d",
+"set": true,
+"new": "N16,850",
+"ofp": "5d4ec91badb0ad86"
+},
+{
+"fp": "9dbe5e20fb8851b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Capital):[/b] \\(\\text{Capital} = \\text{assets} - \\text{liabilities}\\)[br][b]Find:[/b] \\(Capital\\)[br][b]Solution:[/b][br]\\(\\text{Assets} = 3600 + 5000 + 1650 + 4800 + 250 + 6910 = 22\\,210\\)[br]\\(\\text{Liabilities} = 1000 + 2560 = 3560\\)[br]\\(22\\,210 - 3560 = 18\\,650\\)[br][b]Answer:[/b] N18,650",
+"ofp": "5d4ec91badb0ad86"
+},
+{
+"fp": "1381b468cc6d0105",
+"field": "option_a",
+"set": true,
+"new": "N35,000",
+"ofp": "ee361657207cfc6d"
+},
+{
+"fp": "1381b468cc6d0105",
+"field": "option_b",
+"set": true,
+"new": "N20,000",
+"ofp": "ee361657207cfc6d"
+},
+{
+"fp": "1381b468cc6d0105",
+"field": "option_c",
+"set": true,
+"new": "N5,000",
+"ofp": "ee361657207cfc6d"
+},
+{
+"fp": "1381b468cc6d0105",
+"field": "option_d",
+"set": true,
+"new": "N14,000",
+"ofp": "ee361657207cfc6d"
+},
+{
+"fp": "1381b468cc6d0105",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Working capital):[/b] \\(\\text{Working capital} = \\text{current assets} - \\text{current liabilities}\\)[br][b]Find:[/b] \\(Working capital\\)[br][b]Solution:[/b][br]\\(\\text{Current assets} = 10\\,000 + 5\\,000 + 10\\,000 = 25\\,000\\)[br](debtors, cash and closing stock)[br]\\(\\text{Current liabilities} = 8\\,000 + 12\\,000 = 20\\,000\\)[br](creditors and overdraft)[br]\\(25\\,000 - 20\\,000 = 5\\,000\\)[br][b]Answer:[/b] N5,000",
+"ofp": "ee361657207cfc6d"
 }
 ]
