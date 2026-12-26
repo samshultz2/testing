@@ -307,8 +307,8 @@
             : 'Almost there: you need ' + STEP.want + ' of ' + STEP.need + ' right.') + '</b><small>' + (passed
             ? (STEP.last ? 'You can answer every kind of question on this topic. Come back in a few days to keep it fresh.' : 'Well done. Go back to your steps for the next small piece.')
             : 'Read the step again (look at the ones you missed below), then try a new round. Questions you missed come back.') + '</small></div>'
-          + '<div class="sx-acts"><a class="p-btn" href="' + esc(STEP.url) + '"><i class="fas fa-stairs"></i> ' + (passed ? 'Back to my steps' : 'Read the step again') + '</a>'
-          + (passed ? '' : '<a class="p-btn ghost" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Try a new round</a>') + '</div>';
+          + '<div class="sx-acts"><a class="p-btn" data-nav="back" href="' + esc(STEP.url) + '"><i class="fas fa-stairs"></i> ' + (passed ? 'Back to my steps' : 'Read the step again') + '</a>'
+          + (passed ? '' : '<a class="p-btn ghost" data-nav="replace" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Try a new round</a>') + '</div>';
       }
       if (focus && U.notes && MODE !== 'offline' && !STEP) {
         // under 65% in a topic: a big, friendly push to that topic's notes
@@ -319,8 +319,8 @@
           + '<span class="go">Study notes <i class="fas fa-arrow-right"></i></span></a>';
       }
       if (STEP) { /* buttons above */ } else if (MODE === 'daily' || MODE === 'work') {
-        h += '<p class="sx-streak" id="sxStreak"></p><div class="sx-acts"><a class="p-btn" href="' + esc(U.home) + '"><i class="fas fa-house"></i> Back to study</a>'
-          + (MODE === 'work' ? '<a class="p-btn ghost" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Try it again</a>' : '') + '</div>'
+        h += '<p class="sx-streak" id="sxStreak"></p><div class="sx-acts"><a class="p-btn" data-nav="back" href="' + esc(U.home) + '"><i class="fas fa-house"></i> Back to study</a>'
+          + (MODE === 'work' ? '<a class="p-btn ghost" data-nav="replace" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Try it again</a>' : '') + '</div>'
           + '<p class="p-muted" style="font-size:.85rem;text-align:center;margin:.7rem 0 0">' + (MODE === 'work' ? 'Your teacher sees your best score.' : 'Questions you missed come back tomorrow; the ones you got right return later, to make them stick.') + '</p>';
         if (!offline && !doneSent && U.done) {
           doneSent = true;
@@ -336,19 +336,19 @@
         var inPace = timed.filter(function (s) { return s.secs <= PACE; }).length;
         h += '<p class="sx-streak"><i class="fas fa-stopwatch"></i> ' + avg + 's a question · ' + inPace + ' of ' + timed.length + ' within ' + PACE + 's</p>'
           + '<p class="p-muted" style="text-align:center;font-size:.85rem;margin:.2rem 0 .8rem">' + (avg && avg <= PACE ? 'On JAMB pace — now keep the accuracy up.' : 'JAMB gives about ' + PACE + ' seconds a question. Spot the method, don\'t work everything out in full.') + '</p>'
-          + '<div class="sx-acts"><a class="p-btn" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Another drill</a>'
+          + '<div class="sx-acts"><a class="p-btn" data-nav="replace" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Another drill</a>'
           + '<a class="p-btn ghost" href="' + esc(U.progress || U.subject) + '"><i class="fas fa-gauge-high"></i> My speed</a></div>';
       } else if (MODE === 'sprint' || MODE === 'fix') {
         var secs = Math.round((Date.now() - sprintStart) / 1000);
         h += (MODE === 'sprint' ? '<p class="sx-streak">' + Math.floor(secs / 60) + ':' + ('0' + secs % 60).slice(-2) + ' for ' + done + ' questions</p>' : '')
-          + '<div class="sx-acts"><a class="p-btn" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> ' + (MODE === 'sprint' ? 'Another sprint' : 'Try them again') + '</a>'
-          + '<a class="p-btn ghost" href="' + esc(U.subject) + '"><i class="fas fa-arrow-left"></i> Back</a></div>';
+          + '<div class="sx-acts"><a class="p-btn" data-nav="replace" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> ' + (MODE === 'sprint' ? 'Another sprint' : 'Try them again') + '</a>'
+          + '<a class="p-btn ghost" data-nav="back" href="' + esc(U.subject) + '"><i class="fas fa-arrow-left"></i> Back</a></div>';
       } else if (MODE === 'offline') {
-        h += '<div class="sx-acts"><a class="p-btn" href="' + esc(U.home) + '"><i class="fas fa-box-archive"></i> Back to my offline sets</a></div>';
+        h += '<div class="sx-acts"><a class="p-btn" data-nav="back" href="' + esc(U.home) + '"><i class="fas fa-box-archive"></i> Back to my offline sets</a></div>';
       } else {
-        h += '<div class="sx-acts">' + (wrong && U.mistakes ? '<a class="p-btn" href="' + esc(U.mistakes) + '"><i class="fas fa-rotate-left"></i> Practise my mistakes</a>' : '')
-          + '<a class="p-btn ghost" href="' + esc(U.again) + '"><i class="fas fa-shuffle"></i> Another set like this</a>'
-          + '<a class="p-btn ghost" href="' + esc(U.subject) + '"><i class="fas fa-sliders"></i> Choose something else</a></div>';
+        h += '<div class="sx-acts">' + (wrong && U.mistakes ? '<a class="p-btn" data-nav="replace" href="' + esc(U.mistakes) + '"><i class="fas fa-rotate-left"></i> Practise my mistakes</a>' : '')
+          + '<a class="p-btn ghost" data-nav="replace" href="' + esc(U.again) + '"><i class="fas fa-shuffle"></i> Another set like this</a>'
+          + '<a class="p-btn ghost" data-nav="back" href="' + esc(U.subject) + '"><i class="fas fa-sliders"></i> Choose something else</a></div>';
       }
       var bad = [], good = [];
       ITEMS.forEach(function (q, k) { if (state[k].done) (state[k].ok ? good : bad).push(revItem(q, k)); });

@@ -66,7 +66,7 @@
       <h1>{{ subject.name }}</h1>
       <p>{{ '{:,}'.format(total) }} past questions to study{% if opts.years %} · {{ opts.years|last }}–{{ opts.years|first }}{% endif %}</p>
     </div>
-    <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="p-hero-btn" aria-label="All subjects"><i class="fas fa-arrow-left"></i> <span>Subjects</span></a>
+    <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="p-hero-btn" data-nav="back" aria-label="All subjects"><i class="fas fa-arrow-left"></i> <span>Subjects</span></a>
   </div>
 </div>
 

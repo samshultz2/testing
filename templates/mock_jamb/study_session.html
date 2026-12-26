@@ -5,7 +5,7 @@
 {% block content %}
 {% set ns = namespace(calc=false) %}{% for it in items %}{% if not ns.calc and is_calc_subject(it.subject) %}{% set ns.calc = true %}{% endif %}{% endfor %}
 <div class="sx-top">
-  <a class="back" href="{{ back_url }}" aria-label="Back"><i class="fas fa-xmark"></i></a>
+  <a class="back" data-nav="back" href="{{ back_url }}" aria-label="Back"><i class="fas fa-xmark"></i></a>
   <div class="ttl"><b>{{ title }}</b><small>{{ {'quiz': 'Timed quiz', 'daily': daily_row.day.strftime('%a %d %b') if daily_row else 'Today', 'fix': 'Put it right', 'sprint': 'Quick-fire', 'drill': 'Timed drill · JAMB pace', 'work': 'Set by your teacher' ~ ((' · due ' ~ work.due_date.strftime('%a %d %b')) if work and work.due_date else '')}.get(mode, 'Practice') }} · <span id="sxCount"></span></small></div>
   {% if lesson %}<button type="button" class="jc-tg sx-notes-tg" id="sxNotesTg" aria-label="Notes on {{ lesson_topic }}" aria-controls="sxNotes" aria-expanded="false" title="Notes"><i class="fas fa-book-open" aria-hidden="true"></i></button>{% endif %}
   {% set fsheet = study_sheet_for(items) if mode not in ('quiz', 'drill') else None %}

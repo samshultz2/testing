@@ -43,7 +43,7 @@
 </style>{% endblock %}
 {% block content %}
 <header class="sa-bar">
-  <a href="{{ url_for('mock_jamb_portal.study_subject', subject_id=subject.id) }}" class="ic-btn" aria-label="Back to {{ subject.name }}"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+  <a href="{{ url_for('mock_jamb_portal.study_subject', subject_id=subject.id) }}" class="ic-btn" data-nav="back" aria-label="Back to {{ subject.name }}"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
   <div class="t"><h1>{{ topic }}</h1><p>{{ subject.name }} · {{ total }} past question{{ '' if total == 1 else 's' }}</p></div>
 </header>
 
