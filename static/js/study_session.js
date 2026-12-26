@@ -308,7 +308,8 @@
             ? (STEP.last ? 'You can answer every kind of question on this topic. Come back in a few days to keep it fresh.' : 'Well done. Go back to your steps for the next small piece.')
             : 'Read the step again (look at the ones you missed below), then try a new round. Questions you missed come back.') + '</small></div>'
           + '<div class="sx-acts"><a class="p-btn" data-nav="back" href="' + esc(STEP.url) + '"><i class="fas fa-stairs"></i> ' + (passed ? 'Back to my steps' : 'Read the step again') + '</a>'
-          + (passed ? '' : '<a class="p-btn ghost" data-nav="replace" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Try a new round</a>') + '</div>';
+          + (passed ? '' : '<a class="p-btn ghost" data-nav="replace" href="' + esc(U.again) + '"><i class="fas fa-rotate"></i> Try a new round</a>')
+          + '<a class="p-btn ghost" data-nav="back" href="' + esc(U.home) + '"><i class="fas fa-house"></i> Back to study</a></div>';
       }
       if (focus && U.notes && MODE !== 'offline' && !STEP) {
         // under 65% in a topic: a big, friendly push to that topic's notes

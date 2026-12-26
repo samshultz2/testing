@@ -613,7 +613,7 @@ export function TopicNotesScreen({ route, navigation }: any) {
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>
       {data.steps ? (
-        <Pressable onPress={() => navigation.navigate('TopicSteps', { subjectId, topic })} accessibilityRole="button"
+        <Pressable onPress={() => navigation.replace('TopicSteps', { subjectId, topic })} accessibilityRole="button"
           accessibilityLabel={`Learn ${topic} in small steps`}
           style={({ pressed }) => [{ margin: 10, marginBottom: 0, borderRadius: 16, padding: 12, backgroundColor: '#6d28d9', flexDirection: 'row', alignItems: 'center' }, pressed && { opacity: 0.85 }]}>
           <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' }}>
@@ -720,6 +720,7 @@ export function TopicStepsScreen({ route, navigation }: any) {
         );
       })}
       {loading ? <P muted style={{ textAlign: 'center' }}>Updating…</P> : null}
+      <Button title="Back to study" icon="home-outline" kind="ghost" onPress={() => navigation.navigate('Main', { screen: 'Study' })} />
     </Screen>
   );
 }

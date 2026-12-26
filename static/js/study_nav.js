@@ -9,7 +9,11 @@
  *   data-nav="back"     jump back to that page if it is already in the tab's
  *                       history (and refresh it), otherwise open it in place
  *                       of the current page;
- *   data-nav="replace"  open in place of the current page (for "try again").
+ *   data-nav="replace"  open in place of the current page (for "try again",
+ *                       and notes -> steps, so back from the steps goes
+ *                       straight to the study page).
+ * A page with <meta name="sn-fresh"> reloads whenever it is shown again by
+ * the back key, so its progress is never out of date.
  */
 (function () {
   var K = 'sn-stack', ss;
@@ -53,8 +57,9 @@
 
   // A page shown again from the back/forward cache: fix the list, and refresh
   // it when we jumped back on purpose (so step progress is up to date).
+  var always = !!document.querySelector('meta[name="sn-fresh"]');   // pages that must never show old progress
   window.addEventListener('pageshow', function (e) {
-    var fresh = ss.getItem('sn-fresh') === '1';
+    var fresh = ss.getItem('sn-fresh') === '1' || always;
     if (fresh) ss.removeItem('sn-fresh');
     if (e.persisted) {
       put(upTo(get(), key(location.href)));

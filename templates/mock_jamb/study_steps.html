@@ -1,6 +1,6 @@
 {% extends "cbt/portal_base.html" %}
 {% block title %}{{ topic }} in steps · {{ subject.name }} · Study{% endblock %}
-{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<style>
+{% block head_extra %}{% include "mock_jamb/_study_head.html" %}<meta name="sn-fresh" content="1"><style>
 .portal-wrap{max-width:760px}
 .st-prog{background:#fff;border-radius:18px;padding:.9rem 1rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(15,23,42,.06)}
 .st-prog .row{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;color:#0f172a}
@@ -40,6 +40,7 @@
 <header class="sa-bar">
   <a href="{{ url_for('mock_jamb_portal.study_topic_notes', subject_id=subject.id, topic=topic) }}" class="ic-btn" data-nav="back" aria-label="Back to the notes"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
   <div class="t"><h1>{{ topic }}</h1><p>{{ subject.name }} · Learn in steps</p></div>
+  <a href="{{ url_for('mock_jamb_portal.study_home') }}" class="ic-btn" data-nav="back" aria-label="Back to study" title="Back to study"><i class="fas fa-house" aria-hidden="true"></i></a>
 </header>
 
 {% if pr.mastered %}
@@ -85,6 +86,7 @@
   </details>
 {% endfor %}
 </div>
+<a class="p-btn ghost wide" data-nav="back" href="{{ url_for('mock_jamb_portal.study_home') }}" style="margin-top:1rem"><i class="fas fa-house" aria-hidden="true"></i> Back to study</a>
 {% endblock %}
 {% block scripts %}
 {% include "mock_jamb/_mathjax.html" %}

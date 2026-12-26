@@ -344,6 +344,7 @@ export default function PracticeScreen({ route, navigation }: any) {
                   if (passed && route.params.stepBack) navigation.navigate('TopicSteps', route.params.stepBack); else navigation.goBack(); }} />
                 {!passed ? <Button title="Try a new round" icon="refresh" kind="ghost" onPress={() => { setShowRes(false); navigation.replace('Practice', { ...route.params }); }} /> : null}
                 <Button title="Review my answers" icon="list-outline" kind="ghost" onPress={() => { setShowRes(false); goto(0); }} />
+                <Button title="Back to study" icon="home-outline" kind="ghost" onPress={() => { setShowRes(false); navigation.navigate('Main', { screen: 'Study' }); }} />
               </View>
             ) : (
             <View style={{ gap: 10, marginTop: 16 }}>

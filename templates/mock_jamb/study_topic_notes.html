@@ -48,7 +48,7 @@
 </header>
 
 {% if steps %}
-<a class="tn-steps" href="{{ url_for('mock_jamb_portal.study_steps', subject_id=subject.id, topic=topic) }}">
+<a class="tn-steps" data-nav="replace" href="{{ url_for('mock_jamb_portal.study_steps', subject_id=subject.id, topic=topic) }}">
   <span class="ic"><i class="fas fa-stairs" aria-hidden="true"></i></span>
   <span class="tx"><b>{% if steps.mastered %}Mastered! Practise again in steps{% elif steps.done %}Carry on learning in steps{% else %}Too much at once? Learn it in small steps{% endif %}</b>
     <small>{{ steps.total }} small steps, each followed by real JAMB/WAEC questions on just that step · {{ steps.done }} of {{ steps.total }} done</small>
