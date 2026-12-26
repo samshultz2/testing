@@ -169421,5 +169421,1937 @@
 "set": true,
 "new": "[b]Formula (Goodwill):[/b] \\(\\text{Goodwill} = \\text{price} - \\text{net assets}\\)[br][b]Find:[/b] \\(\\text{Goodwill}\\)[br][b]Solution:[/b][br]\\(190\\,000 + 170\\,000 + 60\\,000 - 50\\,000 = 370\\,000\\)[br]\\(400\\,000 - 370\\,000 = 30\\,000\\)[br][b]Answer:[/b] N30,000[br][b]Watch out:[/b] Take off liabilities.",
 "ofp": "e81e2b8703c97dfb"
+},
+{
+"fp": "fb3c70dda8008842",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Starting from the cash book, uncredited cheques are deducted, not added.[br][b]Why the answer is right:[/b][ul][*]Unpresented cheques, credit transfers and dividends are added.[/ul][b]Why the others are wrong:[/b][ul][*]The others are added.[/ul][b]Answer:[/b] Uncredited cheque[br][b]Remember:[/b] Uncredited: deduct.",
+"ofp": "e8d0ee4946b57a6c"
+},
+{
+"fp": "3a44aa513c59e41c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Discount allowed goes to customers.[br][b]Why the answer is right:[/b][ul][*]They pay less for prompt payment.[/ul][b]Why the others are wrong:[/b][ul][*]Suppliers give discount received.[/ul][b]Answer:[/b] Customers[br][b]Remember:[/b] Customers.",
+"ofp": "142ae005cefe61bd"
+},
+{
+"fp": "9a25f379507ad931",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Depreciation of office machines goes to profit and loss.[br][b]Why the answer is right:[/b][ul][*]Office costs are not factory costs.[/ul][b]Why the others are wrong:[/b][ul][*]Appropriation is for sharing profit.[/ul][b]Answer:[/b] Profit and loss account[br][b]Remember:[/b] P&L.",
+"ofp": "0de65fc2c176d71f"
+},
+{
+"fp": "5282819a6a6a8d93",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sales in the sales ledger control account are credit sales.[br][b]Why the answer is right:[/b][ul][*]Only credit customers are in the sales ledger.[/ul][b]Why the others are wrong:[/b][ul][*]Cash sales never pass through debtors.[/ul][b]Answer:[/b] Credit sales[br][b]Remember:[/b] Credit sales.",
+"ofp": "549087a6f03b349f"
+},
+{
+"fp": "f345d6af8cdcb753",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] FIFO follows the physical flow of stock.[br][b]Why the answer is right:[/b][ul][*]Oldest goods are issued first.[/ul][b]Why the others are wrong:[/b][ul][*]It does not control inflation.[/ul][b]Answer:[/b] Its flow of cost is in sequence with the flow of stock[br][b]Remember:[/b] Matches flow.",
+"ofp": "b9264523580f27c8"
+},
+{
+"fp": "adfc997b15c034ae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Venture expenses paid: debit joint venture, credit bank.[br][b]Why the answer is right:[/b][ul][*]The venture bears the cost.[/ul][b]Why the others are wrong:[/b][ul][*]Expenses accounts are not used for ventures.[/ul][b]Answer:[/b] Joint venture account and credit bank account[br][b]Remember:[/b] Debit joint venture.",
+"ofp": "ab85baef1338aad5"
+},
+{
+"fp": "35c3769750ebc738",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The debit-side discount column is discount allowed to debtors.[br][b]Why the answer is right:[/b][ul][*]It sits beside money received.[/ul][b]Why the others are wrong:[/b][ul][*]Discount received is on the credit side.[/ul][b]Answer:[/b] Allowed to a debtor[br][b]Remember:[/b] Allowed to debtors.",
+"ofp": "b75513067176ddc8"
+},
+{
+"fp": "d056e3d051b554c9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Goodwill is usually brought into the books when a partner is admitted.[br][b]Why the answer is right:[/b][ul][*]Old partners are paid for the reputation.[/ul][b]Why the others are wrong:[/b][ul][*]Super profit alone does not record it.[/ul][b]Answer:[/b] A new member is admitted[br][b]Remember:[/b] Admission.",
+"ofp": "4c83d1755a4a3ca3"
+},
+{
+"fp": "2ebbc750b2f6edeb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The contingencies fund meets urgent, unforeseen spending.[br][b]Why the answer is right:[/b][ul][*]It is later replaced by supplementary appropriation.[/ul][b]Why the others are wrong:[/b][ul][*]Reserve funds are not for emergencies.[/ul][b]Answer:[/b] Contigencies fund[br][b]Remember:[/b] Contingencies fund.",
+"ofp": "f8dcf6af1a6c837b"
+},
+{
+"fp": "03887d4bed8c5698",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dissolution involves settling debts, ceasing business and disposing of assets.[br][b]Why the answer is right:[/b][ul][*]I, II and IV.[/ul][b]Why the others are wrong:[/b][ul][*]New assets are not introduced.[/ul][b]Answer:[/b] I,II and IV only[br][b]Remember:[/b] Wind down.",
+"ofp": "006d6918a6c5e17f"
+},
+{
+"fp": "276e092e80d312d9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Withdrawing cash from the bank for the office is a contra entry.[br][b]Why the answer is right:[/b][ul][*]Both sides of the cash book are used.[/ul][b]Why the others are wrong:[/b][ul][*]It is not one-sided.[/ul][b]Answer:[/b] Contra[br][b]Remember:[/b] Contra.",
+"ofp": "a65e4252e1005a1d"
+},
+{
+"fp": "500bb3b6f2244b0f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Capital under incomplete records is found with a statement of affairs.[br][b]Why the answer is right:[/b][ul][*]Assets − liabilities.[/ul][b]Why the others are wrong:[/b][ul][*]An income statement shows profit.[/ul][b]Answer:[/b] Statement of affairs[br][b]Remember:[/b] Statement of affairs.",
+"ofp": "359b791b5af78f8b"
+},
+{
+"fp": "c18cad80b72f14ab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A partner's loan earns 5% a year without an agreement.[br][b]Why the answer is right:[/b][ul][*]Partnership Act rule.[/ul][b]Why the others are wrong:[/b][ul][*]The other rates are not in the Act.[/ul][b]Answer:[/b] 5%[br][b]Remember:[/b] 5%.",
+"ofp": "7a7a696c50f39b8d"
+},
+{
+"fp": "964d0f22be1ed576",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A journal has date, particulars, folio, debit and credit — no discount column.[br][b]Why the answer is right:[/b][ul][*]Discount columns are in the cash book.[/ul][b]Why the others are wrong:[/b][ul][*]The others are journal headings.[/ul][b]Answer:[/b] Discount[br][b]Remember:[/b] No discount.",
+"ofp": "17fdd5cbe08d86b7"
+},
+{
+"fp": "3a78a3ec3160546f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Reserve capital is called up only on liquidation.[br][b]Why the answer is right:[/b][ul][*]Shareholders agree it will not be called otherwise.[/ul][b]Why the others are wrong:[/b][ul][*]Issued, called-up and paid-up capital are ordinary stages.[/ul][b]Answer:[/b] Reserved capital[br][b]Remember:[/b] Reserve capital.",
+"ofp": "cdc097d2ce5482ca"
+},
+{
+"fp": "66370253430506e6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Distribution expenses are selling costs, not factory costs.[br][b]Why the answer is right:[/b][ul][*]They go to profit and loss.[/ul][b]Why the others are wrong:[/b][ul][*]Raw materials, factory wages and direct expenses are manufacturing items.[/ul][b]Answer:[/b] Distribution expenses[br][b]Remember:[/b] Distribution: P&L.",
+"ofp": "883410a2ed952c60"
+},
+{
+"fp": "78f5c706f3540212",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Moving funds between heads is virement.[br][b]Why the answer is right:[/b][ul][*]Approval is needed.[/ul][b]Why the others are wrong:[/b][ul][*]A warrant releases funds; a vote is an allocation.[/ul][b]Answer:[/b] Virement[br][b]Remember:[/b] Virement.",
+"ofp": "6b0643c3ff2e137b"
+},
+{
+"fp": "e6aa7dacc4420ba3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Control accounts are also called total accounts.[br][b]Why the answer is right:[/b][ul][*]E.g. total debtors account.[/ul][b]Why the others are wrong:[/b][ul][*]Ledgers are not control accounts.[/ul][b]Answer:[/b] Total account[br][b]Remember:[/b] Total accounts.",
+"ofp": "f717128533e5fd26"
+},
+{
+"fp": "6bb23a6935641577",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The dual aspect concept underlies double entry.[br][b]Why the answer is right:[/b][ul][*]Every transaction has two sides.[/ul][b]Why the others are wrong:[/b][ul][*]Entity, accrual and going concern are other concepts.[/ul][b]Answer:[/b] Dual aspect[br][b]Remember:[/b] Dual aspect.",
+"ofp": "faa0a11e473b1a4f"
+},
+{
+"fp": "b4dd4ea5f72af8c1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recording only one aspect is single entry.[br][b]Why the answer is right:[/b][ul][*]Often only personal accounts are kept.[/ul][b]Why the others are wrong:[/b][ul][*]Double entry records both.[/ul][b]Answer:[/b] Single entry[br][b]Remember:[/b] Single entry.",
+"ofp": "c87f0deed702c09a"
+},
+{
+"fp": "f8f1fe653933a57a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The vote book controls government spending.[br][b]Why the answer is right:[/b][ul][*]It records commitments against each vote.[/ul][b]Why the others are wrong:[/b][ul][*]Cash books and cheques are not control tools.[/ul][b]Answer:[/b] Vote book[br][b]Remember:[/b] Vote book.",
+"ofp": "49f0482367894c0e"
+},
+{
+"fp": "7c8f9da9bbf4d3bb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Profit as a percentage of cost is mark-up.[br][b]Why the answer is right:[/b][ul][*]Margin is on sales.[/ul][b]Why the others are wrong:[/b][ul][*]Turnover is sales.[/ul][b]Answer:[/b] Mark -up[br][b]Remember:[/b] Mark-up on cost.",
+"ofp": "973ac25e8f04f81f"
+},
+{
+"fp": "742595be19c03f13",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Revenue collectors issue a receipt voucher.[br][b]Why the answer is right:[/b][ul][*]It proves payment.[/ul][b]Why the others are wrong:[/b][ul][*]Payment vouchers authorise spending.[/ul][b]Answer:[/b] Receipt voucher card[br][b]Remember:[/b] Receipt voucher.",
+"ofp": "6ad3911e86c9c90a"
+},
+{
+"fp": "f176a71429da4edc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A credit sale debits accounts receivable.[br][b]Why the answer is right:[/b][ul][*]The customer owes more.[/ul][b]Why the others are wrong:[/b][ul][*]Sales is credited.[/ul][b]Answer:[/b] Debited[br][b]Remember:[/b] Debit receivable.",
+"ofp": "a4a981cc32c42813"
+},
+{
+"fp": "c2850b050618a7d3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The memorandum of association defines the company's field of operation.[br][b]Why the answer is right:[/b][ul][*]It contains the objects clause.[/ul][b]Why the others are wrong:[/b][ul][*]Articles cover internal rules.[/ul][b]Answer:[/b] Memorandum of association[br][b]Remember:[/b] Memorandum.",
+"ofp": "72ae97aac950219c"
+},
+{
+"fp": "ac66a4f0acda0b45",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Current assets are listed in order of liquidity: stock, debtors, bank, cash.[br][b]Why the answer is right:[/b][ul][*]Least liquid first.[/ul][b]Why the others are wrong:[/b][ul][*]The others mix the order.[/ul][b]Answer:[/b] Stock, debtors, bank and cash[br][b]Remember:[/b] Least liquid first.",
+"ofp": "5b34ac2856f8a678"
+},
+{
+"fp": "01bc16c441e03076",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dividends received are income on the credit side of P&L.[br][b]Why the answer is right:[/b][ul][*]Advertising, wages and charges are debits.[/ul][b]Why the others are wrong:[/b][ul][*]The others are expenses.[/ul][b]Answer:[/b] Dividend received[br][b]Remember:[/b] Income: credit.",
+"ofp": "afc83396ec657921"
+},
+{
+"fp": "be99523b8a218daa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Going concern assumes the business will continue.[br][b]Why the answer is right:[/b][ul][*]Assets are valued on that basis.[/ul][b]Why the others are wrong:[/b][ul][*]Matching and entity are other concepts.[/ul][b]Answer:[/b] Going concern[br][b]Remember:[/b] Going concern.",
+"ofp": "cfebd800f9b99df6"
+},
+{
+"fp": "742b83fc38fceaa4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Short-term solvency is measured by the current ratio.[br][b]Why the answer is right:[/b][ul][*]Current assets ÷ current liabilities.[/ul][b]Why the others are wrong:[/b][ul][*]Debt to equity is long-term; GP margin is profitability.[/ul][b]Answer:[/b] Current[br][b]Remember:[/b] Current ratio.",
+"ofp": "e95b11164355f1cb"
+},
+{
+"fp": "8b1d0019d50faf11",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Carriage inwards is charged to the trading account.[br][b]Why the answer is right:[/b][ul][*]It is part of the cost of goods.[/ul][b]Why the others are wrong:[/b][ul][*]Rent, discount allowed and carriage out are P&L items.[/ul][b]Answer:[/b] Carriage inwards[br][b]Remember:[/b] Carriage in: trading.",
+"ofp": "5f9d7b99b558c7ed"
+},
+{
+"fp": "5ca62a61a23367c5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rent is shared by floor space, not turnover.[br][b]Why the answer is right:[/b][ul][*]Commission, discount allowed and carriage outwards follow sales.[/ul][b]Why the others are wrong:[/b][ul][*]The others follow turnover.[/ul][b]Answer:[/b] Rent[br][b]Remember:[/b] Rent: space.",
+"ofp": "327fec1c971fbd5f"
+},
+{
+"fp": "f5aac8fb5cc250f5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The purchases ledger control account is the creditors control account.[br][b]Why the answer is right:[/b][ul][*]It summarises creditors.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not its name.[/ul][b]Answer:[/b] Creditors control account[br][b]Remember:[/b] Creditors control.",
+"ofp": "49eff9ee4f39a8c1"
+},
+{
+"fp": "e26e20dadaf9d922",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A firm that stops trading and sells its assets is dissolved.[br][b]Why the answer is right:[/b][ul][*]Realisation is the selling of assets within it.[/ul][b]Why the others are wrong:[/b][ul][*]Amortisation and revaluation are other terms.[/ul][b]Answer:[/b] Dissolution[br][b]Remember:[/b] Dissolution.",
+"ofp": "213a04d5ea8a3f10"
+},
+{
+"fp": "eaed141c2ab6ca02",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Income and expenditure is like a sole trader's P&L.[br][b]Why the answer is right:[/b][ul][*]Both match income and expenses.[/ul][b]Why the others are wrong:[/b][ul][*]The cash book matches receipts and payments.[/ul][b]Answer:[/b] Profit and loss account[br][b]Remember:[/b] Like P&L.",
+"ofp": "bf7941a630abf817"
+},
+{
+"fp": "f47274ec25a13dda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dividends are dealt with in the appropriation account.[br][b]Why the answer is right:[/b][ul][*]They share out profit.[/ul][b]Why the others are wrong:[/b][ul][*]Realisation is for dissolution.[/ul][b]Answer:[/b] Appropriation[br][b]Remember:[/b] Appropriation.",
+"ofp": "9ce78a0407a4fd08"
+},
+{
+"fp": "e57858690c079876",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Control accounts do not determine profit or loss.[br][b]Why the answer is right:[/b][ul][*]They check ledgers, find errors and deter fraud.[/ul][b]Why the others are wrong:[/b][ul][*]The others are real advantages.[/ul][b]Answer:[/b] Helps to determine profit and loss[br][b]Remember:[/b] Not for profit.",
+"ofp": "50e1ec675f60a9dd"
+},
+{
+"fp": "1417b8b9b0852c0e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Factory overheads are indirect costs.[br][b]Why the answer is right:[/b][ul][*]Not traced to each unit.[/ul][b]Why the others are wrong:[/b][ul][*]Direct costs are prime cost.[/ul][b]Answer:[/b] Indirect cost[br][b]Remember:[/b] Indirect cost.",
+"ofp": "78d65c348d03e77b"
+},
+{
+"fp": "0fa6147964e06c32",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Shareholders have the ultimate control of a company.[br][b]Why the answer is right:[/b][ul][*]They elect the directors at the AGM.[/ul][b]Why the others are wrong:[/b][ul][*]Directors and managers act for them.[/ul][b]Answer:[/b] Shareholders[br][b]Remember:[/b] Shareholders.",
+"ofp": "87aac74d7871451e"
+},
+{
+"fp": "0c66f7c5b941477b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Assets − liabilities = capital.[br][b]Why the answer is right:[/b][ul][*]The owner's claim.[/ul][b]Why the others are wrong:[/b][ul][*]Premium and bonus are share terms.[/ul][b]Answer:[/b] Capital[br][b]Remember:[/b] Capital.",
+"ofp": "8c6d4d86d13fb12c"
+},
+{
+"fp": "22b79df0d5f34662",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Credit purchases go first in the purchases day book.[br][b]Why the answer is right:[/b][ul][*]Then they are posted to the ledger.[/ul][b]Why the others are wrong:[/b][ul][*]The cash book is for cash.[/ul][b]Answer:[/b] Purchases day book[br][b]Remember:[/b] Purchases day book.",
+"ofp": "3b690296dd0fc0a1"
+},
+{
+"fp": "611700bbfbeddacf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A PLC can raise long-term funds by issuing debentures.[br][b]Why the answer is right:[/b][ul][*]They are loans to the company.[/ul][b]Why the others are wrong:[/b][ul][*]Consolidated and accumulated funds are not for companies.[/ul][b]Answer:[/b] Debenture[br][b]Remember:[/b] Debentures.",
+"ofp": "3fb8343476d28e9f"
+},
+{
+"fp": "2c9d7b8d99f01d9d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cash paid to John: debit John, credit cash.[br][b]Why the answer is right:[/b][ul][*]Cash goes out.[/ul][b]Why the others are wrong:[/b][ul][*]Bank is not used.[/ul][b]Answer:[/b] Cash[br][b]Remember:[/b] Credit cash.",
+"ofp": "aeb7ff24dacc216e"
+},
+{
+"fp": "fd90e71ec618a0e5",
+"field": "question_text",
+"set": true,
+"new": "A commission of N5000 to a sales manager was debited to debtors account. This is an error of",
+"ofp": "dc74e0989c138602"
+},
+{
+"fp": "fd90e71ec618a0e5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Debiting commission (an expense) to debtors (an asset) is an error of principle.[br][b]Why the answer is right:[/b][ul][*]The class of account is wrong.[/ul][b]Why the others are wrong:[/b][ul][*]Commission errors keep the same class.[/ul][b]Answer:[/b] Principle[br][b]Remember:[/b] Wrong class: principle.",
+"ofp": "dc74e0989c138602"
+},
+{
+"fp": "bc0dd09d92d0be28",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Share premium has a credit balance.[br][b]Why the answer is right:[/b][ul][*]Rent, returns inwards and advertising are debits.[/ul][b]Why the others are wrong:[/b][ul][*]The others are debit balances.[/ul][b]Answer:[/b] Share premium[br][b]Remember:[/b] Share premium: credit.",
+"ofp": "ee1260ac96f497a5"
+},
+{
+"fp": "853fb97a93f8e47f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Money allocated to each head is a vote.[br][b]Why the answer is right:[/b][ul][*]Spending is recorded against it.[/ul][b]Why the others are wrong:[/b][ul][*]Imprest and float are petty cash terms.[/ul][b]Answer:[/b] Vote[br][b]Remember:[/b] Vote.",
+"ofp": "5772a674bbd992d8"
+},
+{
+"fp": "351e868942560c06",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Trial balance differences go to a suspense account.[br][b]Why the answer is right:[/b][ul][*]Until the errors are found.[/ul][b]Why the others are wrong:[/b][ul][*]Control and P&L accounts are not used.[/ul][b]Answer:[/b] Suspense[br][b]Remember:[/b] Suspense.",
+"ofp": "6494580568c6d7ab"
+},
+{
+"fp": "e2149ab50040a9b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A set-off in control accounts is a contra entry.[br][b]Why the answer is right:[/b][ul][*]A customer who is also a supplier.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a bad debt.[/ul][b]Answer:[/b] Contra entry[br][b]Remember:[/b] Contra.",
+"ofp": "141ea3aa62a96aad"
+},
+{
+"fp": "c0dd1f82ca4026d3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rent accrued is owed: a current liability.[br][b]Why the answer is right:[/b][ul][*]It will be paid soon.[/ul][b]Why the others are wrong:[/b][ul][*]It is not an asset.[/ul][b]Answer:[/b] Current liability[br][b]Remember:[/b] Current liability.",
+"ofp": "93e0cee64826bb27"
+},
+{
+"fp": "72b16d986eb3e385",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Suppliers' accounts are in the purchases ledger.[br][b]Why the answer is right:[/b][ul][*]Creditors ledger.[/ul][b]Why the others are wrong:[/b][ul][*]Nominal and general ledgers hold other accounts.[/ul][b]Answer:[/b] Purchase[br][b]Remember:[/b] Purchases ledger.",
+"ofp": "f86a85ea53ff37c1"
+},
+{
+"fp": "9444b9ba572368cd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Drawings is kept in the nominal (general) ledger.[br][b]Why the answer is right:[/b][ul][*]Debtors and creditors are personal ledgers.[/ul][b]Why the others are wrong:[/b][ul][*]Machinery is a real account.[/ul][b]Answer:[/b] Drawings[br][b]Remember:[/b] Drawings.",
+"ofp": "39bfaa47b5ce7bbd"
+},
+{
+"fp": "81355a5a9927acc5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A USB flash drive stores data and is used to move it in and out.[br][b]Why the answer is right:[/b][ul][*]The CPU processes; keyboards input; monitors output.[/ul][b]Why the others are wrong:[/b][ul][*]The others do only one job.[/ul][b]Answer:[/b] USB flash drive[br][b]Remember:[/b] USB drive.",
+"ofp": "b743f0d07246953e"
+},
+{
+"fp": "4c3376ae6d983b82",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Free shares to existing holders are a bonus issue.[br][b]Why the answer is right:[/b][ul][*]Paid from reserves.[/ul][b]Why the others are wrong:[/b][ul][*]Premium issues are paid for.[/ul][b]Answer:[/b] Bonus[br][b]Remember:[/b] Bonus issue.",
+"ofp": "f1f24a91dd79e904"
+},
+{
+"fp": "ca3c4f167a48875f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Money is lodged into a current account with a paying-in slip.[br][b]Why the answer is right:[/b][ul][*]The bank stamps the counterfoil.[/ul][b]Why the others are wrong:[/b][ul][*]A cheque book is for withdrawals.[/ul][b]Answer:[/b] Paying in -slip[br][b]Remember:[/b] Paying-in slip.",
+"ofp": "5001888e73cb7941"
+},
+{
+"fp": "65b8e267b36a70da",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Debenture holders earn interest.[br][b]Why the answer is right:[/b][ul][*]They are lenders.[/ul][b]Why the others are wrong:[/b][ul][*]Shareholders get dividends.[/ul][b]Answer:[/b] Interest[br][b]Remember:[/b] Interest.",
+"ofp": "5b585a8e3c313a36"
+},
+{
+"fp": "8498ef6f9c54d127",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A prospectus invites the public to subscribe for shares.[br][b]Why the answer is right:[/b][ul][*]It describes the company.[/ul][b]Why the others are wrong:[/b][ul][*]Registration needs other documents.[/ul][b]Answer:[/b] Subscribe for share[br][b]Remember:[/b] Subscribe.",
+"ofp": "44f1c539cf7c9a5f"
+},
+{
+"fp": "3d749f9cc4ff2735",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oversubscribed shares are allotted pro rata.[br][b]Why the answer is right:[/b][ul][*]Each applicant gets a proportion.[/ul][b]Why the others are wrong:[/b][ul][*]Discount and premium concern price.[/ul][b]Answer:[/b] Prorata[br][b]Remember:[/b] Pro rata.",
+"ofp": "370cad80f2c68e8d"
+},
+{
+"fp": "8f434b86c0e39f46",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A list of debit and credit balances is a trial balance.[br][b]Why the answer is right:[/b][ul][*]It checks arithmetic.[/ul][b]Why the others are wrong:[/b][ul][*]The balance sheet lists assets and liabilities.[/ul][b]Answer:[/b] Trial balance[br][b]Remember:[/b] Trial balance.",
+"ofp": "8adeece06f2adada"
+},
+{
+"fp": "5bf58f3f1ebc45ea",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Net worth is the owner's capital.[br][b]Why the answer is right:[/b][ul][*]Assets − liabilities.[/ul][b]Why the others are wrong:[/b][ul][*]Loans and debentures are liabilities.[/ul][b]Answer:[/b] Capital[br][b]Remember:[/b] Capital.",
+"ofp": "6118bf8c2e8bd379"
+},
+{
+"fp": "a38caf9b2d7e8772",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Prime cost is direct materials plus other direct costs.[br][b]Why the answer is right:[/b][ul][*]Direct labour and direct expenses.[/ul][b]Why the others are wrong:[/b][ul][*]Overheads are indirect.[/ul][b]Answer:[/b] Direct[br][b]Remember:[/b] Direct costs.",
+"ofp": "f67c3d5dc479553c"
+},
+{
+"fp": "92d045bb25bc1aab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The price paid for a business as a going concern is the purchase consideration.[br][b]Why the answer is right:[/b][ul][*]It may include goodwill.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not terms.[/ul][b]Answer:[/b] Purchase consideration[br][b]Remember:[/b] Purchase consideration.",
+"ofp": "eea6cc480ea3e118"
+},
+{
+"fp": "8813c6f90b453c68",
+"field": "option_a",
+"set": true,
+"new": "Assets − Liabilities = Owner's Equity",
+"ofp": "829ea95d9a47d5c8"
+},
+{
+"fp": "8813c6f90b453c68",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Assets − liabilities = owner's equity.[br][b]Why the answer is right:[/b][ul][*]Same as A = L + E.[/ul][b]Why the others are wrong:[/b][ul][*]Adding liabilities to assets is wrong.[/ul][b]Answer:[/b] Assets − Liabilities = Owner's Equity[br][b]Remember:[/b] A − L = E.",
+"ofp": "829ea95d9a47d5c8"
+},
+{
+"fp": "d0adfc8ba2569e1a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Accountant-General is the Federation's chief accounting officer.[br][b]Why the answer is right:[/b][ul][*]He manages the treasury.[/ul][b]Why the others are wrong:[/b][ul][*]The Auditor-General audits.[/ul][b]Answer:[/b] Accountant General[br][b]Remember:[/b] Accountant-General.",
+"ofp": "33873407fe5ef937"
+},
+{
+"fp": "990b956309d07c6e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Debtors and creditors are in personal ledgers.[br][b]Why the answer is right:[/b][ul][*]They are people or firms.[/ul][b]Why the others are wrong:[/b][ul][*]Real and nominal are impersonal.[/ul][b]Answer:[/b] Personal[br][b]Remember:[/b] Personal.",
+"ofp": "28c6ca43f8112c5b"
+},
+{
+"fp": "02fa264591c26c77",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ANAN is a statutory body regulating accountants in Nigeria.[br][b]Why the answer is right:[/b][ul][*]Set up by Act of Parliament, like ICAN.[/ul][b]Why the others are wrong:[/b][ul][*]NIB and EFCC are not accounting bodies.[/ul][b]Answer:[/b] ANAN[br][b]Remember:[/b] ANAN.",
+"ofp": "4b63b247c2138e21"
+},
+{
+"fp": "c206014dddfb5be0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A debenture acknowledges a loan to a company.[br][b]Why the answer is right:[/b][ul][*]It carries fixed interest.[/ul][b]Why the others are wrong:[/b][ul][*]Reserves and retained profit are equity.[/ul][b]Answer:[/b] Debenture[br][b]Remember:[/b] Debenture.",
+"ofp": "594d81fb33bc68fd"
+},
+{
+"fp": "45ac65d4c07b3392",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] LIFO lowers profit in inflation, saving tax.[br][b]Why the answer is right:[/b][ul][*]Latest, higher costs go to sales.[/ul][b]Why the others are wrong:[/b][ul][*]FIFO gives higher profit.[/ul][b]Answer:[/b] LIFO[br][b]Remember:[/b] LIFO.",
+"ofp": "a0063e98ff30abc8"
+},
+{
+"fp": "d9b3796a076990fe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The cash book is both a subsidiary book and a ledger.[br][b]Why the answer is right:[/b][ul][*]It holds the cash and bank accounts.[/ul][b]Why the others are wrong:[/b][ul][*]Day books are subsidiary books only.[/ul][b]Answer:[/b] Cash book[br][b]Remember:[/b] Cash book.",
+"ofp": "194e7c7a3043c6eb"
+},
+{
+"fp": "6e5dec116a987b1d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Debenture holders receive interest.[br][b]Why the answer is right:[/b][ul][*]Fixed and paid before dividends.[/ul][b]Why the others are wrong:[/b][ul][*]Dividends go to shareholders.[/ul][b]Answer:[/b] Interest[br][b]Remember:[/b] Interest.",
+"ofp": "288ecdade060ebca"
+},
+{
+"fp": "cec41c61638545c8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ordinary shares are called equity.[br][b]Why the answer is right:[/b][ul][*]They carry the residual risk and reward.[/ul][b]Why the others are wrong:[/b][ul][*]Loans are not shares.[/ul][b]Answer:[/b] Equity[br][b]Remember:[/b] Equity.",
+"ofp": "73288f9eee3fa393"
+},
+{
+"fp": "17509e8acd5f9355",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An accountant prepares, analyses and interprets accounts.[br][b]Why the answer is right:[/b][ul][*]A bookkeeper only records.[/ul][b]Why the others are wrong:[/b][ul][*]Cashiers handle cash.[/ul][b]Answer:[/b] Accountant[br][b]Remember:[/b] Accountant.",
+"ofp": "6e00e466946c77f1"
+},
+{
+"fp": "f9d881aa672d0432",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Peripherals are input, output and storage devices.[br][b]Why the answer is right:[/b][ul][*]E.g. keyboard, printer, flash drive.[/ul][b]Why the others are wrong:[/b][ul][*]They are not computer types.[/ul][b]Answer:[/b] Inputs, output and storage devices[br][b]Remember:[/b] Peripherals.",
+"ofp": "f664fed509f99e9e"
+},
+{
+"fp": "fd77f029e3f1b1a5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Manufacturing profit (market price − cost) is credited to profit and loss.[br][b]Why the answer is right:[/b][ul][*]It is profit earned by the factory.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a balance sheet item.[/ul][b]Answer:[/b] Profit and loss account[br][b]Remember:[/b] Credit P&L.",
+"ofp": "f2d14d519fcd4705"
+},
+{
+"fp": "fd2f181a9a973d1d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Goodwill is brought into account when a new partner is admitted.[br][b]Why the answer is right:[/b][ul][*]Old partners are paid for the reputation.[/ul][b]Why the others are wrong:[/b][ul][*]Good relations alone do not record it.[/ul][b]Answer:[/b] A new partner is admitted[br][b]Remember:[/b] Admission.",
+"ofp": "634e3fb695131956"
+},
+{
+"fp": "bd2bf48a8c97f111",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Discount allowed: debit discount allowed, credit the debtor.[br][b]Why the answer is right:[/b][ul][*]The customer owes less.[/ul][b]Why the others are wrong:[/b][ul][*]Creditors are for discount received.[/ul][b]Answer:[/b] Debtor[br][b]Remember:[/b] Credit debtor.",
+"ofp": "5eb24585dae59cc9"
+},
+{
+"fp": "76aba346f12b6820",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A partner liable only up to his capital is a limited partner.[br][b]Why the answer is right:[/b][ul][*]He may not take part in management.[/ul][b]Why the others are wrong:[/b][ul][*]General partners have unlimited liability.[/ul][b]Answer:[/b] Limited partner[br][b]Remember:[/b] Limited partner.",
+"ofp": "ebd087eb1b189feb"
+},
+{
+"fp": "3ada803e7ee0a954",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Depreciation is the loss in value of a fixed asset.[br][b]Why the answer is right:[/b][ul][*]Through wear, time or obsolescence.[/ul][b]Why the others are wrong:[/b][ul][*]It is a charge, not an appropriation.[/ul][b]Answer:[/b] Loss in the value of fixed asset[br][b]Remember:[/b] Loss in value.",
+"ofp": "58b123f8cc6a319e"
+},
+{
+"fp": "091dc24c607fc55c",
+"field": "option_d",
+"set": true,
+"new": "Luca Pacioli",
+"ofp": "7d0d22d6b1775979"
+},
+{
+"fp": "091dc24c607fc55c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Luca Pacioli first described double entry, in 1494.[br][b]Why the answer is right:[/b][ul][*]He was an Italian friar and mathematician.[/ul][b]Why the others are wrong:[/b][ul][*]Frank Wood wrote later textbooks.[/ul][b]Answer:[/b] Luca Pacioli[br][b]Remember:[/b] Pacioli.",
+"ofp": "7d0d22d6b1775979"
+},
+{
+"fp": "59197eade7f4b5a5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A limited company is separate from its owners.[br][b]Why the answer is right:[/b][ul][*]It is a legal person.[/ul][b]Why the others are wrong:[/b][ul][*]Shareholders, not directors, own it; death does not end it.[/ul][b]Answer:[/b] Separated from the owners[br][b]Remember:[/b] Separate entity.",
+"ofp": "364790221c288992"
+},
+{
+"fp": "f9d881aa672d0432",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Peripherals are input, output and storage devices.[br][b]Why the answer is right:[/b][ul][*]E.g. keyboard, printer, flash drive.[/ul][b]Why the others are wrong:[/b][ul][*]They are not computer types.[/ul][b]Answer:[/b] Inputs, output and storage devices[br][b]Remember:[/b] Peripherals.",
+"ofp": "9d7b7c6c4d92adc6"
+},
+{
+"fp": "19c054cdcc0c7727",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] SAP (simple average price) is a stock valuation method.[br][b]Why the answer is right:[/b][ul][*]Accrual and advance are accounting terms.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not methods.[/ul][b]Answer:[/b] SAP[br][b]Remember:[/b] SAP.",
+"ofp": "5880873afc5960a5"
+},
+{
+"fp": "02fa264591c26c77",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ANAN is a statutory body regulating accountants in Nigeria.[br][b]Why the answer is right:[/b][ul][*]Like ICAN.[/ul][b]Why the others are wrong:[/b][ul][*]EFCC and NIB are not accounting bodies.[/ul][b]Answer:[/b] ANAN[br][b]Remember:[/b] ANAN.",
+"ofp": "222142d14ebb3783"
+},
+{
+"fp": "dcb2ae7ac7695de2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A partner's loan earns 5% a year without an agreement.[br][b]Why the answer is right:[/b][ul][*]Partnership Act rule.[/ul][b]Why the others are wrong:[/b][ul][*]Other rates are not in the Act.[/ul][b]Answer:[/b] 5%[br][b]Remember:[/b] 5%.",
+"ofp": "d50ffddfbba16419"
+},
+{
+"fp": "1a9c5e68272fb189",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Net profit is not needed to prepare a statement of affairs.[br][b]Why the answer is right:[/b][ul][*]It lists assets and liabilities; profit comes after.[/ul][b]Why the others are wrong:[/b][ul][*]Assets, accruals and cash are needed.[/ul][b]Answer:[/b] Net profit[br][b]Remember:[/b] Not net profit.",
+"ofp": "5f1c39368397a2d9"
+},
+{
+"fp": "d9b3796a076990fe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The cash book is both a subsidiary book and a ledger.[br][b]Why the answer is right:[/b][ul][*]It holds the cash and bank accounts.[/ul][b]Why the others are wrong:[/b][ul][*]Day books are subsidiary books only.[/ul][b]Answer:[/b] Cash book[br][b]Remember:[/b] Cash book.",
+"ofp": "481d4a9749ed93b6"
+},
+{
+"fp": "207c72e109aae4c9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ROM is the computer's permanent memory.[br][b]Why the answer is right:[/b][ul][*]It keeps data when power is off.[/ul][b]Why the others are wrong:[/b][ul][*]RAM is temporary; ALU and CPU process.[/ul][b]Answer:[/b] ROM[br][b]Remember:[/b] ROM.",
+"ofp": "f27705d262a8c4a8"
+},
+{
+"fp": "9216bc38274af1c2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Two sole traders combining into a partnership is amalgamation.[br][b]Why the answer is right:[/b][ul][*]Both businesses join.[/ul][b]Why the others are wrong:[/b][ul][*]Acquisition is one buying another.[/ul][b]Answer:[/b] Amalgamation[br][b]Remember:[/b] Amalgamation.",
+"ofp": "c4962adb8619c311"
+},
+{
+"fp": "cec41c61638545c8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ordinary shares are called equity.[br][b]Why the answer is right:[/b][ul][*]They carry residual risk and reward.[/ul][b]Why the others are wrong:[/b][ul][*]Loans are not shares.[/ul][b]Answer:[/b] Equity[br][b]Remember:[/b] Equity.",
+"ofp": "4e0bed0ff3f05e61"
+},
+{
+"fp": "da013a9819b07ff4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The operating system controls input and output devices.[br][b]Why the answer is right:[/b][ul][*]It manages hardware and programs.[/ul][b]Why the others are wrong:[/b][ul][*]Entering and displaying data are device jobs.[/ul][b]Answer:[/b] Controls the input and output peripherals[br][b]Remember:[/b] Controls devices.",
+"ofp": "fce97dc58c7a670a"
+},
+{
+"fp": "c27749f1e019f36a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] On dissolution: debit realisation, credit each asset account.[br][b]Why the answer is right:[/b][ul][*]Assets are closed off.[/ul][b]Why the others are wrong:[/b][ul][*]Bank and cash are used when sold.[/ul][b]Answer:[/b] Asset[br][b]Remember:[/b] Credit the asset.",
+"ofp": "2d502255b1b51ad7"
+},
+{
+"fp": "8e1c7a684157eac7",
+"field": "question_text",
+"set": true,
+"new": "Purchase Ledger Control Account The amount N30,000 represents [table:  | # |  | # ; Cash paid to debtors | 15000 | Balance c/d | 5000 ; Bills payable | 3000 | Purchase journal | 30000 ; Discount receive | 2500 |  |  ; Return outward | 1500 |  |  ; Sales ledger | 1200 |  |  ; Balance c/d | 11800 |  |  ;  | 35000 |  | 35000]",
+"ofp": "9b0444ce8921cc9d"
+},
+{
+"fp": "8e1c7a684157eac7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The purchases journal total is credit purchases.[br][b]Why the answer is right:[/b][ul][*]It increases creditors.[/ul][b]Why the others are wrong:[/b][ul][*]Cash purchases skip creditors.[/ul][b]Answer:[/b] Credit purchases[br][b]Remember:[/b] Credit purchases.",
+"ofp": "9b0444ce8921cc9d"
+},
+{
+"fp": "5d9c813aec24ff47",
+"field": "question_text",
+"set": true,
+"new": "Purchase Ledger Control Account The balance of N11,800 represents the amount [table:  | # |  | # ; Cash paid to debtors | 15000 | Balance c/d | 5000 ; Bills payable | 3000 | Purchase journal | 30000 ; Discount receive | 2500 |  |  ; Return outward | 1500 |  |  ; Sales ledger | 1200 |  |  ; Balance c/d | 11800 |  |  ;  | 35000 |  | 35000]",
+"ofp": "bdc850159434da3f"
+},
+{
+"fp": "5d9c813aec24ff47",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The closing balance of the purchases ledger control is owed to creditors.[br][b]Why the answer is right:[/b][ul][*]It is a liability.[/ul][b]Why the others are wrong:[/b][ul][*]It is not receivable.[/ul][b]Answer:[/b] Payable to the creditor[br][b]Remember:[/b] Payable.",
+"ofp": "bdc850159434da3f"
+},
+{
+"fp": "7c02b9fb98e04d68",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Issued capital is not the amount in the memorandum.[br][b]Why the answer is right:[/b][ul][*]Registered, authorised and nominal capital mean that amount.[/ul][b]Why the others are wrong:[/b][ul][*]The others are its names.[/ul][b]Answer:[/b] Issued capital[br][b]Remember:[/b] Issued ≠ authorised.",
+"ofp": "a120174ac1799b98"
+},
+{
+"fp": "a965857f65ef85cb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Shares issued below nominal value are at a discount.[br][b]Why the answer is right:[/b][ul][*]Premium is above.[/ul][b]Why the others are wrong:[/b][ul][*]Face value is nominal.[/ul][b]Answer:[/b] Discount[br][b]Remember:[/b] Discount.",
+"ofp": "0701cc1ce1fa7fda"
+},
+{
+"fp": "cbf25f7ce8d5d12c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Goods taken for family use are drawings.[br][b]Why the answer is right:[/b][ul][*]Debit drawings, credit purchases.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a sale or loan.[/ul][b]Answer:[/b] Drawings[br][b]Remember:[/b] Drawings.",
+"ofp": "b98db0d51bcfb1c8"
+},
+{
+"fp": "6535bae97785659e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Discount received is credited to profit and loss.[br][b]Why the answer is right:[/b][ul][*]It is income.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a trading item.[/ul][b]Answer:[/b] Credited to the Profit and Loss Account[br][b]Remember:[/b] Credit P&L.",
+"ofp": "e57cd25984867cc1"
+},
+{
+"fp": "98831cd71ec3431e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Below-the-line items are not in the current year's budget.[br][b]Why the answer is right:[/b][ul][*]E.g. deposits and advances.[/ul][b]Why the others are wrong:[/b][ul][*]Budgeted items are above the line.[/ul][b]Answer:[/b] Not budgeted for in the current fiscal year[br][b]Remember:[/b] Not budgeted.",
+"ofp": "f89cdf6f639b88ec"
+},
+{
+"fp": "92885eeb35dd2dd8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Factory equipment depreciation is an overhead, not prime cost.[br][b]Why the answer is right:[/b][ul][*]Direct expenses, raw materials and their carriage are prime cost.[/ul][b]Why the others are wrong:[/b][ul][*]The others are prime cost.[/ul][b]Answer:[/b] Depreciation of factory equipment[br][b]Remember:[/b] Depreciation: overhead.",
+"ofp": "fee06a060c337977"
+},
+{
+"fp": "137972fbecb95f1e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Government accounts are traditionally on a cash basis.[br][b]Why the answer is right:[/b][ul][*]Fixed assets are not depreciated; no profit is reported.[/ul][b]Why the others are wrong:[/b][ul][*]Accrual is used in IPSAS reforms.[/ul][b]Answer:[/b] Accounts are prepared on a cash basis[br][b]Remember:[/b] Cash basis.",
+"ofp": "58efb60cb3e34b70"
+},
+{
+"fp": "448045c1452c161a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Capital receipts come from selling fixed assets like motor vehicles.[br][b]Why the answer is right:[/b][ul][*]Trade debtors and stock give revenue receipts.[/ul][b]Why the others are wrong:[/b][ul][*]The others are revenue.[/ul][b]Answer:[/b] On sales of motor vehicles[br][b]Remember:[/b] Sale of fixed assets.",
+"ofp": "1568ef7284071015"
+},
+{
+"fp": "aa565303de023535",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Royalty is a direct expense, part of prime cost.[br][b]Why the answer is right:[/b][ul][*]Paid per unit produced.[/ul][b]Why the others are wrong:[/b][ul][*]Rent, depreciation and electricity are overheads.[/ul][b]Answer:[/b] Royalty[br][b]Remember:[/b] Royalty.",
+"ofp": "31be778d59bd36d7"
+},
+{
+"fp": "994e9ef288789821",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Revenue recognised when goods pass to the customer is realisation.[br][b]Why the answer is right:[/b][ul][*]The sale is complete.[/ul][b]Why the others are wrong:[/b][ul][*]Matching pairs costs and revenue.[/ul][b]Answer:[/b] Realization concept[br][b]Remember:[/b] Realisation.",
+"ofp": "562548f80be47dc0"
+},
+{
+"fp": "fb706dafe35ccbc1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rent is apportioned by floor area.[br][b]Why the answer is right:[/b][ul][*]Bigger space, more rent.[/ul][b]Why the others are wrong:[/b][ul][*]Sales and staff numbers suit other costs.[/ul][b]Answer:[/b] Floor area occupied[br][b]Remember:[/b] Floor area.",
+"ofp": "e8976de07b823f6b"
+},
+{
+"fp": "32683716d604fe33",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Recording government transactions is public sector accounting.[br][b]Why the answer is right:[/b][ul][*]It follows government rules.[/ul][b]Why the others are wrong:[/b][ul][*]Cost and management accounting serve firms.[/ul][b]Answer:[/b] Public sector accounting[br][b]Remember:[/b] Public sector accounting.",
+"ofp": "f5dba1f9798e1a69"
+},
+{
+"fp": "7bea02d0e0b21f1f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Not claiming profit before it is earned is prudence.[br][b]Why the answer is right:[/b][ul][*]Losses early, profits when earned.[/ul][b]Why the others are wrong:[/b][ul][*]Going concern and consistency are other ideas.[/ul][b]Answer:[/b] Prudence concept[br][b]Remember:[/b] Prudence.",
+"ofp": "80b4fd958c946682"
+},
+{
+"fp": "e0dd2dc3648f81aa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A wrong addition in one account affects the trial balance.[br][b]Why the answer is right:[/b][ul][*]Only one side changes.[/ul][b]Why the others are wrong:[/b][ul][*]Principle, omission and commission errors keep agreement.[/ul][b]Answer:[/b] Wrong addition in the sales account[br][b]Remember:[/b] Casting error.",
+"ofp": "7ac00b4604b1410c"
+},
+{
+"fp": "113cee677ca6d23d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Imprest is for meeting small expenses.[br][b]Why the answer is right:[/b][ul][*]Petty cash handles them.[/ul][b]Why the others are wrong:[/b][ul][*]It does not make profit.[/ul][b]Answer:[/b] Meeting small items of expenditure[br][b]Remember:[/b] Small expenses.",
+"ofp": "bb25d1f7fdf4dcd3"
+},
+{
+"fp": "56e19d77c434fc23",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The articles of association set internal management rules.[br][b]Why the answer is right:[/b][ul][*]The memorandum covers external matters.[/ul][b]Why the others are wrong:[/b][ul][*]A prospectus invites investors.[/ul][b]Answer:[/b] Article of association[br][b]Remember:[/b] Articles.",
+"ofp": "22a99071f0cde816"
+},
+{
+"fp": "b505757e26014502",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The public service uses the cash basis.[br][b]Why the answer is right:[/b][ul][*]Spending is recorded when paid.[/ul][b]Why the others are wrong:[/b][ul][*]Accrual is for firms.[/ul][b]Answer:[/b] Cash[br][b]Remember:[/b] Cash.",
+"ofp": "a6e2671e4419007f"
+},
+{
+"fp": "40a5cbde05f010b9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The balance sheet is a statement, not part of double entry.[br][b]Why the answer is right:[/b][ul][*]Trading, P&L and appropriation are ledger accounts.[/ul][b]Why the others are wrong:[/b][ul][*]The others are accounts.[/ul][b]Answer:[/b] Balance sheet[br][b]Remember:[/b] Balance sheet.",
+"ofp": "772d8835db1341b7"
+},
+{
+"fp": "ad755e7f06c1d079",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The entity concept separates ownership from the business.[br][b]Why the answer is right:[/b][ul][*]The business is a separate unit.[/ul][b]Why the others are wrong:[/b][ul][*]Ownership is not vested in management.[/ul][b]Answer:[/b] Separated from the business[br][b]Remember:[/b] Separate.",
+"ofp": "e9601ec140fd654c"
+},
+{
+"fp": "96aeef67eabd3d67",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A suspense account makes the trial balance agree temporarily.[br][b]Why the answer is right:[/b][ul][*]Until errors are found.[/ul][b]Why the others are wrong:[/b][ul][*]It does not record sales.[/ul][b]Answer:[/b] Agree the trial balance[br][b]Remember:[/b] Agree the TB.",
+"ofp": "890a574840270b55"
+},
+{
+"fp": "8621214b091b95c5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Discount received is shared by purchases.[br][b]Why the answer is right:[/b][ul][*]It comes from paying suppliers.[/ul][b]Why the others are wrong:[/b][ul][*]Carriage outwards, commission and bad debts follow sales.[/ul][b]Answer:[/b] Discounts received[br][b]Remember:[/b] Purchases basis.",
+"ofp": "c76cd9b925bcae5a"
+},
+{
+"fp": "a968bd47c7f908be",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Inter-department transfers: debit receiving, credit giving department.[br][b]Why the answer is right:[/b][ul][*]The receiver gets the goods.[/ul][b]Why the others are wrong:[/b][ul][*]The reverse is wrong.[/ul][b]Answer:[/b] The receiving department and crediting the giving department[br][b]Remember:[/b] Debit receiver.",
+"ofp": "2161ae0e4b0ea879"
+},
+{
+"fp": "823eca563d98eaba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Accountant-General is the Federation's chief accounting officer.[br][b]Why the answer is right:[/b][ul][*]He manages the treasury.[/ul][b]Why the others are wrong:[/b][ul][*]The Auditor-General audits.[/ul][b]Answer:[/b] Accountant General[br][b]Remember:[/b] Accountant-General.",
+"ofp": "78f80cfc74400fb0"
+},
+{
+"fp": "f409b45ef8abd520",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A trial balance is not a list from a subsidiary ledger to check a control account.[br][b]Why the answer is right:[/b][ul][*]That describes a schedule of debtors or creditors.[/ul][b]Why the others are wrong:[/b][ul][*]The others are true of a trial balance.[/ul][b]Answer:[/b] List of account abstracted from a subsidiary ledger to check their agreement with the related control account[br][b]Remember:[/b] Not a ledger schedule.",
+"ofp": "362449f62c7300a0"
+},
+{
+"fp": "dff551750377aebc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Receipts and payments includes capital items.[br][b]Why the answer is right:[/b][ul][*]Any cash in or out.[/ul][b]Why the others are wrong:[/b][ul][*]Debtors, creditors and prepayments are not cash.[/ul][b]Answer:[/b] Capital items[br][b]Remember:[/b] Capital items.",
+"ofp": "8f820e384a7978be"
+},
+{
+"fp": "3c6040af3cb5f324",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Asset taken by a partner: debit his capital, credit realisation.[br][b]Why the answer is right:[/b][ul][*]It reduces what he is paid.[/ul][b]Why the others are wrong:[/b][ul][*]The asset account was closed earlier.[/ul][b]Answer:[/b] Partners capital account and credited to realization account[br][b]Remember:[/b] Debit capital.",
+"ofp": "2c1d982b75ba94ad"
+},
+{
+"fp": "e2091f9d0c8fe558",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Departmental accounts show departmental performance.[br][b]Why the answer is right:[/b][ul][*]Each is judged.[/ul][b]Why the others are wrong:[/b][ul][*]Labour turnover and staff counts are not the aim.[/ul][b]Answer:[/b] Departmental performance[br][b]Remember:[/b] Performance.",
+"ofp": "aaa2947bfd535383"
+},
+{
+"fp": "71812c623a9c9b48",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A trial balance is a list of ledger balances.[br][b]Why the answer is right:[/b][ul][*]Debit and credit totals.[/ul][b]Why the others are wrong:[/b][ul][*]It does not show financial position.[/ul][b]Answer:[/b] It is a list of accounting balances on the books[br][b]Remember:[/b] List of balances.",
+"ofp": "526b9c0798d73dc7"
+},
+{
+"fp": "daab37fbab97557f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Excel is a spreadsheet application.[br][b]Why the answer is right:[/b][ul][*]Word is a word processor; Windows is an OS.[/ul][b]Why the others are wrong:[/b][ul][*]The internet is a network.[/ul][b]Answer:[/b] Excel[br][b]Remember:[/b] Excel.",
+"ofp": "f792b409b7b371c1"
+},
+{
+"fp": "6685d95d67261b21",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] General-purpose computers are of three types: analogue, digital and hybrid.[br][b]Why the answer is right:[/b][ul][*]Classified by data handled.[/ul][b]Why the others are wrong:[/b][ul][*]Four, five or six are wrong.[/ul][b]Answer:[/b] Three[br][b]Remember:[/b] Three.",
+"ofp": "52f29908dd898fff"
+},
+{
+"fp": "93e03c585de2778f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cash and bank items with discounts go in a three-column cash book.[br][b]Why the answer is right:[/b][ul][*]It has discount, cash and bank columns.[/ul][b]Why the others are wrong:[/b][ul][*]Two-column has no discount.[/ul][b]Answer:[/b] Three-column cash book[br][b]Remember:[/b] Three-column.",
+"ofp": "d8910aa55ae57db1"
+},
+{
+"fp": "a8543096f397f242",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A provisional general warrant is used before the budget is passed.[br][b]Why the answer is right:[/b][ul][*]It covers the start of the year.[/ul][b]Why the others are wrong:[/b][ul][*]Supplementary warrants come later.[/ul][b]Answer:[/b] Provisional general warrant[br][b]Remember:[/b] Provisional warrant.",
+"ofp": "6a64f1b17d582874"
+},
+{
+"fp": "987bd363110a8fe7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ordinary share dividends depend on profit.[br][b]Why the answer is right:[/b][ul][*]Preference dividends are fixed.[/ul][b]Why the others are wrong:[/b][ul][*]Bonus and forfeited shares are other things.[/ul][b]Answer:[/b] Ordinary shares[br][b]Remember:[/b] Ordinary.",
+"ofp": "78214a751f6de95d"
+},
+{
+"fp": "3859064053426de3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dishonoured cheques are debits in the sales ledger control.[br][b]Why the answer is right:[/b][ul][*]They increase debtors.[/ul][b]Why the others are wrong:[/b][ul][*]Discounts, cash and returns are credits.[/ul][b]Answer:[/b] Dishonoured cheque[br][b]Remember:[/b] Dishonoured: debit.",
+"ofp": "f84ad991b6d47c83"
+},
+{
+"fp": "58776179a40925dd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cost of goods sold is found in the trading account.[br][b]Why the answer is right:[/b][ul][*]Opening + purchases − closing.[/ul][b]Why the others are wrong:[/b][ul][*]Prime cost and overheads are manufacturing.[/ul][b]Answer:[/b] Cost of goods sold[br][b]Remember:[/b] COGS.",
+"ofp": "0ab729c7cf3acf07"
+},
+{
+"fp": "696548ba02c3d9f5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A control account is self-balancing.[br][b]Why the answer is right:[/b][ul][*]It checks a ledger in total.[/ul][b]Why the others are wrong:[/b][ul][*]Personal accounts are not.[/ul][b]Answer:[/b] Control account[br][b]Remember:[/b] Control account.",
+"ofp": "d867810e56a9d218"
+},
+{
+"fp": "0a31ad2560641576",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fuel for a vehicle is revenue expenditure.[br][b]Why the answer is right:[/b][ul][*]It is used up.[/ul][b]Why the others are wrong:[/b][ul][*]Engines, walls and plant are capital.[/ul][b]Answer:[/b] Purchase of fuel for vehicle[br][b]Remember:[/b] Revenue.",
+"ofp": "eca27eeba0b24a7d"
+},
+{
+"fp": "3f142b9ee701c014",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Suspense corrects errors that affect trial balance agreement.[br][b]Why the answer is right:[/b][ul][*]One-sided errors.[/ul][b]Why the others are wrong:[/b][ul][*]Errors that keep agreement don't use it.[/ul][b]Answer:[/b] Errors that affect the agreement of a trial balance[br][b]Remember:[/b] One-sided errors.",
+"ofp": "09d3f21ee81424d2"
+},
+{
+"fp": "b7d114c1c46f5e93",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Shares sold below nominal value are at a discount.[br][b]Why the answer is right:[/b][ul][*]Premium is above.[/ul][b]Why the others are wrong:[/b][ul][*]Par is equal.[/ul][b]Answer:[/b] A discount[br][b]Remember:[/b] Discount.",
+"ofp": "b3af1c1dc27f6b60"
+},
+{
+"fp": "35ca12d8f7cdc25c",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Interest on Dairo's drawings):[/b] \\(10\\% \\times 12\\,000\\)[br][b]Find:[/b] \\(\\text{Interest on Dairo's drawings}\\)[br][b]Solution:[/b][br]\\(= 1200\\)[br][b]Answer:[/b] N1,200[br][b]Watch out:[/b] Dairo's drawings.",
+"ofp": "30b5a3bd9a00923d"
+},
+{
+"fp": "0ba2d9c703667bea",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Segun's share):[/b] \\(\\text{Residual} = \\text{profit} + \\text{int. on drawings} - \\text{salary} - \\text{int. on capital}\\)[br][b]Find:[/b] \\(\\text{Segun's share}\\)[br][b]Solution:[/b][br]\\(1200 + 1800 = 3000\\)[br]\\(6000 + 3000 = 9000\\)[br]\\(36\\,000 + 3000 - 10\\,000 - 9000 = 20\\,000\\)[br]\\(\\tfrac35 \\times 20\\,000 = 12\\,000\\)[br][b]Answer:[/b] N12,000[br][b]Watch out:[/b] Add interest on drawings.",
+"ofp": "816b93db93958194"
+},
+{
+"fp": "a1d21dd3352512b8",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Bank balance):[/b] \\(\\text{Bank} = \\text{total} - \\text{other assets}\\)[br][b]Find:[/b] \\(\\text{Bank balance}\\)[br][b]Solution:[/b][br]\\(78\\,650 - 4000 - 20\\,500 - 40\\,000 = 14\\,150\\)[br][b]Answer:[/b] N14,150[br][b]Watch out:[/b] Assets side totals 78,650.",
+"ofp": "06f0fb8c793c803f"
+},
+{
+"fp": "67427289a99494f1",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Capital):[/b] \\(\\text{Capital} = \\text{total} - \\text{creditors}\\)[br][b]Find:[/b] \\(\\text{Capital}\\)[br][b]Solution:[/b][br]\\(78\\,650 - 18\\,000 = 60\\,650\\)[br][b]Answer:[/b] N60,650[br][b]Watch out:[/b] Liabilities side.",
+"ofp": "4da770898f4befd5"
+},
+{
+"fp": "c880ff7f872734c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Preference dividend):[/b] \\(5\\% \\times 150\\,000\\)[br][b]Find:[/b] \\(\\text{Preference dividend}\\)[br][b]Solution:[/b][br]\\(= 7500\\)[br][b]Answer:[/b] N7,500[br][b]Watch out:[/b] Rate × nominal.",
+"ofp": "f24d38c8c57704c3"
+},
+{
+"fp": "4289434c99c00cc9",
+"field": "option_a",
+"set": true,
+"new": "N66,500",
+"ofp": "43fe07c58a3c0962"
+},
+{
+"fp": "4289434c99c00cc9",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Appropriation balance):[/b] \\(\\text{b/f} + \\text{profit} - \\text{dividends} - \\text{goodwill}\\)[br][b]Find:[/b] \\(\\text{Appropriation balance}\\)[br][b]Solution:[/b][br]\\(10\\,000 + 90\\,000 - 25\\,000 - 7500 - 1000 = 66\\,500\\)[br][b]Answer:[/b] N66,500[br][b]Watch out:[/b] Include preference dividend.",
+"ofp": "43fe07c58a3c0962"
+},
+{
+"fp": "3527b2b5bde052a6",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Raw materials consumed):[/b] \\(\\text{Opening} + \\text{purchases} - \\text{closing}\\)[br][b]Find:[/b] \\(\\text{Raw materials consumed}\\)[br][b]Solution:[/b][br]\\(1000 + 16\\,000 - 1400 = 15\\,600\\)[br][b]Answer:[/b] N15,600[br][b]Watch out:[/b] Materials only.",
+"ofp": "e0a97fc46a9fb565"
+},
+{
+"fp": "404c47f83fbdaef4",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Prime cost):[/b] \\(\\text{Materials} + \\text{wages} + \\text{royalties}\\)[br][b]Find:[/b] \\(\\text{Prime cost}\\)[br][b]Solution:[/b][br]\\(15\\,600 + 42\\,000 + 300 = 57\\,900\\)[br][b]Answer:[/b] N57,900[br][b]Watch out:[/b] Royalties are a direct expense.",
+"ofp": "e3ab2ed0be029d36"
+},
+{
+"fp": "cc3ce0eda034ea64",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Indirect manufacturing cost):[/b] \\(\\text{Rent} + \\text{depreciation} + \\text{indirect wages} + \\text{general}\\)[br][b]Find:[/b] \\(\\text{Indirect manufacturing cost}\\)[br][b]Solution:[/b][br]\\(880 + 800 + 18\\,000 + 620 = 20\\,300\\)[br][b]Answer:[/b] N20,300[br][b]Watch out:[/b] Factory overheads.",
+"ofp": "90f5c0295b2bc517"
+},
+{
+"fp": "d1817047b48ed4b7",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Working capital):[/b] \\(\\text{CA} - \\text{CL}\\)[br][b]Find:[/b] \\(\\text{Working capital}\\)[br][b]Solution:[/b][br]\\(350\\,000 + 25\\,000 + 5500 = 380\\,500\\)[br]\\(116\\,500 + 7500 = 124\\,000\\)[br]\\(380\\,500 - 124\\,000 = 256\\,500\\)[br][b]Answer:[/b] N256,500[br][b]Watch out:[/b] Leave out fixed assets.",
+"ofp": "8bcc5d2a9c3360f6"
+},
+{
+"fp": "1aeba952f7378613",
+"field": "question_text",
+"set": true,
+"new": "An equipment costing N9,000 has an estimated residual value of N900, and is depreciated at 10% per annum. Using the straight-line method, what is the depreciation charge for the second year?",
+"ofp": "1b8b26c2d7a59276"
+},
+{
+"fp": "1aeba952f7378613",
+"field": "option_a",
+"set": true,
+"new": "N810",
+"ofp": "1b8b26c2d7a59276"
+},
+{
+"fp": "1aeba952f7378613",
+"field": "option_b",
+"set": true,
+"new": "N900",
+"ofp": "1b8b26c2d7a59276"
+},
+{
+"fp": "1aeba952f7378613",
+"field": "option_c",
+"set": true,
+"new": "N990",
+"ofp": "1b8b26c2d7a59276"
+},
+{
+"fp": "1aeba952f7378613",
+"field": "option_d",
+"set": true,
+"new": "N1,000",
+"ofp": "1b8b26c2d7a59276"
+},
+{
+"fp": "1aeba952f7378613",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Second-year depreciation):[/b] \\(10\\% \\times (\\text{cost} - \\text{residual})\\)[br][b]Find:[/b] \\(\\text{Second-year depreciation}\\)[br][b]Solution:[/b][br]\\(0.10 \\times (9000 - 900) = 810\\)[br][b]Answer:[/b] N810[br][b]Watch out:[/b] Same charge each year.",
+"ofp": "1b8b26c2d7a59276"
+},
+{
+"fp": "dd69132638b26385",
+"field": "question_text",
+"set": true,
+"new": "An equipment costing N9,000 has an estimated residual value of N900 and is depreciated at 10% per annum. What is the depreciation charge for the third year using the diminishing balance method?",
+"ofp": "e5bf22a4e2db9f89"
+},
+{
+"fp": "dd69132638b26385",
+"field": "option_a",
+"set": true,
+"new": "N990",
+"ofp": "e5bf22a4e2db9f89"
+},
+{
+"fp": "dd69132638b26385",
+"field": "option_b",
+"set": true,
+"new": "N900",
+"ofp": "e5bf22a4e2db9f89"
+},
+{
+"fp": "dd69132638b26385",
+"field": "option_c",
+"set": true,
+"new": "N729",
+"ofp": "e5bf22a4e2db9f89"
+},
+{
+"fp": "dd69132638b26385",
+"field": "option_d",
+"set": true,
+"new": "N810",
+"ofp": "e5bf22a4e2db9f89"
+},
+{
+"fp": "dd69132638b26385",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Third-year depreciation (reducing balance)):[/b] \\(\\text{Charge} = 10\\% \\times \\text{book value}\\)[br][b]Find:[/b] \\(\\text{Third-year depreciation (reducing balance)}\\)[br][b]Solution:[/b][br]\\(\\text{Year 1: } 0.1 \\times 9000 = 900\\)[br]\\(\\text{Year 2: } 0.1 \\times 8100 = 810\\)[br]\\(\\text{Year 3: } 0.1 \\times 7290 = 729\\)[br][b]Answer:[/b] N729[br][b]Watch out:[/b] Rate × book value.",
+"ofp": "e5bf22a4e2db9f89"
+},
+{
+"fp": "e68e7fb46d70767e",
+"field": "question_text",
+"set": true,
+"new": "Ifedapo Local Council: fines N5,000; allocation from state government N20,000; tenement rates N10,000; licences N12,000; hospital beds N8,000; ambulance N13,000; salaries N15,000; vehicle fuelling N7,000. The council's capital expenditure was",
+"ofp": "201d9937b1e3b146"
+},
+{
+"fp": "e68e7fb46d70767e",
+"field": "option_a",
+"set": true,
+"new": "N28,000",
+"ofp": "201d9937b1e3b146"
+},
+{
+"fp": "e68e7fb46d70767e",
+"field": "option_b",
+"set": true,
+"new": "N21,000",
+"ofp": "201d9937b1e3b146"
+},
+{
+"fp": "e68e7fb46d70767e",
+"field": "option_c",
+"set": true,
+"new": "N20,000",
+"ofp": "201d9937b1e3b146"
+},
+{
+"fp": "e68e7fb46d70767e",
+"field": "option_d",
+"set": true,
+"new": "N13,000",
+"ofp": "201d9937b1e3b146"
+},
+{
+"fp": "e68e7fb46d70767e",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Capital expenditure):[/b] \\(\\text{Beds} + \\text{ambulance}\\)[br][b]Find:[/b] \\(\\text{Capital expenditure}\\)[br][b]Solution:[/b][br]\\(8000 + 13\\,000 = 21\\,000\\)[br][b]Answer:[/b] N21,000[br][b]Watch out:[/b] Lasting assets.",
+"ofp": "201d9937b1e3b146"
+},
+{
+"fp": "42f339310062f18a",
+"field": "question_text",
+"set": true,
+"new": "Ifedapo Local Council: fines N5,000; allocation from state government N20,000; tenement rates N10,000; licences N12,000; hospital beds N8,000; ambulance N13,000; salaries N15,000; vehicle fuelling N7,000. The council's recurrent expenditure for the year was",
+"ofp": "dd3b3bfecfe22468"
+},
+{
+"fp": "42f339310062f18a",
+"field": "option_a",
+"set": true,
+"new": "N43,000",
+"ofp": "dd3b3bfecfe22468"
+},
+{
+"fp": "42f339310062f18a",
+"field": "option_b",
+"set": true,
+"new": "N35,000",
+"ofp": "dd3b3bfecfe22468"
+},
+{
+"fp": "42f339310062f18a",
+"field": "option_c",
+"set": true,
+"new": "N30,000",
+"ofp": "dd3b3bfecfe22468"
+},
+{
+"fp": "42f339310062f18a",
+"field": "option_d",
+"set": true,
+"new": "N22,000",
+"ofp": "dd3b3bfecfe22468"
+},
+{
+"fp": "42f339310062f18a",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Recurrent expenditure):[/b] \\(\\text{Salaries} + \\text{fuel}\\)[br][b]Find:[/b] \\(\\text{Recurrent expenditure}\\)[br][b]Solution:[/b][br]\\(15\\,000 + 7000 = 22\\,000\\)[br][b]Answer:[/b] N22,000[br][b]Watch out:[/b] Used-up items.",
+"ofp": "dd3b3bfecfe22468"
+},
+{
+"fp": "a3c7d334cb19ec4c",
+"field": "question_text",
+"set": true,
+"new": "Ifedapo Local Council has the following details for 2008 The Local Council's revenue for 2008 was [table:  | # ; Fines | 5000 ; Allocation from state government | 20000 ; Tenement rates | 10000 ; Licences | 12000 ; Hospital beds | 8000 ; Ambulance | 13000 ; Salaries | 15000 ; Vehicles fueling | 7000]",
+"ofp": "0409a74e51ae6095"
+},
+{
+"fp": "a3c7d334cb19ec4c",
+"field": "option_a",
+"set": true,
+"new": "N47,000",
+"ofp": "0409a74e51ae6095"
+},
+{
+"fp": "a3c7d334cb19ec4c",
+"field": "option_b",
+"set": true,
+"new": "N37,000",
+"ofp": "0409a74e51ae6095"
+},
+{
+"fp": "a3c7d334cb19ec4c",
+"field": "option_c",
+"set": true,
+"new": "N42,000",
+"ofp": "0409a74e51ae6095"
+},
+{
+"fp": "a3c7d334cb19ec4c",
+"field": "option_d",
+"set": true,
+"new": "N27,000",
+"ofp": "0409a74e51ae6095"
+},
+{
+"fp": "a3c7d334cb19ec4c",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Revenue):[/b] \\(\\text{Fines} + \\text{allocation} + \\text{rates} + \\text{licences}\\)[br][b]Find:[/b] \\(\\text{Revenue}\\)[br][b]Solution:[/b][br]\\(5000 + 20\\,000 + 10\\,000 + 12\\,000 = 47\\,000\\)[br][b]Answer:[/b] N47,000[br][b]Watch out:[/b] Income items only.",
+"ofp": "0409a74e51ae6095"
+},
+{
+"fp": "610112a4ac5873a3",
+"field": "option_a",
+"set": true,
+"new": "N15,552",
+"ofp": "674dd7a8a288042b"
+},
+{
+"fp": "610112a4ac5873a3",
+"field": "option_b",
+"set": true,
+"new": "N10,368",
+"ofp": "674dd7a8a288042b"
+},
+{
+"fp": "610112a4ac5873a3",
+"field": "option_c",
+"set": true,
+"new": "N10,375",
+"ofp": "674dd7a8a288042b"
+},
+{
+"fp": "610112a4ac5873a3",
+"field": "option_d",
+"set": true,
+"new": "N17,280",
+"ofp": "674dd7a8a288042b"
+},
+{
+"fp": "610112a4ac5873a3",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Value after 4 years):[/b] \\(\\text{Value} = 120\\,000 \\times 0.6^4\\)[br][b]Find:[/b] \\(\\text{Value after 4 years}\\)[br][b]Solution:[/b][br]\\(120\\,000 \\times 0.1296 = 15\\,552\\)[br][b]Answer:[/b] N15,552[br][b]Watch out:[/b] 60% remains each year.",
+"ofp": "674dd7a8a288042b"
+},
+{
+"fp": "785d80c0e7251eb0",
+"field": "option_a",
+"set": true,
+"new": "N28,800",
+"ofp": "b03dc315852c1e82"
+},
+{
+"fp": "785d80c0e7251eb0",
+"field": "option_b",
+"set": true,
+"new": "N48,000",
+"ofp": "b03dc315852c1e82"
+},
+{
+"fp": "785d80c0e7251eb0",
+"field": "option_c",
+"set": true,
+"new": "N17,280",
+"ofp": "b03dc315852c1e82"
+},
+{
+"fp": "785d80c0e7251eb0",
+"field": "option_d",
+"set": true,
+"new": "N10,370",
+"ofp": "b03dc315852c1e82"
+},
+{
+"fp": "785d80c0e7251eb0",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Year 2 depreciation):[/b] \\(40\\% \\times \\text{book value}\\)[br][b]Find:[/b] \\(\\text{Year 2 depreciation}\\)[br][b]Solution:[/b][br]\\(120\\,000 - 48\\,000 = 72\\,000\\)[br]\\(0.40 \\times 72\\,000 = 28\\,800\\)[br][b]Answer:[/b] N28,800[br][b]Watch out:[/b] Use year-1 book value.",
+"ofp": "b03dc315852c1e82"
+},
+{
+"fp": "7e30668120a356f2",
+"field": "question_text",
+"set": true,
+"new": "The cost of goods sold is [table:  | # ; Stock 1/1/09 | 2200 ; Purchases | 18000 ; Sales | 27000 ; Salaries | 1500 ; Rejection in doubtful debts | 500 ; Office expenses | 1100 ; Other expenses | 1300 ; Stock 31/12/09 | 1000]",
+"ofp": "d74931a4d19b2621"
+},
+{
+"fp": "7e30668120a356f2",
+"field": "option_a",
+"set": true,
+"new": "N21,200",
+"ofp": "d74931a4d19b2621"
+},
+{
+"fp": "7e30668120a356f2",
+"field": "option_b",
+"set": true,
+"new": "N20,200",
+"ofp": "d74931a4d19b2621"
+},
+{
+"fp": "7e30668120a356f2",
+"field": "option_c",
+"set": true,
+"new": "N19,200",
+"ofp": "d74931a4d19b2621"
+},
+{
+"fp": "7e30668120a356f2",
+"field": "option_d",
+"set": true,
+"new": "N18,800",
+"ofp": "d74931a4d19b2621"
+},
+{
+"fp": "7e30668120a356f2",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Cost of goods sold):[/b] \\(\\text{Opening} + \\text{purchases} - \\text{closing}\\)[br][b]Find:[/b] \\(\\text{Cost of goods sold}\\)[br][b]Solution:[/b][br]\\(2200 + 18\\,000 - 1000 = 19\\,200\\)[br][b]Answer:[/b] N19,200[br][b]Watch out:[/b] Subtract closing stock.",
+"ofp": "d74931a4d19b2621"
+},
+{
+"fp": "2ea43e8f918db9ce",
+"field": "question_text",
+"set": true,
+"new": "The net profit is [table:  | # ; Stock 1/1/09 | 2200 ; Purchases | 18000 ; Sales | 27000 ; Salaries | 1500 ; Rejection in doubtful debts | 500 ; Office expenses | 1100 ; Other expenses | 1300 ; Stock 31/12/09 | 1000]",
+"ofp": "b441a3109cc82627"
+},
+{
+"fp": "2ea43e8f918db9ce",
+"field": "option_a",
+"set": true,
+"new": "N3,400",
+"ofp": "b441a3109cc82627"
+},
+{
+"fp": "2ea43e8f918db9ce",
+"field": "option_b",
+"set": true,
+"new": "N4,400",
+"ofp": "b441a3109cc82627"
+},
+{
+"fp": "2ea43e8f918db9ce",
+"field": "option_c",
+"set": true,
+"new": "N3,900",
+"ofp": "b441a3109cc82627"
+},
+{
+"fp": "2ea43e8f918db9ce",
+"field": "option_d",
+"set": true,
+"new": "N3,800",
+"ofp": "b441a3109cc82627"
+},
+{
+"fp": "2ea43e8f918db9ce",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Net profit):[/b] \\(\\text{GP} - \\text{expenses}\\)[br][b]Find:[/b] \\(\\text{Net profit}\\)[br][b]Solution:[/b][br]\\(27\\,000 - 19\\,200 = 7800\\)[br]\\(1500 + 500 + 1100 + 1300 = 4400\\)[br]\\(7800 - 4400 = 3400\\)[br][b]Answer:[/b] N3,400[br][b]Watch out:[/b] Add all expenses.",
+"ofp": "b441a3109cc82627"
+},
+{
+"fp": "27fdfe318a0e0edd",
+"field": "correct_option",
+"old": "A",
+"new": "C",
+"ofp": "80669b7d5bedcba7"
+},
+{
+"fp": "27fdfe318a0e0edd",
+"field": "question_text",
+"set": true,
+"new": "The total expenses is [table:  | # ; Stock 1/1/09 | 2200 ; Purchases | 18000 ; Sales | 27000 ; Salaries | 1500 ; Rejection in doubtful debts | 500 ; Office expenses | 1100 ; Other expenses | 1300 ; Stock 31/12/09 | 1000]",
+"ofp": "80669b7d5bedcba7"
+},
+{
+"fp": "27fdfe318a0e0edd",
+"field": "option_a",
+"set": true,
+"new": "N3,900",
+"ofp": "80669b7d5bedcba7"
+},
+{
+"fp": "27fdfe318a0e0edd",
+"field": "option_b",
+"set": true,
+"new": "N3,800",
+"ofp": "80669b7d5bedcba7"
+},
+{
+"fp": "27fdfe318a0e0edd",
+"field": "option_c",
+"set": true,
+"new": "N4,400",
+"ofp": "80669b7d5bedcba7"
+},
+{
+"fp": "27fdfe318a0e0edd",
+"field": "option_d",
+"set": true,
+"new": "N3,400",
+"ofp": "80669b7d5bedcba7"
+},
+{
+"fp": "27fdfe318a0e0edd",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Total expenses):[/b] \\(\\text{Sum of expenses}\\)[br][b]Find:[/b] \\(\\text{Total expenses}\\)[br][b]Solution:[/b][br]\\(1500 + 500 + 1100 + 1300 = 4400\\)[br][b]Answer:[/b] N4,400[br][b]Watch out:[/b] Include the doubtful debts provision.",
+"ofp": "80669b7d5bedcba7"
+},
+{
+"fp": "06a45b2c46fedc89",
+"field": "correct_option",
+"old": "A",
+"new": "C",
+"ofp": "8ac10d118afe2f98"
+},
+{
+"fp": "06a45b2c46fedc89",
+"field": "question_text",
+"set": true,
+"new": "Sales for the year is [table:  | # | # ; Debtors | 2000 | 6000 ; Stock | 1000 | 1300 ; Discount allowed | 500 |  ; Cash received from debtors | 10000 | ]",
+"ofp": "8ac10d118afe2f98"
+},
+{
+"fp": "06a45b2c46fedc89",
+"field": "option_a",
+"set": true,
+"new": "N14,000",
+"ofp": "8ac10d118afe2f98"
+},
+{
+"fp": "06a45b2c46fedc89",
+"field": "option_b",
+"set": true,
+"new": "N10,500",
+"ofp": "8ac10d118afe2f98"
+},
+{
+"fp": "06a45b2c46fedc89",
+"field": "option_c",
+"set": true,
+"new": "N14,500",
+"ofp": "8ac10d118afe2f98"
+},
+{
+"fp": "06a45b2c46fedc89",
+"field": "option_d",
+"set": true,
+"new": "N16,500",
+"ofp": "8ac10d118afe2f98"
+},
+{
+"fp": "06a45b2c46fedc89",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Sales):[/b] \\(\\text{Closing debtors} + \\text{receipts} + \\text{discount} - \\text{opening}\\)[br][b]Find:[/b] \\(\\text{Sales}\\)[br][b]Solution:[/b][br]\\(6000 + 10\\,000 + 500 - 2000 = 14\\,500\\)[br][b]Answer:[/b] N14,500[br][b]Watch out:[/b] Balance the debtors account.",
+"ofp": "8ac10d118afe2f98"
+},
+{
+"fp": "0a92488652c41138",
+"field": "option_a",
+"set": true,
+"new": "N63,500",
+"ofp": "becca70f988e675f"
+},
+{
+"fp": "0a92488652c41138",
+"field": "option_b",
+"set": true,
+"new": "N68,500",
+"ofp": "becca70f988e675f"
+},
+{
+"fp": "0a92488652c41138",
+"field": "option_c",
+"set": true,
+"new": "N58,500",
+"ofp": "becca70f988e675f"
+},
+{
+"fp": "0a92488652c41138",
+"field": "option_d",
+"set": true,
+"new": "N12,800",
+"ofp": "becca70f988e675f"
+},
+{
+"fp": "0a92488652c41138",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Factory overheads):[/b] \\(\\text{Indirect wages} + \\text{depreciation} + \\text{rent}\\)[br][b]Find:[/b] \\(\\text{Factory overheads}\\)[br][b]Solution:[/b][br]\\(28\\,000 + 32\\,000 + 3500 = 63\\,500\\)[br][b]Answer:[/b] N63,500[br][b]Watch out:[/b] Indirect factory costs.",
+"ofp": "becca70f988e675f"
+},
+{
+"fp": "13d46eae70241692",
+"field": "question_text",
+"set": true,
+"new": "The following balances were extracted from the books of Adama Ltd on 31st August 2007 Percentage of net profit to sale is [table:  | # ; Sales | 200000 ; Drawings | 10000 ; Land and building | 70000 ; Furniture | 10000 ; Debtors | 50000 ; Creditors | 35000 ; Capital | 85000 ; Bank | 10000 ; General expenses | 10000 ; Stock ( 31-08-2007) | 10000 ; Purchases | 140000 ; Stock (1-09- 2006) | 20000]",
+"ofp": "e48cf26733f020b2"
+},
+{
+"fp": "13d46eae70241692",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Net profit %):[/b] \\(\\frac{\\text{NP}}{\\text{sales}} \\times 100\\%\\)[br][b]Find:[/b] \\(\\text{Net profit %}\\)[br][b]Solution:[/b][br]\\(\\text{COGS} = 20\\,000 + 140\\,000 - 10\\,000 = 150\\,000\\)[br]\\(\\text{GP} = 200\\,000 - 150\\,000 = 50\\,000\\)[br]\\(\\text{NP} = 50\\,000 - 10\\,000 = 40\\,000\\)[br]\\(\\frac{40\\,000}{200\\,000} = 20\\%\\)[br][b]Answer:[/b] 20%[br][b]Watch out:[/b] Drawings are not expenses.",
+"ofp": "e48cf26733f020b2"
+},
+{
+"fp": "24b706c0f5e51973",
+"field": "question_text",
+"set": true,
+"new": "The following balances were extracted from the books of Adama Ltd on 31st August 2007 Total fixed assets is [table:  | # ; Sales | 200000 ; Drawings | 10000 ; Land and building | 70000 ; Furniture | 10000 ; Debtors | 50000 ; Creditors | 35000 ; Capital | 85000 ; Bank | 10000 ; General expenses | 10000 ; Stock ( 31-08-2007) | 10000 ; Purchases | 140000 ; Stock (1-09- 2006) | 20000]",
+"ofp": "be32df5f20e2fef2"
+},
+{
+"fp": "24b706c0f5e51973",
+"field": "option_a",
+"set": true,
+"new": "N70,000",
+"ofp": "be32df5f20e2fef2"
+},
+{
+"fp": "24b706c0f5e51973",
+"field": "option_b",
+"set": true,
+"new": "N150,000",
+"ofp": "be32df5f20e2fef2"
+},
+{
+"fp": "24b706c0f5e51973",
+"field": "option_c",
+"set": true,
+"new": "N165,000",
+"ofp": "be32df5f20e2fef2"
+},
+{
+"fp": "24b706c0f5e51973",
+"field": "option_d",
+"set": true,
+"new": "N80,000",
+"ofp": "be32df5f20e2fef2"
+},
+{
+"fp": "24b706c0f5e51973",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Fixed assets):[/b] \\(\\text{Land and building} + \\text{furniture}\\)[br][b]Find:[/b] \\(\\text{Fixed assets}\\)[br][b]Solution:[/b][br]\\(70\\,000 + 10\\,000 = 80\\,000\\)[br][b]Answer:[/b] N80,000[br][b]Watch out:[/b] Leave out current items.",
+"ofp": "be32df5f20e2fef2"
+},
+{
+"fp": "acbc752192c3b6da",
+"field": "question_text",
+"set": true,
+"new": "The following balances were extracted from the books of Adama Ltd on 31st August 2007 The gross profit is [table:  | # ; Sales | 200000 ; Drawings | 10000 ; Land and building | 70000 ; Furniture | 10000 ; Debtors | 50000 ; Creditors | 35000 ; Capital | 85000 ; Bank | 10000 ; General expenses | 10000 ; Stock ( 31-08-2007) | 10000 ; Purchases | 140000 ; Stock (1-09- 2006) | 20000]",
+"ofp": "65e91eff0d832f14"
+},
+{
+"fp": "acbc752192c3b6da",
+"field": "option_a",
+"set": true,
+"new": "N40,000",
+"ofp": "65e91eff0d832f14"
+},
+{
+"fp": "acbc752192c3b6da",
+"field": "option_b",
+"set": true,
+"new": "N50,000",
+"ofp": "65e91eff0d832f14"
+},
+{
+"fp": "acbc752192c3b6da",
+"field": "option_c",
+"set": true,
+"new": "N70,000",
+"ofp": "65e91eff0d832f14"
+},
+{
+"fp": "acbc752192c3b6da",
+"field": "option_d",
+"set": true,
+"new": "N60,000",
+"ofp": "65e91eff0d832f14"
+},
+{
+"fp": "acbc752192c3b6da",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Gross profit):[/b] \\(\\text{Sales} - \\text{COGS}\\)[br][b]Find:[/b] \\(\\text{Gross profit}\\)[br][b]Solution:[/b][br]\\(20\\,000 + 140\\,000 - 10\\,000 = 150\\,000\\)[br]\\(200\\,000 - 150\\,000 = 50\\,000\\)[br][b]Answer:[/b] N50,000[br][b]Watch out:[/b] Opening + purchases − closing.",
+"ofp": "65e91eff0d832f14"
+},
+{
+"fp": "a15e0def83fcad81",
+"field": "question_text",
+"set": true,
+"new": "The following balances were extracted from the books of Adama Ltd on 31st August 2007 The current ratio is [table:  | # ; Sales | 200000 ; Drawings | 10000 ; Land and building | 70000 ; Furniture | 10000 ; Debtors | 50000 ; Creditors | 35000 ; Capital | 85000 ; Bank | 10000 ; General expenses | 10000 ; Stock ( 31-08-2007) | 10000 ; Purchases | 140000 ; Stock (1-09- 2006) | 20000]",
+"ofp": "182f4c4bb4325fc4"
+},
+{
+"fp": "a15e0def83fcad81",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Current ratio):[/b] \\(\\frac{\\text{CA}}{\\text{CL}}\\)[br][b]Find:[/b] \\(\\text{Current ratio}\\)[br][b]Solution:[/b][br]\\(50\\,000 + 10\\,000 + 10\\,000 = 70\\,000\\)[br]\\(\\frac{70\\,000}{35\\,000} = 2\\)[br][b]Answer:[/b] 2 : 1[br][b]Watch out:[/b] Closing stock is current.",
+"ofp": "182f4c4bb4325fc4"
+},
+{
+"fp": "a99dd304aa913790",
+"field": "option_a",
+"set": true,
+"new": "N35,000",
+"ofp": "3999e7c32d3c2cfb"
+},
+{
+"fp": "a99dd304aa913790",
+"field": "option_b",
+"set": true,
+"new": "N45,000",
+"ofp": "3999e7c32d3c2cfb"
+},
+{
+"fp": "a99dd304aa913790",
+"field": "option_c",
+"set": true,
+"new": "N55,000",
+"ofp": "3999e7c32d3c2cfb"
+},
+{
+"fp": "a99dd304aa913790",
+"field": "option_d",
+"set": true,
+"new": "N25,000",
+"ofp": "3999e7c32d3c2cfb"
+},
+{
+"fp": "a99dd304aa913790",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Gross profit):[/b] \\(\\text{Sales} - \\text{COGS}\\)[br][b]Find:[/b] \\(\\text{Gross profit}\\)[br][b]Solution:[/b][br]\\(10\\,000 + 70\\,000 - 15\\,000 = 65\\,000\\)[br]\\(120\\,000 - 65\\,000 = 55\\,000\\)[br][b]Answer:[/b] N55,000[br][b]Watch out:[/b] Expenses come later.",
+"ofp": "3999e7c32d3c2cfb"
+},
+{
+"fp": "8665d5093d8388dc",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Dividend):[/b] \\(10\\% \\times \\text{share capital}\\)[br][b]Find:[/b] \\(\\text{Dividend}\\)[br][b]Solution:[/b][br]\\(1\\,000\\,000 \\times 2 = 2\\,000\\,000\\)[br]\\(0.10 \\times 2\\,000\\,000 = 200\\,000\\)[br][b]Answer:[/b] GH¢200,000[br][b]Watch out:[/b] Rate on nominal value.",
+"ofp": "8d19012c431efa8d"
+},
+{
+"fp": "256c39a7a847ddef",
+"field": "question_text",
+"set": true,
+"new": "A computer set bought for N150,000 was disposed for N45,000 after some years of use. The profit on disposal was N7,500. Accumulated depreciation at the time of disposal was",
+"ofp": "d3991ec04ac1393f"
+},
+{
+"fp": "256c39a7a847ddef",
+"field": "option_a",
+"set": true,
+"new": "N112,500",
+"ofp": "d3991ec04ac1393f"
+},
+{
+"fp": "256c39a7a847ddef",
+"field": "option_b",
+"set": true,
+"new": "N105,000",
+"ofp": "d3991ec04ac1393f"
+},
+{
+"fp": "256c39a7a847ddef",
+"field": "option_c",
+"set": true,
+"new": "N97,500",
+"ofp": "d3991ec04ac1393f"
+},
+{
+"fp": "256c39a7a847ddef",
+"field": "option_d",
+"set": true,
+"new": "N37,500",
+"ofp": "d3991ec04ac1393f"
+},
+{
+"fp": "256c39a7a847ddef",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Accumulated depreciation):[/b] \\(\\text{Cost} - \\text{book value}\\)[br][b]Find:[/b] \\(\\text{Accumulated depreciation}\\)[br][b]Solution:[/b][br]\\(\\text{Book value} = 45\\,000 - 7500 = 37\\,500\\)[br]\\(150\\,000 - 37\\,500 = 112\\,500\\)[br][b]Answer:[/b] N112,500[br][b]Watch out:[/b] Profit means sold above book value.",
+"ofp": "d3991ec04ac1393f"
+},
+{
+"fp": "6fd0a0640873b7a9",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (New bank balance):[/b] \\(-190\\,000 + 400\\,000\\)[br][b]Find:[/b] \\(\\text{New bank balance}\\)[br][b]Solution:[/b][br]\\(= 210\\,000\\ (\\text{in credit})\\)[br][b]Answer:[/b] GH¢210,000[br][b]Watch out:[/b] Overdraft is negative.",
+"ofp": "ee9705bdb7c7290f"
+},
+{
+"fp": "65f53c2cc6b1eea0",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Cost of sales):[/b] \\(\\text{Cost} = \\frac{\\text{sales}}{1.25}\\)[br][b]Find:[/b] \\(\\text{Cost of sales}\\)[br][b]Solution:[/b][br]\\(\\frac{12\\,000}{1.25} = 9600\\)[br][b]Answer:[/b] D9,600[br][b]Watch out:[/b] Mark-up is on cost.",
+"ofp": "3f3e5cbd77b04ff1"
+},
+{
+"fp": "3b229b65bd0cb532",
+"field": "question_text",
+"set": true,
+"new": "Use the following information to answer this question A fixed asset was bought for N60,000 on 1st January, 1997. Depreciation was provided at 10% on cost. It was sold for N16,000 on 30th June, 2001. The profit or loss sale was",
+"ofp": "80a3db0d38efe5ee"
+},
+{
+"fp": "3b229b65bd0cb532",
+"field": "option_b",
+"set": true,
+"new": "N16,000 loss",
+"ofp": "80a3db0d38efe5ee"
+},
+{
+"fp": "3b229b65bd0cb532",
+"field": "option_c",
+"set": true,
+"new": "N17,000 profit",
+"ofp": "80a3db0d38efe5ee"
+},
+{
+"fp": "3b229b65bd0cb532",
+"field": "option_d",
+"set": true,
+"new": "N16,000 profit",
+"ofp": "80a3db0d38efe5ee"
+},
+{
+"fp": "3b229b65bd0cb532",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Loss on sale):[/b] \\(\\text{Proceeds} - \\text{book value}\\)[br][b]Find:[/b] \\(\\text{Loss on sale}\\)[br][b]Solution:[/b][br]\\(10\\% \\times 60\\,000 \\times 4.5 = 27\\,000\\)[br]\\(60\\,000 - 27\\,000 = 33\\,000\\)[br]\\(16\\,000 - 33\\,000 = -17\\,000\\)[br][b]Answer:[/b] N17,000 loss[br][b]Watch out:[/b] Count 4½ years.",
+"ofp": "80a3db0d38efe5ee"
+},
+{
+"fp": "171bdc7b76fd99cd",
+"field": "question_text",
+"set": true,
+"new": "Use the following information to answer this question A fixed asset was bought for N60,000 on 1st January, 1997. Depreciation was provided at 10% on cost. It was sold for N16,000 on 30th June, 2001. The net book value at the time of sale was",
+"ofp": "9cc648b7b743c498"
+},
+{
+"fp": "171bdc7b76fd99cd",
+"field": "option_a",
+"set": true,
+"new": "N17,000",
+"ofp": "9cc648b7b743c498"
+},
+{
+"fp": "171bdc7b76fd99cd",
+"field": "option_b",
+"set": true,
+"new": "N16,000",
+"ofp": "9cc648b7b743c498"
+},
+{
+"fp": "171bdc7b76fd99cd",
+"field": "option_c",
+"set": true,
+"new": "N33,000",
+"ofp": "9cc648b7b743c498"
+},
+{
+"fp": "171bdc7b76fd99cd",
+"field": "option_d",
+"set": true,
+"new": "N30,000",
+"ofp": "9cc648b7b743c498"
+},
+{
+"fp": "171bdc7b76fd99cd",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Book value at sale):[/b] \\(\\text{Cost} - \\text{depreciation}\\)[br][b]Find:[/b] \\(\\text{Book value at sale}\\)[br][b]Solution:[/b][br]\\(60\\,000 - 27\\,000 = 33\\,000\\)[br][b]Answer:[/b] N33,000[br][b]Watch out:[/b] Jan 1997 to June 2001.",
+"ofp": "9cc648b7b743c498"
+},
+{
+"fp": "c9c2276d2283c485",
+"field": "question_text",
+"set": true,
+"new": "Use the following information to answer questions 52 to 54 Taiwo is a sole trader who keeps his petty cash on the imprest system, the imprest amount being N4,000. The following transactions took place for a particular month: Dec 1 petty cash in hand 517 1 petty cash to imprest 3,483 6 Bought notebooks 328 7 Paid wages 914 14 Bought postage stamps 375 16 Paid to J. Thomas, a creditor 536 21 Paid wages 928 23 Bought envelopes 437 27 Bought postage stamps 210 Amount to be reimbursed at the end of the month is",
+"ofp": "d1ff8c801538f4fc"
+},
+{
+"fp": "c9c2276d2283c485",
+"field": "option_a",
+"set": true,
+"new": "N4,000",
+"ofp": "d1ff8c801538f4fc"
+},
+{
+"fp": "c9c2276d2283c485",
+"field": "option_b",
+"set": true,
+"new": "N3,728",
+"ofp": "d1ff8c801538f4fc"
+},
+{
+"fp": "c9c2276d2283c485",
+"field": "option_c",
+"set": true,
+"new": "N1,842",
+"ofp": "d1ff8c801538f4fc"
+},
+{
+"fp": "c9c2276d2283c485",
+"field": "option_d",
+"set": true,
+"new": "N3,483",
+"ofp": "d1ff8c801538f4fc"
+},
+{
+"fp": "c9c2276d2283c485",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Reimbursement):[/b] \\(\\text{Sum of payments}\\)[br][b]Find:[/b] \\(\\text{Reimbursement}\\)[br][b]Solution:[/b][br]\\(328 + 914 + 375 + 536 + 928 + 437 + 210 = 3728\\)[br][b]Answer:[/b] N3,728[br][b]Watch out:[/b] Refund what was spent.",
+"ofp": "d1ff8c801538f4fc"
+},
+{
+"fp": "ecff00bf4d29bbd4",
+"field": "question_text",
+"set": true,
+"new": "Taiwo is a sole trader who keeps his petty cash on the imprest system, the imprest amount being N4,000. The following transactions took place for a particular month: Dec 1 petty cash in hand 517 1 petty cash to imprest 3,483 6 Bought notebooks 328 7 Paid wages 914 14 Bought postage stamps 375 16 Paid to J. Thomas, a creditor 536 21 Paid wages 928 23 Bought envelopes 437 27 Bought postage stamps 210 Amount spent on stationery is",
+"ofp": "b46656091336ada4"
+},
+{
+"fp": "ecff00bf4d29bbd4",
+"field": "option_a",
+"set": true,
+"new": "N585",
+"ofp": "b46656091336ada4"
+},
+{
+"fp": "ecff00bf4d29bbd4",
+"field": "option_b",
+"set": true,
+"new": "N437",
+"ofp": "b46656091336ada4"
+},
+{
+"fp": "ecff00bf4d29bbd4",
+"field": "option_c",
+"set": true,
+"new": "N538",
+"ofp": "b46656091336ada4"
+},
+{
+"fp": "ecff00bf4d29bbd4",
+"field": "option_d",
+"set": true,
+"new": "N765",
+"ofp": "b46656091336ada4"
+},
+{
+"fp": "ecff00bf4d29bbd4",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Stationery):[/b] \\(\\text{Notebooks} + \\text{envelopes}\\)[br][b]Find:[/b] \\(\\text{Stationery}\\)[br][b]Solution:[/b][br]\\(328 + 437 = 765\\)[br][b]Answer:[/b] N765[br][b]Watch out:[/b] Stamps are postage.",
+"ofp": "b46656091336ada4"
+},
+{
+"fp": "6b0413ac9dad2b42",
+"field": "question_text",
+"set": true,
+"new": "Taiwo is a sole trader who keeps his petty cash on the imprest system, the imprest amount being N4,000. The following transactions took place for a particular month: Dec 1 petty cash in hand 517 1 petty cash to imprest 3,483 6 Bought notebooks 328 7 Paid wages 914 14 Bought postage stamps 375 16 Paid to J. Thomas, a creditor 536 21 Paid wages 928 23 Bought envelopes 437 27 Bought postage stamps 210 Amount to be posted to the personal ledger is",
+"ofp": "9f02631ae4d080f9"
+},
+{
+"fp": "6b0413ac9dad2b42",
+"field": "option_a",
+"set": true,
+"new": "N765",
+"ofp": "9f02631ae4d080f9"
+},
+{
+"fp": "6b0413ac9dad2b42",
+"field": "option_b",
+"set": true,
+"new": "N536",
+"ofp": "9f02631ae4d080f9"
+},
+{
+"fp": "6b0413ac9dad2b42",
+"field": "option_c",
+"set": true,
+"new": "N517",
+"ofp": "9f02631ae4d080f9"
+},
+{
+"fp": "6b0413ac9dad2b42",
+"field": "option_d",
+"set": true,
+"new": "N585",
+"ofp": "9f02631ae4d080f9"
+},
+{
+"fp": "6b0413ac9dad2b42",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Personal ledger):[/b] \\(\\text{Payment to J. Thomas}\\)[br][b]Find:[/b] \\(\\text{Personal ledger}\\)[br][b]Solution:[/b][br]\\(= 536\\)[br][b]Answer:[/b] N536[br][b]Watch out:[/b] Creditor payments go to personal ledger.",
+"ofp": "9f02631ae4d080f9"
 }
 ]
