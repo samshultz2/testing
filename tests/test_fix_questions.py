@@ -71,7 +71,7 @@ def test_fix_file_is_valid():
         if fx.get('set'):
             new = fx['new']
             assert new.strip() == new and new, fx['fp']
-            assert fx['field'] != 'explanation' or len(new) > 20
+            assert fx['field'] not in ('explanation', 'answer_text') or len(new) > 20
             assert not fx['field'].startswith('option_') or len(new) <= 400      # the column's size
             # maths is LaTeX between \( \) or \[ \]: balanced, and never $ (read as money)
             assert new.count('\\(') == new.count('\\)') and new.count('\\[') == new.count('\\]'), fx['fp']
@@ -158,3 +158,45 @@ def test_reported_question_is_corrected_and_its_reports_closed(app, chem):
         assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0
         QuestionReport.query.filter(QuestionReport.question_id.in_([q1, q2])).delete(synchronize_session=False)
         db.session.commit()
+
+
+def test_model_answer_for_a_theory_question(app):
+    with app.app_context():
+        s = Subject(name='Government ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        text = 'FQ Explain two functions of a constitution %s' % uuid.uuid4().hex[:4]
+        q = MockJAMBQuestion(subject_id=s.id, question_text=text, question_type='theory',
+                             answer_text='AI guess', answer_source='ai', marks=1)
+        db.session.add(q); db.session.commit()
+        fixes = [{'fp': fq.fingerprint(text), 'field': 'answer_text', 'set': True,
+                  'new': 'It limits the powers of government and protects the rights of citizens.'}]
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[s.id]) == 1
+        q = db.session.get(MockJAMBQuestion, q.id)
+        assert q.answer_text == fixes[0]['new'] and q.answer_source is None
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[s.id]) == 0
+        db.session.delete(q); db.session.delete(s); db.session.commit()
+
+
+def test_export_questions_with_no_explanation(app):
+    from scripts import export_unexplained_questions as uq
+    with app.app_context():
+        s = Subject(name='Economics ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        qs = [MockJAMBQuestion(subject_id=s.id, question_text='UQ none', option_a='a', option_b='b', correct_option='A', marks=1),
+              MockJAMBQuestion(subject_id=s.id, question_text='UQ ai', option_a='a', option_b='b', correct_option='A',
+                               explanation='AI words', explanation_source='ai', marks=1),
+              MockJAMBQuestion(subject_id=s.id, question_text='UQ done', option_a='a', option_b='b', correct_option='A',
+                               explanation='Staff words', explanation_source='staff', marks=1),
+              MockJAMBQuestion(subject_id=s.id, question_text='UQ theory', question_type='theory', marks=1),
+              MockJAMBQuestion(subject_id=s.id, question_text='UQ picture', option_a='a', correct_option='A',
+                               needs_image=True, marks=1)]
+        db.session.add_all(qs); db.session.commit()
+        assert uq.counts(s.id) == {'missing': 2, 'ai': 1}
+        rows, total = uq.export(s.name)
+        assert total == 2 and {r['q'] for r in rows} == {'UQ none', 'UQ theory'}
+        assert all('reports' not in r and 'model' in r for r in rows)
+        rows, total = uq.export(s.name, include_ai=True)
+        assert total == 3 and 'UQ ai' in {r['q'] for r in rows}
+        rows, total = uq.export(s.name, size=1, part=2)
+        assert total == 2 and [r['q'] for r in rows] == ['UQ theory']
+        MockJAMBQuestion.query.filter_by(subject_id=s.id).delete(); db.session.delete(s); db.session.commit()

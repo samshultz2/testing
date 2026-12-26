@@ -12,7 +12,8 @@ Two kinds of correction:
   or a broken formula in one question, or a wrong answer key (field
   "correct_option": the letter it is now and the right letter), a new
   "Why the answer is correct" (field "explanation" with "set": the whole
-  text, replacing whatever explanation the question had), a cleaned-up
+  text, replacing whatever explanation the question had), a theory
+  question's model answer (field "answer_text" with "set"), a cleaned-up
   question or option written out in full ("set" on question_text or an
   option: tidied wording, and maths in LaTeX between \\( \\) or \\[ \\]), or
   closing the question's open reports (field "report": "fixed" or
@@ -40,7 +41,7 @@ sys.path.insert(0, ROOT)
 
 FIXES = os.path.join(ROOT, 'data', 'question_fixes.json')
 OPTION_FIELDS = ('option_a', 'option_b', 'option_c', 'option_d', 'option_e')
-FIELDS = ('question_text',) + OPTION_FIELDS + ('explanation',)
+FIELDS = ('question_text',) + OPTION_FIELDS + ('explanation', 'answer_text')   # answer_text: a theory model answer
 ANSWER = 'correct_option'          # a wrong key: changed only while it is still the old letter
 REPORT = 'report'                  # close the question's open reports: 'fixed' | 'dismissed'
 
@@ -198,7 +199,9 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None):
             continue
         changed += 1
         for f, v in diff.items():
-            if f != 'explanation':
+            if f == 'answer_text':
+                log('  #%d model answer: %s' % (q.id, _short(v)))
+            elif f != 'explanation':
                 log('  #%d %s: %s  ->  %s' % (q.id, f.replace('_', ' '), _short(row[f]), _short(v)))
             else:
                 log('  #%d why the answer is correct: %s' % (q.id, _short(v)))
@@ -210,6 +213,8 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None):
             continue
         if 'explanation' in diff:
             q.explanation_source = 'staff'
+        if 'answer_text' in diff:
+            q.answer_source = None          # a checked model answer, no longer the AI's
         if ANSWER in diff:
             q.ai_answer_check = q.ai_answer = q.ai_checked_at = None    # a new key: check it afresh
             rekey.append(q)
