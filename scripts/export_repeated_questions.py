@@ -32,12 +32,19 @@ sys.path.insert(0, ROOT)
 PART_SIZE = 300
 
 
-def groups(touched_only=True):
+def dropped_prints():
+    """Wordings whose bad fixes were taken out of the fix file (data/repeated_restore.json)."""
+    with open(os.path.join(ROOT, 'data', 'repeated_restore.json')) as f:
+        return set(json.load(f))
+
+
+def groups(touched_only=True, only=None):
     """[[question, ...], ...]: copies of one wording that differ in options or
-    answer, oldest first; with ``touched_only`` just wordings the fix file names."""
+    answer, oldest first; with ``touched_only`` just wordings the fix file names;
+    with ``only`` (a set of fingerprints) just those wordings."""
     from models import MockJAMBQuestion as Q
     from scripts import fix_questions as fq
-    touched = {fx['fp'] for fx in fq.load()} if touched_only else None
+    touched = only if only is not None else ({fx['fp'] for fx in fq.load()} if touched_only else None)
     by = {}
     query = Q.query.filter(Q.mock_exam_id.is_(None), Q.question_type != 'theory').order_by(Q.id)
     for q in query.all():
@@ -62,13 +69,13 @@ def _opts(q):
     return {f: getattr(q, f) for f in OPTION_FIELDS}
 
 
-def export(part=1, size=PART_SIZE, touched_only=True):
+def export(part=1, size=PART_SIZE, touched_only=True, only=None):
     """(rows of this part, how many questions in all). Whole groups stay in one part."""
     from models import Subject
     from scripts.export_reported_questions import _row
     from scripts.fix_questions import row_option_print
     names = {s.id: s.name for s in Subject.query.all()}
-    found = groups(touched_only)
+    found = groups(touched_only, only)
     parts, cur = [], []
     for g in found:
         if cur and len(cur) + len(g) > size:
@@ -105,6 +112,7 @@ def main(argv=None):
     ap.add_argument('--part', type=int, default=1, help='Which part to export (1, 2, 3...).')
     ap.add_argument('--size', type=int, default=PART_SIZE, help='About this many questions per part.')
     ap.add_argument('--all', action='store_true', help='Every repeated wording, not just those the fix file touched.')
+    ap.add_argument('--dropped', action='store_true', help='Only the wordings in data/repeated_restore.json.')
     ap.add_argument('--out', help='File to write (default: static/rp-<random>.json.gz).')
     args = ap.parse_args(argv)
 
@@ -120,7 +128,8 @@ def main(argv=None):
         return 1
     app = tenant_admin.tenant_app(targets[0].database_url)
     with app.app_context():
-        data, total, parts = export(max(1, args.part), max(2, args.size), touched_only=not args.all)
+        data, total, parts = export(max(1, args.part), max(2, args.size), touched_only=not args.all,
+                                     only=dropped_prints() if args.dropped else None)
     if not data:
         print('No repeated questions with different copies%s.' % ('' if total == 0 else ' in part %d' % args.part))
         return 0
