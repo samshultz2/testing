@@ -83835,5 +83835,3370 @@
 "fp": "00c1e04607b704e4",
 "field": "picture",
 "new": "needed"
+},
+{
+"fp": "b4b8115280de8d38",
+"field": "option_a",
+"set": true,
+"new": "Andropogon gayanus"
+},
+{
+"fp": "b4b8115280de8d38",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cynodon makes a fine, low mat.[br][b]Why the answer is right:[/b][ul][*]Cynodon dactylon.[/ul][b]Why the others are wrong:[/b][ul][*]Pennisetum, Panicum and Andropogon grow tall.[/ul][b]Answer:[/b] Cynodon dactylon"
+},
+{
+"fp": "33dbc968cdeb8645",
+"field": "question_text",
+"set": true,
+"new": "A suitable grass for lawns is"
+},
+{
+"fp": "33dbc968cdeb8645",
+"field": "option_a",
+"set": true,
+"new": "Andropogon gayanus"
+},
+{
+"fp": "33dbc968cdeb8645",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cynodon makes a fine, low mat.[br][b]Why the answer is right:[/b][ul][*]Cynodon dactylon.[/ul][b]Why the others are wrong:[/b][ul][*]Pennisetum, Panicum and Andropogon grow tall.[/ul][b]Answer:[/b] Cynodon dactylon"
+},
+{
+"fp": "324687fbaee16439",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rust is a fungal disease.[br][b]Why the answer is right:[/b][ul][*]Fungus.[/ul][b]Why the others are wrong:[/b][ul][*]Viruses cause streak.[/ul][b]Answer:[/b] Fungus"
+},
+{
+"fp": "69d774f5b1ceae1e",
+"field": "question_text",
+"set": true,
+"new": "Which of the following groups of insect pests damage crops by biting and chewing?"
+},
+{
+"fp": "69d774f5b1ceae1e",
+"field": "option_c",
+"set": true,
+"new": "armyworm, termite and grasshopper"
+},
+{
+"fp": "69d774f5b1ceae1e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Armyworms, termites and grasshoppers chew.[br][b]Why the answer is right:[/b][ul][*]Those three.[/ul][b]Why the others are wrong:[/b][ul][*]Stainers, mealybugs and whiteflies suck.[/ul][b]Answer:[/b] Armyworm, termite and grasshopper"
+},
+{
+"fp": "b1ddadffa92e3f82",
+"field": "question_text",
+"set": true,
+"new": "Which of the following groups of insect pests damage crops by biting and chewing?"
+},
+{
+"fp": "b1ddadffa92e3f82",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Armyworms, termites and grasshoppers chew.[br][b]Why the answer is right:[/b][ul][*]Those three.[/ul][b]Why the others are wrong:[/b][ul][*]Stainers, mealybugs and whiteflies suck.[/ul][b]Answer:[/b] Armyworm, termite and grasshopper"
+},
+{
+"fp": "c26914db14faf4b4",
+"field": "option_a",
+"set": true,
+"new": "N'dama and Muturu"
+},
+{
+"fp": "c26914db14faf4b4",
+"field": "option_d",
+"set": true,
+"new": "Wadara and Sokoto Gudali"
+},
+{
+"fp": "c26914db14faf4b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] N'dama and Muturu are trypanotolerant.[br][b]Why the answer is right:[/b][ul][*]N'dama and Muturu.[/ul][b]Why the others are wrong:[/b][ul][*]White Fulani and Bororo are not.[/ul][b]Answer:[/b] N'dama and Muturu"
+},
+{
+"fp": "e5cb1e767b880abe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Good layers have short, strong beaks.[br][b]Why the answer is right:[/b][ul][*]Long, curved beak.[/ul][b]Why the others are wrong:[/b][ul][*]Red comb, bright eyes and wide pelvis show laying.[/ul][b]Answer:[/b] Long and curved beak"
+},
+{
+"fp": "031ef9e11fc89e50",
+"field": "question_text",
+"set": true,
+"new": "Which of the following features is not a characteristic of a good layer?"
+},
+{
+"fp": "031ef9e11fc89e50",
+"field": "option_d",
+"set": true,
+"new": "long and curved beak"
+},
+{
+"fp": "031ef9e11fc89e50",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Good layers have short, strong beaks.[br][b]Why the answer is right:[/b][ul][*]Long, curved beak.[/ul][b]Why the others are wrong:[/b][ul][*]Red comb, bright eyes and wide pelvis show laying.[/ul][b]Answer:[/b] Long and curved beak"
+},
+{
+"fp": "2fbd7ee62ee1c86e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Calves get colostrum by suckling.[br][b]Why the answer is right:[/b][ul][*]Suckle the dam.[/ul][b]Why the others are wrong:[/b][ul][*]Powdered milk lacks antibodies.[/ul][b]Answer:[/b] Allowing it to suckle the dam"
+},
+{
+"fp": "2fbd7ee62ee1c86e",
+"field": "option_b",
+"set": true,
+"new": "giving it powdered milk"
+},
+{
+"fp": "0ee8ef247162a0a2",
+"field": "question_text",
+"set": true,
+"new": "Which of the following statements about slatted floors in livestock housing are true? They[br]I. lessen labour requirements[br]II. reduce odour in pens[br]III. hamper movement of animals"
+},
+{
+"fp": "0ee8ef247162a0a2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dung falls through slats.[br][b]Why the answer is right:[/b][ul][*]I and II.[/ul][b]Why the others are wrong:[/b][ul][*]Slats do not hamper movement.[/ul][b]Answer:[/b] I and II only"
+},
+{
+"fp": "1472847324f391f6",
+"field": "question_text",
+"set": true,
+"new": "Which of the following statements about slatted floors in livestock housing are true? They[br]I. lessen labour requirements[br]II. reduce odour in pens[br]III. hamper movement of animals"
+},
+{
+"fp": "1472847324f391f6",
+"field": "option_b",
+"set": true,
+"new": "I, II and III"
+},
+{
+"fp": "1472847324f391f6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dung falls through slats.[br][b]Why the answer is right:[/b][ul][*]I and II.[/ul][b]Why the others are wrong:[/b][ul][*]Slats do not hamper movement.[/ul][b]Answer:[/b] I and II only"
+},
+{
+"fp": "8e5e8e449dc16ebe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Over 18% fibre is roughage.[br][b]Why the answer is right:[/b][ul][*]Roughages.[/ul][b]Why the others are wrong:[/b][ul][*]Concentrates are low in fibre.[/ul][b]Answer:[/b] Roughages"
+},
+{
+"fp": "8e5e8e449dc16ebe",
+"field": "option_c",
+"set": true,
+"new": "additives"
+},
+{
+"fp": "137a509e1f337d2f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cut-and-carry spares pasture.[br][b]Why the answer is right:[/b][ul][*]No trampling or overgrazing.[/ul][b]Why the others are wrong:[/b][ul][*]Labour is a drawback.[/ul][b]Answer:[/b] Prevents depletion of pasture"
+},
+{
+"fp": "137a509e1f337d2f",
+"field": "option_c",
+"set": true,
+"new": "increases the cost of pasture management"
+},
+{
+"fp": "589262bfc9e93935",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Foot and mouth blisters mouth and feet.[br][b]Why the answer is right:[/b][ul][*]Foot and mouth.[/ul][b]Why the others are wrong:[/b][ul][*]Anthrax gives sudden death.[/ul][b]Answer:[/b] Foot and mouth disease"
+},
+{
+"fp": "fd796a26790cca11",
+"field": "question_text",
+"set": true,
+"new": "Formation of blisters on the mouth and the skin around the hoof of farm animals is a symptom of"
+},
+{
+"fp": "fd796a26790cca11",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Foot and mouth blisters mouth and feet.[br][b]Why the answer is right:[/b][ul][*]Foot and mouth.[/ul][b]Why the others are wrong:[/b][ul][*]Anthrax gives sudden death.[/ul][b]Answer:[/b] Foot and mouth disease"
+},
+{
+"fp": "ef8913fc710e019f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Drenching gives dewormers by mouth.[br][b]Why the answer is right:[/b][ul][*]Drenching.[/ul][b]Why the others are wrong:[/b][ul][*]Dipping kills ticks.[/ul][b]Answer:[/b] Drenching"
+},
+{
+"fp": "c4141d91da70a4c1",
+"field": "question_text",
+"set": true,
+"new": "In sheep production, tapeworm could be controlled by"
+},
+{
+"fp": "c4141d91da70a4c1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Drenching gives dewormers by mouth.[br][b]Why the answer is right:[/b][ul][*]Drenching.[/ul][b]Why the others are wrong:[/b][ul][*]Dipping kills ticks.[/ul][b]Answer:[/b] Drenching"
+},
+{
+"fp": "06b149408430f95e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Commercial banks lend long term.[br][b]Why the answer is right:[/b][ul][*]Commercial banks.[/ul][b]Why the others are wrong:[/b][ul][*]Moneylenders lend short term.[/ul][b]Answer:[/b] Commercial banks"
+},
+{
+"fp": "6bb2f84f8d841f23",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Commercial banks lend long term.[br][b]Why the answer is right:[/b][ul][*]Commercial banks.[/ul][b]Why the others are wrong:[/b][ul][*]Moneylenders lend short term.[/ul][b]Answer:[/b] Commercial bank"
+},
+{
+"fp": "e75d9c9876e2485e",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "e75d9c9876e2485e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Research gives conservation methods.[br][b]Why the answer is right:[/b][ul][*]Environmental degradation.[/ul][b]Why the others are wrong:[/b][ul][*]Climate cannot be controlled; extension is a delivery service.[/ul][b]Answer:[/b] Environmental degradation"
+},
+{
+"fp": "e75d9c9876e2485e",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "30ec8a3078f22c23",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amenities keep youth in villages.[br][b]Why the answer is right:[/b][ul][*]Social infrastructure.[/ul][b]Why the others are wrong:[/b][ul][*]Boards fix prices.[/ul][b]Answer:[/b] Provide social infrastructure"
+},
+{
+"fp": "5f1ff002c4109bae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Members pool capital.[br][b]Why the answer is right:[/b][ul][*]Capital.[/ul][b]Why the others are wrong:[/b][ul][*]Scattered plots are a problem.[/ul][b]Answer:[/b] Enables individual farmers to acquire capital"
+},
+{
+"fp": "2b09e5ff3b1a0a8d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] IITA is not a government body.[br][b]Why the answer is right:[/b][ul][*]IITA.[/ul][b]Why the others are wrong:[/b][ul][*]OFN, RBDA and ADP are government.[/ul][b]Answer:[/b] International Institute of Tropical Agriculture"
+},
+{
+"fp": "8fb53b6eac8de027",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A combine reaps and threshes.[br][b]Why the answer is right:[/b][ul][*]Cereals and winnowing.[/ul][b]Why the others are wrong:[/b][ul][*]It does not apply fertilizer.[/ul][b]Answer:[/b] Cereals and winnow grains"
+},
+{
+"fp": "7d0adaa1889eafa8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ranging poles are red and white.[br][b]Why the answer is right:[/b][ul][*]Red and white.[/ul][b]Why the others are wrong:[/b][ul][*]Clearly seen from afar.[/ul][b]Answer:[/b] Red and white bands"
+},
+{
+"fp": "c56cc8d850756d63",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bacteria decompose most organic matter.[br][b]Why the answer is right:[/b][ul][*]Bacteria.[/ul][b]Why the others are wrong:[/b][ul][*]Nematodes are pests.[/ul][b]Answer:[/b] Bacteria"
+},
+{
+"fp": "7cb738580e445279",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Desert rocks: heat and wind.[br][b]Why the answer is right:[/b][ul][*]Wind.[/ul][b]Why the others are wrong:[/b][ul][*]Water is scarce.[/ul][b]Answer:[/b] Wind"
+},
+{
+"fp": "fa2acec6d315ff72",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Chemical weathering changes minerals.[br][b]Why the answer is right:[/b][ul][*]Mineral change in chemical.[/ul][b]Why the others are wrong:[/b][ul][*]Physical only breaks rock.[/ul][b]Answer:[/b] The mineral composition of rock is changed in chemical weathering"
+},
+{
+"fp": "3784c6e64cbf499c",
+"field": "question_text",
+"set": true,
+"new": "Potassium deficiency in cereal crops is indicated by"
+},
+{
+"fp": "3784c6e64cbf499c",
+"field": "option_a",
+"set": true,
+"new": "browning of leaves from the tips and margins"
+},
+{
+"fp": "3784c6e64cbf499c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Potassium shortage scorches tips and edges.[br][b]Why the answer is right:[/b][ul][*]Browning of tips and margins.[/ul][b]Why the others are wrong:[/b][ul][*]Purpling is phosphorus.[/ul][b]Answer:[/b] Browning of leaves from the tips and margins"
+},
+{
+"fp": "a57799e3eff6bdd1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nitrogen builds leaves.[br][b]Why the answer is right:[/b][ul][*]Leaf formation.[/ul][b]Why the others are wrong:[/b][ul][*]Phosphorus builds roots.[/ul][b]Answer:[/b] Leaf formation"
+},
+{
+"fp": "c290e2c0e8c6b52f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cover and mulch keep water.[br][b]Why the answer is right:[/b][ul][*]Mulching, strip and cover cropping.[/ul][b]Why the others are wrong:[/b][ul][*]Clean clearing dries soil.[/ul][b]Answer:[/b] Mulching, strip cropping and cover cropping"
+},
+{
+"fp": "db7d17bcb7096f21",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oil palm, rice, plantain are monocots.[br][b]Why the answer is right:[/b][ul][*]Those three.[/ul][b]Why the others are wrong:[/b][ul][*]Cowpea and mango are dicots.[/ul][b]Answer:[/b] Oil palm, rice, and plantain"
+},
+{
+"fp": "3291b938eae628c6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rice grows in swamps.[br][b]Why the answer is right:[/b][ul][*]Rice.[/ul][b]Why the others are wrong:[/b][ul][*]Yam needs drained soil.[/ul][b]Answer:[/b] Rice"
+},
+{
+"fp": "bf4a8898735ae0d2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Exact spacing is precision planting.[br][b]Why the answer is right:[/b][ul][*]Precision planting.[/ul][b]Why the others are wrong:[/b][ul][*]Broadcasting is random.[/ul][b]Answer:[/b] Precision planting"
+},
+{
+"fp": "6098559f36cd51d1",
+"field": "option_c",
+"set": true,
+"new": "Guinea corn, cowpea and maize"
+},
+{
+"fp": "6098559f36cd51d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cocoa, oil palm and rubber are forest crops.[br][b]Why the answer is right:[/b][ul][*]Those three.[/ul][b]Why the others are wrong:[/b][ul][*]Millet and cotton are savanna crops.[/ul][b]Answer:[/b] Cocoa, oil palm and rubber"
+},
+{
+"fp": "3d70cd41287e2c92",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Yam mounds are capped.[br][b]Why the answer is right:[/b][ul][*]Yam.[/ul][b]Why the others are wrong:[/b][ul][*]Capping protects the sett.[/ul][b]Answer:[/b] Yam"
+},
+{
+"fp": "b4655f8dd08ddd9e",
+"field": "question_text",
+"set": true,
+"new": "Damping-off disease of tomato could be controlled by"
+},
+{
+"fp": "b4655f8dd08ddd9e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Thinning cuts humidity.[br][b]Why the answer is right:[/b][ul][*]Thinning.[/ul][b]Why the others are wrong:[/b][ul][*]Staking does not help seedlings.[/ul][b]Answer:[/b] Thinning"
+},
+{
+"fp": "0f82c64d4de69fdc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Plantations are slashed.[br][b]Why the answer is right:[/b][ul][*]Slashing.[/ul][b]Why the others are wrong:[/b][ul][*]Rotation suits arable crops.[/ul][b]Answer:[/b] Slashing"
+},
+{
+"fp": "aed7c9a411d92283",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maize gets smut.[br][b]Why the answer is right:[/b][ul][*]Maize – smut.[/ul][b]Why the others are wrong:[/b][ul][*]Black arm is cotton; blast is rice.[/ul][b]Answer:[/b] Maize - smut"
+},
+{
+"fp": "effe2a6c598568b2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Heat kills soil pathogens.[br][b]Why the answer is right:[/b][ul][*]Heat treatment.[/ul][b]Why the others are wrong:[/b][ul][*]Shade does not.[/ul][b]Answer:[/b] Heat treatment"
+},
+{
+"fp": "67ed81f77f0837af",
+"field": "question_text",
+"set": true,
+"new": "The following symptoms are seen on citrus:[br]I. Yellowing of leaves[br]II. Raised brown spots on the leaves[br]III. Drying up of leaves[br]IV. Exudation of gum[br]The disease is"
+},
+{
+"fp": "67ed81f77f0837af",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gum oozing is gummosis.[br][b]Why the answer is right:[/b][ul][*]Gummosis.[/ul][b]Why the others are wrong:[/b][ul][*]Tristeza is viral.[/ul][b]Answer:[/b] Gummosis"
+},
+{
+"fp": "3148290adcade639",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Milk follows birth.[br][b]Why the answer is right:[/b][ul][*]After gestation.[/ul][b]Why the others are wrong:[/b][ul][*]Not at mating.[/ul][b]Answer:[/b] After gestation"
+},
+{
+"fp": "85a51ec0764a0573",
+"field": "option_b",
+"set": true,
+"new": "manure"
+},
+{
+"fp": "85a51ec0764a0573",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] All livestock give manure.[br][b]Why the answer is right:[/b][ul][*]Manure.[/ul][b]Why the others are wrong:[/b][ul][*]Hides and horns are not from poultry.[/ul][b]Answer:[/b] Manure"
+},
+{
+"fp": "35d78aafd1416d9c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Piglets' needle teeth are clipped.[br][b]Why the answer is right:[/b][ul][*]Piglets.[/ul][b]Why the others are wrong:[/b][ul][*]Lambs have none.[/ul][b]Answer:[/b] Piglets"
+},
+{
+"fp": "5f2f9e021fe869b2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Goats browse shrubs.[br][b]Why the answer is right:[/b][ul][*]Goats.[/ul][b]Why the others are wrong:[/b][ul][*]Cattle and sheep graze.[/ul][b]Answer:[/b] Goats"
+},
+{
+"fp": "88205c930178bb9e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Castration makes males sterile.[br][b]Why the answer is right:[/b][ul][*]Sterility.[/ul][b]Why the others are wrong:[/b][ul][*]It also calms them.[/ul][b]Answer:[/b] Make the animal sterile"
+},
+{
+"fp": "fc25ad9d287dc9a1",
+"field": "question_text",
+"set": true,
+"new": "Which of the following statements about silage are true?[br]I. It has a laxative effect[br]II. It is acidic in reaction[br]III. It has a strong aroma when well prepared"
+},
+{
+"fp": "fc25ad9d287dc9a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Good silage is acidic, aromatic and laxative.[br][b]Why the answer is right:[/b][ul][*]I, II and III.[/ul][b]Why the others are wrong:[/b][ul][*]All three.[/ul][b]Answer:[/b] I, II and III"
+},
+{
+"fp": "7c91f3f56c900cb3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Licks give minerals.[br][b]Why the answer is right:[/b][ul][*]Mineral supplement.[/ul][b]Why the others are wrong:[/b][ul][*]Not laxatives.[/ul][b]Answer:[/b] Supplement mineral intake"
+},
+{
+"fp": "e35a5a3c29959b2a",
+"field": "option_a",
+"set": true,
+"new": "weaner → grower → creep → finisher"
+},
+{
+"fp": "e35a5a3c29959b2a",
+"field": "option_b",
+"set": true,
+"new": "creep → weaner → grower → finisher"
+},
+{
+"fp": "e35a5a3c29959b2a",
+"field": "option_c",
+"set": true,
+"new": "grower → finisher → creep → weaner"
+},
+{
+"fp": "e35a5a3c29959b2a",
+"field": "option_d",
+"set": true,
+"new": "finisher → creep → weaner → grower"
+},
+{
+"fp": "e35a5a3c29959b2a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Creep, weaner, grower, finisher.[br][b]Why the answer is right:[/b][ul][*]That order.[/ul][b]Why the others are wrong:[/b][ul][*]Finisher is last.[/ul][b]Answer:[/b] Creep → weaner → grower → finisher"
+},
+{
+"fp": "bfea044af485521a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Short loans buy inputs.[br][b]Why the answer is right:[/b][ul][*]Agrochemicals.[/ul][b]Why the others are wrong:[/b][ul][*]Machines and dams need long loans.[/ul][b]Answer:[/b] Purchase agrochemicals"
+},
+{
+"fp": "f0cab3c5988ffd9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gross profit is sales less production cost.[br][b]Why the answer is right:[/b][ul][*]Total sales less cost of production.[/ul][b]Why the others are wrong:[/b][ul][*]Taxes come later.[/ul][b]Answer:[/b] Total sales less cost of production"
+},
+{
+"fp": "fa63620ba8232130",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cool hours reduce wilting.[br][b]Why the answer is right:[/b][ul][*]Morning and evening.[/ul][b]Why the others are wrong:[/b][ul][*]Midday dries seedlings.[/ul][b]Answer:[/b] Early in the morning and late in the evening"
+},
+{
+"fp": "67cba7cb96fb99d3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Combines harvest grain.[br][b]Why the answer is right:[/b][ul][*]Rice.[/ul][b]Why the others are wrong:[/b][ul][*]Tomato is picked.[/ul][b]Answer:[/b] Rice"
+},
+{
+"fp": "0d0ecc030aad1aa5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The owner bears the risk.[br][b]Why the answer is right:[/b][ul][*]Farm owner.[/ul][b]Why the others are wrong:[/b][ul][*]Labour is paid regardless.[/ul][b]Answer:[/b] Farm owner"
+},
+{
+"fp": "a6dad49e1f6c27e2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nitrosomonas makes nitrite.[br][b]Why the answer is right:[/b][ul][*]Nitrosomonas.[/ul][b]Why the others are wrong:[/b][ul][*]Nitrobacter makes nitrate.[/ul][b]Answer:[/b] Nitrosomonas"
+},
+{
+"fp": "9e47f504a8f9158c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Damp brooders breed germs.[br][b]Why the answer is right:[/b][ul][*]Pests and diseases.[/ul][b]Why the others are wrong:[/b][ul][*]Litter gets wet.[/ul][b]Answer:[/b] Build up of pests and diseases"
+},
+{
+"fp": "02c40bb7a9687d35",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Centrosema and Mucuna cover soil.[br][b]Why the answer is right:[/b][ul][*]Those two.[/ul][b]Why the others are wrong:[/b][ul][*]Panicum and Pennisetum are grasses.[/ul][b]Answer:[/b] Centrosema pubescens and Mucuna utilis"
+},
+{
+"fp": "997616703e294d19",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Reducing seedlings is thinning.[br][b]Why the answer is right:[/b][ul][*]Thinning.[/ul][b]Why the others are wrong:[/b][ul][*]Rogueing removes off-types.[/ul][b]Answer:[/b] Thinning"
+},
+{
+"fp": "6a7a48b281688540",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cotton stainers attack cotton.[br][b]Why the answer is right:[/b][ul][*]Cotton.[/ul][b]Why the others are wrong:[/b][ul][*]They stain the lint.[/ul][b]Answer:[/b] Cotton"
+},
+{
+"fp": "942dcb7799855af7",
+"field": "option_c",
+"set": true,
+"new": "the length of day (photoperiod)"
+},
+{
+"fp": "942dcb7799855af7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Day-neutral plants ignore photoperiod.[br][b]Why the answer is right:[/b][ul][*]Day length.[/ul][b]Why the others are wrong:[/b][ul][*]Temperature can still matter.[/ul][b]Answer:[/b] The length of day (photoperiod)"
+},
+{
+"fp": "d7daa65ecf4e77fe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Village industries give jobs.[br][b]Why the answer is right:[/b][ul][*]Agro-based industries.[/ul][b]Why the others are wrong:[/b][ul][*]Dear land drives youth away.[/ul][b]Answer:[/b] Establishing agro-based industries in villages"
+},
+{
+"fp": "84a9747652eb0b86",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "84a9747652eb0b86",
+"field": "question_text",
+"set": true,
+"new": "Post-planting operations in a cocoa plantation include[br]I. rogueing[br]II. stumping[br]III. mulching"
+},
+{
+"fp": "84a9747652eb0b86",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rogueing and mulching follow planting.[br][b]Why the answer is right:[/b][ul][*]I and III.[/ul][b]Why the others are wrong:[/b][ul][*]Stumping is before planting.[/ul][b]Answer:[/b] I and III only"
+},
+{
+"fp": "6e867ed6e90f6368",
+"field": "option_d",
+"set": true,
+"new": "provide shade for crops in taungya farming"
+},
+{
+"fp": "6e867ed6e90f6368",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Trees stop desert spread.[br][b]Why the answer is right:[/b][ul][*]Windbreak.[/ul][b]Why the others are wrong:[/b][ul][*]Timber is secondary.[/ul][b]Answer:[/b] Serve as windbreak to check desert encroachment"
+},
+{
+"fp": "37fef42a9d2e749e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Settlements mix crops and animals.[br][b]Why the answer is right:[/b][ul][*]Mixed farming.[/ul][b]Why the others are wrong:[/b][ul][*]Pastoral is animals only.[/ul][b]Answer:[/b] Mixed farming"
+},
+{
+"fp": "326d940d9dd31c64",
+"field": "option_a",
+"set": true,
+"new": "pulp"
+},
+{
+"fp": "326d940d9dd31c64",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pulp is processed.[br][b]Why the answer is right:[/b][ul][*]Pulp.[/ul][b]Why the others are wrong:[/b][ul][*]Fuelwood and timber are primary.[/ul][b]Answer:[/b] Pulp"
+},
+{
+"fp": "9af8d24f7df8e27c",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "9af8d24f7df8e27c",
+"field": "option_a",
+"set": true,
+"new": "wax moth"
+},
+{
+"fp": "9af8d24f7df8e27c",
+"field": "option_c",
+"set": true,
+"new": "earthworm"
+},
+{
+"fp": "9af8d24f7df8e27c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wax moths destroy combs.[br][b]Why the answer is right:[/b][ul][*]Wax moth.[/ul][b]Why the others are wrong:[/b][ul][*]Grasshoppers do not attack bees.[/ul][b]Answer:[/b] Wax moth"
+},
+{
+"fp": "dc9f1723936546f8",
+"field": "question_text",
+"set": true,
+"new": "To back up extension messages, an extension agent should"
+},
+{
+"fp": "dc9f1723936546f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Agents link farmers to inputs.[br][b]Why the answer is right:[/b][ul][*]Sources of inputs.[/ul][b]Why the others are wrong:[/b][ul][*]They do not supply machines.[/ul][b]Answer:[/b] Assist farmers in locating sources of farm inputs"
+},
+{
+"fp": "bc4c84a08804c3e9",
+"field": "option_b",
+"set": true,
+"new": "rhumbu"
+},
+{
+"fp": "bc4c84a08804c3e9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Silos store bulk grain.[br][b]Why the answer is right:[/b][ul][*]Silo.[/ul][b]Why the others are wrong:[/b][ul][*]Cribs are small.[/ul][b]Answer:[/b] Silo"
+},
+{
+"fp": "f02f9d47eea08d95",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Monocots have parallel veins.[br][b]Why the answer is right:[/b][ul][*]Parallel veins.[/ul][b]Why the others are wrong:[/b][ul][*]Dicots are net-veined.[/ul][b]Answer:[/b] Parallel-veined leaves"
+},
+{
+"fp": "1bd96ae01a78fb39",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Steaming up feeds late pregnancy.[br][b]Why the answer is right:[/b][ul][*]Pregnant animals.[/ul][b]Why the others are wrong:[/b][ul][*]Flushing is before mating.[/ul][b]Answer:[/b] Pregnant animals"
+},
+{
+"fp": "bc43ed5f384d1326",
+"field": "question_text",
+"set": true,
+"new": "Which enterprises could best be combined with fish farming for mutual benefit?[br]I. Vegetable production[br]II. Beekeeping[br]III. Poultry production"
+},
+{
+"fp": "bc43ed5f384d1326",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fish water irrigates crops; poultry droppings feed ponds.[br][b]Why the answer is right:[/b][ul][*]I and III.[/ul][b]Why the others are wrong:[/b][ul][*]Bees do not link to fish.[/ul][b]Answer:[/b] I and III only"
+},
+{
+"fp": "dbbba803afcbf9eb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cows have four teats.[br][b]Why the answer is right:[/b][ul][*]Four.[/ul][b]Why the others are wrong:[/b][ul][*]Goats have two.[/ul][b]Answer:[/b] Four"
+},
+{
+"fp": "ad30d9d0b1470948",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Discs hang on standards.[br][b]Why the answer is right:[/b][ul][*]Standard.[/ul][b]Why the others are wrong:[/b][ul][*]Scrapers clean the disc.[/ul][b]Answer:[/b] Standard"
+},
+{
+"fp": "0570c847c70cd8d4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Grades set prices.[br][b]Why the answer is right:[/b][ul][*]Pricing.[/ul][b]Why the others are wrong:[/b][ul][*]It does not extend storage.[/ul][b]Answer:[/b] Facilitates pricing"
+},
+{
+"fp": "d31a66bb622599de",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Buried tiles carry water.[br][b]Why the answer is right:[/b][ul][*]Tiles to an outlet.[/ul][b]Why the others are wrong:[/b][ul][*]Ditches are surface drains.[/ul][b]Answer:[/b] Water seeps into tiles to reach an outlet where it is discharged"
+},
+{
+"fp": "001084e449d1ebde",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Newcastle and aspergillosis spread by air.[br][b]Why the answer is right:[/b][ul][*]Those two.[/ul][b]Why the others are wrong:[/b][ul][*]Coccidiosis is eaten.[/ul][b]Answer:[/b] Newcastle disease and aspergillosis"
+},
+{
+"fp": "6aaf65f6ea7d8f46",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Palm fruit is macerated.[br][b]Why the answer is right:[/b][ul][*]Oil palm.[/ul][b]Why the others are wrong:[/b][ul][*]Cocoa is fermented.[/ul][b]Answer:[/b] Oil palm"
+},
+{
+"fp": "d177022dc92ab308",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fire triggers fresh grass.[br][b]Why the answer is right:[/b][ul][*]Regrowth.[/ul][b]Why the others are wrong:[/b][ul][*]It destroys organic matter.[/ul][b]Answer:[/b] Encourages the regeneration of grasses"
+},
+{
+"fp": "c4f94be65e3a109a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ornamentals beautify.[br][b]Why the answer is right:[/b][ul][*]Beauty.[/ul][b]Why the others are wrong:[/b][ul][*]Not fodder.[/ul][b]Answer:[/b] Beautify the environment"
+},
+{
+"fp": "da2a89a11571c543",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Structure is aggregation.[br][b]Why the answer is right:[/b][ul][*]Arrangement into aggregates.[/ul][b]Why the others are wrong:[/b][ul][*]Particle sizes are texture.[/ul][b]Answer:[/b] Arrangement of soil particles into aggregates"
+},
+{
+"fp": "a77ffc4b6ab99834",
+"field": "option_b",
+"set": true,
+"new": "cotton"
+},
+{
+"fp": "a77ffc4b6ab99834",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rubber is raised in nurseries.[br][b]Why the answer is right:[/b][ul][*]Rubber.[/ul][b]Why the others are wrong:[/b][ul][*]Yam is planted directly.[/ul][b]Answer:[/b] Rubber"
+},
+{
+"fp": "f6cf7368234afe87",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Root crops need potash.[br][b]Why the answer is right:[/b][ul][*]10:10:20.[/ul][b]Why the others are wrong:[/b][ul][*]High N gives leaves.[/ul][b]Answer:[/b] 10:10:20"
+},
+{
+"fp": "cb005af5d1486289",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] One season for a fee is rent.[br][b]Why the answer is right:[/b][ul][*]Rent.[/ul][b]Why the others are wrong:[/b][ul][*]Leasehold is years.[/ul][b]Answer:[/b] Rent"
+},
+{
+"fp": "33ad7ec2b519d76c",
+"field": "question_text",
+"set": true,
+"new": "Agriculture could be made attractive to young people in West Africa through the"
+},
+{
+"fp": "33ad7ec2b519d76c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amenities attract youth.[br][b]Why the answer is right:[/b][ul][*]Basic amenities.[/ul][b]Why the others are wrong:[/b][ul][*]Compost alone will not.[/ul][b]Answer:[/b] Provision of basic amenities in rural areas"
+},
+{
+"fp": "5d477804c475d652",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ADPs run extension.[br][b]Why the answer is right:[/b][ul][*]ADP.[/ul][b]Why the others are wrong:[/b][ul][*]OFN was a campaign.[/ul][b]Answer:[/b] Agricultural Development Project"
+},
+{
+"fp": "2b48585f62710bdd",
+"field": "question_text",
+"set": true,
+"new": "The following tools are used in nursery operations except"
+},
+{
+"fp": "2b48585f62710bdd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sickles cut grass.[br][b]Why the answer is right:[/b][ul][*]Sickle.[/ul][b]Why the others are wrong:[/b][ul][*]Secateurs and dibbers are nursery tools.[/ul][b]Answer:[/b] Sickle"
+},
+{
+"fp": "f77fc6c92c541e47",
+"field": "option_b",
+"set": true,
+"new": "discs on a disc plough are spaced farther apart than on a disc harrow"
+},
+{
+"fp": "f77fc6c92c541e47",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Plough discs are farther apart.[br][b]Why the answer is right:[/b][ul][*]Spacing.[/ul][b]Why the others are wrong:[/b][ul][*]Harrows have more discs.[/ul][b]Answer:[/b] Discs on a disc plough are spaced farther apart than on a disc harrow"
+},
+{
+"fp": "b074981f2d895418",
+"field": "question_text",
+"set": true,
+"new": "Gunter's chain is used for"
+},
+{
+"fp": "b074981f2d895418",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gunter's chain measures length.[br][b]Why the answer is right:[/b][ul][*]Distances.[/ul][b]Why the others are wrong:[/b][ul][*]Not slopes.[/ul][b]Answer:[/b] Measuring distances"
+},
+{
+"fp": "9cf3e2e8c43d3bbd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Minerals come from parent rock.[br][b]Why the answer is right:[/b][ul][*]Parent material.[/ul][b]Why the others are wrong:[/b][ul][*]pH is a result.[/ul][b]Answer:[/b] Parent material"
+},
+{
+"fp": "f57cff97fe2449f1",
+"field": "question_text",
+"set": true,
+"new": "The ash produced after burning crop residues would"
+},
+{
+"fp": "f57cff97fe2449f1",
+"field": "option_d",
+"set": true,
+"new": "leave the pH unchanged"
+},
+{
+"fp": "f57cff97fe2449f1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ash is alkaline.[br][b]Why the answer is right:[/b][ul][*]Decreases acidity.[/ul][b]Why the others are wrong:[/b][ul][*]It raises pH.[/ul][b]Answer:[/b] Decrease soil acidity"
+},
+{
+"fp": "3ff4b7c35d1afb89",
+"field": "question_text",
+"set": true,
+"new": "The plant nutrient responsible for the green colour of leaves is"
+},
+{
+"fp": "3ff4b7c35d1afb89",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Magnesium is in chlorophyll.[br][b]Why the answer is right:[/b][ul][*]Magnesium.[/ul][b]Why the others are wrong:[/b][ul][*]Potassium is not.[/ul][b]Answer:[/b] Magnesium"
+},
+{
+"fp": "b192632a17d8b694",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ridges across the slope stop run-off.[br][b]Why the answer is right:[/b][ul][*]Across the slope.[/ul][b]Why the others are wrong:[/b][ul][*]Along the slope speeds erosion.[/ul][b]Answer:[/b] Ridges across the slope"
+},
+{
+"fp": "925a03ffa3bfb1b3",
+"field": "option_a",
+"set": true,
+"new": "soluble fertilizers and herbicides cannot be applied with the water"
+},
+{
+"fp": "925a03ffa3bfb1b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wind blows spray off target.[br][b]Why the answer is right:[/b][ul][*]Wind.[/ul][b]Why the others are wrong:[/b][ul][*]Fertilizer can be applied with it.[/ul][b]Answer:[/b] High wind velocity could prevent uniform distribution of irrigation"
+},
+{
+"fp": "216635ef51c0a496",
+"field": "option_c",
+"set": true,
+"new": "leaves are net-veined"
+},
+{
+"fp": "216635ef51c0a496",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Monocots are not net-veined.[br][b]Why the answer is right:[/b][ul][*]Net-veined.[/ul][b]Why the others are wrong:[/b][ul][*]Fibrous roots and one cotyledon are monocot.[/ul][b]Answer:[/b] Leaves are net-veined"
+},
+{
+"fp": "ece9432b37d55d7e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Banana shades young cocoa.[br][b]Why the answer is right:[/b][ul][*]Banana.[/ul][b]Why the others are wrong:[/b][ul][*]Cowpea is too short.[/ul][b]Answer:[/b] Banana"
+},
+{
+"fp": "e83c07c58c68f365",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Molasses comes from sugarcane.[br][b]Why the answer is right:[/b][ul][*]Sugarcane.[/ul][b]Why the others are wrong:[/b][ul][*]Not cassava.[/ul][b]Answer:[/b] Sugarcane"
+},
+{
+"fp": "052e2ee48efccdb4",
+"field": "option_a",
+"set": true,
+"new": "clearing → stumping → ploughing → harrowing → ridging"
+},
+{
+"fp": "052e2ee48efccdb4",
+"field": "option_b",
+"set": true,
+"new": "ploughing → clearing → harrowing → ridging → stumping"
+},
+{
+"fp": "052e2ee48efccdb4",
+"field": "option_c",
+"set": true,
+"new": "clearing → harrowing → ridging → stumping → ploughing"
+},
+{
+"fp": "052e2ee48efccdb4",
+"field": "option_d",
+"set": true,
+"new": "ploughing → stumping → clearing → ridging → harrowing"
+},
+{
+"fp": "052e2ee48efccdb4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clear, stump, plough, harrow, ridge.[br][b]Why the answer is right:[/b][ul][*]That order.[/ul][b]Why the others are wrong:[/b][ul][*]Ploughing comes after clearing.[/ul][b]Answer:[/b] Clearing → stumping → ploughing → harrowing → ridging"
+},
+{
+"fp": "436b0a6959af1ee1",
+"field": "question_text",
+"set": true,
+"new": "Tenera is a cultivated variety of oil palm with a"
+},
+{
+"fp": "436b0a6959af1ee1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tenera crosses Dura and Pisifera.[br][b]Why the answer is right:[/b][ul][*]Thick mesocarp, thin shell.[/ul][b]Why the others are wrong:[/b][ul][*]Pisifera has no shell.[/ul][b]Answer:[/b] Thick mesocarp,thin endocarp and a moderate sized kernel"
+},
+{
+"fp": "eb1a80c2c9b83dad",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "eb1a80c2c9b83dad",
+"field": "option_a",
+"set": true,
+"new": "picks only the best plants"
+},
+{
+"fp": "eb1a80c2c9b83dad",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Selection needs skill.[br][b]Why the answer is right:[/b][ul][*]Expertise.[/ul][b]Why the others are wrong:[/b][ul][*]It does not spread disease.[/ul][b]Answer:[/b] Requires expertise when carrying it out"
+},
+{
+"fp": "805bce9968a48577",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "805bce9968a48577",
+"field": "option_a",
+"set": true,
+"new": "replacement of trees that were cut down"
+},
+{
+"fp": "805bce9968a48577",
+"field": "option_b",
+"set": true,
+"new": "destruction of soil structure"
+},
+{
+"fp": "805bce9968a48577",
+"field": "option_c",
+"set": true,
+"new": "increased soil erosion"
+},
+{
+"fp": "805bce9968a48577",
+"field": "option_d",
+"set": true,
+"new": "loss of wildlife"
+},
+{
+"fp": "805bce9968a48577",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Seeds and stumps regrow the forest.[br][b]Why the answer is right:[/b][ul][*]Replacement of trees.[/ul][b]Why the others are wrong:[/b][ul][*]It does not destroy forest.[/ul][b]Answer:[/b] Replacement of trees that were cut down"
+},
+{
+"fp": "3ac890e03adb9694",
+"field": "option_b",
+"set": true,
+"new": "Uda and Yankasa"
+},
+{
+"fp": "3ac890e03adb9694",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Uda and Yankasa are sheep.[br][b]Why the answer is right:[/b][ul][*]Uda and Yankasa.[/ul][b]Why the others are wrong:[/b][ul][*]Angora and Nubian are goats.[/ul][b]Answer:[/b] Uda and Yankasa"
+},
+{
+"fp": "4eb2685266e5b49a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dry air irritates airways.[br][b]Why the answer is right:[/b][ul][*]Disease.[/ul][b]Why the others are wrong:[/b][ul][*]It raises thirst too.[/ul][b]Answer:[/b] Predispose animals to diseases"
+},
+{
+"fp": "9e165138552034b3",
+"field": "option_a",
+"set": true,
+"new": "spread of a venereal disease"
+},
+{
+"fp": "9e165138552034b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] One ram serves the pen.[br][b]Why the answer is right:[/b][ul][*]Low cost of males.[/ul][b]Why the others are wrong:[/b][ul][*]Venereal spread is a drawback.[/ul][b]Answer:[/b] Cost of keeping a breeding male is low"
+},
+{
+"fp": "ce064eddd2034e31",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "ce064eddd2034e31",
+"field": "question_text",
+"set": true,
+"new": "Pail feeding is commonly practised in the management of"
+},
+{
+"fp": "ce064eddd2034e31",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Calves drink from pails.[br][b]Why the answer is right:[/b][ul][*]Cattle.[/ul][b]Why the others are wrong:[/b][ul][*]Piglets suckle.[/ul][b]Answer:[/b] Cattle"
+},
+{
+"fp": "70aefb04fa4b30e9",
+"field": "option_d",
+"set": true,
+"new": "chevon"
+},
+{
+"fp": "70aefb04fa4b30e9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Calf meat is veal.[br][b]Why the answer is right:[/b][ul][*]Veal.[/ul][b]Why the others are wrong:[/b][ul][*]Chevon is goat.[/ul][b]Answer:[/b] Veal"
+},
+{
+"fp": "61416e011b36b820",
+"field": "option_c",
+"set": true,
+"new": "fowl pox, mastitis and Gumboro"
+},
+{
+"fp": "61416e011b36b820",
+"field": "option_d",
+"set": true,
+"new": "brucellosis, anthrax and tuberculosis"
+},
+{
+"fp": "61416e011b36b820",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Brucellosis, anthrax, TB are bacterial.[br][b]Why the answer is right:[/b][ul][*]Those three.[/ul][b]Why the others are wrong:[/b][ul][*]Rinderpest is viral.[/ul][b]Answer:[/b] Brucellosis, anthrax and tuberculosis"
+},
+{
+"fp": "95d3c7603fa6da04",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Likely to fall ill is susceptible.[br][b]Why the answer is right:[/b][ul][*]Susceptible.[/ul][b]Why the others are wrong:[/b][ul][*]Immune means protected.[/ul][b]Answer:[/b] Susceptible"
+},
+{
+"fp": "539d6873ee2cec54",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Higher income raises demand.[br][b]Why the answer is right:[/b][ul][*]Income rise.[/ul][b]Why the others are wrong:[/b][ul][*]Price change moves along the curve.[/ul][b]Answer:[/b] An increase in the income of the consumer"
+},
+{
+"fp": "ed4521935ec85b45",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Managers allocate resources.[br][b]Why the answer is right:[/b][ul][*]Allocation.[/ul][b]Why the others are wrong:[/b][ul][*]Policy is government's.[/ul][b]Answer:[/b] Allocate available resources on the farm effectively"
+},
+{
+"fp": "c17f9f9319a407f7",
+"field": "option_a",
+"set": true,
+"new": "change in total cost from producing one more unit"
+},
+{
+"fp": "c17f9f9319a407f7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] MC is the cost of one more unit.[br][b]Why the answer is right:[/b][ul][*]Change in total cost.[/ul][b]Why the others are wrong:[/b][ul][*]Fixed cost does not change.[/ul][b]Answer:[/b] Change in total cost from producing one more unit"
+},
+{
+"fp": "821cf15318e4e9ee",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Producers get the farm-gate price.[br][b]Why the answer is right:[/b][ul][*]Producers.[/ul][b]Why the others are wrong:[/b][ul][*]Retailers sell later.[/ul][b]Answer:[/b] Producers"
+},
+{
+"fp": "4fb973896576d914",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Entomology is insects.[br][b]Why the answer is right:[/b][ul][*]Entomology.[/ul][b]Why the others are wrong:[/b][ul][*]Pathology is disease.[/ul][b]Answer:[/b] Entomology"
+},
+{
+"fp": "6787dbe4f1df0866",
+"field": "question_text",
+"set": true,
+"new": "The construction of rural feeder roads solves the following access problems in agriculture except"
+},
+{
+"fp": "6787dbe4f1df0866",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Roads do not change land rights.[br][b]Why the answer is right:[/b][ul][*]Land tenure.[/ul][b]Why the others are wrong:[/b][ul][*]They help marketing.[/ul][b]Answer:[/b] Land tenure system"
+},
+{
+"fp": "d1a0aaac5994a9cc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Boom sprayers are tractor-mounted.[br][b]Why the answer is right:[/b][ul][*]Boom.[/ul][b]Why the others are wrong:[/b][ul][*]Knapsacks are carried.[/ul][b]Answer:[/b] Boom sprayer"
+},
+{
+"fp": "4db7ffe5f836d4f0",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "4db7ffe5f836d4f0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hydro power is clean.[br][b]Why the answer is right:[/b][ul][*]Hydro.[/ul][b]Why the others are wrong:[/b][ul][*]Electricity from fuel pollutes.[/ul][b]Answer:[/b] Hydro"
+},
+{
+"fp": "6202c3e5d192a829",
+"field": "question_text",
+"set": true,
+"new": "The new rock formed when limestone is subjected to great heat and pressure is"
+},
+{
+"fp": "6202c3e5d192a829",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Limestone becomes marble.[br][b]Why the answer is right:[/b][ul][*]Marble.[/ul][b]Why the others are wrong:[/b][ul][*]Shale becomes slate.[/ul][b]Answer:[/b] Marble"
+},
+{
+"fp": "b2f2084292f70d1f",
+"field": "question_text",
+"set": true,
+"new": "Which of the following pairs of raw materials is used in the canning industry?"
+},
+{
+"fp": "b2f2084292f70d1f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Canneries use meat and fish.[br][b]Why the answer is right:[/b][ul][*]Meat and fish.[/ul][b]Why the others are wrong:[/b][ul][*]Hide is tanned.[/ul][b]Answer:[/b] Meat and fish"
+},
+{
+"fp": "0c234e9f7c80917d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Microbes need suitable pH.[br][b]Why the answer is right:[/b][ul][*]Optimum pH.[/ul][b]Why the others are wrong:[/b][ul][*]Waterlogging stops them.[/ul][b]Answer:[/b] Optimum soil pH"
+},
+{
+"fp": "e7ebf747e75379a6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Organic matter opens clay.[br][b]Why the answer is right:[/b][ul][*]Organic material.[/ul][b]Why the others are wrong:[/b][ul][*]Salt harms structure.[/ul][b]Answer:[/b] Addition of organic material"
+},
+{
+"fp": "a2e16381ab5e17e0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rotation keeps fertility.[br][b]Why the answer is right:[/b][ul][*]Improve fertility.[/ul][b]Why the others are wrong:[/b][ul][*]It cuts pests.[/ul][b]Answer:[/b] Improve soil fertility"
+},
+{
+"fp": "203d5fa694bb0dcf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Remove sprouts and rot.[br][b]Why the answer is right:[/b][ul][*]Sprouts and rotten tubers.[/ul][b]Why the others are wrong:[/b][ul][*]Shape does not matter.[/ul][b]Answer:[/b] Remove sprouts and rotten tubers"
+},
+{
+"fp": "345d39694b89db1a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fruit trees grow in orchards.[br][b]Why the answer is right:[/b][ul][*]Orchard.[/ul][b]Why the others are wrong:[/b][ul][*]Ranches are for cattle.[/ul][b]Answer:[/b] Orchard"
+},
+{
+"fp": "fbd8e0d3362634ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cola nitida and acuminata are traded.[br][b]Why the answer is right:[/b][ul][*]Those two.[/ul][b]Why the others are wrong:[/b][ul][*]Gigantea is not grown commercially.[/ul][b]Answer:[/b] Cola nitida and Cola acuminata"
+},
+{
+"fp": "2155d67f1402b4a9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ginger grows from rhizomes.[br][b]Why the answer is right:[/b][ul][*]Rhizome.[/ul][b]Why the others are wrong:[/b][ul][*]Plantain uses suckers.[/ul][b]Answer:[/b] Rhizome"
+},
+{
+"fp": "80068ff73640c080",
+"field": "question_text",
+"set": true,
+"new": "The main product a forester obtains from forest management is"
+},
+{
+"fp": "80068ff73640c080",
+"field": "option_d",
+"set": true,
+"new": "timber"
+},
+{
+"fp": "80068ff73640c080",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Foresters produce timber.[br][b]Why the answer is right:[/b][ul][*]Timber.[/ul][b]Why the others are wrong:[/b][ul][*]Food is from farming.[/ul][b]Answer:[/b] Timber"
+},
+{
+"fp": "281c150eb52f4bc9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Commercial farming sells output.[br][b]Why the answer is right:[/b][ul][*]Large-scale for sale.[/ul][b]Why the others are wrong:[/b][ul][*]Family use is subsistence.[/ul][b]Answer:[/b] Large scale agricultural production for sale"
+},
+{
+"fp": "e8e11129ff6cc552",
+"field": "question_text",
+"set": true,
+"new": "Which of the following problems are associated with agricultural marketing in West Africa?[br]I. Seasonality of produce[br]II. Transportation of produce[br]III. Access to credit"
+},
+{
+"fp": "e8e11129ff6cc552",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] All three are marketing problems.[br][b]Why the answer is right:[/b][ul][*]I, II and III.[/ul][b]Why the others are wrong:[/b][ul][*]All three.[/ul][b]Answer:[/b] I, ll and III"
+},
+{
+"fp": "96e8e61e83220dcd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Communal land is cheap.[br][b]Why the answer is right:[/b][ul][*]Cheap.[/ul][b]Why the others are wrong:[/b][ul][*]Fragmentation is a drawback.[/ul][b]Answer:[/b] Makes land cheap to acquire"
+},
+{
+"fp": "a18b6479a259e5e5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ploughing is primary tillage.[br][b]Why the answer is right:[/b][ul][*]Plough.[/ul][b]Why the others are wrong:[/b][ul][*]Harrows and ridgers are secondary.[/ul][b]Answer:[/b] Plough"
+},
+{
+"fp": "d34929b06d70aeaf",
+"field": "question_text",
+"set": true,
+"new": "A disadvantage of farm mechanization is"
+},
+{
+"fp": "d34929b06d70aeaf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Machines replace workers.[br][b]Why the answer is right:[/b][ul][*]Displacement.[/ul][b]Why the others are wrong:[/b][ul][*]Efficiency is a benefit.[/ul][b]Answer:[/b] Displacement of farm workers"
+},
+{
+"fp": "85c1f98603597f7c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Measuring and mapping is surveying.[br][b]Why the answer is right:[/b][ul][*]Surveying.[/ul][b]Why the others are wrong:[/b][ul][*]Layout follows survey.[/ul][b]Answer:[/b] Surveying"
+},
+{
+"fp": "aae5ffb737f2a9bf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Religion is socio-cultural.[br][b]Why the answer is right:[/b][ul][*]Religion.[/ul][b]Why the others are wrong:[/b][ul][*]Soil is physical.[/ul][b]Answer:[/b] Religion"
+},
+{
+"fp": "5863faa18374a631",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Predators are living.[br][b]Why the answer is right:[/b][ul][*]Predator.[/ul][b]Why the others are wrong:[/b][ul][*]Rain is abiotic.[/ul][b]Answer:[/b] Predator"
+},
+{
+"fp": "855d7c975cf6ba25",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "855d7c975cf6ba25",
+"field": "question_text",
+"set": true,
+"new": "Which of the following groups consists only of parasitic plants?"
+},
+{
+"fp": "855d7c975cf6ba25",
+"field": "option_d",
+"set": true,
+"new": "mistletoe, Striga and dodder"
+},
+{
+"fp": "855d7c975cf6ba25",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mistletoe, Striga and dodder are parasitic plants.[br][b]Why the answer is right:[/b][ul][*]Those three.[/ul][b]Why the others are wrong:[/b][ul][*]Fungi, bacteria and nematodes are not plants.[/ul][b]Answer:[/b] Mistletoe, Striga and dodder"
+},
+{
+"fp": "fc65bf55a9f0eea8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Water-laid layers form sedimentary rock.[br][b]Why the answer is right:[/b][ul][*]Sedimentary.[/ul][b]Why the others are wrong:[/b][ul][*]Igneous rock cools from magma.[/ul][b]Answer:[/b] Sedimentary rock"
+},
+{
+"fp": "c343b0f8df0f2511",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sprinklers carry dissolved chemicals.[br][b]Why the answer is right:[/b][ul][*]Sprinkler.[/ul][b]Why the others are wrong:[/b][ul][*]Flooding wastes them.[/ul][b]Answer:[/b] Sprinkler irrigation"
+},
+{
+"fp": "eab84795d05245b8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cassava roots deep.[br][b]Why the answer is right:[/b][ul][*]Deep-rooted.[/ul][b]Why the others are wrong:[/b][ul][*]It does not add nitrogen.[/ul][b]Answer:[/b] Is a deep rooted crop"
+},
+{
+"fp": "325f88b1a74fcb4c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] One crop every year is monoculture.[br][b]Why the answer is right:[/b][ul][*]Monoculture.[/ul][b]Why the others are wrong:[/b][ul][*]Rotation varies crops.[/ul][b]Answer:[/b] Monoculture"
+},
+{
+"fp": "02509a1657eaaada",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Young plants rot fast.[br][b]Why the answer is right:[/b][ul][*]Enrich nutrients.[/ul][b]Why the others are wrong:[/b][ul][*]It does not heat soil.[/ul][b]Answer:[/b] Enrich the soil with nutrients"
+},
+{
+"fp": "ffcdbbc05e37626c",
+"field": "question_text",
+"set": true,
+"new": "Corms, rhizomes and tubers are examples of"
+},
+{
+"fp": "ffcdbbc05e37626c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Corms and rhizomes are stems.[br][b]Why the answer is right:[/b][ul][*]Underground stems.[/ul][b]Why the others are wrong:[/b][ul][*]They have nodes.[/ul][b]Answer:[/b] Underground stems"
+},
+{
+"fp": "bcfe613b9fdeacba",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "bcfe613b9fdeacba",
+"field": "option_d",
+"set": true,
+"new": "develop broader leaves for photosynthesis"
+},
+{
+"fp": "bcfe613b9fdeacba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Budding does not change leaf size.[br][b]Why the answer is right:[/b][ul][*]Broader leaves is not a reason.[/ul][b]Why the others are wrong:[/b][ul][*]Budding gives early, resistant, adapted plants.[/ul][b]Answer:[/b] Develop broader leaves for photosynthesis"
+},
+{
+"fp": "ef573627f487166b",
+"field": "question_text",
+"set": true,
+"new": "Which of the following are advantages of mulching? It[br]I. controls weeds[br]II. conserves soil moisture[br]III. increases soil temperature[br]IV. reduces soil pH"
+},
+{
+"fp": "ef573627f487166b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mulch stops weeds and holds water.[br][b]Why the answer is right:[/b][ul][*]I and II.[/ul][b]Why the others are wrong:[/b][ul][*]It cools soil.[/ul][b]Answer:[/b] I and II"
+},
+{
+"fp": "651255f4f84f82dd",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "651255f4f84f82dd",
+"field": "question_text",
+"set": true,
+"new": "A planting material used in propagating plantain is the"
+},
+{
+"fp": "651255f4f84f82dd",
+"field": "option_b",
+"set": true,
+"new": "peeper (sucker)"
+},
+{
+"fp": "651255f4f84f82dd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Plantain grows from suckers.[br][b]Why the answer is right:[/b][ul][*]Peeper.[/ul][b]Why the others are wrong:[/b][ul][*]Crowns propagate pineapple.[/ul][b]Answer:[/b] Peeper (sucker)"
+},
+{
+"fp": "d5ca5c59b5bd7ab6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Firewood is productive.[br][b]Why the answer is right:[/b][ul][*]Not protective.[/ul][b]Why the others are wrong:[/b][ul][*]Soil, wind and air are protective.[/ul][b]Answer:[/b] Source of firewood"
+},
+{
+"fp": "a246fbd7c7f6eb1c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Trees with crops is taungya.[br][b]Why the answer is right:[/b][ul][*]Taungya.[/ul][b]Why the others are wrong:[/b][ul][*]Ley farming uses grass.[/ul][b]Answer:[/b] Taungya system"
+},
+{
+"fp": "e499908625fffc8e",
+"field": "question_text",
+"set": true,
+"new": "Sexual propagation of ornamental plants involves the use of"
+},
+{
+"fp": "e499908625fffc8e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sexual means seeds.[br][b]Why the answer is right:[/b][ul][*]Seeds.[/ul][b]Why the others are wrong:[/b][ul][*]Suckers are vegetative.[/ul][b]Answer:[/b] Seeds"
+},
+{
+"fp": "bfd686bd3d478097",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Whiteflies spread leaf curl.[br][b]Why the answer is right:[/b][ul][*]Whitefly.[/ul][b]Why the others are wrong:[/b][ul][*]Thrips scar leaves.[/ul][b]Answer:[/b] White fly"
+},
+{
+"fp": "a7803db7bd2ed248",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Weevils eat stored grain.[br][b]Why the answer is right:[/b][ul][*]Weevil.[/ul][b]Why the others are wrong:[/b][ul][*]Stem borers are in the field.[/ul][b]Answer:[/b] Weevil"
+},
+{
+"fp": "9fef824d0940dedd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Biological control uses enemies.[br][b]Why the answer is right:[/b][ul][*]Predators.[/ul][b]Why the others are wrong:[/b][ul][*]Pesticides are chemical.[/ul][b]Answer:[/b] Use of predators"
+},
+{
+"fp": "7e0a3c46b7efc6a6",
+"field": "option_b",
+"set": true,
+"new": "increase oil rancidity"
+},
+{
+"fp": "7e0a3c46b7efc6a6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Boiling softens the mesocarp.[br][b]Why the answer is right:[/b][ul][*]Separates mesocarp from nut.[/ul][b]Why the others are wrong:[/b][ul][*]It also stops rancidity.[/ul][b]Answer:[/b] Separate mesocarp from endocarp"
+},
+{
+"fp": "387e62b7dd7809f0",
+"field": "option_a",
+"set": true,
+"new": "Sokoto Gudali"
+},
+{
+"fp": "387e62b7dd7809f0",
+"field": "option_b",
+"set": true,
+"new": "N'dama"
+},
+{
+"fp": "387e62b7dd7809f0",
+"field": "option_c",
+"set": true,
+"new": "Friesian"
+},
+{
+"fp": "387e62b7dd7809f0",
+"field": "option_d",
+"set": true,
+"new": "Muturu"
+},
+{
+"fp": "387e62b7dd7809f0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Friesian is from Europe.[br][b]Why the answer is right:[/b][ul][*]Friesian.[/ul][b]Why the others are wrong:[/b][ul][*]N'dama is local.[/ul][b]Answer:[/b] Friesian"
+},
+{
+"fp": "6c99f4fa285c4ef2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oestrogen brings heat.[br][b]Why the answer is right:[/b][ul][*]Oestrogen.[/ul][b]Why the others are wrong:[/b][ul][*]Oxytocin lets milk down.[/ul][b]Answer:[/b] Oestrogen"
+},
+{
+"fp": "701e10ff2f4c223e",
+"field": "option_d",
+"set": true,
+"new": "prostate gland"
+},
+{
+"fp": "701e10ff2f4c223e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sperm mature in the epididymis.[br][b]Why the answer is right:[/b][ul][*]Epididymis.[/ul][b]Why the others are wrong:[/b][ul][*]The scrotum houses the testes.[/ul][b]Answer:[/b] Epididymis"
+},
+{
+"fp": "3f826b1fc21ce9f0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Eggs hatch in the dark.[br][b]Why the answer is right:[/b][ul][*]Light.[/ul][b]Why the others are wrong:[/b][ul][*]Temperature and humidity are vital.[/ul][b]Answer:[/b] Light"
+},
+{
+"fp": "4333499d99c7526c",
+"field": "question_text",
+"set": true,
+"new": "A wallow should be provided in a pig pen in order to"
+},
+{
+"fp": "4333499d99c7526c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wallows cool pigs.[br][b]Why the answer is right:[/b][ul][*]Cooling.[/ul][b]Why the others are wrong:[/b][ul][*]Pigs have few sweat glands.[/ul][b]Answer:[/b] Cool the temperature of pigs"
+},
+{
+"fp": "062d2f875eea9b2e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bone meal gives Ca and P.[br][b]Why the answer is right:[/b][ul][*]Calcium and phosphorus.[/ul][b]Why the others are wrong:[/b][ul][*]Not iodine.[/ul][b]Answer:[/b] Calcium and phosphorus"
+},
+{
+"fp": "f162c98b1eebdbd8",
+"field": "question_text",
+"set": true,
+"new": "Which of the following statements about inbreeding in farm animals is false?[br]I. Inbred animals reach market weight early[br]II. Inbred animals have reduced vigour[br]III. Inbreeding increases undesirable traits"
+},
+{
+"fp": "f162c98b1eebdbd8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Inbreeding slows growth.[br][b]Why the answer is right:[/b][ul][*]I is false.[/ul][b]Why the others are wrong:[/b][ul][*]II and III are true.[/ul][b]Answer:[/b] I Only"
+},
+{
+"fp": "c9644c1d234b4b12",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Roundworms live in the gut.[br][b]Why the answer is right:[/b][ul][*]Roundworm.[/ul][b]Why the others are wrong:[/b][ul][*]Ticks and lice are external.[/ul][b]Answer:[/b] Roundworm"
+},
+{
+"fp": "20b08c1afe0105c6",
+"field": "question_text",
+"set": true,
+"new": "Vegetation in fish ponds"
+},
+{
+"fp": "20b08c1afe0105c6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Plants shade ponds.[br][b]Why the answer is right:[/b][ul][*]Moderates temperature.[/ul][b]Why the others are wrong:[/b][ul][*]They do not clear water.[/ul][b]Answer:[/b] Moderates pond temperature"
+},
+{
+"fp": "074bce0107143fbd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Villages have many workers.[br][b]Why the answer is right:[/b][ul][*]Labour.[/ul][b]Why the others are wrong:[/b][ul][*]Capital is scarce.[/ul][b]Answer:[/b] Labour"
+},
+{
+"fp": "afdd14a28946357d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mass methods reach many.[br][b]Why the answer is right:[/b][ul][*]Many people, many places.[/ul][b]Why the others are wrong:[/b][ul][*]Demonstrations are local.[/ul][b]Answer:[/b] Information can be directed to a large number of people at different locations"
+},
+{
+"fp": "d70ee7fea6fc48c1",
+"field": "question_text",
+"set": true,
+"new": "Price control (a maximum price) means that"
+},
+{
+"fp": "d70ee7fea6fc48c1",
+"field": "option_e",
+"set": true,
+"new": "price is fixed by sellers alone"
+},
+{
+"fp": "d70ee7fea6fc48c1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A price ceiling sits below equilibrium.[br][b]Why the answer is right:[/b][ul][*]Below equilibrium.[/ul][b]Why the others are wrong:[/b][ul][*]Above equilibrium is a floor.[/ul][b]Answer:[/b] Price is fixed below equilibrium level"
+},
+{
+"fp": "5402eddeca405c4f",
+"field": "option_e",
+"set": true,
+"new": "the economic emancipation of Africa"
+},
+{
+"fp": "5402eddeca405c4f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ECOWAS seeks regional free trade.[br][b]Why the answer is right:[/b][ul][*]Regional free trade.[/ul][b]Why the others are wrong:[/b][ul][*]Bilateral trade is between two.[/ul][b]Answer:[/b] Regional free trade"
+},
+{
+"fp": "457ade6670f5534b",
+"field": "option_b",
+"set": true,
+"new": "keeping money for unforeseen expenditure"
+},
+{
+"fp": "457ade6670f5534b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Speculative demand buys bonds for gain.[br][b]Why the answer is right:[/b][ul][*]Financial assets.[/ul][b]Why the others are wrong:[/b][ul][*]Rainy-day money is precautionary.[/ul][b]Answer:[/b] Buying financial assets because of possible gains"
+},
+{
+"fp": "3645bcaefbe7375d",
+"field": "option_b",
+"set": true,
+"new": "mortgage banks"
+},
+{
+"fp": "3645bcaefbe7375d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Intermediaries gather savings to lend.[br][b]Why the answer is right:[/b][ul][*]Financial intermediaries.[/ul][b]Why the others are wrong:[/b][ul][*]Insurance firms are one kind.[/ul][b]Answer:[/b] Financial intermediaries"
+},
+{
+"fp": "9dc583946b552aa1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Growth not from labour or capital is technical progress.[br][b]Why the answer is right:[/b][ul][*]Technology.[/ul][b]Why the others are wrong:[/b][ul][*]Land is fixed.[/ul][b]Answer:[/b] Technical progress or other factors"
+},
+{
+"fp": "e88b21877bc5baf5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Foreign currency holdings are capital/reserve items.[br][b]Why the answer is right:[/b][ul][*]Foreign currencies.[/ul][b]Why the others are wrong:[/b][ul][*]Goods, travel and insurance are current items.[/ul][b]Answer:[/b] Foreign currencies"
+},
+{
+"fp": "b6810ded0a749eca",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "b6810ded0a749eca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] If demand is perfectly elastic, price cannot rise.[br][b]Why the answer is right:[/b][ul][*]Perfectly elastic demand.[/ul][b]Why the others are wrong:[/b][ul][*]More elastic demand only shifts more of it.[/ul][b]Answer:[/b] Demand for his product is completely elastic"
+},
+{
+"fp": "140af50cf3a75da7",
+"field": "question_text",
+"set": true,
+"new": "Average fixed cost is equal to"
+},
+{
+"fp": "140af50cf3a75da7",
+"field": "option_a",
+"set": true,
+"new": "average total cost minus the sum of variable costs"
+},
+{
+"fp": "140af50cf3a75da7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] AFC is TFC ÷ output.[br][b]Why the answer is right:[/b][ul][*]TFC ÷ output.[/ul][b]Why the others are wrong:[/b][ul][*]TFC + MC is not a cost measure.[/ul][b]Answer:[/b] Total Fixed Cost divided by the the level of output"
+},
+{
+"fp": "5130db8a1eb1e1e6",
+"field": "option_b",
+"set": true,
+"new": "a fall in the capital/labour ratio"
+},
+{
+"fp": "5130db8a1eb1e1e6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Less capital-intensive means fewer machines per worker.[br][b]Why the answer is right:[/b][ul][*]A fall in capital/labour ratio.[/ul][b]Why the others are wrong:[/b][ul][*]An increase is more capital-intensive.[/ul][b]Answer:[/b] A fall in the capital/labour ratio"
+},
+{
+"fp": "e1c62b784e25d885",
+"field": "question_text",
+"set": true,
+"new": "The higher the dependency ratio, the"
+},
+{
+"fp": "e1c62b784e25d885",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] More dependants per worker.[br][b]Why the answer is right:[/b][ul][*]Smaller active share.[/ul][b]Why the others are wrong:[/b][ul][*]Not a lower birth rate.[/ul][b]Answer:[/b] Smaller the proportion of the active labour force relative to the inactive"
+},
+{
+"fp": "5884d27416d38f62",
+"field": "option_c",
+"set": true,
+"new": "high birth rate in the country"
+},
+{
+"fp": "5884d27416d38f62",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Unnumbered streets make counting hard.[br][b]Why the answer is right:[/b][ul][*]Poor town planning.[/ul][b]Why the others are wrong:[/b][ul][*]Birth rate is not an enumeration problem.[/ul][b]Answer:[/b] Poor town planning in urban areas"
+},
+{
+"fp": "3a9525c1664b8f9b",
+"field": "question_text",
+"set": true,
+"new": "The problems of conducting a census include"
+},
+{
+"fp": "3a9525c1664b8f9b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Unnumbered streets make counting hard.[br][b]Why the answer is right:[/b][ul][*]Poor town planning.[/ul][b]Why the others are wrong:[/b][ul][*]Birth rate is not an enumeration problem.[/ul][b]Answer:[/b] Poor town planning in urban areas"
+},
+{
+"fp": "dbc03b4a3e21704d",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "dbc03b4a3e21704d",
+"field": "option_d",
+"set": true,
+"new": "ensure that rules on production quotas are strictly followed"
+},
+{
+"fp": "dbc03b4a3e21704d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] OPEC unites members to secure a fair oil price.[br][b]Why the answer is right:[/b][ul][*]United front on price.[/ul][b]Why the others are wrong:[/b][ul][*]Quotas are a tool, not the goal.[/ul][b]Answer:[/b] Present a united front for the purpose of raising the price of crude oil"
+},
+{
+"fp": "dbc03b4a3e21704d",
+"field": "option_a",
+"set": true,
+"new": "present a united front for the purpose of raising the price of crude oil"
+},
+{
+"fp": "5ec1159980e3d245",
+"field": "question_text",
+"set": true,
+"new": "The sharp rise in the prices of most goods and services in Nigeria in 1994 was mainly due to"
+},
+{
+"fp": "5ec1159980e3d245",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] VAT came in January 1994.[br][b]Why the answer is right:[/b][ul][*]Value-added tax.[/ul][b]Why the others are wrong:[/b][ul][*]Population did not jump.[/ul][b]Answer:[/b] The introduction of value-added tax"
+},
+{
+"fp": "2c7378e138f6788c",
+"field": "question_text",
+"set": true,
+"new": "In recent years, Nigeria's balance of payments has registered deficits due to[br](i) increased government spending overseas[br](ii) increasing prices of exports[br](iii) rising import prices[br](iv) more payments to overseas investors"
+},
+{
+"fp": "2c7378e138f6788c",
+"field": "option_c",
+"set": true,
+"new": "i, iii and iv"
+},
+{
+"fp": "2c7378e138f6788c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rising export prices help the balance of payments.[br][b]Why the answer is right:[/b][ul][*]i, iii and iv.[/ul][b]Why the others are wrong:[/b][ul][*]ii would reduce a deficit.[/ul][b]Answer:[/b] I, iii and iv"
+},
+{
+"fp": "20032e0c7ccfcd2b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Monetization came with NEEDS reforms.[br][b]Why the answer is right:[/b][ul][*]NEEDS.[/ul][b]Why the others are wrong:[/b][ul][*]SAP was 1986.[/ul][b]Answer:[/b] NEEDS"
+},
+{
+"fp": "bc7bcf02ec351f69",
+"field": "option_d",
+"set": true,
+"new": "other things remain equal"
+},
+{
+"fp": "bc7bcf02ec351f69",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ceteris paribus means other things equal.[br][b]Why the answer is right:[/b][ul][*]Other things equal.[/ul][b]Why the others are wrong:[/b][ul][*]It is not about scarcity.[/ul][b]Answer:[/b] Other things remain equal"
+},
+{
+"fp": "b0c7f78076e230f6",
+"field": "option_c",
+"set": true,
+"new": "at the later stage of production"
+},
+{
+"fp": "b0c7f78076e230f6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rent raises cost.[br][b]Why the answer is right:[/b][ul][*]Negatively.[/ul][b]Why the others are wrong:[/b][ul][*]Higher cost is bad for the producer.[/ul][b]Answer:[/b] Negatively"
+},
+{
+"fp": "67aad06435c1584d",
+"field": "option_d",
+"set": true,
+"new": "average revenue is less than marginal revenue"
+},
+{
+"fp": "67aad06435c1584d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Loss means price below average cost.[br][b]Why the answer is right:[/b][ul][*]Price below SAC.[/ul][b]Why the others are wrong:[/b][ul][*]AR > MR is always true for a monopolist.[/ul][b]Answer:[/b] Selling price is below the short-run average cost"
+},
+{
+"fp": "4174e884407b4670",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Reform aimed to stop bank failures.[br][b]Why the answer is right:[/b][ul][*]Fewer failures.[/ul][b]Why the others are wrong:[/b][ul][*]Higher capital was the means.[/ul][b]Answer:[/b] Minimize the rate of bank failures"
+},
+{
+"fp": "447966389588fd39",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Growth is tracked with GDP.[br][b]Why the answer is right:[/b][ul][*]GDP at market price.[/ul][b]Why the others are wrong:[/b][ul][*]The deflator measures prices.[/ul][b]Answer:[/b] GDP at market price"
+},
+{
+"fp": "ad5e3645a68bb560",
+"field": "question_text",
+"set": true,
+"new": "Money whose face value is far higher than the value of the material it is made of is called"
+},
+{
+"fp": "ad5e3645a68bb560",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fiat money's face value exceeds its material.[br][b]Why the answer is right:[/b][ul][*]Fiat money.[/ul][b]Why the others are wrong:[/b][ul][*]Commodity money is worth its material.[/ul][b]Answer:[/b] Fiat money"
+},
+{
+"fp": "a50fa5c01f58d224",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "a50fa5c01f58d224",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Paying debt drains reserves.[br][b]Why the answer is right:[/b][ul][*]Decreased.[/ul][b]Why the others are wrong:[/b][ul][*]They do not appreciate.[/ul][b]Answer:[/b] Decreased"
+},
+{
+"fp": "9739b9acfbe4f05d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A monopolist cuts output to raise price.[br][b]Why the answer is right:[/b][ul][*]Cut output.[/ul][b]Why the others are wrong:[/b][ul][*]Raising both is impossible.[/ul][b]Answer:[/b] Reducing total output to match price"
+},
+{
+"fp": "11ae33a497011453",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Poor policies hold back growth.[br][b]Why the answer is right:[/b][ul][*]Poor policies.[/ul][b]Why the others are wrong:[/b][ul][*]The others follow from them.[/ul][b]Answer:[/b] Poor developmental policies"
+},
+{
+"fp": "03176bb5ca4983ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Members speak English, French, Portuguese.[br][b]Why the answer is right:[/b][ul][*]Language barrier.[/ul][b]Why the others are wrong:[/b][ul][*]Population is not a barrier.[/ul][b]Answer:[/b] Language barrier"
+},
+{
+"fp": "c0f31751681821aa",
+"field": "option_b",
+"set": true,
+"new": "quantity consumed"
+},
+{
+"fp": "c0f31751681821aa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] MU links utility to quantity.[br][b]Why the answer is right:[/b][ul][*]Quantity consumed.[/ul][b]Why the others are wrong:[/b][ul][*]Not price.[/ul][b]Answer:[/b] Quantity consumed"
+},
+{
+"fp": "9fd4fc049e92cdfd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] AC sets profit per unit.[br][b]Why the answer is right:[/b][ul][*]AC.[/ul][b]Why the others are wrong:[/b][ul][*]TC is not per unit.[/ul][b]Answer:[/b] AC"
+},
+{
+"fp": "cfade973250fb6d1",
+"field": "option_d",
+"set": true,
+"new": "consistency and transitivity of choice"
+},
+{
+"fp": "cfade973250fb6d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Transitivity is ordinal.[br][b]Why the answer is right:[/b][ul][*]Not cardinal.[/ul][b]Why the others are wrong:[/b][ul][*]Cardinal assumes measurable utility.[/ul][b]Answer:[/b] Consistency and transitivity of choice"
+},
+{
+"fp": "d1a75baf515f5b59",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "d1a75baf515f5b59",
+"field": "option_a",
+"set": true,
+"new": "size of the market"
+},
+{
+"fp": "d1a75baf515f5b59",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Specialization needs a big market.[br][b]Why the answer is right:[/b][ul][*]Size of the market.[/ul][b]Why the others are wrong:[/b][ul][*]Labour force is secondary.[/ul][b]Answer:[/b] Size of the market"
+},
+{
+"fp": "9d97148969ea98d5",
+"field": "option_d",
+"set": true,
+"new": "there are natural calamities"
+},
+{
+"fp": "9d97148969ea98d5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Preventive checks avoid positive checks.[br][b]Why the answer is right:[/b][ul][*]Moral restraint.[/ul][b]Why the others are wrong:[/b][ul][*]Disasters are positive checks.[/ul][b]Answer:[/b] Moral restraint is adopted"
+},
+{
+"fp": "34c767b1ae02076f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Aid often brings costly equipment.[br][b]Why the answer is right:[/b][ul][*]Capital-using.[/ul][b]Why the others are wrong:[/b][ul][*]Not World Bank power.[/ul][b]Answer:[/b] Is capital using rather than capital saving"
+},
+{
+"fp": "3af67c60028e96fc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wages dominate national income.[br][b]Why the answer is right:[/b][ul][*]Wages and salaries.[/ul][b]Why the others are wrong:[/b][ul][*]Rent is small.[/ul][b]Answer:[/b] Wages and salaries"
+},
+{
+"fp": "4920b2f9d4257ced",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Market unions are not a trade problem.[br][b]Why the answer is right:[/b][ul][*]Market unions.[/ul][b]Why the others are wrong:[/b][ul][*]Natural barriers are.[/ul][b]Answer:[/b] Market trade unions"
+},
+{
+"fp": "ebf90951d3661b07",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A slump hits all local firms.[br][b]Why the answer is right:[/b][ul][*]Structural unemployment.[/ul][b]Why the others are wrong:[/b][ul][*]Lower costs are an advantage.[/ul][b]Answer:[/b] Creating structural unemployment"
+},
+{
+"fp": "1a16d0d7152c5964",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A slump hits all local firms.[br][b]Why the answer is right:[/b][ul][*]Structural unemployment.[/ul][b]Why the others are wrong:[/b][ul][*]Exports are not a problem.[/ul][b]Answer:[/b] Structural unemployment"
+},
+{
+"fp": "0f2d25c169bacbbb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cassava exports diversify trade.[br][b]Why the answer is right:[/b][ul][*]Diversify exports.[/ul][b]Why the others are wrong:[/b][ul][*]It is already a staple.[/ul][b]Answer:[/b] Diversify the export base of the economy"
+},
+{
+"fp": "a7c223206cf33d4a",
+"field": "question_text",
+"set": true,
+"new": "Which of the following statements is true about terms of trade?"
+},
+{
+"fp": "a7c223206cf33d4a",
+"field": "option_b",
+"set": true,
+"new": "It is the total value of exports"
+},
+{
+"fp": "a7c223206cf33d4a",
+"field": "option_c",
+"set": true,
+"new": "It is the ratio of the export price index to the import price index"
+},
+{
+"fp": "a7c223206cf33d4a",
+"field": "option_d",
+"set": true,
+"new": "It is calculated using quantities, not prices"
+},
+{
+"fp": "a7c223206cf33d4a",
+"field": "option_e",
+"set": true,
+"new": "A rise in import prices relative to export prices is an improvement"
+},
+{
+"fp": "a7c223206cf33d4a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Terms of trade is a price ratio.[br][b]Why the answer is right:[/b][ul][*]Export to import price index.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a value difference.[/ul][b]Answer:[/b] It is the ratio of the export price index to the import price index"
+},
+{
+"fp": "42a7f400f724679a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Machines replacing workers is structural.[br][b]Why the answer is right:[/b][ul][*]Structural.[/ul][b]Why the others are wrong:[/b][ul][*]Seasonal is weather-driven.[/ul][b]Answer:[/b] Structural unemployment"
+},
+{
+"fp": "f41b6d3ba1dc1410",
+"field": "option_a",
+"set": true,
+"new": "\\(\\text{Demand} > \\text{Supply}\\)"
+},
+{
+"fp": "f41b6d3ba1dc1410",
+"field": "option_b",
+"set": true,
+"new": "\\(\\text{Demand} < \\text{Supply}\\)"
+},
+{
+"fp": "f41b6d3ba1dc1410",
+"field": "option_c",
+"set": true,
+"new": "\\(\\text{Demand} = \\text{Supply}\\)"
+},
+{
+"fp": "f41b6d3ba1dc1410",
+"field": "option_d",
+"set": true,
+"new": "\\(\\text{Supply} = 0\\)"
+},
+{
+"fp": "f41b6d3ba1dc1410",
+"field": "option_e",
+"set": true,
+"new": "\\(\\text{Demand} = 0\\)"
+},
+{
+"fp": "f41b6d3ba1dc1410",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Inflation: demand exceeds supply.[br][b]Why the answer is right:[/b][ul][*]Demand > supply.[/ul][b]Why the others are wrong:[/b][ul][*]Equality is equilibrium.[/ul][b]Answer:[/b] \\(\\text{Demand} > \\text{Supply}\\)"
+},
+{
+"fp": "e4c385dd867111ff",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "e4c385dd867111ff",
+"field": "option_b",
+"set": true,
+"new": "leads to loss of craftsmanship"
+},
+{
+"fp": "e4c385dd867111ff",
+"field": "option_d",
+"set": true,
+"new": "makes workers depend on one another"
+},
+{
+"fp": "e4c385dd867111ff",
+"field": "option_e",
+"set": true,
+"new": "increases boredom"
+},
+{
+"fp": "e4c385dd867111ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Repeating a task saves time.[br][b]Why the answer is right:[/b][ul][*]Saves time.[/ul][b]Why the others are wrong:[/b][ul][*]Monotony, loss of craft and interdependence are drawbacks.[/ul][b]Answer:[/b] Saves time"
+},
+{
+"fp": "0e9d62cba4220735",
+"field": "option_a",
+"set": true,
+"new": "producers and agents"
+},
+{
+"fp": "0e9d62cba4220735",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wholesalers and retailers stand between.[br][b]Why the answer is right:[/b][ul][*]Wholesalers and retailers.[/ul][b]Why the others are wrong:[/b][ul][*]Consumers are not middlemen.[/ul][b]Answer:[/b] Wholesalers and retailers"
+},
+{
+"fp": "ecece3c4acd6bb89",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is the major component of money supply in a developed economy?"
+},
+{
+"fp": "ecece3c4acd6bb89",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bank deposits are most money.[br][b]Why the answer is right:[/b][ul][*]Demand deposits.[/ul][b]Why the others are wrong:[/b][ul][*]Coins are small.[/ul][b]Answer:[/b] Demand deposits"
+},
+{
+"fp": "a23ac9075761dec6",
+"field": "question_text",
+"set": true,
+"new": "Which business organization enjoys tax relief in West Africa?"
+},
+{
+"fp": "a23ac9075761dec6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Co-operatives get tax relief.[br][b]Why the answer is right:[/b][ul][*]Co-operatives.[/ul][b]Why the others are wrong:[/b][ul][*]Companies pay tax.[/ul][b]Answer:[/b] Co-operative societies"
+},
+{
+"fp": "df6ecb8ff257502c",
+"field": "option_d",
+"set": true,
+"new": "visible exports"
+},
+{
+"fp": "df6ecb8ff257502c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tourist spending is an invisible export.[br][b]Why the answer is right:[/b][ul][*]Invisible export.[/ul][b]Why the others are wrong:[/b][ul][*]No goods cross the border.[/ul][b]Answer:[/b] Invisible exports"
+},
+{
+"fp": "671bf9c269d5cbd5",
+"field": "question_text",
+"set": true,
+"new": "A tent-making factory is engaged in"
+},
+{
+"fp": "671bf9c269d5cbd5",
+"field": "option_a",
+"set": true,
+"new": "personal services"
+},
+{
+"fp": "671bf9c269d5cbd5",
+"field": "option_b",
+"set": true,
+"new": "manufacturing"
+},
+{
+"fp": "671bf9c269d5cbd5",
+"field": "option_c",
+"set": true,
+"new": "social services"
+},
+{
+"fp": "671bf9c269d5cbd5",
+"field": "option_d",
+"set": true,
+"new": "direct services"
+},
+{
+"fp": "671bf9c269d5cbd5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A factory makes goods.[br][b]Why the answer is right:[/b][ul][*]Manufacturing.[/ul][b]Why the others are wrong:[/b][ul][*]Services are not made in factories.[/ul][b]Answer:[/b] Manufacturing"
+},
+{
+"fp": "8f35ddbed1b31e71",
+"field": "option_c",
+"set": true,
+"new": "a cheque"
+},
+{
+"fp": "8f35ddbed1b31e71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A cheque only orders payment.[br][b]Why the answer is right:[/b][ul][*]A cheque.[/ul][b]Why the others are wrong:[/b][ul][*]Coins, notes and deposits are money.[/ul][b]Answer:[/b] A cheque"
+},
+{
+"fp": "f4fcbf23416a9885",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "f4fcbf23416a9885",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Banning lenders sends people to banks.[br][b]Why the answer is right:[/b][ul][*]Proscribed.[/ul][b]Why the others are wrong:[/b][ul][*]Subsidy would keep them in business.[/ul][b]Answer:[/b] Proscribed"
+},
+{
+"fp": "a5da205f6238c27a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Imperfect markets fluctuate.[br][b]Why the answer is right:[/b][ul][*]Imperfect market.[/ul][b]Why the others are wrong:[/b][ul][*]Supermarkets fix prices.[/ul][b]Answer:[/b] Imperfect market"
+},
+{
+"fp": "9f8c0e302013b43b",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "9f8c0e302013b43b",
+"field": "question_text",
+"set": true,
+"new": "If the price of commodity Z falls and a consumer buys less of it, then Z is a"
+},
+{
+"fp": "9f8c0e302013b43b",
+"field": "option_b",
+"set": true,
+"new": "luxury good"
+},
+{
+"fp": "9f8c0e302013b43b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Giffen goods: price falls, demand falls.[br][b]Why the answer is right:[/b][ul][*]Giffen good.[/ul][b]Why the others are wrong:[/b][ul][*]Normal goods are bought more.[/ul][b]Answer:[/b] Giffen good"
+},
+{
+"fp": "b7847c17bee2f70e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Poor project choice is minor.[br][b]Why the answer is right:[/b][ul][*]Not major.[/ul][b]Why the others are wrong:[/b][ul][*]Skills, data and stability matter more.[/ul][b]Answer:[/b] Poor identification of projects"
+},
+{
+"fp": "deaad0c0c82396d5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] MU = price is equilibrium.[br][b]Why the answer is right:[/b][ul][*]Equilibrium.[/ul][b]Why the others are wrong:[/b][ul][*]TU is not price.[/ul][b]Answer:[/b] The consumer is in equilibrium"
+},
+{
+"fp": "1fb6232bf1c4df92",
+"field": "question_text",
+"set": true,
+"new": "In the long run, a firm must shut down if its average revenue is"
+},
+{
+"fp": "1fb6232bf1c4df92",
+"field": "option_b",
+"set": true,
+"new": "less than average cost"
+},
+{
+"fp": "1fb6232bf1c4df92",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In the long run all costs must be met.[br][b]Why the answer is right:[/b][ul][*]AR below AC.[/ul][b]Why the others are wrong:[/b][ul][*]AVC rule is short-run.[/ul][b]Answer:[/b] Less than average cost"
+},
+{
+"fp": "8bb15976a65d2028",
+"field": "option_c",
+"set": true,
+"new": "price of its exports rises relative to the price of its imports"
+},
+{
+"fp": "8bb15976a65d2028",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Better terms: export prices rise.[br][b]Why the answer is right:[/b][ul][*]Export prices rise relative to imports.[/ul][b]Why the others are wrong:[/b][ul][*]Value of trade is balance of trade.[/ul][b]Answer:[/b] Price of its exports rises relative to the price of its imports"
+},
+{
+"fp": "314a272b0ce704ed",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "314a272b0ce704ed",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Subsistence output is unrecorded.[br][b]Why the answer is right:[/b][ul][*]Subsistence production.[/ul][b]Why the others are wrong:[/b][ul][*]Emigration lowers actual income.[/ul][b]Answer:[/b] Subsistence production"
+},
+{
+"fp": "1ecb64fa8b13a932",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "1ecb64fa8b13a932",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rice and yam compete for land.[br][b]Why the answer is right:[/b][ul][*]Competitive supply.[/ul][b]Why the others are wrong:[/b][ul][*]Joint supply is beef and hide.[/ul][b]Answer:[/b] Competitive supply"
+},
+{
+"fp": "971748147ade1805",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "971748147ade1805",
+"field": "option_b",
+"set": true,
+"new": "deflection of winds and ocean currents"
+},
+{
+"fp": "971748147ade1805",
+"field": "option_c",
+"set": true,
+"new": "time difference between longitudes"
+},
+{
+"fp": "971748147ade1805",
+"field": "option_d",
+"set": true,
+"new": "day and night"
+},
+{
+"fp": "971748147ade1805",
+"field": "option_e",
+"set": true,
+"new": "apparent movement of the sun from east to west"
+},
+{
+"fp": "971748147ade1805",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Seasons come from revolution.[br][b]Why the answer is right:[/b][ul][*]Seasonal changes.[/ul][b]Why the others are wrong:[/b][ul][*]Day/night, deflection and time are rotation.[/ul][b]Answer:[/b] Seasonal changes"
+},
+{
+"fp": "612086a1d7c8d4d6",
+"field": "question_text",
+"set": true,
+"new": "Which pair of activities would you not find in an equatorial climate?[br]1. Commercial grain farming[br]2. Rice cultivation[br]3. Lumbering[br]4. Plantation agriculture[br]5. Dry farming"
+},
+{
+"fp": "612086a1d7c8d4d6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Grain and dry farming need dry land.[br][b]Why the answer is right:[/b][ul][*]1 and 5.[/ul][b]Why the others are wrong:[/b][ul][*]Rice, lumbering and plantations fit.[/ul][b]Answer:[/b] 1 and 5"
+},
+{
+"fp": "21f52b2572d6bd53",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ECOWAS-era policies drive trade.[br][b]Why the answer is right:[/b][ul][*]Government policies.[/ul][b]Why the others are wrong:[/b][ul][*]Similar goods reduce trade.[/ul][b]Answer:[/b] Deliberate government policies in recent times"
+},
+{
+"fp": "91d4f3620b07afee",
+"field": "option_c",
+"set": true,
+"new": "Port Harcourt-Aba"
+},
+{
+"fp": "91d4f3620b07afee",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lokoja-Ajaokuta is least industrialized.[br][b]Why the answer is right:[/b][ul][*]Lokoja-Ajaokuta.[/ul][b]Why the others are wrong:[/b][ul][*]Lagos-Ikeja is most.[/ul][b]Answer:[/b] Lokoja-Ajaokuta"
+},
+{
+"fp": "f1707b83889bde04",
+"field": "option_b",
+"set": true,
+"new": "provision of water for domestic use all over Nigeria"
+},
+{
+"fp": "f1707b83889bde04",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kainji does not water all Nigeria.[br][b]Why the answer is right:[/b][ul][*]Domestic water.[/ul][b]Why the others are wrong:[/b][ul][*]Power, fishing, research are uses.[/ul][b]Answer:[/b] Provision of water for domestic use all over Nigeria"
+},
+{
+"fp": "f99246192225d4a4",
+"field": "question_text",
+"set": true,
+"new": "The most important mineral export of Ghana is"
+},
+{
+"fp": "f99246192225d4a4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gold is Ghana's chief mineral.[br][b]Why the answer is right:[/b][ul][*]Gold.[/ul][b]Why the others are wrong:[/b][ul][*]Aluminium is made, not mined.[/ul][b]Answer:[/b] Gold"
+},
+{
+"fp": "86c84b17fe4daad8",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "86c84b17fe4daad8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Educated women have fewer children.[br][b]Why the answer is right:[/b][ul][*]Education of women.[/ul][b]Why the others are wrong:[/b][ul][*]Health care cuts deaths.[/ul][b]Answer:[/b] The education of women"
+},
+{
+"fp": "212fafeae420ccf5",
+"field": "question_text",
+"set": true,
+"new": "Chicks are fed 0.7 kg of feed per week. If 1 kg of feed costs N5, determine the cost of feeding them for 6 weeks."
+},
+{
+"fp": "212fafeae420ccf5",
+"field": "option_a",
+"set": true,
+"new": "N4.20"
+},
+{
+"fp": "212fafeae420ccf5",
+"field": "option_b",
+"set": true,
+"new": "N11.70"
+},
+{
+"fp": "212fafeae420ccf5",
+"field": "option_c",
+"set": true,
+"new": "N21.00"
+},
+{
+"fp": "212fafeae420ccf5",
+"field": "option_d",
+"set": true,
+"new": "N30.00"
+},
+{
+"fp": "212fafeae420ccf5",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Feed cost):[/b] \\(\\text{Cost} = \\text{feed per week} \\times \\text{weeks} \\times \\text{price per kg}\\)[br][b]Given:[/b][ul][*]\\(\\text{feed} = 0.7\\text{ kg/week}\\)[*]\\(\\text{weeks} = 6\\)[*]\\(\\text{price} = N5\\text{/kg}\\)[/ul][b]Find:[/b] \\(the cost of feed\\)[br][b]Solution:[/b][br]Find the feed for 6 weeks:[br]\\(0.7 \\times 6 = 4.2\\text{ kg}\\)[br]Multiply by the price per kg:[br]\\(4.2 \\times 5 = 21\\)[br][b]Answer:[/b] N21.00[br][b]Watch out:[/b] 4.2 is the feed in kg, not the cost."
+},
+{
+"fp": "258c1f414ac9777b",
+"field": "question_text",
+"set": true,
+"new": "Chicks are fed 0.7 kg of feed per week. If 1 kg of feed costs N5, determine the cost of feeding them for 6 weeks."
+},
+{
+"fp": "258c1f414ac9777b",
+"field": "option_a",
+"set": true,
+"new": "N11.70"
+},
+{
+"fp": "258c1f414ac9777b",
+"field": "option_b",
+"set": true,
+"new": "N4.20"
+},
+{
+"fp": "258c1f414ac9777b",
+"field": "option_c",
+"set": true,
+"new": "N30.00"
+},
+{
+"fp": "258c1f414ac9777b",
+"field": "option_d",
+"set": true,
+"new": "N21.00"
+},
+{
+"fp": "258c1f414ac9777b",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Feed cost):[/b] \\(\\text{Cost} = \\text{feed per week} \\times \\text{weeks} \\times \\text{price per kg}\\)[br][b]Given:[/b][ul][*]\\(\\text{feed} = 0.7\\text{ kg/week}\\)[*]\\(\\text{weeks} = 6\\)[*]\\(\\text{price} = N5\\text{/kg}\\)[/ul][b]Find:[/b] \\(the cost of feed\\)[br][b]Solution:[/b][br]Find the feed for 6 weeks:[br]\\(0.7 \\times 6 = 4.2\\text{ kg}\\)[br]Multiply by the price per kg:[br]\\(4.2 \\times 5 = 21\\)[br][b]Answer:[/b] N21.00[br][b]Watch out:[/b] 4.2 is the feed in kg, not the cost."
+},
+{
+"fp": "34223b6a0e8ed6ce",
+"field": "question_text",
+"set": true,
+"new": "The supply schedule of maize is shown below. What is the percentage change in quantity supplied?[br]Price (N) | Quantity supplied (kg)[br]24 | 480[br]16 | 400"
+},
+{
+"fp": "34223b6a0e8ed6ce",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Percentage change):[/b] \\(\\%\\Delta Q = \\frac{\\Delta Q}{Q_1} \\times 100\\)[br][b]Given:[/b][ul][*]\\(P_1, Q_1 = 24,\\ 480\\)[*]\\(P_2, Q_2 = 16,\\ 400\\)[/ul][b]Find:[/b] \\(the percentage change in quantity\\)[br][b]Solution:[/b][br]Find the change:[br]\\(480 - 400 = 80\\)[br]Divide by the starting quantity and multiply by 100:[br]\\(\\frac{80}{480} \\times 100 = 16.7\\%\\)[br][b]Answer:[/b] 16.7%[br][b]Watch out:[/b] Divide by the starting quantity, 480, not 400 (which gives 20%)."
+},
+{
+"fp": "29c905314a2494ce",
+"field": "question_text",
+"set": true,
+"new": "The supply schedule of maize is shown below. What is the percentage change in quantity supplied?[br]Price (N) | Quantity supplied (kg)[br]24 | 480[br]16 | 400"
+},
+{
+"fp": "29c905314a2494ce",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Percentage change):[/b] \\(\\%\\Delta Q = \\frac{\\Delta Q}{Q_1} \\times 100\\)[br][b]Given:[/b][ul][*]\\(P_1, Q_1 = 24,\\ 480\\)[*]\\(P_2, Q_2 = 16,\\ 400\\)[/ul][b]Find:[/b] \\(the percentage change in quantity\\)[br][b]Solution:[/b][br]Find the change:[br]\\(480 - 400 = 80\\)[br]Divide by the starting quantity and multiply by 100:[br]\\(\\frac{80}{480} \\times 100 = 16.7\\%\\)[br][b]Answer:[/b] 16.7%[br][b]Watch out:[/b] Divide by the starting quantity, 480, not 400 (which gives 20%)."
+},
+{
+"fp": "404a396ef892ca85",
+"field": "question_text",
+"set": true,
+"new": "The supply schedule of maize is shown below. Calculate the percentage change in price.[br]Price (N) | Quantity supplied (kg)[br]24 | 480[br]16 | 400"
+},
+{
+"fp": "404a396ef892ca85",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Percentage change):[/b] \\(\\%\\Delta P = \\frac{\\Delta P}{P_1} \\times 100\\)[br][b]Given:[/b][ul][*]\\(P_1, Q_1 = 24,\\ 480\\)[*]\\(P_2, Q_2 = 16,\\ 400\\)[/ul][b]Find:[/b] \\(the percentage change in price\\)[br][b]Solution:[/b][br]Find the change:[br]\\(24 - 16 = 8\\)[br]Divide by the starting price and multiply by 100:[br]\\(\\frac{8}{24} \\times 100 = 33.3\\%\\)[br][b]Answer:[/b] 33.3%[br][b]Watch out:[/b] Divide by 24, the starting price, not 16."
+},
+{
+"fp": "16735805f6f80995",
+"field": "question_text",
+"set": true,
+"new": "The supply schedule of maize is shown below. Calculate the percentage change in price.[br]Price (N) | Quantity supplied (kg)[br]24 | 480[br]16 | 400"
+},
+{
+"fp": "16735805f6f80995",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Percentage change):[/b] \\(\\%\\Delta P = \\frac{\\Delta P}{P_1} \\times 100\\)[br][b]Given:[/b][ul][*]\\(P_1, Q_1 = 24,\\ 480\\)[*]\\(P_2, Q_2 = 16,\\ 400\\)[/ul][b]Find:[/b] \\(the percentage change in price\\)[br][b]Solution:[/b][br]Find the change:[br]\\(24 - 16 = 8\\)[br]Divide by the starting price and multiply by 100:[br]\\(\\frac{8}{24} \\times 100 = 33.3\\%\\)[br][b]Answer:[/b] 33.3%[br][b]Watch out:[/b] Divide by 24, the starting price, not 16."
+},
+{
+"fp": "7d3c8141c4e2896d",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "7d3c8141c4e2896d",
+"field": "question_text",
+"set": true,
+"new": "The supply schedule of maize is shown below. Determine the elasticity of supply.[br]Price (N) | Quantity supplied (kg)[br]24 | 480[br]16 | 400"
+},
+{
+"fp": "7d3c8141c4e2896d",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Elasticity of supply):[/b] \\(E_s = \\frac{\\%\\Delta Q}{\\%\\Delta P}\\)[br][b]Where:[/b][ul][*]\\(E_s\\) = elasticity of supply[/ul][b]Given:[/b][ul][*]\\(P_1, Q_1 = 24,\\ 480\\)[*]\\(P_2, Q_2 = 16,\\ 400\\)[/ul][b]Find:[/b] \\(the elasticity of supply\\)[br][b]Solution:[/b][br]Change in quantity:[br]\\(\\frac{80}{480} \\times 100 = 16.7\\%\\)[br]Change in price:[br]\\(\\frac{8}{24} \\times 100 = 33.3\\%\\)[br]Divide:[br]\\(E_s = \\frac{16.7}{33.3} = 0.5\\)[br][b]Answer:[/b] 0.5[br][b]Watch out:[/b] Quantity goes on top."
+},
+{
+"fp": "a638458a08936e79",
+"field": "question_text",
+"set": true,
+"new": "The supply schedule of maize is shown below. Determine the elasticity of supply.[br]Price (N) | Quantity supplied (kg)[br]24 | 480[br]16 | 400"
+},
+{
+"fp": "a638458a08936e79",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Elasticity of supply):[/b] \\(E_s = \\frac{\\%\\Delta Q}{\\%\\Delta P}\\)[br][b]Where:[/b][ul][*]\\(E_s\\) = elasticity of supply[/ul][b]Given:[/b][ul][*]\\(P_1, Q_1 = 24,\\ 480\\)[*]\\(P_2, Q_2 = 16,\\ 400\\)[/ul][b]Find:[/b] \\(the elasticity of supply\\)[br][b]Solution:[/b][br]Change in quantity:[br]\\(\\frac{80}{480} \\times 100 = 16.7\\%\\)[br]Change in price:[br]\\(\\frac{8}{24} \\times 100 = 33.3\\%\\)[br]Divide:[br]\\(E_s = \\frac{16.7}{33.3} = 0.5\\)[br][b]Answer:[/b] 0.5[br][b]Watch out:[/b] Quantity goes on top."
+},
+{
+"fp": "dfd93febc86f9643",
+"field": "question_text",
+"set": true,
+"new": "In an experiment on soil porosity: volume of dry soil = 52 cm³; volume of water = 48 cm³; volume of soil and water together = 78 cm³. Determine the volume of air space in the soil sample."
+},
+{
+"fp": "dfd93febc86f9643",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Soil porosity):[/b] \\(\\text{Air space} = (\\text{soil} + \\text{water}) - \\text{mixture}\\)[br][b]Given:[/b][ul][*]\\(\\text{soil} = 52\\text{ cm}^3\\)[*]\\(\\text{water} = 48\\text{ cm}^3\\)[*]\\(\\text{mixture} = 78\\text{ cm}^3\\)[/ul][b]Find:[/b] \\(the air space\\)[br][b]Solution:[/b][br]Add the two volumes:[br]\\(52 + 48 = 100\\text{ cm}^3\\)[br]Subtract the mixture, because water filled the air spaces:[br]\\(100 - 78 = 22\\text{ cm}^3\\)[br][b]Answer:[/b] 22cm³[br][b]Watch out:[/b] 100 cm³ is the sum before mixing, not the air space."
+},
+{
+"fp": "88a02028335f33a6",
+"field": "question_text",
+"set": true,
+"new": "In an experiment on soil porosity: volume of dry soil = 52 cm³; volume of water = 48 cm³; volume of soil and water together = 78 cm³. Calculate the porosity of the soil sample."
+},
+{
+"fp": "88a02028335f33a6",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Soil porosity):[/b] \\(\\text{Porosity} = \\frac{\\text{air space}}{\\text{soil volume}} \\times 100\\)[br][b]Given:[/b][ul][*]\\(\\text{soil} = 52\\text{ cm}^3\\)[*]\\(\\text{water} = 48\\text{ cm}^3\\)[*]\\(\\text{mixture} = 78\\text{ cm}^3\\)[/ul][b]Find:[/b] \\(the porosity\\)[br][b]Solution:[/b][br]Find the air space:[br]\\((52 + 48) - 78 = 22\\text{ cm}^3\\)[br]Divide by the soil volume and multiply by 100:[br]\\(\\frac{22}{52} \\times 100 = 42.31\\%\\)[br][b]Answer:[/b] 42.31%[br][b]Watch out:[/b] Divide by the soil (52), not the water (48)."
+},
+{
+"fp": "c2b6cfe8b57f8385",
+"field": "question_text",
+"set": true,
+"new": "If maize is sown at a spacing of 60 cm by 90 cm, what plant population is expected on one hectare?"
+},
+{
+"fp": "c2b6cfe8b57f8385",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Plant population):[/b] \\(N = \\frac{\\text{area of land (m}^2)}{\\text{area per plant (m}^2)}\\)[br][b]Where:[/b][ul][*]\\(N\\) = plant population[/ul][b]Given:[/b][ul][*]\\(\\text{spacing} = 0.6\\text{ m} \\times 0.9\\text{ m}\\)[*]\\(\\text{land} = 10\\,000\\text{ m}^2\\)[/ul][b]Find:[/b] \\(the plant population\\)[br][b]Solution:[/b][br]Find the area taken by one plant:[br]\\(0.6 \\times 0.9 = 0.54\\text{ m}^2\\)[br]Divide the land area by the area per plant:[br]\\(N = \\frac{10\\,000}{0.54}\\)[br]\\(N = 18\\,519\\)[br][b]Answer:[/b] 18,519 plants[br][b]Watch out:[/b] Change cm to m first: 60 cm is 0.6 m."
+},
+{
+"fp": "8462667d218954f0",
+"field": "question_text",
+"set": true,
+"new": "Okra seeds are sown on 0.72 hectares at a spacing of 60 cm by 60 cm. Calculate the expected plant population."
+},
+{
+"fp": "8462667d218954f0",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Plant population):[/b] \\(N = \\frac{\\text{area of land (m}^2)}{\\text{area per plant (m}^2)}\\)[br][b]Where:[/b][ul][*]\\(N\\) = plant population[/ul][b]Given:[/b][ul][*]\\(\\text{spacing} = 0.6\\text{ m} \\times 0.6\\text{ m}\\)[*]\\(\\text{land} = 7\\,200\\text{ m}^2\\)[/ul][b]Find:[/b] \\(the plant population\\)[br][b]Solution:[/b][br]Find the area taken by one plant:[br]\\(0.6 \\times 0.6 = 0.36\\text{ m}^2\\)[br]Divide the land area by the area per plant:[br]\\(N = \\frac{7\\,200}{0.36}\\)[br]\\(N = 20\\,000\\)[br][b]Answer:[/b] 20,000 plants[br][b]Watch out:[/b] 0.72 ha is 7,200 m²."
+},
+{
+"fp": "95c45ed6168b0399",
+"field": "question_text",
+"set": true,
+"new": "If maize is sown at a spacing of 100 cm × 50 cm, determine the expected plant population per hectare."
+},
+{
+"fp": "95c45ed6168b0399",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Plant population):[/b] \\(N = \\frac{\\text{area of land (m}^2)}{\\text{area per plant (m}^2)}\\)[br][b]Where:[/b][ul][*]\\(N\\) = plant population[/ul][b]Given:[/b][ul][*]\\(\\text{spacing} = 1.0\\text{ m} \\times 0.5\\text{ m}\\)[*]\\(\\text{land} = 10\\,000\\text{ m}^2\\)[/ul][b]Find:[/b] \\(the plant population\\)[br][b]Solution:[/b][br]Find the area taken by one plant:[br]\\(1.0 \\times 0.5 = 0.5\\text{ m}^2\\)[br]Divide the land area by the area per plant:[br]\\(N = \\frac{10\\,000}{0.5}\\)[br]\\(N = 20\\,000\\)[br][b]Answer:[/b] 20,000[br][b]Watch out:[/b] 1 hectare is 10,000 m²."
+},
+{
+"fp": "d7675d40b526cf2d",
+"field": "question_text",
+"set": true,
+"new": "If 200 layers need 25 kg of layer mash per day, calculate the feed needed by 1,000 layers per day."
+},
+{
+"fp": "d7675d40b526cf2d",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Feed by proportion):[/b] \\(\\text{Feed} = \\frac{\\text{feed}}{\\text{birds}} \\times \\text{new number}\\)[br][b]Given:[/b][ul][*]\\(\\text{feed} = 25\\text{ kg for 200}\\)[*]\\(\\text{birds} = 1\\,000\\)[/ul][b]Find:[/b] \\(the feed for 1,000 layers\\)[br][b]Solution:[/b][br]Feed per bird:[br]\\(\\frac{25}{200} = 0.125\\text{ kg}\\)[br]Multiply by 1,000:[br]\\(0.125 \\times 1\\,000 = 125\\text{ kg}\\)[br][b]Answer:[/b] 125kg[br][b]Watch out:[/b] 1,000 birds is 5 times 200, so the feed is 5 × 25."
+},
+{
+"fp": "9c58d53e95080050",
+"field": "question_text",
+"set": true,
+"new": "Records of a farm for three days:[br]Date | Hens | Eggs collected | Eggs sold[br]4th June | 362 | 176 | 96[br]5th June | 360 | 199 | 108[br]6th June | 360 | 177 | 48[br]Calculate the total number of eggs sold."
+},
+{
+"fp": "9c58d53e95080050",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Farm records):[/b] \\(\\text{Total sold} = \\text{sum of daily sales}\\)[br][b]Given:[/b][ul][*]\\(\\text{sold} = 96,\\ 108,\\ 48\\)[/ul][b]Find:[/b] \\(the eggs sold\\)[br][b]Solution:[/b][br]Add the eggs sold column:[br]\\(96 + 108 + 48 = 252\\)[br][b]Answer:[/b] 252[br][b]Watch out:[/b] Add the 'sold' column, not the 'collected' column (552)."
+},
+{
+"fp": "40c0e03485f12543",
+"field": "question_text",
+"set": true,
+"new": "Records of a farm for three days:[br]Date | Hens | Eggs collected | Eggs sold[br]4th June | 362 | 176 | 96[br]5th June | 360 | 199 | 108[br]6th June | 360 | 177 | 48[br]If all the unsold eggs were sold on 7th June at N5.00 per crate of 30 eggs, calculate the income."
+},
+{
+"fp": "40c0e03485f12543",
+"field": "option_a",
+"set": true,
+"new": "N40.00"
+},
+{
+"fp": "40c0e03485f12543",
+"field": "option_b",
+"set": true,
+"new": "N45.00"
+},
+{
+"fp": "40c0e03485f12543",
+"field": "option_c",
+"set": true,
+"new": "N50.00"
+},
+{
+"fp": "40c0e03485f12543",
+"field": "option_d",
+"set": true,
+"new": "N55.00"
+},
+{
+"fp": "40c0e03485f12543",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Farm records):[/b] \\(\\text{Income} = \\frac{\\text{collected} - \\text{sold}}{30} \\times \\text{price per crate}\\)[br][b]Given:[/b][ul][*]\\(\\text{collected} = 552\\)[*]\\(\\text{sold} = 252\\)[*]\\(\\text{price} = N5\\text{/crate}\\)[/ul][b]Find:[/b] \\(the income\\)[br][b]Solution:[/b][br]Total collected:[br]\\(176 + 199 + 177 = 552\\)[br]Unsold eggs:[br]\\(552 - 252 = 300\\)[br]Crates:[br]\\(\\frac{300}{30} = 10\\)[br]Income:[br]\\(10 \\times 5 = 50\\)[br][b]Answer:[/b] N50.00[br][b]Watch out:[/b] Sell crates, not single eggs."
+},
+{
+"fp": "a201acdfb48c24fe",
+"field": "question_text",
+"set": true,
+"new": "Records of a farm for three days:[br]Date | Hens | Eggs collected | Eggs sold[br]4th June | 362 | 176 | 96[br]5th June | 360 | 199 | 108[br]6th June | 360 | 177 | 48[br]The table is"
+},
+{
+"fp": "a201acdfb48c24fe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Eggs collected and sold are output.[br][b]Why the answer is right:[/b][ul][*]A production record.[/ul][b]Why the others are wrong:[/b][ul][*]An inventory lists assets.[/ul][b]Answer:[/b] A production record"
+},
+{
+"fp": "229fb3c52e1f7231",
+"field": "question_text",
+"set": true,
+"new": "200 ml of water was poured on a soil sample and 25% drained through. Determine the water retained."
+},
+{
+"fp": "229fb3c52e1f7231",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Water retention):[/b] \\(\\text{Retained} = \\text{added} - \\text{drained}\\)[br][b]Given:[/b][ul][*]\\(\\text{added} = 200\\text{ ml}\\)[*]\\(\\text{drained} = 25\\%\\)[/ul][b]Find:[/b] \\(the water retained\\)[br][b]Solution:[/b][br]Find the water that drained:[br]\\(\\frac{25}{100} \\times 200 = 50\\text{ ml}\\)[br]Subtract:[br]\\(200 - 50 = 150\\text{ ml}\\)[br][b]Answer:[/b] 150 ml[br][b]Watch out:[/b] 50 ml is what drained, not what stayed."
+},
+{
+"fp": "14d7672359c153c5",
+"field": "question_text",
+"set": true,
+"new": "Study the table below. What is the useful life Y?[br]Cost price (N) | Useful life (years) | Salvage value (N) | Annual depreciation (N) | Total depreciation (N)[br]20,000 | Y | 5,000 | 1,000 | 15,000[br]60,000 | 10 | 18,000 | 4,200 | Z"
+},
+{
+"fp": "14d7672359c153c5",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Depreciation):[/b] \\(\\text{Life} = \\frac{\\text{total depreciation}}{\\text{annual depreciation}}\\)[br][b]Given:[/b][ul][*]\\(\\text{total} = 15\\,000\\)[*]\\(\\text{annual} = 1\\,000\\)[/ul][b]Find:[/b] \\(the useful life\\)[br][b]Solution:[/b][br]Divide total depreciation by annual depreciation:[br]\\(Y = \\frac{15\\,000}{1\\,000} = 15\\text{ years}\\)[br][b]Answer:[/b] 15 years[br][b]Watch out:[/b] Use total depreciation, not cost price (which gives 20)."
+},
+{
+"fp": "e234d230031138e0",
+"field": "question_text",
+"set": true,
+"new": "Study the table below. What is the total depreciation Z?[br]Cost price (N) | Useful life (years) | Salvage value (N) | Annual depreciation (N) | Total depreciation (N)[br]20,000 | Y | 5,000 | 1,000 | 15,000[br]60,000 | 10 | 18,000 | 4,200 | Z"
+},
+{
+"fp": "e234d230031138e0",
+"field": "option_a",
+"set": true,
+"new": "N42,000"
+},
+{
+"fp": "e234d230031138e0",
+"field": "option_b",
+"set": true,
+"new": "N78,000"
+},
+{
+"fp": "e234d230031138e0",
+"field": "option_c",
+"set": true,
+"new": "N22,200"
+},
+{
+"fp": "e234d230031138e0",
+"field": "option_d",
+"set": true,
+"new": "N55,800"
+},
+{
+"fp": "e234d230031138e0",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Depreciation):[/b] \\(\\text{Total depreciation} = \\text{cost} - \\text{salvage value}\\)[br][b]Given:[/b][ul][*]\\(\\text{cost} = 60\\,000\\)[*]\\(\\text{salvage} = 18\\,000\\)[/ul][b]Find:[/b] \\(the total depreciation\\)[br][b]Solution:[/b][br]Subtract the salvage value from the cost:[br]\\(Z = 60\\,000 - 18\\,000 = 42\\,000\\)[br]Check with the annual figure:[br]\\(4\\,200 \\times 10 = 42\\,000\\)[br][b]Answer:[/b] N42,000[br][b]Watch out:[/b] Adding gives N78,000; value is lost, so subtract."
+},
+{
+"fp": "b2abec05c714e94b",
+"field": "question_text",
+"set": true,
+"new": "If the seed rate for cowpea is 25 kg per hectare, determine the seed needed for a farm 100 m by 500 m."
+},
+{
+"fp": "b2abec05c714e94b",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Seed rate):[/b] \\(\\text{Seed} = \\text{seed rate} \\times \\text{area (ha)}\\)[br][b]Given:[/b][ul][*]\\(\\text{rate} = 25\\text{ kg/ha}\\)[*]\\(\\text{farm} = 100\\text{ m} \\times 500\\text{ m}\\)[/ul][b]Find:[/b] \\(the seed needed\\)[br][b]Solution:[/b][br]Area in m²:[br]\\(100 \\times 500 = 50\\,000\\text{ m}^2\\)[br]Change to hectares:[br]\\(\\frac{50\\,000}{10\\,000} = 5\\text{ ha}\\)[br]Multiply by the seed rate:[br]\\(5 \\times 25 = 125\\text{ kg}\\)[br][b]Answer:[/b] 125 kg[br][b]Watch out:[/b] Change m² to hectares first."
+},
+{
+"fp": "49182fb11075394f",
+"field": "question_text",
+"set": true,
+"new": "On a poultry farm, 2,000 birds lay an average of 1,680 eggs per day. What percentage of the birds did not lay?"
+},
+{
+"fp": "49182fb11075394f",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Laying percentage):[/b] \\(\\%\\text{ not laying} = \\frac{\\text{birds} - \\text{eggs}}{\\text{birds}} \\times 100\\)[br][b]Given:[/b][ul][*]\\(\\text{birds} = 2\\,000\\)[*]\\(\\text{eggs} = 1\\,680\\)[/ul][b]Find:[/b] \\(the non-layers\\)[br][b]Solution:[/b][br]Birds not laying:[br]\\(2\\,000 - 1\\,680 = 320\\)[br]As a percentage:[br]\\(\\frac{320}{2\\,000} \\times 100 = 16\\%\\)[br][b]Answer:[/b] 16%[br][b]Watch out:[/b] 84% is the laying rate; the question asks for those that did not lay."
+},
+{
+"fp": "e6b88b8630b4150b",
+"field": "question_text",
+"set": true,
+"new": "On a poultry farm, 2,000 birds lay an average of 1,680 eggs per day. If a tray holds 30 eggs, how many trays are collected in one week?"
+},
+{
+"fp": "e6b88b8630b4150b",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Egg trays):[/b] \\(\\text{Trays} = \\frac{\\text{eggs per day} \\times 7}{30}\\)[br][b]Given:[/b][ul][*]\\(\\text{eggs} = 1\\,680\\text{/day}\\)[*]\\(\\text{tray} = 30 eggs\\)[/ul][b]Find:[/b] \\(the trays per week\\)[br][b]Solution:[/b][br]Eggs in a week:[br]\\(1\\,680 \\times 7 = 11\\,760\\)[br]Trays:[br]\\(\\frac{11\\,760}{30} = 392\\)[br][b]Answer:[/b] 392[br][b]Watch out:[/b] One day gives 56 trays; multiply by 7 days."
+},
+{
+"fp": "858ecb31d5882349",
+"field": "question_text",
+"set": true,
+"new": "If a sow was served and conceived on May 1, on what date is she expected to farrow? (Take gestation as 115 days.)"
+},
+{
+"fp": "858ecb31d5882349",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Gestation in pigs):[/b] \\(\\text{Farrowing date} = \\text{service date} + 115\\text{ days}\\)[br][b]Given:[/b][ul][*]\\(\\text{service} = \\text{May 1}\\)[*]\\(\\text{gestation} = 115\\text{ days}\\)[/ul][b]Find:[/b] \\(the farrowing date\\)[br][b]Solution:[/b][br]Days left in May after the 1st:[br]\\(31 - 1 = 30\\)[br]Add June and July:[br]\\(30 + 30 + 31 = 91\\)[br]Days still needed:[br]\\(115 - 91 = 24\\)[br]So she farrows on August 24.[br][b]Answer:[/b] August 24[br][b]Watch out:[/b] Pigs carry about 3 months, 3 weeks and 3 days."
+},
+{
+"fp": "4a0fa63cf7320283",
+"field": "question_text",
+"set": true,
+"new": "A farmer produced 25 tonnes of cocoa and sold all of it at N350.00 per kilogram (1 tonne = 1,000 kg). Determine the income."
+},
+{
+"fp": "4a0fa63cf7320283",
+"field": "option_a",
+"set": true,
+"new": "N140,000"
+},
+{
+"fp": "4a0fa63cf7320283",
+"field": "option_b",
+"set": true,
+"new": "N400,000"
+},
+{
+"fp": "4a0fa63cf7320283",
+"field": "option_c",
+"set": true,
+"new": "N5,600,000"
+},
+{
+"fp": "4a0fa63cf7320283",
+"field": "option_d",
+"set": true,
+"new": "N8,750,000"
+},
+{
+"fp": "4a0fa63cf7320283",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Income from sales):[/b] \\(\\text{Income} = \\text{mass (kg)} \\times \\text{price per kg}\\)[br][b]Given:[/b][ul][*]\\(\\text{output} = 25\\text{ t}\\)[*]\\(\\text{price} = N350\\text{/kg}\\)[/ul][b]Find:[/b] \\(the income\\)[br][b]Solution:[/b][br]Change tonnes to kg:[br]\\(25 \\times 1\\,000 = 25\\,000\\text{ kg}\\)[br]Multiply by the price:[br]\\(25\\,000 \\times 350 = 8\\,750\\,000\\)[br][b]Answer:[/b] N8,750,000[br][b]Watch out:[/b] Change tonnes to kg before multiplying."
+},
+{
+"fp": "f45bc4c9418d5514",
+"field": "question_text",
+"set": true,
+"new": "A farmer produced 25 tonnes of cocoa and sold all of it at N350.00 per kilogram (1 tonne = 1,000 kg). If 16 bags make one tonne, calculate the value of one bag."
+},
+{
+"fp": "f45bc4c9418d5514",
+"field": "option_a",
+"set": true,
+"new": "N62.50"
+},
+{
+"fp": "f45bc4c9418d5514",
+"field": "option_b",
+"set": true,
+"new": "N5,600.00"
+},
+{
+"fp": "f45bc4c9418d5514",
+"field": "option_c",
+"set": true,
+"new": "N8,750.00"
+},
+{
+"fp": "f45bc4c9418d5514",
+"field": "option_d",
+"set": true,
+"new": "N21,875.00"
+},
+{
+"fp": "f45bc4c9418d5514",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Value per bag):[/b] \\(\\text{Value} = \\frac{1\\,000}{16} \\times \\text{price per kg}\\)[br][b]Given:[/b][ul][*]\\(\\text{bags} = 16\\text{ per tonne}\\)[*]\\(\\text{price} = N350\\text{/kg}\\)[/ul][b]Find:[/b] \\(the value of a bag\\)[br][b]Solution:[/b][br]Mass of one bag:[br]\\(\\frac{1\\,000}{16} = 62.5\\text{ kg}\\)[br]Multiply by the price:[br]\\(62.5 \\times 350 = 21\\,875\\)[br][b]Answer:[/b] N21,875.00[br][b]Watch out:[/b] 62.5 is the mass of a bag in kg, not its value."
+},
+{
+"fp": "baabafe2df6a1738",
+"field": "question_text",
+"set": true,
+"new": "A farmer collects 100 trays of eggs a day. If a tray sells for N900.00, determine the income from one week of sales."
+},
+{
+"fp": "baabafe2df6a1738",
+"field": "option_a",
+"set": true,
+"new": "N630,000"
+},
+{
+"fp": "baabafe2df6a1738",
+"field": "option_b",
+"set": true,
+"new": "N90,000"
+},
+{
+"fp": "baabafe2df6a1738",
+"field": "option_c",
+"set": true,
+"new": "N63,000"
+},
+{
+"fp": "baabafe2df6a1738",
+"field": "option_d",
+"set": true,
+"new": "N6,300"
+},
+{
+"fp": "baabafe2df6a1738",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Income from sales):[/b] \\(\\text{Income} = \\text{trays} \\times \\text{price} \\times 7\\)[br][b]Given:[/b][ul][*]\\(\\text{trays} = 100\\text{/day}\\)[*]\\(\\text{price} = N900\\)[/ul][b]Find:[/b] \\(the weekly income\\)[br][b]Solution:[/b][br]Income per day:[br]\\(100 \\times 900 = 90\\,000\\)[br]Income per week:[br]\\(90\\,000 \\times 7 = 630\\,000\\)[br][b]Answer:[/b] N630,000[br][b]Watch out:[/b] N90,000 is one day only."
+},
+{
+"fp": "cce9f8d3a018677d",
+"field": "question_text",
+"set": true,
+"new": "To find the organic matter in a soil sample: mass of oven-dried soil before burning = 50 g; after burning = 28 g. Calculate the mass of organic matter."
+},
+{
+"fp": "cce9f8d3a018677d",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Loss on ignition):[/b] \\(\\text{OM} = \\text{before} - \\text{after}\\)[br][b]Given:[/b][ul][*]\\(\\text{before} = 50\\text{ g}\\)[*]\\(\\text{after} = 28\\text{ g}\\)[/ul][b]Find:[/b] \\(the organic matter\\)[br][b]Solution:[/b][br]The loss on burning is organic matter:[br]\\(50 - 28 = 22\\text{ g}\\)[br][b]Answer:[/b] 22g[br][b]Watch out:[/b] 28 g is what is left."
+},
+{
+"fp": "7a419a7c293fc6d1",
+"field": "question_text",
+"set": true,
+"new": "To find the organic matter in a soil sample: mass of oven-dried soil before burning = 50 g; after burning = 28 g. Determine the percentage of organic matter."
+},
+{
+"fp": "7a419a7c293fc6d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Loss on ignition):[/b] \\(\\%\\text{ OM} = \\frac{\\text{loss}}{\\text{dry mass}} \\times 100\\)[br][b]Given:[/b][ul][*]\\(\\text{before} = 50\\text{ g}\\)[*]\\(\\text{after} = 28\\text{ g}\\)[/ul][b]Find:[/b] \\(the percentage\\)[br][b]Solution:[/b][br]Loss:[br]\\(50 - 28 = 22\\text{ g}\\)[br]Percentage:[br]\\(\\frac{22}{50} \\times 100 = 44\\%\\)[br][b]Answer:[/b] 44%[br][b]Watch out:[/b] 22 is grams, not percent."
+},
+{
+"fp": "654e696cdffbaef7",
+"field": "question_text",
+"set": true,
+"new": "Calculate, in hectares, the area of a rectangular farm 50 m by 25 m."
+},
+{
+"fp": "654e696cdffbaef7",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Area in hectares):[/b] \\(\\text{Area (ha)} = \\frac{l \\times b}{10\\,000}\\)[br][b]Given:[/b][ul][*]\\(l = 50\\text{ m}\\)[*]\\(b = 25\\text{ m}\\)[/ul][b]Find:[/b] \\(the area\\)[br][b]Solution:[/b][br]Area in m²:[br]\\(50 \\times 25 = 1\\,250\\text{ m}^2\\)[br]Change to hectares:[br]\\(\\frac{1\\,250}{10\\,000} = 0.125\\text{ ha}\\)[br][b]Answer:[/b] 0.125ha[br][b]Watch out:[/b] 1 ha is 10,000 m², not 1,000."
+},
+{
+"fp": "2af122663be976c4",
+"field": "question_text",
+"set": true,
+"new": "A fresh soil sample weighed 25 kg. When oven-dried it weighed 20 kg. Calculate the percentage moisture content (on the fresh mass)."
+},
+{
+"fp": "2af122663be976c4",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Soil moisture):[/b] \\(\\%\\text{ moisture} = \\frac{\\text{fresh} - \\text{dry}}{\\text{fresh}} \\times 100\\)[br][b]Given:[/b][ul][*]\\(\\text{fresh} = 25\\text{ kg}\\)[*]\\(\\text{dry} = 20\\text{ kg}\\)[/ul][b]Find:[/b] \\(the moisture content\\)[br][b]Solution:[/b][br]Water lost:[br]\\(25 - 20 = 5\\text{ kg}\\)[br]Divide by the fresh mass:[br]\\(\\frac{5}{25} \\times 100 = 20\\%\\)[br][b]Answer:[/b] 20.0%[br][b]Watch out:[/b] 5 kg is the mass of water, not the percentage."
+},
+{
+"fp": "9f38c9ff0e9087cd",
+"field": "question_text",
+"set": true,
+"new": "Feed eaten and weight gained by four animals: P, 50 kg feed and 20 kg gain; Q, 90 kg and 30 kg; R, 100 kg and 25 kg; S, 150 kg and 30 kg. Which animal is the most efficient feed converter?"
+},
+{
+"fp": "9f38c9ff0e9087cd",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Feed conversion efficiency):[/b] \\(\\text{FCE} = \\frac{\\text{weight gain}}{\\text{feed eaten}}\\)[br][b]Given:[/b][ul][*]\\(P = 20/50\\)[*]\\(Q = 30/90\\)[*]\\(R = 25/100\\)[*]\\(S = 30/150\\)[/ul][b]Find:[/b] \\(the best converter\\)[br][b]Solution:[/b][br]Divide gain by feed for each:[br]\\(P = \\frac{20}{50} = 0.40\\)[br]\\(Q = \\frac{30}{90} = 0.33\\)[br]\\(R = \\frac{25}{100} = 0.25\\)[br]\\(S = \\frac{30}{150} = 0.20\\)[br]The highest is P.[br][b]Answer:[/b] P[br][b]Watch out:[/b] The biggest gain is not always the best converter: look at gain per kg of feed."
+},
+{
+"fp": "3cee1c96b0ccd936",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "3cee1c96b0ccd936",
+"field": "question_text",
+"set": true,
+"new": "Feed eaten and weight gained by four animals: P, 50 kg feed and 20 kg gain; Q, 90 kg and 30 kg; R, 100 kg and 25 kg; S, 150 kg and 30 kg. What is the feed conversion efficiency of the animal that gained the least weight?"
+},
+{
+"fp": "3cee1c96b0ccd936",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Feed conversion efficiency):[/b] \\(\\text{FCE} = \\frac{\\text{weight gain}}{\\text{feed eaten}}\\)[br][b]Given:[/b][ul][*]\\(R = 25\\text{ kg gain, }100\\text{ kg feed}\\)[/ul][b]Find:[/b] \\(the FCE of the poorest gainer\\)[br][b]Solution:[/b][br]The smallest gain is R (25 kg).[br]Divide its gain by its feed:[br]\\(\\frac{25}{100} = 0.25\\)[br][b]Answer:[/b] 0.25[br][b]Watch out:[/b] S has the lowest efficiency (0.20), but the question asks for the lowest gain, which is R."
+},
+{
+"fp": "1b599fd89ccdd803",
+"field": "correct_option",
+"old": "D",
+"new": "C"
+},
+{
+"fp": "1b599fd89ccdd803",
+"field": "question_text",
+"set": true,
+"new": "A country's population is: above 60 years, 25%; 15–60 years, 60%; 0–14 years, 15%. The dependency ratio is"
+},
+{
+"fp": "1b599fd89ccdd803",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Dependency ratio):[/b] \\(\\text{Dependency ratio} = \\frac{\\text{under 15} + \\text{over 60}}{15\\text{–}60}\\)[br][b]Given:[/b][ul][*]\\(\\text{dependants} = 25\\% + 15\\%\\)[*]\\(\\text{working age} = 60\\%\\)[/ul][b]Find:[/b] \\(the dependency ratio\\)[br][b]Solution:[/b][br]Add the dependants:[br]\\(25 + 15 = 40\\)[br]Divide by the working-age group:[br]\\(40 : 60\\)[br]Simplify:[br]\\(2 : 3\\)[br][b]Answer:[/b] 2:3[br][b]Watch out:[/b] Dependants are both the young and the old."
+},
+{
+"fp": "3965fb682114b7b6",
+"field": "correct_option",
+"old": "A",
+"new": "B"
+},
+{
+"fp": "3965fb682114b7b6",
+"field": "question_text",
+"set": true,
+"new": "Use the market demand schedule for commodity X below. If the price falls from N40.00 to N30.00, what is the price elasticity of demand?[br]Price (N) | Quantity (million units)[br]60 | 100[br]50 | 140[br]40 | 220[br]30 | 260[br]20 | 300[br]10 | 340"
+},
+{
+"fp": "3965fb682114b7b6",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Price elasticity of demand):[/b] \\(E_d = \\frac{\\%\\Delta Q}{\\%\\Delta P}\\)[br][b]Given:[/b][ul][*]\\(P_1, Q_1 = 40,\\ 220\\)[*]\\(P_2, Q_2 = 30,\\ 260\\)[/ul][b]Find:[/b] \\(the price elasticity\\)[br][b]Solution:[/b][br]Change in quantity:[br]\\(\\frac{260 - 220}{220} \\times 100 = 18.18\\%\\)[br]Change in price:[br]\\(\\frac{40 - 30}{40} \\times 100 = 25\\%\\)[br]Divide:[br]\\(E_d = \\frac{18.18}{25} = 0.73\\)[br][b]Answer:[/b] 0.73[br][b]Watch out:[/b] Divide by the starting values, 220 and 40."
+},
+{
+"fp": "47342b65abbf11dc",
+"field": "question_text",
+"set": true,
+"new": "Use the demand schedule for commodity X below. When the price falls from N40.00 to N30.00, the seller's revenue will[br]Price (N) | Quantity (million units)[br]60 | 100[br]50 | 140[br]40 | 220[br]30 | 260[br]20 | 300[br]10 | 340"
+},
+{
+"fp": "47342b65abbf11dc",
+"field": "option_a",
+"set": true,
+"new": "increase"
+},
+{
+"fp": "47342b65abbf11dc",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Total revenue):[/b] \\(TR = P \\times Q\\)[br][b]Given:[/b][ul][*]\\(\\text{before} = 40 \\times 220\\)[*]\\(\\text{after} = 30 \\times 260\\)[/ul][b]Find:[/b] \\(the change in revenue\\)[br][b]Solution:[/b][br]Revenue at N40:[br]\\(40 \\times 220 = 8\\,800\\)[br]Revenue at N30:[br]\\(30 \\times 260 = 7\\,800\\)[br]Revenue falls by N1,000 million.[br][b]Answer:[/b] fall[br][b]Watch out:[/b] Demand here is inelastic (0.73), so a price cut lowers revenue."
+},
+{
+"fp": "a6028c2b42c835d7",
+"field": "correct_option",
+"old": "C",
+"new": "D"
+},
+{
+"fp": "a6028c2b42c835d7",
+"field": "question_text",
+"set": true,
+"new": "Find the total credit the banking system can create from a primary deposit of N100.00 when the cash ratio is 20%."
+},
+{
+"fp": "a6028c2b42c835d7",
+"field": "option_a",
+"set": true,
+"new": "N700.00"
+},
+{
+"fp": "a6028c2b42c835d7",
+"field": "option_b",
+"set": true,
+"new": "N600.00"
+},
+{
+"fp": "a6028c2b42c835d7",
+"field": "option_c",
+"set": true,
+"new": "N500.00"
+},
+{
+"fp": "a6028c2b42c835d7",
+"field": "option_d",
+"set": true,
+"new": "N400.00"
+},
+{
+"fp": "a6028c2b42c835d7",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Credit creation):[/b] \\(\\text{Credit} = \\frac{\\text{primary deposit}}{r} - \\text{primary deposit}\\)[br][b]Given:[/b][ul][*]\\(\\text{deposit} = N100\\)[*]\\(r = 0.2\\)[/ul][b]Find:[/b] \\(the credit created\\)[br][b]Solution:[/b][br]Find the total deposits:[br]\\(\\frac{100}{0.2} = 500\\)[br]Take away the primary deposit:[br]\\(500 - 100 = 400\\)[br][b]Answer:[/b] N400.00[br][b]Watch out:[/b] N500 is total deposits; the new credit is N400."
+},
+{
+"fp": "ba505f78c5d03122",
+"field": "question_text",
+"set": true,
+"new": "The population of a local government area was 480,000 in December 1980, of which 60% were female. If there were no births in the year and 5% of the males died, what was the population in December 1981?"
+},
+{
+"fp": "ba505f78c5d03122",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Population change):[/b] \\(\\text{New population} = \\text{old} - \\text{deaths}\\)[br][b]Given:[/b][ul][*]\\(\\text{population} = 480\\,000\\)[*]\\(\\text{males} = 40\\%\\)[/ul][b]Find:[/b] \\(the new population\\)[br][b]Solution:[/b][br]Males:[br]\\(40\\% \\times 480\\,000 = 192\\,000\\)[br]Deaths:[br]\\(5\\% \\times 192\\,000 = 9\\,600\\)[br]New population:[br]\\(480\\,000 - 9\\,600 = 470\\,400\\)[br][b]Answer:[/b] 470 400[br][b]Watch out:[/b] 5% is of the males only, not of everyone."
+},
+{
+"fp": "852040e830a424ba",
+"field": "question_text",
+"set": true,
+"new": "The elasticity of demand for a firm's product is 2. If it cuts its price by 20%, by how much will the quantity sold rise?"
+},
+{
+"fp": "852040e830a424ba",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Price elasticity):[/b] \\(E_d = \\frac{\\%\\Delta Q}{\\%\\Delta P}\\)[br][b]Given:[/b][ul][*]\\(E_d = 2\\)[*]\\(\\%\\Delta P = 20\\%\\)[/ul][b]Find:[/b] \\(the change in quantity\\)[br][b]Solution:[/b][br]Rearrange the formula:[br]\\(\\%\\Delta Q = E_d \\times \\%\\Delta P\\)[br]\\(\\%\\Delta Q = 2 \\times 20 = 40\\%\\)[br][b]Answer:[/b] 40 per cent[br][b]Watch out:[/b] Multiply, do not divide: 20 ÷ 2 = 10% is wrong."
+},
+{
+"fp": "4466c62d02da290d",
+"field": "question_text",
+"set": true,
+"new": "If a country's national income rose from N1,000 billion to N1,100 billion over 2 years, what was the average annual growth rate?"
+},
+{
+"fp": "4466c62d02da290d",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Growth rate):[/b] \\(\\text{Average rate} = \\frac{\\%\\text{ growth}}{\\text{years}}\\)[br][b]Given:[/b][ul][*]\\(\\text{start} = 1\\,000\\)[*]\\(\\text{end} = 1\\,100\\)[*]\\(\\text{years} = 2\\)[/ul][b]Find:[/b] \\(the average growth rate\\)[br][b]Solution:[/b][br]Total growth:[br]\\(\\frac{1\\,100 - 1\\,000}{1\\,000} \\times 100 = 10\\%\\)[br]Share over 2 years:[br]\\(\\frac{10}{2} = 5\\%\\)[br][b]Answer:[/b] 5%[br][b]Watch out:[/b] 10% is for both years together."
+},
+{
+"fp": "4d4a5e34edb01ba3",
+"field": "question_text",
+"set": true,
+"new": "When commodity X sold for N25, 50 units of Y were bought. When X rose to N50, demand for Y fell to 20 units. Determine the cross elasticity of demand."
+},
+{
+"fp": "4d4a5e34edb01ba3",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Cross elasticity):[/b] \\(E_{xy} = \\frac{\\%\\Delta Q_y}{\\%\\Delta P_x}\\)[br][b]Given:[/b][ul][*]\\(Q_y = 50 \\rightarrow 20\\)[*]\\(P_x = 25 \\rightarrow 50\\)[/ul][b]Find:[/b] \\(the cross elasticity\\)[br][b]Solution:[/b][br]Change in quantity of Y:[br]\\(\\frac{20 - 50}{50} \\times 100 = -60\\%\\)[br]Change in price of X:[br]\\(\\frac{50 - 25}{25} \\times 100 = 100\\%\\)[br]Divide:[br]\\(E_{xy} = \\frac{-60}{100} = -0.6\\)[br][b]Answer:[/b] -0.6[br][b]Watch out:[/b] Keep the minus sign: X and Y are complements."
+},
+{
+"fp": "97d771c541ec11f5",
+"field": "question_text",
+"set": true,
+"new": "The price of a good rises from N5 to N8 and quantity demanded falls from 200 to 190 units. Over this range, demand is"
+},
+{
+"fp": "97d771c541ec11f5",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Price elasticity):[/b] \\(E_d = \\frac{\\%\\Delta Q}{\\%\\Delta P}\\)[br][b]Given:[/b][ul][*]\\(P = 5 \\rightarrow 8\\)[*]\\(Q = 200 \\rightarrow 190\\)[/ul][b]Find:[/b] \\(the elasticity\\)[br][b]Solution:[/b][br]Change in quantity:[br]\\(\\frac{10}{200} \\times 100 = 5\\%\\)[br]Change in price:[br]\\(\\frac{3}{5} \\times 100 = 60\\%\\)[br]Divide:[br]\\(E_d = \\frac{5}{60} \\approx 0.08\\)[br][b]Answer:[/b] fairly inelastic[br][b]Watch out:[/b] Between 0 and 1 is fairly inelastic; exactly 0 is perfectly inelastic."
+},
+{
+"fp": "cc5d007b4fd24010",
+"field": "question_text",
+"set": true,
+"new": "Given \\(Q_d = 40 - 2P\\) and \\(Q_s = 6P + 24\\), calculate the equilibrium quantity."
+},
+{
+"fp": "cc5d007b4fd24010",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Market equilibrium):[/b] \\(Q_d = Q_s\\)[br][b]Given:[/b][ul][*]\\(Q_d = 40 - 2P\\)[*]\\(Q_s = 6P + 24\\)[/ul][b]Find:[/b] \\(the equilibrium quantity\\)[br][b]Solution:[/b][br]Set demand equal to supply:[br]\\(40 - 2P = 6P + 24\\)[br]Solve for P:[br]\\(16 = 8P\\)[br]\\(P = 2\\)[br]Put P back:[br]\\(Q = 40 - 2(2) = 36\\)[br][b]Answer:[/b] 36[br][b]Watch out:[/b] P = 2 is the price; the question asks for quantity."
+},
+{
+"fp": "d6aa743bd734c4da",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "d6aa743bd734c4da",
+"field": "question_text",
+"set": true,
+"new": "Capital consumption allowance = N20,000; GDP = N60,000; factor payments to foreigners = N10,000; factor income from abroad = N15,000. Calculate the GNP."
+},
+{
+"fp": "d6aa743bd734c4da",
+"field": "option_d",
+"set": true,
+"new": "N65,000"
+},
+{
+"fp": "d6aa743bd734c4da",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Gross national product):[/b] \\(GNP = GDP + \\text{income from abroad} - \\text{payments abroad}\\)[br][b]Given:[/b][ul][*]\\(GDP = 60\\,000\\)[*]\\(\\text{in} = 15\\,000\\)[*]\\(\\text{out} = 10\\,000\\)[/ul][b]Find:[/b] \\(the GNP\\)[br][b]Solution:[/b][br]Add income from abroad and take away payments abroad:[br]\\(60\\,000 + 15\\,000 - 10\\,000 = 65\\,000\\)[br][b]Answer:[/b] N65,000[br][b]Watch out:[/b] Depreciation is taken off for NNP, not GNP."
+},
+{
+"fp": "bd2aaccc83b50933",
+"field": "question_text",
+"set": true,
+"new": "From the table, calculate the median.[br]X | 8 | 10 | 12 | 16 | 18 | 20 | 24[br]F | 2 | 1 | 4 | 3 | 3 | 1 | 6"
+},
+{
+"fp": "bd2aaccc83b50933",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Median):[/b] \\(\\text{Median} = \\text{middle value}\\)[br][b]Given:[/b][ul][*]\\(n = 20\\)[/ul][b]Find:[/b] \\(the median\\)[br][b]Solution:[/b][br]Total frequency:[br]\\(2 + 1 + 4 + 3 + 3 + 1 + 6 = 20\\)[br]The median lies between the 10th and 11th values.[br]Cumulative frequencies:[br]\\(2,\\ 3,\\ 7,\\ 10,\\ 13,\\ 14,\\ 20\\)[br]10th value is 16; 11th is 18:[br]\\(\\frac{16 + 18}{2} = 17\\)[br][b]Answer:[/b] 17.0[br][b]Watch out:[/b] With an even count, average the two middle values."
+},
+{
+"fp": "5571fec96d9bb8f3",
+"field": "question_text",
+"set": true,
+"new": "The hourly wages of five port workers are N2.52, N3.28, N3.96, N9.20 and N3.75. The median wage is"
+},
+{
+"fp": "5571fec96d9bb8f3",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Median):[/b] \\(\\text{Median} = \\text{middle value}\\)[br][b]Given:[/b][ul][*]\\(n = 5\\)[/ul][b]Find:[/b] \\(the median\\)[br][b]Solution:[/b][br]Arrange in order:[br]\\(2.52,\\ 3.28,\\ 3.75,\\ 3.96,\\ 9.20\\)[br]The middle (3rd) value:[br]\\(3.75\\)[br][b]Answer:[/b] N3.75[br][b]Watch out:[/b] Sort first; do not take the middle of the list as given."
+},
+{
+"fp": "7d2449399548167f",
+"field": "question_text",
+"set": true,
+"new": "Depreciation = USD 40,000; GDP = USD 100,000; factor payments to foreigners = USD 20,000; factor receipts from abroad = USD 25,000. The national income is"
+},
+{
+"fp": "7d2449399548167f",
+"field": "option_a",
+"set": true,
+"new": "USD 45,000"
+},
+{
+"fp": "7d2449399548167f",
+"field": "option_b",
+"set": true,
+"new": "USD 60,000"
+},
+{
+"fp": "7d2449399548167f",
+"field": "option_c",
+"set": true,
+"new": "USD 65,000"
+},
+{
+"fp": "7d2449399548167f",
+"field": "option_d",
+"set": true,
+"new": "USD 195,000"
+},
+{
+"fp": "7d2449399548167f",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (National income):[/b] \\(NI = GDP + \\text{receipts} - \\text{payments} - \\text{depreciation}\\)[br][b]Given:[/b][ul][*]\\(GDP = 100\\,000\\)[*]\\(\\text{dep.} = 40\\,000\\)[/ul][b]Find:[/b] \\(the national income\\)[br][b]Solution:[/b][br]GNP:[br]\\(100\\,000 + 25\\,000 - 20\\,000 = 105\\,000\\)[br]Take off depreciation:[br]\\(105\\,000 - 40\\,000 = 65\\,000\\)[br][b]Answer:[/b] USD 65,000[br][b]Watch out:[/b] Remember to take off depreciation."
+},
+{
+"fp": "cb5ea9a66cd8bedb",
+"field": "question_text",
+"set": true,
+"new": "When the price rises from USD 10 to USD 15, quantity supplied rises from 10 to 15 units. The price elasticity of supply is"
+},
+{
+"fp": "cb5ea9a66cd8bedb",
+"field": "option_a",
+"set": true,
+"new": "0"
+},
+{
+"fp": "cb5ea9a66cd8bedb",
+"field": "option_b",
+"set": true,
+"new": "0.5"
+},
+{
+"fp": "cb5ea9a66cd8bedb",
+"field": "option_c",
+"set": true,
+"new": "1"
+},
+{
+"fp": "cb5ea9a66cd8bedb",
+"field": "option_d",
+"set": true,
+"new": "5"
+},
+{
+"fp": "cb5ea9a66cd8bedb",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Elasticity of supply):[/b] \\(E_s = \\frac{\\%\\Delta Q}{\\%\\Delta P}\\)[br][b]Given:[/b][ul][*]\\(P = 10 \\rightarrow 15\\)[*]\\(Q = 10 \\rightarrow 15\\)[/ul][b]Find:[/b] \\(the elasticity\\)[br][b]Solution:[/b][br]Change in quantity:[br]\\(\\frac{5}{10} \\times 100 = 50\\%\\)[br]Change in price:[br]\\(\\frac{5}{10} \\times 100 = 50\\%\\)[br]Divide:[br]\\(E_s = \\frac{50}{50} = 1\\)[br][b]Answer:[/b] 1[br][b]Watch out:[/b] Equal percentages give unit elasticity."
+},
+{
+"fp": "d166e7f258246f19",
+"field": "question_text",
+"set": true,
+"new": "The wages of some workers in dollars are 40, 30, 70, 20, 60, 10, 10, 80, 30 and 10. What is the mean wage?"
+},
+{
+"fp": "d166e7f258246f19",
+"field": "option_a",
+"set": true,
+"new": "USD 35"
+},
+{
+"fp": "d166e7f258246f19",
+"field": "option_b",
+"set": true,
+"new": "USD 36"
+},
+{
+"fp": "d166e7f258246f19",
+"field": "option_c",
+"set": true,
+"new": "USD 37"
+},
+{
+"fp": "d166e7f258246f19",
+"field": "option_d",
+"set": true,
+"new": "USD 38"
+},
+{
+"fp": "d166e7f258246f19",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Mean):[/b] \\(\\bar{x} = \\frac{\\sum x}{n}\\)[br][b]Given:[/b][ul][*]\\(n = 10\\)[/ul][b]Find:[/b] \\(the mean\\)[br][b]Solution:[/b][br]Add them:[br]\\(40 + 30 + 70 + 20 + 60 + 10 + 10 + 80 + 30 + 10 = 360\\)[br]Divide by 10:[br]\\(\\frac{360}{10} = 36\\)[br][b]Answer:[/b] USD 36[br][b]Watch out:[/b] There are 10 values."
+},
+{
+"fp": "98f57647e1858399",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "2188e5e71a8e6eb7",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "48d186f4548c78a5",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "1354c2a80d6be734",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "d720cbafd184da37",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "2a257997999aa42d",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "ef8ecc7d9c6dd2a8",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "0e8d3d04270e6270",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "0ad199cc114e4ac9",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "897c1fc952d4e7a8",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "480ae3f7838a794e",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "7a258ea2690c15cb",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "db011c46dfb911f0",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "e14ef8888ece69bc",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "aec058d11d300f3f",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "c9ab2983397a0146",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "51470e92da9ce488",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "8e7c4e9a76d04888",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "4c5c9cf43b43178c",
+"field": "picture",
+"new": "needed"
 }
 ]
