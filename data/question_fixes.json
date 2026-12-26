@@ -158821,7 +158821,7 @@
 "fp": "d6c1b4def95a49e8",
 "field": "explanation",
 "set": true,
-"new": "[b]Formula (Average clause):[/b] \\(\\text{Claim} = \\frac{\\text{sum insured}}{\\text{value}} \\times \\text{loss}\\)[br][b]Find:[/b] \\(Average clause\\)[br][b]Solution:[/b][br]Goods worth N200,000 were insured for half: N100,000.[br]\\(\\text{Claim} = \\frac{100\\,000}{200\\,000} \\times 80\\,000\\)[br]\\(= 0.5 \\times 80\\,000 = 40\\,000\\)[br][b]Answer:[/b] N40,000",
+"new": "[b]Formula (Average clause):[/b] \\(\\text{Claim} = \\frac{\\text{sum insured}}{\\text{value}} \\times \\text{loss}\\)[br][b]Find:[/b] \\(\\text{Average clause}\\)[br][b]Solution:[/b][br]Goods worth N200,000 were insured for half: N100,000.[br]\\(\\text{Claim} = \\frac{100\\,000}{200\\,000} \\times 80\\,000\\)[br]\\(= 0.5 \\times 80\\,000 = 40\\,000\\)[br][b]Answer:[/b] N40,000",
 "ofp": "cb1fb57d1d7980bb"
 },
 {
@@ -158835,7 +158835,7 @@
 "fp": "6fc2194daa3b74ab",
 "field": "explanation",
 "set": true,
-"new": "[b]Formula (Net cost of each quote):[/b] \\(\\text{Net} = \\text{price} \\times (1-\\text{trade}) \\times (1-\\text{cash})\\)[br][b]Find:[/b] \\(Net cost of each quote\\)[br][b]Solution:[/b][br]Ade:[br]\\(100 \\times 0.80 \\times 0.80 = 64\\)[br]Benson:[br]\\(100 \\times 0.70 \\times 0.90 = 63\\)[br]Benson's price is lower by N1.[br][b]Answer:[/b] the material should be supplied by Benson",
+"new": "[b]Formula (Net cost of each quote):[/b] \\(\\text{Net} = \\text{price} \\times (1-\\text{trade}) \\times (1-\\text{cash})\\)[br][b]Find:[/b] \\(\\text{Net cost of each quote}\\)[br][b]Solution:[/b][br]Ade:[br]\\(100 \\times 0.80 \\times 0.80 = 64\\)[br]Benson:[br]\\(100 \\times 0.70 \\times 0.90 = 63\\)[br]Benson's price is lower by N1.[br][b]Answer:[/b] the material should be supplied by Benson",
 "ofp": "30a38ac5e117e30c"
 },
 {
@@ -158849,7 +158849,7 @@
 "fp": "43fa135df5b2fa26",
 "field": "explanation",
 "set": true,
-"new": "[b]Formula (Amount paid):[/b] \\(\\text{Paid} = \\text{gross} - \\text{trade discount} - \\text{cash discount}\\)[br][b]Find:[/b] \\(Amount paid\\)[br][b]Solution:[/b][br]\\(\\text{Gross} = 200 \\times 1000 + 50 \\times 4500 = 425\\,000\\)[br]\\(\\text{Trade discount} = 10\\% \\times 425\\,000 = 42\\,500\\)[br]\\(425\\,000 - 42\\,500 = 382\\,500\\)[br]\\(\\text{Cash discount} = 5\\% \\times 382\\,500 = 19\\,125\\)[br]\\(382\\,500 - 19\\,125 = 363\\,375\\)[br][b]Answer:[/b] N363,375",
+"new": "[b]Formula (Amount paid):[/b] \\(\\text{Paid} = \\text{gross} - \\text{trade discount} - \\text{cash discount}\\)[br][b]Find:[/b] \\(\\text{Amount paid}\\)[br][b]Solution:[/b][br]\\(\\text{Gross} = 200 \\times 1000 + 50 \\times 4500 = 425\\,000\\)[br]\\(\\text{Trade discount} = 10\\% \\times 425\\,000 = 42\\,500\\)[br]\\(425\\,000 - 42\\,500 = 382\\,500\\)[br]\\(\\text{Cash discount} = 5\\% \\times 382\\,500 = 19\\,125\\)[br]\\(382\\,500 - 19\\,125 = 363\\,375\\)[br][b]Answer:[/b] N363,375",
 "ofp": "1d408511be57eb5c"
 },
 {
@@ -158877,21 +158877,21 @@
 "fp": "aa529c92b891c4ae",
 "field": "explanation",
 "set": true,
-"new": "[b]Formula (Trade discount):[/b] \\(\\text{Trade discount} = 10\\% \\times \\text{gross}\\)[br][b]Find:[/b] \\(Trade discount\\)[br][b]Solution:[/b][br]\\(\\text{Gross} = 200 \\times 1000 + 50 \\times 4500 = 425\\,000\\)[br]\\(10\\% \\times 425\\,000 = 42\\,500\\)[br][b]Answer:[/b] N42,500",
+"new": "[b]Formula (Trade discount):[/b] \\(\\text{Trade discount} = 10\\% \\times \\text{gross}\\)[br][b]Find:[/b] \\(\\text{Trade discount}\\)[br][b]Solution:[/b][br]\\(\\text{Gross} = 200 \\times 1000 + 50 \\times 4500 = 425\\,000\\)[br]\\(10\\% \\times 425\\,000 = 42\\,500\\)[br][b]Answer:[/b] N42,500",
 "ofp": "9527ef126284c070"
 },
 {
 "fp": "d00ae0b6797f13c9",
 "field": "explanation",
 "set": true,
-"new": "[b]Formula (Cost of goods sold):[/b] \\(\\text{COGS} = \\text{opening stock} + \\text{purchases} + \\text{carriage inwards} - \\text{closing stock}\\)[br][b]Find:[/b] \\(Cost of goods sold\\)[br][b]Solution:[/b][br]\\(= 10\\,000 + 20\\,000 + 5\\,000 - 5\\,000\\)[br]\\(= 30\\,000\\)[br]Carriage outwards is a selling expense, so it is left out.[br][b]Answer:[/b] N30,000",
+"new": "[b]Formula (Cost of goods sold):[/b] \\(\\text{COGS} = \\text{opening stock} + \\text{purchases} + \\text{carriage inwards} - \\text{closing stock}\\)[br][b]Find:[/b] \\(\\text{Cost of goods sold}\\)[br][b]Solution:[/b][br]\\(= 10\\,000 + 20\\,000 + 5\\,000 - 5\\,000\\)[br]\\(= 30\\,000\\)[br]Carriage outwards is a selling expense, so it is left out.[br][b]Answer:[/b] N30,000",
 "ofp": "fbdb7839b3bc8d7d"
 },
 {
 "fp": "69f91874530d39a4",
 "field": "explanation",
 "set": true,
-"new": "[b]Formula (Credit sales):[/b] \\(\\text{Sales} = \\text{collections} + \\text{closing debtors} - \\text{opening debtors}\\)[br][b]Find:[/b] \\(Credit sales\\)[br][b]Solution:[/b][br]\\(= 36\\,000 + 15\\,000 - 8\\,000\\)[br]\\(= 43\\,000\\)[br][b]Answer:[/b] N43,000",
+"new": "[b]Formula (Credit sales):[/b] \\(\\text{Sales} = \\text{collections} + \\text{closing debtors} - \\text{opening debtors}\\)[br][b]Find:[/b] \\(\\text{Credit sales}\\)[br][b]Solution:[/b][br]\\(= 36\\,000 + 15\\,000 - 8\\,000\\)[br]\\(= 43\\,000\\)[br][b]Answer:[/b] N43,000",
 "ofp": "6f29b278b1a7d386"
 },
 {
@@ -158905,14 +158905,14 @@
 "fp": "4959295bba1ad0d3",
 "field": "explanation",
 "set": true,
-"new": "[b]Formula (Wamo's equity):[/b] \\(\\text{Equity} = \\tfrac15 \\times \\text{new total capital}\\)[br][b]Find:[/b] \\(Wamo's equity\\)[br][b]Solution:[/b][br]\\(\\text{Old capital} = 40\\,000 + 50\\,000 + 70\\,000 = 160\\,000\\)[br]\\(\\text{New total} = 160\\,000 + 50\\,000 = 210\\,000\\)[br]\\(\\tfrac15 \\times 210\\,000 = 42\\,000\\)[br][b]Answer:[/b] N42,000",
+"new": "[b]Formula (Wamo's equity):[/b] \\(\\text{Equity} = \\tfrac15 \\times \\text{new total capital}\\)[br][b]Find:[/b] \\(\\text{Wamo's equity}\\)[br][b]Solution:[/b][br]\\(\\text{Old capital} = 40\\,000 + 50\\,000 + 70\\,000 = 160\\,000\\)[br]\\(\\text{New total} = 160\\,000 + 50\\,000 = 210\\,000\\)[br]\\(\\tfrac15 \\times 210\\,000 = 42\\,000\\)[br][b]Answer:[/b] N42,000",
 "ofp": "6bd71f42bce122f6"
 },
 {
 "fp": "58dbc98decfea8ec",
 "field": "explanation",
 "set": true,
-"new": "[b]Formula (Nominal value per share):[/b] \\(\\text{Nominal value} = \\frac{\\text{authorised capital}}{\\text{number of shares}}\\)[br][b]Find:[/b] \\(Nominal value per share\\)[br][b]Solution:[/b][br]\\(= \\frac{50\\,000\\,000}{100\\,000\\,000}\\)[br]\\(= 0.50\\)[br][b]Answer:[/b] N0.50",
+"new": "[b]Formula (Nominal value per share):[/b] \\(\\text{Nominal value} = \\frac{\\text{authorised capital}}{\\text{number of shares}}\\)[br][b]Find:[/b] \\(\\text{Nominal value per share}\\)[br][b]Solution:[/b][br]\\(= \\frac{50\\,000\\,000}{100\\,000\\,000}\\)[br]\\(= 0.50\\)[br][b]Answer:[/b] N0.50",
 "ofp": "c19251ff0fb16425"
 },
 {
@@ -158947,7 +158947,7 @@
 "fp": "3957e6afba2ca453",
 "field": "explanation",
 "set": true,
-"new": "[b]Formula (Issued share capital):[/b] \\(\\text{Issued capital} = \\text{shares issued} \\times \\text{nominal value}\\)[br][b]Find:[/b] \\(Issued share capital\\)[br][b]Solution:[/b][br]Nominal value = N50m ÷ 100m shares = N0.50.[br]\\(80\\,000\\,000 \\times 0.50 = 40\\,000\\,000\\)[br][b]Answer:[/b] N40 million",
+"new": "[b]Formula (Issued share capital):[/b] \\(\\text{Issued capital} = \\text{shares issued} \\times \\text{nominal value}\\)[br][b]Find:[/b] \\(\\text{Issued share capital}\\)[br][b]Solution:[/b][br]Nominal value = N50m ÷ 100m shares = N0.50.[br]\\(80\\,000\\,000 \\times 0.50 = 40\\,000\\,000\\)[br][b]Answer:[/b] N40 million",
 "ofp": "5c15205a2a79f51f"
 },
 {
@@ -158961,7 +158961,7 @@
 "fp": "9dbe5e20fb8851b3",
 "field": "explanation",
 "set": true,
-"new": "[b]Formula (Capital):[/b] \\(\\text{Capital} = \\text{assets} - \\text{liabilities}\\)[br][b]Find:[/b] \\(Capital\\)[br][b]Solution:[/b][br]\\(\\text{Assets} = 3600 + 5000 + 1650 + 4800 + 250 + 6910 = 22\\,210\\)[br]\\(\\text{Liabilities} = 1000 + 2560 = 3560\\)[br]\\(22\\,210 - 3560 = 18\\,650\\)[br][b]Answer:[/b] N18,650",
+"new": "[b]Formula (Capital):[/b] \\(\\text{Capital} = \\text{assets} - \\text{liabilities}\\)[br][b]Find:[/b] \\(\\text{Capital}\\)[br][b]Solution:[/b][br]\\(\\text{Assets} = 3600 + 5000 + 1650 + 4800 + 250 + 6910 = 22\\,210\\)[br]\\(\\text{Liabilities} = 1000 + 2560 = 3560\\)[br]\\(22\\,210 - 3560 = 18\\,650\\)[br][b]Answer:[/b] N18,650",
 "ofp": "5d4ec91badb0ad86"
 },
 {
@@ -158996,7 +158996,7 @@
 "fp": "1381b468cc6d0105",
 "field": "explanation",
 "set": true,
-"new": "[b]Formula (Working capital):[/b] \\(\\text{Working capital} = \\text{current assets} - \\text{current liabilities}\\)[br][b]Find:[/b] \\(Working capital\\)[br][b]Solution:[/b][br]\\(\\text{Current assets} = 10\\,000 + 5\\,000 + 10\\,000 = 25\\,000\\)[br](debtors, cash and closing stock)[br]\\(\\text{Current liabilities} = 8\\,000 + 12\\,000 = 20\\,000\\)[br](creditors and overdraft)[br]\\(25\\,000 - 20\\,000 = 5\\,000\\)[br][b]Answer:[/b] N5,000",
+"new": "[b]Formula (Working capital):[/b] \\(\\text{Working capital} = \\text{current assets} - \\text{current liabilities}\\)[br][b]Find:[/b] \\(\\text{Working capital}\\)[br][b]Solution:[/b][br]\\(\\text{Current assets} = 10\\,000 + 5\\,000 + 10\\,000 = 25\\,000\\)[br](debtors, cash and closing stock)[br]\\(\\text{Current liabilities} = 8\\,000 + 12\\,000 = 20\\,000\\)[br](creditors and overdraft)[br]\\(25\\,000 - 20\\,000 = 5\\,000\\)[br][b]Answer:[/b] N5,000",
 "ofp": "ee361657207cfc6d"
 }
 ]
