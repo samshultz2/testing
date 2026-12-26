@@ -80,9 +80,11 @@ def test_fix_file_is_valid():
             assert new.count('\\(') == new.count('\\)') and new.count('\\[') == new.count('\\]'), fx['fp']
             assert '$' not in new, fx['fp']
             continue
+        if fx['field'] == fq.ANSWER:      # old '' gives a key to a question that has none
+            assert fx['old'] in ('', 'A', 'B', 'C', 'D', 'E') and fx['new'] in 'ABCDE' and fx['new']
+            assert fx['old'] != fx['new']
+            continue
         assert fx['old'] and fx['old'] != fx['new']
-        if fx['field'] == fq.ANSWER:
-            assert fx['old'] in 'ABCDE' and fx['new'] in 'ABCDE'
 
 
 @pytest.fixture
