@@ -199,4 +199,14 @@ def test_export_questions_with_no_explanation(app):
         assert total == 3 and 'UQ ai' in {r['q'] for r in rows}
         rows, total = uq.export(s.name, size=1, part=2)
         assert total == 2 and [r['q'] for r in rows] == ['UQ theory']
-        MockJAMBQuestion.query.filter_by(subject_id=s.id).delete(); db.session.delete(s); db.session.commit()
+        s2 = Subject(name='Geography ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s2); db.session.flush()
+        db.session.add(MockJAMBQuestion(subject_id=s2.id, question_text='UQ geo', option_a='a', correct_option='A', marks=1))
+        db.session.commit()
+        rows, total = uq.export('%s, %s' % (s.name, s2.name))
+        assert total == 3 and {r['subject'] for r in rows} == {s.name, s2.name}
+        rows, total = uq.export(None)
+        assert {'UQ none', 'UQ theory', 'UQ geo'} <= {r['q'] for r in rows} or total > len(rows)
+        for x in (s, s2):
+            MockJAMBQuestion.query.filter_by(subject_id=x.id).delete(); db.session.delete(x)
+        db.session.commit()

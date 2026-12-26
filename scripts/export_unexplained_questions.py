@@ -12,6 +12,8 @@ topic and passage. No student data. Questions with a picture are left out
     python scripts/export_unexplained_questions.py --subject chemistry      # the first 300 of chemistry
     python scripts/export_unexplained_questions.py --subject chemistry --part 2
     python scripts/export_unexplained_questions.py --subject chemistry --include-ai   # AI-written ones too
+    python scripts/export_unexplained_questions.py --subject "physics, government, economics"   # several at once
+    python scripts/export_unexplained_questions.py --all                    # every subject in one file
 
 The file is written to static/uq-<random>.json.gz so it can be downloaded
 from the site; delete it once it has been downloaded.
@@ -42,7 +44,7 @@ def _no_picture(Q):
 def wanted(subject_ids, include_ai=False, pictures=False):
     """Bank questions of the subject with no explanation (objective) or no
     model answer (theory); with ``include_ai`` also those whose explanation or
-    model answer the AI wrote. Oldest first, so the parts stay stable."""
+    model answer the AI wrote. By subject, oldest first, so the parts stay stable."""
     from models import MockJAMBQuestion as Q
     theory = Q.question_type == 'theory'
     no_why = _empty(Q.explanation) | (Q.explanation_source == 'ai') if include_ai else _empty(Q.explanation)
@@ -52,7 +54,7 @@ def wanted(subject_ids, include_ai=False, pictures=False):
                        (theory & no_model) | (~theory & no_why))
     if not pictures:
         q = q.filter(_no_picture(Q))
-    return q.order_by(Q.id)
+    return q.order_by(Q.subject_id, Q.id)
 
 
 def counts(subject_id):
@@ -79,10 +81,22 @@ def _subjects(name):
 
 
 def export(subject, part=1, include_ai=False, pictures=False, size=PART_SIZE):
-    """(rows of this part, how many there are in all)."""
-    subs = {s.id: s.name for s in _subjects(subject)}
+    """(rows of this part, how many there are in all). ``subject``: one name,
+    several separated by commas, or None for every subject."""
+    from models import Subject
+    if subject is None:
+        found = Subject.query.all()
+    else:
+        found, seen = [], set()
+        for name in (n.strip() for n in subject.split(',')):
+            for s in _subjects(name) if name else []:
+                if s.id not in seen:
+                    seen.add(s.id)
+                    found.append(s)
+    subs = {s.id: s.name for s in found}
     q = wanted(list(subs), include_ai=include_ai, pictures=pictures)
-    rows = [dict(_row(x), subject=subs[x.subject_id]) for x in q.offset((part - 1) * size).limit(size).all()]
+    rows = [dict(_row(x), subject=subs[x.subject_id])
+            for x in q.offset((part - 1) * size).limit(size).all()]
     return rows, q.count()
 
 
@@ -102,7 +116,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='Export questions with no explanation or model answer.')
     ap.add_argument('--subdomain', help='The school to read (default: the first active one).')
     ap.add_argument('--subject', nargs='+', help='e.g. chemistry, government (omit to list the subjects).')
-    ap.add_argument('--part', type=int, default=1, help='Which %d to export (1, 2, 3...).' % PART_SIZE)
+    ap.add_argument('--all', action='store_true', help='Every subject, in one file.')
+    ap.add_argument('--part', type=int, default=1, help='Which part to export (1, 2, 3...).')
+    ap.add_argument('--size', type=int, default=PART_SIZE, help='Questions per part (default %d).' % PART_SIZE)
     ap.add_argument('--include-ai', action='store_true', help='Also questions whose explanation the AI wrote.')
     ap.add_argument('--with-pictures', action='store_true', help='Include questions with a picture.')
     ap.add_argument('--out', help='File to write (default: static/uq-<random>.json.gz).')
@@ -120,7 +136,7 @@ def main(argv=None):
         return 1
     app = tenant_admin.tenant_app(targets[0].database_url)
     with app.app_context():
-        if not args.subject:
+        if not args.subject and not args.all:
             rows = summary()
             if not rows:
                 print('Every question has an explanation or model answer.')
@@ -129,17 +145,22 @@ def main(argv=None):
                 arg = '"%s"' % kind if ' ' in kind else kind
                 print('%-36s --subject %-16s %8d %8d' % (name[:36], arg, n, ai))
             return 0
-        subject = ' '.join(args.subject)
+        subject = None if args.all else ' '.join(args.subject)
+        size = max(1, args.size)
         data, total = export(subject, part=max(1, args.part), include_ai=args.include_ai,
-                             pictures=args.with_pictures)
+                             pictures=args.with_pictures, size=size)
+        subject = subject or 'any subject'
     if not data:
         print('Nothing to export for %s (part %d).' % (subject, args.part))
         return 0
     out = args.out or os.path.join(ROOT, 'static', 'uq-%s.json.gz' % secrets.token_hex(8))
     with gzip.open(out, 'wt', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False)
-    parts = -(-total // PART_SIZE)
+    parts = -(-total // size)
+    from collections import Counter
+    each = ', '.join('%s %d' % kv for kv in sorted(Counter(r['subject'] for r in data).items()))
     print('%d questions (part %d of %d, %d in all) → %s' % (len(data), args.part, parts, total, os.path.abspath(out)))
+    print('In this part: %s' % each)
     if not args.out:
         print('Download link: https://<your site>/static/%s  (delete the file afterwards)' % os.path.basename(out))
     return 0
