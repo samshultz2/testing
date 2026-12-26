@@ -152348,5 +152348,2735 @@
 "set": true,
 "new": "[b]Key idea:[/b] Most British investment abroad goes to other developed countries such as the USA and EU.[br][b]Why the answer is right:[/b][ul][*]Developed countries.[/ul][b]Why the others are wrong:[/b][ul][*]Commonwealth shares have fallen; ECOWAS gets little.[/ul][b]Answer:[/b] Developed countries",
 "ofp": "b2504a9804c283c9"
+},
+{
+"fp": "a2e0c3435355591e",
+"field": "option_c",
+"set": true,
+"new": "relative density of a liquid by finding the apparent loss in weight",
+"ofp": "1694bb829d08de8e"
+},
+{
+"fp": "a2e0c3435355591e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A hydrometer floats in a liquid; how deep it sinks shows the liquid's relative density.[br][b]Why the answer is right:[/b][ul][*]Relative density by flotation.[/ul][b]Why the others are wrong:[/b][ul][*]Finding the loss in weight uses a balance, not a hydrometer; humidity needs a hygrometer.[/ul][b]Answer:[/b] Relative density of a liquid by the method of flotation",
+"ofp": "1694bb829d08de8e"
+},
+{
+"fp": "a2e0c3435355591e",
+"field": "option_a",
+"set": true,
+"new": "depth of water in a vessel",
+"ofp": "9632345222205174"
+},
+{
+"fp": "a2e0c3435355591e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A hydrometer floats in a liquid; how deep it sinks shows the liquid's relative density.[br][b]Why the answer is right:[/b][ul][*]Relative density by flotation.[/ul][b]Why the others are wrong:[/b][ul][*]Finding the loss in weight uses a balance, not a hydrometer; humidity needs a hygrometer.[/ul][b]Answer:[/b] Relative density of a liquid by the method of flotation",
+"ofp": "9632345222205174"
+},
+{
+"fp": "c69d85ab1b272709",
+"field": "option_c",
+"set": true,
+"new": "heat \\( \\to \\) kinetic \\( \\to \\) electricity \\( \\to \\) heat and light",
+"ofp": "121e7d8143039dff"
+},
+{
+"fp": "c69d85ab1b272709",
+"field": "option_d",
+"set": true,
+"new": "electricity \\( \\to \\) kinetic \\( \\to \\) heat \\( \\to \\) light",
+"ofp": "121e7d8143039dff"
+},
+{
+"fp": "c69d85ab1b272709",
+"field": "option_e",
+"set": true,
+"new": "heat \\( \\to \\) sound \\( \\to \\) kinetic \\( \\to \\) electricity",
+"ofp": "121e7d8143039dff"
+},
+{
+"fp": "c69d85ab1b272709",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Burning fuel gives heat; steam turns it into motion; the generator makes electricity; the lamp gives heat and light.[br][b]Why the answer is right:[/b][ul][*]Heat, kinetic, electricity, heat and light.[/ul][b]Why the others are wrong:[/b][ul][*]The chain must start with heat from the fuel and end with the lamp.[/ul][b]Answer:[/b] Heat \\( \\to \\) kinetic \\( \\to \\) electricity \\( \\to \\) heat and light",
+"ofp": "121e7d8143039dff"
+},
+{
+"fp": "c69d85ab1b272709",
+"field": "option_a",
+"set": true,
+"new": "heat \\( \\to \\) light \\( \\to \\) sound \\( \\to \\) kinetic",
+"ofp": "8b4af0ea6669e8ac"
+},
+{
+"fp": "c69d85ab1b272709",
+"field": "option_b",
+"set": true,
+"new": "kinetic \\( \\to \\) light \\( \\to \\) heat \\( \\to \\) electricity",
+"ofp": "8b4af0ea6669e8ac"
+},
+{
+"fp": "c69d85ab1b272709",
+"field": "option_c",
+"set": true,
+"new": "heat \\( \\to \\) kinetic \\( \\to \\) electricity \\( \\to \\) heat and light",
+"ofp": "8b4af0ea6669e8ac"
+},
+{
+"fp": "c69d85ab1b272709",
+"field": "option_d",
+"set": true,
+"new": "electricity \\( \\to \\) kinetic \\( \\to \\) heat \\( \\to \\) light",
+"ofp": "8b4af0ea6669e8ac"
+},
+{
+"fp": "c69d85ab1b272709",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Burning fuel gives heat; steam turns it into motion; the generator makes electricity; the lamp gives heat and light.[br][b]Why the answer is right:[/b][ul][*]Heat, kinetic, electricity, heat and light.[/ul][b]Why the others are wrong:[/b][ul][*]The chain must start with heat from the fuel and end with the lamp.[/ul][b]Answer:[/b] Heat \\( \\to \\) kinetic \\( \\to \\) electricity \\( \\to \\) heat and light",
+"ofp": "8b4af0ea6669e8ac"
+},
+{
+"fp": "c0a7fd68718252dc",
+"field": "option_a",
+"set": true,
+"new": "micrometer screw gauge",
+"ofp": "555a57c03488d293"
+},
+{
+"fp": "c0a7fd68718252dc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Vernier calipers have inside jaws that measure an inner diameter to 0.01 cm.[br][b]Why the answer is right:[/b][ul][*]Vernier calipers.[/ul][b]Why the others are wrong:[/b][ul][*]A micrometer screw gauge cannot reach inside a tube; a rule and dividers are less accurate.[/ul][b]Answer:[/b] Pair of vernier calipers",
+"ofp": "555a57c03488d293"
+},
+{
+"fp": "c0a7fd68718252dc",
+"field": "option_c",
+"set": true,
+"new": "metre rule",
+"ofp": "270be1e1f154c0c0"
+},
+{
+"fp": "c0a7fd68718252dc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Vernier calipers have inside jaws that measure an inner diameter to 0.01 cm.[br][b]Why the answer is right:[/b][ul][*]Vernier calipers.[/ul][b]Why the others are wrong:[/b][ul][*]A micrometer screw gauge cannot reach inside a tube; a rule and dividers are less accurate.[/ul][b]Answer:[/b] Pair of vernier calipers",
+"ofp": "270be1e1f154c0c0"
+},
+{
+"fp": "82e1e27b9df89d1f",
+"field": "option_a",
+"set": true,
+"new": "difference in temperature between the body and its surroundings",
+"ofp": "a180e1487547c26f"
+},
+{
+"fp": "82e1e27b9df89d1f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Newton's law of cooling: the rate of heat loss is proportional to the temperature difference between the body and its surroundings.[br][b]Why the answer is right:[/b][ul][*]Temperature difference.[/ul][b]Why the others are wrong:[/b][ul][*]Neither temperature alone nor their ratio decides it.[/ul][b]Answer:[/b] Difference in temperature between the body and its surroundings",
+"ofp": "a180e1487547c26f"
+},
+{
+"fp": "82e1e27b9df89d1f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Newton's law of cooling: the rate of heat loss is proportional to the temperature difference between the body and its surroundings.[br][b]Why the answer is right:[/b][ul][*]Temperature difference.[/ul][b]Why the others are wrong:[/b][ul][*]Neither temperature alone nor their ratio decides it.[/ul][b]Answer:[/b] Difference in temperature between the body and its surroundings",
+"ofp": "4a7d3fc263f81e1e"
+},
+{
+"fp": "d0a9b89dcc10cd52",
+"field": "option_a",
+"set": true,
+"new": "James Chadwick",
+"ofp": "f86ba160ea55ef28"
+},
+{
+"fp": "d0a9b89dcc10cd52",
+"field": "option_b",
+"set": true,
+"new": "J. J. Thomson",
+"ofp": "f86ba160ea55ef28"
+},
+{
+"fp": "d0a9b89dcc10cd52",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] J. J. Thomson discovered the electron in 1897 with cathode rays.[br][b]Why the answer is right:[/b][ul][*]J. J. Thomson.[/ul][b]Why the others are wrong:[/b][ul][*]Chadwick found the neutron; Newton, Dalton and Bohr did not discover the electron.[/ul][b]Answer:[/b] J. J. Thomson",
+"ofp": "f86ba160ea55ef28"
+},
+{
+"fp": "d0a9b89dcc10cd52",
+"field": "option_b",
+"set": true,
+"new": "James Chadwick",
+"ofp": "63720dbc4937e87d"
+},
+{
+"fp": "d0a9b89dcc10cd52",
+"field": "option_c",
+"set": true,
+"new": "J. J. Thomson",
+"ofp": "63720dbc4937e87d"
+},
+{
+"fp": "d0a9b89dcc10cd52",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] J. J. Thomson discovered the electron in 1897 with cathode rays.[br][b]Why the answer is right:[/b][ul][*]J. J. Thomson.[/ul][b]Why the others are wrong:[/b][ul][*]Chadwick found the neutron; Newton, Dalton and Bohr did not discover the electron.[/ul][b]Answer:[/b] J. J. Thomson",
+"ofp": "63720dbc4937e87d"
+},
+{
+"fp": "ebedcb4087d6aae6",
+"field": "option_c",
+"set": true,
+"new": "length",
+"ofp": "15838c2b04297632"
+},
+{
+"fp": "ebedcb4087d6aae6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Length is one of the SI base (fundamental) quantities.[br][b]Why the answer is right:[/b][ul][*]Length.[/ul][b]Why the others are wrong:[/b][ul][*]Speed, density, impulse and energy are derived.[/ul][b]Answer:[/b] Length",
+"ofp": "15838c2b04297632"
+},
+{
+"fp": "ebedcb4087d6aae6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The seven SI base (fundamental) quantities include length, mass, time and electric current.[br][b]Why the answer is right:[/b][ul][*]Electric current.[/ul][b]Why the others are wrong:[/b][ul][*]Torque, reactance, heat capacity and density are derived quantities.[/ul][b]Answer:[/b] Electric current",
+"ofp": "d8f09201d2aba9fe"
+},
+{
+"fp": "ebedcb4087d6aae6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The seven SI base (fundamental) quantities include length, mass, time and electric current.[br][b]Why the answer is right:[/b][ul][*]Electric current.[/ul][b]Why the others are wrong:[/b][ul][*]Torque, reactance, heat capacity and density are derived quantities.[/ul][b]Answer:[/b] Electric current",
+"ofp": "543a294640d9cabd"
+},
+{
+"fp": "0954460eb39c3d13",
+"field": "option_b",
+"set": true,
+"new": "Fluorescent tube",
+"ofp": "851e36df5071ee4e"
+},
+{
+"fp": "0954460eb39c3d13",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The moon only reflects sunlight; it gives out no light of its own.[br][b]Why the answer is right:[/b][ul][*]The moon.[/ul][b]Why the others are wrong:[/b][ul][*]Bulbs, tubes, candles and the sun produce their own light.[/ul][b]Answer:[/b] The moon",
+"ofp": "851e36df5071ee4e"
+},
+{
+"fp": "0954460eb39c3d13",
+"field": "option_a",
+"set": true,
+"new": "Fluorescent tube",
+"ofp": "9d60d138bfce97e5"
+},
+{
+"fp": "0954460eb39c3d13",
+"field": "option_d",
+"set": true,
+"new": "Incandescent electric bulb",
+"ofp": "9d60d138bfce97e5"
+},
+{
+"fp": "0954460eb39c3d13",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The moon only reflects sunlight; it gives out no light of its own.[br][b]Why the answer is right:[/b][ul][*]The moon.[/ul][b]Why the others are wrong:[/b][ul][*]Bulbs, tubes, candles and the sun produce their own light.[/ul][b]Answer:[/b] The moon",
+"ofp": "9d60d138bfce97e5"
+},
+{
+"fp": "f946b98d4186d7f8",
+"field": "option_d",
+"set": true,
+"new": "a force is exerted on a current-carrying conductor in a magnetic field",
+"ofp": "24cd34e25291d2eb"
+},
+{
+"fp": "f946b98d4186d7f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lenz's law: the induced current flows so as to oppose the change that produces it.[br][b]Why the answer is right:[/b][ul][*]Induced current opposes the change.[/ul][b]Why the others are wrong:[/b][ul][*]The others state Faraday's laws or the motor effect.[/ul][b]Answer:[/b] The induced current in a conductor is in such a direction as to oppose the change producing it",
+"ofp": "24cd34e25291d2eb"
+},
+{
+"fp": "f946b98d4186d7f8",
+"field": "option_b",
+"set": true,
+"new": "an e.m.f. is induced in a circuit whenever there is a change in the magnetic flux linked with the circuit",
+"ofp": "6418f6a5ee6677bc"
+},
+{
+"fp": "f946b98d4186d7f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lenz's law: the induced current flows so as to oppose the change that produces it.[br][b]Why the answer is right:[/b][ul][*]Induced current opposes the change.[/ul][b]Why the others are wrong:[/b][ul][*]The others state Faraday's laws or the motor effect.[/ul][b]Answer:[/b] The induced current in a coil is in such a direction that it sets up a magnetic field which opposes the change producing it",
+"ofp": "6418f6a5ee6677bc"
+},
+{
+"fp": "84e8b4d5511845d7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amplitude is the greatest displacement of a particle from its rest position.[br][b]Why the answer is right:[/b][ul][*]Maximum displacement from equilibrium.[/ul][b]Why the others are wrong:[/b][ul][*]Distances between troughs or in-phase particles give the wavelength.[/ul][b]Answer:[/b] Maximum displacement of the wave particle from the equilibrium position",
+"ofp": "ad6e7f5d96f0cb92"
+},
+{
+"fp": "84e8b4d5511845d7",
+"field": "option_b",
+"set": true,
+"new": "maximum displacement of the wave particle from the equilibrium position",
+"ofp": "8bc68cc45cc4759f"
+},
+{
+"fp": "84e8b4d5511845d7",
+"field": "option_c",
+"set": true,
+"new": "separation of two adjacent particles vibrating in phase",
+"ofp": "8bc68cc45cc4759f"
+},
+{
+"fp": "84e8b4d5511845d7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amplitude is the greatest displacement of a particle from its rest position.[br][b]Why the answer is right:[/b][ul][*]Maximum displacement from equilibrium.[/ul][b]Why the others are wrong:[/b][ul][*]Distances between troughs or in-phase particles give the wavelength.[/ul][b]Answer:[/b] Maximum displacement of the wave particle from the equilibrium position",
+"ofp": "8bc68cc45cc4759f"
+},
+{
+"fp": "dc6284953c3fc41e",
+"field": "correct_option",
+"old": "D",
+"new": "E",
+"ofp": "9bf0f9e12d6d1628"
+},
+{
+"fp": "dc6284953c3fc41e",
+"field": "option_b",
+"set": true,
+"new": "taxes on commodities or services which can be shifted elsewhere are usually called direct taxes",
+"ofp": "9bf0f9e12d6d1628"
+},
+{
+"fp": "dc6284953c3fc41e",
+"field": "option_d",
+"set": true,
+"new": "the influence of demand on price will be smallest in the short run",
+"ofp": "9bf0f9e12d6d1628"
+},
+{
+"fp": "dc6284953c3fc41e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In the long run supply depends mainly on the cost of production.[br][b]Why the answer is right:[/b][ul][*]Cost of production decides long-run supply.[/ul][b]Why the others are wrong:[/b][ul][*]Proportional taxes take the same fraction; shifted taxes are indirect; a sole proprietor is not a legal entity; demand matters most in the short run.[/ul][b]Answer:[/b] The cost of production is the most important determining factor of supply in the long run",
+"ofp": "9bf0f9e12d6d1628"
+},
+{
+"fp": "dc6284953c3fc41e",
+"field": "option_c",
+"set": true,
+"new": "Pepsin acts on proteins to give peptides",
+"ofp": "b23f0d837049be38"
+},
+{
+"fp": "dc6284953c3fc41e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pepsin in the stomach breaks proteins into peptides.[br][b]Why the answer is right:[/b][ul][*]Pepsin acts on proteins to give peptides.[/ul][b]Why the others are wrong:[/b][ul][*]Ptyalin acts on starch; lactase on lactose; a peptide is not an enzyme.[/ul][b]Answer:[/b] Pepsin acts on proteins to give peptides",
+"ofp": "b23f0d837049be38"
+},
+{
+"fp": "dc6284953c3fc41e",
+"field": "option_b",
+"set": true,
+"new": "Local time in places west of Greenwich is ahead of the local time in the east",
+"ofp": "42f0d1ca9fbf1935"
+},
+{
+"fp": "dc6284953c3fc41e",
+"field": "option_c",
+"set": true,
+"new": "A time difference of 4 minutes exists for every 24° of longitude",
+"ofp": "42f0d1ca9fbf1935"
+},
+{
+"fp": "dc6284953c3fc41e",
+"field": "option_e",
+"set": true,
+"new": "Angular distances east and west of the equator are measured in degrees of latitude",
+"ofp": "42f0d1ca9fbf1935"
+},
+{
+"fp": "dc6284953c3fc41e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lines of latitude are parallel, so one degree of latitude is always about 111 km.[br][b]Why the answer is right:[/b][ul][*]One degree of latitude is about 111 km.[/ul][b]Why the others are wrong:[/b][ul][*]Places west are behind in time; 4 minutes is per 1° of longitude; latitude is measured north and south.[/ul][b]Answer:[/b] The distance of one degree of latitude is constant at approximately 111km",
+"ofp": "42f0d1ca9fbf1935"
+},
+{
+"fp": "240629955df7ceb4",
+"field": "option_c",
+"set": true,
+"new": "Maxwell's screw rule states that if a corkscrew moves in the direction of the current, the hand turns in the direction of the lines of force",
+"ofp": "24170b940a370a65"
+},
+{
+"fp": "240629955df7ceb4",
+"field": "option_d",
+"set": true,
+"new": "Electromagnets are used in electric bells and telephone receivers",
+"ofp": "24170b940a370a65"
+},
+{
+"fp": "240629955df7ceb4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A galvanometer becomes an ammeter with a low resistance (shunt) in parallel, not a high one in series.[br][b]Why the answer is right:[/b][ul][*]The galvanometer statement.[/ul][b]Why the others are wrong:[/b][ul][*]The other statements are true.[/ul][b]Answer:[/b] A galvanometer can be converted to an ammeter with a different range by connecting a high resistance in series",
+"ofp": "24170b940a370a65"
+},
+{
+"fp": "240629955df7ceb4",
+"field": "option_b",
+"set": true,
+"new": "Longsighted people have difficulty in making the eye lens sufficiently powerful to focus on nearby objects",
+"ofp": "4828b97a369955e1"
+},
+{
+"fp": "240629955df7ceb4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Long sight is corrected with converging lenses, not diverging ones.[br][b]Why the answer is right:[/b][ul][*]Longsighted people need diverging lenses.[/ul][b]Why the others are wrong:[/b][ul][*]The other statements are true.[/ul][b]Answer:[/b] Longsighted people need diverging spectacle lenses",
+"ofp": "4828b97a369955e1"
+},
+{
+"fp": "240629955df7ceb4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Molecules are always moving; Brownian motion is the evidence.[br][b]Why the answer is right:[/b][ul][*]Molecules are not in constant motion.[/ul][b]Why the others are wrong:[/b][ul][*]The other statements are true.[/ul][b]Answer:[/b] The molecules of matter are not in constant motion",
+"ofp": "eed0720e3253f443"
+},
+{
+"fp": "240629955df7ceb4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Molecules are always moving; Brownian motion is the evidence.[br][b]Why the answer is right:[/b][ul][*]Molecules of a liquid are stationary.[/ul][b]Why the others are wrong:[/b][ul][*]The other statements are true.[/ul][b]Answer:[/b] Molecules of a liquid are stationary",
+"ofp": "a2c3913988982e3d"
+},
+{
+"fp": "17102d9825300775",
+"field": "option_a",
+"set": true,
+"new": "converting carbohydrate into glucose",
+"ofp": "43c5d782c5002536"
+},
+{
+"fp": "17102d9825300775",
+"field": "option_b",
+"set": true,
+"new": "transporting energy from one part of the plant to another",
+"ofp": "43c5d782c5002536"
+},
+{
+"fp": "17102d9825300775",
+"field": "option_c",
+"set": true,
+"new": "the production of energy by oxidising stored carbohydrate",
+"ofp": "43c5d782c5002536"
+},
+{
+"fp": "17102d9825300775",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oxygen is used in respiration to oxidise food and release energy for growth.[br][b]Why the answer is right:[/b][ul][*]Producing energy by oxidising carbohydrate.[/ul][b]Why the others are wrong:[/b][ul][*]Converting carbohydrate or hydrolysing protein is done by enzymes without oxygen.[/ul][b]Answer:[/b] The production of energy by oxidising stored carbohydrate",
+"ofp": "43c5d782c5002536"
+},
+{
+"fp": "17102d9825300775",
+"field": "option_c",
+"set": true,
+"new": "The production of energy by oxidising stored carbohydrate",
+"ofp": "82ac8f1bae5b4a56"
+},
+{
+"fp": "17102d9825300775",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oxygen is used in respiration to oxidise food and release energy for growth.[br][b]Why the answer is right:[/b][ul][*]Producing energy by oxidising carbohydrate.[/ul][b]Why the others are wrong:[/b][ul][*]Converting carbohydrate or hydrolysing protein is done by enzymes without oxygen.[/ul][b]Answer:[/b] The production of energy by oxidising stored carbohydrate",
+"ofp": "82ac8f1bae5b4a56"
+},
+{
+"fp": "97736000ca57c62f",
+"field": "option_c",
+"set": true,
+"new": "Carbon dioxide",
+"ofp": "bdd6de3f11d29788"
+},
+{
+"fp": "97736000ca57c62f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sap is the plant's transport fluid, not a waste.[br][b]Why the answer is right:[/b][ul][*]Sap.[/ul][b]Why the others are wrong:[/b][ul][*]Tannins, oxygen, carbon dioxide and alkaloids are wastes.[/ul][b]Answer:[/b] Sap",
+"ofp": "bdd6de3f11d29788"
+},
+{
+"fp": "97736000ca57c62f",
+"field": "option_d",
+"set": true,
+"new": "tannins",
+"ofp": "3368781173925ae7"
+},
+{
+"fp": "97736000ca57c62f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Auxins are growth hormones, not wastes.[br][b]Why the answer is right:[/b][ul][*]Auxins.[/ul][b]Why the others are wrong:[/b][ul][*]Gum, resins and tannins are stored wastes.[/ul][b]Answer:[/b] Auxins",
+"ofp": "3368781173925ae7"
+},
+{
+"fp": "58aaccdd5cf3d0ce",
+"field": "option_d",
+"set": true,
+"new": "it pollinates flowers of crops and other plants",
+"ofp": "ed7855924a734c6c"
+},
+{
+"fp": "58aaccdd5cf3d0ce",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Butterflies carry pollen between flowers, which helps crops set fruit.[br][b]Why the answer is right:[/b][ul][*]It pollinates flowers of crops.[/ul][b]Why the others are wrong:[/b][ul][*]Sucking nectar or looking pretty has no economic value in itself.[/ul][b]Answer:[/b] It pollinates flowers of crops and other plants",
+"ofp": "ed7855924a734c6c"
+},
+{
+"fp": "58aaccdd5cf3d0ce",
+"field": "option_a",
+"set": true,
+"new": "of its use in scientific studies",
+"ofp": "7ecffd26122b455c"
+},
+{
+"fp": "58aaccdd5cf3d0ce",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Butterflies carry pollen between flowers, which helps crops set fruit.[br][b]Why the answer is right:[/b][ul][*]It pollinates flowers of crops.[/ul][b]Why the others are wrong:[/b][ul][*]Sucking nectar or looking pretty has no economic value in itself.[/ul][b]Answer:[/b] It pollinates flowers of crops and other plants",
+"ofp": "7ecffd26122b455c"
+},
+{
+"fp": "074c8df1b754b45d",
+"field": "option_a",
+"set": true,
+"new": "tracheophytes and ferns",
+"ofp": "16ef3ca42bf55d44"
+},
+{
+"fp": "074c8df1b754b45d",
+"field": "option_b",
+"set": true,
+"new": "angiosperms and gymnosperms",
+"ofp": "16ef3ca42bf55d44"
+},
+{
+"fp": "074c8df1b754b45d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Seed plants are either angiosperms (seeds in fruits) or gymnosperms (naked seeds).[br][b]Why the answer is right:[/b][ul][*]Angiosperms and gymnosperms.[/ul][b]Why the others are wrong:[/b][ul][*]Monocots and dicots divide angiosperms only; ferns and bryophytes have no seeds.[/ul][b]Answer:[/b] Angiosperms and gymnosperms",
+"ofp": "16ef3ca42bf55d44"
+},
+{
+"fp": "074c8df1b754b45d",
+"field": "option_a",
+"set": true,
+"new": "monocotyledons and dicotyledons",
+"ofp": "3c43e12f33cae0a8"
+},
+{
+"fp": "074c8df1b754b45d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Seed plants are either angiosperms (seeds in fruits) or gymnosperms (naked seeds).[br][b]Why the answer is right:[/b][ul][*]Angiosperms and gymnosperms.[/ul][b]Why the others are wrong:[/b][ul][*]Monocots and dicots divide angiosperms only; ferns and bryophytes have no seeds.[/ul][b]Answer:[/b] Angiosperms and gymnosperms",
+"ofp": "3c43e12f33cae0a8"
+},
+{
+"fp": "0fe357c1121119b4",
+"field": "option_c",
+"set": true,
+"new": "mouth → operculum → gills",
+"ofp": "181a39ad1f6fdfe1"
+},
+{
+"fp": "0fe357c1121119b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Water enters the mouth, passes over the gills and leaves through the operculum.[br][b]Why the answer is right:[/b][ul][*]Mouth, gills, operculum.[/ul][b]Why the others are wrong:[/b][ul][*]The flow is one way, so it cannot begin at the gills or operculum.[/ul][b]Answer:[/b] Mouth → gills → operculum",
+"ofp": "181a39ad1f6fdfe1"
+},
+{
+"fp": "0fe357c1121119b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Water enters the mouth, passes over the gills and leaves through the operculum.[br][b]Why the answer is right:[/b][ul][*]Mouth, gills, operculum.[/ul][b]Why the others are wrong:[/b][ul][*]The flow is one way, so it cannot begin at the gills or operculum.[/ul][b]Answer:[/b] Mouth ⇢ gills ⇢ operculum",
+"ofp": "95a8a93fc0b0d49c"
+},
+{
+"fp": "dd7f7b06173f8a52",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tuberculosis is caused by a bacterium.[br][b]Why the answer is right:[/b][ul][*]Tuberculosis.[/ul][b]Why the others are wrong:[/b][ul][*]Measles, smallpox and polio are viral.[/ul][b]Answer:[/b] Tuberculosis",
+"ofp": "540eb4fc24692bdd"
+},
+{
+"fp": "dd7f7b06173f8a52",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tuberculosis is caused by a bacterium.[br][b]Why the answer is right:[/b][ul][*]Tuberculosis.[/ul][b]Why the others are wrong:[/b][ul][*]Measles, smallpox and polio are viral.[/ul][b]Answer:[/b] Tuberculosis",
+"ofp": "f780407f35df3279"
+},
+{
+"fp": "84b5405f6878a6da",
+"field": "correct_option",
+"old": "A",
+"new": "C",
+"ofp": "877941795925280a"
+},
+{
+"fp": "84b5405f6878a6da",
+"field": "option_e",
+"set": true,
+"new": "it is an alga containing large vacuoles",
+"ofp": "877941795925280a"
+},
+{
+"fp": "84b5405f6878a6da",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Spirogyra is a filament of cylindrical cells joined end to end.[br][b]Why the answer is right:[/b][ul][*]Cells linked end to end.[/ul][b]Why the others are wrong:[/b][ul][*]Its cells do not form organs and are not joined by strands.[/ul][b]Answer:[/b] The cylindrical cells are linked end to end",
+"ofp": "877941795925280a"
+},
+{
+"fp": "84b5405f6878a6da",
+"field": "option_d",
+"set": true,
+"new": "it is an alga containing a large vacuole",
+"ofp": "4ac81684aa8dc156"
+},
+{
+"fp": "84b5405f6878a6da",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Spirogyra is a filament of cylindrical cells joined end to end.[br][b]Why the answer is right:[/b][ul][*]Cells linked end to end.[/ul][b]Why the others are wrong:[/b][ul][*]Its cells do not form organs and are not joined by strands.[/ul][b]Answer:[/b] The cylindrical cells are linked end to end",
+"ofp": "4ac81684aa8dc156"
+},
+{
+"fp": "1e45cdf6f6d117cf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ecology studies how organisms relate to one another and to their environment.[br][b]Why the answer is right:[/b][ul][*]Interrelationship between organisms and environment.[/ul][b]Why the others are wrong:[/b][ul][*]Habitats or species alone are only parts of it.[/ul][b]Answer:[/b] Interrelationship between organisms and their environment",
+"ofp": "a563fa482d4513b9"
+},
+{
+"fp": "1e45cdf6f6d117cf",
+"field": "option_b",
+"set": true,
+"new": "the interrelationship between organisms and their environment",
+"ofp": "f8faefac4a725e80"
+},
+{
+"fp": "1e45cdf6f6d117cf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ecology studies how organisms relate to one another and to their environment.[br][b]Why the answer is right:[/b][ul][*]Interrelationship between organisms and environment.[/ul][b]Why the others are wrong:[/b][ul][*]Habitats or species alone are only parts of it.[/ul][b]Answer:[/b] The interrelationship between organisms and their environment",
+"ofp": "f8faefac4a725e80"
+},
+{
+"fp": "8489ef23cd3f27f6",
+"field": "correct_option",
+"old": "D",
+"new": "C",
+"ofp": "d564dc215b81f682"
+},
+{
+"fp": "8489ef23cd3f27f6",
+"field": "option_b",
+"set": true,
+"new": "Hormones are carried by the blood plasma to the target organs",
+"ofp": "d564dc215b81f682"
+},
+{
+"fp": "8489ef23cd3f27f6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hormone responses are slow and chemical; nerve impulses are instant and electrical.[br][b]Why the answer is right:[/b][ul][*]Hormonal responses are instant and electrical.[/ul][b]Why the others are wrong:[/b][ul][*]The other statements are true of hormones.[/ul][b]Answer:[/b] Hormonal responses are usually instant and electrical",
+"ofp": "d564dc215b81f682"
+},
+{
+"fp": "8489ef23cd3f27f6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hormone responses are involuntary.[br][b]Why the answer is right:[/b][ul][*]Their responses are voluntary.[/ul][b]Why the others are wrong:[/b][ul][*]The others are true.[/ul][b]Answer:[/b] Their responses are voluntary",
+"ofp": "acb966776068aea9"
+},
+{
+"fp": "4c9362103a0f5ee5",
+"field": "option_b",
+"set": true,
+"new": "the chromosome number in a species is constant",
+"ofp": "f4e8ee6be844d641"
+},
+{
+"fp": "4c9362103a0f5ee5",
+"field": "option_c",
+"set": true,
+"new": "they are neatly arranged in the cytoplasm",
+"ofp": "f4e8ee6be844d641"
+},
+{
+"fp": "4c9362103a0f5ee5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Each species has a fixed number of chromosomes, e.g. 46 in humans.[br][b]Why the answer is right:[/b][ul][*]The number in a species is constant.[/ul][b]Why the others are wrong:[/b][ul][*]Chromosomes differ in shape, lie in the nucleus and carry no ribosomes.[/ul][b]Answer:[/b] The chromosome number in a species is constant",
+"ofp": "f4e8ee6be844d641"
+},
+{
+"fp": "4c9362103a0f5ee5",
+"field": "option_b",
+"set": true,
+"new": "The number present in a species is constant",
+"ofp": "5acabd1a26e71b4b"
+},
+{
+"fp": "4c9362103a0f5ee5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Each species has a fixed number of chromosomes, e.g. 46 in humans.[br][b]Why the answer is right:[/b][ul][*]The number in a species is constant.[/ul][b]Why the others are wrong:[/b][ul][*]Chromosomes differ in shape, lie in the nucleus and carry no ribosomes.[/ul][b]Answer:[/b] The number present in a species is constant",
+"ofp": "5acabd1a26e71b4b"
+},
+{
+"fp": "d08c3f8ec710c75f",
+"field": "option_b",
+"set": true,
+"new": "total cost exceeds total revenue",
+"ofp": "1c23341e154506b2"
+},
+{
+"fp": "d08c3f8ec710c75f",
+"field": "option_c",
+"set": true,
+"new": "total revenue exceeds total cost",
+"ofp": "1c23341e154506b2"
+},
+{
+"fp": "d08c3f8ec710c75f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Profit is made when total revenue is greater than total cost.[br][b]Why the answer is right:[/b][ul][*]Total revenue exceeds total cost.[/ul][b]Why the others are wrong:[/b][ul][*]Equal revenue and cost is break-even.[/ul][b]Answer:[/b] Total revenue exceeds total cost",
+"ofp": "1c23341e154506b2"
+},
+{
+"fp": "d08c3f8ec710c75f",
+"field": "option_a",
+"set": true,
+"new": "total revenue equals total cost",
+"ofp": "f9ef2248c92484b1"
+},
+{
+"fp": "d08c3f8ec710c75f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Profit is made when total revenue is greater than total cost.[br][b]Why the answer is right:[/b][ul][*]Total revenue exceeds total cost.[/ul][b]Why the others are wrong:[/b][ul][*]Equal revenue and cost is break-even.[/ul][b]Answer:[/b] Total revenue exceeds total cost",
+"ofp": "f9ef2248c92484b1"
+},
+{
+"fp": "324687fbaee16439",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maize rust is a fungal disease.[br][b]Why the answer is right:[/b][ul][*]Fungus.[/ul][b]Why the others are wrong:[/b][ul][*]It is not caused by bacteria, viruses or protozoa.[/ul][b]Answer:[/b] Fungus",
+"ofp": "d4bf2ac95a7aad1a"
+},
+{
+"fp": "324687fbaee16439",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maize rust is a fungal disease.[br][b]Why the answer is right:[/b][ul][*]Fungus.[/ul][b]Why the others are wrong:[/b][ul][*]It is not caused by bacteria, viruses or protozoa.[/ul][b]Answer:[/b] Fungus",
+"ofp": "879c3ae944248be4"
+},
+{
+"fp": "c26914db14faf4b4",
+"field": "option_a",
+"set": true,
+"new": "N'Dama and Muturu",
+"ofp": "d075e263ce9547c6"
+},
+{
+"fp": "c26914db14faf4b4",
+"field": "option_d",
+"set": true,
+"new": "Wadara and Sokoto Gudali",
+"ofp": "d075e263ce9547c6"
+},
+{
+"fp": "c26914db14faf4b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] N'Dama and Muturu are trypanotolerant West African cattle.[br][b]Why the answer is right:[/b][ul][*]N'Dama and Muturu.[/ul][b]Why the others are wrong:[/b][ul][*]White Fulani, Bororo and Sokoto Gudali are zebu breeds that fall ill.[/ul][b]Answer:[/b] N'Dama and Muturu",
+"ofp": "d075e263ce9547c6"
+},
+{
+"fp": "c26914db14faf4b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] N'Dama and Muturu are trypanotolerant West African cattle.[br][b]Why the answer is right:[/b][ul][*]N'Dama and Muturu.[/ul][b]Why the others are wrong:[/b][ul][*]White Fulani, Bororo and Sokoto Gudali are zebu breeds that fall ill.[/ul][b]Answer:[/b] N'dama and Muturu",
+"ofp": "773ed9336ce9df34"
+},
+{
+"fp": "2fbd7ee62ee1c86e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Colostrum comes from the dam in the first days, so the young should suckle.[br][b]Why the answer is right:[/b][ul][*]Allowing it to suckle the dam.[/ul][b]Why the others are wrong:[/b][ul][*]Powdered or warm milk is not colostrum; progesterone is a hormone.[/ul][b]Answer:[/b] Allowing it to suckle the dam",
+"ofp": "c21832e9221806bb"
+},
+{
+"fp": "2fbd7ee62ee1c86e",
+"field": "option_b",
+"set": true,
+"new": "giving it powdered milk",
+"ofp": "353c203691e347ca"
+},
+{
+"fp": "2fbd7ee62ee1c86e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Colostrum comes from the dam in the first days, so the young should suckle.[br][b]Why the answer is right:[/b][ul][*]Allowing it to suckle the dam.[/ul][b]Why the others are wrong:[/b][ul][*]Powdered or warm milk is not colostrum; progesterone is a hormone.[/ul][b]Answer:[/b] Allowing it to suckle the dam",
+"ofp": "353c203691e347ca"
+},
+{
+"fp": "8e5e8e449dc16ebe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Feeds with over 18% crude fibre are roughages.[br][b]Why the answer is right:[/b][ul][*]Roughages.[/ul][b]Why the others are wrong:[/b][ul][*]Concentrates are low in fibre.[/ul][b]Answer:[/b] Roughages",
+"ofp": "4a927223eb93c3c9"
+},
+{
+"fp": "8e5e8e449dc16ebe",
+"field": "option_c",
+"set": true,
+"new": "additives",
+"ofp": "6fc6910d49f66db6"
+},
+{
+"fp": "8e5e8e449dc16ebe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Feeds with over 18% crude fibre are roughages.[br][b]Why the answer is right:[/b][ul][*]Roughages.[/ul][b]Why the others are wrong:[/b][ul][*]Concentrates are low in fibre.[/ul][b]Answer:[/b] Roughages",
+"ofp": "6fc6910d49f66db6"
+},
+{
+"fp": "137a509e1f337d2f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Zero grazing cuts grass and carries it to housed animals, so pasture is not trampled or overgrazed.[br][b]Why the answer is right:[/b][ul][*]Prevents depletion of pasture.[/ul][b]Why the others are wrong:[/b][ul][*]More labour and cost are disadvantages.[/ul][b]Answer:[/b] Prevents depletion of pasture",
+"ofp": "852e00c3d7d2267c"
+},
+{
+"fp": "137a509e1f337d2f",
+"field": "option_c",
+"set": true,
+"new": "increases the cost of pasture management",
+"ofp": "c58738adf99113ce"
+},
+{
+"fp": "137a509e1f337d2f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Zero grazing cuts grass and carries it to housed animals, so pasture is not trampled or overgrazed.[br][b]Why the answer is right:[/b][ul][*]Prevents depletion of pasture.[/ul][b]Why the others are wrong:[/b][ul][*]More labour and cost are disadvantages.[/ul][b]Answer:[/b] Prevents depletion of pasture",
+"ofp": "c58738adf99113ce"
+},
+{
+"fp": "e75d9c9876e2485e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Research findings reach farmers through extension; adopting them improves extension work.[br][b]Why the answer is right:[/b][ul][*]Poor extension services.[/ul][b]Why the others are wrong:[/b][ul][*]Climate and amenities are outside farmers' control.[/ul][b]Answer:[/b] Poor extension services",
+"ofp": "6fa972253a739670"
+},
+{
+"fp": "e75d9c9876e2485e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Research findings reach farmers through extension; adopting them improves extension work.[br][b]Why the answer is right:[/b][ul][*]Poor extension services.[/ul][b]Why the others are wrong:[/b][ul][*]Climate and amenities are outside farmers' control.[/ul][b]Answer:[/b] Poor extension service",
+"ofp": "24cc4b3a6cce8806"
+},
+{
+"fp": "1340dd87d3e3b943",
+"field": "option_a",
+"set": true,
+"new": "supply of skilled labour",
+"ofp": "fa19119d138b875a"
+},
+{
+"fp": "1340dd87d3e3b943",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Firms near each other share skilled labour, services and roads: external economies.[br][b]Why the answer is right:[/b][ul][*]External economies of scale.[/ul][b]Why the others are wrong:[/b][ul][*]Internal economies come from a firm's own growth.[/ul][b]Answer:[/b] External economies of scale",
+"ofp": "fa19119d138b875a"
+},
+{
+"fp": "1340dd87d3e3b943",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Firms near each other share skilled labour, services and roads: external economies.[br][b]Why the answer is right:[/b][ul][*]External economies of scale.[/ul][b]Why the others are wrong:[/b][ul][*]Internal economies come from a firm's own growth.[/ul][b]Answer:[/b] External economies of scale",
+"ofp": "4014c96541fc1d29"
+},
+{
+"fp": "780ef5092f5051c4",
+"field": "correct_option",
+"old": "A",
+"new": "D",
+"ofp": "3f8f57839ecd3c7b"
+},
+{
+"fp": "780ef5092f5051c4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Labour supply is the number of workers multiplied by the hours they work.[br][b]Why the answer is right:[/b][ul][*]Workforce times hours worked.[/ul][b]Why the others are wrong:[/b][ul][*]The number of people alone ignores hours.[/ul][b]Answer:[/b] Number of workforce multiplied by the hours they work",
+"ofp": "3f8f57839ecd3c7b"
+},
+{
+"fp": "780ef5092f5051c4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Labour supply is the number of workers multiplied by the hours they work.[br][b]Why the answer is right:[/b][ul][*]Workforce times hours worked.[/ul][b]Why the others are wrong:[/b][ul][*]The number of people alone ignores hours.[/ul][b]Answer:[/b] Number of workforce multiplied by the hours they work",
+"ofp": "402022968067da98"
+},
+{
+"fp": "dbc03b4a3e21704d",
+"field": "correct_option",
+"old": "D",
+"new": "A",
+"ofp": "3d09638a6652e6ad"
+},
+{
+"fp": "dbc03b4a3e21704d",
+"field": "option_c",
+"set": true,
+"new": "ensure political stability among member states",
+"ofp": "3d09638a6652e6ad"
+},
+{
+"fp": "dbc03b4a3e21704d",
+"field": "option_d",
+"set": true,
+"new": "ensure that rules on quota production are strictly followed",
+"ofp": "3d09638a6652e6ad"
+},
+{
+"fp": "dbc03b4a3e21704d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] OPEC's main goal is to act together to raise and stabilise oil prices.[br][b]Why the answer is right:[/b][ul][*]A united front to raise oil prices.[/ul][b]Why the others are wrong:[/b][ul][*]Quotas are only a means to that goal.[/ul][b]Answer:[/b] Present a united front for the purpose of raising the price of crude oil",
+"ofp": "3d09638a6652e6ad"
+},
+{
+"fp": "dbc03b4a3e21704d",
+"field": "correct_option",
+"old": "D",
+"new": "A",
+"ofp": "43d14bdf1f4afb70"
+},
+{
+"fp": "dbc03b4a3e21704d",
+"field": "option_a",
+"set": true,
+"new": "present a united front for the purpose of raising the price of crude oil",
+"ofp": "43d14bdf1f4afb70"
+},
+{
+"fp": "dbc03b4a3e21704d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] OPEC's main goal is to act together to raise and stabilise oil prices.[br][b]Why the answer is right:[/b][ul][*]A united front to raise oil prices.[/ul][b]Why the others are wrong:[/b][ul][*]Quotas are only a means to that goal.[/ul][b]Answer:[/b] Present a united front for the purpose of raising the price of crude oil",
+"ofp": "43d14bdf1f4afb70"
+},
+{
+"fp": "bf810784f2273db6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The WTO provides rules and talks for cutting tariffs.[br][b]Why the answer is right:[/b][ul][*]A mechanism for tariff reductions.[/ul][b]Why the others are wrong:[/b][ul][*]Balance-of-payments help is the IMF's work; projects are the World Bank's.[/ul][b]Answer:[/b] Provide a mechanism for tariff reductions",
+"ofp": "0c7fe53fe6ee0d27"
+},
+{
+"fp": "bf810784f2273db6",
+"field": "correct_option",
+"old": "D",
+"new": "B",
+"ofp": "750b909d52f87db8"
+},
+{
+"fp": "bf810784f2273db6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The WTO provides rules and talks for cutting tariffs.[br][b]Why the answer is right:[/b][ul][*]A mechanism for tariff reductions.[/ul][b]Why the others are wrong:[/b][ul][*]Balance-of-payments help is the IMF's work; projects are the World Bank's.[/ul][b]Answer:[/b] Provide a mechanism for tariff reduction",
+"ofp": "750b909d52f87db8"
+},
+{
+"fp": "bf810784f2273db6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The WTO provides rules and talks for cutting tariffs.[br][b]Why the answer is right:[/b][ul][*]A mechanism for tariff reductions.[/ul][b]Why the others are wrong:[/b][ul][*]Balance-of-payments help is the IMF's work; projects are the World Bank's.[/ul][b]Answer:[/b] Provide a mechanism for tariff reductions",
+"ofp": "479c92787c056ac8"
+},
+{
+"fp": "3f8f6206a12e3148",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A public joint stock company needs at least seven shareholders.[br][b]Why the answer is right:[/b][ul][*]7.[/ul][b]Why the others are wrong:[/b][ul][*]Two is the minimum for a private company.[/ul][b]Answer:[/b] 7",
+"ofp": "3309b30cc7046baa"
+},
+{
+"fp": "3f8f6206a12e3148",
+"field": "correct_option",
+"old": "B",
+"new": "A",
+"ofp": "24d2a177538e989c"
+},
+{
+"fp": "3f8f6206a12e3148",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A public joint stock company needs at least seven shareholders.[br][b]Why the answer is right:[/b][ul][*]7.[/ul][b]Why the others are wrong:[/b][ul][*]Two is the minimum for a private company.[/ul][b]Answer:[/b] 7",
+"ofp": "24d2a177538e989c"
+},
+{
+"fp": "29ae74766c815172",
+"field": "correct_option",
+"old": "A",
+"new": "C",
+"ofp": "9b56ad153fc47015"
+},
+{
+"fp": "29ae74766c815172",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A partnership lasts only while the partners trust each other: goodwill.[br][b]Why the answer is right:[/b][ul][*]Goodwill of the partners.[/ul][b]Why the others are wrong:[/b][ul][*]Finance and management matter, but mistrust ends it.[/ul][b]Answer:[/b] The goodwill of the partners",
+"ofp": "9b56ad153fc47015"
+},
+{
+"fp": "29ae74766c815172",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A partnership lasts only while the partners trust each other: goodwill.[br][b]Why the answer is right:[/b][ul][*]Goodwill of the partners.[/ul][b]Why the others are wrong:[/b][ul][*]Finance and management matter, but mistrust ends it.[/ul][b]Answer:[/b] The goodwill of the partners",
+"ofp": "76ea156ddca99336"
+},
+{
+"fp": "bc7bcf02ec351f69",
+"field": "option_d",
+"set": true,
+"new": "All other things remain equal",
+"ofp": "d7f6cd96bfc78299"
+},
+{
+"fp": "bc7bcf02ec351f69",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ceteris paribus means 'all other things remaining equal'.[br][b]Why the answer is right:[/b][ul][*]All other things remain equal.[/ul][b]Why the others are wrong:[/b][ul][*]It is not about scarcity or unpredictability.[/ul][b]Answer:[/b] All other things remain equal",
+"ofp": "d7f6cd96bfc78299"
+},
+{
+"fp": "bc7bcf02ec351f69",
+"field": "option_d",
+"set": true,
+"new": "all other things remain equal",
+"ofp": "ef83dec597eccc2a"
+},
+{
+"fp": "bc7bcf02ec351f69",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ceteris paribus means 'all other things remaining equal'.[br][b]Why the answer is right:[/b][ul][*]All other things remain equal.[/ul][b]Why the others are wrong:[/b][ul][*]It is not about scarcity or unpredictability.[/ul][b]Answer:[/b] All other things remain equal",
+"ofp": "ef83dec597eccc2a"
+},
+{
+"fp": "05e8c3dfda516ff7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Life insurers hold long-term securities, which funds long-term investment.[br][b]Why the answer is right:[/b][ul][*]Long-term financial instruments.[/ul][b]Why the others are wrong:[/b][ul][*]Cash and money-market assets are short-term.[/ul][b]Answer:[/b] Long-term financial instruments",
+"ofp": "ab140288093ed0c3"
+},
+{
+"fp": "05e8c3dfda516ff7",
+"field": "correct_option",
+"old": "C",
+"new": "A",
+"ofp": "c8420d58cc972593"
+},
+{
+"fp": "05e8c3dfda516ff7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Life insurers hold long-term securities, which funds long-term investment.[br][b]Why the answer is right:[/b][ul][*]Long-term financial instruments.[/ul][b]Why the others are wrong:[/b][ul][*]Cash and money-market assets are short-term.[/ul][b]Answer:[/b] Long-term financial instruments",
+"ofp": "c8420d58cc972593"
+},
+{
+"fp": "05e8c3dfda516ff7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Life insurers hold long-term securities, which funds long-term investment.[br][b]Why the answer is right:[/b][ul][*]Long-term financial instruments.[/ul][b]Why the others are wrong:[/b][ul][*]Cash and money-market assets are short-term.[/ul][b]Answer:[/b] Long-term financial instruments",
+"ofp": "655aec4614b2b3ee"
+},
+{
+"fp": "0303a031b49e2118",
+"field": "correct_option",
+"old": "B",
+"new": "C",
+"ofp": "1dba0929338fa620"
+},
+{
+"fp": "0303a031b49e2118",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The mean and standard deviation allow further analysis.[br][b]Why the answer is right:[/b][ul][*]The mean and standard deviation.[/ul][b]Why the others are wrong:[/b][ul][*]The mode and median are simple averages.[/ul][b]Answer:[/b] The mean and standard deviation",
+"ofp": "1dba0929338fa620"
+},
+{
+"fp": "0303a031b49e2118",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The mean and standard deviation allow further analysis.[br][b]Why the answer is right:[/b][ul][*]The mean and standard deviation.[/ul][b]Why the others are wrong:[/b][ul][*]The mode and median are simple averages.[/ul][b]Answer:[/b] The mean and standard deviation",
+"ofp": "cec62f33c451c093"
+},
+{
+"fp": "ba722a5e60dfa1cc",
+"field": "correct_option",
+"old": "A",
+"new": "C",
+"ofp": "9d403e4de43ea224"
+},
+{
+"fp": "ba722a5e60dfa1cc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Precautionary demand rises with income.[br][b]Why the answer is right:[/b][ul][*]The level of income.[/ul][b]Why the others are wrong:[/b][ul][*]Interest affects speculative demand.[/ul][b]Answer:[/b] The level of income",
+"ofp": "9d403e4de43ea224"
+},
+{
+"fp": "ba722a5e60dfa1cc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Precautionary demand rises with income.[br][b]Why the answer is right:[/b][ul][*]The level of income.[/ul][b]Why the others are wrong:[/b][ul][*]Interest affects speculative demand.[/ul][b]Answer:[/b] The level of income",
+"ofp": "9454eb23661054ad"
+},
+{
+"fp": "a2aa24830477b03e",
+"field": "correct_option",
+"old": "A",
+"new": "D",
+"ofp": "202e1fa56534275e"
+},
+{
+"fp": "a2aa24830477b03e",
+"field": "option_d",
+"set": true,
+"new": "A proportionate fall in prices",
+"ofp": "202e1fa56534275e"
+},
+{
+"fp": "a2aa24830477b03e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The quantity theory says prices change in proportion to the money supply.[br][b]Why the answer is right:[/b][ul][*]A proportionate fall in prices.[/ul][b]Why the others are wrong:[/b][ul][*]Less money cannot raise prices.[/ul][b]Answer:[/b] A proportionate fall in prices",
+"ofp": "202e1fa56534275e"
+},
+{
+"fp": "a2aa24830477b03e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The quantity theory says prices change in proportion to the money supply.[br][b]Why the answer is right:[/b][ul][*]A proportionate fall in prices.[/ul][b]Why the others are wrong:[/b][ul][*]Less money cannot raise prices.[/ul][b]Answer:[/b] A proportionate fall in prices",
+"ofp": "85144ece3a863799"
+},
+{
+"fp": "847e956ff38ef102",
+"field": "correct_option",
+"old": "C",
+"new": "D",
+"ofp": "6ba08e72172641c2"
+},
+{
+"fp": "847e956ff38ef102",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Processing turns primary products into finished goods, adding value.[br][b]Why the answer is right:[/b][ul][*]Processing industry.[/ul][b]Why the others are wrong:[/b][ul][*]Mining only extracts raw materials.[/ul][b]Answer:[/b] Processing industry",
+"ofp": "6ba08e72172641c2"
+},
+{
+"fp": "847e956ff38ef102",
+"field": "correct_option",
+"old": "C",
+"new": "B",
+"ofp": "0b200fb2d009c945"
+},
+{
+"fp": "847e956ff38ef102",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Processing turns primary products into finished goods, adding value.[br][b]Why the answer is right:[/b][ul][*]Processing industry.[/ul][b]Why the others are wrong:[/b][ul][*]Mining only extracts raw materials.[/ul][b]Answer:[/b] Processing industry",
+"ofp": "0b200fb2d009c945"
+},
+{
+"fp": "da55606d294802ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A downward-sloping demand curve means more is bought only at a lower price.[br][b]Why the answer is right:[/b][ul][*]Price must be lowered to sell more.[/ul][b]Why the others are wrong:[/b][ul][*]Revenue can rise or fall.[/ul][b]Answer:[/b] Price must be lowered to sell more",
+"ofp": "e0740b7f3fcbffe8"
+},
+{
+"fp": "da55606d294802ef",
+"field": "correct_option",
+"old": "B",
+"new": "A",
+"ofp": "d8f18a0925162648"
+},
+{
+"fp": "da55606d294802ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A downward-sloping demand curve means more is bought only at a lower price.[br][b]Why the answer is right:[/b][ul][*]Price must be lowered to sell more.[/ul][b]Why the others are wrong:[/b][ul][*]Revenue can rise or fall.[/ul][b]Answer:[/b] Price must be lowered to sell more",
+"ofp": "d8f18a0925162648"
+},
+{
+"fp": "da55606d294802ef",
+"field": "correct_option",
+"old": "B",
+"new": "D",
+"ofp": "7060a65b5fe985b6"
+},
+{
+"fp": "da55606d294802ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A downward-sloping demand curve means more is bought only at a lower price.[br][b]Why the answer is right:[/b][ul][*]Price must be lowered to sell more.[/ul][b]Why the others are wrong:[/b][ul][*]Revenue can rise or fall.[/ul][b]Answer:[/b] Price must be lowered to sell more",
+"ofp": "7060a65b5fe985b6"
+},
+{
+"fp": "a25561508193dba0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Expecting prices to rise makes people buy more as price rises: an exceptional curve.[br][b]Why the answer is right:[/b][ul][*]Expectation of future price increase.[/ul][b]Why the others are wrong:[/b][ul][*]Taste and population shift the curve.[/ul][b]Answer:[/b] Expectation of future price increase",
+"ofp": "3de432568eb7f2c0"
+},
+{
+"fp": "a25561508193dba0",
+"field": "correct_option",
+"old": "B",
+"new": "D",
+"ofp": "6c53d518ad6a1358"
+},
+{
+"fp": "a25561508193dba0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Expecting prices to rise makes people buy more as price rises: an exceptional curve.[br][b]Why the answer is right:[/b][ul][*]Expectation of future price increase.[/ul][b]Why the others are wrong:[/b][ul][*]Taste and population shift the curve.[/ul][b]Answer:[/b] Expectation of future price increase",
+"ofp": "6c53d518ad6a1358"
+},
+{
+"fp": "13efcd3905950491",
+"field": "correct_option",
+"old": "B",
+"new": "C",
+"ofp": "39f493ea83ee276c"
+},
+{
+"fp": "13efcd3905950491",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Exchange control regulates foreign exchange and trade.[br][b]Why the answer is right:[/b][ul][*]Foreign trade (foreign exchange).[/ul][b]Why the others are wrong:[/b][ul][*]Stock exchange and barter are not controlled this way.[/ul][b]Answer:[/b] Foreign exchange",
+"ofp": "39f493ea83ee276c"
+},
+{
+"fp": "13efcd3905950491",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Exchange control regulates foreign exchange and trade.[br][b]Why the answer is right:[/b][ul][*]Foreign trade (foreign exchange).[/ul][b]Why the others are wrong:[/b][ul][*]Stock exchange and barter are not controlled this way.[/ul][b]Answer:[/b] Foreign trade",
+"ofp": "e7f4c35067baf59b"
+},
+{
+"fp": "7c487d4eb3057b04",
+"field": "correct_option",
+"old": "C",
+"new": "B",
+"ofp": "d0c6a49556e0be3b"
+},
+{
+"fp": "7c487d4eb3057b04",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Every form of integration widens the market for members.[br][b]Why the answer is right:[/b][ul][*]The size of the market is widened.[/ul][b]Why the others are wrong:[/b][ul][*]Free factor movement and a common currency come only in higher stages.[/ul][b]Answer:[/b] The size of the market is widened",
+"ofp": "d0c6a49556e0be3b"
+},
+{
+"fp": "7c487d4eb3057b04",
+"field": "correct_option",
+"old": "A",
+"new": "D",
+"ofp": "e3f3d97c5a8805aa"
+},
+{
+"fp": "7c487d4eb3057b04",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Every form of integration widens the market for members.[br][b]Why the answer is right:[/b][ul][*]The size of the market is widened.[/ul][b]Why the others are wrong:[/b][ul][*]Free factor movement and a common currency come only in higher stages.[/ul][b]Answer:[/b] The size of the market is widened",
+"ofp": "e3f3d97c5a8805aa"
+},
+{
+"fp": "6631c001a7891fb7",
+"field": "option_a",
+"set": true,
+"new": "Farming, transportation, fishing and manufacturing",
+"ofp": "652bb8f90bd90e33"
+},
+{
+"fp": "6631c001a7891fb7",
+"field": "option_b",
+"set": true,
+"new": "Lumbering, banking, transportation and farming",
+"ofp": "652bb8f90bd90e33"
+},
+{
+"fp": "6631c001a7891fb7",
+"field": "option_c",
+"set": true,
+"new": "Fishing, lumbering, farming and mining",
+"ofp": "652bb8f90bd90e33"
+},
+{
+"fp": "6631c001a7891fb7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Primary activities take resources from nature.[br][b]Why the answer is right:[/b][ul][*]Fishing, lumbering, farming and mining.[/ul][b]Why the others are wrong:[/b][ul][*]Transport, banking and trade are tertiary.[/ul][b]Answer:[/b] Fishing, lumbering, farming and mining",
+"ofp": "652bb8f90bd90e33"
+},
+{
+"fp": "6631c001a7891fb7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Primary activities take resources from nature.[br][b]Why the answer is right:[/b][ul][*]Fishing, lumbering, farming and mining.[/ul][b]Why the others are wrong:[/b][ul][*]Transport, banking and trade are tertiary.[/ul][b]Answer:[/b] Fishing, Lumbering, farming and mining",
+"ofp": "084c32b6d34ee29e"
+},
+{
+"fp": "be367a1a2e0ea7b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Coal formed from plant remains, so it is organic.[br][b]Why the answer is right:[/b][ul][*]Coal.[/ul][b]Why the others are wrong:[/b][ul][*]Shale and grit are mechanically formed; gypsum is chemical.[/ul][b]Answer:[/b] Coal",
+"ofp": "9d9546d54b0d59fe"
+},
+{
+"fp": "be367a1a2e0ea7b3",
+"field": "correct_option",
+"old": "C",
+"new": "A",
+"ofp": "8af9774477aa8695"
+},
+{
+"fp": "be367a1a2e0ea7b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Coal formed from plant remains, so it is organic.[br][b]Why the answer is right:[/b][ul][*]Coal.[/ul][b]Why the others are wrong:[/b][ul][*]Shale and grit are mechanically formed; gypsum is chemical.[/ul][b]Answer:[/b] Coal",
+"ofp": "8af9774477aa8695"
+},
+{
+"fp": "2d0c209fbd6c55de",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A river's regime is the seasonal change in its volume.[br][b]Why the answer is right:[/b][ul][*]Seasonal variation in volume.[/ul][b]Why the others are wrong:[/b][ul][*]Speed of flow and load are other features.[/ul][b]Answer:[/b] Seasonal variation in the volume of water in a river",
+"ofp": "9be7a1c5bf6b26ca"
+},
+{
+"fp": "2d0c209fbd6c55de",
+"field": "correct_option",
+"old": "D",
+"new": "A",
+"ofp": "36493a1d94678ae3"
+},
+{
+"fp": "2d0c209fbd6c55de",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A river's regime is the seasonal change in its volume.[br][b]Why the answer is right:[/b][ul][*]Seasonal variation in volume.[/ul][b]Why the others are wrong:[/b][ul][*]Speed of flow and load are other features.[/ul][b]Answer:[/b] Seasonal variation in the volume of water in a river",
+"ofp": "36493a1d94678ae3"
+},
+{
+"fp": "660e8874f507025b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rye is a temperate cereal grown on ordinary farms.[br][b]Why the answer is right:[/b][ul][*]Rye.[/ul][b]Why the others are wrong:[/b][ul][*]Cocoa, oil palm and rubber are plantation crops.[/ul][b]Answer:[/b] Rye",
+"ofp": "85b0b0fcded60610"
+},
+{
+"fp": "660e8874f507025b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rye is a temperate cereal grown on ordinary farms.[br][b]Why the answer is right:[/b][ul][*]Rye.[/ul][b]Why the others are wrong:[/b][ul][*]Cocoa, oil palm and rubber are plantation crops.[/ul][b]Answer:[/b] Rye",
+"ofp": "29f9e4c984296c48"
+},
+{
+"fp": "6f9225050ae1989d",
+"field": "option_a",
+"set": true,
+"new": "fissure",
+"ofp": "9f6e5f09dcc3bd46"
+},
+{
+"fp": "6f9225050ae1989d",
+"field": "option_b",
+"set": true,
+"new": "vulcanicity",
+"ofp": "9f6e5f09dcc3bd46"
+},
+{
+"fp": "6f9225050ae1989d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Block mountains rise between faults.[br][b]Why the answer is right:[/b][ul][*]Faulting.[/ul][b]Why the others are wrong:[/b][ul][*]Vulcanicity builds volcanoes.[/ul][b]Answer:[/b] Faulting",
+"ofp": "9f6e5f09dcc3bd46"
+},
+{
+"fp": "6f9225050ae1989d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Block mountains rise between faults.[br][b]Why the answer is right:[/b][ul][*]Faulting.[/ul][b]Why the others are wrong:[/b][ul][*]Vulcanicity builds volcanoes.[/ul][b]Answer:[/b] Faulting",
+"ofp": "08c52b03aabe8c62"
+},
+{
+"fp": "c24eb2f874e27829",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rotation is turning on the axis; revolution is moving round the sun.[br][b]Why the answer is right:[/b][ul][*]The earth rotates on its axis and revolves round the sun.[/ul][b]Why the others are wrong:[/b][ul][*]Rotation gives day and night; revolution gives seasons.[/ul][b]Answer:[/b] The earth rotates on its axis while it revolves around the sun in an elliptical orbit",
+"ofp": "e5e5852c8e558fc1"
+},
+{
+"fp": "c24eb2f874e27829",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rotation is turning on the axis; revolution is moving round the sun.[br][b]Why the answer is right:[/b][ul][*]The earth rotates on its axis and revolves round the sun.[/ul][b]Why the others are wrong:[/b][ul][*]Rotation gives day and night; revolution gives seasons.[/ul][b]Answer:[/b] The earth rotates on its axis while it revolves round the sun on an elliptical orbit",
+"ofp": "589455061a589ebd"
+},
+{
+"fp": "f938d83169438b97",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rivers are routes, so settlements line their banks.[br][b]Why the answer is right:[/b][ul][*]Transportation.[/ul][b]Why the others are wrong:[/b][ul][*]Soil and security give other patterns.[/ul][b]Answer:[/b] Transportation",
+"ofp": "0a58237440022a3d"
+},
+{
+"fp": "f938d83169438b97",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rivers are routes, so settlements line their banks.[br][b]Why the answer is right:[/b][ul][*]Transportation.[/ul][b]Why the others are wrong:[/b][ul][*]Soil and security give other patterns.[/ul][b]Answer:[/b] Transportation",
+"ofp": "bcf3a5bc6fd0aeef"
+},
+{
+"fp": "cf545ae1b2e53a43",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rapid urban growth brings traffic congestion.[br][b]Why the answer is right:[/b][ul][*]Traffic congestion.[/ul][b]Why the others are wrong:[/b][ul][*]Jobs and healthcare are benefits.[/ul][b]Answer:[/b] Traffic congestion",
+"ofp": "d892134c2477f98c"
+},
+{
+"fp": "cf545ae1b2e53a43",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rapid urban growth brings traffic congestion.[br][b]Why the answer is right:[/b][ul][*]Traffic congestion.[/ul][b]Why the others are wrong:[/b][ul][*]Jobs and healthcare are benefits.[/ul][b]Answer:[/b] Traffic congestion",
+"ofp": "a3c5d19199469a86"
+},
+{
+"fp": "bc3589edfeaa2363",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Northings increase from south to north.[br][b]Why the answer is right:[/b][ul][*]South to North.[/ul][b]Why the others are wrong:[/b][ul][*]Eastings run west to east.[/ul][b]Answer:[/b] South to North",
+"ofp": "0f298a2add600d40"
+},
+{
+"fp": "bc3589edfeaa2363",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Northings increase from south to north.[br][b]Why the answer is right:[/b][ul][*]South to North.[/ul][b]Why the others are wrong:[/b][ul][*]Eastings run west to east.[/ul][b]Answer:[/b] South to North",
+"ofp": "f7d85614381a0ee5"
+},
+{
+"fp": "72b3bd91f2779994",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Road transport delivers door to door.[br][b]Why the answer is right:[/b][ul][*]Provides door-to-door services.[/ul][b]Why the others are wrong:[/b][ul][*]The others are disadvantages.[/ul][b]Answer:[/b] Provides door-to-door services",
+"ofp": "a852dc50a855a649"
+},
+{
+"fp": "72b3bd91f2779994",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Road transport delivers door to door.[br][b]Why the answer is right:[/b][ul][*]Provides door-to-door services.[/ul][b]Why the others are wrong:[/b][ul][*]The others are disadvantages.[/ul][b]Answer:[/b] Provides door-to-door services",
+"ofp": "187dace5c64952f0"
+},
+{
+"fp": "9354e9fc324f5a93",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] High birth rates cause rapid growth.[br][b]Why the answer is right:[/b][ul][*]High birth rate.[/ul][b]Why the others are wrong:[/b][ul][*]Death and emigration reduce population.[/ul][b]Answer:[/b] High birth rate",
+"ofp": "b234eec34944a87f"
+},
+{
+"fp": "9354e9fc324f5a93",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] High birth rates cause rapid growth.[br][b]Why the answer is right:[/b][ul][*]High birth rate.[/ul][b]Why the others are wrong:[/b][ul][*]Death and emigration reduce population.[/ul][b]Answer:[/b] High birth rate",
+"ofp": "ecddfd0e581be0f2"
+},
+{
+"fp": "02c81e854b90bd7a",
+"field": "option_c",
+"set": true,
+"new": "Kainji Dam",
+"ofp": "4a280f2b5d699bd6"
+},
+{
+"fp": "02c81e854b90bd7a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kainji Dam produces hydro-electricity.[br][b]Why the answer is right:[/b][ul][*]Kainji Dam.[/ul][b]Why the others are wrong:[/b][ul][*]Aso Rock, Zuma Rock and Jos Plateau are not HEP sources.[/ul][b]Answer:[/b] Kainji Dam",
+"ofp": "4a280f2b5d699bd6"
+},
+{
+"fp": "02c81e854b90bd7a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kainji Dam produces hydro-electricity.[br][b]Why the answer is right:[/b][ul][*]Kainji Dam.[/ul][b]Why the others are wrong:[/b][ul][*]Aso Rock, Zuma Rock and Jos Plateau are not HEP sources.[/ul][b]Answer:[/b] Kainji Dam",
+"ofp": "7788c2b268823161"
+},
+{
+"fp": "39af78d6113f11ca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Planting trees conserves the environment.[br][b]Why the answer is right:[/b][ul][*]Conservation of the environment.[/ul][b]Why the others are wrong:[/b][ul][*]The others are harms.[/ul][b]Answer:[/b] Conservation of the environment",
+"ofp": "6d67e487d62444b5"
+},
+{
+"fp": "39af78d6113f11ca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Planting trees conserves the environment.[br][b]Why the answer is right:[/b][ul][*]Conservation of the environment.[/ul][b]Why the others are wrong:[/b][ul][*]The others are harms.[/ul][b]Answer:[/b] Conservation of the environment",
+"ofp": "2077b364d37683f7"
+},
+{
+"fp": "c63ea96f18262845",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Crude oil is used up and not replaced.[br][b]Why the answer is right:[/b][ul][*]Crude oil.[/ul][b]Why the others are wrong:[/b][ul][*]Sun, wind and forests renew.[/ul][b]Answer:[/b] Crude oil",
+"ofp": "4de5cd7e34aef956"
+},
+{
+"fp": "c63ea96f18262845",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Crude oil is used up and not replaced.[br][b]Why the answer is right:[/b][ul][*]Crude oil.[/ul][b]Why the others are wrong:[/b][ul][*]Sun, wind and forests renew.[/ul][b]Answer:[/b] Crude oil",
+"ofp": "c5bec62a65250133"
+},
+{
+"fp": "e4e6fe09fe4dd368",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Settlements are classed by shape, function, population density and location, not by age.[br][b]Why the answer is right:[/b][ul][*]Age.[/ul][b]Why the others are wrong:[/b][ul][*]The other four are used.[/ul][b]Answer:[/b] Age",
+"ofp": "b8c5c64f41f98f64"
+},
+{
+"fp": "e4e6fe09fe4dd368",
+"field": "correct_option",
+"old": "C",
+"new": "E",
+"ofp": "b80b921135c88b04"
+},
+{
+"fp": "e4e6fe09fe4dd368",
+"field": "option_b",
+"set": true,
+"new": "number of people per settlement",
+"ofp": "b80b921135c88b04"
+},
+{
+"fp": "e4e6fe09fe4dd368",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Settlements are classed by layout, size, function and density, not by the type of people.[br][b]Why the answer is right:[/b][ul][*]The type of people.[/ul][b]Why the others are wrong:[/b][ul][*]The other four are used.[/ul][b]Answer:[/b] The type of people that live in the area",
+"ofp": "b80b921135c88b04"
+},
+{
+"fp": "dbbde5cb0099617f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] East Africa's savannas are famous for wildlife and game parks.[br][b]Why the answer is right:[/b][ul][*]Wildlife.[/ul][b]Why the others are wrong:[/b][ul][*]They are not mainly known for minerals or industry.[/ul][b]Answer:[/b] Wild life",
+"ofp": "f2dcd8c73b7b3794"
+},
+{
+"fp": "dbbde5cb0099617f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] East Africa's savannas are famous for wildlife and game parks.[br][b]Why the answer is right:[/b][ul][*]Wildlife.[/ul][b]Why the others are wrong:[/b][ul][*]They are not mainly known for minerals or industry.[/ul][b]Answer:[/b] Wildlife",
+"ofp": "aded88abc3ce84fa"
+},
+{
+"fp": "8469f4792f816779",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The passage is about the modern craze for buying new clothes for every occasion.[br][b]Why the answer is right:[/b][ul][*]It covers ladies, gentlemen and students, so the plain title fits best.[/ul][b]Why the others are wrong:[/b][ul][*]The other titles cover only one group or side issue.[/ul][b]Answer:[/b] Fashion craze",
+"ofp": "e6592f48d273399b"
+},
+{
+"fp": "8469f4792f816779",
+"field": "option_a",
+"set": true,
+"new": "preparation for nuclear war on the third world countries",
+"ofp": "45d3586b3c969de7"
+},
+{
+"fp": "8469f4792f816779",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The passage says a nuclear war in the north would spread to developing countries.[br][b]Why the answer is right:[/b][ul][*]It describes the likely effects on third world countries.[/ul][b]Why the others are wrong:[/b][ul][*]It is not about preparing for war, strategies, or merits and demerits.[/ul][b]Answer:[/b] Possible effects of nuclear war on third world countries",
+"ofp": "45d3586b3c969de7"
+},
+{
+"fp": "8469f4792f816779",
+"field": "correct_option",
+"old": "B",
+"new": "A",
+"ofp": "056ef978e3817b5a"
+},
+{
+"fp": "8469f4792f816779",
+"field": "option_c",
+"set": true,
+"new": "The Nigerian and Senegalese Teams",
+"ofp": "056ef978e3817b5a"
+},
+{
+"fp": "8469f4792f816779",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The passage follows the Super Eagles at the 2002 World Cup and what they must improve.[br][b]Why the answer is right:[/b][ul][*]The Eagles are the focus throughout.[/ul][b]Why the others are wrong:[/b][ul][*]Senegal and the tournament are mentioned only as background.[/ul][b]Answer:[/b] The Eagles in World Cup 2002",
+"ofp": "056ef978e3817b5a"
+},
+{
+"fp": "8469f4792f816779",
+"field": "correct_option",
+"old": "A",
+"new": "B",
+"ofp": "9c9752f32c5d099b"
+},
+{
+"fp": "8469f4792f816779",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The passage describes bird flu reaching Nigeria and the steps taken and suggested to stop it.[br][b]Why the answer is right:[/b][ul][*]Most of it is about controlling the pandemic.[/ul][b]Why the others are wrong:[/b][ul][*]Casualties and HIV/AIDS are side points; it is not about all epidemics.[/ul][b]Answer:[/b] Controlling the Bird Flu Pandemic in Nigeria",
+"ofp": "9c9752f32c5d099b"
+},
+{
+"fp": "8469f4792f816779",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The passage argues that radio and television should be used to teach in Nigeria.[br][b]Why the answer is right:[/b][ul][*]It ends by calling for school broadcasts to be promoted.[/ul][b]Why the others are wrong:[/b][ul][*]The other titles are narrower than the passage.[/ul][b]Answer:[/b] The need to promote teaching and learning through radio and television in Nigeria",
+"ofp": "b45a3ed9706c76c2"
+},
+{
+"fp": "8469f4792f816779",
+"field": "option_d",
+"set": true,
+"new": "Why Nigerian Lecturers Sell Handouts",
+"ofp": "fb2f4ebe4ecf6ff0"
+},
+{
+"fp": "8469f4792f816779",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The passage reports that Nigerians hardly read and depend on handouts.[br][b]Why the answer is right:[/b][ul][*]Its main idea is the poor reading culture.[/ul][b]Why the others are wrong:[/b][ul][*]Publishers, writers and handouts are details.[/ul][b]Answer:[/b] Poor Reading Culture in Nigeria",
+"ofp": "fb2f4ebe4ecf6ff0"
+},
+{
+"fp": "8469f4792f816779",
+"field": "correct_option",
+"old": "D",
+"new": "B",
+"ofp": "2d8e2fdbffc1c6b3"
+},
+{
+"fp": "8469f4792f816779",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The passage explains socio-political change and the reasons that cause it.[br][b]Why the answer is right:[/b][ul][*]Its focus is why political change happens.[/ul][b]Why the others are wrong:[/b][ul][*]It is not mainly about empowerment, power struggles or the elements of politics.[/ul][b]Answer:[/b] Reasons for Political Change",
+"ofp": "2d8e2fdbffc1c6b3"
+},
+{
+"fp": "8469f4792f816779",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The passage lists features of snakes: cold blood, diet, habitats and spread.[br][b]Why the answer is right:[/b][ul][*]It describes several characteristics.[/ul][b]Why the others are wrong:[/b][ul][*]Feeding or one feature alone is too narrow.[/ul][b]Answer:[/b] Some Characteristics of Snakes",
+"ofp": "1cc89a5b6028ce89"
+},
+{
+"fp": "6b4adf1876f84b15",
+"field": "correct_option",
+"old": "D",
+"new": "C",
+"ofp": "1e4e05390a4f9309"
+},
+{
+"fp": "6b4adf1876f84b15",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'We now have a very ___ marketplace in which people feel a need for personal intimacy and excellent service.'[br][b]Why the answer is right:[/b][ul][*]Sensitive fits: buyers react to how they are treated.[/ul][b]Why the others are wrong:[/b][ul][*]Tangible, rowdy and desirable do not fit.[/ul][b]Answer:[/b] Sensitive",
+"ofp": "1e4e05390a4f9309"
+},
+{
+"fp": "6b4adf1876f84b15",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'there are bound to be other lasting and ___ consequences'.[br][b]Why the answer is right:[/b][ul][*]Parallel fits: other effects that happen alongside famine.[/ul][b]Why the others are wrong:[/b][ul][*]Longitudinal, objective and simultaneous do not fit the meaning.[/ul][b]Answer:[/b] Parallel",
+"ofp": "8be853d2a34977d2"
+},
+{
+"fp": "1caffb7d178f0401",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ENTIRELY is stressed, so it answers a question asking whether it was done only partly.[br][b]Why the answer is right:[/b][ul][*]Did the researcher partly reject the misleading conclusion?[/ul][b]Why the others are wrong:[/b][ul][*]The other questions already mean 'entirely'.[/ul][b]Answer:[/b] Did the researcher partly reject the misleading conclusion?",
+"ofp": "075cba3b734b51a3"
+},
+{
+"fp": "1caffb7d178f0401",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ENTIRELY is stressed, so it answers a question asking whether it was done only partly.[br][b]Why the answer is right:[/b][ul][*]Did the researcher partly reject the misleading conclusion?[/ul][b]Why the others are wrong:[/b][ul][*]The other questions already mean 'entirely'.[/ul][b]Answer:[/b] Did the researcher partly reject the misleading conclusion?",
+"ofp": "2c524a7f327f3ee5"
+},
+{
+"fp": "296b410c46c48f1c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] PRECISELY is stressed, so it answers a question asking whether it was done vaguely.[br][b]Why the answer is right:[/b][ul][*]Did the witness vaguely describe the sequence of events?[/ul][b]Why the others are wrong:[/b][ul][*]The other questions already mean 'precisely'.[/ul][b]Answer:[/b] Did the witness vaguely describe the sequence of events?",
+"ofp": "e983a75acdb6376e"
+},
+{
+"fp": "296b410c46c48f1c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] PRECISELY is stressed, so it answers a question asking whether it was done vaguely.[br][b]Why the answer is right:[/b][ul][*]Did the witness vaguely describe the sequence of events?[/ul][b]Why the others are wrong:[/b][ul][*]The other questions already mean 'precisely'.[/ul][b]Answer:[/b] Did the witness vaguely describe the sequence of events?",
+"ofp": "1393e858d5f201a0"
+},
+{
+"fp": "9bc80bc16a616fec",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'When a young girl helps her mother in preparing the family …, she is learning ___ skills in an informal set-up'.[br][b]Why the answer is right:[/b][ul][*]culinary fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Culinary",
+"ofp": "d98245b82b4e5412"
+},
+{
+"fp": "9bc80bc16a616fec",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'After a heavy ___ of an area, they may not reappear for ten or fourteen years'.[br][b]Why the answer is right:[/b][ul][*]invasion fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Invasion",
+"ofp": "162e016949aeef23"
+},
+{
+"fp": "9bc80bc16a616fec",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Year in year out, the farmers eke out their ___ from the land tilled with hoes and such other simple implements'.[br][b]Why the answer is right:[/b][ul][*]livelihood fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Livelihood",
+"ofp": "16eaff22cbeabe81"
+},
+{
+"fp": "9bc80bc16a616fec",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'If the advantages of international trade and division of labour are as strong and ___ as economists assert, the student of international trade may well be puzzled by the'.[br][b]Why the answer is right:[/b][ul][*]irrefutable fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Irrefutable",
+"ofp": "491fc44c636841fe"
+},
+{
+"fp": "9bc80bc16a616fec",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'It is not only in the civil service that administrators are ___'.[br][b]Why the answer is right:[/b][ul][*]needed fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Needed",
+"ofp": "50fe5429a87c8dbf"
+},
+{
+"fp": "9bc80bc16a616fec",
+"field": "correct_option",
+"old": "D",
+"new": "A",
+"ofp": "efa5ad7cd2917831"
+},
+{
+"fp": "9bc80bc16a616fec",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is the numbered gap in the passage.[br][b]Why the answer is right:[/b][ul][*]divergent fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Divergent",
+"ofp": "efa5ad7cd2917831"
+},
+{
+"fp": "69be8693d614540e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Mankind has been ravaged by many virus and … diseases such as measles, tuberculosis, diarrhoea and many others including … known also as the common cold. ___ outbreaks of'.[br][b]Why the answer is right:[/b][ul][*]sporadic fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Sporadic",
+"ofp": "54ea67af57ce4904"
+},
+{
+"fp": "69be8693d614540e",
+"field": "correct_option",
+"old": "B",
+"new": "E",
+"ofp": "c0d85420558d1152"
+},
+{
+"fp": "69be8693d614540e",
+"field": "option_d",
+"set": true,
+"new": "repellent",
+"ofp": "c0d85420558d1152"
+},
+{
+"fp": "69be8693d614540e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'DT ___ has proved particularly effective'.[br][b]Why the answer is right:[/b][ul][*]insecticide fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Insecticide",
+"ofp": "c0d85420558d1152"
+},
+{
+"fp": "69be8693d614540e",
+"field": "option_b",
+"set": true,
+"new": "holding",
+"ofp": "93ad7a2a3183e919"
+},
+{
+"fp": "69be8693d614540e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'To make land available to more people, the land ___ practices in most parts of the nation need to be revised'.[br][b]Why the answer is right:[/b][ul][*]tenure fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Tenure",
+"ofp": "93ad7a2a3183e919"
+},
+{
+"fp": "69be8693d614540e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is the numbered gap in the passage.[br][b]Why the answer is right:[/b][ul][*]cash fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Cash",
+"ofp": "6ba55706fbc43f94"
+},
+{
+"fp": "69be8693d614540e",
+"field": "correct_option",
+"old": "A",
+"new": "D",
+"ofp": "736c3b86542269c9"
+},
+{
+"fp": "69be8693d614540e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'If a conference is called to consider a reduction of ___, a country that had imposed no restrictions on imports would find itself at a …, since it would have no … to offe'.[br][b]Why the answer is right:[/b][ul][*]tariffs fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Tariffs",
+"ofp": "736c3b86542269c9"
+},
+{
+"fp": "69be8693d614540e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'I say the sky is the … for those who are ___'.[br][b]Why the answer is right:[/b][ul][*]industrious fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Industrious",
+"ofp": "47f969580f279c86"
+},
+{
+"fp": "69be8693d614540e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Any writer needs time to … the context and … suitable words from the very many ___ options that can be used to described any situation'.[br][b]Why the answer is right:[/b][ul][*]possible fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Possible",
+"ofp": "7ebb97a3b7adbb7a"
+},
+{
+"fp": "fbd64b303e1be531",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'More effective treatment of complications arising from these childhood diseases using penicillin and other ___ has also helped to reduce the … rate among children'.[br][b]Why the answer is right:[/b][ul][*]antibiotics fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Antibiotics",
+"ofp": "6c0ceaf564abe03d"
+},
+{
+"fp": "fbd64b303e1be531",
+"field": "correct_option",
+"old": "B",
+"new": "C",
+"ofp": "5057843c35448653"
+},
+{
+"fp": "fbd64b303e1be531",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'From these and other sources, government is able to raise ___ with which it carries out its … which include administration and the … of services'.[br][b]Why the answer is right:[/b][ul][*]money fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Money",
+"ofp": "5057843c35448653"
+},
+{
+"fp": "fbd64b303e1be531",
+"field": "correct_option",
+"old": "C",
+"new": "A",
+"ofp": "1c3b97a69b71e2e4"
+},
+{
+"fp": "fbd64b303e1be531",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The ___ of a family brings with it a rise in social …'.[br][b]Why the answer is right:[/b][ul][*]rearing fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Rearing",
+"ofp": "1c3b97a69b71e2e4"
+},
+{
+"fp": "fbd64b303e1be531",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'However, his inspector felt that there were sufficient ingredients in the case to warrant ___'.[br][b]Why the answer is right:[/b][ul][*]prosecution fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Prosecution",
+"ofp": "7fdca7ea0a4a660a"
+},
+{
+"fp": "fbd64b303e1be531",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'By using ___, several internal parts of the patient's body were photographed … and pain-killing injections were given'.[br][b]Why the answer is right:[/b][ul][*]x-ray fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] X-ray",
+"ofp": "7c9ef046415b591c"
+},
+{
+"fp": "fbd64b303e1be531",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'She turned on the ___ and started washing it took her thirty minutes to turn the dirty plates and … into gleaming pieces'.[br][b]Why the answer is right:[/b][ul][*]tap fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Tap",
+"ofp": "b6e52fa05b71513b"
+},
+{
+"fp": "fbd64b303e1be531",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Trachoma could cause blindness, so Mrs Dada had to protect her family from this ___ disease'.[br][b]Why the answer is right:[/b][ul][*]contagious fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Contagious",
+"ofp": "f3f1c37b57c9eedb"
+},
+{
+"fp": "b980ccb3f10e7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The brain controls the emotions, the ___, and indeed all the functions of the body'.[br][b]Why the answer is right:[/b][ul][*]nerves fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Nerves",
+"ofp": "79eff6e1b1658e68"
+},
+{
+"fp": "b980ccb3f10e7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'It was hard to … a living from the ___ without modern farming …, and a single year of crop … could mean famine and therefore death'.[br][b]Why the answer is right:[/b][ul][*]soil fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Soil",
+"ofp": "740504de13221d69"
+},
+{
+"fp": "b980ccb3f10e7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Olumide, the …, he was advised to … a ___ rather than a … cover'.[br][b]Why the answer is right:[/b][ul][*]comprehensive policy fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Comprehensive policy",
+"ofp": "2f61285dab5c6145"
+},
+{
+"fp": "b980ccb3f10e7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The … did not seem particularly interested in the ___events'.[br][b]Why the answer is right:[/b][ul][*]field fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Field",
+"ofp": "39a1d8e8ba1e6582"
+},
+{
+"fp": "b980ccb3f10e7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Most firms often seek … against fire, theft, fraud and other … happenings for which they pay ___ to the insurance companies'.[br][b]Why the answer is right:[/b][ul][*]premiums fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Premiums",
+"ofp": "093a326b399b3225"
+},
+{
+"fp": "b980ccb3f10e7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Oil is perhaps the most sought – after of all … How ever, a major difficulty in its … is that oil ___ are very often below the sea …'.[br][b]Why the answer is right:[/b][ul][*]fields fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Fields",
+"ofp": "32c4bde333be63b6"
+},
+{
+"fp": "b980ccb3f10e7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The ___ of labour is always far greater than the number of -80 provided'.[br][b]Why the answer is right:[/b][ul][*]supply fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Supply",
+"ofp": "9138f4b78a4412f1"
+},
+{
+"fp": "b980ccb3f10e7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is the numbered gap in the passage.[br][b]Why the answer is right:[/b][ul][*]cabins fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Cabins",
+"ofp": "9915b335b4b31a2f"
+},
+{
+"fp": "b980ccb3f10e7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The … is caused by ___, which are carried by the … anopheles mosquito'.[br][b]Why the answer is right:[/b][ul][*]parasites fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Parasites",
+"ofp": "9f94cf96f4344a75"
+},
+{
+"fp": "b980ccb3f10e7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Although it was well before mid-day, the blacksmith was already sweating from the ___ from the small …'.[br][b]Why the answer is right:[/b][ul][*]heat fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Heat",
+"ofp": "28fc2f32f8438347"
+},
+{
+"fp": "b980ccb3f10e7a71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Next, he glances at the … of the leading stories and then the ___ that are printed underneath the pictures on the front and back pages'.[br][b]Why the answer is right:[/b][ul][*]captions fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Captions",
+"ofp": "36883621c60e7b62"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "option_d",
+"set": true,
+"new": "detected",
+"ofp": "66466648006e8b41"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'It is in the brain that all … are sent and there ___'.[br][b]Why the answer is right:[/b][ul][*]interpreted fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Interpreted",
+"ofp": "66466648006e8b41"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "option_c",
+"set": true,
+"new": "disease",
+"ofp": "a34633e8761cdfa4"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'It was hard to … a living from the … without modern farming …, and a single year of crop ___ could mean famine and therefore death'.[br][b]Why the answer is right:[/b][ul][*]failure fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Failure",
+"ofp": "a34633e8761cdfa4"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "correct_option",
+"old": "C",
+"new": "A",
+"ofp": "e37d959575fbf4f4"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Mr Olumide had carefully explained the merits and demerits of both types, which included the fact that one was far more ___ than the other'.[br][b]Why the answer is right:[/b][ul][*]expensive fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Expensive",
+"ofp": "e37d959575fbf4f4"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "correct_option",
+"old": "A",
+"new": "B",
+"ofp": "af0127857fbb8773"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The … was taken by the State Administrator who was the special ___'.[br][b]Why the answer is right:[/b][ul][*]guest of honour fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Guest of honour",
+"ofp": "af0127857fbb8773"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The payments usually very according to the … to be ___'.[br][b]Why the answer is right:[/b][ul][*]covered fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Covered",
+"ofp": "de8a4a9c091d6fe7"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'As a result, the search for oil is very expensive, and unless oil is found there in ___ quantities the companies or governments involved are liable to lose heavily'.[br][b]Why the answer is right:[/b][ul][*]commercial fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Commercial",
+"ofp": "894373083265aa70"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Birds are instantly recognizable ___ perhaps because of their ability to …'.[br][b]Why the answer is right:[/b][ul][*]creatures fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Creatures",
+"ofp": "67e891d4c8e41a68"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "correct_option",
+"old": "D",
+"new": "B",
+"ofp": "ca7cc7b2b2e29fa0"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'It is the responsibility of the government to create jobs and organize ___ programmes in order to achieve greater employment'.[br][b]Why the answer is right:[/b][ul][*]crash fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Crash",
+"ofp": "ca7cc7b2b2e29fa0"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Disc jockeys often have regular fans who … special … if you own a good and efficient transistor radio with several ___ and an …, you can easily … worthwhile programmes fr'.[br][b]Why the answer is right:[/b][ul][*]wave-bands fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Wave-bands",
+"ofp": "2088cfad60263ab4"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'In some cases, and because of the long hours of service of inter-city or inter-state trains, ___ and … are available in addition to coaches'.[br][b]Why the answer is right:[/b][ul][*]dining cars fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Dining cars",
+"ofp": "ee1908c38ebd9de8"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The mosquito is infected when it bites a man who is already carrying malaria parasites in his ___; if the mosquito bites another person after about two weeks, the disease'.[br][b]Why the answer is right:[/b][ul][*]blood fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Blood",
+"ofp": "4549a442f89ee37e"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'He had an assistant who was energetically pumping the ___ that was fanning the charcoal into bright red …'.[br][b]Why the answer is right:[/b][ul][*]bellows fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Bellows",
+"ofp": "4e9a81ed6ea97214"
+},
+{
+"fp": "5a3026f45303d35e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'He has his favourite … and he especially loves to read the ___ which are usually written by editors'.[br][b]Why the answer is right:[/b][ul][*]editorials fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Editorials",
+"ofp": "5f44e325ee112b01"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Yet the brain is very ___, reduce or stop its supply of … and blood, and its owner dies or suffers a …'.[br][b]Why the answer is right:[/b][ul][*]fragile fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Fragile",
+"ofp": "841f249f10f687a8"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Illnesses as … and as … as influenza could kill a Stone Age man weakened by hunger; appendicitis was always … before the days of modern ___'.[br][b]Why the answer is right:[/b][ul][*]surgery fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Surgery",
+"ofp": "f70163ea4a139b7b"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Unfortunately, the same could not be said for his friend, Jackson, whose car was a total … after a ___ with a truck'.[br][b]Why the answer is right:[/b][ul][*]collision fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Collision",
+"ofp": "33a7bb1ad099a8de"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'In the second half, one of our players was shown a ___ for a rough …'.[br][b]Why the answer is right:[/b][ul][*]red card fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Red card",
+"ofp": "f7394d3a24b6c22c"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "option_a",
+"set": true,
+"new": "recognition",
+"ofp": "8da4ca8824b940d9"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'A …number is given to the insured for proper ___ if you have just bought a new car, it is advisable to take a … policy rather than a …, for more risks are covered in the'.[br][b]Why the answer is right:[/b][ul][*]identification fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Identification",
+"ofp": "8da4ca8824b940d9"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "correct_option",
+"old": "D",
+"new": "A",
+"ofp": "7739c02755fcc442"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'This drill goes down thousands of feet until oil or a ___ of gas is reached'.[br][b]Why the answer is right:[/b][ul][*]pocket fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Pocket",
+"ofp": "7739c02755fcc442"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Everyone, however, agrees on the characteristics that a bird possesses: two …, feathers two legs, a toothless ___, warm blood, and the ability to … eggs'.[br][b]Why the answer is right:[/b][ul][*]beak fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Beak",
+"ofp": "2f6b7abe4253b578"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'A man with a regular job will be able to feed himself and save a little in the bank which will earn him some ___'.[br][b]Why the answer is right:[/b][ul][*]interest fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Interest",
+"ofp": "f6bedacf41df9ac1"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Important international events are often ___ by satellite all over the world and can be … live on television in your home'.[br][b]Why the answer is right:[/b][ul][*]transmitted fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Transmitted",
+"ofp": "80ddffafd3c19492"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "correct_option",
+"old": "D",
+"new": "A",
+"ofp": "4601cbb86482de11"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Some trains offer ___ services, transporting goods'.[br][b]Why the answer is right:[/b][ul][*]freight fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Freight",
+"ofp": "4601cbb86482de11"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'In order to prevent malaria, mosquitoes must be …, and their ___ grounds must be completely destroyed'.[br][b]Why the answer is right:[/b][ul][*]breeding fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Breeding",
+"ofp": "bf3605129bb13e3b"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Quickly picking up a ___, he began to beat it into the shape he wanted'.[br][b]Why the answer is right:[/b][ul][*]hammer fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Hammer",
+"ofp": "f5aa8c13fed733e6"
+},
+{
+"fp": "dc5f2fa38fa19226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'However, whatever gloominess these bring about is quickly wiped away by the excitement from the ___ pages'.[br][b]Why the answer is right:[/b][ul][*]sports fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Sports",
+"ofp": "0e06afe84dcd131d"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Yet the brain is very …, reduce or stop its supply of … and blood, and its owner dies or suffers a ___'.[br][b]Why the answer is right:[/b][ul][*]stroke fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Stroke",
+"ofp": "c4244b5d1e620eee"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "correct_option",
+"old": "C",
+"new": "B",
+"ofp": "f1cf87468efc7b47"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Under these conditions, the human race needed to … at a high ___ just to keep in existence'.[br][b]Why the answer is right:[/b][ul][*]rate fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Rate",
+"ofp": "f1cf87468efc7b47"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'He could not even make any claim for …, because he was not ___ at all Jackson's experience clearly points to the need for insurance … to educate prospective … on the bene'.[br][b]Why the answer is right:[/b][ul][*]insured fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Insured",
+"ofp": "633ea4508a3ce293"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Although our opponents were awarded a ___, our … was so smart that he did not concede a goal'.[br][b]Why the answer is right:[/b][ul][*]penalty-kick fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Penalty-kick",
+"ofp": "df7aa90515d60378"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'A …number is given to the insured for proper … if you have just bought a new car, it is advisable to take a … policy rather than a ___, for more risks are covered in the'.[br][b]Why the answer is right:[/b][ul][*]third party fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Third party",
+"ofp": "b2cf1b452349e7f5"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'In the case of gas this is normally done by laying a … below the sea, but oil on reaching the top of the well is more often transported in its ___ state by …'.[br][b]Why the answer is right:[/b][ul][*]crude fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Crude",
+"ofp": "04dc9d83722cdb1c"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The modern system of ___ birds is like a pyramid, with the base formed by 8,514 different …'.[br][b]Why the answer is right:[/b][ul][*]classifying fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Classifying",
+"ofp": "325e24a96a3eee00"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Sally and Jake had to share the same house because of ___ difficulties'.[br][b]Why the answer is right:[/b][ul][*]accommodation fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Accommodation",
+"ofp": "651024701ae686ba"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "correct_option",
+"old": "C",
+"new": "B",
+"ofp": "0a022239cc99bb6d"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Most trains have ___ to push or pull them to prevent them from turning around'.[br][b]Why the answer is right:[/b][ul][*]locomotives fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Locomotives",
+"ofp": "0a022239cc99bb6d"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is the numbered gap in the passage.[br][b]Why the answer is right:[/b][ul][*]infection fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Infection",
+"ofp": "0f226e18b4c2f6b4"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'After he had achieved the shape he wanted, he threw it into a wooden ___ filled with water, where other blackened the objects lay'.[br][b]Why the answer is right:[/b][ul][*]trough fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Trough",
+"ofp": "209fb6184c6ea296"
+},
+{
+"fp": "186e9465fb3ebe9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'After examining her, the doctor said that the child didn’t have much … to the parasites, which the laboratory ___ discovered in her blood …'.[br][b]Why the answer is right:[/b][ul][*]technician fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Technician",
+"ofp": "f34a44b9f2992994"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The … harped on Hagler's op previous fights and ___ an easy victory over his …, I then read through the … which usually states the paper's opinion on current issues'.[br][b]Why the answer is right:[/b][ul][*]predicted fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Predicted",
+"ofp": "005fbc217f0fe530"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'PASSAGE B: When my elder brother decided to ___ a current account with United Bank for Africa, he walked into one of its … and obtained the necessary … which he completed'.[br][b]Why the answer is right:[/b][ul][*]open fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Open",
+"ofp": "6c38bbb8a6f82e0c"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The streets were often … of the usual hustle and ___ that characterized city life'.[br][b]Why the answer is right:[/b][ul][*]bustle fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Bustle",
+"ofp": "822a6c7d05c7d8e3"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Soon the aircraft began to ___ for … and in a few moments, we were … in no time,we were lost in the …'.[br][b]Why the answer is right:[/b][ul][*]taxi fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Taxi",
+"ofp": "3d431c56d6d256cb"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Telephones are connected to each other by wires that transmit ___ by electric …'.[br][b]Why the answer is right:[/b][ul][*]sound fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Sound",
+"ofp": "4bbb7890e7cca024"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'When … is submitted by an author, the publisher sends it to ___ to know if it is actually publishable'.[br][b]Why the answer is right:[/b][ul][*]an assessor fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] An assessor",
+"ofp": "f20c882bca13a6fe"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'With it, we pass vital ___ to one another either … or by non-vocal methods, such as …'.[br][b]Why the answer is right:[/b][ul][*]information fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Information",
+"ofp": "eee4d6f62f4542a4"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The rest of the land is used for the ___ of food'.[br][b]Why the answer is right:[/b][ul][*]production fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Production",
+"ofp": "a1382078e79c3fad"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Sally … her boyfriend to her parents, who approved of their getting … Jake in turn took his ___ to his parents'.[br][b]Why the answer is right:[/b][ul][*]fiancee fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Fiancee",
+"ofp": "c57cf8cb82ced3e5"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The trees were …, the ground was cleared and …, and the workers brought out various ___ with which they measured a marked the …'.[br][b]Why the answer is right:[/b][ul][*]equipment fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Equipment",
+"ofp": "0e8410c4c966a94e"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The standard fishing method is to put a … or ___ on a hook'.[br][b]Why the answer is right:[/b][ul][*]lure fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Lure",
+"ofp": "753408c359cf17ca"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'National … and ___ reserves were established'.[br][b]Why the answer is right:[/b][ul][*]game fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Game",
+"ofp": "f070b089f25001d7"
+},
+{
+"fp": "8e7466a5267daadb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'This was caused by the trachoma virus which could not be seen under a ___ because it is smaller than bacterial …'.[br][b]Why the answer is right:[/b][ul][*]microscope fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Microscope",
+"ofp": "5e563aefe14ffb1e"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The ___ were very many'.[br][b]Why the answer is right:[/b][ul][*]advertisements fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Advertisements",
+"ofp": "a9f97feb39901e2d"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is the numbered gap in the passage.[br][b]Why the answer is right:[/b][ul][*]manager fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Manager",
+"ofp": "637e5584b9c8d201"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'There he would find long … of haphazardly parked vehicles waiting to buy the non-existent fuel from the idle ___'.[br][b]Why the answer is right:[/b][ul][*]pumps fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Pumps",
+"ofp": "26b7afa0488bf087"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "correct_option",
+"old": "D",
+"new": "B",
+"ofp": "ec2eee1d59b6c270"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Soon the aircraft began to … for … and in a few moments, we were … in no time,we were lost in the ___'.[br][b]Why the answer is right:[/b][ul][*]clouds fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Clouds",
+"ofp": "ec2eee1d59b6c270"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'There are local and international ___'.[br][b]Why the answer is right:[/b][ul][*]calls fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Calls",
+"ofp": "5e267b52049d60bd"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'In a good publishing house, there is … section which is concerned with ___ the manuscript and correcting both the spelling and typing errors'.[br][b]Why the answer is right:[/b][ul][*]proof-reading fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Proof-reading",
+"ofp": "cb699afae0c03208"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Freedom of ___ is in fact, a widely contested issue throughout the world some have therefore, assumed that communication is the … of only humans'.[br][b]Why the answer is right:[/b][ul][*]speech fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Speech",
+"ofp": "13207609cd088f9c"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The greater part of this area consists of ___ land ploughed up for crops of grain, roots or just grass fields used for permanent …'.[br][b]Why the answer is right:[/b][ul][*]arable fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Arable",
+"ofp": "b3e4678f107fa703"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'There was a large attendance that day and the … priest advised the ___ to remain … to each other all their lives and never …'.[br][b]Why the answer is right:[/b][ul][*]couple fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Couple",
+"ofp": "1503779fd4c1d50d"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Then the … was dug and the ___ were brought from somewhere else … was made from a mixture of sand cement and water, and the walls grew before our very eyes'.[br][b]Why the answer is right:[/b][ul][*]blocks fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Blocks",
+"ofp": "0853f1e9ee0d4130"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'This method is more reliable than to watch for ___ on the water surface'.[br][b]Why the answer is right:[/b][ul][*]waves fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Waves",
+"ofp": "186b338143990cba"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'As a result of over-grazing, hundreds may die of ___'.[br][b]Why the answer is right:[/b][ul][*]starvation fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Starvation",
+"ofp": "21acdff7ad644fb2"
+},
+{
+"fp": "f1a5977a4ba0dfda",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Therefore, Mrs Coker should protect her family from this … disease she should maintain a high standard of ___ by … her towels and face cloths'.[br][b]Why the answer is right:[/b][ul][*]hygiene fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Hygiene",
+"ofp": "2c4a3a6d8de87775"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'There was only one ___ by an artist whose intention was clearly to … readers'.[br][b]Why the answer is right:[/b][ul][*]cartoon fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Cartoon",
+"ofp": "b73e8a12b5cebcde"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'He was then given paying in ___'.[br][b]Why the answer is right:[/b][ul][*]slips fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Slips",
+"ofp": "1d1b52a453d049cc"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Even car owners used the few ___ buses, the drivers of which had increased the … by anything from 100 to 500 percent'.[br][b]Why the answer is right:[/b][ul][*]available fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Available",
+"ofp": "3daa114eb9941c64"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'A beautiful young ___ was meanwhile standing in the …, close to the cockpit demonstrating security … in the event of an emergency'.[br][b]Why the answer is right:[/b][ul][*]air-hostess fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Air-hostess",
+"ofp": "9a18982786ffe248"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'You have to ___ a number'.[br][b]Why the answer is right:[/b][ul][*]dial fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Dial",
+"ofp": "7fac26cb5c25967e"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "option_a",
+"set": true,
+"new": "typewritten",
+"ofp": "5821d6906b488d99"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'After this, the manuscript is ___ in readiness for …'.[br][b]Why the answer is right:[/b][ul][*]typeset fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Typeset",
+"ofp": "5821d6906b488d99"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "correct_option",
+"old": "D",
+"new": "A",
+"ofp": "25f1e4472f80755a"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Freedom of … is in fact, a widely contested issue throughout the world some have therefore, assumed that communication is the ___ of only humans'.[br][b]Why the answer is right:[/b][ul][*]preserve fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Preserve",
+"ofp": "25f1e4472f80755a"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The greater part of this area consists of … land ploughed up for crops of grain, roots or just grass fields used for permanent ___'.[br][b]Why the answer is right:[/b][ul][*]pasture fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Pasture",
+"ofp": "4c0fd7b9350e9903"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "correct_option",
+"old": "C",
+"new": "D",
+"ofp": "9c6d1816e5eb3d0c"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'There was a large attendance that day and the … priest advised the … to remain ___ to each other all their lives and never …'.[br][b]Why the answer is right:[/b][ul][*]faithful fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Faithful",
+"ofp": "9c6d1816e5eb3d0c"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Then the … was dug and the … were brought from somewhere else ___ was made from a mixture of sand cement and water, and the walls grew before our very eyes'.[br][b]Why the answer is right:[/b][ul][*]mortar fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Mortar",
+"ofp": "3a04b28db9b2b726"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Fishermen who fish on a small ___ do so from the river … and some row in boats to the middle of the river'.[br][b]Why the answer is right:[/b][ul][*]scale fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Scale",
+"ofp": "7abd814b15c70076"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'However, after a few trails she discovered from the … that she was not in … and so, the ___ could not go …, That was surprising because she had bought some … cards the pr'.[br][b]Why the answer is right:[/b][ul][*]call fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Call",
+"ofp": "43d2dbc624f27920"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'another problem is ___; their presence in large numbers can … the animals and disturb their very habitat that is being preserved'.[br][b]Why the answer is right:[/b][ul][*]tourists fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Tourists",
+"ofp": "8ba41a9909b6a223"
+},
+{
+"fp": "0d391d5710e4b2bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Therefore, Mrs Coker should protect her family from this … disease she should maintain a high standard of … by ___ her towels and face cloths'.[br][b]Why the answer is right:[/b][ul][*]washing fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Washing",
+"ofp": "d4dd978b452e6cee"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'In the column for serious -minded readers was a … on political transition, one of the ___ issues of the time'.[br][b]Why the answer is right:[/b][ul][*]controversial fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Controversial",
+"ofp": "42ee5a5f3e68f293"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Whenever his signature was irregular, his cheque was not … Once, he wanted to obtain a … and the bank insisted on ___'.[br][b]Why the answer is right:[/b][ul][*]collateral fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Collateral",
+"ofp": "f520327b29871d3a"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Though this could be very annoying, … should not blame the drivers for the … rates because the drivers had to pay through the nose to procure fuel at the ___'.[br][b]Why the answer is right:[/b][ul][*]black market fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Black market",
+"ofp": "767c2a21a4f852b5"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'All along, the engines of the plane … and provided a background of sinister ___'.[br][b]Why the answer is right:[/b][ul][*]sound fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Sound",
+"ofp": "6eca9203de85fcda"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Telephone … usually pay their ___ through specified banks'.[br][b]Why the answer is right:[/b][ul][*]bills fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Bills",
+"ofp": "f637bcf4b286b4d5"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'A certain percentage of the cover price of the book is paid to the author as ___'.[br][b]Why the answer is right:[/b][ul][*]royalty fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Royalty",
+"ofp": "f7a139e776dbbf80"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "correct_option",
+"old": "A",
+"new": "D",
+"ofp": "8bebc993c0b1bd2e"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Other forms of animal communication may involve the use of voice, such as a bark, a roar, a snari, or ___'.[br][b]Why the answer is right:[/b][ul][*]song fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Song",
+"ofp": "8bebc993c0b1bd2e"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The rest are tenant farmers who have … their farms from big___'.[br][b]Why the answer is right:[/b][ul][*]landowners fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Landowners",
+"ofp": "b52cecb60c821fe6"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'The newly-wed then on their ___'.[br][b]Why the answer is right:[/b][ul][*]honeymoon fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Honeymoon",
+"ofp": "d68cf659eae973d2"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'By the end of the third month, the whole ___ was in place'.[br][b]Why the answer is right:[/b][ul][*]structure fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Structure",
+"ofp": "5ef745d536b8a62c"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'Large-scale fishing needs the use of fishing … which go to sea and … are used to ___ big fishes'.[br][b]Why the answer is right:[/b][ul][*]catch fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Catch",
+"ofp": "eecc490e840896aa"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'It is irresponsible to live in a ___ where one cares only about oneself'.[br][b]Why the answer is right:[/b][ul][*]world fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] World",
+"ofp": "2eaf91799a76898e"
+},
+{
+"fp": "24e609122becdcbe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The gap is in 'He assured Mrs Coker that the treatment he had prescribed would … the child to good ___ in two or three days'.[br][b]Why the answer is right:[/b][ul][*]health fits the meaning and the words around the gap.[/ul][b]Why the others are wrong:[/b][ul][*]The other options do not fit this sentence.[/ul][b]Answer:[/b] Health",
+"ofp": "8ca33a9e19dd25fd"
 }
 ]
