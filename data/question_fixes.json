@@ -175273,5 +175273,607 @@
 "set": true,
 "new": "[b]Key idea:[/b] The Marshall Plan rebuilt Europe after WWII.[br][b]Why the answer is right:[/b][ul][*]American aid from 1948.[/ul][b]Why the others are wrong:[/b][ul][*]It was not for Africa or Asia.[/ul][b]Answer:[/b] Rebuilding Europe after WWII[br][b]Remember:[/b] Rebuild Europe.",
 "ofp": "5bb9fd4c7c738b90"
+},
+{
+"fp": "8e7ca5e23671d491",
+"field": "question_text",
+"set": true,
+"new": "The graph above shows how the temperature \\(\\theta\\) of a solid changes with time \\(t\\) as it is heated. Which processes take place at the flat segments P and Q respectively?",
+"ofp": "efe786bbbba6bb10"
+},
+{
+"fp": "8e7ca5e23671d491",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] While a substance changes state, its temperature stays constant even though heat is still supplied, so a heating curve has flat parts (plateaus).[br][b]Why the answer is right:[/b][ul][*]The heat supplied at a plateau is latent heat: it breaks bonds between particles instead of raising the temperature.[*]The first plateau (P) is at the melting point: the solid turns into a liquid.[*]The temperature then rises again until the second plateau (Q), the boiling point, where the liquid turns into vapour.[/ul][b]Why the others are wrong:[/b][ul][*]Freezing, solidification and condensation happen when a substance is cooled, not heated.[*]Evaporation happens at any temperature from the surface of a liquid; it does not give a fixed plateau.[/ul][b]Answer:[/b] Melting and boiling[br][b]Remember:[/b] On a heating curve: first flat part = melting, second flat part = boiling.",
+"ofp": "efe786bbbba6bb10"
+},
+{
+"fp": "770cd2df379d6da1",
+"field": "question_text",
+"set": true,
+"new": "The diagram above shows a ball of mass \\(m\\) sliding down a plank inclined at an angle \\(\\theta\\) to the horizontal. The kinetic friction between the ball and the plank is \\(F\\) and the acceleration of free fall is \\(g\\). What is the net force on the ball along the plank?",
+"ofp": "3f1e17233ec2ed4b"
+},
+{
+"fp": "770cd2df379d6da1",
+"field": "option_a",
+"set": true,
+"new": "\\(mg\\sin\\theta + F\\)",
+"ofp": "3f1e17233ec2ed4b"
+},
+{
+"fp": "770cd2df379d6da1",
+"field": "option_b",
+"set": true,
+"new": "\\(F - mg\\cos\\theta\\)",
+"ofp": "3f1e17233ec2ed4b"
+},
+{
+"fp": "770cd2df379d6da1",
+"field": "option_c",
+"set": true,
+"new": "\\(mg\\sin\\theta - F\\)",
+"ofp": "3f1e17233ec2ed4b"
+},
+{
+"fp": "770cd2df379d6da1",
+"field": "option_d",
+"set": true,
+"new": "\\(F + mg\\cos\\theta\\)",
+"ofp": "3f1e17233ec2ed4b"
+},
+{
+"fp": "770cd2df379d6da1",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Net force along the plank):[/b] \\(F_{\\text{net}} = mg\\sin\\theta - F\\)[br][b]Where:[/b][ul][*]\\(m\\) = mass of the ball (in kg)[*]\\(g\\) = acceleration of free fall (in m s⁻²)[*]\\(\\theta\\) = angle of the plank to the horizontal[*]\\(F\\) = kinetic friction (in N)[/ul][b]Find:[/b] \\(\\text{Net force along the plank}\\)[br][b]Solution:[/b][br]Resolve the weight \\(mg\\) into two parts: one along the plank and one at right angles to it.[br]\\(\\text{component along the plank (down the slope)} = mg\\sin\\theta\\)[br]\\(\\text{component at right angles to the plank} = mg\\cos\\theta\\)[br]The part at right angles is balanced by the reaction of the plank, so it does not move the ball along the plank.[br]Friction always opposes motion, so \\(F\\) acts up the plank.[br]\\(F_{\\text{net}} = mg\\sin\\theta - F\\)[br][b]Answer:[/b] \\(mg\\sin\\theta - F\\)[br][b]Watch out:[/b] Using \\(mg\\cos\\theta\\): that is the part of the weight pressing into the plank, not the part pulling the ball down it.",
+"ofp": "3f1e17233ec2ed4b"
+},
+{
+"fp": "323dd709ff863e8d",
+"field": "question_text",
+"set": true,
+"new": "The circuit above consists of an a.c. voltage input, a diode, a resistor and a voltmeter.\n(a) Identify the circuit.\n(b) Draw the waveform of the output voltage.",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "323dd709ff863e8d",
+"field": "answer_text",
+"set": true,
+"new": "[b](a)[/b] The circuit is a [b]half-wave rectifier[/b]. It changes alternating current (a.c.) into direct current (d.c.) using a single diode in series with the load resistor R.[br][b]How it works:[/b][ul][*]During each positive half-cycle the diode is forward-biased, so it conducts and current flows through R. The voltage across R follows the input.[*]During each negative half-cycle the diode is reverse-biased, so it does not conduct. No current flows and the voltage across R is zero.[*]Current therefore flows through R in one direction only.[/ul][b](b)[/b] The output waveform is a series of positive half-cycles separated by gaps of zero voltage:[br][img: /static/uploads/mock_jamb/fig-94d461a6d31529da.png][br][b]Points to show on your drawing:[/b][ul][*]The positive half-cycles have the same shape and peak as the input.[*]The negative half-cycles are cut off: the output is zero for those halves.[*]Each gap lasts half a period, the same time as one hump.[/ul]",
+"ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "9c3a1731d5be614a",
+"field": "question_text",
+"set": true,
+"new": "The solubility curve of a solid X (molar mass = 160 g mol\\(^{-1}\\)) is shown above. 1,000 cm\\(^{3}\\) of a saturated solution of X at 80 °C is cooled to 40 °C. What mass of X crystallises out?",
+"ofp": "b9a4429f7785209f"
+},
+{
+"fp": "9c3a1731d5be614a",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Mass of X that crystallises):[/b] \\(m = n \\times M\\)[br][b]Where:[/b][ul][*]\\(m\\) = mass of X crystallised (in g)[*]\\(n\\) = amount of X crystallised (in mol)[*]\\(M\\) = molar mass of X (in g mol⁻¹)[/ul][b]Given:[/b][ul][*]\\(M = 160 g mol⁻¹\\)[*]\\(V = 1,000 cm³ = 1 dm³\\)[/ul][b]Find:[/b] \\(\\text{Mass of X that crystallises}\\)[br][b]Solution:[/b][br]Read the solubility of X from the curve at each temperature.[br]\\(\\text{at } 80\\,^\\circ\\text{C: } 0.30 \\text{ mol dm}^{-3}\\)[br]\\(\\text{at } 40\\,^\\circ\\text{C: } 0.20 \\text{ mol dm}^{-3}\\)[br]1,000 cm³ is 1 dm³, so the amount that comes out of solution is the difference.[br]\\(n = 0.30 - 0.20 = 0.10 \\text{ mol}\\)[br]\\(m = n \\times M = 0.10 \\times 160 = 16 \\text{ g}\\)[br][b]Answer:[/b] 16 g[br][b]Watch out:[/b] Converting only one solubility to grams, or forgetting that the volume is already 1 dm³.",
+"ofp": "b9a4429f7785209f"
+},
+{
+"fp": "1670e8e059d79218",
+"field": "question_text",
+"set": true,
+"new": "What is the enthalpy change, \\(\\Delta H\\), for the reaction represented by the energy profile above?",
+"ofp": "36d3592993efba97"
+},
+{
+"fp": "1670e8e059d79218",
+"field": "option_a",
+"set": true,
+"new": "\\(-100\\ \\text{kJ mol}^{-1}\\)",
+"ofp": "36d3592993efba97"
+},
+{
+"fp": "1670e8e059d79218",
+"field": "option_b",
+"set": true,
+"new": "\\(+100\\ \\text{kJ mol}^{-1}\\)",
+"ofp": "36d3592993efba97"
+},
+{
+"fp": "1670e8e059d79218",
+"field": "option_c",
+"set": true,
+"new": "\\(+50\\ \\text{kJ mol}^{-1}\\)",
+"ofp": "36d3592993efba97"
+},
+{
+"fp": "1670e8e059d79218",
+"field": "option_d",
+"set": true,
+"new": "\\(-50\\ \\text{kJ mol}^{-1}\\)",
+"ofp": "36d3592993efba97"
+},
+{
+"fp": "1670e8e059d79218",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Enthalpy change):[/b] \\(\\Delta H = H_{\\text{products}} - H_{\\text{reactants}}\\)[br][b]Where:[/b][ul][*]\\(\\Delta H\\) = enthalpy change (in kJ mol⁻¹)[/ul][b]Find:[/b] \\(\\text{Enthalpy change}\\)[br][b]Solution:[/b][br]Read the energy of the reactants and of the products from the graph.[br]\\(H_{\\text{reactants}} = 150 \\text{ kJ mol}^{-1}\\)[br]\\(H_{\\text{products}} = 100 \\text{ kJ mol}^{-1}\\)[br]\\(\\Delta H = 100 - 150 = -50 \\text{ kJ mol}^{-1}\\)[br]The sign is negative because the products have less energy than the reactants: heat is given out (exothermic).[br][b]Answer:[/b] \\(-50\\ \\text{kJ mol}^{-1}\\)[br][b]Watch out:[/b] Subtracting the other way round (150 − 100) and getting +50: always take products minus reactants. The peak (250) is not used for \\(\\Delta H\\).",
+"ofp": "36d3592993efba97"
+},
+{
+"fp": "423e6884ece297df",
+"field": "question_text",
+"set": true,
+"new": "Which of the graphs above shows how the pH of a fixed volume of a strong acid (y-axis) changes as a strong base is added to it (x-axis)?",
+"ofp": "cf63f3511b49cf0c"
+},
+{
+"fp": "423e6884ece297df",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When a strong base is added to a strong acid, the pH starts low, rises slowly, then jumps sharply near the end point (pH 7) before levelling off at a high value.[br][b]Why the answer is right:[/b][ul][*]At the start only acid is present, so the pH is low (about 1).[*]While acid is still in excess, each portion of base only raises the pH a little.[*]At the end point a single drop of base changes the pH sharply, from about 3 to about 11.[*]After that the base is in excess and the pH levels off high. Graph I has exactly this S-shape.[/ul][b]Why the others are wrong:[/b][ul][*]Graph II stays at one pH, so nothing is reacting.[*]Graph III rises gradually with no sharp jump, unlike a strong acid–strong base titration.[*]Graph IV falls steadily: adding a base never lowers the pH.[/ul][b]Answer:[/b] I[br][b]Remember:[/b] Strong acid + strong base: low start, slow rise, steep jump at pH 7, high finish.",
+"ofp": "cf63f3511b49cf0c"
+},
+{
+"fp": "f471902292c321f5",
+"field": "question_text",
+"set": true,
+"new": "Which of the graphs above shows how the solubility of a salt in water (y-axis) changes as the temperature rises (x-axis), if the salt dissolves exothermically?",
+"ofp": "cf63f3511b49cf0c"
+},
+{
+"fp": "f471902292c321f5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] If dissolving gives out heat (exothermic), raising the temperature makes the salt less soluble (Le Chatelier's principle).[br][b]Why the answer is right:[/b][ul][*]Write the dissolving as an equilibrium: salt + water ⇌ solution + heat.[*]Heating the mixture shifts the equilibrium in the direction that absorbs heat, which is backwards.[*]So less salt stays dissolved as the temperature rises: solubility falls. Graph IV falls as temperature rises.[/ul][b]Why the others are wrong:[/b][ul][*]Graph I and graph III rise: they show salts that dissolve endothermically, which become more soluble when heated.[*]Graph II stays level: solubility that does not change with temperature.[/ul][b]Answer:[/b] IV[br][b]Remember:[/b] Exothermic dissolving: solubility falls on heating. Endothermic dissolving: solubility rises.",
+"ofp": "cf63f3511b49cf0c"
+},
+{
+"fp": "0103483f478e6550",
+"field": "question_text",
+"set": true,
+"new": "In the energy profile diagram above, the activation energy of the reaction is",
+"ofp": "d8abd9dba4e42928"
+},
+{
+"fp": "0103483f478e6550",
+"field": "option_a",
+"set": true,
+"new": "\\(E_A\\)",
+"ofp": "d8abd9dba4e42928"
+},
+{
+"fp": "0103483f478e6550",
+"field": "option_b",
+"set": true,
+"new": "\\(E_B\\)",
+"ofp": "d8abd9dba4e42928"
+},
+{
+"fp": "0103483f478e6550",
+"field": "option_c",
+"set": true,
+"new": "\\(E_C\\)",
+"ofp": "d8abd9dba4e42928"
+},
+{
+"fp": "0103483f478e6550",
+"field": "option_d",
+"set": true,
+"new": "\\(E_D\\)",
+"ofp": "d8abd9dba4e42928"
+},
+{
+"fp": "0103483f478e6550",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Activation energy is the minimum energy the reactants need to react: the height of the peak measured from the reactants.[br][b]Why the answer is right:[/b][ul][*]Start at the reactants' level and go up to the top of the curve (the activated complex).[*]The arrow that does this is \\(E_C\\).[/ul][b]Why the others are wrong:[/b][ul][*]\\(E_B\\) is the energy of the reactants themselves, measured from zero.[*]\\(E_D\\) is the gap between reactants and products: the enthalpy change.[*]\\(E_A\\) starts at the products: it is the activation energy of the reverse reaction.[/ul][b]Answer:[/b] \\(E_C\\)[br][b]Remember:[/b] Activation energy: reactants → peak. Enthalpy change: reactants → products.",
+"ofp": "d8abd9dba4e42928"
+},
+{
+"fp": "7dbba32aa8be8f88",
+"field": "question_text",
+"set": true,
+"new": "In the energy profile diagram above, the enthalpy change of the reaction is",
+"ofp": "d8abd9dba4e42928"
+},
+{
+"fp": "7dbba32aa8be8f88",
+"field": "option_a",
+"set": true,
+"new": "\\(E_A\\)",
+"ofp": "d8abd9dba4e42928"
+},
+{
+"fp": "7dbba32aa8be8f88",
+"field": "option_b",
+"set": true,
+"new": "\\(E_B\\)",
+"ofp": "d8abd9dba4e42928"
+},
+{
+"fp": "7dbba32aa8be8f88",
+"field": "option_c",
+"set": true,
+"new": "\\(E_C\\)",
+"ofp": "d8abd9dba4e42928"
+},
+{
+"fp": "7dbba32aa8be8f88",
+"field": "option_d",
+"set": true,
+"new": "\\(E_D\\)",
+"ofp": "d8abd9dba4e42928"
+},
+{
+"fp": "7dbba32aa8be8f88",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The enthalpy change (\\(\\Delta H\\)) is the difference in energy between the products and the reactants.[br][b]Why the answer is right:[/b][ul][*]Start at the reactants' level and go to the products' level.[*]The arrow that does this is \\(E_D\\).[/ul][b]Why the others are wrong:[/b][ul][*]\\(E_C\\) goes from the reactants up to the peak: the activation energy.[*]\\(E_A\\) goes from the products up to the peak: the activation energy of the reverse reaction.[*]\\(E_B\\) is the energy of the reactants measured from zero.[/ul][b]Answer:[/b] \\(E_D\\)[br][b]Remember:[/b] \\(\\Delta H\\) never involves the peak: it is reactants to products.",
+"ofp": "d8abd9dba4e42928"
+},
+{
+"fp": "f3759b65cdd30e69",
+"field": "question_text",
+"set": true,
+"new": "The energy profile diagram above illustrates",
+"ofp": "4021709cce1e4893"
+},
+{
+"fp": "f3759b65cdd30e69",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A reaction is exothermic when its products have less energy than its reactants.[br][b]Why the answer is right:[/b][ul][*]In the diagram the products sit lower than the reactants.[*]The difference in energy is given out as heat, so \\(\\Delta H\\) is negative: the reaction is exothermic.[/ul][b]Why the others are wrong:[/b][ul][*]An endothermic reaction would have its products higher than its reactants.[*]An energy profile alone cannot show whether a reaction is spontaneous.[*]Nothing in the diagram shows electrons being transferred, so it cannot show a redox reaction.[/ul][b]Answer:[/b] An exothermic reaction[br][b]Remember:[/b] Products lower than reactants = exothermic (\\(\\Delta H\\) negative).",
+"ofp": "4021709cce1e4893"
+},
+{
+"fp": "2a257997999aa42d",
+"field": "question_text",
+"set": true,
+"new": "The table above shows a firm's total revenue at different levels of output. At an output of 3 units, the average revenue is",
+"ofp": "fd79b12c72be28e9"
+},
+{
+"fp": "2a257997999aa42d",
+"field": "option_c",
+"set": true,
+"new": "N20.00",
+"ofp": "fd79b12c72be28e9"
+},
+{
+"fp": "2a257997999aa42d",
+"field": "option_d",
+"set": true,
+"new": "N24.00",
+"ofp": "fd79b12c72be28e9"
+},
+{
+"fp": "2a257997999aa42d",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Average revenue):[/b] \\(\\text{AR} = \\frac{\\text{TR}}{Q}\\)[br][b]Where:[/b][ul][*]\\(AR\\) = average revenue (in N)[*]\\(TR\\) = total revenue (in N)[*]\\(Q\\) = output (in units)[/ul][b]Find:[/b] \\(\\text{Average revenue}\\)[br][b]Solution:[/b][br]\\(\\text{TR at 3 units} = \\text{N}54.00\\)[br]\\(\\text{AR} = \\frac{\\text{TR}}{Q} = \\frac{54}{3} = \\text{N}18.00\\)[br][b]Answer:[/b] N18.00[br][b]Watch out:[/b] Taking the change in revenue (54 − 38 = 16): that is the marginal revenue, not the average.",
+"ofp": "fd79b12c72be28e9"
+},
+{
+"fp": "ef8ecc7d9c6dd2a8",
+"field": "question_text",
+"set": true,
+"new": "Using the table above, what is the marginal revenue when total revenue is N80.00?",
+"ofp": "ef4a55368d7105e9"
+},
+{
+"fp": "ef8ecc7d9c6dd2a8",
+"field": "option_a",
+"set": true,
+"new": "N6.00",
+"ofp": "ef4a55368d7105e9"
+},
+{
+"fp": "ef8ecc7d9c6dd2a8",
+"field": "option_b",
+"set": true,
+"new": "N12.00",
+"ofp": "ef4a55368d7105e9"
+},
+{
+"fp": "ef8ecc7d9c6dd2a8",
+"field": "option_c",
+"set": true,
+"new": "N14.00",
+"ofp": "ef4a55368d7105e9"
+},
+{
+"fp": "ef8ecc7d9c6dd2a8",
+"field": "option_d",
+"set": true,
+"new": "N18.00",
+"ofp": "ef4a55368d7105e9"
+},
+{
+"fp": "ef8ecc7d9c6dd2a8",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Marginal revenue):[/b] \\(\\text{MR} = \\frac{\\Delta \\text{TR}}{\\Delta Q}\\)[br][b]Where:[/b][ul][*]\\(MR\\) = marginal revenue (in N)[*]\\(TR\\) = total revenue (in N)[/ul][b]Find:[/b] \\(\\text{Marginal revenue}\\)[br][b]Solution:[/b][br]Total revenue is N80.00 at 5 units; at 4 units it is N68.00.[br]\\(\\text{MR} = \\text{TR}_5 - \\text{TR}_4 = 80 - 68 = \\text{N}12.00\\)[br][b]Answer:[/b] N12.00[br][b]Watch out:[/b] Dividing 80 by 5 (= 16): that gives average revenue, not marginal revenue.",
+"ofp": "ef4a55368d7105e9"
+},
+{
+"fp": "480ae3f7838a794e",
+"field": "question_text",
+"set": true,
+"new": "The table above shows the wage distribution of workers. Calculate the mean wage.",
+"ofp": "dff7ce646f5407f2"
+},
+{
+"fp": "480ae3f7838a794e",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Mean wage):[/b] \\(\\bar{x} = \\frac{\\sum fx}{\\sum f}\\)[br][b]Where:[/b][ul][*]\\(\\bar{x}\\) = mean wage (in N)[*]\\(x\\) = wage (in N)[*]\\(f\\) = number of workers[/ul][b]Find:[/b] \\(\\text{Mean wage}\\)[br][b]Solution:[/b][br]Multiply each wage by the number of workers earning it.[br]\\(\\sum fx = (4\\times3)+(5\\times2)+(6\\times5)+(7\\times4)+(10\\times2)+(12\\times4)\\)[br]\\(\\sum fx = 12+10+30+28+20+48 = 148\\)[br]\\(\\sum f = 3+2+5+4+2+4 = 20\\)[br]\\(\\bar{x} = \\frac{148}{20} = \\text{N}7.40\\)[br][b]Answer:[/b] N7.40[br][b]Watch out:[/b] Adding the six wages and dividing by 6: each wage must be weighted by how many workers earn it.",
+"ofp": "dff7ce646f5407f2"
+},
+{
+"fp": "7a258ea2690c15cb",
+"field": "question_text",
+"set": true,
+"new": "Using the table above, what is the median wage?",
+"ofp": "59412a37a3e5d75a"
+},
+{
+"fp": "7a258ea2690c15cb",
+"field": "option_b",
+"set": true,
+"new": "N5.00",
+"ofp": "59412a37a3e5d75a"
+},
+{
+"fp": "7a258ea2690c15cb",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Median wage):[/b] \\(\\text{median} = \\frac{10^{\\text{th}} + 11^{\\text{th}}}{2}\\)[br][b]Find:[/b] \\(\\text{Median wage}\\)[br][b]Solution:[/b][br]\\(n = \\sum f = 20\\)[br]With 20 workers, the median is halfway between the 10th and 11th wages in order.[br]Running totals of workers: 3 (N4), 5 (N5), 10 (N6), 14 (N7), 16 (N10), 20 (N12).[br]So the 10th worker earns N6 and the 11th earns N7.[br]\\(\\text{median} = \\frac{6 + 7}{2} = \\text{N}6.50\\)[br][b]Answer:[/b] N6.50[br][b]Watch out:[/b] Picking the middle row of the table (N6 or N7) without counting the workers.",
+"ofp": "59412a37a3e5d75a"
+},
+{
+"fp": "db011c46dfb911f0",
+"field": "question_text",
+"set": true,
+"new": "The pie chart above shows how different sectors contribute to a country's national income. What is the percentage contribution of the transport sector?",
+"ofp": "517392db7a69a555"
+},
+{
+"fp": "db011c46dfb911f0",
+"field": "option_a",
+"set": true,
+"new": "600.0%",
+"ofp": "517392db7a69a555"
+},
+{
+"fp": "db011c46dfb911f0",
+"field": "option_b",
+"set": true,
+"new": "166.7%",
+"ofp": "517392db7a69a555"
+},
+{
+"fp": "db011c46dfb911f0",
+"field": "option_c",
+"set": true,
+"new": "60.0%",
+"ofp": "517392db7a69a555"
+},
+{
+"fp": "db011c46dfb911f0",
+"field": "option_d",
+"set": true,
+"new": "16.7%",
+"ofp": "517392db7a69a555"
+},
+{
+"fp": "db011c46dfb911f0",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Percentage for transport):[/b] \\(\\% = \\frac{\\text{angle}}{360^\\circ} \\times 100\\)[br][b]Find:[/b] \\(\\text{Percentage for transport}\\)[br][b]Solution:[/b][br]\\(\\text{transport} = 60^\\circ\\)[br]\\(\\% = \\frac{60}{360} \\times 100 = 16.7\\%\\)[br][b]Answer:[/b] 16.7%[br][b]Watch out:[/b] Dividing 360 by 60 (= 6) or quoting the angle (60) as the percentage.",
+"ofp": "517392db7a69a555"
+},
+{
+"fp": "e14ef8888ece69bc",
+"field": "question_text",
+"set": true,
+"new": "Using the pie chart above, if the contribution of the oil sector is N3.6 million, what is the contribution of the other sectors put together?",
+"ofp": "ad14e3afc50f41e5"
+},
+{
+"fp": "e14ef8888ece69bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Contribution of the other sectors):[/b] \\(\\text{value} = \\frac{\\text{angle}}{360^\\circ} \\times \\text{total}\\)[br][b]Find:[/b] \\(\\text{Contribution of the other sectors}\\)[br][b]Solution:[/b][br]\\(120^\\circ \\to \\text{N}3.6 \\text{ million}\\)[br]\\(\\text{whole circle} = \\frac{360}{120} \\times 3.6 = \\text{N}10.8 \\text{ million}\\)[br]\\(\\text{other sectors} = 10.8 - 3.6 = \\text{N}7.2 \\text{ million}\\)[br][b]Answer:[/b] N7.2 million[br][b]Watch out:[/b] Stopping at N10.8 million: that is the total national income, which includes oil.",
+"ofp": "ad14e3afc50f41e5"
+},
+{
+"fp": "aec058d11d300f3f",
+"field": "question_text",
+"set": true,
+"new": "Using the table above, what is the average total cost when 20 units are produced?",
+"ofp": "87f76382b746d8d0"
+},
+{
+"fp": "aec058d11d300f3f",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Average total cost):[/b] \\(\\text{ATC} = \\frac{\\text{TC}}{Q}\\)[br][b]Where:[/b][ul][*]\\(ATC\\) = average total cost (in N)[*]\\(TC\\) = total cost (in N)[*]\\(Q\\) = output (in units)[/ul][b]Find:[/b] \\(\\text{Average total cost}\\)[br][b]Solution:[/b][br]\\(\\text{TC} = \\text{TFC} + \\text{TVC} = 100 + 200 = \\text{N}300\\)[br]\\(\\text{ATC} = \\frac{300}{20} = \\text{N}15.00\\)[br][b]Answer:[/b] N15.00[br][b]Watch out:[/b] Dividing only the variable cost (200 ÷ 20 = 10): that is average variable cost.",
+"ofp": "87f76382b746d8d0"
+},
+{
+"fp": "c9ab2983397a0146",
+"field": "question_text",
+"set": true,
+"new": "Using the table above, what is the total cost (TC) when 20 units are produced?",
+"ofp": "481d3f017a9b6d82"
+},
+{
+"fp": "c9ab2983397a0146",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Total cost):[/b] \\(\\text{TC} = \\text{TFC} + \\text{TVC}\\)[br][b]Find:[/b] \\(\\text{Total cost}\\)[br][b]Solution:[/b][br]\\(\\text{TFC} = \\text{N}100, \\quad \\text{TVC} = \\text{N}200\\)[br]\\(\\text{TC} = 100 + 200 = \\text{N}300\\)[br][b]Answer:[/b] N300[br][b]Watch out:[/b] Giving only the variable cost (N200): fixed cost must be added.",
+"ofp": "481d3f017a9b6d82"
+},
+{
+"fp": "51470e92da9ce488",
+"field": "question_text",
+"set": true,
+"new": "From the table above, calculate the price elasticity of supply.",
+"ofp": "861c5ed370b326e8"
+},
+{
+"fp": "51470e92da9ce488",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Price elasticity of supply):[/b] \\(E_s = \\frac{\\%\\Delta Q_s}{\\%\\Delta P}\\)[br][b]Where:[/b][ul][*]\\(E_s\\) = price elasticity of supply[*]\\(Q_s\\) = quantity supplied[*]\\(P\\) = price (in N)[/ul][b]Find:[/b] \\(\\text{Price elasticity of supply}\\)[br][b]Solution:[/b][br]\\(\\%\\Delta Q_s = \\frac{58 - 50}{50} \\times 100 = 16\\%\\)[br]\\(\\%\\Delta P = \\frac{12 - 10}{10} \\times 100 = 20\\%\\)[br]\\(E_s = \\frac{16}{20} = 0.80\\)[br][b]Answer:[/b] 0.80[br][b]Watch out:[/b] Dividing the other way round (20 ÷ 16 = 1.25).",
+"ofp": "861c5ed370b326e8"
+},
+{
+"fp": "87b5d9c297616827",
+"field": "question_text",
+"set": true,
+"new": "Figure 1 above is a",
+"ofp": "48001978822b3a47"
+},
+{
+"fp": "87b5d9c297616827",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A pie chart is a single circle divided into sectors, each sector showing one part of a whole.[br][b]Why the answer is right:[/b][ul][*]Figure 1 is one circle split into slices labelled with percentages that add up to 100%.[*]That is a pie chart.[/ul][b]Why the others are wrong:[/b][ul][*]A wind rose shows how often wind blows from each direction, with bars around a centre.[*]A proportional circle uses circles of different sizes to compare totals; it is not divided.[*]A divided proportional circle is several circles of different sizes, each divided; Figure 1 is only one circle.[/ul][b]Answer:[/b] Pie chart[br][b]Remember:[/b] One divided circle = pie chart; circles sized by totals = proportional circles.",
+"ofp": "48001978822b3a47"
+},
+{
+"fp": "45777994627ed607",
+"field": "question_text",
+"set": true,
+"new": "What percentage of the world export commodities in Figure 1 is represented by crude oil?",
+"ofp": "013767d4ac5dd57a"
+},
+{
+"fp": "45777994627ed607",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Each slice of the pie chart is labelled with its share of the total.[br][b]Why the answer is right:[/b][ul][*]The slice labelled crude oil shows 23.74%.[/ul][b]Why the others are wrong:[/b][ul][*]42.80% is the share of manufactured goods.[*]The other figures do not belong to crude oil.[/ul][b]Answer:[/b] 23.74%[br][b]Remember:[/b] Read the label on the slice the question names.",
+"ofp": "013767d4ac5dd57a"
+},
+{
+"fp": "ecfc896161198b82",
+"field": "question_text",
+"set": true,
+"new": "The bar graph above shows a country's groundnut exports from 2000 to 2003. What was the total groundnut export from 2000 to 2003?",
+"ofp": "caf27f7866879abb"
+},
+{
+"fp": "ecfc896161198b82",
+"field": "explanation",
+"set": true,
+"new": "[b]Find:[/b] \\(\\text{Total export}\\)[br][b]Solution:[/b][br]Read each bar: 2000 = 200, 2001 = 300, 2002 = 1000, 2003 = 200 metric tonnes.[br]\\(\\text{total} = 200 + 300 + 1000 + 200 = 1700 \\text{ metric tonnes}\\)[br][b]Answer:[/b] 1700 metric tonnes[br][b]Watch out:[/b] Leaving out one of the years when adding.",
+"ofp": "caf27f7866879abb"
+},
+{
+"fp": "1b156857b6b98421",
+"field": "question_text",
+"set": true,
+"new": "Using the bar graph above, what was the groundnut export in 2002?",
+"ofp": "a9806783b71f96c8"
+},
+{
+"fp": "1b156857b6b98421",
+"field": "option_d",
+"set": true,
+"new": "11,000 metric tonnes",
+"ofp": "a9806783b71f96c8"
+},
+{
+"fp": "1b156857b6b98421",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A bar graph is read by following the top of the bar across to the vertical scale.[br][b]Why the answer is right:[/b][ul][*]The bar for 2002 reaches the 1000 line on the scale.[*]So the export in 2002 was 1000 metric tonnes.[/ul][b]Why the others are wrong:[/b][ul][*]The other figures do not match the height of the 2002 bar.[/ul][b]Answer:[/b] 1000 metric tonnes[br][b]Remember:[/b] Read across from the top of the bar to the scale.",
+"ofp": "a9806783b71f96c8"
+},
+{
+"fp": "da39119e05d3e983",
+"field": "question_text",
+"set": true,
+"new": "The table above shows the temperature and rainfall of station Z. Which month has the highest temperature?",
+"ofp": "314350bf232a5d06"
+},
+{
+"fp": "da39119e05d3e983",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Find the largest figure in the temperature column.[br][b]Why the answer is right:[/b][ul][*]April has 31 °C, higher than every other month.[/ul][b]Why the others are wrong:[/b][ul][*]May has 29 °C.[*]June has 27 °C.[*]August has 25 °C, the coolest month.[/ul][b]Answer:[/b] April[br][b]Remember:[/b] Highest temperature: look down the temperature column, not rainfall.",
+"ofp": "314350bf232a5d06"
+},
+{
+"fp": "0c9113b1e4748a18",
+"field": "question_text",
+"set": true,
+"new": "The table above shows the temperature and rainfall of station Z. Which is the wettest month of the year?",
+"ofp": "d5c590a67e5825bd"
+},
+{
+"fp": "0c9113b1e4748a18",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The wettest month is the one with the most rainfall.[br][b]Why the answer is right:[/b][ul][*]August has 290 mm, more than any other month.[/ul][b]Why the others are wrong:[/b][ul][*]July has 230 mm.[*]September has 210 mm.[*]May has 120 mm.[/ul][b]Answer:[/b] August[br][b]Remember:[/b] Wettest month: the largest figure in the rainfall column.",
+"ofp": "d5c590a67e5825bd"
+},
+{
+"fp": "b076babdd1b84654",
+"field": "question_text",
+"set": true,
+"new": "Figure 1 above is a dot map of rice exports from four regions, R, S, T and U, of Country XX in 2009. One dot represents 20,000 tonnes of rice. Which region exported the most rice?",
+"ofp": "6fc3dfdc92340412"
+},
+{
+"fp": "b076babdd1b84654",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] On a dot map every dot stands for the same amount, so the region with the most dots exported the most.[br][b]Why the answer is right:[/b][ul][*]Region R has 12 dots: \\(12 \\times 20{,}000 = 240{,}000\\) tonnes, the highest.[/ul][b]Why the others are wrong:[/b][ul][*]Region T has 9 dots (180,000 tonnes).[*]Region S has 6 dots (120,000 tonnes).[*]Region U has 5 dots (100,000 tonnes).[/ul][b]Answer:[/b] R[br][b]Remember:[/b] Count the dots, then multiply by the value of one dot.",
+"ofp": "6fc3dfdc92340412"
+},
+{
+"fp": "801c095f66133297",
+"field": "question_text",
+"set": true,
+"new": "Figure 1 above is a dot map of rice exports from four regions, R, S, T and U, of Country XX in 2009. One dot represents 20,000 tonnes of rice. By how many tonnes was the rice export from region T higher than that from region U?",
+"ofp": "d1bcf5ddf4a60c8f"
+},
+{
+"fp": "801c095f66133297",
+"field": "option_a",
+"set": true,
+"new": "20,000 tonnes",
+"ofp": "d1bcf5ddf4a60c8f"
+},
+{
+"fp": "801c095f66133297",
+"field": "option_b",
+"set": true,
+"new": "40,000 tonnes",
+"ofp": "d1bcf5ddf4a60c8f"
+},
+{
+"fp": "801c095f66133297",
+"field": "option_c",
+"set": true,
+"new": "60,000 tonnes",
+"ofp": "d1bcf5ddf4a60c8f"
+},
+{
+"fp": "801c095f66133297",
+"field": "option_d",
+"set": true,
+"new": "80,000 tonnes",
+"ofp": "d1bcf5ddf4a60c8f"
+},
+{
+"fp": "801c095f66133297",
+"field": "explanation",
+"set": true,
+"new": "[b]Find:[/b] \\(\\text{Difference between T and U}\\)[br][b]Solution:[/b][br]\\(T = 9 \\text{ dots} \\times 20{,}000 = 180{,}000 \\text{ t}\\)[br]\\(U = 5 \\text{ dots} \\times 20{,}000 = 100{,}000 \\text{ t}\\)[br]\\(\\text{difference} = 180{,}000 - 100{,}000 = 80{,}000 \\text{ t}\\)[br][b]Answer:[/b] 80,000 tonnes[br][b]Watch out:[/b] Giving the difference in dots (4) without multiplying by 20,000.",
+"ofp": "d1bcf5ddf4a60c8f"
 }
 ]

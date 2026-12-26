@@ -23,7 +23,9 @@ Two kinds of correction:
   Drawn figures for questions that need a picture are in
   data/question_figures.json (field "figure", "png": the PNG file in
   base64); one is attached only to a question that has no picture yet,
-  and takes it off the Needs images list.
+  and takes it off the Needs images list. An entry with "name" and no
+  "fp" is a drawing an explanation or model answer shows ("[img: …]"):
+  it is only saved, under that name.
   Each names its question by a
   fingerprint of the question's wording (a hash, so the file holds no
   questions) and the text it replaces, so a correction is made only where
@@ -56,6 +58,7 @@ ANSWER = 'correct_option'          # a wrong key: changed only while it is still
 REPORT = 'report'                  # close the question's open reports: 'fixed' | 'dismissed'
 PICTURE = 'picture'                # 'needed': send it to the Needs images list
 FIGURE = 'figure'                  # a drawn figure ("png": base64) for a question with no picture
+FILE = 'file'                      # a drawing shown in an explanation or model answer: just saved
 FIGURES = os.path.join(ROOT, 'data', 'question_figures.json')
 FIGURE_DIR = os.path.join(ROOT, 'static', 'uploads', 'mock_jamb')
 
@@ -97,7 +100,7 @@ def load():
         fixes = json.load(f)
     if os.path.exists(FIGURES):
         with open(FIGURES, encoding='utf-8') as f:
-            fixes += [dict(fx, field=FIGURE) for fx in json.load(f)]
+            fixes += [dict(fx, field=FIGURE if fx.get('fp') else FILE) for fx in json.load(f)]
     return fixes
 
 
@@ -120,11 +123,15 @@ def figure_bytes(fx):
     return data
 
 
+def figure_name(data):
+    return 'fig-%s.png' % hashlib.sha1(data).hexdigest()[:16]
+
+
 def save_figure(data, folder=None):
     """Keep the figure under static/uploads/mock_jamb, named by its content (so
     running again, or for another school, writes nothing new). Returns its URL."""
     folder = folder or FIGURE_DIR
-    name = 'fig-%s.png' % hashlib.sha1(data).hexdigest()[:16]
+    name = figure_name(data)
     path = os.path.join(folder, name)
     if not os.path.exists(path):
         os.makedirs(folder, exist_ok=True)
@@ -280,9 +287,18 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None, figure_dir=None
     """Correct the current school's bank (or just these subjects), and close
     the open reports the list settles. Returns the number of questions changed."""
     from models import db, Subject, MockJAMBQuestion as Q, QuestionReport
-    by_print = {}
+    by_print, files = {}, 0
     for fx in fixes:
+        if fx['field'] == FILE:            # a drawing for an explanation: saved, named by its content
+            data = figure_bytes(fx)
+            if data and fx.get('name') == figure_name(data):
+                files += 1
+                if write:
+                    save_figure(data, figure_dir)
+            continue
         by_print.setdefault(fx['fp'], []).append(fx)
+    if files:
+        log('  %d drawing%s for explanations %s' % (files, '' if files == 1 else 's', 'saved' if write else 'to save'))
     names = {s.id: (s.name or '').lower() for s in Subject.query.all()}
     science = {i for i, n in names.items() if any(k in n for k in ('biol', 'chem', 'phys'))}
     chem = {i for i in science if 'chem' in names[i]}

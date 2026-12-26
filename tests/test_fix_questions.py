@@ -85,6 +85,9 @@ def test_fix_file_is_valid():
     fixes = fq.load()
     assert len(fixes) > 500
     for fx in fixes:
+        if fx['field'] == fq.FILE:        # a drawing an explanation shows: named by its content
+            assert set(fx) == {'name', 'field', 'png'} and fx['name'] == fq.figure_name(fq.figure_bytes(fx))
+            continue
         if fx['field'] == fq.FIGURE:      # a drawn figure: a sound PNG, small enough for phones
             assert set(fx) <= {'fp', 'field', 'ofp', 'png'} and len(fx['fp']) == 16
             assert fq.figure_bytes(fx) and len(fx['png']) < 200_000, fx['fp']
@@ -195,6 +198,13 @@ def test_drawn_figure_is_attached(app, chem, tmp_path):
         assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid],
                               figure_dir=str(tmp_path)) == 0          # second run: nothing
     assert fq.figure_bytes({'png': 'bm90IGEgcGljdHVyZQ=='}) is None    # not a PNG: never saved
+    import base64
+    data = base64.b64decode(_png((200, 10, 10)))
+    extra = [{'field': fq.FILE, 'name': fq.figure_name(data), 'png': _png((200, 10, 10))},
+             {'field': fq.FILE, 'name': 'fig-wrongname.png', 'png': _png((1, 2, 3))}]
+    with app.app_context():
+        fq.apply_fixes(extra, write=True, log=lambda *_: None, subject_ids=[sid], figure_dir=str(tmp_path))
+    assert (tmp_path / fq.figure_name(data)).exists() and not (tmp_path / 'fig-wrongname.png').exists()
 
 
 def test_export_questions_waiting_for_a_picture(app):
