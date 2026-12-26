@@ -173040,5 +173040,1678 @@
 "set": true,
 "new": "[b]Key idea:[/b] ECOWAS was formed in 1975 under Gowon.[br][b]Why the answer is right:[/b][ul][*]The Treaty of Lagos.[/ul][b]Why the others are wrong:[/b][ul][*]Obasanjo came later.[/ul][b]Answer:[/b] Yakubu Gowon[br][b]Remember:[/b] Gowon.",
 "ofp": "27e82fc21ec0e9d5"
+},
+{
+"fp": "34309ef46aa8596b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] After Sayyid Said died in 1856, his empire split between two sons and stayed a monarchy.[br][b]Why the answer is right:[/b][ul][*]Majid took Zanzibar; Thuwaini took Oman.[/ul][b]Why the others are wrong:[/b][ul][*]The other years and systems are wrong.[/ul][b]Answer:[/b] 1856/Monarchical system[br][b]Remember:[/b] 1856, monarchy.",
+"ofp": "3f6bcf7f0f9708e3"
+},
+{
+"fp": "1c879c3c34fcc365",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Ogboni acted as a judicial body and a check on the Oyomesi and Alaafin.[br][b]Why the answer is right:[/b][ul][*]They judged serious cases and decided when a ruler must go.[/ul][b]Why the others are wrong:[/b][ul][*]The Oyomesi were the main council; the Alaafin was executive.[/ul][b]Answer:[/b] The Judiciary[br][b]Remember:[/b] Judiciary.",
+"ofp": "e18f6e9564b1faa1"
+},
+{
+"fp": "512b93381175c900",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Imperialism aimed to expand European economic and political power.[br][b]Why the answer is right:[/b][ul][*]Raw materials, markets and prestige.[/ul][b]Why the others are wrong:[/b][ul][*]Developing the colonies was not the aim.[/ul][b]Answer:[/b] Expand its economy and political base[br][b]Remember:[/b] Expand power.",
+"ofp": "173e13d9cf3962f4"
+},
+{
+"fp": "9e3f360a953721f6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Indirect rule worked in the North because emirates already had a strong administration.[br][b]Why the answer is right:[/b][ul][*]Emirs, taxes and courts were in place.[/ul][b]Why the others are wrong:[/b][ul][*]Islamic education alone was not the reason.[/ul][b]Answer:[/b] Existing administration favored the system[br][b]Remember:[/b] Existing system.",
+"ofp": "edb23132ffedd16b"
+},
+{
+"fp": "b6f82ab6e96c01c8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Benin was ruled by a monarchy under the Oba.[br][b]Why the answer is right:[/b][ul][*]Power passed by heredity.[/ul][b]Why the others are wrong:[/b][ul][*]Parliamentary and presidential systems are modern.[/ul][b]Answer:[/b] Monarchy[br][b]Remember:[/b] Monarchy.",
+"ofp": "1355eaebc10bc2e7"
+},
+{
+"fp": "d02c3cd92a4aee1d",
+"field": "correct_option",
+"old": "B",
+"new": "D",
+"ofp": "36a335aa0a11e1a3"
+},
+{
+"fp": "d02c3cd92a4aee1d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kebbi is one of the Banza Bakwai, not the seven Hausa Bakwai.[br][b]Why the answer is right:[/b][ul][*]Daura, Kano, Katsina, Zazzau, Gobir, Rano and Biram are the Hausa Bakwai.[/ul][b]Why the others are wrong:[/b][ul][*]Kano, Daura and Katsina are Hausa Bakwai.[/ul][b]Answer:[/b] Kebbi[br][b]Remember:[/b] Kebbi: Banza Bakwai.",
+"ofp": "36a335aa0a11e1a3"
+},
+{
+"fp": "23dc478644064aa0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Nigerian Youth Movement (1936) was the late-1930s nationalist body.[br][b]Why the answer is right:[/b][ul][*]It grew from the Lagos Youth Movement (1934).[/ul][b]Why the others are wrong:[/b][ul][*]NCNC came in 1944; AG in 1951; NNDP in 1923.[/ul][b]Answer:[/b] Nigerian Youth Movement[br][b]Remember:[/b] NYM.",
+"ofp": "b99e7480e214975f"
+},
+{
+"fp": "15acbccae30eea6b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Igbo resistance came from their egalitarian society.[br][b]Why the answer is right:[/b][ul][*]They had no tradition of kings.[/ul][b]Why the others are wrong:[/b][ul][*]Warrant chiefs were imposed.[/ul][b]Answer:[/b] Egalitarian nature of their society[br][b]Remember:[/b] Egalitarian.",
+"ofp": "cec9571a1493e4d8"
+},
+{
+"fp": "1067b36d3083a4c7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The office of Prime Minister came from the 1957 London conference.[br][b]Why the answer is right:[/b][ul][*]Balewa became PM in August 1957.[/ul][b]Why the others are wrong:[/b][ul][*]The 1953 and 1958 conferences dealt with other issues.[/ul][b]Answer:[/b] London constitutional conference of 1957[br][b]Remember:[/b] 1957.",
+"ofp": "ef2f5bd5c540cea0"
+},
+{
+"fp": "3cfab50a0d0d68d9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Berlin Conference (1884-85) formalised the partition of Africa.[br][b]Why the answer is right:[/b][ul][*]It set rules for claims.[/ul][b]Why the others are wrong:[/b][ul][*]Versailles ended WWI.[/ul][b]Answer:[/b] Berlin conference[br][b]Remember:[/b] Berlin.",
+"ofp": "a20fe0abfbf13283"
+},
+{
+"fp": "e6eb9d0318fd806a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] British administration in Nigeria was indirect rule.[br][b]Why the answer is right:[/b][ul][*]Through traditional rulers.[/ul][b]Why the others are wrong:[/b][ul][*]Assimilation and association were French.[/ul][b]Answer:[/b] Indirect rule[br][b]Remember:[/b] Indirect rule.",
+"ofp": "e3e2344e8cb577fa"
+},
+{
+"fp": "a4e7175f980ff07b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Arabic was the main language of the Omani empire.[br][b]Why the answer is right:[/b][ul][*]Swahili grew on the coast too.[/ul][b]Why the others are wrong:[/b][ul][*]English and Portuguese were European.[/ul][b]Answer:[/b] Arabic[br][b]Remember:[/b] Arabic.",
+"ofp": "67c7ec7e36d26f94"
+},
+{
+"fp": "d5ff638b2dff9ee1",
+"field": "question_text",
+"set": true,
+"new": "Murtala Muhammed increased the number of states from 12 to 19 in the year",
+"ofp": "156f94299c4ec53e"
+},
+{
+"fp": "d5ff638b2dff9ee1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Murtala raised the number of states from 12 to 19 in 1976.[br][b]Why the answer is right:[/b][ul][*]Announced on 3 February 1976.[/ul][b]Why the others are wrong:[/b][ul][*]1967 created 12 states.[/ul][b]Answer:[/b] 1976[br][b]Remember:[/b] 1976.",
+"ofp": "156f94299c4ec53e"
+},
+{
+"fp": "904f80d79953947e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sierra Leone was named by Portuguese sailors in the 15th century.[br][b]Why the answer is right:[/b][ul][*]'Serra Leoa', lion mountains.[/ul][b]Why the others are wrong:[/b][ul][*]The British came later.[/ul][b]Answer:[/b] Portuguese[br][b]Remember:[/b] Portuguese.",
+"ofp": "056f8a0f6294e3ee"
+},
+{
+"fp": "62063e6f0dc946cf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Muhammad Ahmad founded the Mahdiyya (1881).[br][b]Why the answer is right:[/b][ul][*]He declared himself the Mahdi.[/ul][b]Why the others are wrong:[/b][ul][*]Dan Fodio and Bello led the Sokoto jihad.[/ul][b]Answer:[/b] Muhammed Ahmad[br][b]Remember:[/b] Muhammad Ahmad.",
+"ofp": "9ef7ac6c00356fcc"
+},
+{
+"fp": "2a2c5488d691121b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] NPN controlled the Federal Government in 1979-83.[br][b]Why the answer is right:[/b][ul][*]Shagari was its candidate.[/ul][b]Why the others are wrong:[/b][ul][*]UPN, NPP and GNPP were opposition.[/ul][b]Answer:[/b] National party of Nigeria[br][b]Remember:[/b] NPN.",
+"ofp": "9cdc6bddd5a729e8"
+},
+{
+"fp": "cfb05e4e3b8ba27c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Murtala/Obasanjo regime backed African liberation.[br][b]Why the answer is right:[/b][ul][*]Support for Angola, Zimbabwe and South Africa's freedom fighters.[/ul][b]Why the others are wrong:[/b][ul][*]Balewa was more cautious.[/ul][b]Answer:[/b] Murtala/Obasanjo regime[br][b]Remember:[/b] Murtala/Obasanjo.",
+"ofp": "f9aeb78621acc277"
+},
+{
+"fp": "645ae61269e92947",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Murtala/Obasanjo regime backed African liberation.[br][b]Why the answer is right:[/b][ul][*]Support for Angola, Zimbabwe and South Africa's freedom fighters.[/ul][b]Why the others are wrong:[/b][ul][*]Balewa was more cautious.[/ul][b]Answer:[/b] Murtala\\Obasanjos regime[br][b]Remember:[/b] Murtala/Obasanjo.",
+"ofp": "7db55d2b4744fcf6"
+},
+{
+"fp": "0ec2eabe196dfe73",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Regular promotion is not a reason for military intervention.[br][b]Why the answer is right:[/b][ul][*]Corruption, tribalism and poor development are.[/ul][b]Why the others are wrong:[/b][ul][*]The others were given as reasons.[/ul][b]Answer:[/b] Regular promotion of military officers[br][b]Remember:[/b] Not promotions.",
+"ofp": "1d8aa0031df09e36"
+},
+{
+"fp": "007eddb0fb21f631",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The educated elite disliked indirect rule because it left them out.[br][b]Why the answer is right:[/b][ul][*]Power went to traditional rulers.[/ul][b]Why the others are wrong:[/b][ul][*]They wanted a role in government.[/ul][b]Answer:[/b] Did not make provision for them[br][b]Remember:[/b] Excluded.",
+"ofp": "8d32b5da3ddb5006"
+},
+{
+"fp": "989821be3bac2ca0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Estimates put Mfecane deaths at about 1 to 2 million.[br][b]Why the answer is right:[/b][ul][*]Figures are uncertain.[/ul][b]Why the others are wrong:[/b][ul][*]Higher figures are not commonly cited.[/ul][b]Answer:[/b] Over 1 to 2 million[br][b]Remember:[/b] 1–2 million.",
+"ofp": "23f922b80213a8be"
+},
+{
+"fp": "f9df2a628eb564b9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Indirect rule was used in India before Nigeria.[br][b]Why the answer is right:[/b][ul][*]Through the princely states.[/ul][b]Why the others are wrong:[/b][ul][*]Malaysia and Pakistan are not the usual answer.[/ul][b]Answer:[/b] India[br][b]Remember:[/b] India.",
+"ofp": "d187900c98405147"
+},
+{
+"fp": "c70b8fc4fa910028",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sierra Leone became independent on 27 April 1961.[br][b]Why the answer is right:[/b][ul][*]Nigeria was 1960; Ghana 1957.[/ul][b]Why the others are wrong:[/b][ul][*]The other years are wrong.[/ul][b]Answer:[/b] 1961[br][b]Remember:[/b] 1961.",
+"ofp": "ae964a12acaa10dc"
+},
+{
+"fp": "eda167bf795ea3cf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria joined OPEC in 1971.[br][b]Why the answer is right:[/b][ul][*]OPEC was founded in 1960.[/ul][b]Why the others are wrong:[/b][ul][*]The other years are wrong.[/ul][b]Answer:[/b] 1971[br][b]Remember:[/b] 1971.",
+"ofp": "aa1b5a4a5afff632"
+},
+{
+"fp": "797aebda0efbd2c9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Murtala ruled about 200 days and was killed in Dimka's failed coup (13 February 1976).[br][b]Why the answer is right:[/b][ul][*]He took power on 29 July 1975.[/ul][b]Why the others are wrong:[/b][ul][*]Babangida and Buhari were not involved.[/ul][b]Answer:[/b] 200 days/Lt. Colonel Dimka[br][b]Remember:[/b] 200 days, Dimka.",
+"ofp": "b1e46f444321fc65"
+},
+{
+"fp": "f30e5f98189b644f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Egypt and Italy first tried to colonise Ethiopia.[br][b]Why the answer is right:[/b][ul][*]Egypt in the 1870s; Italy in the 1880s-90s.[/ul][b]Why the others are wrong:[/b][ul][*]The USA, China and Japan did not.[/ul][b]Answer:[/b] Italy and Egypt[br][b]Remember:[/b] Egypt and Italy.",
+"ofp": "1d069a372c59a834"
+},
+{
+"fp": "47a472da8273833f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] NPN and NPP formed an alliance in 1979.[br][b]Why the answer is right:[/b][ul][*]It gave NPN a majority.[/ul][b]Why the others are wrong:[/b][ul][*]UPN and PRP were opposition.[/ul][b]Answer:[/b] NPN and NPP[br][b]Remember:[/b] NPN-NPP.",
+"ofp": "12e5e2ca2104fa8e"
+},
+{
+"fp": "475f46c096741858",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Great Trek ran from about 1835 to the early 1840s.[br][b]Why the answer is right:[/b][ul][*]12,000 to 14,000 Boers left the Cape.[/ul][b]Why the others are wrong:[/b][ul][*]1884-85 was the Berlin Conference.[/ul][b]Answer:[/b] 1835/1840[br][b]Remember:[/b] 1835-1840.",
+"ofp": "047f8e8660a448fa"
+},
+{
+"fp": "b4c1fdb0920bb841",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The colonial economy depended on cocoa, palm produce and groundnuts.[br][b]Why the answer is right:[/b][ul][*]Crude oil came after 1958.[/ul][b]Why the others are wrong:[/b][ul][*]Garri was not an export.[/ul][b]Answer:[/b] Cocoa, palm produce and groundnut[br][b]Remember:[/b] Cocoa, palm, groundnut.",
+"ofp": "f89d15619d21ccb7"
+},
+{
+"fp": "e44913a043d7561e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lyttelton introduced federalism (1954).[br][b]Why the answer is right:[/b][ul][*]Regions got real powers.[/ul][b]Why the others are wrong:[/b][ul][*]Clifford introduced elections; Bourdillon split the South.[/ul][b]Answer:[/b] Introduced the Federal system of governmnet[br][b]Remember:[/b] Federalism.",
+"ofp": "0201c78a96f1f371"
+},
+{
+"fp": "a3e1a9b053d78902",
+"field": "correct_option",
+"old": "B",
+"new": "C",
+"ofp": "a5c3d5ed2b5fc3aa"
+},
+{
+"fp": "a3e1a9b053d78902",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Ogiso dynasty failed because of weak, dependent rulers.[br][b]Why the answer is right:[/b][ul][*]Benin's elders then sent for Oranmiyan.[/ul][b]Why the others are wrong:[/b][ul][*]Arms supply is irrelevant.[/ul][b]Answer:[/b] Weakness and dependence on rulers[br][b]Remember:[/b] Weak rulers.",
+"ofp": "a5c3d5ed2b5fc3aa"
+},
+{
+"fp": "2c29326d86d44c0e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Old Oyo collapsed from internal and external crises.[br][b]Why the answer is right:[/b][ul][*]Civil strife plus Ilorin and the jihad.[/ul][b]Why the others are wrong:[/b][ul][*]Afonja's revolt was one part.[/ul][b]Answer:[/b] Internal and external crisis[br][b]Remember:[/b] Internal and external.",
+"ofp": "27e6942943bc4948"
+},
+{
+"fp": "efaf0ceca1659ea1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Herbert Macaulay is called the father of Nigerian nationalism.[br][b]Why the answer is right:[/b][ul][*]He founded the NNDP in 1923.[/ul][b]Why the others are wrong:[/b][ul][*]Azikiwe and Awolowo came later.[/ul][b]Answer:[/b] Herbert Macaulay[br][b]Remember:[/b] Macaulay.",
+"ofp": "d2a6e1744017510a"
+},
+{
+"fp": "895d9f2d501d93fc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amalgamation took place on 1 January 1914.[br][b]Why the answer is right:[/b][ul][*]Under Lugard.[/ul][b]Why the others are wrong:[/b][ul][*]The other dates are wrong.[/ul][b]Answer:[/b] 1 January, 1914[br][b]Remember:[/b] 1 January 1914.",
+"ofp": "d2939ab0e9c04be1"
+},
+{
+"fp": "c442f4f6534e9815",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Alkali presided over Sharia courts.[br][b]Why the answer is right:[/b][ul][*]Hakimis were district heads.[/ul][b]Why the others are wrong:[/b][ul][*]Dogari were police.[/ul][b]Answer:[/b] Alkali[br][b]Remember:[/b] Alkali.",
+"ofp": "7c006da0dd186462"
+},
+{
+"fp": "a3fa28428d1bfdc5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Anthony Enahoro moved the self-government motion in 1953.[br][b]Why the answer is right:[/b][ul][*]It caused a walkout in the House.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] Anthony Enahoro/1953[br][b]Remember:[/b] Enahoro, 1953.",
+"ofp": "cd39d67a9701cf59"
+},
+{
+"fp": "a6ba93bf340824f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The first 12 states were created on 27 May 1967.[br][b]Why the answer is right:[/b][ul][*]By Gowon.[/ul][b]Why the others are wrong:[/b][ul][*]1976 made 19.[/ul][b]Answer:[/b] 1967[br][b]Remember:[/b] 1967.",
+"ofp": "feb492f30894b9be"
+},
+{
+"fp": "4ca8c4d034826711",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ECOWAS headquarters is in Abuja.[br][b]Why the answer is right:[/b][ul][*]Moved from Lagos.[/ul][b]Why the others are wrong:[/b][ul][*]Lome hosts other bodies.[/ul][b]Answer:[/b] Abuja[br][b]Remember:[/b] Abuja.",
+"ofp": "28ffbc871be72dbe"
+},
+{
+"fp": "9bfd1899fb61937c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Constitution Drafting Committee began work in October 1975.[br][b]Why the answer is right:[/b][ul][*]It was set up under Murtala.[/ul][b]Why the others are wrong:[/b][ul][*]The other months are wrong.[/ul][b]Answer:[/b] October 1975[br][b]Remember:[/b] October 1975.",
+"ofp": "e9713bc94bbc79a6"
+},
+{
+"fp": "056c7aae296ca88e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Owodo was the last Ogiso of Benin.[br][b]Why the answer is right:[/b][ul][*]His misrule led to his banishment.[/ul][b]Why the others are wrong:[/b][ul][*]Eweka began the Oba dynasty.[/ul][b]Answer:[/b] Oba Owodo[br][b]Remember:[/b] Owodo.",
+"ofp": "fa168a428f17d52e"
+},
+{
+"fp": "829a5bead4ded233",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When assimilation failed, France turned to association.[br][b]Why the answer is right:[/b][ul][*]Africans kept their culture under French rule.[/ul][b]Why the others are wrong:[/b][ul][*]Indirect rule was British.[/ul][b]Answer:[/b] Association[br][b]Remember:[/b] Association.",
+"ofp": "160ad9f72a12c7a7"
+},
+{
+"fp": "52ee56c70c13dfc5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ironsi created no states; he made Nigeria unitary.[br][b]Why the answer is right:[/b][ul][*]Gowon, Murtala and Abacha created states.[/ul][b]Why the others are wrong:[/b][ul][*]The others created states.[/ul][b]Answer:[/b] Aguyi Ironsi[br][b]Remember:[/b] Ironsi.",
+"ofp": "e5c31710e8cda938"
+},
+{
+"fp": "1451f24d19064375",
+"field": "question_text",
+"set": true,
+"new": "The ethnic groups that occupy the hinterland of the Bight of Benin include the",
+"ofp": "4bc0a13eda86b8f7"
+},
+{
+"fp": "1451f24d19064375",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Edo, Yoruba and Urhobo live inland from the Bight of Benin.[br][b]Why the answer is right:[/b][ul][*]They occupy the forest belt behind the coast.[/ul][b]Why the others are wrong:[/b][ul][*]Igbo, Idoma, Tiv, Jukun and Efik are further east or north.[/ul][b]Answer:[/b] Edo, Yoruba, Urhobo[br][b]Remember:[/b] Edo, Yoruba, Urhobo.",
+"ofp": "4bc0a13eda86b8f7"
+},
+{
+"fp": "248e445d54b08c39",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Alaafin was advised by the Oyomesi.[br][b]Why the answer is right:[/b][ul][*]Seven chiefs led by the Bashorun.[/ul][b]Why the others are wrong:[/b][ul][*]The Aremo was the crown prince.[/ul][b]Answer:[/b] Aremo[br][b]Remember:[/b] Oyomesi.",
+"ofp": "038af967261460b2"
+},
+{
+"fp": "adf5ff859e50e619",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ECOWAS was founded in 1975 under Gowon.[br][b]Why the answer is right:[/b][ul][*]The Treaty of Lagos.[/ul][b]Why the others are wrong:[/b][ul][*]Obasanjo came later.[/ul][b]Answer:[/b] Yakubu Gowon[br][b]Remember:[/b] Gowon.",
+"ofp": "8d53ae2dbf74f7fb"
+},
+{
+"fp": "526905eee6f2fc82",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Abacha ended Shonekan's Interim National Government (1993).[br][b]Why the answer is right:[/b][ul][*]Shonekan resigned in November 1993.[/ul][b]Why the others are wrong:[/b][ul][*]Babangida had already stepped aside.[/ul][b]Answer:[/b] Ernest Shonekan[br][b]Remember:[/b] Shonekan.",
+"ofp": "d586d462f848d5f8"
+},
+{
+"fp": "1e55a48c063a9fb3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sierra Leone was colonised by Britain, so 'never colonised' is incorrect.[br][b]Why the answer is right:[/b][ul][*]It was a Crown colony from 1808.[/ul][b]Why the others are wrong:[/b][ul][*]Ethiopia was never colonised (apart from 1936-41).[/ul][b]Answer:[/b] Sierra Leone was never colonized[br][b]Remember:[/b] Sierra Leone was colonised.",
+"ofp": "a791936d3e751d26"
+},
+{
+"fp": "a71b0055094c69fa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria was a conglomeration of ethnic groups.[br][b]Why the answer is right:[/b][ul][*]Over 250 groups.[/ul][b]Why the others are wrong:[/b][ul][*]Wards are local units.[/ul][b]Answer:[/b] Ethnic groups[br][b]Remember:[/b] Ethnic groups.",
+"ofp": "2df8abd1b8f4aafd"
+},
+{
+"fp": "b8b07aaa777e1211",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Regionalism came with the Richards Constitution (1946).[br][b]Why the answer is right:[/b][ul][*]Three regional councils.[/ul][b]Why the others are wrong:[/b][ul][*]Macpherson and Lyttelton strengthened it.[/ul][b]Answer:[/b] Arthur Richard[br][b]Remember:[/b] Richards.",
+"ofp": "8d2325bb976a9c44"
+},
+{
+"fp": "4a6928ac889293ae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sir James Robertson was the last colonial Governor-General.[br][b]Why the answer is right:[/b][ul][*]He served until 1960.[/ul][b]Why the others are wrong:[/b][ul][*]Lugard was first.[/ul][b]Answer:[/b] James Robertson[br][b]Remember:[/b] Robertson.",
+"ofp": "e5ca4a0c3be57bc3"
+},
+{
+"fp": "23453fbb755e0fc5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Buhari/Idiagbon are known for the War Against Indiscipline.[br][b]Why the answer is right:[/b][ul][*]1984.[/ul][b]Why the others are wrong:[/b][ul][*]OFN was Obasanjo's.[/ul][b]Answer:[/b] WAI[br][b]Remember:[/b] WAI.",
+"ofp": "1df5042afe9d2139"
+},
+{
+"fp": "fac7e6adcb055646",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Nguni originated in South Africa.[br][b]Why the answer is right:[/b][ul][*]Zulu, Xhosa, Swazi and Ndebele are Nguni.[/ul][b]Why the others are wrong:[/b][ul][*]They spread to other countries later.[/ul][b]Answer:[/b] South Africa[br][b]Remember:[/b] South Africa.",
+"ofp": "9f868fb250e4d112"
+},
+{
+"fp": "e077eea93f27a53a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Shaka led the Zulu during the Mfecane.[br][b]Why the answer is right:[/b][ul][*]Dingiswayo and Zwide were rivals.[/ul][b]Why the others are wrong:[/b][ul][*]Sobhuza led the Swazi.[/ul][b]Answer:[/b] Shaka[br][b]Remember:[/b] Shaka.",
+"ofp": "ff194ddb36cc1b72"
+},
+{
+"fp": "f2ccae550a8925a3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lord Lugard introduced indirect rule.[br][b]Why the answer is right:[/b][ul][*]First in Northern Nigeria.[/ul][b]Why the others are wrong:[/b][ul][*]Beecroft was a consul.[/ul][b]Answer:[/b] Lord Lugard[br][b]Remember:[/b] Lugard.",
+"ofp": "5c30eb11505f7976"
+},
+{
+"fp": "aaabadf4caaa6d03",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ekumeku began in Anioma, in today's Delta State.[br][b]Why the answer is right:[/b][ul][*]It resisted the British (1898-1911).[/ul][b]Why the others are wrong:[/b][ul][*]Enugu and Anambra are east of the Niger.[/ul][b]Answer:[/b] Delta[br][b]Remember:[/b] Delta.",
+"ofp": "b2c9aa00b6162d42"
+},
+{
+"fp": "af5dda82df71eb98",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Association was a French policy.[br][b]Why the answer is right:[/b][ul][*]It replaced assimilation.[/ul][b]Why the others are wrong:[/b][ul][*]Britain used indirect rule.[/ul][b]Answer:[/b] French[br][b]Remember:[/b] French.",
+"ofp": "73452b4031aa667c"
+},
+{
+"fp": "0c83d4e8cc347562",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Berlin Conference was held in 1884-85.[br][b]Why the answer is right:[/b][ul][*]Hosted by Bismarck.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 1884/1885[br][b]Remember:[/b] 1884-85.",
+"ofp": "4cb9f3d28b0dc3aa"
+},
+{
+"fp": "2a992db50af94254",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Barter was the main pre-colonial exchange system.[br][b]Why the answer is right:[/b][ul][*]Cowries were also used.[/ul][b]Why the others are wrong:[/b][ul][*]Paper money came with colonialism.[/ul][b]Answer:[/b] The barter system[br][b]Remember:[/b] Barter.",
+"ofp": "6be6be581555c85b"
+},
+{
+"fp": "5deb2d250bae11f5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Yoruba peace treaty was signed in 1886.[br][b]Why the answer is right:[/b][ul][*]Ending the Kiriji War.[/ul][b]Why the others are wrong:[/b][ul][*]The other years are wrong.[/ul][b]Answer:[/b] 1886[br][b]Remember:[/b] 1886.",
+"ofp": "e34681b9d1b5c4e8"
+},
+{
+"fp": "642ce0c2a2610c0d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Portuguese were the first Europeans in Benin (1480s).[br][b]Why the answer is right:[/b][ul][*]D'Aveiro visited in 1486.[/ul][b]Why the others are wrong:[/b][ul][*]The British came later.[/ul][b]Answer:[/b] Portuguese[br][b]Remember:[/b] Portuguese.",
+"ofp": "3459a30dc173fb79"
+},
+{
+"fp": "4d11eefff1fd0185",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Oba's mother is the Iyoba.[br][b]Why the answer is right:[/b][ul][*]She has her own palace.[/ul][b]Why the others are wrong:[/b][ul][*]Yeye is a Yoruba term.[/ul][b]Answer:[/b] Iyoba[br][b]Remember:[/b] Iyoba.",
+"ofp": "533a4335b5b9a5c8"
+},
+{
+"fp": "3d018a9ba369929e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Muhammad Ali is called the father of modern Egypt.[br][b]Why the answer is right:[/b][ul][*]He modernised the army and economy.[/ul][b]Why the others are wrong:[/b][ul][*]Haile Selassie was Ethiopian.[/ul][b]Answer:[/b] Mohammad Ali[br][b]Remember:[/b] Muhammad Ali.",
+"ofp": "521a998d194331f5"
+},
+{
+"fp": "534dc153bf6e1f86",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria has six geopolitical zones.[br][b]Why the answer is right:[/b][ul][*]NC, NE, NW, SE, SS, SW.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 6[br][b]Remember:[/b] Six.",
+"ofp": "d2c6ad3e956a43c9"
+},
+{
+"fp": "688b65e84035d587",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Usman dan Fodio founded the Sokoto Caliphate.[br][b]Why the answer is right:[/b][ul][*]After the 1804 jihad.[/ul][b]Why the others are wrong:[/b][ul][*]Abdullahi was his brother.[/ul][b]Answer:[/b] Usman Dan Fodio[br][b]Remember:[/b] Dan Fodio.",
+"ofp": "04124f61ab8e5265"
+},
+{
+"fp": "f36ac5027cd6c907",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Clifford Constitution's elections led to the first party (NNDP, 1923).[br][b]Why the answer is right:[/b][ul][*]The elective principle.[/ul][b]Why the others are wrong:[/b][ul][*]Later constitutions built on it.[/ul][b]Answer:[/b] The Clifford constitution of 1922[br][b]Remember:[/b] Clifford 1922.",
+"ofp": "35046b33d6a86668"
+},
+{
+"fp": "c46db0e6bd58e7b0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1950 Ibadan conference reviewed the Macpherson proposals.[br][b]Why the answer is right:[/b][ul][*]A general conference.[/ul][b]Why the others are wrong:[/b][ul][*]London conferences came later.[/ul][b]Answer:[/b] Ibadan[br][b]Remember:[/b] Ibadan.",
+"ofp": "1d28221be2192d8a"
+},
+{
+"fp": "dd06a3cee36da2c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Britain annexed Lagos in 1861.[br][b]Why the answer is right:[/b][ul][*]Dosumu signed the cession.[/ul][b]Why the others are wrong:[/b][ul][*]1851 was the bombardment.[/ul][b]Answer:[/b] 1861[br][b]Remember:[/b] 1861.",
+"ofp": "98551edca31b188a"
+},
+{
+"fp": "938bada0c46b2925",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Njimi was Kanem's first capital.[br][b]Why the answer is right:[/b][ul][*]Ngazargamu was in Borno.[/ul][b]Why the others are wrong:[/b][ul][*]Bornu is a region.[/ul][b]Answer:[/b] Njimi[br][b]Remember:[/b] Njimi.",
+"ofp": "17a9ae3d18d474d0"
+},
+{
+"fp": "19990822b8355ecf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Thuwaini bin Said ruled Oman (the Asian part) after 1856.[br][b]Why the answer is right:[/b][ul][*]Majid ruled Zanzibar.[/ul][b]Why the others are wrong:[/b][ul][*]Saif and Sultan bin Ahmad were earlier.[/ul][b]Answer:[/b] Thuwaini bin Said[br][b]Remember:[/b] Thuwaini.",
+"ofp": "13d4f82517b94d1c"
+},
+{
+"fp": "8aa9dbb8a7cb9a57",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Mahdist war began in 1881.[br][b]Why the answer is right:[/b][ul][*]Muhammad Ahmad declared himself Mahdi.[/ul][b]Why the others are wrong:[/b][ul][*]Khartoum fell in 1885.[/ul][b]Answer:[/b] 1881[br][b]Remember:[/b] 1881.",
+"ofp": "2b3109461a71a3fe"
+},
+{
+"fp": "93e94786281c51af",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria became the UN's 99th member (October 1960).[br][b]Why the answer is right:[/b][ul][*]Admitted on 7 October 1960.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 99th[br][b]Remember:[/b] 99th.",
+"ofp": "925838ad2a6ef934"
+},
+{
+"fp": "22f57500223e2e62",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Charles Robberts Swart was South Africa's first State President (1961).[br][b]Why the answer is right:[/b][ul][*]Mandela was first democratic president.[/ul][b]Why the others are wrong:[/b][ul][*]Donges was elected but died.[/ul][b]Answer:[/b] Charles Robberts Swart[br][b]Remember:[/b] Swart.",
+"ofp": "7f587c1556719f89"
+},
+{
+"fp": "4f594b32deb67f08",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Britain abolished the slave trade in 1807.[br][b]Why the answer is right:[/b][ul][*]The Slave Trade Act.[/ul][b]Why the others are wrong:[/b][ul][*]Slavery itself ended in 1833.[/ul][b]Answer:[/b] 1807[br][b]Remember:[/b] 1807.",
+"ofp": "d7f3bbb5d0fe0fe3"
+},
+{
+"fp": "e6cd8b46d00e143e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The census crisis was in 1962-63.[br][b]Why the answer is right:[/b][ul][*]The 1962 count was cancelled.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 1962/1963[br][b]Remember:[/b] 1962-63.",
+"ofp": "8152de2b42ec4143"
+},
+{
+"fp": "b8a32801b43808f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Islam reached Nigeria (Kanem) by the 11th century.[br][b]Why the answer is right:[/b][ul][*]Mai Hume accepted it.[/ul][b]Why the others are wrong:[/b][ul][*]Hausaland followed later.[/ul][b]Answer:[/b] 11th[br][b]Remember:[/b] 11th century.",
+"ofp": "0bb650987e6d227e"
+},
+{
+"fp": "1581b452005f72b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria's first school was the Nursery of the Infant Church, Badagry (1843).[br][b]Why the answer is right:[/b][ul][*]Set up by Methodist missionaries.[/ul][b]Why the others are wrong:[/b][ul][*]CMS Grammar School came in 1859.[/ul][b]Answer:[/b] Nursery of Infant Church[br][b]Remember:[/b] Badagry, 1843.",
+"ofp": "0a1c65994a464b67"
+},
+{
+"fp": "c3386d4686d66e0f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Alex Ekwueme was Vice President in the Second Republic.[br][b]Why the answer is right:[/b][ul][*]Under Shagari.[/ul][b]Why the others are wrong:[/b][ul][*]Yar'adua and Idiagbon were military deputies.[/ul][b]Answer:[/b] Alex Ekwueme[br][b]Remember:[/b] Ekwueme.",
+"ofp": "04a5ff9994795267"
+},
+{
+"fp": "4a2310ec8c11ebf9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tewodros II reorganised the tax system.[br][b]Why the answer is right:[/b][ul][*]He centralised revenue.[/ul][b]Why the others are wrong:[/b][ul][*]He opposed the slave trade.[/ul][b]Answer:[/b] Reorganization of the fiscal system[br][b]Remember:[/b] Fiscal reform.",
+"ofp": "2bec2432f374125e"
+},
+{
+"fp": "e21e10602f76faa5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Murtala created 7 new states (12 to 19).[br][b]Why the answer is right:[/b][ul][*]1976.[/ul][b]Why the others are wrong:[/b][ul][*]The other numbers are wrong.[/ul][b]Answer:[/b] 7[br][b]Remember:[/b] Seven.",
+"ofp": "ebd59d28d8a30db4"
+},
+{
+"fp": "77f7d14e589502f7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Oil Rivers Protectorate was set up in 1885.[br][b]Why the answer is right:[/b][ul][*]After the Berlin Conference.[/ul][b]Why the others are wrong:[/b][ul][*]It became Niger Coast in 1893.[/ul][b]Answer:[/b] 1885[br][b]Remember:[/b] 1885.",
+"ofp": "e34681b9d1b5c4e8"
+},
+{
+"fp": "7fa15a59207fdc1d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lagos and the Southern Protectorate merged in 1906.[br][b]Why the answer is right:[/b][ul][*]Colony and Protectorate of Southern Nigeria.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 1906[br][b]Remember:[/b] 1906.",
+"ofp": "6bd890916cdcef4d"
+},
+{
+"fp": "776c2129123b4138",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Samori Toure is the 'Napoleon of West Africa'.[br][b]Why the answer is right:[/b][ul][*]For his military skill.[/ul][b]Why the others are wrong:[/b][ul][*]Muhammad Ali was Egyptian.[/ul][b]Answer:[/b] Samori Toure[br][b]Remember:[/b] Samori.",
+"ofp": "f9020d897cb1e779"
+},
+{
+"fp": "7de97a1838832ae5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Oyomesi were Oyo's kingmakers.[br][b]Why the answer is right:[/b][ul][*]They chose and could reject the Alaafin.[/ul][b]Why the others are wrong:[/b][ul][*]The Ogboni were a separate cult.[/ul][b]Answer:[/b] Oyomesi[br][b]Remember:[/b] Oyomesi.",
+"ofp": "4afa846806202d9e"
+},
+{
+"fp": "5152a2755987ece9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Freed American slaves brought Christianity to Liberia.[br][b]Why the answer is right:[/b][ul][*]The American Colonization Society settled them.[/ul][b]Why the others are wrong:[/b][ul][*]British freed slaves went to Sierra Leone.[/ul][b]Answer:[/b] Freed American slaves[br][b]Remember:[/b] Freed American slaves.",
+"ofp": "c6639c09be511d44"
+},
+{
+"fp": "baf4be4309d64877",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Herbert Macaulay is the father of Nigerian nationalism.[br][b]Why the answer is right:[/b][ul][*]He founded the NNDP.[/ul][b]Why the others are wrong:[/b][ul][*]Azikiwe and Awolowo came later.[/ul][b]Answer:[/b] Hebert Macaulay[br][b]Remember:[/b] Macaulay.",
+"ofp": "5ebd1e06eef76c19"
+},
+{
+"fp": "539ba0979c87cf00",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Britain invaded Egypt in 1882.[br][b]Why the answer is right:[/b][ul][*]Tel el-Kebir.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 1882[br][b]Remember:[/b] 1882.",
+"ofp": "efc1138b0eba512d"
+},
+{
+"fp": "48b0c5c5a19977ea",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Nupe king is the Etsu Nupe.[br][b]Why the answer is right:[/b][ul][*]Based at Bida.[/ul][b]Why the others are wrong:[/b][ul][*]Oba is Yoruba/Edo.[/ul][b]Answer:[/b] Etsu Nupe[br][b]Remember:[/b] Etsu Nupe.",
+"ofp": "e22b5d78ba67cb77"
+},
+{
+"fp": "e57bd0868d46bc84",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tsoede founded the Nupe kingdom.[br][b]Why the answer is right:[/b][ul][*]In the 15th century.[/ul][b]Why the others are wrong:[/b][ul][*]Oduduwa is Yoruba.[/ul][b]Answer:[/b] Tsoede[br][b]Remember:[/b] Tsoede.",
+"ofp": "b583fb226a740043"
+},
+{
+"fp": "f771f80d3c9750d9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The civil war lasted about 30 months (July 1967 – January 1970).[br][b]Why the answer is right:[/b][ul][*]Two and a half years.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 30[br][b]Remember:[/b] 30 months.",
+"ofp": "3548ed32d0214c8e"
+},
+{
+"fp": "38da47c2bb21594c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nok is known for terracotta sculptures.[br][b]Why the answer is right:[/b][ul][*]Dated to about 500 BC.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not its feature.[/ul][b]Answer:[/b] Terracotta sculptures[br][b]Remember:[/b] Terracotta.",
+"ofp": "e05198c85709fb9e"
+},
+{
+"fp": "9ba8b78c1f126f19",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Babangida overthrew Buhari in August 1985.[br][b]Why the answer is right:[/b][ul][*]A palace coup.[/ul][b]Why the others are wrong:[/b][ul][*]Dimka's coup failed in 1976.[/ul][b]Answer:[/b] Gen. Ibrahim Babangida[br][b]Remember:[/b] Babangida.",
+"ofp": "480daa97142da371"
+},
+{
+"fp": "3687d737fcc22921",
+"field": "correct_option",
+"old": "B",
+"new": "A",
+"ofp": "15ca42c31185c99b"
+},
+{
+"fp": "3687d737fcc22921",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Itsekiri kingdom was founded by Ginuwa (Iginua), a Benin prince.[br][b]Why the answer is right:[/b][ul][*]About 1480.[/ul][b]Why the others are wrong:[/b][ul][*]Olua was a later Olu.[/ul][b]Answer:[/b] Iginua[br][b]Remember:[/b] Ginuwa.",
+"ofp": "15ca42c31185c99b"
+},
+{
+"fp": "49f1fb14c81efe45",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Abacha created six states in 1996.[br][b]Why the answer is right:[/b][ul][*]Including Ekiti, Bayelsa and Gombe.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 6[br][b]Remember:[/b] Six.",
+"ofp": "e25f67990c227700"
+},
+{
+"fp": "649ceef10bf10d17",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria as one country dates from 1914.[br][b]Why the answer is right:[/b][ul][*]The amalgamation.[/ul][b]Why the others are wrong:[/b][ul][*]1960 was independence.[/ul][b]Answer:[/b] 1914[br][b]Remember:[/b] 1914.",
+"ofp": "650280f540fcfbed"
+},
+{
+"fp": "89cb64887e05af84",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Great Trek was in South Africa.[br][b]Why the answer is right:[/b][ul][*]Boers left the Cape.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] South Africa[br][b]Remember:[/b] South Africa.",
+"ofp": "d13cd53b6169bac2"
+},
+{
+"fp": "a1500efebc578667",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Al-Hajj Umar Tall founded the Tukulor empire.[br][b]Why the answer is right:[/b][ul][*]In the 1850s.[/ul][b]Why the others are wrong:[/b][ul][*]Muhammad Ali was Egyptian.[/ul][b]Answer:[/b] Al-Ḥajj ʿUmar[br][b]Remember:[/b] Umar Tall.",
+"ofp": "753a3710b6f88d70"
+},
+{
+"fp": "a02c993b2db3e2e6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Menelik II beat Italy at Adwa (1896).[br][b]Why the answer is right:[/b][ul][*]Ethiopia stayed free.[/ul][b]Why the others are wrong:[/b][ul][*]Kiriji was a Yoruba war.[/ul][b]Answer:[/b] Adwa[br][b]Remember:[/b] Adwa.",
+"ofp": "af38dea632a5a37c"
+},
+{
+"fp": "31c9c5842199127f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Second Republic began in 1979.[br][b]Why the answer is right:[/b][ul][*]Shagari took office on 1 October 1979.[/ul][b]Why the others are wrong:[/b][ul][*]1983 was its end.[/ul][b]Answer:[/b] 1979[br][b]Remember:[/b] 1979.",
+"ofp": "1bf99259fca49e95"
+},
+{
+"fp": "f88ebb74901a37b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Portuguese Catholic missionaries reached Benin and Warri first (15th-16th centuries).[br][b]Why the answer is right:[/b][ul][*]Protestants came in the 1840s.[/ul][b]Why the others are wrong:[/b][ul][*]The others are later.[/ul][b]Answer:[/b] Catholics[br][b]Remember:[/b] Catholics.",
+"ofp": "cd99ef859c44a002"
+},
+{
+"fp": "9dfd76af00a98937",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] F.W. de Klerk preceded Mandela.[br][b]Why the answer is right:[/b][ul][*]He ended apartheid laws.[/ul][b]Why the others are wrong:[/b][ul][*]Mbeki came after Mandela.[/ul][b]Answer:[/b] Frederik Willem de Klerk[br][b]Remember:[/b] De Klerk.",
+"ofp": "7647e9088f8716be"
+},
+{
+"fp": "0541fe57298822b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Liberia means 'land of freedom'.[br][b]Why the answer is right:[/b][ul][*]From the Latin for free.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not the meaning.[/ul][b]Answer:[/b] Land of freedom[br][b]Remember:[/b] Land of freedom.",
+"ofp": "5feea00e8c997201"
+},
+{
+"fp": "4af5912d9d671c8d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Major Chukwuma Nzeogwu led the first coup (January 1966).[br][b]Why the answer is right:[/b][ul][*]Ironsi then took over.[/ul][b]Why the others are wrong:[/b][ul][*]Murtala led July 1966.[/ul][b]Answer:[/b] Major Chukwuma Nzeogu[br][b]Remember:[/b] Nzeogwu.",
+"ofp": "c729434956b2c835"
+},
+{
+"fp": "7582cae9fa098f10",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ECOWAS was founded in 1975.[br][b]Why the answer is right:[/b][ul][*]The Treaty of Lagos, 28 May.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 1975[br][b]Remember:[/b] 1975.",
+"ofp": "de3b8d1ddf3da5a4"
+},
+{
+"fp": "ecc0b64823eafd14",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The NYM grew from the Lagos Youth Movement.[br][b]Why the answer is right:[/b][ul][*]Renamed in 1936.[/ul][b]Why the others are wrong:[/b][ul][*]NNDP was Macaulay's.[/ul][b]Answer:[/b] LYM[br][b]Remember:[/b] LYM.",
+"ofp": "b5982b10d7377631"
+},
+{
+"fp": "64fb71d4dbf162f3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Lyttelton Constitution introduced federalism.[br][b]Why the answer is right:[/b][ul][*]1954.[/ul][b]Why the others are wrong:[/b][ul][*]Richards introduced regionalism.[/ul][b]Answer:[/b] Lyttleton's[br][b]Remember:[/b] Lyttelton.",
+"ofp": "088ffdb0893361e6"
+},
+{
+"fp": "0aeb35f516f755f7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Anthony Enahoro moved the independence motion (1953).[br][b]Why the answer is right:[/b][ul][*]For self-government in 1956.[/ul][b]Why the others are wrong:[/b][ul][*]Macaulay died in 1946.[/ul][b]Answer:[/b] Anthony Enahoro[br][b]Remember:[/b] Enahoro.",
+"ofp": "480906133148a742"
+},
+{
+"fp": "7c14a39cee510d53",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The North became self-governing in 1959.[br][b]Why the answer is right:[/b][ul][*]East and West in 1957.[/ul][b]Why the others are wrong:[/b][ul][*]1960 was independence.[/ul][b]Answer:[/b] 1959[br][b]Remember:[/b] 1959.",
+"ofp": "3c3104665c353e89"
+},
+{
+"fp": "0a3a558f14820645",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sayyid Said moved his capital to Zanzibar in 1840.[br][b]Why the answer is right:[/b][ul][*]To control the East African trade.[/ul][b]Why the others are wrong:[/b][ul][*]Oman is a country.[/ul][b]Answer:[/b] Zanzibar[br][b]Remember:[/b] Zanzibar.",
+"ofp": "67224cb484f1e267"
+},
+{
+"fp": "389cb8c532c9abe8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria used the Westminster system from 1960 to 1966.[br][b]Why the answer is right:[/b][ul][*]Parliamentary government.[/ul][b]Why the others are wrong:[/b][ul][*]1979-83 was presidential.[/ul][b]Answer:[/b] 1960 and 1966[br][b]Remember:[/b] 1960-66.",
+"ofp": "5f880670087466c2"
+},
+{
+"fp": "fe9cd1d89881d824",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Madawaki commanded the army, like the Are-Ona-Kakanfo.[br][b]Why the answer is right:[/b][ul][*]Both were military chiefs.[/ul][b]Why the others are wrong:[/b][ul][*]The Waziri was chief minister.[/ul][b]Answer:[/b] Madawaki[br][b]Remember:[/b] Madawaki.",
+"ofp": "bcc5c96f949a6033"
+},
+{
+"fp": "bcc1592f90235817",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] John Beecroft was the first British consul (1849).[br][b]Why the answer is right:[/b][ul][*]For the Bights of Benin and Biafra.[/ul][b]Why the others are wrong:[/b][ul][*]Lugard came later.[/ul][b]Answer:[/b] John Beecroft[br][b]Remember:[/b] Beecroft.",
+"ofp": "02766f474c4c9424"
+},
+{
+"fp": "544ea557974cf428",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The first amalgamation was in 1906 (Lagos with the South).[br][b]Why the answer is right:[/b][ul][*]The big one came in 1914.[/ul][b]Why the others are wrong:[/b][ul][*]1900 set up the protectorates.[/ul][b]Answer:[/b] 1906[br][b]Remember:[/b] 1906.",
+"ofp": "07fa78ad46745c8c"
+},
+{
+"fp": "5d4cd97148d255b1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dr M.A. Majekodunmi was made Western Region administrator in 1962.[br][b]Why the answer is right:[/b][ul][*]During the emergency.[/ul][b]Why the others are wrong:[/b][ul][*]Akintola was Premier.[/ul][b]Answer:[/b] Dr M.A Majekodunmi[br][b]Remember:[/b] Majekodunmi.",
+"ofp": "b4d17f087eb3e9d0"
+},
+{
+"fp": "b0bf406e0c1d7dbf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Coussey Report (1949) led to Ghana's independence.[br][b]Why the answer is right:[/b][ul][*]It drafted the 1951 constitution.[/ul][b]Why the others are wrong:[/b][ul][*]Nigeria had other commissions.[/ul][b]Answer:[/b] Ghana[br][b]Remember:[/b] Ghana.",
+"ofp": "415eedc1f1be2f7f"
+},
+{
+"fp": "7c9620040b52a2d6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Katsina and Akwa Ibom were created in September 1987.[br][b]Why the answer is right:[/b][ul][*]By Babangida.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 1987[br][b]Remember:[/b] 1987.",
+"ofp": "08d23a52a8ab96eb"
+},
+{
+"fp": "59d5693e5121b1a3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria joined OPEC in 1971.[br][b]Why the answer is right:[/b][ul][*]OPEC began in 1960.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 1971[br][b]Remember:[/b] 1971.",
+"ofp": "684eadc31b1878fb"
+},
+{
+"fp": "9e6ed4174aad78d5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The West African Pilot began in 1937.[br][b]Why the answer is right:[/b][ul][*]Founded by Azikiwe.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 1937[br][b]Remember:[/b] 1937.",
+"ofp": "42db485db25c69dc"
+},
+{
+"fp": "aadd5a1e33592fd7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lagos became a Crown colony on 5 March 1862.[br][b]Why the answer is right:[/b][ul][*]After the 1861 cession.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 5 March, 1862[br][b]Remember:[/b] 5 March 1862.",
+"ofp": "bc6235bd893d6b0d"
+},
+{
+"fp": "21d3544cc77e73df",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kanem-Borno covered parts of Chad, Nigeria, Niger, Cameroon and CAR, not Togo.[br][b]Why the answer is right:[/b][ul][*]Togo is in the west.[/ul][b]Why the others are wrong:[/b][ul][*]The others were included.[/ul][b]Answer:[/b] Togo[br][b]Remember:[/b] Not Togo.",
+"ofp": "ff98c413950b9607"
+},
+{
+"fp": "c3b5cb288f834065",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Benin Republic was formerly Dahomey.[br][b]Why the answer is right:[/b][ul][*]Renamed in 1975.[/ul][b]Why the others are wrong:[/b][ul][*]Rhodesia is Zimbabwe.[/ul][b]Answer:[/b] Dahomey[br][b]Remember:[/b] Dahomey.",
+"ofp": "1a7bd85dd3462d6c"
+},
+{
+"fp": "44fb6c243bd22dbd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ismail Pasha was deposed in 1879.[br][b]Why the answer is right:[/b][ul][*]Under British and French pressure.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 1879[br][b]Remember:[/b] 1879.",
+"ofp": "14c9ea29f32eaf83"
+},
+{
+"fp": "cf63fc69f989c23a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The UN replaced the failed League of Nations.[br][b]Why the answer is right:[/b][ul][*]Founded in 1945.[/ul][b]Why the others are wrong:[/b][ul][*]OPEC is an oil body.[/ul][b]Answer:[/b] League of Nations[br][b]Remember:[/b] League of Nations.",
+"ofp": "ec5709bc3d3eb3bd"
+},
+{
+"fp": "6399500c43965033",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dingane was the Zulu king during the Great Trek.[br][b]Why the answer is right:[/b][ul][*]He killed Piet Retief in 1838.[/ul][b]Why the others are wrong:[/b][ul][*]Shaka died in 1828.[/ul][b]Answer:[/b] Dingane kaSenzangakhona[br][b]Remember:[/b] Dingane.",
+"ofp": "a5ae8d955bc4e063"
+},
+{
+"fp": "1278cf4537883bed",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pedro de Sintra reached Sierra Leone in 1462.[br][b]Why the answer is right:[/b][ul][*]He named it.[/ul][b]Why the others are wrong:[/b][ul][*]Da Gama went to India.[/ul][b]Answer:[/b] Pedro de Sintra[br][b]Remember:[/b] De Sintra.",
+"ofp": "4c1d6ea6bd366182"
+},
+{
+"fp": "0bf774f1f816315a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Buhari launched the War Against Indiscipline (1984).[br][b]Why the answer is right:[/b][ul][*]With Idiagbon.[/ul][b]Why the others are wrong:[/b][ul][*]Babangida had MAMSER.[/ul][b]Answer:[/b] General Muhammadu Buhari[br][b]Remember:[/b] Buhari.",
+"ofp": "373d3cc11862c73b"
+},
+{
+"fp": "086c136d390259ed",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Lyttelton Constitution introduced federalism.[br][b]Why the answer is right:[/b][ul][*]1954.[/ul][b]Why the others are wrong:[/b][ul][*]The Legislative Council was older.[/ul][b]Answer:[/b] Introduction of the federal system[br][b]Remember:[/b] Federalism.",
+"ofp": "c075a4d5b0442e1c"
+},
+{
+"fp": "c0c734b3b7e079f8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ife is famous for terracotta and bronze heads.[br][b]Why the answer is right:[/b][ul][*]Naturalistic art of the 12th-15th centuries.[/ul][b]Why the others are wrong:[/b][ul][*]Adire is from Abeokuta.[/ul][b]Answer:[/b] Terracotta sculptures[br][b]Remember:[/b] Terracotta.",
+"ofp": "28f3510601cdd7df"
+},
+{
+"fp": "ec6b167a67edda9d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Muhammad Ali (1805-1848) founded modern Egypt.[br][b]Why the answer is right:[/b][ul][*]He modernised army and farming.[/ul][b]Why the others are wrong:[/b][ul][*]Nasser came in the 1950s.[/ul][b]Answer:[/b] Mohammed Ali[br][b]Remember:[/b] Muhammad Ali.",
+"ofp": "d9f5c8b83c9e654c"
+},
+{
+"fp": "9b11769e76d561ed",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Waziri handled administration and justice.[br][b]Why the answer is right:[/b][ul][*]He was the chief minister.[/ul][b]Why the others are wrong:[/b][ul][*]The Caliph was the head.[/ul][b]Answer:[/b] Waziri[br][b]Remember:[/b] Waziri.",
+"ofp": "8d0f925a2581a839"
+},
+{
+"fp": "56ead3df32bb6257",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kola nuts were a key pre-1800 trade good.[br][b]Why the answer is right:[/b][ul][*]Traded from the forest to the north.[/ul][b]Why the others are wrong:[/b][ul][*]Cocoa and rubber came later.[/ul][b]Answer:[/b] Kola nuts[br][b]Remember:[/b] Kola.",
+"ofp": "3cbf945051a4b321"
+},
+{
+"fp": "89440fd36048b93f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Argan oil comes from Morocco's argan tree.[br][b]Why the answer is right:[/b][ul][*]Used in food and cosmetics.[/ul][b]Why the others are wrong:[/b][ul][*]Olive oil is from olives.[/ul][b]Answer:[/b] Argan oil[br][b]Remember:[/b] Argan oil.",
+"ofp": "012999c077c9c43f"
+},
+{
+"fp": "56de73609e934943",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Scramble for Africa ended Benin's power.[br][b]Why the answer is right:[/b][ul][*]Britain took Benin in 1897.[/ul][b]Why the others are wrong:[/b][ul][*]The others are unrelated.[/ul][b]Answer:[/b] The Scramble for Africa[br][b]Remember:[/b] Scramble.",
+"ofp": "d5717df4d2f630ad"
+},
+{
+"fp": "8644fe2004fa7456",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lugard first used indirect rule in the North, e.g. Kano.[br][b]Why the answer is right:[/b][ul][*]After the 1903 conquest.[/ul][b]Why the others are wrong:[/b][ul][*]Lagos and Calabar were southern.[/ul][b]Answer:[/b] Kano[br][b]Remember:[/b] North.",
+"ofp": "69c54eeccab08326"
+},
+{
+"fp": "a74d34fb889d4c7e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Aba women protested fears of taxation on women.[br][b]Why the answer is right:[/b][ul][*]A 1929 census was seen as a step to tax them.[/ul][b]Why the others are wrong:[/b][ul][*]Politics and plantations were not the cause.[/ul][b]Answer:[/b] The imposition of heavy taxes on women traders[br][b]Remember:[/b] Taxes.",
+"ofp": "798ede7ae04209c5"
+},
+{
+"fp": "6abd4d6dd31b8e60",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kanem-Borno grew rich on trans-Saharan trade, including salt.[br][b]Why the answer is right:[/b][ul][*]Bilma salt was a key commodity.[/ul][b]Why the others are wrong:[/b][ul][*]Gold came from the west.[/ul][b]Answer:[/b] Salt trade[br][b]Remember:[/b] Salt.",
+"ofp": "277cbf9389e289f0"
+},
+{
+"fp": "14235395096d5880",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Apartheid officially began in 1948.[br][b]Why the answer is right:[/b][ul][*]When the National Party won.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 1948[br][b]Remember:[/b] 1948.",
+"ofp": "f8d5aa255cc5e643"
+},
+{
+"fp": "bdae2ada76567cf0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Liberia's settlement began in 1822.[br][b]Why the answer is right:[/b][ul][*]By the American Colonization Society.[/ul][b]Why the others are wrong:[/b][ul][*]1807 was Sierra Leone's crown colony.[/ul][b]Answer:[/b] 1822[br][b]Remember:[/b] 1822.",
+"ofp": "8d15ae4d38c45e48"
+},
+{
+"fp": "1f46a01ec7dec642",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Carthage was in modern Tunisia.[br][b]Why the answer is right:[/b][ul][*]Near Tunis.[/ul][b]Why the others are wrong:[/b][ul][*]Egypt and Morocco are elsewhere.[/ul][b]Answer:[/b] Tunisia[br][b]Remember:[/b] Tunisia.",
+"ofp": "e9d529cf5c76d2fb"
+},
+{
+"fp": "fbcfdbe807be8207",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The ANC, led by Mandela, fought apartheid.[br][b]Why the answer is right:[/b][ul][*]Founded in 1912.[/ul][b]Why the others are wrong:[/b][ul][*]ECOWAS and SADC are economic bodies.[/ul][b]Answer:[/b] African National Congress (ANC)[br][b]Remember:[/b] ANC.",
+"ofp": "525a6873dca34102"
+},
+{
+"fp": "f0e3abf2c251fb33",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Songhai declined from internal unrest and the Moroccan invasion (1591).[br][b]Why the answer is right:[/b][ul][*]Battle of Tondibi.[/ul][b]Why the others are wrong:[/b][ul][*]British colonialism came later.[/ul][b]Answer:[/b] Internal unrest and external attacks[br][b]Remember:[/b] Unrest and invasion.",
+"ofp": "cfd68d139c596d24"
+},
+{
+"fp": "6d13c53ecdaf8788",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Yorubaland lost independence and became a British protectorate.[br][b]Why the answer is right:[/b][ul][*]By the 1890s.[/ul][b]Why the others are wrong:[/b][ul][*]It was not French.[/ul][b]Answer:[/b] Yorubaland lost its independence and became a British protectorate[br][b]Remember:[/b] British protectorate.",
+"ofp": "20150c6efb97a98d"
+},
+{
+"fp": "712e6bc342806b44",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1884-85 Berlin Conference set up partition.[br][b]Why the answer is right:[/b][ul][*]Rules of effective occupation.[/ul][b]Why the others are wrong:[/b][ul][*]Vienna was 1815.[/ul][b]Answer:[/b] Conference of Berlin[br][b]Remember:[/b] Berlin.",
+"ofp": "680270684ccaf994"
+},
+{
+"fp": "a0b4fc3bc4e86fd8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Algeria fought France from 1954 to 1962.[br][b]Why the answer is right:[/b][ul][*]Independence in July 1962.[/ul][b]Why the others are wrong:[/b][ul][*]Tunisia and Morocco won by 1956.[/ul][b]Answer:[/b] Algeria[br][b]Remember:[/b] Algeria.",
+"ofp": "9b47b6f6e91efa0c"
+},
+{
+"fp": "1e677fc7b2bfbf7f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mission schools raised literacy and trained workers.[br][b]Why the answer is right:[/b][ul][*]Clerks, teachers and nurses.[/ul][b]Why the others are wrong:[/b][ul][*]They did not hinder development.[/ul][b]Answer:[/b] It improved the literacy rate and provided a skilled workforce[br][b]Remember:[/b] Literacy.",
+"ofp": "fb4d8e59ac4905cc"
+},
+{
+"fp": "a856c14e83cbe95a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lake Victoria is shared by Uganda, Kenya and Tanzania, not Mozambique.[br][b]Why the answer is right:[/b][ul][*]Mozambique is far south.[/ul][b]Why the others are wrong:[/b][ul][*]The others share it.[/ul][b]Answer:[/b] Mozambique[br][b]Remember:[/b] Not Mozambique.",
+"ofp": "6a248eff50d7f254"
+},
+{
+"fp": "031aa9115690926f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mungo Park explored the Niger (1795-1806).[br][b]Why the answer is right:[/b][ul][*]He reached it in 1796.[/ul][b]Why the others are wrong:[/b][ul][*]Cook and Magellan sailed elsewhere.[/ul][b]Answer:[/b] Mungo Park[br][b]Remember:[/b] Mungo Park.",
+"ofp": "2598a9780e917ec5"
+},
+{
+"fp": "6974381387b4f50f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] FESTAC 77 was held in Lagos.[br][b]Why the answer is right:[/b][ul][*]Second World Black Festival.[/ul][b]Why the others are wrong:[/b][ul][*]Abuja was not yet the capital.[/ul][b]Answer:[/b] Lagos[br][b]Remember:[/b] Lagos.",
+"ofp": "825fa34730c798e2"
+},
+{
+"fp": "b11cd028db7293c0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Mahdists took Khartoum in 1885.[br][b]Why the answer is right:[/b][ul][*]General Gordon was killed.[/ul][b]Why the others are wrong:[/b][ul][*]Omdurman (1898) was a Mahdist defeat.[/ul][b]Answer:[/b] Khartoum[br][b]Remember:[/b] Khartoum.",
+"ofp": "1f3d6d5200a6c5c7"
+},
+{
+"fp": "76468220438cc1e3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Second Republic had an oil boom.[br][b]Why the answer is right:[/b][ul][*]High prices till 1981.[/ul][b]Why the others are wrong:[/b][ul][*]Agriculture declined.[/ul][b]Answer:[/b] Oil and gas[br][b]Remember:[/b] Oil.",
+"ofp": "6505ce68511e72ca"
+},
+{
+"fp": "68e7085502ca87c1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Shaka expanded the Zulu kingdom.[br][b]Why the answer is right:[/b][ul][*]Through military reforms.[/ul][b]Why the others are wrong:[/b][ul][*]Moshoeshoe led the Sotho.[/ul][b]Answer:[/b] Shaka Zulu[br][b]Remember:[/b] Shaka.",
+"ofp": "f9b49b5dc529af6a"
+},
+{
+"fp": "9aed14edf8639c02",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1957 London conference paved the way to independence.[br][b]Why the answer is right:[/b][ul][*]With the 1958 conference.[/ul][b]Why the others are wrong:[/b][ul][*]1945 and 1920 are wrong.[/ul][b]Answer:[/b] London Conference of 1957[br][b]Remember:[/b] 1957.",
+"ofp": "fdccfa26732b4514"
+},
+{
+"fp": "a7739951a177575f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Mfecane was driven by intergroup conflict and migration.[br][b]Why the answer is right:[/b][ul][*]Over land and resources.[/ul][b]Why the others are wrong:[/b][ul][*]Europeans were not the cause.[/ul][b]Answer:[/b] Intertribal conflicts and population movements[br][b]Remember:[/b] Conflict and migration.",
+"ofp": "881657fc224228d7"
+},
+{
+"fp": "e880014b94c5fafa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Samuel Ajayi Crowther translated the Bible into Yoruba.[br][b]Why the answer is right:[/b][ul][*]He was the first African Anglican bishop.[/ul][b]Why the others are wrong:[/b][ul][*]Slessor worked in Calabar.[/ul][b]Answer:[/b] Samuel Ajayi Crowther[br][b]Remember:[/b] Crowther.",
+"ofp": "d9debbb80b6800eb"
+},
+{
+"fp": "2fcdbbfe912069f6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] France gave Biafra the most support.[br][b]Why the answer is right:[/b][ul][*]Arms through Gabon and Ivory Coast.[/ul][b]Why the others are wrong:[/b][ul][*]Britain and the USSR backed Nigeria.[/ul][b]Answer:[/b] France[br][b]Remember:[/b] France.",
+"ofp": "2b5d3bcfc7163dc9"
+},
+{
+"fp": "21e27a84572a8aeb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Magna Carta (1215) limited King John.[br][b]Why the answer is right:[/b][ul][*]Barons forced him to sign.[/ul][b]Why the others are wrong:[/b][ul][*]Henry VIII was later.[/ul][b]Answer:[/b] King John of England[br][b]Remember:[/b] King John.",
+"ofp": "fe7ac5d9865246d4"
+},
+{
+"fp": "26a28845915d3426",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maringa is a Sierra Leonean palm-wine music style.[br][b]Why the answer is right:[/b][ul][*]Made popular by S.E. Rogie.[/ul][b]Why the others are wrong:[/b][ul][*]Reggae is Jamaican.[/ul][b]Answer:[/b] Maringa[br][b]Remember:[/b] Maringa.",
+"ofp": "1b933690f7c79313"
+},
+{
+"fp": "39768890a7671066",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Mahdi declared himself in 1881.[br][b]Why the answer is right:[/b][ul][*]Muhammad Ahmad.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 1881[br][b]Remember:[/b] 1881.",
+"ofp": "5745db55348fd663"
+},
+{
+"fp": "80bea751063a7b03",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria hosted CHOGM in Abuja in 2003.[br][b]Why the answer is right:[/b][ul][*]December 2003.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] 2003[br][b]Remember:[/b] 2003.",
+"ofp": "96820bcdeecea063"
+},
+{
+"fp": "171af082d0ba3350",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Writing and the wheel came in the Bronze Age.[br][b]Why the answer is right:[/b][ul][*]Mesopotamia, about 3500 BC.[/ul][b]Why the others are wrong:[/b][ul][*]The Stone Age had neither.[/ul][b]Answer:[/b] Bronze Age[br][b]Remember:[/b] Bronze Age.",
+"ofp": "b6d1f89ffbc5b67f"
+},
+{
+"fp": "4564139841711288",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pan-African Congresses discussed African freedom and unity.[br][b]Why the answer is right:[/b][ul][*]From 1900 onward.[/ul][b]Why the others are wrong:[/b][ul][*]They opposed imperialism.[/ul][b]Answer:[/b] To discuss strategies for African independence and unity[br][b]Remember:[/b] Independence and unity.",
+"ofp": "5ba0cd8936f896bc"
+},
+{
+"fp": "b9f8d0136ed373ac",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Calabar was the first colonial capital.[br][b]Why the answer is right:[/b][ul][*]Of the Oil Rivers / Niger Coast Protectorate.[/ul][b]Why the others are wrong:[/b][ul][*]Lagos became capital later.[/ul][b]Answer:[/b] Calabar[br][b]Remember:[/b] Calabar.",
+"ofp": "6339b5ce0489a951"
+},
+{
+"fp": "3590eb4a27215417",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Treaty of Nanjing (1842) ceded Hong Kong.[br][b]Why the answer is right:[/b][ul][*]After the First Opium War.[/ul][b]Why the others are wrong:[/b][ul][*]Macau was Portuguese.[/ul][b]Answer:[/b] Hong Kong[br][b]Remember:[/b] Hong Kong.",
+"ofp": "8d443b682a219fd8"
+},
+{
+"fp": "a246289004432bf3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1994 genocide mainly killed Tutsis.[br][b]Why the answer is right:[/b][ul][*]About 800,000 people.[/ul][b]Why the others are wrong:[/b][ul][*]Hutus were mostly the killers.[/ul][b]Answer:[/b] Tutsis[br][b]Remember:[/b] Tutsis.",
+"ofp": "9b2c70e281bbcbe5"
+},
+{
+"fp": "39d18bd6239c74f0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Richards created three regions.[br][b]Why the answer is right:[/b][ul][*]North, East and West.[/ul][b]Why the others are wrong:[/b][ul][*]Mid-West came in 1963.[/ul][b]Answer:[/b] 3[br][b]Remember:[/b] Three.",
+"ofp": "2adfef6002dc1d30"
+},
+{
+"fp": "97f88e82768dd879",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Voortrekkers fought the Zulu and Xhosa.[br][b]Why the answer is right:[/b][ul][*]Blood River was against the Zulu.[/ul][b]Why the others are wrong:[/b][ul][*]Maasai and Kikuyu are in Kenya.[/ul][b]Answer:[/b] Zulu and Xhosa[br][b]Remember:[/b] Zulu and Xhosa.",
+"ofp": "04795518729e235d"
+},
+{
+"fp": "fcc0d56f1afe052e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Awolowo led the opposition in the Second Republic.[br][b]Why the answer is right:[/b][ul][*]UPN leader.[/ul][b]Why the others are wrong:[/b][ul][*]Balewa and Bello died in 1966.[/ul][b]Answer:[/b] Obafemi Awolowo[br][b]Remember:[/b] Awolowo.",
+"ofp": "0eea77cb8dbcfc7c"
+},
+{
+"fp": "af2ff1a135c36ddf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Buhari was military head of state 1983-1985.[br][b]Why the answer is right:[/b][ul][*]Overthrown by Babangida.[/ul][b]Why the others are wrong:[/b][ul][*]1976-79 was Obasanjo.[/ul][b]Answer:[/b] 1983-1985[br][b]Remember:[/b] 1983-85.",
+"ofp": "35af4179593101ea"
+},
+{
+"fp": "1e57769254d9a5ba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nsibidi writing is linked to the Efik and Ejagham.[br][b]Why the answer is right:[/b][ul][*]Used by the Ekpe society.[/ul][b]Why the others are wrong:[/b][ul][*]Ajami is Arabic-script Hausa.[/ul][b]Answer:[/b] Nsibidi[br][b]Remember:[/b] Nsibidi.",
+"ofp": "a338e7b2b3cd8001"
+},
+{
+"fp": "cd12f4e0bd194f73",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Old Oyo peaked under Alaafin Abiodun (18th century).[br][b]Why the answer is right:[/b][ul][*]Peace and trade.[/ul][b]Why the others are wrong:[/b][ul][*]Ewuare was a Benin Oba.[/ul][b]Answer:[/b] Abiodun[br][b]Remember:[/b] Abiodun.",
+"ofp": "7a9cc9fdf23dfc53"
+},
+{
+"fp": "3efb5061d460d5bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Buhari's War Against Indiscipline targeted indiscipline and corruption.[br][b]Why the answer is right:[/b][ul][*]1984.[/ul][b]Why the others are wrong:[/b][ul][*]The others are later military operations.[/ul][b]Answer:[/b] War Against Indiscipline (WAI)[br][b]Remember:[/b] WAI.",
+"ofp": "12d4b9286f5a50c8"
+},
+{
+"fp": "46143df4b1acbf81",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Magna Carta limited the power of kings.[br][b]Why the answer is right:[/b][ul][*]King John.[/ul][b]Why the others are wrong:[/b][ul][*]The Pope was not its target.[/ul][b]Answer:[/b] Kings and Monarchs[br][b]Remember:[/b] Kings.",
+"ofp": "f3f9b0404659ad45"
+},
+{
+"fp": "606b69f6abb3f855",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Farming advances helped early states rise.[br][b]Why the answer is right:[/b][ul][*]Iron tools and food surplus.[/ul][b]Why the others are wrong:[/b][ul][*]Industrialisation is modern.[/ul][b]Answer:[/b] Agricultural advancements[br][b]Remember:[/b] Agriculture.",
+"ofp": "c84288dfbf08ac01"
+},
+{
+"fp": "f4e00941232048d5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clifford's elective principle covered Lagos and Calabar.[br][b]Why the answer is right:[/b][ul][*]Three seats and one.[/ul][b]Why the others are wrong:[/b][ul][*]Kano and Ibadan had none.[/ul][b]Answer:[/b] Lagos and Calabar[br][b]Remember:[/b] Lagos and Calabar.",
+"ofp": "702efa8121e56064"
+},
+{
+"fp": "106fc6f1a2069d4e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Executive Council advised the Governor.[br][b]Why the answer is right:[/b][ul][*]On policy.[/ul][b]Why the others are wrong:[/b][ul][*]Courts handled justice.[/ul][b]Answer:[/b] Advise the Governor-General on policy matters[br][b]Remember:[/b] Advise.",
+"ofp": "4e9cc7d82811353a"
+},
+{
+"fp": "f0410948ad620ad7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Indirect rule worked best in the North.[br][b]Why the answer is right:[/b][ul][*]Emirates had strong systems.[/ul][b]Why the others are wrong:[/b][ul][*]It failed in the East.[/ul][b]Answer:[/b] Northern Nigeria[br][b]Remember:[/b] North.",
+"ofp": "bbeec2e12a624d20"
+},
+{
+"fp": "a0446d66d8adc439",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria works with the WHO on health.[br][b]Why the answer is right:[/b][ul][*]Polio eradication, for example.[/ul][b]Why the others are wrong:[/b][ul][*]ILO is labour.[/ul][b]Answer:[/b] WHO[br][b]Remember:[/b] WHO.",
+"ofp": "3b29d827a524c166"
+},
+{
+"fp": "2de01546315de7c9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Abacha set up the Petroleum Trust Fund (PTF).[br][b]Why the answer is right:[/b][ul][*]Headed by Buhari.[/ul][b]Why the others are wrong:[/b][ul][*]SAP was Babangida.[/ul][b]Answer:[/b] Petroleum Trust Fund (PTF)[br][b]Remember:[/b] PTF.",
+"ofp": "588138a73c7ddeea"
+},
+{
+"fp": "0c306e7c4e040749",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Samuel Ajayi Crowther translated the Bible into Yoruba.[br][b]Why the answer is right:[/b][ul][*]The first African Anglican bishop.[/ul][b]Why the others are wrong:[/b][ul][*]Venn was a CMS secretary.[/ul][b]Answer:[/b] Samuel Ajayi Crowther[br][b]Remember:[/b] Crowther.",
+"ofp": "8ccaba22f0c3e9d3"
+},
+{
+"fp": "ae546136ff979f86",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Native Authorities empowered traditional rulers.[br][b]Why the answer is right:[/b][ul][*]Within colonial rule.[/ul][b]Why the others are wrong:[/b][ul][*]Customs were kept.[/ul][b]Answer:[/b] The empowerment of traditional rulers within the colonial administration[br][b]Remember:[/b] Empowered rulers.",
+"ofp": "3c516b7b778e232a"
+},
+{
+"fp": "d0b9bb7b5d8d0724",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ashanti grew rich on gold.[br][b]Why the answer is right:[/b][ul][*]And later slaves.[/ul][b]Why the others are wrong:[/b][ul][*]Salt was northern.[/ul][b]Answer:[/b] Gold[br][b]Remember:[/b] Gold.",
+"ofp": "b2d65e8bc1ed767f"
+},
+{
+"fp": "859a0f0911dafe30",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Missionaries aimed to spread Christianity.[br][b]Why the answer is right:[/b][ul][*]Schools and hospitals served that aim.[/ul][b]Why the others are wrong:[/b][ul][*]Politics was not their main aim.[/ul][b]Answer:[/b] Spread Christianity and convert the local population[br][b]Remember:[/b] Evangelism.",
+"ofp": "c327d14cae6d9421"
+},
+{
+"fp": "1b31b0e2cf770adb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Blood River (1838): Boers against Zulus.[br][b]Why the answer is right:[/b][ul][*]Under Dingane.[/ul][b]Why the others are wrong:[/b][ul][*]Ndebele and Sotho fought elsewhere.[/ul][b]Answer:[/b] The Zulus[br][b]Remember:[/b] Zulus.",
+"ofp": "7b3dd7071247be72"
+},
+{
+"fp": "bb2293eb18ac7099",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] After 1914, North and South kept separate administrations.[br][b]Why the answer is right:[/b][ul][*]Each had a Lieutenant-Governor.[/ul][b]Why the others are wrong:[/b][ul][*]Regions came in 1946.[/ul][b]Answer:[/b] Separate administrative structures for North and South[br][b]Remember:[/b] Separate structures.",
+"ofp": "1c29e8da5e28cd5e"
+},
+{
+"fp": "2fca14c597d9d4d7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Shona built Great Zimbabwe.[br][b]Why the answer is right:[/b][ul][*]11th-15th centuries.[/ul][b]Why the others are wrong:[/b][ul][*]The Zulu were further south.[/ul][b]Answer:[/b] The Shona[br][b]Remember:[/b] Shona.",
+"ofp": "84caf2c20df46dda"
+},
+{
+"fp": "b32847b0ee973ce0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] WWII and the Atlantic Charter boosted nationalism.[br][b]Why the answer is right:[/b][ul][*]Self-determination was promised.[/ul][b]Why the others are wrong:[/b][ul][*]Berlin started colonialism.[/ul][b]Answer:[/b] World War II and the Atlantic Charter[br][b]Remember:[/b] WWII and Atlantic Charter.",
+"ofp": "6080a66f50b04c2f"
+},
+{
+"fp": "c03aab1db5a465b0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sayyid Said bin Sultan moved the capital to Zanzibar.[br][b]Why the answer is right:[/b][ul][*]In 1840.[/ul][b]Why the others are wrong:[/b][ul][*]Thuwaini later ruled Oman.[/ul][b]Answer:[/b] Sa'id bin Sultan[br][b]Remember:[/b] Sayyid Said.",
+"ofp": "2f80ed4f56b6754f"
+},
+{
+"fp": "b0aae9b4befbc29d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Mfecane came from competition for scarce resources.[br][b]Why the answer is right:[/b][ul][*]Land and grazing.[/ul][b]Why the others are wrong:[/b][ul][*]Europe was not the cause.[/ul][b]Answer:[/b] Competition over scarce resources[br][b]Remember:[/b] Resources.",
+"ofp": "2324d609629ef76e"
+},
+{
+"fp": "8cb28495a4f9f10a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ibadan rose by military power.[br][b]Why the answer is right:[/b][ul][*]A war camp that became a state.[/ul][b]Why the others are wrong:[/b][ul][*]Gold was not found.[/ul][b]Answer:[/b] The military prowess of its leaders[br][b]Remember:[/b] Military.",
+"ofp": "535df4bce6bae713"
+},
+{
+"fp": "4813c5db1c3df5de",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Early Europeans came mainly for the slave trade.[br][b]Why the answer is right:[/b][ul][*]From the 16th century.[/ul][b]Why the others are wrong:[/b][ul][*]Textile manufacturing was not a pull.[/ul][b]Answer:[/b] The transatlantic slave trade[br][b]Remember:[/b] Slave trade.",
+"ofp": "a69f8a8dfd5d5cbb"
+},
+{
+"fp": "8a652d94a4436d8b",
+"field": "correct_option",
+"old": "A",
+"new": "C",
+"ofp": "5cf48dc41ce7d242"
+},
+{
+"fp": "8a652d94a4436d8b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The move from Kanem to Borno was caused by Bulala attacks.[br][b]Why the answer is right:[/b][ul][*]Mai Umar moved in the 14th century.[/ul][b]Why the others are wrong:[/b][ul][*]Environment was not the main factor.[/ul][b]Answer:[/b] External invasions[br][b]Remember:[/b] Bulala invasions.",
+"ofp": "5cf48dc41ce7d242"
+},
+{
+"fp": "5ea3926e1af40005",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Corruption and instability led to the 1966 coup.[br][b]Why the answer is right:[/b][ul][*]Plus election crises.[/ul][b]Why the others are wrong:[/b][ul][*]There was no external threat.[/ul][b]Answer:[/b] Widespread corruption and political instability[br][b]Remember:[/b] Corruption.",
+"ofp": "a4e66bd65e3dec3b"
+},
+{
+"fp": "7896ceb1ba272337",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1945 Pan-African Congress was in Manchester.[br][b]Why the answer is right:[/b][ul][*]Nkrumah and Kenyatta attended.[/ul][b]Why the others are wrong:[/b][ul][*]The others are wrong.[/ul][b]Answer:[/b] Manchester[br][b]Remember:[/b] Manchester.",
+"ofp": "bda461d371f96553"
+},
+{
+"fp": "27904b1bc479937c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Mahdiyya rose against Egyptian-Ottoman rule.[br][b]Why the answer is right:[/b][ul][*]Taxes and foreign officials.[/ul][b]Why the others are wrong:[/b][ul][*]British rule came after.[/ul][b]Answer:[/b] Egyptian and Ottoman control[br][b]Remember:[/b] Egyptian-Ottoman.",
+"ofp": "40bb4df0367e1c9d"
+},
+{
+"fp": "e534543539f1845d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ahmad Lobbo (Seku Ahmadu) founded Masina.[br][b]Why the answer is right:[/b][ul][*]In 1818.[/ul][b]Why the others are wrong:[/b][ul][*]Umar Tall founded Tukulor.[/ul][b]Answer:[/b] Ahmad Lobbo[br][b]Remember:[/b] Ahmad Lobbo.",
+"ofp": "c77c8c1f27cdfdc7"
+},
+{
+"fp": "0b7bda3b22dbcc96",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Lyttelton Constitution founded federalism.[br][b]Why the answer is right:[/b][ul][*]1954.[/ul][b]Why the others are wrong:[/b][ul][*]Richards had regions only.[/ul][b]Answer:[/b] Lyttleton Constitution of 1954[br][b]Remember:[/b] Lyttelton.",
+"ofp": "358f226400040d8d"
+},
+{
+"fp": "bb03a4cfc00dcd59",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fulani attacks from Ilorin helped bring down Old Oyo.[br][b]Why the answer is right:[/b][ul][*]Around 1835.[/ul][b]Why the others are wrong:[/b][ul][*]Benin and Nupe were not the key.[/ul][b]Answer:[/b] The Fulani[br][b]Remember:[/b] Fulani.",
+"ofp": "c22af686290bd555"
+},
+{
+"fp": "a8578b0f9aee0bc8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cocoa became a key colonial cash crop.[br][b]Why the answer is right:[/b][ul][*]Mainly in the West.[/ul][b]Why the others are wrong:[/b][ul][*]Rice, millet and maize were food crops.[/ul][b]Answer:[/b] Cocoa[br][b]Remember:[/b] Cocoa.",
+"ofp": "a84e08c5027e670c"
+},
+{
+"fp": "08828bea7cd4ebef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nwanyeruwa's protest sparked the Aba Women's War.[br][b]Why the answer is right:[/b][ul][*]She resisted a census-taker.[/ul][b]Why the others are wrong:[/b][ul][*]Tinubu was in Lagos earlier.[/ul][b]Answer:[/b] Nwanyeruwa (with the market women)[br][b]Remember:[/b] Nwanyeruwa.",
+"ofp": "d8d7de95641a4f2f"
+},
+{
+"fp": "10a2790e01a4912e",
+"field": "correct_option",
+"old": "C",
+"new": "A",
+"ofp": "56da4e857f7716c3"
+},
+{
+"fp": "10a2790e01a4912e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Northern Nigeria's budget deficits drove amalgamation.[br][b]Why the answer is right:[/b][ul][*]Southern revenue could fund the North.[/ul][b]Why the others are wrong:[/b][ul][*]Oil was not yet found.[/ul][b]Answer:[/b] The financial deficits in Northern Nigeria[br][b]Remember:[/b] Northern deficits.",
+"ofp": "56da4e857f7716c3"
+},
+{
+"fp": "b751fdb274a25f1c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Muhammad Ali reformed the army, education and farming.[br][b]Why the answer is right:[/b][ul][*]Cotton and irrigation.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not his focus.[/ul][b]Answer:[/b] Military, education, and agriculture[br][b]Remember:[/b] Army, education, farming.",
+"ofp": "fc97b1bdefa54536"
+},
+{
+"fp": "179b80e1926b7233",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Mid-West was made for minority demands.[br][b]Why the answer is right:[/b][ul][*]Edo and western Igbo.[/ul][b]Why the others are wrong:[/b][ul][*]Biafra came later.[/ul][b]Answer:[/b] The demands of the minority groups in the Niger Delta[br][b]Remember:[/b] Minority demands.",
+"ofp": "e9b2544fba9a20fa"
+},
+{
+"fp": "de94d359ec765405",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ibadan rose as Oyo declined.[br][b]Why the answer is right:[/b][ul][*]It became the strongest Yoruba state.[/ul][b]Why the others are wrong:[/b][ul][*]Ife was older.[/ul][b]Answer:[/b] Ibadan[br][b]Remember:[/b] Ibadan.",
+"ofp": "28525baa9cec6711"
+},
+{
+"fp": "f00b327896ed196e",
+"field": "option_b",
+"set": true,
+"new": "Treaty of Paris",
+"ofp": "0256f0ea2d52dd54"
+},
+{
+"fp": "f00b327896ed196e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Menelik rejected the Treaty of Wuchale (Ucciali).[br][b]Why the answer is right:[/b][ul][*]Italy claimed it made Ethiopia a protectorate.[/ul][b]Why the others are wrong:[/b][ul][*]Addis Ababa was the 1896 peace treaty.[/ul][b]Answer:[/b] Treaty of Wuchale[br][b]Remember:[/b] Wuchale.",
+"ofp": "0256f0ea2d52dd54"
+},
+{
+"fp": "fc0c332d618c1871",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sharpeville led to the banning of the ANC and PAC.[br][b]Why the answer is right:[/b][ul][*]Both went underground.[/ul][b]Why the others are wrong:[/b][ul][*]Apartheid did not end.[/ul][b]Answer:[/b] The banning of the African National Congress (ANC) and Pan Africanist Congress (PAC)[br][b]Remember:[/b] Bans.",
+"ofp": "69c4bbdc3c01efe8"
+},
+{
+"fp": "52de2ce3d4f95d2b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Berlin set the principle of effective occupation.[br][b]Why the answer is right:[/b][ul][*]Claims needed real control.[/ul][b]Why the others are wrong:[/b][ul][*]Monroe is American.[/ul][b]Answer:[/b] Effective occupation[br][b]Remember:[/b] Effective occupation.",
+"ofp": "7c3ec37d85f24810"
+},
+{
+"fp": "cfe96ca297fc9f75",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1962 Cuban Missile Crisis: USA and USSR.[br][b]Why the answer is right:[/b][ul][*]Soviet missiles in Cuba.[/ul][b]Why the others are wrong:[/b][ul][*]China was not involved.[/ul][b]Answer:[/b] The United States and the Soviet Union[br][b]Remember:[/b] USA and USSR.",
+"ofp": "ef6d30873b1755b5"
+},
+{
+"fp": "764077dce01d607c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria's blockade of Biafra worsened the famine.[br][b]Why the answer is right:[/b][ul][*]Food could not get in.[/ul][b]Why the others are wrong:[/b][ul][*]Sanctions were not imposed.[/ul][b]Answer:[/b] A blockade imposed by the Nigerian government on Biafra[br][b]Remember:[/b] Blockade.",
+"ofp": "0ca720f80bd686bf"
+},
+{
+"fp": "a9e8a88b9140c488",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Richards (1946) began regionalism and steps to self-rule.[br][b]Why the answer is right:[/b][ul][*]Unofficial majority in council.[/ul][b]Why the others are wrong:[/b][ul][*]It did not give independence.[/ul][b]Answer:[/b] It marked the first significant step towards self-government and regional representation[br][b]Remember:[/b] Regional step.",
+"ofp": "7f413fa5cf62f6fd"
+},
+{
+"fp": "78b5f6e1e441b2f2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ismail's projects led to debt and European control.[br][b]Why the answer is right:[/b][ul][*]He sold Suez shares in 1875.[/ul][b]Why the others are wrong:[/b][ul][*]Egypt did not industrialise.[/ul][b]Answer:[/b] Massive debt and eventual control by European powers[br][b]Remember:[/b] Debt.",
+"ofp": "66f020ed35952eb5"
+},
+{
+"fp": "23cde39118139c46",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tewodros was opposed by regional lords.[br][b]Why the answer is right:[/b][ul][*]They resisted his centralisation.[/ul][b]Why the others are wrong:[/b][ul][*]Sudan did not invade.[/ul][b]Answer:[/b] Regional lords and noblemen who resisted central authority[br][b]Remember:[/b] Regional lords.",
+"ofp": "f9639b2c903bf594"
+},
+{
+"fp": "5705ce86fe7bc4b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In 1973 the UN declared apartheid a crime against humanity.[br][b]Why the answer is right:[/b][ul][*]The Apartheid Convention.[/ul][b]Why the others are wrong:[/b][ul][*]The others understate it.[/ul][b]Answer:[/b] Crime against humanity[br][b]Remember:[/b] Crime against humanity.",
+"ofp": "ae6cef1d4aab65b4"
+},
+{
+"fp": "7a01e7afef873b11",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Urbanisation fed unions and political activity.[br][b]Why the answer is right:[/b][ul][*]Workers organised in towns.[/ul][b]Why the others are wrong:[/b][ul][*]Ethnic differences remained.[/ul][b]Answer:[/b] The growth of labor unions and political activism[br][b]Remember:[/b] Unions and activism.",
+"ofp": "649d84e3825736fd"
+},
+{
+"fp": "245936aa266c959c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Umar Tall built a theocratic state in Senegal and the western Sudan.[br][b]Why the answer is right:[/b][ul][*]The Tukulor empire.[/ul][b]Why the others are wrong:[/b][ul][*]He fought the French.[/ul][b]Answer:[/b] The establishment of a theocratic state in Senegal and the western Sudan[br][b]Remember:[/b] Theocratic state.",
+"ofp": "1b0a5b3e93b9ec75"
+},
+{
+"fp": "2d5b3dd4c2c5230c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The ECOWAS Protocol on Free Movement (1979).[br][b]Why the answer is right:[/b][ul][*]Of persons and goods.[/ul][b]Why the others are wrong:[/b][ul][*]The Treaty of Lagos founded ECOWAS.[/ul][b]Answer:[/b] The Protocol on Free Movement[br][b]Remember:[/b] Free movement protocol.",
+"ofp": "049003be9c605d00"
+},
+{
+"fp": "329430e29eba2fe3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Satiru (1906) resisted colonial rule.[br][b]Why the answer is right:[/b][ul][*]A Mahdist rising near Sokoto.[/ul][b]Why the others are wrong:[/b][ul][*]Missionaries were not the cause.[/ul][b]Answer:[/b] Resistance to the imposition of colonial rule[br][b]Remember:[/b] Anti-colonial.",
+"ofp": "123e8e3cc8461e5a"
+},
+{
+"fp": "dcf84135e1002fff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Muhammad Ali set up state monopolies.[br][b]Why the answer is right:[/b][ul][*]On cotton and industry.[/ul][b]Why the others are wrong:[/b][ul][*]It was not a free market.[/ul][b]Answer:[/b] The establishment of state monopolies over key industries[br][b]Remember:[/b] Monopolies.",
+"ofp": "b102644b004a2267"
+},
+{
+"fp": "f5cd8eea08097de3",
+"field": "correct_option",
+"old": "D",
+"new": "A",
+"ofp": "c842348fb6fee4b0"
+},
+{
+"fp": "f5cd8eea08097de3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Borno's 19th-century capital was Kukawa.[br][b]Why the answer is right:[/b][ul][*]Founded by al-Kanemi about 1814.[/ul][b]Why the others are wrong:[/b][ul][*]Ngazargamu was destroyed in 1808.[/ul][b]Answer:[/b] Kukawa[br][b]Remember:[/b] Kukawa.",
+"ofp": "c842348fb6fee4b0"
+},
+{
+"fp": "82918b94fb0d1960",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kanem rose by controlling trans-Saharan routes.[br][b]Why the answer is right:[/b][ul][*]Trade with North Africa.[/ul][b]Why the others are wrong:[/b][ul][*]The Ottomans came later.[/ul][b]Answer:[/b] Control of trans-Saharan trade routes[br][b]Remember:[/b] Trade routes.",
+"ofp": "7ec3644fe4f5dbd3"
+},
+{
+"fp": "cb297c19e02985f0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Middle Passage was the Atlantic slave voyage.[br][b]Why the answer is right:[/b][ul][*]From Africa to the Americas.[/ul][b]Why the others are wrong:[/b][ul][*]It was not a migration to Europe.[/ul][b]Answer:[/b] The journey of enslaved Africans across the Atlantic Ocean to the Americas[br][b]Remember:[/b] Atlantic crossing.",
+"ofp": "78fd4a1faf8ed040"
+},
+{
+"fp": "68cf899c0e01b6e1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Seku Ahmadu fought the Bambara.[br][b]Why the answer is right:[/b][ul][*]In Masina, 1818.[/ul][b]Why the others are wrong:[/b][ul][*]Sokoto was an ally.[/ul][b]Answer:[/b] The Bambara Kingdoms[br][b]Remember:[/b] Bambara.",
+"ofp": "036241f77edf02c3"
+},
+{
+"fp": "ea5e2d94fc0196b8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The IBEA Company led to East African protectorates.[br][b]Why the answer is right:[/b][ul][*]Kenya and Uganda.[/ul][b]Why the others are wrong:[/b][ul][*]Gold mines were in South Africa.[/ul][b]Answer:[/b] The establishment of protectorates in East Africa[br][b]Remember:[/b] Protectorates.",
+"ofp": "709fdf9861d5788e"
+},
+{
+"fp": "c965590a24060683",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Buhari's regime used countertrade.[br][b]Why the answer is right:[/b][ul][*]Oil for goods.[/ul][b]Why the others are wrong:[/b][ul][*]SAP was Babangida.[/ul][b]Answer:[/b] Countertrade[br][b]Remember:[/b] Countertrade.",
+"ofp": "f5d732e08676c192"
+},
+{
+"fp": "b96fe76d11015920",
+"field": "correct_option",
+"old": "C",
+"new": "D",
+"ofp": "808771ac812098ad"
+},
+{
+"fp": "b96fe76d11015920",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 15th-century Portuguese came mainly for gold and spices.[br][b]Why the answer is right:[/b][ul][*]Pepper and gold were their first trade.[/ul][b]Why the others are wrong:[/b][ul][*]The slave trade grew later.[/ul][b]Answer:[/b] Trading gold and spices[br][b]Remember:[/b] Gold and spices.",
+"ofp": "808771ac812098ad"
+},
+{
+"fp": "9963b3eb064b092c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Consuls exercised political and economic control.[br][b]Why the answer is right:[/b][ul][*]E.g. Beecroft in Nigeria.[/ul][b]Why the others are wrong:[/b][ul][*]They did not remove European rule.[/ul][b]Answer:[/b] European consuls exercising political and economic control in their respective regions[br][b]Remember:[/b] Consular control.",
+"ofp": "87bb5cf5ac3e34f4"
+},
+{
+"fp": "ef2fe7a8d81eca25",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Voortrekkers went to the interior: Transvaal and Orange.[br][b]Why the answer is right:[/b][ul][*]And Natal.[/ul][b]Why the others are wrong:[/b][ul][*]Kenya and Namibia are wrong.[/ul][b]Answer:[/b] The interior regions of modern-day South Africa, such as the Transvaal and the Orange Free State[br][b]Remember:[/b] Interior.",
+"ofp": "33542cac39b03383"
+},
+{
+"fp": "4bf0fd4377f0dd9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Obasanjo focused on returning power to civilians.[br][b]Why the answer is right:[/b][ul][*]Handed over in 1979.[/ul][b]Why the others are wrong:[/b][ul][*]Military spending was not the priority.[/ul][b]Answer:[/b] Preparing the country for a transition to civilian rule and democratic elections[br][b]Remember:[/b] Transition.",
+"ofp": "7bd682cca5c457e5"
+},
+{
+"fp": "89eb57a13500ca1a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] New states lacked trained administrators.[br][b]Why the answer is right:[/b][ul][*]Few experienced staff.[/ul][b]Why the others are wrong:[/b][ul][*]Democracy was not prevalent.[/ul][b]Answer:[/b] A lack of experienced administrative personnel and leadership[br][b]Remember:[/b] Lack of personnel.",
+"ofp": "9783366420dec43b"
+},
+{
+"fp": "45130771f019dcb5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rudyard Kipling wrote 'The White Man's Burden' (1899).[br][b]Why the answer is right:[/b][ul][*]A poem.[/ul][b]Why the others are wrong:[/b][ul][*]Conrad wrote Heart of Darkness.[/ul][b]Answer:[/b] Rudyard Kipling[br][b]Remember:[/b] Kipling.",
+"ofp": "b3789e26790d9e45"
+},
+{
+"fp": "c0e7b45c2df3961f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Zanzibar became a major slave-trade centre.[br][b]Why the answer is right:[/b][ul][*]Under Omani rule.[/ul][b]Why the others are wrong:[/b][ul][*]The trade did not stop.[/ul][b]Answer:[/b] The establishment of a major center for the East African slave trade[br][b]Remember:[/b] Slave trade centre.",
+"ofp": "c41d46d27ca6a83e"
 }
 ]
