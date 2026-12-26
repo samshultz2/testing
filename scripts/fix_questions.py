@@ -22,7 +22,8 @@ Two kinds of correction:
   missing picture to the Needs images list (field "picture": "needed"), or
   taking it off that list because its table or figure is now written in the
   question ("picture": "not_needed"; a drawing this script attached earlier
-  is removed).
+  is removed). A text fix never loses a picture: any "[img: …]" the old
+  question, option, explanation or model answer had is put back.
   Drawn figures for questions that need a picture are in
   data/question_figures.json (field "figure", "png": the PNG file in
   base64); one is attached only to a question that has no picture yet,
@@ -262,6 +263,13 @@ def fix_row(row, fixes_for=(), chemistry=False, rules=True):
             if new.get(f):
                 new[f] = rule_fix(new[f], chemistry=chemistry)
         new.update(ratio_fix({f: new.get(f) for f in OPTION_FIELDS}))
+    # A tidied text never loses a picture: any [img: …] the old text had is put
+    # back (in the same part of a model answer), unless a fix says to drop it.
+    if not any(fx.get('drop_pictures') for fx in fixes_for):
+        from utils.mathtext import keep_pictures
+        for f in FIELDS:
+            if new.get(f) != row.get(f) and '[img:' in (row.get(f) or ''):
+                new[f] = keep_pictures(row.get(f), new.get(f))
     return {f: v for f, v in new.items() if v != row.get(f) and f != 'explanation_source'}
 
 

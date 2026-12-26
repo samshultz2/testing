@@ -474,3 +474,15 @@ def test_bank_export_row_is_full_and_has_no_student_data():
     assert r['why'] == long_why and r['opts'] == {'A': '2', 'B': '-2'} and r['ans'] == 'A'
     assert set(r) == {'id', 'subject', 'q', 'opts', 'ans', 'why', 'why_by', 'model', 'model_by', 'exam', 'year',
                       'topic', 'type', 'section', 'picture', 'needs_picture', 'passage'}
+
+
+def test_text_fix_never_drops_a_picture():
+    row = {'question_text': 'A ray at 30o', 'explanation': 'See [img: /static/a.png] so 30o.',
+           'answer_text': '(a) Draw [img: /static/b.png][br](b) 3 x 108'}
+    fixes = [{'field': 'explanation', 'set': True, 'new': 'So \\(30^{\\circ}\\).'},
+             {'field': 'answer_text', 'old': '(a) Draw [img: /static/b.png][br]', 'new': '(a) Draw[br]', 'exact': True},
+             {'field': 'question_text', 'old': '30o', 'new': '\\(30^{\\circ}\\)', 'exact': True}]
+    out = fq.fix_row(row, fixes, rules=False)
+    assert out['question_text'] == 'A ray at \\(30^{\\circ}\\)'
+    assert '[img: /static/a.png]' in out['explanation'] and '\\(30^{\\circ}\\)' in out['explanation']
+    assert '[img: /static/b.png]' in out['answer_text']
