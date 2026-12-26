@@ -7,6 +7,8 @@ the app's existing migration/backup machinery per school.
 """
 from __future__ import annotations
 
+import os
+
 from config import Config
 from utils import tenancy
 
@@ -15,6 +17,13 @@ def active_tenants():
     """Active schools that have a database to operate on."""
     return [t for t in tenancy.list_tenants()
             if t.status == 'active' and t.database_url]
+
+
+def _db_name(database_url):
+    """A folder name for one school's database: its name in the URL."""
+    import re
+    tail = (database_url or '').rsplit('/', 1)[-1].split('?', 1)[0]
+    return re.sub(r'[^A-Za-z0-9_.-]+', '_', os.path.splitext(tail)[0]) or 'school'
 
 
 def tenant_app(database_url):
@@ -31,6 +40,9 @@ def tenant_app(database_url):
         UPLOAD_FOLDER=Config.UPLOAD_FOLDER,
         BACKUP_RETENTION=getattr(Config, 'BACKUP_RETENTION', 30),
         BACKUP_ENCRYPTION_KEY=getattr(Config, 'BACKUP_ENCRYPTION_KEY', ''),
+        BASE_DIR=Config.BASE_DIR,
+        # one folder per school, so two schools' daily dumps never share a name
+        BACKUP_DIR=os.path.join(Config.BASE_DIR, 'instance', 'backups', _db_name(database_url)),
     )
     db.init_app(app)
     return app

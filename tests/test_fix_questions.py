@@ -336,3 +336,28 @@ def test_repeated_question_copies_kept_apart(app):
         assert len(mine) == 2 and len({r['group'] for r in mine}) == 1 and len({r['ofp'] for r in mine}) == 2
         assert all('reports' not in r and r['fixed_for'] is False for r in mine)
         MockJAMBQuestion.query.filter_by(subject_id=s.id).delete(); db.session.delete(s); db.session.commit()
+
+
+def test_restore_repeated_copies_from_backup(app):
+    from scripts import restore_repeated_from_backup as rb
+    sql = ('SET x;\nCOPY public.mock_jamb_questions (id, question_text, option_a, option_b, correct_option, explanation) FROM stdin;\n'
+           '7\tA title\\tfor it\tSnakes as reptiles\t\\N\tA\tOld\\nwhy\n\\.\n')
+    assert rb.rows_from_sql(sql) == {7: {'option_a': 'Snakes as reptiles', 'option_b': None, 'correct_option': 'A',
+                                         'explanation': 'Old\nwhy'}}
+    text = 'RB A suitable title for this passage is %s' % uuid.uuid4().hex[:4]
+    with app.app_context():
+        s = Subject(name='English ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        a = MockJAMBQuestion(subject_id=s.id, question_text=text, option_a='Fashion craze', option_b='Snakes',
+                             correct_option='A', explanation='Fashion.', marks=1)
+        b = MockJAMBQuestion(subject_id=s.id, question_text=text, option_a='Fashion craze', option_b='Bird flu',
+                             correct_option='A', explanation='Fashion.', marks=1)     # damaged: a's option and answer
+        db.session.add_all([a, b]); db.session.commit()
+        old = {b.id: {'option_a': 'Nuclear war', 'option_b': 'Bird flu', 'correct_option': 'B', 'explanation': None,
+                      'explanation_source': None}}
+        assert sum(rb.restore(old, write=True, log=lambda *_: None, touched_only=False).values()) == 1
+        b = db.session.get(MockJAMBQuestion, b.id)
+        assert (b.option_a, b.correct_option, b.explanation, b.question_text) == ('Nuclear war', 'B', None, text)
+        assert db.session.get(MockJAMBQuestion, a.id).option_a == 'Fashion craze'      # not in the backup: left alone
+        assert sum(rb.restore(old, write=True, log=lambda *_: None, touched_only=False).values()) == 0      # twice changes once
+        MockJAMBQuestion.query.filter_by(subject_id=s.id).delete(); db.session.delete(s); db.session.commit()

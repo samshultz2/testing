@@ -28,7 +28,7 @@ def _harden_perms(path, mode):
 
 
 def _backup_dir(app):
-    d = os.path.join(app.config['BASE_DIR'], 'instance', 'backups')
+    d = app.config.get('BACKUP_DIR') or os.path.join(app.config['BASE_DIR'], 'instance', 'backups')
     os.makedirs(d, exist_ok=True)
     # The instance dir holds the DB, backups and (in dev) the persisted secret
     # key — keep it owner-only, not the default world-readable 0755.

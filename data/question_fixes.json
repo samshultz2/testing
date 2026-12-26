@@ -19,24 +19,6 @@
 "new": "micrometer"
 },
 {
-"fp": "c0a7fd68718252dc",
-"field": "option_a",
-"old": "guage",
-"new": "gauge"
-},
-{
-"fp": "ebedcb4087d6aae6",
-"field": "option_c",
-"old": "lenght",
-"new": "length"
-},
-{
-"fp": "25a433c8990dfd57",
-"field": "option_d",
-"old": "accelaration",
-"new": "acceleration"
-},
-{
 "fp": "187b337056fcba86",
 "field": "option_c",
 "old": "dislacement",
@@ -303,12 +285,6 @@
 "ofp": "470380cbac516739"
 },
 {
-"fp": "c69d85ab1b272709",
-"field": "option_e",
-"old": "kninetic",
-"new": "kinetic"
-},
-{
 "fp": "955908b2ea3f18ed",
 "field": "question_text",
 "old": "exhausible",
@@ -442,12 +418,6 @@
 "new": "viscosity"
 },
 {
-"fp": "a2e0c3435355591e",
-"field": "option_c",
-"old": "dendity",
-"new": "density"
-},
-{
 "fp": "a4313c38095cf3a5",
 "field": "option_a",
 "old": "liqud",
@@ -484,12 +454,6 @@
 "field": "option_b",
 "old": "capacty",
 "new": "capacity"
-},
-{
-"fp": "82e1e27b9df89d1f",
-"field": "option_a",
-"old": "temprature",
-"new": "temperature"
 },
 {
 "fp": "16c64e85cbe05991",
@@ -706,12 +670,6 @@
 "new": "convection"
 },
 {
-"fp": "84e8b4d5511845d7",
-"field": "option_b",
-"old": "diplacement",
-"new": "displacement"
-},
-{
 "fp": "112e3a1b83dff7b4",
 "field": "option_d",
 "old": "lenght",
@@ -854,24 +812,6 @@
 "field": "option_d",
 "old": "sqare",
 "new": "square"
-},
-{
-"fp": "0954460eb39c3d13",
-"field": "option_a",
-"old": "flourescent",
-"new": "fluorescent"
-},
-{
-"fp": "0954460eb39c3d13",
-"field": "option_a",
-"old": "incadescent",
-"new": "incandescent"
-},
-{
-"fp": "0954460eb39c3d13",
-"field": "option_d",
-"old": "incadescent",
-"new": "incandescent"
 },
 {
 "fp": "013ff3297478c984",
@@ -1230,28 +1170,10 @@
 "ofp": "01199bb5dc0d1dc0"
 },
 {
-"fp": "36eaba127fe17761",
-"field": "option_a",
-"old": "magnetic held",
-"new": "magnetic field"
-},
-{
-"fp": "36eaba127fe17761",
-"field": "option_d",
-"old": "magnetic held",
-"new": "magnetic field"
-},
-{
 "fp": "aa837465c5a0a38a",
 "field": "option_a",
 "old": "iron fillings",
 "new": "iron filings"
-},
-{
-"fp": "240629955df7ceb4",
-"field": "option_d",
-"old": "recievers",
-"new": "receivers"
 },
 {
 "fp": "e16fb8136e05efe0",
@@ -1322,12 +1244,6 @@
 "ofp": "f5307a97437e22e0"
 },
 {
-"fp": "f946b98d4186d7f8",
-"field": "option_d",
-"old": "magnetic held",
-"new": "magnetic field"
-},
-{
 "fp": "19fbe1265955cedd",
 "field": "option_b",
 "old": "amphere",
@@ -1369,12 +1285,6 @@
 "field": "option_a",
 "old": "presssure",
 "new": "pressure"
-},
-{
-"fp": "d0a9b89dcc10cd52",
-"field": "option_b",
-"old": "charwick",
-"new": "chadwick"
 },
 {
 "fp": "bc52a3c62e7d6e90",
@@ -1606,12 +1516,6 @@
 "new": "evaporation"
 },
 {
-"fp": "a66bcd086d8baef8",
-"field": "option_c",
-"old": "oocurs",
-"new": "occurs"
-},
-{
 "fp": "b0e59fc4ed717972",
 "field": "option_b",
 "old": "distilation",
@@ -1634,18 +1538,6 @@
 "field": "option_a",
 "old": "filteration",
 "new": "filtration"
-},
-{
-"fp": "332b1c86d7e7abf8",
-"field": "option_c",
-"old": "iondine",
-"new": "iodine"
-},
-{
-"fp": "d6f748dc6907ea30",
-"field": "option_b",
-"old": "contanining",
-"new": "containing"
 },
 {
 "fp": "f23eac5b5b1f6fe4",
@@ -1862,12 +1754,6 @@
 "field": "option_b",
 "old": "viscocity",
 "new": "viscosity"
-},
-{
-"fp": "cda0462bc07d92e2",
-"field": "option_d",
-"old": "vander waals",
-"new": "van der Waals"
 },
 {
 "fp": "3ab460f81e8480f3",
@@ -2294,12 +2180,6 @@
 "old": "deniell",
 "new": "daniell",
 "ofp": "bcc4ee7d5401c884"
-},
-{
-"fp": "65dc478342e2e60a",
-"field": "option_c",
-"old": "tetaoxsulphate",
-"new": "tetraoxosulphate"
 },
 {
 "fp": "b3dffab1551549c0",
@@ -3007,12 +2887,6 @@
 "new": "accumulation"
 },
 {
-"fp": "36eaba127fe17761",
-"field": "option_c",
-"old": "allotopy",
-"new": "allotropy"
-},
-{
 "fp": "c0b7fc95d1f5ae18",
 "field": "question_text",
 "old": "trioxocabonate",
@@ -3265,12 +3139,6 @@
 "ofp": "2e524423163dc522"
 },
 {
-"fp": "cf6d5989b6515571",
-"field": "option_a",
-"old": "trimethlpentane",
-"new": "trimethylpentane"
-},
-{
 "fp": "a92f8c1268dedb2d",
 "field": "option_a",
 "old": "tricloromethane",
@@ -3316,24 +3184,6 @@
 "field": "option_d",
 "old": "alktanols",
 "new": "alkanols"
-},
-{
-"fp": "16db10c2b66d7355",
-"field": "option_b",
-"old": "dmethyl",
-"new": "dimethyl"
-},
-{
-"fp": "19bfd59bf5b3be4e",
-"field": "option_a",
-"old": "dimethlhexane",
-"new": "dimethylhexane"
-},
-{
-"fp": "19bfd59bf5b3be4e",
-"field": "option_c",
-"old": "dmethyl",
-"new": "dimethyl"
 },
 {
 "fp": "742253c31fec5a3c",
@@ -3391,12 +3241,6 @@
 "field": "option_c",
 "old": "diatase",
 "new": "diastase"
-},
-{
-"fp": "591c4f2b149850c2",
-"field": "option_d",
-"old": "akanol",
-"new": "alkanol"
 },
 {
 "fp": "d1f66a9cc422d7d1",
@@ -3545,12 +3389,6 @@
 "new": "mitochondria"
 },
 {
-"fp": "cc0319f4686e5827",
-"field": "option_c",
-"old": "recticulum",
-"new": "reticulum"
-},
-{
 "fp": "6627441be3828f06",
 "field": "option_d",
 "old": "dieseases",
@@ -3604,12 +3442,6 @@
 "field": "option_d",
 "old": "schowann",
 "new": "schwann"
-},
-{
-"fp": "bc87c1ba75f41f81",
-"field": "option_a",
-"old": "neucleolus",
-"new": "nucleolus"
 },
 {
 "fp": "e957641abb621aa5",
@@ -3691,12 +3523,6 @@
 "field": "option_c",
 "old": "drinkng",
 "new": "drinking"
-},
-{
-"fp": "074c8df1b754b45d",
-"field": "option_b",
-"old": "gymonsperms",
-"new": "gymnosperms"
 },
 {
 "fp": "e5e91324b11e5c8c",
@@ -4323,12 +4149,6 @@
 "new": "photosynthesis"
 },
 {
-"fp": "0fe357c1121119b4",
-"field": "option_c",
-"old": "gils",
-"new": "gills"
-},
-{
 "fp": "922fe0b645dc3ff7",
 "field": "option_d",
 "old": "musles",
@@ -4469,12 +4289,6 @@
 "new": "carbon dioxide"
 },
 {
-"fp": "97736000ca57c62f",
-"field": "option_d",
-"old": "tanins",
-"new": "tannins"
-},
-{
 "fp": "21c991b8b7791c49",
 "field": "option_a",
 "old": "nephridrium",
@@ -4510,12 +4324,6 @@
 "field": "option_d",
 "old": "malpighiam",
 "new": "malpighian"
-},
-{
-"fp": "97736000ca57c62f",
-"field": "option_c",
-"old": "carbondioxide",
-"new": "carbon dioxide"
 },
 {
 "fp": "ac62dd26fd416a0e",
@@ -4630,18 +4438,6 @@
 "ofp": "62a45dd20d1c2e29"
 },
 {
-"fp": "58aaccdd5cf3d0ce",
-"field": "option_c",
-"old": "enviroment",
-"new": "environment"
-},
-{
-"fp": "58aaccdd5cf3d0ce",
-"field": "option_d",
-"old": "polllinates",
-"new": "pollinates"
-},
-{
 "fp": "4af1767da034edf9",
 "field": "option_c",
 "old": "developement",
@@ -4728,18 +4524,6 @@
 "new": "loosely"
 },
 {
-"fp": "17102d9825300775",
-"field": "option_a",
-"old": "carbonhydrate",
-"new": "carbohydrate"
-},
-{
-"fp": "17102d9825300775",
-"field": "option_c",
-"old": "carbonhydrate",
-"new": "carbohydrate"
-},
-{
 "fp": "95bb83ce1d4f5685",
 "field": "option_d",
 "old": "parathormore",
@@ -4811,12 +4595,6 @@
 "field": "option_b",
 "old": "thyriod",
 "new": "thyroid"
-},
-{
-"fp": "60de5bbd6818d7c8",
-"field": "option_c",
-"old": "auditrory",
-"new": "auditory"
 },
 {
 "fp": "28825fd9a3bbd5dd",
@@ -4933,12 +4711,6 @@
 "new": "epidermis"
 },
 {
-"fp": "cc0319f4686e5827",
-"field": "option_b",
-"old": "phleom",
-"new": "phloem"
-},
-{
 "fp": "56cbf92339efa0a5",
 "field": "option_a",
 "old": "pilmonary",
@@ -4959,12 +4731,6 @@
 {
 "fp": "6c1bb0bf8c54b3bc",
 "field": "option_d",
-"old": "epidemis",
-"new": "epidermis"
-},
-{
-"fp": "28c752e7c0886164",
-"field": "option_b",
 "old": "epidemis",
 "new": "epidermis"
 },
@@ -5010,12 +4776,6 @@
 "field": "option_c",
 "old": "adventitous",
 "new": "adventitious"
-},
-{
-"fp": "0bd1171fa43cace5",
-"field": "option_c",
-"old": "auxillary",
-"new": "axillary"
 },
 {
 "fp": "9f0b2e5a98a9c7c5",
@@ -5595,12 +5355,6 @@
 "new": "schistosomiasis"
 },
 {
-"fp": "dd7f7b06173f8a52",
-"field": "option_c",
-"old": "small pox",
-"new": "smallpox"
-},
-{
 "fp": "5c8148c424bc83e0",
 "field": "option_b",
 "old": "poliomyelitus",
@@ -5901,12 +5655,6 @@
 "new": "roll"
 },
 {
-"fp": "4c9362103a0f5ee5",
-"field": "option_c",
-"old": "eytoplasm",
-"new": "cytoplasm"
-},
-{
 "fp": "3a8c4cb47278effd",
 "field": "question_text",
 "old": "choromosome",
@@ -6084,12 +5832,6 @@
 "field": "option_d",
 "old": "gill-silts",
 "new": "gill slits"
-},
-{
-"fp": "1e45cdf6f6d117cf",
-"field": "option_b",
-"old": "orgganisms",
-"new": "organisms"
 },
 {
 "fp": "39768890a7671066",
@@ -6304,12 +6046,6 @@
 "ofp": "e50ff87171a50b95"
 },
 {
-"fp": "232880a61dfa7bb4",
-"field": "correct_option",
-"old": "A",
-"new": "B"
-},
-{
 "fp": "b9c0ce3b8a58b5fd",
 "field": "correct_option",
 "old": "B",
@@ -6391,13 +6127,6 @@
 "new": "Department stores",
 "exact": true,
 "ofp": "3e7a3bc4fad476fe"
-},
-{
-"fp": "9f6608b568df53db",
-"field": "option_d",
-"old": "redeemable bond",
-"new": "irredeemable bond",
-"exact": true
 },
 {
 "fp": "97f890358f5398d7",
@@ -6555,13 +6284,6 @@
 "ofp": "2e2ff13b41560974"
 },
 {
-"fp": "d173316b308cccca",
-"field": "option_c",
-"old": "27 members",
-"new": "54 members",
-"exact": true
-},
-{
 "fp": "8a9d0a234f5a5407",
 "field": "option_d",
 "old": "Lagos",
@@ -6643,19 +6365,6 @@
 "new": "technocrats",
 "exact": true,
 "ofp": "ed656a316adc811d"
-},
-{
-"fp": "9d97148969ea98d5",
-"field": "option_b",
-"old": "moral restraint abolished",
-"new": "moral restraint is adopted",
-"exact": true
-},
-{
-"fp": "9d97148969ea98d5",
-"field": "correct_option",
-"old": "D",
-"new": "B"
 },
 {
 "fp": "b78c34302a22667f",
@@ -6749,13 +6458,6 @@
 "ofp": "a67696b1eccc88d9"
 },
 {
-"fp": "bc7bcf02ec351f69",
-"field": "option_d",
-"old": "all factors are fully utilized",
-"new": "other things remain equal",
-"exact": true
-},
-{
 "fp": "bd2aaccc83b50933",
 "field": "correct_option",
 "old": "D",
@@ -6822,12 +6524,6 @@
 "new": "of the tribe of Judah",
 "exact": true,
 "ofp": "3b82e91c7e4f2b7f"
-},
-{
-"fp": "4cc2cab2dbd6c3fc",
-"field": "correct_option",
-"old": "B",
-"new": "C"
 },
 {
 "fp": "0c9044626151e84d",
@@ -6953,13 +6649,6 @@
 "new": "James condemns",
 "exact": true,
 "ofp": "d89fb9420ef32c3d"
-},
-{
-"fp": "08dfb436ae66f5d9",
-"field": "option_c",
-"old": "Rehab",
-"new": "Rahab",
-"exact": true
 },
 {
 "fp": "6bcf50fd7fbe5880",
@@ -7190,13 +6879,6 @@
 "ofp": "5f53f412ed79f781"
 },
 {
-"fp": "029dec039f3d9ca5",
-"field": "option_c",
-"old": "Generously",
-"new": "Cheerfulness",
-"exact": true
-},
-{
 "fp": "cdcab47124f83d69",
 "field": "question_text",
 "old": "Which was NOT a complaint of the people when Nehemiah was rebuilding Jerusalem?",
@@ -7343,12 +7025,6 @@
 "ofp": "db07f3d11657527c"
 },
 {
-"fp": "c4d61f454aa14776",
-"field": "correct_option",
-"old": "A",
-"new": "C"
-},
-{
 "fp": "978e56ec7ebb1e76",
 "field": "correct_option",
 "old": "B",
@@ -7460,37 +7136,6 @@
 "old": "C",
 "new": "B",
 "ofp": "4b4f7d7333c1e4df"
-},
-{
-"fp": "02c81e854b90bd7a",
-"field": "option_c",
-"old": "Jos Plateau",
-"new": "Kainji Dam",
-"exact": true
-},
-{
-"fp": "f1707b83889bde04",
-"field": "correct_option",
-"old": "D",
-"new": "B"
-},
-{
-"fp": "f1707b83889bde04",
-"field": "correct_option",
-"old": "C",
-"new": "B"
-},
-{
-"fp": "8b2b110f1612144c",
-"field": "correct_option",
-"old": "B",
-"new": "C"
-},
-{
-"fp": "8b2b110f1612144c",
-"field": "correct_option",
-"old": "D",
-"new": "A"
 },
 {
 "fp": "17e13cbaf8202f9a",
@@ -7796,7 +7441,8 @@
 "fp": "592426f8ef2a0b29",
 "field": "correct_option",
 "old": "D",
-"new": "C"
+"new": "C",
+"ofp": "4ecc9f9df1fa8be0"
 },
 {
 "fp": "d2509978dc60fabf",
@@ -7851,7 +7497,8 @@
 "fp": "b2ca533f3309b82d",
 "field": "correct_option",
 "old": "D",
-"new": "A"
+"new": "A",
+"ofp": "be9ba238c8a8482e"
 },
 {
 "fp": "9002c77542fd5a5b",
@@ -7921,12 +7568,6 @@
 "ofp": "0c8cd7e24c5ddcc8"
 },
 {
-"fp": "e4d26550675e925d",
-"field": "correct_option",
-"old": "A",
-"new": "D"
-},
-{
 "fp": "49753d63f1cd826e",
 "field": "correct_option",
 "old": "C",
@@ -7937,7 +7578,8 @@
 "fp": "57e88637f40b4485",
 "field": "correct_option",
 "old": "C",
-"new": "A"
+"new": "A",
+"ofp": "8bf1b9401fcc472c"
 },
 {
 "fp": "693a9ce2921ce457",
@@ -8146,7 +7788,8 @@
 "fp": "51cd09f9ce0d0fbf",
 "field": "correct_option",
 "old": "C",
-"new": "D"
+"new": "D",
+"ofp": "775a7996ea2e7b25"
 },
 {
 "fp": "59b1f18c61917da8",
@@ -8170,12 +7813,6 @@
 "ofp": "09c08f1233fda08f"
 },
 {
-"fp": "f86b4f2e133842fc",
-"field": "correct_option",
-"old": "D",
-"new": "C"
-},
-{
 "fp": "f2f68efa7c42bece",
 "field": "correct_option",
 "old": "A",
@@ -8195,12 +7832,6 @@
 "old": "A",
 "new": "E",
 "ofp": "fadc68156f23dd0b"
-},
-{
-"fp": "e936eb2ec40a43c5",
-"field": "correct_option",
-"old": "A",
-"new": "D"
 },
 {
 "fp": "e1dfa5aa36e7b6d8",
@@ -8308,13 +7939,6 @@
 "ofp": "aa458b8f0de655f0"
 },
 {
-"fp": "61b3552190878853",
-"field": "option_b",
-"old": "6.760km",
-"new": "12,760km",
-"exact": true
-},
-{
 "fp": "09398a3d5d22dcab",
 "field": "correct_option",
 "old": "C",
@@ -8340,12 +7964,6 @@
 "old": "B",
 "new": "A",
 "ofp": "83b9e49389d332da"
-},
-{
-"fp": "be367a1a2e0ea7b3",
-"field": "correct_option",
-"old": "C",
-"new": "A"
 },
 {
 "fp": "a91a79c5eb35f2fa",
@@ -8544,12 +8162,6 @@
 "exact": true
 },
 {
-"fp": "2d0c209fbd6c55de",
-"field": "correct_option",
-"old": "D",
-"new": "A"
-},
-{
 "fp": "d8f3354d4bea60cb",
 "field": "correct_option",
 "old": "D",
@@ -8665,7 +8277,8 @@
 "fp": "b5c8e2688c293db6",
 "field": "correct_option",
 "old": "A",
-"new": "C"
+"new": "C",
+"ofp": "7968751c8e031975"
 },
 {
 "fp": "7d6b91a06b792ba2",
@@ -8867,7 +8480,8 @@
 "fp": "7f378b34bfc67f34",
 "field": "correct_option",
 "old": "D",
-"new": "C"
+"new": "C",
+"ofp": "8772d963ab38404b"
 },
 {
 "fp": "afdd14a28946357d",
@@ -8915,7 +8529,8 @@
 "fp": "66bb31dc72c156f5",
 "field": "correct_option",
 "old": "B",
-"new": "C"
+"new": "C",
+"ofp": "80cff6f9df8166b4"
 },
 {
 "fp": "e86da9e0ec878fac",
@@ -9013,7 +8628,8 @@
 "fp": "64333b09f3754c55",
 "field": "correct_option",
 "old": "A",
-"new": "B"
+"new": "B",
+"ofp": "f37ed56d63ed1a6d"
 },
 {
 "fp": "799c18cdf0a62c53",
@@ -9082,7 +8698,8 @@
 "fp": "164d26306b15ccdc",
 "field": "correct_option",
 "old": "A",
-"new": "C"
+"new": "C",
+"ofp": "a59ad5b995ec5365"
 },
 {
 "fp": "3d93e5025b76fa54",
@@ -9235,7 +8852,8 @@
 "field": "option_d",
 "old": "lions, elephants and donkeys",
 "new": "lions, elephants and leopards",
-"exact": true
+"exact": true,
+"ofp": "a46d57dff4871f64"
 },
 {
 "fp": "97792d969047b676",
@@ -9283,7 +8901,8 @@
 "fp": "a7b9c02079086db8",
 "field": "correct_option",
 "old": "B",
-"new": "D"
+"new": "D",
+"ofp": "f86c60c5d29f48ee"
 },
 {
 "fp": "06d95d167f34403c",
@@ -9317,13 +8936,15 @@
 "fp": "5477e3430b95ce0d",
 "field": "correct_option",
 "old": "C",
-"new": "B"
+"new": "B",
+"ofp": "c7b16c310772a7cb"
 },
 {
 "fp": "663f947347fc1547",
 "field": "correct_option",
 "old": "A",
-"new": "C"
+"new": "C",
+"ofp": "890e8a6c79d73b94"
 },
 {
 "fp": "0baf200be791258f",
@@ -9378,7 +8999,8 @@
 "fp": "73fe0cdf732c6619",
 "field": "correct_option",
 "old": "C",
-"new": "B"
+"new": "B",
+"ofp": "eafea38306f3de2d"
 },
 {
 "fp": "f877508df725f78c",
@@ -9433,7 +9055,8 @@
 "fp": "e0b0ad6c9641c3fb",
 "field": "correct_option",
 "old": "A",
-"new": "D"
+"new": "D",
+"ofp": "20b7e93a260784fd"
 },
 {
 "fp": "9bc504f951e009d5",
@@ -9446,7 +9069,8 @@
 "fp": "5acdee16f372d42c",
 "field": "correct_option",
 "old": "B",
-"new": "A"
+"new": "A",
+"ofp": "2a3560db985a189f"
 },
 {
 "fp": "0be01251147f3d2c",
@@ -9568,16 +9192,11 @@
 "ofp": "9c5844a1486a8b61"
 },
 {
-"fp": "8b95c4940dc05965",
-"field": "correct_option",
-"old": "A",
-"new": "B"
-},
-{
 "fp": "f9bf3928f200828f",
 "field": "correct_option",
 "old": "A",
-"new": "B"
+"new": "B",
+"ofp": "a28ad8f6a00ec6ca"
 },
 {
 "fp": "5cb9959b122740be",
@@ -9605,7 +9224,8 @@
 "fp": "6046512d3a6993ff",
 "field": "correct_option",
 "old": "A",
-"new": "C"
+"new": "C",
+"ofp": "79e1bbb3d87529df"
 },
 {
 "fp": "a3b9ad00a39e3726",
@@ -9776,12 +9396,6 @@
 "ofp": "2caea8d5c08d6dca"
 },
 {
-"fp": "1938c878f68e449f",
-"field": "correct_option",
-"old": "B",
-"new": "A"
-},
-{
 "fp": "97b07db4221f6ce3",
 "field": "correct_option",
 "old": "B",
@@ -9794,12 +9408,6 @@
 "old": "A",
 "new": "B",
 "ofp": "09571a5912a7a13c"
-},
-{
-"fp": "8acba07747a9bc2d",
-"field": "correct_option",
-"old": "C",
-"new": "A"
 },
 {
 "fp": "5b360482b14546fc",
@@ -9828,12 +9436,6 @@
 "old": "A",
 "new": "D",
 "ofp": "4c87e5d557bbf78d"
-},
-{
-"fp": "37676b18c1cbb507",
-"field": "correct_option",
-"old": "C",
-"new": "B"
 },
 {
 "fp": "a8084786bf85561b",
@@ -9927,12 +9529,6 @@
 "ofp": "66795ea4a65635e9"
 },
 {
-"fp": "8acba07747a9bc2d",
-"field": "correct_option",
-"old": "D",
-"new": "C"
-},
-{
 "fp": "89e9b2708b140b3a",
 "field": "correct_option",
 "old": "A",
@@ -9966,12 +9562,6 @@
 "old": "D",
 "new": "C",
 "ofp": "be1dc8dd9743227f"
-},
-{
-"fp": "03352568f61d7e82",
-"field": "correct_option",
-"old": "B",
-"new": "C"
 },
 {
 "fp": "b343d1f198f6a849",
@@ -10156,12 +9746,6 @@
 "ofp": "829ea95d9a47d5c8"
 },
 {
-"fp": "9f092591d5497cc1",
-"field": "correct_option",
-"old": "A",
-"new": "C"
-},
-{
 "fp": "04b417e676b25a0f",
 "field": "correct_option",
 "old": "B",
@@ -10181,12 +9765,6 @@
 "old": "A",
 "new": "B",
 "ofp": "04363ed2498d9249"
-},
-{
-"fp": "7923f7f5dcdaedc2",
-"field": "correct_option",
-"old": "B",
-"new": "C"
 },
 {
 "fp": "c27749f1e019f36a",
@@ -10327,12 +9905,6 @@
 "old": "C",
 "new": "D",
 "ofp": "6af3428ba26a9ed8"
-},
-{
-"fp": "9f092591d5497cc1",
-"field": "correct_option",
-"old": "D",
-"new": "B"
 },
 {
 "fp": "e5b2f51a5ea4e19f",
@@ -10543,30 +10115,6 @@
 "new": "dismissed",
 "on": "2026-12-25T21:20",
 "ofp": "0c2f73ecfa0c90ac"
-},
-{
-"fp": "8489ef23cd3f27f6",
-"field": "correct_option",
-"old": "D",
-"new": "C"
-},
-{
-"fp": "8489ef23cd3f27f6",
-"field": "option_b",
-"set": true,
-"new": "Hormones are carried by the blood plasma to the target organs"
-},
-{
-"fp": "8489ef23cd3f27f6",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Hormones are chemical messengers carried in the blood. Their action is slow and long-lasting.[br][b]Why the answer is right:[/b][ul][*]Responses that are instant and electrical come from nerves, not hormones.[*]So the statement that hormonal responses are instant and electrical is the false one.[/ul][b]Why the others are wrong:[/b][ul][*]Made in ductless glands and poured into the blood: This is true (endocrine glands have no ducts), so it is not the answer.[*]Carried by the plasma to target organs: This is true, so it is not the answer.[*]Inactivated and excreted once their effect is over: This is true (the liver breaks them down), so it is not the answer.[/ul][b]Answer:[/b] Hormonal responses are usually instant and electrical[br][b]Watch out:[/b] Nerve = fast and electrical; hormone = slow and chemical."
-},
-{
-"fp": "8489ef23cd3f27f6",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "1fea778f1f21f427",
@@ -11036,30 +10584,6 @@
 "new": "dismissed",
 "on": "2026-12-25T21:20",
 "ofp": "e8009a0216f43904"
-},
-{
-"fp": "84b5405f6878a6da",
-"field": "correct_option",
-"old": "A",
-"new": "C"
-},
-{
-"fp": "84b5405f6878a6da",
-"field": "option_e",
-"set": true,
-"new": "it is an alga containing large vacuoles"
-},
-{
-"fp": "84b5405f6878a6da",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Spirogyra is a filament of many cylindrical cells joined end to end.[br][b]Why the answer is right:[/b][ul][*]Being made of many cells makes it multicellular.[/ul][b]Why the others are wrong:[/b][ul][*]its cells are joined to form organs: Spirogyra has no tissues or organs.[*]its cells are linked together by cytoplasmic strands: That describes Volvox, not Spirogyra.[*]the filaments consist of one cell only: Each filament has many cells.[/ul][b]Answer:[/b] The cylindrical cells are linked end to end"
-},
-{
-"fp": "84b5405f6878a6da",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "5e6874694b6ac938",
@@ -17089,30 +16613,6 @@
 "ofp": "e6537ee428aefd47"
 },
 {
-"fp": "c620eb102c6938bd",
-"field": "correct_option",
-"old": "D",
-"new": "B"
-},
-{
-"fp": "c620eb102c6938bd",
-"field": "option_d",
-"set": true,
-"new": "God may forgive them"
-},
-{
-"fp": "c620eb102c6938bd",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]In 2 Corinthians 2:10-11 Paul forgives the offender so that Satan may not gain advantage over us.[/ul][b]Answer:[/b] Satan may not gain advantage over them"
-},
-{
-"fp": "c620eb102c6938bd",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "772b1fdd9450b9f8",
 "field": "correct_option",
 "old": "B",
@@ -17762,24 +17262,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "b86b69b346aef29d"
-},
-{
-"fp": "4cf43e76f6044dfd",
-"field": "option_d",
-"set": true,
-"new": "grievances breed disunity"
-},
-{
-"fp": "4cf43e76f6044dfd",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Peter commands believers to put away all malice (1 Peter 2:1).[br][b]Why the answer is right:[/b][ul][*]Letting go of malice means forgiving, and this is God's command, not a personal choice.[/ul][b]Answer:[/b] It is a divine command to forgive"
-},
-{
-"fp": "4cf43e76f6044dfd",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "aa6ab7363ef979a7",
@@ -18944,24 +18426,6 @@
 "ofp": "c9bd4810688ded9e"
 },
 {
-"fp": "5e693db0db70c357",
-"field": "option_d",
-"set": true,
-"new": "kingdom"
-},
-{
-"fp": "5e693db0db70c357",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A nation is a group of people bound by common descent, language, culture and history.[br][b]Why the answer is right:[/b][ul][*]It is usually cohesive and homogeneous.[*]A state is a political unit and may contain many nations.[/ul][b]Answer:[/b] Nation"
-},
-{
-"fp": "5e693db0db70c357",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "d4c0f7ee8430e6f8",
 "field": "option_a",
 "set": true,
@@ -19184,18 +18648,6 @@
 "new": "dismissed",
 "on": "2026-12-25T21:20",
 "ofp": "6e41a968c59a0d3c"
-},
-{
-"fp": "0a7cf0779b3a3c25",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] An unwritten constitution is not contained in one single document.[br][b]Why the answer is right:[/b][ul][*]Parts of it are written in statutes and court decisions; the rest is conventions and customs.[*]So it is partly written, as in Britain.[/ul][b]Answer:[/b] Is only partially written"
-},
-{
-"fp": "0a7cf0779b3a3c25",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "daf360aa83812015",
@@ -19997,30 +19449,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "4511b1a96149a453"
-},
-{
-"fp": "9dfba525facb7e28",
-"field": "option_a",
-"set": true,
-"new": "election by all adults"
-},
-{
-"fp": "9dfba525facb7e28",
-"field": "option_b",
-"set": true,
-"new": "government by a few wealthy men"
-},
-{
-"fp": "9dfba525facb7e28",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Decisions in a democracy are made by the will of the majority, while minority rights are protected.[br][b]Why the answer is right:[/b][ul][*]Majority rule is an essential feature.[/ul][b]Answer:[/b] Majority rule"
-},
-{
-"fp": "9dfba525facb7e28",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "e85d88a6f8d53ab6",
@@ -21815,24 +21243,6 @@
 "ofp": "d9669b8ebb8234a8"
 },
 {
-"fp": "5345ccffea37a517",
-"field": "option_b",
-"set": true,
-"new": "encouragement of too many divergent opinions and opposition"
-},
-{
-"fp": "5345ccffea37a517",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Critics say multi-party systems breed too many rival opinions and parties.[br][b]Why the answer is right:[/b][ul][*]This leads to division, instability and weak coalition governments.[/ul][b]Answer:[/b] Encouragement of too many divergent opinions and opposition"
-},
-{
-"fp": "5345ccffea37a517",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "8c5f08a49a2fe663",
 "field": "correct_option",
 "old": "B",
@@ -22323,18 +21733,6 @@
 "ofp": "bb8f069258411bda"
 },
 {
-"fp": "fa01c15904c4d692",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Pre-colonial states such as Oyo had checks and balances.[br][b]Why the answer is right:[/b][ul][*]The Oyo Mesi could force a bad Alaafin to commit suicide.[*]The Ogboni checked the Oyo Mesi, which prevented absolute rule.[/ul][b]Answer:[/b] Checks and balances"
-},
-{
-"fp": "fa01c15904c4d692",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "04417a404949f468",
 "field": "option_d",
 "set": true,
@@ -22431,18 +21829,6 @@
 "new": "dismissed",
 "on": "2026-12-25T21:20",
 "ofp": "ceb15d25c592a0b7"
-},
-{
-"fp": "ff6c4d00527b6f66",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Representation means voters choose people to act for them.[br][b]Why the answer is right:[/b][ul][*]That requires properly drawn constituencies and a real choice among candidates.[/ul][b]Answer:[/b] Properly delineated constituencies and a real choice of candidates"
-},
-{
-"fp": "ff6c4d00527b6f66",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "51509b84afd29087",
@@ -23803,18 +23189,6 @@
 "ofp": "aaee2ae69db6f762"
 },
 {
-"fp": "354992b0ea4231fa",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The military usually justifies coups by corruption and bad government.[br][b]Why the answer is right:[/b][ul][*]Good governance removes those excuses.[/ul][b]Answer:[/b] Good governance"
-},
-{
-"fp": "354992b0ea4231fa",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "a196312660d9a936",
 "field": "correct_option",
 "old": "A",
@@ -24065,30 +23439,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "219f9759eab329fd"
-},
-{
-"fp": "69c0841656f848e2",
-"field": "correct_option",
-"old": "A",
-"new": "B"
-},
-{
-"fp": "69c0841656f848e2",
-"field": "option_b",
-"set": true,
-"new": "communication between the operator and the computer"
-},
-{
-"fp": "69c0841656f848e2",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A console is the operator's terminal (keyboard and screen).[br][b]Why the answer is right:[/b][ul][*]Through it the operator communicates with and controls the computer.[/ul][b]Answer:[/b] Communication between the operator and the computer"
-},
-{
-"fp": "69c0841656f848e2",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "96a1411ea56993dc",
@@ -24425,24 +23775,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "c56d7d792e01a956"
-},
-{
-"fp": "dc8e3abc1950efd7",
-"field": "option_a",
-"set": true,
-"new": "communication, advertising and banking"
-},
-{
-"fp": "dc8e3abc1950efd7",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Merchandising (buying and selling goods) is made possible by aids to trade.[br][b]Why the answer is right:[/b][ul][*]Chief among them are banking (finance), insurance (risk) and transport (movement).[/ul][b]Answer:[/b] Banking, insurance and transportation"
-},
-{
-"fp": "dc8e3abc1950efd7",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "1701da0fc2cabd6e",
@@ -25271,24 +24603,6 @@
 "ofp": "94eb96901dbf2411"
 },
 {
-"fp": "8d14c2e498d53bcb",
-"field": "correct_option",
-"old": "B",
-"new": "A"
-},
-{
-"fp": "8d14c2e498d53bcb",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A registered letter is the safest way to send money or a postal order.[br][b]Why the answer is right:[/b][ul][*]It is recorded at each stage, and compensation is paid if it is lost.[/ul][b]Why the others are wrong:[/b][ul][*]Recorded delivery: Proves delivery but gives little compensation, so it is not meant for money.[/ul][b]Answer:[/b] Registered letter"
-},
-{
-"fp": "8d14c2e498d53bcb",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "7d50bbd2412bf179",
 "field": "correct_option",
 "old": "A",
@@ -25786,24 +25100,6 @@
 "ofp": "9e4faa598b882b33"
 },
 {
-"fp": "7f09bf40b49431ab",
-"field": "correct_option",
-"old": "D",
-"new": "B"
-},
-{
-"fp": "7f09bf40b49431ab",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Rail is cheap for carrying heavy, bulky goods over long distances.[br][b]Why the answer is right:[/b][ul][*]It has fixed routes, is poor for perishables and needs trans-shipment.[/ul][b]Answer:[/b] Cheaper over long distances"
-},
-{
-"fp": "7f09bf40b49431ab",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "2fa14ec269a0ee8c",
 "field": "correct_option",
 "old": "D",
@@ -26140,24 +25436,6 @@
 "ofp": "ea1461ffc9acaf5b"
 },
 {
-"fp": "9ad8e69fa3051fd4",
-"field": "correct_option",
-"old": "C",
-"new": "A"
-},
-{
-"fp": "9ad8e69fa3051fd4",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]When two insurers share the payment of one loss insured with both, it is the principle of contribution.[/ul][b]Answer:[/b] Contribution"
-},
-{
-"fp": "9ad8e69fa3051fd4",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "12e1ca8e7d0efef7",
 "field": "correct_option",
 "old": "C",
@@ -26205,24 +25483,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "e20555bbf76ad23d"
-},
-{
-"fp": "ea857563d0dea793",
-"field": "correct_option",
-"old": "A",
-"new": "B"
-},
-{
-"fp": "ea857563d0dea793",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Re-insurance is when an insurer passes part of a large risk to other insurers to share it.[/ul][b]Answer:[/b] Re-insurance"
-},
-{
-"fp": "ea857563d0dea793",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "609e508b899fb848",
@@ -27558,30 +26818,6 @@
 "ofp": "dd76933b50af5e74"
 },
 {
-"fp": "1b397f066f9880c8",
-"field": "correct_option",
-"old": "B",
-"new": "D"
-},
-{
-"fp": "1b397f066f9880c8",
-"field": "option_c",
-"set": true,
-"new": "Articles of Association"
-},
-{
-"fp": "1b397f066f9880c8",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A public company cannot start trading until the Registrar issues a trading certificate.[br][b]Why the answer is right:[/b][ul][*]The certificate of incorporation only creates the company.[/ul][b]Answer:[/b] Trading certificate"
-},
-{
-"fp": "1b397f066f9880c8",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "5e72ea566c6cf01d",
 "field": "correct_option",
 "old": "C",
@@ -27652,48 +26888,6 @@
 "ofp": "896e8b413e2a77f6"
 },
 {
-"fp": "341ac1237420f4c1",
-"field": "correct_option",
-"old": "B",
-"new": "D"
-},
-{
-"fp": "341ac1237420f4c1",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Privatisation is selling all or part of a government enterprise to private individuals and firms.[/ul][b]Answer:[/b] Privatization"
-},
-{
-"fp": "341ac1237420f4c1",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "211fce3faca590fa",
-"field": "correct_option",
-"old": "D",
-"new": "B"
-},
-{
-"fp": "211fce3faca590fa",
-"field": "option_c",
-"set": true,
-"new": "Mutual consent of the partners"
-},
-{
-"fp": "211fce3faca590fa",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A partnership is dissolved by agreement, persistent disagreement (through the court) or completion of its venture.[br][b]Why the answer is right:[/b][ul][*]The end of a business (financial) year is just an accounting date.[/ul][b]Answer:[/b] Expiration of a business year"
-},
-{
-"fp": "211fce3faca590fa",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "76438c1fad532a6e",
 "field": "correct_option",
 "old": "B",
@@ -27720,48 +26914,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "03ed62d1c5b70fce"
-},
-{
-"fp": "ede0e887105da1b1",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Commerce covers trade (buying and selling) and the aids to trade (banking, insurance, transport, communication, advertising and warehousing) that distribute goods and services.[/ul][b]Answer:[/b] Man buys, sells and distributes goods and services"
-},
-{
-"fp": "ede0e887105da1b1",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "b6f9b3394e11b8b2",
-"field": "correct_option",
-"old": "D",
-"new": "C"
-},
-{
-"fp": "b6f9b3394e11b8b2",
-"field": "option_b",
-"set": true,
-"new": "Development of transportation"
-},
-{
-"fp": "b6f9b3394e11b8b2",
-"field": "option_c",
-"set": true,
-"new": "Development of traders' unions"
-},
-{
-"fp": "b6f9b3394e11b8b2",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Banks, transport and currency were the main drivers of commerce.[br][b]Why the answer is right:[/b][ul][*]Traders' unions came later and contributed least.[/ul][b]Answer:[/b] Development of traders' unions"
-},
-{
-"fp": "b6f9b3394e11b8b2",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "56cb8e5b3e5d8ada",
@@ -28100,24 +27252,6 @@
 "ofp": "030153dfadd62fb9"
 },
 {
-"fp": "97d78c8947af1445",
-"field": "correct_option",
-"old": "A",
-"new": "B"
-},
-{
-"fp": "97d78c8947af1445",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Goods are created (made) by industry.[br][b]Why the answer is right:[/b][ul][*]Commerce distributes, advertises and sells them.[/ul][b]Answer:[/b] Creation of goods"
-},
-{
-"fp": "97d78c8947af1445",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "9d76f47484bf7670",
 "field": "correct_option",
 "old": "C",
@@ -28165,12 +27299,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "69a39edd8d15aee3"
-},
-{
-"fp": "97d78c8947af1445",
-"field": "correct_option",
-"old": "B",
-"new": "C"
 },
 {
 "fp": "4b3198e6541dd4ff",
@@ -28255,30 +27383,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "6fe81cecef3f06f7"
-},
-{
-"fp": "0ada35d49a839fc0",
-"field": "correct_option",
-"old": "D",
-"new": "C"
-},
-{
-"fp": "0ada35d49a839fc0",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Goods traded on a commodity exchange must be homogeneous.[br][b]Why the answer is right:[/b][ul][*]Each unit of a grade is alike, so they can be sold by description without inspection.[/ul][b]Answer:[/b] Homogeneity"
-},
-{
-"fp": "0ada35d49a839fc0",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "0ada35d49a839fc0",
-"field": "correct_option",
-"old": "C",
-"new": "D"
 },
 {
 "fp": "479204eb70a6fd44",
@@ -28834,42 +27938,6 @@
 "ofp": "b60a00599fbf98d5"
 },
 {
-"fp": "bc6494c76a28c367",
-"field": "correct_option",
-"old": "D",
-"new": "A"
-},
-{
-"fp": "bc6494c76a28c367",
-"field": "option_a",
-"set": true,
-"new": "increases a company's operating cost"
-},
-{
-"fp": "bc6494c76a28c367",
-"field": "option_b",
-"set": true,
-"new": "decreases a company's operating cost"
-},
-{
-"fp": "bc6494c76a28c367",
-"field": "option_c",
-"set": true,
-"new": "increases a company's number of customers"
-},
-{
-"fp": "bc6494c76a28c367",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Personal selling needs many trained salespeople, paid and travelling.[br][b]Why the answer is right:[/b][ul][*]This makes it expensive.[/ul][b]Answer:[/b] Increases a company's operating cost"
-},
-{
-"fp": "bc6494c76a28c367",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "5afb3f249fcda04b",
 "field": "correct_option",
 "old": "A",
@@ -29374,24 +28442,6 @@
 "ofp": "cac8dd7abc53638a"
 },
 {
-"fp": "6fd8f56c44bfb0fe",
-"field": "correct_option",
-"old": "C",
-"new": "B"
-},
-{
-"fp": "6fd8f56c44bfb0fe",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Product differentiation makes different grades or versions of a product to suit different groups of buyers.[/ul][b]Answer:[/b] Product differentiation"
-},
-{
-"fp": "6fd8f56c44bfb0fe",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "0e9d8e252370c8c1",
 "field": "correct_option",
 "old": "A",
@@ -29635,36 +28685,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "de1b2eff3c88979b"
-},
-{
-"fp": "f1c0535f4f034dd5",
-"field": "correct_option",
-"old": "C",
-"new": "B"
-},
-{
-"fp": "f1c0535f4f034dd5",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Liquid capital is cash or assets quickly turned into cash, so it can easily be changed into any form required.[/ul][b]Answer:[/b] Liquid capital"
-},
-{
-"fp": "f1c0535f4f034dd5",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "d7ecd6ff95aea803",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The balance sheet totals include only capital actually received from shareholders: the paid-up share capital.[br][b]Why the answer is right:[/b][ul][*]Authorised capital is shown only as a note.[/ul][b]Answer:[/b] Paid-up share capital"
-},
-{
-"fp": "d7ecd6ff95aea803",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "54b8c44ab1d2d460",
@@ -30465,24 +29485,6 @@
 "ofp": "3750105931f7a80e"
 },
 {
-"fp": "34c2e03e8cf8f411",
-"field": "correct_option",
-"old": "A",
-"new": "C"
-},
-{
-"fp": "34c2e03e8cf8f411",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Debentures are loans to the company that carry a fixed rate of interest, paid whether or not profit is made.[/ul][b]Answer:[/b] A debenture"
-},
-{
-"fp": "34c2e03e8cf8f411",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "528a570e872c11e8",
 "field": "correct_option",
 "old": "C",
@@ -31092,42 +30094,6 @@
 "ofp": "a5d1dbc4ad797643"
 },
 {
-"fp": "929d15583620ffff",
-"field": "correct_option",
-"old": "D",
-"new": "C"
-},
-{
-"fp": "929d15583620ffff",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Hire purchase lets more people buy expensive goods.[br][b]Why the answer is right:[/b][ul][*]The seller's turnover (sales) increases.[/ul][b]Answer:[/b] His turnover will increase"
-},
-{
-"fp": "929d15583620ffff",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "2aba165765b2cf08",
-"field": "correct_option",
-"old": "C",
-"new": "D"
-},
-{
-"fp": "2aba165765b2cf08",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]The Food and Drugs Department of the Federal Ministry of Health, now NAFDAC, has power to order unsafe food items withdrawn from circulation.[/ul][b]Answer:[/b] Food and Drugs Department of the Federal Ministry of Health"
-},
-{
-"fp": "2aba165765b2cf08",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "dbce814a7acc109f",
 "field": "correct_option",
 "old": "B",
@@ -31259,24 +30225,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "65ff2b14a4103d19"
-},
-{
-"fp": "8574cf76e9ef39cd",
-"field": "correct_option",
-"old": "A",
-"new": "C"
-},
-{
-"fp": "8574cf76e9ef39cd",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Frustration ends a contract when an event beyond the parties' control makes performance impossible.[br][b]Why the answer is right:[/b][ul][*]The theft of the cows is such an event.[/ul][b]Answer:[/b] Frustration"
-},
-{
-"fp": "8574cf76e9ef39cd",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "8f735e83892f699f",
@@ -31699,24 +30647,6 @@
 "ofp": "efeed3d6f68c2b43"
 },
 {
-"fp": "8bcbcaca02dff3fd",
-"field": "option_a",
-"set": true,
-"new": "training"
-},
-{
-"fp": "8bcbcaca02dff3fd",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A person can only enter an occupation if he has the skills it requires.[br][b]Why the answer is right:[/b][ul][*]Skill is a critical factor in the choice.[/ul][b]Answer:[/b] Skills"
-},
-{
-"fp": "8bcbcaca02dff3fd",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "8f9ce3fed3fc4320",
 "field": "option_d",
 "set": true,
@@ -31897,24 +30827,6 @@
 "new": "dismissed",
 "on": "2026-12-25T21:20",
 "ofp": "edbeed5e1c2d0aff"
-},
-{
-"fp": "ae4cc781bbec3208",
-"field": "correct_option",
-"old": "B",
-"new": "D"
-},
-{
-"fp": "ae4cc781bbec3208",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Direct services are personal services rendered straight to people, such as teaching, music and medicine.[br][b]Why the answer is right:[/b][ul][*]A retailer is engaged in commerce (trade), not direct service.[/ul][b]Answer:[/b] Retailer"
-},
-{
-"fp": "ae4cc781bbec3208",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "bea94af28f829c3c",
@@ -32345,54 +31257,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "c279bef695c3fe5e"
-},
-{
-"fp": "d4361f000a5c3219",
-"field": "correct_option",
-"old": "D",
-"new": "C"
-},
-{
-"fp": "d4361f000a5c3219",
-"field": "option_c",
-"set": true,
-"new": "a customer uses one cheque to pay several bills"
-},
-{
-"fp": "d4361f000a5c3219",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Under the bank giro (credit transfer) system, a customer pays many creditors with one cheque and a list of payees.[/ul][b]Answer:[/b] A customer uses one cheque to pay several bills"
-},
-{
-"fp": "d4361f000a5c3219",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "90192427ba5ab050",
-"field": "correct_option",
-"old": "B",
-"new": "D"
-},
-{
-"fp": "90192427ba5ab050",
-"field": "option_c",
-"set": true,
-"new": "A bill of lading"
-},
-{
-"fp": "90192427ba5ab050",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Ad valorem duty is charged on value.[br][b]Why the answer is right:[/b][ul][*]A consular invoice, certified by the importing country's consul, confirms the value for customs.[/ul][b]Answer:[/b] A consular invoice"
-},
-{
-"fp": "90192427ba5ab050",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "acadcf123cfd488c",
@@ -34285,30 +33149,6 @@
 "ofp": "5e7a9a8ce5290133"
 },
 {
-"fp": "9f6608b568df53db",
-"field": "correct_option",
-"old": "D",
-"new": "C"
-},
-{
-"fp": "9f6608b568df53db",
-"field": "option_d",
-"set": true,
-"new": "a redeemable bond"
-},
-{
-"fp": "9f6608b568df53db",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]An irredeemable bond pays interest forever, but its capital is never repaid.[/ul][b]Answer:[/b] An irredeemable bond"
-},
-{
-"fp": "9f6608b568df53db",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "603a78930d45d5bd",
 "field": "question_text",
 "set": true,
@@ -34547,30 +33387,6 @@
 "ofp": "c70ca26215e9d1ad"
 },
 {
-"fp": "6e01d639adb4be04",
-"field": "option_a",
-"set": true,
-"new": "buy in bulk, store and sell to retailers as desired"
-},
-{
-"fp": "6e01d639adb4be04",
-"field": "option_b",
-"set": true,
-"new": "take title to the goods, store and sell to retailers"
-},
-{
-"fp": "6e01d639adb4be04",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A merchant wholesaler buys the goods and takes ownership (title).[br][b]Why the answer is right:[/b][ul][*]He then stores them and resells to retailers.[*]Agents only bring buyers and sellers together.[/ul][b]Answer:[/b] Take title to the goods, store and sell to retailers"
-},
-{
-"fp": "6e01d639adb4be04",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "a15e756bc24121d7",
 "field": "option_b",
 "set": true,
@@ -34765,24 +33581,6 @@
 },
 {
 "fp": "becff3deae1ad510",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "6a3ae88c7d2445f3",
-"field": "correct_option",
-"old": "C",
-"new": "D"
-},
-{
-"fp": "6a3ae88c7d2445f3",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]The balance of trade is the difference between a country's visible exports and imports (goods only) in a period.[/ul][b]Answer:[/b] Balance of trade"
-},
-{
-"fp": "6a3ae88c7d2445f3",
 "field": "report",
 "new": "fixed",
 "on": "2026-12-25T21:20"
@@ -35640,42 +34438,6 @@
 "ofp": "6937ade38ff6c994"
 },
 {
-"fp": "05f1a9936ee5068d",
-"field": "correct_option",
-"old": "B",
-"new": "D"
-},
-{
-"fp": "05f1a9936ee5068d",
-"field": "option_b",
-"set": true,
-"new": "Mergers and acquisitions"
-},
-{
-"fp": "05f1a9936ee5068d",
-"field": "option_c",
-"set": true,
-"new": "Consortium and amalgamation"
-},
-{
-"fp": "05f1a9936ee5068d",
-"field": "option_d",
-"set": true,
-"new": "Trust and cartel"
-},
-{
-"fp": "05f1a9936ee5068d",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] In a cartel, member firms keep their independence and only agree on prices or output.[br][b]Why the answer is right:[/b][ul][*]In a trust they lose it under one control.[/ul][b]Answer:[/b] Trust and cartel"
-},
-{
-"fp": "05f1a9936ee5068d",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "7cfbc815ad3e573b",
 "field": "option_a",
 "set": true,
@@ -35891,30 +34653,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "c4f6053bd0e7a68b"
-},
-{
-"fp": "f0cb4257da80b0f8",
-"field": "correct_option",
-"old": "D",
-"new": "B"
-},
-{
-"fp": "f0cb4257da80b0f8",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]A trade association exists mainly to promote and boost the trade of its members.[/ul][b]Answer:[/b] Boost the trade of its members"
-},
-{
-"fp": "f0cb4257da80b0f8",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "f0cb4257da80b0f8",
-"field": "correct_option",
-"old": "B",
-"new": "C"
 },
 {
 "fp": "bc04f34c71ca12fc",
@@ -36656,18 +35394,6 @@
 "ofp": "c596aedf59a22455"
 },
 {
-"fp": "29ae74766c815172",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Partners run the business themselves.[br][b]Why the answer is right:[/b][ul][*]Its survival depends largely on their managerial ability.[/ul][b]Answer:[/b] The managerial ability of the partners"
-},
-{
-"fp": "29ae74766c815172",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "9f593d161d19cfe4",
 "field": "explanation",
 "set": true,
@@ -36764,18 +35490,6 @@
 "new": "dismissed",
 "on": "2026-12-25T21:20",
 "ofp": "8196fa5c31899749"
-},
-{
-"fp": "3f8f6206a12e3148",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Under Nigerian company law (CAMA 1990), a company needed at least two members.[br][b]Why the answer is right:[/b][ul][*]CAMA 2020 allows one member for a private company.[/ul][b]Answer:[/b] 2"
-},
-{
-"fp": "3f8f6206a12e3148",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "70f38fc8774e9874",
@@ -37989,18 +36703,6 @@
 "ofp": "60268d14bb6a19cc"
 },
 {
-"fp": "780ef5092f5051c4",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Labour supply is the number of workers multiplied by the hours they are willing to work.[/ul][b]Answer:[/b] Number of workforce multiplied by the hours they work"
-},
-{
-"fp": "780ef5092f5051c4",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "37f4351fa6713faa",
 "field": "correct_option",
 "old": "A",
@@ -38624,24 +37326,6 @@
 "ofp": "951963b071504cf8"
 },
 {
-"fp": "05e8c3dfda516ff7",
-"field": "correct_option",
-"old": "C",
-"new": "A"
-},
-{
-"fp": "05e8c3dfda516ff7",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Life insurers have long-term liabilities, so they invest in long-term instruments.[br][b]Why the answer is right:[/b][ul][*]This finances development projects.[/ul][b]Answer:[/b] Long-term financial instruments"
-},
-{
-"fp": "05e8c3dfda516ff7",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "8365573939b2b423",
 "field": "correct_option",
 "old": "C",
@@ -38908,36 +37592,6 @@
 "ofp": "8cd8abe60e5f87dc"
 },
 {
-"fp": "1340dd87d3e3b943",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Firms concentrated in one area share external economies: skilled labour, services and ancillary industries.[/ul][b]Answer:[/b] External economies of scale"
-},
-{
-"fp": "1340dd87d3e3b943",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "847e956ff38ef102",
-"field": "correct_option",
-"old": "C",
-"new": "D"
-},
-{
-"fp": "847e956ff38ef102",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Processing industries change primary products into finished or semi-finished goods.[br][b]Why the answer is right:[/b][ul][*]This adds the most value; mining only extracts.[/ul][b]Answer:[/b] Processing industry"
-},
-{
-"fp": "847e956ff38ef102",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "e543a2d1dee2f1c6",
 "field": "correct_option",
 "old": "B",
@@ -39078,24 +37732,6 @@
 "ofp": "e52d256d16e117c9"
 },
 {
-"fp": "bf810784f2273db6",
-"field": "correct_option",
-"old": "D",
-"new": "B"
-},
-{
-"fp": "bf810784f2273db6",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The WTO's main aim is freer trade.[br][b]Why the answer is right:[/b][ul][*]It provides a mechanism for negotiating tariff reductions and settling disputes.[/ul][b]Answer:[/b] Provide a mechanism for tariff reduction"
-},
-{
-"fp": "bf810784f2273db6",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "7d081b4bab0430bf",
 "field": "correct_option",
 "old": "A",
@@ -39206,30 +37842,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "2bebac355bf0766a"
-},
-{
-"fp": "7c487d4eb3057b04",
-"field": "correct_option",
-"old": "C",
-"new": "B"
-},
-{
-"fp": "7c487d4eb3057b04",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Every form of integration, from a free trade area up, removes trade barriers among members.[br][b]Why the answer is right:[/b][ul][*]The market is widened.[*]Free factor movement and a common currency exist only at higher stages.[/ul][b]Answer:[/b] The size of the market is widened"
-},
-{
-"fp": "7c487d4eb3057b04",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "7c487d4eb3057b04",
-"field": "correct_option",
-"old": "A",
-"new": "D"
 },
 {
 "fp": "8b586e7c8f7b3e52",
@@ -39656,24 +38268,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "cd6f4dc554c9fdf8"
-},
-{
-"fp": "13efcd3905950491",
-"field": "correct_option",
-"old": "B",
-"new": "C"
-},
-{
-"fp": "13efcd3905950491",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Exchange control regulates the buying and selling of foreign currency.[/ul][b]Answer:[/b] Foreign exchange"
-},
-{
-"fp": "13efcd3905950491",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "9735700c7359115e",
@@ -40589,24 +39183,6 @@
 "ofp": "7e190fc7d75d3680"
 },
 {
-"fp": "0303a031b49e2118",
-"field": "correct_option",
-"old": "B",
-"new": "C"
-},
-{
-"fp": "0303a031b49e2118",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]The mean and standard deviation use all the data and lend themselves to further statistical analysis.[/ul][b]Answer:[/b] The mean and standard deviation"
-},
-{
-"fp": "0303a031b49e2118",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "fb5f7c628bc4d524",
 "field": "correct_option",
 "old": "B",
@@ -41020,24 +39596,6 @@
 "ofp": "357fb6b02ede8676"
 },
 {
-"fp": "ba722a5e60dfa1cc",
-"field": "correct_option",
-"old": "A",
-"new": "C"
-},
-{
-"fp": "ba722a5e60dfa1cc",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] People hold money for emergencies roughly in proportion to their income.[br][b]Why the answer is right:[/b][ul][*]Precautionary demand depends mainly on income.[/ul][b]Answer:[/b] The level of income"
-},
-{
-"fp": "ba722a5e60dfa1cc",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "32a16b7a0d061605",
 "field": "correct_option",
 "old": "A",
@@ -41071,24 +39629,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "e365c017d840fbe5"
-},
-{
-"fp": "a2aa24830477b03e",
-"field": "correct_option",
-"old": "A",
-"new": "D"
-},
-{
-"fp": "a2aa24830477b03e",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The quantity theory (MV = PT, with V and T constant) says prices change in the same proportion as money supply.[br][b]Why the answer is right:[/b][ul][*]Less money gives a proportionate fall in prices.[/ul][b]Answer:[/b] A proportionate fall in price"
-},
-{
-"fp": "a2aa24830477b03e",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "c3a30e201c3edec2",
@@ -41222,24 +39762,6 @@
 "new": "dismissed",
 "on": "2026-12-25T21:20",
 "ofp": "f6bc95239ecc6925"
-},
-{
-"fp": "d5681398c006d174",
-"field": "correct_option",
-"old": "B",
-"new": "C"
-},
-{
-"fp": "d5681398c006d174",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The answer is stated in the Bible passage itself.[br][b]Why the answer is right:[/b][ul][*]Money's functions are medium of exchange, unit of account, store of value (wealth) and standard of deferred payment.[/ul][b]Answer:[/b] Store of Wealth"
-},
-{
-"fp": "d5681398c006d174",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "9d1206895ccec052",
@@ -42684,24 +41206,6 @@
 "ofp": "817aa0f5753cdd16"
 },
 {
-"fp": "dc6284953c3fc41e",
-"field": "correct_option",
-"old": "D",
-"new": "E"
-},
-{
-"fp": "dc6284953c3fc41e",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] In the long run, supply adjusts fully.[br][b]Why the answer is right:[/b][ul][*]The cost of production is the main determinant of supply and price.[*]A proportional tax takes the same fraction from everyone, shifted taxes are indirect, and a sole proprietor is not a legal entity.[/ul][b]Answer:[/b] The cost of production is the most important determining factor of supply in the long run"
-},
-{
-"fp": "dc6284953c3fc41e",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "fdae3deac8fa0c4c",
 "field": "question_text",
 "set": true,
@@ -44021,24 +42525,6 @@
 "ofp": "7c12e03423d845da"
 },
 {
-"fp": "da55606d294802ef",
-"field": "correct_option",
-"old": "B",
-"new": "A"
-},
-{
-"fp": "da55606d294802ef",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A downward-sloping demand curve means consumers buy more only at lower prices.[br][b]Why the answer is right:[/b][ul][*]Price must be lowered to sell more.[/ul][b]Answer:[/b] Price must be lowered to sell more"
-},
-{
-"fp": "da55606d294802ef",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "9997fde942aadbbd",
 "field": "correct_option",
 "old": "B",
@@ -44065,24 +42551,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "7060a65b5fe985b6"
-},
-{
-"fp": "a25561508193dba0",
-"field": "correct_option",
-"old": "B",
-"new": "D"
-},
-{
-"fp": "a25561508193dba0",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] If buyers expect prices to rise further, they buy more now even at higher prices.[br][b]Why the answer is right:[/b][ul][*]This gives an exceptional demand curve.[/ul][b]Answer:[/b] Expectation of future price increase"
-},
-{
-"fp": "a25561508193dba0",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "a62e1fff517e1cb0",
@@ -49960,18 +48428,6 @@
 "ofp": "b1a37e3d00fdb301"
 },
 {
-"fp": "1caffb7d178f0401",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] This is settled by standard English usage.[br][b]Why the answer is right:[/b][ul][*]Stressing ENTIRELY corrects 'partly'.[/ul][b]Answer:[/b] Did the researcher partly reject the misleading conclusion?"
-},
-{
-"fp": "1caffb7d178f0401",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "cf1eacd128f2e3de",
 "field": "explanation",
 "set": true,
@@ -49998,18 +48454,6 @@
 "new": "dismissed",
 "on": "2026-12-25T21:20",
 "ofp": "5827075c9adeef7e"
-},
-{
-"fp": "296b410c46c48f1c",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] This is settled by standard English usage.[br][b]Why the answer is right:[/b][ul][*]Stressing PRECISELY corrects 'vaguely'.[/ul][b]Answer:[/b] Did the witness vaguely describe the sequence of events?"
-},
-{
-"fp": "296b410c46c48f1c",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "b9b8bcc7a2b40869",
@@ -51361,48 +49805,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "b86bd101b454d2e0"
-},
-{
-"fp": "69be8693d614540e",
-"field": "correct_option",
-"old": "B",
-"new": "E"
-},
-{
-"fp": "69be8693d614540e",
-"field": "option_d",
-"set": true,
-"new": "repellent"
-},
-{
-"fp": "69be8693d614540e",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] D.D.T. is a chemical used to kill insects.[br][b]Why the answer is right:[/b][ul][*]The passage is about destroying young locusts by dusting and spraying, so D.D.T. is an insecticide.[/ul][b]Why the others are wrong:[/b][ul][*]An antiseptic kills germs on skin, a detergent cleans, and a repellent only drives insects away.[*]'Medicine' treats illness in people or animals.[/ul][b]Answer:[/b] Insecticide[br][b]Remember:[/b] Insecticide = insect killer."
-},
-{
-"fp": "69be8693d614540e",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "fbd64b303e1be531",
-"field": "correct_option",
-"old": "B",
-"new": "C"
-},
-{
-"fp": "fbd64b303e1be531",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Taxes, royalties, licences and loans all bring the government money.[br][b]Why the answer is right:[/b][ul][*]'Government is able to raise money with which it carries out its functions' is the natural phrase.[/ul][b]Why the others are wrong:[/b][ul][*]'Loans' and 'grants' are only one source each, not what all the sources together produce.[*]'Capital' suggests investment funds rather than general revenue for running the state.[/ul][b]Answer:[/b] Money[br][b]Remember:[/b] Governments raise money (revenue) to fund their functions."
-},
-{
-"fp": "fbd64b303e1be531",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "4099174259156a17",
@@ -52991,30 +51393,6 @@
 "ofp": "be665b3310befffb"
 },
 {
-"fp": "8469f4792f816779",
-"field": "correct_option",
-"old": "B",
-"new": "A"
-},
-{
-"fp": "8469f4792f816779",
-"field": "option_c",
-"set": true,
-"new": "The Nigerian and the Senegalese Teams"
-},
-{
-"fp": "8469f4792f816779",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] After a short opening on Senegal, the passage is about the Super Eagles.[br][b]Why the answer is right:[/b][ul][*]Their match, weaknesses and hopes fill most of it: 'The Eagles in World Cup 2002'.[/ul][b]Why the others are wrong:[/b][ul][*]The tournament and Africa's teams are too broad.[*]Senegal appears only as a comparison.[/ul][b]Answer:[/b] The Eagles in World Cup 2002[br][b]Remember:[/b] A title names the main subject."
-},
-{
-"fp": "8469f4792f816779",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "ba944ea48099aad6",
 "field": "explanation",
 "set": true,
@@ -53435,24 +51813,6 @@
 "ofp": "f7cc77486757325a"
 },
 {
-"fp": "6b4adf1876f84b15",
-"field": "correct_option",
-"old": "D",
-"new": "C"
-},
-{
-"fp": "6b4adf1876f84b15",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] It is a marketplace 'in which people feel a need for personal intimacy and excellent service'.[br][b]Why the answer is right:[/b][ul][*]Customers who need personal attention and some pampering make a sensitive marketplace.[/ul][b]Why the others are wrong:[/b][ul][*]'Tangible' and 'desirable' do not describe the customers' feelings, and 'rowdy' means noisy.[/ul][b]Answer:[/b] Sensitive[br][b]Remember:[/b] Sensitive = quick to react, needing care."
-},
-{
-"fp": "6b4adf1876f84b15",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "9b9c1f28afb07757",
 "field": "correct_option",
 "old": "A",
@@ -53691,12 +52051,6 @@
 "ofp": "68775acd8fe36a8d"
 },
 {
-"fp": "8469f4792f816779",
-"field": "correct_option",
-"old": "D",
-"new": "A"
-},
-{
 "fp": "d6d507714767e64b",
 "field": "correct_option",
 "old": "C",
@@ -53870,12 +52224,6 @@
 "new": "dismissed",
 "on": "2026-12-25T21:20",
 "ofp": "42e2bb66d493eaf9"
-},
-{
-"fp": "fbd64b303e1be531",
-"field": "correct_option",
-"old": "C",
-"new": "A"
 },
 {
 "fp": "bbca653d5b8ca0cd",
@@ -54193,36 +52541,6 @@
 "ofp": "bf1bd686d3606edc"
 },
 {
-"fp": "5a3026f45303d35e",
-"field": "correct_option",
-"old": "D",
-"new": "B"
-},
-{
-"fp": "5a3026f45303d35e",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Governments run quick, intensive schemes to create jobs.[br][b]Why the answer is right:[/b][ul][*]'Crash programmes' are urgent schemes to get results fast.[/ul][b]Why the others are wrong:[/b][ul][*]'Impact' and 'turnover' programmes do not fit, and 'remedial' suggests correcting past errors.[/ul][b]Answer:[/b] Crash[br][b]Remember:[/b] Crash programme = urgent, intensive scheme."
-},
-{
-"fp": "5a3026f45303d35e",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "24e609122becdcbe",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Tenant farmers rent farmland.[br][b]Why the answer is right:[/b][ul][*]They rent it from big landowners.[/ul][b]Why the others are wrong:[/b][ul][*]'Landlords' can own houses as well, house owners are wrong, and plot holders are small.[/ul][b]Answer:[/b] Landowners[br][b]Remember:[/b] Farmland is owned by landowners."
-},
-{
-"fp": "24e609122becdcbe",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "183fdd223b566a26",
 "field": "explanation",
 "set": true,
@@ -54321,12 +52639,6 @@
 "ofp": "f4156516749eabfa"
 },
 {
-"fp": "69be8693d614540e",
-"field": "correct_option",
-"old": "A",
-"new": "D"
-},
-{
 "fp": "0b1574a41b5bf636",
 "field": "explanation",
 "set": true,
@@ -54341,24 +52653,6 @@
 "ofp": "d41da76f0e4995ae"
 },
 {
-"fp": "186e9465fb3ebe9a",
-"field": "correct_option",
-"old": "C",
-"new": "B"
-},
-{
-"fp": "186e9465fb3ebe9a",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The race had to reproduce at a high ___ to survive.[br][b]Why the answer is right:[/b][ul][*]'At a high rate' is the set phrase for birth rate.[/ul][b]Why the others are wrong:[/b][ul][*]Speed and pace describe movement, and frequency does not take 'at a high'.[/ul][b]Answer:[/b] Rate[br][b]Remember:[/b] Birth rate, death rate."
-},
-{
-"fp": "186e9465fb3ebe9a",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "fa5382ac218e133e",
 "field": "explanation",
 "set": true,
@@ -54371,12 +52665,6 @@
 "new": "dismissed",
 "on": "2026-12-25T21:20",
 "ofp": "e3b2a87980371c3a"
-},
-{
-"fp": "5a3026f45303d35e",
-"field": "correct_option",
-"old": "C",
-"new": "A"
 },
 {
 "fp": "f989e4f686de2c93",
@@ -54407,30 +52695,6 @@
 "ofp": "58086748a8b07f1e"
 },
 {
-"fp": "5a3026f45303d35e",
-"field": "correct_option",
-"old": "A",
-"new": "B"
-},
-{
-"fp": "f1a5977a4ba0dfda",
-"field": "correct_option",
-"old": "D",
-"new": "B"
-},
-{
-"fp": "f1a5977a4ba0dfda",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] After take-off the plane disappears from view.[br][b]Why the answer is right:[/b][ul][*]We were lost in the clouds.[/ul][b]Why the others are wrong:[/b][ul][*]Atmosphere, skies and heavens do not hide the plane from view.[/ul][b]Answer:[/b] Clouds[br][b]Remember:[/b] Planes are lost in the clouds."
-},
-{
-"fp": "f1a5977a4ba0dfda",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "da10cebcc0d0a7ed",
 "field": "correct_option",
 "old": "B",
@@ -54450,12 +52714,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "719c42cdf389945d"
-},
-{
-"fp": "24e609122becdcbe",
-"field": "correct_option",
-"old": "A",
-"new": "B"
 },
 {
 "fp": "9c1c367299221d4d",
@@ -54493,48 +52751,6 @@
 "ofp": "fd293fde3dfd16fb"
 },
 {
-"fp": "dc5f2fa38fa19226",
-"field": "correct_option",
-"old": "D",
-"new": "A"
-},
-{
-"fp": "dc5f2fa38fa19226",
-"field": "option_c",
-"set": true,
-"new": "balloon"
-},
-{
-"fp": "dc5f2fa38fa19226",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The drill goes down until it reaches oil or gas.[br][b]Why the answer is right:[/b][ul][*]Gas is found in a pocket in the rock.[/ul][b]Why the others are wrong:[/b][ul][*]Marsh and balloon do not fit, and a stratum is a layer of rock.[/ul][b]Answer:[/b] Pocket[br][b]Remember:[/b] A pocket of gas."
-},
-{
-"fp": "dc5f2fa38fa19226",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "0d391d5710e4b2bc",
-"field": "correct_option",
-"old": "D",
-"new": "A"
-},
-{
-"fp": "0d391d5710e4b2bc",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Some think only humans communicate.[br][b]Why the answer is right:[/b][ul][*]Something belonging to one group alone is their preserve.[/ul][b]Why the others are wrong:[/b][ul][*]'Belonging', 'property' and 'policy' do not fit 'the ___ of only humans'.[/ul][b]Answer:[/b] Preserve[br][b]Remember:[/b] Preserve = an area reserved for one group."
-},
-{
-"fp": "0d391d5710e4b2bc",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "d547c62069cd9497",
 "field": "correct_option",
 "old": "B",
@@ -54554,12 +52770,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "6ca2dad662f3b0af"
-},
-{
-"fp": "0d391d5710e4b2bc",
-"field": "correct_option",
-"old": "C",
-"new": "D"
 },
 {
 "fp": "826efc61c32659ef",
@@ -56018,18 +54228,6 @@
 "ofp": "b176e755e8a78819"
 },
 {
-"fp": "c4d61f454aa14776",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A paradox seems to contradict itself but holds a truth.[br][b]Why the answer is right:[/b][ul][*]A world in a grain of sand and eternity in an hour seem impossible: the vast held in the tiny.[*]The impossibility carries Blake's point about seeing the infinite in small things.[/ul][b]Why the others are wrong:[/b][ul][*]There is no direct comparison of unlike things.[*]The 'impossibility' is the point, not exaggeration.[*]No 'like' or 'as' is used.[/ul][b]Answer:[/b] Paradox"
-},
-{
-"fp": "c4d61f454aa14776",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "67f8ad9ae7d2ff2d",
 "field": "explanation",
 "set": true,
@@ -56301,18 +54499,6 @@
 "new": "dismissed",
 "on": "2026-12-25T21:20",
 "ofp": "8105305f4096f7b6"
-},
-{
-"fp": "4cdc2f5c2e0743d7",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Amplification builds up an idea by adding more and more.[br][b]Why the answer is right:[/b][ul][*]The 'heart' phrases pile up: flower of my heart, address of your heart, post of your heart, eye of your heart, within your heart.[*]Each adds to the last and the idea grows stronger: progressive amplification.[/ul][b]Why the others are wrong:[/b][ul][*]Rhetorical emphasis is too vague.[*]The word repeats, but each repeat adds a new idea, which is amplification.[*]There is no contrast.[/ul][b]Answer:[/b] Progressive amplification"
-},
-{
-"fp": "4cdc2f5c2e0743d7",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "e797850a4104c6d8",
@@ -61432,18 +59618,6 @@
 "ofp": "9a10cafa846ce5fd"
 },
 {
-"fp": "754261669f332c92",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] How does the speaker's choice end?[br][b]Why the answer is right:[/b][ul][*]In doubt at the crossroads, the speaker sees love in the other's face.[*]That love shows the road to take: the love is returned. The theme is requited love.[/ul][b]Why the others are wrong:[/b][ul][*]The doubt is ended.[*]They go together.[*]The love is answered, not rejected.[/ul][b]Answer:[/b] Requited love"
-},
-{
-"fp": "754261669f332c92",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "9681eb18dff22502",
 "field": "explanation",
 "set": true,
@@ -61505,36 +59679,6 @@
 "new": "dismissed",
 "on": "2026-12-25T21:20",
 "ofp": "7b4a85959bf07709"
-},
-{
-"fp": "22b26a846f308a7d",
-"field": "correct_option",
-"old": "D",
-"new": "C"
-},
-{
-"fp": "22b26a846f308a7d",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] What is the writer trying to do?[br][b]Why the answer is right:[/b][ul][*]The writer argues that whaling is cruel and, more importantly, 'quite unnecessary'.[*]There are substitutes, and the products are 'insignificant'. The passage is argumentative.[/ul][b]Why the others are wrong:[/b][ul][*]The description serves the argument.[*]It does not tell a story.[*]It does not just explain; it takes a side.[/ul][b]Answer:[/b] Argumentative"
-},
-{
-"fp": "22b26a846f308a7d",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
-},
-{
-"fp": "57719230b8d58270",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Who is 'the patient Judge'?[br][b]Why the answer is right:[/b][ul][*]'Tomorrow and tomorrow' and 'time smiles and laughs' show that the judge is time.[*]Time exposes the follies of men and nations in the end.[/ul][b]Why the others are wrong:[/b][ul][*]Judgement is what time does; the poem is about time.[*]Fate is only consulted.[*]Life is not the subject.[/ul][b]Answer:[/b] Time"
-},
-{
-"fp": "57719230b8d58270",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "cb6d62b2cfef7304",
@@ -61614,18 +59758,6 @@
 "ofp": "8a2770a37c2cf8f2"
 },
 {
-"fp": "db38a19d0b5ad9cb",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] An ode addresses and praises its subject.[br][b]Why the answer is right:[/b][ul][*]The poem calls out to Sleep ('Sleep, O sleep') and praises its powers and blessings: an ode.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a long heroic story.[*]It is lyrical, but its form is an ode to sleep.[*]It tells no story.[/ul][b]Answer:[/b] An ode"
-},
-{
-"fp": "db38a19d0b5ad9cb",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "b46f3a934e305adc",
 "field": "question_text",
 "set": true,
@@ -61694,12 +59826,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "088f28391fde8804"
-},
-{
-"fp": "22b26a846f308a7d",
-"field": "correct_option",
-"old": "C",
-"new": "A"
 },
 {
 "fp": "a981fba1da39df86",
@@ -61926,18 +60052,6 @@
 "ofp": "82d50655f5703538"
 },
 {
-"fp": "9bf668ecab5204e3",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] How is Sasu shown?[br][b]Why the answer is right:[/b][ul][*]Sasu wisely leads the angry crowd away from the palace, keeping the chief's trust and avoiding bloodshed.[*]The writer shows him favourably: approval.[/ul][b]Why the others are wrong:[/b][ul][*]The turn surprises the guards, not the writer.[*]There is no anger.[*]There is no disdain.[/ul][b]Answer:[/b] Approval"
-},
-{
-"fp": "9bf668ecab5204e3",
-"field": "report",
-"new": "dismissed",
-"on": "2026-12-25T21:20"
-},
-{
 "fp": "dbb60568bb3217fc",
 "field": "correct_option",
 "old": "A",
@@ -61957,24 +60071,6 @@
 "new": "fixed",
 "on": "2026-12-25T21:20",
 "ofp": "58b6f8458af020a1"
-},
-{
-"fp": "c3b256537152facf",
-"field": "correct_option",
-"old": "A",
-"new": "D"
-},
-{
-"fp": "c3b256537152facf",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Recall Act 5, Scene 1.[br][b]Why the answer is right:[/b][ul][*]Lysander mocks Quince's prologue: 'He hath rid his prologue like a rough colt'.[*]Hippolyta speaks next: 'Indeed he hath played on his prologue like a child on a recorder'.[/ul][b]Why the others are wrong:[/b][ul][*]Lysander is the speaker.[*]Demetrius speaks elsewhere in the scene.[*]Titania is not on stage.[/ul][b]Answer:[/b] Hippolyta"
-},
-{
-"fp": "c3b256537152facf",
-"field": "report",
-"new": "fixed",
-"on": "2026-12-25T21:20"
 },
 {
 "fp": "8c4bab850243e7d7",
@@ -71924,12 +70020,6 @@
 "ofp": "3339050635de160a"
 },
 {
-"fp": "9bc80bc16a616fec",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The advantages are described as strong and beyond doubt.[br][b]Why the answer is right:[/b][ul][*]'Irrefutable' (impossible to disprove) goes with 'strong ... as economists assert'.[/ul][b]Why the others are wrong:[/b][ul][*]Detestable and honourable are value words; invincible is used of people or forces; plausible is weaker than strong.[/ul][b]Answer:[/b] Irrefutable"
-},
-{
 "fp": "b6244aa6a46801bc",
 "field": "explanation",
 "set": true,
@@ -71965,12 +70055,6 @@
 "ofp": "323c07c07edbbaff"
 },
 {
-"fp": "b980ccb3f10e7a71",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] What does the brain control along with emotions and body functions?[br][b]Why the answer is right:[/b][ul][*]The brain controls the nerves.[/ul][b]Why the others are wrong:[/b][ul][*]Cells, corpuscles and intestines are not controlled in this sense.[/ul][b]Answer:[/b] Nerves"
-},
-{
 "fp": "ae52a5b10bc8401d",
 "field": "explanation",
 "set": true,
@@ -71990,12 +70074,6 @@
 "set": true,
 "new": "[b]Key idea:[/b] Who writes about a boxer's previous fights in a newspaper?[br][b]Why the answer is right:[/b][ul][*]The sports correspondent wrote the report.[/ul][b]Why the others are wrong:[/b][ul][*]Writer is too general; the editor and publisher do not write the report.[/ul][b]Answer:[/b] Correspondent",
 "ofp": "055d86569984c68f"
-},
-{
-"fp": "8e7466a5267daadb",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Writers forecast the result of a coming fight.[br][b]Why the answer is right:[/b][ul][*]The correspondent predicted an easy victory.[/ul][b]Why the others are wrong:[/b][ul][*]Prophesied is too religious; imagined and expressed do not mean forecast.[/ul][b]Answer:[/b] Predicted"
 },
 {
 "fp": "d7c9b22e81cd29be",
@@ -92938,18 +91016,6 @@
 "ofp": "e0f163685e1f03e4"
 },
 {
-"fp": "d08c3f8ec710c75f",
-"field": "option_b",
-"set": true,
-"new": "total cost exceeds total revenue"
-},
-{
-"fp": "d08c3f8ec710c75f",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Profit is revenue over cost.[br][b]Why the answer is right:[/b][ul][*]Revenue exceeds cost.[/ul][b]Why the others are wrong:[/b][ul][*]Equal means break-even.[/ul][b]Answer:[/b] Total revenue exceed total cost"
-},
-{
 "fp": "098dda5fb53fb327",
 "field": "explanation",
 "set": true,
@@ -94943,12 +93009,6 @@
 "set": true,
 "new": "[b]Key idea:[/b] A long-term loan is a long-term liability.[br][b]Why the answer is right:[/b][ul][*]Long-term loan.[/ul][b]Why the others are wrong:[/b][ul][*]Salaries and interest are short-term.[/ul][b]Answer:[/b] A long-term loan",
 "ofp": "7839e2b9ae741ce3"
-},
-{
-"fp": "d08c3f8ec710c75f",
-"field": "option_a",
-"set": true,
-"new": "total revenue equals total cost"
 },
 {
 "fp": "c36d8ed88e28aa3f",
@@ -99253,12 +97313,6 @@
 "ofp": "1c2e6729dbbffef9"
 },
 {
-"fp": "324687fbaee16439",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Rust is a fungal disease.[br][b]Why the answer is right:[/b][ul][*]Fungus.[/ul][b]Why the others are wrong:[/b][ul][*]Viruses cause streak.[/ul][b]Answer:[/b] Fungus"
-},
-{
 "fp": "69d774f5b1ceae1e",
 "field": "question_text",
 "set": true,
@@ -99294,24 +97348,6 @@
 "ofp": "e42553297cab9b09"
 },
 {
-"fp": "c26914db14faf4b4",
-"field": "option_a",
-"set": true,
-"new": "N'dama and Muturu"
-},
-{
-"fp": "c26914db14faf4b4",
-"field": "option_d",
-"set": true,
-"new": "Wadara and Sokoto Gudali"
-},
-{
-"fp": "c26914db14faf4b4",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] N'dama and Muturu are trypanotolerant.[br][b]Why the answer is right:[/b][ul][*]N'dama and Muturu.[/ul][b]Why the others are wrong:[/b][ul][*]White Fulani and Bororo are not.[/ul][b]Answer:[/b] N'dama and Muturu"
-},
-{
 "fp": "e5cb1e767b880abe",
 "field": "explanation",
 "set": true,
@@ -99338,18 +97374,6 @@
 "set": true,
 "new": "[b]Key idea:[/b] Good layers have short, strong beaks.[br][b]Why the answer is right:[/b][ul][*]Long, curved beak.[/ul][b]Why the others are wrong:[/b][ul][*]Red comb, bright eyes and wide pelvis show laying.[/ul][b]Answer:[/b] Long and curved beak",
 "ofp": "7dda7e69c74527d1"
-},
-{
-"fp": "2fbd7ee62ee1c86e",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Calves get colostrum by suckling.[br][b]Why the answer is right:[/b][ul][*]Suckle the dam.[/ul][b]Why the others are wrong:[/b][ul][*]Powdered milk lacks antibodies.[/ul][b]Answer:[/b] Allowing it to suckle the dam"
-},
-{
-"fp": "2fbd7ee62ee1c86e",
-"field": "option_b",
-"set": true,
-"new": "giving it powdered milk"
 },
 {
 "fp": "0ee8ef247162a0a2",
@@ -99385,30 +97409,6 @@
 "set": true,
 "new": "[b]Key idea:[/b] Dung falls through slats.[br][b]Why the answer is right:[/b][ul][*]I and II.[/ul][b]Why the others are wrong:[/b][ul][*]Slats do not hamper movement.[/ul][b]Answer:[/b] I and II only",
 "ofp": "335eba1b0979dba5"
-},
-{
-"fp": "8e5e8e449dc16ebe",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Over 18% fibre is roughage.[br][b]Why the answer is right:[/b][ul][*]Roughages.[/ul][b]Why the others are wrong:[/b][ul][*]Concentrates are low in fibre.[/ul][b]Answer:[/b] Roughages"
-},
-{
-"fp": "8e5e8e449dc16ebe",
-"field": "option_c",
-"set": true,
-"new": "additives"
-},
-{
-"fp": "137a509e1f337d2f",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Cut-and-carry spares pasture.[br][b]Why the answer is right:[/b][ul][*]No trampling or overgrazing.[/ul][b]Why the others are wrong:[/b][ul][*]Labour is a drawback.[/ul][b]Answer:[/b] Prevents depletion of pasture"
-},
-{
-"fp": "137a509e1f337d2f",
-"field": "option_c",
-"set": true,
-"new": "increases the cost of pasture management"
 },
 {
 "fp": "589262bfc9e93935",
@@ -99465,24 +97465,6 @@
 "set": true,
 "new": "[b]Key idea:[/b] Commercial banks lend long term.[br][b]Why the answer is right:[/b][ul][*]Commercial banks.[/ul][b]Why the others are wrong:[/b][ul][*]Moneylenders lend short term.[/ul][b]Answer:[/b] Commercial bank",
 "ofp": "fafa6057e8b1221b"
-},
-{
-"fp": "e75d9c9876e2485e",
-"field": "correct_option",
-"old": "C",
-"new": "B"
-},
-{
-"fp": "e75d9c9876e2485e",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Research gives conservation methods.[br][b]Why the answer is right:[/b][ul][*]Environmental degradation.[/ul][b]Why the others are wrong:[/b][ul][*]Climate cannot be controlled; extension is a delivery service.[/ul][b]Answer:[/b] Environmental degradation"
-},
-{
-"fp": "e75d9c9876e2485e",
-"field": "correct_option",
-"old": "D",
-"new": "C"
 },
 {
 "fp": "30ec8a3078f22c23",
@@ -101200,30 +99182,6 @@
 "ofp": "d202a409c7b30cee"
 },
 {
-"fp": "dbc03b4a3e21704d",
-"field": "correct_option",
-"old": "D",
-"new": "A"
-},
-{
-"fp": "dbc03b4a3e21704d",
-"field": "option_d",
-"set": true,
-"new": "ensure that rules on production quotas are strictly followed"
-},
-{
-"fp": "dbc03b4a3e21704d",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] OPEC unites members to secure a fair oil price.[br][b]Why the answer is right:[/b][ul][*]United front on price.[/ul][b]Why the others are wrong:[/b][ul][*]Quotas are a tool, not the goal.[/ul][b]Answer:[/b] Present a united front for the purpose of raising the price of crude oil"
-},
-{
-"fp": "dbc03b4a3e21704d",
-"field": "option_a",
-"set": true,
-"new": "present a united front for the purpose of raising the price of crude oil"
-},
-{
 "fp": "5ec1159980e3d245",
 "field": "question_text",
 "set": true,
@@ -101264,18 +99222,6 @@
 "set": true,
 "new": "[b]Key idea:[/b] Monetization came with NEEDS reforms.[br][b]Why the answer is right:[/b][ul][*]NEEDS.[/ul][b]Why the others are wrong:[/b][ul][*]SAP was 1986.[/ul][b]Answer:[/b] NEEDS",
 "ofp": "1608a117199ec6d1"
-},
-{
-"fp": "bc7bcf02ec351f69",
-"field": "option_d",
-"set": true,
-"new": "other things remain equal"
-},
-{
-"fp": "bc7bcf02ec351f69",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Ceteris paribus means other things equal.[br][b]Why the answer is right:[/b][ul][*]Other things equal.[/ul][b]Why the others are wrong:[/b][ul][*]It is not about scarcity.[/ul][b]Answer:[/b] Other things remain equal"
 },
 {
 "fp": "b0c7f78076e230f6",
@@ -107123,24 +105069,6 @@
 "set": true,
 "new": "[b]Key idea:[/b] Iceland lives mainly by fishing.[br][b]Why the answer is right:[/b][ul][*]Iceland.[/ul][b]Why the others are wrong:[/b][ul][*]Libya and Kuwait rely on oil.[/ul][b]Answer:[/b] Iceland",
 "ofp": "09c08f1233fda08f"
-},
-{
-"fp": "6631c001a7891fb7",
-"field": "option_a",
-"set": true,
-"new": "Farming, transportation, fishing and manufacturing"
-},
-{
-"fp": "6631c001a7891fb7",
-"field": "option_b",
-"set": true,
-"new": "Lumbering, banking, transportation and farming"
-},
-{
-"fp": "6631c001a7891fb7",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Primary work takes from nature.[br][b]Why the answer is right:[/b][ul][*]Fishing, lumbering, farming and mining.[/ul][b]Why the others are wrong:[/b][ul][*]Transport, banking and trade are services.[/ul][b]Answer:[/b] Fishing, lumbering,farming and mining"
 },
 {
 "fp": "c80149f94cec75e6",
@@ -125518,18 +123446,6 @@
 "ofp": "03800d1cb92d7b90"
 },
 {
-"fp": "be367a1a2e0ea7b3",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Coal is organic.[br][b]Why the answer is right:[/b][ul][*]Coal.[/ul][b]Why the others are wrong:[/b][ul][*]Gypsum is chemical.[/ul][b]Answer:[/b] Coal"
-},
-{
-"fp": "2d0c209fbd6c55de",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Regime is seasonal flow change.[br][b]Why the answer is right:[/b][ul][*]Seasonal variation in volume.[/ul][b]Why the others are wrong:[/b][ul][*]Load is separate.[/ul][b]Answer:[/b] Seasonal variation in the volume of water in a river"
-},
-{
 "fp": "8a1f8ab600a415b1",
 "field": "option_d",
 "set": true,
@@ -126771,12 +124687,6 @@
 "ofp": "5f9d204a4afd80f4"
 },
 {
-"fp": "660e8874f507025b",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Rye is a temperate grain.[br][b]Why the answer is right:[/b][ul][*]Rye.[/ul][b]Why the others are wrong:[/b][ul][*]Cocoa, oil palm and rubber are estate crops.[/ul][b]Answer:[/b] Rye"
-},
-{
 "fp": "b6eda59aeea2fa46",
 "field": "question_text",
 "set": true,
@@ -127169,24 +125079,6 @@
 "ofp": "85916a6cfb1b86ec"
 },
 {
-"fp": "6f9225050ae1989d",
-"field": "option_a",
-"set": true,
-"new": "fissure"
-},
-{
-"fp": "6f9225050ae1989d",
-"field": "option_b",
-"set": true,
-"new": "vulcanicity"
-},
-{
-"fp": "6f9225050ae1989d",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Faulting makes block mountains.[br][b]Why the answer is right:[/b][ul][*]Faulting.[/ul][b]Why the others are wrong:[/b][ul][*]Vulcanicity makes cones.[/ul][b]Answer:[/b] Faulting"
-},
-{
 "fp": "39614270120d976b",
 "field": "question_text",
 "set": true,
@@ -127248,12 +125140,6 @@
 "set": true,
 "new": "[b]Key idea:[/b] Even slopes have evenly spaced contours.[br][b]Why the answer is right:[/b][ul][*]Equally spaced.[/ul][b]Why the others are wrong:[/b][ul][*]Close contours mean steep.[/ul][b]Answer:[/b] Evenly spaced",
 "ofp": "3b3de4447ac1681c"
-},
-{
-"fp": "c24eb2f874e27829",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] The earth rotates on its axis and revolves round the sun.[br][b]Why the answer is right:[/b][ul][*]Rotation on the axis; revolution round the sun.[/ul][b]Why the others are wrong:[/b][ul][*]Rotation gives day and night, not seasons.[/ul][b]Answer:[/b] The earth rotates on its axis while it revolves around the sun in an elliptical orbit"
 },
 {
 "fp": "9567140062e9db44",
@@ -128607,12 +126493,6 @@
 "ofp": "98831c243e1d555c"
 },
 {
-"fp": "f938d83169438b97",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Rivers serve as routes.[br][b]Why the answer is right:[/b][ul][*]Transportation.[/ul][b]Why the others are wrong:[/b][ul][*]Security isn't linear.[/ul][b]Answer:[/b] Transportation"
-},
-{
 "fp": "89137eebbb57b012",
 "field": "explanation",
 "set": true,
@@ -128865,41 +126745,11 @@
 "ofp": "895fde7192342891"
 },
 {
-"fp": "cf545ae1b2e53a43",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Cities get traffic jams.[br][b]Why the answer is right:[/b][ul][*]Traffic congestion.[/ul][b]Why the others are wrong:[/b][ul][*]Health care isn't a problem.[/ul][b]Answer:[/b] Traffic congestion"
-},
-{
-"fp": "bc3589edfeaa2363",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Northings count south to north.[br][b]Why the answer is right:[/b][ul][*]South to North.[/ul][b]Why the others are wrong:[/b][ul][*]Eastings count west to east.[/ul][b]Answer:[/b] South to North"
-},
-{
-"fp": "72b3bd91f2779994",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Roads go door to door.[br][b]Why the answer is right:[/b][ul][*]Door-to-door service.[/ul][b]Why the others are wrong:[/b][ul][*]Fixed routes are rail.[/ul][b]Answer:[/b] Provides door-to-door services"
-},
-{
-"fp": "9354e9fc324f5a93",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] High births grow population.[br][b]Why the answer is right:[/b][ul][*]High birth rate.[/ul][b]Why the others are wrong:[/b][ul][*]Emigration reduces it.[/ul][b]Answer:[/b] High birth rate"
-},
-{
 "fp": "b39030bae9a41137",
 "field": "explanation",
 "set": true,
 "new": "[b]Key idea:[/b] Six figures locate features.[br][b]Why the answer is right:[/b][ul][*]Locate features accurately.[/ul][b]Why the others are wrong:[/b][ul][*]Bearings give direction.[/ul][b]Answer:[/b] Locate features accurately",
 "ofp": "0c35bbc17649683a"
-},
-{
-"fp": "02c81e854b90bd7a",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Hydro schemes power Africa.[br][b]Why the answer is right:[/b][ul][*]Kainji Dam.[/ul][b]Why the others are wrong:[/b][ul][*]Zuma Rock is a landmark.[/ul][b]Answer:[/b] Kainji Dam"
 },
 {
 "fp": "3f070fcbb2fc0b0d",
@@ -128914,18 +126764,6 @@
 "set": true,
 "new": "[b]Key idea:[/b] Rainforest is dense evergreen.[br][b]Why the answer is right:[/b][ul][*]Dense evergreen trees.[/ul][b]Why the others are wrong:[/b][ul][*]Thorny shrubs are dry-land.[/ul][b]Answer:[/b] Dense evergreen trees",
 "ofp": "653e099f4adeae79"
-},
-{
-"fp": "39af78d6113f11ca",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Afforestation conserves.[br][b]Why the answer is right:[/b][ul][*]Conservation.[/ul][b]Why the others are wrong:[/b][ul][*]It doesn't cause erosion.[/ul][b]Answer:[/b] Conservation of the environment"
-},
-{
-"fp": "c63ea96f18262845",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Oil runs out.[br][b]Why the answer is right:[/b][ul][*]Crude oil.[/ul][b]Why the others are wrong:[/b][ul][*]Wind renews.[/ul][b]Answer:[/b] Crude oil"
 },
 {
 "fp": "dd04d22061bf6d8c",
@@ -131028,12 +128866,6 @@
 "ofp": "52a838e9a252b65c"
 },
 {
-"fp": "e4e6fe09fe4dd368",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Settlements aren't usually classed by age.[br][b]Why the answer is right:[/b][ul][*]Age.[/ul][b]Why the others are wrong:[/b][ul][*]Function is common.[/ul][b]Answer:[/b] Age"
-},
-{
 "fp": "421e4b442b23d56a",
 "field": "question_text",
 "set": true,
@@ -132224,18 +130056,6 @@
 "ofp": "a683ba84a2c2446b"
 },
 {
-"fp": "e4e6fe09fe4dd368",
-"field": "correct_option",
-"old": "C",
-"new": "E"
-},
-{
-"fp": "e4e6fe09fe4dd368",
-"field": "option_b",
-"set": true,
-"new": "number of people per settlement"
-},
-{
 "fp": "88ceaf3a2e3643a1",
 "field": "question_text",
 "set": true,
@@ -133186,12 +131006,6 @@
 "set": true,
 "new": "[b]Key idea:[/b] European slavers raided the coast.[br][b]Why the answer is right:[/b][ul][*]European slave trade.[/ul][b]Why the others are wrong:[/b][ul][*]Pests matter.[/ul][b]Answer:[/b] The European slave trade in the south",
 "ofp": "f8de4afb8da42b89"
-},
-{
-"fp": "dbbde5cb0099617f",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] East African savannahs are famous for wildlife.[br][b]Why the answer is right:[/b][ul][*]Wildlife.[/ul][b]Why the others are wrong:[/b][ul][*]Industry is small.[/ul][b]Answer:[/b] Wild life"
 },
 {
 "fp": "ec13f4aceed55686",
@@ -135735,12 +133549,6 @@
 "ofp": "7ab6bfced61cb9f0"
 },
 {
-"fp": "34eb150af387f69e",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Grit is sedimentary.[br][b]Why the answer is right:[/b][ul][*]Grit.[/ul][b]Why the others are wrong:[/b][ul][*]Schist is metamorphic.[/ul][b]Answer:[/b] Grit"
-},
-{
 "fp": "8a15847138372515",
 "field": "explanation",
 "set": true,
@@ -138280,18 +136088,6 @@
 "set": true,
 "new": "[b]Key idea:[/b] Savannah trees root deep.[br][b]Why the answer is right:[/b][ul][*]Shallow roots.[/ul][b]Why the others are wrong:[/b][ul][*]Thick bark resists fire.[/ul][b]Answer:[/b] Shallow roots",
 "ofp": "e6eec05dfb8c0259"
-},
-{
-"fp": "6a4ba93784c7b044",
-"field": "option_c",
-"set": true,
-"new": "high quality of industrial labour"
-},
-{
-"fp": "6a4ba93784c7b044",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] Factories lack local inputs.[br][b]Why the answer is right:[/b][ul][*]Inadequate raw materials.[/ul][b]Why the others are wrong:[/b][ul][*]Demand isn't a problem.[/ul][b]Answer:[/b] Inadequate raw materials"
 },
 {
 "fp": "254088515108edb8",
@@ -142749,18 +140545,6 @@
 "set": true,
 "new": "[b]Key idea:[/b] Longitude 20°E nearly halves Africa.[br][b]Why the answer is right:[/b][ul][*]20°E.[/ul][b]Why the others are wrong:[/b][ul][*]40°E is the east coast.[/ul][b]Answer:[/b] 20°E",
 "ofp": "1fba63aed57993e1"
-},
-{
-"fp": "4eb5649c54b6d083",
-"field": "option_b",
-"set": true,
-"new": "rainfall and rain gauge"
-},
-{
-"fp": "4eb5649c54b6d083",
-"field": "explanation",
-"set": true,
-"new": "[b]Key idea:[/b] A barometer measures pressure, not humidity.[br][b]Why the answer is right:[/b][ul][*]Humidity – barometer.[/ul][b]Why the others are wrong:[/b][ul][*]Sundials show sunshine.[/ul][b]Answer:[/b] Humidity and barometer"
 },
 {
 "fp": "1e05624c01ae5a0d",
