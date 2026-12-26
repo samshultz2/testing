@@ -101,8 +101,9 @@ def _same_question(a, b):
     return a == b or SequenceMatcher(None, a, b).ratio() >= 0.6
 
 
-def restore(old, write=False, log=print, touched_only=True):
+def restore(old, write=False, log=print, touched_only=True, only=None):
     """Give the damaged copies their backed-up values. ``old``: {id: {field: value}}.
+    ``only``: a set of wording fingerprints to limit the walk to.
     Returns {subject name: copies changed}."""
     from models import db, Subject, MockJAMBQuestion as Q
     from scripts import export_repeated_questions as rp
@@ -114,7 +115,9 @@ def restore(old, write=False, log=print, touched_only=True):
     names = {s.id: s.name for s in Subject.query.all()}
     done, rekey = Counter(), []
     plan, same, other = [], 0, 0
-    for group in rp.groups(touched_only):
+    for group in rp.groups(touched_only and only is None):
+        if only is not None and group and fq.fingerprint(group[0].question_text) not in only:
+            continue
         for q in group:
             if fq.row_option_print(rp._opts(q)) in meant.get(fq.fingerprint(q.question_text), ()):
                 continue                    # the copy the fixes were written for
@@ -164,9 +167,9 @@ def main(argv=None):
     ap.add_argument('--subdomain', help='The school (default: the first active one).')
     ap.add_argument('--apply', action='store_true', help='Make the changes (default: only show them).')
     ap.add_argument('--quiet', action='store_true', help='Print totals only.')
-    ap.add_argument('--all', action='store_true',
-                    help='Every repeated wording, not only those the fix file names (reaches copies '
-                         'whose bad fixes were later taken out of the file).')
+    ap.add_argument('--dropped', action='store_true',
+                    help='The wordings listed in data/repeated_restore.json: those whose bad fixes were '
+                         'later taken out of the fix file, so the first restore never reached them.')
     args = ap.parse_args(argv)
     from utils import tenancy, tenant_admin      # loads the settings (and the backup key) first
     tenancy.init_control_plane()
@@ -184,8 +187,13 @@ def main(argv=None):
         return 1
     app = tenant_admin.tenant_app(targets[0].database_url)
     with app.app_context():
-        done = restore(old, write=args.apply, log=(lambda *_: None) if args.quiet else print,
-                       touched_only=not args.all)
+        only = None
+        if args.dropped:
+            import json, os
+            with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                   'data', 'repeated_restore.json')) as f:
+                only = set(json.load(f))
+        done = restore(old, write=args.apply, log=(lambda *_: None) if args.quiet else print, only=only)
     if done is None:
         return 1
     print('%d questions in the backup; %d cop%s %s: %s' % (

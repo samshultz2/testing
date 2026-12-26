@@ -357,6 +357,7 @@ def test_restore_repeated_copies_from_backup(app):
                       'explanation_source': None, 'text': text}}
         wrong = {b.id: dict(old[b.id], text='Which gas turns limewater milky?')}
         assert rb.restore(wrong, write=True, log=lambda *_: None, touched_only=False) is None    # another school's backup
+        assert sum(rb.restore(old, write=True, log=lambda *_: None, only={'0000000000000000'}).values()) == 0  # other wordings only
         assert sum(rb.restore(old, write=True, log=lambda *_: None, touched_only=False).values()) == 1
         b = db.session.get(MockJAMBQuestion, b.id)
         assert (b.option_a, b.correct_option, b.explanation, b.question_text) == ('Nuclear war', 'B', None, text)
