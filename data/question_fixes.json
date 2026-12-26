@@ -106066,5 +106066,3439 @@
 "fp": "761038cdd3ba7245",
 "field": "picture",
 "new": "needed"
+},
+{
+"fp": "54d35f2709e20bfc",
+"field": "question_text",
+"set": true,
+"new": "If the time at the Greenwich Meridian is 11.00 a.m., what is the local time at a place on longitude 75°W?"
+},
+{
+"fp": "54d35f2709e20bfc",
+"field": "option_a",
+"set": true,
+"new": "6.00 p.m."
+},
+{
+"fp": "54d35f2709e20bfc",
+"field": "option_b",
+"set": true,
+"new": "5.00 p.m."
+},
+{
+"fp": "54d35f2709e20bfc",
+"field": "option_c",
+"set": true,
+"new": "6.30 a.m."
+},
+{
+"fp": "54d35f2709e20bfc",
+"field": "option_d",
+"set": true,
+"new": "6.00 a.m."
+},
+{
+"fp": "54d35f2709e20bfc",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Longitude and time):[/b] \\(\\text{Time difference} = \\frac{\\text{longitude difference}}{15^\\circ} \\text{ hours}\\)[br][b]Given:[/b][ul][*]\\(\\text{GMT} = 11.00\\text{ a.m.}\\)[*]\\(\\text{place} = 75^\\circ\\text{W}\\)[/ul][b]Find:[/b] \\(the local time\\)[br][b]Solution:[/b][br]Time difference:[br]\\(\\frac{75}{15} = 5\\text{ hours}\\)[br]West is behind, so subtract:[br]\\(11:00 - 5 = 06:00 = 6.00\\text{ a.m.}\\)[br][b]Answer:[/b] 6.00 a.m.[br][b]Watch out:[/b] West is behind Greenwich, so subtract."
+},
+{
+"fp": "00daf65b7aadf6e1",
+"field": "question_text",
+"set": true,
+"new": "If the standard time of a country is GMT + 1 hour, the local time of which longitude has it adopted?"
+},
+{
+"fp": "00daf65b7aadf6e1",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Standard time):[/b] \\(\\text{Longitude} = \\text{hours} \\times 15^\\circ\\)[br][b]Given:[/b][ul][*]\\(\\text{offset} = +1\\text{ h}\\)[/ul][b]Find:[/b] \\(the longitude\\)[br][b]Solution:[/b][br]One hour of time is 15° of longitude:[br]\\(1 \\times 15^\\circ = 15^\\circ\\)[br]Ahead of GMT means east:[br]\\(15^\\circ\\text{E}\\)[br][b]Answer:[/b] 15°E[br][b]Watch out:[/b] Plus means east, minus means west."
+},
+{
+"fp": "bacca3f6fb19a5af",
+"field": "question_text",
+"set": true,
+"new": "If M is due west of station N, what is the bearing of M from N?"
+},
+{
+"fp": "bacca3f6fb19a5af",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Bearings):[/b] \\(\\text{Bearing: clockwise from north}\\)[br][b]Given:[/b][ul][*]\\(M = \\text{due west of } N\\)[/ul][b]Find:[/b] \\(the bearing\\)[br][b]Solution:[/b][br]Bearings are measured clockwise from north:[br]\\(\\text{N} = 0^\\circ,\\ \\text{E} = 90^\\circ,\\ \\text{S} = 180^\\circ\\)[br]\\(\\text{W} = 270^\\circ\\)[br][b]Answer:[/b] 270°[br][b]Watch out:[/b] Due west is three right angles clockwise from north."
+},
+{
+"fp": "cc6c09be49794ab0",
+"field": "question_text",
+"set": true,
+"new": "A pie chart shows how the 25,000 workers in a town are shared between industries.[br]Industry | Textile | Petroleum | Iron and steel | Cosmetics | Automobile[br]Angle | 7.2° | 172.8° | 115.2° | 43.2° | 21.6°[br]How many workers are in the petroleum industry?"
+},
+{
+"fp": "cc6c09be49794ab0",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Pie charts):[/b] \\(\\text{Number} = \\frac{\\text{angle}}{360^\\circ} \\times \\text{total}\\)[br][b]Given:[/b][ul][*]\\(\\text{angle} = 172.8^\\circ\\)[*]\\(\\text{total} = 25\\,000\\)[/ul][b]Find:[/b] \\(the petroleum workers\\)[br][b]Solution:[/b][br]Share of the circle:[br]\\(\\frac{172.8}{360} = 0.48\\)[br]Multiply by all workers:[br]\\(0.48 \\times 25\\,000 = 12\\,000\\)[br][b]Answer:[/b] 12,000[br][b]Watch out:[/b] Divide by 360, not 100."
+},
+{
+"fp": "11f7a2606451609f",
+"field": "question_text",
+"set": true,
+"new": "A pie chart shows how the 25,000 workers in a town are shared between industries.[br]Industry | Textile | Petroleum | Iron and steel | Cosmetics | Automobile[br]Angle | 7.2° | 172.8° | 115.2° | 43.2° | 21.6°[br]What proportion of the town's workers is in the iron and steel industry?"
+},
+{
+"fp": "11f7a2606451609f",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Pie charts):[/b] \\(\\text{Proportion} = \\frac{\\text{angle}}{360^\\circ}\\)[br][b]Given:[/b][ul][*]\\(\\text{angle} = 115.2^\\circ\\)[/ul][b]Find:[/b] \\(the proportion\\)[br][b]Solution:[/b][br]Share of the circle:[br]\\(\\frac{115.2}{360} = 0.32\\)[br][b]Answer:[/b] 0.32[br][b]Watch out:[/b] The total of 25,000 isn't needed for a proportion."
+},
+{
+"fp": "f8c8ad1e64fdcc57",
+"field": "question_text",
+"set": true,
+"new": "Country Y has a land area of 200,000 km² and a population of 10,000,000. What is its population density?"
+},
+{
+"fp": "f8c8ad1e64fdcc57",
+"field": "option_a",
+"set": true,
+"new": "50 persons per km²"
+},
+{
+"fp": "f8c8ad1e64fdcc57",
+"field": "option_b",
+"set": true,
+"new": "0.02 persons per km²"
+},
+{
+"fp": "f8c8ad1e64fdcc57",
+"field": "option_c",
+"set": true,
+"new": "200 persons per km²"
+},
+{
+"fp": "f8c8ad1e64fdcc57",
+"field": "option_d",
+"set": true,
+"new": "20 persons per km²"
+},
+{
+"fp": "f8c8ad1e64fdcc57",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Population density):[/b] \\(\\text{Density} = \\frac{\\text{population}}{\\text{area}}\\)[br][b]Given:[/b][ul][*]\\(\\text{population} = 10\\,000\\,000\\)[*]\\(\\text{area} = 200\\,000\\text{ km}^2\\)[/ul][b]Find:[/b] \\(the density\\)[br][b]Solution:[/b][br]Divide people by area:[br]\\(\\frac{10\\,000\\,000}{200\\,000} = 50\\)[br][b]Answer:[/b] 50 persons per km²[br][b]Watch out:[/b] Divide people by area, not area by people."
+},
+{
+"fp": "ad299a9b68397254",
+"field": "question_text",
+"set": true,
+"new": "Two towns are 10 cm apart on two maps, one at 1:100,000 and the other at 1:400,000. What is the ground distance on each map?"
+},
+{
+"fp": "ad299a9b68397254",
+"field": "option_a",
+"set": true,
+"new": "10 km and 40 km"
+},
+{
+"fp": "ad299a9b68397254",
+"field": "option_b",
+"set": true,
+"new": "5 km and 20 km"
+},
+{
+"fp": "ad299a9b68397254",
+"field": "option_c",
+"set": true,
+"new": "2.5 km and 10 km"
+},
+{
+"fp": "ad299a9b68397254",
+"field": "option_d",
+"set": true,
+"new": "20 km and 80 km"
+},
+{
+"fp": "ad299a9b68397254",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Map scale):[/b] \\(\\text{Ground} = \\text{map} \\times \\text{scale denominator}\\)[br][b]Given:[/b][ul][*]\\(\\text{map} = 10\\text{ cm}\\)[/ul][b]Find:[/b] \\(the ground distances\\)[br][b]Solution:[/b][br]Map at 1:100,000:[br]\\(10 \\times 100\\,000 = 1\\,000\\,000\\text{ cm} = 10\\text{ km}\\)[br]Map at 1:400,000:[br]\\(10 \\times 400\\,000 = 4\\,000\\,000\\text{ cm} = 40\\text{ km}\\)[br][b]Answer:[/b] 10 km and 40 km[br][b]Watch out:[/b] 1 km is 100,000 cm."
+},
+{
+"fp": "b7fede42a19392a7",
+"field": "question_text",
+"set": true,
+"new": "Two towns are 10 cm apart on two maps, one at 1:100,000 and the other at 1:400,000. What is the ground distance on each map?"
+},
+{
+"fp": "b7fede42a19392a7",
+"field": "option_a",
+"set": true,
+"new": "10 km and 40 km"
+},
+{
+"fp": "b7fede42a19392a7",
+"field": "option_b",
+"set": true,
+"new": "5 km and 20 km"
+},
+{
+"fp": "b7fede42a19392a7",
+"field": "option_c",
+"set": true,
+"new": "2.5 km and 10 km"
+},
+{
+"fp": "b7fede42a19392a7",
+"field": "option_d",
+"set": true,
+"new": "20 km and 80 km"
+},
+{
+"fp": "b7fede42a19392a7",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Map scale):[/b] \\(\\text{Ground} = \\text{map} \\times \\text{scale denominator}\\)[br][b]Given:[/b][ul][*]\\(\\text{map} = 10\\text{ cm}\\)[/ul][b]Find:[/b] \\(the ground distances\\)[br][b]Solution:[/b][br]Map at 1:100,000:[br]\\(10 \\times 100\\,000 = 1\\,000\\,000\\text{ cm} = 10\\text{ km}\\)[br]Map at 1:400,000:[br]\\(10 \\times 400\\,000 = 4\\,000\\,000\\text{ cm} = 40\\text{ km}\\)[br][b]Answer:[/b] 10 km and 40 km[br][b]Watch out:[/b] 1 km is 100,000 cm."
+},
+{
+"fp": "b5f91d7e3b825420",
+"field": "question_text",
+"set": true,
+"new": "Arrange these scales in ascending order (smallest scale first): 1:50,000, 1:200,000, 1:200, 1:300,000"
+},
+{
+"fp": "b5f91d7e3b825420",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Comparing map scales):[/b] \\(\\text{Bigger denominator} = \\text{smaller scale}\\)[br][b]Given:[/b][ul][*]\\(\\text{scales} = \\text{four}\\)[/ul][b]Find:[/b] \\(the order\\)[br][b]Solution:[/b][br]Write each as a fraction:[br]\\(\\frac{1}{300\\,000} < \\frac{1}{200\\,000} < \\frac{1}{50\\,000} < \\frac{1}{200}\\)[br]So the order is:[br]\\(1:300\\,000,\\ 1:200\\,000,\\ 1:50\\,000,\\ 1:200\\)[br][b]Answer:[/b] 1:300,000,1:200,000,1:50,000,1:200[br][b]Watch out:[/b] A large denominator is a small scale."
+},
+{
+"fp": "8702b1d047586b49",
+"field": "question_text",
+"set": true,
+"new": "What is the longitude of a town Y whose local time is 12.00 noon when Greenwich Mean Time is 6.00 p.m.?"
+},
+{
+"fp": "8702b1d047586b49",
+"field": "option_a",
+"set": true,
+"new": "90°W"
+},
+{
+"fp": "8702b1d047586b49",
+"field": "option_b",
+"set": true,
+"new": "180°E"
+},
+{
+"fp": "8702b1d047586b49",
+"field": "option_c",
+"set": true,
+"new": "150°W"
+},
+{
+"fp": "8702b1d047586b49",
+"field": "option_d",
+"set": true,
+"new": "80°E"
+},
+{
+"fp": "8702b1d047586b49",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Longitude and time):[/b] \\(\\text{Longitude} = \\text{hours} \\times 15^\\circ\\)[br][b]Given:[/b][ul][*]\\(\\text{GMT} = 6.00\\text{ p.m.}\\)[*]\\(Y = 12.00\\text{ noon}\\)[/ul][b]Find:[/b] \\(the longitude\\)[br][b]Solution:[/b][br]Time difference:[br]\\(18:00 - 12:00 = 6\\text{ hours}\\)[br]Change to degrees:[br]\\(6 \\times 15^\\circ = 90^\\circ\\)[br]Y is behind GMT, so it is west:[br]\\(90^\\circ\\text{W}\\)[br][b]Answer:[/b] 90°W[br][b]Watch out:[/b] Behind Greenwich means west."
+},
+{
+"fp": "b6662338e84267b5",
+"field": "question_text",
+"set": true,
+"new": "If the scale of a map is 2 cm to 1 km, what ground distance does 20 cm on the map stand for?"
+},
+{
+"fp": "b6662338e84267b5",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Map scale):[/b] \\(\\text{Ground} = \\frac{\\text{map distance}}{2\\text{ cm}} \\times 1\\text{ km}\\)[br][b]Given:[/b][ul][*]\\(\\text{map} = 20\\text{ cm}\\)[/ul][b]Find:[/b] \\(the ground distance\\)[br][b]Solution:[/b][br]Number of 2 cm steps:[br]\\(\\frac{20}{2} = 10\\)[br]Each is 1 km:[br]\\(10 \\times 1 = 10\\text{ km}\\)[br][b]Answer:[/b] 10km[br][b]Watch out:[/b] Divide by 2, don't multiply."
+},
+{
+"fp": "f6b44856d5eb649d",
+"field": "question_text",
+"set": true,
+"new": "What is the population density of a country with a population of 140,000,000 and a land area of 500,000 km²?"
+},
+{
+"fp": "f6b44856d5eb649d",
+"field": "option_a",
+"set": true,
+"new": "200 persons per km²"
+},
+{
+"fp": "f6b44856d5eb649d",
+"field": "option_b",
+"set": true,
+"new": "500 persons per km²"
+},
+{
+"fp": "f6b44856d5eb649d",
+"field": "option_c",
+"set": true,
+"new": "350 persons per km²"
+},
+{
+"fp": "f6b44856d5eb649d",
+"field": "option_d",
+"set": true,
+"new": "280 persons per km²"
+},
+{
+"fp": "f6b44856d5eb649d",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Population density):[/b] \\(\\text{Density} = \\frac{\\text{population}}{\\text{area}}\\)[br][b]Given:[/b][ul][*]\\(\\text{population} = 140\\,000\\,000\\)[*]\\(\\text{area} = 500\\,000\\text{ km}^2\\)[/ul][b]Find:[/b] \\(the density\\)[br][b]Solution:[/b][br]Divide people by area:[br]\\(\\frac{140\\,000\\,000}{500\\,000} = 280\\)[br][b]Answer:[/b] 280 persons per km²[br][b]Watch out:[/b] Cancel the zeros carefully."
+},
+{
+"fp": "1f3ca7c030a86054",
+"field": "question_text",
+"set": true,
+"new": "Latitude 66½°S marks the"
+},
+{
+"fp": "1f3ca7c030a86054",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 66½°S is the Antarctic Circle.[br][b]Why the answer is right:[/b][ul][*]Antarctic Circle.[/ul][b]Why the others are wrong:[/b][ul][*]The tropics are at 23½°.[/ul][b]Answer:[/b] Antarctic circle"
+},
+{
+"fp": "5f78c40c70d0afb9",
+"field": "question_text",
+"set": true,
+"new": "A port that specialises in receiving goods and sending them on to neighbouring countries is"
+},
+{
+"fp": "5f78c40c70d0afb9",
+"field": "option_c",
+"set": true,
+"new": "entrepôt"
+},
+{
+"fp": "5f78c40c70d0afb9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An entrepôt re-exports goods.[br][b]Why the answer is right:[/b][ul][*]Entrepôt.[/ul][b]Why the others are wrong:[/b][ul][*]An outport serves a bigger port.[/ul][b]Answer:[/b] Entrepôt"
+},
+{
+"fp": "8818b9da8366d5ef",
+"field": "correct_option",
+"old": "B",
+"new": "D"
+},
+{
+"fp": "8818b9da8366d5ef",
+"field": "question_text",
+"set": true,
+"new": "A well will always contain water if it is dug"
+},
+{
+"fp": "8818b9da8366d5ef",
+"field": "option_a",
+"set": true,
+"new": "into a basin"
+},
+{
+"fp": "8818b9da8366d5ef",
+"field": "option_b",
+"set": true,
+"new": "into sandy soil"
+},
+{
+"fp": "8818b9da8366d5ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Only below the water table is water constant.[br][b]Why the answer is right:[/b][ul][*]Below the water table.[/ul][b]Why the others are wrong:[/b][ul][*]Above it a well dries.[/ul][b]Answer:[/b] Below the water table"
+},
+{
+"fp": "73fe9f68e5e51afc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The moon between sun and earth gives a solar eclipse.[br][b]Why the answer is right:[/b][ul][*]Solar eclipse.[/ul][b]Why the others are wrong:[/b][ul][*]A lunar eclipse puts earth between.[/ul][b]Answer:[/b] A solar eclipse occurs"
+},
+{
+"fp": "344584bf349fbaf6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Isohyets join equal rainfall.[br][b]Why the answer is right:[/b][ul][*]Isohyets.[/ul][b]Why the others are wrong:[/b][ul][*]Isohels join sunshine.[/ul][b]Answer:[/b] Isohyets"
+},
+{
+"fp": "d1c992a61f80645b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Earthquakes are tectonic.[br][b]Why the answer is right:[/b][ul][*]Earthquake.[/ul][b]Why the others are wrong:[/b][ul][*]Landslides are mass movement.[/ul][b]Answer:[/b] Earthquake"
+},
+{
+"fp": "26b2808ca87a4b42",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The core is innermost.[br][b]Why the answer is right:[/b][ul][*]Core.[/ul][b]Why the others are wrong:[/b][ul][*]The crust is outside.[/ul][b]Answer:[/b] Core"
+},
+{
+"fp": "364f40cb50b9bece",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Isonephs join equal cloud.[br][b]Why the answer is right:[/b][ul][*]Isoneph.[/ul][b]Why the others are wrong:[/b][ul][*]Isobars join pressure.[/ul][b]Answer:[/b] Isoneph"
+},
+{
+"fp": "19fe140c74de8d5f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Twilight isn't a proof of shape.[br][b]Why the answer is right:[/b][ul][*]Twilight and dawn.[/ul][b]Why the others are wrong:[/b][ul][*]Ships' hulls vanish first.[/ul][b]Answer:[/b] Twilight and dawn"
+},
+{
+"fp": "e99e4d6b467d8226",
+"field": "question_text",
+"set": true,
+"new": "The system of growing tropical commercial crops on estates is"
+},
+{
+"fp": "e99e4d6b467d8226",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Estate crops are plantations.[br][b]Why the answer is right:[/b][ul][*]Plantation agriculture.[/ul][b]Why the others are wrong:[/b][ul][*]Mixed cropping is peasant.[/ul][b]Answer:[/b] Plantation agriculture"
+},
+{
+"fp": "296a7075b0b8f3e1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A barometer measures pressure.[br][b]Why the answer is right:[/b][ul][*]Atmospheric pressure.[/ul][b]Why the others are wrong:[/b][ul][*]Speed needs an anemometer.[/ul][b]Answer:[/b] Atmospheric pressure"
+},
+{
+"fp": "fccb1892b6381d84",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] High minus low tide is tidal range.[br][b]Why the answer is right:[/b][ul][*]Tidal range.[/ul][b]Why the others are wrong:[/b][ul][*]A gauge measures it.[/ul][b]Answer:[/b] Tidal range"
+},
+{
+"fp": "ef26cd99afdf1e9a",
+"field": "option_d",
+"set": true,
+"new": "Isotherm"
+},
+{
+"fp": "ef26cd99afdf1e9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Isohels join equal sunshine.[br][b]Why the answer is right:[/b][ul][*]Isohel.[/ul][b]Why the others are wrong:[/b][ul][*]Isonephs join cloud.[/ul][b]Answer:[/b] Isohel"
+},
+{
+"fp": "7c8b194796c2a048",
+"field": "question_text",
+"set": true,
+"new": "A river transports its load by all the following except"
+},
+{
+"fp": "7c8b194796c2a048",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rivers don't pluck.[br][b]Why the answer is right:[/b][ul][*]Plucking.[/ul][b]Why the others are wrong:[/b][ul][*]Traction rolls load.[/ul][b]Answer:[/b] Plucking"
+},
+{
+"fp": "3e84bccd01a33c10",
+"field": "option_b",
+"set": true,
+"new": "exfoliation"
+},
+{
+"fp": "3e84bccd01a33c10",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Carbonation is chemical.[br][b]Why the answer is right:[/b][ul][*]Carbonation.[/ul][b]Why the others are wrong:[/b][ul][*]Shattering is physical.[/ul][b]Answer:[/b] Carbonation"
+},
+{
+"fp": "fa388a07d4386790",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "fa388a07d4386790",
+"field": "option_b",
+"set": true,
+"new": "Choropleth map"
+},
+{
+"fp": "fa388a07d4386790",
+"field": "option_c",
+"set": true,
+"new": "Dot map"
+},
+{
+"fp": "fa388a07d4386790",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A divided rectangle shows parts of a whole.[br][b]Why the answer is right:[/b][ul][*]Divided rectangle.[/ul][b]Why the others are wrong:[/b][ul][*]Choropleths shade areas.[/ul][b]Answer:[/b] Divided Rectangle"
+},
+{
+"fp": "54e51a23e10b738e",
+"field": "correct_option",
+"old": "A",
+"new": "C"
+},
+{
+"fp": "54e51a23e10b738e",
+"field": "question_text",
+"set": true,
+"new": "Of the following planets, the farthest from the sun is"
+},
+{
+"fp": "54e51a23e10b738e",
+"field": "option_a",
+"set": true,
+"new": "Venus"
+},
+{
+"fp": "54e51a23e10b738e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Saturn is farthest of these.[br][b]Why the answer is right:[/b][ul][*]Saturn.[/ul][b]Why the others are wrong:[/b][ul][*]Mercury is nearest.[/ul][b]Answer:[/b] Saturn"
+},
+{
+"fp": "a0437d84d2a46d08",
+"field": "option_d",
+"set": true,
+"new": "Arctic Ocean"
+},
+{
+"fp": "a0437d84d2a46d08",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Atlantic separates Europe and America.[br][b]Why the answer is right:[/b][ul][*]Atlantic Ocean.[/ul][b]Why the others are wrong:[/b][ul][*]The Indian Ocean is east.[/ul][b]Answer:[/b] Atlantic ocean"
+},
+{
+"fp": "c071a6fb47980cf5",
+"field": "question_text",
+"set": true,
+"new": "The organic components of soil include all the following except"
+},
+{
+"fp": "c071a6fb47980cf5",
+"field": "option_a",
+"set": true,
+"new": "micro-organisms"
+},
+{
+"fp": "c071a6fb47980cf5",
+"field": "option_c",
+"set": true,
+"new": "sand particles"
+},
+{
+"fp": "c071a6fb47980cf5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sand isn't organic.[br][b]Why the answer is right:[/b][ul][*]Sand particles.[/ul][b]Why the others are wrong:[/b][ul][*]Humus is organic.[/ul][b]Answer:[/b] Sand particles"
+},
+{
+"fp": "b29e84643761e959",
+"field": "option_a",
+"set": true,
+"new": "harmattan"
+},
+{
+"fp": "b29e84643761e959",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hurricanes hit the Caribbean.[br][b]Why the answer is right:[/b][ul][*]Hurricane.[/ul][b]Why the others are wrong:[/b][ul][*]The mistral is French.[/ul][b]Answer:[/b] Hurricane"
+},
+{
+"fp": "0996832adc902450",
+"field": "question_text",
+"set": true,
+"new": "The peeling off of the surface layers of rounded boulders during weathering is"
+},
+{
+"fp": "0996832adc902450",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Peeling layers is exfoliation.[br][b]Why the answer is right:[/b][ul][*]Exfoliation.[/ul][b]Why the others are wrong:[/b][ul][*]Solifluction is soil flow.[/ul][b]Answer:[/b] Exfoliation"
+},
+{
+"fp": "1ec09d8795382d69",
+"field": "question_text",
+"set": true,
+"new": "Which of the following does not determine the availability of resources in a country?"
+},
+{
+"fp": "1ec09d8795382d69",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Evolution doesn't set resources.[br][b]Why the answer is right:[/b][ul][*]Evolution.[/ul][b]Why the others are wrong:[/b][ul][*]Population does.[/ul][b]Answer:[/b] Evolution"
+},
+{
+"fp": "6a81f97b2f0e235e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Roads reach almost everywhere.[br][b]Why the answer is right:[/b][ul][*]Road.[/ul][b]Why the others are wrong:[/b][ul][*]Rail needs tracks.[/ul][b]Answer:[/b] Road"
+},
+{
+"fp": "1a9c46e2cc2e9711",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Afforestation helps.[br][b]Why the answer is right:[/b][ul][*]Afforestation.[/ul][b]Why the others are wrong:[/b][ul][*]Flooding is a hazard.[/ul][b]Answer:[/b] Afforestation"
+},
+{
+"fp": "99b7260334fd50d3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Air around the earth is the atmosphere.[br][b]Why the answer is right:[/b][ul][*]Atmosphere.[/ul][b]Why the others are wrong:[/b][ul][*]The biosphere is life.[/ul][b]Answer:[/b] Atmosphere"
+},
+{
+"fp": "334249e8ff3dc723",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Deflation scoops down to water, making oases.[br][b]Why the answer is right:[/b][ul][*]Oasis.[/ul][b]Why the others are wrong:[/b][ul][*]Barchans are deposits.[/ul][b]Answer:[/b] Oasis"
+},
+{
+"fp": "496a82b132e9fd7d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dot maps show where production is.[br][b]Why the answer is right:[/b][ul][*]Dot map.[/ul][b]Why the others are wrong:[/b][ul][*]Pie charts show shares.[/ul][b]Answer:[/b] Dot map"
+},
+{
+"fp": "0e7cd4d8bc8a0600",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wind is both measured and climate-shaping.[br][b]Why the answer is right:[/b][ul][*]Wind.[/ul][b]Why the others are wrong:[/b][ul][*]Rainfall is only an element.[/ul][b]Answer:[/b] Wind"
+},
+{
+"fp": "304529f4c139b132",
+"field": "question_text",
+"set": true,
+"new": "The relative dryness of the Horn of Africa is due to"
+},
+{
+"fp": "304529f4c139b132",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The coast runs parallel to the winds.[br][b]Why the answer is right:[/b][ul][*]Shape and direction of the shoreline.[/ul][b]Why the others are wrong:[/b][ul][*]Cold currents are secondary.[/ul][b]Answer:[/b] The shape and direction of the shoreline"
+},
+{
+"fp": "a2e264d3724ac2d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Burning stops savannah reaching climax.[br][b]Why the answer is right:[/b][ul][*]Bush burning.[/ul][b]Why the others are wrong:[/b][ul][*]Mining is local.[/ul][b]Answer:[/b] Bush burning"
+},
+{
+"fp": "83d13669448de185",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cairo is crowded and a capital.[br][b]Why the answer is right:[/b][ul][*]Cairo.[/ul][b]Why the others are wrong:[/b][ul][*]Cape Town isn't the capital.[/ul][b]Answer:[/b] Cairo"
+},
+{
+"fp": "ca3ec3f91025441e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Zambia mines copper.[br][b]Why the answer is right:[/b][ul][*]Zambia.[/ul][b]Why the others are wrong:[/b][ul][*]Ghana mines gold.[/ul][b]Answer:[/b] Zambia"
+},
+{
+"fp": "d077e34ff5578f66",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] High plateaux grow temperate crops.[br][b]Why the answer is right:[/b][ul][*]Jos and Mambilla.[/ul][b]Why the others are wrong:[/b][ul][*]Oban is hot.[/ul][b]Answer:[/b] Jos Plateau and Mambilla Plateau"
+},
+{
+"fp": "bdb3b1ec56bcfde6",
+"field": "question_text",
+"set": true,
+"new": "The most capital-intensive sector of Nigeria's economy today is"
+},
+{
+"fp": "bdb3b1ec56bcfde6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mining needs most capital.[br][b]Why the answer is right:[/b][ul][*]Mining.[/ul][b]Why the others are wrong:[/b][ul][*]Trading needs little.[/ul][b]Answer:[/b] Mining"
+},
+{
+"fp": "a06c9fc6d578c1d1",
+"field": "option_b",
+"set": true,
+"new": "Drakensberg Mountains and Mount Cameroon"
+},
+{
+"fp": "a06c9fc6d578c1d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cape Ranges and Atlas are folds.[br][b]Why the answer is right:[/b][ul][*]Cape Ranges and Atlas.[/ul][b]Why the others are wrong:[/b][ul][*]Kenya and Cameroon are volcanic.[/ul][b]Answer:[/b] Cape Ranges and Atlas Mountains"
+},
+{
+"fp": "25cf134b7bae05b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Udi Hills are a cuesta.[br][b]Why the answer is right:[/b][ul][*]Udi Hills.[/ul][b]Why the others are wrong:[/b][ul][*]Biu is volcanic.[/ul][b]Answer:[/b] Udi hills"
+},
+{
+"fp": "9ff1177e2ec68134",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Prairies are temperate grassland.[br][b]Why the answer is right:[/b][ul][*]Temperate grasslands.[/ul][b]Why the others are wrong:[/b][ul][*]Savannah is tropical.[/ul][b]Answer:[/b] Temperate grasslands"
+},
+{
+"fp": "d678d30e28ce61d3",
+"field": "question_text",
+"set": true,
+"new": "Lakes Kivu and Malawi are alike in that they"
+},
+{
+"fp": "d678d30e28ce61d3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kivu and Malawi are rift lakes.[br][b]Why the answer is right:[/b][ul][*]Rift valley lakes.[/ul][b]Why the others are wrong:[/b][ul][*]They aren't craters.[/ul][b]Answer:[/b] Are rift valley lakes"
+},
+{
+"fp": "91aa87a6ce68810e",
+"field": "question_text",
+"set": true,
+"new": "Car industries that are mainly assembly plants are found in"
+},
+{
+"fp": "91aa87a6ce68810e",
+"field": "option_a",
+"set": true,
+"new": "the north-east USA"
+},
+{
+"fp": "91aa87a6ce68810e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] West Africa assembles cars.[br][b]Why the answer is right:[/b][ul][*]West Africa.[/ul][b]Why the others are wrong:[/b][ul][*]The USA makes them fully.[/ul][b]Answer:[/b] West Africa"
+},
+{
+"fp": "4c530575a0d93729",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria signed with some West African states.[br][b]Why the answer is right:[/b][ul][*]Some West African countries.[/ul][b]Why the others are wrong:[/b][ul][*]Not all.[/ul][b]Answer:[/b] Some West African countries"
+},
+{
+"fp": "668da11579238c8d",
+"field": "option_a",
+"set": true,
+"new": "pine, fir and mahogany"
+},
+{
+"fp": "668da11579238c8d",
+"field": "option_b",
+"set": true,
+"new": "mahogany, obeche and iroko"
+},
+{
+"fp": "668da11579238c8d",
+"field": "option_d",
+"set": true,
+"new": "obeche, mahogany and pine"
+},
+{
+"fp": "668da11579238c8d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mahogany, obeche and iroko are hardwoods.[br][b]Why the answer is right:[/b][ul][*]Mahogany, obeche and iroko.[/ul][b]Why the others are wrong:[/b][ul][*]Pine is softwood.[/ul][b]Answer:[/b] Mahogany, obeche and iroko"
+},
+{
+"fp": "65cc7587462b4d3e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Migration shifts sex ratio.[br][b]Why the answer is right:[/b][ul][*]Migration.[/ul][b]Why the others are wrong:[/b][ul][*]Morbidity is illness.[/ul][b]Answer:[/b] Migration"
+},
+{
+"fp": "074c76c416403724",
+"field": "question_text",
+"set": true,
+"new": "An igneous rock with visible grains of mica, feldspar and quartz is"
+},
+{
+"fp": "074c76c416403724",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Granite shows mica, feldspar and quartz.[br][b]Why the answer is right:[/b][ul][*]Granite.[/ul][b]Why the others are wrong:[/b][ul][*]Basalt is fine.[/ul][b]Answer:[/b] Granite"
+},
+{
+"fp": "90a1812a2fc4845a",
+"field": "option_a",
+"set": true,
+"new": "a plateau"
+},
+{
+"fp": "90a1812a2fc4845a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cirques are glacial.[br][b]Why the answer is right:[/b][ul][*]A cirque.[/ul][b]Why the others are wrong:[/b][ul][*]Ox-bows are river features.[/ul][b]Answer:[/b] A cirque"
+},
+{
+"fp": "3280c4b2f0d009a1",
+"field": "question_text",
+"set": true,
+"new": "The Stevenson screen is raised about one metre above the ground to avoid"
+},
+{
+"fp": "3280c4b2f0d009a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The screen avoids ground heat.[br][b]Why the answer is right:[/b][ul][*]Heat from the ground.[/ul][b]Why the others are wrong:[/b][ul][*]Louvres stop rain.[/ul][b]Answer:[/b] The heat from the ground"
+},
+{
+"fp": "926172ee238a2b07",
+"field": "question_text",
+"set": true,
+"new": "In chain surveying, an obstacle such as a building on the chain line is best dealt with by"
+},
+{
+"fp": "926172ee238a2b07",
+"field": "option_a",
+"set": true,
+"new": "using an Abney level"
+},
+{
+"fp": "926172ee238a2b07",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Offsets carry the line round obstacles.[br][b]Why the answer is right:[/b][ul][*]Laying offsets.[/ul][b]Why the others are wrong:[/b][ul][*]Removing them is impractical.[/ul][b]Answer:[/b] Laying offsets"
+},
+{
+"fp": "132cbb360d495c41",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Merged towns form a conurbation.[br][b]Why the answer is right:[/b][ul][*]Conurbation.[/ul][b]Why the others are wrong:[/b][ul][*]Suburbs are parts.[/ul][b]Answer:[/b] Conurbation"
+},
+{
+"fp": "340ccfa960b3ee5a",
+"field": "correct_option",
+"old": "C",
+"new": "A"
+},
+{
+"fp": "340ccfa960b3ee5a",
+"field": "option_a",
+"set": true,
+"new": "Côte d'Ivoire"
+},
+{
+"fp": "340ccfa960b3ee5a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Côte d'Ivoire leads in cocoa.[br][b]Why the answer is right:[/b][ul][*]Côte d'Ivoire.[/ul][b]Why the others are wrong:[/b][ul][*]Ghana is second.[/ul][b]Answer:[/b] Côte d'Ivoire"
+},
+{
+"fp": "f3f13a80ada47f8a",
+"field": "question_text",
+"set": true,
+"new": "Which of the following pairs of cities both have a seaport and an international airport?"
+},
+{
+"fp": "f3f13a80ada47f8a",
+"field": "option_d",
+"set": true,
+"new": "New York and Kano"
+},
+{
+"fp": "f3f13a80ada47f8a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lagos and San Francisco have both.[br][b]Why the answer is right:[/b][ul][*]Lagos and San Francisco.[/ul][b]Why the others are wrong:[/b][ul][*]Kampala is inland.[/ul][b]Answer:[/b] Lagos and San Francisco"
+},
+{
+"fp": "46eb267ff4781888",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Decomposition into humus is humification.[br][b]Why the answer is right:[/b][ul][*]Humification.[/ul][b]Why the others are wrong:[/b][ul][*]Nitrification makes nitrates.[/ul][b]Answer:[/b] Humification"
+},
+{
+"fp": "a6521f8f9be967e1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Villages top rural settlement.[br][b]Why the answer is right:[/b][ul][*]Village.[/ul][b]Why the others are wrong:[/b][ul][*]Hamlets are smaller.[/ul][b]Answer:[/b] Village"
+},
+{
+"fp": "66d5aebac634eb57",
+"field": "question_text",
+"set": true,
+"new": "Which of these greenhouse gases is most common in the atmosphere?"
+},
+{
+"fp": "66d5aebac634eb57",
+"field": "option_b",
+"set": true,
+"new": "carbon(IV) oxide"
+},
+{
+"fp": "66d5aebac634eb57",
+"field": "option_d",
+"set": true,
+"new": "carbon(II) oxide"
+},
+{
+"fp": "66d5aebac634eb57",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] CO₂ is the commonest of these.[br][b]Why the answer is right:[/b][ul][*]Carbon(IV) oxide.[/ul][b]Why the others are wrong:[/b][ul][*]CFCs are trace.[/ul][b]Answer:[/b] Carbon(IV) oxide"
+},
+{
+"fp": "f5bde123f9930ebc",
+"field": "question_text",
+"set": true,
+"new": "Urban and rural settlements are distinguished by their"
+},
+{
+"fp": "f5bde123f9930ebc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Population and function separate towns from villages.[br][b]Why the answer is right:[/b][ul][*]Population and function.[/ul][b]Why the others are wrong:[/b][ul][*]Function alone isn't enough.[/ul][b]Answer:[/b] Population and function"
+},
+{
+"fp": "1e9d54b8d1275d3f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Ruhr is in Germany.[br][b]Why the answer is right:[/b][ul][*]Germany.[/ul][b]Why the others are wrong:[/b][ul][*]Canada has none.[/ul][b]Answer:[/b] Germany"
+},
+{
+"fp": "bcf774741f480c91",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Logging bares soil.[br][b]Why the answer is right:[/b][ul][*]Soil erosion.[/ul][b]Why the others are wrong:[/b][ul][*]Runoff rises.[/ul][b]Answer:[/b] Soil erosion"
+},
+{
+"fp": "fdb71bbcbe0f291d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Texture is particle size.[br][b]Why the answer is right:[/b][ul][*]Particle sizes.[/ul][b]Why the others are wrong:[/b][ul][*]Horizons are layers.[/ul][b]Answer:[/b] Particle sizes"
+},
+{
+"fp": "6d6573c79193c8f3",
+"field": "question_text",
+"set": true,
+"new": "A desert country with a high population density supported by irrigation is"
+},
+{
+"fp": "6d6573c79193c8f3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Egypt is irrigated desert.[br][b]Why the answer is right:[/b][ul][*]Egypt.[/ul][b]Why the others are wrong:[/b][ul][*]Namibia is sparse.[/ul][b]Answer:[/b] Egypt"
+},
+{
+"fp": "d81b8b6581995d2b",
+"field": "question_text",
+"set": true,
+"new": "The speed and carrying capacity of a train depend on the"
+},
+{
+"fp": "d81b8b6581995d2b",
+"field": "option_a",
+"set": true,
+"new": "type of sleepers"
+},
+{
+"fp": "d81b8b6581995d2b",
+"field": "option_b",
+"set": true,
+"new": "length of the railway line"
+},
+{
+"fp": "d81b8b6581995d2b",
+"field": "option_c",
+"set": true,
+"new": "width of the railway gauge"
+},
+{
+"fp": "d81b8b6581995d2b",
+"field": "option_d",
+"set": true,
+"new": "number of stations"
+},
+{
+"fp": "d81b8b6581995d2b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gauge width sets speed and capacity.[br][b]Why the answer is right:[/b][ul][*]Width of the gauge.[/ul][b]Why the others are wrong:[/b][ul][*]Length doesn't.[/ul][b]Answer:[/b] Width of the railway gauge"
+},
+{
+"fp": "64dd6dc43ec0af98",
+"field": "option_d",
+"set": true,
+"new": "coal"
+},
+{
+"fp": "64dd6dc43ec0af98",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Shale is clay rock.[br][b]Why the answer is right:[/b][ul][*]Shale.[/ul][b]Why the others are wrong:[/b][ul][*]Chalk is calcareous.[/ul][b]Answer:[/b] Shale"
+},
+{
+"fp": "923a304f69816c24",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Latitude controls temperature.[br][b]Why the answer is right:[/b][ul][*]Temperature.[/ul][b]Why the others are wrong:[/b][ul][*]Rain depends on winds.[/ul][b]Answer:[/b] Temperature"
+},
+{
+"fp": "605afb05ca68205b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Poor edge settlements are shanty towns.[br][b]Why the answer is right:[/b][ul][*]Shanty town.[/ul][b]Why the others are wrong:[/b][ul][*]New towns are planned.[/ul][b]Answer:[/b] Shanty town"
+},
+{
+"fp": "070cd2e9a90974d0",
+"field": "option_a",
+"set": true,
+"new": "measure the height of points accurately"
+},
+{
+"fp": "070cd2e9a90974d0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A prismatic compass takes bearings.[br][b]Why the answer is right:[/b][ul][*]Bearings.[/ul][b]Why the others are wrong:[/b][ul][*]Chains measure distance.[/ul][b]Answer:[/b] Obtain bearings of features"
+},
+{
+"fp": "9662ec8a6e6dae1f",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "9662ec8a6e6dae1f",
+"field": "question_text",
+"set": true,
+"new": "Annual rainfall along the Accra coast is lower than expected for the equatorial region because of the"
+},
+{
+"fp": "9662ec8a6e6dae1f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Accra coast lies parallel to rain winds.[br][b]Why the answer is right:[/b][ul][*]Configuration of the coastline.[/ul][b]Why the others are wrong:[/b][ul][*]Subsidence isn't the main cause.[/ul][b]Answer:[/b] Configuration of the coastline"
+},
+{
+"fp": "7ae986556fac34a4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kano grew from religion and trade.[br][b]Why the answer is right:[/b][ul][*]Early religious and economic importance.[/ul][b]Why the others are wrong:[/b][ul][*]Industry came later.[/ul][b]Answer:[/b] Early religious and economic significance"
+},
+{
+"fp": "ccce96bff8264cad",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Sudd swamps are rich in life.[br][b]Why the answer is right:[/b][ul][*]Biodiversity.[/ul][b]Why the others are wrong:[/b][ul][*]It isn't irrigated.[/ul][b]Answer:[/b] Biodiversity"
+},
+{
+"fp": "3ffa0091c31f0088",
+"field": "question_text",
+"set": true,
+"new": "Ferralitic soils in West Africa are mostly found in the"
+},
+{
+"fp": "3ffa0091c31f0088",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ferralitic soils are in the forest belt.[br][b]Why the answer is right:[/b][ul][*]Forest belt.[/ul][b]Why the others are wrong:[/b][ul][*]Deserts lack them.[/ul][b]Answer:[/b] Forest belt"
+},
+{
+"fp": "28a48e2ac2e24eb7",
+"field": "question_text",
+"set": true,
+"new": "Forcados, Bonny and Eket in the Niger Delta are alike in that they are"
+},
+{
+"fp": "28a48e2ac2e24eb7",
+"field": "option_b",
+"set": true,
+"new": "terminals for oil companies"
+},
+{
+"fp": "28a48e2ac2e24eb7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Forcados, Bonny and Eket are oil terminals.[br][b]Why the answer is right:[/b][ul][*]Oil terminals.[/ul][b]Why the others are wrong:[/b][ul][*]They aren't fishing ports.[/ul][b]Answer:[/b] Terminals for oil companies"
+},
+{
+"fp": "4935ac318ef94756",
+"field": "question_text",
+"set": true,
+"new": "The Nigerian towns that owed much of their 20th-century growth to the railway include"
+},
+{
+"fp": "4935ac318ef94756",
+"field": "option_a",
+"set": true,
+"new": "Lagos, Minna, Nnewi and Gusau"
+},
+{
+"fp": "4935ac318ef94756",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Enugu, Jos, Kaduna and Minna grew on rail.[br][b]Why the answer is right:[/b][ul][*]Enugu, Jos, Kaduna and Minna.[/ul][b]Why the others are wrong:[/b][ul][*]Nnewi grew on trade.[/ul][b]Answer:[/b] Enugu, Jos, Kaduna, Minna"
+},
+{
+"fp": "59dedc18aa868ef5",
+"field": "option_b",
+"set": true,
+"new": "the Mediterranean coast and the Guinea Coast"
+},
+{
+"fp": "59dedc18aa868ef5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Natal and Mozambique grow sugar.[br][b]Why the answer is right:[/b][ul][*]Mozambique and Natal.[/ul][b]Why the others are wrong:[/b][ul][*]The Guinea Coast grows cocoa.[/ul][b]Answer:[/b] Mozambique and Natal"
+},
+{
+"fp": "bd215d1708d37447",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Harbel is a rubber estate.[br][b]Why the answer is right:[/b][ul][*]Rubber.[/ul][b]Why the others are wrong:[/b][ul][*]Cocoa is Ghanaian.[/ul][b]Answer:[/b] Rubber"
+},
+{
+"fp": "5644468555c2c789",
+"field": "correct_option",
+"old": "A",
+"new": "D"
+},
+{
+"fp": "5644468555c2c789",
+"field": "question_text",
+"set": true,
+"new": "The table shows the climate of a station.[br]Month | J | F | M | A | M | J | J | A | S | O | N | D[br]Temp (°C) | 27 | 28 | 28 | 28 | 27 | 26 | 25 | 26 | 26 | 26 | 27 | 28[br]Rain (mm) | 32.5 | 52.5 | 132.5 | 225.0 | 270.0 | 370.5 | 385.0 | 295.0 | 427.5 | 427.5 | 110.0 | 110.0[br]The rainfall pattern of the station is"
+},
+{
+"fp": "5644468555c2c789",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rain all year with July and September–October peaks is a double maximum.[br][b]Why the answer is right:[/b][ul][*]Rain all year, double maxima.[/ul][b]Why the others are wrong:[/b][ul][*]There is no true dry season.[/ul][b]Answer:[/b] Rainfall throughout the year with double maxima"
+},
+{
+"fp": "17175552b0fb9ce9",
+"field": "question_text",
+"set": true,
+"new": "The table shows the climate of a station.[br]Month | J | F | M | A | M | J | J | A | S | O | N | D[br]Temp (°C) | 27 | 28 | 28 | 28 | 27 | 26 | 25 | 26 | 26 | 26 | 27 | 28[br]Rain (mm) | 32.5 | 52.5 | 132.5 | 225.0 | 270.0 | 370.5 | 385.0 | 295.0 | 427.5 | 427.5 | 110.0 | 110.0[br]The climate data are most likely those of"
+},
+{
+"fp": "17175552b0fb9ce9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rain all year and steady heat fit Warri.[br][b]Why the answer is right:[/b][ul][*]Warri.[/ul][b]Why the others are wrong:[/b][ul][*]Kaduna has a long dry season.[/ul][b]Answer:[/b] Warri"
+},
+{
+"fp": "da67a238ed5504e1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Marble, tin and columbite are Nigerian.[br][b]Why the answer is right:[/b][ul][*]Marble, tin and columbite.[/ul][b]Why the others are wrong:[/b][ul][*]Diamond isn't mined.[/ul][b]Answer:[/b] Marble, tin and columbite"
+},
+{
+"fp": "27d246285581abaa",
+"field": "question_text",
+"set": true,
+"new": "The Obudu Plateau in the Cross River area is economically noted for"
+},
+{
+"fp": "27d246285581abaa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Obudu has cattle and tourism.[br][b]Why the answer is right:[/b][ul][*]Cattle ranching and tourism.[/ul][b]Why the others are wrong:[/b][ul][*]It isn't a hydro site.[/ul][b]Answer:[/b] Cattle ranching and tourism"
+},
+{
+"fp": "c561b7bf58512980",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The tundra is empty.[br][b]Why the answer is right:[/b][ul][*]Eurasian tundra.[/ul][b]Why the others are wrong:[/b][ul][*]The Nile Valley is crowded.[/ul][b]Answer:[/b] Eurasian Tundra"
+},
+{
+"fp": "e0be1e89551a66c1",
+"field": "question_text",
+"set": true,
+"new": "Dairying is most common"
+},
+{
+"fp": "e0be1e89551a66c1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Dairying is near big cities.[br][b]Why the answer is right:[/b][ul][*]Around large cities.[/ul][b]Why the others are wrong:[/b][ul][*]Hot humid areas suit it poorly.[/ul][b]Answer:[/b] Around large cities in industrial societies"
+},
+{
+"fp": "79afafb7f1e34c3b",
+"field": "option_a",
+"set": true,
+"new": "extensive coastlines good for shipping"
+},
+{
+"fp": "79afafb7f1e34c3b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Japan's skilled workers drove growth.[br][b]Why the answer is right:[/b][ul][*]Skilled manpower.[/ul][b]Why the others are wrong:[/b][ul][*]Minerals are scarce.[/ul][b]Answer:[/b] Large pool of skilled manpower"
+},
+{
+"fp": "f77f97534bd2dcdc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Migration relieves crowded areas.[br][b]Why the answer is right:[/b][ul][*]Redistributing population.[/ul][b]Why the others are wrong:[/b][ul][*]It doesn't create jobs at home.[/ul][b]Answer:[/b] Redistributing population from high to low density area"
+},
+{
+"fp": "e4c497d219e51e92",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Locks overcome uneven levels.[br][b]Why the answer is right:[/b][ul][*]Locks and canals.[/ul][b]Why the others are wrong:[/b][ul][*]Currents can't be controlled.[/ul][b]Answer:[/b] Building locks and canals"
+},
+{
+"fp": "8536aa90893c3d20",
+"field": "option_a",
+"set": true,
+"new": "Japan and China"
+},
+{
+"fp": "8536aa90893c3d20",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The USA and England have big conurbations.[br][b]Why the answer is right:[/b][ul][*]USA and England.[/ul][b]Why the others are wrong:[/b][ul][*]Argentina has one city.[/ul][b]Answer:[/b] USA and England"
+},
+{
+"fp": "06c3ee5b71b56b6b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Good inland transport spreads industry.[br][b]Why the answer is right:[/b][ul][*]Efficient inland transport.[/ul][b]Why the others are wrong:[/b][ul][*]Capital follows.[/ul][b]Answer:[/b] Efficient inland transport"
+},
+{
+"fp": "5f6f7cf82e9f925a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Relaxed currency control eases imports.[br][b]Why the answer is right:[/b][ul][*]Relaxed currency control.[/ul][b]Why the others are wrong:[/b][ul][*]Higher tariffs cut imports.[/ul][b]Answer:[/b] Relaxation of currency control"
+},
+{
+"fp": "d8e81ac6b0059704",
+"field": "question_text",
+"set": true,
+"new": "A population with low birth and death rates has"
+},
+{
+"fp": "d8e81ac6b0059704",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Low births and deaths age a population.[br][b]Why the answer is right:[/b][ul][*]Inverted pyramid.[/ul][b]Why the others are wrong:[/b][ul][*]Broad bases are young.[/ul][b]Answer:[/b] An inverted population pyramid"
+},
+{
+"fp": "8213bf8f2b957325",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Forest reserves protect watersheds.[br][b]Why the answer is right:[/b][ul][*]Forest reservation.[/ul][b]Why the others are wrong:[/b][ul][*]Fuelwood harms.[/ul][b]Answer:[/b] Forest reservation"
+},
+{
+"fp": "acd7b520b49daa9f",
+"field": "question_text",
+"set": true,
+"new": "Which of these statements is true of warm ocean currents?"
+},
+{
+"fp": "acd7b520b49daa9f",
+"field": "option_a",
+"set": true,
+"new": "They flow from the poles to the equator"
+},
+{
+"fp": "acd7b520b49daa9f",
+"field": "option_c",
+"set": true,
+"new": "They are always found on western coasts"
+},
+{
+"fp": "acd7b520b49daa9f",
+"field": "option_d",
+"set": true,
+"new": "They flow from higher to lower latitudes"
+},
+{
+"fp": "acd7b520b49daa9f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Warm currents flow poleward.[br][b]Why the answer is right:[/b][ul][*]Equator to poles.[/ul][b]Why the others are wrong:[/b][ul][*]Cold currents flow equatorward.[/ul][b]Answer:[/b] They flow from the equator to the poles"
+},
+{
+"fp": "592232fe99b35aea",
+"field": "option_c",
+"set": true,
+"new": "Brazilian forest"
+},
+{
+"fp": "592232fe99b35aea",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Teak is a monsoon tree.[br][b]Why the answer is right:[/b][ul][*]Monsoon forest.[/ul][b]Why the others are wrong:[/b][ul][*]Equatorial forest is mixed.[/ul][b]Answer:[/b] Monsoon forest"
+},
+{
+"fp": "4f4cf2968c8b4b0a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Minerals don't renew.[br][b]Why the answer is right:[/b][ul][*]Mineral.[/ul][b]Why the others are wrong:[/b][ul][*]Water renews.[/ul][b]Answer:[/b] Mineral"
+},
+{
+"fp": "c6a67a93c59b8ee9",
+"field": "question_text",
+"set": true,
+"new": "The South Pole is in darkness from"
+},
+{
+"fp": "c6a67a93c59b8ee9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The South Pole is dark March to September.[br][b]Why the answer is right:[/b][ul][*]21 March to 22 September.[/ul][b]Why the others are wrong:[/b][ul][*]December is its summer.[/ul][b]Answer:[/b] March 21st to September 22nd of the same year"
+},
+{
+"fp": "02777dcd10853545",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Contour ridges suit gentle slopes.[br][b]Why the answer is right:[/b][ul][*]Contour ridging.[/ul][b]Why the others are wrong:[/b][ul][*]Terraces are for steep.[/ul][b]Answer:[/b] Contour ridging"
+},
+{
+"fp": "c1571bf8c42515ec",
+"field": "question_text",
+"set": true,
+"new": "An example of a rock formed from wood subjected to pressure and heat is"
+},
+{
+"fp": "c1571bf8c42515ec",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pressed wood becomes lignite.[br][b]Why the answer is right:[/b][ul][*]Lignite.[/ul][b]Why the others are wrong:[/b][ul][*]Granite is igneous.[/ul][b]Answer:[/b] Lignite"
+},
+{
+"fp": "d67b5ad9f94dda26",
+"field": "question_text",
+"set": true,
+"new": "A climate that is wet for about 10 months with a single peak, 3,000 mm of rain and mean monthly temperatures of at least 26°C is"
+},
+{
+"fp": "d67b5ad9f94dda26",
+"field": "option_d",
+"set": true,
+"new": "Warm humid subtropical (Cfa)"
+},
+{
+"fp": "d67b5ad9f94dda26",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ten wet months and 3,000 mm is monsoon.[br][b]Why the answer is right:[/b][ul][*]Tropical monsoon.[/ul][b]Why the others are wrong:[/b][ul][*]Af has no dry months.[/ul][b]Answer:[/b] Tropical monsoon (Am)"
+},
+{
+"fp": "39e3d5678ff99ed2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The basement complex is the Older Granites.[br][b]Why the answer is right:[/b][ul][*]Older granite.[/ul][b]Why the others are wrong:[/b][ul][*]Younger granites are later.[/ul][b]Answer:[/b] Older granite"
+},
+{
+"fp": "300a793976c554d6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Adaptation lets organisms survive.[br][b]Why the answer is right:[/b][ul][*]Adaptation.[/ul][b]Why the others are wrong:[/b][ul][*]Usefulness to people doesn't.[/ul][b]Answer:[/b] Its adaptation to prevailing conditions"
+},
+{
+"fp": "a6954f722a4605e4",
+"field": "question_text",
+"set": true,
+"new": "A river entering the sea across a gently sloping coastal plain where tides are weak will most likely form a"
+},
+{
+"fp": "a6954f722a4605e4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gentle coasts and weak tides make deltas.[br][b]Why the answer is right:[/b][ul][*]Delta.[/ul][b]Why the others are wrong:[/b][ul][*]Lagoons need bars.[/ul][b]Answer:[/b] Delta"
+},
+{
+"fp": "ff0fbcef1c0f2a5b",
+"field": "question_text",
+"set": true,
+"new": "What is the simplest method of rapid distance measurement in surveying?"
+},
+{
+"fp": "ff0fbcef1c0f2a5b",
+"field": "option_c",
+"set": true,
+"new": "Pacing"
+},
+{
+"fp": "ff0fbcef1c0f2a5b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Pacing is quickest.[br][b]Why the answer is right:[/b][ul][*]Pacing.[/ul][b]Why the others are wrong:[/b][ul][*]Chains take longer.[/ul][b]Answer:[/b] Pacing"
+},
+{
+"fp": "14d23bc5b9b18789",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mambilla is highest.[br][b]Why the answer is right:[/b][ul][*]Mambilla Plateau.[/ul][b]Why the others are wrong:[/b][ul][*]Oban Hills are lower.[/ul][b]Answer:[/b] Mambilla Plateau"
+},
+{
+"fp": "86c3f3efd2ad1ab8",
+"field": "question_text",
+"set": true,
+"new": "The following are advantages of a large population except"
+},
+{
+"fp": "86c3f3efd2ad1ab8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Food shortage isn't an advantage.[br][b]Why the answer is right:[/b][ul][*]Insufficient food.[/ul][b]Why the others are wrong:[/b][ul][*]A large labour force is one.[/ul][b]Answer:[/b] Insufficient food"
+},
+{
+"fp": "458848cbb4b21120",
+"field": "question_text",
+"set": true,
+"new": "The movement of people from one area to another to live there for a time or for good is"
+},
+{
+"fp": "458848cbb4b21120",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Moving home between areas is migration.[br][b]Why the answer is right:[/b][ul][*]Migration.[/ul][b]Why the others are wrong:[/b][ul][*]Transport moves goods.[/ul][b]Answer:[/b] Migration"
+},
+{
+"fp": "c3d511d37d2cc540",
+"field": "question_text",
+"set": true,
+"new": "The birth rate of a country can be raised by the following except"
+},
+{
+"fp": "c3d511d37d2cc540",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Poor health care doesn't raise births deliberately.[br][b]Why the answer is right:[/b][ul][*]Inadequate health services.[/ul][b]Why the others are wrong:[/b][ul][*]Early marriage raises births.[/ul][b]Answer:[/b] Inadequate health services"
+},
+{
+"fp": "f0dbf3278d6e3d25",
+"field": "question_text",
+"set": true,
+"new": "The following are lowland areas of Nigeria except"
+},
+{
+"fp": "f0dbf3278d6e3d25",
+"field": "option_c",
+"set": true,
+"new": "the Coastal Plain"
+},
+{
+"fp": "f0dbf3278d6e3d25",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Eastern Scarpland is upland.[br][b]Why the answer is right:[/b][ul][*]Eastern Scarpland.[/ul][b]Why the others are wrong:[/b][ul][*]The Chad Basin is lowland.[/ul][b]Answer:[/b] The Eastern Scarpland"
+},
+{
+"fp": "2fe2d1c7a0650f06",
+"field": "question_text",
+"set": true,
+"new": "The air mass that blows from the Atlantic Ocean over Nigeria and brings the rainy season is the"
+},
+{
+"fp": "2fe2d1c7a0650f06",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Moist mT air brings rain.[br][b]Why the answer is right:[/b][ul][*]Tropical maritime air mass.[/ul][b]Why the others are wrong:[/b][ul][*]cT brings the harmattan.[/ul][b]Answer:[/b] Tropical maritime airmass"
+},
+{
+"fp": "742113fdb56c4fa7",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is not a river basin in Nigeria?"
+},
+{
+"fp": "742113fdb56c4fa7",
+"field": "option_c",
+"set": true,
+"new": "The Lake Chad Basin"
+},
+{
+"fp": "742113fdb56c4fa7",
+"field": "option_d",
+"set": true,
+"new": "The Nile Basin"
+},
+{
+"fp": "742113fdb56c4fa7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Nile doesn't drain Nigeria.[br][b]Why the answer is right:[/b][ul][*]Nile Basin.[/ul][b]Why the others are wrong:[/b][ul][*]The Niger Basin is Nigeria's largest.[/ul][b]Answer:[/b] The Nile Basin"
+},
+{
+"fp": "b15afe91ad77b941",
+"field": "question_text",
+"set": true,
+"new": "The high cost of lumbering in tropical forests is mainly due to the"
+},
+{
+"fp": "b15afe91ad77b941",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Scattered species raise logging cost.[br][b]Why the answer is right:[/b][ul][*]No pure stands.[/ul][b]Why the others are wrong:[/b][ul][*]Labour is available.[/ul][b]Answer:[/b] Absence of pure stands of trees"
+},
+{
+"fp": "ed1fc98cbd5fd60e",
+"field": "question_text",
+"set": true,
+"new": "The rearing of only animals such as cattle, sheep and goats, mainly in the northern savannah, is called"
+},
+{
+"fp": "ed1fc98cbd5fd60e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rearing only animals is pastoral farming.[br][b]Why the answer is right:[/b][ul][*]Pastoral farming.[/ul][b]Why the others are wrong:[/b][ul][*]Mixed farming adds crops.[/ul][b]Answer:[/b] Pastoral Farming"
+},
+{
+"fp": "47d8d1c9d4dbe141",
+"field": "question_text",
+"set": true,
+"new": "The outer structure of the earth is made up of the following except the"
+},
+{
+"fp": "47d8d1c9d4dbe141",
+"field": "option_a",
+"set": true,
+"new": "core"
+},
+{
+"fp": "47d8d1c9d4dbe141",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The earth's outer spheres are air, water, life and rock.[br][b]Why the answer is right:[/b][ul][*]Core.[/ul][b]Why the others are wrong:[/b][ul][*]The atmosphere, biosphere and hydrosphere are outer spheres.[/ul][b]Answer:[/b] Core"
+},
+{
+"fp": "6a34e18821556368",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Air supplies oxygen.[br][b]Why the answer is right:[/b][ul][*]Oxygen for respiration.[/ul][b]Why the others are wrong:[/b][ul][*]Timber comes from forests.[/ul][b]Answer:[/b] It provides oxygen for animals and plants for respiration"
+},
+{
+"fp": "e4bf831efbad02fa",
+"field": "question_text",
+"set": true,
+"new": "The correct order of the earth's layers from the surface to the centre is"
+},
+{
+"fp": "e4bf831efbad02fa",
+"field": "option_a",
+"set": true,
+"new": "sial, mantle, sima, core"
+},
+{
+"fp": "e4bf831efbad02fa",
+"field": "option_b",
+"set": true,
+"new": "sima, sial, core, mantle"
+},
+{
+"fp": "e4bf831efbad02fa",
+"field": "option_c",
+"set": true,
+"new": "core, mantle, sima, sial"
+},
+{
+"fp": "e4bf831efbad02fa",
+"field": "option_d",
+"set": true,
+"new": "sial, sima, mantle, core"
+},
+{
+"fp": "e4bf831efbad02fa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sial, sima, mantle, core.[br][b]Why the answer is right:[/b][ul][*]That order.[/ul][b]Why the others are wrong:[/b][ul][*]The core is innermost.[/ul][b]Answer:[/b] Sial, sima, mantle, core"
+},
+{
+"fp": "e206bd45c59d0040",
+"field": "option_a",
+"set": true,
+"new": "similarity of products"
+},
+{
+"fp": "e206bd45c59d0040",
+"field": "option_b",
+"set": true,
+"new": "low level of technology"
+},
+{
+"fp": "e206bd45c59d0040",
+"field": "option_c",
+"set": true,
+"new": "colonial ties"
+},
+{
+"fp": "e206bd45c59d0040",
+"field": "option_d",
+"set": true,
+"new": "presence of trade unions"
+},
+{
+"fp": "e206bd45c59d0040",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Colonial ties set trade links.[br][b]Why the answer is right:[/b][ul][*]Colonial ties.[/ul][b]Why the others are wrong:[/b][ul][*]Products aren't similar.[/ul][b]Answer:[/b] Colonial ties"
+},
+{
+"fp": "bfd493958bdba58e",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "bfd493958bdba58e",
+"field": "question_text",
+"set": true,
+"new": "Which of the following pairs of ports lies on the North Atlantic sea route?"
+},
+{
+"fp": "bfd493958bdba58e",
+"field": "option_a",
+"set": true,
+"new": "New York and Rotterdam"
+},
+{
+"fp": "bfd493958bdba58e",
+"field": "option_b",
+"set": true,
+"new": "Lagos and Cape Town"
+},
+{
+"fp": "bfd493958bdba58e",
+"field": "option_c",
+"set": true,
+"new": "Sydney and Wellington"
+},
+{
+"fp": "bfd493958bdba58e",
+"field": "option_d",
+"set": true,
+"new": "Mombasa and Mumbai"
+},
+{
+"fp": "bfd493958bdba58e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The North Atlantic route links North America with Europe.[br][b]Why the answer is right:[/b][ul][*]New York and Rotterdam.[/ul][b]Why the others are wrong:[/b][ul][*]Lagos–Cape Town is a West African route.[/ul][b]Answer:[/b] New York and Rotterdam"
+},
+{
+"fp": "f57afbe6f1b4ecaf",
+"field": "question_text",
+"set": true,
+"new": "The condition of the lower atmosphere of a place over a short period is called"
+},
+{
+"fp": "f57afbe6f1b4ecaf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Short-term conditions are weather.[br][b]Why the answer is right:[/b][ul][*]Weather.[/ul][b]Why the others are wrong:[/b][ul][*]Climate is long-term.[/ul][b]Answer:[/b] Weather"
+},
+{
+"fp": "42d8abc80017ba64",
+"field": "question_text",
+"set": true,
+"new": "On a maximum and minimum thermometer, the difference between the day's highest and lowest temperatures gives the"
+},
+{
+"fp": "42d8abc80017ba64",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Max minus min is the diurnal range.[br][b]Why the answer is right:[/b][ul][*]Diurnal range.[/ul][b]Why the others are wrong:[/b][ul][*]The mean is the average.[/ul][b]Answer:[/b] Diurnal range of temperature"
+},
+{
+"fp": "c85e0ec10655b8e0",
+"field": "question_text",
+"set": true,
+"new": "The total surroundings of an organism in a given area is its"
+},
+{
+"fp": "c85e0ec10655b8e0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] All surroundings form the environment.[br][b]Why the answer is right:[/b][ul][*]Environment.[/ul][b]Why the others are wrong:[/b][ul][*]An ecosystem includes the organisms.[/ul][b]Answer:[/b] Environment"
+},
+{
+"fp": "094830609b0bccab",
+"field": "question_text",
+"set": true,
+"new": "Which of the following processes removes carbon from the air?"
+},
+{
+"fp": "094830609b0bccab",
+"field": "option_b",
+"set": true,
+"new": "respiration"
+},
+{
+"fp": "094830609b0bccab",
+"field": "option_c",
+"set": true,
+"new": "putrefaction"
+},
+{
+"fp": "094830609b0bccab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Plants take CO₂ from air.[br][b]Why the answer is right:[/b][ul][*]Photosynthesis.[/ul][b]Why the others are wrong:[/b][ul][*]Combustion adds carbon.[/ul][b]Answer:[/b] Photosynthesis"
+},
+{
+"fp": "a1b098f4dad47334",
+"field": "question_text",
+"set": true,
+"new": "Lines on a map joining places in the ocean with equal salinity are called"
+},
+{
+"fp": "a1b098f4dad47334",
+"field": "option_d",
+"set": true,
+"new": "isopachs"
+},
+{
+"fp": "a1b098f4dad47334",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Isohalines join equal salinity.[br][b]Why the answer is right:[/b][ul][*]Isohalines.[/ul][b]Why the others are wrong:[/b][ul][*]Isobars join pressure.[/ul][b]Answer:[/b] Isohalines"
+},
+{
+"fp": "2ae7f34bef7750d1",
+"field": "question_text",
+"set": true,
+"new": "Where the salinity of an ocean is high,"
+},
+{
+"fp": "2ae7f34bef7750d1",
+"field": "option_c",
+"set": true,
+"new": "the ocean water is light and flows at the surface towards a high salinity area"
+},
+{
+"fp": "2ae7f34bef7750d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Salty water is dense and sinks.[br][b]Why the answer is right:[/b][ul][*]Dense water creeps along the bottom.[/ul][b]Why the others are wrong:[/b][ul][*]Salty water isn't light.[/ul][b]Answer:[/b] The ocean water is dense and creeps at the bottom of the ocean towards low salinity areas"
+},
+{
+"fp": "321a4ac33dd1628f",
+"field": "question_text",
+"set": true,
+"new": "The water left in the soil after excess water has drained away following heavy rain is called"
+},
+{
+"fp": "321a4ac33dd1628f",
+"field": "option_b",
+"set": true,
+"new": "capillary water"
+},
+{
+"fp": "321a4ac33dd1628f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Water held after drainage is field capacity.[br][b]Why the answer is right:[/b][ul][*]Field capacity.[/ul][b]Why the others are wrong:[/b][ul][*]Gravitational water drains away.[/ul][b]Answer:[/b] Field capacity"
+},
+{
+"fp": "fb054ed1543fbb47",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is not a graphical way of showing statistical data?"
+},
+{
+"fp": "fb054ed1543fbb47",
+"field": "option_c",
+"set": true,
+"new": "Census report"
+},
+{
+"fp": "fb054ed1543fbb47",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A census report is a table, not a graph.[br][b]Why the answer is right:[/b][ul][*]Census report.[/ul][b]Why the others are wrong:[/b][ul][*]Choropleth and dot maps are graphic.[/ul][b]Answer:[/b] Census report"
+},
+{
+"fp": "3935b23d1cedf8c2",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is a characteristic of tropical rainforest vegetation?"
+},
+{
+"fp": "3935b23d1cedf8c2",
+"field": "option_a",
+"set": true,
+"new": "Trees do not grow in pure stands"
+},
+{
+"fp": "3935b23d1cedf8c2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rainforest trees are mixed.[br][b]Why the answer is right:[/b][ul][*]Not in pure stands.[/ul][b]Why the others are wrong:[/b][ul][*]Conical trees are conifers.[/ul][b]Answer:[/b] Trees do not grow in pure stands"
+},
+{
+"fp": "0a86c95222c929e7",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is a problem of landlocked countries?"
+},
+{
+"fp": "0a86c95222c929e7",
+"field": "option_b",
+"set": true,
+"new": "Political stability"
+},
+{
+"fp": "0a86c95222c929e7",
+"field": "option_d",
+"set": true,
+"new": "Dependence on neighbouring countries for access to the sea"
+},
+{
+"fp": "0a86c95222c929e7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Landlocked states rely on neighbours.[br][b]Why the answer is right:[/b][ul][*]Dependence on neighbours.[/ul][b]Why the others are wrong:[/b][ul][*]Freight is high, not low.[/ul][b]Answer:[/b] Dependence on neighbouring countries for access to the sea"
+},
+{
+"fp": "dbc67fd520249749",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is not a problem in harnessing solar energy?"
+},
+{
+"fp": "dbc67fd520249749",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Enough capital isn't a problem.[br][b]Why the answer is right:[/b][ul][*]Adequacy of capital.[/ul][b]Why the others are wrong:[/b][ul][*]Poor technology is a problem.[/ul][b]Answer:[/b] Adequacy of capital"
+},
+{
+"fp": "330b6e1a8fda4db7",
+"field": "question_text",
+"set": true,
+"new": "Which surveying instrument sets out lines at right angles to the main chain line?"
+},
+{
+"fp": "330b6e1a8fda4db7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An optical square sets right angles.[br][b]Why the answer is right:[/b][ul][*]Optical square.[/ul][b]Why the others are wrong:[/b][ul][*]Pegs mark stations.[/ul][b]Answer:[/b] Optical square"
+},
+{
+"fp": "a94360a153b86eb7",
+"field": "question_text",
+"set": true,
+"new": "The failure of the end point of a closed traverse to fall exactly on the starting point is the"
+},
+{
+"fp": "a94360a153b86eb7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A traverse that doesn't close has an error of closure.[br][b]Why the answer is right:[/b][ul][*]Error of closure.[/ul][b]Why the others are wrong:[/b][ul][*]Compass error is a cause.[/ul][b]Answer:[/b] Error of closure"
+},
+{
+"fp": "88df60e528511554",
+"field": "question_text",
+"set": true,
+"new": "The lowering and levelling of the earth's surface by breaking and wearing away of rock is called"
+},
+{
+"fp": "88df60e528511554",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wearing down the land is denudation.[br][b]Why the answer is right:[/b][ul][*]Denudation.[/ul][b]Why the others are wrong:[/b][ul][*]Weathering is only breaking.[/ul][b]Answer:[/b] Denudation"
+},
+{
+"fp": "d15aeaf4b9c4c2be",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is an effect of the earth's revolution?"
+},
+{
+"fp": "d15aeaf4b9c4c2be",
+"field": "option_b",
+"set": true,
+"new": "It determines the length of a year"
+},
+{
+"fp": "d15aeaf4b9c4c2be",
+"field": "option_d",
+"set": true,
+"new": "Apparent sunrise and sunset"
+},
+{
+"fp": "d15aeaf4b9c4c2be",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] One revolution is one year.[br][b]Why the answer is right:[/b][ul][*]It determines a year.[/ul][b]Why the others are wrong:[/b][ul][*]Day and night come from rotation.[/ul][b]Answer:[/b] It determines the length of a year"
+},
+{
+"fp": "3d48458850765d76",
+"field": "question_text",
+"set": true,
+"new": "The soil gains nitrogen in all the following ways except"
+},
+{
+"fp": "3d48458850765d76",
+"field": "option_c",
+"set": true,
+"new": "lightning (electrical discharge)"
+},
+{
+"fp": "3d48458850765d76",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Denitrification loses nitrogen.[br][b]Why the answer is right:[/b][ul][*]Denitrification.[/ul][b]Why the others are wrong:[/b][ul][*]Lightning adds nitrogen.[/ul][b]Answer:[/b] Denitrification"
+},
+{
+"fp": "9e8218698191485c",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is a way of controlling soil erosion?"
+},
+{
+"fp": "9e8218698191485c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Contour ploughing slows runoff.[br][b]Why the answer is right:[/b][ul][*]Contour ploughing.[/ul][b]Why the others are wrong:[/b][ul][*]Overgrazing causes erosion.[/ul][b]Answer:[/b] Contour ploughing"
+},
+{
+"fp": "7344f5331c3e32c1",
+"field": "question_text",
+"set": true,
+"new": "A highland area that separates the headstreams of rivers flowing in different directions is a"
+},
+{
+"fp": "7344f5331c3e32c1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A watershed divides headstreams.[br][b]Why the answer is right:[/b][ul][*]Watershed.[/ul][b]Why the others are wrong:[/b][ul][*]A cuesta is an escarpment.[/ul][b]Answer:[/b] Watershed"
+},
+{
+"fp": "aeee075be1579a79",
+"field": "question_text",
+"set": true,
+"new": "A layer of very fine wind-deposited sand and silt is"
+},
+{
+"fp": "aeee075be1579a79",
+"field": "option_d",
+"set": true,
+"new": "bajada"
+},
+{
+"fp": "aeee075be1579a79",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fine wind-laid silt is loess.[br][b]Why the answer is right:[/b][ul][*]Loess.[/ul][b]Why the others are wrong:[/b][ul][*]Seifs are dunes.[/ul][b]Answer:[/b] Loess"
+},
+{
+"fp": "7a69826ef0f122fa",
+"field": "question_text",
+"set": true,
+"new": "An important mineral in South Africa that attracted many white settlers is"
+},
+{
+"fp": "7a69826ef0f122fa",
+"field": "option_d",
+"set": true,
+"new": "Aluminium in Johannesburg"
+},
+{
+"fp": "7a69826ef0f122fa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Witwatersrand gold drew settlers.[br][b]Why the answer is right:[/b][ul][*]Gold on the Witwatersrand.[/ul][b]Why the others are wrong:[/b][ul][*]Copper is Zambian.[/ul][b]Answer:[/b] Gold in Witwatersrand"
+},
+{
+"fp": "a34bd93ef72a1891",
+"field": "question_text",
+"set": true,
+"new": "What does GIS stand for?"
+},
+{
+"fp": "a34bd93ef72a1891",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] GIS stands for Geographic Information System.[br][b]Why the answer is right:[/b][ul][*]Geographic Information System.[/ul][b]Why the others are wrong:[/b][ul][*]It isn't about the internet.[/ul][b]Answer:[/b] Geographic Information System"
+},
+{
+"fp": "be02fd25243238d9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kenya relies on coffee, maize and sisal.[br][b]Why the answer is right:[/b][ul][*]Coffee, maize and sisal.[/ul][b]Why the others are wrong:[/b][ul][*]Cocoa isn't Kenyan.[/ul][b]Answer:[/b] Coffee, maize and sisal"
+},
+{
+"fp": "2b658a7013cca561",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Latex is from plants.[br][b]Why the answer is right:[/b][ul][*]Latex.[/ul][b]Why the others are wrong:[/b][ul][*]Zinc and tin are minerals.[/ul][b]Answer:[/b] Latex"
+},
+{
+"fp": "c55c2c100e693dae",
+"field": "option_d",
+"set": true,
+"new": "The compass must be held vertically"
+},
+{
+"fp": "c55c2c100e693dae",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The compass is held level, not upright.[br][b]Why the answer is right:[/b][ul][*]Holding it vertically.[/ul][b]Why the others are wrong:[/b][ul][*]Removing metal is a precaution.[/ul][b]Answer:[/b] The compass must be held vertically"
+},
+{
+"fp": "fcbffcee30b78242",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is not a stage in the sequence of erosion, transport and deposition?"
+},
+{
+"fp": "fcbffcee30b78242",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Decomposition is weathering, not a denudation step.[br][b]Why the answer is right:[/b][ul][*]Decomposition.[/ul][b]Why the others are wrong:[/b][ul][*]Erosion and deposition are steps.[/ul][b]Answer:[/b] Decomposition"
+},
+{
+"fp": "5ec8aacb7f3618d4",
+"field": "option_a",
+"set": true,
+"new": "Grass → sheep → man"
+},
+{
+"fp": "5ec8aacb7f3618d4",
+"field": "option_b",
+"set": true,
+"new": "Grass → toad → grasshopper → rat"
+},
+{
+"fp": "5ec8aacb7f3618d4",
+"field": "option_c",
+"set": true,
+"new": "Grass → grasshopper → toad → snake"
+},
+{
+"fp": "5ec8aacb7f3618d4",
+"field": "option_d",
+"set": true,
+"new": "Diatoms → water fleas → small fish"
+},
+{
+"fp": "5ec8aacb7f3618d4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Toads don't eat grass.[br][b]Why the answer is right:[/b][ul][*]Grass → toad → grasshopper → rat.[/ul][b]Why the others are wrong:[/b][ul][*]Grass → grasshopper → toad → snake works.[/ul][b]Answer:[/b] Grass → toad → grasshopper → rat"
+},
+{
+"fp": "6406677aedb7dd39",
+"field": "question_text",
+"set": true,
+"new": "Which of the following activities does not control soil erosion?"
+},
+{
+"fp": "6406677aedb7dd39",
+"field": "option_c",
+"set": true,
+"new": "cover cropping"
+},
+{
+"fp": "6406677aedb7dd39",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Deforestation causes erosion.[br][b]Why the answer is right:[/b][ul][*]Deforestation.[/ul][b]Why the others are wrong:[/b][ul][*]Cover crops control it.[/ul][b]Answer:[/b] Deforestation"
+},
+{
+"fp": "6e7b53cf03308201",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is not a use of GIS?"
+},
+{
+"fp": "6e7b53cf03308201",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Funds mismanagement isn't a GIS use.[br][b]Why the answer is right:[/b][ul][*]Funds mismanagement.[/ul][b]Why the others are wrong:[/b][ul][*]Planning uses GIS.[/ul][b]Answer:[/b] Funds mismanagement"
+},
+{
+"fp": "78fdd3d2daecf270",
+"field": "question_text",
+"set": true,
+"new": "Projections of highland into lower ground, whose V-shaped contours point downhill, are"
+},
+{
+"fp": "78fdd3d2daecf270",
+"field": "option_d",
+"set": true,
+"new": "Gorges"
+},
+{
+"fp": "78fdd3d2daecf270",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Spurs point down to low ground.[br][b]Why the answer is right:[/b][ul][*]Spurs.[/ul][b]Why the others are wrong:[/b][ul][*]Valleys point upslope.[/ul][b]Answer:[/b] Spurs"
+},
+{
+"fp": "7852af4856221748",
+"field": "question_text",
+"set": true,
+"new": "A mass of igneous rock with a dome-shaped top and a level base is a"
+},
+{
+"fp": "7852af4856221748",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A dome on a flat base is a laccolith.[br][b]Why the answer is right:[/b][ul][*]Laccolith.[/ul][b]Why the others are wrong:[/b][ul][*]A lopolith is saucer-shaped.[/ul][b]Answer:[/b] Laccolith"
+},
+{
+"fp": "153c65daa1aebd05",
+"field": "question_text",
+"set": true,
+"new": "The instrument used to record earthquakes is the"
+},
+{
+"fp": "153c65daa1aebd05",
+"field": "option_a",
+"set": true,
+"new": "Hygrometer"
+},
+{
+"fp": "153c65daa1aebd05",
+"field": "option_b",
+"set": true,
+"new": "Richter scale"
+},
+{
+"fp": "153c65daa1aebd05",
+"field": "option_d",
+"set": true,
+"new": "Thermometer"
+},
+{
+"fp": "153c65daa1aebd05",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A seismograph records quakes.[br][b]Why the answer is right:[/b][ul][*]Seismograph.[/ul][b]Why the others are wrong:[/b][ul][*]The Richter scale is a scale.[/ul][b]Answer:[/b] Seismograph"
+},
+{
+"fp": "413e85e4af53302d",
+"field": "question_text",
+"set": true,
+"new": "A knife-edged ridge formed when two corries cut back on opposite sides of a mountain is"
+},
+{
+"fp": "413e85e4af53302d",
+"field": "option_d",
+"set": true,
+"new": "Arête"
+},
+{
+"fp": "413e85e4af53302d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Two corries make an arête.[br][b]Why the answer is right:[/b][ul][*]Arête.[/ul][b]Why the others are wrong:[/b][ul][*]Three or more make a pyramidal peak.[/ul][b]Answer:[/b] Arête"
+},
+{
+"fp": "5b920e915c520b1d",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is not a favourable condition for siting a settlement?"
+},
+{
+"fp": "5b920e915c520b1d",
+"field": "option_d",
+"set": true,
+"new": "Infertile soil"
+},
+{
+"fp": "5b920e915c520b1d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Infertile soil repels.[br][b]Why the answer is right:[/b][ul][*]Infertile soil.[/ul][b]Why the others are wrong:[/b][ul][*]Water attracts.[/ul][b]Answer:[/b] Infertile soil"
+},
+{
+"fp": "c16d0d03793fcc94",
+"field": "option_d",
+"set": true,
+"new": "Megalopolis"
+},
+{
+"fp": "c16d0d03793fcc94",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Merged towns form a conurbation.[br][b]Why the answer is right:[/b][ul][*]Conurbation.[/ul][b]Why the others are wrong:[/b][ul][*]A hamlet is small.[/ul][b]Answer:[/b] Conurbation"
+},
+{
+"fp": "57e247375e31387b",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is not a problem of ECOWAS?"
+},
+{
+"fp": "57e247375e31387b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Trade liberalisation is a goal.[br][b]Why the answer is right:[/b][ul][*]Trade liberalisation.[/ul][b]Why the others are wrong:[/b][ul][*]Language is a barrier.[/ul][b]Answer:[/b] Trade liberalization"
+},
+{
+"fp": "1d1320f491af3006",
+"field": "question_text",
+"set": true,
+"new": "Which of the following fruits is produced in North-West Africa?"
+},
+{
+"fp": "1d1320f491af3006",
+"field": "option_d",
+"set": true,
+"new": "Bananas"
+},
+{
+"fp": "1d1320f491af3006",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] North-West Africa grows citrus.[br][b]Why the answer is right:[/b][ul][*]Tangerines.[/ul][b]Why the others are wrong:[/b][ul][*]Pears need cool.[/ul][b]Answer:[/b] Tangerines"
+},
+{
+"fp": "00c0ba448f28e71f",
+"field": "option_b",
+"set": true,
+"new": "In West Africa, plantations are on fertile lowlands"
+},
+{
+"fp": "00c0ba448f28e71f",
+"field": "option_c",
+"set": true,
+"new": "In East Africa, plantations are managed less efficiently than in West Africa"
+},
+{
+"fp": "00c0ba448f28e71f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] West African plantations sit on fertile lowlands.[br][b]Why the answer is right:[/b][ul][*]Plantations on fertile lowlands.[/ul][b]Why the others are wrong:[/b][ul][*]Colonial rulers favoured peasants.[/ul][b]Answer:[/b] In West Africa, plantations are on fertile lowlands"
+},
+{
+"fp": "8aed4e6918d2a48e",
+"field": "option_a",
+"set": true,
+"new": "prey on one another"
+},
+{
+"fp": "8aed4e6918d2a48e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ecosystem parts interact.[br][b]Why the answer is right:[/b][ul][*]Interact.[/ul][b]Why the others are wrong:[/b][ul][*]They don't all prey.[/ul][b]Answer:[/b] Interact with one another"
+},
+{
+"fp": "43e19697b6934792",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Degradation isn't control.[br][b]Why the answer is right:[/b][ul][*]Degradation.[/ul][b]Why the others are wrong:[/b][ul][*]Afforestation controls.[/ul][b]Answer:[/b] Degradation"
+},
+{
+"fp": "a0e72954b6363f06",
+"field": "option_c",
+"set": true,
+"new": "ships' visibility"
+},
+{
+"fp": "a0e72954b6363f06",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wind deflection shows rotation.[br][b]Why the answer is right:[/b][ul][*]Deflection of winds.[/ul][b]Why the others are wrong:[/b][ul][*]The horizon is circular.[/ul][b]Answer:[/b] Deflection of winds"
+},
+{
+"fp": "77cdfdcd152122f1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Coal is fuel.[br][b]Why the answer is right:[/b][ul][*]Coal.[/ul][b]Why the others are wrong:[/b][ul][*]Granite is building stone.[/ul][b]Answer:[/b] Coal"
+},
+{
+"fp": "6845ed09b90b2095",
+"field": "question_text",
+"set": true,
+"new": "Which transport is the slowest and cheapest?"
+},
+{
+"fp": "6845ed09b90b2095",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Water is slow and cheap.[br][b]Why the answer is right:[/b][ul][*]Water.[/ul][b]Why the others are wrong:[/b][ul][*]Air is fast.[/ul][b]Answer:[/b] Water"
+},
+{
+"fp": "d06d2fdead8b35ec",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Little know-how limits rail.[br][b]Why the answer is right:[/b][ul][*]Lack of technical know-how.[/ul][b]Why the others are wrong:[/b][ul][*]Low cost isn't a limit.[/ul][b]Answer:[/b] Lack of technical know-how"
+},
+{
+"fp": "c2cf670ab1449e9b",
+"field": "question_text",
+"set": true,
+"new": "The most important ocean shipping route is the"
+},
+{
+"fp": "c2cf670ab1449e9b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The North Atlantic is busiest.[br][b]Why the answer is right:[/b][ul][*]North Atlantic route.[/ul][b]Why the others are wrong:[/b][ul][*]Panama is a canal.[/ul][b]Answer:[/b] The north atlantic route"
+},
+{
+"fp": "b402f242201e9a63",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fog troubles transport.[br][b]Why the answer is right:[/b][ul][*]Poor visibility.[/ul][b]Why the others are wrong:[/b][ul][*]Lack of erosion helps.[/ul][b]Answer:[/b] Poor visibility"
+},
+{
+"fp": "60cd3b91883e83f7",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is not a vegetation belt in Lagos State?"
+},
+{
+"fp": "60cd3b91883e83f7",
+"field": "option_d",
+"set": true,
+"new": "The coastal mangrove"
+},
+{
+"fp": "60cd3b91883e83f7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lagos has no savannah.[br][b]Why the answer is right:[/b][ul][*]Savannah.[/ul][b]Why the others are wrong:[/b][ul][*]Mangroves line its coast.[/ul][b]Answer:[/b] The savannah"
+},
+{
+"fp": "835d0f4e25ad8433",
+"field": "question_text",
+"set": true,
+"new": "All the following are functions of a village except"
+},
+{
+"fp": "835d0f4e25ad8433",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mining isn't typical of villages.[br][b]Why the answer is right:[/b][ul][*]Mining.[/ul][b]Why the others are wrong:[/b][ul][*]Shops and worship are.[/ul][b]Answer:[/b] Mining function"
+},
+{
+"fp": "3884fc3d21663603",
+"field": "question_text",
+"set": true,
+"new": "A unit formed from several local government areas is a"
+},
+{
+"fp": "3884fc3d21663603",
+"field": "option_d",
+"set": true,
+"new": "Megalopolis"
+},
+{
+"fp": "3884fc3d21663603",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Local governments make a state.[br][b]Why the answer is right:[/b][ul][*]State.[/ul][b]Why the others are wrong:[/b][ul][*]A town is smaller.[/ul][b]Answer:[/b] State"
+},
+{
+"fp": "48af71fc6285cb5e",
+"field": "question_text",
+"set": true,
+"new": "How many days does Mercury take to complete its orbit?"
+},
+{
+"fp": "48af71fc6285cb5e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mercury orbits in 88 days.[br][b]Why the answer is right:[/b][ul][*]88.[/ul][b]Why the others are wrong:[/b][ul][*]225 is Venus.[/ul][b]Answer:[/b] 88"
+},
+{
+"fp": "1b15771831269721",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Burning stops savannah reaching climax.[br][b]Why the answer is right:[/b][ul][*]Bush burning.[/ul][b]Why the others are wrong:[/b][ul][*]Mining is local.[/ul][b]Answer:[/b] Bush burning"
+},
+{
+"fp": "5078d722901bb25c",
+"field": "question_text",
+"set": true,
+"new": "A collection of buildings where people live is a"
+},
+{
+"fp": "5078d722901bb25c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Buildings with people form a settlement.[br][b]Why the answer is right:[/b][ul][*]Settlement.[/ul][b]Why the others are wrong:[/b][ul][*]Land is empty.[/ul][b]Answer:[/b] Settlement"
+},
+{
+"fp": "aeed9eabe9829c83",
+"field": "question_text",
+"set": true,
+"new": "All the following are disadvantages of compass traversing except"
+},
+{
+"fp": "aeed9eabe9829c83",
+"field": "option_b",
+"set": true,
+"new": "it is complex to use"
+},
+{
+"fp": "aeed9eabe9829c83",
+"field": "option_d",
+"set": true,
+"new": "the instruments are expensive"
+},
+{
+"fp": "aeed9eabe9829c83",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Covering big areas is an advantage.[br][b]Why the answer is right:[/b][ul][*]Use over a large area.[/ul][b]Why the others are wrong:[/b][ul][*]Cost is a disadvantage.[/ul][b]Answer:[/b] It can be used to survey a large area"
+},
+{
+"fp": "5c11322347d260c9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A traverse between known stations is closed.[br][b]Why the answer is right:[/b][ul][*]Closed traverse.[/ul][b]Why the others are wrong:[/b][ul][*]Open traverses don't close.[/ul][b]Answer:[/b] Closed traverse"
+},
+{
+"fp": "8c2ca7cde0528443",
+"field": "option_d",
+"set": true,
+"new": "The Gunter's chain"
+},
+{
+"fp": "8c2ca7cde0528443",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A clinometer measures slopes.[br][b]Why the answer is right:[/b][ul][*]Watkin's clinometer.[/ul][b]Why the others are wrong:[/b][ul][*]The optical square sets right angles.[/ul][b]Answer:[/b] The watkin's clinometer"
+},
+{
+"fp": "846adb1c9246bda5",
+"field": "option_b",
+"set": true,
+"new": "Kerinci of Sumatra"
+},
+{
+"fp": "846adb1c9246bda5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A monadnock is residual.[br][b]Why the answer is right:[/b][ul][*]Monadnock.[/ul][b]Why the others are wrong:[/b][ul][*]Fuji is volcanic.[/ul][b]Answer:[/b] Monadnock of USA"
+},
+{
+"fp": "a78773aa80dc48d7",
+"field": "question_text",
+"set": true,
+"new": "Which human activity can improve the composition of the atmosphere?"
+},
+{
+"fp": "a78773aa80dc48d7",
+"field": "option_a",
+"set": true,
+"new": "Planting trees"
+},
+{
+"fp": "a78773aa80dc48d7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Planting trees improves the air.[br][b]Why the answer is right:[/b][ul][*]Planting trees.[/ul][b]Why the others are wrong:[/b][ul][*]Felling harms it.[/ul][b]Answer:[/b] Planting trees"
+},
+{
+"fp": "a77e7303418cbde2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Shale is sedimentary.[br][b]Why the answer is right:[/b][ul][*]Shale.[/ul][b]Why the others are wrong:[/b][ul][*]Marble is metamorphic.[/ul][b]Answer:[/b] Shale"
+},
+{
+"fp": "338dee873d87bf1c",
+"field": "question_text",
+"set": true,
+"new": "These are landform-producing agents except"
+},
+{
+"fp": "338dee873d87bf1c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Storms aren't a shaping agent.[br][b]Why the answer is right:[/b][ul][*]Storms.[/ul][b]Why the others are wrong:[/b][ul][*]Waves shape coasts.[/ul][b]Answer:[/b] Storms"
+},
+{
+"fp": "4cb9e2314325baa1",
+"field": "question_text",
+"set": true,
+"new": "Urban settlements serve rural settlements by supplying"
+},
+{
+"fp": "4cb9e2314325baa1",
+"field": "option_d",
+"set": true,
+"new": "manufactured goods"
+},
+{
+"fp": "4cb9e2314325baa1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Towns supply manufactured goods.[br][b]Why the answer is right:[/b][ul][*]Manufactured goods.[/ul][b]Why the others are wrong:[/b][ul][*]Food comes from villages.[/ul][b]Answer:[/b] Manufactured goods"
+},
+{
+"fp": "74a7eb40ffc033d6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Strained relations aren't a benefit.[br][b]Why the answer is right:[/b][ul][*]Strained trade relations.[/ul][b]Why the others are wrong:[/b][ul][*]Specialisation is.[/ul][b]Answer:[/b] Strains international trade relation"
+},
+{
+"fp": "6567d8f4d63541da",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Seasons come from revolution.[br][b]Why the answer is right:[/b][ul][*]Seasonal changes.[/ul][b]Why the others are wrong:[/b][ul][*]Day and night are rotation.[/ul][b]Answer:[/b] Seasonal changes"
+},
+{
+"fp": "760cabc364087f92",
+"field": "question_text",
+"set": true,
+"new": "The following explain the concentration of industries in the eastern USA except"
+},
+{
+"fp": "760cabc364087f92",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Capital is plentiful there.[br][b]Why the answer is right:[/b][ul][*]Inadequate capital.[/ul][b]Why the others are wrong:[/b][ul][*]Markets are large.[/ul][b]Answer:[/b] Inadequate capital"
+},
+{
+"fp": "2b666f284bd546bc",
+"field": "question_text",
+"set": true,
+"new": "Sparse population in Nigeria's middle belt cannot be blamed on"
+},
+{
+"fp": "2b666f284bd546bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The middle belt has minerals.[br][b]Why the answer is right:[/b][ul][*]Absence of minerals.[/ul][b]Why the others are wrong:[/b][ul][*]Slave raids emptied it.[/ul][b]Answer:[/b] Absence of major minerals"
+},
+{
+"fp": "41ec8400901f4798",
+"field": "option_b",
+"set": true,
+"new": "Mangrove swamp forest"
+},
+{
+"fp": "41ec8400901f4798",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The rainforest yields timber.[br][b]Why the answer is right:[/b][ul][*]Rainforest.[/ul][b]Why the others are wrong:[/b][ul][*]Montane vegetation is small.[/ul][b]Answer:[/b] Rain forest"
+},
+{
+"fp": "bea6f1082a6a38c2",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "bea6f1082a6a38c2",
+"field": "question_text",
+"set": true,
+"new": "The following are uses of highlands in Nigeria except"
+},
+{
+"fp": "bea6f1082a6a38c2",
+"field": "option_a",
+"set": true,
+"new": "they take up good farmland"
+},
+{
+"fp": "bea6f1082a6a38c2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Highlands taking farmland isn't a benefit.[br][b]Why the answer is right:[/b][ul][*]They take up good farmland.[/ul][b]Why the others are wrong:[/b][ul][*]Minerals are a benefit.[/ul][b]Answer:[/b] They take up good farmland"
+},
+{
+"fp": "525f84858d8639e1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Eiffel Tower is in France.[br][b]Why the answer is right:[/b][ul][*]Eiffel Tower – Germany.[/ul][b]Why the others are wrong:[/b][ul][*]The pyramids are Egyptian.[/ul][b]Answer:[/b] Eiffel Tower - Germany"
+},
+{
+"fp": "bc4f3820034248e2",
+"field": "option_a",
+"set": true,
+"new": "Assigning spatial locations to data"
+},
+{
+"fp": "bc4f3820034248e2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Geo-referencing gives data a location.[br][b]Why the answer is right:[/b][ul][*]Assigning a location.[/ul][b]Why the others are wrong:[/b][ul][*]Acquisition is collecting.[/ul][b]Answer:[/b] Assigning spatial locations to data"
+},
+{
+"fp": "92f168935c5538ce",
+"field": "option_b",
+"set": true,
+"new": "Digitiser"
+},
+{
+"fp": "92f168935c5538ce",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A digitiser converts paper maps.[br][b]Why the answer is right:[/b][ul][*]Digitiser.[/ul][b]Why the others are wrong:[/b][ul][*]A plotter prints.[/ul][b]Answer:[/b] Digitiser"
+},
+{
+"fp": "e7a07a778f5bf052",
+"field": "correct_option",
+"old": "D",
+"new": "A"
+},
+{
+"fp": "e7a07a778f5bf052",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bush fallowing rotates land, not homes.[br][b]Why the answer is right:[/b][ul][*]Bush fallow.[/ul][b]Why the others are wrong:[/b][ul][*]Shifting cultivators move homes.[/ul][b]Answer:[/b] Bush fallow"
+},
+{
+"fp": "72fde15881219f09",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Creativity isn't a location factor.[br][b]Why the answer is right:[/b][ul][*]Creativity of people.[/ul][b]Why the others are wrong:[/b][ul][*]Ports are.[/ul][b]Answer:[/b] Creativity of people in the area"
+},
+{
+"fp": "be367a1a2e0ea7b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Coal is organic.[br][b]Why the answer is right:[/b][ul][*]Coal.[/ul][b]Why the others are wrong:[/b][ul][*]Gypsum is chemical.[/ul][b]Answer:[/b] Coal"
+},
+{
+"fp": "2d0c209fbd6c55de",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Regime is seasonal flow change.[br][b]Why the answer is right:[/b][ul][*]Seasonal variation in volume.[/ul][b]Why the others are wrong:[/b][ul][*]Load is separate.[/ul][b]Answer:[/b] Seasonal variation in the volume of water in a river"
+},
+{
+"fp": "8a1f8ab600a415b1",
+"field": "option_d",
+"set": true,
+"new": "Basalt plateau"
+},
+{
+"fp": "8a1f8ab600a415b1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jos is a dissected plateau.[br][b]Why the answer is right:[/b][ul][*]Dissected plateau.[/ul][b]Why the others are wrong:[/b][ul][*]Basalt covers only parts.[/ul][b]Answer:[/b] Dissected plateau"
+},
+{
+"fp": "bb7b14a1804625a1",
+"field": "option_d",
+"set": true,
+"new": "scattered evergreen trees"
+},
+{
+"fp": "bb7b14a1804625a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Savannah trees resist drought.[br][b]Why the answer is right:[/b][ul][*]Drought-resistant trees.[/ul][b]Why the others are wrong:[/b][ul][*]Broad leaves are forest.[/ul][b]Answer:[/b] Drought - resistant trees"
+},
+{
+"fp": "9698df0e9fca2ba0",
+"field": "option_b",
+"set": true,
+"new": "an estuarine coast"
+},
+{
+"fp": "9698df0e9fca2ba0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Raised beaches mark emergence.[br][b]Why the answer is right:[/b][ul][*]Raised beach.[/ul][b]Why the others are wrong:[/b][ul][*]Rias are submerged.[/ul][b]Answer:[/b] A raised beach"
+},
+{
+"fp": "3a45d447a90e6452",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Savannah has scrub.[br][b]Why the answer is right:[/b][ul][*]Scrub.[/ul][b]Why the others are wrong:[/b][ul][*]Dense growth is forest.[/ul][b]Answer:[/b] Scrub"
+},
+{
+"fp": "a2200135486878db",
+"field": "option_d",
+"set": true,
+"new": "It links Australia with Asia"
+},
+{
+"fp": "a2200135486878db",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The North Atlantic is busiest.[br][b]Why the answer is right:[/b][ul][*]Busiest sea route.[/ul][b]Why the others are wrong:[/b][ul][*]It doesn't link Nigeria.[/ul][b]Answer:[/b] It is the busiest sea route"
+},
+{
+"fp": "3c170f5ef3361efc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rivers meeting give confluence towns.[br][b]Why the answer is right:[/b][ul][*]Confluence town.[/ul][b]Why the others are wrong:[/b][ul][*]Nodal towns are road hubs.[/ul][b]Answer:[/b] Confluence town"
+},
+{
+"fp": "ea8c99a34d2a6458",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "ea8c99a34d2a6458",
+"field": "question_text",
+"set": true,
+"new": "The coastal regions of Sierra Leone record an annual rainfall of over"
+},
+{
+"fp": "ea8c99a34d2a6458",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Coastal Sierra Leone gets over 3,000 mm.[br][b]Why the answer is right:[/b][ul][*]Over 3,000 mm.[/ul][b]Why the others are wrong:[/b][ul][*]6,500 mm is too high.[/ul][b]Answer:[/b] 3,000 mm"
+},
+{
+"fp": "5b89ad61a8e8492e",
+"field": "question_text",
+"set": true,
+"new": "Kossou Dam is on the River"
+},
+{
+"fp": "5b89ad61a8e8492e",
+"field": "option_c",
+"set": true,
+"new": "Cunene"
+},
+{
+"fp": "5b89ad61a8e8492e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kossou is on the Bandama.[br][b]Why the answer is right:[/b][ul][*]Bandama.[/ul][b]Why the others are wrong:[/b][ul][*]Akosombo is on the Volta.[/ul][b]Answer:[/b] Bandama"
+},
+{
+"fp": "32b7c0914fe3e37a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Petroleum leads exports.[br][b]Why the answer is right:[/b][ul][*]Petroleum.[/ul][b]Why the others are wrong:[/b][ul][*]Cocoa is minor now.[/ul][b]Answer:[/b] Petroleum"
+},
+{
+"fp": "1c099b5791ad204e",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "1c099b5791ad204e",
+"field": "option_a",
+"set": true,
+"new": "South Atlantic"
+},
+{
+"fp": "1c099b5791ad204e",
+"field": "option_b",
+"set": true,
+"new": "Dead Sea"
+},
+{
+"fp": "1c099b5791ad204e",
+"field": "option_c",
+"set": true,
+"new": "Red Sea"
+},
+{
+"fp": "1c099b5791ad204e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Dead Sea is saltiest.[br][b]Why the answer is right:[/b][ul][*]Dead Sea.[/ul][b]Why the others are wrong:[/b][ul][*]The Red Sea is second.[/ul][b]Answer:[/b] Dead Sea"
+},
+{
+"fp": "2bdfb82b008e4f84",
+"field": "question_text",
+"set": true,
+"new": "Which statement is not true of the middle belt of Nigeria?"
+},
+{
+"fp": "2bdfb82b008e4f84",
+"field": "option_a",
+"set": true,
+"new": "The soil is poor in many places"
+},
+{
+"fp": "2bdfb82b008e4f84",
+"field": "option_d",
+"set": true,
+"new": "It is the most densely populated part of Nigeria"
+},
+{
+"fp": "2bdfb82b008e4f84",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The middle belt is sparse, not dense.[br][b]Why the answer is right:[/b][ul][*]Most densely populated.[/ul][b]Why the others are wrong:[/b][ul][*]It has minerals.[/ul][b]Answer:[/b] It is the most densely populated part of Nigeria"
+},
+{
+"fp": "dc93c2ad173b9757",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Enugu grew on coal mining.[br][b]Why the answer is right:[/b][ul][*]Enugu.[/ul][b]Why the others are wrong:[/b][ul][*]Ibadan is pre-colonial.[/ul][b]Answer:[/b] Enugu"
+},
+{
+"fp": "e9090ad9c0ac5b1a",
+"field": "option_a",
+"set": true,
+"new": "Thunderstorms"
+},
+{
+"fp": "e9090ad9c0ac5b1a",
+"field": "option_b",
+"set": true,
+"new": "Rainfall"
+},
+{
+"fp": "e9090ad9c0ac5b1a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wind dominates desert erosion.[br][b]Why the answer is right:[/b][ul][*]Wind.[/ul][b]Why the others are wrong:[/b][ul][*]Rivers are rare.[/ul][b]Answer:[/b] Wind"
+},
+{
+"fp": "c4fe755f4515a40d",
+"field": "question_text",
+"set": true,
+"new": "The Ogbunike Cave tourist centre is near"
+},
+{
+"fp": "c4fe755f4515a40d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ogbunike Cave is near Onitsha.[br][b]Why the answer is right:[/b][ul][*]Onitsha.[/ul][b]Why the others are wrong:[/b][ul][*]Yankari is a park.[/ul][b]Answer:[/b] Onitsha in Anambra state"
+},
+{
+"fp": "e18ebab619b0f1ca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria spans 3°E–15°E.[br][b]Why the answer is right:[/b][ul][*]3°E and 15°E.[/ul][b]Why the others are wrong:[/b][ul][*]10°E is too short.[/ul][b]Answer:[/b] 3°E and 15°E"
+},
+{
+"fp": "28f1bd5999d366d3",
+"field": "option_a",
+"set": true,
+"new": "Altitude"
+},
+{
+"fp": "28f1bd5999d366d3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Altitude is a control.[br][b]Why the answer is right:[/b][ul][*]Altitude.[/ul][b]Why the others are wrong:[/b][ul][*]Temperature is an element.[/ul][b]Answer:[/b] Altitude"
+},
+{
+"fp": "b46cf69d049d356b",
+"field": "question_text",
+"set": true,
+"new": "A cement factory is usually located near the"
+},
+{
+"fp": "b46cf69d049d356b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cement plants sit on limestone.[br][b]Why the answer is right:[/b][ul][*]Raw materials.[/ul][b]Why the others are wrong:[/b][ul][*]Labour is mobile.[/ul][b]Answer:[/b] Source of raw material"
+},
+{
+"fp": "8e18966e78ab6ab7",
+"field": "option_b",
+"set": true,
+"new": "Rwanda"
+},
+{
+"fp": "8e18966e78ab6ab7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Algeria is North African.[br][b]Why the answer is right:[/b][ul][*]Algeria.[/ul][b]Why the others are wrong:[/b][ul][*]Namibia is southern.[/ul][b]Answer:[/b] Algeria"
+},
+{
+"fp": "9764e6b600453f25",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Conservation saves forests.[br][b]Why the answer is right:[/b][ul][*]Conservation techniques.[/ul][b]Why the others are wrong:[/b][ul][*]Imports don't save them.[/ul][b]Answer:[/b] Introduce forest conservation techniques"
+},
+{
+"fp": "aed51f89b6af3b2c",
+"field": "question_text",
+"set": true,
+"new": "The following are advantages of a large population except"
+},
+{
+"fp": "aed51f89b6af3b2c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Food shortage isn't an advantage.[br][b]Why the answer is right:[/b][ul][*]Insufficient food.[/ul][b]Why the others are wrong:[/b][ul][*]A large labour force is one.[/ul][b]Answer:[/b] Insufficient food"
+},
+{
+"fp": "f71e100f714877ba",
+"field": "question_text",
+"set": true,
+"new": "The movement of people from one area to another to live there for a time or for good is"
+},
+{
+"fp": "f71e100f714877ba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Moving home between areas is migration.[br][b]Why the answer is right:[/b][ul][*]Migration.[/ul][b]Why the others are wrong:[/b][ul][*]Transport moves goods.[/ul][b]Answer:[/b] Migration"
+},
+{
+"fp": "a1378235fd34b9cd",
+"field": "correct_option",
+"old": "D",
+"new": "B"
+},
+{
+"fp": "a1378235fd34b9cd",
+"field": "question_text",
+"set": true,
+"new": "The birth rate of a country can be raised by the following except"
+},
+{
+"fp": "a1378235fd34b9cd",
+"field": "option_b",
+"set": true,
+"new": "fewer working hours"
+},
+{
+"fp": "a1378235fd34b9cd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Shorter work hours don't raise births.[br][b]Why the answer is right:[/b][ul][*]Fewer working hours.[/ul][b]Why the others are wrong:[/b][ul][*]Banning abortion raises births.[/ul][b]Answer:[/b] Fewer working hours"
+},
+{
+"fp": "07c369128f3bedde",
+"field": "question_text",
+"set": true,
+"new": "The following are lowland areas of Nigeria except"
+},
+{
+"fp": "07c369128f3bedde",
+"field": "option_c",
+"set": true,
+"new": "the Coastal Plain"
+},
+{
+"fp": "07c369128f3bedde",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Eastern Scarpland is upland.[br][b]Why the answer is right:[/b][ul][*]Eastern Scarpland.[/ul][b]Why the others are wrong:[/b][ul][*]The Chad Basin is lowland.[/ul][b]Answer:[/b] The Eastern Scarpland"
+},
+{
+"fp": "464f7e35640ffead",
+"field": "question_text",
+"set": true,
+"new": "The air mass that blows from the Atlantic Ocean over Nigeria and brings the rainy season is the"
+},
+{
+"fp": "464f7e35640ffead",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Moist mT air brings rain.[br][b]Why the answer is right:[/b][ul][*]Tropical maritime air mass.[/ul][b]Why the others are wrong:[/b][ul][*]cT brings the harmattan.[/ul][b]Answer:[/b] Tropical maritime airmass"
+},
+{
+"fp": "caa402d411cc1494",
+"field": "question_text",
+"set": true,
+"new": "The correct order of the earth's layers from the surface to the centre is"
+},
+{
+"fp": "caa402d411cc1494",
+"field": "option_a",
+"set": true,
+"new": "sial, mantle, sima, core"
+},
+{
+"fp": "caa402d411cc1494",
+"field": "option_b",
+"set": true,
+"new": "sima, sial, core, mantle"
+},
+{
+"fp": "caa402d411cc1494",
+"field": "option_c",
+"set": true,
+"new": "core, mantle, sima, sial"
+},
+{
+"fp": "caa402d411cc1494",
+"field": "option_d",
+"set": true,
+"new": "sial, sima, mantle, core"
+},
+{
+"fp": "caa402d411cc1494",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sial, sima, mantle, core.[br][b]Why the answer is right:[/b][ul][*]That order.[/ul][b]Why the others are wrong:[/b][ul][*]The core is innermost.[/ul][b]Answer:[/b] Sial, sima, mantle, core"
+},
+{
+"fp": "e206bd45c59d0040",
+"field": "correct_option",
+"old": "B",
+"new": "C"
+},
+{
+"fp": "f53ad385cea54600",
+"field": "correct_option",
+"old": "B",
+"new": "A"
+},
+{
+"fp": "f53ad385cea54600",
+"field": "question_text",
+"set": true,
+"new": "Which of the following pairs of ports lies on the North Atlantic sea route?"
+},
+{
+"fp": "f53ad385cea54600",
+"field": "option_a",
+"set": true,
+"new": "New York and Rotterdam"
+},
+{
+"fp": "f53ad385cea54600",
+"field": "option_b",
+"set": true,
+"new": "Lagos and Cape Town"
+},
+{
+"fp": "f53ad385cea54600",
+"field": "option_c",
+"set": true,
+"new": "Sydney and Wellington"
+},
+{
+"fp": "f53ad385cea54600",
+"field": "option_d",
+"set": true,
+"new": "Mombasa and Mumbai"
+},
+{
+"fp": "f53ad385cea54600",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The North Atlantic route links North America with Europe.[br][b]Why the answer is right:[/b][ul][*]New York and Rotterdam.[/ul][b]Why the others are wrong:[/b][ul][*]Lagos–Cape Town is a West African route.[/ul][b]Answer:[/b] New York and Rotterdam"
+},
+{
+"fp": "731eaf77e4f2b3a9",
+"field": "question_text",
+"set": true,
+"new": "The condition of the lower atmosphere of a place over a short period is called"
+},
+{
+"fp": "731eaf77e4f2b3a9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Short-term conditions are weather.[br][b]Why the answer is right:[/b][ul][*]Weather.[/ul][b]Why the others are wrong:[/b][ul][*]Climate is long-term.[/ul][b]Answer:[/b] Weather"
+},
+{
+"fp": "34581054bf4d96a1",
+"field": "question_text",
+"set": true,
+"new": "On a maximum and minimum thermometer, the difference between the day's highest and lowest temperatures gives the"
+},
+{
+"fp": "34581054bf4d96a1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Max minus min is the diurnal range.[br][b]Why the answer is right:[/b][ul][*]Diurnal range.[/ul][b]Why the others are wrong:[/b][ul][*]The mean is the average.[/ul][b]Answer:[/b] Diurnal range of temperature"
+},
+{
+"fp": "01298d1c2b1d1825",
+"field": "question_text",
+"set": true,
+"new": "The total surroundings of an organism in a given area is its"
+},
+{
+"fp": "01298d1c2b1d1825",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] All surroundings form the environment.[br][b]Why the answer is right:[/b][ul][*]Environment.[/ul][b]Why the others are wrong:[/b][ul][*]An ecosystem includes the organisms.[/ul][b]Answer:[/b] Environment"
+},
+{
+"fp": "4606014c7a9a219d",
+"field": "question_text",
+"set": true,
+"new": "Which of the following processes removes carbon from the air?"
+},
+{
+"fp": "4606014c7a9a219d",
+"field": "option_b",
+"set": true,
+"new": "respiration"
+},
+{
+"fp": "4606014c7a9a219d",
+"field": "option_c",
+"set": true,
+"new": "putrefaction"
+},
+{
+"fp": "4606014c7a9a219d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Plants take CO₂ from air.[br][b]Why the answer is right:[/b][ul][*]Photosynthesis.[/ul][b]Why the others are wrong:[/b][ul][*]Combustion adds carbon.[/ul][b]Answer:[/b] Photosynthesis"
+},
+{
+"fp": "6e3f22a16d41579a",
+"field": "question_text",
+"set": true,
+"new": "Lines on a map joining places in the ocean with equal salinity are called"
+},
+{
+"fp": "6e3f22a16d41579a",
+"field": "option_d",
+"set": true,
+"new": "isopachs"
+},
+{
+"fp": "6e3f22a16d41579a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Isohalines join equal salinity.[br][b]Why the answer is right:[/b][ul][*]Isohalines.[/ul][b]Why the others are wrong:[/b][ul][*]Isobars join pressure.[/ul][b]Answer:[/b] Isohalines"
+},
+{
+"fp": "42070d542cf851e9",
+"field": "question_text",
+"set": true,
+"new": "The water left in the soil after excess water has drained away following heavy rain is called"
+},
+{
+"fp": "42070d542cf851e9",
+"field": "option_b",
+"set": true,
+"new": "capillary water"
+},
+{
+"fp": "42070d542cf851e9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Water held after drainage is field capacity.[br][b]Why the answer is right:[/b][ul][*]Field capacity.[/ul][b]Why the others are wrong:[/b][ul][*]Gravitational water drains away.[/ul][b]Answer:[/b] Field capacity"
+},
+{
+"fp": "af5d275f3238a0c1",
+"field": "question_text",
+"set": true,
+"new": "The lowest part of the soil profile is the"
+},
+{
+"fp": "af5d275f3238a0c1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bedrock is lowest.[br][b]Why the answer is right:[/b][ul][*]Bedrock.[/ul][b]Why the others are wrong:[/b][ul][*]Topsoil is highest.[/ul][b]Answer:[/b] Bedrock"
+},
+{
+"fp": "95fb8df59fd3edbb",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is a problem of landlocked countries?"
+},
+{
+"fp": "95fb8df59fd3edbb",
+"field": "option_b",
+"set": true,
+"new": "Political stability"
+},
+{
+"fp": "95fb8df59fd3edbb",
+"field": "option_d",
+"set": true,
+"new": "Dependence on neighbouring countries for access to the sea"
+},
+{
+"fp": "95fb8df59fd3edbb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Landlocked states rely on neighbours.[br][b]Why the answer is right:[/b][ul][*]Dependence on neighbours.[/ul][b]Why the others are wrong:[/b][ul][*]Freight is high, not low.[/ul][b]Answer:[/b] Dependence on neighbouring countries for access to the sea"
+},
+{
+"fp": "4df91d4d9d559741",
+"field": "question_text",
+"set": true,
+"new": "Which surveying instrument sets out lines at right angles to the main chain line?"
+},
+{
+"fp": "4df91d4d9d559741",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An optical square sets right angles.[br][b]Why the answer is right:[/b][ul][*]Optical square.[/ul][b]Why the others are wrong:[/b][ul][*]Pegs mark stations.[/ul][b]Answer:[/b] Optical square"
+},
+{
+"fp": "fb4f62d2c05c9356",
+"field": "question_text",
+"set": true,
+"new": "The failure of the end point of a closed traverse to fall exactly on the starting point is the"
+},
+{
+"fp": "fb4f62d2c05c9356",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A traverse that doesn't close has an error of closure.[br][b]Why the answer is right:[/b][ul][*]Error of closure.[/ul][b]Why the others are wrong:[/b][ul][*]Compass error is a cause.[/ul][b]Answer:[/b] Error of closure"
+},
+{
+"fp": "85bdf83342bd628d",
+"field": "question_text",
+"set": true,
+"new": "The lowering and levelling of the earth's surface by breaking and wearing away of rock is called"
+},
+{
+"fp": "85bdf83342bd628d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Wearing down the land is denudation.[br][b]Why the answer is right:[/b][ul][*]Denudation.[/ul][b]Why the others are wrong:[/b][ul][*]Weathering is only breaking.[/ul][b]Answer:[/b] Denudation"
+},
+{
+"fp": "c30224c4cd790507",
+"field": "question_text",
+"set": true,
+"new": "The soil gains nitrogen in all the following ways except"
+},
+{
+"fp": "c30224c4cd790507",
+"field": "option_c",
+"set": true,
+"new": "lightning (electrical discharge)"
+},
+{
+"fp": "c30224c4cd790507",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Denitrification loses nitrogen.[br][b]Why the answer is right:[/b][ul][*]Denitrification.[/ul][b]Why the others are wrong:[/b][ul][*]Lightning adds nitrogen.[/ul][b]Answer:[/b] Denitrification"
+},
+{
+"fp": "6f8b79fff0403bf1",
+"field": "question_text",
+"set": true,
+"new": "Which of the following is a way of controlling soil erosion?"
+},
+{
+"fp": "6f8b79fff0403bf1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Contour ploughing slows runoff.[br][b]Why the answer is right:[/b][ul][*]Contour ploughing.[/ul][b]Why the others are wrong:[/b][ul][*]Overgrazing causes erosion.[/ul][b]Answer:[/b] Contour ploughing"
+},
+{
+"fp": "3dbb84eb6f9411b1",
+"field": "question_text",
+"set": true,
+"new": "A highland area that separates the headstreams of rivers flowing in different directions is a"
+},
+{
+"fp": "3dbb84eb6f9411b1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A watershed divides headstreams.[br][b]Why the answer is right:[/b][ul][*]Watershed.[/ul][b]Why the others are wrong:[/b][ul][*]A cuesta is an escarpment.[/ul][b]Answer:[/b] Watershed"
+},
+{
+"fp": "435fe77cb2b9454f",
+"field": "question_text",
+"set": true,
+"new": "An important mineral in South Africa that attracted many white settlers is"
+},
+{
+"fp": "435fe77cb2b9454f",
+"field": "option_d",
+"set": true,
+"new": "Aluminium in Johannesburg"
+},
+{
+"fp": "435fe77cb2b9454f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Witwatersrand gold drew settlers.[br][b]Why the answer is right:[/b][ul][*]Gold on the Witwatersrand.[/ul][b]Why the others are wrong:[/b][ul][*]Copper is Zambian.[/ul][b]Answer:[/b] Gold in Witwatersrand"
+},
+{
+"fp": "0966e7c038fb5fa4",
+"field": "option_a",
+"set": true,
+"new": "llanos"
+},
+{
+"fp": "0966e7c038fb5fa4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amazon forest is selvas.[br][b]Why the answer is right:[/b][ul][*]Selvas.[/ul][b]Why the others are wrong:[/b][ul][*]Pampas are grassland.[/ul][b]Answer:[/b] Selvas"
+},
+{
+"fp": "48ebe022ba3b8fb8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Dead Sea is saltiest.[br][b]Why the answer is right:[/b][ul][*]Dead Sea.[/ul][b]Why the others are wrong:[/b][ul][*]The Red Sea is second.[/ul][b]Answer:[/b] Dead sea"
+},
+{
+"fp": "3747b51c37ade225",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rivers meeting give confluence towns.[br][b]Why the answer is right:[/b][ul][*]Confluence town.[/ul][b]Why the others are wrong:[/b][ul][*]Nodal towns are road hubs.[/ul][b]Answer:[/b] Confluence town"
+},
+{
+"fp": "5c8aeefae04cc3ca",
+"field": "option_b",
+"set": true,
+"new": "tectonic"
+},
+{
+"fp": "5c8aeefae04cc3ca",
+"field": "option_c",
+"set": true,
+"new": "intermontane"
+},
+{
+"fp": "5c8aeefae04cc3ca",
+"field": "option_d",
+"set": true,
+"new": "piedmont"
+},
+{
+"fp": "5c8aeefae04cc3ca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Plateaux between folds are intermontane.[br][b]Why the answer is right:[/b][ul][*]Intermontane.[/ul][b]Why the others are wrong:[/b][ul][*]Piedmont plateaux are at the foot.[/ul][b]Answer:[/b] Intermontane"
+},
+{
+"fp": "d811ba3ea54d522c",
+"field": "option_d",
+"set": true,
+"new": "Cunene"
+},
+{
+"fp": "d811ba3ea54d522c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kossou is on the Bandama.[br][b]Why the answer is right:[/b][ul][*]Bandama.[/ul][b]Why the others are wrong:[/b][ul][*]Akosombo is on the Volta.[/ul][b]Answer:[/b] Bandama"
+},
+{
+"fp": "f0fa072f15f91051",
+"field": "option_d",
+"set": true,
+"new": "agricultural"
+},
+{
+"fp": "f0fa072f15f91051",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Villages farm.[br][b]Why the answer is right:[/b][ul][*]Agriculture.[/ul][b]Why the others are wrong:[/b][ul][*]Administration is urban.[/ul][b]Answer:[/b] Agricultural"
+},
+{
+"fp": "99e16136578f6315",
+"field": "option_a",
+"set": true,
+"new": "isopleth"
+},
+{
+"fp": "99e16136578f6315",
+"field": "option_c",
+"set": true,
+"new": "isobar"
+},
+{
+"fp": "99e16136578f6315",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Isohalines join equal salinity.[br][b]Why the answer is right:[/b][ul][*]Isohaline.[/ul][b]Why the others are wrong:[/b][ul][*]Isobars join pressure.[/ul][b]Answer:[/b] Isohaline"
+},
+{
+"fp": "cc12aa75bd0e9830",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The western zone leads industry.[br][b]Why the answer is right:[/b][ul][*]Western zone.[/ul][b]Why the others are wrong:[/b][ul][*]The north-central lags.[/ul][b]Answer:[/b] Western zone"
+},
+{
+"fp": "ad4249781db458e4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Frost action is physical.[br][b]Why the answer is right:[/b][ul][*]Frost action.[/ul][b]Why the others are wrong:[/b][ul][*]Oxidation is chemical.[/ul][b]Answer:[/b] Frost action"
+},
+{
+"fp": "2ad3cd31c4fdeb5e",
+"field": "correct_option",
+"old": "C",
+"new": "B"
+},
+{
+"fp": "2ad3cd31c4fdeb5e",
+"field": "option_a",
+"set": true,
+"new": "5,000 mm"
+},
+{
+"fp": "2ad3cd31c4fdeb5e",
+"field": "option_b",
+"set": true,
+"new": "3,000 mm"
+},
+{
+"fp": "2ad3cd31c4fdeb5e",
+"field": "option_c",
+"set": true,
+"new": "4,800 mm"
+},
+{
+"fp": "2ad3cd31c4fdeb5e",
+"field": "option_d",
+"set": true,
+"new": "6,500 mm"
+},
+{
+"fp": "2ad3cd31c4fdeb5e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Coastal Sierra Leone gets over 3,000 mm.[br][b]Why the answer is right:[/b][ul][*]Over 3,000 mm.[/ul][b]Why the others are wrong:[/b][ul][*]6,500 mm is too high.[/ul][b]Answer:[/b] 3,000 mm"
+},
+{
+"fp": "c09c08adc17f5cef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Trade within a country is internal.[br][b]Why the answer is right:[/b][ul][*]Internal trade.[/ul][b]Why the others are wrong:[/b][ul][*]Foreign trade crosses borders.[/ul][b]Answer:[/b] Internal trade"
+},
+{
+"fp": "d4c3bd6f8e4ed7f2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Loess is wind-laid.[br][b]Why the answer is right:[/b][ul][*]Loess.[/ul][b]Why the others are wrong:[/b][ul][*]Yardangs are eroded.[/ul][b]Answer:[/b] Loess"
+},
+{
+"fp": "82570f1a44c04b13",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Vapour condenses to droplets.[br][b]Why the answer is right:[/b][ul][*]Condensation.[/ul][b]Why the others are wrong:[/b][ul][*]Evaporation is the reverse.[/ul][b]Answer:[/b] Condensation"
+},
+{
+"fp": "e74cb7ac778b6ba2",
+"field": "question_text",
+"set": true,
+"new": "Which rocks form from magma solidifying within the earth's crust?"
+},
+{
+"fp": "e74cb7ac778b6ba2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Magma cooling deep forms plutonic rock.[br][b]Why the answer is right:[/b][ul][*]Plutonic rocks.[/ul][b]Why the others are wrong:[/b][ul][*]Extrusive rocks cool outside.[/ul][b]Answer:[/b] Plutonic rocks"
+},
+{
+"fp": "5a8e5b9a420d9ca3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Crater lakes fill dead volcanoes.[br][b]Why the answer is right:[/b][ul][*]Extinct volcanoes.[/ul][b]Why the others are wrong:[/b][ul][*]Active ones boil water off.[/ul][b]Answer:[/b] That have extinct volcanoes"
+},
+{
+"fp": "4e5e27bda67ca259",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Savannah has scrub.[br][b]Why the answer is right:[/b][ul][*]Scrub.[/ul][b]Why the others are wrong:[/b][ul][*]Dense growth is forest.[/ul][b]Answer:[/b] Scrub"
+},
+{
+"fp": "387a86ee49096634",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A hygrometer measures humidity.[br][b]Why the answer is right:[/b][ul][*]Hygrometer.[/ul][b]Why the others are wrong:[/b][ul][*]A barometer measures pressure.[/ul][b]Answer:[/b] Hygrometer"
+},
+{
+"fp": "a24ed80ee0a94ed8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Religion isn't the main barrier.[br][b]Why the answer is right:[/b][ul][*]Religion.[/ul][b]Why the others are wrong:[/b][ul][*]Currency is a barrier.[/ul][b]Answer:[/b] Religion"
+},
+{
+"fp": "556820389bf624e9",
+"field": "question_text",
+"set": true,
+"new": "Which of the following landforms results from parallel faulting?"
+},
+{
+"fp": "556820389bf624e9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Parallel faulting makes rift valleys.[br][b]Why the answer is right:[/b][ul][*]Rift valley.[/ul][b]Why the others are wrong:[/b][ul][*]Dykes are intrusions.[/ul][b]Answer:[/b] Rift valley"
+},
+{
+"fp": "f2fbfc475d46f876",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "2e3e0e0fc98b4536",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "a3618be2f3a32e9d",
+"field": "picture",
+"new": "needed"
+},
+{
+"fp": "da39119e05d3e983",
+"field": "picture",
+"new": "needed"
 }
 ]
