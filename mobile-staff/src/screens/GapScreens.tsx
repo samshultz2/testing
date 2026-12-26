@@ -33,7 +33,7 @@ function Chips({ items, value, onChange }: { items: { value: any; label: string;
         return (
           <Pressable key={String(it.value)} onPress={() => onChange(it.value)} style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, paddingVertical: 7, borderRadius: 99, backgroundColor: on ? C.ink : C.card, borderWidth: 1, borderColor: on ? C.ink : C.line }}>
             <Text style={{ color: (on ? C.bg : C.slate), fontWeight: '600' }}>{it.label}</Text>
-            {it.count != null ? <Text style={{ color: tfg(on ? '#e0e7ff' : C.muted), fontSize: 12, marginLeft: 5 }}>{it.count}</Text> : null}
+            {it.count != null ? <Text style={{ color: on ? C.bg : tfg(C.muted), opacity: on ? 0.7 : 1, fontSize: 12, marginLeft: 5 }}>{it.count}</Text> : null}
           </Pressable>
         );
       })}

@@ -57,7 +57,7 @@ export function GenWeek({ grid, ppd, breakAfter, line, onPeriod, day: d0 }:
             <Pressable key={n} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`${n}, ${pl(c, 'period')}`} onPress={() => setDay(i)}
               style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: on ? C.ink : C.card, borderWidth: 1, borderColor: on ? C.ink : C.line }}>
               <Text style={{ fontWeight: '800', color: (on ? C.bg : C.ink) }}>{n}</Text>
-              <Text style={{ fontSize: 11.5, color: tfg(on ? '#e0e7ff' : C.muted) }}>{c}/{periods.length}</Text>
+              <Text style={{ fontSize: 11.5, color: on ? C.bg : tfg(C.muted), opacity: on ? 0.7 : 1 }}>{c}/{periods.length}</Text>
             </Pressable>
           );
         })}

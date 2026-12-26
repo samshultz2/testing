@@ -237,7 +237,7 @@ export function TtEditScreen({ navigation, route }: any) {
                 <Pressable key={n} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={name} onPress={() => setDay(n)}
                   style={{ flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 12, backgroundColor: on ? C.ink : C.card, borderWidth: 1, borderColor: on ? C.ink : C.line }}>
                   <Text style={{ fontWeight: '800', color: (on ? C.bg : C.ink) }}>{SHORT[n] || name.slice(0, 3)}</Text>
-                  <Text style={{ fontSize: 11.5, color: tfg(on ? '#e0e7ff' : C.muted) }}>{c}</Text>
+                  <Text style={{ fontSize: 11.5, color: on ? C.bg : tfg(C.muted), opacity: on ? 0.7 : 1 }}>{c}</Text>
                 </Pressable>
               );
             })}

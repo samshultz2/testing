@@ -36,7 +36,7 @@ function Tabs({ items, value, onChange }: { items: [string, string, IconName, nu
               backgroundColor: tbg(on ? C.brand : '#fff'), borderWidth: 1, borderColor: tbd(on ? C.brand : '#e2e8f0') }}>
             <Icon name={icon} size={15} color={tfg(on ? '#fff' : C.muted)} style={{ marginRight: 6 }} />
             <Text style={{ color: tfg(on ? '#fff' : C.ink), fontWeight: '700', fontSize: 13.5 }}>{label}</Text>
-            {n ? <Text style={{ color: tfg(on ? '#e0e7ff' : C.muted), fontSize: 12, marginLeft: 5 }}>{n}</Text> : null}
+            {n ? <Text style={{ color: on ? C.bg : tfg(C.muted), opacity: on ? 0.7 : 1, fontSize: 12, marginLeft: 5 }}>{n}</Text> : null}
           </Pressable>
         );
       })}
