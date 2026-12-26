@@ -164,6 +164,9 @@ def main(argv=None):
     ap.add_argument('--subdomain', help='The school (default: the first active one).')
     ap.add_argument('--apply', action='store_true', help='Make the changes (default: only show them).')
     ap.add_argument('--quiet', action='store_true', help='Print totals only.')
+    ap.add_argument('--all', action='store_true',
+                    help='Every repeated wording, not only those the fix file names (reaches copies '
+                         'whose bad fixes were later taken out of the file).')
     args = ap.parse_args(argv)
     from utils import tenancy, tenant_admin      # loads the settings (and the backup key) first
     tenancy.init_control_plane()
@@ -181,7 +184,8 @@ def main(argv=None):
         return 1
     app = tenant_admin.tenant_app(targets[0].database_url)
     with app.app_context():
-        done = restore(old, write=args.apply, log=(lambda *_: None) if args.quiet else print)
+        done = restore(old, write=args.apply, log=(lambda *_: None) if args.quiet else print,
+                       touched_only=not args.all)
     if done is None:
         return 1
     print('%d questions in the backup; %d cop%s %s: %s' % (
