@@ -7,7 +7,7 @@ StudyBookmark rows. Only bank questions that are ready to use are offered
 (questions waiting for a picture are held back, as in a mock).
 """
 import random
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from sqlalchemy import func
 
@@ -1380,10 +1380,17 @@ def record_round(student, subject_id, mode, correct, answered, asked, topic=None
 ROUND_LABEL = {'practice': 'Practice', 'quiz': 'Timed quiz', 'drill': 'Quick drill', 'steps': 'Learn in steps'}
 
 
-def recent_rounds(student, subject_id=None, limit=10):
-    """The student's latest finished sets, newest first, ready to show."""
+ROUND_SHOWN_FOR = timedelta(hours=1)     # a finished set's score stays on the list this long
+
+
+def recent_rounds(student, subject_id=None, limit=10, shown_for=ROUND_SHOWN_FOR):
+    """The student's latest finished sets, newest first, ready to show. Only
+    sets finished within ``shown_for`` (an hour) are listed, so the list is
+    about the session in hand; the scores stay saved for reports."""
     from models import StudyRound
     q = StudyRound.query.filter(StudyRound.student_id == student.id)
+    if shown_for is not None:
+        q = q.filter(StudyRound.created_at >= datetime.now() - shown_for)
     if subject_id:
         q = q.filter(StudyRound.subject_id == subject_id)
     out = []

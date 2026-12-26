@@ -62,3 +62,23 @@ def test_app_saves_and_lists_the_score(app, client, rounds):
     assert sub['rounds'][0]['step'] == 'Step 1: Basics' and sub['rounds'][0]['correct'] == 4
     q = client.get('/api/v1/study/subjects/%d/questions?mode=practice&n=5&topic=Acids' % sids[1], headers=_h(t)).get_json()
     assert q.get('subject_id') == sids[1] or q.get('code') == 'empty'
+
+
+def test_scores_leave_the_list_an_hour_after_the_set(app, client, rounds):
+    """'Your recent scores' shows only sets finished in the last hour; older
+    ones stay saved but are no longer listed (website and app)."""
+    from datetime import datetime, timedelta
+    _c, sids, stid = rounds
+    with app.app_context():
+        db.session.add_all([
+            StudyRound(student_id=stid, subject_id=sids[1], mode='quiz', correct=3, answered=4, asked=4,
+                       created_at=datetime.now() - timedelta(minutes=20)),
+            StudyRound(student_id=stid, subject_id=sids[1], mode='drill', correct=1, answered=4, asked=4,
+                       created_at=datetime.now() - timedelta(minutes=70))])
+        db.session.commit()
+    t = _tok(app, client, stid)
+    r = client.post('/api/v1/study/round', headers=_h(t),
+                    json={'subject_id': sids[1], 'mode': 'steps', 'correct': 2, 'answered': 2, 'asked': 2}).get_json()
+    assert [x['mode'] for x in r['rounds']] == ['steps', 'quiz']
+    with app.app_context():
+        assert StudyRound.query.filter_by(student_id=stid).count() == 3     # the old one is still saved
