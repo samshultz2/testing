@@ -14,6 +14,7 @@ topic and passage. No student data. Questions with a picture are left out
     python scripts/export_unexplained_questions.py --subject chemistry --include-ai   # AI-written ones too
     python scripts/export_unexplained_questions.py --subject "physics, government, economics"   # several at once
     python scripts/export_unexplained_questions.py --all                    # every subject in one file
+    python scripts/export_unexplained_questions.py --all --skip "english, maths"   # every subject but these
 
 The file is written to static/uq-<random>.json.gz so it can be downloaded
 from the site; delete it once it has been downloaded.
@@ -80,19 +81,28 @@ def _subjects(name):
     return [s for s in Subject.query.all() if {_kind(s), (s.name or '').lower(), norm_subject(s.name)} & want]
 
 
-def export(subject, part=1, include_ai=False, pictures=False, size=PART_SIZE):
+def _named(subject):
+    found, seen = [], set()
+    for name in (n.strip() for n in subject.split(',')):
+        for s in _subjects(name) if name else []:
+            if s.id not in seen:
+                seen.add(s.id)
+                found.append(s)
+    return found
+
+
+def export(subject, part=1, include_ai=False, pictures=False, size=PART_SIZE, skip=None):
     """(rows of this part, how many there are in all). ``subject``: one name,
-    several separated by commas, or None for every subject."""
+    several separated by commas, or None for every subject. ``skip``: subjects
+    to leave out, named the same way."""
     from models import Subject
     if subject is None:
         found = Subject.query.all()
     else:
-        found, seen = [], set()
-        for name in (n.strip() for n in subject.split(',')):
-            for s in _subjects(name) if name else []:
-                if s.id not in seen:
-                    seen.add(s.id)
-                    found.append(s)
+        found = _named(subject)
+    if skip:
+        out = {s.id for s in _named(skip)}
+        found = [s for s in found if s.id not in out]
     subs = {s.id: s.name for s in found}
     q = wanted(list(subs), include_ai=include_ai, pictures=pictures)
     rows = [dict(_row(x), subject=subs[x.subject_id])
@@ -117,6 +127,7 @@ def main(argv=None):
     ap.add_argument('--subdomain', help='The school to read (default: the first active one).')
     ap.add_argument('--subject', nargs='+', help='e.g. chemistry, government (omit to list the subjects).')
     ap.add_argument('--all', action='store_true', help='Every subject, in one file.')
+    ap.add_argument('--skip', nargs='+', help='Subjects to leave out, e.g. --skip "english, maths".')
     ap.add_argument('--part', type=int, default=1, help='Which part to export (1, 2, 3...).')
     ap.add_argument('--size', type=int, default=PART_SIZE, help='Questions per part (default %d).' % PART_SIZE)
     ap.add_argument('--include-ai', action='store_true', help='Also questions whose explanation the AI wrote.')
@@ -148,7 +159,8 @@ def main(argv=None):
         subject = None if args.all else ' '.join(args.subject)
         size = max(1, args.size)
         data, total = export(subject, part=max(1, args.part), include_ai=args.include_ai,
-                             pictures=args.with_pictures, size=size)
+                             pictures=args.with_pictures, size=size,
+                             skip=' '.join(args.skip) if args.skip else None)
         subject = subject or 'any subject'
     if not data:
         print('Nothing to export for %s (part %d).' % (subject, args.part))

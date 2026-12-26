@@ -223,6 +223,8 @@ def test_export_questions_with_no_explanation(app):
         db.session.add(MockJAMBQuestion(subject_id=s2.id, question_text='UQ geo', option_a='a', correct_option='A', marks=1))
         db.session.commit()
         rows, total = uq.export('%s, %s' % (s.name, s2.name))
+        skipped, _ = uq.export('%s, %s' % (s.name, s2.name), skip=s2.name)
+        assert skipped and all(r['subject'] == s.name for r in skipped)
         assert total == 3 and {r['subject'] for r in rows} == {s.name, s2.name}
         rows, total = uq.export(None)
         assert {'UQ none', 'UQ theory', 'UQ geo'} <= {r['q'] for r in rows} or total > len(rows)
