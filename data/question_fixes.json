@@ -176125,5 +176125,920 @@
 "set": true,
 "new": "[b](a) Observations[/b][br]Specimen readings (your own readings will differ slightly, but should follow the same pattern):[br]e.m.f. of the cell, E = 3.0 V[br]\\begin{tabular}{|c|c|c|}\n\\hline\nR (Ω) & I (A) & V (V) \\\\ \\hline\n1 & 0.600 & 0.900 \\\\ \\hline\n2 & 0.500 & 0.750 \\\\ \\hline\n4 & 0.375 & 0.562 \\\\ \\hline\n6 & 0.300 & 0.450 \\\\ \\hline\n8 & 0.250 & 0.375 \\\\ \\hline\n\\end{tabular}[br][b]Graph[/b] of V against I: a straight line through the origin.[br][img: /static/uploads/mock_jamb/fig-e8d0758fa627c280.png][br][b]Slope[/b][br]\\(s = \\frac{\\Delta V}{\\Delta I} = \\frac{0.855 - 0.405}{0.57 - 0.27} = \\frac{0.450}{0.30} = 1.5\\ \\Omega\\)[br][b]What this means:[/b] the voltmeter is across the constantan wire, so \\(V = IR_w\\). The straight line through the origin shows the wire obeys Ohm's law, and the slope is the resistance of the wire: 1.5 Ω.[br][b]Precautions[/b][ul][*]I made sure all connections were tight and the terminals clean.[*]I opened the key whenever readings were not being taken, so that the cell did not run down.[*]I avoided parallax error when reading the meters (and the metre rule).[*]I checked and corrected the zero error of the meters.[*]I repeated each reading and took the average.[/ul][b](b)(i)[/b] Identical cells in parallel: last longer (each cell supplies only part of the current); have a smaller combined internal resistance, so they can give a larger current; keep working if one cell fails. (Their combined e.m.f. is the same as that of one cell.)[br][b](ii)[/b] Any two of: a high resistivity, so a short length gives a large resistance; a low temperature coefficient of resistance, so the resistance hardly changes when it warms up; a high melting point, so it can carry current without burning out; it should not corrode or oxidise easily.",
 "ofp": "da39a3ee5e6b4b0d"
+},
+{
+"fp": "1df92c64551b181e",
+"field": "question_text",
+"set": true,
+"new": "In the experiment shown above, air is passed through concentrated tetraoxosulphate(VI) acid and then over heated copper turnings, and the gas X is collected in a gas syringe. X is a mixture of nitrogen, carbon(IV) oxide and",
+"ofp": "16f238ac9306693f"
+},
+{
+"fp": "1df92c64551b181e",
+"field": "option_a",
+"set": true,
+"new": "water vapour",
+"ofp": "16f238ac9306693f"
+},
+{
+"fp": "1df92c64551b181e",
+"field": "option_b",
+"set": true,
+"new": "impurities",
+"ofp": "16f238ac9306693f"
+},
+{
+"fp": "1df92c64551b181e",
+"field": "option_c",
+"set": true,
+"new": "noble (inert) gases",
+"ofp": "16f238ac9306693f"
+},
+{
+"fp": "1df92c64551b181e",
+"field": "option_d",
+"set": true,
+"new": "oxygen",
+"ofp": "16f238ac9306693f"
+},
+{
+"fp": "1df92c64551b181e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Each part of the apparatus removes one component of air; whatever is not removed ends up in X.[br][b]Why the answer is right:[/b][ul][*]Concentrated tetraoxosulphate(VI) acid is a drying agent: it removes water vapour from the air.[*]Heated copper turnings react with oxygen to form copper(II) oxide (\\(2\\text{Cu} + \\text{O}_2 \\rightarrow 2\\text{CuO}\\)), so the oxygen is removed.[*]Nitrogen, carbon(IV) oxide and the noble (inert) gases such as argon do not react with either, so they pass through and are collected as X.[/ul][b]Why the others are wrong:[/b][ul][*]Water vapour is absorbed by the concentrated acid.[*]Oxygen is used up by the hot copper, which turns black.[*]'Impurities' is too vague; the remaining part of air is the noble gases, mainly argon.[/ul][b]Answer:[/b] Noble (inert) gases[br][b]Remember:[/b] Conc. H₂SO₄ removes water vapour; hot copper removes oxygen; KOH/NaOH would remove CO₂.",
+"ofp": "16f238ac9306693f"
+},
+{
+"fp": "78d7de23bc1bdb84",
+"field": "question_text",
+"set": true,
+"new": "A sample of gastric juice was tested as shown in the table below.\n\\begin{tabular}{|c|c|}\n\\hline\nTest & Observation \\\\ \\hline\nBlue litmus paper dipped into the gastric juice & The paper turns red \\\\ \\hline\nRed litmus paper dipped into the gastric juice & No change \\\\ \\hline\n\\end{tabular}\nIt can be concluded that gastric juice",
+"ofp": "b20ab05d8f26f75c"
+},
+{
+"fp": "78d7de23bc1bdb84",
+"field": "option_a",
+"set": true,
+"new": "contains enzymes",
+"ofp": "b20ab05d8f26f75c"
+},
+{
+"fp": "78d7de23bc1bdb84",
+"field": "option_b",
+"set": true,
+"new": "is acidic",
+"ofp": "b20ab05d8f26f75c"
+},
+{
+"fp": "78d7de23bc1bdb84",
+"field": "option_c",
+"set": true,
+"new": "is a mixture",
+"ofp": "b20ab05d8f26f75c"
+},
+{
+"fp": "78d7de23bc1bdb84",
+"field": "option_d",
+"set": true,
+"new": "has a pH of 7",
+"ofp": "b20ab05d8f26f75c"
+},
+{
+"fp": "78d7de23bc1bdb84",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Litmus is an indicator: acids turn blue litmus red, alkalis turn red litmus blue, and neutral solutions change neither.[br][b]Why the answer is right:[/b][ul][*]Blue litmus turned red, so the gastric juice is acidic.[*]Red litmus stayed red, which agrees: an acid does not change red litmus.[*](Gastric juice is acidic because it contains hydrochloric acid made by the stomach wall.)[/ul][b]Why the others are wrong:[/b][ul][*]The litmus test tells us nothing about enzymes, even though gastric juice does contain pepsin.[*]Whether it is a mixture cannot be decided from a litmus test.[*]A pH of 7 is neutral; a neutral solution would not turn blue litmus red.[/ul][b]Answer:[/b] Is acidic[br][b]Remember:[/b] Acid: blue litmus → red. Alkali: red litmus → blue.",
+"ofp": "b20ab05d8f26f75c"
+},
+{
+"fp": "78d7de23bc1bdb84",
+"field": "picture",
+"new": "not_needed",
+"ofp": "b20ab05d8f26f75c"
+},
+{
+"fp": "48d186f4548c78a5",
+"field": "question_text",
+"set": true,
+"new": "The table below shows the international trade statistics of a country for six years (values in N million).\n\\begin{tabular}{|c|c|c|c|c|}\n\\hline\nYear & Agricultural exports & Mineral exports & Industrial exports & Industrial imports \\\\ \\hline\n1975 & 400 & 600 & 50 & 500 \\\\ \\hline\n1976 & 410 & 800 & 55 & 600 \\\\ \\hline\n1977 & 420 & 1000 & 60 & 700 \\\\ \\hline\n1978 & 430 & 1300 & 70 & 800 \\\\ \\hline\n1979 & 440 & 1600 & 80 & 900 \\\\ \\hline\n1980 & 450 & 2000 & 90 & 1000 \\\\ \\hline\n\\end{tabular}\nWhich of the following statements is correct?",
+"ofp": "b54fa5426b429382"
+},
+{
+"fp": "48d186f4548c78a5",
+"field": "option_a",
+"set": true,
+"new": "The value of industrial exports is declining",
+"ofp": "b54fa5426b429382"
+},
+{
+"fp": "48d186f4548c78a5",
+"field": "option_b",
+"set": true,
+"new": "The value of industrial imports is constant",
+"ofp": "b54fa5426b429382"
+},
+{
+"fp": "48d186f4548c78a5",
+"field": "option_c",
+"set": true,
+"new": "The share of agricultural exports in total exports is increasing",
+"ofp": "b54fa5426b429382"
+},
+{
+"fp": "48d186f4548c78a5",
+"field": "option_d",
+"set": true,
+"new": "The share of agricultural exports in total exports is decreasing",
+"ofp": "b54fa5426b429382"
+},
+{
+"fp": "48d186f4548c78a5",
+"field": "option_e",
+"set": true,
+"new": "The value of mineral exports is declining",
+"ofp": "b54fa5426b429382"
+},
+{
+"fp": "48d186f4548c78a5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A 'share' is a percentage of the total, so it can fall even when the value itself rises, if the other items rise faster.[br][b]Why the answer is right:[/b][ul][*]Total exports in 1975 = 400 + 600 + 50 = N1,050 million; agriculture's share = 400 ÷ 1,050 ≈ 38%.[*]Total exports in 1980 = 450 + 2,000 + 90 = N2,540 million; agriculture's share = 450 ÷ 2,540 ≈ 18%.[*]Agricultural exports grew only a little while mineral exports grew very fast, so the share of agriculture fell every year.[/ul][b]Why the others are wrong:[/b][ul][*]Industrial exports rose from N50 million to N90 million, so they are not declining.[*]Industrial imports rose from N500 million to N1,000 million, so they are not constant.[*]The share of agriculture fell (38% to 18%); it did not increase.[*]Mineral exports rose from N600 million to N2,000 million.[/ul][b]Answer:[/b] The share of agricultural exports in total exports is decreasing[br][b]Remember:[/b] Value and share are different: always work out the share as a percentage of the total.",
+"ofp": "b54fa5426b429382"
+},
+{
+"fp": "48d186f4548c78a5",
+"field": "picture",
+"new": "not_needed",
+"ofp": "b54fa5426b429382"
+},
+{
+"fp": "1354c2a80d6be734",
+"field": "question_text",
+"set": true,
+"new": "The table below summarises production conditions in countries I and II.\n\\begin{tabular}{|c|c|c|}\n\\hline\nCountry & Cocoa (tonnes per worker) & Cloth (metres per worker) \\\\ \\hline\nI & 20 & 30 \\\\ \\hline\nII & 10 & 25 \\\\ \\hline\n\\end{tabular}\nFrom the table, we can correctly say, with respect to international trade, that",
+"ofp": "af80131d99b3bdce"
+},
+{
+"fp": "1354c2a80d6be734",
+"field": "option_a",
+"set": true,
+"new": "country I has an absolute disadvantage in the production of both cocoa and cloth",
+"ofp": "af80131d99b3bdce"
+},
+{
+"fp": "1354c2a80d6be734",
+"field": "option_b",
+"set": true,
+"new": "country I has an absolute advantage in the production of both cocoa and cloth",
+"ofp": "af80131d99b3bdce"
+},
+{
+"fp": "1354c2a80d6be734",
+"field": "option_c",
+"set": true,
+"new": "country II has an absolute advantage in the production of both cocoa and cloth",
+"ofp": "af80131d99b3bdce"
+},
+{
+"fp": "1354c2a80d6be734",
+"field": "option_d",
+"set": true,
+"new": "country II has a comparative advantage in the production of cocoa",
+"ofp": "af80131d99b3bdce"
+},
+{
+"fp": "1354c2a80d6be734",
+"field": "option_e",
+"set": true,
+"new": "country II should leave the production of both cocoa and cloth to country I",
+"ofp": "af80131d99b3bdce"
+},
+{
+"fp": "1354c2a80d6be734",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A country has an absolute advantage in a good when the same resources (here, one worker) produce more of it than in the other country.[br][b]Why the answer is right:[/b][ul][*]Cocoa: a worker in country I produces 20 tonnes, against 10 tonnes in country II.[*]Cloth: a worker in country I produces 30 metres, against 25 metres in country II.[*]Country I produces more of both goods with the same labour, so it has an absolute advantage in both.[/ul][b]Why the others are wrong:[/b][ul][*]Country I is better at both goods, so it has no absolute disadvantage.[*]Country II produces less of both goods, so it has no absolute advantage.[*]Comparative advantage: I is 2 times as good at cocoa (20 ÷ 10) but only 1.2 times as good at cloth (30 ÷ 25), so I has the comparative advantage in cocoa and II in cloth.[*]Trade still benefits both: II should specialise in cloth, where its disadvantage is smallest.[/ul][b]Answer:[/b] Country I has an absolute advantage in the production of both cocoa and cloth[br][b]Remember:[/b] Absolute advantage compares output per worker; comparative advantage compares opportunity costs.",
+"ofp": "af80131d99b3bdce"
+},
+{
+"fp": "1354c2a80d6be734",
+"field": "picture",
+"new": "not_needed",
+"ofp": "af80131d99b3bdce"
+},
+{
+"fp": "d720cbafd184da37",
+"field": "question_text",
+"set": true,
+"new": "The table below shows the Gross National Product (GNP) of a country for two years.\n\\begin{tabular}{|c|c|}\n\\hline\nYear & GNP (N million) \\\\ \\hline\n1980 & 50,000 \\\\ \\hline\n1981 & 59,000 \\\\ \\hline\n\\end{tabular}\nWhat is the growth rate of GNP?",
+"ofp": "a7439e2a388c8fb1"
+},
+{
+"fp": "d720cbafd184da37",
+"field": "option_a",
+"set": true,
+"new": "18%",
+"ofp": "a7439e2a388c8fb1"
+},
+{
+"fp": "d720cbafd184da37",
+"field": "option_b",
+"set": true,
+"new": "10%",
+"ofp": "a7439e2a388c8fb1"
+},
+{
+"fp": "d720cbafd184da37",
+"field": "option_c",
+"set": true,
+"new": "6.7%",
+"ofp": "a7439e2a388c8fb1"
+},
+{
+"fp": "d720cbafd184da37",
+"field": "option_d",
+"set": true,
+"new": "0.5%",
+"ofp": "a7439e2a388c8fb1"
+},
+{
+"fp": "d720cbafd184da37",
+"field": "option_e",
+"set": true,
+"new": "4.1%",
+"ofp": "a7439e2a388c8fb1"
+},
+{
+"fp": "d720cbafd184da37",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Growth rate of GNP):[/b] \\(\\text{Growth rate} = \\frac{\\text{GNP}_{\\text{new}} - \\text{GNP}_{\\text{old}}}{\\text{GNP}_{\\text{old}}} \\times 100\\%\\)[br][b]Find:[/b] \\(\\text{Growth rate of GNP}\\)[br][b]Solution:[/b][br]\\(\\text{Increase} = 59{,}000 - 50{,}000 = \\text{N}9{,}000\\text{ million}\\)[br]\\(\\text{Growth rate} = \\frac{9{,}000}{50{,}000} \\times 100\\% = 18\\%\\)[br][b]Answer:[/b] 18%[br][b]Watch out:[/b] Dividing the increase by the new GNP (9,000 ÷ 59,000 ≈ 15%): always divide by the earlier (base) year.",
+"ofp": "a7439e2a388c8fb1"
+},
+{
+"fp": "d720cbafd184da37",
+"field": "picture",
+"new": "not_needed",
+"ofp": "a7439e2a388c8fb1"
+},
+{
+"fp": "0e8d3d04270e6270",
+"field": "question_text",
+"set": true,
+"new": "The table below shows the number of people engaged in various occupations in a country.\n\\begin{tabular}{|c|c|}\n\\hline\nOccupation & Number of people \\\\ \\hline\nFarming & 3,500,000 \\\\ \\hline\nFishing & 1,000,000 \\\\ \\hline\nMining & 500,000 \\\\ \\hline\nManufacturing & 750,000 \\\\ \\hline\nConstruction & 250,000 \\\\ \\hline\nTrading & 2,500,000 \\\\ \\hline\nBanking and insurance & 750,000 \\\\ \\hline\nTransport & 1,250,000 \\\\ \\hline\nTeaching & 1,000,000 \\\\ \\hline\nCivil service & 750,000 \\\\ \\hline\n\\end{tabular}\nCalculate the total number of people engaged in tertiary production.",
+"ofp": "7129ad2e84a864c1"
+},
+{
+"fp": "0e8d3d04270e6270",
+"field": "option_a",
+"set": true,
+"new": "5,000,000",
+"ofp": "7129ad2e84a864c1"
+},
+{
+"fp": "0e8d3d04270e6270",
+"field": "option_b",
+"set": true,
+"new": "6,250,000",
+"ofp": "7129ad2e84a864c1"
+},
+{
+"fp": "0e8d3d04270e6270",
+"field": "option_c",
+"set": true,
+"new": "11,750,000",
+"ofp": "7129ad2e84a864c1"
+},
+{
+"fp": "0e8d3d04270e6270",
+"field": "option_d",
+"set": true,
+"new": "12,250,000",
+"ofp": "7129ad2e84a864c1"
+},
+{
+"fp": "0e8d3d04270e6270",
+"field": "explanation",
+"set": true,
+"new": "[b]Find:[/b] \\(\\text{People in tertiary production}\\)[br][b]Solution:[/b][br]Tertiary production is the provision of services: commerce (trade, banking, insurance, transport) and direct services (teaching, civil service).[br]Farming, fishing and mining are primary; manufacturing and construction are secondary.[br]\\(\\text{Tertiary} = 2{,}500{,}000 + 750{,}000 + 1{,}250{,}000 + 1{,}000{,}000 + 750{,}000\\)[br]\\(= 6{,}250{,}000\\)[br][b]Answer:[/b] 6,250,000[br][b]Watch out:[/b] Adding every occupation (12,250,000): that is the whole working population, not only tertiary.",
+"ofp": "7129ad2e84a864c1"
+},
+{
+"fp": "0e8d3d04270e6270",
+"field": "picture",
+"new": "not_needed",
+"ofp": "7129ad2e84a864c1"
+},
+{
+"fp": "0ad199cc114e4ac9",
+"field": "question_text",
+"set": true,
+"new": "The diagram above shows the cost curve of a price-taking firm. The curve on which the portion UT lies is the firm's",
+"ofp": "e2366b3f75180430"
+},
+{
+"fp": "0ad199cc114e4ac9",
+"field": "option_a",
+"set": true,
+"new": "average revenue curve",
+"ofp": "e2366b3f75180430"
+},
+{
+"fp": "0ad199cc114e4ac9",
+"field": "option_b",
+"set": true,
+"new": "long-run average cost curve",
+"ofp": "e2366b3f75180430"
+},
+{
+"fp": "0ad199cc114e4ac9",
+"field": "option_c",
+"set": true,
+"new": "demand curve",
+"ofp": "e2366b3f75180430"
+},
+{
+"fp": "0ad199cc114e4ac9",
+"field": "option_d",
+"set": true,
+"new": "supply curve",
+"ofp": "e2366b3f75180430"
+},
+{
+"fp": "0ad199cc114e4ac9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] For a price-taking (perfectly competitive) firm, price is fixed by the market, so its average revenue (= marginal revenue = demand) is a horizontal line; the U-shaped curve is its average cost.[br][b]Why the answer is right:[/b][ul][*]The curve through U and T is U-shaped: average cost falls at first (economies of scale), reaches a minimum, then rises (diseconomies of scale).[*]In the long run the firm is in equilibrium where this curve just touches the price line, at its lowest point, so the firm earns only normal profit.[*]A U-shaped curve touching the price line at its minimum in this way is the long-run average cost (LRAC) curve.[/ul][b]Why the others are wrong:[/b][ul][*]The average revenue curve of a price-taker is the horizontal line AR = MR = P, not the U-shaped curve.[*]The demand curve facing a price-taker is the same horizontal line.[*]A firm's supply curve is the rising part of its marginal cost curve, not a U-shaped average cost curve.[/ul][b]Answer:[/b] Long-run average cost curve[br][b]Remember:[/b] Price-taker: AR = MR = P = demand (horizontal). U-shaped curve = average cost.",
+"ofp": "e2366b3f75180430"
+},
+{
+"fp": "897c1fc952d4e7a8",
+"field": "question_text",
+"set": true,
+"new": "The table below shows the marginal utility (MU) an individual gets from commodities x and y.\n\\begin{tabular}{|c|c|c|}\n\\hline\nUnits & MU of x & MU of y \\\\ \\hline\n1 & 20 & 30 \\\\ \\hline\n2 & 18 & 26 \\\\ \\hline\n3 & 16 & 20 \\\\ \\hline\n4 & 14 & 16 \\\\ \\hline\n5 & 12 & 12 \\\\ \\hline\n6 & 10 & 8 \\\\ \\hline\n\\end{tabular}\nThe price of y is N2 and that of x is N1, and the individual has an income of N12. Determine the combination of the two commodities the individual should consume to maximise utility.",
+"ofp": "2a0e56222d84c95a"
+},
+{
+"fp": "897c1fc952d4e7a8",
+"field": "option_a",
+"set": true,
+"new": "3 units of y and 3 units of x",
+"ofp": "2a0e56222d84c95a"
+},
+{
+"fp": "897c1fc952d4e7a8",
+"field": "option_b",
+"set": true,
+"new": "6 units of y and 4 units of x",
+"ofp": "2a0e56222d84c95a"
+},
+{
+"fp": "897c1fc952d4e7a8",
+"field": "option_c",
+"set": true,
+"new": "3 units of y and 6 units of x",
+"ofp": "2a0e56222d84c95a"
+},
+{
+"fp": "897c1fc952d4e7a8",
+"field": "option_d",
+"set": true,
+"new": "5 units of y and 5 units of x",
+"ofp": "2a0e56222d84c95a"
+},
+{
+"fp": "897c1fc952d4e7a8",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Utility-maximising combination):[/b] \\(\\frac{MU_x}{P_x} = \\frac{MU_y}{P_y}\\)[br][b]Find:[/b] \\(\\text{Utility-maximising combination}\\)[br][b]Solution:[/b][br]Utility is greatest when the last naira spent on each good gives the same utility and all income is spent.[br]\\(\\frac{MU_x}{P_x} = \\frac{MU_y}{P_y} \\quad\\text{and}\\quad xP_x + yP_y = 12\\)[br]At 6 units of x: \\(\\frac{MU_x}{P_x} = \\frac{10}{1} = 10\\).[br]At 3 units of y: \\(\\frac{MU_y}{P_y} = \\frac{20}{2} = 10\\). The ratios are equal.[br]\\(\\text{Spending} = 6 \\times 1 + 3 \\times 2 = \\text{N}12 \\;\\checkmark\\)[br][b]Answer:[/b] 3 units of y and 6 units of x[br][b]Watch out:[/b] Choosing equal quantities (such as 3 and 3): they cost only N9 and the ratios are not equal; 5 and 5 or 6 and 4 cost more than N12.",
+"ofp": "2a0e56222d84c95a"
+},
+{
+"fp": "897c1fc952d4e7a8",
+"field": "picture",
+"new": "not_needed",
+"ofp": "2a0e56222d84c95a"
+},
+{
+"fp": "8e7c4e9a76d04888",
+"field": "question_text",
+"set": true,
+"new": "The table below shows the daily wages of workers in a firm.\n\\begin{tabular}{|c|c|c|c|c|}\n\\hline\nWage (USD) & 20 & 30 & 40 & 50 \\\\ \\hline\nNumber of workers & 1 & 4 & 3 & 2 \\\\ \\hline\n\\end{tabular}\nWhat is the mean wage?",
+"ofp": "6f931987db6ecba9"
+},
+{
+"fp": "8e7c4e9a76d04888",
+"field": "option_a",
+"set": true,
+"new": "USD 36",
+"ofp": "6f931987db6ecba9"
+},
+{
+"fp": "8e7c4e9a76d04888",
+"field": "option_b",
+"set": true,
+"new": "USD 35",
+"ofp": "6f931987db6ecba9"
+},
+{
+"fp": "8e7c4e9a76d04888",
+"field": "option_c",
+"set": true,
+"new": "USD 37",
+"ofp": "6f931987db6ecba9"
+},
+{
+"fp": "8e7c4e9a76d04888",
+"field": "option_d",
+"set": true,
+"new": "USD 38",
+"ofp": "6f931987db6ecba9"
+},
+{
+"fp": "8e7c4e9a76d04888",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Mean wage):[/b] \\(\\bar{x} = \\frac{\\sum fx}{\\sum f}\\)[br][b]Where:[/b][ul][*]\\(f\\) = number of workers[*]\\(x\\) = wage (in USD)[/ul][b]Find:[/b] \\(\\text{Mean wage}\\)[br][b]Solution:[/b][br]\\(\\sum fx = 20(1) + 30(4) + 40(3) + 50(2) = 20 + 120 + 120 + 100 = 360\\)[br]\\(\\sum f = 1 + 4 + 3 + 2 = 10\\)[br]\\(\\bar{x} = \\frac{\\sum fx}{\\sum f} = \\frac{360}{10} = \\text{USD }36\\)[br][b]Answer:[/b] USD 36[br][b]Watch out:[/b] Averaging the four wages without the frequencies ((20 + 30 + 40 + 50) ÷ 4 = 35).",
+"ofp": "6f931987db6ecba9"
+},
+{
+"fp": "8e7c4e9a76d04888",
+"field": "picture",
+"new": "not_needed",
+"ofp": "6f931987db6ecba9"
+},
+{
+"fp": "4c5c9cf43b43178c",
+"field": "question_text",
+"set": true,
+"new": "The table below shows national income data for a country.\n\\begin{tabular}{|c|c|}\n\\hline\nItem & Amount (USD million) \\\\ \\hline\nGross Domestic Product (GDP) at market prices & 3,000 \\\\ \\hline\nNet income from abroad & −150 \\\\ \\hline\nDepreciation (capital consumption) & 320 \\\\ \\hline\nIndirect taxes & 400 \\\\ \\hline\nSubsidies & 100 \\\\ \\hline\n\\end{tabular}\nWhat is the country's Net National Product (NNP) at factor cost?",
+"ofp": "483210857e822b16"
+},
+{
+"fp": "4c5c9cf43b43178c",
+"field": "option_a",
+"set": true,
+"new": "USD 2,220 million",
+"ofp": "483210857e822b16"
+},
+{
+"fp": "4c5c9cf43b43178c",
+"field": "option_b",
+"set": true,
+"new": "USD 2,230 million",
+"ofp": "483210857e822b16"
+},
+{
+"fp": "4c5c9cf43b43178c",
+"field": "option_c",
+"set": true,
+"new": "USD 3,050 million",
+"ofp": "483210857e822b16"
+},
+{
+"fp": "4c5c9cf43b43178c",
+"field": "option_d",
+"set": true,
+"new": "USD 2,680 million",
+"ofp": "483210857e822b16"
+},
+{
+"fp": "4c5c9cf43b43178c",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (NNP at factor cost):[/b] \\(\\text{NNP}_{fc} = \\text{GDP}_{mp} + \\text{NFIA} - \\text{depreciation} - \\text{indirect taxes} + \\text{subsidies}\\)[br][b]Find:[/b] \\(\\text{NNP at factor cost}\\)[br][b]Solution:[/b][br]\\(\\text{GNP}_{mp} = \\text{GDP}_{mp} + \\text{net income from abroad} = 3{,}000 - 150 = 2{,}850\\)[br]\\(\\text{NNP}_{mp} = \\text{GNP}_{mp} - \\text{depreciation} = 2{,}850 - 320 = 2{,}530\\)[br]\\(\\text{NNP}_{fc} = \\text{NNP}_{mp} - \\text{indirect taxes} + \\text{subsidies} = 2{,}530 - 400 + 100 = 2{,}230\\)[br][b]Answer:[/b] USD 2,230 million[br][b]Watch out:[/b] Adding the indirect taxes or subtracting the subsidies: at factor cost, taxes are taken out and subsidies are added back.",
+"ofp": "483210857e822b16"
+},
+{
+"fp": "4c5c9cf43b43178c",
+"field": "picture",
+"new": "not_needed",
+"ofp": "483210857e822b16"
+},
+{
+"fp": "00c1e04607b704e4",
+"field": "question_text",
+"set": true,
+"new": "The table below shows the quantity of a farm product supplied by three farmers at two prices.\n\\begin{tabular}{|c|c|c|c|}\n\\hline\nPrice (N per kg) & Farmer X (kg) & Farmer Y (kg) & Farmer Z (kg) \\\\ \\hline\n5,000.00 & 30 & 25 & 15 \\\\ \\hline\n3,000.00 & 20 & 18 & 12 \\\\ \\hline\n\\end{tabular}\nCalculate the percentage change in the total quantity supplied when the price falls from N5,000.00 per kg to N3,000.00 per kg.",
+"ofp": "b06358bee6d3265f"
+},
+{
+"fp": "00c1e04607b704e4",
+"field": "option_a",
+"set": true,
+"new": "85%",
+"ofp": "b06358bee6d3265f"
+},
+{
+"fp": "00c1e04607b704e4",
+"field": "option_b",
+"set": true,
+"new": "71%",
+"ofp": "b06358bee6d3265f"
+},
+{
+"fp": "00c1e04607b704e4",
+"field": "option_c",
+"set": true,
+"new": "41%",
+"ofp": "b06358bee6d3265f"
+},
+{
+"fp": "00c1e04607b704e4",
+"field": "option_d",
+"set": true,
+"new": "29%",
+"ofp": "b06358bee6d3265f"
+},
+{
+"fp": "00c1e04607b704e4",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Percentage change in quantity supplied):[/b] \\(\\%\\text{ change} = \\frac{\\text{change in quantity}}{\\text{original quantity}} \\times 100\\%\\)[br][b]Find:[/b] \\(\\text{Percentage change in quantity supplied}\\)[br][b]Solution:[/b][br]\\(\\text{Total at N5,000} = 30 + 25 + 15 = 70\\text{ kg}\\)[br]\\(\\text{Total at N3,000} = 20 + 18 + 12 = 50\\text{ kg}\\)[br]\\(\\text{Change} = 70 - 50 = 20\\text{ kg (a fall)}\\)[br]\\(\\text{Percentage change} = \\frac{20}{70} \\times 100\\% \\approx 29\\%\\)[br][b]Answer:[/b] 29%[br][b]Watch out:[/b] Dividing by the new quantity (20 ÷ 50 = 40%) or giving the new total as a percentage of the old (50 ÷ 70 ≈ 71%).",
+"ofp": "b06358bee6d3265f"
+},
+{
+"fp": "00c1e04607b704e4",
+"field": "picture",
+"new": "not_needed",
+"ofp": "b06358bee6d3265f"
+},
+{
+"fp": "a3dba24c2df9e55a",
+"field": "question_text",
+"set": true,
+"new": "The diagram below illustrates processes in the water cycle. The process labelled I is",
+"ofp": "2713343cee486e9d"
+},
+{
+"fp": "a3dba24c2df9e55a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In the water cycle, water returns to the air as vapour in two main ways: from plants (transpiration) and from open water and soil (evaporation).[br][b]Why the answer is right:[/b][ul][*]Arrow I starts from the leaves of the plants and goes up into the air.[*]Loss of water vapour from the leaves of plants, mainly through the stomata, is transpiration.[/ul][b]Why the others are wrong:[/b][ul][*]Evaporation is from water bodies and the soil surface (arrow II), not from leaves.[*]Absorption is the uptake of water by roots from the soil; it moves water into the plant, not up into the air.[*]Respiration releases energy from food; it is not the process shown by the arrow from the leaves.[/ul][b]Answer:[/b] Transpiration[br][b]Remember:[/b] From leaves = transpiration; from water or soil surfaces = evaporation.",
+"ofp": "2713343cee486e9d"
+},
+{
+"fp": "370ae653d3c73e2e",
+"field": "question_text",
+"set": true,
+"new": "The diagram below illustrates processes in the water cycle. The process labelled II is",
+"ofp": "8670dbf0a80f1e5f"
+},
+{
+"fp": "370ae653d3c73e2e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Water changes to vapour and rises into the air from rivers, lakes, seas and the soil surface when they are heated by the sun.[br][b]Why the answer is right:[/b][ul][*]Arrow II starts from the river or lake and rises towards the clouds.[*]Water turning to vapour from the surface of a water body is evaporation.[/ul][b]Why the others are wrong:[/b][ul][*]Transpiration is water vapour lost from leaves (arrow I).[*]Condensation is vapour cooling to form water droplets in the clouds; it happens high up, not at the water surface.[*]Respiration is not a process of the water cycle shown here.[/ul][b]Answer:[/b] Evaporation[br][b]Remember:[/b] Evaporation (from water) and transpiration (from plants) together are called evapotranspiration.",
+"ofp": "8670dbf0a80f1e5f"
+},
+{
+"fp": "1cde39c37abc6958",
+"field": "question_text",
+"set": true,
+"new": "In the water cycle illustrated by the diagram below, the major source of water to the plants is",
+"ofp": "6f87cfc4e943eeca"
+},
+{
+"fp": "1cde39c37abc6958",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soil water exists in three forms: gravitational water, capillary water and hygroscopic water; only one of them is held in a form plants can take up easily.[br][b]Why the answer is right:[/b][ul][*]Capillary water is held in the small pores (micropores) of the soil around the soil particles.[*]It is held loosely enough for roots to absorb it, and it can move towards the roots by capillarity, so it is the main water available to plants.[/ul][b]Why the others are wrong:[/b][ul][*]Gravitational water drains down quickly through the large pores, so it stays in the root zone too short a time to be useful.[*]Hygroscopic water forms a very thin film held tightly on soil particles; roots cannot remove it.[*]Surface water (in rivers and lakes) is not reached by the roots of most plants.[/ul][b]Answer:[/b] Capillary water[br][b]Remember:[/b] Capillary water = available water; hygroscopic = held too tightly; gravitational = drains away.",
+"ofp": "6f87cfc4e943eeca"
+},
+{
+"fp": "1dae65dcc8251cd1",
+"field": "question_text",
+"set": true,
+"new": "The diagram below illustrates a farm operation carried out on some crops. Which of the following is NOT a reason for carrying out the illustrated farm operation? To",
+"ofp": "e5951a7918c64334"
+},
+{
+"fp": "1dae65dcc8251cd1",
+"field": "option_a",
+"set": true,
+"new": "expose the leaves to more sunlight",
+"ofp": "e5951a7918c64334"
+},
+{
+"fp": "1dae65dcc8251cd1",
+"field": "option_b",
+"set": true,
+"new": "prevent damage to fruits and tubers by rodents and soil pests",
+"ofp": "e5951a7918c64334"
+},
+{
+"fp": "1dae65dcc8251cd1",
+"field": "option_c",
+"set": true,
+"new": "improve the yield of the crop",
+"ofp": "e5951a7918c64334"
+},
+{
+"fp": "1dae65dcc8251cd1",
+"field": "option_d",
+"set": true,
+"new": "increase the number of plants per hectare",
+"ofp": "e5951a7918c64334"
+},
+{
+"fp": "1dae65dcc8251cd1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The diagram shows staking: giving climbing or weak-stemmed crops a stick (stake) to grow on.[br][b]Why the answer is right:[/b][ul][*]Staking holds the vines and stems up, so the leaves are spread out and get more sunlight for photosynthesis.[*]Fruits such as tomato are kept off the ground, away from rodents, soil pests and rotting.[*]Better photosynthesis and less damage both improve yield.[*]Staking does not change the number of plants on the land; that is decided by the spacing at planting.[/ul][b]Why the others are wrong:[/b][ul][*]More sunlight on the leaves is a main reason for staking.[*]Keeping fruits off the soil protects them from rodents and rot.[*]A higher yield is the overall aim of staking.[/ul][b]Answer:[/b] Increase the number of plants per hectare[br][b]Remember:[/b] Staking: more sunlight, cleaner fruits, easier weeding and harvesting, higher yield.",
+"ofp": "e5951a7918c64334"
+},
+{
+"fp": "aab3973d02bdd801",
+"field": "question_text",
+"set": true,
+"new": "The diagram below illustrates a farm operation carried out on some crops. Crops which require the illustrated farm operation are",
+"ofp": "b19b7834e91bcad2"
+},
+{
+"fp": "aab3973d02bdd801",
+"field": "option_a",
+"set": true,
+"new": "yam and cowpea",
+"ofp": "b19b7834e91bcad2"
+},
+{
+"fp": "aab3973d02bdd801",
+"field": "option_b",
+"set": true,
+"new": "tomato and okro",
+"ofp": "b19b7834e91bcad2"
+},
+{
+"fp": "aab3973d02bdd801",
+"field": "option_c",
+"set": true,
+"new": "okro and pepper",
+"ofp": "b19b7834e91bcad2"
+},
+{
+"fp": "aab3973d02bdd801",
+"field": "option_d",
+"set": true,
+"new": "tomato and yam",
+"ofp": "b19b7834e91bcad2"
+},
+{
+"fp": "aab3973d02bdd801",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Staking is needed by crops with climbing vines or weak stems that cannot hold up their own weight with fruits.[br][b]Why the answer is right:[/b][ul][*]Yam has a climbing vine that twines round a stake, as shown on the left of the diagram.[*]Tomato has a weak stem that bends under the weight of its fruits, so it is tied to a stake, as shown on the right.[/ul][b]Why the others are wrong:[/b][ul][*]Cowpea is usually grown without stakes.[*]Okro has a strong, upright stem and does not need staking.[*]Pepper is a small shrub that stands on its own.[/ul][b]Answer:[/b] Tomato and yam[br][b]Remember:[/b] Staked crops: yam, tomato, climbing beans, passion fruit, black pepper.",
+"ofp": "b19b7834e91bcad2"
+},
+{
+"fp": "be73b4428fa9b332",
+"field": "question_text",
+"set": true,
+"new": "The diagram below illustrates a farm implement. The illustrated farm implement is used for",
+"ofp": "634af33de4efd049"
+},
+{
+"fp": "be73b4428fa9b332",
+"field": "option_a",
+"set": true,
+"new": "pulverising the soil into a fine tilth",
+"ofp": "634af33de4efd049"
+},
+{
+"fp": "be73b4428fa9b332",
+"field": "option_b",
+"set": true,
+"new": "breaking up the soil into clods",
+"ofp": "634af33de4efd049"
+},
+{
+"fp": "be73b4428fa9b332",
+"field": "option_c",
+"set": true,
+"new": "gathering the topsoil",
+"ofp": "634af33de4efd049"
+},
+{
+"fp": "be73b4428fa9b332",
+"field": "option_d",
+"set": true,
+"new": "levelling the soil surface",
+"ofp": "634af33de4efd049"
+},
+{
+"fp": "be73b4428fa9b332",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The implement is a disc plough: a frame carrying several large, concave, tilted discs and a furrow wheel, pulled by a tractor.[br][b]Why the answer is right:[/b][ul][*]Ploughing is the first tillage operation (primary tillage).[*]The rotating discs cut into the soil, lift it and turn it over, breaking it into large lumps (clods) and burying weeds and plant remains.[/ul][b]Why the others are wrong:[/b][ul][*]Pulverising clods into a fine tilth is done later by a harrow.[*]Gathering topsoil into ridges or heaps is done by a ridger.[*]Levelling the surface is done by a harrow or leveller after ploughing.[/ul][b]Answer:[/b] Breaking up the soil into clods[br][b]Remember:[/b] Order of tillage: plough (clods) → harrow (fine tilth) → ridger (ridges).",
+"ofp": "634af33de4efd049"
+},
+{
+"fp": "6d163e296f675be2",
+"field": "question_text",
+"set": true,
+"new": "The diagram below illustrates a farm implement. The function of the part labelled II is to",
+"ofp": "3a9b18b0e8c3a06f"
+},
+{
+"fp": "6d163e296f675be2",
+"field": "option_a",
+"set": true,
+"new": "remove soil sticking to the disc",
+"ofp": "3a9b18b0e8c3a06f"
+},
+{
+"fp": "6d163e296f675be2",
+"field": "option_b",
+"set": true,
+"new": "turn the soil",
+"ofp": "3a9b18b0e8c3a06f"
+},
+{
+"fp": "6d163e296f675be2",
+"field": "option_c",
+"set": true,
+"new": "break the clods",
+"ofp": "3a9b18b0e8c3a06f"
+},
+{
+"fp": "6d163e296f675be2",
+"field": "option_d",
+"set": true,
+"new": "cut stumps",
+"ofp": "3a9b18b0e8c3a06f"
+},
+{
+"fp": "6d163e296f675be2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The disc plough has a disc (I), a scraper (II), a frame or beam (III) and a furrow wheel (IV); each has a job.[br][b]Why the answer is right:[/b][ul][*]Part II is the scraper, a metal blade set close to the face of each disc.[*]As the disc turns, sticky soil clings to it; the scraper removes this soil so the disc keeps cutting cleanly.[/ul][b]Why the others are wrong:[/b][ul][*]Turning the soil is done by the concave disc itself (part I).[*]Breaking clods into a fine tilth is the work of a harrow.[*]Cutting stumps is done during land clearing, not by a plough part.[/ul][b]Answer:[/b] Remove soil sticking to the disc[br][b]Remember:[/b] Disc plough parts: disc (cuts and turns), scraper (cleans the disc), frame (holds the parts), furrow wheel (keeps the plough steady).",
+"ofp": "3a9b18b0e8c3a06f"
+},
+{
+"fp": "f13718f31841c904",
+"field": "question_text",
+"set": true,
+"new": "The diagram below illustrates the result of an experiment in which a soil sample was shaken with water in a measuring cylinder and left to settle. The aim of the experiment is to determine the soil",
+"ofp": "a0ecc1c68e7a4b17"
+},
+{
+"fp": "f13718f31841c904",
+"field": "option_a",
+"set": true,
+"new": "structure",
+"ofp": "a0ecc1c68e7a4b17"
+},
+{
+"fp": "f13718f31841c904",
+"field": "option_b",
+"set": true,
+"new": "texture",
+"ofp": "a0ecc1c68e7a4b17"
+},
+{
+"fp": "f13718f31841c904",
+"field": "option_c",
+"set": true,
+"new": "mineral matter",
+"ofp": "a0ecc1c68e7a4b17"
+},
+{
+"fp": "f13718f31841c904",
+"field": "option_d",
+"set": true,
+"new": "organic matter",
+"ofp": "a0ecc1c68e7a4b17"
+},
+{
+"fp": "f13718f31841c904",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Soil particles of different sizes settle at different speeds in water: the biggest and heaviest settle first, the finest last.[br][b]Why the answer is right:[/b][ul][*]After settling, the soil separates into layers: gravel at the bottom, then coarse sand, fine sand, silt and clay on top, with organic matter floating.[*]The thickness of each layer shows the proportions of sand, silt and clay in the soil.[*]The proportion of particles of different sizes is the soil's texture, so this is the sedimentation (texture) test.[/ul][b]Why the others are wrong:[/b][ul][*]Soil structure is how particles are grouped into crumbs or aggregates; shaking with water breaks these up.[*]Mineral matter is shown, but the experiment is designed to compare particle sizes, not to measure minerals.[*]Organic matter only floats on top; it is measured by burning (loss on ignition), not by this test.[/ul][b]Answer:[/b] Texture[br][b]Remember:[/b] Sedimentation test → soil texture. Largest particles settle first, clay last.",
+"ofp": "a0ecc1c68e7a4b17"
+},
+{
+"fp": "8e743745ee5744c1",
+"field": "question_text",
+"set": true,
+"new": "The diagram below illustrates the digestive system of a pig. The part labelled III is the",
+"ofp": "6fb6bd5d20113b49"
+},
+{
+"fp": "8e743745ee5744c1",
+"field": "option_a",
+"set": true,
+"new": "pancreas",
+"ofp": "6fb6bd5d20113b49"
+},
+{
+"fp": "8e743745ee5744c1",
+"field": "option_b",
+"set": true,
+"new": "caecum",
+"ofp": "6fb6bd5d20113b49"
+},
+{
+"fp": "8e743745ee5744c1",
+"field": "option_c",
+"set": true,
+"new": "small intestine",
+"ofp": "6fb6bd5d20113b49"
+},
+{
+"fp": "8e743745ee5744c1",
+"field": "option_d",
+"set": true,
+"new": "large intestine",
+"ofp": "6fb6bd5d20113b49"
+},
+{
+"fp": "8e743745ee5744c1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In the pig, food passes from the mouth through the oesophagus, stomach (I), small intestine (II), caecum (III), large intestine or colon (IV) and rectum (V).[br][b]Why the answer is right:[/b][ul][*]Part III is a blind-ended pouch where the small intestine joins the large intestine.[*]This pouch is the caecum; in the pig it contains bacteria that help digest some fibre.[/ul][b]Why the others are wrong:[/b][ul][*]The pancreas is a gland beside the small intestine, not a part of the gut tube.[*]The small intestine is the long coiled tube (II).[*]The large intestine is the wider tube (IV) leading to the rectum.[/ul][b]Answer:[/b] Caecum[br][b]Remember:[/b] Caecum = blind pouch at the junction of the small and large intestines.",
+"ofp": "6fb6bd5d20113b49"
+},
+{
+"fp": "98f57647e1858399",
+"field": "question_text",
+"set": true,
+"new": "The diagram below shows a leaf from a crop that has been attacked by a leaf-eating insect. The biological process that would be most affected in the leaf is",
+"ofp": "946ff167210c95ed"
+},
+{
+"fp": "98f57647e1858399",
+"field": "option_a",
+"set": true,
+"new": "transpiration",
+"ofp": "946ff167210c95ed"
+},
+{
+"fp": "98f57647e1858399",
+"field": "option_b",
+"set": true,
+"new": "respiration",
+"ofp": "946ff167210c95ed"
+},
+{
+"fp": "98f57647e1858399",
+"field": "option_c",
+"set": true,
+"new": "irritability",
+"ofp": "946ff167210c95ed"
+},
+{
+"fp": "98f57647e1858399",
+"field": "option_d",
+"set": true,
+"new": "photosynthesis",
+"ofp": "946ff167210c95ed"
+},
+{
+"fp": "98f57647e1858399",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The leaf is the main site of photosynthesis, which needs chlorophyll-containing leaf tissue to trap sunlight.[br][b]Why the answer is right:[/b][ul][*]The holes show that much of the green leaf tissue has been eaten.[*]With less green surface, less light is trapped and less food is made, so photosynthesis is reduced most.[*]Less food made means poor growth and lower yield.[/ul][b]Why the others are wrong:[/b][ul][*]Transpiration and respiration still go on in the remaining tissue and are not the main loss.[*]Irritability (response to stimuli) is not the main process carried out by a leaf.[/ul][b]Answer:[/b] Photosynthesis[br][b]Remember:[/b] Leaf damage by biting insects → less leaf area → less photosynthesis → lower yield.",
+"ofp": "946ff167210c95ed"
+},
+{
+"fp": "2188e5e71a8e6eb7",
+"field": "question_text",
+"set": true,
+"new": "The diagram below illustrates a management practice in poultry production. The illustrated management practice is usually carried out on chicks from day old to",
+"ofp": "8fa9fe9f68f8f77e"
+},
+{
+"fp": "2188e5e71a8e6eb7",
+"field": "option_a",
+"set": true,
+"new": "2 weeks",
+"ofp": "8fa9fe9f68f8f77e"
+},
+{
+"fp": "2188e5e71a8e6eb7",
+"field": "option_b",
+"set": true,
+"new": "4 weeks",
+"ofp": "8fa9fe9f68f8f77e"
+},
+{
+"fp": "2188e5e71a8e6eb7",
+"field": "option_c",
+"set": true,
+"new": "6 weeks",
+"ofp": "8fa9fe9f68f8f77e"
+},
+{
+"fp": "2188e5e71a8e6eb7",
+"field": "option_d",
+"set": true,
+"new": "8 weeks",
+"ofp": "8fa9fe9f68f8f77e"
+},
+{
+"fp": "2188e5e71a8e6eb7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The diagram shows brooding: young chicks kept together under a heat source (hover and lamp) inside a guard ring, with feed and water close by.[br][b]Why the answer is right:[/b][ul][*]Day-old chicks cannot control their body temperature, so they need extra heat.[*]They are brooded from day old until their feathers have grown enough to keep them warm, usually about 6 weeks.[/ul][b]Why the others are wrong:[/b][ul][*]At 2 or 4 weeks most chicks are not yet fully feathered and still need heat.[*]By 8 weeks they are growers and have long been moved out of the brooder.[/ul][b]Answer:[/b] 6 weeks[br][b]Remember:[/b] Brooding: day old to about 6 weeks; signs of too little heat — chicks crowd under the lamp.",
+"ofp": "8fa9fe9f68f8f77e"
 }
 ]
