@@ -97,7 +97,7 @@ def phone_copy(app, rel):
     return p, mt
 
 
-_SRC = re.compile(r'''(src\s*=\s*["'])(?:https?://[^/"']+)?/static/uploads/([^"'?#]+)''', re.I)
+_SRC = re.compile(r'''(src\s*=\s*["'])(?:https?://[^/"']+)?/static/uploads/([^"'?#]+\.(?:png|jpe?g|gif|webp))(?=["'?#])''', re.I)
 
 
 def phone_url(url, host=''):
@@ -106,7 +106,7 @@ def phone_url(url, host=''):
     if not url or not isinstance(url, str):
         return url
     m = re.match(r'^(?:https?://[^/]+)?/static/uploads/([^?#]+)$', url)
-    if not m:
+    if not m or not re.search(r'\.(png|jpe?g|gif|webp)$', m.group(1), re.I):   # e.g. an .svg: as it is
         return url
     return '%s/api/v1/pic/%s' % (host, m.group(1))
 

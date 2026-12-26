@@ -85,6 +85,10 @@ def test_fix_file_is_valid():
     fixes = fq.load()
     assert len(fixes) > 500
     for fx in fixes:
+        if fx['field'] == fq.FIGURE:      # a drawn figure: a sound PNG, small enough for phones
+            assert set(fx) <= {'fp', 'field', 'ofp', 'png'} and len(fx['fp']) == 16
+            assert fq.figure_bytes(fx) and len(fx['png']) < 200_000, fx['fp']
+            continue
         assert set(fx) <= {'fp', 'field', 'old', 'new', 'exact', 'set', 'on', 'ofp'} and len(fx['fp']) == 16
         assert 'ofp' not in fx or len(fx['ofp']) == 16
         assert fx['field'] in fq.FIELDS + (fq.ANSWER, fq.REPORT, fq.PICTURE)
@@ -156,6 +160,68 @@ def test_question_sent_to_needs_images(app, chem):
         a = db.session.get(MockJAMBQuestion, q1)
         assert a.needs_image and a.image_required and not a.image_not_needed
         assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid]) == 0   # second run: nothing
+
+
+def _png(colour=(30, 120, 90)):
+    import base64
+    import io
+    from PIL import Image
+    buf = io.BytesIO(); Image.new('RGB', (40, 30), colour).save(buf, 'PNG')
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def test_drawn_figure_is_attached(app, chem, tmp_path):
+    sid, (q1, q2) = chem
+    with app.app_context():
+        a = db.session.get(MockJAMBQuestion, q1)
+        a.needs_image = a.image_required = True
+        b = db.session.get(MockJAMBQuestion, q2)
+        b.image_url = 'https://example.org/theirs.png'          # has a picture: left alone
+        texts = (a.question_text, b.question_text)
+        db.session.commit()
+    fixes = [{'fp': fq.fingerprint(t), 'field': fq.FIGURE, 'png': _png()} for t in texts]
+    fixes.append({'fp': fq.fingerprint(texts[0]), 'field': 'picture', 'new': 'needed'})
+    with app.app_context():
+        seen = []
+        fq.apply_fixes(fixes, write=False, log=seen.append, subject_ids=[sid], figure_dir=str(tmp_path))
+        assert any('#%d drawn figure' % q1 in x for x in seen) and not any('#%d drawn' % q2 in x for x in seen)
+        assert not list(tmp_path.iterdir()) and not db.session.get(MockJAMBQuestion, q1).image_url   # dry run
+        fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid], figure_dir=str(tmp_path))
+        a = db.session.get(MockJAMBQuestion, q1)
+        assert a.image_url.startswith('/static/uploads/mock_jamb/fig-') and a.image_url.endswith('.png')
+        assert not a.needs_image and not a.image_required and not a.image_not_needed
+        assert (tmp_path / a.image_url.rsplit('/', 1)[1]).read_bytes()[:4] == b'\x89PNG'
+        assert db.session.get(MockJAMBQuestion, q2).image_url.endswith('theirs.png')
+        assert fq.apply_fixes(fixes, write=True, log=lambda *_: None, subject_ids=[sid],
+                              figure_dir=str(tmp_path)) == 0          # second run: nothing
+    assert fq.figure_bytes({'png': 'bm90IGEgcGljdHVyZQ=='}) is None    # not a PNG: never saved
+
+
+def test_export_questions_waiting_for_a_picture(app):
+    from scripts import export_unexplained_questions as uq
+    with app.app_context():
+        s = Subject(name='Physics ' + uuid.uuid4().hex[:4], is_active=True)
+        db.session.add(s); db.session.flush()
+        db.session.add_all([
+            MockJAMBQuestion(subject_id=s.id, question_text='NP waiting', option_a='a', correct_option='A',
+                             explanation='Staff words', explanation_source='staff', needs_image=True, marks=1),
+            MockJAMBQuestion(subject_id=s.id, question_text='NP has one', option_a='a', correct_option='A',
+                             needs_image=True, image_url='/static/x.png', marks=1),
+            MockJAMBQuestion(subject_id=s.id, question_text='NP ruled out', option_a='a', correct_option='A',
+                             needs_image=True, image_not_needed=True, marks=1),
+            MockJAMBQuestion(subject_id=s.id, question_text='NP none', option_a='a', correct_option='A', marks=1)])
+        db.session.commit()
+        rows, total = uq.export(s.name, needs_pictures=True)
+        assert total == 1 and rows[0]['q'] == 'NP waiting' and rows[0]['why'] == 'Staff words'
+        MockJAMBQuestion.query.filter_by(subject_id=s.id).delete(); db.session.delete(s); db.session.commit()
+
+
+def test_phone_copies_only_for_pictures_phones_can_shrink():
+    from utils.phone_pics import phone_url, phone_html
+    assert phone_url('/static/uploads/mock_jamb/a.png') == '/api/v1/pic/mock_jamb/a.png'
+    assert phone_url('/static/uploads/mock_jamb/a.svg') == '/static/uploads/mock_jamb/a.svg'
+    html = '<img src="/static/uploads/a.svg"><img src="/static/uploads/b.jpg">'
+    assert phone_html(html) == '<img src="/static/uploads/a.svg"><img src="/api/v1/pic/b.jpg">'
 
 
 def test_cleaned_up_question_and_options_are_written_in_full():

@@ -20,6 +20,10 @@ Two kinds of correction:
   "dismissed", with "on": when the entry was written; only reports made
   by then are closed, so a later report on the same question stays open), or sending a question that cannot be answered without its
   missing picture to the Needs images list (field "picture": "needed").
+  Drawn figures for questions that need a picture are in
+  data/question_figures.json (field "figure", "png": the PNG file in
+  base64); one is attached only to a question that has no picture yet,
+  and takes it off the Needs images list.
   Each names its question by a
   fingerprint of the question's wording (a hash, so the file holds no
   questions) and the text it replaces, so a correction is made only where
@@ -51,6 +55,9 @@ FIELDS = ('question_text',) + OPTION_FIELDS + ('explanation', 'answer_text')   #
 ANSWER = 'correct_option'          # a wrong key: changed only while it is still the old letter
 REPORT = 'report'                  # close the question's open reports: 'fixed' | 'dismissed'
 PICTURE = 'picture'                # 'needed': send it to the Needs images list
+FIGURE = 'figure'                  # a drawn figure ("png": base64) for a question with no picture
+FIGURES = os.path.join(ROOT, 'data', 'question_figures.json')
+FIGURE_DIR = os.path.join(ROOT, 'static', 'uploads', 'mock_jamb')
 
 
 def fingerprint(text):
@@ -85,8 +92,46 @@ def for_copy(fixes, row):
 
 
 def load():
+    """The single corrections and the drawn figures, as one list."""
     with open(FIXES, encoding='utf-8') as f:
-        return json.load(f)
+        fixes = json.load(f)
+    if os.path.exists(FIGURES):
+        with open(FIGURES, encoding='utf-8') as f:
+            fixes += [dict(fx, field=FIGURE) for fx in json.load(f)]
+    return fixes
+
+
+def figure_bytes(fx):
+    """The PNG of a figure entry, or None when it is not a sound PNG."""
+    import base64
+    import io
+    try:
+        data = base64.b64decode(fx.get('png') or '', validate=True)
+    except ValueError:
+        return None
+    if not data.startswith(b'\x89PNG') or len(data) > 2_000_000:
+        return None
+    try:
+        from PIL import Image
+        with Image.open(io.BytesIO(data)) as im:
+            im.verify()
+    except Exception:  # noqa: BLE001
+        return None
+    return data
+
+
+def save_figure(data, folder=None):
+    """Keep the figure under static/uploads/mock_jamb, named by its content (so
+    running again, or for another school, writes nothing new). Returns its URL."""
+    folder = folder or FIGURE_DIR
+    name = 'fig-%s.png' % hashlib.sha1(data).hexdigest()[:16]
+    path = os.path.join(folder, name)
+    if not os.path.exists(path):
+        os.makedirs(folder, exist_ok=True)
+        with open(path + '.tmp', 'wb') as f:
+            f.write(data)
+        os.replace(path + '.tmp', path)
+    return '/static/uploads/mock_jamb/' + name
 
 
 # --- single corrections -----------------------------------------------------
@@ -195,7 +240,7 @@ def fix_row(row, fixes_for=(), chemistry=False, rules=True):
             if (new.get(f) or '').strip().upper() == fx['old'].upper():
                 new[f] = fx['new'].upper()
             continue
-        if f in (REPORT, PICTURE):
+        if f in (REPORT, PICTURE, FIGURE):
             continue
         if fx.get('set'):
             new[f] = fx['new']            # a whole new text (the question is matched by its old wording)
@@ -220,7 +265,18 @@ def report_cutoff(fx):
         return None
 
 
-def apply_fixes(fixes, write=False, log=print, subject_ids=None):
+def _no_picture(q, folder=None):
+    """True when the question has no picture, or its picture's file is gone."""
+    url = (q.image_url or '').strip()
+    if not url:
+        return True
+    if url.startswith('/static/uploads/mock_jamb/fig-'):          # one of ours
+        return not os.path.exists(os.path.join(folder or FIGURE_DIR, url.rsplit('/', 1)[1]))
+    from utils.mock_figures import local_missing
+    return local_missing(url)
+
+
+def apply_fixes(fixes, write=False, log=print, subject_ids=None, figure_dir=None):
     """Correct the current school's bank (or just these subjects), and close
     the open reports the list settles. Returns the number of questions changed."""
     from models import db, Subject, MockJAMBQuestion as Q, QuestionReport
@@ -255,11 +311,18 @@ def apply_fixes(fixes, write=False, log=print, subject_ids=None):
         cut = report_cutoff(rep) if rep else None
         # a report made after the entry was written is a new problem: leave it open
         close = rep['new'] if rep and (cut is None or reported[q.id] is None or reported[q.id] <= cut) else None
-        picture = (any(fx['field'] == PICTURE for fx in mine) and not (q.image_url or '').strip()
+        fig = next((fx for fx in mine if fx['field'] == FIGURE), None)
+        fig = figure_bytes(fig) if fig and _no_picture(q, figure_dir) else None
+        picture = (not fig and any(fx['field'] == PICTURE for fx in mine) and not (q.image_url or '').strip()
                    and not (q.needs_image and q.image_required and not q.image_not_needed))
-        if not diff and not close and not picture:
+        if not diff and not close and not picture and not fig:
             continue
         changed += 1
+        if fig:
+            log('  #%d drawn figure attached' % q.id)
+            if write:
+                q.image_url = save_figure(fig, figure_dir)
+                q.needs_image = q.image_required = q.image_not_needed = False   # as an upload on Needs images
         if picture:
             log('  #%d sent to the Needs images list' % q.id)
             if write:

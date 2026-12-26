@@ -15,6 +15,7 @@ topic and passage. No student data. Questions with a picture are left out
     python scripts/export_unexplained_questions.py --subject "physics, government, economics"   # several at once
     python scripts/export_unexplained_questions.py --all                    # every subject in one file
     python scripts/export_unexplained_questions.py --all --skip "english, maths"   # every subject but these
+    python scripts/export_unexplained_questions.py --all --needs-pictures   # questions waiting for a picture
 
 The file is written to static/uq-<random>.json.gz so it can be downloaded
 from the site; delete it once it has been downloaded.
@@ -40,6 +41,17 @@ def _empty(col):
 def _no_picture(Q):
     return (_empty(Q.image_url) & ((Q.needs_image.is_(None)) | (Q.needs_image == False))  # noqa: E712
             & ((Q.image_required.is_(None)) | (Q.image_required == False)))  # noqa: E712
+
+
+def waiting_for_picture(subject_ids):
+    """Bank questions on the Needs images list that have no picture yet (with
+    or without an explanation), by subject, oldest first."""
+    from models import MockJAMBQuestion as Q
+    ids = list(subject_ids) if isinstance(subject_ids, (list, tuple, set)) else [subject_ids]
+    return (Q.query.filter(Q.subject_id.in_(ids or [-1]), Q.mock_exam_id.is_(None), _empty(Q.image_url),
+                           (Q.needs_image.is_(True)) | (Q.image_required.is_(True)),
+                           (Q.image_not_needed.is_(None)) | (Q.image_not_needed == False))  # noqa: E712
+            .order_by(Q.subject_id, Q.id))
 
 
 def wanted(subject_ids, include_ai=False, pictures=False):
@@ -91,7 +103,7 @@ def _named(subject):
     return found
 
 
-def export(subject, part=1, include_ai=False, pictures=False, size=PART_SIZE, skip=None):
+def export(subject, part=1, include_ai=False, pictures=False, size=PART_SIZE, skip=None, needs_pictures=False):
     """(rows of this part, how many there are in all). ``subject``: one name,
     several separated by commas, or None for every subject. ``skip``: subjects
     to leave out, named the same way."""
@@ -104,7 +116,8 @@ def export(subject, part=1, include_ai=False, pictures=False, size=PART_SIZE, sk
         out = {s.id for s in _named(skip)}
         found = [s for s in found if s.id not in out]
     subs = {s.id: s.name for s in found}
-    q = wanted(list(subs), include_ai=include_ai, pictures=pictures)
+    q = waiting_for_picture(list(subs)) if needs_pictures else wanted(list(subs), include_ai=include_ai,
+                                                                      pictures=pictures)
     rows = [dict(_row(x), subject=subs[x.subject_id])
             for x in q.offset((part - 1) * size).limit(size).all()]
     return rows, q.count()
@@ -132,6 +145,8 @@ def main(argv=None):
     ap.add_argument('--size', type=int, default=PART_SIZE, help='Questions per part (default %d).' % PART_SIZE)
     ap.add_argument('--include-ai', action='store_true', help='Also questions whose explanation the AI wrote.')
     ap.add_argument('--with-pictures', action='store_true', help='Include questions with a picture.')
+    ap.add_argument('--needs-pictures', action='store_true',
+                    help='Instead: questions on the Needs images list with no picture yet, to draw.')
     ap.add_argument('--out', help='File to write (default: static/uq-<random>.json.gz).')
     args = ap.parse_args(argv)
 
@@ -147,6 +162,8 @@ def main(argv=None):
         return 1
     app = tenant_admin.tenant_app(targets[0].database_url)
     with app.app_context():
+        if args.needs_pictures and not args.subject:
+            args.all = True
         if not args.subject and not args.all:
             rows = summary()
             if not rows:
@@ -160,7 +177,8 @@ def main(argv=None):
         size = max(1, args.size)
         data, total = export(subject, part=max(1, args.part), include_ai=args.include_ai,
                              pictures=args.with_pictures, size=size,
-                             skip=' '.join(args.skip) if args.skip else None)
+                             skip=' '.join(args.skip) if args.skip else None,
+                             needs_pictures=args.needs_pictures)
         subject = subject or 'any subject'
     if not data:
         print('Nothing to export for %s (part %d).' % (subject, args.part))
