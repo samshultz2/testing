@@ -158018,5 +158018,152 @@
 "set": true,
 "new": "[b]Key idea:[/b] An all-knowing narrator tells the story.[br][b]Why the answer is right:[/b][ul][*]Omniscient narrator.[/ul][b]Why the others are wrong:[/b][ul][*]Not first person.[/ul][b]Answer:[/b] An omniscient narrator",
 "ofp": "ce798d4e737e4faf"
+},
+{
+"fp": "d7f36b9a63fb10de",
+"field": "option_a",
+"set": true,
+"new": "'Elegy Written in a Country Churchyard'",
+"ofp": "9dd96c88fd6496ed"
+},
+{
+"fp": "d7f36b9a63fb10de",
+"field": "option_b",
+"set": true,
+"new": "'Ulysses'",
+"ofp": "9dd96c88fd6496ed"
+},
+{
+"fp": "d7f36b9a63fb10de",
+"field": "option_c",
+"set": true,
+"new": "'No Coffin, No Grave'",
+"ofp": "9dd96c88fd6496ed"
+},
+{
+"fp": "d7f36b9a63fb10de",
+"field": "option_d",
+"set": true,
+"new": "'Ode to the West Wind'",
+"ofp": "9dd96c88fd6496ed"
+},
+{
+"fp": "d7f36b9a63fb10de",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Gray's Elegy, Tennyson's Ulysses and Shelley's Ode to the West Wind are English poems.[br][b]Why the answer is right:[/b][ul][*]'No coffin, no grave' is the African poem, so it is the odd one.[/ul][b]Why the others are wrong:[/b][ul][*]The other three belong together.[/ul][b]Answer:[/b] 'No Coffin, No Grave'",
+"ofp": "9dd96c88fd6496ed"
+},
+{
+"fp": "c9f69cf40d06b468",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An ode addresses and praises its subject in a lofty way.[br][b]Why the answer is right:[/b][ul][*]Ode to the West Wind praises the wind's power.[/ul][b]Why the others are wrong:[/b][ul][*]Ulysses is a monologue; the others are not praise poems.[/ul][b]Answer:[/b] Ode to the West Wind",
+"ofp": "f82fe92fff5e6385"
+},
+{
+"fp": "4bf17473dc52d94d",
+"field": "option_c",
+"set": true,
+"new": "dactyl",
+"ofp": "d8fda6aaf468e6a6"
+},
+{
+"fp": "4bf17473dc52d94d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A trochee is one stressed syllable followed by one unstressed, as in 'tiger'.[br][b]Why the answer is right:[/b][ul][*]A stressed then unstressed pattern is a trochee.[/ul][b]Why the others are wrong:[/b][ul][*]An iamb is unstressed then stressed; anapaest and dactyl have three syllables.[/ul][b]Answer:[/b] Trochee",
+"ofp": "d8fda6aaf468e6a6"
+},
+{
+"fp": "2c883037cb49b07f",
+"field": "question_text",
+"set": true,
+"new": "In poetry, a ________ is made up of a stressed and an unstressed syllable.",
+"ofp": "4e07657b97f9a1e0"
+},
+{
+"fp": "2c883037cb49b07f",
+"field": "option_b",
+"set": true,
+"new": "a trochee",
+"ofp": "4e07657b97f9a1e0"
+},
+{
+"fp": "2c883037cb49b07f",
+"field": "option_c",
+"set": true,
+"new": "a dactyl",
+"ofp": "4e07657b97f9a1e0"
+},
+{
+"fp": "2c883037cb49b07f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A trochee is one stressed syllable followed by one unstressed, as in 'tiger'.[br][b]Why the answer is right:[/b][ul][*]A stressed then unstressed pattern is a trochee.[/ul][b]Why the others are wrong:[/b][ul][*]An iamb is unstressed then stressed; anapaest and dactyl have three syllables.[/ul][b]Answer:[/b] A trochee",
+"ofp": "4e07657b97f9a1e0"
+},
+{
+"fp": "dd59c0a1b3784aa0",
+"field": "option_a",
+"set": true,
+"new": "quatrain",
+"ofp": "c414c8bfa49fa075"
+},
+{
+"fp": "dd59c0a1b3784aa0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Shakespeare's plays are written mostly in unrhymed iambic pentameter.[br][b]Why the answer is right:[/b][ul][*]Blank verse.[/ul][b]Why the others are wrong:[/b][ul][*]Couplets and quatrains appear only now and then.[/ul][b]Answer:[/b] Blank verse",
+"ofp": "c414c8bfa49fa075"
+},
+{
+"fp": "bf7c58bb9f935657",
+"field": "option_a",
+"set": true,
+"new": "The Joys of Motherhood",
+"ofp": "20bf1bbe72aeb541"
+},
+{
+"fp": "bf7c58bb9f935657",
+"field": "option_b",
+"set": true,
+"new": "Sons and Daughters",
+"ofp": "20bf1bbe72aeb541"
+},
+{
+"fp": "bf7c58bb9f935657",
+"field": "option_c",
+"set": true,
+"new": "A Man for All Seasons",
+"ofp": "20bf1bbe72aeb541"
+},
+{
+"fp": "bf7c58bb9f935657",
+"field": "option_d",
+"set": true,
+"new": "The Last Duty",
+"ofp": "20bf1bbe72aeb541"
+},
+{
+"fp": "bf7c58bb9f935657",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Joys of Motherhood, Sons and Daughters and The Last Duty are African works.[br][b]Why the answer is right:[/b][ul][*]A Man for All Seasons is an English play, so it is the odd one.[/ul][b]Why the others are wrong:[/b][ul][*]The other three are African.[/ul][b]Answer:[/b] A Man for All Seasons",
+"ofp": "20bf1bbe72aeb541"
+},
+{
+"fp": "98cfcb052b05fd4e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The speaker complains of a tiny parasite that breeds in the bed and sucks blood at night.[br][b]Why the answer is right:[/b][ul][*]It describes a raid of bedbugs.[/ul][b]Why the others are wrong:[/b][ul][*]Mosquitoes do not breed in beds; it is not a dream.[/ul][b]Answer:[/b] Raid of bugs",
+"ofp": "306a63ce2910bff1"
+},
+{
+"fp": "a0b41fe30c301474",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In The Tempest, Alonso's ship was returning from his daughter Claribel's wedding.[br][b]Why the answer is right:[/b][ul][*]The wedding took place in Tunis.[/ul][b]Why the others are wrong:[/b][ul][*]Milan and Naples are the lords' homes; Algiers is Sycorax's home.[/ul][b]Answer:[/b] Tunis",
+"ofp": "c039214cd5e8b835"
 }
 ]
