@@ -460,3 +460,17 @@ def test_restore_repeated_copies_from_backup(app):
         assert db.session.get(MockJAMBQuestion, a.id).option_a == 'Fashion craze'      # not in the backup: left alone
         assert sum(rb.restore(old, write=True, log=lambda *_: None, touched_only=False).values()) == 0      # twice changes once
         MockJAMBQuestion.query.filter_by(subject_id=s.id).delete(); db.session.delete(s); db.session.commit()
+
+
+def test_bank_export_row_is_full_and_has_no_student_data():
+    from types import SimpleNamespace as N
+    from scripts.export_bank_questions import _row
+    long_why = 'x' * 5000
+    q = N(id=7, question_text='Solve \\(x^2=4\\)', options={'A': '2', 'B': '-2', 'C': None}, correct_option='a',
+          explanation=long_why, explanation_source='manual', answer_text='', answer_source='', exam_body='WAEC',
+          exam_year='2020', topic='Algebra', question_type='objective', section='', image_url='', needs_image=False,
+          image_required=False, passage=None)
+    r = _row(q, 'Mathematics')
+    assert r['why'] == long_why and r['opts'] == {'A': '2', 'B': '-2'} and r['ans'] == 'A'
+    assert set(r) == {'id', 'subject', 'q', 'opts', 'ans', 'why', 'why_by', 'model', 'model_by', 'exam', 'year',
+                      'topic', 'type', 'section', 'picture', 'needs_picture', 'passage'}
