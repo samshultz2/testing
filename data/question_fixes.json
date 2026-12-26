@@ -156660,5 +156660,1363 @@
 "set": true,
 "new": "[b]Key idea:[/b] The speaker is Lysander ('He hath rid his prologue like a rough colt'); Hippolyta replies next.[br][b]Why the answer is right:[/b][ul][*]Hippolyta.[/ul][b]Why the others are wrong:[/b][ul][*]Demetrius and Titania do not speak next.[/ul][b]Answer:[/b] Hippolyta",
 "ofp": "e7a1c98f98bd0b3b"
+},
+{
+"fp": "34eb150af387f69e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Metamorphic rocks are changed by heat and pressure: schist, marble, slate.[br][b]Why the answer is right:[/b][ul][*]Grit is a sedimentary rock.[/ul][b]Why the others are wrong:[/b][ul][*]Schist, marble and slate are metamorphic.[/ul][b]Answer:[/b] Grit",
+"ofp": "ca57949669d2261c"
+},
+{
+"fp": "34eb150af387f69e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Metamorphic rocks are changed by heat and pressure: slate, marble, gneiss.[br][b]Why the answer is right:[/b][ul][*]Loess is wind-blown sediment, not metamorphic.[/ul][b]Why the others are wrong:[/b][ul][*]Slate, marble and gneiss are metamorphic.[/ul][b]Answer:[/b] Loess",
+"ofp": "5f2400fadc97dce0"
+},
+{
+"fp": "331de60e55620ea2",
+"field": "correct_option",
+"old": "D",
+"new": "B",
+"ofp": "f04940fa9af124cc"
+},
+{
+"fp": "331de60e55620ea2",
+"field": "question_text",
+"set": true,
+"new": "The tone of Kofi Awoonor's 'The Cathedral' is one of",
+"ofp": "f04940fa9af124cc"
+},
+{
+"fp": "331de60e55620ea2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Awoonor's poem says a tree that sheltered the people was cut down for a 'cathedral of doom'.[br][b]Why the answer is right:[/b][ul][*]The tone is bitter contempt for what replaced it.[/ul][b]Why the others are wrong:[/b][ul][*]There is no reverence, awe or indifference toward the cathedral.[/ul][b]Answer:[/b] Contempt",
+"ofp": "f04940fa9af124cc"
+},
+{
+"fp": "652a81d4549f6675",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Diop's poem mourns a village life that was destroyed.[br][b]Why the answer is right:[/b][ul][*]It laments the destruction of African values.[/ul][b]Why the others are wrong:[/b][ul][*]It does not celebrate or describe a war between communities.[/ul][b]Answer:[/b] An account of warfare between an African community and an invading force",
+"ofp": "b1bb7a07c643f8f3"
+},
+{
+"fp": "80c200ab424cb341",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem dwells on the girl's beauty and how the speaker admires it.[br][b]Why the answer is right:[/b][ul][*]Beauty and its appreciation.[/ul][b]Why the others are wrong:[/b][ul][*]The girl, nature or elegance alone are narrower.[/ul][b]Answer:[/b] Beauty and its appreciation",
+"ofp": "3be2501bbb1bf531"
+},
+{
+"fp": "fa9af1990140d3c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In the lines, killing is done 'in the name of freedom'.[br][b]Why the answer is right:[/b][ul][*]Freedom and slaughter are joined, a contradiction: oxymoron.[/ul][b]Why the others are wrong:[/b][ul][*]There is no hint, sound pattern or limerick form.[/ul][b]Answer:[/b] Oxymoron",
+"ofp": "65cbe76b7a3d5687"
+},
+{
+"fp": "b20b6374aa985305",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Wives' Revolt begins and ends in the evening at Okoro's home.[br][b]Why the answer is right:[/b][ul][*]In the evening.[/ul][b]Why the others are wrong:[/b][ul][*]It does not open in the morning, afternoon or at midnight.[/ul][b]Answer:[/b] In the evening",
+"ofp": "83c0ed413739142f"
+},
+{
+"fp": "f1cd5d5888bf9583",
+"field": "correct_option",
+"old": "D",
+"new": "B",
+"ofp": "80b03d9b8ac15e93"
+},
+{
+"fp": "f1cd5d5888bf9583",
+"field": "question_text",
+"set": true,
+"new": "This question is based on George Orwell's Animal Farm. The turn of events in the novel shows that the novelist is",
+"ofp": "80b03d9b8ac15e93"
+},
+{
+"fp": "f1cd5d5888bf9583",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Animal Farm the revolution ends with pigs as bad as the men they replaced.[br][b]Why the answer is right:[/b][ul][*]Orwell is fatalistic: power always corrupts.[/ul][b]Why the others are wrong:[/b][ul][*]The ending is not optimistic.[/ul][b]Answer:[/b] Fatalistic",
+"ofp": "80b03d9b8ac15e93"
+},
+{
+"fp": "74cb9f717a362510",
+"field": "option_a",
+"set": true,
+"new": "a flashback",
+"ofp": "e0227955f17ed881"
+},
+{
+"fp": "74cb9f717a362510",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Caliph's dream of smoke and the flag passing hints at the defeat to come.[br][b]Why the answer is right:[/b][ul][*]It foreshadows later events.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a flashback or daydream.[/ul][b]Answer:[/b] A reverie",
+"ofp": "e0227955f17ed881"
+},
+{
+"fp": "d97b3227b8eaee54",
+"field": "correct_option",
+"old": "B",
+"new": "C",
+"ofp": "2f409ab98bc68f27"
+},
+{
+"fp": "d97b3227b8eaee54",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Baako keeps apart from his family's values and ends broken in an asylum.[br][b]Why the answer is right:[/b][ul][*]Such a person is broken by society.[/ul][b]Why the others are wrong:[/b][ul][*]He is not praised or fulfilled.[/ul][b]Answer:[/b] Be broken by his society",
+"ofp": "2f409ab98bc68f27"
+},
+{
+"fp": "97248af15f8f3f9d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Naana is old, at peace and ready to join the ancestors.[br][b]Why the answer is right:[/b][ul][*]Fulfilment.[/ul][b]Why the others are wrong:[/b][ul][*]She is not contemptuous, neutral or excited.[/ul][b]Answer:[/b] Fulfilment",
+"ofp": "cd0039f13ec9607c"
+},
+{
+"fp": "03e58e7ec8c70867",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Angel Clare rejects his family's church career and chooses farming.[br][b]Why the answer is right:[/b][ul][*]An independent-minded character.[/ul][b]Why the others are wrong:[/b][ul][*]He is not garrulous or flirtatious.[/ul][b]Answer:[/b] An independent-minded character",
+"ofp": "c8a3b8b4b5909810"
+},
+{
+"fp": "ec77979a1edcbbe6",
+"field": "correct_option",
+"old": "C",
+"new": "A",
+"ofp": "a651d34222e492bc"
+},
+{
+"fp": "ec77979a1edcbbe6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Brutus wrote against apartheid in South Africa.[br][b]Why the answer is right:[/b][ul][*]Injustice.[/ul][b]Why the others are wrong:[/b][ul][*]Capitalism and zealotry are not his subject.[/ul][b]Answer:[/b] Injustice",
+"ofp": "a651d34222e492bc"
+},
+{
+"fp": "4ccb4cc5eaff0816",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The dead taxi driver reflects that his own vehicle may have killed him.[br][b]Why the answer is right:[/b][ul][*]The driver's contemplation of the vehicle as the likely cause of his death.[/ul][b]Why the others are wrong:[/b][ul][*]The poem is personal, not a general claim.[/ul][b]Answer:[/b] The taxi driver's contemplation of the vehicle as the likely cause of his death",
+"ofp": "f511968b0b14e12b"
+},
+{
+"fp": "74fe42c35f99d10e",
+"field": "correct_option",
+"old": "D",
+"new": "B",
+"ofp": "e71710582f6bf435"
+},
+{
+"fp": "74fe42c35f99d10e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clark's Agbor dancer moves in perfect harmony with her people's drums.[br][b]Why the answer is right:[/b][ul][*]A girl attuned to her culture.[/ul][b]Why the others are wrong:[/b][ul][*]She is not wild or uncivilized.[/ul][b]Answer:[/b] A girl attuned to her culture",
+"ofp": "e71710582f6bf435"
+},
+{
+"fp": "a94c354a84eff522",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Myopia, the short-sighted ones are the rulers who cannot see the people's suffering.[br][b]Why the answer is right:[/b][ul][*]Rulers.[/ul][b]Why the others are wrong:[/b][ul][*]Peasants and poets are the victims or critics.[/ul][b]Answer:[/b] Rulers",
+"ofp": "7cec9ad1385595bc"
+},
+{
+"fp": "98ffeeb7c55f2819",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The serenade woos the beloved with sweet words.[br][b]Why the answer is right:[/b][ul][*]Persuasive.[/ul][b]Why the others are wrong:[/b][ul][*]The speaker is not boastful or deceptive.[/ul][b]Answer:[/b] Persuasive",
+"ofp": "e2b9e52442a72155"
+},
+{
+"fp": "20abc4083575d069",
+"field": "correct_option",
+"old": "A",
+"new": "D",
+"ofp": "fe13f53074853f7c"
+},
+{
+"fp": "20abc4083575d069",
+"field": "question_text",
+"set": true,
+"new": "'And the name died before the man.' From the statement above in Housman's To an Athlete Dying Young, what happens to the athlete?",
+"ofp": "fe13f53074853f7c"
+},
+{
+"fp": "20abc4083575d069",
+"field": "option_a",
+"set": true,
+"new": "He comes to a disgraceful end",
+"ofp": "fe13f53074853f7c"
+},
+{
+"fp": "20abc4083575d069",
+"field": "option_b",
+"set": true,
+"new": "He loses his medal to another",
+"ofp": "fe13f53074853f7c"
+},
+{
+"fp": "20abc4083575d069",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Housman's athlete died young, before his fame could fade.[br][b]Why the answer is right:[/b][ul][*]He dies prematurely.[/ul][b]Why the others are wrong:[/b][ul][*]There is no disgrace or lost medal.[/ul][b]Answer:[/b] He dies prematurely",
+"ofp": "fe13f53074853f7c"
+},
+{
+"fp": "ddfcee1ef16d9f13",
+"field": "question_text",
+"set": true,
+"new": "This question is based on Thomas Hardy's Tess of the d'Urbervilles. The death of Prince can be said to",
+"ofp": "8669c7993c694800"
+},
+{
+"fp": "ddfcee1ef16d9f13",
+"field": "option_c",
+"set": true,
+"new": "cause Tess's misfortunes",
+"ofp": "8669c7993c694800"
+},
+{
+"fp": "ddfcee1ef16d9f13",
+"field": "option_d",
+"set": true,
+"new": "foreshadow Tess's ultimate fate",
+"ofp": "8669c7993c694800"
+},
+{
+"fp": "ddfcee1ef16d9f13",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] When the horse Prince dies, the Durbeyfields lose their living.[br][b]Why the answer is right:[/b][ul][*]It shows the family's total dependence on the animal.[/ul][b]Why the others are wrong:[/b][ul][*]It is the first push, but the question asks what it reveals.[/ul][b]Answer:[/b] Reveal the family's total dependence on the animal",
+"ofp": "8669c7993c694800"
+},
+{
+"fp": "e02ba7d79db26b2f",
+"field": "question_text",
+"set": true,
+"new": "This question is based on Thomas Hardy's Tess of the d'Urbervilles. Most of Tess's misery as a girl-mother comes from the thought of",
+"ofp": "177fd63913d779b5"
+},
+{
+"fp": "e02ba7d79db26b2f",
+"field": "option_a",
+"set": true,
+"new": "herself as the parent of a nameless child",
+"ofp": "177fd63913d779b5"
+},
+{
+"fp": "e02ba7d79db26b2f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hardy says Tess's misery came from thinking of the world's judgement.[br][b]Why the answer is right:[/b][ul][*]The world's concern about her breaking social law.[/ul][b]Why the others are wrong:[/b][ul][*]Hardy stresses society's view, not childcare.[/ul][b]Answer:[/b] The world's concern about her breaking social law",
+"ofp": "177fd63913d779b5"
+},
+{
+"fp": "89008ba3e0ce1707",
+"field": "question_text",
+"set": true,
+"new": "This question is based on Ahmed Yerima's Attahiru. From the viewpoint of the British government, the attack on the Sokoto Caliphate is",
+"ofp": "894d2458577b35fa"
+},
+{
+"fp": "89008ba3e0ce1707",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The British saw themselves as a superior power bringing order.[br][b]Why the answer is right:[/b][ul][*]One of superiority.[/ul][b]Why the others are wrong:[/b][ul][*]It was not a jihad, revenge or attrition to them.[/ul][b]Answer:[/b] One of superiority",
+"ofp": "894d2458577b35fa"
+},
+{
+"fp": "969cc1690f9d2a1b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lugard speaks of the battle as superior power against inferior.[br][b]Why the answer is right:[/b][ul][*]One between superior and inferior powers.[/ul][b]Why the others are wrong:[/b][ul][*]He does not frame it as religion or wills.[/ul][b]Answer:[/b] One between superior and inferior powers",
+"ofp": "e38bb25a81e00cb6"
+},
+{
+"fp": "a01c2b1dffba52f3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Naana says a baby belongs to the spirits until the eighth day.[br][b]Why the answer is right:[/b][ul][*]He is still in the custody of the spirits.[/ul][b]Why the others are wrong:[/b][ul][*]No reincarnation or uncle is involved.[/ul][b]Answer:[/b] Is still in the custody of the spirits",
+"ofp": "1e8fa285749734ef"
+},
+{
+"fp": "d87630bf5ec21706",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cheney-Coker's lines run on, like the persona's troubled thoughts.[br][b]Why the answer is right:[/b][ul][*]The distressed mood of the persona.[/ul][b]Why the others are wrong:[/b][ul][*]Enjambment here is not about stanza layout or beauty.[/ul][b]Answer:[/b] Distressed mood of the persona",
+"ofp": "7d537e2afcca3fbb"
+},
+{
+"fp": "d3c57d3cfd81256d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'I will pronounce your name, Obi, I will declaim you, Obi' repeats the name and pattern.[br][b]Why the answer is right:[/b][ul][*]Repetition.[/ul][b]Why the others are wrong:[/b][ul][*]'Chronological' is not a device; it is not a refrain across stanzas.[/ul][b]Answer:[/b] Repetition",
+"ofp": "0dbeba4f17390dd0"
+},
+{
+"fp": "b4293d217eeae22f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Emonemua came to nurse her mother and found 'a house of ruin'.[br][b]Why the answer is right:[/b][ul][*]She is bereaved.[/ul][b]Why the others are wrong:[/b][ul][*]She is not homeless, ill or a nurse.[/ul][b]Answer:[/b] Bereaved",
+"ofp": "0a8d46a93f2181c6"
+},
+{
+"fp": "316beaf5b8f1bc4a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fosuwa holds to the old ways against the children's choices.[br][b]Why the answer is right:[/b][ul][*]The old order.[/ul][b]Why the others are wrong:[/b][ul][*]She is not the new culture.[/ul][b]Answer:[/b] Old order",
+"ofp": "cb835df9d36c6537"
+},
+{
+"fp": "3367e76029b2f5a6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The play opens with Aaron and Awere talking about Aaron's studies.[br][b]Why the answer is right:[/b][ul][*]Aaron's choice of course.[/ul][b]Why the others are wrong:[/b][ul][*]Maanan, George and Hannah come later.[/ul][b]Answer:[/b] Aaron's choice of course",
+"ofp": "64a503f763238a54"
+},
+{
+"fp": "e810fdadee320186",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 'whole business' is the career James is forcing on the child.[br][b]Why the answer is right:[/b][ul][*]Career choice.[/ul][b]Why the others are wrong:[/b][ul][*]No marriage, business or politics is meant.[/ul][b]Answer:[/b] Career choice",
+"ofp": "15cb023ba0d41142"
+},
+{
+"fp": "ff9fb60e80cb519a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ona leaves her father's house out of love for Agbadi.[br][b]Why the answer is right:[/b][ul][*]Her love for Agbadi.[/ul][b]Why the others are wrong:[/b][ul][*]Tradition wanted her to stay.[/ul][b]Answer:[/b] Of her love for Agbadi",
+"ofp": "fe476a262623e718"
+},
+{
+"fp": "7aaadb6dfce8947e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ona leaves her father's house out of love for Agbadi.[br][b]Why the answer is right:[/b][ul][*]Her love for Agbadi.[/ul][b]Why the others are wrong:[/b][ul][*]Tradition wanted her to stay.[/ul][b]Answer:[/b] Of her love for Agbadi",
+"ofp": "e920558998b26b7a"
+},
+{
+"fp": "3c56e3d99cd92912",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kunene hands the struggle to those coming after.[br][b]Why the answer is right:[/b][ul][*]The new generation.[/ul][b]Why the others are wrong:[/b][ul][*]The old generation has passed it on.[/ul][b]Answer:[/b] New generation",
+"ofp": "e89abb510e5ba686"
+},
+{
+"fp": "190907752b0a8f22",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Launko shows that war leaves many problems behind.[br][b]Why the answer is right:[/b][ul][*]Multifaceted problems.[/ul][b]Why the others are wrong:[/b][ul][*]War solves nothing.[/ul][b]Answer:[/b] Multifaceted problems",
+"ofp": "c8d2658470ed89ed"
+},
+{
+"fp": "ee23d862925b0210",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem praises togetherness and warns against being alone.[br][b]Why the answer is right:[/b][ul][*]Isolation.[/ul][b]Why the others are wrong:[/b][ul][*]It does not discourage togetherness.[/ul][b]Answer:[/b] Isolation",
+"ofp": "15fbb41f5a4b3c40"
+},
+{
+"fp": "5c3d6b34299c1e8a",
+"field": "correct_option",
+"old": "C",
+"new": "D",
+"ofp": "1291f9cb33cbcb34"
+},
+{
+"fp": "5c3d6b34299c1e8a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lawrence ends 'Bat' by saying bats are not for him.[br][b]Why the answer is right:[/b][ul][*]Repulsion.[/ul][b]Why the others are wrong:[/b][ul][*]He shows no satisfaction or reverence.[/ul][b]Answer:[/b] Repulsion",
+"ofp": "1291f9cb33cbcb34"
+},
+{
+"fp": "9bbe8908fe7a9195",
+"field": "option_d",
+"set": true,
+"new": "flattery",
+"ofp": "6ba4f4b8f39a4581"
+},
+{
+"fp": "9bbe8908fe7a9195",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The speaker despises bats.[br][b]Why the answer is right:[/b][ul][*]Contempt.[/ul][b]Why the others are wrong:[/b][ul][*]It is not fear or sarcasm.[/ul][b]Answer:[/b] Contempt",
+"ofp": "6ba4f4b8f39a4581"
+},
+{
+"fp": "cc84dbff19a45174",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem ends with the speaker's dislike of bats.[br][b]Why the answer is right:[/b][ul][*]His aversion for bats.[/ul][b]Why the others are wrong:[/b][ul][*]He does not praise bats.[/ul][b]Answer:[/b] His aversion for bats",
+"ofp": "b3324b9e8c166ac8"
+},
+{
+"fp": "e6d9f42af0afda98",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sons and Daughters moves in straight time order.[br][b]Why the answer is right:[/b][ul][*]Linear.[/ul][b]Why the others are wrong:[/b][ul][*]It is not cyclical or episodic.[/ul][b]Answer:[/b] Linear",
+"ofp": "0b54333e57044a56"
+},
+{
+"fp": "a2b11cde057ed452",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] James wants Maanan to study law.[br][b]Why the answer is right:[/b][ul][*]An attorney.[/ul][b]Why the others are wrong:[/b][ul][*]She herself wants to dance.[/ul][b]Answer:[/b] An attorney",
+"ofp": "2c58284f21f20ffe"
+},
+{
+"fp": "de6d56f22c069374",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lawyer B, James's friend, makes advances to Maanan.[br][b]Why the answer is right:[/b][ul][*]Betrayal of trust.[/ul][b]Why the others are wrong:[/b][ul][*]Education and family are not the cause.[/ul][b]Answer:[/b] Betrayal of trust",
+"ofp": "b84dd3f1fcc101ab"
+},
+{
+"fp": "247e408098ba61b8",
+"field": "option_b",
+"set": true,
+"new": "Rosaline is prepared",
+"ofp": "6ad57bed0c39d8f1"
+},
+{
+"fp": "247e408098ba61b8",
+"field": "option_d",
+"set": true,
+"new": "the bride is dressed",
+"ofp": "6ad57bed0c39d8f1"
+},
+{
+"fp": "247e408098ba61b8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Friar Lawrence asks whether the bride is ready for church.[br][b]Why the answer is right:[/b][ul][*]He means Juliet.[/ul][b]Why the others are wrong:[/b][ul][*]Rosaline is not the bride.[/ul][b]Answer:[/b] Juliet is prepared",
+"ofp": "6ad57bed0c39d8f1"
+},
+{
+"fp": "11eaaec925aec180",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Oyono's African village and its people give the novel its African flavour.[br][b]Why the answer is right:[/b][ul][*]Setting and characterization.[/ul][b]Why the others are wrong:[/b][ul][*]Diction and puns are smaller features.[/ul][b]Answer:[/b] Setting and characterization",
+"ofp": "49d370d1347bb401"
+},
+{
+"fp": "370d924b3f2c740d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Agbadi's people rate men by strength and bravery.[br][b]Why the answer is right:[/b][ul][*]Physical prowess.[/ul][b]Why the others are wrong:[/b][ul][*]Speech and gentleness are not the measure.[/ul][b]Answer:[/b] Physical prowess",
+"ofp": "280915e4cd3fb0c3"
+},
+{
+"fp": "41226cb1c0e72f1f",
+"field": "correct_option",
+"old": "A",
+"new": "D",
+"ofp": "258d851489daa7be"
+},
+{
+"fp": "41226cb1c0e72f1f",
+"field": "question_text",
+"set": true,
+"new": "'Pregnant clouds / Ride stately on its back' — 'pregnant clouds' in Rubadiri's An African Thunderstorm implies",
+"ofp": "258d851489daa7be"
+},
+{
+"fp": "41226cb1c0e72f1f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Pregnant clouds' are heavy with rain that will feed the land.[br][b]Why the answer is right:[/b][ul][*]Fertility.[/ul][b]Why the others are wrong:[/b][ul][*]It does not suggest calm or doubt.[/ul][b]Answer:[/b] Fertility",
+"ofp": "258d851489daa7be"
+},
+{
+"fp": "e3526419fe8f70c1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The sunset stands for the end of a life.[br][b]Why the answer is right:[/b][ul][*]Old age.[/ul][b]Why the others are wrong:[/b][ul][*]It is not patience or caution.[/ul][b]Answer:[/b] Old age",
+"ofp": "3a6107e696b3c90c"
+},
+{
+"fp": "f133362f4eb40a9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The persona asks that the weapons go to the grandchildren.[br][b]Why the answer is right:[/b][ul][*]Grandchildren.[/ul][b]Why the others are wrong:[/b][ul][*]Not friends or relations.[/ul][b]Answer:[/b] Grand children",
+"ofp": "f54dc0fbdf0dbe41"
+},
+{
+"fp": "6933e288f51bca96",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The elders keep the weapons for the unborn.[br][b]Why the answer is right:[/b][ul][*]Elders.[/ul][b]Why the others are wrong:[/b][ul][*]Not gods or government.[/ul][b]Answer:[/b] Elders",
+"ofp": "94ae5ec5868f500b"
+},
+{
+"fp": "b7f3dd550f4ba564",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem is about a people's continuing struggle.[br][b]Why the answer is right:[/b][ul][*]The people's struggle for survival.[/ul][b]Why the others are wrong:[/b][ul][*]It does not attack the new generation.[/ul][b]Answer:[/b] People's struggle for survival",
+"ofp": "3c5c3cc78f494d9a"
+},
+{
+"fp": "fb556a6907ba8118",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem ends by showing that one needs others.[br][b]Why the answer is right:[/b][ul][*]Support of others.[/ul][b]Why the others are wrong:[/b][ul][*]Not wives or pots.[/ul][b]Answer:[/b] Support of others",
+"ofp": "6379a754961af3d4"
+},
+{
+"fp": "4c152d9d28acbdf2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The minstrel's seat poem centres on companionship.[br][b]Why the answer is right:[/b][ul][*]Companionship.[/ul][b]Why the others are wrong:[/b][ul][*]Not fortune or divorce.[/ul][b]Answer:[/b] Companionship",
+"ofp": "675de67f05615385"
+},
+{
+"fp": "d31c14e49c639972",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] End of the War joins peace with ruin: paradox.[br][b]Why the answer is right:[/b][ul][*]Paradox.[/ul][b]Why the others are wrong:[/b][ul][*]There is no sound imitation.[/ul][b]Answer:[/b] Paradox",
+"ofp": "009f3b3c82a4c385"
+},
+{
+"fp": "c4b72e54b7f170ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem shows life's ironies after war.[br][b]Why the answer is right:[/b][ul][*]Irony of life.[/ul][b]Why the others are wrong:[/b][ul][*]Silence is a detail.[/ul][b]Answer:[/b] Irony of life",
+"ofp": "0c16060cc2993a7f"
+},
+{
+"fp": "c423300b9b2410fe",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The casualties in End of the War are the soldiers.[br][b]Why the answer is right:[/b][ul][*]Soldiers.[/ul][b]Why the others are wrong:[/b][ul][*]Women and children suffer but are not counted as casualties here.[/ul][b]Answer:[/b] Soldiers",
+"ofp": "7ad5db74623baeed"
+},
+{
+"fp": "ad80850c9511323d",
+"field": "question_text",
+"set": true,
+"new": "In Launko's End of the War, the casualties are",
+"ofp": "c72ce476749c69ef"
+},
+{
+"fp": "ad80850c9511323d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The casualties in End of the War are the soldiers.[br][b]Why the answer is right:[/b][ul][*]Soldiers.[/ul][b]Why the others are wrong:[/b][ul][*]Women and children suffer but are not counted as casualties here.[/ul][b]Answer:[/b] Men",
+"ofp": "c72ce476749c69ef"
+},
+{
+"fp": "1aa4b8c71124adf2",
+"field": "correct_option",
+"old": "A",
+"new": "C",
+"ofp": "2333148db1519b40"
+},
+{
+"fp": "1aa4b8c71124adf2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lines that list a 'huge sacrifice' and 'big offering' sing someone's worth.[br][b]Why the answer is right:[/b][ul][*]A praise poem.[/ul][b]Why the others are wrong:[/b][ul][*]It is not an epic or a quatrain.[/ul][b]Answer:[/b] Praise",
+"ofp": "2333148db1519b40"
+},
+{
+"fp": "9d6da94ec9c6320d",
+"field": "correct_option",
+"old": "D",
+"new": "B",
+"ofp": "b6b2c14a887e506a"
+},
+{
+"fp": "9d6da94ec9c6320d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Me to the Orangery / Solitude invites' turns normal word order around.[br][b]Why the answer is right:[/b][ul][*]Structural inversion.[/ul][b]Why the others are wrong:[/b][ul][*]The difficulty is not a long metaphor.[/ul][b]Answer:[/b] Structural inversion",
+"ofp": "b6b2c14a887e506a"
+},
+{
+"fp": "4ce71c12101c4ffd",
+"field": "question_text",
+"set": true,
+"new": "Don't panic. Be calm. If you are somehow upset... try to regain your composure. The speaker in the excerpt above is",
+"ofp": "4a3efcd306609cb6"
+},
+{
+"fp": "4ce71c12101c4ffd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The speaker gives calm instructions to someone upset.[br][b]Why the answer is right:[/b][ul][*]Confident.[/ul][b]Why the others are wrong:[/b][ul][*]Not afraid or hopeless.[/ul][b]Answer:[/b] Confident",
+"ofp": "4a3efcd306609cb6"
+},
+{
+"fp": "9857fc638c45a1c1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The speaker gives calm instructions to someone upset.[br][b]Why the answer is right:[/b][ul][*]Confident.[/ul][b]Why the others are wrong:[/b][ul][*]Not afraid or hopeless.[/ul][b]Answer:[/b] Confident",
+"ofp": "64c406b0173987d4"
+},
+{
+"fp": "893911bf00da21c5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] James complains that his children let him down.[br][b]Why the answer is right:[/b][ul][*]Aaron and Maanan.[/ul][b]Why the others are wrong:[/b][ul][*]Not Hannah or the Bonus.[/ul][b]Answer:[/b] Aaron and Maanan",
+"ofp": "daba3c2fb7db47e9"
+},
+{
+"fp": "cda73fa703014cc1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maanan dislikes Lawyer B for his advances.[br][b]Why the answer is right:[/b][ul][*]His recent advances towards her.[/ul][b]Why the others are wrong:[/b][ul][*]Not her career.[/ul][b]Answer:[/b] His recent advances towards her",
+"ofp": "d7915d6fab169cf3"
+},
+{
+"fp": "2bbafd00d87d476f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Aunt Fosuwa stands for tradition.[br][b]Why the answer is right:[/b][ul][*]Aunt.[/ul][b]Why the others are wrong:[/b][ul][*]Mrs B and Maanan are modern.[/ul][b]Answer:[/b] Aunt",
+"ofp": "4c7d5db4064e1165"
+},
+{
+"fp": "6ba589070822b75b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The play is set in James Ofosu's house.[br][b]Why the answer is right:[/b][ul][*]In Ofosu's place.[/ul][b]Why the others are wrong:[/b][ul][*]Not on the street.[/ul][b]Answer:[/b] In Ofosu's place",
+"ofp": "22ed1c11e4e83c74"
+},
+{
+"fp": "ae7f1f5d30014d1a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The play is set in James Ofosu's house.[br][b]Why the answer is right:[/b][ul][*]In Ofosu's place.[/ul][b]Why the others are wrong:[/b][ul][*]Not on the street.[/ul][b]Answer:[/b] In Ofosu's place",
+"ofp": "0930324811828604"
+},
+{
+"fp": "9f44b600d8cd740c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A baby boy from her chi in a dream promises children to come.[br][b]Why the answer is right:[/b][ul][*]Future blessing.[/ul][b]Why the others are wrong:[/b][ul][*]Not doom or idol worship.[/ul][b]Answer:[/b] Future blessing",
+"ofp": "d7d21cd87c841b80"
+},
+{
+"fp": "3219c089c171a7ba",
+"field": "question_text",
+"set": true,
+"new": "This question is based on George Orwell's Nineteen Eighty-Four. The power and oppression of an irresistible evil debased Winston's dreams of",
+"ofp": "1491dc3903494ac6"
+},
+{
+"fp": "3219c089c171a7ba",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Winston dreams of freedom crushed by the Party.[br][b]Why the answer is right:[/b][ul][*]Freedom and democracy.[/ul][b]Why the others are wrong:[/b][ul][*]Not wealth.[/ul][b]Answer:[/b] Freedom and democracy",
+"ofp": "1491dc3903494ac6"
+},
+{
+"fp": "4e1ff404d82b5c31",
+"field": "option_d",
+"set": true,
+"new": "despair",
+"ofp": "85431ae083b8d067"
+},
+{
+"fp": "4e1ff404d82b5c31",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The speaker feels trapped by the family's greed for Koomson's wealth.[br][b]Why the answer is right:[/b][ul][*]Despair.[/ul][b]Why the others are wrong:[/b][ul][*]Not hope or anger.[/ul][b]Answer:[/b] Despair",
+"ofp": "85431ae083b8d067"
+},
+{
+"fp": "cc309c83b5507703",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The speaker feels trapped by the family's greed for Koomson's wealth.[br][b]Why the answer is right:[/b][ul][*]Despair.[/ul][b]Why the others are wrong:[/b][ul][*]Not hope or anger.[/ul][b]Answer:[/b] Despair",
+"ofp": "85431ae083b8d067"
+},
+{
+"fp": "e62b74a3250d80bd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Drums and guns stand for wider ideas.[br][b]Why the answer is right:[/b][ul][*]Symbolism.[/ul][b]Why the others are wrong:[/b][ul][*]There is no sound word.[/ul][b]Answer:[/b] Symbolism",
+"ofp": "d1eaf4cb9b204ab1"
+},
+{
+"fp": "6f70a0e790b92706",
+"field": "option_d",
+"set": true,
+"new": "alliteration",
+"ofp": "27d0873f702307ee"
+},
+{
+"fp": "6f70a0e790b92706",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Drums and guns stand for wider ideas.[br][b]Why the answer is right:[/b][ul][*]Symbolism.[/ul][b]Why the others are wrong:[/b][ul][*]There is no sound word.[/ul][b]Answer:[/b] Symbolism",
+"ofp": "27d0873f702307ee"
+},
+{
+"fp": "d92be7ddde036899",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fosuwa is the children's paternal aunt.[br][b]Why the answer is right:[/b][ul][*]Fosuwa.[/ul][b]Why the others are wrong:[/b][ul][*]Not Hannah or Mrs Bonu.[/ul][b]Answer:[/b] Fosuwa",
+"ofp": "4116028abbd7c0c3"
+},
+{
+"fp": "b71ab3d00f42af9d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fosuwa is the children's paternal aunt.[br][b]Why the answer is right:[/b][ul][*]Fosuwa.[/ul][b]Why the others are wrong:[/b][ul][*]Not Hannah or Mrs Bonu.[/ul][b]Answer:[/b] Fosuwa",
+"ofp": "555ed85488185e42"
+},
+{
+"fp": "1c554cc45ccfd961",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] George is a medical doctor.[br][b]Why the answer is right:[/b][ul][*]Medical doctor.[/ul][b]Why the others are wrong:[/b][ul][*]Not a pharmacist.[/ul][b]Answer:[/b] Medical doctor",
+"ofp": "d896f92a8d3d7704"
+},
+{
+"fp": "f0b7397554f40807",
+"field": "option_a",
+"set": true,
+"new": "Maanan to Lawyer B",
+"ofp": "199cc49513f556e1"
+},
+{
+"fp": "f0b7397554f40807",
+"field": "option_b",
+"set": true,
+"new": "Maanan to Mrs Bonu",
+"ofp": "199cc49513f556e1"
+},
+{
+"fp": "f0b7397554f40807",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Maanan says it to Lawyer B when he tries to touch her.[br][b]Why the answer is right:[/b][ul][*]Maanan to Lawyer B.[/ul][b]Why the others are wrong:[/b][ul][*]Not to Mrs Bonu.[/ul][b]Answer:[/b] Maanan to Lawyer B",
+"ofp": "199cc49513f556e1"
+},
+{
+"fp": "470e1b302fd925ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lawyer B tries to kiss Maanan.[br][b]Why the answer is right:[/b][ul][*]Lawyer B is trying to kiss Maanan.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not the issue.[/ul][b]Answer:[/b] Lawyer B is trying to kiss Maanan",
+"ofp": "8275850c87c3d16c"
+},
+{
+"fp": "a767192b72142e8e",
+"field": "question_text",
+"set": true,
+"new": "The major issue in J.C. De Graft's Sons and Daughters is that",
+"ofp": "574165407028ac2e"
+},
+{
+"fp": "a767192b72142e8e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lawyer B's advance on Maanan is the key issue.[br][b]Why the answer is right:[/b][ul][*]Lawyer B is trying to kiss Maanan.[/ul][b]Why the others are wrong:[/b][ul][*]The others are side matters.[/ul][b]Answer:[/b] Lawyer B is trying to Kiss Maanan",
+"ofp": "574165407028ac2e"
+},
+{
+"fp": "e3d605448ee16218",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] George is the children's brother.[br][b]Why the answer is right:[/b][ul][*]George.[/ul][b]Why the others are wrong:[/b][ul][*]Awere is a friend.[/ul][b]Answer:[/b] George",
+"ofp": "789473a8e12ffd09"
+},
+{
+"fp": "e1c39e183e74c56c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ona begs Agbadi to let Nnu Ego live her own life.[br][b]Why the answer is right:[/b][ul][*]Allow Nnu Ego to marry a man of her choice.[/ul][b]Why the others are wrong:[/b][ul][*]Not burial or a new wife.[/ul][b]Answer:[/b] Allow Nnu Ego marry a man of her choice",
+"ofp": "2ac506b739975ddd"
+},
+{
+"fp": "3f18d48ef329820f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'No lover is peaceful while the rival weeps.'[br][b]Why the answer is right:[/b][ul][*]Love brings unrest.[/ul][b]Why the others are wrong:[/b][ul][*]It does not say love is permanent.[/ul][b]Answer:[/b] Non-peaceful nature of love",
+"ofp": "fff6f752721b8f9c"
+},
+{
+"fp": "d1692ec19d6382a2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Aaron is a young man choosing his own path.[br][b]Why the answer is right:[/b][ul][*]The new generation.[/ul][b]Why the others are wrong:[/b][ul][*]Not the old.[/ul][b]Answer:[/b] New generation",
+"ofp": "5d1f6c15a905f2eb"
+},
+{
+"fp": "c70a87ed9d860361",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Umeh mocks officials who represent poverty.[br][b]Why the answer is right:[/b][ul][*]Sarcastic.[/ul][b]Why the others are wrong:[/b][ul][*]Not praise.[/ul][b]Answer:[/b] Sarcastic",
+"ofp": "1416bfcddfc6a2e9"
+},
+{
+"fp": "c09aa77491e5b077",
+"field": "question_text",
+"set": true,
+"new": "'We would be believing we dreamt it' — the figure of speech in the line above from Acquah's In the Navel of the Soul is",
+"ofp": "b4be4911bbf06de0"
+},
+{
+"fp": "c09aa77491e5b077",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'We would be believing' repeats a vowel sound.[br][b]Why the answer is right:[/b][ul][*]Assonance.[/ul][b]Why the others are wrong:[/b][ul][*]Not antithesis.[/ul][b]Answer:[/b] Assonance",
+"ofp": "b4be4911bbf06de0"
+},
+{
+"fp": "565e704adf49ec28",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'We would be believing' repeats a vowel sound.[br][b]Why the answer is right:[/b][ul][*]Assonance.[/ul][b]Why the others are wrong:[/b][ul][*]Not antithesis.[/ul][b]Answer:[/b] Assonance",
+"ofp": "a3e81923c2fbcd98"
+},
+{
+"fp": "b07e07974481f700",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Rain 'kicking up' and a stream that 'stole' act like people.[br][b]Why the answer is right:[/b][ul][*]Personification.[/ul][b]Why the others are wrong:[/b][ul][*]No understatement.[/ul][b]Answer:[/b] Personification",
+"ofp": "d927d135ea7d0b2e"
+},
+{
+"fp": "843944afef060d8a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Aloho is made Chief's protocol officer.[br][b]Why the answer is right:[/b][ul][*]Protocol Officer.[/ul][b]Why the others are wrong:[/b][ul][*]Not his secretary.[/ul][b]Answer:[/b] Protocol Officer",
+"ofp": "45e91b4456db8027"
+},
+{
+"fp": "503d957363654045",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ochuole recruits girls for commission.[br][b]Why the answer is right:[/b][ul][*]Ochuole.[/ul][b]Why the others are wrong:[/b][ul][*]Not Aloho.[/ul][b]Answer:[/b] Ochuole",
+"ofp": "044805bf0eef2b25"
+},
+{
+"fp": "e49b57165e6b2f80",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The guilty are punished.[br][b]Why the answer is right:[/b][ul][*]No crime will go unpunished.[/ul][b]Why the others are wrong:[/b][ul][*]Not drug profits.[/ul][b]Answer:[/b] No crime will go unpunished",
+"ofp": "259631616dc4c029"
+},
+{
+"fp": "1b93624ccf8565c8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Chief Haladu Ade Amaka made Aloho pregnant.[br][b]Why the answer is right:[/b][ul][*]Chief Haladu.[/ul][b]Why the others are wrong:[/b][ul][*]Not the judge.[/ul][b]Answer:[/b] Chief Haladu",
+"ofp": "efe73c673526b550"
+},
+{
+"fp": "444f80a9883c8a7a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The guilty reap what they sowed.[br][b]Why the answer is right:[/b][ul][*]Retribution.[/ul][b]Why the others are wrong:[/b][ul][*]Corruption is the subject.[/ul][b]Answer:[/b] Retribution",
+"ofp": "441f154fcc194548"
+},
+{
+"fp": "95121f70c25fe0a8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ogeyi warns and advises.[br][b]Why the answer is right:[/b][ul][*]Ogeyi.[/ul][b]Why the others are wrong:[/b][ul][*]Ochuole leads astray.[/ul][b]Answer:[/b] Ogeyi",
+"ofp": "8d3bdeb8c76cb9db"
+},
+{
+"fp": "069c614a27db002c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ade Amaka abuses his office.[br][b]Why the answer is right:[/b][ul][*]Betrayal of public trust.[/ul][b]Why the others are wrong:[/b][ul][*]Not capitalism.[/ul][b]Answer:[/b] Betrayal of public trust",
+"ofp": "79a4b1cefa0e3313"
+},
+{
+"fp": "f4de17888b5b8597",
+"field": "option_d",
+"set": true,
+"new": "Iago",
+"ofp": "ce31cde0192f5667"
+},
+{
+"fp": "f4de17888b5b8597",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Duke first calls Othello by name.[br][b]Why the answer is right:[/b][ul][*]The Duke.[/ul][b]Why the others are wrong:[/b][ul][*]Iago and Roderigo do not name him.[/ul][b]Answer:[/b] The Duke",
+"ofp": "ce31cde0192f5667"
+},
+{
+"fp": "729c52b543332269",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Brabantio speaks these words to Roderigo.[br][b]Why the answer is right:[/b][ul][*]Roderigo.[/ul][b]Why the others are wrong:[/b][ul][*]Not Othello.[/ul][b]Answer:[/b] Roderigo",
+"ofp": "1b004fe1b188f879"
+},
+{
+"fp": "bd38712b2b5de298",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Reports give 107, 140 and 200 ships; the highest is 200.[br][b]Why the answer is right:[/b][ul][*]200.[/ul][b]Why the others are wrong:[/b][ul][*]Lower numbers are other reports.[/ul][b]Answer:[/b] 200",
+"ofp": "ed20ac5fae53df96"
+},
+{
+"fp": "6ee0772750a7ad81",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An ambush is a hidden attack.[br][b]Why the answer is right:[/b][ul][*]Danger.[/ul][b]Why the others are wrong:[/b][ul][*]Not frustration.[/ul][b]Answer:[/b] Danger",
+"ofp": "8412e3468b624a12"
+},
+{
+"fp": "785476d3a4d278f0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Awoonor writes about colonial rule.[br][b]Why the answer is right:[/b][ul][*]Colonisation.[/ul][b]Why the others are wrong:[/b][ul][*]Not education.[/ul][b]Answer:[/b] Colonisation",
+"ofp": "f25510822347b1d4"
+},
+{
+"fp": "173cfcf05e4f2b1d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem shows a clash of cultures.[br][b]Why the answer is right:[/b][ul][*]Clash of cultures.[/ul][b]Why the others are wrong:[/b][ul][*]It does not praise colonialism.[/ul][b]Answer:[/b] Clash of cultures",
+"ofp": "bb1e008f2ccee5e7"
+},
+{
+"fp": "dc055fdd3516fb8c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem has no fixed rhyme or metre.[br][b]Why the answer is right:[/b][ul][*]Free verse.[/ul][b]Why the others are wrong:[/b][ul][*]Not blank verse.[/ul][b]Answer:[/b] Free verse",
+"ofp": "ea684c8e80bb8ad1"
+},
+{
+"fp": "09301cf09906da50",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] At twenty a man is full of hope.[br][b]Why the answer is right:[/b][ul][*]Hopeful.[/ul][b]Why the others are wrong:[/b][ul][*]Not frustrated.[/ul][b]Answer:[/b] Hopeful",
+"ofp": "c50539a07f25cec8"
+},
+{
+"fp": "0dc2f11f576cb612",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem reflects soberly on ageing.[br][b]Why the answer is right:[/b][ul][*]Sober.[/ul][b]Why the others are wrong:[/b][ul][*]Not boastful.[/ul][b]Answer:[/b] Sober",
+"ofp": "0934042ad910638a"
+},
+{
+"fp": "6723407c38ec2c49",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem dwells on life's uncertainties.[br][b]Why the answer is right:[/b][ul][*]Uncertainties of life.[/ul][b]Why the others are wrong:[/b][ul][*]Not war.[/ul][b]Answer:[/b] Uncertainties of life",
+"ofp": "1a8f05c28e07cf6d"
+},
+{
+"fp": "ebda03ba17571179",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 'throb of pain' marks ageing.[br][b]Why the answer is right:[/b][ul][*]Negative impacts of aging.[/ul][b]Why the others are wrong:[/b][ul][*]Not youth.[/ul][b]Answer:[/b] Negative impacts of aging",
+"ofp": "ffeeffafe0969646"
+},
+{
+"fp": "c27ad43bf2255a25",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Diop asks questions that need no answer.[br][b]Why the answer is right:[/b][ul][*]Rhetorical question.[/ul][b]Why the others are wrong:[/b][ul][*]Not hyperbole.[/ul][b]Answer:[/b] Rhetorical question",
+"ofp": "8681b391f8515784"
+},
+{
+"fp": "6dc4665d1bae81e8",
+"field": "correct_option",
+"old": "A",
+"new": "B",
+"ofp": "661070b3b5ee6e72"
+},
+{
+"fp": "6dc4665d1bae81e8",
+"field": "option_a",
+"set": true,
+"new": "omniscient",
+"ofp": "661070b3b5ee6e72"
+},
+{
+"fp": "6dc4665d1bae81e8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Native Son follows Bigger's mind closely.[br][b]Why the answer is right:[/b][ul][*]Limited omniscient.[/ul][b]Why the others are wrong:[/b][ul][*]It is not first person.[/ul][b]Answer:[/b] Limited omniscient",
+"ofp": "661070b3b5ee6e72"
+},
+{
+"fp": "ad561e5d01c7d6b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Piano and drums stand for two cultures.[br][b]Why the answer is right:[/b][ul][*]Different cultural milieus.[/ul][b]Why the others are wrong:[/b][ul][*]Not rhythm.[/ul][b]Answer:[/b] Different cultural milieus",
+"ofp": "93adaab743c50342"
+},
+{
+"fp": "a72b768826d10251",
+"field": "question_text",
+"set": true,
+"new": "The most dominant poetic device used in Okara's 'Piano and Drums' is",
+"ofp": "ad61c0df157dd16d"
+},
+{
+"fp": "a72b768826d10251",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Piano and drums are symbols.[br][b]Why the answer is right:[/b][ul][*]Symbolism.[/ul][b]Why the others are wrong:[/b][ul][*]Not analogy.[/ul][b]Answer:[/b] Symbolism",
+"ofp": "ad61c0df157dd16d"
+},
+{
+"fp": "88f6b28b89b04024",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The proud king is humbled for pride.[br][b]Why the answer is right:[/b][ul][*]Nemesis.[/ul][b]Why the others are wrong:[/b][ul][*]Not suspense.[/ul][b]Answer:[/b] Nemesis",
+"ofp": "1354c8046a89c8d5"
+},
+{
+"fp": "6f4ec57e50d89d13",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A narrative hook catches the reader's interest.[br][b]Why the answer is right:[/b][ul][*]Narrative hook.[/ul][b]Why the others are wrong:[/b][ul][*]Plot is the whole.[/ul][b]Answer:[/b] Narrative hook",
+"ofp": "466cee84295ba6b8"
+},
+{
+"fp": "a53eaec1fec07f9c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The speaker spits at the smell.[br][b]Why the answer is right:[/b][ul][*]Nausea.[/ul][b]Why the others are wrong:[/b][ul][*]Not protest.[/ul][b]Answer:[/b] Nausea",
+"ofp": "ef5fd31da0fc1494"
+},
+{
+"fp": "c12e04897fc3745e",
+"field": "option_d",
+"set": true,
+"new": "synecdoche",
+"ofp": "960957bb5bfb7900"
+},
+{
+"fp": "c12e04897fc3745e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The crown stands for kingship.[br][b]Why the answer is right:[/b][ul][*]Synecdoche.[/ul][b]Why the others are wrong:[/b][ul][*]Not oxymoron.[/ul][b]Answer:[/b] Synecdoche",
+"ofp": "960957bb5bfb7900"
+},
+{
+"fp": "425a39be4d6cc7af",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jimmy tried journalism, advertising and vacuum cleaners.[br][b]Why the answer is right:[/b][ul][*]Journalism, advertising and vacuum cleaning.[/ul][b]Why the others are wrong:[/b][ul][*]The others are not mentioned.[/ul][b]Answer:[/b] Journalism, advertising, and vacuum cleaning",
+"ofp": "e302e01e67875894"
+},
+{
+"fp": "61dfe18dc24caf94",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Alison first tells Cliff.[br][b]Why the answer is right:[/b][ul][*]Cliff.[/ul][b]Why the others are wrong:[/b][ul][*]Jimmy learns later.[/ul][b]Answer:[/b] Cliff",
+"ofp": "5c1a7b175ca866e6"
+},
+{
+"fp": "26cb6ccf551eea90",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hugh Tanner housed them first.[br][b]Why the answer is right:[/b][ul][*]Hugh Tanner.[/ul][b]Why the others are wrong:[/b][ul][*]Not Cliff.[/ul][b]Answer:[/b] Hugh Tanner",
+"ofp": "0669b03a0ba79263"
+},
+{
+"fp": "c6c5845c0a126439",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Madeline was Jimmy's first love.[br][b]Why the answer is right:[/b][ul][*]Madeline.[/ul][b]Why the others are wrong:[/b][ul][*]Not Helena.[/ul][b]Answer:[/b] Madeline",
+"ofp": "fff38d4c65201c75"
+},
+{
+"fp": "25adcf3b888e6c17",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The play is set in 1950s England.[br][b]Why the answer is right:[/b][ul][*]Post-war England.[/ul][b]Why the others are wrong:[/b][ul][*]Not Victorian.[/ul][b]Answer:[/b] Post-war (1950s) England",
+"ofp": "853997a2a9bbd7e2"
+},
+{
+"fp": "11bba5f69ca154b3",
+"field": "question_text",
+"set": true,
+"new": "This question is based on John Osborne's Look Back in Anger. The bear in the play symbolically represents",
+"ofp": "860b0b6b6e47bb34"
+},
+{
+"fp": "11bba5f69ca154b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The bear stands for Jimmy.[br][b]Why the answer is right:[/b][ul][*]Jimmy Porter.[/ul][b]Why the others are wrong:[/b][ul][*]The squirrel is Alison.[/ul][b]Answer:[/b] Jimmy Porter",
+"ofp": "860b0b6b6e47bb34"
+},
+{
+"fp": "208288c2e9b9d6fb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sidi says without bride-price she'll seem cheap, as if not a virgin.[br][b]Why the answer is right:[/b][ul][*]She is a virgin.[/ul][b]Why the others are wrong:[/b][ul][*]Not wealth.[/ul][b]Answer:[/b] Is a virgin",
+"ofp": "4c2f2a745fb4bac9"
+},
+{
+"fp": "fee8d4a39cbc3f37",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Act one opens by the village centre near the market.[br][b]Why the answer is right:[/b][ul][*]The village market.[/ul][b]Why the others are wrong:[/b][ul][*]Not the stream.[/ul][b]Answer:[/b] The village market",
+"ofp": "624c5b19e207f6d9"
+},
+{
+"fp": "6920d0908ea80fed",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The novel moves between Nigeria and Ghana.[br][b]Why the answer is right:[/b][ul][*]Nigeria and Ghana.[/ul][b]Why the others are wrong:[/b][ul][*]Not Togo.[/ul][b]Answer:[/b] Nigeria and Ghana",
+"ofp": "8bd2943d9a00ce13"
+},
+{
+"fp": "8b048ed80bfcf600",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The novel uses a third-person narrator.[br][b]Why the answer is right:[/b][ul][*]Third-person point of view.[/ul][b]Why the others are wrong:[/b][ul][*]Not first person.[/ul][b]Answer:[/b] Third-person point of view",
+"ofp": "cae04811443854ff"
+},
+{
+"fp": "037eab5a75cd5386",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Adah faces racism in England.[br][b]Why the answer is right:[/b][ul][*]Being a black person.[/ul][b]Why the others are wrong:[/b][ul][*]Not literacy.[/ul][b]Answer:[/b] Being a black person",
+"ofp": "2f73a9869c9107fa"
+},
+{
+"fp": "faaeb3601d262782",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem praises women of the land.[br][b]Why the answer is right:[/b][ul][*]Panegyric poem.[/ul][b]Why the others are wrong:[/b][ul][*]Not political.[/ul][b]Answer:[/b] Panegyric poem",
+"ofp": "3effbb85b5585e41"
+},
+{
+"fp": "b1553ec106cccf93",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The poem praises women of the land.[br][b]Why the answer is right:[/b][ul][*]Panegyric.[/ul][b]Why the others are wrong:[/b][ul][*]Not satire.[/ul][b]Answer:[/b] Panegyric",
+"ofp": "fdb8e00d63f1dcd1"
+},
+{
+"fp": "66f1447dd54ea2b4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Donne says their love cannot die.[br][b]Why the answer is right:[/b][ul][*]Immortality of love.[/ul][b]Why the others are wrong:[/b][ul][*]Not marriage.[/ul][b]Answer:[/b] The immortality of love",
+"ofp": "65a9813147b92e3e"
+},
+{
+"fp": "08821719bee302a5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Animals act like humans: a fable.[br][b]Why the answer is right:[/b][ul][*]Use of animals who act as humans.[/ul][b]Why the others are wrong:[/b][ul][*]Not lies.[/ul][b]Answer:[/b] Use of animals who act as humans",
+"ofp": "3462b641786b6ff7"
+},
+{
+"fp": "7e82b71b709acf4f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fina adapts and grows.[br][b]Why the answer is right:[/b][ul][*]Resilient, reflective and evolving.[/ul][b]Why the others are wrong:[/b][ul][*]She is not passive.[/ul][b]Answer:[/b] Resilient, reflective and evolving",
+"ofp": "889f8c46d0e1028b"
+},
+{
+"fp": "fef4e4afa1cead92",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The sigh releases long sorrow.[br][b]Why the answer is right:[/b][ul][*]Release of pent-up sorrow.[/ul][b]Why the others are wrong:[/b][ul][*]Not remarriage.[/ul][b]Answer:[/b] The release of pent-up sorrow",
+"ofp": "746fc131cdbb75d7"
+},
+{
+"fp": "1582692973cdd0d1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The legend mirrors Fina's rebellion.[br][b]Why the answer is right:[/b][ul][*]It symbolises Fina's uniqueness.[/ul][b]Why the others are wrong:[/b][ul][*]Not Western ideals.[/ul][b]Answer:[/b] To symbolise Fina's inner rebellion and uniqueness",
+"ofp": "44a9faf720fe3841"
+},
+{
+"fp": "163472637e13b116",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Their partnership is equal.[br][b]Why the answer is right:[/b][ul][*]Mutual respect.[/ul][b]Why the others are wrong:[/b][ul][*]No role reversal.[/ul][b]Answer:[/b] Their partnership is based on mutual respect without traditional gender roles",
+"ofp": "ab07fbc584f32ab7"
+},
+{
+"fp": "69525d1d505640d7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The story moves back and forth in time.[br][b]Why the answer is right:[/b][ul][*]Non-linear flashback.[/ul][b]Why the others are wrong:[/b][ul][*]Not letters.[/ul][b]Answer:[/b] Non-linear flashback",
+"ofp": "29b5b1602d01f102"
+},
+{
+"fp": "69525d1d505640d7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The story moves back and forth in time.[br][b]Why the answer is right:[/b][ul][*]Non-linear flashback.[/ul][b]Why the others are wrong:[/b][ul][*]Not letters.[/ul][b]Answer:[/b] Non-linear flashback",
+"ofp": "c634ad31a6c271bc"
+},
+{
+"fp": "e1cb16b4bb9be761",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Calvin stands for ethical manhood.[br][b]Why the answer is right:[/b][ul][*]Ethical masculinity.[/ul][b]Why the others are wrong:[/b][ul][*]Not radicalism.[/ul][b]Answer:[/b] Ethical masculinity",
+"ofp": "b356d5cb40e4b48a"
+},
+{
+"fp": "c8cd5bfefd9aec68",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cobra's piety hides guilt.[br][b]Why the answer is right:[/b][ul][*]It disguises unresolved guilt and denial.[/ul][b]Why the others are wrong:[/b][ul][*]Not reform.[/ul][b]Answer:[/b] It disguises unresolved guilt and denial",
+"ofp": "b299dc795ff19f14"
+},
+{
+"fp": "0d573ed0f7b3e8fa",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Baramusu defends tradition.[br][b]Why the answer is right:[/b][ul][*]Baramusu.[/ul][b]Why the others are wrong:[/b][ul][*]Fina questions it.[/ul][b]Answer:[/b] Baramusu",
+"ofp": "1a1cc22ffed0beae"
+},
+{
+"fp": "26bad37ca5f310d0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The coma shows a gap between generations.[br][b]Why the answer is right:[/b][ul][*]Emotional disconnect between generations.[/ul][b]Why the others are wrong:[/b][ul][*]Not medicine.[/ul][b]Answer:[/b] A metaphor for emotional disconnect between generations",
+"ofp": "075892f3d747efaa"
+},
+{
+"fp": "5a329e369cf54f8e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The coma shows a gap between generations.[br][b]Why the answer is right:[/b][ul][*]Emotional disconnect between generations.[/ul][b]Why the others are wrong:[/b][ul][*]Not medicine.[/ul][b]Answer:[/b] Emotional disconnect between generations",
+"ofp": "9b8ae992c561421c"
+},
+{
+"fp": "9f83aabe9e52dfe6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Silence leads to being forgotten.[br][b]Why the answer is right:[/b][ul][*]Silence can lead to invisibility.[/ul][b]Why the others are wrong:[/b][ul][*]Silence does not heal.[/ul][b]Answer:[/b] Silence can lead to invisibility and forgotten sacrifices",
+"ofp": "b94b52df1cfb7561"
+},
+{
+"fp": "fd39d24ef6b3957d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lucas stays faithful after death.[br][b]Why the answer is right:[/b][ul][*]Loyalty and emotional fidelity.[/ul][b]Why the others are wrong:[/b][ul][*]Not resentment.[/ul][b]Answer:[/b] His loyalty and emotional fidelity transcend death",
+"ofp": "c186bd8a701972ab"
+},
+{
+"fp": "3dd692e4a1eebcf0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Farm work is discipline and sacrifice.[br][b]Why the answer is right:[/b][ul][*]Work as spiritual discipline.[/ul][b]Why the others are wrong:[/b][ul][*]Not an escape.[/ul][b]Answer:[/b] Work as spiritual discipline and sacrifice",
+"ofp": "e20418772666c273"
+},
+{
+"fp": "f999210df40da761",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Farm work is discipline and sacrifice.[br][b]Why the answer is right:[/b][ul][*]Work as spiritual discipline.[/ul][b]Why the others are wrong:[/b][ul][*]Not an escape.[/ul][b]Answer:[/b] Work as spiritual discipline and sacrifice",
+"ofp": "e20418772666c273"
+},
+{
+"fp": "7e3d9022a70840e6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Night subdues the sea's life.[br][b]Why the answer is right:[/b][ul][*]Natural vitality subdued by Night.[/ul][b]Why the others are wrong:[/b][ul][*]Not celebration.[/ul][b]Answer:[/b] A symbol of natural vitality subdued by Night",
+"ofp": "ea3f5e92b1d9b1d0"
+},
+{
+"fp": "59ca095bb2e895bc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'Faceless, silent as night thieves' creates fear.[br][b]Why the answer is right:[/b][ul][*]Fear.[/ul][b]Why the others are wrong:[/b][ul][*]Not freedom.[/ul][b]Answer:[/b] Fear",
+"ofp": "78f4bdd6aa93eb89"
+},
+{
+"fp": "8bb1eb73e237cef9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 'We must deliver you with force' shows impatient anger.[br][b]Why the answer is right:[/b][ul][*]Indignation.[/ul][b]Why the others are wrong:[/b][ul][*]Not joy.[/ul][b]Answer:[/b] Indignation",
+"ofp": "332d03dc6a2a25dd"
+},
+{
+"fp": "cb275f2e3a2299f2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lucy wakes: hope returns.[br][b]Why the answer is right:[/b][ul][*]Rebirth of hope.[/ul][b]Why the others are wrong:[/b][ul][*]Not science.[/ul][b]Answer:[/b] Rebirth of hope and emotional reconnection",
+"ofp": "3474b715f2cc353d"
+},
+{
+"fp": "a3acbf96c2882aa6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Healing needs facing the past.[br][b]Why the answer is right:[/b][ul][*]Healing depends on courageous confrontation.[/ul][b]Why the others are wrong:[/b][ul][*]Not revenge.[/ul][b]Answer:[/b] Healing is possible but depends on courageous confrontation",
+"ofp": "0f7589e76207aeab"
+},
+{
+"fp": "13ea025f7f2aa345",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Lucas openly supports a sick wife.[br][b]Why the answer is right:[/b][ul][*]A man supporting a mentally ill spouse.[/ul][b]Why the others are wrong:[/b][ul][*]Not weakness.[/ul][b]Answer:[/b] By showing a man openly supporting a mentally ill spouse",
+"ofp": "2978a7a9223263cd"
+},
+{
+"fp": "f9944f2cad056aa1",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] War scars mothers.[br][b]Why the answer is right:[/b][ul][*]Horrors of war on motherhood.[/ul][b]Why the others are wrong:[/b][ul][*]Not suicide.[/ul][b]Answer:[/b] It dramatizes the horrors of war on motherhood and memory",
+"ofp": "387c455c0385e037"
+},
+{
+"fp": "b065f40d648541af",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The stone stands for memory.[br][b]Why the answer is right:[/b][ul][*]Memory and permanence.[/ul][b]Why the others are wrong:[/b][ul][*]Not wealth.[/ul][b]Answer:[/b] Memory and permanence",
+"ofp": "738f9f6c80f31e54"
+},
+{
+"fp": "eea4dbd09c942f3d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fina helps her sister from African communal values.[br][b]Why the answer is right:[/b][ul][*]African communal values.[/ul][b]Why the others are wrong:[/b][ul][*]Not ideology.[/ul][b]Answer:[/b] African communal values",
+"ofp": "6e4d0f27a76e621d"
+},
+{
+"fp": "12b42f513e4d5570",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The past holds identity.[br][b]Why the answer is right:[/b][ul][*]The past should not be erased.[/ul][b]Why the others are wrong:[/b][ul][*]Not irrelevance.[/ul][b]Answer:[/b] That the past holds identity and should not be erased",
+"ofp": "56235ac6af3e263f"
+},
+{
+"fp": "9d9f60900c975ccc",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The phrase hides money in soft words.[br][b]Why the answer is right:[/b][ul][*]Euphemism.[/ul][b]Why the others are wrong:[/b][ul][*]Not tautology.[/ul][b]Answer:[/b] A euphemism",
+"ofp": "eca4e7acc3119e5f"
+},
+{
+"fp": "a03d5491e0fd9566",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amadu entered the Fafei.[br][b]Why the answer is right:[/b][ul][*]Entering the Fafei.[/ul][b]Why the others are wrong:[/b][ul][*]School is not sacrilege.[/ul][b]Answer:[/b] Entering the Fafei to stop Fina's circumcision",
+"ofp": "218c9f885b239236"
+},
+{
+"fp": "9f33ea8d592686f2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] PIP means well but has limits.[br][b]Why the answer is right:[/b][ul][*]PIP's limitations despite noble intent.[/ul][b]Why the others are wrong:[/b][ul][*]Not corruption.[/ul][b]Answer:[/b] By showing PIP's limitations despite noble intent",
+"ofp": "319c49d77da2fca9"
+},
+{
+"fp": "9aa76b0e66a07c65",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] An all-knowing narrator tells the story.[br][b]Why the answer is right:[/b][ul][*]Omniscient narrator.[/ul][b]Why the others are wrong:[/b][ul][*]Not first person.[/ul][b]Answer:[/b] An omniscient narrator",
+"ofp": "ce798d4e737e4faf"
 }
 ]
