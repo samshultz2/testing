@@ -171353,5 +171353,992 @@
 "set": true,
 "new": "[b]Formula (Personal ledger):[/b] \\(\\text{Payment to J. Thomas}\\)[br][b]Find:[/b] \\(\\text{Personal ledger}\\)[br][b]Solution:[/b][br]\\(= 536\\)[br][b]Answer:[/b] N536[br][b]Watch out:[/b] Creditor payments go to personal ledger.",
 "ofp": "9f02631ae4d080f9"
+},
+{
+"fp": "6aac2f34afb2c85d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Provision for bad debts is not entered in the debtors control account.[br][b]Why the answer is right:[/b][ul][*]Bad debts, discounts allowed and bills receivable are all credited there.[/ul][b]Why the others are wrong:[/b][ul][*]The other three are credit items.[/ul][b]Answer:[/b] Provision for bad debt[br][b]Remember:[/b] Provisions stay out of control accounts.",
+"ofp": "c969a1b8136740ec"
+},
+{
+"fp": "e9c8dc5982373753",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Drawings reduce the owner's capital.[br][b]Why the answer is right:[/b][ul][*]Paying a cheque to the owner lowers both bank and capital.[/ul][b]Why the others are wrong:[/b][ul][*]Buying equipment or goods and paying wages swap one asset for another or are expenses, not direct capital changes.[/ul][b]Answer:[/b] Drawings by cheque[br][b]Remember:[/b] Drawings change capital.",
+"ofp": "27c020bb1076b9bc"
+},
+{
+"fp": "1480c22c1f50b67c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The closing sales ledger control balance is total trade debtors.[br][b]Why the answer is right:[/b][ul][*]It is what customers still owe at year end.[/ul][b]Why the others are wrong:[/b][ul][*]Credit sales are one entry inside the account.[*]Cash sales never pass through it.[/ul][b]Answer:[/b] Trade debtors at the end of the year[br][b]Remember:[/b] Balance = debtors.",
+"ofp": "fd7910c1a8848ee6"
+},
+{
+"fp": "83f698b57e3314c0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A bank note is money, not a source document.[br][b]Why the answer is right:[/b][ul][*]Invoices, credit notes and debit notes are source documents.[/ul][b]Why the others are wrong:[/b][ul][*]The others are documents for recording.[/ul][b]Answer:[/b] Bank note[br][b]Remember:[/b] Bank note is cash.",
+"ofp": "649bbdab08152d5d"
+},
+{
+"fp": "6023416db56e3f04",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Depreciation on a delivery van is a selling expense in profit and loss.[br][b]Why the answer is right:[/b][ul][*]Delivery is a distribution cost.[/ul][b]Why the others are wrong:[/b][ul][*]Manufacturing is for factory assets.[*]Appropriation shares profit.[/ul][b]Answer:[/b] Profit and loss account[br][b]Remember:[/b] Van: P&L.",
+"ofp": "b5819458f6f1d322"
+},
+{
+"fp": "6dd0f4f73c6ea1d2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The sales day book records credit sales of stock.[br][b]Why the answer is right:[/b][ul][*]Cash sales go to the cash book.[/ul][b]Why the others are wrong:[/b][ul][*]Fixed assets are not stock.[/ul][b]Answer:[/b] Credit sales of stock[br][b]Remember:[/b] Credit sales of goods.",
+"ofp": "d26f3677783b7762"
+},
+{
+"fp": "ced9d6c892f52d3e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Capital expenditure is spending on fixed assets.[br][b]Why the answer is right:[/b][ul][*]It brings benefit for many years.[/ul][b]Why the others are wrong:[/b][ul][*]Goods for resale and running costs are revenue expenditure.[*]Extra capital from the owner is a capital receipt.[/ul][b]Answer:[/b] Money spend on acquiring fixed assets[br][b]Remember:[/b] Fixed assets.",
+"ofp": "f9ef1e0b19e41629"
+},
+{
+"fp": "b8e66166025e166f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A decrease in the provision for doubtful debts is income in profit and loss.[br][b]Why the answer is right:[/b][ul][*]Part of the old provision is no longer needed.[/ul][b]Why the others are wrong:[/b][ul][*]It is not an asset or liability.[/ul][b]Answer:[/b] Income[br][b]Remember:[/b] Decrease = income.",
+"ofp": "d520764adb079dfb"
+},
+{
+"fp": "83f698b57e3314c0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The journal proper is a book of original entry, not a source document.[br][b]Why the answer is right:[/b][ul][*]Debit notes, invoices and credit notes are source documents.[/ul][b]Why the others are wrong:[/b][ul][*]The others are documents.[/ul][b]Answer:[/b] Journal proper[br][b]Remember:[/b] Journal is a book.",
+"ofp": "a0d38c618dbaa677"
+},
+{
+"fp": "93c04fbc73ea4ef7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A financial plan in money terms is a budget.[br][b]Why the answer is right:[/b][ul][*]It sets planned income and spending.[/ul][b]Why the others are wrong:[/b][ul][*]A warrant authorises spending; imprest is petty cash.[/ul][b]Answer:[/b] Budget[br][b]Remember:[/b] Budget.",
+"ofp": "414f2887130ad82b"
+},
+{
+"fp": "e873edaa93948df8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Without going concern, assets are shown at realisable value.[br][b]Why the answer is right:[/b][ul][*]What they would fetch if sold.[/ul][b]Why the others are wrong:[/b][ul][*]Book value assumes the business continues.[/ul][b]Answer:[/b] Realizable value[br][b]Remember:[/b] Realisable value.",
+"ofp": "f59dc0133901dad2"
+},
+{
+"fp": "9bf09477e154f9fb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Distributing shares to successful applicants is allotment.[br][b]Why the answer is right:[/b][ul][*]Application comes first.[/ul][b]Why the others are wrong:[/b][ul][*]Allocation and apportionment are other terms.[/ul][b]Answer:[/b] Allotment[br][b]Remember:[/b] Allotment.",
+"ofp": "6b932b8384baac7b"
+},
+{
+"fp": "484ea46b4f528b3f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Depreciation of plant and machinery is a factory overhead.[br][b]Why the answer is right:[/b][ul][*]It is an indirect factory cost.[/ul][b]Why the others are wrong:[/b][ul][*]Raw materials, manufacturing wages and carriage inwards are prime cost.[/ul][b]Answer:[/b] Depreciation of plant and machinery[br][b]Remember:[/b] Overhead.",
+"ofp": "fa99f1a60d2babcb"
+},
+{
+"fp": "f4867a919a2747ef",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sales invoices are the source for debtors ledger entries.[br][b]Why the answer is right:[/b][ul][*]Each invoice is posted to a customer's account.[/ul][b]Why the others are wrong:[/b][ul][*]Suppliers' invoices and returns outwards go to creditors.[/ul][b]Answer:[/b] Sales invoices[br][b]Remember:[/b] Sales invoices.",
+"ofp": "8a52a04203317706"
+},
+{
+"fp": "fc1f1d8c90791455",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Resources owned and controlled by a business are assets.[br][b]Why the answer is right:[/b][ul][*]E.g. cash, stock, buildings.[/ul][b]Why the others are wrong:[/b][ul][*]Capital and liabilities are claims on assets.[/ul][b]Answer:[/b] Assets[br][b]Remember:[/b] Assets.",
+"ofp": "c684c79401dbe3a9"
+},
+{
+"fp": "a8543096f397f242",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A provisional general warrant is used before the budget is approved.[br][b]Why the answer is right:[/b][ul][*]It allows spending at the start of the year.[/ul][b]Why the others are wrong:[/b][ul][*]Supplementary and virement warrants come later.[/ul][b]Answer:[/b] Provisional general warrant[br][b]Remember:[/b] Provisional warrant.",
+"ofp": "2a61089c6d3f337d"
+},
+{
+"fp": "dc5765a3d30e5449",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Reuben said this on finding the pit empty (Genesis 37:30).[br][b]Why the answer is right:[/b][ul][*]He had planned to rescue Joseph and return him to Jacob.[/ul][b]Why the others are wrong:[/b][ul][*]Judah suggested selling Joseph.[*]Benjamin was at home; Simeon was later held in Egypt.[/ul][b]Answer:[/b] Reuben[br][b]Remember:[/b] Reuben.",
+"ofp": "4cb4d5722c072a9b"
+},
+{
+"fp": "2bb1d3a534282f9e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jesus said the disciples failed because of weak faith and lack of prayer (Mark 9:29; Matthew 17:20).[br][b]Why the answer is right:[/b][ul][*]'This kind can come out only by prayer.'[/ul][b]Why the others are wrong:[/b][ul][*]They had already been given power to heal.[*]Jesus healed the boy, so it was not incurable.[/ul][b]Answer:[/b] Their prayers were not intensive enough[br][b]Remember:[/b] Prayer and faith.",
+"ofp": "c773bdb962e387ef"
+},
+{
+"fp": "848ea1901dadd114",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1 Peter 2:17: 'Love the brotherhood. Fear God. Honour the king.'[br][b]Why the answer is right:[/b][ul][*]Love and fear of God mark good conduct.[/ul][b]Why the others are wrong:[/b][ul][*]The other virtues are not paired with love there.[/ul][b]Answer:[/b] Fear of God[br][b]Remember:[/b] Love and fear God.",
+"ofp": "024dfc5200c0371c"
+},
+{
+"fp": "4c8b56bf36284e6a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jesus rose on the first day of the week (Sunday).[br][b]Why the answer is right:[/b][ul][*]The women found the tomb empty early on that day.[/ul][b]Why the others are wrong:[/b][ul][*]The Sabbath was Saturday.[*]Pentecost came 50 days later.[/ul][b]Answer:[/b] First day of the week (Sunday)[br][b]Remember:[/b] Sunday.",
+"ofp": "2efaa9f0292ef33b"
+},
+{
+"fp": "0c8adebf3bce8c7d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Asa removed his grandmother Maacah from being queen mother because of her idol (1 Kings 15:13).[br][b]Why the answer is right:[/b][ul][*]He put God above family and corrected wrong in his household.[/ul][b]Why the others are wrong:[/b][ul][*]Eli, Samuel and David failed to correct their sons.[/ul][b]Answer:[/b] Asa[br][b]Remember:[/b] Asa: good example.",
+"ofp": "090e34971d75f72a"
+},
+{
+"fp": "640c1cde52ceb6c2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] James 5 lists faith, patience (steadfastness) and persistence in prayer.[br][b]Why the answer is right:[/b][ul][*]Elijah prayed earnestly and was heard.[/ul][b]Why the others are wrong:[/b][ul][*]Lowliness is not listed as a condition there.[/ul][b]Answer:[/b] Lowliness[br][b]Remember:[/b] Faith, patience, persistence.",
+"ofp": "6d13101391605839"
+},
+{
+"fp": "d3c1c53b93f93e26",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The epistles pair impartiality with humility.[br][b]Why the answer is right:[/b][ul][*]James warns against favouritism and pride.[/ul][b]Why the others are wrong:[/b][ul][*]Prejudice, greed and arrogance are vices.[/ul][b]Answer:[/b] Humility[br][b]Remember:[/b] Humility.",
+"ofp": "493b7a0748703be5"
+},
+{
+"fp": "5cdf02135420b4fb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Jesus said: love the Lord your God with all your heart (Mark 12:30).[br][b]Why the answer is right:[/b][ul][*]It is the first commandment.[/ul][b]Why the others are wrong:[/b][ul][*]Neighbours come second.[/ul][b]Answer:[/b] God[br][b]Remember:[/b] Love God.",
+"ofp": "2e8db4d31632d1ea"
+},
+{
+"fp": "32f2d503acbaba10",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nehemiah was governor of Judah and rebuilt Jerusalem's walls.[br][b]Why the answer is right:[/b][ul][*]He was appointed by King Artaxerxes.[/ul][b]Why the others are wrong:[/b][ul][*]Ezra was the scribe and priest.[/ul][b]Answer:[/b] Governor[br][b]Remember:[/b] Governor.",
+"ofp": "30576e26ef81dc48"
+},
+{
+"fp": "fbf41154de48cc8c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Those who resist authority bring judgement on themselves (Romans 13:2; 1 Peter 2:13-14).[br][b]Why the answer is right:[/b][ul][*]Rulers punish wrongdoers, and God ordains them.[/ul][b]Why the others are wrong:[/b][ul][*]Expulsion and loss of eternal life are not stated.[/ul][b]Answer:[/b] The judgement of constituted authority and God[br][b]Remember:[/b] Judgement of rulers and God.",
+"ofp": "6493c094f691ce3a"
+},
+{
+"fp": "33a9a83e665eadb0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In Acts 5, the apostles were arrested again for preaching in Jesus' name.[br][b]Why the answer is right:[/b][ul][*]They had been ordered not to teach in that name.[/ul][b]Why the others are wrong:[/b][ul][*]The healing of the lame man led to the first arrest.[/ul][b]Answer:[/b] Preached in the name of Jesus[br][b]Remember:[/b] Preaching in Jesus' name.",
+"ofp": "ae3c3fc84d3b8af6"
+},
+{
+"fp": "e4c169c275b2222a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Moses struck the rock at Rephidim (Exodus 17:1-7).[br][b]Why the answer is right:[/b][ul][*]The place was named Massah and Meribah.[/ul][b]Why the others are wrong:[/b][ul][*]Paran and Sin are other wilderness areas.[/ul][b]Answer:[/b] Rephidim[br][b]Remember:[/b] Rephidim.",
+"ofp": "f518a6a5633218b8"
+},
+{
+"fp": "721ae8ed84763dce",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] At Ziph, David took Saul's spear and water jar to show he had spared him (1 Samuel 26).[br][b]Why the answer is right:[/b][ul][*]He surprised Saul instead of killing him.[/ul][b]Why the others are wrong:[/b][ul][*]He refused to harm the Lord's anointed.[/ul][b]Answer:[/b] Surprise him[br][b]Remember:[/b] Spared Saul.",
+"ofp": "5194d4b7035faf1f"
+},
+{
+"fp": "0c8adebf3bce8c7d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Asa removed his grandmother Maacah for idolatry (1 Kings 15:13).[br][b]Why the answer is right:[/b][ul][*]He corrected wrong in his own family.[/ul][b]Why the others are wrong:[/b][ul][*]Samuel, Eli and David failed with their sons.[/ul][b]Answer:[/b] Asa[br][b]Remember:[/b] Asa.",
+"ofp": "4325cc15ec9afb20"
+},
+{
+"fp": "6d90cbdde6dbbef3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Discipleship demands hating family by comparison, bearing the cross and counting the cost (Luke 14).[br][b]Why the answer is right:[/b][ul][*]Being poor is not a condition.[/ul][b]Why the others are wrong:[/b][ul][*]The others are Jesus' demands.[/ul][b]Answer:[/b] Be a poor man[br][b]Remember:[/b] Not poverty.",
+"ofp": "85a91979ae39be80"
+},
+{
+"fp": "0c8adebf3bce8c7d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Asa removed his grandmother Maacah for idolatry (1 Kings 15:13).[br][b]Why the answer is right:[/b][ul][*]He put God before family.[/ul][b]Why the others are wrong:[/b][ul][*]Rehoboam and Jeroboam are not examples of good parenting.[/ul][b]Answer:[/b] Asa[br][b]Remember:[/b] Asa.",
+"ofp": "f585d51d57ab2603"
+},
+{
+"fp": "6bbc606d25926139",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Treasures in heaven are good works done for God.[br][b]Why the answer is right:[/b][ul][*]Matthew 6:19-21 contrasts them with earthly riches.[/ul][b]Why the others are wrong:[/b][ul][*]Gold and silver are earthly treasures.[/ul][b]Answer:[/b] Works of righteousness[br][b]Remember:[/b] Works of righteousness.",
+"ofp": "51911017de5a6350"
+},
+{
+"fp": "58b3fc9532319601",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ezra restored worship and the law after the exile.[br][b]Why the answer is right:[/b][ul][*]He taught the law to the returned people.[/ul][b]Why the others are wrong:[/b][ul][*]Isaiah, Jeremiah and Ezekiel prophesied before or during exile.[/ul][b]Answer:[/b] Ezra[br][b]Remember:[/b] Ezra.",
+"ofp": "5033db81b6db4970"
+},
+{
+"fp": "ebc3304f139d7954",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Cornelius was a Gentile Roman centurion who feared God (Acts 10).[br][b]Why the answer is right:[/b][ul][*]He prayed and gave alms.[/ul][b]Why the others are wrong:[/b][ul][*]He was not a Jewish proselyte.[/ul][b]Answer:[/b] Gentile (Roman) who favoured the Jewish religion[br][b]Remember:[/b] God-fearing Gentile.",
+"ofp": "8fe93f7d62683d41"
+},
+{
+"fp": "837f95590b8675eb",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Those who disregard authority will face punishment from God and the king (1 Peter 2:13-17).[br][b]Why the answer is right:[/b][ul][*]Rulers are sent to punish wrongdoers.[/ul][b]Why the others are wrong:[/b][ul][*]Banishment is not mentioned.[/ul][b]Answer:[/b] Be punished by God and King[br][b]Remember:[/b] God and king.",
+"ofp": "59c68cc0e7f6bb9f"
+},
+{
+"fp": "9a806a97e6640e08",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Edo, Yoruba and Urhobo live inland from the Bight of Benin.[br][b]Why the answer is right:[/b][ul][*]They occupy the forest belt behind the coast.[/ul][b]Why the others are wrong:[/b][ul][*]Igbo, Idoma, Tiv, Jukun and Efik are further east or north.[/ul][b]Answer:[/b] Edo, the Yoruba and the Urhobo[br][b]Remember:[/b] Edo, Yoruba, Urhobo.",
+"ofp": "50eabd7c90dacb6a"
+},
+{
+"fp": "26d0e7173951107b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nok terracottas were found at Taruga and Nok.[br][b]Why the answer is right:[/b][ul][*]Taruga also had early iron smelting.[/ul][b]Why the others are wrong:[/b][ul][*]Ife, Benin and Igbo-Ukwu are other art centres.[/ul][b]Answer:[/b] Taruga[br][b]Remember:[/b] Taruga.",
+"ofp": "b0b2e1ae6fa6605a"
+},
+{
+"fp": "2c5e922d1405a874",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Aku of Wukari (Jukun) was a divine king.[br][b]Why the answer is right:[/b][ul][*]His power rested on religious authority.[/ul][b]Why the others are wrong:[/b][ul][*]Trade and armies mattered less.[/ul][b]Answer:[/b] His spiritual influence in the kingdom[br][b]Remember:[/b] Spiritual influence.",
+"ofp": "662f8b708a3342fb"
+},
+{
+"fp": "2ef86612709310a9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Owodo was the last Ogiso of Benin.[br][b]Why the answer is right:[/b][ul][*]His misrule led to his banishment.[/ul][b]Why the others are wrong:[/b][ul][*]Eweka began the Oba dynasty; Ewuare came later.[/ul][b]Answer:[/b] Oba Owodo[br][b]Remember:[/b] Owodo.",
+"ofp": "0296adc5ad5ce501"
+},
+{
+"fp": "2265c9d9c7243c28",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Olu of Itsekiri ruled with a council of chiefs (the Ojoye).[br][b]Why the answer is right:[/b][ul][*]They advised on government.[/ul][b]Why the others are wrong:[/b][ul][*]Ogboni is Yoruba; Ekine is a Kalabari society.[/ul][b]Answer:[/b] Ojoye[br][b]Remember:[/b] Ojoye.",
+"ofp": "cbba7cebe9af615f"
+},
+{
+"fp": "9f2f1799aaea0c17",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nsibidi writing was used in the Cross River area.[br][b]Why the answer is right:[/b][ul][*]Associated with the Ekpe society.[/ul][b]Why the others are wrong:[/b][ul][*]The other areas did not use it.[/ul][b]Answer:[/b] Cross River Area[br][b]Remember:[/b] Cross River.",
+"ofp": "29f3985393c7905c"
+},
+{
+"fp": "6f8fe75fa3fd1536",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Bayajidda legend shows queens ruled Daura before Islam.[br][b]Why the answer is right:[/b][ul][*]Bayajidda married the Queen of Daura.[/ul][b]Why the others are wrong:[/b][ul][*]It does not say Islam formed the states.[/ul][b]Answer:[/b] Women exercised political power in pre-Islamic Hausaland[br][b]Remember:[/b] Women rulers.",
+"ofp": "b59a66a97848e062"
+},
+{
+"fp": "aec9deb2974b21e3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Muhammad Rumfa made Islam the state religion of Kano.[br][b]Why the answer is right:[/b][ul][*]He invited al-Maghili and applied Islamic law.[/ul][b]Why the others are wrong:[/b][ul][*]Yaji introduced Islam earlier.[/ul][b]Answer:[/b] Rumfa[br][b]Remember:[/b] Rumfa.",
+"ofp": "195dabfe1c3a2f33"
+},
+{
+"fp": "5a5814e3aee1d199",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sokoto and Borno argued over whether jihad against a Muslim state was justified.[br][b]Why the answer is right:[/b][ul][*]El-Kanemi challenged Bello.[/ul][b]Why the others are wrong:[/b][ul][*]They did not debate the hajj.[/ul][b]Answer:[/b] Justification of the jihad against an Islamic state[br][b]Remember:[/b] Jihad on Muslims.",
+"ofp": "2eda24b254b9a6cc"
+},
+{
+"fp": "193c8c1e143a8e0f",
+"field": "correct_option",
+"old": "A",
+"new": "C",
+"ofp": "289aebb2c7684764"
+},
+{
+"fp": "193c8c1e143a8e0f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] After Old Oyo fell, Ibadan and Ijaye became the strongest states.[br][b]Why the answer is right:[/b][ul][*]Ibadan defeated Ijaye in 1862.[/ul][b]Why the others are wrong:[/b][ul][*]Owu was destroyed in the wars.[/ul][b]Answer:[/b] Ibadan and Ijaiye[br][b]Remember:[/b] Ibadan and Ijaye.",
+"ofp": "289aebb2c7684764"
+},
+{
+"fp": "c1c26ddc1b0b11d0",
+"field": "correct_option",
+"old": "C",
+"new": "B",
+"ofp": "49504b325c6f43d8"
+},
+{
+"fp": "c1c26ddc1b0b11d0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Malam Alimi brought Ilorin into the Sokoto Caliphate.[br][b]Why the answer is right:[/b][ul][*]His son Abdulsalami became the first emir.[/ul][b]Why the others are wrong:[/b][ul][*]Adamawa was founded by Modibbo Adama.[/ul][b]Answer:[/b] Ilorin[br][b]Remember:[/b] Ilorin.",
+"ofp": "49504b325c6f43d8"
+},
+{
+"fp": "16ac67b99ef9feed",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1886 treaty ended the Kiriji War.[br][b]Why the answer is right:[/b][ul][*]It brought peace to Yorubaland.[/ul][b]Why the others are wrong:[/b][ul][*]It was arranged with British help.[/ul][b]Answer:[/b] Brought peace and stability to Yorubaland[br][b]Remember:[/b] Peace.",
+"ofp": "f438794aefa6a8df"
+},
+{
+"fp": "fe2e3a2996a57c80",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] European activity on the coast weakened Benin's hold on its vassals.[br][b]Why the answer is right:[/b][ul][*]Coastal states traded directly with Europeans.[/ul][b]Why the others are wrong:[/b][ul][*]Benin did not expel missionaries.[/ul][b]Answer:[/b] Lose control of some vassal states[br][b]Remember:[/b] Lost vassals.",
+"ofp": "af990efe008cf16d"
+},
+{
+"fp": "8b4258ccd2c0e8be",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Coastal chiefs depended on the slave trade for their economies.[br][b]Why the answer is right:[/b][ul][*]It supplied their wealth and power.[/ul][b]Why the others are wrong:[/b][ul][*]It was not part of African culture as such.[/ul][b]Answer:[/b] The trade was still crucial to the economy of their states[br][b]Remember:[/b] Economic need.",
+"ofp": "6dd9c322267c9fb9"
+},
+{
+"fp": "6da01a5c467faa71",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The British drove Kosoko out of Lagos in 1851.[br][b]Why the answer is right:[/b][ul][*]They restored Akitoye.[/ul][b]Why the others are wrong:[/b][ul][*]Dosumu later ceded Lagos in 1861.[/ul][b]Answer:[/b] Oba Kosoko[br][b]Remember:[/b] Kosoko.",
+"ofp": "b0fe3d52466610b6"
+},
+{
+"fp": "9803d029cd191370",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Royal Niger Company led the British advance into Nigeria.[br][b]Why the answer is right:[/b][ul][*]It had a charter and its own forces.[/ul][b]Why the others are wrong:[/b][ul][*]Missions and John Holt played smaller roles.[/ul][b]Answer:[/b] The Royal Niger Company[br][b]Remember:[/b] Royal Niger Company.",
+"ofp": "113c1b53991073bc"
+},
+{
+"fp": "874f2d397c290946",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] E.D. Morel strongly backed amalgamation.[br][b]Why the answer is right:[/b][ul][*]He was a British journalist who wrote on Nigeria.[/ul][b]Why the others are wrong:[/b][ul][*]Beecroft was an earlier consul.[/ul][b]Answer:[/b] E.D. morel[br][b]Remember:[/b] Morel.",
+"ofp": "2e5f2fff0975472b"
+},
+{
+"fp": "2d16f8a8b20e2e6a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Bourdillon split the Southern Provinces into East and West in 1939.[br][b]Why the answer is right:[/b][ul][*]He was governor from 1935 to 1943.[/ul][b]Why the others are wrong:[/b][ul][*]Lugard amalgamated; Clifford introduced elections.[/ul][b]Answer:[/b] Bernard Bourdillon[br][b]Remember:[/b] Bourdillon.",
+"ofp": "6f966623cb217fa5"
+},
+{
+"fp": "4f492f8f1640819b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Michael Imoudu led the 1945 general strike.[br][b]Why the answer is right:[/b][ul][*]He headed the railway workers' union.[/ul][b]Why the others are wrong:[/b][ul][*]Macaulay was a political leader.[/ul][b]Answer:[/b] Michael Imoudu[br][b]Remember:[/b] Imoudu.",
+"ofp": "733af4701bf9d2ea"
+},
+{
+"fp": "0e59a02305ea2221",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1934 quotas kept out cheap Japanese textiles.[br][b]Why the answer is right:[/b][ul][*]This protected British trade.[/ul][b]Why the others are wrong:[/b][ul][*]They were not meant to build Nigerian industry.[/ul][b]Answer:[/b] Exclude cheap Japanese textiles[br][b]Remember:[/b] Japanese textiles.",
+"ofp": "849ddbaf364d0538"
+},
+{
+"fp": "850445d8cfd308c9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Tin Producers' Association of 1929 regulated tin supply.[br][b]Why the answer is right:[/b][ul][*]It controlled output to keep prices up.[/ul][b]Why the others are wrong:[/b][ul][*]It was not for miners' welfare.[/ul][b]Answer:[/b] Regulate the supply of tin[br][b]Remember:[/b] Regulate supply.",
+"ofp": "c6afc2cb94049e30"
+},
+{
+"fp": "4075383a94a0f2e4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Richards Constitution was imposed without wide consultation.[br][b]Why the answer is right:[/b][ul][*]Nationalists rejected it.[/ul][b]Why the others are wrong:[/b][ul][*]Its other flaws are less central.[/ul][b]Answer:[/b] It was introduced without due and exhaustive consultations[br][b]Remember:[/b] No consultation.",
+"ofp": "fa74090420c70398"
+},
+{
+"fp": "05d4eff2715bd16b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Willink Commission recommended a bill of rights.[br][b]Why the answer is right:[/b][ul][*]It was included in the 1960 Constitution.[/ul][b]Why the others are wrong:[/b][ul][*]It rejected new states.[/ul][b]Answer:[/b] Inclusion of a bill of rights in the 1960 Constitution[br][b]Remember:[/b] Bill of rights.",
+"ofp": "6868969dd0fa3b29"
+},
+{
+"fp": "6bdf68213646b5cd",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] NEPU was the most radical First Republic party.[br][b]Why the answer is right:[/b][ul][*]It fought the northern aristocracy.[/ul][b]Why the others are wrong:[/b][ul][*]NPC was conservative.[/ul][b]Answer:[/b] NEPU[br][b]Remember:[/b] NEPU.",
+"ofp": "52c7633e75db9c7d"
+},
+{
+"fp": "8a8505332c2b04a0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Michael Okpara was Eastern Premier in 1962.[br][b]Why the answer is right:[/b][ul][*]He succeeded Azikiwe in 1959.[/ul][b]Why the others are wrong:[/b][ul][*]Ibiam was governor; Asika was later administrator.[/ul][b]Answer:[/b] Chief Michael Okpara[br][b]Remember:[/b] Okpara.",
+"ofp": "9970012c5e9ec246"
+},
+{
+"fp": "4e1531b232b7ec8f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] NNA won 1964 largely because UPGA boycotted.[br][b]Why the answer is right:[/b][ul][*]Many seats were unopposed.[/ul][b]Why the others are wrong:[/b][ul][*]It was not simply popular.[/ul][b]Answer:[/b] United Progressive Grand Alliance boycotted it[br][b]Remember:[/b] UPGA boycott.",
+"ofp": "ded9c310b632e3b3"
+},
+{
+"fp": "f03d99d607acf958",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Victor Malu commanded ECOMOG in Liberia.[br][b]Why the answer is right:[/b][ul][*]He served from 1996 to 1998.[/ul][b]Why the others are wrong:[/b][ul][*]The others held other posts.[/ul][b]Answer:[/b] Victor Malu[br][b]Remember:[/b] Malu.",
+"ofp": "16a7815499000559"
+},
+{
+"fp": "2d676ccfdb3fa7c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Samori used scorched earth against the French.[br][b]Why the answer is right:[/b][ul][*]He destroyed land before retreating.[/ul][b]Why the others are wrong:[/b][ul][*]It was a war tactic.[/ul][b]Answer:[/b] War against the French[br][b]Remember:[/b] Against the French.",
+"ofp": "6d3a656b5735ae58"
+},
+{
+"fp": "8bb68e1eec5a8398",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sierra Leone was a centre for spreading Christianity.[br][b]Why the answer is right:[/b][ul][*]Freetown and Fourah Bay College trained missionaries.[/ul][b]Why the others are wrong:[/b][ul][*]It was not a cotton producer.[/ul][b]Answer:[/b] Centre for the spread of Christianity[br][b]Remember:[/b] Christian centre.",
+"ofp": "b5642c272ef3dcc1"
+},
+{
+"fp": "ce8e27cb23532905",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Algeria was the first Maghreb state taken by France (1830).[br][b]Why the answer is right:[/b][ul][*]Tunisia followed in 1881.[/ul][b]Why the others are wrong:[/b][ul][*]Libya went to Italy.[/ul][b]Answer:[/b] Algeria[br][b]Remember:[/b] Algeria.",
+"ofp": "3091d7cacbf15ba5"
+},
+{
+"fp": "f2dba1926226df7f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Qaramanli Libya relied on piracy and trade.[br][b]Why the answer is right:[/b][ul][*]Corsairs and trans-Saharan trade.[/ul][b]Why the others are wrong:[/b][ul][*]Agriculture was weak.[/ul][b]Answer:[/b] Piracy and trade[br][b]Remember:[/b] Piracy and trade.",
+"ofp": "2bfe4f8465218d93"
+},
+{
+"fp": "218e1bf7abb6ef53",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Katikiro was Buganda's prime minister.[br][b]Why the answer is right:[/b][ul][*]The Kabaka was king.[/ul][b]Why the others are wrong:[/b][ul][*]Mugema and Omuwanika were other chiefs.[/ul][b]Answer:[/b] Katikiro[br][b]Remember:[/b] Katikiro.",
+"ofp": "2df44489104893c7"
+},
+{
+"fp": "7da0106de40bcb2d",
+"field": "question_text",
+"set": true,
+"new": "The greatest achievement of Kabaka Mutesa I in Buganda was his",
+"ofp": "bd65d9c56b840758"
+},
+{
+"fp": "7da0106de40bcb2d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mutesa I was known for diplomacy with foreigners.[br][b]Why the answer is right:[/b][ul][*]He balanced Arabs, Egyptians and Europeans.[/ul][b]Why the others are wrong:[/b][ul][*]He did not resist imperialism by war.[/ul][b]Answer:[/b] Diplomacy in dealing with foreigners[br][b]Remember:[/b] Diplomacy.",
+"ofp": "bd65d9c56b840758"
+},
+{
+"fp": "f3d43bbec88f2fab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tewodros II reorganised tax collection.[br][b]Why the answer is right:[/b][ul][*]He centralised revenue.[/ul][b]Why the others are wrong:[/b][ul][*]He opposed the slave trade.[/ul][b]Answer:[/b] Reorganization of the fiscal system[br][b]Remember:[/b] Fiscal reform.",
+"ofp": "a9498d5b4c7cd58d"
+},
+{
+"fp": "6d55847325316e89",
+"field": "correct_option",
+"old": "D",
+"new": "C",
+"ofp": "a084f1520ed98582"
+},
+{
+"fp": "6d55847325316e89",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Mfecane arose from competition for land and grazing.[br][b]Why the answer is right:[/b][ul][*]Growing populations pressed on limited land.[/ul][b]Why the others are wrong:[/b][ul][*]Dingiswayo's death came during, not before, the troubles.[/ul][b]Answer:[/b] The search for grazing and habitable land[br][b]Remember:[/b] Land shortage.",
+"ofp": "a084f1520ed98582"
+},
+{
+"fp": "c8b80f006ec93759",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Natalia (Natal) was the first Boer trek republic.[br][b]Why the answer is right:[/b][ul][*]Founded in 1839, annexed by Britain in 1843.[/ul][b]Why the others are wrong:[/b][ul][*]Orange Free State and Transvaal came later.[/ul][b]Answer:[/b] Natal[br][b]Remember:[/b] Natal.",
+"ofp": "e8db36300e3430ee"
+},
+{
+"fp": "123d4b5e61050965",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] France took the most West African territory.[br][b]Why the answer is right:[/b][ul][*]French West Africa had eight colonies.[/ul][b]Why the others are wrong:[/b][ul][*]Britain had four.[/ul][b]Answer:[/b] France[br][b]Remember:[/b] France.",
+"ofp": "7d75a2989309ab8a"
+},
+{
+"fp": "a906c6e86d3446bf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Assimilation failed because it demanded rejecting African culture.[br][b]Why the answer is right:[/b][ul][*]Few Africans accepted it.[/ul][b]Why the others are wrong:[/b][ul][*]Cost was a smaller issue.[/ul][b]Answer:[/b] It required total rejection of African culture[br][b]Remember:[/b] Rejecting culture.",
+"ofp": "53b17675e85bc34d"
+},
+{
+"fp": "319c94f25271e64f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mau Mau began over British seizure of Kikuyu land.[br][b]Why the answer is right:[/b][ul][*]Settlers took the highlands.[/ul][b]Why the others are wrong:[/b][ul][*]Kenyatta's arrest came after it began.[/ul][b]Answer:[/b] Occupation of Kikuyu land by the British[br][b]Remember:[/b] Land.",
+"ofp": "7e229ddfecda7720"
+},
+{
+"fp": "f1dcde4482182e21",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The NCBWA pressed for the elective principle.[br][b]Why the answer is right:[/b][ul][*]It was granted in the 1922 constitution.[/ul][b]Why the others are wrong:[/b][ul][*]It did not spread Christianity.[/ul][b]Answer:[/b] Introduction of the elective principle[br][b]Remember:[/b] Elective principle.",
+"ofp": "3f16f2c14656c427"
+},
+{
+"fp": "beb866b07efc2874",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Amilcar Cabral led Guinea-Bissau's struggle.[br][b]Why the answer is right:[/b][ul][*]He founded the PAIGC.[/ul][b]Why the others are wrong:[/b][ul][*]Angola and Mozambique had other leaders.[/ul][b]Answer:[/b] Guinea Bissau[br][b]Remember:[/b] Guinea-Bissau.",
+"ofp": "2bc06ed1c82ee32b"
+},
+{
+"fp": "e70ef1b93163cf63",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] South Africa left the Commonwealth after Sharpeville.[br][b]Why the answer is right:[/b][ul][*]It withdrew in 1961 under pressure.[/ul][b]Why the others are wrong:[/b][ul][*]No negotiation followed.[/ul][b]Answer:[/b] Expulsion of South Africa from the organization[br][b]Remember:[/b] Left the Commonwealth.",
+"ofp": "6bfb7d4fe66520c3"
+},
+{
+"fp": "5be41b9cf1bd5777",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Steve Biko died in detention in 1977.[br][b]Why the answer is right:[/b][ul][*]He led Black Consciousness.[/ul][b]Why the others are wrong:[/b][ul][*]Sobukwe and Luthuli died otherwise.[/ul][b]Answer:[/b] Steve Biko[br][b]Remember:[/b] Biko.",
+"ofp": "052806ed163e05bb"
+},
+{
+"fp": "44e3e7c2fc57282a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Paul Kruger led the Transvaal against Britain.[br][b]Why the answer is right:[/b][ul][*]He was its president.[/ul][b]Why the others are wrong:[/b][ul][*]Smuts and Botha were generals.[/ul][b]Answer:[/b] P. Kruger[br][b]Remember:[/b] Kruger.",
+"ofp": "b26c5f9a0c37b682"
+},
+{
+"fp": "f631f52a2f6a1c9f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The savannah has grass with scattered trees.[br][b]Why the answer is right:[/b][ul][*]Vegetation is thinner than in forest.[/ul][b]Why the others are wrong:[/b][ul][*]Population density varies.[/ul][b]Answer:[/b] Sparse vegetation[br][b]Remember:[/b] Sparse vegetation.",
+"ofp": "e68ae55794cef67d"
+},
+{
+"fp": "15bd85d37a2e7673",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Islam spread in Nigeria mainly through trade.[br][b]Why the answer is right:[/b][ul][*]Traders from North Africa brought it.[/ul][b]Why the others are wrong:[/b][ul][*]Jihads came later.[/ul][b]Answer:[/b] Trade and commerce[br][b]Remember:[/b] Trade.",
+"ofp": "c39441a05304aef1"
+},
+{
+"fp": "51ef9fdaebac9434",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Missions introduced Western formal education.[br][b]Why the answer is right:[/b][ul][*]They built the first schools.[/ul][b]Why the others are wrong:[/b][ul][*]They did not end the slave trade alone.[/ul][b]Answer:[/b] Introduction of formal education[br][b]Remember:[/b] Formal education.",
+"ofp": "d37d29145ddd0983"
+},
+{
+"fp": "6f521901038e19d2",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Industrial Revolution made slave labour less important to Britain.[br][b]Why the answer is right:[/b][ul][*]Raw materials and markets mattered more.[/ul][b]Why the others are wrong:[/b][ul][*]Nationalism came much later.[/ul][b]Answer:[/b] Industrial revolution[br][b]Remember:[/b] Industrial Revolution.",
+"ofp": "a62d68a59f3ec008"
+},
+{
+"fp": "1089396e370614d3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hausa states' disunity helped the Sokoto jihad.[br][b]Why the answer is right:[/b][ul][*]They could not unite against it.[/ul][b]Why the others are wrong:[/b][ul][*]Borno opposed the jihad.[/ul][b]Answer:[/b] Lack of unity among the Hausa states[br][b]Remember:[/b] Disunity.",
+"ofp": "bb0e4d75483520af"
+},
+{
+"fp": "4c40de294a722391",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Yauri was an emirate within the Sokoto Caliphate.[br][b]Why the answer is right:[/b][ul][*]Under Gwandu.[/ul][b]Why the others are wrong:[/b][ul][*]Kukawa and Biu were in Borno.[/ul][b]Answer:[/b] Yauri[br][b]Remember:[/b] Yauri.",
+"ofp": "6159ac2c2b7341d0"
+},
+{
+"fp": "648d097650a3f101",
+"field": "correct_option",
+"old": "A",
+"new": "D",
+"ofp": "9b6d1044b75e898f"
+},
+{
+"fp": "648d097650a3f101",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Kanuri legend names Sayf bin Dhi Yazan as founder.[br][b]Why the answer is right:[/b][ul][*]The Sefuwa dynasty took his name.[/ul][b]Why the others are wrong:[/b][ul][*]Ali Ghaji and Idris Alooma were later rulers.[/ul][b]Answer:[/b] Sayf b. dhi Yazan[br][b]Remember:[/b] Sayf.",
+"ofp": "9b6d1044b75e898f"
+},
+{
+"fp": "398592db12649d01",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Magira (queen mother) was powerful in Kanem-Borno.[br][b]Why the answer is right:[/b][ul][*]She advised the Mai.[/ul][b]Why the others are wrong:[/b][ul][*]Hausa and Kwararafa had other titles.[/ul][b]Answer:[/b] Kanem Borno Empire[br][b]Remember:[/b] Kanem-Borno.",
+"ofp": "1896a1e1cd49687e"
+},
+{
+"fp": "3455b8c9aa08f3b3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ekitiparapo opposed Ibadan's rise.[br][b]Why the answer is right:[/b][ul][*]Ekiti and Ijesa fought Ibadan in the Kiriji War.[/ul][b]Why the others are wrong:[/b][ul][*]It was not against Islam.[/ul][b]Answer:[/b] The rising power of Ibadan[br][b]Remember:[/b] Ibadan.",
+"ofp": "96c1a8869f9751f6"
+},
+{
+"fp": "655878853ef37992",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Old Oyo collapsed from internal and external crises.[br][b]Why the answer is right:[/b][ul][*]Civil strife plus Ilorin and the jihad.[/ul][b]Why the others are wrong:[/b][ul][*]Afonja's revolt was one part.[/ul][b]Answer:[/b] Internal and external crises[br][b]Remember:[/b] Internal and external.",
+"ofp": "ed4cc472da6471bc"
+},
+{
+"fp": "e7917ae64dfdcf0a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Ogiso failed due to weak, dependent rulers.[br][b]Why the answer is right:[/b][ul][*]This led to the call for Oranmiyan.[/ul][b]Why the others are wrong:[/b][ul][*]Arms supply is irrelevant.[/ul][b]Answer:[/b] Weakness and dependence of the rulers[br][b]Remember:[/b] Weak rulers.",
+"ofp": "079baf4ceb7428d9"
+},
+{
+"fp": "c07e882fbd4d9f9f",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Ewuare the Great is Benin's greatest ruler.[br][b]Why the answer is right:[/b][ul][*]He expanded and rebuilt the kingdom.[/ul][b]Why the others are wrong:[/b][ul][*]Ovonramwen lost it to Britain.[/ul][b]Answer:[/b] Oba Ewuare[br][b]Remember:[/b] Ewuare.",
+"ofp": "524d8dc8f91f2edf"
+},
+{
+"fp": "6ef6fab559ba1cf4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Armed resistance in the North ended with Kano and Sokoto (1903).[br][b]Why the answer is right:[/b][ul][*]Lugard's forces took both.[/ul][b]Why the others are wrong:[/b][ul][*]Bida fell earlier.[/ul][b]Answer:[/b] Kano and Sokoto[br][b]Remember:[/b] Kano and Sokoto.",
+"ofp": "0122b7ea67cc467d"
+},
+{
+"fp": "6f0fd8ce09722cc3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] 1906 created the Colony and Protectorate of Southern Nigeria.[br][b]Why the answer is right:[/b][ul][*]Lagos joined the Southern Protectorate.[/ul][b]Why the others are wrong:[/b][ul][*]Nigeria as a whole came in 1914.[/ul][b]Answer:[/b] Colony and Protectorate of Southern Nigeria[br][b]Remember:[/b] Southern Nigeria.",
+"ofp": "c0786413ed814f1a"
+},
+{
+"fp": "022872ed64233e49",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1914 amalgamation was mainly for economy.[br][b]Why the answer is right:[/b][ul][*]The South's revenue funded the North.[/ul][b]Why the others are wrong:[/b][ul][*]Integration was secondary.[/ul][b]Answer:[/b] Economic expediency[br][b]Remember:[/b] Economic.",
+"ofp": "2186cb7fd23141b1"
+},
+{
+"fp": "53327f3c1ed5e30a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Nigerian Council was dominated by hand-picked members.[br][b]Why the answer is right:[/b][ul][*]It had no real powers.[/ul][b]Why the others are wrong:[/b][ul][*]Funds were not the issue.[/ul][b]Answer:[/b] Was dominated by hand-picked members[br][b]Remember:[/b] Hand-picked.",
+"ofp": "6ad768e4f77cf7d7"
+},
+{
+"fp": "a31d282114e8bab9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Native courts and native treasuries were the key local institutions.[br][b]Why the answer is right:[/b][ul][*]They ran indirect rule.[/ul][b]Why the others are wrong:[/b][ul][*]Legislative councils were central.[/ul][b]Answer:[/b] Native treasury[br][b]Remember:[/b] Native treasury.",
+"ofp": "e2570bf33aa5e506"
+},
+{
+"fp": "22459e1a958c59c7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Warrant chiefs were created by the British.[br][b]Why the answer is right:[/b][ul][*]They held warrants of office.[/ul][b]Why the others are wrong:[/b][ul][*]They were not traditional royals.[/ul][b]Answer:[/b] Were created by the British[br][b]Remember:[/b] British-made.",
+"ofp": "10ba2dddf68320f6"
+},
+{
+"fp": "971acc089cd43663",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Mining was promoted for colonial exploitation.[br][b]Why the answer is right:[/b][ul][*]Tin and coal went abroad.[/ul][b]Why the others are wrong:[/b][ul][*]Self-reliance was not the aim.[/ul][b]Answer:[/b] Maximize exploitation[br][b]Remember:[/b] Exploitation.",
+"ofp": "86fb247b3d20b277"
+},
+{
+"fp": "13d594ee27824e1e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Export crops were needed by British industry.[br][b]Why the answer is right:[/b][ul][*]Palm oil, cocoa, groundnuts.[/ul][b]Why the others are wrong:[/b][ul][*]Food stocks were not the reason.[/ul][b]Answer:[/b] Such crops were desperately needed abroad[br][b]Remember:[/b] Needed abroad.",
+"ofp": "f88fc4ccec8cb4eb"
+},
+{
+"fp": "d6f69dda38c04f83",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Yaba Higher College trained assistants, not full professionals.[br][b]Why the answer is right:[/b][ul][*]Its diplomas were not degrees.[/ul][b]Why the others are wrong:[/b][ul][*]Nigerians could attend.[/ul][b]Answer:[/b] It was meant to train assistants to Europeans[br][b]Remember:[/b] Assistants.",
+"ofp": "d66569b5d767b251"
+},
+{
+"fp": "03e4dc2dc66531da",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 1922 constitution gave elected seats to Lagos and Calabar.[br][b]Why the answer is right:[/b][ul][*]Three for Lagos, one for Calabar.[/ul][b]Why the others are wrong:[/b][ul][*]Warri and Benin had none.[/ul][b]Answer:[/b] Lagos and Calabar[br][b]Remember:[/b] Lagos and Calabar.",
+"ofp": "e85d238a4c98450e"
+},
+{
+"fp": "43eed0a5aeee2f9a",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Mid-West was created by referendum in 1963.[br][b]Why the answer is right:[/b][ul][*]Voters approved it.[/ul][b]Why the others are wrong:[/b][ul][*]It was not a declaration.[/ul][b]Answer:[/b] Referendum[br][b]Remember:[/b] Referendum.",
+"ofp": "4ee65cedf43d20c3"
+},
+{
+"fp": "7eb605f62ecb7cf9",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Western Region crisis triggered the January 1966 coup.[br][b]Why the answer is right:[/b][ul][*]Rigged 1965 elections caused violence.[/ul][b]Why the others are wrong:[/b][ul][*]The census was earlier.[/ul][b]Answer:[/b] The breakdown of law and order in the West[br][b]Remember:[/b] Western crisis.",
+"ofp": "7e0a7579a198e036"
+},
+{
+"fp": "19ad42e62bf73c51",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Murtala/Obasanjo regime backed Angola and Zimbabwe.[br][b]Why the answer is right:[/b][ul][*]It recognised the MPLA.[/ul][b]Why the others are wrong:[/b][ul][*]Guinea-Bissau was free by 1974.[/ul][b]Answer:[/b] Angola and Zimbabwe[br][b]Remember:[/b] Angola and Zimbabwe.",
+"ofp": "48c6b471d02e33da"
+},
+{
+"fp": "53597857d412a708",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Second Republic ran from 1979 to 1983.[br][b]Why the answer is right:[/b][ul][*]Under Shagari.[/ul][b]Why the others are wrong:[/b][ul][*]1960-66 was the First.[/ul][b]Answer:[/b] Between 1979 and 1983[br][b]Remember:[/b] 1979-1983.",
+"ofp": "b8068d0ae516b639"
+},
+{
+"fp": "bd7859c4491a1554",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] NPN and NPP formed an alliance in 1979.[br][b]Why the answer is right:[/b][ul][*]It gave NPN a majority.[/ul][b]Why the others are wrong:[/b][ul][*]UPN and PRP were opposition.[/ul][b]Answer:[/b] NPN and NPP[br][b]Remember:[/b] NPN-NPP.",
+"ofp": "e15b1afa8ce4d543"
+},
+{
+"fp": "55bf7782089f6532",
+"field": "option_d",
+"set": true,
+"new": "National Party of Nigeria (NPN)",
+"ofp": "0d67063741360962"
+},
+{
+"fp": "55bf7782089f6532",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] NPN controlled the Federal Government in 1979-83.[br][b]Why the answer is right:[/b][ul][*]Shagari was its candidate.[/ul][b]Why the others are wrong:[/b][ul][*]UPN, NPP and GNPP were opposition.[/ul][b]Answer:[/b] National Party of Nigeria (NPN)[br][b]Remember:[/b] NPN.",
+"ofp": "0d67063741360962"
+},
+{
+"fp": "4e4c4056eac18d28",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] ECOMOG was formed to keep peace in West Africa.[br][b]Why the answer is right:[/b][ul][*]First deployed in Liberia in 1990.[/ul][b]Why the others are wrong:[/b][ul][*]It covers West Africa only.[/ul][b]Answer:[/b] Foster stability in West Africa[br][b]Remember:[/b] Stability.",
+"ofp": "c9bcad94a18b8358"
+},
+{
+"fp": "b070a853810228f7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Nigeria is ECOWAS's biggest funder.[br][b]Why the answer is right:[/b][ul][*]It pays the largest share.[/ul][b]Why the others are wrong:[/b][ul][*]Military support is through ECOMOG.[/ul][b]Answer:[/b] Funding[br][b]Remember:[/b] Funding.",
+"ofp": "b720cc236e29895d"
+},
+{
+"fp": "1529be7de6e3e8b8",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Samori is called the African Napoleon for his military skill.[br][b]Why the answer is right:[/b][ul][*]He fought the French for years.[/ul][b]Why the others are wrong:[/b][ul][*]He did not study Napoleon.[/ul][b]Answer:[/b] Was a great military tactician[br][b]Remember:[/b] Military skill.",
+"ofp": "fdf227d3b09d0558"
+},
+{
+"fp": "8ee7a321bf55fbf5",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The 19th-century jihads shared a common aim: Islamic reform.[br][b]Why the answer is right:[/b][ul][*]Purifying Islam and society.[/ul][b]Why the others are wrong:[/b][ul][*]They happened at different times.[/ul][b]Answer:[/b] They had a common objective[br][b]Remember:[/b] Common aim.",
+"ofp": "c33e9bd47188698b"
+},
+{
+"fp": "291063b597ce1b7d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Missionaries produced an educated elite.[br][b]Why the answer is right:[/b][ul][*]Their schools trained clerks and leaders.[/ul][b]Why the others are wrong:[/b][ul][*]Trading firms were separate.[/ul][b]Answer:[/b] The emergence of educated elite[br][b]Remember:[/b] Educated elite.",
+"ofp": "b4c894f37be1b5cf"
+},
+{
+"fp": "d2182ed1ea7a9942",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Egypt's strategic position, especially the Suez route, made it a target.[br][b]Why the answer is right:[/b][ul][*]It linked Europe and Asia.[/ul][b]Why the others are wrong:[/b][ul][*]Cotton was secondary.[/ul][b]Answer:[/b] Strategic importance of the country[br][b]Remember:[/b] Strategic.",
+"ofp": "802cb1cbe3fba4be"
+},
+{
+"fp": "dcf0fdf161989bca",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Muhammad as-Sadiq ruled Tunisia (1859-82).[br][b]Why the answer is right:[/b][ul][*]France took Tunisia under him.[/ul][b]Why the others are wrong:[/b][ul][*]Morocco and Libya had others.[/ul][b]Answer:[/b] Tunisia[br][b]Remember:[/b] Tunisia.",
+"ofp": "3a765973c7e52d13"
+},
+{
+"fp": "f76486af0411ca35",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Sudanese wanted deliverance from Egyptian rule.[br][b]Why the answer is right:[/b][ul][*]The Mahdi promised it.[/ul][b]Why the others are wrong:[/b][ul][*]Education was not the key.[/ul][b]Answer:[/b] He came at a time the people were expecting to be delivered from the Egyptian rulers[br][b]Remember:[/b] Expected deliverer.",
+"ofp": "6bc4d319f56b776b"
+},
+{
+"fp": "9112e8d7256151c3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Sayyid Said moved his capital to Zanzibar.[br][b]Why the answer is right:[/b][ul][*]In about 1840.[/ul][b]Why the others are wrong:[/b][ul][*]Mombasa and Kilwa were mainland.[/ul][b]Answer:[/b] Zanzibar[br][b]Remember:[/b] Zanzibar.",
+"ofp": "54302e10d6a3df4f"
+},
+{
+"fp": "daed7fa2bbfc447c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Tewodros II shot himself at Magdala in 1868.[br][b]Why the answer is right:[/b][ul][*]Rather than be captured by the British.[/ul][b]Why the others are wrong:[/b][ul][*]Menelik and Haile Selassie did not.[/ul][b]Answer:[/b] Theodore II[br][b]Remember:[/b] Tewodros.",
+"ofp": "bcee4b165c1bb959"
+},
+{
+"fp": "0ea57dfcc0c71e1c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] White Dutch settlers in South Africa were Boers.[br][b]Why the answer is right:[/b][ul][*]Farmers of Dutch origin.[/ul][b]Why the others are wrong:[/b][ul][*]Bantu, Bushmen and Hottentots are Africans.[/ul][b]Answer:[/b] Boers[br][b]Remember:[/b] Boers.",
+"ofp": "fa870d4ff4eb2abe"
+},
+{
+"fp": "831eac95bd247a38",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Mfecane arose from struggles for land and resources.[br][b]Why the answer is right:[/b][ul][*]Growing groups competed.[/ul][b]Why the others are wrong:[/b][ul][*]Shaka intensified it.[/ul][b]Answer:[/b] Inter-group struggles for natural resources[br][b]Remember:[/b] Resources.",
+"ofp": "1019f6b4117d6686"
+},
+{
+"fp": "8c67c022655cb17c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Fashoda (1898) set Britain against France.[br][b]Why the answer is right:[/b][ul][*]Over control of the Upper Nile.[/ul][b]Why the others are wrong:[/b][ul][*]Germany and Italy were not involved.[/ul][b]Answer:[/b] Britain and France[br][b]Remember:[/b] Britain and France.",
+"ofp": "24de4f15832e3640"
+},
+{
+"fp": "eb8ce30d94ae7f0c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Indirect rule was used in India first.[br][b]Why the answer is right:[/b][ul][*]Through the princely states.[/ul][b]Why the others are wrong:[/b][ul][*]It then came to Nigeria.[/ul][b]Answer:[/b] India[br][b]Remember:[/b] India.",
+"ofp": "e3d78e3db772a189"
+},
+{
+"fp": "7cad03fb824937ff",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Indirect rule ruled through traditional institutions.[br][b]Why the answer is right:[/b][ul][*]Chiefs and emirs governed under British control.[/ul][b]Why the others are wrong:[/b][ul][*]Courts were only one part.[/ul][b]Answer:[/b] Ruled through traditional institutions[br][b]Remember:[/b] Traditional rulers.",
+"ofp": "8b213155a4794075"
+},
+{
+"fp": "596b5465782da78d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Post-apartheid governments aim to redress apartheid injustices.[br][b]Why the answer is right:[/b][ul][*]Through reconciliation and reform.[/ul][b]Why the others are wrong:[/b][ul][*]Punishment was not the main aim.[/ul][b]Answer:[/b] Redress the injustices of the apartheid policy[br][b]Remember:[/b] Redress.",
+"ofp": "5cdcf9197540b3a3"
+},
+{
+"fp": "3bbc4d974acd6a3e",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Ogaden war was a boundary dispute.[br][b]Why the answer is right:[/b][ul][*]Somalia claimed the Ogaden.[/ul][b]Why the others are wrong:[/b][ul][*]Trade was not the cause.[/ul][b]Answer:[/b] Boundary disputes[br][b]Remember:[/b] Boundary.",
+"ofp": "97762ed0866a6cd9"
+},
+{
+"fp": "4604ca3eb609e3a4",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In the Ekine society, promotion depended on artistic skill.[br][b]Why the answer is right:[/b][ul][*]Masquerade dancing and drumming.[/ul][b]Why the others are wrong:[/b][ul][*]Wealth was not the test.[/ul][b]Answer:[/b] Artistic ability[br][b]Remember:[/b] Artistic ability.",
+"ofp": "ec411e12f1dba584"
+},
+{
+"fp": "49dbf371a51236a0",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Berom and Angas live on the Jos Plateau.[br][b]Why the answer is right:[/b][ul][*]Idoma and Tiv are in the Benue valley.[/ul][b]Why the others are wrong:[/b][ul][*]Nupe and Gbagyi are further west.[/ul][b]Answer:[/b] Berom and Angas[br][b]Remember:[/b] Berom and Angas.",
+"ofp": "5a38ad23bb93ac9d"
+},
+{
+"fp": "299094669ad60419",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] In the 18th century, Zazzau paid tribute to Borno.[br][b]Why the answer is right:[/b][ul][*]Borno's influence covered much of Hausaland.[/ul][b]Why the others are wrong:[/b][ul][*]Sokoto came only after 1804.[/ul][b]Answer:[/b] Borno[br][b]Remember:[/b] Borno.",
+"ofp": "88875dfbded24028"
+},
+{
+"fp": "7629695031f8c50b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Islam came to Kano under Sarkin Yaji (14th century).[br][b]Why the answer is right:[/b][ul][*]Wangarawa traders brought it.[/ul][b]Why the others are wrong:[/b][ul][*]Rumfa made it the state religion later.[/ul][b]Answer:[/b] Sarkin Kano Yaji[br][b]Remember:[/b] Yaji.",
+"ofp": "e5de94e3b8cc646e"
+},
+{
+"fp": "b2b32e6d9455d2a6",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The trans-Atlantic slave trade caused heavy depopulation.[br][b]Why the answer is right:[/b][ul][*]Millions were taken.[/ul][b]Why the others are wrong:[/b][ul][*]The Saharan trade was smaller.[/ul][b]Answer:[/b] The trans-Atlantic slave trade[br][b]Remember:[/b] Atlantic slave trade.",
+"ofp": "a41d0facbaf9b9b8"
+},
+{
+"fp": "92ecdad6acd437ab",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Sokoto jihad inspired later jihads in West Africa.[br][b]Why the answer is right:[/b][ul][*]Massina and the Tukolor followed.[/ul][b]Why the others are wrong:[/b][ul][*]Earlier jihads existed in Futa.[/ul][b]Answer:[/b] The origin of the other Jihads in West Africa[br][b]Remember:[/b] Inspired others.",
+"ofp": "528a0e1ecf81b343"
+},
+{
+"fp": "3dd25632329ec537",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Borno's influential women were the Magara, Magira and Gumsu.[br][b]Why the answer is right:[/b][ul][*]Royal women with titles.[/ul][b]Why the others are wrong:[/b][ul][*]Daurama and Turunku are Hausa.[/ul][b]Answer:[/b] Magara, Magira and Gumsu[br][b]Remember:[/b] Borno titles.",
+"ofp": "36bbcb85b244edf4"
+},
+{
+"fp": "ac02827f91d33c7b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Hope Waddell began missions in Calabar (1846).[br][b]Why the answer is right:[/b][ul][*]Of the Church of Scotland.[/ul][b]Why the others are wrong:[/b][ul][*]Mary Slessor came later.[/ul][b]Answer:[/b] Hope Waddell[br][b]Remember:[/b] Hope Waddell.",
+"ofp": "57bba3ae85baba11"
+},
+{
+"fp": "dfb0b4cc61ace597",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Old Oyo's main early-19th-century problem was weak central authority.[br][b]Why the answer is right:[/b][ul][*]Chiefs and provinces defied the Alaafin.[/ul][b]Why the others are wrong:[/b][ul][*]British influence came later.[/ul][b]Answer:[/b] Weakening of the central authority[br][b]Remember:[/b] Weak centre.",
+"ofp": "3b19798674ef14c8"
+},
+{
+"fp": "1a03c484b1d7e326",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Benin declined through succession struggles.[br][b]Why the answer is right:[/b][ul][*]Royal rivals fought for the throne.[/ul][b]Why the others are wrong:[/b][ul][*]The army was not absent.[/ul][b]Answer:[/b] Bitter struggle for the throne by the ruling families[br][b]Remember:[/b] Succession disputes.",
+"ofp": "de8e5d553654776e"
 }
 ]
