@@ -162162,5 +162162,313 @@
 "set": true,
 "new": "[b]Formula (Balance after period 1):[/b] \\(\\text{Balance} = \\text{float} - \\text{spent}\\)[br][b]Find:[/b] \\(\\text{Balance after period 1}\\)[br][b]Solution:[/b][br]\\(500 - (200 + 250) = 50\\)[br][b]Answer:[/b] N50[br][b]Watch out:[/b] Float less payments.",
 "ofp": "348487ed69daf967"
+},
+{
+"fp": "3e7ee2142540d142",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Goods the owner takes for private use leave the business at cost.[br][b]Why the answer is right:[/b][ul][*]Debit drawings, credit purchases, so purchases show only goods meant for sale.[/ul][b]Why the others are wrong:[/b][ul][*]Drawings is debited, not credited.[*]Sales is not used because nothing was sold.[*]Capital is reduced through drawings at year end.[/ul][b]Answer:[/b] Purchases[br][b]Remember:[/b] Goods taken: debit drawings, credit purchases.",
+"ofp": "a45b11e90bb1cde5"
+},
+{
+"fp": "7af5aa1311662414",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The bought (purchases) ledger control account records dealings with suppliers.[br][b]Why the answer is right:[/b][ul][*]It contains purchases, returns outwards and discount received.[/ul][b]Why the others are wrong:[/b][ul][*]Discount allowed, bad debts, dishonoured cheques, returns inwards and sales belong to the sales ledger.[/ul][b]Answer:[/b] Discount received, returns outwards and purchases[br][b]Remember:[/b] Bought ledger = suppliers.",
+"ofp": "45f031f9172fbd67"
+},
+{
+"fp": "58bcf5d767a90295",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The credit side of the sales ledger control account shows what reduces debtors.[br][b]Why the answer is right:[/b][ul][*]Bills receivable accepted from customers reduce what they owe.[/ul][b]Why the others are wrong:[/b][ul][*]Discount received is in the purchases ledger.[*]Dishonoured cheques and credit sales are debits.[/ul][b]Answer:[/b] Bills receivable[br][b]Remember:[/b] Bills receivable: credit debtors.",
+"ofp": "159deffb009dd26c"
+},
+{
+"fp": "f8df9758fa8b5d0d",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Manufacturing overheads are indirect factory costs.[br][b]Why the answer is right:[/b][ul][*]Factory rent is an overhead.[/ul][b]Why the others are wrong:[/b][ul][*]WIP and finished goods are stocks.[*]Direct labour is part of prime cost.[/ul][b]Answer:[/b] Rent[br][b]Remember:[/b] Overheads = indirect costs.",
+"ofp": "f5d658c9d7eb509b"
+},
+{
+"fp": "2dc9a254092739c7",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Clubs earn mainly from members' subscriptions.[br][b]Why the answer is right:[/b][ul][*]Bar sales and rents are side activities.[/ul][b]Why the others are wrong:[/b][ul][*]Pools are not a regular income.[/ul][b]Answer:[/b] Subcriptions[br][b]Remember:[/b] Subscriptions.",
+"ofp": "acbf8a08d67664de"
+},
+{
+"fp": "ef9689684293c019",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] A club's profit from an activity is income.[br][b]Why the answer is right:[/b][ul][*]It goes to the credit side of the income and expenditure account.[/ul][b]Why the others are wrong:[/b][ul][*]Clubs do not keep a profit and loss account.[*]The debit side shows expenses.[/ul][b]Answer:[/b] Credit side of its income and expenditure account[br][b]Remember:[/b] Income: credit side.",
+"ofp": "3c115e815c8b9650"
+},
+{
+"fp": "40901d645cdef7a3",
+"field": "correct_option",
+"old": "D",
+"new": "B",
+"ofp": "11e3df5cbd4e029e"
+},
+{
+"fp": "40901d645cdef7a3",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Under the stock and debtors system, the branch stock account works like a trading account.[br][b]Why the answer is right:[/b][ul][*]It records goods sent, sales and closing stock, showing gross profit.[/ul][b]Why the others are wrong:[/b][ul][*]It is not a debtors, expenses or cash account.[/ul][b]Answer:[/b] Trading account[br][b]Remember:[/b] Branch stock = trading account.",
+"ofp": "11e3df5cbd4e029e"
+},
+{
+"fp": "8d25ee8c102eef14",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Profit is found after all expenses, including interest on loans from partners.[br][b]Why the answer is right:[/b][ul][*]Loan interest is a charge against profit.[/ul][b]Why the others are wrong:[/b][ul][*]Salaries, interest on capital and drawings are appropriations.[/ul][b]Answer:[/b] Interest on loans[br][b]Remember:[/b] Loan interest is an expense.",
+"ofp": "7728a41868150e42"
+},
+{
+"fp": "4d8ad3ccd6c01ccf",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Proceeds from selling assets on dissolution go to the realisation account.[br][b]Why the answer is right:[/b][ul][*]Debit cash, credit realisation.[/ul][b]Why the others are wrong:[/b][ul][*]Crediting the asset account was done when it was moved to realisation.[/ul][b]Answer:[/b] Cash account and credit realization account[br][b]Remember:[/b] Proceeds: credit realisation.",
+"ofp": "e9a4e9d09b88ea71"
+},
+{
+"fp": "0e39ed28969dd20b",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Paying off debentures reduces the debt and cash.[br][b]Why the answer is right:[/b][ul][*]Debit debentures, credit cash.[/ul][b]Why the others are wrong:[/b][ul][*]The reverse would show borrowing.[/ul][b]Answer:[/b] Debenture and credit cash[br][b]Remember:[/b] Redemption: debit debentures.",
+"ofp": "9262833f2e8d2437"
+},
+{
+"fp": "818ac4141af9a589",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Accrual accounting records income when earned and expenses when incurred.[br][b]Why the answer is right:[/b][ul][*]Cash movement is not the trigger.[/ul][b]Why the others are wrong:[/b][ul][*]Cash accounting records on receipt or payment.[*]Commitment and fund accounting are other methods.[/ul][b]Answer:[/b] Accrual accounting[br][b]Remember:[/b] Accruals.",
+"ofp": "55fcfb79e061a4b6"
+},
+{
+"fp": "13cfcacb6ddc2d80",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Local governments use financial memoranda for their accounting rules.[br][b]Why the answer is right:[/b][ul][*]They set out how local councils keep accounts.[/ul][b]Why the others are wrong:[/b][ul][*]Federal and state governments use Financial Regulations.[/ul][b]Answer:[/b] Local government[br][b]Remember:[/b] Local government: financial memoranda.",
+"ofp": "a5f947da87a7642b"
+},
+{
+"fp": "a364463789ad7f89",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Goods taken by the owner are drawings.[br][b]Why the answer is right:[/b][ul][*]Debit drawings, credit stock (or purchases).[/ul][b]Why the others are wrong:[/b][ul][*]Profit and loss is not affected directly.[/ul][b]Answer:[/b] Drawings account and credit stock account[br][b]Remember:[/b] Debit drawings.",
+"ofp": "47b481c24be53174"
+},
+{
+"fp": "99ffe40481bec772",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The purchases ledger control account gives total credit purchases and creditors.[br][b]Why the answer is right:[/b][ul][*]It summarises dealings with suppliers.[/ul][b]Why the others are wrong:[/b][ul][*]Profits come from final accounts.[/ul][b]Answer:[/b] Credit purchases[br][b]Remember:[/b] Credit purchases.",
+"ofp": "c01d36fc536c4f2a"
+},
+{
+"fp": "bd4a7d4a731da597",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The trading account finds gross profit.[br][b]Why the answer is right:[/b][ul][*]Sales less cost of sales.[/ul][b]Why the others are wrong:[/b][ul][*]Net profit comes from P&L.[/ul][b]Answer:[/b] Gross profit[br][b]Remember:[/b] Trading → gross profit.",
+"ofp": "90c669d7a7bd50de"
+},
+{
+"fp": "a9a235bdd9fb6c02",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] Perishable goods should be sold oldest first, so FIFO suits them.[br][b]Why the answer is right:[/b][ul][*]FIFO matches how fruits and vegetables move.[/ul][b]Why the others are wrong:[/b][ul][*]LIFO and averages do not reflect the physical flow.[/ul][b]Answer:[/b] FIFO method[br][b]Remember:[/b] Perishables: FIFO.",
+"ofp": "6017fb1dac8ded40"
+},
+{
+"fp": "78160d2b24ca7e9c",
+"field": "explanation",
+"set": true,
+"new": "[b]Key idea:[/b] The Auditor-General reports to the National Assembly within 90 days.[br][b]Why the answer is right:[/b][ul][*]Section 85(2) of the 1999 Constitution.[/ul][b]Why the others are wrong:[/b][ul][*]The other periods are not the law.[/ul][b]Answer:[/b] 90 days[br][b]Remember:[/b] 90 days.",
+"ofp": "e27592ce2057e19d"
+},
+{
+"fp": "e3bcdec7e7080408",
+"field": "correct_option",
+"old": "D",
+"new": "A",
+"ofp": "5be8c4779b6ac80b"
+},
+{
+"fp": "e3bcdec7e7080408",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Charge for provision):[/b] \\(\\text{Charge} = \\text{new provision} - \\text{old provision}\\)[br][b]Find:[/b] \\(\\text{Charge for provision}\\)[br][b]Solution:[/b][br]\\(\\text{Debtors after write-off} = 20\\,000 - 2000 = 18\\,000\\)[br]\\(10\\% \\times 18\\,000 = 1800\\)[br]\\(1800 - 1000 = 800\\)[br][b]Answer:[/b] N800[br][b]Watch out:[/b] Write off bad debts before the provision.",
+"ofp": "5be8c4779b6ac80b"
+},
+{
+"fp": "dc75c585bfba162a",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Accumulated depreciation):[/b] \\(\\text{Depreciation} = 20\\% \\times \\text{cost} \\times \\text{years}\\)[br][b]Find:[/b] \\(\\text{Accumulated depreciation}\\)[br][b]Solution:[/b][br]\\(0.20 \\times 120\\,000 = 24\\,000\\ \\text{a year}\\)[br]1/1/1996 to 30/6/1999 = 3.5 years.[br]\\(24\\,000 \\times 3.5 = 84\\,000\\)[br][b]Answer:[/b] N84,000[br][b]Watch out:[/b] Count the half year.",
+"ofp": "795ab8e86574cf66"
+},
+{
+"fp": "e659c089905e4534",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Net book value):[/b] \\(\\text{NBV} = \\text{cost} - \\text{depreciation}\\)[br][b]Find:[/b] \\(\\text{Net book value}\\)[br][b]Solution:[/b][br]\\(120\\,000 - 84\\,000 = 36\\,000\\)[br][b]Answer:[/b] N36,000[br][b]Watch out:[/b] Cost less accumulated depreciation.",
+"ofp": "2b4ce360e5376adb"
+},
+{
+"fp": "7746462588dda5cf",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Control balance):[/b] \\(\\text{Balance} = \\text{credits} - \\text{debits}\\)[br][b]Find:[/b] \\(\\text{Control balance}\\)[br][b]Solution:[/b][br]\\(\\text{Credits} = 4000 + 50\\,000 + 290 = 54\\,290\\)[br]\\(\\text{Debits} = 42\\,300 + 2000 + 400 = 44\\,700\\)[br]\\(54\\,290 - 44\\,700 = 9590\\)[br][b]Answer:[/b] N9,590[br][b]Watch out:[/b] Refunds from suppliers are credits.",
+"ofp": "7775843be28e4376"
+},
+{
+"fp": "d279d92c0225be5d",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Capital):[/b] \\(\\text{Capital} = \\text{assets} - \\text{liabilities}\\)[br][b]Find:[/b] \\(\\text{Capital}\\)[br][b]Solution:[/b][br]\\(17\\,200 - 5120 = 12\\,080\\)[br][b]Answer:[/b] N12,080[br][b]Watch out:[/b] A − L.",
+"ofp": "f04b06b7d8e32c33"
+},
+{
+"fp": "ccae4f5a5b76f638",
+"field": "question_text",
+"set": true,
+"new": "Use the information below to answer questions 25 and 26. Zazzau Company: Cash in hand N50; Cash in bank N1,250; Stock N4,880; Furniture N960; Building N5,500; Debtors N1,750; Creditors N2,150. Drawings of N125 were made by the owners. The capital of the company stands at",
+"ofp": "8af03075f20b84de"
+},
+{
+"fp": "ccae4f5a5b76f638",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Capital):[/b] \\(\\text{Capital} = \\text{assets} - \\text{liabilities}\\)[br][b]Find:[/b] \\(\\text{Capital}\\)[br][b]Solution:[/b][br]\\(50 + 1250 + 4880 + 960 + 5500 + 1750 = 14\\,390\\)[br]\\(14\\,390 - 2150 = 12\\,240\\)[br][b]Answer:[/b] N12,240[br][b]Watch out:[/b] Drawings are already reflected.",
+"ofp": "8af03075f20b84de"
+},
+{
+"fp": "b5b0c4e2bc1806ec",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Net current assets):[/b] \\(\\text{NCA} = \\text{CA} - \\text{CL}\\)[br][b]Find:[/b] \\(\\text{Net current assets}\\)[br][b]Solution:[/b][br]\\(50 + 1250 + 4880 + 1750 = 7930\\)[br]\\(7930 - 2150 = 5780\\)[br][b]Answer:[/b] N5,780[br][b]Watch out:[/b] Leave out furniture and building.",
+"ofp": "5eb9040732e9362d"
+},
+{
+"fp": "af09b6893854d097",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Cost of goods manufactured):[/b] \\(\\text{COGM} = \\text{prime cost} + \\text{overheads} + \\text{opening WIP} - \\text{closing WIP}\\)[br][b]Find:[/b] \\(\\text{Cost of goods manufactured}\\)[br][b]Solution:[/b][br]\\(\\text{Prime} = 18\\,000 + 50\\,000 = 68\\,000\\)[br]\\(\\text{Overheads} = 4000 + 7000 + 19\\,000 = 30\\,000\\)[br]\\(68\\,000 + 30\\,000 + 4000 - 9000 = 93\\,000\\)[br][b]Answer:[/b] N93,000[br][b]Watch out:[/b] Selling costs and finished goods are excluded.",
+"ofp": "3a49608c1c2a583f"
+},
+{
+"fp": "74c7b78365531e5e",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Prime cost):[/b] \\(\\text{Prime} = \\text{materials} + \\text{direct labour}\\)[br][b]Find:[/b] \\(\\text{Prime cost}\\)[br][b]Solution:[/b][br]\\(18\\,000 + 50\\,000 = 68\\,000\\)[br][b]Answer:[/b] N68,000[br][b]Watch out:[/b] Direct costs only.",
+"ofp": "94a21f28dba4ec5a"
+},
+{
+"fp": "a3c743e5190b6aed",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Materials consumed):[/b] \\(\\text{Consumed} = \\text{opening} + \\text{purchases} - \\text{closing}\\)[br][b]Find:[/b] \\(\\text{Materials consumed}\\)[br][b]Solution:[/b][br]\\(2250 + 15\\,000 - 3000 = 14\\,250\\)[br][b]Answer:[/b] N14,250[br][b]Watch out:[/b] Raw materials only.",
+"ofp": "04d9046894e288ab"
+},
+{
+"fp": "abfb9dfe67cb95a3",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Cost of manufactured goods):[/b] \\(\\text{Cost} = \\text{materials} + \\text{wages} + \\text{opening WIP} - \\text{closing WIP}\\)[br][b]Find:[/b] \\(\\text{Cost of manufactured goods}\\)[br][b]Solution:[/b][br]\\(14\\,250 + 17\\,100 + 5400 = 36\\,750\\)[br]\\(36\\,750 + 1875 - 3375 = 35\\,250\\)[br][b]Answer:[/b] N35,250[br][b]Watch out:[/b] Finished goods purchases are excluded.",
+"ofp": "c7cf293643ab4b32"
+},
+{
+"fp": "8d9c9ebc42dd0039",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (K's share):[/b] \\(\\text{Share} = \\frac{\\text{K's staff}}{\\text{total staff}} \\times \\text{cost}\\)[br][b]Find:[/b] \\(\\text{K's share}\\)[br][b]Solution:[/b][br]\\(1500 + 2000 + 3000 + 500 = 7000\\)[br]\\(\\frac{2000}{7000} \\times 21\\,000 = 6000\\)[br][b]Answer:[/b] N6,000[br][b]Watch out:[/b] Share by employees.",
+"ofp": "0a708a02830ba285"
+},
+{
+"fp": "4888777282fb006b",
+"field": "question_text",
+"set": true,
+"new": "Use the information below to answer question. Jide and Haruna contribute N12,000 each as capital and share profit equally. Jide draws N1,500 and Haruna N1,700 half-yearly. The profit for the year is N10,000. Jide receives a salary of N2,000. Calculate the profit available for sharing",
+"ofp": "fe914639737b0c0c"
+},
+{
+"fp": "4888777282fb006b",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Profit for appropriation):[/b] \\(\\text{Available} = \\text{profit} - \\text{salary}\\)[br][b]Find:[/b] \\(\\text{Profit for appropriation}\\)[br][b]Solution:[/b][br]\\(10\\,000 - 2000 = 8000\\)[br][b]Answer:[/b] N8,000[br][b]Watch out:[/b] Salary comes first.",
+"ofp": "fe914639737b0c0c"
+},
+{
+"fp": "78bb0705f9808f05",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Current accounts):[/b] \\(\\text{Balance} = \\text{salary} + \\text{share} - \\text{drawings}\\)[br][b]Find:[/b] \\(\\text{Current accounts}\\)[br][b]Solution:[/b][br]\\(\\text{Each share} = 8000 \\div 2 = 4000\\)[br]\\(\\text{Jide} = 2000 + 4000 - 2 \\times 1500 = 3000\\)[br]\\(\\text{Haruna} = 4000 - 2 \\times 1700 = 600\\)[br][b]Answer:[/b] N3,000 and N600[br][b]Watch out:[/b] Half-yearly means twice.",
+"ofp": "a74c5d876b0eb966"
+},
+{
+"fp": "42e005e4491a0e6b",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Yearly depreciation):[/b] \\(\\text{Depreciation} = \\frac{\\text{cost} - \\text{residual}}{\\text{life}}\\)[br][b]Find:[/b] \\(\\text{Yearly depreciation}\\)[br][b]Solution:[/b][br]\\(\\frac{56\\,000 - 1000}{5} = 11\\,000\\)[br][b]Answer:[/b] N11,000[br][b]Watch out:[/b] Take off residual value.",
+"ofp": "d9fe3a07edf77e8a"
+},
+{
+"fp": "93a570f355ac0201",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Rate):[/b] \\(\\text{Rate} = \\frac{100\\%}{\\text{life}}\\)[br][b]Find:[/b] \\(\\text{Rate}\\)[br][b]Solution:[/b][br]\\(\\frac{100\\%}{5} = 20\\%\\)[br][b]Answer:[/b] 20%[br][b]Watch out:[/b] Five years.",
+"ofp": "39d62f5bc679653c"
+},
+{
+"fp": "623d114dcb72bed9",
+"field": "correct_option",
+"old": "B",
+"new": "C",
+"ofp": "86263e6b5880cb72"
+},
+{
+"fp": "623d114dcb72bed9",
+"field": "option_a",
+"set": true,
+"new": "N9,500",
+"ofp": "86263e6b5880cb72"
+},
+{
+"fp": "623d114dcb72bed9",
+"field": "option_c",
+"set": true,
+"new": "N11,500",
+"ofp": "86263e6b5880cb72"
+},
+{
+"fp": "623d114dcb72bed9",
+"field": "option_d",
+"set": true,
+"new": "N10,000",
+"ofp": "86263e6b5880cb72"
+},
+{
+"fp": "623d114dcb72bed9",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Capital):[/b] \\(\\text{Capital} = \\text{FA} + \\text{CA} - \\text{CL} - \\text{P\\&L}\\)[br][b]Find:[/b] \\(\\text{Capital}\\)[br][b]Solution:[/b][br]\\(\\text{CA} = 3 \\times 2000 = 6000\\)[br]\\(11\\,000 + 6000 - 2000 = 15\\,000\\)[br]\\(15\\,000 - 3500 = 11\\,500\\)[br][b]Answer:[/b] N11,500[br][b]Watch out:[/b] Profit is shown apart from capital.",
+"ofp": "86263e6b5880cb72"
+},
+{
+"fp": "fc02acdf3d7309e7",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Current assets):[/b] \\(\\text{CA} = 3 \\times \\text{CL}\\)[br][b]Find:[/b] \\(\\text{Current assets}\\)[br][b]Solution:[/b][br]\\(3 \\times 2000 = 6000\\)[br][b]Answer:[/b] N6,000[br][b]Watch out:[/b] Ratio 3 : 1.",
+"ofp": "62e476d43f988466"
+},
+{
+"fp": "1dbad50811a9d56c",
+"field": "explanation",
+"set": true,
+"new": "[b]Formula (Return on equity):[/b] \\(\\text{ROE} = \\frac{\\text{profit after tax}}{\\text{equity}} \\times 100\\)[br][b]Find:[/b] \\(\\text{Return on equity}\\)[br][b]Solution:[/b][br]\\(950\\,000 - 350\\,000 = 600\\,000\\)[br]\\(\\text{Interest} = 10\\% \\times 400\\,000 = 40\\,000\\)[br]\\(600\\,000 - 40\\,000 = 560\\,000\\)[br]\\(560\\,000 \\times 0.70 = 392\\,000\\)[br]\\(\\frac{392\\,000}{1\\,300\\,000} \\times 100 \\approx 30\\%\\)[br][b]Answer:[/b] 30%[br][b]Watch out:[/b] Deduct interest and tax.",
+"ofp": "3661f45cae4b8a01"
 }
 ]
