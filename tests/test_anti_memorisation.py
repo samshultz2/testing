@@ -855,3 +855,72 @@ def test_upgrade_saved_brings_templates_up_to_date_and_keeps_status(app, calc):
         new = _json.loads(row.data)
         assert new['v'] == qv.VERSION and 'free' in new and new['expr'] == old['expr'] and row.status == status
         assert qv.upgrade_saved() == 0                                           # a second run changes nothing
+
+
+# ---- AI help: a switch, and the bulk run for questions the formula reader skipped ----------------
+def _ai_q(app, sid, text, opts, key, img=None):
+    with app.app_context():
+        q = MockJAMBQuestion(subject_id=sid, question_text=text, option_a=opts[0], option_b=opts[1],
+                             option_c=opts[2], option_d=opts[3], correct_option=key, image_url=img)
+        db.session.add(q)
+        db.session.commit()
+        # the test database reuses a deleted question's id: drop any template left behind
+        QuestionTemplate.query.filter_by(question_id=q.id).delete()
+        db.session.commit()
+        return q.id
+
+
+def test_ai_switch_candidates_and_bulk_run(app, calc, monkeypatch):
+    import json as _json
+    from utils import formula_ai
+    _c, sids, _stid, _qid = calc
+    sid = sids[2]
+    good = _ai_q(app, sid, 'A body of mass 2 kg is released from a point 100 m above the ground. Calculate its kinetic '
+                           'energy 80m from the point of release. [g = 10 m/s\\(^2\\)]', ['1600 J', '900 J', '600 J', '200 J'], 'A')
+    words = _ai_q(app, sid, 'Which of these is a vector?', ['mass', 'speed', 'force', 'time'], 'C')
+    pic = _ai_q(app, sid, 'From the graph, find the speed.', ['2 m/s', '4 m/s', '6 m/s', '8 m/s'], 'B', img='/x.png')
+    with app.app_context():
+        ids = formula_ai.candidates(sid)
+        assert good in ids and words not in ids and pic not in ids          # numbers only, no unseen figure
+        formula_ai.set_enabled(False)
+        assert not formula_ai.enabled()
+        assert formula_ai.run_bulk(sid, [good])['stopped'] == 'AI was switched off'
+        formula_ai.set_enabled(True)
+        reply = _json.dumps([{'formula': 'KE = mgh', 'givens': ['m = 2\\ \\text{kg}', 'g = 10', 'h = 80\\ \\text{m}'], 'find': 'KE'}])
+        res = formula_ai.run_bulk(sid, [good], ask=lambda m: reply)
+        assert res['made'] == 1
+        row = QuestionTemplate.query.filter_by(question_id=good).first()
+        assert row.source == 'ai' and row.status == 'pending'                # waits for a teacher
+        assert good not in formula_ai.candidates(sid)
+        # the key ran out: it stops after a few failures instead of trying them all
+        more = [_ai_q(app, sid, 'A car of mass %d kg moves at 10 m/s. Find its kinetic energy.' % m,
+                      ['%d J' % (m * 50), '1 J', '2 J', '3 J'], 'A') for m in (3, 4, 5, 6, 7)]
+
+        def down(_m):
+            raise TimeoutError()
+        res = formula_ai.run_bulk(sid, more, ask=down)
+        assert res['tried'] == formula_ai.STOP_AFTER_ERRORS and 'could not be reached' in res['stopped']
+
+
+def test_ai_pages_switch_and_run(app, auth_client, calc, monkeypatch):
+    from utils import formula_ai
+    _c, sids, _stid, qid = calc
+    page = auth_client.get('/mock-jamb/study/variants?subject_id=%d' % sids[2]).get_data(as_text=True)
+    assert 'AI help:' in page
+    tok = re.search(r'name="_csrf_token" value="([0-9a-f]+)"', page).group(1)
+    auth_client.post('/mock-jamb/study/variants/ai', data={'subject_id': sids[2], 'action': 'off', '_csrf_token': tok})
+    with app.app_context():
+        assert not formula_ai.enabled()
+    edit = auth_client.get('/mock-jamb/study/variants/%d' % qid).get_data(as_text=True)
+    assert 'value="suggest"' not in edit and 'AI help is switched off' in edit
+    r = auth_client.post('/mock-jamb/study/variants/%d' % qid, data={'action': 'suggest', '_csrf_token': tok}).get_data(as_text=True)
+    assert 'switched off' in r
+    auth_client.post('/mock-jamb/study/variants/ai', data={'subject_id': sids[2], 'action': 'on', '_csrf_token': tok})
+    _ai_q(app, sids[2], 'A car of mass 9 kg moves at 10 m/s. Find its kinetic energy.', ['450 J', '1 J', '2 J', '3 J'], 'A')
+    monkeypatch.setattr(formula_ai, 'status', lambda: {'on': True, 'ready': True, 'why': ''})
+    seen = []
+    monkeypatch.setattr(formula_ai, 'run_bulk', lambda sid, ids, job=None, ask=None: seen.append(ids) or
+                        {'tried': len(ids), 'made': 1, 'skipped': len(ids) - 1, 'stopped': ''})
+    r = auth_client.post('/mock-jamb/study/variants/ai', data={'subject_id': sids[2], 'action': 'run', '_csrf_token': tok},
+                         follow_redirects=True).get_data(as_text=True)
+    assert seen and 'can now get new numbers' in r, re.findall(r'(AI[^<]{0,120}|No questions[^<]{0,80})', r)

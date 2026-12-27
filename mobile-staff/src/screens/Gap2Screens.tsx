@@ -986,6 +986,19 @@ export function StudyVariantsScreen({ navigation, route }: any) {
     setTimeout(() => setCopied(null), 1500);
   };
   useRefocus(navigation, p.refresh);
+  const post = async (path: string, fields: Record<string, any>, key: string) => {
+    setBusy(key);
+    const r = await act(BASE + path, { subject_id: d.subject.id, ...fields });
+    setBusy('');
+    if (!r.ok) return notify('error', r.error);
+    notify(r.notes?.length ? 'error' : 'success', (r.notes?.length ? r.notes.join(' ') : r.message) || 'Done.');
+    p.refresh();
+  };
+  const runAi = async () => {
+    const n = d.ai?.left || 0;
+    if (!(await confirm(`Use AI on ${n} question${n === 1 ? '' : 's'}?`, 'Each one is an AI call (uses tokens). What it makes waits for your approval.', 'Use AI'))) return;
+    post('/ai', { action: 'run' }, 'ai-run');
+  };
   const turn = async (qid: number, action: 'off' | 'on' | 'approve') => {
     setBusy('q' + qid);
     const r = await act(`${BASE}/${qid}`, { action });
@@ -1011,7 +1024,7 @@ export function StudyVariantsScreen({ navigation, route }: any) {
         options: (r.sample.options || []).map(([L, t]: any) => ({ L, html: t, ok: L === r.sample.correct })),
         picked: picked.includes(r.row.question_id),
         badge: r.row.status === 'check' ? { text: 'Look again', bg: '#fee2e2', fg: '#b91c1c' } : r.row.status === 'pending' ? { text: 'Waiting', bg: '#fef3c7', fg: '#92400e' } : r.row.status === 'off' ? { text: 'Off', bg: '#f1f5f9', fg: '#475569' } : { text: 'Approved', bg: '#dcfce7', fg: '#166534' },
-        meta: `${r.row.why ? `⚠ Taken out of use: ${r.row.why}\n` : ''}Question #${r.row.question_id}${r.question.exam_year ? ` · ${r.question.exam_year}` : ''}${r.row.source === 'staff' ? ' · written by staff' : ''} · green is the right answer`,
+        meta: `${r.row.why ? `⚠ Taken out of use: ${r.row.why}\n` : ''}Question #${r.row.question_id}${r.question.exam_year ? ` · ${r.question.exam_year}` : ''}${r.row.source === 'staff' ? ' · written by staff' : r.row.source === 'ai' ? ' · formula by AI' : ''} · green is the right answer`,
         actions: [
           ...(r.copy ? [{ key: 'copy', label: copied === r.row.question_id ? '✓ Copied' : 'Copy' }] : []),
           { key: 'edit', label: 'Edit' },
@@ -1034,6 +1047,24 @@ export function StudyVariantsScreen({ navigation, route }: any) {
           {banner}
           <Select value={d.subject?.id ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v, page: 1 })} />
           <Seg value={d.show || ''} onChange={(v) => p.go({ show: v, page: 1 })} options={[...(c.check ? [{ value: 'check', label: `Look again ${c.check}` }] : []), { value: 'pending', label: `Waiting ${c.pending || 0}` }, { value: 'ok', label: `Approved ${c.ok || 0}` }, { value: 'off', label: `Off ${c.off || 0}` }, { value: '', label: 'All' }]} />
+          {d.subject ? (
+            <View style={[s.card, { gap: 8 }]}>
+              <Button title="Find questions that can get new numbers" icon="shuffle" kind="soft" busy={busy === 'build'} onPress={() => post('/build', {}, 'build')} />
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Text style={{ color: C.ink, fontWeight: '800', flex: 1 }}>AI help: {d.ai?.on ? 'On' : 'Off'}</Text>
+                <Button title={d.ai?.on ? 'Switch off' : 'Switch on'} kind="ghost" busy={busy === 'ai-sw'} onPress={() => post('/ai', { action: d.ai?.on ? 'off' : 'on' }, 'ai-sw')} style={{ minHeight: 36 }} />
+              </View>
+              <Text style={{ color: C.muted, fontSize: 12, lineHeight: 17 }}>{d.ai?.on
+                ? `Uses your AI key to work out formulas for questions without one. Only the question and its options are sent.${d.ai?.ready ? '' : ` ${d.ai?.why || ''}`}`
+                : 'Off: nothing uses tokens. Formulas come from the worked solutions and what you type.'}</Text>
+              {d.ai?.job && ['queued', 'running'].includes(d.ai.job.status) ? (
+                <Text style={{ color: C.brand, fontWeight: '700' }}>AI is working: {d.ai.job.message || 'starting…'} (pull down to update)</Text>
+              ) : d.ai?.on && d.ai?.ready && d.ai?.left ? (
+                <Button title={`Use AI on ${d.ai.left} question${d.ai.left === 1 ? '' : 's'} it skipped`} icon="sparkles-outline" busy={busy === 'ai-run'} onPress={runAi} />
+              ) : null}
+              {d.ai?.job && !['queued', 'running'].includes(d.ai.job.status) && d.ai.job.message ? <Text style={{ color: C.muted, fontSize: 12 }}>Last run: {d.ai.job.message}</Text> : null}
+            </View>
+          ) : null}
           {d.show === 'pending' && rows.length ? <Text style={{ color: C.slate, marginBottom: 8, lineHeight: 19 }}>Each card is the question with new numbers. Check the green answer is right, then tap the card to tick it. Switch off any that look wrong.</Text> : null}
           {rows.length ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8, gap: 14 }}>
@@ -1205,7 +1236,8 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
             <Icon name={fixOpen ? 'chevron-down' : 'chevron-forward'} size={18} color={C.brand} />
             <Text style={{ color: C.brand, fontWeight: '800', flex: 1 }}>Examples look wrong? Fix the formula</Text>
           </Pressable>
-          {fixOpen ? (
+          {fixOpen && d.ai_on === false ? <Text style={{ color: C.muted, fontSize: 12.5, marginBottom: 8 }}>AI help is switched off (New numbers list), so formulas come from the worked solution or what you type.</Text> : null}
+          {fixOpen && d.ai_on !== false ? (
             <View style={[s.card, { gap: 6 }]}>
               <Button title="Work out the formula for me" icon="sparkles-outline" busy={busy === 'suggest'} onPress={suggest} />
               <Text style={{ color: C.muted, fontSize: 12, lineHeight: 17 }}>It fills the boxes and shows a Preview. Only suggestions that pass every check are shown, and nothing is saved until you tap Save.</Text>

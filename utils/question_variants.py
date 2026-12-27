@@ -1157,7 +1157,7 @@ def _rebuilt(row, tpl):
     if q is None:
         return None
     try:
-        if row.source == 'staff':
+        if row.source in ('staff', 'ai'):
             f = parts(tpl)
             return build_from_parts(q, f['formula'], f['givens'], f['find'])[0]
         return build(q)[0]
@@ -1174,7 +1174,7 @@ def _rebuild_pending(row, tpl):
     if q is None:
         return
     try:
-        if row.source == 'staff':
+        if row.source in ('staff', 'ai'):
             f = parts(tpl)
             new, _why = build_from_parts(q, f['formula'], f['givens'], f['find'])
         else:
@@ -1254,7 +1254,7 @@ def follow_edit(q, subject_name=None):
     except ValueError:
         old = {}
     try:
-        if row.source == 'staff':
+        if row.source in ('staff', 'ai'):
             p = parts(old)
             new, why = build_from_parts(q, p['formula'], p['givens'], p['find'])
         else:

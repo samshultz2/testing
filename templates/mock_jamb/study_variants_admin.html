@@ -13,6 +13,7 @@
 .qv-row small{color:var(--text-muted);font-size:.8rem}
 .qv-pill{display:inline-block;font-size:.7rem;font-weight:800;border-radius:999px;padding:.1rem .5rem;margin-left:.35rem;background:#ecfdf5;color:#047857}
 .qv-pill.off{background:#f3f4f6;color:#6b7280}.qv-pill.staff{background:#eef2ff;color:#4338ca}
+.qv-ai{margin-top:.8rem;padding-top:.6rem;border-top:1px solid #e2e8f0}
 </style>
 {% endblock %}
 {% block content %}
@@ -35,6 +36,23 @@
     <button class="btn btn-primary"><i class="fas fa-shuffle"></i> Find questions that can get new numbers</button>
     <small class="text-muted" style="display:block;margin-top:.3rem">New ones wait for a teacher to approve them; nothing reaches students before that. Templates you wrote yourself are kept.</small>
   </form>
+  <div class="qv-ai">
+    <form method="post" action="{{ url_for('mock_jamb.study_variants_ai') }}" style="display:inline">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject_id" value="{{ subject.id }}">
+      <b>AI help:</b> {{ 'On' if ai.on else 'Off' }}
+      <button class="btn btn-sm btn-secondary" name="action" value="{{ 'off' if ai.on else 'on' }}">Switch {{ 'off' if ai.on else 'on' }}</button>
+    </form>
+    <small class="text-muted" style="display:block">{% if ai.on %}Uses your AI key (Settings → OCR) to work out formulas for questions that have no worked solution formula. Only the question and its options are sent.{% if not ai.ready %} <b style="color:#b91c1c">{{ ai.why }}</b>{% endif %}{% else %}Off: nothing uses tokens. Formulas come from the worked solutions and what you type.{% endif %}</small>
+    {% if ai.job and ai.job.status in ('queued', 'running') %}
+      <p style="margin:.4rem 0 0"><i class="fas fa-spinner fa-spin"></i> AI is working: {{ ai.job.message or 'starting…' }} (refresh to update)</p>
+    {% elif ai.on and ai.ready and ai.left %}
+      <form method="post" action="{{ url_for('mock_jamb.study_variants_ai') }}" style="margin-top:.4rem" class="qv-ai-run" data-confirm="Use AI on {{ ai.left }} question{{ '' if ai.left == 1 else 's' }}? Each one is an AI call (uses tokens).">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject_id" value="{{ subject.id }}">
+        <button class="btn btn-sm btn-primary" name="action" value="run"><i class="fas fa-magic"></i> Use AI on {{ ai.left }} question{{ '' if ai.left == 1 else 's' }} it skipped</button>
+      </form>
+      {% if ai.job and ai.job.status in ('done', 'failed') %}<small class="text-muted">Last run: {{ ai.job.message }}</small>{% endif %}
+    {% elif ai.job %}<small class="text-muted">Last run: {{ ai.job.message }}</small>{% endif %}
+  </div>
 </div>
 <div class="qv-bar">
   {% for k, label in (('', 'All'), ('check', 'Needs another look' ~ (' (%d)' % counts.check if counts.get('check') else '')), ('pending', 'Waiting'), ('ok', 'Approved'), ('off', 'Off')) %}
@@ -101,4 +119,7 @@
 {% else %}
 <div class="qv-card"><p>No calculation subjects with study questions yet.</p></div>
 {% endif %}
+<script nonce="{{ csp_nonce }}">
+document.querySelectorAll('form.qv-ai-run').forEach(function(f){f.addEventListener('submit',function(e){if(!confirm(f.dataset.confirm))e.preventDefault()})});
+</script>
 {% endblock %}

@@ -382,3 +382,13 @@ def _handle_bank_harvest(job, **_):
     utils.myschool_harvest.run_harvest_job): a slice of work, then the next."""
     from utils.myschool_harvest import run_harvest_job
     return run_harvest_job(job)
+
+
+@register('variants_ai')
+def _handle_variants_ai(job, subject_id=None, ids=None, **_):
+    """New numbers: ask the AI for the formula of questions the bulk run skipped."""
+    from utils import formula_ai
+    res = formula_ai.run_bulk(subject_id, ids or [], job=job)
+    job.message = ('AI: %d tried, %d can get new numbers (waiting for approval)' % (res['tried'], res['made'])
+                   + ('. Stopped: %s' % res['stopped'] if res['stopped'] else ''))
+    return res

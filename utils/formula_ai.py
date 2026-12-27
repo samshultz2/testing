@@ -143,3 +143,91 @@ def suggest(q, subject_name, ask=None):
     if tried:
         return None, 'no formula passed the checks (last reason: %s)' % tried[-1]
     return None, "this question doesn't look like one that can get new numbers (no single formula fits it)"
+
+
+# ---- the switch, and AI help in the bulk run -------------------------------------------
+SETTING = 'variants_formula_ai'          # '1' on (default), '0' off: saves tokens
+STOP_AFTER_ERRORS = 3                    # the key ran out / the service is down: stop, don't burn on
+
+
+def enabled():
+    from utils.study import setting
+    return str(setting(SETTING, '1') or '1') != '0'
+
+
+def set_enabled(on):
+    from models import db, SchoolSettings
+    SchoolSettings.set(SETTING, '1' if on else '0')
+    db.session.commit()
+
+
+def status():
+    """{'on': switch, 'ready': a key is set up, 'why': why it can't run}."""
+    from utils.answer_ai import config
+    ok, cfg = config()
+    return {'on': enabled(), 'ready': bool(ok), 'why': '' if ok else cfg}
+
+
+def candidates(subject_id, limit=2000):
+    """Questions the AI could try: no template yet, every option one number
+    (a calculation), no figure it can't see. Ids, oldest first."""
+    from models import db, MockJAMBQuestion as Q, QuestionTemplate
+    from utils import question_variants as qv
+    qv.ensure_table()
+    have = {r[0] for r in db.session.query(QuestionTemplate.question_id)
+            .filter(QuestionTemplate.subject_id == subject_id).all()}
+    rows = (db.session.query(Q.id, Q.option_a, Q.option_b, Q.option_c, Q.option_d, Q.image_url, Q.question_type)
+            .filter(Q.subject_id == subject_id, Q.mock_exam_id.is_(None)).order_by(Q.id).all())
+    out = []
+    for qid, a, b, c, d, img, qtype in rows:
+        if qid in have or (img or '').strip() or qtype == 'theory':
+            continue
+        opts = [o for o in (a, b, c, d) if (o or '').strip()]
+        if len(opts) == 4 and all(qv.option_read(o) for o in opts):
+            out.append(qid)
+            if len(out) >= limit:
+                break
+    return out
+
+
+def run_bulk(subject_id, ids, job=None, ask=None):
+    """Ask the AI for each question in turn; a suggestion that passes every
+    check is saved as source 'ai', waiting for a teacher's approval. Stops
+    early when the AI keeps failing to answer (no credit left, no network).
+    Returns {'tried', 'made', 'skipped', 'stopped'}."""
+    from models import db, MockJAMBQuestion as Q, Subject
+    from utils import question_variants as qv
+    subject = db.session.get(Subject, subject_id)
+    res = {'tried': 0, 'made': 0, 'skipped': 0, 'stopped': ''}
+    errors = 0
+    if job is not None:
+        job.total = len(ids)
+        db.session.commit()
+    for qid in ids:
+        if not enabled():
+            res['stopped'] = 'AI was switched off'
+            break
+        q = db.session.get(Q, qid)
+        if q is None:
+            continue
+        res['tried'] += 1
+        parts, why = suggest(q, subject.name if subject else '', ask=ask)
+        if parts:
+            errors = 0
+            tpl, _ = qv.build_from_parts(q, parts['formula'], parts['givens'], parts['find'])
+            if tpl:
+                qv.save(q, tpl, 'ai')
+                res['made'] += 1
+        else:
+            res['skipped'] += 1
+            if 'could not be reached' in why or 'No AI key' in why or 'not installed' in why:
+                errors += 1
+                if errors >= STOP_AFTER_ERRORS or 'could not be reached' not in why:
+                    res['stopped'] = why
+                    break
+        if job is not None:
+            job.progress = res['tried']
+            job.message = '%d of %d tried: %d can get new numbers' % (res['tried'], len(ids), res['made'])
+        db.session.commit()
+    db.session.commit()
+    return res

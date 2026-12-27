@@ -7523,7 +7523,12 @@ def study_variants_admin():
             out['sample_html'] = question_html(smp['text'])
             out['sample_opts'] = [(L, question_html(t)) for L, t in smp['options']]
         rows.append(out)
+    from utils import formula_ai
+    ai = formula_ai.status()
+    ai['left'] = len(formula_ai.candidates(sid)) if subject and ai['on'] else 0
+    ai['job'] = _variants_ai_job(sid) if subject else None
     return render_template('mock_jamb/study_variants_admin.html', subjects=subs, subject=subject, rows=rows, show=show,
+                           ai=ai,
                            counts=qv.counts(sid) if subject else {}, index_url=url_for('mock_jamb.index'),
                            page=page, pages=pages, per=per, total=total,
                            report=(request.args.get('report') or ''))
@@ -7546,6 +7551,66 @@ def study_variants_build():
     return redirect(url_for('mock_jamb.study_variants_admin', subject_id=sid))
 
 
+def _variants_ai_job(subject_id):
+    """The latest AI run for a subject (to show its progress), or None."""
+    try:
+        from models import BackgroundJob
+        from utils.jobs import _ensure_table
+        _ensure_table()
+        j = (BackgroundJob.query.filter(BackgroundJob.kind == 'variants_ai',
+                                        BackgroundJob.params.like('%%"subject_id": %d,%%' % subject_id))
+             .order_by(BackgroundJob.id.desc()).first())
+    except Exception:
+        db.session.rollback()
+        return None
+    if j is None:
+        return None
+    return {'status': j.status, 'progress': j.progress or 0, 'total': j.total or 0, 'message': j.message or ''}
+
+
+@mock_jamb_bp.route('/study/variants/ai', methods=['POST'])
+@login_required
+@csrf_protect
+def study_variants_ai():
+    """Switch AI help on or off; or run it on the questions the bulk run
+    skipped (in the background when the jobs worker runs, else a few now)."""
+    from utils import formula_ai, jobs
+    sid = request.form.get('subject_id', type=int)
+    subject = db.session.get(Subject, sid) if sid else None
+    if subject is None or subject not in _variant_subjects():
+        abort(404)
+    act = request.form.get('action')
+    if act in ('on', 'off'):
+        formula_ai.set_enabled(act == 'on')
+        flash('AI help switched %s.%s' % (act, '' if act == 'on' else
+              ' Nothing uses tokens now: formulas come from the worked solutions and what you type.'), 'success')
+    elif act == 'run':
+        st = formula_ai.status()
+        if not st['on']:
+            flash('AI help is switched off. Switch it on first.', 'error')
+        elif not st['ready']:
+            flash(st['why'], 'error')
+        else:
+            ids = formula_ai.candidates(subject.id)
+            if not ids:
+                flash('No questions left for the AI to try in %s.' % subject.name, 'success')
+            elif jobs.async_enabled():
+                jobs.enqueue('variants_ai', {'subject_id': subject.id, 'ids': ids})
+                flash('AI is working through %d question%s in the background. Refresh to see progress; '
+                      'what it makes waits for your approval.' % (len(ids), '' if len(ids) == 1 else 's'), 'success')
+            else:
+                res = formula_ai.run_bulk(subject.id, ids[:INLINE_AI])
+                flash('AI tried %d question%s: %d can now get new numbers (waiting for approval).%s%s' % (
+                    res['tried'], '' if res['tried'] == 1 else 's', res['made'],
+                    (' Stopped: %s.' % res['stopped']) if res['stopped'] else '',
+                    (' Tap again for the next %d.' % INLINE_AI) if len(ids) > INLINE_AI and not res['stopped'] else ''),
+                    'success' if not res['stopped'] else 'error')
+    return redirect(url_for('mock_jamb.study_variants_admin', subject_id=sid))
+
+
+INLINE_AI = 10       # without the jobs worker, questions per tap (each is one AI call)
+
+
 @mock_jamb_bp.route('/study/variants/approve', methods=['POST'])
 @login_required
 @csrf_protect
@@ -7566,6 +7631,11 @@ def study_variants_approve():
               'success')
     return redirect(url_for('mock_jamb.study_variants_admin', subject_id=sid, show=request.form.get('show') or '',
                             page=request.form.get('page', type=int) or 1))
+
+
+def _ai_on():
+    from utils import formula_ai
+    return formula_ai.enabled()
 
 
 def _printed(text):
@@ -7640,7 +7710,8 @@ def study_variant_edit(question_id):
                 return redirect(url_for('mock_jamb.study_variant_edit', question_id=q.id))
         if act == 'suggest':
             from utils import formula_ai
-            got, swhy = formula_ai.suggest(q, subject.name)
+            got, swhy = (formula_ai.suggest(q, subject.name) if formula_ai.enabled()
+                         else (None, 'AI help is switched off (New numbers page)'))
             if got:
                 suggested = got                  # shown as a Preview below: nothing saved
             else:
@@ -7685,6 +7756,7 @@ def study_variant_edit(question_id):
                            q_options=[[L, getattr(q, 'option_' + L.lower())] for L in 'ABCD' if getattr(q, 'option_' + L.lower(), None)],
                            samples=samples, q_html=question_html(q.question_text), preview=preview,
                            suggested=bool(suggested and preview and preview['ok']),
+                           ai_on=_ai_on(),
                            printed=_printed(q.question_text),
                            numbers=_nums(tpl),
                            formula_html=(question_html('\\(%s\\)' % tpl['formula_tex']) if tpl and tpl.get('formula_tex') else ''),
