@@ -572,6 +572,12 @@ def main(argv=None):
             log = (lambda *_: None) if args.quiet else print
             n = apply_fixes(fixes, write=args.apply, log=log)
             c = apply_codes(codes, write=args.apply, log=log)
+            if args.apply:
+                try:
+                    from utils import question_variants as qv
+                    qv.upgrade_saved(log=log)
+                except Exception as e:           # never stops the question fixes
+                    print('  new numbers: not brought up to date (%s)' % type(e).__name__)
         print('%s %s: %d question%s %s' % ('✓' if args.apply else '·', t.subdomain, n, '' if n == 1 else 's',
                                           'corrected' if args.apply else 'to correct')
               + (', %d given a syllabus code' % c if c else ''))

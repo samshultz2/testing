@@ -35,7 +35,8 @@ import math
 import random
 import re
 
-VERSION = 3          # 2: every value the formula uses is printed in the question (or a constant)
+VERSION = 4          # 4: numbers the formula doesn't use (with a unit) change too
+                     # 2: every value the formula uses is printed in the question (or a constant)
                      # 3: a letter is a constant only with the constant's value (h = 80 m changes)
 SAMPLE_SEEDS = (11, 23, 37, 41, 53, 67)
 NEED_SAMPLES = 4
@@ -412,6 +413,8 @@ def build(q, subject_name=None):
     bad = unprinted(syms, text)
     if bad:
         return None, bad
+    free = _free_numbers(text, toks, {a for a, _b, _sid in spans}, brackets)
+    spans += [(f.pop('start'), f.pop('end'), f['id']) for f in free]
     spans.sort()
     if any(spans[i][1] > spans[i + 1][0] for i in range(len(spans) - 1)):
         return None, 'numbers overlap'
@@ -457,6 +460,7 @@ def build(q, subject_name=None):
     taken = {a for a, _b, _sid in spans}
     tpl['fixed'] = [[t['value'], u] for t in toks if t['start'] not in taken
                     for u in [_unit_after(text, t['end'])] if u]
+    tpl['free'] = free
     tpl['slips'] = match_slips(tpl, q)         # the mistakes the question's own wrong options come from
     why = verify(tpl, q)
     return (tpl, '') if not why else (None, why)
@@ -582,7 +586,9 @@ def verify(tpl, q=None):
         if not any(s.get('var') for s in syms.values()):
             return 'no number to change'
         if q is not None:
-            orig = tpl['text'].format(**{k: sval(s, s['value']) or fmt_num(s['value'], s['dec']) for k, s in syms.items()})
+            back = {k: sval(s, s['value']) or fmt_num(s['value'], s['dec']) for k, s in syms.items()}
+            back.update({f['id']: f['raw'] for f in tpl.get('free') or []})
+            orig = tpl['text'].format(**back)
             if orig != (q.question_text or ''):
                 return "the template doesn't rebuild the question"
             opts = {L: option_number(v) for L, v in q.options if v}
@@ -662,6 +668,49 @@ def _unit_after(text, end):
     return '' if u.lower() in _NOT_UNITS else u
 
 
+FREE_FACTORS = (0.5, 0.6, 0.75, 0.8, 1.2, 1.25, 1.5, 1.6, 2)
+
+
+def _free_numbers(text, toks, taken, brackets):
+    """Numbers the question prints but the formula doesn't use, that still
+    change so students can't learn "it's always 100 m": each has a unit (a
+    count or a fraction without one may matter to the answer, so it stays),
+    isn't a stated constant ("[g = 10 m/s²]", "take g = 10") and isn't 0."""
+    out = []
+    for t in toks:
+        if t['start'] in taken or not t['value'] or any(a <= t['start'] < b for a, b in brackets):
+            continue
+        if re.search(r'[A-Za-z_}]\s*=\s*$', text[max(0, t['start'] - 12):t['start']]):
+            continue                             # "g = 10" written out: a stated value
+        u = _unit_after(text, t['end'])
+        if not u:
+            continue
+        out.append({'id': 'f%d' % len(out), 'value': t['value'], 'form': t['form'], 'unit': u,
+                    'raw': t['raw'], 'start': t['start'], 'end': t['end']})
+    return out
+
+
+def _free_values(rng, free):
+    """New values for the unused numbers: one factor per unit, so their
+    relations (512 g and 64 g: an eighth) hold; whole numbers stay whole."""
+    from utils import num_forms as nf
+    by_unit = {}
+    for f in free:
+        by_unit.setdefault(f['unit'], []).append(f)
+    out = {}
+    for _u, group in by_unit.items():
+        for _try in range(8):
+            k = rng.choice(FREE_FACTORS)
+            new = {f['id']: f['value'] * k for f in group}
+            if all(not float(f['value']).is_integer() or float(round(new[f['id']], 9)).is_integer() for f in group) \
+                    and all(nf.write(round(new[f['id']], 9), f['form']) for f in group):
+                out.update({i: round(v, 9) for i, v in new.items()})
+                break
+        else:
+            out.update({f['id']: f['value'] for f in group})
+    return out
+
+
 def sensible(syms, vals, fixed=()):
     """Common sense the arithmetic can't see: numbers keep their order
     (a car "speeding up from 10 to 30" never gets 30 to 10), a percentage
@@ -678,8 +727,10 @@ def sensible(syms, vals, fixed=()):
             if (o > 0) != (n > 0) or (o == 0) != (n == 0):
                 return False
         qu = sa.get('qunit')
-        for fv, fu in fixed if qu else ():
-            if fu == qu and fv != sa['value'] and (sa['value'] < fv) != (va < fv):
+        for fx in fixed if qu else ():
+            fv, fu = fx[0], fx[1]
+            nv = fx[2] if len(fx) > 2 else fv    # a number not in the formula, with its new value
+            if fu == qu and fv != sa['value'] and (sa['value'] < fv) != (va < nv):
                 return False                     # crossed a number that stays: 104 m fall from 100 m up
         k = _kind(sa)
         if k == 'pct' and va > 100:
@@ -873,7 +924,11 @@ def make(tpl, seed):
             vals = {k: (_pick(rng, s) if s.get('var') else s['value']) for k, s in syms.items()}
         if all(vals[k] == s['value'] for k, s in syms.items() if s.get('var')):
             continue
-        if not sensible(syms, vals, tpl.get('fixed', ())):
+        free = tpl.get('free') or []
+        fvals = _free_values(rng, free) if free else {}
+        fixed = [x for x in tpl.get('fixed', ()) if not any(x[0] == f['value'] and x[1] == f['unit'] for f in free)]
+        fixed += [[f['value'], f['unit'], fvals[f['id']]] for f in free]
+        if not sensible(syms, vals, fixed):
             continue
         ans = _answer(tpl['expr'], vals, deg, tpl.get('solve'))
         if ans is None or ans == 0 or (ans > 0) != (sign > 0):
@@ -927,6 +982,7 @@ def make(tpl, seed):
         options = [[letters[i], o['pre'] + texts[j] + o['suf']] for i, j in enumerate(order)]
         correct = letters[order.index(0)]
         written = {k: sval(syms[k], v) for k, v in vals.items()}
+        written.update({f['id']: nf.write(fvals[f['id']], f['form']) for f in free})
         if any(w is None for w in written.values()):
             continue
         text = tpl['text'].format(**written)
@@ -1063,6 +1119,50 @@ def recheck_saved():
         db.session.rollback()
         _RECHECKED.discard(key)
     return off
+
+
+def upgrade_saved(log=None):
+    """Run by scripts/fix_questions.py on deploy (not during a page load: it
+    rebuilds every template). Each saved template is built again with today's
+    rules the way it was made; the new one replaces it only when it uses the
+    same formula (so the right answer is worked out the same way), and keeps
+    its status. Returns how many changed."""
+    from models import db, QuestionTemplate
+    ensure_table()
+    done = 0
+    for r in QuestionTemplate.query.all():
+        try:
+            old = json.loads(r.data or '{}')
+        except ValueError:
+            continue
+        if old.get('v', 1) >= VERSION and 'free' in old:
+            continue
+        new = _rebuilt(r, old)
+        if new and new.get('expr') == old.get('expr'):
+            r.data = json.dumps(new)
+            done += 1
+        else:
+            old['v'] = VERSION
+            old.setdefault('free', [])
+            r.data = json.dumps(old)
+    db.session.commit()
+    if log:
+        log('New numbers: %d saved template%s brought up to date' % (done, '' if done == 1 else 's'))
+    return done
+
+
+def _rebuilt(row, tpl):
+    from models import db, MockJAMBQuestion as Q
+    q = db.session.get(Q, row.question_id)
+    if q is None:
+        return None
+    try:
+        if row.source == 'staff':
+            f = parts(tpl)
+            return build_from_parts(q, f['formula'], f['givens'], f['find'])[0]
+        return build(q)[0]
+    except Exception:
+        return None
 
 
 def _rebuild_pending(row, tpl):
@@ -1505,6 +1605,8 @@ def numbers(tpl):
         line = '%s = %s%s' % (s['tex'], sval(s, s['value']) or fmt_num(s['value'], s['dec']),
                               ('\\ ' + s['unit']) if s.get('unit') else '')
         out['changes' if s.get('var') else 'fixed'].append(line)
+    for f in (tpl or {}).get('free') or []:
+        out['changes'].append('%s\\ \\text{%s (not in the formula)}' % (f['raw'], f['unit']))
     return out
 
 

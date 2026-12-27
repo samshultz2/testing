@@ -767,8 +767,8 @@ def test_a_changing_number_stays_on_its_side_of_a_fixed_one():
         v = qv.make(tpl, seed)
         if not v:
             continue
-        m, _hundred, fall, _g = _nums(v['text'])
-        assert fall < 100, v['text']                                             # never "104 m" from 100 m up
+        m, start, fall, _g = _nums(v['text'])
+        assert fall < start, v['text']                                           # never "104 m" from 100 m up
         assert _marked(v) == m * 10 * fall
         seen += 1
     assert seen >= 10
@@ -813,3 +813,45 @@ def test_edit_page_work_it_out_button_shows_a_preview_and_saves_nothing(app, aut
     assert "Couldn&#39;t work out a formula: no key" in r or "Couldn't work out a formula: no key" in r
     with app.app_context():
         assert QuestionTemplate.query.filter_by(question_id=qid).first().data == before
+
+
+def test_numbers_not_in_the_formula_change_too_unless_constants():
+    tpl, why = qv.build_from_parts(_ke_q(), 'KE = mgh', 'm = 2 \\text{kg}\ng = 10 \\text{m/s}^{2}\nh = 80 \\text{m}', 'KE')
+    assert tpl, why
+    assert any('not in the formula' in x for x in qv.numbers(tpl)['changes'])
+    starts, seen = set(), 0
+    for seed in range(40):
+        v = qv.make(tpl, seed)
+        if not v:
+            continue
+        m, start, fall, g = _nums(v['text'])
+        assert g == 10 and fall < start and _marked(v) == m * 10 * fall           # [g = 10] stays: a constant
+        starts.add(start)
+        seen += 1
+    assert seen >= 10 and len(starts) >= 3 and starts != {100}                     # "always 100 m" no more
+    # a fraction without a unit that the formula doesn't use stays (changing it alone would break t = 3T)
+    q = FakeQ(text='The half-life of a radioactive substance is 15 hours. If at some instance, the sample has a mass of '
+                   '512 g, calculate the time it will take \\(\\frac{7}{8}\\) of the sample to decay', explanation='',
+              options=list(zip('ABCD', ['15 hours', '30 hours', '45 hours', '60 hours'])), key='C')
+    tpl, why = qv.build_from_parts(q, 't = 3T', 'T = 15\\ \\text{hours}', 't')
+    assert tpl, why
+    for v in filter(None, (qv.make(tpl, s) for s in range(20))):
+        assert '\\frac{7}{8}' in v['text'] and _marked(v) == 3 * _nums(v['text'])[0]
+
+
+def test_upgrade_saved_brings_templates_up_to_date_and_keeps_status(app, calc):
+    import json as _json
+    _c, _sids, _stid, qid = calc
+    with app.app_context():
+        row = QuestionTemplate.query.filter_by(question_id=qid).first()
+        old = _json.loads(row.data)
+        old['v'] = 1
+        old.pop('free', None)
+        status = row.status
+        row.data = _json.dumps(old)
+        db.session.commit()
+        qv.upgrade_saved()
+        row = QuestionTemplate.query.filter_by(question_id=qid).first()
+        new = _json.loads(row.data)
+        assert new['v'] == qv.VERSION and 'free' in new and new['expr'] == old['expr'] and row.status == status
+        assert qv.upgrade_saved() == 0                                           # a second run changes nothing
