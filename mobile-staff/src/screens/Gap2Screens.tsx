@@ -977,6 +977,8 @@ export function StudyVariantsScreen({ navigation, route }: any) {
     p.refresh();
   };
   const [copied, setCopied] = useState<number | 'all' | null>(null);
+  const [done, setDone] = useState<Record<number, string>>({});
+  useEffect(() => setDone({}), [d]);
   const copy = async (text: string, which: number | 'all') => {
     await Clipboard.setStringAsync(text);
     setCopied(which);
@@ -988,8 +990,10 @@ export function StudyVariantsScreen({ navigation, route }: any) {
     const r = await act(`${BASE}/${qid}`, { action });
     setBusy('');
     if (!r.ok) return notify('error', r.error);
-    notify('success', action === 'off' ? 'Switched off: this question keeps its own numbers.' : 'Approved.');
-    p.refresh();
+    notify('success', action === 'off' ? 'Switched off: this question keeps its own numbers.' : action === 'on' ? 'Switched on.' : 'Approved.');
+    // change just this card; the counts catch up on the next page load
+    setDone((m) => ({ ...m, [qid]: action === 'off' ? 'off' : 'ok' }));
+    setPicked((x) => x.filter((i) => i !== qid));
   };
   return (
     <PageView p={p} footer={() => d?.rows?.length && d.show === 'pending' ? (
@@ -999,7 +1003,8 @@ export function StudyVariantsScreen({ navigation, route }: any) {
       </SaveBar>
     ) : null}>{() => {
       const c = d.counts || {};
-      const rows = (d.rows || []).filter((r: any) => r.question && r.sample);
+      const rows = (d.rows || []).filter((r: any) => r.question && r.sample)
+        .map((r: any) => done[r.row.question_id] ? { ...r, row: { ...r.row, status: done[r.row.question_id] } } : r);
       const items = rows.map((r: any, i: number) => ({
         id: r.row.question_id, num: String(i + 1), html: r.sample.text,
         options: (r.sample.options || []).map(([L, t]: any) => ({ L, html: t, ok: L === r.sample.correct })),

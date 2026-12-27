@@ -7475,14 +7475,21 @@ def study_variants_admin():
     total = qv.subject_total(sid, show or None) if subject else 0
     pages = max(1, -(-total // per))
     page = min(max(request.args.get('page', 1, type=int) or 1, 1), pages)
-    rows = qv.subject_rows(sid, status=show or None, page=page, per=per) if subject else []
     from utils.mathtext import question_html
-    for r in rows:
-        if r['question'] is not None:
-            r['copy'] = qv.copy_text(r['question'], r['sample'], r['row'].status)
-        if r['sample']:
-            r['sample_html'] = question_html(r['sample']['text'])
-            r['sample_opts'] = [(L, question_html(t)) for L, t in r['sample']['options']]
+    rows = []
+    # only what the list shows, so the staff app downloads a few KB, not every
+    # question's worked solution and template
+    for r in (qv.subject_rows(sid, status=show or None, page=page, per=per) if subject else []):
+        q, smp, row = r['question'], r['sample'], r['row']
+        out = {'row': {'question_id': row.question_id, 'status': row.status, 'source': row.source},
+               'question': ({'id': q.id, 'exam_year': q.exam_year, 'question_text': q.question_text} if q is not None else None),
+               'sample': ({'text': smp['text'], 'options': smp['options'], 'correct': smp['correct']} if smp else None)}
+        if q is not None:
+            out['copy'] = qv.copy_text(q, smp, row.status)
+        if smp:
+            out['sample_html'] = question_html(smp['text'])
+            out['sample_opts'] = [(L, question_html(t)) for L, t in smp['options']]
+        rows.append(out)
     return render_template('mock_jamb/study_variants_admin.html', subjects=subs, subject=subject, rows=rows, show=show,
                            counts=qv.counts(sid) if subject else {}, index_url=url_for('mock_jamb.index'),
                            page=page, pages=pages, per=per, total=total,

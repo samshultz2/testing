@@ -1127,5 +1127,19 @@ def subject_rows(subject_id, limit=300, status=None, page=None, per=PER_PAGE):
         except ValueError:
             tpl = None
         out.append({'row': r, 'question': qs.get(r.question_id), 'tpl': tpl,
-                    'sample': make(tpl, SAMPLE_SEEDS[0]) if tpl else None})
+                    'sample': first_sample(r.data, tpl) if tpl else None})
     return out
+
+
+_SAMPLE = {}
+
+
+def first_sample(data, tpl):
+    """make(tpl, SAMPLE_SEEDS[0]), remembered per template text: the staff list
+    shows the same example every time, and a template whose answer has to be
+    solved for takes a while to work out."""
+    if data not in _SAMPLE:
+        if len(_SAMPLE) > 5000:
+            _SAMPLE.clear()
+        _SAMPLE[data] = make(tpl, SAMPLE_SEEDS[0])
+    return _SAMPLE[data]
