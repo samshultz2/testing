@@ -12,6 +12,8 @@ export type MathItem = {
   meta?: string; picked?: boolean;
   /** A coloured edge on the left (e.g. right/wrong), a badge top-right, a warning line. */
   edge?: string; badge?: { text: string; bg: string; fg: string }; note?: string;
+  /** Buttons along the bottom of the card; a tap calls onAction(id, key). primary: filled. */
+  actions?: { key: string; label: string; primary?: boolean }[];
 };
 
 /** Questions with their maths drawn by MathJax, exactly as the website shows
@@ -28,6 +30,7 @@ const DARK_CSS = `html,body{color:${C.ink};color-scheme:dark}
 .o.ok{color:${C.good}}.o.ok .l{background:#059669;color:#fff}
 .o.bad{color:${C.bad}}.o.bad .l{background:#dc2626;color:#fff}
 .k,.m{color:${C.muted}}.w{color:${C.warn}}
+.ab{background:transparent;color:${C.ink};border-color:${C.line}}.ab.p{background:#4f46e5;color:#fff;border-color:#4f46e5}
 td,th{border-color:#334155}a{color:#a5b4fc}`;
 
 function page(base: string) {
@@ -51,6 +54,9 @@ img.fit{width:100%;height:auto;max-height:none;cursor:zoom-in}
 .b{flex:none;align-self:flex-start;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800}
 .w{color:#b45309;font-size:12.5px;margin-top:4px}
 .m{color:#64748b;font-size:12.5px;margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ab{font:inherit;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;border:1.5px solid #e2e8f0;background:#fff;color:#1e293b;cursor:pointer}
+.ab.p{background:#4f46e5;border-color:#4f46e5;color:#fff}.ab:active{opacity:.7}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid #cbd5e1;padding:3px 8px}
 ${DARK ? DARK_CSS : ''}
@@ -76,9 +82,11 @@ window.renderList=function(items,select){var h='';items.forEach(function(q){
  if(q.image){h+='<img src="'+esc(q.image)+'" alt="Figure">'}
  q.options.forEach(function(o){h+='<div class="o'+(o.ok?' ok':o.bad?' bad':'')+'"><span class="l">'+esc(o.L)+'</span><div class="t">'+bu(o.html)+'</div>'+(o.mark?'<span class="k">'+esc(o.mark)+'</span>':'')+'</div>'});
  if(q.note){h+='<div class="w">'+esc(q.note)+'</div>'}
- if(q.meta){h+='<div class="m">'+esc(q.meta)+'</div>'}h+='</div>'});
+ if(q.meta){h+='<div class="m">'+esc(q.meta)+'</div>'}
+ if(q.actions&&q.actions.length){h+='<div class="acts">'+q.actions.map(function(a){return '<button type="button" class="ab'+(a.primary?' p':'')+'" data-act="'+esc(a.key)+'">'+esc(a.label)+'</button>'}).join('')+'</div>'}h+='</div>'});
  var r=document.getElementById('root');r.innerHTML=h;
  r.querySelectorAll('.q').forEach(function(el){el.addEventListener('click',function(){post({type:'tap',id:+el.getAttribute('data-id')})})});
+ r.querySelectorAll('[data-act]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();post({type:'act',id:+b.closest('.q').getAttribute('data-id'),key:b.getAttribute('data-act')})})});
  r.querySelectorAll('img').forEach(function(i){i.addEventListener('load',function(){if(i.naturalWidth>=80&&i.naturalHeight>=40)i.classList.add('fit');size()});
   i.addEventListener('click',function(e){if(i.classList.contains('fit')){e.stopPropagation();post({type:'zoom',src:i.src})}})});typeset();};
 window.addEventListener('resize',size);
@@ -90,7 +98,8 @@ window.addEventListener('resize',size);
 /** A figure path from the website as a full address. */
 export function figure(url?: string | null) { return url ? (url.startsWith('http') ? url : getBaseUrl() + url) : null; }
 
-export default function MathList({ items, select, onTap, flat }: { items: MathItem[]; select?: boolean; onTap?: (id: number) => void;
+export default function MathList({ items, select, onTap, onAction, flat }: { items: MathItem[]; select?: boolean; onTap?: (id: number) => void;
+  /** A tap on one of an item's actions. */ onAction?: (id: number, key: string) => void;
   /** No card of its own, on this background colour: for a question shown inside another card. */ flat?: string }) {
   const base = getBaseUrl();
   const html = useMemo(() => page(base), [base]);
@@ -99,6 +108,7 @@ export default function MathList({ items, select, onTap, flat }: { items: MathIt
   const wv = useRef<any>(null);
   const frame = useRef<any>(null);
   const tap = useRef(onTap); tap.current = onTap;
+  const actRef = useRef(onAction); actRef.current = onAction;
   const [zoom, setZoom] = useState<string | null>(null);
   const js = `document.body.classList.toggle('flat',${flat ? 'true' : 'false'});document.documentElement.style.background=document.body.style.background=${JSON.stringify(flat || '')};window.renderList(${JSON.stringify(items)},${select ? 'true' : 'false'});true;`;
   const push = () => {
@@ -112,6 +122,7 @@ export default function MathList({ items, select, onTap, flat }: { items: MathIt
     if (m.type === 'ready') { ready.current = true; push(); }
     else if (m.type === 'h' && m.h > 0) setH(Math.ceil(m.h));
     else if (m.type === 'tap') tap.current?.(m.id);
+    else if (m.type === 'act' && typeof m.key === 'string') actRef.current?.(m.id, m.key);
     else if (m.type === 'zoom' && typeof m.src === 'string' && /^(https?:|data:image\/)/.test(m.src)) setZoom(m.src);
   };
   useEffect(() => {

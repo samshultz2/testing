@@ -993,11 +993,9 @@ export function StudyVariantsScreen({ navigation, route }: any) {
   };
   return (
     <PageView p={p} footer={() => d?.rows?.length && d.show === 'pending' ? (
-      <SaveBar text={picked.length ? `${picked.length} ticked` : 'Tick the ones you checked'} sub={`${d.counts?.pending || 0} waiting in ${d.subject?.name || ''}`}>
-        <View style={{ flexDirection: 'row', gap: 6 }}>
-          <Button title="Approve all" kind="ghost" busy={busy === 'all'} onPress={() => approve(true)} style={{ minHeight: 44 }} />
-          <Button title="Approve ticked" icon="checkmark" busy={busy === 'ticked'} disabled={!picked.length} onPress={() => approve(false)} style={{ minHeight: 44 }} />
-        </View>
+      <SaveBar text={picked.length ? `${picked.length} ticked` : 'Tap a card to tick it'} sub={`${d.counts?.pending || 0} waiting in ${d.subject?.name || ''}`} onClose={() => setPicked([])}>
+        <Button title="Approve all" kind="ghost" busy={busy === 'all'} onPress={() => approve(true)} style={{ flex: 1, minHeight: 44 }} />
+        <Button title={picked.length ? `Approve ${picked.length}` : 'Approve ticked'} icon="checkmark" busy={busy === 'ticked'} disabled={!picked.length} onPress={() => approve(false)} style={{ flex: 1, minHeight: 44 }} />
       </SaveBar>
     ) : null}>{() => {
       const c = d.counts || {};
@@ -1007,8 +1005,22 @@ export function StudyVariantsScreen({ navigation, route }: any) {
         options: (r.sample.options || []).map(([L, t]: any) => ({ L, html: t, ok: L === r.sample.correct })),
         picked: picked.includes(r.row.question_id),
         badge: r.row.status === 'pending' ? { text: 'Waiting', bg: '#fef3c7', fg: '#92400e' } : r.row.status === 'off' ? { text: 'Off', bg: '#f1f5f9', fg: '#475569' } : { text: 'Approved', bg: '#dcfce7', fg: '#166534' },
-        meta: `Question #${r.row.question_id}${r.question.exam_year ? ` · ${r.question.exam_year}` : ''}${r.row.source === 'staff' ? ' · written by staff' : ''} · example with new numbers; green is the right answer`,
+        meta: `Question #${r.row.question_id}${r.question.exam_year ? ` · ${r.question.exam_year}` : ''}${r.row.source === 'staff' ? ' · written by staff' : ''} · green is the right answer`,
+        actions: [
+          ...(r.copy ? [{ key: 'copy', label: copied === r.row.question_id ? '✓ Copied' : 'Copy' }] : []),
+          { key: 'edit', label: 'Edit' },
+          ...(r.row.status === 'pending' ? [{ key: 'approve', label: busy === 'q' + r.row.question_id ? 'Approving…' : 'Approve', primary: true }] : []),
+          r.row.status === 'off' ? { key: 'on', label: 'Switch on' } : { key: 'off', label: 'Switch off' },
+        ],
       }));
+      const byId: Record<number, any> = Object.fromEntries(rows.map((r: any) => [r.row.question_id, r]));
+      const onAction = (id: number, key: string) => {
+        const r = byId[id];
+        if (!r || busy) return;
+        if (key === 'copy') copy(r.copy, id);
+        else if (key === 'edit') navigation.push('StudyVariantEdit', { url: `${BASE}/${id}` });
+        else turn(id, key as any);
+      };
       const tap = (id: number) => d.show === 'pending' ? setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id]) : undefined;
       return (
         <>
@@ -1031,25 +1043,17 @@ export function StudyVariantsScreen({ navigation, route }: any) {
             </View>
           ) : null}
           {canDrawMaths() ? (
-            rows.length ? <MathList items={items} select={d.show === 'pending'} onTap={tap} /> : null
+            rows.length ? <MathList items={items} select={d.show === 'pending'} onTap={tap} onAction={onAction} /> : null
           ) : items.map((it: any) => (
             <Pressable key={it.id} onPress={() => tap(it.id)} style={[s.card, it.picked && { borderColor: C.brand, borderWidth: 2 }]}>
               <Text style={{ color: C.ink, lineHeight: 20 }}>{it.num}. {it.html}</Text>
               {it.options.map((o: any) => <Text key={o.L} style={{ color: o.ok ? C.good : C.slate, fontWeight: o.ok ? '700' : '400', marginTop: 3 }}>{o.L}. {o.html}</Text>)}
               <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>{it.badge.text} · {it.meta}</Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+                {it.actions.map((a: any) => <Button key={a.key} title={a.label} kind={a.primary ? 'soft' : 'ghost'} onPress={() => onAction(it.id, a.key)} style={{ minHeight: 34 }} />)}
+              </View>
             </Pressable>
           ))}
-          {rows.map((r: any) => r.row.status !== 'off' || d.show === 'off' ? (
-            <View key={r.row.question_id} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 6, flexWrap: 'wrap' }}>
-              <Text style={{ flex: 1, color: C.muted, fontSize: 12.5 }}>#{r.row.question_id}</Text>
-              {r.copy ? <Button title={copied === r.row.question_id ? 'Copied' : 'Copy'} icon={copied === r.row.question_id ? 'checkmark' : 'copy-outline'} kind="ghost" onPress={() => copy(r.copy, r.row.question_id)} style={{ minHeight: 34 }} /> : null}
-              <Button title="Edit" icon="create-outline" kind="ghost" onPress={() => navigation.push('StudyVariantEdit', { url: `${BASE}/${r.row.question_id}` })} style={{ minHeight: 34 }} />
-              {r.row.status === 'pending' ? <Button title="Approve" kind="soft" busy={busy === 'q' + r.row.question_id} onPress={() => turn(r.row.question_id, 'approve')} style={{ minHeight: 34 }} /> : null}
-              {r.row.status !== 'off'
-                ? <Button title="Switch off" kind="ghost" busy={busy === 'q' + r.row.question_id} onPress={() => turn(r.row.question_id, 'off')} style={{ minHeight: 34 }} />
-                : <Button title="Switch on" kind="soft" busy={busy === 'q' + r.row.question_id} onPress={() => turn(r.row.question_id, 'on')} style={{ minHeight: 34 }} />}
-            </View>
-          ) : null)}
           {d.pages > 1 ? (
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginVertical: 10 }}>
               <Button title="Previous" kind="ghost" disabled={d.page <= 1} onPress={() => p.go({ page: d.page - 1 })} />
