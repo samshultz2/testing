@@ -5,6 +5,11 @@ Evidence, per subject:
   * study area practice: accuracy week by week (repeats of the same
     question count less, like the topic tables, utils/study_fresh.py), the
     last 4 weeks against the 4 before, and the weekly trend;
+    when there is no earlier month to compare (a new student), the newer
+    half of their recent answers against the older half;
+  * effort in the study area and the app: questions and days practised,
+    minutes, flashcards mastered and due;
+  * practice papers sat in the app or portal: the subject's score per paper;
   * school mocks (Mock JAMB sittings): the subject's score per sitting;
   * school CBT tests: the score per test;
   * term results: the total per term.
@@ -81,11 +86,76 @@ def _study(student, now, names):
         n_before = sum(p.n for p in before if p)
         a_recent = acc(recent) if n_recent >= MIN_WEEK else None
         a_before = acc(before) if n_before >= MIN_WEEK else None
+        change = (a_recent - a_before) if a_recent is not None and a_before is not None else None
+        # new to practice (nothing a month back): the newer half of the
+        # answers in the window against the older half
+        win = [(qid, ok, secs, aid) for qid, ok, secs, aid, at in items if at and at >= start]
+        if change is None and len(win) >= 2 * MIN_WEEK:
+            half = len(win) // 2
+            th = sf.tally([(('h', 0 if i < half else 1), qid, ok, secs, aid) for i, (qid, ok, secs, aid) in enumerate(win)], variants)
+            o, n_ = th.get(('h', 0)), th.get(('h', 1))
+            if o and n_ and o.w and n_.w:
+                change = round(100 * n_.wr / n_.w) - round(100 * o.wr / o.w)
+        all_acc = None
+        if win:
+            ta = sf.tally([(('a', 0), qid, ok, secs, aid) for qid, ok, secs, aid in win], variants).get(('a', 0))
+            all_acc = round(100 * ta.wr / ta.w) if ta and ta.w and ta.n >= MIN_WEEK else None
+        d30 = now - timedelta(days=30)
+        last30 = [(at, secs) for _q, _ok, secs, _a, at in items if at and at >= d30]
         last = max((at for *_x, at in items if at), default=None)
         out[sid] = {'name': names.get(sid, 'Subject'), 'weekly': weekly, 'counts': counts,
                     'recent': a_recent, 'before': a_before, 'n_recent': n_recent, 'n_total': len(items),
-                    'change': (a_recent - a_before) if a_recent is not None and a_before is not None else None,
+                    'all': all_acc, 'change': change,
+                    'n30': len(last30), 'days30': len({at.date() for at, _s in last30}),
+                    'n7': sum(1 for at, _s in last30 if at >= now - timedelta(days=7)),
+                    'minutes30': round(sum(min(s or 0, 300) for _a, s in last30) / 60),
                     'slope': _slope(list(enumerate(weekly))), 'last': last}
+    return out
+
+
+def _papers(student, names):
+    """{subject name: [(label, percent)]} oldest first, from practice papers
+    the student sat on their own (study area, website or app)."""
+    import json
+    from models import db, StudyPaper
+    out = {}
+    try:
+        rows = (StudyPaper.query.filter(StudyPaper.student_id == student.id, StudyPaper.status == 'Submitted')
+                .order_by(StudyPaper.submitted_at).all())
+    except Exception:
+        db.session.rollback()
+        return out
+    for p in rows:
+        try:
+            parts = json.loads(p.scores or '[]')
+        except ValueError:
+            continue
+        for x in parts if isinstance(parts, list) else []:
+            name = x.get('name') or names.get(x.get('subject_id'))
+            tot, cor = x.get('total') or 0, x.get('correct')
+            pct = _pct(cor or 0, tot) if tot and cor is not None else x.get('score')
+            if name and pct is not None:
+                out.setdefault(name, []).append((p.submitted_at.strftime('%d %b') if p.submitted_at else 'Paper', int(pct)))
+    return out
+
+
+def _cards(student):
+    """{subject_id: {total, mastered, due}} flashcards."""
+    from models import db, StudyCard
+    from datetime import date
+    out = {}
+    try:
+        rows = (db.session.query(StudyCard.subject_id, StudyCard.box, StudyCard.due)
+                .filter(StudyCard.student_id == student.id).all())
+    except Exception:
+        db.session.rollback()
+        return out
+    today = date.today()
+    for sid, box, due in rows:
+        c = out.setdefault(sid, {'total': 0, 'mastered': 0, 'due': 0})
+        c['total'] += 1
+        c['mastered'] += 1 if (box or 0) >= 5 else 0
+        c['due'] += 1 if due and due <= today else 0
     return out
 
 
@@ -162,31 +232,40 @@ def performance(student, now=None, weak_topics=True):
     names = {s.id: s.name for s in Subject.query.all()}
     ids = {v: k for k, v in names.items()}
     study = _study(student, now, names)
-    mocks, cbt, terms = _mocks(student), _cbt(student), _terms(student)
+    mocks, cbt, terms, papers = _mocks(student), _cbt(student), _terms(student), _papers(student, names)
+    cards = _cards(student)
     subjects = {}
     for sid, st in study.items():
         subjects[st['name']] = {'id': sid, 'name': st['name'], 'study': st}
-    for src, data in (('mocks', mocks), ('cbt', cbt), ('terms', terms)):
+    for sid, c in cards.items():
+        if sid in names:
+            subjects.setdefault(names[sid], {'id': sid, 'name': names[sid]})['cards'] = c
+    for src, data in (('papers', papers), ('mocks', mocks), ('cbt', cbt), ('terms', terms)):
         for name, pts in data.items():
             subjects.setdefault(name, {'id': ids.get(name), 'name': name})[src] = pts
     rows = []
     for s in subjects.values():
         st = s.get('study')
         changes = []                                # (points, what)
+        weights = []
         if st and st['change'] is not None:
             changes.append((st['change'], 'practice'))
-        for src, what in (('mocks', 'mocks'), ('cbt', 'tests'), ('terms', 'term results')):
+            weights.append(2)                       # everyday practice: the most evidence
+        for src, what in (('papers', 'practice papers'), ('mocks', 'mocks'), ('cbt', 'tests'), ('terms', 'term results')):
             ch = _series_change(s.get(src) or [])
             if ch is not None:
                 changes.append((ch, what))
-        # the level: recent practice, else the latest mock / test
-        level = st['recent'] if st and st['recent'] is not None else None
+                weights.append(1)
+        # the level: recent practice, else all practice in the last 8 weeks,
+        # else the latest practice paper / mock / test
+        level = st['recent'] if st and st['recent'] is not None else (st['all'] if st else None)
         if level is None:
-            for src in ('mocks', 'cbt'):
+            for src in ('papers', 'mocks', 'cbt'):
                 if s.get(src):
                     level = s[src][-1][1]
                     break
-        change = round(sum(c for c, _w in changes) / len(changes)) if changes else None
+        change = (round(sum(c * w for (c, _w), w in zip(changes, weights)) / sum(weights))
+                  if changes else None)
         s.update(level=level, change=change, direction=_direction(change), changes=changes,
                  stale=bool(st and st['last'] and (now - st['last']).days >= STALE_DAYS),
                  last=st['last'] if st else None, weak=[], memorised=False)
@@ -231,6 +310,10 @@ def needs_work(rows):
     for s in rows:
         if s['stale']:
             out.append(('stale', '%s not practised since %s.' % (s['name'], s['last'].strftime('%d %b'))))
+    for s in rows:
+        c = s.get('cards') or {}
+        if c.get('due', 0) >= 10:
+            out.append(('stale', '%s: %d flashcards due for review.' % (s['name'], c['due'])))
     for s in rows:
         if s['memorised']:
             out.append(('memorised', '%s: may be remembering answers rather than the method.' % s['name']))

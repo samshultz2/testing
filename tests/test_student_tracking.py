@@ -137,3 +137,50 @@ def test_in_a_test_now_and_idle(app, kid, auth_client):
         db.session.commit()
     page = auth_client.get('/cbt/activity?show=tests').get_data(as_text=True)
     assert 'Okafor Ngozi' in page and 'CBT test: Chemistry' in page and 'idle' in page
+
+
+def test_new_student_direction_from_app_practice_papers_and_cards(app, kid, auth_client):
+    """Practising only in the last two weeks (no month to compare): going
+    up or down comes from practice itself, not mocks; practice papers,
+    effort and flashcards show too."""
+    import json
+    from datetime import date
+    from models import StudyPaper, StudyCard, Subject
+    from utils.student_performance import performance
+    c, sid, stid = kid
+    now = local_now()
+    try:
+        with app.app_context():
+            qids = [q.id for q in MockJAMBQuestion.query.filter_by(subject_id=sid).all()]
+            n = 0
+            for days_ago, right in ((12, 3), (10, 3), (3, 8), (1, 9)):     # older half weak, newer half strong
+                for i in range(10):
+                    n += 1
+                    db.session.add(StudyAnswer(student_id=stid, subject_id=sid, question_id=qids[n % len(qids)],
+                                               selected='A', is_correct=i < right, seconds=40, mode='offline',
+                                               created_at=now - timedelta(days=days_ago, minutes=i)))
+            name = db.session.get(Subject, sid).name
+            for days_ago, cor in ((9, 20), (2, 32)):
+                db.session.add(StudyPaper(student_id=stid, subject_ids=str(sid), status='Submitted',
+                                          submitted_at=now - timedelta(days=days_ago),
+                                          scores=json.dumps([{'subject_id': sid, 'name': name, 'correct': cor, 'total': 40}])))
+            for i in range(12):
+                db.session.add(StudyCard(student_id=stid, subject_id=sid, kind='fact', front='f%d' % i, back='b',
+                                         box=5 if i < 2 else 1, due=date.today() - timedelta(days=1)))
+            db.session.commit()
+            p = performance(db.session.get(Student, stid), now=now)
+            s = [x for x in p['subjects'] if x['id'] == sid][0]
+            assert ('practice' in [w for _c, w in s['changes']]) and s['direction'] == 'improving'
+            assert s['papers'] == [(s['papers'][0][0], 50), (s['papers'][1][0], 80)]
+            assert s['study']['n30'] == 40 and s['study']['days30'] == 4 and s['study']['n7'] == 20
+            assert s['study']['minutes30'] == round(40 * 40 / 60)
+            assert s['cards'] == {'total': 12, 'mastered': 2, 'due': 12}
+            assert any('12 flashcards due' in t for _k, t in p['needs_work'])
+        d = auth_client.get('/cbt/activity/%d' % stid).get_data(as_text=True)
+        assert 'Practice: 40 questions on 4 days' in d and 'practice papers: 50%, 80%' in d and 'flashcards 12 (2 mastered, 12 due)' in d
+    finally:
+        with app.app_context():
+            StudyAnswer.query.filter_by(student_id=stid).delete()
+            StudyPaper.query.filter_by(student_id=stid).delete()
+            StudyCard.query.filter_by(student_id=stid).delete()
+            db.session.commit()

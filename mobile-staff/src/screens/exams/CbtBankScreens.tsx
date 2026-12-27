@@ -556,6 +556,7 @@ function ActPerformance({ perf }: { perf: any }) {
         const dr = DIR[x.direction] || DIR.new;
         const bits = [
           ...(x.changes || []).map(([c, w]: any) => `${w} ${c > 0 ? '+' : ''}${c}`),
+          x.papers?.length ? 'practice papers: ' + x.papers.slice(-4).map((m: any) => m[1] + '%').join(', ') : '',
           x.mocks?.length ? 'mocks: ' + x.mocks.slice(-4).map((m: any) => m[1] + '%').join(', ') : '',
           x.terms?.length ? 'terms: ' + x.terms.slice(-3).map((m: any) => m[1]).join(', ') : '',
         ].filter(Boolean).join(' · ');
@@ -573,12 +574,16 @@ function ActPerformance({ perf }: { perf: any }) {
                 ))}
               </View>
             ) : null}
-            {bits ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>{bits}</Text> : null}
+            {x.study || x.cards ? <Text style={{ color: C.slate, fontSize: 12, marginTop: 4 }}>{[
+              x.study ? (x.study.n30 ? `Practice: ${x.study.n30} question${x.study.n30 === 1 ? '' : 's'} on ${x.study.days30} day${x.study.days30 === 1 ? '' : 's'} in 30 days (${x.study.n7} this week)${x.study.minutes30 ? `, ${x.study.minutes30} min` : ''}` : 'No practice in 30 days') : '',
+              x.cards ? `flashcards ${x.cards.total} (${x.cards.mastered} mastered${x.cards.due ? `, ${x.cards.due} due` : ''})` : '',
+            ].filter(Boolean).join(' · ')}</Text> : null}
+            {bits ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 2 }}>{bits}</Text> : null}
             {x.weak?.length ? <Text style={{ color: C.slate, fontSize: 12, marginTop: 2 }}>Weakest: {x.weak.map((t: any) => `${t.topic} (${t.accuracy}%)`).join(', ')}</Text> : null}
           </View>
         );
       })}
-      <Text style={{ color: C.faint, fontSize: 11.5, marginTop: 6 }}>Level: practice in the last 4 weeks, else the latest mock or test. Bars: practice accuracy each of the last 8 weeks.</Text>
+      <Text style={{ color: C.faint, fontSize: 11.5, marginTop: 6 }}>Level: practice on the app and website in the last 4 weeks, else all practice in 8 weeks, else the latest practice paper, mock or test. Going up or down: practice counts double, then practice papers, mocks, tests and term results. Bars: practice accuracy each of the last 8 weeks.</Text>
     </View>
   );
 }
@@ -682,7 +687,7 @@ export function CbtStudentActivityScreen({ route }: any) {
         <Seg value={d.days} onChange={(v) => p.go({ days: v })} options={[{ value: 7, label: '7 days' }, { value: 30, label: '30 days' }, { value: 90, label: '90 days' }]} />
         {banner}
         <Tiles hero items={[{ label: 'Days active', value: d.days_active }, { label: 'Sign-ins', value: d.n_logins }, { label: 'Practice answers', value: d.n_answers }]} />
-        <Tiles items={[{ label: 'Minutes today', value: d.spent?.today ?? 0 }, { label: 'Daily average', value: `${d.spent?.average ?? 0} min` }, { label: 'Wrong passwords', value: d.failed ?? 0 }]} />
+        <Tiles items={[{ label: 'Minutes today', value: d.spent?.today ?? 0 }, { label: 'Per day used', value: `${d.spent?.average ?? 0} min` }, { label: 'Wrong passwords', value: d.failed ?? 0 }]} />
         <ActPerformance perf={d.perf} />
         <ActUsage d={d} onSignOut={signOut} busy={busy} />
         <Text style={{ color: C.ink, fontWeight: '800', fontSize: 15, marginTop: 6, marginBottom: 2 }}>What they did</Text>

@@ -80,7 +80,7 @@
     <div class="rs-tile"><span class="l">Logins</span><span class="v">{{ n_logins }}</span><span class="s">last {{ days }} days</span></div>
     <div class="rs-tile"><span class="l">Days active</span><span class="v">{{ days_active }}</span><span class="s">last {{ days }} days</span></div>
     <div class="rs-tile"><span class="l">Questions practised</span><span class="v">{{ n_answers }}</span><span class="s">last {{ days }} days</span></div>
-    <div class="rs-tile"><span class="l">Time on the portal</span><span class="v">{{ spent.today }} min</span><span class="s">today · about {{ spent.average }} min a day</span></div>
+    <div class="rs-tile"><span class="l">Time on the portal</span><span class="v">{{ spent.today }} min</span><span class="s">today · about {{ spent.average }} min on days they use it</span></div>
     <div class="rs-tile"><span class="l">Wrong passwords</span><span class="v">{{ failed }}</span><span class="s">last {{ days }} days</span></div>
   </div>
 
@@ -92,14 +92,15 @@
       {% for s in perf.subjects %}
       <div class="as-sub">
         <span><b>{{ s.name }}</b>
-          <small>{% for c, w in s.changes %}{{ w }} {{ '%+d' % c }}{{ ' · ' if not loop.last }}{% endfor %}{% if s.mocks %}{{ ' · ' if s.changes }}mocks: {% for l, v in s.mocks[-4:] %}{{ v }}%{{ ', ' if not loop.last }}{% endfor %}{% endif %}{% if s.terms %} · terms: {% for l, v in s.terms[-3:] %}{{ v }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</small>
+          {% set st_ = s.study %}{% if st_ and st_.n30 or s.cards %}<small>{% if st_ and st_.n30 %}Practice: {{ st_.n30 }} question{{ 's' if st_.n30 != 1 }} on {{ st_.days30 }} day{{ 's' if st_.days30 != 1 }} in 30 days ({{ st_.n7 }} this week){% if st_.minutes30 %}, {{ st_.minutes30 }} min{% endif %}{% elif st_ %}No practice in 30 days{% endif %}{% if s.cards %}{{ ' · ' if st_ }}flashcards {{ s.cards.total }} ({{ s.cards.mastered }} mastered{% if s.cards.due %}, {{ s.cards.due }} due{% endif %}){% endif %}</small>{% endif %}
+          <small>{% for c, w in s.changes %}{{ w }} {{ '%+d' % c }}{{ ' · ' if not loop.last }}{% endfor %}{% if s.papers %}{{ ' · ' if s.changes }}practice papers: {% for l, v in s.papers[-4:] %}{{ v }}%{{ ', ' if not loop.last }}{% endfor %}{% endif %}{% if s.mocks %}{{ ' · ' if s.changes or s.papers }}mocks: {% for l, v in s.mocks[-4:] %}{{ v }}%{{ ', ' if not loop.last }}{% endfor %}{% endif %}{% if s.terms %} · terms: {% for l, v in s.terms[-3:] %}{{ v }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</small>
           {% if s.weak %}<small>Weakest: {% for t in s.weak %}{{ t.topic }} ({{ t.accuracy }}%){{ ', ' if not loop.last }}{% endfor %}</small>{% endif %}</span>
         <span class="as-lvl">{{ '%d%%' % s.level if s.level is not none else '—' }}</span>
         <span class="as-spark" role="img" aria-label="Practice accuracy each week, last 8 weeks">{% if s.study %}{% for v in s.study.weekly %}<i class="{{ 'none' if v is none }}" style="height:{{ v if v is not none else 3 }}%" title="{{ (v ~ '%') if v is not none else 'too few questions' }}"></i>{% endfor %}{% endif %}</span>
         <span class="as-dir {{ s.direction }}">{{ {'improving': 'Going up', 'declining': 'Going down', 'steady': 'Steady', 'new': 'Not enough yet'}[s.direction] }}</span>
       </div>
       {% endfor %}
-      <small class="muted">Level: study practice in the last 4 weeks (questions repeated many times count less), else the latest mock or test. Bars: practice accuracy each of the last 8 weeks.</small>
+      <small class="muted">Level: practice on the website and app in the last 4 weeks (questions repeated many times count less), else all practice in 8 weeks, else the latest practice paper, mock or test. Going up or down: practice (counts double), practice papers, mocks, tests and term results. Bars: practice accuracy each of the last 8 weeks.</small>
     </section>
     {% if perf.needs_work %}
     <section class="as-card"><h2>What needs work</h2>

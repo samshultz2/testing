@@ -297,7 +297,7 @@ def time_spent(student_id, days=30, now=None):
     return {'days': [{'day': d, 'minutes': round(v), 'pct': round(100 * v / peak) if peak else 0}
                      for d, v in sorted(per_day.items())],
             'today': round(per_day.get(now.date(), 0)), 'total': round(total),
-            'average': round(total / days) if days else 0,
+            'average': round(total / len([v for v in per_day.values() if v >= 1])) if any(v >= 1 for v in per_day.values()) else 0,   # per day they used it
             'areas': sorted(((k, round(v)) for k, v in areas.items()), key=lambda kv: -kv[1]),
             'top': [(k, round(v)) for k, v in top],
             'app': round(sources.get('app', 0)), 'web': round(sources.get('web', 0))}
