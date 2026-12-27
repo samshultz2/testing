@@ -605,3 +605,25 @@ def test_staff_app_gets_the_reason_and_what_was_seen(app, calc):
         assert 'shown' in d
     finally:
         next(gen, None)
+
+
+def test_units_with_powers_are_read_and_edits_rebuild_on_the_page(app, auth_client, calc):
+    assert qv.option_number('10ms^{-1}') == (10.0, 0, '', 'ms^{-1}')
+    assert qv.option_number('\\(4\\ \\text{m s}^{-2}\\)')[0] == 4.0
+    assert qv.option_number('2^{3}') is None
+    c, sids, stid, qid = calc
+    url = '/mock-jamb/study/variants/%d' % qid
+    first = auth_client.get(url).get_data(as_text=True)
+    assert 'was edited since' not in first                                    # nothing changed: approved stays approved
+    with app.app_context():
+        assert QuestionTemplate.query.filter_by(question_id=qid).first().status == 'ok'
+        q = db.session.get(MockJAMBQuestion, qid)
+        q.option_a, q.option_b, q.option_c, q.option_d = ['%d ms^{-2}' % n for n in (2, 4, 6, 8)]
+        db.session.commit()                                                   # edited elsewhere, follow_edit not run
+    page = auth_client.get(url).get_data(as_text=True)
+    assert 'was edited since' in page and 'wait for approval' in page
+    assert 'ms^{-2}' in page and 'ms^{-1}' not in page
+    with app.app_context():
+        assert QuestionTemplate.query.filter_by(question_id=qid).first().status == 'pending'
+    again = auth_client.get(url).get_data(as_text=True)
+    assert 'was edited since' not in again                                    # said once

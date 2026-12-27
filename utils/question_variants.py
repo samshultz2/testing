@@ -282,10 +282,13 @@ def option_number(text):
         return None
     nums = list(_NUM.finditer(t))
     if len(nums) != 1:
-        nums = [m for m in nums if not re.match(r'\^', t[max(0, m.start() - 2):m.start()].strip()[-1:] or ' ')]
+        # a power in the unit is not the number: m s^-1, ms^{-1}, m^{2}, s^{ -2 }
+        nums = [m for m in nums if not re.search(r'\^\s*\{?\s*$', t[:m.start()])]
         if len(nums) != 1:
             return None
     m = nums[0]
+    if re.match(r'\s*\^', t[m.end():]):
+        return None                              # 2^{3}: a power, not a number and a unit
     raw = m.group(0).replace(',', '')
     dec = len(raw.split('.')[1]) if '.' in raw else 0
     return float(raw), dec, t[:m.start()], t[m.end():]
@@ -1039,9 +1042,12 @@ def follow_edit(q, subject_name=None):
         row.updated_at = local_now()
         db.session.commit()
         return 'New numbers are switched off for it (%s); open it on the New numbers page to fix the formula.' % why
-    data = json.dumps(new)
-    if data == row.data:
+    keep = ('check_why', 'watch_from', 'v')      # bookkeeping, not the template itself
+    new = json.loads(json.dumps(new))           # tuples read back as lists, as saved
+    both = (set(new) & set(old)) - set(keep)    # fields an older version didn't save don't count
+    if {k: new[k] for k in both} == {k: old[k] for k in both}:
         return ''                                # nothing the template uses changed
+    data = json.dumps(new)
     row.data = data
     row.status = 'pending'
     row.updated_at = local_now()

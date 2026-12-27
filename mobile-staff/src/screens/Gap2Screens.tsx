@@ -1132,6 +1132,7 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
         <>
           <Head title={`Question #${q.id || ''}`} sub={[d.subject?.name, status === 'check' ? 'Needs another look' : status === 'pending' ? 'Waiting for approval' : status === 'off' ? 'New numbers off' : status ? 'Approved' : 'No template yet'].filter(Boolean).join(' · ')} />
           {banner}
+          {d.edit_note ? <Banner tone={/switched off/.test(d.edit_note) ? 'error' : 'info'} text={`The question was edited since its new numbers were made. ${d.edit_note}`} /> : null}
           {d.check_why ? <Banner tone="error" text={`Taken out of use: ${d.check_why} Students get the question with its own numbers until you check the examples and approve again, or fix the formula.`} /> : null}
           <ExampleList items={bank} />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>

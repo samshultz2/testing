@@ -42,6 +42,7 @@
 <div class="qv-card">
   <h3>{{ subject.name }} · question {{ q.id }}
     <span class="qv-badge qv-{{ row.status if row else 'none' }}">{{ {'pending': 'Waiting for approval', 'ok': 'Approved', 'off': 'New numbers off', 'check': 'Needs another look'}.get(row.status, '') if row else 'No template yet' }}</span></h3>
+  {% if edit_note %}<p class="{{ 'qv-bad' if 'switched off' in edit_note else '' }}" style="margin:.2rem 0 .6rem;font-weight:600"><i class="fas fa-rotate" aria-hidden="true"></i> The question was edited since its new numbers were made. {{ edit_note }}</p>{% endif %}
   {% if check_why %}<p class="qv-bad" style="margin:.2rem 0 .6rem"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> <b>Taken out of use:</b> {{ check_why }} Students get the question with its own numbers until you look at the examples below and approve again (or fix the formula).</p>{% endif %}
   <div>{{ q_html }}</div>
   <ul class="qv-opts">{% for L, t in q.options %}{% if t %}<li class="{{ 'ok' if L == (q.correct_option or '')|upper }}">{{ L }}. {{ t }}</li>{% endif %}{% endfor %}</ul>

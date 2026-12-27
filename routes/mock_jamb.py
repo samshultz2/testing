@@ -7584,6 +7584,18 @@ def study_variant_edit(question_id):
         abort(404)
     qv.ensure_table()
     row = QuestionTemplate.query.filter_by(question_id=q.id).first()
+    edit_note, fits = '', True
+    if request.method == 'GET' and row is not None:
+        # the question may have been edited since its new numbers were made
+        # (in the bank, the staff app or an import): rebuild them, or say why not,
+        # rather than show examples of the old wording
+        try:
+            edit_note = qv.follow_edit(q, subject.name)
+        except Exception:
+            db.session.rollback()
+        if edit_note:
+            fits = not edit_note.startswith('New numbers are switched off')
+            row = QuestionTemplate.query.filter_by(question_id=q.id).first()
     tpl = _json.loads(row.data) if row and row.data else None
     form = qv.parts(tpl)
     why = ''
@@ -7643,12 +7655,12 @@ def study_variant_edit(question_id):
             v['explain_html'] = question_html(v['explain'])
             v.pop('values', None)
         return vs
-    samples = _show([v for v in (qv.make(tpl, s) for s in qv.SAMPLE_SEEDS[:3]) if v] if tpl else [])
+    samples = _show([v for v in (qv.make(tpl, s) for s in qv.SAMPLE_SEEDS[:3]) if v] if tpl and fits else [])
     if preview:
         _show(preview['samples'])
         preview['numbers'] = _nums(ptpl) if preview['ok'] else {'changes': [], 'fixed': []}
     return render_template('mock_jamb/study_variant_edit.html', q=q, subject=subject, row=row, tpl=tpl, form=form,
-                           check_why=qv.check_why(row),
+                           check_why=qv.check_why(row), edit_note=edit_note,
                            copy=qv.copy_text(q, samples[0] if samples else None, row.status if row else None),
                            q_options=[[L, getattr(q, 'option_' + L.lower())] for L in 'ABCD' if getattr(q, 'option_' + L.lower(), None)],
                            samples=samples, q_html=question_html(q.question_text), preview=preview,
