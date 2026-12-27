@@ -75,3 +75,26 @@ def test_mock_paper_serves_only_the_papers_novel(app, monkeypatch):
         assert {ids['current'], ids['current_short_tag']} <= set(served)
         assert not set(served) & {ids['old_tagged'], ids['old_by_year'], ids['old_misfiled'], ids['old_topic_only']}
         db.session.rollback()
+
+
+def test_questions_naming_only_characters(app, monkeypatch):
+    """A question filed outside the Novel section that names no book but only
+    its characters ("What did Mr Bepo tell the staff?") still counts as a
+    question on that book."""
+    from utils import study
+    from utils.novels import book_of, fits_novel
+    with app.test_request_context():
+        eng = Subject.query.filter_by(name='English Language').first() or Subject(name='English Language', is_active=True)
+        db.session.add(eng); db.session.flush()
+        lekki = _q(eng, 'What did Mr Bepo tell the staff at Stardom?', 'lexis', None, None)
+        changer = _q(eng, 'Who is Ummi\u2019s best friend?', None, None, '2022')
+        grammar = _q(eng, 'Choose the option that best completes the sentence: Mary and Grace ___ here.', 'lexis')
+        db.session.flush()
+        assert book_of(lekki).startswith('The Lekki Headmaster')
+        assert book_of(changer).startswith('The Life Changer')
+        assert book_of(grammar) is None
+        assert fits_novel(lekki, CURRENT) and not fits_novel(changer, CURRENT)
+        monkeypatch.setattr(study, 'current_novel', lambda today=None: CURRENT)
+        have = {i for (i,) in study.usable(eng.id).with_entities(MockJAMBQuestion.id).all()}
+        assert lekki.id in have and grammar.id in have and changer.id not in have
+        db.session.rollback()

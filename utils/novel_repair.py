@@ -210,6 +210,11 @@ def _title_in_text(text):
     return None
 
 
+def _book_from_chars(text):
+    from utils.myschool import book_from_characters
+    return book_from_characters(text)
+
+
 def _book_for_year(year):
     from utils.myschool import novel_for_year
     return novel_for_year(year)
@@ -224,7 +229,7 @@ def _find_elsewhere(subject, base, apply, session, cache, note, log, from_year):
     pool = [q for q in base.filter((MockJAMBQuestion.section.is_(None)) | (MockJAMBQuestion.section != 'novel'))
             .order_by(MockJAMBQuestion.id).all()
             if str(q.exam_year or '')[:4].isdigit() and int(str(q.exam_year)[:4]) >= from_year
-            or _title_in_text(q.question_text)]
+            or _title_in_text(q.question_text) or _book_from_chars(q.question_text)]
     log('Looking for novel questions filed elsewhere among %d English questions from %d on…' % (len(pool), from_year))
     found, unchecked, page_no = [], [], []
     for i, q in enumerate(pool, 1):
@@ -268,7 +273,9 @@ def _find_elsewhere(subject, base, apply, session, cache, note, log, from_year):
     for q in unchecked:
         book = _book_for_year(q.exam_year)
         known = book_from_characters(q.question_text)
-        if known and book and same_novel(known, book) and not _clearly_other(q.question_text):
+        # a book's characters: its exam year's text, or no year to go by (pasted)
+        if known and (not book if not str(q.exam_year or '')[:4].isdigit() else book and same_novel(known, book)) \
+                and not _clearly_other(q.question_text):
             found.append((q, known, 'known character')); continue
         if not book:
             continue

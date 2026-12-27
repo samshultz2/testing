@@ -138,7 +138,8 @@ def book_of(q, title=None):
     text = getattr(q, 'question_text', None) or ''
     from utils.novel_repair import _clearly_other, _title_in_text
     if text and not _clearly_other(text):
-        return _title_in_text(text)
+        # the book named, else one whose characters it names ("What did Mr Bepo…")
+        return _title_in_text(text) or ms.book_from_characters(text)
     return None
 
 
@@ -189,6 +190,12 @@ def other_novel_ids(subject_id, title):
     conds = [Q.section == 'novel']
     if named:
         conds.append(Q.topic.in_(named))
+    from utils.myschool import NOVEL_CHARACTERS, custom_novels
+    for ns in list(NOVEL_CHARACTERS.values()) + [
+            {'strong': [n.strip() for n in (r.get('characters') or '').split(',') if len(n.strip()) >= 3], 'weak': []}
+            for r in custom_novels()]:
+        words.update(ns.get('strong') or [])
+        words.update(ns.get('weak') or [])
     conds += [Q.question_text.ilike('%' + w.replace('%', '').replace('_', ' ') + '%') for w in words]
     out = set()
     for row in (Q.query.filter(Q.subject_id == subject_id, or_(*conds))
