@@ -50,6 +50,22 @@
 .sact-week[open]>summary{margin-bottom:10px}
 .sact-bar-mini{display:inline-block;width:60px;height:6px;border-radius:3px;background:var(--rs-line,#e5e7eb);vertical-align:middle;overflow:hidden}
 .sact-bar-mini>i{display:block;height:100%;background:#10b981}
+.sact-ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:0 0 14px}
+.sact-card{border:1px solid var(--border-color);border-radius:14px;padding:12px 14px;background:var(--bg-card)}
+.sact-card h3{font-size:.86rem;margin:0 0 .5rem;display:flex;justify-content:space-between;gap:.5rem}
+.sact-card h3 small{font-weight:500;color:var(--text-muted)}
+.sact-trend{display:flex;align-items:flex-end;gap:2px;height:70px}
+.sact-trend i{flex:1;background:#6366f1;border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.sact-trend i.we{background:#a5b4fc}
+.sact-hm{display:grid;grid-template-columns:28px repeat(24,1fr);gap:2px;font-size:.6rem;color:var(--text-muted)}
+.sact-hm b{font-weight:600;align-self:center}
+.sact-hm i{display:block;aspect-ratio:1;border-radius:2px;background:var(--gray-100)}
+.sact-hm i.l1{background:#c7d2fe}.sact-hm i.l2{background:#818cf8}.sact-hm i.l3{background:#4f46e5}.sact-hm i.l4{background:#312e81}
+.sact-sh{font-size:.82rem;padding:.35rem 0;border-top:1px solid var(--border-color)}
+.sact-sh:first-of-type{border-top:0}
+.sact-sh a{color:var(--primary)}
+.sact-tag{display:inline-block;font-size:.68rem;font-weight:800;border-radius:999px;padding:.05rem .45rem;margin:.1rem .2rem 0 0;background:#fef3c7;color:#92400e}
+.sact-tag.red{background:#fee2e2;color:#991b1b}.sact-tag.grn{background:#dcfce7;color:#166534}.sact-tag.gry{background:var(--gray-100);color:var(--text-muted)}
 </style>
 {% endblock %}
 {% block content %}
@@ -64,7 +80,28 @@
     <div class="rs-tile"><span class="l">Active today</span><span class="v">{{ stats.today }}</span><span class="s">of {{ stats.total }} students</span></div>
     <div class="rs-tile"><span class="l">Not seen 7+ days</span><span class="v">{{ stats.idle }}</span><span class="s">may need a nudge</span></div>
     <div class="rs-tile"><span class="l">Never logged in</span><span class="v">{{ stats.never }}</span><span class="s">since tracking began</span></div>
+    <div class="rs-tile"><span class="l">In a test now</span><span class="v">{{ stats.tests }}</span><span class="s">CBT or Mock JAMB</span></div>
+    <div class="rs-tile"><span class="l">Time on the portal today</span><span class="v">{{ (stats.minutes_today // 60) ~ 'h ' ~ (stats.minutes_today % 60) ~ 'm' if stats.minutes_today >= 60 else stats.minutes_today ~ ' min' }}</span><span class="s">all students together</span></div>
+    <div class="rs-tile"><span class="l">Sign-in alerts</span><span class="v">{{ stats.alerts }}</span><span class="s">wrong passwords, new or shared devices</span></div>
   </div>
+
+  {% if insights %}
+  <div class="sact-ins">
+    <div class="sact-card"><h3>Students active each day <small>last 30 days · average {{ insights.trend.avg }}{% if insights.trend.change > 0.5 %} · <span style="color:#15803d">rising</span>{% elif insights.trend.change < -0.5 %} · <span style="color:#b91c1c">falling</span>{% endif %}</small></h3>
+      <div class="sact-trend" role="img" aria-label="Students active each day for the last 30 days">{% for d in insights.trend.days %}<i class="{{ 'we' if d.day.weekday() >= 5 }}" style="height:{{ [d.pct, 3]|max }}%" title="{{ d.day.strftime('%a %d %b') }}: {{ d.n }}"></i>{% endfor %}</div>
+      <small class="muted">Lighter bars are weekends. Highest: {{ insights.trend.peak }} in a day.</small></div>
+    <div class="sact-card"><h3>Busy hours <small>{% if insights.hours.busiest %}busiest {{ insights.hours.busiest }}{% else %}no history yet{% endif %}</small></h3>
+      <div class="sact-hm" role="img" aria-label="Minutes on the portal by day and hour">
+        <span></span>{% for h in range(24) %}<span>{{ h if h % 6 == 0 else '' }}</span>{% endfor %}
+        {% for row in insights.hours.cells %}<b>{{ ('Mon','Tue','Wed','Thu','Fri','Sat','Sun')[loop.index0] }}</b>{% for c in row %}<i class="l{{ c.lvl }}" title="{{ c.m }} min"></i>{% endfor %}{% endfor %}
+      </div></div>
+    <div class="sact-card"><h3>Devices used by more than one student <small>last 30 days</small></h3>
+      {% for g in insights.shared %}
+      <div class="sact-sh"><b>{{ g.label or 'A device' }}</b> · {% for sid, name in g.students %}<a href="{{ url_for('cbt.student_activity_detail', student_id=sid) }}">{{ name }}</a>{{ ', ' if not loop.last }}{% endfor %}</div>
+      {% else %}<p class="muted" style="margin:0;font-size:.85rem">None. Each device is used by one student.</p>{% endfor %}
+      <small class="muted">Often a shared family phone; sometimes one student signing in for another.</small></div>
+  </div>
+  {% endif %}
 
   {% if usage %}
   <details class="sact-week" {{ 'open' if show == 'nostudy' }}>
@@ -94,6 +131,9 @@
       <a href="{{ url_for('cbt.student_activity', show='online', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'online' }}">Online now <em>{{ stats.online }}</em></a>
       <a href="{{ url_for('cbt.student_activity', show='all', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'all' }}">All students</a>
       <a href="{{ url_for('cbt.student_activity', show='inactive', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'inactive' }}">Inactive <em>{{ stats.idle + stats.never }}</em></a>
+      <a href="{{ url_for('cbt.student_activity', show='tests', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'tests' }}">In a test <em>{{ stats.tests }}</em></a>
+      <a href="{{ url_for('cbt.student_activity', show='alerts', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'alerts' }}">Sign-in alerts <em>{{ stats.alerts }}</em></a>
+      <a href="{{ url_for('cbt.student_activity', show='progress', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'progress' }}">Progress</a>
       {% if usage %}<a href="{{ url_for('cbt.student_activity', show='nostudy', class_id=class_id or '', arm_id=arm_id or '', q=q) }}" class="{{ 'on' if show == 'nostudy' }}">Not studied this week <em>{{ usage.not_studied }}</em></a>{% endif %}
     </div>
     <form method="get" id="acForm">
@@ -110,7 +150,9 @@
     </form>
   </div>
 
-  {% if show == 'online' %}<p class="sact-live" id="acLive"><i aria-hidden="true"></i> Updates every 20 seconds</p>{% endif %}
+  {% if progress_note %}<p class="muted">{{ progress_note }}</p>{% endif %}
+  {% if show == 'progress' and not progress_note %}<p class="muted" style="font-size:.85rem">Each student's level and whether it is going up or down, from study practice (last 4 weeks against the 4 before), school mocks, CBT tests and term results. Students going down are first. Open a student for the details and what to work on.</p>{% endif %}
+  {% if show in ('online', 'tests') %}<p class="sact-live" id="acLive"><i aria-hidden="true"></i> Updates every 20 seconds</p>{% endif %}
   <div id="acRows">{% include 'cbt/_activity_rows.html' %}</div>
 </div>
 {% endblock %}

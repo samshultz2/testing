@@ -404,3 +404,20 @@ class StudentActivityLog(db.Model):
     area = db.Column(db.String(10))
     activity = db.Column(db.String(160))
     source = db.Column(db.String(6))              # web / app
+
+
+class StudentDevice(db.Model):
+    """A phone or browser a student signs in from. ``device_key`` is a random id
+    kept in a cookie on the student's browser, or the app's notification id
+    on a phone: never a password or sign-in token. One device used by
+    several students is shown to staff (utils.student_activity)."""
+    __tablename__ = 'student_devices'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('students.id', ondelete='CASCADE'), nullable=False, index=True)
+    device_key = db.Column(db.String(64), nullable=False, index=True)
+    source = db.Column(db.String(6))              # web / app
+    label = db.Column(db.String(100))
+    first_seen = db.Column(db.DateTime)
+    last_seen = db.Column(db.DateTime)
+    logins = db.Column(db.Integer, default=0)

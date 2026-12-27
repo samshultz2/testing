@@ -142,6 +142,12 @@ def login():
     if st is None or not st.check_portal_password(password):
         login_limiter.record_attempt(rkey)
         login_limiter.record_attempt(akey)
+        if st is not None:                # a real account: staff can see wrong-password attempts
+            try:
+                from routes.cbt import _record_login_event
+                _record_login_event(st, event='app_login_failed')
+            except Exception:
+                pass
         return api_error('Invalid Student ID or password.', 401, 'bad_login')
     login_limiter.clear_attempts(akey)
     if st.is_test:

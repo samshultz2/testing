@@ -25,6 +25,36 @@
 .as-range a{padding:.35rem .75rem;border-radius:9px;font-size:.82rem;font-weight:700;color:var(--text-muted);text-decoration:none}
 .as-range a.on{background:var(--bg-card);color:var(--primary);box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .as-filter{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 .6rem}
+.as-ev.warn .ic{background:#fef3c7;color:#b45309}
+.as-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:1rem}
+.as-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:.9rem 1.1rem}
+.as-card h2{font-size:.98rem;margin:0 0 .6rem;display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.as-card h2 small{font-weight:500;font-size:.78rem;color:var(--text-muted)}
+.as-sub{display:grid;grid-template-columns:minmax(0,1fr) 54px 92px 74px;gap:.5rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--border-color);font-size:.86rem}
+.as-sub:first-of-type{border-top:0}
+.as-sub b{display:block}.as-sub small{display:block;color:var(--text-muted);font-size:.74rem;line-height:1.35}
+.as-lvl{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;text-align:right}
+.as-dir{font-size:.75rem;font-weight:800;border-radius:999px;padding:.1rem .5rem;text-align:center}
+.as-dir.improving{background:#dcfce7;color:#166534}.as-dir.declining{background:#fee2e2;color:#991b1b}
+.as-dir.steady,.as-dir.new{background:var(--gray-100);color:var(--text-muted)}
+.as-spark{display:flex;align-items:flex-end;gap:2px;height:28px}
+.as-spark i{flex:1;background:#818cf8;border-radius:2px 2px 0 0;min-height:2px}
+.as-spark i.none{background:var(--gray-100);height:3px!important}
+.as-need{margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.6}
+.as-need li.down{color:#991b1b}
+.as-bars{display:flex;align-items:flex-end;gap:2px;height:80px}
+.as-bars i{flex:1;background:#10b981;border-radius:3px 3px 0 0;min-height:2px}
+.as-kv{display:flex;justify-content:space-between;font-size:.84rem;padding:.25rem 0;border-top:1px dashed var(--border-color)}
+.as-kv:first-of-type{border-top:0}
+.as-hm{display:grid;grid-template-columns:28px repeat(24,1fr);gap:2px;font-size:.6rem;color:var(--text-muted)}
+.as-hm b{font-weight:600;align-self:center}
+.as-hm i{display:block;aspect-ratio:1;border-radius:2px;background:var(--gray-100)}
+.as-hm i.l1{background:#c7d2fe}.as-hm i.l2{background:#818cf8}.as-hm i.l3{background:#4f46e5}.as-hm i.l4{background:#312e81}
+.as-dev{font-size:.85rem;padding:.4rem 0;border-top:1px solid var(--border-color)}
+.as-dev:first-of-type{border-top:0}
+.as-dev small{display:block;color:var(--text-muted)}
+.as-dev .warn{color:#b45309;font-weight:700}
+@media (max-width:560px){.as-sub{grid-template-columns:minmax(0,1fr) 46px 80px}.as-sub .as-spark{display:none}}
 @media (max-width:560px){.as-ev{grid-template-columns:44px 30px minmax(0,1fr);gap:.45rem}.as-ev .ic{width:30px;height:30px}}
 </style>
 {% endblock %}
@@ -37,7 +67,7 @@
   <section class="as-now" aria-label="Right now">
     <span class="as-dot {{ 'on' if online }}" aria-hidden="true"></span>
     <span class="tx">
-      {% if online %}<b>Online now — {{ pres.activity or 'on the portal' }}</b>
+      {% if online %}<b>Online now — {{ pres.activity or 'on the portal' }}{% if idle %} (idle: no taps for a few minutes){% endif %}</b>
         <small>{% if pres.since %}Since {{ pres.since.strftime('%H:%M') }} · {% endif %}{{ pres.device }}{% if pres.ip %} · IP {{ pres.ip }}{% endif %}</small>
       {% elif pres and pres.last_seen %}<b>Offline · last seen {{ ago(pres.last_seen)|lower }}</b>
         <small>Last doing: {{ pres.activity or '—' }}{% if pres.device %} · {{ pres.device }}{% endif %}</small>
@@ -50,6 +80,54 @@
     <div class="rs-tile"><span class="l">Logins</span><span class="v">{{ n_logins }}</span><span class="s">last {{ days }} days</span></div>
     <div class="rs-tile"><span class="l">Days active</span><span class="v">{{ days_active }}</span><span class="s">last {{ days }} days</span></div>
     <div class="rs-tile"><span class="l">Questions practised</span><span class="v">{{ n_answers }}</span><span class="s">last {{ days }} days</span></div>
+    <div class="rs-tile"><span class="l">Time on the portal</span><span class="v">{{ spent.today }} min</span><span class="s">today · about {{ spent.average }} min a day</span></div>
+    <div class="rs-tile"><span class="l">Wrong passwords</span><span class="v">{{ failed }}</span><span class="s">last {{ days }} days</span></div>
+  </div>
+
+  {% if perf and perf.subjects %}
+  <div class="as-grid">
+    <section class="as-card" style="grid-column:1/-1">
+      <h2>Performance by subject
+        <small>{% if perf.overall.level is not none %}Average {{ perf.overall.level }}%{% endif %}{% if perf.overall.change is not none %} · {{ 'up' if perf.overall.change > 0 else 'down' if perf.overall.change < 0 else 'no change' }} {{ '%+d' % perf.overall.change if perf.overall.change }} · {{ perf.overall.improving }} going up, {{ perf.overall.declining }} going down{% endif %}</small></h2>
+      {% for s in perf.subjects %}
+      <div class="as-sub">
+        <span><b>{{ s.name }}</b>
+          <small>{% for c, w in s.changes %}{{ w }} {{ '%+d' % c }}{{ ' · ' if not loop.last }}{% endfor %}{% if s.mocks %}{{ ' · ' if s.changes }}mocks: {% for l, v in s.mocks[-4:] %}{{ v }}%{{ ', ' if not loop.last }}{% endfor %}{% endif %}{% if s.terms %} · terms: {% for l, v in s.terms[-3:] %}{{ v }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</small>
+          {% if s.weak %}<small>Weakest: {% for t in s.weak %}{{ t.topic }} ({{ t.accuracy }}%){{ ', ' if not loop.last }}{% endfor %}</small>{% endif %}</span>
+        <span class="as-lvl">{{ '%d%%' % s.level if s.level is not none else '—' }}</span>
+        <span class="as-spark" role="img" aria-label="Practice accuracy each week, last 8 weeks">{% if s.study %}{% for v in s.study.weekly %}<i class="{{ 'none' if v is none }}" style="height:{{ v if v is not none else 3 }}%" title="{{ (v ~ '%') if v is not none else 'too few questions' }}"></i>{% endfor %}{% endif %}</span>
+        <span class="as-dir {{ s.direction }}">{{ {'improving': 'Going up', 'declining': 'Going down', 'steady': 'Steady', 'new': 'Not enough yet'}[s.direction] }}</span>
+      </div>
+      {% endfor %}
+      <small class="muted">Level: study practice in the last 4 weeks (questions repeated many times count less), else the latest mock or test. Bars: practice accuracy each of the last 8 weeks.</small>
+    </section>
+    {% if perf.needs_work %}
+    <section class="as-card"><h2>What needs work</h2>
+      <ol class="as-need">{% for kind, text in perf.needs_work[:10] %}<li class="{{ kind }}">{{ text }}</li>{% endfor %}</ol>
+    </section>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="as-grid">
+    <section class="as-card"><h2>Time on the portal <small>{{ spent.total }} min in {{ days }} days{% if spent.app or spent.web %} · app {{ spent.app }}, website {{ spent.web }}{% endif %}</small></h2>
+      <div class="as-bars" role="img" aria-label="Minutes on the portal each day">{% for d in spent.days %}<i style="height:{{ [d.pct, 2]|max }}%" title="{{ d.day.strftime('%a %d %b') }}: {{ d.minutes }} min"></i>{% endfor %}</div>
+      {% for k, m in spent.areas %}<div class="as-kv"><span>{{ k }}</span><b>{{ m }} min</b></div>{% endfor %}
+      {% if spent.top %}<small class="muted" style="display:block;margin-top:.4rem">Most time on: {% for k, m in spent.top[:4] %}{{ k }} ({{ m }} min){{ ', ' if not loop.last }}{% endfor %}</small>{% endif %}
+    </section>
+    <section class="as-card"><h2>When {{ st.first_name or 'they' }} use{{ 's' if st.first_name }} the portal <small>{{ ('busiest ' ~ hours.busiest) if hours.busiest else 'no history yet' }}</small></h2>
+      <div class="as-hm" role="img" aria-label="Minutes by day and hour">
+        <span></span>{% for h in range(24) %}<span>{{ h if h % 6 == 0 else '' }}</span>{% endfor %}
+        {% for row in hours.cells %}<b>{{ ('Mon','Tue','Wed','Thu','Fri','Sat','Sun')[loop.index0] }}</b>{% for c in row %}<i class="l{{ c.lvl }}" title="{{ c.m }} min"></i>{% endfor %}{% endfor %}
+      </div>
+    </section>
+    <section class="as-card"><h2>Devices <small>{{ devices|length }}</small></h2>
+      {% for d in devices %}
+      <div class="as-dev"><b>{{ d.label }}</b>
+        <small>First {{ ago(d.first)|lower }} · last {{ ago(d.last)|lower }} · {{ d.logins }} sign-in{{ 's' if d.logins != 1 }}</small>
+        {% if d.others %}<small class="warn">Also used by {{ d.others|join(', ') }}</small>{% endif %}</div>
+      {% else %}<p class="muted" style="margin:0;font-size:.85rem">Recorded from the next sign-in.</p>{% endfor %}
+    </section>
   </div>
 
   <div class="as-filter">

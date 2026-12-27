@@ -68,6 +68,11 @@ def roster(class_id=None, arm_id=None, q='', show='all'):
                 .filter(StudyAnswer.student_id.in_(ids or [-1]), StudyAnswer.created_at >= monday)
                 .group_by(StudyAnswer.student_id).all())
     cut = online_cut()
+    idle_cut = now - timedelta(minutes=IDLE_MINUTES)
+    today_mins = minutes_by_student(ids, now.replace(hour=0, minute=0, second=0, microsecond=0))
+    failed = failed_logins(ids, 7, now)
+    from utils import student_devices as sdev
+    newdev = sdev.new_device_ids(7)
     out = []
     for r in rows:
         p = pres.get(r['id'])
@@ -78,7 +83,9 @@ def roster(class_id=None, arm_id=None, q='', show='all'):
                         since=(p.since if p else None), last_seen=seen, last_seen_ago=ago(seen, now),
                         last_login=login_at, last_login_ago=ago(login_at, now), login_device=login_dev,
                         device=(p.device if p else '') or login_dev, ip=(p.ip if p else '') or '',
-                        week=week.get(r['id'], 0),
+                        week=week.get(r['id'], 0), today_minutes=today_mins.get(r['id'], 0),
+                        idle=bool(online and p.last_seen < idle_cut), failed=failed.get(r['id'], 0),
+                        new_device=r['id'] in newdev,
                         idle_days=((now - (seen or login_at)).days if (seen or login_at) else None)))
     if show == 'online':
         out = [r for r in out if r['online']]
@@ -145,10 +152,11 @@ def timeline(student, days=30, now=None):
     since = now - timedelta(days=days)
     ev = []
     for e in (CBTLoginEvent.query.filter(CBTLoginEvent.student_id == student.id, CBTLoginEvent.created_at >= since,
-                                         CBTLoginEvent.event == 'login')
-              .order_by(CBTLoginEvent.id.desc()).limit(200).all()):
+                                         CBTLoginEvent.event.in_(tuple(_EVENT)))
+              .order_by(CBTLoginEvent.id.desc()).limit(300).all()):
+        icon, title, kind = _EVENT[e.event]
         dev = ' · '.join(x for x in (e.device_model or e.device_type, e.browser, e.os) if x)
-        ev.append({'at': e.created_at, 'kind': 'login', 'icon': 'fa-right-to-bracket', 'title': 'Logged in',
+        ev.append({'at': e.created_at, 'kind': kind, 'icon': icon, 'title': title,
                    'detail': dev, 'ip': e.ip_address or ''})
     for a, title in (db.session.query(CBTAttempt, CBTExam.title).join(CBTExam, CBTExam.id == CBTAttempt.exam_id)
                      .filter(CBTAttempt.student_id == student.id, CBTAttempt.started_at >= since).all()):
@@ -221,3 +229,130 @@ def timeline(student, days=30, now=None):
     ev = [e for e in ev if e['at']]
     ev.sort(key=lambda e: e['at'], reverse=True)
     return ev[:300]
+
+
+# --------------------------------------------------------------------------
+# Activity history (utils.student_presence.log): time spent, busy hours,
+# daily active students, sign-in problems.
+
+IDLE_MINUTES = 3          # online but no taps or clicks for this long: "idle"
+_EVENT = {'login': ('fa-right-to-bracket', 'Logged in on the website', 'login'),
+          'app_login': ('fa-mobile-screen', 'Signed in on the app', 'login'),
+          'login_failed': ('fa-triangle-exclamation', 'Wrong password on the website', 'warn'),
+          'app_login_failed': ('fa-triangle-exclamation', 'Wrong password on the app', 'warn'),
+          'new_device': ('fa-mobile-retro', 'Signed in on a new device', 'warn')}
+
+
+def _log_rows(student_ids, since):
+    from models import db, StudentActivityLog as L
+    try:
+        from utils.student_presence import _ensure_log
+        _ensure_log()
+        q = db.session.query(L.student_id, L.started_at, L.ended_at, L.area, L.activity, L.source).filter(
+            L.started_at >= since)
+        if student_ids is not None:
+            q = q.filter(L.student_id.in_(list(student_ids) or [-1]))
+        return q.order_by(L.started_at).all()
+    except Exception:
+        db.session.rollback()
+        return []
+
+
+def _mins(start, end):
+    """A stretch's minutes: at least one (a single page view still counts)."""
+    return max(1.0, ((end or start) - start).total_seconds() / 60.0)
+
+
+def minutes_by_student(student_ids, since):
+    out = {}
+    for sid, start, end, *_x in _log_rows(student_ids, since):
+        out[sid] = out.get(sid, 0) + _mins(start, end)
+    return {k: round(v) for k, v in out.items()}
+
+
+def time_spent(student_id, days=30, now=None):
+    """One student: minutes per day (oldest first), per area, the top
+    activities, and the totals for today and the period."""
+    from models import local_now
+    now = now or local_now()
+    start_day = (now - timedelta(days=days - 1)).date()
+    since = now.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=days - 1)
+    per_day = {start_day + timedelta(days=i): 0.0 for i in range(days)}
+    areas, acts, sources = {}, {}, {}
+    for _sid, start, end, area, act, src in _log_rows([student_id], since):
+        m = _mins(start, end)
+        d = start.date()
+        if d in per_day:
+            per_day[d] += m
+        a = {'study': 'Studying', 'cbt': 'CBT tests', 'mock': 'Mock JAMB', 'app': 'App'}.get(area or '', 'Other pages')
+        areas[a] = areas.get(a, 0) + m
+        k = (act or '').replace('App: ', '')
+        acts[k] = acts.get(k, 0) + m
+        sources[src or 'web'] = sources.get(src or 'web', 0) + m
+    total = sum(per_day.values())
+    top = sorted(acts.items(), key=lambda kv: -kv[1])[:8]
+    peak = max(per_day.values()) if per_day else 0
+    return {'days': [{'day': d, 'minutes': round(v), 'pct': round(100 * v / peak) if peak else 0}
+                     for d, v in sorted(per_day.items())],
+            'today': round(per_day.get(now.date(), 0)), 'total': round(total),
+            'average': round(total / days) if days else 0,
+            'areas': sorted(((k, round(v)) for k, v in areas.items()), key=lambda kv: -kv[1]),
+            'top': [(k, round(v)) for k, v in top],
+            'app': round(sources.get('app', 0)), 'web': round(sources.get('web', 0))}
+
+
+def busy_hours(student_ids, days=30, now=None):
+    """7 x 24 minutes on the portal (Monday first), for the busy-hours grid."""
+    from models import local_now
+    now = now or local_now()
+    grid = [[0.0] * 24 for _ in range(7)]
+    for _sid, start, end, *_x in _log_rows(student_ids, now - timedelta(days=days)):
+        grid[start.weekday()][start.hour] += _mins(start, end)
+    peak = max(max(r) for r in grid) or 1
+    cells = [[{'m': round(v), 'lvl': (0 if v <= 0 else min(4, 1 + int(4 * v / peak - 1e-9)))} for v in r] for r in grid]
+    best = max(((d, h) for d in range(7) for h in range(24)), key=lambda dh: grid[dh[0]][dh[1]])
+    return {'cells': cells, 'any': any(v for r in grid for v in r),
+            'busiest': ('%s %02d:00' % (('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')[best[0]], best[1]))
+            if grid[best[0]][best[1]] else ''}
+
+
+def daily_active(student_ids, days=30, now=None):
+    """Students active each day (activity history, website logins, app use), oldest first."""
+    from models import db, local_now, CBTLoginEvent as E
+    now = now or local_now()
+    since = (now - timedelta(days=days - 1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    seen = {}
+    for sid, start, *_x in _log_rows(student_ids, since):
+        seen.setdefault(start.date(), set()).add(sid)
+    q = db.session.query(E.student_id, E.created_at).filter(E.created_at >= since, E.event.in_(('login', 'app_login')))
+    if student_ids is not None:
+        q = q.filter(E.student_id.in_(list(student_ids) or [-1]))
+    for sid, at in q.all():
+        seen.setdefault(at.date(), set()).add(sid)
+    out = []
+    for i in range(days):
+        d = since.date() + timedelta(days=i)
+        out.append({'day': d, 'n': len(seen.get(d, ()))})
+    peak = max((x['n'] for x in out), default=0) or 1
+    for x in out:
+        x['pct'] = round(100 * x['n'] / peak)
+    half = days // 2
+    a = sum(x['n'] for x in out[:half]) / max(1, half)
+    b = sum(x['n'] for x in out[half:]) / max(1, days - half)
+    return {'days': out, 'peak': peak, 'change': round(b - a, 1), 'avg': round(sum(x['n'] for x in out) / days, 1)}
+
+
+def failed_logins(student_ids, days=7, now=None):
+    """{student_id: wrong-password attempts in the last days}."""
+    from models import db, local_now, CBTLoginEvent as E
+    now = now or local_now()
+    q = (db.session.query(E.student_id, db.func.count(E.id))
+         .filter(E.created_at >= now - timedelta(days=days), E.event.in_(('login_failed', 'app_login_failed'))))
+    if student_ids is not None:
+        q = q.filter(E.student_id.in_(list(student_ids) or [-1]))
+    return dict(q.group_by(E.student_id).all())
+
+
+def in_tests_now(rows):
+    """Students on a CBT test or a Mock JAMB right now (from roster rows)."""
+    return [r for r in rows if r['online'] and r['area'] in ('cbt', 'mock')]

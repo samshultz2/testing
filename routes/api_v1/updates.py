@@ -56,6 +56,15 @@ def student_push():
     changed = (g.api_token.push_token or None) != (tok or None)
     g.api_token.push_token = tok or None
     db.session.commit()
+    if tok:
+        from utils import student_devices as sdev
+        label = ' · '.join(x for x in ((g.api_token.device or '').strip(), (g.api_token.platform or '').strip()) if x)
+        if sdev.record(g.api_student.id, sdev.app_key(tok), 'app', 'App · ' + (label or 'phone'), login=changed):
+            try:
+                from routes.cbt import _record_login_event
+                _record_login_event(g.api_student, event='new_device')
+            except Exception:
+                db.session.rollback()
     if tok and changed:
         # Remember what this phone already has right now, so anything that
         # comes after this moment is pushed (not taken for old news).

@@ -1699,12 +1699,43 @@ def student_activity():
     past questions since Monday)."""
     from utils import student_activity as sa
     a = request.args
-    show = a.get('show') if a.get('show') in ('online', 'all', 'inactive', 'nostudy') else 'online'
+    show = a.get('show') if a.get('show') in ('online', 'all', 'inactive', 'nostudy', 'tests', 'alerts',
+                                              'progress') else 'online'
     class_id, arm_id, q = a.get('class_id', type=int), a.get('arm_id', type=int), (a.get('q') or '').strip()
     rows, _c = sa.roster(class_id, arm_id, q, 'all')
     stats = sa.summary(rows)
     usage = sa.week_usage(rows) if a.get('partial') != '1' else None
-    if show == 'online':
+    from utils import student_devices as sdev
+    ids = [r['id'] for r in rows]
+    shared = sdev.shared_devices(ids)
+    shared_ids = {sid for g in shared for sid, _n in g['students']}
+    for r in rows:
+        r['shared'] = r['id'] in shared_ids
+    stats['tests'] = len(sa.in_tests_now(rows))
+    stats['alerts'] = sum(1 for r in rows if r['failed'] or r['new_device'] or r['shared'])
+    stats['minutes_today'] = sum(r['today_minutes'] for r in rows)
+    insights = None
+    if a.get('partial') != '1' and show not in ('progress',):
+        insights = {'trend': sa.daily_active(ids, 30), 'hours': sa.busy_hours(ids, 30), 'shared': shared[:10]}
+    progress_note = ''
+    if show == 'progress':
+        if not class_id and len(rows) > 80:
+            progress_note = 'Choose a class to see each student\'s progress.'
+            rows = []
+        else:
+            from utils.student_performance import performance
+            for r in rows:
+                st_obj = db.session.get(Student, r['id'])
+                perf = performance(st_obj, weak_topics=False) if st_obj else None
+                r['perf'] = perf['overall'] if perf else None
+                r['perf_subjects'] = perf['subjects'] if perf else []
+            rows = sorted(rows, key=lambda r: ({'declining': 0, 'steady': 1, 'new': 2, 'improving': 3}[
+                (r['perf'] or {}).get('direction', 'new')], (r['perf'] or {}).get('level') or 101))
+    if show == 'tests':
+        rows = sa.in_tests_now(rows)
+    elif show == 'alerts':
+        rows = [r for r in rows if r['failed'] or r['new_device'] or r['shared']]
+    elif show == 'online':
         rows = [r for r in rows if r['online']]
     elif show == 'inactive':
         rows = [r for r in rows if r['idle_days'] is None or r['idle_days'] >= 7]
@@ -1720,6 +1751,7 @@ def student_activity():
     arms = ClassArm.query.filter_by(is_active=True, is_default=False).order_by(ClassArm.name).all()
     tpl = 'cbt/_activity_rows.html' if a.get('partial') == '1' else 'cbt/activity.html'
     return render_template(tpl, rows=rows_page, total=total, page=page, per=per, stats=stats, show=show, usage=usage,
+                           insights=insights, progress_note=progress_note,
                            class_id=class_id, arm_id=arm_id, q=q, classes=classes, arms=arms,
                            online_minutes=__import__('utils.student_presence', fromlist=['x']).ONLINE_MINUTES)
 
@@ -1765,7 +1797,8 @@ def student_activity_detail(student_id):
     logins = sa._last_logins([st.id]).get(st.id, (None, ''))
     now = local_now()
     since = now - timedelta(days=days)
-    n_logins = CBTLoginEvent.query.filter(CBTLoginEvent.student_id == st.id, CBTLoginEvent.event == 'login',
+    n_logins = CBTLoginEvent.query.filter(CBTLoginEvent.student_id == st.id,
+                                          CBTLoginEvent.event.in_(('login', 'app_login')),
                                           CBTLoginEvent.created_at >= since).count()
     n_answers = StudyAnswer.query.filter(StudyAnswer.student_id == st.id, StudyAnswer.created_at >= since).count()
     days_active = len({e['at'].date() for e in events})
@@ -1781,9 +1814,21 @@ def student_activity_detail(student_id):
         if not groups or groups[-1][0] != d:
             groups.append((d, []))
         groups[-1][1].append(e)
-    return render_template('cbt/activity_student.html', st=st, where=where, pres=pres, online=online,
+    from utils import student_devices as sdev
+    from utils.student_performance import performance
+    try:
+        perf = performance(st)
+    except Exception:
+        db.session.rollback()
+        perf = None
+    spent = sa.time_spent(st.id, days=days)
+    hours = sa.busy_hours([st.id], days=days)
+    failed = sa.failed_logins([st.id], days).get(st.id, 0)
+    idle = bool(online and pres.last_seen < now - timedelta(minutes=sa.IDLE_MINUTES))
+    return render_template('cbt/activity_student.html', st=st, where=where, pres=pres, online=online, idle=idle,
                            last_login=logins, groups=groups, days=days, n_logins=n_logins, n_answers=n_answers,
-                           days_active=days_active, ago=sa.ago, today=now.date())
+                           days_active=days_active, ago=sa.ago, today=now.date(), perf=perf, spent=spent,
+                           hours=hours, devices=sdev.for_student(st.id), failed=failed)
 
 
 @cbt_bp.route('/passwords', methods=['GET', 'POST'])
@@ -2126,9 +2171,21 @@ def login():
             ev_id = _record_login_event(student, event='login')
             if ev_id:
                 session['cbt_login_event'] = ev_id
-            return redirect(url_for('cbt_portal.home'))
+            from utils import student_devices as sdev
+            from utils.useragent import parse_user_agent
+            dkey = sdev.web_key(request.cookies.get(sdev.COOKIE))
+            info = parse_user_agent(request.headers.get('User-Agent') or '')
+            if sdev.record(student.id, dkey, 'web', ' · '.join(
+                    x for x in (info.get('model') or info.get('device_type'), info.get('browser'), info.get('os')) if x)):
+                _record_login_event(student, event='new_device')
+            resp = redirect(url_for('cbt_portal.home'))
+            resp.set_cookie(sdev.COOKIE, dkey, max_age=63072000, httponly=True, samesite='Lax',
+                            secure=request.is_secure)
+            return resp
         login_limiter.record_attempt(rkey)
         login_limiter.record_attempt(akey)
+        if student:                       # a real account: staff can see wrong-password attempts
+            _record_login_event(student, event='login_failed')
         flash('Invalid student ID or password.', 'error')
     return render_template('cbt/portal_login.html')
 

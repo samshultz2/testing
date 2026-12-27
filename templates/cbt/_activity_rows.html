@@ -5,9 +5,15 @@
   {% for r in rows %}
   <a class="sact-row" href="{{ url_for('cbt.student_activity_detail', student_id=r.id) }}">
     <span class="sact-av" aria-hidden="true">{{ (r.name.split()[0][:1] ~ (r.name.split()[1][:1] if r.name.split()|length > 1 else ''))|upper }}<i class="{{ 'on' if r.online }}"></i></span>
-    <span class="sact-nm"><b>{{ r.name }}</b><small>{{ r.student_id }} · {{ r.where }}</small></span>
+    <span class="sact-nm"><b>{{ r.name }}</b><small>{{ r.student_id }} · {{ r.where }}</small>
+      {% if r.failed %}<span class="sact-tag red">{{ r.failed }} wrong password{{ 's' if r.failed > 1 }}</span>{% endif %}{% if r.new_device %}<span class="sact-tag">new device</span>{% endif %}{% if r.shared %}<span class="sact-tag">shared device</span>{% endif %}</span>
     <span class="sact-do">
-      {% if r.online %}<span class="live"><span class="sr-only">Online: </span>{{ r.activity or 'Online' }}</span><small>{% if r.since %}since {{ r.since.strftime('%H:%M') }} · {% endif %}{{ r.device }}</small>
+      {% if show == 'progress' %}
+        {% set p = r.perf or {} %}
+        {% if p.level is defined and p.level is not none %}<span>Level {{ p.level }}%{% if p.change is not none %} · <b style="color:{{ '#15803d' if p.direction == 'improving' else '#b91c1c' if p.direction == 'declining' else 'inherit' }}">{{ 'up' if p.change > 0 else 'down' if p.change < 0 else 'no change' }}{{ ' %+d' % p.change if p.change }}</b>{% endif %}</span>
+        <small>{% for s in r.perf_subjects[:5] %}{{ s.name }} {{ '%d%%' % s.level if s.level is not none else '—' }}{{ ' ↑' if s.direction == 'improving' else ' ↓' if s.direction == 'declining' else '' }}{{ ' · ' if not loop.last }}{% endfor %}</small>
+        {% else %}<span class="idle">No practice, mocks or results yet</span><small>&nbsp;</small>{% endif %}
+      {% elif r.online %}<span class="live"><span class="sr-only">Online: </span>{{ r.activity or 'Online' }}{% if r.idle %} <span class="sact-tag gry">idle</span>{% endif %}</span><small>{% if r.since %}since {{ r.since.strftime('%H:%M') }} · {% endif %}{% if r.today_minutes %}{{ r.today_minutes }} min today · {% endif %}{{ r.device }}</small>
       {% elif r.last_seen %}<span class="idle">Last seen: {{ r.last_seen_ago }}</span><small>{{ r.activity or '—' }}</small>
       {% else %}<span class="idle">Not seen yet</span><small>No portal visits recorded</small>{% endif %}
     </span>
@@ -17,7 +23,7 @@
   </a>
   {% endfor %}
   {% else %}
-  <div class="sact-empty">{% if show == 'online' %}<i class="fas fa-moon" aria-hidden="true"></i> No students are on the portal right now.{% elif show == 'inactive' %}Everyone has been active in the last 7 days.{% elif show == 'nostudy' %}<i class="fas fa-circle-check" aria-hidden="true"></i> Everyone here has studied this week.{% else %}No students match.{% endif %}</div>
+  <div class="sact-empty">{% if show == 'online' %}<i class="fas fa-moon" aria-hidden="true"></i> No students are on the portal right now.{% elif show == 'inactive' %}Everyone has been active in the last 7 days.{% elif show == 'nostudy' %}<i class="fas fa-circle-check" aria-hidden="true"></i> Everyone here has studied this week.{% elif show == 'tests' %}No one is sitting a CBT test or Mock JAMB right now.{% elif show == 'alerts' %}<i class="fas fa-circle-check" aria-hidden="true"></i> No wrong passwords, new devices or shared devices in the last week.{% elif show == 'progress' %}{{ progress_note or 'No students match.' }}{% else %}No students match.{% endif %}</div>
   {% endif %}
 </div>
 {% if total > per %}
