@@ -174,8 +174,9 @@ def work_progress(a):
 
 
 # ---- question reports -------------------------------------------------------
-def report(student, question, reason, note=''):
-    """Save (or update) a student's open report on a question."""
+def report(student, question, reason, note='', variant=None):
+    """Save (or update) a student's open report on a question. ``variant``:
+    the seed of the new numbers it was shown with, when the page knows it."""
     from models import db, QuestionReport
     reasons = dict(QuestionReport.REASONS)
     if reason not in reasons:
@@ -186,9 +187,16 @@ def report(student, question, reason, note=''):
     if row is None:
         row = QuestionReport(question_id=question.id, student_id=student.id if student else None, status='open')
         db.session.add(row)
+    is_new = row.id is None
     row.reason = reason
     row.note = (note or '').strip()[:500] or None
-    if student is not None and row.id is None:       # a new report: the staff hear about it
+    try:
+        from utils import question_variants as qv
+        db.session.flush()
+        qv.note_report(student, question, row, reason, variant)
+    except Exception:
+        pass
+    if student is not None and is_new:       # a new report: the staff hear about it
         try:
             db.session.flush()
             tell_staff_about_report(row)

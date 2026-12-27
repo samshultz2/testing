@@ -1923,6 +1923,23 @@ export function MockReportsScreen({ navigation, route }: any) {
                     <View style={{ flex: 1, backgroundColor: C.bg, borderRadius: 14, borderTopLeftRadius: 4, paddingHorizontal: 12, paddingVertical: 9 }}>
                       <Text style={{ color: C.muted, fontSize: 12 }}>{r.student_id ? (d.students?.[r.student_id]?.full_name || d.students?.[r.student_id]?.name || 'A student') : 'AI answer check'}{r.created_at ? ` · ${when(r.created_at)}` : ''}</Text>
                       <Text style={{ color: C.ink, marginTop: 2, lineHeight: 19 }}>{plain(r.note) || REASON[r.reason] || r.reason}</Text>
+                      {d.shown?.[r.id] ? (() => {
+                        const sv = d.shown[r.id];
+                        return (
+                          <View style={{ marginTop: 8, padding: 9, borderRadius: 10, borderWidth: 1, borderStyle: 'dashed', borderColor: '#818cf8' }}>
+                            <Text style={{ color: C.ink, fontWeight: '800', fontSize: 12.5 }}>They saw it with new numbers:</Text>
+                            <Text style={{ color: C.ink, marginTop: 3, lineHeight: 19 }}>{plain(sv.text)}</Text>
+                            {(sv.plain_options || []).map(([L, t]: any) => (
+                              <Text key={L} style={{ marginTop: 2, color: L === sv.correct ? C.good : L === sv.selected ? C.bad : C.slate, fontWeight: L === sv.correct ? '700' : '400' }}>
+                                {L}. {plain(t)}{L === sv.correct ? '  ✓ marked right' : L === sv.selected ? '  ← they picked' : ''}
+                              </Text>
+                            ))}
+                            {r.reason === 'wrong_answer' ? <Text style={{ color: C.muted, fontSize: 12, marginTop: 4 }}>New numbers for this question are taken out of use until you check them.</Text> : null}
+                            <Button title="Check its new numbers" icon="shuffle-outline" kind="soft" style={{ marginTop: 8, minHeight: 38 }}
+                              onPress={() => navigation.navigate('StudyVariantEdit', { url: `${M}/study/variants/${q.id}` })} />
+                          </View>
+                        );
+                      })() : null}
                     </View>
                   </View>
                 ))}

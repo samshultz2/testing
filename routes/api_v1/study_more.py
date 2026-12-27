@@ -159,7 +159,7 @@ def study_report():
     reason = (d.get('reason') or '').strip()
     if reason not in dict(QuestionReport.REASONS):
         return api_error('Choose what is wrong with the question.', 400, 'reason')
-    study_work.report(g.api_student, q, reason, str(d.get('note') or '')[:500])
+    study_work.report(g.api_student, q, reason, str(d.get('note') or '')[:500], d.get('variant'))
     db.session.commit()
     return jsonify(ok=True)
 

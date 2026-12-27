@@ -29,7 +29,7 @@
 </form>
 {% if subject %}
 <div class="qv-card">
-  <b>{{ subject.name }}</b>: {{ counts.get('ok', 0) }} approved and in use{% if counts.get('pending') %} · <b>{{ counts.pending }} waiting for approval</b>{% endif %}{% if counts.get('off') %} · {{ counts.off }} switched off{% endif %}.
+  <b>{{ subject.name }}</b>: {{ counts.get('ok', 0) }} approved and in use{% if counts.get('pending') %} · <b>{{ counts.pending }} waiting for approval</b>{% endif %}{% if counts.get('check') %} · <b style="color:#b91c1c">{{ counts.check }} need another look</b>{% endif %}{% if counts.get('off') %} · {{ counts.off }} switched off{% endif %}.
   <form method="post" action="{{ url_for('mock_jamb.study_variants_build') }}" style="margin-top:.6rem">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject_id" value="{{ subject.id }}">
     <button class="btn btn-primary"><i class="fas fa-shuffle"></i> Find questions that can get new numbers</button>
@@ -37,7 +37,7 @@
   </form>
 </div>
 <div class="qv-bar">
-  {% for k, label in (('', 'All'), ('pending', 'Waiting'), ('ok', 'Approved'), ('off', 'Off')) %}
+  {% for k, label in (('', 'All'), ('check', 'Needs another look' ~ (' (%d)' % counts.check if counts.get('check') else '')), ('pending', 'Waiting'), ('ok', 'Approved'), ('off', 'Off')) %}
   <a class="btn btn-sm {{ 'btn-primary' if show == k else 'btn-secondary' }}" href="{{ url_for('mock_jamb.study_variants_admin', subject_id=subject.id, show=k) }}">{{ label }}</a>
   {% endfor %}
 </div>
@@ -59,14 +59,15 @@
   {% for r in rows %}
   <div class="qv-row">
     <div>
-      {% if r.row.status == 'pending' %}<label style="font-weight:700"><input type="checkbox" name="question_id" value="{{ r.row.question_id }}"> Correct</label>{% endif %}
+      {% if r.row.why %}<div style="color:#b91c1c;font-weight:700;margin-bottom:.25rem"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Taken out of use: {{ r.row.why }}</div>{% endif %}
+      {% if r.row.status in ('pending', 'check') %}<label style="font-weight:700"><input type="checkbox" name="question_id" value="{{ r.row.question_id }}"> Correct</label>{% endif %}
       <div class="t">{{ (r.question.question_text if r.question else '(question removed)')|striptags|truncate(180) }}</div>
       {% if r.sample %}<div style="margin-top:.35rem;padding:.4rem .6rem;border-radius:10px;background:var(--bg-secondary,#f8fafc)">
         <small>Example with new numbers:</small><div>{{ r.sample_html }}</div>
         <div>{% for L, t in r.sample_opts %}<span style="margin-right:.8rem;{{ 'font-weight:800;color:#047857' if L == r.sample.correct }}">{{ L }}. {{ t }}</span>{% endfor %}</div>
       </div>{% endif %}
       <small>#{{ r.row.question_id }}</small></div>
-    <div>{% if r.row.status == 'off' %}<span class="qv-pill off">off</span>{% elif r.row.status == 'pending' %}<span class="qv-pill off" style="background:#fef3c7;color:#92400e">waiting</span>{% else %}<span class="qv-pill">approved</span>{% endif %}{% if r.row.source == 'staff' %}<span class="qv-pill staff">yours</span>{% endif %}
+    <div>{% if r.row.status == 'off' %}<span class="qv-pill off">off</span>{% elif r.row.status == 'check' %}<span class="qv-pill off" style="background:#fee2e2;color:#b91c1c">needs another look</span>{% elif r.row.status == 'pending' %}<span class="qv-pill off" style="background:#fef3c7;color:#92400e">waiting</span>{% else %}<span class="qv-pill">approved</span>{% endif %}{% if r.row.source == 'staff' %}<span class="qv-pill staff">yours</span>{% endif %}
       {% if r.copy %}<textarea hidden class="qv-copy-src">{{ r.copy }}</textarea>
       <button type="button" class="btn btn-sm btn-secondary" data-qv-copy title="Copy the question and its options"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>{% endif %}
       <a class="btn btn-sm btn-secondary" href="{{ url_for('mock_jamb.study_variant_edit', question_id=r.row.question_id) }}"><i class="fas fa-pen" aria-hidden="true"></i> Edit</a></div>

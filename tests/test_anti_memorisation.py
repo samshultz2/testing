@@ -525,3 +525,83 @@ def test_saved_templates_breaking_the_rule_are_switched_off(app, calc):
         assert qv.template_for(qid) is None
         row = QuestionTemplate.query.filter_by(question_id=qid).first()
         assert row.status == 'off' and _json.loads(row.data)['v'] == qv.VERSION
+
+
+def test_report_on_new_numbers_keeps_what_was_seen_and_takes_them_out(app, auth_client, calc):
+    from models import QuestionReport, QuestionReportVariant
+    from utils import study, study_work
+    c, sids, stid, qid = calc
+    _seen(app, stid, sids[2], qid)
+    with app.app_context():
+        st, q = db.session.get(Student, stid), db.session.get(MockJAMBQuestion, qid)
+        it = study.serialize([q], st, variants=True, rng=random.Random(7))[0]
+        wrong = next(L for L, _t in it['options'] if L != it['correct'])
+        study.record(st, q, selected=wrong, mode='practice', variant=it['variant'])
+        db.session.commit()
+        # the app doesn't say which version: found from the last answer
+        rep = study_work.report(st, q, 'wrong_answer', 'the answer is not there')
+        db.session.commit()
+        saw = QuestionReportVariant.query.filter_by(report_id=rep.id).first()
+        assert saw is not None and _json_loads(saw.shown)['selected'] == wrong
+        assert qv.template_for(qid) is None                                    # out of use at once
+        row = QuestionTemplate.query.filter_by(question_id=qid).first()
+        assert row.status == 'check' and 'reported' in qv.check_why(row)
+    page = auth_client.get('/mock-jamb/bank/reports').get_data(as_text=True)
+    assert 'They saw it with new numbers' in page and 'they picked' in page and 'Check its new numbers' in page
+    lst = auth_client.get('/mock-jamb/study/variants?subject_id=%d&show=check' % sids[2]).get_data(as_text=True)
+    assert 'Taken out of use' in lst and 'needs another look' in lst
+    one = auth_client.get('/mock-jamb/study/variants/%d' % qid).get_data(as_text=True)
+    tok = re.search(r'name="_csrf_token" value="([0-9a-f]+)"', one).group(1)
+    assert 'Taken out of use' in one and 'value="approve"' in one
+    auth_client.post('/mock-jamb/study/variants/%d' % qid, data={'action': 'approve', '_csrf_token': tok})
+    with app.app_context():
+        assert qv.template_for(qid) is not None and 'check_why' not in qv.template_for(qid)
+        QuestionReportVariant.query.delete()
+        QuestionReport.query.filter_by(question_id=qid).delete()
+        StudyAnswer.query.filter_by(question_id=qid).delete()
+        db.session.commit()
+
+
+def _json_loads(s):
+    import json as _j
+    return _j.loads(s)
+
+
+def test_new_numbers_answered_wrong_far_more_often_are_taken_out(app, calc):
+    from utils import study
+    c, sids, stid, qid = calc
+    _seen(app, stid, sids[2], qid, n=6, ok=True, days_ago=20)                 # own numbers: right every time
+    with app.app_context():
+        st, q = db.session.get(Student, stid), db.session.get(MockJAMBQuestion, qid)
+        for k in range(qv.WATCH_MIN):
+            it = study.serialize([q], st, variants=True, rng=random.Random(100 + k))[0]
+            wrong = next(L for L, _t in it['options'] if L != it['correct'])
+            assert qv.template_for(qid) is not None
+            study.record(st, q, selected=wrong, mode='practice', variant=it['variant'])
+            db.session.commit()
+        row = QuestionTemplate.query.filter_by(question_id=qid).first()
+        assert row.status == 'check' and 'right only 0%' in qv.check_why(row) and '100%' in qv.check_why(row)
+        StudyAnswer.query.filter_by(question_id=qid).delete()
+        db.session.commit()
+
+
+def test_staff_app_gets_the_reason_and_what_was_seen(app, calc):
+    from tests.test_api_v1_staff import school as _school, _sign_in, _h
+    import inspect
+    c, sids, stid, qid = calc
+    with app.app_context():
+        row = QuestionTemplate.query.filter_by(question_id=qid).first()
+        qv.put_aside(row, 'A student reported the answer as wrong.')
+        db.session.commit()
+    gen = inspect.unwrap(_school)(app); next(gen)
+    try:
+        client = app.test_client()
+        tk = _sign_in(client, 'sapp_admin')
+        d = client.get('/api/v1/staff/site/mock-jamb/study/variants/%d' % qid, headers=_h(tk)).get_json()
+        assert d['check_why'].startswith('A student reported')
+        d = client.get('/api/v1/staff/site/mock-jamb/study/variants?subject_id=%d&show=check' % sids[2], headers=_h(tk)).get_json()
+        assert d['rows'][0]['row']['why'] and d['counts']['check'] == 1
+        d = client.get('/api/v1/staff/site/mock-jamb/bank/reports', headers=_h(tk)).get_json()
+        assert 'shown' in d
+    finally:
+        next(gen, None)

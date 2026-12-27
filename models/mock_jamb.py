@@ -660,6 +660,21 @@ class QuestionVariantAnswer(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.now)
 
 
+class QuestionReportVariant(db.Model):
+    """The new-numbers version a student was looking at when they reported a
+    question: what it said, its options, the answer it marked and what the
+    student picked. Kept as text, so it reads the same after the template changes."""
+    __tablename__ = 'question_report_variants'
+
+    id = db.Column(db.Integer, primary_key=True)
+    report_id = db.Column(db.Integer, db.ForeignKey('question_reports.id', ondelete='CASCADE'), nullable=False,
+                          unique=True)
+    question_id = db.Column(db.Integer, index=True)
+    seed = db.Column(db.BigInteger)
+    shown = db.Column(db.Text)                     # JSON {text, options, correct, selected}
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+
 class StudyBookmark(db.Model):
     """A past question a student saved to come back to."""
     __tablename__ = 'study_bookmarks'

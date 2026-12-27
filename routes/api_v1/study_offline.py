@@ -297,7 +297,7 @@ def study_offline_sync():
         reason = (row.get('reason') or '').strip()
         if q is None or reason not in dict(QuestionReport.REASONS):
             continue
-        study_work.report(st, q, reason, str(row.get('note') or '')[:500])
+        study_work.report(st, q, reason, str(row.get('note') or '')[:500], row.get('variant'))
         reports += 1
     days_done = 0
     for row in (d.get('daily') or [])[:30]:

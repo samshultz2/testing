@@ -44,10 +44,10 @@ _READY = set()
 
 
 def ensure_table():
-    from models import db, QuestionTemplate, QuestionVariantAnswer
+    from models import db, QuestionTemplate, QuestionVariantAnswer, QuestionReportVariant
     if 'ok' in _READY:
         return
-    for M in (QuestionTemplate, QuestionVariantAnswer):
+    for M in (QuestionTemplate, QuestionVariantAnswer, QuestionReportVariant):
         try:
             M.__table__.create(bind=db.engine, checkfirst=True)
         except Exception:
@@ -1050,17 +1050,153 @@ def follow_edit(q, subject_name=None):
 
 
 def approve(question_ids=None, subject_id=None):
-    """A teacher has looked at the examples: waiting templates go live."""
+    """A teacher has looked at the examples: waiting templates (and ones put
+    aside for another look) go live."""
     from models import db, QuestionTemplate
     ensure_table()
-    q = QuestionTemplate.query.filter(QuestionTemplate.status == 'pending')
+    q = QuestionTemplate.query.filter(QuestionTemplate.status.in_(('pending', 'check')))
     if question_ids is not None:
         q = q.filter(QuestionTemplate.question_id.in_(list(question_ids) or [-1]))
+    else:
+        q = q.filter(QuestionTemplate.status == 'pending')   # "approve all": only the waiting ones
     if subject_id is not None:
         q = q.filter(QuestionTemplate.subject_id == subject_id)
-    n = q.update({'status': 'ok'}, synchronize_session=False)
+    n = 0
+    for row in q.all():
+        set_live(row)
+        n += 1
     db.session.commit()
     return n
+
+
+# ---- safety nets after approval ---------------------------------------------------------
+# 'check' = "Needs another look": taken out of use by a report or by results,
+# with the reason kept in the template ('check_why'). Not used until a
+# teacher approves it again (or switches it on).
+WATCH_MIN = 8          # wrong answers on new numbers are judged after this many tries
+
+
+def _data(row):
+    try:
+        return json.loads(row.data or '{}')
+    except ValueError:
+        return {}
+
+
+def check_why(row):
+    return _data(row).get('check_why', '') if row is not None and row.status == 'check' else ''
+
+
+def set_live(row):
+    """Back in use after a teacher looked: the reason goes and results are
+    watched afresh from now."""
+    from datetime import datetime as _dt
+    d = _data(row)
+    d.pop('check_why', None)
+    d['watch_from'] = _dt.now().isoformat(timespec='seconds')   # the clock answers are saved with
+    row.data = json.dumps(d)
+    row.status = 'ok'
+
+
+def put_aside(row, why):
+    """Take a template out of use until a teacher looks at it again."""
+    from models import local_now
+    if row is None or row.status not in ('ok', 'pending'):
+        return False
+    d = _data(row)
+    d['check_why'] = why[:300]
+    row.data = json.dumps(d)
+    row.status = 'check'
+    row.updated_at = local_now()
+    return True
+
+
+def note_report(student, question, report, reason, seed=None):
+    """A student reported this question. When the last thing they answered on
+    it was a new-numbers version (or the app says which), that version is kept
+    with the report. A "wrong answer" report takes the new numbers out of use
+    straight away."""
+    from datetime import timedelta, datetime as _d
+    from models import db, QuestionTemplate, QuestionVariantAnswer, QuestionReportVariant, StudyAnswer
+    _dtn = _d.now
+    ensure_table()
+    try:
+        picked = None
+        if seed in (None, '', 0, '0'):
+            seed = None
+            if student is not None:
+                last = (StudyAnswer.query.filter_by(student_id=student.id, question_id=question.id)
+                        .order_by(StudyAnswer.id.desc()).first())
+                if last is not None and last.created_at and last.created_at >= _dtn() - timedelta(hours=12):
+                    va = QuestionVariantAnswer.query.filter_by(answer_id=last.id).first()
+                    if va is not None:
+                        seed, picked = va.seed, last.selected
+        row = QuestionTemplate.query.filter_by(question_id=question.id).first()
+        on_variant = False
+        if seed not in (None, '', 0, '0') and row is not None and row.data:
+            v = make(_data(row), int(seed))
+            if v is not None:
+                on_variant = True
+                db.session.flush()
+                if not QuestionReportVariant.query.filter_by(report_id=report.id).first():
+                    db.session.add(QuestionReportVariant(report_id=report.id, question_id=question.id, seed=int(seed),
+                                                         shown=json.dumps({'text': v['text'], 'options': v['options'],
+                                                                           'correct': v['correct'], 'selected': picked})))
+        if reason == 'wrong_answer' and row is not None and row.status == 'ok':
+            put_aside(row, 'A student reported the answer as wrong%s.' % (' on new numbers' if on_variant else ''))
+    except Exception:
+        pass
+
+
+def shown_for_reports(report_ids):
+    """{report id: what the student saw} for reports made on new numbers."""
+    from models import QuestionReportVariant
+    ensure_table()
+    out = {}
+    try:
+        for r in QuestionReportVariant.query.filter(QuestionReportVariant.report_id.in_(list(report_ids) or [-1])).all():
+            try:
+                out[r.report_id] = json.loads(r.shown or '{}')
+            except ValueError:
+                continue
+    except Exception:
+        pass
+    return out
+
+
+def watch(question_id):
+    """After a wrong answer on new numbers: when students get the new numbers
+    wrong far more often than the question with its own numbers, they are
+    taken out of use. Returns True when that happened."""
+    from datetime import datetime as _dt
+    from models import db, QuestionTemplate, QuestionVariantAnswer, StudyAnswer
+    row = QuestionTemplate.query.filter_by(question_id=question_id).first()
+    if row is None or row.status != 'ok':
+        return False
+    since = _data(row).get('watch_from')
+    try:
+        since = _dt.fromisoformat(since) if since else None
+    except ValueError:
+        since = None
+    vq = (db.session.query(StudyAnswer.is_correct).join(QuestionVariantAnswer, QuestionVariantAnswer.answer_id == StudyAnswer.id)
+          .filter(StudyAnswer.question_id == question_id))
+    if since is not None:
+        vq = vq.filter(StudyAnswer.created_at >= since)
+    v = [bool(x) for (x,) in vq.all()]
+    if len(v) < WATCH_MIN:
+        return False
+    vids = db.session.query(QuestionVariantAnswer.answer_id).filter(QuestionVariantAnswer.question_id == question_id,
+                                                                    QuestionVariantAnswer.answer_id.isnot(None))
+    o = [bool(x) for (x,) in db.session.query(StudyAnswer.is_correct).filter(
+        StudyAnswer.question_id == question_id, ~StudyAnswer.id.in_(vids)).all()]
+    vp = round(100 * sum(v) / len(v))
+    op = round(100 * sum(o) / len(o)) if len(o) >= 5 else None
+    # students seeing new numbers have met the question before, so they should
+    # do at least as well; far worse means the new numbers' answers are suspect
+    if vp <= (max(15, op - 40) if op is not None else 15):
+        return put_aside(row, 'Students got the new numbers right only %d%% of the time (%d tries)%s.' % (
+            vp, len(v), ', against %d%% with its own numbers' % op if op is not None else ''))
+    return False
 
 
 def build_subject(subject, apply=False, limit=None):
@@ -1195,6 +1331,13 @@ def remember(student, question, seed, answer):
                                              answer_id=answer.id if answer is not None else None))
     except Exception:
         db.session.rollback()
+        return
+    if answer is not None and not answer.is_correct:
+        try:
+            db.session.flush()
+            watch(question.id)
+        except Exception:
+            pass
 
 
 def variant_answer_ids(student):

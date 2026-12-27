@@ -5224,7 +5224,7 @@ def study_report():
         q = _study_q_from(d)
         if q is None:
             return jsonify({'error': 'not found'}), 404
-        study_work.report(student, q, (d.get('reason') or '').strip(), d.get('note') or '')
+        study_work.report(student, q, (d.get('reason') or '').strip(), d.get('note') or '', d.get('variant'))
         db.session.commit()
         return jsonify({'ok': True})
     return _inner()
@@ -5605,6 +5605,8 @@ def bank_reports():
                            subject_id=subject_id, subject_counts=sorted(((k, names.get(k, ''), v) for k, v in subj.items()),
                                                                        key=lambda x: x[1].lower()),
                            subject_names=names, students=students, src_link=mock_figures.source_link,
+                           # what a student saw when they reported new numbers (not the bank's own numbers)
+                           shown=_report_shown(groups),
                            # for the staff app, which can't call src_link or follow q.passage
                            sources={g['question'].id: mock_figures.source_link(g['question'])[0] for g in groups},
                            ai_picks={g['question'].id: all_picks[g['question'].id] for g in groups if g['question'].id in all_picks},
@@ -5612,6 +5614,17 @@ def bank_reports():
                            passages={g['question'].id: {'title': g['question'].passage.title, 'body': g['question'].passage.body}
                                      for g in groups if g['question'].passage is not None},
                            index_url=url_for('mock_jamb.index'), bank_url=url_for('mock_jamb.bank'))
+
+
+def _report_shown(groups):
+    from utils import question_variants as qv
+    from utils.mathtext import question_html
+    out = {}
+    for rid, v in qv.shown_for_reports([r.id for g in groups for r in g['reports']]).items():
+        out[rid] = {'html': str(question_html(v.get('text') or '')), 'correct': v.get('correct'), 'selected': v.get('selected'),
+                    'options': [[L, str(question_html(t))] for L, t in v.get('options') or []],
+                    'text': v.get('text') or '', 'plain_options': v.get('options') or []}
+    return out
 
 
 @mock_jamb_bp.route('/bank/reports/<int:question_id>/resolve', methods=['POST'])
@@ -7489,7 +7502,7 @@ def study_variants_admin():
     subs = _variant_subjects()
     sid = request.args.get('subject_id', type=int) or (subs[0].id if subs else None)
     subject = db.session.get(Subject, sid) if sid else None
-    show = request.args.get('show') if request.args.get('show') in ('pending', 'ok', 'off') else ''
+    show = request.args.get('show') if request.args.get('show') in ('pending', 'ok', 'off', 'check') else ''
     per = qv.PER_PAGE
     total = qv.subject_total(sid, show or None) if subject else 0
     pages = max(1, -(-total // per))
@@ -7500,7 +7513,8 @@ def study_variants_admin():
     # question's worked solution and template
     for r in (qv.subject_rows(sid, status=show or None, page=page, per=per) if subject else []):
         q, smp, row = r['question'], r['sample'], r['row']
-        out = {'row': {'question_id': row.question_id, 'status': row.status, 'source': row.source},
+        out = {'row': {'question_id': row.question_id, 'status': row.status, 'source': row.source,
+                       'why': qv.check_why(row)},
                'question': ({'id': q.id, 'exam_year': q.exam_year, 'question_text': q.question_text} if q is not None else None),
                'sample': ({'text': smp['text'], 'options': smp['options'], 'correct': smp['correct']} if smp else None)}
         if q is not None:
@@ -7576,7 +7590,10 @@ def study_variant_edit(question_id):
     if request.method == 'POST':
         act = request.form.get('action')
         if act in ('off', 'on', 'approve') and row is not None:
-            row.status = 'off' if act == 'off' else 'ok'
+            if act == 'off':
+                row.status = 'off'
+            else:
+                qv.set_live(row)                 # back in use; results watched afresh
             db.session.commit()
             flash('Approved: students who have seen this question now get new numbers.' if act == 'approve'
                   else 'New numbers switched %s for this question.' % act, 'success')
@@ -7631,6 +7648,7 @@ def study_variant_edit(question_id):
         _show(preview['samples'])
         preview['numbers'] = _nums(ptpl) if preview['ok'] else {'changes': [], 'fixed': []}
     return render_template('mock_jamb/study_variant_edit.html', q=q, subject=subject, row=row, tpl=tpl, form=form,
+                           check_why=qv.check_why(row),
                            copy=qv.copy_text(q, samples[0] if samples else None, row.status if row else None),
                            q_options=[[L, getattr(q, 'option_' + L.lower())] for L in 'ABCD' if getattr(q, 'option_' + L.lower(), None)],
                            samples=samples, q_html=question_html(q.question_text), preview=preview,

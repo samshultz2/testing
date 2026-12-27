@@ -1010,12 +1010,12 @@ export function StudyVariantsScreen({ navigation, route }: any) {
         id: r.row.question_id, num: String(i + 1), html: r.sample.text,
         options: (r.sample.options || []).map(([L, t]: any) => ({ L, html: t, ok: L === r.sample.correct })),
         picked: picked.includes(r.row.question_id),
-        badge: r.row.status === 'pending' ? { text: 'Waiting', bg: '#fef3c7', fg: '#92400e' } : r.row.status === 'off' ? { text: 'Off', bg: '#f1f5f9', fg: '#475569' } : { text: 'Approved', bg: '#dcfce7', fg: '#166534' },
-        meta: `Question #${r.row.question_id}${r.question.exam_year ? ` · ${r.question.exam_year}` : ''}${r.row.source === 'staff' ? ' · written by staff' : ''} · green is the right answer`,
+        badge: r.row.status === 'check' ? { text: 'Look again', bg: '#fee2e2', fg: '#b91c1c' } : r.row.status === 'pending' ? { text: 'Waiting', bg: '#fef3c7', fg: '#92400e' } : r.row.status === 'off' ? { text: 'Off', bg: '#f1f5f9', fg: '#475569' } : { text: 'Approved', bg: '#dcfce7', fg: '#166534' },
+        meta: `${r.row.why ? `⚠ Taken out of use: ${r.row.why}\n` : ''}Question #${r.row.question_id}${r.question.exam_year ? ` · ${r.question.exam_year}` : ''}${r.row.source === 'staff' ? ' · written by staff' : ''} · green is the right answer`,
         actions: [
           ...(r.copy ? [{ key: 'copy', label: copied === r.row.question_id ? '✓ Copied' : 'Copy' }] : []),
           { key: 'edit', label: 'Edit' },
-          ...(r.row.status === 'pending' ? [{ key: 'approve', label: busy === 'q' + r.row.question_id ? 'Approving…' : 'Approve', primary: true }] : []),
+          ...(r.row.status === 'pending' || r.row.status === 'check' ? [{ key: 'approve', label: busy === 'q' + r.row.question_id ? 'Approving…' : 'Approve', primary: true }] : []),
           r.row.status === 'off' ? { key: 'on', label: 'Switch on' } : { key: 'off', label: 'Switch off' },
         ],
       }));
@@ -1033,7 +1033,7 @@ export function StudyVariantsScreen({ navigation, route }: any) {
           <Head title="New numbers" sub="Approve before students see a question with fresh numbers" />
           {banner}
           <Select value={d.subject?.id ?? ''} options={(d.subjects || []).map((x: any) => ({ value: x.id, label: x.name }))} onChange={(v) => p.go({ subject_id: v, page: 1 })} />
-          <Seg value={d.show || ''} onChange={(v) => p.go({ show: v, page: 1 })} options={[{ value: 'pending', label: `Waiting ${c.pending || 0}` }, { value: 'ok', label: `Approved ${c.ok || 0}` }, { value: 'off', label: `Off ${c.off || 0}` }, { value: '', label: 'All' }]} />
+          <Seg value={d.show || ''} onChange={(v) => p.go({ show: v, page: 1 })} options={[...(c.check ? [{ value: 'check', label: `Look again ${c.check}` }] : []), { value: 'pending', label: `Waiting ${c.pending || 0}` }, { value: 'ok', label: `Approved ${c.ok || 0}` }, { value: 'off', label: `Off ${c.off || 0}` }, { value: '', label: 'All' }]} />
           {d.show === 'pending' && rows.length ? <Text style={{ color: C.slate, marginBottom: 8, lineHeight: 19 }}>Each card is the question with new numbers. Check the green answer is right, then tap the card to tick it. Switch off any that look wrong.</Text> : null}
           {rows.length ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8, gap: 14 }}>
@@ -1130,8 +1130,9 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
       }];
       return (
         <>
-          <Head title={`Question #${q.id || ''}`} sub={[d.subject?.name, status === 'pending' ? 'Waiting for approval' : status === 'off' ? 'New numbers off' : status ? 'Approved' : 'No template yet'].filter(Boolean).join(' · ')} />
+          <Head title={`Question #${q.id || ''}`} sub={[d.subject?.name, status === 'check' ? 'Needs another look' : status === 'pending' ? 'Waiting for approval' : status === 'off' ? 'New numbers off' : status ? 'Approved' : 'No template yet'].filter(Boolean).join(' · ')} />
           {banner}
+          {d.check_why ? <Banner tone="error" text={`Taken out of use: ${d.check_why} Students get the question with its own numbers until you check the examples and approve again, or fix the formula.`} /> : null}
           <ExampleList items={bank} />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
             <Button title="Edit in question bank" icon="create-outline" kind="soft" onPress={() => hasWebView()
@@ -1149,7 +1150,7 @@ export function StudyVariantEditScreen({ navigation, route }: any) {
               <Numbers n={d.numbers} />
               {d.formula_html && canDrawMaths() ? <MathList flat={tbg('card')} items={[{ id: 0, num: '', html: 'Formula used: ' + d.formula_html, options: [] }]} /> : null}
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginVertical: 10 }}>
-                {status === 'pending' ? <Button title="They're right — approve" icon="checkmark" busy={busy === 'approve'} onPress={() => run('approve', {}, 'Approved: students who have seen it get new numbers.')} /> : null}
+                {status === 'pending' || status === 'check' ? <Button title="They're right — approve" icon="checkmark" busy={busy === 'approve'} onPress={() => run('approve', {}, 'Approved: students who have seen it get new numbers.')} /> : null}
                 {row ? <Button title={status === 'off' ? 'Switch new numbers on' : 'Switch off'} kind="ghost" busy={busy === 'off' || busy === 'on'} onPress={() => run(status === 'off' ? 'on' : 'off', {}, status === 'off' ? 'Switched on.' : 'Switched off: the question keeps its own numbers.')} /> : null}
               </View>
             </>

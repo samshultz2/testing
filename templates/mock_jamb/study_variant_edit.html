@@ -15,7 +15,7 @@
 .qv-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;margin-top:.6rem;padding:.6rem .8rem;border-radius:12px;background:var(--bg-secondary,rgba(99,102,241,.06))}
 .qv-nums ul{margin:.3rem 0 0;padding-left:1.1rem}
 .qv-badge{font-size:.75rem;font-weight:800;padding:.15rem .55rem;border-radius:999px;margin-left:.4rem;vertical-align:middle;background:#f1f5f9;color:#475569}
-.qv-badge.qv-pending{background:#fef3c7;color:#92400e}.qv-badge.qv-ok{background:#dcfce7;color:#166534}
+.qv-badge.qv-pending{background:#fef3c7;color:#92400e}.qv-badge.qv-check{background:#fee2e2;color:#b91c1c}.qv-badge.qv-ok{background:#dcfce7;color:#166534}
 .qv-fix summary{cursor:pointer}
 .qv-preview{margin-top:1rem;padding:.8rem;border:2px dashed #818cf8;border-radius:14px}
 .qv-preview h4{margin:0 0 .4rem;font-size:.95rem}
@@ -41,7 +41,8 @@
 
 <div class="qv-card">
   <h3>{{ subject.name }} · question {{ q.id }}
-    <span class="qv-badge qv-{{ row.status if row else 'none' }}">{{ {'pending': 'Waiting for approval', 'ok': 'Approved', 'off': 'New numbers off'}.get(row.status, '') if row else 'No template yet' }}</span></h3>
+    <span class="qv-badge qv-{{ row.status if row else 'none' }}">{{ {'pending': 'Waiting for approval', 'ok': 'Approved', 'off': 'New numbers off', 'check': 'Needs another look'}.get(row.status, '') if row else 'No template yet' }}</span></h3>
+  {% if check_why %}<p class="qv-bad" style="margin:.2rem 0 .6rem"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> <b>Taken out of use:</b> {{ check_why }} Students get the question with its own numbers until you look at the examples below and approve again (or fix the formula).</p>{% endif %}
   <div>{{ q_html }}</div>
   <ul class="qv-opts">{% for L, t in q.options %}{% if t %}<li class="{{ 'ok' if L == (q.correct_option or '')|upper }}">{{ L }}. {{ t }}</li>{% endif %}{% endfor %}</ul>
   <p class="text-muted" style="margin:.5rem 0 0;font-size:.9rem">The question as it is in the bank. Wording, options or answer wrong? Use <b>Edit in question bank</b>; when you save, the new numbers are rebuilt and wait for your approval again.</p>
@@ -61,7 +62,7 @@
   {% if formula_html %}<p style="margin:.5rem 0 0"><b>Formula used:</b> {{ formula_html }}</p>{% endif %}
   <form method="post" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-    {% if row and row.status == 'pending' %}<button class="btn btn-primary" name="action" value="approve"><i class="fas fa-check"></i> They're right — approve</button>{% endif %}
+    {% if row and row.status in ('pending', 'check') %}<button class="btn btn-primary" name="action" value="approve"><i class="fas fa-check"></i> They're right — approve</button>{% endif %}
     {% if row %}<button class="btn btn-secondary" name="action" value="{{ 'on' if row.status == 'off' else 'off' }}">{{ 'Switch new numbers on' if row.status == 'off' else 'Switch off (keep the question as it is)' }}</button>{% endif %}
   </form>
 </div>
