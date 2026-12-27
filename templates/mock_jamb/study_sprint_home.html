@@ -15,6 +15,16 @@
 </header>
 <div class="sa-cols">
 <main>
+  {% if sound %}
+  <h2 class="sa-h">Your weakest sound</h2>
+  <div class="sa-list">
+    <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_steps', subject_id=sound.subject_id, topic=sound.topic) if sound.step_key else url_for('mock_jamb_portal.study_session', subject_id=sound.subject_id, mode='practice', topic=sound.topic, n=10) }}">
+      <span class="ic rd"><i class="fas fa-volume-high" aria-hidden="true"></i></span>
+      <span class="tx"><b>{{ sound.step or sound.topic }}</b><small>{{ sound.topic }} · {{ sound.accuracy }}% right in {{ sound.tried }} tries · {{ 'read step %d of the note' % sound.num if sound.step_key else 'practise it' }}. Your sprints give you more of these until you get them right.</small></span>
+      <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+    </a>
+  </div>
+  {% endif %}
   <form method="get" action="{{ url_for('mock_jamb_portal.study_sprint') }}">
   <h2 class="sa-h">How many questions?</h2>
   <div class="sa-card"><div class="nv-sizes" role="radiogroup" aria-label="How many questions">

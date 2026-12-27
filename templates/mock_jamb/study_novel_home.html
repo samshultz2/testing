@@ -93,6 +93,38 @@
     <div class="nv-trackl">{{ done_n }} of {{ chapters|length }} chapters finished</div>
     {% endif %}
   </section>
+  {% if nplan and nplan.final %}{% set fdone = nplan.final|selectattr('done')|list|length %}
+  <h2 class="sa-h">Final month: every chapter once more</h2>
+  <section class="sa-card">
+    <p style="margin:0 0 .5rem"><b>{{ fdone }} of {{ nplan.final|length }} chapters gone over</b><br><small class="sa-muted">JAMB asks about who did what and why. Take each chapter's quiz once before the exam, and look over <a href="{{ url_for('mock_jamb_portal.study_novel_people') }}">who's who</a>.</small></p>
+    <div class="sa-list">
+      {% for c in nplan.final %}
+      <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_novel', n=10, ch=c.number) }}">
+        <span class="ic {{ 'gr' if c.done else 'am' }}"><i class="fas {{ 'fa-circle-check' if c.done else 'fa-rotate' }}" aria-hidden="true"></i></span>
+        <span class="tx"><b>Chapter {{ c.number }}{% if c.title %} · {{ c.title }}{% endif %}</b><small>{{ 'Gone over ✓' if c.done else 'Quiz: %d questions' % ([10, c.questions]|min) }}</small></span>
+        <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% if nplan and not nplan.finished and nplan.this_week %}
+  <h2 class="sa-h">Your reading plan</h2>
+  <section class="sa-card">
+    <p style="margin:0 0 .5rem"><b>{{ nplan_line }}</b><br><small class="sa-muted">{{ nplan.per_week }} chapter{{ '' if nplan.per_week == 1 else 's' }} a week{% if nplan.finish_by %} gets you to the end of the book in time to revise it before JAMB{% endif %}. After each chapter, take its quiz: those questions come back later so you don't forget the story.</small></p>
+    <div class="sa-list">
+      {% for c in nplan.this_week %}
+      <a class="sa-row" href="{{ url_for('mock_jamb_portal.study_novel', n=10, ch=c.number) if c.read and c.questions else url_for('mock_jamb_portal.study_novel_read', number=c.number) }}">
+        <span class="ic {{ 'gr' if c.read and (c.quiz_done or not c.questions) else ('am' if c.read else 'in') }}"><i class="fas {{ 'fa-circle-check' if c.read and (c.quiz_done or not c.questions) else ('fa-circle-question' if c.read else 'fa-book-open') }}" aria-hidden="true"></i></span>
+        <span class="tx"><b>Chapter {{ c.number }}{% if c.title %} · {{ c.title }}{% endif %}</b><small>{% if not c.read %}Read it{% elif c.questions and not c.quiz_done %}Read ✓ · now take the chapter quiz ({{ [10, c.questions]|min }} questions){% else %}Read ✓{% if c.questions %} · quiz done ✓{% endif %}{% endif %}</small></span>
+        <span class="end"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% elif nplan and nplan.finished %}
+  <section class="sa-card"><b>{{ nplan_line }}</b></section>
+  {% endif %}
   {% if chapters %}{% set st = reading.stats %}
   <h2 class="sa-h">Daily reading</h2>
   <section class="sa-card">

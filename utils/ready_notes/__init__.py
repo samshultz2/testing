@@ -138,10 +138,10 @@ def status(subject_id):
 
 def _set_status(subject_id, **kw):
     from models import db, SchoolSettings
-    from datetime import datetime
+    from utils.timeutil import now as _tnow
     try:
         st = json.loads(SchoolSettings.get(STATUS, '') or '{}')
-        st[str(subject_id)] = dict(kw, at=datetime.now().isoformat(timespec='minutes'))
+        st[str(subject_id)] = dict(kw, at=_tnow().isoformat(timespec='minutes'))
         SchoolSettings.set(STATUS, json.dumps(st), 'string', 'Ready-made notes: last install result')
         db.session.commit()
     except Exception:  # noqa: BLE001

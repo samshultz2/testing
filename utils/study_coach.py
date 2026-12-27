@@ -471,7 +471,7 @@ def _topic_queue(student, subject_id):
     return [r['topic'] for r in weak + low + untried + rest]
 
 
-PLAN_VERSION = 2
+PLAN_VERSION = 3                # 3: weekly oral-forms and novel blocks for English
 CATCH_UP_MAX = 3               # missed blocks carried into the next week
 
 # Phases of the countdown to JAMB, by days left at the start of the week.
@@ -720,6 +720,7 @@ def build_plan(student, week=None):
         used[sid] += 1
         blocks.append({'kind': 'topic', 'subject_id': sid, 'subject': by_id[sid].name, 'topic': topic, 'n': PLAN_BLOCK,
                        'why': 'Your weakest subject' if sid == weakest else ''})
+    _english_blocks(student, blocks, by_id)
     items, k = [], 0
     for day, kind in days:
         iso = day.isoformat()
@@ -744,6 +745,43 @@ def build_plan(student, week=None):
         if final:
             it['fm'] = True             # made for the final month (see _stale)
     return items
+
+
+def _english_blocks(student, blocks, by_id):
+    """Every week: one oral-forms block (the weakest sound's oral form) and one
+    novel block (this week's chapters), in place of two ordinary English
+    blocks. Revision and catch-up blocks are left alone."""
+    from utils import english_revision as er
+    try:
+        eng = [sid for sid in by_id if er.is_english(sid)]
+        if not eng:
+            return
+        sid = eng[0]
+        slots = [i for i, b in enumerate(blocks) if b.get('subject_id') == sid
+                 and not b.get('revise') and not b.get('catchup')]
+        want = []
+        focus = er.weakest_sound(student, sid)
+        oral = focus['topic'] if focus else er.ORAL_ALL
+        if not any(b.get('topic') in er.ORAL_TOPICS + (er.ORAL_ALL,) for b in blocks):
+            want.append({'topic': oral, 'why': (focus['why'] if focus else 'Oral forms: 10 marks in every JAMB'),
+                         'oral': True})
+        from utils import novel_plan
+        p = novel_plan.plan(student)
+        if p and not any((b.get('topic') or '').startswith(er.NOVEL) for b in blocks):
+            nums = [c['number'] for c in p['this_week']]
+            topic = er.novel_topic(nums[0]) if nums and len(nums) == 1 else er.NOVEL
+            want.append({'topic': topic, 'why': novel_plan.line(p) if not p['finished'] else 'The novel: 10 marks in every JAMB',
+                         'novel': True})
+        for w in want:
+            b = {'kind': 'topic', 'subject_id': sid, 'subject': by_id[sid].name, 'n': PLAN_BLOCK}
+            b.update(w)
+            if slots:
+                blocks[slots.pop()] = b
+            else:
+                blocks.insert(0, b)
+    except Exception:
+        from models import db
+        db.session.rollback()
 
 
 def road(student, today=None):

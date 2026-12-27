@@ -45,11 +45,11 @@ def _tries(student, subject_ids, since=None):
     """[(subject_id, topic, question_id, is_correct, date)] oldest first,
     topics as students see them (coded syllabus names where coded)."""
     from models import db, StudyAnswer, MockJAMBQuestion as Q
-    from utils.coded_topics import label_maps, label, NOT_CODED
+    from utils.coded_topics import label_maps, NOT_CODED
     if not subject_ids:
         return []
-    q = (db.session.query(Q.subject_id, Q.syllabus_item_code, Q.topic, Q.subtopic, StudyAnswer.question_id,
-                          StudyAnswer.is_correct, StudyAnswer.created_at)
+    q = (db.session.query(Q.subject_id, Q.syllabus_item_code, Q.topic, Q.subtopic, Q.section, Q.question_text,
+                          StudyAnswer.question_id, StudyAnswer.is_correct, StudyAnswer.created_at)
          .join(StudyAnswer, StudyAnswer.question_id == Q.id)
          .filter(StudyAnswer.student_id == student.id, Q.subject_id.in_(list(subject_ids))))
     if since is not None:
@@ -57,9 +57,14 @@ def _tries(student, subject_ids, since=None):
         q = q.filter(StudyAnswer.created_at >= datetime.combine(since, datetime.min.time()))
     rows = q.order_by(StudyAnswer.id).all()
     maps, coded = label_maps(set(subject_ids))
+    from utils import english_revision as er
+    from utils import study
+    old_novel = study._old_novel_ids() if any(er.is_english(s) for s in subject_ids) else set()
     out = []
-    for sid, code, topic, sub, qid, ok, at in rows:
-        t, _s = label(sid, code, topic, sub, maps, coded)
+    for sid, code, topic, sub, sec, text, qid, ok, at in rows:
+        if qid in old_novel:
+            continue                        # a novel JAMB no longer sets
+        t = er.label(sid, code, topic, sub, sec, text, maps, coded)
         t = (t or '').strip()
         if not t or t == NOT_CODED or at is None:
             continue

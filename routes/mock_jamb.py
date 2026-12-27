@@ -1490,11 +1490,15 @@ def _bank_query_filter(subject_id, section=None, topic=None, subtopic=None, year
     both always mean the same questions."""
     from utils.coded_topics import label_maps, codes_matching, NOT_CODED
     coded_filter = subject_id in label_maps({subject_id})[1]
+    from utils import english_revision as _er
+    english_topic = not subtopic and _er.handles(subject_id, topic)   # Vowels, Synonyms, Novel · Chapter 3 …
 
     def _apply(query):
         if section:
             query = query.filter(MockJAMBQuestion.section == section)
-        if coded_filter and (topic or subtopic):
+        if english_topic:
+            query = _er.filter_query(subject_id, topic, query)
+        elif coded_filter and (topic or subtopic):
             if topic == NOT_CODED:
                 query = query.filter((MockJAMBQuestion.syllabus_item_code.is_(None))
                                      | (MockJAMBQuestion.syllabus_item_code == ''))
@@ -4766,8 +4770,14 @@ def study_home():
                                proj=proj, countdown=study.countdown(student),
                                work=study_work.work_for(student), board=board,
                                fixed=study_work.fixed_for(student), revise=_revise_summary(student),
-                               final_month=sc._final_safe(student, None))
+                               final_month=sc._final_safe(student, None), english=_english_card(student))
     return _inner()
+
+
+def _english_card(student):
+    """Study home: this week's novel reading and the weakest sound."""
+    from utils import english_revision as er
+    return er.card(student)
 
 
 def _revise_summary(student):
@@ -5949,8 +5959,9 @@ def study_sprint():
         secs = study.sprint_sections(eng.id)
         section = request.args.get('section')
         if section is None:
+            from utils import english_revision as er
             return render_template('mock_jamb/study_sprint_home.html', student=student, sections=secs,
-                                   sizes=study.NOVEL_SIZES,
+                                   sizes=study.NOVEL_SIZES, sound=er.public(er.weakest_sound(student, eng.id)),
                                    size=study.SPRINT_SIZE)
         n = request.args.get('n', type=int) or study.SPRINT_SIZE
         qs = study.sprint_set(student, eng.id, section=section or None, n=max(5, min(n, 60)))
@@ -6203,7 +6214,10 @@ def study_novel():
             row = novels.get(title)
             chapters = (row.chapters.filter_by(published=True).order_by(JambNovelChapter.number).all()
                         if row is not None else [])
+            from utils import novel_plan
+            nplan = novel_plan.plan(student)
             return render_template('mock_jamb/study_novel_home.html', student=student, title=title, prog=prog,
+                                   nplan=nplan, nplan_line=novel_plan.line(nplan),
                                    sizes=sizes, default=(study.NOVEL_SIZE if study.NOVEL_SIZE in sizes
                                                          else (sizes[-1] if sizes else 0)),
                                    chapters=chapters, read_minutes=novels.read_minutes, nkey=novels.key_for(title),

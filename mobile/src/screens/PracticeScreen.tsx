@@ -45,7 +45,7 @@ export default function PracticeScreen({ route, navigation }: any) {
   const reasons: [string, string][] = route.params.reasons || DEFAULT_REASONS;
   const mode: 'practice' | 'quiz' | 'drill' | 'daily' = daily ? 'daily' : (m0 || 'practice');
   const quiz = mode === 'quiz';
-  const { data, error, loading, reload } = useLoad(async () => {
+  const { data, error, code, loading, reload } = useLoad(async () => {
     if (packKey) {
       const p = await getPack(packKey);
       if (!p) throw new Error('That offline set is no longer on this phone.');
@@ -220,7 +220,21 @@ export default function PracticeScreen({ route, navigation }: any) {
   };
 
   if (loading) return <Loading page text="Picking questions…" />;
-  if (error) return <Screen><ErrorBox message={error} onRetry={offline ? undefined : reload} /></Screen>;
+  if (error) {
+    // Nothing matched (a topic or year with no questions yet): offer the whole subject instead.
+    const narrowed = !!subjectId && !!query && /(topic|year|body|step)=/.test(query);
+    const actions = code === 'empty' && narrowed ? [{
+      title: `Practise all of ${title || 'this subject'}`, icon: 'play' as const,
+      onPress: () => navigation.replace('Practice', { subjectId, title, mode: 'practice', query: 'mode=practice&pick=all&n=20' }),
+    }] : undefined;
+    return (
+      <Screen>
+        <ErrorBox message={code === 'empty' && narrowed ? 'There are no questions for that choice yet. Your school adds more all the time.' : error}
+          code={code} title={code === 'empty' ? 'No questions here yet' : undefined}
+          actions={actions} onRetry={offline ? undefined : reload} />
+      </Screen>
+    );
+  }
   if (!q) return <Screen><Card><P muted>No questions.</P></Card></Screen>;
 
   const mk = marks[q.id];

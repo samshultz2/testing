@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../api';
 import { useLoad } from '../useLoad';
-import { FinalMonthCard, openPlanBlock } from './StudyMoreScreens';
+import { FinalMonthCard, WeakSoundRow, openPlanBlock } from './StudyMoreScreens';
 import {
   Button, C, Card, Empty, ErrorBox, F, Grid, Group, Hero, HeroChips, HeroText, HeroTitle, IconButton, Loading, P, PageHead,
   Pill, Row, Screen, Section, Stats, Text, Tile, TINT, Tint,
@@ -160,6 +160,13 @@ export default function StudyScreen({ navigation }: any) {
             onPress={() => (d.revise.review.done ? go('Revise')
               : go('Practice', { source: '/study/review', doneUrl: '/study/review/done', title: 'Weekend review' }))} />
         ) : null}
+        {d.english?.novel && !d.english.novel.finished ? (
+          <Row icon="book" tint="cyan" title="Novel reading plan"
+            sub={d.english.novel_line + (d.english.novel.this_week.some((c: any) => c.read && c.questions && !c.quiz_done) ? ' · a chapter quiz is waiting' : '')}
+            right={<Pill text={`${d.english.novel.read}/${d.english.novel.total}`} tint={d.english.novel.week_left ? 'amber' : 'green'} />}
+            onPress={() => go('Novel')} />
+        ) : null}
+        <WeakSoundRow sound={d.english?.sound} navigation={navigation} />
         {d.revise?.total ? (
           <Row icon="bulb" tint={d.revise.due ? 'rose' : 'green'} title="Due for revision"
             sub={d.revise.due ? d.revise.top.map((t: any) => t.topic).join(' · ') + (d.revise.due > d.revise.top.length ? ` and ${d.revise.due - d.revise.top.length} more` : '')

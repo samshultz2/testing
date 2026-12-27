@@ -277,8 +277,9 @@ def study_sprint():
         return api_error('No English questions to practise yet.', 404, 'empty')
     a = request.args
     if 'section' not in a:
+        from utils import english_revision as er
         return jsonify(sections=study.sprint_sections(eng.id), sizes=list(study.NOVEL_SIZES),
-                       size=study.SPRINT_SIZE)
+                       size=study.SPRINT_SIZE, sound=er.public(er.weakest_sound(g.api_student, eng.id)))
     section = a.get('section') or None
     n = max(5, min(a.get('n', type=int) or study.SPRINT_SIZE, 60))
     qs = study.sprint_set(g.api_student, eng.id, section=section, n=n)
@@ -313,9 +314,11 @@ def study_novel():
                              'questions': counts.get(c.number, 0), 'has_summary': bool((c.summary or '').strip())})
     has_pdf = bool(row is not None and row.pdf_downloadable is not False and novels.pdf_path(row))
     sizes = study.novel_sizes(prog['questions'])
+    from utils import novel_plan
+    nplan = novel_plan.plan(g.api_student)
     return jsonify(title=title, short=title.split(' — ')[0], progress=prog, sizes=sizes,
                    default=(study.NOVEL_SIZE if study.NOVEL_SIZE in sizes else (sizes[-1] if sizes else 0)),
-                   chapters=chapters, pdf=has_pdf)
+                   chapters=chapters, pdf=has_pdf, plan=nplan, plan_line=novel_plan.line(nplan))
 
 
 @api_v1_bp.route('/study/novel/questions')

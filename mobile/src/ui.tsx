@@ -6,6 +6,7 @@ import {
   AccessibilityInfo, ActivityIndicator, Animated, Easing, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, TextInput, TextInputProps, TextProps, View, ViewStyle,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { NavigationContext } from '@react-navigation/native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BRAND } from './config';
@@ -278,14 +279,43 @@ export function Loading({ text, page }: { text?: string; page?: boolean }) {
   );
 }
 
-export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
+export type ProblemAction = { title: string; onPress: () => void; icon?: IconName };
+
+/** What kind of problem a message is: nothing to show, no connection, or a real error. */
+export function problemKind(message: string, code?: string): 'empty' | 'offline' | 'error' {
+  if (code === 'empty' || code === 'none' || /^no (questions|mistakes|topics|novel)|nothing to /i.test(message)) return 'empty';
+  if (code === 'offline' || /offline|internet|network|connect|timed? ?out/i.test(message)) return 'offline';
+  return 'error';
+}
+
+const PROBLEM = {
+  empty: { icon: 'search' as IconName, tint: 'indigo' as Tint, title: 'Nothing to show here yet' },
+  offline: { icon: 'cloud-offline' as IconName, tint: 'amber' as Tint, title: "You're offline" },
+  error: { icon: 'alert-circle' as IconName, tint: 'rose' as Tint, title: 'Something went wrong' },
+};
+
+/** A friendly problem card: an icon, a short title, what happened and what to
+ *  do next. "Try again" only where trying again can help (not when there is
+ *  simply nothing to show), and "Go back" whenever there's a screen to go back to. */
+export function ErrorBox({ message, onRetry, code, title, actions }:
+  { message: string; onRetry?: () => void; code?: string; title?: string; actions?: ProblemAction[] }) {
+  const nav = React.useContext(NavigationContext);
+  const kind = problemKind(message, code);
+  const p = PROBLEM[kind];
+  const canBack = !!nav && nav.canGoBack();
   return (
-    <Card style={{ backgroundColor: tbg('#fff1f2'), borderWidth: 1, borderColor: tbd('#fecdd3'), shadowOpacity: 0 }}>
-      <View style={{ flexDirection: 'row' }}>
-        <Icon name="alert-circle" size={20} color={C.bad} style={{ marginRight: 10, marginTop: 1 }} />
-        <Text style={{ color: tfg('#9f1239'), fontSize: 15, flex: 1, lineHeight: 21 }}>{message}</Text>
+    <Card style={{ alignItems: 'center', paddingVertical: 26, paddingHorizontal: 20 }}>
+      <IconBox name={p.icon} tint={p.tint} size={64} />
+      <Text style={{ color: C.ink, fontSize: 18, fontWeight: '800', marginTop: 14, textAlign: 'center' }}>{title || p.title}</Text>
+      <Text style={{ color: C.muted, fontSize: 15, lineHeight: 21, marginTop: 6, textAlign: 'center' }}>{message}</Text>
+      {kind === 'offline' ? <Text style={{ color: C.faint, fontSize: 13, marginTop: 6, textAlign: 'center' }}>Check your data or Wi-Fi, then try again.</Text> : null}
+      <View style={{ alignSelf: 'stretch', marginTop: 16 }}>
+        {(actions || []).map((a, i) => (
+          <Button key={a.title} title={a.title} icon={a.icon} kind={i === 0 ? 'primary' : 'soft'} onPress={a.onPress} style={{ marginBottom: 8 }} />
+        ))}
+        {onRetry && kind !== 'empty' ? <Button title="Try again" kind={actions?.length ? 'soft' : 'primary'} icon="refresh" onPress={onRetry} style={{ marginBottom: 8 }} /> : null}
+        {canBack ? <Button title="Go back" kind="ghost" icon="arrow-back" onPress={() => nav!.goBack()} style={{ marginBottom: 0 }} /> : null}
       </View>
-      {onRetry ? <Button title="Try again" kind="ghost" icon="refresh" onPress={onRetry} style={{ marginTop: 12 }} /> : null}
     </Card>
   );
 }

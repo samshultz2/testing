@@ -233,3 +233,87 @@ def nudge(student, now=None):
                     'body': "It's been %d days. A short Daily mix gets you back on track." % (today - last).days,
                     'screen': 'Study'}
     return None
+
+
+# ---- daily to-do reminders, each at its own time of day ------------------------------
+# (kind, from "HH:MM") — a reminder shows from that time until quiet hours (21:00),
+# only while the task is still not done that day, at most once a day per kind.
+TODO_TIMES = {
+    'review': '10:00',        # Saturday and Sunday: the weekend review
+    'novel': '14:00',         # Mon, Wed, Fri: this week's chapters still to read
+    'mix': '16:00',           # the Daily mix (when the phone's own reminder is about something else today)
+    'sprint': '17:30',        # English sprint, if no English practised today
+    'due': '19:00',           # topics due for revision
+}
+NOVEL_DAYS = (0, 2, 4)
+
+
+def _mins(hhmm):
+    h, m = hhmm.split(':')
+    return int(h) * 60 + int(m)
+
+
+def _daily_done(student, today):
+    from models import StudyDaily
+    row = StudyDaily.query.filter_by(student_id=student.id, day=today).first()
+    return bool(row and row.completed_at)
+
+
+def _english_today(student, sid, today):
+    from models import StudyAnswer
+    start = datetime.combine(today, datetime.min.time())
+    return StudyAnswer.query.filter(StudyAnswer.student_id == student.id, StudyAnswer.subject_id == sid,
+                                    StudyAnswer.created_at >= start).first() is not None
+
+
+def todos(student, now=None):
+    """The study to-do reminders due right now:
+    [{key, kind, title, body, screen, params}]. Each key is per kind and per
+    day, so the phone shows each one once. Nothing in quiet hours, nothing when
+    the student turned reminders off, and nothing for a task already done."""
+    from models import db, local_now
+    now = now or local_now()
+    mins = now.hour * 60 + now.minute
+    if mins >= QUIET_FROM or mins < QUIET_TO or not enabled(student):
+        return []
+    today, out = now.date(), []
+    due = [k for k, t in TODO_TIMES.items() if mins >= _mins(t)]
+
+    def add(kind, title, body, screen, params=None):
+        out.append({'key': 'todo-%s-%s' % (kind, today.isoformat()), 'kind': kind, 'title': title,
+                    'body': body, 'screen': screen, 'params': params or {}})
+
+    from utils import study
+    try:
+        if 'review' in due and today.weekday() >= 5:
+            item = _review_item(student, today)
+            if item:
+                add('review', item['title'], item['body'], item['screen'], item['params'])
+        if 'novel' in due and today.weekday() in NOVEL_DAYS:
+            from utils import novel_plan
+            p = novel_plan.plan(student, today)
+            if p and not p['finished'] and p['week_left']:
+                add('novel', 'Novel: %d chapter%s to read this week 📖' % (p['week_left'], '' if p['week_left'] == 1 else 's'),
+                    novel_plan.line(p) + ' JAMB asks 10 questions on it.', 'Novel')
+        if 'mix' in due and study.daily_subjects(student) and not _daily_done(student, today):
+            plan = daily_plan(student, today, days=1)
+            if not plan or plan[0].get('kind') != 'mix':      # the phone's own reminder is about notes today
+                add('mix', "Today's Daily mix is waiting", _mix_line(student, today), 'Study')
+        eng = study.english_subject()
+        if 'sprint' in due and eng is not None and not _english_today(student, eng.id, today):   # English: every JAMB candidate
+            from utils import english_revision as er
+            focus = er.weakest_sound(student, eng.id)
+            add('sprint', 'Quick English sprint ⚡',
+                ('5 minutes on synonyms, antonyms and sounds.' +
+                 (' Extra practice on %s.' % (focus['step'] or focus['topic']) if focus else '')), 'Sprint')
+        if 'due' in due:
+            from utils import study_review as sr
+            s = sr.summary(student, today)
+            if s and s.get('due'):
+                names = ', '.join(t['topic'] for t in s.get('top', [])[:2])
+                add('due', '%d topic%s due for revision 🔁' % (s['due'], '' if s['due'] == 1 else 's'),
+                    ('%s and more. ' % names if s['due'] > 2 else (names + '. ' if names else '')) +
+                    '10 questions each keeps them fresh for JAMB.', 'Revise')
+    except Exception:
+        db.session.rollback()
+    return out

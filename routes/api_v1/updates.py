@@ -188,4 +188,13 @@ def items_for(st):
             _add(out, nd['key'], 'nudge', nd['title'], nd['body'], nd['screen'])
     except Exception:
         pass
+    # Daily to-dos, each at its own time of day and only while not done: weekend
+    # review (10:00), novel chapters (14:00), Daily mix (16:00), English sprint
+    # (17:30) and topics due for revision (19:00).
+    try:
+        from utils.study_nudge import todos
+        for t in todos(st):
+            _add(out, t['key'], 'todo', t['title'], t['body'], t['screen'], t['params'])
+    except Exception:
+        pass
     return out

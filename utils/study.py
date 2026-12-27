@@ -217,8 +217,10 @@ def mistake_ids(student, subject_id=None):
 
 
 def _topic_of(q, maps, coded):
-    from utils.coded_topics import label, NOT_CODED
-    t, _s = label(q.subject_id, q.syllabus_item_code, q.topic, q.subtopic, maps, coded)
+    from utils.coded_topics import NOT_CODED
+    from utils import english_revision as er           # English: by section (Vowels, Synonyms, Novel …)
+    t = er.label(q.subject_id, q.syllabus_item_code, q.topic, q.subtopic, getattr(q, 'section', None),
+                 q.question_text, maps, coded)
     return None if t == NOT_CODED else t          # an admin label, not a topic to show students
 
 
@@ -233,19 +235,35 @@ def _topic_stats(student, subject_id):
     from models import db, StudyAnswer, MockJAMBQuestion as Q
     from utils.coded_topics import label_maps, label, NOT_CODED
     maps, coded = label_maps({subject_id})
+    from utils import english_revision as er
+    eng = er.is_english(subject_id)
     avail = {}
-    for code, topic, sub, n in (usable(subject_id).with_entities(Q.syllabus_item_code, Q.topic, Q.subtopic, func.count(Q.id))
-                                .group_by(Q.syllabus_item_code, Q.topic, Q.subtopic).all()):
-        t, _s = label(subject_id, code, topic, sub, maps, coded)
-        if t:
-            avail[t] = avail.get(t, 0) + n
+    if eng:                                    # English: by section, so each part JAMB sets is a topic
+        for code, topic, sub, sec, text in usable(subject_id).with_entities(
+                Q.syllabus_item_code, Q.topic, Q.subtopic, Q.section, Q.question_text).all():
+            t = er.label(subject_id, code, topic, sub, sec, text, maps, coded)
+            if t:
+                avail[t] = avail.get(t, 0) + 1
+    else:
+        for code, topic, sub, n in (usable(subject_id).with_entities(Q.syllabus_item_code, Q.topic, Q.subtopic, func.count(Q.id))
+                                    .group_by(Q.syllabus_item_code, Q.topic, Q.subtopic).all()):
+            t, _s = label(subject_id, code, topic, sub, maps, coded)
+            if t:
+                avail[t] = avail.get(t, 0) + n
     tries = {}
-    rows = (db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, StudyAnswer.is_correct)
-            .join(StudyAnswer, StudyAnswer.question_id == Q.id)
-            .filter(StudyAnswer.student_id == student.id, Q.subject_id == subject_id).all())
-    rows += _school_mock_tries(student, subject_id)
-    for code, topic, sub, ok in rows:
-        t, _s = label(subject_id, code, topic, sub, maps, coded)
+    if eng:
+        rows = [(er.label(subject_id, code, topic, sub, sec, text, maps, coded), ok) for code, topic, sub, sec, text, ok in
+                db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, Q.section, Q.question_text, StudyAnswer.is_correct)
+                .join(StudyAnswer, StudyAnswer.question_id == Q.id)
+                .filter(StudyAnswer.student_id == student.id, Q.subject_id == subject_id).all()]
+    else:
+        rows = [(label(subject_id, code, topic, sub, maps, coded)[0], ok) for code, topic, sub, ok in
+                db.session.query(Q.syllabus_item_code, Q.topic, Q.subtopic, StudyAnswer.is_correct)
+                .join(StudyAnswer, StudyAnswer.question_id == Q.id)
+                .filter(StudyAnswer.student_id == student.id, Q.subject_id == subject_id).all()]
+    rows += [(label(subject_id, code, topic, sub, maps, coded)[0], ok)
+             for code, topic, sub, ok in _school_mock_tries(student, subject_id)]
+    for t, ok in rows:
         if t:
             a = tries.setdefault(t, [0, 0])
             a[0] += 1 if ok else 0
@@ -642,6 +660,10 @@ def _pick_daily(student, today):
         weak = [sample(_bank_query_filter(sid, topic=t)(pool), per) for t in weak_topics[:3]]
         new = sample(pool.filter(~Q.id.in_(tried_q)), per * 2)
         picks, k = [], 0
+        from utils import english_revision as er
+        if er.is_english(sid):                 # always one oral-forms and one novel question
+            ok_ids = {i for (i,) in pool.with_entities(Q.id).all()}
+            picks += er.daily_picks(student, sid, ok_ids, rng)[:max(0, per - 1)]
 
         def take(lst):
             while lst:
@@ -1223,7 +1245,10 @@ def sprint_set(student, subject_id, section=None, n=SPRINT_SIZE, rng=None):
 
     queues = [order(ids) for ids in by_sec.values()]
     rng.shuffle(queues)
-    pick = []
+    from utils import english_revision as er           # lean on the student's weakest sound
+    have = {i for ids in by_sec.values() for i in ids}
+    pick = [i for i in er.sprint_share(student, subject_id, section, n, rng) if i in have][:n]
+    queues = [[i for i in qu if i not in pick] for qu in queues]
     while len(pick) < n and any(queues):
         for qu in queues:                          # one from each part in turn
             if qu and len(pick) < n:
@@ -1421,9 +1446,10 @@ def recent_rounds(student, subject_id=None, limit=10, shown_for=ROUND_SHOWN_FOR)
     sets finished within ``shown_for`` (an hour) are listed, so the list is
     about the session in hand; the scores stay saved for reports."""
     from models import StudyRound
+    from utils.timeutil import now as _tnow
     q = StudyRound.query.filter(StudyRound.student_id == student.id)
     if shown_for is not None:
-        q = q.filter(StudyRound.created_at >= datetime.now() - shown_for)
+        q = q.filter(StudyRound.created_at >= _tnow() - shown_for)
     if subject_id:
         q = q.filter(StudyRound.subject_id == subject_id)
     out = []

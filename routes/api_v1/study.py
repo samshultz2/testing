@@ -89,6 +89,7 @@ def study_home():
         'target': study.target_info(st), 'plan_today': plan_today,
         'jamb_focus': study.jamb_focus(st),
         'week_goal': sc.week_goal(st), 'revise': _revise_summary(st), 'final_month': sc._final_safe(st, None),
+        'english': __import__('utils.english_revision', fromlist=['x']).card(st),
     }))
 
 

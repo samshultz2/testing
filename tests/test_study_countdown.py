@@ -37,7 +37,8 @@ def test_no_date_one_block_a_day(app, four):
     _set_exam(app, None)
     items = _plan(app, stid)
     assert [i['kind'] for i in items] == ['topic'] * 6 + ['review']
-    assert all(i['v'] == 2 for i in items)
+    from utils.study_coach import PLAN_VERSION
+    assert all(i['v'] == PLAN_VERSION for i in items)
     assert {i['subject_id'] for i in items if i['kind'] == 'topic'} == set(sids)     # every subject at least once
 
 

@@ -35,6 +35,66 @@ export function Chips({ items, value, onChange }: { items: [string, string][]; v
 }
 
 // ---- the JAMB novel -------------------------------------------------------
+const chQuiz = (navigation: any, c: any) => navigation.navigate('Practice', {
+  source: `/study/novel/questions?ch=${c.number}&n=${Math.min(10, c.questions)}&shuffle=1`, title: `Chapter ${c.number} quiz` });
+
+/** The novel reading plan: this week's chapters, each one's quiz once read,
+ *  and in the final month every chapter once more. */
+export function NovelPlanCard({ plan, line, navigation }: { plan: any; line?: string; navigation: any }) {
+  if (!plan) return null;
+  const fin = plan.final as any[] | null;
+  return (
+    <>
+      {fin && fin.length ? (
+        <>
+          <H2>Final month: every chapter once more</H2>
+          <Card style={{ paddingVertical: 4 }}>
+            <P muted style={{ marginTop: 8 }}>{fin.filter((c) => c.done).length} of {fin.length} gone over. JAMB asks who did what and why — take each chapter's quiz once and look over who's who.</P>
+            <Row icon="people" tint="violet" title="Who's who" sub="The characters" onPress={() => navigation.navigate('NovelPeople')} />
+            {fin.map((c) => (
+              <Row key={c.number} icon={c.done ? 'checkmark-circle' : 'refresh'} tint={c.done ? 'green' : 'amber'}
+                title={`Chapter ${c.number}${c.title ? ' · ' + c.title : ''}`} sub={c.done ? 'Gone over ✓' : `Quiz: ${Math.min(10, c.questions)} questions`}
+                onPress={() => chQuiz(navigation, c)} />
+            ))}
+          </Card>
+        </>
+      ) : null}
+      {plan.finished ? (
+        <Card><Text style={{ color: tfg('#059669'), fontWeight: '700' }}>{line}</Text></Card>
+      ) : plan.this_week?.length ? (
+        <>
+          <H2>Your reading plan</H2>
+          <Card style={{ paddingVertical: 4 }}>
+            <Text style={{ color: C.ink, fontWeight: '700', marginTop: 10 }}>{line}</Text>
+            <P muted>{plan.per_week} chapter{plan.per_week === 1 ? '' : 's'} a week{plan.finish_by ? ' gets you to the end in time to revise it before JAMB' : ''}. After each chapter, take its quiz: those questions come back later so you don't forget the story.</P>
+            {plan.this_week.map((c: any) => {
+              const quiz = c.read && c.questions && !c.quiz_done;
+              const ok = c.read && (c.quiz_done || !c.questions);
+              return (
+                <Row key={c.number} icon={ok ? 'checkmark-circle' : quiz ? 'help-circle' : 'book'} tint={ok ? 'green' : quiz ? 'amber' : 'indigo'}
+                  title={`Chapter ${c.number}${c.title ? ' · ' + c.title : ''}`}
+                  sub={!c.read ? 'Read it' : quiz ? `Read ✓ · now take the chapter quiz (${Math.min(10, c.questions)} questions)` : `Read ✓${c.questions ? ' · quiz done ✓' : ''}`}
+                  onPress={() => (quiz ? chQuiz(navigation, c) : navigation.navigate('NovelChapter', { number: c.number }))} />
+              );
+            })}
+          </Card>
+        </>
+      ) : null}
+    </>
+  );
+}
+
+/** The oral-forms area the student misses most, with a way into that step of the note. */
+export function WeakSoundRow({ sound, navigation }: { sound: any; navigation: any }) {
+  if (!sound) return null;
+  return (
+    <Row icon="volume-high" tint="rose" title={`${sound.step_key ? 'Your weakest sound' : 'Your weakest oral form'}: ${sound.step || sound.topic}`}
+      sub={`${sound.topic} · ${sound.accuracy}% right · ${sound.step_key ? `read step ${sound.num} of the note, then practise it` : 'practise it'}. Sprints and the Daily mix give you more of these.`}
+      onPress={() => (sound.step_key ? navigation.navigate('TopicSteps', { subjectId: sound.subject_id, topic: sound.topic })
+        : openPlanBlock(navigation, { kind: 'topic', subject_id: sound.subject_id, topic: sound.topic, n: 10 }))} />
+  );
+}
+
 export function NovelScreen({ navigation }: any) {
   const { data, error, loading, reload } = useLoad(() => keptGet<any>('/study/novel'));
   const [n, setN] = useState<number | null>(null);
@@ -75,6 +135,7 @@ export function NovelScreen({ navigation }: any) {
         </Card>
       ) : null}
       {data._kept_at ? <P muted>You are offline — showing the copy saved on this phone.</P> : null}
+      <NovelPlanCard plan={data.plan} line={data.plan_line} navigation={navigation} />
       {data.chapters.length ? (
         <>
           <H2>Read the novel</H2>
@@ -1000,6 +1061,7 @@ export function SprintScreen({ navigation }: any) {
   return (
     <Screen>
       <P muted style={{ marginBottom: 10 }}>Quick English questions — synonyms, antonyms, sentences and orals. New and missed ones first.</P>
+      {data.sound ? <Card style={{ paddingVertical: 4 }}><WeakSoundRow sound={data.sound} navigation={navigation} /></Card> : null}
       <Card>
         <H2>Which part</H2>
         <Chips items={[['', 'Mixed'], ...data.sections.map((s: any) => [s.key, `${s.label} (${s.count})`] as [string, string])]} value={section} onChange={setSection} />
